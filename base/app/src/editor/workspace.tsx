@@ -12,6 +12,7 @@ import type { BlockEditor } from './block-editor';
 import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
 import { OpenMenu } from './menus';
+import { useOpenView } from './open-view';
 import { panToBlock } from './pan-zoom';
 import { findBox } from './find-box';
 import { findSpotPoint } from './spot-targets';
@@ -174,6 +175,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   const access = useAccess().state;
   useHighlightFrames(editor);
   useAutoScroll(editor);
+  useOpenView(editor);
   useFocusInView(editor);
   useAnnounceSelection(editor);
   return (

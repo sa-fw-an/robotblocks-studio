@@ -13,6 +13,7 @@ const EXAMPLES = JSON.parse(
   readFileSync(new URL('../examples/examples.json', import.meta.url), 'utf8'),
 ) as ExampleEntry[];
 const LAPTOP_WINDOW = { width: 1280, height: 800 };
+const TABLET_WINDOW = { width: 1024, height: 768 };
 // Opening every example in one test takes minutes, so the list is cut into groups that run side by side.
 const GROUP_SIZE = 30;
 
@@ -39,6 +40,12 @@ async function waitForStacksToSettle(page: Page): Promise<void> {
     .toBe(true);
 }
 
+async function listStacksUnderStage(page: Page) {
+  const stage = await readStageBox(page);
+  const boxes = await readStackBoxes(page);
+  return boxes.filter((box) => overlaps(box, stage));
+}
+
 for (let start = 0; start < EXAMPLES.length; start += GROUP_SIZE) {
   const group = EXAMPLES.slice(start, start + GROUP_SIZE);
   const first = group[0]?.title;
@@ -56,12 +63,32 @@ for (let start = 0; start < EXAMPLES.length; start += GROUP_SIZE) {
     for (const { title } of group) {
       await openExample(page, title);
       await waitForStacksToSettle(page);
-      const stage = await readStageBox(page);
-      const boxes = await readStackBoxes(page);
-      const under = boxes.filter((box) => overlaps(box, stage));
+      const under = await listStacksUnderStage(page);
       if (under.length > 0) examplesWithStacksUnder.push(`${title}: ${under.length} stacks`);
     }
 
     expect(examplesWithStacksUnder).toEqual([]);
   });
 }
+
+test('on a tablet an example and a lesson open with no stack under the stage window', async ({
+  page,
+}) => {
+  await page.setViewportSize(TABLET_WINDOW);
+  await openApp(page);
+  await pickPreset(page, 'Skip');
+  await turnOnEveryPlugin(page);
+
+  await openExample(page, 'Winter waltz');
+  await waitForStacksToSettle(page);
+  expect(await listStacksUnderStage(page)).toEqual([]);
+
+  const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
+  await rail.getByRole('button', { name: 'Tools', exact: true }).click();
+  const sidePanel = page.getByRole('region', { name: 'Side panel' });
+  await sidePanel.getByRole('button', { name: /^Lessons/ }).click();
+  await page.getByRole('button', { name: /Echo Island/ }).click();
+  await page.getByRole('button', { name: 'Open the lesson' }).click();
+  await waitForStacksToSettle(page);
+  expect(await listStacksUnderStage(page)).toEqual([]);
+});
