@@ -92,7 +92,12 @@ export async function restoreFrom(
 ): Promise<string | undefined> {
   const saveFile = await (await openStorage(state)).readSaveFile(savePoint.id);
   if (saveFile === undefined) return 'missing';
-  return restoreSavePoint(state.api, saveFile);
+  const problem = await restoreSavePoint(state.api, saveFile);
+  if (problem === undefined) {
+    const { projectId, made } = savePoint;
+    state.api.messages.send('save-points.restored', { projectId, made });
+  }
+  return problem;
 }
 
 // A deleted project's save points can never be restored, so they go too.

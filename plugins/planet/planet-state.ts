@@ -1,8 +1,10 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
 import { loadMemory, storeMemory } from './memory-storage';
 import { openDraftStorage } from './offline-drafts';
 import type { DraftStorage } from './offline-drafts';
 import { followPlanetAddress, goToBlocks, takeHomesEntry } from './planet-address';
+import { afterReplace, afterRestore } from './planet-memory';
 import type { PlanetMemory } from './planet-memory';
 import { makeSharedBlocks } from './shared-blocks';
 import type { SharedBlocks } from './shared-blocks';
@@ -113,11 +115,26 @@ function makePlanetState(): PlanetState {
 // Each start stops following the page's address when it ends.
 const addressStops = new WeakMap<PluginApi, () => void>();
 
+// Replace keeps the open project's id, so without this a moment of the new project would go to the old one's repo.
+function untrackWhenReplaced(api: PluginApi, planet: PlanetState): void {
+  api.messages.on('app.projectReplaced', ({ data }) => {
+    const id = isPlainObject(data) ? data.id : undefined;
+    if (typeof id === 'string') planet.remember((memory) => afterReplace(memory, id));
+  });
+  api.messages.on('save-points.restored', ({ data }) => {
+    if (!isPlainObject(data)) return;
+    const { projectId, made } = data;
+    if (typeof projectId !== 'string' || typeof made !== 'string') return;
+    planet.remember((memory) => afterRestore(memory, projectId, made));
+  });
+}
+
 /** Makes Planet's state as the plugin starts, in step with the page's address. */
 export function startPlanetState(api: PluginApi): void {
   const planet = makePlanetState();
   states.set(api, planet);
   addressStops.set(api, followPlanetAddress(planet));
+  untrackWhenReplaced(api, planet);
 }
 
 /** Stops following the page's address as the plugin stops. */

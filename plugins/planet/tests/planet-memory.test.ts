@@ -1,6 +1,13 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, test } from 'vitest';
-import { addMine, newMine, readMemory } from '../planet-memory';
+import {
+  addMine,
+  afterReplace,
+  afterRestore,
+  EMPTY_MEMORY,
+  newMine,
+  readMemory,
+} from '../planet-memory';
 import { repoNameFor } from '../tools/project-tasks';
 import { branchNameFor } from '../tools/offer-tasks';
 import { ADDRESS, storedMemory, TRACKED } from './show-planet';
@@ -24,7 +31,22 @@ test('what was kept is read field by field, and a project from before repos is l
     liked: ['a'],
     reported: [],
     hasSeenTutorial: false,
+    replaced: {},
   });
+});
+
+test('a save point from before a Replace ends tracking, since it holds the old project', () => {
+  const replaced = afterReplace(EMPTY_MEMORY, 'p1');
+  const memory = addMine(replaced, TRACKED);
+
+  expect(afterRestore(memory, 'p1', '2020-01-01T00:00:00.000Z').mine[0]?.project).toBeNull();
+  expect(afterRestore(memory, 'p1', '2999-01-01T00:00:00.000Z').mine[0]?.project).toBe('p1');
+});
+
+test('a save point of a project never replaced keeps it tracked', () => {
+  const memory = addMine(EMPTY_MEMORY, TRACKED);
+
+  expect(afterRestore(memory, 'p1', '2020-01-01T00:00:00.000Z')).toBe(memory);
 });
 
 test('a project waits offline with no owner key', () => {

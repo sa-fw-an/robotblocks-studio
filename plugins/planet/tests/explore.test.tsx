@@ -7,9 +7,10 @@ import {
   SAVE_BASE64,
   SAVE_BYTES,
   fakeServer,
-  projectWithId,
   showPlanet,
+  storeMemory,
   storedMemory,
+  TRACKED,
 } from './show-planet';
 
 afterEach(() => {
@@ -102,7 +103,6 @@ const REMIXED = {
     projectData: btoa(encodeURIComponent(JSON.stringify(SAVE_BASE64))),
   },
 };
-const WITH_BLOCKS = { ...projectWithId('p1'), stacks: [{ top: 'b1', x: 0, y: 0 }] };
 
 test('Remix makes a copy that is mine, opens it, and tracks it with credit to the original', async () => {
   const calls = fakeServer(REMIXED);
@@ -129,29 +129,62 @@ test('Remix makes a copy that is mine, opens it, and tracks it with credit to th
   });
 });
 
-test('a Remix that replaces a project with blocks tracks the open project', async () => {
-  fakeServer(REMIXED);
-  const { notify } = await showPlanet({ open: WITH_BLOCKS });
-
-  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
-
-  await vi.waitFor(() => {
-    expect(notify).toHaveBeenCalledWith(
-      expect.objectContaining({ words: expect.stringMatching(/open and tracked/) as string }),
-    );
-  });
-  expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'fork-rain', project: 'p1' }] });
-});
-
 test('a Remix merged into the open project is mine, but does not track that project', async () => {
   fakeServer(REMIXED);
-  const { openProject } = await showPlanet({ open: WITH_BLOCKS, isMerged: true });
+  const { openProject } = await showPlanet({ isMerged: true });
 
   fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
 
   await vi.waitFor(() => {
     expect(openProject).toHaveBeenCalled();
     expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'fork-rain', project: null }] });
+  });
+});
+
+const OPENABLE = { ...LIST, '/getProjectData': { content: SAVE_BASE64 } };
+
+test("opening someone else's project in place of mine stops tracking it, so no moment goes to my repo", async () => {
+  storeMemory({ mine: [TRACKED] });
+  fakeServer(OPENABLE);
+  const { notify } = await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(notify).toHaveBeenCalled();
+  });
+  expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'my-tune', project: null }] });
+});
+
+test("merging someone else's project into mine keeps tracking mine", async () => {
+  storeMemory({ mine: [TRACKED] });
+  fakeServer(OPENABLE);
+  const { notify } = await showPlanet({ isMerged: true });
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(notify).toHaveBeenCalled();
+  });
+  expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'my-tune', project: 'p1' }] });
+});
+
+test('opening my own project tracks it again, in place of the one that was open', async () => {
+  const rain = { ...TRACKED, repoName: 'rain-song', title: 'Rain song', project: null };
+  storeMemory({ mine: [TRACKED, rain] });
+  fakeServer(OPENABLE);
+  const { notify } = await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(notify).toHaveBeenCalled();
+  });
+  expect(storedMemory()).toMatchObject({
+    mine: [
+      { repoName: 'rain-song', project: 'p1' },
+      { repoName: 'my-tune', project: null },
+    ],
   });
 });
 

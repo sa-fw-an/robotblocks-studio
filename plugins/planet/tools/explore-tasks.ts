@@ -1,33 +1,24 @@
-import type { PluginApi } from '@rbs/plugin-api';
 import { fetchZip, reportProject } from '../explore-calls';
 import { addMine, newMine } from '../planet-memory';
 import { fetchSave, remixProject } from '../project-calls';
 import type { SharedProject } from '../read-projects';
 import { remixedToSave } from '../save-text';
-import { openFetched, openSaveFile } from './task-parts';
+import { openAndWatch, openFetched, openSaveFile, trackIfMine } from './task-parts';
 import type { TaskParts } from './task-parts';
 
 /** A project on Planet named by its repo and title, which is all opening and reporting need. */
 export type NamedProject = Pick<SharedProject, 'repoName' | 'title'>;
 
-/** Opens a project's newest version, just to look at it: it is not tracked. */
-export async function openTask({ api, server }: TaskParts, project: NamedProject) {
-  const problem = await openFetched(api, await fetchSave(server, project.repoName), project.title);
+/** Opens a project's newest version. One of mine is tracked again, so its next moments can be saved; anyone
+ * else's is just to look at. */
+export async function openTask(parts: TaskParts, project: NamedProject) {
+  const { api, server } = parts;
+  const save = await fetchSave(server, project.repoName);
+  const { problem, isReplaced } = await openAndWatch(api, () =>
+    openFetched(api, save, project.title),
+  );
+  if (isReplaced) trackIfMine(parts, project.repoName, null);
   return problem ?? 'done.opened';
-}
-
-// Replace puts the new project into the open one, which keeps its id, and Merge only adds to it. The app asks
-// keepers just before Replace, but not when there are no blocks to keep: then it always replaces.
-function watchForReplace(api: PluginApi) {
-  let isReplaced = api.program.read().stacks.length === 0;
-  const stop = api.files.beforeReplace(() => {
-    isReplaced = true;
-    return Promise.resolve();
-  });
-  return {
-    wasReplaced: () => isReplaced,
-    stop,
-  };
 }
 
 /** Remix: makes a copy of a project on Planet that is mine, opens it, and tracks it with credit to the
@@ -37,11 +28,11 @@ export async function remixTask(parts: TaskParts, project: NamedProject, withHis
   const source = { repoName: project.repoName, maker: '', withHistory };
   const answer = await remixProject(server, source);
   if (!answer.isOk) return answer.problem;
-  const watch = watchForReplace(api);
-  const problem = await openSaveFile(api, remixedToSave(answer.value.save), project.title);
-  watch.stop();
+  const { problem, isReplaced } = await openAndWatch(api, () =>
+    openSaveFile(api, remixedToSave(answer.value.save), project.title),
+  );
   // The copy is mine either way, so its owner key is kept even when nothing opened, or it merged.
-  const tracks = problem === undefined && watch.wasReplaced() ? api.program.read().id : null;
+  const tracks = problem === undefined && isReplaced ? api.program.read().id : null;
   const made = { ...answer.value, title: project.title };
   const credit = { repoName: project.repoName, title: project.title };
   planet.remember((memory) => addMine(memory, newMine(made, tracks, credit)));
