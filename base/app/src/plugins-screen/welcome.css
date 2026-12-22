@@ -164,6 +164,13 @@
   text-align: center;
 }
 
+/* A phone or tablet has no arrow keys to talk about. */
+@media (hover: none) {
+  .rbs-picker-help {
+    display: none;
+  }
+}
+
 @media (hover: hover) {
   .rbs-picker-card:hover {
     border-color: var(--rbs-border-strong);

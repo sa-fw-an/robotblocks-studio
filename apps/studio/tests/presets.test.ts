@@ -5,6 +5,7 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { catalog } from '../src/catalog';
+import { DEFAULT_PRESET_ID, findPreset } from '../src/presets/shipped-presets';
 import { startTestBase } from './test-base';
 
 const SHIPPED_PRESETS = ['starter', 'music', 'art', 'studio'];
@@ -31,6 +32,11 @@ test.each(SHIPPED_PRESETS)('the shipped %s preset file has its own id', (id) => 
 test.each(SHIPPED_PRESETS)('the shipped %s preset picks only plugins in the catalog', (id) => {
   const preset = readPresetFile(readShippedFile(id));
   expect(preset.plugins.filter((plugin) => !CATALOG_NAMES.includes(plugin))).toEqual([]);
+});
+
+test('the picker starts on Music, which Skip and a preset that is gone give too', () => {
+  expect(DEFAULT_PRESET_ID).toBe('music');
+  expect(findPreset('gone', []).id).toBe('music');
 });
 
 test('the Studio preset picks exactly the plugins in the catalog', () => {
