@@ -6,6 +6,7 @@
     "text": "#13201A",
     "muted": "#58655E",
     "accent": "#5257D8",
+    "selected": "#E8E8F5",
     "focus": "#5257D8",
     "error": "#9F392A",
     "warning": "#8A5B10",

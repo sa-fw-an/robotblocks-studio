@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { contrastRatio } from '../../src/themes/contrast';
 import { THEMES } from '../../src/themes/theme-list';
+import { lightTheme } from '../../src/themes/theme';
 import type { UiColorName } from '../../src/themes/theme';
 
 // Lines, icons and the focus ring need 3:1 against what is behind them (WCAG 1.4.11).
@@ -13,7 +14,7 @@ const BACKGROUNDS: UiColorName[] = ['bg', 'panel'];
 // The stage's backdrop is a colour name the stage paints behind its drawing, never a block, so no words sit on it.
 const NOT_BLOCKS = ['stage.backdrop'];
 
-function blockColors(table: Record<string, { fill: string }> | undefined) {
+function blockColors(table: Record<string, { fill: string; stroke: string }> | undefined) {
   return Object.entries(table ?? {}).filter(([colorName]) => !NOT_BLOCKS.includes(colorName));
 }
 
@@ -45,6 +46,11 @@ describe.each(Object.entries(THEMES))(
       expect(ratio).toBeGreaterThanOrEqual(BORDER_CONTRAST);
     });
 
+    test('words read well on a selected item', () => {
+      const ratio = contrastRatio(theme.ui.text, theme.ui.selected);
+      expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
+    });
+
     test.each(['success', 'error', 'accent'] as const)('words on a %s fill read well', (fill) => {
       const ratio = contrastRatio(theme.ui.textOnColor, theme.ui[fill]);
       expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
@@ -74,6 +80,27 @@ describe.each(Object.entries(THEMES))(
       if (theme.softBlocks === undefined) return;
       expect(Object.keys(theme.softBlocks)).toEqual(Object.keys(theme.blocks));
     });
+  },
+);
+
+test('in High contrast a selected item stands out from the panel', () => {
+  const { ui } = THEMES['high-contrast'] ?? lightTheme;
+  expect(contrastRatio(ui.selected, ui.panel)).toBeGreaterThan(2.9);
+});
+
+test('in High contrast Flow, Action and Boxes have a colour each, so nested blocks stay apart', () => {
+  const { blocks } = THEMES['high-contrast'] ?? lightTheme;
+  const fills = ['logic.flow', 'logic.action', 'logic.boxes'].map((name) => blocks[name]?.fill);
+  expect(new Set(fills).size).toBe(3);
+});
+
+const HIGH_CONTRAST_BLOCKS = blockColors(THEMES['high-contrast']?.blocks);
+test.each(HIGH_CONTRAST_BLOCKS)(
+  'in High contrast the outline of %s shows on its own colour and on the window',
+  (_colorName, { fill, stroke }) => {
+    const background = (THEMES['high-contrast'] ?? lightTheme).ui.bg;
+    expect(contrastRatio(stroke, fill)).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
+    expect(contrastRatio(stroke, background)).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
   },
 );
 

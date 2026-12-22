@@ -31,7 +31,7 @@
   /* Quiet surfaces mixed from the theme's colours, so Light, Dark and High contrast all get them. */
   --rbs-surface-sunken: color-mix(in srgb, var(--ui-text) 4%, var(--ui-panel));
   --rbs-surface-hover: color-mix(in srgb, var(--ui-text) 6%, transparent);
-  --rbs-surface-selected: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel));
+  --rbs-surface-selected: var(--ui-selected);
   --rbs-border-strong: color-mix(in srgb, var(--ui-text) 16%, var(--ui-border));
   /* The close shadow under a block. A dark theme takes its own shadow: one mixed from its light words would glow. */
   --rbs-block-shadow: light-dark(
