@@ -160,17 +160,6 @@
   height: 14px;
 }
 
-/* The tour's pictures draw a palette as a small block in its colour. */
-.rbs-family-shape {
-  display: block;
-  flex: none;
-  width: 33px;
-  height: 22px;
-  fill: var(--rbs-surface-sunken);
-  stroke: var(--rbs-border-strong);
-  stroke-width: 1.4;
-}
-
 /* In the side panel the header is a calm row on the panel's own colour. Its icon lines up with the search
    box's edge below (palette-tree.css pads the palettes 10 px). */
 .rbs-palette-bar .rbs-card-header {
