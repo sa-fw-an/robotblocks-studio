@@ -46,6 +46,7 @@ function ValueRow(props: DrawnGridProps): ReactNode {
             <button
               type="button"
               className="phrase-maker-value"
+              style={{ width: columnWidth(column, props.stretch) }}
               aria-pressed={isPicked(props.selection, 'column', columnIndex)}
               aria-label={fillWords(props.words('column'), { number: columnIndex + 1, value })}
               onClick={() => {

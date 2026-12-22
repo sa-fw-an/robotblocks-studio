@@ -26,13 +26,17 @@ A tool is a window a user opens from a tool block or the tools list.
    }
    ```
 
-2. List it in `main.ts`:
+2. List it in `main.ts`. `icon` names one of the base's icons, in `base/plugin-api/src/icons.tsx`. Pick one no
+   other tool or palette uses, or draw a new one there in the same line style:
 
    ```ts
    tools: [
      { name: 'view', title: 'wiggle.title', icon: 'table', view: WiggleView, minWidth: 320, minHeight: 200 },
    ],
    ```
+
+   The window opens as tall as your view needs, from `minHeight` up to the room in the workspace, until the user moves or
+   resizes it. So let the content set its own height, and set `minHeight` to the least that is still useful.
 
 3. To open it from a block, add a Start block with `trigger: 'tool'` and `tool: 'view'` on the `tools.tools` palette. See `plugins/status/` for a small real one.
 

@@ -190,7 +190,6 @@
       "saving": "Guardando…",
       "failed": "No guardado"
     },
-    "seed": "Semilla {seed}",
     "pieceFailed": "Esta parte dejó de funcionar",
     "pieceOff": "{label}: {why}",
     "openSettings": "Ajustes",
@@ -340,7 +339,16 @@
       "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
       "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo.",
       "search": "Buscar un ejemplo",
-      "noMatches": "Ningún ejemplo coincide con tu búsqueda."
+      "noMatches": "Ningún ejemplo coincide con tu búsqueda.",
+      "show": "Mostrar",
+      "groups": {
+        "all": "Todos",
+        "starters": "Para empezar",
+        "songs": "Canciones",
+        "sounds": "Ritmo y escalas",
+        "drawing": "Dibujo",
+        "games": "Juegos"
+      }
     },
     "openReport": {
       "label": "Lo que cambiamos al abrir",

@@ -12,6 +12,7 @@ import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
 import { useAnnounceHiddenBlocks, useShowBlocksForWork } from './hide-blocks';
 import { OpenMenu } from './menus';
+import { useOpenView } from './open-view';
 import { panToBlock } from './pan-zoom';
 import { findBox } from './find-box';
 import { findSpotPoint } from './spot-targets';
@@ -165,6 +166,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   const tree = useWorkspaceTree();
   const access = useAccess().state;
   useAutoScroll(editor);
+  useOpenView(editor);
   useFocusInView(editor);
   useAnnounceSelection(editor);
   useShowBlocksForWork(editor);

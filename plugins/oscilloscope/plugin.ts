@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'oscilloscope.title',
   description: 'oscilloscope.description',
-  icon: 'wave',
+  icon: 'scope',
   needs: ['tools', 'sound'],
   optionalNeeds: ['stage'],
   group: 'tools',

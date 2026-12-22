@@ -11,6 +11,8 @@ export type UiColorName =
   | 'text'
   | 'muted'
   | 'accent'
+  // Behind the chosen item of a list, the rail or a set of buttons.
+  | 'selected'
   | 'focus'
   | 'error'
   | 'warning'

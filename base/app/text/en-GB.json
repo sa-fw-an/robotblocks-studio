@@ -191,7 +191,6 @@
       "saving": "Saving…",
       "failed": "Not saved"
     },
-    "seed": "Seed {seed}",
     "pieceFailed": "This part stopped working",
     "pieceOff": "{label}: {why}",
     "openSettings": "Settings",

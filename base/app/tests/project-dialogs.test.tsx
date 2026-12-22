@@ -23,6 +23,9 @@ function makeExample(title: string, hasMissingBlocks: boolean): ExampleProject {
   const project = makeEmptyProject({ id: 'p_example', title, now: '', appVersion: '0.1.0' });
   return {
     title,
+    group: 'songs',
+    isStarter: false,
+    picture: undefined,
     hasMissingBlocks,
     read: () => Promise.resolve(JSON.stringify(project)),
     readAssetFile: () => Promise.resolve(undefined),
@@ -116,6 +119,48 @@ test('clicking an example twice opens only one copy', async () => {
     expect(program.read().title).toBe('Swim');
   });
   expect(readCount).toBe(1);
+});
+
+test('Examples shows the first picks, then each group, each example once', async () => {
+  const clap = makeExample('Clap', false);
+  await showWindow({
+    examples: [
+      { ...clap, title: 'Spiral', group: 'drawing' },
+      { ...clap, title: 'Swim', isStarter: true },
+      clap,
+    ],
+  });
+  const dialog = openExamples();
+
+  const headings = within(dialog).getAllByRole('heading', { level: 3 });
+  const cards = within(dialog).getAllByRole('listitem');
+
+  expect(headings.map((heading) => heading.textContent)).toEqual([
+    'Good first picks',
+    'Songs',
+    'Drawing',
+  ]);
+  expect(cards.map((card) => card.textContent)).toEqual(['Swim', 'Clap', 'Spiral']);
+});
+
+test('choosing a group in Examples shows only its cards, first picks too', async () => {
+  const swim = { ...makeExample('Swim', false), isStarter: true };
+  await showWindow({ examples: [swim, { ...swim, title: 'Spiral', group: 'drawing' }] });
+  const dialog = openExamples();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Songs' }));
+
+  const cards = within(dialog).getAllByRole('listitem');
+  expect(cards.map((card) => card.textContent)).toEqual(['Swim']);
+});
+
+test('an example card shows its picture, and the title alone names it', async () => {
+  const swim = { ...makeExample('Swim', false), picture: 'swim.webp' };
+  await showWindow({ examples: [swim] });
+
+  const card = within(openExamples()).getByRole('button', { name: 'Swim' });
+
+  expect(card.querySelector('img')?.getAttribute('src')).toBe('swim.webp');
 });
 
 test('Examples lists the examples A to Z, and its search box keeps only the matching ones', async () => {

@@ -63,3 +63,20 @@ test('the marks stay out of the Tab order but keep their names, since Ctrl+arrow
   expect(mark('step 1').tabIndex).toBe(-1);
   expect(mark('say hi').tabIndex).toBe(-1);
 });
+
+test('stacks beyond the same edge, side by side, share one mark, which shows the nearest first', async () => {
+  const neighbours = makeToyProject(
+    {
+      near: { name: 'toy.say', slots: { words: 'near' } },
+      far: { name: 'toy.say', slots: { words: 'far' } },
+    },
+    [
+      { top: 'far', x: 210, y: 4000 },
+      { top: 'near', x: 200, y: 900 },
+    ],
+  );
+  panALittle(await mountEditor(neighbours));
+
+  expect(mark('say near')).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Show the stack say far' })).toBeNull();
+});

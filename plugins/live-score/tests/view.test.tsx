@@ -269,6 +269,15 @@ test('the piano roll switch turns the staff into a roll, and an off-key pitch sa
   );
 });
 
+test('every view button shows its words beside its icon', async () => {
+  await showLiveScore();
+
+  const words = ['Staff', 'Piano roll', 'View', 'Edit', 'Separate parts', 'Condensed', 'Follow'];
+  for (const word of words) {
+    expect(screen.getByRole('button', { name: word }).textContent).toBe(word);
+  }
+});
+
 test('the Staff and Piano roll switch shows which view is on, and Staff brings the staff back', async () => {
   const liveScore = await showLiveScore();
   await liveScore.send(notePlayed());

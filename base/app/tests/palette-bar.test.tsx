@@ -328,10 +328,10 @@ test('Open every palette opens every plugin and palette, and Close every palette
   expect(within(paletteTree()).getAllByRole('treeitem')).toHaveLength(1);
 });
 
-test('a palette row shows a small block in the palette’s colour', async () => {
+test('a palette row shows its icon on a tile in the palette’s colour', async () => {
   await mountEditor(emptyProject);
 
-  const shape = row('Sums').querySelector('.rbs-family-shape');
-  expect(shape?.getAttribute('style')).toContain('var(--block-toy-sums-fill)');
+  const tile = row('Sums').querySelector('.rbs-palette-tile');
+  expect(tile?.getAttribute('style')).toContain('var(--block-toy-sums-fill)');
   expect(row('Sums').dataset.palette).toBe('toy.sums');
 });

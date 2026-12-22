@@ -192,7 +192,6 @@
       "saving": "Saving…",
       "failed": "Not saved"
     },
-    "seed": "Seed {seed}",
     "pieceFailed": "This part stopped working",
     "pieceOff": "{label}: {why}",
     "openSettings": "Settings",
@@ -342,7 +341,16 @@
       "missingBlocks": "Some of its blocks aren't in the app yet",
       "openFailed": "This example couldn't be opened. Check you're online, then try again.",
       "search": "Find an example",
-      "noMatches": "No examples match your search."
+      "noMatches": "No examples match your search.",
+      "show": "Show",
+      "groups": {
+        "all": "All",
+        "starters": "Good first picks",
+        "songs": "Songs",
+        "sounds": "Rhythm and scales",
+        "drawing": "Drawing",
+        "games": "Games"
+      }
     },
     "shortcuts": {
       "title": "Keyboard shortcuts",

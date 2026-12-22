@@ -30,7 +30,7 @@ function startReading(api: PluginApi, address: string | undefined): Promise<numb
 
 export default definePlugin({
   blocks: [returnToUrlBlock, linkInputBlock, openProjectBlock, openPaletteBlock],
-  palettes: [{ name: 'links', color: 'links', icon: 'globe' }],
+  palettes: [{ name: 'links', color: 'links', icon: 'link' }],
   colors,
   start(api) {
     const page = readPage();

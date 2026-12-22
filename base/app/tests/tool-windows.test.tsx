@@ -240,6 +240,19 @@ test('"maximize": maximize fills the workspace, and Ctrl+Shift+M brings it back'
   expect(dialog.dataset.maximized).toBeUndefined();
 });
 
+test('a window opens as tall as its tool needs, from its smallest height up to the room below it', async () => {
+  const shown = await showWithTools();
+
+  shown.open('sea.net');
+
+  const { style } = screen.getByRole('dialog', { name: 'Net' });
+  expect([style.height, style.minHeight, style.maxHeight]).toEqual([
+    '',
+    '120px',
+    'calc(100% - 32px)',
+  ]);
+});
+
 test('"positions remembered": Alt and arrow keys move the window, and its place is stored for this layout', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
@@ -248,12 +261,13 @@ test('"positions remembered": Alt and arrow keys move the window, and its place 
   const layer = byTarget('tool.sea.net').parentElement ?? document.body;
   Object.defineProperty(layer, 'clientWidth', { value: 1000 });
   Object.defineProperty(layer, 'clientHeight', { value: 700 });
+  Object.defineProperty(dialog, 'offsetHeight', { value: 250 });
 
   fireEvent.keyDown(dialog, { key: 'ArrowRight', altKey: true });
   fireEvent.keyDown(dialog, { key: 'ArrowDown', altKey: true, shiftKey: true });
 
   expect(shown.userSettings.read()['app.toolWindows.desktop']).toEqual({
-    'sea.net': { place: { x: 32, y: 16, width: 420, height: 336 } },
+    'sea.net': { place: { x: 32, y: 16, width: 420, height: 266 } },
   });
 });
 

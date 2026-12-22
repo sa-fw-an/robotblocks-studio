@@ -161,7 +161,6 @@
       "saving": "Salvataggio…",
       "failed": "Non salvato"
     },
-    "seed": "Seme {seed}",
     "pieceFailed": "Questa parte ha smesso di funzionare",
     "pieceOff": "{label}: {why}",
     "openSettings": "Impostazioni",
@@ -311,7 +310,16 @@
       "missingBlocks": "Alcuni dei suoi blocchi non sono ancora nell'app",
       "openFailed": "Non è stato possibile aprire questo esempio. Controlla di essere online, poi riprova.",
       "search": "Trova un esempio",
-      "noMatches": "Nessun esempio corrisponde alla tua ricerca."
+      "noMatches": "Nessun esempio corrisponde alla tua ricerca.",
+      "show": "Mostra",
+      "groups": {
+        "all": "Tutti",
+        "starters": "Per iniziare",
+        "songs": "Canzoni",
+        "sounds": "Ritmo e scale",
+        "drawing": "Disegno",
+        "games": "Giochi"
+      }
     },
     "shortcuts": {
       "title": "Scorciatoie da tastiera",

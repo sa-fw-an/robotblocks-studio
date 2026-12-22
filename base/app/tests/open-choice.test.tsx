@@ -20,6 +20,9 @@ function makeSwimExample(): ExampleProject {
   };
   return {
     title: 'Swim',
+    group: 'songs',
+    isStarter: false,
+    picture: undefined,
     hasMissingBlocks: false,
     read: () => Promise.resolve(JSON.stringify(project)),
     readAssetFile: () => Promise.resolve(undefined),

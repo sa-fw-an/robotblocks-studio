@@ -52,7 +52,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 
 | Word | Means | Don't say |
 |---|---|---|
-| **rail** | The thin column at the window's edge: a button for each palette, grouped by plugin, then Tools and Add. A palette and Tools open their part in the side panel. | sidebar, nav |
+| **rail** | The thin column at the window's edge: a button for each palette, with its icon on a tile in its colour, grouped by plugin, then Tools and Add. A palette and Tools open their part in the side panel. | sidebar, nav |
 | **Add menu** | The menu the rail's Add opens: More blocks, More tools, then what plugins add to the project, like a picture. More blocks and More tools show the plugins that are off in the side panel. On a phone, Add is at the foot of the Tools tab. | add panel |
 | **tools list** | Every tool the plugins add, in its tool group. The rail's Tools opens it in the side panel; on a phone it is the bottom bar's Tools tab. | tools menu |
 | **side panel** | The panel beside the workspace that the rail opens. It holds docked tool windows and lists. | drawer, sidebar |

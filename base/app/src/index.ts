@@ -36,7 +36,7 @@ export { makeToolStore } from './tools/tool-store';
 export type { ToolStore } from './tools/tool-store';
 export type { AppWindowProps } from './window/app-window-props';
 export type { PresetActions } from './window/PresetForms';
-export type { ExampleProject } from './window/ExamplesList';
+export type { ExampleGroup, ExampleProject } from './window/example-groups';
 export { readProjectInAddress } from './window/app-address';
 export { watchInstallOffer } from './window/install-offer';
 export type { InstallOffer } from './window/install-offer';

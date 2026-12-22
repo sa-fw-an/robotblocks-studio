@@ -1,6 +1,7 @@
 /* The Code tool. Colours come only from the theme's CSS variables. */
 
 .code-tool {
+  flex-shrink: 1;
   height: 100%;
 }
 
