@@ -51,7 +51,7 @@ Pitches are spelled by the key. A note of a seven-note scale keeps the letter th
 
 ## How time works
 
-Each thread keeps its place in the music as an exact fraction of whole notes. A note's start and end in seconds are worked out fresh from the start of the current tempo stretch, so long songs never drift. The note books its sounds at its start and waits until its end.
+Each thread keeps its place in the music as an exact fraction of whole notes. A note's start and end in seconds are worked out fresh from the start of the current tempo stretch, so long songs never drift. A `set-tempo`, `tempo-for` or `master-tempo` block changed while the program plays, in the editor or by the Tempo tool, is heard from the next note on (`follow-tempo.ts`). The note books its sounds at its start and waits until its end.
 
 A `tie` joins back-to-back notes with the same pitches into one long note. When back-to-back chords share only some pitches, it ties each pitch on its own: a shared pitch is struck once and held, sounding like the note that struck it, and the other pitches start fresh. Each chord is still told as its own note.
 

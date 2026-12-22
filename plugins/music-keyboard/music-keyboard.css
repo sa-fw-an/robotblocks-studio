@@ -196,8 +196,20 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .rbs-tool-body .music-keyboard-key {
-    transition:
-      background-color var(--rbs-motion-fast) var(--rbs-ease-out),
-      border-color var(--rbs-motion-fast) var(--rbs-ease-out);
+    transition: background-color var(--rbs-motion-fast) var(--rbs-ease-out);
   }
+}
+
+/* A recorded note's keys read as words, until pointed at: pressing them lets you play new ones. */
+.rbs-tool-body .music-keyboard-note-keys {
+  padding-inline: 0.25rem;
+  border-color: transparent;
+  background: transparent;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-tool-body .music-keyboard-note-keys[aria-pressed='true'] {
+  color: var(--ui-text);
+  border-color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
 }

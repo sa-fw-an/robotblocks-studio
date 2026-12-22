@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { pitchKey } from './tool-keys';
-import type { ToolKey } from './tool-keys';
-
-/** What a MIDI keyboard's keys do: the same as the on-screen keys. */
-export type KeyHands = {
-  pressKey: (key: ToolKey) => void;
-  releaseKey: (key: ToolKey) => void;
-};
+import type { KeyHands } from './tool-keys';
 
 /** Where Web MIDI is: missing (Safari, iPad), not asked yet, connected, or refused or with no device. */
 export type MidiState = 'missing' | 'ready' | 'connected' | 'unavailable';

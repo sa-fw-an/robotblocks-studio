@@ -22,7 +22,9 @@
   "status": {
     "ready": "Pịa Gwuo egwu ka ịnụ iti, ma ọ bụ kụọ ya.",
     "playing": "Na-akpọ. Gbanwee nwa oge ma nụ ya ozugbo.",
-    "made": "Emeela ngọngọ tọọ nwa oge. Wepu na-eweghachi ha."
+    "made": "Emeela ngọngọ tọọ nwa oge. Wepu na-eweghachi ha.",
+    "updated": "Emelitela ngọngọ nwa oge. Wepu na-eweghachi ya.",
+    "linked": "Ejikọrọ: nke a bụ nwa oge nke mmemme, ịgbanwe ya ebe a na-agbanwe ya ebe ahụ."
   },
   "names": {
     "largo": "Largo: nwayọọ nke ukwuu",
@@ -33,6 +35,12 @@
     "presto": "Presto: ọsọ nke ukwuu"
   },
   "steps": {
-    "makeTempo": "Mee ngọngọ nwa oge"
-  }
+    "makeTempo": "Mee ngọngọ nwa oge",
+    "changeTempo": "Gbanwee nwa oge"
+  },
+  "link": "Njikọ ozugbo na mmemme",
+  "linkHint": "Mgbanwe ebe a na-agbanwe ngọngọ nwa oge nke mmemme ozugbo, ọbụna mgbe ọ na-akpọ.",
+  "linkNeedsBlocks": "Buru ụzọ pịa Mee ngọngọ: njikọ chọrọ otu ngọngọ nwa oge na mmemme maka metronome ọ bụla.",
+  "keysHint": "Igodo: T na-akụ iti, Elu na Ala na-agbanwe nwa oge site na 1, ya na Shift otu ụzọ n'ụzọ iri.",
+  "updateBlocks": "Melite ngọngọ"
 }

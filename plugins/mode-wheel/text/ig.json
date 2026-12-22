@@ -99,5 +99,12 @@
     "meantone": "Meantone (ụda 12)",
     "meantone-third": "Meantone 1/3-comma (ụda 19)",
     "meantone-quarter": "Meantone 1/4-comma (ụda 21)"
-  }
+  },
+  "ownModes": "Ọnọdụ gị",
+  "saveOwn": "Chekwaa ọnọdụ",
+  "replaceOwn": "Dochie",
+  "noOwn": "Chekwaa ọnọdụ ebe a ka ị hụ ya ọzọ n'ọrụ ọ bụla na ihe nchọgharị a.",
+  "deleteOwn": "Hichapụ {name}",
+  "deletedOwn": "Ehichapụla {name}.",
+  "putBack": "Weghachi ya"
 }

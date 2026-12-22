@@ -22,7 +22,7 @@
   "splitNote": "Dividir a nota {number} em duas",
   "delete": "Excluir",
   "deleteNote": "Excluir a nota {number}",
-  "hint": "Toque as teclas para gravar notas. As teclas do computador de A até ; e de W até P também tocam.",
+  "hint": "Toque as teclas para gravar notas. As teclas do computador de A até ; e de W até P também tocam, e Z adiciona uma pausa.",
   "midi": {
     "ready": "Conectar MIDI",
     "connected": "MIDI conectado",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Bateria",
     "add": "Adicionar a tecla"
-  }
+  },
+  "instrument": "Instrumento",
+  "restKey": "Adicionar pausa",
+  "changeKeys": "tocar novas teclas para a nota {number}",
+  "replaceHint": "Toque a nova tecla ou o novo acorde para a nota {number}. Escape deixa como está.",
+  "updated": "Os blocos de notas foram atualizados. Desfazer volta atrás.",
+  "updateBlocks": "Atualizar blocos"
 }

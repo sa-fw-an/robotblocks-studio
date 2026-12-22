@@ -22,7 +22,7 @@
   "splitNote": "音符 {number} を 2 つに分ける",
   "delete": "消す",
   "deleteNote": "音符 {number} を消す",
-  "hint": "けんばんを弾いて音符を記録しよう。パソコンの A から ; と W から P のキーでも弾けます。",
+  "hint": "けんばんを弾いて音符を記録しよう。パソコンの A から ; と W から P のキーでも弾けて、Z で休符が入ります。",
   "midi": {
     "ready": "MIDI をつなぐ",
     "connected": "MIDI がつながりました",
@@ -55,5 +55,11 @@
     "hertz": "ヘルツ",
     "drum": "ドラム",
     "add": "このキーを追加"
-  }
+  },
+  "instrument": "楽器",
+  "restKey": "休符を入れる",
+  "changeKeys": "音符 {number} の新しいけんばんを弾く",
+  "replaceHint": "音符 {number} の新しい音か和音を弾いてください。Escape で元のままにします。",
+  "updated": "音符のブロックを更新しました。「１つもどす」で元に戻せます。",
+  "updateBlocks": "ブロックを更新"
 }

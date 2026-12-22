@@ -446,6 +446,10 @@
           "keys": "Shift+Space",
           "action": "মঞ্চকে পুরো পর্দা জুড়ে দেখাও, বা তার জানালায় ফিরিয়ে দাও"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "কোনো টুলের উইন্ডোতে: টুল বাজাও বা থামাও"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "দৃশ্য ওপরে বা নিচে সরাও"

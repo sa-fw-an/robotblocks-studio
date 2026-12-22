@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}：強拍是 {beats}",
     "noStrong": "{sign}：沒有強拍",
-    "made": "已做成拍號積木。按復原就能拿回來。"
+    "made": "已做成拍號積木。按復原就能拿回來。",
+    "updated": "已更新拍號積木。按復原就能變回來。"
   },
   "more": "更多動作",
   "reset": "回到工具積木的拍號",
   "steps": {
     "makeMeter": "做成拍號積木"
-  }
+  },
+  "updateBlocks": "更新積木"
 }

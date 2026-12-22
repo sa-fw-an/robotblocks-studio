@@ -182,5 +182,6 @@
   "more": "More actions",
   "status": "{key}: {placed} of {beats} beats hold a chord",
   "playingStatus": "Playing bar {bar}, beat {beat}",
-  "made": "Made the chord blocks. Undo takes them back."
+  "made": "Made the chord blocks. Undo takes them back.",
+  "cutOff": "Chords that no longer fit: {count}. They are kept, and come back with more beats or bars."
 }

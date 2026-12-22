@@ -446,6 +446,10 @@
           "keys": "Umschalt+Leertaste",
           "action": "Die Bühne füllt den Bildschirm, oder sie geht zurück in ihr Fenster"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Im Fenster eines Werkzeugs: das Werkzeug spielen oder anhalten"
+        },
         "pageUpDown": {
           "keys": "Bild↑, Bild↓",
           "action": "Die Ansicht nach oben oder unten verschieben"

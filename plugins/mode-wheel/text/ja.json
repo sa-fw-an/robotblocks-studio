@@ -99,5 +99,12 @@
     "meantone": "中全音律（12音）",
     "meantone-third": "1/3コンマ中全音律（19音）",
     "meantone-quarter": "1/4コンマ中全音律（21音）"
-  }
+  },
+  "ownModes": "自分のモード",
+  "saveOwn": "モードを保存",
+  "replaceOwn": "置きかえる",
+  "noOwn": "ここにモードを保存すると、このブラウザのどのプロジェクトでも使えます。",
+  "deleteOwn": "{name} を削除",
+  "deletedOwn": "{name} を削除しました。",
+  "putBack": "元に戻す"
 }

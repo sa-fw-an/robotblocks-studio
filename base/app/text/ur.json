@@ -446,6 +446,10 @@
           "keys": "Shift+Space",
           "action": "اسٹیج کو پوری اسکرین پر دکھائیں، یا اسے اس کی کھڑکی میں واپس لائیں"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "کسی ٹول کی ونڈو میں: ٹول چلائیں یا روکیں"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "منظر اوپر یا نیچے ہلائیں"

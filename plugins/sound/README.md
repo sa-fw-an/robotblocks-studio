@@ -17,7 +17,7 @@ Nothing.
 - `sound`: add and list instruments, load them, book notes and hits, set the master volume, and silence everything. Types in `services.ts`.
   Previews play at once, outside any run: `playNow` and `hitNow` for a set length, and `holdNow` for a
   note that sounds until `releaseNow(channel)` lets go of its channel, like a key held down (at
-  most 30 s). Before its instrument has loaded, a held note plays a short 0.5 s preview instead,
+  most 30 s). `bendNow(channel, hz)` slides a held note to another pitch without starting it again. Before its instrument has loaded, a held note plays a short 0.5 s preview instead,
   so a release can never come before the sound.
   A tool's Play uses `playPreview(steps, showStep)`: once the steps' instruments are ready, it
   books every step on the sound clock (`preview.ts`), so the preview keeps time however busy the

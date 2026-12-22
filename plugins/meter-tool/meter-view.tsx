@@ -9,10 +9,11 @@ import {
 } from '@rbs/plugin-api';
 import type { Fraction, PluginApi, ToolProps } from '@rbs/plugin-api';
 import { BeatButtons, MeterSign, timeSignature } from './meter-beats';
-import { makeMeterBlocks, readSetupMeter } from './meter-blocks';
 import { MOST_BEATS, makeMeter } from './meter-model';
 import type { ToolMeter } from './meter-model';
 import { useMeterPlayer } from './use-meter-player';
+import { useMeterTool } from './use-meter-tool';
+import type { Made } from './use-meter-tool';
 import './meter-tool.css';
 
 // The beat values most meters use, one press away; the boxes still take any other.
@@ -116,9 +117,9 @@ function MeterFields({ api, meter, change }: MeterProps): ReactNode {
   );
 }
 
-function statusWords(api: PluginApi, meter: ToolMeter, isMade: boolean): string {
+function statusWords(api: PluginApi, meter: ToolMeter, made: Made): string {
   const find = (key: string) => api.text.find(key);
-  if (isMade) return find('status.made');
+  if (made !== undefined) return find(`status.${made}`);
   const { top, bottom } = timeSignature(meter);
   const sign = `${top}/${bottom}`;
   if (meter.strongBeats.length === 0) return find('status.noStrong').replace('{sign}', sign);
@@ -127,37 +128,11 @@ function statusWords(api: PluginApi, meter: ToolMeter, isMade: boolean): string 
     .replace('{beats}', meter.strongBeats.join(', '));
 }
 
-// The meter being changed, and what the bar's actions do to it.
-function useMeterTool({ api, toolWindow }: ToolProps) {
-  const [meter, setMeter] = useState(() => readSetupMeter(api, toolWindow.openedFrom));
-  const [isMade, setIsMade] = useState(false);
-  const change = (changed: ToolMeter) => {
-    setMeter(changed);
-    setIsMade(false);
-    toolWindow.setUnsavedWork(true);
-  };
-  return {
-    meter,
-    isMade,
-    change,
-    // Back to the meter the tool block holds, as when the tool opened.
-    reset: () => {
-      change(readSetupMeter(api, toolWindow.openedFrom));
-      toolWindow.setUnsavedWork(false);
-    },
-    makeBlocks: () => {
-      makeMeterBlocks(api, meter, toolWindow.openedFrom);
-      toolWindow.setUnsavedWork(false);
-      setIsMade(true);
-    },
-  };
-}
-
 /** The Meter tool: how many beats in a bar, the beat value, and which beats are strong, to hear and write as blocks. */
 export function MeterView(props: ToolProps): ReactNode {
   const { api } = props;
   const find = (key: string) => api.text.find(key);
-  const { meter, isMade, change, reset, makeBlocks } = useMeterTool(props);
+  const { meter, made, isUpdate, change, reset, makeBlocks } = useMeterTool(props);
   const [isPlaying, setIsPlaying] = useState(false);
   const playingBeat = useMeterPlayer(api, meter, isPlaying);
   const togglePlay = () => {
@@ -172,7 +147,14 @@ export function MeterView(props: ToolProps): ReactNode {
           icon: isPlaying ? 'stop' : 'play',
           act: togglePlay,
         }}
-        others={[{ name: 'make', label: find('makeBlocks'), icon: 'blocks', act: makeBlocks }]}
+        others={[
+          {
+            name: 'make',
+            label: find(isUpdate ? 'updateBlocks' : 'makeBlocks'),
+            icon: 'blocks',
+            act: makeBlocks,
+          },
+        ]}
         more={{
           label: find('more'),
           items: [{ name: 'reset', label: find('reset'), icon: 'undo', act: reset }],
@@ -183,7 +165,7 @@ export function MeterView(props: ToolProps): ReactNode {
         <BeatButtons api={api} meter={meter} change={change} playingBeat={playingBeat} />
         <p className="meter-tool-hint">{find('hint')}</p>
       </div>
-      <ToolStatusLine words={statusWords(api, meter, isMade)} />
+      <ToolStatusLine words={statusWords(api, meter, made)} />
     </div>
   );
 }

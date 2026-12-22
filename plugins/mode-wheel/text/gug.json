@@ -99,5 +99,12 @@
     "meantone": "Mesotónica (12 nota)",
     "meantone-third": "Mesotónica 1/3 coma (19 nota)",
     "meantone-quarter": "Mesotónica 1/4 coma (21 nota)"
-  }
+  },
+  "ownModes": "Ne modo kuéra",
+  "saveOwn": "Eñongatu modo",
+  "replaceOwn": "Emyengovia",
+  "noOwn": "Eñongatu ápe peteĩ modo rejuhu jey hag̃ua opaite apopy ko kundahápe.",
+  "deleteOwn": "Embogue {name}",
+  "deletedOwn": "Oñembogue {name}.",
+  "putBack": "Emoĩ jey"
 }

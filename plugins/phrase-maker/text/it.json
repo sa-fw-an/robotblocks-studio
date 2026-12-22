@@ -90,7 +90,8 @@
     "showLyrics": "Mostra il testo",
     "hideLyrics": "Nascondi il testo",
     "status": "Righe: {rows} · note: {notes} · segnate: {marked}",
-    "playingStatus": "Sto suonando la nota {number} di {notes}"
+    "playingStatus": "Sto suonando la nota {number} di {notes}",
+    "hint": "Trascina sulle caselle per dipingere; con il dito, prima tieni premuto. Trascina la fine di una nota per allungarla."
   },
   "steps": {
     "save": "Salva la frase come azione",

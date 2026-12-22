@@ -1,8 +1,9 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi, ToolDefinition, ToolWindow, ToolWindowMode } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import type { ProjectSource } from '../project-source';
 import { fillWords } from '../window/language-files';
 import type { UserSettings } from '../window/user-settings';
 import { ToolBoundary } from './ToolBoundary';
@@ -10,10 +11,9 @@ import { ToolHeader } from './ToolHeader';
 import { toolSavedSetting } from './tool-place';
 import type { ToolMemory, ToolPlace } from './tool-place';
 import type { OpenTool, ToolStore } from './tool-store';
-import { useToolFrame } from './use-tool-frame';
+import { focusTool, useToolFrame } from './use-tool-frame';
 import { moveWindow, resizeWindow } from './use-tool-moves';
-import { makeWorkKeeper } from './work-keeper';
-import type { WorkKeeper } from './work-keeper';
+import { useToolWork } from './use-tool-work';
 
 /** What every tool window needs from the App. */
 export type ToolFrameParts = {
@@ -22,6 +22,7 @@ export type ToolFrameParts = {
   userSettings: UserSettings;
   // Copies what a bug report needs about a tool that stopped working.
   copyErrorDetails: (error: unknown) => void;
+  project: ProjectSource;
 };
 
 /** One open tool, ready to show: its window, its definition and its plugin's api. */
@@ -44,18 +45,18 @@ type ToolFrameProps = ToolFrameParts & {
 type Frame = ReturnType<typeof useToolFrame>;
 
 // What the tool's view may do with its own window.
-function makeToolWindow(props: ToolFrameProps, keeper: WorkKeeper): ToolWindow {
+function makeToolWindow(
+  props: ToolFrameProps,
+  { savedWork, saveWork }: Pick<ToolWindow, 'savedWork' | 'saveWork'>,
+): ToolWindow {
   const { store, userSettings, shown } = props;
   const { tool, openedFrom } = shown.open;
-  const place = { project: shown.api.program.read().id, from: openedFrom ?? '' };
   return {
     openedFrom,
     saved: userSettings.read()[toolSavedSetting(tool)],
     save: (value) => void userSettings.change(toolSavedSetting(tool), value),
-    savedWork: keeper.read(place),
-    saveWork: (value) => {
-      keeper.save(place, value);
-    },
+    savedWork,
+    saveWork,
     setUnsavedWork: (hasUnsavedWork) => {
       store.setUnsavedWork(tool, hasUnsavedWork);
     },
@@ -96,28 +97,32 @@ function CloseQuestion({ store, findText, shown }: ToolFrameProps): ReactNode {
   );
 }
 
-// Work waiting to be written is written when the window closes or the page hides, so none is lost.
-function useWorkKeeper(props: ToolFrameProps): WorkKeeper {
-  const [keeper] = useState(() => makeWorkKeeper(props.userSettings, props.shown.open.tool));
-  useEffect(() => {
-    window.addEventListener('pagehide', keeper.write);
-    return () => {
-      window.removeEventListener('pagehide', keeper.write);
-      keeper.write();
-    };
-  }, [keeper]);
-  return keeper;
-}
-
 function ToolBody(props: ToolFrameProps): ReactNode {
   const { findText, shown } = props;
   const View = shown.definition.view;
-  const keeper = useWorkKeeper(props);
+  const body = useRef<HTMLDivElement>(null);
+  const { tool, openedFrom } = shown.open;
+  const work = useToolWork({
+    ...props,
+    place: { tool, openedFrom },
+    label: shown.definition.title,
+    forgetBlock: () => {
+      props.store.forgetBlock(tool);
+    },
+  });
+  // Drawing the tool again takes away what had focus, so the window takes it, and its keys go on working.
+  useEffect(() => {
+    const focused = document.activeElement;
+    const isFocusLost = focused === document.body || !document.body.contains(focused);
+    if (work.changes === 0 || !isFocusLost) return;
+    const frame = body.current?.closest<HTMLElement>('.rbs-tool-window');
+    if (frame) focusTool(frame);
+  }, [work.changes]);
   return (
-    <div className="rbs-tool-body">
-      {/* A new key each time a tool block opens it, so the tool is drawn fresh and reads its block again. */}
+    <div ref={body} className="rbs-tool-body">
+      {/* A new key each time a tool block opens it, or undo changes its work, so the tool is drawn fresh. */}
       <ToolBoundary
-        key={shown.open.openCount}
+        key={`${String(shown.open.openCount)} ${String(work.changes)}`}
         failedWords={findText('window.tools.stopped')}
         closeWords={findText('window.tools.close')}
         reopenWords={findText('window.tools.reopen')}
@@ -127,7 +132,7 @@ function ToolBody(props: ToolFrameProps): ReactNode {
           props.store.askToClose(shown.open.tool);
         }}
       >
-        <View api={shown.api} toolWindow={makeToolWindow(props, keeper)} />
+        <View api={shown.api} toolWindow={makeToolWindow(props, work)} />
       </ToolBoundary>
     </div>
   );
@@ -198,6 +203,7 @@ export function ToolFrame(props: ToolFrameProps): ReactNode {
       tabIndex={-1}
       hidden={props.isHidden}
       style={frameStyle(props, frame)}
+      onKeyDownCapture={frame.hearPlayKey}
       onKeyDown={frame.hearKey}
       onPointerDown={() => {
         store.bringToFront(tool);

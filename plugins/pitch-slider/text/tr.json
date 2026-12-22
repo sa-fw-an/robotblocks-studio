@@ -9,7 +9,7 @@
     "help": "Perde kaydırıcı'yı açmak için tıkla. İçindeki her hertz bloğu, frekansının bir oktav altından bir oktav üstüne kadar giden bir kaydırıcı verir."
   },
   "save": "Eylem olarak kaydet",
-  "hint": "Bir kaydırıcıyı sürükle ya da yarım ton taşımak için ok tuşlarını kullan (bir oktav için Shift).",
+  "hint": "Bir kaydırıcıyı sürükle ya da ok tuşlarını kullan (bir oktav için Shift).",
   "slider": "{number}. kaydırıcı",
   "hertz": "{hertz} Hz",
   "moveUp": "Yukarı taşı",
@@ -17,11 +17,30 @@
   "reset": "Sıfırla",
   "actionName": "kaydırıcı",
   "steps": {
-    "save": "Kaydırıcıları eylem olarak kaydet"
+    "save": "Kaydırıcıları eylem olarak kaydet",
+    "makeSlides": "Kaydedilen kaydırmalardan blok yap"
   },
   "toolDescription": "İstediğin perdeyi bulmak için kaydır",
   "play": "Çal",
   "stop": "Durdur",
   "playingStatus": "{number}. kaydırıcı çalıyor",
-  "made": "Perde kaydırıcı eylemi yapıldı. Geri Al onu kaldırır."
+  "made": "Perde kaydırıcı eylemi yapıldı. Geri Al onu kaldırır.",
+  "record": "Kaydet",
+  "stopRecording": "Kaydı durdur",
+  "recording": "Kaydediliyor. Bir kaydırıcıyı sürükle, sus için bırak.",
+  "recorded": "Kaydedilen kaydırmalar",
+  "playRecording": "Kaydı çal",
+  "playingRecording": "Kaydedilen kaydırmalar çalıyor",
+  "deleteRecording": "Sil",
+  "stepSize": "Adım boyu",
+  "stepSizes": {
+    "12": "Yarım ton",
+    "24": "Çeyrek ton",
+    "120": "10 sent",
+    "1200": "1 sent"
+  },
+  "slidesMade": "Kaydırmaların blokları yapıldı. Geri Al onları kaldırır.",
+  "slidesUpdated": "Kaydırmaların blokları güncellendi. Geri Al eski haline döndürür.",
+  "updateBlocks": "Blokları güncelle",
+  "makeBlocks": "Blok yap"
 }

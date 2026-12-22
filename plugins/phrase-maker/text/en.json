@@ -91,7 +91,8 @@
     "showLyrics": "Show lyrics",
     "hideLyrics": "Hide lyrics",
     "status": "{rows} rows · {notes} notes · {marked} marked",
-    "playingStatus": "Playing note {number} of {notes}"
+    "playingStatus": "Playing note {number} of {notes}",
+    "hint": "Drag across the cells to paint; with a finger, hold first. Drag a note's end to make it longer."
   },
   "steps": {
     "save": "Save the phrase as an action",

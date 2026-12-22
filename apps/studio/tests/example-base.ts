@@ -71,6 +71,7 @@ function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
     silence: () => undefined,
     stopInstrument: () => undefined,
     holdNow: () => undefined,
+    bendNow: () => undefined,
     releaseNow: () => undefined,
     playPreview: () => () => undefined,
   };

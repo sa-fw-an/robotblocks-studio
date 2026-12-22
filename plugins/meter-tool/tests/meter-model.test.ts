@@ -70,7 +70,7 @@ test('a set-meter block gives the starting meter; none gives 4/4', () => {
 });
 
 test('the blocks are set-meter, then an on-strong-beat for each strong beat', () => {
-  expect(meterBlocks(makeMeter(6, EIGHTH))).toEqual([
+  expect(meterBlocks(makeMeter(6, EIGHTH), [])).toEqual([
     { name: 'music.set-meter', slots: { beats: 6, value: '1/8' } },
     { name: 'music.on-strong-beat', slots: { beat: 1, action: 'action' } },
     { name: 'music.on-strong-beat', slots: { beat: 4, action: 'action' } },
@@ -83,12 +83,12 @@ test('2 beats of 3/8, 3/4 and 6/8 each come back from set-meter to set-meter unc
     { beats: 3, value: '1/4' },
     { beats: 6, value: '1/8' },
   ]) {
-    expect(meterBlocks(readSetMeter(slots))[0]?.slots).toEqual(slots);
+    expect(meterBlocks(readSetMeter(slots), [])[0]?.slots).toEqual(slots);
   }
 });
 
 test('a whole beat value is written as a number, as a note value slot saves it', () => {
-  expect(meterBlocks(makeMeter(2, { top: 2, bottom: 2 }))[0]?.slots).toEqual({
+  expect(meterBlocks(makeMeter(2, { top: 2, bottom: 2 }), [])[0]?.slots).toEqual({
     beats: 2,
     value: 1,
   });
@@ -110,12 +110,12 @@ test('rare meters come back from set-meter to set-meter unchanged: 5/8, 7/8, 12/
     { beats: 9, value: '1/16' },
     { beats: 1, value: '1/4' },
   ]) {
-    expect(meterBlocks(readSetMeter(slots))[0]?.slots).toEqual(slots);
+    expect(meterBlocks(readSetMeter(slots), [])[0]?.slots).toEqual(slots);
   }
 });
 
 test('a cut-time beat saved as the number 0.5 reads as 1/2 and is written back as 1/2', () => {
-  expect(meterBlocks(readSetMeter({ beats: 2, value: 0.5 }))[0]?.slots).toEqual({
+  expect(meterBlocks(readSetMeter({ beats: 2, value: 0.5 }), [])[0]?.slots).toEqual({
     beats: 2,
     value: '1/2',
   });

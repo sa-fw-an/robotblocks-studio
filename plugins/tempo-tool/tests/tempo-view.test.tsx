@@ -31,13 +31,34 @@ test('with no tempo blocks there is one metronome at 90', async () => {
   expect(screen.queryByRole('group', { name: 'Metronome 2' })).toBeNull();
 });
 
-test('Faster speeds a metronome up by a tenth and marks unsaved work', async () => {
+test('Faster speeds a metronome up by a tenth and keeps it in the project', async () => {
   const record = await showTempo();
 
   fireEvent.click(screen.getByRole('button', { name: 'Faster' }));
 
   expect(tempoOf('Metronome 1')).toBe('99');
-  expect(record.unsavedWork).toEqual([true]);
+  expect(record.kept).toEqual([
+    {
+      metronomes: [{ bpm: 99, beatValue: '1/4' }],
+      setup: [{ bpm: 90, beatValue: '1/4' }],
+      made: [],
+      isLinked: false,
+    },
+  ]);
+});
+
+test('the tempos kept in the project come back, until the tempo blocks change', async () => {
+  const kept = {
+    metronomes: [{ bpm: 99, beatValue: '1/4' }],
+    setup: [{ bpm: 90, beatValue: '1/4' }],
+  };
+
+  await showTempo([], kept);
+  expect(tempoOf('Metronome 1')).toBe('99');
+  cleanup();
+  await showTempo(TWO_TEMPO_BLOCKS, kept);
+
+  expect(tempoOf('Metronome 1')).toBe('120');
 });
 
 test("the metronome's track rounds its corners like the window's controls", async () => {

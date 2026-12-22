@@ -82,6 +82,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **Replace** | Opening an example, a file or a Planet project in place of the open one. It goes into the open project, which keeps its id and its one card in My Projects; a save point keeps the old blocks first. Only New project (and Duplicate) adds a card. | overwrite |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |
+| **work** | What a person makes in a tool, like the cells marked in Phrase maker. It is kept in the project for the tool block that opened the tool. | state |
 | **save point** | A named copy of the whole project, kept in this browser, to restore later. | snapshot, commit (a **version** is Planet's) |
 | **asset** | A sound or picture file in a project. | attachment |
 | **upgrade step** | Code that turns a plugin's old saved data into today's form. | migration |

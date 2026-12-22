@@ -16,6 +16,8 @@ export type ProjectSource = {
   apply(step: EditStep): void;
   undo(): void;
   redo(): void;
+  /** Starts a visit to a tool. The function it gives back joins the visit's steps with this label into one undo step. */
+  startVisit(label: string): () => void;
   canUndo(): boolean;
   canRedo(): boolean;
 };
@@ -56,6 +58,7 @@ export function connectProgram(
     redo: () => {
       program.redo();
     },
+    startVisit: (label) => program.startVisit(label),
     canUndo: () => program.canUndo(),
     canRedo: () => program.canRedo(),
   };

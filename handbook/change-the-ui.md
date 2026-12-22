@@ -38,21 +38,28 @@ A tool is a window a user opens from a tool block or the tools list.
 
    `toolWindow.openedFrom` is the tool block it was opened from. Each click on a tool block draws the view fresh, so reading it once when the view starts is enough. If the tool has unsaved work, the window asks before it starts again.
 
-To keep work in this browser after the window closes, use `toolWindow`:
+To keep work after the window closes, use `toolWindow`:
 
-- `saveWork(value)` keeps a plain value for the tool block that opened the window, in this
-  project. `savedWork` gives it back when the window opens again from that block. The newest 20
-  are kept. Check `savedWork` before you use it: it may be old or broken. See
-  `plugins/arpeggio/saved-marks.ts`.
-  Call `saveWork` only after the user changes something, never when the window opens, so
-  opening many tool blocks can't push out real work. See `plugins/arpeggio/use-arpeggio.ts`.
-  You may call it on every click: the window writes the newest work at most once a second, and
-  at once when it closes or the page hides.
-- `save(value)` and `saved` keep one value for the whole tool, like a size it was set to.
+- `saveWork(value)` keeps a plain value in the project, for the tool block that opened the window
+  (or for the tool itself, when it was opened from the tools list). `savedWork` gives it back when
+  the window opens again. Check `savedWork` before you use it: it comes from a project file, so it
+  may be old or broken. If the blocks inside the tool block set the tool up, keep that setup with
+  the work, and start again from the block when it has changed. See
+  `plugins/tempo-tool/saved-metronomes.ts`.
+  Call `saveWork` only after the user changes something, never when the window opens, so looking at
+  a tool never changes the project. See `plugins/arpeggio/use-arpeggio.ts`.
+  Each call is an edit step, so you may call it on every click. Calls within half a second of each
+  other are one undo step, so a drag is too. Undo and Redo draw an open tool again with the work of
+  that moment, and closing the tool joins its steps into one: a single Undo then takes the whole
+  visit back.
+  When a button also writes blocks, pass its edit step: `saveWork(value, step)`. Both are then one
+  undo step. See the `tools` service's `writeAgainStep` in `plugins/tools/README.md`.
+- `save(value)` and `saved` keep one value for the whole tool in this browser, like a size it was
+  set to. It is never kept in the project.
 
-Neither is ever kept in the project.
+A tool that hears keys anywhere in its window, like letters that play, marks its outer element with `data-tool-keys` and `tabIndex={-1}`. The window then gives it the focus when it opens, so its keys work at once. See `plugins/tempo-tool/tempo-view.tsx`.
 
-`toolWindow.setUnsavedWork(true)` marks work not yet written as blocks, so closing the window asks first. `toolWindow.close()` closes the window from the tool itself, like a **Done** button, and asks first in the same way.
+`toolWindow.setUnsavedWork(true)` marks work that nothing keeps, so closing the window asks first. A tool that calls `saveWork` doesn't need it. `toolWindow.close()` closes the window from the tool itself, like a **Done** button, and asks first in the same way.
 
 A tool reaches the rest of the window through `api.tools`:
 
@@ -107,7 +114,7 @@ Every button, box and dropdown in a tool window is already compact and in the th
 
 Every tool window follows one layout, the **tool recipe**, so a learner who knows one tool knows them all:
 
-1. An action bar on top. It has exactly one main action, first, like **Play**. Other actions follow it. Less used ones go in the ⋯ menu at the end.
+1. An action bar on top. It has exactly one main action, first, like **Play**. Other actions follow it. Less used ones go in the ⋯ menu at the end, which stays on the first row. On a phone, Undo in the bar shows only its icon.
 2. The work in the middle. It fills the window and reflows when the window is narrow or docked.
 3. A status line at the foot that says how things went.
 
@@ -117,7 +124,7 @@ The parts come from `@rbs/plugin-api`. They take your words as props, so every w
 
 | Part | What it draws |
 |---|---|
-| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu |
+| `ToolActions` | the action bar: `main` (one action), `others`, and `more` for the ⋯ menu. A button with the `play` or `stop` icon also gets Alt+Enter, from anywhere in the tool's window, and its tip says so |
 | `ToolMoreMenu` | the ⋯ button and its menu. Arrows and Home and End move, Escape closes, and focus goes back to the button |
 | `ToolChoices` | a row of chips to pick one of a few choices. The chosen chip is `aria-pressed` and gets a soft accent fill |
 | `ToolStatusLine` | the status line. Screen readers say each change when they are free; `isProblem` shows it in the error colour |

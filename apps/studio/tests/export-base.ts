@@ -49,6 +49,7 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
         silence: () => undefined,
         stopInstrument: () => undefined,
         holdNow: () => undefined,
+        bendNow: () => undefined,
         releaseNow: () => undefined,
         playPreview: () => () => undefined,
       };

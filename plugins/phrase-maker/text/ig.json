@@ -90,7 +90,8 @@
     "showLyrics": "Gosi okwu egwu",
     "hideLyrics": "Zoo okwu egwu",
     "status": "Ahịrị {rows} · ndetu {notes} · e kara akara {marked}",
-    "playingStatus": "Na-akpọ ndetu {number} n'ime {notes}"
+    "playingStatus": "Na-akpọ ndetu {number} n'ime {notes}",
+    "hint": "Dọkpụrụ n'elu igbe ka ịcha ha; jiri mkpịsị aka, buru ụzọ jide. Dọkpụrụ njedebe ndetu ka ọ dị ogologo."
   },
   "steps": {
     "save": "Chekwa ahịrịokwu egwu dị ka edinam",

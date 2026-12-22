@@ -15,7 +15,7 @@ export function rulersToSave(rulers: readonly Ruler[]): PlainValue {
   };
 }
 
-// Kept data comes back from the user's settings, so each part is checked before it is used.
+// Kept data comes from a project file, so each part is checked before it is used.
 function readCell(saved: PlainValue): RulerCell | undefined {
   if (!isPlainObject(saved) || typeof saved.value !== 'string') return undefined;
   if (typeof saved.isRest !== 'boolean') return undefined;

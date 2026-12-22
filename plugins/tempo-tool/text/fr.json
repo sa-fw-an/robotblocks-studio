@@ -22,7 +22,9 @@
   "status": {
     "ready": "Appuie sur Jouer pour entendre le battement, ou tape-le.",
     "playing": "Lecture en cours. Change un tempo et entends-le tout de suite.",
-    "made": "Les blocs définir le tempo sont créés. Annuler les retire."
+    "made": "Les blocs définir le tempo sont créés. Annuler les retire.",
+    "updated": "Blocs de tempo mis à jour. Annuler revient en arrière.",
+    "linked": "Lié : c'est le tempo du programme, et le changer ici le change là-bas."
   },
   "names": {
     "largo": "Largo : très lent",
@@ -33,6 +35,12 @@
     "presto": "Presto : très rapide"
   },
   "steps": {
-    "makeTempo": "Créer des blocs tempo"
-  }
+    "makeTempo": "Créer des blocs tempo",
+    "changeTempo": "Changer le tempo"
+  },
+  "link": "Lien direct avec le programme",
+  "linkHint": "Ce que tu changes ici change tout de suite le bloc de tempo du programme, même pendant qu'il joue.",
+  "linkNeedsBlocks": "Appuie d'abord sur Créer les blocs : le lien a besoin d'un bloc de tempo dans le programme pour chaque métronome.",
+  "keysHint": "Touches : T tape le temps, Haut et Bas changent le tempo de 1, avec Maj d'un dixième.",
+  "updateBlocks": "Mettre à jour les blocs"
 }

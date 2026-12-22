@@ -47,6 +47,16 @@
   outline-offset: -2px;
 }
 
+/* A tool that hears keys takes the focus itself; its window shows the outline for it. */
+.rbs-tool-window:has([data-tool-keys]:focus-visible) {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -2px;
+}
+
+.rbs-tool-body [data-tool-keys]:focus {
+  outline: none;
+}
+
 /* The body measures its own width, so a tool's CSS can reflow with @container as the window is resized. */
 .rbs-tool-body {
   flex: 1;

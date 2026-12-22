@@ -99,5 +99,12 @@
     "meantone": "ミーントーン（12おん）",
     "meantone-third": "1/3コンマ ミーントーン（19おん）",
     "meantone-quarter": "1/4コンマ ミーントーン（21おん）"
-  }
+  },
+  "ownModes": "じぶんの おんかい",
+  "saveOwn": "おんかいを ほぞん",
+  "replaceOwn": "おきかえる",
+  "noOwn": "ここに おんかいを ほぞん すると、この ブラウザの どの プロジェクトでも つかえます。",
+  "deleteOwn": "{name} を けす",
+  "deletedOwn": "{name} を けしました。",
+  "putBack": "もとに もどす"
 }

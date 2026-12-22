@@ -27,10 +27,9 @@ re 4, and the kick drum, snare drum and ride bell.
   blocks' colour. The status line says which pitch plays which drum, how to start when none
   does, the pitch playing, or, after **Make blocks**, what it made and that Undo takes it back. In the tools list it is under Make music, in the drum blocks'
   colour.
-- The tool window keeps the marks in this browser for its tool block (`toolWindow.saveWork`, one
-  matrix for each tool block in each project, the newest 20; `saved-marks.ts`). Closing the
-  tool and opening it again from the same block brings them back, as long as the block's
-  pitches and drums are the same. They are never kept in the project.
+- The marks are kept in the project for the tool block (`toolWindow.saveWork`, `saved-marks.ts`).
+  Closing the tool and opening it again from the same block brings them back, as long as the
+  block's pitches and drums are the same.
 - **Make blocks** writes, for each marked row, `drums.map-pitch-to-drum` with its drum, holding
   a `music.pitch` of its pitch, so from then on every note of that pitch in the stack plays the
   drum instead. One edit step: one undo takes it back.

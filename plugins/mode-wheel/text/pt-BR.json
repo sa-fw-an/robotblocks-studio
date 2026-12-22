@@ -99,5 +99,12 @@
     "meantone": "Mesotônica (12 notas)",
     "meantone-third": "Mesotônica de 1/3 de coma (19 notas)",
     "meantone-quarter": "Mesotônica de 1/4 de coma (21 notas)"
-  }
+  },
+  "ownModes": "Seus modos",
+  "saveOwn": "Salvar modo",
+  "replaceOwn": "Substituir",
+  "noOwn": "Salve um modo aqui para encontrá-lo em todos os projetos deste navegador.",
+  "deleteOwn": "Excluir {name}",
+  "deletedOwn": "{name} foi excluído.",
+  "putBack": "Colocar de volta"
 }

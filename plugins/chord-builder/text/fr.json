@@ -181,5 +181,6 @@
   "more": "Plus d'actions",
   "status": "{key} : {placed} temps sur {beats} ont un accord",
   "playingStatus": "Lecture de la mesure {bar}, temps {beat}",
-  "made": "Blocs d'accords créés. Annuler les retire."
+  "made": "Blocs d'accords créés. Annuler les retire.",
+  "cutOff": "Accords qui ne rentrent plus : {count}. Ils sont gardés et reviennent avec plus de temps ou de mesures."
 }
