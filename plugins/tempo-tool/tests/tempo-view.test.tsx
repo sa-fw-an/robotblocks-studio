@@ -41,6 +41,8 @@ test('Faster speeds a metronome up by a tenth and keeps it in the project', asyn
     {
       metronomes: [{ bpm: 99, beatValue: '1/4' }],
       setup: [{ bpm: 90, beatValue: '1/4' }],
+      made: [],
+      isLinked: false,
     },
   ]);
 });

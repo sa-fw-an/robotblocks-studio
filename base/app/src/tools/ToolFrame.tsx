@@ -11,7 +11,7 @@ import { ToolHeader } from './ToolHeader';
 import { toolSavedSetting } from './tool-place';
 import type { ToolMemory, ToolPlace } from './tool-place';
 import type { OpenTool, ToolStore } from './tool-store';
-import { useToolFrame } from './use-tool-frame';
+import { focusTool, useToolFrame } from './use-tool-frame';
 import { moveWindow, resizeWindow } from './use-tool-moves';
 import { useToolWork } from './use-tool-work';
 
@@ -113,7 +113,8 @@ function ToolBody(props: ToolFrameProps): ReactNode {
     const focused = document.activeElement;
     const isFocusLost = focused === document.body || !document.body.contains(focused);
     if (work.changes === 0 || !isFocusLost) return;
-    body.current?.closest<HTMLElement>('.rbs-tool-window')?.focus();
+    const frame = body.current?.closest<HTMLElement>('.rbs-tool-window');
+    if (frame) focusTool(frame);
   }, [work.changes]);
   return (
     <div ref={body} className="rbs-tool-body">

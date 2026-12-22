@@ -57,6 +57,8 @@ To keep work after the window closes, use `toolWindow`:
 - `save(value)` and `saved` keep one value for the whole tool in this browser, like a size it was
   set to. It is never kept in the project.
 
+A tool that hears keys anywhere in its window, like letters that play, marks its outer element with `data-tool-keys` and `tabIndex={-1}`. The window then gives it the focus when it opens, so its keys work at once. See `plugins/tempo-tool/tempo-view.tsx`.
+
 `toolWindow.setUnsavedWork(true)` marks work that nothing keeps, so closing the window asks first. A tool that calls `saveWork` doesn't need it. `toolWindow.close()` closes the window from the tool itself, like a **Done** button, and asks first in the same way.
 
 A tool reaches the rest of the window through `api.tools`:

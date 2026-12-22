@@ -11,18 +11,25 @@
   "play": "Play",
   "stop": "Stop",
   "makeBlocks": "Make blocks",
+  "updateBlocks": "Update blocks",
   "metronome": "Metronome {number}",
   "bpm": "Beats per minute",
   "slower": "Slower",
   "faster": "Faster",
   "tap": "Tap",
   "tapAgain": "Tap again",
+  "link": "Live link to the program",
+  "linkHint": "Changes here change the program's tempo block at once, even while it plays.",
+  "linkNeedsBlocks": "Press Make blocks first: the link needs one tempo block in the program for each metronome.",
+  "keysHint": "Keys: T taps the beat, Up and Down change the tempo by 1, with Shift by a tenth.",
   "toolLine": "Set and feel the beat",
   "slider": "Tempo",
   "status": {
     "ready": "Press Play to hear the beat, or tap it in.",
     "playing": "Playing. Change a tempo and hear it at once.",
-    "made": "Made the set tempo blocks. Undo takes them back."
+    "made": "Made the set tempo blocks. Undo takes them back.",
+    "updated": "Updated the tempo blocks. Undo takes it back.",
+    "linked": "Linked: this is the program's tempo, and changing it here changes it there."
   },
   "names": {
     "largo": "Largo: very slow",
@@ -33,6 +40,7 @@
     "presto": "Presto: very fast"
   },
   "steps": {
-    "makeTempo": "Make tempo blocks"
+    "makeTempo": "Make tempo blocks",
+    "changeTempo": "Change the tempo"
   }
 }
