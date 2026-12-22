@@ -48,8 +48,9 @@ export type ProjectStorageParts = {
 export type ProjectStorage = {
   appStorage: AppStorage;
   listProjects(): Promise<ProjectSummary[]>;
-  /** Opens the last opened project, or a new one if none is stored. Call it once at start. */
-  openLastProject(): Promise<OpenProblem[]>;
+  /** Opens the project the page's address names, if it is stored; else the last opened one, or a new one if
+      none is stored. Call it once at start. */
+  openLastProject(idInAddress?: string): Promise<OpenProblem[]>;
   openProject(id: string): Promise<OpenProblem[]>;
   /** Opens a new project with its first blocks. A blank open project becomes it, so none is left behind. */
   newProject(): Promise<void>;
@@ -108,11 +109,14 @@ async function openProject(running: Running, id: string): Promise<OpenProblem[]>
   return problems;
 }
 
-// The last opened project if it is still stored, else the last changed one, else a new one.
-async function openLastProject(running: Running): Promise<OpenProblem[]> {
+// The project the address names, else the last opened one if it is still stored, else the last changed one, else a new one.
+async function openLastProject(running: Running, idInAddress?: string): Promise<OpenProblem[]> {
   const lastOpened = await running.database.read('appState', LAST_PROJECT_KEY);
   const projects = await store.listProjects(running.database);
-  const last = projects.find((project) => project.id === lastOpened) ?? projects[0];
+  const last =
+    projects.find((project) => project.id === idInAddress) ??
+    projects.find((project) => project.id === lastOpened) ??
+    projects[0];
   if (last !== undefined) return openProject(running, last.id);
   await makeNewProject(running);
   return [];
@@ -231,7 +235,7 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
       onSaveState: (listener) => autosave.onSaveState(listener),
     },
     listProjects: () => store.listProjects(parts.database),
-    openLastProject: () => openLastProject(running),
+    openLastProject: (idInAddress) => openLastProject(running, idInAddress),
     openProject: (id) => openProject(running, id),
     newProject: () => newProject(running),
     giveFirstBlocks: () => giveFirstBlocks(running),

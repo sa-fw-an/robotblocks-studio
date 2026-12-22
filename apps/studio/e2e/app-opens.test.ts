@@ -48,7 +48,7 @@ test('a later visit opens at Home; Continue goes to the blocks, and the app icon
   await page.getByLabel('Project name').press('Enter');
   await expect.poll(() => readStore(page, 'projects')).toContain('Waves');
   await waitForStoredSettings(page);
-  await page.reload();
+  await page.goto('/');
   await expect(intro(page)).toHaveCount(0);
 
   await home(page)
@@ -66,7 +66,7 @@ test('a later visit with only the first blocks shows no Continue, and New projec
   await openAppAtPicker(page);
   await answerPicker(page, 'Skip');
   await waitForStoredSettings(page);
-  await page.reload();
+  await page.goto('/');
 
   await expect(home(page).getByRole('button', { name: /New project/ })).toBeFocused();
   await expect(home(page).getByRole('button', { name: /Continue/ })).toHaveCount(0);
