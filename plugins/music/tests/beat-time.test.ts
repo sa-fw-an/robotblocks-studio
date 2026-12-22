@@ -74,7 +74,7 @@ test('a thread follows its own tempo, else the master tempo at that time, else t
   const settings = settingsOf(world.ctx);
   expect(tempoAt(world.ctx, settings, thread, 0)).toBe(100);
 
-  world.ctx.sharedMemory(musicMemory).masterTempo.push({ at: 1, bpm: 120 });
+  world.ctx.sharedMemory(musicMemory).masterTempo.push({ at: 1, bpm: 120, source: null });
   expect(tempoAt(world.ctx, settings, thread, 0.5)).toBe(100);
   expect(tempoAt(world.ctx, settings, thread, 1)).toBe(120);
 
