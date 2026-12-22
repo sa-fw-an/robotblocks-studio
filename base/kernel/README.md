@@ -9,7 +9,8 @@ It may import only the Plugin API.
 1. Reads every plugin's label (`plugin.ts`).
 2. Works out the load order: every plugin after the plugins it needs.
 3. Loads each chosen plugin's `main.ts`, adds its contents to the registry, and calls its `start(api)`.
-4. Turns a plugin off, with everything it needs or that needs it, and stops it cleanly.
+4. Works out what goes with a change: turning a plugin on also turns on what it needs, and turning one off also turns off what needs it.
+5. Stops plugins cleanly.
 
 ## Main files
 

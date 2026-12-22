@@ -28,6 +28,11 @@ It imports nothing from the other layers.
 | `choice-menu.tsx` | `ChoiceMenu`: an icon button for a small header that opens a menu of on/off switches and one-of choices, with what is on ticked. It shares the dropdown's look |
 | `pieces.ts` | buttons, panels, status items and Home tiles (`home`) a plugin puts in the window; buttons in the stage window's header (`stage.buttons`); items of the Help menu (`help.menu`) and of the rail's Add menu (`add.menu`); a toolbar or stage button can be ready, greyed with a reason, or hidden (`watchButton`); the first-visit intro (`intro` space, `IntroProps`: the base owns Skip, the fade into the next screen, reduced motion and the still fallback) |
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
+| `project-menu-items.ts` | `ProjectMenuItemDefinition`: items a plugin adds to the project menu. `watchItem` can grey or hide one |
+| `templates.ts` | small ready-made stacks: palette entries, and the `example` of a block or a Guide page |
+| `icons.tsx` | the base's icons, with `Icon` and `IconButton` |
+| `dialog-box.tsx` | `DialogBox`, the one dialog every plugin uses |
+| `assets.ts` | `api.assets`: keeping and reading a project's sounds and pictures |
 | `shortcuts.ts` | `ShortcutDefinition`: a plugin's Alt shortcut, like Alt+E. Its `keys` are Alt and one letter or digit, with Shift if wanted, read by where the key sits. It does nothing while typing, and the base's own keys always win. Help › Keyboard shortcuts lists it with the plugin's words |
 | `help-pages.ts` | `HelpPageDefinition`: a page a plugin adds to Help › Guide, with words and stacks of blocks to try |
 | `name-key.ts` | `nameKey`, the rule for when two names in name slots match |

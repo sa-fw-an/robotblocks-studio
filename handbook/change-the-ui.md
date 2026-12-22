@@ -27,11 +27,11 @@ A tool is a window a user opens from a tool block or the tools list.
    ```
 
 2. List it in `main.ts`. `icon` names one of the base's icons, in `base/plugin-api/src/icons.tsx`. Pick one no
-   other tool or palette uses, or draw a new one there in the same line style:
+   other tool or palette uses (a test checks), or draw a new one there in the same line style:
 
    ```ts
    tools: [
-     { name: 'view', title: 'wiggle.title', icon: 'table', view: WiggleView, minWidth: 320, minHeight: 200 },
+     { name: 'view', title: 'wiggle.title', icon: 'eye', view: WiggleView, minWidth: 320, minHeight: 200 },
    ],
    ```
 

@@ -42,7 +42,7 @@ they work offline.
 
 ## Needs
 
-None.
+- `tools` (optional): the tools list shows Save points in its Project group.
 
 ## Services it gives
 

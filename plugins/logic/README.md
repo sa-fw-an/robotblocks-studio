@@ -9,15 +9,20 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Palette | Blocks |
 |---|---|
 | Flow | `repeat`, `forever`, `if`, `if-else`, `while`, `until`, `wait-until`, `switch`, `case`, `default`, `stop` |
-| Action | `start`, `action`, `do`, `calc`, `input`, `return`, `when-i-receive`, `broadcast`, `broadcast-and-wait` |
+| Action | `start`, `action`, `do`, `calc`, `input`, `return`, `when-i-receive`, `listen`, `broadcast`, `broadcast-and-wait` |
 | Boxes | `set`, `get`, `change-by` |
-| Number | `plus`, `minus`, `times`, `divide`, `mod`, `power`, `sqrt`, `abs`, `negative`, `round-down`, `round`, `round-up`, `random`, `one-of`, `distance`, `keep-between`, `blend`, `rescale`, `gcd`, `lcm`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `to-degrees`, `to-radians`, `pi`, `e` |
+| Number | `number`, `fraction`, `plus`, `minus`, `times`, `divide`, `mod`, `power`, `sqrt`, `abs`, `negative`, `round-down`, `round`, `round-up`, `random`, `one-of`, `distance`, `keep-between`, `blend`, `rescale`, `gcd`, `lcm`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `to-degrees`, `to-radians`, `pi`, `e` |
 | Boolean | `and`, `or`, `not`, `xor`, `equal`, `not-equal`, `less`, `more`, `at-most`, `at-least`, `yes-no` |
-| Extras | `wait`, `print`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
+| Extras | `wait`, `print`, `text`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
 
 The Action palette ends with a ready `do` for each action in the project, like `do jump`, and a
 ready `calc` for each action that holds a `return` (`action-templates.ts`). They follow the project
-as actions are added, renamed or deleted.
+as actions are added, renamed or deleted. An action still called `action` gets none, since the plain
+`do` and `calc` blocks already say that name.
+
+`listen` takes an event and an action. From then on, each broadcast of that event runs the action,
+as the turtle of the stack that listened. It also hears a broadcast sent at that same moment. A new
+`listen` for the same event in the same stack takes the place of the old one.
 
 `plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3. An irrational
 number, like 2 to the power 1/12, stays a plain number with every digit, and maths with it is done
@@ -71,11 +76,13 @@ Nothing.
 ## Services it gives
 
 - `logic` (`services.ts`): `print(ctx, text)` shows text as a `print` block would, for the
-  calling block's thread. The data plugin's `show` blocks use it.
+  calling block's thread. The data plugin's `show` blocks use it. `addValueText(toText)` lets a plugin
+  say how its own values print, as music does for pitches. `printedText(ctx, value)` gives the words
+  `print` would show for a value; media's `show` uses it.
 
 ## Messages it sends
 
-- `logic.printed` (`{ text, thread, block }`): the `print` block ran. `thread` is the thread's id, `block` the print block's, so the Code tool can show its line.
+- `logic.printed` (`{ text, thread, block }`): the `print` block ran. `thread` is the thread's id, `block` the print block's, so the Code tool can show its line. Text shown through the `logic` service has no `block`.
 - `logic.passStarted` (`{ thread, block, pass }`): a pass of a `repeat`, `forever`, `while` or
   `until` block begins. `block` is the loop block, `pass` counts from 1.
 - `logic.loopEnded` (`{ thread, block }`): that loop block finished, after its last pass, a
@@ -95,11 +102,19 @@ Nothing.
 
 - Thread memory: "just for this thread" variables, the inputs of each action call, and the
   `switch` blocks the thread is inside.
-- Shared memory: global variables. Play makes it fresh, so every variable goes back to its
-  starting value.
+- Shared memory: global variables, and which stacks listen for which events. Play makes it fresh, so
+  every variable goes back to its starting value.
+- The Status tool can show every variable.
 
 ## Plugin data
 
 `pluginData.logic.variables` lists the project's variables:
 `{ name, startingValue, justForThisThread }`. A starting value left out is 0;
 `justForThisThread` left out is `false`.
+
+## Paste and merge
+
+- Paste: an incoming action whose name is taken gets a new name, and the incoming blocks that call it
+  follow. Variables and broadcasts with the same name are shared.
+- Merge: broadcasts and variables whose names clash get a new name too, and the two variable lists
+  become one.

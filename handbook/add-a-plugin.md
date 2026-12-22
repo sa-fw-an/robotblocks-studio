@@ -62,6 +62,8 @@ export default {
 } satisfies ColorDefaults;
 ```
 
+The themes set the colour people see. Add your colour's full name, `wiggle.wiggle`, to `light.json`, `dark.json` and `high-contrast.json` in `base/app/src/themes/`: under `blocks` in all three, and under `softBlocks` in Light and Dark. Copy the shape of the entry above yours. A test fails while one is missing from `blocks`.
+
 ## 4. Add a block
 
 Create `blocks/double.ts`. One block per file. The steps are in [add-a-block.md](add-a-block.md).
@@ -88,12 +90,14 @@ import colors from './colors';
 
 export default definePlugin({
   blocks: [doubleBlock],
-  palettes: [{ name: 'wiggle', color: 'wiggle' }],
+  palettes: [{ name: 'wiggle', color: 'wiggle', icon: 'duplicate' }],
   colors,
 });
 ```
 
-You don't register the plugin anywhere else. The app finds every `plugins/*/plugin.ts` by itself.
+`icon` names one of the base's icons, in `base/plugin-api/src/icons.tsx`. Pick one no other palette or tool uses, or draw a new one there: a test checks that each has its own.
+
+The app finds every `plugins/*/plugin.ts` by itself. Only the Studio preset names every plugin, so add yours to `plugins` in `presets/studio.json`. A test checks this too.
 
 ## 6. Add the words
 
@@ -107,7 +111,8 @@ Every word a user sees lives in `text/`. Edit `text/en.json`:
   "double": {
     "label": "double",
     "slots": { "value": "value" },
-    "help": "Gives back the number times 2."
+    "help": "Gives back the number times 2.",
+    "searchWords": "twice, times two"
   }
 }
 ```
@@ -115,6 +120,7 @@ Every word a user sees lives in `text/`. Edit `text/en.json`:
 `pnpm new-plugin` already made a words file for every other language. A test checks them:
 
 - `es.json` and `ar.json` must have **every** key `en.json` has. They start as English copies: add each new key, and translate them.
+- At least one block in each palette has `searchWords`, in English, Spanish and Arabic.
 - Every other language starts as `{}` and falls back to English. Add translations if you can.
 - Keep each `{mark}` in a translation exactly as it is in English.
 
@@ -125,6 +131,12 @@ pnpm vitest run plugins/wiggle
 ```
 
 Then add a test that runs your block in the real app. See [testing.md](testing.md#run-a-block-in-the-real-app).
+
+The server's AI tools know every block from two saved files. Write them again after you add or change a block, or a test in `server/tests/` fails:
+
+```sh
+pnpm --filter @rbs/server knowledge
+```
 
 If a test can't see files you just added, clear the test cache once:
 
@@ -150,15 +162,16 @@ pnpm build
 pnpm --filter @rbs/studio preview
 ```
 
-Open the app, open **Settings**, choose **Plugins**, and switch on your plugin. Your palette shows in the palette bar.
+Open the app, open **Settings**, choose **Blocks and tools**, and switch on your plugin. Your palette shows in the rail.
 
-## Optional: put it in a preset
+## Optional: put it in another preset
 
-A preset turns a set of plugins on together. To add yours, put its name in a file in `presets/`, like `presets/studio.json`. Ask first: presets decide what new users see.
+A preset turns a set of plugins on together. Studio has every plugin. To add yours to Starter, Music or Art too, put its name in that file in `presets/`. Ask first: presets decide what new users see.
 
 ## Done when
 
 - [ ] `pnpm check` passes.
 - [ ] The plugin starts and stops with only its `needs` (the `loads.test.ts` test).
 - [ ] Every block has words in `en.json`, `es.json` and `ar.json`.
+- [ ] The plugin is in `presets/studio.json`, and its colours are in the three theme files.
 - [ ] The README lists blocks, needs, services and messages.
