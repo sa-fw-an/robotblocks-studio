@@ -22,7 +22,7 @@
   "splitNote": "Dividi in due la nota {number}",
   "delete": "Elimina",
   "deleteNote": "Elimina la nota {number}",
-  "hint": "Suona i tasti per registrare le note. Anche i tasti del computer da A a ; e da W a P le suonano.",
+  "hint": "Suona i tasti per registrare le note. Anche i tasti del computer da A a ; e da W a P le suonano, e Z aggiunge una pausa.",
   "midi": {
     "ready": "Collega MIDI",
     "connected": "MIDI collegato",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Batteria",
     "add": "Aggiungi il tasto"
-  }
+  },
+  "instrument": "Strumento",
+  "restKey": "Aggiungi pausa",
+  "changeKeys": "suona nuovi tasti per la nota {number}",
+  "replaceHint": "Suona il nuovo tasto o accordo per la nota {number}. Esc la lascia com'è.",
+  "updated": "Blocchi delle note aggiornati. Annulla torna indietro.",
+  "updateBlocks": "Aggiorna blocchi"
 }

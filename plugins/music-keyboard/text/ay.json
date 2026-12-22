@@ -22,7 +22,7 @@
   "splitNote": "{number} kunka pä t'aqar t'aqaña",
   "delete": "Apsuña",
   "deleteNote": "{number} kunka apsuña",
-  "hint": "Teclanak waqayam kunkanak qillqantañataki. Computadoran A ukat ; ukakama, W ukat P ukakama teclanakas waqayarakiwa.",
+  "hint": "Teclanak waqayam kunkanak qillqantañataki. Computadoran A ukat ; ukakama, W ukat P ukakama teclanakas waqayarakiwa, Z samarañ yapxati.",
   "midi": {
     "ready": "MIDI mayachaña",
     "connected": "MIDI mayachatawa",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Tarula",
     "add": "Tecla yapxataña"
-  }
+  },
+  "instrument": "Instrumento",
+  "restKey": "Samarañ yapxataña",
+  "changeKeys": "{number} notataki machaq teclanak waqayaña",
+  "replaceHint": "{number} notataki machaq tecla jan ukax acorde waqayam. Escape ukhamak jayti.",
+  "updated": "Nota bloquenakaw machaqar tukuyata. Paskayax kutt'ayaniwa.",
+  "updateBlocks": "Bloquenak machaqar tukuyaña"
 }

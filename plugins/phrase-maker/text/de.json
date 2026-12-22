@@ -90,7 +90,8 @@
     "showLyrics": "Liedtext zeigen",
     "hideLyrics": "Liedtext verstecken",
     "status": "{rows} Zeilen · {notes} Noten · {marked} markiert",
-    "playingStatus": "Spielt Note {number} von {notes}"
+    "playingStatus": "Spielt Note {number} von {notes}",
+    "hint": "Zieh über die Felder, um zu malen; mit dem Finger erst kurz halten. Zieh am Ende einer Note, um sie zu verlängern."
   },
   "steps": {
     "save": "Die Phrase als Aktion speichern",

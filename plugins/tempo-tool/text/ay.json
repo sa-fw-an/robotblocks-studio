@@ -22,7 +22,9 @@
   "status": {
     "ready": "Waqachiy ch'iqt'am p'ullpuqiy ist'añataki, jan ukax juma pachpa t'ast'am.",
     "playing": "Waqaski. Mä tempo mayjt'ayam ukat jank'akiw ist'äta.",
-    "made": "Tempo uchaña bloquenakaw luratawa. Paskayax kutt'ayaniwa."
+    "made": "Tempo uchaña bloquenakaw luratawa. Paskayax kutt'ayaniwa.",
+    "updated": "Tempo bloquenakaw machaqar tukuyata. Paskayax kutt'ayaniwa.",
+    "linked": "Mayachatawa: akax programan tempopawa, akan mayjt'ayasax ukans mayjt'arakiwa."
   },
   "names": {
     "largo": "Largo: sinti k'achata",
@@ -33,6 +35,12 @@
     "presto": "Presto: sinti jank'a"
   },
   "steps": {
-    "makeTempo": "Tempo bloquenak luraña"
-  }
+    "makeTempo": "Tempo bloquenak luraña",
+    "changeTempo": "Tempo mayjt'ayaña"
+  },
+  "link": "Programamp jakkir mayachäwi",
+  "linkHint": "Akan mayjt'ayasax programan tempo bloquepax jank'akiw mayjt'i, waqaskkasas.",
+  "linkNeedsBlocks": "Nayraqat Bloquenak luraña ch'amt'am: mayachäwix programan sapa metronomotak mä tempo bloque muni.",
+  "keysHint": "Teclanaka: T p'ullpuqi t'ast'i, Alaya Aynacha tempo 1 mayjt'ayi, Shiftampi tunkan mä t'aqapa.",
+  "updateBlocks": "Bloquenak machaqar tukuyaña"
 }

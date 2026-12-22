@@ -19,7 +19,7 @@
   "hertzKey": "{hertz} Hz",
   "recorded": "Notas grabadas",
   "rest": "silencio",
-  "restKey": "Silencio",
+  "restKey": "Añadir silencio",
   "changeKeys": "tocar otras teclas para la nota {number}",
   "replaceHint": "Toca la tecla o el acorde nuevo de la nota {number}. Escape la deja igual.",
   "noteLength": "Duración de la nota {number}",

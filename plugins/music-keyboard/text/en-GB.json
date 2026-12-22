@@ -19,7 +19,7 @@
   "hertzKey": "{hertz} Hz",
   "recorded": "Recorded notes",
   "rest": "rest",
-  "restKey": "Rest",
+  "restKey": "Add a rest",
   "changeKeys": "play new keys for note {number}",
   "replaceHint": "Play the new key or chord for note {number}. Escape keeps it.",
   "noteLength": "Length of note {number}",

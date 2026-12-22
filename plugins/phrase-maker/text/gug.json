@@ -90,7 +90,8 @@
     "showLyrics": "Ehechauka purahéi ñe’ẽ",
     "hideLyrics": "Emokañy purahéi ñe’ẽ",
     "status": "{rows} hysýi · {notes} nota · {marked} marcapyre",
-    "playingStatus": "Oñembopu nota {number} {notes} apytégui"
+    "playingStatus": "Oñembopu nota {number} {notes} apytégui",
+    "hint": "Embosyry koty’i ári embosa’y hag̃ua; ne kuãme, ejopy raẽ. Embosyry nota paha embopukuve hag̃ua."
   },
   "steps": {
     "save": "Eñongatu ñe’ẽjoaju apopy-icha",

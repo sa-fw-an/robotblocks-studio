@@ -90,7 +90,8 @@
     "showLyrics": "Montrer les paroles",
     "hideLyrics": "Cacher les paroles",
     "status": "Lignes : {rows} · notes : {notes} · cochées : {marked}",
-    "playingStatus": "Lecture de la note {number} sur {notes}"
+    "playingStatus": "Lecture de la note {number} sur {notes}",
+    "hint": "Glisse sur les cases pour peindre ; avec le doigt, reste appuyé d'abord. Tire la fin d'une note pour l'allonger."
   },
   "steps": {
     "save": "Enregistrer la phrase comme action",

@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: iti siri ike {beats}",
     "noStrong": "{sign}: enweghị iti siri ike",
-    "made": "Emeela ngọngọ mita. Wepu na-eweghachi ha."
+    "made": "Emeela ngọngọ mita. Wepu na-eweghachi ha.",
+    "updated": "Emelitela ngọngọ mita. Wepu na-eweghachi ya."
   },
   "more": "Edinam ndị ọzọ",
   "reset": "Laghachi na mita nke ngọngọ ngwaọrụ ahụ",
   "steps": {
     "makeMeter": "Mee ngọngọ mita"
-  }
+  },
+  "updateBlocks": "Melite ngọngọ"
 }

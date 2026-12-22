@@ -90,7 +90,8 @@
     "showLyrics": "かしを ひょうじ",
     "hideLyrics": "かしを かくす",
     "status": "{rows} ぎょう ・ おんぷ {notes}こ ・ しるし {marked}こ",
-    "playingStatus": "おんぷ {number} / {notes} を さいせい ちゅう"
+    "playingStatus": "おんぷ {number} / {notes} を さいせい ちゅう",
+    "hint": "マスの うえを ドラッグ して ぬります。ゆびなら さきに ながく おします。おんぷの おわりを ドラッグ すると ながく なります。"
   },
   "steps": {
     "save": "フレーズを アクションとして ほぞん",

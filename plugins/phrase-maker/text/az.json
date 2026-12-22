@@ -90,7 +90,8 @@
     "showLyrics": "Sözləri göstər",
     "hideLyrics": "Sözləri gizlət",
     "status": "Sətir: {rows} · Nota: {notes} · İşarəli: {marked}",
-    "playingStatus": "{number}-ci nota çalınır, cəmi {notes}"
+    "playingStatus": "{number}-ci nota çalınır, cəmi {notes}",
+    "hint": "Rəngləmək üçün xanaların üstündən dart; barmaqla əvvəlcə basıb saxla. Uzatmaq üçün notanın sonunu dart."
   },
   "steps": {
     "save": "Frazanı əməliyyat kimi yadda saxla",

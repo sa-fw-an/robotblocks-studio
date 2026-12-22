@@ -22,7 +22,7 @@
   "splitNote": "Emboja’o nota {number} mokõime",
   "delete": "Mbogue",
   "deleteNote": "Embogue nota {number}",
-  "hint": "Ombopu tecla eñongatu hag̃ua nota. Computadora tecla A guive ; peve ha W guive P peve ombopu avei.",
+  "hint": "Ombopu tecla eñongatu hag̃ua nota. Computadora tecla A guive ; peve ha W guive P peve ombopu avei, ha Z omoĩ pytu’u.",
   "midi": {
     "ready": "Ejoaju MIDI",
     "connected": "MIDI ojoajúma",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Angu’atarara",
     "add": "Embojoapy tecla"
-  }
+  },
+  "instrument": "Tembipu",
+  "restKey": "Emoĩ pytu’u",
+  "changeKeys": "embopu tecla pyahu nota {number}-pe g̃uarã",
+  "replaceHint": "Embopu tecla térã acorde pyahu nota {number}-pe g̃uarã. Escape oheja oĩháicha.",
+  "updated": "Oñembopyahu bloque nota. Ñembojevy ombojevy.",
+  "updateBlocks": "Embopyahu bloque"
 }

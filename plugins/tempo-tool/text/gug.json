@@ -22,7 +22,9 @@
   "status": {
     "ready": "Eikutu Embopu rehendu hag̃ua tytýi, térã embota.",
     "playing": "Oñembopu. Emoambue peteĩ tempo ha ehendu pya’e.",
-    "made": "Bloque emoĩ tempo ojejapóma. Embojevy ogueraha jey chupekuéra."
+    "made": "Bloque emoĩ tempo ojejapóma. Embojevy ogueraha jey chupekuéra.",
+    "updated": "Oñembopyahu bloque tempo. Ñembojevy ombojevy.",
+    "linked": "Ojoajúma: kóva programa tempo, ha emoambuéramo ápe oñemoambue amo avei."
   },
   "names": {
     "largo": "Largo: mbegueterei",
@@ -33,6 +35,12 @@
     "presto": "Presto: pya’eterei"
   },
   "steps": {
-    "makeTempo": "Ejapo tempo bloque"
-  }
+    "makeTempo": "Ejapo tempo bloque",
+    "changeTempo": "Emoambue tempo"
+  },
+  "link": "Joaju programa ndive",
+  "linkHint": "Emoambuéramo ápe, oñemoambue pya’e programa bloque tempo, ombopu aja jepe.",
+  "linkNeedsBlocks": "Ejopy raẽ Ejapo bloque: joaju oikotevẽ peteĩ bloque tempo programa-pe peteĩteĩ metrónomo-pe g̃uarã.",
+  "keysHint": "Tecla: T ombota tytýi, Yvate ha Yvy omoambue tempo 1, Shift ndive décimo.",
+  "updateBlocks": "Embopyahu bloque"
 }

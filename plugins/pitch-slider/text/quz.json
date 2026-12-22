@@ -9,7 +9,7 @@
     "help": "Ñit’iy Kunka lluskhachikta kicharinaykipaq. Ukhunpi sapa hertz bloqueqa huk lluskhachikta qun, frecuencianmanta huk pusaq pata uraymanta huk pusaq pata hanaqkama."
   },
   "save": "Ruway hina waqaychay",
-  "hint": "Huk lluskhachikta aysay, utaq flechakunawan huk kuskan tonota kuyuchiy (Shift huk pusaq patapaq).",
+  "hint": "Huk lluskhachikta aysay, utaq flechakunawan (Shift huk pusaq patapaq).",
   "slider": "Lluskhachik {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Wichayman kuyuchiy",
@@ -17,11 +17,30 @@
   "reset": "Qallariyman kutichiy",
   "actionName": "lluskhachik",
   "steps": {
-    "save": "Lluskhachikkunata ruway hina waqaychay"
+    "save": "Lluskhachikkunata ruway hina waqaychay",
+    "makeSlides": "Grabasqa lluskhaykunamanta bloquekunata ruway"
   },
   "toolDescription": "Lluskhay ima kunkatapas tarinaykipaq",
   "play": "waqachiy",
   "stop": "Sayachiy",
   "playingStatus": "{number} lluskhachikta waqachishan",
-  "made": "Kunka lluskhachik ruwayta ruwarqan. Paskayqa kutichinmi."
+  "made": "Kunka lluskhachik ruwayta ruwarqan. Paskayqa kutichinmi.",
+  "record": "Grabay",
+  "stopRecording": "Grabayta sayachiy",
+  "recording": "Grabachkan. Huk lluskhachikta aysay, samaypaq kachariy.",
+  "recorded": "Grabasqa lluskhaykuna",
+  "playRecording": "Grabasqata waqachiy",
+  "playingRecording": "Grabasqa lluskhaykunata waqachichkan",
+  "deleteRecording": "Pichay",
+  "stepSize": "Ichiypa sayaynin",
+  "stepSizes": {
+    "12": "Kuskan tono",
+    "24": "Tawa ñiqi tono",
+    "120": "10 cent",
+    "1200": "1 cent"
+  },
+  "slidesMade": "Lluskhay bloquekunata ruwarqan. Paskayqa kutichinmi.",
+  "slidesUpdated": "Lluskhay bloquekunata musuqyachirqan. Paskayqa kutichinmi.",
+  "updateBlocks": "Bloquekunata musuqyachiy",
+  "makeBlocks": "Bloquekunata ruway"
 }

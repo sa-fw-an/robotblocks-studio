@@ -19,7 +19,7 @@
   "hertzKey": "{hertz} هرتز",
   "recorded": "النوتات المسجّلة",
   "rest": "سكتة",
-  "restKey": "سكتة",
+  "restKey": "إضافة سكتة",
   "changeKeys": "اعزف مفاتيح جديدة للنوتة {number}",
   "replaceHint": "اعزف المفتاح أو التآلف الجديد للنوتة {number}. Escape يبقيها كما هي.",
   "noteLength": "مدة النوتة {number}",

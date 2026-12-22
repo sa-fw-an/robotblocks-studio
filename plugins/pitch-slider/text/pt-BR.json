@@ -9,7 +9,7 @@
     "help": "Clique para abrir o Controle deslizante de altura. Cada bloco hertz de dentro vira um controle deslizante que vai de uma oitava abaixo da sua frequência até uma oitava acima."
   },
   "save": "Salvar como ação",
-  "hint": "Arraste um slider ou use as teclas de seta para mover um semitom (Shift para uma oitava).",
+  "hint": "Arraste um slider ou use as teclas de seta (Shift para uma oitava).",
   "slider": "Slider {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Mover para cima",
@@ -17,11 +17,30 @@
   "reset": "Reiniciar",
   "actionName": "controle deslizante",
   "steps": {
-    "save": "Salvar os sliders como uma ação"
+    "save": "Salvar os sliders como uma ação",
+    "makeSlides": "Criar blocos dos deslizes gravados"
   },
   "toolDescription": "Deslize para achar qualquer altura",
   "play": "Executar",
   "stop": "Parar",
   "playingStatus": "Tocando o slider {number}",
-  "made": "A ação do controle deslizante de altura foi feita. Desfazer tira de volta."
+  "made": "A ação do controle deslizante de altura foi feita. Desfazer tira de volta.",
+  "record": "Gravar",
+  "stopRecording": "Parar gravação",
+  "recording": "Gravando. Arraste um slider e solte para uma pausa.",
+  "recorded": "Deslizes gravados",
+  "playRecording": "Tocar gravação",
+  "playingRecording": "Tocando os deslizes gravados",
+  "deleteRecording": "Excluir",
+  "stepSize": "Tamanho do passo",
+  "stepSizes": {
+    "12": "Semitom",
+    "24": "Quarto de tom",
+    "120": "10 cents",
+    "1200": "1 cent"
+  },
+  "slidesMade": "Os blocos dos deslizes foram feitos. Desfazer tira eles de volta.",
+  "slidesUpdated": "Os blocos dos deslizes foram atualizados. Desfazer volta atrás.",
+  "updateBlocks": "Atualizar blocos",
+  "makeBlocks": "Criar blocos"
 }
