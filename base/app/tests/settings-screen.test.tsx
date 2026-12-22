@@ -255,3 +255,14 @@ test('a text setting with values to pick from is a dropdown of their words, and 
 
   expect(program.read().settings).toEqual({ sea: { boat: 'sea.raft' } });
 });
+
+test("the phone's section dropdown names the open section and opens another", async () => {
+  await showWindow();
+  const dialog = openSettings();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Settings General' }));
+  fireEvent.click(screen.getByRole('option', { name: 'Sea' }));
+
+  expect(within(dialog).getByRole('heading', { name: 'Sea', level: 3 })).toBeTruthy();
+  expect(within(dialog).getByRole('button', { name: 'Settings Sea' })).toBeTruthy();
+});

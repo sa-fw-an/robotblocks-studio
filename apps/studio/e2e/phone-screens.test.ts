@@ -13,10 +13,11 @@ import {
   smallTextBoxes,
 } from './phone-page';
 import { chooseFromProjectMenu } from './project-menu-page';
+import { chooseSettingsSection } from './settings-page';
 
 const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
-// A picked Settings page's heading sits just under the Settings header, not below the section list.
-const PAGE_TOP_MOST_PX = 160;
+// A picked Settings page's heading sits under the header, the search box and the sections' dropdown.
+const PAGE_TOP_MOST_PX = 240;
 // Sideways, the bottom bar is one 44 px touch target and its top line.
 const SHORT_BAR_MOST_PX = 46;
 // The side padding of a dialog that fills a phone's screen.
@@ -76,10 +77,11 @@ for (const phone of [...PHONES, SIDEWAYS]) {
     test('Every Settings section fits, with every control at least 44 px', async ({ page }) => {
       await openStudio(page);
       await openSettings(page);
-      const sections = page.locator('.rbs-settings-sections').getByRole('button');
+      const settings = page.getByRole('dialog', { name: 'Settings' });
+      const names = await page.locator('.rbs-settings-sections button').allTextContents();
 
-      for (const section of await sections.all()) {
-        await section.click();
+      for (const name of names) {
+        await chooseSettingsSection(settings, name);
         await expectFits(page);
       }
     });
@@ -88,7 +90,7 @@ for (const phone of [...PHONES, SIDEWAYS]) {
       await openStudio(page);
       await openSettings(page);
 
-      await page.getByRole('button', { name: 'Look and size' }).click();
+      await chooseSettingsSection(page.getByRole('dialog', { name: 'Settings' }), 'Look and size');
 
       // The page slides up into place first, so the check waits for it to settle.
       const heading = page.getByRole('heading', { name: 'Look and size' });
@@ -105,7 +107,7 @@ for (const phone of [...PHONES, SIDEWAYS]) {
     }) => {
       await openStudio(page);
       await openSettings(page);
-      await page.getByRole('button', { name: 'Plugins', exact: true }).click();
+      await chooseSettingsSection(page.getByRole('dialog', { name: 'Settings' }), 'Plugins');
 
       await expectFillsScreen(page, 'Settings');
       await expectFits(page);

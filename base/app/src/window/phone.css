@@ -208,8 +208,8 @@
   border-radius: 0;
 }
 
-/* A phone held upright shows the sections above the page; held sideways it keeps the two columns,
-   or a picked section's page would sit below the fold. */
+/* A phone held upright shows the search box and the sections' dropdown above the page; held sideways it keeps
+   the two columns. */
 @media (max-width: 599px) {
   .rbs-window[data-phone-view] .rbs-settings-body {
     flex-direction: column;
@@ -218,20 +218,36 @@
 
   .rbs-window[data-phone-view] .rbs-settings-sections {
     width: auto;
+    padding: 1rem 1rem 0.5rem;
     overflow: visible;
     border-inline-end: none;
-    border-block-end: 1px solid var(--ui-border);
+    background: none;
+  }
+
+  .rbs-window[data-phone-view] .rbs-settings-group {
+    display: none;
+  }
+
+  .rbs-window[data-phone-view] .rbs-settings-picker {
+    display: block;
+    padding-inline: 1rem;
+  }
+
+  .rbs-window[data-phone-view] .rbs-settings-picker .rbs-dropdown {
+    width: 100%;
+    min-height: var(--rbs-touch);
+  }
+
+  /* While searching, the results come from every section, so no one section is named. */
+  .rbs-window[data-phone-view]
+    .rbs-settings-sections:has(input:not(:placeholder-shown))
+    + .rbs-settings-picker {
+    display: none;
   }
 
   .rbs-window[data-phone-view] .rbs-settings-page {
+    padding-inline: 1rem;
     overflow: visible;
-  }
-
-  /* While searching, the results sit right under the search box, not below every section's name. */
-  .rbs-window[data-phone-view]
-    .rbs-settings-sections:has(input:not(:placeholder-shown))
-    .rbs-settings-group {
-    display: none;
   }
 }
 

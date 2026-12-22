@@ -34,9 +34,7 @@ for (const size of SIZES) {
         ).toBeVisible();
       }
       await page.keyboard.press('Escape');
-      await page.getByRole('button', { name: 'Settings', exact: true }).click();
-      const settings = page.getByRole('dialog', { name: 'Settings' });
-      await expect(settings.getByRole('button', { name: 'Plugins', exact: true })).toBeVisible();
+      await openSettingsSection(page, 'Plugins');
     });
 
     test('Settings no longer repeats the project menu', async ({ page }) => {
