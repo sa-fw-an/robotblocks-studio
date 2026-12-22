@@ -12,6 +12,7 @@ import type { PluginState } from './toggle-question';
 
 type PluginListProps = {
   state: PluginState;
+  hiddenPlugins: ReadonlySet<string>;
   // The plugins the preset and the user chose. Any other plugin that is on was added as a need.
   chosen: readonly string[];
   search: string;
@@ -114,9 +115,9 @@ function PluginGroupList(props: GroupProps): ReactNode {
 
 /** One row per plugin under its group's heading, A to Z, with what it adds, a tag about its needs, and an on/off switch. */
 export function PluginList(props: PluginListProps): ReactNode {
-  const { state, search } = props;
-  const shown = inWordOrder(state.catalog, (info) => state.findText(info.title)).filter((info) =>
-    matchesSearch(state, info, search),
+  const { state, hiddenPlugins, search } = props;
+  const shown = inWordOrder(state.catalog, (info) => state.findText(info.title)).filter(
+    (info) => !hiddenPlugins.has(info.name) && matchesSearch(state, info, search),
   );
   if (shown.length === 0) {
     return <EmptyState icon="puzzle" words={state.findText('plugins.noMatches')} />;

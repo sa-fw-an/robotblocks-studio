@@ -1,15 +1,16 @@
 import { useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { PluginsScreen } from '@rbs/app';
-import type { FindText, PresetActions, PresetCard, ProjectSource, SettingsLinks } from '@rbs/app';
+import { PluginsScreen, useHiddenPlugins } from '@rbs/app';
+import type { FindText, PresetActions, PresetCard, SettingsLinks } from '@rbs/app';
 import { choosePlugins } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
 import { catalog } from '../catalog';
 import { SHIPPED_PRESETS } from '../presets/shipped-presets';
+import type { AppParts } from './AppRoot';
 import { listPluginsUsedBy } from './plugin-offer';
-import type { PluginSet } from './plugin-set';
 
-const CATALOG_INFOS = catalog.map((entry) => entry.info);
+/** Every plugin the app ships, on or off. */
+export const CATALOG_INFOS = catalog.map((entry) => entry.info);
 
 // The icon each shipped preset's card shows in the welcome.
 const PRESET_ICONS: Record<string, string> = {
@@ -37,7 +38,7 @@ function listCardsWith(chosen: Preset, findText: FindText): PresetCard[] {
 }
 
 type PluginsSettingsProps = {
-  parts: { pluginSet: PluginSet; source: ProjectSource };
+  parts: Pick<AppParts, 'pluginSet' | 'source' | 'serverConnector'>;
   findText: FindText;
   presetFiles: PresetActions;
   links: SettingsLinks;
@@ -46,7 +47,7 @@ type PluginsSettingsProps = {
 /** Settings' Plugins page, joined to the plugin set: every change is stored and rebuilds the app. */
 export function PluginsSettings(props: PluginsSettingsProps): ReactNode {
   const { findText } = props;
-  const { pluginSet, source } = props.parts;
+  const { pluginSet, source, serverConnector } = props.parts;
   const { base, preset, changes } = useSyncExternalStore(pluginSet.subscribe, pluginSet.read);
   return (
     <PluginsScreen
@@ -54,6 +55,7 @@ export function PluginsSettings(props: PluginsSettingsProps): ReactNode {
       on={base.kernel.plugins.map(({ info }) => info.name)}
       chosen={choosePlugins(preset, changes)}
       usedByProject={listPluginsUsedBy(source.read())}
+      hiddenPlugins={useHiddenPlugins(CATALOG_INFOS, serverConnector)}
       findText={findText}
       presets={listCardsWith(preset, findText)}
       chosenPreset={preset.id}

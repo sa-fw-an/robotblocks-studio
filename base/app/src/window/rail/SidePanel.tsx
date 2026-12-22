@@ -22,6 +22,7 @@ type SidePanelProps = {
   openTool: (tool: string) => void;
   turnOnTools: () => void;
   pluginSwitches: AppWindowProps['pluginSwitches'];
+  hiddenPlugins: AppWindowProps['hiddenPlugins'];
   // The Add button, with the menu it opens, for the panel's foot. The rail has it while the panel is hidden.
   addButton: ReactNode;
 };
@@ -67,6 +68,7 @@ function PanelBody(props: SidePanelProps): ReactNode {
           <PluginSwitchList
             shows={panel.view === 'moreBlocks' ? 'blocks' : 'tools'}
             switches={props.pluginSwitches}
+            hiddenPlugins={props.hiddenPlugins}
             registry={props.registry}
             findText={findText}
           />

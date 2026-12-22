@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Wasi",
-      "text": "Wasiqa sapa kuti kutimuptiyki kichakun. Qhipa proyectoykita Qatipay, huk Nuevo proyecto qallariy, utaq Qhawarinakuna, Planeta, Yachaqanakuna utaq Mis proyectos nisqamanta hukta kichay. Llamk’anakunapa siq’inpi app nisqapa iconon Wasita wakmanta kichan."
+      "text": "Wasiqa sapa kuti kutimuptiyki kichakun. Qhipa proyectoykita Qatipay, huk Nuevo proyecto qallariy, utaq Qhawarinakuna, Yachaqanakuna utaq Mis proyectos nisqamanta hukta kichay. Llamk’anakunapa siq’inpi app nisqapa iconon Wasita wakmanta kichan."
     },
     "toolbar": {
       "title": "Llamk’anakunapa siq’in",
@@ -202,9 +202,13 @@
       "title": "Tapuy",
       "text": "Tapuyqa bloqueykikunapa ladonpi kichakun. Yanapaqqa tapukuykunata kutichin, huk proyectotapas ruwanman allichanmanpas, Taki ruwaqqa takikunata ruwan, Yuyaymanaytaq ruwasqaykimanta riman. Tapuyqa huk servidorta munan: direccionninta Allichanakuna › Internet nisqapi yapay."
     },
-    "planetLessons": {
-      "title": "Planeta, Yachaqanakuna",
-      "text": "Planetaqa proyectoykikunata rakin, hukkunapa rakisqantataq tarin. Yachaqanakunaqa insigniakunayuq, Purisqaypa Qelqanniyuq pusasqa puriykunam. Wasimanta kichay, utaq llamk’anakunapa listanmanta."
+    "planet": {
+      "title": "Planeta",
+      "text": "Planetaqa proyectoykikunata rakin, hukkunapa rakisqantataq tarin. Wasimanta kichay, utaq llamk’anakunapa listanmanta."
+    },
+    "lessons": {
+      "title": "Yachaqanakuna",
+      "text": "Yachaqanakunaqa insigniakunayuq, Purisqaypa Qelqanniyuq pusasqa puriykunam. Wasimanta kichay, utaq llamk’anakunapa listanmanta."
     },
     "settings": {
       "title": "Allichanakuna",

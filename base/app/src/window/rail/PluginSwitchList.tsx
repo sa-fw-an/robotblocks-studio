@@ -16,6 +16,7 @@ type PluginSwitchListProps = {
   // More blocks lists the plugins that add blocks; More tools lists all the others.
   shows: 'blocks' | 'tools';
   switches: PluginSwitches;
+  hiddenPlugins: AppWindowProps['hiddenPlugins'];
   registry: Pick<Registry, 'palettes'>;
   findText: FindText;
 };
@@ -89,7 +90,9 @@ function SwitchGroup(props: SwitchGroupProps): ReactNode {
     with what it adds and a switch. Switching one rebuilds the app with it on or off. */
 export function PluginSwitchList(props: PluginSwitchListProps): ReactNode {
   const { shows, switches, findText } = props;
-  const extras = switches.list.filter((entry) => !entry.isInPreset);
+  const extras = switches.list.filter(
+    (entry) => !entry.isInPreset && !props.hiddenPlugins.has(entry.info.name),
+  );
   const groups = inPluginGroups(extras, (entry) => entry.info).filter(
     ({ group }) => (group === 'blocks') === (shows === 'blocks'),
   );

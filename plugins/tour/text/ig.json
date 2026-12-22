@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Ụlọ",
-      "text": "Ụlọ na-emeghe oge ọ bụla ị lọghachiri. Gaa n'ihu na ọrụ ikpeazụ gị, bido Ọrụ ọhụrụ, ma ọ bụ mepee Ihe atụ, Planet, Ihe ọmụmụ ma ọ bụ otu n'ime Ọrụ m. Akara ngosi ngwa ahụ dị na Ogwe ngwaọrụ na-emeghe Ụlọ ọzọ."
+      "text": "Ụlọ na-emeghe oge ọ bụla ị lọghachiri. Gaa n'ihu na ọrụ ikpeazụ gị, bido Ọrụ ọhụrụ, ma ọ bụ mepee Ihe atụ, Ihe ọmụmụ ma ọ bụ otu n'ime Ọrụ m. Akara ngosi ngwa ahụ dị na Ogwe ngwaọrụ na-emeghe Ụlọ ọzọ."
     },
     "toolbar": {
       "title": "Ogwe ngwaọrụ",
@@ -202,9 +202,13 @@
       "title": "Jụọ",
       "text": "Jụọ na-emeghe n'akụkụ ngọngọ gị. Onye enyemaka na-aza ajụjụ ma nwee ike ime ma ọ bụ dozie ọrụ, Onye na-emepụta egwu na-eme egwu, Ntụgharị uche na-ekwu maka ihe i mere. Jụọ chọrọ sava: tinye adreesị ya na Ntọala › Ịntanetị."
     },
-    "planetLessons": {
-      "title": "Planet na Ihe ọmụmụ",
-      "text": "Planet na-ekesa ọrụ gị ma na-achọta ihe ndị ọzọ kesara. Ihe ọmụmụ bụ nzọụkwụ a na-eduzi nwere baajị na Akwụkwọ Onye Nchọpụta. Mepee ha site na Ụlọ, ma ọ bụ site na ndepụta ngwaọrụ."
+    "planet": {
+      "title": "Planet",
+      "text": "Planet na-ekesa ọrụ gị ma na-achọta ihe ndị ọzọ kesara. Mepee ya site na Ụlọ, ma ọ bụ site na ndepụta ngwaọrụ."
+    },
+    "lessons": {
+      "title": "Ihe ọmụmụ",
+      "text": "Ihe ọmụmụ bụ nzọụkwụ a na-eduzi nwere baajị na Akwụkwọ Onye Nchọpụta. Mepee ha site na Ụlọ, ma ọ bụ site na ndepụta ngwaọrụ."
     },
     "settings": {
       "title": "Ntọala",

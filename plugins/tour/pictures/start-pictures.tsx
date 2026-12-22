@@ -112,7 +112,7 @@ function ContinueCard({ find }: { find: Find }): ReactNode {
   );
 }
 
-/** Home: "Welcome back", the last project with Continue, then New project, Examples, Planet and Lessons. */
+/** Home: "Welcome back", the last project with Continue, then New project, Examples and Lessons. */
 export function HomePicture({ find }: { find: Find }): ReactNode {
   return (
     <div className="rbs-home-page tour-home">
@@ -121,20 +121,18 @@ export function HomePicture({ find }: { find: Find }): ReactNode {
       <div className="rbs-home-tiles">
         <HomeTile find={find} icon="newFile" words="newProject" about="newProjectAbout" isMain />
         <HomeTile find={find} icon="examples" words="examples" about="examplesAbout" />
-        <HomeTile find={find} icon="globe" words="planet" />
         <HomeTile find={find} icon="compass" words="lessons" />
       </div>
     </div>
   );
 }
 
-/** Home's Planet and Lessons buttons. */
-export function PlanetAndLessons({ find }: { find: Find }): ReactNode {
+/** One of Home's buttons on its own, like Planet or Lessons. */
+export function OneHomeTile(props: { find: Find; icon: IconName; words: string }): ReactNode {
   return (
-    <div className="rbs-home-page tour-planet-lessons">
+    <div className="rbs-home-page tour-one-tile">
       <div className="rbs-home-tiles">
-        <HomeTile find={find} icon="globe" words="planet" />
-        <HomeTile find={find} icon="compass" words="lessons" />
+        <HomeTile {...props} />
       </div>
     </div>
   );
