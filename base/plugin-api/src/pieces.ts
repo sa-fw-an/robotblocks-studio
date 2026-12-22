@@ -3,7 +3,7 @@ import type { PluginApi } from './api';
 
 /** The window spaces a plugin may put pieces in. `home` holds tiles on the Home screen, `intro` plays over the
     whole window on a first visit, `stage.buttons` sits in the stage window's header, before its own buttons, and
-    `help.menu` and `add.menu` are items of the Help menu and of the rail's Add menu. The rest is the base's. */
+    `help.menu` and `add.menu` are items of the Help menu and of the side panel's Add menu. The rest is the base's. */
 export type PieceSpace =
   | 'toolbar.end'
   | 'stage'

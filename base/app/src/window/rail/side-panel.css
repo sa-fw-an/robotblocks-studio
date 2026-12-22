@@ -8,6 +8,7 @@
   gap: 4px;
   padding-block: 8px 2px;
   padding-inline: 10px 4px;
+  container-type: inline-size;
 }
 
 /* One sunken box with the chosen tab raised in the panel's colour, like a tool's tabs (tool-parts.css). */
@@ -22,9 +23,9 @@
   background: var(--rbs-surface-sunken);
 }
 
-.rbs-side-panel-tabs button {
+.rbs-side-panel-header .rbs-side-panel-tabs button {
   display: flex;
-  flex: 1;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -40,37 +41,48 @@
   cursor: pointer;
 }
 
-.rbs-side-panel-tabs button > .rbs-icon {
+.rbs-side-panel-header .rbs-side-panel-tabs button > .rbs-icon {
   flex: none;
   width: 16px;
   height: 16px;
 }
 
-.rbs-side-panel-tabs button > span {
+.rbs-side-panel-header .rbs-side-panel-tabs button > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.rbs-side-panel-tabs button[aria-pressed='true'] {
+.rbs-side-panel-header .rbs-side-panel-tabs button[aria-pressed='true'] {
   border-color: var(--ui-border);
   background: var(--ui-panel);
   color: var(--ui-text);
 }
 
-.rbs-side-panel-tabs button[aria-pressed='true'] > .rbs-icon {
+.rbs-side-panel-header .rbs-side-panel-tabs button[aria-pressed='true'] > .rbs-icon {
   color: var(--ui-accent);
 }
 
 @media (hover: hover) {
-  .rbs-side-panel-tabs button[aria-pressed='false']:hover {
+  .rbs-side-panel-header .rbs-side-panel-tabs button[aria-pressed='false']:hover {
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
   }
 }
 
+/* In a narrow panel the words matter more than the icons, so they get the room. */
+@container (max-width: 17rem) {
+  .rbs-side-panel-header .rbs-side-panel-tabs button > .rbs-icon {
+    display: none;
+  }
+
+  .rbs-side-panel-header > .rbs-icon-button {
+    min-width: 2rem;
+  }
+}
+
 @media (pointer: coarse) {
-  .rbs-side-panel-tabs button {
+  .rbs-side-panel-header .rbs-side-panel-tabs button {
     min-height: var(--rbs-touch);
   }
 }
@@ -92,7 +104,7 @@
   margin: 7px 10px 6px;
 }
 
-.rbs-panel-add::before {
+.rbs-palette-bar .rbs-panel-add::before {
   content: '';
   position: absolute;
   inset-inline: -10px;
@@ -102,20 +114,20 @@
 }
 
 @media (hover: hover) {
-  .rbs-panel-add:hover {
+  .rbs-palette-bar .rbs-panel-add:hover {
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
   }
 }
 
-.rbs-panel-add[aria-expanded='true'],
-.rbs-panel-add[aria-current='true'] {
+.rbs-palette-bar .rbs-panel-add[aria-expanded='true'],
+.rbs-palette-bar .rbs-panel-add[aria-current='true'] {
   background: var(--rbs-surface-hover);
   color: var(--ui-text);
 }
 
 .rbs-side-panel-header button:focus-visible,
-.rbs-panel-add:focus-visible {
+.rbs-palette-bar .rbs-panel-add:focus-visible {
   outline: var(--rbs-focus-outline);
   outline-offset: -2px;
 }
