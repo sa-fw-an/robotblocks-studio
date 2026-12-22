@@ -182,7 +182,7 @@
     },
     "offline": {
       "title": "¿Sin internet?",
-      "text": "Cuando ya has abierto la aplicación con internet, también se abre sin él. Solo tiene que esperar lo que necesita un servidor, como {planet.title}."
+      "text": "Cuando ya has abierto la aplicación con internet, también se abre sin él. Solo tiene que esperar lo que necesita un servidor."
     }
   },
   "phone": {

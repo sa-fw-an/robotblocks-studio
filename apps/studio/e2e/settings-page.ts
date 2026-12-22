@@ -57,12 +57,20 @@ export async function turnOnPlugins(page: Page, titles: readonly string[]): Prom
   await expect(screen).toHaveCount(0);
 }
 
+/** An address where no server answers, for tests that need the plugins a server address shows. */
+export const SILENT_SERVER = 'http://127.0.0.1:9';
+
 /** Types the server address in Settings › Online, as a user would, closes Settings, and waits until it is stored. */
 export async function setServerAddress(page: Page, address: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
   await chooseSettingsSection(settings, 'Online');
-  await settings.getByRole('textbox', { name: 'Server address' }).fill(address);
+  const box = settings.getByRole('textbox', { name: 'Server address' });
+  // Turning a plugin on just before rebuilds the app, which can swap the box while it is being filled.
+  await expect(async () => {
+    await box.fill(address);
+    await expect(box).toHaveValue(address, { timeout: 500 });
+  }).toPass();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await waitForStoredSettings(page);

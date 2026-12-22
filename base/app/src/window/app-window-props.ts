@@ -57,6 +57,8 @@ export type AppWindowProps = {
   pluginsPage: (links: SettingsLinks) => ReactNode;
   // Every plugin, on or off, to switch from the window; the plugin set is the join's.
   pluginSwitches: PluginSwitches;
+  // The plugins whose buttons, tiles and tools hide now, by name: those that need a server while none is set.
+  hiddenPlugins: ReadonlySet<string>;
   // The save state under the title, the palette bar and the workspace come from other App parts.
   saveStatus: ReactNode;
   // Warnings that stay while they apply, like an update or the project open in another tab.

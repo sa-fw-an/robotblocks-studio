@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Accueil",
-      "text": "L'Accueil s'ouvre chaque fois que tu reviens. Continue ton dernier projet, commence un Nouveau projet, ou ouvre Exemples, Planète, Leçons ou l'un de Mes projets. L'icône de l'appli dans la barre d'outils rouvre l'Accueil."
+      "text": "L'Accueil s'ouvre chaque fois que tu reviens. Continue ton dernier projet, commence un Nouveau projet, ou ouvre Exemples, Leçons ou l'un de Mes projets. L'icône de l'appli dans la barre d'outils rouvre l'Accueil."
     },
     "toolbar": {
       "title": "La barre d'outils",
@@ -202,9 +202,13 @@
       "title": "Demander",
       "text": "Demander s'ouvre à côté de tes blocs. L'Assistant répond aux questions et peut créer ou réparer un projet, le Créateur d'airs crée des airs, et Réflexion parle de ce que tu as créé. Demander a besoin d'un serveur : ajoute son adresse dans Paramètres › En ligne."
     },
-    "planetLessons": {
-      "title": "Planète et Leçons",
-      "text": "Planète partage tes projets et trouve ce que les autres partagent. Les Leçons sont des étapes guidées avec des badges et un Journal d'explorateur. Ouvre-les depuis l'Accueil ou depuis la liste des outils."
+    "planet": {
+      "title": "Planète",
+      "text": "Planète partage tes projets et trouve ce que les autres partagent. Ouvre-la depuis l'Accueil ou depuis la liste des outils."
+    },
+    "lessons": {
+      "title": "Leçons",
+      "text": "Les Leçons sont des étapes guidées avec des badges et un Journal d'explorateur. Ouvre-les depuis l'Accueil ou depuis la liste des outils."
     },
     "settings": {
       "title": "Paramètres",

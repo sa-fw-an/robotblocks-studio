@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Əsas səhifə",
-      "text": "Hər dəfə qayıdanda Əsas səhifə açılır. Son layihənə Davam et, Yeni layihə başla, və ya Nümunələr, Planet, Dərslər, yaxud Layihələrim içindən birini aç. Alətlər panelindəki tətbiq ikonu Əsas səhifəni yenidən açır."
+      "text": "Hər dəfə qayıdanda Əsas səhifə açılır. Son layihənə Davam et, Yeni layihə başla, və ya Nümunələr, Dərslər, yaxud Layihələrim içindən birini aç. Alətlər panelindəki tətbiq ikonu Əsas səhifəni yenidən açır."
     },
     "toolbar": {
       "title": "Alətlər paneli",
@@ -202,9 +202,13 @@
       "title": "Soruş",
       "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır: ünvanını Ayarlar › Onlayn bölməsində əlavə et."
     },
-    "planetLessons": {
-      "title": "Planet və Dərslər",
-      "text": "Planet layihələrini paylaşır və başqalarının paylaşdıqlarını tapır. Dərslər nişanlar və Kəşfiyyatçı Gündəliyi olan bələdçili addımlardır. Onları Əsas səhifədən və ya alətlər siyahısından aç."
+    "planet": {
+      "title": "Planet",
+      "text": "Planet layihələrini paylaşır və başqalarının paylaşdıqlarını tapır. Onu Əsas səhifədən və ya alətlər siyahısından aç."
+    },
+    "lessons": {
+      "title": "Dərslər",
+      "text": "Dərslər nişanlar və Kəşfiyyatçı Gündəliyi olan bələdçili addımlardır. Onları Əsas səhifədən və ya alətlər siyahısından aç."
     },
     "settings": {
       "title": "Ayarlar",

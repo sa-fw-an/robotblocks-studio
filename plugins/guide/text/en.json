@@ -182,7 +182,7 @@
     },
     "offline": {
       "title": "No internet?",
-      "text": "Once you have opened the app with the internet on, it also opens without it. Only what needs a server, like {planet.title}, has to wait."
+      "text": "Once you have opened the app with the internet on, it also opens without it. Only what needs a server has to wait."
     }
   },
   "phone": {

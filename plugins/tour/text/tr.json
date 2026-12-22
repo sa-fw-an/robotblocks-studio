@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Ana Sayfa",
-      "text": "Her geri geldiğinde Ana Sayfa açılır. Son projene devam et, Yeni proje başlat ya da Örnekler, Gezegen, Dersler veya Projelerim'den birini aç. Araç çubuğundaki uygulama simgesi Ana Sayfa'yı yeniden açar."
+      "text": "Her geri geldiğinde Ana Sayfa açılır. Son projene devam et, Yeni proje başlat ya da Örnekler, Dersler veya Projelerim'den birini aç. Araç çubuğundaki uygulama simgesi Ana Sayfa'yı yeniden açar."
     },
     "toolbar": {
       "title": "Araç çubuğu",
@@ -202,9 +202,13 @@
       "title": "Sor",
       "text": "Sor, bloklarının yanında açılır. Yardımcı soruları cevaplar ve bir proje yapabilir ya da düzeltebilir, Melodi yapıcı melodiler yapar, Düşünme ise yaptıkların hakkında konuşur. Sor bir sunucuya ihtiyaç duyar: adresini Ayarlar › Çevrimiçi bölümüne ekle."
     },
-    "planetLessons": {
-      "title": "Gezegen ve Dersler",
-      "text": "Gezegen projelerini paylaşır ve başkalarının paylaştıklarını bulur. Dersler, rozetleri ve bir Kâşif Günlüğü olan rehberli adımlardır. Onları Ana Sayfa'dan ya da araç listesinden aç."
+    "planet": {
+      "title": "Gezegen",
+      "text": "Gezegen projelerini paylaşır ve başkalarının paylaştıklarını bulur. Onu Ana Sayfa'dan ya da araç listesinden aç."
+    },
+    "lessons": {
+      "title": "Dersler",
+      "text": "Dersler, rozetleri ve bir Kâşif Günlüğü olan rehberli adımlardır. Onları Ana Sayfa'dan ya da araç listesinden aç."
     },
     "settings": {
       "title": "Ayarlar",

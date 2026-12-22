@@ -52,6 +52,12 @@ The built app's security rules (its Content Security Policy, in `apps/studio/che
 
 So a plain `http://` address on another computer, typed in Settings, is blocked by the page. Use `https://`, or build the app with that address. The dev server (`pnpm --filter @rbs/studio dev`) has no such rules, so try a change in a build too.
 
+## Hidden while no server address is set
+
+Give your plugin `serverFeature: 'share'` in `plugin.ts`. While no server address is set, the window then hides its toolbar buttons, Home tiles, tools, blocks in the palettes, and its switch in Settings, More blocks and More tools. They show as soon as an address is set (`base/app/src/window/hidden-plugins.ts`). A project that already has your blocks still shows them. A piece with no `act` still draws, so it can open a dialog that says a server is needed.
+
+A server that is set but does not answer hides nothing: your plugin says why, as below.
+
 ## Switch off when there is no server
 
 Don't ask the server yourself. The `server-check` plugin reads the connection, and tells you why a feature is off.
