@@ -62,7 +62,7 @@ function countMarked(grid: Grid): number {
   return grid.columns.reduce((count, column) => count + column.marked.length, 0);
 }
 
-/** The status line's words: the note playing now, the action just made, the deleted tool block, or the size of the grid. */
+/** The status line's words: the note playing now, the action just made, the deleted tool block, how to start on an empty grid, or the size of the grid. */
 export function statusWords(phrase: Phrase, words: Words): string {
   const { grid, preview } = phrase;
   const notes = grid.columns.length;
@@ -71,5 +71,7 @@ export function statusWords(phrase: Phrase, words: Words): string {
   }
   if (phrase.isMade) return words('made');
   if (!phrase.isLinked) return words('unlinked');
-  return fillWords(words('status'), { rows: grid.rows.length, notes, marked: countMarked(grid) });
+  const marked = countMarked(grid);
+  if (marked === 0) return words('hint');
+  return fillWords(words('status'), { rows: grid.rows.length, notes, marked });
 }

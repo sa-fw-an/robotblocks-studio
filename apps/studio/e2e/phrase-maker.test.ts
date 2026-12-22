@@ -18,6 +18,12 @@ async function markMelody(tool: Locator): Promise<void> {
   }
 }
 
+async function middleOf(tool: Locator, name: string): Promise<{ x: number; y: number }> {
+  const box = await tool.getByRole('button', { name }).boundingBox();
+  if (box === null) throw new Error(`${name} is not on the page`);
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+}
+
 // Lyrics is a less used action, so it is in the tool's more menu.
 async function showLyrics(tool: Locator): Promise<void> {
   await tool.getByRole('button', { name: 'More actions' }).click();
@@ -234,3 +240,29 @@ for (const phone of PHONES) {
     ).toHaveCount(1);
   });
 }
+
+test('a drag paints the cells it crosses, and dragging a note’s end makes the note longer', async ({
+  page,
+}) => {
+  const tool = await openTool(page, 'Phrase maker');
+  const first = await middleOf(tool, 'sol 4, note 1');
+  const last = await middleOf(tool, 'sol 4, note 3');
+
+  await page.mouse.move(first.x, first.y);
+  await page.mouse.down();
+  await page.mouse.move(last.x, last.y);
+  await page.mouse.up();
+  for (const note of [1, 2, 3]) {
+    const cell = tool.getByRole('button', { name: `sol 4, note ${note}` });
+    await expect(cell).toHaveAttribute('aria-pressed', 'true');
+  }
+
+  const value = await tool.getByRole('button', { name: 'Note 1, 1/4' }).boundingBox();
+  if (value === null) throw new Error('The note value is not on the page');
+  const end = { x: value.x + value.width - 3, y: value.y + value.height / 2 };
+  await page.mouse.move(end.x, end.y);
+  await page.mouse.down();
+  await page.mouse.move(end.x + value.width, end.y);
+  await page.mouse.up();
+  await expect(tool.getByRole('button', { name: 'Note 1, 1/4' })).toHaveCount(0);
+});
