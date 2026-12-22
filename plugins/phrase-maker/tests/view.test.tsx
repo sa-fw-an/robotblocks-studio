@@ -160,3 +160,12 @@ test('Export saves the grid as a web page, and keeps its address until the downl
   });
   expect(revoke).toHaveBeenCalledWith('blob:test');
 });
+
+test("a note's value button is as wide as its cells, so the footer's columns line up with the grid's", async () => {
+  await showPhraseMaker();
+
+  const cellWidth = cell('sol 4', 1).style.width;
+
+  expect(cellWidth).not.toBe('');
+  expect(screen.getByRole('button', { name: /^Note 1,/ }).style.width).toBe(cellWidth);
+});
