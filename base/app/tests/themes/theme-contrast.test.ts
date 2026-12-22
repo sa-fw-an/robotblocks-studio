@@ -5,6 +5,8 @@ import type { UiColorName } from '../../src/themes/theme';
 
 // Lines, icons and the focus ring need 3:1 against what is behind them (WCAG 1.4.11).
 const NON_TEXT_CONTRAST = 3;
+// Panel and cell borders are quiet, but a grid of empty cells must still show.
+const BORDER_CONTRAST = 1.35;
 const WORD_COLORS: UiColorName[] = ['text', 'muted', 'accent', 'warning'];
 const NON_TEXT_COLORS: UiColorName[] = ['focus', 'error', 'success'];
 const BACKGROUNDS: UiColorName[] = ['bg', 'panel'];
@@ -36,6 +38,11 @@ describe.each(Object.entries(THEMES))(
       expect(contrastRatio(theme.ui[icon], theme.ui[background])).toBeGreaterThanOrEqual(
         NON_TEXT_CONTRAST,
       );
+    });
+
+    test.each(BACKGROUNDS)('borders can be seen on %s', (background) => {
+      const ratio = contrastRatio(theme.ui.border, theme.ui[background]);
+      expect(ratio).toBeGreaterThanOrEqual(BORDER_CONTRAST);
     });
 
     test.each(['success', 'error', 'accent'] as const)('words on a %s fill read well', (fill) => {
