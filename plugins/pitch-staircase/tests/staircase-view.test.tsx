@@ -41,7 +41,7 @@ test('each pitch block in the tool block gives a stair, highest first', async ()
   ]);
 });
 
-test('clicking a stair adds a stair 3/2 above, plays it for a beat, and marks unsaved work', async () => {
+test('clicking a stair adds a stair 3/2 above, and plays it for a beat', async () => {
   const record = await showStaircase([SOL_3]);
 
   clickStair('sol 3');
@@ -52,7 +52,6 @@ test('clicking a stair adds a stair 3/2 above, plays it for a beat, and marks un
   ]);
   expect(record.played.map((note) => Math.round(note.hz))).toEqual([294]);
   expect(record.played[0]?.length).toBe(BEAT_MILLISECONDS / 1000);
-  expect(record.unsavedWork).toEqual([true]);
 });
 
 test('typing 2 over 1 in the ratio boxes makes the next stair an octave up', async () => {
@@ -184,7 +183,6 @@ test('"Every tool that writes blocks undoes in one step": Save as action writes 
       },
     ],
   ]);
-  expect(record.unsavedWork).toEqual([true, false]);
 });
 
 // The pitch of the first block in the saved action.

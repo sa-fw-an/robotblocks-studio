@@ -22,7 +22,7 @@ export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
-  unsavedWork: boolean[];
+  kept: PlainValue[];
 };
 
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
@@ -80,11 +80,12 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   };
 }
 
-function fakeWindow(record: ToolRecord): ToolWindow {
+function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWindow {
   return {
     ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
+    savedWork: saved,
+    saveWork: (value) => record.kept.push(value),
   };
 }
 
@@ -149,9 +150,9 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
 }
 
 /** Shows the Pitch Slider with only its needs as stand-ins, opened from a tool block holding `setup`. */
-export async function showSlider(setup: FoundBlock[] = []) {
-  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [] };
+export async function showSlider(setup: FoundBlock[] = [], saved?: PlainValue) {
+  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
   const kernel = await startTool(setup, record);
-  render(<SliderView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
+  render(<SliderView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />);
   return record;
 }

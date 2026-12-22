@@ -57,7 +57,6 @@ function otherActions(
         { steps: mode.steps, name: modeName, temperament, stepNames },
         toolWindow.openedFrom,
       );
-      toolWindow.setUnsavedWork(false);
       markMade();
     },
   };

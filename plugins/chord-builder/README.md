@@ -60,10 +60,9 @@ it starts in the key kept for that tool block, else C major.
   takes the pitch blocks' colour. The status line says the key and how many beats hold a chord,
   or which beat is playing. In the tools list it is under Make music, in the pitch blocks'
   colour.
-- The key, the beats a bar and the chords are kept in this browser for the tool block after each
-  change (`toolWindow.saveWork`, one for each tool block in each project, the newest 20;
-  `progression.ts`), so closing the tool and opening it again from the same tool block brings them
-  back. Opening the tool is no change, so it keeps nothing. They are never kept in the project.
+- The key, the beats a bar and the chords are kept in the project for the tool block after each
+  change (`toolWindow.saveWork`, `progression.ts`), so closing the tool and opening it again from
+  the same tool block brings them back. Opening the tool is no change, so it keeps nothing.
 
 ## Needs
 

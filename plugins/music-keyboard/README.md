@@ -50,10 +50,9 @@ and record them into note blocks.
   the tempo, metronome, octave, Add a key and MIDI sit above the keys, and the recorded notes below them. The status
   line says how to start, the count-in, how many notes are recorded, or that they are playing. A held key and
   the recorded notes take the pitch blocks' colour. In the tools list it is under Make music.
-- The tool window keeps the notes shown, and the keys added, in this browser for its tool block (`toolWindow.saveWork`,
-  one recording for each tool block in each project, the newest 20; `saved-notes.ts`). Closing
-  the tool and opening it again from the same block brings them back. They are never kept in the
-  project.
+- The notes shown, and the keys added, are kept in the project for the tool block
+  (`toolWindow.saveWork`, `saved-notes.ts`). Closing the tool and opening it again from the same
+  block brings them back, and Undo takes a change back.
 - **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note shown,
   with its keys' blocks (pitches, `music.hertz` or `drums.play-drum`) or a `music.rest`, in
   one edit step: one undo takes it back. When the mouth names an instrument, the notes go inside

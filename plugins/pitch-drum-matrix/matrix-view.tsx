@@ -20,7 +20,7 @@ function useKeptMatrix(api: PluginApi, toolWindow: ToolWindow) {
     return restoreMarks(toolWindow.savedWork, setup);
   });
   const [isMade, setIsMade] = useState(false);
-  // Only a change is kept: opening the tool is none, and only the newest 20 kept works stay.
+  // Only a change is kept: opening the tool is none.
   const keepMatrix = (next: Matrix) => {
     setMatrix(next);
     setIsMade(false);
@@ -67,13 +67,12 @@ function makeBlocksAction({ api, toolWindow }: ToolProps, { matrix, setIsMade }:
     isDisabled: !hasMarks(matrix),
     act: () => {
       makeMatrixBlocks(api, matrix, toolWindow.openedFrom);
-      toolWindow.setUnsavedWork(false);
       setIsMade(true);
     },
   };
 }
 
-function clearAction({ api, toolWindow }: ToolProps, { matrix, keepMatrix }: Kept): ToolAction {
+function clearAction({ api }: ToolProps, { matrix, keepMatrix }: Kept): ToolAction {
   return {
     name: 'clear',
     label: api.text.find('clear'),
@@ -81,7 +80,6 @@ function clearAction({ api, toolWindow }: ToolProps, { matrix, keepMatrix }: Kep
     isDisabled: !hasMarks(matrix),
     act: () => {
       keepMatrix(clearMarks(matrix));
-      toolWindow.setUnsavedWork(false);
     },
   };
 }
@@ -116,7 +114,6 @@ export function MatrixView(props: ToolProps): ReactNode {
     const marked = markCell(matrix, row, drum);
     keepMatrix(marked);
     playRow(api, marked, row);
-    toolWindow.setUnsavedWork(hasMarks(marked));
   };
   return (
     <div className="rbs-tool-recipe">

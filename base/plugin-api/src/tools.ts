@@ -14,9 +14,9 @@ export type ToolWindow = {
   saved: PlainValue | undefined;
   /** Keeps a plain value for this tool in this browser. */
   save(value: PlainValue): void;
-  // What this tool kept with `saveWork` for the tool block that opened it, in this project. Never kept in the project.
+  // What this tool kept in the project with `saveWork`, for the tool block that opened it.
   savedWork: PlainValue | undefined;
-  /** Keeps a plain value for this tool in this browser, for the tool block that opened it in this project. Only the newest 20 are kept. */
+  /** Keeps a plain value for this tool in the project, for the tool block that opened it. Each call is one edit step. */
   saveWork(value: PlainValue): void;
   /** Says whether the tool holds work not yet written as blocks, so closing asks first. */
   setUnsavedWork(hasUnsavedWork: boolean): void;

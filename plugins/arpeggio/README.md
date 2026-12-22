@@ -27,10 +27,9 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
 - The window follows the tool recipe: **Play** is the main action, first; the grid fills the
   window, its cells growing with it; the status line says how many steps are marked, which
   step is playing, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Make music, in the pitch blocks' colour.
-- The tool window keeps the marks in this browser for its tool block (`toolWindow.saveWork`, one
-  grid for each tool block in each project, the newest 20; `saved-marks.ts`). Closing the tool and opening
-  it again from the same block brings them back, as long as the block has as many steps. They are
-  never kept in the project.
+- The marks are kept in the project for the tool block (`toolWindow.saveWork`, `saved-marks.ts`).
+  Closing the tool and opening it again from the same block brings them back, as long as the block
+  has as many steps.
 - **Play** plays each note in turn, once per step: at the step's mark, or a rest. Each sound lasts
   its note value at the project's tempo (`music.tempo`), through the `sound` service.
 - **Save as action** writes an action named `arpeggio` (`arpeggio1`… when taken) that plays what

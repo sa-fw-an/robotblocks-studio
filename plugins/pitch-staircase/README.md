@@ -33,11 +33,9 @@ gives one stair. Without one there is a single stair at sol 3.
   boxes sit above the stairs, and the stairs share all the height the window has, in the pitch
   blocks' colour. The status line says how many stairs there are and what a click adds, that
   a stair was refused, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Pitch and scales.
-- The tool window keeps the stairs added in this browser for its tool block
-  (`toolWindow.saveWork`, one staircase for each tool block in each project, the newest 20;
-  `saved-stairs.ts`).
-  Closing the tool and opening it again from the same block brings them back, Undo too, as long
-  as each still grows from a stair the block gives. They are never kept in the project.
+- The stairs added are kept in the project for the tool block (`toolWindow.saveWork`,
+  `saved-stairs.ts`). Closing the tool and opening it again from the same block brings them back,
+  Undo too, as long as each still grows from a stair the block gives.
 - **Save as action** writes a `stair` action (`stair1`, `stair2`… when taken) holding a block
   per stair, highest first, in one edit step: a `music.pitch` when the stair is a pitch of the
   scale, else a `music.hertz`. A stair made by clicking gets its hertz from a `logic.times`

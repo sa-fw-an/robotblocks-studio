@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import { MetronomeRow } from './metronome-row';
+import { metronomesToSave, restoreMetronomes } from './saved-metronomes';
 import { makeTempoBlocks, readSetupMetronomes } from './tempo-blocks';
 import type { Metronome } from './tempo-blocks';
 import { useMetronomes } from './use-metronomes';
@@ -39,16 +40,18 @@ function MetronomeList({ api, metronomes, elapsed, isPlaying, setTempo }: ListPr
 /** The Tempo tool: a metronome for each tempo block in the tool block, to hear, change and tap, then write as blocks. */
 export function TempoView({ api, toolWindow }: ToolProps): ReactNode {
   const find = (key: string) => api.text.find(key);
+  const [setup] = useState(() => readSetupMetronomes(api, toolWindow.openedFrom));
   const [metronomes, setMetronomes] = useState(() =>
-    readSetupMetronomes(api, toolWindow.openedFrom),
+    restoreMetronomes(toolWindow.savedWork, setup),
   );
   const [isPlaying, setIsPlaying] = useState(false);
   const [status, setStatus] = useState<Status>('ready');
   const elapsed = useMetronomes(api, metronomes, isPlaying);
   const setTempo = (index: number, bpm: number) => {
     if (metronomes[index]?.bpm === bpm) return;
-    setMetronomes(metronomes.map((old, place) => (place === index ? { ...old, bpm } : old)));
-    toolWindow.setUnsavedWork(true);
+    const changed = metronomes.map((old, place) => (place === index ? { ...old, bpm } : old));
+    setMetronomes(changed);
+    toolWindow.saveWork(metronomesToSave(changed, setup));
   };
   const togglePlay = () => {
     setIsPlaying(!isPlaying);
@@ -57,7 +60,6 @@ export function TempoView({ api, toolWindow }: ToolProps): ReactNode {
   const play = { name: 'play', label: find(isPlaying ? 'stop' : 'play'), act: togglePlay };
   const make = () => {
     makeTempoBlocks(api, metronomes, toolWindow.openedFrom);
-    toolWindow.setUnsavedWork(false);
     setStatus('made');
   };
   return (

@@ -1,22 +1,55 @@
 import { expect, test } from 'vitest';
-import { readWork, withWork } from '../src/tools/tool-work';
+import { applyStep, makeEmptyProject } from '@rbs/program';
+import type { PlainValue, Project } from '@rbs/plugin-api';
+import { isBlankProject } from '../src/storage/blank-project';
+import { makeWorkStep, readBrowserWork, readWork } from '../src/tools/tool-work';
 
-const PLACE = { project: 'p1', from: 'b1' };
+const FROM_B1 = { tool: 'sea.net', openedFrom: 'b1' };
+const FROM_LIST = { tool: 'sea.net', openedFrom: undefined };
 
-test('kept work reads back only for its own tool block and project', () => {
-  const stored = withWork(undefined, PLACE, 'grid');
+// A project holding these blocks, all of a plugin that is off.
+function projectWith(...ids: string[]): Project {
+  const empty = makeEmptyProject({ id: 'p1', title: '', now: '', appVersion: '' });
+  return {
+    ...empty,
+    blocks: Object.fromEntries(ids.map((id) => [id, { name: 'sea.net' }])),
+    stacks: ids.map((top) => ({ top, x: 0, y: 0 })),
+  };
+}
 
-  expect(readWork(stored, PLACE)).toBe('grid');
-  expect(readWork(stored, { project: 'p1', from: 'b2' })).toBeUndefined();
-  expect(readWork(stored, { project: 'p2', from: 'b1' })).toBeUndefined();
+function keep(project: Project, place: typeof FROM_B1 | typeof FROM_LIST, work: PlainValue) {
+  return applyStep(project, makeWorkStep(project, place, work, 'sea.net'), {
+    plugins: [],
+    findBlock: () => undefined,
+    send: () => undefined,
+  });
+}
+
+test('work kept in the project reads back only for its own tool block', () => {
+  const project = keep(projectWith('b1'), FROM_B1, 'grid');
+
+  expect(readWork(project, FROM_B1)).toBe('grid');
+  expect(readWork(project, FROM_LIST)).toBeUndefined();
+  expect(readWork(project, { tool: 'sea.crab', openedFrom: 'b1' })).toBeUndefined();
 });
 
-test('only the newest 20 works are kept, and keeping one again moves it first', () => {
-  let stored = withWork(undefined, PLACE, 'first');
-  for (let block = 2; block <= 21; block++) {
-    stored = withWork(stored, { project: 'p1', from: `b${String(block)}` }, block);
-  }
+test('the work of a tool block that is gone is dropped the next time its tool keeps work', () => {
+  const kept = keep(projectWith('b1'), FROM_B1, 'grid');
 
-  expect(readWork(stored, PLACE)).toBeUndefined();
-  expect(readWork(stored, { project: 'p1', from: 'b2' })).toBe(2);
+  const after = keep({ ...kept, blocks: {}, stacks: [] }, FROM_LIST, 'new');
+
+  expect(after.pluginData).toEqual({ app: { toolWork: { 'sea.net': { '': 'new' } } } });
+});
+
+test("a project with only a tool's work is not blank, so it is not deleted as an empty one", () => {
+  expect(isBlankProject(projectWith())).toBe(true);
+  expect(isBlankProject(keep(projectWith(), FROM_LIST, 'grid'))).toBe(false);
+});
+
+test('work v0.10.0 kept in the browser reads back for its project and tool block', () => {
+  const stored = [{ project: 'p1', from: 'b1', work: 'old grid' }];
+
+  expect(readBrowserWork(stored, projectWith('b1'), FROM_B1)).toBe('old grid');
+  expect(readBrowserWork(stored, projectWith('b1'), FROM_LIST)).toBeUndefined();
+  expect(readBrowserWork('broken', projectWith('b1'), FROM_B1)).toBeUndefined();
 });

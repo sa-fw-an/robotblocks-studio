@@ -5,7 +5,7 @@ import { defineModeBlocks } from './mode-blocks';
 import type { ModeForBlocks } from './mode-blocks';
 import type { ModeSteps } from './mode-pattern';
 import { playMode } from './play-mode';
-import { startMode } from './start-mode';
+import { readSetup, startMode } from './start-mode';
 import { tuningChoice } from './wheel-tunings';
 import type { WheelMode } from './wheel-tunings';
 
@@ -44,8 +44,10 @@ export function useModeSteps(api: PluginApi, toolWindow: ToolWindow) {
   const show = (next: WheelMode) => {
     setMode(next);
     remember(next);
-    toolWindow.save({ steps: [...next.steps], tuning: next.tuning });
-    toolWindow.setUnsavedWork(true);
+    const kept = { steps: [...next.steps], tuning: next.tuning };
+    toolWindow.saveWork({ ...kept, setup: readSetup(api, toolWindow) });
+    // The browser keeps it too, so a new project's wheel starts from the last mode.
+    toolWindow.save(kept);
   };
   const retune = (next: WheelMode) => {
     setHistory([...history, mode]);

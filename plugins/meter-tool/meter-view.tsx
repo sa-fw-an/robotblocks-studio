@@ -12,6 +12,7 @@ import { BeatButtons, MeterSign, timeSignature } from './meter-beats';
 import { makeMeterBlocks, readSetupMeter } from './meter-blocks';
 import { MOST_BEATS, makeMeter } from './meter-model';
 import type { ToolMeter } from './meter-model';
+import { meterToSave, restoreMeter } from './saved-meter';
 import { useMeterPlayer } from './use-meter-player';
 import './meter-tool.css';
 
@@ -129,12 +130,13 @@ function statusWords(api: PluginApi, meter: ToolMeter, isMade: boolean): string 
 
 // The meter being changed, and what the bar's actions do to it.
 function useMeterTool({ api, toolWindow }: ToolProps) {
-  const [meter, setMeter] = useState(() => readSetupMeter(api, toolWindow.openedFrom));
+  const [setup] = useState(() => readSetupMeter(api, toolWindow.openedFrom));
+  const [meter, setMeter] = useState(() => restoreMeter(toolWindow.savedWork, setup));
   const [isMade, setIsMade] = useState(false);
   const change = (changed: ToolMeter) => {
     setMeter(changed);
     setIsMade(false);
-    toolWindow.setUnsavedWork(true);
+    toolWindow.saveWork(meterToSave(changed, setup));
   };
   return {
     meter,
@@ -142,12 +144,10 @@ function useMeterTool({ api, toolWindow }: ToolProps) {
     change,
     // Back to the meter the tool block holds, as when the tool opened.
     reset: () => {
-      change(readSetupMeter(api, toolWindow.openedFrom));
-      toolWindow.setUnsavedWork(false);
+      change(setup);
     },
     makeBlocks: () => {
       makeMeterBlocks(api, meter, toolWindow.openedFrom);
-      toolWindow.setUnsavedWork(false);
       setIsMade(true);
     },
   };

@@ -22,7 +22,7 @@ export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
-  unsavedWork: boolean[];
+  kept: PlainValue[];
 };
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
@@ -77,11 +77,12 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   };
 }
 
-function fakeWindow(record: ToolRecord): ToolWindow {
+function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWindow {
   return {
     ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
+    savedWork: saved,
+    saveWork: (value) => record.kept.push(value),
   };
 }
 
@@ -116,9 +117,9 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number) {
 }
 
 /** Shows the Meter tool with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm`. */
-export async function showMeter(setup: FoundBlock[] = [], bpm = 90) {
-  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [] };
+export async function showMeter(setup: FoundBlock[] = [], bpm = 90, saved?: PlainValue) {
+  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
   const kernel = await startTool(setup, record, bpm);
-  render(<MeterView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
+  render(<MeterView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />);
   return record;
 }

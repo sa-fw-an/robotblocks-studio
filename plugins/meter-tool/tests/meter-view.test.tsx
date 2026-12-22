@@ -27,13 +27,18 @@ test('a set-meter block inside the tool block gives the meter the tool starts wi
   expect(strongBeats()).toEqual(['1']);
 });
 
-test('pressing a beat makes it strong and marks unsaved work', async () => {
+test('pressing a beat makes it strong and keeps it in the project', async () => {
   const record = await showMeter(THREE_FOUR);
 
   fireEvent.click(screen.getByRole('button', { name: 'Beat 2' }));
 
   expect(strongBeats()).toEqual(['1', '2']);
-  expect(record.unsavedWork).toEqual([true]);
+  cleanup();
+  await showMeter(THREE_FOUR, 90, record.kept.at(-1));
+  expect(strongBeats()).toEqual(['1', '2']);
+  cleanup();
+  await showMeter(setMeter(4, '1/4'), 90, record.kept.at(-1));
+  expect(strongBeats()).toEqual(['1', '3']);
 });
 
 test('Play goes round the bar, high on strong beats and low on weak beats', async () => {

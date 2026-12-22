@@ -27,7 +27,6 @@ export type ToolRecord = {
   held: Omit<NoteBooking, 'at' | 'length'>[];
   released: string[];
   hits: Omit<HitBooking, 'at'>[];
-  unsavedWork: boolean[];
   kept: PlainValue[];
 };
 
@@ -89,7 +88,6 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     openedFrom: 'tool1',
     savedWork: saved,
     saveWork: (value) => record.kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
   };
 }
 
@@ -174,7 +172,6 @@ export async function showKeyboard(
     held: [],
     released: [],
     hits: [],
-    unsavedWork: [],
     kept: [],
   };
   const kernel = await startTool(setup, record, bpm, key);

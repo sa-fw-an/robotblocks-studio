@@ -34,6 +34,8 @@ the meter's own (below). `set-meter` holds only beats and a beat value, so a gro
 - **Make blocks** writes `music.set-meter` (a whole beat value as a number, any other as text
   like `3/8`, as a note value slot saves it), then one `music.on-strong-beat` for each strong beat,
   running the action called `action`, in one edit step: one undo takes it back.
+- The meter is kept in the project for the tool block, and comes back while the blocks inside it are
+  the same (`saved-meter.ts`).
 
 ## Needs
 

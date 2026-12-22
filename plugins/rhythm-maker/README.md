@@ -24,7 +24,7 @@ A click on a piece does what the mode says:
 
 **Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again until **Stop**. Each ruler loops on its own length.
 
-The tool window keeps the rulers in this browser for its tool block (`toolWindow.saveWork`, one for each tool block in each project, the newest 20), so closing it and opening it again from the same tool block brings them back. Rulers kept by v0.8.9, in its one tool-wide setting (`app.toolSaved.rhythm-maker.ruler`), are read once for their tool block when it has none of its own (an upgrade step in `saved-rulers.ts`). Kept rulers are used only while the block's drums and instruments are the same; **Clear** goes back to the block's setup.
+The rulers are kept in the project for the tool block (`toolWindow.saveWork`), so closing it and opening it again from the same tool block brings them back. Rulers kept by v0.8.9, in its one tool-wide setting (`app.toolSaved.rhythm-maker.ruler`), are read once for their tool block when it has none of its own (an upgrade step in `saved-rulers.ts`). Kept rulers are used only while the block's drums and instruments are the same; **Clear** goes back to the block's setup.
 
 Undo takes back the tool's own changes. Saving writes one edit step, so one undo in the workspace takes it all back:
 

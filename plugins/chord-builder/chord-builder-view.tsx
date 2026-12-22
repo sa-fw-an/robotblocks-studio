@@ -43,7 +43,6 @@ function makeBlocksAction(
     isDisabled: !hasChords(builder.progression),
     act: () => {
       makeChordBlocks(api, builder.progression, toolWindow.openedFrom);
-      toolWindow.setUnsavedWork(false);
       markMade();
     },
   };

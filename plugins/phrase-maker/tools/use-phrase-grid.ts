@@ -87,7 +87,7 @@ type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlu
 function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
   const [setup] = useState(() => readSetup(api.program.read(), toolWindow.openedFrom, optional));
   const [grid, setGrid] = useState(() => restoreGrid(toolWindow.savedWork, setup));
-  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  // Opening the tool is no change, so it is not saved.
   const isOpening = useRef(true);
   useEffect(() => {
     if (isOpening.current) {
@@ -121,7 +121,6 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
     stopPreview();
     setGrid(next);
     setSelection(nextSelection);
-    toolWindow.setUnsavedWork(true);
   };
   const changeRows = (next: Grid, label: string, nextSelection: Selection = selection) => {
     change(next, nextSelection);
@@ -160,7 +159,6 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const [madeFrom, setMadeFrom] = useState<Grid | undefined>(undefined);
   const save = () => {
     saveGrid(api, grid, toolWindow.openedFrom);
-    toolWindow.setUnsavedWork(false);
     setMadeFrom(grid);
   };
   const exportPage = () => {

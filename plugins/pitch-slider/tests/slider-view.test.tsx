@@ -32,7 +32,17 @@ test('the up arrow moves a semitone and plays it for a beat at the project tempo
   expect(Number(slider('Slider 1').value)).toBeCloseTo(466.16, 2);
   expect(record.played).toHaveLength(1);
   expect(record.played[0]?.length).toBe(60 / TEMPO);
-  expect(record.unsavedWork).toEqual([true]);
+});
+
+test('the sliders kept in the project come back, until the hertz blocks change', async () => {
+  const kept = { frequencies: [500], setup: [440] };
+
+  await showSlider([HERTZ_440], kept);
+  expect(slider('Slider 1').value).toBe('500');
+  cleanup();
+  await showSlider([HERTZ_220], kept);
+
+  expect(slider('Slider 1').value).toBe('220');
 });
 
 test('Shift with the down arrow moves an octave down', async () => {
@@ -49,6 +59,7 @@ test('dragging plays a tone as the slider moves', async () => {
   fireEvent.change(slider('Slider 1'), { target: { value: '500' } });
 
   expect(slider('Slider 1').value).toBe('500');
+  expect(record.kept).toEqual([{ frequencies: [500], setup: [440] }]);
   expect(record.played.map((note) => note.hz)).toEqual([500]);
 });
 

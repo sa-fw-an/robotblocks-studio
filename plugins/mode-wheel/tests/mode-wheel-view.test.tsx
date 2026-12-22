@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import type { FoundBlock } from '../../tools/services';
 import { showModeWheel } from './show-mode-wheel';
 
 // The download is the browser's; the test only checks what the tool hands it.
@@ -45,27 +46,45 @@ test('with no setup and nothing saved, the wheel starts from major', async () =>
   expect(screen.getByRole('checkbox', { name: 'mi' }).getAttribute('aria-checked')).toBe('true');
 });
 
-test('turning a step on plays it, marks unsaved work and keeps the steps and tuning in this browser', async () => {
+test('turning a step on plays it and keeps the steps and tuning in the project, and in this browser', async () => {
   const record = await showModeWheel();
 
   fireEvent.click(screen.getByRole('checkbox', { name: 'do♯' }));
 
   expect(screen.getByRole('checkbox', { name: 'do♯' }).getAttribute('aria-checked')).toBe('true');
   expect(record.played).toHaveLength(1);
-  expect(record.unsavedWork).toEqual([true]);
-  expect(record.saved.at(-1)).toEqual({
+  const kept = {
     steps: [true, true, true, false, true, true, false, true, false, true, false, true],
     tuning: '',
-  });
+  };
+  expect(record.saved.at(-1)).toEqual(kept);
+  expect(record.kept.at(-1)).toEqual({ ...kept, setup: { mode: '', temperament: '' } });
 });
 
-test('pressing the tonic, which always stays in, changes nothing: no Undo and no unsaved work', async () => {
+const SET_MINOR: FoundBlock = {
+  id: 'k1',
+  block: { name: 'music.set-key', slots: { key: 'C', mode: 'minor' } },
+};
+
+test('the mode kept in the project comes back, until the blocks in the tool block change', async () => {
+  const steps = Array.from({ length: 12 }, (_isIn, step) => step === 0 || step === 1);
+  const kept = { steps, tuning: '', setup: { mode: 'minor', temperament: '' } };
+
+  await showModeWheel([SET_MINOR], undefined, kept);
+  expect(screen.getByRole('checkbox', { name: 'do♯' }).getAttribute('aria-checked')).toBe('true');
+  cleanup();
+  await showModeWheel([], undefined, kept);
+
+  expect(screen.getByRole('checkbox', { name: 'do♯' }).getAttribute('aria-checked')).toBe('false');
+});
+
+test('pressing the tonic, which always stays in, changes nothing: no Undo and nothing kept', async () => {
   const record = await showModeWheel();
 
   fireEvent.click(screen.getByRole('checkbox', { name: 'do' }));
 
   expect(screen.getByRole('button', { name: 'Undo' })).toHaveProperty('disabled', true);
-  expect(record.unsavedWork).toEqual([]);
+  expect(record.kept).toEqual([]);
 });
 
 test('Undo takes back the last change on the wheel', async () => {
@@ -99,7 +118,6 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes one
     { name: 'A', octave: 4 },
     { name: 'A#', octave: 4 },
   ]);
-  expect(record.unsavedWork.at(-1)).toBe(false);
 });
 
 test('picking a named mode from the list sets the wheel to it, and Undo takes it back', async () => {
