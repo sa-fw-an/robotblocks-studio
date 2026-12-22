@@ -38,6 +38,11 @@
     color-mix(in srgb, var(--ui-text) 22%, transparent),
     var(--ui-shadow)
   );
+  /* The dim behind every dialog: a dark theme goes darker, as a veil of its light words would glow. */
+  --rbs-dim: light-dark(
+    color-mix(in srgb, var(--ui-text) 25%, transparent),
+    color-mix(in srgb, var(--ui-bg) 65%, transparent)
+  );
   /* A 2 px ring a little away from the control: clear, but lighter than a thick frame (WCAG 2.4.13). */
   --rbs-focus-outline: 2px solid var(--ui-focus);
   --rbs-focus-offset: 2px;
@@ -109,6 +114,14 @@
 .rbs-bubble,
 .rbs-trash-panel {
   box-shadow: var(--rbs-shadow);
+}
+
+/* A shadow wider than the window dims all of it, and takes no presses, so Stop still works. */
+.rbs-settings,
+.rbs-dialog:not(.rbs-dialog-box) {
+  box-shadow:
+    var(--rbs-shadow),
+    0 0 0 100vmax var(--rbs-dim);
 }
 
 /* The shared looks below use :where(), which adds no weight, so a rule for one panel or control
