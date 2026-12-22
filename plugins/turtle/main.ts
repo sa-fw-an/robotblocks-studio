@@ -47,7 +47,7 @@ import { showStackOnClick } from './stack-showing';
 import { followStartPlaces, forgetPlacesOnClear, letTurtlesBeDragged } from './turtle-dragging';
 import { turtleService } from './turtle-service';
 import { upgrades } from './upgrades';
-import { WrapButton } from './wrap-button';
+import { offerWrapSwitch } from './wrap-switch';
 
 // Only `start` gets these back from the services, so they are kept here for `stop`.
 let stopHearingNotes: (() => void) | undefined;
@@ -103,16 +103,6 @@ export default definePlugin({
   colors,
   memory,
   settings: [wrapAtEdgesSetting],
-  // Between the stage's Grid (100) and Clear (200).
-  pieces: [
-    {
-      name: 'wrap',
-      space: 'stage.buttons',
-      order: 150,
-      label: 'turtle.settings.wrapAtEdges.label',
-      view: WrapButton,
-    },
-  ],
   upgrades,
   start(api) {
     api.services.provide('turtle', turtleService);
@@ -125,6 +115,7 @@ export default definePlugin({
     stopDragging = letTurtlesBeDragged(api);
     followStartPlaces(api);
     forgetPlacesOnClear(api);
+    offerWrapSwitch(api);
   },
   stop() {
     stopHearingNotes?.();

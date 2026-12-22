@@ -85,7 +85,7 @@ test('the delete slide lights Delete in the block menu', () => {
   expect(picture.querySelector('.tour-lit-row')?.textContent).toBe('pictureWords.delete');
 });
 
-test("the stage window's header has Grid, Wrap and Clear, then minimize and maximize", () => {
+test("the stage window's header has View and Clear, then minimize and maximize", () => {
   const picture = showPicture('stageButtons');
 
   const icons = [...picture.querySelectorAll('.rbs-card-buttons .rbs-icon')].map((icon) =>
@@ -93,8 +93,7 @@ test("the stage window's header has Grid, Wrap and Clear, then minimize and maxi
   );
 
   expect(icons).toEqual([
-    'rbs-icon rbs-icon-grid',
-    'rbs-icon rbs-icon-wrapEdges',
+    'rbs-icon rbs-icon-eye',
     'rbs-icon rbs-icon-eraser',
     'rbs-icon rbs-icon-minimize',
     'rbs-icon rbs-icon-maximize',

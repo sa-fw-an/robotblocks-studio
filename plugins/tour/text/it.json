@@ -93,8 +93,7 @@
     "zoomOut": "Rimpicciolisci",
     "zoomIn": "Ingrandisci",
     "stage": "Palco",
-    "grid": "Griglia",
-    "wrap": "Le tartarughe riappaiono dal lato opposto ai bordi della scena",
+    "view": "Vista",
     "clear": "Pulisci il palco",
     "minimizeStage": "Riduci il palco a icona",
     "maximizeStage": "Ingrandisci il palco",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Griglia, Avvolgi e Pulisci",
-      "text": "I pulsanti del palco: Griglia disegna delle linee dietro il disegno, Avvolgi fa tornare dal lato opposto una tartaruga che esce da un bordo, e Pulisci cancella il disegno."
+      "text": "Il menu Vista, in alto nel palco, contiene Griglia e Avvolgi, e Pulisci è accanto: Griglia disegna delle linee dietro il disegno, Avvolgi fa tornare dal lato opposto una tartaruga che esce da un bordo, e Pulisci cancella il disegno."
     },
     "tools": {
       "title": "Strumenti",

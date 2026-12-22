@@ -93,8 +93,7 @@
     "zoomOut": "Zoom out",
     "zoomIn": "Zoom in",
     "stage": "Stage",
-    "grid": "Grid",
-    "wrap": "Turtles wrap at the stage edges",
+    "view": "View",
     "clear": "Clear the stage",
     "minimizeStage": "Minimize the stage",
     "maximizeStage": "Maximize the stage",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Grid, Wrap and Clear",
-      "text": "The stage's own buttons: Grid draws grid lines behind the drawing, Wrap brings a turtle that goes off one edge back on the other side, and Clear erases the drawing."
+      "text": "The View menu at the top of the stage holds Grid and Wrap, and Clear is beside it: Grid draws grid lines behind the drawing, Wrap brings a turtle that goes off one edge back on the other side, and Clear erases the drawing."
     },
     "tools": {
       "title": "Tools",

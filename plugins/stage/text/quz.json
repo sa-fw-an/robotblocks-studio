@@ -3,6 +3,7 @@
   "description": "Siq’ina pampa, qhipa pampan, tawa kuchusqankuna, llimp’ikunapas.",
   "picture": "Qhawana pampapa siq’in",
   "buttons": {
+    "view": "Qhaway",
     "grid": "Rejilla",
     "clear": "Escenariota pichay",
     "clearTitle": "¿Escenariota pichasqachu?",

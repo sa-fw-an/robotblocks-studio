@@ -93,8 +93,7 @@
     "zoomOut": "Uzaqlaşdır",
     "zoomIn": "Yaxınlaşdır",
     "stage": "Səhnə",
-    "grid": "Tor",
-    "wrap": "Tısbağalar səhnə kənarından o biri tərəfə keçir",
+    "view": "Görünüş",
     "clear": "Səhnəni təmizlə",
     "minimizeStage": "Səhnəni kiçilt",
     "maximizeStage": "Səhnəni böyüt",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Tor, Keçid və Təmizlə",
-      "text": "Səhnənin öz düymələri: Tor rəsmin arxasında tor xətləri çəkir, Keçid bir kənardan çıxan tısbağanı o biri tərəfdən geri gətirir, Təmizlə isə rəsmi silir."
+      "text": "Səhnənin başlığındakı Görünüş menyusunda Tor və Keçid var, Təmizlə isə yanındadır: Tor rəsmin arxasında tor xətləri çəkir, Keçid bir kənardan çıxan tısbağanı o biri tərəfdən geri gətirir, Təmizlə isə rəsmi silir."
     },
     "tools": {
       "title": "Alətlər",

@@ -93,8 +93,7 @@
     "zoomOut": "Dézoomer",
     "zoomIn": "Agrandir",
     "stage": "Scène",
-    "grid": "Grille",
-    "wrap": "Les tortues traversent les bords de la scène",
+    "view": "Affichage",
     "clear": "Effacer la scène",
     "minimizeStage": "Réduire la scène",
     "maximizeStage": "Agrandir la scène au maximum",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Grille, Traverser les bords et Effacer",
-      "text": "Les boutons de la scène : Grille dessine des lignes derrière le dessin, Traverser les bords fait revenir de l'autre côté une tortue qui sort par un bord, et Effacer efface le dessin."
+      "text": "Le menu Affichage, en haut de la scène, contient Grille et Traverser les bords, et Effacer est à côté : Grille dessine des lignes derrière le dessin, Traverser les bords fait revenir de l'autre côté une tortue qui sort par un bord, et Effacer efface le dessin."
     },
     "tools": {
       "title": "Outils",

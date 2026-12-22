@@ -93,8 +93,7 @@
     "zoomOut": "Reduzir",
     "zoomIn": "Ampliar",
     "stage": "Palco",
-    "grid": "Grade",
-    "wrap": "As tartarugas atravessam as bordas do palco",
+    "view": "Exibição",
     "clear": "Limpar o palco",
     "minimizeStage": "Minimizar o palco",
     "maximizeStage": "Maximizar o palco",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Grade, Atravessar bordas e Limpar",
-      "text": "Os botões do próprio palco: Grade desenha linhas atrás do desenho, Atravessar bordas faz uma tartaruga que sai por uma borda voltar pelo outro lado, e Limpar apaga o desenho."
+      "text": "O menu Exibição, no alto do palco, tem Grade e Atravessar bordas, e Limpar fica ao lado: Grade desenha linhas atrás do desenho, Atravessar bordas faz uma tartaruga que sai por uma borda voltar pelo outro lado, e Limpar apaga o desenho."
     },
     "tools": {
       "title": "Ferramentas",

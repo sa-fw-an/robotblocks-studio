@@ -93,8 +93,7 @@
     "zoomOut": "Alejar",
     "zoomIn": "Acercar",
     "stage": "Escenario",
-    "grid": "Cuadrícula",
-    "wrap": "Las tortugas dan la vuelta en los bordes del escenario",
+    "view": "Vista",
     "clear": "Limpiar el escenario",
     "minimizeStage": "Minimizar el escenario",
     "maximizeStage": "Maximizar el escenario",
@@ -187,7 +186,7 @@
     },
     "stageButtons": {
       "title": "Cuadrícula, Dar la vuelta y Limpiar",
-      "text": "Los botones propios del escenario: Cuadrícula dibuja líneas detrás del dibujo, Dar la vuelta hace que una tortuga que sale por un borde vuelva por el otro lado, y Limpiar borra el dibujo."
+      "text": "El menú Vista, arriba en el escenario, tiene Cuadrícula y Dar la vuelta, y Limpiar está al lado: Cuadrícula dibuja líneas detrás del dibujo, Dar la vuelta hace que una tortuga que sale por un borde vuelva por el otro lado, y Limpiar borra el dibujo."
     },
     "tools": {
       "title": "Herramientas",

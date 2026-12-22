@@ -29,6 +29,8 @@ export {
 export { drawOutline } from './block-outline';
 export type { OutlinePlan, SocketKind } from './block-outline';
 export type { BlockText } from './block-text';
+export { ChoiceMenu } from './choice-menu';
+export type { ChoiceMenuProps, MenuChoice, MenuChoiceGroup } from './choice-menu';
 export { useContractOnClose } from './close-motion';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';

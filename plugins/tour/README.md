@@ -7,7 +7,7 @@ words, with previous and next arrows, a count and dots. It opens by itself only 
 visit, once the welcome is answered. After that it opens only from **Take a tour** in the Help menu. It keeps no setting. The slides are listed in `slides.ts`, in this
 order: welcome, the turtle, "Who's making today?", Home, the toolbar, the project menu, the
 palettes in the rail and side panel, the block menu, delete with the trash and undo, the workspace, Play and Stop, Step and
-Slow, the stage window and its tray, the stage's Grid, Wrap and Clear, the tools list and the tool
+Slow, the stage window and its tray, the stage's View and Clear, the tools list and the tool
 recipe, Ask, Planet and Lessons, Settings, Help, the keyboard, and the end. Which slides were seen
 is kept only while the tour is open, never stored, so slides can be added or removed freely.
 
