@@ -25,8 +25,8 @@ test('a format 0 file gives its one track, with ticks counted from the start', (
   expect(file.ticksPerQuarter).toBe(QUARTER);
   expect(file.tracks).toEqual([
     [
-      { kind: 'note', tick: 0, channel: 0, key: 60, isOn: true },
-      { kind: 'note', tick: QUARTER, channel: 0, key: 60, isOn: false },
+      { kind: 'note', tick: 0, channel: 0, key: 60, velocity: 100 },
+      { kind: 'note', tick: QUARTER, channel: 0, key: 60, velocity: 0 },
     ],
   ]);
 });
@@ -48,14 +48,14 @@ test('an event without a status byte repeats the last one (running status)', () 
     tick: QUARTER,
     channel: 0,
     key: 64,
-    isOn: true,
+    velocity: 100,
   });
 });
 
 test('a note on with velocity 0 is a note off', () => {
   const events = [...noteOn(0, 60), ...ticks(QUARTER), 0x90, 60, 0];
 
-  expect(readFile(midiFile(0, [events])).tracks[0]?.[1]).toMatchObject({ isOn: false });
+  expect(readFile(midiFile(0, [events])).tracks[0]?.[1]).toMatchObject({ velocity: 0 });
 });
 
 test('the tempo, meter, key and track name are read from their meta events', () => {
