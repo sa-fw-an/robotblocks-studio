@@ -16,28 +16,21 @@ export const SOFT_BLOCKS = {
   'turtle.graphics': { fill: '#ABBBF1', stroke: '#6D7DB7' },
 } satisfies Record<string, BlockPair>;
 
-/** The Light theme's Classic block colours, by the app's colour names. A test checks they match the theme file. */
-export const CLASSIC_BLOCKS = {
-  'logic.flow': { fill: '#D98A43', stroke: '#B7651A' },
-  'logic.action': { fill: '#F3C800', stroke: '#DAAF30' },
-  'logic.boxes': { fill: '#FFB900', stroke: '#D18600' },
-  'logic.number': { fill: '#FF6EA1', stroke: '#FF2C76' },
-  'logic.boolean': { fill: '#D97DF5', stroke: '#B653D3' },
-  'music.rhythm': { fill: '#FF8700', stroke: '#E86B0E' },
-  'music.pitch': { fill: '#7CD622', stroke: '#57AD02' },
-  'music.tone': { fill: '#3EDCDD', stroke: '#1DBCBD' },
-  'drums.drum': { fill: '#3EDCDD', stroke: '#1DBCBD' },
-  'turtle.pen': { fill: '#92A9FF', stroke: '#5370DC' },
-} satisfies Record<string, BlockPair>;
-
-/** The dark edge round a letter of the page's own title: its colour mixed with black. */
-export const letterEdge = (fill: string): string => `color-mix(in srgb, ${fill} 55%, black)`;
-
 /** The Light theme's colour of words on blocks. */
 export const BLOCK_WORDS = '#282828';
 
 /** The turtle plugin's turtle picture colours: its first shell colour, skin, ink and eye shine. */
 export const TURTLE = { shell: '#ed001d', skin: '#A3D69B', ink: '#262A33', shine: '#FFFFFF' };
+
+/** The turtle's skin and shell as light falls on them: the seams, and the darker and lighter patches. */
+export const TURTLE_SHADES = {
+  shellDeep: '#8f0f1c',
+  shellRim: '#c4182a',
+  shellSeam: '#2a1216',
+  scale: '#4f9150',
+  scaleDark: '#2f6a3c',
+  belly: '#d8cf9e',
+};
 
 /** The app icon's colours, from its icon file, with a darker edge for each raised part. */
 export const ICON = {
@@ -59,6 +52,9 @@ export const GROUND = {
   mud: '#6a5e42',
 };
 
+/** The title's letters: a deep ink face that reads on the morning sky, with a lighter edge that catches the sun. */
+export const TITLE: BlockPair = { fill: '#23205c', stroke: '#5257D8' };
+
 /** The lights as the film starts: a low sun, the moon, the sky's soft light, a front fill and a cool rim. */
 export const LIGHTS = {
   sun: '#ffb07a',
@@ -74,31 +70,33 @@ export const LIGHTS = {
     shaded sides. Dusk fog is a light, cool-warm grey, so far land fades into the sky without going muddy. */
 export const AIR = {
   fogNight: '#3e4a6c',
-  fogDusk: '#c9bcb8',
-  fogDay: '#d5dde6',
+  fogDusk: '#d9b8a4',
+  fogDay: '#cfdcea',
   sunLow: '#ff9f68',
   sunHigh: '#fff1dc',
   skyNight: '#7d8fc4',
+  skyNightLow: '#3d5687',
+  skyNightHigh: '#0e1b42',
   skyDay: '#bcd4ee',
   cloudNight: '#6c7594',
-  cloudDusk: '#ffe1cc',
-  cloudDay: '#fffaf2',
+  cloudDusk: '#ffc097',
+  cloudDay: '#ffffff',
   cloudShadeNight: '#262c40',
-  cloudShadeDusk: '#aaa2b3',
-  cloudShadeDay: '#b8c3d3',
+  cloudShadeDusk: '#a08ba6',
+  cloudShadeDay: '#d3dce8',
 };
 
 /** The haze band on the horizon: clear at the top, pale white below. */
 export const HAZE_STOPS = [
   'rgba(255,255,255,0)',
-  'rgba(255,255,255,0.55)',
-  'rgba(255,255,255,0.8)',
+  'rgba(255,255,255,0.35)',
+  'rgba(255,255,255,0.6)',
 ];
 
 /** The mountains: meadow and forest low down, rock where it is steep, snow on top. */
 export const MOUNTAIN = {
-  rock: '#6d6c6a',
-  darkRock: '#4f5157',
+  rock: '#8b8a8a',
+  darkRock: '#5b5f6b',
   forest: '#34502f',
   meadow: '#5d7a43',
   snow: '#f1f3f6',
@@ -114,18 +112,24 @@ export const FLOWER = {
   tints: ['#ffffff', '#ffe9a8', '#f5b6d0', '#c9b6f2', '#ffd0a6'],
 };
 
+/** How light the greys in the pictures of leaves are: 1 keeps the tree's own green. */
+export const LEAF_LIGHT = { dark: 0.55, bright: 1 };
+export const leafGrey = (light: number): string => `hsl(0 0% ${String(Math.round(light * 100))}%)`;
+
 /** Trees: bark, broad leaves and pine needles. */
-export const TREE = { bark: '#6a4a33', leaf: '#4a7d36', needle: '#2f5a33' };
+export const TREE = { bark: '#6a4a33', leaf: '#7fb04a', needle: '#5b8f55' };
 
 /** The town's walls, roofs and the small parts of each house. */
 export const TOWN = {
   walls: ['#ece0c8', '#dccbaa', '#e9d6ca', '#d3dbd4', '#e8d2ab', '#e3d9c6'],
-  roofs: ['#8f4d3d', '#6f5046', '#57626f', '#7d4136', '#995a45'],
+  roofs: ['#b5654c', '#8d5f4e', '#6d7a8a', '#a2503f', '#c0755a'],
   stoneBase: '#8d877c',
   chimney: '#8a6a58',
   glass: '#2a2f3a',
   windowLight: '#ffb45e',
   door: '#5a3d2c',
+  frame: '#f4efe4',
+  shutters: ['#4c6b7d', '#5f7a56', '#8a4b3c', '#6b5a7a'],
 };
 
 /** The lake: its deep colour, and the white of the sun's glint before the film tints it. */

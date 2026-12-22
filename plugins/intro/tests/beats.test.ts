@@ -32,17 +32,17 @@ test('the first caption shows at 0.7 seconds and hides at 3.5 seconds', () => {
 test('the line under the title shows just after the last letter lands', () => {
   const heard = playWithFakeClock();
 
-  vi.advanceTimersByTime(19849);
+  vi.advanceTimersByTime(19649);
   expect(heard).not.toContainEqual({ kind: 'tagline' });
   vi.advanceTimersByTime(1);
 
   expect(heard.at(-1)).toEqual({ kind: 'tagline' });
 });
 
-test('the film ends at 21 seconds, after every caption', () => {
+test('the film ends at 21.5 seconds, after every caption', () => {
   const heard = playWithFakeClock();
 
-  vi.advanceTimersByTime(20999);
+  vi.advanceTimersByTime(21499);
   expect(heard).not.toContainEqual({ kind: 'end' });
   vi.advanceTimersByTime(1);
 
@@ -67,5 +67,5 @@ test('each block sounds as it snaps, the drum as a drum, and the last chord come
 
   expect(sounds.slice(0, 4).map((sound) => sound.at)).toEqual([4300, 5600, 6300, 7000]);
   expect(sounds[3]?.isDrum).toBe(true);
-  expect(sounds.at(-1)?.at).toBeCloseTo(19800);
+  expect(sounds.at(-1)?.at).toBeCloseTo(19600);
 });

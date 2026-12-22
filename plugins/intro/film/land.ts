@@ -42,9 +42,6 @@ export const isInLake = (spot: Spot): boolean => lakeShape(spot) < 1.15;
 export const distanceFromHillTop = ({ x, z: depth }: Spot): number =>
   Math.hypot(x - TURTLE_HILL.x, depth - TURTLE_HILL.z);
 
-/** No grass or trees in front of the block stack, or where the low camera stands. */
-export function isKeptClear({ x, z: depth }: Spot): boolean {
-  const isInFrontOfStack = x > -6 && x < 8 && depth > -3 && depth < 9;
-  const isUnderCamera = x > 4 && x < 12 && depth > 12 && depth < 20;
-  return isInFrontOfStack || isUnderCamera;
-}
+/** No grass or trees where the block stack stands. */
+export const isKeptClear = ({ x, z: depth }: Spot): boolean =>
+  x > -2.5 && x < 4 && depth > -1.5 && depth < 1.5;

@@ -22,8 +22,8 @@ export type Clouds = {
 };
 
 const CLOUD_LAYERS: readonly CloudLayer[] = [
-  { count: 9, distance: [150, 210], height: [44, 64], width: [80, 130], flat: 0.42, drift: 0.9 },
-  { count: 12, distance: [230, 330], height: [64, 96], width: [130, 200], flat: 0.36, drift: 0.6 },
+  { count: 5, distance: [150, 210], height: [52, 74], width: [80, 130], flat: 0.42, drift: 0.9 },
+  { count: 6, distance: [230, 330], height: [76, 112], width: [130, 200], flat: 0.36, drift: 0.6 },
   {
     count: 8,
     distance: [350, 460],
