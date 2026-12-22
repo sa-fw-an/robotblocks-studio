@@ -212,34 +212,6 @@
   background: var(--ui-panel);
 }
 
-/* The examples, one full-width button each; an example with missing blocks says so under its title. */
-.rbs-examples {
-  display: grid;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rbs-examples button {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  text-align: start;
-}
-
-.rbs-examples-missing {
-  color: var(--ui-muted);
-  font-size: 0.875em;
-}
-
-/* Without the dialog buttons' small margin, a full-width row keeps both side gutters even. */
-.rbs-dialog .rbs-examples button {
-  min-height: 3rem;
-  margin: 0;
-}
-
 /* About: the app's name stands out, its version is quiet, then short sections of plain words. */
 .rbs-about p {
   margin: 0 0 0.5rem;

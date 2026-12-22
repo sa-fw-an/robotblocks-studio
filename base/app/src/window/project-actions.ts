@@ -5,7 +5,7 @@ import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectStorage } from '../storage/index';
 import type { Position } from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
-import type { ExampleProject } from './ExamplesList';
+import type { ExampleProject } from './example-groups';
 import type { OpenReport } from './open-report';
 
 /** What the project menu and its dialogs need: storage, the words, the announcer, the examples and the exporters. */

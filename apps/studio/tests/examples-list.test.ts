@@ -1,3 +1,4 @@
+import { existsSync, statSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { readExampleFile, readExampleList } from './example-base';
 
@@ -55,4 +56,28 @@ test('no two examples hold the same blocks', () => {
   }
 
   expect(copies).toEqual([]);
+});
+
+// These wait for a click or a typed answer, so by themselves they show and play nothing.
+const NO_PICTURE = [
+  '5-limit-lattice.json',
+  'harmonics-single-string.json',
+  'tonality-square.json',
+  'virtual-whiteboard.json',
+];
+const MOST_PICTURE_BYTES = 40_000;
+
+test('every example that shows or plays something has a small picture for its card', () => {
+  const pictures = readExampleList().map(({ file }) => ({
+    file,
+    url: new URL(`../examples/pictures/${file.replace('.json', '.webp')}`, import.meta.url),
+  }));
+
+  const missing = pictures.filter(({ url }) => !existsSync(url)).map(({ file }) => file);
+  const heavy = pictures.filter(
+    ({ url }) => existsSync(url) && statSync(url).size > MOST_PICTURE_BYTES,
+  );
+
+  expect(missing).toEqual(NO_PICTURE);
+  expect(heavy).toEqual([]);
 });

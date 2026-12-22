@@ -9,7 +9,7 @@ import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
 import { ExamplesList } from '../window/ExamplesList';
-import type { ExampleProject } from '../window/ExamplesList';
+import type { ExampleProject } from '../window/example-groups';
 import { WindowDialog } from '../window/WindowDialog';
 import { StartBrand } from './StartBrand';
 import { ContinueCard } from './ContinueCard';
@@ -34,6 +34,7 @@ function ExamplesOverHome(props: HomeScreenProps & { closeExamples: () => void }
   const { findText } = props;
   return (
     <WindowDialog
+      className="rbs-examples"
       title={findText('window.examples.title')}
       closeLabel={findText('window.examples.close')}
       close={props.closeExamples}

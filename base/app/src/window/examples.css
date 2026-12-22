@@ -1,0 +1,132 @@
+/* Examples: a wide dialog of picture cards under headings. */
+.rbs-dialog.rbs-examples {
+  width: min(64rem, 94vw);
+}
+
+/* The search box and the group choices stay on top together while the cards scroll under them. */
+.rbs-examples-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  padding-block: 0.25rem 0.75rem;
+  background: var(--ui-panel);
+}
+
+.rbs-examples-bar .rbs-list-search-bar {
+  position: static;
+  flex: 1 1 14rem;
+  padding: 0;
+}
+
+.rbs-dialog .rbs-examples-bar .rbs-tool-choices button {
+  margin: 0;
+}
+
+.rbs-dialog .rbs-examples-bar .rbs-tool-choices button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
+}
+
+.rbs-example-group h3 {
+  margin: 1rem 0 0.625rem;
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-example-group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rbs-dialog .rbs-example-group .rbs-example-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 0.625rem;
+  overflow: hidden;
+  text-align: start;
+}
+
+/* The pictures are drawn on a white stage, so each theme dims them as it dims its own stage. */
+.rbs-example-picture {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-block-end: 0.625rem;
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--rbs-surface-sunken);
+  color: var(--ui-muted);
+}
+
+.rbs-example-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(var(--stage-brightness));
+}
+
+.rbs-example-picture .rbs-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.rbs-example-title,
+.rbs-examples-missing {
+  padding-inline: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.rbs-examples-missing {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  font-weight: 400;
+}
+
+/* A phone shows one card to a row, with the picture beside its title. */
+@media (width <= 40rem) {
+  .rbs-examples-bar .rbs-tool-choices {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .rbs-examples-bar .rbs-tool-choices button {
+    flex: none;
+  }
+
+  .rbs-example-group ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .rbs-dialog .rbs-example-group .rbs-example-card {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-content: center;
+    padding: 0;
+  }
+
+  .rbs-example-picture {
+    grid-row: 1 / span 2;
+    margin: 0;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--ui-border);
+  }
+
+  .rbs-example-title:last-child {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}

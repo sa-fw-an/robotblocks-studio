@@ -12,7 +12,9 @@ These add to the rules in the root [AGENTS.md](../../AGENTS.md). How-to pages: [
 | `src/catalog.ts` | finds every `plugins/*/plugin.ts` by itself |
 | `src/app/` | starts the App layer: settings, languages, the plugin set |
 | `src/presets/` | the preset cards shown on first run |
-| `examples/` | the example projects, as plain project JSON, listed in `examples/examples.json` |
+| `examples/` | the example projects, as plain project JSON, listed in `examples/examples.json` with their group |
+| `examples/pictures/` | the picture on each example's card, drawn by `pnpm --filter @rbs/studio example-pictures`. Run it again with the file's name when you add or change an example |
+| `example-pictures/` | the script that draws them: it runs each example in a browser |
 | `sw/` | the offline service worker |
 | `tests/` | whole-app tests: real plugins, real engine, no screen |
 | `e2e/` | Playwright tests in a real browser |
