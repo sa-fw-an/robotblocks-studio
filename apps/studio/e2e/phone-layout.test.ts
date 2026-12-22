@@ -17,6 +17,7 @@ import {
   tap,
 } from './phone-page';
 import { tapFromProjectMenu } from './project-menu-page';
+import { chooseSettingsSection } from './settings-page';
 
 const DONE_WHEN = 'Phone layout passes its 390 px tests.';
 const THEMES = ['Light', 'Dark', 'High contrast'];
@@ -27,7 +28,7 @@ const PAST_TOP_EDGE = 4;
 
 async function chooseTheme(page: Page, theme: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).tap();
-  await page.getByRole('button', { name: 'Look and size' }).tap();
+  await chooseSettingsSection(page.getByRole('dialog', { name: 'Settings' }), 'Look and size');
   await page.getByText(theme, { exact: true }).tap();
   await page.getByRole('button', { name: 'Close settings' }).tap();
 }

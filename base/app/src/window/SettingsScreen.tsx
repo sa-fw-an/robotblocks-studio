@@ -1,8 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import type { FindText } from '../find-text';
-import { useFocusReturn } from '@rbs/plugin-api';
-import { Icon } from '@rbs/plugin-api';
+import { Dropdown, Icon, useFocusReturn } from '@rbs/plugin-api';
 import { SettingsPage } from './SettingsPage';
 import type { SettingsScreenProps } from './SettingsPage';
 import type { SettingSection } from './setting-sections';
@@ -49,6 +48,25 @@ function SectionList(props: SectionListProps): ReactNode {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+// A phone held upright has no room for the whole list over every page, so the sections are one dropdown there (phone.css).
+function SectionPicker({ sections, chosen, choose, findText }: SectionListProps): ReactNode {
+  const options = sections.map((section) => ({
+    value: section.name,
+    label: findText(section.title),
+    group: section.group === 'plugins' ? findText('window.settings.sections.plugins') : undefined,
+  }));
+  return (
+    <div className="rbs-settings-picker">
+      <Dropdown
+        label={findText('window.settings.title')}
+        options={options}
+        value={chosen}
+        onChange={choose}
+      />
     </div>
   );
 }
@@ -104,12 +122,12 @@ function useSectionChoice(firstSection: string) {
   const [search, setSearch] = useState('');
   const bodyRef = useRef<HTMLDivElement>(null);
   const sectionsRef = useRef<HTMLElement>(null);
-  // A phone scrolls the sections with the page, so a picked section brings its page to the top once it is drawn.
+  // A phone scrolls the search and the sections with the page, so a picked section goes back to the top.
   function choose(name: string): void {
     setChosen(name);
     setSearch('');
     requestAnimationFrame(() => {
-      bodyRef.current?.scrollTo({ top: sectionsRef.current?.offsetHeight ?? 0 });
+      bodyRef.current?.scrollTo({ top: 0 });
       // A button that opened it from the page, like a search result's section name, has gone, so focus goes to the section.
       sectionsRef.current
         ?.querySelector<HTMLElement>('[aria-current="true"]')
@@ -176,6 +194,7 @@ export function SettingsScreen(props: SettingsScreenProps & { place: SettingsPla
             findText={findText}
           />
         </nav>
+        <SectionPicker sections={sections} chosen={chosen} choose={choose} findText={findText} />
         <SettingsPage {...props} chosen={chosen} search={search} openSection={choose} />
       </div>
     </div>
