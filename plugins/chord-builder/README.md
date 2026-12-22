@@ -38,9 +38,13 @@ it starts in the key kept for that tool block, else C major.
   chord a beat, and empties the rest: pop (I–V–vi–IV), jazz (ii–V–I), 1950s (I–vi–IV–V), blues
   cadence (I–IV–I–V), canon (I–V–vi–iii–IV–I–IV–V) and modal cadence (i–IV–i)
   (`famous-progressions.ts`). Each chord takes its step in the key's mode, so ii–V–I is ii°–V–i
-  in minor. Chords past the last beat are left out.
+  in minor. Chords past the last beat are
+  kept as below.
 - **Beats in a bar** is a row of chips that picks 2, 3, 4 or 6 beats a bar, 4 to start with. A change keeps the bars
-  and the chords in order, so the last chords may be cut off.
+  and the chords in order.
+- **Chords that no longer fit**, after fewer beats a bar, a smaller `bars` or a long famous progression,
+  are kept in the project and come back when there is room. The status line says how many. Play and
+  Make blocks leave them out; **Clear** deletes them too.
 - The grid has a row for each bar and a column for each beat. Pressing a beat places the
   picked chord there and plays it; pressing a beat that holds that chord empties it.
   **Clear**, in the ⋯ menu, empties every beat.
