@@ -152,7 +152,6 @@
       "saving": "Kaydediliyor…",
       "failed": "Kaydedilmedi"
     },
-    "seed": "Tohum {seed}",
     "pieceFailed": "Bu parça çalışmayı bıraktı",
     "pieceOff": "{label}: {why}",
     "openSettings": "Ayarlar",

@@ -152,7 +152,6 @@
       "saving": "Salvando…",
       "failed": "Não salvo"
     },
-    "seed": "Semente {seed}",
     "pieceFailed": "Esta parte parou de funcionar",
     "pieceOff": "{label}: {why}",
     "openSettings": "Configurações",

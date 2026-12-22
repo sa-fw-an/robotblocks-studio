@@ -152,7 +152,6 @@
       "saving": "正在保存…",
       "failed": "未保存"
     },
-    "seed": "种子 {seed}",
     "pieceFailed": "这部分停止工作了",
     "pieceOff": "{label}：{why}",
     "openSettings": "设置",

@@ -179,7 +179,6 @@
       "saving": "جارٍ الحفظ…",
       "failed": "لم يُحفظ"
     },
-    "seed": "البذرة {seed}",
     "pieceFailed": "توقف هذا الجزء عن العمل",
     "pieceOff": "{label}: {why}",
     "openSettings": "الإعدادات",

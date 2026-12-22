@@ -63,7 +63,7 @@ test('a piece that throws becomes a "!" and the rest of the window still draws',
   expect(screen.getByText('tide')).toBeTruthy();
 });
 
-test('the status bar shows the save state, the run status and the seed of the last run', async () => {
+test('the status bar shows the save state and the run status, and no number', async () => {
   const { sendSaveState, project } = await showWindow();
   const statusBar = screen.getByRole('contentinfo');
   project.apply(addStart('b1'));
@@ -75,7 +75,7 @@ test('the status bar shows the save state, the run status and the seed of the la
 
   expect(await within(statusBar).findByText('Running')).toBeTruthy();
   expect(within(statusBar).getByText('Saving…')).toBeTruthy();
-  expect(within(statusBar).getByText(/^Seed \d+$/)).toBeTruthy();
+  expect(statusBar.textContent).not.toMatch(/\d/);
 });
 
 test("the status bar shows the editor's problem in a hidden block", async () => {

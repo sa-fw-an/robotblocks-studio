@@ -152,7 +152,6 @@
       "saving": "שומר…",
       "failed": "לא נשמר"
     },
-    "seed": "זרע {seed}",
     "pieceFailed": "החלק הזה הפסיק לעבוד",
     "pieceOff": "{label}: {why}",
     "openSettings": "הגדרות",

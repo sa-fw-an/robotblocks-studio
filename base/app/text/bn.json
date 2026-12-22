@@ -152,7 +152,6 @@
       "saving": "সংরক্ষণ হচ্ছে…",
       "failed": "সংরক্ষিত হয়নি"
     },
-    "seed": "বীজ {seed}",
     "pieceFailed": "এই অংশটা কাজ করা বন্ধ করেছে",
     "pieceOff": "{label}: {why}",
     "openSettings": "সেটিংস",

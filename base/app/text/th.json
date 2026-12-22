@@ -152,7 +152,6 @@
       "saving": "กำลังบันทึก…",
       "failed": "ยังไม่ได้บันทึก"
     },
-    "seed": "เมล็ดสุ่ม {seed}",
     "pieceFailed": "ส่วนนี้หยุดทำงาน",
     "pieceOff": "{label}: {why}",
     "openSettings": "การตั้งค่า",

@@ -181,7 +181,6 @@
       "saving": "ほぞんちゅう…",
       "failed": "ほぞん できていません"
     },
-    "seed": "シード {seed}",
     "pieceFailed": "この ぶぶんが うごかなく なりました",
     "pieceOff": "{label}: {why}",
     "openSettings": "せってい",
