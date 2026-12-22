@@ -1,10 +1,11 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import type { FindText } from '../find-text';
 import { Notifications } from '../notifications/Notifications';
 import { HomeScreen } from '../start/HomeScreen';
-import { useHomeAddress } from './home-address';
+import { useAppAddress } from './use-app-address';
 import { useFileActions } from '../storage/index';
+import { useStoredOpener } from './use-stored-opener';
+import { SkipLinks } from './SkipLinks';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
 import type { BaseSettingValues } from './base-settings';
@@ -44,16 +45,6 @@ import './phone.css';
 import './safe-area.css';
 import './look.css';
 import './motion.css';
-
-function SkipLinks({ findText, hasStage }: { findText: FindText; hasStage: boolean }): ReactNode {
-  return (
-    <div className="rbs-skip-links">
-      <a href="#rbs-workspace">{findText('window.skipToBlocks')}</a>
-      {hasStage && <a href="#rbs-stage">{findText('window.skipToStage')}</a>}
-      <a href="#run-controls">{findText('window.skipToRunControls')}</a>
-    </div>
-  );
-}
 
 // Reads the App's own settings and puts the theme, text size and the words' language on the page.
 function useBaseSettings(props: AppWindowProps): BaseSettingValues {
@@ -169,14 +160,39 @@ function drawToolbar(
   );
 }
 
-// Home opens at the start of a later visit, and from the toolbar's icon. It is its own page, `#home`.
-// Once it closes the plugins hear `app.homeClosed`, so a plugin that opens something at the start, like a shared link, waits for it.
+// Home opens at the start of a later visit, and from the toolbar's icon. Home, Examples and each project have an address.
+// Once Home closes the plugins hear `app.homeClosed`, so a plugin that opens something at the start, like a shared link, waits for it.
 function useHome(props: AppWindowProps) {
-  const address = useHomeAddress(props.isHomeAtStart, () => {
-    props.messages.send('app.homeClosed', {});
+  const stored = useStoredOpener(props);
+  const address = useAppAddress({
+    ...props,
+    ...stored,
+    onCovered: () => {
+      props.engine.stop();
+    },
+    onUncovered: () => {
+      props.messages.send('app.homeClosed', {});
+    },
   });
-  const home = address.isOpen && <HomeScreen {...props} close={address.close} />;
-  return { home, open: address.open };
+  const home = address.screen !== 'project' && (
+    <HomeScreen
+      {...props}
+      close={() => {
+        address.go('project');
+      }}
+      isExamplesOpen={address.screen === 'examples'}
+      openExamples={() => {
+        address.go('examples');
+      }}
+      closeExamples={address.closeExamples}
+    />
+  );
+  return {
+    home,
+    open: () => {
+      address.go('home');
+    },
+  };
 }
 
 // On a phone, a block that a tool shows brings the Blocks tab forward first.

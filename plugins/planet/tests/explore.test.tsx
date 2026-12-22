@@ -182,3 +182,15 @@ test('a project with no picture gets a cover of blocks instead of a grey box', a
   });
   expect(card.textContent).not.toContain('No picture');
 });
+
+test('opening a project closes Planet, so its blocks show', async () => {
+  fakeServer({ ...LIST, '/getProjectData': { content: SAVE_BASE64 } });
+  const { planet, notify } = await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(planet.readShown()).toBe('nothing');
+  });
+  expect(notify).toHaveBeenCalledWith(expect.objectContaining({ words: 'Opened.' }));
+});

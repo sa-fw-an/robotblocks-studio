@@ -332,3 +332,20 @@ The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks page
 
 - Test what a user sees with React Testing Library: render the view, press a button, check the text. See `plugins/status/tests/status-view.test.tsx`.
 - An e2e test in `apps/studio/e2e/` for anything that needs a real browser.
+
+## Addresses
+
+Each main screen has an address, so Back, Forward, reload and bookmarks work.
+
+| Screen | Address |
+|---|---|
+| Home | `#home` |
+| Examples, over Home | `#examples` |
+| A project | `#project/<id>` |
+| Planet, a plugin's page | `#planet` |
+
+- The base's addresses are read and written only in `base/app/src/window/app-address.ts`. `use-app-address.ts` beside it follows Back and Forward.
+- To add a screen, add it to `AddressScreen`, `readAddress` and `hashOf`, then show it in `AppWindow.tsx`.
+- The base leaves an address it doesn't know alone and shows the blocks under it, so a plugin's full page can keep its own. See `plugins/planet/planet-address.ts`.
+- Give an address only to something that fills the window. Settings, dialogs and tool windows have none, or Back would take many presses.
+- A project's address works only in the browser that keeps the project. Sharing goes through Planet.

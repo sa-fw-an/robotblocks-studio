@@ -12,13 +12,8 @@ export function findStartScreen(values: Readonly<Record<string, PlainValue>>): S
   return 'none';
 }
 
-/** Whether a visit starts at Home. An address that names something, like a shared link's `?id=rain-song`, goes
- * straight to the window. */
-export function startsAtHome(
-  values: Readonly<Record<string, PlainValue>>,
-  addressSearch: string,
-): boolean {
-  if (findStartScreen(values) !== 'none') return false;
+/** True when the address names something to open, like a shared link's `?id=rain-song`. */
+export function isLinkVisit(addressSearch: string): boolean {
   const named = [...new URLSearchParams(addressSearch).values()];
-  return named.every((value) => value === '');
+  return named.some((value) => value !== '');
 }

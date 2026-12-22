@@ -120,6 +120,7 @@
       "copyOf": "نسخة من {title}"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "هذا المشروع غير موجود في هذا المتصفح. تبقى المشاريع في المتصفح الذي أُنشئت فيه.",
     "uncaughtFailure": "حدث خطأ ما. إذا تكرر، أعد تحميل الصفحة.",
     "languageName": "العربية",
     "direction": "rtl",
