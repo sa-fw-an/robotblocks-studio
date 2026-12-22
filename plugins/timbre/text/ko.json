@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM 신디사이저",
     "slots": {
-      "modulation": "변조 지수"
+      "modulation": "변조 지수",
+      "harmonicity": "조화도"
     },
     "help": "음색 블록 안에서: 한 파형이 다른 파형의 음높이를 바꾸는 주파수 변조 악기가 돼요."
   },

@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM sintetizador",
     "slots": {
-      "modulation": "modulación índice"
+      "modulation": "modulación índice",
+      "harmonicity": "armonicidad"
     },
     "help": "Mä timbre bloque manqhana: instrumentox mä frecuencia modulador ukawa, mä thuqtax yaqhan tonop mayjt'ayi."
   },

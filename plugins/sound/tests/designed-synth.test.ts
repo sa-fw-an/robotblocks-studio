@@ -3,7 +3,7 @@ import type { SynthDesign } from '../services';
 import { makeTestSound } from './fakes';
 
 const BELL: SynthDesign = {
-  synth: { kind: 'fm', modulationIndex: 5 },
+  synth: { kind: 'fm', modulationIndex: 5, harmonicity: 1 },
   partials: [],
   envelope: { attack: 0.01, decay: 0.5, sustain: 0.6, release: 0.01 },
   filters: [],

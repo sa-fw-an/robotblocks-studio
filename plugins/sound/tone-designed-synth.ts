@@ -26,7 +26,11 @@ function makeSynth(design: SynthDesign): PitchedSynth {
     case 'am':
       return new AMSynth({ envelope, harmonicity: synth.harmonicity });
     case 'fm':
-      return new FMSynth({ envelope, modulationIndex: synth.modulationIndex });
+      return new FMSynth({
+        envelope,
+        modulationIndex: synth.modulationIndex,
+        harmonicity: synth.harmonicity,
+      });
     case 'duo':
       return new DuoSynth({
         vibratoRate: synth.vibrato.rateHz,

@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM 合成器",
     "slots": {
-      "modulation": "調變指數"
+      "modulation": "調變指數",
+      "harmonicity": "和諧度"
     },
     "help": "放在音色積木裡：這個樂器是頻率調變器，用一個波形改變另一個波形的音高。"
   },

@@ -78,3 +78,11 @@ test("the Timbre tool's dropdowns show the arrow every tool window shares", asyn
 
   await expect(dropdownArrow(tool)).toBeVisible();
 });
+
+test('an FM timbre saved before it had a harmonicity opens with 3, as it always sounded', async ({
+  page,
+}) => {
+  const tool = await openBellTimbre(page);
+
+  await expect(tool.getByRole('slider', { name: 'harmonicity' })).toHaveValue('3');
+});

@@ -63,7 +63,7 @@ async function startWithBell() {
   return { base, ...recording };
 }
 
-test('a custom timbre plays at the right pitch, with its synth and envelope', async () => {
+test('a custom timbre plays at the right pitch, with its synth and envelope as it was saved', async () => {
   const { base, registered, notes } = await startWithBell();
 
   await runHeadless(base.runParts, { seed: 1, maxTime: 10 });
@@ -73,7 +73,8 @@ test('a custom timbre plays at the right pitch, with its synth and envelope', as
   expect(registered.get('timbre.bell')).toEqual({
     kind: 'designed-synth',
     design: {
-      synth: { kind: 'fm', modulationIndex: 15 },
+      // The file is from before FM had a harmonicity slot, when it always sounded with 3.
+      synth: { kind: 'fm', modulationIndex: 15, harmonicity: 3 },
       partials: [],
       envelope: { attack: 0.05, decay: 0.2, sustain: 0.4, release: 0.3 },
       filters: [],

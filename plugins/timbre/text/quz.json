@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM sintetizador",
     "slots": {
-      "modulation": "modulación yupay"
+      "modulation": "modulación yupay",
+      "harmonicity": "armonía yupay"
     },
     "help": "Kunkariq bloque ukhupi: rawkanaqa frecuencia moduladormi, huk qhaqa hukpa kunkanta t’ikraspa."
   },

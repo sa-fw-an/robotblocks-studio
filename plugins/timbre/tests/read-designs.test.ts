@@ -26,10 +26,12 @@ test('am-synth sets the harmonicity', () => {
   expect(design.synth).toEqual({ kind: 'am', harmonicity: 2 });
 });
 
-test('fm-synth sets the modulation index', () => {
-  const design = readDesign([{ name: 'timbre.fm-synth', slots: { modulation: 25 } }]);
+test('fm-synth sets the modulation index and the harmonicity', () => {
+  const slots = { modulation: 25, harmonicity: 2 };
 
-  expect(design.synth).toEqual({ kind: 'fm', modulationIndex: 25 });
+  const design = readDesign([{ name: 'timbre.fm-synth', slots }]);
+
+  expect(design.synth).toEqual({ kind: 'fm', modulationIndex: 25, harmonicity: 2 });
 });
 
 test('duo-synth sets the vibrato rate and intensity', () => {
@@ -80,7 +82,7 @@ test('when a timbre holds two synth blocks, the last one counts', () => {
 test('a slot holding a plugged block reads as the block default', () => {
   const design = readDesign([{ name: 'timbre.fm-synth', slots: { modulation: { block: 'b9' } } }]);
 
-  expect(design.synth).toEqual({ kind: 'fm', modulationIndex: 10 });
+  expect(design.synth).toEqual({ kind: 'fm', modulationIndex: 10, harmonicity: 1 });
 });
 
 test('a timbre block names its instrument as the instrument slot reads typed text', () => {
@@ -89,7 +91,7 @@ test('a timbre block names its instrument as the instrument slot reads typed tex
   const [named] = readDesigns(project);
 
   expect(named?.instrument).toBe('timbre.my-bell');
-  expect(named?.design.synth).toEqual({ kind: 'fm', modulationIndex: 5 });
+  expect(named?.design.synth).toEqual({ kind: 'fm', modulationIndex: 5, harmonicity: 1 });
 });
 
 test('effect blocks inside a timbre add their effects to every note, in order', () => {

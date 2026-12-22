@@ -70,19 +70,35 @@ function SynthSettings(props: SectionProps): ReactNode {
         />
       );
     case 'fm':
-      return (
-        <SettingSlider
-          label={api.text.find('fm-synth.slots.modulation')}
-          value={synth.modulationIndex}
-          min={0}
-          max={MOST_MODULATION}
-          step={1}
-          onCommit={makeSetter(props, 'timbre.fm-synth', 'modulation')}
-        />
-      );
+      return <FmSettings {...props} />;
     case 'duo':
       return <DuoSettings {...props} />;
   }
+}
+
+function FmSettings(props: SectionProps): ReactNode {
+  const { api, design } = props;
+  if (design.synth.kind !== 'fm') return null;
+  return (
+    <>
+      <SettingSlider
+        label={api.text.find('fm-synth.slots.modulation')}
+        value={design.synth.modulationIndex}
+        min={0}
+        max={MOST_MODULATION}
+        step={1}
+        onCommit={makeSetter(props, 'timbre.fm-synth', 'modulation')}
+      />
+      <SettingSlider
+        label={api.text.find('fm-synth.slots.harmonicity')}
+        value={design.synth.harmonicity}
+        min={0}
+        max={MOST_HARMONICITY}
+        step={0.5}
+        onCommit={makeSetter(props, 'timbre.fm-synth', 'harmonicity')}
+      />
+    </>
+  );
 }
 
 function DuoSettings(props: SectionProps): ReactNode {
