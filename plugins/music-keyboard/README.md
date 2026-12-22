@@ -16,7 +16,8 @@ and record them into note blocks.
   go low to high, then drum keys, then hertz keys low to high; each key shows once. So a mouth
   holding do to sol 4 shows just those five keys. Only plain slot values count: a plugged block
   gives no key. The first `music.set-instrument` in the mouth picks the instrument the keys play;
-  without one they play the electronic synth.
+  without one they play the electronic synth. **Instrument** picks another one for the keys and the
+  written blocks.
 - With an empty mouth (or opened from the tools list) it shows two octaves of piano keys from
   C4. **Octave down** and **Octave up**, the − and + beside the octave number, move the piano
   keys (octaves 1 to 7), the mouth's keys too. The keys stretch to fill the window's width and
@@ -27,7 +28,11 @@ and record them into note blocks.
 - With the tool focused, the computer keys play too: A S D F G H J K L ; play the white keys
   shown, in order, and the key above and right of each (W E R T Y U I O P) plays the black key
   just after it. They go by the key's place (`event.code`), so every keyboard layout plays like a
-  piano.
+  piano. The window gives the tool the focus when it opens, so they play at once.
+- The piano keys are one Tab stop: Left, Right, Home and End move from key to key, and Enter or
+  Space holds the key that has focus. A screen reader's press, which has no end, plays the key for
+  one beat (`key-button.tsx`, `key-row.tsx`).
+- **Rest**, or the computer key left of the bottom row (Z), adds a quarter rest after the notes.
 - **Connect MIDI** shows only where the browser has Web MIDI (not Safari or iPad), and asks for it
   only when pressed. MIDI note 60 is C4. A refusal or no device says "No MIDI keyboard found".
 - A key sounds while it is held, on the mouth's instrument, in equal temperament from A4 = 440 Hz
@@ -43,19 +48,22 @@ and record them into note blocks.
 - The recorded notes show as a table in a line: each note's keys (or "rest"), a list
   to pick its length from 1/16 to 1/1, **Split** (two equal halves; only when each half is a whole
   number of sixteenths) and **Delete**. An edit keeps the notes as shown, so notes played after it
-  are added at the end.
+  are added at the end. Pressing a note's keys picks it: the next key or chord played takes their
+  place for the same length, Rest makes it a rest, and Escape leaves it as it is
+  (`use-replace-note.ts`).
 - **Play** plays the notes shown back at the tempo, booked in time with the `sound` service's
   `playPreview`. **Clear**, in the ⋯ menu, starts again.
 - The window follows the tool recipe: **Play** is the main action, first, then **Make blocks**;
   the tempo, metronome, octave, Add a key and MIDI sit above the keys, and the recorded notes below them. The status
   line says how to start, the count-in, how many notes are recorded, or that they are playing. A held key and
   the recorded notes take the pitch blocks' colour. In the tools list it is under Make music.
-- The notes shown, and the keys added, are kept in the project for the tool block
+- The notes shown, the keys added, the tempo and the picked instrument are kept in the project for the tool block
   (`toolWindow.saveWork`, `saved-notes.ts`). Closing the tool and opening it again from the same
   block brings them back, and Undo takes a change back.
 - **Make blocks** writes `music.set-tempo` at the tempo, then a `music.note` for each note shown,
   with its keys' blocks (pitches, `music.hertz` or `drums.play-drum`) or a `music.rest`, in
-  one edit step: one undo takes it back. When the mouth names an instrument, the notes go inside
+  one edit step: one undo takes it back. While those blocks are still in the program, the button is
+  **Update blocks** and writes the edited notes over them. When the mouth names an instrument or one is picked, the notes go inside
   a `music.set-instrument` of it, so they play as the keys did. Pitches are written in letters
   spelled for the project's key setting, through music's `music.key` service: B♭ in F major, not A♯. A letter sounds the
   same with movable do on or off, so the blocks play the keys as pressed. The new stack can go
@@ -77,7 +85,7 @@ and record them into note blocks.
 
 - `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it writes, `music.pitches` to read the setup, and `music.key` to spell and name pitches.
-- `sound`: plays the keys. Drum keys appear only when the mouth holds `drums.play-drum`, so
+- `sound`: plays the keys, and names the instruments (`sound.names`). Drum keys appear only when the mouth holds `drums.play-drum`, so
   drums stay an optional need.
 
 ## Services it gives
