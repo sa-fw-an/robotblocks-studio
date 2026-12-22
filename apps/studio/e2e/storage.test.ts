@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp } from './app-page';
+import { closeHome, openApp } from './app-page';
 import { workspaceBlocks } from './workspace-page';
 import { paletteBlock } from './palette-page';
 
@@ -39,7 +39,9 @@ test('Autosave survives a tab crash (kill tab in Playwright, reopen)', async ({
   void session.send('Page.crash').catch(() => undefined);
   await crashed;
   const reopened = await context.newPage();
-  await openApp(reopened);
+  // Not `openApp`, which would first store an empty project over the kept one.
+  await reopened.goto('/');
+  await closeHome(reopened);
 
   await expect(workspaceBlocks(reopened)).toHaveCount(1);
 });
