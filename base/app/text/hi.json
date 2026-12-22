@@ -152,7 +152,6 @@
       "saving": "सहेजा जा रहा है…",
       "failed": "सहेजा नहीं गया"
     },
-    "seed": "बीज {seed}",
     "pieceFailed": "यह हिस्सा काम करना बंद कर गया",
     "pieceOff": "{label}: {why}",
     "openSettings": "सेटिंग्स",

@@ -152,7 +152,6 @@
       "saving": "Enregistrement…",
       "failed": "Non enregistré"
     },
-    "seed": "Graine {seed}",
     "pieceFailed": "Cette partie ne marche plus",
     "pieceOff": "{label} : {why}",
     "openSettings": "Paramètres",

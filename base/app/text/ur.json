@@ -152,7 +152,6 @@
       "saving": "محفوظ ہو رہا ہے…",
       "failed": "محفوظ نہیں ہوا"
     },
-    "seed": "بیج {seed}",
     "pieceFailed": "یہ حصہ کام کرنا بند کر گیا",
     "pieceOff": "{label}: {why}",
     "openSettings": "ترتیبات",

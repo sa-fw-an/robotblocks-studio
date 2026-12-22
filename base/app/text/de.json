@@ -152,7 +152,6 @@
       "saving": "Wird gespeichert…",
       "failed": "Nicht gespeichert"
     },
-    "seed": "Startwert {seed}",
     "pieceFailed": "Dieser Teil funktioniert nicht mehr",
     "pieceOff": "{label}: {why}",
     "openSettings": "Einstellungen",

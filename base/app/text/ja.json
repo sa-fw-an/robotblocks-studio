@@ -152,7 +152,6 @@
       "saving": "保存中…",
       "failed": "保存できていません"
     },
-    "seed": "シード {seed}",
     "pieceFailed": "この部分は動かなくなりました",
     "pieceOff": "{label}: {why}",
     "openSettings": "設定",

@@ -152,7 +152,6 @@
       "saving": "जतन करत आहे…",
       "failed": "जतन झाले नाही"
     },
-    "seed": "बीज {seed}",
     "pieceFailed": "हा भाग काम करणे थांबले",
     "pieceOff": "{label}: {why}",
     "openSettings": "सेटिंग्ज",

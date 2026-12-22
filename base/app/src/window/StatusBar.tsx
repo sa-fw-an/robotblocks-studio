@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { AppStorage } from '../storage';
-import { fillWords } from './language-files';
 import { SharedSpaceItems } from './PieceView';
 import type { PieceParts } from './PieceView';
 import type { PlacedPiece } from './piece-order';
@@ -18,15 +17,14 @@ type StatusBarProps = {
 
 const SAVE_STATE_ORDER = 100;
 const RUN_STATUS_ORDER = 200;
-const SEED_ORDER = 300;
 const HIDDEN_PROBLEM_ORDER = 400;
 
-/** The thin line at the bottom: save state, run status, the seed of the last run, a hidden problem, then plugin items. */
+/** The thin line at the bottom: save state, run status, a hidden problem, then plugin items. */
 export function StatusBar(props: StatusBarProps): ReactNode {
   const { run, storage, pieces, parts } = props;
   const { findText } = parts;
   const saveState = useSaveState(storage);
-  const { status, seed } = useSyncExternalStore(run.subscribe, run.read);
+  const { status } = useSyncExternalStore(run.subscribe, run.read);
   const builtIns = [
     {
       order: SAVE_STATE_ORDER,
@@ -34,11 +32,6 @@ export function StatusBar(props: StatusBarProps): ReactNode {
       view: saveState === undefined ? null : findText(`window.saveState.${saveState}`),
     },
     { order: RUN_STATUS_ORDER, name: 'runStatus', view: findText(`window.runStatus.${status}`) },
-    {
-      order: SEED_ORDER,
-      name: 'seed',
-      view: seed === undefined ? null : fillWords(findText('window.seed'), { seed }),
-    },
     { order: HIDDEN_PROBLEM_ORDER, name: 'hiddenProblem', view: props.hiddenProblem },
   ];
   return (

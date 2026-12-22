@@ -152,7 +152,6 @@
       "saving": "భద్రపరుస్తున్నాం…",
       "failed": "భద్రపరచలేదు"
     },
-    "seed": "విత్తనం {seed}",
     "pieceFailed": "ఈ భాగం పని చేయడం ఆగిపోయింది",
     "pieceOff": "{label}: {why}",
     "openSettings": "సెట్టింగ్స్",
