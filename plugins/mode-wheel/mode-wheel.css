@@ -99,6 +99,50 @@
   font-size: var(--rbs-text-sm);
 }
 
+/* The saved modes, one a row: its name, which puts it on the wheel, and its bin. */
+.mode-wheel-own {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mode-wheel-own:empty {
+  display: none;
+}
+
+.mode-wheel-own li {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.rbs-tool-body .mode-wheel-own-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbs-tool-body .mode-wheel-own-name[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
+  color: var(--ui-text);
+}
+
+.mode-wheel-deleted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
 /* The note on why Make blocks is off spans the window, like a problem. */
 .mode-wheel-note {
   grid-column: 1 / -1;

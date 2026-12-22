@@ -4,6 +4,8 @@ import type { ToolsService } from '../tools/services';
 import { defineModeBlocks } from './mode-blocks';
 import type { ModeForBlocks } from './mode-blocks';
 import type { ModeSteps } from './mode-pattern';
+import { browserData, readOwnModes } from './own-modes';
+import type { OwnMode } from './own-modes';
 import { playMode } from './play-mode';
 import { readSetup, startMode } from './start-mode';
 import { tuningChoice } from './wheel-tunings';
@@ -36,32 +38,40 @@ function useRemembered(start: WheelMode) {
   };
 }
 
-/** The mode wheel's mode, the modes before each change, for undo, and the last mode of each tuning. */
+/** The mode wheel's mode, the modes before each change, for undo, the last mode of each tuning, and the modes a person saved. */
 export function useModeSteps(api: PluginApi, toolWindow: ToolWindow) {
   const [mode, setMode] = useState(() => startMode(api, toolWindow));
   const [history, setHistory] = useState<WheelMode[]>([]);
+  const [ownModes, setOwnModes] = useState(() => readOwnModes(api, toolWindow.saved));
   const { rememberedFor, remember } = useRemembered(mode);
   const show = (next: WheelMode) => {
     setMode(next);
     remember(next);
-    const kept = { steps: [...next.steps], tuning: next.tuning };
-    toolWindow.saveWork({ ...kept, setup: readSetup(api, toolWindow) });
+    toolWindow.saveWork({
+      steps: [...next.steps],
+      tuning: next.tuning,
+      setup: readSetup(api, toolWindow),
+    });
     // The browser keeps it too, so a new project's wheel starts from the last mode.
-    toolWindow.save(kept);
+    toolWindow.save(browserData(next, ownModes));
   };
   const retune = (next: WheelMode) => {
     setHistory([...history, mode]);
     show(next);
   };
+  // Saved modes are the browser's, so every project has them.
+  const changeOwnModes = (changed: OwnMode[]) => {
+    setOwnModes(changed);
+    toolWindow.save(browserData(mode, changed));
+  };
   return {
-    mode,
+    ...{ mode, ownModes, retune, rememberedFor },
     steps: mode.steps,
+    changeOwnModes,
     canUndo: history.length > 0,
     change: (steps: ModeSteps) => {
       retune({ ...mode, steps });
     },
-    retune,
-    rememberedFor,
     undo: () => {
       const before = history.at(-1);
       if (before === undefined) return;

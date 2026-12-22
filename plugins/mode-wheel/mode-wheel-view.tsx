@@ -6,6 +6,7 @@ import type { MusicModesService } from '../music/services';
 import { gapsOf } from './mode-files';
 import { clearSteps, findModeName, toggleStep } from './mode-pattern';
 import type { ModeSteps } from './mode-pattern';
+import { findOwnMode } from './own-modes';
 import { playStep } from './play-mode';
 import { ModeWheelPicture } from './mode-wheel-picture';
 import { useModeShare } from './mode-share';
@@ -99,7 +100,8 @@ function useModeWheel({ api, toolWindow }: ToolProps) {
   const [madeSteps, setMadeSteps] = useState<ModeSteps>();
   const modes = modesOf(api, mode.mode);
   const modeName = findModeName(mode.steps, modes);
-  const modeWords = api.text.find(modeName === undefined ? 'custom' : `modes.${modeName}`);
+  const ownName = findOwnMode(mode.ownModes, mode.mode)?.name ?? api.text.find('custom');
+  const modeWords = modeName === undefined ? ownName : api.text.find(`modes.${modeName}`);
   const share = useModeShare({
     api,
     name: modeName ?? name,
