@@ -80,6 +80,7 @@ test("a plugin's help.menu piece comes first in the Help menu, and picking it ca
   const items = within(openHelpMenu()).getAllByRole('menuitem');
   expect(items.map((item) => item.textContent)).toEqual([
     'Tide',
+    'Guide',
     'Block help',
     'Keyboard shortcuts',
     'About',
