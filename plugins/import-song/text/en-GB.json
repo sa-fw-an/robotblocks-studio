@@ -14,7 +14,7 @@
   "notReadable": "That file could not be read.",
   "noNotes": "That song has no notes.",
   "manyBlocks": "The chosen parts make {count} blocks, more than {limit}. A project this big can be slow, so you may want to add fewer parts.",
-  "howItReads": "MIDI notes move to the nearest 1/16 note, or triplet. How loud each note is, grace notes and other ornaments are left out.",
+  "howItReads": "In a MIDI file played by hand, notes move to the nearest 1/16 note, or triplet. Pitch bends, trills and other ornaments are left out.",
   "tune": "Tune",
   "tuneNumber": "Tune {number}",
   "parts": "Parts",

@@ -14,7 +14,7 @@
   "notReadable": "Chay archivoqa mana ñawinchakuyta atirqanchu.",
   "noNotes": "Chay takipiqa mana notakuna kanchu.",
   "manyBlocks": "Akllasqa rakikunaqa {count} bloquekunata ruwanku, {limit} nisqamanta aswan. Kay hina hatun proyectoqa pisi pisi kanman, chaymi aswan pisi rakikunata yapayta munawaq.",
-  "howItReads": "MIDI notakunaqa aswan qayllapi 1/16 notaman, utaq kimsayuqman kuyunku. Sapa nota hayk’a sinchi kasqan, grace notakuna, huk adornokunapas saqisqa kanku.",
+  "howItReads": "Makiwan waqachisqa MIDI archivopiqa, notakunaqa aswan qayllapi 1/16 notaman, utaq kimsayuqman kuyunku. Kunka q’iwiykuna, trinokuna, huk adornokunapas saqisqa kanku.",
   "tune": "Taki",
   "tuneNumber": "Taki {number}",
   "parts": "T’aqakuna",
