@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openApp } from './app-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
+import { openExample } from './open-project-page';
 import { choosePalette, paletteBlock } from './palette-page';
 import { middleOf, mouseDrag } from './pointer-page';
 
@@ -29,4 +30,12 @@ test('dragging ppp from the Volume palette drops a set volume of 10', async ({ p
 
   await expect(workspaceBlocks(page)).toHaveCount(1);
   await expect(workspaceBlocks(page).first()).toHaveAccessibleName(/^set volume 10/);
+});
+
+test('the Action palette offers a ready do for each action in the project', async ({ page }) => {
+  await openApp(page);
+  await openExample(page, 'Turtle Graphics nested actions');
+  await choosePalette(page, 'Action');
+  await expect(paletteBlock(page, 'do spinner')).toHaveCount(1);
+  await expect(paletteBlock(page, 'do square')).toHaveCount(1);
 });

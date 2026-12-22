@@ -8,6 +8,7 @@ import type {
   PieceDefinition,
   PluginContents,
   PluginInfo,
+  Project,
   ProjectMenuItemDefinition,
   ReplaceKeeper,
   SettingDefinition,
@@ -26,6 +27,8 @@ export type Registry = {
   palettes: Map<string, PaletteDefinition>;
   // In load order, then in the order each plugin lists them.
   templates: Map<string, TemplateDefinition>;
+  // Kept by plugin name, in load order.
+  projectTemplates: Map<string, (project: Project) => TemplateBlock[]>;
   // Each colour name's default colour, from the plugin's colors.ts.
   colors: Map<string, string>;
   slotTypes: Map<string, SlotTypeDefinition>;
@@ -51,6 +54,7 @@ export function makeEmptyRegistry(): Registry {
     blocks: new Map(),
     palettes: new Map(),
     templates: new Map(),
+    projectTemplates: new Map(),
     colors: new Map(),
     slotTypes: new Map(),
     services: new Map(),
@@ -122,6 +126,9 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.blocks, plugin, contents.blocks);
   addByFullName(registry.palettes, plugin, contents.palettes);
   addByFullName(registry.templates, plugin, contents.templates);
+  if (contents.projectTemplates !== undefined) {
+    registry.projectTemplates.set(plugin, contents.projectTemplates);
+  }
   addColors(registry, plugin, contents);
   addByFullName(registry.slotTypes, plugin, contents.slotTypes);
   addByFullName(registry.pieces, plugin, contents.pieces);
@@ -150,6 +157,7 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.blocks, plugin);
   removeOwned(registry.palettes, plugin);
   removeOwned(registry.templates, plugin);
+  registry.projectTemplates.delete(plugin);
   removeOwned(registry.colors, plugin);
   removeOwned(registry.slotTypes, plugin);
   removeOwned(registry.services, plugin);

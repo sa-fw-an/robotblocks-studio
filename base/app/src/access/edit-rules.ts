@@ -1,14 +1,15 @@
-import type { BlockId, EditStep, Project } from '@rbs/plugin-api';
+import type { BlockId, EditStep, Project, TemplateBlock } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
 
 /** What move mode carries: a block in the project with every block below it (or, with `justThis`, alone),
- * a new block from a palette, or a palette's template. */
+ * a new block from a palette, a palette's template, or a project template. */
 export type Moving =
   | { kind: 'blocks'; top: BlockId; justThis: boolean }
   | { kind: 'new'; fullName: string }
-  | { kind: 'template'; fullName: string };
+  | { kind: 'template'; fullName: string }
+  | { kind: 'projectTemplate'; fullName: string; block: TemplateBlock };
 
-/** What the palette hands move mode: a new block or a template, by full name. */
+/** What the palette hands move mode: a new block or a template by full name, or a project template. */
 export type PaletteMoving = Exclude<Moving, { kind: 'blocks' }>;
 
 /** The editor's connection rules, which the keyboard uses but doesn't own. The join fills these with the editor's functions. */

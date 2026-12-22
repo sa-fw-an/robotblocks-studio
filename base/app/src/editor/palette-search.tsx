@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { templateTextKey } from '../palette-list';
+import type { TemplateBlock } from '@rbs/plugin-api';
 import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
 import type { BlockEditor } from './block-editor';
 import { findPluginsOff, myBlockToMoving } from './my-blocks';
@@ -16,20 +17,27 @@ import {
   SLOT_NAME,
 } from './search-rank';
 import type { Ranked } from './search-rank';
-import { templateToMoving } from './template-blocks';
+import { stackToMoving, templateToMoving } from './template-blocks';
 
 /** What a search found: palettes with only their matching entries, and the matching My Blocks, best first. */
 export type SearchFound = { groups: PaletteGroup[]; myBlocks: NumberedMyBlock[] };
 
 // A template is found by its own words and by its top block.
 function topBlockName(editor: BlockEditor, entry: PaletteEntry): string {
-  if (entry.kind === 'block') return entry.fullName;
+  if (entry.kind !== 'template') return entry.fullName;
   return editor.registry.templates.get(entry.fullName)?.block.name ?? '';
+}
+
+// "do jump" is found by "jump", and by all of its words.
+function projectTemplateLabels(block: TemplateBlock, topLabel: string): string[] {
+  const values = Object.values(block.slots ?? {}).filter((value) => typeof value === 'string');
+  return [...values, [topLabel, ...values].join(' ')];
 }
 
 function entryLabels(editor: BlockEditor, entry: PaletteEntry): string[] {
   const topLabel = editor.findLook(topBlockName(editor, entry))?.text.label ?? '';
   if (entry.kind === 'block') return [topLabel];
+  if (entry.kind === 'projectTemplate') return projectTemplateLabels(entry.block, topLabel);
   return [editor.findText(templateTextKey(entry.fullName)), topLabel];
 }
 
@@ -86,17 +94,20 @@ function rankMyBlocks(myBlocks: readonly NumberedMyBlock[], words: string): Numb
 /** Searches the palettes and My Blocks, best match first. */
 export function searchPalettes(
   editor: BlockEditor,
+  palettes: readonly PaletteGroup[],
   query: string,
   myBlocks: readonly NumberedMyBlock[],
 ): SearchFound {
   const words = query.trim().toLowerCase();
-  const groups = byRank(editor.palettes.flatMap((group) => rankGroup(editor, group, words)));
+  const groups = byRank(palettes.flatMap((group) => rankGroup(editor, group, words)));
   return { groups, myBlocks: rankMyBlocks(myBlocks, words) };
 }
 
 function entryToMoving(editor: BlockEditor, entry: PaletteEntry) {
   if (entry.kind === 'block') return newBlocks(editor, entry.fullName);
-  return templateToMoving(editor.registry, editor.source.read(), entry.fullName);
+  const project = editor.source.read();
+  if (entry.kind === 'projectTemplate') return stackToMoving(editor.registry, project, entry.block);
+  return templateToMoving(editor.registry, project, entry.fullName);
 }
 
 // A My Block that needs a plugin that is off can't be used, just like its row.

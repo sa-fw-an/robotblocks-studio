@@ -172,6 +172,11 @@ const TOY_CONTENTS: PluginContents = {
   ],
   colors: { moves: 'orange', sums: 'pink' },
   blockMenuItems: [HUSH_ITEM],
+  // A ready "say jump" for each action, by its name.
+  projectTemplates: (project) =>
+    Object.values(project.blocks)
+      .filter((block) => block.name === 'toy.action')
+      .map((block) => ({ name: 'toy.say', slots: { words: block.slots?.name ?? 'jump' } })),
   // A template right after its top block, repeat.
   templates: [
     {

@@ -15,6 +15,10 @@ engine's memory, `findStacks`, `runStack` and triggers.
 | Boolean | `and`, `or`, `not`, `xor`, `equal`, `not-equal`, `less`, `more`, `at-most`, `at-least`, `yes-no` |
 | Extras | `wait`, `print`, `comment`, `breakpoint`, `as-fraction`, `to-letter` |
 
+The Action palette ends with a ready `do` for each action in the project, like `do jump`, and a
+ready `calc` for each action that holds a `return` (`action-templates.ts`). They follow the project
+as actions are added, renamed or deleted.
+
 `plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3. An irrational
 number, like 2 to the power 1/12, stays a plain number with every digit, and maths with it is done
 in plain numbers. `plus`
