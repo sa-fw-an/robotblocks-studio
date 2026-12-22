@@ -24,6 +24,9 @@ same numbers from a table that is not shown. Right to left, the bars grow from t
 The titles come from the plugins themselves, through `api.text.pluginTitle`. A plugin with no
 title, like one that isn't installed, shows its own name.
 
+Under the chart, **Ornament blocks** says how many blocks from music's Ornament palette the project
+uses, when there are some.
+
 **Skills used.** A radar chart scores the project on eleven areas: rhythm, pitch, tone, mouse,
 pen, number, flow, action, sensors, media and mice. Each block counts for its palette's area
 (`rubric-scores.ts`), and an area's score is how many different kinds of block from it the project
@@ -37,6 +40,8 @@ uses. The edge stands for at least 4 kinds. Screen readers read the scores from 
 | Notes played | `music.notePlayed` messages with at least one pitch. A chord is one note. |
 | Lowest and highest note | The pitch with the fewest and most hertz (`hz`), named as music wrote it (`pitches`), like `sol 4` |
 | Note names used | Each pitch's words before its octave, like `sol` or `B♭`, once each, in the order first played. A pitch in hertz has no name. |
+| Rests | `music.notePlayed` messages with no pitch and no drum: a note holding a `rest`, an empty note, or one `skip-notes` keeps quiet. `wait-beats` sends no message, so it is not counted. Shown only when there are some. |
+| Notes in duplets | Two notes in a row, each half as long as a time the meter splits in three (`duplets.ts`): two 3/16 notes in 6/8, or two 3/8 notes in 3/4. The meter is the project's, then each `music.meterChanged`. In 4/4 the same notes are only dotted. Shown only when there are some. |
 | Notes in triplets, in quintuplets | Notes whose `noteValue` has 3 or 5 as the odd part of its bottom, as the score plugin reads tuplets. Shown only when there are some. |
 | Drum hits | Every drum in every `music.notePlayed` |
 | Turtles moved, turtles drew | `turtle.moved`: the straight distance from `from` to `to`, for an `arc` the length round its circle, or for a `bezier` the `length` of its curve. "Drew" counts only moves with `isPenDown`. |
@@ -45,11 +50,10 @@ uses. The edge stands for at least 4 kinds. Screen readers read the scores from 
 With none, it says "No notes played", "No drum hits" or "No turtle moves". If the run stopped at an
 error, the time limit or the block limit, a sentence says only part was counted.
 
-Rests are not counted: a rest sends no message, so the numbers can't know about it.
-
 ## Needs
 
 - `tools`: the Tool blocks palette.
+- Optional: `music`, whose `music.settings` gives the meter the project starts in.
 
 ## Services it gives
 
