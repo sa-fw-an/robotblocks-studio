@@ -4,10 +4,7 @@ import { openApp, pickPreset } from './app-page';
 import { openToolsList, shrinkTool, showTool, toolTitles } from './tool-page';
 
 // Every tool follows the tool recipe: an action bar with one main action first, the work, and a status line.
-// The Studio preset turns every tool plugin on.
-
-// Ask is a chat docked beside the blocks and Planet fills the page, so neither is a tool window.
-const NOT_WINDOWS = ['Ask', 'Planet'];
+// The Studio preset turns every tool plugin on. With no server, Ask, a chat, and Planet, a page, are not in the list.
 
 function sidewaysScroll(tool: Locator): Promise<number> {
   return tool.locator('.rbs-tool-body').evaluate((body) => body.scrollWidth - body.clientWidth);
@@ -51,7 +48,7 @@ test('every tool follows the tool recipe, and its work reflows from its smallest
   const titles = await toolTitles(list);
   expect(titles.length).toBeGreaterThan(0);
 
-  for (const title of titles.filter((name) => !NOT_WINDOWS.includes(name))) {
+  for (const title of titles) {
     await test.step(title, async () => {
       const tool = await showTool(page, title);
       await checkRecipe(tool);

@@ -5,7 +5,7 @@ questions about the program, gives hints for its bugs, and makes or changes a wh
 wish; the **Tune maker** makes a tune and changes it with a few words; **Reflection** talks with a
 mentor about a finished project. Ask uses the shared server's `ai` server feature
 (`serverFeature: 'ai'` in `plugin.ts`), which calls an AI provider; the key stays on the server, and
-the app never calls a provider itself.
+the app never calls a provider itself. With no server address set, the window hides Ask.
 
 ## Blocks
 

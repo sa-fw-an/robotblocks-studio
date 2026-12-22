@@ -9,6 +9,7 @@ import { useStoredOpener } from './use-stored-opener';
 import { SkipLinks } from './SkipLinks';
 import { readBaseSettings } from './base-settings';
 import { HelpButton } from './HelpButton';
+import { shownRegistry } from './hidden-plugins';
 import { EmptyHint } from './EmptyHint';
 import type { BaseSettingValues } from './base-settings';
 import { copyErrorDetails } from './error-details';
@@ -156,7 +157,7 @@ function drawToolbar(
       openHome={settings.openHome}
       addStartBlock={startBlockAdder(props, settings.choosePhoneView)}
       projectTitle={<ProjectTitle {...props} />}
-      registry={props.kernel.registry}
+      registry={shownRegistry(props.kernel.registry, props.hiddenPlugins)}
       parts={parts}
       helpButton={
         <HelpButton
@@ -192,6 +193,7 @@ function useHome(props: AppWindowProps) {
   const home = address.screen !== 'project' && (
     <HomeScreen
       {...props}
+      registry={shownRegistry(props.kernel.registry, props.hiddenPlugins)}
       close={() => {
         address.go('project');
       }}
@@ -239,7 +241,7 @@ function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddlePart
           <EmptyHint {...props} />
         </>
       }
-      registry={props.kernel.registry}
+      registry={shownRegistry(props.kernel.registry, props.hiddenPlugins)}
       parts={parts}
       toolParts={{
         ...props,
