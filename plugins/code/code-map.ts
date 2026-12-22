@@ -1,3 +1,4 @@
+import { nameKey } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 
 /** One stack in the map: its top block, its name, and whether it is an action others call by name. */
@@ -36,8 +37,9 @@ function nodeOf(project: Project, top: BlockId): MapNode {
 /** Which stacks call which actions, read from the do and calc blocks inside each stack. */
 export function readCodeMap(project: Project): CodeMap {
   const nodes = project.stacks.map((stack) => nodeOf(project, stack.top));
+  // A call finds its action whatever the capitals and extra spaces, as it does when the program runs.
   const actions = new Map(
-    nodes.filter((node) => node.isAction).map((node) => [node.name, node.top]),
+    nodes.filter((node) => node.isAction).map((node) => [nameKey(node.name), node.top]),
   );
   const calls: MapCall[] = [];
   const dynamicCallers: BlockId[] = [];
@@ -49,7 +51,7 @@ export function readCodeMap(project: Project): CodeMap {
         dynamicCallers.push(node.top);
         continue;
       }
-      calls.push({ from: node.top, name, to: actions.get(name) });
+      calls.push({ from: node.top, name, to: actions.get(nameKey(name)) });
     }
   }
   return { nodes, calls, dynamicCallers };
