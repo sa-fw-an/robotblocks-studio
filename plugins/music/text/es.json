@@ -215,22 +215,26 @@
     "slots": {
       "value": "figura"
     },
-    "help": "Toca juntas las alturas de adentro, con esta figura: 1/4 es una negra."
+    "help": "Toca juntas las alturas de adentro, con esta figura: 1/4 es una negra.",
+    "searchWords": "tocar, sonido, tono, melodía"
   },
   "rest": {
     "label": "silencio",
-    "help": "Ponlo dentro de una nota para quedarte callado lo que dura esa nota."
+    "help": "Ponlo dentro de una nota para quedarte callado lo que dura esa nota.",
+    "searchWords": "pausa, callar"
   },
   "dot": {
     "label": "puntillo",
     "slots": {
       "dots": "puntillos"
     },
-    "help": "Hace que las notas de adentro duren la mitad más: una 1/4 con puntillo dura 3/8."
+    "help": "Hace que las notas de adentro duren la mitad más: una 1/4 con puntillo dura 3/8.",
+    "searchWords": "con puntillo, más largo"
   },
   "tie": {
     "label": "ligadura",
-    "help": "Une en una sola nota larga las notas de la misma altura que tiene adentro."
+    "help": "Une en una sola nota larga las notas de la misma altura que tiene adentro.",
+    "searchWords": "unir, mantener, más largo"
   },
   "note-value": {
     "label": "figura",
@@ -242,7 +246,8 @@
       "bpm": "pulsos por minuto",
       "beat-value": "figura del pulso"
     },
-    "help": "Elige qué tan rápido toca esta tortuga, desde su próxima nota."
+    "help": "Elige qué tan rápido toca esta tortuga, desde su próxima nota.",
+    "searchWords": "velocidad, bpm, rápido, lento"
   },
   "master-tempo": {
     "label": "tempo general",
@@ -250,7 +255,8 @@
       "bpm": "pulsos por minuto",
       "beat-value": "figura del pulso"
     },
-    "help": "Elige qué tan rápido tocan todas las tortugas, salvo las que pusieron su propio tempo."
+    "help": "Elige qué tan rápido tocan todas las tortugas, salvo las que pusieron su propio tempo.",
+    "searchWords": "velocidad, bpm, rápido, lento"
   },
   "set-meter": {
     "label": "poner compás",
@@ -258,21 +264,24 @@
       "beats": "pulsos",
       "value": "figura del pulso"
     },
-    "help": "Elige cuántos pulsos forman un compás, y qué nota vale un pulso, como 3 pulsos de 1/4."
+    "help": "Elige cuántos pulsos forman un compás, y qué nota vale un pulso, como 3 pulsos de 1/4.",
+    "searchWords": "compás, pulsos, métrica"
   },
   "on-every-beat": {
     "label": "en cada pulso hacer",
     "slots": {
       "action": "acción"
     },
-    "help": "Ejecuta la acción al empezar cada pulso mientras esta tortuga toca."
+    "help": "Ejecuta la acción al empezar cada pulso mientras esta tortuga toca.",
+    "searchWords": "metrónomo, evento, tiempo"
   },
   "on-every-note": {
     "label": "en cada nota hacer",
     "slots": {
       "action": "acción"
     },
-    "help": "Ejecuta la acción al empezar cada nota que toca esta tortuga."
+    "help": "Ejecuta la acción al empezar cada nota que toca esta tortuga.",
+    "searchWords": "evento, cada"
   },
   "beat-count": {
     "label": "número de pulso",
@@ -308,36 +317,42 @@
     "slots": {
       "pitch": "altura"
     },
-    "help": "Agrega una altura, como sol 4, a la nota donde está."
+    "help": "Agrega una altura, como sol 4, a la nota donde está.",
+    "searchWords": "sonido, tono, tocar, solfeo"
   },
   "pitch-number": {
     "label": "número de altura",
     "slots": {
       "number": "número"
     },
-    "help": "Agrega una altura por su número: 0 es C4, 7 es G4, y cada paso es un semitono."
+    "help": "Agrega una altura por su número: 0 es C4, 7 es G4, y cada paso es un semitono.",
+    "searchWords": "sonido, tono, tocar"
   },
   "hertz": {
     "label": "hercios",
     "slots": {
       "hz": "hercios"
     },
-    "help": "Agrega una altura en hercios, como 440, a la nota donde está."
+    "help": "Agrega una altura en hercios, como 440, a la nota donde está.",
+    "searchWords": "sonido, frecuencia, tono, tocar"
   },
   "step-pitch": {
     "label": "paso en la escala",
     "slots": {
       "steps": "pasos"
     },
-    "help": "Agrega la altura que está a tantos pasos de la escala de la última altura: 1 después de sol es la."
+    "help": "Agrega la altura que está a tantos pasos de la escala de la última altura: 1 después de sol es la.",
+    "searchWords": "siguiente, subir, bajar, melodía"
   },
   "sharp": {
     "label": "sostenido ♯",
-    "help": "Sube un semitono las alturas de adentro."
+    "help": "Sube un semitono las alturas de adentro.",
+    "searchWords": "subir, semitono"
   },
   "flat": {
     "label": "bemol ♭",
-    "help": "Baja un semitono las alturas de adentro."
+    "help": "Baja un semitono las alturas de adentro.",
+    "searchWords": "bajar, semitono"
   },
   "current-pitch": {
     "label": "altura actual",
@@ -383,7 +398,8 @@
       "sol": "sol",
       "la": "la",
       "ti": "ti"
-    }
+    },
+    "searchWords": "sorpresa, dado, nota"
   },
   "set-key": {
     "label": "poner tonalidad",
@@ -456,7 +472,8 @@
       "minyo": "min’yō",
       "fibonacci": "Fibonacci",
       "custom": "personalizado"
-    }
+    },
+    "searchWords": "escala, modo, mayor, menor"
   },
   "movable-do": {
     "label": "do móvil",
@@ -470,14 +487,16 @@
     "slots": {
       "steps": "pasos"
     },
-    "help": "Cada altura de adentro también suena a tantos pasos de la escala: 4 pasos arriba es una quinta."
+    "help": "Cada altura de adentro también suena a tantos pasos de la escala: 4 pasos arriba es una quinta.",
+    "searchWords": "armonía, juntos, terceras"
   },
   "set-instrument": {
     "label": "poner instrumento",
     "slots": {
       "instrument": "instrumento"
     },
-    "help": "Las notas de adentro suenan con este instrumento."
+    "help": "Las notas de adentro suenan con este instrumento.",
+    "searchWords": "voz, piano, guitarra, sonido"
   },
   "vibrato": {
     "label": "vibrato",
@@ -485,49 +504,56 @@
       "intensity": "intensidad",
       "rate": "rapidez"
     },
-    "help": "Hace que la altura de las notas de adentro tiemble hacia arriba y hacia abajo."
+    "help": "Hace que la altura de las notas de adentro tiemble hacia arriba y hacia abajo.",
+    "searchWords": "temblor, efecto"
   },
   "staccato": {
     "label": "staccato",
     "slots": {
       "length": "duración"
     },
-    "help": "Hace que las notas de adentro sean cortas y separadas."
+    "help": "Hace que las notas de adentro sean cortas y separadas.",
+    "searchWords": "corto, separado, picado"
   },
   "slur": {
     "label": "legato",
     "slots": {
       "length": "duración"
     },
-    "help": "Hace que las notas de adentro pasen suavemente de una a otra."
+    "help": "Hace que las notas de adentro pasen suavemente de una a otra.",
+    "searchWords": "ligado, suave, unir"
   },
   "set-volume": {
     "label": "poner volumen",
     "slots": {
       "volume": "volumen"
     },
-    "help": "Las notas de adentro suenan con este volumen, de 0 (silencio) a 100 (lo más fuerte)."
+    "help": "Las notas de adentro suenan con este volumen, de 0 (silencio) a 100 (lo más fuerte).",
+    "searchWords": "fuerte, suave, sonido, intensidad"
   },
   "crescendo": {
     "label": "crescendo",
     "slots": {
       "change": "cambio"
     },
-    "help": "Cada nota de adentro suena tanto más fuerte que la anterior. Después, el volumen vuelve a como estaba."
+    "help": "Cada nota de adentro suena tanto más fuerte que la anterior. Después, el volumen vuelve a como estaba.",
+    "searchWords": "más fuerte, crecer, subir"
   },
   "set-master-volume": {
     "label": "fijar volumen general",
     "slots": {
       "volume": "volumen"
     },
-    "help": "Elige el volumen de todos los sonidos, de 0 (silencio) a 100 (lo más fuerte)."
+    "help": "Elige el volumen de todos los sonidos, de 0 (silencio) a 100 (lo más fuerte).",
+    "searchWords": "fuerte, suave, sonido, intensidad"
   },
   "multiply-note-value": {
     "label": "multiplicar figura",
     "slots": {
       "factor": "factor"
     },
-    "help": "Multiplica por esto cada figura de adentro: 1/2 convierte notas de 1/4 en notas de 1/8."
+    "help": "Multiplica por esto cada figura de adentro: 1/2 convierte notas de 1/4 en notas de 1/8.",
+    "searchWords": "más rápido, más lento, más largo, más corto"
   },
   "swing": {
     "label": "swing",
@@ -535,14 +561,16 @@
       "amount": "cantidad de swing",
       "value": "figura"
     },
-    "help": "En cada par de notas de esta figura, la primera dura más y la segunda menos, para un ritmo saltarín."
+    "help": "En cada par de notas de esta figura, la primera dura más y la segunda menos, para un ritmo saltarín.",
+    "searchWords": "jazz, ritmo, balanceo"
   },
   "tuplet": {
     "label": "grupo irregular",
     "slots": {
       "value": "figura"
     },
-    "help": "Junta las notas de adentro y las mete todas en esta figura, cada una con su parte: tres notas de 1/8 en un 1/4 hacen tresillos."
+    "help": "Junta las notas de adentro y las mete todas en esta figura, cada una con su parte: tres notas de 1/8 en un 1/4 hacen tresillos.",
+    "searchWords": "tresillo, tres"
   },
   "rhythm": {
     "label": "ritmo",
@@ -550,25 +578,29 @@
       "count": "número de notas",
       "value": "figura"
     },
-    "help": "Toca tantas notas de una figura, como 3 notas de 1/4."
+    "help": "Toca tantas notas de una figura, como 3 notas de 1/4.",
+    "searchWords": "patrón, pulsos"
   },
   "skip-notes": {
     "label": "saltar notas",
     "slots": {
       "every": "cuántas"
     },
-    "help": "Tras cada nota de adentro que suena, tantas notas se callan, pero guardan su tiempo: 2 toca una nota y salta dos."
+    "help": "Tras cada nota de adentro que suena, tantas notas se callan, pero guardan su tiempo: 2 toca una nota y salta dos.",
+    "searchWords": "omitir, dejar fuera"
   },
   "backward": {
     "label": "al revés",
-    "help": "Ejecuta los bloques de adentro de abajo hacia arriba, así una melodía suena al revés."
+    "help": "Ejecuta los bloques de adentro de abajo hacia arriba, así una melodía suena al revés.",
+    "searchWords": "invertir, retrógrado"
   },
   "duplicate": {
     "label": "repetir notas",
     "slots": {
       "times": "veces"
     },
-    "help": "Toca cada nota de adentro tantas veces seguidas."
+    "help": "Toca cada nota de adentro tantas veces seguidas.",
+    "searchWords": "copiar, duplicar, otra vez"
   },
   "note-seconds": {
     "label": "nota en segundos",
@@ -590,14 +622,16 @@
       "steps": "pasos",
       "value": "figura"
     },
-    "help": "Cada nota de adentro visita rápido una altura cercana y vuelve, como sol la sol."
+    "help": "Cada nota de adentro visita rápido una altura cercana y vuelve, como sol la sol.",
+    "searchWords": "adorno, trino, decorar"
   },
   "glide": {
     "label": "glissando",
     "slots": {
       "length": "duración"
     },
-    "help": "Cada nota de adentro se desliza suavemente hasta su altura desde la nota anterior."
+    "help": "Cada nota de adentro se desliza suavemente hasta su altura desde la nota anterior.",
+    "searchWords": "deslizar, portamento"
   },
   "staccato-factor": {
     "label": "factor de staccato",
@@ -612,7 +646,8 @@
     "slots": {
       "instrument": "instrumento"
     },
-    "help": "Desde aquí, las notas suenan con este instrumento."
+    "help": "Desde aquí, las notas suenan con este instrumento.",
+    "searchWords": "voz, piano, guitarra, sonido"
   },
   "harmonic": {
     "label": "armónico",
@@ -627,7 +662,8 @@
       "rate": "rapidez (hercios)",
       "depth": "profundidad"
     },
-    "help": "Hace que las notas de adentro suenen más fuerte y más suave, una y otra vez."
+    "help": "Hace que las notas de adentro suenen más fuerte y más suave, una y otra vez.",
+    "searchWords": "temblor, efecto"
   },
   "chorus": {
     "label": "coro",
@@ -636,7 +672,8 @@
       "delay": "retraso (ms)",
       "depth": "profundidad"
     },
-    "help": "Hace que las notas de adentro suenen como varios instrumentos tocando juntos."
+    "help": "Hace que las notas de adentro suenen como varios instrumentos tocando juntos.",
+    "searchWords": "efecto, más lleno"
   },
   "phaser": {
     "label": "phaser",
@@ -645,14 +682,16 @@
       "octaves": "octavas",
       "base": "frecuencia base"
     },
-    "help": "Agrega un sonido que va y viene a las notas de adentro."
+    "help": "Agrega un sonido que va y viene a las notas de adentro.",
+    "searchWords": "efecto, barrido"
   },
   "distortion": {
     "label": "distorsión",
     "slots": {
       "amount": "cantidad"
     },
-    "help": "Hace que las notas de adentro suenen ásperas y rasposas."
+    "help": "Hace que las notas de adentro suenen ásperas y rasposas.",
+    "searchWords": "efecto, saturación, rock"
   },
   "scale-degree": {
     "label": "grado de la escala",
@@ -660,7 +699,8 @@
       "degree": "grado",
       "octave": "octava"
     },
-    "help": "Agrega la altura de este grado de la escala de la tonalidad: el grado 1 es la tónica, así que 5 en Do mayor es sol."
+    "help": "Agrega la altura de este grado de la escala de la tonalidad: el grado 1 es la tónica, así que 5 en Do mayor es sol.",
+    "searchWords": "sonido, tono, tocar"
   },
   "nth-modal-pitch": {
     "label": "enésima altura del modo",
@@ -689,14 +729,16 @@
     "slots": {
       "semitones": "semitonos"
     },
-    "help": "Sube cada altura de adentro tantos semitonos, o la baja si el número es menor que 0. 0.5 es un cuarto de tono."
+    "help": "Sube cada altura de adentro tantos semitonos, o la baja si el número es menor que 0. 0.5 es un cuarto de tono.",
+    "searchWords": "mover, subir, bajar"
   },
   "scalar-transpose": {
     "label": "transportar en la escala",
     "slots": {
       "steps": "pasos"
     },
-    "help": "Mueve cada altura de adentro tantos pasos por la escala de la tonalidad: 1 convierte sol en la."
+    "help": "Mueve cada altura de adentro tantos pasos por la escala de la tonalidad: 1 convierte sol en la.",
+    "searchWords": "mover, subir, bajar"
   },
   "ratio-transpose": {
     "label": "transportar por razón",
@@ -710,7 +752,8 @@
     "slots": {
       "octaves": "octavas"
     },
-    "help": "Cada altura después de este bloque suena tantas octavas más arriba, o más abajo si es menor que 0. 0 las devuelve a su lugar."
+    "help": "Cada altura después de este bloque suena tantas octavas más arriba, o más abajo si es menor que 0. 0 las devuelve a su lugar.",
+    "searchWords": "registro, más agudo, más grave"
   },
   "invert": {
     "label": "invertir",
@@ -723,7 +766,8 @@
       "even": "par",
       "odd": "impar",
       "scalar": "en la escala"
-    }
+    },
+    "searchWords": "espejo, voltear"
   },
   "set-pitch-number-offset": {
     "label": "poner inicio del número de altura",
@@ -792,14 +836,16 @@
     "slots": {
       "name": "nombre"
     },
-    "help": "Crea un modo con un nombre a partir de las alturas de adentro. Usa el nombre en poner tonalidad."
+    "help": "Crea un modo con un nombre a partir de las alturas de adentro. Usa el nombre en poner tonalidad.",
+    "searchWords": "escala, propio"
   },
   "semitone-interval": {
     "label": "intervalo en semitonos",
     "slots": {
       "semitones": "semitonos"
     },
-    "help": "Cada altura de adentro también suena a tantos semitonos: 7 es una quinta."
+    "help": "Cada altura de adentro también suena a tantos semitonos: 7 es una quinta.",
+    "searchWords": "armonía, juntos"
   },
   "ratio-interval": {
     "label": "intervalo por razón",
@@ -836,7 +882,8 @@
       "minor-major-seventh": "menor con séptima mayor",
       "diminished-seventh": "séptima disminuida",
       "half-diminished-seventh": "séptima semidisminuida"
-    }
+    },
+    "searchWords": "armonía, tríada, juntos, mayor"
   },
   "arpeggio": {
     "label": "arpegio",
@@ -866,7 +913,8 @@
       "minor-major-seventh": "menor con séptima mayor",
       "diminished-seventh": "séptima disminuida",
       "half-diminished-seventh": "séptima semidisminuida"
-    }
+    },
+    "searchWords": "acorde roto, armonía"
   },
   "doubly": {
     "label": "doble",
@@ -895,7 +943,8 @@
       "custom": "personalizado",
       "meantone-third": "mesotónico (de 1/3 de coma, 19 pasos)",
       "meantone-quarter": "mesotónico (de 1/4 de coma, 21 pasos)"
-    }
+    },
+    "searchWords": "afinación, entonación"
   },
   "key": {
     "label": "tonalidad actual",
@@ -942,7 +991,8 @@
     "slots": {
       "length": "duración"
     },
-    "help": "Notas que vienen antes del primer compás, como una nota de 1/4 antes de que la canción empiece en el pulso 1. Los pulsos y los compases se cuentan desde su final."
+    "help": "Notas que vienen antes del primer compás, como una nota de 1/4 antes de que la canción empiece en el pulso 1. Los pulsos y los compases se cuentan desde su final.",
+    "searchWords": "antecompás, inicio incompleto"
   },
   "bar-count": {
     "label": "número de compás",
@@ -992,7 +1042,8 @@
     "slots": {
       "change": "cambio (%)"
     },
-    "help": "Hace que las notas de adentro suenen más fuerte en este porcentaje, o más suave si el número es menor que 0."
+    "help": "Hace que las notas de adentro suenen más fuerte en este porcentaje, o más suave si el número es menor que 0.",
+    "searchWords": "más fuerte, marcar"
   },
   "set-instrument-volume": {
     "label": "poner volumen del instrumento",
@@ -1000,7 +1051,8 @@
       "instrument": "instrumento",
       "volume": "volumen"
     },
-    "help": "Desde aquí, las notas de esta tortuga con este instrumento suenan con este volumen, de 0 (silencio) a 100 (lo más fuerte)."
+    "help": "Desde aquí, las notas de esta tortuga con este instrumento suenan con este volumen, de 0 (silencio) a 100 (lo más fuerte).",
+    "searchWords": "fuerte, suave, sonido, intensidad"
   },
   "instrument-volume-for": {
     "label": "volumen del instrumento para",
@@ -1015,7 +1067,8 @@
     "slots": {
       "pan": "panorama"
     },
-    "help": "Desde aquí, las notas de esta tortuga suenan desde la izquierda (-100), el centro (0) o la derecha (100)."
+    "help": "Desde aquí, las notas de esta tortuga suenan desde la izquierda (-100), el centro (0) o la derecha (100).",
+    "searchWords": "izquierda, derecha, estéreo, altavoz"
   },
   "volume": {
     "label": "volumen general",
@@ -1033,7 +1086,8 @@
     "slots": {
       "change": "cambio"
     },
-    "help": "Cada nota de adentro suena tanto más suave que la anterior. Después, el volumen vuelve a como estaba."
+    "help": "Cada nota de adentro suena tanto más suave que la anterior. Después, el volumen vuelve a como estaba.",
+    "searchWords": "más suave, disminuir, diminuendo"
   },
   "semitone-neighbour": {
     "label": "nota vecina cromática",
@@ -1049,7 +1103,8 @@
       "count": "notas",
       "value": "figura"
     },
-    "help": "Toca tantas notas en sol 4 en el tiempo de una figura: 3 en un 1/2 hacen tresillos."
+    "help": "Toca tantas notas en sol 4 en el tiempo de una figura: 3 en un 1/2 hacen tresillos.",
+    "searchWords": "tresillo, tres"
   },
   "scalar-delta-pitch": {
     "label": "cambio escalar de altura",

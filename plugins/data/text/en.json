@@ -17,25 +17,30 @@
   "push": {
     "label": "push",
     "slots": { "value": "value" },
-    "help": "Puts a value on top of the heap."
+    "help": "Puts a value on top of the heap.",
+    "searchWords": "list, add, stack, store"
   },
   "pop": {
     "label": "pop",
-    "help": "Takes the value on top of the heap off, and gives it back. An empty heap gives 0."
+    "help": "Takes the value on top of the heap off, and gives it back. An empty heap gives 0.",
+    "searchWords": "list, take, stack, remove"
   },
   "index": {
     "label": "index heap",
     "slots": { "index": "index" },
-    "help": "Gives back the value at this place in the heap, counting from 1. -1 is the last value."
+    "help": "Gives back the value at this place in the heap, counting from 1. -1 is the last value.",
+    "searchWords": "list, item, read, array"
   },
   "set-entry": {
     "label": "set heap entry",
     "slots": { "index": "index", "value": "value" },
-    "help": "Puts a value at this place in the heap, counting from 1."
+    "help": "Puts a value at this place in the heap, counting from 1.",
+    "searchWords": "list, item, change, array"
   },
   "length": {
     "label": "heap length",
-    "help": "Gives back how many values are in the heap."
+    "help": "Gives back how many values are in the heap.",
+    "searchWords": "list, size, count"
   },
   "is-empty": {
     "label": "heap empty?",
@@ -43,7 +48,8 @@
   },
   "empty": {
     "label": "empty heap",
-    "help": "Takes every value out of the heap."
+    "help": "Takes every value out of the heap.",
+    "searchWords": "list, clear, erase"
   },
   "reverse": {
     "label": "reverse heap",
@@ -51,7 +57,8 @@
   },
   "heap": {
     "label": "heap",
-    "help": "Gives back the whole heap as text, like [1, 2, 3]."
+    "help": "Gives back the whole heap as text, like [1, 2, 3].",
+    "searchWords": "list, array, memory"
   },
   "show-heap": {
     "label": "show heap",
@@ -85,17 +92,20 @@
   "set": {
     "label": "set value",
     "slots": { "name": "name", "key": "key", "value": "value" },
-    "help": "Keeps a value under this key in the dictionary with this name."
+    "help": "Keeps a value under this key in the dictionary with this name.",
+    "searchWords": "dictionary, store, save, key"
   },
   "get": {
     "label": "get value",
     "slots": { "name": "name", "key": "key" },
-    "help": "Gives back the value under this key in the dictionary with this name, or 0 if there is none."
+    "help": "Gives back the value under this key in the dictionary with this name, or 0 if there is none.",
+    "searchWords": "dictionary, read, key"
   },
   "dictionary": {
     "label": "dictionary",
     "slots": { "name": "name" },
-    "help": "Gives back the whole dictionary as text, like {\"key\": 0}."
+    "help": "Gives back the whole dictionary as text, like {\"key\": 0}.",
+    "searchWords": "list, store, map"
   },
   "show-dictionary": {
     "label": "show dictionary",

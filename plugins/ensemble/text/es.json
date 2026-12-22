@@ -20,7 +20,8 @@
   "set-name": {
     "label": "poner nombre",
     "slots": { "name": "nombre" },
-    "help": "Da a esta tortuga un nombre nuevo hasta que el programa se detenga."
+    "help": "Da a esta tortuga un nombre nuevo hasta que el programa se detenga.",
+    "searchWords": "renombrar, tortuga, llamar"
   },
   "thread-count": {
     "label": "cantidad de tortugas",
@@ -39,27 +40,32 @@
   "as-thread": {
     "label": "fijar tortuga",
     "slots": { "name": "nombre" },
-    "help": "La tortuga con este nombre ejecuta los bloques de dentro. Después sigue esta tortuga."
+    "help": "La tortuga con este nombre ejecuta los bloques de dentro. Después sigue esta tortuga.",
+    "searchWords": "otra, decir, controlar"
   },
   "new-thread": {
     "label": "nueva tortuga",
     "slots": { "name": "nombre" },
-    "help": "Crea un bloque de inicio nuevo con este nombre y lo inicia. Si el nombre ya existe, difunde el nombre."
+    "help": "Crea un bloque de inicio nuevo con este nombre y lo inicia. Si el nombre ya existe, difunde el nombre.",
+    "searchWords": "añadir, otra, clonar, personaje"
   },
   "start-thread": {
     "label": "iniciar tortuga",
     "slots": { "name": "nombre" },
-    "help": "Inicia el bloque de inicio de la tortuga con este nombre."
+    "help": "Inicia el bloque de inicio de la tortuga con este nombre.",
+    "searchWords": "ejecutar, empezar"
   },
   "stop-thread": {
     "label": "detener tortuga",
     "slots": { "name": "nombre" },
-    "help": "Detiene la tortuga con este nombre."
+    "help": "Detiene la tortuga con este nombre.",
+    "searchWords": "parar, terminar"
   },
   "sync": {
     "label": "sincronizar tortuga",
     "slots": { "name": "nombre" },
-    "help": "Espera hasta que esta tortuga alcance a la tortuga con este nombre, para que lleven el mismo tiempo."
+    "help": "Espera hasta que esta tortuga alcance a la tortuga con este nombre, para que lleven el mismo tiempo.",
+    "searchWords": "juntas, a la vez, esperar"
   },
   "thread-x": {
     "label": "x de la tortuga",

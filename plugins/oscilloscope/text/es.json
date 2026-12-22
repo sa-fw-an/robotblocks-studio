@@ -3,7 +3,8 @@
   "description": "Mira la forma del sonido de cada tortuga ahora, como ondas en movimiento.",
   "oscilloscope": {
     "label": "osciloscopio",
-    "help": "Haz clic para abrir el Osciloscopio: la forma del sonido de cada tortuga ahora."
+    "help": "Haz clic para abrir el Osciloscopio: la forma del sonido de cada tortuga ahora.",
+    "searchWords": "onda, ver sonido"
   },
   "zoomIn": "Acercar",
   "zoomOut": "Alejar",

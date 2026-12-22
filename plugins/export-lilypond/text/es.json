@@ -33,6 +33,7 @@
     "slots": {
       "file": "archivo"
     },
-    "help": "Guarda como archivo LilyPond la música que esta ejecución ha tocado hasta ahora."
+    "help": "Guarda como archivo LilyPond la música que esta ejecución ha tocado hasta ahora.",
+    "searchWords": "exportar, partitura, descargar"
   }
 }

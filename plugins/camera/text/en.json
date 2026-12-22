@@ -7,11 +7,13 @@
   },
   "camera": {
     "label": "camera",
-    "help": "A picture of what the camera sees now, for the show and avatar blocks. The browser asks once for the camera when you press Play."
+    "help": "A picture of what the camera sees now, for the show and avatar blocks. The browser asks once for the camera when you press Play.",
+    "searchWords": "photo, picture, webcam"
   },
   "video": {
     "label": "video",
-    "help": "A new picture from the camera each time it runs. Show it in a forever loop to see moving video."
+    "help": "A new picture from the camera each time it runs. Show it in a forever loop to see moving video.",
+    "searchWords": "movie, film, play"
   },
   "stop-camera": {
     "label": "stop camera",

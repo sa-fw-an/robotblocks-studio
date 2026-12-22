@@ -7,6 +7,7 @@
     "slots": {
       "file": "file"
     },
-    "help": "Saves the music this run has played so far as a MusicXML file."
+    "help": "Saves the music this run has played so far as a MusicXML file.",
+    "searchWords": "export, sheet music, download"
   }
 }

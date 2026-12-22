@@ -6,7 +6,8 @@
   },
   "tempo": {
     "label": "tempo",
-    "help": "Click to open the Tempo tool. It shows a metronome for each set tempo or master tempo block inside."
+    "help": "Click to open the Tempo tool. It shows a metronome for each set tempo or master tempo block inside.",
+    "searchWords": "speed, bpm, metronome"
   },
   "play": "Play",
   "stop": "Stop",

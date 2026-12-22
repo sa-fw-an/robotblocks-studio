@@ -18,34 +18,41 @@
   "image": {
     "label": "image",
     "slots": { "file": "file" },
-    "help": "A picture added to the project, for the show and avatar blocks. With no file chosen, it is no picture."
+    "help": "A picture added to the project, for the show and avatar blocks. With no file chosen, it is no picture.",
+    "searchWords": "picture, photo, camera"
   },
   "show": {
     "label": "show",
     "slots": { "size": "size", "what": "what" },
-    "help": "Shows a picture or text at the turtle. A picture is size steps wide; text is size steps tall."
+    "help": "Shows a picture or text at the turtle. A picture is size steps wide; text is size steps tall.",
+    "searchWords": "picture, image, text, photo"
   },
   "costume": {
     "label": "avatar",
     "slots": { "size": "size", "picture": "picture" },
-    "help": "Dresses the turtle in a picture, size steps wide. With no picture, the turtle keeps its own look."
+    "help": "Dresses the turtle in a picture, size steps wide. With no picture, the turtle keeps its own look.",
+    "searchWords": "costume, picture, sprite, turtle"
   },
   "clear-media": {
     "label": "erase media",
-    "help": "Takes away the pictures this turtle showed. Shown text stays until clear."
+    "help": "Takes away the pictures this turtle showed. Shown text stays until clear.",
+    "searchWords": "clear, remove, hide"
   },
   "speak": {
     "label": "speak",
     "slots": { "text": "text" },
-    "help": "Reads the text aloud with the browser's own voice."
+    "help": "Reads the text aloud with the browser's own voice.",
+    "searchWords": "say, talk, voice, read aloud"
   },
   "play-sound-file": {
     "label": "play sound file",
     "slots": { "file": "file" },
-    "help": "Plays a sound added to the project, in time with the music."
+    "help": "Plays a sound added to the project, in time with the music.",
+    "searchWords": "audio, song, mp3, recording"
   },
   "stop-sound-file": {
     "label": "stop sound files",
-    "help": "Stops every sound file playing now, whichever turtle started it."
+    "help": "Stops every sound file playing now, whichever turtle started it.",
+    "searchWords": "audio, silence, quiet"
   }
 }

@@ -7,7 +7,14 @@ import type { NumberedMyBlock } from './my-blocks';
 import { newBlocks } from './palette-blocks';
 import type { MakeMoving } from './palette-blocks';
 import { everyOpeningRow, PaletteTree } from './palette-tree';
-import { bestRank, byRank, rankFullName, rankLabel, SLOT_NAME } from './search-rank';
+import {
+  bestRank,
+  byRank,
+  rankFullName,
+  rankLabel,
+  rankSearchWords,
+  SLOT_NAME,
+} from './search-rank';
 import type { Ranked } from './search-rank';
 import { templateToMoving } from './template-blocks';
 
@@ -26,13 +33,24 @@ function entryLabels(editor: BlockEditor, entry: PaletteEntry): string[] {
   return [editor.findText(templateTextKey(entry.fullName)), topLabel];
 }
 
-// Search matches the words in the current language and the full name, like `logic.repeat`,
-// then, last of all, the names of the top block's slots.
+// Not every block has search words, and findText gives a missing key back as it is.
+function findSearchWords(editor: BlockEditor, blockName: string): string {
+  const key = `${blockName}.searchWords`;
+  const found = editor.findText(key);
+  return found === key ? '' : found;
+}
+
+// Search matches the label and search words in the current language and the full name, like
+// `logic.repeat`, then, last of all, the names of the top block's slots.
 function rankEntry(editor: BlockEditor, entry: PaletteEntry, words: string): number | undefined {
-  const labelRanks = entryLabels(editor, entry).map((label) => rankLabel(label, words));
-  const rank = bestRank([...labelRanks, rankFullName(entry.fullName, words)]);
+  const topBlock = topBlockName(editor, entry);
+  const rank = bestRank([
+    ...entryLabels(editor, entry).map((label) => rankLabel(label, words)),
+    rankSearchWords(findSearchWords(editor, topBlock), words),
+    rankFullName(entry.fullName, words),
+  ]);
   if (rank !== undefined) return rank;
-  const slots = editor.findLook(topBlockName(editor, entry))?.text.slots ?? {};
+  const slots = editor.findLook(topBlock)?.text.slots ?? {};
   const isSlotMatch = Object.values(slots).some((slot) => slot.toLowerCase().includes(words));
   return isSlotMatch ? SLOT_NAME : undefined;
 }

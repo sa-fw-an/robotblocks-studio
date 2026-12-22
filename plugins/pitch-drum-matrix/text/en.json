@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "pitch-drum matrix",
-    "help": "Click to open the Pitch-drum matrix. The pitch blocks inside are its rows and the drum blocks its columns."
+    "help": "Click to open the Pitch-drum matrix. The pitch blocks inside are its rows and the drum blocks its columns.",
+    "searchWords": "map, grid, percussion"
   },
   "play": "Play",
   "stop": "Stop",

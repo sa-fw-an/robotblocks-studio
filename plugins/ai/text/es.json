@@ -23,15 +23,18 @@
   },
   "debugger": {
     "label": "depurador IA",
-    "help": "Haz clic para abrir Preguntar como Ayudante: habla de tu programa, recibe una pista cuando algo falla o pídele que cree o cambie un proyecto entero."
+    "help": "Haz clic para abrir Preguntar como Ayudante: habla de tu programa, recibe una pista cuando algo falla o pídele que cree o cambie un proyecto entero.",
+    "searchWords": "ayuda, arreglar, error"
   },
   "tune-maker": {
     "label": "creador de melodías IA",
-    "help": "Haz clic para abrir Preguntar como Creador de melodías: habla de la melodía que quieres, cámbiala con unas palabras y añádela como bloques."
+    "help": "Haz clic para abrir Preguntar como Creador de melodías: habla de la melodía que quieres, cámbiala con unas palabras y añádela como bloques.",
+    "searchWords": "melodía, canción, componer"
   },
   "reflection": {
     "label": "reflexión IA",
-    "help": "Haz clic para abrir Preguntar para una Reflexión: después de crear un proyecto, habla de él con un mentor y recibe un resumen de lo que aprendiste."
+    "help": "Haz clic para abrir Preguntar para una Reflexión: después de crear un proyecto, habla de él con un mentor y recibe un resumen de lo que aprendiste.",
+    "searchWords": "mentor, charla, pensar"
   },
   "debug": {
     "question": "Haz una pregunta, o di qué crear o cambiar",

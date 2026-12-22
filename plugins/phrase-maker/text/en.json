@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "phrase maker",
-    "help": "Click it to open the Phrase maker. The pitch, drum and rhythm blocks inside set its rows and columns."
+    "help": "Click it to open the Phrase maker. The pitch, drum and rhythm blocks inside set its rows and columns.",
+    "searchWords": "melody, matrix, grid, tune"
   },
   "tool": {
     "grid": "Phrase grid",

@@ -6,7 +6,8 @@
     "slots": {
       "name": "nombre"
     },
-    "help": "Haz clic para abrir la herramienta Timbre. Los bloques de dentro hacen un instrumento con este nombre, para poner instrumento."
+    "help": "Haz clic para abrir la herramienta Timbre. Los bloques de dentro hacen un instrumento con este nombre, para poner instrumento.",
+    "searchWords": "sonido, sintetizador, instrumento, efecto"
   },
   "oscillator": {
     "label": "oscilador",
@@ -20,7 +21,8 @@
       "square": "cuadrada",
       "triangle": "triangular",
       "sawtooth": "diente de sierra"
-    }
+    },
+    "searchWords": "onda, sintetizador, sonido"
   },
   "am-synth": {
     "label": "sintetizador AM",
@@ -52,7 +54,8 @@
       "sustain": "sostenido",
       "release": "liberación"
     },
-    "help": "Dentro de un bloque timbre: cómo sube cada nota, baja a su nivel de sostenido y se apaga, de 0 a 100."
+    "help": "Dentro de un bloque timbre: cómo sube cada nota, baja a su nivel de sostenido y se apaga, de 0 a 100.",
+    "searchWords": "ataque, caída, sostenido, liberación"
   },
   "filter": {
     "label": "filtro",
@@ -71,7 +74,8 @@
       "notch": "rechazo de banda",
       "allpass": "paso todo",
       "peaking": "pico"
-    }
+    },
+    "searchWords": "corte, apagar, tono"
   },
   "partial": {
     "label": "parcial",

@@ -215,22 +215,26 @@
     "slots": {
       "value": "value"
     },
-    "help": "Plays the pitches inside it together, for this note value: 1/4 is a quarter note."
+    "help": "Plays the pitches inside it together, for this note value: 1/4 is a quarter note.",
+    "searchWords": "play, sound, tone, melody"
   },
   "rest": {
     "label": "rest",
-    "help": "Put it inside a note to be quiet for that note's length."
+    "help": "Put it inside a note to be quiet for that note's length.",
+    "searchWords": "silence, pause, quiet"
   },
   "dot": {
     "label": "dot",
     "slots": {
       "dots": "dots"
     },
-    "help": "Makes the notes inside half as long again: a dotted 1/4 lasts 3/8."
+    "help": "Makes the notes inside half as long again: a dotted 1/4 lasts 3/8.",
+    "searchWords": "dotted, longer"
   },
   "tie": {
     "label": "tie",
-    "help": "Joins notes of the same pitch inside it into one long note."
+    "help": "Joins notes of the same pitch inside it into one long note.",
+    "searchWords": "join, hold, longer"
   },
   "note-value": {
     "label": "note value",
@@ -242,7 +246,8 @@
       "bpm": "beats per minute",
       "beat-value": "beat value"
     },
-    "help": "Sets how fast this turtle plays, from its next note on."
+    "help": "Sets how fast this turtle plays, from its next note on.",
+    "searchWords": "speed, bpm, fast, slow"
   },
   "master-tempo": {
     "label": "master tempo",
@@ -250,7 +255,8 @@
       "bpm": "beats per minute",
       "beat-value": "beat value"
     },
-    "help": "Sets how fast every turtle plays, unless it has set its own tempo."
+    "help": "Sets how fast every turtle plays, unless it has set its own tempo.",
+    "searchWords": "speed, bpm, fast, slow"
   },
   "set-meter": {
     "label": "set meter",
@@ -258,21 +264,24 @@
       "beats": "beats",
       "value": "beat value"
     },
-    "help": "Sets how many beats make a bar, and which note gets one beat, like 3 beats of 1/4."
+    "help": "Sets how many beats make a bar, and which note gets one beat, like 3 beats of 1/4.",
+    "searchWords": "time signature, beats, bar"
   },
   "on-every-beat": {
     "label": "on every beat do",
     "slots": {
       "action": "action"
     },
-    "help": "Runs the action at the start of every beat while this turtle plays."
+    "help": "Runs the action at the start of every beat while this turtle plays.",
+    "searchWords": "pulse, metronome, event"
   },
   "on-every-note": {
     "label": "on every note do",
     "slots": {
       "action": "action"
     },
-    "help": "Runs the action at the start of every note this turtle plays."
+    "help": "Runs the action at the start of every note this turtle plays.",
+    "searchWords": "event, each"
   },
   "beat-count": {
     "label": "beat count",
@@ -308,36 +317,42 @@
     "slots": {
       "pitch": "pitch"
     },
-    "help": "Adds a pitch, like sol 4, to the note it is inside."
+    "help": "Adds a pitch, like sol 4, to the note it is inside.",
+    "searchWords": "sound, tone, play, solfège"
   },
   "pitch-number": {
     "label": "pitch number",
     "slots": {
       "number": "number"
     },
-    "help": "Adds a pitch by its number: 0 is C4, 7 is G4, and each step is a semitone."
+    "help": "Adds a pitch by its number: 0 is C4, 7 is G4, and each step is a semitone.",
+    "searchWords": "sound, tone, play"
   },
   "hertz": {
     "label": "hertz",
     "slots": {
       "hz": "hertz"
     },
-    "help": "Adds a pitch given in hertz, like 440, to the note it is inside."
+    "help": "Adds a pitch given in hertz, like 440, to the note it is inside.",
+    "searchWords": "sound, frequency, tone, play"
   },
   "step-pitch": {
     "label": "scalar step",
     "slots": {
       "steps": "steps"
     },
-    "help": "Adds the pitch this many steps of the scale from the last pitch: 1 after sol is la."
+    "help": "Adds the pitch this many steps of the scale from the last pitch: 1 after sol is la.",
+    "searchWords": "next, up, down, melody"
   },
   "sharp": {
     "label": "sharp ♯",
-    "help": "Makes the pitches inside it one semitone higher."
+    "help": "Makes the pitches inside it one semitone higher.",
+    "searchWords": "raise, up, semitone"
   },
   "flat": {
     "label": "flat ♭",
-    "help": "Makes the pitches inside it one semitone lower."
+    "help": "Makes the pitches inside it one semitone lower.",
+    "searchWords": "lower, down, semitone"
   },
   "current-pitch": {
     "label": "current pitch",
@@ -383,7 +398,8 @@
       "sol": "sol",
       "la": "la",
       "ti": "ti"
-    }
+    },
+    "searchWords": "surprise, dice, note"
   },
   "set-key": {
     "label": "set key",
@@ -456,7 +472,8 @@
       "minyo": "minyo",
       "fibonacci": "fibonacci",
       "custom": "custom"
-    }
+    },
+    "searchWords": "scale, mode, major, minor"
   },
   "movable-do": {
     "label": "movable do",
@@ -470,14 +487,16 @@
     "slots": {
       "steps": "steps"
     },
-    "help": "Each pitch inside also plays this many scale steps away: 4 steps up is a fifth."
+    "help": "Each pitch inside also plays this many scale steps away: 4 steps up is a fifth.",
+    "searchWords": "harmony, together, thirds"
   },
   "set-instrument": {
     "label": "set instrument",
     "slots": {
       "instrument": "instrument"
     },
-    "help": "The notes inside play with this instrument."
+    "help": "The notes inside play with this instrument.",
+    "searchWords": "voice, piano, guitar, sound"
   },
   "vibrato": {
     "label": "vibrato",
@@ -485,49 +504,56 @@
       "intensity": "intensity",
       "rate": "rate"
     },
-    "help": "Makes the notes inside wobble up and down in pitch."
+    "help": "Makes the notes inside wobble up and down in pitch.",
+    "searchWords": "wobble, effect"
   },
   "staccato": {
     "label": "staccato",
     "slots": {
       "length": "length"
     },
-    "help": "Makes the notes inside short and separate."
+    "help": "Makes the notes inside short and separate.",
+    "searchWords": "short, detached"
   },
   "slur": {
     "label": "slur",
     "slots": {
       "length": "length"
     },
-    "help": "Makes the notes inside run smoothly into each other."
+    "help": "Makes the notes inside run smoothly into each other.",
+    "searchWords": "legato, smooth, join"
   },
   "set-volume": {
     "label": "set volume",
     "slots": {
       "volume": "volume"
     },
-    "help": "The notes inside play at this volume, from 0 (silent) to 100 (loudest)."
+    "help": "The notes inside play at this volume, from 0 (silent) to 100 (loudest).",
+    "searchWords": "loud, quiet, louder, softer"
   },
   "crescendo": {
     "label": "crescendo",
     "slots": {
       "change": "change"
     },
-    "help": "Each note inside is this much louder than the one before. Afterwards the volume goes back."
+    "help": "Each note inside is this much louder than the one before. Afterwards the volume goes back.",
+    "searchWords": "louder, grow, fade in"
   },
   "set-master-volume": {
     "label": "set master volume",
     "slots": {
       "volume": "volume"
     },
-    "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest)."
+    "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest).",
+    "searchWords": "loud, quiet, louder, softer"
   },
   "multiply-note-value": {
     "label": "multiply note value",
     "slots": {
       "factor": "factor"
     },
-    "help": "Multiplies every note value inside by this: 1/2 turns 1/4 notes into 1/8 notes."
+    "help": "Multiplies every note value inside by this: 1/2 turns 1/4 notes into 1/8 notes.",
+    "searchWords": "faster, slower, longer, shorter"
   },
   "swing": {
     "label": "swing",
@@ -535,14 +561,16 @@
       "amount": "swing amount",
       "value": "note value"
     },
-    "help": "In each pair of notes of this value, the first gets longer and the second shorter, for a bouncy beat."
+    "help": "In each pair of notes of this value, the first gets longer and the second shorter, for a bouncy beat.",
+    "searchWords": "jazz, groove, shuffle"
   },
   "tuplet": {
     "label": "tuplet",
     "slots": {
       "value": "value"
     },
-    "help": "Collects the notes inside, then fits them all into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets."
+    "help": "Collects the notes inside, then fits them all into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets.",
+    "searchWords": "triplet, three"
   },
   "rhythm": {
     "label": "rhythm",
@@ -550,25 +578,29 @@
       "count": "number of notes",
       "value": "note value"
     },
-    "help": "Plays this many notes of one value, like 3 notes of 1/4."
+    "help": "Plays this many notes of one value, like 3 notes of 1/4.",
+    "searchWords": "pattern, beats"
   },
   "skip-notes": {
     "label": "skip notes",
     "slots": {
       "every": "how many"
     },
-    "help": "After each note inside that plays, this many notes are quiet but keep their time: 2 plays one note, then skips two."
+    "help": "After each note inside that plays, this many notes are quiet but keep their time: 2 plays one note, then skips two.",
+    "searchWords": "leave out, miss"
   },
   "backward": {
     "label": "backward",
-    "help": "Runs the blocks inside from the bottom to the top, so a tune plays backwards."
+    "help": "Runs the blocks inside from the bottom to the top, so a tune plays backwards.",
+    "searchWords": "reverse, retrograde"
   },
   "duplicate": {
     "label": "duplicate",
     "slots": {
       "times": "times"
     },
-    "help": "Plays each note inside this many times in a row."
+    "help": "Plays each note inside this many times in a row.",
+    "searchWords": "repeat, copy, again"
   },
   "note-seconds": {
     "label": "note in seconds",
@@ -590,14 +622,16 @@
       "steps": "steps",
       "value": "note value"
     },
-    "help": "Each note inside quickly visits a nearby pitch and comes back, like sol la sol."
+    "help": "Each note inside quickly visits a nearby pitch and comes back, like sol la sol.",
+    "searchWords": "ornament, trill, decorate"
   },
   "glide": {
     "label": "glide",
     "slots": {
       "length": "length"
     },
-    "help": "Each note inside slides smoothly into its pitch from the note before."
+    "help": "Each note inside slides smoothly into its pitch from the note before.",
+    "searchWords": "slide, portamento"
   },
   "staccato-factor": {
     "label": "staccato factor",
@@ -612,7 +646,8 @@
     "slots": {
       "instrument": "instrument"
     },
-    "help": "From here on, notes play with this instrument."
+    "help": "From here on, notes play with this instrument.",
+    "searchWords": "voice, piano, guitar, sound"
   },
   "harmonic": {
     "label": "harmonic",
@@ -627,7 +662,8 @@
       "rate": "rate (hertz)",
       "depth": "depth"
     },
-    "help": "Makes the notes inside pulse louder and quieter."
+    "help": "Makes the notes inside pulse louder and quieter.",
+    "searchWords": "shake, effect"
   },
   "chorus": {
     "label": "chorus",
@@ -636,7 +672,8 @@
       "delay": "delay (ms)",
       "depth": "depth"
     },
-    "help": "Makes the notes inside sound like several instruments playing together."
+    "help": "Makes the notes inside sound like several instruments playing together.",
+    "searchWords": "effect, thicker"
   },
   "phaser": {
     "label": "phaser",
@@ -645,14 +682,16 @@
       "octaves": "octaves",
       "base": "base frequency"
     },
-    "help": "Adds a sweeping sound to the notes inside."
+    "help": "Adds a sweeping sound to the notes inside.",
+    "searchWords": "effect, sweep"
   },
   "distortion": {
     "label": "distortion",
     "slots": {
       "amount": "amount"
     },
-    "help": "Makes the notes inside sound rough and fuzzy."
+    "help": "Makes the notes inside sound rough and fuzzy.",
+    "searchWords": "effect, fuzz, rock"
   },
   "scale-degree": {
     "label": "scale degree",
@@ -660,7 +699,8 @@
       "degree": "degree",
       "octave": "octave"
     },
-    "help": "Adds the pitch at this degree of the key's scale: degree 1 is the tonic, so 5 in C major is sol."
+    "help": "Adds the pitch at this degree of the key's scale: degree 1 is the tonic, so 5 in C major is sol.",
+    "searchWords": "sound, tone, play"
   },
   "nth-modal-pitch": {
     "label": "nth modal pitch",
@@ -689,14 +729,16 @@
     "slots": {
       "semitones": "semitones"
     },
-    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0. 0.5 is a quarter tone."
+    "help": "Moves every pitch inside up this many semitones, or down if the number is less than 0. 0.5 is a quarter tone.",
+    "searchWords": "shift, move, higher, lower"
   },
   "scalar-transpose": {
     "label": "scalar transpose",
     "slots": {
       "steps": "steps"
     },
-    "help": "Moves every pitch inside this many steps along the key's scale: 1 makes sol into la."
+    "help": "Moves every pitch inside this many steps along the key's scale: 1 makes sol into la.",
+    "searchWords": "shift, move, higher, lower"
   },
   "ratio-transpose": {
     "label": "transpose by ratio",
@@ -710,7 +752,8 @@
     "slots": {
       "octaves": "octaves"
     },
-    "help": "Every pitch after this block plays this many octaves higher, or lower if less than 0. 0 puts them back."
+    "help": "Every pitch after this block plays this many octaves higher, or lower if less than 0. 0 puts them back.",
+    "searchWords": "register, higher, lower, range"
   },
   "invert": {
     "label": "invert",
@@ -723,7 +766,8 @@
       "even": "even",
       "odd": "odd",
       "scalar": "scalar"
-    }
+    },
+    "searchWords": "mirror, flip, upside down"
   },
   "set-pitch-number-offset": {
     "label": "set pitch number offset",
@@ -792,14 +836,16 @@
     "slots": {
       "name": "name"
     },
-    "help": "Makes a mode from the pitches inside, by name. Use the name in set key."
+    "help": "Makes a mode from the pitches inside, by name. Use the name in set key.",
+    "searchWords": "scale, custom"
   },
   "semitone-interval": {
     "label": "semitone interval",
     "slots": {
       "semitones": "semitones"
     },
-    "help": "Each pitch inside also plays this many semitones away: 7 is a fifth."
+    "help": "Each pitch inside also plays this many semitones away: 7 is a fifth.",
+    "searchWords": "harmony, together"
   },
   "ratio-interval": {
     "label": "ratio interval",
@@ -836,7 +882,8 @@
       "minor-major-seventh": "minor-major 7th",
       "diminished-seventh": "diminished 7th",
       "half-diminished-seventh": "half-diminished 7th"
-    }
+    },
+    "searchWords": "harmony, triad, together, major"
   },
   "arpeggio": {
     "label": "arpeggio",
@@ -866,7 +913,8 @@
       "minor-major-seventh": "minor-major 7th",
       "diminished-seventh": "diminished 7th",
       "half-diminished-seventh": "half-diminished 7th"
-    }
+    },
+    "searchWords": "broken chord, harmony"
   },
   "doubly": {
     "label": "doubly",
@@ -895,7 +943,8 @@
       "custom": "custom",
       "meantone-third": "meantone (1/3 comma, 19 steps)",
       "meantone-quarter": "meantone (1/4 comma, 21 steps)"
-    }
+    },
+    "searchWords": "tuning, intonation"
   },
   "key": {
     "label": "current key",
@@ -942,7 +991,8 @@
     "slots": {
       "length": "length"
     },
-    "help": "Notes that come before the first bar, like a 1/4 note before a song starts on beat 1. Beats and bars count from its end."
+    "help": "Notes that come before the first bar, like a 1/4 note before a song starts on beat 1. Beats and bars count from its end.",
+    "searchWords": "upbeat, anacrusis"
   },
   "bar-count": {
     "label": "bar count",
@@ -992,7 +1042,8 @@
     "slots": {
       "change": "change (%)"
     },
-    "help": "Makes the notes inside louder by this percent, or softer if the number is less than 0."
+    "help": "Makes the notes inside louder by this percent, or softer if the number is less than 0.",
+    "searchWords": "louder, stress, strong"
   },
   "set-instrument-volume": {
     "label": "set instrument volume",
@@ -1000,7 +1051,8 @@
       "instrument": "instrument",
       "volume": "volume"
     },
-    "help": "From here on, this turtle's notes on this instrument play at this volume, from 0 (silent) to 100 (loudest)."
+    "help": "From here on, this turtle's notes on this instrument play at this volume, from 0 (silent) to 100 (loudest).",
+    "searchWords": "loud, quiet, louder, softer"
   },
   "instrument-volume-for": {
     "label": "instrument volume for",
@@ -1015,7 +1067,8 @@
     "slots": {
       "pan": "pan"
     },
-    "help": "From here on, this turtle's notes sound from the left (-100), the middle (0) or the right (100)."
+    "help": "From here on, this turtle's notes sound from the left (-100), the middle (0) or the right (100).",
+    "searchWords": "left, right, stereo, speaker"
   },
   "volume": {
     "label": "master volume",
@@ -1033,7 +1086,8 @@
     "slots": {
       "change": "change"
     },
-    "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back."
+    "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back.",
+    "searchWords": "softer, fade out, diminuendo"
   },
   "semitone-neighbour": {
     "label": "semitone neighbour",
@@ -1049,7 +1103,8 @@
       "count": "notes",
       "value": "value"
     },
-    "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets."
+    "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets.",
+    "searchWords": "triplet, three"
   },
   "scalar-delta-pitch": {
     "label": "scalar change in pitch",

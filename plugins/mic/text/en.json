@@ -7,10 +7,12 @@
   },
   "loudness": {
     "label": "loudness",
-    "help": "How loud the microphone hears the room now, from 0 to 100. The browser asks once for the microphone when you press Play."
+    "help": "How loud the microphone hears the room now, from 0 to 100. The browser asks once for the microphone when you press Play.",
+    "searchWords": "microphone, volume, noise"
   },
   "pitch-heard": {
     "label": "pitch heard",
-    "help": "The pitch the microphone hears now, in hertz (Hz). 0 when it hears nothing."
+    "help": "The pitch the microphone hears now, in hertz (Hz). 0 when it hears nothing.",
+    "searchWords": "microphone, sing, tuner"
   }
 }

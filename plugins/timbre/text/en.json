@@ -6,7 +6,8 @@
     "slots": {
       "name": "name"
     },
-    "help": "Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument."
+    "help": "Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument.",
+    "searchWords": "sound, synth, instrument, effect"
   },
   "oscillator": {
     "label": "oscillator",
@@ -20,7 +21,8 @@
       "square": "square",
       "triangle": "triangle",
       "sawtooth": "sawtooth"
-    }
+    },
+    "searchWords": "wave, synth, sound"
   },
   "am-synth": {
     "label": "AM synth",
@@ -52,7 +54,8 @@
       "sustain": "sustain",
       "release": "release"
     },
-    "help": "Inside a timbre block: how each note rises, falls to its sustain level, and fades out, from 0 to 100."
+    "help": "Inside a timbre block: how each note rises, falls to its sustain level, and fades out, from 0 to 100.",
+    "searchWords": "attack, decay, sustain, release"
   },
   "filter": {
     "label": "filter",
@@ -71,7 +74,8 @@
       "notch": "notch",
       "allpass": "allpass",
       "peaking": "peaking"
-    }
+    },
+    "searchWords": "cutoff, muffle, tone"
   },
   "partial": {
     "label": "partial",
