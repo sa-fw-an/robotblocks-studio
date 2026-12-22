@@ -163,6 +163,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     noteValue: built.value,
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, before, after, meter }),
     notation: notationOf(thread),
+    moves: [],
   };
 }
 
@@ -198,5 +199,6 @@ export function planSecondsNote(
       meter,
     }),
     notation: notationOf(thread),
+    moves: [],
   };
 }

@@ -42,6 +42,11 @@ function fitNote(
         ? null
         : { ...note.neighbour, seconds: note.neighbour.seconds * scale },
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, ...place, meter }),
+    moves: note.moves.map((moves) => ({
+      ...moves,
+      start: start + (moves.start - note.start) * scale,
+      end: start + (moves.end - note.start) * scale,
+    })),
   };
 }
 
