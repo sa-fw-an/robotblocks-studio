@@ -10,8 +10,9 @@ function errorOf(answer: unknown): string {
 }
 
 // A call with a body sends JSON, as the server asks of every call that changes something.
-function fetchOptions({ body, waitMs }: ServerRequest): RequestInit {
-  const signal = AbortSignal.timeout(waitMs);
+function fetchOptions({ body, waitMs, stop }: ServerRequest): RequestInit {
+  const timeout = AbortSignal.timeout(waitMs);
+  const signal = stop === undefined ? timeout : AbortSignal.any([timeout, stop]);
   if (body === undefined) return { signal };
   return {
     signal,
@@ -33,7 +34,7 @@ export async function callServer(
     if (response.ok) return { isOk: true, value: answer };
     return { isOk: false, error: errorOf(answer) };
   } catch {
-    // No server, a timeout and broken JSON all mean the same to a plugin: the server does not answer.
+    // No server, a timeout, a stopped call and broken JSON all mean the same to a plugin: the server does not answer.
     return NO_ANSWER;
   }
 }

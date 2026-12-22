@@ -54,6 +54,7 @@ function makeFakeSound(record: Asked, hasDrums: boolean): SoundService {
     silence: notInThisFake,
     stopInstrument: notInThisFake,
     holdNow: notInThisFake,
+    bendNow: notInThisFake,
     releaseNow: notInThisFake,
     playPreview: (steps, showStep) => playInTime(record, steps, showStep),
   };

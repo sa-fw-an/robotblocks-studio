@@ -28,6 +28,51 @@ test('an old chord name the old app does not know plays its default chord, major
   expect(project.blocks.b1).toEqual({ name: 'music.arpeggio', slots: { chord: 'major' } });
 });
 
+test('the old custom chord becomes a define chord just before the block that plays it', async () => {
+  const customChord = [
+    [0, 0],
+    ['-', '-'],
+    [2, 1],
+  ];
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['arpeggio', {}], 0, 0, [0, 2, null, 3]],
+    [2, ['chordname', { value: 'custom', customChord }], 0, 0, [1]],
+    [3, ['chordinterval', {}], 0, 0, [1, 4, null, null]],
+    [4, ['chordname', { value: 'minor' }], 0, 0, [3]],
+  ];
+
+  const { project } = await openAsProject('custom-chord.tb', JSON.stringify(blocks));
+
+  expect(project.blocks).toMatchObject({
+    b0: { inside: { do: 'b1d' } },
+    b1d: {
+      name: 'music.define-chord',
+      slots: { name: 'custom' },
+      inside: { do: 'b1s0' },
+      next: 'b1',
+    },
+    b1s0: { name: 'music.chord-note', slots: { steps: 0, semitones: 0 }, next: 'b1s1' },
+    b1s1: { name: 'music.rest', next: 'b1s2' },
+    b1s2: { name: 'music.chord-note', slots: { steps: 2, semitones: 1 } },
+    b1: { name: 'music.arpeggio', slots: { chord: 'custom' }, next: 'b3' },
+  });
+});
+
+test('the old weighted partials holder becomes ours, with its partials and notes inside', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['harmonic', {}], 0, 0, [0, 2, null]],
+    [2, ['partial', {}], 0, 0, [1, 3, null]],
+    [3, ['number', { value: 0.2 }], 0, 0, [2]],
+  ];
+
+  const { project } = await openAsProject('partials.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({ name: 'timbre.weighted-partials', inside: { do: 'b2' } });
+  expect(project.blocks.b2).toEqual({ name: 'timbre.partial', slots: { weight: 0.2 } });
+});
+
 test('doubly before an augmented interval adds a semitone, as the old block does', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],

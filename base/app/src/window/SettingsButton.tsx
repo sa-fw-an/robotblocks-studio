@@ -36,6 +36,7 @@ export function SettingsButton(props: AppWindowProps & { door: SettingsDoor }): 
         onClick={() => {
           door.open({ section: GENERAL_SECTION });
         }}
+        hasWords
       />
       {door.place !== undefined && <Settings {...props} place={door.place} close={door.close} />}
     </>

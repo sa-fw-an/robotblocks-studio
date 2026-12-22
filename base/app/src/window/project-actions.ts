@@ -5,7 +5,7 @@ import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectStorage } from '../storage/index';
 import type { Position } from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
-import type { ExampleProject } from './ExamplesList';
+import type { ExampleProject } from './example-groups';
 import type { OpenReport } from './open-report';
 
 /** What the project menu and its dialogs need: storage, the words, the announcer, the examples and the exporters. */
@@ -19,7 +19,7 @@ export type ProjectActionsProps = {
   // A merged project's blocks go beside the open project's; the editor knows how big those are.
   mergeSpot: () => Position;
   // A file that can't be opened or saved says so here.
-  notifications: Pick<NotificationStore, 'notify'>;
+  notifications: Pick<NotificationStore, 'notify' | 'dismiss' | 'showProgress'>;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
 };

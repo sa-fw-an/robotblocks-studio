@@ -99,5 +99,12 @@
     "meantone": "Mitteltönig (12 Töne)",
     "meantone-third": "1/3-Komma-mitteltönig (19 Töne)",
     "meantone-quarter": "1/4-Komma-mitteltönig (21 Töne)"
-  }
+  },
+  "ownModes": "Deine Modi",
+  "saveOwn": "Modus speichern",
+  "replaceOwn": "Ersetzen",
+  "noOwn": "Speichere hier einen Modus, dann findest du ihn in jedem Projekt in diesem Browser wieder.",
+  "deleteOwn": "{name} löschen",
+  "deletedOwn": "{name} ist gelöscht.",
+  "putBack": "Zurückholen"
 }

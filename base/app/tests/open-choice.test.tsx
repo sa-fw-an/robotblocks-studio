@@ -20,6 +20,9 @@ function makeSwimExample(): ExampleProject {
   };
   return {
     title: 'Swim',
+    group: 'songs',
+    isStarter: false,
+    picture: undefined,
     hasMissingBlocks: false,
     read: () => Promise.resolve(JSON.stringify(project)),
     readAssetFile: () => Promise.resolve(undefined),
@@ -74,7 +77,7 @@ test('opening an example over an empty project opens it at once, without asking'
   expect(screen.queryByRole('alertdialog', { name: QUESTION })).toBeNull();
 });
 
-test('Replace opens the example as its own project, as before', async () => {
+test("Replace opens the example in this project's place, so My Projects keeps one card", async () => {
   const { program, before, projectStorage } = await pickExampleOverBlocks();
 
   await answer('Replace');
@@ -82,8 +85,8 @@ test('Replace opens the example as its own project, as before', async () => {
   await waitFor(() => {
     expect(program.read().title).toBe('Swim');
   });
-  expect(program.read().id).not.toBe(before.id);
-  expect(await projectStorage.listProjects()).toHaveLength(2);
+  expect(program.read().id).toBe(before.id);
+  expect(await projectStorage.listProjects()).toHaveLength(1);
 });
 
 test("Merge adds the example's blocks beside this project's, and closes Examples", async () => {

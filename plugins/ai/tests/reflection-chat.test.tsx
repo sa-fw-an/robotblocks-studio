@@ -102,7 +102,7 @@ test('Sum up asks for the summary and shows it under its title, with nothing mor
   expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
 });
 
-test('a failed ask keeps the talk as it was, and says why', async () => {
+test('a failed ask keeps the answer in the talk and says why, with Sum up now gone until it is sent', async () => {
   serverAnswers(QUESTION);
   await showReflection();
   await press('Start talking');
@@ -112,8 +112,8 @@ test('a failed ask keeps the talk as it was, and says why', async () => {
   await sendAnswer('A tune');
 
   await screen.findByText('The AI does not answer right now. Try again later.');
-  expect(talkLines()).toEqual(['MentorWhat did you make?']);
-  expect(screen.getByLabelText<HTMLInputElement>('Your answer').value).toBe('A tune');
+  expect(talkLines().slice(0, 2)).toEqual(['MentorWhat did you make?', 'YouA tune']);
+  expect(screen.queryByRole('button', { name: 'Sum up now' })).toBeNull();
 });
 
 test('Send is off while the answer box is empty or only spaces', async () => {
@@ -184,4 +184,49 @@ test('the end of the talk closes it with the next step, which the next talk send
   fireEvent.click(screen.getByRole('button', { name: 'New chat' }));
   await press('Start talking');
   expect(sentBody(later)).toMatchObject({ previousNextStep: 'add drums', title: '' });
+});
+
+async function sumUpATalk() {
+  serverAnswers(QUESTION);
+  const record = await showReflection();
+  await press('Start talking');
+  await screen.findByText('What did you make?');
+  await sendAnswer('A tune');
+  await screen.findByText('A tune');
+  serverAnswers({ answer: '- You made a tune.' });
+  await press('Sum up now');
+  await screen.findByRole('heading', { name: 'Summary' });
+  return record;
+}
+
+test('the summary is kept with the project, in one step, and shows before the next talk', async () => {
+  const record = await sumUpATalk();
+
+  await press('New chat');
+
+  expect(record.edits).toEqual(['ai.edits.keepSummary']);
+  const kept = screen.getByRole('region', { name: 'Summary of your last talk' });
+  expect(kept.textContent).toContain('You made a tune.');
+  expect(kept.textContent).toContain('anyone you give the project to can read it');
+});
+
+test('the kept summary can be removed from the project', async () => {
+  const record = await sumUpATalk();
+  await press('New chat');
+
+  await press('Remove the summary');
+
+  expect(record.edits.at(-1)).toBe('ai.edits.removeSummary');
+  expect(screen.queryByRole('region', { name: 'Summary of your last talk' })).toBeNull();
+});
+
+test('a project that keeps a summary shows it as soon as Reflection opens', async () => {
+  serverAnswers(QUESTION);
+
+  await showAsk(
+    { ...PROJECT, pluginData: { ai: { summary: 'You drew a star.' } } },
+    { openedFrom: 'r9' },
+  );
+
+  expect(screen.getByText('You drew a star.')).toBeTruthy();
 });

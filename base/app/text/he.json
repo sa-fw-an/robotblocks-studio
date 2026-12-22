@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "בלוקים",
+    "blocksHidden": "הבלוקים מוסתרים",
+    "blocksShown": "הבלוקים מוצגים",
     "emptyWorkspace": "בלוקים, ריק",
     "stack": "רצף {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "נשמר {when}",
       "savedJustNow": "נשמר עכשיו",
       "newProject": "פרויקט חדש",
-      "newProjectAbout": "התחל עם סביבת עבודה ריקה",
+      "newProjectAbout": "התחל עם כמה בלוקים מוכנים",
       "examples": "דוגמאות",
       "examplesAbout": "פתח פרויקט שמוכן לנגינה",
       "myProjects": "הפרויקטים שלי",
-      "noProjects": "הפרויקטים שאתה יוצר נשמרים כאן, בדפדפן הזה."
+      "noProjects": "הפרויקטים שאתה יוצר נשמרים כאן, בדפדפן הזה.",
+      "findProject": "חיפוש פרויקט",
+      "noProjectsMatch": "אין פרויקטים תואמים",
+      "projectMore": "עוד עבור {title}",
+      "renameProject": "שינוי שם…",
+      "duplicateProject": "שכפול",
+      "downloadProject": "הורדה",
+      "deleteProject": "מחיקה…",
+      "copyOf": "עותק של {title}"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "משהו השתבש. אם זה קורה שוב ושוב, טען את הדף מחדש.",
+    "errorDetails": {
+      "copy": "העתק את פרטי השגיאה",
+      "copied": "פרטי השגיאה הועתקו. אין בהם דבר מהפרויקט שלך.",
+      "notCopied": "לא היה אפשר להעתיק את פרטי השגיאה. הדפדפן חסם זאת."
+    },
     "spaces": {
       "toolbar": "סרגל כלים",
       "palettes": "פלטות",
@@ -133,7 +148,9 @@
     "normal": "רגיל",
     "slow": "לאט",
     "speedNow": "{slow} (עכשיו {speed})",
-    "noStartHint": "הוסף בלוק \"התחל\", ואז לחץ על נגן.",
+    "emptyHint": "גרור לכאן בלוק, או פתח את {examples}.",
+    "noStartHint": "כדי לנגן צריך בלוק \"התחל\".",
+    "addStart": "הוסף בלוק \"התחל\"",
     "runStatus": {
       "running": "פועל",
       "paused": "מושהה",
@@ -144,7 +161,6 @@
       "saving": "שומר…",
       "failed": "לא נשמר"
     },
-    "seed": "זרע {seed}",
     "pieceFailed": "החלק הזה הפסיק לעבוד",
     "pieceOff": "{label}: {why}",
     "openSettings": "הגדרות",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "עזרה",
+      "guide": "מדריך",
       "blockHelp": "עזרה לבלוקים",
       "shortcuts": "קיצורי מקלדת",
       "about": "אודות"
+    },
+    "guide": {
+      "title": "מדריך",
+      "close": "סגירת המדריך",
+      "search": "חיפוש במדריך",
+      "noMatches": "אין דף שמתאים לחיפוש שלך.",
+      "allPages": "כל הדפים",
+      "previous": "הקודם",
+      "next": "הבא",
+      "blocksHidden": "חלק מהבלוקים האלה לא מופיעים עכשיו בלוחות שלך. כדי לקבל אותם, אפשר לבחור משהו אחר ב-{window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "עזרה לבלוקים",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "כללי",
         "look": "מראה וגודל",
-        "plugins": "תוספים"
+        "online": "מקוון",
+        "plugins": "בלוקים וכלים"
       },
       "reset": "חזור לברירת המחדל",
       "scope": {
-        "user": "כל הפרויקטים",
         "project": "הפרויקט הזה"
       },
       "range": "מ־{min} עד {max}.",
@@ -262,14 +289,14 @@
       "label": "פרויקט",
       "button": "{title}, תפריט הפרויקט",
       "close": "סגור את תפריט הפרויקט",
-      "save": "שמור",
-      "saveHelp": "שמור אותו כקובץ במכשיר הזה.",
-      "saveCopy": "שמור עותק",
-      "saveCopyHelp": "קובץ חדש עם אותם בלוקים.",
+      "save": "הורד קובץ",
+      "saveHelp": "הפרויקט שלך נשמר לבד. הקובץ שלך, לשמור או לשתף.",
+      "saveCopy": "הורד עותק",
+      "saveCopyHelp": "קובץ שני, בשם שתבחר.",
       "open": "פתח…",
       "openHelp": "פרויקט מהפרויקטים שלי או מקובץ.",
       "newProject": "חדש",
-      "newProjectHelp": "התחל עם סביבת עבודה ריקה.",
+      "newProjectHelp": "התחל עם כמה בלוקים מוכנים.",
       "examples": "דוגמאות…",
       "examplesHelp": "פרויקטים מוכנים לנגן ולשנות.",
       "export": "ייצוא…",
@@ -283,7 +310,16 @@
       "missingBlocks": "חלק מהבלוקים שלה עדיין לא באפליקציה",
       "openFailed": "אי אפשר היה לפתוח את הדוגמה הזאת. בדוק שאתה מחובר לאינטרנט ונסה שוב.",
       "search": "חפש דוגמה",
-      "noMatches": "אין דוגמאות שמתאימות לחיפוש."
+      "noMatches": "אין דוגמאות שמתאימות לחיפוש.",
+      "show": "הצגה",
+      "groups": {
+        "all": "הכול",
+        "starters": "טוב להתחלה",
+        "songs": "שירים",
+        "sounds": "מקצב וסולמות",
+        "drawing": "ציור",
+        "games": "משחקים"
+      }
     },
     "shortcuts": {
       "title": "קיצורי דרך במקלדת",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "שמור לקובץ"
+          "action": "הורד קובץ"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "הסתר או הצג את לוח הצד"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "הסתר או הצג את הבלוקים"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+רווח",
           "action": "הבמה ממלאת את המסך, או חוזרת לחלון שלה"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "בחלון של כלי: נגן או עצור את הכלי"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "הזז את התצוגה למעלה או למטה"
@@ -489,7 +533,9 @@
     "export": {
       "working": "יוצר את {name}…",
       "done": "{name} מוכן.",
-      "failed": "לא הצלחנו ליצור את {name}."
+      "failed": "לא הצלחנו ליצור את {name}.",
+      "cancel": "ביטול",
+      "cancelled": "{name} בוטל."
     },
     "toolsList": {
       "search": "חפש כלי",
@@ -529,10 +575,11 @@
       "blocks": "בלוקים",
       "tools": "כלים",
       "add": "הוסף",
-      "addTitle": "הוסף תוספים",
+      "moreBlocks": "עוד בלוקים",
+      "moreTools": "עוד כלים",
       "showPanel": "הצג את לוח הצד",
       "hidePanel": "הסתר את לוח הצד",
-      "nothingToAdd": "כל התוספים כבר נמצאים בערכה שלך"
+      "nothingToAdd": "כל מה שכאן כבר נמצא בערכה שלך"
     },
     "phone": {
       "bar": "תצוגות",
@@ -562,7 +609,17 @@
     "untitled": "ללא שם",
     "projectName": "שם הפרויקט",
     "noProjects": "עדיין אין פרויקטים. צור פרויקט חדש כדי להתחיל.",
-    "deleteQuestion": "למחוק את הפרויקט הזה? אי אפשר לבטל את זה.",
+    "deleteQuestion": "למחוק את הפרויקט הזה? במשך {days} ימים אפשר להחזיר אותו מ„נמחקו לאחרונה” שב„הפרויקטים שלי”.",
+    "recentlyDeleted": {
+      "title": "נמחקו לאחרונה",
+      "help": "פרויקט שנמחק מחכה כאן {days} ימים, עם כל מה שבו. אחר כך הוא נמחק לתמיד.",
+      "none": "שום דבר לא מחכה כאן.",
+      "restore": "שחזר",
+      "deleteForever": "מחק לתמיד",
+      "deleteForeverQuestion": "למחוק את הפרויקט הזה לתמיד? אי אפשר לבטל את זה.",
+      "moved": "{title} נמצא עכשיו ב„נמחקו לאחרונה”.",
+      "restored": "{title} חזר אל „הפרויקטים שלי”."
+    },
     "exportAll": "ייצא הכול",
     "importBackup": "ייבא גיבוי…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "הגדל",
     "zoomOut": "הקטן",
     "select": "בחר בלוקים",
+    "hideBlocks": "הסתר בלוקים",
+    "showBlocks": "הצג בלוקים",
     "blockMenu": "תפריט הבלוק",
     "workspaceMenu": "תפריט סביבת העבודה",
     "help": "עזרה",

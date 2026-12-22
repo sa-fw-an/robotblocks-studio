@@ -6,7 +6,7 @@ import type { ProjectSource } from '../project-source';
 import type { AppWindowProps } from './app-window-props';
 import { InstallRow } from './InstallRow';
 import { ServerRow } from './ServerRow';
-import { GENERAL_SECTION, PLUGINS_SECTION } from './setting-sections';
+import { GENERAL_SECTION, ONLINE_SECTION, PLUGINS_SECTION } from './setting-sections';
 import type { SettingSection } from './setting-sections';
 import { resetSettingsStep } from './setting-steps';
 import { SettingRows } from './SettingRows';
@@ -34,7 +34,7 @@ export type SettingsScreenProps = {
   valueOptions: (fullName: string) => readonly DropdownOption[] | undefined;
 };
 
-// The Plugins section has switches instead of settings, so it has no Reset button.
+// The Online and Plugins sections hold no plain settings, so they have no Reset button.
 function ActionsPage({ title, children }: { title: string; children: ReactNode }): ReactNode {
   return (
     <section className="rbs-settings-page">
@@ -52,7 +52,7 @@ type SettingsPageProps = SettingsScreenProps & {
   openSection: (name: string) => void;
 };
 
-// The chosen section's rows; General adds the server and Install app. Reset forgets the user's own values, so the preset's or the
+// The chosen section's rows; General adds Install app. Reset forgets the user's own values, so the preset's or the
 // default show again, and clears the project's in one edit step, so undo brings them back.
 function RowsPage(props: SettingsPageProps & { section: SettingSection | undefined }): ReactNode {
   const { section, userSettings, findText } = props;
@@ -76,7 +76,6 @@ function RowsPage(props: SettingsPageProps & { section: SettingSection | undefin
         </button>
       </div>
       <SettingRows {...props} entries={entries} resetCount={resetCount} />
-      {section?.name === GENERAL_SECTION && <ServerRow {...props} />}
       {section?.name === GENERAL_SECTION && <InstallRow {...props} />}
     </section>
   );
@@ -87,6 +86,13 @@ export function SettingsPage(props: SettingsPageProps): ReactNode {
   const { findText, chosen } = props;
   const section = props.sections.find((candidate) => candidate.name === chosen);
   if (props.search.trim() !== '') return <SearchPage {...props} />;
+  if (chosen === ONLINE_SECTION) {
+    return (
+      <ActionsPage title={findText('window.settings.sections.online')}>
+        <ServerRow {...props} />
+      </ActionsPage>
+    );
+  }
   if (chosen === PLUGINS_SECTION) {
     const pluginSections = props.sections.filter((candidate) => candidate.group === 'plugins');
     const links = {

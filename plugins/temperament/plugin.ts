@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'temperament.title',
   description: 'temperament.description',
-  icon: 'dial',
+  icon: 'tuningFork',
   needs: ['tools', 'music', 'sound'],
   group: 'tools',
 } satisfies PluginInfo;

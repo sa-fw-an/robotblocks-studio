@@ -7,7 +7,8 @@
   "sampler": {
     "label": "sampler",
     "slots": {},
-    "help": "Click to open the Sampler tool, which sets up the sample instrument inside."
+    "help": "Click to open the Sampler tool, which sets up the sample instrument inside.",
+    "searchWords": "record, sound, microphone"
   },
   "sample-instrument": {
     "label": "sample",
@@ -18,7 +19,8 @@
       "octave": "octave",
       "cents": "cents"
     },
-    "help": "Makes an instrument with this name from a sound file recorded at this pitch, for set instrument."
+    "help": "Makes an instrument with this name from a sound file recorded at this pitch, for set instrument.",
+    "searchWords": "sound, recording, instrument"
   },
   "tool": {
     "title": "Sampler",

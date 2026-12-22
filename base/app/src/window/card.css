@@ -34,8 +34,11 @@
 }
 
 .rbs-card-title {
+  min-width: 0;
   margin: 0;
+  overflow: hidden;
   padding: 0.25rem;
+  text-overflow: ellipsis;
   border-radius: var(--rbs-radius-badge);
   font-size: var(--rbs-text-md);
   font-weight: var(--rbs-weight-strong);
@@ -45,6 +48,7 @@
 
 .rbs-card-buttons {
   display: flex;
+  flex: none;
   margin-inline-start: auto;
 }
 

@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "الكتل",
+    "blocksHidden": "الكتل مخفية",
+    "blocksShown": "الكتل ظاهرة",
     "emptyWorkspace": "الكتل، فارغة",
     "stack": "المجموعة {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,28 @@
       "savedWhen": "حُفظ {when}",
       "savedJustNow": "حُفظ الآن",
       "newProject": "مشروع جديد",
-      "newProjectAbout": "ابدأ بمساحة عمل فارغة",
+      "newProjectAbout": "ابدأ ببضع كتل جاهزة للتشغيل",
       "examples": "أمثلة",
       "examplesAbout": "افتح مشروعًا جاهزًا للتشغيل",
       "myProjects": "مشاريعي",
-      "noProjects": "تُحفظ المشاريع التي تصنعها هنا، في هذا المتصفح."
+      "noProjects": "تُحفظ المشاريع التي تصنعها هنا، في هذا المتصفح.",
+      "findProject": "ابحث عن مشروع",
+      "noProjectsMatch": "لا توجد مشاريع مطابقة",
+      "projectMore": "المزيد لـ {title}",
+      "renameProject": "إعادة التسمية…",
+      "duplicateProject": "تكرار",
+      "downloadProject": "تنزيل",
+      "deleteProject": "حذف…",
+      "copyOf": "نسخة من {title}"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "هذا المشروع غير موجود في هذا المتصفح. تبقى المشاريع في المتصفح الذي أُنشئت فيه.",
     "uncaughtFailure": "حدث خطأ ما. إذا تكرر، أعد تحميل الصفحة.",
+    "errorDetails": {
+      "copy": "نسخ تفاصيل الخطأ",
+      "copied": "نُسخت تفاصيل الخطأ. لا تحوي أي شيء من مشروعك.",
+      "notCopied": "تعذّر نسخ تفاصيل الخطأ. منع المتصفح ذلك."
+    },
     "languageName": "العربية",
     "direction": "rtl",
     "paletteWidth": "عرض شريط اللوحات",
@@ -122,10 +138,11 @@
       "blocks": "الكتل",
       "tools": "الأدوات",
       "add": "إضافة",
-      "addTitle": "إضافة إضافات",
+      "moreBlocks": "كتل أخرى",
+      "moreTools": "أدوات أخرى",
       "showPanel": "إظهار اللوحة الجانبية",
       "hidePanel": "إخفاء اللوحة الجانبية",
-      "nothingToAdd": "كل الإضافات موجودة في مجموعتك"
+      "nothingToAdd": "كل ما هنا موجود في مجموعتك"
     },
     "phone": {
       "bar": "طرق العرض",
@@ -160,7 +177,9 @@
     "normal": "عادية",
     "slow": "بطيئة",
     "speedNow": "{slow} (الآن {speed})",
-    "noStartHint": "أضف كتلة «ابدأ»، ثم اضغط «تشغيل».",
+    "emptyHint": "اسحب كتلة إلى هنا، أو افتح {examples}.",
+    "noStartHint": "يحتاج «تشغيل» إلى كتلة «ابدأ».",
+    "addStart": "أضف كتلة «ابدأ»",
     "runStatus": {
       "running": "يعمل",
       "paused": "متوقف مؤقتًا",
@@ -171,7 +190,6 @@
       "saving": "جارٍ الحفظ…",
       "failed": "لم يُحفظ"
     },
-    "seed": "البذرة {seed}",
     "pieceFailed": "توقف هذا الجزء عن العمل",
     "pieceOff": "{label}: {why}",
     "openSettings": "الإعدادات",
@@ -182,9 +200,20 @@
     },
     "help": {
       "open": "مساعدة",
+      "guide": "الدليل",
       "blockHelp": "مساعدة الكتل",
       "shortcuts": "اختصارات لوحة المفاتيح",
       "about": "حول"
+    },
+    "guide": {
+      "title": "الدليل",
+      "close": "إغلاق الدليل",
+      "search": "ابحث في الدليل",
+      "noMatches": "لا توجد صفحات تطابق بحثك.",
+      "allPages": "كل الصفحات",
+      "previous": "السابق",
+      "next": "التالي",
+      "blocksHidden": "بعض هذه الكتل لا تظهر الآن في لوحاتك. لتحصل عليها، اختر شيئًا آخر في {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "مساعدة الكتل",
@@ -212,11 +241,11 @@
       "sections": {
         "general": "عام",
         "look": "الشكل والحجم",
-        "plugins": "الإضافات"
+        "online": "عبر الإنترنت",
+        "plugins": "الكتل والأدوات"
       },
       "reset": "أعد إلى الإعدادات الأصلية",
       "scope": {
-        "user": "كل المشاريع",
         "project": "هذا المشروع"
       },
       "range": "من {min} إلى {max}.",
@@ -289,14 +318,14 @@
       "label": "المشروع",
       "button": "{title}، قائمة المشروع",
       "close": "أغلق قائمة المشروع",
-      "save": "احفظ",
-      "saveHelp": "احتفظ به ملفًا على هذا الجهاز.",
-      "saveCopy": "احفظ نسخة",
-      "saveCopyHelp": "ملف جديد بالكتل نفسها.",
+      "save": "نزّل ملفًا",
+      "saveHelp": "يُحفظ مشروعك وحده. الملف لك لتحتفظ به أو تشاركه.",
+      "saveCopy": "نزّل نسخة",
+      "saveCopyHelp": "ملف ثانٍ بالاسم الذي تختاره.",
       "open": "افتح…",
       "openHelp": "مشروع من «مشاريعي» أو من ملف.",
       "newProject": "جديد",
-      "newProjectHelp": "ابدأ بمساحة عمل فارغة.",
+      "newProjectHelp": "ابدأ ببضع كتل جاهزة للتشغيل.",
       "examples": "أمثلة…",
       "examplesHelp": "مشاريع جاهزة لتشغيلها وتغييرها.",
       "export": "صدّر…",
@@ -310,7 +339,16 @@
       "missingBlocks": "بعض كتله غير موجودة في التطبيق بعد",
       "openFailed": "تعذّر فتح هذا المثال. تحقّق من اتصالك بالإنترنت، ثم حاول مرة أخرى.",
       "search": "ابحث عن مثال",
-      "noMatches": "لا توجد أمثلة تطابق بحثك."
+      "noMatches": "لا توجد أمثلة تطابق بحثك.",
+      "show": "إظهار",
+      "groups": {
+        "all": "الكل",
+        "starters": "اختيارات أولى جيدة",
+        "songs": "أغانٍ",
+        "sounds": "الإيقاع والسلالم",
+        "drawing": "رسم",
+        "games": "ألعاب"
+      }
     },
     "openReport": {
       "label": "ما غيّرناه عند الفتح",
@@ -350,7 +388,9 @@
     "export": {
       "working": "جارٍ إنشاء {name}…",
       "done": "{name} جاهز.",
-      "failed": "تعذّر إنشاء {name}."
+      "failed": "تعذّر إنشاء {name}.",
+      "cancel": "إلغاء",
+      "cancelled": "أُلغي {name}."
     },
     "toolsList": {
       "search": "ابحث عن أداة",
@@ -413,7 +453,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "احفظ في ملف"
+          "action": "نزّل ملفًا"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -426,6 +466,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "إخفاء اللوحة الجانبية أو إظهارها"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "إخفاء الكتل أو إظهارها"
         },
         "help": {
           "keys": "?",
@@ -519,6 +563,10 @@
           "keys": "Shift+مسافة",
           "action": "ملء الشاشة بالمسرح، أو إعادته إلى نافذته"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "في نافذة أداة: تشغيل الأداة أو إيقافها"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "تحريك العرض لأعلى أو لأسفل"
@@ -562,7 +610,17 @@
     "untitled": "بلا اسم",
     "projectName": "اسم المشروع",
     "noProjects": "لا توجد مشاريع بعد. أنشئ مشروعًا جديدًا لتبدأ.",
-    "deleteQuestion": "هل تحذف هذا المشروع؟ لا يمكن التراجع عن ذلك.",
+    "deleteQuestion": "هل تحذف هذا المشروع؟ يمكنك استرجاعه خلال {days} يومًا من «المحذوفة حديثًا» في مشاريعي.",
+    "recentlyDeleted": {
+      "title": "المحذوفة حديثًا",
+      "help": "يبقى المشروع المحذوف هنا {days} يومًا بكل ما فيه، ثم يُحذف نهائيًا.",
+      "none": "لا شيء ينتظر هنا.",
+      "restore": "استرجع",
+      "deleteForever": "احذف نهائيًا",
+      "deleteForeverQuestion": "هل تحذف هذا المشروع نهائيًا؟ لا يمكن التراجع عن ذلك.",
+      "moved": "{title} الآن في «المحذوفة حديثًا».",
+      "restored": "عاد {title} إلى مشاريعي."
+    },
     "exportAll": "صدّر الكل",
     "importBackup": "استورد نسخة احتياطية…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +699,8 @@
     "zoomIn": "تكبير",
     "zoomOut": "تصغير",
     "select": "تحديد الكتل",
+    "hideBlocks": "إخفاء الكتل",
+    "showBlocks": "إظهار الكتل",
     "blockMenu": "قائمة الكتلة",
     "workspaceMenu": "قائمة مساحة العمل",
     "help": "مساعدة",

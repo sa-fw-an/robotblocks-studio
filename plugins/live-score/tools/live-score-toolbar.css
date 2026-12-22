@@ -1,35 +1,23 @@
-/* The Live score's toolbar: quiet square icon buttons that show when they are on with a soft tint,
-   not a solid fill, so the score stays the loudest thing in the window. Every control fits
-   one row at the window's opening width; a narrow window wraps it. */
+/* The Live score's toolbar: quiet buttons, each an icon with its words, that show when they are on with a
+   soft tint, not a solid fill, so the score stays the loudest thing in the window. It wraps as the window narrows. */
 
 .live-score .live-score-toolbar {
   gap: 0.375rem;
 }
 
 .live-score button.live-score-icon-button {
+  display: inline-flex;
+  align-items: center;
   gap: 0.375rem;
-  padding: 0;
+  padding: 0 0.625rem;
   border: 1px solid transparent;
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
   color: var(--ui-muted);
   font-weight: 500;
   transition:
     background-color var(--rbs-motion-fast) var(--rbs-ease-out),
     color var(--rbs-motion-fast) var(--rbs-ease-out);
-}
-
-/* The words are the button's name and its tip; they show beside the icon only where nothing hovers. */
-.live-score .live-score-words {
-  display: none;
-}
-
-@media (hover: none) {
-  .live-score .live-score-words {
-    display: inline;
-  }
-
-  .live-score button.live-score-icon-button {
-    padding-inline: 0.75rem;
-  }
 }
 
 /* Two halves of one framed switch, like Staff and Piano roll. */

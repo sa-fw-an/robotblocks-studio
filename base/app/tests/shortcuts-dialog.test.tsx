@@ -43,7 +43,7 @@ test('Keyboard shortcuts shows each key as its own chip', () => {
 test('Keyboard shortcuts lists Ctrl/Cmd+S to save to a file and Ctrl/Cmd+O to open one', () => {
   showShortcuts();
 
-  const save = screen.getByRole('row', { name: /Save to a file/ });
+  const save = screen.getByRole('row', { name: /Download a file/ });
   const open = screen.getByRole('row', { name: /Open a file/ });
   expect([...save.querySelectorAll('kbd')].map((chip) => chip.textContent)).toEqual([
     'Ctrl/Cmd',

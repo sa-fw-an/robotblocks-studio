@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blocks",
+    "blocksHidden": "Blocks hidden",
+    "blocksShown": "Blocks showing",
     "emptyWorkspace": "Blocks, empty",
     "stack": "Stack {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,28 @@
       "savedWhen": "Saved {when}",
       "savedJustNow": "Saved just now",
       "newProject": "New project",
-      "newProjectAbout": "Start with an empty workspace",
+      "newProjectAbout": "Start with a few blocks to play",
       "examples": "Examples",
       "examplesAbout": "Open a project that is ready to play",
       "myProjects": "My projects",
-      "noProjects": "Projects you make are kept here, in this browser."
+      "noProjects": "Projects you make are kept here, in this browser.",
+      "findProject": "Find a project",
+      "noProjectsMatch": "No projects match",
+      "projectMore": "More for {title}",
+      "renameProject": "Rename…",
+      "duplicateProject": "Duplicate",
+      "downloadProject": "Download",
+      "deleteProject": "Delete…",
+      "copyOf": "{title} copy"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "That project isn't in this browser. Projects stay in the browser they were made in.",
     "uncaughtFailure": "Something went wrong. If it keeps happening, reload the page.",
+    "errorDetails": {
+      "copy": "Copy error details",
+      "copied": "Error details copied. They hold nothing from your project.",
+      "notCopied": "The error details could not be copied. Your browser blocked it."
+    },
     "languageName": "English",
     "direction": "ltr",
     "paletteWidth": "Palette bar width",
@@ -122,10 +138,11 @@
       "blocks": "Blocks",
       "tools": "Tools",
       "add": "Add",
-      "addTitle": "Add plugins",
+      "moreBlocks": "More blocks",
+      "moreTools": "More tools",
       "showPanel": "Show the side panel",
       "hidePanel": "Hide the side panel",
-      "nothingToAdd": "Every plugin is already in your set"
+      "nothingToAdd": "Everything here is already in your set"
     },
     "phone": {
       "bar": "Views",
@@ -162,7 +179,9 @@
     "normal": "Normal",
     "slow": "Slow",
     "speedNow": "{slow} (now {speed})",
-    "noStartHint": "Add a Start block, then press Play.",
+    "emptyHint": "Drag a block here, or open {examples}.",
+    "noStartHint": "Play needs a Start block.",
+    "addStart": "Add a Start block",
     "runStatus": {
       "running": "Running",
       "paused": "Paused",
@@ -173,7 +192,6 @@
       "saving": "Saving…",
       "failed": "Not saved"
     },
-    "seed": "Seed {seed}",
     "pieceFailed": "This part stopped working",
     "pieceOff": "{label}: {why}",
     "openSettings": "Settings",
@@ -184,9 +202,20 @@
     },
     "help": {
       "open": "Help",
+      "guide": "Guide",
       "blockHelp": "Block help",
       "shortcuts": "Keyboard shortcuts",
       "about": "About"
+    },
+    "guide": {
+      "title": "Guide",
+      "close": "Close the Guide",
+      "search": "Search the Guide",
+      "noMatches": "No pages match your search.",
+      "allPages": "All pages",
+      "previous": "Previous",
+      "next": "Next",
+      "blocksHidden": "Some of these blocks don't show in your palettes now. To get them, choose something else in {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Block help",
@@ -214,11 +243,11 @@
       "sections": {
         "general": "General",
         "look": "Look and size",
-        "plugins": "Plugins"
+        "online": "Online",
+        "plugins": "Blocks and tools"
       },
       "reset": "Reset to defaults",
       "scope": {
-        "user": "All projects",
         "project": "This project"
       },
       "range": "From {min} to {max}.",
@@ -291,14 +320,14 @@
       "label": "Project",
       "button": "{title}, project menu",
       "close": "Close the project menu",
-      "save": "Save",
-      "saveHelp": "Keep it as a file on this device.",
-      "saveCopy": "Save a copy",
-      "saveCopyHelp": "A new file with the same blocks.",
+      "save": "Download a file",
+      "saveHelp": "Your project saves by itself. A file is yours to keep or share.",
+      "saveCopy": "Download a copy",
+      "saveCopyHelp": "A second file, under a name you choose.",
       "open": "Open…",
       "openHelp": "A project from My projects or a file.",
       "newProject": "New",
-      "newProjectHelp": "Start with an empty workspace.",
+      "newProjectHelp": "Start with a few blocks to play.",
       "examples": "Examples…",
       "examplesHelp": "Ready-made projects to play and change.",
       "export": "Export…",
@@ -312,7 +341,16 @@
       "missingBlocks": "Some of its blocks aren't in the app yet",
       "openFailed": "This example couldn't be opened. Check you're online, then try again.",
       "search": "Find an example",
-      "noMatches": "No examples match your search."
+      "noMatches": "No examples match your search.",
+      "show": "Show",
+      "groups": {
+        "all": "All",
+        "starters": "Good first picks",
+        "songs": "Songs",
+        "sounds": "Rhythm and scales",
+        "drawing": "Drawing",
+        "games": "Games"
+      }
     },
     "shortcuts": {
       "title": "Keyboard shortcuts",
@@ -348,7 +386,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Save to a file"
+          "action": "Download a file"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -361,6 +399,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Hide or show the side panel"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Hide or show the blocks"
         },
         "help": {
           "keys": "?",
@@ -454,6 +496,10 @@
           "keys": "Shift+Space",
           "action": "Make the stage fill the screen, or put it back in its window"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "In a tool's window: play or stop the tool"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Move the view up or down"
@@ -518,7 +564,9 @@
     "export": {
       "working": "Making {name}…",
       "done": "{name} is ready.",
-      "failed": "{name} couldn't be made."
+      "failed": "{name} couldn't be made.",
+      "cancel": "Cancel",
+      "cancelled": "{name} was cancelled."
     },
     "toolsList": {
       "search": "Find a tool",
@@ -562,7 +610,17 @@
     "untitled": "Untitled",
     "projectName": "Project name",
     "noProjects": "No projects yet. Make a new one to start.",
-    "deleteQuestion": "Delete this project? This can't be undone.",
+    "deleteQuestion": "Delete this project? For {days} days you can get it back from Recently deleted in My Projects.",
+    "recentlyDeleted": {
+      "title": "Recently deleted",
+      "help": "A deleted project waits here for {days} days, with everything in it. Then it is gone for good.",
+      "none": "Nothing is waiting here.",
+      "restore": "Restore",
+      "deleteForever": "Delete forever",
+      "deleteForeverQuestion": "Delete this project for good? This can't be undone.",
+      "moved": "{title} is now in Recently deleted.",
+      "restored": "{title} is back in My Projects."
+    },
     "exportAll": "Export all",
     "importBackup": "Import backup…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +699,8 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "select": "Select blocks",
+    "hideBlocks": "Hide blocks",
+    "showBlocks": "Show blocks",
     "blockMenu": "Block menu",
     "workspaceMenu": "Workspace menu",
     "help": "Help",

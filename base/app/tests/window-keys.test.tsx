@@ -200,6 +200,19 @@ test("Alt+R plays and Alt+S stops, read by the key's place so a Mac's Alt letter
   expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play', 'stop']);
 });
 
+test('Alt+H hides the blocks or shows them again', async () => {
+  const presses: string[] = [];
+  await showWindow({
+    hideOrShowBlocks: () => {
+      presses.push('hide or show');
+    },
+  });
+
+  fireEvent.keyDown(document.body, { key: '˙', code: 'KeyH', altKey: true });
+
+  expect(presses).toEqual(['hide or show']);
+});
+
 test('Alt+R does not play while typing in a text field', async () => {
   const { calls } = await showWindowWithStart();
   fireEvent.click(screen.getByRole('button', { name: 'Settings' }));

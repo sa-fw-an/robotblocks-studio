@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { render } from '@testing-library/react';
 import type { FilesApi, PlainValue, PluginContents, ServerConnection } from '@rbs/plugin-api';
 import {
@@ -16,7 +17,8 @@ import { BASE_ENGLISH, makeLanguageFiles } from '../src/window/language-files';
 import { connectRun } from '../src/window/run-source';
 import { keepUserSettings } from '../src/window/user-settings';
 import { startProjectStorage } from '../src/storage/index';
-import { makeBaseStandIns } from '@rbs/kernel';
+import type { FirstBlocks } from '../src/storage/index';
+import { listReplaceKeepers, makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts, Kernel } from '@rbs/kernel';
 import type { Program } from '@rbs/program';
 import { makeMemoryDatabase } from './memory-database';
@@ -28,9 +30,14 @@ type WindowOptions = {
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   isHomeAtStart?: boolean;
+  isLinkVisit?: boolean;
   findText?: FindText;
   wordsLanguage?: string;
+  addStartBlock?: () => void;
+  firstBlocks?: () => FirstBlocks;
   examples?: readonly ExampleProject[];
+  hideOrShowBlocks?: () => void;
+  workspace?: ReactNode;
 };
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
@@ -63,12 +70,12 @@ function makeWindowBase(
   notifications: NotificationStore,
 ): BaseParts {
   const standIns = makeBaseStandIns();
-  const { open, showBlock, showPalette } = toolStore;
+  const { open, showBlock, showPalette, openSettings } = toolStore;
   return {
     ...standIns,
     findText: makeFindText(ENGLISH, ENGLISH),
     program: joinedProgram(late),
-    tools: { ...standIns.tools, open, showBlock, showPalette },
+    tools: { ...standIns.tools, open, showBlock, showPalette, openSettings },
     notify: notifications.notify,
     files: {
       ...standIns.files,
@@ -110,10 +117,8 @@ async function startWindowParts(options: WindowOptions) {
   const project = connectProgram(program, kernel.messages);
   const { fakeEngine, run } = connectFakeRun(kernel, program);
   const fakeStorage = makeFakeStorage(options.stored);
-  const userSettings = keepUserSettings(
-    fakeStorage.storage,
-    await fakeStorage.storage.readUserSettings(),
-  );
+  const { storage } = fakeStorage;
+  const userSettings = keepUserSettings(storage, await storage.readUserSettings());
   const realStorage = startProjectStorage({
     database: makeMemoryDatabase(),
     program,
@@ -122,9 +127,11 @@ async function startWindowParts(options: WindowOptions) {
     appVersion: '0.1.0',
     onOpenElsewhere: () => undefined,
     messages: kernel.messages,
+    replaceKeepers: () => listReplaceKeepers(kernel.registry),
+    firstBlocks: options.firstBlocks,
   });
   // The fake keeps the settings and the save state, so tests can read and send them.
-  const projectStorage = { ...realStorage, appStorage: fakeStorage.storage };
+  const projectStorage = { ...realStorage, appStorage: storage };
   return {
     kernel,
     program,
@@ -147,6 +154,7 @@ function PluginsPageStandIn({ sectionNames, openSection }: SettingsLinks) {
   return (
     <>
       <Words text="The plugins page" />
+      <section data-plugin-group="blocks" />
       <section data-plugin-group="tools" />
       {sectionNames.map((name) => (
         <button
@@ -173,7 +181,7 @@ function editorStandIns(shownBlocks: string[]) {
     ),
     showBlock: (block: string) => shownBlocks.push(block),
     palettes: <Words text="palettes" />,
-    workspace: <Words text="workspace" />,
+    guide: () => <Words text="the guide's pages" />,
     blockHelp: () => <Words text="every block's help" />,
     isDragging: false,
   };
@@ -184,6 +192,9 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
   const { kernel, fakeEngine } = parts;
   return {
     ...editorStandIns(noted.shownBlocks),
+    addStartBlock: options.addStartBlock,
+    workspace: options.workspace ?? <Words text="workspace" />,
+    hideOrShowBlocks: options.hideOrShowBlocks ?? (() => undefined),
     kernel,
     messages: kernel.messages,
     engine: fakeEngine.engine,
@@ -191,6 +202,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     project: parts.project,
     userSettings: parts.userSettings,
     isHomeAtStart: options.isHomeAtStart ?? false,
+    isLinkVisit: options.isLinkVisit ?? false,
     findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
     appVersion: '4.5.6',
     wordsLanguage: options.wordsLanguage ?? 'en',
@@ -209,7 +221,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     playerPage: () => Promise.resolve('<html>player</html>'),
     mergeSpot: () => ({ x: 900, y: 40 }),
     installOffer: watchInstallOffer(window),
-    keepProjectOpener: (openProject: FilesApi['openProject']) => {
+    keepWindowParts: ({ openProject }: Pick<FilesApi, 'openProject' | 'blocksPicture'>) => {
       parts.late.openProject = openProject;
     },
   };

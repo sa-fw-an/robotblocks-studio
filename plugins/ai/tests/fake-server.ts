@@ -26,3 +26,17 @@ export function serverAnswersInTurn(answers: unknown[]) {
   vi.stubGlobal('fetch', fetchFake);
   return fetchFake;
 }
+
+/** Stands in for a server that never answers: each call ends only when it is stopped. Keeps the calls. */
+export function serverStaysSilent() {
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
+    (_url, { signal }) =>
+      new Promise((_resolve, reject) => {
+        signal?.addEventListener('abort', () => {
+          reject(new Error('stopped'));
+        });
+      }),
+  );
+  vi.stubGlobal('fetch', fetchFake);
+  return fetchFake;
+}

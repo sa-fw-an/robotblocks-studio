@@ -1,6 +1,6 @@
 name: CI
 
-# The quick checks for every pull request. The browser tests run on a maintainer's computer before a release.
+# The quick checks and a few browser tests for every pull request. All the browser tests run on a maintainer's computer before a release.
 on:
   pull_request:
     branches: [develop, main]
@@ -56,3 +56,20 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+
+  smoke:
+    name: Browser smoke test
+    runs-on: ubuntu-latest
+    # A few minutes is normal; a page that hangs must not hold the runner for hours.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # The runner comes with Google Chrome. It is slower than a computer, so a failed test gets two more tries.
+      - run: pnpm test:e2e:smoke --retries=2

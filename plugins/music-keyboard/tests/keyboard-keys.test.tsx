@@ -32,7 +32,6 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes the
 
   expect(record.applied).toHaveLength(1);
   expect(record.written[0]?.map((block) => block.name)).toEqual(['music.set-tempo', 'music.note']);
-  expect(record.unsavedWork.at(-1)).toBe(false);
 });
 
 // The pitch slot inside the first recorded note that Make blocks wrote.

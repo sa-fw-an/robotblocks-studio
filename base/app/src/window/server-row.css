@@ -1,4 +1,4 @@
-/* Settings › General's server row: the address, the connection's status line, and Turn on. */
+/* Settings › Online's server row: the address, the connection's status line, and Turn on. */
 
 .rbs-server-row {
   flex-wrap: wrap;
@@ -35,8 +35,9 @@
   color: var(--ui-text);
 }
 
+/* The theme's success colour is dark enough to read as words, so the dot lifts it to a clear, bright green. */
 .rbs-server-status[data-look='good']::before {
-  background: var(--ui-success);
+  background: oklch(from var(--ui-success) max(l, 0.68) max(c, 0.17) h);
 }
 
 .rbs-server-status[data-look='problem']::before {

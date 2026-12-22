@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ब्लॉक",
+    "blocksHidden": "ब्लॉक छिपे हैं",
+    "blocksShown": "ब्लॉक दिख रहे हैं",
     "emptyWorkspace": "ब्लॉक, खाली",
     "stack": "स्टैक {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "{when} सहेजा गया",
       "savedJustNow": "अभी-अभी सहेजा गया",
       "newProject": "नया प्रोजेक्ट",
-      "newProjectAbout": "खाली कार्यस्थान से शुरू करें",
+      "newProjectAbout": "कुछ ब्लॉक के साथ शुरू करें",
       "examples": "उदाहरण",
       "examplesAbout": "ऐसा प्रोजेक्ट खोलें जो बजने के लिए तैयार है",
       "myProjects": "मेरे प्रोजेक्ट",
-      "noProjects": "आप जो प्रोजेक्ट बनाते हैं, वे यहीं इसी ब्राउज़र में रखे जाते हैं।"
+      "noProjects": "आप जो प्रोजेक्ट बनाते हैं, वे यहीं इसी ब्राउज़र में रखे जाते हैं।",
+      "findProject": "प्रोजेक्ट खोजें",
+      "noProjectsMatch": "कोई प्रोजेक्ट नहीं मिला",
+      "projectMore": "{title} के लिए और",
+      "renameProject": "नाम बदलें…",
+      "duplicateProject": "प्रतिलिपि बनाएँ",
+      "downloadProject": "डाउनलोड",
+      "deleteProject": "हटाएँ…",
+      "copyOf": "{title} प्रतिलिपि"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "कुछ गड़बड़ हो गई। अगर ऐसा बार-बार हो, तो पेज दोबारा लोड करें।",
+    "errorDetails": {
+      "copy": "गड़बड़ी का ब्योरा नक़ल करें",
+      "copied": "गड़बड़ी का ब्योरा नक़ल हो गया। इसमें आपके प्रोजेक्ट का कुछ नहीं है।",
+      "notCopied": "गड़बड़ी का ब्योरा नक़ल नहीं हो सका। ब्राउज़र ने रोक दिया।"
+    },
     "spaces": {
       "toolbar": "उपकरण पट्टी",
       "palettes": "पैलेट",
@@ -133,7 +148,9 @@
     "normal": "सामान्य",
     "slow": "धीमा",
     "speedNow": "{slow} (अभी {speed})",
-    "noStartHint": "एक प्रारंभ ब्लॉक जोड़ें, फिर बजाएं दबाएं।",
+    "emptyHint": "कोई ब्लॉक यहाँ खींचें, या {examples} खोलें।",
+    "noStartHint": "बजाने के लिए एक प्रारंभ ब्लॉक चाहिए।",
+    "addStart": "प्रारंभ ब्लॉक जोड़ें",
     "runStatus": {
       "running": "चल रहा है",
       "paused": "रुका हुआ",
@@ -144,7 +161,6 @@
       "saving": "सहेजा जा रहा है…",
       "failed": "सहेजा नहीं गया"
     },
-    "seed": "बीज {seed}",
     "pieceFailed": "यह हिस्सा काम करना बंद कर गया",
     "pieceOff": "{label}: {why}",
     "openSettings": "सेटिंग्स",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "मदद",
+      "guide": "मार्गदर्शिका",
       "blockHelp": "ब्लॉक मदद",
       "shortcuts": "कीबोर्ड शॉर्टकट्स",
       "about": "जानकारी"
+    },
+    "guide": {
+      "title": "मार्गदर्शिका",
+      "close": "मार्गदर्शिका बंद करो",
+      "search": "मार्गदर्शिका में खोजो",
+      "noMatches": "तुम्हारी खोज से कोई पन्ना नहीं मिला।",
+      "allPages": "सभी पन्ने",
+      "previous": "पिछला",
+      "next": "अगला",
+      "blocksHidden": "इनमें से कुछ ब्लॉक अभी तुम्हारे पैलेट में नहीं हैं। उन्हें पाने के लिए यहाँ कुछ और चुनो: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}।"
     },
     "blockHelp": {
       "title": "ब्लॉक मदद",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "सामान्य",
         "look": "रूप और आकार",
-        "plugins": "प्लगइन"
+        "online": "ऑनलाइन",
+        "plugins": "ब्लॉक और टूल"
       },
       "reset": "डिफ़ॉल्ट पर वापस लाएं",
       "scope": {
-        "user": "सभी प्रोजेक्ट",
         "project": "यह प्रोजेक्ट"
       },
       "range": "{min} से {max} तक।",
@@ -262,14 +289,14 @@
       "label": "प्रोजेक्ट",
       "button": "{title}, प्रोजेक्ट मेन्यू",
       "close": "प्रोजेक्ट मेन्यू बंद करें",
-      "save": "सहेजें",
-      "saveHelp": "इसे इस डिवाइस पर फ़ाइल के रूप में रखें।",
-      "saveCopy": "एक कॉपी सहेजें",
-      "saveCopyHelp": "उन्हीं ब्लॉकों वाली एक नई फ़ाइल।",
+      "save": "फ़ाइल डाउनलोड करें",
+      "saveHelp": "आपका प्रोजेक्ट अपने-आप सहेजा जाता है। फ़ाइल आपके पास रखने या बाँटने के लिए है।",
+      "saveCopy": "एक कॉपी डाउनलोड करें",
+      "saveCopyHelp": "आपके चुने नाम से दूसरी फ़ाइल।",
       "open": "खोलें…",
       "openHelp": "मेरे प्रोजेक्ट से या किसी फ़ाइल से कोई प्रोजेक्ट।",
       "newProject": "नया",
-      "newProjectHelp": "खाली कार्यस्थान से शुरू करें।",
+      "newProjectHelp": "कुछ ब्लॉक के साथ शुरू करें।",
       "examples": "उदाहरण…",
       "examplesHelp": "बजाने और बदलने के लिए तैयार प्रोजेक्ट।",
       "export": "एक्सपोर्ट…",
@@ -283,7 +310,16 @@
       "missingBlocks": "इसके कुछ ब्लॉक अभी ऐप में नहीं हैं",
       "openFailed": "यह उदाहरण खुल नहीं सका। देखें कि आप ऑनलाइन हैं, फिर दोबारा कोशिश करें।",
       "search": "उदाहरण ढूंढें",
-      "noMatches": "आपकी खोज से कोई उदाहरण नहीं मिला।"
+      "noMatches": "आपकी खोज से कोई उदाहरण नहीं मिला।",
+      "show": "दिखाएँ",
+      "groups": {
+        "all": "सभी",
+        "starters": "शुरुआत के लिए अच्छे",
+        "songs": "गाने",
+        "sounds": "ताल और सरगम",
+        "drawing": "चित्र",
+        "games": "खेल"
+      }
     },
     "shortcuts": {
       "title": "कीबोर्ड शॉर्टकट्स",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "फ़ाइल में सहेजें"
+          "action": "फ़ाइल डाउनलोड करें"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "साइड पैनल छिपाएं या दिखाएं"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ब्लॉक छिपाएं या दिखाएं"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+Space",
           "action": "मंच को पूरी स्क्रीन पर दिखाएं, या उसकी खिड़की में वापस लाएं"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "किसी टूल की विंडो में: टूल बजाएं या रोकें"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "दृश्य को ऊपर या नीचे हिलाएं"
@@ -489,7 +533,9 @@
     "export": {
       "working": "{name} बन रहा है…",
       "done": "{name} तैयार है।",
-      "failed": "{name} बन नहीं सका।"
+      "failed": "{name} बन नहीं सका।",
+      "cancel": "रद्द करें",
+      "cancelled": "{name} रद्द किया गया।"
     },
     "toolsList": {
       "search": "टूल ढूंढें",
@@ -529,10 +575,11 @@
       "blocks": "ब्लॉक",
       "tools": "टूल",
       "add": "जोड़ें",
-      "addTitle": "प्लगइन जोड़ें",
+      "moreBlocks": "और ब्लॉक",
+      "moreTools": "और टूल",
       "showPanel": "साइड पैनल दिखाएं",
       "hidePanel": "साइड पैनल छिपाएं",
-      "nothingToAdd": "हर प्लगइन पहले से आपके सेट में है"
+      "nothingToAdd": "यहाँ का सब कुछ पहले से आपके सेट में है"
     },
     "phone": {
       "bar": "दृश्य",
@@ -562,7 +609,17 @@
     "untitled": "बिना नाम",
     "projectName": "प्रोजेक्ट का नाम",
     "noProjects": "अभी कोई प्रोजेक्ट नहीं। शुरू करने के लिए एक नया बनाएं।",
-    "deleteQuestion": "यह प्रोजेक्ट हटाएं? यह वापस नहीं होगा।",
+    "deleteQuestion": "यह प्रोजेक्ट हटाएं? {days} दिन तक आप इसे मेरे प्रोजेक्ट में हाल में हटाए गए से वापस ला सकते हैं।",
+    "recentlyDeleted": {
+      "title": "हाल में हटाए गए",
+      "help": "हटाया गया प्रोजेक्ट अपनी हर चीज़ के साथ {days} दिन यहां रहता है। फिर हमेशा के लिए हट जाता है।",
+      "none": "यहां कुछ नहीं है।",
+      "restore": "वापस लाएं",
+      "deleteForever": "हमेशा के लिए हटाएं",
+      "deleteForeverQuestion": "यह प्रोजेक्ट हमेशा के लिए हटाएं? यह वापस नहीं होगा।",
+      "moved": "{title} अब हाल में हटाए गए में है।",
+      "restored": "{title} मेरे प्रोजेक्ट में वापस आ गया।"
+    },
     "exportAll": "सब एक्सपोर्ट करें",
     "importBackup": "बैकअप लाएं…",
     "backupFileName": "robotblocks-बैकअप.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "ज़ूम इन",
     "zoomOut": "ज़ूम आउट",
     "select": "ब्लॉक चुनें",
+    "hideBlocks": "ब्लॉक छिपाएं",
+    "showBlocks": "ब्लॉक दिखाएं",
     "blockMenu": "ब्लॉक मेन्यू",
     "workspaceMenu": "कार्यस्थान मेन्यू",
     "help": "मदद",

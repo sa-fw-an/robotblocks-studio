@@ -1,6 +1,7 @@
 import { makeToolStore } from '@rbs/app';
 import type { Change } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { NO_TOOL_WINDOWS } from '../src/start-base';
 import { makeTestPlugin, startTestBase } from './test-base';
 
 test("a plugin's api.tools.open reaches the App's tool windows, and keeps reaching them after a rebuild", async () => {
@@ -11,6 +12,7 @@ test("a plugin's api.tools.open reaches the App's tool windows, and keeps reachi
       openTool: store.open,
       showBlock: store.showBlock,
       showPalette: store.showPalette,
+      openSettings: store.openSettings,
     },
   });
 
@@ -34,6 +36,7 @@ test("a plugin's api.tools.showBlock reaches the App, and keeps reaching it afte
       openTool: store.open,
       showBlock: store.showBlock,
       showPalette: store.showPalette,
+      openSettings: store.openSettings,
     },
   });
 
@@ -54,6 +57,7 @@ test("a plugin's api.tools.showPalette reaches the App, and keeps reaching it af
       openTool: store.open,
       showBlock: store.showBlock,
       showPalette: store.showPalette,
+      openSettings: store.openSettings,
     },
   });
 
@@ -62,6 +66,23 @@ test("a plugin's api.tools.showPalette reaches the App, and keeps reaching it af
   rebuilt.kernel.apiFor('sea').tools.showPalette('logic.boxes');
 
   expect(shown).toEqual(['logic.flow', 'logic.boxes']);
+});
+
+test("a plugin's api.tools.openSettings reaches the App", async () => {
+  const sea = makeTestPlugin('sea', [], {});
+  let presses = 0;
+  const base = await startTestBase(['logic', 'sea'], [sea], {
+    toolWindows: {
+      ...NO_TOOL_WINDOWS,
+      openSettings: () => {
+        presses += 1;
+      },
+    },
+  });
+
+  base.kernel.apiFor('sea').tools.openSettings();
+
+  expect(presses).toBe(1);
 });
 
 test("a plugin's api.tools.play reaches the App's Play, and keeps reaching it after a rebuild", async () => {

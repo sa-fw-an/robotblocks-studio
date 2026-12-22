@@ -28,5 +28,7 @@
   "restoreStep": "還原存檔點",
   "restoreFailed": "這個存檔點無法還原。你的專案保持原樣。",
   "storageFailed": "存檔點無法寫進這個瀏覽器。它的儲存空間可能滿了。",
-  "toolLine": "保留並找回你專案的不同版本"
+  "toolLine": "保留並找回你專案的不同版本",
+  "beforeOpening": "開啟 {title} 之前",
+  "beforeOpeningUntitled": "開啟另一個專案之前"
 }

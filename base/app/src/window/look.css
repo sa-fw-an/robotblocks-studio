@@ -31,12 +31,17 @@
   /* Quiet surfaces mixed from the theme's colours, so Light, Dark and High contrast all get them. */
   --rbs-surface-sunken: color-mix(in srgb, var(--ui-text) 4%, var(--ui-panel));
   --rbs-surface-hover: color-mix(in srgb, var(--ui-text) 6%, transparent);
-  --rbs-surface-selected: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-panel));
+  --rbs-surface-selected: var(--ui-selected);
   --rbs-border-strong: color-mix(in srgb, var(--ui-text) 16%, var(--ui-border));
   /* The close shadow under a block. A dark theme takes its own shadow: one mixed from its light words would glow. */
   --rbs-block-shadow: light-dark(
     color-mix(in srgb, var(--ui-text) 22%, transparent),
     var(--ui-shadow)
+  );
+  /* The dim behind every dialog: a dark theme goes darker, as a veil of its light words would glow. */
+  --rbs-dim: light-dark(
+    color-mix(in srgb, var(--ui-text) 25%, transparent),
+    color-mix(in srgb, var(--ui-bg) 65%, transparent)
   );
   /* A 2 px ring a little away from the control: clear, but lighter than a thick frame (WCAG 2.4.13). */
   --rbs-focus-outline: 2px solid var(--ui-focus);
@@ -111,6 +116,14 @@
   box-shadow: var(--rbs-shadow);
 }
 
+/* A shadow wider than the window dims all of it, and takes no presses, so Stop still works. */
+.rbs-settings,
+.rbs-dialog:not(.rbs-dialog-box) {
+  box-shadow:
+    var(--rbs-shadow),
+    0 0 0 100vmax var(--rbs-dim);
+}
+
 /* The shared looks below use :where(), which adds no weight, so a rule for one panel or control
    always wins over them, whichever file loads first. */
 
@@ -138,7 +151,8 @@
   .rbs-tool-failed button,
   .rbs-settings-page-header button,
   .rbs-trash-panel button,
-  .rbs-my-block-form button
+  .rbs-my-block-form button,
+  .rbs-phone-add
 ) {
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-control);
@@ -186,7 +200,7 @@
   color: var(--ui-text);
 }
 
-/* A choice card, in the welcome and in Settings › Plugins: an icon tile, then its words. */
+/* A choice card, in the welcome and in Settings › Blocks and tools: an icon tile, then its words. */
 :where(.rbs-preset-card, .rbs-welcome-choices button) {
   display: flex;
   align-items: flex-start;

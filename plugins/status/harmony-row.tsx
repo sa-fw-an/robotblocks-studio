@@ -2,9 +2,13 @@ import type { ReactNode } from 'react';
 import type { PluginApi, ThreadStatus } from '@rbs/plugin-api';
 import { chordLetters } from './chord-letters';
 import { chordSymbol, findChord, isConsonant } from './chords';
+import type { FoundChord } from './chords';
 import { findHarmonyServices, keyNow, listChords } from './harmony-now';
 import type { ChordsNow, HarmonyServices } from './harmony-now';
+import { IntervalTable } from './interval-table';
+import { listIntervals } from './intervals';
 import { leadingNoteOf, romanNumeral } from './roman-numerals';
+import type { HarmonyKey } from './roman-numerals';
 import { findVoiceLeadingWarnings } from './voice-leading';
 
 const NO_VALUE = '–';
@@ -18,17 +22,25 @@ function withoutOctave(words: string): string {
   return space === -1 ? words : words.slice(0, space);
 }
 
-function harmonyParts(
-  api: PluginApi,
-  services: HarmonyServices,
-  threads: readonly ThreadStatus[],
-  chords: ChordsNow,
-): string[] {
+// What the row shows: the pitches of the chord now, the chord they make, and the key it is heard in.
+type Harmony = {
+  chords: ChordsNow;
+  semitones: number[];
+  key: HarmonyKey;
+  chord: FoundChord | undefined;
+};
+
+function readHarmony(threads: readonly ThreadStatus[], services: HarmonyServices): Harmony {
+  const chords = listChords(threads);
   const semitones = chords.now.map((voice) => voice.semitones);
+  const key = keyNow(threads, services);
+  return { chords, semitones, key, chord: findChord(semitones, leadingNoteOf(key)) };
+}
+
+function harmonyParts(api: PluginApi, services: HarmonyServices, harmony: Harmony): string[] {
+  const { chords, semitones, key, chord } = harmony;
   if (semitones.length < 2) return [];
   const parts: string[] = [];
-  const key = keyNow(threads, services);
-  const chord = findChord(semitones, leadingNoteOf(key));
   if (chord !== undefined) {
     const letters = chordLetters(chord, key);
     const wordsOf = (name: string) =>
@@ -45,7 +57,7 @@ function harmonyParts(
   return parts;
 }
 
-/** The Harmony row: the chord all threads sound now, its Roman numeral, whether it is consonant, and voice-leading warnings. Nothing without music. */
+/** The Harmony row: the chord all threads sound now, its Roman numeral, whether it is consonant, voice-leading warnings, and the interval from the lowest note to each other. Nothing without music. */
 export function HarmonyRow({
   api,
   threads,
@@ -57,12 +69,25 @@ export function HarmonyRow({
 }): ReactNode {
   const services = findHarmonyServices(api);
   if (services === undefined) return null;
-  const parts = harmonyParts(api, services, threads, listChords(threads));
+  const harmony = readHarmony(threads, services);
+  const parts = harmonyParts(api, services, harmony);
+  const intervals = listIntervals(harmony.semitones, harmony.chord, harmony.key, (semitones) =>
+    services.key.spellInProjectKey(semitones),
+  );
   return (
     <tfoot>
       <tr>
         <th scope="row">{api.text.find('harmony.label')}</th>
-        <td colSpan={columnCount}>{parts.length === 0 ? NO_VALUE : parts.join(PART_GAP)}</td>
+        <td colSpan={columnCount}>
+          <p className="status-harmony">{parts.length === 0 ? NO_VALUE : parts.join(PART_GAP)}</p>
+          {intervals.length > 0 && (
+            <IntervalTable
+              api={api}
+              intervals={intervals}
+              pitchWords={(pitch) => services.words.pitchWords(pitch)}
+            />
+          )}
+        </td>
       </tr>
     </tfoot>
   );

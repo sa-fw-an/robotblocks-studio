@@ -1,34 +1,77 @@
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import { LiveLink } from './live-link';
 import { MetronomeRow } from './metronome-row';
-import { makeTempoBlocks, readSetupMetronomes } from './tempo-blocks';
-import type { Metronome } from './tempo-blocks';
+import { readTempoKey } from './tempo-keys';
+import { addTap } from './tempo-model';
 import { useMetronomes } from './use-metronomes';
+import { useTempoTool } from './use-tempo-tool';
+import type { TempoTool } from './use-tempo-tool';
 import './tempo-tool.css';
 
-// What the status line tells: how to start, that it plays, or that the blocks are made.
-type Status = 'ready' | 'playing' | 'made';
+// The taps so far, and the metronome they are for: a tap on another one starts a new count.
+type TapCount = { index: number; times: number[] };
+
+function useTaps(setTempo: TempoTool['setTempo']) {
+  const [count, setCount] = useState<TapCount>({ index: 0, times: [] });
+  const tap = (index: number) => {
+    const tapped = addTap(count.index === index ? count.times : [], performance.now());
+    setCount({ index, times: tapped.times });
+    if (tapped.bpm !== undefined) setTempo(index, tapped.bpm);
+  };
+  const isWaiting = (index: number) => count.index === index && count.times.length === 1;
+  return { tap, isWaiting };
+}
+
+// The metronome the focus is in, else the first one.
+function metronomeOf(target: EventTarget): number {
+  const card = target instanceof Element ? target.closest<HTMLElement>('[data-metronome]') : null;
+  return Number(card?.dataset.metronome ?? 0);
+}
+
+function isTypingBox(target: EventTarget): boolean {
+  return target instanceof HTMLInputElement && target.type === 'number';
+}
+
+function hearTempoKey(event: KeyboardEvent, tool: TempoTool, tap: (index: number) => void): void {
+  if (isTypingBox(event.target)) return;
+  const index = metronomeOf(event.target);
+  const pressed = readTempoKey(event.nativeEvent, tool.metronomes[index]?.bpm ?? 0);
+  if (pressed === undefined) return;
+  event.preventDefault();
+  if (pressed === 'tap') tap(index);
+  else tool.setTempo(index, pressed);
+}
+
+function statusOf(tool: TempoTool, isPlaying: boolean): string {
+  if (tool.made !== undefined) return tool.made;
+  if (tool.isLinked) return 'linked';
+  return isPlaying ? 'playing' : 'ready';
+}
 
 type ListProps = {
   api: PluginApi;
-  metronomes: readonly Metronome[];
-  elapsed: number;
+  tool: TempoTool;
+  taps: ReturnType<typeof useTaps>;
   isPlaying: boolean;
-  setTempo: (index: number, bpm: number) => void;
 };
 
-function MetronomeList({ api, metronomes, elapsed, isPlaying, setTempo }: ListProps): ReactNode {
+function MetronomeList({ api, tool, taps, isPlaying }: ListProps): ReactNode {
+  const elapsed = useMetronomes(api, tool.metronomes, isPlaying);
   return (
     <div className="tempo-tool-list">
-      {metronomes.map(({ bpm }, index) => (
+      {tool.metronomes.map(({ bpm }, index) => (
         <MetronomeRow
           key={index}
-          {...{ api, bpm, elapsed, isPlaying }}
-          number={index + 1}
+          {...{ api, bpm, elapsed, isPlaying, index }}
+          isTapWaiting={taps.isWaiting(index)}
+          tap={() => {
+            taps.tap(index);
+          }}
           setTempo={(changed) => {
-            setTempo(index, changed);
+            tool.setTempo(index, changed);
           }}
         />
       ))}
@@ -36,40 +79,36 @@ function MetronomeList({ api, metronomes, elapsed, isPlaying, setTempo }: ListPr
   );
 }
 
-/** The Tempo tool: a metronome for each tempo block in the tool block, to hear, change and tap, then write as blocks. */
+/** The Tempo tool: a metronome for each tempo block, to hear, change and tap, then write as blocks or link to the program live. */
 export function TempoView({ api, toolWindow }: ToolProps): ReactNode {
   const find = (key: string) => api.text.find(key);
-  const [metronomes, setMetronomes] = useState(() =>
-    readSetupMetronomes(api, toolWindow.openedFrom),
-  );
+  const tool = useTempoTool({ api, toolWindow });
   const [isPlaying, setIsPlaying] = useState(false);
-  const [status, setStatus] = useState<Status>('ready');
-  const elapsed = useMetronomes(api, metronomes, isPlaying);
-  const setTempo = (index: number, bpm: number) => {
-    if (metronomes[index]?.bpm === bpm) return;
-    setMetronomes(metronomes.map((old, place) => (place === index ? { ...old, bpm } : old)));
-    toolWindow.setUnsavedWork(true);
-  };
+  const taps = useTaps(tool.setTempo);
   const togglePlay = () => {
     setIsPlaying(!isPlaying);
-    setStatus(isPlaying ? 'ready' : 'playing');
   };
   const play = { name: 'play', label: find(isPlaying ? 'stop' : 'play'), act: togglePlay };
-  const make = () => {
-    makeTempoBlocks(api, metronomes, toolWindow.openedFrom);
-    toolWindow.setUnsavedWork(false);
-    setStatus('made');
-  };
+  const makeLabel = find(tool.isUpdate ? 'updateBlocks' : 'makeBlocks');
   return (
-    <div className="rbs-tool-recipe">
+    <div
+      className="rbs-tool-recipe"
+      data-tool-keys
+      tabIndex={-1}
+      onKeyDown={(event) => {
+        hearTempoKey(event, tool, taps.tap);
+      }}
+    >
       <ToolActions
         main={{ ...play, icon: isPlaying ? 'stop' : 'play' }}
-        others={[{ name: 'make', label: find('makeBlocks'), icon: 'blocks', act: make }]}
+        others={[{ name: 'make', label: makeLabel, icon: 'blocks', act: tool.makeBlocks }]}
       />
       <div className="rbs-tool-recipe-body">
-        <MetronomeList {...{ api, metronomes, elapsed, isPlaying }} setTempo={setTempo} />
+        <MetronomeList {...{ api, tool, taps, isPlaying }} />
+        <LiveLink tool={tool} find={find} />
+        <p className="tempo-tool-keys">{find('keysHint')}</p>
       </div>
-      <ToolStatusLine words={find(`status.${status}`)} />
+      <ToolStatusLine words={find(`status.${statusOf(tool, isPlaying)}`)} />
     </div>
   );
 }

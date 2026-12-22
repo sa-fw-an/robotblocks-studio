@@ -7,6 +7,7 @@
     "slots": {
       "file": "file"
     },
-    "help": "Saves the music this run has played so far as an ABC file."
+    "help": "Saves the music this run has played so far as an ABC file.",
+    "searchWords": "export, notation, download"
   }
 }

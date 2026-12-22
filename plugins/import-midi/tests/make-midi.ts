@@ -11,8 +11,8 @@ export function ticks(value: number): number[] {
   return bytes;
 }
 
-export function noteOn(wait: number, key: number, channel = 0): number[] {
-  return [...ticks(wait), 0x90 | channel, key, 100];
+export function noteOn(wait: number, key: number, channel = 0, velocity = 100): number[] {
+  return [...ticks(wait), 0x90 | channel, key, velocity];
 }
 
 export function noteOff(wait: number, key: number, channel = 0): number[] {

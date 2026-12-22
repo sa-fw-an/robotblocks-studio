@@ -2,5 +2,16 @@
   "title": "WAV dışa aktarma",
   "description": "Programının sesini bir WAV dosyası olarak kaydeder; çalmasından daha hızlı yapılır.",
   "label": "WAV ses dosyası",
-  "nothingToSave": "Bu proje henüz ses çalmıyor, bu yüzden kaydedilecek bir şey yok. Bir nota ya da davul ekle, sonra tekrar dışa aktar."
+  "nothingToSave": "Bu proje henüz ses çalmıyor, bu yüzden kaydedilecek bir şey yok. Bir nota ya da davul ekle, sonra tekrar dışa aktar.",
+  "live": {
+    "label": "Sesi canlı kaydet (WAV)",
+    "help": "Projeni çalar ve duyduğunu kaydeder; mikrofon, fare ve tuşlarla birlikte",
+    "recording": "Ses kaydediliyor",
+    "stop": "Ses kaydını durdur",
+    "started": "Ses kaydediliyor. Bitirmek için Durdur'a bas.",
+    "saved": "Kayıt saklandı.",
+    "cannotRecord": "Bu tarayıcı ses kaydedemiyor.",
+    "nothingPlays": "Çal ile başlayan bir yığın yok, bu yüzden kaydedilecek bir şey yok.",
+    "fileName": "Kayıt"
+  }
 }

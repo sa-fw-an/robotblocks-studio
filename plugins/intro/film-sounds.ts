@@ -1,11 +1,10 @@
 import {
   DRAW_AT,
   DRAW_SECONDS,
-  ICON_WHITE_AT,
-  ICON_YELLOW_AT,
-  LETTER_FALL_SECONDS,
   LETTER_GAP,
+  LETTER_RISE_SECONDS,
   LETTERS_AT,
+  LOGO_AT,
   STORY_BLOCKS,
   TRAIL_NOTES,
   titleDoneAt,
@@ -30,19 +29,21 @@ function letterSounds(letterCount: number): FilmSound[] {
   return Array.from({ length: letterCount }, (_unused, i) => {
     const note = LETTER_NOTES[i % LETTER_NOTES.length] ?? 0;
     const octave = i >= LETTER_NOTES.length ? 2 : 1;
-    return sound(LETTERS_AT + i * LETTER_GAP + LETTER_FALL_SECONDS, note * octave);
+    return sound(LETTERS_AT + i * LETTER_GAP + LETTER_RISE_SECONDS, note * octave);
   });
 }
 
 /** Every sound in the film, for a title of `letterCount` letters: each block as it snaps, the trail's notes,
-    the icon's two snaps, the letters, and the last chord. */
+    the logo's four parts, the letters, and the last chord. */
 export function listFilmSounds(letterCount: number): FilmSound[] {
   const trailStep = DRAW_SECONDS / TRAIL_NOTES.length;
   return [
     ...STORY_BLOCKS.map((block) => sound(block.snapAt, block.hz, block.isDrum)),
     ...TRAIL_NOTES.map((hz, i) => sound(DRAW_AT + i * trailStep, hz)),
-    sound(ICON_WHITE_AT, 392),
-    sound(ICON_YELLOW_AT, 523.25),
+    sound(LOGO_AT.square, 392),
+    sound(LOGO_AT.start, 523.25),
+    sound(LOGO_AT.play, 659.25),
+    sound(LOGO_AT.note, 783.99),
     ...letterSounds(letterCount),
     ...LAST_CHORD.map((hz) => sound(titleDoneAt(letterCount) + LAST_CHORD_AFTER_TITLE, hz)),
   ];

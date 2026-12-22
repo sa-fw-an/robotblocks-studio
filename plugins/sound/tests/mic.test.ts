@@ -3,8 +3,6 @@ import { makeMicService } from '../mic';
 import type { MicDevices } from '../mic';
 
 const SAMPLE_RATE = 48_000;
-const SAMPLE_COUNT = 2048;
-const QUIET_DECIBELS = -120;
 const LIVE = { isRendering: () => false };
 const CLIP = { bytes: new Uint8Array([1, 2, 3]), type: 'audio/webm' };
 
@@ -19,8 +17,12 @@ function makeFakeRecorder(events: string[]) {
   };
 }
 
-/** A fake microphone: a steady wave level, one loud frequency bin, and a record of what was let go. */
-function makeFakeDevices(options: { isRefused?: boolean; level?: number; loudBin?: number } = {}) {
+// A steady level, or a sound: its loudness at each moment in seconds.
+type FakeSound = { level?: number; sound?: (seconds: number) => number; sampleRate?: number };
+
+/** A fake microphone that hears a level or a sound, and a record of what was let go. */
+function makeFakeDevices(options: FakeSound & { isRefused?: boolean } = {}) {
+  const { level = 0, sound = () => level, sampleRate = SAMPLE_RATE } = options;
   const events: string[] = [];
   const stream = {
     getTracks: () => [{ stop: () => events.push('track stopped') }],
@@ -35,14 +37,12 @@ function makeFakeDevices(options: { isRefused?: boolean; level?: number; loudBin
       });
     },
     listen: () => ({
-      sampleRate: SAMPLE_RATE,
+      sampleRate,
       readWave: (into) => {
         events.push('wave read');
-        into.fill(options.level ?? 0);
-      },
-      readSpectrum: (into) => {
-        into.fill(QUIET_DECIBELS);
-        into[options.loudBin ?? 1] = 0;
+        into.forEach((_sample, index) => {
+          into[index] = sound(index / sampleRate);
+        });
       },
       close: () => events.push('input closed'),
     }),
@@ -57,7 +57,7 @@ function makeFakeDevices(options: { isRefused?: boolean; level?: number; loudBin
   };
 }
 
-async function openedMic(options: { level?: number; loudBin?: number }, engine = LIVE) {
+async function openedMic(options: FakeSound, engine = LIVE) {
   const fake = makeFakeDevices(options);
   const mic = makeMicService(fake.devices, engine);
   const opened = mic.open();
@@ -78,12 +78,37 @@ test('loudness is the wave’s root mean square times 100', async () => {
   expect(mic.read().loudness).toBe(25);
 });
 
-test('the pitch heard is the loudest frequency', async () => {
-  const { mic } = await openedMic({ loudBin: 19 });
+// How far a pitch read is from the one played, in cents: hundredths of a semitone.
+function centsOff(hz: number, played: number): number {
+  return Math.abs(1200 * Math.log2(hz / played));
+}
 
-  const reading = mic.read();
+// A voice-like tone: its second and third harmonics are louder than the note itself.
+function richTone(hz: number) {
+  const wave = (harmonic: number, seconds: number) =>
+    Math.sin(2 * Math.PI * hz * harmonic * seconds);
+  return (seconds: number) =>
+    0.1 * wave(1, seconds) + 0.3 * wave(2, seconds) + 0.2 * wave(3, seconds);
+}
 
-  expect(reading.hz).toBeCloseTo((19 * SAMPLE_RATE) / SAMPLE_COUNT);
+test.each([44_100, 48_000])(
+  'at %i samples a second, every semitone from 60 Hz to 1500 Hz reads within 3 cents',
+  async (sampleRate) => {
+    for (let hz = 60; hz <= 1500; hz *= 2 ** (1 / 12)) {
+      const pure = (seconds: number) => 0.5 * Math.sin(2 * Math.PI * hz * seconds);
+      for (const sound of [pure, richTone(hz)]) {
+        const { mic } = await openedMic({ sound, sampleRate });
+
+        expect(centsOff(mic.read().hz, hz), `${hz} Hz`).toBeLessThan(3);
+      }
+    }
+  },
+);
+
+test('a sound with no pitch, like a steady level, reads 0 Hz', async () => {
+  const { mic } = await openedMic({ level: 0.25 });
+
+  expect(mic.read().hz).toBe(0);
 });
 
 test('a refused microphone opens as false and keeps reading silence', async () => {

@@ -1,5 +1,6 @@
 {
   "title": "Planète",
+  "menuItem": "Planète…",
   "description": "Partage des projets en ligne, enregistre des moments où revenir plus tard, et trouve, ouvre et remixe ce que les autres partagent.",
   "toolLine": "Partage des projets et trouve ce que les autres partagent",
   "home": {
@@ -9,7 +10,9 @@
     "screens": "Afficher",
     "back": "Retour à mon projet",
     "tutorial": "Comment ça marche",
-    "search": "Chercher des projets et des personnes"
+    "search": "Chercher des projets et des personnes",
+    "openSettings": "Ouvrir les Paramètres",
+    "tryAgain": "Réessayer"
   },
   "screens": {
     "explore": "Explorer",
@@ -42,13 +45,19 @@
     "loading": "Recherche de projets…",
     "emptyTitle": "Aucun projet trouvé",
     "emptyText": "Essaie d'autres mots, ou une autre étiquette.",
-    "keptHere": "Impossible de joindre Planète. Voici les projets que ce navigateur a vus la dernière fois."
+    "keptHere": "Impossible de joindre Planète. Voici les projets que ce navigateur a vus la dernière fois.",
+    "notConnectedTitle": "Planète n'est pas connectée",
+    "offTitle": "Ce serveur n'a pas Planète",
+    "offlineTitle": "Tu n'es pas connecté",
+    "offlineText": "Les projets partagés reviendront quand tu seras de nouveau en ligne.",
+    "failedTitle": "Les projets n'ont pas pu se charger",
+    "firstTitle": "Rien n'est encore partagé",
+    "firstText": "Partage un de tes projets et il apparaîtra ici."
   },
   "card": {
     "by": "par {maker}",
     "noMaker": "par quelqu'un",
     "likes": "J'aime : {count}",
-    "noPicture": "Pas d'image",
     "pictureAlt": "La scène de « {title} »",
     "remixedFrom": "Remixé depuis « {title} »"
   },
@@ -66,7 +75,10 @@
     "download": "Télécharger",
     "report": "Signaler…",
     "reported": "Signalé",
-    "remixNote": "Remixer crée une copie qui est à toi. Elle indique qui a fait la première."
+    "remixNote": "Remixer crée une copie qui est à toi. Elle indique qui a fait la première.",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "linkLabel": "Copie le lien ici"
   },
   "mineList": {
     "label": "Suivis depuis ce navigateur",
@@ -223,7 +235,7 @@
     "offered": "Tes changements sont proposés. Son auteur peut les reprendre."
   },
   "problems": {
-    "off": "Planète est désactivée. Active-la dans les Paramètres.",
+    "off": "Ce serveur fonctionne sans Planète. Choisis-en un autre dans les Paramètres.",
     "noAnswer": "Planète ne répond pas. Réessaie dans un moment.",
     "tooMany": "Trop de demandes à la fois. Attends un peu, puis réessaie.",
     "wrongKey": "Ce navigateur ne peut pas modifier ce projet.",
@@ -235,10 +247,12 @@
     "noGoingBack": "Pour revenir en arrière, il faut l'extension Points de sauvegarde. Ouvre plutôt le moment.",
     "tooManyWaiting": "5 enregistrements attendent déjà d'être synchronisés. Connecte-toi pour les envoyer d'abord.",
     "stillWaiting": "Ce projet doit d'abord être mis en ligne.",
-    "other": "Un problème est arrivé sur le serveur. Réessaie."
+    "other": "Un problème est arrivé sur le serveur. Réessaie.",
+    "notConnected": "Planète a besoin d'un serveur. Ajoute son adresse dans les Paramètres."
   },
   "link": {
     "pressPlay": "Appuie sur Jouer pour écouter ce projet.",
-    "play": "Jouer"
+    "play": "Jouer",
+    "notConnected": "Ce lien ouvre un projet de Planète, mais Planète n'est pas connectée. Ajoute un serveur dans les Paramètres, puis ouvre le lien à nouveau."
   }
 }

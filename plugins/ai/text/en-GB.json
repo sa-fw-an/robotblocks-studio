@@ -3,6 +3,7 @@
   "description": "Ask an AI about your project: a hint when your program goes wrong, a tune made from a few words, or a talk about what you made. Needs the shared server with its AI part set up.",
   "tools": {
     "ask": "Ask",
+    "askButton": "Ask AI",
     "askLine": "Answers about this project"
   },
   "modes": {
@@ -15,10 +16,18 @@
     "helper": {
       "hint": "Give me a hint",
       "explain": "Explain my project",
-      "fix": "Fix it"
+      "fix": "Fix it",
+      "firstTune": "Make a short tune to start with",
+      "firstDrawing": "Draw a colourful shape",
+      "ideas": "What can I make here?",
+      "beat": "Add a drum beat to my tune",
+      "drawing": "Make my drawing more colourful",
+      "next": "What could I add next?"
     },
     "tune": {
-      "happy": "Make a happy tune"
+      "happy": "Make a happy tune",
+      "calm": "Make a slow, calm tune",
+      "parts": "Make a tune with two parts"
     }
   },
   "debugger": {
@@ -80,12 +89,17 @@
       "2": "What did you try first?"
     },
     "closing": "Thanks for talking about your work.",
-    "closingNext": "Thanks for talking about your work. Next time you want to: {nextStep}"
+    "closingNext": "Thanks for talking about your work. Next time you want to: {nextStep}",
+    "kept": "Summary of your last talk",
+    "keptNote": "Kept in this project, so anyone you give the project to can read it.",
+    "removeKept": "Remove the summary"
   },
   "status": {
     "checking": "Checking the server…",
     "asking": "Thinking…",
-    "stillWorking": "Still working on it. A long answer can take a few minutes."
+    "stillWorking": "Still working on it. A long answer can take a few minutes.",
+    "slow": "This is taking longer than usual. You can keep waiting, or press Stop.",
+    "verySlow": "No answer for over 2 minutes. You can keep waiting, or stop and try again later."
   },
   "problems": {
     "noAnswer": "The server did not answer. Check that it is running, then try again.",
@@ -112,7 +126,11 @@
     "note": "Anything Ask puts in is one step. Undo takes it back.",
     "save": "Save the chat",
     "showBlocks": "Show these blocks in the workspace",
-    "learnMore": "Learn more"
+    "learnMore": "Learn more",
+    "stop": "Stop the answer",
+    "stopped": "You stopped this answer.",
+    "tryAgain": "Try again",
+    "edit": "Edit the message"
   },
   "put": {
     "where": "Where should it go?",
@@ -120,5 +138,9 @@
     "add": "Add as a new stack",
     "cancel": "Cancel",
     "done": "In your project. Undo takes it back."
+  },
+  "edits": {
+    "keepSummary": "keep the summary",
+    "removeSummary": "remove the summary"
   }
 }

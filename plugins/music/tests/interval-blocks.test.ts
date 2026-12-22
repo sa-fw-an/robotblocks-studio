@@ -128,7 +128,7 @@ test.each([
 
 test('chord with a name it does not know stops the thread with an error', () => {
   expect(() => runBlock(chord, makeFakeWorld(), { chord: 'cluster' })).toThrow(
-    new FakeFailure('notChoice'),
+    new FakeFailure('noChord'),
   );
 });
 

@@ -1,6 +1,7 @@
 import { compareFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { scoreDrum } from './drum-names';
+import { lyricsOf } from './lyrics';
 import { barLengthOf, layOutMeasures } from './measures';
 import { marksOf } from './note-marks';
 import { eventsOf } from './part-events';
@@ -80,10 +81,12 @@ function tiedPitchesOf(written: readonly PlayedPitch[], next: PlayedNote | undef
 export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
   const spelling = { a4: frame.a4, isFlat: key.fifths < 0 };
-  // Only the pitches carry markings; the drum staff has none.
+  // Only the pitches carry markings and words; the drum staff has none.
   const marks = marksOf(thread.notes);
+  const lyrics = lyricsOf(thread.notes);
   const events = eventsOf(thread.notes, frame.start, (note, index) => {
     const noteMarks = marks[index];
+    const noteLyrics = lyrics[index] ?? [];
     const spelled = note.pitches.map((pitch) => spellPitch(pitch, spelling));
     const written = note.pitches.filter((_pitch, place) => spelled[place] !== undefined);
     return {
@@ -96,6 +99,7 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
         () => false,
       ),
       ...(noteMarks === undefined ? {} : { marks: noteMarks }),
+      ...(noteLyrics.length === 0 ? {} : { lyrics: noteLyrics }),
       ...tiedPitchesOf(written, thread.notes[index + 1]),
     };
   });

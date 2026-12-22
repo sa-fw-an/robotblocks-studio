@@ -1,5 +1,6 @@
 {
   "title": "Pianeta",
+  "menuItem": "Pianeta…",
   "description": "Condividi progetti online, salva momenti a cui tornare, e trova, apri e remixa quello che condividono gli altri.",
   "toolLine": "Condividi progetti e trova quello che condividono gli altri",
   "home": {
@@ -9,7 +10,9 @@
     "screens": "Mostra",
     "back": "Torna al mio progetto",
     "tutorial": "Come funziona",
-    "search": "Cerca progetti e persone"
+    "search": "Cerca progetti e persone",
+    "openSettings": "Apri Impostazioni",
+    "tryAgain": "Riprova"
   },
   "screens": {
     "explore": "Esplora",
@@ -42,13 +45,19 @@
     "loading": "Sto cercando progetti…",
     "emptyTitle": "Nessun progetto trovato",
     "emptyText": "Prova altre parole, o un'altra etichetta.",
-    "keptHere": "Il Pianeta non è raggiungibile. Questi sono i progetti che questo browser ha visto l'ultima volta."
+    "keptHere": "Il Pianeta non è raggiungibile. Questi sono i progetti che questo browser ha visto l'ultima volta.",
+    "notConnectedTitle": "Il Pianeta non è connesso",
+    "offTitle": "Questo server non ha il Pianeta",
+    "offlineTitle": "Sei offline",
+    "offlineText": "I progetti condivisi torneranno quando sarai online.",
+    "failedTitle": "I progetti non si sono caricati",
+    "firstTitle": "Ancora niente di condiviso",
+    "firstText": "Condividi uno dei tuoi progetti e comparirà qui."
   },
   "card": {
     "by": "di {maker}",
     "noMaker": "di qualcuno",
     "likes": "Mi piace: {count}",
-    "noPicture": "Nessuna immagine",
     "pictureAlt": "Il palco di “{title}”",
     "remixedFrom": "Remix di “{title}”"
   },
@@ -66,7 +75,10 @@
     "download": "Scarica",
     "report": "Segnala…",
     "reported": "Segnalato",
-    "remixNote": "Remixa crea una copia che è tua. Dice chi ha fatto la prima."
+    "remixNote": "Remixa crea una copia che è tua. Dice chi ha fatto la prima.",
+    "copyLink": "Copia link",
+    "linkCopied": "Link copiato",
+    "linkLabel": "Copia il link da qui"
   },
   "mineList": {
     "label": "Seguiti da questo browser",
@@ -223,7 +235,7 @@
     "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle."
   },
   "problems": {
-    "off": "Il Pianeta è spento. Attivalo nelle Impostazioni.",
+    "off": "Questo server funziona senza il Pianeta. Scegline un altro nelle Impostazioni.",
     "noAnswer": "Il Pianeta non risponde. Riprova tra un momento.",
     "tooMany": "Troppe richieste insieme. Aspetta un po', poi riprova.",
     "wrongKey": "Questo browser non può cambiare quel progetto.",
@@ -235,10 +247,12 @@
     "noGoingBack": "Per tornare indietro serve il plugin Punti di salvataggio. Apri invece il momento.",
     "tooManyWaiting": "5 salvataggi aspettano già di sincronizzarsi. Prima vai online per inviarli.",
     "stillWaiting": "Questo progetto aspetta prima di andare online.",
-    "other": "Qualcosa è andato storto sul server. Riprova."
+    "other": "Qualcosa è andato storto sul server. Riprova.",
+    "notConnected": "Il Pianeta ha bisogno di un server. Aggiungi il suo indirizzo nelle Impostazioni."
   },
   "link": {
     "pressPlay": "Premi Suona per ascoltare questo progetto.",
-    "play": "Suona"
+    "play": "Suona",
+    "notConnected": "Questo link apre un progetto del Pianeta, ma il Pianeta non è connesso. Aggiungi un server nelle Impostazioni, poi apri di nuovo il link."
   }
 }

@@ -4,11 +4,14 @@ import type {
   BlockMenuItemDefinition,
   ExporterDefinition,
   FileOpener,
+  HelpPageDefinition,
   PaletteDefinition,
   PieceDefinition,
   PluginContents,
   PluginInfo,
+  Project,
   ProjectMenuItemDefinition,
+  ReplaceKeeper,
   SettingDefinition,
   ShortcutDefinition,
   SlotTypeDefinition,
@@ -25,6 +28,8 @@ export type Registry = {
   palettes: Map<string, PaletteDefinition>;
   // In load order, then in the order each plugin lists them.
   templates: Map<string, TemplateDefinition>;
+  // Kept by plugin name, in load order.
+  projectTemplates: Map<string, (project: Project) => TemplateBlock[]>;
   // Each colour name's default colour, from the plugin's colors.ts.
   colors: Map<string, string>;
   slotTypes: Map<string, SlotTypeDefinition>;
@@ -36,11 +41,15 @@ export type Registry = {
   exporters: Map<string, ExporterDefinition>;
   settings: Map<string, SettingDefinition>;
   projectMenuItems: Map<string, ProjectMenuItemDefinition>;
+  // In load order, then in the order each plugin lists them.
+  helpPages: Map<string, HelpPageDefinition>;
   blockMenuItems: Map<string, BlockMenuItemDefinition>;
   // In load order, so the plugin loaded first keeps a key two plugins give.
   shortcuts: Map<string, ShortcutDefinition>;
   // Kept by plugin name, in load order. Added with `api.files.addOpener`, while the plugin is on.
   fileOpeners: Map<string, FileOpener[]>;
+  // Kept the same way. Added with `api.files.beforeReplace`, while the plugin is on.
+  replaceKeepers: Map<string, ReplaceKeeper[]>;
 };
 
 export function makeEmptyRegistry(): Registry {
@@ -48,6 +57,7 @@ export function makeEmptyRegistry(): Registry {
     blocks: new Map(),
     palettes: new Map(),
     templates: new Map(),
+    projectTemplates: new Map(),
     colors: new Map(),
     slotTypes: new Map(),
     services: new Map(),
@@ -57,9 +67,11 @@ export function makeEmptyRegistry(): Registry {
     exporters: new Map(),
     settings: new Map(),
     projectMenuItems: new Map(),
+    helpPages: new Map(),
     blockMenuItems: new Map(),
     shortcuts: new Map(),
     fileOpeners: new Map(),
+    replaceKeepers: new Map(),
   };
 }
 
@@ -118,6 +130,9 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.blocks, plugin, contents.blocks);
   addByFullName(registry.palettes, plugin, contents.palettes);
   addByFullName(registry.templates, plugin, contents.templates);
+  if (contents.projectTemplates !== undefined) {
+    registry.projectTemplates.set(plugin, contents.projectTemplates);
+  }
   addColors(registry, plugin, contents);
   addByFullName(registry.slotTypes, plugin, contents.slotTypes);
   addByFullName(registry.pieces, plugin, contents.pieces);
@@ -126,10 +141,12 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.exporters, plugin, contents.exporters);
   addByFullName(registry.settings, plugin, contents.settings);
   addByFullName(registry.projectMenuItems, plugin, contents.projectMenuItems);
+  addByFullName(registry.helpPages, plugin, contents.helpPages);
   addByFullName(registry.blockMenuItems, plugin, contents.blockMenuItems);
   addByFullName(registry.shortcuts, plugin, contents.shortcuts);
-  // Made empty now, so the plugins' openers stay in load order whenever they are added.
+  // Made empty now, so the plugins' openers and keepers stay in load order whenever they are added.
   registry.fileOpeners.set(plugin, []);
+  registry.replaceKeepers.set(plugin, []);
 }
 
 /** Tells whether a full name, like `sound.mixer`, or a service name, like `sound`, is this plugin's. */
@@ -145,6 +162,7 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.blocks, plugin);
   removeOwned(registry.palettes, plugin);
   removeOwned(registry.templates, plugin);
+  registry.projectTemplates.delete(plugin);
   removeOwned(registry.colors, plugin);
   removeOwned(registry.slotTypes, plugin);
   removeOwned(registry.services, plugin);
@@ -154,9 +172,11 @@ export function removePlugin(registry: Registry, plugin: string): void {
   removeOwned(registry.exporters, plugin);
   removeOwned(registry.settings, plugin);
   removeOwned(registry.projectMenuItems, plugin);
+  removeOwned(registry.helpPages, plugin);
   removeOwned(registry.blockMenuItems, plugin);
   removeOwned(registry.shortcuts, plugin);
   registry.fileOpeners.delete(plugin);
+  registry.replaceKeepers.delete(plugin);
 }
 
 /** A plugin's file opener, with the plugin's name, so its problem key finds the plugin's words. */
@@ -167,4 +187,9 @@ export function listFileOpeners(registry: Pick<Registry, 'fileOpeners'>): Listed
   return [...registry.fileOpeners].flatMap(([plugin, openers]) =>
     openers.map((opener) => ({ plugin, opener })),
   );
+}
+
+/** Every keeper that runs before Replace, in load order. */
+export function listReplaceKeepers(registry: Pick<Registry, 'replaceKeepers'>): ReplaceKeeper[] {
+  return [...registry.replaceKeepers.values()].flat();
 }

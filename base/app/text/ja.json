@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ブロック",
+    "blocksHidden": "ブロックをかくしました",
+    "blocksShown": "ブロックを見せました",
     "emptyWorkspace": "ブロック、空っぽ",
     "stack": "スタック {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "{when} に保存しました",
       "savedJustNow": "たった今保存しました",
       "newProject": "新しいプロジェクト",
-      "newProjectAbout": "空っぽのワークスペースから始めます",
+      "newProjectAbout": "いくつかのブロックから始めます",
       "examples": "プロジェクトの見本",
       "examplesAbout": "すぐに鳴らせるプロジェクトを開きます",
       "myProjects": "自分のプロジェクト",
-      "noProjects": "作ったプロジェクトは、このブラウザの中に取っておかれます。"
+      "noProjects": "作ったプロジェクトは、このブラウザの中に取っておかれます。",
+      "findProject": "プロジェクトを探す",
+      "noProjectsMatch": "一致するプロジェクトはありません",
+      "projectMore": "{title} のその他",
+      "renameProject": "名前を変更…",
+      "duplicateProject": "複製",
+      "downloadProject": "ダウンロード",
+      "deleteProject": "削除…",
+      "copyOf": "{title} のコピー"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "うまくいきませんでした。何度も起きるときは、ページを読みこみ直してください。",
+    "errorDetails": {
+      "copy": "エラーのくわしい情報をコピー",
+      "copied": "エラーのくわしい情報をコピーしました。プロジェクトの中身は入っていません。",
+      "notCopied": "エラーのくわしい情報をコピーできませんでした。ブラウザーが止めました。"
+    },
     "spaces": {
       "toolbar": "ツールバー",
       "palettes": "パレット",
@@ -133,7 +148,9 @@
     "normal": "ふつう",
     "slow": "ゆっくり",
     "speedNow": "{slow}（今は {speed}）",
-    "noStartHint": "スタートブロックを置いてから、実行をおしてください。",
+    "emptyHint": "ブロックをここにドラッグするか、{examples}を開いてください。",
+    "noStartHint": "実行するにはスタートブロックが必要です。",
+    "addStart": "スタートブロックを追加",
     "runStatus": {
       "running": "実行中",
       "paused": "一時停止中",
@@ -144,7 +161,6 @@
       "saving": "保存中…",
       "failed": "保存できていません"
     },
-    "seed": "シード {seed}",
     "pieceFailed": "この部分は動かなくなりました",
     "pieceOff": "{label}: {why}",
     "openSettings": "設定",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "説明",
+      "guide": "ガイド",
       "blockHelp": "ブロックの説明",
       "shortcuts": "キーボードのショートカット",
       "about": "このアプリについて"
+    },
+    "guide": {
+      "title": "ガイド",
+      "close": "ガイドを閉じる",
+      "search": "ガイドの中を探す",
+      "noMatches": "合うページがありません。",
+      "allPages": "すべてのページ",
+      "previous": "前へ",
+      "next": "次へ",
+      "blocksHidden": "このブロックの一部は、今のパレットにありません。使うには、ここで別のものを選んでください: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}"
     },
     "blockHelp": {
       "title": "ブロックの説明",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "全般",
         "look": "見た目と大きさ",
-        "plugins": "プラグイン"
+        "online": "オンライン",
+        "plugins": "ブロックとツール"
       },
       "reset": "はじめの設定にもどす",
       "scope": {
-        "user": "すべてのプロジェクト",
         "project": "このプロジェクト"
       },
       "range": "{min} から {max} まで。",
@@ -262,14 +289,14 @@
       "label": "プロジェクト",
       "button": "{title}、プロジェクトメニュー",
       "close": "プロジェクトメニューを閉じる",
-      "save": "保存する",
-      "saveHelp": "このデバイスにファイルとして取っておきます。",
-      "saveCopy": "コピーを保存",
-      "saveCopyHelp": "同じブロックの新しいファイルです。",
+      "save": "ファイルをダウンロード",
+      "saveHelp": "プロジェクトは自動で保存されます。ファイルは取っておいたり、わたしたりできます。",
+      "saveCopy": "コピーをダウンロード",
+      "saveCopyHelp": "好きな名前で、もう1つファイルを作ります。",
       "open": "開く…",
       "openHelp": "自分のプロジェクトかファイルから開きます。",
       "newProject": "新しく作る",
-      "newProjectHelp": "空っぽのワークスペースから始めます。",
+      "newProjectHelp": "いくつかのブロックから始めます。",
       "examples": "プロジェクトの見本…",
       "examplesHelp": "すぐに鳴らしたり変えたりできるプロジェクトです。",
       "export": "書き出し…",
@@ -283,7 +310,16 @@
       "missingBlocks": "まだアプリにないブロックが入っています",
       "openFailed": "この見本は開けませんでした。インターネットにつながっているかたしかめて、もう一度ためしてください。",
       "search": "見本をさがす",
-      "noMatches": "さがした見本は見つかりませんでした。"
+      "noMatches": "さがした見本は見つかりませんでした。",
+      "show": "表示",
+      "groups": {
+        "all": "すべて",
+        "starters": "はじめての人に",
+        "songs": "うた",
+        "sounds": "リズムと音階",
+        "drawing": "お絵かき",
+        "games": "ゲーム"
+      }
     },
     "shortcuts": {
       "title": "キーボードのショートカット",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "ファイルに保存"
+          "action": "ファイルをダウンロード"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "サイドパネルをかくす、または見せる"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ブロックをかくす、または見せる"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+スペース",
           "action": "ステージを画面いっぱいにする、または窓にもどす"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "ツールのウィンドウで：ツールを再生か停止"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "見る場所を上か下に動かす"
@@ -489,7 +533,9 @@
     "export": {
       "working": "{name} を作っています…",
       "done": "{name} ができました。",
-      "failed": "{name} を作れませんでした。"
+      "failed": "{name} を作れませんでした。",
+      "cancel": "キャンセル",
+      "cancelled": "{name} をキャンセルしました。"
     },
     "toolsList": {
       "search": "ツールをさがす",
@@ -529,10 +575,11 @@
       "blocks": "ブロック",
       "tools": "ツール",
       "add": "追加",
-      "addTitle": "プラグインを追加",
+      "moreBlocks": "ほかのブロック",
+      "moreTools": "ほかのツール",
       "showPanel": "サイドパネルを見せる",
       "hidePanel": "サイドパネルをかくす",
-      "nothingToAdd": "プラグインはもう全部入っています"
+      "nothingToAdd": "ここにあるものはもう全部入っています"
     },
     "phone": {
       "bar": "表示",
@@ -562,7 +609,17 @@
     "untitled": "名前なし",
     "projectName": "プロジェクトの名前",
     "noProjects": "プロジェクトはまだありません。新しく作って始めましょう。",
-    "deleteQuestion": "このプロジェクトを消しますか？ もとにはもどせません。",
+    "deleteQuestion": "このプロジェクトを消しますか？ {days}日間は、自分のプロジェクトの「最近消したもの」からもどせます。",
+    "recentlyDeleted": {
+      "title": "最近消したもの",
+      "help": "消したプロジェクトは、中身ごと{days}日間ここに残ります。その後、完全に消えます。",
+      "none": "ここには何もありません。",
+      "restore": "もとにもどす",
+      "deleteForever": "完全に消す",
+      "deleteForeverQuestion": "このプロジェクトを完全に消しますか？ もとにはもどせません。",
+      "moved": "{title}は「最近消したもの」に入りました。",
+      "restored": "{title}が自分のプロジェクトにもどりました。"
+    },
     "exportAll": "全部書き出す",
     "importBackup": "バックアップを読みこむ…",
     "backupFileName": "robotblocks-backup.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "ズームイン",
     "zoomOut": "ズームアウト",
     "select": "ブロックをえらぶ",
+    "hideBlocks": "ブロックをかくす",
+    "showBlocks": "ブロックを見せる",
     "blockMenu": "ブロックのメニュー",
     "workspaceMenu": "ワークスペースのメニュー",
     "help": "説明",

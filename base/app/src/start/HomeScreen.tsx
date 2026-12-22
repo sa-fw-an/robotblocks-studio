@@ -1,15 +1,15 @@
 import './home.css';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { Kernel } from '@rbs/kernel';
 import { IconButton, useFocusReturn } from '@rbs/plugin-api';
-import type { Position } from '@rbs/plugin-api';
+import type { Position, Project } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
 import { ExamplesList } from '../window/ExamplesList';
-import type { ExampleProject } from '../window/ExamplesList';
+import type { ExampleProject } from '../window/example-groups';
 import { WindowDialog } from '../window/WindowDialog';
 import { StartBrand } from './StartBrand';
 import { ContinueCard } from './ContinueCard';
@@ -24,16 +24,21 @@ type HomeScreenProps = {
   announcer: Pick<Announcer, 'announce'>;
   examples: readonly ExampleProject[];
   mergeSpot: () => Position;
-  blocksPicture: () => string;
+  blocksPicture: (project?: Project) => string;
   kernel: Pick<Kernel, 'registry' | 'apiFor' | 'plugins'>;
   close: () => void;
+  // Examples shows over Home, at an address of its own.
+  isExamplesOpen: boolean;
+  openExamples: () => void;
+  closeExamples: () => void;
 };
 
 // Examples opens over Home; opening one closes both, so the example is in view.
-function ExamplesOverHome(props: HomeScreenProps & { closeExamples: () => void }): ReactNode {
+function ExamplesOverHome(props: HomeScreenProps): ReactNode {
   const { findText } = props;
   return (
     <WindowDialog
+      className="rbs-examples"
       title={findText('window.examples.title')}
       closeLabel={findText('window.examples.close')}
       close={props.closeExamples}
@@ -51,7 +56,7 @@ function ExamplesOverHome(props: HomeScreenProps & { closeExamples: () => void }
 }
 
 // New project and Examples, then the plugins' tiles.
-function Tiles(props: HomeScreenProps & { openExamples: () => void }): ReactNode {
+function Tiles(props: HomeScreenProps): ReactNode {
   const { findText, close } = props;
   return (
     <div className="rbs-home-tiles">
@@ -61,8 +66,8 @@ function Tiles(props: HomeScreenProps & { openExamples: () => void }): ReactNode
         about={findText('window.start.newProjectAbout')}
         isMain
         press={() => {
-          void props.projectStorage.newProject();
-          close();
+          // Home closes on the new project, so its address is the new project's.
+          void props.projectStorage.newProject().then(close);
         }}
       />
       <HomeTile
@@ -92,9 +97,7 @@ function useHomeFocus() {
 }
 
 // The page's parts, top to bottom: the title, Continue, the tiles and My projects.
-function HomePage(
-  props: HomeScreenProps & { titleId: string; openExamples: () => void },
-): ReactNode {
+function HomePage(props: HomeScreenProps & { titleId: string }): ReactNode {
   const { findText, close } = props;
   const page = useHomeFocus();
   return (
@@ -102,12 +105,12 @@ function HomePage(
       <h1 id={props.titleId}>{findText('window.start.homeTitle')}</h1>
       <ContinueCard {...props} continueProject={close} />
       <Tiles {...props} />
-      <h2>{findText('window.start.myProjects')}</h2>
       <ProjectCards
         storage={props.projectStorage}
         findText={findText}
         announcer={props.announcer}
         plugins={props.kernel.plugins.map(({ info }) => info)}
+        blocksPicture={props.blocksPicture}
         onOpened={close}
       />
     </div>
@@ -119,7 +122,6 @@ function HomePage(
 export function HomeScreen(props: HomeScreenProps): ReactNode {
   const { findText, close } = props;
   const titleId = useId();
-  const [isExamplesOpen, setIsExamplesOpen] = useState(false);
   function closeOnEscape(event: KeyboardEvent): void {
     // A dialog over Home closes on its own Escape, and marks the key as used.
     if (event.key !== 'Escape' || event.defaultPrevented) return;
@@ -138,21 +140,8 @@ export function HomeScreen(props: HomeScreenProps): ReactNode {
         <StartBrand findText={findText} />
         <IconButton icon="close" label={findText('window.start.closeHome')} onClick={close} />
       </div>
-      <HomePage
-        {...props}
-        titleId={titleId}
-        openExamples={() => {
-          setIsExamplesOpen(true);
-        }}
-      />
-      {isExamplesOpen && (
-        <ExamplesOverHome
-          {...props}
-          closeExamples={() => {
-            setIsExamplesOpen(false);
-          }}
-        />
-      )}
+      <HomePage {...props} titleId={titleId} />
+      {props.isExamplesOpen && <ExamplesOverHome {...props} />}
     </div>
   );
 }

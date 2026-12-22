@@ -117,7 +117,7 @@
     "id": "plugin:music",
     "kind": "plugin",
     "title": "Music",
-    "text": "Notes, rests, pitch, tempo, meter, key, instrument and volume. Its blocks: accent, accidental, arpeggio, backward, bar count, beat count, beat factor, chord, chorus, scalar step down, scalar step up, crescendo, current interval, current meter, current mode, current pitch, decrescendo, define mode, change in pitch, distortion, dot, doubly, duplicate, instrument, note value, pitch, flat ♭, free time, glide, harmonic, hertz, instrument volume for, instrument volume, interval, interval number, invert, current key, master tempo, scale steps between, semitones between, mode length, movable do, multiply note value, neighbour, note count, note in seconds, note value, sum note values, note, notes played, nth modal pitch, number to octave, number to pitch, on every beat do, on every note do, on strong beat, on weak beat do, phaser, pickup, pitch as, pitch number, pitch to hertz, pitch, random solfège, ratio interval, transpose by ratio, rest, rhythm, scalar change in pitch, scalar interval, scalar transpose, scale degree, semitone interval, semitone neighbour, set default instrument, set instrument volume, set instrument, set key, set master volume, set meter, set octave, set pan, set pitch number offset, set temperament, set tempo, set volume, sharp ♯, show staff, simple tuplet, skip notes, slur factor, slur, staccato factor, staccato, scalar step, swing, temperament length, tempo for, tempo, tie, semitone transpose, tremolo, tuplet, vibrato, master volume, wait beats, whole notes played, y to pitch."
+    "text": "Notes, rests, pitch, tempo, meter, key, instrument and volume. Its blocks: accent, accidental, arpeggio, backward, bar count, beat count, beat factor, chord note, chord, chorus, scalar step down, scalar step up, crescendo, current interval, current meter, current mode, current pitch, decrescendo, define chord, define mode, change in pitch, distortion, dot, doubly, duplicate, instrument, note value, pitch, flat ♭, free time, glide, harmonic, hertz, instrument volume for, instrument volume, interval, interval number, invert, current key, master tempo, scale steps between, semitones between, mode length, movable do, multiply note value, neighbour, note count, note in seconds, note value, sum note values, note, notes played, nth modal pitch, number to octave, number to pitch, on every beat do, on every note do, on strong beat, on weak beat do, phaser, pickup, pitch as, pitch number, pitch to hertz, pitch, random solfège, ratio interval, transpose by ratio, relative pitch, rest, rhythm, scalar change in pitch, scalar interval, scalar transpose, scale degree, semitone interval, semitone neighbour, set default instrument, set instrument volume, set instrument, set key, set master volume, set meter, set octave, set pan, set pitch number offset, set temperament, set tempo, set volume, sharp ♯, show staff, simple tuplet, skip notes, slur factor, slur, staccato factor, staccato, scalar step, swing, temperament length, tempo for, tempo, tie, semitone transpose, tremolo, tuplet, vibrato, master volume, wait beats, whole notes played, y to pitch."
   },
   {
     "id": "plugin:music-keyboard",
@@ -219,7 +219,7 @@
     "id": "plugin:timbre",
     "kind": "plugin",
     "title": "Timbre",
-    "text": "Design your own instrument from a synth, an envelope and filters, then play it with set instrument. Its blocks: AM synth, duo synth, envelope, filter, FM synth, oscillator, partial, timbre."
+    "text": "Design your own instrument from a synth, an envelope and filters, then play it with set instrument. Its blocks: AM synth, duo synth, envelope, filter, FM synth, oscillator, partial, timbre, weighted partials."
   },
   {
     "id": "plugin:turtle",
@@ -1176,6 +1176,12 @@
     "text": "Block: beat factor (full name music.beat-factor). Palette: Meter, in the Music plugin. How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
   },
   {
+    "id": "block:music.chord-note",
+    "kind": "block",
+    "title": "chord note",
+    "text": "Block: chord note (full name music.chord-note). Palette: Intervals, in the Music plugin. Slots: scale steps, semitones. Inside define chord: one note of the chord, this many scale steps and semitones above its root, or below it when less than 0."
+  },
+  {
     "id": "block:music.chord",
     "kind": "block",
     "title": "chord",
@@ -1234,6 +1240,12 @@
     "kind": "block",
     "title": "decrescendo",
     "text": "Block: decrescendo (full name music.decrescendo). Palette: Volume, in the Music plugin. Slots: change. It holds other blocks inside it. Each note inside is this much softer than the one before. Afterwards the volume goes back."
+  },
+  {
+    "id": "block:music.define-chord",
+    "kind": "block",
+    "title": "define chord",
+    "text": "Block: define chord (full name music.define-chord). Palette: Intervals, in the Music plugin. Slots: name. It holds other blocks inside it. Makes a chord from the chord notes inside, by name. Use the name in chord or arpeggio."
   },
   {
     "id": "block:music.define-mode",
@@ -1528,6 +1540,12 @@
     "kind": "block",
     "title": "transpose by ratio",
     "text": "Block: transpose by ratio (full name music.ratio-transpose). Palette: Pitch, in the Music plugin. Slots: ratio. It holds other blocks inside it. Multiplies the hertz of every pitch inside by this ratio: 2 is an octave up, 1.5 a pure fifth."
+  },
+  {
+    "id": "block:music.relative-pitch",
+    "kind": "block",
+    "title": "relative pitch",
+    "text": "Block: relative pitch (full name music.relative-pitch). Palette: Pitch, in the Music plugin. Slots: name, octave. A pitch in the octave nearest the last note, so do after sol 4 plays do 5. Next is one octave above that and previous one below."
   },
   {
     "id": "block:music.rest",
@@ -2103,7 +2121,7 @@
     "id": "block:timbre.fm-synth",
     "kind": "block",
     "title": "FM synth",
-    "text": "Block: FM synth (full name timbre.fm-synth). Palette: , in the Timbre plugin. Slots: modulation index. Inside a timbre block: the instrument is a frequency modulator, one wave changing the pitch of another."
+    "text": "Block: FM synth (full name timbre.fm-synth). Palette: , in the Timbre plugin. Slots: modulation index, harmonicity. Inside a timbre block: the instrument is a frequency modulator, one wave changing the pitch of another."
   },
   {
     "id": "block:timbre.oscillator",
@@ -2115,13 +2133,19 @@
     "id": "block:timbre.partial",
     "kind": "block",
     "title": "partial",
-    "text": "Block: partial (full name timbre.partial). Palette: , in the Timbre plugin. Slots: weight. Inside a timbre block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+    "text": "Block: partial (full name timbre.partial). Palette: , in the Timbre plugin. Slots: weight. Inside a timbre or weighted partials block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
   },
   {
     "id": "block:timbre.timbre",
     "kind": "block",
     "title": "timbre",
     "text": "Block: timbre (full name timbre.timbre). Palette: , in the Timbre plugin. Slots: name. It holds other blocks inside it. Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument."
+  },
+  {
+    "id": "block:timbre.weighted-partials",
+    "kind": "block",
+    "title": "weighted partials",
+    "text": "Block: weighted partials (full name timbre.weighted-partials). Palette: , in the Timbre plugin. It holds other blocks inside it. Plays the notes inside on a synth made from the partials you put before them: each partial says how loud the next harmonic is. Recorded instruments keep their own sound."
   },
   {
     "id": "block:turtle.arc",

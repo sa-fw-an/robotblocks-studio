@@ -38,6 +38,13 @@
     "hiddenFifths": "लपलेले पाचवे",
     "hiddenOctaves": "लपलेले सप्तक"
   },
+  "intervals": {
+    "caption": "सर्वांत खालच्या सुरापासून अंतर",
+    "notes": "सूर",
+    "interval": "अंतर",
+    "semitones": "सेमीटोन",
+    "withOctaves": "{interval}, जास्त सप्तके: {octaves}"
+  },
   "toolLine": "चालताना मूल्ये बदलताना पाहा",
   "play": "वाजवा",
   "statusLine": {

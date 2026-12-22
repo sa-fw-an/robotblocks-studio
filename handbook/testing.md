@@ -113,13 +113,16 @@ Some tests compare a run with a saved `.trace` file in `apps/studio/tests/`. If 
 
 ## e2e tests
 
-e2e tests open the built app in Google Chrome with Playwright: a desktop window, plus a touch phone for the `touch-` tests. CI doesn't run them, because GitHub's Linux machines differ from people's computers. Run them before each release, and after a change to touch, layout or sound. You need Google Chrome installed. Build first:
+e2e tests open the built app in Google Chrome with Playwright: a desktop window, plus a touch phone for the `touch-` tests. CI runs only a few of them, because GitHub's Linux machines differ from people's computers. Run them all before each release, and after a change to touch, layout or sound. You need Google Chrome installed. Build first:
 
 ```sh
 pnpm build
 pnpm test:e2e                                       # all of them
+pnpm test:e2e:smoke                                 # the few that CI runs
 pnpm exec playwright test apps/studio/e2e/my.test.ts  # one file
 ```
+
+The smoke test is named after "plug it in and see if it smokes": it only shows that the app opens, edits, draws, saves and works offline. Its files are listed in `test:e2e:smoke` in `package.json`. Keep it to a few minutes, and leave out sound, touch and anything that measures speed.
 
 Use the helpers in `apps/studio/e2e/app-page.ts` (`openApp`, `pickPreset`) and `apps/studio/e2e/open-project-page.ts` (`openExample`). Each `*-page.ts` file there holds the helpers for one part of the app. Find things by role and name, the way a screen reader does:
 

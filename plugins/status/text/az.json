@@ -38,6 +38,34 @@
     "hiddenFifths": "gizli kvintalar",
     "hiddenOctaves": "gizli oktavalar"
   },
+  "intervals": {
+    "caption": "Ən aşağı notdan intervallar",
+    "notes": "Notlar",
+    "interval": "İnterval",
+    "semitones": "Yarımton",
+    "withOctaves": "{interval}, əlavə oktava: {octaves}",
+    "names": {
+      "unison": "prima",
+      "minor2": "kiçik sekunda",
+      "major2": "böyük sekunda",
+      "augmented2": "artırılmış sekunda",
+      "minor3": "kiçik tersiya",
+      "major3": "böyük tersiya",
+      "diminished4": "əskildilmiş kvarta",
+      "perfect4": "xalis kvarta",
+      "augmented4": "artırılmış kvarta",
+      "tritone": "triton",
+      "diminished5": "əskildilmiş kvinta",
+      "perfect5": "xalis kvinta",
+      "augmented5": "artırılmış kvinta",
+      "minor6": "kiçik seksta",
+      "major6": "böyük seksta",
+      "diminished7": "əskildilmiş septima",
+      "minor7": "kiçik septima",
+      "major7": "böyük septima",
+      "octave": "oktava"
+    }
+  },
   "toolLine": "İşləyərkən dəyərlərin dəyişməsini izlə",
   "play": "Səsləndir",
   "statusLine": {

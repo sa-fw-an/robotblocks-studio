@@ -3,6 +3,7 @@
   "description": "Frag eine KI zu deinem Projekt: ein Tipp, wenn dein Programm schiefgeht, eine Melodie aus ein paar Wörtern oder ein Gespräch über das, was du gemacht hast. Braucht den gemeinsamen Server mit eingerichtetem KI-Teil.",
   "tools": {
     "ask": "Fragen",
+    "askButton": "KI fragen",
     "askLine": "Antworten zu diesem Projekt"
   },
   "modes": {
@@ -15,10 +16,18 @@
     "helper": {
       "hint": "Gib mir einen Tipp",
       "explain": "Erklär mein Projekt",
-      "fix": "Repariere es"
+      "fix": "Repariere es",
+      "firstTune": "Mach eine kurze Melodie für den Anfang",
+      "firstDrawing": "Zeichne eine bunte Form",
+      "ideas": "Was kann ich hier machen?",
+      "beat": "Füge meiner Melodie einen Schlagzeugrhythmus hinzu",
+      "drawing": "Mach meine Zeichnung bunter",
+      "next": "Was könnte ich als Nächstes hinzufügen?"
     },
     "tune": {
-      "happy": "Mach eine fröhliche Melodie"
+      "happy": "Mach eine fröhliche Melodie",
+      "calm": "Mach eine langsame, ruhige Melodie",
+      "parts": "Mach eine Melodie mit zwei Stimmen"
     }
   },
   "debugger": {
@@ -80,12 +89,17 @@
       "2": "Was hast du zuerst ausprobiert?"
     },
     "closing": "Danke, dass du über deine Arbeit gesprochen hast.",
-    "closingNext": "Danke, dass du über deine Arbeit gesprochen hast. Nächstes Mal willst du: {nextStep}"
+    "closingNext": "Danke, dass du über deine Arbeit gesprochen hast. Nächstes Mal willst du: {nextStep}",
+    "kept": "Zusammenfassung deines letzten Gesprächs",
+    "keptNote": "Sie bleibt in diesem Projekt. Wer das Projekt bekommt, kann sie lesen.",
+    "removeKept": "Zusammenfassung entfernen"
   },
   "status": {
     "checking": "Server wird geprüft…",
     "asking": "Denke nach…",
-    "stillWorking": "Ich arbeite noch daran. Eine lange Antwort kann ein paar Minuten dauern."
+    "stillWorking": "Ich arbeite noch daran. Eine lange Antwort kann ein paar Minuten dauern.",
+    "slow": "Das dauert länger als sonst. Du kannst weiter warten oder auf Anhalten drücken.",
+    "verySlow": "Seit über 2 Minuten keine Antwort. Du kannst weiter warten oder anhalten und es später noch einmal versuchen."
   },
   "problems": {
     "noAnswer": "Der Server hat nicht geantwortet. Prüfe, ob er läuft, und versuch es noch einmal.",
@@ -112,7 +126,11 @@
     "note": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
     "save": "Den Chat speichern",
     "showBlocks": "Diese Blöcke im Arbeitsplatz zeigen",
-    "learnMore": "Mehr erfahren"
+    "learnMore": "Mehr erfahren",
+    "stop": "Antwort anhalten",
+    "stopped": "Du hast diese Antwort angehalten.",
+    "tryAgain": "Noch einmal versuchen",
+    "edit": "Nachricht bearbeiten"
   },
   "put": {
     "where": "Wohin soll es?",
@@ -120,5 +138,9 @@
     "add": "Als neuen Blockstapel hinzufügen",
     "cancel": "Abbrechen",
     "done": "In deinem Projekt. Rückgängig nimmt es zurück."
+  },
+  "edits": {
+    "keepSummary": "Zusammenfassung behalten",
+    "removeSummary": "Zusammenfassung entfernen"
   }
 }

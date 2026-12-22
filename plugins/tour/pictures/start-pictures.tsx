@@ -12,7 +12,7 @@ const BLOCK_SHAPE =
   'M2.5 4.5a2 2 0 0 1 2-2h4l2 2.5h5l2-2.5h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-14l-2 2.5h-5l-2-2.5h-4a2 2 0 0 1-2-2Z';
 
 /** A palette's small block in its own colour, as the rail and the picker draw it. */
-export function FamilyShape(props: { className: string; colorName: string }): ReactNode {
+function FamilyShape(props: { className: string; colorName: string }): ReactNode {
   const colors = blockColors(props.colorName);
   return (
     <svg

@@ -1,6 +1,7 @@
 /* The Live score. Colours come only from the theme's CSS variables. */
 
 .live-score {
+  flex-shrink: 1;
   height: 100%;
 }
 

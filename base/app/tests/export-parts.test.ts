@@ -25,6 +25,8 @@ const NAMED: ExporterDefinition = {
   run: () => Promise.resolve('words'),
 };
 
+const UNWATCHED = { showProgress: () => undefined, signal: new AbortController().signal };
+
 async function startPaper() {
   const info = {
     name: 'paper',
@@ -59,16 +61,16 @@ test('an exporter gets the blocks picture and the play-only page of the project 
   const kernel = await startPaper();
   const project = { ...makeToyProject({}, []), title: 'Song' };
 
-  const file = await exportProject(makeParts(kernel, project), 'paper.both', 'Untitled');
+  const file = await exportProject(makeParts(kernel, project), 'paper.both', 'Untitled', UNWATCHED);
 
-  expect(new TextDecoder().decode(file?.bytes)).toBe('<svg>blocks</svg>\n<html>Song</html>');
+  expect(await file?.contents.text()).toBe('<svg>blocks</svg>\n<html>Song</html>');
 });
 
 test('an exporter without a file name names the file after the project title', async () => {
   const kernel = await startPaper();
   const project = { ...makeToyProject({}, []), title: 'Song' };
 
-  const file = await exportProject(makeParts(kernel, project), 'paper.both', 'Untitled');
+  const file = await exportProject(makeParts(kernel, project), 'paper.both', 'Untitled', UNWATCHED);
 
   expect(file?.fileName).toBe('Song.txt');
 });
@@ -77,7 +79,12 @@ test('an exporter that gives a file name names the file with it', async () => {
   const kernel = await startPaper();
   const project = { ...makeToyProject({}, []), title: 'Song' };
 
-  const file = await exportProject(makeParts(kernel, project), 'paper.named', 'Untitled');
+  const file = await exportProject(
+    makeParts(kernel, project),
+    'paper.named',
+    'Untitled',
+    UNWATCHED,
+  );
 
   expect(file?.fileName).toBe('Song for class.txt');
 });

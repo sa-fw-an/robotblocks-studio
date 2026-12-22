@@ -2,12 +2,13 @@
   "name": "@rbs/studio",
   "license": "AGPL-3.0-or-later",
   "private": true,
-  "version": "0.10.0",
+  "version": "0.11.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build -c vite.player.config.ts && vite build && node --env-file-if-exists=.env.local ../../scripts/check-outside-links.ts dist",
     "preview": "vite preview",
+    "example-pictures": "node example-pictures/make-pictures.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p sw"
   },
   "dependencies": {

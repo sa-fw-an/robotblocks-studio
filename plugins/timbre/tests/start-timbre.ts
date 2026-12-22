@@ -32,6 +32,7 @@ function makeFakeSound(): { sound: SoundService; calls: SoundCalls } {
     silence: () => undefined,
     stopInstrument: () => undefined,
     holdNow: () => undefined,
+    bendNow: () => undefined,
     releaseNow: () => undefined,
     playPreview: () => () => undefined,
   };
@@ -81,6 +82,12 @@ export async function startTimbre(project: Project) {
     read: () => shown.project,
     apply: (step) => steps.push(step),
     findSlotValues: () => [],
+  };
+  // The fake run prints nothing, so every plugged block gives nothing.
+  base.engine = {
+    ...base.engine,
+    renderHeadless: () =>
+      Promise.resolve({ bookings: [], messages: [], endReason: 'finished', endTime: 0 }),
   };
   const kernel = await startPlugins({
     catalog: [

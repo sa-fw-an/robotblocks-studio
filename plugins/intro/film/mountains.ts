@@ -16,9 +16,9 @@ export type Background = {
 type Range = { z: number; depth: number; height: number; haze: number; seed: number };
 // Three ranges, each further, taller, bluer and paler, like real distant air.
 const RANGES: readonly Range[] = [
-  { z: -200, depth: 110, height: 42, haze: 0.18, seed: 1.3 },
-  { z: -290, depth: 140, height: 78, haze: 0.38, seed: 4.7 },
-  { z: -420, depth: 170, height: 130, haze: 0.58, seed: 9.1 },
+  { z: -200, depth: 110, height: 42, haze: 0.1, seed: 1.3 },
+  { z: -290, depth: 140, height: 78, haze: 0.2, seed: 4.7 },
+  { z: -420, depth: 170, height: 130, haze: 0.34, seed: 9.1 },
 ];
 const ROCK_COLORS = {
   rock: new THREE.Color(MOUNTAIN.rock),
@@ -45,7 +45,7 @@ function paintRange(geometry: THREE.PlaneGeometry, range: Range): void {
     color.lerp(rock, smoothstep(0.18, 0.4, steep + height * 0.5));
     color.lerp(
       ROCK_COLORS.snow,
-      smoothstep(0.62, 0.72, height) * (1 - smoothstep(0.45, 0.7, steep)),
+      smoothstep(38, 58, position.getY(i)) * (1 - smoothstep(0.45, 0.7, steep)),
     );
     colors.push(color.r, color.g, color.b);
   }

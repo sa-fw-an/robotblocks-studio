@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'lego-scanner.title',
   description: 'lego-scanner.description',
-  icon: 'camera',
+  icon: 'scanBlock',
   needs: ['tools', 'music', 'sound', 'logic'],
   optionalNeeds: ['camera'],
   group: 'tools',

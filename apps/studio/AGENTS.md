@@ -8,11 +8,14 @@ These add to the rules in the root [AGENTS.md](../../AGENTS.md). How-to pages: [
 
 | Path | What |
 |---|---|
+| `index.html`, `src/splash.css` | the page, and the logo and name it shows until the app has loaded |
 | `src/start-base.ts` | creates the Kernel, Program and Engine and wires them together |
 | `src/catalog.ts` | finds every `plugins/*/plugin.ts` by itself |
 | `src/app/` | starts the App layer: settings, languages, the plugin set |
 | `src/presets/` | the preset cards shown on first run |
-| `examples/` | the example projects, as plain project JSON, listed in `examples/examples.json` |
+| `examples/` | the example projects, as plain project JSON, listed in `examples/examples.json` with their group |
+| `examples/pictures/` | the picture on each example's card, drawn by `pnpm --filter @rbs/studio example-pictures`. Run it again with the file's name when you add or change an example |
+| `example-pictures/` | the script that draws them: it runs each example in a browser |
 | `sw/` | the offline service worker |
 | `tests/` | whole-app tests: real plugins, real engine, no screen |
 | `e2e/` | Playwright tests in a real browser |
@@ -29,4 +32,4 @@ These add to the rules in the root [AGENTS.md](../../AGENTS.md). How-to pages: [
 
 - Test a block by running a small project: `tests/projects/*.json` with `startTestBase` from `tests/test-base.ts`. See [testing.md](../../handbook/testing.md#run-a-block-in-the-real-app).
 - A `.trace` file is a saved golden run. If you change one on purpose, say why in the commit message.
-- e2e tests need a build first (`pnpm build`). Lane agents write e2e tests but don't run them. The maintainer runs them before each release; CI doesn't.
+- e2e tests need a build first (`pnpm build`). Lane agents write e2e tests but don't run them. The maintainer runs them all before each release; CI runs only a few (`pnpm test:e2e:smoke`).

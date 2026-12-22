@@ -68,7 +68,13 @@
     "start": "Qallariy",
     "action": "ruway {name}",
     "missing": "Manam {name} sutiyuq ruway kanchu",
-    "dynamic": "Huk ruwaytapas waqyan, sutinqa purichkaptin yupasqa."
+    "dynamic": "Huk ruwaytapas waqyan, sutinqa purichkaptin yupasqa.",
+    "zoom": {
+      "label": "Qhawaypa sayaynin",
+      "out": "Zoom Out nisqa",
+      "in": "Zoom In nisqa",
+      "reset": "{percent}, sapa kuti sayayninman kutiy"
+    }
   },
   "stop": "Sayachiy",
   "step": "Huk puriy",

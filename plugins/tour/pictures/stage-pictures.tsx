@@ -64,9 +64,9 @@ const TURTLE_PLACES: Record<Mark, { x: number; y: number; heading: number }> = {
   wrap: { x: -91, y: 68, heading: 72 },
 };
 
-type StageButton = 'grid' | 'wrap' | 'clear' | 'minimize' | 'maximize';
+type StageButton = 'view' | 'clear' | 'minimize' | 'maximize';
 
-/** The stage window: its header with the stage's Grid, Wrap and Clear, then minimize and maximize, and what the
+/** The stage window: its header with the stage's View and Clear, then minimize and maximize, and what the
     stage shows below. The buttons a slide is about are lit. */
 function StageCard(props: {
   find: Find;
@@ -78,8 +78,7 @@ function StageCard(props: {
   return (
     <div className="tour-stage">
       <CardHeaderPicture icon="stage" title={word(find, 'stage')}>
-        <PictureButton find={find} icon="grid" words="grid" isLit={lit.includes('grid')} />
-        <PictureButton find={find} icon="wrapEdges" words="wrap" isLit={lit.includes('wrap')} />
+        <PictureButton find={find} icon="eye" words="view" isLit={lit.includes('view')} />
         <PictureButton find={find} icon="eraser" words="clear" isLit={lit.includes('clear')} />
         <PictureButton
           find={find}
@@ -141,11 +140,9 @@ export function StageAndTray({ find, look }: BlockStageProps): ReactNode {
   );
 }
 
-/** The stage with Grid, Wrap and Clear lit, a grid behind the drawing and a line that wrapped round its edges. */
+/** The stage with View and Clear lit, a grid behind the drawing and a line that wrapped round its edges. */
 export function StageButtons({ find, look }: BlockStageProps): ReactNode {
-  return (
-    <StageWithTurtle find={find} look={look} mark="wrap" hasGrid lit={['grid', 'wrap', 'clear']} />
-  );
+  return <StageWithTurtle find={find} look={look} mark="wrap" hasGrid lit={['view', 'clear']} />;
 }
 
 /** The finished tour: the Start stack, and what it drew. */

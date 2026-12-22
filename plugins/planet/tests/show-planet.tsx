@@ -1,11 +1,14 @@
 import { act, render } from '@testing-library/react';
-import type { PlainValue, Project } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { BaseParts } from '@rbs/kernel';
+import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { vi } from 'vitest';
 import type { SavePointsRestoreService } from '../../save-points/services';
+import type { FeatureCheck } from '../../server-check/services';
 import { findPlanet } from '../planet-state';
 import type { Shown } from '../planet-state';
 import { PlanetPiece } from '../tools/planet-piece';
-import { startPlanet } from './start-planet';
+import { makeCheck, startPlanet } from './start-planet';
 
 /** The server address the tests' server-check says Planet is on at. */
 export const ADDRESS = 'http://localhost:8787';
@@ -64,7 +67,7 @@ export function fakeServer(answers: Record<string, Answer>): Call[] {
 }
 
 /** A project with this id, as the app holds it. */
-function projectWithId(id: string): Project {
+export function projectWithId(id: string): Project {
   const project = { format: 1, id, title: 'My tune', created: '', modified: '', app: '' };
   return {
     ...project,
@@ -77,38 +80,75 @@ function projectWithId(id: string): Project {
   };
 }
 
-type ShowOptions = { shown?: Shown; restore?: SavePointsRestoreService };
+type ShowOptions = {
+  shown?: Shown;
+  restore?: SavePointsRestoreService;
+  check?: FeatureCheck;
+  // How the app reads and draws a project that is not open.
+  files?: Partial<BaseParts['files']>;
+  // Whether the person answers Merge when a file opens.
+  isMerged?: boolean;
+};
 
-/** Starts Planet with project `p1` open and shows its piece view at `shown`. Opening a file opens `p2`, as the app does.
- * How it works counts as seen, so it doesn't open over the page. */
-export async function showPlanet({ shown = 'explore', restore }: ShowOptions = {}) {
-  let openProject = projectWithId('p1');
-  const opener = vi.fn(() => {
-    openProject = projectWithId('p2');
-    return Promise.resolve(true);
-  });
-  const notify = vi.fn();
-  const kernel = await startPlanet(
-    { isOn: true, address: ADDRESS },
-    {
-      files: {
-        saveFile: () => Promise.resolve(SAVE_BYTES),
-        readFile: vi.fn(),
-        openProject: opener,
-      },
-      program: { read: () => openProject, apply: vi.fn(), findSlotValues: () => [] },
-      notify,
-    },
-    restore,
-  );
-  const api = kernel.apiFor('planet');
+const PLANET_ON: FeatureCheck = { isOn: true, address: ADDRESS };
+
+// How it works counts as seen, so it doesn't open over the page.
+function drawAt(api: PluginApi, shown: Shown) {
   const planet = findPlanet(api);
   planet.remember((memory) => ({ ...memory, hasSeenTutorial: true }));
   render(<PlanetPiece api={api} />);
   act(() => {
     planet.show(shown);
   });
-  return { api, planet, openProject: opener, notify };
+  return planet;
+}
+
+// Opening a file, as the app does it: the open project keeps its id, and only Replace sends the message.
+function makeOpener(open: Project, isMerged: boolean) {
+  const app: { open: Project; tellReplaced?: (id: string) => void } = { open };
+  const opener = vi.fn(() => {
+    app.open = { ...app.open };
+    if (!isMerged) app.tellReplaced?.(app.open.id);
+    return Promise.resolve(true);
+  });
+  return { app, opener };
+}
+
+/** Starts Planet with project `p1` open and shows its piece view at `shown`. */
+export async function showPlanet({
+  shown = 'explore',
+  restore,
+  check = PLANET_ON,
+  files,
+  isMerged = false,
+}: ShowOptions = {}) {
+  const { app, opener } = makeOpener(projectWithId('p1'), isMerged);
+  const [notify, announce, openSettings] = [vi.fn(), vi.fn(), vi.fn()];
+  const planetCheck = makeCheck(check);
+  const kernel = await startPlanet(
+    planetCheck,
+    {
+      files: {
+        ...makeBaseStandIns().files,
+        saveFile: () => Promise.resolve(SAVE_BYTES),
+        readFile: vi.fn(),
+        openProject: opener,
+        ...files,
+      },
+      program: { read: () => app.open, apply: vi.fn(), findSlotValues: () => [] },
+      notify,
+      announce,
+      tools: { ...makeBaseStandIns().tools, openSettings },
+    },
+    restore,
+  );
+  app.tellReplaced = (id) => {
+    kernel.messages.send('app.projectReplaced', { id });
+  };
+  const api = kernel.apiFor('planet');
+  const planet = drawAt(api, shown);
+  const changeCheck = planetCheck.change;
+  return { api, planet, openProject: opener, notify, announce, openSettings, changeCheck };
 }
 
 /** What Planet keeps in this browser's local storage now. */

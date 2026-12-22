@@ -160,6 +160,18 @@ test('a scroll that moves the button closes the list, so it never drifts away fr
   expect(document.querySelector('[role="listbox"]')).toBeNull();
 });
 
+test("on a phone a button that moves leaves the list open, as it sits at the screen's bottom", () => {
+  const button = showDropdown();
+  document.body.dataset.phoneView = 'blocks';
+  openWithKey(button);
+  Object.defineProperty(button, 'getBoundingClientRect', { value: () => new DOMRect(0, -40) });
+
+  scrollThePage();
+  delete document.body.dataset.phoneView;
+
+  expect(document.querySelector('[role="listbox"]')).not.toBeNull();
+});
+
 test('typing letters finds the option whose words start with them', () => {
   const list = openWithKey(showDropdown());
 

@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, PluginContents, ToolWindow } from '@rbs/plugin-api';
+import type { PlainValue, PluginContents, ThreadStatus, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import contents from '../main';
 import { OscilloscopeView } from '../oscilloscope-view';
@@ -32,6 +32,13 @@ function findEnglish(fullKey: string): string {
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
+// A running thread whose turtle's pen has a hue of its own: 10 for turtle 1, 30 for turtle 3.
+function threadWithPen(id: number): ThreadStatus {
+  const penColor = { hue: id * 10, shade: 50, grey: 100 };
+  const stack = `s${String(id)}`;
+  return { id, name: '', stack, home: stack, time: 0, fields: { 'turtle.penColor': penColor } };
+}
+
 // Shows the tool with a stand-in scope that counts how often the waves are read. These threads have sounded.
 async function showOscilloscope(threads: number[] = [1], hasStart = true) {
   const reads = { count: 0, plays: 0 };
@@ -50,15 +57,21 @@ async function showOscilloscope(threads: number[] = [1], hasStart = true) {
       return Promise.resolve(hasStart);
     },
   };
+  base.engine = { ...base.engine, listThreads: () => threads.map(threadWithPen) };
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       standIn('tools'),
+      standIn('stage', (api) => {
+        api.services.provide('stage.picture', {
+          colorToCss: ({ hue }: { hue: number }) => `hue ${String(hue)}`,
+        });
+      }),
       standIn('sound', (api) => {
         api.services.provide('sound.scope', scope);
       }),
     ],
-    chosen: [info.name],
+    chosen: [info.name, 'stage'],
     base,
     reportError: (error) => {
       throw error;
@@ -66,6 +79,11 @@ async function showOscilloscope(threads: number[] = [1], hasStart = true) {
   });
   render(<OscilloscopeView api={kernel.apiFor('oscilloscope')} toolWindow={TOOL_WINDOW} />);
   return reads;
+}
+
+function pickTurtles(name: string): void {
+  fireEvent.click(screen.getByRole('button', { name: /Turtles to show/ }));
+  fireEvent.click(screen.getByRole('option', { name }));
 }
 
 function waitFrames(): void {
@@ -129,6 +147,52 @@ const BLANK_CONTEXT = {
   lineTo: () => undefined,
   stroke: () => undefined,
 };
+
+test('picking a turtle shows its wave alone, and All turtles shows every wave again', async () => {
+  vi.useFakeTimers();
+  await showOscilloscope([1, 3]);
+  waitFrames();
+
+  pickTurtles('Turtle 3');
+  expect(screen.getAllByRole('img').map((wave) => wave.getAttribute('aria-label'))).toEqual([
+    "The wave of turtle 3's sound now",
+  ]);
+
+  pickTurtles('All turtles');
+  expect(screen.getAllByRole('img')).toHaveLength(2);
+});
+
+test('with one turtle sounding there is no list to pick from', async () => {
+  vi.useFakeTimers();
+  await showOscilloscope([1]);
+
+  waitFrames();
+
+  expect(screen.queryByRole('button', { name: /Turtles to show/ })).toBeNull();
+});
+
+test('each wave is drawn in its own turtle’s pen colour', async () => {
+  vi.useFakeTimers();
+  const strokes: string[] = [];
+  const context = {
+    ...BLANK_CONTEXT,
+    strokeStyle: '',
+    stroke() {
+      strokes.push(this.strokeStyle);
+    },
+  };
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+    context as unknown as CanvasRenderingContext2D,
+  );
+  await showOscilloscope([1, 3]);
+
+  // The first frames find the turtles, and the next draw them.
+  waitFrames();
+  waitFrames();
+
+  expect(strokes).toContain('hue 10');
+  expect(strokes).toContain('hue 30');
+});
 
 test('paused, the tool draws the waves once on each zoom, reading the theme colours once for all', async () => {
   vi.useFakeTimers();

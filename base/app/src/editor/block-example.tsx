@@ -25,45 +25,37 @@ function listShownBlocks(editor: BlockEditor): Set<string> {
   );
 }
 
-// Like a template, an example shows only while every block it uses is on and shown.
-function findShownExample(editor: BlockEditor, fullName: string): TemplateBlock | undefined {
-  const example = editor.findLook(fullName)?.definition.example;
-  if (example === undefined) return undefined;
+/** Whether the palettes show every block a stack uses. Like a template, an example can be taken out only then. */
+export function isStackShown(editor: BlockEditor, stack: TemplateBlock): boolean {
   const shown = listShownBlocks(editor);
-  const isShown = listTemplateBlocks(example).every((block) => shown.has(block.name));
-  return isShown ? example : undefined;
+  return listTemplateBlocks(stack).every((block) => shown.has(block.name));
 }
 
-// Laid out once to draw; a drag or a tap each make their own new blocks, with new ids.
-function useExampleLayout(editor: BlockEditor, example: TemplateBlock | undefined) {
+/** A stack laid out once to draw; a drag or a tap each make their own new blocks, with new ids. Undefined while a block it uses is off. */
+export function useStackLayout(editor: BlockEditor, example: TemplateBlock) {
   return useMemo(() => {
-    if (example === undefined) return undefined;
     const project = editor.source.read();
     const moving = stackToMoving(editor.registry, project, example);
     return moving === undefined ? undefined : editor.layoutMoving(project, moving);
   }, [editor, example]);
 }
 
-type BlockExampleProps = {
+type ExampleStackProps = {
   editor: BlockEditor;
-  // The full name of the block whose example this is.
-  fullName: string;
+  example: TemplateBlock;
+  // What the example is for, like a block's label, for screen readers.
+  name: string;
   // The help around the example makes way once its blocks are taken out, so the drop spot shows.
   onTakenOut: () => void;
 };
 
-/** A block's example in its help: a small stack to drag out, or tap to add, as one edit step. */
-export function BlockExample({ editor, fullName, onTakenOut }: BlockExampleProps): ReactNode {
-  const example = findShownExample(editor, fullName);
-  const layout = useExampleLayout(editor, example);
+/** A small stack to drag out, or tap to add, as one edit step. */
+export function ExampleStack({ editor, example, name, onTakenOut }: ExampleStackProps): ReactNode {
+  const layout = useStackLayout(editor, example);
   const scale = useStore(editor.workspace, (state) => state.blockScale);
-  const makeMoving = () =>
-    example === undefined
-      ? undefined
-      : stackToMoving(editor.registry, editor.source.read(), example);
+  const makeMoving = () => stackToMoving(editor.registry, editor.source.read(), example);
   const press = usePaletteRowPress(editor, makeMoving, onTakenOut);
   if (layout === undefined) return null;
-  const label = editor.findLook(fullName)?.text.label ?? fullName;
   return (
     <div className="rbs-block-example">
       <span className="rbs-block-example-title">{editor.findText('editor.example.title')}</span>
@@ -74,11 +66,27 @@ export function BlockExample({ editor, fullName, onTakenOut }: BlockExampleProps
         </span>
         <span className="rbs-block-example-name">
           {fillWords(editor.findText('editor.example.add'), {
-            block: label,
+            block: name,
             words: stackWords(layout),
           })}
         </span>
       </button>
     </div>
   );
+}
+
+type BlockExampleProps = {
+  editor: BlockEditor;
+  // The full name of the block whose example this is.
+  fullName: string;
+  onTakenOut: () => void;
+};
+
+/** A block's example in its help, while the palettes show its blocks. */
+export function BlockExample({ editor, fullName, onTakenOut }: BlockExampleProps): ReactNode {
+  const look = editor.findLook(fullName);
+  const example = look?.definition.example;
+  if (example === undefined || !isStackShown(editor, example)) return null;
+  const name = look?.text.label ?? fullName;
+  return <ExampleStack editor={editor} example={example} name={name} onTakenOut={onTakenOut} />;
 }

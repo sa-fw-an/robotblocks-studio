@@ -2,6 +2,8 @@ import { useId, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { fillWords } from '../window/language-files';
+import { DAYS_KEPT } from './deleted-projects';
 import type { ProjectSummary } from './project-store';
 
 export type ProjectRowProps = {
@@ -57,8 +59,8 @@ function RenameForm(props: {
   );
 }
 
-// Delete can't be undone, so it is drawn in the error colour and Cancel takes the focus.
-function DeleteDialog(props: {
+/** Asks before a project is deleted. It is drawn in the error colour and Cancel takes the focus. */
+export function DeleteDialog(props: {
   title: string;
   findText: FindText;
   onDone: (isDeleting: boolean) => void;
@@ -81,13 +83,14 @@ function DeleteDialog(props: {
         },
       }}
     >
-      <p>{props.findText('storage.deleteQuestion')}</p>
+      <p>{fillWords(props.findText('storage.deleteQuestion'), { days: DAYS_KEPT })}</p>
     </DialogBox>
   );
 }
 
-// The button's name is its own word plus the project's title, like "Rename My song", for screen readers.
-function ActionButton(props: { label: string; titleId: string; onClick: () => void }) {
+/** A button in a project's row. */
+// Its name is its own word plus the project's title, like "Rename My song", for screen readers.
+export function ActionButton(props: { label: string; titleId: string; onClick: () => void }) {
   const ownId = useId();
   return (
     <button

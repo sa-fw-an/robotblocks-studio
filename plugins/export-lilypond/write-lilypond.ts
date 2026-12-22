@@ -13,7 +13,9 @@ import type {
 } from '../score/services';
 import { isDrumPart, lineNames } from './lilypond-drums';
 import type { LilypondOptions } from './lilypond-score';
-import { DEFAULT_OPTIONS, lilypondString, partIdentifier, scoreBlock } from './lilypond-score';
+import { verseWords } from './lilypond-lyrics';
+import { lilypondString, partIdentifier } from './lilypond-names';
+import { DEFAULT_OPTIONS, scoreBlock } from './lilypond-score';
 
 const LILYPOND_VERSION = '2.24.0';
 // LilyPond's plain `c` is C3; each ' goes an octave up and each , an octave down.
@@ -232,8 +234,9 @@ export function writeLilypond(
     '',
     ...headerBlock(score, options),
   ];
-  const parts = score.parts.map((part, index) =>
+  const parts = score.parts.flatMap((part, index) => [
     partMusic(part, index, index === 0 ? score.tempo : undefined, meterNumbers),
-  );
+    ...verseWords(part, index),
+  ]);
   return `${[header.join('\n'), ...parts, scoreBlock(score.parts, options)].join('\n\n')}\n`;
 }

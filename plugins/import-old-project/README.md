@@ -27,7 +27,7 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 
 - **A plain rule** (`logic-rules.ts`, `art-rules.ts`, `music-rules.ts`, `sound-rules.ts`,
   `more-rules.ts`): our block's name, a slot for each argument and a mouth for each clamp. Literal
-  blocks (numbers, words, solfège, drum, noise, instrument, chord, temperament, filter and wave
+  blocks (numbers, words, solfège, East Indian pitch names, drum, noise, instrument, chord, temperament, filter and wave
   names, colours) become slot values (`old-values.ts`): `sol♯` is `sol#`, `kick drum` is `kick`,
   `noise2` is `brown-noise`, `dominant 7th` is `dominant-seventh`, `just intonation` is `just`. A
   chord name the old app didn't know played its default chord, so it becomes `major`. A divide of
@@ -35,7 +35,8 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   know, so a fixed drum name our kit lacks, like a text `box` in a drum block, becomes `kick`
   (`unknown-drums.ts`). A drum name worked out while running stays as it is.
 - **A special rule** (`special-blocks.ts` and the files it gathers) where one block needs more:
-  pitch (with octaves worked out while running, scale degrees with a sharp or flat, and "rest"),
+  pitch (with octaves worked out while running, an octave of `current`, `next` or `previous` as our
+  `relative-pitch`, scale degrees with a sharp or flat, and "rest"),
   rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box or a turtle
   value, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
   end fill (our fill holder), print of a grid (our grid or staff), set key worked out while running,
@@ -47,7 +48,8 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   placeholder). Also the interval blocks (`interval-blocks.ts`): "doubly" before an augmented or
   diminished interval name adds or takes away a semitone, as the old block did, and doubles
   anything else; an interval name in ratio interval plays its pure ratio, like 3/2 for a perfect 5;
-  invert's pitch from a name and an octave; and the two measure blocks, which measure from the first
+  a chord or arpeggio of the custom chord gets our `define-chord`, with its steps, just before it
+  (`custom-chord.ts`); invert's pitch from a name and an octave; and the two measure blocks, which measure from the first
   typed pitch inside to the last (anything else inside stays a placeholder). And the tool blocks
   (`tool-blocks.ts`, `media-blocks.ts`): temperament becomes our Temperament tool holding a set
   temperament of its name and its first pitch, and the sampler's custom sample becomes the sample
@@ -88,6 +90,11 @@ blocks work this way on purpose:
 - **Translucency over 100** stops at 100 here; the old app wrapped round to 0.
 - **An arc with a negative radius** turns the block red here.
 - **The old hidden "set synth volume" holder** has no holder here, so it stays a placeholder.
+- **The old weighted partials** played a note an octave or more too high when a partial after the first
+  weighed 1. Ours keeps the written pitch.
+- **The `current` octave** of a pitch 4 or 5 semitones from the last note was sometimes the farther
+  one, like mi after do going down to mi 3. Ours is always the nearest. A
+  scale degree with such an octave word stays a placeholder.
 - **The old debugger block** paused only in slow or step mode; our breakpoint pauses on any run.
 - **The old note value blocks of a turtle** gave 4 for a quarter note in some cases and 1/4 in
   others; ours always gives the note value, 1/4.

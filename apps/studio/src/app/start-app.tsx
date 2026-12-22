@@ -12,6 +12,7 @@ import {
   makeOpenReport,
   makeToolStore,
   readBaseSettings,
+  readProjectInAddress,
   showDueVisuals,
   watchInstallOffer,
 } from '@rbs/app';
@@ -24,13 +25,14 @@ import {
 } from '@rbs/app/storage';
 import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
-import { choosePlugins } from '@rbs/kernel';
+import { choosePlugins, keepPluginsOff, listReplaceKeepers } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
 import type { PlainValue } from '@rbs/plugin-api';
 import { catalog } from '../catalog';
 import { presetValuesByFullName } from '../joined-settings';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { readCustomPresets, readPresetChoice } from '../presets/preset-choice';
+import { findFirstBlocks } from '../presets/first-blocks';
 import { DEFAULT_PRESET_ID, findPreset } from '../presets/shipped-presets';
 import { APP_VERSION, startBase } from '../start-base';
 import type { Base } from '../start-base';
@@ -73,11 +75,16 @@ function connectRunSource(base: Base, pluginSet: PluginSet) {
   return run;
 }
 
+function firstBlocksFor({ base, preset }: PluginSetView) {
+  const pluginsOn = base.kernel.plugins.map(({ info }) => info.name);
+  return findFirstBlocks(preset.id, pluginsOn);
+}
+
 // Storage opens the last project once, before the window draws, so it never flashes an empty one.
 async function startStorage(
   base: Base,
   opened: Opened,
-  parts: Pick<AppParts, 'source' | 'otherTab'>,
+  parts: Pick<AppParts, 'source' | 'otherTab'> & { setNow: () => PluginSetView },
 ) {
   const storage = startProjectStorage({
     database: opened.database,
@@ -89,15 +96,17 @@ async function startStorage(
       parts.otherTab.show();
     },
     messages: base.kernel.messages,
+    replaceKeepers: () => listReplaceKeepers(parts.setNow().base.kernel.registry),
+    firstBlocks: () => firstBlocksFor(parts.setNow()),
   });
-  await storage.openLastProject();
+  await storage.openLastProject(readProjectInAddress());
   base.setStorage({
     saveFile: () => storage.saveFile(),
     readFile: (bytes) => storage.readFile(bytes),
   });
   void keepLoadedFilesOffline();
   // At start, before any edit, no undo step can still need a file the projects no longer use.
-  void storage.cleanUpUnusedFiles();
+  void storage.cleanUp();
   return storage;
 }
 
@@ -111,7 +120,11 @@ function startPluginSet(
     userSettings: storedSettings,
     // The rebuild stops the run itself; waiting changes are saved first.
     beforeRebuild: () => storage.flush(),
-    afterRebuild: () => void keepLoadedFilesOffline(),
+    afterRebuild: () => {
+      // A project nobody has changed yet starts again with blocks that suit the new set.
+      void storage.giveFirstBlocks();
+      void keepLoadedFilesOffline();
+    },
   });
 }
 
@@ -144,9 +157,13 @@ async function startParts(
   // Made before storage opens the last project, so they hear what that open finds.
   const openReport = makeOpenReport(base.kernel.messages);
   const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
-  const storage = await startStorage(base, opened, { source, otherTab });
+  // Storage starts before the plugin set, so until then the first set is the one in use.
+  const late: { pluginSet?: PluginSet } = {};
+  const setNow = () => late.pluginSet?.read() ?? first;
+  const storage = await startStorage(base, opened, { source, otherTab, setNow });
   const storedSettings = keepUserSettings(storage.appStorage, storedValues);
   const pluginSet = startPluginSet(first, storage, storedSettings);
+  late.pluginSet = pluginSet;
   return {
     pluginSet,
     source,
@@ -214,6 +231,7 @@ function startFirstBase(
     openTool: early.toolStore.open,
     showBlock: early.toolStore.showBlock,
     showPalette: early.toolStore.showPalette,
+    openSettings: early.toolStore.openSettings,
     assets: makeAssetStore(database),
     reportError: (error) => {
       window.reportError(error);
@@ -232,7 +250,8 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const storedValues = await readUserSettings(database);
   const choice = readPresetChoice(storedValues);
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(storedValues));
-  const first = { preset, changes: choice.changes };
+  const infos = catalog.map((entry) => entry.info);
+  const first = { preset, changes: keepPluginsOff(infos, preset, choice.changes) };
   // Made before the base, so plugins can speak, notify and open tools from their start.
   const announcer = makeAnnouncer();
   const notifications = makeNotificationStore(announcer);

@@ -14,7 +14,8 @@ const WORDS_FILES = import.meta.glob<PlainObject>(
   { eager: true, import: 'default' },
 );
 
-const MARK = /\{\w+\}/g;
+// A mark for a value, like `{name}`, or for another text key's words, like `{window.play}`.
+const MARK = /\{[\w.-]+\}/g;
 // Spanish and Arabic must have every key. Another language may lack a new key for a while: it falls back to English.
 const COMPLETE_LANGUAGES = ['es', 'ar'];
 

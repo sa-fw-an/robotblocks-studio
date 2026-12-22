@@ -53,7 +53,7 @@ function useKeptRulers(toolWindow: ToolWindow, setup: Ruler[]) {
     const kept = toolWindow.savedWork ?? upgradeOldRulers(toolWindow.saved, toolWindow.openedFrom);
     return { rulers: restoreRulers(kept, setup), history: [] };
   });
-  // Only a change is kept: opening the tool is none, and only the newest 20 kept works stay.
+  // Only a change is kept: opening the tool is none.
   const keepState = (next: RulerState) => {
     setState(next);
     if (next.rulers !== state.rulers) toolWindow.saveWork(rulersToSave(next.rulers));
@@ -71,7 +71,6 @@ export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
   // Unsaved work is told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const save = (makeStep: MakeStep, madeWords: string) => {
     saveRulers(api, state.rulers, openedFrom, makeStep);
-    toolWindow.setUnsavedWork(false);
     setMade({ rulers: state.rulers, words: madeWords });
   };
   return {
@@ -81,14 +80,12 @@ export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
     canUndo: state.history.length > 0,
     editRuler: (index: number, change: (ruler: Ruler) => Ruler) => {
       keepState(changeRuler(state, index, change));
-      toolWindow.setUnsavedWork(true);
     },
     undo: () => {
       keepState(undoChange(state));
     },
     clear: () => {
       keepState({ rulers: setup, history: [...state.history, state.rulers] });
-      toolWindow.setUnsavedWork(true);
     },
     saveRhythms: () => {
       save(makeRhythmsStep, 'madeRhythms');

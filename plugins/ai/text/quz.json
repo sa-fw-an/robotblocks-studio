@@ -3,6 +3,7 @@
   "description": "Proyectoykimanta huk IAta tapuy: programayki pantaptin yanapa yuyay, pisi simikunamanta ruwasqa taki, utaq ruwasqaykimanta rimanakuy. Rakinakusqa servidorta munan, IA rakinwan allichasqata.",
   "tools": {
     "ask": "Tapuy",
+    "askButton": "IA-ta tapuy",
     "askLine": "Kay proyectomanta kutichiykuna"
   },
   "modes": {
@@ -15,10 +16,18 @@
     "helper": {
       "hint": "Huk yanapa yuyayta quway",
       "explain": "Proyectoyta sut’ichay",
-      "fix": "Allichay"
+      "fix": "Allichay",
+      "firstTune": "Qallarinapaq huk pisi takita ruway",
+      "firstDrawing": "Huk llimp'isapa siq'ita siq'iy",
+      "ideas": "¿Imatataq kaypi ruwayman?",
+      "beat": "Takiyman wankar t'uhyayta yapay",
+      "drawing": "Siq'iyta aswan llimp'isapata ruway",
+      "next": "¿Imatataq kunan yapayman?"
     },
     "tune": {
-      "happy": "Kusisqa takita ruway"
+      "happy": "Kusisqa takita ruway",
+      "calm": "Huk allillamanta, thak takita ruway",
+      "parts": "Huk iskay t'aqayuq takita ruway"
     }
   },
   "debugger": {
@@ -85,7 +94,9 @@
   "status": {
     "checking": "Servidorta qhawachkan…",
     "asking": "Yuyaymanachkan…",
-    "stillWorking": "Llamk'achkanin. Hatun kutichiyqa wakin minutokunata unanmanmi."
+    "stillWorking": "Llamk'achkanin. Hatun kutichiyqa wakin minutokunata unanmanmi.",
+    "slow": "Kayqa aswan unaymi. Suyallaytam atinki, mana chayqa Sayachiyta ñit'iy.",
+    "verySlow": "2 minutomanta aswanña mana kutichiy kanchu. Suyallaytam atinki, mana chayqa sayachispa qhipaman yapa kallpachakuy."
   },
   "problems": {
     "noAnswer": "Servidorqa mana kutichirqanchu. Purichkanchus chayta qhaway, chaymanta kaqmanta ruwariy.",
@@ -112,7 +123,11 @@
     "note": "Tapuy churasqan llapanqa huk puriylla. Paskayqa kutichinmi.",
     "save": "Rimanakuyta waqaychay",
     "showBlocks": "Kay bloquekunata llamkana pampapi rikuchiy",
-    "learnMore": "Aswanta yachay"
+    "learnMore": "Aswanta yachay",
+    "stop": "Kutichiyta sayachiy",
+    "stopped": "Kay kutichiyta sayachinki.",
+    "tryAgain": "Yapa kallpachakuy",
+    "edit": "Willayta allinchay"
   },
   "put": {
     "where": "Maymantaq rinan?",

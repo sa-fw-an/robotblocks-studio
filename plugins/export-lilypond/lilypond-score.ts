@@ -1,5 +1,7 @@
 import type { ScorePart } from '../score/services';
 import { drumStaffSettings, isDrumPart } from './lilypond-drums';
+import { lyricStaffs, sungMusic, verseCount } from './lilypond-lyrics';
+import { lilypondString, partIdentifier } from './lilypond-names';
 
 /** What the user can choose for a LilyPond file: header words, whether it plays as MIDI, and whether each pitch part gets a guitar tablature staff too. An empty title is the score's title and an empty tagline is the usual one; other empty words are left out. */
 export type LilypondOptions = {
@@ -32,40 +34,18 @@ const CLEF_NAMES: Record<ScorePart['clef'], string> = {
   percussion: 'percussion',
   'percussion-line': 'percussion',
 };
-const DIGIT_WORDS = [
-  'Zero',
-  'One',
-  'Two',
-  'Three',
-  'Four',
-  'Five',
-  'Six',
-  'Seven',
-  'Eight',
-  'Nine',
-];
-
-/** Text as a LilyPond string: inside one only \ and " are special. */
-export function lilypondString(text: string): string {
-  return `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
-}
-
-/** A name LilyPond accepts for a part: letters only, so `part12` is `partOneTwo`. */
-export function partIdentifier(index: number): string {
-  return `part${String(index + 1).replace(/\d/g, (digit) => DIGIT_WORDS[Number(digit)] ?? '')}`;
-}
 
 // The clef is set on the staff, not in the part's music, so the tablature staff can show the same
 // music under its own tab clef.
-function staffLine(part: ScorePart, index: number): string {
+function staffLines(part: ScorePart, index: number): string[] {
   const staff = isDrumPart(part) ? 'DrumStaff' : 'Staff';
   const name = part.name === '' ? [] : [`instrumentName = ${lilypondString(part.name)}`];
   const settings = [...name, ...(isDrumPart(part) ? drumStaffSettings(part) : [])];
   const withBlock = settings.length === 0 ? '' : `\\with { ${settings.join(' ')} } `;
-  const music = isDrumPart(part)
-    ? `\\${partIdentifier(index)}`
-    : `{ \\clef "${CLEF_NAMES[part.clef]}" \\${partIdentifier(index)} }`;
-  return `    \\new ${staff} ${withBlock}${music}`;
+  const partMusic = `\\${partIdentifier(index)}`;
+  const pitched = verseCount(part) === 0 ? partMusic : sungMusic(index);
+  const music = isDrumPart(part) ? partMusic : `{ \\clef "${CLEF_NAMES[part.clef]}" ${pitched} }`;
+  return [`    \\new ${staff} ${withBlock}${music}`, ...lyricStaffs(part, index)];
 }
 
 // One tablature staff under the others, with a voice for each pitch part. A tablature staff can't
@@ -85,7 +65,7 @@ export function scoreBlock(parts: readonly ScorePart[], options: LilypondOptions
   const lines = [
     '\\score {',
     '  <<',
-    ...parts.map(staffLine),
+    ...parts.flatMap(staffLines),
     ...(options.includesTablature ? tablatureStaff(parts) : []),
     '  >>',
     '  \\layout { }',

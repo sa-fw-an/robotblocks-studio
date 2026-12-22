@@ -9,8 +9,12 @@
   "settings": {},
   "pluginData": {},
   "assets": [],
-  "stacks": [{ "top": "s1", "x": 40, "y": 2400 }],
+  "stacks": [
+    { "top": "near", "x": 40, "y": 40 },
+    { "top": "s1", "x": 40, "y": 2400 }
+  ],
   "blocks": {
+    "near": { "name": "logic.start", "slots": { "name": "" } },
     "s1": { "name": "logic.start", "slots": { "name": "" }, "inside": { "do": "a1" } },
     "a1": { "name": "logic.case", "slots": { "value": 1 } }
   }

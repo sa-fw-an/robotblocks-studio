@@ -57,11 +57,22 @@ function callerAddressOf(request: IncomingMessage, trustsProxy: boolean): string
   return request.socket.remoteAddress ?? '';
 }
 
+// Aborts when the connection closes. After a sent answer that changes nothing.
+function hangUpSignal(response: ServerResponse): AbortSignal {
+  const hangUp = new AbortController();
+  response.on('close', () => {
+    hangUp.abort();
+  });
+  return hangUp.signal;
+}
+
 async function answerRoute(
   request: IncomingMessage,
+  response: ServerResponse,
   handler: Handler,
   trustsProxy: boolean,
 ): Promise<Reply> {
+  const hungUp = hangUpSignal(response);
   const body = await readJsonBody(request);
   if (body.kind === 'bad-json') return BAD_JSON;
   if (body.kind === 'too-big') return TOO_BIG;
@@ -69,6 +80,7 @@ async function answerRoute(
     url: new URL(request.url ?? '/', 'http://localhost'),
     body: body.kind === 'json' ? body.value : undefined,
     callerAddress: callerAddressOf(request, trustsProxy),
+    hungUp,
   });
 }
 
@@ -113,8 +125,9 @@ function answerOwnRoutes(routes: Routes, trustsProxy: boolean): RequestHandler {
       next();
       return;
     }
-    answerRoute(request, handler, trustsProxy).then((reply) => {
-      sendReply(request, response, reply);
+    answerRoute(request, response, handler, trustsProxy).then((reply) => {
+      // A caller that hung up gets no answer.
+      if (!response.destroyed) sendReply(request, response, reply);
     }, next);
   };
 }

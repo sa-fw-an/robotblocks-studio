@@ -1,23 +1,19 @@
-import { useState } from 'react';
+import './examples.css';
+import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { ToolChoices } from '@rbs/plugin-api';
 import type { Position } from '@rbs/plugin-api';
 import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import type { ProjectStorage, ReadAssetFile } from '../storage/index';
+import type { ProjectStorage } from '../storage/index';
 import { openAsChosen } from '../storage/open-choice';
 import { useOpening } from '../storage/use-opening';
 import { EmptyState } from './EmptyState';
+import { GROUP_CHOICES, sortIntoSections } from './example-groups';
+import type { ExampleProject, GroupChoice } from './example-groups';
+import { ExampleCards } from './ExampleCards';
 import { ListSearch } from './ListSearch';
-import { hasSearch, inWordOrder } from './word-order';
-
-/** A project the app offers as an example: its title, whether some of its blocks are missing, and its file. */
-export type ExampleProject = {
-  title: string;
-  hasMissingBlocks: boolean;
-  read: () => Promise<string>;
-  readAssetFile: ReadAssetFile;
-};
 
 type ExamplesListProps = {
   examples: readonly ExampleProject[];
@@ -72,40 +68,67 @@ function useExampleOpen(props: ExamplesListProps) {
   return { isOpening, problem, open, dialogs };
 }
 
-/** The examples, as buttons, A to Z, under a search box. Picking one opens a copy of it as a new project, or merges it in. */
-export function ExamplesList(props: ExamplesListProps): ReactNode {
-  const { examples, findText } = props;
-  const { isOpening, problem, open, dialogs } = useExampleOpen(props);
-  const [search, setSearch] = useState('');
-  const shown = inWordOrder(examples, (example) => example.title).filter((example) =>
-    hasSearch(example.title, search),
-  );
+type ExamplesBarProps = {
+  findText: FindText;
+  search: string;
+  setSearch: (search: string) => void;
+  group: GroupChoice;
+  setGroup: (group: GroupChoice) => void;
+};
+
+// The search box and the group choices, which stay on top while the cards scroll.
+function ExamplesBar({ findText, search, setSearch, group, setGroup }: ExamplesBarProps) {
+  const bar = useRef<HTMLDivElement>(null);
+  // Another group starts from its first card, however far down the last one was read.
+  function showGroup(value: string): void {
+    setGroup(GROUP_CHOICES.find((choice) => choice === value) ?? 'all');
+    bar.current?.closest('.rbs-dialog-body')?.scrollTo({ top: 0 });
+  }
   return (
-    <>
-      <p>{findText('window.examples.intro')}</p>
-      <p>{problem}</p>
+    <div ref={bar} className="rbs-examples-bar">
       <ListSearch
         label={findText('window.examples.search')}
         search={search}
         setSearch={setSearch}
       />
-      {shown.length === 0 && (
-        <EmptyState icon="book" words={findText('window.examples.noMatches')} />
+      <ToolChoices
+        label={findText('window.examples.show')}
+        choices={GROUP_CHOICES.map((value) => ({
+          value,
+          label: findText(`window.examples.groups.${value}`),
+        }))}
+        chosen={group}
+        onChoose={showGroup}
+      />
+    </div>
+  );
+}
+
+/** The examples as picture cards under a search box, one group at a time or all. Picking one opens a copy of it, or merges it in. */
+export function ExamplesList(props: ExamplesListProps): ReactNode {
+  const { examples, findText } = props;
+  const { isOpening, problem, open, dialogs } = useExampleOpen(props);
+  const [search, setSearch] = useState('');
+  const [group, setGroup] = useState<GroupChoice>('all');
+  const sections = sortIntoSections(examples, group, search);
+  return (
+    <>
+      <p>{findText('window.examples.intro')}</p>
+      <p>{problem}</p>
+      <ExamplesBar {...{ findText, search, setSearch, group, setGroup }} />
+      {sections.length === 0 && (
+        <EmptyState icon="examples" words={findText('window.examples.noMatches')} />
       )}
-      <ul className="rbs-examples">
-        {shown.map((example) => (
-          <li key={example.title}>
-            <button type="button" disabled={isOpening} onClick={() => void open(example)}>
-              <span>{example.title}</span>
-              {example.hasMissingBlocks && (
-                <span className="rbs-examples-missing">
-                  {findText('window.examples.missingBlocks')}
-                </span>
-              )}
-            </button>
-          </li>
-        ))}
-      </ul>
+      {sections.map(({ name, shown }) => (
+        <ExampleCards
+          key={name}
+          title={findText(`window.examples.groups.${name}`)}
+          examples={shown}
+          findText={findText}
+          isOpening={isOpening}
+          open={(example) => void open(example)}
+        />
+      ))}
       {dialogs}
     </>
   );

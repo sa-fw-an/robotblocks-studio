@@ -3,7 +3,7 @@ import type { BlockCtx, BlockId, Fraction, MayPause, Signal } from '@rbs/plugin-
 import { waitThroughNote } from './beat-hooks';
 import { bookSounds, sendNotePlayed } from './book-note';
 import musicMemory from './memory';
-import type { MusicThreadMemory, NoteBeingBuilt, PlannedNote } from './memory';
+import type { MusicThreadMemory, NoteBeingBuilt, NoteMoves, PlannedNote } from './memory';
 import { lengthBeforeSwing, noteLength } from './note-length';
 import { arpeggioParts, isSkipped, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
@@ -64,9 +64,17 @@ function* soundThroughNote(player: Player, note: PlannedNote): MayPause<void> {
   thread.lastSounded = { semitones, end: note.end };
 }
 
+// Gives the moves made since the last note a number, and says when they happen.
+function takeMoves(player: Player, start: number, end: number): NoteMoves {
+  const thread = player.ctx.memory(musicMemory);
+  thread.notesBuilt += 1;
+  // A counted note never plays, so the moves made around it wait for the note that does.
+  if (!thread.isCounting) player.hearers.tellBuilt(player.ctx, thread.notesBuilt);
+  return { note: thread.notesBuilt, start, end };
+}
+
 // Inside a tie or tuplet, notes are only collected; it books them when its mouth ends.
-// `movesEnd` is when the whole note the blocks built ends, to share out its moves; null once they are shared out.
-function* playPlanned(player: Player, note: PlannedNote, movesEnd: number | null): MayPause<void> {
+function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   if (thread.tied !== null) {
     thread.tied.push(note);
@@ -77,7 +85,7 @@ function* playPlanned(player: Player, note: PlannedNote, movesEnd: number | null
   bookSounds(player, note, [], isSilent);
   sendNotePlayed(player, note, isSilent);
   // After the note hearers, so a turtle shows it plays where the note starts, before it books the note's moves.
-  if (movesEnd !== null) player.hearers.tellTimes(player.ctx, note.start, movesEnd);
+  for (const moves of note.moves) player.hearers.tellTimes(player.ctx, moves);
   thread.lastNoteValue = note.noteValue;
   yield* soundThroughNote(player, note);
 }
@@ -101,8 +109,9 @@ export function* playNote(player: Player, built: NoteBeingBuilt): MayPause<void>
     const heard = isSkipped(thread) ? silenced(chordPart) : chordPart;
     const note = planNote(player, heard);
     // Each part of an arpeggio is as long as the first, so the moves inside share all of them.
-    const movesEnd = index === 0 ? note.start + (note.end - note.start) * parts.length : null;
-    yield* playPlanned(player, note, movesEnd);
+    const movesEnd = note.start + (note.end - note.start) * parts.length;
+    const moves = index === 0 ? [takeMoves(player, note.start, movesEnd)] : [];
+    yield* playPlanned(player, { ...note, moves });
   }
 }
 
@@ -114,7 +123,8 @@ export function* playSecondsNote(
 ): MayPause<void> {
   rememberPitch(player.ctx.memory(musicMemory), built);
   const note = planSecondsNote(player, built, seconds);
-  yield* playPlanned(player, note, note.end);
+  const moves = [takeMoves(player, note.start, note.end)];
+  yield* playPlanned(player, { ...note, moves });
 }
 
 /** Waits for a note value as a rest does, but says nothing played. Inside a tie, it is a rest. */
@@ -122,7 +132,7 @@ export function* waitNoteValue(player: Player, value: Fraction): MayPause<void> 
   const thread = player.ctx.memory(musicMemory);
   const note = planNote(player, emptyNote(value, player.ctx.block));
   if (thread.tied !== null) {
-    thread.tied.push(note);
+    thread.tied.push({ ...note, moves: [takeMoves(player, note.start, note.end)] });
     return;
   }
   yield* waitThroughNote(player.ctx, note);
@@ -143,13 +153,18 @@ export function* addToNote(player: Player, add: (note: NoteBeingBuilt) => void):
 /** Plays the notes a `tie` or `tuplet` collected: books them all, then says each played at its time. */
 export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[]): MayPause<void> {
   const isSilent = isThreadSilent(player.ctx);
+  // Moves made after the last note happen as it ends. They are taken before an action a beat starts can add its own.
+  const lastMoves = takeMoves(player, player.ctx.now(), player.ctx.now());
   for (const [index, note] of notes.entries()) {
     bookSounds(player, note, notes.slice(index + 1), isSilent);
   }
   for (const note of notes) {
     yield* player.ctx.waitUntil(note.start);
     sendNotePlayed(player, note, isThreadSilent(player.ctx));
+    for (const moves of note.moves) player.hearers.tellTimes(player.ctx, moves);
     player.ctx.memory(musicMemory).lastNoteValue = note.noteValue;
     yield* soundThroughNote(player, note);
   }
+  const end = player.ctx.now();
+  player.hearers.tellTimes(player.ctx, { ...lastMoves, start: end, end });
 }

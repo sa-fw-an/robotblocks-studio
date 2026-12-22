@@ -8,7 +8,9 @@ import {
   SAVE_BYTES,
   fakeServer,
   showPlanet,
+  storeMemory,
   storedMemory,
+  TRACKED,
 } from './show-planet';
 
 afterEach(() => {
@@ -93,12 +95,17 @@ test('the viewer has one way back to the list, All projects, and it closes the v
   expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
 });
 
+const REMIXED = {
+  ...LIST,
+  '/fork': {
+    repoName: 'fork-rain',
+    key: 'k2',
+    projectData: btoa(encodeURIComponent(JSON.stringify(SAVE_BASE64))),
+  },
+};
+
 test('Remix makes a copy that is mine, opens it, and tracks it with credit to the original', async () => {
-  const encoded = btoa(encodeURIComponent(JSON.stringify(SAVE_BASE64)));
-  const calls = fakeServer({
-    ...LIST,
-    '/fork': { repoName: 'fork-rain', key: 'k2', projectData: encoded },
-  });
+  const calls = fakeServer(REMIXED);
   const { openProject } = await showPlanet();
 
   fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
@@ -115,9 +122,68 @@ test('Remix makes a copy that is mine, opens it, and tracks it with credit to th
       {
         repoName: 'fork-rain',
         ownerKey: 'k2',
-        project: 'p2',
+        project: 'p1',
         remixedFrom: { repoName: 'rain-song', title: 'Rain song' },
       },
+    ],
+  });
+});
+
+test('a Remix merged into the open project is mine, but does not track that project', async () => {
+  fakeServer(REMIXED);
+  const { openProject } = await showPlanet({ isMerged: true });
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
+
+  await vi.waitFor(() => {
+    expect(openProject).toHaveBeenCalled();
+    expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'fork-rain', project: null }] });
+  });
+});
+
+const OPENABLE = { ...LIST, '/getProjectData': { content: SAVE_BASE64 } };
+
+test("opening someone else's project in place of mine stops tracking it, so no moment goes to my repo", async () => {
+  storeMemory({ mine: [TRACKED] });
+  fakeServer(OPENABLE);
+  const { notify } = await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(notify).toHaveBeenCalled();
+  });
+  expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'my-tune', project: null }] });
+});
+
+test("merging someone else's project into mine keeps tracking mine", async () => {
+  storeMemory({ mine: [TRACKED] });
+  fakeServer(OPENABLE);
+  const { notify } = await showPlanet({ isMerged: true });
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(notify).toHaveBeenCalled();
+  });
+  expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'my-tune', project: 'p1' }] });
+});
+
+test('opening my own project tracks it again, in place of the one that was open', async () => {
+  const rain = { ...TRACKED, repoName: 'rain-song', title: 'Rain song', project: null };
+  storeMemory({ mine: [TRACKED, rain] });
+  fakeServer(OPENABLE);
+  const { notify } = await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(notify).toHaveBeenCalled();
+  });
+  expect(storedMemory()).toMatchObject({
+    mine: [
+      { repoName: 'rain-song', project: 'p1' },
+      { repoName: 'my-tune', project: null },
     ],
   });
 });
@@ -169,4 +235,16 @@ test('a project with a picture shows the one Planet keeps', async () => {
   const picture = await screen.findByRole('img', { name: 'The stage of “Rain song”' });
 
   expect(picture.getAttribute('src')).toBe('blob:picture');
+});
+
+test('opening a project closes Planet, so its blocks show', async () => {
+  fakeServer({ ...LIST, '/getProjectData': { content: SAVE_BASE64 } });
+  const { planet, notify } = await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(planet.readShown()).toBe('nothing');
+  });
+  expect(notify).toHaveBeenCalledWith(expect.objectContaining({ words: 'Opened.' }));
 });

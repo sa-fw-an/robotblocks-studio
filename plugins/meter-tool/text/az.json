@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: güclü zərblər {beats}",
     "noStrong": "{sign}: güclü zərb yoxdur",
-    "made": "Metr blokları yaradıldı. Geri al onları geri qaytarır."
+    "made": "Metr blokları yaradıldı. Geri al onları geri qaytarır.",
+    "updated": "Metr blokları yeniləndi. Geri al əvvəlki halına qaytarır."
   },
   "more": "Başqa əməliyyatlar",
   "reset": "Alət blokunun metrinə qayıt",
   "steps": {
     "makeMeter": "Metr blokları yarat"
-  }
+  },
+  "updateBlocks": "Blokları yenilə"
 }

@@ -44,6 +44,9 @@ function makeFakeMusic(happened: string[]): MusicService {
       happened.push(`volume of ${drum} is ${String(volume)}`);
     },
     readPlayed: () => notInThisFake(),
+    readPlayedByStack: () => notInThisFake(),
+    playWithPartials: () => notInThisFake(),
+    addPartial: () => notInThisFake(),
     isSilent: () => notInThisFake(),
   };
 }
@@ -126,6 +129,7 @@ export function makeFakeSound(): { sound: SoundService; record: SoundRecord } {
     silence: notInThisFake,
     stopInstrument: notInThisFake,
     holdNow: notInThisFake,
+    bendNow: notInThisFake,
     releaseNow: notInThisFake,
     playPreview: notInThisFake,
   };

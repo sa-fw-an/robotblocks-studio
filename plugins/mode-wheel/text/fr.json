@@ -99,5 +99,12 @@
     "meantone": "Mésotonique (12 notes)",
     "meantone-third": "Mésotonique au tiers de comma (19 notes)",
     "meantone-quarter": "Mésotonique au quart de comma (21 notes)"
-  }
+  },
+  "ownModes": "Tes modes",
+  "saveOwn": "Enregistrer le mode",
+  "replaceOwn": "Remplacer",
+  "noOwn": "Enregistre un mode ici pour le retrouver dans tous les projets de ce navigateur.",
+  "deleteOwn": "Supprimer {name}",
+  "deletedOwn": "{name} est supprimé.",
+  "putBack": "Le remettre"
 }

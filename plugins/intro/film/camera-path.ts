@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { DRAW_AT, DRAW_SECONDS } from '../film-times';
 import { easeInOut, progress, smoothstep } from './easing';
 import { groundHeight, TURTLE_HILL } from './land';
-import { DRAWING_CENTER } from './turtle-walk';
+import { DRAWING_CENTER } from './logo-drawing';
 
 type Point = [number, number, number];
 /** Where the camera stands and what it looks at. */
@@ -12,21 +12,21 @@ type TurtleAt = (seconds: number) => THREE.Vector3;
 
 // Sun path as [seconds, elevation in degrees, azimuth in degrees]: it sets, night passes, it rises.
 const SUN_KEYS: readonly (readonly number[])[] = [
-  [0, 4, 200],
-  [9, -1, 204],
-  [10.2, -3.5, 204],
-  [12, -3.5, 152],
-  [13, -1.5, 152],
-  [17.5, 6, 152],
-  [22, 9, 152],
+  [0, 4.2, 192],
+  [9, -1, 200],
+  [10.2, -3.5, 200],
+  [12, -3.5, 116],
+  [13, -1.5, 116],
+  [17.5, 9, 112],
+  [22, 14, 108],
 ];
 // How bright the picture is, as [seconds, exposure].
 const EXPOSURE_KEYS: readonly (readonly number[])[] = [
-  [0, 0.64],
-  [9, 0.66],
-  [12, 0.66],
-  [16, 0.58],
-  [22, 0.58],
+  [0, 0.62],
+  [9, 0.7],
+  [12, 0.7],
+  [16, 0.7],
+  [22, 0.72],
 ];
 const MORNING = { at: 13, length: 6 };
 
@@ -46,10 +46,8 @@ const EARLY_SHOTS: readonly ShotKey[] = [
   { at: 9.9, pos: [12, HILL_TOP + 4.5, 22], look: [15, HILL_TOP + 1, 6] },
   CLOSE_UP,
 ];
-// The last, wide shot: the whole world, with room on the left for the title.
-const FINAL: ShotKey = { at: 19.8, pos: [-5, 7.5, 72], look: [-5, 10.5, 0] };
-// A narrow screen sees less across, so the last shot moves right until the drawing fits whole.
-const FINAL_NARROW_SHIFT = 14;
+// The last, wide shot: the blocks on the left, the turtle on its hill on the right, and sky above for the title.
+const FINAL: ShotKey = { at: 19.8, pos: [8, 7.5, 72], look: [8, 10.5, 0] };
 const LEAVE_HILL_SECONDS = 2;
 const PULL_BACK = { at: 15.6, length: 4.2 };
 const DRIFT_SPEED = 0.12;
@@ -179,21 +177,12 @@ function leaveHill(seconds: number, turtleAt: TurtleAt, aspect: number): Shot {
   return between(close, followTurtle(seconds, turtleAt, aspect), amount);
 }
 
-// The last wide shot for a picture of this width over height. A wide screen keeps it as it is.
-function finalShot(aspect: number): Shot {
-  const shot = toShot(FINAL);
-  const shift = FINAL_NARROW_SHIFT * (1 - smoothstep(0.6, 1.3, aspect));
-  shot.pos.x += shift;
-  shot.look.x += shift;
-  return shot;
-}
-
 /** Where the camera is and what it looks at, for any moment of the film, on a picture of this width over
     height. `turtleAt` says where the turtle is at a moment. */
 export function cameraAt(seconds: number, turtleAt: TurtleAt, aspect: number): Shot {
   if (seconds >= PULL_BACK.at) {
     const amount = easeInOut(progress(seconds, PULL_BACK.at, PULL_BACK.length));
-    const shot = between(followTurtle(seconds, turtleAt, aspect), finalShot(aspect), amount);
+    const shot = between(followTurtle(seconds, turtleAt, aspect), toShot(FINAL), amount);
     // The camera keeps drifting a little, so the last frame is never quite still.
     shot.pos.x += (seconds - PULL_BACK.at) * DRIFT_SPEED;
     return shot;

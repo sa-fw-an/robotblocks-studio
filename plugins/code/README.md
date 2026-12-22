@@ -38,8 +38,9 @@ shows its block in the editor. The code can be edited and made back into blocks.
 - **The console** shows what print blocks print and each block that stops with a problem, with
   its code line; pressing such a line shows the block. A new run clears it. Its divider resizes it.
 - **Code map** (a chip beside **Code**): a box per stack, with a line to each action it calls by
-  name; a name no action has is dashed, a name worked out while running is `?`. Pressing a box
-  shows its stack (`code-map.ts`, `code-map-layout.ts`).
+  name; a missing name is dashed, one worked out while running is `?`. A press on a box shows its
+  stack. An action that calls itself gets a `↻` and thicker lines. The search box keeps the stacks of
+  that name and those one call away. Buttons or the wheel with Ctrl/Cmd zoom; a drag moves the view.
 - Lines are coloured by a small reader of words and signs (`code-tokens.ts`).
 
 ## How to write it

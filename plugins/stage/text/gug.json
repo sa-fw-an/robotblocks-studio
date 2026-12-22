@@ -3,6 +3,7 @@
   "description": "Ta’ãngaha, hapykuegua ha kora’aty, ha sa’y.",
   "picture": "Ñehechaukaha ra’ãnga",
   "buttons": {
+    "view": "Jehecha",
     "grid": "Kuadrikula",
     "clear": "Emopotĩ escenario",
     "clearTitle": "¿Emopotĩpa escenario?",

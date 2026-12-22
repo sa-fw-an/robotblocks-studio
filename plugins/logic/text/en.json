@@ -33,200 +33,240 @@
   "repeat": {
     "label": "repeat",
     "slots": { "times": "times" },
-    "help": "Runs the blocks inside again and again, as many times as you say."
+    "help": "Runs the blocks inside again and again, as many times as you say.",
+    "searchWords": "loop, again, times, for"
   },
   "forever": {
     "label": "forever",
-    "help": "Runs the blocks inside again and again, until the program stops."
+    "help": "Runs the blocks inside again and again, until the program stops.",
+    "searchWords": "loop, always, endless, infinite"
   },
   "if": {
     "label": "if",
     "slots": { "test": "test" },
-    "help": "Runs the blocks inside only if the test is yes."
+    "help": "Runs the blocks inside only if the test is yes.",
+    "searchWords": "condition, choice, check, when"
   },
   "if-else": {
     "label": "if",
     "slots": { "test": "test" },
     "mouths": { "then": "then", "else": "else" },
-    "help": "If the test is yes, runs the blocks in 'then'. If not, runs the blocks in 'else'."
+    "help": "If the test is yes, runs the blocks in 'then'. If not, runs the blocks in 'else'.",
+    "searchWords": "condition, choice, otherwise, else"
   },
   "while": {
     "label": "while",
     "slots": { "test": "test" },
-    "help": "Runs the blocks inside again and again, as long as the test is yes."
+    "help": "Runs the blocks inside again and again, as long as the test is yes.",
+    "searchWords": "loop, repeat, as long as"
   },
   "until": {
     "label": "until",
     "slots": { "test": "test" },
-    "help": "Runs the blocks inside again and again, until the test is yes."
+    "help": "Runs the blocks inside again and again, until the test is yes.",
+    "searchWords": "loop, repeat"
   },
   "wait-until": {
     "label": "wait until",
     "slots": { "test": "test" },
-    "help": "Waits until the test is yes, then carries on."
+    "help": "Waits until the test is yes, then carries on.",
+    "searchWords": "pause, hold"
   },
   "switch": {
     "label": "switch",
     "slots": { "value": "value" },
-    "help": "Put 'case' blocks inside. Runs the first case whose value is the same as this value."
+    "help": "Put 'case' blocks inside. Runs the first case whose value is the same as this value.",
+    "searchWords": "choose, choice, select, match"
   },
   "case": {
     "label": "case",
     "slots": { "value": "value" },
-    "help": "Goes inside 'switch'. Runs the blocks inside if this value is the same as the switch's value."
+    "help": "Goes inside 'switch'. Runs the blocks inside if this value is the same as the switch's value.",
+    "searchWords": "choice, option, match"
   },
   "default": {
     "label": "default",
-    "help": "Must be the last block inside 'switch'. Runs the blocks inside if no case above it matched."
+    "help": "Must be the last block inside 'switch'. Runs the blocks inside if no case above it matched.",
+    "searchWords": "otherwise, else"
   },
   "stop": {
     "label": "stop",
-    "help": "Leaves the loop or action it is in. Outside of both, it stops this stack."
+    "help": "Leaves the loop or action it is in. Outside of both, it stops this stack.",
+    "searchWords": "break, end, quit, exit"
   },
   "start": {
     "label": "start",
     "slots": { "name": "name" },
-    "help": "The blocks inside run when you press Play."
+    "help": "The blocks inside run when you press Play.",
+    "searchWords": "begin, play, go, run"
   },
   "action": {
     "label": "action",
     "slots": { "name": "name" },
-    "help": "A named group of blocks. Run it with 'do' or 'calc'."
+    "help": "A named group of blocks. Run it with 'do' or 'calc'.",
+    "searchWords": "function, procedure, define, make"
   },
   "do": {
     "label": "do",
     "slots": { "name": "name", "inputs": "input" },
-    "help": "Runs the action with this name, and gives it these inputs. With no inputs, inside an action, it passes on that action's inputs."
+    "help": "Runs the action with this name, and gives it these inputs. With no inputs, inside an action, it passes on that action's inputs.",
+    "searchWords": "call, run, function, action"
   },
   "calc": {
     "label": "calc",
     "slots": { "name": "name", "inputs": "input" },
-    "help": "Runs the action with this name, and gives back the value it returns."
+    "help": "Runs the action with this name, and gives back the value it returns.",
+    "searchWords": "call, function, action, result"
   },
   "input": {
     "label": "input",
     "slots": { "number": "number" },
-    "help": "One of the inputs given to this action: input 1 is the first."
+    "help": "One of the inputs given to this action: input 1 is the first.",
+    "searchWords": "argument, parameter"
   },
   "return": {
     "label": "return",
     "slots": { "value": "value" },
-    "help": "Ends the action and gives back this value to 'calc'."
+    "help": "Ends the action and gives back this value to 'calc'.",
+    "searchWords": "give back, result, answer"
   },
   "when-i-receive": {
     "label": "when I receive",
     "slots": { "name": "name" },
-    "help": "The blocks inside run each time this name is broadcast."
+    "help": "The blocks inside run each time this name is broadcast.",
+    "searchWords": "event, message, listen, signal"
   },
   "broadcast": {
     "label": "broadcast",
     "slots": { "name": "name" },
-    "help": "Starts every 'when I receive' stack with this name, then carries on straight away."
+    "help": "Starts every 'when I receive' stack with this name, then carries on straight away.",
+    "searchWords": "event, message, send, signal"
   },
   "broadcast-and-wait": {
     "label": "broadcast and wait",
     "slots": { "name": "name" },
-    "help": "Starts every 'when I receive' stack with this name, and waits until they have all finished."
+    "help": "Starts every 'when I receive' stack with this name, and waits until they have all finished.",
+    "searchWords": "event, message, send, signal"
   },
   "listen": {
     "label": "on",
     "slots": { "event": "event", "action": "do" },
-    "help": "From now on, each time this name is broadcast, runs the action as this stack's turtle."
+    "help": "From now on, each time this name is broadcast, runs the action as this stack's turtle.",
+    "searchWords": "event, message, listen, signal"
   },
   "set": {
     "label": "set",
     "slots": { "name": "name", "value": "to" },
-    "help": "Puts a value into a variable."
+    "help": "Puts a value into a variable.",
+    "searchWords": "variable, box, store, save"
   },
   "get": {
     "label": "box",
     "slots": { "name": "name" },
-    "help": "Gives back the value in a variable."
+    "help": "Gives back the value in a variable.",
+    "searchWords": "variable, value, read"
   },
   "change-by": {
     "label": "change",
     "slots": { "name": "name", "by": "by" },
-    "help": "Adds this number to the number in a variable. Use a minus number to take away."
+    "help": "Adds this number to the number in a variable. Use a minus number to take away.",
+    "searchWords": "variable, add, increase, count"
   },
   "plus": {
     "label": "+",
     "slots": { "left": "left", "right": "right" },
-    "help": "Adds two numbers. Fractions stay exact. If either side is a word, it joins them: 'pitch ' + 4 is 'pitch 4'."
+    "help": "Adds two numbers. Fractions stay exact. If either side is a word, it joins them: 'pitch ' + 4 is 'pitch 4'.",
+    "searchWords": "add, plus, sum, join"
   },
   "minus": {
     "label": "−",
     "slots": { "left": "left", "right": "right" },
-    "help": "Takes the right number away from the left one. Fractions stay exact."
+    "help": "Takes the right number away from the left one. Fractions stay exact.",
+    "searchWords": "subtract, minus, take away, difference"
   },
   "times": {
     "label": "×",
     "slots": { "left": "left", "right": "right" },
-    "help": "Multiplies two numbers. Fractions stay exact."
+    "help": "Multiplies two numbers. Fractions stay exact.",
+    "searchWords": "multiply, times, product"
   },
   "divide": {
     "label": "÷",
     "slots": { "left": "left", "right": "right" },
-    "help": "Divides the left number by the right one. Fractions stay exact."
+    "help": "Divides the left number by the right one. Fractions stay exact.",
+    "searchWords": "divide, division, share, quotient"
   },
   "mod": {
     "label": "mod",
     "slots": { "left": "left", "right": "right" },
-    "help": "Gives back what is left over after dividing the left number by the right one."
+    "help": "Gives back what is left over after dividing the left number by the right one.",
+    "searchWords": "remainder, modulo, left over"
   },
   "power": {
     "label": "power",
     "slots": { "left": "number", "right": "power" },
-    "help": "Multiplies a number by itself this many times: 2 to the power 3 is 8."
+    "help": "Multiplies a number by itself this many times: 2 to the power 3 is 8.",
+    "searchWords": "exponent, squared, to the power of"
   },
   "sqrt": {
     "label": "square root",
     "slots": { "value": "number" },
-    "help": "Gives back the number that, multiplied by itself, makes this number."
+    "help": "Gives back the number that, multiplied by itself, makes this number.",
+    "searchWords": "root, sqrt"
   },
   "abs": {
     "label": "abs",
     "slots": { "value": "number" },
-    "help": "Gives back the number without its minus sign."
+    "help": "Gives back the number without its minus sign.",
+    "searchWords": "absolute, positive"
   },
   "negative": {
     "label": "−",
     "slots": { "value": "number" },
-    "help": "Gives back the number with its sign flipped: 5 becomes −5."
+    "help": "Gives back the number with its sign flipped: 5 becomes −5.",
+    "searchWords": "negative, minus, opposite"
   },
   "round-down": {
     "label": "round down",
     "slots": { "value": "number" },
-    "help": "Gives back the whole number at or below this number: 2.5 becomes 2."
+    "help": "Gives back the whole number at or below this number: 2.5 becomes 2.",
+    "searchWords": "floor, whole"
   },
   "round": {
     "label": "round",
     "slots": { "value": "number" },
-    "help": "Gives back the nearest whole number: 2.5 becomes 3 and 2.4 becomes 2."
+    "help": "Gives back the nearest whole number: 2.5 becomes 3 and 2.4 becomes 2.",
+    "searchWords": "nearest, whole"
   },
   "round-up": {
     "label": "round up",
     "slots": { "value": "number" },
-    "help": "Gives back the whole number at or above this number: 2.5 becomes 3."
+    "help": "Gives back the whole number at or above this number: 2.5 becomes 3.",
+    "searchWords": "ceiling, whole"
   },
   "random": {
     "label": "random",
     "slots": { "from": "from", "to": "to" },
-    "help": "Gives back a whole number picked by chance, from the first number to the second."
+    "help": "Gives back a whole number picked by chance, from the first number to the second.",
+    "searchWords": "dice, chance, surprise"
   },
   "one-of": {
     "label": "one of",
     "slots": { "left": "this", "right": "that" },
-    "help": "Gives back one of the two values, picked by chance."
+    "help": "Gives back one of the two values, picked by chance.",
+    "searchWords": "random, choose, pick, coin"
   },
   "distance": {
     "label": "distance",
     "slots": { "x1": "x1", "y1": "y1", "x2": "x2", "y2": "y2" },
-    "help": "Gives back how far apart two points are."
+    "help": "Gives back how far apart two points are.",
+    "searchWords": "length, far"
   },
   "keep-between": {
     "label": "keep between",
     "slots": { "value": "number", "low": "low", "high": "high" },
-    "help": "Gives back the number, but never below low or above high: 15 kept between 0 and 10 is 10. Low and high may be either way round."
+    "help": "Gives back the number, but never below low or above high: 15 kept between 0 and 10 is 10. Low and high may be either way round.",
+    "searchWords": "limit, range, clamp"
   },
   "blend": {
     "label": "blend",
@@ -242,17 +282,20 @@
       "to-low": "to low",
       "to-high": "to high"
     },
-    "help": "Moves a number from one range to another: 5 is halfway from 0 to 10, so it becomes 50, halfway from 0 to 100."
+    "help": "Moves a number from one range to another: 5 is halfway from 0 to 10, so it becomes 50, halfway from 0 to 100.",
+    "searchWords": "map, range, scale"
   },
   "gcd": {
     "label": "gcd",
     "slots": { "left": "left", "right": "right" },
-    "help": "Gives back the biggest whole number that divides both numbers: the gcd of 12 and 18 is 6."
+    "help": "Gives back the biggest whole number that divides both numbers: the gcd of 12 and 18 is 6.",
+    "searchWords": "greatest common divisor"
   },
   "lcm": {
     "label": "lcm",
     "slots": { "left": "left", "right": "right" },
-    "help": "Gives back the smallest whole number that both numbers divide: the lcm of 4 and 6 is 12."
+    "help": "Gives back the smallest whole number that both numbers divide: the lcm of 4 and 6 is 12.",
+    "searchWords": "least common multiple"
   },
   "sin": {
     "label": "sin",
@@ -305,17 +348,20 @@
   "and": {
     "label": "and",
     "slots": { "left": "left", "right": "right" },
-    "help": "Yes if both are yes."
+    "help": "Yes if both are yes.",
+    "searchWords": "both, all"
   },
   "or": {
     "label": "or",
     "slots": { "left": "left", "right": "right" },
-    "help": "Yes if one or both are yes."
+    "help": "Yes if one or both are yes.",
+    "searchWords": "either, any"
   },
   "not": {
     "label": "not",
     "slots": { "value": "value" },
-    "help": "Turns yes into no, and no into yes."
+    "help": "Turns yes into no, and no into yes.",
+    "searchWords": "opposite, isn't"
   },
   "xor": {
     "label": "xor",
@@ -325,71 +371,85 @@
   "equal": {
     "label": "=",
     "slots": { "left": "left", "right": "right" },
-    "help": "Yes if the two values are the same."
+    "help": "Yes if the two values are the same.",
+    "searchWords": "equals, same, is"
   },
   "not-equal": {
     "label": "≠",
     "slots": { "left": "left", "right": "right" },
-    "help": "Yes if the two values are different."
+    "help": "Yes if the two values are different.",
+    "searchWords": "not equal, different"
   },
   "less": {
     "label": "<",
     "slots": { "left": "left", "right": "right" },
-    "help": "Yes if the left number is less than the right one."
+    "help": "Yes if the left number is less than the right one.",
+    "searchWords": "less than, smaller, under"
   },
   "more": {
     "label": ">",
     "slots": { "left": "left", "right": "right" },
-    "help": "Yes if the left number is more than the right one."
+    "help": "Yes if the left number is more than the right one.",
+    "searchWords": "greater than, more than, bigger, over"
   },
   "at-most": {
     "label": "≤",
     "slots": { "left": "left", "right": "right" },
-    "help": "Yes if the left number is less than or the same as the right one."
+    "help": "Yes if the left number is less than or the same as the right one.",
+    "searchWords": "less than or equal, smaller"
   },
   "at-least": {
     "label": "≥",
     "slots": { "left": "left", "right": "right" },
-    "help": "Yes if the left number is more than or the same as the right one."
+    "help": "Yes if the left number is more than or the same as the right one.",
+    "searchWords": "greater than or equal, bigger"
   },
   "yes-no": {
     "label": "yes/no",
     "slots": { "value": "value" },
-    "help": "A fixed yes or no."
+    "help": "A fixed yes or no.",
+    "searchWords": "true, false, boolean"
   },
   "number": {
     "label": "number",
     "slots": { "value": "number" },
-    "help": "The number itself. Drag a number out of a slot to get one."
+    "help": "The number itself. Drag a number out of a slot to get one.",
+    "searchWords": "value, digit"
   },
   "fraction": {
     "label": "fraction",
     "slots": { "value": "fraction" },
-    "help": "An exact fraction, like 1/4."
+    "help": "An exact fraction, like 1/4.",
+    "searchWords": "half, quarter, part"
   },
   "text": {
     "label": "text",
     "slots": { "value": "text" },
-    "help": "The words themselves."
+    "help": "The words themselves.",
+    "searchWords": "word, string, letters"
   },
   "wait": {
     "label": "wait",
     "slots": { "seconds": "seconds" },
-    "help": "Waits this many seconds, then carries on."
+    "help": "Waits this many seconds, then carries on.",
+    "searchWords": "pause, sleep, delay"
   },
   "print": {
     "label": "print",
     "slots": { "value": "value" },
-    "help": "Shows a value in the status bar."
+    "help": "Shows a value in the status bar.",
+    "searchWords": "say, show, write, output"
   },
   "comment": {
     "label": "comment",
     "slots": { "text": "text" },
-    "help": "A note for people reading your program. It does nothing when it runs."
+    "help": "A note for people reading your program. It does nothing when it runs.",
+    "searchWords": "note to self, remark, explain"
   },
   "breakpoint": {
     "label": "breakpoint",
-    "help": "Pauses the whole program here, so you can look around. Press Resume or Step to carry on."
+    "help": "Pauses the whole program here, so you can look around. Press Resume or Step to carry on.",
+    "searchWords": "pause, debug, stop"
   },
   "as-fraction": {
     "label": "as fraction",

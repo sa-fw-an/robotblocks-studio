@@ -53,13 +53,11 @@ export function dataServiceOf(ctx: BlockCtx): DataService {
   return ctx.service<DataService | undefined>('data') ?? ctx.fail('needsData');
 }
 
-/** What the turtle with this name has played so far. Stops the thread kindly when music is off or that turtle isn't running now. */
+/** What the turtle with this name has played: so far, or by its end once it has finished. Stops the thread kindly when music is off or that turtle hasn't started. */
 export function playedBy(ctx: BlockCtx, name: string): PlayedSoFar {
   const member = findMember(ctx, name);
   const music = ctx.service<MusicService | undefined>('music') ?? ctx.fail('needsMusic');
-  const thread = ctx.listThreads().find((status) => status.stack === member.stack);
-  const played = thread === undefined ? undefined : music.readPlayed(ctx, thread.id);
-  return played ?? ctx.fail('notRunning', { name });
+  return music.readPlayedByStack(ctx, member.stack) ?? ctx.fail('notRunning', { name });
 }
 
 /** The stack whose turtle this thread drives: its home stack, unless `as-thread` lent it another. */

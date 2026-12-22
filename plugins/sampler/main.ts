@@ -23,7 +23,7 @@ export default definePlugin({
     {
       name: 'sampler',
       title: 'sampler.tool.title',
-      icon: 'mic',
+      icon: 'soundBars',
       description: 'sampler.tool.line',
       group: 'tools.sound',
       color: 'media.media',

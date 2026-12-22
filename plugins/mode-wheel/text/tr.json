@@ -99,5 +99,12 @@
     "meantone": "Ortalama ton (12 nota)",
     "meantone-third": "1/3 komalı ortalama ton (19 nota)",
     "meantone-quarter": "1/4 komalı ortalama ton (21 nota)"
-  }
+  },
+  "ownModes": "Modların",
+  "saveOwn": "Modu kaydet",
+  "replaceOwn": "Üzerine yaz",
+  "noOwn": "Buraya bir mod kaydet, bu tarayıcıdaki her projede yeniden bul.",
+  "deleteOwn": "{name} modunu sil",
+  "deletedOwn": "{name} silindi.",
+  "putBack": "Geri koy"
 }

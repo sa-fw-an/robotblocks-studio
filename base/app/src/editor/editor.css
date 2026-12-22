@@ -42,6 +42,20 @@
   transform-origin: 0 0;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-world {
+    transition:
+      opacity var(--rbs-motion-normal) var(--rbs-ease-out),
+      visibility var(--rbs-motion-normal);
+  }
+}
+
+/* Hidden blocks keep their places, but no pointer, key or screen reader reaches them. */
+.rbs-editor-workspace[data-blocks-hidden] .rbs-world {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .rbs-stack {
   position: absolute;
 }
@@ -53,6 +67,11 @@
   color: var(--block-text);
   font-family: sans-serif;
   font-size: 15px;
+}
+
+/* A placeholder is grey, dark in a dark theme, so its words have a colour of their own. */
+.rbs-block.is-placeholder {
+  --block-text: var(--block-placeholder-text);
 }
 
 .rbs-outline {

@@ -6,7 +6,6 @@ import type { OpenProblem } from '@rbs/program';
 import type { FindText } from '../find-text';
 import { fillWords } from '../window/language-files';
 import type { PickedFile } from './pick-file';
-import type { ChooseForSameProject } from './project-files';
 import type { ProjectStorage } from './project-storage';
 
 /** How to open a project while another one with blocks is open: in its place, or merged into it. */
@@ -15,12 +14,13 @@ export type OpenChoice = 'replace' | 'merge';
 /** A "Replace or merge?" question waiting for the user. Undefined is Cancel. */
 export type OpenQuestion = { title: string; answer: (choice: OpenChoice | undefined) => void };
 
-/** Asks "Replace or merge?" and waits. An open project without blocks has nothing to keep, so it is replaced at once. */
+/** Asks "Replace or merge?" and waits. An open project with no blocks, or only its untouched
+    first blocks, has nothing to keep, so it is replaced at once. */
 export function useOpenChoice(storage: ProjectStorage) {
   const [question, setQuestion] = useState<OpenQuestion>();
   function askHowToOpen(title: string): Promise<OpenChoice | undefined> {
-    if (Object.keys(storage.currentProject().blocks).length === 0)
-      return Promise.resolve('replace');
+    const hasBlocks = Object.keys(storage.currentProject().blocks).length > 0;
+    if (!hasBlocks || storage.isCurrentBlank()) return Promise.resolve('replace');
     return new Promise((resolve) => {
       setQuestion({
         title,
@@ -65,12 +65,8 @@ export type ProjectBytes = {
 };
 
 // The project opened from a file keeps the file, so Save writes back to it. A merged file stays apart.
-async function openInPlace(
-  storage: ProjectStorage,
-  project: ProjectBytes,
-  choose: ChooseForSameProject,
-): Promise<OpenProblem[]> {
-  const problems = await storage.openFromFile(project.bytes, choose);
+async function openInPlace(storage: ProjectStorage, project: ProjectBytes): Promise<OpenProblem[]> {
+  const problems = await storage.openFromFile(project.bytes);
   const { handle } = project;
   if (handle !== undefined) await storage.keepFileHandle(storage.currentProject().id, handle);
   return problems;
@@ -80,11 +76,10 @@ async function openInPlace(
 export async function openProjectBytes(
   { storage, askHowToOpen, mergeSpot }: FileOpening,
   project: ProjectBytes,
-  choose: ChooseForSameProject,
 ): Promise<OpenProblem[] | undefined> {
   const choice = await askHowToOpen(project.title);
   const ways = {
-    replace: () => openInPlace(storage, project, choose),
+    replace: () => openInPlace(storage, project),
     merge: (at: Position) => storage.mergeFromFile(project.bytes, at),
   };
   return openAsChosen(choice, ways, mergeSpot);
@@ -94,11 +89,10 @@ export async function openProjectBytes(
 export async function openProjectFile(
   opening: FileOpening,
   picked: PickedFile,
-  choose: ChooseForSameProject,
 ): Promise<OpenProblem[] | undefined> {
   const bytes = new Uint8Array(await picked.file.arrayBuffer());
   const project = { bytes, title: picked.file.name, handle: picked.handle };
-  return openProjectBytes(opening, project, choose);
+  return openProjectBytes(opening, project);
 }
 
 type OpenChoiceQuestionProps = { question: OpenQuestion; findText: FindText };

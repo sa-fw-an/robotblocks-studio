@@ -3,6 +3,7 @@
   "description": "Dibujo chiqa, qhipäxapa llikanakapa, ukat llimp'inaka.",
   "picture": "Escenarion jamuqapa",
   "buttons": {
+    "view": "Uñtawi",
     "grid": "Rejilla",
     "clear": "Escenario q'umachaña",
     "clearTitle": "¿Escenario q'umachañati?",

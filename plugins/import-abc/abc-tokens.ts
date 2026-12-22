@@ -2,7 +2,7 @@ import type { Fraction } from '@rbs/plugin-api';
 import type { JumpMark } from '../import-song/services';
 
 /** A note as ABC writes it: its capital letter, its octave (C4 is middle C), its written accidental
- * (sharps above 0, flats below, 0 a natural) if it has one, its length in unit notes, and its tie. */
+ * (sharps above 0, flats below, 0 a natural, 0.5 a quarter tone up) if it has one, its length in unit notes, and its tie. */
 export type AbcNote = {
   letter: string;
   octave: number;

@@ -1,5 +1,5 @@
 import { makeFraction } from '@rbs/plugin-api';
-import type { PluginApi } from '@rbs/plugin-api';
+import type { BlockCtx, PluginApi } from '@rbs/plugin-api';
 import musicMemory from './memory';
 import type { MusicThreadMemory } from './memory';
 import type { Tuning } from './pitch-hertz';
@@ -7,8 +7,9 @@ import { FIRST_PITCH } from './pitch-names';
 import { customNumberOfHertz, customStepsPerOctave, pitchNumberOf } from './pitch-numbers';
 import { addToNote, emptyNote } from './play-note';
 import { playerForService, settingsOfApi } from './player';
+import { runMouthWith } from './run-mouth-with';
 import { isThreadSilent } from './stack-sound';
-import type { MusicService } from './services';
+import type { MusicService, PlayedSoFar } from './services';
 import { tuningOf } from './thread-state';
 
 // The pitches inside go into a note that never plays, as in `define-mode`; adding one maps it instead.
@@ -35,6 +36,20 @@ function lastPitchNumber(
   return pitchNumberOf(other.lastPitch ?? FIRST_PITCH, reader, tuning);
 }
 
+function playedSoFar(
+  api: PluginApi,
+  ctx: BlockCtx,
+  other: MusicThreadMemory | undefined,
+): PlayedSoFar | undefined {
+  if (other === undefined) return undefined;
+  const tuning = tuningOf(settingsOfApi(api), other);
+  return {
+    pitchNumber: lastPitchNumber(other, ctx.memory(musicMemory), tuning),
+    wholeNotesPlayed: other.wholeNotesPlayed,
+    noteValue: other.building?.beforeSwing ?? other.lastNoteValue ?? 0,
+  };
+}
+
 /** Makes the `music` service. Each call acts on the calling block's thread, through that block's ctx. */
 export function makeMusicService(api: PluginApi): MusicService {
   return {
@@ -53,16 +68,19 @@ export function makeMusicService(api: PluginApi): MusicService {
     setDrumVolume(ctx, drum, volume) {
       ctx.memory(musicMemory).drumVolumes[drum] = volume;
     },
+    *playWithPartials(ctx) {
+      return yield* runMouthWith(ctx, 'partials', []);
+    },
+    addPartial(ctx, weight) {
+      const thread = ctx.memory(musicMemory);
+      if (thread.partials !== null) thread.partials = [...thread.partials, weight];
+    },
     isSilent: isThreadSilent,
     readPlayed(ctx, thread) {
-      const other = ctx.memoryOf(thread, musicMemory);
-      if (other === undefined) return undefined;
-      const tuning = tuningOf(settingsOfApi(api), other);
-      return {
-        pitchNumber: lastPitchNumber(other, ctx.memory(musicMemory), tuning),
-        wholeNotesPlayed: other.wholeNotesPlayed,
-        noteValue: other.building?.beforeSwing ?? other.lastNoteValue ?? 0,
-      };
+      return playedSoFar(api, ctx, ctx.memoryOf(thread, musicMemory));
+    },
+    readPlayedByStack(ctx, stack) {
+      return playedSoFar(api, ctx, ctx.sharedMemory(musicMemory).playedByStack[stack]);
     },
   };
 }

@@ -11,7 +11,6 @@ import { openProjectBytes } from './open-choice';
 import type { FileOpening } from './open-choice';
 import { listOpenEndings, pickFileToOpen } from './pick-file';
 import type { PickedFile } from './pick-file';
-import type { ChooseForSameProject } from './project-files';
 import { saveProjectFile } from './save-file';
 import type { SaveWay } from './save-file';
 import type { ProjectStorage } from './project-storage';
@@ -61,12 +60,11 @@ function makeFileProblems({ findText, notifications }: FileActionsParts) {
 async function openPluginBytes(
   opening: FileOpening,
   file: { bytes: Uint8Array; title: string },
-  choose: ChooseForSameProject,
   fileProblems: ReturnType<typeof makeFileProblems>,
 ): Promise<boolean> {
   const project = { ...file, handle: undefined };
   try {
-    return (await openProjectBytes(opening, project, choose)) !== undefined;
+    return (await openProjectBytes(opening, project)) !== undefined;
   } catch (error) {
     fileProblems.showOpenProblem(error);
     return false;
@@ -76,11 +74,11 @@ async function openPluginBytes(
 /** Saves the open project to a file, and opens any file through the same questions as My Projects. */
 export function useFileActions(parts: FileActionsParts): FileActions {
   const { storage, findText, mergeSpot } = parts;
-  const { askHowToOpen, choose, dialogs } = useOpening(storage, findText);
+  const { askHowToOpen, dialogs } = useOpening(storage, findText);
   const fileProblems = makeFileProblems(parts);
   function openPicked(picked: PickedFile): void {
     const opening = makeAnyFileOpening(parts, askHowToOpen);
-    openAnyFile(opening, picked, choose).catch(fileProblems.showOpenProblem);
+    openAnyFile(opening, picked).catch(fileProblems.showOpenProblem);
   }
   async function open(): Promise<void> {
     const endings = listOpenEndings(listFileOpeners(parts.registry));
@@ -100,7 +98,7 @@ export function useFileActions(parts: FileActionsParts): FileActions {
       openPicked({ file, handle: undefined });
     },
     openProject: (file) =>
-      openPluginBytes({ storage, askHowToOpen, mergeSpot }, file, choose, fileProblems),
+      openPluginBytes({ storage, askHowToOpen, mergeSpot }, file, fileProblems),
     dialogs,
   };
 }

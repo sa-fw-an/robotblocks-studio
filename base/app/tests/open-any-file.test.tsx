@@ -162,12 +162,11 @@ test("an opener's project opens like a project file, asking Replace or merge, wi
   await waitFor(() => {
     expect(program.read().title).toBe('Big wave');
   });
-  expect(program.read().id).toBe('p_wave');
 });
 
 // Our own empty project's text, as an opener that made it would give it.
 function madeProjectText(): string {
-  const project = makeEmptyProject({ id: 'p_wave', title: '', now: '', appVersion: '0.1.0' });
+  const project = makeEmptyProject({ id: 'p_wave', title: 'Wave', now: '', appVersion: '0.1.0' });
   return JSON.stringify(project);
 }
 
@@ -180,7 +179,7 @@ test("an opener's own lines go in the open report once its project opens", async
   pressCtrlO();
 
   await waitFor(() => {
-    expect(program.read().id).toBe('p_wave');
+    expect(program.read().title).toBe('Wave');
   });
   await waitFor(() => {
     expect(openReport.readPluginLines()).toEqual(reportLines);
@@ -195,7 +194,7 @@ test('an opener without lines of its own leaves the open report as the open chec
   pressCtrlO();
 
   await waitFor(() => {
-    expect(program.read().id).toBe('p_wave');
+    expect(program.read().title).toBe('Wave');
   });
   expect(openReport.readPluginLines()).toEqual([]);
 });

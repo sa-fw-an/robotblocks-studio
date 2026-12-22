@@ -3,6 +3,7 @@
   "description": "画图的区域、它的背景和网格，以及颜色。",
   "picture": "舞台画面",
   "buttons": {
+    "view": "视图",
     "grid": "网格",
     "clear": "清空舞台",
     "clearTitle": "要清空舞台吗？",

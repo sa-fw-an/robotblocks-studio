@@ -1,19 +1,32 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { RecordedNote } from './recording';
+import { isTempo } from './tempo-limits';
 import type { ToolKey } from './tool-keys';
 
-/** The recorded notes and the keys added in the tool, as the tool window keeps them for its tool block until it opens again. */
-export function workToSave(
-  notes: readonly RecordedNote[],
-  addedKeys: readonly ToolKey[],
-): PlainValue {
+/** What the project keeps of the tool for its tool block. */
+export type KeyboardWork = {
+  notes: readonly RecordedNote[];
+  addedKeys: readonly ToolKey[];
+  bpm: number;
+  // The instrument picked in the tool; undefined follows the tool block's own.
+  instrument: string | undefined;
+  // The ids of the blocks the tool made.
+  made: PlainValue | undefined;
+};
+
+/** The tool's work as the project keeps it. */
+export function workToSave(work: KeyboardWork): PlainValue {
+  const { bpm, instrument, made } = work;
   return {
-    notes: notes.map((note) => ({
+    notes: work.notes.map((note) => ({
       keys: note.keys.map((key) => ({ ...key })),
       sixteenths: note.sixteenths,
     })),
-    keys: addedKeys.map((key) => ({ ...key })),
+    keys: work.addedKeys.map((key) => ({ ...key })),
+    bpm,
+    ...(instrument === undefined ? {} : { instrument }),
+    made: made ?? [],
   };
 }
 
@@ -21,7 +34,7 @@ function isWholeAbove0(value: PlainValue | undefined): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value > 0;
 }
 
-// Kept data comes back from the user's settings, so each key is checked before it is used.
+// Kept data comes from a project file, so each key is checked before it is used.
 function readKey(kept: PlainValue): ToolKey | undefined {
   if (!isPlainObject(kept)) return undefined;
   const { kind, semitone, hertz, drum } = kept;
@@ -56,4 +69,24 @@ export function restoreNotes(kept: PlainValue | undefined): RecordedNote[] {
 export function restoreAddedKeys(kept: PlainValue | undefined): ToolKey[] {
   if (!isPlainObject(kept)) return [];
   return readKeys(kept.keys) ?? [];
+}
+
+/** The kept tempo, when it is one the tempo box takes. Work from before it was kept has none. */
+export function restoreTempo(kept: PlainValue | undefined): number | undefined {
+  if (!isPlainObject(kept) || typeof kept.bpm !== 'number') return undefined;
+  return isTempo(kept.bpm) ? kept.bpm : undefined;
+}
+
+/** The instrument picked in the tool, while a plugin still has it. */
+export function restoreInstrument(
+  kept: PlainValue | undefined,
+  instruments: readonly string[],
+): string | undefined {
+  const instrument = isPlainObject(kept) ? kept.instrument : undefined;
+  return instruments.find((known) => known === instrument);
+}
+
+/** The ids of the blocks the tool made, as kept: the `tools` service checks them. */
+export function madeBlocksOf(kept: PlainValue | undefined): PlainValue | undefined {
+  return isPlainObject(kept) ? kept.made : undefined;
 }

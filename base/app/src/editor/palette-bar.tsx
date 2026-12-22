@@ -11,10 +11,12 @@ import { BlocksLinkContext } from '../window/rail/blocks-link';
 import type { UserSettings } from '../window/user-settings';
 import type { BlockEditor } from './block-editor';
 import { readNumberedMyBlocks } from './my-blocks';
+import type { NumberedMyBlock } from './my-blocks';
 import { addToView } from './palette-blocks';
 import { searchPalettes, SearchTree, topResult } from './palette-search';
 import type { SearchFound } from './palette-search';
 import { everyOpeningRow, groupKey, isPaletteKey, paletteKey, PaletteTree } from './palette-tree';
+import { useLivePalettes } from './project-templates';
 import type { ToggleRow } from './tree-keys';
 
 // Which rows of the palette tree are open is kept per user, not in the project.
@@ -140,11 +142,13 @@ function useRailLink(
   }, [jump]);
 }
 
-// The words in the search box, which the rail clears when it asks for a palette.
-function useSearchQuery(editor: BlockEditor, toggle: ToggleRow) {
+// The words in the search box, which the rail clears when it asks for a palette, and what they find.
+function useSearch(editor: BlockEditor, toggle: ToggleRow, myBlocks: readonly NumberedMyBlock[]) {
   const [query, setQuery] = useState('');
   useRailLink(editor, toggle, setQuery);
-  return { query, setQuery };
+  const palettes = useLivePalettes(editor);
+  const found = query.trim() === '' ? undefined : searchPalettes(editor, palettes, query, myBlocks);
+  return { query, setQuery, palettes, found };
 }
 
 type TreeToolsProps = {
@@ -178,8 +182,7 @@ type PaletteBarProps = { editor: BlockEditor; userSettings: UserSettings };
 /** The palette bar: search, then the palettes as a tree of plugins, palettes and blocks. Mount it in `palette.bar`. */
 export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
   const { openKeys, toggle, toggleAll, isAllOpen, myBlocks } = useOpenRows(editor, userSettings);
-  const { query, setQuery } = useSearchQuery(editor, toggle);
-  const found = query.trim() === '' ? undefined : searchPalettes(editor, query, myBlocks);
+  const { query, setQuery, palettes, found } = useSearch(editor, toggle, myBlocks);
   return (
     <nav
       ref={(element) => {
@@ -206,7 +209,7 @@ export function PaletteBar({ editor, userSettings }: PaletteBarProps) {
       ) : (
         <PaletteTree
           editor={editor}
-          groups={editor.palettes}
+          groups={palettes}
           label={editor.findText('editor.palettes')}
           openKeys={openKeys}
           toggle={toggle}

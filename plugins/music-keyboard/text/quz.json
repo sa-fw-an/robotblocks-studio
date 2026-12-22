@@ -22,7 +22,7 @@
   "splitNote": "{number} kaq notata iskayman t’aqay",
   "delete": "Borrar",
   "deleteNote": "{number} kaq notata borrar",
-  "hint": "Kichanakunata waqachiy notakunata grabanaykipaq. Computadorapa A manta ; kama W manta P kama kichanakunapas waqachinkutaq.",
+  "hint": "Kichanakunata waqachiy notakunata grabanaykipaq. Computadorapa A manta ; kama W manta P kama kichanakunapas waqachinkutaq, Z samayta yapan.",
   "midi": {
     "ready": "MIDI tinkuchiy",
     "connected": "MIDI tinkusqa",
@@ -55,5 +55,11 @@
     "hertz": "Hertz",
     "drum": "Tankar",
     "add": "Kichanata yapay"
-  }
+  },
+  "instrument": "Takina",
+  "restKey": "Samayta yapay",
+  "changeKeys": "nota {number}paq musuq kichanakunata waqachiy",
+  "replaceHint": "Nota {number}paq musuq kichanata utaq acordeta waqachiy. Escape kasqanta saqin.",
+  "updated": "Nota bloquekunata musuqyachirqan. Paskayqa kutichinmi.",
+  "updateBlocks": "Bloquekunata musuqyachiy"
 }

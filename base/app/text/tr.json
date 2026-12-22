@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloklar",
+    "blocksHidden": "Bloklar gizlendi",
+    "blocksShown": "Bloklar görünüyor",
     "emptyWorkspace": "Bloklar, boş",
     "stack": "Küme {number}",
     "nameWithValues": "{label} {values}",
@@ -105,14 +107,27 @@
       "savedWhen": "Kaydedildi: {when}",
       "savedJustNow": "Az önce kaydedildi",
       "newProject": "Yeni proje",
-      "newProjectAbout": "Boş bir çalışma alanıyla başla",
+      "newProjectAbout": "Birkaç blokla başla",
       "examples": "Örnekler",
       "examplesAbout": "Çalmaya hazır bir proje aç",
       "myProjects": "Projelerim",
-      "noProjects": "Yaptığın projeler burada, bu tarayıcıda saklanır."
+      "noProjects": "Yaptığın projeler burada, bu tarayıcıda saklanır.",
+      "findProject": "Proje bul",
+      "noProjectsMatch": "Eşleşen proje yok",
+      "projectMore": "{title} için daha fazla",
+      "renameProject": "Yeniden adlandır…",
+      "duplicateProject": "Çoğalt",
+      "downloadProject": "İndir",
+      "deleteProject": "Sil…",
+      "copyOf": "{title} kopya"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Bir şeyler ters gitti. Tekrar olursa sayfayı yeniden yükle.",
+    "errorDetails": {
+      "copy": "Hata ayrıntılarını kopyala",
+      "copied": "Hata ayrıntıları kopyalandı. İçinde projenden hiçbir şey yok.",
+      "notCopied": "Hata ayrıntıları kopyalanamadı. Tarayıcı izin vermedi."
+    },
     "spaces": {
       "toolbar": "Araç Çubuğu",
       "palettes": "Paletler",
@@ -133,7 +148,9 @@
     "normal": "Normal",
     "slow": "Yavaş",
     "speedNow": "{slow} (şu an {speed})",
-    "noStartHint": "Bir başlangıç bloğu ekle, sonra Çal'a bas.",
+    "emptyHint": "Buraya bir blok sürükle ya da {examples} bölümünü aç.",
+    "noStartHint": "Çalmak için bir başlangıç bloğu gerekir.",
+    "addStart": "Başlangıç bloğu ekle",
     "runStatus": {
       "running": "Çalışıyor",
       "paused": "Duraklatıldı",
@@ -144,7 +161,6 @@
       "saving": "Kaydediliyor…",
       "failed": "Kaydedilmedi"
     },
-    "seed": "Tohum {seed}",
     "pieceFailed": "Bu parça çalışmayı bıraktı",
     "pieceOff": "{label}: {why}",
     "openSettings": "Ayarlar",
@@ -155,9 +171,20 @@
     },
     "help": {
       "open": "Yardım",
+      "guide": "Kılavuz",
       "blockHelp": "Blok yardımı",
       "shortcuts": "Klavye kısayolları",
       "about": "Hakkında"
+    },
+    "guide": {
+      "title": "Kılavuz",
+      "close": "Kılavuzu kapat",
+      "search": "Kılavuzda ara",
+      "noMatches": "Aramana uyan sayfa yok.",
+      "allPages": "Tüm sayfalar",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "blocksHidden": "Bu blokların bazıları şu anda paletlerinde yok. Onları almak için şurada başka bir şey seç: {window.openSettings} › {window.settings.sections.plugins} › {window.settings.whatYouMake.label}."
     },
     "blockHelp": {
       "title": "Blok yardımı",
@@ -185,11 +212,11 @@
       "sections": {
         "general": "Genel",
         "look": "Görünüm ve boyut",
-        "plugins": "Eklentiler"
+        "online": "Çevrimiçi",
+        "plugins": "Bloklar ve araçlar"
       },
       "reset": "Varsayılanlara dön",
       "scope": {
-        "user": "Tüm projeler",
         "project": "Bu proje"
       },
       "range": "{min} ile {max} arası.",
@@ -262,14 +289,14 @@
       "label": "Proje",
       "button": "{title}, proje menüsü",
       "close": "Proje menüsünü kapat",
-      "save": "Kaydet",
-      "saveHelp": "Bu cihazda dosya olarak sakla.",
-      "saveCopy": "Kopyasını kaydet",
-      "saveCopyHelp": "Aynı bloklarla yeni bir dosya.",
+      "save": "Dosya indir",
+      "saveHelp": "Projen kendiliğinden kaydedilir. Dosya senindir; saklar ya da paylaşırsın.",
+      "saveCopy": "Kopya indir",
+      "saveCopyHelp": "Seçtiğin adla ikinci bir dosya.",
       "open": "Aç…",
       "openHelp": "Projelerim'den ya da bir dosyadan bir proje.",
       "newProject": "Yeni",
-      "newProjectHelp": "Boş bir çalışma alanıyla başla.",
+      "newProjectHelp": "Birkaç blokla başla.",
       "examples": "Örnekler…",
       "examplesHelp": "Çalıp değiştirebileceğin hazır projeler.",
       "export": "Dışa aktar…",
@@ -283,7 +310,16 @@
       "missingBlocks": "Bazı blokları henüz uygulamada yok",
       "openFailed": "Bu örnek açılamadı. İnternete bağlı olduğundan emin ol, sonra tekrar dene.",
       "search": "Örnek bul",
-      "noMatches": "Aramana uyan örnek yok."
+      "noMatches": "Aramana uyan örnek yok.",
+      "show": "Göster",
+      "groups": {
+        "all": "Tümü",
+        "starters": "Başlangıç için iyi",
+        "songs": "Şarkılar",
+        "sounds": "Ritim ve gamlar",
+        "drawing": "Çizim",
+        "games": "Oyunlar"
+      }
     },
     "shortcuts": {
       "title": "Klavye kısayolları",
@@ -319,7 +355,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Dosyaya kaydet"
+          "action": "Dosya indir"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -332,6 +368,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Yan paneli gizle ya da göster"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Blokları gizle ya da göster"
         },
         "help": {
           "keys": "?",
@@ -425,6 +465,10 @@
           "keys": "Shift+Boşluk",
           "action": "Sahne ekranı doldurur ya da penceresine geri döner"
         },
+        "toolPlay": {
+          "keys": "Alt+Enter",
+          "action": "Bir aracın penceresinde: aracı çal ya da durdur"
+        },
         "pageUpDown": {
           "keys": "Page Up, Page Down",
           "action": "Görünümü yukarı ya da aşağı kaydır"
@@ -489,7 +533,9 @@
     "export": {
       "working": "{name} yapılıyor…",
       "done": "{name} hazır.",
-      "failed": "{name} yapılamadı."
+      "failed": "{name} yapılamadı.",
+      "cancel": "İptal",
+      "cancelled": "{name} iptal edildi."
     },
     "toolsList": {
       "search": "Araç bul",
@@ -529,10 +575,11 @@
       "blocks": "Bloklar",
       "tools": "Araçlar",
       "add": "Ekle",
-      "addTitle": "Eklenti ekle",
+      "moreBlocks": "Daha fazla blok",
+      "moreTools": "Daha fazla araç",
       "showPanel": "Yan paneli göster",
       "hidePanel": "Yan paneli gizle",
-      "nothingToAdd": "Her eklenti zaten setinde var"
+      "nothingToAdd": "Buradaki her şey zaten setinde var"
     },
     "phone": {
       "bar": "Görünümler",
@@ -562,7 +609,17 @@
     "untitled": "Adsız",
     "projectName": "Proje adı",
     "noProjects": "Henüz proje yok. Başlamak için yeni bir tane yap.",
-    "deleteQuestion": "Bu proje silinsin mi? Bu geri alınamaz.",
+    "deleteQuestion": "Bu proje silinsin mi? {days} gün boyunca onu Projelerim içindeki Son silinenler bölümünden geri alabilirsin.",
+    "recentlyDeleted": {
+      "title": "Son silinenler",
+      "help": "Silinen bir proje, içindeki her şeyle {days} gün burada bekler. Sonra tamamen silinir.",
+      "none": "Burada bekleyen bir şey yok.",
+      "restore": "Geri yükle",
+      "deleteForever": "Tamamen sil",
+      "deleteForeverQuestion": "Bu proje tamamen silinsin mi? Bu geri alınamaz.",
+      "moved": "{title} şimdi Son silinenler içinde.",
+      "restored": "{title} Projelerim içine geri döndü."
+    },
     "exportAll": "Hepsini dışa aktar",
     "importBackup": "Yedeği içe aktar…",
     "backupFileName": "robotblocks-yedek.zip",
@@ -641,6 +698,8 @@
     "zoomIn": "Yakınlaştır",
     "zoomOut": "Uzaklaştır",
     "select": "Blokları seç",
+    "hideBlocks": "Blokları gizle",
+    "showBlocks": "Blokları göster",
     "blockMenu": "Blok menüsü",
     "workspaceMenu": "Çalışma alanı menüsü",
     "help": "Yardım",

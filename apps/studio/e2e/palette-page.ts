@@ -13,8 +13,8 @@ export function paletteBlock(page: Page, name: string): Locator {
   return paletteTree(page).getByRole('treeitem', { name, exact: true });
 }
 
-// A palette sits at level 2 under its plugin's row, or at level 1 when it is its plugin's only one,
-// so palette rows and block rows are found by their kind of row, not by their level.
+// Rows are found by their kind (plugin, palette, block), not by their level, so My Blocks' rows never count as blocks.
+const PLUGIN_ROW = '[data-key^="plugin:"]';
 const PALETTE_ROW = '[data-key^="palette:"]';
 const BLOCK_ROW = '[data-key^="block:"], [data-key^="template:"]';
 
@@ -33,8 +33,13 @@ export function paletteBlocks(page: Page): Locator {
   return paletteTree(page).locator(BLOCK_ROW);
 }
 
-/** Opens one palette in the tree and closes the others, so only its blocks show. */
+/** Opens one palette in the tree and closes the others, so only its blocks show. Every plugin's heading is
+    opened first, so the palette shows whichever plugin it is in. */
 export async function choosePalette(page: Page, name: string): Promise<void> {
+  const closedHeadings = paletteTree(page).locator(`${PLUGIN_ROW}[aria-expanded="false"]`);
+  while ((await closedHeadings.count()) > 0) {
+    await closedHeadings.first().click();
+  }
   const openPalettes = paletteTree(page).locator(`${PALETTE_ROW}[aria-expanded="true"]`);
   while ((await openPalettes.count()) > 0) {
     await openPalettes.first().click();
@@ -58,15 +63,22 @@ async function pressUntilFocused(page: Page, key: string, element: Locator): Pro
   throw new Error(`${key} never reached the element`);
 }
 
-// Walks down the tree with the keys, closing every other open palette on the way, until the palette has focus.
+// The key a walk down the tree presses next: Right opens a closed heading, Left closes an open palette.
+function nextKey(rowKey: string, isOpen: boolean): string {
+  if (rowKey.startsWith('plugin:') && !isOpen) return 'ArrowRight';
+  if (rowKey.startsWith('palette:') && isOpen) return 'ArrowLeft';
+  return 'ArrowDown';
+}
+
+// Walks down the tree with the keys, opening each closed plugin heading and closing every other open palette
+// on the way, until the palette has focus.
 async function walkToPalette(page: Page, palette: Locator): Promise<void> {
   for (let presses = 0; presses < MAX_KEY_PRESSES; presses++) {
     if (await isFocused(palette)) return;
     const focused = page.locator(':focus');
-    const isOpenPalette =
-      (await focused.getAttribute('data-key'))?.startsWith('palette:') === true &&
-      (await focused.getAttribute('aria-expanded')) === 'true';
-    await page.keyboard.press(isOpenPalette ? 'ArrowLeft' : 'ArrowDown');
+    const key = (await focused.getAttribute('data-key')) ?? '';
+    const isOpen = (await focused.getAttribute('aria-expanded')) === 'true';
+    await page.keyboard.press(nextKey(key, isOpen));
   }
   throw new Error('The keys never reached the palette');
 }

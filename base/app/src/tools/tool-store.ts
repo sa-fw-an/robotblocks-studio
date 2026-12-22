@@ -31,6 +31,8 @@ export type ToolStore = {
   /** Brings a minimized window back from the tray, on top of the others. */
   restore: (tool: string) => void;
   setUnsavedWork: (tool: string, hasUnsavedWork: boolean) => void;
+  /** Another project opened: the tool block that opened this window isn't in it. */
+  forgetBlock: (tool: string) => void;
   /** Closes the window, or asks first while the tool has unsaved work. */
   askToClose: (tool: string) => void;
   /** The answer to that question: yes closes, no keeps the window open. */
@@ -45,6 +47,10 @@ export type ToolStore = {
   showPalette: (palette: string) => void;
   /** Calls `listener` with each palette a plugin asks to show. Gives back a function that stops listening. */
   listenForShownPalettes: (listener: (palette: string) => void) => () => void;
+  /** Asks the window to open Settings, for a plugin's `api.tools.openSettings`. */
+  openSettings: () => void;
+  /** Calls `listener` each time a plugin asks for Settings. Gives back a function that stops listening. */
+  listenForSettings: (listener: () => void) => () => void;
 };
 
 type Change = (open: readonly OpenTool[]) => readonly OpenTool[];
@@ -136,6 +142,12 @@ function makePaletteShowing(): Pick<ToolStore, 'showPalette' | 'listenForShownPa
   };
 }
 
+// Plugins ask for Settings; the window listens and opens it.
+function makeSettingsOpening(): Pick<ToolStore, 'openSettings' | 'listenForSettings'> {
+  const { subscribe, tellAll } = makeListeners();
+  return { openSettings: tellAll, listenForSettings: subscribe };
+}
+
 // The views that redraw after each change to the store.
 function makeListeners(): Pick<ToolStore, 'subscribe'> & { tellAll: () => void } {
   const listeners = new Set<() => void>();
@@ -148,6 +160,17 @@ function makeListeners(): Pick<ToolStore, 'subscribe'> & { tellAll: () => void }
       return () => {
         listeners.delete(listener);
       };
+    },
+  };
+}
+
+function makeTrayActions(change: (next: Change) => void): Pick<ToolStore, 'minimize' | 'restore'> {
+  return {
+    minimize: (tool) => {
+      change((now) => update(now, tool, { isMinimized: true }));
+    },
+    restore: (tool) => {
+      change((now) => toFront(update(now, tool, { isMinimized: false }), tool));
     },
   };
 }
@@ -169,14 +192,12 @@ export function makeToolStore(): ToolStore {
     bringToFront: (tool) => {
       change((now) => toFront(now, tool));
     },
-    minimize: (tool) => {
-      change((now) => update(now, tool, { isMinimized: true }));
-    },
-    restore: (tool) => {
-      change((now) => toFront(update(now, tool, { isMinimized: false }), tool));
-    },
+    ...makeTrayActions(change),
     setUnsavedWork: (tool, hasUnsavedWork) => {
       change((now) => update(now, tool, { hasUnsavedWork }));
+    },
+    forgetBlock: (tool) => {
+      change((now) => update(now, tool, { openedFrom: undefined }));
     },
     askToClose: (tool) => {
       change((now) => askToClose(now, tool));
@@ -189,5 +210,6 @@ export function makeToolStore(): ToolStore {
     },
     ...makeBlockShowing(),
     ...makePaletteShowing(),
+    ...makeSettingsOpening(),
   };
 }

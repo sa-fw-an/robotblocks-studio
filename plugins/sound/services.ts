@@ -28,13 +28,14 @@ export type SynthDesign = {
   synth:
     // `partialCount` is how many harmonics of the wave sound; 0 plays the whole wave.
     | { kind: 'oscillator'; wave: Wave; partialCount: number }
+    // `harmonicity` is how many times faster the changing wave is than the note.
     | { kind: 'am'; harmonicity: number }
-    | { kind: 'fm'; modulationIndex: number }
+    | { kind: 'fm'; modulationIndex: number; harmonicity: number }
     // `depth` is 0 to 100; `rateHz` is how many wobbles a second.
     | { kind: 'duo'; vibrato: { depth: number; rateHz: number } };
   // How loud each harmonic is, 0 to 1, the note itself first. Empty keeps the synth's own wave.
   partials: number[];
-  // Times in seconds, `sustain` 0 to 1. A release longer than any built-in synth's is cut to it.
+  // Times in seconds, `sustain` 0 to 1.
   envelope: { attack: number; decay: number; sustain: number; release: number };
   // The note plays through each filter in turn. `rolloff` is in decibels per octave.
   filters: { kind: FilterKind; rolloff: -12 | -24 | -48 | -96; hz: number }[];
@@ -90,6 +91,8 @@ export type NoteBooking = {
   vibrato?: { depth: number; rateHz: number };
   // `depth` and `amount` are 0 to 100. Effects apply in this order.
   effects?: SoundEffect[];
+  // How loud each harmonic is, 0 to 1, the note itself first, in place of a synth's own. A recording keeps its own.
+  partials?: number[];
   // The note starts at `fromHz` and slides to `hz` over `seconds`.
   glide?: { fromHz: number; seconds: number };
   // -100 is all the way left, 0 the middle, 100 all the way right.
@@ -137,6 +140,8 @@ export type SoundService = {
   hitNow(hit: Omit<HitBooking, 'at'>): void;
   /** Starts a preview right now that sounds until `releaseNow` lets go of its channel, like a key held down. */
   holdNow(note: Omit<NoteBooking, 'at' | 'length'>): void;
+  /** Slides the previews held on this channel from their pitch now to this one, in a moment, so a dragged pitch glides without steps. */
+  bendNow(channel: string, hz: number): void;
   /** Fades out every preview on this channel that sounds now, like a key let go. */
   releaseNow(channel: string): void;
   /** Plays a tool's preview outside any run: the steps one after another, booked on the sound clock, telling `showStep` each step's place as it sounds, then undefined after the last. Gives back a stop, which cancels the steps still to come. */

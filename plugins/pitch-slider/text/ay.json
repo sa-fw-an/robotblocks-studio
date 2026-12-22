@@ -9,7 +9,7 @@
     "help": "Ch'iqt'am Tono deslizador jist'arañataki. Manqhapankir sapa hertz bloquex mä deslizador churi, frecuenciapat mä octava manqhat mä octava alaxkama."
   },
   "save": "Lurawijam waqaychaña",
-  "hint": "Mä deslizador qatatim, jan ukax flecha teclanak apnaqam mä semitono kuyuñataki (Shift mä octavataki).",
+  "hint": "Mä deslizador qatatim, jan ukax flecha teclanak apnaqam (Shift mä octavataki).",
   "slider": "Deslizador {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Patxar apanaqaña",
@@ -17,11 +17,30 @@
   "reset": "Qalltawir kutt'ayaña",
   "actionName": "deslizador",
   "steps": {
-    "save": "Deslizadoranak lurawijam waqaychaña"
+    "save": "Deslizadoranak lurawijam waqaychaña",
+    "makeSlides": "Grabat deslizamientonakat bloquenak luraña"
   },
   "toolDescription": "Lluskhachim kuna tonos jikxatañataki",
   "play": "waqachiy",
   "stop": "Sayachiy",
   "playingStatus": "{number} deslizadoraw waqaski",
-  "made": "Tono deslizador lurawiw luratawa. Paskañax kutt'ayi."
+  "made": "Tono deslizador lurawiw luratawa. Paskañax kutt'ayi.",
+  "record": "Grabaña",
+  "stopRecording": "Grabañ sayt'ayaña",
+  "recording": "Grabaskiwa. Mä deslizador qatatim, samarañatakix antutam.",
+  "recorded": "Grabat deslizamientonaka",
+  "playRecording": "Grabat waqayaña",
+  "playingRecording": "Grabat deslizamientonak waqayaski",
+  "deleteRecording": "Chhaqtayaña",
+  "stepSize": "Chillqip tamaño",
+  "stepSizes": {
+    "12": "Semitono",
+    "24": "Pusi t'aqa tono",
+    "120": "10 cent",
+    "1200": "1 cent"
+  },
+  "slidesMade": "Deslizamiento bloquenakaw luratawa. Paskayax kutt'ayaniwa.",
+  "slidesUpdated": "Deslizamiento bloquenakaw machaqar tukuyata. Paskayax kutt'ayaniwa.",
+  "updateBlocks": "Bloquenak machaqar tukuyaña",
+  "makeBlocks": "Bloquenak luraña"
 }

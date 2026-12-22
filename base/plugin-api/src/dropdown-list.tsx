@@ -16,7 +16,11 @@ type DropdownListProps = {
   closeAndFocusButton: () => void;
 };
 
-function useListSpot(list: RefObject<HTMLDivElement | null>, button: HTMLButtonElement | null) {
+/** Where the open list sits on the page, by its button. It gives the list the focus once it is placed. */
+export function useListSpot(
+  list: RefObject<HTMLDivElement | null>,
+  button: HTMLButtonElement | null,
+) {
   const [spot, setSpot] = useState<CSSProperties>({ top: 0, left: 0 });
   useLayoutEffect(() => {
     const listElement = list.current;
@@ -35,9 +39,9 @@ function hasMoved(button: HTMLButtonElement | null, placedAt: DOMRect | undefine
   return now?.top !== placedAt?.top || now?.left !== placedAt?.left;
 }
 
-// A fixed list would drift away from its button, so a scroll that moves the button, or a resize, closes it.
 // The browser sends a scroll event a frame late, so a scroll that ended just before the list opened is not counted.
-function useCloseOnPageMove(
+/** Closes the open list when its button moves or the window changes size, as a fixed list would drift away from it. */
+export function useCloseOnPageMove(
   list: RefObject<HTMLDivElement | null>,
   button: HTMLButtonElement | null,
   close: () => void,
@@ -70,8 +74,8 @@ function useActiveIndex(listId: string, options: readonly DropdownOption[], valu
   return [activeIndex, setActiveIndex] as const;
 }
 
-// Focus that leaves for somewhere else, like a press on the page, closes the list. The button toggles it itself.
-function closeWhenFocusLeaves(
+/** Focus that leaves for somewhere else, like a press on the page, closes the list. The button toggles it itself. */
+export function closeWhenFocusLeaves(
   event: FocusEvent<HTMLDivElement>,
   button: HTMLButtonElement | null,
   close: () => void,
@@ -89,7 +93,8 @@ export function DropdownList(props: DropdownListProps): ReactNode {
   // A phone shows the list along the bottom of the screen, where a thumb reaches it.
   const [isSheet] = useState(() => button.current?.closest('[data-phone-view]') != null);
   const spot = useListSpot(list, button.current);
-  useCloseOnPageMove(list, button.current, props.close);
+  // The sheet stays where it is when its button moves, as while Settings is still sliding in.
+  useCloseOnPageMove(list, isSheet ? null : button.current, props.close);
   const pressKey = useListKeys({
     options,
     activeIndex,
