@@ -18,6 +18,8 @@ import {
 } from '@rbs/app';
 import type { AppWindowProps, BlockEditor, FindText } from '@rbs/app';
 import { isBlockShown } from '@rbs/kernel';
+import type { Preset } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { BlockId } from '@rbs/plugin-api';
 import type { AppParts } from './AppRoot';
 import type { KernelSnapshot } from './kernel-snapshot';
@@ -31,14 +33,26 @@ function runOrOpenTool(parts: AppParts, kernel: KernelSnapshot, top: BlockId): v
   else parts.toolStore.open(tool, { openedFrom: top });
 }
 
-/** The block editor. A new language or a rebuild lays every block out again, so the editor is made again.
+type EditorNeeds = {
+  kernel: KernelSnapshot;
+  findText: FindText;
+  // Their blocks leave the palettes, but a project that has them still shows them.
+  hiddenPlugins: ReadonlySet<string>;
+};
+
+// A preset can leave out single blocks, and a hidden plugin's blocks are all left out.
+function listShownPalettes(preset: Preset, { kernel, findText, hiddenPlugins }: EditorNeeds) {
+  return listPalettes(
+    kernel,
+    findText,
+    (name) => isBlockShown(preset, name) && !hiddenPlugins.has(pluginOfName(name)),
+  );
+}
+
+/** The block editor. A new language, a server set or taken away, or a rebuild lays every block out again, so the editor is made again.
  * Its state is made once, in startApp, so the selection, trash, zoom and run feedback stay. */
-export function useEditor(
-  parts: AppParts,
-  set: PluginSetView,
-  kernel: KernelSnapshot,
-  findText: FindText,
-): BlockEditor {
+export function useEditor(parts: AppParts, set: PluginSetView, needs: EditorNeeds): BlockEditor {
+  const { kernel, findText, hiddenPlugins } = needs;
   const { source, storage } = parts;
   const { base, preset } = set;
   return useMemo(
@@ -49,7 +63,7 @@ export function useEditor(
           registry: kernel.registry,
           apiFor: kernel.apiFor,
           findText,
-          palettes: listPalettes(kernel, findText, (name) => isBlockShown(preset, name)),
+          palettes: listShownPalettes(preset, needs),
           view: parts.view,
           measureText: makePageTextMeasurer(),
           runStack: (top) => {
@@ -68,7 +82,7 @@ export function useEditor(
         },
         parts.editorState,
       ),
-    [parts, base, kernel, preset, source, storage, findText],
+    [parts, base, kernel, preset, source, storage, findText, hiddenPlugins],
   );
 }
 

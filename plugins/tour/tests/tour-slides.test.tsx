@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { SLIDES } from '../slides';
+import { listSlides, SLIDES } from '../slides';
 import english from '../text/en.json' with { type: 'json' };
-import { showTourButton, slidesWindow, startButton } from './show-tour';
+import { addTarget, showTourButton, slidesWindow, startButton } from './show-tour';
 
 afterEach(() => {
   cleanup();
@@ -11,7 +11,8 @@ afterEach(() => {
   document.documentElement.dir = '';
 });
 
-const LAST = SLIDES.length;
+// The stand-in base has no server.
+const LAST = listSlides(false).length;
 
 function liveWords(): string {
   return slidesWindow().querySelector('[aria-live="polite"]')?.textContent ?? '';
@@ -97,4 +98,34 @@ test('every slide has a title and words in English', () => {
     expect(slideWords[slide.name]?.title, slide.name).toBeTruthy();
     expect(slideWords[slide.name]?.text, slide.name).toBeTruthy();
   }
+});
+
+test('without a server the slides about Ask and Planet are left out, and with one they show', () => {
+  const names = (hasServer: boolean) => listSlides(hasServer).map((slide) => slide.name);
+
+  expect(names(true)).toEqual(expect.arrayContaining(['ask', 'planet', 'lessons']));
+  expect(names(false)).toContain('lessons');
+  expect(names(false)).not.toContain('ask');
+  expect(names(false)).not.toContain('planet');
+});
+
+test('with a server set, the open tour counts the slides about it too', async () => {
+  await showTourButton({ connection: () => ({ kind: 'lost' }) });
+
+  fireEvent.click(startButton());
+
+  expect(slidesWindow().textContent).toContain(`1/${SLIDES.length}`);
+});
+
+test('the slides stay the same after "Show me", even if a server address was set meanwhile', async () => {
+  let kind: 'off' | 'lost' = 'off';
+  addTarget('palette.bar', { x: 10, y: 10, width: 40, height: 40 });
+  await showTourButton({ connection: () => ({ kind }) });
+  fireEvent.click(startButton());
+  fireEvent.click(screen.getByRole('button', { name: english.showAround }));
+
+  kind = 'lost';
+  fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+
+  expect(slidesWindow().textContent).toContain(`1/${LAST}`);
 });

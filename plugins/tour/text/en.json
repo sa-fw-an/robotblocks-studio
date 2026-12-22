@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Home",
-      "text": "Home opens each time you come back. Continue your last project, start a New project, or open Examples, Planet, Lessons or one of My projects. The app's icon in the toolbar opens Home again."
+      "text": "Home opens each time you come back. Continue your last project, start a New project, or open Examples, Lessons or one of My projects. The app's icon in the toolbar opens Home again."
     },
     "toolbar": {
       "title": "The toolbar",
@@ -202,9 +202,13 @@
       "title": "Ask",
       "text": "Ask opens beside your blocks. The Helper answers questions and can make or fix a project, the Tune maker makes tunes, and Reflection talks about what you made. Ask needs a server: add its address in Settings › Online."
     },
-    "planetLessons": {
-      "title": "Planet and Lessons",
-      "text": "Planet shares your projects and finds what others share. Lessons are guided steps with badges and an Explorer Journal. Open them from Home, or from the tools list."
+    "planet": {
+      "title": "Planet",
+      "text": "Planet shares your projects and finds what others share. Open it from Home, or from the tools list."
+    },
+    "lessons": {
+      "title": "Lessons",
+      "text": "Lessons are guided steps with badges and an Explorer Journal. Open them from Home, or from the tools list."
     },
     "settings": {
       "title": "Settings",

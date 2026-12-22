@@ -21,6 +21,7 @@ const PALETTES = new Map<string, PaletteDefinition>([
 function showList(
   list: { info: PluginInfo; isOn: boolean; isInPreset: boolean }[],
   shows: 'blocks' | 'tools' = 'blocks',
+  hiddenPlugins: ReadonlySet<string> = new Set(),
 ) {
   const turned: string[] = [];
   render(
@@ -31,6 +32,7 @@ function showList(
         turnOn: (plugins) => turned.push(`on ${plugins.join()}`),
         turnOff: (plugins) => turned.push(`off ${plugins.join()}`),
       }}
+      hiddenPlugins={hiddenPlugins}
       registry={{ palettes: PALETTES }}
       findText={findText}
     />,
@@ -73,6 +75,20 @@ test('a plugin that is on shows its palette’s colour; one that is off has none
   const tiles = [...document.querySelectorAll('.rbs-palette-tile')];
   expect(tiles[0]?.getAttribute('style')).toBeNull();
   expect(tiles[1]?.getAttribute('style')).toContain('var(--block-media-pictures-fill)');
+});
+
+test('a plugin that is hidden, as it needs a server and none is set, is not offered', () => {
+  showList(
+    [
+      { info: info('media', 'Media'), isOn: false, isInPreset: false },
+      { info: info('data', 'Data'), isOn: false, isInPreset: false },
+    ],
+    'blocks',
+    new Set(['media']),
+  );
+
+  expect(screen.queryByRole('switch', { name: 'Media' })).toBeNull();
+  expect(screen.getByRole('switch', { name: 'Data' })).toBeTruthy();
 });
 
 test('with nothing left to add, the list says so', () => {
