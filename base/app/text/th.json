@@ -142,7 +142,8 @@
     "slow": "ช้า",
     "speedNow": "{slow} (ตอนนี้ {speed})",
     "emptyHint": "ลากบล็อกมาที่นี่ หรือเปิด{examples}",
-    "noStartHint": "เพิ่มบล็อกเริ่ม แล้วกดเล่น",
+    "noStartHint": "ต้องมีบล็อกเริ่มก่อนจึงจะเล่นได้",
+    "addStart": "เพิ่มบล็อกเริ่ม",
     "runStatus": {
       "running": "กำลังเล่น",
       "paused": "หยุดชั่วคราว",

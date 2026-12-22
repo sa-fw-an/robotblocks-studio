@@ -169,7 +169,8 @@
     "slow": "بطيئة",
     "speedNow": "{slow} (الآن {speed})",
     "emptyHint": "اسحب كتلة إلى هنا، أو افتح {examples}.",
-    "noStartHint": "أضف كتلة «ابدأ»، ثم اضغط «تشغيل».",
+    "noStartHint": "يحتاج «تشغيل» إلى كتلة «ابدأ».",
+    "addStart": "أضف كتلة «ابدأ»",
     "runStatus": {
       "running": "يعمل",
       "paused": "متوقف مؤقتًا",

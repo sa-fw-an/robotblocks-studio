@@ -169,7 +169,8 @@
     "slow": "Lento",
     "speedNow": "{slow} (ahora {speed})",
     "emptyHint": "Arrastra un bloque aquí o abre {examples}.",
-    "noStartHint": "Agrega un bloque de inicio y luego pulsa Reproducir.",
+    "noStartHint": "Reproducir necesita un bloque de inicio.",
+    "addStart": "Agregar un bloque de inicio",
     "runStatus": {
       "running": "Funcionando",
       "paused": "En pausa",

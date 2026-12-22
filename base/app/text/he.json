@@ -142,7 +142,8 @@
     "slow": "לאט",
     "speedNow": "{slow} (עכשיו {speed})",
     "emptyHint": "גרור לכאן בלוק, או פתח את {examples}.",
-    "noStartHint": "הוסף בלוק \"התחל\", ואז לחץ על נגן.",
+    "noStartHint": "כדי לנגן צריך בלוק \"התחל\".",
+    "addStart": "הוסף בלוק \"התחל\"",
     "runStatus": {
       "running": "פועל",
       "paused": "מושהה",

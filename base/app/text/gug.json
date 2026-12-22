@@ -142,7 +142,8 @@
     "slow": "Mbegue",
     "speedNow": "{slow} (ko’ág̃a {speed})",
     "emptyHint": "Embosyryry peteĩ bloque ápe, térã eipe'a {examples}.",
-    "noStartHint": "Embojoapy peteĩ bloque Ñepyrũ, upéi emboguejy Embopu.",
+    "noStartHint": "Embopu hag̃ua oñeikotevẽ peteĩ bloque Ñepyrũ.",
+    "addStart": "Embojoapy bloque Ñepyrũ",
     "runStatus": {
       "running": "Omba’apo hína",
       "paused": "Opytu’u hína",

@@ -171,7 +171,8 @@
     "slow": "ゆっくり",
     "speedNow": "{slow}（いまは {speed}）",
     "emptyHint": "ブロックを ここに ドラッグするか、{examples}を ひらいてね。",
-    "noStartHint": "スタート ブロックを ついかして、じっこうを おしてね。",
+    "noStartHint": "じっこうには スタート ブロックが いるよ。",
+    "addStart": "スタート ブロックを ついか",
     "runStatus": {
       "running": "じっこうちゅう",
       "paused": "いちじ ていしちゅう",

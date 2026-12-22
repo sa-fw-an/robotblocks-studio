@@ -171,7 +171,8 @@
     "slow": "Slow",
     "speedNow": "{slow} (now {speed})",
     "emptyHint": "Drag a block here, or open {examples}.",
-    "noStartHint": "Add a Start block, then press Play.",
+    "noStartHint": "Play needs a Start block.",
+    "addStart": "Add a Start block",
     "runStatus": {
       "running": "Running",
       "paused": "Paused",

@@ -142,7 +142,8 @@
     "slow": "Lent",
     "speedNow": "{slow} (maintenant {speed})",
     "emptyHint": "Fais glisser un bloc ici, ou ouvre {examples}.",
-    "noStartHint": "Ajoute un bloc commencer, puis appuie sur Jouer.",
+    "noStartHint": "Jouer a besoin d’un bloc commencer.",
+    "addStart": "Ajouter un bloc commencer",
     "runStatus": {
       "running": "En cours",
       "paused": "En pause",

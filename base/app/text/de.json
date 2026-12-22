@@ -142,7 +142,8 @@
     "slow": "Langsam",
     "speedNow": "{slow} (gerade {speed})",
     "emptyHint": "Zieh einen Block hierher oder öffne {examples}.",
-    "noStartHint": "Füge einen Starten-Block hinzu und drück dann Spielen.",
+    "noStartHint": "Spielen braucht einen Starten-Block.",
+    "addStart": "Starten-Block hinzufügen",
     "runStatus": {
       "running": "Läuft",
       "paused": "Pausiert",

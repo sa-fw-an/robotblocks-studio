@@ -142,7 +142,8 @@
     "slow": "Nwayọọ",
     "speedNow": "{slow} (ugbu a {speed})",
     "emptyHint": "Dọrọ ngọngọ bịa ebe a, ma ọ bụ mepee {examples}.",
-    "noStartHint": "Tinye ngọngọ Bido, wee pịa Gwuo egwu.",
+    "noStartHint": "Gwuo egwu chọrọ ngọngọ Bido.",
+    "addStart": "Tinye ngọngọ Bido",
     "runStatus": {
       "running": "Ọ na-agba",
       "paused": "Akwụsịtụrụ",

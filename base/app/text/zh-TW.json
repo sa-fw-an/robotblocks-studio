@@ -142,7 +142,8 @@
     "slow": "慢速",
     "speedNow": "{slow}（目前 {speed}）",
     "emptyHint": "把積木拖到這裡，或打開{examples}。",
-    "noStartHint": "加一個「啟動」積木，然後按「播放」。",
+    "noStartHint": "播放需要一個「啟動」積木。",
+    "addStart": "加一個「啟動」積木",
     "runStatus": {
       "running": "執行中",
       "paused": "已暫停",

@@ -28,6 +28,8 @@ function showControls(project: Project = makeStartProject()) {
     <RunControls
       run={run}
       engine={engine}
+      project={{ read: () => project, subscribe: () => () => undefined }}
+      addStartBlock={undefined}
       slowSeconds={0.5}
       announcer={announcer}
       findText={findText}
@@ -72,9 +74,9 @@ test('Play with no Start block shows a short hint instead of doing nothing', asy
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
-  expect(await screen.findByText('Add a Start block, then press Play.')).toBeTruthy();
+  expect(await screen.findByText('Play needs a Start block.')).toBeTruthy();
   await waitFor(() => {
-    expect(announcer.read().polite).toBe('Add a Start block, then press Play.');
+    expect(announcer.read().polite).toBe('Play needs a Start block.');
   });
 });
 

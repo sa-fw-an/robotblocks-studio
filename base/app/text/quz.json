@@ -142,7 +142,8 @@
     "slow": "Pisi pisi",
     "speedNow": "{slow} (kunan {speed})",
     "emptyHint": "Huk bloqueta kayman aysay, utaq {examples} kichay.",
-    "noStartHint": "Huk Qallariy bloqueta yapay, chaymantataq Waqachiyta ñit’iy.",
+    "noStartHint": "Waqachinapaq huk Qallariy bloque necesitakun.",
+    "addStart": "Qallariy bloqueta yapay",
     "runStatus": {
       "running": "Purichkan",
       "paused": "Sayaykachisqa",
