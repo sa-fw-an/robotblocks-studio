@@ -62,7 +62,7 @@ for (const size of SIZES) {
   });
 }
 
-test('Settings lists General, Look and size and Plugins, with no Project, and the open one is current', async ({
+test('Settings lists General, Look and size, Online and Plugins, with no Project, and the open one is current', async ({
   page,
 }) => {
   await openApp(page);
@@ -71,7 +71,7 @@ test('Settings lists General, Look and size and Plugins, with no Project, and th
 
   await sections.getByRole('button', { name: 'Plugins', exact: true }).click();
 
-  for (const name of ['General', 'Look and size']) {
+  for (const name of ['General', 'Look and size', 'Online']) {
     await expect(sections.getByRole('button', { name, exact: true })).toBeVisible();
   }
   await expect(sections.getByRole('button', { name: 'Project', exact: true })).toHaveCount(0);
@@ -83,7 +83,7 @@ test('Settings lists General, Look and size and Plugins, with no Project, and th
 
 test('the server address shows its connection live, in a polite line', async ({ page }) => {
   await openApp(page);
-  const settings = await openSettingsSection(page, 'General');
+  const settings = await openSettingsSection(page, 'Online');
   const address = settings.getByRole('textbox', { name: 'Server address' });
   const status = settings.getByRole('status');
 

@@ -193,6 +193,7 @@
       "sections": {
         "general": "全般",
         "look": "見た目と大きさ",
+        "online": "オンライン",
         "plugins": "プラグイン"
       },
       "reset": "はじめの設定にもどす",

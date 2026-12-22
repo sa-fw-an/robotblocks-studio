@@ -193,6 +193,7 @@
       "sections": {
         "general": "一般",
         "look": "外觀和大小",
+        "online": "線上",
         "plugins": "外掛"
       },
       "reset": "恢復成預設值",

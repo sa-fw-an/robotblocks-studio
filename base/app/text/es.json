@@ -220,6 +220,7 @@
       "sections": {
         "general": "General",
         "look": "Aspecto y tamaño",
+        "online": "En línea",
         "plugins": "Complementos"
       },
       "reset": "Volver a lo original",

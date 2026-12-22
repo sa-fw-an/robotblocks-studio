@@ -193,6 +193,7 @@
       "sections": {
         "general": "Général",
         "look": "Apparence et taille",
+        "online": "En ligne",
         "plugins": "Extensions"
       },
       "reset": "Remettre les valeurs par défaut",

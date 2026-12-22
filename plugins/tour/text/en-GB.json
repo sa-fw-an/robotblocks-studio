@@ -194,7 +194,7 @@
     },
     "ask": {
       "title": "Ask",
-      "text": "Ask opens beside your blocks. The Helper answers questions and can make or fix a project, the Tune maker makes tunes, and Reflection talks about what you made. Ask needs a server: add its address in Settings › General."
+      "text": "Ask opens beside your blocks. The Helper answers questions and can make or fix a project, the Tune maker makes tunes, and Reflection talks about what you made. Ask needs a server: add its address in Settings › Online."
     },
     "planetLessons": {
       "title": "Planet and Lessons",

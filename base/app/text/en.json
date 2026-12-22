@@ -222,6 +222,7 @@
       "sections": {
         "general": "General",
         "look": "Look and size",
+        "online": "Online",
         "plugins": "Plugins"
       },
       "reset": "Reset to defaults",

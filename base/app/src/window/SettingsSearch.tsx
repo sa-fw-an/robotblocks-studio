@@ -5,10 +5,10 @@ import { EmptyState } from './EmptyState';
 import { SettingRows } from './SettingRows';
 import type { SettingsScreenProps } from './SettingsPage';
 import { ServerRow } from './ServerRow';
-import { GENERAL_SECTION, nearbyTextKey } from './setting-sections';
+import { ONLINE_SECTION, nearbyTextKey } from './setting-sections';
 import type { SettingEntry, SettingSection } from './setting-sections';
 
-/** A section with the settings in it that match a search, and whether General's server row matches too. */
+/** A section with the settings in it that match a search, and whether Online's server row matches too. */
 type FoundSection = { section: SettingSection; entries: SettingEntry[]; hasServer: boolean };
 
 // A setting's own words: its name, and its help line when it has one.
@@ -20,7 +20,7 @@ function wordsOf({ definition }: SettingEntry, findText: FindText): string {
 
 // The server row isn't a plain setting, so its own words are searched here: its name and its help line.
 function isServerFound(section: SettingSection, wanted: string, findText: FindText): boolean {
-  if (section.name !== GENERAL_SECTION) return false;
+  if (section.name !== ONLINE_SECTION) return false;
   const words = `${findText('window.settings.server.label')} ${findText('window.settings.server.help')}`;
   return words.toLowerCase().includes(wanted);
 }
@@ -37,7 +37,7 @@ function searchSections(
     const entries = isNameFound
       ? section.entries
       : section.entries.filter((entry) => wordsOf(entry, findText).includes(wanted));
-    const hasServer = section.name === GENERAL_SECTION && isNameFound;
+    const hasServer = section.name === ONLINE_SECTION && isNameFound;
     const found = {
       section,
       entries,
