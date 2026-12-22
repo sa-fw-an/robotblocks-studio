@@ -102,12 +102,13 @@ test('Every plugin can be turned on/off from Settings › Blocks and tools witho
 test('a plugin switch works with the keyboard alone', async ({ page }) => {
   await openApp(page);
   const screen = await openPluginsPage(page);
-  const drums = screen.getByRole('switch', { name: 'Drums' });
+  const lessons = screen.getByRole('switch', { name: 'Lessons' });
 
-  await drums.focus();
+  // Nothing needs Lessons, so its switch asks no question.
+  await lessons.focus();
   await page.keyboard.press('Space');
 
-  await expect(drums).not.toBeChecked();
+  await expect(lessons).not.toBeChecked();
 });
 
 test('Switching preset keeps the project; blocks from turned-off plugins show as placeholders.', async ({

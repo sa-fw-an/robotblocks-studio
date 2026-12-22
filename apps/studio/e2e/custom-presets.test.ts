@@ -51,6 +51,8 @@ async function saveMyClass(page: Page): Promise<string> {
   await openApp(page);
   const screen = await openSettingsSection(page, ENGLISH, ENGLISH.plugins);
   await screen.getByRole('switch', { name: ENGLISH.drums }).click();
+  // Rhythm maker needs Drums, so the app asks first.
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Turn off' }).click();
   await expect(screen.getByRole('switch', { name: ENGLISH.drums })).not.toBeChecked();
   await closeDialogs(page);
   const look = await openSettingsSection(page, ENGLISH, ENGLISH.look);
