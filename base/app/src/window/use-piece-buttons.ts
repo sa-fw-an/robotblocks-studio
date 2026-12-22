@@ -3,7 +3,7 @@ import type { PieceButtonState } from '@rbs/plugin-api';
 import type { PlacedPiece } from './piece-order';
 import type { PieceParts } from './PieceView';
 
-/** Each toolbar piece's button state by full name. */
+/** Each piece's button state by full name. */
 export type PieceButtons = ReadonlyMap<string, PieceButtonState>;
 
 const READY: PieceButtonState = { kind: 'ready' };
@@ -13,7 +13,7 @@ export function buttonStateOf(buttons: PieceButtons, fullName: string): PieceBut
   return buttons.get(fullName) ?? READY;
 }
 
-/** Watches every toolbar piece that has `watchButton`, and stops when the pieces change or the toolbar goes. */
+/** Watches every piece in a space that has `watchButton`, and stops when the pieces change or the space goes. */
 export function usePieceButtons(pieces: PlacedPiece[], kernel: PieceParts['kernel']): PieceButtons {
   const [buttons, setButtons] = useState<PieceButtons>(new Map());
   // The list is made again on every draw, so the watching starts again only when its names change.
