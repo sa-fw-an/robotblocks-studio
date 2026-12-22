@@ -369,7 +369,9 @@
     "export": {
       "working": "جارٍ إنشاء {name}…",
       "done": "{name} جاهز.",
-      "failed": "تعذّر إنشاء {name}."
+      "failed": "تعذّر إنشاء {name}.",
+      "cancel": "إلغاء",
+      "cancelled": "أُلغي {name}."
     },
     "toolsList": {
       "search": "ابحث عن أداة",

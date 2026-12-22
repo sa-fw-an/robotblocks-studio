@@ -508,7 +508,8 @@
     "export": {
       "working": "Ojejapo hína {name}…",
       "done": "{name} oĩmbáma.",
-      "failed": "{name} ndaikatúi ojejapo."
+      "failed": "{name} ndaikatúi ojejapo.",
+      "cancel": "Heja"
     },
     "toolsList": {
       "search": "Eheka peteĩ tembipuru’i",

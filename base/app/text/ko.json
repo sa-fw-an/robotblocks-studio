@@ -508,7 +508,9 @@
     "export": {
       "working": "{name} 만드는 중…",
       "done": "{name}이(가) 준비됐어요.",
-      "failed": "{name}을(를) 만들 수 없었어요."
+      "failed": "{name}을(를) 만들 수 없었어요.",
+      "cancel": "취소",
+      "cancelled": "{name} 만들기를 취소했어요."
     },
     "toolsList": {
       "search": "도구 찾기",

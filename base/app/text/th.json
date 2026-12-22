@@ -508,7 +508,9 @@
     "export": {
       "working": "กำลังสร้าง {name}…",
       "done": "{name} พร้อมแล้ว",
-      "failed": "สร้าง {name} ไม่ได้"
+      "failed": "สร้าง {name} ไม่ได้",
+      "cancel": "ยกเลิก",
+      "cancelled": "ยกเลิก {name} แล้ว"
     },
     "toolsList": {
       "search": "ค้นหาเครื่องมือ",

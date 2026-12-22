@@ -10,11 +10,14 @@ The WAV file is written by our own small code: 16-bit PCM, stereo, 44,100 sample
 - A muted or soloed-out stack is left out, as in every export: exports follow what you hear.
 - It hands those bookings to the sound plugin's `sound.render` service, which plays them into an
   offline audio graph through the same instruments, effects and limiter as live play.
+- The sound is made 20 seconds at a time (`sound-pieces.ts`, `render-wav.ts`), so only one piece is
+  ever held as raw sound. Each piece runs on until its last notes have rung out, laid over the
+  next. A song of more than one piece shows a bar with **Cancel**, heard after the piece being made.
 - A 1.5 s tail lets the last notes and effects fade out.
 - A project that plays no note or drum makes no file: a warning says there is nothing to save.
-- A WAV is cut at 10 minutes on computers and 3 minutes on phones and tablets (a finger as the
-  main pointer), because the offline renderer holds the whole song in memory. A `forever`
-  program is cut there too.
+- A WAV is cut at 30 minutes on computers and 10 minutes on phones and tablets (a finger as the
+  main pointer), because the finished file, about 10 MB a minute, is held until it is saved. A
+  `forever` program is cut there too.
 
 ## Needs
 

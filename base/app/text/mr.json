@@ -508,7 +508,9 @@
     "export": {
       "working": "{name} बनवत आहे…",
       "done": "{name} तयार आहे.",
-      "failed": "{name} बनवता आले नाही."
+      "failed": "{name} बनवता आले नाही.",
+      "cancel": "रद्द करा",
+      "cancelled": "{name} रद्द केले."
     },
     "toolsList": {
       "search": "साधन शोधा",

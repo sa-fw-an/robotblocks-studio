@@ -11,6 +11,10 @@ export type ExportCtx = {
   blocksPicture(): string;
   /** The app's play-only page as one standalone HTML file, with the project and its added files inside as data. */
   playerPage(): Promise<string>;
+  /** Says how much of a long export is done, from 0 to 1. The first call shows a bar with Cancel, so an exporter that calls it must heed `signal`. */
+  showProgress(share: number): void;
+  /** Aborted when the user presses Cancel. The exporter then stops and gives back `undefined`. */
+  signal: AbortSignal;
 };
 
 /** A file type a plugin can save the project as, listed in Settings › Project › Export. */

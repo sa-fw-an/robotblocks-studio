@@ -508,7 +508,9 @@
     "export": {
       "working": "{name} wird gemacht…",
       "done": "{name} ist fertig.",
-      "failed": "{name} konnte nicht gemacht werden."
+      "failed": "{name} konnte nicht gemacht werden.",
+      "cancel": "Abbrechen",
+      "cancelled": "{name} wurde abgebrochen."
     },
     "toolsList": {
       "search": "Ein Werkzeug finden",

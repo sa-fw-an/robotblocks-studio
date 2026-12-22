@@ -508,7 +508,9 @@
     "export": {
       "working": "{name} hazırlanır…",
       "done": "{name} hazırdır.",
-      "failed": "{name} hazırlana bilmədi."
+      "failed": "{name} hazırlana bilmədi.",
+      "cancel": "Ləğv et",
+      "cancelled": "{name} ləğv edildi."
     },
     "toolsList": {
       "search": "Alət tap",

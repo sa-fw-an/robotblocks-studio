@@ -508,7 +508,9 @@
     "export": {
       "working": "Création de {name}…",
       "done": "{name} est prêt.",
-      "failed": "Impossible de créer {name}."
+      "failed": "Impossible de créer {name}.",
+      "cancel": "Annuler",
+      "cancelled": "{name} a été annulé."
     },
     "toolsList": {
       "search": "Trouver un outil",
