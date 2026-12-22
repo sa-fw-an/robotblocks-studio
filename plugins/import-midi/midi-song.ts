@@ -7,9 +7,10 @@ import type {
   SongChange,
   SongsRead,
 } from '../import-song/services';
-import { SIXTEENTH_STEPS, stepOf, stepsToWholeNotes } from './grid-steps';
+import { stepsToWholeNotes, wideStepOf } from './grid-steps';
 import { findParts } from './midi-parts';
-import type { MidiChange, MidiNote, MidiPart } from './midi-parts';
+import type { MidiChange, MidiPart } from './midi-parts';
+import { placeNotes } from './note-places';
 import { readMidi } from './read-midi';
 import type { MidiFile } from './read-midi';
 
@@ -29,10 +30,13 @@ const MINOR_KEYS = 'Ab Eb Bb F C G D A E B F# C# G# D# A#'.split(' ');
 const MOST_SHARPS = 7;
 // A meter's bottom number is a power of 2; past 64 it is a broken file, not music.
 const LARGEST_METER_BOTTOM = 64;
+const HIGHEST_VELOCITY = 127;
+const LOUDEST_VOLUME = 100;
+const VOLUME_STEP = 10;
 
 // A key signature with more than 7 sharps or flats, or a meter with no beats, is left out.
 function songChange(change: MidiChange, ticksPerQuarter: number): SongChange[] {
-  const at = stepsToWholeNotes(stepOf(change.tick, ticksPerQuarter));
+  const at = stepsToWholeNotes(wideStepOf(change.tick, ticksPerQuarter));
   if (change.kind === 'tempo') {
     return [
       {
@@ -52,30 +56,28 @@ function songChange(change: MidiChange, ticksPerQuarter: number): SongChange[] {
   return [{ at, kind: 'key', key: { tonic, mode: change.isMinor ? 'minor' : 'major' } }];
 }
 
-// Each note's start and end go to the grid, and it lasts at least a 1/16 note.
-function songNote(
-  note: MidiNote,
-  part: MidiPart,
-  ticksPerQuarter: number,
-  generalMidi: GeneralMidi,
-): ImportedNote {
-  const start = stepOf(note.start, ticksPerQuarter);
-  const end = Math.max(stepOf(note.end, ticksPerQuarter), start + SIXTEENTH_STEPS);
-  const placed = {
-    start: stepsToWholeNotes(start),
-    length: stepsToWholeNotes(end - start),
-    key: note.key,
-  };
-  return part.isDrum ? { ...placed, drum: generalMidi.drumOf(note.key) } : placed;
+// Velocity 1 to 127 becomes a volume to the nearest 10. Notes played by hand differ a little each
+// time, and a step nobody hears would only fill the project with volume blocks.
+function volumeOf(velocity: number): number {
+  const volume = Math.round((velocity / HIGHEST_VELOCITY) * (LOUDEST_VOLUME / VOLUME_STEP));
+  return Math.max(volume, 1) * VOLUME_STEP;
 }
 
 function songPart(part: MidiPart, ticksPerQuarter: number, generalMidi: GeneralMidi): ImportedPart {
-  return {
-    name: part.name,
-    instrument: part.isDrum ? '' : generalMidi.instrumentOf(part.program),
-    isDrums: part.isDrum,
-    notes: part.notes.map((note) => songNote(note, part, ticksPerQuarter, generalMidi)),
-  };
+  const places = placeNotes(part, ticksPerQuarter);
+  const notes = part.notes.flatMap((note, index): ImportedNote[] => {
+    const place = places[index];
+    if (place === undefined) return [];
+    const placed = {
+      start: stepsToWholeNotes(place.start),
+      length: stepsToWholeNotes(place.end - place.start),
+      key: note.key,
+      volume: volumeOf(note.velocity),
+    };
+    return [part.isDrum ? { ...placed, drum: generalMidi.drumOf(note.key) } : placed];
+  });
+  const instrument = part.isDrum ? '' : generalMidi.instrumentOf(part.program);
+  return { name: part.name, instrument, isDrums: part.isDrum, notes };
 }
 
 /** A MIDI file as a song to import: one part for each channel of each track that plays notes,
