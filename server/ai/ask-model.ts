@@ -45,13 +45,17 @@ function problemOf(status: number, errorBody: unknown): ModelProblem {
 }
 
 // No network, a wrong address and a provider too slow to answer all mean the same: it is down.
-async function send(call: ProviderCall, waitMs: number): Promise<Response | undefined> {
+async function send(
+  call: ProviderCall,
+  waitMs: number,
+  hungUp: AbortSignal,
+): Promise<Response | undefined> {
   try {
     return await fetch(call.url, {
       method: 'POST',
       headers: call.headers,
       body: JSON.stringify(call.body),
-      signal: AbortSignal.timeout(waitMs),
+      signal: AbortSignal.any([AbortSignal.timeout(waitMs), hungUp]),
     });
   } catch {
     return undefined;
@@ -68,21 +72,31 @@ function busyWaitSeconds(response: Response): number | undefined {
   return seconds;
 }
 
+// Waits this long, or until the caller hangs up.
+async function waitUnlessHungUp(ms: number, hungUp: AbortSignal): Promise<void> {
+  try {
+    await wait(ms, undefined, { signal: hungUp });
+  } catch {
+    // Hanging up only ends the wait: the ask after it sees the signal and stops.
+  }
+}
+
 // Sends the call, and once more after the wait a busy provider asks for, if it is short.
 async function sendWaitingIfBusy(
   call: ProviderCall,
   waitMs: number,
+  hungUp: AbortSignal,
 ): Promise<Response | undefined> {
-  const response = await send(call, waitMs);
+  const response = await send(call, waitMs, hungUp);
   const seconds = response === undefined ? undefined : busyWaitSeconds(response);
   if (seconds === undefined) return response;
-  await wait(seconds * 1_000);
-  return send(call, waitMs);
+  await waitUnlessHungUp(seconds * 1_000, hungUp);
+  return send(call, waitMs, hungUp);
 }
 
-async function readAnswer(response: Response): Promise<unknown> {
+async function readAnswer(response: Response | undefined): Promise<unknown> {
   try {
-    return await response.json();
+    return await response?.json();
   } catch {
     // A body that is not JSON is an answer of the wrong shape.
     return undefined;
@@ -94,14 +108,17 @@ async function askOneModel(
   config: AiConfig,
   request: ModelRequest,
   waitMs: number,
+  hungUp: AbortSignal,
 ): Promise<ModelAnswer> {
   const isAnthropic = config.style === 'anthropic';
   const response = await sendWaitingIfBusy(
     isAnthropic ? anthropicCall(config, request) : openAiCall(config, request),
     waitMs,
+    hungUp,
   );
-  if (response === undefined) return { problem: 'provider-down', detail: 'no answer in time' };
   const answer = await readAnswer(response);
+  if (hungUp.aborted) return { problem: 'stopped', detail: 'the caller hung up' };
+  if (response === undefined) return { problem: 'provider-down', detail: 'no answer in time' };
   // The error body is read only to name the problem: it is never written out or sent on.
   if (!response.ok) {
     return {
@@ -121,13 +138,17 @@ async function askOneModel(
 }
 
 /** Asks the configured model, and the backup model when the first is busy or down, and gives the answer
- * as text, or why there is none. */
-export async function askModel(config: AiConfig, request: ModelRequest): Promise<ModelAnswer> {
-  if (config.backupModel === undefined) return askOneModel(config, request, MODEL_WAIT_MS);
-  const answer = await askOneModel(config, request, WAIT_BEFORE_BACKUP_MS);
+ * as text, or why there is none. When `hungUp` aborts, the call to the model stops at once. */
+export async function askModel(
+  config: AiConfig,
+  request: ModelRequest,
+  hungUp: AbortSignal,
+): Promise<ModelAnswer> {
+  if (config.backupModel === undefined) return askOneModel(config, request, MODEL_WAIT_MS, hungUp);
+  const answer = await askOneModel(config, request, WAIT_BEFORE_BACKUP_MS, hungUp);
   const needsBackup =
     'problem' in answer &&
     (answer.problem === 'provider-busy' || answer.problem === 'provider-down');
   if (!needsBackup) return answer;
-  return askOneModel({ ...config, model: config.backupModel }, request, MODEL_WAIT_MS);
+  return askOneModel({ ...config, model: config.backupModel }, request, MODEL_WAIT_MS, hungUp);
 }
