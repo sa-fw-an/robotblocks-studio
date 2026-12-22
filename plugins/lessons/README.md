@@ -8,7 +8,8 @@ no blocks. It adds the Lessons tool (in the Learn tool group) and a Lessons tile
 **A lesson** has a story, a mission, hint cards, quest rewards and badges (`echo-lessons.ts`,
 `sea-lessons.ts`). Its words live under `levels.<number>` in `text/`. Opening a lesson puts its
 starter blocks (`starters/level-<number>.ts`) in place of every stack, in one edit step that undo
-takes back (`open-lesson.ts`). If the workspace has blocks, it asks first. If a plugin the blocks
+takes back (`open-lesson.ts`). If the workspace has blocks of the learner's own, it
+asks first; an untouched new project is replaced without asking. If a plugin the blocks
 come from is off, it says which and changes nothing.
 
 **Check my work** reads the project and says whether the lesson's goal is met (`checks/`,
@@ -23,7 +24,7 @@ writing is never required.
 | 1, 2 | Echo Island | the actions called under start follow a song-map, with any names that keep its shape |
 | 3 | Echo Island | a rhythm saved from Rhythm maker is called under start |
 | 4 | Echo Island | two Phrase maker drum actions, looped by a repeat under start |
-| 5 | Harmony Geometry Reef | a triangle, a square and a pentagon, each under its own start |
+| 5 | Harmony Geometry Reef | a triangle, a square and a pentagon, under any start |
 | 6 | Harmony Geometry Reef | rhythms in 2 and 3, an avatar and on every note do under start |
 | 7 | Broadcast Bay | an arc in a loop, a broadcast named with +, a mod, and a listening action |
 | 8 | Starlight Summit | Twinkle Twinkle's three phrases from Phrase maker, in the form A1 A2 B B A1 A2 |

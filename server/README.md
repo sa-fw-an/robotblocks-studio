@@ -2,7 +2,7 @@
 
 A small local server for the plugins that need one, like sharing projects or asking an AI model. The app works without it: those plugins switch off when no server answers. How a plugin finds the server and switches off: [server-backed-plugins.md](../handbook/server-backed-plugins.md).
 
-It is Node and TypeScript, on [Express](https://expressjs.com). Besides Node's built-in parts it may use only express, express-rate-limit, cors, octokit (GitHub's client) and jsonwebtoken (only in `git-planet/`); lint checks this. Node runs the `.ts` files as they are, by stripping the types.
+It is Node and TypeScript, on [Express](https://expressjs.com). Besides Node's built-in parts it may use only express, express-rate-limit, cors, octokit (GitHub's client) and jsonwebtoken (only in `git-planet/`); lint checks this. The `cors` package is allowed but not installed: `cors.ts` does that job. Node runs the `.ts` files as they are, by stripping the types.
 
 ## Run it
 
@@ -94,12 +94,12 @@ Then:
 How routes work:
 
 - A route's key is a method and a path, like `'GET /health'`. Paths match exactly; for a part that changes, use the query, like `/projects?id=12`, read with `request.url.searchParams`.
-- A call with any method but `GET` must send `content-type: application/json`, and come from a page in `ALLOWED_ORIGINS` or from no page at all, like `curl` or another program on this computer. Anything else gets 403. This stops another website from making the person's browser change things on the server: a page can't send JSON to another site without the browser asking the server first.
+- An app page may call with `GET`, `POST` or `PUT` (`cors.ts`). A call with any method but `GET` must send `content-type: application/json`, and come from a page in `ALLOWED_ORIGINS` or from no page at all, like `curl` or another program on this computer. Anything else gets 403. This stops another website from making the person's browser change things on the server: a page can't send JSON to another site without the browser asking the server first.
 - `request.body` is the JSON the app sent, already read, or `undefined`. It comes from outside: check it before you use it.
 - `request.callerAddress` is the caller's network address, like `127.0.0.1`, to limit how often one caller may ask. Behind a proxy every call comes from the proxy, so all callers share one address, unless `TRUST_PROXY=yes`. Only set it when a proxy is really there: any caller can write `X-Forwarded-For`. Rate limits count callers by `callerGroup` (`caller-group.ts`), and Planet's the same way through express-rate-limit: an IPv6 address by its /64, since one home or phone often holds a whole /64 and can change address inside it. So behind a proxy, or a school's shared internet (NAT), everyone shares one address and one limit, unless the proxy is trusted.
 - `request.hungUp` is an `AbortSignal` that aborts when the caller closes the connection, like when a learner presses Stop. Give it to long work, like a `fetch`, so the work ends too.
 - Answer `{ status, body }`. The server sends the body as JSON.
-- If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB gets 413 as soon as the server sees it is too big, and the connection closes, an unknown route gets 404.
+- If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB (10 MB for Planet) gets 413 as soon as the server sees it is too big, and the connection closes, an unknown route gets 404.
 - Keep a feature's files in `server/data/`, like Planet's `data/projects.sqlite`.
 - A feature with many routes, or paths with parts that change, can bring its own Express router instead: a `RouterFeature` (`routes.ts`) with the `path` it is mounted at, like Planet's `routes/planet.ts`.
 

@@ -22,6 +22,9 @@ Settings, or else the project title.
 - The words sung on the notes, as the score service finds them, in a `\lyricmode` block for each
   verse (`partOneVerseOne`), shown under the part's staff. Each note head has its syllable or a `_`,
   tied and slurred notes too, so LilyPond's own rule for held syllables is off (`lilypond-lyrics.ts`).
+- Volume marks and note marks: a dynamic as `\p`, a crescendo from `\<` to `\!`, a decrescendo from
+  `\>` to `\!`, an accent as `->`, staccato as `\staccato`, a slur in `( )`.
+- A pickup (a short first bar) as `\partial`.
 - Drum parts in `\drummode` with LilyPond's drum names, on a drum staff. Each drum staff brings its
   own `drumStyleTable`, so each drum has the head and place of the score's drum key. The percussion
   line is a one-line drum staff whose sounds are named above the notes (`^\markup \small "gong"`)

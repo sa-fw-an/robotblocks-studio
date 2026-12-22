@@ -7,10 +7,17 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { BlockCtx, BlockId, Fraction, MayPause } from '@rbs/plugin-api';
-import { beatOfBar } from './bar-place';
+import { beatOfBar, countStartOf } from './bar-place';
 import { secondsAt } from './beat-time';
 import musicMemory from './memory';
-import type { BeatHook, HelperStart, Meter, MusicThreadMemory, TempoStretch } from './memory';
+import type {
+  BeatHook,
+  HelperStart,
+  Meter,
+  MeterStart,
+  MusicThreadMemory,
+  TempoStretch,
+} from './memory';
 
 // Actions belong to logic, so music finds them by the Start block's full name.
 const ACTION_BLOCK = 'logic.action';
@@ -51,18 +58,18 @@ function isBefore(first: Fraction, second: Fraction): boolean {
 /** Where a note sits in the music: its tempo stretch, its place before and after, and the meter it plays in. */
 type NoteSpan = { stretch: TempoStretch; before: Fraction; after: Fraction; meter: Meter };
 
-// The first beat at or after `place`, counted from the end of the pickup, so beats in the pickup count below 0.
-function firstBeatFrom(place: Fraction, pickup: Fraction, beatValue: Fraction): number {
-  const beats = divideFractions(subtractFractions(place, pickup), beatValue);
+// The first beat at or after `place`, counted from `countStart`, so beats in the pickup count below 0.
+function firstBeatFrom(place: Fraction, countStart: Fraction, beatValue: Fraction): number {
+  const beats = divideFractions(subtractFractions(place, countStart), beatValue);
   return Math.ceil(beats.top / beats.bottom);
 }
 
-// Every beat that starts inside the note, counted exactly from the end of the pickup.
-function beatTimesInside(note: NoteSpan, pickup: Fraction): number[] {
+// Every beat that starts inside the note, counted exactly from `countStart`.
+function beatTimesInside(note: NoteSpan, countStart: Fraction): number[] {
   const { beatValue } = note.meter;
   const times: number[] = [];
-  for (let beat = firstBeatFrom(note.before, pickup, beatValue); ; beat++) {
-    const place = addFractions(pickup, multiplyFractions(makeFraction(beat, 1), beatValue));
+  for (let beat = firstBeatFrom(note.before, countStart, beatValue); ; beat++) {
+    const place = addFractions(countStart, multiplyFractions(makeFraction(beat, 1), beatValue));
     if (!isBefore(place, note.after)) return times;
     times.push(secondsAt(note.stretch, place));
   }
@@ -107,28 +114,36 @@ function startsOnHook(hook: BeatHook, note: NoteSpan, start: NoteStart): boolean
   if (hook.every !== 'strong-beat') return false;
   // A strong beat past the end of the bar means every so many beats, counted from the first beat.
   if (hook.beat > note.meter.beatsPerBar) {
-    const beatNumber = addFractions(start.beatsAfterPickup, makeFraction(1, 1));
+    const { beatNumber } = start;
     return beatNumber.bottom === 1 && beatNumber.top % hook.beat === 0;
   }
   return isWholeNumber(start.beatOfBar, hook.beat);
 }
 
-/** Where a note starts: its beat of the bar (0 in the pickup), the beats since the pickup, and the strong beats then. */
-type NoteStart = { beatOfBar: Fraction; beatsAfterPickup: Fraction; strongBeats: number[] };
+/** Where a note starts: its beat of the bar (0 in the pickup), its beat since the pickup (from 1), the strong beats then, and where beats count from. */
+type NoteStart = {
+  beatOfBar: Fraction;
+  beatNumber: Fraction;
+  strongBeats: number[];
+  countStart: MeterStart;
+};
 
-function hookTimes(hook: BeatHook, note: NoteSpan, start: NoteStart, pickup: Fraction): number[] {
+function hookTimes(hook: BeatHook, note: NoteSpan, start: NoteStart): number[] {
   const startTime = secondsAt(note.stretch, note.before);
-  if (hook.every === 'beat') return beatTimesInside(note, pickup);
+  if (hook.every === 'beat') return beatTimesInside(note, start.countStart.place);
   if (hook.every === 'note') return [startTime];
   return startsOnHook(hook, note, start) ? [startTime] : [];
 }
 
 function noteStartOf(thread: MusicThreadMemory, note: NoteSpan): NoteStart {
-  const sincePickup = subtractFractions(note.before, thread.pickup);
+  const countStart = countStartOf(thread);
+  const sinceStart = subtractFractions(note.before, countStart.place);
+  const beatsSinceStart = divideFractions(sinceStart, note.meter.beatValue);
   return {
-    beatOfBar: beatOfBar(note.before, thread.pickup, note.meter),
-    beatsAfterPickup: divideFractions(sincePickup, note.meter.beatValue),
+    beatOfBar: beatOfBar(note.before, countStart, note.meter),
+    beatNumber: addFractions(beatsSinceStart, makeFraction(countStart.beatsBefore + 1, 1)),
     strongBeats: strongBeatsOf(thread),
+    countStart,
   };
 }
 
@@ -145,7 +160,7 @@ export function findHelperStarts(
     const stack = findActionStack(ctx, hook.action);
     if (stack === undefined) continue;
     const isInThread = hook.every !== 'beat';
-    for (const time of hookTimes(hook, note, start, thread.pickup)) {
+    for (const time of hookTimes(hook, note, start)) {
       starts.push({ time, stack, isInThread });
     }
   }

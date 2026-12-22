@@ -14,7 +14,7 @@
   "notReadable": "Bu faylı oxumaq olmadı.",
   "noNotes": "Bu mahnıda nota yoxdur.",
   "manyBlocks": "Seçilmiş hissələr {count} blok yaradır, bu {limit} sayından çoxdur. Bu qədər böyük layihə yavaş ola bilər, ona görə daha az hissə əlavə etmək istəyə bilərsən.",
-  "howItReads": "MIDI notaları ən yaxın 1/16 notaya və ya üçlü bölgüyə keçir. Hər notanın nə qədər gur olduğu, forşlaqlar və başqa bəzəklər kənarda qalır.",
+  "howItReads": "Əl ilə çalınmış MIDI faylında notalar ən yaxın 1/16 notaya və ya üçlü bölgüyə keçir. Səs yüksəkliyinin sürüşmələri, trellər və başqa bəzəklər kənarda qalır.",
   "tune": "Melodiya",
   "tuneNumber": "Melodiya {number}",
   "parts": "Hissələr",

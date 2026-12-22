@@ -27,11 +27,11 @@ A tool is a window a user opens from a tool block or the tools list.
    ```
 
 2. List it in `main.ts`. `icon` names one of the base's icons, in `base/plugin-api/src/icons.tsx`. Pick one no
-   other tool or palette uses, or draw a new one there in the same line style:
+   other tool or palette uses (a test checks), or draw a new one there in the same line style:
 
    ```ts
    tools: [
-     { name: 'view', title: 'wiggle.title', icon: 'table', view: WiggleView, minWidth: 320, minHeight: 200 },
+     { name: 'view', title: 'wiggle.title', icon: 'eye', view: WiggleView, minWidth: 320, minHeight: 200 },
    ],
    ```
 
@@ -231,7 +231,7 @@ how the stage looks or behaves goes in its View menu, not in a button of its own
 ## Add an item to the Help menu or the Add menu
 
 A piece in the `help.menu` space is an item of the toolbar's Help menu, before Block help. A piece in the `add.menu`
-space is an item of the rail's Add menu, after More blocks and More tools; on a phone, Add is at the foot of the Tools
+space is an item of the side panel's Add menu, after More blocks and More tools; on a phone, Add is at the foot of the Tools
 tab. Put something there that adds to the project, like a picture. An item needs `label`, `icon` and `act`. Its `view`, if it has one, stays on the page, so it can draw the dialog that `act` opens:
 
 ```ts

@@ -16,14 +16,12 @@ Blocks that build blocks while the program runs. Its palette is called "Program"
 - `run-block` runs a block, with the blocks below it, inside this thread. A start block starts its
   stack as a new thread instead.
 - `move-block` moves a loose stack in the workspace.
-- `delete-block` deletes a block and everything below it and inside it.
+- `delete-block` deletes a block and everything below it, inside it and plugged into it.
 
 Blocks are found by id, never by place. Every change is one edit step, and the engine
 groups one run's steps into one undo step, "Changes made while running". A running block can't
 be deleted or unhooked, and a run makes at most 5,000 edits. A headless render, like an export,
 edits a throwaway copy of the project.
-
-Not built yet: `open-palette` and `save-as` need calls the base doesn't give yet.
 
 ## Needs
 

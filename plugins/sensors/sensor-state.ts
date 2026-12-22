@@ -85,7 +85,8 @@ function makeService(
   return {
     lastKey: () => (engine.isRendering() ? '' : state.lastKey),
     takeKeyCode: () => {
-      const keyCode = engine.isRendering() ? 0 : state.keyCode;
+      if (engine.isRendering()) return 0;
+      const { keyCode } = state;
       state.keyCode = 0;
       return keyCode;
     },

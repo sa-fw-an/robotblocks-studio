@@ -72,9 +72,6 @@
     "blocks": "Blocs",
     "hidePanel": "Masquer le panneau latéral",
     "tools": "Outils",
-    "add": "Ajouter",
-    "flow": "Flux",
-    "action": "Action",
     "graphics": "Graphismes",
     "guide": "Guide",
     "takeTour": "Faire une visite",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Palettes",
-      "text": "La barre au bord de la fenêtre a un bouton pour chaque palette. Appuie sur l'un d'eux pour voir ses blocs dans le panneau latéral, puis fais glisser un bloc sur l'espace de travail. Masque le panneau latéral pour donner plus de place à tes blocs."
+      "text": "Le panneau latéral contient les blocs, regroupés en palettes. Appuie sur une palette pour voir ses blocs, puis fais glisser un bloc sur l'espace de travail. Masque le panneau pour donner plus de place à tes blocs : une barre étroite prend sa place, avec un bouton pour chaque palette qui rouvre le panneau."
     },
     "blockMenu": {
       "title": "Le menu du bloc",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Outils",
-      "text": "Outils, en bas de la barre latérale, montre tous les outils par groupes, comme Faire de la musique. Sur un téléphone, c'est l'onglet Outils en bas. Chaque outil s'ouvre dans sa propre fenêtre : d'abord son action principale, puis son travail, et une ligne d'état en bas."
+      "text": "L'onglet Outils, en haut du panneau latéral, montre tous les outils par groupes, comme Faire de la musique. Sur un téléphone, l'onglet Outils est en bas. Chaque outil s'ouvre dans sa propre fenêtre : d'abord son action principale, puis son travail, et une ligne d'état en bas."
     },
     "ask": {
       "title": "Demander",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Paramètres",
-      "text": "Dans Paramètres, le thème et la taille des blocs sont dans Apparence et taille, ta langue est dans Général, et Ce que tu crées et chaque extension sont dans Blocs et outils. Ajouter, en bas de la barre latérale, ajoute d'autres extensions à ton ensemble."
+      "text": "Dans Paramètres, le thème et la taille des blocs sont dans Apparence et taille, ta langue est dans Général, et Ce que tu crées et chaque extension sont dans Blocs et outils. Ajouter, en bas du panneau latéral, ajoute d'autres extensions à ton ensemble."
     },
     "help": {
       "title": "Aide",

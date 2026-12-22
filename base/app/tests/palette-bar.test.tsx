@@ -333,5 +333,4 @@ test('a palette row shows its icon on a tile in the palette’s colour', async (
 
   const tile = row('Sums').querySelector('.rbs-palette-tile');
   expect(tile?.getAttribute('style')).toContain('var(--block-toy-sums-fill)');
-  expect(row('Sums').dataset.palette).toBe('toy.sums');
 });

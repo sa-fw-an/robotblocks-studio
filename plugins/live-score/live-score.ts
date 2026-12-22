@@ -1,3 +1,4 @@
+import { compareFractions, makeFraction } from '@rbs/plugin-api';
 import type { BlockId, Fraction, SentMessage } from '@rbs/plugin-api';
 import type { HeardChange } from '../score/services';
 import { barAt, changeMeter, FIRST_BAR_COUNT, startBars } from './bars';
@@ -13,7 +14,7 @@ import {
   readThreadStack,
   readTurtleMoved,
 } from './read-messages';
-import type { NotePlayed, TurtleMoved } from './read-messages';
+import type { MeterChanged, NotePlayed, TurtleMoved } from './read-messages';
 
 /** One note a thread played, with the bar it starts in, counted from 1, and the key, meter or tempo its thread set since its note before. */
 export type LiveNote = NotePlayed & { bar: number; change?: HeardChange };
@@ -28,6 +29,11 @@ export type LiveLoopEnd = {
   notesBefore: number;
   movesBefore: number;
 };
+
+type Meter = MeterChanged['meter'];
+
+// A thread starts in 4/4.
+const FIRST_METER: Meter = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
 
 /** Everything one thread (one turtle) played and moved since Play, in the order it happened. */
 export type LiveThread = {
@@ -44,6 +50,8 @@ export type LiveThread = {
   // The length of the short bar before bar 1, in whole notes, from its stack's `music.pickup`.
   pickup?: Fraction;
   bars: BarCount;
+  // The meter last set, so setting the same one again starts no new bar.
+  meter: Meter;
   // A meter set since the last note: it starts counting at the next note.
   nextBarLength?: Fraction;
   // A key, meter or tempo set since the last note: sheet music writes it at the next note.
@@ -84,6 +92,7 @@ function makeThread(id: number, name: string): LiveThread {
     passes: [],
     loopEnds: [],
     bars: FIRST_BAR_COUNT,
+    meter: FIRST_METER,
   };
 }
 
@@ -120,10 +129,19 @@ function addChange(score: LiveScore, thread: number, change: HeardChange): void 
   found.nextChange = { ...found.nextChange, ...change };
 }
 
+function isSameMeter(first: Meter, second: Meter): boolean {
+  return (
+    first.beatsPerBar === second.beatsPerBar &&
+    compareFractions(first.beatValue, second.beatValue) === 0
+  );
+}
+
 function hearMeter(score: LiveScore, message: SentMessage): void {
   const changed = readMeterChanged(message.data);
   if (changed === undefined) return;
-  threadOf(score, changed.thread).nextBarLength = changed.barLength;
+  const thread = threadOf(score, changed.thread);
+  if (!isSameMeter(changed.meter, thread.meter)) thread.nextBarLength = changed.barLength;
+  thread.meter = changed.meter;
   addChange(score, changed.thread, { meter: changed.meter });
 }
 

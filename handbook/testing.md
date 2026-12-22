@@ -122,6 +122,7 @@ e2e tests open the built app in Google Chrome with Playwright: a desktop window,
 ```sh
 pnpm build
 pnpm test:e2e                                       # all of them
+pnpm test:e2e:changed                               # only test files your changes touch
 pnpm exec playwright test apps/studio/e2e/my.test.ts  # one file
 ```
 

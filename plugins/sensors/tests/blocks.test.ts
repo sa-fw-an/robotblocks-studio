@@ -194,3 +194,14 @@ test('a live run still reads the key and the pointer while a render gets ready',
   expect(runBlock(keyBlock, world.ctx)).toBe('a');
   expect(runBlock(mouseXBlock, world.ctx)).toBe(5);
 });
+
+test('a key pressed during a live run is still there after a render asks for one', async () => {
+  const world = await startBlocks();
+  await world.pressKey('a');
+
+  world.render.isOn = true;
+  expect(runBlock(keyCodeBlock, world.ctx)).toBe(0);
+  world.render.isOn = false;
+
+  expect(runBlock(keyCodeBlock, world.ctx)).toBe(65);
+});

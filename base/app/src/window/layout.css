@@ -7,7 +7,7 @@
   min-height: 0;
 }
 
-/* The header row stays; only the view under it scrolls (rail.css). */
+/* The header row stays; only the view under it scrolls (side-panel.css). */
 .rbs-palette-bar {
   display: flex;
   flex: none;
@@ -59,7 +59,7 @@
   background: var(--ui-focus);
 }
 
-/* Hidden, the panel takes no room; the rail shows a button to bring it back.
+/* Hidden, the panel takes no room and the rail takes its place.
    Its views keep their width while they slide out, and stay out of reach once hidden. */
 .rbs-palette-bar[data-closed] {
   border-inline-end-width: 0;

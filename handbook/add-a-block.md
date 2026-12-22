@@ -37,6 +37,7 @@ export default defineBlock({
 - `name` is the short name. Its full name is `wiggle.pause`.
 - `palette` is one of your palettes, or another plugin's by full name, like `tools.tools`.
 - `run` gets `ctx` and the slot values, already worked out.
+- A `value` block also says what it gives back, like `gives: 'number'`.
 
 ## 3. Slots
 
@@ -50,7 +51,8 @@ slots: {
 |---|---|
 | `type` | `number`, `fraction`, `text`, `yes-no`, `dropdown`, `name`, `anything`, `file`, or a plugin's type like `music.pitch` |
 | `default` | the value a new block starts with |
-| `rules` | `min`, `max`, `whole`, `allowed`, `notEmpty` |
+| `rules` | `min`, `max`, `more` (above this number), `whole`, `allowed`, `notEmpty` |
+| `options` | for a `dropdown`, its list of choices; for a `name`, the kind of name it holds, like `{ kind: 'logic.variable' }` |
 | `quickPicks` | ready-made choices in the picker |
 | `lazy: true` | not worked out before `run`. Ask for it with `yield* ctx.value('test')`. Use it when the block reads the slot many times, like `while`. |
 
@@ -130,7 +132,7 @@ Every block needs a label, a name for each slot, and a help line in `text/en.jso
 }
 ```
 
-`searchWords` is optional: other words a learner may type to find the block, separated by a comma and a space. Translate the idea, not the word. Search shows a block whose label is exactly what was typed first, then blocks with exactly that search word.
+`searchWords` is optional, but each palette needs at least one block that has them. They are other words a learner may type to find the block, separated by a comma and a space. Translate the idea, not the word. Search shows a block whose label is exactly what was typed first, then blocks with exactly that search word.
 
 ## 9. An example (for blocks beginners use)
 
@@ -146,6 +148,12 @@ example: {
 ## 10. List it and test it
 
 Add the block to `blocks: [...]` in `main.ts`. Then test it: see [testing.md](testing.md).
+
+The server's AI tools know every block from saved files. After you add a block, or change its slots or English words, write them again, or a test fails:
+
+```sh
+pnpm --filter @rbs/server knowledge
+```
 
 ## Show it in the Code tool
 

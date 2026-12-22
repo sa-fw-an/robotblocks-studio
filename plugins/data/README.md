@@ -19,7 +19,7 @@ How they behave:
   first fills the gap with 0. Places are kept from 1 to 1,000.
 - A heap or a dictionary goes in and out of blocks as JSON text, like `[1, "sol"]` or
   `{"key": 0}`. `heap`, `dictionary` and the `show` blocks give that text; `set-heap` and
-  `set-dictionary` read it. A fraction is written as its text, like `"1/3"`.
+  `set-dictionary` read it. A fraction is written as a number, like `0.5`.
 - `save-heap` and `save-dictionary` give the person a `.json` file to keep. A headless run,
   like an export, saves nothing.
 - `load-heap` and `load-dictionary` read a JSON or text file added to the project (with the
@@ -37,7 +37,7 @@ How they behave:
 
 ## Needs
 
-- `logic`: the `show` blocks print through logic's `print` service.
+- `logic`: the `show` blocks print through the `logic` service's `print`.
 - Optional `turtle`: its `drivenStack` says whose heap to use, so inside ensemble's `as-thread`
   the heap blocks use the named turtle's heap.
 
