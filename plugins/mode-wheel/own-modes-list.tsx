@@ -83,7 +83,7 @@ export function OwnModes(props: OwnModesProps): ReactNode {
       <h3 className="rbs-tool-heading">{heading}</h3>
       <SaveRow {...props} />
       {ownModes.length === 0 && <p className="mode-wheel-hint">{api.text.find('noOwn')}</p>}
-      <ul className="mode-wheel-own" aria-label={heading}>
+      <ul className="rbs-tool-choices mode-wheel-own" aria-label={heading}>
         {ownModes.map((own) => (
           <OwnModeRow
             key={own.name}
