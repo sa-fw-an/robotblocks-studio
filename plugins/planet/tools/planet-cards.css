@@ -52,6 +52,30 @@
   object-fit: cover;
 }
 
+/* A project's blocks start at the corner and are cut off where the picture ends, so they stay big enough to
+   read. Blocks run left to right in every language. */
+.planet-picture.is-blocks {
+  position: relative;
+  overflow: hidden;
+  direction: ltr;
+}
+
+.planet-picture.is-blocks img {
+  max-width: none;
+  transform-origin: 0 0;
+  transform: scale(var(--planet-blocks-scale, 0.85));
+}
+
+.planet-picture.is-blocks .rbs-icon {
+  position: absolute;
+  inset: 0;
+  width: 25%;
+  max-width: 2.5rem;
+  height: auto;
+  margin: auto;
+  color: var(--ui-muted);
+}
+
 .planet-card-body {
   display: grid;
   gap: 0.125rem;
@@ -208,6 +232,8 @@
 }
 
 .planet-viewer-body > .planet-picture {
+  --planet-blocks-scale: 1.5;
+
   max-height: 100%;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);

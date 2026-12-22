@@ -1,5 +1,6 @@
 import { act, render } from '@testing-library/react';
 import { makeBaseStandIns } from '@rbs/kernel';
+import type { BaseParts } from '@rbs/kernel';
 import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { vi } from 'vitest';
 import type { SavePointsRestoreService } from '../../save-points/services';
@@ -66,7 +67,7 @@ export function fakeServer(answers: Record<string, Answer>): Call[] {
 }
 
 /** A project with this id, as the app holds it. */
-function projectWithId(id: string): Project {
+export function projectWithId(id: string): Project {
   const project = { format: 1, id, title: 'My tune', created: '', modified: '', app: '' };
   return {
     ...project,
@@ -79,7 +80,13 @@ function projectWithId(id: string): Project {
   };
 }
 
-type ShowOptions = { shown?: Shown; restore?: SavePointsRestoreService; check?: FeatureCheck };
+type ShowOptions = {
+  shown?: Shown;
+  restore?: SavePointsRestoreService;
+  check?: FeatureCheck;
+  // How the app reads and draws a project that is not open.
+  files?: Partial<BaseParts['files']>;
+};
 
 const PLANET_ON: FeatureCheck = { isOn: true, address: ADDRESS };
 
@@ -99,6 +106,7 @@ export async function showPlanet({
   shown = 'explore',
   restore,
   check = PLANET_ON,
+  files,
 }: ShowOptions = {}) {
   let openProject = projectWithId('p1');
   const opener = vi.fn(() => {
@@ -111,9 +119,11 @@ export async function showPlanet({
     planetCheck,
     {
       files: {
+        ...makeBaseStandIns().files,
         saveFile: () => Promise.resolve(SAVE_BYTES),
         readFile: vi.fn(),
         openProject: opener,
+        ...files,
       },
       program: { read: () => openProject, apply: vi.fn(), findSlotValues: () => [] },
       notify,
@@ -124,15 +134,8 @@ export async function showPlanet({
   );
   const api = kernel.apiFor('planet');
   const planet = drawAt(api, shown);
-  return {
-    api,
-    planet,
-    openProject: opener,
-    notify,
-    announce,
-    openSettings,
-    changeCheck: planetCheck.change,
-  };
+  const changeCheck = planetCheck.change;
+  return { api, planet, openProject: opener, notify, announce, openSettings, changeCheck };
 }
 
 /** What Planet keeps in this browser's local storage now. */

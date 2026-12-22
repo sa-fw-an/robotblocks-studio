@@ -24,6 +24,7 @@ async function startAt(search: string, check = PLANET_ON) {
   const openSettings = vi.fn();
   const kernel = await startPlanet(check, {
     files: {
+      ...makeBaseStandIns().files,
       saveFile: () => Promise.resolve(new Uint8Array()),
       readFile: () => Promise.resolve({ problem: 'damaged' }),
       openProject: (file) => {

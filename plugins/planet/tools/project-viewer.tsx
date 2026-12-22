@@ -3,6 +3,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { SharedProject } from '../read-projects';
 import { makerLine } from './project-card';
+import { ProjectBlocks } from './project-blocks';
 import { ProjectPicture, TagList } from './project-picture';
 import { sayWhen } from './relative-time';
 import { useTakeFocus } from './take-focus';
@@ -92,8 +93,9 @@ export function ProjectViewer(props: ViewerProps): ReactNode {
         <ProjectPicture
           src={picture}
           alt={find('card.pictureAlt').replace('{title}', project.title)}
-          repoName={project.repoName}
-        />
+        >
+          <ProjectBlocks parts={planet.parts} repoName={project.repoName} />
+        </ProjectPicture>
         <ViewerWords {...props} titleId={titleId} />
       </div>
     </section>
