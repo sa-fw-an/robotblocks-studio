@@ -52,6 +52,8 @@ To keep work after the window closes, use `toolWindow`:
   other are one undo step, so a drag is too. Undo and Redo draw an open tool again with the work of
   that moment, and closing the tool joins its steps into one: a single Undo then takes the whole
   visit back.
+  When a button also writes blocks, pass its edit step: `saveWork(value, step)`. Both are then one
+  undo step. See the `tools` service's `writeAgainStep` in `plugins/tools/README.md`.
 - `save(value)` and `saved` keep one value for the whole tool in this browser, like a size it was
   set to. It is never kept in the project.
 

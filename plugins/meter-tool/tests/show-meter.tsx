@@ -21,6 +21,8 @@ import english from '../text/en.json' with { type: 'json' };
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  // The ids of the old blocks each write went over.
+  writtenOver: string[][];
   played: Omit<NoteBooking, 'at'>[];
   kept: PlainValue[];
 };
@@ -55,25 +57,23 @@ const PROJECT: Project = {
   blocks: {},
 };
 
-function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
+function notInThisFake(): never {
+  throw new Error('The Meter tool should not need this');
+}
+
+function fakeTools(setup: FoundBlock[], record: ToolRecord, toUpdate: string[]): ToolsService {
   return {
     listSetup: () => setup,
-    addStackStep: (_project, blocks, label) => {
+    blocksToUpdate: () => toUpdate,
+    writeAgainStep: (_project, { blocks, made, label }) => {
       record.written.push([...blocks]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      record.writtenOver.push([...made]);
+      return { step: { label, source: 'tool', changes: [], focus: [] }, made: ['new1'] };
     },
-    addStacksStep: (_project, _stacks, label) => ({
-      label,
-      source: 'tool',
-      changes: [],
-      focus: [],
-    }),
-    addActionStep: (_project, _action, label) => ({
-      label,
-      source: 'tool',
-      changes: [],
-      focus: [],
-    }),
+    stillMade: notInThisFake,
+    addStackStep: notInThisFake,
+    addStacksStep: notInThisFake,
+    addActionStep: notInThisFake,
   };
 }
 
@@ -82,24 +82,29 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
     savedWork: saved,
-    saveWork: (value) => record.kept.push(value),
+    saveWork: (value, step) => {
+      record.kept.push(value);
+      if (step !== undefined) record.applied.push(step);
+    },
   };
 }
 
-function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number) {
+function startTool(
+  { setup = [], bpm = 90, blocks = {}, toUpdate = [] }: Shown,
+  record: ToolRecord,
+) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
     ...base.program,
-    read: () => PROJECT,
-    apply: (step) => record.applied.push(step),
+    read: () => ({ ...PROJECT, blocks }),
   };
   const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       standIn('tools', (api) => {
-        api.services.provide('tools', fakeTools(setup, record));
+        api.services.provide('tools', fakeTools(setup, record, toUpdate));
       }),
       standIn('music', (api) => {
         api.services.provide('music.tempo', { projectTempo: () => bpm });
@@ -118,8 +123,22 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number) {
 
 /** Shows the Meter tool with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm`. */
 export async function showMeter(setup: FoundBlock[] = [], bpm = 90, saved?: PlainValue) {
-  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
-  const kernel = await startTool(setup, record, bpm);
-  render(<MeterView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />);
+  return showMeterIn({ setup, bpm, saved });
+}
+
+/** What the tool opens to: also the project's blocks, and the ids of those Make blocks should write over. */
+type Shown = {
+  setup?: FoundBlock[];
+  bpm?: number;
+  saved?: PlainValue | undefined;
+  blocks?: Project['blocks'];
+  toUpdate?: string[];
+};
+
+export async function showMeterIn(shown: Shown) {
+  const record: ToolRecord = { applied: [], written: [], writtenOver: [], played: [], kept: [] };
+  const kernel = await startTool(shown, record);
+  const toolWindow = fakeWindow(record, shown.saved);
+  render(<MeterView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);
   return record;
 }

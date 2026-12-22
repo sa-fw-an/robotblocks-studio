@@ -78,6 +78,10 @@ function projectWithToolBlock(bars: number): Project {
   };
 }
 
+function notInThisFake(): never {
+  throw new Error('This tool should not need this');
+}
+
 function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   const emptyStep = (label: string): EditStep => ({
     label,
@@ -91,6 +95,9 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([...blocks]);
       return emptyStep(label);
     },
+    writeAgainStep: notInThisFake,
+    stillMade: notInThisFake,
+    blocksToUpdate: notInThisFake,
     addStacksStep: (_project, _stacks, label) => emptyStep(label),
     addActionStep: (_project, _action, label) => emptyStep(label),
   };

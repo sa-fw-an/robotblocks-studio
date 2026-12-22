@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import type { ToolDefinition, ToolProps } from '@rbs/plugin-api';
+import type { EditStep, ToolDefinition, ToolProps } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showWindow } from './window-setup';
 import { SEA_WITH_PIECES } from './sea-pieces';
@@ -11,7 +11,17 @@ afterEach(() => {
 });
 
 // The net tool's words, as its text file would hold them.
-const NET_WORDS = { done: 'Done', keep: 'Keep a knot', untie: 'Untie it' };
+const NET_WORDS = { done: 'Done', keep: 'Keep a knot', untie: 'Untie it', make: 'Make a net' };
+
+const MAKE_NET: EditStep = {
+  label: 'sea.net',
+  source: 'tool',
+  changes: [
+    { kind: 'addBlock', id: 'n1', block: { name: 'sea.wave' } },
+    { kind: 'addStack', index: 0, stack: { top: 'n1', x: 0, y: 0 } },
+  ],
+  focus: ['n1'],
+};
 
 // A tool that shows the work it kept, and can keep some or close itself.
 function NetView({ toolWindow }: ToolProps) {
@@ -27,6 +37,12 @@ function NetView({ toolWindow }: ToolProps) {
       words: NET_WORDS.untie,
       act: () => {
         toolWindow.saveWork('no knot');
+      },
+    },
+    {
+      words: NET_WORDS.make,
+      act: () => {
+        toolWindow.saveWork('made', MAKE_NET);
       },
     },
     {
@@ -121,6 +137,21 @@ test('Undo takes the work back in the open tool, and Redo brings it again', asyn
   });
 
   expect(kept('"knot"')).toBeTruthy();
+});
+
+test('work saved with an edit step is one undo step with it', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.net');
+
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.make }));
+  expect(shown.project.read().stacks).toHaveLength(1);
+  expect(shown.project.read().pluginData).not.toEqual({});
+  await changeProject(() => {
+    shown.project.undo();
+  });
+
+  expect(shown.project.read().stacks).toEqual([]);
+  expect(kept('nothing')).toBeTruthy();
 });
 
 test('closing the tool joins its work into one undo step', async () => {
