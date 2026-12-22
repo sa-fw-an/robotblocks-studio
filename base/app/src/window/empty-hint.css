@@ -1,12 +1,13 @@
-/* Where the first block would go, in the room the stage card leaves at the start side (stage-card.css). */
+/* In the middle of the room the stage card leaves at the start side (stage-card.css). */
 .rbs-empty-hint {
   position: absolute;
-  inset-block-start: 1.5rem;
+  inset-block-start: 45%;
   inset-inline-start: 1.5rem;
-  max-width: calc(100cqw - min(32rem, 60cqw) - 3.5rem);
+  width: calc(100cqw - min(32rem, 60cqw) - 3.5rem);
   margin: 0;
   color: var(--ui-muted);
-  font-size: var(--rbs-text-sm);
+  font-size: var(--rbs-text-lg);
+  text-align: center;
   line-height: 1.5;
   text-wrap: balance;
   /* A press or a drop beside the button reaches the workspace. */
@@ -37,13 +38,13 @@
 
 /* The stage has its own tab on a phone, so the line gets the whole width. */
 .rbs-window[data-phone-view] .rbs-empty-hint {
-  max-width: calc(100% - 3rem);
+  width: calc(100% - 3rem);
 }
 
 /* The docked stage covers the top of the workspace here (layout.css). */
 @media (max-width: 1023px) and (orientation: portrait) {
   .rbs-window:not([data-phone-view]) .rbs-empty-hint {
     inset-block: auto 6rem;
-    max-width: calc(100% - 3rem);
+    width: calc(100% - 3rem);
   }
 }
