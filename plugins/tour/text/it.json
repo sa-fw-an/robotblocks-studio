@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Home",
-      "text": "La Home si apre ogni volta che torni. Continua il tuo ultimo progetto, inizia un Nuovo progetto, oppure apri Esempi, Pianeta, Lezioni o uno de I miei progetti. L'icona dell'app nella barra degli strumenti riapre la Home."
+      "text": "La Home si apre ogni volta che torni. Continua il tuo ultimo progetto, inizia un Nuovo progetto, oppure apri Esempi, Lezioni o uno de I miei progetti. L'icona dell'app nella barra degli strumenti riapre la Home."
     },
     "toolbar": {
       "title": "La barra degli strumenti",
@@ -202,9 +202,13 @@
       "title": "Chiedi",
       "text": "Chiedi si apre accanto ai tuoi blocchi. L'Aiutante risponde alle domande e può creare o sistemare un progetto, Crea melodie crea melodie, e Riflessione parla di quello che hai creato. Chiedi ha bisogno di un server: aggiungi il suo indirizzo in Impostazioni › Online."
     },
-    "planetLessons": {
-      "title": "Pianeta e Lezioni",
-      "text": "Pianeta condivide i tuoi progetti e trova quello che condividono gli altri. Le Lezioni sono passi guidati con distintivi e un Diario dell'esploratore. Aprili dalla Home o dall'elenco degli strumenti."
+    "planet": {
+      "title": "Pianeta",
+      "text": "Pianeta condivide i tuoi progetti e trova quello che condividono gli altri. Aprilo dalla Home o dall'elenco degli strumenti."
+    },
+    "lessons": {
+      "title": "Lezioni",
+      "text": "Le Lezioni sono passi guidati con distintivi e un Diario dell'esploratore. Aprile dalla Home o dall'elenco degli strumenti."
     },
     "settings": {
       "title": "Impostazioni",

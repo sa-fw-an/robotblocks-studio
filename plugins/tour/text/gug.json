@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Óga",
-      "text": "Óga ijuruja peteĩteĩ jey reju jave. Eku’ejey ne proyecto pahápe, eñepyrũ peteĩ Proyecto pyahu, térã embojuruja Techapyrã, Planeta, Mbo’epy térã peteĩ Che proyecto-kuéra-gui. App ra’ãnga’i Tembipuru’i ryrúpe ombojuruja jey Óga."
+      "text": "Óga ijuruja peteĩteĩ jey reju jave. Eku’ejey ne proyecto pahápe, eñepyrũ peteĩ Proyecto pyahu, térã embojuruja Techapyrã, Mbo’epy térã peteĩ Che proyecto-kuéra-gui. App ra’ãnga’i Tembipuru’i ryrúpe ombojuruja jey Óga."
     },
     "toolbar": {
       "title": "Tembipuru’i ryru",
@@ -202,9 +202,13 @@
       "title": "Porandu",
       "text": "Porandu ijuruja ne bloque ykére. Pytyvõhára ombohovái porandu ha ikatu ojapo térã omyatyrõ peteĩ proyecto, Purahéi apoha ojapo purahéi, ha Ñepy’amongeta oñe’ẽ rejapo va’ekuére. Porandu oikotevẽ peteĩ servidor: emoĩ hendaguã Ñemboheko › Internet-pe."
     },
-    "planetLessons": {
-      "title": "Planeta ha Mbo’epy",
-      "text": "Planeta omoherakuã ne proyecto-kuéra ha ojuhu ambue omoherakuãva. Mbo’epy ha’e pykue oisãmbyhýva, techaukaha ha Jeheka’ára Kuatiaryru reheve. Embojuruja Óga-gui, térã tembipuru’i lista-gui."
+    "planet": {
+      "title": "Planeta",
+      "text": "Planeta omoherakuã ne proyecto-kuéra ha ojuhu ambue omoherakuãva. Embojuruja Óga-gui, térã tembipuru’i lista-gui."
+    },
+    "lessons": {
+      "title": "Mbo’epy",
+      "text": "Mbo’epy ha’e pykue oisãmbyhýva, techaukaha ha Jeheka’ára Kuatiaryru reheve. Embojuruja Óga-gui, térã tembipuru’i lista-gui."
     },
     "settings": {
       "title": "Ñemboheko",

@@ -70,8 +70,8 @@
   margin-block-start: 0.25rem;
 }
 
-.tour-planet-lessons .rbs-home-tiles {
-  grid-template-columns: repeat(2, 14rem);
+.tour-one-tile .rbs-home-tiles {
+  grid-template-columns: 14rem;
   margin: 0;
 }
 
@@ -190,10 +190,6 @@
   /* One card a row, its picture beside its name, as the picker itself shows them on a phone. */
   .tour-picker .rbs-picker-cards {
     grid-template-columns: 16rem;
-  }
-
-  .tour-planet-lessons .rbs-home-tiles {
-    grid-template-columns: 14rem;
   }
 
   .tour-home {
