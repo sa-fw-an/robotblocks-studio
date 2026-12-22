@@ -90,7 +90,8 @@
     "showLyrics": "הצג מילים",
     "hideLyrics": "הסתר מילים",
     "status": "שורות: {rows} · תווים: {notes} · מסומנים: {marked}",
-    "playingStatus": "מנגן תו {number} מתוך {notes}"
+    "playingStatus": "מנגן תו {number} מתוך {notes}",
+    "hint": "גרור על המשבצות כדי לצבוע; באצבע, החזק קודם. גרור את סוף התו כדי להאריך אותו."
   },
   "steps": {
     "save": "שמור את המשפט כפעולה",

@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}：强拍是 {beats}",
     "noStrong": "{sign}：没有强拍",
-    "made": "已创建拍号积木。撤销就能还原。"
+    "made": "已创建拍号积木。撤销就能还原。",
+    "updated": "已更新拍号积木。撤销就能还原。"
   },
   "more": "更多操作",
   "reset": "恢复成工具积木的拍号",
   "steps": {
     "makeMeter": "创建拍号积木"
-  }
+  },
+  "updateBlocks": "更新积木"
 }

@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: battiti forti {beats}",
     "noStrong": "{sign}: nessun battito forte",
-    "made": "Blocchi del metro creati. Annulla li toglie."
+    "made": "Blocchi del metro creati. Annulla li toglie.",
+    "updated": "Blocchi del metro aggiornati. Annulla torna indietro."
   },
   "more": "Altre azioni",
   "reset": "Torna al metro del blocco dello strumento",
   "steps": {
     "makeMeter": "Crea blocchi del metro"
-  }
+  },
+  "updateBlocks": "Aggiorna blocchi"
 }

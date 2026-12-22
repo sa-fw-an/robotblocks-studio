@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: betonte Schläge {beats}",
     "noStrong": "{sign}: keine betonten Schläge",
-    "made": "Die Taktart-Blöcke sind gemacht. Rückgängig nimmt sie zurück."
+    "made": "Die Taktart-Blöcke sind gemacht. Rückgängig nimmt sie zurück.",
+    "updated": "Die Taktart-Blöcke sind aktualisiert. Rückgängig nimmt es zurück."
   },
   "more": "Mehr Aktionen",
   "reset": "Auf die Taktart des Werkzeugblocks zurücksetzen",
   "steps": {
     "makeMeter": "Taktart-Blöcke machen"
-  }
+  },
+  "updateBlocks": "Blöcke aktualisieren"
 }

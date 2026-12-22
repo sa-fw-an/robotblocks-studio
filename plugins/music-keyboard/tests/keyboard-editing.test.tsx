@@ -41,7 +41,7 @@ test('Rest, or the computer key Z, adds a quarter rest after the notes', async (
   await showKeyboard();
   pressAQuarterNote('do 4');
 
-  fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Add a rest' }));
   fireEvent.keyDown(pianoKey('do 4'), { code: 'KeyZ', key: 'z' });
 
   expect(recordedNotes()).toEqual(['do 4 · 1/4', 'rest · 1/4', 'rest · 1/4']);
@@ -76,7 +76,7 @@ test('after Make blocks, the edits are written over the same blocks', async () =
   pressAQuarterNote('do 4');
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
-  fireEvent.click(screen.getByRole('button', { name: 'Rest' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Add a rest' }));
   fireEvent.click(screen.getByRole('button', { name: 'Update blocks' }));
 
   expect(record.writtenOver).toEqual([[], ['new1']]);

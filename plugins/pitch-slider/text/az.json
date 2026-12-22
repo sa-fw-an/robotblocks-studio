@@ -9,7 +9,7 @@
     "help": "Səsin yüksəkliyi sürgüsünü açmaq üçün kliklə. İçindəki hər hers bloku öz tezliyindən bir oktava aşağıdan bir oktava yuxarıya qədər sürgü verir."
   },
   "save": "Əməliyyat kimi yadda saxla",
-  "hint": "Sürgünü dartıb apar və ya bir yarımton tərpətmək üçün ox düymələrindən istifadə et (oktava üçün Shift).",
+  "hint": "Sürgünü dart və ya ox düymələrindən istifadə et (oktava üçün Shift).",
   "slider": "Sürgü {number}",
   "hertz": "{hertz} Hs",
   "moveUp": "Yuxarı apar",
@@ -17,11 +17,30 @@
   "reset": "Sıfırla",
   "actionName": "sürgü",
   "steps": {
-    "save": "Sürgüləri əməliyyat kimi yadda saxla"
+    "save": "Sürgüləri əməliyyat kimi yadda saxla",
+    "makeSlides": "Yazılmış sürüşmələrdən blok yarat"
   },
   "toolDescription": "İstənilən səsi tapmaq üçün sürüşdür",
   "play": "Səsləndir",
   "stop": "Dayandır",
   "playingStatus": "{number}-ci sürgü çalınır",
-  "made": "Səsin yüksəkliyi sürgüsü əməliyyatı yaradıldı. Geri al onu geri qaytarır."
+  "made": "Səsin yüksəkliyi sürgüsü əməliyyatı yaradıldı. Geri al onu geri qaytarır.",
+  "record": "Yaz",
+  "stopRecording": "Yazmağı dayandır",
+  "recording": "Yazılır. Sürgünü dart, pauza üçün burax.",
+  "recorded": "Yazılmış sürüşmələr",
+  "playRecording": "Yazını çal",
+  "playingRecording": "Yazılmış sürüşmələr çalınır",
+  "deleteRecording": "Sil",
+  "stepSize": "Addım ölçüsü",
+  "stepSizes": {
+    "12": "Yarımton",
+    "24": "Dörddəbir ton",
+    "120": "10 sent",
+    "1200": "1 sent"
+  },
+  "slidesMade": "Sürüşmələrin blokları yaradıldı. Geri al onları geri qaytarır.",
+  "slidesUpdated": "Sürüşmələrin blokları yeniləndi. Geri al əvvəlki halına qaytarır.",
+  "updateBlocks": "Blokları yenilə",
+  "makeBlocks": "Blok yarat"
 }

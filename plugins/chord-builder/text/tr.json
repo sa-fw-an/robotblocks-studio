@@ -181,5 +181,6 @@
   "more": "Diğer işlemler",
   "status": "{key}: {beats} vuruştan {placed} tanesinde akor var",
   "playingStatus": "Ölçü {bar}, vuruş {beat} çalıyor",
-  "made": "Akor blokları yapıldı. Geri Al onları kaldırır."
+  "made": "Akor blokları yapıldı. Geri Al onları kaldırır.",
+  "cutOff": "Artık sığmayan akorlar: {count}. Saklanırlar ve daha çok vuruş ya da ölçüyle geri gelirler."
 }

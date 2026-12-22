@@ -90,7 +90,8 @@
     "showLyrics": "顯示歌詞",
     "hideLyrics": "隱藏歌詞",
     "status": "{rows} 列 · {notes} 個音符 · {marked} 個已標記",
-    "playingStatus": "正在播放第 {number} 個音符，共 {notes} 個"
+    "playingStatus": "正在播放第 {number} 個音符，共 {notes} 個",
+    "hint": "在格子上拖動來塗畫；用手指時先按住。拖動音符的尾端可以拉長它。"
   },
   "steps": {
     "save": "把樂句存成動作",

@@ -90,7 +90,8 @@
     "showLyrics": "Q'uchun arunakap uñacht'ayaña",
     "hideLyrics": "Q'uchun arunakap imantaña",
     "status": "{rows} filanaka · {notes} kunkanaka · {marked} chimpuntata",
-    "playingStatus": "{notes} kunkat {number} kunkaw waqaski"
+    "playingStatus": "{notes} kunkat {number} kunkaw waqaski",
+    "hint": "Samichañatakix cuadronak patxa qatatim; lukanampix nayraqat ch'amt'am. Nota tukuyap qatatim jach'aptayañataki."
   },
   "steps": {
     "save": "Frase lurawijam waqaychaña",

@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: kallpayuq p’ullpuqiykuna {beats}",
     "noStrong": "{sign}: mana kallpayuq p’ullpuqiykuna kanchu",
-    "made": "Tupuna bloquekunata ruwarqan. Paskayqa kutichinmi."
+    "made": "Tupuna bloquekunata ruwarqan. Paskayqa kutichinmi.",
+    "updated": "Tupuna bloquekunata musuqyachirqan. Paskayqa kutichinmi."
   },
   "more": "Aswan ruwaykuna",
   "reset": "Llamk’ana bloquepa tupunanman kutichiy",
   "steps": {
     "makeMeter": "Tupuna bloquekunata ruway"
-  }
+  },
+  "updateBlocks": "Bloquekunata musuqyachiy"
 }

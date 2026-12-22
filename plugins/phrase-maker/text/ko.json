@@ -90,7 +90,8 @@
     "showLyrics": "가사 보이기",
     "hideLyrics": "가사 숨기기",
     "status": "{rows}행 · 음표 {notes}개 · 표시 {marked}개",
-    "playingStatus": "음표 {notes}개 중 {number}번째 재생 중"
+    "playingStatus": "음표 {notes}개 중 {number}번째 재생 중",
+    "hint": "칸 위로 끌면 칠해져요. 손가락은 먼저 길게 누르세요. 음표 끝을 끌면 길어져요."
   },
   "steps": {
     "save": "프레이즈를 행동으로 저장",

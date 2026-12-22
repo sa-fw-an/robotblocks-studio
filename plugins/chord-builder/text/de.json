@@ -181,5 +181,6 @@
   "more": "Mehr Aktionen",
   "status": "{key}: {placed} von {beats} Schlägen haben einen Akkord",
   "playingStatus": "Spiele Takt {bar}, Schlag {beat}",
-  "made": "Die Akkordblöcke sind gemacht. Rückgängig nimmt sie zurück."
+  "made": "Die Akkordblöcke sind gemacht. Rückgängig nimmt sie zurück.",
+  "cutOff": "Akkorde, die nicht mehr passen: {count}. Sie bleiben gespeichert und kommen mit mehr Schlägen oder Takten zurück."
 }

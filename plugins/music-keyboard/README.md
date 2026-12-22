@@ -32,7 +32,7 @@ and record them into note blocks.
 - The piano keys are one Tab stop: Left, Right, Home and End move from key to key, and Enter or
   Space holds the key that has focus. A screen reader's press, which has no end, plays the key for
   one beat (`key-button.tsx`, `key-row.tsx`).
-- **Rest**, or the computer key left of the bottom row (Z), adds a quarter rest after the notes.
+- **Add a rest**, or the computer key left of the bottom row (Z), adds a quarter rest after the notes.
 - **Connect MIDI** shows only where the browser has Web MIDI (not Safari or iPad), and asks for it
   only when pressed. MIDI note 60 is C4. A refusal or no device says "No MIDI keyboard found".
 - A key sounds while it is held, on the mouth's instrument, in equal temperament from A4 = 440 Hz

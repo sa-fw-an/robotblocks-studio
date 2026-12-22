@@ -99,5 +99,12 @@
     "meantone": "中全音律（12 音）",
     "meantone-third": "1/3 音差中全音律（19 音）",
     "meantone-quarter": "1/4 音差中全音律（21 音）"
-  }
+  },
+  "ownModes": "你的調式",
+  "saveOwn": "儲存調式",
+  "replaceOwn": "取代",
+  "noOwn": "在這裡儲存調式，就能在這個瀏覽器的每個專案裡找到它。",
+  "deleteOwn": "刪除 {name}",
+  "deletedOwn": "已刪除 {name}。",
+  "putBack": "放回來"
 }

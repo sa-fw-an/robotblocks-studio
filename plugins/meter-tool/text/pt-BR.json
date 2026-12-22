@@ -26,11 +26,13 @@
   "status": {
     "strong": "{sign}: batidas fortes {beats}",
     "noStrong": "{sign}: nenhuma batida forte",
-    "made": "Os blocos de metro foram feitos. Desfazer tira eles de volta."
+    "made": "Os blocos de metro foram feitos. Desfazer tira eles de volta.",
+    "updated": "Os blocos de metro foram atualizados. Desfazer volta atrás."
   },
   "more": "Mais ações",
   "reset": "Voltar ao metro do bloco da ferramenta",
   "steps": {
     "makeMeter": "Criar blocos de metro"
-  }
+  },
+  "updateBlocks": "Atualizar blocos"
 }
