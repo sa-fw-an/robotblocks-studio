@@ -1,7 +1,7 @@
 import type { MidiEvent, MidiFile } from './read-midi';
 
-/** One note of a part: its MIDI key (60 is middle C) and the ticks it starts and ends on. */
-export type MidiNote = { key: number; start: number; end: number };
+/** One note of a part: its MIDI key (60 is middle C), its velocity (1 to 127), and the ticks it starts and ends on. */
+type MidiNote = { key: number; velocity: number; start: number; end: number };
 
 /** The notes one channel of one track plays: they become one Start stack. */
 export type MidiPart = {
@@ -26,11 +26,13 @@ const DRUM_CHANNEL = 9;
 // A channel with no program change plays program 0, Acoustic Grand Piano.
 const DEFAULT_PROGRAM = 0;
 
+type StartedNote = { start: number; velocity: number };
+
 /** A channel's notes while its track is read: the notes still sounding wait in `started`, by key. */
 type ChannelNotes = {
   program: number | undefined;
   notes: MidiNote[];
-  started: Map<number, number[]>;
+  started: Map<number, StartedNote[]>;
 };
 
 function channelOf(channels: Map<number, ChannelNotes>, channel: number): ChannelNotes {
@@ -42,21 +44,21 @@ function channelOf(channels: Map<number, ChannelNotes>, channel: number): Channe
 }
 
 // A note off ends the earliest note of its key still sounding, so a key struck twice ends in order.
-function addNoteEvent(notes: ChannelNotes, { key, tick, isOn }: NoteEvent): void {
+function addNoteEvent(notes: ChannelNotes, { key, tick, velocity }: NoteEvent): void {
   const starts = notes.started.get(key) ?? [];
   notes.started.set(key, starts);
-  if (isOn) {
-    starts.push(tick);
+  if (velocity > 0) {
+    starts.push({ start: tick, velocity });
     return;
   }
-  const start = starts.shift();
-  if (start !== undefined) notes.notes.push({ key, start, end: tick });
+  const started = starts.shift();
+  if (started !== undefined) notes.notes.push({ key, ...started, end: tick });
 }
 
 // A note the track never ends lasts to the track's last tick.
 function endHangingNotes(notes: ChannelNotes, lastTick: number): void {
   for (const [key, starts] of notes.started) {
-    for (const start of starts) notes.notes.push({ key, start, end: lastTick });
+    for (const started of starts) notes.notes.push({ key, ...started, end: lastTick });
   }
 }
 

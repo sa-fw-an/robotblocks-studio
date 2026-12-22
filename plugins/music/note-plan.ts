@@ -34,6 +34,7 @@ type NoteSounds = Pick<
   | 'pan'
   | 'vibrato'
   | 'effects'
+  | 'partials'
   | 'glide'
 >;
 
@@ -116,6 +117,7 @@ function soundsOf(player: Player, thread: MusicThreadMemory, built: NoteBeingBui
     pan: thread.pan,
     vibrato: vibratoOf(thread, bpm),
     effects: thread.effects,
+    partials: thread.partials ?? [],
     glide: glideOf(thread, bpm, pitches),
   };
   stepCrescendo(thread);
@@ -163,6 +165,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     noteValue: built.value,
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, before, after, meter }),
     notation: notationOf(thread),
+    moves: [],
   };
 }
 
@@ -198,5 +201,6 @@ export function planSecondsNote(
       meter,
     }),
     notation: notationOf(thread),
+    moves: [],
   };
 }

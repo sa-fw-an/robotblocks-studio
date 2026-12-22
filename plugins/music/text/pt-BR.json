@@ -55,7 +55,8 @@
     "seventh": "sétima",
     "down-third": "terça abaixo",
     "down-sixth": "sexta abaixo",
-    "define-mode": "definir modo"
+    "define-mode": "definir modo",
+    "define-chord": "definir acorde"
   },
   "errors": {
     "notNoteValue": "Um valor de nota precisa ser um número, como 1/4, mas veio '{value}'.",
@@ -66,6 +67,7 @@
     "noAction": "Não existe nenhuma ação chamada '{name}'.",
     "notTemperament": "'{value}' não é um temperamento que este bloco possa usar. Um temperamento personalizado precisa de proporções como 1/1 9/8 5/4 na configuração de temperamento personalizado.",
     "notChoice": "'{value}' não é uma das opções deste bloco.",
+    "noChord": "Não há nenhum acorde chamado '{name}'. Crie-o primeiro com definir acorde.",
     "needsStage": "Este bloco precisa do plugin Palco. Ative-o nas Configurações."
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "passos"
     },
     "help": "Coloca a altura que fica esse número de passos da escala depois da última altura: 1 depois de sol é la."
+  },
+  "relative-pitch": {
+    "label": "altura relativa",
+    "slots": {
+      "name": "nome",
+      "octave": "oitava"
+    },
+    "help": "Uma altura na oitava mais próxima da última nota: do depois de sol 4 toca do 5. Próxima é uma oitava acima e anterior uma abaixo.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "atual",
+      "next": "próxima",
+      "previous": "anterior"
+    }
   },
   "sharp": {
     "label": "sustenido ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "sétima dominante",
       "minor-major-seventh": "menor com sétima maior",
       "diminished-seventh": "7ª diminuta",
-      "half-diminished-seventh": "meio-diminuto"
+      "half-diminished-seventh": "meio-diminuto",
+      "custom": "personalizado"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "sétima dominante",
       "minor-major-seventh": "menor com sétima maior",
       "diminished-seventh": "7ª diminuta",
-      "half-diminished-seventh": "meio-diminuto"
+      "half-diminished-seventh": "meio-diminuto",
+      "custom": "personalizado"
     }
+  },
+  "define-chord": {
+    "label": "definir acorde",
+    "slots": {
+      "name": "nome"
+    },
+    "help": "Cria um acorde, com um nome, a partir das notas de acorde de dentro. Use o nome em acorde ou arpejo."
+  },
+  "chord-note": {
+    "label": "nota de acorde",
+    "slots": {
+      "steps": "passos da escala",
+      "semitones": "semitons"
+    },
+    "help": "Dentro de definir acorde: uma nota do acorde, a esta quantidade de passos da escala e semitons acima da fundamental, ou abaixo se for menos que 0."
   },
   "doubly": {
     "label": "duplamente",

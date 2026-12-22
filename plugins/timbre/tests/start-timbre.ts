@@ -82,6 +82,12 @@ export async function startTimbre(project: Project) {
     apply: (step) => steps.push(step),
     findSlotValues: () => [],
   };
+  // The fake run prints nothing, so every plugged block gives nothing.
+  base.engine = {
+    ...base.engine,
+    renderHeadless: () =>
+      Promise.resolve({ bookings: [], messages: [], endReason: 'finished', endTime: 0 }),
+  };
   const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },

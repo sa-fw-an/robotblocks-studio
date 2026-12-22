@@ -2,6 +2,7 @@ import type { LogicService } from '../logic/services';
 import type { StageGridsService } from '../stage/services';
 import { definePlugin } from '@rbs/plugin-api';
 import noteBlock from './blocks/note';
+import relativePitchBlock from './blocks/relative-pitch';
 import restBlock from './blocks/rest';
 import dotBlock from './blocks/dot';
 import tieBlock from './blocks/tie';
@@ -46,10 +47,12 @@ import consonantStepDownBlock from './blocks/consonant-step-down';
 import setKeyBlock from './blocks/set-key';
 import movableDoBlock from './blocks/movable-do';
 import scalarIntervalBlock from './blocks/scalar-interval';
+import defineChordBlock from './blocks/define-chord';
 import defineModeBlock from './blocks/define-mode';
 import semitoneIntervalBlock from './blocks/semitone-interval';
 import ratioIntervalBlock from './blocks/ratio-interval';
 import chordBlock from './blocks/chord';
+import chordNoteBlock from './blocks/chord-note';
 import arpeggioBlock from './blocks/arpeggio';
 import doublyBlock from './blocks/doubly';
 import setTemperamentBlock from './blocks/set-temperament';
@@ -152,6 +155,7 @@ export default definePlugin({
     pitchNumberBlock,
     hertzBlock,
     stepPitchBlock,
+    relativePitchBlock,
     sharpBlock,
     flatBlock,
     currentPitchBlock,
@@ -183,6 +187,8 @@ export default definePlugin({
     ratioIntervalBlock,
     chordBlock,
     arpeggioBlock,
+    defineChordBlock,
+    chordNoteBlock,
     doublyBlock,
     setTemperamentBlock,
     keyBlock,
@@ -271,5 +277,10 @@ export default definePlugin({
     api.services
       .find<StageGridsService>('stage.grids')
       ?.offerGrids(staffOffer((key) => api.text.find(key)));
+  },
+  run: {
+    threadStarted(_api, ctx) {
+      ctx.sharedMemory(memory).playedByStack[ctx.thread.stack] = ctx.memory(memory);
+    },
   },
 });

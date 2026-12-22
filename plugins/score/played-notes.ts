@@ -1,4 +1,4 @@
-import { isPlainObject, readFraction } from '@rbs/plugin-api';
+import { isList, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type {
   Booking,
   Fraction,
@@ -9,6 +9,7 @@ import type {
 } from '@rbs/plugin-api';
 import type { SoundBookings } from '../sound/services';
 import type { HairpinKind, NoteSource } from './services';
+import type { LyricsOf } from './lyrics';
 import { readChange } from './played-changes';
 import type { PlayedChange } from './played-changes';
 
@@ -27,6 +28,8 @@ export type PlayedNote = {
   isAccented: boolean;
   // The volume its first booked sound played at, 0 to 100, when known.
   volume?: number;
+  // The words sung on it, a line for each verse, when it has any.
+  lyrics?: string[];
   // What the thread changed since its note before: key, meter or tempo.
   change?: PlayedChange;
   // Only for the Live score: the time and blocks of what it heard.
@@ -51,6 +54,8 @@ type NotePlayed = {
   hz: number[];
   // The hertz of the pitches a tie held on from the note before.
   heldHz: number[];
+  // The note block, and the block of its first pitch in every note a tie joined, earlier first.
+  blocks: string[];
   // A note of a muted or soloed-out stack, which exports leave out.
   isSilent: boolean;
 };
@@ -73,7 +78,12 @@ function volumeByNote(bookings: readonly Booking[]): Map<string, number> {
   return found;
 }
 
-function readNote(played: NotePlayed, volumes: Map<string, number>): PlayedNote {
+function readNote(
+  played: NotePlayed,
+  volumes: Map<string, number>,
+  lyricsOf: LyricsOf,
+): PlayedNote {
+  const lyrics = lyricsOf(played.blocks);
   const { articulation, hairpin, isAccented } = played;
   const volume = volumes.get(soundingKey(played.thread, played.start));
   return {
@@ -88,6 +98,7 @@ function readNote(played: NotePlayed, volumes: Map<string, number>): PlayedNote 
     ...(articulation === undefined ? {} : { articulation }),
     ...(hairpin === undefined ? {} : { hairpin }),
     ...(volume === undefined ? {} : { volume }),
+    ...(lyrics.length === 0 ? {} : { lyrics }),
   };
 }
 
@@ -127,6 +138,14 @@ function numbersIn(value: PlainValue | undefined): number[] {
   return Array.isArray(value) ? value.filter((item) => typeof item === 'number') : [];
 }
 
+// The first pitch's block in each note a tie joined, then the note block itself.
+function blocksOf(data: PlainObject): string[] {
+  const { block, tiedPitchBlocks } = data;
+  const firstPitch = isList(tiedPitchBlocks) ? tiedPitchBlocks[0] : undefined;
+  const tied = isList(firstPitch) ? firstPitch : [];
+  return [...tied, block].filter((each) => typeof each === 'string');
+}
+
 // Undefined when a field is missing or of the wrong type, so the message is skipped.
 function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   if (!isPlainObject(data)) return undefined;
@@ -147,6 +166,7 @@ function readNotePlayed(data: PlainValue): NotePlayed | undefined {
     drums,
     hz,
     heldHz,
+    blocks: blocksOf(data),
     isSilent,
   };
   return { ...fields, ...readMarkings(data) };
@@ -167,9 +187,10 @@ function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
     });
 }
 
-/** Every thread that played at least one note, with its notes, from a headless render or the messages of a live run. */
+/** Every thread that played at least one note, with its notes, from a headless render or the messages of a live run. `lyricsOf` finds the words sung on a note. */
 export function readPlayedThreads(
   render: Pick<HeadlessRender, 'bookings' | 'messages'>,
+  lyricsOf: LyricsOf,
 ): PlayedThread[] {
   const threads = startedThreads(render.messages);
   const volumes = volumeByNote(render.bookings);
@@ -185,7 +206,7 @@ export function readPlayedThreads(
     if (played === undefined || played.isSilent) continue;
     const change = waiting.get(played.thread);
     waiting.delete(played.thread);
-    const note = readNote(played, volumes);
+    const note = readNote(played, volumes, lyricsOf);
     threads[played.thread - 1]?.notes.push(change === undefined ? note : { ...note, change });
   }
   return threads.filter((thread) => thread.notes.length > 0);

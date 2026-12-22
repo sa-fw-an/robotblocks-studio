@@ -209,8 +209,9 @@ export function convertChain(conversion: Conversion, dock: number | null): strin
     const made = convertBlock(conversion, block, true);
     const below = findBlock(conversion, made.nextDock);
     if (made.id !== undefined) {
-      if (last === undefined) first = made.id;
-      else linkNext(conversion, last, made.id);
+      const top = made.firstId ?? made.id;
+      if (last === undefined) first = top;
+      else linkNext(conversion, last, top);
       last = made.id;
     }
     if (last !== undefined && below !== undefined && isEnd(conversion, last)) {

@@ -1,35 +1,57 @@
 import type { BlockCtx } from '@rbs/plugin-api';
-import type { MusicNotesService } from '../music/services';
+import type { MoveTiming, MusicNotesService, NoteTimesHearer } from '../music/services';
 import type { StageDrawing, StageService } from '../stage/services';
 import memory from './memory';
-import type { NoteStep } from './memory';
+import type { NoteStep, Turtle } from './memory';
 import { linesWithPens } from './hollow-outline';
 import { linesAlong, pointAfter, travelLength } from './travel';
 import { showTurtleAt } from './sprites';
-import { normalHeading, turtleOfStack } from './turtles';
+import { findTurtle, normalHeading, penOf, turtleOfStack } from './turtles';
 
 // A move inside a note is drawn in pieces, one about every 50 ms, so it grows across the note.
 const PIECE_SECONDS = 0.05;
 // A limit, so a very long note can't book thousands of pieces.
 const MOST_PIECES = 64;
 
-/** Whether this thread is running the blocks inside a note, so its moves wait for the note's times. */
-export function isInNote(ctx: BlockCtx): boolean {
-  return ctx.service<MusicNotesService | undefined>('music.notes')?.isBuilding(ctx) === true;
+function moveTiming(ctx: BlockCtx): MoveTiming {
+  return ctx.service<MusicNotesService | undefined>('music.notes')?.moveTiming(ctx) ?? 'at-once';
 }
 
-/** Keeps one move or turn made inside a note, to draw once the note's times are known. */
-export function keepNoteStep(ctx: BlockCtx, step: NoteStep): void {
-  ctx.memory(memory).noteSteps.push(step);
+/** Whether a move made now waits for the times of a note: inside one, or between the notes of a tie or tuplet. */
+export function isWaitingForNote(ctx: BlockCtx): boolean {
+  return moveTiming(ctx) !== 'at-once';
 }
 
-/** Inside a note, keeps a fill or words to draw once the last move kept before them is whole. False when there is
- * no such move, outside a note too, so the caller draws them now. */
+/** Keeps one move or turn to draw once its note's times are known. */
+export function keepNoteStep(ctx: BlockCtx, step: Omit<NoteStep, 'isInstant' | 'note'>): void {
+  const isInstant = moveTiming(ctx) === 'between-notes';
+  ctx.memory(memory).noteSteps.push({ ...step, isInstant, note: null });
+}
+
+/** Keeps a drawing that goes with no move, like a clear, to draw as its note starts. */
+export function keepDrawing(ctx: BlockCtx, turtle: Turtle, drawing: StageDrawing): void {
+  const { stack, x, y, heading } = turtle;
+  ctx.memory(memory).noteSteps.push({
+    stack,
+    pieces: [],
+    look: { pen: penOf(turtle), outlineWidth: null },
+    end: { x, y },
+    heading,
+    turned: 0,
+    drawingsAfter: [drawing],
+    isInstant: true,
+    note: null,
+  });
+}
+
+/** While moves wait for a note, keeps a fill or words to draw once the last move kept for that note is whole, or as
+ * the note starts when there is none. False outside a note, so the caller draws them now. */
 export function drawAfterNoteMoves(ctx: BlockCtx, drawing: StageDrawing): boolean {
-  if (!isInNote(ctx)) return false;
-  const last = ctx.memory(memory).noteSteps.findLast((step) => step.pieces.length > 0);
-  if (last === undefined) return false;
-  last.drawingsAfter.push(drawing);
+  if (!isWaitingForNote(ctx)) return false;
+  const steps = ctx.memory(memory).noteSteps;
+  const last = steps.findLast((step) => step.note === null && step.pieces.length > 0);
+  if (last === undefined) keepDrawing(ctx, findTurtle(ctx), drawing);
+  else last.drawingsAfter.push(drawing);
   return true;
 }
 
@@ -73,14 +95,28 @@ function drawStep(ctx: BlockCtx, step: NoteStep, at: number, seconds: number): v
   for (const drawing of step.drawingsAfter) stage.draw(lastTime, drawing);
 }
 
-/** Draws the moves and turns kept inside a note one after another, each over an equal share of the note. */
-export function drawNoteSteps(ctx: BlockCtx, start: number, end: number): void {
+// The steps kept since the last note belong to the note just built.
+function giveStepsToNote(ctx: BlockCtx, note: number): void {
+  for (const step of ctx.memory(memory).noteSteps) step.note ??= note;
+}
+
+/** Draws the moves and turns kept for a note: those made before it as it starts, then those made inside it
+ * one after another, each over an equal share of the note. */
+function drawNoteSteps(ctx: BlockCtx, note: number, start: number, end: number): void {
   const modes = ctx.memory(memory);
-  const steps = modes.noteSteps;
+  const steps = modes.noteSteps.filter((step) => step.note === note);
   if (steps.length === 0) return;
-  modes.noteSteps = [];
-  const share = (end - start) / steps.length;
-  steps.forEach((step, index) => {
+  modes.noteSteps = modes.noteSteps.filter((step) => step.note !== note);
+  for (const step of steps.filter((each) => each.isInstant)) drawStep(ctx, step, start, 0);
+  const sharing = steps.filter((step) => !step.isInstant);
+  const share = (end - start) / sharing.length;
+  sharing.forEach((step, index) => {
     drawStep(ctx, step, start + index * share, share);
   });
 }
+
+/** What turtle does as music builds and times a thread's notes. */
+export const noteTimesHearer: NoteTimesHearer = {
+  noteBuilt: giveStepsToNote,
+  noteTimed: drawNoteSteps,
+};

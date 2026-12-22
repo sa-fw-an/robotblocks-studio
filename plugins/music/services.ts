@@ -1,4 +1,12 @@
-import type { BlockCtx, Change, Fraction, MayPause, Signal, ThreadId } from '@rbs/plugin-api';
+import type {
+  BlockCtx,
+  BlockId,
+  Change,
+  Fraction,
+  MayPause,
+  Signal,
+  ThreadId,
+} from '@rbs/plugin-api';
 
 /** What a thread has played so far, as the turtle pitch number, turtle notes played and turtle note value blocks read it. */
 export type PlayedSoFar = {
@@ -19,8 +27,14 @@ export type MusicService = {
   mapPitchesToDrum(ctx: BlockCtx, drum: string): MayPause<Signal | undefined>;
   /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`). */
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
-  /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended. */
+  /** Runs the block's `do` mouth, where the weights given with `addPartial` replace each synth's own harmonics (timbre's `weighted-partials`). */
+  playWithPartials(ctx: BlockCtx): MayPause<Signal | undefined>;
+  /** Sets how loud the next harmonic is, 0 to 1, in the notes after it inside `playWithPartials`; the first is the note itself. Outside, it does nothing. */
+  addPartial(ctx: BlockCtx, weight: number): void;
+  /** What a running thread has played so far, for turtle's `get-value`. Undefined once that thread has ended. */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
+  /** What the thread of this start stack has played, for ensemble's blocks: so far, or by its end once it has ended. Undefined if the stack hasn't run. */
+  readPlayedByStack(ctx: BlockCtx, stack: BlockId): PlayedSoFar | undefined;
   /** Whether this thread is muted, or silent because another Start is soloed, so another plugin's sound can keep quiet too. */
   isSilent(ctx: BlockCtx): boolean;
 };
@@ -28,18 +42,26 @@ export type MusicService = {
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */
 export type NoteHearer = (ctx: BlockCtx, start: number) => void;
 
-/** Hears the run times a note starts and ends, sounding or not: the ctx of the block that played it. */
-export type NoteTimesHearer = (ctx: BlockCtx, start: number, end: number) => void;
+/** When a move a block makes now happens: at once, across the note whose blocks are running, or between two notes that a tie or tuplet has yet to play. */
+export type MoveTiming = 'at-once' | 'in-note' | 'between-notes';
+
+/** Hears when the notes a thread builds play, sounding or not, so a move made inside one can take its time. */
+export type NoteTimesHearer = {
+  /** A note's blocks have run. Every move kept since the note before belongs to it, by this number. */
+  noteBuilt(ctx: BlockCtx, note: number): void;
+  /** The run times that note starts and ends. Inside a tie or tuplet they come once its mouth ends. */
+  noteTimed(ctx: BlockCtx, note: number, start: number, end: number): void;
+};
 
 // Messages reach no listener in a headless render, so a plugin that books pictures for notes hears them here.
 /** The `music.notes` service: hears each note as a thread plays it, in live play and in a headless render alike. */
 export type MusicNotesService = {
   /** Calls `hear` for each note that sounds, with a pitch or a drum, at the moment music books it. Gives back a function that stops it. */
   listen(hear: NoteHearer): () => void;
-  /** Whether this thread is running the blocks inside a note now, outside a tie or tuplet, so its times come once the note is planned. */
-  isBuilding(ctx: BlockCtx): boolean;
-  /** Calls `hear` once each note a thread built is planned, outside a tie or tuplet, with its start and end. Gives back a function that stops it. */
-  listenToTimes(hear: NoteTimesHearer): () => void;
+  /** When a move this thread's block makes now happens, as the notes around the block decide. */
+  moveTiming(ctx: BlockCtx): MoveTiming;
+  /** Tells this hearer about each note a thread builds: first that it is built, then its times. Gives back a function that stops it. */
+  listenToTimes(hearer: NoteTimesHearer): () => void;
 };
 
 /** The `music.tempo` service: the tempo a tool's preview plays at, the master tempo. */

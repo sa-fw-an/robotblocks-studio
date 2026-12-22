@@ -24,11 +24,16 @@ the `import-song` plugin), which writes the blocks:
 - **Parts:** one for each channel of each track that plays notes, so a format 0 file, which keeps
   every channel in one track, is split by channel. A note off ends the earliest note of its key
   still sounding; a note never ended lasts to the end of its track.
-- **The grid:** a MIDI file's times are played, not written, so each note's start and end move to
-  the nearest 1/16 note. A time within 1/32 of a quarter note of a triplet line (thirds of a
-  quarter note) goes to that line instead, so eighth-note triplets stay triplets, while notes
-  played by hand a little early or late still go to the 1/16 grid. Every note lasts at least a
-  1/16 note.
+- **The grid** (`grid-steps.ts`, `note-places.ts`): a MIDI file's times are played, not written, so
+  each note's start and end move to a line. A part played by hand goes to the nearest 1/16 note, or
+  to a triplet line (thirds of a quarter note) within 1/32 of a quarter note, and every note lasts
+  at least a 1/16 note.
+- **Written rhythms:** when at least 9 in 10 notes of a part start exactly on a 1/64 note or a
+  triplet of 1/16 notes, a program wrote it, so its short notes and triplets are kept. A note that
+  ends close to where a later one starts lasts up to it, since many files end every note early.
+- **Loudness:** each note's velocity (how hard its key is struck, 1 to 127) becomes its volume, to
+  the nearest 10, so notes played by hand don't each get a volume block of their own. Notes that
+  start together share the volume of the last one in the file.
 - **Tempo, meter and key:** a file without them plays at 120 quarter notes a minute, in 4/4, in C
   major, as the MIDI rules say. Each tempo, time signature and key signature in any track becomes
   a change at its time. A key signature of more than 7 sharps or flats is left out.
@@ -39,7 +44,7 @@ the `import-song` plugin), which writes the blocks:
   channel with none plays the piano, program 0.
 - **Drums:** channel 10 is the drum part. Each General MIDI drum key plays the nearest kit sound,
   by the `import-song` service's `drumOf`.
-- **Left out:** how loud each note is (velocity), pitch bend, controllers, and program changes
+- **Left out:** pitch bend, controllers (a channel's own volume too), and program changes
   after the first.
 
 ## Problems it says

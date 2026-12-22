@@ -1,9 +1,10 @@
 import { BrokenMidiError, makeByteReader } from './midi-bytes';
 import type { ByteReader } from './midi-bytes';
 
-/** One event of a MIDI track that the import uses, at its tick counted from the start of the song. */
+/** One event of a MIDI track that the import uses, at its tick counted from the start of the song.
+ * A note's velocity, 1 to 127, is how hard its key is struck; at 0 the note ends. */
 export type MidiEvent =
-  | { kind: 'note'; tick: number; channel: number; key: number; isOn: boolean }
+  | { kind: 'note'; tick: number; channel: number; key: number; velocity: number }
   | { kind: 'program'; tick: number; channel: number; program: number }
   | { kind: 'tempo'; tick: number; microsecondsPerQuarter: number }
   | { kind: 'meter'; tick: number; numerator: number; denominator: number }
@@ -92,8 +93,8 @@ function readChannelEvent(
   if (kind === CHANNEL_PRESSURE) return undefined;
   const second = dataByte(reader);
   // A note on with velocity 0 is how many files write a note off.
-  if (kind === NOTE_ON) return { kind: 'note', tick, channel, key: first, isOn: second > 0 };
-  if (kind === NOTE_OFF) return { kind: 'note', tick, channel, key: first, isOn: false };
+  if (kind === NOTE_ON) return { kind: 'note', tick, channel, key: first, velocity: second };
+  if (kind === NOTE_OFF) return { kind: 'note', tick, channel, key: first, velocity: 0 };
   return undefined;
 }
 

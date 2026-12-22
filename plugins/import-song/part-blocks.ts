@@ -52,16 +52,26 @@ function soundBlocks(grid: SongGrid, segment: Segment, isDrums: boolean): NewBlo
     (first, second) => first.key - second.key,
   );
   return notes.map((note) => {
-    const pitch: SongPitch = note.pitch ?? grid.spellPitch(note.key - C0_KEY, key);
-    return { name: 'music.pitch', slots: { pitch } };
+    const offset = note.offset ?? 0;
+    const pitch: SongPitch = note.pitch ?? grid.spellPitch(note.key - offset - C0_KEY, key);
+    const pitchBlock: NewBlock = { name: 'music.pitch', slots: { pitch } };
+    if (offset === 0) return pitchBlock;
+    return { name: 'music.transpose', slots: { semitones: offset }, inside: { do: [pitchBlock] } };
   });
+}
+
+// Each verse of a note's words is a print block inside it, as Phrase Maker writes them, so they show as
+// it plays and go under it in sheet music. Of notes that start together, the first with words gives them.
+function lyricBlocks(segment: Segment): NewBlock[] {
+  const lines = segment.starts.find((note) => note.lyrics !== undefined)?.lyrics ?? [];
+  return lines.map((line) => ({ name: 'logic.print', slots: { value: line } }));
 }
 
 function noteBlock(grid: SongGrid, segment: Segment, isDrums: boolean): NewBlock {
   return {
     name: 'music.note',
     slots: { value: noteValueOf(segment.to - segment.from, grid.perWholeNote) },
-    inside: { do: soundBlocks(grid, segment, isDrums) },
+    inside: { do: [...soundBlocks(grid, segment, isDrums), ...lyricBlocks(segment)] },
   };
 }
 

@@ -10,6 +10,7 @@ import type {
   NoteBooking,
   SoundService,
 } from './services';
+import { releaseSecondsOf } from './sound-output';
 import type { SoundOutput, VoiceRequest, VoiceSound } from './sound-output';
 import { makeState } from './sound-state';
 import type { Voice } from './voices';
@@ -81,9 +82,9 @@ function load(state: SoundState, instruments: readonly string[]): Promise<LoadRe
   }));
 }
 
-function makeRoom(state: SoundState, channel: string, start: number, end: number): void {
+function makeRoom(state: SoundState, channel: string, start: number, silentAt: number): void {
   state.voices = forgetFinished(state.voices, state.time.now());
-  const sounding = soundingDuring(state.voices, start, end);
+  const sounding = soundingDuring(state.voices, start, silentAt);
   if (sounding.length < VOICE_LIMIT) return;
   const stolen = pickVoiceToSteal(sounding, channel, start);
   if (stolen === undefined) return;
@@ -108,12 +109,13 @@ function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
   const { channel } = voice;
   const length = Math.max(voice.length, SHORTEST_SECONDS);
   const end = start + soundingSeconds(state, voice.sound, length);
+  const silentAt = end + releaseSecondsOf(voice.sound);
   const fading = isSingleVoice(voice.sound)
     ? fadingOnChannel(state.voices, channel, instrument, start)
     : [];
   // The new note cuts those fade-outs and carries straight on from them.
   stopVoices(state, fading, start);
-  makeRoom(state, channel, start, end);
+  makeRoom(state, channel, start, silentAt);
   const request: VoiceRequest = {
     ...voice,
     at: start,
@@ -123,7 +125,7 @@ function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
   if (endVolume !== undefined) request.endLoudness = toLoudness(endVolume, defaultVolume);
   if (fading.length > 0) request.isFollowingOn = true;
   const id = state.output.startVoice(request);
-  state.voices.push({ id, channel, instrument, start, end });
+  state.voices.push({ id, channel, instrument, start, end, silentAt });
 }
 
 function bookNow(state: SoundState, { at, ...sound }: Sound): void {
@@ -147,8 +149,9 @@ function hold(state: SoundState, note: Untimed<Omit<NoteBooking, 'length'>>): vo
 
 function release(state: SoundState, channel: string): void {
   const now = state.time.now();
-  const sounding = soundingDuring(state.voices, now, now);
-  const held = sounding.filter((voice) => voice.channel === channel && voice.end > now);
+  const held = state.voices.filter(
+    (voice) => voice.channel === channel && voice.start <= now && voice.end > now,
+  );
   stopVoices(state, held, now);
 }
 

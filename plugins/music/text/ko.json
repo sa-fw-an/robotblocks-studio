@@ -55,7 +55,8 @@
     "seventh": "7도",
     "down-third": "아래 3도",
     "down-sixth": "아래 6도",
-    "define-mode": "선법 정하기"
+    "define-mode": "선법 정하기",
+    "define-chord": "화음 정의"
   },
   "errors": {
     "notNoteValue": "음표 길이는 1/4처럼 숫자여야 하는데 '{value}'가 들어왔어요.",
@@ -66,6 +67,7 @@
     "noAction": "'{name}'이라는 행동이 없어요.",
     "notTemperament": "'{value}'는 이 블록이 쓸 수 있는 음률이 아니에요. 내 음률을 쓰려면 내 음률 설정에 1/1 9/8 5/4 같은 비율을 넣어야 해요.",
     "notChoice": "'{value}'는 이 블록에서 고를 수 있는 것이 아니에요.",
+    "noChord": "'{name}'라는 화음이 없어요. 먼저 화음 정의로 만드세요.",
     "needsStage": "이 블록은 무대 플러그인이 있어야 해요. 설정에서 켜 주세요."
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "칸 수"
     },
     "help": "마지막 음높이에서 음계로 이만큼 떨어진 음높이를 넣어요. 솔 다음 1칸은 라예요."
+  },
+  "relative-pitch": {
+    "label": "상대 음높이",
+    "slots": {
+      "name": "이름",
+      "octave": "옥타브"
+    },
+    "help": "마지막 음에서 가장 가까운 옥타브의 음높이예요. 솔 4 다음의 도는 도 5로 연주해요. 다음은 한 옥타브 위, 이전은 한 옥타브 아래예요.",
+    "options": {
+      "do": "도",
+      "re": "레",
+      "mi": "미",
+      "fa": "파",
+      "sol": "솔",
+      "la": "라",
+      "ti": "시",
+      "current": "현재",
+      "next": "다음",
+      "previous": "이전"
+    }
   },
   "sharp": {
     "label": "샤프 ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "속7화음",
       "minor-major-seventh": "단장7화음",
       "diminished-seventh": "감7화음",
-      "half-diminished-seventh": "반감7화음"
+      "half-diminished-seventh": "반감7화음",
+      "custom": "내 화음"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "속7화음",
       "minor-major-seventh": "단장7화음",
       "diminished-seventh": "감7화음",
-      "half-diminished-seventh": "반감7화음"
+      "half-diminished-seventh": "반감7화음",
+      "custom": "내 화음"
     }
+  },
+  "define-chord": {
+    "label": "화음 정의",
+    "slots": {
+      "name": "이름"
+    },
+    "help": "안에 있는 화음 음으로 이름 붙은 화음을 만들어요. 그 이름을 화음이나 아르페지오 블록에 쓰세요."
+  },
+  "chord-note": {
+    "label": "화음 음",
+    "slots": {
+      "steps": "음계 칸 수",
+      "semitones": "반음 수"
+    },
+    "help": "화음 정의 안에서: 화음의 음 하나예요. 근음에서 음계 칸 수와 반음 수만큼 위이고, 0보다 작으면 아래예요."
   },
   "doubly": {
     "label": "두 배로",

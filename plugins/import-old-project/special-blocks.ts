@@ -1,4 +1,5 @@
 import type { SpecialRule } from './conversion';
+import { CHORD_SPECIALS } from './custom-chord';
 import { DATA_SPECIALS } from './data-blocks';
 import { listen } from './event-blocks';
 import { FLOW_SPECIALS } from './flow-blocks';
@@ -19,6 +20,7 @@ export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
   ...MEDIA_SPECIALS,
   ...DATA_SPECIALS,
   ...INTERVAL_SPECIALS,
+  ...CHORD_SPECIALS,
   ...TOOL_SPECIALS,
   listen,
   makeblock: makeBlock,

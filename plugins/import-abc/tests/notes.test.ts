@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { notesOf } from './read-tune';
+import { notesOf, readSongs } from './read-tune';
 
 // A tune header in C major with eighth notes as the unit, before the music of each test.
 function tune(music: string, key = 'C'): string {
@@ -52,6 +52,20 @@ test('a tie carries its accidental across the bar line to the tied note only', (
 
 test('double sharps and double flats are spelled with two signs', () => {
   expect(notesOf(tune('^^F __B'))).toEqual(['F##4 0 1/8', 'Bbb4 1/8 1/8']);
+});
+
+// The keys of a tune's first part, 60 for middle C and 60.5 a quarter tone above it.
+function keysOf(text: string): number[] {
+  return (readSongs(text)[0]?.song.parts[0]?.notes ?? []).map((note) => note.key);
+}
+
+test('^/ and _/ are a quarter tone up and down, and ^3/2 one and a half semitones', () => {
+  expect(keysOf(tune('^/C _/D ^3/2C _3/2E'))).toEqual([60.5, 61.5, 61.5, 62.5]);
+});
+
+test('a quarter tone holds to the bar line, like any accidental, and keeps the length after it', () => {
+  expect(keysOf(tune('^/C C | C'))).toEqual([60.5, 60.5, 60]);
+  expect(notesOf(tune('^/C/ D'))[1]).toBe('D4 1/16 1/8');
 });
 
 test('> dots the note before and halves the note after; < the other way round', () => {

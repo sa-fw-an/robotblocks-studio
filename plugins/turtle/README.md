@@ -59,26 +59,25 @@ Both work on this thread's turtle; to reach another, put them inside ensemble's 
 ## Moves inside a note
 
 Moves and turns inside a `note` take the note's time, as in `note 1 { forward 200 }`, which draws
-its line over one whole note (`note-steps.ts`). While the note's blocks run, music says the thread
-is building a note (`isBuilding`), so each `forward`, `back`, `arc`, `bezier`, `set-xy`, `left`,
-`right` and `set-heading` changes the turtle's memory at once but keeps its lines and path in thread
-memory instead of booking them. When music plans the note it gives its start and end
-(`listenToTimes`), and the turtle books what it kept, one after another, each over an equal share of
-the note. Each share is drawn in pieces about 50 ms apart (at most 64). Each piece books the line
-from its start up to where the turtle has got to as a growing line, which takes the place of the one
-before, and the last piece books the whole line, so the picture and the SVG end with one line per
-move. Each piece also moves the turtle's picture along; a turn turns it a little each piece:
-`right` and `left` all the way, so `right 360` spins once, and `set-heading` the short way round. An `arc` turns with its angle, and a `bezier` turns to its
-new heading the short way round, as the turtle goes along. The lines grow in the order the turtle went: with wrap on, up to the edge, then on
-from the other side, where the turtle's picture jumps (`travel.ts`).
+its line over one whole note (`note-steps.ts`):
 
-A `fill` inside a note fills its shape, and `write` writes its words, when the last move kept before
-it ends, so the outline is whole and the turtle is where the words go; with no move kept before it,
-it draws as the note starts. `clear` inside a note still happens as the note starts, and drops its
-turtle's moves kept earlier in that note; moves of another turtle it drives stay. Blocks that ask where the turtle is, like `pixel-color` and media's
-`show`, ask the `turtle` service, so they see where the kept moves end. Inside a `tie`, `tuplet`,
-`define-mode` or `map-pitch-to-drum`, moves happen at once, as music plans no note for them while
-their blocks run.
+- **Kept first:** while the note's blocks run, music says a move waits for the note (`moveTiming`),
+  so `forward`, `arc`, `right` and the other moves change the turtle's memory at once but keep their
+  lines in thread memory. Music then numbers the note, and the kept moves become that note's.
+- **Drawn over the note:** once music gives the note's start and end (`listenToTimes`), its moves are
+  booked one after another, each over an equal share of the note, in pieces about 50 ms apart (at most
+  64). Each piece books the line from its start as a growing line that takes the place of the one
+  before, so the picture and the SVG end with one line per move.
+- **Turning:** each piece also moves and turns the turtle's picture. `right` and `left` turn all the
+  way, so `right 360` spins once; `set-heading` and `bezier` turn the short way round.
+- **Fill, words and clear:** a `fill` fills its shape and `write` writes its words when the last move
+  kept before it ends, or as the note starts when there is none. `clear` happens as the note starts,
+  and drops its turtle's moves kept earlier in that note; another turtle's stay.
+- **Ties and tuplets** run all their blocks before they play, so the moves of every note wait, and
+  each note's are drawn across its own time, even when a tie joined the notes. A move between two
+  notes takes no time: it happens as the next note starts, or as the last one ends.
+- **At once:** moves inside `define-mode`, `map-pitch-to-drum` and an action that `note-count`
+  counts, since those notes never play. Asking the `turtle` service where it is sees the kept moves.
 
 ## Playing turtles
 

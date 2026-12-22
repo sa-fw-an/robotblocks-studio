@@ -2678,6 +2678,26 @@
     "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
   },
   {
+    "name": "music.chord-note",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "chord note",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "scale steps"
+      },
+      {
+        "name": "semitones",
+        "label": "semitones"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside define chord: one note of the chord, this many scale steps and semitones above its root, or below it when less than 0."
+  },
+  {
     "name": "music.chord",
     "plugin": "Music",
     "palette": "Intervals",
@@ -2834,6 +2854,27 @@
       }
     ],
     "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back."
+  },
+  {
+    "name": "music.define-chord",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "define chord",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes a chord from the chord notes inside, by name. Use the name in chord or arpeggio."
   },
   {
     "name": "music.define-mode",
@@ -3716,6 +3757,26 @@
       }
     ],
     "help": "Multiplies the hertz of every pitch inside by this ratio: 2 is an octave up, 1.5 a pure fifth."
+  },
+  {
+    "name": "music.relative-pitch",
+    "plugin": "Music",
+    "palette": "Pitch",
+    "label": "relative pitch",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      },
+      {
+        "name": "octave",
+        "label": "octave"
+      }
+    ],
+    "mouths": [],
+    "help": "A pitch in the octave nearest the last note, so do after sol 4 plays do 5. Next is one octave above that and previous one below."
   },
   {
     "name": "music.rest",
@@ -5347,6 +5408,10 @@
       {
         "name": "modulation",
         "label": "modulation index"
+      },
+      {
+        "name": "harmonicity",
+        "label": "harmonicity"
       }
     ],
     "mouths": [],
@@ -5386,7 +5451,7 @@
       }
     ],
     "mouths": [],
-    "help": "Inside a timbre block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+    "help": "Inside a timbre or weighted partials block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
   },
   {
     "name": "timbre.timbre",
@@ -5408,6 +5473,22 @@
       }
     ],
     "help": "Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument."
+  },
+  {
+    "name": "timbre.weighted-partials",
+    "plugin": "Timbre",
+    "palette": "",
+    "label": "weighted partials",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Plays the notes inside on a synth made from the partials you put before them: each partial says how loud the next harmonic is. Recorded instruments keep their own sound."
   },
   {
     "name": "turtle.arc",

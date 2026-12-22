@@ -9,9 +9,10 @@ const SEMITONES_PER_OCTAVE = 12;
 const C0_KEY = 12;
 // A pitch slot spells at most a double sharp or a double flat.
 const MOST_ACCIDENTALS = 2;
+const CENTS_PER_SEMITONE = 100;
 
-/** The key and spelling of a letter, sharps (above 0) or flats (below 0), and octave (C4 is middle C).
- * A quarter tone or triple sharp sounds at the nearest key, unspelled; an unknown letter gives undefined. */
+/** The key and spelling of a letter, sharps (above 0) or flats (below 0), and octave (C4 is middle C). A quarter tone
+ * keeps its part of a semitone as its offset. A triple sharp has no spelling; an unknown letter gives undefined. */
 export function writtenPitch(
   letter: string,
   alter: number,
@@ -21,9 +22,11 @@ export function writtenPitch(
   const steps = LETTER_STEPS[index];
   const name = SOLFEGE[index];
   if (steps === undefined || name === undefined) return undefined;
-  const key = C0_KEY + octave * SEMITONES_PER_OCTAVE + steps + alter;
-  if (!Number.isInteger(alter) || Math.abs(alter) > MOST_ACCIDENTALS)
-    return { key: Math.round(key) };
-  const signs = alter > 0 ? '#'.repeat(alter) : 'b'.repeat(-alter);
-  return { key, pitch: { name: name + signs, octave } };
+  const signCount = Math.trunc(alter);
+  const offset = Math.round((alter - signCount) * CENTS_PER_SEMITONE) / CENTS_PER_SEMITONE;
+  const key = C0_KEY + octave * SEMITONES_PER_OCTAVE + steps + signCount + offset;
+  const written: WrittenPitch = offset === 0 ? { key } : { key, offset };
+  if (Math.abs(signCount) > MOST_ACCIDENTALS) return written;
+  const signs = signCount > 0 ? '#'.repeat(signCount) : 'b'.repeat(-signCount);
+  return { ...written, pitch: { name: name + signs, octave } };
 }

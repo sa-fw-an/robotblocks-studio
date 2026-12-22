@@ -56,6 +56,9 @@ export type Neighbour = { move: 'scalar' | 'semitone'; steps: number; value: Fra
 /** Inside `neighbour`, the note sounds as three parts: its pitches for `seconds`, these pitches for `seconds`, then its pitches again. */
 export type PlannedNeighbour = { pitches: SoundingPitch[]; seconds: number };
 
+/** The run times the moves made inside one note take, and that note's number in its thread. */
+export type NoteMoves = { note: number; start: number; end: number };
+
 /** A note worked out to seconds, ready to book. `soundLength` differs from `end - start` for staccato and slur. */
 export type PlannedNote = {
   block: BlockId;
@@ -70,6 +73,8 @@ export type PlannedNote = {
   pan: number;
   vibrato: { depth: number; rateHz: number } | null;
   effects: SoundEffect[];
+  // How loud each harmonic is, 0 to 1. Empty keeps the instrument's own.
+  partials: number[];
   glide: PlannedGlide | null;
   neighbour: PlannedNeighbour | null;
   // Inside a tie, the hertz of the pitches still sounding from the note before, which are not struck again.
@@ -87,6 +92,8 @@ export type PlannedNote = {
   noteValue: Fraction;
   helperStarts: HelperStart[];
   notation: NoteNotation;
+  // One for each note block it came from: a note a tie joined has several, and a later part of an arpeggio none.
+  moves: NoteMoves[];
 };
 
 /** What sheet music writes on a note: a staccato or slur, a crescendo or decrescendo hairpin, and an accent. */
@@ -190,6 +197,10 @@ export type MusicThreadMemory = {
   instrumentVolumes: Record<string, number>;
   // From `set-pan`: -100 is all the way left, 0 the middle, 100 all the way right.
   pan: number;
+  // How many notes this thread has built, which numbers each one for `music.notes`.
+  notesBuilt: number;
+  // While `note-count` or `note-values-sum` runs an action only to count its notes.
+  isCounting: boolean;
   // Notes inside a `tie` wait here, so pitches the notes share can be held before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
@@ -202,6 +213,8 @@ export type MusicThreadMemory = {
   glide: { length: Fraction; lastHz: number | null } | null;
   // Each pitch inside plays as this harmonic instead: 1 is twice its hertz, 2 three times, 0 the pitch itself.
   harmonic: number;
+  // Inside timbre's `weighted-partials`, how loud each harmonic of a note is, 0 to 1, the note itself first; null outside.
+  partials: number[] | null;
   effects: SoundEffect[];
   // Null follows the temperament setting.
   temperament: TemperamentChoice | null;
@@ -211,6 +224,10 @@ export type MusicThreadMemory = {
   modes: Record<string, DefinedMode>;
   // While `define-mode` runs its mouth, the pitch numbers of the pitches inside are collected here instead of played.
   definingMode: number[] | null;
+  // Chords made by `define-chord`, by name.
+  chords: Record<string, ChordNote[]>;
+  // While `define-chord` runs its mouth, the chord notes inside are collected here.
+  definingChord: ChordNote[] | null;
   // Octaves added to every pitch from `set-octave` on, after its other changes.
   octaveShift: number;
   // The pitch changes of the Holders around this point, outermost first. The innermost changes a pitch first.
@@ -238,6 +255,8 @@ type MusicSharedMemory = {
   masterVolume: number;
   // The thread each `on-every-beat` helper reads the notes of, by the helper's thread id.
   beatHelperOwners: Record<string, ThreadId>;
+  // The music memory of the latest thread each stack ran as, kept once it ends, so it can still be read.
+  playedByStack: Record<BlockId, MusicThreadMemory>;
 };
 
 const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
@@ -276,6 +295,8 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     mappingDrum: null,
     instrumentVolumes: {},
     pan: 0,
+    notesBuilt: 0,
+    isCounting: false,
     tied: null,
     beatHooks: [],
     swing: null,
@@ -283,11 +304,14 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     neighbour: null,
     glide: null,
     harmonic: 0,
+    partials: null,
     effects: [],
     temperament: null,
     pitchNumberZero: { name: 'C', octave: 4 },
     modes: {},
     definingMode: null,
+    chords: {},
+    definingChord: null,
     octaveShift: 0,
     pitchChanges: [],
     semitoneIntervals: [],
@@ -298,7 +322,12 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     pitchBeforeLast: null,
   },
   // Made fresh on every Play, so the master tempo goes back to the setting.
-  shared: { masterTempo: [], masterVolume: LOUDEST_MASTER_VOLUME, beatHelperOwners: {} },
+  shared: {
+    masterTempo: [],
+    masterVolume: LOUDEST_MASTER_VOLUME,
+    beatHelperOwners: {},
+    playedByStack: {},
+  },
   copyFromStarter: [
     'tempo',
     'meter',
@@ -309,6 +338,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'volume',
     'temperament',
     'modes',
+    'chords',
     'pitchNumberZero',
   ],
   // For the status tool: where each thread is in the music, and how it sounds.

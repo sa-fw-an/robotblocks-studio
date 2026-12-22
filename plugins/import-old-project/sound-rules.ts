@@ -35,6 +35,7 @@ export const SOUND_RULES: Readonly<Record<string, BlockRule>> = {
   chorus: { name: 'music.chorus', slots: ['rate', 'delay', 'depth'], mouths: ['do'] },
   phaser: { name: 'music.phaser', slots: ['rate', 'octaves', 'base'], mouths: ['do'] },
   dis: { name: 'music.distortion', slots: ['amount'], mouths: ['do'] },
+  harmonic: { name: 'timbre.weighted-partials', mouths: ['do'] },
   harmonic2: { name: 'music.harmonic', slots: ['harmonic'], mouths: ['do'] },
   newslur: { name: 'music.slur', slots: ['length'], mouths: ['do'] },
   newstaccato: { name: 'music.staccato', slots: ['length'], mouths: ['do'] },

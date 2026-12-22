@@ -1,19 +1,23 @@
 import type { BlockCtx } from '@rbs/plugin-api';
 import musicMemory from './memory';
-import type { MusicNotesService, NoteHearer, NoteTimesHearer } from './services';
+import type { NoteMoves } from './memory';
+import type { MoveTiming, MusicNotesService, NoteHearer, NoteTimesHearer } from './services';
 
 /** The `music.notes` service, with the parts only music uses: telling every listener a note played, and its times. */
 export type NoteHearers = MusicNotesService & {
   tell(ctx: BlockCtx, start: number): void;
-  tellTimes(ctx: BlockCtx, start: number, end: number): void;
+  tellBuilt(ctx: BlockCtx, note: number): void;
+  tellTimes(ctx: BlockCtx, moves: NoteMoves): void;
 };
 
-// Inside a tie or tuplet the notes are only collected and wait for their mouth to end, so they don't count.
-// `define-mode` and `map-pitch-to-drum` build a note they never play, so neither do they.
-function isBuilding(ctx: BlockCtx): boolean {
+// `define-mode` and `map-pitch-to-drum` build a note they never play, and `note-count` only counts
+// its notes, so nothing would ever tell the times of a move kept inside them.
+function moveTiming(ctx: BlockCtx): MoveTiming {
   const thread = ctx.memory(musicMemory);
-  const isNeverPlayed = thread.definingMode !== null || thread.mappingDrum !== null;
-  return thread.building !== null && thread.tied === null && !isNeverPlayed;
+  if (thread.definingMode !== null || thread.mappingDrum !== null) return 'at-once';
+  if (thread.isCounting) return 'at-once';
+  if (thread.building !== null) return 'in-note';
+  return thread.tied === null ? 'at-once' : 'between-notes';
 }
 
 /** Makes the `music.notes` service. Call it once, in `start`. */
@@ -27,18 +31,21 @@ export function makeNoteHearers(): NoteHearers {
         hearers.delete(hear);
       };
     },
-    isBuilding,
-    listenToTimes(hear) {
-      timesHearers.add(hear);
+    moveTiming,
+    listenToTimes(hearer) {
+      timesHearers.add(hearer);
       return () => {
-        timesHearers.delete(hear);
+        timesHearers.delete(hearer);
       };
     },
     tell(ctx, start) {
       for (const hear of hearers) hear(ctx, start);
     },
-    tellTimes(ctx, start, end) {
-      for (const hear of timesHearers) hear(ctx, start, end);
+    tellBuilt(ctx, note) {
+      for (const hearer of timesHearers) hearer.noteBuilt(ctx, note);
+    },
+    tellTimes(ctx, { note, start, end }) {
+      for (const hearer of timesHearers) hearer.noteTimed(ctx, note, start, end);
     },
   };
 }

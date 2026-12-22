@@ -36,7 +36,7 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
 - **Save as action** writes an action named `arpeggio` (`arpeggio1`… when taken) that plays what
   Play plays, in one edit step: for each note and step, the note (its value and pitch), a rest
   of its value, or the note inside a `music.transpose` by the step's semitones. It writes notes,
-  not a `music.arpeggio`, because `music.arpeggio` has no custom chord.
+  not a `music.arpeggio`, so the action needs no `music.define-chord` to run before it.
   The note's pitch is written in letters spelled for the project's key setting, through music's
   `music.key` service: B♭ in F major, not la♯. A letter sounds the same with movable do on or
   off, so the action plays the pitches Play played. The action can play anywhere, so the key
