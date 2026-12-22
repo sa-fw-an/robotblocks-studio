@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react';
-import { listReplaceKeepers, makeBaseStandIns } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import type { PlainValue, PluginApi, Project, ReplaceKeeper } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { vi } from 'vitest';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck } from '../../server-check/services';
@@ -86,8 +86,7 @@ type ShowOptions = {
   check?: FeatureCheck;
   // How the app reads and draws a project that is not open.
   files?: Partial<BaseParts['files']>;
-  // The project open as Planet starts, and whether the person answers Merge when a file opens over it.
-  open?: Project;
+  // Whether the person answers Merge when a file opens.
   isMerged?: boolean;
 };
 
@@ -104,15 +103,13 @@ function drawAt(api: PluginApi, shown: Shown) {
   return planet;
 }
 
-// Opening a file, as the app does it: the open project keeps its id, and keepers are asked only before Replace,
-// and only when it has blocks.
+// Opening a file, as the app does it: the open project keeps its id, and only Replace sends the message.
 function makeOpener(open: Project, isMerged: boolean) {
-  const app = { open, listKeepers: (): ReplaceKeeper[] => [] };
-  const opener = vi.fn(async ({ title }: { title: string }) => {
-    const isAsked = !isMerged && app.open.stacks.length > 0;
-    if (isAsked) for (const keep of app.listKeepers()) await keep({ title });
+  const app: { open: Project; tellReplaced?: (id: string) => void } = { open };
+  const opener = vi.fn(() => {
     app.open = { ...app.open };
-    return true;
+    if (!isMerged) app.tellReplaced?.(app.open.id);
+    return Promise.resolve(true);
   });
   return { app, opener };
 }
@@ -123,10 +120,9 @@ export async function showPlanet({
   restore,
   check = PLANET_ON,
   files,
-  open = projectWithId('p1'),
   isMerged = false,
 }: ShowOptions = {}) {
-  const { app, opener } = makeOpener(open, isMerged);
+  const { app, opener } = makeOpener(projectWithId('p1'), isMerged);
   const [notify, announce, openSettings] = [vi.fn(), vi.fn(), vi.fn()];
   const planetCheck = makeCheck(check);
   const kernel = await startPlanet(
@@ -146,7 +142,9 @@ export async function showPlanet({
     },
     restore,
   );
-  app.listKeepers = () => listReplaceKeepers(kernel.registry);
+  app.tellReplaced = (id) => {
+    kernel.messages.send('app.projectReplaced', { id });
+  };
   const api = kernel.apiFor('planet');
   const planet = drawAt(api, shown);
   const changeCheck = planetCheck.change;
