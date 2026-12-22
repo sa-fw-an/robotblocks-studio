@@ -11,7 +11,8 @@ export type WindowKeyAction =
   | 'nextSpace'
   | 'previousSpace'
   | 'togglePalettes'
-  | 'growOrShrinkStage';
+  | 'growOrShrinkStage'
+  | 'hideOrShowBlocks';
 
 /** The parts of a key press the window looks at. A browser `KeyboardEvent` has all of them. */
 export type KeyPress = Pick<
@@ -45,7 +46,11 @@ function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
 }
 
 // Read by where the key sits, because on a Mac Alt turns the typed letter into another character.
-const ALT_ACTIONS: Readonly<Record<string, WindowKeyAction>> = { KeyR: 'play', KeyS: 'stop' };
+const ALT_ACTIONS: Readonly<Record<string, WindowKeyAction>> = {
+  KeyR: 'play',
+  KeyS: 'stop',
+  KeyH: 'hideOrShowBlocks',
+};
 
 /** True for a key the base uses with Alt, with or without Shift, so no plugin shortcut may take it. */
 export function isBaseAltKey(code: string): boolean {

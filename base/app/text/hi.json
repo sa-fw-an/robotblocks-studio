@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ब्लॉक",
+    "blocksHidden": "ब्लॉक छिपे हैं",
+    "blocksShown": "ब्लॉक दिख रहे हैं",
     "emptyWorkspace": "ब्लॉक, खाली",
     "stack": "स्टैक {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "साइड पैनल छिपाएं या दिखाएं"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ब्लॉक छिपाएं या दिखाएं"
+        },
         "help": {
           "keys": "?",
           "action": "चुने हुए ब्लॉक की मदद"
@@ -649,6 +655,8 @@
     "zoomIn": "ज़ूम इन",
     "zoomOut": "ज़ूम आउट",
     "select": "ब्लॉक चुनें",
+    "hideBlocks": "ब्लॉक छिपाएं",
+    "showBlocks": "ब्लॉक दिखाएं",
     "blockMenu": "ब्लॉक मेन्यू",
     "workspaceMenu": "कार्यस्थान मेन्यू",
     "help": "मदद",

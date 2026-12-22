@@ -37,6 +37,18 @@
   }
 }
 
+/* The way back while the blocks are hidden: it says what it does. */
+.rbs-show-blocks {
+  display: flex;
+  gap: 8px;
+  width: auto;
+  padding-inline: 12px 14px;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: var(--rbs-text-md);
+  font-weight: var(--rbs-weight-strong);
+}
+
 .rbs-square-button.is-open {
   border-color: var(--ui-error);
   color: var(--ui-error);

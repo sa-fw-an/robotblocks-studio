@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "தொகுதிகள்",
+    "blocksHidden": "தொகுதிகள் மறைந்துள்ளன",
+    "blocksShown": "தொகுதிகள் தெரிகின்றன",
     "emptyWorkspace": "தொகுதிகள், காலி",
     "stack": "அடுக்கு {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "பக்கப் பலகத்தை மறை அல்லது காட்டு"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "தொகுதிகளை மறை அல்லது காட்டு"
+        },
         "help": {
           "keys": "?",
           "action": "தேர்ந்தெடுத்த தொகுதிக்கான உதவி"
@@ -649,6 +655,8 @@
     "zoomIn": "பெரிதாக்கு",
     "zoomOut": "சிறிதாக்கு",
     "select": "தொகுதிகளைத் தேர்ந்தெடு",
+    "hideBlocks": "தொகுதிகளை மறை",
+    "showBlocks": "தொகுதிகளைக் காட்டு",
     "blockMenu": "தொகுதி மெனு",
     "workspaceMenu": "பணியிட மெனு",
     "help": "உதவி",

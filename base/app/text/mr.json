@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ब्लॉक्स",
+    "blocksHidden": "ब्लॉक्स लपवले आहेत",
+    "blocksShown": "ब्लॉक्स दिसत आहेत",
     "emptyWorkspace": "ब्लॉक्स, रिकामे",
     "stack": "स्टॅक {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "बाजूचे पॅनेल लपवा किंवा दाखवा"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ब्लॉक्स लपवा किंवा दाखवा"
+        },
         "help": {
           "keys": "?",
           "action": "निवडलेल्या ब्लॉकसाठी मदत"
@@ -649,6 +655,8 @@
     "zoomIn": "झूम इन",
     "zoomOut": "झूम आउट",
     "select": "ब्लॉक्स निवडा",
+    "hideBlocks": "ब्लॉक्स लपवा",
+    "showBlocks": "ब्लॉक्स दाखवा",
     "blockMenu": "ब्लॉक मेनू",
     "workspaceMenu": "कार्यक्षेत्र मेनू",
     "help": "मदत",

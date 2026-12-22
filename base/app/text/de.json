@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blöcke",
+    "blocksHidden": "Blöcke versteckt",
+    "blocksShown": "Blöcke sichtbar",
     "emptyWorkspace": "Blöcke, leer",
     "stack": "Blockstapel {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Seitenleiste verstecken oder zeigen"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Blöcke verstecken oder zeigen"
+        },
         "help": {
           "keys": "?",
           "action": "Hilfe zum gewählten Block"
@@ -649,6 +655,8 @@
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
     "select": "Blöcke auswählen",
+    "hideBlocks": "Blöcke verstecken",
+    "showBlocks": "Blöcke zeigen",
     "blockMenu": "Blockmenü",
     "workspaceMenu": "Menü des Arbeitsplatzes",
     "help": "Hilfe",

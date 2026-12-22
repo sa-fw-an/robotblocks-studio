@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "బ్లాక్‌లు",
+    "blocksHidden": "బ్లాక్‌లు దాచబడ్డాయి",
+    "blocksShown": "బ్లాక్‌లు కనిపిస్తున్నాయి",
     "emptyWorkspace": "బ్లాక్‌లు, ఖాళీ",
     "stack": "వరుస {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "పక్క ప్యానెల్‌ను దాచు లేదా చూపించు"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "బ్లాక్‌లను దాచు లేదా చూపించు"
+        },
         "help": {
           "keys": "?",
           "action": "ఎంచుకున్న బ్లాక్‌కు సహాయం"
@@ -649,6 +655,8 @@
     "zoomIn": "జూమ్ ఇన్ చేయి",
     "zoomOut": "జూమ్ అవుట్ చేయి",
     "select": "బ్లాక్‌లు ఎంచుకో",
+    "hideBlocks": "బ్లాక్‌లను దాచు",
+    "showBlocks": "బ్లాక్‌లను చూపించు",
     "blockMenu": "బ్లాక్ మెను",
     "workspaceMenu": "కార్యస్థలం మెను",
     "help": "సహాయం",

@@ -62,6 +62,8 @@ type WorkspaceView = {
   // Select mode, from the Select button: a tap selects and a drag on empty space draws a box.
   isSelecting: boolean;
   selectionBox: SelectionBox | undefined;
+  // Hide blocks: every block is out of sight, to perform or look at the drawing.
+  isHidingBlocks: boolean;
 };
 
 export type WorkspaceViewStore = StoreApi<WorkspaceView>;
@@ -79,6 +81,7 @@ export function makeWorkspaceView(): WorkspaceViewStore {
     clipboard: undefined,
     isSelecting: false,
     selectionBox: undefined,
+    isHidingBlocks: false,
   }));
 }
 

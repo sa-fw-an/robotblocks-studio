@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "الكتل",
+    "blocksHidden": "الكتل مخفية",
+    "blocksShown": "الكتل ظاهرة",
     "emptyWorkspace": "الكتل، فارغة",
     "stack": "المجموعة {number}",
     "nameWithValues": "{label} {values}",
@@ -435,6 +437,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "إخفاء اللوحة الجانبية أو إظهارها"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "إخفاء الكتل أو إظهارها"
+        },
         "help": {
           "keys": "?",
           "action": "مساعدة الكتلة المحددة"
@@ -649,6 +655,8 @@
     "zoomIn": "تكبير",
     "zoomOut": "تصغير",
     "select": "تحديد الكتل",
+    "hideBlocks": "إخفاء الكتل",
+    "showBlocks": "إظهار الكتل",
     "blockMenu": "قائمة الكتلة",
     "workspaceMenu": "قائمة مساحة العمل",
     "help": "مساعدة",

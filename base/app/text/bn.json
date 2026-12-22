@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ব্লক",
+    "blocksHidden": "ব্লক লুকানো আছে",
+    "blocksShown": "ব্লক দেখা যাচ্ছে",
     "emptyWorkspace": "ব্লক, খালি",
     "stack": "স্ট্যাক {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "পাশের প্যানেল লুকাও বা দেখাও"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ব্লক লুকাও বা দেখাও"
+        },
         "help": {
           "keys": "?",
           "action": "বাছা ব্লকের সাহায্য"
@@ -649,6 +655,8 @@
     "zoomIn": "জুম ইন করুন",
     "zoomOut": "জুম আউট করুন",
     "select": "ব্লক বাছো",
+    "hideBlocks": "ব্লক লুকাও",
+    "showBlocks": "ব্লক দেখাও",
     "blockMenu": "ব্লকের মেনু",
     "workspaceMenu": "কর্মক্ষেত্রের মেনু",
     "help": "সাহায্য",

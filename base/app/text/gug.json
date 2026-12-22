@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloque-kuéra",
+    "blocksHidden": "Bloque kañymby",
+    "blocksShown": "Bloque ojehecha",
     "emptyWorkspace": "Bloque-kuéra, nandi",
     "stack": "Rysýi {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Emokañy térã ehechauka panel ykegua"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Emokañy térã ehechauka bloque"
+        },
         "help": {
           "keys": "?",
           "action": "Ñepytyvõ bloque poravopyrépe g̃uarã"
@@ -649,6 +655,8 @@
     "zoomIn": "Emotuichave",
     "zoomOut": "Emomichĩve",
     "select": "Eiporavo bloque",
+    "hideBlocks": "Emokañy bloque",
+    "showBlocks": "Ehechauka bloque",
     "blockMenu": "Bloque menú",
     "workspaceMenu": "Mba’apoha renda menú",
     "help": "Ñepytyvõ",

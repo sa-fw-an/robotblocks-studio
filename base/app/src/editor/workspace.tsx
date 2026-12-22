@@ -11,6 +11,7 @@ import { useAutoScroll } from './auto-scroll';
 import type { BlockEditor } from './block-editor';
 import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
+import { useAnnounceHiddenBlocks, useShowBlocksForWork } from './hide-blocks';
 import { OpenMenu } from './menus';
 import { panToBlock } from './pan-zoom';
 import { findBox } from './find-box';
@@ -176,8 +177,11 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   useAutoScroll(editor);
   useFocusInView(editor);
   useAnnounceSelection(editor);
+  useShowBlocksForWork(editor);
+  useAnnounceHiddenBlocks(editor);
+  const isHidingBlocks = useStore(editor.workspace, (state) => state.isHidingBlocks);
   return (
-    <div className="rbs-editor-workspace">
+    <div className="rbs-editor-workspace" data-blocks-hidden={isHidingBlocks || undefined}>
       <WorkspaceGrid editor={editor} />
       <div
         {...tree}

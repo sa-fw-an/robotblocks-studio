@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "블록",
+    "blocksHidden": "블록을 숨겼어요",
+    "blocksShown": "블록이 보여요",
     "emptyWorkspace": "블록, 비어 있음",
     "stack": "묶음 {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "옆 패널 숨기기 또는 보이기"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "블록 숨기기 또는 보이기"
+        },
         "help": {
           "keys": "?",
           "action": "선택한 블록의 도움말"
@@ -649,6 +655,8 @@
     "zoomIn": "확대",
     "zoomOut": "축소",
     "select": "블록 고르기",
+    "hideBlocks": "블록 숨기기",
+    "showBlocks": "블록 보이기",
     "blockMenu": "블록 메뉴",
     "workspaceMenu": "작업공간 메뉴",
     "help": "도움말",

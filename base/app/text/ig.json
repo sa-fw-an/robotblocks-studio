@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Ngọngọ",
+    "blocksHidden": "Ezoro ngọngọ",
+    "blocksShown": "A na-ahụ ngọngọ",
     "emptyWorkspace": "Ngọngọ, efu",
     "stack": "Ikpo {number}",
     "nameWithValues": "{label} {values}",
@@ -341,6 +343,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Zoo ma ọ bụ gosi ogwe akụkụ"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Zoo ma ọ bụ gosi ngọngọ"
+        },
         "help": {
           "keys": "?",
           "action": "Enyemaka maka ngọngọ ahọrọ"
@@ -649,6 +655,8 @@
     "zoomIn": "Mee ka ọ dị nso",
     "zoomOut": "Mee ka ọ dị anya",
     "select": "Họrọ ngọngọ",
+    "hideBlocks": "Zoo ngọngọ",
+    "showBlocks": "Gosi ngọngọ",
     "blockMenu": "Menu ngọngọ",
     "workspaceMenu": "Menu oghere ọrụ",
     "help": "Enyemaka",
