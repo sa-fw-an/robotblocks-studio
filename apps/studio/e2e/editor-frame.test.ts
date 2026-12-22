@@ -121,11 +121,12 @@ test('the view the panel shows is remembered after a reload', async ({ page }) =
   await openApp(page);
 
   await rail(page).getByRole('button', { name: 'Add', exact: true }).click();
-  await expect(sidePanel(page).getByRole('heading', { name: 'Add plugins' })).toBeVisible();
+  await page.getByRole('menuitem', { name: 'More tools' }).click();
+  await expect(sidePanel(page).getByRole('heading', { name: 'More tools' })).toBeVisible();
   await page.reload();
   await closeHome(page);
 
-  await expect(sidePanel(page).getByRole('heading', { name: 'Add plugins' })).toBeVisible();
+  await expect(sidePanel(page).getByRole('heading', { name: 'More tools' })).toBeVisible();
   await expect(sidePanel(page).getByRole('switch').first()).toBeVisible();
 });
 

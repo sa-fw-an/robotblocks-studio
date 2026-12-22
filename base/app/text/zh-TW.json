@@ -537,10 +537,11 @@
       "blocks": "積木",
       "tools": "工具",
       "add": "新增",
-      "addTitle": "新增外掛",
+      "moreBlocks": "更多積木",
+      "moreTools": "更多工具",
       "showPanel": "顯示側邊面板",
       "hidePanel": "隱藏側邊面板",
-      "nothingToAdd": "每個外掛都已經在你的組合裡了"
+      "nothingToAdd": "這裡的都已經在你的組合裡了"
     },
     "phone": {
       "bar": "檢視",

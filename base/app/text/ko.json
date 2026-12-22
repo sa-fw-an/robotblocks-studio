@@ -537,10 +537,11 @@
       "blocks": "블록",
       "tools": "도구",
       "add": "추가",
-      "addTitle": "플러그인 추가",
+      "moreBlocks": "블록 더 보기",
+      "moreTools": "도구 더 보기",
       "showPanel": "옆 패널 보이기",
       "hidePanel": "옆 패널 숨기기",
-      "nothingToAdd": "모든 플러그인이 이미 들어 있어요"
+      "nothingToAdd": "여기 있는 것은 모두 이미 들어 있어요"
     },
     "phone": {
       "bar": "화면",

@@ -537,10 +537,11 @@
       "blocks": "Bloquekuna",
       "tools": "Llamk’anakuna",
       "add": "Yapay",
-      "addTitle": "Yapanakunata yapay",
+      "moreBlocks": "Aswan bloquekuna",
+      "moreTools": "Aswan llamk’anakuna",
       "showPanel": "Waqta panelta rikuchiy",
       "hidePanel": "Waqta panelta pakay",
-      "nothingToAdd": "Llapan yapanakunaqa ñam huñuykipi kachkan"
+      "nothingToAdd": "Kaypi kaqkunaqa llapanmi ñam huñuykipi kachkan"
     },
     "phone": {
       "bar": "Qhawanakuna",

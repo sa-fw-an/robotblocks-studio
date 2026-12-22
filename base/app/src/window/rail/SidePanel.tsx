@@ -22,7 +22,8 @@ const TOP_ROW_OFFSET_PX = 96;
 const HEADER: Record<SidePanelView, { icon: IconName; title: string }> = {
   blocks: { icon: 'palettes', title: 'window.rail.blocks' },
   tools: { icon: 'toolGrid', title: 'window.rail.tools' },
-  add: { icon: 'plus', title: 'window.rail.addTitle' },
+  moreBlocks: { icon: 'blocks', title: 'window.rail.moreBlocks' },
+  moreTools: { icon: 'toolGrid', title: 'window.rail.moreTools' },
 };
 
 type SidePanelProps = {
@@ -63,7 +64,7 @@ function paletteAtTop(scroller: HTMLElement): string | undefined {
   return atTop?.dataset.palette;
 }
 
-// The Tools and Add views are drawn only while chosen. The blocks stay drawn, so their search and scroll are kept.
+// The other views are drawn only while chosen. The blocks stay drawn, so their search and scroll are kept.
 function PanelBody(props: SidePanelProps): ReactNode {
   const { panel, findText } = props;
   return (
@@ -87,9 +88,10 @@ function PanelBody(props: SidePanelProps): ReactNode {
           />
         </div>
       )}
-      {panel.view === 'add' && (
+      {(panel.view === 'moreBlocks' || panel.view === 'moreTools') && (
         <div className="rbs-side-panel-list">
           <PluginSwitchList
+            shows={panel.view === 'moreBlocks' ? 'blocks' : 'tools'}
             switches={props.pluginSwitches}
             registry={props.registry}
             findText={findText}

@@ -537,10 +537,11 @@
       "blocks": "积木",
       "tools": "工具",
       "add": "添加",
-      "addTitle": "添加插件",
+      "moreBlocks": "更多积木",
+      "moreTools": "更多工具",
       "showPanel": "显示侧边面板",
       "hidePanel": "隐藏侧边面板",
-      "nothingToAdd": "所有插件都已经在你的组合里了"
+      "nothingToAdd": "这里的都已经在你的组合里了"
     },
     "phone": {
       "bar": "视图",

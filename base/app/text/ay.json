@@ -130,10 +130,11 @@
       "blocks": "Bloquenaka",
       "tools": "Herramientanaka",
       "add": "Yapxataña",
-      "addTitle": "Pluginanak yapxataña",
+      "moreBlocks": "Juk'amp bloquenaka",
+      "moreTools": "Juk'amp herramientanaka",
       "showPanel": "Thiyan panel uñacht'ayaña",
       "hidePanel": "Thiyan panel imantaña",
-      "nothingToAdd": "Taqi pluginanakax juma tamaman utjxiwa"
+      "nothingToAdd": "Taqi akankirinakax juma tamaman utjxiwa"
     },
     "phone": {
       "bar": "Uñjañanaka",

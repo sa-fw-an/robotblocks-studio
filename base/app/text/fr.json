@@ -537,10 +537,11 @@
       "blocks": "Blocs",
       "tools": "Outils",
       "add": "Ajouter",
-      "addTitle": "Ajouter des extensions",
+      "moreBlocks": "Plus de blocs",
+      "moreTools": "Plus d'outils",
       "showPanel": "Afficher le panneau latéral",
       "hidePanel": "Masquer le panneau latéral",
-      "nothingToAdd": "Toutes les extensions sont déjà dans ton ensemble"
+      "nothingToAdd": "Tout ce qui est ici est déjà dans ton ensemble"
     },
     "phone": {
       "bar": "Vues",

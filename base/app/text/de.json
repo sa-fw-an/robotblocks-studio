@@ -537,10 +537,11 @@
       "blocks": "Blöcke",
       "tools": "Werkzeuge",
       "add": "Hinzufügen",
-      "addTitle": "Plugins hinzufügen",
+      "moreBlocks": "Mehr Blöcke",
+      "moreTools": "Mehr Werkzeuge",
       "showPanel": "Seitenleiste zeigen",
       "hidePanel": "Seitenleiste verstecken",
-      "nothingToAdd": "Jedes Plugin ist schon in deiner Auswahl"
+      "nothingToAdd": "Alles hier ist schon in deiner Auswahl"
     },
     "phone": {
       "bar": "Ansichten",
