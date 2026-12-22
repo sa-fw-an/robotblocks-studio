@@ -2,21 +2,25 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import './thinking-card.css';
 
-// A thinking model can take most of a minute, so after this long the card says it is still working.
-const LONG_WAIT_MS = 10_000;
+// What the card says as the wait grows. The app can't see what the server is doing, only how long it
+// takes, so the words say no more than that. From 45 seconds a backup model may be answering instead.
+const LATER_WORDS = [
+  { afterMs: 10_000, key: 'status.stillWorking' },
+  { afterMs: 45_000, key: 'status.slow' },
+  { afterMs: 120_000, key: 'status.verySlow' },
+];
 
-/** What the card says while the AI works: a short line, and a longer one for a long wait. */
-export type ThinkingWords = { now: string; stillWorking: string };
-
-/** The AI's card while it works: three bouncing dots and a line, so the chat never looks stuck. */
-export function ThinkingCard(props: { words: ThinkingWords }): ReactNode {
-  const [isLongWait, setIsLongWait] = useState(false);
+/** The AI's card while it works: three quiet dots and a line that changes in a long wait, so the chat never looks stuck. */
+export function ThinkingCard({ find }: { find: (key: string) => string }): ReactNode {
+  const [key, setKey] = useState('status.asking');
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsLongWait(true);
-    }, LONG_WAIT_MS);
+    const timers = LATER_WORDS.map((later) =>
+      window.setTimeout(() => {
+        setKey(later.key);
+      }, later.afterMs),
+    );
     return () => {
-      window.clearTimeout(timer);
+      for (const timer of timers) window.clearTimeout(timer);
     };
   }, []);
   return (
@@ -26,7 +30,7 @@ export function ThinkingCard(props: { words: ThinkingWords }): ReactNode {
         <span />
         <span />
       </span>
-      <span>{isLongWait ? props.words.stillWorking : props.words.now}</span>
+      <span>{find(key)}</span>
     </li>
   );
 }

@@ -81,7 +81,7 @@ Don't ask the server yourself. The `server-check` plugin reads the connection, a
    if (!answer.isOk) showMessage(wordsForError(answer.error));
    ```
 
-   `call` sends a `body` as JSON in a `POST`, as the server asks of every call but a `GET` (it refuses others with 403). It gives `{ isOk: true, value }` with the answer's JSON, which you check before you use it, or `{ isOk: false, error }` with the server's error code. No server, a timeout or a broken answer give `no-answer`. It never throws. Keep your own table from each error code to your text key, like `PROBLEM_KEYS` in `plugins/ai/ask-ai.ts`. The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
+   `call` sends a `body` as JSON in a `POST`, as the server asks of every call but a `GET` (it refuses others with 403). It gives `{ isOk: true, value }` with the answer's JSON, which you check before you use it, or `{ isOk: false, error }` with the server's error code. No server, a timeout or a broken answer give `no-answer`. It never throws. To let the person stop a long call, pass `stop`, an `AbortSignal`: when it aborts, the call ends with `no-answer`, and the server hears that the caller hung up. Keep your own table from each error code to your text key, like `PROBLEM_KEYS` in `plugins/ai/ask-ai.ts`. The server also refuses a call from a page that is not in `ALLOWED_ORIGINS` in `server/.env`, so add the address of each place the app runs from.
 
    A real one: the `planet` plugin checks `planet` for its toolbar button (`plugins/planet/watch-planet.ts`).
 

@@ -4,10 +4,11 @@ export type OffReason = 'noAddress' | 'noAnswer' | 'featureOff';
 /** Whether one server feature can be used now, with the server's address, or why not. */
 export type FeatureCheck = { isOn: true; address: string } | { isOn: false; reason: OffReason };
 
-/** What to send in one call: a JSON body, which makes it a POST, and how long to wait for the answer. */
-export type ServerRequest = { body?: object; waitMs: number };
+/** What to send in one call: a JSON body, which makes it a POST, how long to wait for the answer, and
+ * a signal that gives up on the call when it aborts, like a Stop button's. */
+export type ServerRequest = { body?: object; waitMs: number; stop?: AbortSignal };
 
-/** The server's JSON answer, or its error code. `no-answer` means no server, a timeout or a broken answer. */
+/** The server's JSON answer, or its error code. `no-answer` means no server, a timeout, a stopped call or a broken answer. */
 export type ServerAnswer = { isOk: true; value: unknown } | { isOk: false; error: string };
 
 /** The `server-check` service: says what the shared server offers, so a plugin can switch off and say why. */

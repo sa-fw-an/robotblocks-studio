@@ -15,10 +15,18 @@
     "helper": {
       "hint": "Dammi un suggerimento",
       "explain": "Spiegami il mio progetto",
-      "fix": "Sistemalo"
+      "fix": "Sistemalo",
+      "firstTune": "Crea una breve melodia per iniziare",
+      "firstDrawing": "Disegna una forma colorata",
+      "ideas": "Che cosa posso creare qui?",
+      "beat": "Aggiungi un ritmo di batteria alla mia melodia",
+      "drawing": "Rendi il mio disegno più colorato",
+      "next": "Che cosa potrei aggiungere adesso?"
     },
     "tune": {
-      "happy": "Crea una melodia allegra"
+      "happy": "Crea una melodia allegra",
+      "calm": "Crea una melodia lenta e tranquilla",
+      "parts": "Crea una melodia a due voci"
     }
   },
   "debugger": {
@@ -85,7 +93,9 @@
   "status": {
     "checking": "Controllo il server…",
     "asking": "Sto pensando…",
-    "stillWorking": "Ci sto ancora lavorando. Una risposta lunga può richiedere qualche minuto."
+    "stillWorking": "Ci sto ancora lavorando. Una risposta lunga può richiedere qualche minuto.",
+    "slow": "Ci vuole più del solito. Puoi continuare ad aspettare o premere Ferma.",
+    "verySlow": "Nessuna risposta da più di 2 minuti. Puoi continuare ad aspettare, oppure fermare e riprovare più tardi."
   },
   "problems": {
     "noAnswer": "Il server non ha risposto. Controlla che sia acceso, poi riprova.",
@@ -112,7 +122,11 @@
     "note": "Tutto quello che Chiedi aggiunge è un solo passo. Annulla lo toglie.",
     "save": "Salva la chat",
     "showBlocks": "Mostra questi blocchi nello spazio di lavoro",
-    "learnMore": "Scopri di più"
+    "learnMore": "Scopri di più",
+    "stop": "Ferma la risposta",
+    "stopped": "Hai fermato questa risposta.",
+    "tryAgain": "Riprova",
+    "edit": "Modifica il messaggio"
   },
   "put": {
     "where": "Dove lo metto?",

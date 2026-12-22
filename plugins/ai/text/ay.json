@@ -15,10 +15,18 @@
     "helper": {
       "hint": "Mä amuyt'ayawi churita",
       "explain": "Proyectojat qhanañchita",
-      "fix": "Askichaña"
+      "fix": "Askichaña",
+      "firstTune": "Qalltañataki mä jisk'a q'uchu luraña",
+      "firstDrawing": "Mä samini uñacht'awi jamuqaña",
+      "ideas": "¿Kunsa akan luririsma?",
+      "beat": "Q'uchuxaru wankara yapxataña",
+      "drawing": "Jamuqawixaru juk'amp samini uchaña",
+      "next": "¿Kunsa jichhax yapxatirisma?"
     },
     "tune": {
-      "happy": "Mä kusisit q'uchu luraña"
+      "happy": "Mä kusisit q'uchu luraña",
+      "calm": "Mä k'acha, llamp'u q'uchu luraña",
+      "parts": "Mä pä t'aqani q'uchu luraña"
     }
   },
   "debugger": {
@@ -85,7 +93,9 @@
   "status": {
     "checking": "Servidor uñakipaski…",
     "asking": "Amuyaski…",
-    "stillWorking": "Uka lurañanwa sarantaskta. Jach'a jaysawixa mä qawqha minutonak saraspa."
+    "stillWorking": "Uka lurañanwa sarantaskta. Jach'a jaysawixa mä qawqha minutonak saraspa.",
+    "slow": "Akax juk'amp pachaw apasi. Suyaskakismawa, jan ukax Sayachiy ch'iqt'am.",
+    "verySlow": "2 minutot juk'ampiw jan jaysawix utjkiti. Suyaskakismawa, jan ukax sayacht'asin qhipat yant'am."
   },
   "problems": {
     "noAnswer": "Servidorax janiw jayskiti. Sarantaski uk uñakipam, ukat wasitat yant'am.",
@@ -112,7 +122,11 @@
     "note": "Jiskt'añax kuns uchki ukax mä saräwikiwa. Paskañax kutt'ayi.",
     "save": "Aruskipäwi waqaychaña",
     "showBlocks": "Aka bloquenak irnaqañ chiqan uñacht'ayaña",
-    "learnMore": "Juk'amp yatiña"
+    "learnMore": "Juk'amp yatiña",
+    "stop": "Jaysawi sayachiy",
+    "stopped": "Aka jaysawi sayachtawa.",
+    "tryAgain": "Mayamp yant'aña",
+    "edit": "Yatiyawi askichaña"
   },
   "put": {
     "where": "Kawkirus sarañapa?",

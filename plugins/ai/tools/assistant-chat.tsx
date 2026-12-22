@@ -1,18 +1,16 @@
 import type { ReactNode } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { askAssistant } from '../ask-assistant';
 import type { AssistantMessage, LearnLink } from '../ask-assistant';
+import { starterNames } from '../starter-names';
+import { findLastFailure } from '../run-failures';
 import { ChatWindow, sendingStarters } from './chat-window';
 import type { ChatWords } from './chat-window';
 import { MadeCard } from './made-card';
 import type { AiCheck } from './use-ai-check';
 import type { useChat } from './use-chat';
 import { usePutProgram } from './use-put-program';
-
-// The quick starts, hint first: a hint leads to the fix, so it is the one to try before Fix it.
-// A tune has its own mode, the Tune maker, so the Helper has no starter for one.
-const STARTERS = ['hint', 'explain', 'fix'];
 
 type HelperChatProps = {
   api: PluginApi;
@@ -112,9 +110,12 @@ function helperWords(api: PluginApi): ChatWords {
  * makes or changes a whole program from a wish, to put in the project. */
 export function HelperChat({ api, check, chat }: HelperChatProps): ReactNode {
   const put = usePutProgram(api);
+  // The starters suit the project, which can change while Ask sits beside it.
+  useRedrawOnProjectChange(api);
+  const starters = starterNames(api.program.read(), findLastFailure() !== undefined);
   const send = (text: string) => {
     put.forget();
-    chat.send({ role: 'learner', text }, (sent) => askAssistant(api, sent));
+    chat.send({ role: 'learner', text }, (sent, stop) => askAssistant(api, sent, stop));
   };
   return (
     <ChatWindow
@@ -124,7 +125,7 @@ export function HelperChat({ api, check, chat }: HelperChatProps): ReactNode {
       words={helperWords(api)}
       speakers={{ learner: api.text.find('chat.you'), ai: api.text.find('chat.ai') }}
       said={put.said}
-      starters={chat.shown.length === 0 ? sendingStarters(api, 'helper', STARTERS, send) : []}
+      starters={sendingStarters(api, 'helper', starters, send)}
       renderMade={(message) => (
         <HelperMade
           api={api}

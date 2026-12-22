@@ -1,9 +1,13 @@
-import type { ReactNode } from 'react';
+import { useRef } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import type { PluginApi, ToolAction } from '@rbs/plugin-api';
 import { blocksNamed } from '../block-links';
 import { ChatInput } from './chat-input';
 import { ChatLog } from './chat-log';
 import type { ShownMessage } from './chat-log';
+import { ChatStarters } from './chat-starters';
+import { ThinkingCard } from './thinking-card';
+import { UnansweredCard } from './unanswered-card';
 import type { AiCheck } from './use-ai-check';
 import type { useChat } from './use-chat';
 
@@ -18,8 +22,10 @@ type ChatWindowProps<Message extends ShownMessage> = {
   speakers: Readonly<Record<string, string>>;
   renderMade: (message: Message) => ReactNode;
   onSend: (text: string) => void;
-  // Quick ways to start, as chips over the box, like Give me a hint.
+  // Quick ways to start, like Give me a hint: they fill an empty chat and go once it has begun.
   starters: ToolAction[];
+  // Buttons over the box once the chat has begun, like Reflection's Sum up now.
+  actions?: ToolAction[];
   // A row of the mode's own controls over the chat, like the mentor to talk with.
   tools?: ReactNode;
   // Words to say in the status line, like what putting a program in the project did.
@@ -27,11 +33,11 @@ type ChatWindowProps<Message extends ShownMessage> = {
   isInputOff?: boolean;
 };
 
-// The one line a screen reader hears change: the server check, a problem, or what Ask just did.
-function statusWords(api: PluginApi, check: AiCheck, problem: string | undefined, said?: string) {
+// The one line a screen reader hears change: the server check, or what Ask just did.
+function statusWords(api: PluginApi, check: AiCheck, said?: string) {
   if (check.kind === 'checking') return api.text.find('status.checking');
   if (check.kind === 'off') return check.words;
-  return problem ?? said ?? '';
+  return said ?? '';
 }
 
 // Each block a word names glows in the workspace, the editor gliding to it.
@@ -62,86 +68,115 @@ export function sendingStarters(
   });
 }
 
-// Starters only help a chat get going: once it has a message, they are gone.
-function Starters({ label, starters }: { label: string; starters: ToolAction[] }): ReactNode {
-  if (starters.length === 0) return null;
-  return (
-    <div className="ai-starters" role="group" aria-label={label}>
-      {starters.map((starter) => (
-        <button
-          key={starter.name}
-          type="button"
-          disabled={starter.isDisabled ?? false}
-          onClick={starter.act}
-        >
-          {starter.label}
-        </button>
-      ))}
-    </div>
-  );
-}
+type ChatFootProps<Message extends ShownMessage> = ChatWindowProps<Message> & {
+  isOff: boolean;
+  box: RefObject<HTMLTextAreaElement | null>;
+};
 
-type ChatFootProps<Message extends ShownMessage> = ChatWindowProps<Message> & { isOff: boolean };
-
-// The foot: how things went, the starters, the box to write in, and a reminder that undo works.
+// The foot: how things went, the mode's buttons, the box to write in, and a reminder that undo works.
 function ChatFoot<Message extends ShownMessage>(props: ChatFootProps<Message>): ReactNode {
-  const { api, chat, isOff } = props;
+  const { api, chat, isOff, actions = [] } = props;
   const find = (key: string) => api.text.find(key);
-  const starters = props.starters.map((starter) => ({
-    ...starter,
-    isDisabled: isOff || starter.isDisabled === true,
-  }));
   return (
     <div className="ai-chat-foot">
-      <p
-        role="status"
-        className={chat.state.problem === undefined ? 'ai-status' : 'ai-status ai-problem'}
-      >
-        {statusWords(api, props.check, chat.state.problem, props.said)}
+      <p role="status" className="ai-status">
+        {statusWords(api, props.check, props.said)}
       </p>
-      <Starters label={find('chat.starters')} starters={starters} />
+      {actions.length > 0 && (
+        <div className="ai-actions">
+          {actions.map((action) => (
+            <button key={action.name} type="button" disabled={isOff} onClick={action.act}>
+              {action.label}
+            </button>
+          ))}
+        </div>
+      )}
       <ChatInput
+        box={props.box}
         label={props.words.input}
         example={props.words.example}
         sendWords={find('chat.send')}
+        stopWords={find('chat.stop')}
         draft={chat.draft}
         isOff={isOff || props.isInputOff === true}
+        isThinking={chat.state.kind === 'thinking'}
         onDraft={chat.setDraft}
         onSend={props.onSend}
+        onStop={chat.stop}
       />
       <p className="ai-note">{find('chat.note')}</p>
     </div>
   );
 }
 
-/** One chat look for every mode of Ask: the messages, a status line, starters, and the box to write in. */
+type ChatMessagesProps<Message extends ShownMessage> = ChatWindowProps<Message> & {
+  focusChat: () => void;
+  onEdit: () => void;
+};
+
+// The messages, with the last card under them, or the starters while the chat is blank.
+function ChatMessages<Message extends ShownMessage>(props: ChatMessagesProps<Message>): ReactNode {
+  const { api, chat, check, focusChat } = props;
+  const isOff = check.kind !== 'on';
+  return (
+    <>
+      <ChatLog
+        label={props.words.log}
+        speakers={props.speakers}
+        messages={chat.shown}
+        state={chat.state}
+        renderMade={props.renderMade}
+        linkBlocks={(words) => blockLink(api, words)}
+        linkTip={api.text.find('chat.showBlocks')}
+      >
+        {chat.state.kind === 'thinking' && <ThinkingCard find={(key) => api.text.find(key)} />}
+        <UnansweredCard
+          api={api}
+          state={chat.state}
+          isOff={isOff}
+          canEdit={chat.canEdit}
+          onTryAgain={() => {
+            focusChat();
+            chat.tryAgain();
+          }}
+          onEdit={props.onEdit}
+        />
+      </ChatLog>
+      {chat.isBlank && (
+        <ChatStarters
+          title={api.text.find('chat.starters')}
+          starters={props.starters}
+          isOff={isOff}
+          onStart={focusChat}
+        />
+      )}
+    </>
+  );
+}
+
+/** One chat look for every mode of Ask: the messages, or starters in a blank chat, a status line, and the box to write in. */
 export function ChatWindow<Message extends ShownMessage>(
   props: ChatWindowProps<Message>,
 ): ReactNode {
-  const { api, chat } = props;
-  const isOff = props.check.kind !== 'on' || chat.state.isThinking;
+  const { chat } = props;
+  const scroll = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
+  const isOff = props.check.kind !== 'on' || chat.state.kind === 'thinking';
   return (
     <div className="ai-chat">
       {props.tools}
-      <div className="ai-chat-scroll">
-        <ChatLog
-          label={props.words.log}
-          speakers={props.speakers}
-          messages={chat.shown}
-          thinking={
-            chat.state.isThinking
-              ? {
-                  now: api.text.find('status.asking'),
-                  stillWorking: api.text.find('status.stillWorking'),
-                }
-              : undefined
-          }
-          renderMade={props.renderMade}
-          linkBlocks={(words) => blockLink(api, words)}
-          linkTip={api.text.find('chat.showBlocks')}
+      <div ref={scroll} className="ai-chat-scroll" tabIndex={-1}>
+        <ChatMessages
+          {...props}
+          // A pressed starter or Try again goes away, so the focus moves to the chat, not off the page.
+          focusChat={() => scroll.current?.focus()}
+          onEdit={() => {
+            chat.edit();
+            box.current?.focus();
+          }}
         />
       </div>
-      <ChatFoot {...props} isOff={isOff} />
+      <ChatFoot {...props} box={box} isOff={isOff} />
     </div>
   );
 }

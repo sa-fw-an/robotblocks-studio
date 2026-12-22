@@ -27,13 +27,13 @@ function serverCheckSaying(check: FeatureCheck): PluginContents {
     },
     whyOff: (reason) => `off because ${reason}`,
     // Like the real one, at the checked address: the test's stand-in fetch gives the answer.
-    call: async (path, { body, waitMs }) => {
+    call: async (path, { body, waitMs, stop }) => {
       const address = check.isOn ? check.address : '';
       const sent = body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) };
       try {
         const response = await fetch(`${address}${path}`, {
           ...sent,
-          signal: AbortSignal.timeout(waitMs),
+          signal: AbortSignal.any([AbortSignal.timeout(waitMs), ...(stop ? [stop] : [])]),
         });
         const value: unknown = await response.json();
         if (response.ok) return { isOk: true, value };

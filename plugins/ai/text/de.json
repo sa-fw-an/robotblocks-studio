@@ -15,10 +15,18 @@
     "helper": {
       "hint": "Gib mir einen Tipp",
       "explain": "Erklär mein Projekt",
-      "fix": "Repariere es"
+      "fix": "Repariere es",
+      "firstTune": "Mach eine kurze Melodie für den Anfang",
+      "firstDrawing": "Zeichne eine bunte Form",
+      "ideas": "Was kann ich hier machen?",
+      "beat": "Füge meiner Melodie einen Schlagzeugrhythmus hinzu",
+      "drawing": "Mach meine Zeichnung bunter",
+      "next": "Was könnte ich als Nächstes hinzufügen?"
     },
     "tune": {
-      "happy": "Mach eine fröhliche Melodie"
+      "happy": "Mach eine fröhliche Melodie",
+      "calm": "Mach eine langsame, ruhige Melodie",
+      "parts": "Mach eine Melodie mit zwei Stimmen"
     }
   },
   "debugger": {
@@ -85,7 +93,9 @@
   "status": {
     "checking": "Server wird geprüft…",
     "asking": "Denke nach…",
-    "stillWorking": "Ich arbeite noch daran. Eine lange Antwort kann ein paar Minuten dauern."
+    "stillWorking": "Ich arbeite noch daran. Eine lange Antwort kann ein paar Minuten dauern.",
+    "slow": "Das dauert länger als sonst. Du kannst weiter warten oder auf Anhalten drücken.",
+    "verySlow": "Seit über 2 Minuten keine Antwort. Du kannst weiter warten oder anhalten und es später noch einmal versuchen."
   },
   "problems": {
     "noAnswer": "Der Server hat nicht geantwortet. Prüfe, ob er läuft, und versuch es noch einmal.",
@@ -112,7 +122,11 @@
     "note": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
     "save": "Den Chat speichern",
     "showBlocks": "Diese Blöcke im Arbeitsplatz zeigen",
-    "learnMore": "Mehr erfahren"
+    "learnMore": "Mehr erfahren",
+    "stop": "Antwort anhalten",
+    "stopped": "Du hast diese Antwort angehalten.",
+    "tryAgain": "Noch einmal versuchen",
+    "edit": "Nachricht bearbeiten"
   },
   "put": {
     "where": "Wohin soll es?",
