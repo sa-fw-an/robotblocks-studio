@@ -28,5 +28,6 @@ pre-push:
   jobs:
     - name: types
       run: pnpm typecheck
+    # Only the tests your changes touch. CI runs all of them.
     - name: tests
-      run: pnpm test
+      run: pnpm test:changed
