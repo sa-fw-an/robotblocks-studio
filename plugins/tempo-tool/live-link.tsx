@@ -14,6 +14,7 @@ export function LiveLink({
       <label className="rbs-tool-row">
         <input
           type="checkbox"
+          role="switch"
           checked={tool.isLinked}
           disabled={!tool.canLink}
           aria-describedby="tempo-tool-link-hint"
