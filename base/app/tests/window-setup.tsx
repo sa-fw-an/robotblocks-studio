@@ -30,6 +30,7 @@ type WindowOptions = {
   isHomeAtStart?: boolean;
   findText?: FindText;
   wordsLanguage?: string;
+  addStartBlock?: () => void;
   examples?: readonly ExampleProject[];
 };
 
@@ -185,6 +186,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
   const { kernel, fakeEngine } = parts;
   return {
     ...editorStandIns(noted.shownBlocks),
+    addStartBlock: options.addStartBlock,
     kernel,
     messages: kernel.messages,
     engine: fakeEngine.engine,

@@ -171,7 +171,8 @@
     "slow": "K'achata",
     "speedNow": "{slow} (jichhax {speed})",
     "emptyHint": "Mä bloque akar qatatim, jan ukax {examples} jist'aram.",
-    "noStartHint": "Mä Qalltaña bloque yapxatam, ukat Waqachiy ch'iqt'am.",
+    "noStartHint": "Waqachiyatakix mä Qalltaña bloque munasi.",
+    "addStart": "Qalltaña bloque yapxataña",
     "runStatus": {
       "running": "Sarantaski",
       "paused": "Sayt'atawa",

@@ -142,7 +142,8 @@
     "slow": "慢速",
     "speedNow": "{slow}（现在 {speed}）",
     "emptyHint": "把积木拖到这里，或打开{examples}。",
-    "noStartHint": "先添加一个“开始”积木，再按播放。",
+    "noStartHint": "播放需要一个“开始”积木。",
+    "addStart": "添加“开始”积木",
     "runStatus": {
       "running": "正在运行",
       "paused": "已暂停",

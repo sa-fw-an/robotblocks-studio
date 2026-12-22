@@ -331,12 +331,39 @@
   color: var(--ui-accent);
 }
 
-.rbs-run-hint:empty {
-  display: none;
-}
-
 .rbs-run-hint {
-  padding-inline: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.5rem 0.25rem;
   color: var(--ui-warning);
   font-size: var(--rbs-text-sm);
+}
+
+.rbs-run-hint > span {
+  max-width: 14rem;
+  text-wrap: balance;
+}
+
+.rbs-add-start {
+  min-height: var(--rbs-touch);
+  padding: 0 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rbs-add-start:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+@media (hover: hover) {
+  .rbs-add-start:hover {
+    background: var(--rbs-surface-hover);
+  }
 }

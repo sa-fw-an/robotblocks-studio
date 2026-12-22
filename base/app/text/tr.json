@@ -142,7 +142,8 @@
     "slow": "Yavaş",
     "speedNow": "{slow} (şu an {speed})",
     "emptyHint": "Buraya bir blok sürükle ya da {examples} bölümünü aç.",
-    "noStartHint": "Bir başlangıç bloğu ekle, sonra Çal'a bas.",
+    "noStartHint": "Çalmak için bir başlangıç bloğu gerekir.",
+    "addStart": "Başlangıç bloğu ekle",
     "runStatus": {
       "running": "Çalışıyor",
       "paused": "Duraklatıldı",

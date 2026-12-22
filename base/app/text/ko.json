@@ -142,7 +142,8 @@
     "slow": "느리게",
     "speedNow": "{slow} (지금 {speed})",
     "emptyHint": "블록을 여기로 끌어오거나 {examples}를 여세요.",
-    "noStartHint": "시작 블록을 넣은 다음 재생을 누르세요.",
+    "noStartHint": "재생하려면 시작 블록이 필요해요.",
+    "addStart": "시작 블록 추가",
     "runStatus": {
       "running": "실행 중",
       "paused": "일시 정지됨",
