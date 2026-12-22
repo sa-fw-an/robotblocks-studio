@@ -85,8 +85,8 @@ export async function startAiServer(provider: Server): Promise<ChildProcess> {
 export async function openAsk(page: Page, mode = 'Helper', address = AI_SERVER): Promise<Locator> {
   await openApp(page);
   await pickPreset(page, 'Studio');
-  await turnOnPlugins(page, ['Ask']);
   await setServerAddress(page, address);
+  await turnOnPlugins(page, ['Ask']);
   await page.getByRole('button', { name: 'Ask AI' }).click();
   const ask = page.getByRole('dialog', { name: 'Ask' });
   await expect(ask).toBeVisible();
