@@ -56,7 +56,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
 | **minimize** | Put a window away into the tray without closing it, so its work stays. Tool windows and the stage minimize; a phone has no tray. Code spells it `minimize`. | collapse, hide, roll up |
 | **Home** | The screen of tiles shown first, before a tool or the blocks fill the window. It is its own page, `#home`, so Back, Forward and reload work. Plugins add tiles in the `home` space. | dashboard, landing |
-| **intro** | What plays over the whole window the first time someone opens the app: a plugin's film in the `intro` space, or the base's still title. It ends with a chapter break into the next screen. | splash, onboarding |
+| **intro** | What plays over the whole window the first time someone opens the app: a plugin's film in the `intro` space, or the base's still title. It ends with a fade into the next screen. | splash, onboarding |
 | **preset picker** | The "Who's making today?" screen after the intro, shown once: choosing a card picks the preset. Settings can change it later, under Plugins › "What you make". Save as preset and Open preset sit under it. | onboarding, wizard |
 | **project menu** | The menu that opens from the project's title in the toolbar: its name, then Save, Save a copy (only where the browser has file pickers), Open, New, Examples, the plugins' items like Save points, and Export. It is the one home of these; Settings holds only settings. | file menu |
 | **tool group** | A heading the tools list sorts tools under, like Make or Listen. A plugin lists them in `toolGroups`. | category, section |

@@ -30,15 +30,11 @@ test('pressing Sound switches it on and the film keeps playing', async ({ page }
   await expect(presetPicker(page)).toHaveCount(0);
 });
 
-test('the film plays to its end, then the chapter line shows and the picker comes up', async ({
-  page,
-}) => {
+test('the film plays to its end, then the picker comes up', async ({ page }) => {
   test.slow();
   await page.goto('/');
 
-  await expect(intro(page).getByText('Chapter 1 · Make something')).toBeVisible({ timeout: 30000 });
-
-  await expect(presetPicker(page)).toBeVisible();
+  await expect(presetPicker(page)).toBeVisible({ timeout: 40000 });
   await expect(intro(page)).toHaveCount(0);
 });
 
