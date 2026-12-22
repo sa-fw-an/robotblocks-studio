@@ -20,6 +20,9 @@ notation programs like MuseScore open as sheet music.
 - Ties as `<tie>` and `<tied>`, tuplets as `<time-modification>` and `<tuplet>`, chords with
   `<chord/>`. Each `<note>` of a chord carries its own tie, so a pitch of a chord tied on its own
   starts its tie on that note only, and the tie stops on the same pitch in the next chord.
+- Volume marks and note marks: `<dynamics>`, a `<wedge>` for a crescendo or decrescendo, `<accent/>`,
+  `<staccato/>` and `<slur>`.
+- A pickup (a short first bar) as measure 0, marked `implicit="yes"`.
 - Drums as `<unpitched>` notes on their staff lines, in a part with a percussion clef. Each sound
   is a `<score-instrument>` of its part, named in words, with a `<midi-instrument>` that plays it
   on channel 10 as its General MIDI drum key, and each note points to it with

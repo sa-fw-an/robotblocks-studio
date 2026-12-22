@@ -1,32 +1,21 @@
 # music plugin
 
-Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as exact fractions and books every note with the sound plugin. The first release has the core set of 31 blocks; Step 4 adds the rest. It knows many modes, chords, temperaments, key spellings and pitch names; where a rule is not obvious, the block's comment says why.
+Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as exact fractions and books every note with the sound plugin. It knows many modes, chords, temperaments, key spellings and pitch names; where a rule is not obvious, the block's comment says why.
 
 ## What it adds
 
 - **Palettes:** Rhythm, Meter, Pitch, Intervals, Tone, Ornament, Volume.
-- **Blocks (core set):**
-  - Rhythm: `note`, `rest`, `dot`, `tie`, `note-value`.
-  - Meter: `set-tempo`, `master-tempo`, `set-meter`, `on-every-beat`, `on-every-note`, `beat-count`, `notes-played`, `whole-notes-played`.
-  - Pitch: `pitch`, `pitch-number`, `hertz`, `step-pitch`, `sharp`, `flat`, `current-pitch`, `pitch-as`.
-  - Intervals: `set-key`, `movable-do`, `scalar-interval`.
-- **Blocks (Step 4, pitch and tuning):**
-  - Pitch: `scale-degree`, `nth-modal-pitch`, `accidental`, `transpose`, `scalar-transpose`, `ratio-transpose`, `set-octave`, `invert`, `set-pitch-number-offset`, values `number-to-pitch`, `number-to-octave`, `y-to-pitch`, `pitch-to-hertz`, `delta-pitch`, `scalar-delta-pitch`, `consonant-step-up`, `consonant-step-down`.
-  - Intervals: `define-mode`, `semitone-interval`, `ratio-interval`, `chord`, `arpeggio`, `define-chord`, `chord-note`, `set-temperament`, values `doubly`, `interval-name`, `key`, `current-mode`, `mode-length`, `interval-number`, `current-interval`, `measure-semitones`, `measure-scalar`, `temperament-length`.
-  - Tone: `set-instrument`, `vibrato`. Ornament: `staccato`, `slur`.
-  - Volume: `set-volume`, `crescendo`, `decrescendo`, `set-master-volume`.
-- **Blocks (Step 4, Rhythm, Ornament and Tone):**
-  - Rhythm: `multiply-note-value`, `swing`, `tuplet`, `simple-tuplet`, `rhythm`, `skip-notes`, `backward`, `duplicate`, `note-seconds`, `wait-beats`.
-  - Ornament: `neighbour`, `semitone-neighbour`, `glide`, `staccato-factor`, `slur-factor`.
-  - Tone: `set-default-instrument`, `harmonic`, `tremolo`, `chorus`, `phaser`, `distortion`.
-- **Blocks (Step 4, Meter and Volume):**
-  - Meter: `pickup`, `tempo-for`, `on-strong-beat`, `on-weak-beat`, `free-time`, values `bar-count`, `tempo`, `beat-factor`, `current-meter`.
-  - Volume: `accent`, `set-instrument-volume`, `set-pan`, values `volume`, `instrument-volume`. `set-instrument-volume` only sets that instrument's volume: it never changes which instrument plays.
-- **Dynamics:** Holder `instrument-volume-for` plays the notes inside on one instrument at a volume, then puts every volume back. The Volume palette also has the dynamics ppp, pp, p, mp, mf, f, ff and fff: each drops a `set-volume` holder at 10, 20, 30, 40, 50, 60, 80 or 100, so it changes the notes inside on any instrument.
-- **Blocks (Step 6):**
-  - Pitch: value `random-solfege` (a random solfège name between two; sol to re goes on into the next octave).
-  - Pitch: `show-staff` (staff grids: treble, grand staff, mezzo-soprano, alto, tenor, bass).
-  - Meter: values `note-count` (how many notes an action plays, rests too) and `note-values-sum` (how long they last, in whole notes). Each runs the named action only to count (`count-notes.ts`): its notes are collected as inside a `tie` and never booked, so nothing sounds and the thread's time stays, and music's thread memory is put back afterwards. Blocks of other plugins inside still run for real: a turtle still moves and draws, a `print` still prints, a box still changes, and a `wait` still moves the thread's time.
+- **Blocks:**
+  - Rhythm: `note`, `rest`, `dot`, `tie`, `note-value`, `fixed-note-value`, `multiply-note-value`, `swing`, `tuplet`, `simple-tuplet`, `rhythm`, `skip-notes`, `backward`, `duplicate`, `note-seconds`, `wait-beats`.
+  - Meter: `set-tempo`, `master-tempo`, `tempo-for`, `set-meter`, `pickup`, `on-every-beat`, `on-every-note`, `on-strong-beat`, `on-weak-beat`, `free-time`, values `beat-count`, `bar-count`, `notes-played`, `whole-notes-played`, `tempo`, `beat-factor`, `current-meter`, `note-count`, `note-values-sum`.
+  - Pitch: `pitch`, `relative-pitch`, `pitch-number`, `hertz`, `step-pitch`, `scale-degree`, `nth-modal-pitch`, `sharp`, `flat`, `accidental`, `transpose`, `scalar-transpose`, `ratio-transpose`, `set-octave`, `invert`, `set-pitch-number-offset`, `show-staff`, values `fixed-pitch`, `current-pitch`, `pitch-as`, `number-to-pitch`, `number-to-octave`, `y-to-pitch`, `pitch-to-hertz`, `delta-pitch`, `scalar-delta-pitch`, `consonant-step-up`, `consonant-step-down`, `random-solfege`.
+  - Intervals: `set-key`, `movable-do`, `define-mode`, `scalar-interval`, `semitone-interval`, `ratio-interval`, `chord`, `arpeggio`, `define-chord`, `chord-note`, `set-temperament`, values `doubly`, `interval-name`, `key`, `current-mode`, `mode-length`, `interval-number`, `current-interval`, `measure-semitones`, `measure-scalar`, `temperament-length`.
+  - Tone: `set-instrument`, `set-default-instrument`, `vibrato`, `harmonic`, `tremolo`, `chorus`, `phaser`, `distortion`, value `fixed-instrument`.
+  - Ornament: `staccato`, `slur`, `staccato-factor`, `slur-factor`, `neighbour`, `semitone-neighbour`, `glide`.
+  - Volume: `set-volume`, `crescendo`, `decrescendo`, `accent`, `set-instrument-volume`, `instrument-volume-for`, `set-master-volume`, `set-pan`, values `volume`, `instrument-volume`.
+- **Values you pick:** `fixed-note-value`, `fixed-pitch` and `fixed-instrument` hold one note value, pitch or instrument, to plug into a slot. `random-solfege` gives a random solfège name between two; sol to re goes on into the next octave.
+- **Counting notes:** `note-count` says how many notes an action plays, rests too, and `note-values-sum` how long they last, in whole notes. Each runs the named action only to count (`count-notes.ts`): its notes are collected as inside a `tie` and never booked, so nothing sounds and the thread's time stays, and music's thread memory is put back afterwards. Blocks of other plugins inside still run for real: a turtle still moves and draws, a `print` still prints, a box still changes, and a `wait` still moves the thread's time.
+- **Dynamics:** `set-instrument-volume` only sets that instrument's volume: it never changes which instrument plays. Holder `instrument-volume-for` plays the notes inside on one instrument at a volume, then puts every volume back. The Volume palette also has the dynamics ppp, pp, p, mp, mf, f, ff and fff: each drops a `set-volume` holder at 10, 20, 30, 40, 50, 60, 80 or 100, so it changes the notes inside on any instrument.
 - **Relative octaves:** `relative-pitch` plays a pitch name in the `current` octave, the one that puts it nearest the last note as written (sol 4 before any), or the `next` or `previous` one. Six semitones is as near above as below, and stays in the last note's octave.
 - **Your own chord:** `define-chord` collects the `chord-note` blocks inside it, by name; `chord` and `arpeggio` then play it by that name, `custom` unless changed (`chords.ts`). A chord note is scale steps above the root, which follow the key, then semitones above that; a `rest` between them is a silent turn in an arpeggio.
 - **Slot types:** `music.pitch` (the pitch wheel: name, sharp or flat, octave) and `music.note-value` (the note wheel: 1/1 to 1/64, plain, dotted or triplet).
@@ -57,7 +46,7 @@ A `tie` joins back-to-back notes with the same pitches into one long note. When 
 
 Holders that change note lengths (`dot`, `multiply-note-value`) multiply one exact length factor. Dots inside dots add up. A `tuplet` collects the notes inside, like a tie, then fits them all into its one value, each keeping its share, still exact. `swing` changes each pair of notes of one value, and the pair keeps its length. Its amount must be less than that value, or the block stops with an error. A `note-seconds` lasts a number of seconds, not a note value, so it leaves the place in the music where it was, like a wait in seconds; the next note starts a new tempo stretch.
 
-A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count` and `bar-count` give 0 while it plays. `on-strong-beat` and `on-weak-beat` are checked where a note starts, with the beat in fractions: a weak beat is any note start after beat 1 that isn't a strong beat. Until `on-strong-beat` names some, beat 1 is strong, and beat 3 of 4; a meter of 6, 9 or 12 is compound, strong every third pulse. `on-every-beat` starts on every beat inside the notes, at exact beat times. `free-time` only runs its blocks, since lost time is never caught up.
+A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count` and `bar-count` give 0 while it plays. `on-strong-beat` and `on-weak-beat` are checked where a note starts, with the beat in fractions: a weak beat is any note start after beat 1 that isn't a strong beat. Until `on-strong-beat` names some, a meter set by `set-meter` gives them: beat 1 is strong, and beat 3 of 4; a meter of 6, 9 or 12 is compound, strong every third pulse. With no `set-meter` and no `on-strong-beat`, every note start after beat 1 is weak, whatever the meter setting says. A strong beat past the end of the bar means every so many beats. `on-every-beat` starts on every beat inside the notes, at exact beat times. `free-time` only runs its blocks, since lost time is never caught up.
 
 ## Known limits
 
@@ -74,7 +63,7 @@ A `pickup` is music before bar 1. Beats and bars count from its end: `beat-count
 
 - `sound`: plays every note at its exact time.
 - `stage` (optional): `show-staff` shows its staff grid through the stage's `stage.grids` service. Without the stage, the block stops with an error. At start the plugin offers the six staffs in the stage window's View menu, under "Staffs" (`staff-choices.ts`). Chosen there, a staff shows no key signature, since no key is playing.
-- Beat hooks start `logic.action` stacks by name, so they need the logic plugin's actions.
+- `logic` (optional): beat hooks start its `logic.action` stacks by name. Music also tells it how a pitch prints.
 
 ## Services it gives
 

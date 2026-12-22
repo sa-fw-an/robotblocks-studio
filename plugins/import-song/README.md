@@ -2,8 +2,8 @@
 
 Import music: a music file becomes blocks that play the same music, one Start stack for each
 part, added in one edit step, so one undo takes them all back. This plugin owns the one window
-and the one writer. Each file type is read by its own plugin (a **reader**): `import-midi` reads
-MIDI files. A reader turns its file into one plain shape, an imported song, so every file type
+and the one writer. Each file type is read by its own plugin (a **reader**): `import-midi`,
+`import-abc` and `import-musicxml`. A reader turns its file into one plain shape, an imported song, so every file type
 becomes blocks the same way.
 
 ## Blocks
@@ -50,8 +50,8 @@ window, and says it handled the file.
 The shape is in `services.ts` (`ImportedSong`). Every time is an exact fraction of a whole note
 from the start of the song, so a file that writes its notes exactly, like ABC, needs no rounding.
 
-- **Changes:** tempos (quarter notes a minute), meters (beats and beat value) and keys (tonic and
-  mode), each at its time.
+- **Changes:** tempos (quarter notes a minute), meters (beats and beat value), keys (tonic and
+  mode) and a pickup (a short first bar, only at the start), each at its time.
 - **Parts:** each with a name, our instrument name (like `sound.violin`), whether it is drums, and
   its notes. A note has a start, a length, its MIDI key number (60 is middle C, 60.5 a quarter tone above it), and, when the file
   spells it, its pitch name (like `mi♭ 4`). A drum note has its kit sound, like `snare`. A note

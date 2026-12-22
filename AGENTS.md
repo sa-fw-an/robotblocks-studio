@@ -1,6 +1,6 @@
 # RobotBlocks Studio: rules for every agent
 
-RobotBlocks Studio is a block-based app to make music and drawings in the browser: you snap blocks together and press Play. The base is small and every feature is a plugin. Steps 0 to 6 are built: the base, the block editor, saving and offline use, the music, drums, drawing and logic plugins, screen readers, many languages with right to left, phones and big projects, the tools and exporters, and the extras (sensors, media, data, ensemble, presets, the tour and My Blocks). The licence is AGPL-3.0-or-later (`LICENSE`). Where copied files come from is in `NOTICE.md`.
+RobotBlocks Studio is a block-based app to make music and drawings in the browser: you snap blocks together and press Play. The base is small and every feature is a plugin. Steps 0 to 6 are built: the base, the block editor, saving and offline use, the music, drums, drawing and logic plugins, screen readers, many languages with right to left, phones and big projects, the tools and exporters, and the extras (sensors, media, data, ensemble, presets, the tour and My Blocks). Since then came the Live score and Code tools, lessons, save points, the intro, the Guide, and Ask (AI) and Planet (sharing), which use the optional server. The licence is AGPL-3.0-or-later (`LICENSE`). Where copied files come from is in `NOTICE.md`.
 
 **The owner of this project is learning to code.** They read and review every change. Write code a beginner can follow from top to bottom. When in doubt, choose the plainer way.
 
@@ -66,7 +66,7 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 - Plugins talk to each other through **services** ("do this for me") and **messages** ("this happened"). Nothing else.
 - The base reaches plugins through the `api` object (in `start` and the run hooks) and the `ctx` object (in a block's `run`).
 - Change the project only with **edit steps**. Nothing else writes project data.
-- No `Math.random()`: use `ctx.random()`. No `Date.now()`, `setTimeout` or `setInterval` for program timing: use the clock. Lint checks this in `base/engine/` and in plugin `blocks/` folders; other UI code may use page timers. The one timer that wakes the engine lives in the App layer and is handed to the engine; it never decides when a block runs.
+- No `Math.random()`: use `ctx.random()`. No `Date.now()`, `setTimeout` or `setInterval` for program timing: use the clock. Lint checks this in `base/engine/` and in plugin `blocks/` folders; other UI code may use page timers. The one timer that wakes the engine lives in `apps/studio` and is handed to the engine; it never decides when a block runs.
 - No colour values outside a plugin's `colors.ts` and the base's theme files. No words shown to users outside `text/` files.
 - Project files and presets are data. Never run, eval or inject anything from them.
 - A released name (block, slot, mouth, setting) never changes. A rename is a new name plus an upgrade step.

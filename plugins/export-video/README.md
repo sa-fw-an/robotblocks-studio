@@ -40,7 +40,7 @@ Adds two ways to make a video. They do different jobs, and their names say which
   - **The whole window, with sound** (the default): the browser asks which tab, window or screen
     to share, with this tab offered first, and films it with its sound. The browser's own "Stop
     sharing" stops and saves the recording too.
-  - **Only the stage**: each screen frame, the stage plugin's `stage.picture` service paints
+  - **Only the stage, with sound**: each screen frame, the stage plugin's `stage.picture` service paints
     the stage as it shows now (`paintNow`) onto a 960 by 720 canvas, and that canvas is filmed
     at 30 frames a second. A frame that is still painting skips the next one. The sound comes
     from the sound plugin's `sound.output` service, just as the speakers play it; with the sound

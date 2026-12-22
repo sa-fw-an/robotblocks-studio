@@ -7,14 +7,16 @@ files in `samples/`.
 
 | Palette | Blocks |
 |---|---|
-| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise`, `set-drum-volume`, `map-pitch-to-drum` (Holder) |
+| Drum | `play-drum`, `set-drum` (Holder), `play-effect`, `play-noise`, `set-drum-volume`, `map-pitch-to-drum` (Holder), `fixed-drum` (Value) |
+
+The Rhythm palette (`music.rhythm`) also shows a `music.note` of 1/4 holding `play-drum`.
 
 - `play-drum`, `play-effect` and `play-noise` ask `music` to add the sound to the note being
   built. Outside a note it plays as a 1/4 note (a "belongs inside a note" hint shows).
 - `play-noise` has a dropdown slot `noise`: `white-noise`, `pink-noise` or `brown-noise`. Noise
   lasts the whole length of the note.
 - `set-drum` makes every pitch inside its mouth play the drum instead, then puts back what was
-  there before.
+  there before. The palette shows it holding a `music.rhythm` of one whole note.
 - `map-pitch-to-drum` plays nothing itself. From then on, for the rest of the thread, every pitch
   that its mouth names plays its drum instead, wherever it comes: map sol 4 to the kick, and every
   later sol 4 is a kick. A `music.hertz` maps, and plays the drum, by its nearest pitch. A `set-drum` around a pitch still wins. The palette shows it holding
@@ -23,6 +25,7 @@ files in `samples/`.
 - `set-drum-volume` (slots `drum` and `volume`, 0 to 100) makes that drum play at that volume from
   here on in this thread, also when pitches play as it. Other drums keep the note's volume. The
   volume lives in music's thread memory, set through the `music` service.
+- `fixed-drum` gives the drum picked in its slot `value`, to plug into another block's drum slot.
 
 ## The kit
 
@@ -36,7 +39,8 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 - Animals, a family of their own: `cat`, `cricket`, `dog`, `duck`.
 - Each kit sound is an unpitched sample: it plays as recorded, to its end, however short the note.
   Its file loads only when a project or the picker first needs it.
-- Each has a default volume: volume 50 plays the kick at 100 and the gong at 70.
+- Most have a default volume: volume 50 plays the kick at 100 and the gong at 70. One without, like
+  `snare` or `cat`, plays at 50.
 - Where each recording came from, and its licence, is in the "Sounds" section of `NOTICE.md` at
   the root of the repo.
   `raindrop` is under CC BY-NC 4.0 (no commercial use). Check it before a public release.

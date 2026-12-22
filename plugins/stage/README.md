@@ -6,7 +6,9 @@ The stage: the one shared picture that turtles and other plugins draw on, in tim
 
 | Palette | Blocks |
 |---|---|
-| Stage | `set-background`, `show-grid`, `scroll`, values `left`, `right`, `top`, `bottom`, `width`, `height` |
+| Stage | `set-background`, `show-grid`, `scroll`, values `fixed-color`, `left`, `right`, `top`, `bottom`, `width`, `height` |
+
+`fixed-color` is a colour picked with the colour picker, to plug into any colour slot.
 
 ## Stage units
 
