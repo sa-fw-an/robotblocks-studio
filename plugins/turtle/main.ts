@@ -41,6 +41,7 @@ import colors from './colors';
 import memory from './memory';
 import { drawNoteSteps } from './note-steps';
 import { showPlaying } from './playing-turtle';
+import { keepWaitingTurtles } from './waiting-turtles';
 import { wrapAtEdgesSetting } from './settings';
 import { hideTurtles, showStartingTurtle } from './sprites';
 import { showStackOnClick } from './stack-showing';
@@ -125,6 +126,7 @@ export default definePlugin({
     stopDragging = letTurtlesBeDragged(api);
     followStartPlaces(api);
     forgetPlacesOnClear(api);
+    keepWaitingTurtles(api);
   },
   stop() {
     stopHearingNotes?.();
