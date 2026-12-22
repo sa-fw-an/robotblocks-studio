@@ -6,7 +6,8 @@
   },
   "pitch-slider": {
     "label": "deslizador de tono",
-    "help": "Haz clic para abrir el Deslizador de tono. Cada bloque de hercios que tenga dentro da un deslizador desde una octava por debajo de su frecuencia hasta una octava por encima."
+    "help": "Haz clic para abrir el Deslizador de tono. Cada bloque de hercios que tenga dentro da un deslizador desde una octava por debajo de su frecuencia hasta una octava por encima.",
+    "searchWords": "deslizar, hercios, sonido"
   },
   "save": "Guardar como acción",
   "hint": "Arrastra un deslizador o usa las flechas para moverte un semitono (Mayús para una octava).",

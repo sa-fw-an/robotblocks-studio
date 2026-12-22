@@ -33,200 +33,240 @@
   "repeat": {
     "label": "repetir",
     "slots": { "times": "veces" },
-    "help": "Ejecuta los bloques de adentro una y otra vez, tantas veces como digas."
+    "help": "Ejecuta los bloques de adentro una y otra vez, tantas veces como digas.",
+    "searchWords": "bucle, ciclo, veces, otra vez"
   },
   "forever": {
     "label": "siempre",
-    "help": "Ejecuta los bloques de adentro una y otra vez, hasta que el programa se detenga."
+    "help": "Ejecuta los bloques de adentro una y otra vez, hasta que el programa se detenga.",
+    "searchWords": "bucle, ciclo, infinito, sin fin"
   },
   "if": {
     "label": "si",
     "slots": { "test": "prueba" },
-    "help": "Ejecuta los bloques de adentro solo si la prueba da sí."
+    "help": "Ejecuta los bloques de adentro solo si la prueba da sí.",
+    "searchWords": "condición, decisión, comprobar, cuando"
   },
   "if-else": {
     "label": "si",
     "slots": { "test": "prueba" },
     "mouths": { "then": "entonces", "else": "si no" },
-    "help": "Si la prueba da sí, ejecuta los bloques de 'entonces'. Si no, ejecuta los bloques de 'si no'."
+    "help": "Si la prueba da sí, ejecuta los bloques de 'entonces'. Si no, ejecuta los bloques de 'si no'.",
+    "searchWords": "condición, decisión, si no, de lo contrario"
   },
   "while": {
     "label": "mientras",
     "slots": { "test": "prueba" },
-    "help": "Ejecuta los bloques de adentro una y otra vez, mientras la prueba dé sí."
+    "help": "Ejecuta los bloques de adentro una y otra vez, mientras la prueba dé sí.",
+    "searchWords": "bucle, ciclo, repetir"
   },
   "until": {
     "label": "hasta",
     "slots": { "test": "prueba" },
-    "help": "Ejecuta los bloques de adentro una y otra vez, hasta que la prueba dé sí."
+    "help": "Ejecuta los bloques de adentro una y otra vez, hasta que la prueba dé sí.",
+    "searchWords": "bucle, ciclo, repetir"
   },
   "wait-until": {
     "label": "esperar hasta",
     "slots": { "test": "prueba" },
-    "help": "Espera hasta que la prueba dé sí, y luego sigue."
+    "help": "Espera hasta que la prueba dé sí, y luego sigue.",
+    "searchWords": "pausa, aguardar"
   },
   "switch": {
     "label": "según",
     "slots": { "value": "valor" },
-    "help": "Pon bloques 'caso' adentro. Ejecuta el primer caso cuyo valor sea igual a este valor."
+    "help": "Pon bloques 'caso' adentro. Ejecuta el primer caso cuyo valor sea igual a este valor.",
+    "searchWords": "elegir, opción, seleccionar"
   },
   "case": {
     "label": "caso",
     "slots": { "value": "valor" },
-    "help": "Va dentro de 'según'. Ejecuta los bloques de adentro si este valor es igual al valor del según."
+    "help": "Va dentro de 'según'. Ejecuta los bloques de adentro si este valor es igual al valor del según.",
+    "searchWords": "opción, elección"
   },
   "default": {
     "label": "si ninguno",
-    "help": "Debe ser el último bloque dentro de 'según'. Ejecuta los bloques de adentro si ningún caso de arriba coincidió."
+    "help": "Debe ser el último bloque dentro de 'según'. Ejecuta los bloques de adentro si ningún caso de arriba coincidió.",
+    "searchWords": "si no, de lo contrario, por defecto"
   },
   "stop": {
     "label": "parar",
-    "help": "Sale del bucle o de la acción donde está. Fuera de ellos, detiene esta pila."
+    "help": "Sale del bucle o de la acción donde está. Fuera de ellos, detiene esta pila.",
+    "searchWords": "detener, terminar, salir, fin"
   },
   "start": {
     "label": "inicio",
     "slots": { "name": "nombre" },
-    "help": "Los bloques de adentro se ejecutan cuando pulsas Reproducir."
+    "help": "Los bloques de adentro se ejecutan cuando pulsas Reproducir.",
+    "searchWords": "empezar, comenzar, tocar, ejecutar"
   },
   "action": {
     "label": "acción",
     "slots": { "name": "nombre" },
-    "help": "Un grupo de bloques con nombre. Ejecútalo con 'hacer' o 'calcular'."
+    "help": "Un grupo de bloques con nombre. Ejecútalo con 'hacer' o 'calcular'.",
+    "searchWords": "función, procedimiento, definir"
   },
   "do": {
     "label": "hacer",
     "slots": { "name": "nombre", "inputs": "entrada" },
-    "help": "Ejecuta la acción con este nombre y le da estas entradas. Sin entradas, dentro de una acción, pasa las entradas de esa acción."
+    "help": "Ejecuta la acción con este nombre y le da estas entradas. Sin entradas, dentro de una acción, pasa las entradas de esa acción.",
+    "searchWords": "llamar, ejecutar, función, acción"
   },
   "calc": {
     "label": "calcular",
     "slots": { "name": "nombre", "inputs": "entrada" },
-    "help": "Ejecuta la acción con este nombre y devuelve el valor que da."
+    "help": "Ejecuta la acción con este nombre y devuelve el valor que da.",
+    "searchWords": "llamar, función, acción, resultado"
   },
   "input": {
     "label": "entrada",
     "slots": { "number": "número" },
-    "help": "Una de las entradas que recibió esta acción: la entrada 1 es la primera."
+    "help": "Una de las entradas que recibió esta acción: la entrada 1 es la primera.",
+    "searchWords": "argumento, parámetro"
   },
   "return": {
     "label": "devolver",
     "slots": { "value": "valor" },
-    "help": "Termina la acción y le devuelve este valor a 'calcular'."
+    "help": "Termina la acción y le devuelve este valor a 'calcular'.",
+    "searchWords": "regresar, resultado, respuesta"
   },
   "when-i-receive": {
     "label": "al recibir",
     "slots": { "name": "nombre" },
-    "help": "Los bloques de adentro se ejecutan cada vez que se anuncia este nombre."
+    "help": "Los bloques de adentro se ejecutan cada vez que se anuncia este nombre.",
+    "searchWords": "evento, mensaje, escuchar, señal"
   },
   "broadcast": {
     "label": "anunciar",
     "slots": { "name": "nombre" },
-    "help": "Inicia cada pila 'al recibir' con este nombre, y sigue enseguida."
+    "help": "Inicia cada pila 'al recibir' con este nombre, y sigue enseguida.",
+    "searchWords": "evento, mensaje, enviar, señal"
   },
   "broadcast-and-wait": {
     "label": "anunciar y esperar",
     "slots": { "name": "nombre" },
-    "help": "Inicia cada pila 'al recibir' con este nombre, y espera hasta que todas terminen."
+    "help": "Inicia cada pila 'al recibir' con este nombre, y espera hasta que todas terminen.",
+    "searchWords": "evento, mensaje, enviar, señal"
   },
   "listen": {
     "label": "cuando",
     "slots": { "event": "señal", "action": "hacer" },
-    "help": "Desde ahora, cada vez que se anuncia este nombre, ejecuta la acción como la tortuga de esta pila."
+    "help": "Desde ahora, cada vez que se anuncia este nombre, ejecuta la acción como la tortuga de esta pila.",
+    "searchWords": "evento, mensaje, escuchar, señal"
   },
   "set": {
     "label": "poner",
     "slots": { "name": "nombre", "value": "en" },
-    "help": "Guarda un valor en una variable."
+    "help": "Guarda un valor en una variable.",
+    "searchWords": "variable, caja, guardar, asignar"
   },
   "get": {
     "label": "caja",
     "slots": { "name": "nombre" },
-    "help": "Devuelve el valor de una variable."
+    "help": "Devuelve el valor de una variable.",
+    "searchWords": "variable, valor, leer"
   },
   "change-by": {
     "label": "cambiar",
     "slots": { "name": "nombre", "by": "en" },
-    "help": "Suma este número al número de una variable. Usa un número negativo para restar."
+    "help": "Suma este número al número de una variable. Usa un número negativo para restar.",
+    "searchWords": "variable, sumar, aumentar, contar"
   },
   "plus": {
     "label": "+",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Suma dos números. Las fracciones quedan exactas. Si un lado es una palabra, los une: 'nota ' + 4 es 'nota 4'."
+    "help": "Suma dos números. Las fracciones quedan exactas. Si un lado es una palabra, los une: 'nota ' + 4 es 'nota 4'.",
+    "searchWords": "sumar, más, suma, unir"
   },
   "minus": {
     "label": "−",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Le resta el número de la derecha al de la izquierda. Las fracciones quedan exactas."
+    "help": "Le resta el número de la derecha al de la izquierda. Las fracciones quedan exactas.",
+    "searchWords": "restar, menos, resta, diferencia"
   },
   "times": {
     "label": "×",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Multiplica dos números. Las fracciones quedan exactas."
+    "help": "Multiplica dos números. Las fracciones quedan exactas.",
+    "searchWords": "multiplicar, por, producto"
   },
   "divide": {
     "label": "÷",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Divide el número de la izquierda entre el de la derecha. Las fracciones quedan exactas."
+    "help": "Divide el número de la izquierda entre el de la derecha. Las fracciones quedan exactas.",
+    "searchWords": "dividir, división, entre, cociente"
   },
   "mod": {
     "label": "resto",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Devuelve lo que sobra al dividir el número de la izquierda entre el de la derecha."
+    "help": "Devuelve lo que sobra al dividir el número de la izquierda entre el de la derecha.",
+    "searchWords": "módulo, residuo, sobrante"
   },
   "power": {
     "label": "potencia",
     "slots": { "left": "número", "right": "potencia" },
-    "help": "Multiplica un número por sí mismo tantas veces: 2 a la potencia 3 es 8."
+    "help": "Multiplica un número por sí mismo tantas veces: 2 a la potencia 3 es 8.",
+    "searchWords": "exponente, elevar, cuadrado"
   },
   "sqrt": {
     "label": "raíz cuadrada",
     "slots": { "value": "número" },
-    "help": "Devuelve el número que, multiplicado por sí mismo, da este número."
+    "help": "Devuelve el número que, multiplicado por sí mismo, da este número.",
+    "searchWords": "raíz, sqrt"
   },
   "abs": {
     "label": "abs",
     "slots": { "value": "número" },
-    "help": "Devuelve el número sin su signo menos."
+    "help": "Devuelve el número sin su signo menos.",
+    "searchWords": "absoluto, positivo"
   },
   "negative": {
     "label": "−",
     "slots": { "value": "número" },
-    "help": "Devuelve el número con el signo cambiado: 5 se vuelve −5."
+    "help": "Devuelve el número con el signo cambiado: 5 se vuelve −5.",
+    "searchWords": "negativo, menos, opuesto"
   },
   "round-down": {
     "label": "redondear abajo",
     "slots": { "value": "número" },
-    "help": "Devuelve el número entero igual o menor que este número: 2.5 se vuelve 2."
+    "help": "Devuelve el número entero igual o menor que este número: 2.5 se vuelve 2.",
+    "searchWords": "piso, entero, truncar"
   },
   "round": {
     "label": "redondear",
     "slots": { "value": "número" },
-    "help": "Devuelve el número entero más cercano: 2.5 se vuelve 3 y 2.4 se vuelve 2."
+    "help": "Devuelve el número entero más cercano: 2.5 se vuelve 3 y 2.4 se vuelve 2.",
+    "searchWords": "aproximar, entero"
   },
   "round-up": {
     "label": "redondear arriba",
     "slots": { "value": "número" },
-    "help": "Devuelve el número entero igual o mayor que este número: 2.5 se vuelve 3."
+    "help": "Devuelve el número entero igual o mayor que este número: 2.5 se vuelve 3.",
+    "searchWords": "techo, entero"
   },
   "random": {
     "label": "al azar",
     "slots": { "from": "de", "to": "a" },
-    "help": "Devuelve un número entero elegido al azar, desde el primer número hasta el segundo."
+    "help": "Devuelve un número entero elegido al azar, desde el primer número hasta el segundo.",
+    "searchWords": "dado, azar, aleatorio, sorpresa"
   },
   "one-of": {
     "label": "uno de",
     "slots": { "left": "esto", "right": "aquello" },
-    "help": "Devuelve uno de los dos valores, elegido al azar."
+    "help": "Devuelve uno de los dos valores, elegido al azar.",
+    "searchWords": "al azar, aleatorio, elegir, moneda"
   },
   "distance": {
     "label": "distancia",
     "slots": { "x1": "x1", "y1": "y1", "x2": "x2", "y2": "y2" },
-    "help": "Devuelve qué tan lejos están dos puntos."
+    "help": "Devuelve qué tan lejos están dos puntos.",
+    "searchWords": "longitud, lejos"
   },
   "keep-between": {
     "label": "mantener entre",
     "slots": { "value": "número", "low": "bajo", "high": "alto" },
-    "help": "Devuelve el número, pero nunca menor que bajo ni mayor que alto: 15 mantenido entre 0 y 10 es 10. Bajo y alto pueden ir en cualquier orden."
+    "help": "Devuelve el número, pero nunca menor que bajo ni mayor que alto: 15 mantenido entre 0 y 10 es 10. Bajo y alto pueden ir en cualquier orden.",
+    "searchWords": "limitar, rango"
   },
   "blend": {
     "label": "mezclar",
@@ -242,17 +282,20 @@
       "to-low": "hasta bajo",
       "to-high": "hasta alto"
     },
-    "help": "Pasa un número de un rango a otro: 5 está a mitad de 0 a 10, así que se vuelve 50, a mitad de 0 a 100."
+    "help": "Pasa un número de un rango a otro: 5 está a mitad de 0 a 10, así que se vuelve 50, a mitad de 0 a 100.",
+    "searchWords": "mapear, rango, escalar"
   },
   "gcd": {
     "label": "mcd",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Devuelve el mayor número entero que divide a los dos números: el mcd de 12 y 18 es 6."
+    "help": "Devuelve el mayor número entero que divide a los dos números: el mcd de 12 y 18 es 6.",
+    "searchWords": "máximo común divisor"
   },
   "lcm": {
     "label": "mcm",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Devuelve el menor número entero que los dos números dividen: el mcm de 4 y 6 es 12."
+    "help": "Devuelve el menor número entero que los dos números dividen: el mcm de 4 y 6 es 12.",
+    "searchWords": "mínimo común múltiplo"
   },
   "sin": {
     "label": "sen",
@@ -305,17 +348,20 @@
   "and": {
     "label": "y",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Sí si los dos son sí."
+    "help": "Sí si los dos son sí.",
+    "searchWords": "ambos, todos"
   },
   "or": {
     "label": "o",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Sí si uno o los dos son sí."
+    "help": "Sí si uno o los dos son sí.",
+    "searchWords": "cualquiera, alguno"
   },
   "not": {
     "label": "no",
     "slots": { "value": "valor" },
-    "help": "Convierte sí en no, y no en sí."
+    "help": "Convierte sí en no, y no en sí.",
+    "searchWords": "contrario, negar"
   },
   "xor": {
     "label": "o exclusivo",
@@ -325,71 +371,85 @@
   "equal": {
     "label": "=",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Sí si los dos valores son iguales."
+    "help": "Sí si los dos valores son iguales.",
+    "searchWords": "igual, mismo, es"
   },
   "not-equal": {
     "label": "≠",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Sí si los dos valores son diferentes."
+    "help": "Sí si los dos valores son diferentes.",
+    "searchWords": "distinto, diferente, no es igual"
   },
   "less": {
     "label": "<",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Sí si el número de la izquierda es menor que el de la derecha."
+    "help": "Sí si el número de la izquierda es menor que el de la derecha.",
+    "searchWords": "menor que, menos que"
   },
   "more": {
     "label": ">",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Sí si el número de la izquierda es mayor que el de la derecha."
+    "help": "Sí si el número de la izquierda es mayor que el de la derecha.",
+    "searchWords": "mayor que, más que"
   },
   "at-most": {
     "label": "≤",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Sí si el número de la izquierda es menor o igual que el de la derecha."
+    "help": "Sí si el número de la izquierda es menor o igual que el de la derecha.",
+    "searchWords": "menor o igual, como máximo"
   },
   "at-least": {
     "label": "≥",
     "slots": { "left": "izquierda", "right": "derecha" },
-    "help": "Sí si el número de la izquierda es mayor o igual que el de la derecha."
+    "help": "Sí si el número de la izquierda es mayor o igual que el de la derecha.",
+    "searchWords": "mayor o igual, al menos"
   },
   "yes-no": {
     "label": "sí/no",
     "slots": { "value": "valor" },
-    "help": "Un sí o un no fijo."
+    "help": "Un sí o un no fijo.",
+    "searchWords": "verdadero, falso, booleano"
   },
   "number": {
     "label": "número",
     "slots": { "value": "número" },
-    "help": "El número mismo. Arrastra un número fuera de una ranura para tener uno."
+    "help": "El número mismo. Arrastra un número fuera de una ranura para tener uno.",
+    "searchWords": "valor, cifra, dígito"
   },
   "fraction": {
     "label": "fracción",
     "slots": { "value": "fracción" },
-    "help": "Una fracción exacta, como 1/4."
+    "help": "Una fracción exacta, como 1/4.",
+    "searchWords": "mitad, cuarto, parte"
   },
   "text": {
     "label": "texto",
     "slots": { "value": "texto" },
-    "help": "Las palabras mismas."
+    "help": "Las palabras mismas.",
+    "searchWords": "palabra, cadena, letras"
   },
   "wait": {
     "label": "esperar",
     "slots": { "seconds": "segundos" },
-    "help": "Espera tantos segundos, y luego sigue."
+    "help": "Espera tantos segundos, y luego sigue.",
+    "searchWords": "pausa, dormir, demora"
   },
   "print": {
     "label": "imprimir",
     "slots": { "value": "valor" },
-    "help": "Muestra un valor en la barra de estado."
+    "help": "Muestra un valor en la barra de estado.",
+    "searchWords": "decir, mostrar, escribir"
   },
   "comment": {
     "label": "comentario",
     "slots": { "text": "texto" },
-    "help": "Una nota para las personas que leen tu programa. No hace nada cuando se ejecuta."
+    "help": "Una nota para las personas que leen tu programa. No hace nada cuando se ejecuta.",
+    "searchWords": "apunte, explicar, observación"
   },
   "breakpoint": {
     "label": "punto de pausa",
-    "help": "Pausa todo el programa aquí, para que puedas mirar. Pulsa Seguir o Paso para continuar."
+    "help": "Pausa todo el programa aquí, para que puedas mirar. Pulsa Seguir o Paso para continuar.",
+    "searchWords": "pausar, depurar, parar"
   },
   "as-fraction": {
     "label": "como fracción",

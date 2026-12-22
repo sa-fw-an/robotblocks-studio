@@ -13,16 +13,19 @@
   "when-key-pressed": {
     "label": "al pulsar una tecla",
     "slots": { "key": "tecla" },
-    "help": "Ejecuta su pila cada vez que se pulsa una tecla mientras el programa se ejecuta. Escribe una tecla, como a o ArrowUp, o déjalo vacío para cualquier tecla."
+    "help": "Ejecuta su pila cada vez que se pulsa una tecla mientras el programa se ejecuta. Escribe una tecla, como a o ArrowUp, o déjalo vacío para cualquier tecla.",
+    "searchWords": "teclado, evento"
   },
   "when-clicked": {
     "label": "al hacer clic en el escenario",
-    "help": "Ejecuta su pila cada vez que se hace clic en el escenario mientras el programa se ejecuta."
+    "help": "Ejecuta su pila cada vez que se hace clic en el escenario mientras el programa se ejecuta.",
+    "searchWords": "evento, ratón, tocar"
   },
   "when-turtle-clicked": {
     "label": "al hacer clic en la tortuga",
     "slots": { "turtle": "tortuga" },
-    "help": "Ejecuta su pila cuando se hace clic en una tortuga. Escribe el nombre del bloque de inicio de la tortuga, o déjalo vacío para cualquier tortuga."
+    "help": "Ejecuta su pila cuando se hace clic en una tortuga. Escribe el nombre del bloque de inicio de la tortuga, o déjalo vacío para cualquier tortuga.",
+    "searchWords": "evento, ratón, tocar"
   },
   "when-cursor-over": {
     "label": "al pasar el cursor sobre la tortuga",
@@ -46,7 +49,8 @@
   },
   "key": {
     "label": "tecla",
-    "help": "La última tecla pulsada, como a o ArrowLeft. Vacía hasta que se pulsa una tecla."
+    "help": "La última tecla pulsada, como a o ArrowLeft. Vacía hasta que se pulsa una tecla.",
+    "searchWords": "teclado, pulsar"
   },
   "key-code": {
     "label": "código de tecla",
@@ -54,23 +58,28 @@
   },
   "mouse-x": {
     "label": "cursor x",
-    "help": "Dónde está el ratón a lo ancho del escenario. 0 cuando está fuera del escenario."
+    "help": "Dónde está el ratón a lo ancho del escenario. 0 cuando está fuera del escenario.",
+    "searchWords": "ratón, posición, tocar"
   },
   "mouse-y": {
     "label": "cursor y",
-    "help": "Dónde está el ratón a lo alto del escenario. 0 cuando está fuera del escenario."
+    "help": "Dónde está el ratón a lo alto del escenario. 0 cuando está fuera del escenario.",
+    "searchWords": "ratón, posición, tocar"
   },
   "mouse-down": {
     "label": "botón del ratón",
-    "help": "Sí mientras el botón del ratón está pulsado sobre el escenario."
+    "help": "Sí mientras el botón del ratón está pulsado sobre el escenario.",
+    "searchWords": "clic, pulsar, tocar"
   },
   "time": {
     "label": "tiempo",
-    "help": "Cuántos segundos lleva ejecutándose este hilo."
+    "help": "Cuántos segundos lleva ejecutándose este hilo.",
+    "searchWords": "reloj, cronómetro, segundos"
   },
   "pixel-color": {
     "label": "color del píxel",
-    "help": "El color del escenario bajo la tortuga, como un tono de 0 a 100."
+    "help": "El color del escenario bajo la tortuga, como un tono de 0 a 100.",
+    "searchWords": "tocar, detectar"
   },
   "pixel-red": {
     "label": "rojo del píxel",
@@ -87,10 +96,12 @@
   "ask": {
     "label": "preguntar",
     "slots": { "question": "pregunta" },
-    "help": "Muestra una pregunta en un cuadro de diálogo y espera hasta que se responde. El bloque respuesta da luego lo que se escribió."
+    "help": "Muestra una pregunta en un cuadro de diálogo y espera hasta que se responde. El bloque respuesta da luego lo que se escribió.",
+    "searchWords": "pregunta, entrada, escribir"
   },
   "answer": {
     "label": "respuesta",
-    "help": "La última respuesta escrita para un bloque preguntar en este hilo: un número si se lee como tal, si no, texto. 0 antes de ninguna."
+    "help": "La última respuesta escrita para un bloque preguntar en este hilo: un número si se lee como tal, si no, texto. 0 antes de ninguna.",
+    "searchWords": "contestar, entrada, escrito"
   }
 }

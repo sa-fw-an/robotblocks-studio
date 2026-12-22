@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "creador de ritmos",
-    "help": "Haz clic para abrir el Creador de ritmos. Cada bloque de poner tambor o poner instrumento de dentro hace una regla, tan larga como sus bloques de ritmo."
+    "help": "Haz clic para abrir el Creador de ritmos. Cada bloque de poner tambor o poner instrumento de dentro hace una regla, tan larga como sus bloques de ritmo.",
+    "searchWords": "caja de ritmos, tambor, patrón"
   },
   "tool": {
     "rulers": "Reglas",

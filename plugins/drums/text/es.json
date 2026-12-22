@@ -65,21 +65,24 @@
     "slots": {
       "drum": "tambor"
     },
-    "help": "Toca un tambor. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4."
+    "help": "Toca un tambor. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4.",
+    "searchWords": "tocar, sonido, ritmo, percusión"
   },
   "set-drum": {
     "label": "poner tambor",
     "slots": {
       "drum": "tambor"
     },
-    "help": "Cada altura de adentro toca este tambor en su lugar, con el mismo ritmo."
+    "help": "Cada altura de adentro toca este tambor en su lugar, con el mismo ritmo.",
+    "searchWords": "percusión, ritmo, instrumento"
   },
   "play-effect": {
     "label": "efecto de sonido",
     "slots": {
       "effect": "efecto"
     },
-    "help": "Toca un efecto de sonido. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4."
+    "help": "Toca un efecto de sonido. Dentro de una nota dura lo mismo que la nota; solo, suena como una nota de 1/4.",
+    "searchWords": "tocar, ruido, animal, gato"
   },
   "play-noise": {
     "label": "ruido",
@@ -91,7 +94,8 @@
       "white-noise": "ruido blanco",
       "pink-noise": "ruido rosa",
       "brown-noise": "ruido marrón"
-    }
+    },
+    "searchWords": "tocar, sonido, estática"
   },
   "set-drum-volume": {
     "label": "poner volumen del tambor",
@@ -99,7 +103,8 @@
       "drum": "tambor",
       "volume": "volumen"
     },
-    "help": "Desde aquí, este tambor suena con este volumen: 0 es silencio, 100 es lo más fuerte. Los demás tambores siguen con el volumen de la nota."
+    "help": "Desde aquí, este tambor suena con este volumen: 0 es silencio, 100 es lo más fuerte. Los demás tambores siguen con el volumen de la nota.",
+    "searchWords": "fuerte, suave, percusión"
   },
   "fixed-drum": {
     "label": "tambor",

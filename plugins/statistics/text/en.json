@@ -3,7 +3,8 @@
   "description": "A chart of which blocks your project uses, and numbers about what it plays and draws.",
   "statistics": {
     "label": "statistics",
-    "help": "Click to open the Statistics tool: a chart of the blocks your project uses, and numbers about the notes, drums and turtle moves it plays."
+    "help": "Click to open the Statistics tool: a chart of the blocks your project uses, and numbers about the notes, drums and turtle moves it plays.",
+    "searchWords": "count, chart, report"
   },
   "refresh": "Refresh",
   "counted": "Statistics updated.",

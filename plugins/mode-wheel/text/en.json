@@ -6,7 +6,8 @@
   },
   "mode-wheel": {
     "label": "mode wheel",
-    "help": "Click to open the mode wheel. Put a set key block inside to start from its mode."
+    "help": "Click to open the mode wheel. Put a set key block inside to start from its mode.",
+    "searchWords": "scale, key, circle"
   },
   "wheel": "Steps in the mode",
   "play": "Play",

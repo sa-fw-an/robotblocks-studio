@@ -6,7 +6,8 @@
   },
   "pitch-slider": {
     "label": "pitch slider",
-    "help": "Click to open the Pitch slider. Each hertz block inside gives a slider from an octave below its frequency to an octave above."
+    "help": "Click to open the Pitch slider. Each hertz block inside gives a slider from an octave below its frequency to an octave above.",
+    "searchWords": "glide, hertz, sound"
   },
   "save": "Save as action",
   "hint": "Drag a slider, or use the arrow keys to move by a semitone (Shift for an octave).",

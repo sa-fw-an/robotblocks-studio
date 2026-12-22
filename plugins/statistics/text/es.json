@@ -3,7 +3,8 @@
   "description": "Un gráfico de los bloques que usa tu proyecto, y números sobre lo que toca y dibuja.",
   "statistics": {
     "label": "estadísticas",
-    "help": "Haz clic para abrir la herramienta Estadísticas: un gráfico de los bloques que usa tu proyecto, y números sobre las notas, los tambores y los movimientos de la tortuga que toca."
+    "help": "Haz clic para abrir la herramienta Estadísticas: un gráfico de los bloques que usa tu proyecto, y números sobre las notas, los tambores y los movimientos de la tortuga que toca.",
+    "searchWords": "contar, gráfico, informe"
   },
   "refresh": "Actualizar",
   "counted": "Estadísticas actualizadas.",

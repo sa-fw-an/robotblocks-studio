@@ -59,7 +59,8 @@
     "slots": {
       "color": "color"
     },
-    "help": "Llena el escenario detrás del dibujo con un color."
+    "help": "Llena el escenario detrás del dibujo con un color.",
+    "searchWords": "color, papel, escenario"
   },
   "show-grid": {
     "label": "mostrar cuadrícula",
@@ -72,7 +73,8 @@
       "cartesian": "cartesiana",
       "polar": "polar",
       "cartesian-polar": "cartesiana y polar"
-    }
+    },
+    "searchWords": "ejes, líneas, plano"
   },
   "scroll": {
     "label": "desplazar",
@@ -80,7 +82,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Mueve la vista por el escenario en x y en y, para que veas otra parte del dibujo."
+    "help": "Mueve la vista por el escenario en x y en y, para que veas otra parte del dibujo.",
+    "searchWords": "mover, vista"
   },
   "left": {
     "label": "izquierda",
@@ -100,11 +103,13 @@
   },
   "width": {
     "label": "ancho",
-    "help": "Qué tan ancho es el escenario, del borde izquierdo al borde derecho."
+    "help": "Qué tan ancho es el escenario, del borde izquierdo al borde derecho.",
+    "searchWords": "tamaño, pantalla"
   },
   "height": {
     "label": "alto",
-    "help": "Qué tan alto es el escenario, del borde de abajo al borde de arriba."
+    "help": "Qué tan alto es el escenario, del borde de abajo al borde de arriba.",
+    "searchWords": "tamaño, pantalla, altura"
   },
   "fixed-color": {
     "label": "color",

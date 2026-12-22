@@ -3,7 +3,8 @@
   "description": "Convierte una foto de piezas de colores en notas, escúchalas y guárdalas como acción.",
   "lego-scanner": {
     "label": "escáner de lego",
-    "help": "Haz clic para abrir el Escáner de LEGO. Haz o elige una foto de piezas de colores sobre un fondo liso: cada pieza se convierte en una nota."
+    "help": "Haz clic para abrir el Escáner de LEGO. Haz o elige una foto de piezas de colores sobre un fondo liso: cada pieza se convierte en una nota.",
+    "searchWords": "ladrillos, cámara, foto"
   },
   "choosePicture": "Elegir una imagen",
   "columns": "Columnas",

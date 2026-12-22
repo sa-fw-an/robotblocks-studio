@@ -6,7 +6,8 @@
   },
   "meter": {
     "label": "meter",
-    "help": "Click to open the Meter tool. Put a set meter block inside to start from its meter."
+    "help": "Click to open the Meter tool. Put a set meter block inside to start from its meter.",
+    "searchWords": "time signature, beats"
   },
   "play": "Play",
   "stop": "Stop",
