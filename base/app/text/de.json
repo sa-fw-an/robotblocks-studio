@@ -197,7 +197,6 @@
       },
       "reset": "Auf Standard zurücksetzen",
       "scope": {
-        "user": "Alle Projekte",
         "project": "Dieses Projekt"
       },
       "range": "Von {min} bis {max}.",

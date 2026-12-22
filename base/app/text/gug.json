@@ -197,7 +197,6 @@
       },
       "reset": "Emoĩ jey ypyguaicha",
       "scope": {
-        "user": "Opaite proyecto",
         "project": "Ko proyecto"
       },
       "range": "{min} guive {max} peve.",

@@ -152,14 +152,15 @@ test('a theme change grows as the circle reveal from the choice that was pressed
   expect(vi.mocked(revealTheme)).toHaveBeenLastCalledWith(dark, 'dark', expect.any(Function));
 });
 
-test('a plugin user setting shows its name, its help line and where it is kept', async () => {
+test('a plugin user setting is kept for this user, and its row does not say This project', async () => {
   const { written } = await showWindow();
   const dialog = openSettings();
   fireEvent.click(within(dialog).getByRole('button', { name: 'Sea' }));
 
-  fireEvent.click(within(dialog).getByRole('switch', { name: 'Calm' }));
+  const calm = within(dialog).getByRole('switch', { name: 'Calm' });
+  fireEvent.click(calm);
 
-  expect(within(dialog).getByText('All projects')).toBeTruthy();
+  expect(calm.closest('.rbs-setting-row')?.textContent).not.toContain('This project');
   expect(written).toEqual([['sea.calm', true]]);
 });
 

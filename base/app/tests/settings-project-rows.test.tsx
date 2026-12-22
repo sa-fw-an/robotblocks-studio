@@ -48,6 +48,17 @@ test('a project setting can be changed in Settings, and undo takes the change ba
   expect(within(dialog).getByRole('switch', { name: 'Calm' })).toHaveProperty('checked', false);
 });
 
+test('only a setting kept in this project says where it is kept', async () => {
+  const wide: SettingDefinition = { ...CALM, name: 'wide', label: 'sea.wide.label', scope: 'user' };
+  await showSeaSettings([CALM, wide]);
+  const dialog = openSeaPage();
+
+  const rows = [...dialog.querySelectorAll('.rbs-setting-row')];
+
+  expect(rows.map((row) => row.textContent.includes('This project'))).toEqual([true, false]);
+  expect(within(dialog).queryByText('All projects')).toBeNull();
+});
+
 test('a typed project number is kept once, when its box is left', async () => {
   const { program } = await showSeaSettings([DEPTH]);
   const box = within(openSeaPage()).getByRole('spinbutton', { name: 'Depth' });

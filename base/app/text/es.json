@@ -224,7 +224,6 @@
       },
       "reset": "Volver a lo original",
       "scope": {
-        "user": "Todos los proyectos",
         "project": "Este proyecto"
       },
       "range": "De {min} a {max}.",

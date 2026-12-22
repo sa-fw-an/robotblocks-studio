@@ -197,7 +197,6 @@
       },
       "reset": "恢复默认",
       "scope": {
-        "user": "所有项目",
         "project": "这个项目"
       },
       "range": "从 {min} 到 {max}。",

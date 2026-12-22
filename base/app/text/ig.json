@@ -197,7 +197,6 @@
       },
       "reset": "Laghachi na ndabara",
       "scope": {
-        "user": "Ọrụ niile",
         "project": "Ọrụ a"
       },
       "range": "Site na {min} ruo {max}.",

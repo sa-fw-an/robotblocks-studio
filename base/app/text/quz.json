@@ -197,7 +197,6 @@
       },
       "reset": "Ñawpaq kasqanman kutichiy",
       "scope": {
-        "user": "Llapan proyectokuna",
         "project": "Kay proyecto"
       },
       "range": "{min} manta {max} kama.",
