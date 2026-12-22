@@ -20,14 +20,31 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-// A plugin's tests may not import another plugin, so server-check is a stand-in that gives this check.
-function serverCheckStandIn(check: FeatureCheck) {
-  const service: ServerCheckService = {
-    checkFeature: () => Promise.resolve(check),
-    watchFeature: (_feature, show) => {
+/** What the stand-in server-check says of Planet now, and who watches it, so a test can change it. */
+export function makeCheck(first: FeatureCheck) {
+  let check = first;
+  const watchers = new Set<(check: FeatureCheck) => void>();
+  return {
+    read: () => check,
+    watch(show: (check: FeatureCheck) => void) {
+      watchers.add(show);
       show(check);
-      return () => undefined;
+      return () => {
+        watchers.delete(show);
+      };
     },
+    change: (next: FeatureCheck) => {
+      check = next;
+      for (const show of [...watchers]) show(next);
+    },
+  };
+}
+
+// A plugin's tests may not import another plugin, so server-check is a stand-in that gives this check.
+function serverCheckStandIn(check: ReturnType<typeof makeCheck>) {
+  const service: ServerCheckService = {
+    checkFeature: () => Promise.resolve(check.read()),
+    watchFeature: (_feature, show) => check.watch(show),
     whyOff: (reason) => `off because ${reason}`,
     // Planet calls its routes itself, at the address the check gives.
     call: () => Promise.resolve({ isOk: false, error: 'no-answer' }),
@@ -52,7 +69,7 @@ function standIn(plugin: string, serviceName: string, service: object) {
 /** Starts Planet with server-check giving `check`, its drafts in a fresh fake IndexedDB, and with
  * `restore` a stand-in save-points plugin for going back to a version. */
 export function startPlanet(
-  check: FeatureCheck,
+  check: FeatureCheck | ReturnType<typeof makeCheck>,
   base: Partial<BaseParts> = {},
   restore?: SavePointsRestoreService,
 ) {
@@ -62,7 +79,7 @@ export function startPlanet(
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
-      serverCheckStandIn(check),
+      serverCheckStandIn('read' in check ? check : makeCheck(check)),
       ...savePoints,
     ],
     chosen: restore === undefined ? [info.name] : [info.name, 'save-points'],

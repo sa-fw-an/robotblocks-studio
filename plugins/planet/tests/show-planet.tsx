@@ -1,11 +1,13 @@
 import { act, render } from '@testing-library/react';
-import type { PlainValue, Project } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { vi } from 'vitest';
 import type { SavePointsRestoreService } from '../../save-points/services';
+import type { FeatureCheck } from '../../server-check/services';
 import { findPlanet } from '../planet-state';
 import type { Shown } from '../planet-state';
 import { PlanetPiece } from '../tools/planet-piece';
-import { startPlanet } from './start-planet';
+import { makeCheck, startPlanet } from './start-planet';
 
 /** The server address the tests' server-check says Planet is on at. */
 export const ADDRESS = 'http://localhost:8787';
@@ -77,19 +79,36 @@ function projectWithId(id: string): Project {
   };
 }
 
-type ShowOptions = { shown?: Shown; restore?: SavePointsRestoreService };
+type ShowOptions = { shown?: Shown; restore?: SavePointsRestoreService; check?: FeatureCheck };
 
-/** Starts Planet with project `p1` open and shows its piece view at `shown`. Opening a file opens `p2`, as the app does.
- * How it works counts as seen, so it doesn't open over the page. */
-export async function showPlanet({ shown = 'explore', restore }: ShowOptions = {}) {
+const PLANET_ON: FeatureCheck = { isOn: true, address: ADDRESS };
+
+// How it works counts as seen, so it doesn't open over the page.
+function drawAt(api: PluginApi, shown: Shown) {
+  const planet = findPlanet(api);
+  planet.remember((memory) => ({ ...memory, hasSeenTutorial: true }));
+  render(<PlanetPiece api={api} />);
+  act(() => {
+    planet.show(shown);
+  });
+  return planet;
+}
+
+/** Starts Planet with project `p1` open and shows its piece view at `shown`. Opening a file opens `p2`, as the app does. */
+export async function showPlanet({
+  shown = 'explore',
+  restore,
+  check = PLANET_ON,
+}: ShowOptions = {}) {
   let openProject = projectWithId('p1');
   const opener = vi.fn(() => {
     openProject = projectWithId('p2');
     return Promise.resolve(true);
   });
-  const notify = vi.fn();
+  const [notify, announce, openSettings] = [vi.fn(), vi.fn(), vi.fn()];
+  const planetCheck = makeCheck(check);
   const kernel = await startPlanet(
-    { isOn: true, address: ADDRESS },
+    planetCheck,
     {
       files: {
         saveFile: () => Promise.resolve(SAVE_BYTES),
@@ -98,17 +117,22 @@ export async function showPlanet({ shown = 'explore', restore }: ShowOptions = {
       },
       program: { read: () => openProject, apply: vi.fn(), findSlotValues: () => [] },
       notify,
+      announce,
+      tools: { ...makeBaseStandIns().tools, openSettings },
     },
     restore,
   );
   const api = kernel.apiFor('planet');
-  const planet = findPlanet(api);
-  planet.remember((memory) => ({ ...memory, hasSeenTutorial: true }));
-  render(<PlanetPiece api={api} />);
-  act(() => {
-    planet.show(shown);
-  });
-  return { api, planet, openProject: opener, notify };
+  const planet = drawAt(api, shown);
+  return {
+    api,
+    planet,
+    openProject: opener,
+    notify,
+    announce,
+    openSettings,
+    changeCheck: planetCheck.change,
+  };
 }
 
 /** What Planet keeps in this browser's local storage now. */
