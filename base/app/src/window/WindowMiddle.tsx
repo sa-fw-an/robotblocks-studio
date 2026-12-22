@@ -95,7 +95,7 @@ type WindowMiddleProps = {
   toolParts: ToolParts;
   // A tap in the palettes added blocks: a phone closes its drawer, so they show.
   tellBlocksAdded: () => void;
-  // Opens Settings › Plugins at its Tools group, from a tools list with no tool on.
+  // Opens Settings › Blocks and tools at its Tools group, from a tools list with no tool on.
   turnOnTools: () => void;
 };
 

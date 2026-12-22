@@ -19,7 +19,7 @@ for (const size of SIZES) {
   test.describe(`${size.name}, ${size.width} × ${size.height}`, () => {
     test.use({ viewport: { width: size.width, height: size.height }, hasTouch: size.hasTouch });
 
-    test('there is no separate app menu: the project menu holds New, Open… and Save, and Settings holds Plugins', async ({
+    test('there is no separate app menu: the project menu holds New, Open… and Save, and Settings holds Blocks and tools', async ({
       page,
     }) => {
       await openApp(page);
@@ -36,7 +36,9 @@ for (const size of SIZES) {
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: 'Settings', exact: true }).click();
       const settings = page.getByRole('dialog', { name: 'Settings' });
-      await expect(settings.getByRole('button', { name: 'Plugins', exact: true })).toBeVisible();
+      await expect(
+        settings.getByRole('button', { name: 'Blocks and tools', exact: true }),
+      ).toBeVisible();
     });
 
     test('Settings no longer repeats the project menu', async ({ page }) => {
@@ -62,23 +64,22 @@ for (const size of SIZES) {
   });
 }
 
-test('Settings lists General, Look and size, Online and Plugins, with no Project, and the open one is current', async ({
+test('Settings lists General, Look and size, Online and Blocks and tools, with no Project, and the open one is current', async ({
   page,
 }) => {
   await openApp(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const sections = page.getByRole('dialog', { name: 'Settings' }).getByRole('navigation');
 
-  await sections.getByRole('button', { name: 'Plugins', exact: true }).click();
+  await sections.getByRole('button', { name: 'Blocks and tools', exact: true }).click();
 
   for (const name of ['General', 'Look and size', 'Online']) {
     await expect(sections.getByRole('button', { name, exact: true })).toBeVisible();
   }
   await expect(sections.getByRole('button', { name: 'Project', exact: true })).toHaveCount(0);
-  await expect(sections.getByRole('button', { name: 'Plugins', exact: true })).toHaveAttribute(
-    'aria-current',
-    'true',
-  );
+  await expect(
+    sections.getByRole('button', { name: 'Blocks and tools', exact: true }),
+  ).toHaveAttribute('aria-current', 'true');
 });
 
 test('the server address shows its connection live, in a polite line', async ({ page }) => {

@@ -41,7 +41,7 @@ a headless run, like an export of a project that holds it.
 
 ## Settings
 
-In Settings › Plugins › LilyPond export, kept in this browser. The save block uses them too,
+In Settings › Blocks and tools › LilyPond export, kept in this browser. The save block uses them too,
 except the file name: it saves under the name in its `file` slot.
 
 - **Score title**: written as the title in the header, quoted safely. Empty uses the project

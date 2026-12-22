@@ -8,7 +8,7 @@ const ENGLISH = {
   settings: 'Settings',
   look: 'Look and size',
   general: 'General',
-  plugins: 'Plugins',
+  plugins: 'Blocks and tools',
   blockSize: 'Block size',
   large: 'Large',
   drums: 'Drums',
@@ -17,7 +17,7 @@ const SPANISH = {
   settings: 'Ajustes',
   look: 'Aspecto y tamaño',
   general: 'General',
-  plugins: 'Complementos',
+  plugins: 'Bloques y herramientas',
   blockSize: 'Tamaño de los bloques',
   large: 'Grande',
   drums: 'Tambores',
@@ -46,7 +46,7 @@ function blockSizeChoice(settings: Locator, words: Words): Locator {
     .getByRole('radio', { name: words.large, exact: true });
 }
 
-// The teacher on Music: Drums off, bigger blocks, then Settings › Plugins › Save as preset….
+// The teacher on Music: Drums off, bigger blocks, then Settings › Blocks and tools › Save as preset….
 async function saveMyClass(page: Page): Promise<string> {
   await openApp(page);
   const screen = await openSettingsSection(page, ENGLISH, ENGLISH.plugins);

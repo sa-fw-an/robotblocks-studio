@@ -120,7 +120,7 @@
     "askStatus": "Tapuy churasqan llapanqa huk puriylla. Paskayqa kutichinmi.",
     "general": "Llapanpaq",
     "look": "Rikchaynin, sayaynin ima",
-    "plugins": "Yapanakuna",
+    "plugins": "Bloquekuna, llamk’anakuna",
     "theme": "Rikchay",
     "light": "K’anchay",
     "dark": "Tutayaq",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Pitaq kunan ruwanqa?",
-      "text": "Ñawpaq kuti hamuspaqa, pitaq kunan ruwanqa chayta akllanki: Qallariq, Taki, Siq’iy utaq Studio. Chaypa bloquenkuna llamk’anankunapas ñawpaqta rikhurinku. Mayqen pachapas t’ikrayta atinki Allichanakuna › Yapanakuna › Ima ruwasqayki nisqapi."
+      "text": "Ñawpaq kuti hamuspaqa, pitaq kunan ruwanqa chayta akllanki: Qallariq, Taki, Siq’iy utaq Studio. Chaypa bloquenkuna llamk’anankunapas ñawpaqta rikhurinku. Mayqen pachapas t’ikrayta atinki Allichanakuna › Bloquekuna, llamk’anakuna › Ima ruwasqayki nisqapi."
     },
     "home": {
       "title": "Wasi",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Allichanakuna",
-      "text": "Allichanakunapiqa rikchayta bloquepa sayayninta ima Rikchaynin, sayaynin ima nisqapi tarinki, simiykita Llapanpaq nisqapi, Ima ruwasqaykita llapan yapanakunatawan Yapanakuna nisqapi. Yapay, siq’ipa urayninpi, aswan yapanakunata huñuykiman yapan."
+      "text": "Allichanakunapiqa rikchayta bloquepa sayayninta ima Rikchaynin, sayaynin ima nisqapi tarinki, simiykita Llapanpaq nisqapi, Ima ruwasqaykita llapan yapanakunatawan Bloquekuna, llamk’anakuna nisqapi. Yapay, siq’ipa urayninpi, aswan yapanakunata huñuykiman yapan."
     },
     "help": {
       "title": "Yanapay",

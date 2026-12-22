@@ -120,7 +120,7 @@
     "askStatus": "Tutto quello che Chiedi aggiunge è un solo passo. Annulla lo toglie.",
     "general": "Generale",
     "look": "Aspetto e dimensioni",
-    "plugins": "Plugin",
+    "plugins": "Blocchi e strumenti",
     "theme": "Tema",
     "light": "Chiaro",
     "dark": "Scuro",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Chi crea oggi?",
-      "text": "La prima volta che arrivi, scegli chi crea oggi: Principiante, Musica, Arte o Studio. I suoi blocchi e strumenti compaiono per primi. Puoi cambiarlo quando vuoi in Impostazioni › Plugin › Cosa crei."
+      "text": "La prima volta che arrivi, scegli chi crea oggi: Principiante, Musica, Arte o Studio. I suoi blocchi e strumenti compaiono per primi. Puoi cambiarlo quando vuoi in Impostazioni › Blocchi e strumenti › Cosa crei."
     },
     "home": {
       "title": "Home",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Impostazioni",
-      "text": "Nelle Impostazioni trovi il tema e la dimensione dei blocchi in Aspetto e dimensioni, la tua lingua in Generale, e Cosa crei e ogni plugin in Plugin. Aggiungi, in fondo alla barra laterale, aggiunge altri plugin al tuo set."
+      "text": "Nelle Impostazioni trovi il tema e la dimensione dei blocchi in Aspetto e dimensioni, la tua lingua in Generale, e Cosa crei e ogni plugin in Blocchi e strumenti. Aggiungi, in fondo alla barra laterale, aggiunge altri plugin al tuo set."
     },
     "help": {
       "title": "Aiuto",

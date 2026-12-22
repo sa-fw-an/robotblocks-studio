@@ -44,7 +44,7 @@ test('picking a tool in the side panel opens its window', async () => {
   expect(shown.toolStore.read().map((open) => open.tool)).toEqual(['sea.net']);
 });
 
-test('Turn on tools in the Tools panel opens Settings at Plugins, scrolled to the Tools group', async () => {
+test('Turn on tools in the Tools panel opens Settings at Blocks and tools, scrolled to the Tools group', async () => {
   const scrolledTo: Element[] = [];
   vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(function (this: Element) {
     scrolledTo.push(this);
@@ -54,7 +54,9 @@ test('Turn on tools in the Tools panel opens Settings at Plugins, scrolled to th
   fireEvent.click(within(panel()).getByRole('button', { name: 'Turn on tools' }));
 
   const settings = screen.getByRole('dialog', { name: 'Settings' });
-  expect(within(settings).getByRole('heading', { name: 'Plugins', level: 3 })).toBeTruthy();
+  expect(
+    within(settings).getByRole('heading', { name: 'Blocks and tools', level: 3 }),
+  ).toBeTruthy();
   expect(scrolledTo.map((element) => element.getAttribute('data-plugin-group'))).toEqual(['tools']);
 });
 

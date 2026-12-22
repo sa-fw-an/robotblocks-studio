@@ -120,7 +120,7 @@
     "askStatus": "Tudo o que Perguntar coloca é um passo só. Desfazer tira de volta.",
     "general": "Geral",
     "look": "Aparência e tamanho",
-    "plugins": "Plugins",
+    "plugins": "Blocos e ferramentas",
     "theme": "Tema",
     "light": "Claro",
     "dark": "Escuro",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Quem vai criar hoje?",
-      "text": "Na primeira vez que você vem, escolhe quem vai criar hoje: Iniciante, Música, Arte ou Estúdio. Os blocos e as ferramentas dessa escolha aparecem primeiro. Mude quando quiser em Configurações › Plugins › O que você cria."
+      "text": "Na primeira vez que você vem, escolhe quem vai criar hoje: Iniciante, Música, Arte ou Estúdio. Os blocos e as ferramentas dessa escolha aparecem primeiro. Mude quando quiser em Configurações › Blocos e ferramentas › O que você cria."
     },
     "home": {
       "title": "Início",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Configurações",
-      "text": "Em Configurações ficam o tema e o tamanho dos blocos em Aparência e tamanho, o seu idioma em Geral, e O que você cria e cada plugin em Plugins. Adicionar, no pé da barra lateral, coloca mais plugins no seu conjunto."
+      "text": "Em Configurações ficam o tema e o tamanho dos blocos em Aparência e tamanho, o seu idioma em Geral, e O que você cria e cada plugin em Blocos e ferramentas. Adicionar, no pé da barra lateral, coloca mais plugins no seu conjunto."
     },
     "help": {
       "title": "Ajuda",

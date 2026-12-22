@@ -20,7 +20,7 @@ function openSettings(): HTMLElement {
   return screen.getByRole('dialog', { name: 'Settings' });
 }
 
-test('Settings lists General, Look and size, Online and Plugins, then each plugin with settings', async () => {
+test('Settings lists General, Look and size, Online and Blocks and tools, then each plugin with settings', async () => {
   await showWindow();
 
   const dialog = openSettings();
@@ -29,7 +29,7 @@ test('Settings lists General, Look and size, Online and Plugins, then each plugi
   const names = within(sections)
     .getAllByRole('button')
     .map((button) => button.textContent);
-  expect(names).toEqual(['General', 'Look and size', 'Online', 'Plugins', 'Sea']);
+  expect(names).toEqual(['General', 'Look and size', 'Online', 'Blocks and tools', 'Sea']);
 });
 
 test('Settings opens on its General section', async () => {
@@ -44,17 +44,17 @@ test('the open section is marked as current', async () => {
   await showWindow();
   const dialog = openSettings();
 
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
 
-  expect(within(dialog).getByRole('button', { name: 'Plugins' }).getAttribute('aria-current')).toBe(
-    'true',
-  );
+  expect(
+    within(dialog).getByRole('button', { name: 'Blocks and tools' }).getAttribute('aria-current'),
+  ).toBe('true');
   expect(within(dialog).getByRole('button', { name: 'General' }).getAttribute('aria-current')).toBe(
     'false',
   );
 });
 
-test('General no longer shows What you make, which lives under Plugins', async () => {
+test('General no longer shows What you make, which lives under Blocks and tools', async () => {
   await showWindow();
   const dialog = openSettings();
   fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
@@ -76,7 +76,7 @@ test('Online has the server address and how its connection is, and General does 
 test('the Plugins section shows the plugins page in Settings, with no second dialog', async () => {
   await showWindow();
   const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
 
   expect(within(dialog).getByText('The plugins page')).toBeTruthy();
   expect(screen.getAllByRole('dialog')).toEqual([dialog]);
@@ -85,7 +85,7 @@ test('the Plugins section shows the plugins page in Settings, with no second dia
 test("the plugins page can open a plugin's own settings section", async () => {
   await showWindow({ contents: SEA_WITH_PIECES });
   const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Open sea' }));
 
@@ -95,7 +95,7 @@ test("the plugins page can open a plugin's own settings section", async () => {
 test('a section opened from the page takes the focus to its own button, as the opening button has gone', async () => {
   await showWindow({ contents: SEA_WITH_PIECES });
   const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Open sea' }));
 

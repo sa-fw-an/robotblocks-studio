@@ -100,12 +100,12 @@ for (const phone of [...PHONES, SIDEWAYS]) {
   test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}: dialogs`, () => {
     test.use({ viewport: phone, hasTouch: true, isMobile: true });
 
-    test('Settings › Plugins fills the screen, fits, and scrolls to its last switch', async ({
+    test('Settings › Blocks and tools fills the screen, fits, and scrolls to its last switch', async ({
       page,
     }) => {
       await openStudio(page);
       await openSettings(page);
-      await page.getByRole('button', { name: 'Plugins', exact: true }).click();
+      await page.getByRole('button', { name: 'Blocks and tools', exact: true }).click();
 
       await expectFillsScreen(page, 'Settings');
       await expectFits(page);

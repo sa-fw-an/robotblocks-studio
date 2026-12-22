@@ -120,7 +120,7 @@
     "askStatus": "Todo lo que Preguntar añade es un solo paso. Deshacer lo quita.",
     "general": "General",
     "look": "Aspecto y tamaño",
-    "plugins": "Complementos",
+    "plugins": "Bloques y herramientas",
     "theme": "Tema",
     "light": "Claro",
     "dark": "Oscuro",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "¿Quién crea hoy?",
-      "text": "La primera vez que entras, eliges quién crea hoy: Inicial, Música, Arte o Estudio. Sus bloques y herramientas salen primero. Puedes cambiarlo cuando quieras en Ajustes › Complementos › Qué creas."
+      "text": "La primera vez que entras, eliges quién crea hoy: Inicial, Música, Arte o Estudio. Sus bloques y herramientas salen primero. Puedes cambiarlo cuando quieras en Ajustes › Bloques y herramientas › Qué creas."
     },
     "home": {
       "title": "Inicio",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Ajustes",
-      "text": "En Ajustes están el tema y el tamaño de los bloques en Aspecto y tamaño, tu idioma en General, y Qué creas y cada complemento en Complementos. Añadir, al pie de la barra lateral, añade más complementos a tu conjunto."
+      "text": "En Ajustes están el tema y el tamaño de los bloques en Aspecto y tamaño, tu idioma en General, y Qué creas y cada complemento en Bloques y herramientas. Añadir, al pie de la barra lateral, añade más complementos a tu conjunto."
     },
     "help": {
       "title": "Ayuda",

@@ -120,7 +120,7 @@
     "askStatus": "Tout ce que Demander ajoute compte pour une seule étape. Annuler le retire.",
     "general": "Général",
     "look": "Apparence et taille",
-    "plugins": "Extensions",
+    "plugins": "Blocs et outils",
     "theme": "Thème",
     "light": "Clair",
     "dark": "Sombre",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Qui crée aujourd'hui ?",
-      "text": "La première fois que tu viens, tu choisis qui crée aujourd'hui : Débutant, Musique, Art ou Studio. Ses blocs et ses outils s'affichent en premier. Tu peux le changer quand tu veux dans Paramètres › Extensions › Ce que tu crées."
+      "text": "La première fois que tu viens, tu choisis qui crée aujourd'hui : Débutant, Musique, Art ou Studio. Ses blocs et ses outils s'affichent en premier. Tu peux le changer quand tu veux dans Paramètres › Blocs et outils › Ce que tu crées."
     },
     "home": {
       "title": "Accueil",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Paramètres",
-      "text": "Dans Paramètres, le thème et la taille des blocs sont dans Apparence et taille, ta langue est dans Général, et Ce que tu crées et chaque extension sont dans Extensions. Ajouter, en bas de la barre latérale, ajoute d'autres extensions à ton ensemble."
+      "text": "Dans Paramètres, le thème et la taille des blocs sont dans Apparence et taille, ta langue est dans Général, et Ce que tu crées et chaque extension sont dans Blocs et outils. Ajouter, en bas de la barre latérale, ajoute d'autres extensions à ton ensemble."
     },
     "help": {
       "title": "Aide",

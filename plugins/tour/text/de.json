@@ -120,7 +120,7 @@
     "askStatus": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
     "general": "Allgemein",
     "look": "Aussehen und Größe",
-    "plugins": "Plugins",
+    "plugins": "Blöcke und Werkzeuge",
     "theme": "Design",
     "light": "Hell",
     "dark": "Dunkel",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Wer macht heute etwas?",
-      "text": "Beim ersten Besuch wählst du, wer heute etwas macht: Einsteiger, Musik, Kunst oder Studio. Die passenden Blöcke und Werkzeuge kommen zuerst. Du kannst das jederzeit ändern unter Einstellungen › Plugins › Was du machst."
+      "text": "Beim ersten Besuch wählst du, wer heute etwas macht: Einsteiger, Musik, Kunst oder Studio. Die passenden Blöcke und Werkzeuge kommen zuerst. Du kannst das jederzeit ändern unter Einstellungen › Blöcke und Werkzeuge › Was du machst."
     },
     "home": {
       "title": "Startseite",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Einstellungen",
-      "text": "In den Einstellungen findest du das Design und die Blockgröße unter Aussehen und Größe, deine Sprache unter Allgemein, und Was du machst und jedes Plugin unter Plugins. Hinzufügen, unten in der Leiste, fügt deiner Auswahl mehr Plugins hinzu."
+      "text": "In den Einstellungen findest du das Design und die Blockgröße unter Aussehen und Größe, deine Sprache unter Allgemein, und Was du machst und jedes Plugin unter Blöcke und Werkzeuge. Hinzufügen, unten in der Leiste, fügt deiner Auswahl mehr Plugins hinzu."
     },
     "help": {
       "title": "Hilfe",

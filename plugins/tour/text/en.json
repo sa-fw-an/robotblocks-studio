@@ -120,7 +120,7 @@
     "askStatus": "Anything Ask puts in is one step. Undo takes it back.",
     "general": "General",
     "look": "Look and size",
-    "plugins": "Plugins",
+    "plugins": "Blocks and tools",
     "theme": "Theme",
     "light": "Light",
     "dark": "Dark",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Who's making today?",
-      "text": "The first time you come, you pick who's making today: Starter, Music, Art or Studio. Its blocks and tools show first. Change it any time in Settings › Plugins › What you make."
+      "text": "The first time you come, you pick who's making today: Starter, Music, Art or Studio. Its blocks and tools show first. Change it any time in Settings › Blocks and tools › What you make."
     },
     "home": {
       "title": "Home",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Settings",
-      "text": "Settings has the theme and block size in Look and size, your language in General, and What you make and every plugin in Plugins. Add, at the foot of the rail, adds more plugins to your set."
+      "text": "Settings has the theme and block size in Look and size, your language in General, and What you make and every plugin in Blocks and tools. Add, at the foot of the rail, adds more plugins to your set."
     },
     "help": {
       "title": "Help",

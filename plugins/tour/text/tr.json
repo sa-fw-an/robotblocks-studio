@@ -120,7 +120,7 @@
     "askStatus": "Sor'un eklediği her şey tek bir adımdır. Geri Al onu kaldırır.",
     "general": "Genel",
     "look": "Görünüm ve boyut",
-    "plugins": "Eklentiler",
+    "plugins": "Bloklar ve araçlar",
     "theme": "Tema",
     "light": "Açık",
     "dark": "Koyu",
@@ -142,7 +142,7 @@
     },
     "picker": {
       "title": "Bugün ne yapıyorsun?",
-      "text": "İlk geldiğinde bugün ne yapacağını seçersin: Başlangıç, Müzik, Sanat ya da Stüdyo. Seçtiğinin blokları ve araçları önce görünür. Bunu istediğin zaman Ayarlar › Eklentiler › Ne yapıyorsun bölümünden değiştirebilirsin."
+      "text": "İlk geldiğinde bugün ne yapacağını seçersin: Başlangıç, Müzik, Sanat ya da Stüdyo. Seçtiğinin blokları ve araçları önce görünür. Bunu istediğin zaman Ayarlar › Bloklar ve araçlar › Ne yapıyorsun bölümünden değiştirebilirsin."
     },
     "home": {
       "title": "Ana Sayfa",
@@ -202,7 +202,7 @@
     },
     "settings": {
       "title": "Ayarlar",
-      "text": "Ayarlar'da tema ve blok boyutu Görünüm ve boyut'ta, dilin Genel'de, Ne yapıyorsun ve her eklenti de Eklentiler'de bulunur. Çubuğun altındaki Ekle, setine daha çok eklenti ekler."
+      "text": "Ayarlar'da tema ve blok boyutu Görünüm ve boyut'ta, dilin Genel'de, Ne yapıyorsun ve her eklenti de Bloklar ve araçlar bölümünde bulunur. Çubuğun altındaki Ekle, setine daha çok eklenti ekler."
     },
     "help": {
       "title": "Yardım",
