@@ -13,6 +13,7 @@ export { findPluginsToOffer } from './plugins-to-offer';
 export {
   findNeedsThatAreOff,
   findPluginsThatNeed,
+  keepPluginsOff,
   turnPluginsOff,
   turnPluginsOn,
 } from './plugin-toggles';

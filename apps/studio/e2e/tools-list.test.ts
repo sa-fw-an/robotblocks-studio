@@ -18,6 +18,21 @@ test('with no tool on, the tools list says so, and Turn on tools opens Settings 
   await expect(settings.getByRole('region', { name: 'Tools', exact: true })).toBeInViewport();
 });
 
+test('the Music preset comes with the core tools', async ({ page }) => {
+  await openApp(page);
+
+  const list = await openToolsList(page);
+
+  expect(await toolTitles(list)).toEqual([
+    'Lessons',
+    'Music keyboard',
+    'Phrase maker',
+    'Rhythm maker',
+    'Tempo',
+    'Save points',
+  ]);
+});
+
 const PHONE = { width: 390, height: 844 };
 
 test.describe('on a phone', () => {
