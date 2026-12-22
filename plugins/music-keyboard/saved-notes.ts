@@ -21,7 +21,7 @@ function isWholeAbove0(value: PlainValue | undefined): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value > 0;
 }
 
-// Kept data comes back from the user's settings, so each key is checked before it is used.
+// Kept data comes from a project file, so each key is checked before it is used.
 function readKey(kept: PlainValue): ToolKey | undefined {
   if (!isPlainObject(kept)) return undefined;
   const { kind, semitone, hertz, drum } = kept;

@@ -23,7 +23,6 @@ export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
-  unsavedWork: boolean[];
   kept: PlainValue[];
 };
 
@@ -88,7 +87,6 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     openedFrom: 'tool1',
     savedWork: saved,
     saveWork: (value) => record.kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
   };
 }
 
@@ -163,7 +161,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, columns: number) {
 
 /** Shows the Arpeggio tool with only its needs as stand-ins, opened from a tool block with `columns` steps holding `setup`, with what its window kept before. */
 export async function showArpeggio(setup: FoundBlock[] = [], columns = 4, saved?: PlainValue) {
-  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [], kept: [] };
+  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
   const kernel = await startTool(setup, record, columns);
   const toolWindow = fakeWindow(record, saved);
   render(<ArpeggioView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);

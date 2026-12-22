@@ -25,6 +25,8 @@ metronome at 90 quarter notes a minute.
   taps. A gap of more than 2 s starts again.
 - **Make blocks** writes one `music.set-tempo` per metronome, with the beat value its block had
   (1/4 for the one at 90), in one edit step: one undo takes it back.
+- The tempos are kept in the project for the tool block, and come back while the tempo blocks inside
+  it are the same (`saved-metronomes.ts`).
 
 ## Needs
 

@@ -108,7 +108,6 @@ test('pressing a beat places the picked chord, plays it and keeps it for its too
 
   expect(beat(1, 2, 'IV').textContent).toBe('IV');
   expect(record.played).toHaveLength(6);
-  expect(record.unsavedWork).toEqual([true]);
   expect(record.keptWork.at(-1)).toEqual({
     tonic: 'C',
     mode: 'major',
@@ -170,7 +169,6 @@ test('"Every tool that writes blocks undoes in one step": Make blocks writes the
   ]);
   expect(rest?.inside?.do).toEqual([{ name: 'music.rest' }]);
   expect(record.written[0]).toHaveLength(6);
-  expect(record.unsavedWork.at(-1)).toBe(false);
 });
 
 test('Play plays each chord on its own beat and skips an empty beat', async () => {

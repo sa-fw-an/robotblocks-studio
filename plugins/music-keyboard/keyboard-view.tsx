@@ -113,7 +113,6 @@ export function KeyboardView({ api, toolWindow }: ToolProps): ReactNode {
   const [madeCount, setMadeCount] = useState<number>();
   const make = () => {
     makeKeyboardBlocks(api, keyboard.recording, toolWindow.openedFrom);
-    toolWindow.setUnsavedWork(false);
     setMadeCount(notes.notes.length);
   };
   const status = {

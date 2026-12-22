@@ -1,0 +1,82 @@
+import { useEffect, useRef, useState } from 'react';
+import type { PlainValue, ToolWindow } from '@rbs/plugin-api';
+import type { ProjectSource } from '../project-source';
+import type { UserSettings } from '../window/user-settings';
+import { browserWorkSetting, makeWorkStep, readBrowserWork, readWork } from './tool-work';
+import type { WorkPlace } from './tool-work';
+
+// Saves this close together are one action, like a drag, so one undo takes it back.
+const ONE_ACTION_MS = 500;
+
+type ToolWorkParts = {
+  project: ProjectSource;
+  userSettings: UserSettings;
+  place: WorkPlace;
+  // The tool's title as a text key, which Undo says: "Undid: Phrase maker".
+  label: string;
+  // Another project opened, where the tool block that opened this tool doesn't exist.
+  forgetBlock: () => void;
+};
+
+function sameText(first: PlainValue | undefined, second: PlainValue | undefined): boolean {
+  return JSON.stringify(first) === JSON.stringify(second);
+}
+
+// Counts the times undo, redo or another project changed the work under an open tool, so it is drawn again.
+function useWorkChanges({ project, place, forgetBlock }: ToolWorkParts): number {
+  const [changes, setChanges] = useState(0);
+  const { tool, openedFrom } = place;
+  const shown = useRef<PlainValue | undefined>(undefined);
+  const latestForget = useRef(forgetBlock);
+  latestForget.current = forgetBlock;
+  useEffect(() => {
+    shown.current = readWork(project.read(), { tool, openedFrom });
+    return project.subscribe((update) => {
+      const isOtherProject = update.kind === 'opened';
+      const from = isOtherProject ? undefined : openedFrom;
+      const work = readWork(project.read(), { tool, openedFrom: from });
+      const isSame = sameText(work, shown.current);
+      shown.current = work;
+      const isOwnSave = update.kind === 'changed' && update.change.source === 'tool';
+      if (!isSame && !isOwnSave) setChanges((count) => count + 1);
+      if (isOtherProject) latestForget.current();
+    });
+  }, [project, tool, openedFrom]);
+  return changes;
+}
+
+// While the tool is open each change to its work is its own undo step; closing it joins them into one.
+function useToolVisit({ project, place, label }: ToolWorkParts): void {
+  const { tool, openedFrom } = place;
+  useEffect(() => project.startVisit(label), [project, label, tool, openedFrom]);
+}
+
+// Keeps the work with an edit step at once, so there is never work waiting that a closed page could lose.
+function useSaveWork({ project, place, label }: ToolWorkParts): ToolWindow['saveWork'] {
+  const lastSave = useRef(-Infinity);
+  const endAction = useRef<() => void>(() => undefined);
+  return (work) => {
+    const now = performance.now();
+    if (now - lastSave.current > ONE_ACTION_MS) endAction.current = project.startVisit(label);
+    lastSave.current = now;
+    project.apply(makeWorkStep(project.read(), place, work, label));
+    endAction.current();
+  };
+}
+
+/** A tool's work, kept in the project with edit steps, and how often it changed under the tool. */
+export function useToolWork(
+  parts: ToolWorkParts,
+): Pick<ToolWindow, 'savedWork' | 'saveWork'> & { changes: number } {
+  const { project, userSettings, place } = parts;
+  const changes = useWorkChanges(parts);
+  useToolVisit(parts);
+  const saveWork = useSaveWork(parts);
+  const now = project.read();
+  const inBrowser = userSettings.read()[browserWorkSetting(place.tool)];
+  return {
+    changes,
+    savedWork: readWork(now, place) ?? readBrowserWork(inBrowser, now, place),
+    saveWork,
+  };
+}

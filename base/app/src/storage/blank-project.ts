@@ -1,11 +1,13 @@
 import type { Kernel } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
+import { hasToolWork } from '../tools/tool-work';
 import type { Database } from './database';
 import * as store from './project-store';
 
-/** True when nothing is in a project yet: no title, no blocks and no files. */
+/** True when nothing is in a project yet: no title, no blocks, no files and no tool's work. */
 export function isBlankProject(project: Project): boolean {
-  return project.title === '' && project.stacks.length === 0 && project.assets.length === 0;
+  const hasParts = project.stacks.length > 0 || project.assets.length > 0;
+  return project.title === '' && !hasParts && !hasToolWork(project);
 }
 
 type ForgetParts = { database: Database; messages: Pick<Kernel['messages'], 'send'> };

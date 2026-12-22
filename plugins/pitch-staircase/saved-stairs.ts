@@ -12,7 +12,7 @@ function isCount(value: PlainValue | undefined): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value > 0;
 }
 
-// Kept data comes back from the user's settings, so each stair is checked before it is used:
+// Kept data comes from a project file, so each stair is checked before it is used:
 // it must grow from a stair the tool block still gives.
 function readStair(kept: PlainValue, setup: readonly Stair[]): Stair | undefined {
   if (!isPlainObject(kept) || typeof kept.fromHz !== 'number') return undefined;

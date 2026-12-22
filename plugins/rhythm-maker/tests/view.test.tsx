@@ -17,17 +17,15 @@ afterEach(() => {
 
 async function showRhythmMaker(bpm?: number, saved?: PlainValue, oldSaved?: PlainValue) {
   const started = await startRhythmMaker(undefined, bpm);
-  const unsavedWork: boolean[] = [];
   const kept: PlainValue[] = [];
   const toolWindow: ToolWindow = {
     ...makeToolWindowStandIn(),
     saved: oldSaved,
     savedWork: saved,
     saveWork: (value) => kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => unsavedWork.push(hasUnsavedWork),
   };
   render(<RhythmMakerView api={started.api} toolWindow={toolWindow} />);
-  return { ...started, unsavedWork, kept };
+  return { ...started, kept };
 }
 
 function piece(name: string): HTMLElement {
@@ -100,8 +98,8 @@ test('Rest silences a piece, Join ties it to the next, and Undo takes each chang
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2, rest']);
 });
 
-test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler, then the window has no unsaved work', async () => {
-  const { asked, unsavedWork } = await showRhythmMaker();
+test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler', async () => {
+  const { asked } = await showRhythmMaker();
 
   fireEvent.click(piece('kick, piece 1, 1'));
   fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
@@ -110,7 +108,6 @@ test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler,
   expect(asked.applied).toHaveLength(1);
   const actions = asked.applied[0]?.changes.filter((change) => change.kind === 'addStack');
   expect(actions).toHaveLength(2);
-  expect(unsavedWork).toEqual([true, false]);
 });
 
 test('after Save rhythms the status line says what it made, until a ruler changes', async () => {

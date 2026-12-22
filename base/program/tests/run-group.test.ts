@@ -70,3 +70,40 @@ test('tool steps are never grouped: each one undoes on its own', () => {
 
   expect(timesNow(program)).toBe(5);
 });
+
+function toolStep(before: number, after: number): EditStep {
+  return { ...setTimes(before, after, 'tool'), label: 'sea.net' };
+}
+
+test('a finished visit to a tool undoes as one step, and redoes as one', () => {
+  const { program } = makeSmallProgram();
+  program.apply(setTimes(4, 5, 'user'));
+  const endVisit = program.startVisit('sea.net');
+  program.apply(toolStep(5, 6));
+  program.apply(toolStep(6, 7));
+  endVisit();
+
+  program.undo();
+  expect(timesNow(program)).toBe(5);
+  program.redo();
+  expect(timesNow(program)).toBe(7);
+});
+
+test('a visit joins only its own steps, never the visit before it or an edit made during it', () => {
+  const { program } = makeSmallProgram();
+  const endFirst = program.startVisit('sea.net');
+  program.apply(toolStep(4, 5));
+  endFirst();
+  const endSecond = program.startVisit('sea.net');
+  program.apply(toolStep(5, 6));
+  program.apply(setTimes(6, 7, 'user'));
+  program.apply(toolStep(7, 8));
+  endSecond();
+
+  const seen = [1, 2, 3, 4].map(() => {
+    program.undo();
+    return timesNow(program);
+  });
+
+  expect(seen).toEqual([7, 6, 5, 4]);
+});

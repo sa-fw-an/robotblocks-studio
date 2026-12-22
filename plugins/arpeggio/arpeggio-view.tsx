@@ -42,7 +42,6 @@ function saveAction({ api, toolWindow }: ToolProps, arpeggio: Arpeggio): ToolAct
     icon: 'blocks',
     act: () => {
       saveArpeggio(api, arpeggio.notes, arpeggio.marks, toolWindow.openedFrom);
-      toolWindow.setUnsavedWork(false);
       arpeggio.setIsMade(true);
     },
   };

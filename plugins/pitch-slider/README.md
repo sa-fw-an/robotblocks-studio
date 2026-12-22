@@ -30,6 +30,8 @@ at 392 Hz.
   slider is playing, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Pitch and scales, in the pitch blocks' colour.
 - **Save as action** writes an action named `slider` (`slider1`… when taken) holding a 1/8
   `music.note` with a `music.hertz` for each slider, in one edit step.
+- The sliders are kept in the project for the tool block, and come back while the hertz blocks inside
+  it are the same (`saved-sliders.ts`).
 
 ## Needs
 

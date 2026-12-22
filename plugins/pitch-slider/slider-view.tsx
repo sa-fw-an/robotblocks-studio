@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolAction, ToolProps } from '@rbs/plugin-api';
 import { SliderColumn } from './slider-column';
+import { restoreSliders, slidersToSave } from './saved-sliders';
 import { readStartingFrequencies, saveFrequencies } from './slider-blocks';
 import './pitch-slider.css';
 import { useSliderPlayer } from './use-slider-player';
@@ -30,7 +31,6 @@ function saveAction(
     icon: 'blocks',
     act: () => {
       saveFrequencies(api, frequencies, toolWindow.openedFrom);
-      toolWindow.setUnsavedWork(false);
       setIsMade(true);
     },
   };
@@ -48,13 +48,16 @@ function statusWords(api: PluginApi, soundingIndex: number | undefined, isMade: 
 export function SliderView(props: ToolProps): ReactNode {
   const { api, toolWindow } = props;
   const [startingFrequencies] = useState(() => readStartingFrequencies(api, toolWindow.openedFrom));
-  const [frequencies, setFrequencies] = useState(startingFrequencies);
+  const [frequencies, setFrequencies] = useState(() =>
+    restoreSliders(toolWindow.savedWork, startingFrequencies),
+  );
   const [isMade, setIsMade] = useState(false);
   const player = useSliderPlayer(api);
   const setFrequency = (index: number, hz: number) => {
-    setFrequencies(frequencies.map((old, place) => (place === index ? hz : old)));
+    const changed = frequencies.map((old, place) => (place === index ? hz : old));
+    setFrequencies(changed);
     setIsMade(false);
-    toolWindow.setUnsavedWork(true);
+    toolWindow.saveWork(slidersToSave(changed, startingFrequencies));
   };
   return (
     <div className="rbs-tool-recipe">

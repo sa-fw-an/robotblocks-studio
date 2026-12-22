@@ -24,7 +24,6 @@ export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
-  unsavedWork: boolean[];
   kept: PlainValue[];
 };
 
@@ -89,7 +88,6 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     openedFrom: 'tool1',
     savedWork: saved,
     saveWork: (value) => record.kept.push(value),
-    setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
   };
 }
 
@@ -146,7 +144,7 @@ export async function showStaircase(
   key = F_MAJOR_KEY,
   saved?: PlainValue,
 ) {
-  const record: ToolRecord = { applied: [], written: [], played: [], unsavedWork: [], kept: [] };
+  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
   const kernel = await startTool(setup, record, key);
   const toolWindow = fakeWindow(record, saved);
   render(<StaircaseView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);

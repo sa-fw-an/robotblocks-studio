@@ -47,7 +47,6 @@ export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
   const change = (next: Progression) => {
     setProgression(next);
     toolWindow.saveWork(progressionToSave(next));
-    toolWindow.setUnsavedWork(next.beats.some((chord) => chord !== undefined));
   };
   return {
     progression,

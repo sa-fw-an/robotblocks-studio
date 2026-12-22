@@ -29,11 +29,9 @@ export function useKeyboardNotes(
   // Keys added in the tool are kept with the notes, as the notes may use them.
   const [addedKeys, setAddedKeys] = useState(() => restoreAddedKeys(toolWindow.savedWork));
   // Told from the press itself, not an effect: the App hands over a new toolWindow each time it draws.
-  const recorder = useRecorder(api, instrument, () => {
-    toolWindow.setUnsavedWork(true);
-  });
+  const recorder = useRecorder(api, instrument, () => {});
   const notes = [...kept, ...recordNotes(recorder.presses, bpm)];
-  // Opening the tool is no change, and only the newest 20 kept works stay, so only a change is saved.
+  // Opening the tool is no change, so it is not saved.
   const isOpening = useRef(true);
   useEffect(() => {
     if (isOpening.current) {
@@ -54,12 +52,10 @@ export function useKeyboardNotes(
       const edited = change(notes);
       setKept(edited);
       recorder.forget();
-      toolWindow.setUnsavedWork(edited.length > 0);
     },
     clear: () => {
       setKept([]);
       recorder.forget();
-      toolWindow.setUnsavedWork(false);
     },
   };
 }

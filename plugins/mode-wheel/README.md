@@ -13,6 +13,8 @@ A `music.set-key` block inside `mode-wheel` picks the mode the wheel starts from
 modes. A `music.set-temperament` to one of music's equal temperaments, like `equal-19`, or to one of
 its tunings made of ratios, like `just`, picks the wheel's tuning, and the mode is set in it. Without
 either it starts from the last mode and tuning used in this browser, else from major in 12 steps.
+The mode on the wheel is kept in the project for the tool block, and comes back while the blocks
+inside it are the same.
 
 ## The tool
 
