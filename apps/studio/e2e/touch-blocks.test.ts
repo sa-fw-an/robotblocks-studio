@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
-import { choosePalette, paletteBlock, paletteTree } from './palette-page';
+import { choosePalette, paletteBlock } from './palette-page';
 import { bodyOf, middleOf } from './pointer-page';
 import { openPalettes } from './phone-page';
 import { TABLET, fingerDrag, fingerTap } from './touch-page';
@@ -130,11 +130,15 @@ test.describe('on a tablet, where the palette stays open', () => {
     await fingerDrag(
       page,
       await middleOf(paletteBlock(page, 'start')),
-      await inWorkspace(page, { x: 300, y: 200 }),
+      await inWorkspace(page, { x: 120, y: 200 }),
     );
     await expect(workspaceBlocks(page)).toHaveCount(1);
 
-    await fingerDrag(page, await bodyOf(startBlock(page)), await middleOf(paletteTree(page)));
+    await fingerDrag(
+      page,
+      await bodyOf(startBlock(page)),
+      await middleOf(paletteBlock(page, 'start')),
+    );
 
     await expect(workspaceBlocks(page)).toHaveCount(0);
   });

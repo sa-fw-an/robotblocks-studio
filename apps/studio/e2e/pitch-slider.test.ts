@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openTool } from './tool-page';
-import { workspaceBlocks } from './workspace-page';
+import { workspace } from './workspace-page';
 
 test('a recorded drag of the Pitch slider becomes a glide of notes', async ({ page }) => {
   const tool = await openTool(page, 'Pitch slider');
@@ -19,6 +19,6 @@ test('a recorded drag of the Pitch slider becomes a glide of notes', async ({ pa
   await tool.getByRole('button', { name: 'Stop recording' }).click();
   await tool.getByRole('button', { name: 'Make blocks' }).click();
 
-  await expect(workspaceBlocks(page).filter({ hasText: 'glide' }).first()).toBeVisible();
+  await expect(workspace(page).getByRole('treeitem', { name: /^glide/ })).toBeVisible();
   await expect(tool.getByRole('button', { name: 'Update blocks' })).toBeVisible();
 });
