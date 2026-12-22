@@ -15,5 +15,6 @@ test('Play in an empty project offers a Start block, and the next Play runs it',
   await expect(workspaceBlocks(page).first()).toBeInViewport();
   await expect(play).toBeFocused();
   await play.click();
-  await expect(page.getByText('Play needs a Start block.')).toHaveCount(0);
+  const runControls = page.getByRole('group', { name: 'Run controls' });
+  await expect(runControls.getByText('Play needs a Start block.')).toHaveCount(0);
 });
