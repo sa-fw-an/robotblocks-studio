@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloques",
+    "blocksHidden": "Bloques ocultos",
+    "blocksShown": "Bloques visibles",
     "emptyWorkspace": "Bloques, vacío",
     "stack": "Pila {number}",
     "nameWithValues": "{label} {values}",
@@ -122,6 +124,11 @@
     "pageTitle": "{title} – RobotBlocks Studio",
     "projectNotHere": "Ese proyecto no está en este navegador. Los proyectos se quedan en el navegador donde se crearon.",
     "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
+    "errorDetails": {
+      "copy": "Copiar detalles del error",
+      "copied": "Detalles del error copiados. No llevan nada de tu proyecto.",
+      "notCopied": "No se pudieron copiar los detalles del error. El navegador lo impidió."
+    },
     "languageName": "Español",
     "direction": "ltr",
     "paletteWidth": "Ancho de la barra de paletas",
@@ -439,6 +446,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Ocultar o mostrar el panel lateral"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Ocultar o mostrar los bloques"
+        },
         "help": {
           "keys": "?",
           "action": "Ayuda del bloque con el foco"
@@ -574,7 +585,17 @@
     "untitled": "Sin nombre",
     "projectName": "Nombre del proyecto",
     "noProjects": "Todavía no hay proyectos. Crea uno nuevo para empezar.",
-    "deleteQuestion": "¿Borrar este proyecto? No se puede deshacer.",
+    "deleteQuestion": "¿Borrar este proyecto? Durante {days} días puedes recuperarlo en Borrados hace poco, dentro de Mis proyectos.",
+    "recentlyDeleted": {
+      "title": "Borrados hace poco",
+      "help": "Un proyecto borrado espera aquí {days} días, con todo lo que tiene. Después se borra para siempre.",
+      "none": "No hay nada esperando aquí.",
+      "restore": "Recuperar",
+      "deleteForever": "Borrar para siempre",
+      "deleteForeverQuestion": "¿Borrar este proyecto para siempre? No se puede deshacer.",
+      "moved": "{title} está ahora en Borrados hace poco.",
+      "restored": "{title} ha vuelto a Mis proyectos."
+    },
     "exportAll": "Exportar todo",
     "importBackup": "Importar copia de seguridad…",
     "backupFileName": "robotblocks-copia.zip",
@@ -653,6 +674,8 @@
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
     "select": "Seleccionar bloques",
+    "hideBlocks": "Ocultar bloques",
+    "showBlocks": "Mostrar bloques",
     "blockMenu": "Menú del bloque",
     "workspaceMenu": "Menú del área de trabajo",
     "help": "Ayuda",

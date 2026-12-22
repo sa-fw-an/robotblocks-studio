@@ -110,3 +110,16 @@ test('a damaged kept item is left out, and the good ones still load', async () =
     'b1',
   ]);
 });
+
+test('the trash keeps the last 100 deletes, and the oldest drops off', async () => {
+  const started = await startWithTrash();
+
+  for (let number = 0; number <= 100; number++) {
+    putInTrash(started.trash, trashItem(`b${String(number)}`));
+  }
+
+  const { items } = started.trash.getState();
+  expect(items).toHaveLength(100);
+  expect(items[0]?.top).toBe('b100');
+  expect(items.at(-1)?.top).toBe('b1');
+});

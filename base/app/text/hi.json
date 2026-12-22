@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ब्लॉक",
+    "blocksHidden": "ब्लॉक छिपे हैं",
+    "blocksShown": "ब्लॉक दिख रहे हैं",
     "emptyWorkspace": "ब्लॉक, खाली",
     "stack": "स्टैक {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "कुछ गड़बड़ हो गई। अगर ऐसा बार-बार हो, तो पेज दोबारा लोड करें।",
+    "errorDetails": {
+      "copy": "गड़बड़ी का ब्योरा नक़ल करें",
+      "copied": "गड़बड़ी का ब्योरा नक़ल हो गया। इसमें आपके प्रोजेक्ट का कुछ नहीं है।",
+      "notCopied": "गड़बड़ी का ब्योरा नक़ल नहीं हो सका। ब्राउज़र ने रोक दिया।"
+    },
     "spaces": {
       "toolbar": "उपकरण पट्टी",
       "palettes": "पैलेट",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "साइड पैनल छिपाएं या दिखाएं"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ब्लॉक छिपाएं या दिखाएं"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "बिना नाम",
     "projectName": "प्रोजेक्ट का नाम",
     "noProjects": "अभी कोई प्रोजेक्ट नहीं। शुरू करने के लिए एक नया बनाएं।",
-    "deleteQuestion": "यह प्रोजेक्ट हटाएं? यह वापस नहीं होगा।",
+    "deleteQuestion": "यह प्रोजेक्ट हटाएं? {days} दिन तक आप इसे मेरे प्रोजेक्ट में हाल में हटाए गए से वापस ला सकते हैं।",
+    "recentlyDeleted": {
+      "title": "हाल में हटाए गए",
+      "help": "हटाया गया प्रोजेक्ट अपनी हर चीज़ के साथ {days} दिन यहां रहता है। फिर हमेशा के लिए हट जाता है।",
+      "none": "यहां कुछ नहीं है।",
+      "restore": "वापस लाएं",
+      "deleteForever": "हमेशा के लिए हटाएं",
+      "deleteForeverQuestion": "यह प्रोजेक्ट हमेशा के लिए हटाएं? यह वापस नहीं होगा।",
+      "moved": "{title} अब हाल में हटाए गए में है।",
+      "restored": "{title} मेरे प्रोजेक्ट में वापस आ गया।"
+    },
     "exportAll": "सब एक्सपोर्ट करें",
     "importBackup": "बैकअप लाएं…",
     "backupFileName": "robotblocks-बैकअप.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "ज़ूम इन",
     "zoomOut": "ज़ूम आउट",
     "select": "ब्लॉक चुनें",
+    "hideBlocks": "ब्लॉक छिपाएं",
+    "showBlocks": "ब्लॉक दिखाएं",
     "blockMenu": "ब्लॉक मेन्यू",
     "workspaceMenu": "कार्यस्थान मेन्यू",
     "help": "मदद",

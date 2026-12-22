@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blocchi",
+    "blocksHidden": "Blocchi nascosti",
+    "blocksShown": "Blocchi visibili",
     "emptyWorkspace": "Blocchi, vuoto",
     "stack": "Pila {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Qualcosa è andato storto. Se succede ancora, ricarica la pagina.",
+    "errorDetails": {
+      "copy": "Copia i dettagli dell'errore",
+      "copied": "Dettagli dell'errore copiati. Non contengono nulla del tuo progetto.",
+      "notCopied": "Non è stato possibile copiare i dettagli dell'errore. Il browser lo ha bloccato."
+    },
     "spaces": {
       "toolbar": "Barra degli strumenti",
       "palettes": "Tavolozze",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Nascondi o mostra il pannello laterale"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Nascondi o mostra i blocchi"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "Senza nome",
     "projectName": "Nome del progetto",
     "noProjects": "Ancora nessun progetto. Creane uno nuovo per cominciare.",
-    "deleteQuestion": "Eliminare questo progetto? Non si può annullare.",
+    "deleteQuestion": "Eliminare questo progetto? Per {days} giorni puoi riprenderlo da Eliminati di recente, in I miei progetti.",
+    "recentlyDeleted": {
+      "title": "Eliminati di recente",
+      "help": "Un progetto eliminato aspetta qui {days} giorni, con tutto quello che contiene. Poi sparisce per sempre.",
+      "none": "Qui non aspetta niente.",
+      "restore": "Ripristina",
+      "deleteForever": "Elimina per sempre",
+      "deleteForeverQuestion": "Eliminare questo progetto per sempre? Non si può annullare.",
+      "moved": "{title} ora è in Eliminati di recente.",
+      "restored": "{title} è tornato in I miei progetti."
+    },
     "exportAll": "Esporta tutto",
     "importBackup": "Importa un backup…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "Ingrandisci",
     "zoomOut": "Rimpicciolisci",
     "select": "Seleziona blocchi",
+    "hideBlocks": "Nascondi blocchi",
+    "showBlocks": "Mostra blocchi",
     "blockMenu": "Menu del blocco",
     "workspaceMenu": "Menu dello spazio di lavoro",
     "help": "Aiuto",

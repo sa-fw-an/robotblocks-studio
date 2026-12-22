@@ -60,7 +60,8 @@
     "slots": {
       "color": "colour"
     },
-    "help": "Fills the stage behind the drawing with a colour."
+    "help": "Fills the stage behind the drawing with a colour.",
+    "searchWords": "color, paper, backdrop"
   },
   "show-grid": {
     "label": "show grid",
@@ -73,7 +74,8 @@
       "cartesian": "Cartesian",
       "polar": "polar",
       "cartesian-polar": "Cartesian and polar"
-    }
+    },
+    "searchWords": "graph, axes, lines"
   },
   "scroll": {
     "label": "scroll",
@@ -81,7 +83,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Moves the view across the stage by x and y, so you see a different part of the drawing."
+    "help": "Moves the view across the stage by x and y, so you see a different part of the drawing.",
+    "searchWords": "move, view"
   },
   "left": {
     "label": "left",
@@ -101,11 +104,13 @@
   },
   "width": {
     "label": "width",
-    "help": "How wide the stage is, from the left edge to the right edge."
+    "help": "How wide the stage is, from the left edge to the right edge.",
+    "searchWords": "size, screen"
   },
   "height": {
     "label": "height",
-    "help": "How tall the stage is, from the bottom edge to the top edge."
+    "help": "How tall the stage is, from the bottom edge to the top edge.",
+    "searchWords": "size, screen, tall"
   },
   "fixed-color": {
     "label": "colour",

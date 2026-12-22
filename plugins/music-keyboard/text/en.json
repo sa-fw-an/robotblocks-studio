@@ -3,7 +3,8 @@
   "description": "Play notes on piano keys, on the computer keys or on a MIDI keyboard, and record them into note blocks.",
   "music-keyboard": {
     "label": "music keyboard",
-    "help": "Click to open the Music keyboard: play notes and record them into note blocks."
+    "help": "Click to open the Music keyboard: play notes and record them into note blocks.",
+    "searchWords": "piano, keys, play"
   },
   "play": "Play",
   "stop": "Stop",

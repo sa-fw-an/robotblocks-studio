@@ -1,11 +1,12 @@
 import { useMemo } from 'react';
 import { useStore } from 'zustand';
+import type { TemplateBlock } from '@rbs/plugin-api';
 import { templateTextKey } from '../palette-list';
 import type { BlockEditor } from './block-editor';
 import type { StackLayout } from './layout-types';
-import { boxWords, PaletteFrame, PaletteRow } from './palette-blocks';
+import { boxWords, PaletteFrame, PaletteRow, stackWords } from './palette-blocks';
 import type { PaletteRowPlace } from './palette-blocks';
-import { templateToMoving } from './template-blocks';
+import { stackToMoving, templateToMoving } from './template-blocks';
 
 // The template's words, then each block it drops in: what a screen reader reads for the picture.
 function templateName(words: string, layout: StackLayout): string {
@@ -39,6 +40,28 @@ export function PaletteTemplate(props: PaletteRowPlace & { fullName: string }) {
       </span>
       <PaletteFrame layout={layout} scale={scale} />
       <span className="rbs-palette-name">{templateName(words, layout)}</span>
+    </PaletteRow>
+  );
+}
+
+/** One project template in the palette tree, like "do jump": just the stack it drops in, with no words over it. */
+export function ProjectTemplateRow(props: PaletteRowPlace & { block: TemplateBlock }) {
+  const { editor, block } = props;
+  const makeMoving = () => stackToMoving(editor.registry, editor.source.read(), block);
+  const scale = useStore(editor.workspace, (state) => state.blockScale);
+  const layout = useMemo(() => {
+    const moving = makeMoving();
+    return moving === undefined ? undefined : editor.layoutMoving(editor.source.read(), moving);
+  }, [editor, block]);
+  if (layout === undefined) return null;
+  return (
+    <PaletteRow
+      {...props}
+      makeMoving={makeMoving}
+      adding={{ kind: 'projectTemplate', fullName: block.name, block }}
+    >
+      <PaletteFrame layout={layout} scale={scale} />
+      <span className="rbs-palette-name">{stackWords(layout)}</span>
     </PaletteRow>
   );
 }

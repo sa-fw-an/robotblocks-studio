@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "ブロック",
+    "blocksHidden": "ブロックを かくしました",
+    "blocksShown": "ブロックを みせました",
     "emptyWorkspace": "ブロック、から",
     "stack": "かたまり {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "なにか うまく いきませんでした。なんども おきる ときは ページを よみこみなおしてね。",
+    "errorDetails": {
+      "copy": "エラーの くわしい ことを コピー",
+      "copied": "エラーの くわしい ことを コピーしました。プロジェクトの なかみは はいっていません。",
+      "notCopied": "コピーできませんでした。ブラウザーが とめました。"
+    },
     "languageName": "にほんご",
     "direction": "ltr",
     "paletteWidth": "パレット バーの はば",
@@ -373,6 +380,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "サイド パネルを かくす か だす"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "ブロックを かくす か みせる"
+        },
         "help": {
           "keys": "?",
           "action": "えらんで いる ブロックの せつめい"
@@ -573,7 +584,17 @@
     "untitled": "なまえ なし",
     "projectName": "プロジェクトの なまえ",
     "noProjects": "まだ プロジェクトが ありません。あたらしく つくって はじめよう。",
-    "deleteQuestion": "この プロジェクトを けしますか？ もとに もどせません。",
+    "deleteQuestion": "この プロジェクトを けしますか？ {days}にちの あいだは、じぶんの プロジェクトの「さいきん けしたもの」から もどせます。",
+    "recentlyDeleted": {
+      "title": "さいきん けしたもの",
+      "help": "けした プロジェクトは なかみごと {days}にち ここに のこります。そのあと ずっと きえます。",
+      "none": "ここには なにも ありません。",
+      "restore": "もとに もどす",
+      "deleteForever": "ずっと けす",
+      "deleteForeverQuestion": "この プロジェクトを ずっと けしますか？ もとに もどせません。",
+      "moved": "{title} は「さいきん けしたもの」に はいりました。",
+      "restored": "{title} が じぶんの プロジェクトに もどりました。"
+    },
     "exportAll": "ぜんぶ エクスポート",
     "importBackup": "バックアップを よみこむ…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "ズームイン",
     "zoomOut": "ズームアウト",
     "select": "ブロックを えらぶ",
+    "hideBlocks": "ブロックを かくす",
+    "showBlocks": "ブロックを みせる",
     "blockMenu": "ブロックの メニュー",
     "workspaceMenu": "ワークスペースの メニュー",
     "help": "せつめい",

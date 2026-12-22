@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloquenaka",
+    "blocksHidden": "Bloquenakax imantatawa",
+    "blocksShown": "Bloquenakax uñstiwa",
     "emptyWorkspace": "Bloquenaka, ch'usa",
     "stack": "Tama {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Kunas jan walt'iwa. Wasitat jan walt'ani ukhaxa, uka página wasitat apkatam.",
+    "errorDetails": {
+      "copy": "Pantjawi yatiyäw apaqaña",
+      "copied": "Pantjawi yatiyäwix apaqatawa. Proyectomat janiw kunas utjkiti.",
+      "notCopied": "Pantjawi yatiyäwix janiw apaqasiskänti. Navegadoraw jark'i."
+    },
     "languageName": "Aymar aru",
     "direction": "ltr",
     "paletteWidth": "Paleta barra lankhu",
@@ -373,6 +380,10 @@
           "keys": "Ctrl/Cmd+B",
           "action": "Thiyan panel imantaña jan ukax uñacht'ayaña"
         },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Bloquenak imantaña jan ukax uñacht'ayaña"
+        },
         "help": {
           "keys": "?",
           "action": "Ajllit bloquetak yanapa"
@@ -573,7 +584,17 @@
     "untitled": "Jan sutini",
     "projectName": "Proyecto suti",
     "noProjects": "Janïraw proyectonakax utjkiti. Qalltañatakix machaqa luram.",
-    "deleteQuestion": "Aka proyecto apsuñati? Akax janiw kutt'ayaskaspati.",
+    "deleteQuestion": "Aka proyecto apsuñati? {days} uruw Proyectonakaja ukan Jichhak apsutanak ukat kutt'ayasma.",
+    "recentlyDeleted": {
+      "title": "Jichhak apsutanak",
+      "help": "Apsuta proyectox akan {days} uru suyi, taqi kunapampi. Ukatx wiñayatakiw chhaqhi.",
+      "none": "Akan janiw kunas suykiti.",
+      "restore": "Kutt'ayaña",
+      "deleteForever": "Wiñayatak apsuña",
+      "deleteForeverQuestion": "Aka proyecto wiñayatak apsuñati? Akax janiw kutt'ayaskaspati.",
+      "moved": "{title} jichhax Jichhak apsutanak ukankiwa.",
+      "restored": "{title} Proyectonakaja ukar kutt'aniwa."
+    },
     "exportAll": "Taqi hurquña",
     "importBackup": "Backup apkataña…",
     "backupFileName": "robotblocks-backup.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "Jak'achaña",
     "zoomOut": "Jayachaña",
     "select": "Bloquenak ajlliña",
+    "hideBlocks": "Bloquenak imantaña",
+    "showBlocks": "Bloquenak uñacht'ayaña",
     "blockMenu": "Bloque menú",
     "workspaceMenu": "Irnaqañ chiqa menú",
     "help": "Yanapa",

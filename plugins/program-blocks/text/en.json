@@ -15,7 +15,8 @@
   "make-block": {
     "label": "make block",
     "slots": { "name": "name", "inputs": "input" },
-    "help": "Makes a new block and gives back its id. Try note with a pitch, an octave and a note value, like sol, 4, 4."
+    "help": "Makes a new block and gives back its id. Try note with a pitch, an octave and a note value, like sol, 4, 4.",
+    "searchWords": "new, create, code"
   },
   "connect-block": {
     "label": "connect blocks",
@@ -36,6 +37,7 @@
   "delete-block": {
     "label": "delete block",
     "slots": { "block": "block" },
-    "help": "Deletes the block with this id, and every block below it and inside it."
+    "help": "Deletes the block with this id, and every block below it and inside it.",
+    "searchWords": "remove, erase"
   }
 }

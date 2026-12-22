@@ -18,6 +18,7 @@ import {
   makeKeyboardParts,
   makeLanguageFiles,
   readBaseSettings,
+  useVisualFrames,
 } from '@rbs/app';
 import type {
   Announcer,
@@ -216,6 +217,7 @@ export function AppRoot({ parts }: { parts: AppParts }): ReactNode {
   const keyboard = useMemo(() => makeKeyboardParts(editor, parts.announcer), [editor, parts]);
   // Read here, above the keyboard layer, so a drop redraws the layer and the blocks together.
   const isDragging = useIsDragging(parts);
+  useVisualFrames(set.base.engine, parts.editorState.feedback);
   return (
     <>
       <LiveRegions announcer={parts.announcer} />

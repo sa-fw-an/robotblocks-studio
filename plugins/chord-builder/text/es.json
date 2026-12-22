@@ -9,7 +9,8 @@
     "slots": {
       "bars": "compases"
     },
-    "help": "Haz clic para abrir el constructor de acordes, con tantos compases, de 4 pulsos salvo que elijas 2, 3 o 6. Un bloque poner tonalidad dentro elige la tonalidad con la que empieza."
+    "help": "Haz clic para abrir el constructor de acordes, con tantos compases, de 4 pulsos salvo que elijas 2, 3 o 6. Un bloque poner tonalidad dentro elige la tonalidad con la que empieza.",
+    "searchWords": "armonía, acorde"
   },
   "play": "Tocar",
   "stop": "Parar",

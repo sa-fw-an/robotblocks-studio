@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Blöcke",
+    "blocksHidden": "Blöcke versteckt",
+    "blocksShown": "Blöcke sichtbar",
     "emptyWorkspace": "Blöcke, leer",
     "stack": "Blockstapel {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Etwas ist schiefgelaufen. Wenn das öfter passiert, lade die Seite neu.",
+    "errorDetails": {
+      "copy": "Fehlerdetails kopieren",
+      "copied": "Fehlerdetails kopiert. Aus deinem Projekt ist nichts dabei.",
+      "notCopied": "Die Fehlerdetails konnten nicht kopiert werden. Der Browser hat es verhindert."
+    },
     "spaces": {
       "toolbar": "Symbolleiste",
       "palettes": "Paletten",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Seitenleiste verstecken oder zeigen"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Blöcke verstecken oder zeigen"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "Ohne Namen",
     "projectName": "Projektname",
     "noProjects": "Noch keine Projekte. Mach ein neues, um anzufangen.",
-    "deleteQuestion": "Dieses Projekt löschen? Das kann nicht rückgängig gemacht werden.",
+    "deleteQuestion": "Dieses Projekt löschen? {days} Tage lang kannst du es unter „Zuletzt gelöscht“ in „Meine Projekte“ zurückholen.",
+    "recentlyDeleted": {
+      "title": "Zuletzt gelöscht",
+      "help": "Ein gelöschtes Projekt wartet hier {days} Tage, mit allem, was darin ist. Danach ist es für immer weg.",
+      "none": "Hier wartet nichts.",
+      "restore": "Wiederherstellen",
+      "deleteForever": "Für immer löschen",
+      "deleteForeverQuestion": "Dieses Projekt für immer löschen? Das kann nicht rückgängig gemacht werden.",
+      "moved": "{title} ist jetzt unter „Zuletzt gelöscht“.",
+      "restored": "{title} ist zurück in „Meine Projekte“."
+    },
     "exportAll": "Alle exportieren",
     "importBackup": "Sicherung importieren…",
     "backupFileName": "robotblocks-sicherung.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
     "select": "Blöcke auswählen",
+    "hideBlocks": "Blöcke verstecken",
+    "showBlocks": "Blöcke zeigen",
     "blockMenu": "Blockmenü",
     "workspaceMenu": "Menü des Arbeitsplatzes",
     "help": "Hilfe",

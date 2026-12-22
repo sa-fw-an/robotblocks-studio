@@ -3,7 +3,8 @@
   "description": "Mira el programa como partitura mientras suena: sus notas, tambores y movimientos de la tortuga en una sola línea de tiempo.",
   "live-score": {
     "label": "partitura en vivo",
-    "help": "Haz clic para abrir la Partitura en vivo: las notas, los tambores y los movimientos de la tortuga del programa, dibujados como partitura mientras suena."
+    "help": "Haz clic para abrir la Partitura en vivo: las notas, los tambores y los movimientos de la tortuga del programa, dibujados como partitura mientras suena.",
+    "searchWords": "notación, pentagrama"
   },
   "empty": "Pulsa Reproducir para ver la partitura aquí.",
   "turtleNumber": "tortuga {number}",

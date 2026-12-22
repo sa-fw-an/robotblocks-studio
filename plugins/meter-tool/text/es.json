@@ -6,7 +6,8 @@
   },
   "meter": {
     "label": "compás",
-    "help": "Haz clic para abrir la herramienta Compás. Pon dentro un bloque poner compás para empezar desde su compás."
+    "help": "Haz clic para abrir la herramienta Compás. Pon dentro un bloque poner compás para empezar desde su compás.",
+    "searchWords": "métrica, pulsos"
   },
   "play": "Tocar",
   "stop": "Parar",

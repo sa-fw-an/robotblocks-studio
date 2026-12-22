@@ -3,7 +3,8 @@
   "description": "Toca notas en teclas de piano, en las teclas del ordenador o en un teclado MIDI, y grábalas en bloques nota.",
   "music-keyboard": {
     "label": "teclado musical",
-    "help": "Haz clic para abrir el Teclado musical: toca notas y grábalas en bloques nota."
+    "help": "Haz clic para abrir el Teclado musical: toca notas y grábalas en bloques nota.",
+    "searchWords": "piano, teclas, tocar"
   },
   "play": "Tocar",
   "stop": "Parar",

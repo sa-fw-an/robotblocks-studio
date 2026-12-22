@@ -306,3 +306,42 @@ test('an empty workspace offers no Tidy up, as there is nothing to tidy', async 
 
   expect(screen.queryByRole('menuitem', { name: 'Tidy up' })).toBeNull();
 });
+
+function openWorkspaceMenu(): void {
+  fireEvent.contextMenu(screen.getByRole('tree', { name: /^Blocks/ }), {
+    clientX: 300,
+    clientY: 300,
+  });
+}
+
+test('Select blocks in the workspace menu turns select mode on', async () => {
+  await mountEditor(project);
+  openWorkspaceMenu();
+
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Select blocks' }));
+
+  const button = screen.getByRole('button', { name: 'Select blocks' });
+  expect(button.getAttribute('aria-pressed')).toBe('true');
+});
+
+test('Search blocks in the workspace menu goes to the search box, and the closing menu leaves the focus there', async () => {
+  await mountEditor(project);
+  openWorkspaceMenu();
+
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Search blocks' }));
+
+  expect(document.activeElement).toBe(screen.getByRole('searchbox'));
+});
+
+test('Hide blocks in the workspace menu hides them, and then the menu only offers Show blocks', async () => {
+  const mounted = await mountEditor(project);
+  openWorkspaceMenu();
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Hide blocks' }));
+  expect(mounted.editor.workspace.getState().isHidingBlocks).toBe(true);
+
+  openWorkspaceMenu();
+  expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['Show blocks']);
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Show blocks' }));
+
+  expect(mounted.editor.workspace.getState().isHidingBlocks).toBe(false);
+});

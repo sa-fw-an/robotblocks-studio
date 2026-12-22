@@ -7,6 +7,7 @@
   "nothingPlayedYet": "No note has played yet in this run, so there is nothing to save.",
   "record-notation": {
     "label": "record notation",
-    "help": "Starts recording the notes this stack plays from here on, for the save blocks. Once a stack records, the save blocks write only recorded notes."
+    "help": "Starts recording the notes this stack plays from here on, for the save blocks. Once a stack records, the save blocks write only recorded notes.",
+    "searchWords": "sheet music, score, staff"
   }
 }

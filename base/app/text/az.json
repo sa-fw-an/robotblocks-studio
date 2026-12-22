@@ -27,6 +27,8 @@
   },
   "access": {
     "workspace": "Bloklar",
+    "blocksHidden": "Bloklar gizlidir",
+    "blocksShown": "Bloklar görünür",
     "emptyWorkspace": "Bloklar, boş",
     "stack": "Dəstə {number}",
     "nameWithValues": "{label} {values}",
@@ -121,6 +123,11 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "uncaughtFailure": "Nəsə səhv getdi. Bu təkrarlanarsa, səhifəni yenidən yüklə.",
+    "errorDetails": {
+      "copy": "Xəta təfərrüatını kopyala",
+      "copied": "Xəta təfərrüatı kopyalandı. İçində layihəndən heç nə yoxdur.",
+      "notCopied": "Xəta təfərrüatı kopyalanmadı. Brauzer buna icazə vermədi."
+    },
     "spaces": {
       "toolbar": "Alətlər paneli",
       "palettes": "Palitralar",
@@ -342,6 +349,10 @@
         "paletteBar": {
           "keys": "Ctrl/Cmd+B",
           "action": "Yan paneli gizlət və ya göstər"
+        },
+        "hideBlocks": {
+          "keys": "Alt+H",
+          "action": "Blokları gizlət və ya göstər"
         },
         "help": {
           "keys": "?",
@@ -573,7 +584,17 @@
     "untitled": "Adsız",
     "projectName": "Layihənin adı",
     "noProjects": "Hələ layihə yoxdur. Başlamaq üçün yenisini yarat.",
-    "deleteQuestion": "Bu layihə silinsin? Bunu geri qaytarmaq olmaz.",
+    "deleteQuestion": "Bu layihə silinsin? {days} gün ərzində onu Layihələrim bölməsindəki Bu yaxında silinənlərdən qaytara bilərsən.",
+    "recentlyDeleted": {
+      "title": "Bu yaxında silinənlər",
+      "help": "Silinən layihə içindəki hər şeylə birlikdə {days} gün burada gözləyir. Sonra həmişəlik silinir.",
+      "none": "Burada gözləyən yoxdur.",
+      "restore": "Bərpa et",
+      "deleteForever": "Həmişəlik sil",
+      "deleteForeverQuestion": "Bu layihə həmişəlik silinsin? Bunu geri qaytarmaq olmaz.",
+      "moved": "{title} indi Bu yaxında silinənlərdədir.",
+      "restored": "{title} Layihələrim bölməsinə qayıtdı."
+    },
     "exportAll": "Hamısını ixrac et",
     "importBackup": "Ehtiyat nüsxəni idxal et…",
     "backupFileName": "robotblocks-ehtiyat.zip",
@@ -652,6 +673,8 @@
     "zoomIn": "Yaxınlaşdır",
     "zoomOut": "Uzaqlaşdır",
     "select": "Blokları seç",
+    "hideBlocks": "Blokları gizlət",
+    "showBlocks": "Blokları göstər",
     "blockMenu": "Blok menyusu",
     "workspaceMenu": "İş sahəsi menyusu",
     "help": "Kömək",

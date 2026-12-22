@@ -94,9 +94,12 @@ export function OffScreenMarks({ editor }: { editor: BlockEditor }) {
   const project = useProject(editor.source);
   const camera = useStore(editor.workspace, (state) => state.camera);
   useRedrawOnResize();
-  const isDragging = useStore(editor.workspace, (state) => state.drag !== undefined);
+  const isOff = useStore(
+    editor.workspace,
+    (state) => state.drag !== undefined || state.isHidingBlocks,
+  );
   const rect = editor.elements.workspace?.getBoundingClientRect();
-  if (isDragging || rect === undefined) return null;
+  if (isOff || rect === undefined) return null;
   const marks = findOffScreenMarks(editor.layoutsFor(project), camera, rect);
   return marks.map((mark) => (
     <button

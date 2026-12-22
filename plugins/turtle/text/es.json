@@ -24,42 +24,50 @@
   "forward": {
     "label": "adelante",
     "slots": { "steps": "pasos" },
-    "help": "Mueve la tortuga hacia adelante. Con el lápiz abajo, dibuja una línea."
+    "help": "Mueve la tortuga hacia adelante. Con el lápiz abajo, dibuja una línea.",
+    "searchWords": "mover, avanzar, caminar, línea"
   },
   "back": {
     "label": "atrás",
     "slots": { "steps": "pasos" },
-    "help": "Mueve la tortuga hacia atrás, sin darse la vuelta. Con el lápiz abajo, dibuja una línea."
+    "help": "Mueve la tortuga hacia atrás, sin darse la vuelta. Con el lápiz abajo, dibuja una línea.",
+    "searchWords": "mover, retroceder, marcha atrás"
   },
   "left": {
     "label": "izquierda",
     "slots": { "degrees": "grados" },
-    "help": "Gira la tortuga a la izquierda tantos grados."
+    "help": "Gira la tortuga a la izquierda tantos grados.",
+    "searchWords": "girar, rotar, ángulo, vuelta"
   },
   "right": {
     "label": "derecha",
     "slots": { "degrees": "grados" },
-    "help": "Gira la tortuga a la derecha tantos grados."
+    "help": "Gira la tortuga a la derecha tantos grados.",
+    "searchWords": "girar, rotar, ángulo, vuelta"
   },
   "set-heading": {
     "label": "poner dirección",
     "slots": { "degrees": "grados" },
-    "help": "Gira la tortuga para que mire hacia aquí: 0 es arriba, 90 es derecha, 180 es abajo y 270 es izquierda."
+    "help": "Gira la tortuga para que mire hacia aquí: 0 es arriba, 90 es derecha, 180 es abajo y 270 es izquierda.",
+    "searchWords": "rumbo, ángulo, girar, apuntar"
   },
   "set-xy": {
     "label": "ir a xy",
     "slots": { "x": "x", "y": "y" },
-    "help": "Mueve la tortuga a este lugar del escenario. El centro es x 0, y 0."
+    "help": "Mueve la tortuga a este lugar del escenario. El centro es x 0, y 0.",
+    "searchWords": "mover, posición, lugar, coordenadas"
   },
   "arc": {
     "label": "arco",
     "slots": { "angle": "ángulo", "radius": "radio" },
-    "help": "Mueve la tortuga por una parte de un círculo. Un ángulo positivo curva a la derecha, uno negativo curva a la izquierda."
+    "help": "Mueve la tortuga por una parte de un círculo. Un ángulo positivo curva a la derecha, uno negativo curva a la izquierda.",
+    "searchWords": "círculo, curva, redondo"
   },
   "bezier": {
     "label": "bézier",
     "slots": { "x": "x", "y": "y" },
-    "help": "Dibuja una curva suave hasta este lugar, atraída por los puntos de control 1 y 2."
+    "help": "Dibuja una curva suave hasta este lugar, atraída por los puntos de control 1 y 2.",
+    "searchWords": "curva, suave"
   },
   "control-point-1": {
     "label": "punto de control 1",
@@ -73,13 +81,15 @@
   },
   "clear": {
     "label": "borrar",
-    "help": "Borra el dibujo de esta tortuga y la manda a casa con un lápiz nuevo. Los dibujos de las demás tortugas se quedan."
+    "help": "Borra el dibujo de esta tortuga y la manda a casa con un lápiz nuevo. Los dibujos de las demás tortugas se quedan.",
+    "searchWords": "limpiar, vaciar, reiniciar"
   },
   "wrap": {
     "label": "dar la vuelta",
     "slots": { "mode": "vuelta" },
     "options": { "on": "sí", "off": "no" },
-    "help": "Con la vuelta activada, una tortuga que sale por un borde del escenario vuelve a entrar por el otro lado, para los bloques de adentro."
+    "help": "Con la vuelta activada, una tortuga que sale por un borde del escenario vuelve a entrar por el otro lado, para los bloques de adentro.",
+    "searchWords": "borde, pantalla, alrededor"
   },
   "x": {
     "label": "x",
@@ -91,63 +101,76 @@
   },
   "heading": {
     "label": "dirección",
-    "help": "Da hacia dónde mira la tortuga, en grados: 0 es arriba y 90 es derecha."
+    "help": "Da hacia dónde mira la tortuga, en grados: 0 es arriba y 90 es derecha.",
+    "searchWords": "ángulo, rumbo"
   },
   "pen-up": {
     "label": "subir lápiz",
-    "help": "Levanta el lápiz, así la tortuga se mueve sin dibujar."
+    "help": "Levanta el lápiz, así la tortuga se mueve sin dibujar.",
+    "searchWords": "no dibujar, levantar"
   },
   "pen-down": {
     "label": "bajar lápiz",
-    "help": "Baja el lápiz, así la tortuga dibuja mientras se mueve."
+    "help": "Baja el lápiz, así la tortuga dibuja mientras se mueve.",
+    "searchWords": "dibujar, pintar"
   },
   "set-pen-size": {
     "label": "poner grosor",
     "slots": { "size": "grosor" },
-    "help": "Cambia qué tan grueso dibuja el lápiz."
+    "help": "Cambia qué tan grueso dibuja el lápiz.",
+    "searchWords": "ancho, línea, grueso, tamaño"
   },
   "set-color": {
     "label": "poner color",
     "slots": { "color": "color" },
-    "help": "Cambia el color del lápiz."
+    "help": "Cambia el color del lápiz.",
+    "searchWords": "pintar, lápiz, dibujar"
   },
   "set-hue": {
     "label": "poner tono",
     "slots": { "hue": "tono" },
-    "help": "Cambia el color del lápiz dando la vuelta a la rueda de colores, de 0 a 100: 0 es rojo, 20 es amarillo, 40 es verde, 70 es azul y 90 es morado."
+    "help": "Cambia el color del lápiz dando la vuelta a la rueda de colores, de 0 a 100: 0 es rojo, 20 es amarillo, 40 es verde, 70 es azul y 90 es morado.",
+    "searchWords": "color, matiz, arcoíris"
   },
   "set-shade": {
     "label": "poner claridad",
     "slots": { "shade": "claridad" },
-    "help": "Cambia el color del lápiz de oscuro a claro: 0 es negro, 50 es el color mismo, 100 es blanco."
+    "help": "Cambia el color del lápiz de oscuro a claro: 0 es negro, 50 es el color mismo, 100 es blanco.",
+    "searchWords": "claro, oscuro, brillo"
   },
   "set-grey": {
     "label": "poner gris",
     "slots": { "grey": "gris" },
-    "help": "Cambia qué tan vivo es el color del lápiz: 0 es gris, 100 es color pleno."
+    "help": "Cambia qué tan vivo es el color del lápiz: 0 es gris, 100 es color pleno.",
+    "searchWords": "color, saturación"
   },
   "set-translucency": {
     "label": "poner transparencia",
     "slots": { "translucency": "transparencia" },
-    "help": "Cambia qué tan transparente es el lápiz: 0 es sólido, 100 no se ve."
+    "help": "Cambia qué tan transparente es el lápiz: 0 es sólido, 100 no se ve.",
+    "searchWords": "transparente, opacidad"
   },
   "fill": {
     "label": "rellenar",
-    "help": "Rellena con el color del lápiz la figura que dibuja la tortuga con los bloques de adentro."
+    "help": "Rellena con el color del lápiz la figura que dibuja la tortuga con los bloques de adentro.",
+    "searchWords": "pintar, forma, sólido"
   },
   "hollow-line": {
     "label": "línea hueca",
-    "help": "Dibuja líneas huecas por dentro, para los bloques de adentro."
+    "help": "Dibuja líneas huecas por dentro, para los bloques de adentro.",
+    "searchWords": "contorno, vacía"
   },
   "set-font": {
     "label": "poner letra",
     "slots": { "font": "letra" },
-    "help": "Cambia el tipo de letra que usa 'escribir'."
+    "help": "Cambia el tipo de letra que usa 'escribir'.",
+    "searchWords": "texto, tipografía, fuente"
   },
   "write": {
     "label": "escribir",
     "slots": { "text": "texto", "size": "tamaño" },
-    "help": "Escribe texto en el escenario donde está la tortuga, mirando hacia donde mira la tortuga."
+    "help": "Escribe texto en el escenario donde está la tortuga, mirando hacia donde mira la tortuga.",
+    "searchWords": "texto, palabras, etiqueta"
   },
   "color": {
     "label": "color",

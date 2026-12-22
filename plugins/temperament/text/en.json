@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "temperament",
-    "help": "Click to open the Temperament tool. Put a set temperament block inside to start from its tuning."
+    "help": "Click to open the Temperament tool. Put a set temperament block inside to start from its tuning.",
+    "searchWords": "tuning, intonation"
   },
   "tuning": "Temperament",
   "base": "Base pitch",

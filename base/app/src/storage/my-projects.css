@@ -64,6 +64,24 @@
   gap: 0.375rem;
 }
 
+/* The deleted projects, folded away under the list. */
+.rbs-recently-deleted summary {
+  width: fit-content;
+  padding-block: 0.75rem;
+  cursor: pointer;
+}
+
+.rbs-recently-deleted summary:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+.rbs-recently-deleted > p {
+  margin: 0 0 0.75rem;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
 /* Renaming takes the row's whole width under the title. */
 .rbs-project-change {
   flex-basis: 100%;

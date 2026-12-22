@@ -101,7 +101,8 @@ test('delete asks first, and Cancel keeps the project', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled project' }));
   const question = screen.getByRole('alertdialog', {
     name: 'Untitled project',
-    description: "Delete this project? This can't be undone.",
+    description:
+      'Delete this project? For 30 days you can get it back from Recently deleted in My Projects.',
   });
   fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }));
 
@@ -214,4 +215,57 @@ test('a file opened from My Projects goes into the open project, so no second ca
     expect(storage.currentProject().title).toBe('Waves');
   });
   expect(await storage.listProjects()).toHaveLength(1);
+});
+
+async function deleteTheProject(): Promise<void> {
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled project' }));
+  const question = screen.getByRole('alertdialog');
+  fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
+  await screen.findByRole('button', { name: 'Restore Untitled project' });
+}
+
+// The project gets a block, as one with nothing in it is not worth restoring.
+async function showOneWithBlocks() {
+  const shown = await showMyProjects();
+  shown.program.apply(addSwim('b1'));
+  await shown.storage.flush();
+  return shown;
+}
+
+test('a deleted project waits in Recently deleted, and Restore puts it back in the list', async () => {
+  const { program, storage, announcer } = await showOneWithBlocks();
+  const { id } = program.read();
+  await deleteTheProject();
+  expect(announcer.read().polite).toBe('Untitled project is now in Recently deleted.');
+
+  fireEvent.click(screen.getByText('Recently deleted'));
+  fireEvent.click(screen.getByRole('button', { name: 'Restore Untitled project' }));
+
+  expect(await screen.findByText('Nothing is waiting here.')).toBeDefined();
+  expect((await storage.listProjects()).map((project) => project.id)).toContain(id);
+  await waitFor(() => {
+    expect(document.activeElement).toBe(screen.getByText('Recently deleted'));
+  });
+});
+
+test('Delete forever asks first, then the project is gone for good', async () => {
+  const { program, storage } = await showOneWithBlocks();
+  const { id } = program.read();
+  await deleteTheProject();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Delete forever Untitled project' }));
+  const question = screen.getByRole('alertdialog');
+  expect(await storage.listDeletedProjects()).toHaveLength(1);
+  fireEvent.click(within(question).getByRole('button', { name: 'Delete forever' }));
+
+  await waitFor(async () => {
+    expect(await storage.listDeletedProjects()).toEqual([]);
+  });
+  expect(await storage.readStoredProject(id)).toBeUndefined();
+});
+
+test('with no deleted projects there is no Recently deleted', async () => {
+  await showMyProjects();
+
+  expect(screen.queryByText('Recently deleted')).toBeNull();
 });

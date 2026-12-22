@@ -42,6 +42,20 @@
   transform-origin: 0 0;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .rbs-world {
+    transition:
+      opacity var(--rbs-motion-normal) var(--rbs-ease-out),
+      visibility var(--rbs-motion-normal);
+  }
+}
+
+/* Hidden blocks keep their places, but no pointer, key or screen reader reaches them. */
+.rbs-editor-workspace[data-blocks-hidden] .rbs-world {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .rbs-stack {
   position: absolute;
 }
