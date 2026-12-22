@@ -581,7 +581,17 @@
     "untitled": "Héra’ỹva",
     "projectName": "Proyecto réra",
     "noProjects": "Ndaipóri gueteri proyecto. Ejapo peteĩ pyahu eñepyrũ hag̃ua.",
-    "deleteQuestion": "Rembogue ko proyecto? Ndaikatumo’ãi oñembojevy.",
+    "deleteQuestion": "Rembogue ko proyecto? {days} ára aja ikatu reguerujey Oñembogue ramóva-gui, Che Proyecto-kuérape.",
+    "recentlyDeleted": {
+      "title": "Oñembogue ramóva",
+      "help": "Peteĩ proyecto oñembogueva oha'arõ ko'ápe {days} ára, opa mba'e orekóva reheve. Upéi oñembogue opa ára g̃uarã.",
+      "none": "Ndaipóri mba'eve ko'ápe.",
+      "restore": "Egueru jey",
+      "deleteForever": "Embogue opa ára g̃uarã",
+      "deleteForeverQuestion": "Rembogue ko proyecto opa ára g̃uarã? Ndaikatumo’ãi oñembojevy.",
+      "moved": "{title} oĩ ko'ág̃a Oñembogue ramóvape.",
+      "restored": "{title} oujey Che Proyecto-kuérape."
+    },
     "exportAll": "Eguenohẽmba",
     "importBackup": "Egueru ñongatu jey…",
     "backupFileName": "robotblocks-backup.zip",

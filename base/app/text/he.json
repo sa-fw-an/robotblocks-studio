@@ -581,7 +581,17 @@
     "untitled": "ללא שם",
     "projectName": "שם הפרויקט",
     "noProjects": "עדיין אין פרויקטים. צור פרויקט חדש כדי להתחיל.",
-    "deleteQuestion": "למחוק את הפרויקט הזה? אי אפשר לבטל את זה.",
+    "deleteQuestion": "למחוק את הפרויקט הזה? במשך {days} ימים אפשר להחזיר אותו מ„נמחקו לאחרונה” שב„הפרויקטים שלי”.",
+    "recentlyDeleted": {
+      "title": "נמחקו לאחרונה",
+      "help": "פרויקט שנמחק מחכה כאן {days} ימים, עם כל מה שבו. אחר כך הוא נמחק לתמיד.",
+      "none": "שום דבר לא מחכה כאן.",
+      "restore": "שחזר",
+      "deleteForever": "מחק לתמיד",
+      "deleteForeverQuestion": "למחוק את הפרויקט הזה לתמיד? אי אפשר לבטל את זה.",
+      "moved": "{title} נמצא עכשיו ב„נמחקו לאחרונה”.",
+      "restored": "{title} חזר אל „הפרויקטים שלי”."
+    },
     "exportAll": "ייצא הכול",
     "importBackup": "ייבא גיבוי…",
     "backupFileName": "robotblocks-backup.zip",

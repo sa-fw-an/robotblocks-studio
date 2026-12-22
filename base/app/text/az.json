@@ -581,7 +581,17 @@
     "untitled": "Adsız",
     "projectName": "Layihənin adı",
     "noProjects": "Hələ layihə yoxdur. Başlamaq üçün yenisini yarat.",
-    "deleteQuestion": "Bu layihə silinsin? Bunu geri qaytarmaq olmaz.",
+    "deleteQuestion": "Bu layihə silinsin? {days} gün ərzində onu Layihələrim bölməsindəki Bu yaxında silinənlərdən qaytara bilərsən.",
+    "recentlyDeleted": {
+      "title": "Bu yaxında silinənlər",
+      "help": "Silinən layihə içindəki hər şeylə birlikdə {days} gün burada gözləyir. Sonra həmişəlik silinir.",
+      "none": "Burada gözləyən yoxdur.",
+      "restore": "Bərpa et",
+      "deleteForever": "Həmişəlik sil",
+      "deleteForeverQuestion": "Bu layihə həmişəlik silinsin? Bunu geri qaytarmaq olmaz.",
+      "moved": "{title} indi Bu yaxında silinənlərdədir.",
+      "restored": "{title} Layihələrim bölməsinə qayıtdı."
+    },
     "exportAll": "Hamısını ixrac et",
     "importBackup": "Ehtiyat nüsxəni idxal et…",
     "backupFileName": "robotblocks-ehtiyat.zip",

@@ -581,7 +581,17 @@
     "untitled": "Mana sutiyuq",
     "projectName": "Proyectopa sutin",
     "noProjects": "Manaraq proyectokuna kanchu. Qallarinaykipaq musuqta ruway.",
-    "deleteQuestion": "Kay proyectota chinkachinki? Kayqa mana paskakuyta atinchu.",
+    "deleteQuestion": "Kay proyectota chinkachinki? {days} p'unchaymi Mis proyectos ukhupi Kunallan chinkachisqamanta kutichimuyta atinki.",
+    "recentlyDeleted": {
+      "title": "Kunallan chinkachisqa",
+      "help": "Chinkachisqa proyectoqa kaypi {days} p'unchay suyan, tukuy imantin. Chaymanta wiñaypaq chinkan.",
+      "none": "Kaypiqa mana imapas suyanchu.",
+      "restore": "Kutichimuy",
+      "deleteForever": "Wiñaypaq borrar",
+      "deleteForeverQuestion": "Kay proyectota wiñaypaq chinkachinki? Kayqa mana paskakuyta atinchu.",
+      "moved": "{title} kunan Kunallan chinkachisqapi kachkan.",
+      "restored": "{title} Mis proyectosman kutimun."
+    },
     "exportAll": "Llapanta hawaman hurquy",
     "importBackup": "Waqaychasqa copiata apamuy…",
     "backupFileName": "robotblocks-copia.zip",

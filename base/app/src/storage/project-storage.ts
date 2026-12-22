@@ -23,6 +23,12 @@ import { mergeFromFile, mergeProject, mergeWithFiles } from './project-merge';
 import type { MergeParts } from './project-merge';
 import { isBlankProject } from './blank-project';
 import {
+  deleteOldDeletedProjects,
+  makeDeletedProjectActions,
+  moveToDeleted,
+} from './deleted-projects';
+import type { DeletedProjectActions } from './deleted-projects';
+import {
   fileHandleOf,
   fileNameFor,
   keepFileHandle,
@@ -46,14 +52,14 @@ export type ProjectStorageParts = {
   channelName: string;
   appVersion: string;
   onOpenElsewhere: (projectId: string) => void;
-  // A deleted project is told to plugins as `app.projectDeleted`.
+  // A project deleted for good is told to plugins as `app.projectDeleted`.
   messages: Pick<Kernel['messages'], 'send'>;
   // The plugins' keepers, asked for each time, as plugins come and go: they run before Replace.
   replaceKeepers: () => readonly ReplaceKeeper[];
 };
 
 /** Everything My Projects, the app menu and the update prompt need from browser storage. */
-export type ProjectStorage = {
+export type ProjectStorage = DeletedProjectActions & {
   appStorage: AppStorage;
   listProjects(): Promise<ProjectSummary[]>;
   /** Opens the last opened project, or a new one if none is stored. Call it once at start. */
@@ -62,6 +68,7 @@ export type ProjectStorage = {
   /** Opens a new blank project, unless the open project is blank already. */
   newProject(): Promise<void>;
   renameProject(id: string, title: string): Promise<void>;
+  /** Moves a project to the deleted ones, where it can be restored for 30 days. */
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   /** The open project's save file, the same bytes Save writes, for `api.files.saveFile`. */
@@ -91,8 +98,8 @@ export type ProjectStorage = {
   listUpgradeBackups(): Promise<Set<string>>;
   /** A project's backup from before its upgrade, as a save file to download. */
   upgradeBackupFile(id: string, untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
-  /** Deletes stored files nothing uses any more, if this is the only tab of the app. Call it once, after the last project opens. */
-  cleanUpUnusedFiles(): Promise<void>;
+  /** Deletes projects deleted long ago, then stored files nothing uses any more, if this is the only tab of the app. Call it once, after the last project opens. */
+  cleanUp(): Promise<void>;
   /** Hashes of the assets stored in this browser, for `pasteFragment`. */
   storedAssetHashes(): Promise<Set<string>>;
   /** Saves any waiting change now: before a reload or a plugin rebuild. */
@@ -164,8 +171,7 @@ async function deleteProject(running: Running, id: string): Promise<void> {
     // Leaving a blank project has deleted it already, and told the plugins.
     if (isBlankProject(open)) return;
   }
-  await store.deleteProject(running.database, id);
-  running.messages.send('app.projectDeleted', { id });
+  await moveToDeleted(running.database, id);
 }
 
 function saveFile(running: Running): Promise<Uint8Array> {
@@ -215,6 +221,13 @@ async function importBackupOver(
   const storedIds = await importBackup(running.database, bytes, choose);
   const openId = running.program.read().id;
   if (storedIds.includes(openId)) await openProject(running, openId);
+}
+
+async function cleanUp(running: Running): Promise<void> {
+  await deleteOldDeletedProjects(running);
+  await whenOnlyTab(running.channelName, () =>
+    deleteUnusedFiles(running.database, () => running.program.read()),
+  );
 }
 
 // The open project's waiting changes are saved first, so its stored copy is up to date.
@@ -275,12 +288,10 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     importBackup: (bytes, choose) => importBackupOver(running, bytes, choose),
     listUpgradeBackups: () => listUpgradeBackups(parts.database),
     upgradeBackupFile: (id, untitled) => upgradeBackupFile(parts.database, id, untitled),
-    cleanUpUnusedFiles: () =>
-      whenOnlyTab(parts.channelName, () =>
-        deleteUnusedFiles(parts.database, () => parts.program.read()),
-      ),
+    cleanUp: () => cleanUp(running),
     storedAssetHashes: () => listBlobHashes(parts.database),
     flush: () => autosave.flush(),
     ...makeStoredActions(running),
+    ...makeDeletedProjectActions(running),
   };
 }

@@ -581,7 +581,17 @@
     "untitled": "未命名",
     "projectName": "项目名称",
     "noProjects": "还没有项目。新建一个开始吧。",
-    "deleteQuestion": "删除这个项目吗？删除后不能恢复。",
+    "deleteQuestion": "删除这个项目吗？{days} 天内可以在“我的项目”的“最近删除”中找回。",
+    "recentlyDeleted": {
+      "title": "最近删除",
+      "help": "删除的项目会连同里面的一切在这里保留 {days} 天，之后就永久消失。",
+      "none": "这里没有项目。",
+      "restore": "恢复",
+      "deleteForever": "永久删除",
+      "deleteForeverQuestion": "要永久删除这个项目吗？删除后不能恢复。",
+      "moved": "{title} 已移到“最近删除”。",
+      "restored": "{title} 已回到“我的项目”。"
+    },
     "exportAll": "全部导出",
     "importBackup": "导入备份…",
     "backupFileName": "robotblocks-backup.zip",

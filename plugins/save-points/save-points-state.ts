@@ -95,7 +95,7 @@ export async function restoreFrom(
   return restoreSavePoint(state.api, saveFile);
 }
 
-// A deleted project's save points can never be restored, so they go too.
+// A project deleted for good can never be opened again, so its save points go too.
 async function forgetProject(state: SavePointsState, projectId: string): Promise<void> {
   try {
     await (await openStorage(state)).removeProject(projectId);
@@ -129,7 +129,7 @@ export function listenToSavePoints(state: SavePointsState, listener: () => void)
 }
 
 /** Starts the state for this plugin. Opening another project shows that project's save points in an open tool;
-    Replace keeps a save point of the old project first; deleting a project deletes its save points. */
+    Replace keeps a save point of the old project first; deleting a project for good deletes its save points. */
 export function startSavePointsState(api: PluginApi): void {
   const shown: ShownSavePoints = { status: 'loading', projectId: '', savePoints: [] };
   const state: SavePointsState = { api, storage: undefined, shown, listeners: new Set() };

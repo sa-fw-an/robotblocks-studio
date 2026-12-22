@@ -581,7 +581,17 @@
     "untitled": "이름 없음",
     "projectName": "프로젝트 이름",
     "noProjects": "아직 프로젝트가 없어요. 새로 하나 만들어 시작해 보세요.",
-    "deleteQuestion": "이 프로젝트를 지울까요? 되돌릴 수 없어요.",
+    "deleteQuestion": "이 프로젝트를 지울까요? {days}일 동안은 내 프로젝트의 최근에 지운 것에서 되살릴 수 있어요.",
+    "recentlyDeleted": {
+      "title": "최근에 지운 것",
+      "help": "지운 프로젝트는 안에 있는 것까지 모두 {days}일 동안 여기에 있어요. 그다음에는 완전히 지워져요.",
+      "none": "여기에는 아무것도 없어요.",
+      "restore": "되살리기",
+      "deleteForever": "완전히 지우기",
+      "deleteForeverQuestion": "이 프로젝트를 완전히 지울까요? 되돌릴 수 없어요.",
+      "moved": "{title}: 이제 최근에 지운 것에 있어요.",
+      "restored": "{title}: 내 프로젝트로 돌아왔어요."
+    },
     "exportAll": "모두 내보내기",
     "importBackup": "백업 가져오기…",
     "backupFileName": "robotblocks-backup.zip",

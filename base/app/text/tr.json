@@ -581,7 +581,17 @@
     "untitled": "Adsız",
     "projectName": "Proje adı",
     "noProjects": "Henüz proje yok. Başlamak için yeni bir tane yap.",
-    "deleteQuestion": "Bu proje silinsin mi? Bu geri alınamaz.",
+    "deleteQuestion": "Bu proje silinsin mi? {days} gün boyunca onu Projelerim içindeki Son silinenler bölümünden geri alabilirsin.",
+    "recentlyDeleted": {
+      "title": "Son silinenler",
+      "help": "Silinen bir proje, içindeki her şeyle {days} gün burada bekler. Sonra tamamen silinir.",
+      "none": "Burada bekleyen bir şey yok.",
+      "restore": "Geri yükle",
+      "deleteForever": "Tamamen sil",
+      "deleteForeverQuestion": "Bu proje tamamen silinsin mi? Bu geri alınamaz.",
+      "moved": "{title} şimdi Son silinenler içinde.",
+      "restored": "{title} Projelerim içine geri döndü."
+    },
     "exportAll": "Hepsini dışa aktar",
     "importBackup": "Yedeği içe aktar…",
     "backupFileName": "robotblocks-yedek.zip",
