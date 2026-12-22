@@ -178,7 +178,7 @@
     },
     "share": {
       "title": "Share it",
-      "text": "Press the project's name, then {window.projectMenu.export}. There you can make a picture, a sound or sheet music.\n{export-html.label} makes one page that plays your project in any browser. What is in the list depends on the plugins that are on."
+      "text": "Press the project's name, then {window.projectMenu.export}. There you can make a picture, a sound or sheet music. To save a sound with the microphone, the mouse or keys in it, press {export-wav.live.label} instead.\n{export-html.label} makes one page that plays your project in any browser. What is in the list depends on the plugins that are on."
     },
     "offline": {
       "title": "No internet?",
