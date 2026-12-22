@@ -9,7 +9,7 @@
     "help": "Haz clic para abrir el Deslizador de tono. Cada bloque de hercios que tenga dentro da un deslizador desde una octava por debajo de su frecuencia hasta una octava por encima."
   },
   "save": "Guardar como acción",
-  "hint": "Arrastra un deslizador o usa las flechas para moverte un semitono (Mayús para una octava).",
+  "hint": "Arrastra un deslizador o usa las flechas (Mayús: una octava).",
   "slider": "Deslizador {number}",
   "hertz": "{hertz} Hz",
   "moveUp": "Subir",
@@ -17,11 +17,30 @@
   "reset": "Restablecer",
   "actionName": "deslizador",
   "steps": {
-    "save": "Guardar los deslizadores como acción"
+    "save": "Guardar los deslizadores como acción",
+    "makeSlides": "Crear bloques de los deslizamientos grabados"
   },
   "toolDescription": "Desliza para encontrar cualquier altura",
   "play": "Tocar",
   "stop": "Parar",
   "playingStatus": "Tocando el deslizador {number}",
-  "made": "Acción del deslizador de tono creada. Deshacer la quita."
+  "made": "Acción del deslizador de tono creada. Deshacer la quita.",
+  "record": "Grabar",
+  "stopRecording": "Parar de grabar",
+  "recording": "Grabando. Arrastra un deslizador, y suéltalo para un silencio.",
+  "recorded": "Deslizamientos grabados",
+  "playRecording": "Tocar la grabación",
+  "playingRecording": "Tocando los deslizamientos grabados",
+  "makeBlocks": "Crear bloques",
+  "updateBlocks": "Actualizar bloques",
+  "deleteRecording": "Borrar",
+  "stepSize": "Tamaño del paso",
+  "stepSizes": {
+    "12": "Semitono",
+    "24": "Cuarto de tono",
+    "120": "10 centésimas",
+    "1200": "1 centésima"
+  },
+  "slidesMade": "Bloques de los deslizamientos creados. Deshacer los quita.",
+  "slidesUpdated": "Bloques de los deslizamientos actualizados. Deshacer lo revierte."
 }

@@ -21,6 +21,9 @@ import english from '../text/en.json' with { type: 'json' };
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  writtenOver: string[][];
+  // What the held tone did, in order, like `start 440`.
+  held: string[];
   played: Omit<NoteBooking, 'at'>[];
   kept: PlainValue[];
 };
@@ -65,19 +68,16 @@ function notInThisFake(): never {
 function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   return {
     listSetup: () => setup,
-    addStackStep: (_project, blocks, label) => {
+    // The blocks written last are still there, so the next press writes over them.
+    stillMade: () => (record.writtenOver.length === 0 ? [] : ['new1']),
+    writeAgainStep: (_project, { blocks, made, label }) => {
       record.written.push([...blocks]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      record.writtenOver.push([...made]);
+      return { step: { label, source: 'tool', changes: [], focus: [] }, made: ['new1'] };
     },
-    writeAgainStep: notInThisFake,
-    stillMade: notInThisFake,
     blocksToUpdate: notInThisFake,
-    addStacksStep: (_project, _stacks, label) => ({
-      label,
-      source: 'tool',
-      changes: [],
-      focus: [],
-    }),
+    addStackStep: notInThisFake,
+    addStacksStep: notInThisFake,
     addActionStep: (_project, { word, blocks }, label) => {
       record.written.push([
         { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
@@ -92,7 +92,10 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     ...makeToolWindowStandIn(),
     openedFrom: 'tool1',
     savedWork: saved,
-    saveWork: (value) => record.kept.push(value),
+    saveWork: (value, step) => {
+      record.kept.push(value);
+      if (step !== undefined) record.applied.push(step);
+    },
   };
 }
 
@@ -128,9 +131,15 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
   base.program = {
     ...base.program,
     read: () => PROJECT,
-    apply: (step) => record.applied.push(step),
   };
-  const sound: Pick<SoundService, 'playNow' | 'playPreview'> = {
+  const sound: Pick<
+    SoundService,
+    'load' | 'playNow' | 'playPreview' | 'holdNow' | 'bendNow' | 'releaseNow'
+  > = {
+    load: () => Promise.resolve({ failed: [] }),
+    holdNow: ({ hz }) => record.held.push(`start ${String(hz)}`),
+    bendNow: (_channel, hz) => record.held.push(`bend ${String(hz)}`),
+    releaseNow: () => record.held.push('end'),
     playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
     playPreview: (steps, showStep) => playInTime(record, steps, showStep),
   };
@@ -158,7 +167,14 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
 
 /** Shows the Pitch Slider with only its needs as stand-ins, opened from a tool block holding `setup`. */
 export async function showSlider(setup: FoundBlock[] = [], saved?: PlainValue) {
-  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
+  const record: ToolRecord = {
+    applied: [],
+    written: [],
+    writtenOver: [],
+    held: [],
+    played: [],
+    kept: [],
+  };
   const kernel = await startTool(setup, record);
   render(<SliderView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />);
   return record;
