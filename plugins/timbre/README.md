@@ -32,7 +32,11 @@ in its mouth:
   a vibrato. A vibrato rate of 1/16 wobbles 16 times a second, not in time
   with the tempo. The blocks inside an effect block's own mouth don't count.
 
-A slot holding a plugged block reads as its default: designs are read from the project, not run.
+A slot may hold a plugged block, like `divide`. The plugin works it out in a silent run of its own,
+apart from the program: after each change, and once more at Play (`plugged-values.ts`). An export
+uses what they last gave. So a
+variable that only the program sets gives nothing there, and the slot reads as its default, as it
+does with the `logic` plugin off. A value outside the slot's limits is kept to them.
 
 ## The instrument
 
@@ -52,7 +56,8 @@ the instrument to use with `set instrument`. Right after **Add a timbre block** 
 is made and that Undo takes it back, until the next change. The parts are the synth (four chips, plus that
 synth's own settings), the envelope (with a small drawing of its shape), the effects, the
 filters and the partials. Every change is one edit step with `source: 'tool'`, so one undo takes it back.
-Sliders change the project once, when the drag or key press ends. A setting whose block is
+A setting whose slot holds a
+plugged block shows its value and can't be moved. Sliders change the project once, when the drag or key press ends. A setting whose block is
 missing adds the block at the end of the timbre; choosing another synth swaps the synth block
 that counts.
 
@@ -66,6 +71,7 @@ Remove takes the block out.
 - `tools`: the Tool blocks palette for the `timbre` block.
 - `music`: the Tone palette for the synth-design blocks, and `set instrument`.
 - `sound`: plays the designed instruments.
+- `logic` (optional): works out the blocks plugged into a design's slots.
 
 ## Services it gives
 

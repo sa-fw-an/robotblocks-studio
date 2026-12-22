@@ -117,6 +117,7 @@
     "partials": "Partials",
     "addPartial": "Add a partial",
     "remove": "Remove",
+    "fromBlocks": "This comes from other blocks. Change it in the blocks.",
     "noTimbre": "This project has no timbre block yet.",
     "addTimbre": "Add a timbre block",
     "made": "Made a timbre block. Undo takes it back."

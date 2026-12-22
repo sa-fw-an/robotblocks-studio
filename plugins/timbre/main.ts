@@ -1,6 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
-import { forgetAddedDesigns, registerDesigns } from './register-designs';
+import { forgetAddedDesigns, registerDesigns, registerWorkedOutDesigns } from './register-designs';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 import { TimbreTool } from './tools/timbre-tool';
 import { adjustIncoming } from './incoming';
@@ -30,13 +30,17 @@ export default definePlugin({
     for (const message of ['program.opened', 'program.changed']) {
       api.messages.on(message, () => {
         registerDesigns(api);
+        void registerWorkedOutDesigns(api);
       });
     }
   },
   run: {
     // Each timbre's instrument is ready before run time 0, like any instrument the project names.
-    async prepare(api) {
-      const instruments = registerDesigns(api);
+    // Working out plugged blocks is a headless run itself, so a headless run uses what they last gave.
+    async prepare(api, run) {
+      const instruments = run.isHeadless
+        ? registerDesigns(api)
+        : await registerWorkedOutDesigns(api);
       await api.services.get<SoundService>('sound').load(instruments);
     },
   },

@@ -1,5 +1,5 @@
 import { createTestClock, runHeadless } from '@rbs/engine';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import type { InstrumentSource, NoteBooking, SoundService } from '../../../plugins/sound/services';
 import {
   addBlockStep,
@@ -41,7 +41,7 @@ function makeRecordingSound() {
   return { plugin, registered, notes };
 }
 
-async function startWithBell() {
+async function startWithBell(projectText = readTestFile('projects/timbre-bell.json')) {
   const recording = makeRecordingSound();
   const clock = createTestClock();
   const base = await startBase({
@@ -59,7 +59,7 @@ async function startWithBell() {
       throw error;
     },
   });
-  openProject(base, readTestFile('projects/timbre-bell.json'));
+  openProject(base, projectText);
   return { base, ...recording };
 }
 
@@ -123,5 +123,41 @@ test('a change made in the Timbre tool reaches the instrument before the next no
 
   expect(registered.get('timbre.bell')).toMatchObject({
     design: { synth: { kind: 'am', harmonicity: 1 } },
+  });
+});
+
+// The bell with these blocks added, and these values in its envelope.
+function bellWithEnvelope(slots: Record<string, unknown>, blocks: Record<string, unknown>): string {
+  const project = JSON.parse(readTestFile('projects/timbre-bell.json')) as {
+    blocks: Record<string, unknown>;
+  }; // The test's own file.
+  Object.assign(project.blocks, blocks, { t3: { name: 'timbre.envelope', slots } });
+  return JSON.stringify(project);
+}
+
+test('a block plugged into a timbre slot is worked out as the project opens', async () => {
+  const half = { v1: { name: 'logic.divide', slots: { left: 100, right: 2 } } };
+  const slots = { attack: { block: 'v1' }, decay: 20, sustain: 40, release: 30 };
+  const { registered } = await startWithBell(bellWithEnvelope(slots, half));
+
+  await vi.waitFor(() => {
+    expect(registered.get('timbre.bell')).toMatchObject({
+      design: { envelope: { attack: 0.5, decay: 0.2, sustain: 0.4, release: 0.3 } },
+    });
+  });
+});
+
+test('a plugged value is kept to the slot’s limits, and one that fails leaves the default', async () => {
+  const values = {
+    v1: { name: 'logic.plus', slots: { left: 100, right: 100 } },
+    v2: { name: 'logic.divide', slots: { left: 1, right: 0 } },
+  };
+  const slots = { attack: { block: 'v1' }, decay: { block: 'v2' }, sustain: 40, release: 30 };
+  const { registered } = await startWithBell(bellWithEnvelope(slots, values));
+
+  await vi.waitFor(() => {
+    expect(registered.get('timbre.bell')).toMatchObject({
+      design: { envelope: { attack: 1, decay: 0.5 } },
+    });
   });
 });

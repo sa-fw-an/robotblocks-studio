@@ -3,6 +3,8 @@ import type { SoundEffect, SynthDesign } from '../sound/services';
 import { FILTER_KINDS, ROLLOFFS, SYNTH_BLOCKS, WAVES } from './design-parts';
 import { effectStarts } from './effect-parts';
 import { findStackTops, listMouth } from './mouth-chain';
+import { fillPlugged } from './plugged-values';
+import type { PluggedValues } from './plugged-values';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 
 /** A timbre block's instrument: its full instrument name and its design. */
@@ -13,7 +15,7 @@ const PERCENT = 100;
 // A vibrato rate that isn't a usable note value wobbles as the starting rate of 1/16 does.
 const VIBRATO_HZ = 16;
 
-/** One slot of a block inside a timbre. A plugged block, or no saved value, reads as the block's default. */
+/** One slot of a block inside a timbre. A plugged block that gave nothing, or no saved value, reads as the block's default. */
 export function readSlot(block: ProjectBlock, slot: string): unknown {
   const saved = block.slots?.[slot];
   if (typeof saved === 'number' || typeof saved === 'string') return saved;
@@ -131,12 +133,12 @@ export function instrumentOf(timbre: ProjectBlock): string {
   return `timbre.${name.trim().toLowerCase().replaceAll(' ', '-')}`;
 }
 
-/** Every timbre block's instrument in the project, in stack order. */
-export function readDesigns(project: Project): NamedDesign[] {
+/** Every timbre block's instrument in the project, in stack order, with these values in its plugged slots. */
+export function readDesigns(project: Project, values: PluggedValues): NamedDesign[] {
   return findStackTops(project, 'timbre.timbre').flatMap((top) => {
     const timbre = project.blocks[top];
     if (timbre === undefined) return [];
-    const blocks = listMouth(project, top).map((link) => link.block);
+    const blocks = listMouth(project, top).map((link) => fillPlugged(link, values).block);
     return [{ instrument: instrumentOf(timbre), design: readDesign(blocks) }];
   });
 }
