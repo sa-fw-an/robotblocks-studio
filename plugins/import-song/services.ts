@@ -29,6 +29,8 @@ export type ImportedNote = {
   hairpin?: Hairpin;
   // How loud it plays, 0 to 100, from the file's dynamics marks. Without it, it plays at music's starting volume.
   volume?: number;
+  // The words sung on it: a line for each verse. A syllable whose word goes on in the next note ends with `-`.
+  lyrics?: string[];
 };
 
 /** One part of an imported song: it becomes one Start stack. */

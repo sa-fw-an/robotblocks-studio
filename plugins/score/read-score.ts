@@ -1,5 +1,6 @@
 import type { HeadlessRender, Project } from '@rbs/plugin-api';
 import type { StartingMusic } from '../music/services';
+import { findLyrics } from './lyrics';
 import { startOf } from './music-settings';
 import { drumPart, pitchedPart } from './parts';
 import type { NameOf, PartFrame } from './parts';
@@ -19,7 +20,7 @@ export function readScore(
   { nameOf, roundedLine }: ScoreWords,
 ): Score {
   const { a4 } = music;
-  const playedThreads = readPlayedThreads(render).map((thread) => ({
+  const playedThreads = readPlayedThreads(render, findLyrics(project)).map((thread) => ({
     thread,
     start: startOf(music, thread.notes),
   }));
