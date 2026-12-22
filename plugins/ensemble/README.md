@@ -22,8 +22,9 @@ Each start block is one turtle of the ensemble, named by its start block's name.
   never runs backwards, so a thread that is ahead carries on.
 - `set-thread-color` changes the colour of this turtle's shell, not its pen.
 - A finished thread's turtle and heap keep their last values, so reading them still works.
-- `thread-pitch`, `thread-notes-played` and `thread-note-value` read a running turtle's music through the `music` service. Music
-  memory ends with its thread, so a turtle that isn't running now stops them with a kind error.
+- `thread-pitch`, `thread-notes-played` and `thread-note-value` read a turtle's music through the
+  `music` service. A finished turtle gives its last values too; only one that hasn't started, like
+  a start block added while the program runs, stops them with a kind error.
 
 ## Needs
 
@@ -32,7 +33,7 @@ Each start block is one turtle of the ensemble, named by its start block's name.
   the turtle plugin off they stop with a kind error.
 - Optional `data`: `thread-heap` reads another turtle's heap through the `data` service.
 - Optional `music`: the blocks about music read another thread's music through the `music`
-  service (`readPlayed`). With music off they stop with a kind error.
+  service (`readPlayedByStack`). With music off they stop with a kind error.
 - Optional `stage`: the turtle service draws through the calling block's ctx, so ensemble must be
   allowed to reach the stage when it moves another turtle.
 

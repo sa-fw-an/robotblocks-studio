@@ -238,6 +238,8 @@ type MusicSharedMemory = {
   masterVolume: number;
   // The thread each `on-every-beat` helper reads the notes of, by the helper's thread id.
   beatHelperOwners: Record<string, ThreadId>;
+  // The music memory of the latest thread each stack ran as, kept once it ends, so it can still be read.
+  playedByStack: Record<BlockId, MusicThreadMemory>;
 };
 
 const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
@@ -298,7 +300,12 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     pitchBeforeLast: null,
   },
   // Made fresh on every Play, so the master tempo goes back to the setting.
-  shared: { masterTempo: [], masterVolume: LOUDEST_MASTER_VOLUME, beatHelperOwners: {} },
+  shared: {
+    masterTempo: [],
+    masterVolume: LOUDEST_MASTER_VOLUME,
+    beatHelperOwners: {},
+    playedByStack: {},
+  },
   copyFromStarter: [
     'tempo',
     'meter',

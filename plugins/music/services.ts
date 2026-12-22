@@ -1,4 +1,12 @@
-import type { BlockCtx, Change, Fraction, MayPause, Signal, ThreadId } from '@rbs/plugin-api';
+import type {
+  BlockCtx,
+  BlockId,
+  Change,
+  Fraction,
+  MayPause,
+  Signal,
+  ThreadId,
+} from '@rbs/plugin-api';
 
 /** What a thread has played so far, as the turtle pitch number, turtle notes played and turtle note value blocks read it. */
 export type PlayedSoFar = {
@@ -19,8 +27,10 @@ export type MusicService = {
   mapPitchesToDrum(ctx: BlockCtx, drum: string): MayPause<Signal | undefined>;
   /** From now on this thread plays this drum, by instrument name, at this volume (0 to 100) instead of the note's volume (`set-drum-volume`). */
   setDrumVolume(ctx: BlockCtx, drum: string, volume: number): void;
-  /** What another running thread has played so far, for ensemble's blocks. Undefined once that thread has ended. */
+  /** What a running thread has played so far, for turtle's `get-value`. Undefined once that thread has ended. */
   readPlayed(ctx: BlockCtx, thread: ThreadId): PlayedSoFar | undefined;
+  /** What the thread of this start stack has played, for ensemble's blocks: so far, or by its end once it has ended. Undefined if the stack hasn't run. */
+  readPlayedByStack(ctx: BlockCtx, stack: BlockId): PlayedSoFar | undefined;
   /** Whether this thread is muted, or silent because another Start is soloed, so another plugin's sound can keep quiet too. */
   isSilent(ctx: BlockCtx): boolean;
 };
