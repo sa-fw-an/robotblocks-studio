@@ -220,6 +220,26 @@
   border-radius: 0;
 }
 
+/* The narrowest phones leave out the title's arrow and the hairline after it, so a short name isn't cut. */
+@media (max-width: 379px) {
+  .rbs-window[data-phone-view] .rbs-title-name > .rbs-icon {
+    display: none;
+  }
+
+  .rbs-window[data-phone-view] .rbs-title {
+    padding-inline-end: 0;
+  }
+
+  .rbs-window[data-phone-view] .rbs-title-words {
+    padding-inline-end: 0;
+  }
+
+  .rbs-window[data-phone-view] .rbs-undo-redo {
+    padding-inline-start: 0;
+    border: none;
+  }
+}
+
 /* A phone held upright shows the search box and the sections' dropdown above the page; held sideways it keeps
    the two columns. */
 @media (max-width: 599px) {
@@ -229,7 +249,7 @@
     padding-block-end: 1rem;
     margin-block-end: 0;
     font-size: var(--rbs-text-sm);
-    line-height: 1.1;
+    line-height: 1rem;
   }
 
   .rbs-window[data-phone-view] .rbs-title-words {
