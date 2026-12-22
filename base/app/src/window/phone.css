@@ -175,8 +175,9 @@
   cursor: pointer;
 }
 
-/* The open view's icon sits on a soft accent tile; its words turn the text colour. */
-.rbs-phone-bar button[aria-selected='true'],
+/* The open view's icon sits on a soft accent tile; its words turn the text colour. While the palette drawer
+   covers the view, only Palettes looks open. */
+.rbs-phone-bar button[aria-expanded='false'] + [role='tablist'] > button[aria-selected='true'],
 .rbs-phone-bar button[aria-expanded='true'] {
   color: var(--ui-text);
   font-weight: var(--rbs-weight-strong);
@@ -188,7 +189,11 @@
   border-radius: var(--rbs-radius-control);
 }
 
-.rbs-phone-bar button[aria-selected='true'] .rbs-icon,
+.rbs-phone-bar
+  button[aria-expanded='false']
+  + [role='tablist']
+  > button[aria-selected='true']
+  .rbs-icon,
 .rbs-phone-bar button[aria-expanded='true'] .rbs-icon {
   background: var(--rbs-surface-selected);
   color: var(--ui-accent);
