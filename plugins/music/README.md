@@ -12,7 +12,7 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
   - Intervals: `set-key`, `movable-do`, `scalar-interval`.
 - **Blocks (Step 4, pitch and tuning):**
   - Pitch: `scale-degree`, `nth-modal-pitch`, `accidental`, `transpose`, `scalar-transpose`, `ratio-transpose`, `set-octave`, `invert`, `set-pitch-number-offset`, values `number-to-pitch`, `number-to-octave`, `y-to-pitch`, `pitch-to-hertz`, `delta-pitch`, `scalar-delta-pitch`, `consonant-step-up`, `consonant-step-down`.
-  - Intervals: `define-mode`, `semitone-interval`, `ratio-interval`, `chord`, `arpeggio`, `set-temperament`, values `doubly`, `interval-name`, `key`, `current-mode`, `mode-length`, `interval-number`, `current-interval`, `measure-semitones`, `measure-scalar`, `temperament-length`.
+  - Intervals: `define-mode`, `semitone-interval`, `ratio-interval`, `chord`, `arpeggio`, `define-chord`, `chord-note`, `set-temperament`, values `doubly`, `interval-name`, `key`, `current-mode`, `mode-length`, `interval-number`, `current-interval`, `measure-semitones`, `measure-scalar`, `temperament-length`.
   - Tone: `set-instrument`, `vibrato`. Ornament: `staccato`, `slur`.
   - Volume: `set-volume`, `crescendo`, `decrescendo`, `set-master-volume`.
 - **Blocks (Step 4, Rhythm, Ornament and Tone):**
@@ -27,6 +27,7 @@ Notes, rests, pitch, tempo, meter, key, instrument and volume. It keeps beats as
   - Pitch: value `random-solfege` (a random solfège name between two; sol to re goes on into the next octave).
   - Pitch: `show-staff` (staff grids: treble, grand staff, mezzo-soprano, alto, tenor, bass).
   - Meter: values `note-count` (how many notes an action plays, rests too) and `note-values-sum` (how long they last, in whole notes). Each runs the named action only to count (`count-notes.ts`): its notes are collected as inside a `tie` and never booked, so nothing sounds and the thread's time stays, and music's thread memory is put back afterwards. Blocks of other plugins inside still run for real: a turtle still moves and draws, a `print` still prints, a box still changes, and a `wait` still moves the thread's time.
+- **Your own chord:** `define-chord` collects the `chord-note` blocks inside it, by name; `chord` and `arpeggio` then play it by that name, `custom` unless changed (`chords.ts`). A chord note is scale steps above the root, which follow the key, then semitones above that; a `rest` between them is a silent turn in an arpeggio.
 - **Slot types:** `music.pitch` (the pitch wheel: name, sharp or flat, octave) and `music.note-value` (the note wheel: 1/1 to 1/64, plain, dotted or triplet).
 - **Value type:** `music.pitch`, saved as `{ name, octave }`, like `{ name: 'sol', octave: 4 }`.
 - **Settings:** tempo, meter, key (18 keys), mode (45 modes, from major to the pentatonics), instrument, pitch names (solfège, letters or East Indian), A4 tuning, movable do, temperament, custom temperament (ratios like `1/1 9/8 5/4`), custom octave (the ratio the custom temperament repeats at, `2/1` unless changed).

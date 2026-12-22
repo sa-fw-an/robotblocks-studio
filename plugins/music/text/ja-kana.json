@@ -55,7 +55,8 @@
     "seventh": "7どの おと",
     "down-third": "おんかいで3ど した",
     "down-sixth": "おんかいで6ど した",
-    "define-mode": "おんかいを ていぎ する"
+    "define-mode": "おんかいを ていぎ する",
+    "define-chord": "わおんを ていぎ する"
   },
   "errors": {
     "notNoteValue": "おんぷの あたいは 1/4 のような かず で ないと いけません。でも '{value}' でした。",
@@ -66,6 +67,7 @@
     "noAction": "'{name}' という アクションは ありません。",
     "notTemperament": "'{value}' は この ブロックで つかえる おんりつ では ありません。オリジナルの おんりつ には、「オリジナル おんりつ」の せっていに 1/1 9/8 5/4 のような ひが ひつようです。",
     "notChoice": "'{value}' は この ブロックの せんたくし では ありません。",
+    "noChord": "'{name}' という わおんは ありません。さきに「わおんを ていぎ する」で つくって ください。",
     "needsStage": "この ブロックには ステージ プラグインが ひつようです。せってい で オンに して ください。"
   },
   "settings": {
@@ -835,7 +837,8 @@
       "dominant-seventh": "ドミナント セブンス",
       "minor-major-seventh": "マイナー メジャー セブンス",
       "diminished-seventh": "げんしちのわおん（ディミニッシュ・セブンス）",
-      "half-diminished-seventh": "ハーフ ディミニッシュ"
+      "half-diminished-seventh": "ハーフ ディミニッシュ",
+      "custom": "オリジナル"
     }
   },
   "arpeggio": {
@@ -865,8 +868,24 @@
       "dominant-seventh": "ドミナント セブンス",
       "minor-major-seventh": "マイナー メジャー セブンス",
       "diminished-seventh": "げんしちのわおん（ディミニッシュ・セブンス）",
-      "half-diminished-seventh": "ハーフ ディミニッシュ"
+      "half-diminished-seventh": "ハーフ ディミニッシュ",
+      "custom": "オリジナル"
     }
+  },
+  "define-chord": {
+    "label": "わおんを ていぎ する",
+    "slots": {
+      "name": "なまえ"
+    },
+    "help": "なかの「わおんの おと」から、なまえを つけて わおんを つくります。その なまえを「わおん」や「アルペジオ」で つかいます。"
+  },
+  "chord-note": {
+    "label": "わおんの おと",
+    "slots": {
+      "steps": "おんかいの ステップ",
+      "semitones": "はんおん"
+    },
+    "help": "「わおんを ていぎ する」の なかで つかいます：わおんの おとの ひとつ です。ねもとの おとから、おんかいの ステップと はんおんの かずだけ うえの おと です。0 より ちいさいと したに なります。"
   },
   "doubly": {
     "label": "じゅう",

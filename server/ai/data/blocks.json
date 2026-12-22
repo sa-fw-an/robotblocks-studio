@@ -2678,6 +2678,26 @@
     "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
   },
   {
+    "name": "music.chord-note",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "chord note",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "steps",
+        "label": "scale steps"
+      },
+      {
+        "name": "semitones",
+        "label": "semitones"
+      }
+    ],
+    "mouths": [],
+    "help": "Inside define chord: one note of the chord, this many scale steps and semitones above its root, or below it when less than 0."
+  },
+  {
     "name": "music.chord",
     "plugin": "Music",
     "palette": "Intervals",
@@ -2834,6 +2854,27 @@
       }
     ],
     "help": "Each note inside is this much softer than the one before. Afterwards the volume goes back."
+  },
+  {
+    "name": "music.define-chord",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "define chord",
+    "shape": "holder",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "name",
+        "label": "name"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Makes a chord from the chord notes inside, by name. Use the name in chord or arpeggio."
   },
   {
     "name": "music.define-mode",

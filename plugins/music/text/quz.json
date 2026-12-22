@@ -835,7 +835,8 @@
       "dominant-seventh": "dominante 7 kaq",
       "minor-major-seventh": "sullk’a-kuraq 7 kaq",
       "diminished-seventh": "pisiyachisqa 7 kaq",
-      "half-diminished-seventh": "kuskan pisiyachisqa 7 kaq"
+      "half-diminished-seventh": "kuskan pisiyachisqa 7 kaq",
+      "custom": "runachasqa"
     }
   },
   "arpeggio": {
@@ -865,7 +866,8 @@
       "dominant-seventh": "dominante 7 kaq",
       "minor-major-seventh": "sullk’a-kuraq 7 kaq",
       "diminished-seventh": "pisiyachisqa 7 kaq",
-      "half-diminished-seventh": "kuskan pisiyachisqa 7 kaq"
+      "half-diminished-seventh": "kuskan pisiyachisqa 7 kaq",
+      "custom": "runachasqa"
     }
   },
   "doubly": {

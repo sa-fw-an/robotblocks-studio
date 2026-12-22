@@ -1,4 +1,5 @@
 import { defineBlock, makeFraction } from '@rbs/plugin-api';
+import { NEW_NAME_SLOT } from '../block-slots';
 import { edoStepsPerOctave } from '../edo-steps';
 import musicMemory from '../memory';
 import { tuningForBlock } from '../pitch-for-blocks';
@@ -18,7 +19,7 @@ export default defineBlock({
   name: 'define-mode',
   palette: 'intervals',
   shape: 'holder',
-  slots: { name: { type: 'text', default: 'custom', rules: { notEmpty: true } } },
+  slots: { name: NEW_NAME_SLOT },
   mouths: ['do'],
   // The pitches inside are collected, not played. `set-key` can then use the mode by its name.
   // In a temperament like `equal-19` the mode counts its steps, so pitch numbers 0 to 18 make 19 notes.

@@ -57,6 +57,13 @@ export const INSTRUMENT_SLOT = {
   default: INSTRUMENT_SETTING.default,
 } satisfies SlotDefinition;
 
+// What `define-mode` and `define-chord` call the thing they make, a choice `set-key` and `chord` already list.
+export const NEW_NAME_SLOT = {
+  type: 'text',
+  default: 'custom',
+  rules: { notEmpty: true },
+} satisfies SlotDefinition;
+
 export const ACTION_SLOT = {
   type: 'name',
   default: 'action',

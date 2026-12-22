@@ -55,7 +55,8 @@
     "seventh": "septième",
     "down-third": "tierce en bas",
     "down-sixth": "sixte en bas",
-    "define-mode": "définir un mode"
+    "define-mode": "définir un mode",
+    "define-chord": "créer un accord"
   },
   "errors": {
     "notNoteValue": "Une valeur de note doit être un nombre, comme 1/4, mais j'ai reçu '{value}'.",
@@ -66,6 +67,7 @@
     "noAction": "Il n'y a pas d'action nommée '{name}'.",
     "notTemperament": "'{value}' n'est pas un tempérament que ce bloc peut utiliser. Un tempérament personnalisé a besoin de ratios comme 1/1 9/8 5/4 dans le paramètre du tempérament personnalisé.",
     "notChoice": "'{value}' ne fait pas partie des choix de ce bloc.",
+    "noChord": "Il n'y a pas d'accord appelé '{name}'. Crée-le d'abord avec créer un accord.",
     "needsStage": "Ce bloc a besoin de l'extension Scène. Active-la dans les Paramètres."
   },
   "settings": {
@@ -835,7 +837,8 @@
       "dominant-seventh": "septième dominante",
       "minor-major-seventh": "septième mineure-majeure",
       "diminished-seventh": "septième diminuée",
-      "half-diminished-seventh": "septième demi-diminuée"
+      "half-diminished-seventh": "septième demi-diminuée",
+      "custom": "personnalisé"
     }
   },
   "arpeggio": {
@@ -865,8 +868,24 @@
       "dominant-seventh": "septième dominante",
       "minor-major-seventh": "septième mineure-majeure",
       "diminished-seventh": "septième diminuée",
-      "half-diminished-seventh": "septième demi-diminuée"
+      "half-diminished-seventh": "septième demi-diminuée",
+      "custom": "personnalisé"
     }
+  },
+  "define-chord": {
+    "label": "créer un accord",
+    "slots": {
+      "name": "nom"
+    },
+    "help": "Crée un accord à partir des notes d'accord à l'intérieur, avec un nom. Utilise ce nom dans accord ou arpège."
+  },
+  "chord-note": {
+    "label": "note d'accord",
+    "slots": {
+      "steps": "degrés de la gamme",
+      "semitones": "demi-tons"
+    },
+    "help": "Dans créer un accord : une note de l'accord, à ce nombre de degrés de la gamme et de demi-tons au-dessus de sa fondamentale, ou au-dessous si c'est moins de 0."
   },
   "doubly": {
     "label": "doublement",

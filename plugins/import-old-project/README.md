@@ -47,7 +47,8 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   placeholder). Also the interval blocks (`interval-blocks.ts`): "doubly" before an augmented or
   diminished interval name adds or takes away a semitone, as the old block did, and doubles
   anything else; an interval name in ratio interval plays its pure ratio, like 3/2 for a perfect 5;
-  invert's pitch from a name and an octave; and the two measure blocks, which measure from the first
+  a chord or arpeggio of the custom chord gets our `define-chord`, with its steps, just before it
+  (`custom-chord.ts`); invert's pitch from a name and an octave; and the two measure blocks, which measure from the first
   typed pitch inside to the last (anything else inside stays a placeholder). And the tool blocks
   (`tool-blocks.ts`, `media-blocks.ts`): temperament becomes our Temperament tool holding a set
   temperament of its name and its first pitch, and the sampler's custom sample becomes the sample

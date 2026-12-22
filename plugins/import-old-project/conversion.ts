@@ -3,8 +3,9 @@ import { SEE_THROUGH_BLOCKS } from './block-kinds';
 import type { KeptFiles } from './kept-files';
 import type { OldBlock } from './old-block';
 
-/** What one old block became: our block's id (none when it was left out), and the old dock of the block below it. */
-export type Made = { id: string | undefined; nextDock: number | null };
+/** What one old block became: our block's id (none when it was left out), and the old dock of the block below it.
+ * `firstId` is the top one when it became more than one block in a stack. */
+export type Made = { id: string | undefined; nextDock: number | null; firstId?: string };
 
 /** Turns one old block that needs more than a plain rule into ours. */
 export type SpecialRule = (conversion: Conversion, block: OldBlock) => Made;
