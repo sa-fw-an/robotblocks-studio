@@ -2,7 +2,7 @@
 
 .tour-slides.tour-welcome {
   inset: auto;
-  gap: 0.5rem;
+  gap: 0.25rem;
   width: min(23rem, calc(100vw - 24px));
   height: auto;
   max-height: calc(100dvh - 24px);
@@ -10,6 +10,11 @@
   padding: 0.5rem 0.75rem 0.75rem 1rem;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
+}
+
+/* The title goes up beside the Close button, so the card stays clear of the first blocks on a laptop. */
+.tour-welcome .tour-words {
+  margin-block-start: -0.75rem;
 }
 
 .tour-welcome .tour-words h3 {
