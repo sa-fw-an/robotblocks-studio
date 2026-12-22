@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react';
-import { makeBaseStandIns } from '@rbs/kernel';
+import { listReplaceKeepers, makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi, Project, ReplaceKeeper } from '@rbs/plugin-api';
 import { vi } from 'vitest';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck } from '../../server-check/services';
@@ -86,6 +86,9 @@ type ShowOptions = {
   check?: FeatureCheck;
   // How the app reads and draws a project that is not open.
   files?: Partial<BaseParts['files']>;
+  // The project open as Planet starts, and whether the person answers Merge when a file opens over it.
+  open?: Project;
+  isMerged?: boolean;
 };
 
 const PLANET_ON: FeatureCheck = { isOn: true, address: ADDRESS };
@@ -101,18 +104,29 @@ function drawAt(api: PluginApi, shown: Shown) {
   return planet;
 }
 
-/** Starts Planet with project `p1` open and shows its piece view at `shown`. Opening a file opens `p2`, as the app does. */
+// Opening a file, as the app does it: the open project keeps its id, and keepers are asked only before Replace,
+// and only when it has blocks.
+function makeOpener(open: Project, isMerged: boolean) {
+  const app = { open, listKeepers: (): ReplaceKeeper[] => [] };
+  const opener = vi.fn(async ({ title }: { title: string }) => {
+    const isAsked = !isMerged && app.open.stacks.length > 0;
+    if (isAsked) for (const keep of app.listKeepers()) await keep({ title });
+    app.open = { ...app.open };
+    return true;
+  });
+  return { app, opener };
+}
+
+/** Starts Planet with project `p1` open and shows its piece view at `shown`. */
 export async function showPlanet({
   shown = 'explore',
   restore,
   check = PLANET_ON,
   files,
+  open = projectWithId('p1'),
+  isMerged = false,
 }: ShowOptions = {}) {
-  let openProject = projectWithId('p1');
-  const opener = vi.fn(() => {
-    openProject = projectWithId('p2');
-    return Promise.resolve(true);
-  });
+  const { app, opener } = makeOpener(open, isMerged);
   const [notify, announce, openSettings] = [vi.fn(), vi.fn(), vi.fn()];
   const planetCheck = makeCheck(check);
   const kernel = await startPlanet(
@@ -125,13 +139,14 @@ export async function showPlanet({
         openProject: opener,
         ...files,
       },
-      program: { read: () => openProject, apply: vi.fn(), findSlotValues: () => [] },
+      program: { read: () => app.open, apply: vi.fn(), findSlotValues: () => [] },
       notify,
       announce,
       tools: { ...makeBaseStandIns().tools, openSettings },
     },
     restore,
   );
+  app.listKeepers = () => listReplaceKeepers(kernel.registry);
   const api = kernel.apiFor('planet');
   const planet = drawAt(api, shown);
   const changeCheck = planetCheck.change;
