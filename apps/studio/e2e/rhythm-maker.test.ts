@@ -145,3 +145,34 @@ test('a rhythm tapped with Space against the click goes into the ruler, and a dr
 
   await expect(lastPiece).not.toHaveText(before);
 });
+
+for (const phone of PHONES) {
+  test(`Undo and the more button stay on the row of Play all on an ${phone.name} screen`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(phone);
+    const tool = await openTool(page, 'Rhythm maker');
+    const topOf = async (name: string) =>
+      (await tool.getByRole('button', { name }).boundingBox())?.y ?? 0;
+
+    // The window slides up as it opens, so wait until the buttons stand still.
+    for (const name of ['Undo', 'More actions']) {
+      await expect.poll(async () => (await topOf(name)) - (await topOf('Play all'))).toBe(0);
+    }
+  });
+}
+
+test('a short piece shows its whole length on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const tool = await openTool(page, 'Rhythm maker');
+  await tool.getByRole('spinbutton', { name: 'Parts' }).fill('16');
+  await tool.locator('.rhythm-maker-piece').first().click();
+
+  const piece = tool.locator('.rhythm-maker-piece').first();
+  const label = piece.getByText('1/16', { exact: true });
+
+  const pieceBox = await piece.boundingBox();
+  const labelBox = await label.boundingBox();
+  expect(labelBox?.width).toBeLessThanOrEqual(pieceBox?.width ?? 0);
+  expect(labelBox?.y).toBeCloseTo(pieceBox?.y ?? 0, -1);
+});

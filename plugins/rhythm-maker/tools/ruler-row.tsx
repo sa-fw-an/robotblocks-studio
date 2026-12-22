@@ -65,7 +65,7 @@ function PieceButton({ props, piece }: { props: RulerRowProps; piece: number }) 
         props.onMoveEnd(piece, steps);
       }}
     >
-      {value}
+      <span>{value}</span>
     </button>
   );
 }
