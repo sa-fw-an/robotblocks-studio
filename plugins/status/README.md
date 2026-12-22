@@ -58,6 +58,11 @@ read from music's `sounding` field: each pitch, as its nearest semitone, is one 
   Parallel fifths or octaves: two voices move the same way from a perfect fifth or octave
   (compound and unison included) to the same one. Hidden fifths or octaves: the outer voices move
   the same way into a fifth or octave they did not form before, and the top voice leaps.
+- **Intervals:** a small table under the line lists the interval from the lowest note to each other
+  note, with its size in semitones (`intervals.ts`). It is named by letters as well as size: C to
+  G♯ in a C augmented triad is an augmented 5th, C to A♭ a minor 6th. A chord's notes are spelled
+  as the chord, other notes as the key settings spell them. A size whose letters have no usual
+  name gets the name of its size, and 6 semitones is then a tritone.
 - The row reads four times a second, so a chord shorter than that may not show, though the
   warnings still compare each chord with the one right before it.
 

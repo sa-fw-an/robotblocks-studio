@@ -101,6 +101,12 @@ export function findChord(
   return undefined;
 }
 
+/** Which note of a chord a pitch is: 0 the root, 1 the third, 2 the fifth, 3 the seventh. */
+export function chordNoteOf(chord: FoundChord, semitones: number): number {
+  const steps = CHORD_STEPS.find(({ quality }) => quality === chord.quality)?.steps ?? [];
+  return steps.indexOf(pitchClass(semitones - chord.root));
+}
+
 /** A chord's letter name from the words for its root and bass, like `G7`, or `C/E` for an inversion. */
 export function chordSymbol(chord: FoundChord, rootWords: string, bassWords: string): string {
   const name = rootWords + SYMBOL_ENDINGS[chord.quality];

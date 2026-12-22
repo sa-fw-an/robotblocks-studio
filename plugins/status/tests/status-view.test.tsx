@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type {
@@ -15,6 +15,8 @@ import { afterEach, expect, test, vi } from 'vitest';
 import contents from '../main';
 import info from '../plugin';
 import { StatusView } from '../status-view';
+import { musicStandIn } from './music-stand-in';
+import type { PitchNames } from './music-stand-in';
 import english from '../text/en.json' with { type: 'json' };
 
 afterEach(() => {
@@ -77,49 +79,6 @@ async function showStatus(
   render(<StatusView api={kernel.apiFor('status')} toolWindow={TOOL_WINDOW} />);
 }
 
-const LETTER_STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-const C_MAJOR_NOTES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'].map((name) => ({ name, octave: 4 }));
-
-// The pitch-names setting, which the stand-in for music's words follows.
-type PitchNames = 'letters' | 'solfege';
-
-const SOLFEGE: Record<string, string> = {
-  C: 'do',
-  D: 're',
-  E: 'mi',
-  F: 'fa',
-  G: 'sol',
-  A: 'la',
-  B: 'ti',
-};
-
-function pitchWordsIn(pitchNames: PitchNames, pitch: { name: string; octave: number }): string {
-  const letter = pitch.name.charAt(0);
-  const base = pitchNames === 'solfege' ? (SOLFEGE[letter] ?? letter) : letter;
-  const signs = pitch.name.slice(1).replaceAll('b', '♭').replaceAll('#', '♯');
-  return `${base}${signs} ${String(pitch.octave)}`;
-}
-
-// A stand-in for music's services: the project in C major, and pitch names in letters or solfège.
-const musicStandIn = (pitchNames: PitchNames) => ({
-  start(api: PluginApi) {
-    api.services.provide('music.pitches', {
-      semitonesOf: ({ name, octave }: { name: string; octave: number }) =>
-        (LETTER_STEPS[name.charAt(0)] ?? 0) + (name.endsWith('b') ? -1 : 0) + 12 * octave,
-    });
-    api.services.provide('music.key', {
-      scaleNotes: () => C_MAJOR_NOTES,
-      spellInProjectKey: () => ({ name: 'C', octave: 4 }),
-    });
-    api.services.provide('music.modes', {
-      listModes: () => [{ name: 'minor', semitones: [0, 2, 3, 5, 7, 8, 10] }],
-    });
-    api.services.provide('music.words', {
-      pitchWords: (pitch: { name: string; octave: number }) => pitchWordsIn(pitchNames, pitch),
-    });
-  },
-});
-
 // What a thread sounds now: its note's start, the pitches right before it, and its key.
 type Playing = { since?: number; before?: number[]; key?: PlainValue };
 
@@ -131,7 +90,7 @@ function playing(id: number, semitones: number[], more: Playing = {}): ThreadSta
 }
 
 function harmonyRowText(): string | null {
-  return screen.getByText('Harmony').nextElementSibling?.textContent ?? null;
+  return screen.getByText('Harmony').nextElementSibling?.querySelector('p')?.textContent ?? null;
 }
 
 const DRUMMER: ThreadStatus = {
@@ -297,6 +256,36 @@ test('a chord is spelled in the first thread’s own key: E♭ G B♭ in E♭ ma
   );
 
   expect(harmonyRowText()).toBe('E♭ · I · consonant');
+});
+
+function intervalRows(): (string | null)[][] {
+  const table = screen.getByRole('table', { name: 'Intervals from the lowest note' });
+  const [, ...rows] = within(table).getAllByRole('row');
+  return rows.map((row) => [...row.children].map((cell) => cell.textContent));
+}
+
+test('the interval table names each interval above the lowest note, spelled as the chord', async () => {
+  await showStatus({ now: [playing(1, [48]), playing(2, [52, 56])] }, undefined, 'letters');
+
+  expect(intervalRows()).toEqual([
+    ['C 4 – E 4', 'major 3rd', '4'],
+    ['C 4 – G♯ 4', 'augmented 5th', '8'],
+  ]);
+});
+
+test('an interval past an octave says how many octaves are added', async () => {
+  await showStatus({ now: [playing(1, [48, 64, 72])] }, undefined, 'letters');
+
+  expect(intervalRows()).toEqual([
+    ['C 4 – E 5', 'major 3rd, octaves added: 1', '16'],
+    ['C 4 – C 6', 'octave, octaves added: 1', '24'],
+  ]);
+});
+
+test('one note alone has no interval table', async () => {
+  await showStatus({ now: [playing(1, [48])] }, undefined, 'letters');
+
+  expect(screen.queryByText('Intervals from the lowest note')).toBeNull();
 });
 
 test('without music, there is no Harmony row', async () => {
