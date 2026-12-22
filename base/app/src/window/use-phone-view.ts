@@ -22,10 +22,15 @@ export function usePhoneView(isDragging: boolean) {
     setIsPaletteOpen(!isPaletteOpen);
   }
 
+  // For the workspace menu's search, whose box is in the drawer.
+  function openPalettes(): void {
+    setIsPaletteOpen(true);
+  }
+
   // Blocks a tap added land in the Blocks view, so the drawer slides away to show them.
   function closePalettes(): void {
     setIsPaletteOpen(false);
   }
 
-  return { view, isPaletteOpen, choose, togglePalettes, closePalettes };
+  return { view, isPaletteOpen, choose, togglePalettes, openPalettes, closePalettes };
 }

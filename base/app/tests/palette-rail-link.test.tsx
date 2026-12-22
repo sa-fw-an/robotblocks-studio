@@ -37,6 +37,7 @@ function drawInLink(mounted: MountedEditor, jump: BlocksLink['jump']) {
     jump,
     showPalettes: (groups: PaletteGroup[]) => told.push(groups),
     tellBlocksAdded: () => undefined,
+    openPalettes: () => undefined,
   };
   return { told, drawn: render(barInLink(mounted, link)) };
 }
@@ -75,6 +76,7 @@ test('the rail asking for a palette clears a search, so the whole tree is back',
     jump: { palette: 'toy.moves' },
     showPalettes: () => undefined,
     tellBlocksAdded: () => undefined,
+    openPalettes: () => undefined,
   };
 
   drawn.rerender(barInLink(mounted, link));
@@ -90,6 +92,7 @@ test('a tap that adds a palette block tells the window, so a phone can close its
   const link = {
     jump: undefined,
     showPalettes: () => undefined,
+    openPalettes: () => undefined,
     tellBlocksAdded: () => {
       addedCount += 1;
     },
