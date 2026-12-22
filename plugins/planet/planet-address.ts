@@ -22,6 +22,16 @@ export function takeHomesEntry(): void {
   history.replaceState(PLANET_ENTRY, '', PLANET_HASH);
 }
 
+/** Leaves the Planet page for the blocks, with an entry of their own after Planet's, so Back returns to Planet. */
+export function goToBlocks(planet: PlanetState): void {
+  if (isAtPlanet()) {
+    // A plain address means the blocks. Adding an entry tells nobody, so this tells the window and Planet, as Back does.
+    history.pushState(null, '', location.pathname + location.search);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  }
+  planet.show('nothing');
+}
+
 // A bookmark opens straight at Planet, so an entry for the blocks goes under it, for closing to go back to.
 function openFromBookmark(): void {
   if (isPlanetEntry(history.state)) return;

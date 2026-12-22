@@ -66,6 +66,16 @@ test('a later visit opens at Home, at #home, without a new history entry', async
   expect(history.length).toBe(entries);
 });
 
+test('a visit by a link opens at the blocks, and the project takes the entry of the link', async () => {
+  const entries = history.length;
+
+  const { program } = await showWindow({ ...LATER_VISIT, isLinkVisit: true });
+
+  expect(home()).toBeNull();
+  expect(location.hash).toBe(`#project/${program.read().id}`);
+  expect(history.length).toBe(entries);
+});
+
 test('closing Home adds the project after it, so Back finds Home', async () => {
   const { program } = await showWindow(LATER_VISIT);
   const entries = history.length;
@@ -173,12 +183,25 @@ test("a plugin's own address is left as it is, with the blocks under it", async 
   expect(location.hash).toBe('#planet');
 });
 
+test("a project opened from a plugin's page gets its address after the page, so Back finds the page", async () => {
+  const { program, projectStorage } = await showWindow();
+  await act(() => projectStorage.openLastProject());
+  history.replaceState(null, '', '/#planet');
+  const entries = history.length;
+
+  await act(() => projectStorage.openProject(program.read().id));
+
+  expect(location.hash).toBe(`#project/${program.read().id}`);
+  expect(history.length).toBe(entries + 1);
+});
+
 test('answering the first-visit picker puts Home under the first project', async () => {
   const { project } = await showWindow();
   cleanup();
   const nothing = () => undefined;
   const parts = {
     project,
+    isLinkVisit: false,
     openStored: () => Promise.resolve(true),
     tellMissing: nothing,
     onCovered: nothing,

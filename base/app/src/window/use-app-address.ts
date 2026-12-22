@@ -8,6 +8,8 @@ type AddressParts = {
   project: Pick<ProjectSource, 'read' | 'subscribe'>;
   // False on a first visit, until the intro and the picker are done.
   isHomeAtStart: boolean;
+  // True when the address named something to open as the page loaded.
+  isLinkVisit: boolean;
   /** Opens a stored project. Gives false when it is not stored here, or can't be read. */
   openStored: (id: string) => Promise<boolean>;
   /** Says that the project a bookmark or a link names is not in this browser. */
@@ -30,9 +32,10 @@ function screenOf(address: AppAddress): AddressScreen {
   return address.screen === 'home' || address.screen === 'examples' ? address.screen : 'project';
 }
 
-// A plain address opens at Home, and so does one naming a project that is not here.
+// A plain address opens at Home, and so does one naming a project that is not here. What a link opens or says shows
+// at the blocks, so Home must not cover them.
 function firstScreen(parts: AddressParts): AddressScreen {
-  if (!parts.isHomeAtStart) return 'project';
+  if (!parts.isHomeAtStart || parts.isLinkVisit) return 'project';
   const address = readAddress();
   if (address.screen === 'none') return 'home';
   if (address.screen === 'project' && !isOpen(parts, address)) return 'home';

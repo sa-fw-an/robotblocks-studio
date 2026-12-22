@@ -10,7 +10,9 @@
     "screens": "Rikuchiy",
     "back": "Proyectoyman kutiy",
     "tutorial": "Imaynatam llamk’an",
-    "search": "Proyectokunata runakunatapas maskay"
+    "search": "Proyectokunata runakunatapas maskay",
+    "openSettings": "Allichanakunata kichay",
+    "tryAgain": "Yapa kallpachakuy"
   },
   "screens": {
     "explore": "T’aqwiy",
@@ -43,13 +45,19 @@
     "loading": "Proyectokunata tarishan…",
     "emptyTitle": "Mana proyectokuna tarikunchu",
     "emptyText": "Huk simikunata maskay, utaq huk etiquetata.",
-    "keptHere": "Planetaman mana chayayta atikunchu. Kaykunam kay navegador qhipa kuti rikusqan proyectokuna."
+    "keptHere": "Planetaman mana chayayta atikunchu. Kaykunam kay navegador qhipa kuti rikusqan proyectokuna.",
+    "notConnectedTitle": "Planetaqa mana t'inkisqachu",
+    "offTitle": "Kay servidorpi mana Planeta kanchu",
+    "offlineTitle": "Mana internetpichu kashanki",
+    "offlineText": "Internetman kutimuptiyki rakinakusqa proyectokuna wakmanta rikukunqa.",
+    "failedTitle": "Proyectokuna mana cargakurqanchu",
+    "firstTitle": "Manaraq imapas rakinakusqachu",
+    "firstText": "Huk proyectoykita rakinakuy, kaypi rikukunqa."
   },
   "card": {
     "by": "{maker} nisqapa",
     "noMaker": "pipapas",
     "likes": "Munasqakuna: {count}",
-    "noPicture": "Mana siq’iyuqchu",
     "pictureAlt": "“{title}” nisqapa qhawana pampan",
     "remixedFrom": "“{title}” nisqamanta chaqrusqa"
   },
@@ -67,7 +75,10 @@
     "download": "Uraykachiy",
     "report": "Willay…",
     "reported": "Willasqa",
-    "remixNote": "Chaqruyqa qampa kaq huk copiata ruran. Pi ñawpaq kaqta ruwasqanta nin."
+    "remixNote": "Chaqruyqa qampa kaq huk copiata ruran. Pi ñawpaq kaqta ruwasqanta nin.",
+    "copyLink": "T'inkita kikinchay",
+    "linkCopied": "T'inki kikinchasqa",
+    "linkLabel": "T'inkita kaymanta kikinchay"
   },
   "mineList": {
     "label": "Kay navegadormanta qatipasqa",
@@ -224,7 +235,7 @@
     "offered": "T’ikrasqaykikunaqa haywarisqam. Ruwaqnin hap’iyta atin."
   },
   "problems": {
-    "off": "Planetaqa wañuchisqam. Allichanakunapi hap’ichiy.",
+    "off": "Kay servidorqa mana Planetayuqmi. Allichanakunapi hukta akllay.",
     "noAnswer": "Planetaqa mana kutichinchu. Huk ratumanta wakmanta ruway.",
     "tooMany": "Ancha achkam huk kutipi. Huk rato suyay, chaymanta wakmanta ruway.",
     "wrongKey": "Kay navegadorqa mana chay proyectota t’ikrayta atinchu.",
@@ -236,10 +247,12 @@
     "noGoingBack": "Kutinapaqqa Waqaychana pachakuna yapanata necesitan. Aswanpas pachata kichariy.",
     "tooManyWaiting": "5 waqaychasqakunam ña kuskachanapaq suyashanku. Ñawpaqta internetman yaykuy kachanaykipaq.",
     "stillWaiting": "Kay proyectoqa ñawpaqta internetman rinanpaq suyashan.",
-    "other": "Servidorpi imapas mana allinchu karqan. Wakmanta ruway."
+    "other": "Servidorpi imapas mana allinchu karqan. Wakmanta ruway.",
+    "notConnected": "Planetaqa servidorta munan. Direccionninta Allichanakunapi yapay."
   },
   "link": {
     "pressPlay": "Kay llamk'ayta uyarinaykipaq Waqachiy ñit'iy.",
-    "play": "Waqachiy"
+    "play": "Waqachiy",
+    "notConnected": "Kay t'inkiqa Planetapi huk proyectota kichan, ichaqa Planetaqa mana t'inkisqachu. Allichanakunapi servidorta yapay, chaymanta t'inkita wakmanta kichay."
   }
 }

@@ -56,6 +56,9 @@ export function blockColorVariables(colorName: string): BlockColors {
 /** The CSS variable a theme sets for the colour of words on blocks. */
 export const BLOCK_TEXT_VARIABLE = '--block-text';
 
+/** The CSS variable a theme sets for the colour of words on a placeholder, which is the grey of `--ui-border`. */
+export const PLACEHOLDER_TEXT_VARIABLE = '--block-placeholder-text';
+
 /** The CSS variable a theme sets for how bright the stage shows. */
 export const STAGE_BRIGHTNESS_VARIABLE = '--stage-brightness';
 

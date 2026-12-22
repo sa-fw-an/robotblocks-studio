@@ -1,5 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../../server-check/services';
+import { addMine } from '../planet-memory';
 import type { Answer } from '../planet-request';
 import type { PlanetState } from '../planet-state';
 import { textToSave } from '../save-text';
@@ -19,6 +20,27 @@ export async function openSaveFile(
   if (saveFile === undefined) return 'problems.notOurs';
   const isOpened = await api.files.openProject({ bytes: saveFile, title });
   return isOpened ? undefined : 'done.notOpened';
+}
+
+/** Opens with `open`, and says whether the project came in place of the open one, not merged into it. */
+export async function openAndWatch(api: PluginApi, open: () => Promise<string | undefined>) {
+  let isReplaced = false;
+  const stop = api.messages.on('app.projectReplaced', () => {
+    isReplaced = true;
+  });
+  const problem = await open();
+  stop();
+  return { problem, isReplaced };
+}
+
+/** After one of my projects replaced the open one, tracks it again, so its next moments can be saved.
+ * `here` is the moment it is at, or null for the newest. Anyone else's project is left untracked. */
+export function trackIfMine({ api, planet }: TaskParts, repoName: string, here: string | null) {
+  const mine = planet.readMemory().mine.find((each) => each.repoName === repoName);
+  if (mine === undefined) return;
+  const opened = api.program.read();
+  planet.remember((memory) => addMine(memory, { ...mine, project: opened.id, here }));
+  planet.markSaved(opened);
 }
 
 /** Opens save text as fetched from Planet. */

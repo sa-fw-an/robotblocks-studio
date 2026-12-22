@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { contrastRatio } from '../../src/themes/contrast';
+import { themeVariables } from '../../src/themes/theme-variables';
 import { THEMES } from '../../src/themes/theme-list';
 import type { UiColorName } from '../../src/themes/theme';
 
@@ -41,6 +42,13 @@ describe.each(Object.entries(THEMES))(
     test.each(['success', 'error', 'accent'] as const)('words on a %s fill read well', (fill) => {
       const ratio = contrastRatio(theme.ui.textOnColor, theme.ui[fill]);
       expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
+    });
+
+    test('words on a placeholder read well on its grey', () => {
+      const words = themeVariables(theme, new Map(), 'classic').get('--block-placeholder-text');
+      expect(contrastRatio(words ?? '', theme.ui.border)).toBeGreaterThanOrEqual(
+        theme.minimumContrast,
+      );
     });
 
     test.each(blockColors(theme.blocks))('block words read well on %s', (_colorName, colors) => {

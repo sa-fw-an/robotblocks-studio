@@ -54,8 +54,11 @@ import { OFFERED_LANGUAGES } from './offered-languages';
 import type { PluginSet, PluginSetView } from './plugin-set';
 import { makePluginSwitches } from './plugin-switches';
 import { PluginsSettings } from './PluginsSettings';
-import { findStartScreen } from './start-flow';
+import { findStartScreen, isLinkVisit } from './start-flow';
 import { editorViews, useEditor } from './block-editor-parts';
+
+// Read as the page loads, since a plugin that opens a link takes it out of the address.
+const wasOpenedByLink = isLinkVisit(location.search);
 
 /** Everything the app root is handed once the base and storage have started. */
 export type AppParts = {
@@ -173,6 +176,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       project={parts.source}
       userSettings={parts.userSettings}
       isHomeAtStart={findStartScreen(parts.userSettings.read()) === 'none'}
+      isLinkVisit={wasOpenedByLink}
       findText={findText}
       appVersion={APP_VERSION}
       wordsLanguage={props.shownLanguage}
@@ -194,8 +198,8 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       installOffer={parts.installOffer}
       serverConnection={parts.serverConnector}
       openReport={parts.openReport}
-      keepProjectOpener={(openProject) => {
-        set.base.setProjectOpener(openProject);
+      keepWindowParts={(windowParts) => {
+        set.base.setWindowParts(windowParts);
       }}
     />
   );

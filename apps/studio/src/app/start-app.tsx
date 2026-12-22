@@ -231,6 +231,7 @@ function startFirstBase(
     openTool: early.toolStore.open,
     showBlock: early.toolStore.showBlock,
     showPalette: early.toolStore.showPalette,
+    openSettings: early.toolStore.openSettings,
     assets: makeAssetStore(database),
     reportError: (error) => {
       window.reportError(error);

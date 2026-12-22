@@ -49,4 +49,4 @@ None.
 
 ## Messages it sends
 
-None.
+- `save-points.restored`, with `{ projectId, made }`: **Restore** put a save point back in the open project. `made` is when that save point was made. Planet uses it to see that the blocks are from before a Replace. The `save-points.restore` service doesn't send it.

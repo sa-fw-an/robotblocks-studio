@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import type { FeatureCheck } from '../../server-check/services';
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { WindowNotification } from '@rbs/kernel';
 import { afterEach, expect, test, vi } from 'vitest';
@@ -12,16 +13,18 @@ afterEach(() => {
   history.replaceState(null, '', '/');
 });
 
-const PLANET_ON = { isOn: true, address: ADDRESS } as const;
+const PLANET_ON: FeatureCheck = { isOn: true, address: ADDRESS };
 
 // Starts Planet at a page address, and keeps what it opens and notifies.
-async function startAt(search: string) {
+async function startAt(search: string, check = PLANET_ON) {
   history.replaceState(null, '', `/${search}`);
   const opened: { bytes: Uint8Array; title: string }[] = [];
   const notes: WindowNotification[] = [];
   const play = vi.fn(() => Promise.resolve(true));
-  const kernel = await startPlanet(PLANET_ON, {
+  const openSettings = vi.fn();
+  const kernel = await startPlanet(check, {
     files: {
+      ...makeBaseStandIns().files,
       saveFile: () => Promise.resolve(new Uint8Array()),
       readFile: () => Promise.resolve({ problem: 'damaged' }),
       openProject: (file) => {
@@ -30,9 +33,9 @@ async function startAt(search: string) {
       },
     },
     notify: (note) => notes.push(note),
-    tools: { ...makeBaseStandIns().tools, play },
+    tools: { ...makeBaseStandIns().tools, play, openSettings },
   });
-  return { opened, notes, play, kernel };
+  return { opened, notes, play, openSettings, kernel };
 }
 
 test('a link names a Planet project by id or repo, in any case, and may ask to play it', () => {
@@ -99,5 +102,40 @@ test('a link that runs offers Play again once Home closes, since Home covers the
       'Press Play to hear this project.',
       'Press Play to hear this project.',
     ]);
+  });
+});
+
+test('a link with no server says why it did not open, and offers Settings', async () => {
+  const { notes, openSettings } = await startAt('?id=rain-song', {
+    isOn: false,
+    reason: 'noAddress',
+  });
+  await vi.waitFor(() => {
+    expect(notes.map((note) => [note.kind, note.words])).toEqual([
+      [
+        'warning',
+        "This link opens a project on Planet, but Planet isn't connected. Add a server in Settings, then open the link again.",
+      ],
+    ]);
+  });
+
+  expect(notes[0]?.action?.words).toBe('Open Settings');
+  notes[0]?.action?.act();
+
+  expect(openSettings).toHaveBeenCalledOnce();
+});
+
+test('a link Planet did not answer offers to try again, and that opens the project', async () => {
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('offline')));
+  const { opened, notes } = await startAt('?id=rain-song');
+  await vi.waitFor(() => {
+    expect(notes.map((note) => note.action?.words)).toEqual(['Try again']);
+  });
+
+  fakeServer({ '/getProjectData': { content: SAVE_BASE64 } });
+  notes[0]?.action?.act();
+
+  await vi.waitFor(() => {
+    expect(opened).toEqual([{ bytes: SAVE_BYTES, title: 'rain-song' }]);
   });
 });

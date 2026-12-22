@@ -113,7 +113,7 @@ Messages arrive just after the step that sent them, not at once.
 A message nobody listens to when it is sent is dropped at once, so start listening in `start`, before
 the messages you want are sent.
 
-The app sends a few messages of its own under `app`. One is `app.projectDeleted`, with `{ id }`, when a stored project is deleted from My Projects. A plugin that keeps its own data for each project can let that project's data go.
+The app sends a few messages of its own under `app`. One is `app.projectDeleted`, with `{ id }`, when a stored project is deleted from My Projects. A plugin that keeps its own data for each project can let that project's data go. Another is `app.projectReplaced`, with `{ id }`, sent each time **Replace** has put another project into the open one. The id stays the same, so a plugin that linked something to the old project by its id lets that link go.
 
 ## Message or service?
 

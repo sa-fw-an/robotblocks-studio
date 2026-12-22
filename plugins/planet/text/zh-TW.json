@@ -10,7 +10,9 @@
     "screens": "顯示",
     "back": "回到我的專案",
     "tutorial": "怎麼使用",
-    "search": "搜尋專案和人"
+    "search": "搜尋專案和人",
+    "openSettings": "打開設定",
+    "tryAgain": "再試一次"
   },
   "screens": {
     "explore": "探索",
@@ -43,13 +45,19 @@
     "loading": "正在找專案…",
     "emptyTitle": "找不到專案",
     "emptyText": "試試別的字，或換一個標籤。",
-    "keptHere": "連不上星球。這些是這個瀏覽器上次看到的專案。"
+    "keptHere": "連不上星球。這些是這個瀏覽器上次看到的專案。",
+    "notConnectedTitle": "星球沒有連線",
+    "offTitle": "這個伺服器沒有星球",
+    "offlineTitle": "你現在離線",
+    "offlineText": "等你回到線上，分享的專案會再次顯示。",
+    "failedTitle": "專案沒有載入",
+    "firstTitle": "還沒有人分享",
+    "firstText": "分享一個你的專案，它就會出現在這裡。"
   },
   "card": {
     "by": "作者：{maker}",
     "noMaker": "作者：某個人",
     "likes": "喜歡：{count}",
-    "noPicture": "沒有圖片",
     "pictureAlt": "「{title}」的舞台",
     "remixedFrom": "改編自「{title}」"
   },
@@ -67,7 +75,10 @@
     "download": "下載",
     "report": "檢舉…",
     "reported": "已檢舉",
-    "remixNote": "改編會做出一份屬於你的副本。上面會寫出最早是誰做的。"
+    "remixNote": "改編會做出一份屬於你的副本。上面會寫出最早是誰做的。",
+    "copyLink": "複製連結",
+    "linkCopied": "已複製連結",
+    "linkLabel": "從這裡複製連結"
   },
   "mineList": {
     "label": "從這個瀏覽器追蹤的專案",
@@ -224,7 +235,7 @@
     "offered": "你的修改已經提供出去。它的作者可以採用。"
   },
   "problems": {
-    "off": "星球是關著的。請到設定裡打開它。",
+    "off": "這個伺服器沒有開啟星球。請到設定裡換一個。",
     "noAnswer": "星球沒有回應。等一下再試試。",
     "tooMany": "一次太多了。等一會兒再試試。",
     "wrongKey": "這個瀏覽器不能修改那個專案。",
@@ -236,10 +247,12 @@
     "noGoingBack": "回到過去需要「存檔點」外掛。改成打開那個時刻吧。",
     "tooManyWaiting": "已經有 5 個存檔在等待同步。請先上線把它們送出去。",
     "stillWaiting": "這個專案要先等待上線。",
-    "other": "伺服器出了點問題。請再試一次。"
+    "other": "伺服器出了點問題。請再試一次。",
+    "notConnected": "星球需要一個伺服器。請到設定裡加上它的位址。"
   },
   "link": {
     "pressPlay": "按「播放」來聽這個專案。",
-    "play": "播放"
+    "play": "播放",
+    "notConnected": "這個連結會打開星球上的一個專案，但星球沒有連線。請到設定裡加上伺服器，再打開一次連結。"
   }
 }
