@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { home } from './app-page';
 import { notification } from './notification-page';
-import { fakePlanet, openPlanetMenu, openWithPlanet, planetPage } from './planet-page';
+import { explorePlanet, fakePlanet, openWithPlanet } from './planet-page';
 import { setServerAddress } from './settings-page';
 
 // Every Planet route is answered in the page, so these tests never call a real server.
@@ -44,9 +44,7 @@ test('Copy link puts a link on the clipboard that names the project', async ({ p
       return Promise.resolve();
     };
   });
-  const menu = await openPlanetMenu(page);
-  await menu.getByRole('menuitem', { name: 'Explore Planet' }).click();
-  const planet = await planetPage(page);
+  const planet = await explorePlanet(page);
 
   await planet.getByRole('button', { name: /Rain song/ }).click();
   await page.getByRole('button', { name: 'Copy link' }).click();

@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { notification } from './notification-page';
 import {
+  explorePlanet,
   fakePlanet,
   openPlanetMenu,
   openWithPlanet,
-  planetPage,
   trackProject,
 } from './planet-page';
 
@@ -15,9 +15,7 @@ test('Explore lists shared projects, sorts them, and shows one up close with Rem
 }) => {
   const calls = await fakePlanet(page);
   await openWithPlanet(page);
-  const menu = await openPlanetMenu(page);
-  await menu.getByRole('menuitem', { name: 'Explore Planet' }).click();
-  const planet = await planetPage(page);
+  const planet = await explorePlanet(page);
 
   await expect(planet.getByRole('button', { name: /Rain song/ })).toBeVisible();
   await planet.getByRole('button', { name: 'Most liked' }).click();
@@ -57,9 +55,7 @@ test('Remix makes a copy that is mine and credits the original in Time travel', 
 }) => {
   await fakePlanet(page, { '/fork': { repoName: 'fork-rain', key: 'k2', projectData: '' } });
   await openWithPlanet(page);
-  const menu = await openPlanetMenu(page);
-  await menu.getByRole('menuitem', { name: 'Explore Planet' }).click();
-  const planet = await planetPage(page);
+  const planet = await explorePlanet(page);
 
   await planet.getByRole('button', { name: /Rain song/ }).click();
   await page
