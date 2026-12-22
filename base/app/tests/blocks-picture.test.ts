@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import type { Project } from '@rbs/plugin-api';
 import appText from '../text/en.json' with { type: 'json' };
 import { makeEditorView, makeFindText } from '../src/index';
 import { makeBlockEditor, makeEditorState } from '../src/editor/block-editor';
@@ -34,8 +35,8 @@ function findColor(variable: string): string {
   return `[${variable}]`;
 }
 
-async function layoutsOf() {
-  const world = await makeToyWorld(PROJECT);
+async function layoutsOf(project: Project = PROJECT) {
+  const world = await makeToyWorld(project);
   const editor = makeBlockEditor(
     {
       source: world.source,
@@ -78,6 +79,26 @@ test('the blocks picture escapes words, so a project can never add markup to it'
 
   expect(picture).toContain('>a &lt; b &amp; c</text>');
   expect(picture).not.toContain('a < b');
+});
+
+test('a file in a slot whose plugin is off is drawn by its name, never as raw data', async () => {
+  const project = makeToyProject(
+    { photo: { name: 'gone.photo', slots: { file: { asset: 'a1' } } } },
+    [{ top: 'photo', x: 0, y: 0 }],
+  );
+  project.assets.push({
+    id: 'a1',
+    name: 'cat.png',
+    type: 'image/png',
+    size: 1,
+    hash: '',
+    file: '',
+  });
+
+  const picture = drawBlocksPicture(await layoutsOf(project), findColor);
+
+  expect(picture).toContain('>cat.png</text>');
+  expect(picture).not.toContain('asset');
 });
 
 test('the picture is as big as its stacks plus a margin, even where a stack sits above 0', async () => {

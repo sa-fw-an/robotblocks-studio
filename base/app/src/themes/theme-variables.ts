@@ -2,6 +2,7 @@ import { contrastRatio, mixColors } from './contrast';
 import {
   BLOCK_TEXT_VARIABLE,
   blockColorVariables,
+  PLACEHOLDER_TEXT_VARIABLE,
   STAGE_BRIGHTNESS_VARIABLE,
   uiColorVariable,
 } from './theme';
@@ -35,6 +36,13 @@ function readableFill(defaultColor: string, theme: Theme): string {
     if (contrastRatio(fill, theme.blockText) >= theme.minimumContrast) return fill;
   }
   return toward;
+}
+
+// A placeholder's grey is dark in a dark theme, so its words take whichever text colour reads better there.
+function placeholderText({ ui, blockText }: Theme): string {
+  const isBlockTextBetter =
+    contrastRatio(blockText, ui.border) >= contrastRatio(ui.text, ui.border);
+  return isBlockTextBetter ? blockText : ui.text;
 }
 
 /** The fallback rule: a colour name the theme doesn't list gets colours made from the plugin's default. */
@@ -73,6 +81,7 @@ export function themeVariables(
   const variables = new Map<string, string>();
   for (const name of UI_COLOR_NAMES) variables.set(uiColorVariable(name), theme.ui[name]);
   variables.set(BLOCK_TEXT_VARIABLE, theme.blockText);
+  variables.set(PLACEHOLDER_TEXT_VARIABLE, placeholderText(theme));
   variables.set(STAGE_BRIGHTNESS_VARIABLE, String(theme.stageBrightness));
   const table = blockTable(theme, blockStyle);
   for (const name of new Set([...Object.keys(table), ...colorDefaults.keys()])) {

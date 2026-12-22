@@ -84,6 +84,7 @@ test('a block whose plugin is off draws grey, labelled with its name without the
   const path = placeholder.querySelector('path');
 
   expect(path?.style.fill).toBe('var(--ui-border)');
+  expect(placeholder.className).toContain('is-placeholder');
 });
 
 test('block colours come only from the theme CSS variables', async () => {
