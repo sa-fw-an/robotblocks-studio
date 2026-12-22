@@ -226,7 +226,6 @@
       },
       "reset": "Nayrir wakicht'awinakar kutt'ayaña",
       "scope": {
-        "user": "Taqi proyectonaka",
         "project": "Aka proyecto"
       },
       "range": "{min} ukat {max} kama.",

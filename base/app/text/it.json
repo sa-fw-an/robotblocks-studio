@@ -197,7 +197,6 @@
       },
       "reset": "Ripristina i valori predefiniti",
       "scope": {
-        "user": "Tutti i progetti",
         "project": "Questo progetto"
       },
       "range": "Da {min} a {max}.",

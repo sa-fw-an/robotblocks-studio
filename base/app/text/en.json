@@ -226,7 +226,6 @@
       },
       "reset": "Reset to defaults",
       "scope": {
-        "user": "All projects",
         "project": "This project"
       },
       "range": "From {min} to {max}.",

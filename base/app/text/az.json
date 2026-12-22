@@ -197,7 +197,6 @@
       },
       "reset": "Standart ayarlara qaytar",
       "scope": {
-        "user": "Bütün layihələr",
         "project": "Bu layihə"
       },
       "range": "{min} ilə {max} arasında.",

@@ -197,7 +197,6 @@
       },
       "reset": "Varsayılanlara dön",
       "scope": {
-        "user": "Tüm projeler",
         "project": "Bu proje"
       },
       "range": "{min} ile {max} arası.",
