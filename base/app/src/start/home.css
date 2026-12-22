@@ -74,6 +74,8 @@
 
 .rbs-home-continue-picture {
   display: grid;
+  /* One row as tall as the frame, so a tall stack is drawn smaller, not cut off. */
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   aspect-ratio: 16 / 10;
   overflow: hidden;
