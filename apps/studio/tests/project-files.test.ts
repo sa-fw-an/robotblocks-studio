@@ -38,9 +38,12 @@ test("a plugin's api.files.readFile reaches the App's storage", async () => {
 test("a plugin's api.files.openProject reaches the window's way of opening files", async () => {
   const base = await startSea();
   const opened: string[] = [];
-  base.setProjectOpener((file) => {
-    opened.push(file.title);
-    return Promise.resolve(true);
+  base.setWindowParts({
+    blocksPicture: () => '',
+    openProject: (file) => {
+      opened.push(file.title);
+      return Promise.resolve(true);
+    },
   });
 
   await base.kernel.apiFor('sea').files.openProject({ bytes: SAVED, title: 'Rain' });
@@ -53,11 +56,25 @@ test("a plugin's api.files.openProject asked before the window draws waits for t
   const opened: string[] = [];
 
   const opening = base.kernel.apiFor('sea').files.openProject({ bytes: SAVED, title: 'Rain' });
-  base.setProjectOpener((file) => {
-    opened.push(file.title);
-    return Promise.resolve(true);
+  base.setWindowParts({
+    blocksPicture: () => '',
+    openProject: (file) => {
+      opened.push(file.title);
+      return Promise.resolve(true);
+    },
   });
 
   expect(await opening).toBe(true);
   expect(opened).toEqual(['Rain']);
+});
+
+test("a plugin's api.files.blocksPicture reaches the window's drawing of a project that is not open", async () => {
+  const base = await startSea();
+  base.setWindowParts({
+    openProject: () => Promise.resolve(false),
+    blocksPicture: (project) => `<svg>${project.title}</svg>`,
+  });
+  const other = { ...base.program.read(), title: 'Rain' };
+
+  expect(base.kernel.apiFor('sea').files.blocksPicture(other)).toBe('<svg>Rain</svg>');
 });

@@ -29,6 +29,7 @@ type WindowOptions = {
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   isHomeAtStart?: boolean;
+  isLinkVisit?: boolean;
   findText?: FindText;
   wordsLanguage?: string;
   addStartBlock?: () => void;
@@ -66,12 +67,12 @@ function makeWindowBase(
   notifications: NotificationStore,
 ): BaseParts {
   const standIns = makeBaseStandIns();
-  const { open, showBlock, showPalette } = toolStore;
+  const { open, showBlock, showPalette, openSettings } = toolStore;
   return {
     ...standIns,
     findText: makeFindText(ENGLISH, ENGLISH),
     program: joinedProgram(late),
-    tools: { ...standIns.tools, open, showBlock, showPalette },
+    tools: { ...standIns.tools, open, showBlock, showPalette, openSettings },
     notify: notifications.notify,
     files: {
       ...standIns.files,
@@ -196,6 +197,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     project: parts.project,
     userSettings: parts.userSettings,
     isHomeAtStart: options.isHomeAtStart ?? false,
+    isLinkVisit: options.isLinkVisit ?? false,
     findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
     appVersion: '4.5.6',
     wordsLanguage: options.wordsLanguage ?? 'en',
@@ -214,7 +216,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     playerPage: () => Promise.resolve('<html>player</html>'),
     mergeSpot: () => ({ x: 900, y: 40 }),
     installOffer: watchInstallOffer(window),
-    keepProjectOpener: (openProject: FilesApi['openProject']) => {
+    keepWindowParts: ({ openProject }: Pick<FilesApi, 'openProject' | 'blocksPicture'>) => {
       parts.late.openProject = openProject;
     },
   };

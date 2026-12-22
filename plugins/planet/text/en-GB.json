@@ -10,7 +10,9 @@
     "screens": "Show",
     "back": "Back to my project",
     "tutorial": "How it works",
-    "search": "Search projects and people"
+    "search": "Search projects and people",
+    "openSettings": "Open Settings",
+    "tryAgain": "Try again"
   },
   "screens": {
     "explore": "Explore",
@@ -43,13 +45,19 @@
     "loading": "Finding projects…",
     "emptyTitle": "No projects found",
     "emptyText": "Try other words, or another tag.",
-    "keptHere": "Planet can't be reached. These are the projects this browser saw last time."
+    "keptHere": "Planet can't be reached. These are the projects this browser saw last time.",
+    "notConnectedTitle": "Planet isn't connected",
+    "offTitle": "This server has no Planet",
+    "offlineTitle": "You are offline",
+    "offlineText": "Shared projects show again once you are back online.",
+    "failedTitle": "The projects didn't load",
+    "firstTitle": "Nothing shared yet",
+    "firstText": "Share one of your projects, and it shows up here."
   },
   "card": {
     "by": "by {maker}",
     "noMaker": "by someone",
     "likes": "Likes: {count}",
-    "noPicture": "No picture",
     "pictureAlt": "The stage of “{title}”",
     "remixedFrom": "Remixed from “{title}”"
   },
@@ -67,7 +75,10 @@
     "download": "Download",
     "report": "Report…",
     "reported": "Reported",
-    "remixNote": "Remix makes a copy that is yours. It says who made the first one."
+    "remixNote": "Remix makes a copy that is yours. It says who made the first one.",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "linkLabel": "Copy the link from here"
   },
   "mineList": {
     "label": "Tracked from this browser",
@@ -224,7 +235,7 @@
     "offered": "Your changes are offered. Its maker can take them."
   },
   "problems": {
-    "off": "Planet is off. Turn it on in Settings.",
+    "off": "This server runs without Planet. Choose another one in Settings.",
     "noAnswer": "Planet does not answer. Try again in a moment.",
     "tooMany": "Too many at once. Wait a while, then try again.",
     "wrongKey": "This browser can't change that project.",
@@ -236,10 +247,12 @@
     "noGoingBack": "Going back needs the Save points plugin. Open the moment instead.",
     "tooManyWaiting": "5 saves already wait to sync. Go online to send them first.",
     "stillWaiting": "This project waits to go online first.",
-    "other": "Something went wrong on the server. Try again."
+    "other": "Something went wrong on the server. Try again.",
+    "notConnected": "Planet needs a server. Add its address in Settings."
   },
   "link": {
     "pressPlay": "Press Play to hear this project.",
-    "play": "Play"
+    "play": "Play",
+    "notConnected": "This link opens a project on Planet, but Planet isn't connected. Add a server in Settings, then open the link again."
   }
 }

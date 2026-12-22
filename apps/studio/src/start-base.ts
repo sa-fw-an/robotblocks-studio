@@ -39,17 +39,18 @@ export const NO_USER_SETTINGS: Pick<BaseSetup, 'readUserValues' | 'changeUserSet
   changeUserSetting: () => undefined,
 };
 
-/** For pages and tests with no tool windows: opening a tool, or showing a block or palette, says this page has none. */
-export const NO_TOOL_WINDOWS: Pick<BaseSetup, 'openTool' | 'showBlock' | 'showPalette'> = {
-  openTool: () => {
-    throw new Error('This page has no tool windows');
-  },
-  showBlock: () => {
-    throw new Error('This page has no block editor to show a block in');
-  },
-  showPalette: () => {
-    throw new Error('This page has no palettes to show');
-  },
+const refuse = (why: string) => (): never => {
+  throw new Error(why);
+};
+
+type ToolWindows = Pick<BaseSetup, 'openTool' | 'showBlock' | 'showPalette' | 'openSettings'>;
+
+/** For pages and tests with no tool windows: each way a plugin reaches the window says this page has none. */
+export const NO_TOOL_WINDOWS: ToolWindows = {
+  openTool: refuse('This page has no tool windows'),
+  showBlock: refuse('This page has no block editor to show a block in'),
+  showPalette: refuse('This page has no palettes to show'),
+  openSettings: refuse('This page has no Settings'),
 };
 
 /** What the entry needs to start the base: which plugins, the user's settings, and the clock and timer for live runs. */
@@ -63,10 +64,11 @@ type BaseSetup = PluginChoice & {
   announce: BaseParts['announce'];
   // The window's notifications, which plugins send with `api.notify`.
   notify: BaseParts['notify'];
-  // How the App's window opens tool windows and shows a block or palette, which plugins reach with `api.tools`.
+  // How the App's window opens tool windows and Settings, and shows a block or palette, which plugins reach with `api.tools`.
   openTool: BaseParts['tools']['open'];
   showBlock: BaseParts['tools']['showBlock'];
   showPalette: BaseParts['tools']['showPalette'];
+  openSettings: BaseParts['tools']['openSettings'];
   // Where the pictures and sounds users add are kept.
   assets: BaseParts['assets'];
   reportError: (error: Error) => void;
@@ -81,6 +83,7 @@ type Runner = Pick<BaseParts['tools'], 'play' | 'stop' | 'step' | 'resume'> & {
 
 /** The parts of browser storage that plugins reach through `api.files`. */
 type StorageParts = Pick<BaseParts['files'], 'saveFile' | 'readFile'>;
+type WindowParts = Pick<BaseParts['files'], 'openProject' | 'blocksPicture'>;
 
 /** Every layer of the base, wired together. Copy and paste use the Program's setup too. */
 export type Base = {
@@ -97,8 +100,8 @@ export type Base = {
   setRunner(runner: Runner): void;
   /** The App hands over its storage, once it has started. */
   setStorage(storage: StorageParts): void;
-  /** The App hands over how its window opens save files, once the window exists. */
-  setProjectOpener(openProject: BaseParts['files']['openProject']): void;
+  /** The App hands over how its window opens save files and draws blocks, once the window exists. */
+  setWindowParts(parts: WindowParts): void;
   /** Stops the run and every plugin, then loads a new set. The project and undo history stay. Use the new base from then on. */
   rebuild(choice: PluginChoice): Promise<Base>;
 };
@@ -113,7 +116,7 @@ type LateParts = {
   findText?: (fullKey: string) => string;
   runner?: Runner;
   storage?: StorageParts;
-  openProject?: BaseParts['files']['openProject'];
+  window?: WindowParts;
   // Plugins that asked to open a project before the window first drew, waiting for its opener.
   openerWaits: (() => void)[];
 };
@@ -162,6 +165,7 @@ function makeForwardingTools(late: LateParts, setup: BaseSetup): BaseParts['tool
     open: setup.openTool,
     showBlock: setup.showBlock,
     showPalette: setup.showPalette,
+    openSettings: setup.openSettings,
     play: () => joined(late.runner).play(),
     playProject: (project, options) =>
       joined(late.runner).playProgram(makeThrowawayProgram(late, project), options),
@@ -180,12 +184,10 @@ type ProjectToOpen = Parameters<BaseParts['files']['openProject']>[0];
 // A plugin may open a project from its start, as a link to a project does, before the window first
 // draws: the call waits for the window's opener.
 async function openOnceDrawn(late: LateParts, file: ProjectToOpen): Promise<boolean> {
-  if (late.openProject === undefined) {
-    await new Promise<void>((resolve) => {
-      late.openerWaits.push(resolve);
-    });
+  if (late.window === undefined) {
+    await new Promise<void>((resolve) => late.openerWaits.push(resolve));
   }
-  return joined(late.openProject)(file);
+  return joined(late.window).openProject(file);
 }
 
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
@@ -201,6 +203,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       saveFile: () => joined(late.storage).saveFile(),
       readFile: (bytes) => joined(late.storage).readFile(bytes),
       openProject: (file) => openOnceDrawn(late, file),
+      blocksPicture: (project) => joined(late.window).blocksPicture(project),
     },
     readSetting: (fullName, setting) =>
       readJoinedSetting(fullName, setting, {
@@ -277,7 +280,7 @@ type Layers = {
   setup: BaseSetup;
 };
 
-type HandOvers = Pick<Base, 'setWords' | 'setRunner' | 'setStorage' | 'setProjectOpener'>;
+type HandOvers = Pick<Base, 'setWords' | 'setRunner' | 'setStorage' | 'setWindowParts'>;
 
 // What the App hands over once it exists. It is kept in `late`, so it stays across rebuilds.
 function makeHandOvers(late: LateParts): HandOvers {
@@ -291,8 +294,8 @@ function makeHandOvers(late: LateParts): HandOvers {
     setStorage: (storage) => {
       late.storage = storage;
     },
-    setProjectOpener: (openProject) => {
-      late.openProject = openProject;
+    setWindowParts: (parts) => {
+      late.window = parts;
       for (const resume of late.openerWaits.splice(0)) resume();
     },
   };

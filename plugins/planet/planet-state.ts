@@ -1,9 +1,13 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
 import { loadMemory, storeMemory } from './memory-storage';
 import { openDraftStorage } from './offline-drafts';
 import type { DraftStorage } from './offline-drafts';
-import { followPlanetAddress, takeHomesEntry } from './planet-address';
+import { followPlanetAddress, goToBlocks, takeHomesEntry } from './planet-address';
+import { afterReplace, afterRestore } from './planet-memory';
 import type { PlanetMemory } from './planet-memory';
+import { makeSharedBlocks } from './shared-blocks';
+import type { SharedBlocks } from './shared-blocks';
 
 /** What Planet shows now: nothing, its menu, or the Planet page at one of its screens. */
 export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
@@ -27,6 +31,8 @@ export type PlanetState = {
   hasUnsavedChanges: (project: Project) => boolean;
   /** Pictures already made or fetched, by a name like a repo's or a version's, so each is made once. */
   pictures: Map<string, Promise<string | null>>;
+  /** The projects read to draw their blocks. */
+  sharedBlocks: SharedBlocks;
   /** The drafts kept offline, opened the first time they are needed. */
   openDrafts: () => Promise<DraftStorage>;
 };
@@ -101,6 +107,7 @@ function makePlanetState(): PlanetState {
     },
     hasUnsavedChanges: (project) => project !== savedProject,
     pictures: new Map(),
+    sharedBlocks: makeSharedBlocks(),
     openDrafts: makeDraftOpener(),
   };
 }
@@ -108,11 +115,26 @@ function makePlanetState(): PlanetState {
 // Each start stops following the page's address when it ends.
 const addressStops = new WeakMap<PluginApi, () => void>();
 
+// Replace keeps the open project's id, so without this a moment of the new project would go to the old one's repo.
+function untrackWhenReplaced(api: PluginApi, planet: PlanetState): void {
+  api.messages.on('app.projectReplaced', ({ data }) => {
+    const id = isPlainObject(data) ? data.id : undefined;
+    if (typeof id === 'string') planet.remember((memory) => afterReplace(memory, id));
+  });
+  api.messages.on('save-points.restored', ({ data }) => {
+    if (!isPlainObject(data)) return;
+    const { projectId, made } = data;
+    if (typeof projectId !== 'string' || typeof made !== 'string') return;
+    planet.remember((memory) => afterRestore(memory, projectId, made));
+  });
+}
+
 /** Makes Planet's state as the plugin starts, in step with the page's address. */
 export function startPlanetState(api: PluginApi): void {
   const planet = makePlanetState();
   states.set(api, planet);
   addressStops.set(api, followPlanetAddress(planet));
+  untrackWhenReplaced(api, planet);
 }
 
 /** Stops following the page's address as the plugin stops. */
@@ -130,6 +152,12 @@ export function findPlanet(api: PluginApi): PlanetState {
 /** The press of Planet… in the project menu: opens the Planet menu. */
 export function openMenu(api: PluginApi): void {
   findPlanet(api).show('menu');
+}
+
+/** Opens Settings, where the server address is. Settings opens under the Planet page and over the blocks, so those show first. */
+export function openServerSettings(api: PluginApi): void {
+  goToBlocks(findPlanet(api));
+  api.tools.openSettings();
 }
 
 /** The Home tile's press: opens Planet at Explore. */

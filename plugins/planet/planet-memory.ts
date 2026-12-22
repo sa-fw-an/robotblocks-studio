@@ -31,6 +31,8 @@ export type PlanetMemory = {
   liked: string[];
   reported: string[];
   hasSeenTutorial: boolean;
+  // When each open project was last replaced by another under the same id, as an ISO date and time.
+  replaced: Record<string, string>;
 };
 
 /** What Planet keeps before anything is tracked. The id is made on first use. */
@@ -40,6 +42,7 @@ export const EMPTY_MEMORY: PlanetMemory = {
   liked: [],
   reported: [],
   hasSeenTutorial: false,
+  replaced: {},
 };
 
 /** How many versions Time travel keeps to show offline. */
@@ -51,6 +54,15 @@ function textOf(value: PlainValue | undefined): string | undefined {
 
 function textsOf(value: PlainValue | undefined): string[] {
   return isList(value) ? value.filter((item) => typeof item === 'string') : [];
+}
+
+function textsByName(value: PlainValue | undefined): Record<string, string> {
+  if (value === undefined || !isPlainObject(value)) return {};
+  const texts: Record<string, string> = {};
+  for (const [name, item] of Object.entries(value)) {
+    if (typeof item === 'string') texts[name] = item;
+  }
+  return texts;
 }
 
 function readCredit(value: PlainValue | undefined): Credit | null {
@@ -96,6 +108,7 @@ export function readMemory(saved: PlainValue | undefined): PlanetMemory {
     liked: textsOf(saved.liked),
     reported: textsOf(saved.reported),
     hasSeenTutorial: saved.hasSeenTutorial === true,
+    replaced: textsByName(saved.replaced),
   };
 }
 
@@ -114,13 +127,31 @@ export function changeMine(
   return { ...memory, mine };
 }
 
+// Memory with no project of mine tracking this open project any more.
+function untrack(memory: PlanetMemory, openProjectId: string): PlanetMemory {
+  const mine = memory.mine.map((each) =>
+    each.project === openProjectId ? { ...each, project: null } : each,
+  );
+  return { ...memory, mine };
+}
+
+/** Memory after another project took the open one's place under the same id: nothing of mine tracks it. */
+export function afterReplace(memory: PlanetMemory, openProjectId: string): PlanetMemory {
+  const replaced = { ...memory.replaced, [openProjectId]: new Date().toISOString() };
+  return { ...untrack(memory, openProjectId), replaced };
+}
+
+/** Memory after a save point made at `made` came back. One from before a Replace holds the old project. */
+export function afterRestore(memory: PlanetMemory, openProjectId: string, made: string) {
+  const replacedAt = memory.replaced[openProjectId];
+  const isFromBefore = replacedAt !== undefined && made <= replacedAt;
+  return isFromBefore ? afterReplace(memory, openProjectId) : memory;
+}
+
 /** Memory with a new project of mine first. A project here tracks only one of mine, so an older link goes. */
 export function addMine(memory: PlanetMemory, added: MyProject): PlanetMemory {
-  const others = memory.mine
-    .filter((each) => each.repoName !== added.repoName)
-    .map((each) =>
-      added.project !== null && each.project === added.project ? { ...each, project: null } : each,
-    );
+  const freed = added.project === null ? memory : untrack(memory, added.project);
+  const others = freed.mine.filter((each) => each.repoName !== added.repoName);
   return { ...memory, mine: [added, ...others] };
 }
 

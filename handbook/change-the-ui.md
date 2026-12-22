@@ -61,6 +61,7 @@ A tool reaches the rest of the window through `api.tools`:
 | `api.tools.open(name)` | opens another of your plugin's tools, or brings it to the front |
 | `api.tools.showBlock(id)` | scrolls the editor to a block and makes it glow |
 | `api.tools.showPalette(fullName)` | opens the side panel at a palette, like `logic.flow` |
+| `api.tools.openSettings()` | opens Settings at Online, where the server address is |
 | `api.tools.play()` | starts a run exactly as the Play button does. It gives `false`, and plays nothing, when no stack starts on Play, so say why with your own words |
 | `api.tools.playProject(project, { pauseAt })` | plays a project your tool made, without saving it: its edit steps go to a throwaway copy. The run pauses each time it reaches a block in `pauseAt`, and `run.paused` names that block |
 | `api.tools.stop()`, `api.tools.step()`, `api.tools.resume()` | Stop, Step and Continue, as the run buttons do |

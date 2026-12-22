@@ -10,7 +10,7 @@ import { fetchSaveAt } from '../version-calls';
 import type { Moment } from './moments';
 import { idOf } from './moments';
 import { ownedOf } from './project-tasks';
-import { openSaveFile } from './task-parts';
+import { openAndWatch, openSaveFile, trackIfMine } from './task-parts';
 import type { TaskParts } from './task-parts';
 
 // Offline, the version waits as a draft, and goes to Planet when the browser is back online.
@@ -64,11 +64,15 @@ export async function saveOf(
   return fetchSaveAt(parts.server, { repoName: target.repoName, sha: moment.version.sha });
 }
 
-/** Opens one moment the way Open a file… does: the app asks whether to replace or merge. */
+/** Opens one moment the way Open a file… does: the app asks whether to replace or merge. Replaced, the
+ * project here is at that moment. */
 export async function openMomentTask(parts: TaskParts, target: MyProject, moment: Moment) {
   const save = await saveOf(parts, target, moment);
   if (!save.isOk) return save.problem;
-  const problem = await openSaveFile(parts.api, textToSave(save.value), target.title);
+  const { problem, isReplaced } = await openAndWatch(parts.api, () =>
+    openSaveFile(parts.api, textToSave(save.value), target.title),
+  );
+  if (isReplaced) trackIfMine(parts, target.repoName, idOf(moment));
   return problem ?? 'done.opened';
 }
 

@@ -109,7 +109,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **repo** | One project on Planet, with its save, picture and every saved version. Its name is the `repoName`. | folder, record |
 | **owner key** | The secret Planet gives back when you track a project or remix one. Only it can save, share or hide that project. This browser keeps it. | password, token |
 | **version** | One saved state of a project on Planet, a commit with a short message. The window calls it a *saved moment*; **Save this moment** adds one. | revision |
-| **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Track my project** makes the repo, hidden until you share it. | synced |
+| **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Replace** ends it. **Track my project** makes the repo, hidden until you share it. | synced |
 | **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Hide** takes it back. | publish (the server's word) |
 | **Time travel** | Planet's list of a project's versions, newest first, to go back to one, open it, or undo your changes since. | history panel |
 | **draft** | A new project or version saved while offline. It waits in this browser and goes to Planet when the browser is back online. | queue item |

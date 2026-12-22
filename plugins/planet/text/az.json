@@ -10,7 +10,9 @@
     "screens": "Göstər",
     "back": "Layihəmə qayıt",
     "tutorial": "Necə işləyir",
-    "search": "Layihələri və adamları axtar"
+    "search": "Layihələri və adamları axtar",
+    "openSettings": "Ayarları aç",
+    "tryAgain": "Yenidən cəhd et"
   },
   "screens": {
     "explore": "Kəşf et",
@@ -43,13 +45,19 @@
     "loading": "Layihələr axtarılır…",
     "emptyTitle": "Heç bir layihə tapılmadı",
     "emptyText": "Başqa sözlər və ya başqa teq yoxla.",
-    "keptHere": "Planetə qoşulmaq olmur. Bunlar bu brauzerin keçən dəfə gördüyü layihələrdir."
+    "keptHere": "Planetə qoşulmaq olmur. Bunlar bu brauzerin keçən dəfə gördüyü layihələrdir.",
+    "notConnectedTitle": "Planet qoşulmayıb",
+    "offTitle": "Bu serverdə Planet yoxdur",
+    "offlineTitle": "Sən oflaynsan",
+    "offlineText": "Yenidən onlayn olanda paylaşılan layihələr görünəcək.",
+    "failedTitle": "Layihələr yüklənmədi",
+    "firstTitle": "Hələ heç nə paylaşılmayıb",
+    "firstText": "Layihələrindən birini paylaş, burada görünsün."
   },
   "card": {
     "by": "müəllif: {maker}",
     "noMaker": "müəllif: kimsə",
     "likes": "Bəyənmələr: {count}",
-    "noPicture": "Şəkil yoxdur",
     "pictureAlt": "“{title}” layihəsinin səhnəsi",
     "remixedFrom": "“{title}” layihəsindən remiks edilib"
   },
@@ -67,7 +75,10 @@
     "download": "Endir",
     "report": "Şikayət et…",
     "reported": "Şikayət edildi",
-    "remixNote": "Remiks sənin olan bir nüsxə yaradır. Orada birincisini kimin yaratdığı yazılır."
+    "remixNote": "Remiks sənin olan bir nüsxə yaradır. Orada birincisini kimin yaratdığı yazılır.",
+    "copyLink": "Keçidi kopyala",
+    "linkCopied": "Keçid kopyalandı",
+    "linkLabel": "Keçidi buradan kopyala"
   },
   "mineList": {
     "label": "Bu brauzerdən izlənənlər",
@@ -224,7 +235,7 @@
     "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər."
   },
   "problems": {
-    "off": "Planet söndürülüb. Onu Ayarlarda yandır.",
+    "off": "Bu server Planetsiz işləyir. Ayarlarda başqasını seç.",
     "noAnswer": "Planet cavab vermir. Bir azdan yenə yoxla.",
     "tooMany": "Eyni anda çox sorğu var. Bir az gözlə, sonra yenə yoxla.",
     "wrongKey": "Bu brauzer həmin layihəni dəyişə bilməz.",
@@ -236,10 +247,12 @@
     "noGoingBack": "Geri qayıtmaq üçün Yadda saxlama nöqtələri plagini lazımdır. Əvəzində anı aç.",
     "tooManyWaiting": "Artıq 5 yadda saxlama sinxronlaşmanı gözləyir. Əvvəlcə onları göndərmək üçün onlayn ol.",
     "stillWaiting": "Bu layihə əvvəlcə onlayn olmağı gözləyir.",
-    "other": "Serverdə nəsə səhv getdi. Yenə yoxla."
+    "other": "Serverdə nəsə səhv getdi. Yenə yoxla.",
+    "notConnected": "Planetə server lazımdır. Ünvanını Ayarlarda əlavə et."
   },
   "link": {
     "pressPlay": "Bu layihəni eşitmək üçün Səsləndir düyməsinə bas.",
-    "play": "Səsləndir"
+    "play": "Səsləndir",
+    "notConnected": "Bu keçid Planetdəki layihəni açır, amma Planet qoşulmayıb. Ayarlarda server əlavə et, sonra keçidi yenidən aç."
   }
 }

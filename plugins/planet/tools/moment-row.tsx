@@ -6,6 +6,7 @@ import type { Action } from './action-buttons';
 import { createdOf, messageOf } from './moments';
 import type { Moment } from './moments';
 import type { Dialog } from './planet-dialogs';
+import { NoBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
 import { sayWhen } from './relative-time';
 import { useMomentPicture } from './use-picture';
@@ -91,7 +92,11 @@ function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'ta
   const alt = planet.api.text
     .find('travel.pictureAlt')
     .replace('{message}', wordsOf(planet, moment));
-  return <ProjectPicture src={picture} alt={alt} noPicture="" />;
+  return (
+    <ProjectPicture src={picture} alt={alt}>
+      <NoBlocks />
+    </ProjectPicture>
+  );
 }
 
 /** One moment on Time travel's path: a small picture, what changed and when, and Go back or Open. */

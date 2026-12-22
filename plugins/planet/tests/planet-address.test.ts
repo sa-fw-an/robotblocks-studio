@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
+import { makeBaseStandIns } from '@rbs/kernel';
 import { afterEach, expect, test, vi } from 'vitest';
-import { findPlanet, openExplore } from '../planet-state';
+import { findPlanet, openExplore, openServerSettings } from '../planet-state';
 import { startPlanet } from './start-planet';
 
 afterEach(() => {
@@ -11,9 +12,11 @@ afterEach(() => {
 
 async function startAt(hash: string) {
   history.replaceState(null, '', `/${hash}`);
-  const kernel = await startPlanet({ isOn: false, reason: 'noAddress' });
+  const openSettings = vi.fn();
+  const tools = { ...makeBaseStandIns().tools, openSettings };
+  const kernel = await startPlanet({ isOn: false, reason: 'noAddress' }, { tools });
   const api = kernel.apiFor('planet');
-  return { kernel, api, planet: findPlanet(api) };
+  return { kernel, api, planet: findPlanet(api), openSettings };
 }
 
 test('the Planet page opens at #planet, and going Back closes it', async () => {
@@ -51,4 +54,17 @@ test('a stopped Planet no longer follows the address', async () => {
   window.dispatchEvent(new PopStateEvent('popstate'));
 
   expect(planet.readShown()).toBe('nothing');
+});
+
+test('Open Settings leaves Planet for the blocks, with Planet still one Back away', async () => {
+  const { api, planet, openSettings } = await startAt('#home');
+  openExplore(api);
+  const entries = history.length;
+
+  openServerSettings(api);
+
+  expect(planet.readShown()).toBe('nothing');
+  expect(location.hash).toBe('');
+  expect(history.length).toBe(entries + 1);
+  expect(openSettings).toHaveBeenCalledOnce();
 });

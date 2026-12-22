@@ -55,6 +55,11 @@
   font-size: 15px;
 }
 
+/* A placeholder is grey, dark in a dark theme, so its words have a colour of their own. */
+.rbs-block.is-placeholder {
+  --block-text: var(--block-placeholder-text);
+}
+
 .rbs-outline {
   position: absolute;
   left: 0;

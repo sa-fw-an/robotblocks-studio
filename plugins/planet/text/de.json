@@ -10,7 +10,9 @@
     "screens": "Zeigen",
     "back": "Zurück zu meinem Projekt",
     "tutorial": "So funktioniert es",
-    "search": "Projekte und Leute suchen"
+    "search": "Projekte und Leute suchen",
+    "openSettings": "Einstellungen öffnen",
+    "tryAgain": "Noch einmal versuchen"
   },
   "screens": {
     "explore": "Entdecken",
@@ -43,13 +45,19 @@
     "loading": "Projekte werden gesucht…",
     "emptyTitle": "Keine Projekte gefunden",
     "emptyText": "Versuch andere Wörter oder ein anderes Schlagwort.",
-    "keptHere": "Planet ist nicht erreichbar. Das sind die Projekte, die dieser Browser zuletzt gesehen hat."
+    "keptHere": "Planet ist nicht erreichbar. Das sind die Projekte, die dieser Browser zuletzt gesehen hat.",
+    "notConnectedTitle": "Planet ist nicht verbunden",
+    "offTitle": "Dieser Server hat kein Planet",
+    "offlineTitle": "Du bist offline",
+    "offlineText": "Geteilte Projekte erscheinen wieder, wenn du online bist.",
+    "failedTitle": "Die Projekte wurden nicht geladen",
+    "firstTitle": "Noch nichts geteilt",
+    "firstText": "Teile eines deiner Projekte, dann erscheint es hier."
   },
   "card": {
     "by": "von {maker}",
     "noMaker": "von jemandem",
     "likes": "Gefällt: {count}",
-    "noPicture": "Kein Bild",
     "pictureAlt": "Die Bühne von „{title}“",
     "remixedFrom": "Remix von „{title}“"
   },
@@ -67,7 +75,10 @@
     "download": "Herunterladen",
     "report": "Melden…",
     "reported": "Gemeldet",
-    "remixNote": "Ein Remix macht eine Kopie, die dir gehört. Darin steht, wer das Original gemacht hat."
+    "remixNote": "Ein Remix macht eine Kopie, die dir gehört. Darin steht, wer das Original gemacht hat.",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert",
+    "linkLabel": "Kopiere den Link von hier"
   },
   "mineList": {
     "label": "Von diesem Browser verfolgt",
@@ -224,7 +235,7 @@
     "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen."
   },
   "problems": {
-    "off": "Planet ist aus. Schalte es in den Einstellungen ein.",
+    "off": "Dieser Server läuft ohne Planet. Wähle in den Einstellungen einen anderen.",
     "noAnswer": "Planet antwortet nicht. Versuch es gleich noch einmal.",
     "tooMany": "Zu viel auf einmal. Warte ein bisschen und versuch es dann noch einmal.",
     "wrongKey": "Dieser Browser kann dieses Projekt nicht ändern.",
@@ -236,10 +247,12 @@
     "noGoingBack": "Zurückgehen braucht das Plugin Speicherpunkte. Öffne stattdessen den Moment.",
     "tooManyWaiting": "5 Speicherungen warten schon aufs Abgleichen. Geh online, um sie zuerst zu senden.",
     "stillWaiting": "Dieses Projekt wartet darauf, zuerst online zu gehen.",
-    "other": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal."
+    "other": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal.",
+    "notConnected": "Planet braucht einen Server. Trag seine Adresse in den Einstellungen ein."
   },
   "link": {
     "pressPlay": "Drück Spielen, um dieses Projekt zu hören.",
-    "play": "Spielen"
+    "play": "Spielen",
+    "notConnected": "Dieser Link öffnet ein Projekt auf Planet, aber Planet ist nicht verbunden. Trag in den Einstellungen einen Server ein und öffne den Link dann noch einmal."
   }
 }

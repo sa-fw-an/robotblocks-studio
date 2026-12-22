@@ -10,7 +10,9 @@
     "screens": "Mostrar",
     "back": "Voltar para o meu projeto",
     "tutorial": "Como funciona",
-    "search": "Buscar projetos e pessoas"
+    "search": "Buscar projetos e pessoas",
+    "openSettings": "Abrir Configurações",
+    "tryAgain": "Tentar de novo"
   },
   "screens": {
     "explore": "Explorar",
@@ -43,13 +45,19 @@
     "loading": "Procurando projetos…",
     "emptyTitle": "Nenhum projeto encontrado",
     "emptyText": "Tente outras palavras ou outra etiqueta.",
-    "keptHere": "Não dá para acessar o Planeta. Estes são os projetos que este navegador viu da última vez."
+    "keptHere": "Não dá para acessar o Planeta. Estes são os projetos que este navegador viu da última vez.",
+    "notConnectedTitle": "O Planeta não está conectado",
+    "offTitle": "Este servidor não tem o Planeta",
+    "offlineTitle": "Você está sem internet",
+    "offlineText": "Os projetos compartilhados voltam quando a internet voltar.",
+    "failedTitle": "Os projetos não carregaram",
+    "firstTitle": "Nada compartilhado ainda",
+    "firstText": "Compartilhe um dos seus projetos e ele aparece aqui."
   },
   "card": {
     "by": "por {maker}",
     "noMaker": "por alguém",
     "likes": "Curtidas: {count}",
-    "noPicture": "Sem imagem",
     "pictureAlt": "O palco de “{title}”",
     "remixedFrom": "Remixado de “{title}”"
   },
@@ -67,7 +75,10 @@
     "download": "Baixar",
     "report": "Denunciar…",
     "reported": "Denunciado",
-    "remixNote": "Remixar faz uma cópia que é sua. Ela mostra quem fez a primeira."
+    "remixNote": "Remixar faz uma cópia que é sua. Ela mostra quem fez a primeira.",
+    "copyLink": "Copiar link",
+    "linkCopied": "Link copiado",
+    "linkLabel": "Copie o link daqui"
   },
   "mineList": {
     "label": "Acompanhados neste navegador",
@@ -224,7 +235,7 @@
     "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar."
   },
   "problems": {
-    "off": "O Planeta está desligado. Ligue nas Configurações.",
+    "off": "Este servidor funciona sem o Planeta. Escolha outro nas Configurações.",
     "noAnswer": "O Planeta não responde. Tente de novo daqui a pouco.",
     "tooMany": "Muitos pedidos de uma vez. Espere um pouco e tente de novo.",
     "wrongKey": "Este navegador não pode mudar esse projeto.",
@@ -236,10 +247,12 @@
     "noGoingBack": "Voltar precisa do plugin Pontos de salvamento. Abra o momento em vez disso.",
     "tooManyWaiting": "Já tem 5 salvamentos esperando para sincronizar. Conecte-se à internet para enviá-los primeiro.",
     "stillWaiting": "Este projeto está esperando para ir para a internet primeiro.",
-    "other": "Algo deu errado no servidor. Tente de novo."
+    "other": "Algo deu errado no servidor. Tente de novo.",
+    "notConnected": "O Planeta precisa de um servidor. Adicione o endereço dele nas Configurações."
   },
   "link": {
     "pressPlay": "Toque em Executar para ouvir este projeto.",
-    "play": "Executar"
+    "play": "Executar",
+    "notConnected": "Este link abre um projeto do Planeta, mas o Planeta não está conectado. Adicione um servidor nas Configurações e abra o link de novo."
   }
 }

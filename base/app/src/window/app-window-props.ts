@@ -37,6 +37,8 @@ export type AppWindowProps = {
   userSettings: UserSettings;
   // True on a later visit, when no start screen such as the intro covers the window, so Home opens at start.
   isHomeAtStart: boolean;
+  // True when the address names something to open, like a shared link's `?id=`, so the blocks show in place of Home.
+  isLinkVisit: boolean;
   findText: FindText;
   // The app's release version, which Help ▸ About shows; the join knows it from its build.
   appVersion: string;
@@ -89,6 +91,6 @@ export type AppWindowProps = {
   serverConnection: Pick<ServerApi, 'connection' | 'watchConnection'>;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
-  // The window hands its way of opening save files to the join, for a plugin's `api.files.openProject`.
-  keepProjectOpener: (openProject: FilesApi['openProject']) => void;
+  // The window hands its way of opening save files and of drawing blocks to the join, for a plugin's `api.files`.
+  keepWindowParts: (parts: Pick<FilesApi, 'openProject' | 'blocksPicture'>) => void;
 };

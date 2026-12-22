@@ -5,6 +5,7 @@ import { likeProject } from '../explore-calls';
 import type { SharedProject } from '../read-projects';
 import { ActionButtons } from './action-buttons';
 import type { Action } from './action-buttons';
+import { CopyLink } from './copy-link';
 import type { Planet } from './use-planet';
 
 type ActionsProps = {
@@ -113,7 +114,7 @@ function otherActions({ planet, project, close, askToReport }: ActionsProps): Ac
   ];
 }
 
-/** The viewer's buttons: Remix first as the one main action, then Open, Like and Download, then the quiet ones. */
+/** The viewer's buttons: Remix first as the one main action, then Open, Like, Copy link and Download, then the quiet ones. */
 export function ViewerActions(props: ActionsProps): ReactNode {
   return (
     <div className="planet-viewer-actions">
@@ -124,6 +125,7 @@ export function ViewerActions(props: ActionsProps): ReactNode {
         isBusy={props.planet.isBusy}
       />
       <LikeButton planet={props.planet} project={props.project} />
+      <CopyLink planet={props.planet} repoName={props.project.repoName} />
       <ActionButtons
         className="planet-action-row is-end"
         label={props.project.title}
