@@ -52,27 +52,33 @@ function answerOf(route: Route, answers: Answers, calls: PlanetCall[]) {
 
 // The app's connection to the server is an EventSource. A route can't hold a stream open, so the page
 // gets a stand-in that says hello with Planet on and stays open. Call before the page opens.
-async function fakeConnection(page: Page): Promise<void> {
-  await page.addInitScript(() => {
+async function fakeConnection(page: Page, features: readonly string[]): Promise<void> {
+  await page.addInitScript((offered) => {
     class OpenEventSource extends EventTarget {
       constructor() {
         super();
         queueMicrotask(() => {
-          this.dispatchEvent(new MessageEvent('hello', { data: '{"features":["planet"]}' }));
+          this.dispatchEvent(
+            new MessageEvent('hello', { data: JSON.stringify({ features: offered }) }),
+          );
         });
       }
       close = (): void => undefined;
     }
     Object.assign(window, { EventSource: OpenEventSource });
-  });
+  }, features);
 }
 
-/** Answers the server's connection, its health and Planet's routes in the page, so no test ever reaches GitHub. Gives back every call. */
-export async function fakePlanet(page: Page, answers: Answers = {}): Promise<PlanetCall[]> {
+/** Answers the server's connection, its health and Planet's routes in the page, so no test ever reaches GitHub. Gives back every call. The server offers Planet unless `features` leaves it out. */
+export async function fakePlanet(
+  page: Page,
+  answers: Answers = {},
+  features: readonly string[] = ['planet'],
+): Promise<PlanetCall[]> {
   const calls: PlanetCall[] = [];
-  await fakeConnection(page);
+  await fakeConnection(page, features);
   await page.route(`${FAKE_SERVER}/health`, (route) =>
-    route.fulfill({ json: { ok: true, features: ['planet'] } }),
+    route.fulfill({ json: { ok: true, features } }),
   );
   await page.route(`${FAKE_SERVER}/api/github/**`, (route) =>
     answerOf(route, { ...LIST_ANSWERS, ...answers }, calls),
@@ -83,8 +89,8 @@ export async function fakePlanet(page: Page, answers: Answers = {}): Promise<Pla
 /** Opens the app with Planet on, at the fake server. */
 export async function openWithPlanet(page: Page): Promise<void> {
   await openApp(page);
-  await turnOnPlugins(page, ['Planet']);
   await setServerAddress(page, FAKE_SERVER);
+  await turnOnPlugins(page, ['Planet']);
 }
 
 /** Opens the Planet menu from Planet… in the project menu. */

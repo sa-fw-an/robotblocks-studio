@@ -3,7 +3,7 @@ import { StartStack } from './block-pictures';
 import { AskPicture, SidePanelPicture, ToolsPicture } from './panel-pictures';
 import { StackAndStage, StageAndTray, StageButtons, StageWithTurtle } from './stage-pictures';
 import type { StageLook } from './stage-pictures';
-import { HomePicture, PickerCards, PlanetAndLessons } from './start-pictures';
+import { HomePicture, OneHomeTile, PickerCards } from './start-pictures';
 import {
   HelpMenuPicture,
   ProjectMenuPicture,
@@ -36,7 +36,8 @@ const PICTURES = {
   stageButtons: (parts: PictureParts) => <StageButtons {...parts} />,
   tools: ({ find }: PictureParts) => <ToolsPicture find={find} />,
   ask: ({ find }: PictureParts) => <AskPicture find={find} />,
-  planetLessons: ({ find }: PictureParts) => <PlanetAndLessons find={find} />,
+  planet: ({ find }: PictureParts) => <OneHomeTile find={find} icon="globe" words="planet" />,
+  lessons: ({ find }: PictureParts) => <OneHomeTile find={find} icon="compass" words="lessons" />,
   settings: ({ find }: PictureParts) => <SettingsPicture find={find} />,
   help: ({ find }: PictureParts) => <HelpMenuPicture find={find} />,
   keys: ({ find }: PictureParts) => <KeyCaps find={find} />,

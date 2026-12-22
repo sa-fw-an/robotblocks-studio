@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { SLIDES } from '../slides';
+import { listSlides } from '../slides';
 import english from '../text/en.json' with { type: 'json' };
 import { WELCOME_SLIDES } from '../welcome-slides';
 import { addTarget, answerWelcome, showTourButton, slidesWindow, startButton } from './show-tour';
@@ -64,5 +64,5 @@ test('the tour button opens all the slides in place of the welcome', async () =>
 
   fireEvent.click(startButton());
 
-  expect(slidesWindow().textContent).toContain(`1/${SLIDES.length}`);
+  expect(slidesWindow().textContent).toContain(`1/${listSlides(false).length}`);
 });

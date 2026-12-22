@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Startseite",
-      "text": "Die Startseite öffnet sich jedes Mal, wenn du wiederkommst. Mach mit deinem letzten Projekt weiter, beginne ein Neues Projekt oder öffne Beispiele, Planet, Lektionen oder eins aus Meine Projekte. Das Symbol der App in der Symbolleiste öffnet die Startseite wieder."
+      "text": "Die Startseite öffnet sich jedes Mal, wenn du wiederkommst. Mach mit deinem letzten Projekt weiter, beginne ein Neues Projekt oder öffne Beispiele, Lektionen oder eins aus Meine Projekte. Das Symbol der App in der Symbolleiste öffnet die Startseite wieder."
     },
     "toolbar": {
       "title": "Die Symbolleiste",
@@ -202,9 +202,13 @@
       "title": "Fragen",
       "text": "Fragen öffnet sich neben deinen Blöcken. Der Helfer beantwortet Fragen und kann ein Projekt machen oder reparieren, der Melodiemacher macht Melodien, und Rückblick spricht über das, was du gemacht hast. Fragen braucht einen Server: Trag seine Adresse unter Einstellungen › Online ein."
     },
-    "planetLessons": {
-      "title": "Planet und Lektionen",
-      "text": "Planet teilt deine Projekte und findet, was andere teilen. Lektionen sind geführte Schritte mit Abzeichen und einem Entdeckertagebuch. Öffne sie von der Startseite oder aus der Liste der Werkzeuge."
+    "planet": {
+      "title": "Planet",
+      "text": "Planet teilt deine Projekte und findet, was andere teilen. Öffne ihn von der Startseite oder aus der Liste der Werkzeuge."
+    },
+    "lessons": {
+      "title": "Lektionen",
+      "text": "Lektionen sind geführte Schritte mit Abzeichen und einem Entdeckertagebuch. Öffne sie von der Startseite oder aus der Liste der Werkzeuge."
     },
     "settings": {
       "title": "Einstellungen",

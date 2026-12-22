@@ -27,6 +27,7 @@ import { makeProgram, startSea } from './test-base';
 import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fakes';
 
 type WindowOptions = {
+  hiddenPlugins?: ReadonlySet<string>;
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   isHomeAtStart?: boolean;
@@ -212,6 +213,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     examples: options.examples ?? [],
     pluginsPage: (links: SettingsLinks) => <PluginsPageStandIn {...links} />,
     pluginSwitches: { list: [], turnOn: () => undefined, turnOff: () => undefined },
+    hiddenPlugins: options.hiddenPlugins ?? new Set<string>(),
     serverConnection: {
       connection: () => NO_SERVER,
       watchConnection: () => () => undefined,

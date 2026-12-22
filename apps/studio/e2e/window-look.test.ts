@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { chooseFromProjectMenu } from './project-menu-page';
-import { turnOnPlugins } from './settings-page';
+import { setServerAddress, SILENT_SERVER, turnOnPlugins } from './settings-page';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -26,7 +26,10 @@ test('a plugin’s toolbar button is as quiet as the window’s own, not the bro
   page,
 }) => {
   await openApp(page);
+  await setServerAddress(page, SILENT_SERVER);
   await turnOnPlugins(page, ['Ask']);
+  // Setting the address left the pointer on Settings, which would show its hover look.
+  await page.mouse.move(600, 400);
   const settings = page.getByRole('button', { name: 'Settings', exact: true });
   const ask = page.getByRole('button', { name: 'Ask AI' });
 
@@ -36,7 +39,7 @@ test('a plugin’s toolbar button is as quiet as the window’s own, not the bro
       return [style.borderStyle, style.backgroundColor, style.height, style.borderRadius];
     });
 
-  expect(await look(ask)).toEqual(await look(settings));
+  await expect.poll(async () => await look(settings)).toEqual(await look(ask));
 });
 
 test('full screen’s Back to window is as quiet as the stage’s icon buttons, on the same line', async ({

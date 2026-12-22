@@ -106,6 +106,7 @@ type WindowMiddleProps = {
   workspace: ReactNode;
   userSettings: UserSettings;
   pluginSwitches: AppWindowProps['pluginSwitches'];
+  hiddenPlugins: AppWindowProps['hiddenPlugins'];
   // On a phone the status items show in the Tools tab; elsewhere this is undefined.
   phoneStatusBar: ReactNode;
   toolParts: ToolParts;

@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Inicio",
-      "text": "Inicio se abre cada vez que vuelves. Continúa tu último proyecto, empieza un Proyecto nuevo o abre Ejemplos, Planeta, Lecciones o uno de Mis proyectos. El icono de la app en la barra de herramientas vuelve a abrir Inicio."
+      "text": "Inicio se abre cada vez que vuelves. Continúa tu último proyecto, empieza un Proyecto nuevo o abre Ejemplos, Lecciones o uno de Mis proyectos. El icono de la app en la barra de herramientas vuelve a abrir Inicio."
     },
     "toolbar": {
       "title": "La barra de herramientas",
@@ -202,9 +202,13 @@
       "title": "Preguntar",
       "text": "Preguntar se abre junto a tus bloques. El Ayudante responde preguntas y puede crear o arreglar un proyecto, el Creador de melodías crea melodías, y Reflexión habla de lo que has creado. Preguntar necesita un servidor: añade su dirección en Ajustes › En línea."
     },
-    "planetLessons": {
-      "title": "Planeta y Lecciones",
-      "text": "Planeta comparte tus proyectos y encuentra lo que comparten otras personas. Lecciones son pasos guiados con insignias y un Diario de Exploración. Ábrelos desde Inicio o desde la lista de herramientas."
+    "planet": {
+      "title": "Planeta",
+      "text": "Planeta comparte tus proyectos y encuentra lo que comparten otras personas. Ábrelo desde Inicio o desde la lista de herramientas."
+    },
+    "lessons": {
+      "title": "Lecciones",
+      "text": "Lecciones son pasos guiados con insignias y un Diario de Exploración. Ábrelas desde Inicio o desde la lista de herramientas."
     },
     "settings": {
       "title": "Ajustes",

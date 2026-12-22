@@ -152,7 +152,7 @@
     },
     "home": {
       "title": "Uta",
-      "text": "Uta sapa kuti kutt'anktax ukhax jist'arasi. Qhipa proyectomamp Nayrar sartaña, mä Machaq proyecto qallta, jan ukax Ejemplonaka, Planeta, Yatichäwinaka jan ukax Proyectonakaja ukat maya jist'ara. Herramienta barran app ukan iconopax wasitat Uta jist'ari."
+      "text": "Uta sapa kuti kutt'anktax ukhax jist'arasi. Qhipa proyectomamp Nayrar sartaña, mä Machaq proyecto qallta, jan ukax Ejemplonaka, Yatichäwinaka jan ukax Proyectonakaja ukat maya jist'ara. Herramienta barran app ukan iconopax wasitat Uta jist'ari."
     },
     "toolbar": {
       "title": "Herramienta barra",
@@ -202,9 +202,13 @@
       "title": "Jiskt'aña",
       "text": "Jiskt'aña ukax bloquenakam jak'an jist'arasi. Yanapiri ukax jiskt'awinak jaysi, mä proyecto luraspa jan ukax askichaspawa, Q'uchu luriri ukax q'uchunak luri, ukat Amuyt'awi ukax kuns lurta uka tuqit arsu. Jiskt'añax mä servidor munaraki: direccionap Wakicht'awinaka › Internet ukan yapxatam."
     },
-    "planetLessons": {
-      "title": "Planeta, Yatichäwinaka",
-      "text": "Planeta ukax proyectonakam yaqhanakamp chikt'i, yaqhanakan chikt'atanakap thaqhi. Yatichäwinakax chimpunakampi, Thaqirin Qillqapampi irpat sartanakawa. Uta ukat jist'aram, jan ukax herramientanakan listapat."
+    "planet": {
+      "title": "Planeta",
+      "text": "Planeta ukax proyectonakam yaqhanakamp chikt'i, yaqhanakan chikt'atanakap thaqhi. Uta ukat jist'aram, jan ukax herramientanakan listapat."
+    },
+    "lessons": {
+      "title": "Yatichäwinaka",
+      "text": "Yatichäwinakax chimpunakampi, Thaqirin Qillqapampi irpat sartanakawa. Uta ukat jist'aram, jan ukax herramientanakan listapat."
     },
     "settings": {
       "title": "Wakicht'awinaka",
