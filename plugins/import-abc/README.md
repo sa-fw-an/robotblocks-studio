@@ -99,7 +99,7 @@ The file is read as UTF-8 text, without any library.
 Decorations other than those above (like `!trill!`, `!sfz!`, `~` and the letters H to W, so `L`
 is no accent), annotations and
 chord names `"…"` (so jumps written as words, like `"D.C."`, are left out too), slurs, lyrics
-`w:` and `W:` (there are no lyric blocks), other fields and `%%` directives, `P:` parts played in
+`w:` and `W:`, other fields and `%%` directives, `P:` parts played in
 an order (the music plays as written), the multi-bar overlay `(&…&)`, `transpose=` and `octave=`.
 
 ## Problems it says

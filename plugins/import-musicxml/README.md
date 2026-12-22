@@ -43,6 +43,10 @@ None. Import music's tool block is `import-song`'s.
   time; a mark on a note counts from that note's start. Notes before the first mark play at
   music's starting volume. Import music plays them in `set-volume`, `crescendo`, `decrescendo`,
   `accent` and `staccato` blocks.
+- **Lyrics** (`note-lyrics.ts`): each verse's `<text>` becomes a line of the note's words, in the
+  order of their numbers. A syllable that begins or goes on with a word ends with `-`, an elision
+  joins two syllables with `‿`, and a verse silent under a later one is `...`. Bars played again by
+  a repeat keep every verse.
 - **Pitches** keep their spelling, from `step`, `alter` and `octave`. A quarter-tone `alter`, like
   0.5, plays as its written pitch in a `music.transpose` block.
 - **Ties:** `<tie type="start"/>` on a note ties it to the next note of its pitch, so one pitch of
@@ -88,7 +92,7 @@ None. Import music's tool block is `import-song`'s.
 
 Other dynamics marks (like sfz and fp), `<sound dynamics>`, a direction's `<voice>` (a mark
 counts for every voice of the part), articulations other than staccato and accent, other
-marks, lyrics (there are no lyric blocks), `time-only` (a sound
+marks, `time-only` (a sound
 for some passes only, read as for every pass), and later program changes.
 
 ## Problems it says

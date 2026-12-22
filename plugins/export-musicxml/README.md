@@ -26,6 +26,8 @@ notation programs like MuseScore open as sheet music.
   `<instrument>`; heads that aren't round have a `<notehead>` (`x`, `diamond`, `triangle`). The
   percussion line is a part with one staff line (`<staff-lines>1</staff-lines>`), its sound named
   above the note in small words where the sound changes.
+- The words sung on the notes, as the score service finds them, as a `<lyric>` for each verse, with
+  its `<syllabic>`: a whole word, or where in a word the syllable is.
 
 ## Blocks
 

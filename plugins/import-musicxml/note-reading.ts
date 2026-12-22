@@ -2,6 +2,7 @@ import { addFractions, makeFraction, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type { WrittenPitch } from '../import-song/services';
 import { concertPitch } from './concert-pitch';
+import { noteLyrics } from './note-lyrics';
 import { dynamicsVolume, hasArticulation } from './note-marks';
 import { moveTo, wholeNotes } from './part-reading';
 import type { NoteSound, PartReading } from './part-reading';
@@ -149,5 +150,7 @@ export function readNote(reading: PartReading, note: Element): void {
     isStaccato: hasArticulation(note, 'staccato'),
     isAccented: hasArticulation(note, 'accent'),
   };
-  reading.music.notes.push({ ...played, ...sound, ...marks });
+  const lyrics = noteLyrics(note);
+  const words = lyrics.length === 0 ? {} : { lyrics };
+  reading.music.notes.push({ ...played, ...sound, ...marks, ...words });
 }
