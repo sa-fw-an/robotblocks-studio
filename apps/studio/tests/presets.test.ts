@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { listPalettes, makeFindText } from '@rbs/app';
-import { isBlockShown, readPresetFile } from '@rbs/kernel';
+import { choosePlugins, isBlockShown, keepPluginsOff, readPresetFile } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { catalog } from '../src/catalog';
+import { DEFAULT_PRESET_ID, findPreset } from '../src/presets/shipped-presets';
 import { startTestBase } from './test-base';
 
 const SHIPPED_PRESETS = ['starter', 'music', 'art', 'studio'];
@@ -31,6 +32,11 @@ test.each(SHIPPED_PRESETS)('the shipped %s preset file has its own id', (id) => 
 test.each(SHIPPED_PRESETS)('the shipped %s preset picks only plugins in the catalog', (id) => {
   const preset = readPresetFile(readShippedFile(id));
   expect(preset.plugins.filter((plugin) => !CATALOG_NAMES.includes(plugin))).toEqual([]);
+});
+
+test('the picker starts on Music, which Skip and a preset that is gone give too', () => {
+  expect(DEFAULT_PRESET_ID).toBe('music');
+  expect(findPreset('gone', []).id).toBe('music');
 });
 
 test('the Studio preset picks exactly the plugins in the catalog', () => {
@@ -78,6 +84,38 @@ test("Music's palettes hide its advanced blocks, which still load", async () => 
   expect(shown).not.toContain('music.set-temperament');
   expect(shown).not.toContain('music.free-time');
   expect(base.kernel.registry.blocks.has('music.free-time')).toBe(true);
+});
+
+test('Music, the preset for most people, has the core tools and the simple exports', async () => {
+  const music = readPresetFile(readShippedFile('music'));
+  const base = await startTestBase(music.plugins);
+
+  expect(base.kernel.turnedOff).toEqual([]);
+  // Everything it needs is listed too, so a preset saved from it is whole.
+  expect(withNeeds(music.plugins).toSorted()).toEqual(music.plugins.toSorted());
+  expect([...base.kernel.registry.tools.keys()].toSorted()).toEqual([
+    'lessons.lessons',
+    'music-keyboard.keys',
+    'phrase-maker.grid',
+    'rhythm-maker.ruler',
+    'save-points.list',
+    'tempo-tool.tempo',
+  ]);
+  expect([...base.kernel.registry.exporters.keys()].toSorted()).toEqual([
+    'export-midi.midi',
+    'export-wav.wav',
+  ]);
+});
+
+test('someone who turned Drums off in Music keeps it off, now that Music has a tool that needs it', () => {
+  const music = readPresetFile(readShippedFile('music'));
+  const infos = catalog.map((entry) => entry.info);
+  const changes = keepPluginsOff(infos, music, { pluginsOn: ['status'], pluginsOff: ['drums'] });
+
+  const plugins = withNeeds(choosePlugins(music, changes));
+
+  expect(plugins).not.toContain('drums');
+  expect(plugins).toEqual(expect.arrayContaining(['status', 'phrase-maker', 'tempo-tool']));
 });
 
 test('Art stays sound-free', () => {

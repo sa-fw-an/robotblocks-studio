@@ -2,7 +2,7 @@
   "title": "Server check",
   "description": "Asks the shared server what it offers, so plugins that need it switch off and say why.",
   "whyOff": {
-    "noAddress": "No server is set. Type its address in Settings, under General.",
+    "noAddress": "No server is set. Type its address in Settings, under Online.",
     "noAnswer": "The server does not answer. Check that it is running and that its address in Settings is right.",
     "featureOff": "The server answers, but this part of it is not set up."
   }

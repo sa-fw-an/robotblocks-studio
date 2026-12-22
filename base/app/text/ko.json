@@ -105,7 +105,7 @@
       "savedWhen": "{when}에 저장됨",
       "savedJustNow": "방금 저장됨",
       "newProject": "새 프로젝트",
-      "newProjectAbout": "빈 작업공간에서 시작해요",
+      "newProjectAbout": "블록 몇 개로 시작해요",
       "examples": "예제",
       "examplesAbout": "바로 재생할 수 있는 프로젝트를 열어요",
       "myProjects": "내 프로젝트",
@@ -141,7 +141,9 @@
     "normal": "보통",
     "slow": "느리게",
     "speedNow": "{slow} (지금 {speed})",
-    "noStartHint": "시작 블록을 넣은 다음 재생을 누르세요.",
+    "emptyHint": "블록을 여기로 끌어오거나 {examples}를 여세요.",
+    "noStartHint": "재생하려면 시작 블록이 필요해요.",
+    "addStart": "시작 블록 추가",
     "runStatus": {
       "running": "실행 중",
       "paused": "일시 정지됨",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "일반",
         "look": "모양과 크기",
-        "plugins": "플러그인"
+        "online": "온라인",
+        "plugins": "블록과 도구"
       },
       "reset": "기본값으로 되돌리기",
       "scope": {
-        "user": "모든 프로젝트",
         "project": "이 프로젝트"
       },
       "range": "{min}부터 {max}까지.",
@@ -270,14 +272,14 @@
       "label": "프로젝트",
       "button": "{title}, 프로젝트 메뉴",
       "close": "프로젝트 메뉴 닫기",
-      "save": "저장",
-      "saveHelp": "이 기기에 파일로 보관해요.",
-      "saveCopy": "사본 저장",
-      "saveCopyHelp": "같은 블록이 들어 있는 새 파일이에요.",
+      "save": "파일 다운로드",
+      "saveHelp": "프로젝트는 저절로 저장돼요. 파일은 보관하거나 나눌 수 있어요.",
+      "saveCopy": "사본 다운로드",
+      "saveCopyHelp": "원하는 이름으로 파일을 하나 더 만들어요.",
       "open": "열기…",
       "openHelp": "내 프로젝트나 파일에서 프로젝트를 열어요.",
       "newProject": "새로 만들기",
-      "newProjectHelp": "빈 작업공간에서 시작해요.",
+      "newProjectHelp": "블록 몇 개로 시작해요.",
       "examples": "예제…",
       "examplesHelp": "바로 재생하고 바꿀 수 있는 프로젝트예요.",
       "export": "내보내기…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "파일로 저장"
+          "action": "파일 다운로드"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "블록",
       "tools": "도구",
       "add": "추가",
-      "addTitle": "플러그인 추가",
+      "moreBlocks": "블록 더 보기",
+      "moreTools": "도구 더 보기",
       "showPanel": "옆 패널 보이기",
       "hidePanel": "옆 패널 숨기기",
-      "nothingToAdd": "모든 플러그인이 이미 들어 있어요"
+      "nothingToAdd": "여기 있는 것은 모두 이미 들어 있어요"
     },
     "phone": {
       "bar": "화면",

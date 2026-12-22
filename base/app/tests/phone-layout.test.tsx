@@ -121,7 +121,7 @@ test('on a phone the Tools tab lists the tools, and picking one opens it', async
   expect(screen.getByRole('dialog', { name: 'Net' })).toBeTruthy();
 });
 
-test('on a phone with no tools, the Tools tab offers to turn some on in Settings › Plugins', async () => {
+test('on a phone with no tools, the Tools tab offers to turn some on in Settings › Blocks and tools', async () => {
   fakePhoneScreen();
   await showWindow();
   fireEvent.click(screen.getByRole('tab', { name: 'Tools' }));
@@ -130,7 +130,9 @@ test('on a phone with no tools, the Tools tab offers to turn some on in Settings
   fireEvent.click(within(tools).getByRole('button', { name: 'Turn on tools' }));
 
   const settings = screen.getByRole('dialog', { name: 'Settings' });
-  expect(within(settings).getByRole('heading', { name: 'Plugins', level: 3 })).toBeTruthy();
+  expect(
+    within(settings).getByRole('heading', { name: 'Blocks and tools', level: 3 }),
+  ).toBeTruthy();
 });
 
 test('on a phone "Show me" in the Tools tab switches to the Blocks tab', async () => {

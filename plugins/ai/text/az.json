@@ -3,6 +3,7 @@
   "description": "Layihən haqqında süni intellektdən soruş: proqramın səhv işləyəndə ipucu, bir neçə sözdən yaradılmış melodiya və ya yaratdığın şey haqqında söhbət. Süni intellekt hissəsi qurulmuş ortaq server lazımdır.",
   "tools": {
     "ask": "Soruş",
+    "askButton": "Süni intellektdən soruş",
     "askLine": "Bu layihə haqqında cavablar"
   },
   "modes": {

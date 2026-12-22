@@ -105,7 +105,7 @@
       "savedWhen": "נשמר {when}",
       "savedJustNow": "נשמר עכשיו",
       "newProject": "פרויקט חדש",
-      "newProjectAbout": "התחל עם סביבת עבודה ריקה",
+      "newProjectAbout": "התחל עם כמה בלוקים מוכנים",
       "examples": "דוגמאות",
       "examplesAbout": "פתח פרויקט שמוכן לנגינה",
       "myProjects": "הפרויקטים שלי",
@@ -141,7 +141,9 @@
     "normal": "רגיל",
     "slow": "לאט",
     "speedNow": "{slow} (עכשיו {speed})",
-    "noStartHint": "הוסף בלוק \"התחל\", ואז לחץ על נגן.",
+    "emptyHint": "גרור לכאן בלוק, או פתח את {examples}.",
+    "noStartHint": "כדי לנגן צריך בלוק \"התחל\".",
+    "addStart": "הוסף בלוק \"התחל\"",
     "runStatus": {
       "running": "פועל",
       "paused": "מושהה",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "כללי",
         "look": "מראה וגודל",
-        "plugins": "תוספים"
+        "online": "מקוון",
+        "plugins": "בלוקים וכלים"
       },
       "reset": "חזור לברירת המחדל",
       "scope": {
-        "user": "כל הפרויקטים",
         "project": "הפרויקט הזה"
       },
       "range": "מ־{min} עד {max}.",
@@ -270,14 +272,14 @@
       "label": "פרויקט",
       "button": "{title}, תפריט הפרויקט",
       "close": "סגור את תפריט הפרויקט",
-      "save": "שמור",
-      "saveHelp": "שמור אותו כקובץ במכשיר הזה.",
-      "saveCopy": "שמור עותק",
-      "saveCopyHelp": "קובץ חדש עם אותם בלוקים.",
+      "save": "הורד קובץ",
+      "saveHelp": "הפרויקט שלך נשמר לבד. הקובץ שלך, לשמור או לשתף.",
+      "saveCopy": "הורד עותק",
+      "saveCopyHelp": "קובץ שני, בשם שתבחר.",
       "open": "פתח…",
       "openHelp": "פרויקט מהפרויקטים שלי או מקובץ.",
       "newProject": "חדש",
-      "newProjectHelp": "התחל עם סביבת עבודה ריקה.",
+      "newProjectHelp": "התחל עם כמה בלוקים מוכנים.",
       "examples": "דוגמאות…",
       "examplesHelp": "פרויקטים מוכנים לנגן ולשנות.",
       "export": "ייצוא…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "שמור לקובץ"
+          "action": "הורד קובץ"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "בלוקים",
       "tools": "כלים",
       "add": "הוסף",
-      "addTitle": "הוסף תוספים",
+      "moreBlocks": "עוד בלוקים",
+      "moreTools": "עוד כלים",
       "showPanel": "הצג את לוח הצד",
       "hidePanel": "הסתר את לוח הצד",
-      "nothingToAdd": "כל התוספים כבר נמצאים בערכה שלך"
+      "nothingToAdd": "כל מה שכאן כבר נמצא בערכה שלך"
     },
     "phone": {
       "bar": "תצוגות",

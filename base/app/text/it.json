@@ -105,7 +105,7 @@
       "savedWhen": "Salvato {when}",
       "savedJustNow": "Salvato proprio ora",
       "newProject": "Nuovo progetto",
-      "newProjectAbout": "Comincia con uno spazio di lavoro vuoto",
+      "newProjectAbout": "Comincia con qualche blocco da suonare",
       "examples": "Esempi",
       "examplesAbout": "Apri un progetto pronto da suonare",
       "myProjects": "I miei progetti",
@@ -141,7 +141,9 @@
     "normal": "Normale",
     "slow": "Lento",
     "speedNow": "{slow} (ora {speed})",
-    "noStartHint": "Aggiungi un blocco Inizio, poi premi Suona.",
+    "emptyHint": "Trascina qui un blocco, oppure apri {examples}.",
+    "noStartHint": "Per suonare serve un blocco Inizio.",
+    "addStart": "Aggiungi un blocco Inizio",
     "runStatus": {
       "running": "In esecuzione",
       "paused": "In pausa",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "Generale",
         "look": "Aspetto e dimensioni",
-        "plugins": "Plugin"
+        "online": "Online",
+        "plugins": "Blocchi e strumenti"
       },
       "reset": "Ripristina i valori predefiniti",
       "scope": {
-        "user": "Tutti i progetti",
         "project": "Questo progetto"
       },
       "range": "Da {min} a {max}.",
@@ -270,14 +272,14 @@
       "label": "Progetto",
       "button": "{title}, menu del progetto",
       "close": "Chiudi il menu del progetto",
-      "save": "Salva",
-      "saveHelp": "Tienilo come file su questo dispositivo.",
-      "saveCopy": "Salva una copia",
-      "saveCopyHelp": "Un nuovo file con gli stessi blocchi.",
+      "save": "Scarica un file",
+      "saveHelp": "Il tuo progetto si salva da solo. Il file è tuo, da tenere o condividere.",
+      "saveCopy": "Scarica una copia",
+      "saveCopyHelp": "Un secondo file, con il nome che scegli.",
       "open": "Apri…",
       "openHelp": "Un progetto da I miei progetti o da un file.",
       "newProject": "Nuovo",
-      "newProjectHelp": "Comincia con uno spazio di lavoro vuoto.",
+      "newProjectHelp": "Comincia con qualche blocco da suonare.",
       "examples": "Esempi…",
       "examplesHelp": "Progetti già pronti da suonare e cambiare.",
       "export": "Esporta…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Salva in un file"
+          "action": "Scarica un file"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "Blocchi",
       "tools": "Strumenti",
       "add": "Aggiungi",
-      "addTitle": "Aggiungi plugin",
+      "moreBlocks": "Altri blocchi",
+      "moreTools": "Altri strumenti",
       "showPanel": "Mostra il pannello laterale",
       "hidePanel": "Nascondi il pannello laterale",
-      "nothingToAdd": "Ogni plugin è già nel tuo set"
+      "nothingToAdd": "Tutto quello che è qui è già nel tuo set"
     },
     "phone": {
       "bar": "Viste",

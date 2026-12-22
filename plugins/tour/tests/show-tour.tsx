@@ -31,7 +31,7 @@ export function addTarget(name: string, box: TestBox, isHidden = false): void {
   document.body.append(element);
 }
 
-/** The tour piece as the window draws it: the base's button from the piece's label and icon, calling its act, then its view. */
+/** The tour piece as the window has it: something to press that calls its act, as the Help menu's item does, then its view. */
 export function TourPiece({ api }: PieceProps) {
   return (
     <>
@@ -47,7 +47,7 @@ export function TourPiece({ api }: PieceProps) {
   );
 }
 
-/** Starts the tour plugin and shows its toolbar button. */
+/** Starts the tour plugin and shows a button that opens it. */
 export async function showTourButton() {
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],

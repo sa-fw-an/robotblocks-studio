@@ -68,7 +68,7 @@ test('One drag = one undo step. Picker edits are one step each.', async ({ page 
 async function saveToFile(page: Page): Promise<Buffer> {
   await withoutFilePickers(page);
   const download = page.waitForEvent('download');
-  await chooseFromProjectMenu(page, 'Save');
+  await chooseFromProjectMenu(page, 'Download a file');
   const path = await (await download).path();
   const { readFile } = await import('node:fs/promises');
   return readFile(path);

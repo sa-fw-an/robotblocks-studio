@@ -1,6 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import { openLinkedProject } from './open-link';
-import { openExplore, startPlanetState, stopPlanetState, toggleMenu } from './planet-state';
+import { openExplore, openMenu, startPlanetState, stopPlanetState } from './planet-state';
 import { PlanetPiece } from './tools/planet-piece';
 import { PlanetTool } from './tools/planet-tool';
 import { startOnlineSync, stopOnlineSync } from './watch-online';
@@ -9,8 +9,8 @@ import { watchPlanet } from './watch-planet';
 // The tool's window closes as soon as it opens the Planet page, so its size only has to fit a moment.
 const MIN_WIDTH = 320;
 const MIN_HEIGHT = 200;
-// Just before Help (850), so the globe sits with the window's own buttons at the end.
-const GLOBE_ORDER = 840;
+// First in the toolbar's end. It draws no button there, only the menu, page and dialogs it opens over the window.
+const VIEW_ORDER = 10;
 // After the Home screen's own tiles.
 const HOME_ORDER = 600;
 
@@ -28,14 +28,11 @@ export default definePlugin({
   ],
   pieces: [
     {
-      name: 'globe',
+      name: 'planet',
       space: 'toolbar.end',
-      order: GLOBE_ORDER,
+      order: VIEW_ORDER,
       label: 'planet.title',
-      icon: 'globe',
       view: PlanetPiece,
-      act: toggleMenu,
-      watchButton: watchPlanet,
     },
     {
       name: 'home',
@@ -45,6 +42,16 @@ export default definePlugin({
       about: 'planet.toolLine',
       icon: 'globe',
       act: openExplore,
+    },
+  ],
+  projectMenuItems: [
+    {
+      name: 'open',
+      label: 'planet.menuItem',
+      help: 'planet.toolLine',
+      icon: 'globe',
+      act: openMenu,
+      watchItem: watchPlanet,
     },
   ],
   start(api) {

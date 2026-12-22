@@ -25,7 +25,7 @@ function rangeWords(definition: SettingDefinition, findText: FindText): string |
 
 type SettingWordsProps = { definition: SettingDefinition; label: string; findText: FindText };
 
-// The setting's name, where it is kept, its help line and its limits.
+// The setting's name, its help line and its limits. Only a setting kept in this project says where it is kept.
 function SettingWords({ definition, label, findText }: SettingWordsProps): ReactNode {
   const helpKey = nearbyTextKey(definition, 'help');
   const help = findText(helpKey);
@@ -33,16 +33,16 @@ function SettingWords({ definition, label, findText }: SettingWordsProps): React
   return (
     <div className="rbs-setting-words">
       <span className="rbs-setting-name">{label}</span>
-      <span className="rbs-setting-scope">
-        {findText(`window.settings.scope.${definition.scope}`)}
-      </span>
+      {definition.scope === 'project' && (
+        <span className="rbs-setting-scope">{findText('window.settings.scope.project')}</span>
+      )}
       {help !== helpKey && <span className="rbs-setting-help">{help}</span>}
       {range !== undefined && <span className="rbs-setting-help">{range}</span>}
     </div>
   );
 }
 
-/** One row: the setting's name, a short line about it, where it is kept, and its control. */
+/** One row: the setting's name, a short line about it, and its control. */
 export function SettingRow({
   entry,
   value,

@@ -1,4 +1,4 @@
-import { makeEmptyProject, readSaveFile } from '@rbs/program';
+import { readSaveFile } from '@rbs/program';
 import type { Kernel } from '@rbs/kernel';
 import type { OpenProblem, Program } from '@rbs/program';
 import type { Position, Project, ReadFileResult, ReplaceKeeper } from '@rbs/plugin-api';
@@ -11,24 +11,14 @@ import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
-import {
-  LAST_PROJECT_KEY,
-  openAsNewEntry,
-  openText,
-  replaceOpenProject,
-  saveProjectText,
-} from './open-text';
+import { LAST_PROJECT_KEY, openText, replaceOpenProject, saveProjectText } from './open-text';
 import type { Running } from './open-text';
 import { mergeFromFile, mergeProject, mergeWithFiles } from './project-merge';
 import type { MergeParts } from './project-merge';
-import { isBlankProject } from './blank-project';
-import {
-  fileHandleOf,
-  fileNameFor,
-  keepFileHandle,
-  makeSaveFile,
-  newProjectId,
-} from './project-files';
+import { isOpenProjectBlank } from './blank-project';
+import { giveFirstBlocks, makeNewProject, newProject } from './new-project';
+import type { FirstBlocks } from './new-project';
+import { fileHandleOf, fileNameFor, keepFileHandle, makeSaveFile } from './project-files';
 import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
 import type { ProjectSummary } from './project-store';
@@ -50,6 +40,8 @@ export type ProjectStorageParts = {
   messages: Pick<Kernel['messages'], 'send'>;
   // The plugins' keepers, asked for each time, as plugins come and go: they run before Replace.
   replaceKeepers: () => readonly ReplaceKeeper[];
+  // The blocks a new project starts with, asked for each time, as the plugins that are on change. With none it starts empty.
+  firstBlocks?: () => FirstBlocks | undefined;
 };
 
 /** Everything My Projects, the app menu and the update prompt need from browser storage. */
@@ -60,8 +52,10 @@ export type ProjectStorage = {
       none is stored. Call it once at start. */
   openLastProject(idInAddress?: string): Promise<OpenProblem[]>;
   openProject(id: string): Promise<OpenProblem[]>;
-  /** Opens a new blank project, unless the open project is blank already. */
+  /** Opens a new project with its first blocks. A blank open project becomes it, so none is left behind. */
   newProject(): Promise<void>;
+  /** Gives an untouched open project the first blocks for the plugins that are on now, as after a preset is picked. */
+  giveFirstBlocks(): Promise<void>;
   renameProject(id: string, title: string): Promise<void>;
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
@@ -78,6 +72,8 @@ export type ProjectStorage = {
   openExample(projectText: string, readAssetFile: ReadAssetFile): Promise<OpenProblem[]>;
   /** The project open now, so opening another asks "Replace or merge?" only when it has blocks. */
   currentProject(): Project;
+  /** True when the open project has nothing the user made in it yet: at most its first blocks. */
+  isCurrentBlank(): boolean;
   /** These add another project's blocks and files to the open one at `at`, as one edit step. */
   mergeProject(id: string, at: Position): Promise<OpenProblem[]>;
   mergeFromFile(bytes: Uint8Array, at: Position): Promise<OpenProblem[]>;
@@ -113,28 +109,6 @@ async function openProject(running: Running, id: string): Promise<OpenProblem[]>
   return problems;
 }
 
-// Asked when the first project is made, never on first load. Missing over plain http.
-function askToKeepStorageSafe(): void {
-  if ('storage' in navigator) void navigator.storage.persist();
-}
-
-async function makeNewProject(running: Running): Promise<void> {
-  if ((await store.listProjects(running.database)).length === 0) askToKeepStorageSafe();
-  const project = makeEmptyProject({
-    id: newProjectId(),
-    title: '',
-    now: new Date().toISOString(),
-    appVersion: running.appVersion,
-  });
-  await openAsNewEntry(running, JSON.stringify(project), new Map());
-}
-
-// A blank project open now is the new project already, so My Projects doesn't fill with empty ones.
-async function newProject(running: Running): Promise<void> {
-  if (isBlankProject(running.program.read())) return;
-  await makeNewProject(running);
-}
-
 // The project the address names, else the last opened one if it is still stored, else the last changed one, else a new one.
 async function openLastProject(running: Running, idInAddress?: string): Promise<OpenProblem[]> {
   const lastOpened = await running.database.read('appState', LAST_PROJECT_KEY);
@@ -161,12 +135,13 @@ async function renameProject(running: Running, id: string, title: string): Promi
 async function deleteProject(running: Running, id: string): Promise<void> {
   const open = running.program.read();
   if (open.id === id) {
+    const isBlank = isOpenProjectBlank(running.program);
     const projects = await store.listProjects(running.database);
     const other = projects.find((project) => project.id !== id);
     if (other === undefined) await makeNewProject(running);
     else await openProject(running, other.id);
     // Leaving a blank project has deleted it already, and told the plugins.
-    if (isBlankProject(open)) return;
+    if (isBlank) return;
   }
   await store.deleteProject(running.database, id);
   running.messages.send('app.projectDeleted', { id });
@@ -263,11 +238,13 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     openLastProject: (idInAddress) => openLastProject(running, idInAddress),
     openProject: (id) => openProject(running, id),
     newProject: () => newProject(running),
+    giveFirstBlocks: () => giveFirstBlocks(running),
     renameProject: (id, title) => renameProject(running, id, title),
     deleteProject: (id) => deleteProject(running, id),
     ...makeFileActions(running),
     openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
     currentProject: () => parts.program.read(),
+    isCurrentBlank: () => isOpenProjectBlank(parts.program),
     mergeProject: (id, at) => mergeProject(parts, id, at),
     mergeFromFile: (bytes, at) => mergeFromFile(parts, bytes, at),
     mergeExample: (projectText, readAssetFile, at) =>

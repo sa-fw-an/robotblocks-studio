@@ -9,10 +9,10 @@ import type { PlanetMemory } from './planet-memory';
 import { makeSharedBlocks } from './shared-blocks';
 import type { SharedBlocks } from './shared-blocks';
 
-/** What Planet shows now: nothing, the globe's menu, or the Planet page at one of its screens. */
+/** What Planet shows now: nothing, its menu, or the Planet page at one of its screens. */
 export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
 
-/** Planet's state, shared by the globe's button, its views, the tool and the offline sync. */
+/** Planet's state, shared by its item in the project menu, its views, the tool and the offline sync. */
 export type PlanetState = {
   readShown: () => Shown;
   /** The project of mine picked in My projects, by its repo's name, whose Time travel shows. */
@@ -149,10 +149,9 @@ export function findPlanet(api: PluginApi): PlanetState {
   return state;
 }
 
-/** The globe button's press: opens its menu, or closes it when it is open. */
-export function toggleMenu(api: PluginApi): void {
-  const planet = findPlanet(api);
-  planet.show(planet.readShown() === 'menu' ? 'nothing' : 'menu');
+/** The press of Planet… in the project menu: opens the Planet menu. */
+export function openMenu(api: PluginApi): void {
+  findPlanet(api).show('menu');
 }
 
 /** Opens Settings, where the server address is. Settings opens under the Planet page and over the blocks, so those show first. */

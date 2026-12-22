@@ -3,6 +3,7 @@
   "description": "Die Zeichenfläche, ihr Hintergrund, ihre Raster und Farben.",
   "picture": "Das Bild auf der Bühne",
   "buttons": {
+    "view": "Ansicht",
     "grid": "Raster",
     "clear": "Bühne leeren",
     "clearTitle": "Bühne leeren?",

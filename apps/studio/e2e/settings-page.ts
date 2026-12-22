@@ -18,9 +18,9 @@ export async function openSettingsSection(page: Page, section: string): Promise<
   return settings;
 }
 
-/** Opens Settings at its Plugins page, with What you make and every plugin's switch, and gives back Settings. */
+/** Opens Settings at its Blocks and tools page, with What you make and every plugin's switch, and gives back Settings. */
 export async function openPluginsPage(page: Page): Promise<Locator> {
-  return openSettingsSection(page, 'Plugins');
+  return openSettingsSection(page, 'Blocks and tools');
 }
 
 /** Answers Turn on to "Turn on plugins?", which opening a project asks, and waits until the question has left the
@@ -31,7 +31,7 @@ export async function acceptTurnOnPlugins(page: Page): Promise<void> {
   await expect(page.locator('[role="alertdialog"]')).toHaveCount(0);
 }
 
-/** Turns plugins on in Settings › Plugins, saying Yes when one needs another. One already on stays on. */
+/** Turns plugins on in Settings › Blocks and tools, saying Yes when one needs another. One already on stays on. */
 export async function turnOnPlugins(page: Page, titles: readonly string[]): Promise<void> {
   const screen = await openPluginsPage(page);
   for (const title of titles) {
@@ -47,11 +47,11 @@ export async function turnOnPlugins(page: Page, titles: readonly string[]): Prom
   await expect(screen).toHaveCount(0);
 }
 
-/** Types the server address in Settings › General, as a user would, closes Settings, and waits until it is stored. */
+/** Types the server address in Settings › Online, as a user would, closes Settings, and waits until it is stored. */
 export async function setServerAddress(page: Page, address: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'General' }).click();
+  await settings.getByRole('button', { name: 'Online' }).click();
   await settings.getByRole('textbox', { name: 'Server address' }).fill(address);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);

@@ -12,7 +12,7 @@
     "workspace": "Este es el área de trabajo. Une bloques aquí para hacer tu programa.",
     "play": "Pulsa Reproducir para ejecutar tu programa, y Detener para terminarlo.",
     "stage": "El escenario muestra lo que tu programa dibuja y mueve.",
-    "settings": "Ajustes guarda tu idioma, el aspecto y el tamaño de la ventana y los complementos. Puedes hacer esta visita otra vez con el botón de al lado."
+    "settings": "Ajustes guarda tu idioma, el aspecto y el tamaño de la ventana y los complementos. Puedes hacer esta visita otra vez desde Ayuda."
   },
   "slidesTitle": "Visita de bienvenida",
   "slideCount": "{number}/{count}",
@@ -39,14 +39,14 @@
     "more": "Más",
     "settings": "Ajustes",
     "projectMenu": {
-      "save": "Guardar",
-      "saveHelp": "Guárdalo como archivo en este dispositivo.",
-      "saveCopy": "Guardar una copia",
-      "saveCopyHelp": "Un archivo nuevo con los mismos bloques.",
+      "save": "Descargar un archivo",
+      "saveHelp": "Tu proyecto se guarda solo. El archivo es para guardarlo tú o compartirlo.",
+      "saveCopy": "Descargar una copia",
+      "saveCopyHelp": "Otro archivo, con el nombre que elijas.",
       "open": "Abrir…",
       "openHelp": "Un proyecto de Mis proyectos o un archivo.",
       "newProject": "Nuevo",
-      "newProjectHelp": "Empieza con un espacio de trabajo vacío.",
+      "newProjectHelp": "Empieza con unos bloques para tocar.",
       "examples": "Ejemplos…",
       "examplesHelp": "Proyectos listos para tocar y cambiar.",
       "savePoints": "Puntos de guardado…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Guardado hace un momento",
     "continue": "Continuar",
     "newProject": "Proyecto nuevo",
-    "newProjectAbout": "Empieza con un área de trabajo vacía",
+    "newProjectAbout": "Empieza con unos bloques para tocar",
     "examples": "Ejemplos",
     "examplesAbout": "Abre un proyecto listo para tocar",
     "planet": "Planeta",
@@ -76,6 +76,7 @@
     "flow": "Flujo",
     "action": "Acción",
     "graphics": "Gráficos",
+    "takeTour": "Haz una visita",
     "blockHelp": "Ayuda de bloques",
     "shortcuts": "Atajos de teclado",
     "about": "Acerca de",
@@ -92,8 +93,7 @@
     "zoomOut": "Alejar",
     "zoomIn": "Acercar",
     "stage": "Escenario",
-    "grid": "Cuadrícula",
-    "wrap": "Las tortugas dan la vuelta en los bordes del escenario",
+    "view": "Vista",
     "clear": "Limpiar el escenario",
     "minimizeStage": "Minimizar el escenario",
     "maximizeStage": "Maximizar el escenario",
@@ -120,7 +120,7 @@
     "askStatus": "Todo lo que Preguntar añade es un solo paso. Deshacer lo quita.",
     "general": "General",
     "look": "Aspecto y tamaño",
-    "plugins": "Complementos",
+    "plugins": "Bloques y herramientas",
     "theme": "Tema",
     "light": "Claro",
     "dark": "Oscuro",
@@ -130,6 +130,14 @@
     "right": "derecha",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Estos bloques son un programa pequeño. Arrastra bloques para unirlos o separarlos.",
+    "changeTitle": "Cambia un valor",
+    "change": "Pulsa un número de un bloque y elige otro. Luego pulsa Reproducir para ver qué cambió.",
+    "findBlocks": "Cada paleta guarda bloques. Abre una y arrastra un bloque fuera.",
+    "keepTitle": "Sigue creando",
+    "keep": "Tu proyecto se guarda solo. Los ejemplos están en el menú de su nombre, y la visita completa está en Ayuda."
   },
   "slides": {
     "welcome": {
@@ -142,7 +150,7 @@
     },
     "picker": {
       "title": "¿Quién crea hoy?",
-      "text": "La primera vez que entras, eliges quién crea hoy: Inicial, Música, Arte o Estudio. Sus bloques y herramientas salen primero. Puedes cambiarlo cuando quieras en Ajustes › Complementos › Qué creas."
+      "text": "La primera vez que entras, eliges quién crea hoy: Inicial, Música, Arte o Estudio. Sus bloques y herramientas salen primero. Puedes cambiarlo cuando quieras en Ajustes › Bloques y herramientas › Qué creas."
     },
     "home": {
       "title": "Inicio",
@@ -150,11 +158,11 @@
     },
     "toolbar": {
       "title": "La barra de herramientas",
-      "text": "El nombre del proyecto, Deshacer y Rehacer están al principio de la barra de herramientas. Los botones para ejecutar están en el centro. Al final hay botones como Ayuda, la visita y Ajustes. Si la ventana es estrecha, los botones que no caben pasan a Más."
+      "text": "El nombre del proyecto, Deshacer y Rehacer están al principio de la barra de herramientas. Los botones para ejecutar están en el centro. Al final hay botones como Ayuda y Ajustes. Si la ventana es estrecha, los botones que no caben pasan a Más."
     },
     "projectMenu": {
       "title": "El menú del proyecto",
-      "text": "Pulsa el nombre del proyecto para cambiarle el nombre. Desde ahí también puedes Guardar como archivo, Guardar una copia, Abrir… otro, empezar uno Nuevo, elegir en Ejemplos…, volver a uno de sus Puntos de guardado… o Exportar… el proyecto. Tus proyectos también se guardan solos en este navegador."
+      "text": "Pulsa el nombre del proyecto para cambiarle el nombre. Desde ahí también puedes Descargar un archivo, Descargar una copia, Abrir… otro, empezar uno Nuevo, elegir en Ejemplos…, volver a uno de sus Puntos de guardado… o Exportar… el proyecto. Tus proyectos se guardan solos en este navegador."
     },
     "palettes": {
       "title": "Paletas",
@@ -186,7 +194,7 @@
     },
     "stageButtons": {
       "title": "Cuadrícula, Dar la vuelta y Limpiar",
-      "text": "Los botones propios del escenario: Cuadrícula dibuja líneas detrás del dibujo, Dar la vuelta hace que una tortuga que sale por un borde vuelva por el otro lado, y Limpiar borra el dibujo."
+      "text": "El menú Vista, arriba en el escenario, tiene Cuadrícula y Dar la vuelta, y Limpiar está al lado: Cuadrícula dibuja líneas detrás del dibujo, Dar la vuelta hace que una tortuga que sale por un borde vuelva por el otro lado, y Limpiar borra el dibujo."
     },
     "tools": {
       "title": "Herramientas",
@@ -194,7 +202,7 @@
     },
     "ask": {
       "title": "Preguntar",
-      "text": "Preguntar se abre junto a tus bloques. El Ayudante responde preguntas y puede crear o arreglar un proyecto, el Creador de melodías crea melodías, y Reflexión habla de lo que has creado. Preguntar necesita un servidor: añade su dirección en Ajustes › General."
+      "text": "Preguntar se abre junto a tus bloques. El Ayudante responde preguntas y puede crear o arreglar un proyecto, el Creador de melodías crea melodías, y Reflexión habla de lo que has creado. Preguntar necesita un servidor: añade su dirección en Ajustes › En línea."
     },
     "planetLessons": {
       "title": "Planeta y Lecciones",
@@ -202,7 +210,7 @@
     },
     "settings": {
       "title": "Ajustes",
-      "text": "En Ajustes están el tema y el tamaño de los bloques en Aspecto y tamaño, tu idioma en General, y Qué creas y cada complemento en Complementos. Añadir, al pie de la barra lateral, añade más complementos a tu conjunto."
+      "text": "En Ajustes están el tema y el tamaño de los bloques en Aspecto y tamaño, tu idioma en General, y Qué creas y cada complemento en Bloques y herramientas. Añadir, al pie de la barra lateral, añade más complementos a tu conjunto."
     },
     "help": {
       "title": "Ayuda",

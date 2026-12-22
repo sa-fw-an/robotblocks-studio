@@ -197,17 +197,48 @@
   }
 }
 
+/* A toolbar button's words are drawn beside its icon only while the toolbar has room (use-toolbar-fit.ts):
+   `data-words` is `all`, or `play` when only Play's fit. */
+.rbs-button-words {
+  display: none;
+}
+
+.rbs-toolbar[data-words='all'] .rbs-toolbar-end .rbs-button-words,
+.rbs-toolbar[data-words] .rbs-play .rbs-button-words {
+  display: inline;
+}
+
+.rbs-toolbar[data-words='all'] .rbs-toolbar-end .rbs-icon-button,
+.rbs-toolbar[data-words] .rbs-play {
+  gap: 0.375rem;
+  padding-inline: 0.625rem 0.75rem;
+  font: inherit;
+  font-size: var(--rbs-text-md);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rbs-toolbar[data-words='all'] .rbs-toolbar-end .rbs-icon-button {
+  color: var(--ui-text);
+}
+
+/* The tip would only repeat the words, but a greyed button's tip says why it is off. */
+.rbs-toolbar[data-words='all'] .rbs-toolbar-end .rbs-icon-button:not([aria-disabled='true'])::after,
+.rbs-toolbar[data-words] .rbs-play::after {
+  display: none;
+}
+
 .rbs-icon-button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-/* A greyed button greys only its icon, so its tip, which says why, stays easy to read. */
+/* A greyed button greys only its icon and words, so its tip, which says why, stays easy to read. */
 .rbs-icon-button[aria-disabled='true'] {
   cursor: default;
 }
 
-.rbs-icon-button[aria-disabled='true'] .rbs-icon {
+.rbs-icon-button[aria-disabled='true'] :is(.rbs-icon, .rbs-button-words) {
   opacity: 0.4;
 }
 
@@ -297,8 +328,8 @@
   transform-origin: var(--rbs-tip-end-origin);
 }
 
-/* The run controls are one row of square buttons: Play in the accent colour, then quiet Stop, Pause, Step and
-   the speed. The welcome tour shows the very same buttons. */
+/* The run controls are one row: Play in the accent colour, Stop and Pause on a soft fill, then Step and the
+   speed, which are plain and muted. The welcome tour shows the very same buttons. */
 .rbs-run {
   display: flex;
   align-items: center;
@@ -318,25 +349,79 @@
   color: var(--ui-textOnColor);
 }
 
+/* Step and the speed are for looking closely, so they stand back behind a hairline. */
+.rbs-run-quiet {
+  display: flex;
+  gap: 0.25rem;
+  margin-inline-start: 0.125rem;
+  padding-inline-start: 0.375rem;
+  border-inline-start: 1px solid var(--ui-border);
+}
+
+.rbs-run-quiet .rbs-icon-button {
+  background: transparent;
+  color: var(--ui-muted);
+}
+
 @media (hover: hover) {
+  .rbs-run-quiet .rbs-icon-button:hover {
+    background: var(--rbs-surface-hover);
+    color: var(--ui-text);
+  }
+
   .rbs-run .rbs-play:hover {
     background: color-mix(in srgb, var(--ui-accent) 88%, var(--ui-text));
     color: var(--ui-textOnColor);
   }
 }
 
-/* Slow is on: the gauge is lit with the accent, and its needle leans back. */
-.rbs-run .rbs-speed[aria-pressed='true'] {
+/* Slow is on: the gauge is lit and ringed with the accent, and its needle leans back, so it never looks off. */
+.rbs-run-quiet .rbs-speed[aria-pressed='true'] {
   background: var(--rbs-surface-selected);
+  box-shadow: inset 0 0 0 1.5px var(--ui-accent);
   color: var(--ui-accent);
 }
 
-.rbs-run-hint:empty {
-  display: none;
-}
-
 .rbs-run-hint {
-  padding-inline: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-inline: 0.5rem 0.25rem;
   color: var(--ui-warning);
   font-size: var(--rbs-text-sm);
+}
+
+.rbs-run-hint > span {
+  max-width: 14rem;
+  text-wrap: balance;
+}
+
+/* A tablet's toolbar has no room to spare, so the words and the button wrap. */
+@media (max-width: 1199px) {
+  .rbs-window:not([data-phone-view]) .rbs-run-hint > * {
+    max-width: 9rem;
+  }
+}
+
+.rbs-run .rbs-add-start {
+  min-height: var(--rbs-touch);
+  padding: 0 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rbs-run .rbs-add-start:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: var(--rbs-focus-offset);
+}
+
+@media (hover: hover) {
+  .rbs-run .rbs-add-start:hover {
+    background: var(--rbs-surface-hover);
+  }
 }

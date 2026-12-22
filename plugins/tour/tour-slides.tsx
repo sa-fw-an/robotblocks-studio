@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import type { KeyboardEvent, ReactNode, RefObject } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { SlidePicture } from './pictures/slide-picture';
+import { fillCount, handleSlideKeys, SlideNav, SlidesHeader, useFocusOnOpen } from './slide-parts';
 import { listSlideSteps, SLIDES } from './slides';
 import type { Slide } from './slides';
 import { readStageLook } from './stage-look';
@@ -11,10 +11,6 @@ import type { TourState } from './tour-state';
 import './tour-slides.css';
 
 type SlidesProps = { api: PluginApi; tour: TourState; slide: number; close: () => void };
-
-function fillCount(words: string, number: number): string {
-  return words.replace('{number}', String(number)).replace('{count}', String(SLIDES.length));
-}
 
 type MotionProps = { isNew: boolean; isOpening: boolean };
 
@@ -49,69 +45,10 @@ function SlideWords(
   return (
     <div className={className}>
       <p className="tour-only-spoken">
-        {fillCount(api.text.find('slideCountSpoken'), props.number)}
+        {fillCount(api.text.find('slideCountSpoken'), props.number, SLIDES.length)}
       </p>
       <h3>{api.text.find(`slides.${slide.name}.title`)}</h3>
       <p>{api.text.find(`slides.${slide.name}.text`)}</p>
-    </div>
-  );
-}
-
-function Dots({ slide }: { slide: number }): ReactNode {
-  return (
-    <div className="tour-dots" aria-hidden="true">
-      {SLIDES.map((each, index) => (
-        <span key={each.name} className={index === slide ? 'tour-dot is-current' : 'tour-dot'} />
-      ))}
-    </div>
-  );
-}
-
-type NavProps = {
-  api: PluginApi;
-  slide: number;
-  goTo: (slide: number) => void;
-  finish: () => void;
-};
-
-// One button stays Next, then Finish, so focus never jumps. Previous is off on the first slide.
-function SlideNav({ api, slide, goTo, finish }: NavProps): ReactNode {
-  const nextRef = useRef<HTMLButtonElement>(null);
-  const isLast = slide === SLIDES.length - 1;
-  function goBack(): void {
-    goTo(slide - 1);
-    if (slide === 1) nextRef.current?.focus();
-  }
-  return (
-    <div className="tour-nav">
-      <button
-        type="button"
-        className="tour-icon-button tour-arrow"
-        aria-label={api.text.find('previousSlide')}
-        disabled={slide === 0}
-        onClick={goBack}
-      >
-        <Icon name="previous" />
-      </button>
-      <span className="tour-count" aria-hidden="true">
-        {fillCount(api.text.find('slideCount'), slide + 1)}
-      </span>
-      <Dots slide={slide} />
-      <button
-        ref={nextRef}
-        type="button"
-        className={isLast ? 'is-main' : 'tour-icon-button tour-arrow is-main'}
-        aria-label={isLast ? undefined : api.text.find('nextSlide')}
-        onClick={
-          isLast
-            ? finish
-            : () => {
-                goTo(slide + 1);
-              }
-        }
-      >
-        {isLast ? api.text.find('finish') : <Icon name="next" />}
-      </button>
     </div>
   );
 }
@@ -140,18 +77,6 @@ function ShowMeButton({
   );
 }
 
-// The arrow keys follow the reading direction; Escape closes the tour only and must not also stop the program.
-function handleKeys(event: KeyboardEvent, props: SlidesProps): void {
-  const forward = document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
-  const backward = forward === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
-  if (event.key === 'Escape') props.close();
-  else if (event.key === forward && props.slide < SLIDES.length - 1)
-    props.tour.goToSlide(props.slide + 1);
-  else if (event.key === backward && props.slide > 0) props.tour.goToSlide(props.slide - 1);
-  else return;
-  event.preventDefault();
-}
-
 // Which slides have shown, so a picture draws itself in only the first time. Kept until the tour closes.
 function useSeenSlides(slide: number): { isNew: boolean; isOpening: boolean } {
   const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set());
@@ -163,29 +88,7 @@ function useSeenSlides(slide: number): { isNew: boolean; isOpening: boolean } {
   return { isNew, isOpening: isNew && slide === openedOn };
 }
 
-function useFocusOnOpen(windowRef: RefObject<HTMLDivElement | null>): void {
-  useEffect(() => {
-    windowRef.current?.focus();
-  }, [windowRef]);
-}
-
-function SlidesHeader(props: { api: PluginApi; titleId: string; close: () => void }): ReactNode {
-  return (
-    <div className="tour-slides-header">
-      <h2 id={props.titleId}>{props.api.text.find('slidesTitle')}</h2>
-      <button
-        type="button"
-        className="tour-icon-button"
-        aria-label={props.api.text.find('close')}
-        onClick={props.close}
-      >
-        <Icon name="close" />
-      </button>
-    </div>
-  );
-}
-
-/** The welcome tour: the "Take a tour" slides, one at a time, with a picture, words, arrows and a count. Not modal. */
+/** All the "Take a tour" slides, one at a time, with a picture, words, arrows and a count. Not modal. */
 export function TourSlides(props: SlidesProps): ReactNode {
   const { api, tour, slide, close } = props;
   const windowRef = useRef<HTMLDivElement>(null);
@@ -202,7 +105,7 @@ export function TourSlides(props: SlidesProps): ReactNode {
       aria-labelledby={titleId}
       tabIndex={-1}
       onKeyDown={(event) => {
-        handleKeys(event, props);
+        handleSlideKeys(event, { slide, count: SLIDES.length, goTo: tour.goToSlide, close });
       }}
     >
       <SlidesHeader api={api} titleId={titleId} close={close} />
@@ -210,7 +113,7 @@ export function TourSlides(props: SlidesProps): ReactNode {
       <div aria-live="polite">
         <SlideWords key={slide} api={api} slide={current} number={slide + 1} {...motion} />
       </div>
-      <SlideNav api={api} slide={slide} goTo={tour.goToSlide} finish={close} />
+      <SlideNav api={api} slide={slide} count={SLIDES.length} goTo={tour.goToSlide} close={close} />
       <div className="tour-footer">
         <ShowMeButton api={api} tour={tour} slide={current} />
       </div>

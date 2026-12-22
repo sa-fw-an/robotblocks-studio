@@ -44,7 +44,7 @@ test('picking a tool in the side panel opens its window', async () => {
   expect(shown.toolStore.read().map((open) => open.tool)).toEqual(['sea.net']);
 });
 
-test('Turn on tools in the Tools panel opens Settings at Plugins, scrolled to the Tools group', async () => {
+test('Turn on tools in the Tools panel opens Settings at Blocks and tools, scrolled to the Tools group', async () => {
   const scrolledTo: Element[] = [];
   vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(function (this: Element) {
     scrolledTo.push(this);
@@ -54,7 +54,9 @@ test('Turn on tools in the Tools panel opens Settings at Plugins, scrolled to th
   fireEvent.click(within(panel()).getByRole('button', { name: 'Turn on tools' }));
 
   const settings = screen.getByRole('dialog', { name: 'Settings' });
-  expect(within(settings).getByRole('heading', { name: 'Plugins', level: 3 })).toBeTruthy();
+  expect(
+    within(settings).getByRole('heading', { name: 'Blocks and tools', level: 3 }),
+  ).toBeTruthy();
   expect(scrolledTo.map((element) => element.getAttribute('data-plugin-group'))).toEqual(['tools']);
 });
 
@@ -67,9 +69,9 @@ test('pressing Tools again while the tools show hides the side panel', async () 
 });
 
 test('the blocks stay drawn, out of sight, while another view shows', async () => {
-  await showWindow({ stored: { 'app.sidePanel': 'add' } });
+  await showWindow({ stored: { 'app.sidePanel': 'moreTools' } });
 
-  expect(within(panel()).getByRole('heading', { name: 'Add plugins' })).toBeTruthy();
+  expect(within(panel()).getByRole('heading', { name: 'More tools' })).toBeTruthy();
   const blocks = panel().querySelector<HTMLElement>('.rbs-palette-scroll');
   expect(blocks?.hidden).toBe(true);
   expect(blocks?.textContent).toBe('palettes');
@@ -85,7 +87,7 @@ test("a plugin's api.tools.showPalette brings the blocks back to the side panel"
   expect(within(panel()).getByRole('heading', { name: 'Blocks' })).toBeTruthy();
 });
 
-test("a plugin's api.tools.openSettings opens Settings at General", async () => {
+test("a plugin's api.tools.openSettings opens Settings at Online", async () => {
   const shown = await showWindow({});
 
   act(() => {
@@ -93,7 +95,7 @@ test("a plugin's api.tools.openSettings opens Settings at General", async () => 
   });
 
   const settings = screen.getByRole('dialog', { name: 'Settings' });
-  expect(within(settings).getByRole('heading', { name: 'General' })).toBeTruthy();
+  expect(within(settings).getByRole('heading', { name: 'Online' })).toBeTruthy();
 });
 
 test('a view stored long ago that no longer exists starts on the blocks', async () => {

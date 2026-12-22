@@ -105,7 +105,7 @@
       "savedWhen": "{when}儲存",
       "savedJustNow": "剛剛儲存",
       "newProject": "新專案",
-      "newProjectAbout": "從空白的工作區開始",
+      "newProjectAbout": "從幾個積木開始",
       "examples": "範例",
       "examplesAbout": "打開一個可以直接播放的專案",
       "myProjects": "我的專案",
@@ -141,7 +141,9 @@
     "normal": "正常",
     "slow": "慢速",
     "speedNow": "{slow}（目前 {speed}）",
-    "noStartHint": "加一個「啟動」積木，然後按「播放」。",
+    "emptyHint": "把積木拖到這裡，或打開{examples}。",
+    "noStartHint": "播放需要一個「啟動」積木。",
+    "addStart": "加一個「啟動」積木",
     "runStatus": {
       "running": "執行中",
       "paused": "已暫停",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "一般",
         "look": "外觀和大小",
-        "plugins": "外掛"
+        "online": "線上",
+        "plugins": "積木和工具"
       },
       "reset": "恢復成預設值",
       "scope": {
-        "user": "所有專案",
         "project": "這個專案"
       },
       "range": "從 {min} 到 {max}。",
@@ -270,14 +272,14 @@
       "label": "專案",
       "button": "{title}，專案選單",
       "close": "關閉專案選單",
-      "save": "儲存",
-      "saveHelp": "把它存成這台裝置上的檔案。",
-      "saveCopy": "儲存副本",
-      "saveCopyHelp": "一個有相同積木的新檔案。",
+      "save": "下載檔案",
+      "saveHelp": "你的專案會自動儲存。檔案可以留著，也可以分享。",
+      "saveCopy": "下載副本",
+      "saveCopyHelp": "另一個檔案，名稱由你來取。",
       "open": "開啟…",
       "openHelp": "從「我的專案」或檔案開啟專案。",
       "newProject": "新增",
-      "newProjectHelp": "從空白的工作區開始。",
+      "newProjectHelp": "從幾個積木開始。",
       "examples": "範例…",
       "examplesHelp": "做好的專案，可以播放也可以修改。",
       "export": "匯出…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "儲存成檔案"
+          "action": "下載檔案"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "積木",
       "tools": "工具",
       "add": "新增",
-      "addTitle": "新增外掛",
+      "moreBlocks": "更多積木",
+      "moreTools": "更多工具",
       "showPanel": "顯示側邊面板",
       "hidePanel": "隱藏側邊面板",
-      "nothingToAdd": "每個外掛都已經在你的組合裡了"
+      "nothingToAdd": "這裡的都已經在你的組合裡了"
     },
     "phone": {
       "bar": "檢視",

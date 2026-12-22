@@ -12,7 +12,7 @@
     "workspace": "Questo è lo spazio di lavoro. Qui unisci i blocchi per creare il tuo programma.",
     "play": "Premi Suona per eseguire il tuo programma, e Ferma per finirlo.",
     "stage": "Il palco mostra quello che il tuo programma disegna e muove.",
-    "settings": "Nelle Impostazioni trovi la tua lingua, l'aspetto e la dimensione della finestra, e i plugin. Puoi rifare questa visita dal pulsante lì accanto."
+    "settings": "Nelle Impostazioni trovi la tua lingua, l'aspetto e la dimensione della finestra, e i plugin. Puoi rifare questa visita da Aiuto."
   },
   "slidesTitle": "Visita di benvenuto",
   "slideCount": "{number}/{count}",
@@ -39,14 +39,14 @@
     "more": "Altro",
     "settings": "Impostazioni",
     "projectMenu": {
-      "save": "Salva",
-      "saveHelp": "Tienilo come file su questo dispositivo.",
-      "saveCopy": "Salva una copia",
-      "saveCopyHelp": "Un nuovo file con gli stessi blocchi.",
+      "save": "Scarica un file",
+      "saveHelp": "Il tuo progetto si salva da solo. Il file è tuo, da tenere o condividere.",
+      "saveCopy": "Scarica una copia",
+      "saveCopyHelp": "Un secondo file, con il nome che scegli.",
       "open": "Apri…",
       "openHelp": "Un progetto da I miei progetti o da un file.",
       "newProject": "Nuovo",
-      "newProjectHelp": "Comincia con uno spazio di lavoro vuoto.",
+      "newProjectHelp": "Comincia con qualche blocco da suonare.",
       "examples": "Esempi…",
       "examplesHelp": "Progetti già pronti da suonare e cambiare.",
       "savePoints": "Punti di salvataggio…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Salvato proprio ora",
     "continue": "Continua",
     "newProject": "Nuovo progetto",
-    "newProjectAbout": "Comincia con uno spazio di lavoro vuoto",
+    "newProjectAbout": "Comincia con qualche blocco da suonare",
     "examples": "Esempi",
     "examplesAbout": "Apri un progetto pronto da suonare",
     "planet": "Pianeta",
@@ -76,6 +76,7 @@
     "flow": "Flusso",
     "action": "Azione",
     "graphics": "Grafica",
+    "takeTour": "Fai la visita",
     "blockHelp": "Aiuto sui blocchi",
     "shortcuts": "Scorciatoie da tastiera",
     "about": "Informazioni",
@@ -92,8 +93,7 @@
     "zoomOut": "Rimpicciolisci",
     "zoomIn": "Ingrandisci",
     "stage": "Palco",
-    "grid": "Griglia",
-    "wrap": "Le tartarughe riappaiono dal lato opposto ai bordi della scena",
+    "view": "Vista",
     "clear": "Pulisci il palco",
     "minimizeStage": "Riduci il palco a icona",
     "maximizeStage": "Ingrandisci il palco",
@@ -120,7 +120,7 @@
     "askStatus": "Tutto quello che Chiedi aggiunge è un solo passo. Annulla lo toglie.",
     "general": "Generale",
     "look": "Aspetto e dimensioni",
-    "plugins": "Plugin",
+    "plugins": "Blocchi e strumenti",
     "theme": "Tema",
     "light": "Chiaro",
     "dark": "Scuro",
@@ -130,6 +130,14 @@
     "right": "destra",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Questi blocchi sono un piccolo programma. Trascina i blocchi per unirli o staccarli.",
+    "changeTitle": "Cambia un valore",
+    "change": "Premi un numero in un blocco e scegline un altro. Poi premi Suona per vedere cosa è cambiato.",
+    "findBlocks": "Ogni tavolozza contiene blocchi. Aprine una, poi trascina fuori un blocco.",
+    "keepTitle": "Continua così",
+    "keep": "Il tuo progetto si salva da solo. Gli esempi sono nel menu sotto il suo nome, e la visita completa è in Aiuto."
   },
   "slides": {
     "welcome": {
@@ -142,7 +150,7 @@
     },
     "picker": {
       "title": "Chi crea oggi?",
-      "text": "La prima volta che arrivi, scegli chi crea oggi: Principiante, Musica, Arte o Studio. I suoi blocchi e strumenti compaiono per primi. Puoi cambiarlo quando vuoi in Impostazioni › Plugin › Cosa crei."
+      "text": "La prima volta che arrivi, scegli chi crea oggi: Principiante, Musica, Arte o Studio. I suoi blocchi e strumenti compaiono per primi. Puoi cambiarlo quando vuoi in Impostazioni › Blocchi e strumenti › Cosa crei."
     },
     "home": {
       "title": "Home",
@@ -150,11 +158,11 @@
     },
     "toolbar": {
       "title": "La barra degli strumenti",
-      "text": "Il nome del progetto, Annulla e Rifai sono all'inizio della barra degli strumenti. I pulsanti per eseguire sono al centro. Alla fine ci sono pulsanti come Aiuto, la visita e Impostazioni. Quando la finestra è stretta, i pulsanti che non ci stanno finiscono in Altro."
+      "text": "Il nome del progetto, Annulla e Rifai sono all'inizio della barra degli strumenti. I pulsanti per eseguire sono al centro. Alla fine ci sono pulsanti come Aiuto e Impostazioni. Quando la finestra è stretta, i pulsanti che non ci stanno finiscono in Altro."
     },
     "projectMenu": {
       "title": "Il menu del progetto",
-      "text": "Premi il nome del progetto per rinominarlo. Da lì puoi anche Salva per tenerlo come file, Salva una copia, Apri… un altro progetto, iniziarne uno Nuovo, scegliere da Esempi…, tornare a uno dei suoi Punti di salvataggio… o usare Esporta… per esportarlo. I tuoi progetti si salvano anche da soli in questo browser."
+      "text": "Premi il nome del progetto per rinominarlo. Da lì puoi anche usare Scarica un file, Scarica una copia, Apri… un altro progetto, iniziarne uno Nuovo, scegliere da Esempi…, tornare a uno dei suoi Punti di salvataggio… o usare Esporta… per esportarlo. I tuoi progetti si salvano da soli in questo browser."
     },
     "palettes": {
       "title": "Tavolozze",
@@ -186,7 +194,7 @@
     },
     "stageButtons": {
       "title": "Griglia, Avvolgi e Pulisci",
-      "text": "I pulsanti del palco: Griglia disegna delle linee dietro il disegno, Avvolgi fa tornare dal lato opposto una tartaruga che esce da un bordo, e Pulisci cancella il disegno."
+      "text": "Il menu Vista, in alto nel palco, contiene Griglia e Avvolgi, e Pulisci è accanto: Griglia disegna delle linee dietro il disegno, Avvolgi fa tornare dal lato opposto una tartaruga che esce da un bordo, e Pulisci cancella il disegno."
     },
     "tools": {
       "title": "Strumenti",
@@ -194,7 +202,7 @@
     },
     "ask": {
       "title": "Chiedi",
-      "text": "Chiedi si apre accanto ai tuoi blocchi. L'Aiutante risponde alle domande e può creare o sistemare un progetto, Crea melodie crea melodie, e Riflessione parla di quello che hai creato. Chiedi ha bisogno di un server: aggiungi il suo indirizzo in Impostazioni › Generale."
+      "text": "Chiedi si apre accanto ai tuoi blocchi. L'Aiutante risponde alle domande e può creare o sistemare un progetto, Crea melodie crea melodie, e Riflessione parla di quello che hai creato. Chiedi ha bisogno di un server: aggiungi il suo indirizzo in Impostazioni › Online."
     },
     "planetLessons": {
       "title": "Pianeta e Lezioni",
@@ -202,7 +210,7 @@
     },
     "settings": {
       "title": "Impostazioni",
-      "text": "Nelle Impostazioni trovi il tema e la dimensione dei blocchi in Aspetto e dimensioni, la tua lingua in Generale, e Cosa crei e ogni plugin in Plugin. Aggiungi, in fondo alla barra laterale, aggiunge altri plugin al tuo set."
+      "text": "Nelle Impostazioni trovi il tema e la dimensione dei blocchi in Aspetto e dimensioni, la tua lingua in Generale, e Cosa crei e ogni plugin in Blocchi e strumenti. Aggiungi, in fondo alla barra laterale, aggiunge altri plugin al tuo set."
     },
     "help": {
       "title": "Aiuto",

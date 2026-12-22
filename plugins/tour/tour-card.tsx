@@ -41,8 +41,8 @@ const MAIN_BUTTON_STYLE: CSSProperties = {
   color: 'var(--ui-textOnColor)',
 };
 
-// A ring around the target, so the eye finds it. Screen readers get the card's words instead.
-function TargetRing({ box }: { box: Box }): ReactNode {
+/** A ring around the target, so the eye finds it. Screen readers get the card's words instead. */
+export function TargetRing({ box }: { box: Box }): ReactNode {
   const style: CSSProperties = {
     position: 'fixed',
     zIndex: TOUR_LAYER,

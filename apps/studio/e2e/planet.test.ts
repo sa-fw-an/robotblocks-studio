@@ -1,12 +1,17 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { notification } from './notification-page';
+import { replaceIfAsked } from './open-project-page';
 import {
   explorePlanet,
   fakePlanet,
   openPlanetMenu,
+  openRainSong,
   openWithPlanet,
   trackProject,
 } from './planet-page';
+
+const FRERE_JACQUES = new URL('../examples/frere-jacques.json', import.meta.url);
 
 // Every Planet route is answered in the page, so these tests never call GitHub or a real server.
 
@@ -65,4 +70,24 @@ test('Remix makes a copy that is mine and credits the original in Time travel', 
   await planet.getByRole('button', { name: 'My projects' }).click();
 
   await expect(planet.getByText('Remixed from “Rain song”')).toBeVisible();
+});
+
+test("someone else's project opened in place of a tracked one is not tracked, so it can not go to my repo", async ({
+  page,
+}) => {
+  const save = readFileSync(FRERE_JACQUES).toString('base64');
+  await fakePlanet(page, {
+    '/create': { success: true, key: 'k1', repository: 'Square-spiral' },
+    '/getProjectData': { content: save },
+  });
+  await openWithPlanet(page);
+  await trackProject(page, 'Square spiral');
+  const planet = await explorePlanet(page);
+
+  await openRainSong(page, planet);
+  await replaceIfAsked(page, planet);
+  await expect(planet).toHaveCount(0);
+
+  const menu = await openPlanetMenu(page);
+  await expect(menu.getByText('Not tracked yet')).toBeVisible();
 });

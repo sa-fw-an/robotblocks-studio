@@ -105,7 +105,7 @@
       "savedWhen": "Echekwara {when}",
       "savedJustNow": "Echekwara ugbu a",
       "newProject": "Ọrụ ọhụrụ",
-      "newProjectAbout": "Bido na oghere ọrụ efu",
+      "newProjectAbout": "Jiri ngọngọ ole na ole bido",
       "examples": "Ihe atụ",
       "examplesAbout": "Mepee ọrụ dị njikere ịgba",
       "myProjects": "Ọrụ m",
@@ -141,7 +141,9 @@
     "normal": "Nkịtị",
     "slow": "Nwayọọ",
     "speedNow": "{slow} (ugbu a {speed})",
-    "noStartHint": "Tinye ngọngọ Bido, wee pịa Gwuo egwu.",
+    "emptyHint": "Dọrọ ngọngọ bịa ebe a, ma ọ bụ mepee {examples}.",
+    "noStartHint": "Gwuo egwu chọrọ ngọngọ Bido.",
+    "addStart": "Tinye ngọngọ Bido",
     "runStatus": {
       "running": "Ọ na-agba",
       "paused": "Akwụsịtụrụ",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "Izugbe",
         "look": "Ọdịdị na nha",
-        "plugins": "Ngwa mgbakwunye"
+        "online": "Ịntanetị",
+        "plugins": "Ngọngọ na ngwaọrụ"
       },
       "reset": "Laghachi na ndabara",
       "scope": {
-        "user": "Ọrụ niile",
         "project": "Ọrụ a"
       },
       "range": "Site na {min} ruo {max}.",
@@ -270,14 +272,14 @@
       "label": "Ọrụ",
       "button": "{title}, menu ọrụ",
       "close": "Mechie menu ọrụ",
-      "save": "Chekwa",
-      "saveHelp": "Debe ya dị ka faịlụ na ngwaọrụ a.",
-      "saveCopy": "Chekwaa otu oyiri",
-      "saveCopyHelp": "Faịlụ ọhụrụ nwere otu ngọngọ ahụ.",
+      "save": "Budata faịlụ",
+      "saveHelp": "Ọrụ gị na-echekwa onwe ya. Faịlụ bụ nke gị idebe ma ọ bụ ikesa.",
+      "saveCopy": "Budata otu oyiri",
+      "saveCopyHelp": "Faịlụ nke abụọ, n'aha ị họọrọ.",
       "open": "Mepee…",
       "openHelp": "Ọrụ sitere na Ọrụ m ma ọ bụ faịlụ.",
       "newProject": "Ọhụrụ",
-      "newProjectHelp": "Bido na oghere ọrụ efu.",
+      "newProjectHelp": "Jiri ngọngọ ole na ole bido.",
       "examples": "Ihe atụ…",
       "examplesHelp": "Ọrụ emerelarị ị ga-agba ma gbanwee.",
       "export": "Bupụ…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Chekwaa na faịlụ"
+          "action": "Budata faịlụ"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "Ngọngọ",
       "tools": "Ngwaọrụ",
       "add": "Tinye",
-      "addTitle": "Tinye ngwa mgbakwunye",
+      "moreBlocks": "Ngọngọ ndị ọzọ",
+      "moreTools": "Ngwaọrụ ndị ọzọ",
       "showPanel": "Gosi ogwe akụkụ",
       "hidePanel": "Zoo ogwe akụkụ",
-      "nothingToAdd": "Ngwa mgbakwunye niile adịlarị na setị gị"
+      "nothingToAdd": "Ihe niile dị ebe a adịlarị na setị gị"
     },
     "phone": {
       "bar": "Echiche",

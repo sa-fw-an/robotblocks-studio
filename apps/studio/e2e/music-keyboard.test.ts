@@ -5,7 +5,6 @@ import { openApp, pickPreset } from './app-page';
 import { openFile } from './open-project-page';
 import { workspace, workspaceBlocks } from './workspace-page';
 import { dropdown } from './dropdown-page';
-import { acceptTurnOnPlugins } from './settings-page';
 
 const KEYBOARD_DO_TO_SOL = new URL('../tests/projects/keyboard-do-to-sol.json', import.meta.url);
 // Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
@@ -22,7 +21,6 @@ async function openKeyboardBlock(page: Page): Promise<Locator> {
     mimeType: 'application/json',
     buffer: await readFile(KEYBOARD_DO_TO_SOL),
   });
-  await acceptTurnOnPlugins(page);
   const keyboardBlock = workspace(page).locator('[data-block="k1"]');
   await expect(keyboardBlock).toHaveAttribute('aria-label', /^music keyboard/);
   await keyboardBlock.click({ position: { x: 30, y: 12 } });

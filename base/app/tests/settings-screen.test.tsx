@@ -20,7 +20,7 @@ function openSettings(): HTMLElement {
   return screen.getByRole('dialog', { name: 'Settings' });
 }
 
-test('Settings lists General, Look and size and Plugins, then each plugin with settings', async () => {
+test('Settings lists General, Look and size, Online and Blocks and tools, then each plugin with settings', async () => {
   await showWindow();
 
   const dialog = openSettings();
@@ -29,7 +29,7 @@ test('Settings lists General, Look and size and Plugins, then each plugin with s
   const names = within(sections)
     .getAllByRole('button')
     .map((button) => button.textContent);
-  expect(names).toEqual(['General', 'Look and size', 'Plugins', 'Sea']);
+  expect(names).toEqual(['General', 'Look and size', 'Online', 'Blocks and tools', 'Sea']);
 });
 
 test('Settings opens on its General section', async () => {
@@ -44,17 +44,17 @@ test('the open section is marked as current', async () => {
   await showWindow();
   const dialog = openSettings();
 
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
 
-  expect(within(dialog).getByRole('button', { name: 'Plugins' }).getAttribute('aria-current')).toBe(
-    'true',
-  );
+  expect(
+    within(dialog).getByRole('button', { name: 'Blocks and tools' }).getAttribute('aria-current'),
+  ).toBe('true');
   expect(within(dialog).getByRole('button', { name: 'General' }).getAttribute('aria-current')).toBe(
     'false',
   );
 });
 
-test('General no longer shows What you make, which lives under Plugins', async () => {
+test('General no longer shows What you make, which lives under Blocks and tools', async () => {
   await showWindow();
   const dialog = openSettings();
   fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
@@ -62,10 +62,12 @@ test('General no longer shows What you make, which lives under Plugins', async (
   expect(within(dialog).queryByText('What you make')).toBeNull();
 });
 
-test('General ends with the server address and how its connection is', async () => {
+test('Online has the server address and how its connection is, and General does not', async () => {
   await showWindow();
   const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
+  expect(within(dialog).queryByRole('textbox', { name: 'Server address' })).toBeNull();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Online' }));
 
   expect(within(dialog).getByRole('textbox', { name: 'Server address' })).toBeTruthy();
   expect(within(dialog).getByRole('status').textContent).toBe('Working on your own.');
@@ -74,7 +76,7 @@ test('General ends with the server address and how its connection is', async () 
 test('the Plugins section shows the plugins page in Settings, with no second dialog', async () => {
   await showWindow();
   const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
 
   expect(within(dialog).getByText('The plugins page')).toBeTruthy();
   expect(screen.getAllByRole('dialog')).toEqual([dialog]);
@@ -83,7 +85,7 @@ test('the Plugins section shows the plugins page in Settings, with no second dia
 test("the plugins page can open a plugin's own settings section", async () => {
   await showWindow({ contents: SEA_WITH_PIECES });
   const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Open sea' }));
 
@@ -93,7 +95,7 @@ test("the plugins page can open a plugin's own settings section", async () => {
 test('a section opened from the page takes the focus to its own button, as the opening button has gone', async () => {
   await showWindow({ contents: SEA_WITH_PIECES });
   const dialog = openSettings();
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Plugins' }));
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Blocks and tools' }));
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Open sea' }));
 
@@ -115,6 +117,7 @@ test('each Settings section shows its icon before its name', async () => {
   expect(icons).toEqual([
     'rbs-icon rbs-icon-slider',
     'rbs-icon rbs-icon-eye',
+    'rbs-icon rbs-icon-globe',
     'rbs-icon rbs-icon-puzzle',
     'rbs-icon rbs-icon-wave',
   ]);
@@ -152,14 +155,15 @@ test('a theme change grows as the circle reveal from the choice that was pressed
   expect(vi.mocked(revealTheme)).toHaveBeenLastCalledWith(dark, 'dark', expect.any(Function));
 });
 
-test('a plugin user setting shows its name, its help line and where it is kept', async () => {
+test('a plugin user setting is kept for this user, and its row does not say This project', async () => {
   const { written } = await showWindow();
   const dialog = openSettings();
   fireEvent.click(within(dialog).getByRole('button', { name: 'Sea' }));
 
-  fireEvent.click(within(dialog).getByRole('switch', { name: 'Calm' }));
+  const calm = within(dialog).getByRole('switch', { name: 'Calm' });
+  fireEvent.click(calm);
 
-  expect(within(dialog).getByText('All projects')).toBeTruthy();
+  expect(calm.closest('.rbs-setting-row')?.textContent).not.toContain('This project');
   expect(written).toEqual([['sea.calm', true]]);
 });
 

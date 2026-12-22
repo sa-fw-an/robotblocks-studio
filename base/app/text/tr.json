@@ -105,7 +105,7 @@
       "savedWhen": "Kaydedildi: {when}",
       "savedJustNow": "Az önce kaydedildi",
       "newProject": "Yeni proje",
-      "newProjectAbout": "Boş bir çalışma alanıyla başla",
+      "newProjectAbout": "Birkaç blokla başla",
       "examples": "Örnekler",
       "examplesAbout": "Çalmaya hazır bir proje aç",
       "myProjects": "Projelerim",
@@ -141,7 +141,9 @@
     "normal": "Normal",
     "slow": "Yavaş",
     "speedNow": "{slow} (şu an {speed})",
-    "noStartHint": "Bir başlangıç bloğu ekle, sonra Çal'a bas.",
+    "emptyHint": "Buraya bir blok sürükle ya da {examples} bölümünü aç.",
+    "noStartHint": "Çalmak için bir başlangıç bloğu gerekir.",
+    "addStart": "Başlangıç bloğu ekle",
     "runStatus": {
       "running": "Çalışıyor",
       "paused": "Duraklatıldı",
@@ -193,11 +195,11 @@
       "sections": {
         "general": "Genel",
         "look": "Görünüm ve boyut",
-        "plugins": "Eklentiler"
+        "online": "Çevrimiçi",
+        "plugins": "Bloklar ve araçlar"
       },
       "reset": "Varsayılanlara dön",
       "scope": {
-        "user": "Tüm projeler",
         "project": "Bu proje"
       },
       "range": "{min} ile {max} arası.",
@@ -270,14 +272,14 @@
       "label": "Proje",
       "button": "{title}, proje menüsü",
       "close": "Proje menüsünü kapat",
-      "save": "Kaydet",
-      "saveHelp": "Bu cihazda dosya olarak sakla.",
-      "saveCopy": "Kopyasını kaydet",
-      "saveCopyHelp": "Aynı bloklarla yeni bir dosya.",
+      "save": "Dosya indir",
+      "saveHelp": "Projen kendiliğinden kaydedilir. Dosya senindir; saklar ya da paylaşırsın.",
+      "saveCopy": "Kopya indir",
+      "saveCopyHelp": "Seçtiğin adla ikinci bir dosya.",
       "open": "Aç…",
       "openHelp": "Projelerim'den ya da bir dosyadan bir proje.",
       "newProject": "Yeni",
-      "newProjectHelp": "Boş bir çalışma alanıyla başla.",
+      "newProjectHelp": "Birkaç blokla başla.",
       "examples": "Örnekler…",
       "examplesHelp": "Çalıp değiştirebileceğin hazır projeler.",
       "export": "Dışa aktar…",
@@ -327,7 +329,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Dosyaya kaydet"
+          "action": "Dosya indir"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",
@@ -537,10 +539,11 @@
       "blocks": "Bloklar",
       "tools": "Araçlar",
       "add": "Ekle",
-      "addTitle": "Eklenti ekle",
+      "moreBlocks": "Daha fazla blok",
+      "moreTools": "Daha fazla araç",
       "showPanel": "Yan paneli göster",
       "hidePanel": "Yan paneli gizle",
-      "nothingToAdd": "Her eklenti zaten setinde var"
+      "nothingToAdd": "Buradaki her şey zaten setinde var"
     },
     "phone": {
       "bar": "Görünümler",

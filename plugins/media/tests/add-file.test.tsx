@@ -63,22 +63,23 @@ test('a file picked in the view’s input is added to the project', async () => 
   });
 });
 
-test('the piece gives its label, the add-picture icon and an act, so the base draws its toolbar button', () => {
+test('the piece is an item of the Add menu, with its label, the add-picture icon and an act', () => {
   const piece = addFilePiece();
 
+  expect(piece.space).toBe('add.menu');
   expect(piece.label).toBe('media.add-file.label');
   expect(piece.icon).toBe('addImage');
   expect(piece.act).toBeDefined();
 });
 
-test('the view draws no toolbar button of its own', async () => {
+test('the view draws no button of its own', async () => {
   const world = await startMedia();
   render(<AddFileInput api={world.api} />);
 
   expect(screen.queryByRole('button')).toBeNull();
 });
 
-test('the piece’s act opens the view’s file picker, from the toolbar button or from More', async () => {
+test('the piece’s act opens the view’s file picker', async () => {
   const world = await startMedia();
   render(<AddFileInput api={world.api} />);
   const input = screen.getByLabelText<HTMLInputElement>('media.add-file.label', {

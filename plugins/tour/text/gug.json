@@ -12,7 +12,7 @@
     "workspace": "Kóva ha’e mba’apoha renda. Ejoaju bloque ko’ápe ejapo hag̃ua ne programa.",
     "play": "Eikutu Embopu emboguata hag̃ua ne programa, ha Joko emohu’ã hag̃ua.",
     "stage": "Ñehechaukaha ohechauka mba’épa ohai ha omongu’e ne programa.",
-    "settings": "Ñemboheko oguereko ne ñe’ẽ, ovetã ra’ãnga ha tuichakue, ha plugin. Ikatu rejapo jey ko jehechauka votõ ijykepegua guive."
+    "settings": "Ñemboheko oguereko ne ñe’ẽ, ovetã ra’ãnga ha tuichakue, ha plugin. Ikatu rejapo jey ko jehechauka Ñepytyvõ guive."
   },
   "slidesTitle": "Jehechauka ñemomaitei",
   "slideCount": "{number}/{count}",
@@ -39,14 +39,14 @@
     "more": "Hetave",
     "settings": "Ñemboheko",
     "projectMenu": {
-      "save": "Eñongatu",
-      "saveHelp": "Eñongatu archivo ramo ko mba’e’okápe.",
-      "saveCopy": "Eñongatu peteĩ kópia",
-      "saveCopyHelp": "Archivo pyahu umi bloque peteĩchagua reheve.",
+      "save": "Emboguejy peteĩ archivo",
+      "saveHelp": "Ne proyecto oñeñongatu ijeheguiete. Archivo nemba’e reñongatu térã rekuave’ẽ hag̃ua.",
+      "saveCopy": "Emboguejy peteĩ kópia",
+      "saveCopyHelp": "Archivo mokõiha, téra reiporavóva reheve.",
       "open": "Embojuruja…",
       "openHelp": "Peteĩ proyecto Che proyecto-kuéragui térã archivo-gui.",
       "newProject": "Pyahu",
-      "newProjectHelp": "Eñepyrũ peteĩ mba’apoha renda nandi reheve.",
+      "newProjectHelp": "Eñepyrũ mbovymi bloque reheve.",
       "examples": "Techapyrã…",
       "examplesHelp": "Proyecto oĩmbáma embopu ha emoambue hag̃ua.",
       "savePoints": "Ñongatuha kyta…",
@@ -64,7 +64,7 @@
     "savedJustNow": "Oñeñongatu ko’ág̃aite",
     "continue": "Eku’ejey",
     "newProject": "Proyecto pyahu",
-    "newProjectAbout": "Eñepyrũ peteĩ mba’apoha renda nandi reheve",
+    "newProjectAbout": "Eñepyrũ mbovymi bloque reheve",
     "examples": "Techapyrã",
     "examplesAbout": "Embojuruja peteĩ proyecto oĩmbáma ñembopu hag̃ua",
     "planet": "Planeta",
@@ -76,6 +76,7 @@
     "flow": "Syry",
     "action": "Apopy",
     "graphics": "Ta’ãnga",
+    "takeTour": "Eñepyrũ jehechauka",
     "blockHelp": "Bloque ñepytyvõ",
     "shortcuts": "Tecla pya’e",
     "about": "Rehegua",
@@ -92,8 +93,7 @@
     "zoomOut": "Emomichĩve",
     "zoomIn": "Emotuichave",
     "stage": "Ñehechaukaha",
-    "grid": "Kuadrikula",
-    "wrap": "Karumbe ohasa escenario rembe'ýre ha osẽ ambue gotyo",
+    "view": "Jehecha",
     "clear": "Emopotĩ escenario",
     "minimizeStage": "Emomichĩmba ñehechaukaha",
     "maximizeStage": "Emotuichaite ñehechaukaha",
@@ -120,7 +120,7 @@
     "askStatus": "Oimeraẽ mba’e Porandu omoĩva ha’e peteĩ pykue. Ñembojevy oipe’a jey.",
     "general": "Opaichagua",
     "look": "Ta’ãngarupi ha tuichakue",
-    "plugins": "Plugin-kuéra",
+    "plugins": "Bloque ha tembipuru’i",
     "theme": "Tema",
     "light": "Tesakã",
     "dark": "Pytũ",
@@ -130,6 +130,14 @@
     "right": "akatúa",
     "keyF6": "F6",
     "keyTab": "Tab"
+  },
+  "welcome": {
+    "snap": "Ko'ã bloque ha'e peteĩ programa michĩva. Embosyryry umi bloque embojoaju térã emboja'o hag̃ua.",
+    "changeTitle": "Emoambue peteĩ mba'e repy",
+    "change": "Emboguejy peteĩ papapy bloque-pe ha eiporavo ambue. Upéi emboguejy Embopu ehecha hag̃ua mba'épa iñambue.",
+    "findBlocks": "Opa paleta oguereko bloque. Eipe'a peteĩ, upéi embosyryry okápe peteĩ bloque.",
+    "keepTitle": "Eku'e gueteri",
+    "keep": "Ne proyecto oñeñongatu ijeheguiete. Techapyrã oĩ héra menú-pe, ha jeguata tuichavéva oĩ Ñepytyvõ-me."
   },
   "slides": {
     "welcome": {
@@ -142,7 +150,7 @@
     },
     "picker": {
       "title": "Mávapa ojapo ko árape?",
-      "text": "Peteĩha jey reju jave, eiporavo mávapa ojapo ko árape: Ñepyrũrã, Mba’epu, Temiporã térã Estudio. Ibloque ha itembipuru’i ojehechauka raẽ. Ikatu emoambue oimeraẽ jave Ñemboheko › Plugin-kuéra › Mba’e rejapóva-pe."
+      "text": "Peteĩha jey reju jave, eiporavo mávapa ojapo ko árape: Ñepyrũrã, Mba’epu, Temiporã térã Estudio. Ibloque ha itembipuru’i ojehechauka raẽ. Ikatu emoambue oimeraẽ jave Ñemboheko › Bloque ha tembipuru’i › Mba’e rejapóva-pe."
     },
     "home": {
       "title": "Óga",
@@ -150,11 +158,11 @@
     },
     "toolbar": {
       "title": "Tembipuru’i ryru",
-      "text": "Proyecto réra, Embojevy ha Japo jey oĩ Tembipuru’i ryru ñepyrũme, votõ omboguatáva mbytépe, ha votõ ha’eháicha Ñepytyvõ, jehechauka ha Ñemboheko ipahápe. Ovetã ipo’i jave, votõ ndoikekuaáiva oho Hetave-pe."
+      "text": "Proyecto réra, Embojevy ha Japo jey oĩ Tembipuru’i ryru ñepyrũme, votõ omboguatáva mbytépe, ha votõ ha’eháicha Ñepytyvõ ha Ñemboheko ipahápe. Ovetã ipo’i jave, votõ ndoikekuaáiva oho Hetave-pe."
     },
     "projectMenu": {
       "title": "Proyecto menú",
-      "text": "Eikutu proyecto réra emoambue hag̃ua héra, térã Eñongatu archivo ramo, Eñongatu peteĩ kópia, Embojuruja… ambue, eñepyrũ peteĩ Pyahu, eiporavo Techapyrã…-gui, ejevy peteĩ Ñongatuha kyta…-pe térã Eguenohẽ… chupe. Ne proyecto-kuéra oñeñongatu avei ijeheguiete ko navegador-pe."
+      "text": "Eikutu proyecto réra emoambue hag̃ua héra, térã Emboguejy peteĩ archivo, Emboguejy peteĩ kópia, Embojuruja… ambue, eñepyrũ peteĩ Pyahu, eiporavo Techapyrã…-gui, ejevy peteĩ Ñongatuha kyta…-pe térã Eguenohẽ… chupe. Ne proyecto-kuéra oñeñongatu ijeheguiete ko navegador-pe."
     },
     "palettes": {
       "title": "Paleta-kuéra",
@@ -186,7 +194,7 @@
     },
     "stageButtons": {
       "title": "Kuadrikula, Jere ha Mopotĩ",
-      "text": "Ñehechaukaha votõ tee: Kuadrikula ohai kuadrikula rysýi ta’ãnga rapykuépe, Jere ogueru jey karumbe osẽva peteĩ rembe’ýgui ambue gotyo, ha Mopotĩ ombogue ta’ãnga."
+      "text": "Poravorã Jehecha, ñehechaukaha yvate gotyo, oguereko Kuadrikula ha Jere, ha Mopotĩ oĩ ijykére: Kuadrikula ohai kuadrikula rysýi ta’ãnga rapykuépe, Jere ogueru jey karumbe osẽva peteĩ rembe’ýgui ambue gotyo, ha Mopotĩ ombogue ta’ãnga."
     },
     "tools": {
       "title": "Tembipuru’i",
@@ -194,7 +202,7 @@
     },
     "ask": {
       "title": "Porandu",
-      "text": "Porandu ijuruja ne bloque ykére. Pytyvõhára ombohovái porandu ha ikatu ojapo térã omyatyrõ peteĩ proyecto, Purahéi apoha ojapo purahéi, ha Ñepy’amongeta oñe’ẽ rejapo va’ekuére. Porandu oikotevẽ peteĩ servidor: emoĩ hendaguã Ñemboheko › Opaichagua-pe."
+      "text": "Porandu ijuruja ne bloque ykére. Pytyvõhára ombohovái porandu ha ikatu ojapo térã omyatyrõ peteĩ proyecto, Purahéi apoha ojapo purahéi, ha Ñepy’amongeta oñe’ẽ rejapo va’ekuére. Porandu oikotevẽ peteĩ servidor: emoĩ hendaguã Ñemboheko › Internet-pe."
     },
     "planetLessons": {
       "title": "Planeta ha Mbo’epy",
@@ -202,7 +210,7 @@
     },
     "settings": {
       "title": "Ñemboheko",
-      "text": "Ñemboheko oguereko tema ha bloque tuichakue Ta’ãngarupi ha tuichakue-pe, ne ñe’ẽ Opaichagua-pe, ha Mba’e rejapóva ha opavave plugin Plugin-kuéra-pe. Embojoapy, barra ipahápe, omoĩve plugin ne atýpe."
+      "text": "Ñemboheko oguereko tema ha bloque tuichakue Ta’ãngarupi ha tuichakue-pe, ne ñe’ẽ Opaichagua-pe, ha Mba’e rejapóva ha opavave plugin Bloque ha tembipuru’i-pe. Embojoapy, barra ipahápe, omoĩve plugin ne atýpe."
     },
     "help": {
       "title": "Ñepytyvõ",

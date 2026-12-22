@@ -1,14 +1,19 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import type { PluginApi, PluginContents, ProjectMenuItemDefinition } from '@rbs/plugin-api';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import type {
+  PieceButtonState,
+  PluginApi,
+  PluginContents,
+  ProjectMenuItemDefinition,
+} from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { showWindow } from './window-setup';
 import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(cleanup);
 
-function diveItem(act: (api: PluginApi) => void, icon?: string): ProjectMenuItemDefinition {
-  return { name: 'dive', label: 'sea.crab', help: 'sea.harbour', icon, act };
+function diveItem(dive: (api: PluginApi) => void, icon?: string): ProjectMenuItemDefinition {
+  return { name: 'dive', label: 'sea.crab', help: 'sea.harbour', icon, act: dive };
 }
 
 const NET = {
@@ -77,4 +82,35 @@ test("a plugin's item that opens a tool gives focus back to the project title on
 
   expect(screen.queryByRole('dialog', { name: 'Net' })).toBeNull();
   expect(document.activeElement).toBe(title);
+});
+
+test("a plugin's item shows as its watchItem says: hidden, then greyed with why, and a press does nothing", async () => {
+  let show: (state: PieceButtonState) => void = () => undefined;
+  let stops = 0;
+  const pressed: string[] = [];
+  const watched: ProjectMenuItemDefinition = {
+    ...diveItem(() => pressed.push('dive')),
+    watchItem: (_api, tell) => {
+      show = tell;
+      tell({ kind: 'hidden' });
+      return () => {
+        stops += 1;
+      };
+    },
+  };
+  await showWithItem(watched);
+  const menu = openMenu();
+  expect(within(menu).queryByRole('button', { name: /^Crab/ })).toBeNull();
+
+  act(() => {
+    show({ kind: 'greyed', why: 'The sea is closed.' });
+  });
+  const crab = crabItem(menu);
+  fireEvent.click(crab);
+
+  expect(crab.getAttribute('aria-disabled')).toBe('true');
+  expect(crab.textContent).toBe('CrabThe sea is closed.');
+  expect(pressed).toEqual([]);
+  fireEvent.keyDown(menu, { key: 'Escape' });
+  expect(stops).toBe(1);
 });

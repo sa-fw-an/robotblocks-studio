@@ -79,9 +79,9 @@ test('the picker shows once: a later visit opens at Home, with the chosen preset
 test('the picker moves with the arrow keys and starts with Enter', async ({ page }) => {
   await openAppAtPicker(page);
   const picker = presetPicker(page);
-  await expect(picker.getByRole('radio', { name: 'Studio', exact: true })).toBeFocused();
+  await expect(picker.getByRole('radio', { name: 'Music', exact: true })).toBeFocused();
 
-  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
   await expect(picker.getByRole('radio', { name: 'Starter', exact: true })).toBeChecked();
   await page.keyboard.press('Enter');
 
@@ -89,14 +89,22 @@ test('the picker moves with the arrow keys and starts with Enter', async ({ page
   await expect(page.getByRole('dialog', { name: 'Welcome tour' })).toBeVisible();
 });
 
-test('the picker shows Studio picked, and Skip gives Studio', async ({ page }) => {
+test('the picker shows Music picked, and Skip gives Music', async ({ page }) => {
   await openAppAtPicker(page);
-  await expect(
-    presetPicker(page).getByRole('radio', { name: 'Studio', exact: true }),
-  ).toBeChecked();
+  await expect(presetPicker(page).getByRole('radio', { name: 'Music', exact: true })).toBeChecked();
 
   await answerPicker(page, 'Skip');
 
   const screen = await openPluginsPage(page);
-  await expect(screen.getByRole('radio', { name: /^Studio/ })).toBeChecked();
+  await expect(screen.getByRole('radio', { name: /^Music/ })).toBeChecked();
+});
+
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test('the picker says nothing about arrow keys', async ({ page }) => {
+    await openAppAtPicker(page);
+
+    await expect(presetPicker(page).locator('.rbs-picker-help')).toBeHidden();
+  });
 });

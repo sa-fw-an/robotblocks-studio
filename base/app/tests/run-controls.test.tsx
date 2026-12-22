@@ -28,6 +28,8 @@ function showControls(project: Project = makeStartProject()) {
     <RunControls
       run={run}
       engine={engine}
+      project={{ read: () => project, subscribe: () => () => undefined }}
+      addStartBlock={undefined}
       slowSeconds={0.5}
       announcer={announcer}
       findText={findText}
@@ -72,9 +74,9 @@ test('Play with no Start block shows a short hint instead of doing nothing', asy
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
-  expect(await screen.findByText('Add a Start block, then press Play.')).toBeTruthy();
+  expect(await screen.findByText('Play needs a Start block.')).toBeTruthy();
   await waitFor(() => {
-    expect(announcer.read().polite).toBe('Add a Start block, then press Play.');
+    expect(announcer.read().polite).toBe('Play needs a Start block.');
   });
 });
 
@@ -108,11 +110,23 @@ test('the Slow switch says whether it is on, and its tip starts with its name an
   ]);
 });
 
-test('Play is an icon button: its name and tip are its words, which never crowd the tray', () => {
+test('Play draws its word beside its icon, and keeps it as its name and tip for when the word has no room', () => {
   showControls();
   const play = screen.getByRole('button', { name: 'Play' });
 
-  expect([play.dataset.tip, play.textContent]).toEqual(['Play', '']);
+  expect([play.getAttribute('aria-label'), play.dataset.tip, play.textContent]).toEqual([
+    'Play',
+    'Play',
+    'Play',
+  ]);
+});
+
+test('Step and Slow are set apart from Play and Stop, as the quieter buttons', () => {
+  showControls();
+  const isQuiet = (name: string) =>
+    screen.getByRole('button', { name }).closest('.rbs-run-quiet') !== null;
+
+  expect(['Play', 'Stop', 'Step', 'Slow'].filter(isQuiet)).toEqual(['Step', 'Slow']);
 });
 
 test('Step while stopped starts a run held before its first block', async () => {

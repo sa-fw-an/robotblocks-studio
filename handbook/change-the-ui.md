@@ -61,7 +61,7 @@ A tool reaches the rest of the window through `api.tools`:
 | `api.tools.open(name)` | opens another of your plugin's tools, or brings it to the front |
 | `api.tools.showBlock(id)` | scrolls the editor to a block and makes it glow |
 | `api.tools.showPalette(fullName)` | opens the side panel at a palette, like `logic.flow` |
-| `api.tools.openSettings()` | opens Settings at General, where the server address is |
+| `api.tools.openSettings()` | opens Settings at Online, where the server address is |
 | `api.tools.play()` | starts a run exactly as the Play button does. It gives `false`, and plays nothing, when no stack starts on Play, so say why with your own words |
 | `api.tools.playProject(project, { pauseAt })` | plays a project your tool made, without saving it: its edit steps go to a throwaway copy. The run pauses each time it reaches a block in `pauseAt`, and `run.paused` names that block |
 | `api.tools.stop()`, `api.tools.step()`, `api.tools.resume()` | Stop, Step and Continue, as the run buttons do |
@@ -188,24 +188,49 @@ The base owns leaving. Skip, a key or a press fades to black quickly. After `end
 slowly, then up into the next screen. The view goes once the screen is black, so free what it
 holds when it goes. With no intro piece, or after `fail()`, the base shows a still title with the app's icon.
 
+## Add a button to the toolbar
+
+Keep the toolbar for the few things people need all the time: Ask AI, Help and Settings sit at its end. Most buttons have
+a better place, close to what they work on: the stage window, the Help menu, the Add menu or the project menu, all below.
+
+A piece with `act` and `icon` in the `toolbar.end` space gets a button from the base. Its `label` is drawn beside the
+icon while the toolbar has room. With less room only Play keeps its word, then only icons show, with the words as a tip, and with even less the
+button moves into More. See `plugins/ai/main.ts`.
+
 ## Add a button to the stage window
 
 A plugin can put buttons in the stage window's header, before minimize and maximize, in the `stage.buttons` space.
 They show in the window, in full screen and on a phone. Lower `order` comes first.
 
-- A piece with `act` and `icon` gets an icon button from the base, named by `label`.
+- A piece with `act` and `icon` gets an icon button from the base, named by `label`. Its `watchButton` can grey or hide
+  the button; see Record in `plugins/export-video/main.ts`.
 - A piece with `view` draws itself, like a button that opens a menu or asks first. Use the parts from
-  `@rbs/plugin-api`: `IconButton`, `Dropdown` with `icon`, and `DialogBox`.
+  `@rbs/plugin-api`: `IconButton`, `ChoiceMenu` and `DialogBox`.
 
 ```ts
 pieces: [
-  { name: 'grid', space: 'stage.buttons', order: 100, label: 'stage.buttons.grid', view: GridButton },
+  { name: 'view', space: 'stage.buttons', order: 100, label: 'stage.buttons.view', view: ViewMenu },
 ],
 ```
 
-See `plugins/stage/stage-buttons.tsx` for Grid and Clear. An on/off button is a plain
-`rbs-icon-button` with `aria-pressed`, which shows on with a soft accent fill; see
-`plugins/turtle/wrap-button.tsx`.
+See `plugins/stage/clear-button.tsx` and `plugins/stage/view-menu.tsx`. The header is narrow, so an on/off choice about
+how the stage looks or behaves goes in its View menu, not in a button of its own. Offer it from `start` with the
+`stage.viewMenu` service; see `plugins/turtle/wrap-switch.ts`.
+
+## Add an item to the Help menu or the Add menu
+
+A piece in the `help.menu` space is an item of the toolbar's Help menu, before Block help. A piece in the `add.menu`
+space is an item of the rail's Add menu, after More blocks and More tools; on a phone, Add is at the foot of the Tools
+tab. Put something there that adds to the project, like a picture. An item needs `label`, `icon` and `act`. Its `view`, if it has one, stays on the page, so it can draw the dialog that `act` opens:
+
+```ts
+pieces: [
+  { name: 'start', space: 'help.menu', order: 0, label: 'tour.start', icon: 'compass', view: TourView, act: openTour },
+],
+```
+
+See `plugins/tour/main.ts`, and `plugins/media/main.ts` for an item of Add. Give the focus back with `useFocusReturn`
+as a dialog closes: it goes to the menu's button.
 
 ## Add an item to a block's menu
 
@@ -248,7 +273,8 @@ projectMenuItems: [
 ],
 ```
 
-`label` is the item's name and `help` the one line under it, both full text keys. See `plugins/save-points/main.ts`.
+`label` is the item's name and `help` the one line under it, both full text keys. See `plugins/save-points/main.ts`. An item that can't always work gives `watchItem`
+to grey or hide itself; see `plugins/planet/main.ts`.
 
 ## Add a keyboard shortcut
 

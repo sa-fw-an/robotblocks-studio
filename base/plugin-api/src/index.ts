@@ -29,6 +29,8 @@ export {
 export { drawOutline } from './block-outline';
 export type { OutlinePlan, SocketKind } from './block-outline';
 export type { BlockText } from './block-text';
+export { ChoiceMenu } from './choice-menu';
+export type { ChoiceMenuProps, MenuChoice, MenuChoiceGroup } from './choice-menu';
 export { useContractOnClose } from './close-motion';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';
@@ -81,6 +83,7 @@ export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './inc
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
 export { clearProjectChanges } from './clear-project';
+export { isUntouchedProject } from './untouched-project';
 export { makeIdMaker, newStacksStep } from './new-blocks';
 export type { NewBlock, NewStacks } from './new-blocks';
 export type { MessagesApi, SentMessage } from './messages';

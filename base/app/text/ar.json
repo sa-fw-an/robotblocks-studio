@@ -105,7 +105,7 @@
       "savedWhen": "حُفظ {when}",
       "savedJustNow": "حُفظ الآن",
       "newProject": "مشروع جديد",
-      "newProjectAbout": "ابدأ بمساحة عمل فارغة",
+      "newProjectAbout": "ابدأ ببضع كتل جاهزة للتشغيل",
       "examples": "أمثلة",
       "examplesAbout": "افتح مشروعًا جاهزًا للتشغيل",
       "myProjects": "مشاريعي",
@@ -131,10 +131,11 @@
       "blocks": "الكتل",
       "tools": "الأدوات",
       "add": "إضافة",
-      "addTitle": "إضافة إضافات",
+      "moreBlocks": "كتل أخرى",
+      "moreTools": "أدوات أخرى",
       "showPanel": "إظهار اللوحة الجانبية",
       "hidePanel": "إخفاء اللوحة الجانبية",
-      "nothingToAdd": "كل الإضافات موجودة في مجموعتك"
+      "nothingToAdd": "كل ما هنا موجود في مجموعتك"
     },
     "phone": {
       "bar": "طرق العرض",
@@ -169,7 +170,9 @@
     "normal": "عادية",
     "slow": "بطيئة",
     "speedNow": "{slow} (الآن {speed})",
-    "noStartHint": "أضف كتلة «ابدأ»، ثم اضغط «تشغيل».",
+    "emptyHint": "اسحب كتلة إلى هنا، أو افتح {examples}.",
+    "noStartHint": "يحتاج «تشغيل» إلى كتلة «ابدأ».",
+    "addStart": "أضف كتلة «ابدأ»",
     "runStatus": {
       "running": "يعمل",
       "paused": "متوقف مؤقتًا",
@@ -221,11 +224,11 @@
       "sections": {
         "general": "عام",
         "look": "الشكل والحجم",
-        "plugins": "الإضافات"
+        "online": "عبر الإنترنت",
+        "plugins": "الكتل والأدوات"
       },
       "reset": "أعد إلى الإعدادات الأصلية",
       "scope": {
-        "user": "كل المشاريع",
         "project": "هذا المشروع"
       },
       "range": "من {min} إلى {max}.",
@@ -298,14 +301,14 @@
       "label": "المشروع",
       "button": "{title}، قائمة المشروع",
       "close": "أغلق قائمة المشروع",
-      "save": "احفظ",
-      "saveHelp": "احتفظ به ملفًا على هذا الجهاز.",
-      "saveCopy": "احفظ نسخة",
-      "saveCopyHelp": "ملف جديد بالكتل نفسها.",
+      "save": "نزّل ملفًا",
+      "saveHelp": "يُحفظ مشروعك وحده. الملف لك لتحتفظ به أو تشاركه.",
+      "saveCopy": "نزّل نسخة",
+      "saveCopyHelp": "ملف ثانٍ بالاسم الذي تختاره.",
       "open": "افتح…",
       "openHelp": "مشروع من «مشاريعي» أو من ملف.",
       "newProject": "جديد",
-      "newProjectHelp": "ابدأ بمساحة عمل فارغة.",
+      "newProjectHelp": "ابدأ ببضع كتل جاهزة للتشغيل.",
       "examples": "أمثلة…",
       "examplesHelp": "مشاريع جاهزة لتشغيلها وتغييرها.",
       "export": "صدّر…",
@@ -422,7 +425,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "احفظ في ملف"
+          "action": "نزّل ملفًا"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

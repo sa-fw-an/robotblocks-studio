@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { home } from './app-page';
-import { explorePlanet, fakePlanet, openWithPlanet, planetPage } from './planet-page';
+import { explorePlanet, fakePlanet, openRainSong, openWithPlanet, planetPage } from './planet-page';
 import { setServerAddress } from './settings-page';
 import { workspaceBlocks } from './workspace-page';
 
@@ -50,8 +50,7 @@ test('a project opened from Planet ends at its own address, and Back returns to 
   await openWithPlanet(page);
   const planet = await explorePlanet(page);
 
-  await planet.getByRole('button', { name: /Rain song/ }).click();
-  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  await openRainSong(page, planet);
 
   await expect(planet).toHaveCount(0);
   await expect(workspaceBlocks(page)).not.toHaveCount(0);

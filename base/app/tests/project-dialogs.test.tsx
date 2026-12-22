@@ -57,7 +57,9 @@ test('picking an example opens a copy in the open project, and closes Examples',
   });
   expect(program.read().id).toBe(openId);
   expect(await projectStorage.listProjects()).toHaveLength(1);
-  expect(screen.queryByRole('dialog', { name: 'Examples' })).toBeNull();
+  await waitFor(() => {
+    expect(screen.queryByRole('dialog', { name: 'Examples' })).toBeNull();
+  });
 });
 
 test('an example with blocks the app lacks says so under its title', async () => {
