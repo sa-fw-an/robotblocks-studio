@@ -17,14 +17,14 @@ export type IntroProps = {
   isStill: boolean;
   // The base's Skip button. Show it with the intro's own buttons while the intro plays.
   skipButton: ReactNode;
-  // Call once the intro has played to its end. The base fades to black, shows the chapter line, and fades up.
+  // Call once the intro has played to its end. The base fades to black, then up into the next screen.
   end: () => void;
   // Call if the intro cannot play, like a browser without 3D. The base shows its own still title instead.
   fail: () => void;
 };
 
-/** What an intro piece plays, and the words (a full text key) the base shows on black before the next screen. */
-export type IntroDefinition = { view: ComponentType<IntroProps>; chapterLine: string };
+/** What an intro piece plays. */
+export type IntroDefinition = { view: ComponentType<IntroProps> };
 
 /** How a toolbar piece's button shows now: ready to press, greyed with words that say why, or hidden. */
 export type PieceButtonState =

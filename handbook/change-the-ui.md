@@ -171,7 +171,7 @@ pieces: [
     space: 'intro',
     order: 0,
     label: 'intro.title',
-    intro: { view: IntroFilm, chapterLine: 'intro.chapterLine' },
+    intro: { view: IntroFilm },
   },
 ],
 ```
@@ -183,8 +183,8 @@ The view gets `IntroProps`: `api`, `isStill`, `skipButton`, `end` and `fail`.
 - If it cannot play, like a browser without 3D, call `fail()`. The base shows its own still title instead.
 - Stop a button's press from reaching the intro (`stopPropagation`): any other press or key leaves it.
 
-The base owns leaving. Skip, a key or a press fades to black quickly. After `end()` it fades to black, shows
-the chapter line, and fades up into the next screen. The view goes once the screen is black, so free what it
+The base owns leaving. Skip, a key or a press fades to black quickly. After `end()` it fades to black more
+slowly, then up into the next screen. The view goes once the screen is black, so free what it
 holds when it goes. With no intro piece, or after `fail()`, the base shows a still title with the app's icon.
 
 ## Add a button to the stage window

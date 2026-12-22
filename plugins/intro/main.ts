@@ -8,7 +8,7 @@ export default definePlugin({
       space: 'intro',
       order: 0,
       label: 'intro.title',
-      intro: { view: IntroFilm, chapterLine: 'intro.chapterLine' },
+      intro: { view: IntroFilm },
     },
   ],
 });
