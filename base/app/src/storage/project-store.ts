@@ -56,7 +56,8 @@ export function assetsOf(projectText: string): ProjectAsset[] {
   return Array.isArray(assets) ? assets.filter(isAsset) : [];
 }
 
-function isSummary(value: unknown): value is ProjectSummary {
+/** True for a My Projects row, as stored data may be damaged. */
+export function isSummary(value: unknown): value is ProjectSummary {
   if (!isFields(value)) return false;
   const texts = [value.id, value.title, value.modified];
   return texts.every((text) => typeof text === 'string') && typeof value.size === 'number';
@@ -81,16 +82,18 @@ export async function readProjectText(database: Database, id: string): Promise<s
   return typeof text === 'string' ? text : undefined;
 }
 
-/** The writes that store a project and its My Projects row together. */
+/** The writes that store a project and its My Projects row together. A deleted project stored again is no longer deleted. */
 export function projectWrites(projectText: string): Write[] {
   const summary = summaryOf(projectText);
   if (summary === undefined) throw new Error('A project without an id cannot be stored');
   return [
     { store: 'projects', key: summary.id, value: projectText },
     { store: 'projectList', key: summary.id, value: summary },
+    { store: 'deletedProjects', key: summary.id, remove: true },
   ];
 }
 
+/** Deletes a project for good, with everything stored for it. */
 export function deleteProject(database: Database, id: string): Promise<void> {
   return database.write([
     { store: 'projects', key: id, remove: true },
@@ -98,6 +101,7 @@ export function deleteProject(database: Database, id: string): Promise<void> {
     { store: 'viewState', key: id, remove: true },
     { store: 'backups', key: id, remove: true },
     { store: 'fileHandles', key: id, remove: true },
+    { store: 'deletedProjects', key: id, remove: true },
   ]);
 }
 

@@ -581,7 +581,17 @@
     "untitled": "Enweghị aha",
     "projectName": "Aha ọrụ",
     "noProjects": "Ọ dịbeghị ọrụ ọ bụla. Mee nke ọhụrụ ka ịmalite.",
-    "deleteQuestion": "Hichapụ ọrụ a? A pụghị iweghachi ya.",
+    "deleteQuestion": "Hichapụ ọrụ a? Ruo ụbọchị {days} ị nwere ike iweghachite ya site na Ehichapụrụ ọhụrụ n'Ọrụ m.",
+    "recentlyDeleted": {
+      "title": "Ehichapụrụ ọhụrụ",
+      "help": "Ọrụ ehichapụrụ na-eche ebe a ụbọchị {days}, ya na ihe niile dị n'ime ya. Emesịa ọ ga-apụ kpamkpam.",
+      "none": "O nweghị ihe na-eche ebe a.",
+      "restore": "Weghachite",
+      "deleteForever": "Hichapụ kpamkpam",
+      "deleteForeverQuestion": "Hichapụ ọrụ a kpamkpam? A pụghị iweghachi ya.",
+      "moved": "{title} dị ugbu a na Ehichapụrụ ọhụrụ.",
+      "restored": "{title} alọghachila n'Ọrụ m."
+    },
     "exportAll": "Bupụ ha niile",
     "importBackup": "Bubata ndabere…",
     "backupFileName": "robotblocks-backup.zip",

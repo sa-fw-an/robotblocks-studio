@@ -581,7 +581,17 @@
     "untitled": "Untitled",
     "projectName": "Project name",
     "noProjects": "No projects yet. Make a new one to start.",
-    "deleteQuestion": "Delete this project? This can't be undone.",
+    "deleteQuestion": "Delete this project? For {days} days you can get it back from Recently deleted in My Projects.",
+    "recentlyDeleted": {
+      "title": "Recently deleted",
+      "help": "A deleted project waits here for {days} days, with everything in it. Then it is gone for good.",
+      "none": "Nothing is waiting here.",
+      "restore": "Restore",
+      "deleteForever": "Delete forever",
+      "deleteForeverQuestion": "Delete this project for good? This can't be undone.",
+      "moved": "{title} is now in Recently deleted.",
+      "restored": "{title} is back in My Projects."
+    },
     "exportAll": "Export all",
     "importBackup": "Import backup…",
     "backupFileName": "robotblocks-backup.zip",

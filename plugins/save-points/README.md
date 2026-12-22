@@ -34,7 +34,8 @@ they work offline.
   save point of the old blocks, named "Before opening" and the incoming title. The project keeps
   its id, so the save point is in its list. If it can't be written, the plugin says so and the
   project is replaced anyway.
-- On `app.projectDeleted`, the deleted project's save points and their save files go too.
+- On `app.projectDeleted`, sent when a project is deleted for good, its save points and their save files go
+  too. While the project waits in Recently deleted they stay, so a restored project still has them.
 - In a browser with no storage, like some private windows, the tool says it can't keep save
   points.
   When the storage fails to open, the next action tries to open it again.

@@ -581,7 +581,17 @@
     "untitled": "未命名",
     "projectName": "專案名稱",
     "noProjects": "還沒有專案。做一個新的來開始吧。",
-    "deleteQuestion": "要刪除這個專案嗎？刪除後無法復原。",
+    "deleteQuestion": "要刪除這個專案嗎？{days} 天內可以在「我的專案」的「最近刪除」中找回。",
+    "recentlyDeleted": {
+      "title": "最近刪除",
+      "help": "刪除的專案會連同裡面的一切在這裡保留 {days} 天，之後就永久消失。",
+      "none": "這裡沒有專案。",
+      "restore": "還原",
+      "deleteForever": "永久刪除",
+      "deleteForeverQuestion": "要永久刪除這個專案嗎？刪除後無法復原。",
+      "moved": "{title} 已移到「最近刪除」。",
+      "restored": "{title} 已回到「我的專案」。"
+    },
     "exportAll": "全部匯出",
     "importBackup": "匯入備份…",
     "backupFileName": "robotblocks-backup.zip",

@@ -581,7 +581,17 @@
     "untitled": "Sin nombre",
     "projectName": "Nombre del proyecto",
     "noProjects": "Todavía no hay proyectos. Crea uno nuevo para empezar.",
-    "deleteQuestion": "¿Borrar este proyecto? No se puede deshacer.",
+    "deleteQuestion": "¿Borrar este proyecto? Durante {days} días puedes recuperarlo en Borrados hace poco, dentro de Mis proyectos.",
+    "recentlyDeleted": {
+      "title": "Borrados hace poco",
+      "help": "Un proyecto borrado espera aquí {days} días, con todo lo que tiene. Después se borra para siempre.",
+      "none": "No hay nada esperando aquí.",
+      "restore": "Recuperar",
+      "deleteForever": "Borrar para siempre",
+      "deleteForeverQuestion": "¿Borrar este proyecto para siempre? No se puede deshacer.",
+      "moved": "{title} está ahora en Borrados hace poco.",
+      "restored": "{title} ha vuelto a Mis proyectos."
+    },
     "exportAll": "Exportar todo",
     "importBackup": "Importar copia de seguridad…",
     "backupFileName": "robotblocks-copia.zip",

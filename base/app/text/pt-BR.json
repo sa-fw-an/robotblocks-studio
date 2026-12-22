@@ -581,7 +581,17 @@
     "untitled": "Sem nome",
     "projectName": "Nome do projeto",
     "noProjects": "Ainda não há projetos. Faça um novo para começar.",
-    "deleteQuestion": "Excluir este projeto? Isso não pode ser desfeito.",
+    "deleteQuestion": "Excluir este projeto? Por {days} dias você pode trazê-lo de volta em Excluídos há pouco, em Meus projetos.",
+    "recentlyDeleted": {
+      "title": "Excluídos há pouco",
+      "help": "Um projeto excluído espera aqui por {days} dias, com tudo o que tem. Depois some para sempre.",
+      "none": "Nada esperando aqui.",
+      "restore": "Restaurar",
+      "deleteForever": "Excluir para sempre",
+      "deleteForeverQuestion": "Excluir este projeto para sempre? Isso não pode ser desfeito.",
+      "moved": "{title} agora está em Excluídos há pouco.",
+      "restored": "{title} voltou para Meus projetos."
+    },
     "exportAll": "Exportar tudo",
     "importBackup": "Importar cópia de segurança…",
     "backupFileName": "robotblocks-copia-de-seguranca.zip",

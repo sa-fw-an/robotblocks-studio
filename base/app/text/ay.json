@@ -581,7 +581,17 @@
     "untitled": "Jan sutini",
     "projectName": "Proyecto suti",
     "noProjects": "Janïraw proyectonakax utjkiti. Qalltañatakix machaqa luram.",
-    "deleteQuestion": "Aka proyecto apsuñati? Akax janiw kutt'ayaskaspati.",
+    "deleteQuestion": "Aka proyecto apsuñati? {days} uruw Proyectonakaja ukan Jichhak apsutanak ukat kutt'ayasma.",
+    "recentlyDeleted": {
+      "title": "Jichhak apsutanak",
+      "help": "Apsuta proyectox akan {days} uru suyi, taqi kunapampi. Ukatx wiñayatakiw chhaqhi.",
+      "none": "Akan janiw kunas suykiti.",
+      "restore": "Kutt'ayaña",
+      "deleteForever": "Wiñayatak apsuña",
+      "deleteForeverQuestion": "Aka proyecto wiñayatak apsuñati? Akax janiw kutt'ayaskaspati.",
+      "moved": "{title} jichhax Jichhak apsutanak ukankiwa.",
+      "restored": "{title} Proyectonakaja ukar kutt'aniwa."
+    },
     "exportAll": "Taqi hurquña",
     "importBackup": "Backup apkataña…",
     "backupFileName": "robotblocks-backup.zip",

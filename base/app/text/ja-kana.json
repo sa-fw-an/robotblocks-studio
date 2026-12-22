@@ -581,7 +581,17 @@
     "untitled": "なまえ なし",
     "projectName": "プロジェクトの なまえ",
     "noProjects": "まだ プロジェクトが ありません。あたらしく つくって はじめよう。",
-    "deleteQuestion": "この プロジェクトを けしますか？ もとに もどせません。",
+    "deleteQuestion": "この プロジェクトを けしますか？ {days}にちの あいだは、じぶんの プロジェクトの「さいきん けしたもの」から もどせます。",
+    "recentlyDeleted": {
+      "title": "さいきん けしたもの",
+      "help": "けした プロジェクトは なかみごと {days}にち ここに のこります。そのあと ずっと きえます。",
+      "none": "ここには なにも ありません。",
+      "restore": "もとに もどす",
+      "deleteForever": "ずっと けす",
+      "deleteForeverQuestion": "この プロジェクトを ずっと けしますか？ もとに もどせません。",
+      "moved": "{title} は「さいきん けしたもの」に はいりました。",
+      "restored": "{title} が じぶんの プロジェクトに もどりました。"
+    },
     "exportAll": "ぜんぶ エクスポート",
     "importBackup": "バックアップを よみこむ…",
     "backupFileName": "robotblocks-backup.zip",

@@ -581,7 +581,17 @@
     "untitled": "Sans titre",
     "projectName": "Nom du projet",
     "noProjects": "Pas encore de projets. Crée-en un nouveau pour commencer.",
-    "deleteQuestion": "Supprimer ce projet ? On ne pourra pas revenir en arrière.",
+    "deleteQuestion": "Supprimer ce projet ? Pendant {days} jours, tu peux le retrouver dans Supprimés récemment, dans Mes projets.",
+    "recentlyDeleted": {
+      "title": "Supprimés récemment",
+      "help": "Un projet supprimé attend ici {days} jours, avec tout ce qu'il contient. Ensuite, il disparaît pour toujours.",
+      "none": "Rien n'attend ici.",
+      "restore": "Restaurer",
+      "deleteForever": "Supprimer pour toujours",
+      "deleteForeverQuestion": "Supprimer ce projet pour toujours ? On ne pourra pas revenir en arrière.",
+      "moved": "{title} est maintenant dans Supprimés récemment.",
+      "restored": "{title} est de retour dans Mes projets."
+    },
     "exportAll": "Tout exporter",
     "importBackup": "Importer une sauvegarde…",
     "backupFileName": "robotblocks-sauvegarde.zip",

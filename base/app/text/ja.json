@@ -581,7 +581,17 @@
     "untitled": "名前なし",
     "projectName": "プロジェクトの名前",
     "noProjects": "プロジェクトはまだありません。新しく作って始めましょう。",
-    "deleteQuestion": "このプロジェクトを消しますか？ もとにはもどせません。",
+    "deleteQuestion": "このプロジェクトを消しますか？ {days}日間は、自分のプロジェクトの「最近消したもの」からもどせます。",
+    "recentlyDeleted": {
+      "title": "最近消したもの",
+      "help": "消したプロジェクトは、中身ごと{days}日間ここに残ります。その後、完全に消えます。",
+      "none": "ここには何もありません。",
+      "restore": "もとにもどす",
+      "deleteForever": "完全に消す",
+      "deleteForeverQuestion": "このプロジェクトを完全に消しますか？ もとにはもどせません。",
+      "moved": "{title}は「最近消したもの」に入りました。",
+      "restored": "{title}が自分のプロジェクトにもどりました。"
+    },
     "exportAll": "全部書き出す",
     "importBackup": "バックアップを読みこむ…",
     "backupFileName": "robotblocks-backup.zip",
