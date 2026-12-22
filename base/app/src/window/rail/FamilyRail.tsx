@@ -1,54 +1,29 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
-import type { IconName } from '@rbs/plugin-api';
 import type { FindText } from '../../find-text';
 import type { PaletteGroup, PaletteLook } from '../../palette-list';
 import { PaletteTile } from './PaletteTile';
-import type { SidePanelView } from './side-panel-view';
 import './rail.css';
 
 type FamilyRailProps = {
   groups: PaletteGroup[];
-  // The palette at the top of the side panel now, marked in the rail; undefined while no blocks show.
-  currentPalette: string | undefined;
-  view: SidePanelView;
-  isOpen: boolean;
+  // While the side panel is open the rail is out of sight, as the panel lists the same palettes.
+  isHidden: boolean;
   findText: FindText;
   choosePalette: (palette: string) => void;
-  toggleView: (view: SidePanelView) => void;
+  showTools: () => void;
   showPanel: () => void;
-  // The Add button, with the menu it opens.
+  // The Add button, with the menu it opens. The side panel has it while the rail is hidden.
   addButton: ReactNode;
 };
 
-type PaletteButtonProps = { palette: PaletteLook; isCurrent: boolean; choose: () => void };
+type PaletteButtonProps = { palette: PaletteLook; choose: () => void };
 
-function PaletteButton({ palette, isCurrent, choose }: PaletteButtonProps): ReactNode {
+function PaletteButton({ palette, choose }: PaletteButtonProps): ReactNode {
   return (
-    <button
-      type="button"
-      className="rbs-rail-item"
-      aria-current={isCurrent ? 'true' : undefined}
-      onClick={choose}
-    >
+    <button type="button" className="rbs-rail-item" onClick={choose}>
       <PaletteTile icon={palette.icon} colorName={palette.colorName} />
       <span className="rbs-rail-words">{palette.title}</span>
-    </button>
-  );
-}
-
-type ViewButtonProps = {
-  icon: IconName;
-  words: string;
-  isPressed: boolean;
-  press: () => void;
-};
-
-function ViewButton({ icon, words, isPressed, press }: ViewButtonProps): ReactNode {
-  return (
-    <button type="button" className="rbs-rail-item" aria-pressed={isPressed} onClick={press}>
-      <Icon name={icon} />
-      <span className="rbs-rail-words">{words}</span>
     </button>
   );
 }
@@ -63,7 +38,6 @@ function PaletteGroups(props: FamilyRailProps): ReactNode {
             <PaletteButton
               key={palette.fullName}
               palette={palette}
-              isCurrent={palette.fullName === props.currentPalette}
               choose={() => {
                 props.choosePalette(palette.fullName);
               }}
@@ -75,34 +49,36 @@ function PaletteGroups(props: FamilyRailProps): ReactNode {
   );
 }
 
-/** The rail at the window's start edge: a button per palette, with its icon in its colour, then Tools and Add at the foot.
-    A palette and Tools open the side panel, and Add opens a menu; while the panel is hidden, a button at the top shows it again. */
+/** The rail at the window's start edge while the side panel is hidden: a button that shows the panel again, one per
+    palette, with its icon in its colour, then Tools and Add at the foot. A palette and Tools open the side panel. */
 export function FamilyRail(props: FamilyRailProps): ReactNode {
-  const { findText, isOpen, view } = props;
+  const { findText, isHidden } = props;
   return (
-    <nav className="rbs-rail" aria-label={findText('window.rail.label')} data-space tabIndex={-1}>
-      {!isOpen && (
-        <button
-          type="button"
-          className="rbs-icon-button rbs-rail-show"
-          aria-label={findText('window.rail.showPanel')}
-          data-tip={findText('window.rail.showPanel')}
-          data-rail-button="showPanel"
-          onClick={props.showPanel}
-        >
-          <Icon name="panelOpen" />
-        </button>
-      )}
+    <nav
+      id="rbs-rail"
+      className="rbs-rail"
+      aria-label={findText('window.rail.label')}
+      // A hidden rail is not a space F6 can go to.
+      data-space={isHidden ? undefined : ''}
+      data-closed={isHidden ? 'true' : undefined}
+      tabIndex={-1}
+    >
+      <button
+        type="button"
+        className="rbs-icon-button rbs-rail-show"
+        aria-label={findText('window.rail.showPanel')}
+        data-tip={findText('window.rail.showPanel')}
+        data-rail-button="showPanel"
+        onClick={props.showPanel}
+      >
+        <Icon name="panelOpen" />
+      </button>
       <PaletteGroups {...props} />
       <div className="rbs-rail-views">
-        <ViewButton
-          icon="toolGrid"
-          words={findText('window.rail.tools')}
-          isPressed={isOpen && view === 'tools'}
-          press={() => {
-            props.toggleView('tools');
-          }}
-        />
+        <button type="button" className="rbs-rail-item" onClick={props.showTools}>
+          <Icon name="toolGrid" />
+          <span className="rbs-rail-words">{findText('window.rail.tools')}</span>
+        </button>
         {props.addButton}
       </div>
     </nav>

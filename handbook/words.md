@@ -52,10 +52,10 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 
 | Word | Means | Don't say |
 |---|---|---|
-| **rail** | The thin column at the window's edge: a button for each palette, with its icon on a tile in its colour, grouped by plugin, then Tools and Add. A palette and Tools open their part in the side panel. | sidebar, nav |
-| **Add menu** | The menu the rail's Add opens: More blocks, More tools, then what plugins add to the project, like a picture. More blocks and More tools show the plugins that are off in the side panel. On a phone, Add is at the foot of the Tools tab. | add panel |
-| **tools list** | Every tool the plugins add, in its tool group. The rail's Tools opens it in the side panel; on a phone it is the bottom bar's Tools tab. | tools menu |
-| **side panel** | The panel beside the workspace that the rail opens. It holds docked tool windows and lists. | drawer, sidebar |
+| **rail** | The thin column that takes the side panel's place while it is hidden: a button that shows the panel again, one for each palette, with its icon on a tile in its colour, grouped by plugin, then Tools and Add. A palette and Tools open the side panel at their part. | sidebar, nav |
+| **Add menu** | The menu Add opens, at the foot of the side panel, or of the rail while the panel is hidden: More blocks, More tools, then what plugins add to the project, like a picture. More blocks and More tools show the plugins that are off in the side panel. On a phone, Add is at the foot of the Tools tab. | add panel |
+| **tools list** | Every tool the plugins add, in its tool group. The side panel's Tools tab shows it; on a phone it is the bottom bar's Tools tab. | tools menu |
+| **side panel** | The panel at the window's start edge, with a Blocks and a Tools tab, and Add at its foot. While it is hidden, the rail takes its place. | drawer, sidebar |
 | **Guide** | Help's short pages for people who make projects, with blocks to try. Plugins add its **help pages**. | manual, tutorial |
 | **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
 | **minimize** | Put a window away into the tray without closing it, so its work stays. Tool windows and the stage minimize; a phone has no tray. Code spells it `minimize`. | collapse, hide, roll up |

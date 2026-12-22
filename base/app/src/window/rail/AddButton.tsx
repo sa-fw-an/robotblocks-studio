@@ -11,22 +11,30 @@ import { listPieces } from '../piece-order';
 import { PieceView } from '../PieceView';
 import type { PieceParts } from '../PieceView';
 
+type AddPlace = 'rail' | 'panel' | 'phone';
+
 type AddButtonProps = {
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
-  // On a phone it is a wide button at the foot of the Tools tab, else the last button of the rail.
-  isPhone: boolean;
-  // The side panel shows More blocks or More tools now, so the rail marks the button.
+  // The last button of the rail, or a wide button at the foot of the side panel or of a phone's Tools tab.
+  place: AddPlace;
+  // The side panel shows More blocks or More tools now, so the button is marked.
   isCurrent: boolean;
   showMoreBlocks: () => void;
   showMoreTools: () => void;
 };
 
-// Beside the rail the menu opens over the workspace, its foot level with the button's. On a phone it opens above the button.
-function menuPoint(button: HTMLElement, isPhone: boolean): Position {
+const CLASS_NAMES: Record<AddPlace, string> = {
+  rail: 'rbs-rail-item',
+  panel: 'rbs-panel-add',
+  phone: 'rbs-phone-add',
+};
+
+// Beside the rail the menu opens over the workspace, its foot level with the button's. Else it opens above the button.
+function menuPoint(button: HTMLElement, place: AddPlace): Position {
   const box = button.getBoundingClientRect();
   const isMirrored = isRightToLeft(button);
-  if (isPhone) return { x: isMirrored ? box.right : box.left, y: box.top };
+  if (place !== 'rail') return { x: isMirrored ? box.right : box.left, y: box.top };
   return { x: isMirrored ? box.left : box.right, y: box.bottom };
 }
 
@@ -40,7 +48,7 @@ function listItems(props: AddButtonProps): MenuItem[] {
 
 /** The Add button and its menu: More blocks, More tools, then the plugins' `add.menu` pieces, like adding a picture. */
 export function AddButton(props: AddButtonProps): ReactNode {
-  const { parts, isPhone } = props;
+  const { parts, place } = props;
   const words = parts.findText('window.rail.add');
   const [button, setButton] = useState<HTMLButtonElement | null>(null);
   const [menuAt, setMenuAt] = useState<Position>();
@@ -54,12 +62,12 @@ export function AddButton(props: AddButtonProps): ReactNode {
       <button
         ref={setButton}
         type="button"
-        className={isPhone ? 'rbs-phone-add' : 'rbs-rail-item'}
+        className={CLASS_NAMES[place]}
         aria-current={props.isCurrent ? 'true' : undefined}
         aria-haspopup="menu"
         aria-expanded={menuAt !== undefined}
         onClick={(event) => {
-          if (menuAt === undefined) setMenuAt(menuPoint(event.currentTarget, isPhone));
+          if (menuAt === undefined) setMenuAt(menuPoint(event.currentTarget, place));
           else close();
         }}
       >

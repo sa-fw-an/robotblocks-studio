@@ -231,7 +231,7 @@ how the stage looks or behaves goes in its View menu, not in a button of its own
 ## Add an item to the Help menu or the Add menu
 
 A piece in the `help.menu` space is an item of the toolbar's Help menu, before Block help. A piece in the `add.menu`
-space is an item of the rail's Add menu, after More blocks and More tools; on a phone, Add is at the foot of the Tools
+space is an item of the side panel's Add menu, after More blocks and More tools; on a phone, Add is at the foot of the Tools
 tab. Put something there that adds to the project, like a picture. An item needs `label`, `icon` and `act`. Its `view`, if it has one, stays on the page, so it can draw the dialog that `act` opens:
 
 ```ts

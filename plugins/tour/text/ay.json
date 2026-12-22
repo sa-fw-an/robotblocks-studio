@@ -72,9 +72,6 @@
     "blocks": "Bloquenaka",
     "hidePanel": "Thiyan panel imantaña",
     "tools": "Herramientanaka",
-    "add": "Yapxataña",
-    "flow": "Sarawi",
-    "action": "Lurawi",
     "graphics": "Dibujonaka",
     "guide": "Irpiri",
     "takeTour": "Uñakipaña qalltaña",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Paletanaka",
-      "text": "Ventana thiyan barrapanx sapa paletatakix mä botón utji. Maya ch'iqt'am bloquenakap Thiyan panelan uñjañataki, ukat mä bloque Irnaqañ chiqar qatatim. Thiyan panel imantam bloquenakamax juk'amp chiqanïpxañapataki."
+      "text": "Thiyan panelan bloquenakax utji, paletanakar t'aqata. Mä paleta ch'iqt'am bloquenakap uñjañataki, ukat mä bloque Irnaqañ chiqar qatatim. Thiyan panel imantam bloquenakamax juk'amp chiqanïpxañapataki: ukan lantipax mä juch'usa barraw uñsti, sapa paletatakix mä botonani, uka botonax wasitat Thiyan panel jist'ari."
     },
     "blockMenu": {
       "title": "Bloque menú",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Herramientanaka",
-      "text": "Herramientanaka, barran kayupankiwa, taqi herramientanak tamanakan uñacht'ayi, Música luraña ukham. Celularanx, manqhan Herramientanaka pestañawa. Sapa herramientax pachpa ventanapan jist'arasi: nayraqatax jach'a luräwipa, ukat irnaqäwipa, ukat manqhanx mä kunjamasa siqi."
+      "text": "Herramientanaka pestañax, Thiyan panelan patapankiwa, taqi herramientanak tamanakan uñacht'ayi, Música luraña ukham. Celularanx, Herramientanaka pestañax manqhankiwa. Sapa herramientax pachpa ventanapan jist'arasi: nayraqatax jach'a luräwipa, ukat irnaqäwipa, ukat manqhanx mä kunjamasa siqi."
     },
     "ask": {
       "title": "Jiskt'aña",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Wakicht'awinaka",
-      "text": "Wakicht'awinakanx temampi bloquen jach'apampi Uñnaqa, jach'a jisk'a ukankiwa, arumax Taqinitaki ukankiwa, ukat Kuns luraskta, taqi pluginanakampi Bloquenaka, herramientanaka ukankiwa. Yapxataña, barran kayupankiwa, juk'amp pluginanak yapxati."
+      "text": "Wakicht'awinakanx temampi bloquen jach'apampi Uñnaqa, jach'a jisk'a ukankiwa, arumax Taqinitaki ukankiwa, ukat Kuns luraskta, taqi pluginanakampi Bloquenaka, herramientanaka ukankiwa. Yapxataña, Thiyan panelan kayupankiwa, juk'amp pluginanak yapxati."
     },
     "help": {
       "title": "Yanapa",
