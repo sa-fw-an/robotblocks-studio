@@ -235,3 +235,33 @@ test('a busy provider that says to wait long is not asked again', async () => {
   expect(await askModel(OPENAI, REQUEST)).toEqual({ problem: 'provider-busy', detail: 'HTTP 429' });
   expect(fetchFake).toHaveBeenCalledTimes(1);
 });
+
+test('a first model that stays silent for 45 seconds is given up on, and the backup is asked', async () => {
+  vi.useFakeTimers();
+  // The real one runs on a clock the fake timers can't move.
+  vi.spyOn(AbortSignal, 'timeout').mockImplementation((ms) => {
+    const stop = new AbortController();
+    setTimeout(() => {
+      stop.abort();
+    }, ms);
+    return stop.signal;
+  });
+  const fetchFake = vi.fn((_url: string, { body, signal }: RequestInit) => {
+    if (typeof body === 'string' && body.includes('"spare"')) {
+      return Promise.resolve(Response.json({ choices: [{ message: { content: 'Hi' } }] }));
+    }
+    return new Promise<Response>((_resolve, reject) => {
+      signal?.addEventListener('abort', () => {
+        reject(new Error('stopped'));
+      });
+    });
+  });
+  vi.stubGlobal('fetch', fetchFake);
+
+  const answer = askModel({ ...OPENAI, backupModel: 'spare' }, REQUEST);
+  await vi.advanceTimersByTimeAsync(45_000);
+
+  expect(await answer).toEqual({ text: 'Hi' });
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
