@@ -32,14 +32,14 @@ test('adding a file the project already has makes no step', async () => {
   expect(world.happened.steps).toHaveLength(1);
 });
 
-test('a file the store refuses adds nothing and says why', async () => {
+test('a file the store refuses adds nothing and shows why', async () => {
   const world = await startMedia();
   world.api.assets.store = () => Promise.reject(new Error('too big'));
 
   await addFile(world.api, pngFile());
 
   expect(world.happened.steps).toEqual([]);
-  expect(world.happened.announced).toEqual(['media.add-file.refused']);
+  expect(world.happened.notified).toEqual(['media.add-file.refused']);
 });
 
 function addFilePiece() {
