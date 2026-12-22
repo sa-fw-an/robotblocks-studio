@@ -2,6 +2,7 @@ import type { PluginApi, Project } from '@rbs/plugin-api';
 import { loadMemory, storeMemory } from './memory-storage';
 import { openDraftStorage } from './offline-drafts';
 import type { DraftStorage } from './offline-drafts';
+import { followPlanetAddress, goToBlocks, takeHomesEntry } from './planet-address';
 import type { PlanetMemory } from './planet-memory';
 
 /** What Planet shows now: nothing, the globe's menu, or the Planet page at one of its screens. */
@@ -104,9 +105,19 @@ function makePlanetState(): PlanetState {
   };
 }
 
-/** Makes Planet's state as the plugin starts. */
+// Each start stops following the page's address when it ends.
+const addressStops = new WeakMap<PluginApi, () => void>();
+
+/** Makes Planet's state as the plugin starts, in step with the page's address. */
 export function startPlanetState(api: PluginApi): void {
-  states.set(api, makePlanetState());
+  const planet = makePlanetState();
+  states.set(api, planet);
+  addressStops.set(api, followPlanetAddress(planet));
+}
+
+/** Stops following the page's address as the plugin stops. */
+export function stopPlanetState(api: PluginApi): void {
+  addressStops.get(api)?.();
 }
 
 /** Planet's state for this start of the plugin. */
@@ -122,13 +133,14 @@ export function toggleMenu(api: PluginApi): void {
   planet.show(planet.readShown() === 'menu' ? 'nothing' : 'menu');
 }
 
-/** Opens Settings, where the server address is. Settings opens under the Planet page, so that closes first. */
+/** Opens Settings, where the server address is. Settings opens under the Planet page and over the blocks, so those show first. */
 export function openServerSettings(api: PluginApi): void {
-  findPlanet(api).show('nothing');
+  goToBlocks(findPlanet(api));
   api.tools.openSettings();
 }
 
 /** The Home tile's press: opens Planet at Explore. */
 export function openExplore(api: PluginApi): void {
+  takeHomesEntry();
   findPlanet(api).show('explore');
 }

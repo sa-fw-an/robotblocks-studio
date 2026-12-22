@@ -46,7 +46,7 @@ export async function answerPicker(page: Page, preset: string): Promise<void> {
     .click();
 }
 
-/** Closes Home, which covers the window at the start of a later visit, and after a reload. Its close
+/** Closes Home, which covers the window at the start of a later visit. A reload in a project stays there. Its close
  * button is found by its place, so this works in any language. */
 export async function closeHome(page: Page): Promise<void> {
   const homeScreen = page.locator('.rbs-home');

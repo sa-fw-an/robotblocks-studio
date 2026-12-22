@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { closeHome, openApp } from './app-page';
+import { openApp } from './app-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { paletteBlock, paletteTree } from './palette-page';
 import { middleOf, mouseDrag } from './pointer-page';
@@ -123,7 +123,6 @@ test('the view the panel shows is remembered after a reload', async ({ page }) =
   await rail(page).getByRole('button', { name: 'Add', exact: true }).click();
   await expect(sidePanel(page).getByRole('heading', { name: 'Add plugins' })).toBeVisible();
   await page.reload();
-  await closeHome(page);
 
   await expect(sidePanel(page).getByRole('heading', { name: 'Add plugins' })).toBeVisible();
   await expect(sidePanel(page).getByRole('switch').first()).toBeVisible();

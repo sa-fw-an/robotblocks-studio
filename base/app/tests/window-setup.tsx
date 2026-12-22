@@ -28,6 +28,7 @@ type WindowOptions = {
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   isHomeAtStart?: boolean;
+  isLinkVisit?: boolean;
   findText?: FindText;
   wordsLanguage?: string;
   examples?: readonly ExampleProject[];
@@ -192,6 +193,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     project: parts.project,
     userSettings: parts.userSettings,
     isHomeAtStart: options.isHomeAtStart ?? false,
+    isLinkVisit: options.isLinkVisit ?? false,
     findText: options.findText ?? makeFindText(ENGLISH, ENGLISH),
     appVersion: '4.5.6',
     wordsLanguage: options.wordsLanguage ?? 'en',
