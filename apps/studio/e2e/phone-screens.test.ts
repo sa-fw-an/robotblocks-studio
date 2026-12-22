@@ -131,6 +131,23 @@ for (const phone of [...PHONES, SIDEWAYS]) {
   });
 }
 
+for (const phone of PHONES) {
+  test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}: project title`, () => {
+    test.use({ viewport: phone, hasTouch: true, isMobile: true });
+
+    test("An example's two-word title shows whole in the toolbar", async ({ page }) => {
+      await openStudio(page);
+      await chooseFromProjectMenu(page, 'Examples…');
+      const examples = page.getByRole('dialog', { name: 'Examples' });
+      await examples.getByRole('button', { name: 'Frere Jacques', exact: true }).click();
+
+      const words = page.locator('.rbs-title-words');
+      await expect(words).toHaveText('Frere Jacques');
+      expect(await words.evaluate((title) => title.scrollHeight - title.clientHeight)).toBe(0);
+    });
+  });
+}
+
 test.describe('phone held sideways, 844 × 390: room for the blocks', () => {
   test.use({ viewport: SIDEWAYS, hasTouch: true, isMobile: true });
 
