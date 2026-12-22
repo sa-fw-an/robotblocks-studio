@@ -7,6 +7,7 @@ import {
   SAVE_BASE64,
   SAVE_BYTES,
   fakeServer,
+  projectWithId,
   showPlanet,
   storedMemory,
 } from './show-planet';
@@ -93,12 +94,18 @@ test('the viewer has one way back to the list, All projects, and it closes the v
   expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
 });
 
+const REMIXED = {
+  ...LIST,
+  '/fork': {
+    repoName: 'fork-rain',
+    key: 'k2',
+    projectData: btoa(encodeURIComponent(JSON.stringify(SAVE_BASE64))),
+  },
+};
+const WITH_BLOCKS = { ...projectWithId('p1'), stacks: [{ top: 'b1', x: 0, y: 0 }] };
+
 test('Remix makes a copy that is mine, opens it, and tracks it with credit to the original', async () => {
-  const encoded = btoa(encodeURIComponent(JSON.stringify(SAVE_BASE64)));
-  const calls = fakeServer({
-    ...LIST,
-    '/fork': { repoName: 'fork-rain', key: 'k2', projectData: encoded },
-  });
+  const calls = fakeServer(REMIXED);
   const { openProject } = await showPlanet();
 
   fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
@@ -115,10 +122,36 @@ test('Remix makes a copy that is mine, opens it, and tracks it with credit to th
       {
         repoName: 'fork-rain',
         ownerKey: 'k2',
-        project: 'p2',
+        project: 'p1',
         remixedFrom: { repoName: 'rain-song', title: 'Rain song' },
       },
     ],
+  });
+});
+
+test('a Remix that replaces a project with blocks tracks the open project', async () => {
+  fakeServer(REMIXED);
+  const { notify } = await showPlanet({ open: WITH_BLOCKS });
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
+
+  await vi.waitFor(() => {
+    expect(notify).toHaveBeenCalledWith(
+      expect.objectContaining({ words: expect.stringMatching(/open and tracked/) as string }),
+    );
+  });
+  expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'fork-rain', project: 'p1' }] });
+});
+
+test('a Remix merged into the open project is mine, but does not track that project', async () => {
+  fakeServer(REMIXED);
+  const { openProject } = await showPlanet({ open: WITH_BLOCKS, isMerged: true });
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
+
+  await vi.waitFor(() => {
+    expect(openProject).toHaveBeenCalled();
+    expect(storedMemory()).toMatchObject({ mine: [{ repoName: 'fork-rain', project: null }] });
   });
 });
 

@@ -1,3 +1,4 @@
+import type { PluginApi } from '@rbs/plugin-api';
 import { fetchZip, reportProject } from '../explore-calls';
 import { addMine, newMine } from '../planet-memory';
 import { fetchSave, remixProject } from '../project-calls';
@@ -15,6 +16,20 @@ export async function openTask({ api, server }: TaskParts, project: NamedProject
   return problem ?? 'done.opened';
 }
 
+// Replace puts the new project into the open one, which keeps its id, and Merge only adds to it. The app asks
+// keepers just before Replace, but not when there are no blocks to keep: then it always replaces.
+function watchForReplace(api: PluginApi) {
+  let isReplaced = api.program.read().stacks.length === 0;
+  const stop = api.files.beforeReplace(() => {
+    isReplaced = true;
+    return Promise.resolve();
+  });
+  return {
+    wasReplaced: () => isReplaced,
+    stop,
+  };
+}
+
 /** Remix: makes a copy of a project on Planet that is mine, opens it, and tracks it with credit to the
  * original. With `withHistory`, the copy keeps every saved version of the original. */
 export async function remixTask(parts: TaskParts, project: NamedProject, withHistory: boolean) {
@@ -22,11 +37,11 @@ export async function remixTask(parts: TaskParts, project: NamedProject, withHis
   const source = { repoName: project.repoName, maker: '', withHistory };
   const answer = await remixProject(server, source);
   if (!answer.isOk) return answer.problem;
-  const before = api.program.read().id;
+  const watch = watchForReplace(api);
   const problem = await openSaveFile(api, remixedToSave(answer.value.save), project.title);
-  const opened = api.program.read().id;
+  watch.stop();
   // The copy is mine either way, so its owner key is kept even when nothing opened, or it merged.
-  const tracks = problem === undefined && opened !== before ? opened : null;
+  const tracks = problem === undefined && watch.wasReplaced() ? api.program.read().id : null;
   const made = { ...answer.value, title: project.title };
   const credit = { repoName: project.repoName, title: project.title };
   planet.remember((memory) => addMine(memory, newMine(made, tracks, credit)));
