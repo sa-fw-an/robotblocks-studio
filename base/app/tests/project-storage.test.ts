@@ -209,6 +209,22 @@ test("the plugins' keepers run before Replace, while the old blocks are still op
   expect(kept).toEqual([['Swim', ['b1']]]);
 });
 
+test('Replace tells the plugins, with or without blocks to replace, and a file that can not open does not', async () => {
+  const { storage, program, kernel } = await startStorage();
+  await storage.openLastProject();
+  const { id } = program.read();
+  const replaced: unknown[] = [];
+  kernel.messages.on('app.projectReplaced', (message) => replaced.push(message.data));
+
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
+  program.apply(addSwim('b1'));
+  await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
+  await expect(storage.openFromFile(new Uint8Array([1, 2, 3]))).rejects.toThrow();
+  await storage.openProject(id);
+
+  expect(replaced).toEqual([{ id }, { id }]);
+});
+
 test('a project with no blocks has nothing to keep, so the keepers are not asked', async () => {
   const { storage, kernel } = await startStorage();
   await storage.openLastProject();
