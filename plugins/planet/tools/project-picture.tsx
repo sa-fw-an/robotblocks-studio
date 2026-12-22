@@ -1,18 +1,13 @@
 import type { ReactNode } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { ProjectCover } from './project-cover';
 
-type ProjectPictureProps = { src: string | null; alt: string; noPicture: string };
+// `undefined` while the picture loads, and `null` when there is none.
+type ProjectPictureProps = { src: string | null | undefined; alt: string; repoName: string };
 
-/** A project's picture in the stage's shape, 4 by 3, or a quiet stand-in while it has none. */
-export function ProjectPicture({ src, alt, noPicture }: ProjectPictureProps): ReactNode {
-  if (src === null) {
-    return (
-      <span className="planet-picture is-empty">
-        <Icon name="image" />
-        <span>{noPicture}</span>
-      </span>
-    );
-  }
+/** A project's picture in the stage's shape, 4 by 3, or its cover when it has none. */
+export function ProjectPicture({ src, alt, repoName }: ProjectPictureProps): ReactNode {
+  if (src === undefined) return <span className="planet-picture" />;
+  if (src === null) return <ProjectCover name={repoName} />;
   return <img className="planet-picture" src={src} alt={alt} />;
 }
 

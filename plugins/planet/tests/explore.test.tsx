@@ -170,3 +170,15 @@ test('a project with a picture shows the one Planet keeps', async () => {
 
   expect(picture.getAttribute('src')).toBe('blob:picture');
 });
+
+test('a project with no picture gets a cover of blocks instead of a grey box', async () => {
+  fakeServer(LIST);
+  await showPlanet();
+
+  const card = await screen.findByRole('button', { name: /Rain song/ });
+
+  await vi.waitFor(() => {
+    expect(card.querySelectorAll('.planet-cover path')).toHaveLength(3);
+  });
+  expect(card.textContent).not.toContain('No picture');
+});

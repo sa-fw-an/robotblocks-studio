@@ -89,7 +89,7 @@ export function ProjectViewer(props: ViewerProps): ReactNode {
         <ProjectPicture
           src={picture}
           alt={find('card.pictureAlt').replace('{title}', project.title)}
-          noPicture={find('card.noPicture')}
+          repoName={project.repoName}
         />
         <ViewerWords {...props} titleId={titleId} />
       </div>

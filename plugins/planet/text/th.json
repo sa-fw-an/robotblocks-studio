@@ -57,7 +57,6 @@
     "by": "โดย {maker}",
     "noMaker": "โดยใครคนหนึ่ง",
     "likes": "ถูกใจ: {count}",
-    "noPicture": "ไม่มีรูป",
     "pictureAlt": "เวทีของ “{title}”",
     "remixedFrom": "รีมิกซ์มาจาก “{title}”"
   },

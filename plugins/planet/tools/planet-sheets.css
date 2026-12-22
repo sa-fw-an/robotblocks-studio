@@ -177,11 +177,6 @@
   border: none;
 }
 
-.planet-moment-picture .planet-picture.is-empty .rbs-icon {
-  width: 1rem;
-  height: 1rem;
-}
-
 .planet-moment.is-here .planet-moment-picture {
   border-color: var(--ui-accent);
 }

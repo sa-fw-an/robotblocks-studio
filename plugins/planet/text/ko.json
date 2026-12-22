@@ -57,7 +57,6 @@
     "by": "만든 사람: {maker}",
     "noMaker": "만든 사람: 누군가",
     "likes": "좋아요: {count}",
-    "noPicture": "그림 없음",
     "pictureAlt": "“{title}”의 무대",
     "remixedFrom": "“{title}”에서 리믹스함"
   },
