@@ -3,14 +3,20 @@ import type { ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { SlidePicture } from './pictures/slide-picture';
 import { fillCount, handleSlideKeys, SlideNav, SlidesHeader, useFocusOnOpen } from './slide-parts';
-import { listSlides, listSlideSteps } from './slides';
+import { listSlideSteps } from './slides';
 import type { Slide } from './slides';
 import { readStageLook } from './stage-look';
 import { listShownSteps, readViewport } from './tour-steps';
 import type { TourState } from './tour-state';
 import './tour-slides.css';
 
-type SlidesProps = { api: PluginApi; tour: TourState; slide: number; close: () => void };
+type SlidesProps = {
+  api: PluginApi;
+  tour: TourState;
+  slides: readonly Slide[];
+  slide: number;
+  close: () => void;
+};
 
 type MotionProps = { isNew: boolean; isOpening: boolean };
 
@@ -90,11 +96,9 @@ function useSeenSlides(slide: number): { isNew: boolean; isOpening: boolean } {
 
 /** All the "Take a tour" slides, one at a time, with a picture, words, arrows and a count. Not modal. */
 export function TourSlides(props: SlidesProps): ReactNode {
-  const { api, tour, slide, close } = props;
+  const { api, tour, slides, slide, close } = props;
   const windowRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
-  // Chosen once, so the count stays the same all the way through.
-  const [slides] = useState(() => listSlides(api.server.connection().kind !== 'off'));
   const current = slides[slide] ?? slides[0];
   const motion = useSeenSlides(slide);
   useFocusOnOpen(windowRef);
