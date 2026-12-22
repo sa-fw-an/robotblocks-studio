@@ -57,15 +57,22 @@
   outline: none;
 }
 
-/* The body measures its own width, so a tool's CSS can reflow with @container as the window is resized. */
+/* The body measures its own width, so a tool's CSS can reflow with @container as the window is resized.
+   It is a column, so a view with `flex-shrink: 1` is never taller than the body and scrolls its own work; any other scrolls here. */
 .rbs-tool-body {
+  display: flex;
   flex: 1;
+  flex-direction: column;
   min-width: 0;
   min-height: 0;
   container-type: inline-size;
   overflow: auto;
   font-size: var(--rbs-text-md);
   line-height: 1.45;
+}
+
+:where(.rbs-tool-body > *) {
+  flex: 1 0 auto;
 }
 
 /* A tool's own controls are compact, so a small window still has room for its work. */

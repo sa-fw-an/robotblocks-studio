@@ -33,6 +33,23 @@ test('the Music preset comes with the core tools', async ({ page }) => {
   ]);
 });
 
+test('no tool shows over the search box as the list scrolls under it', async ({ page }) => {
+  await openApp(page);
+  await pickPreset(page, 'Studio');
+  const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
+  await rail.getByRole('button', { name: 'Tools', exact: true }).click();
+  const list = page.locator('.rbs-side-panel-list');
+
+  await list.evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
+  const [listTop, barTop] = await Promise.all(
+    [list, list.locator('.rbs-list-search-bar')].map(async (part) => (await part.boundingBox())?.y),
+  );
+
+  expect(barTop).toBe(listTop);
+});
+
 const PHONE = { width: 390, height: 844 };
 
 test.describe('on a phone', () => {

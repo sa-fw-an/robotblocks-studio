@@ -5,6 +5,7 @@ import { openApp, pickPreset } from './app-page';
 import { openFile } from './open-project-page';
 import { workspace, workspaceBlocks } from './workspace-page';
 import { dropdown } from './dropdown-page';
+import { chooseTheme } from './settings-page';
 
 const KEYBOARD_DO_TO_SOL = new URL('../tests/projects/keyboard-do-to-sol.json', import.meta.url);
 // Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
@@ -106,4 +107,21 @@ test('the computer keys play as soon as the tool opens, a picked note takes a ne
   await tool.getByRole('button', { name: 'Update blocks' }).click();
 
   await expect(workspaceBlocks(page)).toHaveCount(count);
+});
+
+test('the white keys are lighter than the black keys in the Dark theme too', async ({ page }) => {
+  const keyboard = await openKeyboardBlock(page);
+  await chooseTheme(page, 'Dark');
+
+  const [white, black] = await Promise.all(
+    [':not([data-black])', '[data-black]'].map((kind) =>
+      keyboard
+        .locator(`.music-keyboard-piano .music-keyboard-key${kind}`)
+        .first()
+        .evaluate((key) => Number(/\d+/.exec(getComputedStyle(key).backgroundColor)?.[0])),
+    ),
+  );
+
+  expect(white).toBeGreaterThan(200);
+  expect(black).toBeLessThan(50);
 });

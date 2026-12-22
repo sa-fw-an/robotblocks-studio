@@ -30,7 +30,7 @@ export default definePlugin({
     {
       name: 'timbre',
       title: 'timbre.tool.title',
-      icon: 'wave',
+      icon: 'faders',
       description: 'timbre.tool.line',
       group: 'tools.sound',
       color: 'music.tone',

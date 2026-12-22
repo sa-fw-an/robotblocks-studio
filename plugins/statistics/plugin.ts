@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'statistics.title',
   description: 'statistics.description',
-  icon: 'rising',
+  icon: 'barChart',
   needs: ['tools'],
   optionalNeeds: ['music'],
   group: 'tools',

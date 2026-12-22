@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { chooseFromDropdown, languageName } from './dropdown-page';
+import { chooseFromDropdown, dropdown, languageName } from './dropdown-page';
 import { waitForStoredSettings } from './stored-settings-page';
 
 /** Opens Settings with its gear, at General, and gives back Settings. */
@@ -9,11 +9,21 @@ export async function openSettings(page: Page): Promise<Locator> {
   return page.getByRole('dialog', { name: 'Settings' });
 }
 
+/** Shows a section of the open Settings: from the list, or on a phone held upright from the dropdown. */
+export async function chooseSettingsSection(settings: Locator, section: string): Promise<void> {
+  await expect(settings).toBeVisible();
+  if (await dropdown(settings, 'Settings').isVisible()) {
+    await chooseFromDropdown(settings, 'Settings', section);
+    return;
+  }
+  await settings.getByRole('button', { name: section, exact: true }).click();
+}
+
 /** Opens Settings at one of its sections, like General, and gives back Settings. */
 export async function openSettingsSection(page: Page, section: string): Promise<Locator> {
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: section, exact: true }).click();
+  await chooseSettingsSection(settings, section);
   await expect(settings.getByRole('heading', { name: section, level: 3 })).toBeVisible();
   return settings;
 }
@@ -51,7 +61,7 @@ export async function turnOnPlugins(page: Page, titles: readonly string[]): Prom
 export async function setServerAddress(page: Page, address: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'Online' }).click();
+  await chooseSettingsSection(settings, 'Online');
   await settings.getByRole('textbox', { name: 'Server address' }).fill(address);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -62,7 +72,7 @@ export async function setServerAddress(page: Page, address: string): Promise<voi
 export async function chooseLanguage(page: Page, language: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings' }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'General' }).click();
+  await chooseSettingsSection(settings, 'General');
   await chooseFromDropdown(settings, 'Language', languageName(language));
   await expect(page.locator('html')).toHaveAttribute('lang', language);
   await page.keyboard.press('Escape');
@@ -73,7 +83,7 @@ export async function chooseLanguage(page: Page, language: string): Promise<void
 export async function chooseTheme(page: Page, theme: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByText('Look and size', { exact: true }).click();
+  await chooseSettingsSection(settings, 'Look and size');
   // The new theme comes in with a reveal, so the choice is ticked a frame after the click.
   const choice = settings.getByRole('radio', { name: theme, exact: true });
   await choice.click({ force: true });

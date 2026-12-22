@@ -161,7 +161,6 @@
       "saving": "保存中…",
       "failed": "保存できていません"
     },
-    "seed": "シード {seed}",
     "pieceFailed": "この部分は動かなくなりました",
     "pieceOff": "{label}: {why}",
     "openSettings": "設定",
@@ -311,7 +310,16 @@
       "missingBlocks": "まだアプリにないブロックが入っています",
       "openFailed": "この見本は開けませんでした。インターネットにつながっているかたしかめて、もう一度ためしてください。",
       "search": "見本をさがす",
-      "noMatches": "さがした見本は見つかりませんでした。"
+      "noMatches": "さがした見本は見つかりませんでした。",
+      "show": "表示",
+      "groups": {
+        "all": "すべて",
+        "starters": "はじめての人に",
+        "songs": "うた",
+        "sounds": "リズムと音階",
+        "drawing": "お絵かき",
+        "games": "ゲーム"
+      }
     },
     "shortcuts": {
       "title": "キーボードのショートカット",

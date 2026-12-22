@@ -39,19 +39,16 @@ test("a grand staff's frame wraps its two staves and the room below them, no mor
   expect(frameHeight).toBeLessThan(rows + 60);
 });
 
-test('at its opening size the window shows every toolbar control in one row, and one staff without scrolling', async ({
+test('at its opening size the window shows every toolbar control with its words, and one whole staff without scrolling', async ({
   page,
 }) => {
   const tool = await playIntoLiveScore(page, 'live-score-one-staff.json', '[data-clef="treble"]');
-  const tops = await tool
-    .getByRole('toolbar')
-    .getByRole('button')
-    .evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().top));
+  const buttons = tool.getByRole('toolbar').getByRole('button');
   const body = tool.locator('.rbs-tool-body');
 
   // Three two-way switches, Follow, and −, the percentage and +.
-  expect(tops).toHaveLength(10);
-  expect(new Set(tops).size).toBe(1);
+  await expect(buttons).toHaveCount(10);
+  await expect(buttons).toContainText(['Staff', 'Piano roll', 'View', 'Edit', 'Separate parts']);
   expect(await body.evaluate((found) => found.scrollHeight - found.clientHeight)).toBe(0);
 });
 

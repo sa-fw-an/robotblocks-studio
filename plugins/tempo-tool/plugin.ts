@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'tempo-tool.title',
   description: 'tempo-tool.description',
-  icon: 'metronome',
+  icon: 'dial',
   needs: ['tools', 'music', 'sound'],
   group: 'tools',
 } satisfies PluginInfo;

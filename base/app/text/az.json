@@ -161,7 +161,6 @@
       "saving": "Yadda saxlanılır…",
       "failed": "Yadda saxlanmayıb"
     },
-    "seed": "Toxum {seed}",
     "pieceFailed": "Bu hissə işləmir",
     "pieceOff": "{label}: {why}",
     "openSettings": "Ayarlar",
@@ -311,7 +310,16 @@
       "missingBlocks": "Onun bəzi blokları hələ tətbiqdə yoxdur",
       "openFailed": "Bu nümunəni açmaq olmadı. İnternetə qoşulu olduğunu yoxla və yenidən cəhd et.",
       "search": "Nümunə tap",
-      "noMatches": "Axtarışına uyğun nümunə yoxdur."
+      "noMatches": "Axtarışına uyğun nümunə yoxdur.",
+      "show": "Göstər",
+      "groups": {
+        "all": "Hamısı",
+        "starters": "Başlamaq üçün yaxşı",
+        "songs": "Mahnılar",
+        "sounds": "Ritm və qammalar",
+        "drawing": "Rəsm",
+        "games": "Oyunlar"
+      }
     },
     "shortcuts": {
       "title": "Klaviatura qısayolları",

@@ -3,8 +3,9 @@ import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import type { LayoutSize } from '../window/layout-size';
 import { clamp } from '../window/card-place';
 
-/** Where a floating tool window sits, in pixels from the top and from the starting edge of the workspace, and its size. */
-export type ToolPlace = { x: number; y: number; width: number; height: number };
+/** Where a floating tool window sits, in pixels from the top and from the starting edge of the workspace, and its size.
+ * Until the user moves or sizes the window it has no height here: it is as tall as the tool needs. */
+export type ToolPlace = { x: number; y: number; width: number; height?: number };
 
 /** What the window remembers about one tool for one layout size: docked or floating, and where. With no
     choice stored the tool opens as its definition says. */
@@ -17,7 +18,6 @@ const FIRST_GAP = 16;
 // Each new window starts a little below and after the last, so none hides another completely.
 const CASCADE_STEP = 32;
 const FIRST_WIDTH = 420;
-const FIRST_HEIGHT = 320;
 
 /** The user setting that remembers every tool's window for one layout size. Never in the project. */
 export function toolWindowsSetting(size: LayoutSize): string {
@@ -65,22 +65,20 @@ export function withToolMemory(
 /** The place moved and sized so the window fits: never smaller than the tool allows, and inside the area. */
 export function keepInside(place: ToolPlace, area: Size, smallest: Size): ToolPlace {
   const width = clamp(place.width, smallest.width, area.width);
+  const x = clamp(place.x, 0, area.width - width);
+  if (place.height === undefined) {
+    return { x, y: clamp(place.y, 0, area.height - smallest.height), width };
+  }
   const height = clamp(place.height, smallest.height, area.height);
-  return {
-    x: clamp(place.x, 0, area.width - width),
-    y: clamp(place.y, 0, area.height - height),
-    width,
-    height,
-  };
+  return { x, y: clamp(place.y, 0, area.height - height), width, height };
 }
 
-/** Where a tool's window first opens: the n-th open window steps down and along from the top corner. */
+/** Where a tool's window first opens, as tall as the tool needs: the n-th open window steps down and along from the top corner. */
 export function firstPlace(openBefore: number, smallest: Size): ToolPlace {
   const step = FIRST_GAP + openBefore * CASCADE_STEP;
   return {
     x: step,
     y: step,
     width: Math.max(smallest.width, FIRST_WIDTH),
-    height: Math.max(smallest.height, FIRST_HEIGHT),
   };
 }

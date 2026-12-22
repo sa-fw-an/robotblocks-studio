@@ -36,7 +36,7 @@ export type ToolDefinition = {
   // The name of one of the base's tool icons. An unknown name shows the plain tool icon.
   icon?: string;
   view: ComponentType<ToolProps>;
-  // In CSS pixels. The window can't be made smaller than this.
+  // In CSS pixels. The window can't be made smaller than this. It opens taller when the tool's content needs it.
   minWidth: number;
   minHeight: number;
   // A full text key: the one line shown under the title and in the tools list.

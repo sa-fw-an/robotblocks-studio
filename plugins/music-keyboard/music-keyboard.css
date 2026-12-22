@@ -104,8 +104,7 @@
   border: 1px solid var(--rbs-border-strong);
   border-radius: var(--rbs-radius-badge);
   color: var(--ui-muted);
-  /* In a dark theme the keys are lifted off the panel, so the black keys, in the window's darkest colour, stand out. */
-  background: light-dark(var(--ui-panel), color-mix(in srgb, var(--ui-text) 22%, var(--ui-panel)));
+  background: var(--ui-panel);
   font-size: var(--rbs-text-xs);
 }
 
@@ -120,18 +119,23 @@
   padding: 0 0 0.5rem;
   border-start-start-radius: 0;
   border-start-end-radius: 0;
+  /* White keys are light in every theme, as on a real piano, so a dark theme swaps its words' and window's colours. */
+  border-color: light-dark(var(--rbs-border-strong), var(--ui-bg));
+  color: light-dark(var(--ui-muted), var(--ui-bg));
+  background: light-dark(var(--ui-panel), var(--ui-text));
 }
 
-/* Black keys are dark in a light theme and darker than the white keys in a dark one, like a real piano. */
 .rbs-tool-body .music-keyboard-piano .music-keyboard-key[data-black] {
   z-index: 1;
   bottom: 38%;
   border-color: light-dark(var(--ui-text), var(--ui-border));
+  color: light-dark(var(--ui-panel), var(--ui-text));
   background: light-dark(var(--ui-text), var(--ui-bg));
 }
 
 /* A held key takes the pitch blocks' colour, so it reads like the notes it records. */
 .rbs-tool-body .music-keyboard-key[aria-pressed='true'],
+.rbs-tool-body .music-keyboard-piano .music-keyboard-key[aria-pressed='true'],
 .rbs-tool-body .music-keyboard-piano .music-keyboard-key[data-black][aria-pressed='true'] {
   color: var(--block-text, var(--ui-text));
   background: var(--block-music-pitch-fill, var(--ui-accent));

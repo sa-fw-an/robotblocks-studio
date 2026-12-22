@@ -18,6 +18,7 @@ const WORDS_FILE = /\/text\/[^/]+\.json$/;
 const PLUGIN_LIBRARY = /\/node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(mediabunny|three)\//;
 const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
 const SOUND_FILE = /\.(wav|mp3|ogg|m4a|flac)$/;
+const EXAMPLE_PICTURE = /\/examples\/pictures\//;
 
 // Plugin code, examples and words files get their own folders, so the service worker can tell them from the shell.
 // A plugin's main file, a library only one plugin loads, or undefined for other code.
@@ -88,8 +89,9 @@ export default defineConfig(({ mode }) => ({
     appPagePolicy(loadEnv(mode, import.meta.dirname).VITE_RBS_SERVER),
   ],
   build: {
-    // A small sound would be baked into the plugin's code; as a file it loads only when it is played.
-    assetsInlineLimit: (file) => (SOUND_FILE.test(file) ? false : undefined),
+    // A small sound or example picture would be baked into the code; as a file it loads only when it is used.
+    assetsInlineLimit: (file) =>
+      SOUND_FILE.test(file) || EXAMPLE_PICTURE.test(file) ? false : undefined,
     rolldownOptions: {
       // The test pages are built next to the app.
       input: ['index.html', 'bare.html', 'sound-check.html'],

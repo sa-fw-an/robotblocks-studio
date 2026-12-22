@@ -161,7 +161,6 @@
       "saving": "正在保存…",
       "failed": "未保存"
     },
-    "seed": "种子 {seed}",
     "pieceFailed": "这部分停止工作了",
     "pieceOff": "{label}：{why}",
     "openSettings": "设置",
@@ -311,7 +310,16 @@
       "missingBlocks": "它的一些积木应用里还没有",
       "openFailed": "这个示例打不开。请确认已经联网，然后再试一次。",
       "search": "查找示例",
-      "noMatches": "没有符合搜索的示例。"
+      "noMatches": "没有符合搜索的示例。",
+      "show": "显示",
+      "groups": {
+        "all": "全部",
+        "starters": "入门推荐",
+        "songs": "歌曲",
+        "sounds": "节奏与音阶",
+        "drawing": "绘画",
+        "games": "游戏"
+      }
     },
     "shortcuts": {
       "title": "键盘快捷键",

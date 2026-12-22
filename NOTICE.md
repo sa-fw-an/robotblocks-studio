@@ -13,8 +13,9 @@ The example projects in `apps/studio/examples/` come from **Music Blocks** and i
   (TurtleArtJS) by Walter Bender, with designs by Devin Ulibarri and work by the Sugar Labs community.
 - **Changes:** each project was converted to this app's project format. Blocks this app doesn't have were
   removed or swapped for blocks it has, and titles and shown text were changed to name this app. The pictures
-  inside the projects are kept as files in `apps/studio/examples/assets/`. Projects that only checked how the
-  old app behaved were left out.
+  inside the projects are kept as files in `apps/studio/examples/assets/`. The pictures in
+  `apps/studio/examples/pictures/` were drawn by running each project in this app. Projects that only checked
+  how the old app behaved were left out.
 - Two of the original files, `pi.tb` and `beat-factor-fun.html`, are kept unchanged in
   `plugins/import-old-project/tests/files/`, so a test can check the importer turns them into the same projects.
 

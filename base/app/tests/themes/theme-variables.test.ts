@@ -9,7 +9,7 @@ const NO_DEFAULTS = new Map<string, string>();
 test('a theme writes a CSS variable for every window colour and for block words', () => {
   const variables = themeVariables(lightTheme, NO_DEFAULTS, 'classic');
 
-  expect(variables.get('--ui-bg')).toBe('#F3F5F2');
+  expect(variables.get('--ui-bg')).toBe('#ECEFEA');
   expect(variables.get('--ui-shadow')).toBe('#13201A12');
   expect(variables.get('--ui-textOnColor')).toBe('#FFFFFF');
   expect(variables.get('--block-text')).toBe('#282828');

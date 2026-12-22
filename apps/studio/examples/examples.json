@@ -2,901 +2,1091 @@
   {
     "file": "12-bar-blues.json",
     "title": "12 bar blues",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "12-keys-circles-and-nth.json",
     "title": "12 Keys Circles and Nth",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "2-spelling-systems-for-scale-degree.json",
     "title": "2 spelling systems for Scale Degree",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "5-edo-using-ensemble-blocks.json",
     "title": "5 EDO using ensemble blocks",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "5-limit-lattice.json",
     "title": "5 Limit Lattice",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "abacus-prototype.json",
     "title": "Abacus prototype",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "andantino-giuliani-op50-no1-scalar-interval.json",
     "title": "Andantino Giuliani Op50 No1 scalar interval",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "animated-circles.json",
     "title": "Animated circles",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "arpeggios-extended-to-13th.json",
     "title": "Arpeggios extended to 13th",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "ascending-notes-color-spiral.json",
     "title": "Ascending notes color spiral",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "bach-tonal-inversion-contrapunctus-xi-a.json",
     "title": "Bach tonal inversion contrapunctus XI a",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "bach-tonal-inversion-contrapunctus-xi-b.json",
     "title": "Bach tonal inversion contrapunctus XI b",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "bartok-fib-color.json",
     "title": "Bartok fib color",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "beat-factor-fun.json",
     "title": "Beat factor fun",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "chopsticks.json",
     "title": "Chopsticks",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "coin-flip.json",
     "title": "Coin flip",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "crabcanon.json",
     "title": "Crabcanon",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "crabcanon-plot.json",
     "title": "Crabcanon plot",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "crosswordpuzzle.json",
     "title": "CrosswordPuzzle",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "deducto.json",
     "title": "Deducto",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "doraemon-theme.json",
     "title": "Doraemon theme",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "drum-machine.json",
     "title": "Drum machine",
+    "group": "sounds",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "earth-song.json",
     "title": "Earth song",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "el.json",
     "title": "El",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "el-choclo.json",
     "title": "El choclo",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "elephant-ride.json",
     "title": "Elephant ride",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "equal-temperament-calculation.json",
     "title": "Equal temperament calculation",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "fat-backs.json",
     "title": "Fat Backs",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "fat-backs-2.json",
     "title": "Fat Backs 2",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "fifths-and-sixths.json",
     "title": "Fifths and sixths",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "fifths-and-sixths-with-thirds-then-4ths.json",
     "title": "Fifths and sixths with thirds then 4ths",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "folk-song.json",
     "title": "Folk song",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "frere-jacques.json",
     "title": "Frere Jacques",
+    "group": "songs",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "frere-jacques-with-events.json",
     "title": "Frere Jacques with events",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "fun-with-5ths-and-6ths.json",
     "title": "Fun with 5ths and 6ths",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "galton-box-with-retorgrade.json",
     "title": "Galton box with retorgrade",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "galton-music.json",
     "title": "Galton music",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "harmonic-series.json",
     "title": "Harmonic series",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "harmonics-single-string.json",
     "title": "Harmonics single string",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "harmony-in-c.json",
     "title": "Harmony in C",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "harry-potter.json",
     "title": "Harry potter",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "heart-and-soul.json",
     "title": "Heart and soul",
+    "group": "songs",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "hide-and-seek.json",
     "title": "Hide and seek",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "hilbert-recursive.json",
     "title": "Hilbert recursive",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "holly-jolly-christmas.json",
     "title": "Holly Jolly Christmas",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "hot-cross-buns.json",
     "title": "Hot Cross Buns",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "hot-cross-buns-graphics.json",
     "title": "Hot cross buns graphics",
+    "group": "songs",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "hyperscore-tonal.json",
     "title": "HyperScore Tonal",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "in-c.json",
     "title": "In C",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "interactive-fj.json",
     "title": "Interactive fj",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "interactive-scales.json",
     "title": "Interactive scales",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "intervals-with-events.json",
     "title": "Intervals with events",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "jeopardy-theme.json",
     "title": "Jeopardy Theme",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "la-bamba.json",
     "title": "La bamba",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "linus-and-lucy.json",
     "title": "Linus and Lucy",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "minuet-in-reverse.json",
     "title": "Minuet in Reverse",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "mississippi-hotdog.json",
     "title": "Mississippi Hotdog",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "modified-bach.json",
     "title": "Modified Bach",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "modified-bach-2.json",
     "title": "Modified Bach 2",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "morse-code-rhythms.json",
     "title": "Morse code rhythms",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "mouse-color-twinkle-twinkle.json",
     "title": "Mouse Color Twinkle Twinkle",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "mouse-trap.json",
     "title": "Mouse trap",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "robotblocks-demo.json",
     "title": "RobotBlocks Studio Demo",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "musical-dimensions.json",
     "title": "Musical dimensions",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "musical-mastermind.json",
     "title": "Musical mastermind",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "musical-tree.json",
     "title": "Musical tree",
+    "group": "sounds",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "nautilus.json",
     "title": "Nautilus",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "newton-color-model.json",
     "title": "Newton color model",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "note-values.json",
     "title": "Note values",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "old-macdonald-had-a-farm.json",
     "title": "Old MacDonald had a farm",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "on-beat.json",
     "title": "On beat",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "one-of-this-that-total-freestyle.json",
     "title": "One of This That Total Freestyle",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "pi.json",
     "title": "Pi",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "polygons.json",
     "title": "Polygons",
+    "group": "drawing",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "polyrhythms.json",
     "title": "Polyrhythms",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "polyrhythms-drums.json",
     "title": "Polyrhythms drums",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "quiz-game.json",
     "title": "Quiz game",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "racko.json",
     "title": "Racko",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "rainbowconnection.json",
     "title": "RainbowConnection",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "random-jazz-flute.json",
     "title": "Random jazz flute",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "record-player.json",
     "title": "Record player",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "rhythm-circle.json",
     "title": "Rhythm circle",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "rock-paper-scissors.json",
     "title": "Rock paper scissors",
+    "group": "games",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "romanian-folk-song.json",
     "title": "Romanian folk song",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "row-row-row-your-boat.json",
     "title": "Row row row your boat",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "row-row-row-your-boat-6-8-meter.json",
     "title": "Row row row your boat 6 8 meter",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "scale-degree.json",
     "title": "Scale degree",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "scale-degree-improv.json",
     "title": "Scale Degree Improv",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "scales.json",
     "title": "Scales",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "scales-with-fifths.json",
     "title": "Scales with fifths",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "shlomit.json",
     "title": "Shlomit",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "silent-night.json",
     "title": "Silent night",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "silent-night-plot.json",
     "title": "Silent night plot",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "silly-canons.json",
     "title": "Silly canons",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "simple-crab-canon.json",
     "title": "Simple crab canon",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "snoopy-invaders.json",
     "title": "Snoopy invaders",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "spiralaterals.json",
     "title": "Spiralaterals",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "step-pitch-and-note-values.json",
     "title": "Step pitch and note values",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "stocks.json",
     "title": "Stocks",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "swing.json",
     "title": "Swing",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "sync-graphics.json",
     "title": "Sync graphics",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "tonality-square.json",
     "title": "Tonality square",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "triads.json",
     "title": "Triads",
+    "group": "sounds",
     "unsupported": []
   },
   {
     "file": "turtle-actions-and-args.json",
     "title": "Turtle Actions and args",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-bezier.json",
     "title": "Turtle Bezier",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-12.json",
     "title": "Turtle Card 12",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-14.json",
     "title": "Turtle Card 14",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-21.json",
     "title": "Turtle Card 21",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-23.json",
     "title": "Turtle Card 23",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-27.json",
     "title": "Turtle Card 27",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-32.json",
     "title": "Turtle Card 32",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-35.json",
     "title": "Turtle Card 35",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-36.json",
     "title": "Turtle Card 36",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-37.json",
     "title": "Turtle Card 37",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-38.json",
     "title": "Turtle Card 38",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-card-39.json",
     "title": "Turtle Card 39",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-confusion-07.json",
     "title": "Turtle Confusion 07",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-confusion-17.json",
     "title": "Turtle Confusion 17",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-confusion-21.json",
     "title": "Turtle Confusion 21",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-confusion-23.json",
     "title": "Turtle Confusion 23",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-confusion-25.json",
     "title": "Turtle Confusion 25",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-dice.json",
     "title": "Turtle Dice",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-dragon-curve.json",
     "title": "Turtle Dragon curve",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-expected-value.json",
     "title": "Turtle Expected value",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-factors.json",
     "title": "Turtle Factors",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-flashingspirals.json",
     "title": "Turtle FlashingSpirals",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-fractal-dragon-curve.json",
     "title": "Turtle Fractal dragon curve",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-8-squares.json",
     "title": "Turtle Graphics 8 squares",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-action-square.json",
     "title": "Turtle Graphics action square",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-arcs.json",
     "title": "Turtle Graphics arcs",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-circles-in-a-row.json",
     "title": "Turtle Graphics circles in a row",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-concentric-circles.json",
     "title": "Turtle Graphics concentric circles",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-cynthia-arcs.json",
     "title": "Turtle Graphics cynthia arcs",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-dots-in-grid.json",
     "title": "Turtle Graphics dots in grid",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-fading-star.json",
     "title": "Turtle Graphics fading star",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-forward.json",
     "title": "Turtle Graphics forward",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-forward-right.json",
     "title": "Turtle Graphics forward right",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-grid.json",
     "title": "Turtle Graphics grid",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-growing-squares.json",
     "title": "Turtle Graphics growing squares",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-nested-actions.json",
     "title": "Turtle Graphics nested actions",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-pentagons.json",
     "title": "Turtle Graphics pentagons",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-pentagons-set-color.json",
     "title": "Turtle Graphics pentagons set color",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-pentagons-with-color.json",
     "title": "Turtle Graphics pentagons with color",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-pentagons-with-fat-lines.json",
     "title": "Turtle Graphics pentagons with fat lines",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-pinwheel.json",
     "title": "Turtle Graphics pinwheel",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-polygons.json",
     "title": "Turtle Graphics polygons",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-polygons-progression.json",
     "title": "Turtle Graphics polygons progression",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-radii.json",
     "title": "Turtle Graphics radii",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-radii-with-color.json",
     "title": "Turtle Graphics radii with color",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-random-dots.json",
     "title": "Turtle Graphics random dots",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-random-fill.json",
     "title": "Turtle Graphics random fill",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-random-squares.json",
     "title": "Turtle Graphics random squares",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-repeat-4-forward-right.json",
     "title": "Turtle Graphics repeat 4 forward right",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-repeat-repeat.json",
     "title": "Turtle Graphics repeat repeat",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-rotated-square.json",
     "title": "Turtle Graphics rotated square",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-s-curve.json",
     "title": "Turtle Graphics s curve",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-shrinking-filled-squares.json",
     "title": "Turtle Graphics shrinking filled squares",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-shrinking-squares.json",
     "title": "Turtle Graphics shrinking squares",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-simple-spiral.json",
     "title": "Turtle Graphics simple spiral",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-square-one.json",
     "title": "Turtle Graphics square one",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-square-spiral.json",
     "title": "Turtle Graphics square spiral",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-graphics-sunburst-with-shade.json",
     "title": "Turtle Graphics sunburst with shade",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-impossible-square.json",
     "title": "Turtle Impossible square",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-josh-sun.json",
     "title": "Turtle Josh sun",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-logothings.json",
     "title": "Turtle Logothings",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-munsellchart.json",
     "title": "Turtle MunsellChart",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-r.json",
     "title": "Turtle R",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-rainbow.json",
     "title": "Turtle Rainbow",
+    "group": "drawing",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "turtle-squiral.json",
     "title": "Turtle Squiral",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "turtle-tree.json",
     "title": "Turtle Tree",
+    "group": "drawing",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "turtle-triangle-paint.json",
     "title": "Turtle Triangle paint",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "turtle-triangles.json",
     "title": "Turtle Triangles",
+    "group": "drawing",
     "unsupported": []
   },
   {
     "file": "twinkle-twinkle.json",
     "title": "Twinkle twinkle",
+    "group": "songs",
+    "isStarter": true,
     "unsupported": []
   },
   {
     "file": "twinkle-twinkle-with-pythagorean-tuning.json",
     "title": "Twinkle Twinkle with Pythagorean tuning",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "typing-game.json",
     "title": "Typing game",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "ut-queant-laxis.json",
     "title": "Ut queant laxis",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "virtual-whiteboard.json",
     "title": "Virtual whiteboard",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "winter-waltz.json",
     "title": "Winter waltz",
+    "group": "songs",
     "unsupported": []
   },
   {
     "file": "worm-game.json",
     "title": "Worm game",
+    "group": "games",
     "unsupported": []
   },
   {
     "file": "zelda.json",
     "title": "Zelda",
+    "group": "songs",
     "unsupported": []
   }
 ]

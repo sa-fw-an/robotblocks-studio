@@ -12,7 +12,7 @@ export default definePlugin({
     {
       name: 'scanner',
       title: 'lego-scanner.title',
-      icon: 'camera',
+      icon: 'scanBlock',
       description: 'lego-scanner.toolLine',
       group: 'tools.bring',
       color: 'camera.camera',

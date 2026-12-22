@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'chord-builder.title',
   description: 'chord-builder.description',
-  icon: 'layers',
+  icon: 'chord',
   needs: ['tools', 'music', 'sound'],
   group: 'tools',
 } satisfies PluginInfo;

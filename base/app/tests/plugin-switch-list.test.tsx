@@ -70,9 +70,9 @@ test('a plugin that is on shows its palette’s colour; one that is off has none
     { info: info('data', 'Data'), isOn: false, isInPreset: false },
   ]);
 
-  const shapes = [...document.querySelectorAll('.rbs-family-shape')];
-  expect(shapes[0]?.getAttribute('style')).toBeNull();
-  expect(shapes[1]?.getAttribute('style')).toContain('var(--block-media-pictures-fill)');
+  const tiles = [...document.querySelectorAll('.rbs-palette-tile')];
+  expect(tiles[0]?.getAttribute('style')).toBeNull();
+  expect(tiles[1]?.getAttribute('style')).toContain('var(--block-media-pictures-fill)');
 });
 
 test('with nothing left to add, the list says so', () => {

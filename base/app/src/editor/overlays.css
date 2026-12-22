@@ -145,6 +145,17 @@
   cursor: pointer;
 }
 
+/* The arrow sits on a small panel, so it reads over a block's words. The button round it is a full touch target. */
+.rbs-off-screen-mark .rbs-icon {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+}
+
 .rbs-off-screen-mark[data-side='start'] .rbs-icon {
   transform: rotate(180deg);
 }

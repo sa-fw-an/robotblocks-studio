@@ -75,7 +75,7 @@ test('a real language joins its base file with the plugins’ files', async () =
 
 test('the reversed test language turns round the word order of every file', async () => {
   expect(await wordsOf('en-x-reversed', 'sea.swim.label')).toBe('far swim');
-  expect(await wordsOf('en-x-reversed', 'window.seed')).toBe('{seed} Seed');
+  expect(await wordsOf('en-x-reversed', 'window.about.version')).toBe('{version} Version');
 });
 
 test('the right-to-left test language keeps the English words and lays them out right to left', async () => {

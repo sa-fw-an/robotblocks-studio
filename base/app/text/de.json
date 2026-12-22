@@ -161,7 +161,6 @@
       "saving": "Wird gespeichert…",
       "failed": "Nicht gespeichert"
     },
-    "seed": "Startwert {seed}",
     "pieceFailed": "Dieser Teil funktioniert nicht mehr",
     "pieceOff": "{label}: {why}",
     "openSettings": "Einstellungen",
@@ -311,7 +310,16 @@
       "missingBlocks": "Einige seiner Blöcke gibt es in der App noch nicht",
       "openFailed": "Dieses Beispiel konnte nicht geöffnet werden. Prüfe, ob du online bist, und versuch es noch einmal.",
       "search": "Ein Beispiel finden",
-      "noMatches": "Kein Beispiel passt zu deiner Suche."
+      "noMatches": "Kein Beispiel passt zu deiner Suche.",
+      "show": "Anzeigen",
+      "groups": {
+        "all": "Alle",
+        "starters": "Gut für den Anfang",
+        "songs": "Lieder",
+        "sounds": "Rhythmus und Tonleitern",
+        "drawing": "Zeichnen",
+        "games": "Spiele"
+      }
     },
     "shortcuts": {
       "title": "Tastaturkürzel",

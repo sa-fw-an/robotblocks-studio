@@ -4,7 +4,7 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  width: 4.5rem;
+  width: 5.25rem;
   padding-block: 8px;
   background: var(--ui-panel);
   border-inline-end: 1px solid var(--ui-border);
@@ -66,14 +66,14 @@
   flex: none;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  margin: 1px 6px;
-  padding: 5px 2px 4px;
+  gap: 2px;
+  margin: 1px 4px;
+  padding: 4px 2px 3px;
   border: none;
   border-radius: var(--rbs-radius-control);
   background: transparent;
   color: var(--ui-muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.2;
   cursor: pointer;
 }
@@ -83,18 +83,13 @@
   height: 20px;
 }
 
-/* A long name wraps onto a second line, split inside a word only when it must, so every button keeps the
-   rail's width. A name longer still is cut after two lines. */
+/* A long name wraps onto more lines, split inside a word only when it must, so every button keeps the
+   rail's width and no name is cut. */
 .rbs-rail-words {
-  display: -webkit-box;
   max-width: 100%;
-  overflow: hidden;
   overflow-wrap: anywhere;
   hyphens: auto;
   text-align: center;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
 }
 
 @media (hover: hover) {
@@ -136,7 +131,36 @@
   }
 }
 
-/* A small block in a palette's colour. With no colour it is drawn in the window's quiet colours. */
+/* A palette's icon on a tile in its blocks' colour. With no colour it is drawn in the window's quiet colours. */
+.rbs-palette-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 24px;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--rbs-surface-sunken);
+  color: var(--ui-text);
+}
+
+.rbs-palette-tile > .rbs-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.rbs-tree-row > .rbs-palette-tile {
+  width: 27px;
+  height: 22px;
+}
+
+.rbs-tree-row > .rbs-palette-tile > .rbs-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* The tour's pictures draw a palette as a small block in its colour. */
 .rbs-family-shape {
   display: block;
   flex: none;
@@ -145,11 +169,6 @@
   fill: var(--rbs-surface-sunken);
   stroke: var(--rbs-border-strong);
   stroke-width: 1.4;
-}
-
-.rbs-tree-row > .rbs-family-shape {
-  width: 27px;
-  height: 18px;
 }
 
 /* In the side panel the header is a calm row on the panel's own colour. Its icon lines up with the search
@@ -183,6 +202,15 @@
   padding: 4px 10px 16px;
 }
 
+/* The search box brings the room above it with it, so no row shows through over it as the list scrolls. */
+.rbs-side-panel-list:has(> .rbs-list-search-bar) {
+  padding-block-start: 0;
+}
+
+.rbs-side-panel-list > .rbs-list-search-bar {
+  padding-block-start: 0.5rem;
+}
+
 /* More blocks and More tools: each plugin the preset leaves out, with its colour, its one line and its switch. */
 .rbs-add-heading {
   padding: 14px 4px 2px;
@@ -200,11 +228,6 @@
   gap: 12px;
   padding: 10px 4px;
   border-block-end: 1px solid var(--ui-border);
-}
-
-.rbs-add-row > .rbs-family-shape {
-  width: 30px;
-  height: 20px;
 }
 
 .rbs-add-words {

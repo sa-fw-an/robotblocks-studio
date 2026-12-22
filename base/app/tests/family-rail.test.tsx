@@ -81,8 +81,9 @@ test('the rail has a button per palette, grouped by plugin, in each palette’s 
       .map((button) => button.textContent),
   ).toEqual(['Moves', 'Sums']);
   expect(within(rail()).getByRole('group', { name: 'Sea' }).textContent).toBe('Waves');
-  const shape = within(toys).getByRole('button', { name: 'Sums' }).querySelector('svg');
-  expect(shape?.getAttribute('style')).toContain('var(--block-toy-sums-fill)');
+  const sums = within(toys).getByRole('button', { name: 'Sums' });
+  const tile = sums.querySelector('.rbs-palette-tile');
+  expect(tile?.getAttribute('style')).toContain('var(--block-toy-sums-fill)');
 });
 
 test('pressing a palette asks the side panel to show it', () => {

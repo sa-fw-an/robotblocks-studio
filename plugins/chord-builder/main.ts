@@ -20,7 +20,7 @@ export default definePlugin({
       description: 'chord-builder.toolDescription',
       group: 'tools.make',
       color: 'music.pitch',
-      icon: 'layers',
+      icon: 'chord',
       view: ChordBuilderView,
       minWidth: 400,
       minHeight: 540,

@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'pitch-drum-matrix.title',
   description: 'pitch-drum-matrix.description',
-  icon: 'grid',
+  icon: 'crossings',
   needs: ['tools', 'music', 'drums', 'sound'],
   group: 'tools',
 } satisfies PluginInfo;

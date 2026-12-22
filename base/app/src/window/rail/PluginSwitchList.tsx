@@ -7,7 +7,7 @@ import type { GroupName } from '../../plugins-screen/plugin-groups';
 import type { AppWindowProps } from '../app-window-props';
 import { EmptyState } from '../EmptyState';
 import { inWordOrder } from '../word-order';
-import { FamilyShape } from './family-shape';
+import { PaletteTile } from './PaletteTile';
 
 type PluginSwitches = AppWindowProps['pluginSwitches'];
 type PluginSwitch = PluginSwitches['list'][number];
@@ -36,7 +36,7 @@ function SwitchRow({ entry, colorName, switches, findText }: SwitchRowProps): Re
   const title = findText(entry.info.title);
   return (
     <li className="rbs-add-row">
-      <FamilyShape colorName={colorName} />
+      <PaletteTile icon={entry.info.icon} colorName={colorName} />
       <span className="rbs-add-words">
         <span className="rbs-add-name">{title}</span>
         <span id={aboutId} className="rbs-add-about" title={findText(entry.info.description)}>

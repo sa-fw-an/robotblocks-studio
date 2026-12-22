@@ -161,7 +161,6 @@
       "saving": "Kaydediliyor…",
       "failed": "Kaydedilmedi"
     },
-    "seed": "Tohum {seed}",
     "pieceFailed": "Bu parça çalışmayı bıraktı",
     "pieceOff": "{label}: {why}",
     "openSettings": "Ayarlar",
@@ -311,7 +310,16 @@
       "missingBlocks": "Bazı blokları henüz uygulamada yok",
       "openFailed": "Bu örnek açılamadı. İnternete bağlı olduğundan emin ol, sonra tekrar dene.",
       "search": "Örnek bul",
-      "noMatches": "Aramana uyan örnek yok."
+      "noMatches": "Aramana uyan örnek yok.",
+      "show": "Göster",
+      "groups": {
+        "all": "Tümü",
+        "starters": "Başlangıç için iyi",
+        "songs": "Şarkılar",
+        "sounds": "Ritim ve gamlar",
+        "drawing": "Çizim",
+        "games": "Oyunlar"
+      }
     },
     "shortcuts": {
       "title": "Klavye kısayolları",
