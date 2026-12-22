@@ -60,7 +60,7 @@ test('a later visit opens at Home; Continue goes to the blocks, and the app icon
   await expect(home(page)).toBeVisible();
 });
 
-test('a later visit with a blank project shows no Continue, and New project has the focus', async ({
+test('a later visit with only the first blocks shows no Continue, and New project has the focus', async ({
   page,
 }) => {
   await openAppAtPicker(page);

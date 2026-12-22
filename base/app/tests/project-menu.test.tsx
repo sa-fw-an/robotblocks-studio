@@ -65,7 +65,7 @@ test('the menu lists Save, Save a copy, Open…, New, Examples… and Export…,
     'SaveKeep it as a file on this device.',
     'Save a copyA new file with the same blocks.',
     'Open…A project from My projects or a file.',
-    'NewStart with an empty workspace.',
+    'NewStart with a few blocks to play.',
     'Examples…Ready-made projects to play and change.',
     'Export…A picture, a sound or a file.',
   ]);
@@ -77,7 +77,7 @@ test('without file pickers every save is a new download, so the menu has no Save
   expect(listItems(menu)).toEqual([
     'SaveKeep it as a file on this device.',
     'Open…A project from My projects or a file.',
-    'NewStart with an empty workspace.',
+    'NewStart with a few blocks to play.',
     'Examples…Ready-made projects to play and change.',
   ]);
 });

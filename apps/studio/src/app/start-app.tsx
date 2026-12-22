@@ -26,11 +26,12 @@ import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
 import { choosePlugins, listReplaceKeepers } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
-import type { PlainValue, ReplaceKeeper } from '@rbs/plugin-api';
+import type { PlainValue } from '@rbs/plugin-api';
 import { catalog } from '../catalog';
 import { presetValuesByFullName } from '../joined-settings';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
 import { readCustomPresets, readPresetChoice } from '../presets/preset-choice';
+import { findFirstBlocks } from '../presets/first-blocks';
 import { DEFAULT_PRESET_ID, findPreset } from '../presets/shipped-presets';
 import { APP_VERSION, startBase } from '../start-base';
 import type { Base } from '../start-base';
@@ -73,11 +74,16 @@ function connectRunSource(base: Base, pluginSet: PluginSet) {
   return run;
 }
 
+function firstBlocksFor({ base, preset }: PluginSetView) {
+  const pluginsOn = base.kernel.plugins.map(({ info }) => info.name);
+  return findFirstBlocks(preset.id, pluginsOn);
+}
+
 // Storage opens the last project once, before the window draws, so it never flashes an empty one.
 async function startStorage(
   base: Base,
   opened: Opened,
-  parts: Pick<AppParts, 'source' | 'otherTab'> & { replaceKeepers: () => ReplaceKeeper[] },
+  parts: Pick<AppParts, 'source' | 'otherTab'> & { setNow: () => PluginSetView },
 ) {
   const storage = startProjectStorage({
     database: opened.database,
@@ -89,7 +95,8 @@ async function startStorage(
       parts.otherTab.show();
     },
     messages: base.kernel.messages,
-    replaceKeepers: parts.replaceKeepers,
+    replaceKeepers: () => listReplaceKeepers(parts.setNow().base.kernel.registry),
+    firstBlocks: () => firstBlocksFor(parts.setNow()),
   });
   await storage.openLastProject();
   base.setStorage({
@@ -112,7 +119,11 @@ function startPluginSet(
     userSettings: storedSettings,
     // The rebuild stops the run itself; waiting changes are saved first.
     beforeRebuild: () => storage.flush(),
-    afterRebuild: () => void keepLoadedFilesOffline(),
+    afterRebuild: () => {
+      // A project nobody has changed yet starts again with blocks that suit the new set.
+      void storage.giveFirstBlocks();
+      void keepLoadedFilesOffline();
+    },
   });
 }
 
@@ -145,11 +156,10 @@ async function startParts(
   // Made before storage opens the last project, so they hear what that open finds.
   const openReport = makeOpenReport(base.kernel.messages);
   const offer = makePluginOffer(base.kernel.messages, () => base.program.read());
-  // Storage starts before the plugin set, so until then the first plugins' keepers are the ones that run.
+  // Storage starts before the plugin set, so until then the first set is the one in use.
   const late: { pluginSet?: PluginSet } = {};
-  const replaceKeepers = () =>
-    listReplaceKeepers((late.pluginSet?.read().base ?? base).kernel.registry);
-  const storage = await startStorage(base, opened, { source, otherTab, replaceKeepers });
+  const setNow = () => late.pluginSet?.read() ?? first;
+  const storage = await startStorage(base, opened, { source, otherTab, setNow });
   const storedSettings = keepUserSettings(storage.appStorage, storedValues);
   const pluginSet = startPluginSet(first, storage, storedSettings);
   late.pluginSet = pluginSet;
