@@ -41,13 +41,11 @@ export const TURTLE = { shell: '#ed001d', skin: '#A3D69B', ink: '#262A33', shine
 
 /** The app icon's colours, from its icon file, with a darker edge for each raised part. */
 export const ICON = {
-  square: '#5257d8',
-  squareEdge: '#3c40b0',
-  white: '#ffffff',
-  whiteEdge: '#c9cbe6',
-  yellow: '#FFC23D',
-  yellowEdge: '#d99a12',
-};
+  square: { fill: '#5257D8', stroke: '#3c40b0' },
+  start: { fill: '#FFC23D', stroke: '#d99a12' },
+  play: { fill: '#7CD622', stroke: '#57ad02' },
+  white: { fill: '#FFFFFF', stroke: '#c9cbe6' },
+} satisfies Record<string, BlockPair>;
 
 /** The page around the film: black letterbox bars, white words, and the dark ink of the title's line. */
 export const FILM_PAGE = { bars: '#000000', words: '#FFFFFF', ink: '#1d1b2a' };
