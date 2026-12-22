@@ -166,6 +166,8 @@ const LITERAL_READERS: Record<string, (value: PlainValue | undefined) => PlainVa
   string: asText,
   solfege: (value) => toPitchName(asText(value)),
   notename: (value) => toPitchName(asText(value)),
+  // Our pitch slot reads the East Indian names, like pa, as they are.
+  eastindiansolfege: (value) => toPitchName(asText(value)),
   drumname: (value) => toDrumId(asText(value)),
   effectsname: (value) => toDrumId(asText(value)),
   noisename: (value) => lookUp(NOISE_IDS, asText(value)) ?? withDashes(asText(value)),

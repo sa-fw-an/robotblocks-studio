@@ -1,27 +1,54 @@
 import { makeFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 
-// A MIDI file's times are played, not written, so they move to a grid of 1/48 whole notes,
-// where both a 1/16 note (3 steps) and an eighth-note triplet, 1/12 (4 steps), fit.
-const STEPS_PER_WHOLE_NOTE = 48;
-const STEPS_PER_QUARTER = 12;
-const SIXTEENTHS_PER_QUARTER = 4;
-const TRIPLETS_PER_QUARTER = 3;
-/** The shortest note the import writes: a 1/16 note. */
-export const SIXTEENTH_STEPS = 3;
+// A MIDI file's times are played, not written, so they move to a grid of 1/192 whole notes, where
+// a 1/16 note (12 steps), a 1/64 note (3) and a triplet of 1/16 notes (8 each) all fit.
+const STEPS_PER_WHOLE_NOTE = 192;
+const STEPS_PER_QUARTER = 48;
+/** A 1/16 note, the shortest length the wide grid has. */
+export const SIXTEENTH_STEPS = 12;
+/** A 1/64 note, the shortest length the fine grid has. */
+export const SIXTY_FOURTH_STEPS = 3;
+const EIGHTH_TRIPLET_STEPS = 16;
+// The lines of the fine grid: 1/64 notes, and triplets of 1/16 notes.
+const FINE_LINE_STEPS = [SIXTY_FOURTH_STEPS, 8];
 // Only a time this close to a triplet line counts as a triplet, so notes played by hand,
 // a little early or late, still go to the 1/16 grid.
-const TRIPLET_CLOSENESS_QUARTERS = 1 / 32;
+const TRIPLET_CLOSENESS_STEPS = 1.5;
+// A file written by a program is a tick or so off a fine line at most. Hands are not that exact.
+const FINE_CLOSENESS_STEPS = 0.5;
+// Times played by hand land near a fine line about 4 times in 10, so 9 in 10 means a written rhythm.
+const WRITTEN_SHARE = 0.9;
 
-/** The step nearest a tick: on the 1/16 grid, or on the triplet grid when the tick is that close to it. */
-export function stepOf(tick: number, ticksPerQuarter: number): number {
-  const quarters = tick / ticksPerQuarter;
-  const triplets = Math.round(quarters * TRIPLETS_PER_QUARTER);
-  if (Math.abs(quarters - triplets / TRIPLETS_PER_QUARTER) <= TRIPLET_CLOSENESS_QUARTERS) {
-    return (triplets * STEPS_PER_QUARTER) / TRIPLETS_PER_QUARTER;
-  }
-  const sixteenths = Math.round(quarters * SIXTEENTHS_PER_QUARTER);
-  return (sixteenths * STEPS_PER_QUARTER) / SIXTEENTHS_PER_QUARTER;
+/** A tick in steps, not yet moved to any line. */
+export function exactSteps(tick: number, ticksPerQuarter: number): number {
+  return (tick / ticksPerQuarter) * STEPS_PER_QUARTER;
+}
+
+function nearestLine(steps: number, lineSteps: number): number {
+  return Math.round(steps / lineSteps) * lineSteps;
+}
+
+/** The step nearest a tick on the wide grid: a 1/16 line, or an eighth-note triplet line when the tick is close to one. */
+export function wideStepOf(tick: number, ticksPerQuarter: number): number {
+  const steps = exactSteps(tick, ticksPerQuarter);
+  const triplet = nearestLine(steps, EIGHTH_TRIPLET_STEPS);
+  if (Math.abs(steps - triplet) <= TRIPLET_CLOSENESS_STEPS) return triplet;
+  return nearestLine(steps, SIXTEENTH_STEPS);
+}
+
+/** The step of the fine grid's line a tick is on, or undefined when it is on none. */
+export function fineStepOf(tick: number, ticksPerQuarter: number): number | undefined {
+  const steps = exactSteps(tick, ticksPerQuarter);
+  return FINE_LINE_STEPS.map((lineSteps) => nearestLine(steps, lineSteps)).find(
+    (line) => Math.abs(steps - line) <= FINE_CLOSENESS_STEPS,
+  );
+}
+
+/** Whether nearly all of these ticks are on the fine grid, so its short notes are written, not a hand's early or late ones. */
+export function isWrittenRhythm(ticks: readonly number[], ticksPerQuarter: number): boolean {
+  const onLine = ticks.filter((tick) => fineStepOf(tick, ticksPerQuarter) !== undefined);
+  return onLine.length >= ticks.length * WRITTEN_SHARE;
 }
 
 /** A number of steps as a time in whole notes. */

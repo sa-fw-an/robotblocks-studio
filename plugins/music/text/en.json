@@ -55,7 +55,8 @@
     "seventh": "seventh",
     "down-third": "down third",
     "down-sixth": "down sixth",
-    "define-mode": "define mode"
+    "define-mode": "define mode",
+    "define-chord": "define chord"
   },
   "errors": {
     "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
@@ -66,6 +67,7 @@
     "noAction": "There's no action called '{name}'.",
     "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
     "notChoice": "'{value}' isn't one of this block's choices.",
+    "noChord": "There's no chord called '{name}'. Make it with define chord first.",
     "needsStage": "This block needs the Stage plugin. Turn it on in Settings."
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "steps"
     },
     "help": "Adds the pitch this many steps of the scale from the last pitch: 1 after sol is la."
+  },
+  "relative-pitch": {
+    "label": "relative pitch",
+    "slots": {
+      "name": "name",
+      "octave": "octave"
+    },
+    "help": "A pitch in the octave nearest the last note, so do after sol 4 plays do 5. Next is one octave above that and previous one below.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "current",
+      "next": "next",
+      "previous": "previous"
+    }
   },
   "sharp": {
     "label": "sharp ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "dominant 7th",
       "minor-major-seventh": "minor-major 7th",
       "diminished-seventh": "diminished 7th",
-      "half-diminished-seventh": "half-diminished 7th"
+      "half-diminished-seventh": "half-diminished 7th",
+      "custom": "custom"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "dominant 7th",
       "minor-major-seventh": "minor-major 7th",
       "diminished-seventh": "diminished 7th",
-      "half-diminished-seventh": "half-diminished 7th"
+      "half-diminished-seventh": "half-diminished 7th",
+      "custom": "custom"
     }
+  },
+  "define-chord": {
+    "label": "define chord",
+    "slots": {
+      "name": "name"
+    },
+    "help": "Makes a chord from the chord notes inside, by name. Use the name in chord or arpeggio."
+  },
+  "chord-note": {
+    "label": "chord note",
+    "slots": {
+      "steps": "scale steps",
+      "semitones": "semitones"
+    },
+    "help": "Inside define chord: one note of the chord, this many scale steps and semitones above its root, or below it when less than 0."
   },
   "doubly": {
     "label": "doubly",

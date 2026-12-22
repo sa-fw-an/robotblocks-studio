@@ -55,7 +55,8 @@
     "seventh": "septima",
     "down-third": "aşağı tersiya",
     "down-sixth": "aşağı seksta",
-    "define-mode": "ladı müəyyən et"
+    "define-mode": "ladı müəyyən et",
+    "define-chord": "akkord müəyyən et"
   },
   "errors": {
     "notNoteValue": "Nota dəyəri ədəd olmalıdır, məsələn 1/4, amma '{value}' gəldi.",
@@ -66,6 +67,7 @@
     "noAction": "'{name}' adlı əməliyyat yoxdur.",
     "notTemperament": "'{value}' bu blokun istifadə edə biləcəyi temperasiya deyil. Fərdi temperasiya üçün fərdi temperasiya ayarında 1/1 9/8 5/4 kimi nisbətlər lazımdır.",
     "notChoice": "'{value}' bu blokun seçimlərindən biri deyil.",
+    "noChord": "'{name}' adlı akkord yoxdur. Əvvəlcə onu akkord müəyyən et ilə yarat.",
     "needsStage": "Bu blok üçün Səhnə plagini lazımdır. Onu Ayarlarda yandır."
   },
   "settings": {
@@ -330,6 +332,26 @@
       "steps": "pillələr"
     },
     "help": "Son səsdən qammada bu qədər pillə uzaqdakı səsi əlavə edir: sol-dan sonra 1 la deməkdir."
+  },
+  "relative-pitch": {
+    "label": "nisbi səs yüksəkliyi",
+    "slots": {
+      "name": "ad",
+      "octave": "oktava"
+    },
+    "help": "Son nota ən yaxın oktavadakı səs: sol 4-dən sonra do, do 5 kimi çalınır. Növbəti ondan bir oktava yuxarı, əvvəlki isə bir oktava aşağıdır.",
+    "options": {
+      "do": "do",
+      "re": "re",
+      "mi": "mi",
+      "fa": "fa",
+      "sol": "sol",
+      "la": "la",
+      "ti": "ti",
+      "current": "cari",
+      "next": "növbəti",
+      "previous": "əvvəlki"
+    }
   },
   "sharp": {
     "label": "diyez ♯",
@@ -835,7 +857,8 @@
       "dominant-seventh": "dominant septakkord",
       "minor-major-seventh": "minor major septakkord",
       "diminished-seventh": "əskildilmiş septakkord",
-      "half-diminished-seventh": "yarım əskildilmiş septakkord"
+      "half-diminished-seventh": "yarım əskildilmiş septakkord",
+      "custom": "fərdi"
     }
   },
   "arpeggio": {
@@ -865,8 +888,24 @@
       "dominant-seventh": "dominant septakkord",
       "minor-major-seventh": "minor major septakkord",
       "diminished-seventh": "əskildilmiş septakkord",
-      "half-diminished-seventh": "yarım əskildilmiş septakkord"
+      "half-diminished-seventh": "yarım əskildilmiş septakkord",
+      "custom": "fərdi"
     }
+  },
+  "define-chord": {
+    "label": "akkord müəyyən et",
+    "slots": {
+      "name": "ad"
+    },
+    "help": "İçindəki akkord notlarından adla akkord yaradır. Bu adı akkord və ya arpeco blokunda istifadə et."
+  },
+  "chord-note": {
+    "label": "akkord notu",
+    "slots": {
+      "steps": "qamma pillələri",
+      "semitones": "yarımtonlar"
+    },
+    "help": "Akkord müəyyən et blokunun içində: akkordun bir notu, kökündən bu qədər qamma pilləsi və yarımton yuxarı, 0-dan kiçikdirsə aşağı."
   },
   "doubly": {
     "label": "ikiqat",

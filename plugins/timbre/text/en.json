@@ -1,6 +1,9 @@
 {
   "title": "Timbre",
   "description": "Design your own instrument from a synth, an envelope and filters, then play it with set instrument.",
+  "templates": {
+    "weighted-partials": "weighted partials"
+  },
   "timbre": {
     "label": "timbre",
     "slots": {
@@ -32,7 +35,8 @@
   "fm-synth": {
     "label": "FM synth",
     "slots": {
-      "modulation": "modulation index"
+      "modulation": "modulation index",
+      "harmonicity": "harmonicity"
     },
     "help": "Inside a timbre block: the instrument is a frequency modulator, one wave changing the pitch of another."
   },
@@ -78,7 +82,11 @@
     "slots": {
       "weight": "weight"
     },
-    "help": "Inside a timbre block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+    "help": "Inside a timbre or weighted partials block: how loud the next harmonic is, from 0 to 1. The first partial is the note itself."
+  },
+  "weighted-partials": {
+    "label": "weighted partials",
+    "help": "Plays the notes inside on a synth made from the partials you put before them: each partial says how loud the next harmonic is. Recorded instruments keep their own sound."
   },
   "tool": {
     "title": "Timbre",
@@ -116,6 +124,7 @@
     "partials": "Partials",
     "addPartial": "Add a partial",
     "remove": "Remove",
+    "fromBlocks": "This comes from other blocks. Change it in the blocks.",
     "noTimbre": "This project has no timbre block yet.",
     "noInstrument": "No instrument yet.",
     "addTimbre": "Add a timbre block",

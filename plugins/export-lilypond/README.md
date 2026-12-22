@@ -19,6 +19,9 @@ Settings, or else the project title.
 - Pitches as LilyPond names: `fis'` is F♯4, `bes,` is B♭2. Chords in `< >`, ties as `~`, rests as
   `r`, tuplets as `\tuplet 3/2 { … }`. A pitch of a chord tied on its own has its `~` inside the
   brackets, right after it: `<c'~ e'>4`.
+- The words sung on the notes, as the score service finds them, in a `\lyricmode` block for each
+  verse (`partOneVerseOne`), shown under the part's staff. Each note head has its syllable or a `_`,
+  tied and slurred notes too, so LilyPond's own rule for held syllables is off (`lilypond-lyrics.ts`).
 - Drum parts in `\drummode` with LilyPond's drum names, on a drum staff. Each drum staff brings its
   own `drumStyleTable`, so each drum has the head and place of the score's drum key. The percussion
   line is a one-line drum staff whose sounds are named above the notes (`^\markup \small "gong"`)

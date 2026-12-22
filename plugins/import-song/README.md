@@ -53,10 +53,11 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 - **Changes:** tempos (quarter notes a minute), meters (beats and beat value) and keys (tonic and
   mode), each at its time.
 - **Parts:** each with a name, our instrument name (like `sound.violin`), whether it is drums, and
-  its notes. A note has a start, a length, its MIDI key number (60 is middle C), and, when the file
+  its notes. A note has a start, a length, its MIDI key number (60 is middle C, 60.5 a quarter tone above it), and, when the file
   spells it, its pitch name (like `mi♭ 4`). A drum note has its kit sound, like `snare`. A note
   the file ties into the next one says so (`isTiedToNext`). A note may be staccato, accented, under
-  a hairpin (`crescendo` or `decrescendo`), and have a volume, 0 to 100, from dynamics marks.
+  a hairpin (`crescendo` or `decrescendo`), have a volume (0 to 100), and have
+  `lyrics`, which become a `logic.print` in the note for each verse.
 
 ## How a song becomes blocks
 
@@ -65,8 +66,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   pitch of a chord is joined; it is staccato when any note joined is. A tie into no note is dropped.
 - **One Start stack for each voice of each part**, so all play together at Play. Most parts have
   one voice. The first voice's stack is named after the part, the next ones "Piano 2", "Piano 3".
-  Every voice starts at the start of the song, with every tempo, meter and key change at its time,
-  so the voices stay together.
+  Every voice starts with the song and has every tempo, meter and key change, so they stay together.
 - **The start:** the changes at time 0 come first (`set-tempo`, `set-meter`, `set-key`, `pickup`
   for a short first bar), then `set-instrument` holding the notes. A drum part has no instrument and no key.
 - **Notes:** the part is cut wherever any note starts or ends. Each piece is one `music.note` with a
@@ -139,8 +139,8 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   the file gives every one and they are shorter than the main note, else half the main note (two
   thirds of a dotted one), shared evenly.
 - `writtenPitch(letter, alter, octave)`: a written pitch, like F♯4, as its MIDI key and its
-  spelling (`fa#`, octave 4). B♯3 sounds as middle C but keeps its octave 3. A quarter tone or a
-  triple sharp sounds at the nearest key, spelled by the song's key.
+  spelling (`fa#`, octave 4). B♯3 sounds as middle C but keeps its octave 3. A quarter tone
+  keeps an `offset`, like 0.5, which `music.transpose` plays; the song's key spells a triple sharp.
 - `volumeOf(mark)`: the volume a dynamics mark plays at: ppp 10, pp 20, p 30, mp 40, mf 50 (music's
   starting volume), f 65, ff 80, fff 95; undefined for any other word (`dynamic-volumes.ts`). Each
   sits where the score plugin writes that mark, so an exported song reads back with its marks.

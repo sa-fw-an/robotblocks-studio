@@ -1,7 +1,7 @@
 import { AMSynth, DuoSynth, FMSynth, LFO, NoiseSynth, Synth } from 'tone';
 import type { InputNode, ToneAudioNode } from 'tone';
 import type { SynthName } from './services';
-import { RELEASE_SECONDS } from './sound-output';
+import { RELEASE_SECONDS, releaseSecondsOf } from './sound-output';
 import type { VoiceRequest } from './sound-output';
 import { FULL_AMOUNT, makeVoiceEffects } from './tone-effects';
 import { makeFader } from './tone-voice';
@@ -107,6 +107,18 @@ function triggerPitched(synth: PitchedSynth, request: VoiceRequest): void {
   synth.triggerAttackRelease(glide.fromHz, length, at);
   synth.frequency.exponentialRampToValueAtTime(hz, at + glide.seconds);
 }
+
+// Partials replace the wave's own harmonics, on every oscillator that sounds the note.
+function setPartials(synth: PitchedSynth, partials: number[] | undefined): void {
+  if (partials === undefined || partials.length === 0) return;
+  if (synth instanceof DuoSynth) {
+    synth.voice0.oscillator.partials = partials;
+    synth.voice1.oscillator.partials = partials;
+    return;
+  }
+  synth.oscillator.partials = partials;
+}
+
 /** Plays a pitched synth at its clock time, through `between` (like filters), its effects and pan, then its fader, into `output`. */
 export function startPitchedVoice(
   synth: PitchedSynth,
@@ -114,6 +126,7 @@ export function startPitchedVoice(
   request: VoiceRequest,
   output: InputNode,
 ): ToneVoice {
+  setPartials(synth, request.partials);
   const effects = makeVoiceEffects(request);
   // The loudness is the fader's level. As a velocity it would also soften the AM and FM
   // modulators and change their sound (measured).
@@ -122,7 +135,7 @@ export function startPitchedVoice(
   triggerPitched(synth, request);
   const vibrato = addVibrato(synth, request);
   const parts = vibrato === undefined ? [synth] : [synth, vibrato];
-  const silentAt = request.at + request.length + RELEASE_SECONDS;
+  const silentAt = request.at + request.length + releaseSecondsOf(request.sound);
   return { parts: [...parts, ...between, ...effects, fader], fader, silentAt };
 }
 

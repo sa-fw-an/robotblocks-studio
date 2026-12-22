@@ -32,7 +32,8 @@
   "fm-synth": {
     "label": "FM sintetizador",
     "slots": {
-      "modulation": "modulación yupay"
+      "modulation": "modulación yupay",
+      "harmonicity": "armonía yupay"
     },
     "help": "Kunkariq bloque ukhupi: rawkanaqa frecuencia moduladormi, huk qhaqa hukpa kunkanta t’ikraspa."
   },
@@ -116,6 +117,7 @@
     "partials": "Chawakuna",
     "addPartial": "Huk chawata yapay",
     "remove": "Hurquy",
+    "fromBlocks": "Kayqa huk bloquekunamanta hamun. Bloquekunapi t’ikray.",
     "noTimbre": "Kay proyectoqa manaraq kunkariq bloqueyuqchu.",
     "addTimbre": "Huk kunkariq bloqueta yapay",
     "made": "Huk kunkariq bloqueta ruwarqan. Paskayqa kutichinmi."

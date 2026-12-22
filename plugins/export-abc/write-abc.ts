@@ -6,6 +6,7 @@ import type {
   ScoreMeter,
   ScorePart,
 } from '../score/services';
+import { lyricLines } from './abc-lyrics';
 import { abcText, measureText, UNIT_BOTTOM } from './abc-notes';
 import type { PartPlace } from './abc-notes';
 
@@ -92,6 +93,7 @@ function partBody(part: ScorePart, index: number, meterNumbers: MeterNumbers): s
     const isLastLine = first + BARS_PER_LINE >= bars.length;
     lines.push(
       `${bars.slice(first, first + BARS_PER_LINE).join(' | ')}${isLastLine ? ' |]' : ' |'}`,
+      ...lyricLines(part.measures.slice(first, first + BARS_PER_LINE)),
     );
   }
   const head = `${meterField(part.meter, meterNumbers)} ${keyFieldWithClef(part.key, part.clef)}`;

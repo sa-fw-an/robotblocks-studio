@@ -1,5 +1,6 @@
 import { makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
+import { accidentalAt } from './abc-accidentals';
 import { JUMP_DECORATIONS } from './abc-jumps';
 import type { AbcNote, AbcToken } from './abc-tokens';
 
@@ -11,13 +12,6 @@ const LARGEST_NUMBER = 1000;
 const LARGEST_ENDING = 16;
 // ABC writes octave 4 in capitals (C is middle C) and octave 5 in small letters.
 const CAPITALS_OCTAVE = 4;
-const ACCIDENTALS: [string, number][] = [
-  ['^^', 2],
-  ['__', -2],
-  ['^', 1],
-  ['_', -1],
-  ['=', 0],
-];
 const BAR_LINE = /(:*)(\[\||\|\]|\|+)(:*)|::+/y;
 const ENDING = /\[?(\d+(?:\s*[-,]\s*\d+)*)/y;
 const INLINE_FIELD = /\[([A-Za-z]):([^\]]*)\]/y;
@@ -60,10 +54,9 @@ function readTie(scanner: Scanner): boolean {
 }
 
 function readAccidental(scanner: Scanner): number | undefined {
-  const found = ACCIDENTALS.find(([sign]) => scanner.text.startsWith(sign, scanner.at));
-  if (found === undefined) return undefined;
-  scanner.at += found[0].length;
-  return found[1];
+  const found = accidentalAt(scanner.text, scanner.at);
+  scanner.at += found?.length ?? 0;
+  return found?.semitones;
 }
 
 // Like `^f'`, F♯6: an accidental, the letter, then each ' goes up an octave and each , down.

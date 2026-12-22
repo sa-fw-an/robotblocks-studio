@@ -11,9 +11,12 @@ export type ImportedNote = {
   start: Fraction;
   length: Fraction;
   // The MIDI key number, 60 for middle C, so notes of one pitch are known as one, however spelled.
+  // A quarter tone is part way between two keys, like 60.5.
   key: number;
   // The pitch as the file spells it. Without it, the pitch is spelled by the song's key.
   pitch?: SongPitch;
+  // How many semitones above the pitch it is written at it sounds, less than 0 for below: 0.5 for a quarter tone.
+  offset?: number;
   // In a drum part: the kit sound, as a drum slot saves it, like `snare`.
   drum?: string;
   // The file ties it into the next note of its key, which starts as it ends. Import Music joins the two.
@@ -26,6 +29,8 @@ export type ImportedNote = {
   hairpin?: Hairpin;
   // How loud it plays, 0 to 100, from the file's dynamics marks. Without it, it plays at music's starting volume.
   volume?: number;
+  // The words sung on it: a line for each verse. A syllable whose word goes on in the next note ends with `-`.
+  lyrics?: string[];
 };
 
 /** One part of an imported song: it becomes one Start stack. */
@@ -93,8 +98,8 @@ export type BarRepeat = {
  * each one's written length in whole notes, when the file gives it. */
 export type GraceGroup = { isSlashed: boolean; written: (Fraction | undefined)[] };
 
-/** A written pitch's MIDI key and, when a pitch slot can spell it, its spelling. */
-export type WrittenPitch = { key: number; pitch?: SongPitch };
+/** A written pitch's MIDI key; when a pitch slot can spell it, its spelling; and for a quarter tone, its offset from there. */
+export type WrittenPitch = { key: number; pitch?: SongPitch; offset?: number };
 
 /** The `import-song` service: the one Import Music window and the one way to write blocks, for every file type. */
 export type ImportSongService = {

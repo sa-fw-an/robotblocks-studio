@@ -38,8 +38,8 @@ export type FakeWorld = {
   isTurtleOn: boolean;
   isDataOn: boolean;
   isMusicOn: boolean;
-  // What each running thread has played, by thread id, as the music service reads it.
-  played: Record<number, PlayedSoFar>;
+  // What each start stack's thread has played, by stack, as the music service reads it.
+  played: Record<string, PlayedSoFar>;
   project: Project;
   applied: EditStep[];
   started: string[];
@@ -99,7 +99,7 @@ function makeDataService() {
 }
 
 function makeMusicService(world: FakeWorld) {
-  return { readPlayed: (_ctx: BlockCtx, thread: number) => world.played[thread] };
+  return { readPlayedByStack: (_ctx: BlockCtx, stack: string) => world.played[stack] };
 }
 
 function findService(world: FakeWorld, name: string): object | undefined {

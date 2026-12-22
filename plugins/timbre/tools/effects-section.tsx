@@ -8,6 +8,7 @@ import { readSlot } from '../read-designs';
 import { addBlockStep, setSettingStep } from '../timbre-edits';
 import { RemoveButton } from './list-sections';
 import { playPreview } from './play-preview';
+import { pluggedWords } from './section-props';
 import type { SectionProps } from './section-props';
 import { SettingChoice, SettingSlider } from './setting-slider';
 
@@ -35,6 +36,7 @@ function EffectSettings({ props, effect }: { props: SectionProps; effect: Timbre
           min={setting.min}
           max={setting.max}
           step={setting.step}
+          pluggedWords={pluggedWords(props.api, link, setting.slot)}
           onCommit={makeSetter(props, effect, setting.slot)}
         />
       ))}
@@ -43,6 +45,7 @@ function EffectSettings({ props, effect }: { props: SectionProps; effect: Timbre
           label={word('tool.effectSettings.rate')}
           value={String(readSlot(block, 'rate'))}
           choices={rates}
+          pluggedWords={pluggedWords(props.api, link, 'rate')}
           onCommit={makeSetter(props, effect, 'rate')}
         />
       )}
