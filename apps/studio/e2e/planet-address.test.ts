@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { home } from './app-page';
-import { fakePlanet, openPlanetMenu, openWithPlanet, planetPage } from './planet-page';
+import { explorePlanet, fakePlanet, openWithPlanet, planetPage } from './planet-page';
 import { setServerAddress } from './settings-page';
 import { workspaceBlocks } from './workspace-page';
 
@@ -48,9 +48,7 @@ test('a project opened from Planet ends at its own address, and Back returns to 
   const save = readFileSync(FRERE_JACQUES).toString('base64');
   await fakePlanet(page, { '/getProjectData': { content: save } });
   await openWithPlanet(page);
-  const menu = await openPlanetMenu(page);
-  await menu.getByRole('menuitem', { name: 'Explore Planet' }).click();
-  const planet = await planetPage(page);
+  const planet = await explorePlanet(page);
 
   await planet.getByRole('button', { name: /Rain song/ }).click();
   await page.getByRole('button', { name: 'Open', exact: true }).click();

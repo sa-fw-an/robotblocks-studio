@@ -102,6 +102,13 @@ export async function planetPage(page: Page): Promise<Locator> {
   return planet;
 }
 
+/** Opens Planet's page from the globe's menu. */
+export async function explorePlanet(page: Page): Promise<Locator> {
+  const menu = await openPlanetMenu(page);
+  await menu.getByRole('menuitem', { name: 'Explore Planet' }).click();
+  return planetPage(page);
+}
+
 /** Tracks the open project from the Planet menu, with this name. */
 export async function trackProject(page: Page, name: string): Promise<void> {
   const menu = await openPlanetMenu(page);
