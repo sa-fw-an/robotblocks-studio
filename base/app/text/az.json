@@ -270,10 +270,10 @@
       "label": "Layihə",
       "button": "{title}, layihə menyusu",
       "close": "Layihə menyusunu bağla",
-      "save": "Yadda saxla",
-      "saveHelp": "Bu cihazda fayl kimi saxla.",
-      "saveCopy": "Nüsxəsini yadda saxla",
-      "saveCopyHelp": "Eyni blokları olan yeni fayl.",
+      "save": "Fayl endir",
+      "saveHelp": "Layihən özü yadda saxlanır. Fayl isə səninlə qalır və paylaşıla bilər.",
+      "saveCopy": "Nüsxə endir",
+      "saveCopyHelp": "Seçdiyin adla ikinci fayl.",
       "open": "Aç…",
       "openHelp": "Layihələrimdən və ya fayldan layihə.",
       "newProject": "Yeni",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Fayla yadda saxla"
+          "action": "Fayl endir"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

@@ -299,10 +299,10 @@
       "label": "Proyecto",
       "button": "{title}, proyecto menú",
       "close": "Proyecto menú wisq'ay",
-      "save": "waqaychay",
-      "saveHelp": "Aka aparaton mä archiwjam imaña.",
-      "saveCopy": "Mä copia waqaychaña",
-      "saveCopyHelp": "Pachpa bloquenakamp machaq archiwu.",
+      "save": "Mä archiwu apaqaña",
+      "saveHelp": "Proyectomax pachpakiw waqaychasi. Archiwux imañamataki jan ukax churañamatakiwa.",
+      "saveCopy": "Mä copia apaqaña",
+      "saveCopyHelp": "Payïr archiwu, kuna sutinïñapsa jumaw ajllta.",
       "open": "Jist'araña…",
       "openHelp": "Proyectonakajat jan ukax mä archiwut mä proyecto.",
       "newProject": "Machaqa",
@@ -356,7 +356,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Mä archiwur waqaychaña"
+          "action": "Mä archiwu apaqaña"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

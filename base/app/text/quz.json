@@ -270,10 +270,10 @@
       "label": "Proyecto",
       "button": "{title}, proyectopa menún",
       "close": "Proyectopa menúnta wisq’ay",
-      "save": "waqaychay",
-      "saveHelp": "Kay aparatopi archivo hina waqaychay.",
-      "saveCopy": "Huk copiata waqaychay",
-      "saveCopyHelp": "Musuq archivo, kikin bloquekunawan.",
+      "save": "Huk archivota uraykachiy",
+      "saveHelp": "Proyectoykiqa kikillanmanta waqaychakun. Archivoqa qanpaq, waqaychanaykipaq utaq qunaykipaq.",
+      "saveCopy": "Huk copiata uraykachiy",
+      "saveCopyHelp": "Iskay ñiqin archivo, akllasqayki sutiwan.",
       "open": "Kichay…",
       "openHelp": "Mis proyectos nisqamanta utaq huk archivomanta proyecto.",
       "newProject": "Musuq",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Archivopi waqaychay"
+          "action": "Huk archivota uraykachiy"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

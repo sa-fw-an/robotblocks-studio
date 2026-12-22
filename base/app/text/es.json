@@ -297,10 +297,10 @@
       "label": "Proyecto",
       "button": "{title}, menú del proyecto",
       "close": "Cerrar el menú del proyecto",
-      "save": "Guardar",
-      "saveHelp": "Guárdalo como archivo en este dispositivo.",
-      "saveCopy": "Guardar una copia",
-      "saveCopyHelp": "Un archivo nuevo con los mismos bloques.",
+      "save": "Descargar un archivo",
+      "saveHelp": "Tu proyecto se guarda solo. El archivo es para guardarlo tú o compartirlo.",
+      "saveCopy": "Descargar una copia",
+      "saveCopyHelp": "Otro archivo, con el nombre que elijas.",
       "open": "Abrir…",
       "openHelp": "Un proyecto de Mis proyectos o un archivo.",
       "newProject": "Nuevo",
@@ -421,7 +421,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Guardar en un archivo"
+          "action": "Descargar un archivo"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

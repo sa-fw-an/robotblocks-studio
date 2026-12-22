@@ -117,7 +117,7 @@ const ICON_PATHS = {
   select: 'M4 4h3M10 4h4M17 4h3v3M20 10v4M20 17v3h-3M14 20h-4M7 20H4v-3M4 14v-4M4 7V4',
   // The project menu; New uses newFile.
   save: 'M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7',
-  saveCopy: 'M4 3h10l3 3v6M4 3v18h8M7 3v5h6V3M18 15v6M15 18h6',
+  saveCopy: 'M10 4v11M5 10l5 5 5-5M4 20h8M18 14v6M15 17h6',
   open: 'M3 6h6l2 2h8v3M3 6v13h15l3-8H6l-3 8',
   examples:
     'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',

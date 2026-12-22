@@ -270,10 +270,10 @@
       "label": "Ọrụ",
       "button": "{title}, menu ọrụ",
       "close": "Mechie menu ọrụ",
-      "save": "Chekwa",
-      "saveHelp": "Debe ya dị ka faịlụ na ngwaọrụ a.",
-      "saveCopy": "Chekwaa otu oyiri",
-      "saveCopyHelp": "Faịlụ ọhụrụ nwere otu ngọngọ ahụ.",
+      "save": "Budata faịlụ",
+      "saveHelp": "Ọrụ gị na-echekwa onwe ya. Faịlụ bụ nke gị idebe ma ọ bụ ikesa.",
+      "saveCopy": "Budata otu oyiri",
+      "saveCopyHelp": "Faịlụ nke abụọ, n'aha ị họọrọ.",
       "open": "Mepee…",
       "openHelp": "Ọrụ sitere na Ọrụ m ma ọ bụ faịlụ.",
       "newProject": "Ọhụrụ",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Chekwaa na faịlụ"
+          "action": "Budata faịlụ"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

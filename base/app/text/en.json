@@ -299,10 +299,10 @@
       "label": "Project",
       "button": "{title}, project menu",
       "close": "Close the project menu",
-      "save": "Save",
-      "saveHelp": "Keep it as a file on this device.",
-      "saveCopy": "Save a copy",
-      "saveCopyHelp": "A new file with the same blocks.",
+      "save": "Download a file",
+      "saveHelp": "Your project saves by itself. A file is yours to keep or share.",
+      "saveCopy": "Download a copy",
+      "saveCopyHelp": "A second file, under a name you choose.",
       "open": "Open…",
       "openHelp": "A project from My projects or a file.",
       "newProject": "New",
@@ -356,7 +356,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Save to a file"
+          "action": "Download a file"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

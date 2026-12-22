@@ -39,10 +39,10 @@
     "more": "Aswan",
     "settings": "Allichanakuna",
     "projectMenu": {
-      "save": "waqaychay",
-      "saveHelp": "Kay aparatopi archivo hina waqaychay.",
-      "saveCopy": "Huk copiata waqaychay",
-      "saveCopyHelp": "Musuq archivo, kikin bloquekunawan.",
+      "save": "Huk archivota uraykachiy",
+      "saveHelp": "Proyectoykiqa kikillanmanta waqaychakun. Archivoqa qanpaq, waqaychanaykipaq utaq qunaykipaq.",
+      "saveCopy": "Huk copiata uraykachiy",
+      "saveCopyHelp": "Iskay ñiqin archivo, akllasqayki sutiwan.",
       "open": "Kichay…",
       "openHelp": "Mis proyectos nisqamanta utaq huk archivomanta proyecto.",
       "newProject": "Musuq",
@@ -154,7 +154,7 @@
     },
     "projectMenu": {
       "title": "Proyectopa menún",
-      "text": "Proyectopa sutinta ñit’iy sutinta t’ikranaykipaq, utaq archivo hina waqaychanaykipaq, Huk copiata waqaychay, hukta Kichay…, Musuqta qallariy, Qhawarinakuna… nisqamanta akllay, Waqaychana pachakuna… nisqaman kutiy utaq Hawaman hurquy… nisqawan hurquy. Proyectoykikunaqa kay navegadorpi kikillanmanta waqaychakunku."
+      "text": "Proyectopa sutinta ñit’iy sutinta t’ikranaykipaq, utaq Huk archivota uraykachiy, Huk copiata uraykachiy, hukta Kichay…, Musuqta qallariy, Qhawarinakuna… nisqamanta akllay, Waqaychana pachakuna… nisqaman kutiy utaq Hawaman hurquy… nisqawan hurquy. Proyectoykikunaqa kay navegadorpi kikillanmanta waqaychakunku."
     },
     "palettes": {
       "title": "Paletakuna",

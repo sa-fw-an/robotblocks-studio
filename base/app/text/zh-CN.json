@@ -270,10 +270,10 @@
       "label": "项目",
       "button": "{title}，项目菜单",
       "close": "关闭项目菜单",
-      "save": "保存",
-      "saveHelp": "在这台设备上保存为文件。",
-      "saveCopy": "保存副本",
-      "saveCopyHelp": "一个有相同积木的新文件。",
+      "save": "下载文件",
+      "saveHelp": "你的项目会自动保存。文件可以留着，也可以分享。",
+      "saveCopy": "下载副本",
+      "saveCopyHelp": "另一个文件，名称由你来取。",
       "open": "打开…",
       "openHelp": "从“我的项目”或文件打开项目。",
       "newProject": "新建",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "保存到文件"
+          "action": "下载文件"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

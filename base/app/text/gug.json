@@ -270,10 +270,10 @@
       "label": "Proyecto",
       "button": "{title}, proyecto menú",
       "close": "Emboty proyecto menú",
-      "save": "Eñongatu",
-      "saveHelp": "Eñongatu archivo ramo ko mba’e’okápe.",
-      "saveCopy": "Eñongatu peteĩ kópia",
-      "saveCopyHelp": "Archivo pyahu umi bloque peteĩchagua reheve.",
+      "save": "Emboguejy peteĩ archivo",
+      "saveHelp": "Ne proyecto oñeñongatu ijeheguiete. Archivo nemba’e reñongatu térã rekuave’ẽ hag̃ua.",
+      "saveCopy": "Emboguejy peteĩ kópia",
+      "saveCopyHelp": "Archivo mokõiha, téra reiporavóva reheve.",
       "open": "Embojuruja…",
       "openHelp": "Peteĩ proyecto Che proyecto-kuéragui térã archivo-gui.",
       "newProject": "Pyahu",
@@ -327,7 +327,7 @@
         },
         "save": {
           "keys": "Ctrl/Cmd+S",
-          "action": "Eñongatu peteĩ archivo-pe"
+          "action": "Emboguejy peteĩ archivo"
         },
         "open": {
           "keys": "Ctrl/Cmd+O",

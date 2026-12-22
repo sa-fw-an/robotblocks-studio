@@ -19,14 +19,14 @@ for (const size of SIZES) {
   test.describe(`${size.name}, ${size.width} × ${size.height}`, () => {
     test.use({ viewport: { width: size.width, height: size.height }, hasTouch: size.hasTouch });
 
-    test('there is no separate app menu: the project menu holds New, Open… and Save, and Settings holds Blocks and tools', async ({
+    test('there is no separate app menu: the project menu holds New, Open… and Download a file, and Settings holds Blocks and tools', async ({
       page,
     }) => {
       await openApp(page);
 
       await expect(page.getByRole('button', { name: 'Menu', exact: true })).toHaveCount(0);
       await projectMenuButton(page).click();
-      for (const action of ['New', 'Open…', 'Save']) {
+      for (const action of ['New', 'Open…', 'Download a file']) {
         await expect(
           projectMenu(page)
             .getByRole('button', { name: new RegExp(`^${action}`) })
@@ -46,7 +46,7 @@ for (const size of SIZES) {
 
       const settings = await openSettings(page);
 
-      for (const action of ['New project', 'My projects…', 'Save to a file', 'Export…']) {
+      for (const action of ['New project', 'My projects…', 'Download a file', 'Export…']) {
         await expect(settings.getByRole('button', { name: action, exact: true })).toHaveCount(0);
       }
     });
