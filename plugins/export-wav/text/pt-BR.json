@@ -2,5 +2,16 @@
   "title": "Exportar WAV",
   "description": "Salva o som do seu programa como arquivo WAV, feito mais rápido do que toca.",
   "label": "Arquivo de som WAV",
-  "nothingToSave": "Este projeto ainda não toca nenhum som, então não há nada para salvar. Coloque uma nota ou um tambor e exporte de novo."
+  "nothingToSave": "Este projeto ainda não toca nenhum som, então não há nada para salvar. Coloque uma nota ou um tambor e exporte de novo.",
+  "live": {
+    "label": "Gravar o som ao vivo (WAV)",
+    "help": "Toca seu projeto e salva o que você ouve, com o microfone, o mouse e as teclas",
+    "recording": "Gravando som",
+    "stop": "Parar a gravação do som",
+    "started": "Gravando o som. Aperte Parar para terminar.",
+    "saved": "A gravação foi salva.",
+    "cannotRecord": "Este navegador não consegue gravar som.",
+    "nothingPlays": "Nenhuma pilha começa com Executar, então não há nada para gravar.",
+    "fileName": "Gravação"
+  }
 }

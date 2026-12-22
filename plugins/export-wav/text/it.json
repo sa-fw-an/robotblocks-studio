@@ -2,5 +2,16 @@
   "title": "Esportazione WAV",
   "description": "Salva il suono del tuo programma come file WAV, creato più in fretta di quanto suona.",
   "label": "File audio WAV",
-  "nothingToSave": "Questo progetto non suona ancora niente, quindi non c'è niente da salvare. Aggiungi una nota o un tamburo, poi esporta di nuovo."
+  "nothingToSave": "Questo progetto non suona ancora niente, quindi non c'è niente da salvare. Aggiungi una nota o un tamburo, poi esporta di nuovo.",
+  "live": {
+    "label": "Registra il suono dal vivo (WAV)",
+    "help": "Riproduce il tuo progetto e salva quello che senti, con microfono, mouse e tasti",
+    "recording": "Registrazione del suono",
+    "stop": "Ferma la registrazione del suono",
+    "started": "Registrazione del suono in corso. Premi Ferma per finire.",
+    "saved": "La registrazione è salvata.",
+    "cannotRecord": "Questo browser non può registrare il suono.",
+    "nothingPlays": "Nessuna pila parte con Suona, quindi non c'è niente da registrare.",
+    "fileName": "Registrazione"
+  }
 }

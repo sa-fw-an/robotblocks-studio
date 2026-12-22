@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
-import { exportFromProjectMenu } from './project-menu-page';
+import { chooseFromProjectMenu, exportFromProjectMenu } from './project-menu-page';
 import { turnOnPlugins } from './settings-page';
 import { openFile } from './open-project-page';
 
@@ -119,4 +119,36 @@ test('a WAV export plays each instrument at its set loudness, within 1.5 dB', as
       .soft(Math.abs(decibels - expectedDecibels), `${instrument} at ${decibels.toFixed(1)} dB`)
       .toBeLessThan(TOLERANCE_DECIBELS);
   }
+});
+
+// The run times when a silence ends, in seconds, at the file's own sample rate.
+function findSoundStarts(wav: Buffer): number[] {
+  const sampleRate = wav.readUInt32LE(24);
+  const isLoudAt = (at: number) => Math.abs(wav.readInt16LE(at)) > 500;
+  const starts: number[] = [];
+  let lastLoud = -Infinity;
+  for (let at = HEADER_BYTES; at < wav.length; at += BYTES_PER_FRAME) {
+    if (!isLoudAt(at)) continue;
+    const time = (at - HEADER_BYTES) / BYTES_PER_FRAME / sampleRate;
+    if (time - lastLoud > NOTE_SECONDS) starts.push(time);
+    lastLoud = time;
+  }
+  return starts;
+}
+
+test('Record the sound live plays the project and saves a WAV that keeps its rests', async ({
+  page,
+}) => {
+  const downloading = page.waitForEvent('download');
+  await chooseFromProjectMenu(page, 'Record the sound live');
+  await expect(page.getByRole('button', { name: 'Stop recording the sound' })).toBeVisible();
+
+  const download = await downloading;
+
+  expect(download.suggestedFilename()).toBe('Export tones.wav');
+  const [first = 0, ...later] = findSoundStarts(await readFile(await download.path()));
+  expect(later).toHaveLength(2);
+  expect((later[0] ?? 0) - first).toBeCloseTo(1.5, 1);
+  expect((later[1] ?? 0) - first).toBeCloseTo(3, 1);
+  await expect(page.getByRole('button', { name: 'Stop recording the sound' })).toHaveCount(0);
 });
