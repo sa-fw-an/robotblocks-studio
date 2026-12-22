@@ -1,8 +1,8 @@
 import {
   DRAW_AT,
   DRAW_SECONDS,
-  ICON_WHITE_AT,
-  ICON_YELLOW_AT,
+  ICON_START_AT,
+  ICON_PLAY_AT,
   LETTER_FALL_SECONDS,
   LETTER_GAP,
   LETTERS_AT,
@@ -41,8 +41,8 @@ export function listFilmSounds(letterCount: number): FilmSound[] {
   return [
     ...STORY_BLOCKS.map((block) => sound(block.snapAt, block.hz, block.isDrum)),
     ...TRAIL_NOTES.map((hz, i) => sound(DRAW_AT + i * trailStep, hz)),
-    sound(ICON_WHITE_AT, 392),
-    sound(ICON_YELLOW_AT, 523.25),
+    sound(ICON_START_AT, 392),
+    sound(ICON_PLAY_AT, 523.25),
     ...letterSounds(letterCount),
     ...LAST_CHORD.map((hz) => sound(titleDoneAt(letterCount) + LAST_CHORD_AFTER_TITLE, hz)),
   ];

@@ -72,8 +72,8 @@ export const TRAIL_NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66
 
 /** The title: the app icon snaps together, then the letters drop in one by one. */
 export const ICON_AT = 17.2;
-export const ICON_WHITE_AT = ICON_AT + 0.3;
-export const ICON_YELLOW_AT = ICON_AT + 0.6;
+export const ICON_START_AT = ICON_AT + 0.3;
+export const ICON_PLAY_AT = ICON_AT + 0.6;
 export const LETTERS_AT = ICON_AT + 0.85;
 export const LETTER_GAP = 0.08;
 export const LETTER_FALL_SECONDS = 0.32;
