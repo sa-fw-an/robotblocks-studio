@@ -265,7 +265,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: color-mix(in srgb, var(--ui-text) 18%, transparent);
+  background: var(--rbs-dim);
   pointer-events: none;
 }
 
