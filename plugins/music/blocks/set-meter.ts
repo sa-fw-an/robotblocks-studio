@@ -1,7 +1,10 @@
 import { defineBlock, fractionToText } from '@rbs/plugin-api';
+import { meterStartAt } from '../bar-place';
 import { noteValueSlot } from '../block-slots';
 import musicMemory from '../memory';
 import { noteValueOrFail } from '../note-value';
+import { settingsOf } from '../player';
+import { isSameMeter, meterOf } from '../thread-state';
 
 export default defineBlock({
   name: 'set-meter',
@@ -13,7 +16,14 @@ export default defineBlock({
   },
   run(ctx, { beats, value }) {
     const beatValue = noteValueOrFail(ctx, value);
-    ctx.memory(musicMemory).meter = { beatsPerBar: beats, beatValue };
+    const thread = ctx.memory(musicMemory);
+    const meter = { beatsPerBar: beats, beatValue };
+    const meterBefore = meterOf(settingsOf(ctx), thread);
+    // Setting the same meter again, like in a repeat, doesn't cut the bar short.
+    if (!isSameMeter(meter, meterBefore)) {
+      thread.meterStart = meterStartAt(thread.wholeNotesPlayed, thread, meterBefore);
+    }
+    thread.meter = meter;
     ctx.send('music.meterChanged', {
       thread: ctx.thread.id,
       beatsPerBar: beats,

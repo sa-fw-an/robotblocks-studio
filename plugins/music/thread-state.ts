@@ -1,4 +1,4 @@
-import { makeFraction } from '@rbs/plugin-api';
+import { compareFractions, makeFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Fraction } from '@rbs/plugin-api';
 import type { SettingsReader, TuningSettings } from './player';
 import { QUARTERS_PER_WHOLE_NOTE } from './beat-time';
@@ -52,6 +52,13 @@ export function meterOfSetting(settings: SettingsReader): Meter {
 
 export function meterOf(settings: SettingsReader, thread: MusicThreadMemory): Meter {
   return thread.meter ?? meterOfSetting(settings);
+}
+
+export function isSameMeter(first: Meter, second: Meter): boolean {
+  return (
+    first.beatsPerBar === second.beatsPerBar &&
+    compareFractions(first.beatValue, second.beatValue) === 0
+  );
 }
 
 // A custom list that can't be read plays in equal temperament; `set-temperament` says so with an error.
