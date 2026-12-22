@@ -72,9 +72,6 @@
     "blocks": "Blocks",
     "hidePanel": "Hide the side panel",
     "tools": "Tools",
-    "add": "Add",
-    "flow": "Flow",
-    "action": "Action",
     "graphics": "Graphics",
     "guide": "Guide",
     "takeTour": "Take a tour",
@@ -167,7 +164,7 @@
     },
     "palettes": {
       "title": "Palettes",
-      "text": "The rail at the window's edge has a button for each palette. Press one to see its blocks in the side panel, then drag a block onto the workspace. Hide the side panel to give your blocks more room."
+      "text": "The side panel holds the blocks, grouped in palettes. Press a palette to see its blocks, then drag one onto the workspace. Hide the panel to give your blocks more room: a thin rail takes its place, with a button for each palette that opens the panel again."
     },
     "blockMenu": {
       "title": "The block menu",
@@ -199,7 +196,7 @@
     },
     "tools": {
       "title": "Tools",
-      "text": "Tools, at the foot of the rail, lists every tool in groups, like Make music. On a phone, it is the Tools tab at the bottom. A tool opens in its own window: its main action comes first, then its work, and a status line at the bottom."
+      "text": "The Tools tab, at the top of the side panel, lists every tool in groups, like Make music. On a phone, the Tools tab is at the bottom. A tool opens in its own window: its main action comes first, then its work, and a status line at the bottom."
     },
     "ask": {
       "title": "Ask",
@@ -211,7 +208,7 @@
     },
     "settings": {
       "title": "Settings",
-      "text": "Settings has the theme and block size in Look and size, your language in General, and What you make and every plugin in Blocks and tools. Add, at the foot of the rail, adds more plugins to your set."
+      "text": "Settings has the theme and block size in Look and size, your language in General, and What you make and every plugin in Blocks and tools. Add, at the foot of the side panel, adds more plugins to your set."
     },
     "help": {
       "title": "Help",

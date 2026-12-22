@@ -1,4 +1,4 @@
-/* The slides' pictures of the window's big parts: the toolbar, the picker, Home, the rail and side panel, a tool
+/* The slides' pictures of the window's big parts: the toolbar, the picker, Home, the side panel, a tool
    window and Ask. Colours come only from theme variables. */
 
 /* A big title above a picture, like Home's and the picker's. */
@@ -79,12 +79,7 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
-/* The rail and the side panel, cut off where the window's edge would go on. */
-.tour-rail {
-  align-self: stretch;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--rbs-radius-panel);
-}
+/* The side panel, cut off where the window's edge would go on. */
 
 .tour-panel {
   align-self: stretch;

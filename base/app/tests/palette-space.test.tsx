@@ -45,7 +45,7 @@ test('the rail’s show button brings the side panel back, with focus on its hid
   expect(document.activeElement).toBe(
     within(paletteSpace()).getByRole('button', { name: 'Hide the side panel' }),
   );
-  expect(within(rail()).queryByRole('button', { name: 'Show the side panel' })).toBeNull();
+  expect(rail().dataset.closed).toBe('true');
 });
 
 test('a hidden side panel stays hidden the next time the window opens', async () => {
@@ -68,12 +68,14 @@ test('while the panel slides shut, its view keeps its width, so it slides out wh
   expect(slide?.style.width).toBe('300px');
 });
 
-test('the side panel’s header row names the view it shows, starting with the blocks', async () => {
-  await showWindow();
+test('choosing a palette in the rail moves the focus into the side panel, as the rail goes away', async () => {
+  await showWindow({ stored: { 'app.paletteBarClosed': true } });
+  const tools = within(rail()).getByRole('button', { name: 'Tools' });
+  tools.focus();
 
-  const header = paletteSpace().querySelector('.rbs-card-header');
-  expect(header?.firstElementChild?.classList.contains('rbs-icon-palettes')).toBe(true);
-  expect(within(paletteSpace()).getByRole('heading', { name: 'Blocks' })).toBeTruthy();
+  fireEvent.click(tools);
+
+  expect(paletteSpace().contains(document.activeElement)).toBe(true);
 });
 
 const MOUSE = { pointerId: 1, pointerType: 'mouse', button: 0 };

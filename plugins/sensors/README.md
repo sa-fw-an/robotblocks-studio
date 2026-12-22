@@ -20,7 +20,7 @@ Blocks that react to the world outside the program: the keyboard, the mouse on t
 
 - `stage`: the `stage.pointer` service for the mouse and clicks.
 - Optional `ensemble`: the `ensemble` service names a clicked turtle the way the ensemble blocks do.
-- Optional `turtle`: its `drivenStack` says which turtle the pixel blocks read under, so inside ensemble's `as-thread` it reads under the named turtle, and its `read` says where that turtle is now, even inside a note, whose moves the turtle's picture shows only later. Its `stackOfSprite` says which turtle the pointer is on. Without it, the pixel blocks read at home.
+- Optional `turtle`: its `drivenStack` says which turtle the pixel blocks read under, so inside ensemble's `as-thread` it reads under the named turtle, and its `read` says where that turtle is now, even inside a note, whose moves the turtle's picture shows only later. Its `stackOfSprite` says which turtle the pointer is on. Without it, the pixel blocks read at home and the turtle Starts never start.
 
 ## Services it gives
 

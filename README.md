@@ -1,36 +1,70 @@
 # RobotBlocks Studio
 
-A block-based app to make music and drawings in the browser: snap blocks together and press Play. The base is small and every feature is a plugin.
+A block-based app to make music and drawings in the browser: snap blocks together and press Play.
 
-The licence is AGPL-3.0-or-later (`LICENSE`). Where some example projects, translations and sounds come from is in `NOTICE.md`.
+Try it at <https://rbs.safwansayeed.in>. Nothing to install, and no account.
 
-## Start
+## What you can make
+
+- **Music:** notes, rhythms, chords, keys, meters and tunings, played by instruments, synths and drums, or by a sound you record.
+- **Drawings:** a turtle for each stack of blocks moves over the stage and draws, in time with the music.
+- **Programs and games:** loops, choices, variables, actions and broadcasts, with blocks that react to the keyboard, the mouse, the microphone and the camera.
+
+## What is in the app
+
+- **A quick start:** pick Starter, Music, Art or Studio, and its blocks and tools show first. There are 180 example projects, ten guided lessons, a tour, and a Guide in Help.
+- **Tools that make blocks for you:** Phrase maker, Rhythm maker, Music keyboard, Chord builder and more.
+- **Tools that show what a program does:** Live score draws it as sheet music while it plays. Code shows the blocks as JavaScript, which you can edit and turn back into blocks.
+- **Files:** open MIDI, ABC and MusicXML music. Save sound (WAV), video (MP4), pictures (PNG, SVG), sheet music (ABC, LilyPond, MusicXML), MIDI, or a web page that plays the project.
+- **Your work stays with you:** projects are kept in your browser. Save points keep older copies, and a deleted project can be restored for 30 days.
+- **For many people:** 27 languages, right to left too, with keyboard control, screen reader support, a high-contrast theme and a phone layout. You can install the app and use it offline.
+
+Two features need the optional server below: **Ask AI**, which gives hints, writes tunes and talks about your project, and **Planet**, for sharing projects with their history. The live app has no server of its own, so they are off there until you set a server address in Settings.
+
+## Run it on your computer
 
 You need Node 26 and pnpm 10.
 
 ```sh
-pnpm install     # also sets up the git hooks
-pnpm check       # format, types, lint and unit tests
-pnpm build       # builds the app into apps/studio/dist
-pnpm test:e2e    # opens the built app in Google Chrome, which must be installed
+pnpm install                         # also sets up the git hooks
+pnpm --filter @rbs/studio dev        # the app at http://localhost:5173, reloads as you edit
 ```
 
-Some plugins, like sharing projects, need the small local server in [server/](server/README.md). Start it with `pnpm server`. The app works without it.
+Or try the built app, as people get it:
 
-The live app is at <https://rbs.safwansayeed.in>. Each release puts a new version there.
+```sh
+pnpm build                           # builds into apps/studio/dist
+pnpm --filter @rbs/studio preview    # opens it at http://localhost:4173
+```
 
-## How we work
+To check a change:
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). The how-to pages are in the [handbook](handbook/README.md), and the code rules are in [AGENTS.md](AGENTS.md).
+```sh
+pnpm check       # format, types, lint and unit tests
+pnpm test:e2e    # browser tests: run pnpm build first; Google Chrome must be installed
+```
 
-Commit messages look like `type(scope): summary`, for example `feat(engine): add pause`.
+## The optional server
 
-| Part | Allowed |
-|---|---|
-| type | `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore` |
-| scope | a folder name in `apps/`, `base/` or `plugins/`, or `server`, `repo`, `docs`, `ci`, `deps` |
-| summary | 72 characters or fewer, small first letter, no full stop |
+Ask and Planet use a small server that runs on your computer. Everything else works without it.
 
-A git hook refuses a commit that breaks these rules.
+```sh
+cp server/.env.example server/.env   # once; fill in what you need
+pnpm server                          # at http://localhost:8787
+```
 
-Work goes into `develop` through pull requests. A release is a pull request from `develop` into `main`, and merging it puts the app online. CI checks every pull request. How it all fits: [handbook/ci-and-deploy.md](handbook/ci-and-deploy.md). Taking over the project: [handbook/hand-over.md](handbook/hand-over.md).
+Then type that address in **Settings › Online**. More in [server/README.md](server/README.md).
+
+## Read more
+
+The base is small and every feature is a plugin, one folder each in `plugins/`.
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): set up, make a change, commit.
+- [handbook/](handbook/README.md): one how-to page for each task, like adding a block.
+- [AGENTS.md](AGENTS.md): the rules every change follows.
+- [handbook/ci-and-deploy.md](handbook/ci-and-deploy.md): how a change gets online.
+- [handbook/hand-over.md](handbook/hand-over.md): taking over the project.
+
+## Licence
+
+AGPL-3.0-or-later ([LICENSE](LICENSE)). Where some example projects, translations, sounds and code come from is in [NOTICE.md](NOTICE.md).

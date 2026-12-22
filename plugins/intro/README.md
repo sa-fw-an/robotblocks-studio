@@ -55,8 +55,7 @@ up beside it. It has no blocks.
 
 ## Words
 
-English, Spanish and Arabic are written for this plugin, and most other languages have their own words
-too. Aymara, Guarani, Igbo and Quechua fall back to English.
+Every language has its own words in `text/`.
 
 ## Needs
 

@@ -75,8 +75,7 @@ type RowProps = {
   isOpen: boolean;
   tabKey: string | undefined;
   toggle: ToggleRow;
-  // A palette's row shows its colour, is drawn as a palette, not a heading, and names its palette, so the
-  // rail can tell which palette is in view.
+  // A palette's row shows its colour, and is drawn as a palette, not a heading.
   palette?: PaletteLook;
 };
 
@@ -89,7 +88,6 @@ function OpeningRow({ rowKey, level, words, isOpen, tabKey, toggle, palette }: R
       aria-level={level}
       aria-expanded={isOpen}
       data-key={rowKey}
-      data-palette={palette?.fullName}
       className={
         palette === undefined ? 'rbs-tree-row rbs-tree-heading' : 'rbs-tree-row rbs-tree-palette'
       }

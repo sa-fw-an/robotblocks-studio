@@ -5,7 +5,6 @@ import english from '../text/en.json' with { type: 'json' };
 import { makeFindText } from '../src/index';
 import type { PaletteGroup } from '../src/palette-list';
 import { FamilyRail } from '../src/window/rail/FamilyRail';
-import type { SidePanelView } from '../src/window/rail/side-panel-view';
 
 afterEach(cleanup);
 
@@ -43,23 +42,23 @@ const GROUPS: PaletteGroup[] = [
 
 type Shown = {
   chosen: string[];
-  toggled: SidePanelView[];
-  shown: number;
+  toolsShown: number;
+  panelShown: number;
 };
 
-function showRail(options: { isOpen?: boolean; view?: SidePanelView; current?: string } = {}) {
-  const noted: Shown = { chosen: [], toggled: [], shown: 0 };
+function showRail(options: { isHidden?: boolean } = {}) {
+  const noted: Shown = { chosen: [], toolsShown: 0, panelShown: 0 };
   render(
     <FamilyRail
       groups={GROUPS}
-      currentPalette={options.current}
-      view={options.view ?? 'blocks'}
-      isOpen={options.isOpen ?? true}
+      isHidden={options.isHidden ?? false}
       findText={findText}
       choosePalette={(palette) => noted.chosen.push(palette)}
-      toggleView={(view) => noted.toggled.push(view)}
+      showTools={() => {
+        noted.toolsShown += 1;
+      }}
       showPanel={() => {
-        noted.shown += 1;
+        noted.panelShown += 1;
       }}
       addButton={<button type="button">{findText('window.rail.add')}</button>}
     />,
@@ -94,35 +93,27 @@ test('pressing a palette asks the side panel to show it', () => {
   expect(noted.chosen).toEqual(['sea.waves']);
 });
 
-test('the palette at the top of the side panel is marked as the current one', () => {
-  showRail({ current: 'toy.sums' });
-
-  expect(screen.getByRole('button', { name: 'Sums' }).getAttribute('aria-current')).toBe('true');
-  expect(screen.getByRole('button', { name: 'Moves' }).hasAttribute('aria-current')).toBe(false);
-});
-
-test('Tools and Add sit at the foot of the rail, and Tools is pressed while the panel shows it', () => {
-  const noted = showRail({ view: 'tools' });
+test('Tools and Add sit at the foot of the rail, and Tools asks for the tools list', () => {
+  const noted = showRail();
   const buttons = within(rail()).getAllByRole('button');
 
   expect(buttons.slice(-2).map((button) => button.textContent)).toEqual(['Tools', 'Add']);
-  expect(screen.getByRole('button', { name: 'Tools' }).getAttribute('aria-pressed')).toBe('true');
   fireEvent.click(screen.getByRole('button', { name: 'Tools' }));
-  expect(noted.toggled).toEqual(['tools']);
+  expect(noted.toolsShown).toBe(1);
 });
 
-test('while the side panel is hidden, a button at the top of the rail shows it again', () => {
-  const noted = showRail({ isOpen: false, view: 'tools' });
+test('a button at the top of the rail shows the side panel again', () => {
+  const noted = showRail();
 
   const showButton = screen.getByRole('button', { name: 'Show the side panel' });
   expect(within(rail()).getAllByRole('button')[0]).toBe(showButton);
-  expect(screen.getByRole('button', { name: 'Tools' }).getAttribute('aria-pressed')).toBe('false');
   fireEvent.click(showButton);
-  expect(noted.shown).toBe(1);
+  expect(noted.panelShown).toBe(1);
 });
 
-test('while the side panel shows, the rail has no show button', () => {
-  showRail();
+test('a hidden rail is out of sight and no longer a space F6 goes to', () => {
+  showRail({ isHidden: true });
 
-  expect(screen.queryByRole('button', { name: 'Show the side panel' })).toBeNull();
+  expect(rail().dataset.closed).toBe('true');
+  expect(rail().hasAttribute('data-space')).toBe(false);
 });

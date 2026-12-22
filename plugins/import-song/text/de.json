@@ -14,7 +14,7 @@
   "notReadable": "Diese Datei konnte nicht gelesen werden.",
   "noNotes": "Dieses Lied hat keine Noten.",
   "manyBlocks": "Die gewählten Stimmen ergeben {count} Blöcke, mehr als {limit}. Ein so großes Projekt kann langsam sein, vielleicht willst du weniger Stimmen hinzufügen.",
-  "howItReads": "MIDI-Noten rücken auf die nächste 1/16-Note oder Triole. Wie laut jede Note ist, Vorschläge und andere Verzierungen werden weggelassen.",
+  "howItReads": "In einer von Hand gespielten MIDI-Datei rücken die Noten auf die nächste 1/16-Note oder Triole. Tonhöhenbeugungen, Triller und andere Verzierungen werden weggelassen.",
   "tune": "Melodie",
   "tuneNumber": "Melodie {number}",
   "parts": "Stimmen",

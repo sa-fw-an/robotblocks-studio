@@ -3,7 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { openAppAtPicker, presetPicker } from './app-page';
 import { bottomBar, showView } from './phone-page';
 import { middleOf } from './pointer-page';
-import { railToolsButton } from './tool-page';
+import { toolsTab } from './tool-page';
 import type { Point } from './pointer-page';
 
 /** A tablet held sideways: big enough that tool windows float instead of filling the screen. */
@@ -26,15 +26,14 @@ export async function openAppByTouch(page: Page, preset: string): Promise<void> 
   await expect(tour).toHaveCount(0);
 }
 
-// The tools list with a finger: on a phone in the bottom bar's Tools tab, elsewhere in the side panel, which the
-// rail's Tools button shows. Pressing that button again would hide the list, so it is tapped only when hidden.
+// The tools list with a finger: on a phone in the bottom bar's Tools tab, elsewhere in the side
+// panel's Tools tab.
 async function tapOpenToolsList(page: Page): Promise<Locator> {
   if ((await bottomBar(page).count()) > 0) {
     await showView(page, 'Tools');
     return page.getByRole('complementary', { name: 'Tools', exact: true });
   }
-  const toolsButton = railToolsButton(page);
-  if ((await toolsButton.getAttribute('aria-pressed')) !== 'true') await toolsButton.tap();
+  await toolsTab(page).tap();
   return page.getByRole('region', { name: 'Side panel' });
 }
 

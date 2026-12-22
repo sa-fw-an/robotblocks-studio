@@ -9,7 +9,7 @@
 | `apps/studio/` | The app itself: it starts the base, loads the plugins and builds the web page. |
 | `presets/` | Ready-made sets of plugins, like Music or Art. Plain JSON. |
 | `scripts/` | Repo tools: the lint checks and `pnpm new-plugin`. |
-| `server/` | The optional local server for plugins that need one. Node with Express and a few other libraries. See its [README](../server/README.md). |
+| `server/` | The optional local server for plugins that need one. Node with Express and a few other libraries: asking an AI, and sharing projects on Planet. See its [README](../server/README.md). |
 
 ## The base: five layers
 
@@ -34,7 +34,7 @@ A plugin is one folder that adds one feature. The two files every plugin has:
 | `plugin.ts` | The label: name, version, what it needs. Plain data. The app reads it even when the plugin is off. |
 | `main.ts` | The contents: blocks, palettes, settings, tools, and a `start` function. Loaded only when the plugin is on. |
 
-The app finds every plugin by itself. You never add your plugin to a list.
+The app finds every plugin by itself. The one list that names them all is the Studio preset, `presets/studio.json`.
 
 ## How plugins talk
 

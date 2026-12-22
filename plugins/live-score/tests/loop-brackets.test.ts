@@ -27,7 +27,8 @@ function noteOf(block: string, index: number) {
 
 function emptyThread(): LiveThread {
   const thread = { id: 1, name: '', stack: 's1', notes: [], moves: [], passes: [], loopEnds: [] };
-  return { ...thread, bars: FIRST_BAR_COUNT };
+  const meter = { beatsPerBar: 4, beatValue: makeFraction(1, 4) };
+  return { ...thread, bars: FIRST_BAR_COUNT, meter };
 }
 
 function hear(thread: LiveThread, heard: Heard): void {

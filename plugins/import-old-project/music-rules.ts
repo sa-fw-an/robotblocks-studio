@@ -22,6 +22,11 @@ export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   sixtyfourthNote: { name: 'music.rhythm', fixed: { count: 1, value: '1/64' } },
   // Unlike the older rhythm, rhythm2 gives a note value, like 1/8.
   rhythm2: { name: 'music.rhythm', slots: ['count', 'value'] },
+  // The old palette's triplet, quintuplet and septuplet blocks are saved as this one, with their count.
+  stuplet: { name: 'music.simple-tuplet', slots: ['count', 'value'] },
+  // Unlike tuplet2, tuplet4 gives the one note value all its notes fit into.
+  tuplet4: { name: 'music.tuplet', slots: ['value'], mouths: ['do'] },
+  skipnotes: { name: 'music.skip-notes', slots: ['every'], mouths: ['do'] },
   rhythmicdot2: { name: 'music.dot', slots: ['dots'], mouths: ['do'] },
   rhythmicdot: { name: 'music.dot', mouths: ['do'], fixed: { dots: 1 } },
   tie: { name: 'music.tie', mouths: ['do'] },

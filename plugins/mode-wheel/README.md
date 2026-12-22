@@ -40,7 +40,7 @@ inside it are the same.
   and **Undo**. The ⋯ menu holds **Clear**, **Save as .scl file**, **Save as .json file** and
   **Import a .scl or .json file**, the same words as the Temperament tool's. The wheel sits beside its controls when the window is wide, and above
   them, smaller, when it is narrow. The status line names the mode, how many notes it has, and the
-  semitones between them, like `2 2 1 2 2 2 1`. In the tools list it is under Pitch and scales, in
+  steps between them, like `2 2 1 2 2 2 1`. In the tools list it is under Pitch and scales, in
   the tone blocks' colour; steps in the mode take that colour on the wheel too.
 - Chips pick the six modes most used (major, minor, dorian, mixolydian and the two pentatonics);
   **Load a mode** lists the named modes, from music's `music.modes` service, in the order

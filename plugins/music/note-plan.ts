@@ -1,6 +1,6 @@
 import { addFractions, makeFraction, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { barAt, beatOfBar } from './bar-place';
+import { barAt, beatOfBar, countStartOf } from './bar-place';
 import { findHelperStarts } from './beat-hooks';
 import { followTempoEdits } from './follow-tempo';
 import { notationOf } from './note-notation';
@@ -151,8 +151,9 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
   const start = secondsAt(stretch, before);
   const end = secondsAt(stretch, after);
   const meter = meterOf(player.settings, thread);
-  thread.beat = beatOfBar(before, thread.pickup, meter);
-  thread.bar = barAt(before, thread.pickup, meter);
+  const countStart = countStartOf(thread);
+  thread.beat = beatOfBar(before, countStart, meter);
+  thread.bar = barAt(before, countStart, meter);
   return {
     ...soundsOf(player, thread, built, bpm),
     neighbour: neighbourOf(thread, built, bpm),

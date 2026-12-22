@@ -331,6 +331,7 @@
     .rbs-settings-page-header,
     .rbs-tool-header,
     .rbs-card-header,
+    .rbs-side-panel-header,
     .rbs-tree-tools
   )
   :is(.rbs-icon-button, .rbs-square-button)[data-tip]::after {

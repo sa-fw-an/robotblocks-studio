@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StartStack } from './block-pictures';
-import { AskPicture, RailAndPanel, ToolsPicture } from './panel-pictures';
+import { AskPicture, SidePanelPicture, ToolsPicture } from './panel-pictures';
 import { StackAndStage, StageAndTray, StageButtons, StageWithTurtle } from './stage-pictures';
 import type { StageLook } from './stage-pictures';
 import { HomePicture, PickerCards, PlanetAndLessons } from './start-pictures';
@@ -26,7 +26,7 @@ const PICTURES = {
   home: ({ find }: PictureParts) => <HomePicture find={find} />,
   toolbar: ({ find }: PictureParts) => <ToolbarPicture find={find} />,
   projectMenu: ({ find }: PictureParts) => <ProjectMenuPicture find={find} />,
-  palettes: ({ find }: PictureParts) => <RailAndPanel find={find} />,
+  palettes: ({ find }: PictureParts) => <SidePanelPicture find={find} />,
   blockMenu: ({ find }: PictureParts) => <BlockMenu find={find} />,
   delete: ({ find }: PictureParts) => <BlockMenu find={find} lit="delete" />,
   workspace: ({ find }: PictureParts) => <WorkspacePicture find={find} />,
