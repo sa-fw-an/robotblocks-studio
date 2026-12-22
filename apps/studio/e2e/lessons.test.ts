@@ -30,7 +30,6 @@ test('the Explorer Journal keeps a new note after a reload', async ({ page }) =>
   await waitForStoredSettings(page);
 
   await page.reload();
-  await page.locator('.rbs-home .rbs-home-top button').click();
   tool = await showTool(page, 'Lessons');
   await tool.getByRole('button', { name: 'Explorer Journal' }).click();
 
