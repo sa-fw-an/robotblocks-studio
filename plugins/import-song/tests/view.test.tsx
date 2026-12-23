@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { makeFraction } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import type { SongsRead } from '../services';
 import { chooseFile, quarterNotes, showImport } from './show-import';
@@ -78,6 +79,33 @@ test('a song with no notes says so, and lists no parts', async () => {
   await chooseFile('song.fake', 'silent');
 
   expect(screen.getByRole('status').textContent).toBe('That song has no notes.');
+  expect(screen.queryByRole('table')).toBeNull();
+});
+
+test('a song with too many different odd note lengths is said kindly, and lists no parts', async () => {
+  const isPrime = (number: number) =>
+    Array.from({ length: number - 2 }, (_unused, index) => index + 2).every(
+      (by) => number % by > 0,
+    );
+  const primes = Array.from({ length: 996 }, (_unused, index) => index + 2).filter(isPrime);
+  const notes = primes.map((bottom) => ({
+    start: makeFraction(0, 1),
+    length: makeFraction(1, bottom),
+    key: 60,
+  }));
+  const odd: SongsRead = {
+    songs: [
+      {
+        title: '',
+        song: { changes: [], parts: [{ name: '', instrument: '', isDrums: false, notes }] },
+      },
+    ],
+  };
+  await showImport({ odd });
+
+  await chooseFile('song.fake', 'odd');
+
+  expect(screen.getByRole('status').textContent).toBe('That file could not be read.');
   expect(screen.queryByRole('table')).toBeNull();
 });
 

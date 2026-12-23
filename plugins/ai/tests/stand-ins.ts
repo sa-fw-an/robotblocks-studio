@@ -77,7 +77,7 @@ const ABC_READER: SongReader = {
 function importSongKeeping(addedSongs: ImportedSong[]): PluginContents {
   const service: Pick<ImportSongService, 'listReaders' | 'addSong'> = {
     listReaders: () => [ABC_READER],
-    addSong: (song) => addedSongs.push(song),
+    addSong: (song) => addedSongs.push(song) > 0,
   };
   return {
     start: (api) => {
