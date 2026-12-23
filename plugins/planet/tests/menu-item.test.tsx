@@ -2,7 +2,7 @@
 import { cleanup, render } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { FeatureCheck } from '../../server-check/services';
-import type { PieceButtonState } from '@rbs/plugin-api';
+import type { PieceButtonState, ServerConnection } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { findPlanet } from '../planet-state';
 import contents from '../main';
@@ -17,10 +17,15 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-async function watchWith(check: FeatureCheck): Promise<PieceButtonState[]> {
+async function watchWith(
+  check: FeatureCheck,
+  connection: ServerConnection = { kind: 'off' },
+): Promise<PieceButtonState[]> {
   const kernel = await startPlanet(check);
   const shown: PieceButtonState[] = [];
-  const stop = watchPlanet(kernel.apiFor('planet'), (state) => shown.push(state));
+  const api = kernel.apiFor('planet');
+  const server = { ...api.server, connection: () => connection };
+  const stop = watchPlanet({ ...api, server }, (state) => shown.push(state));
   await vi.waitFor(() => {
     expect(shown.length).toBeGreaterThan(1);
   });
@@ -28,14 +33,17 @@ async function watchWith(check: FeatureCheck): Promise<PieceButtonState[]> {
   return shown;
 }
 
-test('Planet… is hidden while no server address is set', async () => {
-  expect((await watchWith({ isOn: false, reason: 'noAddress' })).at(-1)).toEqual({
-    kind: 'hidden',
-  });
-});
+test.each(['noAddress', 'noAnswer', 'featureOff'] as const)(
+  'Planet… is hidden when the server never offered it: %s',
+  async (reason) => {
+    expect((await watchWith({ isOn: false, reason })).at(-1)).toEqual({ kind: 'hidden' });
+  },
+);
 
-test('Planet… is greyed, saying why, while the server does not answer', async () => {
-  expect((await watchWith({ isOn: false, reason: 'noAnswer' })).at(-1)).toEqual({
+test('Planet… is greyed, saying why, when the server offered it and went away', async () => {
+  const lost: ServerConnection = { kind: 'lost', features: ['planet'] };
+
+  expect((await watchWith({ isOn: false, reason: 'noAnswer' }, lost)).at(-1)).toEqual({
     kind: 'greyed',
     why: 'off because noAnswer',
   });

@@ -90,7 +90,10 @@ test('while the connection is still opening, the server is asked once at /health
 
 test('a server that does not answer turns the feature off', async () => {
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
-  const check = await startServerCheck('http://localhost:8787', makeConnection({ kind: 'lost' }));
+  const check = await startServerCheck(
+    'http://localhost:8787',
+    makeConnection({ kind: 'lost', features: [] }),
+  );
 
   expect(await check.checkFeature('ai')).toEqual({ isOn: false, reason: 'noAnswer' });
 });
@@ -110,7 +113,7 @@ test('watchFeature shows each change of the connection, and asks the server noth
   check.watchFeature('ai', (found) => shown.push(found));
 
   connection.change({ kind: 'connected', features: ['ai'] });
-  connection.change({ kind: 'lost' });
+  connection.change({ kind: 'lost', features: [] });
 
   expect(shown).toEqual([
     { isOn: true, address: 'http://localhost:8787' },

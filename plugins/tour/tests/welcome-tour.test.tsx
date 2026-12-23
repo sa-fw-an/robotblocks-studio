@@ -64,5 +64,5 @@ test('the tour button opens all the slides in place of the welcome', async () =>
 
   fireEvent.click(startButton());
 
-  expect(slidesWindow().textContent).toContain(`1/${listSlides(false).length}`);
+  expect(slidesWindow().textContent).toContain(`1/${listSlides([]).length}`);
 });

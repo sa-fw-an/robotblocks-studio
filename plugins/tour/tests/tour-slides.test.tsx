@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import type { ServerConnection } from '@rbs/plugin-api';
 import { listSlides, SLIDES } from '../slides';
 import english from '../text/en.json' with { type: 'json' };
 import { addTarget, showTourButton, slidesWindow, startButton } from './show-tour';
@@ -12,7 +13,7 @@ afterEach(() => {
 });
 
 // The stand-in base has no server.
-const LAST = listSlides(false).length;
+const LAST = listSlides([]).length;
 
 function liveWords(): string {
   return slidesWindow().querySelector('[aria-live="polite"]')?.textContent ?? '';
@@ -100,31 +101,32 @@ test('every slide has a title and words in English', () => {
   }
 });
 
-test('without a server the slides about Ask and Planet are left out, and with one they show', () => {
-  const names = (hasServer: boolean) => listSlides(hasServer).map((slide) => slide.name);
+test('a slide about a server feature shows only while the server offers it', () => {
+  const names = (offered: string[]) => listSlides(offered).map((slide) => slide.name);
 
-  expect(names(true)).toEqual(expect.arrayContaining(['ask', 'planet', 'lessons']));
-  expect(names(false)).toContain('lessons');
-  expect(names(false)).not.toContain('ask');
-  expect(names(false)).not.toContain('planet');
+  expect(names(['ai', 'planet'])).toEqual(expect.arrayContaining(['ask', 'planet', 'lessons']));
+  expect(names([])).toContain('lessons');
+  expect(names([])).not.toContain('ask');
+  expect(names(['ai'])).toContain('ask');
+  expect(names(['ai'])).not.toContain('planet');
 });
 
-test('with a server set, the open tour counts the slides about it too', async () => {
-  await showTourButton({ connection: () => ({ kind: 'lost' }) });
+test('with a server that offers everything, the open tour counts the slides about it too', async () => {
+  await showTourButton({ connection: () => ({ kind: 'connected', features: ['ai', 'planet'] }) });
 
   fireEvent.click(startButton());
 
   expect(slidesWindow().textContent).toContain(`1/${SLIDES.length}`);
 });
 
-test('the slides stay the same after "Show me", even if a server address was set meanwhile', async () => {
-  let kind: 'off' | 'lost' = 'off';
+test('the slides stay the same after "Show me", even if the server connected meanwhile', async () => {
+  let connection: ServerConnection = { kind: 'off' };
   addTarget('palette.bar', { x: 10, y: 10, width: 40, height: 40 });
-  await showTourButton({ connection: () => ({ kind }) });
+  await showTourButton({ connection: () => connection });
   fireEvent.click(startButton());
   fireEvent.click(screen.getByRole('button', { name: english.showAround }));
 
-  kind = 'lost';
+  connection = { kind: 'connected', features: ['ai', 'planet'] };
   fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
 
   expect(slidesWindow().textContent).toContain(`1/${LAST}`);

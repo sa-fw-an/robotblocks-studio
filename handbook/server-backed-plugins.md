@@ -52,11 +52,11 @@ The built app's security rules (its Content Security Policy, in `apps/studio/che
 
 So a plain `http://` address on another computer, typed in Settings, is blocked by the page. Use `https://`, or build the app with that address. The dev server (`pnpm --filter @rbs/studio dev`) has no such rules, so try a change in a build too.
 
-## Hidden while no server address is set
+## Hidden until the server offers it
 
-Give your plugin `serverFeature: 'share'` in `plugin.ts`. While no server address is set, the window then hides its toolbar buttons, Home tiles, tools, blocks in the palettes, and its switch in Settings, More blocks and More tools. They show as soon as an address is set (`base/app/src/window/hidden-plugins.ts`). A project that already has your blocks still shows them. A piece with no `act` still draws, so it can open a dialog that says a server is needed.
+Give your plugin `serverFeature: 'share'` in `plugin.ts`. Until the server says it has that feature, the window hides its toolbar buttons, Home tiles, tools, blocks in the palettes, and its switch in Settings, More blocks and More tools. So nothing shows with no server address, with a server that never answers, or with the feature off in `server/.env`. All of it shows as soon as the server's hello lists the feature (`base/app/src/window/hidden-plugins.ts`). A project that already has your blocks still shows them. A piece with no `act` still draws, so it can open a dialog that says a server is needed.
 
-A server that is set but does not answer hides nothing: your plugin says why, as below.
+A server that offered the feature and then goes away hides nothing, so a chat or a page in use stays: your plugin says why, as below. `offeredFeatures(api.server.connection())` gives the same list to a plugin that needs it, like the tour.
 
 ## Switch off when there is no server
 
