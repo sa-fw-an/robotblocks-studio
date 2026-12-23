@@ -6,7 +6,7 @@ const NOT_FOUND = 404;
 // GitHub replaces a file only when told the sha of the one it replaces; a new file has none.
 async function findThumbnailSha(repoName: string): Promise<string | undefined> {
   try {
-    return (await getGitHost().getFile(repoName, 'thumbnail.png')).sha;
+    return await getGitHost().getFileSha(repoName, 'thumbnail.png');
   } catch (error) {
     if (statusOf(error) === NOT_FOUND) return undefined;
     throw error;
