@@ -76,10 +76,11 @@ export function readVoiceField(value: string): VoiceField {
   const match = NAME.exec(value);
   const name = (match?.[1] ?? match?.[2] ?? '').trim();
   const words = value.replace(QUOTED, ' ').trim().split(/\s+/);
-  const isDrums = readIsDrums(words);
+  // The first word is the voice's own name, even when it is a clef's, like `V:bass`.
+  const isDrums = readIsDrums(words.slice(1));
   // Our exporter writes a percussion line as a voice with one staff line.
   const isOneLineStaff = words.includes('stafflines=1');
-  const octaveShift = readOctaveShift(words);
+  const octaveShift = readOctaveShift(words.slice(1));
   return {
     id: words[0] ?? '',
     name,

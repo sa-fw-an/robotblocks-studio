@@ -78,7 +78,7 @@ The file is read as UTF-8 text, without any library.
 - **Fields in the music**, on their own line or inline like `[K:D]`, `[M:3/4]`, `[L:1/16]` and
   `[Q:1/4=60]`, change the key, meter, unit and tempo from their place on. Tempo, meter and key
   changes from every voice hold for the whole song.
-- **Octave clefs:** a voice or key with `clef=treble-8` or `clef=bass-8` sounds each note an
+- **Octave clefs:** a voice or key with `clef=treble-8` or `clef=bass-8` (`clef=` may be left out) sounds each note an
   octave lower than written, and `+8` an octave higher, until a key field names another clef.
 - **Drums:** a voice or key with `clef=perc` (or `perc`) is a drum part. Each note is a kit sound
   by its place on the staff, by the standard drum key the sheet music exporters write (F4 kick,
