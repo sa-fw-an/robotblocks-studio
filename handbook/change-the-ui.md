@@ -388,7 +388,7 @@ The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks page
 
 ## Dialogs and notices
 
-- A dialog: use `DialogBox` from `@rbs/plugin-api`.
+- A dialog: use `DialogBox` from `@rbs/plugin-api`. `closeWords` gives it an X beside the title.
 - `DialogBox` leaves the window behind it working, so Stop still takes a press while a question waits.
 - In the base, Settings and every `WindowDialog` (About, Keyboard shortcuts, My projects, Examples, Guide) block the window behind them: no presses, scrolling, Tab or shortcuts until they close. A new one gets this from `WindowCover` (`base/app/src/window/WindowCover.tsx`).
 - Tool windows never block: people use them beside the blocks.
