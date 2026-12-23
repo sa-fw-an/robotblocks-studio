@@ -103,7 +103,6 @@ const SENSORS_MEDIA_RULES: Record<string, BlockRule> = {
   stopplayback: { name: 'media.stop-sound-file' },
 };
 
-/** The data, ensemble, program, tool, sensor and media blocks that become ours by a plain rule, by old block name. */
 // The blocks that save the drawing or the music to a file while running. Each takes its file name.
 const SAVE_RULES: Record<string, BlockRule> = {
   savesvg: { name: 'export-svg.save-svg', slots: ['file'] },
@@ -121,6 +120,7 @@ const WEB_RULES: Record<string, BlockRule> = {
   openpalette: { name: 'web-links.open-palette', slots: ['palette'] },
 };
 
+/** The data, ensemble, program, tool, sensor and media blocks that become ours by a plain rule, by old block name. */
 export const MORE_RULES: Readonly<Record<string, BlockRule>> = {
   ...DATA_RULES,
   ...ENSEMBLE_RULES,
