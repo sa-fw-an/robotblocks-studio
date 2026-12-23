@@ -7,6 +7,7 @@ import type { Config } from './config.ts';
 import { corsHeaders, mayChange } from './cors.ts';
 import { NOT_FOUND, statusOfError, writeJson } from './json.ts';
 import type { Reply } from './json.ts';
+import { limitOpenCalls } from './open-calls.ts';
 import { MANY_PARTS, readJson } from './read-body.ts';
 import { findHandler } from './routes.ts';
 import type { Feature, Handler, RouteRequest, RouterFeature, Routes } from './routes.ts';
@@ -186,6 +187,7 @@ export function makeServer(config: Config, features: readonly (Feature | RouterF
   // Behind a trusted proxy, Express reads the caller's address the same way callerAddressOf does.
   app.set('trust proxy', config.trustsProxy ? 1 : false);
   app.use(checkCaller(config.allowedOrigins));
+  app.use(limitOpenCalls());
   app.use(guardBodies());
   app.get('/events', makeEventsRoute(featuresOn));
   app.use(answerOwnRoutes(routes, config.trustsProxy));
