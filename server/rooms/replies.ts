@@ -1,6 +1,7 @@
 import type { Reply } from '../json.ts';
 
 export const DONE: Reply = { status: 200, body: {} };
+export const NO_CONTENT: Reply = { status: 204, body: null };
 export const BAD_REQUEST: Reply = { status: 400, body: { error: 'bad-request' } };
 export const FORBIDDEN: Reply = { status: 403, body: { error: 'forbidden' } };
 export const NO_ROOM: Reply = { status: 404, body: { error: 'no-room' } };

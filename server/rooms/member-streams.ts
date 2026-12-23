@@ -1,5 +1,6 @@
 import type { ServerResponse } from 'node:http';
 import { eventText, PING_EVERY_MS } from '../routes/events.ts';
+import { sendPlaces } from './places.ts';
 import { MOST_STREAMS_A_MEMBER } from './room-limits.ts';
 import type { Member, MemberStream, Room } from './room-types.ts';
 import { canWrite, closeStream, write } from './stream-writes.ts';
@@ -59,10 +60,12 @@ export function openStream(
   response: ServerResponse,
   options: { after: number; now: () => number },
 ): void {
+  const others = [...room.members.values()].filter((other) => other !== member);
   const stream: MemberStream = {
     response,
     sentSeq: options.after,
     sentMembersEvent: '',
+    movedMembers: new Set(others.filter(({ place }) => place !== null).map(({ id }) => id)),
     isBlocked: false,
     wasBlockedAtLastPing: false,
   };
@@ -76,6 +79,7 @@ export function openStream(
     stream.isBlocked = false;
     stream.wasBlockedAtLastPing = false;
     sendWaiting(room, stream);
+    sendPlaces(room, stream);
   });
   response.on('close', () => {
     clearInterval(pinger);
@@ -84,6 +88,7 @@ export function openStream(
   });
   response.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' });
   sendWaiting(room, stream);
+  sendPlaces(room, stream);
 }
 
 /** Tells a member's streams that it is over for them, and closes them. */

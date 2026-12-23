@@ -7,6 +7,7 @@ import { makeRateLimit } from '../rate-limit.ts';
 import type { RateRule } from '../rate-limit.ts';
 import { addAsset, readAsset } from './assets.ts';
 import { openStream } from './member-streams.ts';
+import { savePlace } from './places.ts';
 import { makeRefusals } from './refusals.ts';
 import type { Refusals } from './refusals.ts';
 import { BAD_REQUEST, DONE, FORBIDDEN, NO_ROOM, TOO_BIG, TOO_MANY } from './replies.ts';
@@ -77,6 +78,7 @@ function addMemberRoutes(router: Router, rooms: Rooms, gate: MemberGate) {
     saveSnapshot(rooms, room, body),
   );
   addRoute('assets', ASSET_BODY_BYTES, (room, _member, body) => addAsset(rooms, room, body));
+  addRoute('place', SMALL_BODY_BYTES, savePlace);
   addRoute('leave', SMALL_BODY_BYTES, (room, member) => {
     removeMember(rooms, room, member);
     return DONE;

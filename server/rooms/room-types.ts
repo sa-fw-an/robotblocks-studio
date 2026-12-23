@@ -10,16 +10,22 @@ export type MemberStream = {
   sentSeq: number;
   // The last list of members sent, to send only a changed one.
   sentMembersEvent: string;
+  // The ids of members whose newest place this stream has not had.
+  movedMembers: Set<string>;
   // True while the reader has not yet taken what was written: nothing more is written until it has.
   isBlocked: boolean;
   wasBlockedAtLastPing: boolean;
 };
+
+/** Where a member is: their pointer in the workspace, and the ids of the blocks they selected. */
+export type Place = { x: number; y: number; blocks: string[] };
 
 /** One person in a room. `id` is public; `key` is their secret and is never sent to others. */
 export type Member = {
   id: string;
   key: string;
   name: string;
+  place: Place | null;
   streams: Set<MemberStream>;
   // When they joined, last called, or last had a stream close.
   quietSince: number;
@@ -40,6 +46,9 @@ export type Room = {
   maker: Maker;
   members: Map<string, Member>;
   membersEvent: string;
+  // True for a moment after places were sent; `hasGatheredPlaces` tells that someone moved during it.
+  isGatheringPlaces: boolean;
+  hasGatheredPlaces: boolean;
   history: StepHistory;
   // The newest snapshot of the project, as the text of its project.json, and the number of its last step.
   project: Buffer;

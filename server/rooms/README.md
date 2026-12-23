@@ -14,6 +14,10 @@ It is on when `ROOMS=on` in `server/.env`. There are no accounts: whoever has th
 
 The order of steps is adapted from ProseMirror's collaborative editing server: see [NOTICE.md](../../NOTICE.md).
 
+## Where people are
+
+A member's `place` is their pointer in the workspace and the blocks they selected. Only the newest is kept, with no number and no history. The first change goes out at once; what changes in the next 100 ms goes out together. A stream whose reader is slow is sent no places until it has caught up, and then only the newest.
+
 ## Routes
 
 Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives back a `member` id, which others see, and a `key`, which is that member's secret. Every other call needs both.
@@ -26,6 +30,7 @@ Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives 
 | `POST /:room/steps` | Body: `after`, `steps` (a list of `{ id, step }`). Numbers all of them or none: `{ seq }`. An empty list changes nothing: the app sends one to ask whether its place in the room is still good. |
 | `POST /:room/snapshot` | Body: `seq`, `project`. Accepted from any member, and the server can't tell whether it is right. |
 | `POST /:room/leave` | Leaves the room. |
+| `POST /:room/place` | Body: `place`, which is `{ x, y, blocks }` or `null` for nowhere. Answers 204, with no body. |
 | `POST /:room/assets` | Body: `hash` (the SHA-256 of the bytes, in hex, as the app names a project's files), `data` (base64). Keeps a sound or picture. |
 | `GET /:room/assets/:hash?member=&key=` | `{ data }`, or 404 `not-found` when nobody has sent it. |
 
@@ -33,6 +38,7 @@ Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives 
 |---|---|
 | `step` `{ seq, from, id, step }` | A step, also to the member who made it. |
 | `members` `{ members: [{ member, name }] }` | At the start and on each change, oldest member first. |
+| `places` `{ places: { [member]: place } }` | At the start with every place there is, then those that changed. `null` for someone who left or is nowhere. |
 | `restart` `{}` | The steps after `after` are no longer kept: join again. The stream ends. |
 | `ended` `{}` | The member has left the room. The stream ends. |
 | `ping` `{}` | Every 25 seconds. |
@@ -65,6 +71,7 @@ Each is a named number in `room-limits.ts`. The main ones:
 | Joins by one caller | 60 a minute |
 | Refused calls by one caller: wrong keys and broken bodies | 100 a minute, then 429 before the body is read |
 | Calls by one member | 300 in 10 seconds |
+| Blocks in a place | 20, with ids of 64 characters |
 | Open streams of one member | 2: a third closes the oldest |
 
 The limits for the whole server are settings, in [.env.example](../.env.example): `ROOMS_MOST_ROOMS`, `ROOMS_PROJECTS_MB` and `ROOMS_ASSETS_MB`.
@@ -98,6 +105,7 @@ To run more than one process, all calls for one room must reach the same process
 | `step-history.ts` | The list of numbered steps of one room. |
 | `member-streams.ts`, `stream-writes.ts` | The event streams of members, and writing to one. |
 | `codes.ts` | Making ids and secrets, and comparing keys. |
+| `places.ts` | Where members are. |
 | `assets.ts` | The sounds and pictures. |
 | `memory.ts` | Counting the memory rooms use, in all and for each caller who made some. |
 | `refusals.ts` | Counting the calls refused to each caller. |

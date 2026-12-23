@@ -12,6 +12,10 @@ export const MOST_NAME_CHARS = 40;
 // Long enough for any step id.
 export const MOST_ID_CHARS = 100;
 
+export const MOST_PLACE_BLOCKS = 20;
+export const MOST_BLOCK_ID_CHARS = 64;
+export const PLACES_EVERY_MS = 100;
+
 export const MOST_STEPS_A_CALL = 50;
 export const MOST_STEP_BYTES = MEGABYTE;
 // Far deeper than any real step, and shallow enough that no reader runs out of stack.
