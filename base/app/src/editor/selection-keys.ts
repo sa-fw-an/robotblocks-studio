@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
+import { commandLetter } from '../command-letter';
 import { isTyping } from '../window/window-keys';
 import type { BlockEditor } from './block-editor';
 import { listSelectedTops, selectAll } from './selection';
@@ -33,7 +34,7 @@ const PLAIN_KEYS: Record<string, SelectionAction> = {
 
 function readSelectionKey(event: KeyboardEvent): SelectionAction | 'all' | undefined {
   if (event.altKey) return undefined;
-  if (event.ctrlKey || event.metaKey) return COMMAND_KEYS[event.key.toLowerCase()];
+  if (event.ctrlKey || event.metaKey) return COMMAND_KEYS[commandLetter(event)];
   return PLAIN_KEYS[event.key];
 }
 
