@@ -13,6 +13,7 @@ import { pullOutBeside } from './pull-out';
 import type { MovingBlocks } from './moving-blocks';
 import { findSpots } from './spots';
 import { stackToMoving, templateToMoving } from './template-blocks';
+import { focusPaletteTree } from './view-keys';
 import { toWorld } from './workspace-view';
 
 // "New stack here" sits this far to the right of the stack it is beside.
@@ -88,9 +89,7 @@ function makeEditorActions(editor: BlockEditor): EditorActions {
       openBlockMenu(editor, block);
     },
     focusPalettes: () => {
-      editor.elements.palette
-        ?.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]')
-        ?.focus();
+      focusPaletteTree(editor);
     },
     showHelp: (block) => {
       editor.workspace.setState({ helpBlock: block });

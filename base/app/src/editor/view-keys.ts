@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from 'react';
+import { flushSync } from 'react-dom';
 import type { BlockEditor } from './block-editor';
 import { showAllBlocks, goToBottom, panView, resetZoom, zoomStep } from './pan-zoom';
 
@@ -52,9 +53,20 @@ function pressPageKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   return true;
 }
 
-/** Goes to the palette bar's search box. */
+// The palettes are drawn at once, so what is in them is there to take the focus.
+function focusInPalettes(editor: BlockEditor, selector: string): void {
+  flushSync(editor.elements.openPalettes);
+  editor.elements.palette?.querySelector<HTMLElement>(selector)?.focus();
+}
+
+/** Shows the palette bar and goes to its search box. */
 export function focusSearch(editor: BlockEditor): void {
-  editor.elements.palette?.querySelector<HTMLElement>('input[type="search"]')?.focus();
+  focusInPalettes(editor, 'input[type="search"]');
+}
+
+/** Shows the palette bar and goes to its tree. */
+export function focusPaletteTree(editor: BlockEditor): void {
+  focusInPalettes(editor, '[role="treeitem"][tabindex="0"]');
 }
 
 // Keys pressed with no Ctrl, Cmd or Alt: Shift 1 shows all blocks, and / goes to the palette search.

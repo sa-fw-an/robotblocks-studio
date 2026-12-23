@@ -8,7 +8,7 @@ import { PaletteBar } from '../src/editor/palette-bar';
 import { BlocksLinkContext } from '../src/window/rail/blocks-link';
 import type { BlocksLink } from '../src/window/rail/blocks-link';
 import { makeToyProject } from './editor-test-base';
-import { mountEditor } from './editor-mount';
+import { findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
 
 afterEach(cleanup);
@@ -84,6 +84,28 @@ test('the rail asking for a palette clears a search, so the whole tree is back',
   expect(screen.getByRole('searchbox', { name: 'Search blocks' })).toHaveProperty('value', '');
   expect(screen.getByRole('tree', { name: 'Palettes' })).toBeTruthy();
 });
+
+test.each(['/', 'p'])(
+  'the %s key shows the side panel before the focus goes to it',
+  async (key) => {
+    const project = makeToyProject({ a1: { name: 'toy.stop' } }, [{ top: 'a1', x: 0, y: 0 }]);
+    const mounted = await mountEditor(project);
+    const openPalettes = vi.fn();
+    render(
+      barInLink(mounted, {
+        jump: undefined,
+        showPalettes: () => undefined,
+        tellBlocksAdded: () => undefined,
+        openPalettes,
+      }),
+    );
+
+    fireEvent.keyDown(findBlock('stop'), { key });
+
+    expect(openPalettes).toHaveBeenCalledOnce();
+    expect(mounted.editor.elements.palette?.contains(document.activeElement)).toBe(true);
+  },
+);
 
 test('a tap that adds a palette block tells the window, so a phone can close its drawer', async () => {
   const mounted = await mountEditor(emptyProject);
