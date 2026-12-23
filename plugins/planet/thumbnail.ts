@@ -1,6 +1,6 @@
 import type { PluginApi, Project } from '@rbs/plugin-api';
 import type { StagePictureService } from '../stage/services';
-import { bytesToBase64 } from './base64';
+import { bytesToBase64 } from '@rbs/plugin-api';
 
 // A small picture with the stage's own shape, 4 by 3.
 const THUMBNAIL_WIDTH = 240;

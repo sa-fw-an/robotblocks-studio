@@ -260,5 +260,19 @@
       "font": "yazı tipi"
     },
     "help": "Kaplumbağanın bir değerini anahtarıyla değiştirir, tıpkı o anahtarın ayarla bloğu gibi."
+  },
+  "change-value": {
+    "label": "kaplumbağa değerini değiştir",
+    "slots": { "key": "anahtar", "by": "kadar" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "yön",
+      "color": "renk",
+      "shade": "gölge",
+      "grey": "gri",
+      "pen-size": "kalem boyutu"
+    },
+    "help": "Bu sayıyı kaplumbağanın bir değerine anahtarıyla ekler, örneğin kalem boyutuna. Çıkarmak için eksi bir sayı kullan."
   }
 }

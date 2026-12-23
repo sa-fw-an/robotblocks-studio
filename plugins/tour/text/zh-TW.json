@@ -116,6 +116,12 @@
     "reflection": "回顧",
     "askModes": "模式",
     "askStatus": "「提問」放進來的東西都算一個步驟。按復原就能拿回來。",
+    "room": "即時房間",
+    "roomAbout": "一起修改這個專案",
+    "copyLink": "複製連結",
+    "firstPerson": "安娜",
+    "secondPerson": "班",
+    "roomStatus": "你的修改大家馬上就能看到。",
     "general": "一般",
     "look": "外觀和大小",
     "plugins": "積木和工具",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "星球",
       "text": "在「星球」上可以分享你的專案，也能找到別人分享的作品。可以從首頁或工具清單開啟它。"
+    },
+    "room": {
+      "title": "即時房間",
+      "text": "和朋友同時修改同一個專案。建立一個房間，再把連結傳給他們。"
     },
     "lessons": {
       "title": "課程",

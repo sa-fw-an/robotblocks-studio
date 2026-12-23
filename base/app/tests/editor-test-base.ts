@@ -109,6 +109,14 @@ const TOY_BLOCKS = [
     run: giveZero,
   }),
   defineBlock({
+    name: 'count-inside',
+    palette: 'sums',
+    shape: 'value',
+    gives: 'number',
+    mouths: ['do'],
+    run: giveZero,
+  }),
+  defineBlock({
     name: 'picture',
     palette: 'sums',
     shape: 'value',
@@ -216,6 +224,7 @@ export const TOY_TEXT = {
     word: { label: 'word', help: 'A word.' },
     both: { label: 'and', slots: { left: 'left', right: 'right' }, help: 'Both.' },
     sum: { label: 'sum', slots: { items: 'items' }, help: 'Adds them all.' },
+    'count-inside': { label: 'count', help: 'Counts the blocks inside.' },
     number: { label: 'number', slots: { value: 'value' }, help: 'A number.' },
     picture: { label: 'picture', slots: { file: 'file' }, help: 'A picture.' },
     'play-file': { label: 'play', slots: { file: 'file' }, help: 'Plays a sound file.' },

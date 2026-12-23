@@ -11,7 +11,7 @@ function standIn(name: string, standInContents: PluginContents): CatalogEntry {
   return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
 }
 
-// The camera is an optional need, so it is left out: the plugin must start without it.
+// The camera and drums are optional needs, so they are left out: the plugin must start without them.
 function startWithOnlyItsNeeds() {
   return startPlugins({
     catalog: [
@@ -29,7 +29,7 @@ function startWithOnlyItsNeeds() {
   });
 }
 
-test('the plugin loads and starts with only its needs, without the camera', async () => {
+test('the plugin loads and starts with only its needs, without the camera or drums', async () => {
   const kernel = await startWithOnlyItsNeeds();
 
   expect(kernel.turnedOff).toEqual([]);

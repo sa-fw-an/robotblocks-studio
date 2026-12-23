@@ -6,11 +6,11 @@
   },
   "errors": {
     "noBlock": "Enweghị ngọngọ nwere id '{block}'.",
+    "noBlockNamed": "Enweghị ngọngọ nwere id ma ọ bụ aha '{block}'.",
     "unknownBlock": "Mee ngọngọ amaghị '{name}'. Jiri note, tempo, silence, start, ma ọ bụ aha zuru ezu nke ngọngọ dị ka turtle.forward.",
     "notLoose": "Ngọngọ '{block}' kwesịrị ịnọ n'elu nchịkọta nke ya.",
     "insideItself": "Enweghị ike ijikọ nchịkọta n'ime onwe ya.",
-    "placeTaken": "Ngọngọ '{block}' enweelarị ngọngọ ebe ahụ.",
-    "pluggedBlock": "Etinyere ngọngọ '{block}' n'oghere, ya mere enweghị ike ihichapụ ya naanị ya."
+    "placeTaken": "Ngọngọ '{block}' enweelarị ngọngọ ebe ahụ."
   },
   "make-block": {
     "label": "mee ngọngọ",
@@ -38,7 +38,7 @@
     "slots": {
       "block": "ngọngọ"
     },
-    "help": "Na-eme ka ngọngọ nwere id a rụọ ọrụ, ya na ngọngọ ndị dị n'okpuru ya. Ngọngọ bido na-amalite nchịkọta nke ya."
+    "help": "Na-eme ka ngọngọ nwere id ma ọ bụ aha a rụọ ọrụ, ya na ngọngọ ndị dị n'okpuru ya. Aha ahụ nwere ike ịbụ nke edinam, ma ọ bụ nke ngọngọ, dịka forward. Ngọngọ bido na-amalite nchịkọta nke ya."
   },
   "move-block": {
     "label": "bugharịa ngọngọ",
@@ -47,7 +47,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Na-ebugharị nchịkọta nwere id a gaa na x na y n'Oghere ọrụ."
+    "help": "Na-ebugharị ngọngọ nwere id a, ya na ngọngọ ndị dị n'okpuru ya, gaa na x na y n'Oghere ọrụ, dịka nchịkọta nke ya."
   },
   "delete-block": {
     "label": "hichapụ ngọngọ",

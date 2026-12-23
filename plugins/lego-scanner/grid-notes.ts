@@ -1,4 +1,4 @@
-/** Which cells are on, row by row: the top row is the highest pitch, each column one 1/8 note. */
+/** Which cells are on, row by row: the top row is the highest pitch and drums come last, each column one 1/8 note. */
 export type Cells = boolean[][];
 
 /** One note of the grid: its row, the column it starts in, and how many columns it lasts. */

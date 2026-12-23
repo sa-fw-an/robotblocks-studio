@@ -19,6 +19,8 @@ export type RunHooks = {
   prepare?(api: PluginApi, run: RunInfo): Promise<void>;
   /** On Play only: put this plugin's things back, in load order. */
   reset?(api: PluginApi, run: RunInfo): void;
+  /** A rehearsal starts (`ctx.rehearse`): set aside what running blocks change in this plugin, and give the function that puts it back. */
+  rehearse?(api: PluginApi): () => void;
   /** A thread started, for any reason, before its first block runs. */
   threadStarted?(api: PluginApi, ctx: ThreadStartCtx): void;
   /** Stop was pressed, even while `prepare` still waits: go quiet, cancel what is booked, let go of devices. */

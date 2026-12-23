@@ -19,9 +19,13 @@ function projectWith(blocks: Project['blocks']): Project {
   };
 }
 
-function upgradeToVersion2(project: Project): Project {
-  for (const step of upgrades.filter((upgrade) => upgrade.to === 2)) step.run(project);
+function runUpgradesTo(version: number, project: Project): Project {
+  for (const step of upgrades.filter((upgrade) => upgrade.to === version)) step.run(project);
   return project;
+}
+
+function upgradeToVersion2(project: Project): Project {
+  return runUpgradesTo(2, project);
 }
 
 test('a version 1 tuplet, 3 notes in the time of 2, becomes multiply note value 2/3, so it sounds the same', () => {
@@ -76,4 +80,23 @@ test('a tuplet deep in a stack moves its plugged blocks beside that stack', () =
 
   expect(project.blocks.b2?.slots).toEqual({ factor: '2/3' });
   expect(project.stacks.map((stack) => stack.top)).toEqual(['b1', 'b3', 'b4']);
+});
+
+function doublyOf(interval: string): Project['blocks'] {
+  return {
+    b1: { name: 'music.doubly', slots: { interval: { block: 'b2' } } },
+    b2: { name: 'music.interval-name', slots: { interval } },
+  };
+}
+
+test('a version 2 doubly of an augmented interval name keeps its semitones as a number, so it still doubles them', () => {
+  const project = runUpgradesTo(3, projectWith(doublyOf('augmented-4')));
+
+  expect(project.blocks).toEqual({ b1: { name: 'music.doubly', slots: { interval: 6 } } });
+});
+
+test('a version 2 doubly of a perfect interval name is left alone', () => {
+  const project = runUpgradesTo(3, projectWith(doublyOf('perfect-5')));
+
+  expect(project.blocks).toEqual(doublyOf('perfect-5'));
 });

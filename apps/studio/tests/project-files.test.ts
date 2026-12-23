@@ -9,6 +9,7 @@ function handOverStorage(base: Base): void {
   base.setStorage({
     saveFile: () => Promise.resolve(SAVED),
     readFile: () => Promise.resolve({ problem: 'damaged' }),
+    openAsNew: () => Promise.reject(new Error('This storage opens nothing')),
   });
 }
 

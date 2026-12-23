@@ -39,8 +39,8 @@ function listPluggedSlots(api: PluginApi, project: Project): PluggedSlot[] {
   );
 }
 
-// The stacks a block can call by name, like actions. Play's own stacks would start the whole program.
-function listCallableStacks(api: PluginApi, project: Project): Project['stacks'] {
+/** The stacks a block can call by name, like actions. Play's own stacks would start the whole program. */
+export function listCallableStacks(api: PluginApi, project: Project): Project['stacks'] {
   const callable = api.blocks
     .list()
     .filter(({ definition }) => definition.shape === 'start' && definition.trigger === 'call')

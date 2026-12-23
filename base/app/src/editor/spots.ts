@@ -52,10 +52,21 @@ function spotsAlongChain(
   return spots;
 }
 
+// The Values plugged into a block: one of them may have a mouth.
+function pluggedInto(search: SpotSearch, id: BlockId, form: BlockForm): BlockId[] {
+  return Object.keys(form.slots).flatMap((slot) => {
+    const items = slotItems(search.project.blocks[id]?.slots?.[slot] ?? null);
+    return items.flatMap((item) => pluggedBlockId(item) ?? []);
+  });
+}
+
 // An End has no tab, so a stack ending in one only goes where nothing follows.
 function stackSpotsFrom(search: SpotSearch, first: BlockId | undefined): Spot[] {
   return spotsAlongChain(search, first, (id, form) => {
-    const spots = form.mouths.flatMap((mouth) => mouthSpots(search, id, mouth));
+    const spots = [
+      ...pluggedInto(search, id, form).flatMap((value) => stackSpotsFrom(search, value)),
+      ...form.mouths.flatMap((mouth) => mouthSpots(search, id, mouth)),
+    ];
     const below = search.project.blocks[id]?.next;
     if (hasTab(form.shape) && (!search.endsWithEnd || isFree(search, below))) {
       spots.push({ kind: 'next', block: id });

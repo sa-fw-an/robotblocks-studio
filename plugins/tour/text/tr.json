@@ -116,6 +116,12 @@
     "reflection": "Düşünme",
     "askModes": "Modlar",
     "askStatus": "Sor'un eklediği her şey tek bir adımdır. Geri Al onu kaldırır.",
+    "room": "Canlı oda",
+    "roomAbout": "Bu projeyi birlikte değiştirin",
+    "copyLink": "Bağlantıyı kopyala",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Yaptığın değişiklikleri herkes anında görür.",
     "general": "Genel",
     "look": "Görünüm ve boyut",
     "plugins": "Bloklar ve araçlar",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Gezegen",
       "text": "Gezegen projelerini paylaşır ve başkalarının paylaştıklarını bulur. Onu Ana Sayfa'dan ya da araç listesinden aç."
+    },
+    "room": {
+      "title": "Canlı oda",
+      "text": "Bir projeyi arkadaşlarınla aynı anda değiştir. Bir oda kur, sonra onlara bağlantısını gönder."
     },
     "lessons": {
       "title": "Dersler",

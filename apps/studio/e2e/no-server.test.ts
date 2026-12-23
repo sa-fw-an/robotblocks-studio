@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
-import { setServerAddress, SILENT_SERVER } from './settings-page';
+import { changeOffer, fakeConnection, SILENT_SERVER } from './server-page';
+import { setServerAddress } from './settings-page';
 import { openToolsList, toolTitles } from './tool-page';
 
 /** How many times Ask and Planet show in each place a visitor may meet them. */
@@ -26,12 +27,16 @@ async function countPlaces(page: Page) {
   return { blocks, tools, tiles, buttons };
 }
 
-test('Ask and Planet show only while a server address is set', async ({ page }) => {
+test('Ask and Planet show only while a server offers them', async ({ page }) => {
+  await fakeConnection(page, []);
   await openApp(page);
   await pickPreset(page, 'Studio');
   expect(await countPlaces(page)).toEqual({ blocks: 0, tools: 0, tiles: 0, buttons: 0 });
 
   await setServerAddress(page, SILENT_SERVER);
+  expect(await countPlaces(page)).toEqual({ blocks: 0, tools: 0, tiles: 0, buttons: 0 });
+
+  await changeOffer(page, ['ai', 'planet']);
 
   expect(await countPlaces(page)).toEqual({ blocks: 1, tools: 2, tiles: 1, buttons: 1 });
 });

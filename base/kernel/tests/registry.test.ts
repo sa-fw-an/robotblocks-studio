@@ -203,13 +203,38 @@ test('a template may use blocks of a plugin it needs, and sit in its palette', a
   expect(kernel.registry.templates.get('net.net-in-wave')).toBe(template);
 });
 
+const WAVE_IN_NET = {
+  name: 'wave-in-net',
+  palette: 'nets',
+  block: { name: 'net.net', inside: { do: [{ name: 'sea.wave' }] } },
+};
+
+test.each([
+  { chosen: ['sea', 'net'], when: 'on' },
+  { chosen: ['net'], when: 'off' },
+])('a template may use blocks of an optional need that is $when', async ({ chosen }) => {
+  const contents = { templates: [WAVE_IN_NET] };
+  const catalog = [makePlugin('sea'), makePlugin('net', { optionalNeeds: ['sea'], contents })];
+
+  const kernel = await startTestPlugins(catalog, chosen);
+
+  expect(kernel.turnedOff).toEqual([]);
+  expect(kernel.registry.templates.get('net.wave-in-net')).toBe(WAVE_IN_NET);
+});
+
+test("a template can't sit in the palette of an optional need", async () => {
+  const template = { name: 'big-net', palette: 'sea.waves', block: { name: 'net.net' } };
+  const contents = { templates: [template] };
+  const catalog = [makePlugin('sea'), makePlugin('net', { optionalNeeds: ['sea'], contents })];
+
+  const kernel = await startTestPlugins(catalog, ['sea', 'net']);
+
+  expect(kernel.turnedOff).toMatchObject([{ plugin: 'net', reason: 'crashed' }]);
+});
+
 test("a template that uses a block of a plugin it doesn't need is switched off with its plugin", async () => {
-  const template = {
-    name: 'net-in-wave',
-    palette: 'nets',
-    block: { name: 'net.net', inside: { do: [{ name: 'sea.wave' }] } },
-  };
-  const catalog = [makePlugin('sea'), makePlugin('net', { contents: { templates: [template] } })];
+  const contents = { templates: [WAVE_IN_NET] };
+  const catalog = [makePlugin('sea'), makePlugin('net', { contents })];
 
   const kernel = await startTestPlugins(catalog, ['sea', 'net']);
 

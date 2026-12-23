@@ -10,6 +10,7 @@ import type { BlockId, Project } from './project';
 import type { ServerApi } from './server';
 import type { ServicesApi } from './services';
 import type { SettingsApi } from './settings';
+import type { SharingApi } from './sharing';
 import type { SlotTypeName } from './slots';
 import type { RunState, ThreadStatus } from './thread';
 import type { TextApi } from './text';
@@ -57,6 +58,7 @@ export type PluginApi = {
   settings: SettingsApi;
   text: TextApi;
   program: ProgramApi;
+  sharing: SharingApi;
   blocks: BlocksApi;
   engine: EngineApi;
   time: TimeApi;

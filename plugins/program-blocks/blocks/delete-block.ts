@@ -1,16 +1,6 @@
-import { defineBlock, findParentLink } from '@rbs/plugin-api';
-import type { BlockCtx, Change, Project } from '@rbs/plugin-api';
-import { BLOCK_SLOTS, listBlocksFrom, readBlock, stackIndexOf } from '../project-blocks';
-
-// First the block lets go of where it hangs, then it and everything below it go.
-function unhookChange(ctx: BlockCtx, project: Project, block: string): Change {
-  const index = stackIndexOf(project, block);
-  const stack = project.stacks[index];
-  if (stack !== undefined) return { kind: 'removeStack', index, stack };
-  const link = findParentLink(project, block);
-  if (link === undefined) return ctx.fail('pluggedBlock', { block });
-  return { kind: 'setLink', parent: link.parent, place: link.place, before: block };
-}
+import { defineBlock } from '@rbs/plugin-api';
+import type { Change } from '@rbs/plugin-api';
+import { BLOCK_SLOTS, listBlocksFrom, readBlock, takeOutChanges } from '../project-blocks';
 
 export default defineBlock({
   name: 'delete-block',
@@ -29,7 +19,7 @@ export default defineBlock({
     ctx.program.apply({
       label: 'program-blocks.delete-block.label',
       source: 'run',
-      changes: [unhookChange(ctx, project, block), ...removed],
+      changes: [...takeOutChanges(project, block), ...removed],
       focus: [],
     });
   },

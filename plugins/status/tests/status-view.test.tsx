@@ -151,6 +151,25 @@ test('the print blocks inside the status block pick the columns: a variable, x a
   expect(headers).toEqual(['Turtle', 'Time (s)', 'Score', 'x', 'Last pitch']);
 });
 
+// The palette's Status as the tools service lists it: its print blocks, each with its value block.
+function paletteSetup(): Setup {
+  const prints = contents.templates?.[0]?.block.inside?.do ?? [];
+  const setup: Setup = { inside: [], blocks: {} };
+  prints.forEach((print, index) => {
+    const valueId = `v${String(index)}`;
+    setup.inside.push(printOf(`p${String(index)}`, valueId));
+    setup.blocks[valueId] = { name: print.plugged?.value?.name ?? '' };
+  });
+  return setup;
+}
+
+test('the palette’s Status starts with the pitch, beat, bar, whole notes played and tempo', async () => {
+  await showStatus({ now: [DRUMMER] }, paletteSetup());
+
+  const headers = screen.getAllByRole('columnheader').map((header) => header.textContent);
+  expect(headers.slice(2)).toEqual(['Last pitch', 'Beat', 'Bar', 'Whole notes played', 'Tempo']);
+});
+
 test('beat-count and bar-count pick the beat and bar music gives', async () => {
   const fields = { 'music.beat': { top: 3, bottom: 1 }, 'music.bar': 2 };
   await showStatus(

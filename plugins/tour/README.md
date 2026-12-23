@@ -13,10 +13,10 @@ words, with previous and next arrows, a count and dots. It opens only from
 order: welcome, the turtle, "Who's making today?", Home, the toolbar, the project menu, the
 palettes in the side panel, the block menu, delete with the trash and undo, the workspace, Play and Stop, Step and
 Slow, the stage window and its tray, the stage's View and Clear, the tools list and the tool
-recipe, Ask, Planet, Lessons, Settings, Help, the keyboard, and the end. Which slides were seen
+recipe, Ask, Planet, Live room, Lessons, Settings, Help, the keyboard, and the end. Which slides were seen
 is kept only while the tour is open, never stored, so slides can be added or removed freely.
-The Ask and Planet slides (`needsServer` in `slides.ts`) show only while a server address is set, as the window
-hides both without one.
+A slide with a `serverFeature` in `slides.ts`, like Ask and Planet, shows only while the server offers that
+feature, as the window hides the rest of it.
 
 None of the pictures are image files: each is a small copy of the part of the window it talks
 about, built from the window's own pieces (`pictures/`): the toolbar and its menus

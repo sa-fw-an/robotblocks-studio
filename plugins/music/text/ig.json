@@ -45,6 +45,7 @@
     "sharp": "nkọ",
     "pitch-as": "ngbanwe pitch",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "octave",
     "unison": "otu ụda",
     "second": "nke abụọ",
@@ -55,7 +56,9 @@
     "seventh": "nke asaa",
     "down-third": "nke atọ ala",
     "down-sixth": "nke isii ala",
-    "define-mode": "kọwaa ọnọdụ"
+    "define-mode": "kọwaa ọnọdụ",
+    "major-3": "isi 3",
+    "perfect-5": "zuru oke 5"
   },
   "errors": {
     "notNoteValue": "Uru ndetu kwesịrị ịbụ nọmba, dị ka 1/4, mana ọ nwetara '{value}'.",
@@ -64,6 +67,7 @@
     "notPitch": "'{value}' abụghị pitch. Nwaa aha na octave, dị ka sol 4 ma ọ bụ G4.",
     "notInstrument": "'{value}' abụghị ngwa egwu.",
     "noAction": "Enweghị edinam a na-akpọ '{name}'.",
+    "needsTwoPitches": "Tinye pitch abụọ n'ime, iji tụọ site na nke mbụ ruo nke abụọ.",
     "notTemperament": "'{value}' abụghị agwa ngọngọ a nwere ike iji. Nke gị chọrọ oke dị ka 1/1 9/8 5/4 n'ntọala agwa nke gị.",
     "notChoice": "'{value}' abụghị otu n'ime nhọrọ ngọngọ a.",
     "needsStage": "Ngọngọ a chọrọ ngwa mgbakwunye Ogbo. Gbanye ya na Ntọala."
@@ -303,6 +307,14 @@
     },
     "help": "Ogologo oge ndetu nke edinam ahụ na-ewe, na ndetu zuru oke, a gụrụ n’akpọghị ha: ndetu 1/4 na ndetu 1/8 na-enye 3/8."
   },
+  "note-count-inside": {
+    "label": "ọnụ ọgụgụ ndetu dị n'ime",
+    "help": "Ndetu ole blọk ndị dị n'ime na-akpọ, a gụrụ ha n’akpọghị ha. A na-agụkwa nkwụsị."
+  },
+  "note-values-sum-inside": {
+    "label": "nchikota uru ndetu dị n'ime",
+    "help": "Ogologo oge ndetu ndị dị n'ime na-ewe, na ndetu zuru oke, a gụrụ n’akpọghị ha: ndetu 1/4 na ndetu 1/8 na-enye 3/8."
+  },
   "pitch": {
     "label": "pitch",
     "slots": {
@@ -521,6 +533,11 @@
       "volume": "olu"
     },
     "help": "Na-atọ olu ụda ọ bụla, site na 0 (nkịtị) ruo 100 (kachasị ụda)."
+  },
+  "change-master-volume": {
+    "label": "gbanwee olu ukwu",
+    "slots": { "by": "site na" },
+    "help": "Na-agbakwunye nọmba a n'olu ukwu, nke na-anọ site na 0 ruo 100. Jiri nọmba mwepu wepụ."
   },
   "multiply-note-value": {
     "label": "mụbaa uru ndetu",
@@ -875,7 +892,7 @@
     "slots": {
       "interval": "etiti oge"
     },
-    "help": "Na-eme ka etiti oge buo ibu okpukpu abụọ."
+    "help": "Na-eme ka etiti agbakwunyere nwere aha bụrụ nke agbakwunyere okpukpu abụọ, buo ibu karịa otu ọkara ụda, meekwa ka nke belatara bụrụ nke belatara okpukpu abụọ, dị obere karịa otu ọkara ụda. Na-eme ka etiti ma ọ bụ nọmba ọ bụla ọzọ buo okpukpu abụọ."
   },
   "set-temperament": {
     "label": "tọọ agwa",
@@ -934,6 +951,14 @@
       "to": "ruo"
     },
     "help": "Nzọụkwụ usoro ụda ole ka ọ dị site na pitch mbụ ruo nke abụọ."
+  },
+  "measure-semitones-inside": {
+    "label": "ọkara ụda dị n'ime",
+    "help": "Ọkara ụda ole ka ọ dị site na pitch mbụ dị n'ime ruo nke abụọ. A naghị akpọ ihe ọ bụla dị n'ime."
+  },
+  "measure-scalar-inside": {
+    "label": "nzọụkwụ usoro ụda dị n'ime",
+    "help": "Nzọụkwụ usoro ụda ole ka ọ dị site na pitch mbụ dị n'ime ruo nke abụọ. A naghị akpọ ihe ọ bụla dị n'ime."
   },
   "temperament-length": {
     "label": "ogologo agwa",

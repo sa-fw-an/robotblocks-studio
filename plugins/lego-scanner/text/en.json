@@ -1,6 +1,9 @@
 {
   "title": "LEGO scanner",
   "description": "Turn a photo of coloured bricks into notes, hear them, and keep them as an action.",
+  "templates": {
+    "lego-scanner": "lego scanner"
+  },
   "lego-scanner": {
     "label": "lego scanner",
     "help": "Click to open the LEGO scanner. Take or choose a photo of coloured bricks on a plain background: each brick becomes a note.",

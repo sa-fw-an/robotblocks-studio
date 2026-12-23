@@ -45,6 +45,7 @@
     "sharp": "dièse",
     "pitch-as": "convertisseur de hauteur",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "octave",
     "unison": "unisson",
     "second": "seconde",
@@ -56,7 +57,9 @@
     "down-third": "tierce en bas",
     "down-sixth": "sixte en bas",
     "define-mode": "définir un mode",
-    "define-chord": "créer un accord"
+    "define-chord": "créer un accord",
+    "major-3": "tierce majeure",
+    "perfect-5": "quinte juste"
   },
   "errors": {
     "notNoteValue": "Une valeur de note doit être un nombre, comme 1/4, mais j'ai reçu '{value}'.",
@@ -65,6 +68,7 @@
     "notPitch": "'{value}' n'est pas une hauteur. Essaie un nom et une octave, comme sol 4 ou G4.",
     "notInstrument": "'{value}' n'est pas un instrument.",
     "noAction": "Il n'y a pas d'action nommée '{name}'.",
+    "needsTwoPitches": "Mets deux hauteurs à l'intérieur, pour mesurer de la première à la seconde.",
     "notTemperament": "'{value}' n'est pas un tempérament que ce bloc peut utiliser. Un tempérament personnalisé a besoin de ratios comme 1/1 9/8 5/4 dans le paramètre du tempérament personnalisé.",
     "notChoice": "'{value}' ne fait pas partie des choix de ce bloc.",
     "noChord": "Il n'y a pas d'accord appelé '{name}'. Crée-le d'abord avec créer un accord.",
@@ -305,6 +309,14 @@
     },
     "help": "Combien de temps durent les notes de l'action, en rondes, comptées sans les jouer : une note de 1/4 et une de 1/8 donnent 3/8."
   },
+  "note-count-inside": {
+    "label": "compteur de notes à l'intérieur",
+    "help": "Combien de notes jouent les blocs à l'intérieur, comptées sans les jouer. Les silences comptent aussi."
+  },
+  "note-values-sum-inside": {
+    "label": "somme des valeurs de notes à l'intérieur",
+    "help": "Combien de temps durent les notes à l'intérieur, en rondes, comptées sans les jouer : une note de 1/4 et une de 1/8 donnent 3/8."
+  },
   "pitch": {
     "label": "hauteur",
     "slots": {
@@ -543,6 +555,11 @@
       "volume": "volume"
     },
     "help": "Choisit le volume de tous les sons, de 0 (silence) à 100 (le plus fort)."
+  },
+  "change-master-volume": {
+    "label": "changer le volume principal",
+    "slots": { "by": "de" },
+    "help": "Ajoute ce nombre au volume principal, qui reste entre 0 et 100. Utilise un nombre négatif pour enlever."
   },
   "multiply-note-value": {
     "label": "multiplier la valeur de note",
@@ -912,7 +929,7 @@
     "slots": {
       "interval": "intervalle"
     },
-    "help": "Double la taille d'un intervalle."
+    "help": "Rend doublement augmenté un intervalle augmenté nommé, un demi-ton plus grand, et doublement diminué un intervalle diminué, un demi-ton plus petit. Double tout autre intervalle ou nombre."
   },
   "set-temperament": {
     "label": "définir le tempérament",
@@ -971,6 +988,14 @@
       "to": "à"
     },
     "help": "Combien de pas de la gamme il y a de la première hauteur à la seconde."
+  },
+  "measure-semitones-inside": {
+    "label": "demi-tons à l'intérieur",
+    "help": "Combien de demi-tons il y a de la première hauteur à l'intérieur à la seconde. Rien à l'intérieur n'est joué."
+  },
+  "measure-scalar-inside": {
+    "label": "pas de gamme à l'intérieur",
+    "help": "Combien de pas de la gamme il y a de la première hauteur à l'intérieur à la seconde. Rien à l'intérieur n'est joué."
   },
   "temperament-length": {
     "label": "longueur du tempérament",

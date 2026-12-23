@@ -1,3 +1,4 @@
+import { offeredFeatures } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { listSlides } from './slides';
 import type { Slide } from './slides';
@@ -85,7 +86,7 @@ export function startTourState(api: PluginApi): TourState {
 
 /** Opens all the tour's slides: the Help menu's item does this. */
 export function openTour(api: PluginApi): void {
-  findTour(api).openSlides(listSlides(api.server.connection().kind !== 'off'));
+  findTour(api).openSlides(listSlides(offeredFeatures(api.server.connection())));
 }
 
 export function findTour(api: PluginApi): TourState {

@@ -1,5 +1,6 @@
 export type { BlocksApi, EngineApi, PluginApi, ProgramApi } from './api';
 export type { AddedFile, AssetsApi } from './assets';
+export { base64ToBytes, bytesToBase64 } from './base64';
 export type { BlockMenuItemDefinition } from './block-menu-items';
 export { START_MOUTH, defineBlock, mouthsOf } from './blocks';
 export type {
@@ -120,6 +121,14 @@ export type {
 export { RunButtons } from './run-buttons';
 export type { RunButtonsProps, RunButtonWords } from './run-buttons';
 export type { RunHooks, RunInfo, ThreadStartCtx } from './run-hooks';
+export type {
+  NumberedStep,
+  SharedProject,
+  SharingApi,
+  SharingOptions,
+  WaitingStep,
+} from './sharing';
+export { offeredFeatures } from './server';
 export type { ServerApi, ServerConnection } from './server';
 export type { ServiceName, ServicesApi } from './services';
 export { choicesNow } from './settings';

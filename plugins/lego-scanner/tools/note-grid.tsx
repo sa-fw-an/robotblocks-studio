@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { DrumsNamesService } from '../../drums/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
-import type { Pitch } from '../write-blocks';
+import type { Row } from '../write-blocks';
 import { columnSeconds } from './use-sweep-player';
 import type { Scanner } from './use-scanner';
 
@@ -16,11 +17,15 @@ const ARROW_MOVES: Record<string, Place> = {
 };
 const PERCENT = 100;
 
-// Named as it is written: spelled for the project's key, in the person's pitch names, like `ti♭ 4` in F major.
-export function pitchLabel(api: PluginApi, pitch: Pitch | undefined): string {
-  if (pitch === undefined) return '';
-  const semitones = api.services.get<MusicPitchesService>('music.pitches').semitonesOf(pitch);
-  if (semitones === undefined) return `${pitch.name} ${String(pitch.octave)}`;
+// A drum by its name; a pitch as it is written: spelled for the project's key, in the person's pitch names, like `ti♭ 4` in F major.
+export function rowLabel(api: PluginApi, row: Row | undefined): string {
+  if (row === undefined) return '';
+  if ('drum' in row) {
+    const names = api.services.find<DrumsNamesService>('drums.names');
+    return names?.nameOf(`drums.${row.drum}`) ?? row.drum;
+  }
+  const semitones = api.services.get<MusicPitchesService>('music.pitches').semitonesOf(row);
+  if (semitones === undefined) return `${row.name} ${String(row.octave)}`;
   return api.services.get<MusicKeyService>('music.key').pitchWordsInProjectKey(semitones);
 }
 
@@ -50,7 +55,7 @@ type CellProps = PartProps & { place: Place; isOn: boolean };
 function Cell({ api, scanner, place, isOn }: CellProps): ReactNode {
   const name = api.text
     .find('cell')
-    .replace('{pitch}', pitchLabel(api, scanner.pitches[place.row]))
+    .replace('{pitch}', rowLabel(api, scanner.rows[place.row]))
     .replace('{column}', String(place.column + 1))
     .replace('{state}', api.text.find(isOn ? 'on' : 'off'));
   // Only the first cell is a Tab stop; the arrow keys reach the others.
@@ -135,7 +140,7 @@ function BoardPicture({ api, scanner }: PartProps): ReactNode {
   );
 }
 
-/** The picture with the grid over it: a row for each pitch of the key, high at the top, a column for each 1/8 note. */
+/** The picture with the grid over it: a row for each pitch, high at the top, then each drum, a column for each 1/8 note. */
 export function NoteGrid({ api, scanner }: PartProps): ReactNode {
   const isEmpty = scanner.picture === undefined && !scanner.live.isLive;
   // The rows are named again as soon as the project's key changes.
@@ -145,8 +150,8 @@ export function NoteGrid({ api, scanner }: PartProps): ReactNode {
   return (
     <div className="lego-scanner-frame" dir="ltr">
       <ul className="lego-scanner-names" aria-hidden="true">
-        {scanner.pitches.map((pitch, row) => (
-          <li key={row}>{pitchLabel(api, pitch)}</li>
+        {scanner.rows.map((row, index) => (
+          <li key={index}>{rowLabel(api, row)}</li>
         ))}
       </ul>
       <div className={isEmpty ? 'lego-scanner-board is-empty' : 'lego-scanner-board'}>

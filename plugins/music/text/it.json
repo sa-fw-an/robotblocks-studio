@@ -45,6 +45,7 @@
     "sharp": "diesis",
     "pitch-as": "convertitore di altezza",
     "midi": "MIDI",
+    "fifty-cents": "50 cent",
     "octave": "ottava",
     "unison": "unisono",
     "second": "seconda",
@@ -56,7 +57,9 @@
     "down-third": "terza sotto",
     "down-sixth": "sesta sotto",
     "define-mode": "definisci modo",
-    "define-chord": "definisci accordo"
+    "define-chord": "definisci accordo",
+    "major-3": "3 maggiore",
+    "perfect-5": "5 giusta"
   },
   "errors": {
     "notNoteValue": "Il valore di una nota deve essere un numero, come 1/4, ma è arrivato '{value}'.",
@@ -65,6 +68,7 @@
     "notPitch": "'{value}' non è un'altezza. Prova un nome e un'ottava, come sol 4 o G4.",
     "notInstrument": "'{value}' non è uno strumento.",
     "noAction": "Non c'è nessuna azione chiamata '{name}'.",
+    "needsTwoPitches": "Metti due altezze all'interno, per misurare dalla prima alla seconda.",
     "notTemperament": "'{value}' non è un temperamento che questo blocco può usare. Uno personalizzato ha bisogno di rapporti come 1/1 9/8 5/4 nell'impostazione del temperamento personalizzato.",
     "notChoice": "'{value}' non è una delle scelte di questo blocco.",
     "noChord": "Non c'è nessun accordo chiamato '{name}'. Crealo prima con definisci accordo.",
@@ -305,6 +309,14 @@
     },
     "help": "Quanto durano le note dell'azione, in semibrevi, contate senza suonarle: una nota da 1/4 e una da 1/8 danno 3/8."
   },
+  "note-count-inside": {
+    "label": "contatore delle note all'interno",
+    "help": "Quante note suonano i blocchi all'interno, contate senza suonarle. Contano anche le pause."
+  },
+  "note-values-sum-inside": {
+    "label": "somma dei valori delle note all'interno",
+    "help": "Quanto durano le note all'interno, in semibrevi, contate senza suonarle: una nota da 1/4 e una da 1/8 danno 3/8."
+  },
   "pitch": {
     "label": "altezza",
     "slots": {
@@ -543,6 +555,11 @@
       "volume": "volume"
     },
     "help": "Imposta il volume di ogni suono, da 0 (silenzio) a 100 (il più forte)."
+  },
+  "change-master-volume": {
+    "label": "cambia volume generale",
+    "slots": { "by": "di" },
+    "help": "Aggiunge questo numero al volume generale, che resta da 0 a 100. Usa un numero col meno per togliere."
   },
   "multiply-note-value": {
     "label": "moltiplica valore della nota",
@@ -912,7 +929,7 @@
     "slots": {
       "interval": "intervallo"
     },
-    "help": "Raddoppia la grandezza di un intervallo."
+    "help": "Rende più che aumentato un intervallo aumentato con un nome, un semitono più ampio, e più che diminuito uno diminuito, un semitono più stretto. Raddoppia ogni altro intervallo o numero."
   },
   "set-temperament": {
     "label": "imposta temperamento",
@@ -971,6 +988,14 @@
       "to": "a"
     },
     "help": "Quanti passi della scala ci sono dalla prima altezza alla seconda."
+  },
+  "measure-semitones-inside": {
+    "label": "semitoni all'interno",
+    "help": "Quanti semitoni ci sono dalla prima altezza all'interno alla seconda. Niente all'interno viene suonato."
+  },
+  "measure-scalar-inside": {
+    "label": "passi della scala all'interno",
+    "help": "Quanti passi della scala ci sono dalla prima altezza all'interno alla seconda. Niente all'interno viene suonato."
   },
   "temperament-length": {
     "label": "lunghezza del temperamento",

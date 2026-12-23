@@ -45,6 +45,7 @@
     "sharp": "sostenido",
     "pitch-as": "tono mayjt'ayiri",
     "midi": "MIDI",
+    "fifty-cents": "50 centnaka",
     "octave": "octava",
     "unison": "unísono",
     "second": "segunda",
@@ -55,7 +56,9 @@
     "seventh": "séptima",
     "down-third": "aynachar tercera",
     "down-sixth": "aynachar sexta",
-    "define-mode": "modo uñt'ayaña"
+    "define-mode": "modo uñt'ayaña",
+    "major-3": "jila 3",
+    "perfect-5": "justa 5"
   },
   "errors": {
     "notNoteValue": "Mä kunka chanix mä jakhuñapawa, 1/4 ukham, ukampis '{value}' katuqi.",
@@ -64,6 +67,7 @@
     "notPitch": "'{value}' ukax janiw tonökiti. Mä suti ukat mä octava yant'am, sol 4 jan ukax G4 ukham.",
     "notInstrument": "'{value}' ukax janiw instrumentökiti.",
     "noAction": "Janiw '{name}' sat lurawix utjkiti.",
+    "needsTwoPitches": "Pä tono manqhar uchma, nayrïrit payïrkama tupuñataki.",
     "notTemperament": "'{value}' ukax janiw aka bloquex apnaqkaspa uka temperamentökiti. Mä munañjama temperamentox 1/1 9/8 5/4 ukham ratio munaraki, munañjama temperamento wakicht'awina.",
     "notChoice": "'{value}' ukax janiw aka bloquen ajllitanakapat mayïkiti.",
     "needsStage": "Aka bloquex Escenario plugin munaraki. Wakicht'awinakan qhantayam."
@@ -303,6 +307,14 @@
     },
     "help": "Qawqha phuqhat kunkanakas lurawin kunkanakapax unxi, jan waqayasa jakhutawa: 1/4 ukat 1/8 kunkanakax 3/8 churi."
   },
+  "note-count-inside": {
+    "label": "manqhankir kunkana jakhu",
+    "help": "Qawqha kunkanaks manqhankir bloquenakax waqayi, jan waqayasa jakhutawa. Amukt’awinakas jakhutarakiwa."
+  },
+  "note-values-sum-inside": {
+    "label": "manqhankir kunkana chaninak yapxata",
+    "help": "Qawqha phuqhat kunkanakas manqhankir kunkanakax unxi, jan waqayasa jakhutawa: 1/4 ukat 1/8 kunkanakax 3/8 churi."
+  },
   "pitch": {
     "label": "tono",
     "slots": {
@@ -521,6 +533,11 @@
       "volume": "volumen"
     },
     "help": "Taqi sonidon volumenap uchi, 0 (amukt'ata) ukat 100 (juk'amp ch'amani) ukakama."
+  },
+  "change-master-volume": {
+    "label": "jach'a volumen mayjt'ayaña",
+    "slots": { "by": "ukampi" },
+    "help": "Jach'a volumenar aka jakhu yapxati, 0 ukat 100 ukakamakiw. Apsuñatakix mä jakhuqat jakhu apnaqam."
   },
   "multiply-note-value": {
     "label": "kunka chani miraychaña",
@@ -875,7 +892,7 @@
     "slots": {
       "interval": "intervalo"
     },
-    "help": "Mä intervalon jach'apa paya ukhamaruw tukuyi."
+    "help": "Sutini aumentado intervalo pä kuti aumentado tukuyi, mä semitono jilampi, disminuido ukax pä kuti disminuido, mä semitono jisk'ampi. Yaqha intervalo jan ukax jakhu pä kuti jach'aptayi."
   },
   "set-temperament": {
     "label": "temperamento uchaña",
@@ -934,6 +951,14 @@
       "to": "ukakama"
     },
     "help": "Nayrïri tonot payïrkama qawqha escala sartanakas utji."
+  },
+  "measure-semitones-inside": {
+    "label": "manqhankir semitononaka",
+    "help": "Manqhankir nayrïri tonot payïrkama qawqha semitononakas utji. Manqhankirix janiw waqaykiti."
+  },
+  "measure-scalar-inside": {
+    "label": "manqhankir escala sartanaka",
+    "help": "Manqhankir nayrïri tonot payïrkama qawqha escala sartanakas utji. Manqhankirix janiw waqaykiti."
   },
   "temperament-length": {
     "label": "temperamento jaya",

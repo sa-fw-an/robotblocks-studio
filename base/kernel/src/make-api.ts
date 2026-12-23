@@ -29,7 +29,10 @@ export type WindowNotification = {
 };
 
 /** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api`. */
-export type BaseParts = Pick<PluginApi, 'program' | 'engine' | 'time' | 'assets' | 'server'> & {
+export type BaseParts = Pick<
+  PluginApi,
+  'program' | 'sharing' | 'engine' | 'time' | 'assets' | 'server'
+> & {
   /** Like `api.tools`, but `open` takes the tool's full name, like `phrase-maker.grid`. */
   tools: ToolsApi;
   /** Like `api.files`, less `addOpener` and `beforeReplace`, which the Kernel makes for each plugin. */
@@ -200,6 +203,7 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
       pluginTitle: (name) => findPluginTitle(parts.base, name),
     },
     program: parts.base.program,
+    sharing: parts.base.sharing,
     blocks: {
       list: () => [...parts.registry.blocks].map(([name, definition]) => ({ name, definition })),
     },

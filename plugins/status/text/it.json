@@ -1,6 +1,9 @@
 {
   "title": "Stato",
   "description": "Una tabella dal vivo dei valori di ogni tartaruga, come il suo tempo e l'ultima altezza, mentre il programma è in esecuzione.",
+  "templates": {
+    "status": "stato"
+  },
   "status": {
     "label": "stato",
     "help": "Clicca per aprire lo strumento Stato: una tabella dal vivo dei valori di ogni tartaruga mentre il programma è in esecuzione. Metti dentro dei blocchi stampa, ognuno con un valore come x o una variabile, per scegliere le colonne."

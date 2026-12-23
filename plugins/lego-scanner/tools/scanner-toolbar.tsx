@@ -4,7 +4,7 @@ import { Icon, ToolActions, ToolChoices } from '@rbs/plugin-api';
 import type { PluginApi, ToolAction } from '@rbs/plugin-api';
 import { findNotes } from '../grid-notes';
 import { downloadScan } from '../scan-image';
-import { pitchLabel } from './note-grid';
+import { rowLabel } from './note-grid';
 import type { Scanner } from './use-scanner';
 import { ZoomControl } from './zoom-control';
 
@@ -51,7 +51,7 @@ function otherActions(api: PluginApi, scanner: Scanner, choosePicture: () => voi
 function moreActions(api: PluginApi, scanner: Scanner, tool: RefObject<HTMLElement | null>) {
   const hasNotes = findNotes(scanner.cells).length > 0;
   const download = async (element: HTMLElement) => {
-    const rowNames = scanner.pitches.map((pitch) => pitchLabel(api, pitch));
+    const rowNames = scanner.rows.map((row) => rowLabel(api, row));
     const drawing = { cells: scanner.cells, rowNames, picture: scanner.seen };
     await downloadScan(drawing, element, `${api.text.find('actionName')}.png`);
     scanner.say('downloaded');

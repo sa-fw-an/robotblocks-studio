@@ -1,0 +1,58 @@
+import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import type { BaseParts } from '@rbs/kernel';
+import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { ServerAnswer, ServerCheckService } from '../../server-check/services';
+import contents from '../main';
+import info from '../plugin';
+import english from '../text/en.json' with { type: 'json' };
+
+// The words for a full text key, from this plugin's English words, like a running app finds them.
+function findEnglish(fullKey: string): string {
+  let found: PlainValue = { rooms: english };
+  for (const part of fullKey.split('.')) {
+    if (!isPlainObject(found)) return fullKey;
+    found = found[part] ?? fullKey;
+  }
+  return typeof found === 'string' ? found : fullKey;
+}
+
+/** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. */
+export function startRooms(
+  answer: ServerAnswer = { isOk: false, error: 'no-answer' },
+  base: Partial<BaseParts> = {},
+) {
+  const service: ServerCheckService = {
+    checkFeature: () => Promise.resolve({ isOn: true, address: 'http://rooms.test' }),
+    watchFeature: (_feature, show) => {
+      show({ isOn: true, address: 'http://rooms.test' });
+      return () => undefined;
+    },
+    whyOff: (reason) => reason,
+    call: () => Promise.resolve(answer),
+  };
+  const serverCheck = {
+    info: {
+      name: 'server-check',
+      version: 1,
+      api: PLUGIN_API_VERSION,
+      title: '',
+      description: '',
+      needs: [],
+    },
+    load: () =>
+      Promise.resolve({
+        start: (api: PluginApi) => {
+          api.services.provide('server-check', service);
+        },
+      }),
+  };
+  return startPlugins({
+    catalog: [{ info, load: () => Promise.resolve(contents) }, serverCheck],
+    chosen: [info.name],
+    base: { ...makeBaseStandIns(), findText: findEnglish, ...base },
+    reportError: (error) => {
+      throw error;
+    },
+  });
+}

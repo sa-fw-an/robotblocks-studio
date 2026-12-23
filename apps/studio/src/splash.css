@@ -1,4 +1,5 @@
 @import '../../../base/app/src/themes/first-paint.css';
+@import '../../../base/app/src/themes/font.css';
 
 /* The logo and name index.html shows at once. The app's first drawing takes the place of all of it. */
 .rbs-splash {
@@ -14,11 +15,40 @@
   font-family: var(--rbs-font);
   font-size: 1.25rem;
   font-weight: 600;
+  -webkit-font-smoothing: antialiased;
 }
 
-.rbs-splash img {
+.rbs-splash-logo {
+  position: relative;
   width: 72px;
   height: 72px;
+}
+
+.rbs-splash-logo svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* The note sways about its lower end while the app loads. It moves by transform alone, so it stays smooth while the code starts. */
+.rbs-splash-note {
+  transform-origin: 78% 36%;
+  animation: rbs-splash-sway 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes rbs-splash-sway {
+  from {
+    transform: translateY(3%) rotate(-9deg);
+  }
+
+  to {
+    transform: translateY(-2%) rotate(9deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rbs-splash-note {
+    animation: none;
+  }
 }
 
 .rbs-splash p {
