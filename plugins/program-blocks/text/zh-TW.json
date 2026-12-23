@@ -6,11 +6,11 @@
   },
   "errors": {
     "noBlock": "沒有 id 是「{block}」的積木。",
+    "noBlockNamed": "沒有 id 或名稱是「{block}」的積木。",
     "unknownBlock": "製作積木不認識「{name}」。請用 note、tempo、silence、start，或積木的完整名稱，像是 turtle.forward。",
     "notLoose": "積木「{block}」必須在它自己那一串積木的最上面。",
     "insideItself": "一串積木不能接到自己裡面。",
-    "placeTaken": "積木「{block}」那個位置已經有積木了。",
-    "pluggedBlock": "積木「{block}」插在一個插槽裡，所以不能單獨刪除。"
+    "placeTaken": "積木「{block}」那個位置已經有積木了。"
   },
   "make-block": {
     "label": "做成積木",
@@ -38,7 +38,7 @@
     "slots": {
       "block": "積木"
     },
-    "help": "執行這個 id 的積木，以及它下面的積木。啟動積木會開始它自己的那一串。"
+    "help": "執行這個 id 或名稱的積木，以及它下面的積木。名稱可以是動作的名稱，也可以是積木的名稱，例如 forward。啟動積木會開始它自己的那一串。"
   },
   "move-block": {
     "label": "移動積木",
@@ -47,7 +47,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "把這個 id 的那串積木移到工作區裡的 x 和 y。"
+    "help": "把這個 id 的積木和它下面的積木移到工作區裡的 x 和 y，成為單獨的一串。"
   },
   "delete-block": {
     "label": "刪除積木",

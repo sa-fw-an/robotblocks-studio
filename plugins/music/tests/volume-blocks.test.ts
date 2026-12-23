@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import accent from '../blocks/accent';
+import changeMasterVolume from '../blocks/change-master-volume';
 import instrumentVolume from '../blocks/instrument-volume';
 import instrumentVolumeFor from '../blocks/instrument-volume-for';
 import note from '../blocks/note';
@@ -95,6 +96,18 @@ test('volume gives the master volume: 100 until set master volume runs', () => {
   runBlock(setVolume, world, { volume: 80 });
 
   expect(runBlock(volume, world)).toBe(30);
+});
+
+test('change master volume adds to the master volume, which stays from 0 to 100', () => {
+  const world = makeFakeWorld();
+  runBlock(setMasterVolume, world, { volume: 30 });
+
+  runBlock(changeMasterVolume, world, { by: -10 });
+  expect(runBlock(volume, world)).toBe(20);
+
+  runBlock(changeMasterVolume, world, { by: 90 });
+  expect(runBlock(volume, world)).toBe(100);
+  expect(world.sound.masterVolumes.map((change) => change.volume)).toEqual([30, 20, 100]);
 });
 
 test('instrument volume gives the volume notes on that instrument play at now', () => {

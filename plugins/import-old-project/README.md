@@ -37,8 +37,8 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 - **A special rule** (`special-blocks.ts` and the files it gathers) where one block needs more:
   pitch (with octaves worked out while running, an octave of `current`, `next` or `previous` as our
   `relative-pitch`, scale degrees with a sharp or flat, and "rest"),
-  rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box or a turtle
-  value, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
+  rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box, a turtle
+  value or the volume, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
   end fill (our fill holder), print of a grid (our grid or staff), set key worked out while running,
   random between two solfège names, note to frequency (our pitch to hertz, from the same name and
   octave), note in milliseconds, a transpose by part of a semitone (our
@@ -104,6 +104,10 @@ blocks work this way on purpose:
   rounded it to a whole number.
 - **A simple tuplet inside a tuplet** gave each of its notes the whole note value there; ours always
   fits them into one, as outside.
+- **Move block** used places on the stage; ours uses places in the workspace. The old block also
+  stayed joined to the block above it, so it still ran there; ours comes out of its stack.
+- **Run block** by name looked for the words on the block in the language of the app. Ours looks for
+  the block's own name, like `forward`, which is the same in every language.
 - **The app heap blocks** kept their heap under the name in their first slot, apart from the
   turtles' heaps. Ours read into and send the heap of their own stack, the one the other heap
   blocks use, so the name is left out. An address on another site turns the block red here.

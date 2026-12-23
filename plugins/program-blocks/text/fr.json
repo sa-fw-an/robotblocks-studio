@@ -6,11 +6,11 @@
   },
   "errors": {
     "noBlock": "Il n'y a pas de bloc avec l'identifiant '{block}'.",
+    "noBlockNamed": "Il n'y a pas de bloc avec l'identifiant ou le nom '{block}'.",
     "unknownBlock": "Créer un bloc ne connaît pas '{name}'. Utilise note, tempo, silence, start, ou le nom complet d'un bloc comme turtle.forward.",
     "notLoose": "Le bloc '{block}' doit être en haut de sa propre pile.",
     "insideItself": "Une pile ne peut pas être reliée à l'intérieur d'elle-même.",
-    "placeTaken": "Le bloc '{block}' a déjà un bloc à cet endroit.",
-    "pluggedBlock": "Le bloc '{block}' est branché dans un emplacement, alors on ne peut pas le supprimer tout seul."
+    "placeTaken": "Le bloc '{block}' a déjà un bloc à cet endroit."
   },
   "make-block": {
     "label": "créer un bloc",
@@ -38,7 +38,7 @@
     "slots": {
       "block": "bloc"
     },
-    "help": "Lance le bloc qui a cet identifiant, et les blocs en dessous. Un bloc commencer lance sa propre pile."
+    "help": "Lance le bloc qui a cet identifiant ou ce nom, et les blocs en dessous. Le nom peut être celui d'une action, ou celui d'un bloc, comme forward. Un bloc commencer lance sa propre pile."
   },
   "move-block": {
     "label": "déplacer le bloc",
@@ -47,7 +47,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Déplace la pile qui a cet identifiant jusqu'à x et y dans l'espace de travail."
+    "help": "Déplace le bloc qui a cet identifiant, et les blocs en dessous, jusqu'à x et y dans l'espace de travail, dans sa propre pile."
   },
   "delete-block": {
     "label": "supprimer le bloc",

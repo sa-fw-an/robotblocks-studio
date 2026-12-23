@@ -260,5 +260,19 @@
       "font": "Schriftart"
     },
     "help": "Ändert einen Wert der Schildkröte über seinen Schlüssel, genau wie der Setze-Block für diesen Schlüssel."
+  },
+  "change-value": {
+    "label": "Ändere Schildkrötenwert",
+    "slots": { "key": "Schlüssel", "by": "um" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "Richtung",
+      "color": "Farbe",
+      "shade": "Schattierung",
+      "grey": "Grau",
+      "pen-size": "Stiftdicke"
+    },
+    "help": "Zählt diese Zahl zu einem Wert der Schildkröte dazu, über seinen Schlüssel, wie die Stiftdicke. Nimm eine Minuszahl, um abzuziehen."
   }
 }

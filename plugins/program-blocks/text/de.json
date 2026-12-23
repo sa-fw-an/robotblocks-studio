@@ -6,11 +6,11 @@
   },
   "errors": {
     "noBlock": "Es gibt keinen Block mit der ID '{block}'.",
+    "noBlockNamed": "Es gibt keinen Block mit der ID oder dem Namen '{block}'.",
     "unknownBlock": "Block machen kennt '{name}' nicht. Benutze note, tempo, silence, start oder den vollen Namen eines Blocks wie turtle.forward.",
     "notLoose": "Der Block '{block}' muss oben in seinem eigenen Blockstapel sein.",
     "insideItself": "Ein Blockstapel kann nicht in sich selbst gesteckt werden.",
-    "placeTaken": "Beim Block '{block}' ist dort schon ein Block.",
-    "pluggedBlock": "Der Block '{block}' steckt in einem Steckplatz, darum kann er nicht allein gelöscht werden."
+    "placeTaken": "Beim Block '{block}' ist dort schon ein Block."
   },
   "make-block": {
     "label": "Block machen",
@@ -38,7 +38,7 @@
     "slots": {
       "block": "Block"
     },
-    "help": "Führt den Block mit dieser ID aus und die Blöcke darunter. Ein Starten-Block startet seinen eigenen Blockstapel."
+    "help": "Führt den Block mit dieser ID oder diesem Namen aus und die Blöcke darunter. Der Name kann der einer Aktion sein oder der eines Blocks, wie forward. Ein Starten-Block startet seinen eigenen Blockstapel."
   },
   "move-block": {
     "label": "Block verschieben",
@@ -47,7 +47,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Verschiebt den Blockstapel mit dieser ID auf x und y im Arbeitsplatz."
+    "help": "Verschiebt den Block mit dieser ID und die Blöcke darunter auf x und y im Arbeitsplatz, als eigenen Blockstapel."
   },
   "delete-block": {
     "label": "Block löschen",

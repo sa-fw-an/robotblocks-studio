@@ -547,6 +547,11 @@
     },
     "help": "Bütün səslərin guruluğunu təyin edir, 0-dan (səssiz) 100-ə (ən gur) qədər."
   },
+  "change-master-volume": {
+    "label": "ümumi guruluğu dəyiş",
+    "slots": { "by": "bu qədər" },
+    "help": "Bu ədədi ümumi guruluğa əlavə edir, o isə 0 ilə 100 arasında qalır. Çıxmaq üçün mənfi ədəd istifadə et."
+  },
   "multiply-note-value": {
     "label": "nota dəyərini vur",
     "slots": {

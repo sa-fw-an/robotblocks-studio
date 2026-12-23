@@ -260,5 +260,19 @@
       "font": "fuente"
     },
     "help": "Omoambue karumbe repy peteĩ iclave rupive, upe clave emoĩ bloque-icha."
+  },
+  "change-value": {
+    "label": "emoambue karumbe repy",
+    "slots": { "key": "clave", "by": "rupi" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "rumbo",
+      "color": "sa’y",
+      "shade": "ã",
+      "grey": "hungy",
+      "pen-size": "haiha tuichakue"
+    },
+    "help": "Ombojoapy ko papaha peteĩ karumbe repýre iclave rupive, haiha tuichakue-icha. Eipuru papaha sa’ive cero-gui reipe’a hag̃ua."
   }
 }

@@ -1,29 +1,27 @@
 import { fractionToNumber, isFraction, readFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Value } from '@rbs/plugin-api';
 import type { Turtle } from './memory';
-import { setHeading, setXY } from './turtle-setting';
+import { setHeading, setPenColor, setXY } from './turtle-setting';
 import { findTurtle } from './turtles';
 
+/** The turtle keys that hold a number, so `change-value` can add to them. The colour's number is its hue. */
+export const NUMBER_KEYS = ['x', 'y', 'heading', 'color', 'shade', 'grey', 'pen-size'] as const;
+
 /** The turtle keys `get-value` and `set-value` both know: where the turtle is and how its pen draws. */
-export const DRAWING_KEYS = [
-  'x',
-  'y',
-  'heading',
-  'color',
-  'shade',
-  'grey',
-  'pen-size',
-  'font',
-] as const;
+export const DRAWING_KEYS = [...NUMBER_KEYS, 'font'] as const;
 
 /** The turtle keys only `get-value` knows: what the thread has played, read from music. */
 export const MUSIC_KEYS = ['notes-played', 'note-value', 'pitch-number'] as const;
 
 type DrawingKey = (typeof DRAWING_KEYS)[number];
 export type MusicKey = (typeof MUSIC_KEYS)[number];
-type NumberKey = Exclude<DrawingKey, 'color' | 'font'>;
+type NumberKey = (typeof NUMBER_KEYS)[number];
 
 const PERCENT_MAX = 100;
+
+export function isNumberKey(key: string): key is NumberKey {
+  return NUMBER_KEYS.some((known) => known === key);
+}
 
 export function isDrawingKey(key: string): key is DrawingKey {
   return DRAWING_KEYS.some((known) => known === key);
@@ -74,6 +72,7 @@ export function setNumberKey(ctx: BlockCtx, key: NumberKey, number: number): voi
   if (key === 'x') setXY(ctx, number, turtle.y);
   if (key === 'y') setXY(ctx, turtle.x, number);
   if (key === 'heading') setHeading(ctx, number);
+  if (key === 'color') setPenColor(ctx, number);
   if (key === 'shade') turtle.shade = clampPercent(number);
   if (key === 'grey') turtle.grey = clampPercent(number);
   if (key === 'pen-size') turtle.penSize = Math.max(number, 0);
