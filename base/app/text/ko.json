@@ -212,7 +212,6 @@
       "sections": {
         "general": "일반",
         "look": "모양과 크기",
-        "online": "온라인",
         "plugins": "블록과 도구"
       },
       "reset": "기본값으로 되돌리기",
@@ -265,19 +264,6 @@
       "whatYouMake": {
         "label": "만들 것",
         "help": "어떤 블록과 도구가 먼저 보일지 정해요. 바꾸면 아래 플러그인도 바뀌어요."
-      },
-      "server": {
-        "label": "서버 주소",
-        "help": "내 컴퓨터에 있는 서버가 질문하기와 플래닛을 더해 줄 수 있어요. 혼자 쓰려면 비워 두세요.",
-        "example": "http://localhost:8787",
-        "off": "혼자서 작업하고 있어요.",
-        "connecting": "연결 중…",
-        "lost": "연결이 끊겼어요. 다시 시도하고 있어요. 서버가 실행 중인지 확인하세요.",
-        "connected": "연결됐어요: 이 서버는 {features}을(를) 제공해요.",
-        "offersNothing": "연결됐지만 이 서버는 아직 아무것도 제공하지 않아요.",
-        "badAddress": "웹 주소가 아니에요. 웹 주소는 http:// 또는 https://로 시작해요.",
-        "turnOn": "{plugins} 켜기",
-        "allOn": "제공하는 것이 모두 켜져 있어요"
       },
       "install": "앱 설치",
       "installHelp": "이 기기에 RobotBlocks Studio를 설치하면 앱처럼 열려요. 인터넷이 없어도 돼요."

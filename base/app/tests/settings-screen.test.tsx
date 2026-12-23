@@ -20,7 +20,7 @@ function openSettings(): HTMLElement {
   return screen.getByRole('dialog', { name: 'Settings' });
 }
 
-test('Settings lists General, Look and size, Online and Blocks and tools, then each plugin with settings', async () => {
+test('Settings lists General, Look and size and Blocks and tools, then each plugin with settings', async () => {
   await showWindow();
 
   const dialog = openSettings();
@@ -29,7 +29,7 @@ test('Settings lists General, Look and size, Online and Blocks and tools, then e
   const names = within(sections)
     .getAllByRole('button')
     .map((button) => button.textContent);
-  expect(names).toEqual(['General', 'Look and size', 'Online', 'Blocks and tools', 'Sea']);
+  expect(names).toEqual(['General', 'Look and size', 'Blocks and tools', 'Sea']);
 });
 
 test('Settings opens on its General section', async () => {
@@ -60,17 +60,6 @@ test('General no longer shows What you make, which lives under Blocks and tools'
   fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
 
   expect(within(dialog).queryByText('What you make')).toBeNull();
-});
-
-test('Online has the server address and how its connection is, and General does not', async () => {
-  await showWindow();
-  const dialog = openSettings();
-  expect(within(dialog).queryByRole('textbox', { name: 'Server address' })).toBeNull();
-
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Online' }));
-
-  expect(within(dialog).getByRole('textbox', { name: 'Server address' })).toBeTruthy();
-  expect(within(dialog).getByRole('status').textContent).toBe('Working on your own.');
 });
 
 test('the Plugins section shows the plugins page in Settings, with no second dialog', async () => {
@@ -117,7 +106,6 @@ test('each Settings section shows its icon before its name', async () => {
   expect(icons).toEqual([
     'rbs-icon rbs-icon-slider',
     'rbs-icon rbs-icon-eye',
-    'rbs-icon rbs-icon-globe',
     'rbs-icon rbs-icon-puzzle',
     'rbs-icon rbs-icon-wave',
   ]);

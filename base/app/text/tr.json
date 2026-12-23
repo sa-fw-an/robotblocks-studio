@@ -212,7 +212,6 @@
       "sections": {
         "general": "Genel",
         "look": "Görünüm ve boyut",
-        "online": "Çevrimiçi",
         "plugins": "Bloklar ve araçlar"
       },
       "reset": "Varsayılanlara dön",
@@ -265,19 +264,6 @@
       "whatYouMake": {
         "label": "Ne yapıyorsun",
         "help": "Hangi blokların ve araçların önce görüneceği. Değiştirirsen aşağıdaki eklentiler de değişir."
-      },
-      "server": {
-        "label": "Sunucu adresi",
-        "help": "Bilgisayarındaki bir sunucu Sor ve Gezegen'i ekleyebilir. Kendi başına çalışmak için boş bırak.",
-        "example": "http://localhost:8787",
-        "off": "Kendi başına çalışıyorsun.",
-        "connecting": "Bağlanıyor…",
-        "lost": "Bağlantı koptu, yeniden deneniyor. Sunucunun çalıştığından emin ol.",
-        "connected": "Bağlandı: bu sunucu şunları sunuyor: {features}.",
-        "offersNothing": "Bağlandı, ama bu sunucu henüz bir şey sunmuyor.",
-        "badAddress": "Bu bir web adresi değil. http:// ya da https:// ile başlar.",
-        "turnOn": "Aç: {plugins}",
-        "allOn": "Sunduğu her şey açık"
       },
       "install": "Uygulamayı yükle",
       "installHelp": "RobotBlocks Studio’yu bu cihaza koy, internet olmasa bile bir uygulama gibi açılsın."

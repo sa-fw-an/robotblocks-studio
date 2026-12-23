@@ -42,7 +42,6 @@ const HELLO = '{"features":["ai","planet"]}';
 function connectedTo(address: string) {
   const connector = makeServerConnector();
   connector.connectTo(address);
-  vi.advanceTimersByTime(500);
   opened.at(-1)?.say('hello', HELLO);
   return connector;
 }
@@ -53,7 +52,6 @@ test('a new address shows Connecting, then opens one stream at /events', () => {
   connector.connectTo('http://localhost:8787');
 
   expect(connector.connection()).toEqual({ kind: 'connecting' });
-  vi.advanceTimersByTime(500);
   expect(opened.map((stream) => stream.url)).toEqual(['http://localhost:8787/events']);
 });
 
@@ -61,17 +59,6 @@ test("the server's hello makes the connection connected, with its features", () 
   const connector = connectedTo('http://localhost:8787');
 
   expect(connector.connection()).toEqual({ kind: 'connected', features: ['ai', 'planet'] });
-});
-
-test('typing an address letter by letter opens one stream, for the last address', () => {
-  const connector = makeServerConnector();
-
-  connector.connectTo('http://localhost:8');
-  connector.connectTo('http://localhost:87');
-  connector.connectTo('http://localhost:8787');
-  vi.advanceTimersByTime(500);
-
-  expect(opened.map((stream) => stream.url)).toEqual(['http://localhost:8787/events']);
 });
 
 test('pings keep the connection; a minute with no word from the server loses it', () => {
@@ -114,7 +101,6 @@ test('a lost connection that comes back is connected again', () => {
 test('a hello that is not JSON counts as a lost connection', () => {
   const connector = makeServerConnector();
   connector.connectTo('http://localhost:8787');
-  vi.advanceTimersByTime(500);
 
   opened[0]?.say('hello', 'not json');
 
@@ -125,7 +111,6 @@ test('a changed address closes the old stream and opens a new one', () => {
   const connector = connectedTo('http://localhost:8787');
 
   connector.connectTo('http://localhost:9000');
-  vi.advanceTimersByTime(500);
 
   expect(opened[0]?.isClosed).toBe(true);
   expect(opened[1]?.url).toBe('http://localhost:9000/events');

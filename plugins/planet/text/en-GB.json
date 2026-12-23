@@ -11,7 +11,6 @@
     "back": "Back to my project",
     "tutorial": "How it works",
     "search": "Search projects and people",
-    "openSettings": "Open Settings",
     "tryAgain": "Try again"
   },
   "screens": {
@@ -235,7 +234,7 @@
     "offered": "Your changes are offered. Its maker can take them."
   },
   "problems": {
-    "off": "This server runs without Planet. Choose another one in Settings.",
+    "off": "This server runs without Planet.",
     "noAnswer": "Planet does not answer. Try again in a moment.",
     "tooMany": "Too many at once. Wait a while, then try again.",
     "wrongKey": "This browser can't change that project.",
@@ -248,11 +247,11 @@
     "tooManyWaiting": "5 saves already wait to sync. Go online to send them first.",
     "stillWaiting": "This project waits to go online first.",
     "other": "Something went wrong on the server. Try again.",
-    "notConnected": "Planet needs a server. Add its address in Settings."
+    "notConnected": "Planet needs a server."
   },
   "link": {
     "pressPlay": "Press Play to hear this project.",
     "play": "Play",
-    "notConnected": "This link opens a project on Planet, but Planet isn't connected. Add a server in Settings, then open the link again."
+    "notConnected": "This link opens a project on Planet, but Planet isn't connected."
   }
 }

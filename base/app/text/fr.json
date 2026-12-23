@@ -212,7 +212,6 @@
       "sections": {
         "general": "Général",
         "look": "Apparence et taille",
-        "online": "En ligne",
         "plugins": "Blocs et outils"
       },
       "reset": "Remettre les valeurs par défaut",
@@ -265,19 +264,6 @@
       "whatYouMake": {
         "label": "Ce que tu crées",
         "help": "Quels blocs et outils s'affichent en premier. Le changer change les extensions plus bas."
-      },
-      "server": {
-        "label": "Adresse du serveur",
-        "help": "Un serveur sur ton ordinateur peut ajouter Demander et Planète. Laisse vide pour travailler seul.",
-        "example": "http://localhost:8787",
-        "off": "Tu travailles de ton côté.",
-        "connecting": "Connexion…",
-        "lost": "Connexion perdue, nouvel essai en cours. Vérifie que le serveur est lancé.",
-        "connected": "Connecté : ce serveur propose {features}.",
-        "offersNothing": "Connecté, mais ce serveur ne propose encore rien.",
-        "badAddress": "Ce n'est pas une adresse web. Elle commence par http:// ou https://.",
-        "turnOn": "Activer {plugins}",
-        "allOn": "Tout ce qu'il propose est activé"
       },
       "install": "Installer l'appli",
       "installHelp": "Mets RobotBlocks Studio sur cet appareil : il s’ouvre comme une appli, même hors ligne."

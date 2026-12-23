@@ -32,13 +32,12 @@ test('searching for a section name finds all its settings', async () => {
   expect(within(dialog).getByRole('group', { name: 'Block size' })).toBeTruthy();
 });
 
-test('searching for "server" finds the server address under Online', async () => {
+test('searching for "server" finds nothing: its address is not a setting', async () => {
   await showWindow();
 
   const dialog = searchFor('server');
 
-  expect(within(dialog).getByRole('heading', { name: 'Online' })).toBeTruthy();
-  expect(within(dialog).getByRole('textbox', { name: 'Server address' })).toBeTruthy();
+  expect(within(dialog).getByText('No settings match your search.')).toBeTruthy();
 });
 
 test('a setting with no help line is not found by the words of its text key', async () => {

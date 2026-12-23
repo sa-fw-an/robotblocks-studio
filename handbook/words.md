@@ -108,9 +108,9 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 |---|---|---|
 | **server** | The optional local program in `server/` that some plugins call, like for sharing projects. The app works without it. | backend, API |
 | **server feature** | One part of the server with its own routes, like sharing projects. It is on when its lines in `server/.env` are filled in. | service, module |
-| **server address** | Where the app finds the server, like `http://localhost:8787`. A plugin reads it with `api.server.address()`. | server URL |
+| **server address** | Where the app finds the server, like `http://localhost:8787`. It is set when the app is built (`VITE_RBS_SERVER`). A plugin reads it with `api.server.address()`. | server URL |
 | **route** | One thing the server answers, by method and path, like `GET /health`. | endpoint |
-| **connection** | The one line the app keeps open to the server (`GET /events`). The server says hello with its features when it opens, and pings every 25 seconds. Settings shows it: Connected, Connecting…, Lost connection, or Working on your own. | socket, link, subscription |
+| **connection** | The one line the app keeps open to the server (`GET /events`). The server says hello with its features when it opens, and pings every 25 seconds. It is `connected`, `connecting`, `lost`, or `off` when the app has no server. | socket, link, subscription |
 | **ping** | The small message the server sends on the connection every 25 seconds, so the app knows it is still there. | heartbeat, keep-alive |
 | **Planet** | The server feature for sharing projects: each project is a repo with its history. Track, save moments, travel back, share, find, like and remix. | gallery, community |
 | **repo** | One project on Planet, with its save, picture and every saved version. Its name is the `repoName`. | folder, record |

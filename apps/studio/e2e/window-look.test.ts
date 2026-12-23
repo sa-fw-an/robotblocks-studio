@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { chooseFromProjectMenu } from './project-menu-page';
-import { fakeConnection, SILENT_SERVER } from './server-page';
-import { setServerAddress, turnOnPlugins } from './settings-page';
+import { fakeConnection } from './server-page';
+import { turnOnPlugins } from './settings-page';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -28,9 +28,8 @@ test('a plugin’s toolbar button is as quiet as the window’s own, not the bro
 }) => {
   await fakeConnection(page, ['ai']);
   await openApp(page);
-  await setServerAddress(page, SILENT_SERVER);
   await turnOnPlugins(page, ['Ask']);
-  // Setting the address left the pointer on Settings, which would show its hover look.
+  // Turning Ask on left the pointer on Settings, which would show its hover look.
   await page.mouse.move(600, 400);
   const settings = page.getByRole('button', { name: 'Settings', exact: true });
   const ask = page.getByRole('button', { name: 'Ask AI' });

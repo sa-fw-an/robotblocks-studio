@@ -212,7 +212,6 @@
       "sections": {
         "general": "Izugbe",
         "look": "Ọdịdị na nha",
-        "online": "Ịntanetị",
         "plugins": "Ngọngọ na ngwaọrụ"
       },
       "reset": "Laghachi na ndabara",
@@ -265,19 +264,6 @@
       "whatYouMake": {
         "label": "Ihe ị na-eme",
         "help": "Ngọngọ na ngwaọrụ ndị na-ebu ụzọ pụta. Ịgbanwe ya na-agbanwe ngwa mgbakwunye ndị dị n’okpuru."
-      },
-      "server": {
-        "label": "Adreesị sava",
-        "help": "Sava dị na kọmputa gị nwere ike ịgbakwunye Jụọ na Planet. Hapụ ya efu ka ị rụọ ọrụ n'onwe gị.",
-        "example": "http://localhost:8787",
-        "off": "Ị na-arụ ọrụ naanị gị.",
-        "connecting": "Ana m ejikọ…",
-        "lost": "Njikọ furu efu, ana m anwa ọzọ. Lelee na sava na-agba.",
-        "connected": "Ejikọọla: sava a na-enye {features}.",
-        "offersNothing": "Ejikọọla, mana sava a anaghị enye ihe ọ bụla ugbu a.",
-        "badAddress": "Nke ahụ abụghị adreesị weebụ. Ọ na-amalite na http:// ma ọ bụ https://.",
-        "turnOn": "Gbanye {plugins}",
-        "allOn": "Ihe niile ọ na-enye gbanyere"
       },
       "install": "Wụnye ngwa",
       "installHelp": "Tinye RobotBlocks Studio na ngwaọrụ a, ka ọ mepee dị ka ngwa, ọbụlagodi na-enweghị ịntanetị."

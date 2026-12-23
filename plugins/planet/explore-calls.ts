@@ -1,6 +1,6 @@
 import type { ServerCheckService } from '../server-check/services';
 import { findKeptList, keepList } from './browse-cache';
-import { askPlanet, checked, fetchPlanet, isFixedInSettings } from './planet-request';
+import { askPlanet, checked, fetchPlanet, isWithoutPlanet } from './planet-request';
 import type { Answer } from './planet-request';
 import { readLikes, readProjectPage, readTagManifest } from './read-projects';
 import type { ProjectPage, TagChoice } from './read-projects';
@@ -48,7 +48,7 @@ export async function listProjects(
     keepList(query, answer.value);
     return listed(answer, false);
   }
-  if (isFixedInSettings(answer.problem)) return answer;
+  if (isWithoutPlanet(answer.problem)) return answer;
   const kept = findKeptList(query);
   return kept === undefined ? answer : listed({ isOk: true, value: kept }, true);
 }

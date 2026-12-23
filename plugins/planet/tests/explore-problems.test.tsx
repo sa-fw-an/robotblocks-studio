@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { FeatureCheck } from '../../server-check/services';
 import { ADDRESS, LIST, fakeServer, showPlanet } from './show-planet';
@@ -14,23 +14,20 @@ afterEach(() => {
 const PLANET_ON: FeatureCheck = { isOn: true, address: ADDRESS };
 const NO_ADDRESS: FeatureCheck = { isOn: false, reason: 'noAddress' };
 
-test('with no server, Explore says Planet is not connected, and its button opens Settings', async () => {
-  const { planet, openSettings } = await showPlanet({ check: NO_ADDRESS });
+test('with no server, Explore says Planet is not connected, with nothing to press', async () => {
+  await showPlanet({ check: NO_ADDRESS });
 
   expect(await screen.findByRole('heading', { name: "Planet isn't connected" })).toBeTruthy();
   expect(screen.queryByText('No projects found')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Most liked' })).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Open Settings' }));
-
-  expect(openSettings).toHaveBeenCalledOnce();
-  expect(planet.readShown()).toBe('nothing');
+  expect(within(screen.getByRole('alert')).queryByRole('button')).toBeNull();
 });
 
 test('a server that runs without Planet says so', async () => {
   await showPlanet({ check: { isOn: false, reason: 'featureOff' } });
 
   expect(await screen.findByRole('heading', { name: 'This server has no Planet' })).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Open Settings' })).toBeTruthy();
+  expect(within(screen.getByRole('alert')).queryByRole('button')).toBeNull();
 });
 
 test('a failed list says so, and Try again asks for it again', async () => {
