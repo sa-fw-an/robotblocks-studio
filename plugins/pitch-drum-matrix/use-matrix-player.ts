@@ -19,6 +19,7 @@ export function useMatrixPlayer(api: PluginApi, matrix: Matrix) {
   // The stop of the preview playing now. Stopping one that ended does nothing.
   const stopPreview = useRef<() => void>(() => undefined);
   const play = () => {
+    stopPreview.current();
     const stepsByRow = matrix.pitches.map((_pitch, row) => rowSteps(api, matrix, row));
     const steps = stepsByRow.flat();
     // A row with both a pitch and a drum is two steps; a quiet row is one.
