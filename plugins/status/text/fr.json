@@ -1,6 +1,9 @@
 {
   "title": "État",
   "description": "Un tableau en direct des valeurs de chaque tortue, comme son tempo et sa dernière hauteur, pendant que le programme tourne.",
+  "templates": {
+    "status": "état"
+  },
   "status": {
     "label": "état",
     "help": "Clique pour ouvrir l'outil État : un tableau en direct des valeurs de chaque tortue pendant que le programme tourne. Mets des blocs afficher à l'intérieur, chacun avec une valeur comme x ou une variable, pour choisir les colonnes."

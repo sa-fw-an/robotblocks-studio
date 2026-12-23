@@ -1,6 +1,9 @@
 {
   "title": "Status",
   "description": "A live table of each turtle's values, like its tempo and last pitch, while the program runs.",
+  "templates": {
+    "status": "status"
+  },
   "status": {
     "label": "status",
     "help": "Click to open the Status tool: a live table of each turtle's values while the program runs. Put print blocks inside, each holding a value like x or a variable, to pick the columns.",
