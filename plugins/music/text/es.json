@@ -963,7 +963,7 @@
     "slots": {
       "interval": "intervalo"
     },
-    "help": "Duplica el tamaño de un intervalo."
+    "help": "Hace doblemente aumentado un intervalo aumentado con nombre, un semitono más ancho, y doblemente disminuido uno disminuido, un semitono más estrecho. Duplica cualquier otro intervalo o número."
   },
   "set-temperament": {
     "label": "poner temperamento",

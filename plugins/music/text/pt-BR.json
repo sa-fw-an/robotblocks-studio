@@ -915,7 +915,7 @@
     "slots": {
       "interval": "intervalo"
     },
-    "help": "Dobra o tamanho de um intervalo."
+    "help": "Torna duplamente aumentado um intervalo aumentado com nome, um semitom maior, e duplamente diminuto um diminuto, um semitom menor. Dobra qualquer outro intervalo ou número."
   },
   "set-temperament": {
     "label": "definir temperamento",

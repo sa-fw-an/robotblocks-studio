@@ -915,7 +915,7 @@
     "slots": {
       "interval": "intervalle"
     },
-    "help": "Double la taille d'un intervalle."
+    "help": "Rend doublement augmenté un intervalle augmenté nommé, un demi-ton plus grand, et doublement diminué un intervalle diminué, un demi-ton plus petit. Double tout autre intervalle ou nombre."
   },
   "set-temperament": {
     "label": "définir le tempérament",

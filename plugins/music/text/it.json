@@ -915,7 +915,7 @@
     "slots": {
       "interval": "intervallo"
     },
-    "help": "Raddoppia la grandezza di un intervallo."
+    "help": "Rende più che aumentato un intervallo aumentato con un nome, un semitono più ampio, e più che diminuito uno diminuito, un semitono più stretto. Raddoppia ogni altro intervallo o numero."
   },
   "set-temperament": {
     "label": "imposta temperamento",
