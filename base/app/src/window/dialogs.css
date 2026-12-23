@@ -278,6 +278,20 @@
   pointer-events: auto;
 }
 
+.rbs-dialog-box-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--rbs-gap);
+}
+
+/* The close button's middle lines up with the title's, in the corner of the box. */
+.rbs-dialog-box-top .rbs-icon-button {
+  flex: none;
+  margin-block: -0.5rem;
+  margin-inline-end: -0.5rem;
+}
+
 .rbs-dialog-box h2 {
   margin: 0 0 0.5rem;
   font-size: var(--rbs-text-lg);

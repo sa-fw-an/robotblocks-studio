@@ -124,7 +124,6 @@
     "put": "Mettilo nel mio progetto",
     "starters": "Per iniziare",
     "note": "Tutto quello che Chiedi aggiunge è un solo passo. Annulla lo toglie.",
-    "privacy": "Le tue parole e il tuo progetto vanno a un'azienda di IA. Non scrivere il tuo nome né niente di privato.",
     "save": "Salva la chat",
     "showBlocks": "Mostra questi blocchi nello spazio di lavoro",
     "learnMore": "Scopri di più",
@@ -132,6 +131,12 @@
     "stopped": "Hai fermato questa risposta.",
     "tryAgain": "Riprova",
     "edit": "Modifica il messaggio"
+  },
+  "notice": {
+    "title": "Prima di chiedere",
+    "words": "Le tue parole e il tuo progetto vanno a un'azienda di IA. Non scrivere il tuo nome né niente di privato.",
+    "ok": "OK",
+    "close": "Chiudi"
   },
   "put": {
     "where": "Dove lo metto?",

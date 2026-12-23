@@ -171,13 +171,17 @@ test('with the ai feature off, Ask says why and its starters and Send are off', 
   expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
 });
 
-test.each(['Helper', 'Tune maker', 'Reflection'])(
-  'the %s says that words go to an AI company, and to write nothing private',
-  async (mode) => {
-    serverAnswersInTurn([{}]);
-    await showHelper();
-    if (mode !== 'Helper') pickMode(mode);
+test('the first time Ask opens, a notice says to write nothing private, and X closes it for good', async () => {
+  localStorage.clear();
+  serverAnswersInTurn([{}, {}]);
+  await showAsk(MELODY);
+  const notice = screen.getByRole('dialog', { name: 'Before you ask' });
+  expect(notice.textContent).toContain("go to an AI company. Don't write your name");
 
-    expect(screen.getByText(/go to an AI company\. Don't write your name/)).toBeTruthy();
-  },
-);
+  fireEvent.click(within(notice).getByRole('button', { name: 'Close' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+
+  cleanup();
+  await showAsk(MELODY);
+  expect(screen.queryByRole('dialog')).toBeNull();
+});

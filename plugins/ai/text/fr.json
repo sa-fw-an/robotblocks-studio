@@ -124,7 +124,6 @@
     "put": "Le mettre dans mon projet",
     "starters": "Pour démarrer vite",
     "note": "Tout ce que Demander ajoute compte pour une seule étape. Annuler le retire.",
-    "privacy": "Tes mots et ton projet sont envoyés à une entreprise d'IA. N'écris pas ton nom ni rien de privé.",
     "save": "Enregistrer la discussion",
     "showBlocks": "Afficher ces blocs dans l'espace de travail",
     "learnMore": "En savoir plus",
@@ -132,6 +131,12 @@
     "stopped": "Tu as arrêté cette réponse.",
     "tryAgain": "Réessayer",
     "edit": "Modifier le message"
+  },
+  "notice": {
+    "title": "Avant de demander",
+    "words": "Tes mots et ton projet sont envoyés à une entreprise d'IA. N'écris pas ton nom ni rien de privé.",
+    "ok": "OK",
+    "close": "Fermer"
   },
   "put": {
     "where": "Où doit-il aller ?",
