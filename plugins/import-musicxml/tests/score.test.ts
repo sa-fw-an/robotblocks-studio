@@ -142,6 +142,21 @@ test('a compressed .mxl file is read from the score its container names', () => 
   expect(readBytes(zip)).toMatchObject({ songs: [{ song: { parts: [{ name: 'Piano' }] } }] });
 });
 
+test('a small .mxl file that says it unpacks to gigabytes is not unpacked', () => {
+  const container = '<container><rootfiles><rootfile full-path="a.xml"/></rootfiles></container>';
+  const zip = zipSync({
+    'META-INF/container.xml': strToU8(container),
+    'a.xml': strToU8(onePart([note('A4', 1)])),
+  });
+  // The zip's list at its end gives each file's unpacked size, 24 bytes after the file's mark "PK", 1, 2.
+  const mark = zip.findLastIndex(
+    (_byte, at) => zip[at] === 0x50 && zip[at + 1] === 0x4b && zip[at + 2] === 1,
+  );
+  new DataView(zip.buffer).setUint32(mark + 24, 200_000_000, true);
+
+  expect(readBytes(zip)).toEqual({ problem: 'brokenMxl' });
+});
+
 test('files that are not MusicXML say what is wrong, kindly', () => {
   const bytes = (text: string) => new TextEncoder().encode(text);
 
