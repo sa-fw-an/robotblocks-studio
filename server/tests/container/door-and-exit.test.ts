@@ -1,3 +1,4 @@
+import { once } from 'node:events';
 import { createServer, request } from 'node:http';
 import { connect } from 'node:net';
 import type { AddressInfo, Server, Socket } from 'node:net';
@@ -79,13 +80,14 @@ test('the door cuts off a caller who asks for a lot and reads none of it', async
   );
   const door = makeDoor('127.0.0.1', web, 50);
   const port = await listen(door);
+  const isIn = once(door, 'connection');
   const caller = connect(port, '127.0.0.1', () =>
     caller.write('GET / HTTP/1.1\r\nhost: a\r\n\r\n'),
   );
   caller.on('error', () => undefined);
   caller.pause();
   const countOpen = () => promisify(door.getConnections.bind(door))();
-  await expect.poll(countOpen).toBe(1);
+  await isIn;
 
   await expect.poll(countOpen).toBe(0);
   caller.destroy();

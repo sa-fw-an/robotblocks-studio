@@ -90,10 +90,18 @@ test('a name is taken whatever its capitals are, and by one of two who ask at on
 
 test('an unknown name and a wrong password get the same answer, and both cost a password check', async () => {
   const { address } = await startWith('erik');
+  // The shortest of three, each from someone else: one stall of a busy computer says nothing.
   const wrong = async (username: string) => {
-    const start = performance.now();
-    const { status, body } = await post(address, '/signIn', { username, password: 'not this one' });
-    return { answer: { status, body }, took: performance.now() - start };
+    const times: number[] = [];
+    let answer = {};
+    for (const caller of ['10.0.2.1', '10.0.2.2', '10.0.2.3']) {
+      const start = performance.now();
+      const attempt = { username, password: 'not this one' };
+      const { status, body } = await post(address, '/signIn', attempt, { caller });
+      times.push(performance.now() - start);
+      answer = { status, body };
+    }
+    return { answer, took: Math.min(...times) };
   };
 
   const known = await wrong('erik');
