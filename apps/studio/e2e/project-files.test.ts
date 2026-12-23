@@ -98,8 +98,10 @@ test('with file pickers, Ctrl/Cmd+O keeps the opened file and Ctrl/Cmd+S writes 
   await withoutFilePickers(page);
   const saved = await downloadWithKeys(page);
   await fakePickersWith(page, saved.bytes);
+  await renameByTitle(page, 'Rain', 'Not saved');
 
   await page.keyboard.press('ControlOrMeta+o');
+  await expect(page.locator('.rbs-title-words')).toHaveText('Rain');
   await renameByTitle(page, 'Rain', 'Rain again');
   await page.keyboard.press('ControlOrMeta+s');
 
