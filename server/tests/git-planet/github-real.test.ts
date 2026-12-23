@@ -68,6 +68,19 @@ test('a file that is not there has no sha', async () => {
   });
 });
 
+test('two files written at the same time are both kept', async () => {
+  await githubReal.createRepo('two', '');
+
+  await Promise.all(
+    ['a.json', 'b.json'].map((path) =>
+      githubReal.putFile('two', { path, base64: toBase64(path), message: 'Add' }),
+    ),
+  );
+
+  expect((await githubReal.getFile('two', 'a.json')).text).toBe('a.json');
+  expect((await githubReal.getFile('two', 'b.json')).text).toBe('b.json');
+});
+
 test.each([
   '/getProjectData?repoName=song',
   '/getProjectDataAtCommit?repoName=song&sha=abc',

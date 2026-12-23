@@ -5,6 +5,7 @@ import type { FileToPut, GitHost, RepoFile } from './git-host.ts';
 import { httpError } from './http-error.ts';
 import { getAuthenticatedOctokit } from './octokit.ts';
 import { gitEnvironment } from './run-git.ts';
+import { inTurn } from './turns.ts';
 
 const API_VERSION = { 'X-GitHub-Api-Version': '2022-11-28' };
 
@@ -133,7 +134,10 @@ export const githubReal: GitHost = {
     return (await findFile(repo, 'projectData.json', ref)).size;
   },
   async putFile(repo, file) {
-    await putFile(await getAuthenticatedOctokit(), repo, file);
+    // GitHub refuses two changes to one repo at the same time.
+    await inTurn(`files of ${repo}`, async () =>
+      putFile(await getAuthenticatedOctokit(), repo, file),
+    );
   },
   async listCommits(repo) {
     const octokit = await getAuthenticatedOctokit();
