@@ -81,7 +81,7 @@ test('a project waiting offline is made, then its versions go in the order they 
     '/edit': { message: 'ok' },
   });
 
-  const sent = await syncDrafts({ server: SERVER, planet, drafts });
+  const { sent } = await syncDrafts({ server: SERVER, planet, drafts });
 
   expect(sent).toBe(3);
   expect(calls.map((call) => call.path)).toEqual(['/create', '/edit', '/edit']);
@@ -110,7 +110,7 @@ test('when one version fails, the rest of its project wait, and other projects s
     return Promise.resolve(Response.json({}, { status: edits === 1 ? 500 : 200 }));
   });
 
-  const sent = await syncDrafts({ server: SERVER, planet, drafts });
+  const { sent } = await syncDrafts({ server: SERVER, planet, drafts });
 
   expect(sent).toBe(1);
   expect((await drafts.list()).map((draft) => draft.id)).toEqual(['a1', 'a2']);
@@ -136,7 +136,7 @@ test('signed out, drafts wait, and none is sent', async () => {
   await drafts.add(version('a1', 'a', '2026-12-01'));
   const calls = fakeServer({ '/edit': { message: 'ok' } });
 
-  expect(await syncDrafts({ server: SERVER, planet, drafts })).toBe(0);
+  expect(await syncDrafts({ server: SERVER, planet, drafts })).toEqual({ sent: 0 });
   expect(calls).toEqual([]);
   expect(await drafts.list()).toHaveLength(1);
 });

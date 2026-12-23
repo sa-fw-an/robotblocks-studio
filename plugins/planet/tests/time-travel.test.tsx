@@ -10,6 +10,7 @@ import {
   showPlanet,
   storeMemory,
 } from './show-planet';
+import type { Call } from './show-planet';
 
 afterEach(() => {
   cleanup();
@@ -190,6 +191,78 @@ test('offline, a saved moment waits in Time travel until the browser is back onl
 
   expect(await within(travelPanel()).findByText('Waits to sync')).toBeTruthy();
   expect(within(travelPanel()).getByText('On the bus')).toBeTruthy();
+});
+
+async function saveMomentInTimeTravel(message: string): Promise<void> {
+  fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Save this moment…' }));
+  fireEvent.change(screen.getByLabelText('What did you change?'), { target: { value: message } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save moment' }));
+  await vi.waitFor(() => {
+    expect(screen.queryByText('Working…')).toBeNull();
+  });
+}
+
+function sentMessages(calls: Call[]) {
+  const edits = calls.filter((call) => call.path === '/edit');
+  return edits.map((call) => (call.body as { commitMessage: string }).commitMessage);
+}
+
+test('a moment that waits goes to Planet before a newer one, so the newest work stays the newest', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('no server')));
+  await saveMomentInTimeTravel('Moment A');
+  expect(await (await planet.openDrafts()).list()).toHaveLength(1);
+
+  // The server is back, and the browser never noticed it was away.
+  const calls = fakeServer({ ...HISTORY, '/edit': { message: 'ok' } });
+  await saveMomentInTimeTravel('Moment B');
+
+  await vi.waitFor(() => {
+    expect(sentMessages(calls)).toEqual(['Moment A', 'Moment B']);
+  });
+  expect(await (await planet.openDrafts()).list()).toEqual([]);
+});
+
+test('while an older moment can not go, a newer one waits behind it', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('no server')));
+  await saveMomentInTimeTravel('Moment A');
+
+  fakeServer({ ...HISTORY, '/edit': { status: 429, json: {} } });
+  await saveMomentInTimeTravel('Moment B');
+
+  const drafts = await (await planet.openDrafts()).list();
+  expect(drafts.map((draft) => draft.kind === 'version' && draft.message)).toEqual([
+    'Moment A',
+    'Moment B',
+  ]);
+});
+
+test('a moment that is too big to go does not hold up the newer ones, and is kept', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const { planet, notify } = await showPlanet({ shown: 'mine' });
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('no server')));
+  await saveMomentInTimeTravel('Moment A');
+  let edits = 0;
+  vi.stubGlobal('fetch', (url: string) => {
+    if (url.includes('/edit')) edits += 1;
+    const isTooBig = url.includes('/edit') && edits === 1;
+    return Promise.resolve(Response.json([], { status: isTooBig ? 413 : 200 }));
+  });
+
+  await saveMomentInTimeTravel('Moment B');
+
+  expect(edits).toBe(2);
+  const drafts = await (await planet.openDrafts()).list();
+  expect(drafts.map((draft) => draft.kind === 'version' && draft.message)).toEqual(['Moment A']);
+  expect(notify).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      words: 'The project is too big to share. Try it with fewer sounds or pictures.',
+      kind: 'warning',
+    }),
+  );
 });
 
 test('going back with unsaved changes asks first, and Go back without saving restores that moment', async () => {
