@@ -49,10 +49,10 @@ test('each ring of the wheel is read out by its own label', () => {
   expect(rings.map((ring) => ring.getAttribute('aria-label'))).toEqual(['name', 'octave']);
 });
 
-test('each ring is one stop in the Tab order', () => {
+test('each ring is one stop in the Tab order, on its picked wedge', () => {
   renderPicker(NameAndOctave);
   const tabStops = screen.getAllByRole('radio').filter((wedge) => wedge.tabIndex === 0);
-  expect(tabStops.map((wedge) => wedge.getAttribute('aria-label'))).toEqual(['do', '3']);
+  expect(tabStops.map((wedge) => wedge.getAttribute('aria-label'))).toEqual(['do', '4']);
 });
 
 test('picking a wedge shows the text the picker gives back and previews it', () => {
@@ -110,5 +110,16 @@ test('on a phone each list is one Tab stop, on its picked choice, and arrows mov
   const tabStops = screen.getAllByRole('radio').filter((choice) => choice.tabIndex === 0);
   expect(tabStops.map((choice) => choice.textContent)).toEqual(['do', '4']);
   fireEvent.keyDown(screen.getByRole('radio', { name: 'do' }), { key: 'ArrowRight' });
+  expect(document.activeElement).toBe(screen.getByRole('radio', { name: 're' }));
+});
+
+test('on a phone in a right-to-left language Left goes to the next choice, which is on the left', () => {
+  fakePhoneScreen();
+  document.body.dir = 'rtl';
+  renderPicker(NameAndOctave);
+
+  fireEvent.keyDown(screen.getByRole('radio', { name: 'do' }), { key: 'ArrowLeft' });
+  document.body.removeAttribute('dir');
+
   expect(document.activeElement).toBe(screen.getByRole('radio', { name: 're' }));
 });

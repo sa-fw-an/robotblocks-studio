@@ -1,7 +1,16 @@
-import { expect, test } from 'vitest';
-import { makeIdMaker, newStacksStep } from '../src/index';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { makeCountedIdMaker, makeIdMaker, newStacksStep } from '../src/index';
 import type { EditStep, Project } from '../src/index';
 import { EMPTY_PROJECT } from './empty-project';
+
+// New ids get no random letters here, so the tests know them.
+beforeEach(() => {
+  vi.spyOn(crypto, 'getRandomValues').mockReturnValue(new Uint8Array());
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 function makeProject(): Project {
   return {
@@ -22,10 +31,17 @@ function addedNames(step: EditStep): unknown[] {
   );
 }
 
-test('an id maker counts up and skips ids the project has', () => {
-  const makeId = makeIdMaker(makeProject(), 'new');
+test('a counted id maker counts up and skips ids the project has', () => {
+  const makeId = makeCountedIdMaker(makeProject(), 'new');
 
   expect([makeId(), makeId(), makeId()]).toEqual(['new1', 'new3', 'new4']);
+});
+
+test('two people adding blocks to the same project get different ids', () => {
+  vi.restoreAllMocks();
+  const project = makeProject();
+
+  expect(makeIdMaker(project, 'new')()).not.toBe(makeIdMaker(project, 'new')());
 });
 
 test('a new stack is one edit step: its blocks with new ids, linked, then the stack', () => {

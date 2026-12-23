@@ -40,6 +40,24 @@ test('arrow keys walk into the stack and out again', async () => {
   expect(view.getState().focus).toEqual({ block: 's1' });
 });
 
+test('collapsing the block around the focused one leaves the first block as the Tab stop', async () => {
+  const { source, view } = await renderWorkspace();
+  act(() => {
+    view.setState({ focus: { block: 'l1' } });
+  });
+
+  source.apply({
+    label: 'editor.collapse',
+    source: 'user',
+    changes: [{ kind: 'setCollapsed', id: 's1', before: false, after: true }],
+    focus: ['s1'],
+  });
+  await settle();
+  await userEvent.setup().tab();
+
+  expect(focusedLabel()).toContain('start, start, block 1 of 1');
+});
+
 test('Enter on a slot opens its picker', async () => {
   const { view } = await renderWorkspace();
   const user = userEvent.setup();

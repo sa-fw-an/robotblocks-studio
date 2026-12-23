@@ -9,7 +9,8 @@ export function makeListeners<Update = void>() {
       };
     },
     tell: (update: Update) => {
-      for (const listener of listeners) listener(update);
+      // A copy, since a listener may redraw the window, which stops listening and starts again.
+      for (const listener of [...listeners]) listener(update);
     },
   };
 }

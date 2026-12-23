@@ -366,6 +366,7 @@
       "closeQuestion": "¿Cerrar {tool} sin crear bloques?",
       "closeYes": "Cerrar",
       "closeNo": "Dejar abierta",
+      "moveQuestion": "¿Mover {tool} sin crear bloques? Se perderá tu trabajo ahí.",
       "minimize": "Minimizar",
       "backToWindow": "Volver a la ventana",
       "minimizeStage": "Minimizar el escenario",

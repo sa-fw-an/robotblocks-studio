@@ -81,6 +81,14 @@ test('typed text 1/0 does not read as a number', () => {
   expect(readFraction('1/0')).toBeUndefined();
 });
 
+test('a number too long to hold does not read as a number', () => {
+  const tooLong = '9'.repeat(400);
+  expect(readFraction(tooLong)).toBeUndefined();
+  expect(readFraction('9'.repeat(307))).toBeUndefined();
+  expect(readFraction(`0.${tooLong}`)).toBeUndefined();
+  expect(readFraction(`1/${tooLong}`)).toBeUndefined();
+});
+
 test('empty text does not read as a number', () => {
   expect(readFraction('')).toBeUndefined();
 });

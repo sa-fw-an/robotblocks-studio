@@ -3,6 +3,7 @@ import { listLinks, markStack } from './links';
 import type { Link } from './links';
 import type { OpenProblem } from './open-report';
 import { makeDefinitionFinder } from './placeholders';
+import type { DefinitionFinder } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
 const SLOT_SHAPES: readonly string[] = ['value', 'yes-no'];
@@ -30,8 +31,6 @@ export function findShapeProblem(
   if (isSlot === SLOT_SHAPES.includes(child.shape)) return undefined;
   return { kind: 'wrongPlace', block: link.child };
 }
-
-type DefinitionFinder = ReturnType<typeof makeDefinitionFinder>;
 
 function checkLink(
   project: Project,

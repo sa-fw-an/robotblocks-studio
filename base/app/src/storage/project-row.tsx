@@ -18,11 +18,12 @@ export type ProjectRowProps = {
 
 type RowMode = 'normal' | 'renaming' | 'deleting';
 
-// The key is marked as used, so the dialog around the list stays open.
-function leaveOnEscape(event: KeyboardEvent, leave: () => void): void {
+// Escape here only stops renaming: the dialog around it stays open, and the program keeps running.
+function stopOnEscape(event: KeyboardEvent, stop: () => void): void {
   if (event.key !== 'Escape') return;
   event.preventDefault();
-  leave();
+  event.stopPropagation();
+  stop();
 }
 
 function RenameForm(props: {
@@ -48,7 +49,7 @@ function RenameForm(props: {
             setTitle(event.target.value);
           }}
           onKeyDown={(event) => {
-            leaveOnEscape(event, props.onDone);
+            stopOnEscape(event, props.onDone);
           }}
         />
       </label>
@@ -96,13 +97,19 @@ export function DeleteDialog(props: {
 
 /** A button in a project's row. */
 // Its name is its own word plus the project's title, like "Rename My song", for screen readers.
-export function ActionButton(props: { label: string; titleId: string; onClick: () => void }) {
+export function ActionButton(props: {
+  label: string;
+  titleId: string;
+  autoFocus?: boolean;
+  onClick: () => void;
+}) {
   const ownId = useId();
   return (
     <button
       type="button"
       id={ownId}
       aria-labelledby={`${ownId} ${props.titleId}`}
+      autoFocus={props.autoFocus}
       onClick={props.onClick}
     >
       {props.label}
@@ -112,6 +119,8 @@ export function ActionButton(props: { label: string; titleId: string; onClick: (
 
 function RowActions(props: {
   titleId: string;
+  // The rename form had the focus, so once it is gone Rename takes it back.
+  isBackFromRename: boolean;
   findText: FindText;
   onOpen: () => void;
   onMode: (mode: RowMode) => void;
@@ -131,6 +140,7 @@ function RowActions(props: {
       <ActionButton
         label={findText('storage.rename')}
         titleId={titleId}
+        autoFocus={props.isBackFromRename}
         onClick={() => {
           onMode('renaming');
         }}
@@ -188,6 +198,7 @@ function RowChange(props: {
 export function ProjectRow(props: ProjectRowProps) {
   const { project, findText } = props;
   const [mode, setMode] = useState<RowMode>('normal');
+  const [isBackFromRename, setIsBackFromRename] = useState(false);
   const titleId = useId();
   const title = project.title === '' ? findText('window.untitled') : project.title;
   return (
@@ -202,8 +213,12 @@ export function ProjectRow(props: ProjectRowProps) {
         <RowActions
           titleId={titleId}
           findText={findText}
+          isBackFromRename={isBackFromRename}
           onOpen={props.onOpen}
-          onMode={setMode}
+          onMode={(newMode) => {
+            setMode(newMode);
+            setIsBackFromRename(newMode === 'renaming');
+          }}
           onDownloadOldVersion={props.onDownloadOldVersion}
         />
       )}

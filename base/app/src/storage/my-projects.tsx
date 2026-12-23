@@ -1,4 +1,5 @@
 import './my-projects.css';
+import { useRef } from 'react';
 import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import { listFileOpeners } from '@rbs/kernel';
@@ -10,6 +11,8 @@ import { fillWords } from '../window/language-files';
 import { EmptyState } from '../window/EmptyState';
 import type { OpenReport } from '../window/open-report';
 import { FileButton } from '../window/FileButton';
+import type { UserSettings } from '../window/user-settings';
+import { checkBackup } from './backup';
 import type { ChooseForSameProject } from './project-files';
 import { makeAnyFileOpening, openAnyFile } from './open-any-file';
 import { openAsChosen } from './open-choice';
@@ -37,6 +40,8 @@ export type MyProjectsProps = {
   registry: Pick<Registry, 'fileOpeners'>;
   /** Where the file openers' own lines are shown. */
   openReport: Pick<OpenReport, 'showPluginLines'>;
+  /** Hears of the settings a backup brings. */
+  userSettings: Pick<UserSettings, 'change'>;
 };
 
 async function readBytes(file: File): Promise<Uint8Array> {
@@ -50,14 +55,22 @@ function BackupButtons(props: {
   findText: FindText;
   attempt: Attempt;
   choose: ChooseForSameProject;
+  userSettings: Pick<UserSettings, 'change'>;
 }) {
   const { storage, findText } = props;
   async function exportEverything(): Promise<void> {
-    downloadFile(findText('storage.backupFileName'), await storage.exportAll(), 'application/zip');
+    const backup = await storage.exportAll();
+    downloadFile(findText('storage.backupFileName'), backup, 'application/zip');
+    // Said now, not on the day the backup is needed.
+    checkBackup(backup);
   }
   return (
     <div className="rbs-my-projects-actions is-backup">
-      <button type="button" className="rbs-with-icon" onClick={() => void exportEverything()}>
+      <button
+        type="button"
+        className="rbs-with-icon"
+        onClick={() => void props.attempt(exportEverything)}
+      >
         <Icon name="download" />
         {findText('storage.exportAll')}
       </button>
@@ -67,7 +80,11 @@ function BackupButtons(props: {
         accept=".zip"
         onFile={(file) =>
           void props.attempt(async () => {
-            await storage.importBackup(await readBytes(file), props.choose);
+            const settings = await storage.importBackup(await readBytes(file), props.choose);
+            // The running app keeps its settings in memory, so they are changed there too.
+            for (const [name, value] of Object.entries(settings)) {
+              await props.userSettings.change(name, value);
+            }
           })
         }
       />
@@ -81,6 +98,15 @@ async function downloadOldVersion(storage: ProjectStorage, findText: FindText, i
   downloadFile(file.fileName, file.bytes, 'application/zip');
 }
 
+async function deleteAndSay(
+  { storage, findText, announcer }: Pick<MyProjectsProps, 'storage' | 'findText' | 'announcer'>,
+  project: ProjectSummary,
+): Promise<void> {
+  await storage.deleteProject(project.id);
+  const title = project.title || findText('window.untitled');
+  announcer.announce(fillWords(findText('storage.recentlyDeleted.moved'), { title }));
+}
+
 function ProjectList(props: {
   listed: ListedProjects;
   findText: FindText;
@@ -91,16 +117,17 @@ function ProjectList(props: {
 }) {
   const { storage, attempt, findText } = props;
   const { projects, backupIds } = props.listed;
+  const list = useRef<HTMLUListElement>(null);
   async function deleteProject(project: ProjectSummary): Promise<void> {
-    await storage.deleteProject(project.id);
-    const title = project.title || findText('window.untitled');
-    props.announcer.announce(fillWords(findText('storage.recentlyDeleted.moved'), { title }));
+    await attempt(() => deleteAndSay(props, project));
+    // The deleted row had the focus, so the list takes it.
+    list.current?.focus();
   }
   if (projects.length === 0) {
     return <EmptyState icon="folder" words={findText('storage.noProjects')} />;
   }
   return (
-    <ul className="rbs-project-list">
+    <ul ref={list} tabIndex={-1} className="rbs-project-list">
       {projects.map((project) => (
         <ProjectRow
           key={project.id}
@@ -108,7 +135,7 @@ function ProjectList(props: {
           findText={findText}
           onOpen={() => void props.openRow(project)}
           onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
-          onDelete={() => void attempt(() => deleteProject(project))}
+          onDelete={() => void deleteProject(project)}
           onDownloadOldVersion={
             backupIds.has(project.id)
               ? () => void attempt(() => downloadOldVersion(storage, findText, project.id))
@@ -229,7 +256,7 @@ export function MyProjects(props: MyProjectsProps) {
         announcer={props.announcer}
         attempt={attempt}
       />
-      <BackupButtons storage={storage} findText={findText} attempt={attempt} choose={choose} />
+      <BackupButtons {...props} attempt={attempt} choose={choose} />
       {dialogs}
     </section>
   );

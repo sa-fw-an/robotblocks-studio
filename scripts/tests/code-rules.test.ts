@@ -19,6 +19,7 @@ test.each([
   { fixture: 'base/kernel/feature-word-first.ts', rule: 'rbs/no-feature-words' },
   { fixture: 'base/kernel/feature-word-last.ts', rule: 'rbs/no-feature-words' },
   { fixture: 'base/kernel/feature-word-comment.ts', rule: 'rbs/no-feature-words' },
+  { fixture: 'base/kernel/feature-word-template.ts', rule: 'rbs/no-feature-words' },
   { fixture: 'base/engine/date-now.ts', rule: 'no-restricted-properties' },
   { fixture: 'base/engine/set-timeout.ts', rule: 'no-restricted-globals' },
   { fixture: 'plugins/music/blocks/set-timeout.ts', rule: 'no-restricted-globals' },

@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { addSwim } from './test-base';
 import { showWindow } from './window-setup';
 import { catchDownloads, makeSaveFile } from './window-fakes';
+import { makeHugeLookingSaveFile } from './zip-sizes';
 
 afterEach(() => {
   cleanup();
@@ -93,6 +94,20 @@ test('a save that fails says so in an error notification, and the project stays'
   const notification = (await screen.findByText(words)).closest('.rbs-notification');
   expect(notification?.getAttribute('data-kind')).toBe('error');
   expect(screen.queryByRole('alertdialog')).toBeNull();
+});
+
+test('a saved file too big to open again is still written, and a warning says so', async () => {
+  const { projectStorage } = await showStoredProject('Song');
+  const downloads = catchDownloads();
+  const file = { fileName: 'Song.rbs', bytes: makeHugeLookingSaveFile() };
+  vi.spyOn(projectStorage, 'saveToFile').mockResolvedValue(file);
+
+  fireEvent.keyDown(document.body, { key: 's', ctrlKey: true });
+
+  const words = 'This project is too big to open (over 20 MB).';
+  const notification = (await screen.findByText(words)).closest('.rbs-notification');
+  expect(notification?.getAttribute('data-kind')).toBe('warning');
+  expect(downloads).toEqual(['Song.rbs']);
 });
 
 test('Ctrl+S while typing in a text field is left to the text field', async () => {

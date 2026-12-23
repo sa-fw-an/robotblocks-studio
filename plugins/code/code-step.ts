@@ -1,4 +1,4 @@
-import { clearProjectChanges } from '@rbs/plugin-api';
+import { clearProjectChanges, makeIdMaker } from '@rbs/plugin-api';
 import type {
   BlockId,
   Change,
@@ -17,16 +17,6 @@ const FIRST_STACK = { x: 40, y: 40 };
 
 // `lines` keeps each new block's code line, for a run of the code that pauses and points at lines.
 type Adder = { changes: Change[]; makeId: () => BlockId; lines?: Map<BlockId, number> };
-
-// Ids only need to be unique in this project, so a counter that skips taken ids is enough.
-function makeIdMaker(project: Project): () => BlockId {
-  let number = 0;
-  return () => {
-    do number += 1;
-    while (project.blocks[`${ID_START}${String(number)}`] !== undefined);
-    return `${ID_START}${String(number)}`;
-  };
-}
 
 function addItem(adder: Adder, item: ReadItem): ProjectSlotValue {
   return 'plain' in item ? item.plain : { block: addBlock(adder, item.block) };
@@ -127,7 +117,7 @@ export function replaceStacksStep(
   label: string,
 ): EditStep {
   const changes = clearProjectChanges(project);
-  const adder: Adder = { changes, makeId: makeIdMaker(project) };
+  const adder: Adder = { changes, makeId: makeIdMaker(project, ID_START) };
   const olds = findOldStacks(project, stacks, writtenTops);
   const places = placeStacks(project, olds);
   const tops: BlockId[] = [];
@@ -148,7 +138,7 @@ export function addStacksStep(
   label: string,
 ): EditStep {
   const changes: Change[] = [];
-  const adder: Adder = { changes, makeId: makeIdMaker(project) };
+  const adder: Adder = { changes, makeId: makeIdMaker(project, ID_START) };
   const tops: BlockId[] = [];
   for (const stack of stacks) {
     const top = addChain(adder, stack.blocks);
@@ -169,7 +159,7 @@ export function makeCodeProject(
   const empty: Project = { ...project, stacks: [], blocks: {} };
   const lines = new Map<BlockId, number>();
   // New ids skip the real project's, so the editor's highlights never land on a real block.
-  const adder: Adder = { changes: [], makeId: makeIdMaker(project), lines };
+  const adder: Adder = { changes: [], makeId: makeIdMaker(project, ID_START), lines };
   const made: Project = structuredClone(empty);
   for (const stack of stacks) {
     const top = addChain(adder, stack.blocks);

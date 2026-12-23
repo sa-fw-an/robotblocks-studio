@@ -18,6 +18,12 @@ test('the number pad commits a typed number when Enter is pressed', () => {
   expect(calls.commits).toEqual([12.5]);
 });
 
+test('the number pad reads a decimal comma, as many phones give no point', () => {
+  const calls = renderPicker(NumberPad, { value: 4 });
+  typeAndPressEnter('2,5');
+  expect(calls.commits).toEqual([2.5]);
+});
+
 test('the number pad starts with the slot value in its box', () => {
   renderPicker(NumberPad, { value: 4 });
   expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', '4');

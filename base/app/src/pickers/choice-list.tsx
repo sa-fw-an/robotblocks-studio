@@ -41,7 +41,7 @@ export function ChoiceList({ label, choices, pickedKey, onChoose }: ChoiceListPr
             onChoose(choice.value);
           }}
           onKeyDown={(event) => {
-            roving.handleKey(event, () => {
+            roving.handleKey(event, event.key, () => {
               onChoose(choice.value);
             });
           }}

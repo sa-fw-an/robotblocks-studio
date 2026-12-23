@@ -35,7 +35,7 @@ test('tapping a wedge previews it, and OK commits it', () => {
 });
 
 test('arrow keys move between wedges and Enter picks one as a preview', () => {
-  const calls = renderPicker(FractionWheel, { value: '1/4', quickPicks: QUICK_PICKS });
+  const calls = renderPicker(FractionWheel, { value: '1/2', quickPicks: QUICK_PICKS });
   const firstWedge = screen.getByRole('radio', { name: '1/2' });
   fireEvent.keyDown(firstWedge, { key: 'ArrowRight' });
   const secondWedge = screen.getByRole('radio', { name: '1/4' });
@@ -46,7 +46,7 @@ test('arrow keys move between wedges and Enter picks one as a preview', () => {
 });
 
 test('the arrow keys go round from the last wedge to the first', () => {
-  renderPicker(FractionWheel, { value: '1/4', quickPicks: QUICK_PICKS });
+  renderPicker(FractionWheel, { value: '1/2', quickPicks: QUICK_PICKS });
   fireEvent.keyDown(screen.getByRole('radio', { name: '1/2' }), { key: 'ArrowLeft' });
   expect(document.activeElement).toBe(screen.getByRole('radio', { name: '1/8' }));
 });
