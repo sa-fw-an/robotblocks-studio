@@ -100,6 +100,15 @@ function mapToDrum(thread: MusicThreadMemory, semitone: number | undefined): boo
   return true;
 }
 
+// Adds one sound, with its neighbour and its `ratio-interval`s.
+function addSoundOf(target: PitchTarget, pitch: PitchValue, hz: number, text: string) {
+  addSound(target, hz, text);
+  addNeighbour(target, pitch);
+  for (const ratio of target.thread.ratioIntervals) {
+    addSound(target, hz * ratio, centsText(hz * ratio, target.tuning));
+  }
+}
+
 // Inside `ratio-transpose` the hertz no longer match the pitch's name, so the note is named by its cents.
 function addNamedPitch(target: PitchTarget, pitch: PitchValue) {
   const { thread, tuning, ratio } = target;
@@ -112,11 +121,7 @@ function addNamedPitch(target: PitchTarget, pitch: PitchValue) {
     return;
   }
   const hz = tunedHertz(pitch, tuning) * ratio;
-  addSound(target, hz, ratio === 1 ? pitchToText(pitch) : centsText(hz, tuning));
-  addNeighbour(target, pitch);
-  for (const ratio of thread.ratioIntervals) {
-    addSound(target, hz * ratio, centsText(hz * ratio, tuning));
-  }
+  addSoundOf(target, pitch, hz, ratio === 1 ? pitchToText(pitch) : centsText(hz, tuning));
 }
 
 function applyChange(pitch: PitchValue, change: PitchChange, tuning: Tuning): PitchValue {
@@ -179,6 +184,34 @@ function addChangedPitch(target: PitchTarget, pitch: PitchValue) {
   addIntervals(target, pitch);
 }
 
+// Adds a pitch to the note, or inside `arpeggio`, to one part of the note for each of its chord notes.
+function addEachTurn(
+  target: PitchTarget,
+  pitch: PitchValue,
+  addTurn: (target: PitchTarget, pitch: PitchValue) => void,
+) {
+  const { thread, note, tuning } = target;
+  if (thread.arpeggio.length === 0) {
+    addTurn(target, pitch);
+    return;
+  }
+  thread.arpeggio.forEach((chordNote, index) => {
+    if (chordNote.isRest === true) return;
+    const part = note.arpeggio[index] ?? {
+      ...note,
+      pitches: [],
+      drums: [],
+      neighbours: [],
+      arpeggio: [],
+      firstPitch: null,
+      firstWrittenPitch: null,
+      namedPitches: [],
+    };
+    note.arpeggio[index] = part;
+    addTurn({ ...target, note: part }, chordPitch(pitch, chordNote, tuning));
+  });
+}
+
 // Inside define-mode a custom temperament counts semitones, as pitch-number does there, not its own steps.
 function modeNumberOf(
   pitch: PitchValue,
@@ -213,25 +246,7 @@ export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue
   thread.measuredPitches?.push(moved);
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= pitch;
-  if (thread.arpeggio.length === 0) {
-    addChangedPitch(target, changed);
-    return;
-  }
-  thread.arpeggio.forEach((chordNote, index) => {
-    if (chordNote.isRest === true) return;
-    const part = note.arpeggio[index] ?? {
-      ...note,
-      pitches: [],
-      drums: [],
-      neighbours: [],
-      arpeggio: [],
-      firstPitch: null,
-      firstWrittenPitch: null,
-      namedPitches: [],
-    };
-    note.arpeggio[index] = part;
-    addChangedPitch({ ...target, note: part }, chordPitch(changed, chordNote, tuning));
-  });
+  addEachTurn(target, changed, addChangedPitch);
 }
 
 function isSamePitch(first: PitchValue, second: PitchValue): boolean {
@@ -248,7 +263,9 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
   // Hertz keep their own octave, so a pitch people can't hear stays unheard.
   const moved = movedPitch(thread, nearest, tuning);
   const changed = moved.pitch;
-  const target = { ...plainTarget, ratio: plainTarget.ratio * ratioOfPart(moved.partSemitones) };
+  const ratio = plainTarget.ratio * ratioOfPart(moved.partSemitones);
+  // The intervals and neighbours keep how far the hertz are from the nearest pitch.
+  const target = { ...plainTarget, ratio: ratio * (hz / tunedHertz(nearest, tuning)) };
   // Hertz map to a drum, and play one, by their nearest pitch.
   const semitone = semitoneOf(changed, tuning);
   if (mapToDrum(thread, semitone)) return;
@@ -260,10 +277,15 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
   thread.measuredPitches?.push(moved);
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= nearest;
-  const shift = isSamePitch(changed, nearest)
-    ? 1
-    : tunedHertz(changed, tuning) / tunedHertz(nearest, tuning);
-  const changedHz = hz * shift * target.ratio;
-  addSound(target, changedHz, hertzText(changedHz));
-  addIntervals(target, changed);
+  const changedHz = isSamePitch(changed, nearest)
+    ? hz * ratio
+    : tunedHertz(changed, tuning) * target.ratio;
+  addEachTurn(target, changed, (turn, pitch) => {
+    if (!isSamePitch(pitch, changed)) {
+      addChangedPitch(turn, pitch);
+      return;
+    }
+    addSoundOf(turn, pitch, changedHz, hertzText(changedHz));
+    addIntervals(turn, pitch);
+  });
 }

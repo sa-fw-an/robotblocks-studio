@@ -1,3 +1,4 @@
+import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import arpeggio from '../blocks/arpeggio';
 import chord from '../blocks/chord';
@@ -5,12 +6,14 @@ import currentInterval from '../blocks/current-interval';
 import currentMode from '../blocks/current-mode';
 import defineMode from '../blocks/define-mode';
 import doubly from '../blocks/doubly';
+import hertz from '../blocks/hertz';
 import intervalName from '../blocks/interval-name';
 import intervalNumber from '../blocks/interval-number';
 import key from '../blocks/key';
 import measureScalar from '../blocks/measure-scalar';
 import measureSemitones from '../blocks/measure-semitones';
 import modeLength from '../blocks/mode-length';
+import neighbour from '../blocks/neighbour';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import pitchNumber from '../blocks/pitch-number';
@@ -98,6 +101,41 @@ test('ratio-interval also plays each pitch at its hertz times the ratio', () => 
 
   expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 660]);
   expect(playedPitches(world)).toEqual([['A 4', 'E 5 +2¢']]);
+});
+
+function playHertzInside(holder: BlockDefinition, slots: AnySlotValues, hz: number): FakeWorld {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([hertz, { hz }])],
+  });
+  runBlock(holder, world, slots);
+  return world;
+}
+
+test('ratio-interval also plays a pitch given in hertz at its hertz times the ratio', () => {
+  const world = playHertzInside(ratioInterval, { ratio: 1.5 }, 440);
+
+  expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 660]);
+  expect(playedPitches(world)).toEqual([['440 Hz', 'E 5 +2¢']]);
+});
+
+test('arpeggio plays a pitch given in hertz once per chord note', () => {
+  const world = playHertzInside(arpeggio, { chord: 'major' }, 440);
+
+  expect(playedPitches(world)).toEqual([['440 Hz'], ['C♯ 5'], ['E 5']]);
+});
+
+test('neighbour visits the pitch a step away from a pitch given in hertz', () => {
+  const world = playHertzInside(neighbour, { steps: 1, value: '1/16' }, 440);
+
+  expect(world.sound.notes).toHaveLength(3);
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(440 * 2 ** (2 / 12), 8);
+});
+
+test('an interval on a pitch between two semitones keeps its cents: 7 semitones above 450 Hz', () => {
+  const world = playHertzInside(semitoneInterval, { semitones: 7 }, 450);
+
+  expect(world.sound.notes[0]?.hz).toBe(450);
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(450 * 2 ** (7 / 12), 8);
 });
 
 test('chord plays each pitch as the root of the chord, all at the same time', () => {
