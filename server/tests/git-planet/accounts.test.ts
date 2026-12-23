@@ -1,3 +1,4 @@
+import { request } from 'node:http';
 import { expect, test, vi } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { fieldOf } from '../../json.ts';
@@ -46,6 +47,25 @@ test('sign up, sign out and sign in again', async () => {
   expect(await whoIs(address, token)).toBe(401);
   const again = await post(address, '/signIn', { username: 'ANA', password: PASSWORD });
   expect(await whoIs(address, again.text('token'))).toBe(200);
+});
+
+// Says a body is coming and never sends it, and gives back the status.
+function signOutWithoutBody(address: string): Promise<number | undefined> {
+  return new Promise((resolve, reject) => {
+    const headers = { 'content-type': 'application/json', 'content-length': 100 };
+    const call = request(`${address}/account/signOut`, { method: 'POST', headers }, (answer) => {
+      resolve(answer.statusCode);
+      call.destroy();
+    });
+    call.on('error', reject);
+    call.write('{');
+  });
+}
+
+test('a sign-out is answered before its body, so slow ones cannot take every place', async () => {
+  const address = await startPlanet();
+
+  expect(await signOutWithoutBody(address)).toBe(401);
 });
 
 test('the database keeps no password, token or recovery code as it is', async () => {
