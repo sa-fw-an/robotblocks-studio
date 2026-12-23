@@ -11,7 +11,7 @@ import type { PlanetState } from './planet-state';
 export type SyncParts = { server: ServerCheckService; planet: PlanetState; drafts: DraftStorage };
 
 /** How many drafts went, and the text key of why the server refused one for good, if it did. */
-export type Synced = { sent: number; refusal?: string };
+type Synced = { sent: number; refusal?: string };
 
 type SignedInParts = SyncParts & { session: Session };
 
