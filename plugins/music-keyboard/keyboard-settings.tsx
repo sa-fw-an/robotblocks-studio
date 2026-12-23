@@ -35,7 +35,13 @@ function ToggleButton({ words, icon, isOn, toggle }: ToggleProps): ReactNode {
   );
 }
 
+// The typed tempo counts when the box is left or Enter is pressed, so typing 120 doesn't stop at 1.
 function TempoBox({ api, bpm, setBpm }: SettingsProps): ReactNode {
+  const takeTyped = (box: HTMLInputElement) => {
+    const typed = Number(box.value);
+    if (isTempo(typed)) setBpm(typed);
+    else box.value = String(bpm);
+  };
   return (
     <label className="music-keyboard-field">
       {api.text.find('tempo')}
@@ -43,10 +49,12 @@ function TempoBox({ api, bpm, setBpm }: SettingsProps): ReactNode {
         type="number"
         min={LOWEST_TEMPO}
         max={HIGHEST_TEMPO}
-        value={bpm}
-        onChange={(event) => {
-          const typed = Number(event.target.value);
-          if (isTempo(typed)) setBpm(typed);
+        defaultValue={bpm}
+        onBlur={(event) => {
+          takeTyped(event.currentTarget);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') takeTyped(event.currentTarget);
         }}
       />
     </label>

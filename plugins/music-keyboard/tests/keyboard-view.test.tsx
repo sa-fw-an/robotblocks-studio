@@ -240,3 +240,19 @@ test('Clear, in the more menu, takes away every recorded note', async () => {
 
   expect(screen.queryByRole('list', { name: 'Recorded notes' })).toBeNull();
 });
+
+test('120 can be typed into the tempo box one digit at a time, and a tempo out of range goes back', async () => {
+  await showKeyboard([], 90);
+  const box = screen.getByRole<HTMLInputElement>('spinbutton', {
+    name: 'Tempo (beats per minute)',
+  });
+
+  fireEvent.change(box, { target: { value: '1' } });
+  expect(box.value).toBe('1');
+  fireEvent.change(box, { target: { value: '120' } });
+  fireEvent.blur(box);
+  fireEvent.change(box, { target: { value: '5' } });
+  fireEvent.blur(box);
+
+  expect(box.value).toBe('120');
+});
