@@ -180,6 +180,12 @@
     "confirm": "Dəyişikliklərimi geri al",
     "cancel": "Redaktəyə davam et"
   },
+  "removeDialog": {
+    "title": "Bu yaddaş silinsin?",
+    "body": "“{message}” yalnız bu brauzerdədir və Planet-ə getməyib. Siləndən sonra geri qayıtmır. Açıq layihən olduğu kimi qalır.",
+    "confirm": "Sil",
+    "cancel": "Saxla"
+  },
   "reportDialog": {
     "title": "Bu layihədən şikayət edirsən?",
     "body": "“{title}” kobud və ya təhlükəlidirsə, ondan şikayət et. Planetə baxan biri onu yoxlayacaq.",
@@ -237,6 +243,7 @@
     "synced": "Oflayn ikən saxladıqların indi Planetdədir.",
     "wentBack": "Həmin ana geri qayıdıldı. Geri al dəyişikliklərini qaytarır.",
     "cleared": "Dəyişikliklərin geri alındı. Geri al onları qaytarır.",
+    "removed": "Silindi.",
     "branched": "Budaq yaradıldı.",
     "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər.",
     "offerClosed": "Təklif rədd edildi.",

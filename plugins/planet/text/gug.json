@@ -180,6 +180,12 @@
     "confirm": "Embogue che moambue",
     "cancel": "Esegi emoambue"
   },
+  "removeDialog": {
+    "title": "¿Eipeʼa ko mbaʼe reñongatuvaʼekue?",
+    "body": "“{message}” oĩ ko kundahárape añoite ha ndohói gueteri Planet-pe. Reipeʼáramo, ndojevymoʼãi. Pe tembiapo reipeʼavaʼekue opyta oĩháicha.",
+    "confirm": "Peʼa",
+    "cancel": "Toĩnte"
+  },
   "reportDialog": {
     "title": "Emombe’u piko ko proyecto?",
     "body": "Emombe’u “{title}” ndaha’éiramo iporã térã ndaha’éiramo seguro. Peteĩ tapicha oñangarekóva Planeta rehe ohecháta.",
@@ -237,6 +243,7 @@
     "synced": "Umi reñongatu va’ekue internet’ỹre oĩma Planeta-pe ko’ág̃a.",
     "wentBack": "Rejevýma upe momento-pe. Embojevy ogueru jey ne moambue.",
     "cleared": "Ne moambue oñemboguéma. Embojevy ogueru jey chupekuéra.",
+    "removed": "Ojepeʼáma.",
     "branched": "Rakã ojejapóma.",
     "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra.",
     "offerClosed": "Oñemboyke pe moambue.",

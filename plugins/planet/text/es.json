@@ -180,6 +180,12 @@
     "confirm": "Deshacer mis cambios",
     "cancel": "Seguir editando"
   },
+  "removeDialog": {
+    "title": "¿Quitar esto?",
+    "body": "“{message}” solo está en este navegador y no ha llegado a Planet. Si lo quitas, no se puede recuperar. El proyecto que tienes abierto queda como está.",
+    "confirm": "Quitar",
+    "cancel": "Conservar"
+  },
   "reportDialog": {
     "title": "¿Denunciar este proyecto?",
     "body": "Denuncia «{title}» si es desagradable o peligroso. Alguien que cuida Planeta lo revisará.",
@@ -237,6 +243,7 @@
     "synced": "Lo que guardaste sin conexión ya está en Planeta.",
     "wentBack": "Volviste a ese momento. Deshacer trae tus cambios de vuelta.",
     "cleared": "Tus cambios están deshechos. Deshacer los trae de vuelta.",
+    "removed": "Quitado.",
     "branched": "Rama creada.",
     "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos.",
     "offerClosed": "Oferta rechazada.",

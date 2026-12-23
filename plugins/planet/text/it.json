@@ -180,6 +180,12 @@
     "confirm": "Annulla le mie modifiche",
     "cancel": "Continua a modificare"
   },
+  "removeDialog": {
+    "title": "Rimuovere questo salvataggio?",
+    "body": "“{message}” è solo in questo browser e non è arrivato su Planet. Una volta rimosso non può tornare. Il progetto aperto resta com'è.",
+    "confirm": "Rimuovi",
+    "cancel": "Tienilo"
+  },
   "reportDialog": {
     "title": "Segnalare questo progetto?",
     "body": "Segnala “{title}” se è cattivo o non sicuro. Una persona che si prende cura del Pianeta lo controllerà.",
@@ -237,6 +243,7 @@
     "synced": "I salvataggi che hai fatto offline ora sono sul Pianeta.",
     "wentBack": "Sei tornato a quel momento. Annulla riporta indietro le tue modifiche.",
     "cleared": "Le tue modifiche sono state annullate. Annulla le riporta indietro.",
+    "removed": "Rimosso.",
     "branched": "Ramo creato.",
     "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle.",
     "offerClosed": "Proposta rifiutata.",

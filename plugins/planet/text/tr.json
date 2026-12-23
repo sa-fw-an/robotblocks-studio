@@ -180,6 +180,12 @@
     "confirm": "Değişikliklerimi geri al",
     "cancel": "Düzenlemeye devam et"
   },
+  "removeDialog": {
+    "title": "Bu kayıt kaldırılsın mı?",
+    "body": "“{message}” yalnızca bu tarayıcıda ve Planet'e gitmedi. Kaldırılınca geri gelmez. Açık projen olduğu gibi kalır.",
+    "confirm": "Kaldır",
+    "cancel": "Kalsın"
+  },
   "reportDialog": {
     "title": "Bu proje bildirilsin mi?",
     "body": "“{title}” kaba ya da güvensizse onu bildir. Gezegen'le ilgilenen biri onu kontrol edecek.",
@@ -237,6 +243,7 @@
     "synced": "Çevrimdışıyken yaptığın kayıtlar artık Gezegen'de.",
     "wentBack": "O ana geri dönüldü. Geri Al değişikliklerini geri getirir.",
     "cleared": "Değişikliklerin geri alındı. Geri Al onları geri getirir.",
+    "removed": "Kaldırıldı.",
     "branched": "Dal oluşturuldu.",
     "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir.",
     "offerClosed": "Öneri reddedildi.",

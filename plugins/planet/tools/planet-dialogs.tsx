@@ -6,6 +6,7 @@ import { ChangePasswordDialog, DeleteAccountDialog } from './account-forms';
 import { AskDialog } from './ask-dialog';
 import type { NamedProject } from './explore-tasks';
 import { MomentDialog } from './moment-dialog';
+import { idOf } from './moments';
 import type { Moment } from './moments';
 import { wordsOf } from './moment-row';
 import { ProjectDialog } from './project-dialog';
@@ -23,6 +24,8 @@ export type Dialog =
   | { kind: 'moment'; target: MyProject; then: Moment | null }
   | { kind: 'goBack'; target: MyProject; moment: Moment }
   | { kind: 'clear'; target: MyProject; here: Moment }
+  // Without a moment, the whole project waits, and goes.
+  | { kind: 'remove'; target: MyProject; moment: Moment | null }
   | { kind: 'report'; project: NamedProject }
   | { kind: 'branch'; target: MyProject }
   | { kind: 'offer'; target: MyProject }
@@ -127,6 +130,25 @@ function SimpleQuestion({ planet, dialog, ask }: OwnProps<'clear' | 'offer'>): R
   );
 }
 
+function RemoveQuestion({ planet, dialog, ask }: OwnProps<'remove'>): ReactNode {
+  const { target, moment } = dialog;
+  return (
+    <AskDialog
+      api={planet.api}
+      words="removeDialog"
+      fill={{ message: moment === null ? target.title : wordsOf(planet, moment) }}
+      confirm={() => {
+        ask(null);
+        if (moment === null) planet.removeWaiting(target);
+        else planet.removeDraft(target, idOf(moment));
+      }}
+      cancel={() => {
+        ask(null);
+      }}
+    />
+  );
+}
+
 function AskWords({ planet, dialog, ask }: OwnProps<'report' | 'branch'>): ReactNode {
   const isReport = dialog.kind === 'report';
   const find = (key: string) => planet.api.text.find(key);
@@ -165,7 +187,8 @@ function Tutorial({ planet, ask }: OwnProps<'tutorial'>): ReactNode {
 }
 
 // The dialogs that ask before one task with a project of mine or someone else's.
-type TaskKind = 'track' | 'share' | 'moment' | 'goBack' | 'clear' | 'offer' | 'report' | 'branch';
+type TaskKind =
+  'track' | 'share' | 'moment' | 'goBack' | 'clear' | 'remove' | 'offer' | 'report' | 'branch';
 
 function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
   switch (dialog.kind) {
@@ -176,6 +199,8 @@ function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
       return <SaveMoment planet={planet} dialog={dialog} ask={ask} />;
     case 'goBack':
       return <GoBackQuestion planet={planet} dialog={dialog} ask={ask} />;
+    case 'remove':
+      return <RemoveQuestion planet={planet} dialog={dialog} ask={ask} />;
     case 'clear':
     case 'offer':
       return <SimpleQuestion planet={planet} dialog={dialog} ask={ask} />;

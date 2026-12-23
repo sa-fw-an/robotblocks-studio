@@ -180,6 +180,12 @@
     "confirm": "Desfazer minhas mudanças",
     "cancel": "Continuar editando"
   },
+  "removeDialog": {
+    "title": "Remover este salvamento?",
+    "body": "“{message}” está só neste navegador e não chegou ao Planet. Depois de removido, não volta. O projeto aberto fica como está.",
+    "confirm": "Remover",
+    "cancel": "Manter"
+  },
   "reportDialog": {
     "title": "Denunciar este projeto?",
     "body": "Denuncie “{title}” se ele for maldoso ou perigoso. Alguém que cuida do Planeta vai verificar.",
@@ -237,6 +243,7 @@
     "synced": "O que você salvou sem internet já está no Planeta.",
     "wentBack": "Voltou para aquele momento. Desfazer traz as suas mudanças de volta.",
     "cleared": "As suas mudanças foram desfeitas. Desfazer traz elas de volta.",
+    "removed": "Removido.",
     "branched": "Ramo criado.",
     "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar.",
     "offerClosed": "Oferta recusada.",
