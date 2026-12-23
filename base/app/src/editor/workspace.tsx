@@ -13,6 +13,7 @@ import { DragGhost } from './drag-ghost';
 import { useAnnounceHiddenBlocks, useShowBlocksForWork } from './hide-blocks';
 import { OpenMenu } from './menus';
 import { OtherPeople } from './other-people';
+import { useLetGoOfDrag } from './let-go-of-drag';
 import { useOpenView } from './open-view';
 import { panToBlock } from './pan-zoom';
 import { findBox } from './find-box';
@@ -172,6 +173,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   const tree = useWorkspaceTree();
   const access = useAccess().state;
   useAutoScroll(editor);
+  useLetGoOfDrag(editor);
   useOpenView(editor);
   useFocusInView(editor);
   useAnnounceSelection(editor);
