@@ -5,10 +5,12 @@ import { textToSave } from './save-text';
 
 type FetchParts = { api: PluginApi; server: ServerCheckService };
 
-/** The projects on Planet read for their blocks. Each is fetched once and kept for the page's life. */
+/** The projects on Planet read for their blocks. Each is fetched once and kept until it changes here. */
 export type SharedBlocks = {
   /** Reads a project without opening it, or gives null when its save can't be fetched or read. */
   read: (parts: FetchParts, repoName: string) => Promise<Project | null>;
+  /** Drops a project that changed, so the next look at it reads the new one. */
+  forget: (repoName: string) => void;
 };
 
 // A long list of cards asks for a few saves at a time, so it doesn't hold up the rest of the page.
@@ -51,6 +53,9 @@ export function makeSharedBlocks(): SharedBlocks {
       // One that failed is asked for again the next time its card shows.
       if (project === null) kept.delete(repoName);
       return project;
+    },
+    forget(repoName) {
+      kept.delete(repoName);
     },
   };
 }

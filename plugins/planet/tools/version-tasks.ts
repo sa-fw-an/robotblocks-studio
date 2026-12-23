@@ -57,6 +57,7 @@ export async function saveMomentTask(parts: TaskParts, message: string, target: 
     const answer = await saveVersion(parts.server, owned, moment);
     if (!answer.isOk && answer.problem === NO_ANSWER) return later();
     if (!answer.isOk) return answer.problem;
+    parts.planet.sharedBlocks.forget(target.repoName);
     parts.planet.remember((memory) =>
       changeMine(memory, target.repoName, (mine) => ({ ...mine, here: null })),
     );
