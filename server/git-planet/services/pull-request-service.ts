@@ -38,13 +38,13 @@ export async function createPRFromFork({ forkRepo, updatedProjectData, caller }:
   return inTurn(`offers to ${baseRepo}`, async () => {
     checkOffer({ baseRepo, caller, bytes: save.length }, await host.listOpenPulls(baseRepo));
     const newBranch = await makeBranchFromMain(host, baseRepo);
-    const baseFile = await host.getFile(baseRepo, 'projectData.json', newBranch);
+    const sha = await host.getFileSha(baseRepo, 'projectData.json', newBranch);
     await host.putFile(baseRepo, {
       path: 'projectData.json',
       message: 'Update projectData.json from fork',
       base64: save.toString('base64'),
       branch: newBranch,
-      sha: baseFile.sha,
+      sha,
     });
     return host.createPull(baseRepo, {
       title: 'Update projectData.json from fork',

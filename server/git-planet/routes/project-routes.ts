@@ -29,9 +29,13 @@ import type { BodySize } from '../../read-body.ts';
 import { announceGitHostMode } from '../lib/choose-git-host.ts';
 import { readStorageLimit } from '../lib/storage.ts';
 import { refuseWhileUnread } from '../lib/send-read.ts';
+import { weighOffers, weighRead, weighSent, weighSource } from '../lib/weigh-save.ts';
 import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
-import { verifyOwner } from '../middleware/verify-owner.ts';
+import { makeSaveGate } from '../middleware/save-gate.ts';
+import { forOwner, verifyOwner } from '../middleware/verify-owner.ts';
+
+type SaveGate = ReturnType<typeof makeSaveGate>;
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 // A project's save and picture fit well inside this.
@@ -54,8 +58,8 @@ function hourlyLimit(limit: number, error: string) {
 }
 
 // Reading a list or a picture is quick; a class looking at Planet from one address stays under this.
-function addReads(router: Router): void {
-  const read = hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.');
+function addReads(router: Router, { withSave }: SaveGate): void {
+  const read = [hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.'), refuseWhileUnread];
   // These hand out whole saves, or run git over many versions.
   const readMuch = [
     hourlyLimit(600, 'Too many calls. Limit: 600 per hour.'),
@@ -63,11 +67,15 @@ function addReads(router: Router): void {
     limitOpenCalls({ perCaller: 40, total: 100 }),
     refuseWhileUnread,
   ];
-  router.get('/openPR', readMuch, handleGetOpenPullRequests);
+  router.get('/openPR', readMuch, withSave(weighOffers, handleGetOpenPullRequests));
   router.get('/commitHistory', readMuch, handleGetCommits);
-  router.get('/getProjectDataAtCommit', readMuch, handleGetProjectDataWithCommit);
-  router.get('/download/:repoName', readMuch, handleDownloadProject);
-  router.get('/getProjectData', readMuch, handleGetProjectData);
+  router.get(
+    '/getProjectDataAtCommit',
+    readMuch,
+    withSave(weighRead, handleGetProjectDataWithCommit),
+  );
+  router.get('/download/:repoName', readMuch, withSave(weighRead, handleDownloadProject));
+  router.get('/getProjectData', readMuch, withSave(weighRead, handleGetProjectData));
   router.get('/allRepos', read, handleGetProjects);
   router.get('/search', read, handleSearchProjects);
   router.get('/tagManifest', read, handleGetTagManifest);
@@ -77,10 +85,10 @@ function addReads(router: Router): void {
 }
 
 // Each limit stands before the body is read, so a caller over it costs nothing.
-function addChanges(router: Router): void {
+function addChanges(router: Router, { checkFirst, withSave }: SaveGate): void {
   const share = makeDailyShare();
-  const save = [share.body, jsonBody(SAVE_BODY), checkFields];
-  const offer = [share.body, jsonBody(OFFER_BODY), checkFields];
+  const save = [checkFirst, share.body, jsonBody(SAVE_BODY), checkFields];
+  const offer = [checkFirst, share.body, jsonBody(OFFER_BODY), checkFields];
   const body = [share.body, jsonBody(SMALL_BODY), checkFields];
   const make = hourlyLimit(60, 'Too many new projects from this IP. Limit: 60 per hour.');
   const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
@@ -88,11 +96,11 @@ function addChanges(router: Router): void {
   const publish = hourlyLimit(10, 'Too many publish requests from this IP. Limit: 10 per hour.');
   const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
   const toggle = hourlyLimit(20, 'Too many visibility requests from this IP. Limit: 20 per hour.');
-  router.post('/create', make, save, handleCreateProject);
-  router.post('/fork', make, body, share.copy, handleForkProject);
-  router.post('/forkHistory', make, body, share.copy, handleForkWithHistory);
-  router.put('/edit', change, save, verifyOwner, handleEditProject);
-  router.post('/create-pr', change, offer, verifyOwner, handleCreatePR);
+  router.post('/create', make, save, withSave(weighSent, handleCreateProject));
+  router.post('/fork', make, body, share.copy, withSave(weighSource, handleForkProject));
+  router.post('/forkHistory', make, body, share.copy, withSave(weighSource, handleForkWithHistory));
+  router.put('/edit', change, save, withSave(weighSent, forOwner(handleEditProject)));
+  router.post('/create-pr', change, offer, withSave(weighSent, forOwner(handleCreatePR)));
   router.post('/closePR', change, body, verifyOwner, handleCloseOffer);
   router.post('/createBranch', change, body, verifyOwner, handleCreateBranch);
   router.post('/like', change, body, handleLikeProject);
@@ -107,7 +115,8 @@ export function makeProjectRouter(): Router {
   // A wrong limit stops the server at its start, not at the first upload.
   readStorageLimit();
   const router = express.Router();
-  addReads(router);
-  addChanges(router);
+  const gate = makeSaveGate();
+  addReads(router, gate);
+  addChanges(router, gate);
   return router;
 }

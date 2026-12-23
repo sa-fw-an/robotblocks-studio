@@ -6,8 +6,8 @@ import { makeTurns } from '../lib/turns.ts';
 import { forkWithHistory } from '../services/fork-with-history.ts';
 import { forkNamesOf, insertForkRow } from './fork-project.ts';
 
-// Each copies a whole repo through the server's small working space, so few run at once.
-const takeTurn = makeTurns(2, 20);
+// Each copies a whole repo through the server's small working space, so only two run at once and none wait.
+const takeTurn = makeTurns(2, 0);
 
 /** POST /forkHistory: like /fork, but the new repo keeps every commit of `sourceRepo`. Slower. */
 export async function handleForkWithHistory(req: Request, res: Response): Promise<void> {

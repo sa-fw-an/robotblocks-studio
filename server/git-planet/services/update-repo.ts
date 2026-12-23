@@ -8,11 +8,11 @@ export async function updateProjectDataFile(
 ): Promise<void> {
   const host = getGitHost();
   // GitHub replaces a file only when told the sha of the version being replaced.
-  const currentFile = await host.getFile(repoName, 'projectData.json');
+  const sha = await host.getFileSha(repoName, 'projectData.json');
   await host.putFile(repoName, {
     path: 'projectData.json',
     message: commitMessage,
-    sha: currentFile.sha,
+    sha,
     base64: Buffer.from(JSON.stringify(newProjectData)).toString('base64'),
   });
 }

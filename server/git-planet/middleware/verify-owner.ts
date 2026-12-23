@@ -34,3 +34,11 @@ export async function verifyOwner(req: Request, res: Response, next: NextFunctio
   }
   next();
 }
+
+/** `handle`, run only once verifyOwner has let the call through. */
+export function forOwner(handle: (req: Request, res: Response) => Promise<void>) {
+  return async (req: Request, res: Response): Promise<void> => {
+    await verifyOwner(req, res, () => undefined);
+    if (res.locals.repoName !== undefined) await handle(req, res);
+  };
+}

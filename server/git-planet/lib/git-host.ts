@@ -40,6 +40,10 @@ export type GitHost = {
   getDescription(repo: string): Promise<string>;
   setTopics(repo: string, names: string[]): Promise<void>;
   getFile(repo: string, path: string, ref?: string): Promise<RepoFile>;
+  /** The sha of a file, for replacing it. On this computer the file itself is not read. */
+  getFileSha(repo: string, path: string, ref?: string): Promise<string>;
+  /** The size of a project's save, or Infinity when it is not known before reading it. */
+  saveBytes(repo: string, ref?: string): Promise<number>;
   putFile(repo: string, file: FileToPut): Promise<void>;
   listCommits(repo: string): Promise<unknown[]>;
   getBranchSha(repo: string, branch: string): Promise<string>;

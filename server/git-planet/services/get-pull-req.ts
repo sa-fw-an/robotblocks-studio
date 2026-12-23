@@ -5,7 +5,7 @@ import { getDb, textOf } from '../lib/db.ts';
 import type { GitHost, PullRequest } from '../lib/git-host.ts';
 
 // Many big saves in one answer would fill the server's memory.
-const MOST_SAVE_CHARS = 20_000_000;
+const MOST_SAVE_CHARS = 10_000_000;
 
 // The JSON text of the save on an offer's branch. A branch may have lost its save; the list still shows that offer.
 async function readOffered(host: GitHost, repoName: string, branch: string): Promise<string> {

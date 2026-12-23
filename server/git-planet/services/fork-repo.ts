@@ -40,25 +40,23 @@ export function shortName(repo: string): string {
 /** Copies a project's newest save into a new repo of its own, with a new owner key. */
 export async function forkRepo(originalRepo: string, names: ForkNames): Promise<Fork> {
   const host = getGitHost();
-  const projectData = await getRepoJson(host, originalRepo, 'projectData.json');
+  const save = await host.getFile(originalRepo, 'projectData.json');
   const originalMeta = await getRepoJson(host, originalRepo, 'metaData.json');
   const { key, meta } = makeForkMeta(host.repoUrl(originalRepo), originalMeta, names);
   const repoName = `fork-${shortName(originalRepo)}-${randomUUID()}`;
   await host.createRepo(repoName, `Fork of ${originalRepo}`);
-  const files = { 'projectData.json': projectData, 'metaData.json': meta };
+  // The save goes over as it is: each time it is opened and packed again is one more copy in memory.
+  const files = {
+    'projectData.json': save.base64,
+    'metaData.json': Buffer.from(JSON.stringify(meta)).toString('base64'),
+  };
   await Promise.all(
-    Object.entries(files).map(([path, value]) =>
-      host.putFile(repoName, {
-        path,
-        message: `Add ${path}`,
-        base64: Buffer.from(JSON.stringify(value)).toString('base64'),
-      }),
+    Object.entries(files).map(([path, base64]) =>
+      host.putFile(repoName, { path, message: `Add ${path}`, base64 }),
     ),
   );
   // Encoded the way getProjectData encodes an older repo's save, so the app decodes it the same way.
-  const encodedProjectData = Buffer.from(encodeURIComponent(JSON.stringify(projectData))).toString(
-    'base64',
-  );
+  const encodedProjectData = Buffer.from(encodeURIComponent(save.text)).toString('base64');
   const description = await host.getDescription(originalRepo);
   return { repoName, key, projectData: encodedProjectData, description };
 }

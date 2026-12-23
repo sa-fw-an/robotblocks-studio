@@ -29,10 +29,10 @@ test.each(['/getProjectData?repoName=big', '/getProjectDataAtCommit?repoName=big
     });
     const unread: IncomingMessage[] = [];
 
-    // 9 MB each: six are more than the 50 MB one caller may leave unread.
-    for (let count = 0; count < 7; count += 1) unread.push(await askAndWait(`${address}${path}`));
+    // 9 MB each: two are more than the 10 MB one caller may leave unread.
+    for (let count = 0; count < 3; count += 1) unread.push(await askAndWait(`${address}${path}`));
 
-    expect(unread.map((answer) => answer.statusCode)).toEqual([200, 200, 200, 200, 200, 200, 503]);
+    expect(unread.map((answer) => answer.statusCode)).toEqual([200, 200, 503]);
     for (const answer of unread) answer.destroy();
     await expect.poll(async () => (await fetch(`${address}${path}`)).status).toBe(200);
   },
