@@ -166,3 +166,23 @@ test('a draft refused because the session ended is kept, and the session is forg
   expect(await drafts.list()).toHaveLength(1);
   expect(planet.readMemory().account).toEqual({ username: 'ana', token: null });
 });
+
+test('two open tabs send a waiting project once', async () => {
+  const otherTab = await startPlanet({ isOn: true, address: ADDRESS });
+  const otherPlanet = findPlanet(otherTab.apiFor('planet'));
+  await drafts.add({
+    kind: 'make',
+    id: 'm',
+    repoName: 'waiting-1',
+    created: '2026-12-01',
+    project: NEW_PROJECT,
+  });
+  const calls = fakeServer({ '/create': { success: true, repository: 'my-tune' } });
+
+  await Promise.all([
+    syncDrafts({ server: SERVER, planet, drafts }),
+    syncDrafts({ server: SERVER, planet: otherPlanet, drafts }),
+  ]);
+
+  expect(calls.map((call) => call.path)).toEqual(['/create']);
+});
