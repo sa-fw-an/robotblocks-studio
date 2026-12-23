@@ -10,6 +10,13 @@
   color: var(--ui-text);
 }
 
+/* Notifications stay at the top while the page scrolls under them. */
+.rbs-home-notifications {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
 .rbs-home-top {
   display: flex;
   align-items: center;
