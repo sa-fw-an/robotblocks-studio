@@ -58,6 +58,14 @@ export const ACCOUNT_TABLES = `
   CREATE INDEX IF NOT EXISTS idx_owners_account ON project_owners(accountId);
 `;
 
+// Links and remixes know a project by its name, so another maker must never get a deleted one's. Only its hash is kept.
+/** The names of deleted projects. */
+export const DELETED_NAMES_TABLE = `
+  CREATE TABLE IF NOT EXISTS deleted_names (
+    nameHash TEXT PRIMARY KEY
+  );
+`;
+
 // The search index reads its words from `projects`; the three triggers keep it in step with each change.
 /** The full-text search index over the projects' names, descriptions and makers (SQLite's FTS5). */
 export const SEARCH_INDEX = `
