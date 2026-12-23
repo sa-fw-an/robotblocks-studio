@@ -1,6 +1,6 @@
-import { readSaveFile } from '@rbs/program';
+import { ProjectFileError, readSaveFile } from '@rbs/program';
 import type { Kernel } from '@rbs/kernel';
-import type { OpenProblem, Program } from '@rbs/program';
+import type { OpenProblem, Program, ProjectFileProblem } from '@rbs/program';
 import type { Position, Project, ReadFileResult, ReplaceKeeper } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
@@ -68,8 +68,9 @@ export type ProjectStorage = DeletedProjectActions & {
   appStorage: AppStorage;
   listProjects(): Promise<ProjectSummary[]>;
   /** Opens the project the page's address names, if it is stored; else the last opened one, or a new one if
-      none is stored. Call it once at start. */
-  openLastProject(idInAddress?: string): Promise<OpenProblem[]>;
+      none is stored. One that can't be opened stays stored, and the next one opens; the answer says why.
+      Call it once at start. */
+  openLastProject(idInAddress?: string): Promise<ProjectFileProblem | undefined>;
   openProject(id: string): Promise<OpenProblem[]>;
   /** Opens a new project with its first blocks. A blank open project becomes it, so none is left behind. */
   newProject(): Promise<void>;
@@ -139,17 +140,35 @@ async function openProject(running: Running, id: string): Promise<OpenProblem[]>
   return openStored(running, id);
 }
 
+// Opens the first of these that can be opened, or else a new project. Gives back why the first refused one was refused.
+async function openFirstThatCan(
+  running: Running,
+  projects: readonly ProjectSummary[],
+): Promise<ProjectFileProblem | undefined> {
+  let problem: ProjectFileProblem | undefined;
+  for (const { id } of projects) {
+    try {
+      await openProject(running, id);
+      return problem;
+    } catch (error) {
+      if (!(error instanceof ProjectFileError)) throw error;
+      problem ??= error.problem;
+    }
+  }
+  await makeNewProject(running);
+  return problem;
+}
+
 // The project the address names, else the last opened one if it is still stored, else the last changed one, else a new one.
-async function openLastProject(running: Running, idInAddress?: string): Promise<OpenProblem[]> {
+async function openLastProject(
+  running: Running,
+  idInAddress?: string,
+): Promise<ProjectFileProblem | undefined> {
   const lastOpened = await running.database.read('appState', LAST_PROJECT_KEY);
   const projects = await store.listProjects(running.database);
-  const last =
-    projects.find((project) => project.id === idInAddress) ??
-    projects.find((project) => project.id === lastOpened) ??
-    projects[0];
-  if (last !== undefined) return openProject(running, last.id);
-  await makeNewProject(running);
-  return [];
+  const named = projects.filter((project) => project.id === idInAddress);
+  const last = projects.filter((project) => project.id === lastOpened);
+  return openFirstThatCan(running, [...named, ...last, ...projects]);
 }
 
 async function renameProject(running: Running, id: string, title: string): Promise<void> {
@@ -167,9 +186,10 @@ async function deleteProject(running: Running, id: string): Promise<void> {
   if (open.id === id) {
     const isBlank = isOpenProjectBlank(running.program);
     const projects = await store.listProjects(running.database);
-    const other = projects.find((project) => project.id !== id);
-    if (other === undefined) await makeNewProject(running);
-    else await openProject(running, other.id);
+    await openFirstThatCan(
+      running,
+      projects.filter((project) => project.id !== id),
+    );
     // Leaving a blank project has deleted it already, and told the plugins.
     if (isBlank) return;
   }
