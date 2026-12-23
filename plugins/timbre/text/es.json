@@ -2,6 +2,7 @@
   "title": "Timbre",
   "description": "Diseña tu propio instrumento con un sintetizador, una envolvente y filtros, y tócalo con poner instrumento.",
   "templates": {
+    "timbre": "timbre",
     "weighted-partials": "parciales con peso"
   },
   "timbre": {
@@ -97,6 +98,7 @@
     "line": "Da forma al sonido de tu propio instrumento",
     "useIt": "Tócalo con poner instrumento {name}.",
     "play": "Tocar",
+    "stop": "Parar",
     "synth": "Sintetizador",
     "kinds": {
       "oscillator": "Oscilador",

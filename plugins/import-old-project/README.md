@@ -34,23 +34,23 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   two whole numbers in a note value stays an exact fraction, `1/4`. Music Blocks played its kick drum for a drum name it didn't
   know, so a fixed drum name our kit lacks, like a text `box` in a drum block, becomes `kick`
   (`unknown-drums.ts`). A drum name worked out while running stays as it is.
+  The two note counters and the two interval measures are values around a stack, so they become our
+  `note-values-sum-inside`, `note-count-inside`, `measure-semitones-inside` and
+  `measure-scalar-inside`, with everything inside them kept.
 - **A special rule** (`special-blocks.ts` and the files it gathers) where one block needs more:
   pitch (with octaves worked out while running, an octave of `current`, `next` or `previous` as our
   `relative-pitch`, scale degrees with a sharp or flat, and "rest"),
-  rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box or a turtle
-  value, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
+  rhythm and tuplet values, the start block's turtle name, add-to and add-1 on a box, a turtle
+  value or the volume, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
   end fill (our fill holder), print of a grid (our grid or staff), set key worked out while running,
   random between two solfège names, note to frequency (our pitch to hertz, from the same name and
   octave), note in milliseconds, a transpose by part of a semitone (our
   transpose by ratio, as for the old 50 cents block), make block and connect blocks, the heap and
-  dictionary loaders, media, and the "sum note values" and "note counter" blocks around a lone "do
-  action" (our `note-values-sum` and `note-count` of that action; anything else inside stays a
-  placeholder). Also the interval blocks (`interval-blocks.ts`): "doubly" before an augmented or
+  dictionary loaders, and media. Also the interval blocks (`interval-blocks.ts`): "doubly" before an augmented or
   diminished interval name adds or takes away a semitone, as the old block did, and doubles
   anything else; an interval name in ratio interval plays its pure ratio, like 3/2 for a perfect 5;
   a chord or arpeggio of the custom chord gets our `define-chord`, with its steps, just before it
-  (`custom-chord.ts`); invert's pitch from a name and an octave; and the two measure blocks, which measure from the first
-  typed pitch inside to the last (anything else inside stays a placeholder). And the tool blocks
+  (`custom-chord.ts`); and invert's pitch from a name and an octave. And the tool blocks
   (`tool-blocks.ts`, `media-blocks.ts`): temperament becomes our Temperament tool holding a set
   temperament of its name and its first pitch, and the sampler's custom sample becomes the sample
   instrument our Sampler tool edits.
@@ -104,6 +104,12 @@ blocks work this way on purpose:
   rounded it to a whole number.
 - **A simple tuplet inside a tuplet** gave each of its notes the whole note value there; ours always
   fits them into one, as outside.
+- **Measuring an interval** with fewer than two pitches inside showed a message and gave 0; ours
+  turns the block red.
+- **Move block** used places on the stage; ours uses places in the workspace. The old block also
+  stayed joined to the block above it, so it still ran there; ours comes out of its stack.
+- **Run block** by name looked for the words on the block in the language of the app. Ours looks for
+  the block's own name, like `forward`, which is the same in every language.
 - **The app heap blocks** kept their heap under the name in their first slot, apart from the
   turtles' heaps. Ours read into and send the heap of their own stack, the one the other heap
   blocks use, so the name is left out. An address on another site turns the block red here.

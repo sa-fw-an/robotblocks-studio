@@ -260,5 +260,19 @@
       "font": "carattere"
     },
     "help": "Cambia uno dei valori della tartaruga tramite la sua chiave, proprio come il blocco imposta di quella chiave."
+  },
+  "change-value": {
+    "label": "cambia valore della tartaruga",
+    "slots": { "key": "chiave", "by": "di" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "direzione",
+      "color": "colore",
+      "shade": "sfumatura",
+      "grey": "grigio",
+      "pen-size": "dimensione della penna"
+    },
+    "help": "Aggiunge questo numero a uno dei valori della tartaruga tramite la sua chiave, come la dimensione della penna. Usa un numero col meno per togliere."
   }
 }

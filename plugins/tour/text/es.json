@@ -116,6 +116,12 @@
     "reflection": "Reflexión",
     "askModes": "Modos",
     "askStatus": "Todo lo que Preguntar añade es un solo paso. Deshacer lo quita.",
+    "room": "Sala en vivo",
+    "roomAbout": "Cambiar este proyecto juntos",
+    "copyLink": "Copiar enlace",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Todos ven tus cambios mientras los haces.",
     "general": "General",
     "look": "Aspecto y tamaño",
     "plugins": "Bloques y herramientas",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planeta",
       "text": "Planeta comparte tus proyectos y encuentra lo que comparten otras personas. Ábrelo desde Inicio o desde la lista de herramientas."
+    },
+    "room": {
+      "title": "Sala en vivo",
+      "text": "Cambia un proyecto con tus amigos al mismo tiempo. Crea una sala y envíales su enlace."
     },
     "lessons": {
       "title": "Lecciones",

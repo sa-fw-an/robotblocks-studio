@@ -116,6 +116,12 @@
     "reflection": "Ñepy’amongeta",
     "askModes": "Mba’éicha",
     "askStatus": "Oimeraẽ mba’e Porandu omoĩva ha’e peteĩ pykue. Ñembojevy oipe’a jey.",
+    "room": "Koty ko’ag̃agua",
+    "roomAbout": "Pemoambue oñondive ko proyecto",
+    "copyLink": "Ekopia joaju",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Opavave ohecha umi mba’e remoambuéva rejapokuévo.",
     "general": "Opaichagua",
     "look": "Ta’ãngarupi ha tuichakue",
     "plugins": "Bloque ha tembipuru’i",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planeta",
       "text": "Planeta omoherakuã ne proyecto-kuéra ha ojuhu ambue omoherakuãva. Embojuruja Óga-gui, térã tembipuru’i lista-gui."
+    },
+    "room": {
+      "title": "Koty ko’ag̃agua",
+      "text": "Emoambue peteĩ proyecto ne angirũnguéra ndive peteĩ jave. Ejapo peteĩ koty, upéi emondo chupekuéra ijoaju."
     },
     "lessons": {
       "title": "Mbo’epy",

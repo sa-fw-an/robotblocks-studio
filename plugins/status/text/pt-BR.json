@@ -1,6 +1,9 @@
 {
   "title": "Status",
   "description": "Uma tabela ao vivo com os valores de cada tartaruga, como o tempo e a última altura, enquanto o programa roda.",
+  "templates": {
+    "status": "status"
+  },
   "status": {
     "label": "status",
     "help": "Clique para abrir a ferramenta Status: uma tabela ao vivo com os valores de cada tartaruga enquanto o programa roda. Coloque blocos imprimir dentro, cada um com um valor como x ou uma variável, para escolher as colunas."

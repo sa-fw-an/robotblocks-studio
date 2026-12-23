@@ -2,14 +2,14 @@ import type { RequestHandler } from 'express';
 import { callerGroup } from '../caller-group.ts';
 import { writeJson } from '../json.ts';
 
-// The app calls the connection lost after 60 seconds of quiet, so a ping comes well before that.
-const PING_EVERY_MS = 25_000;
+/** The app calls a connection lost after 60 seconds of quiet, so a ping comes well before that. */
+export const PING_EVERY_MS = 25_000;
 
-/** The most connections one caller may hold open at once: plenty for many tabs, too few for a broken page to pile up. */
-export const MOST_OPEN_CONNECTIONS = 20;
+/** The most connections one caller may hold open at once: a few classes behind one school address, with some tabs to spare. */
+export const MOST_OPEN_CONNECTIONS = 300;
 
-// One event in the browser's event stream format: its name, then its data, then a blank line.
-function eventText(name: string, data: object): string {
+/** One event in the browser's event stream format: its name, then its data, then a blank line. */
+export function eventText(name: string, data: object): string {
   return `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
 }
 

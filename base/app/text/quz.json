@@ -733,6 +733,7 @@
     "errors": {
       "pluginBug": "Kay bloquepa ukhunpi imapas mana allinchu karqan.",
       "tooDeep": "Ancha achka ruwaykuna hukninpa ukhunpi hukninpa ukhunpi.",
+      "neverEnds": "Ukhupi kaq bloquekuna mana hayk’aqpas tukukunchu.",
       "tooManyThreads": "Ancha achka tawqakuna kuskallam purichkanku.",
       "missingPlugin": "Kay bloqueqa wañuchisqa yapanata munan.",
       "needsNumber": "Kayqa yupayta munan, ichaqa {value} chayamurqan.",

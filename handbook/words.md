@@ -12,7 +12,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **shape** | Where a block connects. Six of them: Command, Holder, Start, End, Value, Yes/No. | type, kind |
 | **Command** | Snaps above and below, like `forward`. | statement |
 | **Holder** | A Command with one or more mouths, like `repeat`. | C-block, clamp |
-| **mouth** | The space inside a Holder or Start. One mouth is called `do`. | body, clamp |
+| **mouth** | The space inside a Holder or Start, or inside a Value that measures blocks. One mouth is called `do`. | body, clamp |
 | **Start** | Wraps its whole stack, like `start` or `when I receive`. | hat |
 | **End** | Nothing goes below it, like `stop`. | cap |
 | **Value** | Plugs into a slot and gives back a value, like `random`. | reporter |
@@ -20,7 +20,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **slot** | An editable space on a block, like the `4` in `repeat 4`. | argument, input, field |
 | **lazy slot** | A slot worked out only when the block asks, like the test in `while`. | |
 | **palette** | A group of blocks with one colour, like Graphics. | category, drawer |
-| **template** | A palette entry that drops in a small ready-made stack. | macro |
+| **template** | A palette entry that drops in a small ready-made stack. Its blocks come from its own plugin, its needs or its optional needs; while one of them is off, the palette hides the template. | macro |
 | **project template** | A palette entry a plugin makes from the open project, like `do jump` for the action jump. | |
 | **hide blocks** | Put every block out of sight, to perform or look at the drawing. The project stays the same. Show blocks brings them back. | collapse |
 | **picker** | The small window that opens to choose a slot's value. | widget |
@@ -41,7 +41,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **message** | A note that something happened, like `logic.printed`. | event, signal |
 | **`api`** | The object a plugin gets in `start`. Its only way to reach the base. | context |
 | **`ctx`** | The object a block's `run` gets. | context |
-| **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `threadStarted`, `stopped`. | callbacks |
+| **run hooks** | Functions the engine calls at moments of a run: `prepare`, `reset`, `rehearse`, `threadStarted`, `stopped`. | callbacks |
 | **preset** | A ready-made set of plugins, like Music or Art. | profile, mode |
 | **plugin group** | A heading Settings › Blocks and tools lists plugins under: Blocks, Tools, Files, The app, or Other. A plugin names its own in `plugin.ts`. | category |
 | **text key** | A short name like `turtle.forward.label` that finds words in `text/`. | string id |
@@ -60,6 +60,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
 | **minimize** | Put a window away into the tray without closing it, so its work stays. Tool windows and the stage minimize; a phone has no tray. Code spells it `minimize`. | collapse, hide, roll up |
 | **Home** | The screen of tiles shown first, before a tool or the blocks fill the window. Plugins add tiles in the `home` space. | dashboard, landing |
+| **cover** | Settings or a dialog like About, drawn over the window. Everything behind it is blocked until it closes. Tool windows are not covers. | modal, overlay |
 | **address** | What the browser's address bar holds after `#`, for each screen: `#home`, `#examples` and `#project/<id>`, so Back, Forward, reload and bookmarks work. A plugin's full page may have its own, like `#planet`. Settings, dialogs and tool windows have none. See [change-the-ui.md](change-the-ui.md#addresses). | route, URL |
 | **intro** | What plays over the whole window the first time someone opens the app: a plugin's film in the `intro` space, or the base's still title. It ends with a fade into the next screen. | splash, onboarding |
 | **preset picker** | The "Who's making today?" screen after the intro, shown once: choosing a card picks the preset. Settings can change it later, under Blocks and tools › "What you make". Save as preset and Open preset sit under it. | onboarding, wizard |
@@ -96,6 +97,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **run time** | A thread's time in seconds, counted by the engine. | |
 | **thread memory** | A plugin's values for one thread, like the turtle it drives. | state |
 | **shared memory** | A plugin's values for the whole run. | global state |
+| **rehearsal** | Blocks run at once on a copy of a thread, only to measure them. Nothing is heard, drawn or kept. | dry run, simulation |
 | **headless run** | A run with no screen and no waiting, for exports and tests. | |
 | **booking** | Something a block asks to happen at a run time, like a note or a line. | |
 | **red block** | A block that failed: it turns red with a kind message. | |
@@ -122,6 +124,9 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork, with a new owner key, that says where it came from. | |
 | **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has three modes: the **Helper** (hints, and making or changing a project), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
+| **room** | One project that several people edit together through the server. The window calls it a *Live room*. It lives in the server's memory only, and people join it with its code. | session, channel |
+| **member** | One person in a room, with a public id and a secret key. The window says *people*. | user, client |
+| **room snapshot** | The whole project of a room as it was after one step, sent by a member, so a new member needs only the steps after it. | save point (that one is kept in the browser) |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
 | **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
 | **mentor** | The AI that talks with the learner in Ask's Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |

@@ -31,6 +31,9 @@ export const MEASURE_SLOTS = {
   to: { type: 'music.pitch', default: { name: 'do', octave: 5 } },
 } satisfies Record<string, SlotDefinition>;
 
+// Blocks that measure the pitches inside them, so a pitch belongs there as it does in a note.
+export const PITCH_MEASURERS = ['music.measure-semitones-inside', 'music.measure-scalar-inside'];
+
 // Volumes are 0 to 100; the quick picks are ppp to fff, but they are just numbers.
 export const VOLUME_SLOT = {
   type: 'number',

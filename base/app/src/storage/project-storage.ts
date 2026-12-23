@@ -11,7 +11,13 @@ import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
-import { LAST_PROJECT_KEY, openText, replaceOpenProject, saveProjectText } from './open-text';
+import {
+  LAST_PROJECT_KEY,
+  openAsNewEntry,
+  openText,
+  replaceOpenProject,
+  saveProjectText,
+} from './open-text';
 import type { Running } from './open-text';
 import { mergeFromFile, mergeProject, mergeWithFiles } from './project-merge';
 import type { MergeParts } from './project-merge';
@@ -24,7 +30,13 @@ import {
 import type { DeletedProjectActions } from './deleted-projects';
 import { giveFirstBlocks, makeNewProject, newProject } from './new-project';
 import type { FirstBlocks } from './new-project';
-import { fileHandleOf, fileNameFor, keepFileHandle, makeSaveFile } from './project-files';
+import {
+  fileHandleOf,
+  fileNameFor,
+  keepFileHandle,
+  makeSaveFile,
+  newProjectId,
+} from './project-files';
 import type { ChooseForSameProject } from './project-files';
 import * as store from './project-store';
 import type { ProjectSummary } from './project-store';
@@ -70,6 +82,8 @@ export type ProjectStorage = DeletedProjectActions & {
   saveFile(): Promise<Uint8Array>;
   /** Reads save file bytes without opening them, for `api.files.readFile`. */
   readFile(bytes: Uint8Array): Promise<ReadFileResult>;
+  /** Opens project text as its own entry with a new id, for `api.files.openAsNew`. */
+  openAsNew(projectText: string): Promise<void>;
   /** Opens a save file in place of the open project, which keeps its card in My Projects. */
   openFromFile(bytes: Uint8Array): Promise<OpenProblem[]>;
   /** The device file a project was opened from or saved to, so Save can write back to it. */
@@ -230,6 +244,10 @@ function makeFileActions(running: Running) {
     saveToFile: (untitled: string) => saveToFile(running, untitled),
     saveFile: () => saveFile(running),
     readFile: (bytes: Uint8Array) => readFileWithoutOpening(running, bytes),
+    openAsNew: async (projectText: string) => {
+      const text = store.withField(projectText, 'id', newProjectId());
+      await openAsNewEntry(running, text, new Map());
+    },
     openFromFile: (bytes: Uint8Array) => openFromFile(running, bytes),
     fileHandleOf: (id: string) => fileHandleOf(running.database, id),
     keepFileHandle: (id: string, handle: FileSystemFileHandle) =>

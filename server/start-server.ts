@@ -4,7 +4,7 @@ import express from 'express';
 import type { NextFunction, Request, RequestHandler, Response, Router } from 'express';
 import type { Config } from './config.ts';
 import { corsHeaders, mayChange } from './cors.ts';
-import { fieldOf, NOT_FOUND, readJsonBody, writeJson } from './json.ts';
+import { NOT_FOUND, readJsonBody, statusOfError, writeJson } from './json.ts';
 import type { Reply } from './json.ts';
 import { findHandler } from './routes.ts';
 import type { Feature, Handler, RouteRequest, RouterFeature, Routes } from './routes.ts';
@@ -134,7 +134,7 @@ function answerOwnRoutes(routes: Routes, trustsProxy: boolean): RequestHandler {
 
 // Express's JSON reader marks a broken or too-big body with its status.
 function replyForError(error: unknown): Reply {
-  const status = fieldOf(error, 'status');
+  const status = statusOfError(error);
   if (status === BAD_JSON.status) return BAD_JSON;
   if (status === TOO_BIG.status) return TOO_BIG;
   process.stderr.write(`${String(error)}\n`);

@@ -1,6 +1,9 @@
 {
   "title": "Kunjamasa",
   "description": "Programa sarnaqkasin sapa tortugan chaninakapan jakaskir tablapa, tempopa ukat qhipa tonopa ukham.",
+  "templates": {
+    "status": "kunjamasa"
+  },
   "status": {
     "label": "kunjamasa",
     "help": "Ch'iqt'am Kunjamasa herramienta jist'arañataki: programa sarnaqkasin sapa tortugan chaninakapan jakaskir tablapa. Manqhar ñit'iña bloquenak uchtam, sapa mayax x jan ukax mä variable ukham mä chanini, columnanak ajlliñataki."

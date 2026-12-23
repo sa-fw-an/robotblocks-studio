@@ -111,17 +111,19 @@ export function listTemplateBlocks(block: TemplateBlock): TemplateBlock[] {
   return [block, ...[...plugged, ...inside].flatMap(listTemplateBlocks)];
 }
 
-/** Throws if a template sits in, or uses a block of, a plugin that is neither this one nor in its needs. */
+/** Throws if a template sits in a palette of a plugin not in its needs, or uses a block of one in neither its needs nor its optional needs. */
 export function checkTemplates(info: PluginInfo, contents: PluginContents): void {
+  const paletteOwners = [info.name, ...info.needs];
+  const blockOwners = [...paletteOwners, ...(info.optionalNeeds ?? [])];
   for (const template of contents.templates ?? []) {
-    const palette = template.palette.includes('.') ? template.palette : info.name;
-    const blockNames = listTemplateBlocks(template.block).map((block) => block.name);
-    for (const name of [palette, ...blockNames]) {
-      const owner = pluginOfName(name);
-      if (owner === info.name || info.needs.includes(owner)) continue;
-      throw new Error(
-        `${info.name}.${template.name} uses ${name}, but ${owner} is not in its needs`,
-      );
+    const fullName = `${info.name}.${template.name}`;
+    const { palette } = template;
+    if (palette.includes('.') && !paletteOwners.includes(pluginOfName(palette))) {
+      throw new Error(`${fullName} sits in ${palette}, but its plugin is not in the needs`);
+    }
+    for (const { name } of listTemplateBlocks(template.block)) {
+      if (blockOwners.includes(pluginOfName(name))) continue;
+      throw new Error(`${fullName} uses ${name}, but its plugin is not in the needs`);
     }
   }
 }

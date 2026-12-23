@@ -743,6 +743,7 @@
     "errors": {
       "pluginBug": "Bu blokun içində nəsə səhv getdi.",
       "tooDeep": "Bir-birinin içində həddən çox əməliyyat var.",
+      "neverEnds": "İçindəki bloklar heç vaxt bitmir.",
       "tooManyThreads": "Eyni anda həddən çox dəstə işləyir.",
       "missingPlugin": "Bu blok üçün söndürülmüş plagin lazımdır.",
       "needsNumber": "Burada ədəd lazımdır, amma {value} gəldi.",

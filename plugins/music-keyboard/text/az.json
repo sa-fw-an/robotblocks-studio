@@ -1,6 +1,10 @@
 {
   "title": "Musiqi klaviaturası",
   "description": "Notaları pianino düymələrində, kompüter düymələrində və ya MIDI klaviaturasında çal və onları nota bloklarına yaz.",
+  "templates": {
+    "music-keyboard": "musiqi klaviaturası",
+    "chromatic-keyboard": "xromatik klaviatura"
+  },
   "music-keyboard": {
     "label": "musiqi klaviaturası",
     "help": "Musiqi klaviaturasını açmaq üçün kliklə: notaları çal və onları nota bloklarına yaz."

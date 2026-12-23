@@ -743,6 +743,7 @@
     "errors": {
       "pluginBug": "這個積木裡面出了點問題。",
       "tooDeep": "太多動作一層包一層了。",
+      "neverEnds": "裡面的積木永遠不會結束。",
       "tooManyThreads": "同時執行的積木串太多了。",
       "missingPlugin": "這個積木需要一個已關閉的外掛。",
       "needsNumber": "這裡需要數字，但拿到的是 {value}。",

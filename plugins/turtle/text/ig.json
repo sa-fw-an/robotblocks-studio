@@ -260,5 +260,19 @@
       "font": "font"
     },
     "help": "Na-agbanwe otu n'ime uru mbe site na ntughe ya, dịka ngọngọ tọọ nke ntughe ahụ."
+  },
+  "change-value": {
+    "label": "gbanwee uru mbe",
+    "slots": { "key": "ntughe", "by": "site na" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "ụzọ isi",
+      "color": "agba",
+      "shade": "ndo",
+      "grey": "isi awọ",
+      "pen-size": "nha pen"
+    },
+    "help": "Na-agbakwunye nọmba a n'otu n'ime uru mbe site na ntughe ya, dịka nha pen. Jiri nọmba mwepu wepụ."
   }
 }

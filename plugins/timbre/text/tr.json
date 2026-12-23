@@ -2,6 +2,7 @@
   "title": "Tını",
   "description": "Bir synth, bir zarf ve filtrelerden kendi enstrümanını tasarla, sonra onu enstrümanı ayarla ile çal.",
   "templates": {
+    "timbre": "tını",
     "weighted-partials": "ağırlıklı partialler"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "Kendi enstrüman sesini biçimlendir",
     "useIt": "Onu enstrümanı ayarla {name} ile çal.",
     "play": "Çal",
+    "stop": "Durdur",
     "synth": "Synth",
     "kinds": {
       "oscillator": "Osilatör",

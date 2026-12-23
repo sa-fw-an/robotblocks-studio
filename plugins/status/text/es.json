@@ -1,6 +1,9 @@
 {
   "title": "Estado",
   "description": "Una tabla en vivo con los valores de cada tortuga, como su tempo y su última altura, mientras corre el programa.",
+  "templates": {
+    "status": "estado"
+  },
   "status": {
     "label": "estado",
     "help": "Haz clic para abrir la herramienta Estado: una tabla en vivo con los valores de cada tortuga mientras corre el programa. Pon bloques imprimir dentro, cada uno con un valor como x o una variable, para elegir las columnas.",

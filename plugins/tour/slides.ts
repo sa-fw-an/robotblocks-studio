@@ -3,13 +3,13 @@ import { TOUR_STEPS } from './tour-steps';
 import type { TourStep } from './tour-steps';
 
 /** One slide of the welcome tour: its words' key under `slides.`, its picture, and the part its "Show me" points at.
-    A slide that `needsServer` is about something the window hides while no server address is set. */
+    A slide with a `serverFeature` is about something the window hides while the server doesn't offer it. */
 export type Slide = {
   name: string;
   picture: PictureName;
   target?: string;
   isShowAround?: boolean;
-  needsServer?: boolean;
+  serverFeature?: string;
 };
 
 // The "Take a tour" slides, in the order they are shown.
@@ -29,8 +29,9 @@ export const SLIDES: readonly Slide[] = [
   { name: 'stage', picture: 'stage', target: 'stage' },
   { name: 'stageButtons', picture: 'stageButtons', target: 'stage' },
   { name: 'tools', picture: 'tools' },
-  { name: 'ask', picture: 'ask', target: 'ai.ask', needsServer: true },
-  { name: 'planet', picture: 'planet', needsServer: true },
+  { name: 'ask', picture: 'ask', target: 'ai.ask', serverFeature: 'ai' },
+  { name: 'planet', picture: 'planet', serverFeature: 'planet' },
+  { name: 'room', picture: 'room', target: 'rooms.room', serverFeature: 'rooms' },
   { name: 'lessons', picture: 'lessons' },
   { name: 'settings', picture: 'settings', target: 'base.settings' },
   { name: 'help', picture: 'help', target: 'base.help' },
@@ -38,9 +39,11 @@ export const SLIDES: readonly Slide[] = [
   { name: 'done', picture: 'done' },
 ];
 
-/** The slides to show: without a server, the ones about what needs one are left out. */
-export function listSlides(hasServer: boolean): readonly Slide[] {
-  return hasServer ? SLIDES : SLIDES.filter((slide) => slide.needsServer !== true);
+/** The slides to show, less the ones about a server feature that isn't offered. */
+export function listSlides(offered: readonly string[]): readonly Slide[] {
+  return SLIDES.filter(
+    ({ serverFeature }) => serverFeature === undefined || offered.includes(serverFeature),
+  );
 }
 
 /** The pointer steps a slide's "Show me" runs: the whole tour, its one target, or none. */

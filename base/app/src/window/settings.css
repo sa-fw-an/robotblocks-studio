@@ -1,4 +1,4 @@
-/* The settings screen is a window over the app. It is not modal, so Stop still works. */
+/* The settings screen is a window over the app, which waits behind it (WindowCover.tsx). */
 .rbs-settings {
   position: fixed;
   inset-block: 5vh;
@@ -117,13 +117,9 @@
   color: var(--ui-muted);
 }
 
-/* A dialog opened from Settings, like My Projects, takes Settings' place until it closes, so only one shows. */
-.rbs-settings:has(.rbs-dialog) {
+/* A dialog opened from Settings, like Save as preset, takes Settings' place until it closes, so only one shows. */
+.rbs-cover[inert] {
   visibility: hidden;
-}
-
-.rbs-settings .rbs-dialog {
-  visibility: visible;
 }
 
 /* While searching, each section found heads its rows, and pressing its name opens it. */

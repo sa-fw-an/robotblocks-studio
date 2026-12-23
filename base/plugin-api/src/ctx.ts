@@ -36,6 +36,9 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   value<Name extends keyof Slots & string>(slot: Name): MayPause<ValueOfSlot<Slots[Name]>>;
   /** Runs one of this block's mouths, and gives back a signal if one came up. */
   runMouth(mouth: string, options?: MouthOptions): MayPause<Signal | undefined>;
+  /** Runs `act` at once on a throwaway copy of this thread and gives back what it returns. Nothing it does
+   * is heard, seen, sent or kept, so a Value can measure the blocks in its mouth. */
+  rehearse<Result>(act: (ctx: BlockCtx) => MayPause<Result>): Result;
   /** Moves this thread's time forward by this many seconds. */
   wait(seconds: number): MayPause<void>;
   /** Carries on at this exact run time, in seconds. */

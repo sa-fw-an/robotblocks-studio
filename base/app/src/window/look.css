@@ -1,9 +1,10 @@
+@import '../themes/font.css';
+
 /* The window's shared shapes, shadow, type and motion. Colours stay in the theme files. */
 
 :root {
   --rbs-touch: 2.75rem; /* 44 px: the smallest touch target */
   --rbs-gap: 0.5rem;
-  --rbs-font: 'IBM Plex Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   /* Badges and tags are small rounded boxes, never pills; controls and panels round a little more. */
   --rbs-radius-badge: 6px;
   --rbs-radius-control: 8px;
@@ -116,7 +117,7 @@
   box-shadow: var(--rbs-shadow);
 }
 
-/* A shadow wider than the window dims all of it, and takes no presses, so Stop still works. */
+/* A shadow wider than the window dims all of it. */
 .rbs-settings,
 .rbs-dialog:not(.rbs-dialog-box) {
   box-shadow:

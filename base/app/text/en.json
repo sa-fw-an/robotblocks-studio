@@ -744,6 +744,7 @@
     "errors": {
       "pluginBug": "Something went wrong inside this block.",
       "tooDeep": "Too many actions inside each other.",
+      "neverEnds": "The blocks inside never finish.",
       "tooManyThreads": "Too many stacks are running at once.",
       "missingPlugin": "This block needs a plugin that is off.",
       "needsNumber": "This needs a number, but got {value}.",

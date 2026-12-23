@@ -6,11 +6,11 @@
   },
   "errors": {
     "noBlock": "Janiw '{block}' id ukani bloquex utjkiti.",
+    "noBlockNamed": "Janiw '{block}' id jan ukax suti ukani bloquex utjkiti.",
     "unknownBlock": "Bloque luraña ukax janiw '{name}' uñt'kiti. note, tempo, silence, start, jan ukax mä bloquen taqpach sutip apnaqam, turtle.forward ukham.",
     "notLoose": "'{block}' bloquex pachpa tamapan alaxapankañapawa.",
     "insideItself": "Mä tamax janiw pachpa manqhar mayachaskaspati.",
-    "placeTaken": "'{block}' bloquex ukan mä bloqueniwa.",
-    "pluggedBlock": "'{block}' bloquex mä chiqar mayachatawa, ukatwa sapakix janiw apsuskaspati."
+    "placeTaken": "'{block}' bloquex ukan mä bloqueniwa."
   },
   "make-block": {
     "label": "bloque luraña",
@@ -38,7 +38,7 @@
     "slots": {
       "block": "bloque"
     },
-    "help": "Aka id ukani bloque lurayi, ukat aynachapankir bloquenaka. Mä qalltaña bloquex pachpa tamap qalltayi."
+    "help": "Aka id jan ukax suti ukani bloque lurayi, ukat aynachapankir bloquenaka. Sutix mä lurawi sutispawa jan ukax mä bloque sutispawa, forward ukhama. Mä qalltaña bloquex pachpa tamap qalltayi."
   },
   "move-block": {
     "label": "bloque apanaqaña",
@@ -47,7 +47,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Aka id ukani tama irnaqañ chiqan x ukat y ukaruw kuyuchi."
+    "help": "Aka id ukani bloque, ukat aynachapankir bloquenaka, irnaqañ chiqan x ukat y ukaruw kuyuchi, pachpa tamapjama."
   },
   "delete-block": {
     "label": "bloque apsuña",

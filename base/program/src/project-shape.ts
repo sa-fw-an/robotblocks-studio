@@ -4,7 +4,7 @@ export function isFields(value: unknown): value is Fields {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function isListOf(value: unknown, isItem: (item: unknown) => boolean): boolean {
+export function isListOf(value: unknown, isItem: (item: unknown) => boolean): boolean {
   return Array.isArray(value) && value.every(isItem);
 }
 
@@ -12,12 +12,12 @@ function areFieldsOf(value: unknown, isField: (field: unknown) => boolean): bool
   return isFields(value) && Object.values(value).every(isField);
 }
 
-function isOptional(value: unknown, isGiven: (given: unknown) => boolean): boolean {
+export function isOptional(value: unknown, isGiven: (given: unknown) => boolean): boolean {
   return value === undefined || isGiven(value);
 }
 
-const isText = (value: unknown): boolean => typeof value === 'string';
-const isNumber = (value: unknown): boolean => typeof value === 'number';
+export const isText = (value: unknown): boolean => typeof value === 'string';
+export const isNumber = (value: unknown): boolean => typeof value === 'number';
 const isAnything = (): boolean => true;
 
 export function isPluginEntry(value: unknown): boolean {
@@ -30,7 +30,7 @@ export function isAsset(value: unknown): boolean {
   return texts.every(isText) && isNumber(value.size);
 }
 
-function isStack(value: unknown): boolean {
+export function isStack(value: unknown): boolean {
   return isFields(value) && isText(value.top) && isNumber(value.x) && isNumber(value.y);
 }
 

@@ -28,6 +28,12 @@ export function fieldOf(value: unknown, name: string): unknown {
   return (value as Record<string, unknown>)[name];
 }
 
+/** The HTTP status an error from Express carries, like 413 for a too-big body, or undefined. */
+export function statusOfError(error: unknown): unknown {
+  // Some of its errors have the status on their class, not on themselves.
+  return error instanceof Error && 'status' in error ? error.status : undefined;
+}
+
 /** A text read from JSON, trimmed, or undefined when it is not text or is longer than `mostChars` once trimmed. */
 export function readTrimmedText(value: unknown, mostChars: number): string | undefined {
   if (typeof value !== 'string') return undefined;

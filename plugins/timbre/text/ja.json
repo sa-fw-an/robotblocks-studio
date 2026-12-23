@@ -2,6 +2,7 @@
   "title": "音色",
   "description": "シンセ、エンベロープ、フィルターから自分だけの楽器を作って、「音色をせってい」で鳴らします。",
   "templates": {
+    "timbre": "音色",
     "weighted-partials": "倍音の組み合わせ"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "自分だけの楽器の音を作ろう",
     "useIt": "「音色をせってい {name}」で鳴らします。",
     "play": "実行",
+    "stop": "停止",
     "synth": "シンセ",
     "kinds": {
       "oscillator": "オシレーター",

@@ -6,6 +6,7 @@ import { SettingsPage } from './SettingsPage';
 import type { SettingsScreenProps } from './SettingsPage';
 import type { SettingSection } from './setting-sections';
 import type { SettingsPlace } from './settings-door';
+import { WindowCover } from './WindowCover';
 
 type SectionListProps = {
   sections: SettingSection[];
@@ -137,21 +138,6 @@ function useSectionChoice(firstSection: string) {
   return { chosen, search, setSearch, choose, bodyRef, sectionsRef };
 }
 
-// A button that greys out while focused, like Turn all on, drops the focus to the page. Escape still closes Settings then.
-function useEscapeWhenFocusIsLost(close: () => void) {
-  useEffect(() => {
-    function closeIfLost(event: globalThis.KeyboardEvent): void {
-      if (event.key !== 'Escape' || document.activeElement !== document.body) return;
-      event.preventDefault();
-      close();
-    }
-    document.addEventListener('keydown', closeIfLost);
-    return () => {
-      document.removeEventListener('keydown', closeIfLost);
-    };
-  }, [close]);
-}
-
 // Opened at a group of plugins, the Plugins page scrolls it into view once it is drawn.
 function useGroupInView(bodyRef: RefObject<HTMLDivElement | null>, group: string | undefined) {
   useEffect(() => {
@@ -162,8 +148,7 @@ function useGroupInView(bodyRef: RefObject<HTMLDivElement | null>, group: string
   }, [bodyRef, group]);
 }
 
-/** The settings screen: the App's sections and one per plugin, with a search box; changes apply at once. */
-export function SettingsScreen(props: SettingsScreenProps & { place: SettingsPlace }): ReactNode {
+function SettingsPanel(props: SettingsScreenProps & { place: SettingsPlace }): ReactNode {
   const { sections, findText, close, place } = props;
   const titleId = useId();
   const { chosen, search, setSearch, choose, bodyRef, sectionsRef } = useSectionChoice(
@@ -171,11 +156,9 @@ export function SettingsScreen(props: SettingsScreenProps & { place: SettingsPla
   );
   useFocusReturn();
   useGroupInView(bodyRef, place.group);
-  useEscapeWhenFocusIsLost(close);
 
-  // Not modal, so the toolbar's Stop still works while it is open.
   function closeOnEscape(event: KeyboardEvent): void {
-    // A dialog over Settings, like My Projects, takes its own Escape first.
+    // A dialog over Settings, like Save as preset, takes its own Escape first.
     if (event.key !== 'Escape' || event.defaultPrevented) return;
     event.preventDefault();
     close();
@@ -198,5 +181,14 @@ export function SettingsScreen(props: SettingsScreenProps & { place: SettingsPla
         <SettingsPage {...props} chosen={chosen} search={search} openSection={choose} />
       </div>
     </div>
+  );
+}
+
+/** The settings screen over the window: the App's sections and one per plugin, with a search box; changes apply at once. */
+export function SettingsScreen(props: SettingsScreenProps & { place: SettingsPlace }): ReactNode {
+  return (
+    <WindowCover close={props.close}>
+      <SettingsPanel {...props} />
+    </WindowCover>
   );
 }

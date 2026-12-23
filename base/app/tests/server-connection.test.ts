@@ -83,7 +83,7 @@ test('pings keep the connection; a minute with no word from the server loses it'
   expect(connector.connection().kind).toBe('connected');
 
   vi.advanceTimersByTime(10_000);
-  expect(connector.connection()).toEqual({ kind: 'lost' });
+  expect(connector.connection()).toEqual({ kind: 'lost', features: ['ai', 'planet'] });
   expect(opened[0]?.isClosed).toBe(true);
 });
 
@@ -95,7 +95,7 @@ test('a lost connection tries again by itself, waiting longer after each failed 
   opened[1]?.say('error');
   vi.advanceTimersByTime(2000);
 
-  expect(connector.connection()).toEqual({ kind: 'lost' });
+  expect(connector.connection()).toEqual({ kind: 'lost', features: ['ai', 'planet'] });
   expect(opened).toHaveLength(2);
   vi.advanceTimersByTime(2000);
   expect(opened).toHaveLength(3);
@@ -118,7 +118,7 @@ test('a hello that is not JSON counts as a lost connection', () => {
 
   opened[0]?.say('hello', 'not json');
 
-  expect(connector.connection()).toEqual({ kind: 'lost' });
+  expect(connector.connection()).toEqual({ kind: 'lost', features: [] });
 });
 
 test('a changed address closes the old stream and opens a new one', () => {

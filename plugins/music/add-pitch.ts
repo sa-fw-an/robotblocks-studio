@@ -1,6 +1,6 @@
 import type { BlockId } from '@rbs/plugin-api';
 import musicMemory from './memory';
-import type { MusicThreadMemory, NoteBeingBuilt, PitchChange } from './memory';
+import type { MeasuredPitch, MusicThreadMemory, NoteBeingBuilt, PitchChange } from './memory';
 import { pitchFromSemitone, semitoneFromHertz, semitoneOf } from './pitch-hertz';
 import type { Tuning } from './pitch-hertz';
 import { pitchToText } from './pitch-names';
@@ -119,9 +119,6 @@ function addNamedPitch(target: PitchTarget, pitch: PitchValue) {
   }
 }
 
-// A pitch moved by the pitch Holders, and the part of a semitone (like `transpose` 0.5) its name can't hold.
-type MovedPitch = { pitch: PitchValue; partSemitones: number };
-
 function applyChange(pitch: PitchValue, change: PitchChange, tuning: Tuning): PitchValue {
   if (change.kind === 'semitones')
     return transposePitch(pitch, Math.trunc(change.semitones), tuning);
@@ -140,7 +137,7 @@ function partAfter(partSemitones: number, change: PitchChange): number {
 }
 
 // A sharp or transposition inside an invert applies before the invert, and one outside after it: so the innermost goes first.
-function movedPitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): MovedPitch {
+function movedPitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): MeasuredPitch {
   let changed = pitch;
   let partSemitones = 0;
   for (const change of thread.pitchChanges.toReversed()) {
@@ -154,7 +151,7 @@ function movedPitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning
 }
 
 /** A pitch changed by the pitch Holders around this point, innermost first, then moved by `set-octave` and kept to octaves 1 to 10. */
-function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): MovedPitch {
+function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): MeasuredPitch {
   const moved = movedPitch(thread, pitch, tuning);
   const octave = Math.min(Math.max(moved.pitch.octave, LOWEST_OCTAVE), HIGHEST_OCTAVE);
   return { pitch: { name: moved.pitch.name, octave }, partSemitones: moved.partSemitones };
@@ -213,6 +210,7 @@ export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue
     return;
   }
   if (mapToDrum(thread, semitone)) return;
+  thread.measuredPitches?.push(moved);
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= pitch;
   if (thread.arpeggio.length === 0) {
@@ -259,6 +257,7 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
     note.drums.push({ drum: mappedDrum, block: target.block });
     return;
   }
+  thread.measuredPitches?.push(moved);
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= nearest;
   const shift = isSamePitch(changed, nearest)

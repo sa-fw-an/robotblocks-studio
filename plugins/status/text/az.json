@@ -1,6 +1,9 @@
 {
   "title": "Vəziyyət",
   "description": "Proqram işləyərkən hər tısbağanın dəyərlərinin, məsələn tempinin və son səsinin canlı cədvəli.",
+  "templates": {
+    "status": "vəziyyət"
+  },
   "status": {
     "label": "vəziyyət",
     "help": "Vəziyyət alətini açmaq üçün kliklə: proqram işləyərkən hər tısbağanın dəyərlərinin canlı cədvəli. Sütunları seçmək üçün içinə hər biri x və ya dəyişən kimi bir dəyər saxlayan çap et blokları qoy."

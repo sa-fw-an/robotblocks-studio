@@ -16,6 +16,7 @@ import yBlock from './blocks/y';
 import headingBlock from './blocks/heading';
 import getValueBlock from './blocks/get-value';
 import setValueBlock from './blocks/set-value';
+import changeValueBlock from './blocks/change-value';
 import penUpBlock from './blocks/pen-up';
 import penDownBlock from './blocks/pen-down';
 import setPenSizeBlock from './blocks/set-pen-size';
@@ -75,6 +76,7 @@ export default definePlugin({
     headingBlock,
     getValueBlock,
     setValueBlock,
+    changeValueBlock,
     penUpBlock,
     penDownBlock,
     setPenSizeBlock,

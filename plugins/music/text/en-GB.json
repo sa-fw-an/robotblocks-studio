@@ -45,6 +45,7 @@
     "sharp": "sharp",
     "pitch-as": "pitch converter",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "octave",
     "unison": "unison",
     "second": "second",
@@ -56,7 +57,9 @@
     "down-third": "down third",
     "down-sixth": "down sixth",
     "define-mode": "define mode",
-    "define-chord": "define chord"
+    "define-chord": "define chord",
+    "major-3": "major 3",
+    "perfect-5": "perfect 5"
   },
   "errors": {
     "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
@@ -65,6 +68,7 @@
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
     "notInstrument": "'{value}' isn't an instrument.",
     "noAction": "There's no action called '{name}'.",
+    "needsTwoPitches": "Put two pitches inside, to measure from the first to the second.",
     "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
     "notChoice": "'{value}' isn't one of this block's choices.",
     "noChord": "There's no chord called '{name}'. Make it with define chord first.",
@@ -305,6 +309,14 @@
     },
     "help": "How long the notes of the action last, in semibreves, counted without playing them: a crotchet and a quaver give 3/8."
   },
+  "note-count-inside": {
+    "label": "note count inside",
+    "help": "How many notes the blocks inside play, counted without playing them. Rests count too."
+  },
+  "note-values-sum-inside": {
+    "label": "sum note values inside",
+    "help": "How long the notes inside last, in semibreves, counted without playing them: a crotchet and a quaver give 3/8."
+  },
   "pitch": {
     "label": "pitch",
     "slots": {
@@ -543,6 +555,11 @@
       "volume": "volume"
     },
     "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest)."
+  },
+  "change-master-volume": {
+    "label": "change master volume",
+    "slots": { "by": "by" },
+    "help": "Adds this number to the master volume, which stays from 0 to 100. Use a minus number to take away."
   },
   "multiply-note-value": {
     "label": "multiply note value",
@@ -912,7 +929,7 @@
     "slots": {
       "interval": "interval"
     },
-    "help": "Doubles the size of an interval."
+    "help": "Makes an augmented interval name doubly augmented, one semitone wider, and a diminished one doubly diminished, one semitone narrower. Doubles any other interval or number."
   },
   "set-temperament": {
     "label": "set temperament",
@@ -971,6 +988,14 @@
       "to": "to"
     },
     "help": "How many steps of the scale it is from the first pitch to the second."
+  },
+  "measure-semitones-inside": {
+    "label": "semitones inside",
+    "help": "How many semitones it is from the first pitch inside to the second. Nothing inside is played."
+  },
+  "measure-scalar-inside": {
+    "label": "scale steps inside",
+    "help": "How many steps of the scale it is from the first pitch inside to the second. Nothing inside is played."
   },
   "temperament-length": {
     "label": "temperament length",

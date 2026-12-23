@@ -1,10 +1,13 @@
+import { offeredFeatures } from '@rbs/plugin-api';
 import type { PieceButtonState, PluginApi } from '@rbs/plugin-api';
 import type { FeatureCheck, ServerCheckService } from '../server-check/services';
 
-// With no server address set, Planet is not part of this app: Planet… hides. Otherwise it says why it is off.
-function buttonFor(check: FeatureCheck, server: ServerCheckService): PieceButtonState {
+// Until the server offers Planet, it is not part of this app: Planet… hides. Once offered, it says why it stopped.
+function buttonFor(api: PluginApi, check: FeatureCheck): PieceButtonState {
   if (check.isOn) return { kind: 'ready' };
-  if (check.reason === 'noAddress') return { kind: 'hidden' };
+  const wasOffered = offeredFeatures(api.server.connection()).includes('planet');
+  if (!wasOffered) return { kind: 'hidden' };
+  const server = api.services.get<ServerCheckService>('server-check');
   return { kind: 'greyed', why: server.whyOff(check.reason) };
 }
 
@@ -13,6 +16,6 @@ export function watchPlanet(api: PluginApi, show: (state: PieceButtonState) => v
   const server = api.services.get<ServerCheckService>('server-check');
   show({ kind: 'hidden' });
   return server.watchFeature('planet', (found) => {
-    show(buttonFor(found, server));
+    show(buttonFor(api, found));
   });
 }

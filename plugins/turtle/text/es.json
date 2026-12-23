@@ -236,5 +236,20 @@
       "font": "letra"
     },
     "help": "Cambia uno de los valores de la tortuga por su clave, igual que el bloque poner de esa clave."
+  },
+  "change-value": {
+    "label": "cambiar valor de la tortuga",
+    "slots": { "key": "clave", "by": "en" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "dirección",
+      "color": "color",
+      "shade": "claridad",
+      "grey": "gris",
+      "pen-size": "grosor del lápiz"
+    },
+    "help": "Suma este número a uno de los valores de la tortuga por su clave, como el grosor del lápiz. Usa un número negativo para restar.",
+    "searchWords": "sumar, aumentar, crecer, grueso"
   }
 }
