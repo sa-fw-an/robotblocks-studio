@@ -8,12 +8,13 @@ import { getDb } from '../../git-planet/lib/db.ts';
 function emptyDatabase(): void {
   const db = getDb();
   // Only a database in memory has no location: a real one is never emptied.
-  if (db.location() !== null) throw new Error('Set SQLITE_PATH to :memory: in this test file');
+  if (db.location() !== null) throw new Error('Another test file opened a real database');
   db.exec('DELETE FROM projects; DELETE FROM accounts;');
 }
 
 /** Points the local stand-in for GitHub at a new temporary folder, removed after the test file, and empties the database. */
 export function useTemporaryLocalGithub(): string {
+  vi.stubEnv('SQLITE_PATH', ':memory:');
   const folder = mkdtempSync(join(tmpdir(), 'planet-local-github-'));
   vi.stubEnv('LOCAL_GITHUB_DIR', folder);
   beforeAll(emptyDatabase);

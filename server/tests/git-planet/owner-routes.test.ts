@@ -19,7 +19,6 @@ vi.mock('../../git-planet/config/git-config.ts', () => ({
     privateKeyPath: import.meta.filename,
   },
 }));
-vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
 
 async function createProject(address: string, repoName: string): Promise<void> {

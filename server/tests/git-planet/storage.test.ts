@@ -6,7 +6,6 @@ import { planet } from '../../routes/planet.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 const folder = useTemporaryLocalGithub();
 // Letters that don't get smaller when git packs them.
 const ONE_MB = randomBytes(750_000).toString('base64');

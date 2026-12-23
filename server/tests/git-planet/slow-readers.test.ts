@@ -5,7 +5,6 @@ import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
 
 // Asks for something big and reads none of it.

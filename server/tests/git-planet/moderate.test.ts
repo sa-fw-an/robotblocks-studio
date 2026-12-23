@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import {
   clearReports,
   deleteProject,
@@ -12,7 +12,6 @@ import { toPlainText } from '../../git-planet/lib/plain-text.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 const folder = useTemporaryLocalGithub();
 const listNames = () => listNewest().map((row) => row.repoName);
 

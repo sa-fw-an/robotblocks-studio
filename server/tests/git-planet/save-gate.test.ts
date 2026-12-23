@@ -4,7 +4,6 @@ import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 import { signedInAs } from './test-accounts.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
 // Git takes its time over big saves when the computer is busy.
 const SLOW = { timeout: 20_000 };

@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { hashKey } from '../../git-planet/lib/hash.ts';
 import {
@@ -12,7 +12,6 @@ import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, sendAs, startPlanet } from './planet-server.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 const folder = useTemporaryLocalGithub();
 const KEY = 'the-old-owner-key';
 

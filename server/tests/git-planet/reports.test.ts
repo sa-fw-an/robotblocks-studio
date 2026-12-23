@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { listIssues } from '../../git-planet/lib/local-github-records.ts';
 import { listReports } from '../../git-planet/services/moderate.ts';
@@ -6,7 +6,6 @@ import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
 const MOST_REPORTS = 1000;
 
