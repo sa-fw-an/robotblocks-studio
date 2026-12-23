@@ -85,7 +85,8 @@ export function lengthOf(moves: readonly Move[]): number {
   return moves.reduce((total, { dx, dy }) => total + Math.hypot(dx, dy), 0);
 }
 
-/** The way a bezier curve faces where it ends: from the second control point towards the end. */
-export function bezierEndHeading(curve: Bezier): number {
-  return toDegrees(Math.atan2(curve.end.x - curve.control2.x, curve.end.y - curve.control2.y));
+/** The way a bezier curve faces where it ends: away from control point 2, or from the point before it if the curve ends there. */
+export function bezierEndHeading({ start, control1, control2, end }: Bezier): number {
+  const from = [control2, control1].find((point) => distance(point, end) > 0) ?? start;
+  return toDegrees(Math.atan2(end.x - from.x, end.y - from.y));
 }

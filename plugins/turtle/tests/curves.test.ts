@@ -68,6 +68,16 @@ test('bezier curves to its end point and faces away from control point 2', () =>
   expect(linesOn(run.stage)[0]?.[0]).toEqual({ x: 0, y: 0 });
 });
 
+test('a bezier that ends on control point 2 faces away from control point 1', () => {
+  const thread = makeFakeThread(makeFakeRun());
+  runBlock(controlPoint1, thread, { x: 0, y: 0 });
+  runBlock(controlPoint2, thread, { x: 100, y: 0 });
+
+  runBlock(bezier, thread, { x: 100, y: 0 });
+
+  expect(runBlock(headingValue, thread)).toBe(90);
+});
+
 test('a bezier that bends more is drawn with more steps', () => {
   const flat = makeFakeRun();
   const flatThread = makeFakeThread(flat);
