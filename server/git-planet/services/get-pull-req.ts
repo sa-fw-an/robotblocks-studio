@@ -3,6 +3,7 @@ import { UNNAMED_FORK } from './fork-repo.ts';
 import { OFFER_FROM } from './pull-request-service.ts';
 import { getDb, textOf } from '../lib/db.ts';
 import type { GitHost, PullRequest } from '../lib/git-host.ts';
+import { statusOf } from '../lib/http-error.ts';
 
 // Many big saves in one answer would fill the server's memory.
 const MOST_SAVE_CHARS = 10_000_000;
@@ -11,7 +12,9 @@ const MOST_SAVE_CHARS = 10_000_000;
 async function readOffered(host: GitHost, repoName: string, branch: string): Promise<string> {
   try {
     return (await host.getFile(repoName, 'projectData.json', branch)).text;
-  } catch {
+  } catch (error) {
+    // Too busy to read it now is no reason to leave the offer out.
+    if (statusOf(error) === 503) throw error;
     return '';
   }
 }
