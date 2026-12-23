@@ -1,3 +1,4 @@
+import type { Project } from '@rbs/plugin-api';
 import { addMine, changeMine, newMine } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { NO_ANSWER } from '../planet-request';
@@ -36,14 +37,13 @@ async function newProjectOf(parts: TaskParts, form: ProjectForm): Promise<NewPro
 }
 
 // Offline, the project waits under a waiting name, and is made on Planet when the browser is back online.
-async function trackLater(parts: TaskParts, project: NewProject): Promise<string> {
+async function trackLater(parts: TaskParts, tracks: Project, project: NewProject) {
   const id = crypto.randomUUID();
   const repoName = `waiting-${id}`;
   const drafts = await parts.planet.openDrafts();
   const created = new Date().toISOString();
   const username = parts.planet.readMemory().account?.username;
   await drafts.add({ kind: 'make', id, repoName, created, project, username });
-  const tracks = parts.api.program.read();
   const waiting = newMine({ repoName, title: project.title, account: null }, tracks.id);
   parts.planet.remember((memory) => addMine(memory, waiting));
   parts.planet.markSaved(tracks);
@@ -53,13 +53,13 @@ async function trackLater(parts: TaskParts, project: NewProject): Promise<string
 /** Track my project: makes a repo on Planet for the open project, hidden from others, as its first
  * version. Offline, it waits and is made later. */
 export async function trackTask(parts: TaskParts, form: ProjectForm) {
+  const tracks = parts.api.program.read();
   const project = await newProjectOf(parts, form);
-  if (!navigator.onLine) return trackLater(parts, project);
+  if (!navigator.onLine) return trackLater(parts, tracks, project);
   return withSession(parts, async ({ username, token }) => {
     const answer = await makeProject(parts.server, project, token);
-    if (!answer.isOk && answer.problem === NO_ANSWER) return trackLater(parts, project);
+    if (!answer.isOk && answer.problem === NO_ANSWER) return trackLater(parts, tracks, project);
     if (!answer.isOk) return answer.problem;
-    const tracks = parts.api.program.read();
     const made = { repoName: answer.value, title: project.title, account: username };
     parts.planet.remember((memory) => addMine(memory, newMine(made, tracks.id)));
     parts.planet.markSaved(tracks);

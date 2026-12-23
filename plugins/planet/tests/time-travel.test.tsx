@@ -286,6 +286,23 @@ test('going back with unsaved changes asks first, and Go back without saving res
   });
 });
 
+test('going back right after saving a moment asks nothing', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...HISTORY, '/edit': { message: 'ok' } });
+  const restore = vi.fn(() => Promise.resolve(undefined));
+  await showPlanet({ shown: 'mine', restore: { restore } });
+  await saveMomentInTimeTravel('Faster');
+
+  fireEvent.click(
+    await within(travelPanel()).findByRole('button', { name: 'Go back to “Added a loop”' }),
+  );
+
+  expect(screen.queryByRole('alertdialog')).toBeNull();
+  await vi.waitFor(() => {
+    expect(restore).toHaveBeenCalledWith(SAVE_BYTES);
+  });
+});
+
 test('Undo my changes puts back the moment the project is at', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer(HISTORY);

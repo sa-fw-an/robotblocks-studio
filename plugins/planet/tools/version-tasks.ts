@@ -1,3 +1,4 @@
+import type { Project } from '@rbs/plugin-api';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import { hasDraftToSend } from '../draft-sync';
 import { MOST_WAITING_VERSIONS } from '../offline-drafts';
@@ -16,7 +17,11 @@ import { openAndWatch, openSaveFile, trackIfMine, withOwned } from './task-parts
 import type { TaskParts } from './task-parts';
 
 // Offline, the version waits as a draft, and goes to Planet when the browser is back online.
-async function saveLater(parts: TaskParts, target: MyProject, message: string, save: string) {
+async function saveLater(
+  parts: TaskParts,
+  target: MyProject,
+  { project, message, save }: { project: Project; message: string; save: string },
+) {
   const drafts = await parts.planet.openDrafts();
   const id = crypto.randomUUID();
   const created = new Date().toISOString();
@@ -26,7 +31,7 @@ async function saveLater(parts: TaskParts, target: MyProject, message: string, s
   parts.planet.remember((memory) =>
     changeMine(memory, target.repoName, (mine) => ({ ...mine, here: id })),
   );
-  parts.planet.markSaved(parts.api.program.read());
+  parts.planet.markSaved(project);
   return 'done.momentWaiting';
 }
 
@@ -42,13 +47,14 @@ async function isBehindDrafts({ api, planet }: TaskParts, { repoName }: MyProjec
 export async function saveMomentTask(parts: TaskParts, message: string, target: MyProject) {
   const project = parts.api.program.read();
   const save = saveToText(await parts.api.files.saveFile());
-  const later = () => saveLater(parts, target, message.trim(), save);
+  const moment = { project, message: message.trim(), save };
+  const later = () => saveLater(parts, target, moment);
   if (isWaiting(target) || !navigator.onLine) return later();
   return withOwned(parts, target, async (owned) => {
     if (await isBehindDrafts(parts, target)) {
       return readSession(parts.planet) === undefined ? SIGN_IN : later();
     }
-    const answer = await saveVersion(parts.server, owned, { save, message: message.trim() });
+    const answer = await saveVersion(parts.server, owned, moment);
     if (!answer.isOk && answer.problem === NO_ANSWER) return later();
     if (!answer.isOk) return answer.problem;
     parts.planet.remember((memory) =>
