@@ -82,6 +82,20 @@ test('full screen is left with Escape, which does not stop the program', async (
   expect(shown.calls).not.toContainEqual(['stop']);
 });
 
+test('Shift+Space leaves the focus in the blocks, also after the stage buttons were used', async () => {
+  await showWindow();
+  fireEvent.click(screen.getByRole('button', { name: 'Maximize the stage' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Back to window' }));
+  const workspace = screen.getByRole('main', { name: 'Workspace' });
+  workspace.focus();
+
+  fireEvent.keyDown(workspace, { key: ' ', shiftKey: true });
+  fireEvent.keyDown(workspace, { key: ' ', shiftKey: true });
+
+  expect(stageCard().dataset.mode).toBe('card');
+  expect(document.activeElement).toBe(workspace);
+});
+
 test('Escape stops the program again once full screen is left', async () => {
   const shown = await showWindow();
   fireEvent.click(screen.getByRole('button', { name: 'Maximize the stage' }));
