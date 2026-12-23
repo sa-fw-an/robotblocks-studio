@@ -122,7 +122,7 @@ function startPluginSet(
     first,
     userSettings: storedSettings,
     // The rebuild stops the run itself; waiting changes are saved first.
-    beforeRebuild: () => storage.flush(),
+    beforeRebuild: () => storage.saveInBackground(),
     afterRebuild: () => {
       // A project nobody has changed yet starts again with blocks that suit the new set.
       void storage.giveFirstBlocks();

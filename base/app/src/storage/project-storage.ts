@@ -5,10 +5,11 @@ import type { Position, Project, ReadFileResult, ReplaceKeeper } from '@rbs/plug
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { listBlobHashes } from './asset-blobs';
-import { startAutosave } from './autosave';
+import { isQuotaError, startAutosave } from './autosave';
 import { readExampleAssets } from './example-assets';
 import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
+import type { UnsavedProject } from './backup';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
 import {
@@ -113,8 +114,10 @@ export type ProjectStorage = DeletedProjectActions & {
   cleanUp(): Promise<void>;
   /** Hashes of the assets stored in this browser, for `pasteFragment`. */
   storedAssetHashes(): Promise<Set<string>>;
-  /** Saves any waiting change now: before a reload or a plugin rebuild. */
+  /** Saves any waiting change now, and rejects if it can't be saved: before a reload. */
   flush(): Promise<void>;
+  /** The same, but a full disk only shows as the save state: before a plugin rebuild, which keeps the project open. */
+  saveInBackground(): Promise<void>;
   /** A stored project as a save file, without opening it. */
   storedProjectFile(id: string, untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   duplicateProject(id: string, title: string): Promise<void>;
@@ -223,11 +226,23 @@ async function cleanUp(running: Running): Promise<void> {
   );
 }
 
+// Saves the waiting changes. If the disk is full they are only in memory, so the open project's text is given back.
+async function saveOrGiveText(running: Running): Promise<UnsavedProject | undefined> {
+  try {
+    await running.autosave.flush();
+    return undefined;
+  } catch (error) {
+    if (!isQuotaError(error)) throw error;
+    return { id: running.program.read().id, text: saveProjectText(running) };
+  }
+}
+
 // The open project's waiting changes are saved first, so its stored copy is up to date.
 function makeStoredActions(running: Running) {
   return {
     storedProjectFile: async (id: string, untitled: string) => {
-      await running.autosave.flush();
+      const unsaved = await saveOrGiveText(running);
+      if (unsaved?.id === id) return saveToFile(running, untitled);
       return storedProjectFile(running.database, id, untitled);
     },
     duplicateProject: async (id: string, title: string) => {
@@ -280,16 +295,14 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     mergeFromFile: (bytes, at) => mergeFromFile(parts, bytes, at),
     mergeExample: (projectText, readAssetFile, at) =>
       mergeExample(parts, projectText, readAssetFile, at),
-    exportAll: async () => {
-      await autosave.flush();
-      return exportAll(parts.database);
-    },
+    exportAll: async () => exportAll(parts.database, await saveOrGiveText(running)),
     importBackup: (bytes, choose) => importBackupOver(running, bytes, choose),
     listUpgradeBackups: () => listUpgradeBackups(parts.database),
     upgradeBackupFile: (id, untitled) => upgradeBackupFile(parts.database, id, untitled),
     cleanUp: () => cleanUp(running),
     storedAssetHashes: () => listBlobHashes(parts.database),
     flush: () => autosave.flush(),
+    saveInBackground: () => autosave.saveInBackground(),
     ...makeStoredActions(running),
     ...makeDeletedProjectActions(running),
   };
