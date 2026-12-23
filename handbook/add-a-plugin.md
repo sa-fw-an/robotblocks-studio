@@ -129,7 +129,7 @@ Every word a user sees lives in `text/`. Edit `text/en.json`:
 pnpm vitest run plugins/wiggle apps/studio/tests/plugin-
 ```
 
-The tests named `plugin-…` in `apps/studio/tests/` check every plugin, yours too, like the label in `plugin-labels.test.ts`.
+The tests named `plugin-…` in `apps/studio/tests/` check every plugin, yours too, like the label in `plugin-labels.test.ts`, and the blocks and their words in `plugin-blocks.test.ts`.
 
 Then add a test that runs your block in the real app. See [testing.md](testing.md#run-a-block-in-the-real-app).
 
