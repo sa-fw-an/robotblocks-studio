@@ -4,10 +4,9 @@
   position: relative;
 }
 
-/* The title opens a menu now, so it has a small arrow after its words. */
+/* The title opens a menu, so it has a small arrow after its words. */
 .rbs-title .rbs-title-name {
   gap: 0.125rem;
-  cursor: pointer;
 }
 
 /* The words sit at the top of the tall touch target, so the arrow lines up with their middle. */
