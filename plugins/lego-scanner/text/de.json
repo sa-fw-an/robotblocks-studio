@@ -1,6 +1,9 @@
 {
   "title": "LEGO-Scanner",
   "description": "Verwandle ein Foto von bunten Steinen in Noten, hör sie dir an und behalte sie als Aktion.",
+  "templates": {
+    "lego-scanner": "LEGO-Scanner"
+  },
   "lego-scanner": {
     "label": "LEGO-Scanner",
     "help": "Klick, um den LEGO-Scanner zu öffnen. Mach oder wähle ein Foto von bunten Steinen auf einem einfarbigen Hintergrund: Jeder Stein wird eine Note."

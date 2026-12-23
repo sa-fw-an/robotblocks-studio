@@ -1,6 +1,9 @@
 {
   "title": "Escáner de LEGO",
   "description": "Convierte una foto de piezas de colores en notas, escúchalas y guárdalas como acción.",
+  "templates": {
+    "lego-scanner": "escáner de lego"
+  },
   "lego-scanner": {
     "label": "escáner de lego",
     "help": "Haz clic para abrir el Escáner de LEGO. Haz o elige una foto de piezas de colores sobre un fondo liso: cada pieza se convierte en una nota.",

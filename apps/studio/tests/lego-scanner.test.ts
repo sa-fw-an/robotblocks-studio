@@ -82,6 +82,24 @@ test('with movable do on, the saved bricks still play the rows the scanner previ
   ]);
 });
 
+test('a kick brick under a held note is hit where it starts, once', async () => {
+  const base = await startWithScanner();
+  const bricks = [
+    { row: 0, start: 0, length: 4 },
+    { row: 1, start: 2, length: 2 },
+  ];
+  const rows = [{ name: 'sol', octave: 4 }, { drum: 'kick' }];
+  saveNotes(base.kernel.apiFor('lego-scanner'), { notes: bricks, columnCount: 4 }, rows, undefined);
+
+  const { messages } = await runHeadless(base.runParts, { seed: 1 });
+
+  const notes = messages.filter((message) => message.name === 'music.notePlayed');
+  expect(notes.map((note) => note.data)).toMatchObject([
+    { pitches: ['G 4'], noteValue: '1/4', drums: [] },
+    { pitches: ['G 4'], noteValue: '1/4', drums: ['drums.kick'] },
+  ]);
+});
+
 test('"Every tool that writes blocks undoes in one step": one undo takes the bricks action back', async () => {
   const base = await startWithScanner();
   const before = base.program.read();

@@ -1,6 +1,9 @@
 {
   "title": "LEGO tarayıcı",
   "description": "Renkli tuğlaların fotoğrafını notalara dönüştür, onları dinle ve bir eylem olarak sakla.",
+  "templates": {
+    "lego-scanner": "lego tarayıcı"
+  },
   "lego-scanner": {
     "label": "lego tarayıcı",
     "help": "LEGO tarayıcı'yı açmak için tıkla. Düz bir zemin üzerindeki renkli tuğlaların fotoğrafını çek ya da seç: her tuğla bir nota olur."

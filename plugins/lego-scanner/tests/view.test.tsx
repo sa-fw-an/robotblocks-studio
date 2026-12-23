@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import contents from '../main';
 import { changingKey, LETTERS_KEY, showScanner } from './show-scanner';
 
 afterEach(() => {
@@ -53,6 +54,24 @@ test('the pitch blocks inside the tool block are the rows, highest at the top, e
     'mi 4, column 1, off',
     'do 4, column 1, off',
   ]);
+});
+
+test('the palette scanner has the rows sol down to do, then a kick drum that Play hits', async () => {
+  const blocks = contents.templates?.[0]?.block.inside?.do ?? [];
+  const setup = blocks.map(({ name, slots }, index) => ({
+    id: `b${String(index)}`,
+    block: { name, slots },
+  }));
+  const record = await showScanner(undefined, undefined, setup);
+
+  const names = [0, 1, 2, 3, 4, 5].map((row) => cellNames()[row * 16]);
+  expect(names).toEqual(
+    ['sol 4', 'fa 4', 'mi 4', 're 4', 'do 4', 'kick drum'].map((row) => `${row}, column 1, off`),
+  );
+  fireEvent.click(cell('kick drum, column 1'));
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+  expect(record.hits).toEqual([expect.objectContaining({ instrument: 'drums.kick' })]);
 });
 
 test('the rows are named in the pitch names music gives, like letters when a person picked them', async () => {

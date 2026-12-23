@@ -3,7 +3,7 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicPitchesService, MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import type { GridNote } from '../grid-notes';
-import type { Pitch } from '../write-blocks';
+import type { Row } from '../write-blocks';
 
 const PREVIEW_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'lego-scanner';
@@ -18,27 +18,31 @@ export function columnSeconds(api: PluginApi): number {
   return SECONDS_PER_MINUTE / tempo / COLUMNS_PER_QUARTER_NOTE;
 }
 
-function playNote(api: PluginApi, pitch: Pitch, seconds: number): void {
+function playRow(api: PluginApi, row: Row, seconds: number): void {
+  const sound = api.services.get<SoundService>('sound');
+  const played = { channel: PREVIEW_CHANNEL, length: seconds, volume: PREVIEW_VOLUME };
+  if ('drum' in row) {
+    sound.hitNow({ ...played, instrument: `drums.${row.drum}` });
+    return;
+  }
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
-  api.services.get<SoundService>('sound').playNow({
-    channel: PREVIEW_CHANNEL,
+  sound.playNow({
+    ...played,
     instrument: PREVIEW_INSTRUMENT,
-    hz: pitches.hertzOfSemitones(pitches.semitonesOf(pitch) ?? 0),
-    length: seconds,
-    volume: PREVIEW_VOLUME,
+    hz: pitches.hertzOfSemitones(pitches.semitonesOf(row) ?? 0),
   });
 }
 
 // Each note sounds when the sweep reaches its first column, for all its columns.
 function playNotesStartingAt(
   api: PluginApi,
-  sweep: { notes: readonly GridNote[]; pitches: readonly Pitch[]; seconds: number },
+  sweep: { notes: readonly GridNote[]; rows: readonly Row[]; seconds: number },
   column: number,
 ): void {
   for (const note of sweep.notes) {
-    const pitch = sweep.pitches[note.row];
-    if (note.start === column && pitch !== undefined) {
-      playNote(api, pitch, note.length * sweep.seconds);
+    const row = sweep.rows[note.row];
+    if (note.start === column && row !== undefined) {
+      playRow(api, row, note.length * sweep.seconds);
     }
   }
 }
@@ -56,9 +60,9 @@ export function useSweepPlayer(api: PluginApi) {
   useEffect(() => stop, []);
 
   // The first column sounds at once, then one more each tick; the tick after the last column stops.
-  const play = (notes: readonly GridNote[], pitches: readonly Pitch[], columnCount: number) => {
+  const play = (notes: readonly GridNote[], rows: readonly Row[], columnCount: number) => {
     stop();
-    const sweep = { notes, pitches, seconds: columnSeconds(api) };
+    const sweep = { notes, rows, seconds: columnSeconds(api) };
     let column = 0;
     const tick = () => {
       if (column === columnCount) {
