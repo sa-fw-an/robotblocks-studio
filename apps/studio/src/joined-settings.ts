@@ -1,4 +1,5 @@
 import { settingValue, storedValue } from '@rbs/app';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, Project, SettingDefinition } from '@rbs/plugin-api';
 
 /** Where a setting's value can come from, besides its default. */
@@ -15,7 +16,7 @@ export function readJoinedSetting(
   setting: SettingDefinition,
   sources: SettingSources,
 ): PlainValue {
-  const [owner = ''] = fullName.split('.');
+  const owner = pluginOfName(fullName);
   const { project } = sources;
   const fromPreset = settingValue(setting, sources.presetSettings[owner]?.[setting.name], project);
   const stored = storedValue(fullName, setting, sources.userValues, project);
