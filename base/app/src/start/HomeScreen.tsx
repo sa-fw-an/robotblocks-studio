@@ -10,6 +10,7 @@ import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
 import { ExamplesList } from '../window/ExamplesList';
 import type { ExampleProject } from '../window/example-groups';
+import { WindowCover } from '../window/WindowCover';
 import { WindowDialog } from '../window/WindowDialog';
 import { StartBrand } from './StartBrand';
 import { ContinueCard } from './ContinueCard';
@@ -119,13 +120,12 @@ function HomePage(props: HomeScreenProps & { titleId: string }): ReactNode {
   );
 }
 
-/** Home: the last project to continue, New project, Examples, the plugins' tiles and My projects.
-    It covers the window until one is chosen; Escape or Close goes back to the blocks. */
-export function HomeScreen(props: HomeScreenProps): ReactNode {
+// The page over the window, with its brand and Close in the top row.
+function HomePanel(props: HomeScreenProps): ReactNode {
   const { findText, close } = props;
   const titleId = useId();
   function closeOnEscape(event: KeyboardEvent): void {
-    // A dialog over Home closes on its own Escape, and marks the key as used.
+    // A dialog that a project's card opened closes on its own Escape, and marks the key as used.
     if (event.key !== 'Escape' || event.defaultPrevented) return;
     event.preventDefault();
     close();
@@ -143,7 +143,20 @@ export function HomeScreen(props: HomeScreenProps): ReactNode {
         <IconButton icon="close" label={findText('window.start.closeHome')} onClick={close} />
       </div>
       <HomePage {...props} titleId={titleId} />
-      {props.isExamplesOpen && <ExamplesOverHome {...props} />}
     </div>
+  );
+}
+
+/** Home: the last project to continue, New project, Examples, the plugins' tiles and My projects.
+    It covers the window until one is chosen; Escape or Close goes back to the blocks. */
+export function HomeScreen(props: HomeScreenProps): ReactNode {
+  return (
+    <>
+      <WindowCover close={props.close}>
+        <HomePanel {...props} />
+      </WindowCover>
+      {/* After Home, not inside it, so Examples is always the cover on top, even when both open at once. */}
+      {props.isExamplesOpen && <ExamplesOverHome {...props} />}
+    </>
   );
 }
