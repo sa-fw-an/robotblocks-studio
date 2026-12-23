@@ -9,15 +9,10 @@ import type { Point } from './pointer-page';
 /** A tablet held sideways: big enough that tool windows float instead of filling the screen. */
 export const TABLET = { width: 1024, height: 768 };
 
-/** Opens the app as a first visit and answers the picker with a finger: a card and Start, then closes the tour; or Skip. */
+/** Opens the app as a first visit and answers the picker with a finger: a card and Start, then closes the tour. */
 export async function openAppByTouch(page: Page, preset: string): Promise<void> {
   await openAppAtPicker(page);
   const picker = presetPicker(page);
-  if (preset === 'Skip') {
-    await picker.getByRole('button', { name: 'Skip' }).tap();
-    await expect(picker).toHaveCount(0);
-    return;
-  }
   await picker.getByRole('radio', { name: preset, exact: true }).tap();
   await picker.getByRole('button', { name: 'Start' }).tap();
   await expect(picker).toHaveCount(0);
