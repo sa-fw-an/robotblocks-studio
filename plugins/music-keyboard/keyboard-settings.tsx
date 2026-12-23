@@ -97,7 +97,7 @@ function OctaveStepper({ api, octave, setOctave }: SettingsProps): ReactNode {
 function MidiButton({ api, midiState, connectMidi }: SettingsProps): ReactNode {
   if (midiState === 'missing') return null;
   return (
-    <button type="button" disabled={midiState !== 'ready'} onClick={connectMidi}>
+    <button type="button" disabled={midiState === 'connected'} onClick={connectMidi}>
       {api.text.find(`midi.${midiState}`)}
     </button>
   );
