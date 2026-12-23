@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import { statusOf } from '../lib/http-error.ts';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { textField } from '../lib/request-fields.ts';
 import { sendRead } from '../lib/send-read.ts';
@@ -40,7 +40,6 @@ export async function handleGetThumbnail(req: Request, res: Response): Promise<v
       res.status(404).json({ message: 'Thumbnail not found' });
       return;
     }
-    logError('handleGetThumbnail', error);
-    res.status(500).json({ message: 'Internal Server Error' });
+    answerFailure(res, 'handleGetThumbnail', error, 'Internal Server Error');
   }
 }

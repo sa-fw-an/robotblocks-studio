@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { readRepoNameQuery } from '../lib/repo-name-query.ts';
 import { sendRead } from '../lib/send-read.ts';
 import { getProjectData } from '../services/get-project-data.ts';
@@ -11,7 +11,6 @@ export async function handleGetProjectData(req: Request, res: Response): Promise
   try {
     sendRead(res, { content: await getProjectData(repoName) });
   } catch (error) {
-    logError('handleGetProjectData', error);
-    res.status(500).json({ error: 'Failed to fetch project data' });
+    answerFailure(res, 'handleGetProjectData', error, 'Failed to fetch project data');
   }
 }

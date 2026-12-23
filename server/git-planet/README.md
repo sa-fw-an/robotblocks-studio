@@ -10,7 +10,7 @@ Planet shares projects as repos in one GitHub organisation. Each project is a pu
 
 Anyone may look, open, like and report. Making, changing, publishing or hiding a project needs an **account**: see [Accounts](#accounts).
 
-Until it is switched to the real GitHub, Planet uses a **local stand-in** for it, and nothing leaves this computer: see [Local or real GitHub](#local-or-real-github). On the real GitHub, the server acts as a **GitHub App**: it signs a short token with the App's private key (RS256, `lib/generate-jwt.ts`), trades it for an installation token (`services/get-token.ts`), and calls GitHub with octokit. A list of every project, the likes and a search index are kept in SQLite (`node:sqlite`, with its FTS5 full-text search), so listing and searching never call GitHub. A new project stays hidden there (`visible = 0`) until its owner publishes it.
+Until it is switched to the real GitHub, Planet uses a **local stand-in** for it, and nothing leaves this computer: see [Local or real GitHub](#local-or-real-github). On the real GitHub, the server acts as a **GitHub App**: it signs a short token with the App's private key (RS256, `lib/generate-jwt.ts`), trades it for an installation token (`services/get-token.ts`), which it keeps for most of the hour it lasts, and calls GitHub with octokit. When GitHub is down or a rate limit is reached, a call answers 503 `busy` (`lib/github-client.ts`). A list of every project, the likes and a search index are kept in SQLite (`node:sqlite`, with its FTS5 full-text search), so listing and searching never call GitHub. A new project stays hidden there (`visible = 0`) until its owner publishes it.
 
 ## Accounts
 

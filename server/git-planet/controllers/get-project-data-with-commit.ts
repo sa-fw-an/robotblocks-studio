@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import { getGitHost } from '../lib/choose-git-host.ts';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { getRepoJson } from '../lib/repo-file.ts';
 import { textField } from '../lib/request-fields.ts';
 import { sendRead } from '../lib/send-read.ts';
@@ -16,7 +16,6 @@ export async function handleGetProjectDataWithCommit(req: Request, res: Response
   try {
     sendRead(res, await getRepoJson(getGitHost(), repoName, 'projectData.json', sha));
   } catch (error) {
-    logError('handleGetProjectDataWithCommit', error);
-    res.status(500).json({ message: 'Internal error' });
+    answerFailure(res, 'handleGetProjectDataWithCommit', error, 'Internal error');
   }
 }
