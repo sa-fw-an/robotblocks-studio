@@ -73,7 +73,9 @@ export function useLiveCamera(api: PluginApi, { scanFrame, say }: LiveHandlers) 
     say('asking');
     const started = await live.start();
     setStream(started);
-    say(started === undefined ? 'cameraRefused' : 'live');
+    if (started !== undefined) say('live');
+    // No video also comes when the user chose a file or closed the tool before answering.
+    else if (live.state() === 'refused') say('cameraRefused');
   };
   return {
     isLive: liveStream !== undefined,
@@ -84,7 +86,8 @@ export function useLiveCamera(api: PluginApi, { scanFrame, say }: LiveHandlers) 
     // The frame on screen now, kept at full size to show and small to scan; the camera is let go.
     capture: (): ShownPicture | undefined => {
       const shown = readyVideo(video);
-      const picture = shown && { url: videoFrameUrl(shown), pixels: readVideoFrame(shown) };
+      if (shown === undefined) return undefined;
+      const picture = { url: videoFrameUrl(shown), pixels: readVideoFrame(shown) };
       stop();
       return picture;
     },

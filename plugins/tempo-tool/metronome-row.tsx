@@ -1,14 +1,8 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
-import {
-  ballPlace,
-  beatsGoneBy,
-  fasterTempo,
-  keepTempo,
-  slowerTempo,
-  tempoName,
-} from './tempo-model';
+import { ballPlace, fasterTempo, keepTempo, slowerTempo, tempoName } from './tempo-model';
 
 const TRACK_WIDTH = 300;
 const TRACK_HEIGHT = 40;
@@ -21,7 +15,7 @@ type RowProps = {
   api: PluginApi;
   index: number;
   bpm: number;
-  elapsed: number;
+  beatsPlayed: number;
   isPlaying: boolean;
   // One tap is in, and the next one gives the tempo.
   isTapWaiting: boolean;
@@ -30,12 +24,8 @@ type RowProps = {
 };
 
 // The ball crosses the track once a beat, like a metronome's arm.
-function MetronomeBall({
-  bpm,
-  elapsed,
-  isPlaying,
-}: Pick<RowProps, 'bpm' | 'elapsed' | 'isPlaying'>) {
-  const place = isPlaying ? ballPlace(beatsGoneBy(elapsed, bpm)) : 0;
+function MetronomeBall({ beatsPlayed, isPlaying }: Pick<RowProps, 'beatsPlayed' | 'isPlaying'>) {
+  const place = isPlaying ? ballPlace(beatsPlayed) : 0;
   const x = BALL_RADIUS + place * (TRACK_WIDTH - 2 * BALL_RADIUS);
   return (
     <svg
@@ -59,22 +49,24 @@ function MetronomeBall({
 
 // The typed tempo counts when the box is left or Enter is pressed, so typing 120 doesn't stop at 1 (kept to 30).
 function TempoBox({ api, bpm, setTempo }: Pick<RowProps, 'api' | 'bpm' | 'setTempo'>): ReactNode {
-  const takeTyped = (text: string) => {
-    const typed = Number(text);
-    setTempo(Number.isFinite(typed) && text !== '' ? keepTempo(typed) : bpm);
+  // Undefined while nobody is typing, so the box shows the metronome's tempo.
+  const [typed, setTyped] = useState<string | undefined>(undefined);
+  const takeTyped = () => {
+    if (typed !== undefined && typed !== '') setTempo(keepTempo(Number(typed)));
+    setTyped(undefined);
   };
   return (
     <input
-      key={bpm}
       type="number"
       className="tempo-tool-number"
       aria-label={api.text.find('bpm')}
-      defaultValue={bpm}
-      onBlur={(event) => {
-        takeTyped(event.target.value);
+      value={typed ?? bpm}
+      onChange={(event) => {
+        setTyped(event.target.value);
       }}
+      onBlur={takeTyped}
       onKeyDown={(event) => {
-        if (event.key === 'Enter') takeTyped(event.currentTarget.value);
+        if (event.key === 'Enter') takeTyped();
       }}
     />
   );
@@ -165,7 +157,7 @@ export function MetronomeRow(props: RowProps): ReactNode {
       </div>
       <p className="tempo-tool-name">{find(`names.${tempoName(bpm)}`)}</p>
       <TempoSlider api={api} bpm={bpm} setTempo={setTempo} />
-      <MetronomeBall bpm={bpm} elapsed={props.elapsed} isPlaying={props.isPlaying} />
+      <MetronomeBall beatsPlayed={props.beatsPlayed} isPlaying={props.isPlaying} />
       <TapButton api={api} isTapWaiting={props.isTapWaiting} tap={props.tap} />
     </section>
   );

@@ -14,8 +14,8 @@ up beside it. It has no blocks.
   line (`film-title.tsx`), Sound and the base's Skip button. Words come from `text/`.
 - **The 3D world** lives in `film/` and is a live three.js scene, so it is easy to change. The view loads it
   with a dynamic `import()` only when the intro plays (`use-film.ts`), so three.js never weighs down the
-  app's start. `film/start-film.ts` builds the scene, draws a frame for each moment, and frees every
-  geometry, material and texture when the view goes (`film/dispose-scene.ts`). Before it plays, it draws a few
+  app's start. `film/start-film.ts` builds the scene, draws a frame for each moment, and gives up
+  the canvas's 3D context when the view goes, which frees everything on the graphics card. Before it plays, it draws a few
   moments out of sight, so no shader or shape is built in the middle of the film.
 - **The camera** (`film/camera-path.ts`) glides on smooth curves through its keys, never swinging past a
   key into the grass. While the turtle draws, it follows the turtle's average place over a short stretch, so

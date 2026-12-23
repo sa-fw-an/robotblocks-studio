@@ -107,7 +107,9 @@ type Body = { done: NewBlock[]; marked: NewBlock[]; styled: NewBlock[]; run: New
 
 // Ends the open accent and staccato holders, and the run inside them.
 function closeMarks(body: Body, style: NoteStyle): void {
-  body.marked.push(...markedBlocks(style, [...body.styled, ...runBlocks(body.run)]));
+  const marked = markedBlocks(style, [...body.styled, ...runBlocks(body.run)]);
+  // Not push(...marked): a very long part has more blocks than a call can take.
+  body.marked = body.marked.concat(marked);
   body.styled = [];
   body.run = [];
 }
@@ -115,7 +117,7 @@ function closeMarks(body: Body, style: NoteStyle): void {
 // Ends the open volume and hairpin holders, and everything inside them.
 function closeLoudness(body: Body, style: NoteStyle): void {
   closeMarks(body, style);
-  body.done.push(...loudnessBlocks(style, body.marked));
+  body.done = body.done.concat(loudnessBlocks(style, body.marked));
   body.marked = [];
 }
 

@@ -5,7 +5,7 @@ import { paintSpritesOnTop } from './paint-sprites';
 import type { FindImage } from './paint-sprites';
 import type { StageColor } from './services';
 import { dressedSprites, spriteImages } from './stage-picture';
-import type { StagePicture } from './stage-picture';
+import type { DressedSprite, StagePicture } from './stage-picture';
 
 /** What the painter paints from, and the three canvases it paints on: the backdrop, the drawing over it, and sprites on top. */
 export type PainterParts = {
@@ -69,6 +69,24 @@ function paintDrawingCanvas(parts: PainterParts, frame: StageFrame, painted: Pai
   painted.drawingCount = picture.drawings.length;
 }
 
+// A picture that changes again and again, like the camera's, takes a moment to load each time.
+/** Every sprite with its newest picture that has loaded, so it never blinks while the next one loads. */
+function spritesWithLoadedImages(picture: StagePicture, findImage: FindImage): DressedSprite[] {
+  const painted = new Map<string, string[]>();
+  const sprites = dressedSprites(picture).map((dressed) => {
+    const wanted = dressed.sprite.image;
+    const before = picture.paintedImages.get(dressed.id) ?? [];
+    const images = before.at(-1) === wanted ? before : [...before, wanted];
+    const newestLoaded = images.findLastIndex((image) => findImage(image) !== undefined);
+    const kept = images.slice(Math.max(newestLoaded, 0));
+    painted.set(dressed.id, kept);
+    return { ...dressed, sprite: { ...dressed.sprite, image: kept[0] ?? wanted } };
+  });
+  // Sprites no longer on the stage are left out, so their pictures are let go.
+  picture.paintedImages = painted;
+  return sprites;
+}
+
 export function makeStagePainter(parts: PainterParts): StagePainter {
   const picture = parts.picture;
   let size = { width: 0, height: 0 };
@@ -83,7 +101,7 @@ export function makeStagePainter(parts: PainterParts): StagePainter {
     lastRunTime = runTime;
     paintBackdropCanvas(parts, frameFor(parts.backdropContext), painted);
     paintDrawingCanvas(parts, frameFor(parts.drawingContext), painted);
-    const sprites = dressedSprites(picture);
+    const sprites = spritesWithLoadedImages(picture, parts.findImage);
     const moment = { runTime, isMotionReduced: parts.isMotionReduced() };
     const spriteFrame = frameFor(parts.spriteContext);
     clearCanvas(spriteFrame);

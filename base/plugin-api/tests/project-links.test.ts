@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { findParentLink, listChain } from '../src/index';
+import { findParentLink, listBlocksFrom, listChain } from '../src/index';
 import type { Project } from '../src/index';
 
 function makeProject(blocks: Project['blocks']): Project {
@@ -29,6 +29,18 @@ const PROJECT = makeProject({
 test('listChain follows next from the first block to the last', () => {
   expect(listChain(PROJECT, 'b2')).toEqual(['b2', 'b3']);
   expect(listChain(PROJECT, undefined)).toEqual([]);
+});
+
+test('listBlocksFrom gives the blocks in a mouth before the block below', () => {
+  const project = makeProject({
+    b1: { name: 'test.repeat', inside: { do: 'b2' }, next: 'b3' },
+    b2: { name: 'test.say' },
+    b3: { name: 'test.wait' },
+  });
+
+  const names = listBlocksFrom(project, 'b1').map(({ block }) => block.name);
+
+  expect(names).toEqual(['test.repeat', 'test.say', 'test.wait']);
 });
 
 test('findParentLink finds the block above or around a block, and nothing for a stack top', () => {

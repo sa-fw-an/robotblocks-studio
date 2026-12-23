@@ -9,7 +9,7 @@ Blocks that take pictures from the camera, for the media plugin's `show` and ava
 | Camera | values `camera`, `video` (each a `media.picture`); command `stop-camera` |
 
 - `camera` gives a picture of what the camera sees now, as a JPEG `data:` URL.
-- `video` gives a new picture each time it runs, so it plays when `show` runs in a loop, because the stage has no video yet.
+- `video` gives a new picture each time it runs, so it plays when `show` runs in a loop, because the stage has no video yet. The loop changes one picture while the turtle stays in place, so pictures don't pile up.
 - `stop-camera` lets go of the camera, so its light goes off.
 
 ## Needs

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { makeFraction } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import type { SongsRead } from '../services';
 import { chooseFile, quarterNotes, showImport } from './show-import';
@@ -59,16 +60,17 @@ test('a file no reader reads says so, and lists no parts', async () => {
 
   await chooseFile('song.txt', 'song');
 
-  expect(record.announced).toEqual(["Import music can't read that kind of file."]);
+  expect(screen.getByRole('status').textContent).toBe("Import music can't read that kind of file.");
+  // The status line is read out by itself, so the words are not announced a second time.
+  expect(record.announced).toEqual([]);
   expect(screen.queryByRole('table')).toBeNull();
 });
 
 test("a reader's problem is said in the reader's own words", async () => {
-  const record = await showImport({});
+  await showImport({});
 
   await chooseFile('song.FAKE', 'not music');
 
-  expect(record.announced).toEqual(['The fake reader says broken.']);
   expect(screen.getByRole('status').textContent).toBe('The fake reader says broken.');
 });
 
@@ -78,6 +80,33 @@ test('a song with no notes says so, and lists no parts', async () => {
   await chooseFile('song.fake', 'silent');
 
   expect(screen.getByRole('status').textContent).toBe('That song has no notes.');
+  expect(screen.queryByRole('table')).toBeNull();
+});
+
+test('a song with too many different odd note lengths is said kindly, and lists no parts', async () => {
+  const isPrime = (number: number) =>
+    Array.from({ length: number - 2 }, (_unused, index) => index + 2).every(
+      (by) => number % by > 0,
+    );
+  const primes = Array.from({ length: 996 }, (_unused, index) => index + 2).filter(isPrime);
+  const notes = primes.map((bottom) => ({
+    start: makeFraction(0, 1),
+    length: makeFraction(1, bottom),
+    key: 60,
+  }));
+  const odd: SongsRead = {
+    songs: [
+      {
+        title: '',
+        song: { changes: [], parts: [{ name: '', instrument: '', isDrums: false, notes }] },
+      },
+    ],
+  };
+  await showImport({ odd });
+
+  await chooseFile('song.fake', 'odd');
+
+  expect(screen.getByRole('status').textContent).toBe('That file could not be read.');
   expect(screen.queryByRole('table')).toBeNull();
 });
 
@@ -93,6 +122,29 @@ test('a file of several tunes lets you choose the tune, and lists its parts', as
   fireEvent.click(screen.getByRole('option', { name: 'Tune 2' }));
 
   expect(rowNames()[1]).toBe('Flutesound.violin38');
+});
+
+test('a tune with no notes leaves the tune picker, so the other tunes can be reached', async () => {
+  const songs = [
+    ...('songs' in SILENT ? SILENT.songs : []),
+    ...('songs' in SONG ? SONG.songs : []),
+  ];
+  await showImport({ tunes: { songs } });
+  await chooseFile('tunes.fake', 'tunes');
+
+  fireEvent.click(screen.getByRole('button', { name: /^Tune/ }));
+  fireEvent.click(screen.getByRole('option', { name: 'Tune 2' }));
+
+  expect(rowNames()[1]).toBe('Tunesound.violin26');
+});
+
+test('after Add to project the tune picker goes', async () => {
+  await showImport({ tunes: TWO_TUNES });
+  await chooseFile('tunes.fake', 'tunes');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Add to project' }));
+
+  expect(screen.queryByRole('button', { name: /^Tune/ })).toBeNull();
 });
 
 test('Add to project adds only the chosen parts, in one edit step', async () => {

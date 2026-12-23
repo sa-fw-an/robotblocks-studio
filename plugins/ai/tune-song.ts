@@ -22,6 +22,7 @@ export function readTune(api: PluginApi, abc: string): TuneRead {
 export function addTune(api: PluginApi, abc: string): { isAdded: boolean; words: string } {
   const read = readTune(api, abc);
   if ('words' in read) return { isAdded: false, words: read.words };
-  api.services.get<ImportSongService>('import-song').addSong(read.song);
+  const isAdded = api.services.get<ImportSongService>('import-song').addSong(read.song);
+  if (!isAdded) return { isAdded, words: api.text.find('tune.noNotes') };
   return { isAdded: true, words: api.text.find('tune.added') };
 }
