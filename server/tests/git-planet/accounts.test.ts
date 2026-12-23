@@ -167,6 +167,19 @@ test('a new password ends every other session, and needs the old one', async () 
   expect(await whoIs(address, other.text('token'))).toBe(401);
 });
 
+test('deleting my account with my password ends it, and nobody else`s', async () => {
+  const { address, token } = await startWith('mira');
+  const other = await post(address, '/signUp', { username: 'nils', password: PASSWORD });
+
+  const deleted = await post(address, '/delete', { password: PASSWORD }, { token });
+
+  expect(deleted.body).toEqual({ success: true });
+  expect(await whoIs(address, token)).toBe(401);
+  expect(await whoIs(address, other.text('token'))).toBe(200);
+  const again = await post(address, '/signIn', { username: 'mira', password: PASSWORD });
+  expect(again.status).toBe(403);
+});
+
 test('a recovery code works once, ends every session and gives the next code', async () => {
   const { address, token, code } = await startWith('ivan');
   const recover = (recoveryCode: string) =>
