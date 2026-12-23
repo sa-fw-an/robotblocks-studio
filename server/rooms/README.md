@@ -24,7 +24,7 @@ Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives 
 | `POST /:room/join` | Body: `name`. Answers `{ member, key, seq, project }`: the newest snapshot and its number. Open the event stream with `after` set to that `seq` right away: it brings the steps since and who is here. |
 | `GET /:room/events?member=&key=&after=` | The event stream: every step after number `after`, then each new one. |
 | `POST /:room/steps` | Body: `after`, `steps` (a list of `{ id, step }`). Numbers all of them or none: `{ seq }`. An empty list changes nothing: the app sends one to ask whether its place in the room is still good. |
-| `POST /:room/snapshot` | Body: `seq`, `project`. |
+| `POST /:room/snapshot` | Body: `seq`, `project`. Accepted from any member, and the server can't tell whether it is right. |
 | `POST /:room/leave` | Leaves the room. |
 | `POST /:room/assets` | Body: `hash` (the SHA-256 of the bytes, in hex, as the app names a project's files), `data` (base64). Keeps a sound or picture. |
 | `GET /:room/assets/:hash?member=&key=` | `{ data }`, or 404 `not-found` when nobody has sent it. |
@@ -47,7 +47,7 @@ Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives 
 | 409 `room-full` | Ten people are in it. |
 | 413 `too-big` | A step, call, project or file is over its limit, or the room's files are. |
 | 429 `too-many` | Too many calls, or too many refused ones from this address: wait, then try again. Or the room keeps too many steps: send a snapshot first. |
-| 503 `server-full` | The server has no space for more rooms, steps or files, or too many big answers are still being read. |
+| 503 `server-full` | The server, or the share of the caller who made the room, has no space for more rooms, steps or files, or too many big answers are still being read. |
 
 ## Limits
 
@@ -61,6 +61,7 @@ Each is a named number in `room-limits.ts`. The main ones:
 | Files in a room | 30 MB, 500 files |
 | Steps a room keeps | 10,000, 20 MB |
 | Rooms one caller may make | 30 in 10 minutes, 50 at once |
+| Memory of the rooms one caller made | a quarter of `ROOMS_PROJECTS_MB`, and of `ROOMS_ASSETS_MB` |
 | Joins by one caller | 60 a minute |
 | Refused calls by one caller: wrong keys and broken bodies | 100 a minute, then 429 before the body is read |
 | Calls by one member | 300 in 10 seconds |
@@ -97,6 +98,7 @@ To run more than one process, all calls for one room must reach the same process
 | `step-history.ts` | The list of numbered steps of one room. |
 | `member-streams.ts` | The event streams. |
 | `assets.ts` | The sounds and pictures. |
+| `memory.ts` | Counting the memory rooms use, in all and for each caller who made some. |
 | `refusals.ts` | Counting the calls refused to each caller. |
 | `send-answer.ts` | Sending a JSON answer, and counting the ones not yet read. |
 | `room-limits.ts`, `room-types.ts`, `replies.ts` | The limits, the types and the error answers. |

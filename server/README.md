@@ -68,7 +68,7 @@ Planet shares projects: each one is a public repo in a GitHub organisation, with
 
 ## Live rooms
 
-Live rooms let several people edit one project together: the server puts everyone's steps in one order and sends them to everyone in the room. It is on when `ROOMS=on`, and its routes are at `/api/rooms`. Rooms live in memory only: nothing is written to disk, and a server that stops ends every room. How it works, its limits and routes: [rooms/README.md](rooms/README.md).
+Live rooms let several people edit one project together: the server puts everyone's steps in one order and sends them to everyone in the room. It is on when `ROOMS=on`, and its routes are at `/api/rooms`. Rooms live in memory only: nothing is written to disk, and a server that stops ends every room. Everyone in a room is trusted alike: a new copy of the whole project (`/snapshot`) is accepted from any member, and people who join later start from it. How it works, its limits and routes: [rooms/README.md](rooms/README.md).
 
 ## Add a server feature
 

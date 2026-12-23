@@ -56,8 +56,8 @@ export async function get(url: string): Promise<Answer> {
 }
 
 /** Makes a room and gives back its first member. */
-export async function makeRoom(address: string, project = '{}'): Promise<Me> {
-  const { body } = await post(address, { name: 'Ada', project });
+export async function makeRoom(address: string, project = '{}', caller?: string): Promise<Me> {
+  const { body } = await post(address, { name: 'Ada', project }, caller);
   return { room: String(body.room), member: String(body.member), key: String(body.key) };
 }
 

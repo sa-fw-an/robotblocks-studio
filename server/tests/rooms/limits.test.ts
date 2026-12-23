@@ -12,6 +12,7 @@ import {
   makeRoom,
   openStream,
   post,
+  sendSteps,
   startRooms,
   stopClock,
 } from './room-server.ts';
@@ -90,12 +91,53 @@ test('a room holds only so many files, however small', async () => {
 });
 
 test('the files of all rooms share one memory limit', async () => {
-  const address = await startRooms({ ROOMS_ASSETS_MB: '1' });
+  const address = await startRooms({ ROOMS_ASSETS_MB: '4', TRUST_PROXY: 'yes' });
+  for (const caller of ['10.0.0.1', '10.0.0.2', '10.0.0.3', '10.0.0.4']) {
+    const maker = await makeRoom(address, '{}', caller);
+    expect((await sendAsset(address, maker, randomBytes(MEGABYTE))).status).toBe(200);
+  }
+
+  const last = await makeRoom(address, '{}', '10.0.0.5');
+
+  expect(await sendAsset(address, last, randomBytes(8))).toEqual(SERVER_FULL);
+});
+
+test('the rooms one caller made hold at most a quarter of the files', async () => {
+  const address = await startRooms({ ROOMS_ASSETS_MB: '4', TRUST_PROXY: 'yes' });
   await sendAsset(address, await makeRoom(address), randomBytes(MEGABYTE));
+  const second = await makeRoom(address);
+  const other = await makeRoom(address, '{}', '10.0.0.2');
 
-  const answer = await sendAsset(address, await makeRoom(address), randomBytes(8));
+  expect(await sendAsset(address, second, randomBytes(8))).toEqual(SERVER_FULL);
+  expect((await sendAsset(address, other, randomBytes(8))).status).toBe(200);
+});
 
-  expect(answer).toEqual(SERVER_FULL);
+test('the rooms one caller made hold at most a quarter of the projects and steps', async () => {
+  const address = await startRooms({ ROOMS_PROJECTS_MB: '4', TRUST_PROXY: 'yes' });
+  const ada = await makeRoom(address, 'x'.repeat(MEGABYTE - 200));
+  await sendSteps(address, ada, 0, ['a']);
+
+  const step = { text: 'x'.repeat(200) };
+  const steps = [{ id: 'b', step }];
+  expect(await callAs(address, ada, 'steps', { after: 1, steps })).toEqual(SERVER_FULL);
+  const project = 'x'.repeat(MEGABYTE + 1);
+  expect(await callAs(address, ada, 'snapshot', { seq: 1, project })).toEqual(SERVER_FULL);
+  expect(await post(address, { ...ROOM, project: 'x'.repeat(200) })).toEqual(SERVER_FULL);
+  expect((await post(address, { ...ROOM, project: 'x'.repeat(200) }, '10.0.0.2')).status).toBe(201);
+});
+
+test('a room that ends gives its maker their memory back', async () => {
+  stopClock();
+  const address = await startRooms({ ROOMS_PROJECTS_MB: '4', ROOMS_ASSETS_MB: '4' });
+  const project = 'x'.repeat(MEGABYTE);
+  const ada = await makeRoom(address, project);
+  await sendAsset(address, ada, randomBytes(MEGABYTE));
+  await callAs(address, ada, 'leave');
+
+  vi.advanceTimersByTime(10 * 60 * 1000);
+
+  const next = await makeRoom(address, project);
+  expect((await sendAsset(address, next, randomBytes(MEGABYTE))).status).toBe(200);
 });
 
 test('a project over 5 MB is too big, and a body far over it is not even read', async () => {

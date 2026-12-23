@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Me } from './room-server.ts';
-import { callAs, join, makeRoom, openStream, sendSteps, startRooms } from './room-server.ts';
+import { callAs, join, makeRoom, openStream, post, sendSteps, startRooms } from './room-server.ts';
 
 const MEGABYTE = 1024 * 1024;
 
@@ -108,16 +108,18 @@ test('a room keeps only so many steps, however small', async () => {
 });
 
 test('the projects and steps of all rooms share one memory limit', async () => {
-  const address = await startRooms({ ROOMS_PROJECTS_MB: '3' });
-  const ada = await makeRoom(address);
-  await sendBigSteps(address, ada, 0, 2);
-  const other = await makeRoom(address);
+  const address = await startRooms({ ROOMS_PROJECTS_MB: '4', TRUST_PROXY: 'yes' });
+  const small = await makeRoom(address, '{}', '10.0.0.1');
+  await makeRoom(address, 'x'.repeat(MEGABYTE), '10.0.0.2');
+  await makeRoom(address, 'x'.repeat(MEGABYTE), '10.0.0.3');
+  await makeRoom(address, 'x'.repeat(MEGABYTE), '10.0.0.4');
+  await makeRoom(address, 'x'.repeat(MEGABYTE - 100), '10.0.0.5');
 
   const full = { status: 503, body: { error: 'server-full' } };
-  expect(await sendBigSteps(address, other, 0, 2)).toEqual(full);
-  await sendSteps(address, other, 0, ['small']);
-  const project = 'x'.repeat(2 * MEGABYTE);
-  expect(await callAs(address, other, 'snapshot', { seq: 1, project })).toEqual(full);
+  const steps = [{ id: 'a', step: { text: 'x'.repeat(100) } }];
+  expect(await callAs(address, small, 'steps', { after: 0, steps })).toEqual(full);
+  const room = { name: 'Ben', project: 'x'.repeat(100) };
+  expect(await post(address, room, '10.0.0.6')).toEqual(full);
 });
 
 test('a snapshot over 5 MB is too big', async () => {
