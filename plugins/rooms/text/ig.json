@@ -31,7 +31,7 @@
     "host": "Ndị onye nwe ụlọ kwere ka ha banye"
   },
   "password": "Paswọọdụ",
-  "newPassword": "Paswọọdụ ọhụrụ, mkpụrụedemede 4 ma ọ bụ karịa",
+  "newPassword": "Paswọọdụ ọhụrụ, mkpụrụedemede 6 ma ọ bụ karịa",
   "setPassword": "Tinye paswọọdụ",
   "passwordSet": "Etinyela paswọọdụ.",
   "passwordHint": "Gwa ndị enyi gị paswọọdụ n'onwe gị. Ọ nọghị na njikọ ahụ.",
@@ -48,7 +48,7 @@
   "host": "Onye nwe ụlọ",
   "remove": "Wepụ",
   "removeTitle": "Wepụ {name}?",
-  "removeQuestion": "{name} ga-apụ n'ụlọ ugbu a. Ọ bụrụ na onye ọ bụla nwere njikọ nwere ike ịbanye, ọ nwere ike ịlaghachi. Iji kwụsị nke ahụ, gbanwee ndị nwere ike ịbanye.",
+  "removeQuestion": "{name} ga-apụ n'ụlọ ugbu a. Ọ bụrụ na onye ọ bụla nwere njikọ nwere ike ịbanye, ma ọ bụ na ọ maara paswọọdụ, ọ nwere ike ịlaghachi. Iji kwụsị nke ahụ, gbanwee ndị nwere ike ịbanye, ma ọ bụ tinye paswọọdụ ọhụrụ.",
   "showPeople": "Gosi ebe ndị ọzọ nọ",
   "problems": {
     "noRoom": "Ụlọ a agwụla, ma ọ bụ njikọ ahụ ezughị ezu.",
@@ -64,6 +64,7 @@
     "waitEnded": "Ị naghịzi eche. Rịọ ọzọ ka ị banye.",
     "doorFull": "Ndị na-eche ịbanye karịrị akarị. Nwaa ọzọ ma emechaa.",
     "removed": "Onye nwe ụlọ wepụrụ gị n'ụlọ. Ọrụ ahụ na-anọrọ gị ebe a.",
-    "notHost": "Naanị onye nwe ụlọ nwere ike ime nke ahụ."
+    "notHost": "Naanị onye nwe ụlọ nwere ike ime nke ahụ.",
+    "passEnded": "Ebe gị n'ụlọ ahụ agwụla. Iji laghachi, mepee njikọ ụlọ ahụ wee banye ọzọ."
   }
 }

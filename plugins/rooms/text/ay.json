@@ -31,7 +31,7 @@
     "host": "Cuartoni mantayat jaqinaka"
   },
   "password": "Imantat aru",
-  "newPassword": "Machaq imantat aru, 4 jan ukax juk'amp letrani",
+  "newPassword": "Machaq imantat aru, 6 jan ukax juk'amp letrani",
   "setPassword": "Imantat aru uskuña",
   "passwordSet": "Imantat arux uskutaxiwa.",
   "passwordHint": "Jumapacha imantat aru masinakamar yatiyam. Janiw enlacen utjkiti.",
@@ -48,7 +48,7 @@
   "host": "Cuartoni",
   "remove": "Mistuyaña",
   "removeTitle": "{name} mistuyañati?",
-  "removeQuestion": "{name} jichhax cuartot mistuni. Khititix enlaceni ukax mantaskakispa ukkhax kutt'anispawa. Uk jark'añatakix khitinakas mantaspa uk mayjt'ayam.",
+  "removeQuestion": "{name} jichhax cuartot mistuni. Khititix enlaceni ukax mantaskakispa, jan ukax imantat aru yatispa ukkhax kutt'anispawa. Uk jark'añatakix khitinakas mantaspa uk mayjt'ayam, jan ukax machaq imantat aru uscham.",
   "showPeople": "Yaqhanakax kawkhankis uk uñacht'ayaña",
   "problems": {
     "noRoom": "Aka cuartox tukusxiwa, jan ukax enlacex janiw phuqatäkiti.",
@@ -64,6 +64,7 @@
     "waitEnded": "Janiw suyxktati. Wasitat mantañ mayim.",
     "doorFull": "Walja jaqinakaw mantañ suyapxi. Qhipat yant'am.",
     "removed": "Cuartonix cuartot mistuyistam. Proyectox akan jumamp qhiparaski.",
-    "notHost": "Cuartonikiw uk luraspa."
+    "notHost": "Cuartonikiw uk luraspa.",
+    "passEnded": "Cuarton chiqamax tukusxiwa. Kutt'añatakix cuarton enlacep jist'aram ukat wasitat mantam."
   }
 }

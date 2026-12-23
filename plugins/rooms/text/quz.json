@@ -31,7 +31,7 @@
     "host": "Cuartoyuq yaykuchisqan runakuna"
   },
   "password": "Pakasqa simi",
-  "newPassword": "Musuq pakasqa simi, 4 utaq aswan letrayuq",
+  "newPassword": "Musuq pakasqa simi, 6 utaq aswan letrayuq",
   "setPassword": "Pakasqa simita churay",
   "passwordSet": "Pakasqa simiqa churasqañan.",
   "passwordHint": "Qan kikiyki pakasqa simita amigoykikunaman willay. Manan t’inkipichu kashan.",
@@ -48,7 +48,7 @@
   "host": "Cuartoyuq",
   "remove": "Lluqsichiy",
   "removeTitle": "{name} lluqsichinkichu?",
-  "removeQuestion": "{name} kunan cuartomanta lluqsin. T’inkiyuq pipas yaykuyta atiqtinqa, kutimuyta atin. Chayta hark’anaykipaq, pikuna yaykuyta atisqankuta t’ikray.",
+  "removeQuestion": "{name} kunan cuartomanta lluqsin. T’inkiyuq pipas yaykuyta atiqtinqa, utaq pakasqa simita yachaqtinqa, kutimuyta atin. Chayta hark’anaykipaq, pikuna yaykuyta atisqankuta t’ikray, utaq musuq pakasqa simita churay.",
   "showPeople": "Hukkuna maypi kasqankuta rikuchiy",
   "problems": {
     "noRoom": "Kay cuartoqa tukusqañam, utaq t’inkiqa mana hunt’asqachu.",
@@ -64,6 +64,7 @@
     "waitEnded": "Manañan suyashankichu. Yaykunaykipaq huktawan mañakuy.",
     "doorFull": "Nishu runakuna yaykunankupaq suyashanku. Qhepaman huktawan ruway.",
     "removed": "Cuartoyuq cuartomanta lluqsichisunki. Proyectoqa kaypi qamwan qhiparin.",
-    "notHost": "Cuartoyuqllan chayta ruwayta atin."
+    "notHost": "Cuartoyuqllan chayta ruwayta atin.",
+    "passEnded": "Cuartopi kasqayki tukukunña. Kutimunaykipaq, cuartoq t’inkinta kichay, hinaspa huktawan yaykuy."
   }
 }

@@ -31,7 +31,7 @@
     "host": "Wen der Host hereinlässt"
   },
   "password": "Passwort",
-  "newPassword": "Neues Passwort, mindestens 4 Zeichen",
+  "newPassword": "Neues Passwort, mindestens 6 Zeichen",
   "setPassword": "Passwort festlegen",
   "passwordSet": "Das Passwort ist festgelegt.",
   "passwordHint": "Sag deinen Freunden das Passwort selbst. Es steht nicht im Link.",
@@ -48,7 +48,7 @@
   "host": "Host",
   "remove": "Entfernen",
   "removeTitle": "{name} entfernen?",
-  "removeQuestion": "{name} verlässt jetzt den Raum. Solange alle mit dem Link beitreten können, ist eine Rückkehr möglich. Um das zu verhindern, ändere, wer beitreten kann.",
+  "removeQuestion": "{name} verlässt jetzt den Raum. Eine Rückkehr ist möglich, solange alle mit dem Link beitreten können oder das Passwort bekannt ist. Um das zu verhindern, ändere, wer beitreten kann, oder setze ein neues Passwort.",
   "showPeople": "Zeigen, wo die anderen sind",
   "problems": {
     "noRoom": "Dieser Raum ist zu Ende, oder der Link ist nicht vollständig.",
@@ -64,6 +64,7 @@
     "waitEnded": "Du wartest nicht mehr. Frag noch einmal, ob du beitreten darfst.",
     "doorFull": "Zu viele Personen warten gerade. Versuch es später noch einmal.",
     "removed": "Der Host hat dich aus dem Raum entfernt. Das Projekt bleibt hier bei dir.",
-    "notHost": "Das kann nur der Host."
+    "notHost": "Das kann nur der Host.",
+    "passEnded": "Dein Platz im Raum ist nicht mehr gültig. Um zurückzukommen, öffne den Link des Raums und tritt neu bei."
   }
 }

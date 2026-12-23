@@ -1,6 +1,7 @@
 import { answerAsker } from './host-actions';
-import type { Asker, Member } from './read-people';
+import type { Member } from './read-people';
 import type { RoomState } from './room-state';
+import type { ShownAsker } from './tell-apart';
 
 // A minimized tool is still on the page, but nobody can use it.
 function isToolOpen({ view }: RoomState): boolean {
@@ -35,15 +36,36 @@ export function tellWhoMoved(state: RoomState, now: readonly Member[]): void {
   if (came.length === 0 && isGone) state.api.announce('someoneLeft');
 }
 
+function isWaiting({ shown }: RoomState, waiting: string): boolean {
+  return shown.kind === 'in' && shown.askers.some((asker) => asker.waiting === waiting);
+}
+
+// Aborts once this person was answered or stopped waiting, or this app is no longer the host.
+function untilAnswered(state: RoomState, waiting: string): AbortSignal {
+  const answered = new AbortController();
+  const check = () => {
+    if (isWaiting(state, waiting)) return;
+    state.listeners.delete(check);
+    answered.abort();
+  };
+  state.listeners.add(check);
+  return answered.signal;
+}
+
 /** Tells the host who asks to come in, with a button to let them in when the tool's own is not in view. */
-export function tellWhoAsks(state: RoomState, { waiting, name }: Asker): void {
+export function tellWhoAsks(state: RoomState, { waiting, label: name }: ShownAsker): void {
   // The tool draws the new row first.
   setTimeout(() => {
+    if (!isWaiting(state, waiting)) return;
     if (isRowInView(state, waiting)) {
       state.api.announce('someoneAsks', 'polite', { name });
       return;
     }
     const letIn = () => void answerAsker(state, waiting, true);
-    state.api.notify('someoneAsks', { values: { name }, action: { label: 'letIn', act: letIn } });
+    state.api.notify('someoneAsks', {
+      values: { name },
+      action: { label: 'letIn', act: letIn },
+      until: untilAnswered(state, waiting),
+    });
   });
 }

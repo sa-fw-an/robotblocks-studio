@@ -31,7 +31,7 @@
     "host": "Personas que el anfitrión deje entrar"
   },
   "password": "Contraseña",
-  "newPassword": "Contraseña nueva, de 4 caracteres o más",
+  "newPassword": "Contraseña nueva, de 6 caracteres o más",
   "setPassword": "Poner contraseña",
   "passwordSet": "La contraseña está puesta.",
   "passwordHint": "Diles tú la contraseña a tus amigos. No está en el enlace.",
@@ -48,7 +48,7 @@
   "host": "Anfitrión",
   "remove": "Quitar",
   "removeTitle": "¿Quitar a {name}?",
-  "removeQuestion": "{name} sale ahora de la sala. Mientras cualquiera con el enlace pueda entrar, puede volver. Para evitarlo, cambia quién puede entrar.",
+  "removeQuestion": "{name} sale ahora de la sala. Puede volver mientras cualquiera con el enlace pueda entrar, o si sabe la contraseña. Para evitarlo, cambia quién puede entrar o pon una contraseña nueva.",
   "showPeople": "Mostrar dónde están los demás",
   "problems": {
     "noRoom": "Esta sala ha terminado, o el enlace no está completo.",
@@ -64,6 +64,7 @@
     "waitEnded": "Ya no estás esperando. Pide entrar otra vez.",
     "doorFull": "Hay demasiadas personas esperando para entrar. Inténtalo más tarde.",
     "removed": "El anfitrión te sacó de la sala. El proyecto se queda aquí contigo.",
-    "notHost": "Solo el anfitrión puede hacer eso."
+    "notHost": "Solo el anfitrión puede hacer eso.",
+    "passEnded": "Tu lugar en la sala terminó. Para volver, abre el enlace de la sala y entra otra vez."
   }
 }

@@ -31,7 +31,7 @@
     "host": "Oda sahibinin içeri aldığı kişiler"
   },
   "password": "Parola",
-  "newPassword": "Yeni parola, en az 4 karakter",
+  "newPassword": "Yeni parola, en az 6 karakter",
   "setPassword": "Parolayı ayarla",
   "passwordSet": "Parola ayarlandı.",
   "passwordHint": "Parolayı arkadaşlarına kendin söyle. Bağlantıda yer almaz.",
@@ -48,7 +48,7 @@
   "host": "Oda sahibi",
   "remove": "Çıkar",
   "removeTitle": "{name} çıkarılsın mı?",
-  "removeQuestion": "{name} şimdi odadan çıkar. Bağlantıya sahip olan herkes katılabildiği sürece geri gelebilir. Bunu önlemek için kimlerin katılabileceğini değiştir.",
+  "removeQuestion": "{name} şimdi odadan çıkar. Bağlantıya sahip olan herkes katılabildiği sürece ya da parolayı biliyorsa geri gelebilir. Bunu önlemek için kimlerin katılabileceğini değiştir ya da yeni bir parola belirle.",
   "showPeople": "Diğerlerinin nerede olduğunu göster",
   "problems": {
     "noRoom": "Bu oda sona erdi ya da bağlantı tam değil.",
@@ -64,6 +64,7 @@
     "waitEnded": "Artık beklemiyorsun. Katılmak için yeniden iste.",
     "doorFull": "Katılmayı bekleyen çok fazla kişi var. Daha sonra yeniden dene.",
     "removed": "Oda sahibi seni odadan çıkardı. Proje burada sende kalıyor.",
-    "notHost": "Bunu yalnızca oda sahibi yapabilir."
+    "notHost": "Bunu yalnızca oda sahibi yapabilir.",
+    "passEnded": "Odadaki yerin sona erdi. Geri dönmek için odanın bağlantısını aç ve yeniden katıl."
   }
 }

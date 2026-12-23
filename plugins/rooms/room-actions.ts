@@ -1,6 +1,6 @@
 import type { SharedProject, SharingOptions } from '@rbs/plugin-api';
 import { waitAtDoor } from './door';
-import { problemKey } from './problems';
+import { CANT_OPEN, isPassRefused, problemKey } from './problems';
 import { readDoorPlace, readJoined, readMadeRoom } from './read-answers';
 import type { DoorPlace, Joined, Seat } from './read-answers';
 import type { Access } from './read-people';
@@ -70,7 +70,8 @@ async function enter(
   };
   const events = makeRoomEvents(state, remember, (problem) => {
     state.line = undefined;
-    forgetRoom();
+    // After a reload the app may be newer, and able to open the room.
+    if (problem !== CANT_OPEN) forgetRoom();
     show(state, { kind: 'out', problem });
     api.notify(problem, { kind: 'warning' });
   });
@@ -121,8 +122,9 @@ function showJoinProblem(state: RoomState, room: string, error: string, way: Way
   const isAsked = error === 'password-needed';
   const needsPassword = isAsked || error === 'wrong-password' || way.password !== undefined;
   const problem = isAsked ? undefined : problemKey(error);
-  // A pass stays good, like when the room is full just now.
-  show(state, { kind: 'out', invitedTo: room, needsPassword, problem, pass: way.pass });
+  // A pass stays good after any other error, like when the room is full just now.
+  const pass = isPassRefused(error) ? undefined : way.pass;
+  show(state, { kind: 'out', invitedTo: room, needsPassword, problem, pass });
 }
 
 // Takes a place in a room and fetches the files its project needs. Undefined when it can't now: the tool then shows why, or that it waits.
@@ -165,16 +167,16 @@ async function askHost(
     showJoinProblem(state, room, 'no-answer', {});
     return;
   }
-  waitAtDoor(state, { address: check.address, room, place }, (pass) => {
+  const comeIn = (pass: string) => {
     show(state, { kind: 'out', invitedTo: room, pass });
     void joinRoom(state, room, name, { pass });
-  });
+  };
+  waitAtDoor(state, { address: check.address, room, place, comeIn });
 }
 
 // The room's project is from a newer version of the app, or damaged.
 function giveUpOpening(state: RoomState, seat: Seat): void {
   leaveSeat(state.server, seat);
-  forgetRoom();
   showProblem(state, 'cant-open');
 }
 
@@ -247,7 +249,8 @@ export async function goBackToRoom(state: RoomState): Promise<void> {
   leaveSeat(state.server, remembered);
   const taken = await takeSeat(state, remembered.room, name, { pass: remembered.pass });
   if (taken === undefined) {
-    forgetRoom();
+    // While the pass may still be good, the next reload tries again: it can be the host's.
+    if (state.shown.kind !== 'out' || state.shown.pass === undefined) forgetRoom();
     return;
   }
   const { seat, joined } = taken;

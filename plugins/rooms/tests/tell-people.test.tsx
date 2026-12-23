@@ -6,6 +6,7 @@ import { makeRoomEvents } from '../room-events';
 import type { RoomEvents } from '../room-line';
 import { findRoomState, show } from '../room-state';
 import type { RoomState } from '../room-state';
+import { waitAtDoor } from '../door';
 import { RoomView } from '../tools/room-view';
 import { startRooms } from './start-rooms';
 
@@ -15,17 +16,22 @@ const ROOM = { host: 'm1', access: 'ask' } as const;
 const CEM_ASKS = [{ waiting: 'w1', name: 'Cem' }];
 
 let notified: string[];
+// The signals that take those notifications away again.
+let untils: (AbortSignal | undefined)[];
 let announced: string[];
 let state: RoomState;
 let events: RoomEvents;
 
 // Ana hosts a room with nobody else in it, and her tool is closed.
 beforeEach(async () => {
-  [notified, announced] = [[], []];
+  [notified, announced, untils] = [[], [], []];
   const kernel = await startRooms(undefined, {
     // There is no workspace here to draw people in.
     sharing: { ...makeBaseStandIns().sharing, showPeople: () => undefined },
-    notify: ({ words }) => notified.push(words),
+    notify: ({ words, until }) => {
+      notified.push(words);
+      untils.push(until);
+    },
     announce: (words) => announced.push(words),
   });
   state = findRoomState(kernel.apiFor('rooms'));
@@ -99,4 +105,47 @@ test('a row that is scrolled away or covered still gives a notification', () => 
   cemAsks(() => document.body);
 
   expect(notified).toEqual(['Cem wants to join your room.']);
+});
+
+test('the notification about someone who asks stays until they no longer wait', () => {
+  cemAsks(() => null);
+  events.onAsking([...CEM_ASKS, { waiting: 'w2', name: 'Dee' }]);
+  expect(untils[0]?.aborted).toBe(false);
+
+  events.onAsking([{ waiting: 'w2', name: 'Dee' }]);
+
+  expect(untils[0]?.aborted).toBe(true);
+});
+
+test('two people of one name who ask are told apart, and keep what they are called', () => {
+  openTool();
+  const second = { waiting: 'w2', name: 'Cem' };
+  // This name holds a joiner nobody can see.
+  const third = { waiting: 'w3', name: 'C\u200dem' };
+  cemAsks(() => null);
+  act(() => {
+    events.onAsking([...CEM_ASKS, second, third]);
+  });
+  vi.runAllTimers();
+  expect(notified).toEqual([
+    'Cem wants to join your room.',
+    'Cem (2) wants to join your room.',
+    'C\u200dem (3) wants to join your room.',
+  ]);
+
+  act(() => {
+    events.onAsking([second, third]);
+  });
+
+  expect(screen.getByRole('button', { name: 'Let in: Cem (2)' })).toBeDefined();
+  expect(screen.queryByRole('button', { name: 'Let in: Cem' })).toBeNull();
+});
+
+test('someone who starts to wait for the host hears so', () => {
+  vi.stubGlobal('EventSource', EventTarget);
+  const place = { waiting: 'w1', key: 'secret' };
+  waitAtDoor(state, { address: 'http://rooms.test', room: 'r', place, comeIn: () => undefined });
+  vi.unstubAllGlobals();
+
+  expect(announced).toEqual(['Waiting for the host to let you in…']);
 });

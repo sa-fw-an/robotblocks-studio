@@ -5,7 +5,7 @@ import type { Access } from '../read-people';
 
 const ACCESS_KINDS: readonly Access[] = ['open', 'password', 'ask'];
 // The server's own limits.
-const FEWEST_PASSWORD_LETTERS = 4;
+const FEWEST_PASSWORD_LETTERS = 6;
 const MOST_PASSWORD_LETTERS = 64;
 
 export function isLongEnough(password: string): boolean {

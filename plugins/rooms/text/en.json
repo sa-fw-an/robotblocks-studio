@@ -31,7 +31,7 @@
     "host": "People the host lets in"
   },
   "password": "Password",
-  "newPassword": "New password, 4 characters or more",
+  "newPassword": "New password, 6 characters or more",
   "setPassword": "Set password",
   "passwordSet": "The password is set.",
   "passwordHint": "Tell your friends the password yourself. It is not in the link.",
@@ -48,7 +48,7 @@
   "host": "Host",
   "remove": "Remove",
   "removeTitle": "Remove {name}?",
-  "removeQuestion": "{name} leaves the room now. While anyone with the link can join, they can come back. To stop that, change who can join.",
+  "removeQuestion": "{name} leaves the room now. Anyone who may join with the link, or knows the password, can come back. To stop that, change who can join, or set a new password.",
   "showPeople": "Show where the others are",
   "problems": {
     "noRoom": "This room is over, or the link is not complete.",
@@ -64,6 +64,7 @@
     "waitEnded": "You are no longer waiting. Ask to join again.",
     "doorFull": "Too many people are waiting to join. Try again later.",
     "removed": "The host took you out of the room. The project stays here with you.",
-    "notHost": "Only the host can do that."
+    "notHost": "Only the host can do that.",
+    "passEnded": "Your place in the room has ended. To come back, open the room's link and join again."
   }
 }

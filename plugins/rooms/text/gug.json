@@ -31,7 +31,7 @@
     "host": "Umi koty jára omoingéva"
   },
   "password": "Ñe’ẽñemi",
-  "newPassword": "Ñe’ẽñemi pyahu, 4 tai térã hetave",
+  "newPassword": "Ñe’ẽñemi pyahu, 6 tai térã hetave",
   "setPassword": "Emoĩ ñe’ẽñemi",
   "passwordSet": "Oñemoĩma ñe’ẽñemi.",
   "passwordHint": "Ere nde voi ñe’ẽñemi ne angirũnguérape. Ndaipóri joajúpe.",
@@ -48,7 +48,7 @@
   "host": "Koty jára",
   "remove": "Enohẽ",
   "removeTitle": "Renohẽta piko {name}?",
-  "removeQuestion": "{name} osẽ ko’ág̃a kotýgui. Oimeraẽ oguerekóva joaju ikatu aja oike, ikatu ou jey. Ani hag̃ua upéva, emoambue máva ikatu oike.",
+  "removeQuestion": "{name} osẽ ko’ág̃a kotýgui. Oimeraẽ oguerekóva joaju ikatúramo oike, térã oikuaáramo ñe’ẽñemi, ikatu ou jey. Ani hag̃ua upéva, emoambue máva ikatu oike, térã emoĩ ñe’ẽñemi pyahu.",
   "showPeople": "Ehechauka moõpa oĩ ambue",
   "problems": {
     "noRoom": "Ko koty opáma, térã joaju naimbái.",
@@ -64,6 +64,7 @@
     "waitEnded": "Nereha’arõvéima. Ejerure jey reike hag̃ua.",
     "doorFull": "Hetaiterei oha’arõ oike hag̃ua. Eñeha’ã jey upéi.",
     "removed": "Koty jára nenohẽ kotýgui. Proyecto opyta ápe nendive.",
-    "notHost": "Koty jára añoite ikatu ojapo upéva."
+    "notHost": "Koty jára añoite ikatu ojapo upéva.",
+    "passEnded": "Opáma ne renda kotýpe. Reju jey hag̃ua, embojuruja koty joaju ha eike jey."
   }
 }

@@ -78,9 +78,9 @@ test('a room with a password can be made once the password is long enough', asyn
 
   fireEvent.click(screen.getByRole('button', { name: 'People with the password' }));
   const make = screen.getByRole<HTMLButtonElement>('button', { name: 'Make a room' });
-  fireEvent.change(screen.getByLabelText(/New password/), { target: { value: 'abc' } });
+  fireEvent.change(screen.getByLabelText(/New password/), { target: { value: 'abcde' } });
   expect(make.disabled).toBe(true);
-  fireEvent.change(screen.getByLabelText(/New password/), { target: { value: 'abcd' } });
+  fireEvent.change(screen.getByLabelText(/New password/), { target: { value: 'abcdef' } });
 
   expect(make.disabled).toBe(false);
 });
@@ -95,7 +95,7 @@ test('someone who waits can stop waiting', async () => {
 });
 
 test('the host sees who waits, with buttons to answer', async () => {
-  await showRoom({ ...ANA_HOSTS, askers: [{ waiting: 'w1', name: 'Cem' }] });
+  await showRoom({ ...ANA_HOSTS, askers: [{ waiting: 'w1', name: 'Cem', label: 'Cem' }] });
 
   expect(screen.getByRole('button', { name: 'Let in: Cem' })).toBeDefined();
   expect(screen.getByRole('button', { name: 'Turn away: Cem' })).toBeDefined();
@@ -106,7 +106,7 @@ test('removing someone asks first, and says how to keep them out', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Remove: Ben' }));
 
   const question = screen.getByRole('alertdialog', { name: 'Remove Ben?' });
-  expect(question.textContent).toMatch('change who can join');
+  expect(question.textContent).toMatch('change who can join, or set a new password');
 });
 
 test('someone who is not the host can remove nobody, and only reads who can join', async () => {

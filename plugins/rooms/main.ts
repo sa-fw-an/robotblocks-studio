@@ -72,5 +72,7 @@ export default definePlugin({
     const state = findRoomState(api);
     closeDoor(state);
     if (state.line !== undefined) closeLine(state.line);
+    // Takes away the notifications about people who ask.
+    show(state, { kind: 'out' });
   },
 });
