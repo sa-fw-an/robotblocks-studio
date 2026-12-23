@@ -1,18 +1,34 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
-import type { Member, Seat } from './read-answers';
-import type { RoomEvents, RoomLine } from './room-line';
+import type { Person } from './person-colors';
+import type { Access, Asker, Places } from './read-people';
+import { readIsHidingPeople } from './remembered';
+import type { RoomLine } from './room-line';
 
-/** What the Live room tool shows: not in a room, perhaps with an invitation, a problem or a room being opened; or in one. */
+/** What the Live room tool shows: not in a room, perhaps with an invitation, a problem or a room being opened; waiting for the host of one; or in one. */
 export type RoomShown =
-  | { kind: 'out'; invitedTo?: string; problem?: string | undefined; isBusy?: boolean }
+  | {
+      kind: 'out';
+      invitedTo?: string;
+      needsPassword?: boolean;
+      // This app may come in: the host let it in, or it was in the room before.
+      pass?: string | undefined;
+      problem?: string | undefined;
+      isBusy?: boolean;
+    }
+  | { kind: 'waiting'; room: string }
   | {
       kind: 'in';
       room: string;
       me: string;
       isLive: boolean;
-      members: readonly Member[];
-      // The block each member changed last, by member id.
+      members: readonly Person[];
+      // The host's member id.
+      host: string;
+      access: Access;
+      // Who waits to come in. Only the host is told.
+      askers: readonly Asker[];
+      // The block each member selected or changed last, by member id.
       blocks: Readonly<Record<string, string>>;
     };
 
@@ -22,6 +38,11 @@ export type RoomState = {
   server: ServerCheckService;
   shown: RoomShown;
   line: RoomLine | undefined;
+  // The event stream while this app waits for a host to let it in.
+  door: EventSource | undefined;
+  // Where the others are. Not in `shown`: it changes many times a second, and the tool doesn't show it.
+  places: Places;
+  isHidingPeople: boolean;
   listeners: Set<() => void>;
 };
 
@@ -35,6 +56,9 @@ export function makeRoomState(api: PluginApi): RoomState {
     server,
     shown: { kind: 'out' },
     line: undefined,
+    door: undefined,
+    places: {},
+    isHidingPeople: readIsHidingPeople(),
     listeners: new Set(),
   };
   states.set(api, state);
@@ -50,53 +74,4 @@ export function findRoomState(api: PluginApi): RoomState {
 export function show(state: RoomState, shown: RoomShown): void {
   state.shown = shown;
   for (const listener of state.listeners) listener();
-}
-
-function change(state: RoomState, part: Partial<Extract<RoomShown, { kind: 'in' }>>): void {
-  if (state.shown.kind === 'in') show(state, { ...state.shown, ...part });
-}
-
-// Says who came and who left. The first list only says who is there, so it stays quiet.
-function tellWhoMoved(state: RoomState, now: readonly Member[]): void {
-  if (state.shown.kind !== 'in' || state.shown.members.length === 0) return;
-  const { members: before, me } = state.shown;
-  const isNew = now.some(
-    ({ member }) => member !== me && !before.some((old) => old.member === member),
-  );
-  const isGone = before.some((old) => !now.some(({ member }) => member === old.member));
-  if (isNew) state.api.notify('someoneJoined');
-  else if (isGone) state.api.announce('someoneLeft');
-}
-
-/** What the open room tells the tool and the learner. */
-export function makeRoomEvents(
-  state: RoomState,
-  remember: (seat: Seat) => void,
-  onEnd: () => void,
-): RoomEvents {
-  const { api } = state;
-  return {
-    onLive: (isLive) => {
-      change(state, { isLive });
-    },
-    onMembers: (members) => {
-      tellWhoMoved(state, members);
-      change(state, { members });
-    },
-    onStep: (from, block) => {
-      if (state.shown.kind !== 'in' || block === undefined) return;
-      change(state, { blocks: { ...state.shown.blocks, [from]: block } });
-    },
-    onDropped: () => {
-      api.notify('dropped', { kind: 'warning' });
-    },
-    onTooBig: () => {
-      api.notify('tooBig', { kind: 'warning' });
-    },
-    onSeat: (seat) => {
-      change(state, { me: seat.member });
-      remember(seat);
-    },
-    onEnd,
-  };
 }

@@ -23,6 +23,33 @@
   "dropped": "Aynı blokları önce başkası değiştirdi, bu yüzden son değişikliğin tutulmadı.",
   "undoDropped": "Bunu sonradan biri değiştirdi, bu yüzden geri alınamaz.",
   "tooBig": "Bu, odayla paylaşmak için çok büyük, bu yüzden başkaları göremiyor.",
+  "access": {
+    "title": "Kimler katılabilir",
+    "open": "Bağlantıya sahip olan herkes",
+    "password": "Parolayı bilenler",
+    "ask": "İçeri aldığım kişiler",
+    "host": "Oda sahibinin içeri aldığı kişiler"
+  },
+  "password": "Parola",
+  "newPassword": "Yeni parola, en az 4 karakter",
+  "setPassword": "Parolayı ayarla",
+  "passwordSet": "Parola ayarlandı.",
+  "passwordHint": "Parolayı arkadaşlarına kendin söyle. Bağlantıda yer almaz.",
+  "askHint": "Önce her kişinin adını görürsün, sonra onu içeri alır ya da geri çevirirsin.",
+  "joinHint": "Odadaki diğerleri adını görür.",
+  "passwordNeeded": "Bu odanın parolası var. Bağlantıyı gönderen kişiye sor.",
+  "waiting": "Oda sahibinin seni içeri alması bekleniyor…",
+  "waitingAbout": "Oda sahibi şimdi adını görüyor. Seni içeri alınca proje burada açılır.",
+  "cancel": "İptal",
+  "askers": "Katılmayı bekleyenler",
+  "someoneAsks": "{name} odana katılmak istiyor.",
+  "letIn": "İçeri al",
+  "turnAway": "Geri çevir",
+  "host": "Oda sahibi",
+  "remove": "Çıkar",
+  "removeTitle": "{name} çıkarılsın mı?",
+  "removeQuestion": "{name} şimdi odadan çıkar. Bağlantıya sahip olan herkes katılabildiği sürece geri gelebilir. Bunu önlemek için kimlerin katılabileceğini değiştir.",
+  "showPeople": "Diğerlerinin nerede olduğunu göster",
   "problems": {
     "noRoom": "Bu oda sona erdi ya da bağlantı tam değil.",
     "cantOpen": "Bu odanın projesi senin uygulama sürümünde açılmıyor. Sayfayı yenile, sonra bağlantıyı yeniden aç.",
@@ -31,6 +58,12 @@
     "tooBig": "Bu proje bir oda için çok büyük.",
     "tooMany": "Çok fazla deneme oldu. Bir dakika bekle, sonra yeniden dene.",
     "noAnswer": "Sunucu cevap vermiyor. Yeniden dene.",
-    "ended": "Oda sona erdi. Proje burada sende kalıyor."
+    "ended": "Oda sona erdi. Proje burada sende kalıyor.",
+    "wrongPassword": "Parola bu değil. Yeniden dene.",
+    "turnedAway": "Oda sahibi seni içeri almadı.",
+    "waitEnded": "Artık beklemiyorsun. Katılmak için yeniden iste.",
+    "doorFull": "Katılmayı bekleyen çok fazla kişi var. Daha sonra yeniden dene.",
+    "removed": "Oda sahibi seni odadan çıkardı. Proje burada sende kalıyor.",
+    "notHost": "Bunu yalnızca oda sahibi yapabilir."
   }
 }

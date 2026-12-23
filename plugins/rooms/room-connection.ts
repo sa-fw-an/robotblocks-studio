@@ -1,12 +1,15 @@
 // Adapted from the collaborative editing client on ProseMirror's website, MIT, see NOTICE.md.
-import { readJoined, readMembers, readStep } from './read-answers';
+import { startPlaceSender } from './place-sender';
+import { readDoorPlace, readJoined, readStep } from './read-answers';
 import type { Joined } from './read-answers';
+import { readAsking, readPeople, readPlaces } from './read-people';
 import { callRooms, leaveSeat, sendSteps, streamAddress } from './room-calls';
 import { fetchFiles } from './room-files';
 import { FIRST_RETRY_MS, closeStream, endLine, hasClosed } from './room-line';
 import type { RoomLine } from './room-line';
 import { MOST_STEPS_A_CALL, sendNext, sendSnapshotIfDue } from './send-steps';
 import type { SendResult } from './send-steps';
+import type { ServerAnswer } from '../server-check/services';
 import { filesInProject } from './step-parts';
 import { takeArrived } from './take-steps';
 
@@ -56,10 +59,19 @@ async function startAgainFrom(line: RoomLine, joined: Joined): Promise<void> {
   line.snapshotSeq = seq;
 }
 
-function takeSeat(line: RoomLine, { member, key }: Joined): void {
-  line.seat = { room: line.seat.room, member, key };
+function takeSeat(line: RoomLine, { member, key, pass }: Joined): void {
+  line.seat = { room: line.seat.room, member, key, pass };
   line.myIds.add(member);
+  line.places.startAgain();
   line.events.onSeat(line.seat);
+}
+
+// Why this app can't come back into the room, or undefined when it can or may try again.
+// The pass is good until the host removes the person, so a room that asks for more has removed this one.
+function whyNoWayBack(answer: ServerAnswer): string | undefined {
+  if (answer.isOk) return readDoorPlace(answer.value) && 'problems.removed';
+  if (answer.error === 'password-needed') return 'problems.removed';
+  return answer.error === 'no-room' ? 'problems.ended' : undefined;
 }
 
 // Takes a new place in the room. The server keeps only the steps after its project, so an app behind that starts again too.
@@ -67,10 +79,12 @@ async function joinAgain(line: RoomLine, isOutOfStep: boolean): Promise<void> {
   closeStream(line);
   // The old place goes first, so it doesn't count toward the most people a room may have.
   leaveSeat(line.server, line.seat);
-  const answer = await callRooms(line.server, `/${line.seat.room}/join`, { name: line.name });
+  const { room, pass } = line.seat;
+  const answer = await callRooms(line.server, `/${room}/join`, { name: line.name, pass });
   if (hasClosed(line)) return;
-  if (!answer.isOk && answer.error === 'no-room') {
-    endLine(line);
+  const problem = whyNoWayBack(answer);
+  if (problem !== undefined) {
+    endLine(line, problem);
     return;
   }
   const joined = answer.isOk ? readJoined(answer.value) : undefined;
@@ -155,8 +169,19 @@ function hearStream(line: RoomLine, stream: EventSource): void {
     void takeAndSend(line);
   });
   hear('members', (data) => {
-    line.members = readMembers(data);
-    line.events.onMembers(line.members);
+    const people = readPeople(data);
+    line.members = people.members;
+    line.events.onPeople(people);
+    line.places.sendIfNew();
+  });
+  hear('asking', (data) => {
+    line.events.onAsking(readAsking(data));
+  });
+  hear('places', (data) => {
+    line.events.onPlaces(readPlaces(data));
+  });
+  hear('removed', () => {
+    endLine(line, 'problems.removed');
   });
   hear('restart', () => void joinAgain(line, false));
   hear('ended', () => {
@@ -197,6 +222,7 @@ export function openRoom(room: RoomToOpen): RoomLine {
     ...room,
     myIds: new Set([room.seat.member]),
     members: [],
+    places: startPlaceSender(room.api, () => line),
     isLive: false,
     isClosed: false,
     arrived: [],

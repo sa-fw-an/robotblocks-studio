@@ -1,73 +1,39 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import type { EditStep, PluginApi } from '@rbs/plugin-api';
+import type { EditStep } from '@rbs/plugin-api';
 import { joinRoom, leaveRoom, makeRoom } from '../../../plugins/rooms/room-actions';
 import { findRoomState } from '../../../plugins/rooms/room-state';
-import { FakeRooms } from './fake-rooms';
-import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
-import type { TestBase } from './test-base';
+import type { FakeRooms } from './fake-rooms';
+import {
+  ROOM,
+  endFakeRooms,
+  keepSessionStorage,
+  settle,
+  shownTo,
+  startAna,
+  startFakeRooms,
+  startPerson,
+  startTwo,
+} from './rooms-base';
+import type { RoomPerson } from './rooms-base';
+import { openProject, readTestFile } from './test-base';
 
-const ROOM = 'room-code-1234567';
 // Longer than the first try to connect again.
 const RETRY_MS = 600;
 
 let rooms: FakeRooms;
 
 beforeEach(() => {
-  rooms = new FakeRooms();
-  vi.stubGlobal('EventSource', rooms.streamClass());
-  vi.useFakeTimers();
+  rooms = startFakeRooms();
 });
 
-afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllGlobals();
-});
+afterEach(endFakeRooms);
 
-// Calls and streams answer in promises, so a test lets those finish.
-async function settle(): Promise<void> {
-  await vi.advanceTimersByTimeAsync(1);
-}
-
-type Person = { base: TestBase; api: PluginApi };
-
-async function startPerson(): Promise<Person> {
-  const serverCheck = makeTestPlugin('server-check', [], {
-    start: (api) => {
-      api.services.provide('server-check', rooms.service);
-    },
-  });
-  const base = await startTestBase(['logic', 'rooms'], [serverCheck]);
-  base.setStorage({
-    saveFile: () => Promise.reject(new Error('Not used here')),
-    readFile: () => Promise.reject(new Error('Not used here')),
-    openAsNew: (text) => {
-      const project = JSON.parse(text) as object;
-      base.program.open(JSON.stringify({ ...project, id: 'p_joined' }));
-      return Promise.resolve();
-    },
-  });
-  return { base, api: base.kernel.apiFor('rooms') };
-}
-
-function shownTo({ api }: Person) {
-  return findRoomState(api).shown;
-}
-
-async function startTwo(): Promise<[Person, Person]> {
-  const [ana, ben] = [await startPerson(), await startPerson()];
-  openProject(ana.base, readTestFile('projects/logic-tour.json'));
-  await makeRoom(findRoomState(ana.api), 'Ana');
-  await joinRoom(findRoomState(ben.api), ROOM, 'Ben');
-  await settle();
-  return [ana, ben];
-}
-
-function blocksOf({ base }: Person) {
+function blocksOf({ base }: RoomPerson) {
   const { blocks, stacks } = base.program.read();
   return { blocks, stacks };
 }
 
-function addPrint(person: Person, id: string): void {
+function addPrint(person: RoomPerson, id: string): void {
   const step: EditStep = {
     label: 'Edit',
     source: 'user',
@@ -81,14 +47,14 @@ function addPrint(person: Person, id: string): void {
 }
 
 test('a person who joins gets the project as a new one of their own', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
 
   expect(blocksOf(ben)).toEqual(blocksOf(ana));
   expect(ben.base.program.read().id).toBe('p_joined');
 });
 
 test('both see who is in the room', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
 
   for (const person of [ana, ben]) {
     expect(shownTo(person)).toMatchObject({
@@ -100,7 +66,7 @@ test('both see who is in the room', async () => {
 });
 
 test('edits made by both at the same moment end up in both projects', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   addPrint(ana, 'fromAna');
   addPrint(ben, 'fromBen');
   await settle();
@@ -110,7 +76,7 @@ test('edits made by both at the same moment end up in both projects', async () =
 });
 
 test('the room says which block the other person changed last', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   addPrint(ben, 'fromBen');
   await settle();
 
@@ -118,7 +84,7 @@ test('the room says which block the other person changed last', async () => {
 });
 
 test('edits made while the connection is lost go out when it is back', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   rooms.loseStreams();
   addPrint(ana, 'fromAna');
   await settle();
@@ -133,7 +99,7 @@ test('edits made while the connection is lost go out when it is back', async () 
 });
 
 test('an edit the server finds too big goes away again, with a notice', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   rooms.refused = { path: 'steps', error: 'too-big' };
   addPrint(ana, 'fromAna');
   await settle();
@@ -143,7 +109,7 @@ test('an edit the server finds too big goes away again, with a notice', async ()
 });
 
 test('an app out of step with the others starts again from the room', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   addPrint(ana, 'fromAna');
   await settle();
   // Ben made this one, and is told of a step whose number is too high, so one is missing.
@@ -159,7 +125,7 @@ test('an app out of step with the others starts again from the room', async () =
 });
 
 test("a step that fits nobody's project ends the room for nobody", async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   rooms.addStep({ nope: 1 });
   addPrint(ana, 'fromAna');
   await settle();
@@ -170,7 +136,7 @@ test("a step that fits nobody's project ends the room for nobody", async () => {
 });
 
 test('one huge edit does not take the next one with it', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   const call = rooms.service.call.bind(rooms.service);
   rooms.service.call = (path, request) =>
     JSON.stringify(request.body).includes('huge')
@@ -186,7 +152,7 @@ test('one huge edit does not take the next one with it', async () => {
 });
 
 test('sending that keeps failing is tried less and less often', async () => {
-  const [ana] = await startTwo();
+  const [ana] = await startTwo(rooms);
   rooms.refused = { path: 'steps', error: 'too-many' };
   addPrint(ana, 'fromAna');
   await vi.advanceTimersByTimeAsync(60_000);
@@ -195,7 +161,7 @@ test('sending that keeps failing is tried less and less often', async () => {
 });
 
 test('edits made while a room is being made reach the people who join', async () => {
-  const [ana, ben] = [await startPerson(), await startPerson()];
+  const [ana, ben] = [await startPerson(rooms), await startPerson(rooms)];
   openProject(ana.base, readTestFile('projects/logic-tour.json'));
   const making = makeRoom(findRoomState(ana.api), 'Ana');
   addPrint(ana, 'early');
@@ -208,7 +174,7 @@ test('edits made while a room is being made reach the people who join', async ()
 });
 
 test('an edit made while a joined project is still being stored reaches the others', async () => {
-  const [ana, ben] = [await startPerson(), await startPerson()];
+  const [ana, ben] = [await startPerson(rooms), await startPerson(rooms)];
   openProject(ana.base, readTestFile('projects/logic-tour.json'));
   await makeRoom(findRoomState(ana.api), 'Ana');
   ben.base.kernel.apiFor('logic').messages.on('program.opened', () => {
@@ -224,7 +190,7 @@ test('an edit made while a joined project is still being stored reaches the othe
 });
 
 test('a room whose project is damaged says so, and opens nothing', async () => {
-  const ben = await startPerson();
+  const ben = await startPerson(rooms);
   rooms.project = 'not a project';
   await joinRoom(findRoomState(ben.api), ROOM, 'Ben');
 
@@ -232,7 +198,7 @@ test('a room whose project is damaged says so, and opens nothing', async () => {
 });
 
 test('leaving keeps the project here, and later edits stay here', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   leaveRoom(findRoomState(ben.api));
   addPrint(ben, 'alone');
   await settle();
@@ -244,7 +210,7 @@ test('leaving keeps the project here, and later edits stay here', async () => {
 });
 
 test('opening another project leaves the room and changes nothing in it', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   const before = blocksOf(ana);
   openProject(ben.base, readTestFile('projects/logic-tour.json'));
   await settle();
@@ -254,7 +220,7 @@ test('opening another project leaves the room and changes nothing in it', async 
 });
 
 test('a project opened in the same place as the old one leaves the room too', async () => {
-  const [ana, ben] = await startTwo();
+  const [ana, ben] = await startTwo(rooms);
   const { id } = ben.base.program.read();
   const other = JSON.parse(readTestFile('projects/logic-tour.json')) as object;
   openProject(ben.base, JSON.stringify({ ...other, id, blocks: {}, stacks: [] }));
@@ -266,7 +232,7 @@ test('a project opened in the same place as the old one leaves the room too', as
 });
 
 test('a link to a room that is over says so, and opens nothing', async () => {
-  const ben = await startPerson();
+  const ben = await startPerson(rooms);
   const before = ben.base.program.read().id;
   rooms.refused = { path: 'join', error: 'no-room' };
   await joinRoom(findRoomState(ben.api), ROOM, 'Ben');
@@ -274,15 +240,6 @@ test('a link to a room that is over says so, and opens nothing', async () => {
   expect(shownTo(ben)).toEqual({ kind: 'out', problem: 'problems.noRoom' });
   expect(ben.base.program.read().id).toBe(before);
 });
-
-function keepSessionStorage(): void {
-  const kept = new Map<string, string>();
-  vi.stubGlobal('sessionStorage', {
-    getItem: (key: string) => kept.get(key) ?? null,
-    setItem: (key: string, value: string) => kept.set(key, value),
-    removeItem: (key: string) => kept.delete(key),
-  });
-}
 
 test("a copy of a tab leaves the first one's place in the room alone", async () => {
   keepSessionStorage();
@@ -293,11 +250,11 @@ test("a copy of a tab leaves the first one's place in the room alone", async () 
     return Promise.resolve();
   };
   vi.stubGlobal('navigator', { locks: { request } });
-  const ana = await startPerson();
+  const ana = await startPerson(rooms);
   const text = readTestFile('projects/logic-tour.json');
   openProject(ana.base, text);
   await makeRoom(findRoomState(ana.api), 'Ana');
-  const copy = await startPerson();
+  const copy = await startPerson(rooms);
   openProject(copy.base, text);
   await settle();
 
@@ -307,14 +264,14 @@ test("a copy of a tab leaves the first one's place in the room alone", async () 
 
 test('after a reload the tab goes back to its room', async () => {
   keepSessionStorage();
-  const ana = await startPerson();
+  const ana = await startPerson(rooms);
   const text = readTestFile('projects/logic-tour.json');
   openProject(ana.base, text);
   await makeRoom(findRoomState(ana.api), 'Ana');
   addPrint(ana, 'fromAna');
   await settle();
 
-  const reloaded = await startPerson();
+  const reloaded = await startPerson(rooms);
   openProject(reloaded.base, text);
   await settle();
 
@@ -324,22 +281,29 @@ test('after a reload the tab goes back to its room', async () => {
 
 test('a server found before there is a project to read asks for no room, and breaks nothing', async () => {
   keepSessionStorage();
-  const ana = await startPerson();
-  const text = readTestFile('projects/logic-tour.json');
-  openProject(ana.base, text);
-  await makeRoom(findRoomState(ana.api), 'Ana');
+  await startAna(rooms);
   const broken: unknown[] = [];
   const hear = (reason: unknown) => broken.push(reason);
   process.on('unhandledRejection', hear);
+  // The connection to the server can be open before the plugins start.
   rooms.isFoundAtOnce = true;
-  const reloaded = await startPerson();
+  const reloaded = await startPerson(rooms);
   await settle();
   expect(shownTo(reloaded)).toEqual({ kind: 'out' });
 
-  openProject(reloaded.base, text);
+  openProject(reloaded.base, readTestFile('projects/logic-tour.json'));
   await settle();
   process.off('unhandledRejection', hear);
 
   expect(broken).toEqual([]);
   expect(shownTo(reloaded)).toMatchObject({ kind: 'in', isLive: true });
+});
+
+test('a changed plugin set goes back to the room, though no project opens then', async () => {
+  keepSessionStorage();
+  const ana = await startAna(rooms);
+  const rebuilt = await ana.base.rebuild({ chosen: ['logic', 'rooms'], presetSettings: {} });
+  await settle();
+
+  expect(findRoomState(rebuilt.kernel.apiFor('rooms')).shown).toMatchObject({ kind: 'in' });
 });

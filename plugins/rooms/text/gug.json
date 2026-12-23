@@ -23,6 +23,33 @@
   "dropped": "Ambue tapicha omoambue raẽ umi bloque peteĩchagua, upévare nde ñemoambue pahague noñeñongatúi.",
   "undoDropped": "Oĩ omoambuéva ko’ã mba’e upe rire, upévare ndaikatúi oñembojevy.",
   "tooBig": "Kóva tuichaiterei oñemoherakuã hag̃ua kotýpe, upévare ambue ndohechái.",
+  "access": {
+    "title": "Máva ikatu oike",
+    "open": "Oimeraẽ oguerekóva joaju",
+    "password": "Umi oguerekóva ñe’ẽñemi",
+    "ask": "Umi che amoingéva",
+    "host": "Umi koty jára omoingéva"
+  },
+  "password": "Ñe’ẽñemi",
+  "newPassword": "Ñe’ẽñemi pyahu, 4 tai térã hetave",
+  "setPassword": "Emoĩ ñe’ẽñemi",
+  "passwordSet": "Oñemoĩma ñe’ẽñemi.",
+  "passwordHint": "Ere nde voi ñe’ẽñemi ne angirũnguérape. Ndaipóri joajúpe.",
+  "askHint": "Rehecha raẽ mayma réra, upéi remoinge térã nahániri.",
+  "joinHint": "Ambue oĩva kotype ohecha nde réra.",
+  "passwordNeeded": "Ko koty oguereko ñe’ẽñemi. Eporandu pe omondo va’ekuépe ndéve joaju.",
+  "waiting": "Oha’arõ koty jára nemoinge hag̃ua…",
+  "waitingAbout": "Koty jára ohecha ko’ág̃a nde réra. Proyecto ojepe’a ko’ápe nemoinge vove.",
+  "cancel": "Heja",
+  "askers": "Tapicha oha’arõva oike hag̃ua",
+  "someoneAsks": "{name} oikese ne kotype.",
+  "letIn": "Emoinge",
+  "turnAway": "Ani remoinge",
+  "host": "Koty jára",
+  "remove": "Enohẽ",
+  "removeTitle": "Renohẽta piko {name}?",
+  "removeQuestion": "{name} osẽ ko’ág̃a kotýgui. Oimeraẽ oguerekóva joaju ikatu aja oike, ikatu ou jey. Ani hag̃ua upéva, emoambue máva ikatu oike.",
+  "showPeople": "Ehechauka moõpa oĩ ambue",
   "problems": {
     "noRoom": "Ko koty opáma, térã joaju naimbái.",
     "cantOpen": "Ko koty proyecto ndojepe’ái ne aplicación versión-pe. Emyanyhẽ jey rogue, upéi embojuruja jey joaju.",
@@ -31,6 +58,12 @@
     "tooBig": "Ko proyecto tuichaiterei peteĩ kotype g̃uarã.",
     "tooMany": "Hetaiterei ñeha’ã. Eha’arõ peteĩ aravo’i, upéi eñeha’ã jey.",
     "noAnswer": "Servidor nombohováii. Eñeha’ã jey.",
-    "ended": "Koty opáma. Proyecto opyta ápe nendive."
+    "ended": "Koty opáma. Proyecto opyta ápe nendive.",
+    "wrongPassword": "Upéva ndaha’éi ñe’ẽñemi. Eñeha’ã jey.",
+    "turnedAway": "Koty jára nanemoingéi.",
+    "waitEnded": "Nereha’arõvéima. Ejerure jey reike hag̃ua.",
+    "doorFull": "Hetaiterei oha’arõ oike hag̃ua. Eñeha’ã jey upéi.",
+    "removed": "Koty jára nenohẽ kotýgui. Proyecto opyta ápe nendive.",
+    "notHost": "Koty jára añoite ikatu ojapo upéva."
   }
 }

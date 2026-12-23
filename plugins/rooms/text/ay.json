@@ -23,6 +23,33 @@
   "dropped": "Yaqha maynix pachpa bloquenak nayraqat mayjt'ayatayna, ukatwa qhipa mayjt'awimax jan imatäkiti.",
   "undoDropped": "Maynix akxa qhipat mayjt'ayatayna, ukatwa janiw paskayaskaspati.",
   "tooBig": "Ukax sinti jach'awa cuartomp chikt'añataki, ukatwa yaqhanakax janiw uñjapkiti.",
+  "access": {
+    "title": "Khitinakas mantaspa",
+    "open": "Khititix enlaceni ukaxa",
+    "password": "Imantat aru yatirinaka",
+    "ask": "Nayan mantayat jaqinaka",
+    "host": "Cuartoni mantayat jaqinaka"
+  },
+  "password": "Imantat aru",
+  "newPassword": "Machaq imantat aru, 4 jan ukax juk'amp letrani",
+  "setPassword": "Imantat aru uskuña",
+  "passwordSet": "Imantat arux uskutaxiwa.",
+  "passwordHint": "Jumapacha imantat aru masinakamar yatiyam. Janiw enlacen utjkiti.",
+  "askHint": "Nayraqat sapa jaqin sutip uñjäta, ukat mantayäta jan ukax janiwa sasïta.",
+  "joinHint": "Cuarton yaqhanakax sutim uñjapxi.",
+  "passwordNeeded": "Aka cuartox imantat aruniwa. Enlace apayanktam uka jaqir jiskt'am.",
+  "waiting": "Cuartonin mantayañap suyaski…",
+  "waitingAbout": "Cuartonix jichhax sutim uñji. Mantayktam ukkhax proyectox akan jist'arasiniwa.",
+  "cancel": "Jaytaña",
+  "askers": "Mantañ suyir jaqinaka",
+  "someoneAsks": "{name} cuartomar mantañ muni.",
+  "letIn": "Mantayaña",
+  "turnAway": "Jan mantayaña",
+  "host": "Cuartoni",
+  "remove": "Mistuyaña",
+  "removeTitle": "{name} mistuyañati?",
+  "removeQuestion": "{name} jichhax cuartot mistuni. Khititix enlaceni ukax mantaskakispa ukkhax kutt'anispawa. Uk jark'añatakix khitinakas mantaspa uk mayjt'ayam.",
+  "showPeople": "Yaqhanakax kawkhankis uk uñacht'ayaña",
   "problems": {
     "noRoom": "Aka cuartox tukusxiwa, jan ukax enlacex janiw phuqatäkiti.",
     "cantOpen": "Aka cuarton proyectopax appan versionaman janiw jist'arkiti. Lamina wasitat jist'aram, ukat enlace wasitat jist'aram.",
@@ -31,6 +58,12 @@
     "tooBig": "Aka proyectox mä cuartotak sinti jach'awa.",
     "tooMany": "Walja mayakiw yant'ata. Mä minuto suyt'am, ukat wasitat yant'am.",
     "noAnswer": "Servidorax janiw jayskiti. Wasitat yant'am.",
-    "ended": "Cuartox tukusxiwa. Proyectox akan jumamp qhiparaski."
+    "ended": "Cuartox tukusxiwa. Proyectox akan jumamp qhiparaski.",
+    "wrongPassword": "Ukax janiw imantat arukiti. Wasitat yant'am.",
+    "turnedAway": "Cuartonix janiw mantayktamti.",
+    "waitEnded": "Janiw suyxktati. Wasitat mantañ mayim.",
+    "doorFull": "Walja jaqinakaw mantañ suyapxi. Qhipat yant'am.",
+    "removed": "Cuartonix cuartot mistuyistam. Proyectox akan jumamp qhiparaski.",
+    "notHost": "Cuartonikiw uk luraspa."
   }
 }
