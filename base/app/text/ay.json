@@ -674,6 +674,15 @@
     "zoomIn": "Jak'achaña",
     "zoomOut": "Jayachaña",
     "select": "Bloquenak ajlliña",
+    "selection": {
+      "cut": "Khuchhuña",
+      "clear": "Ajllita pichaña",
+      "hint": "Bloquenakar llamktʼam, jan ukax caja muyuriparu qatatim",
+      "done": "Tukuyata",
+      "duplicate": "Ajllit bloquenak pä kutiyaña",
+      "copy": "Ajllit bloquenak apaqaña",
+      "delete": "Ajllit bloquenak apsuña"
+    },
     "hideBlocks": "Bloquenak imantaña",
     "showBlocks": "Bloquenak uñacht'ayaña",
     "blockMenu": "Bloque menú",

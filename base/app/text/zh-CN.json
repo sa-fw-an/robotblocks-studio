@@ -684,6 +684,15 @@
     "zoomIn": "放大",
     "zoomOut": "缩小",
     "select": "选择积木",
+    "selection": {
+      "cut": "剪切",
+      "clear": "取消选择",
+      "hint": "点选积木，或拖出一个框圈住它们",
+      "done": "完成",
+      "duplicate": "创建选中积木的副本",
+      "copy": "复制选中的积木",
+      "delete": "删除选中的积木"
+    },
     "hideBlocks": "隐藏积木",
     "showBlocks": "显示积木",
     "blockMenu": "积木菜单",
