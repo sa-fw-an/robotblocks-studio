@@ -1,4 +1,4 @@
-/* The palette bar's search row: the search box, its clear button, and Expand all and Collapse all. */
+/* The palette bar's search row: the search box, its clear button, and the button that opens or closes every row. */
 
 /* The search row stays at the top while the palettes scroll under it.
    A ring of panel colour round it hides the rows passing behind its edges. */
@@ -97,7 +97,7 @@
   font-size: var(--rbs-text-sm);
 }
 
-/* Expand all and Collapse all: two small icon buttons beside the search box, as tall as it. */
+/* One small icon button beside the search box, as tall as it: it opens or closes every row. */
 .rbs-tree-tools {
   display: flex;
   flex: none;
