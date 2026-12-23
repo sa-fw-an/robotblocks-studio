@@ -1,7 +1,8 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainValue } from '@rbs/plugin-api';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { ServerAnswer, ServerCheckService } from '../../server-check/services';
 import contents from '../main';
 import info from '../plugin';
@@ -15,20 +16,6 @@ function findEnglish(fullKey: string): string {
     found = found[part] ?? fullKey;
   }
   return typeof found === 'string' ? found : fullKey;
-}
-
-// A plugin's tests may not import another plugin, so this one gives the service in its place.
-function serverCheckStandIn(service: ServerCheckService) {
-  const label = { name: 'server-check', version: 1, api: PLUGIN_API_VERSION, title: '' };
-  return {
-    info: { ...label, description: '', needs: [] },
-    load: () =>
-      Promise.resolve({
-        start: (api: PluginApi) => {
-          api.services.provide('server-check', service);
-        },
-      }),
-  };
 }
 
 /** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. `watchers` holds who
@@ -50,12 +37,12 @@ export function startRooms(
     whyOff: (reason) => reason,
     call: () => Promise.resolve(answer),
   };
-  return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, serverCheckStandIn(service)],
-    chosen: [info.name],
-    base: { ...makeBaseStandIns(), findText: findEnglish, ...base },
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  return startWithBase(
+    [
+      { info, load: () => Promise.resolve(contents) },
+      makeServicePlugin('server-check', { 'server-check': service }),
+    ],
+    [info.name],
+    { ...makeBaseStandIns(), findText: findEnglish, ...base },
+  );
 }

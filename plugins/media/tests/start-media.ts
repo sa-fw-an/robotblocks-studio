@@ -1,17 +1,20 @@
 import { makeCtxStandIns } from '@rbs/kernel';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type {
   AnySlotValues,
   BlockCtx,
   BlockDefinition,
   EditStep,
   PlainObject,
-  PluginContents,
   Project,
   ProjectAsset,
 } from '@rbs/plugin-api';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { HitBooking, SoundService } from '../../sound/services';
 import type { StageDrawing, StageService, StageSprite } from '../../stage/services';
 import type { TurtleService } from '../../turtle/services';
@@ -36,12 +39,6 @@ export const PICTURE: ProjectAsset = {
   file: 'assets/a1.png',
 };
 export const SOUND: ProjectAsset = { ...PICTURE, id: 'a2', name: 'bell.mp3', type: 'audio/mpeg' };
-
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, standInContents: PluginContents): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
 
 /** Everything the stand-in stage and sound were asked to do, in order. */
 export type Happened = {
@@ -89,24 +86,18 @@ function makeStandIns(
     stopInstrument: (instrument, at) => happened.stops.push({ instrument, at }),
   };
   return [
-    standIn('stage', {
-      start(api) {
-        api.services.provide('stage', stage);
-        api.services.provide('stage.sprites', {
-          findSprite: (id: string) => {
-            const last = happened.sprites.findLast((shown) => shown.id === id);
-            return last?.sprite === 'hidden' ? undefined : last?.sprite;
-          },
-          setCostume: (at: number, id: string, costume: unknown) =>
-            happened.costumes.push({ at, id, costume }),
-        });
+    makeServicePlugin('stage', {
+      stage,
+      'stage.sprites': {
+        findSprite: (id: string) => {
+          const last = happened.sprites.findLast((shown) => shown.id === id);
+          return last?.sprite === 'hidden' ? undefined : last?.sprite;
+        },
+        setCostume: (at: number, id: string, costume: unknown) =>
+          happened.costumes.push({ at, id, costume }),
       },
     }),
-    standIn('sound', {
-      start(api) {
-        api.services.provide('sound', sound);
-      },
-    }),
+    makeServicePlugin('sound', { sound }),
     ...optionalStandIns(isMusicSilent, turtleFacts),
   ];
 }
@@ -114,14 +105,12 @@ function makeStandIns(
 // Music and turtle are on only when a test asks for them.
 function optionalStandIns(isMusicSilent: boolean, turtleFacts: TurtleFacts | undefined) {
   return [
-    standIn('music', {
-      start(api) {
-        api.services.provide('music', { isSilent: () => isMusicSilent });
-      },
-    }),
-    standIn('turtle', {
-      start(api) {
-        if (turtleFacts !== undefined) api.services.provide('turtle', turtleFacts);
+    makeServicePlugin('music', { music: { isSilent: () => isMusicSilent } }),
+    makePlugin('turtle', {
+      contents: {
+        start(api) {
+          if (turtleFacts !== undefined) api.services.provide('turtle', turtleFacts);
+        },
       },
     }),
   ];
@@ -208,17 +197,14 @@ export async function startMedia(options: MediaOptions = {}) {
   const project = projectWith(options.assets ?? []);
   // A headless render the test can switch on, as the engine does while one runs blocks.
   const render = { isOn: false };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
       ...makeStandIns(happened, options.isMusicSilent === true, turtleFactsOf(options)),
     ],
-    chosen: chosenPlugins(options),
-    base: makeBase(happened, project, options.hasBytes ?? true, render),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+    chosenPlugins(options),
+    makeBase(happened, project, options.hasBytes ?? true, render),
+  );
   const api = kernel.apiFor(info.name);
   return {
     kernel,

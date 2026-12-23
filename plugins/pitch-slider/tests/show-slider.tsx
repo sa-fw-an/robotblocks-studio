@@ -1,15 +1,12 @@
 import { render } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type {
-  EditStep,
-  NewBlock,
-  PlainValue,
-  PluginContents,
-  Project,
-  ToolWindow,
-} from '@rbs/plugin-api';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
@@ -30,12 +27,6 @@ export type ToolRecord = {
 
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
 export const TEMPO = 120;
-
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
-}
 
 function findEnglish(fullKey: string): string {
   let found: PlainValue = { [info.name]: english };
@@ -143,26 +134,17 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
     playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
     playPreview: (steps, showStep) => playInTime(record, steps, showStep),
   };
-  return startPlugins({
-    catalog: [
+  return startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools', (api) => {
-        api.services.provide('tools', fakeTools(setup, record));
-      }),
-      standIn('music', (api) => {
-        api.services.provide('music.tempo', { projectTempo: () => TEMPO });
-      }),
-      standIn('sound', (api) => {
-        api.services.provide('sound', sound);
-      }),
-      standIn('logic'),
+      makeServicePlugin('tools', { tools: fakeTools(setup, record) }),
+      makeServicePlugin('music', { 'music.tempo': { projectTempo: () => TEMPO } }),
+      makeServicePlugin('sound', { sound }),
+      makePlugin('logic'),
     ],
-    chosen: [info.name],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
 }
 
 /** Shows the Pitch Slider with only its needs as stand-ins, opened from a tool block holding `setup`. */

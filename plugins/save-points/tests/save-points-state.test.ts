@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
-import { listReplaceKeepers, makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { listReplaceKeepers, makeBaseStandIns } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import { openSavePointStorage } from '../save-point-database';
@@ -42,14 +43,11 @@ async function startSavePoints() {
   base.notify = () => undefined;
   base.findText = (fullKey) =>
     fullKey === 'save-points.beforeOpening' ? 'Before {title}' : fullKey;
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   const state = findSavePointsState(kernel.apiFor('save-points'));
   await loadSavePoints(state);
   return { state, open, kernel };

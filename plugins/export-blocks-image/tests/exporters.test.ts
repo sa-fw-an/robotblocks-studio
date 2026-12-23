@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { ExportCtx, ExporterDefinition, Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 
@@ -29,14 +30,11 @@ afterEach(() => {
 async function findExporter(
   name: string,
 ): Promise<{ exporter: ExporterDefinition; ctx: ExportCtx }> {
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
+    makeBaseStandIns(),
+  );
   const exporter = kernel.registry.exporters.get(`${info.name}.${name}`);
   if (exporter === undefined) throw new Error(`No exporter called ${name}`);
   // Exporters of the blocks need only the picture, so the other parts fail if they are used.

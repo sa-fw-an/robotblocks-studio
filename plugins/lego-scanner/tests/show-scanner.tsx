@@ -1,15 +1,13 @@
 import { render } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type {
-  EditStep,
-  NewBlock,
-  PlainValue,
-  PluginContents,
-  Project,
-  ToolWindow,
-} from '@rbs/plugin-api';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { CameraStreamService } from '../../camera/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 import type { HitBooking, NoteBooking } from '../../sound/services';
@@ -103,12 +101,6 @@ const PITCHES: MusicPitchesService = {
   hertzOfSemitones: (semitones) => semitones,
 };
 
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
-}
-
 function findEnglish(fullKey: string): string {
   let found: PlainValue = { [info.name]: english };
   for (const part of fullKey.split('.')) {
@@ -174,22 +166,22 @@ function musicStandIns(
     hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
   };
   return [
-    standIn('tools', (api) => {
-      api.services.provide('tools', fakeTools(record, setup));
+    makeServicePlugin('tools', { tools: fakeTools(record, setup) }),
+    makeServicePlugin('music', {
+      'music.tempo': { projectTempo: () => TEMPO },
+      'music.pitches': PITCHES,
+      'music.key': key,
     }),
-    standIn('music', (api) => {
-      api.services.provide('music.tempo', { projectTempo: () => TEMPO });
-      api.services.provide('music.pitches', PITCHES);
-      api.services.provide('music.key', key);
+    makeServicePlugin('sound', { sound }),
+    makePlugin('drums', {
+      contents: {
+        start: (api) => {
+          const nameOf = (instrument: string) => `${instrument.replace('drums.', '')} drum`;
+          api.services.provide('drums.names', { nameOf });
+        },
+      },
     }),
-    standIn('sound', (api) => {
-      api.services.provide('sound', sound);
-    }),
-    standIn('drums', (api) => {
-      const nameOf = (instrument: string) => `${instrument.replace('drums.', '')} drum`;
-      api.services.provide('drums.names', { nameOf });
-    }),
-    standIn('logic'),
+    makePlugin('logic'),
   ];
 }
 
@@ -210,25 +202,22 @@ function startTool(
     read: () => PROJECT,
     apply: (step) => record.applied.push(step),
   };
-  const cameraStandIn = standIn('camera', (api) => {
-    if (camera !== undefined) api.services.provide('camera.stream', camera);
+  const cameraStandIn = makePlugin('camera', {
+    contents: {
+      start: (api) => {
+        if (camera !== undefined) api.services.provide('camera.stream', camera);
+      },
+    },
   });
-  return startPlugins({
-    catalog: [
+  return startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
       ...musicStandIns(record, key, setup),
       cameraStandIn,
     ],
-    chosen: [
-      info.name,
-      ...(camera === undefined ? [] : ['camera']),
-      ...(hasDrums ? ['drums'] : []),
-    ],
+    [info.name, ...(camera === undefined ? [] : ['camera']), ...(hasDrums ? ['drums'] : [])],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
 }
 
 /** Shows the Lego Scanner with its needs as stand-ins, the camera only when one is handed in, and drums unless `hasDrums` is false. `setup` is the blocks in its tool block's mouth. */

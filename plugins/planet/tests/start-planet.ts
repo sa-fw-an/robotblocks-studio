@@ -1,7 +1,8 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainValue } from '@rbs/plugin-api';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
 import { afterEach, vi } from 'vitest';
@@ -49,21 +50,7 @@ function serverCheckStandIn(check: ReturnType<typeof makeCheck>) {
     // Planet calls its routes itself, at the address the check gives.
     call: () => Promise.resolve({ isOk: false, error: 'no-answer' }),
   };
-  return standIn('server-check', 'server-check', service);
-}
-
-// A stand-in plugin that gives one service, so a test can start Planet beside it.
-function standIn(plugin: string, serviceName: string, service: object) {
-  const label = { name: plugin, version: 1, api: PLUGIN_API_VERSION, title: '' };
-  return {
-    info: { ...label, description: '', needs: [] },
-    load: () =>
-      Promise.resolve({
-        start: (api: PluginApi) => {
-          api.services.provide(serviceName, service);
-        },
-      }),
-  };
+  return makeServicePlugin('server-check', { 'server-check': service });
 }
 
 /** Stands in for the browser's locks, which every tab shares: one holder at a time, and the others get null. */
@@ -101,19 +88,18 @@ export async function startPlanet(
   vi.stubGlobal('indexedDB', makeFakeDraftsDb().indexedDB);
   stubLocks();
   const savePoints =
-    restore === undefined ? [] : [standIn('save-points', 'save-points.restore', restore)];
-  const kernel = await startPlugins({
-    catalog: [
+    restore === undefined
+      ? []
+      : [makeServicePlugin('save-points', { 'save-points.restore': restore })];
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
       serverCheckStandIn('read' in check ? check : makeCheck(check)),
       ...savePoints,
     ],
-    chosen: restore === undefined ? [info.name] : [info.name, 'save-points'],
-    base: { ...makeBaseStandIns(), findText: findEnglish, ...base },
-    reportError: (error) => {
-      throw error;
-    },
-  });
+    restore === undefined ? [info.name] : [info.name, 'save-points'],
+    { ...makeBaseStandIns(), findText: findEnglish, ...base },
+  );
   running.push(kernel);
   return kernel;
 }
