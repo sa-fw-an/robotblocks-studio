@@ -1,7 +1,7 @@
 import type { Project } from '@rbs/plugin-api';
 import { addMine, changeMine, newMine } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
-import { NO_ANSWER } from '../planet-request';
+import { NO_ANSWER, NOT_FOUND } from '../planet-request';
 import {
   changeDetails,
   deleteProject,
@@ -119,7 +119,8 @@ export async function changeDetailsTask(parts: TaskParts, details: Details, targ
 export async function deleteTask(parts: TaskParts, target: MyProject) {
   return withOwned(parts, target, async (owned) => {
     const answer = await deleteProject(parts.server, owned);
-    if (!answer.isOk) return answer.problem;
+    // Not found means it is deleted already, like after an answer that got lost on its way.
+    if (!answer.isOk && answer.problem !== NOT_FOUND) return answer.problem;
     await forgetProject(parts, target.repoName);
     return 'done.deleted';
   });

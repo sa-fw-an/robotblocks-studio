@@ -161,6 +161,13 @@ function DetailsForm({ planet, dialog, ask }: OwnProps<'details'>): ReactNode {
         ask(null);
         planet.changeDetails(details, dialog.target);
       }}
+      signIn={() => {
+        ask(null);
+        planet.state.askToSignIn(() => {
+          ask(dialog);
+          return Promise.resolve('done.signedIn');
+        });
+      }}
       cancel={() => {
         ask(null);
       }}

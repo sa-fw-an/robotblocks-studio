@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "Supprimer ce projet de Planète ?",
-    "body": "« {title} » et tous ses moments enregistrés disparaissent de Planète pour toujours, et son lien ne marche plus. Les remix des autres restent. Une copie sur cet appareil reste aussi.",
+    "body": "« {title} » et tous ses moments enregistrés disparaissent de Planète pour toujours, et son lien ne marche plus. Les remix des autres restent. Une copie sur cet appareil reste aussi. Les moments en attente d'envoi sont supprimés aussi.",
     "confirm": "Supprimer",
     "cancel": "Garder"
   },

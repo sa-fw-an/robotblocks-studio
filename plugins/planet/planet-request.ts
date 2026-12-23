@@ -44,6 +44,9 @@ export type PlanetCall = {
 /** The text key for a task that needs the person to sign in first, or again. */
 export const SIGN_IN = 'problems.signIn';
 
+/** The text key for a project that is not on Planet, or not any more. */
+export const NOT_FOUND = 'problems.notFound';
+
 /** The text key for when the server or this computer's network does not answer. */
 export const NO_ANSWER = 'problems.noAnswer';
 
@@ -60,12 +63,7 @@ export function isWithoutPlanet(problem: string): boolean {
 }
 
 // The save or its project is what is wrong, so the same call can't go well later.
-const LASTING_PROBLEMS = [
-  'problems.badInput',
-  'problems.wrongKey',
-  'problems.notFound',
-  'problems.tooBig',
-];
+const LASTING_PROBLEMS = ['problems.badInput', 'problems.wrongKey', NOT_FOUND, 'problems.tooBig'];
 
 /** True when the server refused a call in a way that sending it again would not help. */
 export function isRefusedForGood(problem: string): boolean {

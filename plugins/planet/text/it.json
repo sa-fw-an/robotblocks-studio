@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "Eliminare questo progetto dal Pianeta?",
-    "body": "“{title}” e tutti i suoi momenti salvati spariscono dal Pianeta per sempre, e il suo link smette di funzionare. I remix degli altri restano. Resta anche una copia su questo dispositivo.",
+    "body": "“{title}” e tutti i suoi momenti salvati spariscono dal Pianeta per sempre, e il suo link smette di funzionare. I remix degli altri restano. Resta anche una copia su questo dispositivo. Si eliminano anche i momenti in attesa di invio.",
     "confirm": "Elimina",
     "cancel": "Tienilo"
   },

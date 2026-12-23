@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "Excluir este projeto do Planeta?",
-    "body": "“{title}” e todos os seus momentos salvos saem do Planeta para sempre, e o link para de funcionar. Os remixes de outras pessoas ficam. Uma cópia neste aparelho também fica.",
+    "body": "“{title}” e todos os seus momentos salvos saem do Planeta para sempre, e o link para de funcionar. Os remixes de outras pessoas ficam. Uma cópia neste aparelho também fica. Os momentos que esperam para ser enviados também são apagados.",
     "confirm": "Excluir",
     "cancel": "Manter"
   },

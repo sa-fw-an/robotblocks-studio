@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "Delete this project from Planet?",
-    "body": "“{title}” and every moment saved of it go from Planet for good, and its link stops working. Remixes others made stay. A copy open or saved on this device stays too.",
+    "body": "“{title}” and every moment saved of it go from Planet for good, and its link stops working. Remixes others made stay. A copy open or saved on this device stays too. Moments still waiting to be sent are deleted too.",
     "confirm": "Delete",
     "cancel": "Keep it"
   },

@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "¿Eliminar este proyecto de Planeta?",
-    "body": "«{title}» y todos sus momentos guardados se borran de Planeta para siempre, y su enlace deja de funcionar. Las remezclas de otras personas se quedan. Una copia en este dispositivo también se queda.",
+    "body": "«{title}» y todos sus momentos guardados se borran de Planeta para siempre, y su enlace deja de funcionar. Las remezclas de otras personas se quedan. Una copia en este dispositivo también se queda. Los momentos que esperan ser enviados también se borran.",
     "confirm": "Eliminar",
     "cancel": "Conservar"
   },

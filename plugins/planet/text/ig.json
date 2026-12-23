@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "Hichapụ ọrụ a na Planet?",
-    "body": "“{title}” na oge ya niile echekwara ga-apụ na Planet kpamkpam, njikọ ya agaghịkwa arụ ọrụ. Remix ndị ọzọ mere ga-anọgide. Nke dị na ngwaọrụ a ga-anọgidekwa.",
+    "body": "“{title}” na oge ya niile echekwara ga-apụ na Planet kpamkpam, njikọ ya agaghịkwa arụ ọrụ. Remix ndị ọzọ mere ga-anọgide. Nke dị na ngwaọrụ a ga-anọgidekwa. A ga-ehichapụkwa oge ndị ka na-eche izipu.",
     "confirm": "Hichapụ",
     "cancel": "Debe ya"
   },
