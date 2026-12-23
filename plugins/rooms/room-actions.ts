@@ -161,13 +161,23 @@ export async function joinRoom(state: RoomState, room: string, name: string): Pr
   else await enter(state, taken.seat, name, shared);
 }
 
+// The open project's id. Undefined while the app is still starting: plugins start before there is a project to read.
+function findOpenProject({ api }: RoomState): string | undefined {
+  try {
+    return api.program.read().id;
+  } catch {
+    // `program.opened` comes once there is one, and asks again.
+    return undefined;
+  }
+}
+
 // The room this tab was in, when it can go back to it now.
 async function findRoomToGoBackTo(state: RoomState): Promise<RememberedRoom | undefined> {
   const remembered = readRememberedRoom();
   if (remembered === undefined) return undefined;
   const check = await state.server.checkFeature('rooms');
   // The server or the project may not be ready yet: this is asked again when either one is.
-  if (!check.isOn || state.api.program.read().id !== remembered.project) return undefined;
+  if (!check.isOn || findOpenProject(state) !== remembered.project) return undefined;
   if (await holdSeat(remembered)) return remembered;
   // This tab is a copy of one that is still in the room.
   forgetRoom();
