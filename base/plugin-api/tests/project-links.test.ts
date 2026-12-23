@@ -20,11 +20,12 @@ test('listChain follows next from the first block to the last', () => {
 });
 
 test('listBlocksFrom gives the blocks in a mouth before the block below', () => {
-  const project = makeProject({
+  const blocks = {
     b1: { name: 'test.repeat', inside: { do: 'b2' }, next: 'b3' },
     b2: { name: 'test.say' },
     b3: { name: 'test.wait' },
-  });
+  };
+  const project: Project = { ...EMPTY_PROJECT, blocks };
 
   const names = listBlocksFrom(project, 'b1').map(({ block }) => block.name);
 
