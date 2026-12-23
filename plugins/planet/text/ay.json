@@ -86,7 +86,7 @@
     "track": "Proyectoj arkaña…",
     "openHere": "Jichhax jist'aratawa",
     "shown": "Planetana",
-    "hidden": "Jumakiwa",
+    "hidden": "Imantata",
     "waiting": "Internetar mantañ suyaski",
     "open": "Jist'araña",
     "search": "Proyectonakajan thaqaña",
@@ -112,6 +112,7 @@
     "waitingNote": "Akan waqaychat {count} mayachañ suyapxi. {room} juk'ampiw suyapxaspa.",
     "share": "Planetan apakipaña…",
     "hide": "Planetat imantaña",
+    "hideNote": "Imantatäkchisa, enlaceniñanakax jist'arapkaspawa.",
     "branch": "Mä rama luraña…",
     "duplicate": "Pä kutiyaña",
     "offer": "Mayjt'awinakaj churaña…",
@@ -122,7 +123,8 @@
     "title": "Jumar churat mayjt'awinaka",
     "none": "Janiw khitis mayjt'awinak churkiti.",
     "by": "{maker} ukat, {when}",
-    "open": "Jist'araña"
+    "open": "Jist'araña",
+    "close": "Janiw saña"
   },
   "trackDialog": {
     "title": "Proyectoj arkaña",
@@ -222,7 +224,7 @@
     "tracked": "Arkañax qalltawayi. Waqaychkta uka sapa pachax waqaychatawa.",
     "trackWaiting": "Internetat anqäxanktawa. Internetar kutt'ankasin arkañax qalltani.",
     "shared": "Planetan apakipatawa.",
-    "hidden": "Imantatawa. Jumakiw jikxatasma.",
+    "hidden": "Imantatawa. Enlaceniñanakax wali jist'arapkaspawa.",
     "reported": "Yatiyatawa. Yuspagara.",
     "downloaded": "Apaqatawa.",
     "momentSaved": "Pachax waqaychatawa. Pachan sarañankiwa.",
@@ -231,7 +233,8 @@
     "wentBack": "Uka pacharuw kutt'awayta. Paskayax mayjt'awinakam kutt'ayaniwa.",
     "cleared": "Mayjt'awinakamax paskatawa. Paskayax kutt'ayaniwa.",
     "branched": "Rama luratawa.",
-    "offered": "Mayjt'awinakamax churatawa. Luririx katuqaspawa."
+    "offered": "Mayjt'awinakamax churatawa. Luririx katuqaspawa.",
+    "offerClosed": "Uka mayjt'äwix janiw katuqatäkiti."
   },
   "problems": {
     "off": "Aka servidorax jan Planetampiw irnaqaski.",

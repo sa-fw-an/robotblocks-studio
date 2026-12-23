@@ -86,7 +86,7 @@
     "track": "Track my project…",
     "openHere": "Open now",
     "shown": "On Planet",
-    "hidden": "Only you",
+    "hidden": "Hidden",
     "waiting": "Waits to go online",
     "open": "Open",
     "search": "Find in my projects",
@@ -112,6 +112,7 @@
     "waitingNote": "{count} saved here wait to sync. {room} more can wait.",
     "share": "Share on Planet…",
     "hide": "Hide from Planet",
+    "hideNote": "Even hidden, anyone with the link can open it.",
     "branch": "Make a branch…",
     "duplicate": "Duplicate",
     "offer": "Offer my changes…",
@@ -122,7 +123,8 @@
     "title": "Changes offered to you",
     "none": "No one has offered changes yet.",
     "by": "From {maker}, {when}",
-    "open": "Open"
+    "open": "Open",
+    "close": "Turn down"
   },
   "trackDialog": {
     "title": "Track my project",
@@ -222,7 +224,7 @@
     "tracked": "Tracking started. Every moment you save is kept.",
     "trackWaiting": "You are offline. Tracking starts when you are back online.",
     "shared": "Shared on Planet.",
-    "hidden": "Hidden. Only you can find it.",
+    "hidden": "Hidden. Anyone with the link can still open it.",
     "reported": "Reported. Thank you.",
     "downloaded": "Downloaded.",
     "momentSaved": "Moment saved. It is in Time travel.",
@@ -231,7 +233,8 @@
     "wentBack": "Went back to that moment. Undo brings your changes back.",
     "cleared": "Your changes are undone. Undo brings them back.",
     "branched": "Branch made.",
-    "offered": "Your changes are offered. Its maker can take them."
+    "offered": "Your changes are offered. Its maker can take them.",
+    "offerClosed": "Offer turned down."
   },
   "problems": {
     "off": "This server runs without Planet.",

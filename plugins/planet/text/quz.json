@@ -86,7 +86,7 @@
     "track": "Proyectoyta qatipay…",
     "openHere": "Kunan kichariy",
     "shown": "Planetapi",
-    "hidden": "Qamllapaq",
+    "hidden": "Pakasqa",
     "waiting": "Internetman rinanpaq suyashan",
     "open": "Kichay",
     "search": "Mis proyectos nisqapi maskay",
@@ -112,6 +112,7 @@
     "waitingNote": "Kaypi waqaychasqa {count} kuskachanapaq suyashanku. {room} aswanraq suyayta atinku.",
     "share": "Planetapi rakinakuy…",
     "hide": "Planetamanta pakay",
+    "hideNote": "Pakasqa kaqtinpas, t'inkiyuqkunaqa kichayta atinkum.",
     "branch": "Huk k’allmata ruway…",
     "duplicate": "Iskay kuti ruway",
     "offer": "T’ikrasqaykunata haywariy…",
@@ -122,7 +123,8 @@
     "title": "Qamman haywarisqa t’ikraykuna",
     "none": "Manaraq pipas t’ikraykunata haywarinchu.",
     "by": "{maker} nisqamanta, {when}",
-    "open": "Kichay"
+    "open": "Kichay",
+    "close": "Mana chaskiy"
   },
   "trackDialog": {
     "title": "Proyectoyta qatipay",
@@ -222,7 +224,7 @@
     "tracked": "Qatipayqa qallarirqanmi. Waqaychasqayki sapa pachaqa hap’isqam.",
     "trackWaiting": "Mana internetpichu kashanki. Qatipayqa internetman kutimuptiyki qallarinqa.",
     "shared": "Planetapi rakinakusqa.",
-    "hidden": "Pakasqa. Qamllam tariyta atinki.",
+    "hidden": "Pakasqa. T'inkiyuqkunaqa kichayta atinkuraqmi.",
     "reported": "Willasqa. Sulpayki.",
     "downloaded": "Uraykachisqa.",
     "momentSaved": "Pacha waqaychasqa. Pachapi puriy nisqapim kashan.",
@@ -231,7 +233,8 @@
     "wentBack": "Chay pachaman kutirqan. Paskayqa t’ikrasqaykikunata kutichimun.",
     "cleared": "T’ikrasqaykikunaqa paskasqam. Paskayqa kutichimun.",
     "branched": "K’allma ruwasqa.",
-    "offered": "T’ikrasqaykikunaqa haywarisqam. Ruwaqnin hap’iyta atin."
+    "offered": "T’ikrasqaykikunaqa haywarisqam. Ruwaqnin hap’iyta atin.",
+    "offerClosed": "Haywarisqa t'ikrayqa mana chaskisqachu."
   },
   "problems": {
     "off": "Kay servidorqa mana Planetayuqmi.",

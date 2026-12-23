@@ -51,6 +51,17 @@ export async function offerChanges(
   return checked(answer, () => true);
 }
 
+/** Turns down a change someone offered to a project of mine. Its maker keeps their remix. */
+export async function closeOffer(
+  server: ServerCheckService,
+  mine: Owned,
+  number: number,
+): Promise<Answer<true>> {
+  const body = { repoName: mine.repoName, key: mine.ownerKey, number };
+  const answer = await askPlanet(server, { path: '/closePR', method: 'POST', body });
+  return checked(answer, () => true);
+}
+
 /** The changes others offered to a project and that wait for its owner. */
 export async function fetchOffers(
   server: ServerCheckService,

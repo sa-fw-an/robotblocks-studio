@@ -1,7 +1,7 @@
 import type { MyProject } from '../planet-memory';
 import type { Offer } from '../read-versions';
 import { saveToText, textToSave } from '../save-text';
-import { makeBranch, offerChanges } from '../version-calls';
+import { closeOffer, makeBranch, offerChanges } from '../version-calls';
 import { ownedOf } from './project-tasks';
 import { openSaveFile } from './task-parts';
 import type { TaskParts } from './task-parts';
@@ -38,4 +38,12 @@ export async function offerTask(parts: TaskParts, target: MyProject) {
 export async function openOfferTask({ api }: TaskParts, offer: Offer) {
   const problem = await openSaveFile(api, textToSave(offer.save), offer.title);
   return problem ?? 'done.opened';
+}
+
+/** Turns down a change someone offered to a project of mine. */
+export async function closeOfferTask(parts: TaskParts, target: MyProject, offer: Offer) {
+  const owned = ownedOf(target);
+  if (owned === undefined) return 'problems.stillWaiting';
+  const answer = await closeOffer(parts.server, owned, offer.number);
+  return answer.isOk ? 'done.offerClosed' : answer.problem;
 }

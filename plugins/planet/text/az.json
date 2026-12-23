@@ -86,7 +86,7 @@
     "track": "Layihəmi izlə…",
     "openHere": "İndi aç",
     "shown": "Planetdə",
-    "hidden": "Yalnız sən",
+    "hidden": "Gizlədilib",
     "waiting": "Onlayn olmağı gözləyir",
     "open": "Aç",
     "search": "Layihələrimdə tap",
@@ -112,6 +112,7 @@
     "waitingNote": "Burada saxlananlardan {count} ədədi sinxronlaşmanı gözləyir. Daha {room} ədədi gözləyə bilər.",
     "share": "Planetdə paylaş…",
     "hide": "Planetdən gizlət",
+    "hideNote": "Gizli olsa belə, keçidi olan hər kəs onu aça bilər.",
     "branch": "Budaq yarat…",
     "duplicate": "Nüsxəsini yarat",
     "offer": "Dəyişikliklərimi təklif et…",
@@ -122,7 +123,8 @@
     "title": "Sənə təklif olunan dəyişikliklər",
     "none": "Hələ heç kim dəyişiklik təklif etməyib.",
     "by": "{maker} göndərib, {when}",
-    "open": "Aç"
+    "open": "Aç",
+    "close": "Rədd et"
   },
   "trackDialog": {
     "title": "Layihəmi izlə",
@@ -222,7 +224,7 @@
     "tracked": "İzləmə başladı. Yadda saxladığın hər an saxlanılır.",
     "trackWaiting": "Sən oflaynsan. İzləmə onlayn olanda başlayacaq.",
     "shared": "Planetdə paylaşıldı.",
-    "hidden": "Gizlədildi. Onu yalnız sən tapa bilərsən.",
+    "hidden": "Gizlədildi. Keçidi olan hər kəs onu yenə aça bilər.",
     "reported": "Şikayət edildi. Təşəkkür edirik.",
     "downloaded": "Endirildi.",
     "momentSaved": "An yadda saxlanıldı. O, Zamanda səyahət bölməsindədir.",
@@ -231,7 +233,8 @@
     "wentBack": "Həmin ana geri qayıdıldı. Geri al dəyişikliklərini qaytarır.",
     "cleared": "Dəyişikliklərin geri alındı. Geri al onları qaytarır.",
     "branched": "Budaq yaradıldı.",
-    "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər."
+    "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər.",
+    "offerClosed": "Təklif rədd edildi."
   },
   "problems": {
     "off": "Bu server Planetsiz işləyir.",
