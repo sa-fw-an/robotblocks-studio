@@ -76,6 +76,18 @@ If `run` waits or runs a mouth, write it as a generator (`*run`) and call each w
 A holder lists its mouths with `mouths: ['do']`. Return what `runMouth` gives back, so `stop` and `return` inside it still work.
 
 A value can have one mouth too, always `mouths: ['do']`, to measure the blocks inside it, like `music.note-count-inside`.
+Run it in a rehearsal: `ctx.rehearse` runs the blocks at once on a copy of the thread, then throws the copy away. Nothing in it is heard, drawn, sent or kept. You get back what your function returns:
+
+```ts
+run: (ctx) =>
+  ctx.rehearse(function* (trial) {
+    const start = trial.now();
+    yield* trial.runMouth('do');
+    return trial.now() - start;
+  }),
+```
+
+Inside it, use `trial`, not `ctx`: `ctx` still belongs to the real thread.
 
 ## 5. What `ctx` gives you
 
@@ -85,6 +97,7 @@ A value can have one mouth too, always `mouths: ['do']`, to measure the blocks i
 | the thread's run time | `ctx.now()` |
 | a random number | `ctx.random()` |
 | run a mouth | `yield* ctx.runMouth('do')` |
+| measure a mouth without playing it | `ctx.rehearse(function* (trial) { … })` |
 | your plugin's memory for this thread | `ctx.memory(memory)` |
 | another plugin's service | `ctx.service<StageService>('stage')` |
 | send a message | `ctx.send('wiggle.paused', data)` |

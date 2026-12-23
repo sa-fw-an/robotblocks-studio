@@ -13,6 +13,7 @@ It may import only the layers below it: the Plugin API, the Kernel and the Progr
 - Turns a block's error into a red block, and stops only that thread.
 - Works out each slot to what its type promises. A number or fraction slot fails with `needsNumber` for words, Infinity and NaN.
 - Stops a stack run inside another (`ctx.runStack`) more than 100 deep with a `tooDeep` error. `ctx.stackDepth` says how deep a block runs, and `ctx.isLastBlockOf` lets a plugin see that a block ends such a stack, so a call there can take that stack's place instead of going deeper.
+- Runs blocks in a rehearsal (`ctx.rehearse`), so a Value can measure the blocks in its mouth: at once, on a copy of the thread's memory and the shared memory, with no messages, highlights or edit steps. The engine says it is rendering meanwhile, so plugins record what they would book, and the engine throws that away. Blocks that never finish fail with `neverEnds`.
 - Runs a project headless (no screen, no waiting) for exports and tests.
 
 ## Main files
@@ -23,6 +24,7 @@ It may import only the layers below it: the Plugin API, the Kernel and the Progr
 | `scheduler.ts` | picks which thread runs next |
 | `block-runner.ts` | runs the blocks of one thread |
 | `block-ctx.ts` | makes the `ctx` a block's `run` gets |
+| `rehearse.ts` | runs blocks on a copy of a thread, to measure them |
 | `clock.ts` | the clock it is handed; tests use `createTestClock` |
 | `live-run.ts` | a run in the app: pause, resume, step, slow |
 | `headless.ts` | `runHeadless`: a run with no screen and no waiting |

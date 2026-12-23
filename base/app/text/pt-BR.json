@@ -743,6 +743,7 @@
     "errors": {
       "pluginBug": "Algo deu errado dentro deste bloco.",
       "tooDeep": "Ações demais uma dentro da outra.",
+      "neverEnds": "Os blocos de dentro nunca terminam.",
       "tooManyThreads": "Sequências demais estão rodando ao mesmo tempo.",
       "missingPlugin": "Este bloco precisa de um plugin que está desligado.",
       "needsNumber": "Isto precisa de um número, mas recebeu {value}.",

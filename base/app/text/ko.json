@@ -743,6 +743,7 @@
     "errors": {
       "pluginBug": "이 블록 안에서 문제가 생겼어요.",
       "tooDeep": "서로 안에 들어간 행동이 너무 많아요.",
+      "neverEnds": "안에 있는 블록이 끝나지 않아요.",
       "tooManyThreads": "한꺼번에 실행 중인 묶음이 너무 많아요.",
       "missingPlugin": "이 블록에는 꺼져 있는 플러그인이 필요해요.",
       "needsNumber": "여기에는 숫자가 필요한데 {value}이(가) 들어왔어요.",
