@@ -29,7 +29,7 @@ The app keeps one connection open to the server at `GET /events`, an event strea
 
 - It follows the same CORS rules as every route.
 - It is one long call, so the rate limits do not count its pings.
-- One caller may hold at most 20 open at once (`MOST_OPEN_CONNECTIONS`), counted by `callerGroup`; the 21st gets 429. That is plenty for many tabs, and stops a broken page from piling them up. Each browser tab has its own connection.
+- One caller may hold at most 300 open at once (`MOST_OPEN_CONNECTIONS`), counted by `callerGroup`; the 301st gets 429. A school often shares one address, so that fits a few classes, and it still stops a broken page from piling them up. Each browser tab has its own connection.
 - A connection that closes, like a tab that shuts, is cleaned up at once.
 
 ## Settings
