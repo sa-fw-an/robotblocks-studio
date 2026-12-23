@@ -92,6 +92,7 @@ function saveWhenPageHides(save: () => Promise<void>): void {
 /** Starts autosave: 1 s after the last change, at least every 5 s while changes go on, and when the tab is hidden. */
 export function startAutosave(parts: AutosaveParts): Autosave {
   const saveStates = makeSaveStates();
+  const saveInBackground = () => unlessDiskFull(flush());
   const timers = makeSaveTimers(saveInBackground);
   let changeCount = 0;
   let storedChangeCount = 0;
@@ -119,10 +120,6 @@ export function startAutosave(parts: AutosaveParts): Autosave {
   // A change counts as stored only once its write has worked, so a failed or unfinished save is written again.
   async function flush(): Promise<void> {
     if (storedChangeCount !== changeCount) await saveNow();
-  }
-
-  function saveInBackground(): Promise<void> {
-    return unlessDiskFull(flush());
   }
 
   // Only edits are saved: opening or renaming a project must not change its last-changed time.
