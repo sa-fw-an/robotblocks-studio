@@ -12,7 +12,6 @@ const BOT = { name: 'Planet Bot', email: 'planet-bot@users.noreply.github.com' }
 /** What a fork with history gives back: its repo, its save and its description. */
 export type ForkWithHistory = {
   repoName: string;
-  success: boolean;
   projectData: unknown;
   description: string;
 };
@@ -58,7 +57,7 @@ export async function forkWithHistory(
       host.noteSize(repoName);
       const projectData = readJsonFile(join(folder, 'projectData.json'), {});
       const description = await host.getDescription(originalRepo);
-      return { repoName, success: true, projectData, description };
+      return { repoName, projectData, description };
     });
   } finally {
     rmSync(folder, { recursive: true, force: true });
