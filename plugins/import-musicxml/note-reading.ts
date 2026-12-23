@@ -14,16 +14,18 @@ type DrumSound = { key: number; drum: string };
 const MIDDLE_OCTAVE = 4;
 const NO_TIME = makeFraction(0, 1);
 // The bottom of each written note `<type>`'s length in whole notes, like 8 for an eighth note.
-const TYPE_BOTTOMS: Record<string, number> = {
-  whole: 1,
-  half: 2,
-  quarter: 4,
-  eighth: 8,
-  '16th': 16,
-  '32nd': 32,
-  '64th': 64,
-  '128th': 128,
-};
+const TYPE_BOTTOMS = new Map([
+  ['whole', 1],
+  ['half', 2],
+  ['quarter', 4],
+  ['eighth', 8],
+  ['16th', 16],
+  ['32nd', 32],
+  ['64th', 64],
+  ['128th', 128],
+]);
+// Music writes at most a few dots; more is a broken file.
+const MOST_DOTS = 4;
 
 // `<tie>` says how the note sounds; `<tied>` only how it is drawn, but some files write only that.
 function isTiedOn(note: Element): boolean {
@@ -85,9 +87,9 @@ function noteSound(reading: PartReading, note: Element): NoteSound | undefined {
 
 // A written `<type>` and its dots, like a dotted eighth's 3/16, or undefined when the note gives no type.
 function writtenLength(note: Element): Fraction | undefined {
-  const bottom = TYPE_BOTTOMS[childText(note, 'type')];
+  const bottom = TYPE_BOTTOMS.get(childText(note, 'type'));
   if (bottom === undefined) return undefined;
-  const dots = childrenNamed(note, 'dot').length;
+  const dots = Math.min(childrenNamed(note, 'dot').length, MOST_DOTS);
   return makeFraction(2 ** (dots + 1) - 1, bottom * 2 ** dots);
 }
 
