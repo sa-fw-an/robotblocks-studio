@@ -53,6 +53,14 @@ test('for a tracked project, the menu says so and offers Save this moment and Ti
   expect(screen.getByRole('menuitem', { name: 'Time travel' })).toBeTruthy();
 });
 
+test('a title with dollar signs shows as it was typed', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, title: 'Ca$$h' }] });
+  fakeServer({});
+  await showPlanet({ shown: 'menu' });
+
+  expect(screen.getByText('My project: Ca$$h')).toBeTruthy();
+});
+
 test('the Planet menu has one item for Explore, not a second one that leads to the same place', async () => {
   fakeServer({});
   await showPlanet({ shown: 'menu' });

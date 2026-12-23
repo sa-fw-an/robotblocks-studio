@@ -39,7 +39,10 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
           planet.state.showTimeTravel(mine.repoName);
         }}
       >
-        <ProjectPicture src={picture} alt={find('card.pictureAlt').replace('{title}', mine.title)}>
+        <ProjectPicture
+          src={picture}
+          alt={find('card.pictureAlt').replace('{title}', () => mine.title)}
+        >
           {isWaiting(mine) ? (
             <NoBlocks />
           ) : (

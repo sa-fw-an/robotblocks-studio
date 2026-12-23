@@ -53,8 +53,8 @@ function ListNote({ planet, query, search }: FiltersProps): ReactNode {
   const find = (key: string) => planet.api.text.find(`find.${key}`);
   const isSearch = query.text.trim() !== '';
   const words = isSearch
-    ? find('searching').replace('{words}', query.text)
-    : find('byMaker').replace('{maker}', query.maker);
+    ? find('searching').replace('{words}', () => query.text)
+    : find('byMaker').replace('{maker}', () => query.maker);
   return (
     <div className="planet-filters">
       <h3 className="planet-search-note">{words}</h3>

@@ -16,7 +16,7 @@ type ProjectCardProps = {
 /** Who made a project, or "by someone" when nobody gave a name. */
 function makerLine(planet: Planet, maker: string): string {
   if (maker === '' || maker === 'anonymous') return planet.api.text.find('card.noMaker');
-  return planet.api.text.find('card.by').replace('{maker}', maker);
+  return planet.api.text.find('card.by').replace('{maker}', () => maker);
 }
 
 /** Who made a project. With an account, it is a button that shows their projects. */
@@ -28,7 +28,7 @@ export function MakerLine({ planet, project, showMaker }: Omit<ProjectCardProps,
     <button
       type="button"
       className="planet-link"
-      aria-label={planet.api.text.find('find.byMaker').replace('{maker}', maker)}
+      aria-label={planet.api.text.find('find.byMaker').replace('{maker}', () => maker)}
       onClick={() => {
         showMaker(maker);
       }}
@@ -46,7 +46,10 @@ export function ProjectCard({ planet, project, show, showMaker }: ProjectCardPro
   return (
     <li className="planet-card is-shared">
       <button type="button" className="planet-card-open" onClick={show}>
-        <ProjectPicture src={picture} alt={find('pictureAlt').replace('{title}', project.title)}>
+        <ProjectPicture
+          src={picture}
+          alt={find('pictureAlt').replace('{title}', () => project.title)}
+        >
           <ProjectBlocks parts={planet.parts} repoName={project.repoName} />
         </ProjectPicture>
         <span className="planet-card-body">
