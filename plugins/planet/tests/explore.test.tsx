@@ -86,6 +86,28 @@ test('the viewer shows the project up close, with Remix as its main action', asy
   expect(within(viewer).getByRole('button', { name: 'Remix' }).className).toContain('is-primary');
 });
 
+test('leaving My projects goes back to every page of Explore, not only the last one', async () => {
+  const page = (number: number) => ({
+    data: [{ ...ROW, repoName: `song-${String(number)}`, projectName: `Song ${String(number)}` }],
+    meta: { page: number, totalPages: 2 },
+  });
+  fakeServer({ ...LIST, '/allRepos': page(1), '/commitHistory': [] });
+  const fetchFirst = globalThis.fetch;
+  vi.stubGlobal('fetch', (url: string, options?: RequestInit) =>
+    url.includes('/allRepos?page=2')
+      ? Promise.resolve(Response.json(page(2)))
+      : fetchFirst(url, options),
+  );
+  await showPlanet();
+  fireEvent.click(await screen.findByRole('button', { name: 'Show more' }));
+  await screen.findByRole('button', { name: /Song 2/ });
+
+  fireEvent.click(screen.getByRole('button', { name: 'My projects' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Explore' }));
+
+  expect(await screen.findByRole('button', { name: /Song 1/ })).toBeTruthy();
+});
+
 test('the viewer has one way back to the list, All projects, and it closes the viewer', async () => {
   fakeServer(LIST);
   await showPlanet();

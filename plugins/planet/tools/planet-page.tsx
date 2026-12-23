@@ -61,7 +61,7 @@ function SearchBox({
       className="planet-search"
       onSubmit={(event) => {
         event.preventDefault();
-        search({ ...query, text: typed, page: 1 });
+        search({ ...query, text: typed });
       }}
     >
       <Icon name="search" />
