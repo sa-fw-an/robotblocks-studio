@@ -1,5 +1,5 @@
-import { nameKey } from '@rbs/plugin-api';
-import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
+import { listBlocksFrom, nameKey } from '@rbs/plugin-api';
+import type { BlockId, Project } from '@rbs/plugin-api';
 
 /** One stack in the map: its top block, its name, and whether it is an action others call by name. */
 export type MapNode = { top: BlockId; name: string; isAction: boolean };
@@ -12,20 +12,6 @@ export type CodeMap = { nodes: MapNode[]; calls: MapCall[]; dynamicCallers: Bloc
 
 const ACTION = 'logic.action';
 const CALLS = new Set(['logic.do', 'logic.calc']);
-
-// Every block of a stack, from its top: the chain below it and every chain inside, like the engine runs them.
-function listStackBlocks(project: Project, top: BlockId): ProjectBlock[] {
-  const found: ProjectBlock[] = [];
-  const waiting: BlockId[] = [top];
-  for (let id = waiting.pop(); id !== undefined; id = waiting.pop()) {
-    const block = project.blocks[id];
-    if (block === undefined) continue;
-    found.push(block);
-    if (block.next !== undefined) waiting.push(block.next);
-    waiting.push(...Object.values(block.inside ?? {}));
-  }
-  return found;
-}
 
 function nodeOf(project: Project, top: BlockId): MapNode {
   const block = project.blocks[top];
@@ -44,7 +30,7 @@ export function readCodeMap(project: Project): CodeMap {
   const calls: MapCall[] = [];
   const dynamicCallers: BlockId[] = [];
   for (const node of nodes) {
-    for (const block of listStackBlocks(project, node.top)) {
+    for (const { block } of listBlocksFrom(project, node.top)) {
       if (!CALLS.has(block.name)) continue;
       const name = block.slots?.name;
       if (typeof name !== 'string') {
