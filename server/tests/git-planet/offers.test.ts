@@ -119,23 +119,27 @@ test('a project takes only so many branches, each with a plain name', async () =
 
 test('only two copies with every version are made at once, and the rest are told to try again', async () => {
   const { address, mine } = await startWithRemix('copied-song');
-  let atOnce = 0;
-  let mostAtOnce = 0;
+  // The copies that got a turn wait until three others are refused, however slow the computer is.
+  let letThemGo = () => {};
+  const threeRefused = new Promise<void>((resolve) => {
+    letThemGo = resolve;
+  });
   const createRepo = githubLocal.createRepo.bind(githubLocal);
   vi.spyOn(githubLocal, 'createRepo').mockImplementation(async (name, description) => {
-    atOnce += 1;
-    mostAtOnce = Math.max(mostAtOnce, atOnce);
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    atOnce -= 1;
+    await threeRefused;
     return createRepo(name, description);
   });
+  let refused = 0;
+  const copy = async () => {
+    const { status } = await post(address, '/forkHistory', { sourceRepo: mine.repoName });
+    if (status === 503) refused += 1;
+    if (refused === 3) letThemGo();
+    return status;
+  };
 
-  const copies = await Promise.all(
-    Array.from({ length: 5 }, () => post(address, '/forkHistory', { sourceRepo: mine.repoName })),
-  );
+  const statuses = await Promise.all(Array.from({ length: 5 }, copy));
 
-  expect(copies.map(({ status }) => status).sort()).toEqual([200, 200, 503, 503, 503]);
-  expect(mostAtOnce).toBe(2);
+  expect(statuses.sort()).toEqual([200, 200, 503, 503, 503]);
 });
 
 test('an offer says the title its remix was given, and none while it has only its first name', async () => {
