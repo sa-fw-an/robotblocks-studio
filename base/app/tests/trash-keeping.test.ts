@@ -123,3 +123,26 @@ test('the trash keeps the last 100 deletes, and the oldest drops off', async () 
   expect(items[0]?.top).toBe('b100');
   expect(items.at(-1)?.top).toBe('b1');
 });
+
+test('a delete of more than 100 stacks is all still in the trash after a reload', async () => {
+  const started = await startWithTrash();
+  const items = [...Array(120).keys()].map((number) => trashItem(`b${String(number)}`));
+
+  putInTrash(started.trash, ...items);
+
+  await vi.waitFor(async () => {
+    expect(await trashAfterReload(started)).toHaveLength(120);
+  });
+});
+
+// The trash is written again each time its list is a new one.
+test('an undo that moves nothing in or out of the trash leaves its list as it is', async () => {
+  const started = await startWithTrash();
+  started.program.apply(addSwim('b1'));
+  const { items } = started.trash.getState();
+
+  started.program.undo();
+  await loaded(started.trash);
+
+  expect(started.trash.getState().items).toBe(items);
+});
