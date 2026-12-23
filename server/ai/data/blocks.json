@@ -4715,7 +4715,7 @@
       }
     ],
     "mouths": [],
-    "help": "Moves the stack with this id to x and y in the workspace."
+    "help": "Moves the block with this id, and the blocks below it, to x and y in the workspace, as its own stack."
   },
   {
     "name": "program-blocks.run-block",

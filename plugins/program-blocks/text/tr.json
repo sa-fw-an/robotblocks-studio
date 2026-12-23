@@ -9,8 +9,7 @@
     "unknownBlock": "Blok yap, '{name}' adını tanımıyor. note, tempo, silence, start ya da turtle.forward gibi bir bloğun tam adını kullan.",
     "notLoose": "'{block}' bloğunun kendi kümesinin en üstünde olması gerekir.",
     "insideItself": "Bir küme kendi içine bağlanamaz.",
-    "placeTaken": "'{block}' bloğunun orada zaten bir bloğu var.",
-    "pluggedBlock": "'{block}' bloğu bir yuvaya takılı, bu yüzden tek başına silinemez."
+    "placeTaken": "'{block}' bloğunun orada zaten bir bloğu var."
   },
   "make-block": {
     "label": "blok yap",
@@ -47,7 +46,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Bu kimliğe sahip kümeyi çalışma alanında x ve y konumuna taşır."
+    "help": "Bu kimliğe sahip bloğu ve altındaki blokları çalışma alanında x ve y konumuna, ayrı bir küme olarak taşır."
   },
   "delete-block": {
     "label": "bloğu sil",

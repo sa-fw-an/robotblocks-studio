@@ -9,8 +9,7 @@
     "unknownBlock": "Chiqasta paqarichiyqa mana '{name}' nisqata riqsinchu. Kunka, tempo, ch’in, qallari, utaq bloquepa hunt’asqa sutinta llamk’achiy, turtle.forward hina.",
     "notLoose": "'{block}' bloqueqa kikin pilanpa hanaqninpi kanan.",
     "insideItself": "Huk pilaqa mana kikin ukhunpi tinkuchikuyta atinchu.",
-    "placeTaken": "'{block}' bloqueqa ña chaypi huk bloqueyuqmi.",
-    "pluggedBlock": "'{block}' bloqueqa huk t’uqupi k’askasqam, chayrayku mana sapallanta borrakuyta atinchu."
+    "placeTaken": "'{block}' bloqueqa ña chaypi huk bloqueyuqmi."
   },
   "make-block": {
     "label": "bloque ruway",
@@ -47,7 +46,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Kay id nisqayuq pilata llamkana pampapi x y nisqaman kuyuchin."
+    "help": "Kay id nisqayuq bloqueta, urayninpi bloquekunatapas, llamkana pampapi x y nisqaman kuyuchin, kikin pilan hina."
   },
   "delete-block": {
     "label": "bloqueta borrar",

@@ -14,6 +14,12 @@ const START_WITH_NOTE = {
   loose: { name: 'music.rest' },
 };
 
+const PRINT_A_SUM = {
+  print: { name: 'logic.print', slots: { value: { block: 'sum' } } },
+  sum: { name: 'logic.plus', slots: { left: { block: 'x' }, right: 2 } },
+  x: { name: 'turtle.x' },
+};
+
 test('make block makes a note, with its pitch inside, in one edit step, and gives back its id', () => {
   const world = makeFakeWorld({ s1: { name: 'logic.start' } }, ['s1']);
 
@@ -125,6 +131,58 @@ test('move block moves a loose stack in the workspace', () => {
   expect(world.applied[0]?.changes).toEqual([
     { kind: 'moveStack', top: 'loose', before: { x: 100, y: 120 }, after: { x: 7, y: 8 } },
   ]);
+});
+
+test('move block takes a block out of its place, with the blocks below it, as a stack of its own', () => {
+  const world = makeFakeWorld(START_WITH_NOTE, ['s1', 'loose']);
+
+  runBlock(moveBlock, world, { block: 'n1', x: 7, y: 8 });
+
+  expect(world.applied[0]?.changes).toEqual([
+    { kind: 'setLink', parent: 's1', place: { kind: 'mouth', mouth: 'do' }, before: 'n1' },
+    { kind: 'addStack', index: 2, stack: { top: 'n1', x: 7, y: 8 } },
+  ]);
+});
+
+test('move block takes a value block out of its slot, which is left empty', () => {
+  const world = makeFakeWorld(PRINT_A_SUM, ['print']);
+
+  runBlock(moveBlock, world, { block: 'sum', x: 7, y: 8 });
+
+  expect(world.applied[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'print', slot: 'value', before: { block: 'sum' }, after: null },
+    { kind: 'addStack', index: 1, stack: { top: 'sum', x: 7, y: 8 } },
+  ]);
+});
+
+test('delete block takes a value block out of its slot, with what is plugged into it', () => {
+  const world = makeFakeWorld(PRINT_A_SUM, ['print']);
+
+  runBlock(deleteBlock, world, { block: 'sum' });
+
+  expect(world.applied[0]?.changes).toEqual([
+    { kind: 'setSlot', id: 'print', slot: 'value', before: { block: 'sum' }, after: null },
+    { kind: 'removeBlock', id: 'sum', block: PRINT_A_SUM.sum },
+    { kind: 'removeBlock', id: 'x', block: PRINT_A_SUM.x },
+  ]);
+});
+
+test('delete block empties only its own place in a slot that holds many values', () => {
+  const inputs = [1, { block: 'x' }, 3];
+  const world = makeFakeWorld(
+    { call: { name: 'logic.do', slots: { inputs } }, x: { name: 'turtle.x' } },
+    ['call'],
+  );
+
+  runBlock(deleteBlock, world, { block: 'x' });
+
+  expect(world.applied[0]?.changes[0]).toEqual({
+    kind: 'setSlot',
+    id: 'call',
+    slot: 'inputs',
+    before: inputs,
+    after: [1, null, 3],
+  });
 });
 
 test('delete block takes away a block, everything inside it and below it, in one edit step', () => {

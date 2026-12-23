@@ -56,3 +56,33 @@ test('a program block may not delete a block that is running', async () => {
 
   expect(result.errors.map((message) => message.data)).toMatchObject([{ code: 'runningBlock' }]);
 });
+
+test('a running program deletes a value block plugged into a slot, and undo brings it back', async () => {
+  const base = await startTestBase(['logic', 'program-blocks']);
+  const print = withPlug(block('logic.print'), 'value', block('logic.pi'));
+  openProject(base, projectText([[block('program-blocks.delete-block', { block: 'b3' }), print]]));
+  const before = base.program.read();
+  expect(before.blocks.b3?.name).toBe('logic.pi');
+
+  await runHeadless(base.runParts, { seed: 1 });
+
+  expect(base.program.read().blocks.b3).toBeUndefined();
+  expect(base.program.read().blocks.b2?.slots).toEqual({ value: null });
+  base.program.undo();
+  expect(base.program.read()).toEqual(before);
+});
+
+test('a block moved out of its stack while running takes the blocks below it along', async () => {
+  const base = await startTestBase(['logic', 'program-blocks']);
+  const move = block('program-blocks.move-block', { block: 'b2', x: 300, y: 200 });
+  const words = ['one', 'two'].map((value) => block('logic.print', { value }));
+  openProject(base, projectText([[move, ...words]]));
+
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  const project = base.program.read();
+  expect(result.errors).toEqual([]);
+  expect(project.stacks.at(-1)).toEqual({ top: 'b2', x: 300, y: 200 });
+  expect(project.blocks.b1?.next).toBeUndefined();
+  expect(project.blocks.b2?.next).toBe('b3');
+});

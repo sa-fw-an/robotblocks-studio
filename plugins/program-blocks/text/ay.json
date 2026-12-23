@@ -9,8 +9,7 @@
     "unknownBlock": "Bloque luraña ukax janiw '{name}' uñt'kiti. note, tempo, silence, start, jan ukax mä bloquen taqpach sutip apnaqam, turtle.forward ukham.",
     "notLoose": "'{block}' bloquex pachpa tamapan alaxapankañapawa.",
     "insideItself": "Mä tamax janiw pachpa manqhar mayachaskaspati.",
-    "placeTaken": "'{block}' bloquex ukan mä bloqueniwa.",
-    "pluggedBlock": "'{block}' bloquex mä chiqar mayachatawa, ukatwa sapakix janiw apsuskaspati."
+    "placeTaken": "'{block}' bloquex ukan mä bloqueniwa."
   },
   "make-block": {
     "label": "bloque luraña",
@@ -47,7 +46,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Aka id ukani tama irnaqañ chiqan x ukat y ukaruw kuyuchi."
+    "help": "Aka id ukani bloque, ukat aynachapankir bloquenaka, irnaqañ chiqan x ukat y ukaruw kuyuchi, pachpa tamapjama."
   },
   "delete-block": {
     "label": "bloque apsuña",

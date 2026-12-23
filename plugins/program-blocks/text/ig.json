@@ -9,8 +9,7 @@
     "unknownBlock": "Mee ngọngọ amaghị '{name}'. Jiri note, tempo, silence, start, ma ọ bụ aha zuru ezu nke ngọngọ dị ka turtle.forward.",
     "notLoose": "Ngọngọ '{block}' kwesịrị ịnọ n'elu nchịkọta nke ya.",
     "insideItself": "Enweghị ike ijikọ nchịkọta n'ime onwe ya.",
-    "placeTaken": "Ngọngọ '{block}' enweelarị ngọngọ ebe ahụ.",
-    "pluggedBlock": "Etinyere ngọngọ '{block}' n'oghere, ya mere enweghị ike ihichapụ ya naanị ya."
+    "placeTaken": "Ngọngọ '{block}' enweelarị ngọngọ ebe ahụ."
   },
   "make-block": {
     "label": "mee ngọngọ",
@@ -47,7 +46,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Na-ebugharị nchịkọta nwere id a gaa na x na y n'Oghere ọrụ."
+    "help": "Na-ebugharị ngọngọ nwere id a, ya na ngọngọ ndị dị n'okpuru ya, gaa na x na y n'Oghere ọrụ, dịka nchịkọta nke ya."
   },
   "delete-block": {
     "label": "hichapụ ngọngọ",

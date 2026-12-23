@@ -9,8 +9,7 @@
     "unknownBlock": "블록 만들기는 '{name}'을(를) 몰라요. note, tempo, silence, start나 turtle.forward 같은 블록의 전체 이름을 쓰세요.",
     "notLoose": "'{block}' 블록은 자기 묶음의 맨 위에 있어야 해요.",
     "insideItself": "묶음을 자기 안에 이을 수는 없어요.",
-    "placeTaken": "'{block}' 블록의 그 자리에는 이미 블록이 있어요.",
-    "pluggedBlock": "'{block}' 블록은 칸에 끼워져 있어서 따로 삭제할 수 없어요."
+    "placeTaken": "'{block}' 블록의 그 자리에는 이미 블록이 있어요."
   },
   "make-block": {
     "label": "블록 만들기",
@@ -47,7 +46,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "이 아이디의 묶음을 작업공간의 x, y로 옮겨요."
+    "help": "이 아이디의 블록과 그 아래 블록을 작업공간의 x, y로 옮겨 따로 한 묶음으로 만들어요."
   },
   "delete-block": {
     "label": "블록 삭제",
