@@ -64,6 +64,12 @@ function drumsInOrder(heard: string[]): string[] {
     .map((sound) => sound[1]?.replace('drums.', '') ?? '');
 }
 
+test('the project plays each sound of the table, in order', async () => {
+  const { base } = await startExportBase('every-drum.json');
+
+  expect(drumsInOrder(await heardNotes(base))).toEqual(ROUND_TRIPS.map(([drum]) => drum));
+});
+
 test.each(FORMATS)(
   'every drum exported as $name and imported again comes back as the table says',
   async ({ plugin, exporter, fileName, column }) => {
