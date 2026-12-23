@@ -10,12 +10,14 @@ import {
   makeServerConnector,
   makeEditorView,
   makeOpenReport,
+  makePeopleStore,
   makeToolStore,
   readBaseSettings,
   readProjectInAddress,
   showDueVisuals,
   watchInstallOffer,
 } from '@rbs/app';
+import type { PeopleStore } from '@rbs/app';
 import {
   makeAssetStore,
   openBrowserDatabase,
@@ -141,6 +143,7 @@ type EarlyParts = Pick<
   | 'toolStore'
   | 'serverConnector'
 > & {
+  people: PeopleStore;
   storedValues: StoredValues;
   languageWords: Promise<LanguageWords>;
 };
@@ -151,7 +154,7 @@ async function startParts(
   opened: Opened,
   early: EarlyParts,
 ): Promise<AppParts> {
-  const { storedValues, languageWords, ...shared } = early;
+  const { storedValues, languageWords, people, ...shared } = early;
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
@@ -178,6 +181,7 @@ async function startParts(
     offer,
     languageWords: await languageWords,
     editorState: makeEditorState({
+      people,
       source,
       messages: base.kernel.messages,
       takeDueHighlights: () => pluginSet.read().base.engine.takeDueHighlights(),
@@ -238,6 +242,7 @@ function startFirstBase(
       window.reportError(error);
     },
     serverConnection: early.serverConnector,
+    people: early.people,
   });
 }
 
@@ -263,6 +268,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     installOffer,
     toolStore: makeToolStore(),
     serverConnector: makeServerConnector(),
+    people: makePeopleStore(),
     storedValues,
     // The words load while the base starts, since they need only the stored settings.
     languageWords: startWords(storedValues, preset),

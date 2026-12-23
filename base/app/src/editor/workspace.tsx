@@ -12,9 +12,11 @@ import { makeBlockActions } from './block-press';
 import { DragGhost } from './drag-ghost';
 import { useAnnounceHiddenBlocks, useShowBlocksForWork } from './hide-blocks';
 import { OpenMenu } from './menus';
+import { OtherPeople } from './other-people';
 import { useOpenView } from './open-view';
 import { panToBlock } from './pan-zoom';
 import { findBox } from './find-box';
+import { useReportPlace } from './report-place';
 import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
 import { ThumbnailsContext } from './thumbnails';
@@ -113,7 +115,8 @@ function World(props: { editor: BlockEditor; project: Project }) {
   const drag = useDragParts(editor);
   const size = useWorkspaceSize(editor);
   const preview = useKeyboardPreview(editor, project);
-  const layouts = editor.layoutsFor(useShownProject(editor, project, drag));
+  const shownProject = useShownProject(editor, project, drag);
+  const layouts = editor.layoutsFor(shownProject);
   const running = useRunningByStack(editor, layouts);
   const status = useWorkspaceStatus(editor, project, drag);
   const actions = useMemo(() => makeBlockActions(editor, project), [editor, project]);
@@ -139,6 +142,7 @@ function World(props: { editor: BlockEditor; project: Project }) {
         />
       ))}
       <DropMark preview={preview} />
+      <OtherPeople editor={editor} project={shownProject} {...{ layouts, area }} />
     </div>
   );
 }
@@ -204,6 +208,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
 
 /** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space. */
 export function Workspace({ editor }: { editor: BlockEditor }) {
+  useReportPlace(editor);
   return (
     <ThumbnailsContext value={editor.thumbnails}>
       <WorkspaceArea editor={editor} />

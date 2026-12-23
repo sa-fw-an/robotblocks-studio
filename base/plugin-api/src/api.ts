@@ -66,8 +66,12 @@ export type PluginApi = {
   assets: AssetsApi;
   files: FilesApi;
   server: ServerApi;
-  /** Says one of this plugin's text keys out loud through the app's one screen-reader announcer. Assertive is for errors. */
-  announce(key: string, loudness?: 'polite' | 'assertive'): void;
+  /** Says one of this plugin's text keys out loud through the app's one screen-reader announcer. Assertive is for errors. `values` fills marks like `{name}` in the words. */
+  announce(
+    key: string,
+    loudness?: 'polite' | 'assertive',
+    values?: Readonly<Record<string, string>>,
+  ): void;
   /** Shows one of this plugin's text keys as a notification, which screen readers hear too. */
   notify(key: string, options?: NotifyOptions): void;
 };

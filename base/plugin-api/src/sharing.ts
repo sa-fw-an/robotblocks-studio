@@ -1,4 +1,5 @@
-import type { EditStep } from './edit-steps';
+import type { EditStep, Position } from './edit-steps';
+import type { BlockId } from './project';
 
 /** An edit step made here that the others don't have yet. Its id is unique in this sharing. */
 export type WaitingStep = { id: string; step: EditStep };
@@ -35,8 +36,25 @@ export type SharingOptions = {
   onWaiting: () => void;
 };
 
+/** Where someone is in the workspace: their pointer, at 100% zoom from the workspace's start, and the blocks they selected. */
+export type WorkspacePlace = Position & { blocks: readonly BlockId[] };
+
+/** Someone else to show in the workspace. Their colour is one of the theme's colours for people, 0 to 7. */
+export type ShownPerson = {
+  id: string;
+  name: string;
+  color: number;
+  // Null draws nothing, like while they are away.
+  place: WorkspacePlace | null;
+};
+
 /** Editing the open project together with others. */
 export type SharingApi = {
   /** Shares the open project. Opening another project ends it. An undo that no longer fits sends `program.undoDropped`. */
   start(options: SharingOptions): SharedProject;
+  /** Calls `report` with this app's own place as the pointer moves over the workspace or the selection changes,
+   * and with null once the pointer is gone and nothing is selected. A touch counts where it went down. Gives back a function that stops. */
+  watchPlace(report: (place: WorkspacePlace | null) => void): () => void;
+  /** Draws where these people are, in place of the ones drawn before. An empty list draws nobody. */
+  showPeople(people: readonly ShownPerson[]): void;
 };

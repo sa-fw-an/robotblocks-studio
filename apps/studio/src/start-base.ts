@@ -1,4 +1,4 @@
-import { makeServerConnector } from '@rbs/app';
+import { makePeopleStore, makeServerConnector } from '@rbs/app';
 import { createEngine } from '@rbs/engine';
 import type { Engine, RunParts, WakeUpTimer } from '@rbs/engine';
 import { startPlugins } from '@rbs/kernel';
@@ -75,6 +75,8 @@ type BaseSetup = PluginChoice & {
   reportError: (error: Error) => void;
   // The connection to the server. Only the studio page keeps one; on other pages, like the player, it is off.
   serverConnection?: Pick<ServerApi, 'connection' | 'watchConnection'>;
+  // Where others are in the workspace. Only the studio page has one to draw them in.
+  people?: Pick<BaseParts['sharing'], 'watchPlace' | 'showPeople'>;
 };
 
 /** The App's run controls a plugin reaches through `api.tools`. A tool's own project comes as a throwaway program. */
@@ -193,6 +195,7 @@ async function openOnceDrawn(late: LateParts, file: ProjectToOpen): Promise<bool
 
 // Plugins start before the Program and Engine exist, so the Kernel gets parts that pass calls on later.
 function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
+  const people = setup.people ?? makePeopleStore();
   return {
     // Until the App hands over its words, a key stands in for its words, as when a word is missing.
     findText: (fullKey) => late.findText?.(fullKey) ?? fullKey,
@@ -220,7 +223,11 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       ...(setup.serverConnection ?? makeServerConnector()),
     },
     program: makeForwardingProgram(late),
-    sharing: { start: (options) => joined(late.program).share(options) },
+    sharing: {
+      start: (options) => joined(late.program).share(options),
+      watchPlace: people.watchPlace,
+      showPeople: people.showPeople,
+    },
     engine: makeForwardingEngine(late),
     time: makeForwardingTime(late),
   };

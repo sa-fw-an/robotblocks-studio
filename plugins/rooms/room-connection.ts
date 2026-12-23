@@ -1,17 +1,19 @@
 // Adapted from the collaborative editing client on ProseMirror's website, MIT, see NOTICE.md.
-import { readJoined, readMembers, readStep } from './read-answers';
+import { startPlaceSender } from './place-sender';
+import { readDoorPlace, readJoined, readStep } from './read-answers';
 import type { Joined } from './read-answers';
+import { readAsking, readPeople, readPlaces } from './read-people';
 import { callRooms, leaveSeat, sendSteps, streamAddress } from './room-calls';
 import { fetchFiles } from './room-files';
-import { FIRST_RETRY_MS, closeStream, endLine, hasClosed } from './room-line';
+import { FIRST_RETRY_MS, QUIET_LIMIT_MS, closeStream, endLine, hasClosed } from './room-line';
 import type { RoomLine } from './room-line';
 import { MOST_STEPS_A_CALL, sendNext, sendSnapshotIfDue } from './send-steps';
 import type { SendResult } from './send-steps';
+import type { ServerAnswer } from '../server-check/services';
+import { CANT_OPEN, isPassRefused } from './problems';
 import { filesInProject } from './step-parts';
 import { takeArrived } from './take-steps';
 
-// The server pings every 25 seconds, so a minute of quiet means the stream is gone.
-const QUIET_LIMIT_MS = 60_000;
 // After a lost stream each try waits twice as long as the one before, up to this.
 const LONGEST_RETRY_MS = 15_000;
 // An app that keeps getting out of step can't work in this room, like one of another version.
@@ -56,10 +58,19 @@ async function startAgainFrom(line: RoomLine, joined: Joined): Promise<void> {
   line.snapshotSeq = seq;
 }
 
-function takeSeat(line: RoomLine, { member, key }: Joined): void {
-  line.seat = { room: line.seat.room, member, key };
+function takeSeat(line: RoomLine, { member, key, pass }: Joined): void {
+  line.seat = { room: line.seat.room, member, key, pass };
   line.myIds.add(member);
+  line.places.startAgain();
   line.events.onSeat(line.seat);
+}
+
+// Why this app can't come back into the room, or undefined when it can or may try again.
+// A good pass is enough, so a room that asks for more no longer takes this one.
+function whyNoWayBack(answer: ServerAnswer): string | undefined {
+  if (answer.isOk) return readDoorPlace(answer.value) && 'problems.passEnded';
+  if (isPassRefused(answer.error)) return 'problems.passEnded';
+  return answer.error === 'no-room' ? 'problems.ended' : undefined;
 }
 
 // Takes a new place in the room. The server keeps only the steps after its project, so an app behind that starts again too.
@@ -67,10 +78,12 @@ async function joinAgain(line: RoomLine, isOutOfStep: boolean): Promise<void> {
   closeStream(line);
   // The old place goes first, so it doesn't count toward the most people a room may have.
   leaveSeat(line.server, line.seat);
-  const answer = await callRooms(line.server, `/${line.seat.room}/join`, { name: line.name });
+  const { room, pass } = line.seat;
+  const answer = await callRooms(line.server, `/${room}/join`, { name: line.name, pass });
   if (hasClosed(line)) return;
-  if (!answer.isOk && answer.error === 'no-room') {
-    endLine(line);
+  const problem = whyNoWayBack(answer);
+  if (problem !== undefined) {
+    endLine(line, problem);
     return;
   }
   const joined = answer.isOk ? readJoined(answer.value) : undefined;
@@ -84,7 +97,7 @@ async function joinAgain(line: RoomLine, isOutOfStep: boolean): Promise<void> {
   } catch {
     // The room's project is damaged, or from a newer version of the app.
     leaveSeat(line.server, line.seat);
-    endLine(line);
+    endLine(line, CANT_OPEN);
     return;
   }
   if (!hasClosed(line)) openStream(line);
@@ -115,7 +128,7 @@ async function takeAndSend(line: RoomLine): Promise<void> {
   if (hasClosed(line)) return;
   if (!isInStep) {
     line.restarts += 1;
-    if (line.restarts > MOST_RESTARTS) endLine(line);
+    if (line.restarts > MOST_RESTARTS) endLine(line, CANT_OPEN);
     else await joinAgain(line, true);
     return;
   }
@@ -155,8 +168,19 @@ function hearStream(line: RoomLine, stream: EventSource): void {
     void takeAndSend(line);
   });
   hear('members', (data) => {
-    line.members = readMembers(data);
-    line.events.onMembers(line.members);
+    const people = readPeople(data);
+    line.members = people.members;
+    line.events.onPeople(people);
+    line.places.sendIfNew();
+  });
+  hear('asking', (data) => {
+    line.events.onAsking(readAsking(data));
+  });
+  hear('places', (data) => {
+    line.events.onPlaces(readPlaces(data));
+  });
+  hear('removed', () => {
+    endLine(line, 'problems.removed');
   });
   hear('restart', () => void joinAgain(line, false));
   hear('ended', () => {
@@ -197,6 +221,7 @@ export function openRoom(room: RoomToOpen): RoomLine {
     ...room,
     myIds: new Set([room.seat.member]),
     members: [],
+    places: startPlaceSender(room.api, () => line),
     isLive: false,
     isClosed: false,
     arrived: [],
