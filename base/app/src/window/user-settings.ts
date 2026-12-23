@@ -1,4 +1,5 @@
 import type { PlainValue } from '@rbs/plugin-api';
+import { makeListeners } from '../listeners';
 import type { AppStorage } from '../storage';
 
 /** The user's settings for this browser: read them, hear about changes, change one. */
@@ -18,18 +19,13 @@ export function keepUserSettings(
   storedValues: Readonly<Record<string, PlainValue>>,
 ): UserSettings {
   let values = storedValues;
-  const listeners = new Set<() => void>();
+  const listeners = makeListeners();
   return {
     read: () => values,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
     change(name, value) {
       values = { ...values, [name]: value };
-      for (const listener of listeners) listener();
+      listeners.tell();
       return storage.writeUserSetting(name, value);
     },
   };

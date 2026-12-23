@@ -8,6 +8,7 @@ import type {
   Project,
   RunState,
 } from '@rbs/plugin-api';
+import { makeListeners } from '../listeners';
 
 /** The parts of the Engine the run controls use. */
 export type RunEngine = Pick<
@@ -100,21 +101,6 @@ function guardDuringExports(engine: RunEngine) {
       } finally {
         exportsWorking -= 1;
       }
-    },
-  };
-}
-
-function makeListeners() {
-  const listeners = new Set<() => void>();
-  return {
-    subscribe: (listener: () => void) => {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-    tell: () => {
-      for (const listener of listeners) listener();
     },
   };
 }
