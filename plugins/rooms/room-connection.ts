@@ -1,6 +1,6 @@
 // Adapted from the collaborative editing client on ProseMirror's website, MIT, see NOTICE.md.
 import { startPlaceSender } from './place-sender';
-import { readDoorPlace, readJoined, readStep } from './read-answers';
+import { readDoorPlace, readEventData, readJoined, readStep } from './read-answers';
 import type { Joined } from './read-answers';
 import { readAsking, readPeople, readPlaces } from './read-people';
 import { callRooms, leaveSeat, sendSteps, streamAddress } from './room-calls';
@@ -145,21 +145,12 @@ function waitForQuiet(line: RoomLine): void {
   }, QUIET_LIMIT_MS);
 }
 
-function readData(event: MessageEvent): unknown {
-  try {
-    return typeof event.data === 'string' ? JSON.parse(event.data) : undefined;
-  } catch {
-    // Broken JSON reads as an event with nothing in it.
-    return undefined;
-  }
-}
-
 function hearStream(line: RoomLine, stream: EventSource): void {
   const hear = (name: string, act: (data: unknown) => void) => {
     stream.addEventListener(name, (event) => {
       if (line.stream !== stream) return;
       waitForQuiet(line);
-      act(readData(event));
+      act(readEventData(event));
     });
   };
   hear('step', (data) => {

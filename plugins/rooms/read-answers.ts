@@ -17,7 +17,17 @@ export type DoorPlace = { waiting: string; key: string };
 export function fieldsOf(value: unknown): PlainObject | undefined {
   // JSON.parse gives only plain data.
   const data = value as PlainValue;
-  return typeof data === 'object' && data !== null && isPlainObject(data) ? data : undefined;
+  return isPlainObject(data) ? data : undefined;
+}
+
+/** The data of an event from a stream. */
+export function readEventData(event: MessageEvent): unknown {
+  try {
+    return JSON.parse(String(event.data));
+  } catch {
+    // Broken JSON reads as an event with nothing in it.
+    return undefined;
+  }
 }
 
 // The part of a place in a room that making and joining both give.

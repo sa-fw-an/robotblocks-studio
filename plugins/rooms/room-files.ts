@@ -1,6 +1,7 @@
-import { base64ToBytes, bytesToBase64, isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, PluginApi, ProjectAsset, WaitingStep } from '@rbs/plugin-api';
+import { base64ToBytes, bytesToBase64 } from '@rbs/plugin-api';
+import type { PluginApi, ProjectAsset, WaitingStep } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
+import { fieldsOf } from './read-answers';
 import type { Seat } from './read-answers';
 import { callRooms } from './room-calls';
 
@@ -31,11 +32,10 @@ export async function sendFiles(
 }
 
 function readData(value: unknown): Uint8Array | undefined {
-  const answer = value as PlainValue;
-  if (typeof answer !== 'object' || answer === null || !isPlainObject(answer)) return undefined;
-  if (typeof answer.data !== 'string') return undefined;
+  const data = fieldsOf(value)?.data;
+  if (typeof data !== 'string') return undefined;
   try {
-    return base64ToBytes(answer.data);
+    return base64ToBytes(data);
   } catch {
     // Not base64: as good as no file.
     return undefined;

@@ -1,5 +1,5 @@
 import type { DoorPlace } from './read-answers';
-import { readPass } from './read-answers';
+import { readEventData, readPass } from './read-answers';
 import { doorAddress } from './room-calls';
 import { QUIET_LIMIT_MS } from './room-line';
 import { show } from './room-state';
@@ -19,15 +19,6 @@ export function stopWaiting(state: RoomState): void {
   if (state.shown.kind !== 'waiting') return;
   closeDoor(state);
   show(state, { kind: 'out', invitedTo: state.shown.room });
-}
-
-function readEvent(event: MessageEvent): unknown {
-  try {
-    return JSON.parse(String(event.data));
-  } catch {
-    // Broken JSON reads as an event with nothing in it.
-    return undefined;
-  }
 }
 
 type Door = { address: string; room: string; place: DoorPlace; comeIn: (pass: string) => void };
@@ -51,7 +42,7 @@ function openDoor(state: RoomState, door: Door): void {
     show(state, { kind: 'out', invitedTo: room, problem: 'problems.waitEnded' });
   };
   stream.addEventListener('let-in', (event) => {
-    const pass = readPass(readEvent(event));
+    const pass = readPass(readEventData(event));
     closeDoor(state);
     if (pass !== undefined) comeIn(pass);
   });
