@@ -30,7 +30,11 @@ function readKept(): Record<string, unknown> {
 export function keepList(query: ListQuery, answer: unknown): void {
   const kept = Object.entries(readKept()).filter(([name]) => name !== nameOf(query));
   const newest = [[nameOf(query), answer], ...kept].slice(0, MOST_KEPT_LISTS);
-  localStorage.setItem(storageKey(), JSON.stringify(Object.fromEntries(newest)));
+  try {
+    localStorage.setItem(storageKey(), JSON.stringify(Object.fromEntries(newest)));
+  } catch {
+    // The browser's storage is full. The kept list is only a spare for offline, so Explore goes on without it.
+  }
 }
 
 /** The server's answer for the first page of a list as last seen here, unchecked, or undefined when none was kept. */
