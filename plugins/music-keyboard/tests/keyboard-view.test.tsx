@@ -244,3 +244,12 @@ test('after Clear while the notes play, Stop can still be pressed', async () => 
 
   expect(screen.getByRole('button', { name: 'Play' })).toHaveProperty('disabled', true);
 });
+
+test('changing a note after Make blocks takes the made words away', async () => {
+  await recordThreeNotes();
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  pickLength('Length of note 2', '1/2');
+
+  expect(screen.getByRole('status').textContent).toBe('3 notes recorded');
+});
