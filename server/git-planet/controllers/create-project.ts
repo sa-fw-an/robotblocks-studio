@@ -1,16 +1,15 @@
+import { randomUUID } from 'node:crypto';
 import type { Request, Response } from 'express';
 import { getDb, runInTransaction } from '../lib/db.ts';
 import { getRepoName } from '../lib/get-repo-name.ts';
 import { createMetaData } from '../lib/hash.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
 import { readPicture } from '../lib/picture-check.ts';
+import { repoNameFrom } from '../lib/repo-name-from.ts';
 import { textField, textOrDefault } from '../lib/request-fields.ts';
 import { createRepo } from '../services/create-repo.ts';
 import { setOwner } from '../services/project-owners.ts';
 import type { SignedIn } from '../services/sessions.ts';
-
-// A folder's name can't be longer than 255, and a taken name gets a random ending.
-const MOST_REPO_NAME_CHARS = 100;
 
 function readCreateBody(body: unknown) {
   const repoName = textOrDefault(body, 'repoName', new Date().toISOString());
@@ -24,7 +23,14 @@ function readCreateBody(body: unknown) {
   };
 }
 
-// The row stays hidden (visible = 0) until its owner publishes it.
+// A project whose repo is gone still keeps its name, so a new one gets a random ending.
+function freeRepoName(words: string): string {
+  const name = repoNameFrom(words);
+  const row = getDb().prepare('SELECT 1 FROM projects WHERE repoName = ?').get(name);
+  return row === undefined ? name : `${name}-${randomUUID()}`;
+}
+
+// The row stays hidden (visible = 0) until its owner publishes it. It never takes the place of another's row.
 function insertProjectRow(
   repository: string,
   fields: ReturnType<typeof readCreateBody>,
@@ -33,7 +39,7 @@ function insertProjectRow(
   const now = new Date().toISOString();
   getDb()
     .prepare(
-      `INSERT OR REPLACE INTO projects
+      `INSERT INTO projects
         (repoName, projectName, description, theme, creatorName, createdAt, updatedAt,
          likes, downloads, hasThumbnail, visible)
        VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, ?, 0)`,
@@ -63,12 +69,8 @@ export async function handleCreateProject(
   }
   const fields = readCreateBody(req.body);
   const metadata = createMetaData(fields.theme, fields.projectName);
-  const safeName = fields.repoName
-    .trim()
-    .replace(/[^a-zA-Z0-9._-]/g, '-')
-    .slice(0, MOST_REPO_NAME_CHARS);
   try {
-    const repoUrl = await createRepo(safeName, projectData, metadata, fields);
+    const repoUrl = await createRepo(freeRepoName(fields.repoName), projectData, metadata, fields);
     const repository = getRepoName(repoUrl);
     runInTransaction(getDb(), () => {
       insertProjectRow(repository, fields, username);
