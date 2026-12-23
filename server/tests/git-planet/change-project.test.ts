@@ -97,3 +97,35 @@ test('a project without tags adds none to the tags people choose from', async ()
 
   expect(body).toEqual({ success: true, data: {} });
 });
+
+test.each([
+  ['/fork', 'repositoryName'],
+  ['/forkHistory', 'sourceRepo'],
+])('a remix by %s gets the description as its owner changed it', async (path, field) => {
+  const address = await startPlanet();
+  await make(address, 'edited-song');
+  const words = { projectName: 'Edited', description: 'New words', tags: [] };
+  await send(address, 'PUT', '/details', { repoName: 'edited-song', ...words });
+
+  const remix = await sendAs('ben')(address, 'POST', path, { [field]: 'edited-song' });
+
+  expect(fieldOf(remix.body, 'description')).toBe('New words');
+  expect(rowOf(String(fieldOf(remix.body, 'repoName')))).toMatchObject({
+    description: 'New words',
+  });
+});
+
+test('remixing a deleted project, or offering it changes, says it is not there', async () => {
+  const address = await startPlanet();
+  await make(address, 'left-song');
+  const ben = sendAs('ben');
+  const remix = await ben(address, 'POST', '/fork', { repositoryName: 'left-song' });
+  await send(address, 'POST', '/delete', { repoName: 'left-song' });
+
+  const offer = { forkRepo: fieldOf(remix.body, 'repoName'), updatedProjectData: 'b25l' };
+  expect((await ben(address, 'POST', '/create-pr', offer)).status).toBe(404);
+  expect((await ben(address, 'POST', '/fork', { repositoryName: 'left-song' })).status).toBe(404);
+  expect((await ben(address, 'POST', '/forkHistory', { sourceRepo: 'left-song' })).status).toBe(
+    404,
+  );
+});

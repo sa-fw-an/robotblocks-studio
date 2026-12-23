@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { getDb, runInTransaction, textOf } from '../lib/db.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
+import { statusOf } from '../lib/http-error.ts';
 import { textField } from '../lib/request-fields.ts';
 import { sendRead } from '../lib/send-read.ts';
 import { UNNAMED_FORK, forkRepo } from '../services/fork-repo.ts';
@@ -18,14 +19,19 @@ export type ForkRow = {
   account: SignedIn;
 };
 
-/** The name and tags a fork of `sourceRepo` gets from the project it copies. */
+/** The name and tags a fork of `sourceRepo` gets from the project it copies, and that project's own description. */
 export function forkNamesOf(sourceRepo: string) {
   const original = getDb()
-    .prepare('SELECT theme, projectName FROM projects WHERE repoName = ?')
+    .prepare('SELECT theme, projectName, description FROM projects WHERE repoName = ?')
     .get(sourceRepo);
   const originalName = original === undefined ? '' : textOf(original, 'projectName');
   const theme = original === undefined ? '' : textOf(original, 'theme');
-  return { projectName: `${UNNAMED_FORK}${originalName || sourceRepo}`, theme: theme || 'default' };
+  return {
+    projectName: `${UNNAMED_FORK}${originalName || sourceRepo}`,
+    theme: theme || 'default',
+    // The repo keeps the first description; the one its owner changed is here.
+    original: original === undefined ? undefined : textOf(original, 'description'),
+  };
 }
 
 // Hidden (visible = 0) until its owner publishes it.
@@ -73,9 +79,10 @@ export async function handleForkProject(
     return;
   }
   try {
-    const { projectName, theme } = forkNamesOf(repositoryName);
+    const { projectName, theme, original } = forkNamesOf(repositoryName);
     const fork = await forkRepo(repositoryName, projectName);
-    const description = fork.description || `Fork of ${repositoryName}`;
+    const words = original ?? fork.description;
+    const description = words || `Fork of ${repositoryName}`;
     await keepFork({
       ...fork,
       projectName,
@@ -87,9 +94,10 @@ export async function handleForkProject(
     sendRead(res, {
       repoName: fork.repoName,
       projectData: fork.projectData,
-      description: fork.description,
+      description: words,
     });
   } catch (error) {
-    answerFailure(res, 'handleForkProject', error, 'Could not fork repository');
+    if (statusOf(error) === 404) res.status(404).json({ error: 'Project not found' });
+    else answerFailure(res, 'handleForkProject', error, 'Could not fork repository');
   }
 }

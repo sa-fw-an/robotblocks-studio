@@ -174,7 +174,8 @@ export const githubLocal: GitHost = {
   },
   async deleteRepo(repo) {
     const folder = repoFolder(repo);
-    await rm(folder, { recursive: true, force: true });
+    // After a save that is still being written, so none is left half there.
+    await inTurn(folder, () => rm(folder, { recursive: true, force: true }));
     noteSize(folder);
   },
   getDescription(repo) {
