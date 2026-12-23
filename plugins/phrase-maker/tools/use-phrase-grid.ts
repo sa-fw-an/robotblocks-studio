@@ -43,10 +43,6 @@ function findOptional(api: PluginApi, sound: SoundService) {
 // Without a set-instrument in the tool block's mouth, the preview plays music's default instrument.
 const DEFAULT_INSTRUMENT = 'sound.electronic-synth';
 
-function previewInstrument(api: PluginApi, openedFrom: BlockId | undefined): string {
-  return readInstrument(api.program.read(), openedFrom) ?? DEFAULT_INSTRUMENT;
-}
-
 type Sounds = { voice: Voice; tempo: MusicTempoService };
 
 // Marking a cell plays its sound.
@@ -59,12 +55,16 @@ function playIfMarked(sounds: Sounds, grid: Grid, place: CellPlace): void {
 
 // One click is one edit step, so one undo takes the whole phrase back. The action can
 // play anywhere, so its pitches are spelled for the project's key setting.
-function saveGrid(api: PluginApi, grid: Grid, openedFrom: BlockId | undefined): void {
+function saveGrid(
+  api: PluginApi,
+  grid: Grid,
+  from: { toolBlock: BlockId | undefined; instrument: string | undefined },
+): void {
   const project = api.program.read();
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   const spelled = spellPitchRows(grid, pitches, api.services.get<MusicKeyService>('music.key'));
   const actionWord = api.text.find('tool.actionName');
-  api.program.apply(makeSaveStep(project, spelled, actionWord, openedFrom));
+  api.program.apply(makeSaveStep(project, spelled, actionWord, from));
 }
 
 // Adding, changing, removing or sorting rows also changes the tool block's mouth.
@@ -141,11 +141,11 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
 export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const sound = api.services.get<SoundService>('sound');
   const tempo = api.services.get<MusicTempoService>('music.tempo');
-  const [instrument] = useState(() => previewInstrument(api, toolWindow.openedFrom));
+  const [instrument] = useState(() => readInstrument(api.program.read(), toolWindow.openedFrom));
   const voice = {
     sound,
     pitches: api.services.get<MusicPitchesService>('music.pitches'),
-    instrument,
+    instrument: instrument ?? DEFAULT_INSTRUMENT,
   };
   const optional = findOptional(api, sound);
   const preview = usePreview(voice, tempo);
@@ -166,7 +166,7 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   // The status line says the action is made until the grid changes.
   const [madeFrom, setMadeFrom] = useState<Grid | undefined>(undefined);
   const save = () => {
-    saveGrid(api, grid, toolWindow.openedFrom);
+    saveGrid(api, grid, { toolBlock: toolWindow.openedFrom, instrument });
     setMadeFrom(grid);
   };
   const exportPage = () => {

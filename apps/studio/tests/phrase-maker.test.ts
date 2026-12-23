@@ -66,7 +66,7 @@ async function startWithPhraseMaker(): Promise<TestBase> {
 
 function savePhrase(base: TestBase, grid: Grid = MELODY): void {
   const project = base.program.read();
-  base.program.apply(makeSaveStep(project, grid, 'action', 't1'));
+  base.program.apply(makeSaveStep(project, grid, 'action', { toolBlock: 't1' }));
 }
 
 // Each note as [pitches, drums, note value].
