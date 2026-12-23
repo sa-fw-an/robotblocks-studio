@@ -1857,7 +1857,7 @@
     "id": "block:program-blocks.move-block",
     "kind": "block",
     "title": "move block",
-    "text": "Block: move block (full name program-blocks.move-block). Palette: Program, in the Program plugin. Slots: block, x, y. Moves the stack with this id to x and y in the workspace."
+    "text": "Block: move block (full name program-blocks.move-block). Palette: Program, in the Program plugin. Slots: block, x, y. Moves the block with this id, and the blocks below it, to x and y in the workspace, as its own stack."
   },
   {
     "id": "block:program-blocks.run-block",

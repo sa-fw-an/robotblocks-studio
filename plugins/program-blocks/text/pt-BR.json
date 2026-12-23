@@ -9,8 +9,7 @@
     "unknownBlock": "Criar bloco não conhece '{name}'. Use note, tempo, silence, start ou o nome completo de um bloco, como turtle.forward.",
     "notLoose": "O bloco '{block}' precisa estar no topo da sua própria sequência.",
     "insideItself": "Uma sequência não pode ser conectada dentro dela mesma.",
-    "placeTaken": "O bloco '{block}' já tem um bloco ali.",
-    "pluggedBlock": "O bloco '{block}' está conectado em um encaixe, então não pode ser excluído sozinho."
+    "placeTaken": "O bloco '{block}' já tem um bloco ali."
   },
   "make-block": {
     "label": "criar bloco",
@@ -47,7 +46,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Move a sequência com este id para x e y no espaço de trabalho."
+    "help": "Move o bloco com este id, e os blocos embaixo dele, para x e y no espaço de trabalho, como uma sequência própria."
   },
   "delete-block": {
     "label": "excluir bloco",

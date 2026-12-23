@@ -9,8 +9,7 @@
     "unknownBlock": "Crear bloque no conoce '{name}'. Usa note, tempo, silence, start o el nombre completo de un bloque, como turtle.forward.",
     "notLoose": "El bloque '{block}' tiene que estar arriba de su propio grupo.",
     "insideItself": "Un grupo de bloques no se puede conectar dentro de sí mismo.",
-    "placeTaken": "El bloque '{block}' ya tiene un bloque ahí.",
-    "pluggedBlock": "El bloque '{block}' está conectado en una ranura, así que no se puede borrar solo."
+    "placeTaken": "El bloque '{block}' ya tiene un bloque ahí."
   },
   "make-block": {
     "label": "crear bloque",
@@ -32,7 +31,7 @@
   "move-block": {
     "label": "mover bloque",
     "slots": { "block": "bloque", "x": "x", "y": "y" },
-    "help": "Mueve el grupo con este id a x e y en el área de trabajo."
+    "help": "Mueve el bloque con este id, y los bloques de debajo, a x e y en el área de trabajo, como su propio grupo."
   },
   "delete-block": {
     "label": "borrar bloque",

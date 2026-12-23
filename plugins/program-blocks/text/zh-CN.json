@@ -9,8 +9,7 @@
     "unknownBlock": "创建积木不认识“{name}”。请用 note、tempo、silence、start，或者积木的完整名称，比如 turtle.forward。",
     "notLoose": "积木“{block}”必须在它自己那一叠的最上面。",
     "insideItself": "一叠积木不能连接到它自己里面。",
-    "placeTaken": "积木“{block}”那个位置已经有积木了。",
-    "pluggedBlock": "积木“{block}”插在一个插槽里，所以不能单独删除。"
+    "placeTaken": "积木“{block}”那个位置已经有积木了。"
   },
   "make-block": {
     "label": "创建积木",
@@ -47,7 +46,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "把这个 id 的那一叠移到工作空间里的 x 和 y 位置。"
+    "help": "把这个 id 的积木和它下面的积木移到工作空间里的 x 和 y 位置，成为单独的一叠。"
   },
   "delete-block": {
     "label": "删除积木",

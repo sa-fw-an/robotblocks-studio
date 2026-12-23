@@ -15,8 +15,11 @@ Blocks that build blocks while the program runs. Its palette is called "Program"
 - `connect-block` hangs a loose stack below a block, or in its `do` mouth.
 - `run-block` runs a block, with the blocks below it, inside this thread. A start block starts its
   stack as a new thread instead.
-- `move-block` moves a loose stack in the workspace.
+- `move-block` moves a block, with the blocks below it, to a place in the workspace. A block that
+  isn't the top of a stack comes out of its place first and starts its own stack there.
 - `delete-block` deletes a block and everything below it, inside it and plugged into it.
+
+Moving or deleting a value block leaves the slot it was in empty.
 
 Blocks are found by id, never by place. Every change is one edit step, and the engine
 groups one run's steps into one undo step, "Changes made while running". A running block can't

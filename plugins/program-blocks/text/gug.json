@@ -9,8 +9,7 @@
     "unknownBlock": "Ejapo bloque ndoikuaái '{name}'. Eipuru nota, tempo, kirirĩ, ñepyrũ, térã peteĩ bloque réra henyhẽva ha’eháicha turtle.forward.",
     "notLoose": "Bloque '{block}' oĩva’erã hysýi ru’ãme.",
     "insideItself": "Peteĩ rysýi ndaikatúi ojoaju ijupe ipype.",
-    "placeTaken": "Bloque '{block}' oguerekóma peteĩ bloque upépe.",
-    "pluggedBlock": "Bloque '{block}' oñemoinge peteĩ tendápe, upévare ndaikatúi oñembogue ijeheguínte."
+    "placeTaken": "Bloque '{block}' oguerekóma peteĩ bloque upépe."
   },
   "make-block": {
     "label": "ejapo bloque",
@@ -47,7 +46,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Omongu’e rysýi ko id reheve x ha y-pe mba’apoha rendápe."
+    "help": "Omongu’e bloque ko id reheve, ha umi bloque oĩva iguýpe, x ha y-pe mba’apoha rendápe, hysýi teéicha."
   },
   "delete-block": {
     "label": "embogue bloque",
