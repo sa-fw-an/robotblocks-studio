@@ -86,5 +86,6 @@ export function SettingsPage(props: SettingsPageProps): ReactNode {
       </section>
     );
   }
-  return <RowsPage {...props} section={section} />;
+  // A new page for each section, so it opens at its top and comes in with its own motion.
+  return <RowsPage key={chosen} {...props} section={section} />;
 }
