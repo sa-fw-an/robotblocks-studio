@@ -152,6 +152,38 @@ used under its licence; GPL-3.0-or-later code may be combined with this AGPL-3.0
     blocks and the chosen mentor as the kind of work; pictures are left out; the short note at the end of a talk is
     this app's own.
 
+## Editing one project together
+
+Several people editing one project is adapted from **ProseMirror**'s collaborative editing, © Marijn Haverbeke
+and others, used under the MIT licence below.
+
+| Our files | Adapted from |
+| --- | --- |
+| `base/program/src/shared-steps.ts` | `src/collab.ts` in <https://github.com/ProseMirror/prosemirror-collab> (commit `7736c6c`) |
+
+**Changes:** it works on this app's edit steps and project instead of a text document, and drops a waiting step
+that no longer fits.
+
+> Copyright (C) 2015-2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in
+> all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+> THE SOFTWARE.
+
 ## The intro's title font
 
 The intro plugin draws its 3D title with **Helvetiker Bold**, the `helvetiker_bold.typeface.json` font that ships
