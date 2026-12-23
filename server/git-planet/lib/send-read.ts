@@ -1,27 +1,29 @@
 import type { RequestHandler, Response } from 'express';
 import { countUnsentAnswers } from '../../unsent-answers.ts';
 
-// Saves, zips and offers can be 10 MB each. A fast reader takes one in a moment, so these fit a whole class.
-const unsent = countUnsentAnswers({ perCaller: 50_000_000, total: 100_000_000 });
+// Saves, zips and offers can be 10 MB each, and a fast reader takes one in a moment. One caller's share is a small part,
+// so a few slow readers can't keep everyone else out.
+const unsent = countUnsentAnswers({ perCaller: 10_000_000, total: 120_000_000 });
 
-function sayBusy(res: Response): void {
-  // A picture's answer may already say to keep it for an hour.
-  res.setHeader('Cache-Control', 'no-store');
+/** Answers 503: too much is going on at once, so try again in a moment. */
+export function sayBusy(res: Response): void {
   res.type('json').status(503).send({ error: 'busy' });
 }
 
-/** Stands before a read of a whole save, version, offer or zip: refuses it before any work, while too much is unread. */
+/** Whether this caller, or everyone together, has so much still unread that no more big answers are made for now. */
+export function isUnreadFull(res: Response): boolean {
+  return unsent.isFullFor(res);
+}
+
+/** Stands before a read, and refuses it before any work while too much is unread. */
 export const refuseWhileUnread: RequestHandler = (_req, res, next) => {
-  if (unsent.isFullFor(res)) sayBusy(res);
+  if (isUnreadFull(res)) sayBusy(res);
   else next();
 };
 
-/** Sends what a caller asked to read, bytes or a value as JSON, or 503 while too many big answers are still unread. */
+/** Sends an answer, bytes or a value as JSON, and counts it until its caller has read it. The work is done by now,
+ * like a copy with its only key, so this never refuses: ask `isUnreadFull` before the work. */
 export function sendRead(res: Response, answer: unknown): void {
-  if (unsent.isFullFor(res)) {
-    sayBusy(res);
-    return;
-  }
   const bytes = Buffer.isBuffer(answer) ? answer : Buffer.from(JSON.stringify(answer));
   unsent.hold(res, bytes.length);
   if (!Buffer.isBuffer(answer)) res.type('json');

@@ -88,6 +88,10 @@ export const githubReal: GitHost = {
   async getFile(repo, path, ref) {
     return getFile(await getAuthenticatedOctokit(), repo, path, ref);
   },
+  async getFileSha(repo, path, ref) {
+    return (await getFile(await getAuthenticatedOctokit(), repo, path, ref)).sha;
+  },
+  saveBytes: () => Promise.resolve(Infinity),
   async putFile(repo, file) {
     await putFile(await getAuthenticatedOctokit(), repo, file);
   },

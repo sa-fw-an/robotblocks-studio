@@ -38,11 +38,20 @@ async function fileSha(folder: string, path: string, ref: string): Promise<strin
   return sha === '' ? undefined : sha;
 }
 
-async function getFile(repo: string, path: string, ref = MAIN): Promise<RepoFile> {
-  const folder = existingRepoFolder(repo);
-  const sha = await fileSha(folder, path, ref);
+async function getFileSha(repo: string, path: string, ref = MAIN): Promise<string> {
+  const sha = await fileSha(existingRepoFolder(repo), path, ref);
   if (sha === undefined) throw httpError(404, 'Not Found');
-  const content = await gitBytes(folder, ['cat-file', 'blob', sha]);
+  return sha;
+}
+
+async function saveBytes(repo: string, ref?: string): Promise<number> {
+  const sha = await getFileSha(repo, 'projectData.json', ref);
+  return Number(await git(existingRepoFolder(repo), ['cat-file', '-s', sha]));
+}
+
+async function getFile(repo: string, path: string, ref = MAIN): Promise<RepoFile> {
+  const sha = await getFileSha(repo, path, ref);
+  const content = await gitBytes(existingRepoFolder(repo), ['cat-file', 'blob', sha]);
   return { base64: content.toString('base64'), text: content.toString(), sha };
 }
 
@@ -146,6 +155,8 @@ export const githubLocal: GitHost = {
     return Promise.resolve();
   },
   getFile,
+  getFileSha,
+  saveBytes,
   putFile,
   listCommits,
   async getBranchSha(repo, branch) {

@@ -117,7 +117,7 @@ test('a project takes only so many branches, each with a plain name', async () =
   expect(await branch('one-more')).toBe(413);
 }, 30_000);
 
-test('copies with every version are made two at a time', async () => {
+test('only two copies with every version are made at once, and the rest are told to try again', async () => {
   const { address, mine } = await startWithRemix('copied-song');
   let atOnce = 0;
   let mostAtOnce = 0;
@@ -134,7 +134,7 @@ test('copies with every version are made two at a time', async () => {
     Array.from({ length: 5 }, () => post(address, '/forkHistory', { sourceRepo: mine.repoName })),
   );
 
-  expect(copies.map(({ status }) => status)).toEqual([200, 200, 200, 200, 200]);
+  expect(copies.map(({ status }) => status).sort()).toEqual([200, 200, 503, 503, 503]);
   expect(mostAtOnce).toBe(2);
 });
 
