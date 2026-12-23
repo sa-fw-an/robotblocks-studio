@@ -99,3 +99,14 @@ test('the host can not remove themself, or someone who is not here', async () =>
   expect((await callAs(address, ada, 'remove', { who: ada.member })).status).toBe(400);
   expect((await callAs(address, ada, 'remove', { who: 'nobody' })).status).toBe(404);
 });
+
+test('one address may change who can join only 30 times a minute', async () => {
+  const address = await startRooms({ TRUST_PROXY: 'yes' });
+  const ada = await makeClosedRoom(address, OPEN);
+  const change = { member: ada.member, key: ada.key, access: 'ask' };
+  const url = `${address}/${ada.room}/access`;
+  for (let count = 0; count < 30; count += 1) expect((await post(url, change)).status).toBe(200);
+
+  expect(await post(url, change)).toEqual({ status: 429, body: { error: 'too-many' } });
+  expect((await post(url, change, '10.0.0.2')).status).toBe(200);
+});

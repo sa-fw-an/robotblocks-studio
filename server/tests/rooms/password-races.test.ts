@@ -139,3 +139,27 @@ test('someone who hangs up while their password is checked takes no place in the
   const { data } = await nextNamed(await openStream(address, ada), 'members');
   expect(data.members).toHaveLength(1);
 });
+
+test('while 100 passwords are being hashed, no more are taken', async () => {
+  const address = await startRooms({ TRUST_PROXY: 'yes' });
+  const ada = await makeClosedRoom(address, LOCKED);
+  const url = `${address}/${ada.room}/join`;
+  const joinFrom = (caller: string) => post(url, { name: 'Ben', password: 'red drum' }, caller);
+  hashing.isHeld = true;
+  // Each from its own address, past the limit on wrong passwords.
+  const joins = Array.from({ length: 100 }, (_item, index) => joinFrom(`10.0.1.${index}`));
+  await vi.waitFor(
+    () => {
+      expect(hashing.held).toHaveLength(100);
+    },
+    { timeout: 4000 },
+  );
+  hashing.isHeld = false;
+
+  const full = { status: 503, body: { error: 'server-full' } };
+  expect(await joinFrom('10.0.0.2')).toEqual(full);
+  expect(await callAs(address, ada, 'access', LOCKED)).toEqual(full);
+  for (const finish of hashing.held.splice(0)) finish();
+  await Promise.all(joins);
+  expect((await joinFrom('10.0.0.2')).status).toBe(403);
+});
