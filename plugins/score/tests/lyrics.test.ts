@@ -78,6 +78,8 @@ function sung(lyrics: string[]): PlayedNote {
     drums: [],
     start: makeFraction(0, 1),
     value: makeFraction(1, 4),
+    at: 0,
+    seconds: 0.5,
     isAccented: false,
     lyrics,
   };

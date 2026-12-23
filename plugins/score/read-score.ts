@@ -1,5 +1,6 @@
 import type { HeadlessRender, Project } from '@rbs/plugin-api';
 import type { StartingMusic } from '../music/services';
+import { placeLateStarts } from './late-start';
 import { findLyrics } from './lyrics';
 import { startOf } from './music-settings';
 import { drumPart, pitchedPart } from './parts';
@@ -20,12 +21,13 @@ export function readScore(
   { nameOf, roundedLine }: ScoreWords,
 ): Score {
   const { a4 } = music;
-  const playedThreads = readPlayedThreads(render, findLyrics(project)).map((thread) => ({
-    thread,
-    start: startOf(music, thread.notes),
-  }));
+  const threads = placeLateStarts(readPlayedThreads(render, findLyrics(project)));
+  const playedThreads = threads.map((thread) => ({ thread, start: startOf(music, thread.notes) }));
+  const [first] = threads;
   const parts = playedThreads.flatMap(({ thread, start }) => {
-    const pickup = pickupOfStack(project, thread.stack);
+    // A late stack rests from the first one's start, so it shares that one's short first bar.
+    const barsOf = first !== undefined && thread.startedAt > first.startedAt ? first : thread;
+    const pickup = pickupOfStack(project, barsOf.stack);
     const frame: PartFrame = { name: thread.name, start, a4, pickup, nameOf };
     const threadParts = [
       pitchedPart(thread, frame),

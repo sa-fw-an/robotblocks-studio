@@ -15,6 +15,8 @@ function playedNoteOf(heard: HeardNote): PlayedNote {
     drums: drums.map(({ instrument }) => instrument),
     start: heard.start,
     value: heard.value,
+    at: heard.at,
+    seconds: heard.seconds,
     isAccented: false,
     ...(change === undefined ? {} : { change }),
     source: {
@@ -35,7 +37,7 @@ export function writeHeard(
   nameOf: NameOf,
 ): HeardScore {
   const played = notesWithLength(notes.map(playedNoteOf));
-  const thread: PlayedThread = { thread: 1, stack: '', name: '', notes: played };
+  const thread: PlayedThread = { thread: 1, stack: '', name: '', startedAt: 0, notes: played };
   const start = startOf(music, played);
   const frame: PartFrame = { name: '', start, a4: music.a4, pickup, nameOf };
   const parts = {

@@ -32,6 +32,7 @@ const GOOD_NOTE = {
   pitches: ['sol 4'],
   drums: [],
   start: 0,
+  length: 0.5,
   wholeNotesPlayed: '0/1',
   noteValue: '1/4',
 };
@@ -176,6 +177,42 @@ test('a thread that played only notes with a length in seconds gives no part', (
   const score = readScore(PROJECT, renderOf([STARTED, noteAt('0', '0/1')]), MUSIC, WORDS);
 
   expect(score.parts).toEqual([]);
+});
+
+// A quarter note that lasts half a second, so a whole note lasts two.
+function timedNote(thread: number, start: number, wholeNotesPlayed: string): SentMessage {
+  const data = { ...GOOD_NOTE, thread, start, length: 0.5, wholeNotesPlayed };
+  return { name: 'music.notePlayed', data, runTime: start };
+}
+
+test('a stack that starts after a bar of the first one rests a bar before its first note', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      { ...STARTED, runTime: 0 },
+      timedNote(1, 0, '0'),
+      timedNote(1, 1.5, '3/4'),
+      { ...STARTED, runTime: 2 },
+      timedNote(2, 2, '0'),
+    ]),
+    MUSIC,
+    WORDS,
+  );
+  const answer = score.parts[1]?.measures ?? [];
+
+  expect(answer.map((measure) => measure.notes[0]?.isWholeBarRest)).toEqual([true, undefined]);
+  expect(answer[1]?.notes[0]?.pitches).toHaveLength(1);
+});
+
+test('when the first stack plays only later, as on a click, its music still starts at bar 1', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([{ ...STARTED, runTime: 9 }, timedNote(1, 9, '0')]),
+    MUSIC,
+    WORDS,
+  );
+
+  expect(score.parts[0]?.measures[0]?.notes[0]?.pitches).toHaveLength(1);
 });
 
 function drumsAt(wholeNotesPlayed: string, drums: string[]): SentMessage {
