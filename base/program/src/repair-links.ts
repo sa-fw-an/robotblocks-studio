@@ -3,7 +3,7 @@ import { sortedBlocks } from './block-order';
 import { cutLink, makeOwnStack } from './cut-link';
 import { listLinks } from './links';
 import type { OpenProblem } from './open-report';
-import { findDefinition } from './placeholders';
+import { makeDefinitionFinder } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 import { findShapeProblem } from './project-rules';
 
@@ -53,13 +53,13 @@ function removeSecondParents(project: Project): OpenProblem[] {
 }
 
 function detachMisplacedBlocks(project: Project, setup: ProgramSetup): OpenProblem[] {
+  const findDefinition = makeDefinitionFinder(project, setup);
   const problems: OpenProblem[] = [];
   for (const [id, block] of sortedBlocks(project)) {
-    const definition = findDefinition(project, block, setup);
+    const definition = findDefinition(block);
     for (const link of listLinks(block)) {
       const child = project.blocks[link.child];
-      const childDefinition =
-        child === undefined ? undefined : findDefinition(project, child, setup);
+      const childDefinition = child === undefined ? undefined : findDefinition(child);
       const problem = findShapeProblem(id, definition, link, childDefinition);
       if (problem === undefined) continue;
       cutLink(block, link.spot);
