@@ -97,7 +97,7 @@ for some passes only, read as for every pass), and later program changes.
 
 ## Problems it says
 
-Not XML (or broken XML), XML that is not MusicXML, a broken `.mxl` or one that holds no score,
+Not XML (or broken XML), XML that is not MusicXML, a broken `.mxl`, one that holds no score or one whose score unpacks to more than 100 MB,
 and a score whose repeats would play too long (more than 20000 measures).
 
 ## Needs
