@@ -13,7 +13,7 @@ import { playRow, secondsOf } from '../playback';
 import type { Voice } from '../playback';
 import { readInstrument, readSetup } from '../read-setup';
 import type { OptionalPlugins } from '../read-setup';
-import { gridToSave, restoreGrid } from '../saved-grid';
+import { gridToSave, readOwnRows, restoreGrid } from '../saved-grid';
 import { makeSaveStep, spellPitchRows } from '../write-blocks';
 import { makeRowsStep } from '../write-rows';
 import type { RowsEdit } from '../write-rows';
@@ -87,11 +87,18 @@ type GridSetup = { api: PluginApi; toolWindow: ToolWindow; optional: OptionalPlu
 // The window keeps the grid shown for its tool block, so closing and opening it again, or reloading the page, brings it back.
 function useKeptGrid({ api, toolWindow, optional }: GridSetup) {
   const [setup] = useState(() => readSetup(api.program.read(), toolWindow.openedFrom, optional));
-  const [grid, setGrid] = useState(() => restoreGrid(toolWindow.savedWork, setup));
+  const { openedFrom, savedWork } = toolWindow;
+  // The tool block can be deleted while the window is open.
+  const hasToolBlock = () =>
+    openedFrom !== undefined && api.program.read().blocks[openedFrom] !== undefined;
+  const [grid, setGrid] = useState(() => {
+    const ownRows = hasToolBlock() ? undefined : readOwnRows(savedWork, optional);
+    return restoreGrid(savedWork, setup, ownRows);
+  });
   // With a step that writes the rows into blocks, one undo takes back both.
   const keepGrid = (next: Grid, step?: EditStep) => {
     setGrid(next);
-    toolWindow.saveWork(gridToSave(next, setup), step);
+    toolWindow.saveWork(gridToSave(next, setup, hasToolBlock()), step);
   };
   return { grid, setGrid, keepGrid };
 }
