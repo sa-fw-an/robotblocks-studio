@@ -188,3 +188,39 @@ const PLANS: OutlinePlan[] = [
 test.each(PLANS)('the $shape outline matches its snapshot', (plan) => {
   expect(drawOutline(plan)).toMatchSnapshot();
 });
+
+test('a Value with a mouth keeps its plug, and its mouth starts after the plug', () => {
+  const plan: OutlinePlan = {
+    shape: 'value',
+    bodyWidth: 100,
+    height: 85,
+    sockets: [],
+    mouths: [{ top: 32, bottom: 64 }],
+  };
+
+  expect(drawOutline(plan)).toMatchSnapshot();
+});
+
+// say (count { step 1 }), and beside it say (gone.count { step 2 }), a block whose plugin is off.
+const countingProject = makeToyProject(
+  {
+    sa: { name: 'toy.say', slots: { words: { block: 'co' } } },
+    co: { name: 'toy.count-inside', inside: { do: 'st' } },
+    st: { name: 'toy.step', slots: { far: 1 } },
+    sb: { name: 'toy.say', slots: { words: { block: 'gc' } } },
+    gc: { name: 'gone.count', inside: { do: 'su' } },
+    su: { name: 'toy.step', slots: { far: 2 } },
+  },
+  [
+    { top: 'sa', x: 0, y: 0 },
+    { top: 'sb', x: 400, y: 0 },
+  ],
+);
+
+test('a Value in a slot draws the blocks in its mouth, whether or not its plugin is on', async () => {
+  await mountEditor(countingProject);
+
+  const names = within(workspace()).getAllByRole('treeitem').map(blockNameOf);
+
+  expect(names).toEqual(expect.arrayContaining(['count', 'step 1', 'step 2']));
+});

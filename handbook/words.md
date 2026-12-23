@@ -12,7 +12,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **shape** | Where a block connects. Six of them: Command, Holder, Start, End, Value, Yes/No. | type, kind |
 | **Command** | Snaps above and below, like `forward`. | statement |
 | **Holder** | A Command with one or more mouths, like `repeat`. | C-block, clamp |
-| **mouth** | The space inside a Holder or Start. One mouth is called `do`. | body, clamp |
+| **mouth** | The space inside a Holder or Start, or inside a Value that measures blocks. One mouth is called `do`. | body, clamp |
 | **Start** | Wraps its whole stack, like `start` or `when I receive`. | hat |
 | **End** | Nothing goes below it, like `stop`. | cap |
 | **Value** | Plugs into a slot and gives back a value, like `random`. | reporter |

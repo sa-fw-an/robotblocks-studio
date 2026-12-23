@@ -1,5 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`a Value with a mouth keeps its plug, and its mouth starts after the plug 1`] = `"M 16 0 H 96 A 4 4 0 0 1 100 4 V 26 A 6 6 0 0 1 94 32 H 52 v 3 h -15 v -3 H 32 A 8 8 0 0 0 24 40 V 56 A 8 8 0 0 0 32 64 H 37 v 3 h 15 v -3 H 58 A 6 6 0 0 1 64 70 V 81 A 4 4 0 0 1 60 85 H 16 A 4 4 0 0 1 12 81 V 19 H 6 V 24 H 0 V 8 H 6 V 13 H 12 V 4 A 4 4 0 0 1 16 0 Z"`;
+
 exports[`the command outline matches its snapshot 1`] = `"M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 94 A 6 6 0 0 1 100 6 V 13 H 94 V 8 H 88 V 24 H 94 V 19 H 100 V 26 A 6 6 0 0 1 94 32 H 28 v 3 h -15 v -3 H 6 A 6 6 0 0 1 0 26 Z"`;
 
 exports[`the end outline matches its snapshot 1`] = `"M 0 6 A 6 6 0 0 1 6 0 H 13 v 3 h 15 v -3 H 94 A 6 6 0 0 1 100 6  V 26 A 6 6 0 0 1 94 32 H 28 L 20.5 38 L 13 32 H 6 A 6 6 0 0 1 0 26 Z"`;
