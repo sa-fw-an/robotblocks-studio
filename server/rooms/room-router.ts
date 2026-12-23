@@ -17,7 +17,6 @@ import type { Refusals } from './refusals.ts';
 import { BAD_REQUEST, DONE, FORBIDDEN, NO_ROOM, NOT_HOST } from './replies.ts';
 import { TOO_BIG, TOO_MANY } from './replies.ts';
 import {
-  ACCESS_RULE,
   ASSET_BODY_BYTES,
   JOIN_RULE,
   MAKE_ROOM_RULE,
@@ -64,8 +63,13 @@ function answerBadCall(refusals: Refusals): ErrorRequestHandler {
   };
 }
 
-/** What stands in front of every member's route. `checkFirst` runs before the body is read. */
-type MemberGate = { send: SendAnswer; refusals: Refusals; checkFirst: RoomHandler };
+/** What stands in front of every member's route, before its body is read. `checkBig` is for the big bodies. */
+type MemberGate = {
+  send: SendAnswer;
+  refusals: Refusals;
+  knowRoom: RoomHandler;
+  checkBig: RoomHandler;
+};
 type AddMemberRoute = (path: string, mostBytes: number, act: MemberAction) => void;
 
 function makeAddRoute(router: Router, rooms: Rooms, gate: MemberGate): AddMemberRoute {
@@ -78,7 +82,8 @@ function makeAddRoute(router: Router, rooms: Rooms, gate: MemberGate): AddMember
       // A caller that hung up gets no answer.
       if (!response.destroyed) gate.send(response, () => reply);
     };
-    router.post(`/:room/${path}`, gate.checkFirst, express.json({ limit: mostBytes }), answer);
+    const checkFirst = mostBytes > SMALL_BODY_BYTES ? gate.checkBig : gate.knowRoom;
+    router.post(`/:room/${path}`, checkFirst, express.json({ limit: mostBytes }), answer);
   };
 }
 
@@ -180,8 +185,9 @@ export function makeRoomRouter(limits: ServerLimits, now: () => number): Router 
     else send(response, () => NO_ROOM);
   };
   const refusals = makeRefusals(REFUSED_CALL_RULE, now);
-  // A caller with too many wrong keys or broken bodies can't make the server read more big ones.
-  const checkFirst: RoomHandler = (request, response, next) => {
+  // A caller with too many wrong keys or broken bodies can't make the server read more big ones. Small ones
+  // are still read, so nobody behind the host's address can stop the host from removing people.
+  const checkBig: RoomHandler = (request, response, next) => {
     if (refusals.hasTooMany(request.ip ?? '')) send(response, () => TOO_MANY);
     else knowRoom(request, response, next);
   };
@@ -199,8 +205,7 @@ export function makeRoomRouter(limits: ServerLimits, now: () => number): Router 
     express.json({ limit: SMALL_BODY_BYTES }),
     answerJoin(rooms, sendBig),
   );
-  router.post('/:room/access', limitCallers(ACCESS_RULE, now, send));
-  const addRoute = makeAddRoute(router, rooms, { send, refusals, checkFirst });
+  const addRoute = makeAddRoute(router, rooms, { send, refusals, knowRoom, checkBig });
   addMemberRoutes(addRoute, rooms);
   addHostRoutes(addRoute, rooms);
   router.get('/:room/events', answerEvents(rooms, send));

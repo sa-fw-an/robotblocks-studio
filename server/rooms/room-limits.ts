@@ -70,7 +70,7 @@ export const JOIN_RULE: RateRule = { most: 60, windowMs: MINUTE_MS };
 export const WRONG_PASSWORD_RULE: RateRule = { most: 10, windowMs: MINUTE_MS };
 // For each room and address, so someone turned away can't keep calling the host.
 export const ASK_RULE: RateRule = { most: 10, windowMs: MINUTE_MS };
-// Each change to a password costs a slow hash.
+// Counted for each member who acts as host. Each change to a password costs a slow hash.
 export const ACCESS_RULE: RateRule = { most: 30, windowMs: MINUTE_MS };
 // Counted for each member, not each address: about 30 calls a second, faster than anyone edits.
 export const MEMBER_CALL_RULE: RateRule = { most: 300, windowMs: 10 * SECOND_MS };

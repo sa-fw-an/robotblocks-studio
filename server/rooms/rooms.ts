@@ -13,6 +13,7 @@ import { makeRefusals } from './refusals.ts';
 import { BAD_REQUEST, FORBIDDEN, NO_ROOM } from './replies.ts';
 import { SERVER_FULL, TOO_BIG, TOO_MANY } from './replies.ts';
 import {
+  ACCESS_RULE,
   ASK_RULE,
   EMPTY_ROOM_MS,
   MEMBER_CALL_RULE,
@@ -54,6 +55,7 @@ export function addMember(room: Room, name: string, pass: Pass, now: () => numbe
     quietSince: now(),
     stepNumbers: new Map(),
     mayCall: makeRateLimit(MEMBER_CALL_RULE, now),
+    mayChangeAccess: makeRateLimit(ACCESS_RULE, now),
   };
   room.members.set(member.id, member);
   tellMembers(room);
@@ -78,6 +80,7 @@ function makeEmptyRoom(rooms: Rooms, maker: Maker, entry: Entry, project: Buffer
     accessCalls: 0,
     entryCall: 0,
     passes: [],
+    endedPasses: [],
     wrongPasswords: makeRefusals(WRONG_PASSWORD_RULE, rooms.now),
     waiters: new Map(),
     askingEvent: askingEventFor([]),

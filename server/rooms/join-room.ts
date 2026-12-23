@@ -2,9 +2,9 @@ import type { Reply } from '../json.ts';
 import { addWaiter } from './door.ts';
 import type { PasswordCheck } from './entry.ts';
 import { readName } from './names.ts';
-import { addPass, findPass } from './passes.ts';
+import { addPass, findPass, hasEndedPass } from './passes.ts';
 import { tellPlace } from './places.ts';
-import { BAD_REQUEST, ROOM_FULL, WRONG_PASSWORD } from './replies.ts';
+import { BAD_REQUEST, PASS_ENDED, ROOM_FULL, WRONG_PASSWORD } from './replies.ts';
 import { MOST_MEMBERS } from './room-limits.ts';
 import type { Pass, Room, Rooms } from './room-types.ts';
 import { addMember } from './rooms.ts';
@@ -16,6 +16,14 @@ function dropClosedPages(room: Room, pass: Pass): void {
     room.members.delete(member.id);
     if (member.place !== null) tellPlace(room, member);
   }
+}
+
+// The host always gets in, so nobody can fill the room to keep them out. Only their own tabs count then.
+function isFullFor(room: Room, pass: Pass | undefined): boolean {
+  const members = [...room.members.values()];
+  const counted =
+    pass?.isHost === true ? members.filter((member) => member.pass === pass) : members;
+  return counted.length >= MOST_MEMBERS;
 }
 
 /** Someone who wants to join: what they sent, their address, and what the check of their password gave. */
@@ -33,12 +41,13 @@ function askAtDoor(rooms: Rooms, room: Room, name: string, joiner: Joiner): Repl
 /** Lets one more person in with the newest snapshot, or makes them wait at the door. Their event stream brings the steps after it. */
 export function joinRoom(rooms: Rooms, room: Room, joiner: Joiner): Reply {
   const { body, check } = joiner;
+  if (hasEndedPass(room, body)) return PASS_ENDED;
   if (check.refusal !== undefined) return check.refusal;
   const name = readName(body);
   if (name === undefined) return BAD_REQUEST;
   const found = findPass(room, body);
   if (found !== undefined) dropClosedPages(room, found.pass);
-  if (room.members.size >= MOST_MEMBERS) return ROOM_FULL;
+  if (isFullFor(room, found?.pass)) return ROOM_FULL;
   const refusal = found === undefined ? askAtDoor(rooms, room, name, joiner) : undefined;
   if (refusal !== undefined) return refusal;
   const { pass, text } = found ?? addPass(room, false);
