@@ -1,24 +1,25 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import type { Registry } from '@rbs/kernel';
-import { pluginOfName } from '@rbs/plugin-api';
+import { offeredFeatures, pluginOfName } from '@rbs/plugin-api';
 import type { PluginInfo, ServerApi } from '@rbs/plugin-api';
 
 /** What the window's lists of buttons, tiles and tools read. */
 export type ShownRegistry = Pick<Registry, 'pieces' | 'tools' | 'toolGroups' | 'palettes'>;
 
-/** The plugins that need a server, by name, while no server address is set. A server that only doesn't answer hides none, so they can say why. */
+/** The plugins whose server feature isn't offered, by name: no address is set, the server hasn't answered yet,
+ * or the feature is off there. Once offered they stay when the connection is lost, so they can say why they stopped. */
 export function useHiddenPlugins(
   plugins: readonly PluginInfo[],
   server: Pick<ServerApi, 'connection' | 'watchConnection'>,
 ): ReadonlySet<string> {
-  const hasNoServer = useSyncExternalStore(
-    server.watchConnection,
-    () => server.connection().kind === 'off',
-  );
+  // The connection is a new object only when it changed, so React can compare it.
+  const connection = useSyncExternalStore(server.watchConnection, server.connection);
   return useMemo(() => {
-    const needServer = plugins.filter((info) => info.serverFeature !== undefined);
-    return new Set(hasNoServer ? needServer.map((info) => info.name) : []);
-  }, [plugins, hasNoServer]);
+    const offered = offeredFeatures(connection);
+    const isHidden = ({ serverFeature }: PluginInfo) =>
+      serverFeature !== undefined && !offered.includes(serverFeature);
+    return new Set(plugins.filter(isHidden).map((info) => info.name));
+  }, [plugins, connection]);
 }
 
 /** The registry without the hidden plugins' tools, buttons and tiles. */

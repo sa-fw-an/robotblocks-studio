@@ -57,9 +57,6 @@ export async function turnOnPlugins(page: Page, titles: readonly string[]): Prom
   await expect(screen).toHaveCount(0);
 }
 
-/** An address where no server answers, for tests that need the plugins a server address shows. */
-export const SILENT_SERVER = 'http://127.0.0.1:9';
-
 /** Types the server address in Settings › Online, as a user would, closes Settings, and waits until it is stored. */
 export async function setServerAddress(page: Page, address: string): Promise<void> {
   await page.getByRole('button', { name: 'Settings', exact: true }).click();

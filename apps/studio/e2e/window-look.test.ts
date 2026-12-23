@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { chooseFromProjectMenu } from './project-menu-page';
-import { setServerAddress, SILENT_SERVER, turnOnPlugins } from './settings-page';
+import { fakeConnection, SILENT_SERVER } from './server-page';
+import { setServerAddress, turnOnPlugins } from './settings-page';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -25,6 +26,7 @@ test('Settings scrolls with the same thin, quiet scrollbar as the palette bar', 
 test('a plugin’s toolbar button is as quiet as the window’s own, not the browser’s raw button', async ({
   page,
 }) => {
+  await fakeConnection(page, ['ai']);
   await openApp(page);
   await setServerAddress(page, SILENT_SERVER);
   await turnOnPlugins(page, ['Ask']);

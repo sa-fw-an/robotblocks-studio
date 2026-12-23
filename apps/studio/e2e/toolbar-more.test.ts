@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { openTour } from './help-page';
-import { setServerAddress, SILENT_SERVER, turnOnPlugins } from './settings-page';
+import { fakeConnection, SILENT_SERVER } from './server-page';
+import { setServerAddress, turnOnPlugins } from './settings-page';
 
 // So narrow that Ask, the one plugin button in the toolbar, moves into More. A 320 px phone still fits it.
 const NARROW = { width: 250, height: 700 };
@@ -13,8 +14,9 @@ function toolbar(page: Page) {
 }
 
 async function openWithAsk(page: Page, size: { width: number; height: number }): Promise<void> {
+  await fakeConnection(page, ['ai']);
   await openApp(page);
-  // Ask shows only while a server address is set.
+  // Ask shows only while a server offers it.
   await setServerAddress(page, SILENT_SERVER);
   await turnOnPlugins(page, ['Ask']);
   await page.setViewportSize(size);

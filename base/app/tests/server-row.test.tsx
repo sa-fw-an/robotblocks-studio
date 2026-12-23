@@ -96,7 +96,7 @@ test('a lost connection says so, and that it is trying again', () => {
     { kind: 'connected', features: [] },
   );
 
-  connection.change({ kind: 'lost' });
+  connection.change({ kind: 'lost', features: [] });
 
   expect(statusText()).toBe('Lost connection, trying again. Check that the server is running.');
 });

@@ -34,16 +34,21 @@ function makeServer() {
   };
 }
 
-test('the plugins that need a server are hidden only while no address is set', () => {
+test.each<[string, ServerConnection, string[]]>([
+  ['no address is set', { kind: 'off' }, ['ask', 'planet']],
+  ['the server has not answered yet', { kind: 'connecting' }, ['ask', 'planet']],
+  ['the server never answered', { kind: 'lost', features: [] }, ['ask', 'planet']],
+  ['the server offers one of them', { kind: 'connected', features: ['ai'] }, ['planet']],
+  ['the server is lost after offering one', { kind: 'lost', features: ['ai'] }, ['planet']],
+])('when %s, the plugins whose feature is not offered are hidden', (_when, connection, hidden) => {
   const server = makeServer();
   const { result } = renderHook(() => useHiddenPlugins(PLUGINS, server));
-  expect([...result.current]).toEqual(['ask', 'planet']);
 
   act(() => {
-    server.change({ kind: 'lost' });
+    server.change(connection);
   });
 
-  expect([...result.current]).toEqual([]);
+  expect([...result.current]).toEqual(hidden);
 });
 
 const boat: PieceDefinition = {
