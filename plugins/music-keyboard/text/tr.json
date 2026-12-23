@@ -1,6 +1,10 @@
 {
   "title": "Müzik klavyesi",
   "description": "Piyano tuşlarında, bilgisayar tuşlarında ya da bir MIDI klavyede nota çal ve onları nota bloklarına kaydet.",
+  "templates": {
+    "music-keyboard": "müzik klavyesi",
+    "chromatic-keyboard": "kromatik klavye"
+  },
   "music-keyboard": {
     "label": "müzik klavyesi",
     "help": "Müzik klavyesi'ni açmak için tıkla: nota çal ve onları nota bloklarına kaydet."

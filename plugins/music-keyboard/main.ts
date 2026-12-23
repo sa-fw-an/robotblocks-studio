@@ -1,9 +1,11 @@
 import { definePlugin } from '@rbs/plugin-api';
 import musicKeyboardBlock from './blocks/music-keyboard';
 import { KeyboardView } from './keyboard-view';
+import { KEYBOARD_TEMPLATES } from './templates';
 
 export default definePlugin({
   blocks: [musicKeyboardBlock],
+  templates: KEYBOARD_TEMPLATES,
   tools: [
     {
       name: 'keys',

@@ -1,6 +1,10 @@
 {
   "title": "Tastiera musicale",
   "description": "Suona note sui tasti del pianoforte, sui tasti del computer o su una tastiera MIDI, e registrale in blocchi nota.",
+  "templates": {
+    "music-keyboard": "tastiera musicale",
+    "chromatic-keyboard": "tastiera cromatica"
+  },
   "music-keyboard": {
     "label": "tastiera musicale",
     "help": "Clicca per aprire la Tastiera musicale: suona note e registrale in blocchi nota."
