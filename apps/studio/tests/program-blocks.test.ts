@@ -97,3 +97,14 @@ test('run block runs an action by its name', async () => {
   expect(result.errors).toEqual([]);
   expect(printedLines(result.messages)).toEqual(['hello']);
 });
+
+test('run block passes over a value block with the same name', async () => {
+  const base = await startTestBase(['logic', 'sound', 'music', 'program-blocks']);
+  const printVolume = withPlug(block('logic.print'), 'value', block('music.volume'));
+  const run = block('program-blocks.run-block', { block: 'volume' });
+  openProject(base, projectText([[printVolume, run]]));
+
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(result.errors).toMatchObject([{ data: { code: 'noBlockNamed' } }]);
+});

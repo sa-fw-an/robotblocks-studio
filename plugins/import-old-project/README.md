@@ -104,6 +104,8 @@ blocks work this way on purpose:
   rounded it to a whole number.
 - **A simple tuplet inside a tuplet** gave each of its notes the whole note value there; ours always
   fits them into one, as outside.
+- **Measuring an interval** with fewer than two pitches inside showed a message and gave 0; ours
+  turns the block red.
 - **Move block** used places on the stage; ours uses places in the workspace. The old block also
   stayed joined to the block above it, so it still ran there; ours comes out of its stack.
 - **Run block** by name looked for the words on the block in the language of the app. Ours looks for
