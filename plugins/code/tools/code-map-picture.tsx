@@ -34,9 +34,9 @@ function shortName(name: string): string {
 
 // What a box is, in words, like `action jump`.
 function boxWords(api: PluginApi, box: MapBox): string {
-  if (box.top === undefined) return api.text.find('map.missing').replace('{name}', box.name);
+  if (box.top === undefined) return api.text.find('map.missing').replace('{name}', () => box.name);
   if (!box.isAction) return box.name === '' ? api.text.find('map.start') : box.name;
-  return api.text.find('map.action').replace('{name}', box.name);
+  return api.text.find('map.action').replace('{name}', () => box.name);
 }
 
 // How an action calls itself, in a sentence; none when it doesn't.
@@ -76,8 +76,10 @@ function MapBoxShape({ api, box, notes, isDynamic, isLooping }: BoxProps): React
         if (top !== undefined) api.tools.showBlock(top);
       }}
       onKeyDown={(event) => {
-        if (top !== undefined && (event.key === 'Enter' || event.key === ' '))
-          api.tools.showBlock(top);
+        if (top === undefined || (event.key !== 'Enter' && event.key !== ' ')) return;
+        // Space would scroll the map too.
+        event.preventDefault();
+        api.tools.showBlock(top);
       }}
     >
       <title>{words}</title>

@@ -15,15 +15,17 @@ export function readFailure(data: PlainValue): Failure | undefined {
   return { block, code, params: params ?? null };
 }
 
-/** Keeps the last block that failed, until the next Play. Called in the plugin's `start`. */
+/** Keeps the last block that failed, until the next Play or the next project. Called in the plugin's `start`. */
 export function watchFailures(api: PluginApi): void {
   lastFailure = undefined;
   api.messages.on('run.blockFailed', (message) => {
     lastFailure = readFailure(message.data) ?? lastFailure;
   });
-  api.messages.on('run.started', () => {
-    lastFailure = undefined;
-  });
+  for (const message of ['run.started', 'program.opened']) {
+    api.messages.on(message, () => {
+      lastFailure = undefined;
+    });
+  }
 }
 
 /** The last block that failed since Play was pressed, or undefined when none has. */

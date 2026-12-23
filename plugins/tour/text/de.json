@@ -112,6 +112,7 @@
     "ask": "Fragen",
     "askAbout": "Antworten zu diesem Projekt",
     "helper": "Helfer",
+    "builder": "Baumeister",
     "tuneMaker": "Melodiemacher",
     "reflection": "Rückblick",
     "askModes": "Modi",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Fragen",
-      "text": "Fragen öffnet sich neben deinen Blöcken. Der Helfer beantwortet Fragen und kann ein Projekt machen oder reparieren, der Melodiemacher macht Melodien, und Rückblick spricht über das, was du gemacht hast. Fragen braucht einen Server."
+      "text": "Fragen öffnet sich neben deinen Blöcken. Der Helfer beantwortet Fragen und kann ein Projekt machen oder reparieren, der Baumeister macht in deinem Projekt, was du sagst, der Melodiemacher macht Melodien, und Rückblick spricht über das, was du gemacht hast. Fragen braucht einen Server."
     },
     "planet": {
       "title": "Planet",

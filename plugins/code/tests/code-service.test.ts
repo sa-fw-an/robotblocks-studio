@@ -69,7 +69,7 @@ test('findProblem gives the words and line of a problem, and nothing for code th
   );
 });
 
-test('put replace takes every old stack away and adds the new ones in one step', async () => {
+test('put replace takes every old stack away and puts the new one in its place, in one step', async () => {
   const applied: EditStep[] = [];
   const code = await codeService(TWO_STACKS, applied);
 
@@ -85,6 +85,16 @@ test('put replace takes every old stack away and adds the new ones in one step',
   });
 });
 
+test('put replace keeps the top block of a stack that is only changed, so its Mute and Solo stay', async () => {
+  const applied: EditStep[] = [];
+  const code = await codeService(TWO_STACKS, applied);
+
+  code.put('async function stack2(mouse) {\n  mouse.penUp();\n  mouse.clear();\n}', 'replace');
+
+  expect(applied[0]?.focus).toEqual(['b2']);
+  expect(applied[0]?.changes.at(-1)).toMatchObject({ kind: 'addStack', stack: { x: 340, y: 40 } });
+});
+
 test('put add keeps the old stacks and puts the new one to their right', async () => {
   const applied: EditStep[] = [];
   const code = await codeService(TWO_STACKS, applied);
@@ -93,7 +103,11 @@ test('put add keeps the old stacks and puts the new one to their right', async (
 
   const kinds = applied[0]?.changes.map((change) => change.kind);
   expect(kinds).not.toContain('removeStack');
-  expect(applied[0]?.changes.at(-1)).toMatchObject({ kind: 'addStack', stack: { x: 340 + 320 } });
+  expect(applied[0]?.changes.at(-1)).toMatchObject({
+    kind: 'addStack',
+    index: 2,
+    stack: { x: 340 + 320 },
+  });
 });
 
 test('put with a problem changes nothing and gives its words', async () => {
