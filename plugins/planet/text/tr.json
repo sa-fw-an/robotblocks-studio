@@ -11,7 +11,6 @@
     "back": "Projeme geri dön",
     "tutorial": "Nasıl çalışır",
     "search": "Proje ve kişi ara",
-    "openSettings": "Ayarlar'ı aç",
     "tryAgain": "Yeniden dene"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Projemi takip et…",
     "openHere": "Şimdi aç",
     "shown": "Gezegen'de",
-    "hidden": "Yalnızca sen",
+    "hidden": "Gizli",
     "waiting": "Çevrimiçi olmayı bekliyor",
     "open": "Aç",
     "search": "Projelerimde bul",
@@ -113,6 +112,7 @@
     "waitingNote": "Burada kaydedilen {count} an eşitlenmeyi bekliyor. {room} tane daha bekleyebilir.",
     "share": "Gezegen'de paylaş…",
     "hide": "Gezegen'den gizle",
+    "hideNote": "Gizli olsa da bağlantısı olan herkes onu açabilir.",
     "branch": "Bir dal oluştur…",
     "duplicate": "Çoğalt",
     "offer": "Değişikliklerimi öner…",
@@ -123,11 +123,13 @@
     "title": "Sana önerilen değişiklikler",
     "none": "Henüz kimse değişiklik önermedi.",
     "by": "{maker} tarafından, {when}",
-    "open": "Aç"
+    "open": "Aç",
+    "close": "Reddet",
+    "fromRemix": "Bir remiksten değişiklikler"
   },
   "trackDialog": {
     "title": "Projemi takip et",
-    "intro": "Gezegen bunu, yalnızca senin için, ilk an olarak saklar. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
+    "intro": "Gezegen bunu ilk an olarak saklar. Sen paylaşana kadar gizli kalır, ama bağlantısı olan herkes onu açabilir. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
     "name": "Ad",
     "description": "Bu ne?",
     "keyNote": "Onu sonradan yalnızca bu tarayıcı değiştirebilir. Bu sitenin verileri silinirse ya da başka bir tarayıcı kullanırsan, kimse değiştiremez.",
@@ -223,7 +225,7 @@
     "tracked": "Takip başladı. Kaydettiğin her an saklanır.",
     "trackWaiting": "Çevrimdışısın. Takip, yeniden çevrimiçi olduğunda başlar.",
     "shared": "Gezegen'de paylaşıldı.",
-    "hidden": "Gizlendi. Onu yalnızca sen bulabilirsin.",
+    "hidden": "Gizlendi. Bağlantısı olan herkes onu hâlâ açabilir.",
     "reported": "Bildirildi. Teşekkürler.",
     "downloaded": "İndirildi.",
     "momentSaved": "An kaydedildi. Zamanda yolculuk'ta.",
@@ -232,12 +234,14 @@
     "wentBack": "O ana geri dönüldü. Geri Al değişikliklerini geri getirir.",
     "cleared": "Değişikliklerin geri alındı. Geri Al onları geri getirir.",
     "branched": "Dal oluşturuldu.",
-    "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir."
+    "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir.",
+    "offerClosed": "Öneri reddedildi."
   },
   "problems": {
-    "off": "Bu sunucu Gezegen olmadan çalışıyor. Ayarlar'dan başka birini seç.",
+    "off": "Bu sunucu Gezegen olmadan çalışıyor.",
     "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
     "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",
+    "full": "Planet dolu. Şimdilik yeni bir şey sığmıyor.",
     "wrongKey": "Bu tarayıcı o projeyi değiştiremez.",
     "notFound": "O proje artık Gezegen'de yok.",
     "badInput": "Gezegen bunu kullanamadı. Yazdıklarını kontrol et ve yeniden dene.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "Zaten 5 kayıt eşitlenmeyi bekliyor. Önce onları göndermek için çevrimiçi ol.",
     "stillWaiting": "Bu proje önce çevrimiçi olmayı bekliyor.",
     "other": "Sunucuda bir şeyler ters gitti. Yeniden dene.",
-    "notConnected": "Gezegen'in bir sunucuya ihtiyacı var. Adresini Ayarlar'da ekle."
+    "notConnected": "Gezegen'in bir sunucuya ihtiyacı var."
   },
   "link": {
     "pressPlay": "Bu projeyi dinlemek için Çal'a bas.",
     "play": "Çal",
-    "notConnected": "Bu bağlantı Gezegen'deki bir projeyi açar, ama Gezegen bağlı değil. Ayarlar'da bir sunucu ekle, sonra bağlantıyı yeniden aç."
+    "notConnected": "Bu bağlantı Gezegen'deki bir projeyi açar, ama Gezegen bağlı değil."
   }
 }

@@ -53,7 +53,7 @@ export function makeBaseStandIns(): BaseParts {
     },
     assets: { store: notJoinedYet, read: notJoinedYet },
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },
-    sharing: { start: notJoinedYet },
+    sharing: { start: notJoinedYet, watchPlace: notJoinedYet, showPeople: notJoinedYet },
     engine: {
       trigger: notJoinedYet,
       holdRunUntil: notJoinedYet,

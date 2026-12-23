@@ -24,7 +24,7 @@ test("Bedrock is called through its OpenAI-style address, with its API key and t
   const answer = await askModel(
     config,
     { system: 'Be kind.', messages: [{ role: 'user', text: 'Hi' }], maxTokens: 50 },
-    new AbortController().signal,
+    { hungUp: new AbortController().signal, takeCall: () => true },
   );
 
   const [url, init] = fetchFake.mock.calls[0] ?? [];

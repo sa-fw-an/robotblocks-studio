@@ -264,25 +264,8 @@ test('a remix offers its changes to the project it came from', async () => {
   await vi.waitFor(() => {
     expect(calls.find((call) => call.path === '/create-pr')?.body).toEqual({
       forkRepo: 'my-tune',
+      key: 'secret',
       updatedProjectData: SAVE_BASE64,
     });
-  });
-});
-
-test('changes others offered show under Time travel, each to open', async () => {
-  storeMemory({ mine: [TRACKED] });
-  const offer = {
-    pr: { number: 4, title: 'Louder', user: { login: 'ana' }, created_at: '' },
-    projectData: SAVE_BASE64,
-  };
-  fakeServer({ ...HISTORY, '/openPR': [offer] });
-  const { openProject } = await showPlanet({ shown: 'mine' });
-
-  const offers = await screen.findByRole('region', { name: 'Changes offered to you' });
-  await within(offers).findByText('Louder');
-  fireEvent.click(within(offers).getByRole('button', { name: 'Open' }));
-
-  await vi.waitFor(() => {
-    expect(openProject).toHaveBeenCalledWith({ bytes: SAVE_BYTES, title: 'Louder' });
   });
 });

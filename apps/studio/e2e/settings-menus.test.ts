@@ -60,7 +60,7 @@ for (const size of SIZES) {
   });
 }
 
-test('Settings lists General, Look and size, Online and Blocks and tools, with no Project, and the open one is current', async ({
+test('Settings lists General, Look and size and Blocks and tools, with no Project, and the open one is current', async ({
   page,
 }) => {
   await openApp(page);
@@ -69,28 +69,13 @@ test('Settings lists General, Look and size, Online and Blocks and tools, with n
 
   await sections.getByRole('button', { name: 'Blocks and tools', exact: true }).click();
 
-  for (const name of ['General', 'Look and size', 'Online']) {
+  for (const name of ['General', 'Look and size']) {
     await expect(sections.getByRole('button', { name, exact: true })).toBeVisible();
   }
   await expect(sections.getByRole('button', { name: 'Project', exact: true })).toHaveCount(0);
   await expect(
     sections.getByRole('button', { name: 'Blocks and tools', exact: true }),
   ).toHaveAttribute('aria-current', 'true');
-});
-
-test('the server address shows its connection live, in a polite line', async ({ page }) => {
-  await openApp(page);
-  const settings = await openSettingsSection(page, 'Online');
-  const address = settings.getByRole('textbox', { name: 'Server address' });
-  const status = settings.getByRole('status');
-
-  await expect(status).toHaveText('Working on your own.');
-  await expect(settings.getByRole('button', { name: 'Check' })).toHaveCount(0);
-  await address.fill('localhost');
-  await expect(status).toHaveText("That isn't a web address. It starts with http:// or https://.");
-  await address.fill('http://127.0.0.1:9');
-  await expect(status).toHaveText(/Lost connection, trying again/);
-  await expect(settings.getByRole('button', { name: /^Turn on/ })).toHaveCount(0);
 });
 
 for (const size of SIZES) {

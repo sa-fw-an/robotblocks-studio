@@ -11,7 +11,6 @@
     "back": "Back to my project",
     "tutorial": "How it works",
     "search": "Search projects and people",
-    "openSettings": "Open Settings",
     "tryAgain": "Try again"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Track my project…",
     "openHere": "Open now",
     "shown": "On Planet",
-    "hidden": "Only you",
+    "hidden": "Hidden",
     "waiting": "Waits to go online",
     "open": "Open",
     "search": "Find in my projects",
@@ -113,6 +112,7 @@
     "waitingNote": "{count} saved here wait to sync. {room} more can wait.",
     "share": "Share on Planet…",
     "hide": "Hide from Planet",
+    "hideNote": "Even hidden, anyone with the link can open it.",
     "branch": "Make a branch…",
     "duplicate": "Duplicate",
     "offer": "Offer my changes…",
@@ -123,11 +123,13 @@
     "title": "Changes offered to you",
     "none": "No one has offered changes yet.",
     "by": "From {maker}, {when}",
-    "open": "Open"
+    "open": "Open",
+    "close": "Turn down",
+    "fromRemix": "Changes from a remix"
   },
   "trackDialog": {
     "title": "Track my project",
-    "intro": "Planet keeps this as the first moment, only for you. Save more moments later, travel back to any of them, and share it when you are ready.",
+    "intro": "Planet keeps this as the first moment. It stays hidden until you share it, but anyone with the link can open it. Save more moments later, travel back to any of them, and share it when you are ready.",
     "name": "Name",
     "description": "What is it?",
     "keyNote": "Only this browser can change it later. If this site's data is cleared, or you use another browser, nobody can.",
@@ -223,7 +225,7 @@
     "tracked": "Tracking started. Every moment you save is kept.",
     "trackWaiting": "You are offline. Tracking starts when you are back online.",
     "shared": "Shared on Planet.",
-    "hidden": "Hidden. Only you can find it.",
+    "hidden": "Hidden. Anyone with the link can still open it.",
     "reported": "Reported. Thank you.",
     "downloaded": "Downloaded.",
     "momentSaved": "Moment saved. It is in Time travel.",
@@ -232,12 +234,14 @@
     "wentBack": "Went back to that moment. Undo brings your changes back.",
     "cleared": "Your changes are undone. Undo brings them back.",
     "branched": "Branch made.",
-    "offered": "Your changes are offered. Its maker can take them."
+    "offered": "Your changes are offered. Its maker can take them.",
+    "offerClosed": "Offer turned down."
   },
   "problems": {
-    "off": "This server runs without Planet. Choose another one in Settings.",
+    "off": "This server runs without Planet.",
     "noAnswer": "Planet does not answer. Try again in a moment.",
     "tooMany": "Too many at once. Wait a while, then try again.",
+    "full": "Planet is full. Nothing new fits for now.",
     "wrongKey": "This browser can't change that project.",
     "notFound": "That project is not on Planet any more.",
     "badInput": "Planet could not use that. Check the words and try again.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "5 saves already wait to sync. Go online to send them first.",
     "stillWaiting": "This project waits to go online first.",
     "other": "Something went wrong on the server. Try again.",
-    "notConnected": "Planet needs a server. Add its address in Settings."
+    "notConnected": "Planet needs a server."
   },
   "link": {
     "pressPlay": "Press Play to hear this project.",
     "play": "Play",
-    "notConnected": "This link opens a project on Planet, but Planet isn't connected. Add a server in Settings, then open the link again."
+    "notConnected": "This link opens a project on Planet, but Planet isn't connected."
   }
 }

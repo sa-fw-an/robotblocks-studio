@@ -10,6 +10,7 @@ import { makeAnnouncer } from '../src/access/announcer';
 import type { Announcer } from '../src/access/announcer';
 import { makeBlockEditor, makeEditorState } from '../src/editor/block-editor';
 import type { BlockEditor, EditorState } from '../src/editor/block-editor';
+import { makePeopleStore } from '../src/editor/people-store';
 import { makeFragments } from '../src/editor/fragments';
 import { makeKeyboardParts } from '../src/editor/keyboard-parts';
 import { PaletteBar } from '../src/editor/palette-bar';
@@ -145,6 +146,7 @@ export async function mountEditor(
   const parts: ToyEditorParts = {
     world,
     state: makeEditorState({
+      people: makePeopleStore(),
       messages: run,
       takeDueHighlights,
       source: world.source,

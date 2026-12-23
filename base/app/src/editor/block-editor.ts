@@ -12,6 +12,7 @@ import { makePieceCache, turnPieceCache } from './block-pieces';
 import type { Fragments } from './fragments';
 import type { MeasureText, StackLayout } from './layout-types';
 import type { MovingBlocks } from './moving-blocks';
+import type { PeopleStore } from './people-store';
 import { makeRunFeedback } from './run-feedback';
 import { makeThumbnails } from './thumbnails';
 import type { Thumbnails } from './thumbnails';
@@ -22,15 +23,16 @@ import type { ViewStates } from './trash-keeping';
 import { makeWorkspaceView } from './workspace-view';
 import type { WorkspaceViewStore } from './workspace-view';
 
-/** The editor's parts that outlive a change of language: pan and zoom, the trash and the run feedback. */
+/** The editor's parts that outlive a change of language: pan and zoom, the trash, the run feedback and the other people. */
 export type EditorState = {
   workspace: WorkspaceViewStore;
   trash: Trash;
   feedback: RunFeedbackSource;
+  people: PeopleStore;
 };
 
-/** What the editor state needs: what run feedback listens to, and where each project's trash is kept. */
-type EditorStateParts = RunFeedbackParts & { viewStates: ViewStates };
+/** What the editor state needs: what run feedback listens to, where each project's trash is kept, and the other people. */
+type EditorStateParts = RunFeedbackParts & { viewStates: ViewStates; people: PeopleStore };
 
 /** Makes the editor state. Make it once: it listens to the project and the run for as long as the app lives. */
 export function makeEditorState(parts: EditorStateParts): EditorState {
@@ -38,6 +40,7 @@ export function makeEditorState(parts: EditorStateParts): EditorState {
     workspace: makeWorkspaceView(),
     trash: makeTrash(parts.source, parts.viewStates),
     feedback: makeRunFeedback(parts),
+    people: parts.people,
   };
 }
 

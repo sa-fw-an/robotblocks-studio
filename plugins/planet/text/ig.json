@@ -11,7 +11,6 @@
     "back": "Laghachi n'ọrụ m",
     "tutorial": "Otu o si arụ ọrụ",
     "search": "Chọọ ọrụ na mmadụ",
-    "openSettings": "Mepee Ntọala",
     "tryAgain": "Nwaa ọzọ"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Soro ọrụ m…",
     "openHere": "Mepee ugbu a",
     "shown": "Na Planet",
-    "hidden": "Naanị gị",
+    "hidden": "Ezoro ya",
     "waiting": "Na-eche ịbanye n'ịntanetị",
     "open": "Mepee",
     "search": "Chọọ n'ọrụ m",
@@ -113,6 +112,7 @@
     "waitingNote": "{count} echekwara ebe a na-eche ijikọ. {room} ọzọ nwere ike ichere.",
     "share": "Kesaa na Planet…",
     "hide": "Zoo ya na Planet",
+    "hideNote": "Ọ bụrụgodị na ezoro ya, onye ọ bụla nwere njikọ ahụ nwere ike imepe ya.",
     "branch": "Mee alaka…",
     "duplicate": "Megharịa",
     "offer": "Nye mgbanwe m…",
@@ -123,11 +123,13 @@
     "title": "Mgbanwe e nyere gị",
     "none": "Ọ dịbeghị onye nyere mgbanwe.",
     "by": "Site n'aka {maker}, {when}",
-    "open": "Mepee"
+    "open": "Mepee",
+    "close": "Jụ",
+    "fromRemix": "Mgbanwe sitere na remix"
   },
   "trackDialog": {
     "title": "Soro ọrụ m",
-    "intro": "Planet na-edebe nke a dị ka oge mbụ, naanị maka gị. Chekwaa oge ndị ọzọ emesịa, laghachi na nke ọ bụla n'ime ha, ma kesaa ya mgbe ị dị njikere.",
+    "intro": "Planet na-edebe nke a dị ka oge mbụ. Ọ na-ezo ezo ruo mgbe ị kesara ya, mana onye ọ bụla nwere njikọ ahụ nwere ike imepe ya. Chekwaa oge ndị ọzọ emesịa, laghachi na nke ọ bụla n'ime ha, ma kesaa ya mgbe ị dị njikere.",
     "name": "Aha",
     "description": "Gịnị ka ọ bụ?",
     "keyNote": "Naanị ihe nchọgharị a nwere ike ịgbanwe ya emesịa. Ọ bụrụ na e hichapụ data saịtị a, ma ọ bụ ị jiri ihe nchọgharị ọzọ, ọ dịghị onye nwere ike.",
@@ -223,7 +225,7 @@
     "tracked": "Iso ya amalitela. A na-edebe oge ọ bụla ị chekwara.",
     "trackWaiting": "Ị nọghị n'ịntanetị. Iso ya ga-amalite mgbe ị laghachiri n'ịntanetị.",
     "shared": "Ekesara ya na Planet.",
-    "hidden": "Ezoro ya. Naanị gị nwere ike ịchọta ya.",
+    "hidden": "Ezoro ya. Onye ọ bụla nwere njikọ ahụ ka nwere ike imepe ya.",
     "reported": "Akọọla ya. Daalụ.",
     "downloaded": "Ebudatala ya.",
     "momentSaved": "Echekwala oge ahụ. Ọ dị na Njem n'oge.",
@@ -232,12 +234,14 @@
     "wentBack": "Alaghachila n'oge ahụ. Wepu na-eweghachi mgbanwe gị.",
     "cleared": "Ewepụla mgbanwe gị. Wepu na-eweghachi ha.",
     "branched": "Emeela alaka.",
-    "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha."
+    "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha.",
+    "offerClosed": "Ajụrụ mgbanwe ahụ."
   },
   "problems": {
-    "off": "Sava a na-arụ ọrụ na-enweghị Planet. Họrọ nke ọzọ na Ntọala.",
+    "off": "Sava a na-arụ ọrụ na-enweghị Planet.",
     "noAnswer": "Planet anaghị aza. Nwaa ọzọ n'oge na-adịghị anya.",
     "tooMany": "Ọ dị ọtụtụ n'otu oge. Chere obere oge, wee nwaa ọzọ.",
+    "full": "Planet ejula. Ihe ọhụrụ agaghị abanye ugbu a.",
     "wrongKey": "Ihe nchọgharị a enweghị ike ịgbanwe ọrụ ahụ.",
     "notFound": "Ọrụ ahụ adịkwaghị na Planet.",
     "badInput": "Planet enweghị ike iji nke ahụ. Lelee okwu ndị ahụ wee nwaa ọzọ.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "Nchekwa 5 na-eche ijikọ. Banye n'ịntanetị ka izipụ ha mbụ.",
     "stillWaiting": "Ọrụ a na-eche ịbanye n'ịntanetị mbụ.",
     "other": "Ihe mebiri na sava. Nwaa ọzọ.",
-    "notConnected": "Planet chọrọ sava. Tinye adreesị ya na Ntọala."
+    "notConnected": "Planet chọrọ sava."
   },
   "link": {
     "pressPlay": "Pịa Gwuo egwu ka ị nụ ọrụ a.",
     "play": "Gwuo egwu",
-    "notConnected": "Njikọ a na-emepe ọrụ dị na Planet, mana Planet ejikọghị. Tinye sava na Ntọala, wee mepee njikọ ahụ ọzọ."
+    "notConnected": "Njikọ a na-emepe ọrụ dị na Planet, mana Planet ejikọghị."
   }
 }

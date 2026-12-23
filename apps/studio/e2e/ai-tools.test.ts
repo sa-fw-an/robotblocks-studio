@@ -4,7 +4,6 @@ import { expect, test } from '@playwright/test';
 import { workspaceBlocks } from './workspace-page';
 import { openAsk, startAiServer, startFakeProvider } from './ai-page';
 import { fakeConnection, loseServer, SILENT_SERVER } from './server-page';
-import { openSettingsSection } from './settings-page';
 
 // One server on one port for the whole file.
 test.describe.configure({ mode: 'serial' });
@@ -108,18 +107,13 @@ test('the Helper makes a program and puts it in the project, asking where when t
   await expect(workspaceBlocks(page)).toHaveCount(4);
 });
 
-test('the app keeps one connection to the server, and Settings shows it connected', async ({
-  page,
-}) => {
+test('the app keeps one connection to the server', async ({ page }) => {
   const connections: string[] = [];
   page.on('request', (request) => {
     if (request.url().endsWith('/events')) connections.push(request.url());
   });
   await openAsk(page);
 
-  const settings = await openSettingsSection(page, 'Online');
-
-  await expect(settings.getByRole('status')).toHaveText(/^Connected: this server offers/);
   expect(connections).toHaveLength(1);
 });
 

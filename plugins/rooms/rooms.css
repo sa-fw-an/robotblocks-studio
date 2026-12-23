@@ -7,7 +7,8 @@
   align-content: start;
 }
 
-.rooms-form p {
+.rooms-form p,
+.rooms-body p {
   margin: 0;
 }
 
@@ -32,7 +33,21 @@
   overflow-wrap: anywhere;
 }
 
-.rooms-me {
+/* The person's colour, as on their pointer in the workspace. */
+.rooms-color {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+}
+
+/* "You" and "Host", quiet beside the name. */
+.rooms-mark {
+  margin-inline-start: 0.5rem;
   color: var(--ui-muted);
   font-size: var(--rbs-text-sm);
+}
+
+.rooms-password {
+  grid-template-columns: 1fr auto;
 }

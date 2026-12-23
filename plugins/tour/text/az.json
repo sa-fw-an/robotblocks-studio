@@ -206,7 +206,7 @@
     },
     "ask": {
       "title": "Soruş",
-      "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır: ünvanını Ayarlar › Onlayn bölməsində əlavə et."
+      "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır."
     },
     "planet": {
       "title": "Planet",

@@ -55,6 +55,8 @@ export type { OpenReport } from './window/open-report';
 export { OpenReportDialog } from './window/OpenReportDialog';
 export type { PluginOffer } from './window/OpenReportDialog';
 export type { UserSettings } from './window/user-settings';
+export { makePeopleStore } from './editor/people-store';
+export type { PeopleStore } from './editor/people-store';
 export { makeBlockEditor, makeEditorState } from './editor/block-editor';
 export { makeFragments } from './editor/fragments';
 export { findMergeSpot } from './editor/merge-spot';

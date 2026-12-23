@@ -1,6 +1,7 @@
 import type { ServerCheckService } from '../server-check/services';
 import { askPlanet, checked } from './planet-request';
 import type { Answer } from './planet-request';
+import type { Owned } from './project-calls';
 import { readCommits, readOffers, readSaveAt } from './read-versions';
 import type { Offer, Version } from './read-versions';
 
@@ -23,23 +24,41 @@ export async function fetchSaveAt(
   return checked(await askPlanet(server, { path }), readSaveAt);
 }
 
-/** Makes a branch, a second line of versions, from the newest version of a project. */
+/** Makes a branch, a second line of versions, from the newest version of a project of mine. */
 export async function makeBranch(
   server: ServerCheckService,
-  branch: { repoName: string; name: string },
+  mine: Owned,
+  branchName: string,
 ): Promise<Answer<true>> {
-  const body = { repoName: branch.repoName, branchName: branch.name, branchedFrom: 'main' };
+  const body = {
+    repoName: mine.repoName,
+    key: mine.ownerKey,
+    branchName,
+    branchedFrom: 'main',
+  };
   const answer = await askPlanet(server, { path: '/createBranch', method: 'POST', body });
   return checked(answer, () => true);
 }
 
-/** Offers a remix's save to the project it came from, as a pull request its owner can take. */
+/** Offers my remix's save to the project it came from, as a pull request its owner can take. */
 export async function offerChanges(
   server: ServerCheckService,
-  offer: { repoName: string; save: string },
+  mine: Owned,
+  save: string,
 ): Promise<Answer<true>> {
-  const body = { forkRepo: offer.repoName, updatedProjectData: offer.save };
+  const body = { forkRepo: mine.repoName, key: mine.ownerKey, updatedProjectData: save };
   const answer = await askPlanet(server, { path: '/create-pr', method: 'POST', body });
+  return checked(answer, () => true);
+}
+
+/** Turns down a change someone offered to a project of mine. Its maker keeps their remix. */
+export async function closeOffer(
+  server: ServerCheckService,
+  mine: Owned,
+  number: number,
+): Promise<Answer<true>> {
+  const body = { repoName: mine.repoName, key: mine.ownerKey, number };
+  const answer = await askPlanet(server, { path: '/closePR', method: 'POST', body });
   return checked(answer, () => true);
 }
 

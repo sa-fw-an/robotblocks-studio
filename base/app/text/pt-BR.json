@@ -212,7 +212,6 @@
       "sections": {
         "general": "Geral",
         "look": "Aparência e tamanho",
-        "online": "On-line",
         "plugins": "Blocos e ferramentas"
       },
       "reset": "Voltar ao padrão",
@@ -265,19 +264,6 @@
       "whatYouMake": {
         "label": "O que você cria",
         "help": "Quais blocos e ferramentas aparecem primeiro. Mudar isso muda os plugins abaixo."
-      },
-      "server": {
-        "label": "Endereço do servidor",
-        "help": "Um servidor no seu computador pode adicionar Perguntar e Planeta. Deixe vazio para trabalhar sozinho.",
-        "example": "http://localhost:8787",
-        "off": "Você está trabalhando por conta própria.",
-        "connecting": "Conectando…",
-        "lost": "A conexão caiu, tentando de novo. Veja se o servidor está ligado.",
-        "connected": "Conectado: este servidor oferece {features}.",
-        "offersNothing": "Conectado, mas este servidor ainda não oferece nada.",
-        "badAddress": "Isso não é um endereço web. Ele começa com http:// ou https://.",
-        "turnOn": "Ligar {plugins}",
-        "allOn": "Tudo o que ele oferece está ligado"
       },
       "install": "Instalar app",
       "installHelp": "Coloque o RobotBlocks Studio neste aparelho, para ele abrir como um app, mesmo sem internet."

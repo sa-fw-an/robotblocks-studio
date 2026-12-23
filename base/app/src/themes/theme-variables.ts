@@ -2,6 +2,7 @@ import { contrastRatio, mixColors } from './contrast';
 import {
   BLOCK_TEXT_VARIABLE,
   blockColorVariables,
+  personColorVariable,
   PLACEHOLDER_TEXT_VARIABLE,
   STAGE_BRIGHTNESS_VARIABLE,
   uiColorVariable,
@@ -81,6 +82,9 @@ export function themeVariables(
 ): Map<string, string> {
   const variables = new Map<string, string>();
   for (const name of UI_COLOR_NAMES) variables.set(uiColorVariable(name), theme.ui[name]);
+  for (const [index, color] of theme.people.entries()) {
+    variables.set(personColorVariable(index), color);
+  }
   variables.set(BLOCK_TEXT_VARIABLE, theme.blockText);
   variables.set(PLACEHOLDER_TEXT_VARIABLE, placeholderText(theme));
   variables.set(STAGE_BRIGHTNESS_VARIABLE, String(theme.stageBrightness));

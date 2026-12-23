@@ -1,5 +1,5 @@
 import type { Kernel } from '@rbs/kernel';
-import type { BlockId, FilesApi, PluginInfo, Position, Project, ServerApi } from '@rbs/plugin-api';
+import type { BlockId, FilesApi, PluginInfo, Position, Project } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
@@ -92,8 +92,6 @@ export type AppWindowProps = {
   mergeSpot: () => Position;
   // The browser's offer to install the app, which Settings › Project shows.
   installOffer: InstallOffer;
-  // The connection to the server, which Settings › Online shows live.
-  serverConnection: Pick<ServerApi, 'connection' | 'watchConnection'>;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
   // The window hands its way of opening save files and of drawing blocks to the join, for a plugin's `api.files`.

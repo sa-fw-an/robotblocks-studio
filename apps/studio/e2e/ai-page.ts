@@ -6,7 +6,8 @@ import type { AddressInfo } from 'node:net';
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset, waitForStillPage } from './app-page';
-import { setServerAddress, turnOnPlugins } from './settings-page';
+import { setServerAddress } from './server-page';
+import { turnOnPlugins } from './settings-page';
 
 /** The port our server listens on in these tests, apart from a server you may run yourself. */
 const AI_SERVER_PORT = 8797;
@@ -80,12 +81,12 @@ export async function startAiServer(provider: Server): Promise<ChildProcess> {
   return server;
 }
 
-/** Opens the app with the Studio preset, turns Ask on, sets the server address, and opens Ask from
+/** Opens the app with the Studio preset, with its calls sent to the server at `address`, turns Ask on, and opens Ask from
  * its toolbar button, then picks a mode if one is given. */
 export async function openAsk(page: Page, mode = 'Helper', address = AI_SERVER): Promise<Locator> {
+  await setServerAddress(page, address);
   await openApp(page);
   await pickPreset(page, 'Studio');
-  await setServerAddress(page, address);
   await turnOnPlugins(page, ['Ask']);
   await page.getByRole('button', { name: 'Ask AI' }).click();
   const ask = page.getByRole('dialog', { name: 'Ask' });

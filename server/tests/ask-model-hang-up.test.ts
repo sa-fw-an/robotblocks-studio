@@ -10,7 +10,7 @@ const OPENAI: AiConfig = {
   style: 'openai',
   tokensField: 'max_tokens',
   reasoningEffort: undefined,
-  backupModel: undefined,
+  backup: undefined,
 };
 const REQUEST: ModelRequest = {
   system: 'Be kind.',
@@ -42,7 +42,10 @@ test('when the caller hangs up, the call to the model stops and the backup is no
   const fetchFake = providerStaysSilent();
   const caller = new AbortController();
 
-  const answer = askModel({ ...OPENAI, backupModel: 'spare' }, REQUEST, caller.signal);
+  const answer = askModel({ ...OPENAI, backup: { ...OPENAI, model: 'spare' } }, REQUEST, {
+    hungUp: caller.signal,
+    takeCall: () => true,
+  });
   caller.abort();
 
   expect(await answer).toMatchObject({ problem: 'stopped' });
@@ -55,7 +58,7 @@ test('when the caller hangs up during the wait a busy provider asks for, the wai
   );
   const caller = new AbortController();
 
-  const answer = askModel(OPENAI, REQUEST, caller.signal);
+  const answer = askModel(OPENAI, REQUEST, { hungUp: caller.signal, takeCall: () => true });
   setTimeout(() => {
     caller.abort();
   }, 10);

@@ -6,7 +6,7 @@ const INLINE_SCRIPT =
   /<script(?![^>]*\ssrc=)(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/g;
 const INLINE_STYLE = /<style[^>]*>([\s\S]*?)<\/style>/g;
 const CHARSET_TAG = '<meta charset="UTF-8" />';
-// Plugins that use the shared server call it: any https address, or a server on this computer.
+// Blocks that read web pages may ask any https address, or a server on this computer.
 const SERVER_SOURCES = ['https:', 'http://localhost:*', 'http://127.0.0.1:*'];
 
 /** A CSP source for one piece of inline code: its SHA-256 in base64, as the browser works it out. */
