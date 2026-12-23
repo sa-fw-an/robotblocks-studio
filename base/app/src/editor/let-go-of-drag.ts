@@ -12,4 +12,17 @@ export function useLetGoOfDrag(editor: BlockEditor): void {
       }),
     [editor],
   );
+  // A drag can leave the focus outside the workspace, so Escape is heard first, before it would stop the run.
+  useEffect(() => {
+    function pressEscape(event: KeyboardEvent): void {
+      if (event.key !== 'Escape' || editor.workspace.getState().drag === undefined) return;
+      event.preventDefault();
+      event.stopPropagation();
+      cancelDrag(editor);
+    }
+    window.addEventListener('keydown', pressEscape, true);
+    return () => {
+      window.removeEventListener('keydown', pressEscape, true);
+    };
+  }, [editor]);
 }
