@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { expect, test, vi } from 'vitest';
 import { readPicture } from '../../git-planet/lib/picture-check.ts';
+import { deleteProject } from '../../git-planet/services/moderate.ts';
 import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, sendAs, startPlanet } from './planet-server.ts';
@@ -149,3 +150,33 @@ test('one IPv6 home is one caller for the hourly limits, whichever of its networ
   expect(await report('2001:db8:1:ff::1')).toBe(429);
   expect(await report('2001:db8:1:100::1')).toBe(400);
 });
+
+test.each(['.git', '.GIT', '.git.git'])(
+  "a project named like another's with %s on the end never takes its place",
+  async (ending) => {
+    const address = await startPlanet();
+    const mine = await createProject(address, { repoName: 'taken-song' });
+    const asThief = sendAs('thief');
+
+    const asked = { repoName: `${mine.repoName}${ending}`, projectData: 'b25l' };
+    const made = await asThief(address, 'POST', '/create', asked);
+
+    expect(fieldOf(made.body, 'repository')).not.toBe(mine.repoName);
+    const edit = { repoName: mine.repoName, projectData: 'dHdv' };
+    expect((await asThief(address, 'PUT', '/edit', edit)).status).toBe(403);
+    expect((await send(address, 'PUT', '/edit', edit)).status).toBe(200);
+  },
+);
+
+test.each(['.', '..', '.git', '...git', ' '])(
+  'a project named %j gets a name whoever runs the server can delete',
+  async (repoName) => {
+    const address = await startPlanet();
+
+    const made = await createProject(address, { repoName });
+
+    expect(made.status).toBe(200);
+    await deleteProject(made.repoName);
+    expect(existsSync(join(repos, made.repoName))).toBe(false);
+  },
+);
