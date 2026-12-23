@@ -20,9 +20,6 @@ function withReaderWords(fileType: SongFileType, readerApi: PluginApi): SongRead
   return {
     ...fileType,
     findText: (key) => readerApi.text.find(key),
-    announce: (key) => {
-      readerApi.announce(key);
-    },
   };
 }
 

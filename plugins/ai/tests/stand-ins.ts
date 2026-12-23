@@ -70,7 +70,6 @@ const ABC_READER: SongReader = {
         }
       : { problem: 'noTune' },
   findText: (key) => `the ABC reader says ${key}`,
-  announce: () => undefined,
 };
 
 // Import Music's stand-in keeps each song added, so a test can see it.

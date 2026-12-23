@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { ToolProps } from '@rbs/plugin-api';
 import { onOpenedSongs, takeOpenedSongs } from '../opened-songs';
 import type { ImportSongService, NamedSong, SongReader } from '../services';
 import { addParts, songParts } from '../song-parts';
@@ -39,16 +39,6 @@ function useOpenedSongs(showSongs: (songs: NamedSong[]) => void): void {
   });
 }
 
-function useMessage(api: PluginApi) {
-  const [message, setMessage] = useState<ImportMessage>({ key: 'noFile' });
-  const say = (said: ImportMessage) => {
-    setMessage(said);
-    if (said.reader === undefined) api.announce(said.key);
-    else said.reader.announce(said.key);
-  };
-  return { message, say };
-}
-
 // A song with no notes has no parts to add, and one with note lengths too odd to write gives none.
 function songMessage(shown: readonly SongPart[] | undefined): string {
   if (shown === undefined) return 'notReadable';
@@ -64,7 +54,7 @@ export function useImport({ api, toolWindow }: ToolProps) {
   const [songs, setSongs] = useState<NamedSong[]>([]);
   const [songIndex, setSongIndex] = useState(0);
   const [parts, setParts] = useState<SongPart[]>([]);
-  const { message, say } = useMessage(api);
+  const [message, say] = useState<ImportMessage>({ key: 'noFile' });
   const readers = api.services.get<ImportSongService>('import-song').listReaders();
 
   const showParts = (shown: SongPart[], said: ImportMessage) => {
