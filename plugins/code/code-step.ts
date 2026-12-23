@@ -9,7 +9,6 @@ import type {
   Stack,
 } from '@rbs/plugin-api';
 import type { ReadBlock, ReadItem, ReadSlot, ReadStack } from './read-block';
-import type { PutWay } from './services';
 
 const ID_START = 'code';
 // Room between stacks for a stack the old project had no place for, since the tool doesn't know how wide blocks are.
@@ -142,23 +141,19 @@ export function replaceStacksStep(
   return { label, source: 'tool', changes, focus: tops };
 }
 
-/** One edit step that puts the stacks read from the code in the project: in place of every stack
- * (`replace`), from the top left, or to the right of them (`add`). One undo takes it back. */
-export function putStacksStep(
+/** One edit step that puts the stacks read from the code to the right of the project's own. One undo takes it back. */
+export function addStacksStep(
   project: Project,
   stacks: readonly ReadStack[],
-  way: PutWay,
   label: string,
 ): EditStep {
-  const changes: Change[] = way === 'replace' ? clearProjectChanges(project) : [];
-  // Replaced stacks are gone, so the new ones start where the first stack of an empty project goes.
-  const placedBeside = way === 'replace' ? { ...project, stacks: [] } : project;
+  const changes: Change[] = [];
   const adder: Adder = { changes, makeId: makeIdMaker(project) };
   const tops: BlockId[] = [];
   for (const stack of stacks) {
     const top = addChain(adder, stack.blocks);
     if (top === undefined) continue;
-    const place = placeBeside(placedBeside, tops.length + 1);
+    const place = placeBeside(project, tops.length + 1);
     changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
     tops.push(top);
   }
