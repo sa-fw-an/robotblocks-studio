@@ -1,4 +1,5 @@
 import type { BlockBox, StackLayout } from './layout-types';
+import type { Camera } from './workspace-view';
 
 /** A box by its four edges, in px: in the world, or in the workspace from its starting edge. */
 export type Area = { left: number; top: number; right: number; bottom: number };
@@ -11,6 +12,26 @@ export function overlaps(first: Area, second: Area): boolean {
     first.top < second.bottom &&
     second.top < first.bottom
   );
+}
+
+/** Where a world area shows in the workspace, in px from its starting edge and its top. */
+export function onScreen(world: Area, camera: Camera): Area {
+  return {
+    left: world.left * camera.zoom + camera.x,
+    top: world.top * camera.zoom + camera.y,
+    right: world.right * camera.zoom + camera.x,
+    bottom: world.bottom * camera.zoom + camera.y,
+  };
+}
+
+/** Where a whole stack sits in the world. */
+export function stackArea(stack: StackLayout): Area {
+  return {
+    left: stack.x,
+    top: stack.y,
+    right: stack.x + stack.width,
+    bottom: stack.y + stack.height,
+  };
 }
 
 /** Where a drawn block sits in the world. */

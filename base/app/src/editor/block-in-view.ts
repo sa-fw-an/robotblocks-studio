@@ -1,7 +1,7 @@
 import type { BlockId } from '@rbs/plugin-api';
 import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { BlockEditor } from './block-editor';
-import { overlaps, rowArea, worldArea } from './area';
+import { onScreen, overlaps, rowArea, worldArea } from './area';
 import type { Area } from './area';
 import { findBox } from './find-box';
 import type { StackLayout } from './layout-types';
@@ -86,15 +86,6 @@ function findClearArea(whole: Area, covers: readonly Area[]): Area {
 function findWorldBox(layouts: readonly StackLayout[], block: BlockId): Area | undefined {
   const found = findBox(layouts, block);
   return found === undefined ? undefined : worldArea(found.stack, found.box);
-}
-
-function onScreen(world: Area, camera: Camera): Area {
-  return {
-    left: world.left * camera.zoom + camera.x,
-    top: world.top * camera.zoom + camera.y,
-    right: world.right * camera.zoom + camera.x,
-    bottom: world.bottom * camera.zoom + camera.y,
-  };
 }
 
 function measureWorkspace(editor: BlockEditor): { whole: Area; covers: Area[] } | undefined {

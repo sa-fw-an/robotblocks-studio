@@ -2,8 +2,9 @@ import type { CSSProperties } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { Icon } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
+import { clamp } from '../window/card-place';
 import { fillWords } from '../window/language-files';
-import { overlaps } from './area';
+import { onScreen, overlaps, stackArea } from './area';
 import type { Area } from './area';
 import type { BlockEditor } from './block-editor';
 import { areaInWorkspace } from './block-in-view';
@@ -25,10 +26,6 @@ type Side = 'start' | 'end' | 'up' | 'down';
 /** A mark for a stack outside the view: the edge it sits on, how far along that edge and how far beyond it, in px. */
 type OffScreenMark = { top: BlockId; words: string; side: Side; along: number; beyond: number };
 
-function clamp(value: number, smallest: number, largest: number): number {
-  return Math.min(Math.max(value, smallest), largest);
-}
-
 // The edge the stack is furthest beyond, so a stack off a corner points the way it is most off, and how far.
 function findSide(box: Area, size: Size): [Side, number] {
   const beyond: [Side, number][] = [
@@ -44,14 +41,7 @@ function findSide(box: Area, size: Size): [Side, number] {
 type Edges = Size & { bottomEnd: number };
 
 function markFor(layout: StackLayout, camera: Camera, size: Edges): OffScreenMark | undefined {
-  const left = layout.x * camera.zoom + camera.x;
-  const top = layout.y * camera.zoom + camera.y;
-  const box: Area = {
-    left,
-    top,
-    right: left + layout.width * camera.zoom,
-    bottom: top + layout.height * camera.zoom,
-  };
+  const box = onScreen(stackArea(layout), camera);
   if (overlaps(box, { left: 0, top: 0, right: size.width, bottom: size.height })) return undefined;
   const [side, beyond] = findSide(box, size);
   const isOnSide = side === 'start' || side === 'end';
