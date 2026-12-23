@@ -1,11 +1,10 @@
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
 import { playIntoLiveScore, zoomInThrough } from './live-score-page';
+import { boxOf } from './pointer-page';
 
 async function heightOf(locator: Locator): Promise<number> {
-  const box = await locator.boundingBox();
-  if (box === null) throw new Error('Not drawn');
-  return box.height;
+  return (await boxOf(locator)).height;
 }
 
 test("a one-staff score's frame is about one staff row tall, not the window's height", async ({
