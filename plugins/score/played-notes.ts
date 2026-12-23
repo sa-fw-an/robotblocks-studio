@@ -187,6 +187,20 @@ function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
     });
 }
 
+// A note whose length is only in seconds has no value sheet music can write.
+/** The notes sheet music can write. What a left-out note changed waits for the next note. */
+export function notesWithLength(notes: readonly PlayedNote[]): PlayedNote[] {
+  const kept: PlayedNote[] = [];
+  let waiting: PlayedChange = {};
+  for (const note of notes) {
+    const change = { ...waiting, ...note.change };
+    waiting = note.value.top === 0 ? change : {};
+    if (note.value.top === 0) continue;
+    kept.push(Object.keys(change).length === 0 ? note : { ...note, change });
+  }
+  return kept;
+}
+
 /** Every thread that played at least one note, with its notes, from a headless render or the messages of a live run. `lyricsOf` finds the words sung on a note. */
 export function readPlayedThreads(
   render: Pick<HeadlessRender, 'bookings' | 'messages'>,
@@ -209,5 +223,7 @@ export function readPlayedThreads(
     const note = readNote(played, volumes, lyricsOf);
     threads[played.thread - 1]?.notes.push(change === undefined ? note : { ...note, change });
   }
-  return threads.filter((thread) => thread.notes.length > 0);
+  return threads
+    .map((thread) => ({ ...thread, notes: notesWithLength(thread.notes) }))
+    .filter((thread) => thread.notes.length > 0);
 }

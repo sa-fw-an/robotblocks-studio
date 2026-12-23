@@ -153,6 +153,31 @@ test('a meter change starts a new bar, even after a bar that is not full', () =>
   expect(measures[1]?.notes[0]?.change?.meter?.beatsPerBar).toBe(3);
 });
 
+test('a note with a length in seconds only is left out, and a change before it waits for the next note', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      noteAt('0'),
+      { name: 'music.keyChanged', data: { thread: 1, key: 'D', mode: 'major' } },
+      noteAt('1/4', '0/1'),
+      noteAt('1/4'),
+    ]),
+    MUSIC,
+    WORDS,
+  );
+  const notes = score.parts[0]?.measures[0]?.notes ?? [];
+
+  expect(notes).toHaveLength(2);
+  expect(notes[1]?.change?.key?.fifths).toBe(2);
+});
+
+test('a thread that played only notes with a length in seconds gives no part', () => {
+  const score = readScore(PROJECT, renderOf([STARTED, noteAt('0', '0/1')]), MUSIC, WORDS);
+
+  expect(score.parts).toEqual([]);
+});
+
 function drumsAt(wholeNotesPlayed: string, drums: string[]): SentMessage {
   return { name: 'music.notePlayed', data: { ...GOOD_NOTE, pitches: [], drums, wholeNotesPlayed } };
 }
