@@ -16,6 +16,16 @@ import {
 
 const FORBIDDEN = { status: 403, body: { error: 'forbidden' } };
 const NO_ROOM = { status: 404, body: { error: 'no-room' } };
+const MEMBER_ROUTES = [
+  'steps',
+  'snapshot',
+  'leave',
+  'assets',
+  'place',
+  'answer',
+  'access',
+  'remove',
+];
 const SECOND_MS = 1000;
 const MINUTE_MS = 60 * SECOND_MS;
 
@@ -30,14 +40,16 @@ test('a stream starts with who is here, oldest member first, and tells each chan
   const ada = await makeRoom(address);
   const stream = await openStream(address, ada);
   const adaShown = { member: ada.member, name: 'Ada' };
-  expect(await stream.next()).toEqual({ name: 'members', data: { members: [adaShown] } });
+  const room = { host: ada.member, access: 'open' };
+  expect(await stream.next()).toEqual({ name: 'members', data: { members: [adaShown], ...room } });
+  expect(await stream.next()).toEqual({ name: 'asking', data: { waiting: [] } });
 
   const { me: ben } = await join(address, ada.room);
   const benShown = { member: ben.member, name: 'Ben' };
-  expect((await stream.next())?.data).toEqual({ members: [adaShown, benShown] });
+  expect((await stream.next())?.data).toEqual({ members: [adaShown, benShown], ...room });
 
   await callAs(address, ben, 'leave');
-  expect((await stream.next())?.data).toEqual({ members: [adaShown] });
+  expect((await stream.next())?.data).toEqual({ members: [adaShown], ...room });
 });
 
 test('nobody is ever sent the key of someone else', async () => {
@@ -47,7 +59,7 @@ test('nobody is ever sent the key of someone else', async () => {
   const { me: ben, body } = await join(address, ada.room);
   await stream.next();
 
-  expect(JSON.stringify(await stream.next())).not.toContain(ben.key);
+  expect(JSON.stringify(await nextNamed(stream, 'members'))).not.toContain(ben.key);
   expect(JSON.stringify(body)).not.toContain(ada.key);
 });
 
@@ -57,7 +69,7 @@ test('a wrong key, or the key of someone else, is forbidden on every route', asy
   const { me: ben } = await join(address, ada.room);
   const fake = { ...ada, key: ben.key };
 
-  for (const route of ['steps', 'snapshot', 'leave', 'assets']) {
+  for (const route of MEMBER_ROUTES) {
     expect(await callAs(address, fake, route)).toEqual(FORBIDDEN);
     expect(await callAs(address, { ...ada, key: 'short' }, route)).toEqual(FORBIDDEN);
   }
@@ -70,7 +82,7 @@ test('a room that does not exist answers no-room on every route', async () => {
   const address = await startRooms();
   const nobody = { room: 'nothing', member: 'a', key: 'b' };
 
-  for (const route of ['join', 'steps', 'snapshot', 'leave', 'assets']) {
+  for (const route of ['join', ...MEMBER_ROUTES]) {
     expect(await callAs(address, nobody, route)).toEqual(NO_ROOM);
   }
   expect(await get(eventsUrl(address, nobody, 0))).toEqual(NO_ROOM);
@@ -121,7 +133,7 @@ test('leaving ends your own streams and your key', async () => {
 
   await callAs(address, ada, 'leave');
 
-  expect(await stream.next()).toEqual({ name: 'ended', data: {} });
+  expect(await nextNamed(stream, 'ended')).toEqual({ name: 'ended', data: {} });
   expect(await stream.next()).toBeUndefined();
   expect(await sendSteps(address, ada, 0, ['a'])).toEqual(FORBIDDEN);
 });
@@ -130,7 +142,7 @@ test('a third stream of one member closes their oldest', async () => {
   const address = await startRooms();
   const ada = await makeRoom(address);
   const oldest = await openStream(address, ada);
-  await oldest.next();
+  await nextNamed(oldest, 'asking');
   const second = await openStream(address, ada);
   const third = await openStream(address, ada);
 
@@ -186,7 +198,7 @@ test('a stream pings every 25 seconds', async () => {
 
   vi.advanceTimersByTime(25 * SECOND_MS);
 
-  expect(await stream.next()).toEqual({ name: 'ping', data: {} });
+  expect(await nextNamed(stream, 'ping')).toEqual({ name: 'ping', data: {} });
 });
 
 test('a stream whose reader takes nothing between two pings is closed', async () => {
