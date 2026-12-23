@@ -31,7 +31,8 @@ The file is read as UTF-8 text, without any library.
   double; `^/` and `_/` a quarter tone up and down, and `^3/2` or `_1/4` that many semitones, which
   play as a pitch in `music.transpose`; capitals are octave 4 (C is middle C), small letters octave 5, and each `'` goes up an
   octave and each `,` down. Lengths multiply the unit: `2`, `/2`, `3/2`, `/` (a half) and `//` (a
-  quarter). Rests `z` and `x`; `Z4` and `X4` rest for 4 whole bars.
+  quarter). Rests `z` and `x`; `Z4` and `X4` rest for 4 whole bars,
+  each a bar of its own, so a jump falls on the same bar in every voice.
 - **Accidentals** hold to the bar line for their letter and octave only, as notation does; a
   natural cancels the signature until the bar line. A tie carries its pitch across the bar line to
   the tied note, but not to later notes. Every pitch keeps the file's spelling (B♭ stays ti♭).

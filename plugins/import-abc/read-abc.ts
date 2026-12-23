@@ -7,6 +7,7 @@ import type {
   SongsRead,
 } from '../import-song/services';
 import { readBody } from './abc-body';
+import type { LongRests } from './abc-body';
 import { readHeader } from './abc-header';
 import { pickupOf } from './abc-pickup';
 import { splitTunes } from './abc-text';
@@ -15,6 +16,8 @@ import type { AbcVoice, ReaderTools } from './abc-voice';
 
 // A voice that names no MIDI program plays the piano, General MIDI's program 0.
 const DEFAULT_PROGRAM = 0;
+// More bars of long rests than this in one file are a broken file.
+const MOST_LONG_REST_BARS = 100_000;
 
 /** A voice's notes and changes, in played order, timed from the start of the tune. */
 type TimedVoice = { voice: AbcVoice; notes: ImportedNote[]; changes: SongChange[] };
@@ -47,10 +50,10 @@ function voicePart({ voice, notes }: TimedVoice, tools: ReaderTools): ImportedPa
 
 /** One ABC tune as a song: a part for each voice that plays notes, with the header's tempo, meter
  * and key, then every voice's changes, at their times, and a pickup if the tune starts with one. Undefined when it would play too long. */
-function readTune(tune: AbcTune, tools: ReaderTools): NamedSong | undefined {
+function readTune(tune: AbcTune, tools: ReaderTools, longRests: LongRests): NamedSong | undefined {
   const header = readHeader(tune.headerLines);
   const timed: TimedVoice[] = [];
-  for (const voice of readBody(header, tune.bodyLines, tools)) {
+  for (const voice of readBody(header, tune.bodyLines, tools, longRests)) {
     const timedVoice = timeVoice(voice, tools);
     if (timedVoice === undefined) return undefined;
     timed.push(timedVoice);
@@ -75,8 +78,9 @@ export function readAbcSongs(bytes: Uint8Array, tools: ReaderTools): SongsRead {
   const tunes = splitTunes(new TextDecoder().decode(bytes));
   if (tunes.length === 0) return { problem: 'noTune' };
   const songs: NamedSong[] = [];
+  const longRests = { barsLeft: MOST_LONG_REST_BARS };
   for (const tune of tunes) {
-    const song = readTune(tune, tools);
+    const song = readTune(tune, tools, longRests);
     if (song === undefined) return { problem: 'tooLong' };
     songs.push(song);
   }

@@ -79,3 +79,16 @@ test('a MusicXML score whose repeats would play too long is said kindly, not imp
 
   expect(readFile(base, 'song.musicxml', encode(score))).toEqual({ problem: 'tooLong' });
 });
+
+test('an ABC voice that rests for 3 bars with Z3 goes back and stops with the others', async () => {
+  const tune =
+    'X:1\nL:1/4\nM:1/4\nQ:1/4=120\nV:1\nV:2\nK:C\n' +
+    '[V:1] C | C | C | C !fine! | C !D.C.alfine! |]\n[V:2] G | Z3 | G |]\n';
+  const imported = await startEmpty();
+  importInto(imported, 'song.abc', encode(tune));
+
+  const heard = await heardNotes(imported);
+
+  const lowNotes = heard.filter((note) => note.endsWith(G4));
+  expect(lowNotes.map((note) => note.split(' ')[0])).toEqual(['0.000', '2.000', '2.500']);
+});
