@@ -513,6 +513,10 @@
       "failed": "{name} mana ruwakuyta atirqanchu.",
       "cancel": "Cancelar"
     },
+    "actions": {
+      "open": "{name} kichay",
+      "save": "{name} waqaychay"
+    },
     "toolsList": {
       "search": "Huk llamk’anata maskay",
       "noMatches": "Maskasqaykiman mana ima llamk’anapas tupanchu.",

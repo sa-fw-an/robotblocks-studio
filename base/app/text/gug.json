@@ -513,6 +513,10 @@
       "failed": "{name} ndaikatúi ojejapo.",
       "cancel": "Heja"
     },
+    "actions": {
+      "open": "Eipe'a {name}",
+      "save": "Eñongatu {name}"
+    },
     "toolsList": {
       "search": "Eheka peteĩ tembipuru’i",
       "noMatches": "Ndaipóri tembipuru’i ojojogua ne jehekáre.",

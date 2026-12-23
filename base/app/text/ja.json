@@ -523,6 +523,10 @@
       "cancel": "キャンセル",
       "cancelled": "{name} をキャンセルしました。"
     },
+    "actions": {
+      "open": "{name}を開く",
+      "save": "{name}を保存"
+    },
     "toolsList": {
       "search": "ツールをさがす",
       "noMatches": "さがしたツールは見つかりませんでした。",

@@ -523,6 +523,10 @@
       "cancel": "取消",
       "cancelled": "已取消{name}。"
     },
+    "actions": {
+      "open": "打开{name}",
+      "save": "保存{name}"
+    },
     "toolsList": {
       "search": "查找工具",
       "noMatches": "没有符合搜索的工具。",

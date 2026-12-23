@@ -543,6 +543,10 @@
       "failed": "{name} janiw lurasiñjamäkänti.",
       "cancel": "Jaytaña"
     },
+    "actions": {
+      "open": "{name} jist'araña",
+      "save": "{name} imaña"
+    },
     "toolsList": {
       "search": "Mä herramienta thaqaña",
       "noMatches": "Janiw kuna herramientas thaqatamar kikpakiti.",

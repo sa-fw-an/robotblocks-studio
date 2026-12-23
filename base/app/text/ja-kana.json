@@ -553,6 +553,10 @@
       "cancel": "やめる",
       "cancelled": "{name} を やめました。"
     },
+    "actions": {
+      "open": "{name}を ひらく",
+      "save": "{name}を ほぞん"
+    },
     "toolsList": {
       "search": "ツールを さがす",
       "noMatches": "さがした ツールは みつかりません。",

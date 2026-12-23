@@ -523,6 +523,10 @@
       "cancel": "रद्द करें",
       "cancelled": "{name} रद्द किया गया।"
     },
+    "actions": {
+      "open": "{name} खोलें",
+      "save": "{name} सहेजें"
+    },
     "toolsList": {
       "search": "टूल ढूंढें",
       "noMatches": "आपकी खोज से कोई टूल नहीं मिला।",

@@ -523,6 +523,10 @@
       "cancel": "বাতিল",
       "cancelled": "{name} বাতিল হয়েছে।"
     },
+    "actions": {
+      "open": "{name} খোলো",
+      "save": "{name} সেভ করো"
+    },
     "toolsList": {
       "search": "টুল খোঁজো",
       "noMatches": "তোমার খোঁজের সাথে কোনো টুল মেলেনি।",

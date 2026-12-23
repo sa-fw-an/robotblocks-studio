@@ -378,6 +378,10 @@
       "cancel": "إلغاء",
       "cancelled": "أُلغي {name}."
     },
+    "actions": {
+      "open": "فتح {name}",
+      "save": "حفظ {name}"
+    },
     "toolsList": {
       "search": "ابحث عن أداة",
       "noMatches": "لا توجد أدوات تطابق بحثك.",

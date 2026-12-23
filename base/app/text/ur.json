@@ -523,6 +523,10 @@
       "cancel": "منسوخ کریں",
       "cancelled": "{name} منسوخ ہو گیا۔"
     },
+    "actions": {
+      "open": "{name} کھولیں",
+      "save": "{name} محفوظ کریں"
+    },
     "toolsList": {
       "search": "ٹول تلاش کریں",
       "noMatches": "کوئی ٹول آپ کی تلاش سے میل نہیں کھاتا۔",
