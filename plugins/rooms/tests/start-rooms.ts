@@ -17,16 +17,21 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-/** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. */
+/** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. `watchers` holds who
+ * listens to the server's connection. */
 export function startRooms(
   answer: ServerAnswer = { isOk: false, error: 'no-answer' },
   base: Partial<BaseParts> = {},
+  watchers = new Set<object>(),
 ) {
   const service: ServerCheckService = {
     checkFeature: () => Promise.resolve({ isOn: true, address: 'http://rooms.test' }),
     watchFeature: (_feature, show) => {
+      watchers.add(show);
       show({ isOn: true, address: 'http://rooms.test' });
-      return () => undefined;
+      return () => {
+        watchers.delete(show);
+      };
     },
     whyOff: (reason) => reason,
     call: () => Promise.resolve(answer),

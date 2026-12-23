@@ -26,7 +26,7 @@ function openInvitation(state: RoomState): void {
 
 function start(api: PluginApi): void {
   const state = makeRoomState(api);
-  state.server.watchFeature('rooms', (found) => {
+  state.stopWatching = state.server.watchFeature('rooms', (found) => {
     if (!found.isOn) return;
     // The rooms are at the old address, so this one is over here.
     if (state.line !== undefined && state.line.address !== found.address) endLine(state.line);
@@ -70,6 +70,7 @@ export default definePlugin({
   // The place in the room stays remembered, so a plugin set change goes straight back to it.
   stop(api) {
     const state = findRoomState(api);
+    state.stopWatching?.();
     closeDoor(state);
     if (state.line !== undefined) closeLine(state.line);
     // Takes away the notifications about people who ask.
