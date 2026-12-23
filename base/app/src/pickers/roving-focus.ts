@@ -9,7 +9,8 @@ export type RovingFocus = {
   setFocusIndex: (index: number) => void;
   setElement: (index: number, element: Focusable | null) => void;
   focusElement: (index: number) => void;
-  handleKey: (event: KeyboardEvent, pick: () => void) => void;
+  // `key` is given apart from the event, as a mirrored row swaps Left and Right.
+  handleKey: (event: KeyboardEvent, key: string, pick: () => void) => void;
 };
 
 const STEP_BY_ARROW: Record<string, number> = {
@@ -28,14 +29,14 @@ export function useRovingFocus(count: number, startIndex: number): RovingFocus {
     elements.current[index]?.focus();
   }
 
-  function handleKey(event: KeyboardEvent, pick: () => void): void {
-    const step = STEP_BY_ARROW[event.key];
+  function handleKey(event: KeyboardEvent, key: string, pick: () => void): void {
+    const step = STEP_BY_ARROW[key];
     if (step !== undefined) {
       event.preventDefault();
       const next = (focusIndex + step + count) % count;
       setFocusIndex(next);
       focusElement(next);
-    } else if (event.key === 'Enter' || event.key === ' ') {
+    } else if (key === 'Enter' || key === ' ') {
       event.preventDefault();
       pick();
     }
