@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, onTestFinished, test, vi } from 'vitest';
 import { useFocusReturn } from '@rbs/plugin-api';
 import type { PieceDefinition, PluginApi } from '@rbs/plugin-api';
 import { showWindow } from './window-setup';
@@ -134,6 +134,21 @@ test('all the words show only when they fit with room for Pause, then Play’s a
   resizeTo(547);
   expect(toolbar.dataset.words).toBeUndefined();
   expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
+});
+
+test('at a bigger Text size, Pause needs more room beside the words', async () => {
+  await showToolbar(728);
+  const toolbar = screen.getByRole('banner');
+  document.documentElement.style.fontSize = '20px';
+  onTestFinished(() => {
+    document.documentElement.style.fontSize = '';
+  });
+
+  resizeTo(739);
+  expect(toolbar.dataset.words).toBe('play');
+
+  resizeTo(740);
+  expect(toolbar.dataset.words).toBe('all');
 });
 
 test('the base draws a piece’s toolbar button from its label and icon, and the button calls its act', async () => {
