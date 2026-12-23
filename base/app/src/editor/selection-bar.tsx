@@ -33,7 +33,7 @@ const BAR_ACTIONS: readonly BarAction[] = [
   { action: 'delete', words: 'editor.delete', icon: <Icon name="trash" /> },
 ];
 
-// The pressed button leaves with the selection, so the keyboard goes back to the blocks.
+// The keyboard goes back to the blocks: a pressed button may leave with the selection, and only the workspace pastes.
 function focusBlocks(editor: BlockEditor): void {
   editor.elements.workspace?.focus({ preventScroll: true });
 }
@@ -127,12 +127,13 @@ export function SelectionBar({ editor }: { editor: BlockEditor }) {
   const isDragging = useStore(editor.workspace, (state) => state.drag !== undefined);
   useKeepClear(editor, bar);
   const count = listSelectedBlocks(project, selection).size;
-  if (isDragging || (count === 0 && !isSelecting)) return null;
+  const canSelect = isSelecting && project.stacks.length > 0;
+  if (isDragging || (count === 0 && !canSelect)) return null;
   const words =
     count === 0 ? editor.findText('editor.selection.hint') : selectedWords(editor.findText, count);
   function press(action: SelectionAction): void {
     actOnSelection(editor, announcer, action);
-    if (editor.view.getState().selection.length === 0) focusBlocks(editor);
+    focusBlocks(editor);
   }
   return (
     <div

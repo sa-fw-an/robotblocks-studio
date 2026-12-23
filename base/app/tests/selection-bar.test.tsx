@@ -117,3 +117,23 @@ test('the menu of a block outside the selection stays its own', async () => {
 
   expect(screen.getByRole('menuitem', { name: 'Delete' })).toBeDefined();
 });
+
+test('after Copy in the bar the workspace has the focus, so the paste keys work at once', async () => {
+  const mounted = await mountEditor(project);
+  select(mounted, ['b1']);
+  screen.getByRole('button', { name: 'Copy' }).focus();
+
+  press('Copy');
+
+  expect(mounted.editor.elements.workspace?.contains(document.activeElement)).toBe(true);
+});
+
+test('select mode shows no hint in an empty workspace, where there is nothing to tap', async () => {
+  const mounted = await mountEditor(makeToyProject({}, []));
+
+  act(() => {
+    mounted.editor.workspace.setState({ isSelecting: true });
+  });
+
+  expect(screen.queryByRole('button', { name: 'Done' })).toBeNull();
+});
