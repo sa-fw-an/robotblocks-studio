@@ -13,8 +13,13 @@ function listPlugged(block: ProjectBlock): BlockId[] {
   });
 }
 
-/** The project being written, and the code shape of each block it may hold. */
-export type CodeSource = { project: Project; shapes: CodeShapes };
+/** The project being written, the code shape of each block it may hold, and how to write the mouth of a value block. */
+export type CodeSource = {
+  project: Project;
+  shapes: CodeShapes;
+  // Gives `async () => { … }` over several lines. It writes statements, which only write-code.ts can.
+  writeMouth: (block: ProjectBlock, mouth: string) => string;
+};
 
 // A block with its own saved data keeps more than its slots, which code can't hold.
 function hasOnlySlots(block: ProjectBlock): boolean {
@@ -89,6 +94,7 @@ function writeValueBlock(source: CodeSource, id: BlockId): Written {
   const shape = block === undefined ? undefined : source.shapes.byName.get(block.name);
   if (block === undefined || shape?.form !== 'value') throw new Error(`Block ${id} isn't a value`);
   if (shape.operator !== undefined) return writeOperator(source, block, shape, shape.operator);
-  const text = `mouse.${shape.method}(${writeArguments(source, block, shape).join(', ')})`;
-  return { text, precedence: WHOLE };
+  const mouths = shape.mouths.map((mouth) => source.writeMouth(block, mouth));
+  const args = [...writeArguments(source, block, shape), ...mouths];
+  return { text: `mouse.${shape.method}(${args.join(', ')})`, precedence: WHOLE };
 }

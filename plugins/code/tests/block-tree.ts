@@ -2,8 +2,9 @@ import { isList } from '@rbs/plugin-api';
 import type { BlockId, PlainValue, Project, ProjectSlotValue } from '@rbs/plugin-api';
 import type { CodeShapes } from '../code-shapes';
 import type { ReadBlock, ReadItem, ReadSlot } from '../read-block';
-import type { CodeSource } from '../write-expression';
 import { pluggedId } from '../write-value';
+
+type CodeSource = { project: Project; shapes: CodeShapes };
 
 /** A block as a plain tree, with its plugged blocks and mouths inside, and no ids, to compare blocks. */
 export type BlockTree = {

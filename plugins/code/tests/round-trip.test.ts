@@ -109,3 +109,54 @@ test('an empty slot left by unplugging a block reads back empty', () => {
 
   expect(readTrees(textOf(project))).toEqual(stacksOf(project, SHAPES));
 });
+
+// forward (count { repeat (count { clear }) { pen-up }, clear }) steps
+const COUNTING: Parameters<typeof makeProject> = [
+  {
+    b1: { name: 'turtle.forward', slots: { steps: { block: 'c1' } }, next: 'b2' },
+    c1: { name: 'music.note-count-inside', inside: { do: 'r1' } },
+    r1: {
+      name: 'logic.repeat',
+      slots: { times: { block: 'c2' } },
+      inside: { do: 'u1' },
+      next: 'l1',
+    },
+    c2: { name: 'music.note-count-inside', inside: { do: 'l2' } },
+    u1: { name: 'turtle.pen-up' },
+    l1: { name: 'turtle.clear' },
+    l2: { name: 'turtle.clear' },
+    b2: { name: 'turtle.pen-down' },
+  },
+  ['b1'],
+];
+
+test('a value block with a mouth is written over several lines', () => {
+  expect(textOf(makeProject(...COUNTING)).split('\n')).toEqual([
+    'async function stack1(mouse) {',
+    '  await mouse.forward(mouse.noteCountInside(async () => {',
+    '    for (let i = 0; i < mouse.noteCountInside(async () => {',
+    '      await mouse.clear();',
+    '    }); i++) {',
+    '      await mouse.penUp();',
+    '    }',
+    '    await mouse.clear();',
+    '  }));',
+    '  await mouse.penDown();',
+    '}',
+  ]);
+});
+
+test('a value block with a mouth comes back with the blocks inside it', () => {
+  const project = makeProject(...COUNTING);
+
+  expect(readTrees(textOf(project))).toEqual(stacksOf(project, SHAPES));
+});
+
+test.each(['c1', 'r1', 'c2'])('only the folded block comes back folded: %s', (folded) => {
+  const [blocks, tops] = structuredClone(COUNTING);
+  const block = blocks[folded];
+  if (block !== undefined) block.collapsed = true;
+  const project = makeProject(blocks, tops);
+
+  expect(readTrees(textOf(project))).toEqual(stacksOf(project, SHAPES));
+});
