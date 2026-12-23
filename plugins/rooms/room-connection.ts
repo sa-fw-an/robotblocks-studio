@@ -76,6 +76,7 @@ function whyNoWayBack(answer: ServerAnswer): string | undefined {
 // Takes a new place in the room. The server keeps only the steps after its project, so an app behind that starts again too.
 async function joinAgain(line: RoomLine, isOutOfStep: boolean): Promise<void> {
   closeStream(line);
+  setLive(line, false);
   // The old place goes first, so it doesn't count toward the most people a room may have.
   leaveSeat(line.server, line.seat);
   const { room, pass } = line.seat;
