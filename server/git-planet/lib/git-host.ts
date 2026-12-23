@@ -11,10 +11,14 @@ export type FileToPut = {
 };
 
 /** A new branch, as GitHub answers it. */
-type NewBranch = { ref: string; object: { sha: string }; url: string };
+export type NewBranch = { ref: string; object: { sha: string }; url: string };
 
-/** An open pull request, as GitHub lists it. Planet reads only its branch; the rest goes to the app as it is. */
-export type PullRequest = { head: { ref: string } };
+/** An open pull request, as GitHub lists it. Planet reads only its branch; the rest goes to the app as it is. `bytes`,
+ * the size of the save it offers, is known only for one kept on this computer. */
+export type PullRequest = { head: { ref: string }; bytes?: number };
+
+/** A pull request to open, with the size of the save it offers. */
+export type NewPull = { title: string; head: string; base: string; body: string; bytes: number };
 
 /** Where `git push` sends a fork with history, and the environment that lets it in. */
 type PushAccess = { url: string; env: NodeJS.ProcessEnv };
@@ -31,10 +35,9 @@ export type GitHost = {
   getBranchSha(repo: string, branch: string): Promise<string>;
   createBranch(repo: string, branch: string, sha: string): Promise<NewBranch>;
   listOpenPulls(repo: string): Promise<PullRequest[]>;
-  createPull(
-    repo: string,
-    pull: { title: string; head: string; base: string; body: string },
-  ): Promise<{ html_url: string }>;
+  createPull(repo: string, pull: NewPull): Promise<{ html_url: string }>;
+  /** Closes an open pull request without taking it, and deletes its branch. */
+  closePull(repo: string, number: number): Promise<void>;
   downloadZip(repo: string): Promise<Buffer>;
   createIssue(
     repo: string,

@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { expect, test } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { statusOf } from '../../git-planet/lib/http-error.ts';
@@ -114,6 +115,7 @@ test('a branch, a file on it and a pull request from it', async () => {
     head: 'idea',
     base: 'main',
     body: '',
+    bytes: 1,
   });
 
   expect(branch).toMatchObject({ ref: 'refs/heads/idea', object: { sha: mainSha } });
@@ -129,4 +131,31 @@ test('a repo downloads as a zip file', async () => {
   const zip = await githubLocal.downloadZip('zipped');
 
   expect(zip.subarray(0, 2).toString()).toBe('PK');
+});
+
+test('a closed pull request is gone, with its branch, and its space comes back', async () => {
+  await githubLocal.createRepo('closing', '');
+  await githubLocal.putFile('closing', { path: 'a.json', base64: toBase64('1'), message: 'one' });
+  const mainSha = await githubLocal.getBranchSha('closing', 'main');
+  await githubLocal.createBranch('closing', 'offer', mainSha);
+  const { sha } = await githubLocal.getFile('closing', 'a.json', 'offer');
+  const before = githubLocal.sizeOf('closing');
+  const base64 = randomBytes(500_000).toString('base64');
+  await githubLocal.putFile('closing', {
+    path: 'a.json',
+    base64,
+    message: 'big',
+    branch: 'offer',
+    sha,
+  });
+  const pull = { title: 'Big', head: 'offer', base: 'main', body: '', bytes: 500_000 };
+  await githubLocal.createPull('closing', pull);
+
+  await githubLocal.closePull('closing', 1);
+
+  expect(await githubLocal.listOpenPulls('closing')).toEqual([]);
+  expect(await statusOfCall(githubLocal.getBranchSha('closing', 'offer'))).toBe(404);
+  expect((await githubLocal.getFile('closing', 'a.json')).text).toBe('1');
+  expect(githubLocal.sizeOf('closing')).toBeLessThan(before + 50_000);
+  expect(await statusOfCall(githubLocal.closePull('closing', 1))).toBe(404);
 });
