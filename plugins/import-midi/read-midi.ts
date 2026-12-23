@@ -9,7 +9,8 @@ export type MidiEvent =
   | { kind: 'tempo'; tick: number; microsecondsPerQuarter: number }
   | { kind: 'meter'; tick: number; numerator: number; denominator: number }
   | { kind: 'key'; tick: number; sharps: number; isMinor: boolean }
-  | { kind: 'name'; tick: number; text: string };
+  | { kind: 'name'; tick: number; text: string }
+  | { kind: 'end'; tick: number };
 
 /** A Standard MIDI File as the import reads it: how many ticks make a quarter note, and each track's events in time order. */
 export type MidiFile = { ticksPerQuarter: number; tracks: MidiEvent[][] };
@@ -25,6 +26,7 @@ const SYSTEM_EXCLUSIVE = 0xf0;
 const SYSTEM_EXCLUSIVE_PART = 0xf7;
 const META = 0xff;
 const META_TRACK_NAME = 0x03;
+const META_END_OF_TRACK = 0x2f;
 const META_TEMPO = 0x51;
 const META_METER = 0x58;
 const META_KEY = 0x59;
@@ -68,6 +70,7 @@ function readMeta(reader: ByteReader, tick: number): MidiEvent | undefined {
   const type = reader.byte();
   const data = reader.take(reader.variableLength());
   if (type === META_TRACK_NAME) return { kind: 'name', tick, text: new TextDecoder().decode(data) };
+  if (type === META_END_OF_TRACK) return { kind: 'end', tick };
   if (type === META_TEMPO) return tempoEvent(data, tick);
   if (type === META_METER) return meterEvent(data, tick);
   if (type === META_KEY) return keyEvent(data, tick);
