@@ -1,6 +1,9 @@
 {
   "title": "Kunkariq",
   "description": "Kikiyki rawkanata ruway sintetizadormanta, envolventemanta, filtrokunamantapas, chaymanta rawkana churaywan waqachiy.",
+  "templates": {
+    "timbre": "kunkariq"
+  },
   "timbre": {
     "label": "kunkariq",
     "slots": {
@@ -86,6 +89,7 @@
     "line": "Kikiyki rawkanapa t’uqyayninta ruway",
     "useIt": "Rawkana churay {name} nisqawan waqachiy.",
     "play": "waqachiy",
+    "stop": "Sayachiy",
     "synth": "Sintetizador",
     "kinds": {
       "oscillator": "Osciladur",

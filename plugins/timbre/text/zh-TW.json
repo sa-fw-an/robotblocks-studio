@@ -2,6 +2,7 @@
   "title": "音色",
   "description": "用合成器、包絡和濾波器設計你自己的樂器，再用設定樂器來演奏它。",
   "templates": {
+    "timbre": "音色",
     "weighted-partials": "加權分音"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "塑造你自己的樂器聲音",
     "useIt": "用「設定樂器 {name}」來演奏它。",
     "play": "播放",
+    "stop": "停止",
     "synth": "合成器",
     "kinds": {
       "oscillator": "振盪器",

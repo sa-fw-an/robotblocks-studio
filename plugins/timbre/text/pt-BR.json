@@ -2,6 +2,7 @@
   "title": "Timbre",
   "description": "Crie o seu próprio instrumento a partir de um sintetizador, um envelope e filtros, e depois toque com definir instrumento.",
   "templates": {
+    "timbre": "timbre",
     "weighted-partials": "parciais com peso"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "Dê forma ao som do seu próprio instrumento",
     "useIt": "Toque com definir instrumento {name}.",
     "play": "Executar",
+    "stop": "Parar",
     "synth": "Sintetizador",
     "kinds": {
       "oscillator": "Oscilador",
