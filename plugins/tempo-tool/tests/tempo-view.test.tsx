@@ -1,10 +1,13 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { showTempo } from './show-tempo';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 const TWO_TEMPO_BLOCKS: FoundBlock[] = [
   { id: 'b2', block: { name: 'music.master-tempo', slots: { bpm: 120, 'beat-value': '1/4' } } },
@@ -134,4 +137,48 @@ test('after Make blocks the status line says undo takes them back', async () => 
   expect(screen.getByRole('status').textContent).toBe(
     'Made the set tempo blocks. Undo takes them back.',
   );
+});
+
+test('Enter keeps the focus in the tempo box', async () => {
+  await showTempo();
+  const box = screen.getByRole('spinbutton', { name: 'Beats per minute' });
+  box.focus();
+
+  fireEvent.change(box, { target: { value: '144' } });
+  fireEvent.keyDown(box, { key: 'Enter' });
+
+  expect(document.activeElement).toBe(box);
+  expect(box.isConnected).toBe(true);
+});
+
+test('a typed tempo that is too slow shows the slowest again, even when it was 30 before', async () => {
+  await showTempo([
+    { id: 'b1', block: { name: 'music.set-tempo', slots: { bpm: 30, 'beat-value': '1/4' } } },
+  ]);
+  const box = screen.getByRole('spinbutton', { name: 'Beats per minute' });
+
+  fireEvent.change(box, { target: { value: '10' } });
+  fireEvent.blur(box);
+
+  expect(tempoOf('Metronome 1')).toBe('30');
+});
+
+test('changing the tempo while it plays keeps the clicks a beat apart', async () => {
+  vi.useFakeTimers();
+  const record = await showTempo();
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(60_000);
+  });
+  const clicksBefore = record.played.length;
+
+  for (const bpm of ['91', '92', '93', '94', '95']) {
+    fireEvent.change(screen.getByRole('slider', { name: 'Tempo' }), { target: { value: bpm } });
+    act(() => {
+      vi.advanceTimersByTime(20);
+    });
+  }
+
+  expect(clicksBefore).toBeGreaterThan(80);
+  expect(record.played.length - clicksBefore).toBeLessThanOrEqual(1);
 });
