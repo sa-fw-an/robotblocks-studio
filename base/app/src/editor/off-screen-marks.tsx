@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react';
-import { useEffect, useReducer } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { Icon } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
@@ -11,7 +10,8 @@ import { areaInWorkspace } from './block-in-view';
 import type { StackLayout } from './layout-types';
 import { boxWords } from './palette-blocks';
 import { showBlock } from './show-block';
-import type { Size } from './stack-view';
+import { useWorkspaceSize } from './workspace-size';
+import type { Size } from './workspace-size';
 import type { Camera } from './workspace-view';
 import { useProject } from '../window/use-project';
 
@@ -100,24 +100,13 @@ function findBottomEnd(editor: BlockEditor, width: number): number {
   return area === undefined ? width : area.left + CORNER_GAP;
 }
 
-// The workspace is on the page only after the first draw, and the marks follow its size.
-function useRedrawOnResize(): void {
-  const [, redraw] = useReducer((count: number) => count + 1, 0);
-  useEffect(() => {
-    redraw();
-    window.addEventListener('resize', redraw);
-    return () => {
-      window.removeEventListener('resize', redraw);
-    };
-  }, []);
-}
-
 /** Small arrow buttons at the edges of the workspace, for the stacks outside the view. Pressing one brings its stack into view.
  * Measured each time it draws: a pan, a zoom or an edit draws it again. */
 export function OffScreenMarks({ editor }: { editor: BlockEditor }) {
   const project = useProject(editor.source);
   const camera = useStore(editor.workspace, (state) => state.camera);
-  useRedrawOnResize();
+  // Read so the marks are measured again when the workspace changes size.
+  useWorkspaceSize(editor);
   const isOff = useStore(
     editor.workspace,
     (state) => state.drag !== undefined || state.isHidingBlocks,
