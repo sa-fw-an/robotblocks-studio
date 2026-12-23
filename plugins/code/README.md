@@ -34,8 +34,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
   move between lines; Enter, Space or a click on a line shows its block in the editor.
 - **Play**, first in the bar, plays the project as the app's Play does; while a run goes it is
   **Stop**, and while paused the bar shows **Continue**, **Step** and **Stop**. **Edit code**
-  follows. The ⋯ menu holds **Copy code**, **Load an example** (a scale written from blocks,
-  `example-program.ts`) and **Show the console**.
+  follows. The ⋯ menu holds **Copy code**, **Show the console** and, only while viewing,
+  **Load an example** (a scale written from blocks, `example-program.ts`).
 - **The console** shows what print blocks print and each block that stops with a problem, with
   its code line; pressing such a line shows the block. A new run clears it. Its divider resizes it.
 - **Code map** (a chip beside **Code**): a box per stack, with a line to each action it calls by
