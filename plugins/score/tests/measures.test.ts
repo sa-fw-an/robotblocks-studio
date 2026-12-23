@@ -70,6 +70,15 @@ test('five 1/20 notes are a quintuplet of sixteenths: 5 in the time of 4', () =>
   ).toHaveLength(5);
 });
 
+test('a meter change inside an unfinished tuplet still starts a new bar', () => {
+  const change = { meter: THREE_FOUR };
+  const events = [note(1, 12), note(1, 12), { ...note(1, 12), change }, note(1, 12), note(1, 12)];
+
+  const measures = layOutMeasures(events, FOUR_FOUR, undefined);
+
+  expect(measures.map((measure) => measure.notes.length)).toEqual([2, 3]);
+});
+
 test('a pickup of 1/4 is a short first bar, and bar 1 starts after it', () => {
   const measures = layOutMeasures([note(1, 4), note(3, 4)], THREE_FOUR, makeFraction(1, 4));
 
