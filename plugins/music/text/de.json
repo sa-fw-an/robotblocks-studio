@@ -547,6 +547,11 @@
     },
     "help": "Legt die Lautstärke aller Klänge fest, von 0 (still) bis 100 (am lautesten)."
   },
+  "change-master-volume": {
+    "label": "Ändere Hauptlautstärke",
+    "slots": { "by": "um" },
+    "help": "Zählt diese Zahl zur Hauptlautstärke dazu, die zwischen 0 und 100 bleibt. Nimm eine Minuszahl, um abzuziehen."
+  },
   "multiply-note-value": {
     "label": "Notenwert multiplizieren",
     "slots": {

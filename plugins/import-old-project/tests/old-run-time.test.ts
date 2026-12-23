@@ -3,7 +3,7 @@ import { openAsProject } from './old-files';
 
 // Each old block becomes ours acting as the old block does while running, not only as its name says.
 
-test('adding to the old color sets our colour, so shade and grey reset as the old setter does', async () => {
+test('adding to the old color changes our turtle colour, which resets shade and grey as the old setter does', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],
     [1, ['incrementOne', {}], 0, 0, [0, 2, null]],
@@ -13,8 +13,46 @@ test('adding to the old color sets our colour, so shade and grey reset as the ol
   const { project } = await openAsProject('add-color.tb', JSON.stringify(blocks));
 
   expect(project.blocks.b1).toEqual({
-    name: 'turtle.set-color',
-    slots: { color: { block: 'b1p' } },
+    name: 'turtle.change-value',
+    slots: { key: 'color', by: 1 },
+  });
+});
+
+test('the old add and subtract 1 on the pen size and the volume become our blocks that change them', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['decrementOne', {}], 0, 0, [0, 2, 3]],
+    [2, ['pensize', {}], 0, 0, [1]],
+    [3, ['increment', {}], 0, 0, [1, 4, 5, null]],
+    [4, ['notevolumefactor', {}], 0, 0, [3]],
+    [5, ['text', { value: '-10' }], 0, 0, [3]],
+  ];
+
+  const { project } = await openAsProject('add-to-values.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'turtle.change-value',
+    slots: { key: 'pen-size', by: -1 },
+    next: 'b3',
+  });
+  expect(project.blocks.b3).toEqual({
+    name: 'music.change-master-volume',
+    slots: { by: -10 },
+  });
+});
+
+test('an old run block keeps the name it was given, since ours finds a block by name too', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['runblock', {}], 0, 0, [0, 2, null]],
+    [2, ['text', { value: 'chorus' }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('run-block.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'program-blocks.run-block',
+    slots: { block: 'chorus' },
   });
 });
 

@@ -117,7 +117,7 @@
     "id": "plugin:music",
     "kind": "plugin",
     "title": "Music",
-    "text": "Notes, rests, pitch, tempo, meter, key, instrument and volume. Its blocks: accent, accidental, arpeggio, backward, bar count, beat count, beat factor, chord note, chord, chorus, scalar step down, scalar step up, crescendo, current interval, current meter, current mode, current pitch, decrescendo, define chord, define mode, change in pitch, distortion, dot, doubly, duplicate, instrument, note value, pitch, flat ♭, free time, glide, harmonic, hertz, instrument volume for, instrument volume, interval, interval number, invert, current key, master tempo, scale steps between, semitones between, mode length, movable do, multiply note value, neighbour, note count, note in seconds, note value, sum note values, note, notes played, nth modal pitch, number to octave, number to pitch, on every beat do, on every note do, on strong beat, on weak beat do, phaser, pickup, pitch as, pitch number, pitch to hertz, pitch, random solfège, ratio interval, transpose by ratio, relative pitch, rest, rhythm, scalar change in pitch, scalar interval, scalar transpose, scale degree, semitone interval, semitone neighbour, set default instrument, set instrument volume, set instrument, set key, set master volume, set meter, set octave, set pan, set pitch number offset, set temperament, set tempo, set volume, sharp ♯, show staff, simple tuplet, skip notes, slur factor, slur, staccato factor, staccato, scalar step, swing, temperament length, tempo for, tempo, tie, semitone transpose, tremolo, tuplet, vibrato, master volume, wait beats, whole notes played, y to pitch."
+    "text": "Notes, rests, pitch, tempo, meter, key, instrument and volume. Its blocks: accent, accidental, arpeggio, backward, bar count, beat count, beat factor, change master volume, chord note, chord, chorus, scalar step down, scalar step up, crescendo, current interval, current meter, current mode, current pitch, decrescendo, define chord, define mode, change in pitch, distortion, dot, doubly, duplicate, instrument, note value, pitch, flat ♭, free time, glide, harmonic, hertz, instrument volume for, instrument volume, interval, interval number, invert, current key, master tempo, scale steps between, semitones between, mode length, movable do, multiply note value, neighbour, note count, note in seconds, note value, sum note values, note, notes played, nth modal pitch, number to octave, number to pitch, on every beat do, on every note do, on strong beat, on weak beat do, phaser, pickup, pitch as, pitch number, pitch to hertz, pitch, random solfège, ratio interval, transpose by ratio, relative pitch, rest, rhythm, scalar change in pitch, scalar interval, scalar transpose, scale degree, semitone interval, semitone neighbour, set default instrument, set instrument volume, set instrument, set key, set master volume, set meter, set octave, set pan, set pitch number offset, set temperament, set tempo, set volume, sharp ♯, show staff, simple tuplet, skip notes, slur factor, slur, staccato factor, staccato, scalar step, swing, temperament length, tempo for, tempo, tie, semitone transpose, tremolo, tuplet, vibrato, master volume, wait beats, whole notes played, y to pitch."
   },
   {
     "id": "plugin:music-keyboard",
@@ -225,7 +225,7 @@
     "id": "plugin:turtle",
     "kind": "plugin",
     "title": "Turtle",
-    "text": "A turtle for each stack that moves and draws with its pen. Its blocks: arc, back, bezier, clear, colour, control point 1, control point 2, fill, forward, turtle value, grey, heading, hollow line, left, blue, pen colour, pen down, green, red, pen size, pen up, right, set colour, set font, set grey, set heading, set hue, set pen size, set shade, set translucency, set turtle value, set xy, shade, wrap, write, x, y."
+    "text": "A turtle for each stack that moves and draws with its pen. Its blocks: arc, back, bezier, change turtle value, clear, colour, control point 1, control point 2, fill, forward, turtle value, grey, heading, hollow line, left, blue, pen colour, pen down, green, red, pen size, pen up, right, set colour, set font, set grey, set heading, set hue, set pen size, set shade, set translucency, set turtle value, set xy, shade, wrap, write, x, y."
   },
   {
     "id": "plugin:web-links",
@@ -1176,6 +1176,12 @@
     "text": "Block: beat factor (full name music.beat-factor). Palette: Meter, in the Music plugin. How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
   },
   {
+    "id": "block:music.change-master-volume",
+    "kind": "block",
+    "title": "change master volume",
+    "text": "Block: change master volume (full name music.change-master-volume). Palette: Volume, in the Music plugin. Slots: by. Adds this number to the master volume, which stays from 0 to 100. Use a minus number to take away."
+  },
+  {
     "id": "block:music.chord-note",
     "kind": "block",
     "title": "chord note",
@@ -1857,13 +1863,13 @@
     "id": "block:program-blocks.move-block",
     "kind": "block",
     "title": "move block",
-    "text": "Block: move block (full name program-blocks.move-block). Palette: Program, in the Program plugin. Slots: block, x, y. Moves the stack with this id to x and y in the workspace."
+    "text": "Block: move block (full name program-blocks.move-block). Palette: Program, in the Program plugin. Slots: block, x, y. Moves the block with this id, and the blocks below it, to x and y in the workspace, as its own stack."
   },
   {
     "id": "block:program-blocks.run-block",
     "kind": "block",
     "title": "run block",
-    "text": "Block: run block (full name program-blocks.run-block). Palette: Program, in the Program plugin. Slots: block. Runs the block with this id, and the blocks below it. A start block starts its own stack."
+    "text": "Block: run block (full name program-blocks.run-block). Palette: Program, in the Program plugin. Slots: block. Runs the block with this id or name, and the blocks below it. A name can be an action's, or a block's, like forward. A start block starts its own stack."
   },
   {
     "id": "block:rhythm-maker.rhythm-maker",
@@ -2164,6 +2170,12 @@
     "kind": "block",
     "title": "bezier",
     "text": "Block: bezier (full name turtle.bezier). Palette: Graphics, in the Turtle plugin. Slots: x, y. Draws a smooth curve to this place, pulled towards control points 1 and 2."
+  },
+  {
+    "id": "block:turtle.change-value",
+    "kind": "block",
+    "title": "change turtle value",
+    "text": "Block: change turtle value (full name turtle.change-value). Palette: Graphics, in the Turtle plugin. Slots: key, by. Adds this number to one of the turtle's values by its key, like the pen size. Use a minus number to take away."
   },
   {
     "id": "block:turtle.clear",

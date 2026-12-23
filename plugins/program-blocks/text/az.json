@@ -6,11 +6,11 @@
   },
   "errors": {
     "noBlock": "'{block}' id-li blok yoxdur.",
+    "noBlockNamed": "'{block}' id-li və ya adlı blok yoxdur.",
     "unknownBlock": "Blok yarat '{name}' blokunu tanımır. note, tempo, silence, start və ya turtle.forward kimi blokun tam adını yaz.",
     "notLoose": "'{block}' bloku öz dəstinin ən yuxarısında olmalıdır.",
     "insideItself": "Dəst öz içinə birləşdirilə bilməz.",
-    "placeTaken": "'{block}' blokunun orada artıq bloku var.",
-    "pluggedBlock": "'{block}' bloku yuvaya qoşulub, ona görə onu təkbaşına silmək olmaz."
+    "placeTaken": "'{block}' blokunun orada artıq bloku var."
   },
   "make-block": {
     "label": "blok yarat",
@@ -38,7 +38,7 @@
     "slots": {
       "block": "blok"
     },
-    "help": "Bu id-li bloku və onun altındakı blokları icra edir. Başla bloku öz dəstini başladır."
+    "help": "Bu id-li və ya adlı bloku və onun altındakı blokları icra edir. Ad bir əməliyyatın və ya forward kimi bir blokun adı ola bilər. Başla bloku öz dəstini başladır."
   },
   "move-block": {
     "label": "bloku apar",
@@ -47,7 +47,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Bu id-li dəsti iş sahəsində x və y nöqtəsinə aparır."
+    "help": "Bu id-li bloku və onun altındakı blokları iş sahəsində x və y nöqtəsinə ayrıca dəst kimi aparır."
   },
   "delete-block": {
     "label": "bloku sil",

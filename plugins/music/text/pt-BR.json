@@ -547,6 +547,11 @@
     },
     "help": "Define o volume de todos os sons, de 0 (silêncio) a 100 (o mais alto)."
   },
+  "change-master-volume": {
+    "label": "mudar volume mestre",
+    "slots": { "by": "por" },
+    "help": "Soma este número ao volume mestre, que fica entre 0 e 100. Use um número negativo para tirar."
+  },
   "multiply-note-value": {
     "label": "multiplicar valor da nota",
     "slots": {

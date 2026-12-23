@@ -547,6 +547,11 @@
     },
     "help": "Her sesin seviyesini 0 (sessiz) ile 100 (en yüksek) arasında ayarlar."
   },
+  "change-master-volume": {
+    "label": "ana ses seviyesini değiştir",
+    "slots": { "by": "kadar" },
+    "help": "Bu sayıyı ana ses seviyesine ekler; seviye 0 ile 100 arasında kalır. Çıkarmak için eksi bir sayı kullan."
+  },
   "multiply-note-value": {
     "label": "nota değerini çarp",
     "slots": {
