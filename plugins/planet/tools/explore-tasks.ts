@@ -2,8 +2,9 @@ import { fetchZip, reportProject } from '../explore-calls';
 import { addMine, newMine } from '../planet-memory';
 import { fetchSave, remixProject } from '../project-calls';
 import type { SharedProject } from '../read-projects';
+import type { Remixed } from '../read-versions';
 import { remixedToSave } from '../save-text';
-import { openAndWatch, openFetched, openSaveFile, trackIfMine } from './task-parts';
+import { openAndWatch, openFetched, openSaveFile, trackIfMine, withSession } from './task-parts';
 import type { TaskParts } from './task-parts';
 
 /** A project on Planet named by its repo and title, which is all opening and reporting need. */
@@ -23,18 +24,28 @@ export async function openTask(parts: TaskParts, project: NamedProject) {
 
 /** Remix: makes a copy of a project on Planet that is mine, opens it, and tracks it with credit to the
  * original. With `withHistory`, the copy keeps every saved version of the original. */
-export async function remixTask(parts: TaskParts, project: NamedProject, withHistory: boolean) {
-  const { api, server, planet } = parts;
-  const source = { repoName: project.repoName, maker: '', withHistory };
-  const answer = await remixProject(server, source);
-  if (!answer.isOk) return answer.problem;
+export function remixTask(parts: TaskParts, project: NamedProject, withHistory: boolean) {
+  return withSession(parts, async ({ username, token }) => {
+    const source = { repoName: project.repoName, withHistory };
+    const answer = await remixProject(parts.server, source, token);
+    if (!answer.isOk) return answer.problem;
+    return openRemix(parts, project, { ...answer.value, account: username });
+  });
+}
+
+// Opens a remix just made and tracks it, unless it was merged into the open project or not opened.
+async function openRemix(
+  { api, planet }: TaskParts,
+  source: NamedProject,
+  remix: Remixed & { account: string },
+) {
   const { problem, isReplaced } = await openAndWatch(api, () =>
-    openSaveFile(api, remixedToSave(answer.value.save), project.title),
+    openSaveFile(api, remixedToSave(remix.save), source.title),
   );
-  // The copy is mine either way, so its owner key is kept even when nothing opened, or it merged.
+  // The copy is mine either way, so it is in My projects even when nothing opened, or it merged.
   const tracks = problem === undefined && isReplaced ? api.program.read().id : null;
-  const made = { ...answer.value, title: project.title };
-  const credit = { repoName: project.repoName, title: project.title };
+  const made = { repoName: remix.repoName, title: source.title, account: remix.account };
+  const credit = { repoName: source.repoName, title: source.title };
   planet.remember((memory) => addMine(memory, newMine(made, tracks, credit)));
   if (tracks !== null) planet.markSaved(api.program.read());
   if (problem !== undefined) return problem;

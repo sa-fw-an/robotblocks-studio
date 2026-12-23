@@ -1,15 +1,8 @@
 import { expect, test } from 'vitest';
 import { getRepoName } from '../../git-planet/lib/get-repo-name.ts';
-import { createMetaData, generateKey, hashKey, isSameText } from '../../git-planet/lib/hash.ts';
+import { createMetaData, hashKey, isSameText } from '../../git-planet/lib/hash.ts';
 import { parsePagination } from '../../git-planet/lib/pagination.ts';
 import { sanitizeTopics } from '../../git-planet/lib/sanitize-topics.ts';
-
-test('generateKey makes a new 64-letter hex key each time', () => {
-  const key = generateKey();
-
-  expect(key).toMatch(/^[0-9a-f]{64}$/);
-  expect(generateKey()).not.toBe(key);
-});
 
 test('hashKey gives the SHA-256 of the key, in hex', () => {
   expect(hashKey('')).toBe('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
@@ -21,15 +14,11 @@ test('isSameText is true only for the very same text', () => {
   expect(isSameText('abc', 'abcd')).toBe(false);
 });
 
-test('createMetaData keeps the hash, and fills in a missing tag and maker', () => {
-  const meta = createMetaData('hash', '', 'My song');
+test('createMetaData fills in a missing tag, and says nothing of whose the project is', () => {
+  const meta = createMetaData('', 'My song');
 
-  expect(meta).toMatchObject({
-    projectName: 'My song',
-    theme: 'default',
-    originalCreator: 'anonymous',
-    hashedKey: 'hash',
-  });
+  expect(meta).toMatchObject({ projectName: 'My song', theme: 'default' });
+  expect(Object.keys(meta).sort()).toEqual(['createdAt', 'projectName', 'theme', 'updatedAt']);
   expect(meta.createdAt).toBe(meta.updatedAt);
 });
 

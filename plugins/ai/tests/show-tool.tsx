@@ -1,5 +1,6 @@
 import { act, render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
+import type { BaseParts } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, Project } from '@rbs/plugin-api';
 import type { ImportedSong } from '../../import-song/services';
@@ -27,10 +28,39 @@ export type ToolRecord = {
   shownBlocks: string[];
   previews: PreviewStep[][];
   edits: string[];
+  // The app's own actions the Builder used, and its undos.
+  actions: string[];
+  // Changes the project, as a learner does while the AI works.
+  changeBlocks: () => void;
 };
 
-/** What Ask is shown with: the server check's answer, and the tool block it was opened from. */
-export type AskOptions = { check?: FeatureCheck; openedFrom?: string };
+/** What Ask is shown with: the server check's answer, the tool block it was opened from, and how many
+ * programs fail when they are tried unseen. */
+export type AskOptions = { check?: FeatureCheck; openedFrom?: string; failuresWhenTried?: number };
+
+// What the Builder reaches of the app: its actions, Undo and Stop, and a run no one sees.
+function addBuilderParts(base: BaseParts, record: ToolRecord, failuresWhenTried: number) {
+  let failuresLeft = failuresWhenTried;
+  base.tools.stop = () => undefined;
+  base.tools.undo = () => {
+    record.actions.push('undo');
+    return true;
+  };
+  base.actions = {
+    list: () => [{ name: 'tool.phrase-maker.grid', words: 'Open Phrase maker' }],
+    run: (name) => {
+      record.actions.push(name);
+      return Promise.resolve(true);
+    },
+    rename: () => Promise.resolve(),
+  };
+  base.engine.renderHeadless = () => {
+    const data = { block: 'n2', code: 'emptySlot', params: {} };
+    const messages = failuresLeft > 0 ? [{ name: 'run.blockFailed', data, time: 0 }] : [];
+    failuresLeft -= 1;
+    return Promise.resolve({ bookings: [], messages, endReason: 'finished', endTime: 0 });
+  };
+}
 
 // A program that knows only the edit step Ask's own code makes: changing plugin data.
 function keepProject(project: Project, edits: string[], tellChanged: () => void) {
@@ -44,7 +74,11 @@ function keepProject(project: Project, edits: string[], tellChanged: () => void)
     }
     tellChanged();
   };
-  return { read: () => current, apply };
+  const changeBlocks = () => {
+    current = { ...current, blocks: { ...current.blocks } };
+    tellChanged();
+  };
+  return { program: { read: () => current, apply }, changeBlocks };
 }
 
 /** Shows Ask over this project, as if opened from `openedFrom`, with the server check giving `check`. */
@@ -56,13 +90,17 @@ export async function showAsk(project: Project, options: AskOptions = {}): Promi
     shownBlocks: [],
     previews: [],
     edits: [],
+    actions: [],
+    changeBlocks: () => undefined,
   };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   const kept = keepProject(project, record.edits, () => {
     kernel.messages.send('program.changed', {});
   });
-  base.program = { ...base.program, ...kept };
+  base.program = { ...base.program, ...kept.program };
+  record.changeBlocks = kept.changeBlocks;
+  addBuilderParts(base, record, options.failuresWhenTried ?? 0);
   base.tools.showBlock = (block) => record.shownBlocks.push(block);
   base.tools.play = () => {
     record.plays += 1;

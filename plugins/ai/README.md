@@ -1,11 +1,10 @@
 # ai plugin
 
-**Ask**: one chat with an AI about the open project, in three modes. The **Helper** answers
-questions about the program, gives hints for its bugs, and makes or changes a whole project from a
-wish; the **Tune maker** makes a tune and changes it with a few words; **Reflection** talks with a
-mentor about a finished project. Ask uses the shared server's `ai` server feature
-(`serverFeature: 'ai'` in `plugin.ts`), which calls an AI provider; the key stays on the server, and
-the app never calls a provider itself. The window hides Ask until the server offers it.
+**Ask**: one chat with an AI about the open project, in four modes. The **Helper** answers
+questions, gives hints for bugs, and makes or changes a project from a wish; the **Builder** does
+what you say in the project itself; the **Tune maker** makes a tune and changes it with a few words;
+**Reflection** talks with a mentor about a finished project. Ask uses the shared server's `ai` server feature
+(`serverFeature: 'ai'` in `plugin.ts`), which calls an AI provider with a key that stays there. The window hides Ask until the server offers it.
 
 ## Blocks
 
@@ -19,7 +18,7 @@ The three blocks keep their released names; `ask-modes.ts` reads which one opene
 
 - One tool, `ask` (`tools/ask-view.tsx`), that first opens docked as a column beside the blocks
   (`opensDocked`). The **Ask AI** button in the toolbar (`toolbar.end`, speech bubble icon) opens it too.
-- **Modes**: a list on top picks Helper, Tune maker or Reflection. Each mode keeps its own chat while
+- **Modes**: a list on top picks Helper, Builder, Tune maker or Reflection. Each mode keeps its own chat while
   Ask is open, so switching back finds it as it was. **New chat** empties the chat of the mode
   shown, and stops its answer, as closing Ask does. It is off only while nothing has been asked.
 - **Save the chat** (`chat-file.ts`) downloads the chat of the mode shown as a text file: each
@@ -34,7 +33,7 @@ The three blocks keep their released names; `ask-modes.ts` reads which one opene
 Every mode shares one chat look (`tools/chat-window.tsx`):
 
 - The **log** (`tools/chat-log.tsx`): a list with `role="log"`, so a screen reader hears each new
-  message. The learner's are at the end of the line, the AI's at the start. It scrolls to the newest.
+  message. It scrolls to the newest.
 - **While the AI works** (`tools/thinking-card.tsx`), a card at the end says "Thinking…", then more
   after 10 seconds, 45 seconds and 2 minutes: only how long it takes, which is all the app knows.
 - **Stop** takes the place of Send while the AI works, and stops the server's model too.
@@ -44,8 +43,8 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - **Answers** (`answer-parts.ts`, `tools/answer-text.tsx`): a model's words are shown as text,
   never as HTML. Only two marks are read: lines that start with `- ` or `* ` make a list, and `**words**`
   are bold. An empty line starts a new paragraph.
-- **Block links** (`block-links.ts`): bold words that name blocks in the project, like `**repeat**`,
-  are buttons. Pressing one makes each of those blocks glow in the workspace (`api.tools.showBlock`).
+- **Block links** (`block-links.ts`): bold words that name blocks in the project are buttons that
+  make those blocks glow in the workspace (`api.tools.showBlock`).
 - The **box** (`tools/chat-input.tsx`): a text box that grows a little as you type, with an arrow
   Send button. Enter sends, Shift+Enter starts a new line, and Enter while an input method builds a
   word, like Japanese, picks the word instead. **Send** is off while the box is empty or only spaces.
@@ -56,45 +55,46 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 
 ## Asking
 
-- **Switching off:** while Ask is open, it follows the `server-check` service's `watchFeature`
-  for the `ai` feature (`tools/use-ai-check.ts`), so it changes as soon as the server starts or
-  stops. While it is off, Ask shows `whyOff`'s words, and the starters and Send are off.
+- **Switching off:** while Ask is open, it follows the `ai` feature (`tools/use-ai-check.ts`). While
+  that is off, Ask shows `whyOff`'s words, and the starters and Send are off.
 - `askAi` (`ask-ai.ts`) posts JSON to one route of the server, like `/ai/debug`, and waits up to
-  370 seconds: the server may ask the model twice, 180 seconds each, and wait a little when the
-  provider is busy. The server's safe word for a problem, like `bad-key` or `too-many`, becomes
-  words of this plugin's own, under `problems` in `text/`, including `too-many-today` and
-  `all-used-today` when the day's asks are used up. An answer cut short by the model's token
-  limit (`too-long`) is never shown.
+  370 seconds, enough for the server to ask twice. The server's safe word for a problem, like
+  `bad-key` or `too-many-today`, becomes words of this plugin's own, under `problems` in `text/`.
+  An answer cut short by the model's token limit (`too-long`) is never shown.
 
 ## The Helper
 
-- **On opening:** the Helper shows one line about what it does and asks nothing until the learner
-  writes, so opening Ask never waits on the AI.
-- **What it sends** (`ask-assistant.ts`, to `/ai/debug`): the guide to the code language, the open
-  project written as code, the project file itself, the last error, and the chat. The guide is
-  every block's method with its slots, made from the blocks that are on, so the model writes only
-  blocks the app has. The AI's earlier programs go back inside its messages, so "make it faster"
-  changes the last program.
-- **The error** (`run-failures.ts`, `debug-question.ts`): the plugin listens to `run.blockFailed`
-  and keeps the last block that failed until the next Play (`run.started`). It is sent like
-  `music.note failed with emptySlot`.
-- **Words or a program:** for a question the AI answers in words, and for a bug it gives a hint
-  that leads to the fix, not the fix. For a wish to make, change or fix a project, it writes a
-  whole program in the code language.
+- **What it sends** (`ask-assistant.ts`, to `/ai/debug`): the guide to the code language (every block
+  that is on, with its slots), the open project written as code, the project file itself, the last
+  error, and the chat. The AI's earlier programs go back inside its messages.
+- **The error** (`run-failures.ts`, `debug-question.ts`): the last block that failed since Play, sent
+  like `music.note failed with emptySlot`.
+- **Words or a program:** a question gets words, a bug gets a hint that leads to the fix, and a wish
+  to make, change or fix a project gets a whole program in the code language.
 - **A change on offer:** words that suggest a change come with `canChange` and no program. Under
   them, **Make this change** asks for it, as if the learner said yes; the program comes next.
-- **Learn more:** the server may give checked `links` (`[{ title, url }]`). They show under the
-  words as **Learn more** links that open in a new tab, never inside the words. Only a plain web
-  address is kept.
-- **Reading the program:** the app reads it with the `code` service. If it can't be read, the
-  problem goes back to the model once, unseen, for a fixed program. Still unreadable, the message
-  shows the problem, and the learner can ask again.
-- **The card** under a program (`tools/made-card.tsx`): **Put it in my project**, and **Show the
-  code**, which shows the program as text a keyboard can scroll.
+- **Learn more:** the server may give checked `links` (`[{ title, url }]`), shown under the words as
+  links that open in a new tab. Only a plain web address is kept.
+- **Reading the program:** when the `code` service can't read it, the problem goes back to the model
+  once, unseen. Still unreadable, the message shows the problem, and the learner can ask again.
+- **The card** under a program (`tools/made-card.tsx`): **Put it in my project** and **Show the code**.
 - **Put it in my project** (`tools/use-put-program.ts`): in a project with blocks of the learner's own
   the card first asks, in place, **Where should it go?** with **Replace my stack**, **Add as a new stack** and
   **Cancel**. Then the `code` service puts the blocks in, in one edit step, so one undo takes them
-  back, Ask presses Play (`api.tools.play`), and the card says the program is in the project.
+  back, and Ask presses Play (`api.tools.play`).
+
+## The Builder
+
+- **What it does** (`ask-builder.ts`, to `/ai/build`): it sends what the Helper sends, and the app's
+  own actions (`api.actions.list()`: open each tool, save each file type, a new project). The answer
+  says what to do, and the app does it at once: undo, stop, clear, new blocks, a title, an action, play.
+- **Trying first** (`try-program.ts`): a program is read, then run unseen for up to 60 seconds of its
+  time. A problem goes back to the AI, up to 3 tries, while the chat says it is fixing. One that can't
+  be read never goes in; blocks changed meanwhile are left alone.
+- **Doing it** (`builder-steps.ts`): `carryOut` does each thing and gives a line for it, shown with a
+  tick, or with why not. It can't press things in an open tool or change settings. Clearing and new blocks are one edit step each, so one undo takes one back.
+- **From another mode:** an answer with `needsBuilder` shows **Let the Builder do it**
+  (`tools/ask-button.tsx`), which switches here and sends the same words.
 
 ## The Tune maker
 

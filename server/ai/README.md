@@ -80,6 +80,12 @@ Which model to choose, thinking models, and a **backup** model for when the firs
   program like the example projects; and `[[change]]`, which ends words that suggest a change, so
   the app can offer to make it (`canChange`). The reference holds the cards of the first 5 blocks
   the project uses and the 2 documents that best match the question.
+- `build-rules.ts`, `build-tool.ts`, `app-actions.ts`: the Builder. Its last line, `[[do: ]]`, names
+  what the app must do: `add` (the program goes beside the blocks), `clear`, `play`, `stop`, `undo`, or
+  one of the app's own actions, which the app sent. Any other name is dropped, and an answer without the
+  line goes back once, so the AI never says it did something nobody did. When the model saw only a part of the project, a
+  rewrite would lose the rest, so it goes back too, then is refused (413 `too-big`). The Helper and the Tune
+  maker end with `[[builder]]` when only the Builder can do it (`needsBuilder`).
 - `reflect-*.ts`: Reflection, a short talk that only asks: one question at a time about what the
   learner made, what took longest, what changed and what they want to try next. It never praises,
   grades or answers for them, and their words are data. Each turn is one model call that gives the
@@ -99,6 +105,7 @@ Its routes, one for each AI tool (`*-tool.ts`):
 | Route | Body | Answer |
 | --- | --- | --- |
 | `POST /ai/debug` | `{ guide, code, error, messages }`: the code language's list of blocks (up to 40000 characters), the open project as code (up to 20000), its last error (or `''`, up to 1000 characters) and the chat (up to 12 messages; the learner's up to 2000 characters, the AI's up to 12000), ending with the learner's. May add `project` (the project file, for the check and the block cards) and `borrowCode` (another project as code, to borrow from) | `{ answer }`: words, like a hint that leads to a fix; with `code` when the model wrote a whole program in a fenced code block, `canChange: true` when the words offer a change, and `links` (`[{ title, url }]`) to checked places |
+| `POST /ai/build` | The body of `/ai/debug`, and `appActions` (`[{ name, words }]`, up to 120): what the app can do. May add `isUntouched: true` while the project holds only the app's first blocks | `{ answer, isAdded, actions }`: words, whether the program is only new stacks, and the names of what to do, from the list above and `appActions`; with `code` for a program and `title` for a new title |
 | `POST /ai/tune` | `{ messages }`: the chat, like "a happy tune in C" then "slower" (up to 12 messages, of which the newest 16000 characters are sent) | `{ abc, answer }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`, and the model's words before it; else 502 `bad-answer` |
 | `POST /ai/reflect` | `{ outline, mentor, messages, isEnding }`: the project's blocks (up to 20000 characters, the first 8000 sent), the mentor (`guide`, `music` or `code`: the kind of work), the whole talk (up to 24 messages of up to 2000 characters, 16000 in all, mentor and learner by turns, mentor first) and whether to sum up. Each mentor message sends back the `kind`, `engagement` and `simplified` the server gave it (left out, it is a plain question). May add `project` (read in place of `outline`), `title`, `spentSeconds` and `previousNextStep` | A turn: `{ answer, kind, engagement, simplified, isOpen, peopleAdjacent }`; a floor request has no `answer`. The end: `{ end: { reason, nextStep, asked } }`, `reason` being `child-done`, `disengaged`, `budget` or `guard-exhausted`. With `isEnding`: `{ answer }`, a short note of the talk, with no praise |
 
@@ -110,6 +117,9 @@ keeps each ask at 7000 tokens or fewer (about 3.5 characters a token), with 2000
 the answer. When it doesn't fit, it is sent smaller, step by step: the project as an outline; its
 first 8 stacks of 4 lines and no reference; only the used plugins' blocks; no list of blocks; only
 the newest message, with the project cut to what is left. The rules always go whole.
+
+A Builder ask needs the whole project to change it, so it may be 20000 tokens, with 4000 to 8000 for the
+answer. A provider that refuses one that big, like a free backup, is asked again with the 7000 token one (`toSmallRequest`).
 
 Try it with Ollama, on your own computer, with no key:
 

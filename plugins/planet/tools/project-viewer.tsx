@@ -2,7 +2,7 @@ import { useId } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { SharedProject } from '../read-projects';
-import { makerLine } from './project-card';
+import { MakerLine } from './project-card';
 import { ProjectBlocks } from './project-blocks';
 import { ProjectPicture, TagList } from './project-picture';
 import { sayWhen } from './relative-time';
@@ -17,6 +17,7 @@ type ViewerProps = {
   project: SharedProject;
   close: () => void;
   askToReport: () => void;
+  showMaker: (username: string) => void;
 };
 
 // Escape closes the viewer only: not the Planet page under it, and not the program.
@@ -44,7 +45,9 @@ function ViewerWords(props: ViewerProps & { titleId: string }): ReactNode {
   return (
     <div className="planet-viewer-words">
       <h2 id={titleId}>{project.title}</h2>
-      <p className="planet-by">{makerLine(planet, project.maker)}</p>
+      <p className="planet-by">
+        <MakerLine planet={planet} project={project} showMaker={props.showMaker} />
+      </p>
       <p className="planet-viewer-text">
         {project.description === '' ? find('viewer.noDescription') : project.description}
       </p>

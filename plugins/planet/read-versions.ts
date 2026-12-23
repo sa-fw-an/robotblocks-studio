@@ -7,11 +7,8 @@ export type Version = { sha: string; message: string; created: string };
  * unknown), who and when, and its save text. */
 export type Offer = { number: number; title: string; maker: string; created: string; save: string };
 
-/** What making a project gives back: its repo's name and its secret owner key. */
-export type Made = { repoName: string; ownerKey: string };
-
-/** What a remix gives back: its new repo, its owner key and its save text. */
-export type Remixed = Made & { save: string };
+/** What a remix gives back: its new repo and its save text. */
+export type Remixed = { repoName: string; save: string };
 
 // The first commits only add the project's files: they are where it started.
 const FIRST_FILES = /^add (metadata|projectdata|thumbnail)\.(json|png)$/i;
@@ -73,21 +70,18 @@ export function readOffers(value: unknown): Offer[] | undefined {
   return Array.isArray(value) ? listOf(value, readOffer) : undefined;
 }
 
-/** The repo and owner key from `/create`. */
-export function readMade(value: unknown): Made | undefined {
-  const fields = fieldsOf(value);
-  const { repository, key } = fields ?? {};
-  if (typeof repository !== 'string' || typeof key !== 'string') return undefined;
-  return { repoName: repository, ownerKey: key };
+/** The repo's name from `/create`. */
+export function readMade(value: unknown): string | undefined {
+  const repository = fieldsOf(value)?.repository;
+  return typeof repository === 'string' ? repository : undefined;
 }
 
-/** The new repo, owner key and save from `/fork` or `/forkHistory`. */
+/** The new repo and save from `/fork` or `/forkHistory`. */
 export function readRemixed(value: unknown): Remixed | undefined {
   const fields = fieldsOf(value);
-  const { repoName, key, projectData } = fields ?? {};
-  if (typeof repoName !== 'string' || typeof key !== 'string') return undefined;
-  if (typeof projectData !== 'string') return undefined;
-  return { repoName, ownerKey: key, save: projectData };
+  const { repoName, projectData } = fields ?? {};
+  if (typeof repoName !== 'string' || typeof projectData !== 'string') return undefined;
+  return { repoName, save: projectData };
 }
 
 /** The save text from `/getProjectData`. */

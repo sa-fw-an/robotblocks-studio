@@ -1,12 +1,11 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../../server-check/services';
-import { goToBlocks } from '../planet-address';
 import type { MyProject, PlanetMemory } from '../planet-memory';
 import { findPlanet } from '../planet-state';
-import type { PlanetState, Shown } from '../planet-state';
+import type { PlanetState, Shown, WaitingTask } from '../planet-state';
 import type { Offer } from '../read-versions';
-import { syncAndTell } from '../watch-online';
+import { carryOnTask, signOutTask } from './account-tasks';
 import { downloadTask, openTask, remixTask, reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import type { Moment } from './moments';
@@ -14,6 +13,8 @@ import { branchTask, closeOfferTask, offerTask, openOfferTask } from './offer-ta
 import { hideTask, shareTask, trackTask } from './project-tasks';
 import type { ProjectForm } from './project-tasks';
 import type { TaskParts } from './task-parts';
+import { useTaskRunner } from './use-task-runner';
+import type { Run } from './use-task-runner';
 import { clearChangesTask, goBackTask, openMomentTask, saveMomentTask } from './version-tasks';
 
 /** What Planet's buttons do: each runs one task, and says how it went. */
@@ -35,6 +36,9 @@ type PlanetActions = {
   offer: (target: MyProject) => void;
   openOffer: (offer: Offer) => void;
   closeOffer: (target: MyProject, offer: Offer) => void;
+  // After signing in: brings in the account's projects, then does what waited for it.
+  carryOn: (then: WaitingTask) => void;
+  signOut: () => void;
 };
 
 /** Planet's state for its views, and what their buttons do. Each action says how it went in `message`. */
@@ -53,39 +57,6 @@ export type Planet = PlanetActions & {
   // Clears what the status line says, like when another screen shows.
   hush: () => void;
 };
-
-// These opened a project, or added one to the project that is open, so the blocks come into view.
-const OPENED = ['done.opened', 'done.remixOpened', 'done.remixKept'];
-
-// One task at a time: the buttons wait while one runs, and how it went is said when it ends. With the
-// Planet page closed, it is said as a notification. A task that went well is a good time to send drafts.
-function useTaskRunner(api: PluginApi, state: PlanetState) {
-  const [message, setMessage] = useState('');
-  const [isBusy, setBusy] = useState(false);
-  const say = (key: string) => {
-    setMessage(api.text.find(key));
-  };
-  function run(task: () => Promise<string>): void {
-    setBusy(true);
-    say('done.working');
-    void task()
-      .catch(() => 'problems.other')
-      .then((key) => {
-        say(key);
-        setBusy(false);
-        if (OPENED.includes(key)) goToBlocks(state);
-        const isPageOpen = state.readShown() === 'explore' || state.readShown() === 'mine';
-        if (!isPageOpen) api.notify(key);
-        if (key.startsWith('done.') && navigator.onLine) void syncAndTell(api);
-      });
-  }
-  const hush = () => {
-    setMessage('');
-  };
-  return { message, isBusy, say, hush, run };
-}
-
-type Run = (task: () => Promise<string>) => void;
 
 // What Explore and My projects' buttons do with a whole project.
 function projectActions(parts: TaskParts, run: Run) {
@@ -151,10 +122,18 @@ function momentActions(parts: TaskParts, run: Run) {
 }
 
 function makeActions(parts: TaskParts, run: Run): PlanetActions {
-  return { ...projectActions(parts, run), ...momentActions(parts, run) };
+  const accountActions = {
+    carryOn: (then: WaitingTask) => {
+      run(() => carryOnTask(parts, then));
+    },
+    signOut: () => {
+      run(() => signOutTask(parts));
+    },
+  };
+  return { ...projectActions(parts, run), ...momentActions(parts, run), ...accountActions };
 }
 
-/** Planet's state, with what this browser keeps: its own projects' owner keys, likes and reports. */
+/** Planet's state, with what this browser keeps: who is signed in, their projects, likes and reports. */
 export function usePlanet(api: PluginApi): Planet {
   const state = findPlanet(api);
   const shown = useSyncExternalStore(state.subscribe, state.readShown);

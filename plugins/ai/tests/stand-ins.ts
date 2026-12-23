@@ -8,6 +8,7 @@ import type { FeatureCheck, ServerCheckService } from '../../server-check/servic
 import type { PreviewStep, SoundService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
+import { MELODY } from './test-project';
 
 /** The server address the stand-in server check gives when the ai feature is on. */
 export const SERVER = 'http://server.test';
@@ -100,6 +101,7 @@ function codeKeeping(record: CodeRecord): PluginContents {
     guide: () => 'THE GUIDE',
     write: () => 'THE PROJECT AS CODE',
     findProblem,
+    tryOut: () => MELODY,
     put: (code, way) => {
       const problem = findProblem(code);
       if (problem === undefined) record.puts.push({ code, way });

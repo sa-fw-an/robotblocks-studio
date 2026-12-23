@@ -84,3 +84,12 @@ test('of a very long chat only the newest turns go to the model, a learner first
   expect(request?.messages).toHaveLength(7);
   expect(request?.messages[0]?.role).toBe('user');
 });
+
+test('a wish that is not a tune is answered in words that point to the Builder, with no tune', () => {
+  expect(
+    tuneTool.toReply('I only make tunes, but the Builder can do that.\n[[builder]]', undefined),
+  ).toEqual({
+    status: 200,
+    body: { answer: 'I only make tunes, but the Builder can do that.', needsBuilder: true },
+  });
+});

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { render } from '@testing-library/react';
-import type { FilesApi, PlainValue, PluginContents } from '@rbs/plugin-api';
+import type { ActionsApi, FilesApi, PlainValue, PluginContents } from '@rbs/plugin-api';
 import {
   connectProgram,
   makeFindText,
@@ -45,7 +45,7 @@ const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 // One object, so the server row sees the connection stay the same.
 
 // The parts that exist only later: the Program once it is made, and the window's way of opening save files.
-type LateParts = { program?: Program; openProject?: FilesApi['openProject'] };
+type LateParts = { program?: Program; openProject?: FilesApi['openProject']; actions?: ActionsApi };
 
 // The window's parts: the sea plugin started by the Kernel, a fake engine, and storage in memory.
 // Plugins start before the Program exists, so their api reaches it once it is made, as in the app.
@@ -218,8 +218,9 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     playerPage: () => Promise.resolve('<html>player</html>'),
     mergeSpot: () => ({ x: 900, y: 40 }),
     installOffer: watchInstallOffer(window),
-    keepWindowParts: ({ openProject }: Pick<FilesApi, 'openProject' | 'blocksPicture'>) => {
-      parts.late.openProject = openProject;
+    keepWindowParts: (kept: Pick<FilesApi, 'openProject'> & { actions: ActionsApi }) => {
+      parts.late.openProject = kept.openProject;
+      parts.late.actions = kept.actions;
     },
   };
 }
@@ -238,6 +239,10 @@ export async function showWindow(options: WindowOptions = {}) {
     project: parts.project,
     userSettings: parts.userSettings,
     projectStorage: parts.projectStorage,
+    actions: () => {
+      if (parts.late.actions === undefined) throw new Error('The window is not drawn yet');
+      return parts.late.actions;
+    },
     shownBlocks,
     announcer: props.announcer,
     notifications: props.notifications,

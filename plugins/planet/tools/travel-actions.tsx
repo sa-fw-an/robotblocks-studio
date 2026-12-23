@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { ActionButtons } from './action-buttons';
 import type { Action } from './action-buttons';
@@ -26,7 +27,7 @@ function mainAction({ planet, target, ask }: ActionsProps): Action {
     words: planet.api.text.find('mineList.open'),
     icon: 'folder',
     look: 'is-primary',
-    isDisabled: target.ownerKey === null,
+    isDisabled: isWaiting(target),
     act: () => {
       planet.open(open);
     },
@@ -73,7 +74,7 @@ function moreActions({ planet, target, ask }: ActionsProps): Action[] {
 
 // Sharing and the rest wait until the project is made on Planet.
 function otherActions(props: ActionsProps): Action[] {
-  if (props.target.ownerKey === null) return [];
+  if (isWaiting(props.target)) return [];
   return [...shareActions(props), ...moreActions(props)];
 }
 

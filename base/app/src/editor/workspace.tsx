@@ -29,6 +29,7 @@ import { OffScreenMarks } from './off-screen-marks';
 import { TrashPanel } from './trash-panel';
 import { SaveMyBlockForm } from './my-block-form';
 import { useAnnounceSelection } from './announce-selection';
+import { SelectionBar } from './selection-bar';
 import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
 import { WorkspaceGrid } from './workspace-grid';
@@ -153,6 +154,7 @@ function WorkspaceOverlays({ editor }: { editor: BlockEditor }) {
     <>
       <OffScreenMarks editor={editor} />
       <WorkspaceButtons editor={editor} />
+      <SelectionBar editor={editor} />
       <TrashPanel editor={editor} />
       <BlockBubble editor={editor} />
       <SaveMyBlockForm editor={editor} />

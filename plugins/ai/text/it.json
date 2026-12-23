@@ -9,6 +9,7 @@
   "modes": {
     "label": "Cosa fa Chiedi",
     "helper": "Aiutante",
+    "builder": "Costruttore",
     "tune": "Crea melodie",
     "reflection": "Riflessione"
   },
@@ -23,6 +24,15 @@
       "beat": "Aggiungi un ritmo di batteria alla mia melodia",
       "drawing": "Rendi il mio disegno più colorato",
       "next": "Che cosa potrei aggiungere adesso?"
+    },
+    "builder": {
+      "songAndPicture": "Fai una canzone con un disegno",
+      "dance": "Fai una melodia da ballare con la batteria",
+      "house": "Disegna una casa colorata",
+      "addDrums": "Aggiungi la batteria",
+      "faster": "Rendilo più veloce",
+      "clear": "Svuota il mio spazio di lavoro",
+      "openScore": "Apri lo spartito dal vivo"
     },
     "tune": {
       "happy": "Crea una melodia allegra",
@@ -55,6 +65,35 @@
     "notPlaying": "Il programma è nel tuo progetto, ma niente parte con Suona. Un Annulla lo toglie.",
     "makeChange": "Fai questa modifica",
     "makeChangeWords": "Sì, per favore fai quella modifica nel mio progetto."
+  },
+  "builder": {
+    "log": "La tua chat con il Costruttore",
+    "wish": "Di' cosa fare e lo faccio",
+    "example": "Svuota il mio spazio e fai una canzone allegra",
+    "intro": "Di' cosa vuoi e lo faccio nel tuo progetto.",
+    "note": "Annulla toglie ogni modifica ai tuoi blocchi.",
+    "done": "Fatto.",
+    "letIt": "Fallo fare al Costruttore",
+    "fixing": "Ho trovato un problema. Lo sistemo…",
+    "stepsLabel": "Cosa ha fatto il Costruttore",
+    "did": "Fatto: {step}",
+    "notDone": "Non riuscito: {step}",
+    "stillFails": "È nel tuo progetto, ma una parte ancora non va: {problem}",
+    "cantRead": "L'app non riesce a leggere questo programma: {problem}",
+    "gaveUp": "Ci ho provato ma non ci sono riuscito, quindi ho lasciato il progetto com'era. Prova con altre parole.",
+    "blocksChanged": "I tuoi blocchi sono cambiati mentre lavoravo, quindi non li ho toccati. Chiedimelo di nuovo.",
+    "steps": {
+      "undone": "Ultima modifica annullata",
+      "nothingToUndo": "Niente da annullare",
+      "stopped": "Fermato",
+      "cleared": "Spazio di lavoro svuotato",
+      "alreadyEmpty": "Lo spazio di lavoro era già vuoto",
+      "made": "Blocchi creati",
+      "added": "Nuovi blocchi aggiunti",
+      "renamed": "Titolo cambiato",
+      "playing": "In riproduzione",
+      "notPlaying": "Ancora niente parte con Suona"
+    }
   },
   "tune": {
     "wish": "Che melodia devo creare?",
@@ -114,7 +153,8 @@
     "tooLong": "L'IA ha finito lo spazio prima di completare la risposta. Chiedi a chi gestisce il server di scegliere un modello che non pensa prima, oppure di impostare AI_REASONING_EFFORT.",
     "noCredit": "L'account dell'IA ha finito il credito, quindi riprovare non serve. Chiedi a chi gestisce il server di controllare l'account dell'IA.",
     "tooManyToday": "Oggi hai chiesto molto. Torna domani per chiedere ancora.",
-    "allUsedToday": "Chiedi ha già risposto a tutto quello che può per tutti oggi. Riprova domani."
+    "allUsedToday": "Chiedi ha già risposto a tutto quello che può per tutti oggi. Riprova domani.",
+    "tooBig": "Questo progetto è troppo lungo perché l'IA lo cambi tutto in una volta. Chiedi una parte nuova o cambialo a mano."
   },
   "chat": {
     "newChat": "Nuova chat",
@@ -147,6 +187,7 @@
   },
   "edits": {
     "keepSummary": "tenere il riassunto",
-    "removeSummary": "togliere il riassunto"
+    "removeSummary": "togliere il riassunto",
+    "clear": "svuotare lo spazio di lavoro"
   }
 }

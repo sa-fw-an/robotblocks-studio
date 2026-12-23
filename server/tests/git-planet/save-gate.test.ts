@@ -2,6 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
+import { signedInAs } from './test-accounts.ts';
 
 vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
@@ -17,7 +18,11 @@ afterEach(() => {
 async function callAs(caller: string, url: string, body?: object, signal?: AbortSignal) {
   const response = await fetch(url, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: { 'content-type': 'application/json', 'x-forwarded-for': caller },
+    headers: {
+      'content-type': 'application/json',
+      'x-forwarded-for': caller,
+      ...signedInAs('ana'),
+    },
     body: body === undefined ? undefined : JSON.stringify(body),
     signal,
   });

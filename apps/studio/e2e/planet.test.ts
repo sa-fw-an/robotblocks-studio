@@ -8,6 +8,7 @@ import {
   openPlanetMenu,
   openRainSong,
   openWithPlanet,
+  signInWhenAsked,
   trackProject,
 } from './planet-page';
 
@@ -37,18 +38,19 @@ test('Track my project makes a repo of the open project, and the menu then offer
   page,
 }) => {
   const calls = await fakePlanet(page, {
-    '/create': { success: true, key: 'k1', repository: 'Square-spiral' },
+    '/create': { success: true, repository: 'Square-spiral' },
   });
   await openWithPlanet(page);
 
   await trackProject(page, 'Square spiral');
+  await signInWhenAsked(page);
 
   await expect(
     notification(page, 'Tracking started. Every moment you save is kept.'),
   ).toBeVisible();
-  expect(calls.find((call) => call.path === '/create')?.body).toMatchObject({
-    repoName: 'Square-spiral',
-    projectName: 'Square spiral',
+  expect(calls.find((call) => call.path === '/create')).toMatchObject({
+    body: { repoName: 'Square-spiral', projectName: 'Square spiral' },
+    authorization: 'Bearer token-1',
   });
   const menu = await openPlanetMenu(page);
   await expect(menu.getByText('My project: Square spiral')).toBeVisible();
@@ -58,7 +60,7 @@ test('Track my project makes a repo of the open project, and the menu then offer
 test('Remix makes a copy that is mine and credits the original in Time travel', async ({
   page,
 }) => {
-  await fakePlanet(page, { '/fork': { repoName: 'fork-rain', key: 'k2', projectData: '' } });
+  await fakePlanet(page, { '/fork': { repoName: 'fork-rain', projectData: '' } });
   await openWithPlanet(page);
   const planet = await explorePlanet(page);
 
@@ -67,6 +69,7 @@ test('Remix makes a copy that is mine and credits the original in Time travel', 
     .getByRole('dialog', { name: 'Rain song' })
     .getByRole('button', { name: 'Remix', exact: true })
     .click();
+  await signInWhenAsked(page);
   await planet.getByRole('button', { name: 'My projects' }).click();
 
   await expect(planet.getByText('Remixed from “Rain song”')).toBeVisible();
@@ -77,11 +80,12 @@ test("someone else's project opened in place of a tracked one is not tracked, so
 }) => {
   const save = readFileSync(FRERE_JACQUES).toString('base64');
   await fakePlanet(page, {
-    '/create': { success: true, key: 'k1', repository: 'Square-spiral' },
+    '/create': { success: true, repository: 'Square-spiral' },
     '/getProjectData': { content: save },
   });
   await openWithPlanet(page);
   await trackProject(page, 'Square spiral');
+  await signInWhenAsked(page);
   const planet = await explorePlanet(page);
 
   await openRainSong(page, planet);

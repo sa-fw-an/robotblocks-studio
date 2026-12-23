@@ -1,7 +1,7 @@
 import type { BlockId, Project } from '@rbs/plugin-api';
 
-/** The ways Ask can help: answer and make programs, make tunes, or talk about the project with a mentor. */
-export const ASK_MODES = ['helper', 'tune', 'reflection'] as const;
+/** The ways Ask can help: answer and make programs, do things in the project itself, make tunes, or talk about the project with a mentor. */
+export const ASK_MODES = ['helper', 'builder', 'tune', 'reflection'] as const;
 
 /** One of Ask's modes. */
 export type AskMode = (typeof ASK_MODES)[number];

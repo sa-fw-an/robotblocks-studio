@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Icon, IconButton } from '@rbs/plugin-api';
 import type { ListQuery } from '../explore-calls';
-import { Explore, FIRST_QUERY } from './explore';
+import { Explore } from './explore';
 import { MyProjects } from './my-projects';
 import type { Dialog } from './planet-dialogs';
 import { useTakeFocus } from './take-focus';
@@ -10,7 +10,13 @@ import { trapTab } from './trap-tab';
 import type { Planet } from './use-planet';
 
 type Screen = 'explore' | 'mine';
-type PageProps = { planet: Planet; screen: Screen; ask: (dialog: Dialog) => void };
+type PageProps = {
+  planet: Planet;
+  screen: Screen;
+  ask: (dialog: Dialog) => void;
+  query: ListQuery;
+  search: (query: ListQuery) => void;
+};
 
 // Long enough for a few words; the server takes up to 100 letters.
 const MOST_SEARCH_CHARS = 100;
@@ -73,11 +79,28 @@ function SearchBox({
   );
 }
 
-type HeaderProps = PageProps & {
-  titleId: string;
-  query: ListQuery;
-  search: (query: ListQuery) => void;
-};
+// Who is signed in, which opens their account, or Sign in.
+function AccountButton({ planet, ask }: Pick<PageProps, 'planet' | 'ask'>): ReactNode {
+  const { account } = planet.memory;
+  const isSignedIn = account !== null && account.token !== null;
+  return (
+    <button
+      type="button"
+      className="planet-button planet-account-button"
+      aria-haspopup="dialog"
+      aria-label={isSignedIn ? planet.api.text.find('account.yours') : undefined}
+      onClick={() => {
+        if (isSignedIn) ask({ kind: 'account' });
+        else planet.state.askToSignIn(null);
+      }}
+    >
+      <Icon name="people" />
+      <span>{isSignedIn ? account.username : planet.api.text.find('account.signIn')}</span>
+    </button>
+  );
+}
+
+type HeaderProps = PageProps & { titleId: string };
 
 function PageHeader({ planet, screen, ask, titleId, query, search }: HeaderProps): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
@@ -92,6 +115,7 @@ function PageHeader({ planet, screen, ask, titleId, query, search }: HeaderProps
         <SearchBox key={query.text} planet={planet} query={query} search={search} />
       )}
       <span className="planet-grow" />
+      <AccountButton planet={planet} ask={ask} />
       <IconButton
         icon="help"
         label={find('page.tutorial')}
@@ -122,9 +146,7 @@ function pressPageKey(event: KeyboardEvent<HTMLElement>, planet: Planet): void {
   planet.state.show('nothing');
 }
 
-type BodyProps = PageProps & { query: ListQuery; search: (query: ListQuery) => void };
-
-function PageBody({ planet, screen, ask, query, search }: BodyProps): ReactNode {
+function PageBody({ planet, screen, ask, query, search }: PageProps): ReactNode {
   return (
     <div className="planet-page-body">
       <p role="status" className="planet-status">
@@ -132,6 +154,8 @@ function PageBody({ planet, screen, ask, query, search }: BodyProps): ReactNode 
       </p>
       {screen === 'explore' ? (
         <Explore
+          // Deleting an account takes its projects off Planet, so a change of account asks for the list again.
+          key={planet.memory.account?.username}
           planet={planet}
           query={query}
           search={search}
@@ -147,10 +171,10 @@ function PageBody({ planet, screen, ask, query, search }: BodyProps): ReactNode 
 }
 
 /** The Planet page over the whole window: Explore everyone's projects, or My projects with Time travel. */
-export function PlanetPage({ planet, screen, ask }: PageProps): ReactNode {
+export function PlanetPage(props: PageProps): ReactNode {
+  const { planet } = props;
   const titleId = useId();
   const page = useTakeFocus();
-  const [query, setQuery] = useState(FIRST_QUERY);
   return (
     <section
       ref={page}
@@ -163,15 +187,8 @@ export function PlanetPage({ planet, screen, ask }: PageProps): ReactNode {
         pressPageKey(event, planet);
       }}
     >
-      <PageHeader
-        planet={planet}
-        screen={screen}
-        ask={ask}
-        titleId={titleId}
-        query={query}
-        search={setQuery}
-      />
-      <PageBody planet={planet} screen={screen} ask={ask} query={query} search={setQuery} />
+      <PageHeader {...props} titleId={titleId} />
+      <PageBody {...props} />
     </section>
   );
 }
