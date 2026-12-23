@@ -1,4 +1,5 @@
 import type { KeyboardEvent } from 'react';
+import { commandLetter } from '../command-letter';
 import { isTyping } from '../window/window-keys';
 import { copyToClipboard, pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
@@ -32,13 +33,14 @@ export function closeEverything(editor: BlockEditor): void {
 // Gives back true when the key was copy or paste. A key the editor uses is marked as used.
 function pressCopyKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   if (!event.ctrlKey && !event.metaKey) return false;
+  const letter = commandLetter(event);
   const focused = editor.view.getState().focus?.block;
-  if (event.key === 'c' && focused !== undefined) {
+  if (letter === 'c' && focused !== undefined) {
     event.preventDefault();
     void copyToClipboard(editor, focused);
     return true;
   }
-  if (event.key !== 'v') return false;
+  if (letter !== 'v') return false;
   event.preventDefault();
   void pasteClipboard(editor, viewMiddle(editor));
   return true;

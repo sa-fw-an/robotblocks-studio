@@ -97,10 +97,11 @@ export function makeRunFeedback(parts: RunFeedbackParts): RunFeedbackSource {
   parts.messages.on('run.finished', () => {
     store.setState({ running: new Map() });
   });
-  // An error also clears when its block is edited.
+  // An error also clears when its block is edited or deleted, or another project opens.
   parts.source.subscribe((update) => {
+    if (update.kind === 'opened') store.setState({ failures: {} });
     if (update.kind !== 'changed') return;
-    const edited = new Set(update.change.changed);
+    const edited = new Set([...update.change.changed, ...update.change.removed]);
     const failures = Object.entries(store.getState().failures).filter(
       ([block]) => !edited.has(block),
     );
