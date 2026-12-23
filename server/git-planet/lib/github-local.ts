@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { FileToPut, GitHost, NewBranch, RepoFile } from './git-host.ts';
 import { httpError } from './http-error.ts';
@@ -170,6 +171,11 @@ export const githubLocal: GitHost = {
     }
     writeFileSync(join(folder, 'description'), description);
     return { name, htmlUrl: localHtmlUrl(name) };
+  },
+  async deleteRepo(repo) {
+    const folder = repoFolder(repo);
+    await rm(folder, { recursive: true, force: true });
+    noteSize(folder);
   },
   getDescription(repo) {
     return Promise.resolve(readFileSync(join(existingRepoFolder(repo), 'description'), 'utf8'));

@@ -37,6 +37,8 @@ type PushAccess = { url: string; env: NodeJS.ProcessEnv };
  * A missing repo or file throws an error with `status` 404, like GitHub's client does. */
 export type GitHost = {
   createRepo(name: string, description: string): Promise<{ name: string; htmlUrl: string }>;
+  /** Deletes a repo for good. One that is gone already is fine. */
+  deleteRepo(repo: string): Promise<void>;
   getDescription(repo: string): Promise<string>;
   setTopics(repo: string, names: string[]): Promise<void>;
   getFile(repo: string, path: string, ref?: string): Promise<RepoFile>;

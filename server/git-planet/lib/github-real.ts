@@ -4,7 +4,7 @@ import { config } from '../config/git-config.ts';
 import { getInstallationToken } from '../services/get-token.ts';
 import type { FileToPut, GitHost, RepoFile } from './git-host.ts';
 import { PAGE_SIZE, fitDescription, fitName, fitTopics, readPages } from './github-limits.ts';
-import { httpError } from './http-error.ts';
+import { httpError, statusOf } from './http-error.ts';
 import { getAuthenticatedOctokit } from './octokit.ts';
 import { gitEnvironment } from './run-git.ts';
 import { inTurn } from './turns.ts';
@@ -86,6 +86,22 @@ async function deleteBranch(octokit: Octokit, repo: string, branch: string): Pro
   }
 }
 
+async function deleteRepo(repo: string): Promise<void> {
+  const octokit = await getAuthenticatedOctokit();
+  try {
+    const answer: { status: number } = await octokit.request('DELETE /repos/{owner}/{repo}', {
+      owner: config.org,
+      repo,
+      headers: API_VERSION,
+      // GitHub sends on the name of a repo that was moved. Following it would delete a repo by another name.
+      request: { redirect: 'manual' },
+    });
+    if (answer.status !== 204) throw new Error(`${repo} was not deleted: it was moved`);
+  } catch (error) {
+    if (statusOf(error) !== 404) throw error;
+  }
+}
+
 // On GitHub anyone may open a pull request from a repo of their own. Its branch, often `main`, is not one of ours.
 function isOffer({ head, base }: { head: { repo: unknown }; base: { repo: unknown } }): boolean {
   return fieldOf(head.repo, 'id') === fieldOf(base.repo, 'id');
@@ -120,6 +136,7 @@ export const githubReal: GitHost = {
     });
     return { name: data.name, htmlUrl: data.html_url };
   },
+  deleteRepo,
   async getDescription(repo) {
     const octokit = await getAuthenticatedOctokit();
     const { data } = await octokit.request('GET /repos/{owner}/{repo}', {

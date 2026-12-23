@@ -1,14 +1,19 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { githubReal } from '../../git-planet/lib/github-real.ts';
+import { deleteProject } from '../../git-planet/services/moderate.ts';
 import { fieldOf } from '../../json.ts';
 import { gitHubError, github, makeFakeRepos } from './fake-github.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
-import { send, startPlanet } from './planet-server.ts';
+import { send, sendAs, startPlanet } from './planet-server.ts';
 
 vi.mock('octokit', async () => ({ Octokit: (await import('./fake-github.ts')).FakeOctokit }));
 vi.mock('../../git-planet/services/get-token.ts', () => ({
   getInstallationToken: () => Promise.resolve('test-token'),
+}));
+vi.mock('../../git-planet/lib/password-hash.ts', async (original) => ({
+  ...(await original<object>()),
+  isRightPassword: () => Promise.resolve(true),
 }));
 // Real mode needs every App setting and a key file that exists; this test file stands in for the key.
 vi.mock('../../git-planet/config/git-config.ts', () => ({
@@ -36,6 +41,13 @@ beforeEach(() => {
   fake = makeFakeRepos();
   github.request.mockImplementation(fake.answer);
 });
+
+// Makes every call of one route fail.
+function failOn(route: string, error: Error): void {
+  github.request.mockImplementation((called: string, params: unknown) =>
+    called === route ? Promise.reject(error) : fake.answer(called, params),
+  );
+}
 
 async function makeRepo(name: string, save = 'song'): Promise<void> {
   await githubReal.createRepo(name, '');
@@ -150,6 +162,76 @@ test('an @name in a report calls nobody', async () => {
   await githubReal.createIssue('reports', report);
 
   expect(fieldOf(github.createIssue.mock.calls[0]?.[0], 'body')).toBe('ask @\u200bsomeone');
+});
+
+test('a repo that is gone already counts as deleted', async () => {
+  await expect(githubReal.deleteRepo('gone')).resolves.toBeUndefined();
+});
+
+test('a repo that was moved is not deleted, and says so', async () => {
+  github.request.mockResolvedValue({ status: 307 });
+
+  await expect(githubReal.deleteRepo('moved')).rejects.toThrow('moved');
+});
+
+test('deleting an account deletes its repos on GitHub, and no others', async () => {
+  const address = await startPlanet();
+  await send(address, 'POST', '/create', { repoName: 'mine', projectData: 'b25l' });
+  await sendAs('ben')(address, 'POST', '/create', { repoName: 'his', projectData: 'b25l' });
+
+  const { status } = await send(address, 'POST', '/account/delete', { password: 'any' });
+
+  expect(status).toBe(200);
+  expect([...fake.repos.keys()]).toEqual(['his']);
+});
+
+test('an account stays while GitHub is down, so deleting it can be tried again', async () => {
+  const address = await startPlanet();
+  await send(address, 'POST', '/create', { repoName: 'mine', projectData: 'b25l' });
+  failOn('DELETE /repos/{owner}/{repo}', gitHubError(502, 'Bad Gateway'));
+  const password = { password: 'any' };
+  expect((await send(address, 'POST', '/account/delete', password)).status).toBe(503);
+
+  github.request.mockImplementation(fake.answer);
+
+  expect((await send(address, 'POST', '/account/delete', password)).status).toBe(200);
+  expect(fake.repos.size).toBe(0);
+});
+
+test('by hand, only a repo in the lists of Planet can be deleted', async () => {
+  const address = await startPlanet();
+  await send(address, 'POST', '/create', { repoName: 'rude', projectData: 'b25l' });
+  fake.repos.set('website', new Map());
+
+  await deleteProject('rude');
+  await expect(deleteProject('website')).rejects.toThrow('Not Found');
+
+  expect([...fake.repos.keys()]).toEqual(['website']);
+});
+
+test('a new project that fails halfway leaves no repo on GitHub', async () => {
+  const address = await startPlanet();
+  failOn('PUT /repos/{owner}/{repo}/topics', gitHubError(502, 'Bad Gateway'));
+
+  const song = { repoName: 'half', projectData: 'b25l' };
+  const { status, body } = await send(address, 'POST', '/create', song);
+
+  expect(status).toBe(503);
+  expect(body).toEqual({ error: 'busy' });
+  expect(fake.repos.size).toBe(0);
+});
+
+test('a repo that could not be taken away again is named in the log', async () => {
+  const address = await startPlanet();
+  github.request.mockImplementation((route: string, params: unknown) =>
+    /topics|DELETE/.test(route)
+      ? Promise.reject(gitHubError(502, 'Bad Gateway'))
+      : fake.answer(route, params),
+  );
+
+  await send(address, 'POST', '/create', { repoName: 'half', projectData: 'b25l' });
+
+  expect(log).toHaveBeenCalledWith(expect.stringContaining('left over repo half'));
 });
 
 test.each([
