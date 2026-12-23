@@ -688,6 +688,15 @@
     "zoomIn": "확대",
     "zoomOut": "축소",
     "select": "블록 고르기",
+    "selection": {
+      "cut": "잘라 내기",
+      "clear": "선택 풀기",
+      "hint": "블록을 누르거나 둘레에 상자를 그려요",
+      "done": "완료",
+      "duplicate": "고른 블록 복제",
+      "copy": "고른 블록 복사",
+      "delete": "고른 블록 삭제"
+    },
     "hideBlocks": "블록 숨기기",
     "showBlocks": "블록 보이기",
     "blockMenu": "블록 메뉴",

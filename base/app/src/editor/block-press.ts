@@ -34,11 +34,11 @@ function tapBlock(
   box: BlockBox,
   isSelecting: boolean,
 ): void {
-  if (isSelecting) toggleSelected(editor.view, box.id);
+  if (isSelecting) toggleSelected(editor.view, project, box.id);
   else editor.runStack(findStackTop(findPlaces(project), box.id));
 }
 
-// Dragging a selected block moves every selected block, when there are two or more.
+// Dragging a selected block moves every selected block.
 function listGroupTops(editor: BlockEditor, project: Project, block: BlockId): BlockId[] {
   const { selection } = editor.view.getState();
   if (!listSelectedBlocks(project, selection).has(block)) return [];
@@ -79,7 +79,8 @@ function pressBlock(editor: BlockEditor, project: Project, press: BlockPress): v
     },
     onDragStart: (moved) => {
       const tops = listGroupTops(editor, project, box.id);
-      if (tops.length > 1) startGroupDrag(editor, { pressed: box.id, tops }, moved, grab);
+      const isAlone = tops.length === 0 || (tops.length === 1 && tops[0] === box.id);
+      if (!isAlone) startGroupDrag(editor, { pressed: box.id, tops }, moved, grab);
       else startDrag(editor, moving, moved, grab);
     },
     ...followDrag(editor),
@@ -123,23 +124,39 @@ function pressValue(editor: BlockEditor, project: Project, press: ValuePress): v
   });
 }
 
+function isSelectingPress(editor: BlockEditor, event: ReactPointerEvent): boolean {
+  return event.shiftKey || editor.workspace.getState().isSelecting;
+}
+
+// A press on a block's body, or on its value box while selecting.
+function pressBody(
+  editor: BlockEditor,
+  project: Project,
+  box: BlockBox,
+  event: ReactPointerEvent,
+): void {
+  const isSelecting = isSelectingPress(editor, event);
+  const block = event.currentTarget.closest('.rbs-block') ?? event.currentTarget;
+  const onTap = () => {
+    tapBlock(editor, project, box, isSelecting);
+  };
+  pressBlock(editor, project, { box, event, grab: grabOf(editor, event, block), onTap });
+}
+
 /** What pressing, right-clicking and tapping do on the workspace's blocks. */
 export function makeBlockActions(editor: BlockEditor, project: Project): BlockActions {
   return {
     onPress: (box, event) => {
       if (event.button !== 0) return;
       event.stopPropagation();
-      const isSelecting = event.shiftKey || editor.workspace.getState().isSelecting;
-      const onTap = () => {
-        tapBlock(editor, project, box, isSelecting);
-      };
-      const grab = grabOf(editor, event, event.currentTarget);
-      pressBlock(editor, project, { box, event, grab, onTap });
+      pressBody(editor, project, box, event);
     },
     onValuePress: (box, slot, event) => {
       if (event.button !== 0) return;
       event.stopPropagation();
-      pressValue(editor, project, { box, slot, event });
+      // While selecting, a value box is part of its block: it must not open its picker or come out.
+      if (isSelectingPress(editor, event)) pressBody(editor, project, box, event);
+      else pressValue(editor, project, { box, slot, event });
     },
     onMenu: (box, at) => {
       openBlockMenu(editor, box, at);

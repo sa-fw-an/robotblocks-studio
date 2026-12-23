@@ -27,13 +27,13 @@ export function listSelectedTops(project: Project, selection: readonly BlockId[]
   return existing.filter((id) => !coveredByOthers.has(id));
 }
 
-/** Shift-click, or a tap in select mode: adds the block to the selection, or takes it out. */
-export function toggleSelected(view: EditorViewStore, block: BlockId): void {
+/** Shift-click, or a tap in select mode: adds the block to the selection. A selected block is taken out,
+ * with the blocks that were selected along with it. */
+export function toggleSelected(view: EditorViewStore, project: Project, block: BlockId): void {
   const { selection } = view.getState();
-  const isSelected = selection.includes(block);
-  view.setState({
-    selection: isSelected ? selection.filter((id) => id !== block) : [...selection, block],
-  });
+  const others = selection.filter((id) => !listSelectedBlocks(project, [id]).has(block));
+  const isSelected = others.length < selection.length;
+  view.setState({ selection: isSelected ? others : [...selection, block] });
 }
 
 /** `Ctrl/Cmd A`: selects every stack, so every block is covered. */
