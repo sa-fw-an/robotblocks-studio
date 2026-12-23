@@ -110,43 +110,29 @@ function askToClose(open: readonly OpenTool[], tool: string): readonly OpenTool[
   return without(open, tool);
 }
 
-// Tools ask to show a block; the window listens and shows it.
-function makeBlockShowing(): Pick<ToolStore, 'showBlock' | 'listenForShownBlocks'> {
-  const listeners = new Set<(block: BlockId) => void>();
-  return {
-    showBlock: (block) => {
-      // A copy, since showing a block redraws the window, which listens again.
-      for (const listener of [...listeners]) listener(block);
-    },
-    listenForShownBlocks(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-  };
-}
+type PluginAsks = Pick<
+  ToolStore,
+  | 'showBlock'
+  | 'listenForShownBlocks'
+  | 'showPalette'
+  | 'listenForShownPalettes'
+  | 'openSettings'
+  | 'listenForSettings'
+>;
 
-// Plugins ask to show a palette; the window listens and opens it.
-function makePaletteShowing(): Pick<ToolStore, 'showPalette' | 'listenForShownPalettes'> {
-  const listeners = new Set<(palette: string) => void>();
+// Plugins ask to show a block, a palette or Settings; the window listens and shows it.
+function makePluginAsks(): PluginAsks {
+  const blocks = makeListeners<BlockId>();
+  const palettes = makeListeners<string>();
+  const settings = makeListeners();
   return {
-    showPalette: (palette) => {
-      for (const listener of [...listeners]) listener(palette);
-    },
-    listenForShownPalettes(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    showBlock: blocks.tell,
+    listenForShownBlocks: blocks.subscribe,
+    showPalette: palettes.tell,
+    listenForShownPalettes: palettes.subscribe,
+    openSettings: settings.tell,
+    listenForSettings: settings.subscribe,
   };
-}
-
-// Plugins ask for Settings; the window listens and opens it.
-function makeSettingsOpening(): Pick<ToolStore, 'openSettings' | 'listenForSettings'> {
-  const { subscribe, tell } = makeListeners();
-  return { openSettings: tell, listenForSettings: subscribe };
 }
 
 function makeTrayActions(change: (next: Change) => void): Pick<ToolStore, 'minimize' | 'restore'> {
@@ -163,6 +149,7 @@ function makeTrayActions(change: (next: Change) => void): Pick<ToolStore, 'minim
 /** Makes the store of open tool windows. The App keeps one for the whole visit, across rebuilds. */
 export function makeToolStore(): ToolStore {
   let open: readonly OpenTool[] = [];
+  // The views that redraw after each change to the store.
   const listeners = makeListeners();
   function change(next: Change): void {
     open = next(open);
@@ -193,8 +180,6 @@ export function makeToolStore(): ToolStore {
     closeAllBut: (tools) => {
       change((now) => now.filter((shown) => tools.has(shown.tool)));
     },
-    ...makeBlockShowing(),
-    ...makePaletteShowing(),
-    ...makeSettingsOpening(),
+    ...makePluginAsks(),
   };
 }

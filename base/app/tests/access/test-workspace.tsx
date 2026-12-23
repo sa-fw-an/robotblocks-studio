@@ -41,7 +41,7 @@ function Block({ id, project }: { id: BlockId; project: Project }) {
         {Object.keys(block.slots ?? {}).map((slot) => (
           <Slot key={slot} block={id} slot={slot} project={project} />
         ))}
-        {Object.values(block.inside ?? {}).map((first) => (
+        {Object.values(block.collapsed === true ? {} : (block.inside ?? {})).map((first) => (
           <Block key={first} id={first} project={project} />
         ))}
       </div>

@@ -9,7 +9,8 @@ import type {
 } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
 import type { OpenProblem } from './open-report';
-import { findDefinition } from './placeholders';
+import { makeDefinitionFinder } from './placeholders';
+import type { DefinitionFinder } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
 function fitsSlot(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boolean): boolean {
@@ -37,11 +38,10 @@ function defaultValueOf(slot: SlotDefinition): ProjectSlotValue {
 }
 
 function repairBlockSlots(
-  project: Project,
   [id, block]: [BlockId, ProjectBlock],
-  setup: ProgramSetup,
+  findDefinition: DefinitionFinder,
 ): OpenProblem[] {
-  const definition = findDefinition(project, block, setup);
+  const definition = findDefinition(block);
   if (definition?.slots === undefined) return [];
 
   const slots = block.slots ?? {};
@@ -61,5 +61,6 @@ function repairBlockSlots(
 
 // A slot the project doesn't have yet gets its default, unreported; a value that doesn't fit is reset.
 export function repairSlots(project: Project, setup: ProgramSetup): OpenProblem[] {
-  return sortedBlocks(project).flatMap((entry) => repairBlockSlots(project, entry, setup));
+  const findDefinition = makeDefinitionFinder(project, setup);
+  return sortedBlocks(project).flatMap((entry) => repairBlockSlots(entry, findDefinition));
 }

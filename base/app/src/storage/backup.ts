@@ -1,11 +1,14 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { UnzipFileInfo } from 'fflate';
-import { ProjectFileError, readSaveFile, ZIP_ENTRY_TIME } from '@rbs/program';
+import { checkSaveFile, ProjectFileError, readSaveFile, ZIP_ENTRY_TIME } from '@rbs/program';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainObject } from '@rbs/plugin-api';
 import { blobWrites } from './asset-blobs';
 import type { Database, Write } from './database';
 import { makeSaveFile, settleSameProject } from './project-files';
 import type { ChooseForSameProject } from './project-files';
 import { assetsOf, listProjects, projectWrites, readProjectText, summaryOf } from './project-store';
+import { isPlainValue, readUserSettings } from './user-settings';
 
 const PROJECTS_FOLDER = 'projects/';
 const SETTINGS_ENTRY = 'settings.json';
@@ -15,11 +18,16 @@ const MAX_ENTRY_BYTES = 120 * MEGABYTE; // one save file at its limits
 const MAX_BACKUP_ENTRIES = 1000;
 const MAX_BACKUP_BYTES = 500 * MEGABYTE;
 
-/** One zip with every stored project as a save file, plus the user settings. Nothing is uploaded. */
-export async function exportAll(database: Database): Promise<Uint8Array> {
+/** The open project's id and text, when a full disk keeps its newest changes out of storage. */
+export type UnsavedProject = { id: string; text: string };
+
+/** One zip with every stored project as a save file, plus the user settings. Nothing is uploaded.
+ * An open project that can't be saved comes as it is now, not as it was last stored. */
+export async function exportAll(database: Database, unsaved?: UnsavedProject): Promise<Uint8Array> {
   const entries: Record<string, Uint8Array> = {};
   for (const summary of await listProjects(database)) {
-    const text = await readProjectText(database, summary.id);
+    const text =
+      summary.id === unsaved?.id ? unsaved.text : await readProjectText(database, summary.id);
     if (text === undefined) continue;
     entries[`${PROJECTS_FOLDER}${summary.id}.rbs`] = await makeSaveFile(
       database,
@@ -56,12 +64,17 @@ function parseSettings(settingsBytes: Uint8Array): unknown {
   }
 }
 
-function settingsWrites(settingsBytes: Uint8Array | undefined): Write[] {
-  if (settingsBytes === undefined) return [];
-  const settings = parseSettings(settingsBytes);
-  if (typeof settings !== 'object' || settings === null) return [];
-  const entries: [string, unknown][] = Object.entries(settings);
-  return entries.map(([key, value]) => ({ store: 'settings', key, value }));
+// Only the settings this browser has no value for, so the user's own choices and My Blocks are never replaced.
+// Null means the user reset it, so it counts as no value.
+async function findNewSettings(
+  database: Database,
+  settingsBytes: Uint8Array | undefined,
+): Promise<PlainObject> {
+  const settings = settingsBytes === undefined ? {} : parseSettings(settingsBytes);
+  if (!isPlainValue(settings) || !isPlainObject(settings)) return {};
+  const own = await readUserSettings(database);
+  const entries = Object.entries(settings).filter(([name]) => (own[name] ?? null) === null);
+  return Object.fromEntries(entries);
 }
 
 function listBackupEntries(backupBytes: Uint8Array): UnzipFileInfo[] {
@@ -99,19 +112,36 @@ function checkBackupEntries(entries: readonly UnzipFileInfo[]): void {
   }
 }
 
-/** Adds the projects and settings from an Export all zip, and gives back the ids of the projects it stored. A same-id project is never replaced without asking. */
+/** Throws if this backup couldn't be imported again, as when it is too big. */
+export function checkBackup(backupBytes: Uint8Array): void {
+  checkBackupEntries(listBackupEntries(backupBytes));
+  for (const [path, fileBytes] of Object.entries(unpackBackup(backupBytes))) {
+    if (path !== SETTINGS_ENTRY) checkSaveFile(fileBytes);
+  }
+}
+
+/** What an import stored: the projects' ids, and the settings by name. */
+type StoredFromBackup = { projectIds: string[]; settings: PlainObject };
+
+/** Adds the projects and settings from an Export all zip, and gives back what it stored. A same-id project is never replaced without asking. */
 export async function importBackup(
   database: Database,
   backupBytes: Uint8Array,
   choose: ChooseForSameProject,
-): Promise<string[]> {
+): Promise<StoredFromBackup> {
   checkBackupEntries(listBackupEntries(backupBytes));
   const files = unpackBackup(backupBytes);
-  const writes = settingsWrites(files[SETTINGS_ENTRY]);
+  const settings = await findNewSettings(database, files[SETTINGS_ENTRY]);
+  const writes: Write[] = Object.entries(settings).map(([key, value]) => ({
+    store: 'settings',
+    key,
+    value,
+  }));
   for (const [path, fileBytes] of Object.entries(files)) {
     if (path === SETTINGS_ENTRY) continue;
     writes.push(...(await projectFileWrites(database, fileBytes, choose)));
   }
   await database.write(writes);
-  return writes.filter((entry) => entry.store === 'projects').map((entry) => entry.key);
+  const projectIds = writes.filter((entry) => entry.store === 'projects').map((entry) => entry.key);
+  return { projectIds, settings };
 }

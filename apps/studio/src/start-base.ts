@@ -264,7 +264,7 @@ function makeForwardingTime(late: LateParts): BaseParts['time'] {
   };
 }
 
-// Both callers open a project file before they run anything, so this one is never saved.
+// Every page opens a project before it saves or runs one, so this one is never saved.
 function makeFirstProject() {
   const now = new Date().toISOString();
   return makeEmptyProject({ id: 'new', title: '', now, appVersion: APP_VERSION });

@@ -511,6 +511,7 @@
       "closeQuestion": "ブロックを作らずに {tool} を閉じますか？",
       "closeYes": "閉じる",
       "closeNo": "開いたままにする",
+      "moveQuestion": "ブロックを作らずに {tool} を動かしますか？ 作業中の内容は消えます。",
       "minimize": "最小化",
       "backToWindow": "ウィンドウにもどす",
       "minimizeStage": "ステージを最小化",

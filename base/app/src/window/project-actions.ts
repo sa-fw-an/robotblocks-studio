@@ -7,6 +7,7 @@ import type { Position } from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
 import type { ExampleProject } from './example-groups';
 import type { OpenReport } from './open-report';
+import type { UserSettings } from './user-settings';
 
 /** What the project menu and its dialogs need: storage, the words, the announcer, the examples and the exporters. */
 export type ProjectActionsProps = {
@@ -22,6 +23,8 @@ export type ProjectActionsProps = {
   notifications: Pick<NotificationStore, 'notify' | 'dismiss' | 'showProgress'>;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
+  // Import backup brings settings too.
+  userSettings: Pick<UserSettings, 'change'>;
 };
 
 /** The project actions' parts, from the window's. */
@@ -43,5 +46,6 @@ export function actionsFromWindow(props: AppWindowProps): ProjectActionsProps {
     mergeSpot: props.mergeSpot,
     notifications: props.notifications,
     openReport: props.openReport,
+    userSettings: props.userSettings,
   };
 }

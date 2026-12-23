@@ -1,9 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { makeFraction } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { Ruler } from '../rulers';
 import { makeDrumMachineStep, makeRhythmsStep, mergedValues, runsOf } from '../write-blocks';
 import { makeProject } from './projects';
+
+// New ids get no random letters here, so the tests know them.
+beforeEach(() => {
+  vi.spyOn(crypto, 'getRandomValues').mockReturnValue(new Uint8Array());
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 const QUARTER = makeFraction(1, 4);
 const HALF = makeFraction(1, 2);

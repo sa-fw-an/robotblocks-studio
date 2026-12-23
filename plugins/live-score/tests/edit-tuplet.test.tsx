@@ -1,9 +1,14 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { ProjectBlock, SentMessage } from '@rbs/plugin-api';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
 import { chooseEditMode, showLiveScore } from './show-live-score';
+
+// New ids get no random letters here, so the tests know them.
+beforeEach(() => {
+  vi.spyOn(crypto, 'getRandomValues').mockReturnValue(new Uint8Array());
+});
 
 afterEach(() => {
   cleanup();

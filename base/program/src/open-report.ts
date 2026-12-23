@@ -1,7 +1,8 @@
 import { mouthsOf, pluginOfName } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
-import { findDefinition } from './placeholders';
+import { makeDefinitionFinder } from './placeholders';
+import type { DefinitionFinder } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
 // One thing the open check found. The App turns each kind into plain words from its text files.
@@ -25,11 +26,11 @@ export type OpenProblem =
   | { kind: 'missingAsset'; name: string };
 
 function findPlaceholderProblem(
-  project: Project,
   [id, block]: [BlockId, ProjectBlock],
   setup: ProgramSetup,
+  findDefinition: DefinitionFinder,
 ): OpenProblem | undefined {
-  if (findDefinition(project, block, setup) !== undefined) return undefined;
+  if (findDefinition(block) !== undefined) return undefined;
 
   const plugin = pluginOfName(block.name);
   if (!setup.plugins.some((installed) => installed.name === plugin)) {
@@ -48,8 +49,9 @@ function findPlaceholderProblem(
 
 // Lists every placeholder and why it is one.
 export function findPlaceholderProblems(project: Project, setup: ProgramSetup): OpenProblem[] {
+  const findDefinition = makeDefinitionFinder(project, setup);
   return sortedBlocks(project).flatMap((entry) => {
-    const problem = findPlaceholderProblem(project, entry, setup);
+    const problem = findPlaceholderProblem(entry, setup, findDefinition);
     return problem === undefined ? [] : [problem];
   });
 }

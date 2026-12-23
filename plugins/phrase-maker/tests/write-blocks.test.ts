@@ -1,10 +1,19 @@
 import { readFileSync } from 'node:fs';
 import { makeFraction } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { Grid } from '../grid';
 import { makeSaveStep, spellPitchRows } from '../write-blocks';
 import { F_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
 import { makeProject, makeToolProject } from './projects';
+
+// New ids get no random letters here, so the tests know them.
+beforeEach(() => {
+  vi.spyOn(crypto, 'getRandomValues').mockReturnValue(new Uint8Array());
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 // A melody, a chord with a drum, a silent column, and a note of a triplet.
 const GRID: Grid = {

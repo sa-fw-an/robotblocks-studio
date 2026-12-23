@@ -203,6 +203,22 @@ test('"dock": docking moves the window beside the side panels, and the choice is
   });
 });
 
+test('docking a tool with unsaved work asks first, as its view starts again', async () => {
+  const { open } = await showWithTools();
+  open('sea.net');
+  fireEvent.click(screen.getByRole('button', { name: NET_WORDS.start }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Dock beside the side panels' }));
+  const question = screen.getByRole('alertdialog', { name: 'Net' });
+  fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }));
+  expect(screen.queryByRole('complementary', { name: 'Docked tools' })).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Dock beside the side panels' }));
+  const askedAgain = screen.getByRole('alertdialog', { name: 'Net' });
+  fireEvent.click(within(askedAgain).getByRole('button', { name: 'Dock beside the side panels' }));
+  expect(screen.getByRole('complementary', { name: 'Docked tools' })).toBeTruthy();
+});
+
 test('a tool that first opens docked starts in the side panel until the user floats it', async () => {
   const shown = await showWithTools();
   shown.open('sea.harbour');

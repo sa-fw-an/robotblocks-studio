@@ -11,16 +11,13 @@ import {
 import type { FindText, PluginOffer, PresetCard } from '@rbs/app';
 import { UpdatePrompt } from '@rbs/app/storage';
 import { findPluginsToOffer } from '@rbs/kernel';
-import { catalog } from '../catalog';
 import { useAppUpdate } from '../offline/app-update';
 import { findPresetLook } from '../presets/preset-looks';
 import { DEFAULT_PRESET_ID } from '../presets/shipped-presets';
 import type { AppParts } from './AppRoot';
-import { listPresetCards } from './PluginsSettings';
+import { CATALOG_INFOS, listPresetCards } from './PluginsSettings';
 import { findStartScreen } from './start-flow';
 import { answerWelcome } from './welcome-answer';
-
-const CATALOG_INFOS = catalog.map((entry) => entry.info);
 
 type NoticeProps = { parts: AppParts; findText: FindText };
 

@@ -20,21 +20,33 @@ export type NewBlock = {
 /** What `newStacksStep` writes: each list of blocks as one new stack, side by side, left to right. */
 export type NewStacks = {
   label: string;
-  // Each new id is this and a number, like `pm1`.
+  // Each new id starts with this, like `pm`.
   idStart: string;
   stacks: readonly (readonly NewBlock[])[];
   // The stacks go right of the stack this block starts; without one, right of the rightmost stack.
   beside?: BlockId;
 };
 
-/** Gives a new block id each time it is called, `idStart` and a number, one the project doesn't use yet. */
-export function makeIdMaker(project: Project, idStart: string): () => BlockId {
+/** Gives a new block id each time it is called, `idStart` and a number, one the project doesn't use yet.
+ * It counts, so the same program makes the same ids every run. A tool uses `makeIdMaker`. */
+export function makeCountedIdMaker(project: Project, idStart: string): () => BlockId {
   let number = 0;
   return () => {
     do number += 1;
     while (project.blocks[`${idStart}${String(number)}`] !== undefined);
     return `${idStart}${String(number)}`;
   };
+}
+
+const RANDOM_LETTERS = 'abcdefghijklmnopqrstuvwxyz';
+const RANDOM_LENGTH = 5;
+
+/** Gives new block ids for a tool: `idStart`, a few random letters and a number. With the letters, two people
+ * in a Live room who each add blocks at the same moment never get the same ids. */
+export function makeIdMaker(project: Project, idStart: string): () => BlockId {
+  const numbers = crypto.getRandomValues(new Uint8Array(RANDOM_LENGTH));
+  const letters = [...numbers].map((number) => RANDOM_LETTERS[number % RANDOM_LETTERS.length]);
+  return makeCountedIdMaker(project, idStart + letters.join(''));
 }
 
 type Writer = { project: Project; makeId: () => BlockId; changes: Change[]; used: Set<string> };

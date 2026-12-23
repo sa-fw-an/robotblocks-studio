@@ -153,7 +153,7 @@ test('a tied note moved up a step stays one tied note at the next Play', async (
 });
 
 test('a note added before every note of a Start goes at the end of its mouth', async () => {
-  const { api, keeper } = await playChords();
+  const { api, keeper } = await playProject(CHORDS);
 
   addNote(api, keeper, { thread: 1, key: 48, time: -1 });
 
@@ -162,7 +162,7 @@ test('a note added before every note of a Start goes at the end of its mouth', a
 });
 
 test('a Start with an empty mouth takes the added note in it', async () => {
-  const { base, api, keeper } = await playChords();
+  const { base, api, keeper } = await playProject(CHORDS);
   openProject(base, JSON.stringify({ ...CHORDS, blocks: { s1: { name: 'logic.start' } } }));
 
   addNote(api, keeper, { thread: 1, key: 48, time: -1 });
@@ -172,7 +172,7 @@ test('a Start with an empty mouth takes the added note in it', async () => {
 });
 
 test('nothing is added below a forever, which no block can follow, and the words say so', async () => {
-  const { base, api, keeper } = await playChords();
+  const { base, api, keeper } = await playProject(CHORDS);
   const blocks = {
     s1: { name: 'logic.start', inside: { do: 'f1' } },
     f1: { name: 'logic.forever' },

@@ -511,6 +511,7 @@
       "closeQuestion": "Fechar {tool} sem criar blocos?",
       "closeYes": "Fechar",
       "closeNo": "Deixar aberto",
+      "moveQuestion": "Mover {tool} sem criar blocos? O que você fez ali será perdido.",
       "minimize": "Minimizar",
       "backToWindow": "Voltar para a janela",
       "minimizeStage": "Minimizar o palco",

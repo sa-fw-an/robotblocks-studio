@@ -1,7 +1,16 @@
 import type { EditStep, Project } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { addActionStep, addStacksStep, addStackStep } from '../new-stack';
 import { listSetup } from '../setup-blocks';
+
+// New ids get no random letters here, so the tests know them.
+beforeEach(() => {
+  vi.spyOn(crypto, 'getRandomValues').mockReturnValue(new Uint8Array());
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 function makeProject(): Project {
   return {

@@ -541,6 +541,7 @@
       "closeQuestion": "ブロックを つくらずに {tool} を とじますか？",
       "closeYes": "とじる",
       "closeNo": "ひらいた まま",
+      "moveQuestion": "ブロックを つくらずに {tool} を うごかしますか？ つくっていた ものは きえます。",
       "minimize": "さいしょうか",
       "backToWindow": "ウィンドウに もどす",
       "minimizeStage": "ステージを さいしょうか",
