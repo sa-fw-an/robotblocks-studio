@@ -27,17 +27,32 @@ export function isToast(kind: NotificationKind): boolean {
   return kind === 'info' || kind === 'success';
 }
 
+// Two that wait for an answer may read the same, and still ask about two things.
 function isSame(first: WindowNotification, second: WindowNotification): boolean {
+  if (first.until !== undefined || second.until !== undefined) return false;
   return first.kind === second.kind && first.words === second.words;
+}
+
+/** A toast that leaves by itself: not one that still works, or waits for an answer. */
+export function isPassing({ kind, progress, until }: ShownNotification): boolean {
+  return isToast(kind) && progress === undefined && until === undefined;
 }
 
 // Adding a toast past the most takes the oldest toast away.
 function addTo(shown: readonly ShownNotification[], added: ShownNotification): ShownNotification[] {
-  // A bar is still working, so it never leaves to make room.
-  const toasts = shown.filter(({ kind, progress }) => isToast(kind) && progress === undefined);
-  const isFull = isToast(added.kind) && toasts.length >= MOST_TOASTS;
+  const toasts = shown.filter(isPassing);
+  const isFull = isPassing(added) && toasts.length >= MOST_TOASTS;
   const oldest = isFull ? toasts[0] : undefined;
   return [...shown.filter((notification) => notification !== oldest), added];
+}
+
+function countUp(
+  shown: readonly ShownNotification[],
+  same: ShownNotification,
+  { action }: NewNotification,
+): ShownNotification[] {
+  const counted = { ...same, action, count: same.count + 1 };
+  return shown.map((showing) => (showing === same ? counted : showing));
 }
 
 /** Makes the store. Screen readers hear each new notification through the one announcer; errors cut in. */
@@ -51,29 +66,32 @@ export function makeNotificationStore(announcer: Pick<Announcer, 'announce'>): N
     for (const listener of listeners) listener();
   }
 
+  function dismiss(id: number): void {
+    change(shown.filter((notification) => notification.id !== id));
+  }
+
   return {
     notify: (notification) => {
       // The same one sent again, even 100 times by a loop, counts up in place and is not heard again.
       const same = shown.find((showing) => isSame(showing, notification));
       if (same !== undefined) {
-        const counted = { ...same, action: notification.action, count: same.count + 1 };
-        change(shown.map((showing) => (showing === same ? counted : showing)));
+        change(countUp(shown, same, notification));
         return same.id;
       }
       lastId += 1;
-      change(addTo(shown, { ...notification, id: lastId, count: 1 }));
-      announcer.announce(
-        notification.words,
-        notification.kind === 'error' ? 'assertive' : 'polite',
-      );
-      return lastId;
+      const id = lastId;
+      change(addTo(shown, { ...notification, id, count: 1 }));
+      notification.until?.addEventListener('abort', () => {
+        dismiss(id);
+      });
+      const loudness = notification.kind === 'error' ? 'assertive' : 'polite';
+      announcer.announce(notification.words, loudness);
+      return id;
     },
     showProgress: (id, progress) => {
       change(shown.map((showing) => (showing.id === id ? { ...showing, progress } : showing)));
     },
-    dismiss: (id) => {
-      change(shown.filter((notification) => notification.id !== id));
-    },
+    dismiss,
     read: () => shown,
     subscribe: (listener) => {
       listeners.add(listener);
