@@ -27,14 +27,14 @@ function semitone(...notes: (readonly [number, number])[]): ChordNote[] {
   return notes.map(([letters, semitones]) => ({ steps: 0, semitones, letters }));
 }
 
-// The notes of each chord, used by `chord` and `arpeggio`.
-// Scalar chords follow the key's scale; the others count semitones. The suspended chords are ours.
+// Scale steps follow the key; the others count semitones. The suspended chords are ours.
+// `chord` always plays the root as written, so an inversion puts its lowest notes below the root.
 const CHORD_NOTES: Record<string, readonly ChordNote[]> = {
   'triad-root': scalar(0, 2, 4),
-  'triad-first-inversion': scalar(2, 4, 7),
+  'triad-first-inversion': scalar(-5, -3, 0),
   'triad-second-inversion': scalar(-3, 0, 2),
   'seventh-root': scalar(0, 2, 4, 6),
-  'seventh-first-inversion': scalar(2, 4, 6, 7),
+  'seventh-first-inversion': scalar(-5, -3, -1, 0),
   'seventh-second-inversion': scalar(-3, -1, 0, 2),
   'seventh-third-inversion': scalar(-1, 0, 2, 4),
   'ninth-root': scalar(0, 2, 4, 6, 8),
