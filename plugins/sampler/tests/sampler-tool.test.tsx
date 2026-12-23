@@ -237,7 +237,9 @@ test('the live tuner hears the microphone and says how far it is from the sample
 
   fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.listen' }));
 
-  expect(await screen.findByText('sampler.tool.liveHeard')).toBeTruthy();
+  const heard = await screen.findByText('sampler.tool.liveHeard');
+  // The line changes many times a second, so a screen reader must not read out each change.
+  expect(heard.closest('[aria-live]')).toBeNull();
   expect(calls.mic).toContain('open');
 });
 
