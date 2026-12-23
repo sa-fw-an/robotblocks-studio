@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
+import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { planet } from '../../routes/planet.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
@@ -11,6 +12,7 @@ const folder = useTemporaryLocalGithub();
 const ONE_MB = randomBytes(750_000).toString('base64');
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.useRealTimers();
   // Test files share one process, so a limit left behind would reach the next one.
   vi.stubEnv('PLANET_STORAGE_MB', '');
@@ -50,6 +52,34 @@ test('one caller may send only so much in a day, even when nothing is kept', asy
   }
 
   expect(statuses).toEqual([...Array.from({ length: 10 }, () => 400), 429]);
+});
+
+test.each([
+  ['/fork', { repositoryName: 'copied-song', sourceRepo: 'none' }],
+  ['/forkHistory', { sourceRepo: 'copied-song', repositoryName: 'none' }],
+])('a copy made by %s counts the project it copies, whatever else is named', async (path, body) => {
+  const address = await startPlanet();
+  await githubLocal.createRepo('copied-song', '');
+  await githubLocal.putFile('copied-song', {
+    path: 'projectData.json',
+    base64: Buffer.from('"b25l"').toString('base64'),
+    message: 'Add projectData.json',
+  });
+  await githubLocal.putFile('copied-song', {
+    path: 'metaData.json',
+    base64: Buffer.from('{}').toString('base64'),
+    message: 'Add metaData.json',
+  });
+  vi.spyOn(githubLocal, 'sizeOf').mockImplementation((repo) =>
+    repo === 'copied-song' ? 45_000_000 : 0,
+  );
+
+  const statuses: number[] = [];
+  for (let count = 0; count < 3; count += 1) {
+    statuses.push((await send(address, 'POST', path, body)).status);
+  }
+
+  expect(statuses).toEqual([200, 200, 429]);
 });
 
 test('a storage limit that is not a number stops the server from starting', () => {
