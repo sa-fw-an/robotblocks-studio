@@ -1,6 +1,15 @@
 import { expect, test } from 'vitest';
 import type { Me } from './room-server.ts';
-import { callAs, join, makeRoom, openStream, post, sendSteps, startRooms } from './room-server.ts';
+import {
+  callAs,
+  join,
+  makeRoom,
+  nextNamed,
+  openStream,
+  post,
+  sendSteps,
+  startRooms,
+} from './room-server.ts';
 
 const MEGABYTE = 1024 * 1024;
 
@@ -22,12 +31,14 @@ test('a new member gets the newest snapshot, and their stream brings the steps a
   const { body, me } = await join(address, ada.room, ' Ben ');
   const stream = await openStream(address, me, 2);
 
-  expect(body).toEqual({ member: me.member, key: me.key, seq: 2, project: '{"new":1}' });
+  expect(body).toMatchObject({ member: me.member, key: me.key, seq: 2, project: '{"new":1}' });
   expect((await stream.next())?.data).toEqual({
     members: [
       { member: ada.member, name: 'Ada' },
       { member: me.member, name: 'Ben' },
     ],
+    host: ada.member,
+    access: 'open',
   });
   expect((await stream.next())?.data).toEqual({
     seq: 3,
@@ -79,7 +90,7 @@ test('a stream a little older than the newest snapshot still goes on', async () 
   const stream = await openStream(address, ada, 1);
 
   expect((await stream.next())?.name).toBe('members');
-  expect((await stream.next())?.data.seq).toBe(2);
+  expect((await nextNamed(stream, 'step')).data.seq).toBe(2);
 });
 
 test('a room full of steps takes more only after a snapshot, and loses none', async () => {

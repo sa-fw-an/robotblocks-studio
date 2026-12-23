@@ -1,6 +1,6 @@
 import type { ServerResponse } from 'node:http';
 import type { Reply } from '../json.ts';
-import { SERVER_FULL } from './replies.ts';
+import { NO_CONTENT, SERVER_FULL } from './replies.ts';
 import { UNREAD_ANSWER_MS } from './room-limits.ts';
 
 /** Sends the reply `makeReply` gives as JSON. */
@@ -12,6 +12,10 @@ export function makeAnswers(mostUnsentBytes: number): { send: SendAnswer; sendBi
   let unsentBytes = 0;
   const send: SendAnswer = (response, makeReply) => {
     const reply = makeReply();
+    if (reply === NO_CONTENT) {
+      response.writeHead(reply.status).end();
+      return;
+    }
     const answer = Buffer.from(JSON.stringify(reply.body));
     unsentBytes += answer.length;
     response.on('close', () => {

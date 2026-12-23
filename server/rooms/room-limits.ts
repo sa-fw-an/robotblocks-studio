@@ -12,6 +12,22 @@ export const MOST_NAME_CHARS = 40;
 // Long enough for any step id.
 export const MOST_ID_CHARS = 100;
 
+export const FEWEST_PASSWORD_CHARS = 4;
+export const MOST_PASSWORD_CHARS = 64;
+// For the whole server. A hash takes a few hundredths of a second, so the last of these waits about a second.
+export const MOST_WAITING_HASHES = 100;
+// Far more than ever come back to one room. When a new one is needed, the oldest nobody here holds goes.
+export const MOST_PASSES = 100;
+
+// People waiting at the door of one room.
+export const MOST_WAITING = 10;
+export const QUIET_WAITER_MS = 30 * SECOND_MS;
+export const LONGEST_WAIT_MS = 10 * MINUTE_MS;
+
+export const MOST_PLACE_BLOCKS = 20;
+export const MOST_BLOCK_ID_CHARS = 64;
+export const PLACES_EVERY_MS = 100;
+
 export const MOST_STEPS_A_CALL = 50;
 export const MOST_STEP_BYTES = MEGABYTE;
 // Far deeper than any real step, and shallow enough that no reader runs out of stack.
@@ -50,6 +66,12 @@ export const EMPTY_ROOM_MS = 10 * MINUTE_MS;
 export const MAKE_ROOM_RULE: RateRule = { most: 30, windowMs: 10 * MINUTE_MS };
 export const MOST_ROOMS_A_CALLER = 50;
 export const JOIN_RULE: RateRule = { most: 60, windowMs: MINUTE_MS };
+// For each room and address. With so few guesses, even a short password holds out.
+export const WRONG_PASSWORD_RULE: RateRule = { most: 10, windowMs: MINUTE_MS };
+// For each room and address, so someone turned away can't keep calling the host.
+export const ASK_RULE: RateRule = { most: 10, windowMs: MINUTE_MS };
+// Each change to a password costs a slow hash.
+export const ACCESS_RULE: RateRule = { most: 30, windowMs: MINUTE_MS };
 // Counted for each member, not each address: about 30 calls a second, faster than anyone edits.
 export const MEMBER_CALL_RULE: RateRule = { most: 300, windowMs: 10 * SECOND_MS };
 // Wrong keys and broken bodies, all from one address: room for a class that reconnects together.
