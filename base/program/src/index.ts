@@ -11,7 +11,7 @@ export { isFields } from './project-shape';
 export type { Fields } from './project-shape';
 export { ProjectFileError, readProjectFile } from './read-project-file';
 export type { ProjectFileProblem } from './read-project-file';
-export { readSaveFile, writeSaveFile, ZIP_ENTRY_TIME } from './save-file';
+export { checkSaveFile, readSaveFile, writeSaveFile, ZIP_ENTRY_TIME } from './save-file';
 export type { AssetFiles, SaveFileContents } from './save-file';
 export { copyBlocks } from './copy-blocks';
 export { pasteFragment } from './paste-fragment';

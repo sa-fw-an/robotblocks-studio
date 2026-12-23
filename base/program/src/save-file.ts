@@ -109,9 +109,14 @@ function unpack(bytes: Uint8Array): SaveFileContents {
   return { projectText: strFromU8(projectBytes), assetFiles };
 }
 
+/** Throws if this save file couldn't be opened, like one with too many sounds. It unpacks nothing, so it is quick. */
+export function checkSaveFile(bytes: Uint8Array): void {
+  checkEntries(listEntries(bytes));
+}
+
 /** Reads a `.rbs` save file, or a bare project.json, into its parts. Nothing in it is ever run. */
 export function readSaveFile(bytes: Uint8Array): SaveFileContents {
   if (!isZip(bytes)) return readBareText(bytes);
-  checkEntries(listEntries(bytes));
+  checkSaveFile(bytes);
   return unpack(bytes);
 }

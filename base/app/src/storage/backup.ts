@@ -1,6 +1,6 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { UnzipFileInfo } from 'fflate';
-import { ProjectFileError, readSaveFile, ZIP_ENTRY_TIME } from '@rbs/program';
+import { checkSaveFile, ProjectFileError, readSaveFile, ZIP_ENTRY_TIME } from '@rbs/program';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject } from '@rbs/plugin-api';
 import { blobWrites } from './asset-blobs';
@@ -109,6 +109,14 @@ function checkBackupEntries(entries: readonly UnzipFileInfo[]): void {
   const allBytes = sizes.reduce((total, size) => total + size, 0);
   if (sizes.some((size) => size > MAX_ENTRY_BYTES) || allBytes > MAX_BACKUP_BYTES) {
     throw new ProjectFileError('backupTooBig');
+  }
+}
+
+/** Throws if this backup couldn't be imported again, as when it is too big. */
+export function checkBackup(backupBytes: Uint8Array): void {
+  checkBackupEntries(listBackupEntries(backupBytes));
+  for (const [path, fileBytes] of Object.entries(unpackBackup(backupBytes))) {
+    if (path !== SETTINGS_ENTRY) checkSaveFile(fileBytes);
   }
 }
 

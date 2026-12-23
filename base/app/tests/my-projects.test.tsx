@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { strToU8, zipSync } from 'fflate';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import type { FileOpener } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
@@ -15,6 +15,7 @@ const findText = makeFindText({}, english);
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
 });
 
 // No plugin adds a file opener unless a test gives one.
@@ -214,6 +215,17 @@ test('the list has the focus after its focused project is deleted', async () => 
   await waitFor(() => {
     expect(document.activeElement?.tagName).toBe('UL');
   });
+});
+
+test('Export all says at once when the backup is too big to import again', async () => {
+  const { storage } = await showMyProjects();
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
+  vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+  vi.spyOn(storage, 'exportAll').mockResolvedValue(makeHugeLookingBackup());
+
+  fireEvent.click(screen.getByRole('button', { name: 'Export all' }));
+
+  expect(await screen.findByText(/This backup is too big to open/)).toBeDefined();
 });
 
 test('Import backup tells the running app about the settings it brings', async () => {
