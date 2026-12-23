@@ -18,7 +18,7 @@
   "leave": "Raum verlassen",
   "live": "Alle sehen deine Änderungen sofort. Spielen läuft nur auf deinem Computer.",
   "lost": "Die Verbindung ist weg. Deine Änderungen warten hier und werden gesendet, wenn sie wieder da ist.",
-  "someoneJoined": "Jemand ist deinem Raum beigetreten.",
+  "someoneJoined": "{name} ist deinem Raum beigetreten.",
   "someoneLeft": "Jemand hat deinen Raum verlassen.",
   "dropped": "Jemand hat dieselben Blöcke zuerst geändert, deshalb wurde deine letzte Änderung nicht behalten.",
   "undoDropped": "Jemand hat das inzwischen geändert, deshalb geht Rückgängig nicht.",

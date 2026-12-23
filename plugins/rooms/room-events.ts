@@ -1,25 +1,13 @@
 import { drawPeople } from './draw-people';
-import { answerAsker } from './host-actions';
 import type { Seat } from './read-answers';
-import type { Asker, Member, Places, RoomPeople } from './read-people';
+import type { Asker, Places, RoomPeople } from './read-people';
 import type { RoomEvents } from './room-line';
 import { show } from './room-state';
 import type { RoomShown, RoomState } from './room-state';
+import { tellWhoAsks, tellWhoMoved } from './tell-people';
 
 function change(state: RoomState, part: Partial<Extract<RoomShown, { kind: 'in' }>>): void {
   if (state.shown.kind === 'in') show(state, { ...state.shown, ...part });
-}
-
-// Says who came and who left. The first list only says who is there, so it stays quiet.
-function tellWhoMoved(state: RoomState, now: readonly Member[]): void {
-  if (state.shown.kind !== 'in' || state.shown.members.length === 0) return;
-  const { members: before, me } = state.shown;
-  const isNew = now.some(
-    ({ member }) => member !== me && !before.some((old) => old.member === member),
-  );
-  const isGone = before.some((old) => !now.some(({ member }) => member === old.member));
-  if (isNew) state.api.notify('someoneJoined');
-  else if (isGone) state.api.announce('someoneLeft');
 }
 
 function takePeople(state: RoomState, { members, host, access }: RoomPeople): void {
@@ -31,15 +19,12 @@ function takePeople(state: RoomState, { members, host, access }: RoomPeople): vo
   drawPeople(state);
 }
 
-// A notification for each new person at the door, so the host can let them in with the tool closed.
 function takeAskers(state: RoomState, askers: readonly Asker[]): void {
   if (state.shown.kind !== 'in') return;
   const { askers: before } = state.shown;
   change(state, { askers });
-  for (const { waiting, name } of askers) {
-    if (before.some((asker) => asker.waiting === waiting)) continue;
-    const letIn = () => void answerAsker(state, waiting, true);
-    state.api.notify('someoneAsks', { values: { name }, action: { label: 'letIn', act: letIn } });
+  for (const asker of askers) {
+    if (!before.some(({ waiting }) => waiting === asker.waiting)) tellWhoAsks(state, asker);
   }
 }
 

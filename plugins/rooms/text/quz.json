@@ -18,7 +18,7 @@
   "leave": "Cuartomanta lluqsiy",
   "live": "T’ikrasqaykita llapanmi chaylla rikunku. Waqachiyqa computadoraykillapim purin.",
   "lost": "T’inkisqaqa chinkarqun. T’ikrasqaykikuna kaypi suyachkan, kutimuptinmi rinqa.",
-  "someoneJoined": "Pipas cuartoykiman yaykumun.",
+  "someoneJoined": "{name} cuartoykiman yaykumun.",
   "someoneLeft": "Pipas cuartoykimanta lluqsin.",
   "dropped": "Huk runam kikin bloquekunata ñawpaqta t’ikrarqan, chaymi qhipa t’ikrasqaykiqa mana waqaychasqachu.",
   "undoDropped": "Pipas kayta chaymanta t’ikrarqan, chaymi mana paskayta atikunchu.",

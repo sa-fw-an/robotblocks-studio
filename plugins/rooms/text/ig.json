@@ -18,7 +18,7 @@
   "leave": "Pụọ n'ụlọ",
   "live": "Onye ọ bụla na-ahụ mgbanwe gị ka ị na-eme ha. Gwuo egwu na-arụ naanị na kọmputa gị.",
   "lost": "Njikọ efuola. Mgbanwe gị na-echere ebe a, a ga-eziga ha mgbe ọ lọtara.",
-  "someoneJoined": "Otu onye abanyela n'ụlọ gị.",
+  "someoneJoined": "{name} abanyela n'ụlọ gị.",
   "someoneLeft": "Otu onye apụọla n'ụlọ gị.",
   "dropped": "Onye ọzọ burula ụzọ gbanwee otu ngọngọ ahụ, ya mere e debeghị mgbanwe ikpeazụ gị.",
   "undoDropped": "Onye ọzọ agbanweela nke a kemgbe ahụ, ya mere a pụghị iweghachi ya.",

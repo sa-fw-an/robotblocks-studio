@@ -71,6 +71,17 @@ test('the host is told by name who asks, once each', async () => {
   expect(asked).toHaveLength(1);
 });
 
+test('the host who let someone in gets no notification that they joined', async () => {
+  const [ana] = await startAsking();
+  await answerAsker(findRoomState(ana.api), 'waiting1', true);
+  await settle();
+  expect(ana.base.notified).not.toContain('rooms.someoneJoined');
+
+  await changeAccess(findRoomState(ana.api), 'open');
+  await join(await startPerson(rooms));
+  expect(ana.base.notified).toContain('rooms.someoneJoined');
+});
+
 test('someone turned away hears so, and opens nothing', async () => {
   const [ana, ben] = await startAsking();
   await answerAsker(findRoomState(ana.api), 'waiting1', false);

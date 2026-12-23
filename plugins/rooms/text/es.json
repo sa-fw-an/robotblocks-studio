@@ -18,7 +18,7 @@
   "leave": "Salir de la sala",
   "live": "Todos ven tus cambios mientras los haces. Reproducir funciona solo en tu ordenador.",
   "lost": "Se ha perdido la conexión. Tus cambios esperan aquí y se envían cuando vuelva.",
-  "someoneJoined": "Alguien ha entrado en tu sala.",
+  "someoneJoined": "{name} ha entrado en tu sala.",
   "someoneLeft": "Alguien ha salido de tu sala.",
   "dropped": "Otra persona cambió antes los mismos bloques, así que tu último cambio no se guardó.",
   "undoDropped": "Alguien ha cambiado esto después, así que no se puede deshacer.",

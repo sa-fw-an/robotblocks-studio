@@ -18,7 +18,7 @@
   "leave": "Odadan çık",
   "live": "Yaptığın değişiklikleri herkes anında görür. Çal yalnızca senin bilgisayarında çalışır.",
   "lost": "Bağlantı koptu. Değişikliklerin burada bekliyor ve bağlantı gelince gönderilecek.",
-  "someoneJoined": "Biri odana katıldı.",
+  "someoneJoined": "{name} odana katıldı.",
   "someoneLeft": "Biri odandan çıktı.",
   "dropped": "Aynı blokları önce başkası değiştirdi, bu yüzden son değişikliğin tutulmadı.",
   "undoDropped": "Bunu sonradan biri değiştirdi, bu yüzden geri alınamaz.",

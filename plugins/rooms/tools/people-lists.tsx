@@ -30,7 +30,7 @@ export function AskerList({ state, askers }: { state: RoomState; askers: readonl
       <h3 className="rbs-tool-heading">{find('askers')}</h3>
       <ul className="rooms-people" aria-label={find('askers')}>
         {askers.map(({ waiting, name }) => (
-          <li key={waiting} className="rooms-person">
+          <li key={waiting} className="rooms-person" data-waiting={waiting}>
             <span className="rooms-name">{name}</span>
             <RowButton
               label={find('turnAway')}

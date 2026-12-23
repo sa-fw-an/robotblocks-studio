@@ -42,6 +42,10 @@ export type RoomState = {
   // Where the others are. Not in `shown`: it changes many times a second, and the tool doesn't show it.
   places: Places;
   isHidingPeople: boolean;
+  // The names of people this host let in, who have not come in yet.
+  letIn: Set<string>;
+  // The tool on the page, while it is open or minimized.
+  view: HTMLElement | undefined;
   listeners: Set<() => void>;
 };
 
@@ -58,6 +62,8 @@ export function makeRoomState(api: PluginApi): RoomState {
     door: undefined,
     places: {},
     isHidingPeople: readIsHidingPeople(),
+    letIn: new Set(),
+    view: undefined,
     listeners: new Set(),
   };
   states.set(api, state);
