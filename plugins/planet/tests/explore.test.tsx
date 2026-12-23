@@ -235,6 +235,16 @@ test('Like counts once for this browser, and pressing it again takes the like ba
   expect(liked.getAttribute('aria-pressed')).toBe('true');
   expect(liked.textContent).toContain('4');
   expect(calls.at(-1)?.body).toMatchObject({ repoName: 'rain-song', like: true });
+
+  const later = fakeServer({ '/like': { repoName: 'rain-song', liked: false, likes: 3 } });
+  fireEvent.click(liked);
+
+  const like = await within(viewer).findByRole('button', { name: /^Like/ });
+  await vi.waitFor(() => {
+    expect(like.textContent).toBe('Like3');
+  });
+  expect(like.getAttribute('aria-pressed')).toBe('false');
+  expect(later.at(-1)?.body).toMatchObject({ repoName: 'rain-song', like: false });
 });
 
 test('Report asks why, then tells the server', async () => {
