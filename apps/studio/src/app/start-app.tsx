@@ -86,7 +86,10 @@ function firstBlocksFor({ base, preset }: PluginSetView) {
 async function startStorage(
   base: Base,
   opened: Opened,
-  parts: Pick<AppParts, 'source' | 'otherTab'> & { setNow: () => PluginSetView },
+  parts: Pick<AppParts, 'source' | 'otherTab'> & {
+    setNow: () => PluginSetView;
+    notify: AppParts['waitingNotifications']['notify'];
+  },
 ) {
   const storage = startProjectStorage({
     database: opened.database,
@@ -101,7 +104,11 @@ async function startStorage(
     replaceKeepers: () => listReplaceKeepers(parts.setNow().base.kernel.registry),
     firstBlocks: () => firstBlocksFor(parts.setNow()),
   });
-  await storage.openLastProject(readProjectInAddress());
+  const problem = await storage.openLastProject(readProjectInAddress());
+  // The words are still loading, so this holds the text key until they arrive.
+  if (problem !== undefined) {
+    parts.notify({ kind: 'warning', words: `storage.fileProblems.${problem}` });
+  }
   base.setStorage({
     saveFile: () => storage.saveFile(),
     readFile: (bytes) => storage.readFile(bytes),
@@ -155,6 +162,7 @@ async function startParts(
   early: EarlyParts,
 ): Promise<AppParts> {
   const { storedValues, languageWords, people, ...shared } = early;
+  const { notify } = early.waitingNotifications;
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
@@ -164,7 +172,7 @@ async function startParts(
   // Storage starts before the plugin set, so until then the first set is the one in use.
   const late: { pluginSet?: PluginSet } = {};
   const setNow = () => late.pluginSet?.read() ?? first;
-  const storage = await startStorage(base, opened, { source, otherTab, setNow });
+  const storage = await startStorage(base, opened, { source, otherTab, setNow, notify });
   const storedSettings = keepUserSettings(storage.appStorage, storedValues);
   const pluginSet = startPluginSet(first, storage, storedSettings);
   late.pluginSet = pluginSet;
