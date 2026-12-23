@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { defineBlock } from '@rbs/plugin-api';
 import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
-import { messagesDelivered, SEA_CONTENTS } from './test-base';
+import { addSwim, messagesDelivered, SEA_CONTENTS } from './test-base';
 import { showWindow } from './window-setup';
 import { addStart, SEA_WITH_PIECES } from './sea-pieces';
 
@@ -242,4 +242,23 @@ test('F6 passes over a space that is out of sight or blocked', async () => {
   expect(document.activeElement).toBe(screen.getByRole('main'));
   fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
   expect(document.activeElement).toBe(screen.getByRole('contentinfo'));
+});
+
+test('a held key acts once, but a held Ctrl+Z goes on undoing', async () => {
+  const { calls, project } = await showWindowWithStart();
+  await act(async () => {
+    project.apply(addSwim('b2'));
+    await messagesDelivered();
+  });
+
+  await act(async () => {
+    fireEvent.keyDown(document.body, { key: ' ' });
+    await messagesDelivered();
+  });
+  fireEvent.keyDown(document.body, { key: ' ', repeat: true });
+  expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play']);
+
+  fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true });
+  fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true, repeat: true });
+  expect(project.read().stacks).toEqual([]);
 });
