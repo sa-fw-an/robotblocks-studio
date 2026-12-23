@@ -6,7 +6,7 @@ One turtle for each stack, which moves and draws with its pen as its stack runs.
 
 - **Graphics palette:** `forward`, `back`, `left`, `right`, `set-heading`, `set-xy`, `arc`, `bezier`,
   `control-point-1`, `control-point-2`, `clear`, `wrap` (holder), and the values `x`, `y`, `heading`.
-  Also `get-value` and `set-value`, which read and change the turtle by a key (see "Turtle values").
+  Also `get-value`, `set-value` and `change-value`, which read, set and add to the turtle's values by a key (see "Turtle values").
 - **Pen palette:** `pen-up`, `pen-down`, `set-pen-size`, `set-color`, `set-hue`, `set-shade`, `set-grey`,
   `set-translucency`, `fill` (holder), `hollow-line` (holder), `set-font`, `write`, and the values
   `color`, `shade`, `grey`, `pen-color` (all three as one colour), `pen-size`, and `pen-red`, `pen-green`, `pen-blue` (each part of the pen colour from 0 to 100, through the stage's `colorToRgb`).
@@ -54,7 +54,8 @@ so far), `note-value` and `pitch-number`. With music off, those three stop the t
 the same code (`turtle-setting.ts`): `x` and `y` move like `set-xy` (and draw with the pen down),
 `heading` turns like `set-heading`, `color` takes a colour or a hue like `set-color`. Shade and grey
 stay from 0 to 100 and pen size at 0 or more, like those blocks' slots. The music keys can't be set.
-Both work on this thread's turtle; to reach another, put them inside ensemble's `as-thread`.
+`change-value` adds a number to any of the eight but `font`, then sets the answer as `set-value` does.
+All three work on this thread's turtle; to reach another, put them inside ensemble's `as-thread`.
 
 ## Moves inside a note
 

@@ -5563,6 +5563,26 @@
     "help": "Draws a smooth curve to this place, pulled towards control points 1 and 2."
   },
   {
+    "name": "turtle.change-value",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "change turtle value",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "key",
+        "label": "key"
+      },
+      {
+        "name": "by",
+        "label": "by"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds this number to one of the turtle's values by its key, like the pen size. Use a minus number to take away."
+  },
+  {
     "name": "turtle.clear",
     "plugin": "Turtle",
     "palette": "Graphics",

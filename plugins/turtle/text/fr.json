@@ -260,5 +260,19 @@
       "font": "police"
     },
     "help": "Change une des valeurs de la tortue par sa clé, comme le bloc définir de cette clé."
+  },
+  "change-value": {
+    "label": "changer la valeur de la tortue",
+    "slots": { "key": "clé", "by": "de" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "cap",
+      "color": "couleur",
+      "shade": "clarté",
+      "grey": "gris",
+      "pen-size": "épaisseur du crayon"
+    },
+    "help": "Ajoute ce nombre à une des valeurs de la tortue par sa clé, comme l'épaisseur du crayon. Utilise un nombre négatif pour enlever."
   }
 }

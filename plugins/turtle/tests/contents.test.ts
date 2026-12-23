@@ -27,6 +27,7 @@ const GRAPHICS_BLOCKS = [
   'heading',
   'get-value',
   'set-value',
+  'change-value',
 ];
 const PEN_BLOCKS = [
   'pen-up',
