@@ -3,6 +3,8 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { makeToolWindowStandIn } from '@rbs/kernel';
 import { afterEach, expect, test, vi } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
+import { makeToolProject } from './projects';
+import { showPhraseMaker as showInTool } from './show-phrase-maker';
 import { startPhraseMaker } from './start-phrase-maker';
 
 afterEach(() => {
@@ -60,6 +62,18 @@ test('Clear, in the more menu, clears every mark', async () => {
   expect(cell('snare', 2).getAttribute('aria-pressed')).toBe('false');
 });
 
+test('Clear also empties the lyrics when no cell is marked', async () => {
+  await showPhraseMaker();
+  chooseMore('Show lyrics');
+  const box = screen.getByRole<HTMLInputElement>('textbox', { name: 'Lyrics, note 1' });
+  fireEvent.change(box, { target: { value: 'twin' } });
+  fireEvent.blur(box);
+
+  chooseMore('Clear');
+
+  expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Lyrics, note 1' }).value).toBe('');
+});
+
 test('Hide lyrics takes the lyric boxes away again', async () => {
   await showPhraseMaker();
   chooseMore('Show lyrics');
@@ -67,4 +81,24 @@ test('Hide lyrics takes the lyric boxes away again', async () => {
   chooseMore('Hide lyrics');
 
   expect(screen.queryByRole('textbox', { name: 'Lyrics, note 1' })).toBeNull();
+});
+
+test('Save as action puts the notes inside the instrument the tool block names', async () => {
+  const project = makeToolProject([
+    { name: 'music.set-instrument', slots: { instrument: 'sound.violin' } },
+  ]);
+  const { record } = await showInTool(project, true, 't1');
+  fireEvent.click(cell('snare', 2));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
+
+  const added = record.applied[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' ? [change] : [],
+  );
+  const setInstrument = added?.find(({ block }) => block.name === 'music.set-instrument');
+  const action = added?.find(({ block }) => block.name === 'logic.action');
+  const inside = added?.find(({ id }) => id === setInstrument?.block.inside?.do);
+  expect(setInstrument?.block.slots).toEqual({ instrument: 'sound.violin' });
+  expect(action?.block.inside?.do).toBe(setInstrument?.id);
+  expect(inside?.block.name).toBe('music.note');
 });

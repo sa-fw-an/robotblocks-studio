@@ -1,15 +1,19 @@
 import { fractionToText, isList, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { isLongEnough, moveMarks, rowKey } from './grid';
-import type { Grid, GridColumn } from './grid';
+import type { Grid, GridColumn, GridRow } from './grid';
+import { readRow } from './read-setup';
+import type { OptionalPlugins } from './read-setup';
+import { rowBlock } from './write-blocks';
 
 function valuesOf(grid: Grid): string[] {
   return grid.columns.map((column) => fractionToText(column.value));
 }
 
-/** The grid as the tool window keeps it for its tool block until it opens again. `setup` is the grid the tool block set up. */
-export function gridToSave(grid: Grid, setup: Grid): PlainValue {
+/** The grid as the tool window keeps it for its tool block until it opens again. `setup` is the grid the tool block set up. Without a tool block to hold the rows, they are kept too. */
+export function gridToSave(grid: Grid, setup: Grid, hasToolBlock: boolean): PlainValue {
   return {
+    ...(hasToolBlock ? {} : { ownRows: grid.rows.map(rowBlock) }),
     setupValues: valuesOf(setup),
     rows: grid.rows.map(rowKey),
     hasLyrics: grid.hasLyrics,
@@ -51,15 +55,30 @@ function hasSameValues(saved: PlainValue | undefined, setup: Grid): boolean {
   return values.every((value, index) => value === setupValues[index]);
 }
 
-/** The kept grid, with its marks moved onto the rows the tool block has now; else the setup. A change to the block's note values gives the setup too. */
-export function restoreGrid(kept: PlainValue | undefined, setup: Grid): Grid {
+/** The rows kept by a tool without a tool block, or undefined when none were kept, as in older projects. */
+export function readOwnRows(
+  kept: PlainValue | undefined,
+  plugins: OptionalPlugins,
+): GridRow[] | undefined {
+  if (!isPlainObject(kept) || !isList(kept.ownRows)) return undefined;
+  const rows = kept.ownRows.flatMap((block) => {
+    if (!isPlainObject(block) || typeof block.name !== 'string') return [];
+    if (!isPlainObject(block.slots)) return [];
+    return readRow({ name: block.name, slots: block.slots }, plugins) ?? [];
+  });
+  return rows.length > 0 ? rows : undefined;
+}
+
+/** The kept grid, with its marks moved onto the tool's own rows, or the rows the tool block has now; else the setup. A change to the block's note values gives the setup too. */
+export function restoreGrid(kept: PlainValue | undefined, setup: Grid, ownRows?: GridRow[]): Grid {
   if (!isPlainObject(kept) || typeof kept.hasLyrics !== 'boolean') return setup;
-  if (!hasSameValues(kept.setupValues, setup)) return setup;
+  if (ownRows === undefined && !hasSameValues(kept.setupValues, setup)) return setup;
   const keptRows = readTexts(kept.rows);
   if (keptRows === undefined || !isList(kept.columns) || kept.columns.length === 0) return setup;
   const columns = kept.columns.map((column) => readColumn(column, keptRows.length));
   const readable = columns.filter((column) => column !== undefined);
   if (readable.length !== kept.columns.length) return setup;
-  const marked = moveMarks(readable, keptRows, setup.rows.map(rowKey));
-  return { rows: setup.rows, columns: marked, hasLyrics: kept.hasLyrics };
+  const rows = ownRows ?? setup.rows;
+  const marked = moveMarks(readable, keptRows, rows.map(rowKey));
+  return { rows, columns: marked, hasLyrics: kept.hasLyrics };
 }

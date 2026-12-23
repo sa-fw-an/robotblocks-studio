@@ -77,6 +77,8 @@ function OwnModeRow(props: OwnModesProps & { own: OwnMode; remove: () => void })
 export function OwnModes(props: OwnModesProps): ReactNode {
   const { api, ownModes, change } = props;
   const [deleted, setDeleted] = useState<OwnMode>();
+  // A newer mode with the deleted one's name must not be replaced.
+  const canPutBack = !ownModes.some((own) => own.name === deleted?.name);
   const heading = api.text.find('ownModes');
   return (
     <section className="rbs-tool-section">
@@ -96,7 +98,7 @@ export function OwnModes(props: OwnModesProps): ReactNode {
           />
         ))}
       </ul>
-      {deleted !== undefined && (
+      {deleted !== undefined && canPutBack && (
         <p className="mode-wheel-deleted">
           <span role="status">{api.text.find('deletedOwn').replace('{name}', deleted.name)}</span>
           <button

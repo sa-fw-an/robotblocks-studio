@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { showModeWheel } from './show-mode-wheel';
@@ -14,6 +14,7 @@ vi.mock('@rbs/plugin-api', async (importOriginal) => ({
 afterEach(() => {
   cleanup();
   downloads.length = 0;
+  vi.useRealTimers();
 });
 
 function chooseFromMore(name: string): void {
@@ -366,4 +367,21 @@ test('in 1/3-comma meantone major sits on its own 19 named steps', async () => {
   expect(screen.getAllByRole('checkbox')).toHaveLength(19);
   expect(screen.getByRole('checkbox', { name: 'D' }).getAttribute('aria-checked')).toBe('true');
   expect(screen.getByRole('checkbox', { name: 'C♯' }).getAttribute('aria-checked')).toBe('false');
+});
+
+test('Play plays the mode up to the octave and back down, then turns back into Play', async () => {
+  const record = await showModeWheel();
+  vi.useFakeTimers();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => {
+    vi.advanceTimersByTime(3000);
+  });
+  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+  act(() => {
+    vi.advanceTimersByTime(5000);
+  });
+
+  expect(record.played).toHaveLength(15);
+  expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
 });

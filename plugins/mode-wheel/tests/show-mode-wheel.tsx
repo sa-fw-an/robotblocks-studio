@@ -10,7 +10,7 @@ import type {
   Project,
   ToolWindow,
 } from '@rbs/plugin-api';
-import type { NoteBooking } from '../../sound/services';
+import type { NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import { MODES_SERVICE_STAND_IN, TUNING_SERVICE_STAND_IN } from './modes-stand-in';
@@ -100,6 +100,32 @@ function fakeWindow(
   };
 }
 
+// Like the real preview, each step sounds at its own time, on page timers here.
+function playInTime(
+  record: ModeWheelRecord,
+  steps: readonly PreviewStep[],
+  showStep: (step: number | undefined) => void,
+): () => void {
+  let milliseconds = 0;
+  const timers = steps.map((step, place) => {
+    const timer = setTimeout(() => {
+      record.played.push(...step.notes);
+      showStep(place);
+    }, milliseconds);
+    milliseconds += step.seconds * 1000;
+    return timer;
+  });
+  timers.push(
+    setTimeout(() => {
+      showStep(undefined);
+    }, milliseconds),
+  );
+  return () => {
+    for (const timer of timers) clearTimeout(timer);
+    showStep(undefined);
+  };
+}
+
 function startModeWheel(setup: FoundBlock[], record: ModeWheelRecord) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -108,7 +134,10 @@ function startModeWheel(setup: FoundBlock[], record: ModeWheelRecord) {
     read: () => PROJECT,
     apply: (step) => record.applied.push(step),
   };
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  const sound: Pick<SoundService, 'playNow' | 'playPreview'> = {
+    playNow: (note) => record.played.push(note),
+    playPreview: (steps, showStep) => playInTime(record, steps, showStep),
+  };
   return startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },

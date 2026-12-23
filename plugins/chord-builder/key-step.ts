@@ -3,7 +3,6 @@ import type { FoundBlock, ToolsService } from '../tools/services';
 import type { Key } from './keys';
 import { findSetKey } from './read-setup';
 
-// The edit step that writes the key into a `set-key` block, so one undo takes it back.
 function setKeyStep({ id, block }: FoundBlock, key: Key): EditStep {
   return {
     label: 'chord-builder.steps.changeKey',
@@ -16,9 +15,13 @@ function setKeyStep({ id, block }: FoundBlock, key: Key): EditStep {
   };
 }
 
-/** Writes the key into the tool block's `set-key`, so the block and the tool agree. Does nothing when there is none. */
-export function writeSetupKey(api: PluginApi, toolBlock: BlockId | undefined, key: Key): void {
+/** The edit step that writes the key into the tool block's `set-key`, so the block and the tool agree; undefined when there is none. */
+export function setupKeyStep(
+  api: PluginApi,
+  toolBlock: BlockId | undefined,
+  key: Key,
+): EditStep | undefined {
   const tools = api.services.get<ToolsService>('tools');
   const setKey = findSetKey(tools.listSetup(api.program.read(), toolBlock));
-  if (setKey !== undefined) api.program.apply(setKeyStep(setKey, key));
+  return setKey === undefined ? undefined : setKeyStep(setKey, key);
 }

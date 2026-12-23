@@ -1,4 +1,4 @@
-import { makeIdMaker, START_MOUTH } from '@rbs/plugin-api';
+import { listChain, makeIdMaker, START_MOUTH } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, LinkPlace, Project, ProjectBlock } from '@rbs/plugin-api';
 import type { GridRow } from './grid';
 import { readRow } from './read-setup';
@@ -13,16 +13,6 @@ type NewRowBlock = { id: BlockId; block: ProjectBlock };
 /** How the mouth changes: the row blocks kept, dropped and added, and the new order of the whole mouth. */
 type MouthPlan = { kept: BlockId[]; dropped: BlockId[]; added: NewRowBlock[]; chain: BlockId[] };
 
-function listMouthIds(project: Project, toolBlock: BlockId): BlockId[] {
-  const ids: BlockId[] = [];
-  let id = project.blocks[toolBlock]?.inside?.[START_MOUTH];
-  while (id !== undefined && project.blocks[id] !== undefined) {
-    ids.push(id);
-    id = project.blocks[id]?.next;
-  }
-  return ids;
-}
-
 // The rows are matched to the row blocks in order; extra blocks go, and extra rows come in under the
 // last row block, or at the top of the mouth when it has none.
 function planMouth(
@@ -31,7 +21,7 @@ function planMouth(
   rows: readonly GridRow[],
   plugins: OptionalPlugins,
 ): MouthPlan {
-  const mouth = listMouthIds(project, toolBlock);
+  const mouth = listChain(project, project.blocks[toolBlock]?.inside?.[START_MOUTH]);
   const rowIds = mouth.filter((id) => {
     const block = project.blocks[id];
     return block !== undefined && readRow(block, plugins) !== undefined;

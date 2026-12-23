@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
+import type { EditStep, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
 import { chordInMode, chordNames } from './chords';
 import { fillWith } from './famous-progressions';
 import type { FamousProgression } from './famous-progressions';
 import type { ChordName } from './chords';
 import { playChord } from './chord-sounds';
-import { writeSetupKey } from './key-step';
+import { setupKeyStep } from './key-step';
 import type { Key } from './keys';
 import {
   changeKey,
@@ -44,9 +44,10 @@ export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
   const [progression, setProgression] = useState(() => startProgression(api, toolWindow));
   const [picked, setPicked] = useState<ChordName>(() => chordNames(progression.key.mode)[0] ?? '');
   // Each change is kept for this tool block, so closing and opening the tool from it brings it back.
-  const change = (next: Progression) => {
+  // With a step that also changes a block, one undo takes back both.
+  const change = (next: Progression, step?: EditStep) => {
     setProgression(next);
-    toolWindow.saveWork(progressionToSave(next));
+    toolWindow.saveWork(progressionToSave(next), step);
   };
   return {
     progression,
@@ -62,8 +63,7 @@ export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
       if (beats[beat] !== undefined) playChord(api, progression.key, picked);
     },
     changeKey: (key: Key) => {
-      change(changeKey(progression, key));
-      writeSetupKey(api, toolWindow.openedFrom, key);
+      change(changeKey(progression, key), setupKeyStep(api, toolWindow.openedFrom, key));
       setPicked(chordInMode(picked, key.mode));
     },
     changeBeatsPerBar: (beatsPerBar: number) => {

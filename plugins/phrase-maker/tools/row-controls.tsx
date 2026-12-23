@@ -1,24 +1,4 @@
-import { Dropdown } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
-
-type ChoiceProps = {
-  label: string;
-  value: string;
-  options: readonly { value: string; label: string }[];
-  onPick: (value: string) => void;
-};
-
-/** A drop-down list for one part of a row, like its pitch name or its drum. */
-export function Choice(props: ChoiceProps): ReactNode {
-  return (
-    <Dropdown
-      label={props.label}
-      options={props.options}
-      value={props.value}
-      onChange={props.onPick}
-    />
-  );
-}
 
 type NumberBoxProps = {
   label: string;

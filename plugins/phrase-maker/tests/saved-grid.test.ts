@@ -1,7 +1,7 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Grid } from '../grid';
-import { gridToSave, restoreGrid } from '../saved-grid';
+import { gridToSave, readOwnRows, restoreGrid } from '../saved-grid';
 
 const QUARTER = makeFraction(1, 4);
 const SETUP: Grid = {
@@ -24,7 +24,7 @@ const MARKED: Grid = {
   hasLyrics: true,
 };
 function keep(grid: Grid) {
-  return gridToSave(grid, SETUP);
+  return gridToSave(grid, SETUP, true);
 }
 
 test('kept cells come back when the same tool block opens the window again', () => {
@@ -74,4 +74,14 @@ test('kept data that is not a grid gives the setup', () => {
   expect(restoreGrid(keep(outsideRows), SETUP)).toBe(SETUP);
   expect(restoreGrid(noColumns, SETUP)).toBe(SETUP);
   expect(restoreGrid('grid', SETUP)).toBe(SETUP);
+});
+
+test('rows kept without a tool block are read back, and a part that is not a row is left out', () => {
+  const plugins = { hasDrums: true, hasTurtle: true };
+  const kept = gridToSave(MARKED, SETUP, false);
+  const broken = { ownRows: [{ name: 'music.hertz', slots: { hz: 'loud' } }, 'row'] };
+
+  expect(readOwnRows(kept, plugins)).toEqual(MARKED.rows);
+  expect(readOwnRows(broken, plugins)).toBeUndefined();
+  expect(readOwnRows(keep(MARKED), plugins)).toBeUndefined();
 });
