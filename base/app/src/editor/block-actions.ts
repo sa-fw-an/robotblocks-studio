@@ -3,7 +3,7 @@ import { markStack } from '@rbs/program';
 import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
 import { makeDeleteStep } from './block-steps';
-import { findBox } from './find-box';
+import { findBlockPlace, findBox } from './find-box';
 import { makeMoveStep } from './move-step';
 import { withoutBlocksBelow } from './moving-blocks';
 import { putInTrash } from './trash';
@@ -16,9 +16,9 @@ const BESIDE_STACK_GAP = 40;
 
 /** Where a block sits in the world now, from the stack layouts. */
 export function findBlockPosition(editor: BlockEditor, block: BlockId): Position {
-  const found = findBox(editor.layoutsFor(editor.source.read()), block);
-  if (found === undefined) throw new Error(`Block ${block} is not drawn in any stack`);
-  return { x: found.stack.x + found.box.x, y: found.stack.y + found.box.y };
+  const place = findBlockPlace(editor.layoutsFor(editor.source.read()), block);
+  if (place === undefined) throw new Error(`Block ${block} is not drawn in any stack`);
+  return place;
 }
 
 /** Where the copies of selected blocks that sit at `from` go. */

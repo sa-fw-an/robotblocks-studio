@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import type { BlockId, Position, WorkspacePlace } from '@rbs/plugin-api';
-import { worldArea } from './area';
+import type { Position, WorkspacePlace } from '@rbs/plugin-api';
 import type { BlockEditor } from './block-editor';
 import { clientPoint, isOver } from './drag-control';
-import { findBox } from './find-box';
+import { findBlockPlace } from './find-box';
 import { screenToWorld } from './pan-zoom';
 import { listSelectedTops } from './selection';
 
@@ -15,20 +14,15 @@ type OwnPointer = {
   isOver: boolean;
 };
 
-// Where a drawn block's corner is. Undefined for one a collapsed block hides.
-function findCorner(editor: BlockEditor, block: BlockId): Position | undefined {
-  const found = findBox(editor.layoutsFor(editor.source.read()), block);
-  if (found === undefined) return undefined;
-  const { left, top } = worldArea(found.stack, found.box);
-  return { x: left, y: top };
-}
-
 function findPlace(editor: BlockEditor, pointer: OwnPointer): WorkspacePlace | null {
-  const blocks = listSelectedTops(editor.source.read(), editor.view.getState().selection);
+  const project = editor.source.read();
+  const blocks = listSelectedTops(project, editor.view.getState().selection);
   const [first] = blocks;
   if (first === undefined && !pointer.isOver) return null;
   // With only the keyboard there is no pointer, so the place is the selected block's.
-  const at = pointer.inWorld ?? (first === undefined ? undefined : findCorner(editor, first));
+  const corner =
+    first === undefined ? undefined : findBlockPlace(editor.layoutsFor(project), first);
+  const at = pointer.inWorld ?? corner;
   return at === undefined ? null : { x: Math.round(at.x), y: Math.round(at.y), blocks };
 }
 
