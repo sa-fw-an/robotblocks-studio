@@ -39,9 +39,11 @@ To switch to the real GitHub later, set it up as below and put `GITHUB_MODE=real
 
 ## Set up the real GitHub
 
-1. Make a GitHub organisation for the project repos, and a GitHub App in it with read and write access to the repos' contents, administration, issues and pull requests.
+This half has only been tested against a stand-in for GitHub, never the real one.
+
+1. Make a GitHub organisation for the project repos and nothing else: Planet can read any repo in it, and deletes one that has the name of a deleted project. Keep `main` as its default branch name. Make a GitHub App in it with read and write access to the repos' contents, administration, issues and pull requests.
 2. Install the App on the organisation, and download its private key (`.pem`) into `server/`. Git never keeps a `.pem` file there.
-3. Fill in `server/.env`: `GIT_PLANET=on`, `GITHUB_MODE=real`, `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY_PATH`, `ORG_NAME`, and `MODERATION_REPO`, a repo in the organisation where each report becomes an issue. Every variable is in [.env.example](../.env.example).
+3. Fill in `server/.env`: `GIT_PLANET=on`, `GITHUB_MODE=real`, `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY_PATH`, `ORG_NAME`, and `MODERATION_REPO`, a repo you make in the organisation, best a private one, where each report becomes an issue. Every variable is in [.env.example](../.env.example).
 
 `SQLITE_PATH` says where the database goes; empty, it is `data/projects.sqlite`. It is made the first time Planet is used. In local mode only `GIT_PLANET=on` is needed.
 
@@ -91,7 +93,7 @@ What comes in is from strangers, so each thing has a limit:
 - **Big reads** (`lib/send-read.ts`): 40 at once from one caller and 100 in all, then 429; and answers not read yet of 10 MB for one caller and 120 MB in all, then 503 `busy`.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
 - **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.
-- **Disk**, in local mode (`lib/storage.ts`): 35 MB for one project, with at most 5 MB of offers in it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`). A new project that fails halfway is deleted again (`services/undo-new-repo.ts`), so it takes no space nobody can find.
+- **Disk**, in local mode (`lib/storage.ts`): 35 MB for one project, with at most 5 MB of offers in it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`). A new project that fails halfway is deleted again (`services/undo-new-repo.ts`), so it takes no space nobody can find. If GitHub can't delete it then, the log names the repo.
 - **Offers** (`services/offer-limits.ts`): 1 MB each, 30 open and 5 MB together on one project, and from one caller 10 a day and 2 MB to one project. More answers 429 until the owner closes some.
 - **Branches**: 80 in one project, in local mode, with those of the offers. **Reports**: 1000 kept. Then a new one takes the place of the oldest whose project is gone, or that the same caller sent again for the same project; with none of those it answers 507.
 - **Saves in work** (`middleware/save-gate.ts`): every route that reads, copies or writes a whole save counts its size until the work is done, 20 MB for one caller and 40 MB in all. None wait: more answer 503 `busy`, and a small save still finds a place between big ones.
@@ -100,7 +102,7 @@ What comes in is from strangers, so each thing has a limit:
 
 ## Moderate
 
-Reports and projects in local mode are looked after from the server's computer, in `server/`:
+Reports, projects and accounts are looked after from the server's computer, in `server/`:
 
 ```sh
 node --env-file-if-exists=.env moderate-planet.ts reports
@@ -113,7 +115,9 @@ node --env-file-if-exists=.env moderate-planet.ts delete-account ana
 
 `reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project is only left out of the lists: anyone who knows its repo name can still open it. So delete what must be gone.
 
-`accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can. These two work on the real GitHub too; there the repos stay in the organisation and only leave Planet's lists, so delete them there.
+`accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can.
+
+On the real GitHub, `reports` and `clear-reports` don't work: there each report is an issue in `MODERATION_REPO`. The others do, and deleting takes the repo off GitHub too, but only one in Planet's lists. Delete a project here and not on GitHub, or it stays in the lists.
 
 ## Files
 
