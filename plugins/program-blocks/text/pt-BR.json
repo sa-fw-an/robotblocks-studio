@@ -6,6 +6,7 @@
   },
   "errors": {
     "noBlock": "Não existe nenhum bloco com o id '{block}'.",
+    "noBlockNamed": "Não existe nenhum bloco com o id ou o nome '{block}'.",
     "unknownBlock": "Criar bloco não conhece '{name}'. Use note, tempo, silence, start ou o nome completo de um bloco, como turtle.forward.",
     "notLoose": "O bloco '{block}' precisa estar no topo da sua própria sequência.",
     "insideItself": "Uma sequência não pode ser conectada dentro dela mesma.",
@@ -37,7 +38,7 @@
     "slots": {
       "block": "bloco"
     },
-    "help": "Executa o bloco com este id e os blocos embaixo dele. Um bloco iniciar começa a sua própria sequência."
+    "help": "Executa o bloco com este id ou nome e os blocos embaixo dele. O nome pode ser o de uma ação, ou o de um bloco, como forward. Um bloco iniciar começa a sua própria sequência."
   },
   "move-block": {
     "label": "mover bloco",

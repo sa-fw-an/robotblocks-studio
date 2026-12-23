@@ -6,6 +6,7 @@
   },
   "errors": {
     "noBlock": "There's no block with the id '{block}'.",
+    "noBlockNamed": "There's no block with the id or name '{block}'.",
     "unknownBlock": "Make block doesn't know '{name}'. Use note, tempo, silence, start, or a block's full name like turtle.forward.",
     "notLoose": "The block '{block}' needs to be at the top of its own stack.",
     "insideItself": "A stack can't be connected inside itself.",
@@ -37,7 +38,7 @@
     "slots": {
       "block": "block"
     },
-    "help": "Runs the block with this id, and the blocks below it. A start block starts its own stack."
+    "help": "Runs the block with this id or name, and the blocks below it. A name can be an action's, or a block's, like forward. A start block starts its own stack."
   },
   "move-block": {
     "label": "move block",

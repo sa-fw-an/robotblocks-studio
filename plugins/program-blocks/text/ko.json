@@ -6,6 +6,7 @@
   },
   "errors": {
     "noBlock": "아이디가 '{block}'인 블록이 없어요.",
+    "noBlockNamed": "아이디나 이름이 '{block}'인 블록이 없어요.",
     "unknownBlock": "블록 만들기는 '{name}'을(를) 몰라요. note, tempo, silence, start나 turtle.forward 같은 블록의 전체 이름을 쓰세요.",
     "notLoose": "'{block}' 블록은 자기 묶음의 맨 위에 있어야 해요.",
     "insideItself": "묶음을 자기 안에 이을 수는 없어요.",
@@ -37,7 +38,7 @@
     "slots": {
       "block": "블록"
     },
-    "help": "이 아이디의 블록과 그 아래 블록을 실행해요. 시작 블록은 자기 묶음을 시작해요."
+    "help": "이 아이디나 이름의 블록과 그 아래 블록을 실행해요. 이름은 행동의 이름이나 forward 같은 블록의 이름이에요. 시작 블록은 자기 묶음을 시작해요."
   },
   "move-block": {
     "label": "블록 옮기기",

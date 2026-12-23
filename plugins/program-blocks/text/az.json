@@ -6,6 +6,7 @@
   },
   "errors": {
     "noBlock": "'{block}' id-li blok yoxdur.",
+    "noBlockNamed": "'{block}' id-li və ya adlı blok yoxdur.",
     "unknownBlock": "Blok yarat '{name}' blokunu tanımır. note, tempo, silence, start və ya turtle.forward kimi blokun tam adını yaz.",
     "notLoose": "'{block}' bloku öz dəstinin ən yuxarısında olmalıdır.",
     "insideItself": "Dəst öz içinə birləşdirilə bilməz.",
@@ -37,7 +38,7 @@
     "slots": {
       "block": "blok"
     },
-    "help": "Bu id-li bloku və onun altındakı blokları icra edir. Başla bloku öz dəstini başladır."
+    "help": "Bu id-li və ya adlı bloku və onun altındakı blokları icra edir. Ad bir əməliyyatın və ya forward kimi bir blokun adı ola bilər. Başla bloku öz dəstini başladır."
   },
   "move-block": {
     "label": "bloku apar",

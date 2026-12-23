@@ -1,7 +1,7 @@
 import { runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
 import { block, projectText, withPlug } from './music-rhythm-project';
-import { openProject, startTestBase } from './test-base';
+import { openProject, printedLines, startTestBase } from './test-base';
 
 // The made block's id waits in a variable, as in the RobotBlocks Studio Demo example.
 function withBox(made: ReturnType<typeof block>) {
@@ -85,4 +85,15 @@ test('a block moved out of its stack while running takes the blocks below it alo
   expect(project.stacks.at(-1)).toEqual({ top: 'b2', x: 300, y: 200 });
   expect(project.blocks.b1?.next).toBeUndefined();
   expect(project.blocks.b2?.next).toBe('b3');
+});
+
+test('run block runs an action by its name', async () => {
+  const base = await startTestBase(['logic', 'program-blocks']);
+  const run = block('program-blocks.run-block', { block: 'greet' });
+  openProject(base, projectText([[run]], { greet: [block('logic.print', { value: 'hello' })] }));
+
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  expect(result.errors).toEqual([]);
+  expect(printedLines(result.messages)).toEqual(['hello']);
 });

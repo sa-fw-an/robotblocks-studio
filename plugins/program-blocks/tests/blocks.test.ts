@@ -117,11 +117,39 @@ test('run block starts a start block as its own thread', () => {
   expect(world.started).toEqual(['s1']);
 });
 
-test('run block fails kindly for an id no block has', () => {
+test('run block fails kindly for an id or name no block has', () => {
   expect(() => runBlock(runBlockBlock, makeFakeWorld(), { block: 'gone' })).toThrow(
-    new FakeFailure('noBlock'),
+    new FakeFailure('noBlockNamed'),
   );
 });
+
+test('run block finds an action by its name, before a block called the same', () => {
+  const world = makeFakeWorld(START_WITH_NOTE, ['s1', 'loose']);
+  world.actions = [{ id: 'a1', slots: { name: 'Note' } }];
+
+  runBlock(runBlockBlock, world, { block: 'note' });
+
+  expect(world.stackRuns).toEqual(['a1']);
+});
+
+test.each(['turtle.pen-up', 'pen-up', 'Pen up'])(
+  'run block finds the first block called %s, reading down the stacks',
+  (name) => {
+    const world = makeFakeWorld(
+      {
+        late: { name: 'turtle.pen-up' },
+        s1: { name: 'logic.start', inside: { do: 'r1' }, next: 'late' },
+        r1: { name: 'logic.repeat', inside: { do: 'first' } },
+        first: { name: 'turtle.pen-up' },
+      },
+      ['s1'],
+    );
+
+    runBlock(runBlockBlock, world, { block: name });
+
+    expect(world.stackRuns).toEqual(['first']);
+  },
+);
 
 test('move block moves a loose stack in the workspace', () => {
   const world = makeFakeWorld(START_WITH_NOTE, ['s1', 'loose']);
