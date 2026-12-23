@@ -1,4 +1,4 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { greatestCommonDivisor, isPlainObject } from '@rbs/plugin-api';
 import type { ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
@@ -64,15 +64,11 @@ export function readSetupStairs(
   return [startingStair(hertzOf(DEFAULT_PITCH, pitches) ?? 0)];
 }
 
-function greatestDivisor(first: number, second: number): number {
-  return second === 0 ? first : greatestDivisor(second, first % second);
-}
-
 /** The stair the ratio makes from this one, with its ratio in lowest terms. */
 export function nextStair(from: Stair, ratio: Ratio): Stair {
   const top = from.top * ratio.top;
   const bottom = from.bottom * ratio.bottom;
-  const divisor = greatestDivisor(top, bottom);
+  const divisor = greatestCommonDivisor(top, bottom);
   return {
     hz: from.hz * (ratio.top / ratio.bottom),
     fromHz: from.fromHz,
