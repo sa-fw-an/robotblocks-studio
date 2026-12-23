@@ -1,11 +1,9 @@
-import type { CodeShape } from './code-shape';
 import { findForm } from './code-shapes';
 import type { CodeShapes } from './code-shapes';
 import {
   CodeProblem,
   deeper,
   peek,
-  readUntil,
   startReading,
   takeComment,
   takeIfNext,
@@ -16,27 +14,10 @@ import type { Reader } from './code-reader';
 import type { Token } from './code-tokens';
 import { COMMENT_BLOCK, readCommentText } from './comment-block';
 import type { JavaScriptForm } from './method-names';
-import type { ReadBlock, ReadSlot, ReadStack } from './read-block';
-import { nameSlots, readSlot } from './read-value';
+import type { ReadBlock, ReadMouth, ReadSlot, ReadStack } from './read-block';
+import { makeBlock, nameSlots, readArguments, readSlot, splitArguments } from './read-value';
+import type { BlockParts } from './read-value';
 import { writeExample } from './write-example';
-
-// What one argument of a call is: a slot's value, or a mouth written as `async () => { … }`.
-type Argument = { slot: ReadSlot } | { mouth: ReadBlock[] };
-
-// What a block is made of, as read: its first line, its slots' values and its mouths' blocks.
-type BlockParts = { line: number; values: ReadSlot[]; mouths: ReadBlock[][] };
-
-function makeBlock(reader: Reader, name: string, shape: CodeShape, parts: BlockParts): ReadBlock {
-  const inside: Record<string, ReadBlock[]> = {};
-  shape.mouths.forEach((mouth, index) => {
-    inside[mouth] = parts.mouths[index] ?? [];
-  });
-  const slots = nameSlots(shape, parts.values, parts.line);
-  const block: ReadBlock = { name, line: parts.line, slots, inside };
-  // Only a block with a mouth folds.
-  if (shape.mouths.length > 0 && reader.foldedLines.has(parts.line)) block.collapsed = true;
-  return block;
-}
 
 // A Start block is only ever alone at the top of a stack.
 function checkStarts(reader: Reader, chain: readonly ReadBlock[], isStackTop: boolean): void {
@@ -79,42 +60,13 @@ function readStatements(reader: Reader): ReadBlock[] {
   return blocks;
 }
 
-/** Reads `{ statements }`: the blocks of one mouth, top to bottom. */
-function readBody(reader: Reader, isStackTop = false): ReadBlock[] {
+/** Reads `{ statements }`: one mouth, or a whole stack. */
+function readBody(reader: Reader, isStackTop = false): ReadMouth {
   const open = takeText(reader, '{');
   const chain = deeper(reader, open.line, () => readStatements(reader));
   checkStarts(reader, chain, isStackTop);
   checkEnds(reader, chain);
-  return chain;
-}
-
-function readArgument(reader: Reader): Argument {
-  if (!takeIfNext(reader, 'async')) return { slot: readSlot(reader) };
-  takeText(reader, '(');
-  takeText(reader, ')');
-  takeText(reader, '=>');
-  return { mouth: readBody(reader) };
-}
-
-function readArguments(reader: Reader, line: number): Argument[] {
-  takeText(reader, '(');
-  return deeper(reader, line, () => readUntil(reader, ')', () => readArgument(reader)));
-}
-
-// A call's arguments are its slots' values, then one `async () => { … }` for each mouth.
-function splitArguments(args: Argument[], shape: CodeShape, line: number) {
-  const values = args
-    .slice(0, shape.slots.length)
-    .flatMap((arg) => ('slot' in arg ? [arg.slot] : []));
-  const mouths = args
-    .slice(shape.slots.length)
-    .flatMap((arg) => ('mouth' in arg ? [arg.mouth] : []));
-  const isRightShape =
-    values.length === shape.slots.length && mouths.length === shape.mouths.length;
-  if (!isRightShape || args.length !== values.length + mouths.length) {
-    throw new CodeProblem('problems.wrongParts', line, { text: writeExample(shape) });
-  }
-  return { line, values, mouths };
+  return { line: open.line, blocks: chain };
 }
 
 /** Reads `await mouse.method(…);`. */
@@ -193,10 +145,11 @@ function makeJavaScriptBlock(reader: Reader, form: JavaScriptForm, parts: BlockP
 }
 
 // After `else`: `{ … }`, or `if (…) { … }`, which is an if or if-else alone in the else mouth.
-function readElse(reader: Reader): ReadBlock[] {
+function readElse(reader: Reader): ReadMouth {
   const elseIf = peek(reader);
   if (elseIf === undefined || !takeIfNext(reader, 'if')) return readBody(reader);
-  return [deeper(reader, elseIf.line, () => readIf(reader, elseIf.line))];
+  const block = deeper(reader, elseIf.line, () => readIf(reader, elseIf.line));
+  return { line: elseIf.line, blocks: [block] };
 }
 
 /** Reads `if (test) { … }`, with `else { … }` or `else if …` after it for if-else. */
@@ -226,11 +179,11 @@ function readStack(reader: Reader): ReadStack {
   takeText(reader, '(');
   takeText(reader, 'mouse');
   takeText(reader, ')');
-  return { name, blocks: readBody(reader, true) };
+  return { name, blocks: readBody(reader, true).blocks };
 }
 
 function readStacks(text: string, shapes: CodeShapes): ReadStack[] {
-  const reader = startReading(text, shapes);
+  const reader = startReading(text, shapes, (inner) => readBody(inner));
   const stacks: ReadStack[] = [];
   while (peek(reader) !== undefined) stacks.push(readStack(reader));
   return stacks.filter((stack) => stack.blocks.length > 0);

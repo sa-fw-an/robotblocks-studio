@@ -1,6 +1,10 @@
 {
   "title": "Taki t’upuna",
   "description": "Notakunata piano kichanakunapi, computadorapa kichanankunapi utaq MIDI t’upunapi waqachiy, kunka bloquekunamantaq grabay.",
+  "templates": {
+    "music-keyboard": "taki t’upuna",
+    "chromatic-keyboard": "llimp’i sapa t’upuna"
+  },
   "music-keyboard": {
     "label": "taki t’upuna",
     "help": "Ñit’iy Taki t’upunata kicharinaykipaq: notakunata waqachiy, kunka bloquekunamantaq grabay."

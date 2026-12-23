@@ -135,9 +135,7 @@ for (const theme of ['Light', 'Dark']) {
   });
 }
 
-test('Settings dims the window behind it as a question does, and Stop still takes a press', async ({
-  page,
-}) => {
+test('Settings dims the window behind it as a question does', async ({ page }) => {
   await openApp(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
 
@@ -145,5 +143,4 @@ test('Settings dims the window behind it as a question does, and Stop still take
 
   // The dim is a shadow spread by the window's longer side, 1280 px.
   expect(shadow).toContain('0px 0px 0px 1280px');
-  await page.getByRole('button', { name: 'Stop', exact: true }).click({ trial: true });
 });

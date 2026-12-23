@@ -1,6 +1,9 @@
 {
   "title": "LEGO skaneri",
   "description": "Rəngli kərpiclərin fotosunu notalara çevir, onları eşit və əməliyyat kimi saxla.",
+  "templates": {
+    "lego-scanner": "lego skaneri"
+  },
   "lego-scanner": {
     "label": "lego skaneri",
     "help": "LEGO skanerini açmaq üçün kliklə. Sadə fonda rəngli kərpiclərin fotosunu çək və ya seç: hər kərpic notaya çevrilir."

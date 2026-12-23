@@ -744,6 +744,7 @@
     "errors": {
       "pluginBug": "Algo salió mal dentro de este bloque.",
       "tooDeep": "Demasiadas acciones unas dentro de otras.",
+      "neverEnds": "Los bloques de dentro nunca terminan.",
       "tooManyThreads": "Hay demasiadas pilas funcionando a la vez.",
       "missingPlugin": "Este bloque necesita un complemento que está apagado.",
       "needsNumber": "Esto necesita un número, pero recibió {value}.",

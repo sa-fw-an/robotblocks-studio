@@ -1,26 +1,24 @@
+import { fractionToNumber, readFraction } from '@rbs/plugin-api';
 import type { PlainValue, ProjectBlock } from '@rbs/plugin-api';
 import type { BlockRule } from './block-rule';
-import { ruleFor } from './block-rules';
-import { applyRule, convertChain, placeholder, slotValue } from './convert-blocks';
 import { addBlock, docksOf, findBlock, ourId } from './conversion';
 import type { Conversion, Made, SpecialRule } from './conversion';
+import { applyRule, convertChain, placeholder, slotValue } from './convert-blocks';
 import { literalAt } from './fixed-text';
 import { lookUp } from './look-up';
 import type { OldBlock } from './old-block';
 import { asText } from './old-values';
 
 const REPEAT_RULE: BlockRule = { name: 'logic.repeat', slots: ['times'], mouths: ['do'] };
-// The old "add" blocks can change a turtle or volume value too; we have a block that sets each one.
-// The old color setter is set colour, which also resets shade and grey, as our set colour does.
-const VALUE_SETTERS: Record<string, { setter: string; slot: string }> = {
-  color: { setter: 'turtle.set-color', slot: 'color' },
-  shade: { setter: 'turtle.set-shade', slot: 'shade' },
-  grey: { setter: 'turtle.set-grey', slot: 'grey' },
-  pensize: { setter: 'turtle.set-pen-size', slot: 'size' },
-  heading: { setter: 'turtle.set-heading', slot: 'degrees' },
-  x: { setter: 'turtle.set-xy', slot: 'x' },
-  y: { setter: 'turtle.set-xy', slot: 'y' },
-  notevolumefactor: { setter: 'music.set-master-volume', slot: 'volume' },
+// The old "add" blocks can change a turtle value too: our key for each, by its old value block.
+const TURTLE_KEYS: Record<string, string> = {
+  color: 'color',
+  shade: 'shade',
+  grey: 'grey',
+  pensize: 'pen-size',
+  heading: 'heading',
+  x: 'x',
+  y: 'y',
 };
 
 // The old app names a new turtle "start", so that name is no name of its own.
@@ -64,41 +62,40 @@ function boxName(conversion: Conversion, box: OldBlock | undefined): PlainValue 
   return undefined;
 }
 
-function addToValue(conversion: Conversion, block: OldBlock, target: OldBlock, by: PlainValue) {
-  const found = lookUp(VALUE_SETTERS, target.name);
-  const valueBlockName = ruleFor(target.name)?.name;
-  if (found === undefined || valueBlockName === undefined) return undefined;
-  const id = ourId(block);
-  addBlock(conversion, `${id}v`, { name: valueBlockName });
-  addBlock(conversion, `${id}p`, {
-    name: 'logic.plus',
-    slots: { left: { block: `${id}v` }, right: by },
-  });
-  const slots: Record<string, PlainValue> = { [found.slot]: { block: `${id}p` } };
-  if (found.setter === 'turtle.set-xy') {
-    const other = found.slot === 'x' ? 'y' : 'x';
-    addBlock(conversion, `${id}o`, { name: `turtle.${other}` });
-    slots[other] = { block: `${id}o` };
-  }
-  addBlock(conversion, id, { name: found.setter, slots });
-  return id;
+// Our slots for an amount hold a number, so typed text like "5" and an exact "1/4" become one.
+function asNumber(amount: PlainValue): PlainValue {
+  const read = typeof amount === 'string' ? readFraction(amount) : undefined;
+  return read === undefined ? amount : fractionToNumber(read);
 }
 
-// The old "add 1", "subtract 1" and "add" change a box, or a turtle value, by an amount.
+function changeBlockFor(
+  conversion: Conversion,
+  target: OldBlock | undefined,
+  by: PlainValue,
+): ProjectBlock | undefined {
+  const name = boxName(conversion, target);
+  if (name !== undefined) return { name: 'logic.change-by', slots: { name, by } };
+  if (target === undefined) return undefined;
+  if (target.name === 'notevolumefactor') {
+    return { name: 'music.change-master-volume', slots: { by: asNumber(by) } };
+  }
+  const key = lookUp(TURTLE_KEYS, target.name);
+  if (key === undefined) return undefined;
+  return { name: 'turtle.change-value', slots: { key, by: asNumber(by) } };
+}
+
+// The old "add 1", "subtract 1" and "add" change a box, a turtle value or the volume by an amount.
 function changeBy(
   conversion: Conversion,
   block: OldBlock,
   by: PlainValue,
   nextDock: number | null,
-) {
+): Made {
   const target = findBlock(conversion, docksOf(block)[0] ?? null);
-  const name = boxName(conversion, target);
-  if (name !== undefined) {
-    addBlock(conversion, ourId(block), { name: 'logic.change-by', slots: { name, by } });
-    return { id: ourId(block), nextDock };
-  }
-  const id = target === undefined ? undefined : addToValue(conversion, block, target, by);
-  return id === undefined ? placeholder(conversion, block, true) : { id, nextDock };
+  const changeBlock = changeBlockFor(conversion, target, by);
+  if (changeBlock === undefined) return placeholder(conversion, block, true);
+  addBlock(conversion, ourId(block), changeBlock);
+  return { id: ourId(block), nextDock };
 }
 
 function addAmount(conversion: Conversion, block: OldBlock): Made {

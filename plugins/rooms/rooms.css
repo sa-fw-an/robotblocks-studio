@@ -1,0 +1,38 @@
+/* The Live room tool. Colours come only from the theme's CSS variables. */
+
+.rooms-form,
+.rooms-body {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.rooms-form p {
+  margin: 0;
+}
+
+.rooms-people {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rooms-person {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 2.75rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.rooms-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rooms-me {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}

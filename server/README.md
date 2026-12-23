@@ -29,7 +29,7 @@ The app keeps one connection open to the server at `GET /events`, an event strea
 
 - It follows the same CORS rules as every route.
 - It is one long call, so the rate limits do not count its pings.
-- One caller may hold at most 20 open at once (`MOST_OPEN_CONNECTIONS`), counted by `callerGroup`; the 21st gets 429. That is plenty for many tabs, and stops a broken page from piling them up. Each browser tab has its own connection.
+- One caller may hold at most 300 open at once (`MOST_OPEN_CONNECTIONS`), counted by `callerGroup`; the 301st gets 429. A school often shares one address, so that fits a few classes, and it still stops a broken page from piling them up. Each browser tab has its own connection.
 - A connection that closes, like a tab that shuts, is cleaned up at once.
 
 ## Settings
@@ -49,7 +49,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | File | What |
 |---|---|
 | `main.ts` | Reads the settings and starts listening. |
-| `config.ts` | Reads `PORT`, `HOST`, `ALLOWED_ORIGINS` and `TRUST_PROXY`, and keeps the rest for the features. |
+| `config.ts` | Reads `PORT`, `HOST`, `ALLOWED_ORIGINS` and `TRUST_PROXY`, and keeps the rest for the features. Reading a count from any of them (`readCount`). |
 | `start-server.ts` | Makes the Express app: CORS, finding the route, reading the body, answering, and mounting each router feature. |
 | `routes.ts` | The types of a route, a feature and a router feature, and `findHandler`. |
 | `json.ts` | Reading a JSON body and sending a JSON answer. Reading one field of it (`fieldOf`), and a text field, trimmed before its length is checked (`readTrimmedText`). |
@@ -57,6 +57,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `features.ts` | The list of every feature. |
 | `caller-group.ts` | The group a caller's address counts in: an IPv6 address by its /64, any other as itself. |
 | `rate-limit.ts` | Counts each caller's calls in a window of time, for routes anyone can call. A caller quiet for a whole window is forgotten. |
+| `rooms/` | The `rooms` feature's parts: several people editing one project together. |
 | `routes/` | One file for each feature, plus `health.ts` and `events.ts`, the connection the app keeps open. |
 | `ai/` | The `ai` feature's parts: asking any AI provider, what it knows about the app's blocks (`ai/data/`), and each AI tool's question. |
 | `git-planet/` | The `planet` feature's parts: sharing projects as GitHub repos. |
@@ -64,6 +65,10 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 ## Planet
 
 Planet shares projects: each one is a public repo in a GitHub organisation, with its save, a picture and its history of commits. Anyone can find, like, download, fork and report a project; only its owner, with the secret owner key it got when it was made, can change, publish or hide it. It is on when `GIT_PLANET=on`, and its routes are at `/api/github`. Until you switch it with `GITHUB_MODE=real` and the GitHub App settings, it uses a local stand-in for GitHub that keeps every repo in `server/data/git-planet/`, so nothing is published. How it works, its settings and routes: [git-planet/README.md](git-planet/README.md).
+
+## Live rooms
+
+Live rooms let several people edit one project together: the server puts everyone's steps in one order and sends them to everyone in the room. It is on when `ROOMS=on`, and its routes are at `/api/rooms`. Rooms live in memory only: nothing is written to disk, and a server that stops ends every room. Everyone in a room is trusted alike: a new copy of the whole project (`/snapshot`) is accepted from any member, and people who join later start from it. How it works, its limits and routes: [rooms/README.md](rooms/README.md).
 
 ## Add a server feature
 

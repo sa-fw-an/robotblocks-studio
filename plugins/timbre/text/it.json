@@ -2,6 +2,7 @@
   "title": "Timbro",
   "description": "Progetta il tuo strumento con un sintetizzatore, un inviluppo e dei filtri, poi suonalo con imposta strumento.",
   "templates": {
+    "timbre": "timbro",
     "weighted-partials": "parziali pesate"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "Dai forma al suono del tuo strumento",
     "useIt": "Suonalo con imposta strumento {name}.",
     "play": "Suona",
+    "stop": "Ferma",
     "synth": "Sintetizzatore",
     "kinds": {
       "oscillator": "Oscillatore",

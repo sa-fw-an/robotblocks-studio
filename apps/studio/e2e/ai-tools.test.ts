@@ -3,7 +3,8 @@ import type { Server } from 'node:http';
 import { expect, test } from '@playwright/test';
 import { workspaceBlocks } from './workspace-page';
 import { openAsk, startAiServer, startFakeProvider } from './ai-page';
-import { openSettingsSection, SILENT_SERVER } from './settings-page';
+import { fakeConnection, loseServer, SILENT_SERVER } from './server-page';
+import { openSettingsSection } from './settings-page';
 
 // One server on one port for the whole file.
 test.describe.configure({ mode: 'serial' });
@@ -122,8 +123,11 @@ test('the app keeps one connection to the server, and Settings shows it connecte
   expect(connections).toHaveLength(1);
 });
 
-test('Ask is off, and says why, when the server does not answer', async ({ page }) => {
+test('Ask is off, and says why, when the server goes away', async ({ page }) => {
+  await fakeConnection(page, ['ai']);
   const ask = await openAsk(page, 'Helper', SILENT_SERVER);
+
+  await loseServer(page);
 
   await expect(ask.getByRole('status')).toHaveText(/The server does not answer/);
   await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Why?');

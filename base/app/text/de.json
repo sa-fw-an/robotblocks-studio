@@ -743,6 +743,7 @@
     "errors": {
       "pluginBug": "In diesem Block ist etwas schiefgelaufen.",
       "tooDeep": "Zu viele Aktionen ineinander.",
+      "neverEnds": "Die Blöcke darin werden nie fertig.",
       "tooManyThreads": "Zu viele Blockstapel laufen gleichzeitig.",
       "missingPlugin": "Dieser Block braucht ein Plugin, das aus ist.",
       "needsNumber": "Hier muss eine Zahl hin, aber es kam {value}.",

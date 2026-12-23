@@ -2,6 +2,7 @@ import { expect } from '@playwright/test';
 import type { Locator, Page, Route } from '@playwright/test';
 import { openApp } from './app-page';
 import { chooseFromProjectMenu } from './project-menu-page';
+import { fakeConnection } from './server-page';
 import { setServerAddress, turnOnPlugins } from './settings-page';
 
 /** The server address the tests set. Nothing listens there: every call is answered by `fakePlanet`. */
@@ -48,25 +49,6 @@ function answerOf(route: Route, answers: Answers, calls: PlanetCall[]) {
   const answer = answers[path];
   if (answer === undefined) return route.fulfill({ status: 404, json: { error: 'Not found' } });
   return route.fulfill({ json: answer });
-}
-
-// The app's connection to the server is an EventSource. A route can't hold a stream open, so the page
-// gets a stand-in that says hello with Planet on and stays open. Call before the page opens.
-async function fakeConnection(page: Page, features: readonly string[]): Promise<void> {
-  await page.addInitScript((offered) => {
-    class OpenEventSource extends EventTarget {
-      constructor() {
-        super();
-        queueMicrotask(() => {
-          this.dispatchEvent(
-            new MessageEvent('hello', { data: JSON.stringify({ features: offered }) }),
-          );
-        });
-      }
-      close = (): void => undefined;
-    }
-    Object.assign(window, { EventSource: OpenEventSource });
-  }, features);
 }
 
 /** Answers the server's connection, its health and Planet's routes in the page, so no test ever reaches GitHub. Gives back every call. The server offers Planet unless `features` leaves it out. */

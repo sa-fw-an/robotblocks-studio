@@ -5,6 +5,7 @@ import { makeCollapseAllStep, makeExpandAllStep } from './collapse-steps';
 import { hideOrShowBlocks } from './hide-blocks';
 import { always, findBlockOf } from './menu-entry';
 import type { MenuEntry, MenuFor } from './menu-entry';
+import { showAllBlocks } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 import { focusSearch } from './view-keys';
 
@@ -30,9 +31,11 @@ function searchBlocks({ editor, openPalettes }: MenuFor): void {
   focusSearch(editor);
 }
 
+// The stacks move to the start of the workspace, which may be out of view, so the view goes with them.
 function tidyUp({ editor }: MenuFor): void {
   const project = editor.source.read();
   editor.source.apply(makeTidyStep(project, editor.layoutsFor(project)));
+  showAllBlocks(editor);
 }
 
 // Hidden when there is nothing to collapse or expand, as other items that don't apply are.

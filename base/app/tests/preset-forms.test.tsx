@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { afterEach, expect, test, vi } from 'vitest';
 import { BASE_ENGLISH, makeFindText, makeLanguageFiles, PluginsScreen } from '../src/index';
 import type { PresetActions } from '../src/index';
+import { WindowRoot } from '../src/window/WindowCover';
 
 afterEach(() => {
   cleanup();
@@ -28,24 +29,26 @@ function makeFakePresets(switched: string[]): PresetActions {
 function showPluginsPage() {
   const shown = { switchedPresets: [] as string[], settingsClosed: 0 };
   render(
-    <PluginsScreen
-      catalog={[]}
-      on={[]}
-      chosen={[]}
-      usedByProject={[]}
-      hiddenPlugins={new Set()}
-      findText={findText}
-      presets={[]}
-      chosenPreset=""
-      choosePreset={() => undefined}
-      turnOn={() => undefined}
-      turnOff={() => undefined}
-      resetToPreset={() => undefined}
-      presetFiles={makeFakePresets(shown.switchedPresets)}
-      sectionNames={[]}
-      openSection={() => undefined}
-      closeSettings={() => (shown.settingsClosed += 1)}
-    />,
+    <WindowRoot>
+      <PluginsScreen
+        catalog={[]}
+        on={[]}
+        chosen={[]}
+        usedByProject={[]}
+        hiddenPlugins={new Set()}
+        findText={findText}
+        presets={[]}
+        chosenPreset=""
+        choosePreset={() => undefined}
+        turnOn={() => undefined}
+        turnOff={() => undefined}
+        resetToPreset={() => undefined}
+        presetFiles={makeFakePresets(shown.switchedPresets)}
+        sectionNames={[]}
+        openSection={() => undefined}
+        closeSettings={() => (shown.settingsClosed += 1)}
+      />
+    </WindowRoot>,
   );
   return shown;
 }

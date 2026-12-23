@@ -45,6 +45,7 @@
     "sharp": "diyez",
     "pitch-as": "perde dönüştürücü",
     "midi": "MIDI",
+    "fifty-cents": "50 sent",
     "octave": "oktav",
     "unison": "aynı ses",
     "second": "ikili",
@@ -56,7 +57,9 @@
     "down-third": "aşağı üçlü",
     "down-sixth": "aşağı altılı",
     "define-mode": "modu tanımla",
-    "define-chord": "akoru tanımla"
+    "define-chord": "akoru tanımla",
+    "major-3": "büyük 3'lü",
+    "perfect-5": "tam 5'li"
   },
   "errors": {
     "notNoteValue": "Nota değeri 1/4 gibi bir sayı olmalı, ama '{value}' geldi.",
@@ -65,6 +68,7 @@
     "notPitch": "'{value}' bir perde değil. sol 4 ya da G4 gibi bir ad ve bir oktav dene.",
     "notInstrument": "'{value}' bir enstrüman değil.",
     "noAction": "'{name}' adında bir eylem yok.",
+    "needsTwoPitches": "Birinciden ikinciye ölçmek için içine iki perde koy.",
     "notTemperament": "'{value}' bu bloğun kullanabileceği bir mizaç değil. Özel bir mizaç için, özel mizaç ayarına 1/1 9/8 5/4 gibi oranlar yazman gerekir.",
     "notChoice": "'{value}' bu bloğun seçeneklerinden biri değil.",
     "noChord": "'{name}' adında bir akor yok. Önce akoru tanımla ile yap.",
@@ -305,6 +309,14 @@
     },
     "help": "Eylemin notalarının birlik nota cinsinden ne kadar sürdüğü, çalınmadan sayılır: bir 1/4 ve bir 1/8 nota 3/8 eder."
   },
+  "note-count-inside": {
+    "label": "içindeki nota sayısı",
+    "help": "İçindeki blokların kaç nota çaldığı, notalar çalınmadan sayılır. Suslar da sayılır."
+  },
+  "note-values-sum-inside": {
+    "label": "içindeki nota değerleri toplamı",
+    "help": "İçindeki notaların birlik nota cinsinden ne kadar sürdüğü, çalınmadan sayılır: bir 1/4 ve bir 1/8 nota 3/8 eder."
+  },
   "pitch": {
     "label": "perde",
     "slots": {
@@ -543,6 +555,11 @@
       "volume": "ses seviyesi"
     },
     "help": "Her sesin seviyesini 0 (sessiz) ile 100 (en yüksek) arasında ayarlar."
+  },
+  "change-master-volume": {
+    "label": "ana ses seviyesini değiştir",
+    "slots": { "by": "kadar" },
+    "help": "Bu sayıyı ana ses seviyesine ekler; seviye 0 ile 100 arasında kalır. Çıkarmak için eksi bir sayı kullan."
   },
   "multiply-note-value": {
     "label": "nota değerini çarp",
@@ -912,7 +929,7 @@
     "slots": {
       "interval": "aralık"
     },
-    "help": "Bir aralığın büyüklüğünü iki katına çıkarır."
+    "help": "Adı olan artık bir aralığı çift artık yapar, yarım ton genişletir; eksik bir aralığı çift eksik yapar, yarım ton daraltır. Başka her aralığı veya sayıyı iki katına çıkarır."
   },
   "set-temperament": {
     "label": "mizaç ayarla",
@@ -971,6 +988,14 @@
       "to": "bitiş"
     },
     "help": "Birinci perdeden ikinciye dizide kaç adım olduğu."
+  },
+  "measure-semitones-inside": {
+    "label": "içindeki yarım tonlar",
+    "help": "İçindeki birinci perdeden ikinciye kaç yarım ton olduğu. İçindeki hiçbir şey çalınmaz."
+  },
+  "measure-scalar-inside": {
+    "label": "içindeki dizi adımları",
+    "help": "İçindeki birinci perdeden ikinciye dizide kaç adım olduğu. İçindeki hiçbir şey çalınmaz."
   },
   "temperament-length": {
     "label": "mizaç uzunluğu",

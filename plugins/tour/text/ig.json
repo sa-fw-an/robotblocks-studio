@@ -116,6 +116,12 @@
     "reflection": "Ntụgharị uche",
     "askModes": "Ụdị",
     "askStatus": "Ihe ọ bụla Jụọ tinyere bụ otu nzọụkwụ. Wepu na-eweghachi ya.",
+    "room": "Ụlọ ndụ",
+    "roomAbout": "Gbanweenụ ọrụ a ọnụ",
+    "copyLink": "Detuo njikọ",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Onye ọ bụla na-ahụ mgbanwe gị ka ị na-eme ha.",
     "general": "Izugbe",
     "look": "Ọdịdị na nha",
     "plugins": "Ngọngọ na ngwaọrụ",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planet",
       "text": "Planet na-ekesa ọrụ gị ma na-achọta ihe ndị ọzọ kesara. Mepee ya site na Ụlọ, ma ọ bụ site na ndepụta ngwaọrụ."
+    },
+    "room": {
+      "title": "Ụlọ ndụ",
+      "text": "Gbanwee otu ọrụ gị na ndị enyi gị n'otu oge. Mee ụlọ, wee zigara ha njikọ ya."
     },
     "lessons": {
       "title": "Ihe ọmụmụ",

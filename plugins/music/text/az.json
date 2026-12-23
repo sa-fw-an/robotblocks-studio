@@ -45,6 +45,7 @@
     "sharp": "diyez",
     "pitch-as": "səsin yüksəkliyi çeviricisi",
     "midi": "MIDI",
+    "fifty-cents": "50 sent",
     "octave": "oktava",
     "unison": "prima",
     "second": "sekunda",
@@ -56,7 +57,9 @@
     "down-third": "aşağı tersiya",
     "down-sixth": "aşağı seksta",
     "define-mode": "ladı müəyyən et",
-    "define-chord": "akkord müəyyən et"
+    "define-chord": "akkord müəyyən et",
+    "major-3": "böyük 3",
+    "perfect-5": "xalis 5"
   },
   "errors": {
     "notNoteValue": "Nota dəyəri ədəd olmalıdır, məsələn 1/4, amma '{value}' gəldi.",
@@ -65,6 +68,7 @@
     "notPitch": "'{value}' səsin yüksəkliyi deyil. Ad və oktava yaz, məsələn sol 4 və ya G4.",
     "notInstrument": "'{value}' musiqi aləti deyil.",
     "noAction": "'{name}' adlı əməliyyat yoxdur.",
+    "needsTwoPitches": "Birincidən ikinciyə qədər ölçmək üçün içəriyə iki səs yüksəkliyi qoy.",
     "notTemperament": "'{value}' bu blokun istifadə edə biləcəyi temperasiya deyil. Fərdi temperasiya üçün fərdi temperasiya ayarında 1/1 9/8 5/4 kimi nisbətlər lazımdır.",
     "notChoice": "'{value}' bu blokun seçimlərindən biri deyil.",
     "noChord": "'{name}' adlı akkord yoxdur. Əvvəlcə onu akkord müəyyən et ilə yarat.",
@@ -305,6 +309,14 @@
     },
     "help": "Əməliyyatın notalarının bütöv notalarla nə qədər davam etdiyi, çalınmadan hesablanır: 1/4 və 1/8 nota 3/8 verir."
   },
+  "note-count-inside": {
+    "label": "içəridəki notaların sayı",
+    "help": "İçəridəki blokların neçə nota çaldığı, notalar çalınmadan sayılır. Fasilələr də sayılır."
+  },
+  "note-values-sum-inside": {
+    "label": "içəridəki nota dəyərlərinin cəmi",
+    "help": "İçəridəki notaların bütöv notalarla nə qədər davam etdiyi, çalınmadan hesablanır: 1/4 və 1/8 nota 3/8 verir."
+  },
   "pitch": {
     "label": "səsin yüksəkliyi",
     "slots": {
@@ -543,6 +555,11 @@
       "volume": "səsin guruluğu"
     },
     "help": "Bütün səslərin guruluğunu təyin edir, 0-dan (səssiz) 100-ə (ən gur) qədər."
+  },
+  "change-master-volume": {
+    "label": "ümumi guruluğu dəyiş",
+    "slots": { "by": "bu qədər" },
+    "help": "Bu ədədi ümumi guruluğa əlavə edir, o isə 0 ilə 100 arasında qalır. Çıxmaq üçün mənfi ədəd istifadə et."
   },
   "multiply-note-value": {
     "label": "nota dəyərini vur",
@@ -912,7 +929,7 @@
     "slots": {
       "interval": "interval"
     },
-    "help": "İntervalın ölçüsünü iki dəfə artırır."
+    "help": "Adı olan artırılmış intervalı ikiqat artırılmış edir, bir yarımton genişləndirir, əskildilmiş intervalı isə ikiqat əskildilmiş edir, bir yarımton daraldır. Başqa hər intervalı və ya ədədi ikiqat artırır."
   },
   "set-temperament": {
     "label": "temperasiyanı təyin et",
@@ -971,6 +988,14 @@
       "to": "son"
     },
     "help": "Birinci səsdən ikinciyə qədər qammanın neçə pilləsi olduğu."
+  },
+  "measure-semitones-inside": {
+    "label": "içəridəki yarımtonlar",
+    "help": "İçəridəki birinci səsdən ikinciyə qədər neçə yarımton olduğu. İçəridəki heç nə çalınmır."
+  },
+  "measure-scalar-inside": {
+    "label": "içəridəki qamma pillələri",
+    "help": "İçəridəki birinci səsdən ikinciyə qədər qammanın neçə pilləsi olduğu. İçəridəki heç nə çalınmır."
   },
   "temperament-length": {
     "label": "temperasiyanın uzunluğu",

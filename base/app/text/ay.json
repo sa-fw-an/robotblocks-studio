@@ -733,6 +733,7 @@
     "errors": {
       "pluginBug": "Aka bloque manqhan kunas jan walt'iwa.",
       "tooDeep": "Sinti walja lurawinakaw maynit maynin manqhapanki.",
+      "neverEnds": "Manqhankir bloquenakax janiw tukuskiti.",
       "tooManyThreads": "Sinti walja tamanakaw mä kutin sarantaski.",
       "missingPlugin": "Aka bloquex mä plugin muni, ukax jiwt'atawa.",
       "needsNumber": "Akax mä jakhu muni, ukampis {value} katuqi.",

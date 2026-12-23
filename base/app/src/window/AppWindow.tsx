@@ -33,6 +33,7 @@ import { usePhoneView } from './use-phone-view';
 import { useShownBlocks } from './use-shown-blocks';
 import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
+import { WindowRoot } from './WindowCover';
 import { WindowMiddle } from './WindowMiddle';
 import type { AppWindowProps } from './app-window-props';
 import '../dropdown.css';
@@ -67,7 +68,7 @@ function useBaseSettings(props: AppWindowProps): BaseSettingValues {
 
 // The window's settings, page-wide keys, file drops and drawing frames, which every layout has.
 // The keys and drops open files, so the questions that opening asks are drawn here too.
-function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWindowProps) {
+function useWindowSetup(partsRef: RefObject<HTMLDivElement | null>, props: AppWindowProps) {
   const settings = useBaseSettings(props);
   const files = useFileActions({
     ...props,
@@ -81,7 +82,7 @@ function useWindowSetup(rootRef: RefObject<HTMLDivElement | null>, props: AppWin
       blocksPicture: props.blocksPicture,
     });
   });
-  useWindowKeys(rootRef, {
+  useWindowKeys(partsRef, {
     ...props,
     files,
     exportWith: (exporter) => {
@@ -261,17 +262,17 @@ function drawMiddle(props: AppWindowProps, parts: PieceParts, middle: MiddlePart
 /** The whole window: its nine named spaces, filled by the base, the editor and the plugins' pieces. */
 export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
-  const rootRef = useRef<HTMLDivElement>(null);
+  const partsRef = useRef<HTMLDivElement>(null);
   const isPhone = useLayoutSize() === 'phone';
   const phone = usePhoneWithShownBlocks(props);
-  const { settings, fileDialogs, fileDrop } = useWindowSetup(rootRef, props);
+  const { settings, fileDialogs, fileDrop } = useWindowSetup(partsRef, props);
   const parts: PieceParts = { kernel, findText };
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
   const statusBar = drawStatusBar(props, parts, phone.choose);
   const home = useHome(props);
   const settingsDoor = useSettingsDoor(props.toolStore);
   return (
-    <div ref={rootRef} className="rbs-window" {...phoneAttributes(isPhone, phone)} {...fileDrop}>
+    <WindowRoot partsRef={partsRef} {...phoneAttributes(isPhone, phone)} {...fileDrop}>
       <SkipLinks findText={findText} hasStage={hasStage} />
       <PageTitle project={props.project} findText={findText} />
       {props.notices}
@@ -291,6 +292,6 @@ export function AppWindow(props: AppWindowProps): ReactNode {
       )}
       {fileDialogs}
       {home.home}
-    </div>
+    </WindowRoot>
   );
 }

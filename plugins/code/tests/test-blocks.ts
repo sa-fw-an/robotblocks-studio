@@ -86,6 +86,14 @@ const TURTLE: BlockDefinition[] = [
 
 const MUSIC: BlockDefinition[] = [
   holder('note', { value: { type: 'music.note-value', default: '1/4' } }, ['do']),
+  {
+    name: 'note-count-inside',
+    palette: PALETTE,
+    shape: 'value',
+    gives: 'number',
+    mouths: ['do'],
+    run: () => 0,
+  },
   command('pitch', { pitch: { type: 'music.pitch', default: { name: 'sol', octave: 4 } } }),
 ];
 

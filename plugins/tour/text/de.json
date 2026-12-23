@@ -116,6 +116,12 @@
     "reflection": "Rückblick",
     "askModes": "Modi",
     "askStatus": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
+    "room": "Live-Raum",
+    "roomAbout": "Dieses Projekt gemeinsam bearbeiten",
+    "copyLink": "Link kopieren",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Alle sehen deine Änderungen sofort.",
     "general": "Allgemein",
     "look": "Aussehen und Größe",
     "plugins": "Blöcke und Werkzeuge",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planet",
       "text": "Planet teilt deine Projekte und findet, was andere teilen. Öffne ihn von der Startseite oder aus der Liste der Werkzeuge."
+    },
+    "room": {
+      "title": "Live-Raum",
+      "text": "Bearbeite ein Projekt gleichzeitig mit Freunden. Mach einen Raum und schick ihnen dann den Link."
     },
     "lessons": {
       "title": "Lektionen",

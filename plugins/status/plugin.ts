@@ -8,6 +8,6 @@ export default {
   description: 'status.description',
   icon: 'table',
   needs: ['tools'],
-  optionalNeeds: ['music'],
+  optionalNeeds: ['logic', 'music'],
   group: 'tools',
 } satisfies PluginInfo;

@@ -1,6 +1,9 @@
 {
   "title": "Status",
   "description": "Eine Live-Tabelle mit den Werten jeder Schildkröte, wie ihrem Tempo und ihrer letzten Tonhöhe, während das Programm läuft.",
+  "templates": {
+    "status": "Status"
+  },
   "status": {
     "label": "Status",
     "help": "Klicke, um das Werkzeug Status zu öffnen: eine Live-Tabelle mit den Werten jeder Schildkröte, während das Programm läuft. Leg Ausgabe-Blöcke hinein, jeder mit einem Wert wie x oder einer Variablen, um die Spalten zu wählen."

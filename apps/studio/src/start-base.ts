@@ -16,6 +16,7 @@ import { createProgram, makeEmptyProject } from '@rbs/program';
 import type { Program, ProgramSetup } from '@rbs/program';
 import studioPackage from '../package.json' with { type: 'json' };
 import { readJoinedSetting } from './joined-settings';
+import { makeProgramSetup, makeRunParts } from './kernel-parts';
 import { chosenServerAddress } from './server-address';
 
 /** The app's own version, written into every project it saves and shown in Help ▸ About. */
@@ -82,7 +83,7 @@ type Runner = Pick<BaseParts['tools'], 'play' | 'stop' | 'step' | 'resume'> & {
 };
 
 /** The parts of browser storage that plugins reach through `api.files`. */
-type StorageParts = Pick<BaseParts['files'], 'saveFile' | 'readFile'>;
+type StorageParts = Pick<BaseParts['files'], 'saveFile' | 'readFile' | 'openAsNew'>;
 type WindowParts = Pick<BaseParts['files'], 'openProject' | 'blocksPicture'>;
 
 /** Every layer of the base, wired together. Copy and paste use the Program's setup too. */
@@ -203,6 +204,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       saveFile: () => joined(late.storage).saveFile(),
       readFile: (bytes) => joined(late.storage).readFile(bytes),
       openProject: (file) => openOnceDrawn(late, file),
+      openAsNew: (projectText) => joined(late.storage).openAsNew(projectText),
       blocksPicture: (project) => joined(late.window).blocksPicture(project),
     },
     readSetting: (fullName, setting) =>
@@ -218,6 +220,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       ...(setup.serverConnection ?? makeServerConnector()),
     },
     program: makeForwardingProgram(late),
+    sharing: { start: (options) => joined(late.program).share(options) },
     engine: makeForwardingEngine(late),
     time: makeForwardingTime(late),
   };
@@ -235,34 +238,6 @@ function makeForwardingTime(late: LateParts): BaseParts['time'] {
     bookVisual: (runTime, show) => {
       joined(late.engine).time.bookVisual(runTime, show);
     },
-  };
-}
-
-function makeProgramSetup(kernel: Kernel): ProgramSetup {
-  return {
-    plugins: kernel.plugins.map(({ info, contents }) => ({
-      name: info.name,
-      version: info.version,
-      upgrades: contents.upgrades ?? [],
-      adjustIncoming: contents.adjustIncoming,
-    })),
-    findBlock: (fullName) => kernel.registry.blocks.get(fullName),
-    send: (name, data) => {
-      kernel.messages.send(name, data);
-    },
-  };
-}
-
-/** The parts a run needs from the Kernel and the Program, for live and headless runs. */
-function makeRunParts(kernel: Kernel, program: Program): RunParts {
-  return {
-    plugins: kernel.plugins.map(({ info, contents }) => ({
-      name: info.name,
-      contents,
-      optionalNeeds: info.optionalNeeds,
-    })),
-    readProject: () => program.read(),
-    apiFor: (plugin) => kernel.apiFor(plugin),
   };
 }
 

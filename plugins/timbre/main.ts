@@ -1,6 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
 import { forgetAddedDesigns, registerDesigns, registerWorkedOutDesigns } from './register-designs';
+import { STARTING_NOTES } from './starting-notes';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 import { TimbreTool } from './tools/timbre-tool';
 import { adjustIncoming } from './incoming';
@@ -12,6 +13,12 @@ const SOFTER_AND_SOFTER = [1, 0.2, 0.01];
 export default definePlugin({
   blocks: Object.values(TIMBRE_BLOCKS),
   templates: [
+    {
+      name: 'timbre',
+      palette: 'tools.tools',
+      block: { name: 'timbre.timbre', inside: { do: STARTING_NOTES } },
+      insteadOf: 'timbre.timbre',
+    },
     {
       name: 'weighted-partials',
       palette: 'music.tone',

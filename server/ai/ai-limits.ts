@@ -1,4 +1,5 @@
 import { callerGroup } from '../caller-group.ts';
+import { readCount } from '../config.ts';
 import type { Environment } from '../config.ts';
 import { makeRateLimit } from '../rate-limit.ts';
 
@@ -15,15 +16,6 @@ export type CheckLimit = (callerAddress: string) => LimitProblem | undefined;
 // to be any page, so these counts are what stop one from using up the day for every learner.
 const DEFAULT_LIMITS: AiLimits = { perMinute: 10, perCallerDaily: 100, dailyTotal: 500 };
 const MINUTE_MS = 60_000;
-
-function readCount(text: string | undefined, name: string, fallback: number): number {
-  if (text === undefined || text.trim() === '') return fallback;
-  const count = Number(text);
-  if (!Number.isInteger(count) || count < 1) {
-    throw new Error(`${name} must be a whole number above 0, not "${text}"`);
-  }
-  return count;
-}
 
 /** The limits from AI_PER_MINUTE, AI_PER_CALLER_DAILY and AI_DAILY_TOTAL, with a default for each left out. */
 export function readAiLimits(environment: Environment): AiLimits {

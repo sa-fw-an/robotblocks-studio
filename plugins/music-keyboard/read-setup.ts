@@ -1,9 +1,12 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { fractionToNumber, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
+import { isTempo } from './tempo-limits';
 import { keyId } from './tool-keys';
 import type { ToolKey } from './tool-keys';
+
+const QUARTERS_PER_WHOLE_NOTE = 4;
 
 // A pitch slot saves `{ name, octave }`, like `{ name: 'sol', octave: 4 }`; a plugged block reads as no key.
 function semitoneOfPitch(slot: ProjectSlotValue | undefined, pitches: MusicPitchesService) {
@@ -48,6 +51,18 @@ export function readInstrument(setup: readonly FoundBlock[]): string | undefined
     if (block.name === 'music.set-instrument' && typeof instrument === 'string') return instrument;
   }
   return undefined;
+}
+
+/** The tempo of the first `set-tempo` in the tool block's mouth, in quarter notes a minute; undefined when there is none, or a plugged block gives it. */
+export function readTempo(setup: readonly FoundBlock[]): number | undefined {
+  const slots = setup.find(({ block }) => block.name === 'music.set-tempo')?.block.slots;
+  const { bpm, 'beat-value': beatValue = '1/4' } = slots ?? {};
+  if (typeof bpm !== 'number') return undefined;
+  if (typeof beatValue !== 'string' && typeof beatValue !== 'number') return undefined;
+  const beat = readFraction(String(beatValue));
+  if (beat === undefined) return undefined;
+  const tempo = bpm * fractionToNumber(beat) * QUARTERS_PER_WHOLE_NOTE;
+  return isTempo(tempo) ? tempo : undefined;
 }
 
 /** The keys the pitch, hertz and drum blocks in the tool block's mouth ask for: piano keys low to high, then drums, then hertz keys low to high. Each key shows once. */

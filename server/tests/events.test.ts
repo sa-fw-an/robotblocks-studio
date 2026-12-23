@@ -85,6 +85,14 @@ test('an allowed app page may read the stream', async () => {
   expect(response.headers.get('access-control-allow-origin')).toBe('http://app.test');
 });
 
+test('a few classes behind one address can all keep a connection open', async () => {
+  const address = await startOnFreePort({});
+
+  const responses = await Promise.all(Array.from({ length: 100 }, () => openEvents(address)));
+
+  expect(responses.filter((response) => response.status !== 200)).toEqual([]);
+});
+
 test('one caller may hold only so many connections open at once', async () => {
   const address = await startOnFreePort({});
   for (let count = 0; count < MOST_OPEN_CONNECTIONS; count += 1) {

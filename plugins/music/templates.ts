@@ -127,6 +127,12 @@ const PITCH: TemplateDefinition[] = [
     palette: 'pitch',
     block: { name: 'music.transpose', slots: { semitones: 12 } },
   },
+  // 50 cents is half a semitone, a quarter tone.
+  {
+    name: 'fifty-cents',
+    palette: 'pitch',
+    block: { name: 'music.transpose', slots: { semitones: 0.5 } },
+  },
   scalarStepsOf('unison', 0),
   scalarStepsOf('second', 1),
   scalarStepsOf('third', 2),
@@ -138,6 +144,16 @@ const PITCH: TemplateDefinition[] = [
   scalarStepsOf('down-sixth', -5),
 ];
 
+// A named interval plugged in, so the block says its name and another can be picked.
+function namedIntervalOf(interval: string): TemplateDefinition {
+  const plugged = { semitones: { name: 'music.interval-name', slots: { interval } } };
+  return {
+    name: interval,
+    palette: 'intervals',
+    block: { name: 'music.semitone-interval', plugged },
+  };
+}
+
 const MAJOR_SCALE_NUMBERS = [0, 2, 4, 5, 7, 9, 11];
 
 // Two fourths above the root, a chord the chord block's list doesn't have.
@@ -145,6 +161,8 @@ const FOURTHS_CHORD = [0, 5, 10];
 
 // The intervals palette: define mode starts with the major scale as pitch numbers, and define chord with a chord of fourths.
 const INTERVALS: TemplateDefinition[] = [
+  namedIntervalOf('major-3'),
+  namedIntervalOf('perfect-5'),
   {
     name: 'define-mode',
     palette: 'intervals',

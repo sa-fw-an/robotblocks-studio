@@ -1,6 +1,9 @@
 {
   "title": "Timbre",
   "description": "Ejapo nde tembiporu peteĩ sintetizador, peteĩ envolvente ha filtro-gui, upéi embopu emoĩ tembiporu ndive.",
+  "templates": {
+    "timbre": "timbre"
+  },
   "timbre": {
     "label": "timbre",
     "slots": {
@@ -86,6 +89,7 @@
     "line": "Ejapo nde tembiporu pu",
     "useIt": "Embopu emoĩ tembiporu {name} reheve.",
     "play": "Embopu",
+    "stop": "Joko",
     "synth": "Sintetizador",
     "kinds": {
       "oscillator": "Oscilador",

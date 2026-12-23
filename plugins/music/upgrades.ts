@@ -1,5 +1,13 @@
 import { findParentLink, pluggedBlockId } from '@rbs/plugin-api';
-import type { BlockId, Project, ProjectSlotValue, Stack, UpgradeStep } from '@rbs/plugin-api';
+import type {
+  BlockId,
+  Project,
+  ProjectBlock,
+  ProjectSlotValue,
+  Stack,
+  UpgradeStep,
+} from '@rbs/plugin-api';
+import { INTERVAL_SEMITONES } from './interval-semitones';
 
 // The old tuplet's defaults: 3 notes in the time of 2.
 const OLD_TUPLET_NOTES = 3;
@@ -60,5 +68,30 @@ function upgradeOldTuplets(project: Project): void {
   }
 }
 
+// The semitones of an augmented or diminished interval name block; undefined for any other block.
+function changedSemitones(block: ProjectBlock | undefined): number | undefined {
+  const name = block?.slots?.interval;
+  if (block?.name !== 'music.interval-name' || typeof name !== 'string') return undefined;
+  return /^(augmented|diminished)-/.test(name) ? INTERVAL_SEMITONES[name] : undefined;
+}
+
+// Before version 3 a doubly doubled an augmented or diminished interval name too. Its semitones as a plain
+// number, in place of the name, are still doubled, so the project sounds the same.
+function keepOldDoubly(project: Project): void {
+  const replaced = new Set<BlockId>();
+  for (const block of Object.values(project.blocks)) {
+    const id = block.name === 'music.doubly' ? pluggedBlockId(block.slots?.interval) : undefined;
+    const semitones = id === undefined ? undefined : changedSemitones(project.blocks[id]);
+    if (id === undefined || semitones === undefined) continue;
+    block.slots = { ...block.slots, interval: semitones };
+    replaced.add(id);
+  }
+  const kept = Object.entries(project.blocks).filter(([id]) => !replaced.has(id));
+  project.blocks = Object.fromEntries(kept);
+}
+
 /** Music's upgrade steps, each tagged with the version it upgrades to. */
-export const upgrades: UpgradeStep[] = [{ to: 2, run: upgradeOldTuplets }];
+export const upgrades: UpgradeStep[] = [
+  { to: 2, run: upgradeOldTuplets },
+  { to: 3, run: keepOldDoubly },
+];

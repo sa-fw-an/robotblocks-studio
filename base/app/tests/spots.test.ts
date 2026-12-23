@@ -207,3 +207,54 @@ test('an empty slot still takes a value block', async () => {
 
   expect(spots).toContainEqual({ kind: 'slot', block: 'r1', slot: 'times' });
 });
+
+test('a command goes into the mouth of a Value in a slot, but never above or below the Value', async () => {
+  const { registry } = await startToys();
+  const counting = makeToyProject(
+    {
+      sa: { name: 'toy.say', slots: { words: { block: 'co' } } },
+      co: { name: 'toy.count-inside', inside: { do: 'st' } },
+      st: { name: 'toy.step', slots: { far: 1 } },
+      b1: { name: 'toy.step', slots: { far: 2 } },
+    },
+    [
+      { top: 'sa', x: 0, y: 0 },
+      { top: 'b1', x: 300, y: 0 },
+    ],
+  );
+
+  const spots = findSpots(
+    counting,
+    registry,
+    { kind: 'existing', block: 'b1', justThis: false },
+    HERE,
+  );
+
+  expect(spots).toContainEqual({ kind: 'mouth', block: 'co', mouth: 'do' });
+  expect(spots).toContainEqual({ kind: 'next', block: 'st' });
+  expect(spots).not.toContainEqual({ kind: 'next', block: 'co' });
+  expect(spots).not.toContainEqual({ kind: 'aboveStack', top: 'co' });
+});
+
+test('a command goes into the mouth of a Value that lies on its own', async () => {
+  const { registry } = await startToys();
+  const loose = makeToyProject(
+    { co: { name: 'toy.count-inside' }, b1: { name: 'toy.step', slots: { far: 2 } } },
+    [
+      { top: 'co', x: 0, y: 0 },
+      { top: 'b1', x: 300, y: 0 },
+    ],
+  );
+
+  const spots = findSpots(
+    loose,
+    registry,
+    { kind: 'existing', block: 'b1', justThis: false },
+    HERE,
+  );
+
+  expect(spots).toEqual([
+    { kind: 'mouth', block: 'co', mouth: 'do' },
+    { kind: 'newStack', x: 500, y: 500 },
+  ]);
+});

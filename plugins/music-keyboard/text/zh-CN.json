@@ -1,6 +1,10 @@
 {
   "title": "音乐键盘",
   "description": "在钢琴键、电脑键盘或 MIDI 键盘上演奏音符，并把它们录成音符积木。",
+  "templates": {
+    "music-keyboard": "音乐键盘",
+    "chromatic-keyboard": "半音阶键盘"
+  },
   "music-keyboard": {
     "label": "音乐键盘",
     "help": "点击打开音乐键盘：演奏音符，并把它们录成音符积木。"

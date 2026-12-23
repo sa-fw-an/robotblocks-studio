@@ -260,5 +260,19 @@
       "font": "letra laya"
     },
     "help": "Tortugapa huk chaninta kichananwan tikran, chay kichanapaq churay bloque hina."
+  },
+  "change-value": {
+    "label": "tortugapa chaninta t’ikray",
+    "slots": { "key": "kichana", "by": "kaywan" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "mayman",
+      "color": "llimp’i",
+      "shade": "llanthu",
+      "grey": "uqi",
+      "pen-size": "qillqanapa sayaynin"
+    },
+    "help": "Kay yupayta tortugapa huk chaninman kichananwan yapan, qillqanapa sayaynin hina. Pisi yupayta llamk’achiy qichunaykipaq."
   }
 }

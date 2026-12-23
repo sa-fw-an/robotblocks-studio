@@ -116,6 +116,12 @@
     "reflection": "回顾",
     "askModes": "模式",
     "askStatus": "“提问”放进来的任何东西都算一步。撤销就能还原。",
+    "room": "实时房间",
+    "roomAbout": "一起修改这个项目",
+    "copyLink": "复制链接",
+    "firstPerson": "安娜",
+    "secondPerson": "本",
+    "roomStatus": "你的修改大家马上就能看到。",
     "general": "常规",
     "look": "外观和大小",
     "plugins": "积木和工具",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "星球",
       "text": "在“星球”上可以分享你的项目，也能找到别人分享的项目。可以从主页或者工具列表里打开它。"
+    },
+    "room": {
+      "title": "实时房间",
+      "text": "和朋友同时修改同一个项目。创建一个房间，然后把链接发给他们。"
     },
     "lessons": {
       "title": "课程",
