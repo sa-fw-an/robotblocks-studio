@@ -42,12 +42,15 @@ export async function forkWithHistory(
   projectName: string,
 ): Promise<ForkWithHistory> {
   const host = getGitHost();
-  const repoName = `${shortName(originalRepo)}-fork-${randomUUID()}`;
+  const newName = `${shortName(originalRepo)}-fork-${randomUUID()}`;
   const folder = mkdtempSync(join(tmpdir(), 'planet-fork-'));
   try {
     // Every project repo is public, so cloning needs no token.
     await runGit(['clone', '--', host.cloneUrl(originalRepo), folder]);
-    await host.createRepo(repoName, `Fork with history of ${originalRepo}`);
+    const { name: repoName } = await host.createRepo(
+      newName,
+      `Fork with history of ${originalRepo}`,
+    );
     return await orUndoRepo(repoName, async () => {
       const oldMeta = readJsonFile(join(folder, 'metaData.json'), { theme: 'default' });
       const meta = makeForkMeta(host.repoUrl(originalRepo), oldMeta, projectName);

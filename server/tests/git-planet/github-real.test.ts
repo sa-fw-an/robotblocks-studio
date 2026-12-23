@@ -124,6 +124,34 @@ test('an offer whose branch is gone already can still be closed', async () => {
   await expect(githubReal.closePull('liked', 1)).resolves.toBeUndefined();
 });
 
+test('a new repo has no wiki, projects or issues, and keeps inside the limits of GitHub', async () => {
+  const ending = '-0c4f3f1e-59a5-4a39-8a5e-0d8a1f6c2b11';
+
+  const { name } = await githubReal.createRepo(
+    `fork-${'n'.repeat(100)}${ending}`,
+    `Two\nlines ${'d'.repeat(900)}`,
+  );
+  await githubReal.setTopics(
+    name,
+    Array.from({ length: 30 }, (_item, index) => `tag-${index}`),
+  );
+
+  expect(name).toHaveLength(100);
+  expect(name.endsWith(ending)).toBe(true);
+  const [created, topics] = github.request.mock.calls.map((call): unknown => call[1]);
+  expect(created).toMatchObject({ has_wiki: false, has_projects: false, has_issues: false });
+  expect(fieldOf(created, 'description')).toMatch(/^Two lines d{340}$/);
+  expect(fieldOf(topics, 'names')).toHaveLength(20);
+});
+
+test('an @name in a report calls nobody', async () => {
+  const report = { title: 'Report', body: 'ask @someone', labels: [], about: 'song', sentBy: '' };
+
+  await githubReal.createIssue('reports', report);
+
+  expect(fieldOf(github.createIssue.mock.calls[0]?.[0], 'body')).toBe('ask @\u200bsomeone');
+});
+
 test.each([
   '/getProjectData?repoName=song',
   '/getProjectDataAtCommit?repoName=song&sha=abc',
