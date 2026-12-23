@@ -2,7 +2,7 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { ProjectBlock } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
-import type { Pitch } from './write-blocks';
+import type { Pitch, Row } from './write-blocks';
 
 // A pitch slot saves `{ name, octave }`; a plugged block gives no row.
 function pitchOf(block: ProjectBlock): Pitch | undefined {
@@ -14,8 +14,8 @@ function pitchOf(block: ProjectBlock): Pitch | undefined {
   return { name, octave };
 }
 
-/** A row for each pitch block in the tool block's mouth, highest at the top, each pitch once. Empty when there are none. */
-export function readSetupRows(setup: readonly FoundBlock[], pitches: MusicPitchesService): Pitch[] {
+// A row for each pitch, highest at the top, each pitch once.
+function readPitchRows(setup: readonly FoundBlock[], pitches: MusicPitchesService): Pitch[] {
   const rows: { pitch: Pitch; semitones: number }[] = [];
   for (const { block } of setup) {
     const pitch = pitchOf(block);
@@ -27,4 +27,18 @@ export function readSetupRows(setup: readonly FoundBlock[], pitches: MusicPitche
   return rows
     .toSorted((first, second) => second.semitones - first.semitones)
     .map((row) => row.pitch);
+}
+
+// A row for each drum, in the order of their blocks, each drum once. A plugged block gives no row.
+function readDrumRows(setup: readonly FoundBlock[]): Row[] {
+  const drums = setup
+    .filter(({ block }) => block.name === 'drums.play-drum')
+    .map(({ block }) => block.slots?.drum)
+    .filter((drum) => typeof drum === 'string');
+  return [...new Set(drums)].map((drum) => ({ drum }));
+}
+
+/** The rows the pitch and drum blocks in the tool block's mouth ask for: pitches with the highest at the top, then drums. Empty when there are none. */
+export function readSetupRows(setup: readonly FoundBlock[], pitches: MusicPitchesService): Row[] {
+  return [...readPitchRows(setup, pitches), ...readDrumRows(setup)];
 }

@@ -9,7 +9,8 @@ notes on a grid, to fix by hand, hear and keep as an action.
 |---|---|
 | Tools (`tools.tools`) | `lego-scanner` (Start, trigger `tool`): a click opens the LEGO scanner |
 
-The `music.pitch` blocks in the block's mouth are the grid's rows (see below). The tools list opens it too.
+The `music.pitch` and `drums.play-drum` blocks in the block's mouth are the grid's rows (see below). The
+palette gives the block ready-made: do to sol 4 and a kick drum. The tools list opens it too.
 
 ## The tool
 
@@ -31,9 +32,9 @@ The `music.pitch` blocks in the block's mouth are the grid's rows (see below). T
   new picture from a file starts at 100%.
 - **Save as .png file** saves a picture of the grid: the row names, the picture as zoomed, and the
   on cells in the accent colour, drawn in the theme's colours, as `bricks.png`.
-- **The grid** lies over the picture. With `music.pitch` blocks in the tool block's mouth, it has
-  one row for each pitch there, each pitch once, the highest at the top; a pitch slot with a block
-  plugged in gives no row. Without them, or opened from the tools list, its 8 rows are the notes
+- **The grid** lies over the picture. With `music.pitch` or `drums.play-drum` blocks in the tool
+  block's mouth, it has one row for each pitch there, the highest at the top, then one for each drum,
+  each once; a slot with a block plugged in gives no row. Without them, or opened from the tools list, its 8 rows are the notes
   of the project's key and mode, from the tonic in octave 4 up to the tonic an octave higher. Each column is
   one 1/8 note. **Columns** chips set 8, 16 (to start) or 32. With a picture the grid is scanned
   again; without one, the cells that still fit are kept. A picture reads left to right in every
@@ -58,7 +59,9 @@ The `music.pitch` blocks in the block's mouth are the grid's rows (see below). T
   does. So notes that start together play together, and a long note under a shorter one is cut
   where the shorter one ends. The note blocks sit inside a `music.tie`, so the long note is held
   across the cut, not struck again. Two notes of one row never touch (touching cells join), so the
-  tie never joins two separate bricks.
+  tie never joins two separate bricks. A drum brick is one `drums.play-drum`, hit where the brick starts,
+  however long it is. A tie would move a hit in the middle of a held note to the note's start, so each hit
+  begins a new `music.tie`, and a pitch still sounding then is struck again.
   Each pitch is written in letters spelled for the project's key setting, through `music.key`:
   B♭ in F major. The rows are read in fixed-do solfège, as the preview hears them, and a letter
   sounds the same with movable do on or off, so the action plays what Play played. On screen a
@@ -72,6 +75,7 @@ The `music.pitch` blocks in the block's mouth are the grid's rows (see below). T
 - `music`: the key's notes and their spelling (`music.key`), the tempo (`music.tempo`), the hertz of each pitch
   (`music.pitches`), and the blocks it writes.
 - `sound`: plays the notes.
+- `drums`: the drum rows, their names (`drums.names`) and the kick drum the palette's scanner starts with.
 - `logic`: the action it writes.
 - `camera` (optional): `camera.stream` for **Live camera** and **Capture**.
 

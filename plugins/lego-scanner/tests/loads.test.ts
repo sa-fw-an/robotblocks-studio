@@ -19,6 +19,7 @@ function startWithOnlyItsNeeds() {
       standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
       standIn('music', {}),
       standIn('sound', {}),
+      standIn('drums', {}),
       standIn('logic', {}),
     ],
     chosen: [info.name],

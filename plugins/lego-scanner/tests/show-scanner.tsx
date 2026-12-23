@@ -12,7 +12,7 @@ import type {
 } from '@rbs/plugin-api';
 import type { CameraStreamService } from '../../camera/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
-import type { NoteBooking } from '../../sound/services';
+import type { HitBooking, NoteBooking } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
@@ -24,6 +24,7 @@ export type ToolRecord = {
   applied: EditStep[];
   written: { word: string; blocks: NewBlock[] }[];
   played: Omit<NoteBooking, 'at'>[];
+  hits: Omit<HitBooking, 'at'>[];
   announced: string[];
   unsavedWork: boolean[];
 };
@@ -168,7 +169,10 @@ function musicStandIns(
   key: MusicKeyService,
   setup: FoundBlock[],
 ): CatalogEntry[] {
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  const sound = {
+    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
+    hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
+  };
   return [
     standIn('tools', (api) => {
       api.services.provide('tools', fakeTools(record, setup));
@@ -180,6 +184,10 @@ function musicStandIns(
     }),
     standIn('sound', (api) => {
       api.services.provide('sound', sound);
+    }),
+    standIn('drums', (api) => {
+      const nameOf = (instrument: string) => `${instrument.replace('drums.', '')} drum`;
+      api.services.provide('drums.names', { nameOf });
     }),
     standIn('logic'),
   ];
@@ -226,6 +234,7 @@ export async function showScanner(
     applied: [],
     written: [],
     played: [],
+    hits: [],
     announced: [],
     unsavedWork: [],
   };
