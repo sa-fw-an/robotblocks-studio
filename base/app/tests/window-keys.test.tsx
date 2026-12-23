@@ -5,6 +5,7 @@ import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { messagesDelivered, SEA_CONTENTS } from './test-base';
 import { showWindow } from './window-setup';
+import { addTextField } from './window-fakes';
 import { addStart, SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(cleanup);
@@ -114,9 +115,8 @@ test('Ctrl+Enter plays and Esc stops', async () => {
 
 test('shortcuts never fire while typing in a text field', async () => {
   const { calls } = await showWindowWithStart();
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
 
-  fireEvent.keyDown(screen.getByRole('searchbox', { name: 'Search settings' }), { key: ' ' });
+  fireEvent.keyDown(addTextField(), { key: ' ' });
 
   expect(calls.map((call) => call[0])).not.toContain('play');
 });
@@ -203,13 +203,8 @@ test('Alt+H hides the blocks or shows them again', async () => {
 
 test('Alt+R does not play while typing in a text field', async () => {
   const { calls } = await showWindowWithStart();
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
 
-  fireEvent.keyDown(screen.getByRole('searchbox', { name: 'Search settings' }), {
-    key: '®',
-    code: 'KeyR',
-    altKey: true,
-  });
+  fireEvent.keyDown(addTextField(), { key: '®', code: 'KeyR', altKey: true });
 
   expect(calls.map((call) => call[0])).not.toContain('play');
 });

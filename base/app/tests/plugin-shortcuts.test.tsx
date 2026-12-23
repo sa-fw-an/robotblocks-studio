@@ -1,10 +1,11 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent } from '@testing-library/react';
 import type { ShortcutDefinition } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { listUsableShortcuts, readShortcutPlace } from '../src/window/plugin-shortcuts';
 import { messagesDelivered } from './test-base';
 import { showWindow } from './window-setup';
+import { addTextField } from './window-fakes';
 import { addStart, SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(cleanup);
@@ -34,13 +35,8 @@ test("a plugin's Alt shortcut runs, read by the key's place so a Mac's Alt lette
 test("a plugin's shortcut does nothing while typing in a text field", async () => {
   const ran: string[] = [];
   await showWindowWithShortcuts([makeShortcut('splash', 'Alt+W', ran)]);
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
 
-  fireEvent.keyDown(screen.getByRole('searchbox', { name: 'Search settings' }), {
-    key: '∑',
-    code: 'KeyW',
-    altKey: true,
-  });
+  fireEvent.keyDown(addTextField(), { key: '∑', code: 'KeyW', altKey: true });
 
   expect(ran).toEqual([]);
 });

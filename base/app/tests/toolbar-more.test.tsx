@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { useFocusReturn } from '@rbs/plugin-api';
 import type { PieceDefinition, PluginApi } from '@rbs/plugin-api';
 import { showWindow } from './window-setup';
+import { matchOnly } from './window-fakes';
 import { SEA_WITH_PIECES } from './sea-pieces';
 
 // happy-dom lays nothing out, so every toolbar item is 50 px wide, the run buttons 100 px together, and the toolbar `room` px.
@@ -41,11 +42,7 @@ beforeEach(() => {
     return this.classList.contains('rbs-toolbar') ? sizes.room : 0;
   });
   vi.stubGlobal('ResizeObserver', FakeResizeObserver);
-  vi.stubGlobal('matchMedia', () => ({
-    matches: false,
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }));
+  matchOnly([]);
 });
 
 afterEach(() => {
@@ -219,10 +216,7 @@ test('the base’s own buttons never move into More', async () => {
 test('a wider toolbar brings the moved pieces back and More goes away', async () => {
   await showToolbar(100);
 
-  sizes.room = 1000;
-  act(() => {
-    for (const listener of resizeListeners) listener();
-  });
+  resizeTo(1000);
 
   expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
   expect(isMoved('boat')).toBe(false);

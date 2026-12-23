@@ -139,12 +139,15 @@ test('New project counts as opening a project, so whoever showed My Projects can
 });
 
 test('opening a project passes on what the open check found', async () => {
-  const { reports } = await showMyProjects();
+  const { reports, database, program } = await showOneWithBlocks();
+  const { id } = program.read();
+  const stored = program.save().replaceAll('sea.swim', 'paint.stamp');
+  await database.write([{ store: 'projects', key: id, value: stored }]);
 
   fireEvent.click(screen.getByRole('button', { name: 'Open Untitled project' }));
 
   await waitFor(() => {
-    expect(reports).toEqual([[]]);
+    expect(reports).toEqual([[{ kind: 'missingPlugin', block: 'b1', plugin: 'paint' }]]);
   });
 });
 
