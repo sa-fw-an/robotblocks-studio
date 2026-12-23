@@ -93,6 +93,10 @@ function makeStandIns(
       start(api) {
         api.services.provide('stage', stage);
         api.services.provide('stage.sprites', {
+          findSprite: (id: string) => {
+            const last = happened.sprites.findLast((shown) => shown.id === id);
+            return last?.sprite === 'hidden' ? undefined : last?.sprite;
+          },
           setCostume: (at: number, id: string, costume: unknown) =>
             happened.costumes.push({ at, id, costume }),
         });
