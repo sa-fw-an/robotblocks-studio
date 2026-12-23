@@ -1,6 +1,7 @@
 import { setTimeout as wait } from 'node:timers/promises';
 import { fieldOf } from '../json.ts';
 import type { AiConfig, AiProvider } from './ai-config.ts';
+import type { Asker } from './ai-limits.ts';
 import { anthropicCall, isAnthropicCutShort, readAnthropicText } from './anthropic-style.ts';
 import type { ModelAnswer, ModelProblem, ModelRequest, ProviderCall } from './model-types.ts';
 import { endRest, isResting, startRest } from './model-rest.ts';
@@ -86,17 +87,20 @@ async function waitUnlessHungUp(ms: number, hungUp: AbortSignal): Promise<void> 
   }
 }
 
+/** How one model is asked: how long to wait for it, and whether to wait and ask again when it is busy. */
+type Patience = { waitMs: number; waitsIfBusy: boolean };
+
 // Sends the call, and once more after the wait a busy provider asks for, if it is short.
 async function sendWaitingIfBusy(
   call: ProviderCall,
-  waitMs: number,
-  hungUp: AbortSignal,
+  { waitMs, waitsIfBusy }: Patience,
+  { hungUp, takeCall }: Asker,
 ): Promise<Response | undefined> {
   const response = await send(call, waitMs, hungUp);
-  const seconds = response === undefined ? undefined : busyWaitSeconds(response);
+  const seconds = response === undefined || !waitsIfBusy ? undefined : busyWaitSeconds(response);
   if (seconds === undefined) return response;
   await waitUnlessHungUp(seconds * 1_000, hungUp);
-  return send(call, waitMs, hungUp);
+  return takeCall() ? send(call, waitMs, hungUp) : response;
 }
 
 async function readAnswer(response: Response | undefined): Promise<unknown> {
@@ -122,23 +126,19 @@ function readWords({ style }: AiProvider, answer: unknown): ModelAnswer {
   return { text: text.trim() };
 }
 
-/** How one model is asked: how long to wait for it, and whether to wait and ask again when it is busy. */
-type Patience = { waitMs: number; waitsIfBusy: boolean };
-
 // Asks one model, in its provider's style, and gives its answer as text, or why there is none.
 async function askOneModel(
   provider: AiProvider,
   request: ModelRequest,
-  { waitMs, waitsIfBusy }: Patience,
-  hungUp: AbortSignal,
+  patience: Patience,
+  asker: Asker,
 ): Promise<ModelAnswer> {
+  if (!asker.takeCall()) return { problem: 'all-used-today', detail: 'AI_DAILY_TOTAL' };
   const makeCall = provider.style === 'anthropic' ? anthropicCall : openAiCall;
   const call = makeCall(provider, request);
-  const response = await (waitsIfBusy
-    ? sendWaitingIfBusy(call, waitMs, hungUp)
-    : send(call, waitMs, hungUp));
+  const response = await sendWaitingIfBusy(call, patience, asker);
   const answer = await readAnswer(response);
-  if (hungUp.aborted) return { problem: 'stopped', detail: 'the caller hung up' };
+  if (asker.hungUp.aborted) return { problem: 'stopped', detail: 'the caller hung up' };
   if (response === undefined) return { problem: 'provider-down', detail: 'no answer in time' };
   // The error body is read only to name the problem: it is never written out or sent on.
   if (!response.ok) {
@@ -156,20 +156,20 @@ function canAnotherHelp(answer: ModelAnswer): boolean {
 }
 
 /** Asks the model, or the backup when the first can't answer now, and gives the answer as text, or why
- * there is none. When `hungUp` aborts, the call to the model stops at once. */
+ * there is none. When its asker hangs up, the call to the model stops at once. */
 export async function askModel(
   config: AiConfig,
   request: ModelRequest,
-  hungUp: AbortSignal,
+  asker: Asker,
 ): Promise<ModelAnswer> {
   const last: Patience = { waitMs: MODEL_WAIT_MS, waitsIfBusy: true };
-  if (config.backup === undefined) return askOneModel(config, request, last, hungUp);
+  if (config.backup === undefined) return askOneModel(config, request, last, asker);
   const beforeOther: Patience = { waitMs: WAIT_BEFORE_OTHER_MS, waitsIfBusy: false };
   if (isResting(config)) {
-    const spare = await askOneModel(config.backup, request, beforeOther, hungUp);
-    return canAnotherHelp(spare) ? askOneModel(config, request, last, hungUp) : spare;
+    const spare = await askOneModel(config.backup, request, beforeOther, asker);
+    return canAnotherHelp(spare) ? askOneModel(config, request, last, asker) : spare;
   }
-  const answer = await askOneModel(config, request, beforeOther, hungUp);
+  const answer = await askOneModel(config, request, beforeOther, asker);
   if ('text' in answer) endRest(config);
   if ('text' in answer || !canAnotherHelp(answer)) return answer;
   // For whoever runs the server; it never holds the key.
@@ -177,5 +177,5 @@ export async function askModel(
     `ai: asking the backup, as the first model is ${answer.problem} (${answer.detail})\n`,
   );
   startRest(config);
-  return askOneModel(config.backup, request, last, hungUp);
+  return askOneModel(config.backup, request, last, asker);
 }

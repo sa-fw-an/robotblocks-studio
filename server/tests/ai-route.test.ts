@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig } from '../ai/ai-config.ts';
+import type { AiLimit } from '../ai/ai-limits.ts';
 import { makeAiRoute, replyWithAnswer } from '../ai/ai-route.ts';
 import type { AiTool } from '../ai/ai-route.ts';
 import { fieldOf, readTrimmedText } from '../json.ts';
@@ -13,6 +14,8 @@ const CONFIG: AiConfig = {
   reasoningEffort: undefined,
   backup: undefined,
 };
+
+const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true };
 
 // A tool that asks the model to repeat the body's `say`, and replies with the model's words.
 const REPEAT: AiTool = {
@@ -46,7 +49,7 @@ function providerSays(text: string) {
 
 test("the route replies with the model's words", async () => {
   providerSays('hello');
-  const route = makeAiRoute(CONFIG, () => undefined, REPEAT);
+  const route = makeAiRoute(CONFIG, NO_LIMIT, REPEAT);
 
   const reply = await route({ ...CALL, body: { say: 'hello' } });
 
@@ -55,7 +58,7 @@ test("the route replies with the model's words", async () => {
 
 test('a caller over the limit gets 429, and the model is not asked', async () => {
   const fetchFake = providerSays('hello');
-  const route = makeAiRoute(CONFIG, () => 'too-many', REPEAT);
+  const route = makeAiRoute(CONFIG, { ...NO_LIMIT, checkLimit: () => 'too-many' }, REPEAT);
 
   const reply = await route({ ...CALL, body: { say: 'hello' } });
 
@@ -65,7 +68,7 @@ test('a caller over the limit gets 429, and the model is not asked', async () =>
 
 test('a body that is missing a field, or too long, gets 400', async () => {
   providerSays('hello');
-  const route = makeAiRoute(CONFIG, () => undefined, REPEAT);
+  const route = makeAiRoute(CONFIG, NO_LIMIT, REPEAT);
 
   const missing = await route({ ...CALL, body: {} });
   const tooLong = await route({ ...CALL, body: { say: 'x'.repeat(21) } });
@@ -74,20 +77,43 @@ test('a body that is missing a field, or too long, gets 400', async () => {
   expect(tooLong.status).toBe(400);
 });
 
-test('a wrong body is refused before it counts against the limits', async () => {
-  providerSays('hello');
-  const checkLimit = vi.fn(() => undefined);
-  const route = makeAiRoute(CONFIG, checkLimit, REPEAT);
+test('a caller over the limit is turned away before the body, which may hold a big project, is read', async () => {
+  const toRequest = vi.fn(() => undefined);
+  const limit: AiLimit = { ...NO_LIMIT, checkLimit: () => 'too-many-today' };
+  const route = makeAiRoute(CONFIG, limit, { ...REPEAT, toRequest });
 
   await route({ ...CALL, body: {} });
 
-  expect(checkLimit).not.toHaveBeenCalled();
+  expect(toRequest).not.toHaveBeenCalled();
+});
+
+test("once everyone's calls for the day are used, an ask gets 429 with the word for it", async () => {
+  vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+  const route = makeAiRoute(CONFIG, { ...NO_LIMIT, takeCall: () => false }, REPEAT);
+
+  const reply = await route({ ...CALL, body: { say: 'hi' } });
+
+  expect(reply).toEqual({ status: 429, body: { error: 'all-used-today' } });
+});
+
+test('a prompt that grew far too long is never sent', async () => {
+  const fetchFake = providerSays('hello');
+  const messages = [{ role: 'user' as const, text: 'x'.repeat(60_001) }];
+  const tool: AiTool = {
+    ...REPEAT,
+    toRequest: () => ({ system: '', messages, maxTokens: 10 }),
+  };
+
+  const reply = await makeAiRoute(CONFIG, NO_LIMIT, tool)({ ...CALL, body: {} });
+
+  expect(reply.status).toBe(413);
+  expect(fetchFake).not.toHaveBeenCalled();
 });
 
 test("a provider's problem gets 502 with only its safe word", async () => {
   vi.spyOn(process.stderr, 'write').mockReturnValue(true);
   vi.stubGlobal('fetch', () => Promise.resolve(Response.json({}, { status: 401 })));
-  const route = makeAiRoute(CONFIG, () => undefined, REPEAT);
+  const route = makeAiRoute(CONFIG, NO_LIMIT, REPEAT);
 
   const reply = await route({ ...CALL, body: { say: 'hi' } });
 
@@ -115,7 +141,7 @@ function providerSaysInTurn(texts: string[]) {
 
 test('an answer the tool cannot use is sent back once with its problem, and the fixed one is replied', async () => {
   const fetchFake = providerSaysInTurn(['broken', 'fine']);
-  const route = makeAiRoute(CONFIG, () => undefined, NEEDS_FINE);
+  const route = makeAiRoute(CONFIG, NO_LIMIT, NEEDS_FINE);
 
   const reply = await route({ ...CALL, body: {} });
 
@@ -127,7 +153,7 @@ test('an answer the tool cannot use is sent back once with its problem, and the 
 test('an answer still broken after the second ask is a bad answer', async () => {
   vi.spyOn(process.stderr, 'write').mockReturnValue(true);
   const fetchFake = providerSaysInTurn(['broken', 'still broken']);
-  const route = makeAiRoute(CONFIG, () => undefined, NEEDS_FINE);
+  const route = makeAiRoute(CONFIG, NO_LIMIT, NEEDS_FINE);
 
   const reply = await route({ ...CALL, body: {} });
 
@@ -142,7 +168,7 @@ test('words still wrong after the second ask go to the app when the tool can sho
     toReply: () => ({ problem: 'always wrong' }),
     toReplyAnyway: (text) => ({ status: 200, body: { anyway: text } }),
   };
-  const route = makeAiRoute(CONFIG, () => undefined, tool);
+  const route = makeAiRoute(CONFIG, NO_LIMIT, tool);
 
   const reply = await route({ ...CALL, body: { say: 'hi' } });
 
@@ -160,7 +186,7 @@ test('when asking again fails, a tool that can show words anyway gets the first 
     toReply: () => ({ problem: 'always wrong' }),
     toReplyAnyway: (text) => ({ status: 200, body: { anyway: text } }),
   };
-  const route = makeAiRoute(CONFIG, () => undefined, tool);
+  const route = makeAiRoute(CONFIG, NO_LIMIT, tool);
 
   const reply = await route({ ...CALL, body: { say: 'hi' } });
 

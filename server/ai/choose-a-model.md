@@ -5,9 +5,9 @@ The settings below go in `server/.env`; [.env.example](../.env.example) has them
 Choose a plain chat model, or set `AI_REASONING_EFFORT` for a thinking one. A reasoning model
 (OpenAI's o-series and GPT-5, or a Claude model with thinking on) thinks before it answers, and its
 thinking counts towards each tool's answer limit (300 to 4000 tokens), so it may run out and give no
-answer (`too-long`). In the openai style, any `AI_REASONING_EFFORT` but `none` sends no answer
-limit at all, so the thinking can't use it up; each tool's rules still keep the words short. The
-openai style names that limit `max_tokens`, which most providers know; newer OpenAI models want
+answer (`too-long`). In the openai style, any `AI_REASONING_EFFORT` but `none` raises the limit to
+at least 3000 tokens, room for a little thinking; a call never goes without a limit, since you pay
+for every token. The openai style names that limit `max_tokens`, which most providers know; newer OpenAI models want
 `max_completion_tokens` instead: set `AI_TOKENS_FIELD=max_completion_tokens` for them.
 
 When an answer stops because it ran out of tokens (`finish_reason` `length`, or Anthropic's
