@@ -180,6 +180,12 @@
     "confirm": "Wepu mgbanwe m",
     "cancel": "Gaa n'ihu na-edezi"
   },
+  "removeDialog": {
+    "title": "Wepụ nchekwa a?",
+    "body": "“{message}” dị naanị na ihe nchọgharị a, o rutebeghị na Planet. Ọ bụrụ na e wepụ ya, ọ gaghị alọta. Ọrụ i meghere ga-adị ka ọ dị.",
+    "confirm": "Wepụ",
+    "cancel": "Debe ya"
+  },
   "reportDialog": {
     "title": "Kọọ ọrụ a?",
     "body": "Kọọ “{title}” ma ọ bụrụ na ọ dị njọ ma ọ bụ ọ dịghị mma. Onye na-elekọta Planet ga-enyocha ya.",
@@ -237,6 +243,7 @@
     "synced": "Ihe ị chekwara mgbe ị nọghị n'ịntanetị dị na Planet ugbu a.",
     "wentBack": "Alaghachila n'oge ahụ. Wepu na-eweghachi mgbanwe gị.",
     "cleared": "Ewepụla mgbanwe gị. Wepu na-eweghachi ha.",
+    "removed": "E wepụla ya.",
     "branched": "Emeela alaka.",
     "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha.",
     "offerClosed": "Ajụrụ mgbanwe ahụ.",

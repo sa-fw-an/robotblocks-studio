@@ -74,7 +74,14 @@ function moreActions({ planet, target, ask }: ActionsProps): Action[] {
 
 // Sharing and the rest wait until the project is made on Planet.
 function otherActions(props: ActionsProps): Action[] {
-  if (isWaiting(props.target)) return [];
+  const { planet, target, ask } = props;
+  if (isWaiting(target)) {
+    const remove = () => {
+      ask({ kind: 'remove', target, moment: null });
+    };
+    const words = planet.api.text.find('removeDialog.confirm');
+    return [{ words, icon: 'trash', look: 'is-quiet', act: remove }];
+  }
   return [...shareActions(props), ...moreActions(props)];
 }
 

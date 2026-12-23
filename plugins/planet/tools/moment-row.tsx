@@ -26,7 +26,7 @@ type RowProps = {
   target: MyProject;
   moment: Moment;
   place: RowPlace;
-  // Undo my changes asks first, in a dialog, and so does Go back when there are unsaved changes.
+  // Undo my changes and Remove ask first, in a dialog, and so does Go back when there are unsaved changes.
   ask: (dialog: Dialog) => void;
 };
 
@@ -37,7 +37,18 @@ export function wordsOf(planet: Planet, moment: Moment): string {
   return messageOf(moment);
 }
 
-function rowActions(props: RowProps): Action[] {
+function removeAction({ planet, target, moment, ask }: RowProps): Action {
+  return {
+    words: planet.api.text.find('removeDialog.confirm'),
+    look: 'is-small is-quiet',
+    icon: 'trash',
+    act: () => {
+      ask({ kind: 'remove', target, moment });
+    },
+  };
+}
+
+function openActions(props: RowProps): Action[] {
   const { planet, target, moment, place } = props;
   const find = (key: string) => planet.api.text.find(`travel.${key}`);
   const words = wordsOf(planet, moment);
@@ -72,6 +83,12 @@ function rowActions(props: RowProps): Action[] {
     },
   };
   return [goBack, open];
+}
+
+// Only a moment still waiting here can be removed: Planet keeps every version it has.
+function rowActions(props: RowProps): Action[] {
+  const actions = openActions(props);
+  return props.moment.kind === 'draft' ? [...actions, removeAction(props)] : actions;
 }
 
 // A draft always says it waits; the moment the project is at says so, else the newest says it is.

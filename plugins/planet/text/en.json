@@ -180,6 +180,12 @@
     "confirm": "Undo my changes",
     "cancel": "Keep editing"
   },
+  "removeDialog": {
+    "title": "Remove this save?",
+    "body": "“{message}” is only in this browser and has not gone to Planet. Once removed, it can't come back. The project you have open stays as it is.",
+    "confirm": "Remove",
+    "cancel": "Keep it"
+  },
   "reportDialog": {
     "title": "Report this project?",
     "body": "Report “{title}” if it is unkind or unsafe. Someone who looks after Planet will check it.",
@@ -237,6 +243,7 @@
     "synced": "Your saves from offline are on Planet now.",
     "wentBack": "Went back to that moment. Undo brings your changes back.",
     "cleared": "Your changes are undone. Undo brings them back.",
+    "removed": "Removed.",
     "branched": "Branch made.",
     "offered": "Your changes are offered. Its maker can take them.",
     "offerClosed": "Offer turned down.",
