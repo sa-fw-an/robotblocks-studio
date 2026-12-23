@@ -24,6 +24,7 @@ vi.stubEnv('GITHUB_MODE', 'real');
 
 const BIG_SAVE = 'a'.repeat(1_500_000);
 const toBase64 = (words: string) => Buffer.from(words).toString('base64');
+const routesCalled = () => github.request.mock.calls.map((call) => String(call[0]));
 
 const log = vi.spyOn(process.stderr, 'write');
 let fake = makeFakeRepos();
@@ -79,6 +80,48 @@ test('two files written at the same time are both kept', async () => {
 
   expect((await githubReal.getFile('two', 'a.json')).text).toBe('a.json');
   expect((await githubReal.getFile('two', 'b.json')).text).toBe('b.json');
+});
+
+test('a list of versions has every page, up to 500', async () => {
+  await makeRepo('old');
+  fake.lists.commits = Array.from({ length: 230 }, (_item, index) => ({ sha: String(index) }));
+  expect(await githubReal.listCommits('old')).toEqual(fake.lists.commits);
+
+  fake.lists.commits = Array.from({ length: 700 }, (_item, index) => ({ sha: String(index) }));
+  expect(await githubReal.listCommits('old')).toHaveLength(500);
+});
+
+test('every offer is listed, and no pull request from a repo outside Planet', async () => {
+  await makeRepo('liked');
+  const base = { repo: { id: 1 } };
+  const offers = Array.from({ length: 40 }, (_item, number) => {
+    return { number, base, head: { ref: `pr-${number}`, repo: { id: 1 } } };
+  });
+  const fromOutside = { number: 99, base, head: { ref: 'main', repo: { id: 2 } } };
+  const fromDeleted = { number: 98, base, head: { ref: 'main', repo: null } };
+  fake.lists.pulls = [fromOutside, fromDeleted, ...offers];
+
+  expect(await githubReal.listOpenPulls('liked')).toEqual(offers);
+});
+
+test('closing a pull request from outside Planet deletes no branch of the project', async () => {
+  const pull = { head: { ref: 'main', repo: { id: 2 } }, base: { repo: { id: 1 } } };
+  github.request.mockResolvedValue({ data: pull });
+
+  await githubReal.closePull('liked', 1);
+
+  expect(routesCalled()).toEqual(['PATCH /repos/{owner}/{repo}/pulls/{pull_number}']);
+});
+
+test('an offer whose branch is gone already can still be closed', async () => {
+  await makeRepo('liked');
+  github.request
+    .mockResolvedValueOnce({
+      data: { head: { ref: 'pr-1', repo: { id: 1 } }, base: { repo: { id: 1 } } },
+    })
+    .mockRejectedValueOnce(gitHubError(422, 'Reference does not exist'));
+
+  await expect(githubReal.closePull('liked', 1)).resolves.toBeUndefined();
 });
 
 test.each([

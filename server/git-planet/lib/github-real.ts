@@ -1,7 +1,9 @@
 import type { Octokit } from 'octokit';
+import { fieldOf } from '../../json.ts';
 import { config } from '../config/git-config.ts';
 import { getInstallationToken } from '../services/get-token.ts';
 import type { FileToPut, GitHost, RepoFile } from './git-host.ts';
+import { PAGE_SIZE, readPages } from './github-limits.ts';
 import { httpError } from './http-error.ts';
 import { getAuthenticatedOctokit } from './octokit.ts';
 import { gitEnvironment } from './run-git.ts';
@@ -70,13 +72,23 @@ async function putFile(octokit: Octokit, repo: string, file: FileToPut): Promise
   });
 }
 
+// A branch that is gone already is fine.
 async function deleteBranch(octokit: Octokit, repo: string, branch: string): Promise<void> {
-  await octokit.request('DELETE /repos/{owner}/{repo}/git/refs/{ref}', {
-    owner: config.org,
-    repo,
-    ref: `heads/${branch}`,
-    headers: API_VERSION,
-  });
+  try {
+    await octokit.request('DELETE /repos/{owner}/{repo}/git/refs/{ref}', {
+      owner: config.org,
+      repo,
+      ref: `heads/${branch}`,
+      headers: API_VERSION,
+    });
+  } catch (error) {
+    if (!String(error).includes('Reference does not exist')) throw error;
+  }
+}
+
+// On GitHub anyone may open a pull request from a repo of their own. Its branch, often `main`, is not one of ours.
+function isOffer({ head, base }: { head: { repo: unknown }; base: { repo: unknown } }): boolean {
+  return fieldOf(head.repo, 'id') === fieldOf(base.repo, 'id');
 }
 
 // The installation token travels in git's settings through the environment, never in the command line,
@@ -141,12 +153,16 @@ export const githubReal: GitHost = {
   },
   async listCommits(repo) {
     const octokit = await getAuthenticatedOctokit();
-    const response = await octokit.request('GET /repos/{owner}/{repo}/commits', {
-      owner: config.org,
-      repo,
-      headers: API_VERSION,
+    return readPages(async (page) => {
+      const { data } = await octokit.request('GET /repos/{owner}/{repo}/commits', {
+        owner: config.org,
+        repo,
+        per_page: PAGE_SIZE,
+        page,
+        headers: API_VERSION,
+      });
+      return data;
     });
-    return response.data;
   },
   async getBranchSha(repo, branch) {
     const octokit = await getAuthenticatedOctokit();
@@ -172,12 +188,17 @@ export const githubReal: GitHost = {
   },
   async listOpenPulls(repo) {
     const octokit = await getAuthenticatedOctokit();
-    const { data } = await octokit.request('GET /repos/{owner}/{repo}/pulls', {
-      owner: config.org,
-      repo,
-      state: 'open',
+    const pulls = await readPages(async (page) => {
+      const { data } = await octokit.request('GET /repos/{owner}/{repo}/pulls', {
+        owner: config.org,
+        repo,
+        state: 'open',
+        per_page: PAGE_SIZE,
+        page,
+      });
+      return data;
     });
-    return data;
+    return pulls.filter(isOffer);
   },
   async createPull(repo, { title, head, base, body }) {
     const octokit = await getAuthenticatedOctokit();
@@ -200,7 +221,7 @@ export const githubReal: GitHost = {
       state: 'closed',
       headers: API_VERSION,
     });
-    await deleteBranch(octokit, repo, data.head.ref);
+    if (isOffer(data)) await deleteBranch(octokit, repo, data.head.ref);
   },
   async downloadZip(repo) {
     const octokit = await getAuthenticatedOctokit();
