@@ -49,3 +49,33 @@ test('signing in lasts over a reload, and signing out ends it', async ({ page })
   await expect(planet.getByText('You are signed out.')).toBeVisible();
   await expect(planet.getByRole('button', { name: 'Sign in' })).toBeVisible();
 });
+
+test('the owner edits the details of a project, then deletes it from Planet', async ({ page }) => {
+  const mine = { repoName: 'bus-song', projectName: 'Bus song', description: 'Beep', theme: '' };
+  const calls = await fakePlanet(page, {
+    '/mine': { data: [{ ...mine, visible: 1, remixedFrom: '' }] },
+    '/commitHistory': [],
+    '/details': { success: true },
+    '/delete': { success: true },
+  });
+  await openWithPlanet(page);
+  const planet = await explorePlanet(page);
+  await openSignIn(page, planet);
+  await signInWhenAsked(page);
+  await planet.getByRole('button', { name: 'My projects' }).click();
+
+  await planet.getByRole('button', { name: 'Edit details…' }).click();
+  const details = page.getByRole('dialog', { name: 'Edit details' });
+  await expect(details.getByLabel('Description')).toHaveValue('Beep');
+  await details.getByLabel('Title').fill('Night bus');
+  await details.getByRole('button', { name: 'Save' }).click();
+  await expect(planet.getByText('Details saved.')).toBeVisible();
+  expect(calls.find((call) => call.path === '/details')?.body).toMatchObject({
+    projectName: 'Night bus',
+  });
+
+  await planet.getByRole('button', { name: 'Delete from Planet…' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
+  await expect(planet.getByText('Deleted from Planet.')).toBeVisible();
+  await expect(planet.getByText('Nothing tracked yet')).toBeVisible();
+});

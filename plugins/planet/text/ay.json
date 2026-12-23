@@ -121,7 +121,9 @@
     "duplicate": "Pä kutiyaña",
     "offer": "Mayjt'awinakaj churaña…",
     "download": "Apaqaña",
-    "pictureAlt": "“{message}” ukan escenariopa"
+    "pictureAlt": "“{message}” ukan escenariopa",
+    "edit": "Qhanañchawinak mayjtayaña…",
+    "delete": "Planetat chhaqtayaña…"
   },
   "offers": {
     "title": "Jumar churat mayjt'awinaka",
@@ -150,6 +152,11 @@
     "addTag": "Yapxataña",
     "tagsNote": "{count} chimpunakakama.",
     "confirm": "Chikt'aña",
+    "cancel": "Jaytaña"
+  },
+  "detailsDialog": {
+    "title": "Qhanañchawinak mayjtayaña",
+    "confirm": "Imaña",
     "cancel": "Jaytaña"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "¿Aka proyecto apsuñati?",
     "body": "“{message}” janiw Planeta ukar sarkiti. Aka navegador ukan suyki uka imatanakapas apsutarakiniwa, janiw kuttʼankaniti. Jistʼarat proyectoxa ukhamakiwa qhiparani.",
     "confirm": "Apsuña",
+    "cancel": "Ukhamakiw"
+  },
+  "deleteProjectDialog": {
+    "title": "¿Aka proyecto Planetat chhaqtayañati?",
+    "body": "“{title}” ukat taqi imat pachanakapax Planetat wiñayatak chhaqtani, enlacepas janiw irnaqkxaniti. Yaqhanakan lurat remixanakapax qhiparaniwa. Aka aparatonkir copiax qhiparakiniwa.",
+    "confirm": "Chhaqtayaña",
     "cancel": "Ukhamakiw"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Mistxtawa.",
     "claimed": "Aka navegadorat cuentamar pasir proyectonaka: {count}.",
     "passwordChanged": "Contraseñax mayjtʼayatawa.",
-    "accountDeleted": "Cuentamax chhaqtayatawa."
+    "accountDeleted": "Cuentamax chhaqtayatawa.",
+    "detailsSaved": "Qhanañchawinakax imatawa.",
+    "deleted": "Planetat chhaqtayatawa."
   },
   "problems": {
     "off": "Aka servidorax jan Planetampiw irnaqaski.",

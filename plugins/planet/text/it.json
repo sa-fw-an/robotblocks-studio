@@ -121,7 +121,9 @@
     "duplicate": "Duplica",
     "offer": "Proponi le mie modifiche…",
     "download": "Scarica",
-    "pictureAlt": "Il palco a “{message}”"
+    "pictureAlt": "Il palco a “{message}”",
+    "edit": "Modifica dettagli…",
+    "delete": "Elimina dal Pianeta…"
   },
   "offers": {
     "title": "Modifiche proposte a te",
@@ -150,6 +152,11 @@
     "addTag": "Aggiungi",
     "tagsNote": "Etichette al massimo: {count}.",
     "confirm": "Condividi",
+    "cancel": "Annulla"
+  },
+  "detailsDialog": {
+    "title": "Modifica dettagli",
+    "confirm": "Salva",
     "cancel": "Annulla"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "Rimuovere questo progetto?",
     "body": "“{message}” non è ancora arrivato sul Pianeta. Si rimuovono anche tutti i suoi momenti in attesa in questo browser, e non possono tornare. Il progetto aperto resta com'è.",
     "confirm": "Rimuovi",
+    "cancel": "Tienilo"
+  },
+  "deleteProjectDialog": {
+    "title": "Eliminare questo progetto dal Pianeta?",
+    "body": "“{title}” e tutti i suoi momenti salvati spariscono dal Pianeta per sempre, e il suo link smette di funzionare. I remix degli altri restano. Resta anche una copia su questo dispositivo.",
+    "confirm": "Elimina",
     "cancel": "Tienilo"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Sei fuori dall'account.",
     "claimed": "Progetti passati da questo browser al tuo account: {count}.",
     "passwordChanged": "Password cambiata.",
-    "accountDeleted": "Il tuo account è eliminato."
+    "accountDeleted": "Il tuo account è eliminato.",
+    "detailsSaved": "Dettagli salvati.",
+    "deleted": "Eliminato dal Pianeta."
   },
   "problems": {
     "off": "Questo server funziona senza il Pianeta.",

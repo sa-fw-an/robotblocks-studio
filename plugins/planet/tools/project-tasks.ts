@@ -2,9 +2,16 @@ import type { Project } from '@rbs/plugin-api';
 import { addMine, changeMine, newMine } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { NO_ANSWER } from '../planet-request';
-import { hideProject, makeProject, showProject } from '../project-calls';
-import type { NewProject } from '../project-calls';
+import {
+  changeDetails,
+  deleteProject,
+  hideProject,
+  makeProject,
+  showProject,
+} from '../project-calls';
+import type { Details, NewProject } from '../project-calls';
 import { saveToText } from '../save-text';
+import { forgetProject } from './draft-tasks';
 import { withOwned, withSession } from './task-parts';
 import type { TaskParts } from './task-parts';
 import { projectPictureName } from './use-picture';
@@ -92,5 +99,28 @@ export async function hideTask(parts: TaskParts, target: MyProject) {
       changeMine(memory, target.repoName, (mine) => ({ ...mine, isShown: false })),
     );
     return 'done.hidden';
+  });
+}
+
+/** Edit details: changes the title, description and tags others see of a project of mine. */
+export async function changeDetailsTask(parts: TaskParts, details: Details, target: MyProject) {
+  const title = details.title.trim();
+  return withOwned(parts, target, async (owned) => {
+    const answer = await changeDetails(parts.server, owned, { ...details, title });
+    if (!answer.isOk) return answer.problem;
+    parts.planet.remember((memory) =>
+      changeMine(memory, target.repoName, (mine) => ({ ...mine, title })),
+    );
+    return 'done.detailsSaved';
+  });
+}
+
+/** Deletes a project of mine from Planet for good. The project here stays as it is. */
+export async function deleteTask(parts: TaskParts, target: MyProject) {
+  return withOwned(parts, target, async (owned) => {
+    const answer = await deleteProject(parts.server, owned);
+    if (!answer.isOk) return answer.problem;
+    await forgetProject(parts, target.repoName);
+    return 'done.deleted';
   });
 }

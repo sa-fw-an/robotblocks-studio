@@ -121,7 +121,9 @@
     "duplicate": "Iskay kuti ruway",
     "offer": "T’ikrasqaykunata haywariy…",
     "download": "Uraykachiy",
-    "pictureAlt": "“{message}” pachapi qhawana pampa"
+    "pictureAlt": "“{message}” pachapi qhawana pampa",
+    "edit": "Willakuykunata t'ikray…",
+    "delete": "Planetamanta pichay…"
   },
   "offers": {
     "title": "Qamman haywarisqa t’ikraykuna",
@@ -150,6 +152,11 @@
     "addTag": "Yapay",
     "tagsNote": "{count} etiquetakunakama.",
     "confirm": "Rakinakuy",
+    "cancel": "Cancelar"
+  },
+  "detailsDialog": {
+    "title": "Willakuykunata t'ikray",
+    "confirm": "Waqaychay",
     "cancel": "Cancelar"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "¿Kay ruwayta qichunkichu?",
     "body": "“{message}” manaraqmi Planetaman rinchu. Kay navegadorpi suyaq llapan waqaychasqankunapas qichusqa kanqa, manam kutimunqachu. Kichasqa ruwayniykiqa kasqanpi qhipanqa.",
     "confirm": "Qichuy",
+    "cancel": "Hina kachun"
+  },
+  "deleteProjectDialog": {
+    "title": "¿Kay proyectota Planetamanta pichankichu?",
+    "body": "“{title}” llapan waqaychasqa pachankunawan Planetamanta wiñaypaq chinkanqa, t'inkinpas manañam llamk'anqachu. Wakkunaq remixninkuna qhipanqa. Kay aparatopi kaq copiapas qhipanqa.",
+    "confirm": "Pichay",
     "cancel": "Hina kachun"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Lluqsirqankiña.",
     "claimed": "Kay navegadormanta cuentaykiman pasaq proyectokuna: {count}.",
     "passwordChanged": "Contraseña t'ikrasqa.",
-    "accountDeleted": "Cuentayki pichasqa."
+    "accountDeleted": "Cuentayki pichasqa.",
+    "detailsSaved": "Willakuykuna waqaychasqa.",
+    "deleted": "Planetamanta pichasqa."
   },
   "problems": {
     "off": "Kay servidorqa mana Planetayuqmi.",

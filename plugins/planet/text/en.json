@@ -121,7 +121,9 @@
     "duplicate": "Duplicate",
     "offer": "Offer my changes…",
     "download": "Download",
-    "pictureAlt": "The stage at “{message}”"
+    "pictureAlt": "The stage at “{message}”",
+    "edit": "Edit details…",
+    "delete": "Delete from Planet…"
   },
   "offers": {
     "title": "Changes offered to you",
@@ -150,6 +152,11 @@
     "addTag": "Add",
     "tagsNote": "Up to {count} tags.",
     "confirm": "Share",
+    "cancel": "Cancel"
+  },
+  "detailsDialog": {
+    "title": "Edit details",
+    "confirm": "Save",
     "cancel": "Cancel"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "Remove this project?",
     "body": "“{message}” has not gone to Planet yet. Every moment of it that waits in this browser goes too, and can't come back. The project you have open stays as it is.",
     "confirm": "Remove",
+    "cancel": "Keep it"
+  },
+  "deleteProjectDialog": {
+    "title": "Delete this project from Planet?",
+    "body": "“{title}” and every moment saved of it go from Planet for good, and its link stops working. Remixes others made stay. A copy open or saved on this device stays too.",
+    "confirm": "Delete",
     "cancel": "Keep it"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "You are signed out.",
     "claimed": "Projects moved from this browser into your account: {count}.",
     "passwordChanged": "Password changed.",
-    "accountDeleted": "Your account is deleted."
+    "accountDeleted": "Your account is deleted.",
+    "detailsSaved": "Details saved.",
+    "deleted": "Deleted from Planet."
   },
   "problems": {
     "off": "This server runs without Planet.",
