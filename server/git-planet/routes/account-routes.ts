@@ -31,7 +31,8 @@ export function makeAccountRouter(): Router {
   router.post('/signIn', signIn, ACCOUNT_BODY, handlers.signIn);
   router.post('/recover', recover, ACCOUNT_BODY, handlers.recover);
   router.get('/me', read, handleMe);
-  router.post('/signOut', read, ACCOUNT_BODY, handleSignOut);
+  // Its body is never read: a caller sending one slowly would hold a place.
+  router.post('/signOut', read, handleSignOut);
   router.post('/changePassword', change, refuseSignedOut, ACCOUNT_BODY, handlers.changePassword);
   router.post('/delete', change, refuseSignedOut, ACCOUNT_BODY, handlers.deleteAccount);
   return router;
