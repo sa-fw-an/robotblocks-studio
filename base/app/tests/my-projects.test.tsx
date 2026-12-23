@@ -103,14 +103,20 @@ test('a project is renamed by typing a name and pressing Enter', async () => {
   fireEvent.submit(nameBox);
 
   expect(await screen.findByText('Counting')).toBeDefined();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Rename Counting' }));
 });
 
-test('Escape stops renaming without changing the name', async () => {
+test('Escape stops renaming without changing the name, and goes no further', async () => {
   await showMyProjects();
+  const heard: string[] = [];
+  const hearKey = (event: KeyboardEvent) => heard.push(event.key);
+  window.addEventListener('keydown', hearKey);
 
   fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled project' }));
   fireEvent.keyDown(screen.getByLabelText('Project name'), { key: 'Escape' });
+  window.removeEventListener('keydown', hearKey);
 
+  expect(heard).toEqual([]);
   expect(screen.queryByLabelText('Project name')).toBeNull();
   expect(screen.getByText('Untitled project')).toBeDefined();
 });
@@ -197,6 +203,17 @@ test('a backup that is too big shows a plain message', async () => {
   fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [backup] } });
 
   expect(await screen.findByText(/This backup is too big to open/)).toBeDefined();
+});
+
+test('the list has the focus after its focused project is deleted', async () => {
+  await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled project' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  await waitFor(() => {
+    expect(document.activeElement?.tagName).toBe('UL');
+  });
 });
 
 test('Import backup tells the running app about the settings it brings', async () => {
