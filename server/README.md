@@ -49,7 +49,8 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | File | What |
 |---|---|
 | `main.ts` | Reads the settings and starts listening. |
-| `config.ts` | Reads `PORT`, `HOST`, `ALLOWED_ORIGINS` and `TRUST_PROXY`, and keeps the rest for the features. Reading a count from any of them (`readCount`). |
+| `config.ts` | Reads `PORT`, `HOST`, `PUBLIC`, `ALLOWED_ORIGINS` and `TRUST_PROXY`, and keeps the rest for the features. Reading a count from any of them (`readCount`). |
+| `public-check.ts` | Stops a public server from starting with settings that are only safe on your own computer. |
 | `start-server.ts` | Makes the Express app: CORS, finding the route, reading the body, answering, and mounting each router feature. |
 | `routes.ts` | The types of a route, a feature and a router feature, and `findHandler`. |
 | `json.ts` | Reading a JSON body and sending a JSON answer. Reading one field of it (`fieldOf`), and a text field, trimmed before its length is checked (`readTrimmedText`). |
@@ -104,7 +105,7 @@ How routes work:
 - `request.callerAddress` is the caller's network address, like `127.0.0.1`, to limit how often one caller may ask. Behind a proxy every call comes from the proxy, so all callers share one address, unless `TRUST_PROXY=yes`. Only set it when a proxy is really there: any caller can write `X-Forwarded-For`. Rate limits count callers by `callerGroup` (`caller-group.ts`), and Planet's the same way through express-rate-limit: an IPv6 address by its /64, since one home or phone often holds a whole /64 and can change address inside it. So behind a proxy, or a school's shared internet (NAT), everyone shares one address and one limit, unless the proxy is trusted.
 - `request.hungUp` is an `AbortSignal` that aborts when the caller closes the connection, like when a learner presses Stop. Give it to long work, like a `fetch`, so the work ends too.
 - Answer `{ status, body }`. The server sends the body as JSON.
-- If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB (10 MB for Planet) gets 413 as soon as the server sees it is too big, and the connection closes, an unknown route gets 404.
+- If a route throws, or anything else fails while answering (like a caller hanging up mid-body), the server answers 500 with `{ "error": "server-error" }` when it still can, and keeps running. Broken JSON gets 400, a body over 5 MB (10 MB for Planet) gets 413 as soon as the server sees it is too big, and the connection closes, an unknown route gets 404. A caller gets 20 seconds to send its headers and 120 for its body, and 3000 connections may be open at once.
 - Keep a feature's files in `server/data/`, like Planet's `data/projects.sqlite`.
 - A feature with many routes, or paths with parts that change, can bring its own Express router instead: a `RouterFeature` (`routes.ts`) with the `path` it is mounted at, like Planet's `routes/planet.ts`.
 

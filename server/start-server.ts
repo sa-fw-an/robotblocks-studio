@@ -11,6 +11,12 @@ import type { Feature, Handler, RouteRequest, RouterFeature, Routes } from './ro
 import { makeEventsRoute } from './routes/events.ts';
 import { makeHealthRoutes } from './routes/health.ts';
 
+// A caller that sends slowly on purpose holds a connection open for nothing. Node's own limits are 60
+// seconds for the headers and 300 for the body; the biggest body fits in these on a slow line.
+const SLOWEST_HEADERS_MS = 20_000;
+const SLOWEST_BODY_MS = 120_000;
+// Each connection takes memory. Enough for a few schools, with live rooms open in every tab.
+const MOST_CONNECTIONS = 3_000;
 const BAD_JSON: Reply = { status: 400, body: { error: 'bad-json' } };
 const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
 const FORBIDDEN: Reply = { status: 403, body: { error: 'forbidden' } };
@@ -97,6 +103,12 @@ function sendReply(request: IncomingMessage, response: ServerResponse, reply: Re
 // Every call gets the CORS headers. The browser asks first before some calls from another page: they are the answer.
 function checkCaller(allowedOrigins: readonly string[]): RequestHandler {
   return (request, response, next) => {
+    // Strangers' files are only data: no browser may guess another type for them, or run or frame them.
+    response.setHeader('x-content-type-options', 'nosniff');
+    response.setHeader(
+      'content-security-policy',
+      "default-src 'none'; frame-ancestors 'none'; sandbox",
+    );
     for (const [name, value] of Object.entries(
       corsHeaders(request.headers.origin, allowedOrigins),
     )) {
@@ -172,5 +184,8 @@ export function makeServer(config: Config, features: readonly (Feature | RouterF
     sendReply(request, response, NOT_FOUND);
   });
   app.use(answerAfterError);
-  return createServer(app);
+  const timeLimits = { headersTimeout: SLOWEST_HEADERS_MS, requestTimeout: SLOWEST_BODY_MS };
+  const server = createServer(timeLimits, app);
+  server.maxConnections = MOST_CONNECTIONS;
+  return server;
 }
