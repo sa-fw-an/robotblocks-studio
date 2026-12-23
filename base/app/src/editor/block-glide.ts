@@ -71,9 +71,15 @@ export function glideFromGhost(
 ): void {
   const landed = findPlace(layouts, dropped.top);
   if (landed === undefined) return;
+  const starts = new Map<BlockId, Position>();
   for (const id of dropped.ids) {
     const place = findPlace(layouts, id);
     if (place === undefined) continue;
-    lastPlaces.set(id, { x: place.x + ghost.x - landed.x, y: place.y + ghost.y - landed.y });
+    starts.set(id, { x: place.x + ghost.x - landed.x, y: place.y + ghost.y - landed.y });
   }
+  for (const [id, start] of starts) lastPlaces.set(id, start);
+  // By the next frame every block in view has taken its start. The others must not glide once they are scrolled to.
+  requestAnimationFrame(() => {
+    for (const [id, start] of starts) if (lastPlaces.get(id) === start) lastPlaces.delete(id);
+  });
 }
