@@ -6,9 +6,9 @@ import { isRightToLeft, startEdge } from '../reading-direction';
 import type { Spot } from '../spots';
 import { copyToClipboard, deleteBlocks, duplicateBlocks } from './block-actions';
 import type { BlockEditor } from './block-editor';
-import { makeNewBlock } from './block-steps';
 import { findBox } from './find-box';
 import { makeMoveStep } from './move-step';
+import { newBlocks } from './palette-blocks';
 import { pullOutBeside } from './pull-out';
 import type { MovingBlocks } from './moving-blocks';
 import { findSpots } from './spots';
@@ -34,10 +34,7 @@ function toMovingBlocks(
     return templateToMoving(editor.registry, project, moving.fullName);
   if (moving.kind === 'projectTemplate')
     return stackToMoving(editor.registry, project, moving.block);
-  const definition = editor.registry.blocks.get(moving.fullName);
-  if (definition === undefined) return undefined;
-  const loose = makeNewBlock(moving.fullName, definition, project);
-  return { kind: 'new', top: loose.top, blocks: loose.blocks };
+  return newBlocks(editor, moving.fullName);
 }
 
 // Beside the stack the moving blocks come from, or the stack with focus when adding a new block.

@@ -10,7 +10,7 @@ import type {
 import type { ProjectSource } from '../project-source';
 import type { Spot } from '../spots';
 import { isPlainBlock } from './block-form';
-import { makeBlockId } from './fragments';
+import { makeFreeBlockId } from './fragments';
 import { emptySlot, formOf } from './moving-blocks';
 import type { BlockRegistry, MovingBlocks } from './moving-blocks';
 import { makeMoveStep } from './move-step';
@@ -76,8 +76,7 @@ export function makePulledOut(
   const { definition, value } = typed;
   const plain = findPlainBlock(registry, definition, value);
   if (plain === undefined) return undefined;
-  let id = makeBlockId();
-  while (id in project.blocks) id = makeBlockId();
+  const id = makeFreeBlockId(project);
   const block = { name: plain.fullName, slots: { [plain.slot]: value } };
   return { kind: 'new', top: id, blocks: { [id]: block }, from };
 }

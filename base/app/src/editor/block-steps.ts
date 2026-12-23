@@ -8,7 +8,7 @@ import type {
   ProjectSlotValue,
 } from '@rbs/plugin-api';
 import { markStack } from '@rbs/program';
-import { makeBlockId } from './fragments';
+import { makeFreeBlockId } from './fragments';
 import { liftBlocks, movingTop } from './moving-blocks';
 import type { MovingBlocks } from './moving-blocks';
 import { findPlaces } from './project-places';
@@ -33,8 +33,7 @@ export function makeNewBlock(
   }
   const block: ProjectBlock =
     Object.keys(slots).length > 0 ? { name: fullName, slots } : { name: fullName };
-  let id = makeBlockId();
-  while (id in project.blocks) id = makeBlockId();
+  const id = makeFreeBlockId(project);
   return { top: id, blocks: { [id]: block } };
 }
 
