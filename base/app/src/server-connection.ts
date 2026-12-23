@@ -3,13 +3,11 @@ import type { ServerApi, ServerConnection } from '@rbs/plugin-api';
 
 // The server pings every 25 seconds, so a minute of quiet means two pings went missing.
 const QUIET_LIMIT_MS = 60_000;
-// Typing an address letter by letter opens one connection when the typing stops, not one per letter.
-const NEW_ADDRESS_WAIT_MS = 500;
 // After a lost connection the next try waits this long, then twice as long each time, up to the longest.
 const FIRST_RETRY_MS = 2000;
 const LONGEST_RETRY_MS = 15_000;
 
-/** The app's one connection to the server: plugins read it, and the App points it at the address set now. */
+/** The app's one connection to the server: plugins read it, and the App points it at the server's address. */
 export type ServerConnector = Pick<ServerApi, 'connection' | 'watchConnection'> & {
   /** Closes the connection to the old address, if any, and opens one to this address. Null closes it. */
   connectTo(address: string | null): void;
@@ -124,9 +122,7 @@ export function makeServerConnector(): ServerConnector {
         return;
       }
       show(link, { kind: 'connecting' });
-      link.retryTimer = setTimeout(() => {
-        openStream(link);
-      }, NEW_ADDRESS_WAIT_MS);
+      openStream(link);
     },
   };
 }

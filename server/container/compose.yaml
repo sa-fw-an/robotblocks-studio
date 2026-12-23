@@ -1,0 +1,88 @@
+# Runs the public server in three containers. How to use it: handbook/run-a-public-server.md
+#
+#   outside -> door -> server -> exit -> the AI providers, and nowhere else
+#
+# Only the door can be called, and only the exit can call out. Both just pass bytes on. The server reads
+# what strangers send, so it sits on a network of its own with no way to the internet or to this computer.
+
+name: rbs-public
+
+# The same lock for all three containers.
+x-locked: &locked
+  image: rbs-server
+  init: true
+  restart: unless-stopped
+  # Nothing in the container's own files can be changed.
+  read_only: true
+  # No rights of the system administrator, and no way to get any.
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  # Old log lines are thrown away, so they never fill the disk.
+  logging:
+    driver: json-file
+    options: { max-size: 5m, max-file: '3' }
+
+services:
+  server:
+    <<: *locked
+    build:
+      context: ../..
+      dockerfile: server/container/Dockerfile
+    # Your settings and keys. Git never keeps this file.
+    env_file: public.env
+    environment:
+      # Node's fetch goes through the exit.
+      NODE_USE_ENV_PROXY: '1'
+      HTTPS_PROXY: http://exit:8080
+    networks: [inside]
+    volumes: ['data:/data']
+    # Working space in memory, for git.
+    tmpfs: ['/tmp:size=256m,mode=1777,noexec,nosuid']
+    mem_limit: 1500m
+    cpus: 2
+    pids_limit: 200
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8787/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+    depends_on: [exit]
+
+  door:
+    <<: *locked
+    command: [node, container/door.ts]
+    networks: [inside, outside]
+    # 127.0.0.1: only this computer can call it, so strangers must come through your tunnel or reverse
+    # proxy. Never take it out: Docker opens a port past the computer's firewall.
+    ports: ['127.0.0.1:${PUBLIC_PORT:-8790}:8787']
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 50
+    depends_on: [server]
+
+  exit:
+    <<: *locked
+    command: [node, container/exit.ts]
+    environment:
+      # The hosts of AI_BASE_URL and AI_BACKUP_BASE_URL in public.env. Empty lets nothing out.
+      ALLOWED_HOSTS: generativelanguage.googleapis.com,api.groq.com
+    networks: [inside, outside]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 50
+
+networks:
+  inside:
+    # No way out to the internet, and with `isolated` none to this computer either.
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  outside: {}
+
+volumes:
+  # Planet's projects and its list of them. Only the server's container sees it.
+  data: {}

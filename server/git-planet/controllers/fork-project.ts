@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { getDb, textOf } from '../lib/db.ts';
 import { hashKey } from '../lib/hash.ts';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
 import { forkRepo } from '../services/fork-repo.ts';
 
@@ -67,7 +67,6 @@ export async function handleForkProject(req: Request, res: Response): Promise<vo
       description: fork.description,
     });
   } catch (error) {
-    logError('handleForkProject', error);
-    res.status(500).json({ error: 'Could not fork repository' });
+    answerFailure(res, 'handleForkProject', error, 'Could not fork repository');
   }
 }

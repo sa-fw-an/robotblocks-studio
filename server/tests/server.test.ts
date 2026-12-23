@@ -259,3 +259,20 @@ test('a caller cannot fake its address by writing its own X-Forwarded-For before
 
   expect(await response.json()).toBe('203.0.113.7');
 });
+
+test('every answer tells the browser to take it as data, never as a page', async () => {
+  const { address } = await startOnFreePort({}, []);
+
+  const { headers } = await fetch(`${address}/no-such-route`);
+
+  expect(headers.get('x-content-type-options')).toBe('nosniff');
+  expect(headers.get('content-security-policy')).toContain("default-src 'none'");
+});
+
+test('a caller that sends slowly, and too many callers at once, are cut off', () => {
+  const server = makeServer(readConfig({}), []);
+
+  expect(server.headersTimeout).toBe(20_000);
+  expect(server.requestTimeout).toBe(120_000);
+  expect(server.maxConnections).toBe(3_000);
+});

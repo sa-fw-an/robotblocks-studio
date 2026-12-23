@@ -23,24 +23,23 @@ How to add a server feature: [server/README.md](../server/README.md).
 
 ## Tell the app where the server is
 
-The **server address** comes from, in this order:
+The **server address** is `VITE_RBS_SERVER`, set when the app is built. People using the app can't change it.
 
-1. **Settings ▸ Online ▸ Server address**, typed by the person using the app.
-2. `VITE_RBS_SERVER` in `apps/studio/.env.local`, read by `pnpm build` and the dev server. Git never keeps that file. The build's check for outside addresses allows this one.
+- On your computer, put it in `apps/studio/.env.local`, then start the dev server again. Git never keeps that file.
 
-   ```sh
-   VITE_RBS_SERVER=http://localhost:8787
-   ```
+  ```sh
+  VITE_RBS_SERVER=http://localhost:8787
+  ```
 
-3. Neither: there is no server, and server-backed plugins switch off.
+- The live app gets it from a GitHub variable ([ci-and-deploy.md](ci-and-deploy.md#the-server-the-live-app-calls)).
+- Left out or empty, there is no server, and server-backed plugins switch off.
 
 A plugin reads it with `api.server.address()`. It gives the address with no slash at the end, or `null`. Only an `http://` or `https://` address counts; one with a query (`?`) or a hash (`#`) is skipped.
 
 ## The connection
 
-The app keeps one **connection** open to the server, from the moment it starts. The server says `hello` with the features that are on as soon as it opens, then a small `ping` every 25 seconds (`GET /events`). So the app knows at once when the server stops or starts, without asking again and again. Settings › Online shows it live: Connected, Connecting…, Lost connection, trying again, or Working on your own.
+The app keeps one **connection** open to the server, from the moment it starts. The server says `hello` with the features that are on as soon as it opens, then a small `ping` every 25 seconds (`GET /events`). So the app knows at once when the server stops or starts, without asking again and again.
 
-- A changed address closes the old connection and opens a new one by itself, half a second after the typing stops.
 - With no word from the server for a minute, or when it goes away, the connection is lost. The app tries again after 2 seconds, then waits twice as long after each failed try, up to 15 seconds.
 - A plugin reads it with `api.server.connection()` and hears each change with `api.server.watchConnection(listener)`. Most plugins use `server-check` instead, below.
 
@@ -50,7 +49,7 @@ The built app's security rules (its Content Security Policy, in `apps/studio/che
 - `http://localhost` and `http://127.0.0.1`, on any port,
 - the address in `VITE_RBS_SERVER`, if the app was built with one.
 
-So a plain `http://` address on another computer, typed in Settings, is blocked by the page. Use `https://`, or build the app with that address. The dev server (`pnpm --filter @rbs/studio dev`) has no such rules, so try a change in a build too.
+The first two are for blocks that read web pages. The dev server (`pnpm --filter @rbs/studio dev`) has no such rules, so try a change in a build too.
 
 ## Hidden until the server offers it
 
@@ -108,7 +107,7 @@ Don't ask the server yourself. The `server-check` plugin reads the connection, a
 
 | Reason | Means |
 |---|---|
-| `noAddress` | No server address is set. |
+| `noAddress` | The app was built with no server address. |
 | `noAnswer` | The server does not answer in time, or its answer is broken. |
 | `featureOff` | The server answers, but this server feature is not set up. |
 
@@ -124,7 +123,7 @@ A toolbar piece with `act` may give `watchButton`. The base calls it once, with 
 | `{ kind: 'greyed', why }` | Greyed. It stays in the tab order, and its tip and screen reader description say `why`. Pressing it does nothing. |
 | `{ kind: 'hidden' }` | Not drawn. |
 
-`watchButton` gives back a function that stops watching; the base calls it when the toolbar goes. Use `watchFeature`: it calls you each time the connection opens, is lost or the address changes, and asks the server nothing, so no timer is needed:
+`watchButton` gives back a function that stops watching; the base calls it when the toolbar goes. Use `watchFeature`: it calls you each time the connection opens, or is lost, and asks the server nothing, so no timer is needed:
 
 ```ts
 watchButton(api, show) {

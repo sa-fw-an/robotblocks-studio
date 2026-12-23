@@ -3,11 +3,13 @@ import { fieldOf } from '../../json.ts';
 import { getDb } from '../lib/db.ts';
 import { getRepoName } from '../lib/get-repo-name.ts';
 import { createMetaData, generateKey, hashKey } from '../lib/hash.ts';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
+import { readPicture } from '../lib/picture-check.ts';
 import { textField, textOrDefault } from '../lib/request-fields.ts';
 import { createRepo } from '../services/create-repo.ts';
 
-const PNG_DATA_URL = /^data:image\/png;base64,/;
+// A folder's name can't be longer than 255, and a taken name gets a random ending.
+const MOST_REPO_NAME_CHARS = 100;
 
 function readCreateBody(body: unknown) {
   const repoName = textOrDefault(body, 'repoName', new Date().toISOString());
@@ -18,8 +20,7 @@ function readCreateBody(body: unknown) {
     description: textField(body, 'description') || 'RobotBlocks Studio project',
     projectName: textOrDefault(body, 'projectName', repoName).trim(),
     creatorName: textField(body, 'creatorName') ?? '',
-    thumbnailDataUrl:
-      thumbnail !== undefined && PNG_DATA_URL.test(thumbnail) ? thumbnail : undefined,
+    thumbnail: readPicture(thumbnail),
   };
 }
 
@@ -45,7 +46,7 @@ function insertProjectRow(
       fields.creatorName,
       now,
       now,
-      fields.thumbnailDataUrl === undefined ? 0 : 1,
+      fields.thumbnail === undefined ? 0 : 1,
       hashedKey,
     );
 }
@@ -61,14 +62,16 @@ export async function handleCreateProject(req: Request, res: Response): Promise<
   const key = generateKey();
   const hashedKey = hashKey(key);
   const metadata = createMetaData(hashedKey, fields.theme, fields.projectName, fields.creatorName);
-  const safeName = fields.repoName.trim().replace(/[^a-zA-Z0-9._-]/g, '-');
+  const safeName = fields.repoName
+    .trim()
+    .replace(/[^a-zA-Z0-9._-]/g, '-')
+    .slice(0, MOST_REPO_NAME_CHARS);
   try {
     const repoUrl = await createRepo(safeName, projectData, metadata, fields);
     const repository = getRepoName(repoUrl);
     insertProjectRow(repository, fields, hashedKey);
     res.json({ success: true, key, repository });
   } catch (error) {
-    logError('handleCreateProject', error);
-    res.status(500).json({ error: 'Failed to create project' });
+    answerFailure(res, 'handleCreateProject', error, 'Failed to create project');
   }
 }

@@ -1,0 +1,109 @@
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { expect, test, vi } from 'vitest';
+import { readPicture } from '../../git-planet/lib/picture-check.ts';
+import { fieldOf } from '../../json.ts';
+import { useTemporaryLocalGithub } from './local-folder.ts';
+import { send, startPlanet } from './planet-server.ts';
+import { asDataUrl, pngOfSize } from './sample-pictures.ts';
+
+// No mocks: a stranger's calls run end to end against the local stand-in for GitHub.
+vi.stubEnv('SQLITE_PATH', ':memory:');
+const folder = useTemporaryLocalGithub();
+const repos = join(folder, 'repos', 'local');
+
+async function createProject(address: string, more: object) {
+  const { status, body } = await send(address, 'POST', '/create', { projectData: 'b25l', ...more });
+  return {
+    status,
+    repoName: String(fieldOf(body, 'repository')),
+    key: String(fieldOf(body, 'key')),
+  };
+}
+
+test.each(['../../escape', '..', '--upload-pack=touch x', '/etc/passwd', 'a\0b'])(
+  'a project named %j stays one folder among the repos',
+  async (repoName) => {
+    const address = await startPlanet();
+    const before = existsSync(repos) ? readdirSync(repos) : [];
+
+    const made = await createProject(address, { repoName });
+
+    const added = readdirSync(repos).filter((name) => !before.includes(name));
+    expect(added.length).toBeLessThanOrEqual(1);
+    if (made.status === 200) expect(added).toEqual([made.repoName]);
+    expect(readdirSync(folder)).toEqual(['repos']);
+  },
+);
+
+test('a commit message that looks like a git option is only words', async () => {
+  const address = await startPlanet();
+  const { repoName, key } = await createProject(address, { repoName: 'option-song' });
+
+  const commitMessage = '--amend; $(touch pwned)';
+  await send(address, 'PUT', '/edit', { repoName, key, projectData: 'dHdv', commitMessage });
+
+  const { body } = await send(address, 'GET', `/commitHistory?repoName=${repoName}`);
+  expect(JSON.stringify(body)).toContain(commitMessage);
+});
+
+test.each(['--output=x', ':/Add', 'main^{/Add}', 'HEAD@{1}'])(
+  'a version named %j is refused before git sees it',
+  async (sha) => {
+    const address = await startPlanet();
+    const { repoName } = await createProject(address, { repoName: 'version-song' });
+    const query = new URLSearchParams({ repoName, sha }).toString();
+
+    const { status } = await send(address, 'GET', `/getProjectDataAtCommit?${query}`);
+
+    expect(status).toBe(500);
+  },
+);
+
+test('a branch, and an offer from a remix, need the owner key', async () => {
+  const address = await startPlanet();
+  const victim = await createProject(address, { repoName: 'victim-song' });
+  const mine = await createProject(address, { repoName: 'stranger-song' });
+  const wrongKey = { key: mine.key };
+
+  const branch = { repoName: victim.repoName, branchName: 'mine', ...wrongKey };
+  const offer = { forkRepo: victim.repoName, updatedProjectData: 'bmV3', ...wrongKey };
+
+  expect((await send(address, 'POST', '/createBranch', branch)).status).toBe(403);
+  expect((await send(address, 'POST', '/create-pr', offer)).status).toBe(403);
+});
+
+test('a text longer than anyone types, or too many tags, gets 400', async () => {
+  const address = await startPlanet();
+
+  const long = await createProject(address, { projectName: 'x'.repeat(101) });
+  const tags = Array.from({ length: 11 }, () => 'loop');
+  const tagged = await send(address, 'POST', '/publish', { repoName: 'any', key: 'k', tags });
+
+  expect(long.status).toBe(400);
+  expect(tagged.status).toBe(400);
+});
+
+test('only a small PNG is kept as a picture', () => {
+  const small = asDataUrl(pngOfSize(240, 180));
+
+  expect(readPicture(small)).toBe(small.split(',')[1]);
+  expect(readPicture(asDataUrl(pngOfSize(50_000, 50_000)))).toBeUndefined();
+  expect(readPicture(asDataUrl(Buffer.from('<svg onload="alert(1)"/>')))).toBeUndefined();
+  expect(readPicture(asDataUrl(pngOfSize(9, 9), 'image/svg+xml'))).toBeUndefined();
+  const huge = Buffer.concat([pngOfSize(240, 180), Buffer.alloc(150_000)]);
+  expect(readPicture(asDataUrl(huge))).toBeUndefined();
+});
+
+test('a remix of a remix keeps a name short enough for a folder', async () => {
+  const address = await startPlanet();
+  let { repoName } = await createProject(address, { repoName: 'x'.repeat(200) });
+
+  for (let round = 0; round < 6; round += 1) {
+    const { body } = await send(address, 'POST', '/fork', { repositoryName: repoName });
+    repoName = String(fieldOf(body, 'repoName'));
+  }
+
+  expect(repoName).toMatch(/^fork-/);
+  expect(repoName.length).toBeLessThan(200);
+});

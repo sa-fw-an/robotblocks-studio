@@ -118,7 +118,6 @@
 }
 
 /* Quiet buttons with a thin edge, like Reset to defaults, Install app and the empty tools list's Turn on tools. */
-.rbs-server-turn-on,
 .rbs-install-app,
 .rbs-tools-none button,
 .rbs-plugin-tool-buttons button {
@@ -132,18 +131,15 @@
   min-height: var(--rbs-touch);
 }
 
-:is(.rbs-server-turn-on, .rbs-install-app, .rbs-plugin-tool-buttons button):disabled {
+:is(.rbs-install-app, .rbs-plugin-tool-buttons button):disabled {
   color: var(--ui-muted);
   cursor: default;
 }
 
 @media (hover: hover) {
-  :is(
-      .rbs-server-turn-on,
-      .rbs-install-app,
-      .rbs-tools-none button,
-      .rbs-plugin-tool-buttons button
-    ):not(:disabled):hover {
+  :is(.rbs-install-app, .rbs-tools-none button, .rbs-plugin-tool-buttons button):not(
+      :disabled
+    ):hover {
     background: var(--rbs-surface-hover);
   }
 }

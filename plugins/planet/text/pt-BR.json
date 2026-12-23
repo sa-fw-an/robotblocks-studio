@@ -11,7 +11,6 @@
     "back": "Voltar para o meu projeto",
     "tutorial": "Como funciona",
     "search": "Buscar projetos e pessoas",
-    "openSettings": "Abrir Configurações",
     "tryAgain": "Tentar de novo"
   },
   "screens": {
@@ -235,9 +234,10 @@
     "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar."
   },
   "problems": {
-    "off": "Este servidor funciona sem o Planeta. Escolha outro nas Configurações.",
+    "off": "Este servidor funciona sem o Planeta.",
     "noAnswer": "O Planeta não responde. Tente de novo daqui a pouco.",
     "tooMany": "Muitos pedidos de uma vez. Espere um pouco e tente de novo.",
+    "full": "O Planet está cheio. Por enquanto, nada novo cabe nele.",
     "wrongKey": "Este navegador não pode mudar esse projeto.",
     "notFound": "Esse projeto não está mais no Planeta.",
     "badInput": "O Planeta não conseguiu usar isso. Confira as palavras e tente de novo.",
@@ -248,11 +248,11 @@
     "tooManyWaiting": "Já tem 5 salvamentos esperando para sincronizar. Conecte-se à internet para enviá-los primeiro.",
     "stillWaiting": "Este projeto está esperando para ir para a internet primeiro.",
     "other": "Algo deu errado no servidor. Tente de novo.",
-    "notConnected": "O Planeta precisa de um servidor. Adicione o endereço dele nas Configurações."
+    "notConnected": "O Planeta precisa de um servidor."
   },
   "link": {
     "pressPlay": "Toque em Executar para ouvir este projeto.",
     "play": "Executar",
-    "notConnected": "Este link abre um projeto do Planeta, mas o Planeta não está conectado. Adicione um servidor nas Configurações e abra o link de novo."
+    "notConnected": "Este link abre um projeto do Planeta, mas o Planeta não está conectado."
   }
 }

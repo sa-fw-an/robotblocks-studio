@@ -13,40 +13,8 @@ provider on your own computer. `.env.example` has the lines for each provider, l
 `AI_MODEL=openai/gpt-oss-20b` for Groq. Model names change: check your provider's list of models
 before you choose one; a name it no longer has gives `model-not-found`.
 
-Choose a plain chat model, or set `AI_REASONING_EFFORT` for a thinking one. A reasoning model
-(OpenAI's o-series and GPT-5, or a Claude model with thinking on) thinks before it answers, and its
-thinking counts towards each tool's answer limit (300 to 4000 tokens), so it may run out and give no
-answer (`too-long`). In the openai style, any `AI_REASONING_EFFORT` but `none` sends no answer
-limit at all, so the thinking can't use it up; each tool's rules still keep the words short. The
-openai style names that limit `max_tokens`, which most providers know; newer OpenAI models want
-`max_completion_tokens` instead: set `AI_TOKENS_FIELD=max_completion_tokens` for them.
-
-When an answer stops because it ran out of tokens (`finish_reason` `length`, or Anthropic's
-`stop_reason` `max_tokens`), the half answer is never shown: the problem is `too-long`, and the app
-asks the owner to choose a model that doesn't think first, or to set `AI_REASONING_EFFORT`. That
-setting (`none`, `minimal`, `low`, `medium` or `high`) is sent as `reasoning_effort` in the openai
-style; each provider takes some of the values.
-
-A free tier is often full and answers busy (HTTP 429 or 503): the server gives `provider-busy`,
-and the app says the AI is busy and to try again in a minute. `AI_BACKUP_MODEL` names
-a second model on the same provider, with the same key and settings, that gets the question when
-the first one is busy, is down, or has not answered in 45 seconds. NVIDIA's free models, with a thinking one first and a backup:
-
-```sh
-AI_BASE_URL=https://integrate.api.nvidia.com/v1
-AI_MODEL=moonshotai/kimi-k3.1-pro
-AI_REASONING_EFFORT=low
-AI_BACKUP_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
-```
-
-Amazon Bedrock works through its OpenAI-style address, with a Bedrock API key:
-
-```sh
-AI_BASE_URL=https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1
-AI_API_KEY=your Bedrock API key
-AI_MODEL=openai.gpt-oss-120b-1:0
-AI_TOKENS_FIELD=max_completion_tokens
-```
+Which model to choose, thinking models, and a **backup** model for when the first is busy or used up:
+[choose-a-model.md](choose-a-model.md).
 
 ## Its parts
 
@@ -73,8 +41,8 @@ AI_TOKENS_FIELD=max_completion_tokens
   unless the tool can show the words anyway (`toReplyAnyway`), as the Helper can: then the app
   reads them and says what is wrong. If asking again fails, like a busy provider, such a tool gets
   the first words.
-- `ask-model.ts` also waits when a busy provider (429) says to come back within 40 seconds
-  (`Retry-After`), then asks once more. Free tiers count tokens a minute, so a second ask often
+- With no other model left to ask, `ask-model.ts` also waits when a busy provider (429) says to come
+  back within 40 seconds (`Retry-After`), then asks once more. Free tiers count tokens a minute, so a second ask often
   needs this.
 - `chat-messages.ts`: reads a chat the app sent, `[{ role: 'learner' | 'ai', text }]`, as the
   model's messages. It must end with the learner's message; too many or too long messages, or a

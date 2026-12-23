@@ -11,7 +11,6 @@
     "back": "Layihəmə qayıt",
     "tutorial": "Necə işləyir",
     "search": "Layihələri və adamları axtar",
-    "openSettings": "Ayarları aç",
     "tryAgain": "Yenidən cəhd et"
   },
   "screens": {
@@ -235,9 +234,10 @@
     "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər."
   },
   "problems": {
-    "off": "Bu server Planetsiz işləyir. Ayarlarda başqasını seç.",
+    "off": "Bu server Planetsiz işləyir.",
     "noAnswer": "Planet cavab vermir. Bir azdan yenə yoxla.",
     "tooMany": "Eyni anda çox sorğu var. Bir az gözlə, sonra yenə yoxla.",
+    "full": "Planet doludur. Hələlik ona yeni heç nə sığmır.",
     "wrongKey": "Bu brauzer həmin layihəni dəyişə bilməz.",
     "notFound": "Həmin layihə artıq Planetdə yoxdur.",
     "badInput": "Planet bundan istifadə edə bilmədi. Sözləri yoxla və yenə cəhd et.",
@@ -248,11 +248,11 @@
     "tooManyWaiting": "Artıq 5 yadda saxlama sinxronlaşmanı gözləyir. Əvvəlcə onları göndərmək üçün onlayn ol.",
     "stillWaiting": "Bu layihə əvvəlcə onlayn olmağı gözləyir.",
     "other": "Serverdə nəsə səhv getdi. Yenə yoxla.",
-    "notConnected": "Planetə server lazımdır. Ünvanını Ayarlarda əlavə et."
+    "notConnected": "Planetə server lazımdır."
   },
   "link": {
     "pressPlay": "Bu layihəni eşitmək üçün Səsləndir düyməsinə bas.",
     "play": "Səsləndir",
-    "notConnected": "Bu keçid Planetdəki layihəni açır, amma Planet qoşulmayıb. Ayarlarda server əlavə et, sonra keçidi yenidən aç."
+    "notConnected": "Bu keçid Planetdəki layihəni açır, amma Planet qoşulmayıb."
   }
 }

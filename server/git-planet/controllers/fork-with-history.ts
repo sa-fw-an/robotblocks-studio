@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
 import { forkWithHistory } from '../services/fork-with-history.ts';
 import { forkNamesOf, insertForkRow } from './fork-project.ts';
@@ -20,7 +20,6 @@ export async function handleForkWithHistory(req: Request, res: Response): Promis
     const { repoName, key, projectData } = fork;
     res.json({ success: true, repoName, key, projectData, description: fork.description });
   } catch (error) {
-    logError('handleForkWithHistory', error);
-    res.status(500).json({ error: 'Failed to fork with history.' });
+    answerFailure(res, 'handleForkWithHistory', error, 'Failed to fork with history.');
   }
 }

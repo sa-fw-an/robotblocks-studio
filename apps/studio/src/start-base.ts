@@ -17,7 +17,7 @@ import type { Program, ProgramSetup } from '@rbs/program';
 import studioPackage from '../package.json' with { type: 'json' };
 import { readJoinedSetting } from './joined-settings';
 import { makeProgramSetup, makeRunParts } from './kernel-parts';
-import { chosenServerAddress } from './server-address';
+import { chooseServerAddress } from './server-address';
 
 /** The app's own version, written into every project it saves and shown in Help ▸ About. */
 export const APP_VERSION = studioPackage.version;
@@ -218,7 +218,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       }),
     changeUserSetting: setup.changeUserSetting,
     server: {
-      address: () => chosenServerAddress(setup.readUserValues()),
+      address: chooseServerAddress,
       // A connector never given an address stays off.
       ...(setup.serverConnection ?? makeServerConnector()),
     },

@@ -108,9 +108,11 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 |---|---|---|
 | **server** | The optional local program in `server/` that some plugins call, like for sharing projects. The app works without it. | backend, API |
 | **server feature** | One part of the server with its own routes, like sharing projects. It is on when its lines in `server/.env` are filled in. | service, module |
-| **server address** | Where the app finds the server, like `http://localhost:8787`. A plugin reads it with `api.server.address()`. | server URL |
+| **server address** | Where the app finds the server, like `http://localhost:8787`. It is set when the app is built (`VITE_RBS_SERVER`). A plugin reads it with `api.server.address()`. | server URL |
+| **public server** | A server that people on the internet can reach. It starts only with safe settings. | production |
+| **container** | A closed box with its own files and network that a program runs in. The public server has three: the **door** callers come in by, the server, and the **exit** to the AI providers. | VM |
 | **route** | One thing the server answers, by method and path, like `GET /health`. | endpoint |
-| **connection** | The one line the app keeps open to the server (`GET /events`). The server says hello with its features when it opens, and pings every 25 seconds. Settings shows it: Connected, Connecting…, Lost connection, or Working on your own. | socket, link, subscription |
+| **connection** | The one line the app keeps open to the server (`GET /events`). The server says hello with its features when it opens, and pings every 25 seconds. It is `connected`, `connecting`, `lost`, or `off` when the app has no server. | socket, link, subscription |
 | **ping** | The small message the server sends on the connection every 25 seconds, so the app knows it is still there. | heartbeat, keep-alive |
 | **Planet** | The server feature for sharing projects: each project is a repo with its history. Track, save moments, travel back, share, find, like and remix. | gallery, community |
 | **repo** | One project on Planet, with its save, picture and every saved version. Its name is the `repoName`. | folder, record |
@@ -133,6 +135,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **place** | Where a member is in the workspace: their pointer and the blocks they selected. | cursor, presence |
 | **room snapshot** | The whole project of a room as it was after one step, sent by a member, so a new member needs only the steps after it. | save point (that one is kept in the browser) |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
+| **backup** | The second AI model, asked when the first is busy, used up, down or slow. Meanwhile the first one **rests**. | fallback |
 | **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
 | **mentor** | The AI that talks with the learner in Ask's Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |
 

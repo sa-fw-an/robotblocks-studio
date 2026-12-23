@@ -42,7 +42,6 @@ import './toolbar.css';
 import './layout.css';
 import './settings.css';
 import './setting-rows.css';
-import './server-row.css';
 import './dialogs.css';
 import './switch.css';
 import './phone.css';

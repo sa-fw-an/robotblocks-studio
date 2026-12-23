@@ -47,7 +47,7 @@ async function askOnce(api: PluginApi, feature: string): Promise<FeatureCheck> {
   return checkIn(await askHealth(address), feature, address);
 }
 
-/** Makes the `server-check` service for the server address the person has set now. */
+/** Makes the `server-check` service for the server the app was built to call. */
 export function makeServerCheck(api: PluginApi): ServerCheckService {
   return {
     async checkFeature(feature) {

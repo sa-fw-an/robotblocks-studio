@@ -1,0 +1,15 @@
+# Nothing comes into the image but what is named here with a !
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!server
+# And of server/, never these.
+server/.env*
+server/**/*.env
+server/**/*.env.example
+server/**/*.pem
+server/data
+server/tests
+server/**/node_modules
+server/**/*.md
