@@ -83,13 +83,23 @@ async function sendAll(parts: SignedInParts): Promise<Synced> {
   return synced;
 }
 
+// Every open tab hears that the browser is back online, and all have the same drafts, so one tab at a time sends them.
+async function whenNoOtherTabSends(send: () => Promise<Synced>): Promise<Synced> {
+  // Browsers have no locks on a page served over plain http.
+  if (!('locks' in navigator)) return send();
+  const name = `robotblocks-planet-sync:${new URL('./', location.href).pathname}`;
+  return navigator.locks.request(name, { ifAvailable: true }, (lock) =>
+    lock === null ? { sent: 0 } : send(),
+  );
+}
+
 /** Sends every draft saved offline to the signed-in account on Planet, oldest first. Signed out, they wait. */
 export async function syncDrafts(parts: SyncParts): Promise<Synced> {
   const session = readSession(parts.planet);
   if (session === undefined || syncing.has(parts.planet)) return { sent: 0 };
   syncing.add(parts.planet);
   try {
-    return await sendAll({ ...parts, session });
+    return await whenNoOtherTabSends(() => sendAll({ ...parts, session }));
   } finally {
     syncing.delete(parts.planet);
   }

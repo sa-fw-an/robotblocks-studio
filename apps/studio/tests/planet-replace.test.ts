@@ -12,6 +12,7 @@ import {
   SIGNED_IN,
   TRACKED,
 } from '../../../plugins/planet/tests/show-planet';
+import { stubLocks } from '../../../plugins/planet/tests/start-planet';
 import { messagesDelivered, startTestBase } from './test-base';
 
 afterEach(() => {
@@ -22,6 +23,7 @@ afterEach(() => {
 // The app's own storage, so opening keeps or changes the open project's id as it really does.
 async function startWithTrackedProject() {
   vi.stubGlobal('indexedDB', makeFakeDraftsDb().indexedDB);
+  stubLocks();
   const { kernel, program } = await startTestBase(['logic', 'planet']);
   const storage = startProjectStorage({
     database: makeMemoryDatabase(),

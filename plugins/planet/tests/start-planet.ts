@@ -4,7 +4,7 @@ import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
-import { vi } from 'vitest';
+import { afterEach, vi } from 'vitest';
 import contents from '../main';
 import { makeFakeDraftsDb } from './fake-drafts-db';
 import info from '../plugin';
@@ -66,17 +66,43 @@ function standIn(plugin: string, serviceName: string, service: object) {
   };
 }
 
+/** Stands in for the browser's locks, which every tab shares: one holder at a time, and the others get null. */
+export function stubLocks(): void {
+  let isHeld = false;
+  const request = async (
+    _name: string,
+    _options: object,
+    act: (lock: object | null) => Promise<unknown>,
+  ) => {
+    if (isHeld) return act(null);
+    isHeld = true;
+    try {
+      return await act({});
+    } finally {
+      isHeld = false;
+    }
+  };
+  Object.defineProperty(navigator, 'locks', { value: { request }, configurable: true });
+}
+
+// A Planet left running would answer the next test's events, and could hold its lock.
+const running: { stopPlugins: () => void }[] = [];
+afterEach(() => {
+  for (const kernel of running.splice(0)) kernel.stopPlugins();
+});
+
 /** Starts Planet with server-check giving `check`, its drafts in a fresh fake IndexedDB, and with
  * `restore` a stand-in save-points plugin for going back to a version. */
-export function startPlanet(
+export async function startPlanet(
   check: FeatureCheck | ReturnType<typeof makeCheck>,
   base: Partial<BaseParts> = {},
   restore?: SavePointsRestoreService,
 ) {
   vi.stubGlobal('indexedDB', makeFakeDraftsDb().indexedDB);
+  stubLocks();
   const savePoints =
     restore === undefined ? [] : [standIn('save-points', 'save-points.restore', restore)];
-  return startPlugins({
+  const kernel = await startPlugins({
     catalog: [
       { info, load: () => Promise.resolve(contents) },
       serverCheckStandIn('read' in check ? check : makeCheck(check)),
@@ -88,4 +114,6 @@ export function startPlanet(
       throw error;
     },
   });
+  running.push(kernel);
+  return kernel;
 }
