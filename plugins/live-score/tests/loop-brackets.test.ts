@@ -139,3 +139,14 @@ test('a loop of turtle moves at one moment spans the grace moves where the turtl
     [places[2]],
   ]);
 });
+
+test('a loop of very many moves still gets its bracket', () => {
+  const thread = emptyThread();
+  thread.passes.push({ loop: 'r1', pass: 1, notesBefore: 0, movesBefore: 0 });
+  for (let index = 0; index < 200_000; index++) {
+    const place = { at: index, block: 'f', kind: 'forward' as const };
+    thread.moves.push({ ...place, thread: 1, isPenDown: true });
+  }
+
+  expect(findLoopBrackets(thread)).toHaveLength(1);
+});
