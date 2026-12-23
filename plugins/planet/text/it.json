@@ -11,7 +11,6 @@
     "back": "Torna al mio progetto",
     "tutorial": "Come funziona",
     "search": "Cerca progetti e persone",
-    "openSettings": "Apri Impostazioni",
     "tryAgain": "Riprova"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Segui il mio progetto…",
     "openHere": "Aperto ora",
     "shown": "Sul Pianeta",
-    "hidden": "Solo tu",
+    "hidden": "Nascosto",
     "waiting": "Aspetta di andare online",
     "open": "Apri",
     "search": "Cerca nei miei progetti",
@@ -113,6 +112,7 @@
     "waitingNote": "Momenti salvati qui che aspettano di sincronizzarsi: {count}. Ne possono aspettare ancora {room}.",
     "share": "Condividi sul Pianeta…",
     "hide": "Nascondi dal Pianeta",
+    "hideNote": "Anche se nascosto, chi ha il link può aprirlo.",
     "branch": "Crea un ramo…",
     "duplicate": "Duplica",
     "offer": "Proponi le mie modifiche…",
@@ -123,11 +123,13 @@
     "title": "Modifiche proposte a te",
     "none": "Ancora nessuno ha proposto modifiche.",
     "by": "Da {maker}, {when}",
-    "open": "Apri"
+    "open": "Apri",
+    "close": "Rifiuta",
+    "fromRemix": "Modifiche da un remix"
   },
   "trackDialog": {
     "title": "Segui il mio progetto",
-    "intro": "Il Pianeta tiene questo come primo momento, solo per te. Salva altri momenti più tardi, torna a uno qualsiasi e condividilo quando sei pronto.",
+    "intro": "Il Pianeta tiene questo come primo momento. Resta nascosto finché non lo condividi, ma chi ha il link può aprirlo. Salva altri momenti più tardi, torna a uno qualsiasi e condividilo quando sei pronto.",
     "name": "Nome",
     "description": "Che cos'è?",
     "keyNote": "Solo questo browser potrà cambiarlo in futuro. Se i dati di questo sito vengono cancellati, o usi un altro browser, nessuno potrà farlo.",
@@ -223,7 +225,7 @@
     "tracked": "Ora lo segui. Ogni momento che salvi viene tenuto.",
     "trackWaiting": "Sei offline. Inizierà a essere seguito quando tornerai online.",
     "shared": "Condiviso sul Pianeta.",
-    "hidden": "Nascosto. Solo tu puoi trovarlo.",
+    "hidden": "Nascosto. Chi ha il link può ancora aprirlo.",
     "reported": "Segnalato. Grazie.",
     "downloaded": "Scaricato.",
     "momentSaved": "Momento salvato. Lo trovi in Viaggio nel tempo.",
@@ -232,12 +234,14 @@
     "wentBack": "Sei tornato a quel momento. Annulla riporta indietro le tue modifiche.",
     "cleared": "Le tue modifiche sono state annullate. Annulla le riporta indietro.",
     "branched": "Ramo creato.",
-    "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle."
+    "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle.",
+    "offerClosed": "Proposta rifiutata."
   },
   "problems": {
-    "off": "Questo server funziona senza il Pianeta. Scegline un altro nelle Impostazioni.",
+    "off": "Questo server funziona senza il Pianeta.",
     "noAnswer": "Il Pianeta non risponde. Riprova tra un momento.",
     "tooMany": "Troppe richieste insieme. Aspetta un po', poi riprova.",
+    "full": "Planet è pieno. Per ora non ci sta niente di nuovo.",
     "wrongKey": "Questo browser non può cambiare quel progetto.",
     "notFound": "Quel progetto non è più sul Pianeta.",
     "badInput": "Il Pianeta non ha potuto usarlo. Controlla le parole e riprova.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "5 salvataggi aspettano già di sincronizzarsi. Prima vai online per inviarli.",
     "stillWaiting": "Questo progetto aspetta prima di andare online.",
     "other": "Qualcosa è andato storto sul server. Riprova.",
-    "notConnected": "Il Pianeta ha bisogno di un server. Aggiungi il suo indirizzo nelle Impostazioni."
+    "notConnected": "Il Pianeta ha bisogno di un server."
   },
   "link": {
     "pressPlay": "Premi Suona per ascoltare questo progetto.",
     "play": "Suona",
-    "notConnected": "Questo link apre un progetto del Pianeta, ma il Pianeta non è connesso. Aggiungi un server nelle Impostazioni, poi apri di nuovo il link."
+    "notConnected": "Questo link apre un progetto del Pianeta, ma il Pianeta non è connesso."
   }
 }

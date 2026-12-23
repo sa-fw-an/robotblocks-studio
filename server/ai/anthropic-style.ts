@@ -1,12 +1,12 @@
 import { fieldOf } from '../json.ts';
-import type { AiConfig } from './ai-config.ts';
+import type { AiProvider } from './ai-config.ts';
 import type { ModelRequest, ProviderCall } from './model-types.ts';
 
 // The Messages API version this call is written for. Anthropic needs it in every call.
 const ANTHROPIC_VERSION = '2026-10-21';
 
 /** A Messages call, as Anthropic takes it: the rules go in `system`, not in a message. */
-export function anthropicCall(config: AiConfig, request: ModelRequest): ProviderCall {
+export function anthropicCall(config: AiProvider, request: ModelRequest): ProviderCall {
   const headers: Record<string, string> = {
     'content-type': 'application/json',
     'anthropic-version': ANTHROPIC_VERSION,

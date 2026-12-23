@@ -6,6 +6,7 @@ import { defineBlock, definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, PluginContents, SentMessage } from '@rbs/plugin-api';
 import type { SoundService } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
+import type { PeopleStore } from '@rbs/app';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import type { Base } from '../src/start-base';
 
@@ -65,12 +66,13 @@ function withoutReplaced(entries: CatalogEntry[], extraPlugins: CatalogEntry[]):
 }
 
 // Settings from outside the project: the preset's, grouped by owner, and the user's, by full name.
-// `assets` and `toolWindows` stand in for this browser's files and the App's tool windows; by default there are none.
+// `assets`, `toolWindows` and `people` stand in for this browser's files, the App's tool windows and the people its workspace draws; by default there are none.
 type TestSettings = {
   presetSettings?: Record<string, PlainObject>;
   userValues?: Record<string, PlainValue>;
   assets?: Base['assets'];
   toolWindows?: typeof NO_TOOL_WINDOWS;
+  people?: PeopleStore;
 };
 
 // The real Kernel, Program and Engine, with the real plugins but a quiet sound, on the test clock.
@@ -98,6 +100,7 @@ export async function startTestBase(
     showBlock: toolWindows.showBlock,
     showPalette: toolWindows.showPalette,
     openSettings: toolWindows.openSettings,
+    people: settings.people,
     reportError: (error) => errors.push(error),
   });
   return { ...base, clock, errors, notified };

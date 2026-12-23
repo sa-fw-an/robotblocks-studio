@@ -14,6 +14,16 @@
     "textOnColor": "#0E0F15",
     "shadow": "#0000005C"
   },
+  "people": [
+    "#6CB6F5",
+    "#F59A6C",
+    "#6FD193",
+    "#C99BF2",
+    "#F58BB4",
+    "#5FD0D6",
+    "#E3C15A",
+    "#B3BDCB"
+  ],
   "blockText": "#282828",
   "minimumContrast": 4.5,
   "stageBrightness": 0.88,

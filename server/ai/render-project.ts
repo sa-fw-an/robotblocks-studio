@@ -1,5 +1,6 @@
 import { fieldOf } from '../json.ts';
 import type { BlockSpecs } from './block-specs.ts';
+import { asData, shortName } from './prompt-text.ts';
 import type { ProjectTree, TreeBlock, TreeSlot } from './project-reader.ts';
 
 const INDENT = '  ';
@@ -34,10 +35,10 @@ function slotText(specs: BlockSpecs, slot: TreeSlot): string {
 // its label, like `set tempo beats per minute 90, beat value 1/4`.
 function blockLine(specs: BlockSpecs, block: TreeBlock): string {
   const spec = specs.get(block.name);
-  if (spec === undefined) return `${block.name} (not a known block)`;
+  if (spec === undefined) return `${shortName(block.name)} (not a known block)`;
   const slots = block.slots.map(([name, slot]) => {
     if (block.slots.length === 1) return slotText(specs, slot);
-    const label = spec.slots.find((part) => part.name === name)?.label ?? name;
+    const label = spec.slots.find((part) => part.name === name)?.label ?? shortName(name);
     return `${label} ${slotText(specs, slot)}`;
   });
   return [spec.label, slots.join(', ')].join(' ').trim();
@@ -85,7 +86,7 @@ function addMouths(lines: string[], specs: BlockSpecs, block: TreeBlock, depth: 
   // A mouth's name helps only when the block has more than one, like then and else.
   const isNamed = block.mouths.length > 1;
   for (const [name, inside] of block.mouths) {
-    const label = spec?.mouths.find((part) => part.name === name)?.label ?? name;
+    const label = spec?.mouths.find((part) => part.name === name)?.label ?? shortName(name);
     if (isNamed) lines.push(`${INDENT.repeat(depth + 1)}[${label}]`);
     addBlocks(lines, specs, inside, depth + 1);
   }
@@ -131,5 +132,5 @@ function renderStack(specs: BlockSpecs, stack: readonly TreeBlock[], number: num
 /** The project as plain text for the model: each stack under a heading that says when it runs, one
  * block a line by label and slots, a mouth's blocks indented, and a run of plain notes on one line. */
 export function renderProject(specs: BlockSpecs, tree: ProjectTree): string {
-  return tree.map((stack, index) => renderStack(specs, stack, index + 1)).join('\n\n');
+  return asData(tree.map((stack, index) => renderStack(specs, stack, index + 1)).join('\n\n'));
 }

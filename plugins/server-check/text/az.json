@@ -2,8 +2,8 @@
   "title": "Server yoxlaması",
   "description": "Ortaq serverdən nə təklif etdiyini soruşur ki, ona ehtiyacı olan plaginlər sönsün və səbəbini desin.",
   "whyOff": {
-    "noAddress": "Server təyin edilməyib. Onun ünvanını Ayarlarda, Onlayn bölməsində yaz.",
-    "noAnswer": "Server cavab vermir. Onun işlədiyini və Ayarlardakı ünvanının düzgün olduğunu yoxla.",
+    "noAddress": "Server təyin edilməyib.",
+    "noAnswer": "Server cavab vermir. Yenidən cəhd et.",
     "featureOff": "Server cavab verir, amma onun bu hissəsi qurulmayıb."
   }
 }

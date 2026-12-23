@@ -3,14 +3,16 @@ import { fieldOf } from '../../json.ts';
 import { getDb, textOf } from '../lib/db.ts';
 import { hashKey, isSameText } from '../lib/hash.ts';
 import { logError } from '../lib/log-error.ts';
+import { readPicture } from '../lib/picture-check.ts';
 import { textField } from '../lib/request-fields.ts';
-import { isImageDataUrl, updateThumbnailFile } from '../services/update-thumbnail.ts';
+import { updateThumbnailFile } from '../services/update-thumbnail.ts';
 
 // The picture is the canvas at the moment of publishing; a project is still published when it can't be written.
 async function writeThumbnail(repoName: string, thumbnail: unknown): Promise<boolean> {
-  if (!isImageDataUrl(thumbnail)) return false;
+  const picture = readPicture(thumbnail);
+  if (picture === undefined) return false;
   try {
-    await updateThumbnailFile(repoName, thumbnail);
+    await updateThumbnailFile(repoName, picture);
     return true;
   } catch (error) {
     logError('handlePublishProject', error);

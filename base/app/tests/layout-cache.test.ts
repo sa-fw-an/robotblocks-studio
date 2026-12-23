@@ -4,6 +4,7 @@ import appText from '../text/en.json' with { type: 'json' };
 import { makeEditorView, makeFindText } from '../src/index';
 import { makeBlockEditor, makeEditorState } from '../src/editor/block-editor';
 import type { BlockEditor } from '../src/editor/block-editor';
+import { makePeopleStore } from '../src/editor/people-store';
 import { makeFragments } from '../src/editor/fragments';
 import { makeUserSettings } from '../src/storage/user-settings';
 import { makeMemoryDatabase } from './memory-database';
@@ -64,6 +65,7 @@ async function makeCountingEditor(): Promise<{
       readAsset: () => Promise.resolve(undefined),
     },
     makeEditorState({
+      people: makePeopleStore(),
       messages: world.kernel.messages,
       takeDueHighlights: () => [],
       source: world.source,

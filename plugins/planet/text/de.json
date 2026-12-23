@@ -11,7 +11,6 @@
     "back": "Zurück zu meinem Projekt",
     "tutorial": "So funktioniert es",
     "search": "Projekte und Leute suchen",
-    "openSettings": "Einstellungen öffnen",
     "tryAgain": "Noch einmal versuchen"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Mein Projekt verfolgen…",
     "openHere": "Jetzt öffnen",
     "shown": "Auf Planet",
-    "hidden": "Nur du",
+    "hidden": "Versteckt",
     "waiting": "Wartet darauf, online zu gehen",
     "open": "Öffnen",
     "search": "In meinen Projekten suchen",
@@ -113,6 +112,7 @@
     "waitingNote": "{count} hier gespeichert warten aufs Abgleichen. {room} weitere können noch warten.",
     "share": "Auf Planet teilen…",
     "hide": "Vor Planet verstecken",
+    "hideNote": "Auch versteckt kann es jeder öffnen, der den Link hat.",
     "branch": "Einen Zweig machen…",
     "duplicate": "Verdoppeln",
     "offer": "Meine Änderungen anbieten…",
@@ -123,11 +123,13 @@
     "title": "Änderungen, die dir angeboten wurden",
     "none": "Noch hat dir niemand Änderungen angeboten.",
     "by": "Von {maker}, {when}",
-    "open": "Öffnen"
+    "open": "Öffnen",
+    "close": "Ablehnen",
+    "fromRemix": "Änderungen aus einem Remix"
   },
   "trackDialog": {
     "title": "Mein Projekt verfolgen",
-    "intro": "Planet behält das als ersten Moment, nur für dich. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
+    "intro": "Planet behält das als ersten Moment. Es bleibt versteckt, bis du es teilst, aber wer den Link hat, kann es öffnen. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
     "name": "Name",
     "description": "Was ist es?",
     "keyNote": "Nur dieser Browser kann es später ändern. Wenn die Daten dieser Seite gelöscht werden oder du einen anderen Browser benutzt, kann es niemand mehr.",
@@ -223,7 +225,7 @@
     "tracked": "Verfolgen gestartet. Jeder Moment, den du speicherst, wird behalten.",
     "trackWaiting": "Du bist offline. Das Verfolgen startet, wenn du wieder online bist.",
     "shared": "Auf Planet geteilt.",
-    "hidden": "Versteckt. Nur du kannst es finden.",
+    "hidden": "Versteckt. Wer den Link hat, kann es weiter öffnen.",
     "reported": "Gemeldet. Danke!",
     "downloaded": "Heruntergeladen.",
     "momentSaved": "Moment gespeichert. Er ist in der Zeitreise.",
@@ -232,12 +234,14 @@
     "wentBack": "Zu diesem Moment zurückgegangen. Rückgängig holt deine Änderungen zurück.",
     "cleared": "Deine Änderungen sind rückgängig gemacht. Rückgängig holt sie zurück.",
     "branched": "Zweig gemacht.",
-    "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen."
+    "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen.",
+    "offerClosed": "Angebot abgelehnt."
   },
   "problems": {
-    "off": "Dieser Server läuft ohne Planet. Wähle in den Einstellungen einen anderen.",
+    "off": "Dieser Server läuft ohne Planet.",
     "noAnswer": "Planet antwortet nicht. Versuch es gleich noch einmal.",
     "tooMany": "Zu viel auf einmal. Warte ein bisschen und versuch es dann noch einmal.",
+    "full": "Planet ist voll. Im Moment passt nichts Neues hinein.",
     "wrongKey": "Dieser Browser kann dieses Projekt nicht ändern.",
     "notFound": "Dieses Projekt ist nicht mehr auf Planet.",
     "badInput": "Planet konnte das nicht benutzen. Prüf die Wörter und versuch es noch einmal.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "5 Speicherungen warten schon aufs Abgleichen. Geh online, um sie zuerst zu senden.",
     "stillWaiting": "Dieses Projekt wartet darauf, zuerst online zu gehen.",
     "other": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal.",
-    "notConnected": "Planet braucht einen Server. Trag seine Adresse in den Einstellungen ein."
+    "notConnected": "Planet braucht einen Server."
   },
   "link": {
     "pressPlay": "Drück Spielen, um dieses Projekt zu hören.",
     "play": "Spielen",
-    "notConnected": "Dieser Link öffnet ein Projekt auf Planet, aber Planet ist nicht verbunden. Trag in den Einstellungen einen Server ein und öffne den Link dann noch einmal."
+    "notConnected": "Dieser Link öffnet ein Projekt auf Planet, aber Planet ist nicht verbunden."
   }
 }

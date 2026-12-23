@@ -7,6 +7,7 @@ const ROOMS_PORT = 4175; // the app's own optional server, with only live rooms 
 const TOUCH_TESTS = /touch-[a-z-]+\.test/;
 
 export default defineConfig({
+  globalSetup: './apps/studio/e2e/check-build.ts',
   testDir: 'apps/studio/e2e',
   // Each test opens its own page, so the tests inside one file can run side by side on separate workers too.
   fullyParallel: true,

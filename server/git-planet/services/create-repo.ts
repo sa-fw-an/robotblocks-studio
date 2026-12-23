@@ -8,7 +8,6 @@ import { sanitizeTopics } from '../lib/sanitize-topics.ts';
 type RepoFileToWrite = { path: string; base64: string };
 
 const NAME_TAKEN_STATUS = 422;
-const PNG_DATA_URL = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/;
 
 function hasNameTakenMessage(value: unknown): boolean {
   const message = fieldOf(value, 'message');
@@ -33,14 +32,12 @@ async function makeRepoWithFreeName(host: GitHost, name: string, description: st
   }
 }
 
-function listFiles(projectData: unknown, metaData: unknown, thumbnailDataUrl?: string) {
+function listFiles(projectData: unknown, metaData: unknown, thumbnail?: string) {
   const toBase64 = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64');
   const files: RepoFileToWrite[] = [
     { path: 'projectData.json', base64: toBase64(projectData) },
     { path: 'metaData.json', base64: toBase64(metaData) },
   ];
-  const thumbnail =
-    thumbnailDataUrl === undefined ? undefined : PNG_DATA_URL.exec(thumbnailDataUrl)?.[1];
   if (thumbnail !== undefined) files.push({ path: 'thumbnail.png', base64: thumbnail });
   return files;
 }
@@ -48,13 +45,13 @@ function listFiles(projectData: unknown, metaData: unknown, thumbnailDataUrl?: s
 /** Makes a public project repo with its save, metadata, picture and topics, and gives back its address. */
 export async function createRepo(
   repoName: string,
-  projectData: unknown,
+  projectData: string,
   metaData: unknown,
-  details: { description: string; theme: string; thumbnailDataUrl?: string },
+  details: { description: string; theme: string; thumbnail?: string },
 ): Promise<string> {
   const host = getGitHost();
   const repo = await makeRepoWithFreeName(host, repoName, details.description);
-  const files = listFiles(projectData, metaData, details.thumbnailDataUrl);
+  const files = listFiles(projectData, metaData, details.thumbnail);
   await Promise.all(
     files.map((file) => host.putFile(repo.name, { ...file, message: `Add ${file.path}` })),
   );

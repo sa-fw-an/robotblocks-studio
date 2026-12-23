@@ -5,8 +5,7 @@ import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import type { AppWindowProps } from './app-window-props';
 import { InstallRow } from './InstallRow';
-import { ServerRow } from './ServerRow';
-import { GENERAL_SECTION, ONLINE_SECTION, PLUGINS_SECTION } from './setting-sections';
+import { GENERAL_SECTION, PLUGINS_SECTION } from './setting-sections';
 import type { SettingSection } from './setting-sections';
 import { resetSettingsStep } from './setting-steps';
 import { SettingRows } from './SettingRows';
@@ -26,25 +25,9 @@ export type SettingsScreenProps = {
   installOffer: AppWindowProps['installOffer'];
   // The Plugins section's page: What you make and every plugin's switch, with links to the plugins' sections.
   pluginsPage: AppWindowProps['pluginsPage'];
-  // The server row's way to turn on what a server offers.
-  pluginSwitches: AppWindowProps['pluginSwitches'];
-  // The server row shows the connection to the server live.
-  serverConnection: AppWindowProps['serverConnection'];
   // The values a text setting offers in a dropdown, by the setting's full name, when its plugin gives them.
   valueOptions: (fullName: string) => readonly DropdownOption[] | undefined;
 };
-
-// The Online and Plugins sections hold no plain settings, so they have no Reset button.
-function ActionsPage({ title, children }: { title: string; children: ReactNode }): ReactNode {
-  return (
-    <section className="rbs-settings-page">
-      <div className="rbs-settings-page-header">
-        <h3>{title}</h3>
-      </div>
-      {children}
-    </section>
-  );
-}
 
 type SettingsPageProps = SettingsScreenProps & {
   chosen: string;
@@ -86,13 +69,6 @@ export function SettingsPage(props: SettingsPageProps): ReactNode {
   const { findText, chosen } = props;
   const section = props.sections.find((candidate) => candidate.name === chosen);
   if (props.search.trim() !== '') return <SearchPage {...props} />;
-  if (chosen === ONLINE_SECTION) {
-    return (
-      <ActionsPage title={findText('window.settings.sections.online')}>
-        <ServerRow {...props} />
-      </ActionsPage>
-    );
-  }
   if (chosen === PLUGINS_SECTION) {
     const pluginSections = props.sections.filter((candidate) => candidate.group === 'plugins');
     const links = {
@@ -100,10 +76,14 @@ export function SettingsPage(props: SettingsPageProps): ReactNode {
       openSection: props.openSection,
       closeSettings: props.close,
     };
+    // The Plugins section holds no plain settings, so it has no Reset button.
     return (
-      <ActionsPage title={findText('window.settings.sections.plugins')}>
+      <section className="rbs-settings-page">
+        <div className="rbs-settings-page-header">
+          <h3>{findText('window.settings.sections.plugins')}</h3>
+        </div>
         {props.pluginsPage(links)}
-      </ActionsPage>
+      </section>
     );
   }
   return <RowsPage {...props} section={section} />;

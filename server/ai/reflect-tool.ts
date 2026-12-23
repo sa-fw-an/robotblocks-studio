@@ -1,8 +1,8 @@
 import type { JsonValue, Reply } from '../json.ts';
 import type { Handler } from '../routes.ts';
 import type { AiConfig } from './ai-config.ts';
-import type { CheckLimit } from './ai-limits.ts';
-import { askForText, BAD_REQUEST, limitReply } from './ai-route.ts';
+import type { AiLimit, Asker } from './ai-limits.ts';
+import { askForText, BAD_REQUEST, limitReply, replyWithAnswer } from './ai-route.ts';
 import type { BlockSpecs } from './block-specs.ts';
 import type { ModelRequest } from './model-types.ts';
 import { readModelTurn } from './reflect-guard.ts';
@@ -11,6 +11,7 @@ import { oneLine, reflectContext, reflectSystem } from './reflect-prompts.ts';
 import type { ReflectBody } from './reflect-talk.ts';
 import { readReflectBody } from './reflect-talk.ts';
 import type { NextTurn, TalkEnd, TalkTurn } from './reflect-types.ts';
+import { withoutLinks } from './take-links.ts';
 
 // Room for one short question in its JSON, even for a model that thinks a little first.
 const TURN_TOKENS = 400;
@@ -29,18 +30,14 @@ function transcript(talk: readonly TalkTurn[]): string {
     .join('\n');
 }
 
-async function summary(
-  config: AiConfig,
-  { talk }: ReflectBody,
-  hungUp: AbortSignal,
-): Promise<Reply> {
+async function summary(config: AiConfig, { talk }: ReflectBody, asker: Asker): Promise<Reply> {
   const request: ModelRequest = {
     system: SUMMARY_RULES,
     messages: [{ role: 'user', text: `The talk:\n${transcript(talk)}` }],
     maxTokens: SUMMARY_TOKENS,
   };
-  const text = await askForText(config, request, hungUp);
-  return typeof text === 'string' ? { status: 200, body: { answer: text } } : text;
+  const text = await askForText(config, request, asker);
+  return typeof text === 'string' ? replyWithAnswer(withoutLinks(text)) : text;
 }
 
 function turnReply(next: NextTurn | TalkEnd): Reply {
@@ -56,7 +53,7 @@ function turnReply(next: NextTurn | TalkEnd): Reply {
 async function nextTurn(
   config: AiConfig,
   { work, talk }: ReflectBody,
-  hungUp: AbortSignal,
+  asker: Asker,
 ): Promise<Reply> {
   const before = beforeModel(talk);
   if ('end' in before) return turnReply(before.end);
@@ -65,7 +62,7 @@ async function nextTurn(
     messages: [{ role: 'user', text: reflectContext(work, talk, before.phase) }],
     maxTokens: TURN_TOKENS,
   };
-  const text = await askForText(config, request, hungUp);
+  const text = await askForText(config, request, asker);
   // A provider's problem, like a busy one, is the app's to say, as for every AI tool.
   if (typeof text !== 'string') return text;
   return turnReply(afterModel(talk, before.phase, readModelTurn(text)));
@@ -73,16 +70,13 @@ async function nextTurn(
 
 /** `POST /ai/reflect`: the next turn of a reflection talk, or with `isEnding` a short note of it. The
  * body and reply fields are listed in server/ai/README.md. */
-export function makeReflectRoute(
-  config: AiConfig,
-  checkLimit: CheckLimit,
-  specs: BlockSpecs,
-): Handler {
+export function makeReflectRoute(config: AiConfig, limit: AiLimit, specs: BlockSpecs): Handler {
   return async ({ body, callerAddress, hungUp }) => {
+    const problem = limit.checkLimit(callerAddress);
+    if (problem !== undefined) return limitReply(problem);
     const read = readReflectBody(specs, body);
     if (read === undefined) return BAD_REQUEST;
-    const problem = checkLimit(callerAddress);
-    if (problem !== undefined) return limitReply(problem);
-    return read.isEnding ? summary(config, read, hungUp) : nextTurn(config, read, hungUp);
+    const asker = { hungUp, takeCall: limit.takeCall };
+    return read.isEnding ? summary(config, read, asker) : nextTurn(config, read, asker);
   };
 }

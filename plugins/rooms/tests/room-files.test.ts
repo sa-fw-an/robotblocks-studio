@@ -27,7 +27,7 @@ test('a file that is too big does not stop the files after it', async () => {
       hash === 'big' ? { isOk: false, error: 'too-big' } : { isOk: true, value: {} },
     );
   };
-  const seat = { room: 'r', member: 'm', key: 'k' };
+  const seat = { room: 'r', member: 'm', key: 'k', pass: 'p' };
 
   expect(await sendFiles(state, seat, files)).toBe('too-big');
   expect(sent).toEqual(['a', 'big', 'c']);

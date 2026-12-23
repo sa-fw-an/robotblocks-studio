@@ -3,7 +3,8 @@ import { fieldsOf, listOf, textOr } from './read-fields';
 /** One saved version of a project, a commit: its sha, its message, and when it was saved as an ISO time. */
 export type Version = { sha: string; message: string; created: string };
 
-/** A change someone offered to a project, a pull request: its number, title, who and when, and its save text. */
+/** A change someone offered to a project, a pull request: its number, the title of the remix it comes from ('' when
+ * unknown), who and when, and its save text. */
 export type Offer = { number: number; title: string; maker: string; created: string; save: string };
 
 /** What making a project gives back: its repo's name and its secret owner key. */
@@ -60,7 +61,7 @@ function readOffer(value: unknown): Offer | undefined {
   }
   return {
     number: pr.number,
-    title: textOr(pr.title, ''),
+    title: textOr(fields.remixTitle, ''),
     maker: textOr(fieldsOf(pr.user)?.login, ''),
     created: textOr(pr.created_at, ''),
     save: fields.projectData,

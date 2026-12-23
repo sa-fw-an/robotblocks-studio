@@ -2,8 +2,8 @@
   "title": "Verificação do servidor",
   "description": "Pergunta ao servidor compartilhado o que ele oferece, para que os plugins que precisam dele se desliguem e digam por quê.",
   "whyOff": {
-    "noAddress": "Nenhum servidor definido. Digite o endereço dele nas Configurações, em On-line.",
-    "noAnswer": "O servidor não responde. Confira se ele está rodando e se o endereço nas Configurações está certo.",
+    "noAddress": "Nenhum servidor definido.",
+    "noAnswer": "O servidor não responde. Tente de novo.",
     "featureOff": "O servidor responde, mas esta parte dele não está configurada."
   }
 }

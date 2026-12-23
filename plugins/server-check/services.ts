@@ -15,10 +15,10 @@ export type ServerAnswer = { isOk: true; value: unknown } | { isOk: false; error
 export type ServerCheckService = {
   /** Whether the server has this feature, like `ai`. It answers at once from the open connection, or asks the server once while the connection is still opening or lost. */
   checkFeature(feature: string): Promise<FeatureCheck>;
-  /** Calls `show` with whether this feature can be used, each time the connection opens, is lost or the address changes. Asks the server nothing. Gives back a function that stops. */
+  /** Calls `show` with whether this feature can be used, each time the connection opens or is lost. Asks the server nothing. Gives back a function that stops. */
   watchFeature(feature: string, show: (check: FeatureCheck) => void): () => void;
   /** Words in the app's language that say why a feature is off, to show in a tool or a notification. */
   whyOff(reason: OffReason): string;
-  /** Calls one route of the server at the address set now, like `/planet/projects`. Never throws. */
+  /** Calls one route of the server like `/planet/projects`. Never throws. */
   call(path: string, request: ServerRequest): Promise<ServerAnswer>;
 };

@@ -1,30 +1,30 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { FileToPut, GitHost, RepoFile } from './git-host.ts';
+import type { FileToPut, GitHost, NewBranch, RepoFile } from './git-host.ts';
 import { httpError } from './http-error.ts';
-import { branchSha, commitFile, git, gitBytes } from './local-git.ts';
-import { existingRepoFolder, localHtmlUrl, repoFolder } from './local-github-paths.ts';
-import { createIssue, createPull, listOpenPulls } from './local-github-records.ts';
+import { branchSha, commitFile, git, gitBytes, emptyUnlessBusy } from './local-git.ts';
+import { existingRepoFolder, isSafeName, localHtmlUrl, repoFolder } from './local-github-paths.ts';
+import { createIssue, createPull, listOpenPulls, takeOutPull } from './local-github-records.ts';
+import { gitEnvironment } from './run-git.ts';
+import { checkSpace, folderBytes, noteSize } from './storage.ts';
+import { inTurn } from './turns.ts';
 
 const MAIN = 'main';
+// Only a plain branch name or commit sha. Git reads more into other signs, like an option or a search.
+const SAFE_REF = /^[A-Za-z0-9._][A-Za-z0-9._-]*$/;
+// Each branch is a file of its own on the disk: 30 for offers, and the rest for the owner.
+const MOST_BRANCHES = 80;
+const BRANCH_BYTES = 4_096;
+// A new project may be this big, so one is started only when all of it surely fits.
+const MOST_NEW_BYTES = 10_000_000;
+// The newest versions the app lists; older ones stay in the repo.
+const MOST_COMMITS_LISTED = 500;
 // Fields of one commit in `git log`, and commits, split by characters no message holds.
 const FIELD = '\x1f';
 const RECORD = '\x1e';
-const writing = new Map<string, Promise<unknown>>();
 
-// One change at a time per repo, like GitHub: two at once would both build on the same newest commit.
-function inTurn<Result>(folder: string, work: () => Promise<Result>): Promise<Result> {
-  const turn = (writing.get(folder) ?? Promise.resolve()).then(work, work);
-  writing.set(
-    folder,
-    turn.catch(() => undefined),
-  );
-  return turn;
-}
-
-// A ref or branch from a request must never be read by git as an option, like `--output`.
 function checkRef(ref: string): string {
-  if (ref === '' || ref.startsWith('-')) throw httpError(404, 'Not Found');
+  if (!SAFE_REF.test(ref)) throw httpError(404, 'Not Found');
   return ref;
 }
 
@@ -34,15 +34,24 @@ async function fileSha(folder: string, path: string, ref: string): Promise<strin
     '--verify',
     '--quiet',
     `${checkRef(ref)}:${path}`,
-  ]).catch(() => '');
+  ]).catch(emptyUnlessBusy);
   return sha === '' ? undefined : sha;
 }
 
-async function getFile(repo: string, path: string, ref = MAIN): Promise<RepoFile> {
-  const folder = existingRepoFolder(repo);
-  const sha = await fileSha(folder, path, ref);
+async function getFileSha(repo: string, path: string, ref = MAIN): Promise<string> {
+  const sha = await fileSha(existingRepoFolder(repo), path, ref);
   if (sha === undefined) throw httpError(404, 'Not Found');
-  const content = await gitBytes(folder, ['cat-file', 'blob', sha]);
+  return sha;
+}
+
+async function saveBytes(repo: string, ref?: string): Promise<number> {
+  const sha = await getFileSha(repo, 'projectData.json', ref);
+  return Number(await git(existingRepoFolder(repo), ['cat-file', '-s', sha]));
+}
+
+async function getFile(repo: string, path: string, ref = MAIN): Promise<RepoFile> {
+  const sha = await getFileSha(repo, path, ref);
+  const content = await gitBytes(existingRepoFolder(repo), ['cat-file', 'blob', sha]);
   return { base64: content.toString('base64'), text: content.toString(), sha };
 }
 
@@ -50,7 +59,10 @@ async function getFile(repo: string, path: string, ref = MAIN): Promise<RepoFile
 async function putFile(repo: string, file: FileToPut): Promise<void> {
   const folder = existingRepoFolder(repo);
   const branch = checkRef(file.branch ?? MAIN);
+  // One change at a time per repo, like GitHub: two at once would both build on the same newest commit.
   await inTurn(folder, async () => {
+    const content = Buffer.from(file.base64, 'base64');
+    checkSpace(folder, content.length);
     if (branch !== MAIN && (await branchSha(folder, branch)) === undefined)
       throw httpError(404, 'Branch not found');
     const current = await fileSha(folder, file.path, branch);
@@ -60,10 +72,11 @@ async function putFile(repo: string, file: FileToPut): Promise<void> {
       throw httpError(409, `${file.path} does not match ${String(file.sha)}`);
     await commitFile(folder, {
       path: file.path,
-      content: Buffer.from(file.base64, 'base64'),
+      content,
       message: file.message,
       branch,
     });
+    noteSize(folder);
   });
 }
 
@@ -72,6 +85,7 @@ async function listCommits(repo: string): Promise<unknown[]> {
   if ((await branchSha(folder, MAIN)) === undefined) return [];
   const log = await git(folder, [
     'log',
+    `--max-count=${MOST_COMMITS_LISTED}`,
     `--format=%H${FIELD}%an${FIELD}%ae${FIELD}%aI${FIELD}%B${RECORD}`,
     MAIN,
   ]);
@@ -90,14 +104,46 @@ async function listCommits(repo: string): Promise<unknown[]> {
     });
 }
 
+async function createBranch(repo: string, branch: string, sha: string): Promise<NewBranch> {
+  const folder = existingRepoFolder(repo);
+  const ref = `refs/heads/${checkRef(branch)}`;
+  await inTurn(folder, async () => {
+    checkSpace(folder, BRANCH_BYTES);
+    const branches = await git(folder, ['for-each-ref', '--format=%(refname)', 'refs/heads']);
+    if (branches.split('\n').length >= MOST_BRANCHES) throw httpError(413, 'too-many-branches');
+    await git(folder, ['check-ref-format', ref]).catch(() => {
+      throw httpError(422, 'Reference name is not valid');
+    });
+    // The empty old value makes git refuse a branch that is there already.
+    await git(folder, ['update-ref', ref, checkRef(sha), '']).catch(() => {
+      throw httpError(422, 'Reference already exists');
+    });
+    noteSize(folder);
+  });
+  return { ref, object: { sha }, url: localHtmlUrl(repo, `/tree/${branch}`) };
+}
+
+// GitHub keeps a closed pull request's commits. Here its branch goes, and git throws away what only that branch held.
+async function closePull(repo: string, number: number): Promise<void> {
+  const folder = existingRepoFolder(repo);
+  await inTurn(folder, async () => {
+    const branch = takeOutPull(repo, number);
+    await git(folder, ['update-ref', '-d', `refs/heads/${checkRef(branch)}`]);
+    await git(folder, ['prune', '--expire=now']);
+    noteSize(folder);
+  });
+}
+
 /** Keeps each repo as a bare git repository on this computer, and answers the way GitHub does. Nothing leaves it. */
 export const githubLocal: GitHost = {
   async createRepo(name, description) {
     const folder = repoFolder(name);
     if (existsSync(folder))
       throw httpError(422, 'Repository creation failed: name already exists on this account');
+    checkSpace(folder, MOST_NEW_BYTES);
     mkdirSync(folder, { recursive: true });
-    await git(folder, ['init', '--bare', '--initial-branch', MAIN]);
+    // With no template, the repo gets no example hooks, which only take space.
+    await git(folder, ['init', '--bare', '--template=', '--initial-branch', MAIN]);
     writeFileSync(join(folder, 'description'), description);
     return { name, htmlUrl: localHtmlUrl(name) };
   },
@@ -109,6 +155,8 @@ export const githubLocal: GitHost = {
     return Promise.resolve();
   },
   getFile,
+  getFileSha,
+  saveBytes,
   putFile,
   listCommits,
   async getBranchSha(repo, branch) {
@@ -116,20 +164,10 @@ export const githubLocal: GitHost = {
     if (sha === undefined) throw httpError(404, 'Not Found');
     return sha;
   },
-  async createBranch(repo, branch, sha) {
-    const folder = existingRepoFolder(repo);
-    const ref = `refs/heads/${checkRef(branch)}`;
-    await git(folder, ['check-ref-format', ref]).catch(() => {
-      throw httpError(422, 'Reference name is not valid');
-    });
-    // The empty old value makes git refuse a branch that is there already.
-    await git(folder, ['update-ref', ref, checkRef(sha), '']).catch(() => {
-      throw httpError(422, 'Reference already exists');
-    });
-    return { ref, object: { sha }, url: localHtmlUrl(repo, `/tree/${branch}`) };
-  },
+  createBranch,
   listOpenPulls,
   createPull,
+  closePull,
   async downloadZip(repo) {
     const folder = existingRepoFolder(repo);
     if ((await branchSha(folder, MAIN)) === undefined) throw httpError(404, 'Not Found');
@@ -143,6 +181,12 @@ export const githubLocal: GitHost = {
     return existingRepoFolder(repo);
   },
   pushAccess(repo) {
-    return Promise.resolve({ url: existingRepoFolder(repo), env: process.env });
+    return Promise.resolve({ url: existingRepoFolder(repo), env: gitEnvironment() });
+  },
+  sizeOf(repo) {
+    return isSafeName(repo) ? folderBytes(repoFolder(repo)) : 0;
+  },
+  noteSize(repo) {
+    noteSize(repoFolder(repo));
   },
 };

@@ -35,6 +35,13 @@ test('the server address the app is built with is allowed', () => {
   expect(findOutsideLinks(built)).toEqual(['https://server.example.org/health']);
 });
 
+test("the server's address may end with a slash or a folder: the page policy names it without", () => {
+  const policy = 'connect-src https://server.example.org;';
+
+  expect(findOutsideLinks(policy, 'https://server.example.org/')).toEqual([]);
+  expect(findOutsideLinks(policy, 'https://server.example.org/rbs')).toEqual([]);
+});
+
 test('a server on this computer is allowed at any port, as the page policy allows', () => {
   const policy = 'connect-src https: http://localhost:* http://127.0.0.1:*; img-src';
   const help =

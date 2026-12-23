@@ -12,6 +12,9 @@ const MOST_ANSWER_TOKENS = 4_000;
 // A shortened project keeps each stack's heading and first lines, for its first stacks.
 const SHORT_STACK_LINES = 4;
 const SHORT_PROJECT_STACKS = 8;
+// Far longer than a line of any real program: a stranger's project may hold one line of a million letters.
+const MOST_LINE_CHARS = 200;
+const CUT = '\n… (cut here)';
 // A slot's list of choices in the guide, like |'minor'|'dorian'|…, after its first choice.
 const MORE_CHOICES = /(?:\|'[^']*')+(?:\|…)?/g;
 
@@ -30,10 +33,10 @@ export type HelperParts = {
 type Prompt = Pick<ModelRequest, 'system' | 'messages'>;
 
 function shortStack(stack: string): string {
-  const lines = stack.split('\n');
+  const lines = stack.split('\n').map((line) => line.slice(0, MOST_LINE_CHARS));
   // The heading, like `Stack 2 (an action, run by a do block):`, and the lines under it.
   const kept = 1 + SHORT_STACK_LINES;
-  if (lines.length <= kept) return stack;
+  if (lines.length <= kept) return lines.join('\n');
   return [...lines.slice(0, kept), `  … and ${String(lines.length - kept)} more lines`].join('\n');
 }
 
@@ -83,14 +86,22 @@ export function requestTokens(request: ModelRequest): number {
   return promptTokens(request) + request.maxTokens;
 }
 
-/** The first prompt that fits with room for a whole program, or else the last and smallest, never
- * refused. Its answer limit is the room left, up to MOST_ANSWER_TOKENS. */
+// Cuts the end of the first message, the one about the project, until the whole prompt fits.
+function cutToFit(prompt: Prompt): Prompt {
+  const tooMany = promptTokens(prompt) + LEAST_ANSWER_TOKENS - MOST_REQUEST_TOKENS;
+  const [project, ...chat] = prompt.messages;
+  if (tooMany <= 0 || project === undefined) return prompt;
+  const cutChars = Math.ceil(tooMany * CHARACTERS_PER_TOKEN) + CUT.length;
+  const kept = project.text.slice(0, Math.max(0, project.text.length - cutChars));
+  return { ...prompt, messages: [{ ...project, text: `${kept}${CUT}` }, ...chat] };
+}
+
+/** The first prompt that fits with room for a whole program, or else the last and smallest, cut to
+ * fit and never refused. Its answer limit is the room left, up to MOST_ANSWER_TOKENS. */
 export function fitRequest(prompts: readonly [Prompt, ...Prompt[]]): ModelRequest {
-  let chosen = prompts[0];
-  for (const prompt of prompts) {
-    chosen = prompt;
-    if (promptTokens(prompt) + LEAST_ANSWER_TOKENS <= MOST_REQUEST_TOKENS) break;
-  }
+  const fits = (prompt: Prompt) =>
+    promptTokens(prompt) + LEAST_ANSWER_TOKENS <= MOST_REQUEST_TOKENS;
+  const chosen = prompts.find(fits) ?? cutToFit(prompts.at(-1) ?? prompts[0]);
   const room = MOST_REQUEST_TOKENS - promptTokens(chosen);
   const maxTokens = Math.min(MOST_ANSWER_TOKENS, Math.max(LEAST_ANSWER_TOKENS, room));
   return { ...chosen, maxTokens };

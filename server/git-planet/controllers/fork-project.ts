@@ -1,9 +1,10 @@
 import type { Request, Response } from 'express';
 import { getDb, textOf } from '../lib/db.ts';
 import { hashKey } from '../lib/hash.ts';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
-import { forkRepo } from '../services/fork-repo.ts';
+import { sendRead } from '../lib/send-read.ts';
+import { UNNAMED_FORK, forkRepo } from '../services/fork-repo.ts';
 
 /** A fork's row: hidden (visible = 0) until its owner publishes it. */
 export type ForkRow = {
@@ -22,7 +23,7 @@ export function forkNamesOf(sourceRepo: string) {
     .get(sourceRepo);
   const originalName = original === undefined ? '' : textOf(original, 'projectName');
   const theme = original === undefined ? '' : textOf(original, 'theme');
-  return { projectName: `Fork of ${originalName || sourceRepo}`, theme: theme || 'default' };
+  return { projectName: `${UNNAMED_FORK}${originalName || sourceRepo}`, theme: theme || 'default' };
 }
 
 /** Keeps a new fork's row, unless one by that name is there already. */
@@ -60,14 +61,13 @@ export async function handleForkProject(req: Request, res: Response): Promise<vo
     const fork = await forkRepo(repositoryName, { creatorName, projectName });
     const description = fork.description || `Fork of ${repositoryName}`;
     insertForkRow({ ...fork, projectName, description, theme, creatorName });
-    res.json({
+    sendRead(res, {
       repoName: fork.repoName,
       key: fork.key,
       projectData: fork.projectData,
       description: fork.description,
     });
   } catch (error) {
-    logError('handleForkProject', error);
-    res.status(500).json({ error: 'Could not fork repository' });
+    answerFailure(res, 'handleForkProject', error, 'Could not fork repository');
   }
 }

@@ -75,7 +75,7 @@ type ChatFootProps<Message extends ShownMessage> = ChatWindowProps<Message> & {
   box: RefObject<HTMLTextAreaElement | null>;
 };
 
-// The foot: how things went, the mode's buttons, the box to write in, and a reminder that undo works.
+// The foot: how things went, the mode's buttons, the box to write in, and what to know before writing.
 function ChatFoot<Message extends ShownMessage>(props: ChatFootProps<Message>): ReactNode {
   const { api, chat, isOff, actions = [] } = props;
   const find = (key: string) => api.text.find(key);
@@ -107,6 +107,7 @@ function ChatFoot<Message extends ShownMessage>(props: ChatFootProps<Message>): 
         onStop={chat.stop}
       />
       <p className="ai-note">{find('chat.note')}</p>
+      <p className="ai-note">{find('chat.privacy')}</p>
     </div>
   );
 }

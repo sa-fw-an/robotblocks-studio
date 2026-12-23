@@ -64,9 +64,18 @@ export function readDebugContext(
   return { guide, code, error, borrowCode, ...parts, chat };
 }
 
+function latestOf(chat: readonly ModelMessage[]): string {
+  return chat.findLast((message) => message.role === 'user')?.text ?? '';
+}
+
 /** The learner's newest message. */
 export function latestAsk(context: DebugContext): string {
-  return context.chat.findLast((message) => message.role === 'user')?.text ?? '';
+  return latestOf(context.chat);
+}
+
+/** The learner's newest message, read from the body again without its project. */
+export function readLatestAsk(body: JsonValue | undefined): string {
+  return latestOf(readChat(body, CHAT_LIMITS) ?? []);
 }
 
 /** The reference for an ask: the cards of the blocks the project uses, then the documents that best

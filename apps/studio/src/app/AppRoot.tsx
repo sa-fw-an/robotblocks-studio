@@ -199,7 +199,6 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       toolStore={parts.toolStore}
       playerPage={(project) => makePlayerFile(project, set.base.assets)}
       installOffer={parts.installOffer}
-      serverConnection={parts.serverConnector}
       openReport={parts.openReport}
       keepWindowParts={(windowParts) => {
         set.base.setWindowParts(windowParts);

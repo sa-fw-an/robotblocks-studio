@@ -1,15 +1,20 @@
 import { tuneProblem } from './abc-check.ts';
 import type { AiTool } from './ai-route.ts';
-import { readChat } from './chat-messages.ts';
+import { newestTurns, readChat } from './chat-messages.ts';
 import type { ChatLimits } from './chat-messages.ts';
 import { CHILD_SAFE_RULES } from './child-safe.ts';
+import { withoutLinks } from './take-links.ts';
 
 // A tune of two voices and up to 32 bars, with its header, fits well within this.
 const MOST_TUNE_CHARACTERS = 4_000;
 // The app sends the newest turns only; an AI turn holds its words and its tune.
 const CHAT_LIMITS: ChatLimits = { mostMessages: 12, mostLearnerChars: 2_000, mostAiChars: 5_000 };
+// Three or four long tunes back: older turns are left out, so a long chat costs no more.
+const MOST_CHAT_CHARS = 16_000;
 const TUNE_TOKENS = 2_000;
 const CODE_FENCE = /```[a-z]*\n?/gi;
+// The parts of a tune that hold words, not music: field lines, like `T:Happy`, and texts in quotes.
+const WORDS_IN_TUNE = /^[A-Za-z]:.*$|"[^"]*"/gm;
 
 const TUNE_RULES = `${CHILD_SAFE_RULES}
 
@@ -29,10 +34,10 @@ export function findTune(text: string): { abc: string; answer: string } | { prob
   const words = text.replace(CODE_FENCE, '');
   const start = words.search(/^X:/m);
   if (start === -1) return { problem: 'there is no tune starting with an X: line' };
-  const abc = words.slice(start).trim();
+  const abc = words.slice(start).trim().replace(WORDS_IN_TUNE, withoutLinks);
   if (abc.length > MOST_TUNE_CHARACTERS) return { problem: 'the tune is too long' };
   const problem = tuneProblem(abc);
-  return problem === undefined ? { abc, answer: words.slice(0, start).trim() } : { problem };
+  return problem === undefined ? { abc, answer: withoutLinks(words.slice(0, start)) } : { problem };
 }
 
 /** `POST /ai/tune` with `{ messages }`, the chat so far, like "a happy tune in C" then "slower": a
@@ -41,7 +46,11 @@ export const tuneTool: AiTool = {
   toRequest(body) {
     const chat = readChat(body, CHAT_LIMITS);
     if (chat === undefined) return undefined;
-    return { system: TUNE_RULES, messages: chat, maxTokens: TUNE_TOKENS };
+    return {
+      system: TUNE_RULES,
+      messages: newestTurns(chat, MOST_CHAT_CHARS),
+      maxTokens: TUNE_TOKENS,
+    };
   },
   toReply(text) {
     const found = findTune(text);

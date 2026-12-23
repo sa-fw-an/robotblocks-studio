@@ -74,3 +74,25 @@ test('a shortened project keeps each stack with its heading and first lines', ()
     'Stack 1 (runs when Play is pressed):\na\nb\nc\nd\n  … and 2 more lines',
   );
 });
+
+test('a project of a few endless lines is cut until the whole prompt fits', () => {
+  const debugTool = makeDebugTool(loadBlockSpecs(), loadKnowledge());
+  const name = 'word '.repeat(100_000);
+  const stacks = [...Array(8).keys()].map((stack) => `a${String(stack)}`);
+  const project = projectWith(
+    stacks,
+    Object.fromEntries(stacks.map((stack) => [stack, { name: 'logic.action', slots: { name } }])),
+  );
+  const long = 'x'.repeat(200).concat('\n').repeat(90);
+
+  const request = debugTool.toRequest({
+    guide: long,
+    code: long,
+    borrowCode: long,
+    error: 'e'.repeat(1_000),
+    project,
+    messages: [{ role: 'learner', text: 'h'.repeat(2_000) }],
+  });
+
+  expect(tokensOf(request)).toBeLessThanOrEqual(MOST_REQUEST_TOKENS);
+});

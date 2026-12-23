@@ -1,7 +1,8 @@
+import type { PluginApi } from '@rbs/plugin-api';
 import type { MyProject } from '../planet-memory';
 import type { Offer } from '../read-versions';
 import { saveToText, textToSave } from '../save-text';
-import { makeBranch, offerChanges } from '../version-calls';
+import { closeOffer, makeBranch, offerChanges } from '../version-calls';
 import { ownedOf } from './project-tasks';
 import { openSaveFile } from './task-parts';
 import type { TaskParts } from './task-parts';
@@ -21,7 +22,7 @@ export async function branchTask(parts: TaskParts, target: MyProject, typed: str
   if (owned === undefined) return 'problems.stillWaiting';
   const name = branchNameFor(typed);
   if (name === '') return 'problems.badInput';
-  const answer = await makeBranch(parts.server, { repoName: owned.repoName, name });
+  const answer = await makeBranch(parts.server, owned, name);
   return answer.isOk ? 'done.branched' : answer.problem;
 }
 
@@ -30,12 +31,25 @@ export async function offerTask(parts: TaskParts, target: MyProject) {
   const owned = ownedOf(target);
   if (owned === undefined) return 'problems.stillWaiting';
   const save = saveToText(await parts.api.files.saveFile());
-  const answer = await offerChanges(parts.server, { repoName: owned.repoName, save });
+  const answer = await offerChanges(parts.server, owned, save);
   return answer.isOk ? 'done.offered' : answer.problem;
+}
+
+/** What an offer is called: the title of the remix it comes from, or plain words when nobody named it. */
+export function offerName(api: PluginApi, offer: Offer): string {
+  return offer.title === '' ? api.text.find('offers.fromRemix') : offer.title;
 }
 
 /** Opens a change someone offered, the way Open a file… does, to look at it. */
 export async function openOfferTask({ api }: TaskParts, offer: Offer) {
-  const problem = await openSaveFile(api, textToSave(offer.save), offer.title);
+  const problem = await openSaveFile(api, textToSave(offer.save), offerName(api, offer));
   return problem ?? 'done.opened';
+}
+
+/** Turns down a change someone offered to a project of mine. */
+export async function closeOfferTask(parts: TaskParts, target: MyProject, offer: Offer) {
+  const owned = ownedOf(target);
+  if (owned === undefined) return 'problems.stillWaiting';
+  const answer = await closeOffer(parts.server, owned, offer.number);
+  return answer.isOk ? 'done.offerClosed' : answer.problem;
 }

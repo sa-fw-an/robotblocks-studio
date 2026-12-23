@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
-import { changeOffer, fakeConnection, SILENT_SERVER } from './server-page';
-import { setServerAddress } from './settings-page';
+import { changeOffer, fakeConnection } from './server-page';
 import { openToolsList, toolTitles } from './tool-page';
 
 /** How many times Ask and Planet show in each place a visitor may meet them. */
@@ -31,9 +30,6 @@ test('Ask and Planet show only while a server offers them', async ({ page }) => 
   await fakeConnection(page, []);
   await openApp(page);
   await pickPreset(page, 'Studio');
-  expect(await countPlaces(page)).toEqual({ blocks: 0, tools: 0, tiles: 0, buttons: 0 });
-
-  await setServerAddress(page, SILENT_SERVER);
   expect(await countPlaces(page)).toEqual({ blocks: 0, tools: 0, tiles: 0, buttons: 0 });
 
   await changeOffer(page, ['ai', 'planet']);
