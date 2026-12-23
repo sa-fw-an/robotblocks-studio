@@ -51,7 +51,10 @@
     "offlineText": "Internetar kutt'ankasin apakipat proyectonakax wasitat uñstani.",
     "failedTitle": "Proyectonakax janiw apkatasiskiti",
     "firstTitle": "Janïraw kunas apakipatäkiti",
-    "firstText": "Mä proyectom apakipam, akan uñstani."
+    "firstText": "Mä proyectom apakipam, akan uñstani.",
+    "byMaker": "{maker} proyectonakapa",
+    "everyone": "Taqinin proyectonakap uñachtʼayaña",
+    "makerEmpty": "Akan jichhax janiw kunas uñachtʼayatäkiti."
   },
   "card": {
     "by": "{maker} ukan luratapa",
@@ -80,7 +83,6 @@
     "linkLabel": "Akat enlace apaqam"
   },
   "mineList": {
-    "label": "Aka navegadorat arkata",
     "emptyTitle": "Janiw kunas arkaskiti",
     "empty": "Mä proyecto arkam, waqaychkta uka sapa pacha waqaychañataki, ukat wakichtatäxtaxa ukhax Planetan apakipam.",
     "track": "Proyectoj arkaña…",
@@ -90,7 +92,9 @@
     "waiting": "Internetar mantañ suyaski",
     "open": "Jist'araña",
     "search": "Proyectonakajan thaqaña",
-    "noneFound": "Janiw kuna proyectonakamas tupkiti."
+    "noneFound": "Janiw kuna proyectonakamas tupkiti.",
+    "unclaimed": "Janïr cuentankiti",
+    "signedOut": "Taqi proyectonakam kawkïr aparatotsa uñjañatakix mantam."
   },
   "travel": {
     "title": "Pachan saraña",
@@ -132,7 +136,7 @@
     "intro": "Planetax akax nayrïri pachjam waqaychi. Apakipañkamax imantatäskiwa, ukampis enlaceniñanakax jist'arapkaspawa. Qhipat juk'amp pachanak waqaycham, kuna pachaparus kutt'am, ukat wakichtatäxtaxa ukhax apakipam.",
     "name": "Suti",
     "description": "Kunasa?",
-    "keyNote": "Aka navegadorakiw qhipat mayjt'ayaspa. Aka sitio ukan datonakapax pichatächixa, jan ukax yaqha navegador apnaqätaxa, janiw khitis mayjt'aykaspati.",
+    "keyNote": "Cuentamankiwa, ukat kawkïr aparatotsa mayjtʼayasma.",
     "confirm": "Arkañ qalltaña",
     "cancel": "Jaytaña"
   },
@@ -235,14 +239,19 @@
     "cleared": "Mayjt'awinakamax paskatawa. Paskayax kutt'ayaniwa.",
     "branched": "Rama luratawa.",
     "offered": "Mayjt'awinakamax churatawa. Luririx katuqaspawa.",
-    "offerClosed": "Uka mayjt'äwix janiw katuqatäkiti."
+    "offerClosed": "Uka mayjt'äwix janiw katuqatäkiti.",
+    "signedIn": "Mantxtawa.",
+    "signedOut": "Mistxtawa.",
+    "claimed": "Aka navegadorat cuentamar pasir proyectonaka: {count}.",
+    "passwordChanged": "Contraseñax mayjtʼayatawa.",
+    "accountDeleted": "Cuentamax chhaqtayatawa."
   },
   "problems": {
     "off": "Aka servidorax jan Planetampiw irnaqaski.",
     "noAnswer": "Planetax janiw jaysiti. Mä juk'a pachat wasitat yant'am.",
     "tooMany": "Walja mayakiw. Mä juk'a suyam, ukat wasitat yant'am.",
     "full": "Planet phuqhantatawa. Jichhax janiw machaq imañjamäkiti.",
-    "wrongKey": "Aka navegadorax janiw uka proyecto mayjt'aykaspati.",
+    "wrongKey": "Cuentamax janiw uka proyecto mayjtʼaykaspati.",
     "notFound": "Uka proyectox janiw Planetankxiti.",
     "badInput": "Planetax janiw uk apnaqkaspati. Arunak uñakipam ukat wasitat yant'am.",
     "tooBig": "Proyectox sinti jach'awa apakipañataki. Juk'a sonidonakampi jan ukax jamuqanakampi yant'am.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "5 waqaychatanakaw mayachañ suyaski. Internetar mantam nayraqat apayañataki.",
     "stillWaiting": "Aka proyectox nayraqat internetar mantañ suyaski.",
     "other": "Servidoran kunas jan walikïtayna. Wasitat yant'am.",
-    "notConnected": "Planetatakix mä servidor munasi."
+    "notConnected": "Planetatakix mä servidor munasi.",
+    "signIn": "Uk lurañatakix mantam.",
+    "usernameTaken": "Uka apnaqirin sutix utjxiwa. Yaqha yantʼam.",
+    "easyPassword": "Uka contraseñax janiw ch'amäkiti yatiñaxa. Mä qawqha arunak mayachasin yantʼam.",
+    "wrongPassword": "Apnaqirin sutipas contraseñas janiw chiqäkiti.",
+    "notYourPassword": "Ukax janiw contraseñamäkiti.",
+    "wrongCode": "Apnaqirin sutipas código de recuperación ukas janiw chiqäkiti.",
+    "tooManyTries": "Walja kutiw yantʼtaxa. Mä qawqha minuto suyam, ukat wasitat yantʼam.",
+    "draftsNeedSignIn": "Jan internetan imatanak Planetar apayañatakix mantam."
   },
   "link": {
     "pressPlay": "Aka lurawi ist'añatakix Waqachiy limt'am.",
     "play": "Waqachiy",
     "notConnected": "Aka enlacex Planetankir mä proyecto jist'ari, ukampis Planetax janiw mayachatäkiti."
+  },
+  "account": {
+    "signIn": "Mantaña",
+    "signUp": "Cuenta luraña",
+    "yours": "Cuentama",
+    "signedInAs": "{username} sutimpi mantatäsktawa",
+    "title": "Planetar mantaña",
+    "why": "Cuentampixa proyectonakamax jumankiwa, kawkïr aparatonsa. Juma sapakiw mayjt'ayasma.",
+    "sessionEnded": "Sesionamax tukusiwa. Sarantañatakix wasitat mantam. Lurawimax imatawa.",
+    "username": "Apnaqirin sutipa",
+    "usernameHint": "3 ukat 20 qillqakama: a ukat z, jakhunaka, - jan ukax _.",
+    "password": "Contraseña",
+    "passwordHint": "Jukʼampisa 8 qillqa. Mä qawqha arunaka mayachataw wali.",
+    "newPassword": "Machaq contraseña",
+    "passwordNow": "Jichha contraseña",
+    "showPassword": "Contraseña uñachtʼayaña",
+    "hidePassword": "Contraseña imantaña",
+    "forgot": "¿Contraseñam armastati?",
+    "backToSignIn": "Mantañar kuttʼaña",
+    "recoverNote": "Cuenta lurkasax imaskta uka código de recuperación apnaqam. Ukatxa machaq código katuqäta.",
+    "signUpNote": "Janiw chiqpach sutim apnaqamti: apnaqirin sutipax taqinirakiw uñjasi. Planetax janiw correo apnaqkiti, ukat jichhax mä código de recuperación katuqäta, sum imañataki.",
+    "setPassword": "Contraseña imaña",
+    "changePassword": "Contraseña mayjtʼayaña",
+    "changePasswordNote": "Akanx mantatäskakïtawa, yaqha chiqanakan mistsutäxätawa.",
+    "signOut": "Mistuña",
+    "delete": "Cuenta chhaqtayaña",
+    "deleteNote": "Cuentamax taqi proyectonakapamp Planetat wiñayatak chhaqtani. Aka aparatonkir proyectonakax qhiparaniwa."
+  },
+  "recoveryCode": {
+    "title": "Código de recuperación imasim",
+    "body": "Contraseñam armasxasax, aka códigompikiw “{username}” ukar kuttʼasma. Jichhakiw uñachtʼayasi.",
+    "label": "Código de recuperación",
+    "copy": "Copia luraña",
+    "copied": "Copiatawa",
+    "save": "Archivor imaña",
+    "done": "Imasxtwa",
+    "note": "Suma imat chiqar uskum, janirak khitirus uñachtʼayamti.",
+    "file": "{username} ukatak Planeta código de recuperación: {code}"
   }
 }

@@ -1,4 +1,5 @@
 import type { OffReason, ServerCheckService } from '../server-check/services';
+import { fieldsOf, textOr } from './read-fields';
 
 // Long enough to send a big save file on a slow line, short enough that a lost server doesn't hang the page.
 const ANSWER_WAIT_MS = 30_000;
@@ -8,6 +9,7 @@ const PLANET_PATH = '/api/github';
 // The server's answer codes, and this plugin's text key under `problems` for each. Any other is `other`.
 const PROBLEMS: Readonly<Record<number, string>> = {
   400: 'badInput',
+  401: 'signIn',
   403: 'wrongKey',
   404: 'notFound',
   413: 'tooBig',
@@ -16,11 +18,31 @@ const PROBLEMS: Readonly<Record<number, string>> = {
   507: 'full',
 };
 
+// What the account routes say went wrong, more exactly than a status can, and the text key for it.
+const CODE_PROBLEMS: Readonly<Record<string, string>> = {
+  'bad-username': 'account.usernameHint',
+  'short-password': 'account.passwordHint',
+  'username-taken': 'problems.usernameTaken',
+  'easy-password': 'problems.easyPassword',
+  'wrong-name-or-password': 'problems.wrongPassword',
+  'wrong-name-or-code': 'problems.wrongCode',
+  'too-many-tries': 'problems.tooManyTries',
+};
+
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */
 export type Answer<Value> = { isOk: true; value: Value } | { isOk: false; problem: string };
 
-/** One call to Planet: its path after `/api/github`, like `/allRepos?page=1`, and a JSON body for POST or PUT. */
-export type PlanetCall = { path: string; method?: 'GET' | 'POST' | 'PUT'; body?: object };
+/** One call to Planet: its path after `/api/github`, like `/allRepos?page=1`, a JSON body for POST or PUT, and the
+ * signed-in person's token for what only they may do. */
+export type PlanetCall = {
+  path: string;
+  method?: 'GET' | 'POST' | 'PUT';
+  body?: object;
+  token?: string;
+};
+
+/** The text key for a task that needs the person to sign in first, or again. */
+export const SIGN_IN = 'problems.signIn';
 
 /** The text key for when the server or this computer's network does not answer. */
 export const NO_ANSWER = 'problems.noAnswer';
@@ -44,19 +66,28 @@ async function findPlanetAddress(server: ServerCheckService): Promise<Answer<str
   return { isOk: false, problem: OFF_PROBLEMS[check.reason] };
 }
 
-function optionsFor({ method = 'GET', body }: PlanetCall): RequestInit {
-  const signal = AbortSignal.timeout(ANSWER_WAIT_MS);
-  if (body === undefined) return { method, signal };
-  return {
-    method,
-    signal,
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(body),
+function optionsFor({ method = 'GET', body, token }: PlanetCall): RequestInit {
+  const headers = {
+    ...(token === undefined ? {} : { authorization: `Bearer ${token}` }),
+    ...(body === undefined ? {} : { 'content-type': 'application/json' }),
   };
+  const signal = AbortSignal.timeout(ANSWER_WAIT_MS);
+  return { method, signal, headers, body: body === undefined ? undefined : JSON.stringify(body) };
 }
 
-function problemOf(status: number): string {
-  return `problems.${PROBLEMS[status] ?? 'other'}`;
+async function readCode(response: Response): Promise<string> {
+  try {
+    const answer: unknown = await response.json();
+    return textOr(fieldsOf(answer)?.error, '');
+  } catch {
+    // A refusal need not be JSON; its status then says enough.
+    return '';
+  }
+}
+
+async function problemOf(response: Response): Promise<string> {
+  const exact = CODE_PROBLEMS[await readCode(response)];
+  return exact ?? `problems.${PROBLEMS[response.status] ?? 'other'}`;
 }
 
 /** Fetches one Planet route as a raw answer for pictures and zip files. Never throws. */
@@ -68,7 +99,7 @@ export async function fetchPlanet(
   if (!address.isOk) return address;
   try {
     const response = await fetch(`${address.value}${call.path}`, optionsFor(call));
-    if (!response.ok) return { isOk: false, problem: problemOf(response.status) };
+    if (!response.ok) return { isOk: false, problem: await problemOf(response) };
     return { isOk: true, value: response };
   } catch {
     // No network, a timeout or a server that went away all mean the same here: no answer.

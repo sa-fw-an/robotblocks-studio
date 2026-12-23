@@ -23,6 +23,20 @@ export function loadMemory(): PlanetMemory {
   return text === null ? EMPTY_MEMORY : readMemory(parseKept(text));
 }
 
+/** Calls `listener` when another tab of the app changed what Planet keeps, like by signing in or out. Gives back a
+ * function that stops. */
+export function watchOtherTabs(listener: () => void): () => void {
+  // Plugins also start in Node for tests, where there is no window.
+  if (typeof window === 'undefined') return () => undefined;
+  const hear = (event: StorageEvent) => {
+    if (event.key === storageKey()) listener();
+  };
+  window.addEventListener('storage', hear);
+  return () => {
+    window.removeEventListener('storage', hear);
+  };
+}
+
 /** Keeps what Planet knows in this browser's local storage, so the toolbar and every view read the same. */
 export function storeMemory(memory: PlanetMemory): void {
   localStorage.setItem(storageKey(), JSON.stringify(memory));

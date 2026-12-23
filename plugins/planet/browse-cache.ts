@@ -11,7 +11,7 @@ function storageKey(): string {
 
 // The first page of a list is kept; later pages only add to it.
 function nameOf(query: ListQuery): string {
-  return JSON.stringify([query.text.trim(), query.tag, query.order]);
+  return JSON.stringify([query.text.trim(), query.maker, query.tag, query.order]);
 }
 
 function readKept(): Record<string, unknown> {

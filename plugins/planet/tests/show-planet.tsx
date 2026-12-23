@@ -37,8 +37,8 @@ export const LIST = {
   '/tagManifest': { success: true, data: {} },
 };
 
-/** One call the stand-in server got. */
-export type Call = { path: string; method: string; body: unknown };
+/** One call the stand-in server got, with the session's token when it came with one. */
+export type Call = { path: string; method: string; body: unknown; token?: string };
 
 /** What a stand-in route answers: a JSON value, or a status and a JSON value. */
 export type Answer = PlainValue | { status: number; json: PlainValue };
@@ -47,14 +47,20 @@ function isWithStatus(answer: Answer): answer is { status: number; json: PlainVa
   return typeof answer === 'object' && answer !== null && 'status' in answer && 'json' in answer;
 }
 
+function callOf(path: string, options: RequestInit | undefined): Call {
+  const body =
+    typeof options?.body === 'string' ? (JSON.parse(options.body) as unknown) : undefined;
+  const call = { path, method: options?.method ?? 'GET', body };
+  const token = new Headers(options?.headers).get('authorization')?.replace('Bearer ', '');
+  return token === undefined ? call : { ...call, token };
+}
+
 /** A stand-in server: each route path answers what the test gives, and every call is kept to check. */
 export function fakeServer(answers: Record<string, Answer>): Call[] {
   const calls: Call[] = [];
   vi.stubGlobal('fetch', (url: string, options?: RequestInit) => {
     const path = url.slice(ROUTES.length);
-    const sent =
-      typeof options?.body === 'string' ? (JSON.parse(options.body) as unknown) : undefined;
-    calls.push({ path, method: options?.method ?? 'GET', body: sent });
+    calls.push(callOf(path, options));
     const answer = answers[path.split('?')[0] ?? ''];
     if (answer === undefined) {
       return Promise.resolve(Response.json({ error: 'Not found' }, { status: 404 }));
@@ -164,11 +170,15 @@ export function storeMemory(memory: PlainValue): void {
   );
 }
 
+/** Ana, signed in, as Planet keeps it. */
+export const SIGNED_IN = { username: 'ana', token: 't1' };
+
 /** A project of mine as Planet keeps it, tracking the open project `p1`. */
 export const TRACKED = {
   repoName: 'my-tune',
   title: 'My tune',
-  ownerKey: 'secret',
+  account: 'ana',
+  ownerKey: null,
   project: 'p1',
   remixedFrom: null,
   isShown: false,

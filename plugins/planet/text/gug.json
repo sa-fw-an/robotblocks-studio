@@ -51,7 +51,10 @@
     "offlineText": "Reike jeývo internet-pe, umi proyecto oñemoherakuãva ojehecha jeýta.",
     "failedTitle": "Umi proyecto noñemyenyhẽi",
     "firstTitle": "Noñemoherakuãi gueteri mba’eve",
-    "firstText": "Emoherakuã peteĩ ne proyecto ha ojehecháta ko’ápe."
+    "firstText": "Emoherakuã peteĩ ne proyecto ha ojehecháta ko’ápe.",
+    "byMaker": "{maker} proyecto-kuéra",
+    "everyone": "Ehechauka opavave proyecto",
+    "makerEmpty": "Ko’ápe ndaipóri mba’eve oñemoherakuãva ko’ág̃a."
   },
   "card": {
     "by": "{maker} rembiapo",
@@ -80,7 +83,6 @@
     "linkLabel": "Ekopia joaju ko’águi"
   },
   "mineList": {
-    "label": "Ojehapykuehóva ko navegador-gui",
     "emptyTitle": "Ndojehapykuehói gueteri mba’eve",
     "empty": "Ehapykueho peteĩ proyecto eñongatu hag̃ua opa momento reñongatúva, ha emoherakuã Planeta-pe reime pyhápe.",
     "track": "Ehapykueho che proyecto…",
@@ -90,7 +92,9 @@
     "waiting": "Oha’arõ oike hag̃ua internet-pe",
     "open": "Embojuruja",
     "search": "Eheka che proyecto-kuérape",
-    "noneFound": "Ni peteĩ ne proyecto ndojojoguái."
+    "noneFound": "Ni peteĩ ne proyecto ndojojoguái.",
+    "unclaimed": "Ne’ĩra oĩ mba’etépe",
+    "signedOut": "Eike rehecha hag̃ua opaite ne proyecto, oimeraẽ mba’e’oka guive."
   },
   "travel": {
     "title": "Eñeha’ã tiempo rupi",
@@ -132,7 +136,7 @@
     "intro": "Planeta oñongatu ko momento peteĩha-icha. Opyta ñemihápe emoherakuã peve, ha katu oimeraẽ oguerekóva joaju ikatu ombojuruja. Eñongatu hetave momento upe rire, ejevy oimeraẽvape, ha emoherakuã reime pyhápe.",
     "name": "Téra",
     "description": "Mba’épa ha’e?",
-    "keyNote": "Ko navegador añoite ikatu omoambue upe rire. Oñemboguéramo ko tenda rehegua mba’ekuaarã, térã reipurúramo ambue navegador, avave ndaikatumo’ãi.",
+    "keyNote": "Ne mba’ete mba’e, upévare ikatu remoambue oimeraẽ mba’e’oka guive.",
     "confirm": "Eñepyrũ ehapykueho",
     "cancel": "Heja"
   },
@@ -235,14 +239,19 @@
     "cleared": "Ne moambue oñemboguéma. Embojevy ogueru jey chupekuéra.",
     "branched": "Rakã ojejapóma.",
     "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra.",
-    "offerClosed": "Oñemboyke pe moambue."
+    "offerClosed": "Oñemboyke pe moambue.",
+    "signedIn": "Reikéma.",
+    "signedOut": "Resẽma.",
+    "claimed": "Proyecto ohasáva ko navegador-gui ne mba’etépe: {count}.",
+    "passwordChanged": "Oñemoambue ñe’ẽñemi.",
+    "accountDeleted": "Oñembogue ne mba’ete."
   },
   "problems": {
     "off": "Ko servidor omba’apo Planeta’ỹre.",
     "noAnswer": "Planeta ndombohováiri. Eñeha’ã jey sapy’ami rire.",
     "tooMany": "Hetaiterei peteĩ jave. Eha’arõ sapy’ami, upéi eñeha’ã jey.",
     "full": "Planet henyhẽma. Ko'ág̃a ndaikatúi oike mba'e pyahu.",
-    "wrongKey": "Ko navegador ndaikatúi omoambue upe proyecto.",
+    "wrongKey": "Ne mba’ete ndaikatúi omoambue upe proyecto.",
     "notFound": "Upe proyecto ndaipóri véima Planeta-pe.",
     "badInput": "Planeta ndaikatúi oipuru upéva. Ehecha umi ñe’ẽ ha eñeha’ã jey.",
     "tooBig": "Proyecto tuichaiterei oñemoherakuã hag̃ua. Eñeha’ã sa’ivéva pu térã ta’ãnga ndive.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "5 ñongatupyre oha’arõma oñembojoja hag̃ua. Eike internet-pe emondo hag̃ua raẽ.",
     "stillWaiting": "Ko proyecto oha’arõ raẽ oike hag̃ua internet-pe.",
     "other": "Oĩ mba’e osẽ vaíva servidor-pe. Eñeha’ã jey.",
-    "notConnected": "Planeta oikotevẽ peteĩ servidor."
+    "notConnected": "Planeta oikotevẽ peteĩ servidor.",
+    "signIn": "Eike rejapo hag̃ua upéva.",
+    "usernameTaken": "Upe puruhára réra oĩma. Eha’ã ambue.",
+    "easyPassword": "Upe ñe’ẽñemi ndahasýi ojekuaa hag̃ua. Eha’ã mbovymi ñe’ẽ oñondive.",
+    "wrongPassword": "Puruhára réra térã ñe’ẽñemi ndaha’éi hekópe.",
+    "notYourPassword": "Upéva ndaha’éi ne ñe’ẽñemi.",
+    "wrongCode": "Puruhára réra térã código de recuperación ndaha’éi hekópe.",
+    "tooManyTries": "Hetaiterei reñeha’ã. Eha’arõ mbovy aravo’i, upéi eha’ã jey.",
+    "draftsNeedSignIn": "Eike remondo hag̃ua Planeta-pe reñongatu va’ekue ñanduti’ỹre."
   },
   "link": {
     "pressPlay": "Ejopy Embopu rehendu hag̃ua ko tembiapo.",
     "play": "Embopu",
     "notConnected": "Ko joaju ombojuruja peteĩ proyecto Planeta-pegua, ha katu Planeta ndojoajúi."
+  },
+  "account": {
+    "signIn": "Eike",
+    "signUp": "Emoheñói mba’ete",
+    "yours": "Ne mba’ete",
+    "signedInAs": "Reike {username} ramo",
+    "title": "Eike Planeta-pe",
+    "why": "Peteĩ mba’ete reheve ne proyecto-kuéra nemba’e opa mba’e’okápe. Nde añoite ikatu remoambue.",
+    "sessionEnded": "Opa ne sesión. Eike jey eku’e hag̃ua tenonde. Ne rembiapo oñeñongatu.",
+    "username": "Puruhára réra",
+    "usernameHint": "3 guive 20 peve tai: a guive z peve, papapy, - térã _.",
+    "password": "Ñe’ẽñemi",
+    "passwordHint": "Mbovyvéramo 8 tai. Mbovymi ñe’ẽ oñondive iporã.",
+    "newPassword": "Ñe’ẽñemi pyahu",
+    "passwordNow": "Ñe’ẽñemi ko’ag̃agua",
+    "showPassword": "Ehechauka ñe’ẽñemi",
+    "hidePassword": "Eñomi ñe’ẽñemi",
+    "forgot": "Nderesaráipa ne ñe’ẽñemígui?",
+    "backToSignIn": "Ejevy eike hag̃uáme",
+    "recoverNote": "Eipuru código de recuperación reñongatu va’ekue remoheñóirõ guare mba’ete. Upéi rehupytýta código pyahu.",
+    "signUpNote": "Ani reipuru nde réra añetegua: opavave ohecha puruhára réra. Planeta ndoipurúi correo, upévare ko’ág̃a rehupytýta código de recuperación reñongatu porã hag̃ua.",
+    "setPassword": "Eñongatu ñe’ẽñemi",
+    "changePassword": "Emoambue ñe’ẽñemi",
+    "changePasswordNote": "Ápe repytáta hyepýpe, ha ambue hendápe resẽmbáta.",
+    "signOut": "Esẽ",
+    "delete": "Embogue mba’ete",
+    "deleteNote": "Ne mba’ete ha opaite iproyecto ogue Planeta-gui tapiaite g̃uarã. Ko mba’e’okapegua proyecto-kuéra opyta."
+  },
+  "recoveryCode": {
+    "title": "Eñongatu ne código de recuperación",
+    "body": "Nderesaráiramo ne ñe’ẽñemígui, ko código añoite rupi ikatu reike jey “{username}”-pe. Ojehechauka ko’ág̃a añoite.",
+    "label": "Código de recuperación",
+    "copy": "Ekopia",
+    "copied": "Oñekopia",
+    "save": "Eñongatu marandurendáramo",
+    "done": "Añongatúma",
+    "note": "Eñongatu tenda segúrope, ha ani rehechauka avavépe.",
+    "file": "Planeta código de recuperación {username} peg̃uarã: {code}"
   }
 }

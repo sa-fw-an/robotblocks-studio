@@ -51,7 +51,10 @@
     "offlineText": "Ọrụ ndị e kesara ga-apụta ọzọ mgbe ị laghachiri n'ịntanetị.",
     "failedTitle": "Ọrụ ndị ahụ ebudatabeghị",
     "firstTitle": "E kesabeghị ihe ọ bụla",
-    "firstText": "Kesaa otu n'ime ọrụ gị, ọ ga-apụta ebe a."
+    "firstText": "Kesaa otu n'ime ọrụ gị, ọ ga-apụta ebe a.",
+    "byMaker": "Ọrụ {maker}",
+    "everyone": "Gosi ọrụ onye ọ bụla",
+    "makerEmpty": "Onweghị ihe e kerịtara ebe a ugbu a."
   },
   "card": {
     "by": "site n'aka {maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "Detuo njikọ ahụ ebe a"
   },
   "mineList": {
-    "label": "A na-eso ya site na ihe nchọgharị a",
     "emptyTitle": "Ọ dịbeghị ihe a na-eso",
     "empty": "Soro ọrụ ka idebe oge ọ bụla ị chekwara, ma kesaa ya na Planet mgbe ị dị njikere.",
     "track": "Soro ọrụ m…",
@@ -90,7 +92,9 @@
     "waiting": "Na-eche ịbanye n'ịntanetị",
     "open": "Mepee",
     "search": "Chọọ n'ọrụ m",
-    "noneFound": "Ọ dịghị otu n'ime ọrụ gị dabara."
+    "noneFound": "Ọ dịghị otu n'ime ọrụ gị dabara.",
+    "unclaimed": "Ọ nọbeghị n'akaụntụ",
+    "signedOut": "Banye ka ị hụ ọrụ gị niile, site na ngwaọrụ ọ bụla."
   },
   "travel": {
     "title": "Njem n'oge",
@@ -132,7 +136,7 @@
     "intro": "Planet na-edebe nke a dị ka oge mbụ. Ọ na-ezo ezo ruo mgbe ị kesara ya, mana onye ọ bụla nwere njikọ ahụ nwere ike imepe ya. Chekwaa oge ndị ọzọ emesịa, laghachi na nke ọ bụla n'ime ha, ma kesaa ya mgbe ị dị njikere.",
     "name": "Aha",
     "description": "Gịnị ka ọ bụ?",
-    "keyNote": "Naanị ihe nchọgharị a nwere ike ịgbanwe ya emesịa. Ọ bụrụ na e hichapụ data saịtị a, ma ọ bụ ị jiri ihe nchọgharị ọzọ, ọ dịghị onye nwere ike.",
+    "keyNote": "Ọ bụ nke akaụntụ gị, ya mere ị nwere ike ịgbanwe ya site na ngwaọrụ ọ bụla.",
     "confirm": "Bido iso ya",
     "cancel": "Kagbuo"
   },
@@ -235,14 +239,19 @@
     "cleared": "Ewepụla mgbanwe gị. Wepu na-eweghachi ha.",
     "branched": "Emeela alaka.",
     "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha.",
-    "offerClosed": "Ajụrụ mgbanwe ahụ."
+    "offerClosed": "Ajụrụ mgbanwe ahụ.",
+    "signedIn": "I banyela.",
+    "signedOut": "Ị pụọla.",
+    "claimed": "Ọrụ si na ihe nchọgharị a banye n'akaụntụ gị: {count}.",
+    "passwordChanged": "Agbanweela okwuntughe.",
+    "accountDeleted": "Ehichapụla akaụntụ gị."
   },
   "problems": {
     "off": "Sava a na-arụ ọrụ na-enweghị Planet.",
     "noAnswer": "Planet anaghị aza. Nwaa ọzọ n'oge na-adịghị anya.",
     "tooMany": "Ọ dị ọtụtụ n'otu oge. Chere obere oge, wee nwaa ọzọ.",
     "full": "Planet ejula. Ihe ọhụrụ agaghị abanye ugbu a.",
-    "wrongKey": "Ihe nchọgharị a enweghị ike ịgbanwe ọrụ ahụ.",
+    "wrongKey": "Akaụntụ gị enweghị ike ịgbanwe ọrụ ahụ.",
     "notFound": "Ọrụ ahụ adịkwaghị na Planet.",
     "badInput": "Planet enweghị ike iji nke ahụ. Lelee okwu ndị ahụ wee nwaa ọzọ.",
     "tooBig": "Ọrụ ahụ buru ibu nke ukwuu ịkesa. Nwaa ya na ụda ma ọ bụ foto ole na ole.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "Nchekwa 5 na-eche ijikọ. Banye n'ịntanetị ka izipụ ha mbụ.",
     "stillWaiting": "Ọrụ a na-eche ịbanye n'ịntanetị mbụ.",
     "other": "Ihe mebiri na sava. Nwaa ọzọ.",
-    "notConnected": "Planet chọrọ sava."
+    "notConnected": "Planet chọrọ sava.",
+    "signIn": "Banye ka ị mee nke ahụ.",
+    "usernameTaken": "Ewerela aha njirimara ahụ. Nwaa nke ọzọ.",
+    "easyPassword": "Okwuntughe ahụ dị mfe ịkọ. Nwaa okwu ole na ole jikọtara ọnụ.",
+    "wrongPassword": "Aha njirimara ma ọ bụ okwuntughe ezighị ezi.",
+    "notYourPassword": "Nke ahụ abụghị okwuntughe gị.",
+    "wrongCode": "Aha njirimara ma ọ bụ koodu mgbake ezighị ezi.",
+    "tooManyTries": "Ị nwalela ọtụtụ ugboro. Chere nkeji ole na ole, wee nwaa ọzọ.",
+    "draftsNeedSignIn": "Banye ka i ziga ihe i chekwara mgbe ị nọghị n'ịntanetị na Planet."
   },
   "link": {
     "pressPlay": "Pịa Gwuo egwu ka ị nụ ọrụ a.",
     "play": "Gwuo egwu",
     "notConnected": "Njikọ a na-emepe ọrụ dị na Planet, mana Planet ejikọghị."
+  },
+  "account": {
+    "signIn": "Banye",
+    "signUp": "Mepụta akaụntụ",
+    "yours": "Akaụntụ gị",
+    "signedInAs": "I banyela dịka {username}",
+    "title": "Banye na Planet",
+    "why": "Akaụntụ na-eme ka ọrụ gị bụrụ nke gị na ngwaọrụ ọ bụla. Naanị gị nwere ike ịgbanwe ha.",
+    "sessionEnded": "Oge nbanye gị agwụla. Banye ọzọ ka ị gaa n'ihu. Ọrụ gị ka dị.",
+    "username": "Aha njirimara",
+    "usernameHint": "Mkpụrụ 3 ruo 20: mkpụrụ akwụkwọ a ruo z, nọmba, - ma ọ bụ _.",
+    "password": "Okwuntughe",
+    "passwordHint": "Opekata mpe mkpụrụ 8. Okwu ole na ole jikọtara ọnụ dị mma.",
+    "newPassword": "Okwuntughe ọhụrụ",
+    "passwordNow": "Okwuntughe nke ugbu a",
+    "showPassword": "Gosi okwuntughe",
+    "hidePassword": "Zoo okwuntughe",
+    "forgot": "Ị chefuru okwuntughe gị?",
+    "backToSignIn": "Laghachi na nbanye",
+    "recoverNote": "Jiri koodu mgbake i debere mgbe ị mepụtara akaụntụ. Ị ga-enweta koodu ọhụrụ emesịa.",
+    "signUpNote": "Ejila ezigbo aha gị: onye ọ bụla na-ahụ aha njirimara gị. Planet anaghị eji ozi-e, ya mere ị ga-enweta koodu mgbake ugbu a ka i debe nke ọma.",
+    "setPassword": "Chekwaa okwuntughe",
+    "changePassword": "Gbanwee okwuntughe",
+    "changePasswordNote": "Ị ga-anọgide na-abanye ebe a, a ga-apụ gị n'ebe ndị ọzọ niile.",
+    "signOut": "Pụọ",
+    "delete": "Hichapụ akaụntụ",
+    "deleteNote": "Akaụntụ gị na ọrụ ya niile ga-apụ na Planet kpamkpam. Ọrụ ndị dị na ngwaọrụ a ga-anọgide."
+  },
+  "recoveryCode": {
+    "title": "Debe koodu mgbake gị",
+    "body": "Ọ bụrụ na i chefuo okwuntughe gị, koodu a bụ naanị ụzọ ịlaghachi na “{username}”. A na-egosi ya naanị ugbu a.",
+    "label": "Koodu mgbake",
+    "copy": "Detuo",
+    "copied": "Edetuola",
+    "save": "Chekwaa dịka faịlụ",
+    "done": "Edebela m ya",
+    "note": "Debe ya n'ebe dị nchebe, egosikwala ya onye ọ bụla.",
+    "file": "Koodu mgbake Planet maka {username}: {code}"
   }
 }

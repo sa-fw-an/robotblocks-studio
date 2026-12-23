@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
-import { findTracked } from '../planet-memory';
+import { bringOwnProjects, readSession } from '../own-projects';
+import { findTracked, isWaiting, myProjects } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { EmptyState } from './empty-state';
 import type { Dialog } from './planet-dialogs';
@@ -16,7 +17,8 @@ type MineProps = { planet: Planet; ask: (dialog: Dialog) => void };
 
 function statusOf(planet: Planet, mine: MyProject): string {
   const find = (key: string) => planet.api.text.find(`mineList.${key}`);
-  if (mine.ownerKey === null) return find('waiting');
+  if (isWaiting(mine)) return find('waiting');
+  if (mine.account === null) return find('unclaimed');
   return find(mine.isShown ? 'shown' : 'hidden');
 }
 
@@ -25,7 +27,7 @@ type CardProps = { planet: Planet; mine: MyProject; isPicked: boolean };
 // The picture is the one Planet keeps, sent when the project was tracked or shared.
 function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
-  const picture = useProjectPicture(planet.parts, mine.repoName, mine.ownerKey !== null);
+  const picture = useProjectPicture(planet.parts, mine.repoName, !isWaiting(mine));
   const isOpenHere = mine.project === planet.api.program.read().id;
   return (
     <li>
@@ -38,7 +40,7 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
         }}
       >
         <ProjectPicture src={picture} alt={find('card.pictureAlt').replace('{title}', mine.title)}>
-          {mine.ownerKey === null ? (
+          {isWaiting(mine) ? (
             <NoBlocks />
           ) : (
             <ProjectBlocks parts={planet.parts} repoName={mine.repoName} />
@@ -56,9 +58,35 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
 
 // The one picked, else the one open now, else the newest.
 function pickedProject(planet: Planet): MyProject | undefined {
-  const { mine } = planet.memory;
+  const mine = myProjects(planet.memory);
   const picked = mine.find((each) => each.repoName === planet.picked);
   return picked ?? findTracked(planet.memory, planet.api.program.read().id) ?? mine[0];
+}
+
+// The projects of an account come from Planet, so signed out there may be more than show here.
+function SignedOutNote({ planet }: { planet: Planet }): ReactNode {
+  if (readSession(planet.state) !== undefined) return null;
+  return (
+    <p className="planet-note planet-signed-out">
+      <span>{planet.api.text.find('mineList.signedOut')}</span>
+      <button
+        type="button"
+        className="planet-button is-small"
+        onClick={() => {
+          planet.state.askToSignIn(null);
+        }}
+      >
+        {planet.api.text.find('account.signIn')}
+      </button>
+    </p>
+  );
+}
+
+// Brings in what changed on another device each time My projects opens.
+function useOwnProjects({ server, state }: Planet): void {
+  useEffect(() => {
+    if (readSession(state) !== undefined) void bringOwnProjects({ server, planet: state });
+  }, [server, state]);
 }
 
 function NoneYet({ planet, ask }: MineProps): ReactNode {
@@ -75,6 +103,7 @@ function NoneYet({ planet, ask }: MineProps): ReactNode {
         <Icon name="bookmark" />
         {find('track')}
       </button>
+      <SignedOutNote planet={planet} />
     </EmptyState>
   );
 }
@@ -86,17 +115,18 @@ function matches(mine: MyProject, typed: string): boolean {
   return mine.title.toLocaleLowerCase().includes(typed.trim().toLocaleLowerCase());
 }
 
-/** My projects: the projects this browser tracks, found by title, and the picked one's Time travel beside them. */
+/** My projects: the signed-in person's projects, found by title, and the picked one's Time travel beside them. */
 export function MyProjects({ planet, ask }: MineProps): ReactNode {
   const [typed, setTyped] = useState('');
   const find = (key: string) => planet.api.text.find(`mineList.${key}`);
+  useOwnProjects(planet);
   const picked = pickedProject(planet);
   if (picked === undefined) return <NoneYet planet={planet} ask={ask} />;
-  const shown = planet.memory.mine.filter((mine) => matches(mine, typed));
+  const shown = myProjects(planet.memory).filter((mine) => matches(mine, typed));
   return (
     <div className="planet-mine">
       <div className="planet-mine-list">
-        <p className="planet-label">{find('label')}</p>
+        <SignedOutNote planet={planet} />
         <TextBox
           label={find('search')}
           type="search"

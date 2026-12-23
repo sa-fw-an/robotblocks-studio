@@ -51,7 +51,10 @@
     "offlineText": "等你重新上线后，分享的项目会再次显示。",
     "failedTitle": "项目没有加载出来",
     "firstTitle": "还没有人分享",
-    "firstText": "分享一个你的项目，它就会出现在这里。"
+    "firstText": "分享一个你的项目，它就会出现在这里。",
+    "byMaker": "{maker} 的项目",
+    "everyone": "显示所有人的项目",
+    "makerEmpty": "这位作者目前没有分享任何项目。"
   },
   "card": {
     "by": "作者：{maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "从这里复制链接"
   },
   "mineList": {
-    "label": "从这个浏览器跟踪的项目",
     "emptyTitle": "还没有跟踪任何项目",
     "empty": "跟踪一个项目，就能保留你保存的每个时刻，准备好了再把它分享到星球上。",
     "track": "跟踪我的项目…",
@@ -90,7 +92,9 @@
     "waiting": "等待上线",
     "open": "打开",
     "search": "在我的项目里查找",
-    "noneFound": "你的项目里没有相符的。"
+    "noneFound": "你的项目里没有相符的。",
+    "unclaimed": "还不在账号中",
+    "signedOut": "登录后，在任何设备上都能看到你的所有项目。"
   },
   "travel": {
     "title": "时光旅行",
@@ -132,7 +136,7 @@
     "intro": "星球会把现在这一刻存为第一个时刻。分享之前它是隐藏的，但有链接的人可以打开它。之后可以保存更多时刻、回到其中任何一个，准备好了再分享。",
     "name": "名称",
     "description": "这是什么？",
-    "keyNote": "以后只有这个浏览器能修改它。如果这个网站的数据被清除了，或者你换了浏览器，就没有人能修改了。",
+    "keyNote": "它属于你的账号，所以你可以在任何设备上修改。",
     "confirm": "开始跟踪",
     "cancel": "取消"
   },
@@ -235,14 +239,19 @@
     "cleared": "你的修改已撤销。撤销可以把它们找回来。",
     "branched": "分支已建好。",
     "offered": "你的修改已经提供出去了。原作者可以采用它们。",
-    "offerClosed": "已拒绝这个修改。"
+    "offerClosed": "已拒绝这个修改。",
+    "signedIn": "你已登录。",
+    "signedOut": "你已退出登录。",
+    "claimed": "从这个浏览器移到你账号的项目：{count}。",
+    "passwordChanged": "密码已修改。",
+    "accountDeleted": "你的账号已删除。"
   },
   "problems": {
     "off": "这个服务器没有开启星球。",
     "noAnswer": "星球没有回应。过一会儿再试一次。",
     "tooMany": "一次太多了。等一会儿再试。",
     "full": "Planet 已满，暂时放不下新的内容。",
-    "wrongKey": "这个浏览器不能修改那个项目。",
+    "wrongKey": "你的账号不能修改那个项目。",
     "notFound": "那个项目已经不在星球上了。",
     "badInput": "星球用不了这些内容。检查一下文字再试一次。",
     "tooBig": "项目太大，没法分享。试试少放一些声音或图片。",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "已经有 5 个保存在等待同步。请先上线把它们发出去。",
     "stillWaiting": "这个项目要先上线。",
     "other": "服务器出了点问题。请再试一次。",
-    "notConnected": "星球需要一个服务器。"
+    "notConnected": "星球需要一个服务器。",
+    "signIn": "请先登录再操作。",
+    "usernameTaken": "这个用户名已被使用。换一个试试。",
+    "easyPassword": "这个密码太容易被猜到。试试把几个词连在一起。",
+    "wrongPassword": "用户名或密码不正确。",
+    "notYourPassword": "这不是你的密码。",
+    "wrongCode": "用户名或恢复码不正确。",
+    "tooManyTries": "尝试次数太多。请等几分钟再试。",
+    "draftsNeedSignIn": "登录后才能把离线保存的内容发送到星球。"
   },
   "link": {
     "pressPlay": "按“播放”来听这个项目。",
     "play": "播放",
     "notConnected": "这个链接会打开星球上的一个项目，但星球没有连接。"
+  },
+  "account": {
+    "signIn": "登录",
+    "signUp": "创建账号",
+    "yours": "你的账号",
+    "signedInAs": "已登录为 {username}",
+    "title": "登录星球",
+    "why": "有了账号，你的项目在任何设备上都属于你，只有你能修改。",
+    "sessionEnded": "你的登录已过期。请重新登录以继续。你的作品还在。",
+    "username": "用户名",
+    "usernameHint": "3 到 20 个字符：字母 a 到 z、数字、- 或 _。",
+    "password": "密码",
+    "passwordHint": "至少 8 个字符。把几个词连在一起就很好。",
+    "newPassword": "新密码",
+    "passwordNow": "当前密码",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "forgot": "忘记密码了？",
+    "backToSignIn": "返回登录",
+    "recoverNote": "请使用创建账号时保存的恢复码。之后你会得到一个新的恢复码。",
+    "signUpNote": "不要用真实姓名：所有人都能看到你的用户名。星球不使用电子邮件，所以接下来会给你一个恢复码，请妥善保存。",
+    "setPassword": "保存密码",
+    "changePassword": "修改密码",
+    "changePasswordNote": "你在这里保持登录，其他地方都会退出登录。",
+    "signOut": "退出登录",
+    "delete": "删除账号",
+    "deleteNote": "你的账号和其中所有项目会从星球永久消失。这台设备上的项目会保留。"
+  },
+  "recoveryCode": {
+    "title": "保存你的恢复码",
+    "body": "如果忘记密码，这个恢复码是重新进入“{username}”的唯一办法。它只显示这一次。",
+    "label": "恢复码",
+    "copy": "复制",
+    "copied": "已复制",
+    "save": "保存为文件",
+    "done": "我已保存",
+    "note": "把它放在安全的地方，不要给任何人看。",
+    "file": "{username} 的星球恢复码：{code}"
   }
 }

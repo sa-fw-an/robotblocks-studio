@@ -1,30 +1,55 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { PieceProps } from '@rbs/plugin-api';
+import { FIRST_QUERY } from './explore';
 import { PlanetMenu } from './planet-menu';
 import { PlanetDialog } from './planet-dialogs';
 import type { Dialog } from './planet-dialogs';
 import { PlanetPage } from './planet-page';
+import { SignInDialog } from './sign-in-dialog';
 import { usePlanet } from './use-planet';
 import './planet-page.css';
 import './planet-cards.css';
 import './planet-sheets.css';
+import './planet-account.css';
 
 /** Planet's view: its menu, the Planet page and their dialogs, while each shows. Planet… in the project menu opens it. */
 export function PlanetPiece({ api }: PieceProps): ReactNode {
   const planet = usePlanet(api);
   const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [query, setQuery] = useState(FIRST_QUERY);
+  const signIn = useSyncExternalStore(planet.state.subscribe, planet.state.readSignIn);
   const { shown } = planet;
   const isPageOpen = shown === 'explore' || shown === 'mine';
   // The first time Planet opens in this browser, How it works shows once.
   useEffect(() => {
+    // Each time it opens, Explore starts at the newest projects of everyone.
+    if (!isPageOpen) setQuery(FIRST_QUERY);
     if (isPageOpen && !planet.memory.hasSeenTutorial) setDialog({ kind: 'tutorial' });
   }, [isPageOpen]);
   return (
     <>
       {shown === 'menu' && <PlanetMenu planet={planet} ask={setDialog} />}
-      {isPageOpen && <PlanetPage planet={planet} screen={shown} ask={setDialog} />}
-      {dialog !== null && <PlanetDialog planet={planet} dialog={dialog} ask={setDialog} />}
+      {isPageOpen && (
+        <PlanetPage
+          planet={planet}
+          screen={shown}
+          ask={setDialog}
+          query={query}
+          search={setQuery}
+        />
+      )}
+      {dialog !== null && (
+        <PlanetDialog
+          planet={planet}
+          dialog={dialog}
+          ask={setDialog}
+          showMaker={(maker) => {
+            setQuery({ ...FIRST_QUERY, maker });
+          }}
+        />
+      )}
+      {signIn !== null && <SignInDialog planet={planet} then={signIn.then} />}
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { changeMine, RECENT_VERSIONS } from '../planet-memory';
+import { changeMine, isWaiting, RECENT_VERSIONS } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import type { Version } from '../read-versions';
 import { fetchVersions } from '../version-calls';
@@ -25,7 +25,7 @@ function keepRecent(planet: Planet, target: MyProject, versions: Version[]): voi
 
 // Planet's versions, or what this browser kept when Planet can't be reached or the project waits to be made.
 async function loadVersions(planet: Planet, target: MyProject) {
-  if (target.ownerKey === null) return { versions: target.recent, isKeptHere: true };
+  if (isWaiting(target)) return { versions: target.recent, isKeptHere: true };
   const answer = await fetchVersions(planet.server, target.repoName);
   if (!answer.isOk) return { versions: target.recent, isKeptHere: true };
   keepRecent(planet, target, answer.value);
@@ -48,7 +48,7 @@ export function useMoments(planet: Planet, target: MyProject): LoadedMoments {
     return () => {
       isShown = false;
     };
-    // A new key, a new place to be at, or a task that ended can each change the moments.
-  }, [target.repoName, target.ownerKey, target.here, planet.isBusy]);
+    // Being made on Planet, a new place to be at, or a task that ended can each change the moments.
+  }, [target.repoName, isWaiting(target), target.here, planet.isBusy]);
   return loaded;
 }

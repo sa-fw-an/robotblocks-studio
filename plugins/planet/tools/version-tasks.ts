@@ -1,6 +1,6 @@
 import type { SavePointsRestoreService } from '../../save-points/services';
 import { MOST_WAITING_VERSIONS } from '../offline-drafts';
-import { changeMine } from '../planet-memory';
+import { changeMine, isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { NO_ANSWER } from '../planet-request';
 import type { Answer } from '../planet-request';
@@ -9,8 +9,7 @@ import { saveToText, textToSave } from '../save-text';
 import { fetchSaveAt } from '../version-calls';
 import type { Moment } from './moments';
 import { idOf } from './moments';
-import { ownedOf } from './project-tasks';
-import { openAndWatch, openSaveFile, trackIfMine } from './task-parts';
+import { openAndWatch, openSaveFile, trackIfMine, withOwned } from './task-parts';
 import type { TaskParts } from './task-parts';
 
 // Offline, the version waits as a draft, and goes to Planet when the browser is back online.
@@ -33,20 +32,18 @@ async function saveLater(parts: TaskParts, target: MyProject, message: string, s
 export async function saveMomentTask(parts: TaskParts, message: string, target: MyProject) {
   const project = parts.api.program.read();
   const save = saveToText(await parts.api.files.saveFile());
-  const owned = ownedOf(target);
-  if (owned === undefined || !navigator.onLine) {
-    return saveLater(parts, target, message.trim(), save);
-  }
-  const answer = await saveVersion(parts.server, owned, { save, message: message.trim() });
-  if (!answer.isOk && answer.problem === NO_ANSWER) {
-    return saveLater(parts, target, message.trim(), save);
-  }
-  if (!answer.isOk) return answer.problem;
-  parts.planet.remember((memory) =>
-    changeMine(memory, target.repoName, (mine) => ({ ...mine, here: null })),
-  );
-  parts.planet.markSaved(project);
-  return 'done.momentSaved';
+  const later = () => saveLater(parts, target, message.trim(), save);
+  if (isWaiting(target) || !navigator.onLine) return later();
+  return withOwned(parts, target, async (owned) => {
+    const answer = await saveVersion(parts.server, owned, { save, message: message.trim() });
+    if (!answer.isOk && answer.problem === NO_ANSWER) return later();
+    if (!answer.isOk) return answer.problem;
+    parts.planet.remember((memory) =>
+      changeMine(memory, target.repoName, (mine) => ({ ...mine, here: null })),
+    );
+    parts.planet.markSaved(project);
+    return 'done.momentSaved';
+  });
 }
 
 /** How many more versions of a project may wait offline. */

@@ -51,7 +51,10 @@
     "offlineText": "等你回到線上，分享的專案會再次顯示。",
     "failedTitle": "專案沒有載入",
     "firstTitle": "還沒有人分享",
-    "firstText": "分享一個你的專案，它就會出現在這裡。"
+    "firstText": "分享一個你的專案，它就會出現在這裡。",
+    "byMaker": "{maker} 的專案",
+    "everyone": "顯示所有人的專案",
+    "makerEmpty": "這位作者目前沒有分享任何專案。"
   },
   "card": {
     "by": "作者：{maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "從這裡複製連結"
   },
   "mineList": {
-    "label": "從這個瀏覽器追蹤的專案",
     "emptyTitle": "還沒有追蹤任何專案",
     "empty": "追蹤一個專案，就能留下你存的每個時刻，準備好時再分享到星球。",
     "track": "追蹤我的專案…",
@@ -90,7 +92,9 @@
     "waiting": "等待上線",
     "open": "開啟",
     "search": "在我的專案裡尋找",
-    "noneFound": "沒有符合的專案。"
+    "noneFound": "沒有符合的專案。",
+    "unclaimed": "還不在帳號中",
+    "signedOut": "登入後，在任何裝置上都能看到你的所有專案。"
   },
   "travel": {
     "title": "時光旅行",
@@ -132,7 +136,7 @@
     "intro": "星球會把這個當作第一個時刻。分享之前它是隱藏的，但有連結的人可以打開它。之後可以再存更多時刻、回到任何一個時刻，準備好時再分享出去。",
     "name": "名稱",
     "description": "這是什麼？",
-    "keyNote": "之後只有這個瀏覽器能修改它。如果這個網站的資料被清除，或你換了別的瀏覽器，就沒有人能修改了。",
+    "keyNote": "它屬於你的帳號，所以你可以在任何裝置上修改。",
     "confirm": "開始追蹤",
     "cancel": "取消"
   },
@@ -235,14 +239,19 @@
     "cleared": "你的修改已經復原。再按復原可以把它們找回來。",
     "branched": "分支已建立。",
     "offered": "你的修改已經提供出去。它的作者可以採用。",
-    "offerClosed": "已拒絕這個修改。"
+    "offerClosed": "已拒絕這個修改。",
+    "signedIn": "你已登入。",
+    "signedOut": "你已登出。",
+    "claimed": "從這個瀏覽器移到你帳號的專案：{count}。",
+    "passwordChanged": "密碼已變更。",
+    "accountDeleted": "你的帳號已刪除。"
   },
   "problems": {
     "off": "這個伺服器沒有開啟星球。",
     "noAnswer": "星球沒有回應。等一下再試試。",
     "tooMany": "一次太多了。等一會兒再試試。",
     "full": "Planet 已滿，暫時放不下新的內容。",
-    "wrongKey": "這個瀏覽器不能修改那個專案。",
+    "wrongKey": "你的帳號不能修改那個專案。",
     "notFound": "那個專案已經不在星球上了。",
     "badInput": "星球無法使用這些內容。檢查一下文字再試試。",
     "tooBig": "這個專案太大，無法分享。試著減少一些聲音或圖片。",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "已經有 5 個存檔在等待同步。請先上線把它們送出去。",
     "stillWaiting": "這個專案要先等待上線。",
     "other": "伺服器出了點問題。請再試一次。",
-    "notConnected": "星球需要一個伺服器。"
+    "notConnected": "星球需要一個伺服器。",
+    "signIn": "請先登入再操作。",
+    "usernameTaken": "這個使用者名稱已被使用。換一個試試。",
+    "easyPassword": "這個密碼太容易被猜到。試試把幾個詞連在一起。",
+    "wrongPassword": "使用者名稱或密碼不正確。",
+    "notYourPassword": "這不是你的密碼。",
+    "wrongCode": "使用者名稱或復原碼不正確。",
+    "tooManyTries": "嘗試次數太多。請等幾分鐘再試。",
+    "draftsNeedSignIn": "登入後才能把離線儲存的內容傳送到星球。"
   },
   "link": {
     "pressPlay": "按「播放」來聽這個專案。",
     "play": "播放",
     "notConnected": "這個連結會打開星球上的一個專案，但星球沒有連線。"
+  },
+  "account": {
+    "signIn": "登入",
+    "signUp": "建立帳號",
+    "yours": "你的帳號",
+    "signedInAs": "已登入為 {username}",
+    "title": "登入星球",
+    "why": "有了帳號，你的專案在任何裝置上都屬於你，只有你能修改。",
+    "sessionEnded": "你的登入已過期。請重新登入以繼續。你的作品還在。",
+    "username": "使用者名稱",
+    "usernameHint": "3 到 20 個字元：字母 a 到 z、數字、- 或 _。",
+    "password": "密碼",
+    "passwordHint": "至少 8 個字元。把幾個詞連在一起就很好。",
+    "newPassword": "新密碼",
+    "passwordNow": "目前的密碼",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼",
+    "forgot": "忘記密碼了嗎？",
+    "backToSignIn": "返回登入",
+    "recoverNote": "請使用建立帳號時保存的復原碼。之後你會得到一個新的復原碼。",
+    "signUpNote": "不要用真實姓名：所有人都看得到你的使用者名稱。星球不使用電子郵件，所以接下來會給你一個復原碼，請妥善保存。",
+    "setPassword": "儲存密碼",
+    "changePassword": "變更密碼",
+    "changePasswordNote": "你在這裡保持登入，其他地方都會登出。",
+    "signOut": "登出",
+    "delete": "刪除帳號",
+    "deleteNote": "你的帳號和其中所有專案會從星球永久消失。這台裝置上的專案會保留。"
+  },
+  "recoveryCode": {
+    "title": "保存你的復原碼",
+    "body": "如果忘記密碼，這個復原碼是重新進入「{username}」的唯一辦法。它只顯示這一次。",
+    "label": "復原碼",
+    "copy": "複製",
+    "copied": "已複製",
+    "save": "儲存為檔案",
+    "done": "我已保存",
+    "note": "把它放在安全的地方，不要給任何人看。",
+    "file": "{username} 的星球復原碼：{code}"
   }
 }
