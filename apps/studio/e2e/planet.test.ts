@@ -25,7 +25,7 @@ test('Explore lists shared projects, sorts them, and shows one up close with Rem
 
   await expect(planet.getByRole('button', { name: /Rain song/ })).toBeVisible();
   await planet.getByRole('button', { name: 'Most liked' }).click();
-  await expect.poll(() => calls.at(-1)?.path).toBe('/allRepos');
+  await expect.poll(() => calls.at(-1)?.search).toContain('sort=likes');
   await planet.getByRole('button', { name: /Rain song/ }).click();
 
   const viewer = page.getByRole('dialog', { name: 'Rain song' });

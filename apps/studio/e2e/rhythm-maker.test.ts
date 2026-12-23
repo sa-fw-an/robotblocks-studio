@@ -133,6 +133,8 @@ test('a rhythm tapped with Space against the click goes into the ruler, and a dr
   await page.keyboard.press(' ');
   await page.keyboard.press('Enter');
 
+  // The untouched ruler is one whole-note piece.
+  await expect(tool.getByRole('button', { name: 'snare, piece 1, 1', exact: true })).toHaveCount(0);
   const lastPiece = tool.getByRole('button', { name: /^snare, piece/ }).last();
   const before = await lastPiece.innerText();
   await tool.getByRole('button', { name: 'Resize' }).click();
