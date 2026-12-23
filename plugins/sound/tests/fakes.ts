@@ -163,6 +163,7 @@ function makeFakeServices(): PluginApi['services'] {
 export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = []) {
   const clocks: Clock[] = [];
   const announced: string[] = [];
+  const notified: string[] = [];
   const { engine, holds } = makeFakeEngine();
   const standIns = makeApiStandIns();
   const api: PluginApi = {
@@ -172,6 +173,7 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
     settings: { read: (setting) => setting.default, change: notInTheseTests },
     text: { find: (key) => key, pluginTitle: (plugin) => plugin },
     announce: (key) => announced.push(key),
+    notify: (key) => notified.push(key),
     program: { ...standIns.program, findSlotValues: () => slotValues },
     engine,
     time: { ...makeFakeTime(clock, 0), provideClock: (given) => clocks.push(given) },
@@ -181,6 +183,7 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
     holds,
     clocks,
     announced,
+    notified,
     sound: () => api.services.get<SoundService>('sound'),
   };
 }

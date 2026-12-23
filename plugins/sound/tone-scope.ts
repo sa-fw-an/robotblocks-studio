@@ -24,14 +24,24 @@ function readAnalyser(analyser: AnalyserNode): Float32Array {
 
 /** Makes the scope over each thread's gain: one analyser per turtle. A thread's analyser is made the first time a tool reads it, so a run alone never makes one. */
 export function makeSoundScope(threadOutputs: ReadonlyMap<ThreadId, Gain>): SoundScope {
-  const analysers = new Map<ThreadId, AnalyserNode>();
+  const analysers = new Map<Gain, AnalyserNode>();
+  const letGoOfEnded = () => {
+    const kept = new Set(threadOutputs.values());
+    for (const [threadOutput, analyser] of analysers) {
+      if (kept.has(threadOutput)) continue;
+      analyser.disconnect();
+      analysers.delete(threadOutput);
+    }
+  };
   return {
-    readWaves: () =>
-      [...threadOutputs].map(([thread, threadOutput]) => {
-        const analyser = analysers.get(thread) ?? startAnalyser(threadOutput);
-        analysers.set(thread, analyser);
+    readWaves: () => {
+      letGoOfEnded();
+      return [...threadOutputs].map(([thread, threadOutput]) => {
+        const analyser = analysers.get(threadOutput) ?? startAnalyser(threadOutput);
+        analysers.set(threadOutput, analyser);
         return { thread, wave: readAnalyser(analyser) };
-      }),
+      });
+    },
     dispose: () => {
       for (const analyser of analysers.values()) analyser.disconnect();
       analysers.clear();

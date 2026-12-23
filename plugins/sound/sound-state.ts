@@ -15,6 +15,8 @@ export type SoundState = {
   registered: Map<string, InstrumentSource>;
   // What each loaded instrument plays: its own source, or the fallback when its files failed.
   loaded: Map<string, InstrumentSource>;
+  // The instruments whose files failed, which the next load tries again.
+  failed: Set<string>;
   // Each instrument's load, so two asks for one instrument fetch its files once.
   loading: Map<string, Promise<boolean>>;
   // How long each loaded recording lasts, in seconds.
@@ -34,6 +36,7 @@ export function makeState(time: SoundTime, engine: SoundEngine, output: SoundOut
     output,
     registered: new Map(),
     loaded: new Map(),
+    failed: new Set(),
     loading: new Map(),
     recordingSeconds: new Map(),
     voices: [],

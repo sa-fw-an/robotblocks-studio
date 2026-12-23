@@ -65,13 +65,13 @@ function readMic(input: MicInput): MicReading {
   };
 }
 
-// What the service holds between calls. `isWanted` is false once `close` is called, so a stream
-// that arrives after Stop is let go at once.
+// What the service holds between calls. `openers` counts the parts that opened the microphone and
+// have not closed it, so a stream that arrives after the last one closed is let go at once.
 type MicState = {
   stream: MediaStream | undefined;
   input: MicInput | undefined;
   opening: Promise<boolean> | undefined;
-  isWanted: boolean;
+  openers: number;
 };
 
 async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
@@ -82,7 +82,7 @@ async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
     // A refusal is an answer, not a fault: the blocks read 0 and the run goes on.
     return false;
   }
-  if (!state.isWanted) {
+  if (state.openers === 0) {
     letGo(stream);
     return false;
   }
@@ -91,21 +91,32 @@ async function ask(devices: MicDevices, state: MicState): Promise<boolean> {
   return true;
 }
 
+function closeForAll(state: MicState): void {
+  state.openers = 0;
+  state.input?.close();
+  letGo(state.stream);
+  state.input = undefined;
+  state.stream = undefined;
+}
+
+/** The `sound.mic` service, and a way to let go of the microphone when the plugin is turned off. */
+type MicService = SoundMicService & { dispose(): void };
+
 /** The `sound.mic` service: one microphone, opened on request and read at any moment. */
 export function makeMicService(
   devices: MicDevices,
   engine: Pick<EngineApi, 'isRendering'>,
-): SoundMicService {
+): MicService {
   const state: MicState = {
     stream: undefined,
     input: undefined,
     opening: undefined,
-    isWanted: false,
+    openers: 0,
   };
   return {
     ...makeMicRecording(devices),
     open() {
-      state.isWanted = true;
+      state.openers += 1;
       if (state.input !== undefined) return Promise.resolve(true);
       state.opening ??= ask(devices, state).finally(() => {
         state.opening = undefined;
@@ -118,11 +129,11 @@ export function makeMicService(
       return readMic(state.input);
     },
     close() {
-      state.isWanted = false;
-      state.input?.close();
-      letGo(state.stream);
-      state.input = undefined;
-      state.stream = undefined;
+      if (state.openers <= 1) closeForAll(state);
+      else state.openers -= 1;
+    },
+    dispose: () => {
+      closeForAll(state);
     },
   };
 }
