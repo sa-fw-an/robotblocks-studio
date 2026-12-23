@@ -66,6 +66,7 @@ export type Member = {
   // The number each of their newest steps got, by the step's id, to answer a retry.
   stepNumbers: Map<string, number>;
   mayCall: IsAllowed;
+  mayChangeAccess: IsAllowed;
 };
 
 /** The bytes used by rooms: for their snapshots with kept steps, and for their files. */
@@ -88,6 +89,8 @@ export type Room = {
   entryCall: number;
   // Oldest first.
   passes: Pass[];
+  // The hashes of passes ended when someone was removed, oldest first, to tell their owners so.
+  endedPasses: Buffer[];
   wrongPasswords: Refusals;
   waiters: Map<string, Waiter>;
   askingEvent: string;

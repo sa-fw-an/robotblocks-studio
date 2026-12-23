@@ -9,12 +9,16 @@ function hashPass(text: string): Buffer {
   return createHash('sha256').update(text).digest();
 }
 
+function listFreePasses(room: Room): Pass[] {
+  const heldPasses = new Set([...room.members.values()].map((member) => member.pass));
+  return room.passes.filter((pass) => !pass.isHost && !heldPasses.has(pass));
+}
+
 // Someone who joins and leaves again and again would otherwise fill the memory with passes.
 function dropOldPass(room: Room): void {
   if (room.passes.length < MOST_PASSES) return;
-  const heldPasses = new Set([...room.members.values()].map((member) => member.pass));
-  const oldest = room.passes.find((pass) => !pass.isHost && !heldPasses.has(pass));
-  if (oldest !== undefined) endPass(room, oldest);
+  const [oldest] = listFreePasses(room);
+  room.passes = room.passes.filter((pass) => pass !== oldest);
 }
 
 /** Makes a new pass for a room. Only its hash is kept, so `text` must reach its owner now. */
@@ -36,7 +40,18 @@ export function findPass(room: Room, body: unknown): { pass: Pass; text: string 
   return pass === undefined ? undefined : { pass, text };
 }
 
-/** Makes a pass worth nothing from now on. */
-export function endPass(room: Room, ended: Pass): void {
-  room.passes = room.passes.filter((pass) => pass !== ended);
+/** Ends every pass that nobody here holds, but never the host's. Someone removed may have more passes from earlier visits. */
+export function endFreePasses(room: Room): void {
+  const ended = new Set(listFreePasses(room));
+  room.passes = room.passes.filter((pass) => !ended.has(pass));
+  const hashes = [...ended].map((pass) => pass.hash);
+  room.endedPasses = [...room.endedPasses, ...hashes].slice(-MOST_PASSES);
+}
+
+/** Whether a caller sent a pass that was good here until someone was removed. */
+export function hasEndedPass(room: Room, body: unknown): boolean {
+  const text = fieldOf(body, 'pass');
+  if (typeof text !== 'string') return false;
+  const hash = hashPass(text);
+  return room.endedPasses.some((ended) => timingSafeEqual(ended, hash));
 }

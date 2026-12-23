@@ -7,6 +7,7 @@ export const FORBIDDEN: Reply = { status: 403, body: { error: 'forbidden' } };
 export const NOT_HOST: Reply = { status: 403, body: { error: 'not-host' } };
 export const PASSWORD_NEEDED: Reply = { status: 403, body: { error: 'password-needed' } };
 export const WRONG_PASSWORD: Reply = { status: 403, body: { error: 'wrong-password' } };
+export const PASS_ENDED: Reply = { status: 403, body: { error: 'pass-ended' } };
 export const NO_ROOM: Reply = { status: 404, body: { error: 'no-room' } };
 export const BEHIND: Reply = { status: 409, body: { error: 'behind' } };
 export const OLD_SNAPSHOT: Reply = { status: 409, body: { error: 'old-snapshot' } };

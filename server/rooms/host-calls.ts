@@ -3,8 +3,8 @@ import type { Reply } from '../json.ts';
 import { answerWaiter, letEveryoneIn } from './door.ts';
 import { readEntry } from './entry.ts';
 import { REMOVED_EVENT, tellMembers } from './member-streams.ts';
-import { endPass } from './passes.ts';
-import { BAD_REQUEST, DONE, NOT_HOST } from './replies.ts';
+import { endFreePasses } from './passes.ts';
+import { BAD_REQUEST, DONE, NOT_HOST, TOO_MANY } from './replies.ts';
 import type { Member, Room, Rooms } from './room-types.ts';
 import { removeMember } from './rooms.ts';
 
@@ -23,6 +23,7 @@ export async function changeAccess(
   host: Member,
   body: unknown,
 ): Promise<Reply> {
+  if (!host.mayChangeAccess(host.id)) return TOO_MANY;
   room.accessCalls += 1;
   const callNumber = room.accessCalls;
   const entry = await readEntry(rooms, body);
@@ -38,16 +39,16 @@ export async function changeAccess(
   return DONE;
 }
 
-/** Puts someone out of the room, on every tab they have open, and ends their pass. */
+/** Puts someone out of the room, on every tab they have open, and ends their passes with every other that nobody here holds. */
 export function removePerson(rooms: Rooms, room: Room, host: Member, body: unknown): Reply {
   const who = fieldOf(body, 'who');
   if (typeof who !== 'string') return BAD_REQUEST;
   const person = room.members.get(who);
   if (person === undefined) return NOT_FOUND;
   if (person.pass === host.pass) return BAD_REQUEST;
-  endPass(room, person.pass);
   for (const member of room.members.values()) {
     if (member.pass === person.pass) removeMember(rooms, room, member, REMOVED_EVENT);
   }
+  endFreePasses(room);
   return DONE;
 }

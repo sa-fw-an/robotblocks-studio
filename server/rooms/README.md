@@ -22,10 +22,10 @@ The order of steps is adapted from ProseMirror's collaborative editing server: s
 - `password`: people who also know the password, of 4 to 64 characters.
 - `ask`: people wait at the door until the host lets them in.
 
-Making or joining a room also gives back a `pass`. Joining again with it skips the password and the asking, so a page that reloads goes straight back in, and is not in the list twice. A pass that is not good counts as none. Each member has a `color` from 0 to 7, so one person looks the same in everyone's app. It is the lowest one nobody here has, or with more than eight people one that the fewest have. The pass remembers it: someone who comes back gets the same one while it is free, and all tabs of one person share it.
+Making or joining a room also gives back a `pass`. Joining again with it skips the password and the asking, so a page that reloads goes straight back in, and is not in the list twice. A pass that ended because someone was removed gets 403 `pass-ended`; any other that is not good counts as none. Each member has a `color` from 0 to 7, so one person looks the same in everyone's app. It is the lowest one nobody here has, or with more than eight people one that the fewest have. The pass remembers it: someone who comes back gets the same one while it is free, and all tabs of one person share it.
 
-- **Host.** Whoever made the room has the host's pass, and is host while here, in their newest tab. While they are gone, the member here longest acts as host.
-- **Removing** someone ends their pass and closes all their tabs. In an `open` room they can come back with the code as a new person: change `access` first to keep them out.
+- **Host.** Whoever made the room has the host's pass, and is host while here, in their newest tab. They always get in, even when ten others fill the room. While they are gone, the member here longest acts as host.
+- **Removing** someone closes all their tabs and ends every pass that nobody here holds, except the host's: they may have more than one, from earlier visits. So others who are away just then must join again too. With the code of an `open` room, or the password, the removed person can come back as a new one: change `access` or the password to keep them out.
 - **Changing `access`** counts for new people only. Passes given before stay good. Changing to `open` lets in everyone who waits; changing to `password` leaves them waiting for the host's answer.
 - **What is kept.** Of a pass, only a hash, except that an answer with a new pass is kept until about 30 seconds after it was given, in case the stream was cut. Of a password, only a salted scrypt hash, which is slow to guess from. Neither is logged or sent to others. A room keeps about 100 passes; when it needs a new one, the oldest that nobody here holds goes, but never the host's.
 - **Hashing takes time**, and other calls go on meanwhile. So when it is done, the server looks again: whether the room is still there, has space, and has the same password, and whether the host is still host.
@@ -82,11 +82,11 @@ The stream of someone who waits has its own events:
 | 403 `forbidden` | The wrong member, waiting id or key. |
 | 403 `not-host` | Only the host may do this. |
 | 403 `password-needed`, `wrong-password` | The room has a password, and none or the wrong one was sent. |
+| 403 `pass-ended` | The pass ended when the host removed someone: join without it. |
 | 404 `no-room` | No such room, or it has ended. |
 | 409 `behind` | Others' steps came first. |
 | 409 `old-snapshot` | The snapshot is not newer than the one the room has. |
-| 409 `room-full` | Ten people are in it. |
-| 409 `door-full` | Ten people already wait. |
+| 409 `room-full`, `door-full` | Ten people are in it, or already wait. |
 | 413 `too-big` | A step, call, project or file is over its limit, or the room's files are. |
 | 429 `too-many` | Too many calls, or too many refused ones from this address: wait, then try again. Or the room keeps too many steps: send a snapshot first. |
 | 503 `server-full` | The server, or the share of the caller who made the room, has no space for more rooms, steps or files, or too many big answers are still being read, or too many passwords are being hashed. |
@@ -107,10 +107,10 @@ Each is a named number in `room-limits.ts`. The main ones:
 | Joins by one caller | 60 a minute |
 | Wrong passwords, and asking to come in, by one caller | 10 a minute of each for one room |
 | Passwords being hashed at once | 100 in the whole server |
-| Changes to who may join by one caller | 30 a minute |
+| Changes to who may join by one host | 30 a minute |
 | People waiting at a room's door | 10, for 10 minutes each, or 30 seconds without a stream |
 | Blocks in a place | 20, with ids of 64 characters |
-| Refused calls by one caller: wrong keys and broken bodies | 100 a minute, then 429 before the body is read |
+| Refused calls by one caller: wrong keys and broken bodies | 100 a minute, then 429 before the body is read, on the routes with big bodies: `steps`, `snapshot` and `assets` |
 | Calls by one member | 300 in 10 seconds |
 | Open streams of one member | 2: a third closes the oldest |
 
