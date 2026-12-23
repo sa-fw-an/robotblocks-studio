@@ -63,6 +63,8 @@ export async function replaceOpenProject(
   projectText: string,
   assetFiles: AssetFiles,
 ): Promise<OpenProblem[]> {
+  // Checked before anything changes: a file that can't open throws here, and the open project keeps its file.
+  running.program.check(projectText);
   await running.autosave.flush();
   const openId = running.program.read().id;
   const isBlankHere = isOpenProjectBlank(running.program);

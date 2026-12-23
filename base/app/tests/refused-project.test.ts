@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
+import { ProjectFileError, writeSaveFile } from '@rbs/program';
 import { makeMemoryDatabase } from './memory-database';
 import { startStorage } from './storage-base';
+import { addSwim } from './test-base';
 
 async function startWithBadLastProject(database = makeMemoryDatabase()) {
   const first = await startStorage(database);
@@ -37,4 +39,34 @@ test('deleting the open project works when the only other one can not be opened'
   const ids = (await storage.listProjects()).map((project) => project.id);
   expect(ids).toContain(badId);
   expect(ids).not.toContain(goodId);
+});
+
+async function openOverBlocks(projectText: string) {
+  const { storage, program, kernel, database } = await startStorage();
+  await storage.openLastProject();
+  const { id } = program.read();
+  database.stores.set('fileHandles', new Map([[id, 'its own file']]));
+  program.apply(addSwim('b1'));
+  const keep = vi.fn(() => Promise.resolve());
+  kernel.apiFor('sea').files.beforeReplace(keep);
+  const opening = storage.openFromFile(writeSaveFile({ projectText, assetFiles: new Map() }));
+  const error: unknown = await opening.catch((caught: unknown) => caught);
+  return { error, keep, handle: database.stores.get('fileHandles')?.get(id) };
+}
+
+test('a file from a newer app changes nothing: the open project keeps its own file', async () => {
+  const { storage, program } = await startStorage();
+  await storage.openLastProject();
+
+  const opened = await openOverBlocks(JSON.stringify({ ...program.read(), format: 999 }));
+
+  expect(opened.error).toEqual(new ProjectFileError('newerFormat'));
+  expect(opened.keep).not.toHaveBeenCalled();
+  expect(opened.handle).toBe('its own file');
+});
+
+test('a file whose project is not JSON is refused with its own problem', async () => {
+  const { error } = await openOverBlocks('{oops');
+
+  expect(error).toBeInstanceOf(ProjectFileError);
 });
