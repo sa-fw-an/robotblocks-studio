@@ -132,6 +132,8 @@ export function startFilm(host: HTMLElement, words: FilmWords, isStill: boolean)
   let isStopped = false;
   const resize = () => {
     fitToHost(host, picture, camera);
+    // A new size clears the canvas, and a still film has no next frame to fill it again.
+    if (isStill) draw(STILL_AT);
   };
   const titleReady = isStill
     ? Promise.resolve()
@@ -148,8 +150,7 @@ export function startFilm(host: HTMLElement, words: FilmWords, isStill: boolean)
       });
   resize();
   window.addEventListener('resize', resize);
-  if (isStill) draw(STILL_AT);
-  else warmUp(scene, draw);
+  if (!isStill) warmUp(scene, draw);
   const stopPlaying = isStill ? () => undefined : play(stage);
   return {
     titleReady,
