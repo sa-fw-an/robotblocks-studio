@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { endDrag } from '../src/editor/drag-control';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
@@ -235,4 +236,53 @@ test('a dragged block leaves its place while it is away from any spot', async ()
   await waitFor(() => {
     expect(document.querySelector('[data-block="b1"]')).toBeNull();
   });
+});
+
+// Adds a step as the last edit, so an undo takes it off the page.
+function addLooseStep(mounted: MountedEditor): void {
+  mounted.source.apply({
+    label: 'toy.add',
+    source: 'user',
+    changes: [
+      { kind: 'addBlock', id: 'c1', block: { name: 'toy.step', slots: { far: 9 } } },
+      { kind: 'addStack', index: 2, stack: { top: 'c1', x: 0, y: 300 } },
+    ],
+    focus: ['c1'],
+  });
+}
+
+test('a block that goes while another is dragged ends the drag, and the rest stays drawn', async () => {
+  const mounted = await mountEditor(makeProject());
+  await act(async () => {
+    addLooseStep(mounted);
+    await Promise.resolve();
+  });
+  fireEvent.pointerDown(findBlock('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
+  fireEvent.pointerMove(window, { ...MOUSE, clientX: 300, clientY: 500 });
+
+  await act(async () => {
+    mounted.source.undo();
+    await Promise.resolve();
+  });
+  fireEvent.pointerUp(window, { ...MOUSE, clientX: 300, clientY: 500 });
+
+  expect(screen.queryByTestId('drag-ghost')).toBeNull();
+  expect(findBlock('repeat 4')).toBeTruthy();
+  expect(mounted.source.read().stacks[1]).toEqual({ top: 'b1', x: 400, y: 0 });
+});
+
+test('dropping blocks the project refuses still ends the drag', async () => {
+  const mounted = await mountEditor(makeProject());
+  fireEvent.pointerDown(findBlock('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
+  fireEvent.pointerMove(window, { ...MOUSE, clientX: 300, clientY: 500 });
+  mounted.editor.source.apply = () => {
+    throw new Error('Refused');
+  };
+
+  const drop = new PointerEvent('pointerup', { ...MOUSE, clientX: 300, clientY: 500 });
+  expect(() => {
+    endDrag(mounted.editor, drop);
+  }).toThrow('Refused');
+
+  expect(mounted.editor.workspace.getState().drag).toBeUndefined();
 });
