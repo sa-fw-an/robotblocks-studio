@@ -4,6 +4,7 @@ import type { Asker, Places, RoomPeople } from './read-people';
 import type { RoomEvents } from './room-line';
 import { show } from './room-state';
 import type { RoomShown, RoomState } from './room-state';
+import { tellApart } from './tell-apart';
 import { tellWhoAsks, tellWhoMoved } from './tell-people';
 
 function change(state: RoomState, part: Partial<Extract<RoomShown, { kind: 'in' }>>): void {
@@ -19,12 +20,13 @@ function takePeople(state: RoomState, { members, host, access }: RoomPeople): vo
   drawPeople(state);
 }
 
-function takeAskers(state: RoomState, askers: readonly Asker[]): void {
+function takeAskers(state: RoomState, waiting: readonly Asker[]): void {
   if (state.shown.kind !== 'in') return;
   const { askers: before } = state.shown;
+  const askers = tellApart(waiting, before);
   change(state, { askers });
   for (const asker of askers) {
-    if (!before.some(({ waiting }) => waiting === asker.waiting)) tellWhoAsks(state, asker);
+    if (!before.some((old) => old.waiting === asker.waiting)) tellWhoAsks(state, asker);
   }
 }
 

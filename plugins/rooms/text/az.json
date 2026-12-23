@@ -31,7 +31,7 @@
     "host": "Otaq sahibinin içəri buraxdığı adamlar"
   },
   "password": "Parol",
-  "newPassword": "Yeni parol, ən azı 4 simvol",
+  "newPassword": "Yeni parol, ən azı 6 simvol",
   "setPassword": "Parolu təyin et",
   "passwordSet": "Parol təyin edildi.",
   "passwordHint": "Parolu dostlarına özün de. O, keçiddə yoxdur.",
@@ -48,7 +48,7 @@
   "host": "Otaq sahibi",
   "remove": "Çıxar",
   "removeTitle": "{name} çıxarılsın?",
-  "removeQuestion": "{name} indi otaqdan çıxır. Keçidi olan hər kəs qoşula bildikcə, o qayıda bilər. Bunun qarşısını almaq üçün kimin qoşula biləcəyini dəyiş.",
+  "removeQuestion": "{name} indi otaqdan çıxır. Keçidi olan hər kəs qoşula bilirsə və ya o, parolu bilirsə, qayıda bilər. Bunun qarşısını almaq üçün kimin qoşula biləcəyini dəyiş və ya yeni parol qoy.",
   "showPeople": "Başqalarının harada olduğunu göstər",
   "problems": {
     "noRoom": "Bu otaq bitib, ya da keçid tam deyil.",
@@ -64,6 +64,7 @@
     "waitEnded": "Artıq gözləmirsən. Qoşulmağı yenidən istə.",
     "doorFull": "Qoşulmağı gözləyənlər həddən çoxdur. Sonra yenidən cəhd et.",
     "removed": "Otaq sahibi səni otaqdan çıxardı. Layihə burada səndə qalır.",
-    "notHost": "Bunu yalnız otaq sahibi edə bilər."
+    "notHost": "Bunu yalnız otaq sahibi edə bilər.",
+    "passEnded": "Otaqdakı yerin bitdi. Qayıtmaq üçün otağın keçidini aç və yenidən qoşul."
   }
 }

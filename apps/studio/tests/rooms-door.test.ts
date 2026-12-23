@@ -82,6 +82,18 @@ test('the host who let someone in gets no notification that they joined', async 
   expect(ana.base.notified).toContain('rooms.someoneJoined');
 });
 
+test('someone at the door whose stream went quiet opens it again and hears the answer', async () => {
+  const [ana, ben] = await startAsking();
+  rooms.silenceDoor();
+  await answerAsker(findRoomState(ana.api), 'waiting1', true);
+  await settle();
+  expect(shownTo(ben)).toMatchObject({ kind: 'waiting' });
+
+  await vi.advanceTimersByTimeAsync(60_000);
+
+  expect(shownTo(ben)).toMatchObject({ kind: 'in' });
+});
+
 test('someone turned away hears so, and opens nothing', async () => {
   const [ana, ben] = await startAsking();
   await answerAsker(findRoomState(ana.api), 'waiting1', false);
@@ -116,8 +128,8 @@ test('someone removed while their connection was lost is out, and does not keep 
   await removePerson(findRoomState(ana.api), 'member2');
   await vi.advanceTimersByTimeAsync(60_000);
 
-  expect(shownTo(ben)).toEqual({ kind: 'out', problem: 'problems.removed' });
-  expect(rooms.waiting).toHaveLength(1);
+  expect(shownTo(ben)).toEqual({ kind: 'out', problem: 'problems.passEnded' });
+  expect(rooms.waiting).toEqual([]);
 });
 
 test('someone let in who finds the room full can try again without asking', async () => {
@@ -160,4 +172,39 @@ test('a reload goes straight back into a room with a password', async () => {
   await settle();
 
   expect(shownTo(reloaded)).toMatchObject({ kind: 'in', isLive: true });
+});
+
+test('a host whose room is full just now goes back to it with the next reload', async () => {
+  keepSessionStorage();
+  await startAna(rooms, { access: 'password', password: 'blue whale' });
+  const text = readTestFile('projects/logic-tour.json');
+  rooms.refused = { path: 'join', error: 'room-full' };
+  openProject((await startPerson(rooms)).base, text);
+  await settle();
+
+  rooms.refused = undefined;
+  const reloaded = await startPerson(rooms);
+  openProject(reloaded.base, text);
+  await settle();
+
+  expect(shownTo(reloaded)).toMatchObject({ kind: 'in', isLive: true });
+});
+
+test('a pass that ended while its person was away is used once, and then forgotten', async () => {
+  keepSessionStorage();
+  const ana = await startAna(rooms);
+  rooms.refused = { path: 'join', error: 'pass-ended' };
+  const text = readTestFile('projects/logic-tour.json');
+  const reloaded = await startPerson(rooms);
+  openProject(reloaded.base, text);
+  await settle();
+  expect(shownTo(reloaded)).toMatchObject({ kind: 'out', problem: 'problems.passEnded' });
+
+  rooms.refused = undefined;
+  const again = await startPerson(rooms);
+  openProject(again.base, text);
+  await settle();
+
+  expect(shownTo(again)).toEqual({ kind: 'out' });
+  expect(shownTo(ana)).toMatchObject({ kind: 'in' });
 });

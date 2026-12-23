@@ -7,6 +7,9 @@ import type { Asker, Member, Places, RoomPeople } from './read-people';
 /** After a lost stream the first try again waits this long. */
 export const FIRST_RETRY_MS = 500;
 
+// The server pings every 25 seconds, so a minute of quiet means a stream is gone.
+export const QUIET_LIMIT_MS = 60_000;
+
 /** What an open room tells the plugin. */
 export type RoomEvents = {
   onLive: (isLive: boolean) => void;

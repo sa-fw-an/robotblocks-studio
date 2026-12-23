@@ -40,6 +40,9 @@ export class FakeRooms {
   isFoundAtOnce = false;
   private streams = new Set<FakeStream>();
   private passes = new Map<string, string>();
+  private endedPasses: string[] = [];
+  // What each person at the door was told, for a stream they open again.
+  private doorAnswers = new Map<string, [string, object]>();
   private madeMembers = 0;
 
   readonly service: ServerCheckService = {
@@ -82,9 +85,16 @@ export class FakeRooms {
     for (const stream of [...this.streams]) stream.dispatchEvent(new Event('error'));
   }
 
+  // The people at the door hear nothing more, and their browsers do not notice.
+  silenceDoor(): void {
+    for (const stream of [...this.streams]) if (stream.waiting !== '') this.streams.delete(stream);
+  }
+
   private open(stream: FakeStream): void {
     this.streams.add(stream);
     stream.dispatchEvent(new Event('open'));
+    const answer = this.doorAnswers.get(stream.waiting);
+    if (answer !== undefined) stream.say(...answer);
     if (stream.waiting !== '') return;
     this.tellMembers();
     for (const step of this.steps) if (step.seq > stream.after) stream.say('step', step);
@@ -144,6 +154,9 @@ export class FakeRooms {
 
   // What someone hears who may not come in right away.
   private refuse({ name = '', pass, password }: FakeBody): ServerAnswer | undefined {
+    if (pass !== undefined && this.endedPasses.includes(pass)) {
+      return { isOk: false, error: 'pass-ended' };
+    }
     if (pass !== undefined && [...this.passes.values()].includes(pass)) return undefined;
     if (this.access === 'ask') {
       const waiting = `waiting${String(this.waiting.length + 1)}`;
@@ -171,11 +184,14 @@ export class FakeRooms {
     this.waiting = this.waiting.filter((asker) => asker.waiting !== waiting);
     const pass = `pass of ${waiting}`;
     if (isLetIn) this.passes.set(waiting, pass);
-    this.sayTo(waiting, isLetIn ? 'let-in' : 'turned-away', isLetIn ? { pass } : {});
+    const answer: [string, object] = isLetIn ? ['let-in', { pass }] : ['turned-away', {}];
+    this.doorAnswers.set(waiting, answer);
+    this.sayTo(waiting, ...answer);
     this.tellMembers();
   }
 
   private remove(who: string): void {
+    this.endedPasses.push(this.passes.get(who) ?? '');
     this.passes.delete(who);
     this.sayTo(who, 'removed', {});
     this.leave({ member: who });

@@ -1,6 +1,7 @@
 import type { DoorPlace } from './read-answers';
 import { readPass } from './read-answers';
 import { doorAddress } from './room-calls';
+import { QUIET_LIMIT_MS } from './room-line';
 import { show } from './room-state';
 import type { RoomState } from './room-state';
 
@@ -8,6 +9,7 @@ import type { RoomState } from './room-state';
 const CLOSED = 2;
 
 export function closeDoor(state: RoomState): void {
+  clearTimeout(state.doorTimer);
   state.door?.close();
   state.door = undefined;
 }
@@ -28,17 +30,22 @@ function readEvent(event: MessageEvent): unknown {
   }
 }
 
-/** Waits until the host answers, then calls `comeIn` with the pass that opens the room. */
-export function waitAtDoor(
-  state: RoomState,
-  door: { address: string; room: string; place: DoorPlace },
-  comeIn: (pass: string) => void,
-): void {
-  const { address, room, place } = door;
+type Door = { address: string; room: string; place: DoorPlace; comeIn: (pass: string) => void };
+
+// A stream can stop without the browser noticing. Opened again, it brings an answer given meanwhile.
+function waitForQuiet(state: RoomState, door: Door): void {
+  clearTimeout(state.doorTimer);
+  state.doorTimer = setTimeout(() => {
+    openDoor(state, door);
+  }, QUIET_LIMIT_MS);
+}
+
+function openDoor(state: RoomState, door: Door): void {
+  const { address, room, place, comeIn } = door;
   closeDoor(state);
-  show(state, { kind: 'waiting', room });
   const stream = new EventSource(doorAddress(address, room, place));
   state.door = stream;
+  waitForQuiet(state, door);
   const endWait = () => {
     closeDoor(state);
     show(state, { kind: 'out', invitedTo: room, problem: 'problems.waitEnded' });
@@ -54,8 +61,18 @@ export function waitAtDoor(
     state.api.notify('problems.turnedAway', { kind: 'warning' });
   });
   stream.addEventListener('ended', endWait);
+  stream.addEventListener('ping', () => {
+    waitForQuiet(state, door);
+  });
   stream.addEventListener('error', () => {
     // After a short break the browser opens the stream again by itself.
     if (stream.readyState === CLOSED) endWait();
   });
+}
+
+/** Waits until the host answers, then calls `comeIn` with the pass that opens the room. */
+export function waitAtDoor(state: RoomState, door: Door): void {
+  show(state, { kind: 'waiting', room: door.room });
+  state.api.announce('waiting');
+  openDoor(state, door);
 }

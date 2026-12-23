@@ -1,8 +1,9 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
-import type { Access, Asker, Member, Places } from './read-people';
+import type { Access, Member, Places } from './read-people';
 import { readIsHidingPeople } from './remembered';
 import type { RoomLine } from './room-line';
+import type { ShownAsker } from './tell-apart';
 
 /** What the Live room tool shows: not in a room, perhaps with an invitation, a problem or a room being opened; waiting for the host of one; or in one. */
 export type RoomShown =
@@ -26,7 +27,7 @@ export type RoomShown =
       host: string;
       access: Access;
       // Who waits to come in. Only the host is told.
-      askers: readonly Asker[];
+      askers: readonly ShownAsker[];
       // The block each member selected or changed last, by member id.
       blocks: Readonly<Record<string, string>>;
     };
@@ -39,6 +40,7 @@ export type RoomState = {
   line: RoomLine | undefined;
   // The event stream while this app waits for a host to let it in.
   door: EventSource | undefined;
+  doorTimer: ReturnType<typeof setTimeout> | undefined;
   // Where the others are. Not in `shown`: it changes many times a second, and the tool doesn't show it.
   places: Places;
   isHidingPeople: boolean;
@@ -60,6 +62,7 @@ export function makeRoomState(api: PluginApi): RoomState {
     shown: { kind: 'out' },
     line: undefined,
     door: undefined,
+    doorTimer: undefined,
     places: {},
     isHidingPeople: readIsHidingPeople(),
     letIn: new Set(),

@@ -31,7 +31,7 @@
     "host": "Les personnes que l'hôte laisse entrer"
   },
   "password": "Mot de passe",
-  "newPassword": "Nouveau mot de passe, 4 caractères ou plus",
+  "newPassword": "Nouveau mot de passe, 6 caractères ou plus",
   "setPassword": "Définir le mot de passe",
   "passwordSet": "Le mot de passe est défini.",
   "passwordHint": "Donne toi-même le mot de passe à tes amis. Il n'est pas dans le lien.",
@@ -48,7 +48,7 @@
   "host": "Hôte",
   "remove": "Retirer",
   "removeTitle": "Retirer {name} ?",
-  "removeQuestion": "{name} quitte le salon maintenant. Tant que toute personne qui a le lien peut entrer, cette personne peut revenir. Pour l'éviter, change qui peut entrer.",
+  "removeQuestion": "{name} quitte le salon maintenant. Cette personne peut revenir tant que le lien suffit pour entrer, ou si elle connaît le mot de passe. Pour l'éviter, change qui peut entrer ou choisis un nouveau mot de passe.",
   "showPeople": "Montrer où sont les autres",
   "problems": {
     "noRoom": "Ce salon est terminé, ou le lien n'est pas complet.",
@@ -64,6 +64,7 @@
     "waitEnded": "Tu n'attends plus. Demande encore à entrer.",
     "doorFull": "Trop de personnes attendent pour entrer. Réessaie plus tard.",
     "removed": "L'hôte t'a retiré du salon. Le projet reste ici avec toi.",
-    "notHost": "Seul l'hôte peut faire ça."
+    "notHost": "Seul l'hôte peut faire ça.",
+    "passEnded": "Ta place dans le salon n'est plus valable. Pour revenir, ouvre le lien du salon et entre à nouveau."
   }
 }

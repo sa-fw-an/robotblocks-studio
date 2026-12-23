@@ -2,8 +2,9 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import { answerAsker, removePerson } from '../host-actions';
-import type { Asker, Member } from '../read-people';
+import type { Member } from '../read-people';
 import type { RoomShown, RoomState } from '../room-state';
+import type { ShownAsker } from '../tell-apart';
 
 type RowButtonProps = { label: string; name: string; isDanger?: boolean; act: () => void };
 
@@ -22,24 +23,24 @@ function RowButton({ label, name, isDanger = false, act }: RowButtonProps): Reac
 }
 
 /** Everyone who waits to come in, for the host to answer. */
-export function AskerList({ state, askers }: { state: RoomState; askers: readonly Asker[] }) {
+export function AskerList({ state, askers }: { state: RoomState; askers: readonly ShownAsker[] }) {
   const find = (key: string) => state.api.text.find(key);
   if (askers.length === 0) return null;
   return (
     <section className="rbs-tool-section">
       <h3 className="rbs-tool-heading">{find('askers')}</h3>
       <ul className="rooms-people" aria-label={find('askers')}>
-        {askers.map(({ waiting, name }) => (
+        {askers.map(({ waiting, label }) => (
           <li key={waiting} className="rooms-person" data-waiting={waiting}>
-            <span className="rooms-name">{name}</span>
+            <span className="rooms-name">{label}</span>
             <RowButton
               label={find('turnAway')}
-              name={name}
+              name={label}
               act={() => void answerAsker(state, waiting, false)}
             />
             <button
               type="button"
-              aria-label={`${find('letIn')}: ${name}`}
+              aria-label={`${find('letIn')}: ${label}`}
               onClick={() => void answerAsker(state, waiting, true)}
             >
               {find('letIn')}
@@ -96,7 +97,7 @@ function PersonRow({ state, shown, person, askToRemove }: PersonRowProps): React
 type RemoveDialogProps = { state: RoomState; person: Member; close: () => void };
 
 function RemoveDialog({ state, person, close }: RemoveDialogProps): ReactNode {
-  const find = (key: string) => state.api.text.find(key).replace('{name}', person.name);
+  const find = (key: string) => state.api.text.find(key).replace('{name}', () => person.name);
   const remove = () => {
     close();
     void removePerson(state, person.member);

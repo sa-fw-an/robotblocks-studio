@@ -31,7 +31,7 @@
     "host": "Chi viene fatto entrare dall'host"
   },
   "password": "Password",
-  "newPassword": "Nuova password, almeno 4 caratteri",
+  "newPassword": "Nuova password, almeno 6 caratteri",
   "setPassword": "Imposta password",
   "passwordSet": "La password è impostata.",
   "passwordHint": "Di' tu la password ai tuoi amici. Non è nel link.",
@@ -48,7 +48,7 @@
   "host": "Host",
   "remove": "Rimuovi",
   "removeTitle": "Rimuovere {name}?",
-  "removeQuestion": "{name} esce ora dalla stanza. Finché chiunque abbia il link può entrare, può tornare. Per evitarlo, cambia chi può entrare.",
+  "removeQuestion": "{name} esce ora dalla stanza. Può tornare finché chiunque abbia il link può entrare, o se conosce la password. Per evitarlo, cambia chi può entrare o imposta una nuova password.",
   "showPeople": "Mostra dove sono gli altri",
   "problems": {
     "noRoom": "Questa stanza è finita, o il link non è completo.",
@@ -64,6 +64,7 @@
     "waitEnded": "Non sei più in attesa. Chiedi di nuovo di entrare.",
     "doorFull": "Troppe persone aspettano di entrare. Riprova più tardi.",
     "removed": "L'host ti ha fatto uscire dalla stanza. Il progetto resta qui con te.",
-    "notHost": "Solo l'host può farlo."
+    "notHost": "Solo l'host può farlo.",
+    "passEnded": "Il tuo posto nella stanza non è più valido. Per tornare, apri il link della stanza ed entra di nuovo."
   }
 }
