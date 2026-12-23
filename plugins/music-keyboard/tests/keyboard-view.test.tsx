@@ -233,3 +233,14 @@ test('120 can be typed into the tempo box one digit at a time, and a tempo out o
 
   expect(box.value).toBe('120');
 });
+
+test('after Clear while the notes play, Stop can still be pressed', async () => {
+  await recordThreeNotes();
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Clear' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+
+  expect(screen.getByRole('button', { name: 'Play' })).toHaveProperty('disabled', true);
+});
