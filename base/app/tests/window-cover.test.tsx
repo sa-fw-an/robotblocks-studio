@@ -1,10 +1,15 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test } from 'vitest';
 import { addStart, SEA_WITH_PIECES } from './sea-pieces';
 import { showWindow } from './window-setup';
 
 afterEach(cleanup);
+
+// Home changes the address, so each test starts at the plain one.
+beforeEach(() => {
+  history.replaceState(null, '', '/');
+});
 
 const NET_TOOL = {
   name: 'net',
@@ -26,7 +31,13 @@ function openAbout(): HTMLElement {
   return screen.getByRole('dialog', { name: 'About RobotBlocks Studio' });
 }
 
+function openHome(): HTMLElement {
+  fireEvent.click(screen.getByRole('button', { name: 'Home' }));
+  return screen.getByRole('dialog', { name: 'Welcome back' });
+}
+
 const COVERS = [
+  { name: 'Home', open: openHome },
   { name: 'Settings', open: openSettings },
   { name: 'About', open: openAbout },
 ];
@@ -66,6 +77,17 @@ for (const cover of COVERS) {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 }
+
+test('a bookmark of Examples opens it over Home, and only Home is blocked', async () => {
+  history.replaceState(null, '', '/#examples');
+
+  await showWindow({ isHomeAtStart: true });
+
+  const examples = screen.getByRole('dialog', { name: 'Examples' });
+  expect(examples.closest('[inert]')).toBeNull();
+  const home = screen.getByRole('dialog', { name: 'Welcome back' });
+  expect(home.closest('[inert]')).not.toBeNull();
+});
 
 test('a tool window leaves the window behind it working', async () => {
   const { toolStore } = await showWindow({ contents: SEA_WITH_TOOL });

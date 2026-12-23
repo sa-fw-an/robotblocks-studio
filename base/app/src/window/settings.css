@@ -117,8 +117,9 @@
   color: var(--ui-muted);
 }
 
-/* A dialog opened from Settings, like Save as preset, takes Settings' place until it closes, so only one shows. */
-.rbs-cover[inert] {
+/* A dialog opened from Settings, like Save as preset, takes Settings' place until it closes, so only one shows.
+   Home fills the window, so it stays in view behind Examples. */
+.rbs-cover[inert]:not(:has(> .rbs-home)) {
   visibility: hidden;
 }
 
