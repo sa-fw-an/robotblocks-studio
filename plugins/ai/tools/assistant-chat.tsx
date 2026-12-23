@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { Icon, useRedrawOnProjectChange } from '@rbs/plugin-api';
+import { useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { askAssistant } from '../ask-assistant';
 import type { AssistantMessage, LearnLink } from '../ask-assistant';
 import { starterNames } from '../starter-names';
 import { findLastFailure } from '../run-failures';
+import { AskButton } from './ask-button';
 import { ChatWindow, sendingStarters } from './chat-window';
 import type { ChatWords } from './chat-window';
 import { MadeCard } from './made-card';
@@ -16,6 +17,7 @@ type HelperChatProps = {
   api: PluginApi;
   check: AiCheck;
   chat: ReturnType<typeof useChat<AssistantMessage>>;
+  sendToBuilder: (text: string) => void;
 };
 
 type ProgramCardProps = {
@@ -48,20 +50,6 @@ function ProgramCard({ api, message, put, onPut }: ProgramCardProps): ReactNode 
   );
 }
 
-// Words that offer a change come with no program yet: the button asks for it, as if the learner said yes.
-function MakeChange({ api, onAsk }: { api: PluginApi; onAsk: () => void }): ReactNode {
-  return (
-    <div className="ai-made">
-      <div className="ai-made-row">
-        <button type="button" className="rbs-tool-main" onClick={onAsk}>
-          <Icon name="blocks" />
-          {api.text.find('debug.makeChange')}
-        </button>
-      </div>
-    </div>
-  );
-}
-
 // Checked places to learn more, under the words, never inside them. They open in a new tab.
 function LearnLinks({ api, links }: { api: PluginApi; links: readonly LearnLink[] }): ReactNode {
   if (links.length === 0) return null;
@@ -81,16 +69,18 @@ function LearnLinks({ api, links }: { api: PluginApi; links: readonly LearnLink[
   );
 }
 
-type HelperMadeProps = ProgramCardProps & { onAskChange: () => void };
+type HelperMadeProps = ProgramCardProps & { onAskChange: () => void; onAskBuilder: () => void };
 
 // Under an answer: its links, then Make this change, or the program to put in the project.
 function HelperMade(props: HelperMadeProps): ReactNode {
   const { api, message } = props;
+  if (message.needsBuilder === true)
+    return <AskButton words={api.text.find('builder.letIt')} onAsk={props.onAskBuilder} />;
   return (
     <>
       <LearnLinks api={api} links={message.links ?? []} />
       {message.canChange === true && message.code === undefined ? (
-        <MakeChange api={api} onAsk={props.onAskChange} />
+        <AskButton words={api.text.find('debug.makeChange')} onAsk={props.onAskChange} />
       ) : (
         <ProgramCard {...props} />
       )}
@@ -108,7 +98,7 @@ function helperWords(api: PluginApi): ChatWords {
 
 /** Ask's Helper: a chat that answers questions about the program, gives hints for its bugs, and
  * makes or changes a whole program from a wish, to put in the project. */
-export function HelperChat({ api, check, chat }: HelperChatProps): ReactNode {
+export function HelperChat({ api, check, chat, sendToBuilder }: HelperChatProps): ReactNode {
   const put = usePutProgram(api);
   // The starters suit the project, which can change while Ask sits beside it.
   useRedrawOnProjectChange(api);
@@ -133,6 +123,9 @@ export function HelperChat({ api, check, chat }: HelperChatProps): ReactNode {
           put={put}
           onAskChange={() => {
             send(api.text.find('debug.makeChangeWords'));
+          }}
+          onAskBuilder={() => {
+            sendToBuilder(chat.wordsBefore(message));
           }}
           onPut={() => {
             chat.changeMessage(message, { ...message, isPut: true });

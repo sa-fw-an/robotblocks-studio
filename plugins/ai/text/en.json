@@ -9,6 +9,7 @@
   "modes": {
     "label": "What Ask does",
     "helper": "Helper",
+    "builder": "Builder",
     "tune": "Tune maker",
     "reflection": "Reflection"
   },
@@ -23,6 +24,15 @@
       "beat": "Add a drum beat to my tune",
       "drawing": "Make my drawing more colorful",
       "next": "What could I add next?"
+    },
+    "builder": {
+      "songAndPicture": "Make a song with a picture",
+      "dance": "Make a dance tune with drums",
+      "house": "Draw a colorful house",
+      "addDrums": "Add drums",
+      "faster": "Make it faster",
+      "clear": "Clear my workspace",
+      "openScore": "Open the live score"
     },
     "tune": {
       "happy": "Make a happy tune",
@@ -58,6 +68,33 @@
     "notPlaying": "The program is in your project, but nothing starts on Play. One undo takes it back.",
     "makeChange": "Make this change",
     "makeChangeWords": "Yes, please make that change in my project."
+  },
+  "builder": {
+    "log": "Your chat with the Builder",
+    "wish": "Say what to do, and I do it",
+    "example": "Clear my workspace and make a happy song",
+    "intro": "Say what you want, and I do it in your project.",
+    "done": "Done.",
+    "letIt": "Let the Builder do it",
+    "fixing": "Found a problem. Fixing it…",
+    "stepsLabel": "What the Builder did",
+    "notDone": "Couldn't do: {step}",
+    "stillFails": "It is in your project, but one part still goes wrong: {problem}",
+    "cantRead": "The app can't read this program: {problem}",
+    "gaveUp": "I tried, but couldn't get it right, so I left your project as it was. Try asking in other words.",
+    "blocksChanged": "Your blocks changed while I was working, so I left them alone. Ask me again.",
+    "steps": {
+      "undone": "Undid the last change",
+      "nothingToUndo": "Nothing to undo",
+      "stopped": "Stopped",
+      "cleared": "Cleared the workspace",
+      "alreadyEmpty": "The workspace was already empty",
+      "made": "Made the blocks",
+      "added": "Added new blocks",
+      "renamed": "Changed the title",
+      "playing": "Playing",
+      "notPlaying": "Nothing starts on Play yet"
+    }
   },
   "tune": {
     "wish": "What tune shall I make?",
@@ -117,7 +154,8 @@
     "tooLong": "The AI ran out of room before it finished its answer. Ask the person who runs the server to choose a model that doesn't think first, or to set AI_REASONING_EFFORT.",
     "noCredit": "The AI account has run out of credit, so trying again won't help. Ask the person who runs the server to check the AI account.",
     "tooManyToday": "You have asked a lot today. Come back tomorrow to ask more.",
-    "allUsedToday": "Ask has answered all it can for everyone today. Try again tomorrow."
+    "allUsedToday": "Ask has answered all it can for everyone today. Try again tomorrow.",
+    "tooBig": "This project is too long for the AI to change all at once. Ask for one new part, or change it by hand."
   },
   "chat": {
     "newChat": "New chat",
@@ -150,6 +188,7 @@
   },
   "edits": {
     "keepSummary": "keep the summary",
-    "removeSummary": "remove the summary"
+    "removeSummary": "remove the summary",
+    "clear": "clear the workspace"
   }
 }

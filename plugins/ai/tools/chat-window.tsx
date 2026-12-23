@@ -33,6 +33,8 @@ type ChatWindowProps<Message extends ShownMessage> = {
   // Words to say in the status line, like what putting a program in the project did.
   said?: string;
   isInputOff?: boolean;
+  // What the AI is doing now, like fixing a problem, when the mode knows.
+  workingWords?: string;
 };
 
 // The one line a screen reader hears change: the server check, or what Ask just did.
@@ -131,7 +133,9 @@ function ChatMessages<Message extends ShownMessage>(props: ChatMessagesProps<Mes
         linkBlocks={(words) => blockLink(api, words)}
         linkTip={api.text.find('chat.showBlocks')}
       >
-        {chat.state.kind === 'thinking' && <ThinkingCard find={(key) => api.text.find(key)} />}
+        {chat.state.kind === 'thinking' && (
+          <ThinkingCard find={(key) => api.text.find(key)} words={props.workingWords} />
+        )}
         <UnansweredCard
           api={api}
           state={chat.state}

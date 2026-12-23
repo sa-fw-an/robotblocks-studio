@@ -10,6 +10,7 @@ import type { SavedMessage } from '../chat-file';
 import type { AskMode } from '../ask-modes';
 import type { TuneMessage } from '../ask-tune';
 import { HelperChat } from './assistant-chat';
+import { BuilderChat, useBuilderChat } from './builder-chat';
 import { FirstNotice } from './first-notice';
 import { ReflectionChat, useReflectionChat } from './reflection-chat';
 import { TuneChat } from './tune-chat';
@@ -47,6 +48,7 @@ function saveChat(api: PluginApi, mode: AskMode, messages: readonly SavedMessage
 // Each mode's one line about what it does, shown beside the mode and under it in the list.
 const MODE_ABOUT_KEYS: Readonly<Record<AskMode, string>> = {
   helper: 'debug.intro',
+  builder: 'builder.intro',
   tune: 'tune.intro',
   reflection: 'reflect.intro',
 };
@@ -111,33 +113,46 @@ function AskBar({ api, mode, onMode, chat }: AskBarProps): ReactNode {
   );
 }
 
-/** Ask: one chat about the project, in three modes. Each mode keeps its own chat while Ask is open,
+// What the bar needs of a mode's chat. `madeIn` gives the program or tune a message made.
+function actionsOf<Message extends SavedMessage>(
+  chat: { isBlank: boolean; newChat: () => void; messages: readonly Message[] },
+  madeIn: (message: Message) => string | undefined,
+): ChatActions {
+  const messages = chat.messages.map((message) => ({ ...message, made: madeIn(message) }));
+  return { isBlank: chat.isBlank, newChat: chat.newChat, messages };
+}
+
+/** Ask: one chat about the project, in four modes. Each mode keeps its own chat while Ask is open,
  * so switching back finds it as it was. A tool block opens Ask in its own mode. */
 export function AskView({ api, toolWindow }: ToolProps): ReactNode {
   const [mode, setMode] = useState(() => modeOpenedFrom(api.program.read(), toolWindow.openedFrom));
   const check = useAiCheck(api);
   const helper = useChat<AssistantMessage>();
+  const builder = useBuilderChat(api);
   const tune = useChat<TuneMessage>();
   const reflection = useReflectionChat(api, toolWindow);
   const chats: Record<AskMode, ChatActions> = {
-    helper: {
-      isBlank: helper.isBlank,
-      newChat: helper.newChat,
-      messages: helper.messages.map((message) => ({ ...message, made: message.code })),
-    },
-    tune: {
-      isBlank: tune.isBlank,
-      newChat: tune.newChat,
-      messages: tune.messages.map((message) => ({ ...message, made: message.abc })),
-    },
+    helper: actionsOf(helper, (message) => message.code),
+    builder: actionsOf(builder.chat, (message) => message.code),
+    tune: actionsOf(tune, (message) => message.abc),
     reflection: reflection.chat,
+  };
+  // The learner's own words go to the Builder, as if typed there.
+  const sendToBuilder = (text: string) => {
+    setMode('builder');
+    builder.send(text);
   };
   return (
     <div className="ai-ask">
       <FirstNotice api={api} />
       <AskBar api={api} mode={mode} onMode={setMode} chat={chats[mode]} />
-      {mode === 'helper' && <HelperChat api={api} check={check} chat={helper} />}
-      {mode === 'tune' && <TuneChat api={api} check={check} chat={tune} />}
+      {mode === 'helper' && (
+        <HelperChat api={api} check={check} chat={helper} sendToBuilder={sendToBuilder} />
+      )}
+      {mode === 'builder' && <BuilderChat api={api} check={check} talk={builder} />}
+      {mode === 'tune' && (
+        <TuneChat api={api} check={check} chat={tune} sendToBuilder={sendToBuilder} />
+      )}
       {mode === 'reflection' && <ReflectionChat api={api} check={check} talk={reflection} />}
     </div>
   );

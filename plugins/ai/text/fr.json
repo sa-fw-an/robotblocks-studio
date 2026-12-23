@@ -9,6 +9,7 @@
   "modes": {
     "label": "Ce que fait Demander",
     "helper": "Assistant",
+    "builder": "Constructeur",
     "tune": "Créateur d'airs",
     "reflection": "Réflexion"
   },
@@ -23,6 +24,15 @@
       "beat": "Ajoute un rythme de batterie à mon air",
       "drawing": "Rends mon dessin plus coloré",
       "next": "Que pourrais-je ajouter ensuite ?"
+    },
+    "builder": {
+      "songAndPicture": "Fais une chanson avec un dessin",
+      "dance": "Fais un air de danse avec de la batterie",
+      "house": "Dessine une maison colorée",
+      "addDrums": "Ajoute de la batterie",
+      "faster": "Va plus vite",
+      "clear": "Vide mon espace de travail",
+      "openScore": "Ouvre la partition en direct"
     },
     "tune": {
       "happy": "Crée un air joyeux",
@@ -55,6 +65,33 @@
     "notPlaying": "Le programme est dans ton projet, mais rien ne démarre avec Jouer. Une seule annulation le retire.",
     "makeChange": "Faire ce changement",
     "makeChangeWords": "Oui, fais ce changement dans mon projet, s'il te plaît."
+  },
+  "builder": {
+    "log": "Ta discussion avec le Constructeur",
+    "wish": "Dis quoi faire, et je le fais",
+    "example": "Vide mon espace et fais une chanson joyeuse",
+    "intro": "Dis ce que tu veux, et je le fais dans ton projet.",
+    "done": "C'est fait.",
+    "letIt": "Laisser faire le Constructeur",
+    "fixing": "J'ai trouvé un problème. Je le corrige…",
+    "stepsLabel": "Ce que le Constructeur a fait",
+    "notDone": "Impossible : {step}",
+    "stillFails": "C'est dans ton projet, mais une partie ne marche pas encore : {problem}",
+    "cantRead": "L'application ne peut pas lire ce programme : {problem}",
+    "gaveUp": "J'ai essayé sans y arriver, alors j'ai laissé ton projet comme il était. Essaie avec d'autres mots.",
+    "blocksChanged": "Tes blocs ont changé pendant que je travaillais, alors je n'y ai pas touché. Redemande-moi.",
+    "steps": {
+      "undone": "Dernier changement annulé",
+      "nothingToUndo": "Rien à annuler",
+      "stopped": "Arrêté",
+      "cleared": "Espace de travail vidé",
+      "alreadyEmpty": "L'espace de travail était déjà vide",
+      "made": "Blocs créés",
+      "added": "Nouveaux blocs ajoutés",
+      "renamed": "Titre changé",
+      "playing": "Lecture en cours",
+      "notPlaying": "Rien ne démarre encore avec Jouer"
+    }
   },
   "tune": {
     "wish": "Quel air dois-je créer ?",
@@ -114,7 +151,8 @@
     "tooLong": "L'IA a manqué de place avant de finir sa réponse. Demande à la personne qui s'occupe du serveur de choisir un modèle qui ne réfléchit pas d'abord, ou de régler AI_REASONING_EFFORT.",
     "noCredit": "Le compte IA n'a plus de crédit, donc réessayer ne servira à rien. Demande à la personne qui s'occupe du serveur de vérifier le compte IA.",
     "tooManyToday": "Tu as posé beaucoup de questions aujourd'hui. Reviens demain pour en poser d'autres.",
-    "allUsedToday": "Demander a répondu à tout ce qu'il peut pour tout le monde aujourd'hui. Réessaie demain."
+    "allUsedToday": "Demander a répondu à tout ce qu'il peut pour tout le monde aujourd'hui. Réessaie demain.",
+    "tooBig": "Ce projet est trop long pour que l'IA le change en une fois. Demande une nouvelle partie, ou change-le à la main."
   },
   "chat": {
     "newChat": "Nouvelle discussion",
@@ -147,6 +185,7 @@
   },
   "edits": {
     "keepSummary": "garder le résumé",
-    "removeSummary": "retirer le résumé"
+    "removeSummary": "retirer le résumé",
+    "clear": "vider l'espace de travail"
   }
 }

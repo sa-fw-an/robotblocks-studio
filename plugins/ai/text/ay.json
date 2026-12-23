@@ -9,6 +9,7 @@
   "modes": {
     "label": "Kuns Jiskt'aña luri",
     "helper": "Yanapiri",
+    "builder": "Utachiri",
     "tune": "Q'uchu luriri",
     "reflection": "Amuyt'awi"
   },
@@ -23,6 +24,15 @@
       "beat": "Q'uchuxaru wankara yapxataña",
       "drawing": "Jamuqawixaru juk'amp samini uchaña",
       "next": "¿Kunsa jichhax yapxatirisma?"
+    },
+    "builder": {
+      "songAndPicture": "Jamuqamp mä q'uchu luram",
+      "dance": "Wankarampi thuqhuñ q'uchu luram",
+      "house": "Sapa kasta samini uta jamuqam",
+      "addDrums": "Wankar yapxatam",
+      "faster": "Juk'amp jank'ak luram",
+      "clear": "Irnaqañ chiqax ch'usaptayam",
+      "openScore": "Jichha partitura jist'aram"
     },
     "tune": {
       "happy": "Mä kusisit q'uchu luraña",
@@ -55,6 +65,33 @@
     "notPlaying": "Programax proyectomankiwa, ukampis Waqachiy ch'iqt'asax janiw kunas qalltkiti. Mä paskañax kutt'ayi.",
     "makeChange": "Aka mayjt'awi luram",
     "makeChangeWords": "Jisa, uka mayjt'awi proyectojan luram, ampi."
+  },
+  "builder": {
+    "log": "Utachirimp aruskipäwima",
+    "wish": "Kuns lurañäni ukx sita, nayax luraraki",
+    "example": "Irnaqañ chiqax ch'usaptayam ukat mä kusisit q'uchu luram",
+    "intro": "Kuns munta ukx sita, nayax proyectoman luraraki.",
+    "done": "Luratawa.",
+    "letIt": "Utachirix lurpan",
+    "fixing": "Mä jan walt'äw jikxatta. Askichasktwa…",
+    "stepsLabel": "Utachirin lurawinakapa",
+    "notDone": "Janiw lurasiskiti: {step}",
+    "stillFails": "Proyectomankiwa, ukampirus mä chiqax janiw walikiti: {problem}",
+    "cantRead": "Aplicacionax janiw uka programa liyiñ puedkiti: {problem}",
+    "gaveUp": "Yant'twa, ukampirus janiw walt'kiti, ukat proyectom ukhamarak jaytta. Yaqha arunakamp mayt'ma.",
+    "blocksChanged": "Irnaqkasax bloquenakamax mayjt'iwa, ukat janiw llamkt'kti. Mayamp mayt'ma.",
+    "steps": {
+      "undone": "Qhipa mayjt'äw kutiyta",
+      "nothingToUndo": "Janiw kunas kutiyañax utjkiti",
+      "stopped": "Sayt'ayata",
+      "cleared": "Irnaqañ chiqa ch'usaptayta",
+      "alreadyEmpty": "Irnaqañ chiqax ch'usakïnwa",
+      "made": "Bloquenak lurta",
+      "added": "Machaq bloquenak yapxatta",
+      "renamed": "Suti mayjt'ayta",
+      "playing": "Jaylliskiwa",
+      "notPlaying": "Janiw kunas Waqachiy limt'asax qalltkiti"
+    }
   },
   "tune": {
     "wish": "Kawkïr q'uchus luraña?",
@@ -111,7 +148,8 @@
     "tooLong": "AI jaysawip tukuyañkamax chiqax tukusxi. Servidor apnaqki uka jaqir mayim, nayraqat jan amuyki uka modelo ajlliñapataki, jan ukax AI_REASONING_EFFORT wakichañapataki.",
     "noCredit": "AI cuentax creditop tukusxi, ukatwa wasitat yant'añax janiw yanapkaniti. Servidor apnaqki uka jaqir AI cuenta uñakipañap mayim.",
     "tooManyToday": "Jichhürux walja jiskt'ta. Qharürux kutt'anim juk'amp jiskt'añataki.",
-    "allUsedToday": "Jiskt'añax jichhürux taqinitakix kunjamti atki ukham jaysxiwa. Qharürux wasitat yant'am."
+    "allUsedToday": "Jiskt'añax jichhürux taqinitakix kunjamti atki ukham jaysxiwa. Qharürux wasitat yant'am.",
+    "tooBig": "Aka proyectox wali jach'awa, IA ukax janiw mä kutin taqpach mayjt'ayañ puedkiti. Mä machaq chiqa mayt'ma, jan ukax amparamampi mayjt'ayma."
   },
   "chat": {
     "newChat": "Machaq aruskipäwi",
@@ -141,5 +179,8 @@
     "add": "Machaq tamjam yapxataña",
     "cancel": "Jaytaña",
     "done": "Proyectomankiwa. Paskañax kutt'ayi."
+  },
+  "edits": {
+    "clear": "irnaqañ chiqa ch'usaptayaña"
   }
 }

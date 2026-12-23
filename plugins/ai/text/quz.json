@@ -9,6 +9,7 @@
   "modes": {
     "label": "Tapuy ima ruwan",
     "helper": "Yanapaq",
+    "builder": "Ruwaq",
     "tune": "Taki ruwaq",
     "reflection": "Yuyaymanay"
   },
@@ -23,6 +24,15 @@
       "beat": "Takiyman wankar t'uhyayta yapay",
       "drawing": "Siq'iyta aswan llimp'isapata ruway",
       "next": "¿Imatataq kunan yapayman?"
+    },
+    "builder": {
+      "songAndPicture": "Siq'iyuq takita ruway",
+      "dance": "Tinyayuq tusuna takita ruway",
+      "house": "Llimp'isqa wasita siq'iy",
+      "addDrums": "Tinyata yapay",
+      "faster": "Astawan utqayta ruway",
+      "clear": "Llamkana pampayta ch'usaqyachiy",
+      "openScore": "Kawsaq partiturata kichay"
     },
     "tune": {
       "happy": "Kusisqa takita ruway",
@@ -55,6 +65,33 @@
     "notPlaying": "Programaqa proyectoykipiñam, ichaqa Waqachiyta ñit’ispa mana imapas qallarinchu. Huk paskaylla kutichin.",
     "makeChange": "Kay t’ikrayta ruway",
     "makeChangeWords": "Arí, ama hina kaspa, chay t’ikrayta proyectoypi ruway."
+  },
+  "builder": {
+    "log": "Ruwaqwan rimanakuyniyki",
+    "wish": "Imatas ruwasaq niway, ruwasaqmi",
+    "example": "Llamkana pampayta ch'usaqyachiy, kusi takita ruway",
+    "intro": "Imatas munanki niway, proyectoykipi ruwasaq.",
+    "done": "Ruwasqañam.",
+    "letIt": "Ruwaq ruwachun",
+    "fixing": "Huk sasachakuyta tarini. Allichashani…",
+    "stepsLabel": "Ruwaqpa ruwasqankuna",
+    "notDone": "Mana atikunchu: {step}",
+    "stillFails": "Proyectoykipiñam kashan, ichaqa huk rak'in manaraq allinchu: {problem}",
+    "cantRead": "Aplicación mana kay programata ñawiyta atinchu: {problem}",
+    "gaveUp": "Kallpachakuni, ichaqa mana allinchu lluqsin, chayrayku proyectoykita kasqanpi saqini. Huk simikunawan mañakuway.",
+    "blocksChanged": "Llank'ashaqtiy bloqueykikuna tikrakun, chayrayku mana llamiykunichu. Hukmanta mañakuway.",
+    "steps": {
+      "undone": "Qhipa tikrayta kutichini",
+      "nothingToUndo": "Manam imapas kutichinapaq kanchu",
+      "stopped": "Sayachisqa",
+      "cleared": "Llamkana pampata ch'usaqyachini",
+      "alreadyEmpty": "Llamkana pampa ch'usaqña karqan",
+      "made": "Bloquekunata ruwani",
+      "added": "Musuq bloquekunata yapani",
+      "renamed": "Sutinta tikrani",
+      "playing": "Takishan",
+      "notPlaying": "Manaraq imapas Waqachiywan qallarinchu"
+    }
   },
   "tune": {
     "wish": "Ima takitataq ruwasaq?",
@@ -111,7 +148,8 @@
     "tooLong": "IAqa kutichiyninta manaraq tukuchkaspa k’itinta tukurqan. Servidorta purichiq runata niy mana ñawpaqta yuyaymanaq modelota akllananpaq, utaq AI_REASONING_EFFORT nisqata churananpaq.",
     "noCredit": "IA cuentaqa creditonta tukurqanmi, chaymi kaqmanta pruebayqa mana yanapanqachu. Servidorta purichiq runata niy IA cuentata qhawananpaq.",
     "tooManyToday": "Kunan p’unchaw ancha achkatam tapurqanki. Paqarin kutimuy aswan tapunaykipaq.",
-    "allUsedToday": "Tapuyqa kunan p’unchaw llapapaq atisqanta kutichinña. Paqarin wakmanta pruebay."
+    "allUsedToday": "Tapuyqa kunan p’unchaw llapapaq atisqanta kutichinña. Paqarin wakmanta pruebay.",
+    "tooBig": "Kay proyectoqa nishu hatunmi, IA mana huk kutillapi llapanta tikrayta atinchu. Huk musuq rak'ita mañakuy, utaq makiykiwan tikray."
   },
   "chat": {
     "newChat": "Musuq rimanakuy",
@@ -141,5 +179,8 @@
     "add": "Musuq tawqa hina yapay",
     "cancel": "Cancelar",
     "done": "Proyectoykipiñam. Paskayqa kutichinmi."
+  },
+  "edits": {
+    "clear": "llamkana pampata ch'usaqyachiy"
   }
 }
