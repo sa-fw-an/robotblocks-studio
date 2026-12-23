@@ -1,6 +1,10 @@
 {
   "title": "Clavier de musique",
   "description": "Joue des notes sur les touches du piano, sur les touches de l'ordinateur ou sur un clavier MIDI, et enregistre-les dans des blocs note.",
+  "templates": {
+    "music-keyboard": "clavier de musique",
+    "chromatic-keyboard": "clavier chromatique"
+  },
   "music-keyboard": {
     "label": "clavier de musique",
     "help": "Clique pour ouvrir le Clavier de musique : joue des notes et enregistre-les dans des blocs note."

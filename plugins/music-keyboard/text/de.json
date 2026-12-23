@@ -1,6 +1,10 @@
 {
   "title": "Musiktastatur",
   "description": "Spiel Noten auf Klaviertasten, auf der Computertastatur oder auf einem MIDI-Keyboard und nimm sie als Notenblöcke auf.",
+  "templates": {
+    "music-keyboard": "Musiktastatur",
+    "chromatic-keyboard": "chromatische Tastatur"
+  },
   "music-keyboard": {
     "label": "Musiktastatur",
     "help": "Klicke, um die Musiktastatur zu öffnen: Spiel Noten und nimm sie als Notenblöcke auf."
