@@ -1,6 +1,7 @@
 import type { CodeShapes } from './code-shapes';
 import { readTokens } from './code-tokens';
 import type { Token } from './code-tokens';
+import type { ReadMouth } from './read-block';
 import { FOLDED_MARK } from './write-code';
 
 // Deeper than any program a person writes, and shallow enough that reading never runs out of stack.
@@ -21,7 +22,7 @@ export class CodeProblem extends Error {
   }
 }
 
-/** The tokens still to read, without spaces and comments after code, how deeply nested the reading is now, the lines marked folded, and the blocks the code may name. */
+/** The tokens still to read, without spaces and comments after code, how deeply nested the reading is now, the lines marked folded, the blocks the code may name, and how to read a mouth. */
 export type Reader = {
   tokens: Token[];
   next: number;
@@ -29,6 +30,8 @@ export type Reader = {
   lastLine: number;
   foldedLines: Set<number>;
   shapes: CodeShapes;
+  // Reads a mouth's `{ … }`. It reads statements, which only read-code.ts can.
+  readMouth: (reader: Reader) => ReadMouth;
 };
 
 // Spaces go, and so do comments after code on the same line, like `// folded`. A comment on a
@@ -44,7 +47,11 @@ function keepTokens(all: readonly Token[]): Token[] {
 }
 
 /** A reader for code text. A `// !` line, or a character the code view doesn't read, is a problem. */
-export function startReading(text: string, shapes: CodeShapes): Reader {
+export function startReading(
+  text: string,
+  shapes: CodeShapes,
+  readMouth: Reader['readMouth'],
+): Reader {
   const all = readTokens(text);
   for (const token of all) {
     if (token.kind === 'comment' && CANT_SHOW_LINE.test(token.text)) {
@@ -59,7 +66,8 @@ export function startReading(text: string, shapes: CodeShapes): Reader {
     (token) => token.kind === 'comment' && token.text.trim() === FOLDED_MARK,
   );
   const foldedLines = new Set(folded.map((token) => token.line));
-  return { tokens, next: 0, depth: 0, lastLine: all.at(-1)?.line ?? 1, foldedLines, shapes };
+  const lastLine = all.at(-1)?.line ?? 1;
+  return { tokens, next: 0, depth: 0, lastLine, foldedLines, shapes, readMouth };
 }
 
 // Where the next token that isn't a comment is. Only a list of blocks reads comments.

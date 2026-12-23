@@ -3,6 +3,7 @@ import type { CodeShape } from './code-shape';
 import type { CodeShapes } from './code-shapes';
 import { COMMENT_BLOCK, writeCommentLine } from './comment-block';
 import { canWriteStatement, writeArguments } from './write-expression';
+import type { CodeSource } from './write-expression';
 
 /** One line of the code, and the block it was written from, if any. */
 export type CodeLine = { text: string; block?: BlockId };
@@ -10,19 +11,22 @@ export type CodeLine = { text: string; block?: BlockId };
 /** The mark at the start of a line that stands for a block the code can't show. */
 export const CANT_SHOW_MARK = '// !';
 
-/** The comment at the end of a block's first line that says the block is folded in the editor. */
+/** The comment at the end of the line that opens a block's first mouth, which says the block is folded in the editor. */
 export const FOLDED_MARK = '// folded';
 
 const INDENT = '  ';
 const LOOP_NAMES = ['i', 'j', 'k'];
 
-type Writer = { project: Project; shapes: CodeShapes; lines: CodeLine[]; cantShowWords: string };
+type Writer = CodeSource & { lines: CodeLine[]; cantShowWords: string };
 
 // Where a line sits: how far it is indented, and how many repeat loops are around it.
 type Place = { depth: number; loops: number };
 
 function addLine(writer: Writer, place: Place, text: string, block?: BlockId): void {
-  writer.lines.push({ text: INDENT.repeat(place.depth) + text, block });
+  // A value block with a mouth takes several lines, and they all belong to the block it is plugged into.
+  for (const line of text.split('\n')) {
+    writer.lines.push({ text: INDENT.repeat(place.depth) + line, block });
+  }
 }
 
 // i, j and k as in every JavaScript book, then i3, i4… for loops deeper than that.
@@ -34,7 +38,7 @@ function inside(place: Place): Place {
   return { ...place, depth: place.depth + 1 };
 }
 
-// The first line of a block with a mouth, with the folded mark when it is folded.
+// The line that opens a block's first mouth, with the folded mark when it is folded.
 function openingLine(block: ProjectBlock, opening: string): string {
   return block.collapsed === true ? `${opening} ${FOLDED_MARK}` : opening;
 }
@@ -152,9 +156,23 @@ function writeChain(writer: Writer, first: BlockId | undefined, place: Place): v
   }
 }
 
+// The mouth of a value block, ready to be the last argument of its call.
+function writeValueMouth(writer: Writer, block: ProjectBlock, mouth: string): string {
+  const inner: Writer = { ...writer, lines: [] };
+  writeChain(inner, block.inside?.[mouth], { depth: 1, loops: 0 });
+  const lines = inner.lines.map((line) => line.text);
+  return [openingLine(block, 'async () => {'), ...lines, '}'].join('\n');
+}
+
 /** The project's stacks as JavaScript, one `async function` per stack, in stack order. A block with no code shape is a `// !` line. */
 export function writeCode(project: Project, shapes: CodeShapes, cantShowWords: string): CodeLine[] {
-  const writer: Writer = { project, shapes, lines: [], cantShowWords };
+  const writer: Writer = {
+    project,
+    shapes,
+    lines: [],
+    cantShowWords,
+    writeMouth: (block, mouth) => writeValueMouth(writer, block, mouth),
+  };
   project.stacks.forEach((stack, index) => {
     if (index > 0) writer.lines.push({ text: '' });
     writer.lines.push({ text: `async function stack${String(index + 1)}(mouse) {` });
