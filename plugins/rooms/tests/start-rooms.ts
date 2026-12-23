@@ -17,6 +17,20 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
+// A plugin's tests may not import another plugin, so this one gives the service in its place.
+function serverCheckStandIn(service: ServerCheckService) {
+  const label = { name: 'server-check', version: 1, api: PLUGIN_API_VERSION, title: '' };
+  return {
+    info: { ...label, description: '', needs: [] },
+    load: () =>
+      Promise.resolve({
+        start: (api: PluginApi) => {
+          api.services.provide('server-check', service);
+        },
+      }),
+  };
+}
+
 /** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. `watchers` holds who
  * listens to the server's connection. */
 export function startRooms(
@@ -36,24 +50,8 @@ export function startRooms(
     whyOff: (reason) => reason,
     call: () => Promise.resolve(answer),
   };
-  const serverCheck = {
-    info: {
-      name: 'server-check',
-      version: 1,
-      api: PLUGIN_API_VERSION,
-      title: '',
-      description: '',
-      needs: [],
-    },
-    load: () =>
-      Promise.resolve({
-        start: (api: PluginApi) => {
-          api.services.provide('server-check', service);
-        },
-      }),
-  };
   return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, serverCheck],
+    catalog: [{ info, load: () => Promise.resolve(contents) }, serverCheckStandIn(service)],
     chosen: [info.name],
     base: { ...makeBaseStandIns(), findText: findEnglish, ...base },
     reportError: (error) => {
