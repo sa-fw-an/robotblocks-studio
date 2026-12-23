@@ -7,10 +7,8 @@ import { BlockPicture } from './block-parts';
 import { BlockView } from './block-view';
 import type { BlockActions, SlotTarget } from './block-view';
 import type { BlockBox, StackLayout } from './layout-types';
+import type { Size } from './workspace-size';
 import type { Camera } from './workspace-view';
-
-/** The workspace's size on the page, in px. */
-export type Size = { width: number; height: number };
 
 // The drawn area grows out to whole steps of this many px, so a small pan or zoom redraws nothing.
 const AREA_STEP = 256;
