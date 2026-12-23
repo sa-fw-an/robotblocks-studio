@@ -25,7 +25,7 @@ export function rememberName(name: string): void {
   });
 }
 
-/** Session storage belongs to one tab, so another tab never takes this one's place in the room. */
+/** Session storage belongs to one tab. A copied tab starts with the same, so `holdSeat` tells the two apart. */
 export function rememberRoom(room: RememberedRoom): void {
   tryStorage(() => {
     sessionStorage.setItem(ROOM_KEY, JSON.stringify(room));

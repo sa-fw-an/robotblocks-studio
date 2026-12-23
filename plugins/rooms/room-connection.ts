@@ -1,20 +1,18 @@
 // Adapted from the collaborative editing client on ProseMirror's website, MIT, see NOTICE.md.
-import type { SharingOptions } from '@rbs/plugin-api';
 import { readJoined, readMembers, readStep } from './read-answers';
 import type { Joined } from './read-answers';
 import { callRooms, leaveSeat, sendSteps, streamAddress } from './room-calls';
 import { fetchFiles } from './room-files';
-import { closeStream, endLine, hasClosed } from './room-line';
+import { FIRST_RETRY_MS, closeStream, endLine, hasClosed } from './room-line';
 import type { RoomLine } from './room-line';
-import { MOST_STEPS_A_CALL, sendNext, sendSnapshot } from './send-steps';
+import { MOST_STEPS_A_CALL, sendNext, sendSnapshotIfDue } from './send-steps';
 import type { SendResult } from './send-steps';
 import { filesInProject } from './step-parts';
 import { takeArrived } from './take-steps';
 
 // The server pings every 25 seconds, so a minute of quiet means the stream is gone.
 const QUIET_LIMIT_MS = 60_000;
-// After a lost stream the next try waits this long, then twice as long each time, up to the longest.
-const FIRST_RETRY_MS = 500;
+// After a lost stream each try waits twice as long as the one before, up to this.
 const LONGEST_RETRY_MS = 15_000;
 // An app that keeps getting out of step can't work in this room, like one of another version.
 const MOST_RESTARTS = 3;
@@ -45,6 +43,7 @@ async function openAgain(line: RoomLine): Promise<void> {
 }
 
 // Starts the project again from the server's one. Edits that never went out are lost, and the learner hears so.
+// Throws when this app can't open the room's project.
 async function startAgainFrom(line: RoomLine, joined: Joined): Promise<void> {
   await fetchFiles(line, line.seat, filesInProject(joined.project));
   if (hasClosed(line)) return;
@@ -52,6 +51,8 @@ async function startAgainFrom(line: RoomLine, joined: Joined): Promise<void> {
   const onWaiting = () => void sendWaiting(line);
   const { seq, project: agreedText } = joined;
   line.shared = line.api.sharing.start({ seq, agreedText, onWaiting });
+  // The steps this app made before are news to the project it just took over.
+  line.myIds = new Set([joined.member]);
   line.snapshotSeq = seq;
 }
 
@@ -78,7 +79,14 @@ async function joinAgain(line: RoomLine, isOutOfStep: boolean): Promise<void> {
     return;
   }
   takeSeat(line, joined);
-  if (isOutOfStep || joined.seq > line.shared.seq()) await startAgainFrom(line, joined);
+  try {
+    if (isOutOfStep || joined.seq > line.shared.seq()) await startAgainFrom(line, joined);
+  } catch {
+    // The room's project is damaged, or from a newer version of the app.
+    leaveSeat(line.server, line.seat);
+    endLine(line);
+    return;
+  }
   if (!hasClosed(line)) openStream(line);
 }
 
@@ -89,7 +97,7 @@ async function handleRefusal(line: RoomLine, result: SendResult): Promise<void> 
 }
 
 /** Sends the steps made here, one call at a time, until none wait. */
-async function sendWaiting(line: RoomLine): Promise<void> {
+export async function sendWaiting(line: RoomLine): Promise<void> {
   if (line.isSending || !line.isLive || line.shared.waiting().length === 0) return;
   line.isSending = true;
   let result = await sendNext(line);
@@ -113,7 +121,7 @@ async function takeAndSend(line: RoomLine): Promise<void> {
   }
   if (line.shared.seq() >= line.sentUntil) line.isSending = false;
   void sendWaiting(line);
-  void sendSnapshot(line);
+  void sendSnapshotIfDue(line);
 }
 
 function waitForQuiet(line: RoomLine): void {
@@ -166,7 +174,8 @@ function openStream(line: RoomLine): void {
   hearStream(line, stream);
   stream.addEventListener('open', () => {
     if (line.stream !== stream) return;
-    line.retryMs = FIRST_RETRY_MS;
+    // With steps waiting, only a send that works ends the slower tries: it may be the sending that fails.
+    if (line.shared.waiting().length === 0) line.retryMs = FIRST_RETRY_MS;
     // Steps sent just before the stream was lost may go out twice: the server knows them by their ids.
     line.isSending = false;
     setLive(line, true);
@@ -177,18 +186,16 @@ function openStream(line: RoomLine): void {
   });
 }
 
-type RoomToOpen = Pick<RoomLine, 'api' | 'server' | 'address' | 'name' | 'events' | 'seat'>;
+type RoomToOpen = Pick<
+  RoomLine,
+  'api' | 'server' | 'address' | 'name' | 'events' | 'seat' | 'shared'
+>;
 
-/** Shares the open project in a room this app has a place in, and keeps it in step with the others. */
-export function openRoom(
-  room: RoomToOpen,
-  from: Pick<SharingOptions, 'seq' | 'agreedText'>,
-): RoomLine {
-  const onWaiting = () => void sendWaiting(line);
+/** Opens a room this app has a place in, and keeps the shared project in step with the others. */
+export function openRoom(room: RoomToOpen): RoomLine {
   const line: RoomLine = {
     ...room,
     myIds: new Set([room.seat.member]),
-    shared: room.api.sharing.start({ ...from, onWaiting }),
     members: [],
     isLive: false,
     isClosed: false,
@@ -197,7 +204,7 @@ export function openRoom(
     isSending: false,
     sentUntil: 0,
     mostStepsACall: MOST_STEPS_A_CALL,
-    snapshotSeq: from.seq,
+    snapshotSeq: room.shared.seq(),
     restarts: 0,
     stream: undefined,
     quietTimer: undefined,

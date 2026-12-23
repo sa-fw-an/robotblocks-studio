@@ -13,10 +13,12 @@ export type SharedProject = {
   /** The steps made here that are not numbered yet, oldest first, as they fit after step `seq()`. */
   waiting(): readonly WaitingStep[];
   /** Takes in the next numbered steps, then puts the waiting ones back on top. Gives how many of those no longer fitted and were dropped.
-   * Throws when a numbered step doesn't fit: this app's project then differs from the others', so join again. */
+   * A numbered step that doesn't fit changes nothing, the same in every app. Does nothing once the sharing has ended. */
   receive(steps: readonly NumberedStep[]): { dropped: number };
-  /** Drops the waiting steps, like when the server can't take them. */
-  dropWaiting(): void;
+  /** Drops the oldest waiting step, like when the server can't take it. Gives how many of the others no longer fitted without it. */
+  dropFirstWaiting(): { dropped: number };
+  /** False once sharing has stopped, or another project was opened. */
+  isOn(): boolean;
   /** The project after step `seq()`, as project.json text, without the waiting steps. */
   agreedText(): string;
   /** Stops sharing. The project stays open as it is. */

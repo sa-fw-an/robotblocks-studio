@@ -10,7 +10,7 @@ import type { OpenProblem } from './open-report';
 import type { PasteSetup } from './paste-fragment';
 import { listProjectPlugins } from './plugin-list';
 import type { ProgramSetup } from './program-setup';
-import { addWaiting, receiveSteps, startSharing } from './shared-steps';
+import { addWaiting, dropFirstStep, receiveSteps, startSharing } from './shared-steps';
 import type { SharedState } from './shared-steps';
 import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
@@ -189,15 +189,19 @@ function share(state: ProgramState, options: SharingOptions): SharedProject {
     seq: () => shared.seq,
     waiting: () => shared.waiting,
     receive: (steps) => {
+      if (state.shared !== shared) return { dropped: 0 };
       const received = receiveSteps(shared, steps, state.setup);
       const isOnlyMine = steps.every((step) => step.isMine) && received.dropped === 0;
       if (!isOnlyMine) showShared(state, received.project);
       return { dropped: received.dropped };
     },
-    dropWaiting: () => {
-      shared.waiting = [];
-      showShared(state, shared.agreed);
+    dropFirstWaiting: () => {
+      if (state.shared !== shared) return { dropped: 0 };
+      const received = dropFirstStep(shared, state.setup);
+      showShared(state, received.project);
+      return { dropped: received.dropped };
     },
+    isOn: () => state.shared === shared,
     agreedText: () => writeProjectFile(shared.agreed, state.setup),
     stop: () => {
       if (state.shared === shared) state.shared = undefined;

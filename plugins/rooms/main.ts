@@ -1,7 +1,7 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { goBackToRoom, leaveRoom } from './room-actions';
-import { closeLine } from './room-line';
+import { closeLine, endLine } from './room-line';
 import { forgetRoomLink, readRoomLink } from './room-link';
 import { findRoomState, makeRoomState, show } from './room-state';
 import type { RoomState } from './room-state';
@@ -27,12 +27,14 @@ function start(api: PluginApi): void {
   const state = makeRoomState(api);
   state.server.watchFeature('rooms', (found) => {
     if (!found.isOn) return;
+    // The rooms are at the old address, so this one is over here.
+    if (state.line !== undefined && state.line.address !== found.address) endLine(state.line);
     openInvitation(state);
     void goBackToRoom(state);
   });
   api.messages.on('program.opened', () => {
     if (state.line === undefined) void goBackToRoom(state);
-    else if (api.program.read().id !== state.project) leaveRoom(state);
+    else leaveRoom(state);
   });
   api.messages.on('program.undoDropped', () => {
     api.notify('undoDropped', { kind: 'warning' });
