@@ -67,7 +67,7 @@ Each is a named number in `room-limits.ts`. The main ones:
 
 The limits for the whole server are settings, in [.env.example](../.env.example): `ROOMS_MOST_ROOMS`, `ROOMS_PROJECTS_MB` and `ROOMS_ASSETS_MB`.
 
-A member with no open stream for a minute has left. A room with nobody in it for ten minutes ends. A stream whose reader takes nothing between two pings is closed: the app opens a new one with its own `after`.
+A member with no open stream and no accepted call for a minute has left. A room with nobody in it for ten minutes ends. A stream whose reader takes nothing between two pings is closed: the app opens a new one with its own `after`.
 
 A caller is a network address, and a school often shares one. Behind a proxy, set `TRUST_PROXY=yes`, or everyone counts as one caller. The key is in the address of the two `GET` routes, so a proxy in front should not write query strings to its log.
 

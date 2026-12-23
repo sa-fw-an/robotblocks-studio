@@ -21,7 +21,7 @@ export type Member = {
   key: string;
   name: string;
   streams: Set<MemberStream>;
-  // When their last stream closed, or when they joined.
+  // When they joined, last called, or last had a stream close.
   quietSince: number;
   // The number each of their newest steps got, by the step's id, to answer a retry.
   stepNumbers: Map<string, number>;
