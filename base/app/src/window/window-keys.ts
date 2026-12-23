@@ -1,3 +1,5 @@
+import { commandLetter } from '../command-letter';
+
 /** What a key press asks the window to do, from the base's reserved shortcuts. */
 export type WindowKeyAction =
   | 'playOrStop'
@@ -34,7 +36,7 @@ export function isTyping(target: EventTarget | null): boolean {
 }
 
 function findCommandAction(press: KeyPress): WindowKeyAction | undefined {
-  const key = press.key.toLowerCase();
+  const key = commandLetter(press);
   if (key === 'enter') return 'play';
   if (key === 'z') return press.shiftKey ? 'redo' : 'undo';
   if (key === 'y' && press.ctrlKey) return 'redo';
