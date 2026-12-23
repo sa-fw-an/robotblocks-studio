@@ -21,7 +21,7 @@ function noteLinesWithNoBlock(
   for (const line of breakpoints) {
     if (blockLines.has(line)) continue;
     const words = parts.api.text.find('console.noBlock').replace('{line}', String(line));
-    parts.output.add({ kind: 'note', words, line });
+    parts.output.add({ kind: 'note', words });
   }
 }
 
@@ -35,7 +35,7 @@ export async function playCode(
   const made = makeCodeRun(api, text);
   if ('problem' in made) {
     parts.showProblem(made.problem);
-    output.add({ kind: 'problem', words: made.problem.words, line: made.problem.line });
+    output.add({ kind: 'problem', words: made.problem.words });
     return;
   }
   parts.setRunLines(made.lines);

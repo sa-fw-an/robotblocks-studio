@@ -5,8 +5,6 @@ import type { BlockId } from '@rbs/plugin-api';
 export type ConsoleEntry = {
   kind: 'problem' | 'printed' | 'note';
   words: string;
-  // The code line it is about, counted from 1, when there is one.
-  line?: number;
   // The block it is about, so a click can show it.
   block?: BlockId;
 };
