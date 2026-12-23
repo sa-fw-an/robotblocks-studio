@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
+import { ARM_WIDTH, PLUG_WIDTH } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import appText from '../text/en.json' with { type: 'json' };
 import { makeEditorView, makeFindText } from '../src/index';
@@ -111,4 +112,22 @@ test('a project with no blocks gives an empty picture of just the margin', () =>
   expect(drawBlocksPicture([], findColor)).toContain(
     'width="32" height="32" viewBox="-16 -16 32 32"',
   );
+});
+
+test("the blocks in a Value's mouth start after its plug and its arm", async () => {
+  const project = makeToyProject(
+    {
+      sa: { name: 'toy.say', slots: { words: { block: 'co' } } },
+      co: { name: 'toy.count-inside', inside: { do: 'st' } },
+      st: { name: 'toy.step', slots: { far: { block: 'pl' } }, next: 'sb' },
+      pl: { name: 'toy.plus', slots: { left: 1, right: 2 } },
+      sb: { name: 'toy.say', slots: { words: 'below' } },
+    },
+    [{ top: 'sa', x: 0, y: 0 }],
+  );
+
+  const boxes = (await layoutsOf(project)).flatMap((layout) => layout.boxes);
+  const boxOf = (id: string) => boxes.find((box) => box.id === id);
+
+  expect(boxOf('st')?.x).toBe((boxOf('co')?.x ?? 0) + PLUG_WIDTH + ARM_WIDTH);
 });

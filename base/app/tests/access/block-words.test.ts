@@ -93,6 +93,17 @@ test('a plugged-in Value says which slot it is in', async () => {
   expect(describe(reading, places, 'v1')).toBe('depth, value, number, in how far of swim depth');
 });
 
+test('a Value with a mouth says so', async () => {
+  const { reading } = await readSeaProject();
+  const project = structuredClone(reading.project);
+  project.blocks.v1 = { name: 'sea.count' };
+  const places = mapPlaces(project, (fullName) => reading.lookUp(fullName)?.definition);
+
+  expect(describe({ ...reading, project }, places, 'v1')).toMatch(
+    /^count, value, number, 1 mouth,/,
+  );
+});
+
 test('a placeholder is read by its name without the plugin, as not available', async () => {
   const { reading, places } = await readSeaProject();
   const project = structuredClone(reading.project);

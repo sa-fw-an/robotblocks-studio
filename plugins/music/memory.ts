@@ -209,8 +209,10 @@ export type MusicThreadMemory = {
   pan: number;
   // How many notes this thread has built, which numbers each one for `music.notes`.
   notesBuilt: number;
-  // While `note-count` or `note-values-sum` runs an action only to count its notes.
+  // While blocks run only to be counted or measured, as in `note-count` or `measure-semitones-inside`.
   isCounting: boolean;
+  // While `measure-semitones-inside` or `measure-scalar-inside` runs its mouth, each pitch inside is written down here.
+  measuredPitches: PitchValue[] | null;
   // Notes inside a `tie` wait here, so pitches the notes share can be held before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
@@ -309,6 +311,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     pan: 0,
     notesBuilt: 0,
     isCounting: false,
+    measuredPitches: null,
     tied: null,
     beatHooks: [],
     swing: null,

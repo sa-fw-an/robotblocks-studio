@@ -17,6 +17,7 @@ export const ENGINE_FAILURE_CODES = [
   'empty',
   'runningBlock',
   'tooManyEdits',
+  'neverEnds',
 ] as const;
 
 /** One of the engine's own error codes. */

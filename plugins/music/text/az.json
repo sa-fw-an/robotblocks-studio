@@ -68,6 +68,7 @@
     "notPitch": "'{value}' səsin yüksəkliyi deyil. Ad və oktava yaz, məsələn sol 4 və ya G4.",
     "notInstrument": "'{value}' musiqi aləti deyil.",
     "noAction": "'{name}' adlı əməliyyat yoxdur.",
+    "needsTwoPitches": "Birincidən ikinciyə qədər ölçmək üçün içəriyə iki səs yüksəkliyi qoy.",
     "notTemperament": "'{value}' bu blokun istifadə edə biləcəyi temperasiya deyil. Fərdi temperasiya üçün fərdi temperasiya ayarında 1/1 9/8 5/4 kimi nisbətlər lazımdır.",
     "notChoice": "'{value}' bu blokun seçimlərindən biri deyil.",
     "noChord": "'{name}' adlı akkord yoxdur. Əvvəlcə onu akkord müəyyən et ilə yarat.",
@@ -307,6 +308,14 @@
       "action": "əməliyyat"
     },
     "help": "Əməliyyatın notalarının bütöv notalarla nə qədər davam etdiyi, çalınmadan hesablanır: 1/4 və 1/8 nota 3/8 verir."
+  },
+  "note-count-inside": {
+    "label": "içəridəki notaların sayı",
+    "help": "İçəridəki blokların neçə nota çaldığı, notalar çalınmadan sayılır. Fasilələr də sayılır."
+  },
+  "note-values-sum-inside": {
+    "label": "içəridəki nota dəyərlərinin cəmi",
+    "help": "İçəridəki notaların bütöv notalarla nə qədər davam etdiyi, çalınmadan hesablanır: 1/4 və 1/8 nota 3/8 verir."
   },
   "pitch": {
     "label": "səsin yüksəkliyi",
@@ -979,6 +988,14 @@
       "to": "son"
     },
     "help": "Birinci səsdən ikinciyə qədər qammanın neçə pilləsi olduğu."
+  },
+  "measure-semitones-inside": {
+    "label": "içəridəki yarımtonlar",
+    "help": "İçəridəki birinci səsdən ikinciyə qədər neçə yarımton olduğu. İçəridəki heç nə çalınmır."
+  },
+  "measure-scalar-inside": {
+    "label": "içəridəki qamma pillələri",
+    "help": "İçəridəki birinci səsdən ikinciyə qədər qammanın neçə pilləsi olduğu. İçəridəki heç nə çalınmır."
   },
   "temperament-length": {
     "label": "temperasiyanın uzunluğu",

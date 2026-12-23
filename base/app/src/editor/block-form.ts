@@ -48,10 +48,10 @@ function givesOf(definition: BlockDefinition): ValueTypeName | undefined {
   return undefined;
 }
 
-// A placeholder's shape is guessed in this order: mouths make a Holder, a slot makes a Value.
+// A placeholder's shape is guessed in this order: sitting in a slot makes a Value, mouths make a Holder.
 function guessPlaceholder(block: ProjectBlock, isInSlot: boolean): BlockForm {
   const mouths = Object.keys(block.inside ?? {});
-  const shape = mouths.length > 0 ? 'holder' : isInSlot ? 'value' : 'command';
+  const shape = isInSlot ? 'value' : mouths.length > 0 ? 'holder' : 'command';
   const slots: SlotDefinitions = {};
   for (const [name, saved] of Object.entries(block.slots ?? {})) {
     slots[name] = { type: 'anything', default: Array.isArray(saved) ? [] : null };

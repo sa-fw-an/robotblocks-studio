@@ -733,6 +733,7 @@
     "errors": {
       "pluginBug": "Oĩ mba’e ndoikóiva ko bloque ryepýpe.",
       "tooDeep": "Hetaiterei apopy ojoapytépe.",
+      "neverEnds": "Umi bloque hyepypegua ndopái araka’eve.",
       "tooManyThreads": "Hetaiterei rysýi omba’apo peteĩ jave.",
       "missingPlugin": "Ko bloque oikotevẽ peteĩ plugin ogue’ỹva.",
       "needsNumber": "Kóva oikotevẽ papaha, ohupyty katu {value}.",

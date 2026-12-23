@@ -743,6 +743,7 @@
     "errors": {
       "pluginBug": "Bu bloğun içinde bir şeyler ters gitti.",
       "tooDeep": "İç içe çok fazla eylem var.",
+      "neverEnds": "İçindeki bloklar hiç bitmiyor.",
       "tooManyThreads": "Aynı anda çok fazla küme çalışıyor.",
       "missingPlugin": "Bu blok, kapalı olan bir eklentiye ihtiyaç duyuyor.",
       "needsNumber": "Burada bir sayı gerekiyor, ama {value} geldi.",

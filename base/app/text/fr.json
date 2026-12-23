@@ -743,6 +743,7 @@
     "errors": {
       "pluginBug": "Quelque chose n'a pas marché dans ce bloc.",
       "tooDeep": "Trop d'actions les unes dans les autres.",
+      "neverEnds": "Les blocs à l'intérieur ne finissent jamais.",
       "tooManyThreads": "Trop de piles tournent en même temps.",
       "missingPlugin": "Ce bloc a besoin d'une extension qui est désactivée.",
       "needsNumber": "Il faut un nombre ici, mais on a reçu {value}.",

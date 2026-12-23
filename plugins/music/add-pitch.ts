@@ -213,6 +213,7 @@ export function addPitch(player: Player, note: NoteBeingBuilt, pitch: PitchValue
     return;
   }
   if (mapToDrum(thread, semitone)) return;
+  thread.measuredPitches?.push(changed);
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= pitch;
   if (thread.arpeggio.length === 0) {
@@ -259,6 +260,7 @@ export function addHertz(player: Player, note: NoteBeingBuilt, hz: number): void
     note.drums.push({ drum: mappedDrum, block: target.block });
     return;
   }
+  thread.measuredPitches?.push(changed);
   note.firstPitch ??= changed;
   note.firstWrittenPitch ??= nearest;
   const shift = isSamePitch(changed, nearest)

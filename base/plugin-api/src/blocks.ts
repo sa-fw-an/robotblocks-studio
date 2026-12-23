@@ -65,6 +65,8 @@ export type EndBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBas
 export type ValueBlock<Slots extends SlotDefinitions = SlotDefinitions> = BlockBasics<Slots> & {
   shape: 'value';
   gives: ValueTypeName;
+  // The blocks inside are worked out, never seen or heard: run them with `ctx.rehearse`.
+  mouths?: readonly ['do'];
   // A plain value block: one slot, drawn as the value itself. A typed value dragged out of a slot
   // of the same type becomes one.
   plain?: true;
@@ -96,7 +98,7 @@ export const START_MOUTH = 'do';
 export function mouthsOf(definition: BlockDefinition): readonly string[] {
   if (definition.shape === 'holder') return definition.mouths;
   if (definition.shape === 'start') return [START_MOUTH];
-  if (definition.shape === 'end') return definition.mouths ?? [];
+  if (definition.shape === 'end' || definition.shape === 'value') return definition.mouths ?? [];
   return [];
 }
 

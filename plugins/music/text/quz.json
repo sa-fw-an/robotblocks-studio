@@ -67,6 +67,7 @@
     "notPitch": "'{value}' nisqaqa manam kunkachu. Huk suti, huk pusaq patatawan churay, sol 4 utaq G4 hina.",
     "notInstrument": "'{value}' nisqaqa manam rawkanachu.",
     "noAction": "Manam kanchu '{name}' sutiyuq ruwayqa.",
+    "needsTwoPitches": "Iskay kunkata ukhuman churay, ñawpaqmanta iskay kaqkama tupunapaq.",
     "notTemperament": "'{value}' nisqaqa manam kay bloque llamk’achiyta atisqan temperamentochu. Runachasqa temperamentoqa ratiokunata necesitan, 1/1 9/8 5/4 hina, runachasqa temperamento churanapi.",
     "notChoice": "'{value}' nisqaqa manam kay bloquepa akllanankunamantachu.",
     "needsStage": "Kay bloqueqa Qhawana pampa yapanata munan. Allichanakunapi hap’ichiy."
@@ -305,6 +306,14 @@
       "action": "ruway"
     },
     "help": "Hayk’a unaytaq ruwaypa notankuna hunt’a notakunapi, mana waqachispa yupasqa: 1/4 notawan 1/8 notawan 3/8 kan."
+  },
+  "note-count-inside": {
+    "label": "ukhupi nota yupana",
+    "help": "Hayk’a notakunata ukhupi kaq bloquekuna waqachin, mana waqachispa yupasqa. Samarikunapas yupakunmi."
+  },
+  "note-values-sum-inside": {
+    "label": "ukhupi nota chaninkuna huñusqa",
+    "help": "Hayk’a unaytaq ukhupi kaq notakuna hunt’a notakunapi, mana waqachispa yupasqa: 1/4 notawan 1/8 notawan 3/8 kan."
   },
   "pitch": {
     "label": "kunka",
@@ -942,6 +951,14 @@
       "to": "kaykama"
     },
     "help": "Ñawpaq kunkamanta iskay kaqkama escalapa hayk’a patankuna kasqan."
+  },
+  "measure-semitones-inside": {
+    "label": "ukhupi kuskan tonokuna",
+    "help": "Ukhupi ñawpaq kunkamanta iskay kaqkama hayk’a kuskan tonokuna kasqan. Ukhupi kaqqa manam waqanchu."
+  },
+  "measure-scalar-inside": {
+    "label": "ukhupi escala patakuna",
+    "help": "Ukhupi ñawpaq kunkamanta iskay kaqkama escalapa hayk’a patankuna kasqan. Ukhupi kaqqa manam waqanchu."
   },
   "temperament-length": {
     "label": "temperamentopa sunin",

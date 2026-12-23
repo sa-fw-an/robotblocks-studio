@@ -65,30 +65,43 @@ function socket(right: number, top: number, kind: SocketKind): string {
   ].join(' ');
 }
 
+function isValueShape(shape: Shape): boolean {
+  return shape === 'value' || shape === 'yes-no';
+}
+
+// A Value's body starts after its plug.
+function bodyLeft(plan: OutlinePlan): number {
+  return isValueShape(plan.shape) ? PLUG_WIDTH : 0;
+}
+
+type MouthEdges = { armRight: number; right: number; barRight: number };
+
 // The last mouth is closed by a short foot; a mouth with another below it, by a bar as wide as the block.
-function mouth(right: number, space: { top: number; bottom: number }, barRight: number): string {
-  const inside = ARM_WIDTH + MOUTH_CORNER_RADIUS;
+function mouth(space: { top: number; bottom: number }, edges: MouthEdges): string {
+  const { armRight, right, barRight } = edges;
+  const inside = armRight + MOUTH_CORNER_RADIUS;
   return [
     `V ${space.top - CORNER_RADIUS} ${corner(right - CORNER_RADIUS, space.top)}`,
-    tab(ARM_WIDTH + NOTCH_X),
-    `H ${inside} ${mouthCorner(ARM_WIDTH, space.top + MOUTH_CORNER_RADIUS)}`,
+    tab(armRight + NOTCH_X),
+    `H ${inside} ${mouthCorner(armRight, space.top + MOUTH_CORNER_RADIUS)}`,
     `V ${space.bottom - MOUTH_CORNER_RADIUS} ${mouthCorner(inside, space.bottom)}`,
-    notch(ARM_WIDTH + NOTCH_X),
+    notch(armRight + NOTCH_X),
     `H ${barRight - CORNER_RADIUS} ${corner(barRight, space.bottom + CORNER_RADIUS)}`,
   ].join(' ');
 }
 
 // How far right the block reaches at its bottom: the foot, when it has a mouth.
 function bottomRight(plan: OutlinePlan): number {
-  return plan.mouths.length > 0 ? FOOT_WIDTH : plan.bodyWidth;
+  return plan.mouths.length > 0 ? bodyLeft(plan) + FOOT_WIDTH : plan.bodyWidth;
 }
 
 function rightEdge(plan: OutlinePlan): string {
   const right = plan.bodyWidth;
   const sockets = plan.sockets.map((slot) => socket(right, slot.top, slot.kind));
+  const armRight = bodyLeft(plan) + ARM_WIDTH;
   const mouths = plan.mouths.map((space, index) => {
     const isLast = index === plan.mouths.length - 1;
-    return mouth(right, space, isLast ? FOOT_WIDTH : right);
+    return mouth(space, { armRight, right, barRight: isLast ? bottomRight(plan) : right });
   });
   return [...sockets, ...mouths].join(' ');
 }
@@ -139,9 +152,10 @@ function valueOutline(plan: OutlinePlan): string {
   const { bodyWidth: right, height: bottom } = plan;
   const radius = VALUE_CORNER_RADIUS;
   const left = PLUG_WIDTH;
+  const lowerRight = bottomRight(plan);
   return [
     `M ${left + radius} 0 H ${right - radius} ${valueCorner(right, radius)}`,
-    `${rightEdge(plan)} V ${bottom - radius} ${valueCorner(right - radius, bottom)}`,
+    `${rightEdge(plan)} V ${bottom - radius} ${valueCorner(lowerRight - radius, bottom)}`,
     `H ${left + radius} ${valueCorner(left, bottom - radius)}`,
     `${plug(plan.shape)} V ${radius} ${valueCorner(left + radius, 0)} Z`,
   ].join(' ');
@@ -149,6 +163,6 @@ function valueOutline(plan: OutlinePlan): string {
 
 /** Draws a block's outline as one SVG path, from its shape and sizes. */
 export function drawOutline(plan: OutlinePlan): string {
-  if (plan.shape === 'value' || plan.shape === 'yes-no') return valueOutline(plan);
+  if (isValueShape(plan.shape)) return valueOutline(plan);
   return `${topEdge(plan)} ${rightEdge(plan)} ${bottomEdge(plan)}`;
 }

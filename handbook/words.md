@@ -12,7 +12,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **shape** | Where a block connects. Six of them: Command, Holder, Start, End, Value, Yes/No. | type, kind |
 | **Command** | Snaps above and below, like `forward`. | statement |
 | **Holder** | A Command with one or more mouths, like `repeat`. | C-block, clamp |
-| **mouth** | The space inside a Holder or Start. One mouth is called `do`. | body, clamp |
+| **mouth** | The space inside a Holder or Start, or inside a Value that measures blocks. One mouth is called `do`. | body, clamp |
 | **Start** | Wraps its whole stack, like `start` or `when I receive`. | hat |
 | **End** | Nothing goes below it, like `stop`. | cap |
 | **Value** | Plugs into a slot and gives back a value, like `random`. | reporter |
@@ -96,6 +96,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **run time** | A thread's time in seconds, counted by the engine. | |
 | **thread memory** | A plugin's values for one thread, like the turtle it drives. | state |
 | **shared memory** | A plugin's values for the whole run. | global state |
+| **rehearsal** | Blocks run at once on a copy of a thread, only to measure them. Nothing is heard, drawn or kept. | dry run, simulation |
 | **headless run** | A run with no screen and no waiting, for exports and tests. | |
 | **booking** | Something a block asks to happen at a run time, like a note or a line. | |
 | **red block** | A block that failed: it turns red with a kind message. | |

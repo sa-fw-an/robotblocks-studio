@@ -15,7 +15,8 @@ import type {
 } from '@rbs/plugin-api';
 import { makeBlockCtx } from './block-ctx';
 import { BlockFailure } from './block-failure';
-import type { EngineState } from './engine-state';
+import type { EngineState, FoundBlock } from './engine-state';
+import { rehearse } from './rehearse';
 import { checkPluggedValue, readSavedValue } from './slot-value';
 import type { Thread } from './thread';
 
@@ -145,6 +146,25 @@ function* runStackInThread(
   return signal;
 }
 
+function makeCtx(run: StackRun, id: BlockId, block: ProjectBlock, found: FoundBlock): BlockCtx {
+  const { definition, plugin } = found;
+  return makeBlockCtx(
+    run.state,
+    run.thread,
+    { id, top: run.top, plugin },
+    {
+      value: (name) => workOutLazySlot(run, block, definition, name),
+      runMouth: (mouth, options) => runMouth(run, id, mouth, options),
+      runStack: (top) => runStackInThread(run, id, top),
+      isLastBlockOf: (top) => isLastBlockOf(run, id, top),
+      rehearse: (act) =>
+        rehearse(run.state, run.thread, plugin, (state, thread) =>
+          act(makeCtx({ ...run, state, thread }, id, block, found)),
+        ),
+    },
+  );
+}
+
 function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
   run.thread.activeBlocks.push({ block: id, top: run.top });
   yield* passLoopGuard(run);
@@ -154,20 +174,9 @@ function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
   const block = readBlock(run.state, id);
   const found = run.state.blocks.get(block.name);
   if (found === undefined) throw new BlockFailure('missingPlugin', { block: block.name });
-  const { definition, plugin } = found;
+  const { definition } = found;
   const slots = yield* workOutSlots(run, block, definition);
-  const ctx = makeBlockCtx(
-    run.state,
-    run.thread,
-    { id, top: run.top, plugin },
-    {
-      value: (name) => workOutLazySlot(run, block, definition, name),
-      runMouth: (mouth, options) => runMouth(run, id, mouth, options),
-      runStack: (top) => runStackInThread(run, id, top),
-      isLastBlockOf: (top) => isLastBlockOf(run, id, top),
-    },
-  );
-  return { definition, ctx, slots };
+  return { definition, ctx: makeCtx(run, id, block, found), slots };
 }
 
 function* runCommand(run: StackRun, id: BlockId): MayPause<Signal | undefined> {
