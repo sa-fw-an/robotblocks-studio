@@ -1,6 +1,5 @@
 import { render } from '@testing-library/react';
 import { makeApiStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   EditStep,
@@ -9,20 +8,14 @@ import type {
   Project,
   SentMessage,
 } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { LESSONS } from '../lessons';
 import { makeProject } from './checks-projects';
 import english from '../text/en.json' with { type: 'json' };
 import { LessonsTool } from '../tools/lessons-tool';
 
 /** Finds this plugin's English words by a key inside the plugin, as `api.text.find` does. */
-export function findEnglish(key: string): string {
-  let found: PlainValue = english;
-  for (const part of key.split('.')) {
-    if (!isPlainObject(found)) return key;
-    found = found[part] ?? key;
-  }
-  return typeof found === 'string' ? found : key;
-}
+export const findEnglish = makeFindWords(english);
 
 // Every block any lesson starts from, so no lesson finds a plugin turned off.
 function everyStarterBlock(): { name: string; definition: BlockDefinition }[] {

@@ -65,7 +65,8 @@ function addBlock(project: Project, change: ChangeOf<'addBlock'>, setup: Program
 
 function removeBlock(project: Project, change: ChangeOf<'removeBlock'>): void {
   checkBefore(isSameValue(getBlock(project, change.id), change.block), `Block ${change.id}`);
-  project.blocks = withoutField(project.blocks, change.id);
+  // Taken out in place: a copy of the list for each block would make a big delete slow.
+  Reflect.deleteProperty(project.blocks, change.id);
 }
 
 function readLink(block: ProjectBlock, place: LinkPlace): BlockId | undefined {

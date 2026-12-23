@@ -80,7 +80,7 @@ test('edit steps made during a render go to the throwaway copy', async () => {
   expect(throwaway.applied).toHaveLength(2);
 });
 
-test('the engine is rendering only while a render runs blocks', async () => {
+test('the engine is not rendering before or after a render', async () => {
   const { engine } = setUp();
   expect(engine.isRendering()).toBe(false);
 

@@ -7,7 +7,7 @@ import {
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { findHelperStarts } from './beat-hooks';
-import { secondsAt } from './beat-time';
+import { continueStretch, secondsAt } from './beat-time';
 import musicMemory from './memory';
 import type { PlannedNote, TempoStretch } from './memory';
 import type { Player } from './player';
@@ -27,7 +27,9 @@ function fitNote(
 ): PlannedNote {
   const thread = player.ctx.memory(musicMemory);
   const start = secondsAt(stretch, place.before);
-  const end = secondsAt(stretch, place.after);
+  // A `note-seconds` has no note value to fit, so it keeps its seconds.
+  const end =
+    note.noteValue.top === 0 ? start + (note.end - note.start) : secondsAt(stretch, place.after);
   const scale = note.end === note.start ? 1 : (end - start) / (note.end - note.start);
   const meter = meterOf(player.settings, thread);
   return {
@@ -57,17 +59,22 @@ export function fitTuplet(
   startPlace: Fraction,
   total: Fraction,
 ): PlannedNote[] {
-  const stretch = player.ctx.memory(musicMemory).stretch;
   const sum = notes.reduce(
     (sofar, note) => addFractions(sofar, note.noteValue),
     makeFraction(0, 1),
   );
-  if (stretch === null || sum.top === 0) return [...notes];
+  if (sum.top === 0) return [...notes];
   const scale = divideFractions(total, sum);
+  let stretch = player.ctx.memory(musicMemory).stretch;
+  let seconds = notes[0]?.start ?? 0;
   return notes.map((note) => {
     const offset = subtractFractions(note.wholeNotesBefore, startPlace);
     const before = addFractions(startPlace, multiplyFractions(offset, scale));
     const after = addFractions(before, multiplyFractions(note.noteValue, scale));
-    return fitNote(player, note, { before, after }, stretch);
+    // Each note keeps its own tempo and starts where the one before it ends.
+    stretch = continueStretch(stretch, { seconds, wholeNotes: before, bpm: note.bpm });
+    const fitted = fitNote(player, note, { before, after }, stretch);
+    seconds = fitted.end;
+    return fitted;
   });
 }

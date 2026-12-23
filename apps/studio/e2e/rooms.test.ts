@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Browser, Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { paletteBlock } from './palette-page';
+import { bodyOf, boxOf } from './pointer-page';
 import { setServerAddress } from './server-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 
@@ -73,6 +74,26 @@ test('two people edit one project, each in their own browser', async ({ browser 
   await undo(ana);
   await expect(workspaceBlocks(ben)).toHaveCount(1);
   await expect(workspace(ben).getByRole('treeitem', { name: /^forever/ })).toBeVisible();
+});
+
+test('a drag goes on while someone else adds a block', async ({ browser }) => {
+  const [ana, ben] = [await openAppWithRooms(browser), await openAppWithRooms(browser)];
+  await joinRoom(ben, await makeRoom(ana, 'Ana'), 'Ben');
+  await closeTool(ana);
+  await paletteBlock(ana, 'repeat 4').click();
+  const dragged = workspace(ana).getByRole('treeitem', { name: /^repeat/ });
+  const before = await boxOf(dragged);
+  const from = await bodyOf(dragged);
+
+  await ana.mouse.move(from.x, from.y);
+  await ana.mouse.down();
+  await ana.mouse.move(from.x + 60, from.y + 200, { steps: 8 });
+  await paletteBlock(ben, 'forever').click();
+  await expect(workspace(ana).getByRole('treeitem', { name: /^forever/ })).toBeVisible();
+  await expect(ana.getByTestId('drag-ghost')).toHaveCount(1);
+  await ana.mouse.up();
+
+  await expect.poll(async () => (await boxOf(dragged)).y).toBeCloseTo(before.y + 200, 0);
 });
 
 test('a reload goes back to the room', async ({ browser }) => {

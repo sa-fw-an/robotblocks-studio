@@ -105,8 +105,16 @@ test('a folded block comes back folded, marked at the end of its first line', ()
 });
 
 test('an empty slot left by unplugging a block reads back empty', () => {
-  const project = makeProject({ b1: { name: 'turtle.forward', slots: { steps: null } } }, ['b1']);
+  const project = makeProject(
+    {
+      b1: { name: 'turtle.forward', slots: { steps: null }, next: 'b2' },
+      b2: { name: 'logic.if', slots: { test: { block: 'v1' } } },
+      v1: { name: 'logic.less', slots: { left: null, right: 5 } },
+    },
+    ['b1'],
+  );
 
+  expect(textOf(project)).toContain('mouse.forward(null)');
   expect(readTrees(textOf(project))).toEqual(stacksOf(project, SHAPES));
 });
 

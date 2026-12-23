@@ -11,7 +11,7 @@ export function useBreakpoints(api: PluginApi, text: string, output: CodeConsole
     setBreakpoints(result.breakpoints);
     if (result.problem === undefined) return;
     const words = api.text.find(result.problem).replace('{line}', String(line));
-    output.add({ kind: 'note', words, line });
+    output.add({ kind: 'note', words });
   };
   return { breakpoints, toggle };
 }

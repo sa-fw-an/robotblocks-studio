@@ -1,15 +1,6 @@
 import { makeCtxStandIns } from '@rbs/kernel';
-import type { AnySlotValues, BlockCtx, BlockDefinition, PlainObject } from '@rbs/plugin-api';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(
-    readonly code: string,
-    readonly params: PlainObject | undefined,
-  ) {
-    super(`ctx.fail('${code}')`);
-  }
-}
+import type { AnySlotValues, BlockCtx, BlockDefinition } from '@rbs/plugin-api';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 
 /** A ctx for one thread at this run time, whose only service is the stage service given. */
 export function makeFakeCtx(stage: object, now: number): BlockCtx {

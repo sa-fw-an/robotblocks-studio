@@ -1,6 +1,5 @@
-import type { ExportParts } from '@rbs/app';
 import { expect, test } from 'vitest';
-import { exportFile } from './export-base';
+import { exportWith } from './export-base';
 import { SAMPLE_PLUGIN } from './example-exporter';
 import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
@@ -12,28 +11,6 @@ async function startWithSquares(): Promise<TestBase> {
   return base;
 }
 
-// The parts the App's Export… action hands over, joined to the real base.
-function exportParts(base: TestBase): ExportParts {
-  return {
-    kernel: base.kernel,
-    readProject: () => base.program.read(),
-    lastSeed: () => 1,
-    whileExporting: (work) => {
-      base.engine.stop();
-      return work();
-    },
-    blocksPicture: () => '',
-    playerPage: () => Promise.resolve(''),
-  };
-}
-
-// The example exporter always has bookings to save.
-async function exportBookings(base: TestBase) {
-  const file = await exportFile(exportParts(base), 'sample.bookings');
-  if (file === undefined) throw new Error('The example exporter saved nothing');
-  return file;
-}
-
 function decode(bytes: Uint8Array): string[] {
   return new TextDecoder().decode(bytes).trimEnd().split('\n');
 }
@@ -41,7 +18,7 @@ function decode(bytes: Uint8Array): string[] {
 test('the example exporter writes the bookings of a headless render as text, named after the project', async () => {
   const base = await startWithSquares();
 
-  const file = await exportBookings(base);
+  const file = await exportWith(base, 'sample.bookings');
 
   const lines = decode(file.bytes);
   expect(file.fileName).toBe('Two squares.txt');
@@ -55,8 +32,8 @@ test('the same project exports the same bookings every time, and its run stays a
   const base = await startWithSquares();
   const projectBefore = base.program.read();
 
-  const first = await exportBookings(base);
-  const again = await exportBookings(base);
+  const first = await exportWith(base, 'sample.bookings');
+  const again = await exportWith(base, 'sample.bookings');
 
   expect(decode(again.bytes)).toEqual(decode(first.bytes));
   expect(base.program.read()).toBe(projectBefore);

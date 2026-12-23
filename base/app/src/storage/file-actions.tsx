@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { listFileOpeners } from '@rbs/kernel';
 import type { Registry } from '@rbs/kernel';
 import type { FilesApi, Position } from '@rbs/plugin-api';
+import { ProjectFileError } from '@rbs/program';
 import type { FindText } from '../find-text';
 import type { NotificationStore } from '../notifications/notification-store';
 import { fillWords } from '../window/language-files';
@@ -50,7 +51,12 @@ function makeFileProblems({ findText, notifications }: FileActionsParts) {
     showOpenProblem: (error: unknown) => {
       notifyProblem(findText('storage.openFailed'), fileProblemText(error, findText));
     },
-    showSaveProblem: () => {
+    showSaveProblem: (error: unknown) => {
+      // The file is written, but it is too big to open again.
+      if (error instanceof ProjectFileError) {
+        notifications.notify({ kind: 'warning', words: fileProblemText(error, findText) });
+        return;
+      }
       notifyProblem(findText('storage.saveFailed'), findText('storage.saveFailedWords'));
     },
   };

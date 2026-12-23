@@ -1,4 +1,5 @@
 import type { Kernel } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 
 /** The plugins the project just opened or merged into uses, until the user answers the offer to turn the off ones on. */
@@ -11,7 +12,7 @@ export type PluginOffer = {
 /** Every plugin a project uses: the ones its file lists, and the ones its blocks come from. */
 export function listPluginsUsedBy(project: Project): string[] {
   const used = new Set(project.plugins.map((plugin) => plugin.name));
-  for (const block of Object.values(project.blocks)) used.add(block.name.split('.')[0] ?? '');
+  for (const block of Object.values(project.blocks)) used.add(pluginOfName(block.name));
   return [...used];
 }
 

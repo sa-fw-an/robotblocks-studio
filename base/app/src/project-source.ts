@@ -1,6 +1,7 @@
 import type { Kernel } from '@rbs/kernel';
 import type { EditStep, Project } from '@rbs/plugin-api';
 import type { ChangedMessage, Program } from '@rbs/program';
+import { makeListeners } from './listeners';
 
 /** What happened to the project: an edit step, undo or redo changed it, a whole project was opened, or it got a new title. */
 export type ProjectUpdate =
@@ -27,28 +28,20 @@ export function connectProgram(
   program: Program,
   messages: Pick<Kernel['messages'], 'on'>,
 ): ProjectSource {
-  const listeners = new Set<(update: ProjectUpdate) => void>();
-  function tellEveryone(update: ProjectUpdate): void {
-    for (const listener of listeners) listener(update);
-  }
+  const listeners = makeListeners<ProjectUpdate>();
   messages.on('program.changed', (message) => {
     // Only the Program can send program.changed, and it always sends a ChangedMessage.
-    tellEveryone({ kind: 'changed', change: message.data as ChangedMessage });
+    listeners.tell({ kind: 'changed', change: message.data as ChangedMessage });
   });
   messages.on('program.opened', () => {
-    tellEveryone({ kind: 'opened' });
+    listeners.tell({ kind: 'opened' });
   });
   messages.on('program.titleChanged', () => {
-    tellEveryone({ kind: 'renamed' });
+    listeners.tell({ kind: 'renamed' });
   });
   return {
     read: () => program.read(),
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
     apply: (step) => {
       program.apply(step);
     },

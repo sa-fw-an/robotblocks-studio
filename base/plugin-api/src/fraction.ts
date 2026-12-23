@@ -6,6 +6,7 @@ export type Fraction = { readonly top: number; readonly bottom: number };
 const LARGEST_PART = 1_000_000_000;
 const ROUNDING_STEPS = 100_000; // round to the nearest 1/100,000
 const LARGEST_BOTTOM_FROM_NUMBER = 10_000;
+const LARGEST_READ_PART = 1e300; // small enough that rounding can still multiply it
 
 const WHOLE_OR_DECIMAL = /^(-?)(\d+)(?:\.(\d+))?$/;
 const PLAIN_OR_MIXED = /^(-?)(?:(\d+)\s+)?(\d+)\/(\d+)$/;
@@ -76,11 +77,17 @@ export function fractionToNumber(fraction: Fraction): number {
   return fraction.top / fraction.bottom;
 }
 
+// Typed text can have hundreds of digits, more than a number holds.
+function fractionInRange(top: number, bottom: number): Fraction | undefined {
+  if (Math.abs(top) > LARGEST_READ_PART || bottom > LARGEST_READ_PART) return undefined;
+  return makeFraction(top, bottom);
+}
+
 function readDecimal(text: string): Fraction | undefined {
   const match = WHOLE_OR_DECIMAL.exec(text);
   if (!match) return undefined;
   const [, minus = '', whole = '', digits = ''] = match;
-  return makeFraction(Number(minus + whole + digits), 10 ** digits.length);
+  return fractionInRange(Number(minus + whole + digits), 10 ** digits.length);
 }
 
 function readPlainOrMixed(text: string): Fraction | undefined {
@@ -89,7 +96,7 @@ function readPlainOrMixed(text: string): Fraction | undefined {
   const [, minus = '', whole = '0', top = '', bottom = ''] = match;
   if (Number(bottom) === 0) return undefined;
   const sign = minus === '-' ? -1 : 1;
-  return makeFraction(sign * (Number(whole) * Number(bottom) + Number(top)), Number(bottom));
+  return fractionInRange(sign * (Number(whole) * Number(bottom) + Number(top)), Number(bottom));
 }
 
 /** Reads text like `3`, `-2.5`, `1/4` or `1 1/2` exactly. Gives undefined if it doesn't read as a number. */

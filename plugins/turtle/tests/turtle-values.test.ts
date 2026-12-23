@@ -1,12 +1,13 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import type { PlayedSoFar } from '../../music/services';
 import changeValue from '../blocks/change-value';
 import forward from '../blocks/forward';
 import getValue from '../blocks/get-value';
 import setColor from '../blocks/set-color';
 import setValue from '../blocks/set-value';
-import { FakeFailure, makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
+import { makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
 import { linesOn } from './fake-stage';
 
 function startThread() {

@@ -4,9 +4,10 @@ import type { Locator, Page } from '@playwright/test';
 import { openAppAtPicker, presetPicker, openApp } from './app-page';
 import { openPluginsPage } from './settings-page';
 import { openFile } from './open-project-page';
+import { openTestProject } from './stage-page';
 import { workspace, workspaceBlocks } from './workspace-page';
 
-const TWO_COUNTERS = readFileSync(new URL('../tests/projects/two-counters.json', import.meta.url));
+const TWO_COUNTERS = new URL('../tests/projects/two-counters.json', import.meta.url);
 const TWO_COUNTERS_BLOCKS = 11;
 
 // Escape closes Settings from any control on its Plugins page.
@@ -16,11 +17,7 @@ async function closeSettings(screen: Locator): Promise<void> {
 }
 
 async function openTwoCounters(page: Page): Promise<void> {
-  await openFile(page, {
-    name: 'two-counters.json',
-    mimeType: 'application/json',
-    buffer: TWO_COUNTERS,
-  });
+  await openTestProject(page, 'two-counters.json');
   await expect(workspaceBlocks(page)).toHaveCount(TWO_COUNTERS_BLOCKS);
 }
 
@@ -158,7 +155,7 @@ test('Opening a project that uses a plugin that is off offers to turn it on', as
   await expect(screen.getByRole('switch', { name: 'Drums' })).not.toBeChecked();
   await closeSettings(screen);
   // Drums is in the catalog but off; robot is in no catalog, so it is never offered.
-  const projectText = TWO_COUNTERS.toString('utf8').replace(
+  const projectText = readFileSync(TWO_COUNTERS, 'utf8').replace(
     '"plugins": [{ "name": "logic", "version": 1 }]',
     '"plugins": [{ "name": "logic", "version": 1 }, { "name": "drums", "version": 1 }, { "name": "robot", "version": 1 }]',
   );

@@ -1,8 +1,10 @@
 import express from 'express';
 import type { Router } from 'express';
+import { handleChangeDetails } from '../controllers/change-details.ts';
 import { handleCloseOffer } from '../controllers/close-offer.ts';
 import { handleCreateBranch } from '../controllers/create-branch.ts';
 import { handleCreateProject } from '../controllers/create-project.ts';
+import { handleDeleteProject } from '../controllers/delete-project.ts';
 import { handleDownloadProject } from '../controllers/download-project.ts';
 import { handleEditProject } from '../controllers/edit-project.ts';
 import { handleForkProject } from '../controllers/fork-project.ts';
@@ -10,12 +12,11 @@ import { handleForkWithHistory } from '../controllers/fork-with-history.ts';
 import { handleGetCommits } from '../controllers/get-commits.ts';
 import { handleGetProjectData } from '../controllers/get-project-data.ts';
 import { handleGetProjectDataWithCommit } from '../controllers/get-project-data-with-commit.ts';
-import { handleGetProjectDetails } from '../controllers/get-project-details.ts';
 import { handleGetProjects } from '../controllers/get-projects.ts';
 import { handleGetOpenPullRequests } from '../controllers/get-pull-request.ts';
 import { handleGetTagManifest } from '../controllers/get-tag-manifest.ts';
 import { handleGetThumbnail } from '../controllers/get-thumbnail.ts';
-import { handleGetLikeCount, handleLikeProject } from '../controllers/like-project.ts';
+import { handleLikeProject } from '../controllers/like-project.ts';
 import { handleClaim, handleGetMaker, handleGetMine } from '../controllers/own-projects.ts';
 import { handlePublishProject } from '../controllers/publish-project.ts';
 import { handleCreatePR } from '../controllers/pull-request.ts';
@@ -28,16 +29,24 @@ import type { BodySize } from '../../read-body.ts';
 import { announceGitHostMode } from '../lib/choose-git-host.ts';
 import { readStorageLimit } from '../lib/storage.ts';
 import { refuseWhileUnread } from '../lib/send-read.ts';
-import { weighOffers, weighRead, weighSent, weighSource } from '../lib/weigh-save.ts';
+import {
+  weighDownload,
+  weighNewest,
+  weighOffers,
+  weighSent,
+  weighSource,
+  weighVersion,
+} from '../lib/weigh-save.ts';
 import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
 import { makeSaveGate } from '../middleware/save-gate.ts';
 import { refuseSignedOut, withAccount } from '../middleware/signed-in.ts';
-import { forOwner, verifyOwner } from '../middleware/verify-owner.ts';
+import { forOwner } from '../middleware/verify-owner.ts';
 import { makeAccountRouter } from './account-routes.ts';
 import { hourlyLimit } from './hourly-limit.ts';
 
 type SaveGate = ReturnType<typeof makeSaveGate>;
+type DailyShare = ReturnType<typeof makeDailyShare>;
 
 // A project's save and picture fit well inside this.
 const SAVE_BODY: BodySize = { mostBytes: 10_000_000 };
@@ -61,59 +70,68 @@ function addReads(router: Router, { withSave }: SaveGate): void {
   router.get(
     '/getProjectDataAtCommit',
     readMuch,
-    withSave(weighRead, handleGetProjectDataWithCommit),
+    withSave(weighVersion, handleGetProjectDataWithCommit),
   );
-  router.get('/download/:repoName', readMuch, withSave(weighRead, handleDownloadProject));
-  router.get('/getProjectData', readMuch, withSave(weighRead, handleGetProjectData));
+  router.get('/download/:repoName', readMuch, withSave(weighDownload, handleDownloadProject));
+  router.get('/getProjectData', readMuch, withSave(weighNewest, handleGetProjectData));
   router.get('/allRepos', read, handleGetProjects);
   router.get('/maker/:username', read, handleGetMaker);
   router.get('/mine', read, withAccount(handleGetMine));
   router.get('/search', read, handleSearchProjects);
   router.get('/tagManifest', read, handleGetTagManifest);
-  router.get('/project/:repoName', read, handleGetProjectDetails);
-  router.get('/likes/:repoName', read, handleGetLikeCount);
   router.get('/thumbnail/:repoName', read, handleGetThumbnail);
 }
 
 // Each limit stands before the body is read, so a caller over it costs nothing.
-function addChanges(router: Router, { checkFirst, withSave }: SaveGate): void {
-  const share = makeDailyShare();
+function addNewProjects(router: Router, { checkFirst, withSave }: SaveGate, share: DailyShare) {
   const save = [checkFirst, share.body, jsonBody(SAVE_BODY), checkFields];
-  const offer = [checkFirst, share.body, jsonBody(OFFER_BODY), checkFields];
   const body = [share.body, jsonBody(SMALL_BODY), checkFields];
   const make = [
     hourlyLimit(60, 'Too many new projects from this IP. Limit: 60 per hour.'),
     refuseSignedOut,
   ];
-  // A browser claims every project it has a key for at once.
-  const claim = hourlyLimit(600, 'Too many claims from this IP. Limit: 600 per hour.');
-  const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
-  // Stops scripted mass publishing, floods of reports, and guessing an owner key.
-  const publish = hourlyLimit(10, 'Too many publish requests from this IP. Limit: 10 per hour.');
-  const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
-  const toggle = hourlyLimit(20, 'Too many visibility requests from this IP. Limit: 20 per hour.');
-  router.post('/create', make, save, withSave(weighSent, withAccount(handleCreateProject)));
+  const weighCreate = weighSent('projectData');
+  router.post('/create', make, save, withSave(weighCreate, withAccount(handleCreateProject)));
   router.post(
     '/fork',
     make,
     body,
-    share.copy,
-    withSave(weighSource, withAccount(handleForkProject)),
+    share.copy('repositoryName'),
+    withSave(weighSource('repositoryName'), withAccount(handleForkProject)),
   );
   router.post(
     '/forkHistory',
     make,
     body,
-    share.copy,
-    withSave(weighSource, withAccount(handleForkWithHistory)),
+    share.copy('sourceRepo'),
+    withSave(weighSource('sourceRepo'), withAccount(handleForkWithHistory)),
   );
-  router.put('/edit', change, save, withSave(weighSent, forOwner(handleEditProject)));
-  router.post('/create-pr', change, offer, withSave(weighSent, forOwner(handleCreatePR)));
-  router.post('/closePR', change, body, verifyOwner, handleCloseOffer);
-  router.post('/createBranch', change, body, verifyOwner, handleCreateBranch);
-  router.post('/like', change, body, handleLikeProject);
-  router.post('/publish', publish, body, verifyOwner, handlePublishProject);
-  router.put('/toggleVisibility', toggle, body, verifyOwner, handleToggleVisibility);
+}
+
+function addChanges(router: Router, { checkFirst, withSave }: SaveGate, share: DailyShare): void {
+  const save = [checkFirst, share.body, jsonBody(SAVE_BODY), checkFields];
+  const offer = [checkFirst, share.body, jsonBody(OFFER_BODY), checkFields];
+  const body = [share.body, jsonBody(SMALL_BODY), checkFields];
+  // A browser claims every project it has a key for at once.
+  const claim = hourlyLimit(600, 'Too many claims from this IP. Limit: 600 per hour.');
+  const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
+  // A script can make up a new person for each like, so one caller gets only enough for a class.
+  const like = hourlyLimit(150, 'Too many likes from this IP. Limit: 150 per hour.');
+  // Stops scripted mass publishing, floods of reports, and guessing an owner key.
+  const publish = hourlyLimit(10, 'Too many publish requests from this IP. Limit: 10 per hour.');
+  const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
+  const toggle = hourlyLimit(20, 'Too many visibility requests from this IP. Limit: 20 per hour.');
+  const weighEdit = weighSent('projectData');
+  const weighOffer = weighSent('updatedProjectData');
+  router.put('/edit', change, save, withSave(weighEdit, forOwner(handleEditProject)));
+  router.post('/create-pr', change, offer, withSave(weighOffer, forOwner(handleCreatePR)));
+  router.post('/closePR', change, body, forOwner(handleCloseOffer));
+  router.post('/createBranch', change, body, forOwner(handleCreateBranch));
+  router.put('/details', change, body, forOwner(handleChangeDetails));
+  router.post('/delete', change, body, forOwner(handleDeleteProject));
+  router.post('/like', like, body, handleLikeProject);
+  router.post('/publish', publish, body, forOwner(handlePublishProject));
+  router.put('/toggleVisibility', toggle, body, forOwner(handleToggleVisibility));
   router.post('/claim', claim, refuseSignedOut, body, withAccount(handleClaim));
   router.post('/report', report, body, handleReportProject);
 }
@@ -126,7 +144,10 @@ export function makeProjectRouter(): Router {
   const router = express.Router();
   const gate = makeSaveGate();
   addReads(router, gate);
-  addChanges(router, gate);
+  // One count for both, so a caller's day covers all they add.
+  const share = makeDailyShare();
+  addNewProjects(router, gate, share);
+  addChanges(router, gate, share);
   router.use('/account', makeAccountRouter());
   return router;
 }

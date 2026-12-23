@@ -137,6 +137,26 @@ test('Play is the first and only main action, and turns into Stop while it plays
   expect(screen.getByRole('status').textContent).toBe('Playing sol 4');
 });
 
+test('Play pressed again before the first sound, then closing the tool, leaves nothing playing', async () => {
+  vi.useFakeTimers();
+  const record = await showMatrix();
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+  act(() => {
+    vi.advanceTimersByTime(5000);
+  });
+  const playedBefore = record.played.length;
+  const main = screen.getByRole('button', { name: 'Play' });
+
+  fireEvent.click(main);
+  fireEvent.click(main);
+  cleanup();
+  act(() => {
+    vi.advanceTimersByTime(5000);
+  });
+
+  expect(record.played).toHaveLength(playedBefore);
+});
+
 test('the status line says which pitch plays which drum, or how to start', async () => {
   await showMatrix();
   expect(screen.getByRole('status').textContent).toBe('Press a square to give a pitch a drum');

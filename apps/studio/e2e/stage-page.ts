@@ -21,7 +21,7 @@ export async function openTestProject(page: Page, fileName: string): Promise<voi
 export async function openPicker(page: Page, slot: RegExp): Promise<void> {
   await openApp(page);
   await openTestProject(page, 'every-picker.json');
-  // Settings closes with My Projects and hands focus back to its button, so wait for that first.
+  // My Projects hands focus back to the project title as it closes, so wait for that first.
   await expect(page.getByRole('dialog', { name: 'My Projects' })).toBeHidden();
   // By keyboard, so no banner or card over the slot can take the press.
   await workspace(page).getByRole('button', { name: slot }).focus();
@@ -31,7 +31,7 @@ export async function openPicker(page: Page, slot: RegExp): Promise<void> {
 /** Opens the wheel picker of one of the every-picker test project's slots. */
 export async function openWheel(page: Page, slot: RegExp): Promise<Locator> {
   await openPicker(page, slot);
-  // Found by its class, as on a phone the Settings dialog can still be open behind it.
+  // Found by its class, as on a phone My Projects can still be closing behind it.
   const wheel = page.locator('.rbs-picker-panel .rbs-wheel');
   await expect(wheel).toBeVisible();
   return wheel;

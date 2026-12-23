@@ -11,14 +11,13 @@ export const ORDERS = ['createdAt', 'likes', 'downloads', 'projectName'] as cons
 /** An order Explore lists in: newest, most liked, most downloaded, or by name. */
 type Order = (typeof ORDERS)[number];
 
-/** What a list page asks for: words to search, one maker's username or '' for everyone's, one tag, the order, and the
- * page from 1. */
-export type ListQuery = { text: string; maker: string; tag: string; order: Order; page: number };
+/** What a list asks for: words to search, one maker's username or '' for everyone's, one tag, and the order. */
+export type ListQuery = { text: string; maker: string; tag: string; order: Order };
 
 // Enough cards for a few rows on a wide window; the server gives at most 50.
 const PAGE_SIZE = 24;
 
-function listPath({ text, maker, tag, order, page }: ListQuery): string {
+function listPath({ text, maker, tag, order }: ListQuery, page: number): string {
   const search = new URLSearchParams({ page: String(page), limit: String(PAGE_SIZE) });
   // A search finds the best matches first, so it has no order or tag of its own.
   if (text.trim() !== '') {
@@ -40,19 +39,20 @@ function listed(answer: Answer<unknown>, isKeptHere: boolean): Answer<ListedPage
   return page.isOk ? { isOk: true, value: { ...page.value, isKeptHere } } : page;
 }
 
-/** One page of the projects shown on Planet. When Planet can't be reached, the first page as last seen here.
+/** One page of the projects shown on Planet, from 1. When Planet can't be reached, the first page as last seen here.
  * With no server that has Planet, no projects: opening one could not work. */
 export async function listProjects(
   server: ServerCheckService,
   query: ListQuery,
+  page: number,
 ): Promise<Answer<ListedPage>> {
-  const answer = await askPlanet(server, { path: listPath(query) });
+  const answer = await askPlanet(server, { path: listPath(query, page) });
   if (answer.isOk) {
-    keepList(query, answer.value);
+    if (page === 1) keepList(query, answer.value);
     return listed(answer, false);
   }
   if (isWithoutPlanet(answer.problem)) return answer;
-  const kept = findKeptList(query);
+  const kept = page === 1 ? findKeptList(query) : undefined;
   return kept === undefined ? answer : listed({ isOk: true, value: kept }, true);
 }
 

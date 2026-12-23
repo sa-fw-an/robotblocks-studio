@@ -11,18 +11,12 @@ import type {
   PlainValue,
   PluginMemory,
   Project,
-  RunResult,
   ThreadStatus,
 } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 import type { PlayedSoFar } from '../../music/services';
 import type { TurtleFacts } from '../../turtle/services';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(readonly code: string) {
-    super(`ctx.fail('${code}')`);
-  }
-}
 
 /** A fake world for one thread: what it can see, and a record of what its blocks asked for. */
 export type FakeWorld = {
@@ -56,20 +50,7 @@ export type FakeWorld = {
 const AT_HOME: TurtleFacts = { x: 0, y: 0, heading: 0, hue: 0 };
 
 function makeProject(): Project {
-  return {
-    format: 1,
-    id: 'p_test',
-    title: 'Test',
-    created: '2026-10-22T00:00:00Z',
-    modified: '2026-10-22T00:00:00Z',
-    app: '0.0.0',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [{ top: 's1', x: 100, y: 20 }],
-    blocks: {},
-  };
+  return { ...EMPTY_PROJECT, stacks: [{ top: 's1', x: 100, y: 20 }] };
 }
 
 function notInThisFake(what: string): never {
@@ -201,19 +182,7 @@ export function makeFakeWorld(names: string[] = []): FakeWorld {
   return world;
 }
 
-function isGenerator<Result>(result: RunResult<Result>): result is MayPause<Result> {
-  return typeof result === 'object' && result !== null && 'next' in result;
-}
-
 /** Runs one block to its end, as the engine would, and gives back its value or signal. */
 export function runBlock(block: BlockDefinition, world: FakeWorld, slots: AnySlotValues = {}) {
-  if (block.shape === 'start' || block.run === undefined) {
-    throw new Error(`${block.name} has no run`);
-  }
-  const result: RunResult<unknown> = block.run(world.ctx, slots);
-  if (!isGenerator(result)) return result;
-  for (;;) {
-    const step = result.next();
-    if (step.done === true) return step.value;
-  }
+  return runBlockToEnd(block, world.ctx, slots);
 }

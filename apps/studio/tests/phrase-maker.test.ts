@@ -66,7 +66,7 @@ async function startWithPhraseMaker(): Promise<TestBase> {
 
 function savePhrase(base: TestBase, grid: Grid = MELODY): void {
   const project = base.program.read();
-  base.program.apply(makeSaveStep(project, grid, 'action', 't1'));
+  base.program.apply(makeSaveStep(project, grid, 'action', { toolBlock: 't1' }));
 }
 
 // Each note as [pitches, drums, note value].
@@ -100,6 +100,7 @@ test('a saved phrase with lyrics and a drawing row runs: it prints the words and
 
   expect(result.errors).toEqual([]);
   expect(printedLines(result.messages)).toEqual(['twin', 'kle']);
+  expect(result.messages.filter((message) => message.name === 'turtle.moved')).toHaveLength(1);
 });
 
 test('a 1/4 note split into 5 saves five notes that play in the time of that one 1/4 note', async () => {

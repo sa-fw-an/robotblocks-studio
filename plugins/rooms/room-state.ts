@@ -36,6 +36,8 @@ export type RoomShown =
 export type RoomState = {
   api: PluginApi;
   server: ServerCheckService;
+  // Ends listening to the server's connection, which goes on after this plugin stops.
+  stopWatching: (() => void) | undefined;
   shown: RoomShown;
   line: RoomLine | undefined;
   // The event stream while this app waits for a host to let it in.
@@ -59,6 +61,7 @@ export function makeRoomState(api: PluginApi): RoomState {
   const state: RoomState = {
     api,
     server,
+    stopWatching: undefined,
     shown: { kind: 'out' },
     line: undefined,
     door: undefined,

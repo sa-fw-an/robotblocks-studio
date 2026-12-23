@@ -17,11 +17,15 @@ export async function runStacks(stacks: TestBlock[][], actions: Record<string, T
 }
 
 /** Where each note starts, in seconds, worked out from exact fractions at one tempo. */
-export function exactStarts(noteValues: readonly string[], startSeconds = 0): number[] {
+export function exactStarts(
+  noteValues: readonly string[],
+  startSeconds = 0,
+  bpm = TEMPO,
+): number[] {
   let place = makeFraction(0, 1);
   return noteValues.map((noteValue) => {
     const start =
-      startSeconds + (place.top * SECONDS_PER_WHOLE_NOTE_AT_ONE_BPM) / (place.bottom * TEMPO);
+      startSeconds + (place.top * SECONDS_PER_WHOLE_NOTE_AT_ONE_BPM) / (place.bottom * bpm);
     place = addFractions(place, readFraction(noteValue) ?? makeFraction(0, 1));
     return start;
   });

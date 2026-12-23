@@ -39,14 +39,21 @@ async function loadProjectInstruments(api: PluginApi, run: RunInfo): Promise<voi
   await sound.untilQuiet();
   const values = api.program.findSlotValues('sound.instrument');
   const instruments = values.filter((value) => typeof value === 'string');
-  await showWhileLoading(api, sound.load(instruments));
+  const { failed } = await showWhileLoading(api, sound.load(instruments));
+  // Another plugin may add its instruments after this, so a name not added yet has not failed.
+  const added = sound.listInstruments();
+  if (failed.some((instrument) => added.includes(instrument))) {
+    api.notify('notLoaded', { kind: 'warning' });
+  }
 }
 
 export default definePlugin({
   slotTypes: [instrumentSlot],
   pieces: [{ name: 'hint', space: 'status.bar', order: 450, label: 'sound.hint', view: SoundHint }],
   start(api) {
-    const output = makeToneOutput();
+    const output = makeToneOutput((thread) =>
+      api.engine.listThreads().some(({ id }) => id === thread),
+    );
     api.time.provideClock(output);
     const sound = makeSoundService(api.time, api.engine, output);
     addBuiltInInstruments(sound);
@@ -64,7 +71,7 @@ export default definePlugin({
     letGoOfSound = () => {
       stopListening();
       scope.dispose();
-      mic.close();
+      mic.dispose();
       void mic.stopRecording();
       output.dispose();
     };

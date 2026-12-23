@@ -1,4 +1,4 @@
-import { isList } from '@rbs/plugin-api';
+import { base64ToBytes, isList } from '@rbs/plugin-api';
 import type { AddedFile, ProjectAsset } from '@rbs/plugin-api';
 import { lookUp } from './look-up';
 import type { OldBlock } from './old-block';
@@ -45,7 +45,7 @@ function readDataText(name: string, dataText: string): AddedFile | undefined {
   // A base64 text one letter past a whole block of 4 can't be read.
   const isReadable = base64.length % BASE64_BLOCK !== 1 && base64.length <= MOST_BASE64_LETTERS;
   if (ending === undefined || !isReadable) return undefined;
-  const bytes = Uint8Array.from(atob(base64), (letter) => letter.charCodeAt(0));
+  const bytes = base64ToBytes(base64);
   return { name: name.includes('.') ? name : `${name}.${ending}`, type, bytes };
 }
 

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
@@ -146,4 +146,30 @@ test('Shift Enter on a slot opens its picker, as Enter does', async () => {
   await userEvent.setup().keyboard('{Shift>}{Enter}{/Shift}');
 
   expect(screen.getByRole('dialog', { name: 'far' })).toBeTruthy();
+});
+
+test.each([
+  ['with Caps Lock on', 'C', 'V'],
+  ['on an Arabic keyboard', 'ؤ', 'ر'],
+])('Ctrl C and Ctrl V copy and paste the focused block %s', async (_name, copyKey, pasteKey) => {
+  const mounted = await mountWithFocusOn('say hi');
+
+  fireEvent.keyDown(findBlock('say hi'), { key: copyKey, code: 'KeyC', ctrlKey: true });
+  await settle();
+  fireEvent.keyDown(findBlock('say hi'), { key: pasteKey, code: 'KeyV', ctrlKey: true });
+
+  await waitFor(() => {
+    expect(blockNames(mounted).filter((name) => name === 'toy.say')).toHaveLength(2);
+  });
+});
+
+test('Ctrl X cuts and Ctrl A selects all on an Arabic keyboard', async () => {
+  const mounted = await mountWithFocusOn('say hi');
+
+  fireEvent.keyDown(findBlock('say hi'), { key: 'ء', code: 'KeyX', ctrlKey: true });
+  await settle();
+  expect(blockNames(mounted)).not.toContain('toy.say');
+  fireEvent.keyDown(findBlock('start'), { key: 'ش', code: 'KeyA', ctrlKey: true });
+
+  expect(mounted.editor.view.getState().selection).toEqual(['go']);
 });

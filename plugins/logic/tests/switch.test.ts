@@ -1,10 +1,11 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import caseBlock from '../blocks/case';
 import defaultBlock from '../blocks/default';
 import switchBlock from '../blocks/switch';
 import memory from '../memory';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 import type { FakeWorld } from './fake-ctx';
 
 function insideSwitch(world: FakeWorld, value: number | string) {

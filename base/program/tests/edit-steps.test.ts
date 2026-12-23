@@ -1,15 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { Change, EditStep, Project } from '@rbs/plugin-api';
-import { makeSmallProgram } from './test-setup';
-
-const BELL = {
-  id: 'a1',
-  name: 'bell.wav',
-  type: 'audio/wav',
-  size: 4,
-  hash: 'abcd',
-  file: 'assets/a1.wav',
-};
+import { BELL, makeSmallProgram } from './test-setup';
 
 // Each case is one edit step on the small program (start → repeat 4 { print "hi" }) and what it should do.
 const STEP_CASES: [string, Change[], (project: Project) => void][] = [

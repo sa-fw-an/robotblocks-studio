@@ -80,11 +80,11 @@ function tiedPitchesOf(written: readonly PlayedPitch[], next: PlayedNote | undef
 /** A thread's pitches as one part, or undefined when it played none. */
 export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
-  const spelling = { a4: frame.a4, isFlat: key.fifths < 0 };
   // Only the pitches carry markings and words; the drum staff has none.
   const marks = marksOf(thread.notes);
   const lyrics = lyricsOf(thread.notes);
-  const events = eventsOf(thread.notes, frame.start, (note, index) => {
+  const events = eventsOf(thread.notes, frame.start, (note, index, keyThen) => {
+    const spelling = { a4: frame.a4, isFlat: keyThen.fifths < 0 };
     const noteMarks = marks[index];
     const noteLyrics = lyrics[index] ?? [];
     const spelled = note.pitches.map((pitch) => spellPitch(pitch, spelling));
@@ -107,6 +107,17 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
   if (pitches.length === 0) return undefined;
   const clef = clefOf(pitches);
   return withPickup({ name: frame.name, clef, key, meter, measures: [] }, events, frame.pickup);
+}
+
+// The first note of a percussion line names its sounds, then each note whose sounds are new.
+function nameSounds(part: ScorePart): void {
+  let shown = '';
+  for (const note of part.measures.flatMap((measure) => measure.notes)) {
+    const names = note.drums.map((drum) => drum.name);
+    if (names.length === 0 || names.join() === shown) continue;
+    note.soundNames = names;
+    shown = names.join();
+  }
 }
 
 // The drum kit staff holds the kit's sounds; the percussion line every other sound.
@@ -135,6 +146,8 @@ export function drumPart(
   });
   const { key, meter } = frame.start;
   const clef = staff === 'kit' ? 'percussion' : 'percussion-line';
-  const part: ScorePart = { name: frame.name, clef, key, meter, measures: [] };
-  return withPickup(part, events, frame.pickup);
+  const empty: ScorePart = { name: frame.name, clef, key, meter, measures: [] };
+  const part = withPickup(empty, events, frame.pickup);
+  if (staff === 'line') nameSounds(part);
+  return part;
 }

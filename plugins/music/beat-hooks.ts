@@ -18,6 +18,7 @@ import type {
   MusicThreadMemory,
   TempoStretch,
 } from './memory';
+import { soundingStack } from './stack-sound';
 
 // Actions belong to logic, so music finds them by the Start block's full name.
 const ACTION_BLOCK = 'logic.action';
@@ -170,7 +171,10 @@ export function findHelperStarts(
 // An on-every-beat helper reads its owner's notes.
 function startBeatHelper(ctx: BlockCtx, stack: BlockId): void {
   const helper = ctx.startThread(stack, { helper: true });
-  ctx.sharedMemory(musicMemory).beatHelperOwners[String(helper)] = ctx.thread.id;
+  ctx.sharedMemory(musicMemory).beatHelperOwners[String(helper)] = {
+    thread: ctx.thread.id,
+    home: soundingStack(ctx),
+  };
 }
 
 /** Waits to the end of a note, starting each action at its exact time on the way. */

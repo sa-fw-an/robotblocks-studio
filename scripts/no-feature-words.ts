@@ -69,6 +69,9 @@ const noFeatureWords: Rule.RuleModule = {
       Literal(node) {
         if (typeof node.value === 'string') check(node, node.value);
       },
+      TemplateElement(node) {
+        check(node, node.value.raw);
+      },
     };
   },
 };

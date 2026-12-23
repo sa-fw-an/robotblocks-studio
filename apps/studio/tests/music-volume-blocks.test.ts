@@ -8,9 +8,6 @@ import {
   runStacks,
 } from './music-rhythm-timing';
 
-// Each test is one of "Every music block in 11 has a golden timing test", for the Volume
-// palette; none of them may move a note.
-
 test('golden timing: accent keeps every note in time and makes the notes inside 25% louder', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.accent', { change: 25 }, [noteOf('1/4'), noteOf('1/8')]), noteOf('1/8')],

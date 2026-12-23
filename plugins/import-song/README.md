@@ -29,7 +29,7 @@ The tool reads nothing from the block's mouth. The tools list opens it too.
 - **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count, so
   you can choose fewer parts first. Adding is still allowed.
 - **A file that can't be read** is said kindly: an ending no reader reads, a file the browser
-  can't read, a song with no notes, or the reader's own problem, in the reader's own words.
+  can't read, a song with no notes, a song whose odd note lengths need more than a billion steps a whole note, or the reader's own problem, in the reader's own words.
   Nothing is added.
 
 ## Readers
@@ -42,8 +42,7 @@ file is the user's own, so anything in it may be wrong.
 `addReader` also adds a file opener for those endings with the reader plugin's `api.files`, so
 the app's Open a file… and a dropped file open them in Import music. It is the reader plugin's
 opener, so its problems are the reader's own text keys, and it goes when the reader plugin stops.
-The file opener reads the file, keeps its songs for the window (`opened-songs.ts`), opens the
-window, and says it handled the file.
+The file opener reads the file, keeps its songs for the window (`opened-songs.ts`), opens the window, and says it handled the file.
 
 ## The imported song
 
@@ -114,7 +113,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   name, like `splash` for 55; else the piano or the kick), and `drumOfKeyAt(key, placed)`, which
   keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
-  project** does, for a plugin that makes a song itself, like the AI Tune Maker.
+  project** does, or gives false when its note lengths are too odd to write, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by
   the drum key the sheet music exporters write (`staff-drums.ts`); an empty head reads as the first
   sound there, an unused place as the kick, and a one-line staff skips the newer kit places.
@@ -132,6 +131,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
     the bar that ends the repeat says it is played again after the jump (`isRepeatedAfterJump`).
   - **Too long:** bars that would play more than 20000 bars, which only a broken file makes (like
     a D.C. in every bar), give no order, so the reader says the file plays too long.
+- `timeBars(parts, startChanges)`: the bars' notes and changes in played order, timed from the start of the song. Where play goes back or skips on, the tempo, meter and key written before that bar, in any part, hold again.
 - `graceLengths(mainLength, group)`: how long each grace note before a main note plays. Grace
   notes take their time from the start of the main note, which plays the rest, so the bar keeps
   its length. A slashed group (acciaccatura) is crushed in: a 32nd note each, but at most half the

@@ -511,6 +511,7 @@
       "closeQuestion": "{tool} blok yapmadan kapatılsın mı?",
       "closeYes": "Kapat",
       "closeNo": "Açık kalsın",
+      "moveQuestion": "{tool} blok yapmadan taşınsın mı? İçindeki çalışman kaybolur.",
       "minimize": "Simge durumuna küçült",
       "backToWindow": "Pencereye dön",
       "minimizeStage": "Sahneyi küçült",

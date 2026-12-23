@@ -121,7 +121,9 @@
     "duplicate": "复制一份",
     "offer": "提供我的修改…",
     "download": "下载",
-    "pictureAlt": "“{message}”时的舞台"
+    "pictureAlt": "“{message}”时的舞台",
+    "edit": "编辑信息…",
+    "delete": "从星球删除…"
   },
   "offers": {
     "title": "别人提供给你的修改",
@@ -152,6 +154,11 @@
     "confirm": "分享",
     "cancel": "取消"
   },
+  "detailsDialog": {
+    "title": "编辑信息",
+    "confirm": "保存",
+    "cancel": "取消"
+  },
   "picture": {
     "making": "正在给舞台拍一张图…",
     "made": "项目结束时舞台上显示的样子。",
@@ -179,6 +186,24 @@
     "body": "你的项目会回到你上次保存的“{message}”。撤销可以把修改找回来。",
     "confirm": "撤销我的修改",
     "cancel": "继续编辑"
+  },
+  "removeDialog": {
+    "title": "移除这次保存？",
+    "body": "“{message}”只在这个浏览器里，还没有传到星球。移除后无法找回。打开的项目保持不变。",
+    "confirm": "移除",
+    "cancel": "保留"
+  },
+  "removeProjectDialog": {
+    "title": "移除这个项目？",
+    "body": "“{message}”还没有传到星球。它在这个浏览器里等待的所有时刻也会移除，无法找回。打开的项目保持不变。",
+    "confirm": "移除",
+    "cancel": "保留"
+  },
+  "deleteProjectDialog": {
+    "title": "从星球删除这个项目？",
+    "body": "“{title}”和它保存的所有时刻会从星球永久消失，链接也会失效。别人做的改编会保留。这台设备上的副本也会保留。还在等待发送的时刻也会删除。",
+    "confirm": "删除",
+    "cancel": "保留"
   },
   "reportDialog": {
     "title": "要举报这个项目吗？",
@@ -237,6 +262,7 @@
     "synced": "你离线时保存的内容现在已经在星球上了。",
     "wentBack": "已回到那个时刻。撤销可以把你的修改找回来。",
     "cleared": "你的修改已撤销。撤销可以把它们找回来。",
+    "removed": "已移除。",
     "branched": "分支已建好。",
     "offered": "你的修改已经提供出去了。原作者可以采用它们。",
     "offerClosed": "已拒绝这个修改。",
@@ -244,13 +270,15 @@
     "signedOut": "你已退出登录。",
     "claimed": "从这个浏览器移到你账号的项目：{count}。",
     "passwordChanged": "密码已修改。",
-    "accountDeleted": "你的账号已删除。"
+    "accountDeleted": "你的账号已删除。",
+    "detailsSaved": "信息已保存。",
+    "deleted": "已从星球删除。"
   },
   "problems": {
     "off": "这个服务器没有开启星球。",
     "noAnswer": "星球没有回应。过一会儿再试一次。",
     "tooMany": "一次太多了。等一会儿再试。",
-    "full": "Planet 已满，暂时放不下新的内容。",
+    "full": "星球已满，暂时放不下新的内容。",
     "wrongKey": "你的账号不能修改那个项目。",
     "notFound": "那个项目已经不在星球上了。",
     "badInput": "星球用不了这些内容。检查一下文字再试一次。",
@@ -269,7 +297,8 @@
     "notYourPassword": "这不是你的密码。",
     "wrongCode": "用户名或恢复码不正确。",
     "tooManyTries": "尝试次数太多。请等几分钟再试。",
-    "draftsNeedSignIn": "登录后才能把离线保存的内容发送到星球。"
+    "draftsNeedSignIn": "登录后才能把离线保存的内容发送到星球。",
+    "onItsWay": "它已经传到星球，或者正在传送，所以没有移除。"
   },
   "link": {
     "pressPlay": "按“播放”来听这个项目。",

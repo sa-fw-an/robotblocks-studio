@@ -16,6 +16,7 @@ export type FrameSetup = {
   memory: ToolMemory;
   place: ToolPlace;
   smallest: { width: number; height: number };
+  hasUnsavedWork: boolean;
   remember: (memory: ToolMemory) => void;
 };
 
@@ -37,8 +38,28 @@ export function focusTool(frame: HTMLElement): void {
   (frame.querySelector<HTMLElement>('[data-tool-keys]') ?? frame).focus();
 }
 
-function makeActions(setup: FrameSetup, look: FrameLook): HeaderActions {
-  const { store, tool, memory, remember } = setup;
+// The tool is drawn fresh in its new space, so work that only its view held would go. Then the window asks first.
+function useDocking({ store, tool, memory, mode, remember, hasUnsavedWork }: FrameSetup) {
+  const [isAsking, setIsAsking] = useState(false);
+  function move(): void {
+    store.setUnsavedWork(tool, false);
+    remember({ ...memory, isDocked: mode !== 'docked' });
+  }
+  return {
+    isAsking,
+    toggle: () => {
+      if (hasUnsavedWork) setIsAsking(true);
+      else move();
+    },
+    answer: (isYes: boolean) => {
+      setIsAsking(false);
+      if (isYes) move();
+    },
+  };
+}
+
+function makeActions(setup: FrameSetup, look: FrameLook, toggleDocked: () => void): HeaderActions {
+  const { store, tool } = setup;
   return {
     minimize: () => {
       store.minimize(tool);
@@ -46,9 +67,7 @@ function makeActions(setup: FrameSetup, look: FrameLook): HeaderActions {
     toggleMaximized: () => {
       look.setIsMaximized(!look.isMaximized);
     },
-    toggleDocked: () => {
-      remember({ ...memory, isDocked: setup.mode !== 'docked' });
-    },
+    toggleDocked,
     close: () => {
       store.askToClose(tool);
     },
@@ -64,6 +83,7 @@ type FrameLook = {
 export function useToolFrame(setup: FrameSetup) {
   const [frame, setFrame] = useState<HTMLElement | null>(null);
   const [isMaximized, setIsMaximized] = useState(false);
+  const docking = useDocking(setup);
   const moves = useToolMoves({
     frame,
     place: setup.place,
@@ -76,8 +96,7 @@ export function useToolFrame(setup: FrameSetup) {
   useEffect(() => {
     if (frame !== null) focusTool(frame);
   }, [frame]);
-  const look = { isMaximized, setIsMaximized };
-  const actions = makeActions(setup, look);
+  const actions = makeActions(setup, { isMaximized, setIsMaximized }, docking.toggle);
   const isMovable = setup.mode === 'floating' && !isMaximized;
 
   function hearKey(event: KeyboardEvent): void {
@@ -104,5 +123,5 @@ export function useToolFrame(setup: FrameSetup) {
     if (!event.repeat) pressPlayButton(frame);
   }
 
-  return { setFrame, isMaximized, isMovable, moves, actions, hearKey, hearPlayKey };
+  return { docking, setFrame, isMaximized, isMovable, moves, actions, hearKey, hearPlayKey };
 }

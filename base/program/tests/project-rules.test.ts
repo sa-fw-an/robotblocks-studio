@@ -79,7 +79,7 @@ const BROKEN_STEPS: [string, Change[]][] = [
   ],
 ];
 
-describe('every rule in 3.5 is enforced; a refused step changes nothing', () => {
+describe('every project rule is enforced; a refused step changes nothing', () => {
   test.each(BROKEN_STEPS)('refuses %s', (_name, changes) => {
     const { program, sent } = makeSmallProgram();
     const before = structuredClone(program.read());

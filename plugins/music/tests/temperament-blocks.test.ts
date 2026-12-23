@@ -1,10 +1,11 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import pitch from '../blocks/pitch';
 import setTemperament from '../blocks/set-temperament';
 import temperamentLength from '../blocks/temperament-length';
 import memory from '../memory';
 import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-world';
+import { makeFakeWorld, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 const C4 = { name: 'C', octave: 4 };

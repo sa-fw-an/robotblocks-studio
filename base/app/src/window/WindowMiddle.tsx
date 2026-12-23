@@ -130,7 +130,7 @@ function useRailPalettes(panel: SidePanelState, drawer: PhoneDrawer) {
     else panel.show('blocks');
   }
   function choosePalette(palette: string): void {
-    panel.show('blocks');
+    openPalettes();
     setJump({ palette });
   }
   return {

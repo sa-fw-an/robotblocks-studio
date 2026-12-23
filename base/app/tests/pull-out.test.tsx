@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 // start → step 7 → say hi; a loose repeat far to the right.
 function makeProject() {
@@ -137,11 +140,14 @@ test('a pulled-out value block can be plugged into another slot', async () => {
 const LONG_PRESS_WAIT_MS = 550;
 
 test('a long press on a value box opens the block menu, and the click after it opens no picker', async () => {
+  vi.useFakeTimers();
   const mounted = await mountEditor(makeProject());
   const touch = { ...MOUSE, pointerType: 'touch', clientX: 0, clientY: 0 };
 
   fireEvent.pointerDown(valueBox('far: 7'), touch);
-  await new Promise((resolve) => setTimeout(resolve, LONG_PRESS_WAIT_MS));
+  act(() => {
+    vi.advanceTimersByTime(LONG_PRESS_WAIT_MS);
+  });
   fireEvent.pointerUp(window, touch);
   fireEvent.click(valueBox('far: 7'), { detail: 1 });
 

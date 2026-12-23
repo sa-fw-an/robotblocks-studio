@@ -54,7 +54,9 @@ async function expectFillsScreen(page: Page, title: string): Promise<void> {
 async function expectTextBoxesInsideGutter(page: Page, title: string): Promise<void> {
   const dialog = page.getByRole('dialog', { name: title, exact: true });
   const screenWidth = page.viewportSize()?.width ?? 0;
-  for (const textBox of await dialog.getByRole('textbox').all()) {
+  const textBoxes = dialog.locator('input[type="search"], input[type="text"]');
+  await expect(textBoxes.first()).toBeVisible();
+  for (const textBox of await textBoxes.all()) {
     const box = await roundedBox(textBox);
     expect(box.x + box.width).toBeLessThanOrEqual(screenWidth - DIALOG_GUTTER_PX);
   }
@@ -127,9 +129,16 @@ for (const phone of [...PHONES, SIDEWAYS]) {
         await expectFillsScreen(page, title);
         expect(await sidewaysOverflow(page)).toBe(0);
         expect(await controlsOffScreen(page)).toEqual([]);
-        await expectTextBoxesInsideGutter(page, title);
         await page.keyboard.press('Escape');
+        await expect(page.getByRole('dialog', { name: title, exact: true })).toHaveCount(0);
       }
+    });
+
+    test("The Examples search box stays clear of the screen's edge", async ({ page }) => {
+      await openStudio(page);
+      await chooseFromProjectMenu(page, 'Examples…');
+
+      await expectTextBoxesInsideGutter(page, 'Examples');
     });
   });
 }

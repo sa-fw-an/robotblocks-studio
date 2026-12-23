@@ -46,7 +46,11 @@ export default definePlugin({
     },
   ],
   start(api) {
-    startMedia(api);
+    const state = startMedia(api);
+    // Another project's files are not needed any more.
+    api.messages.on('program.opened', () => {
+      forgetFiles(state);
+    });
   },
   stop(api) {
     const state = findMediaState(api);

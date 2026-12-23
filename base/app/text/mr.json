@@ -511,6 +511,7 @@
       "closeQuestion": "ब्लॉक्स न बनवता {tool} बंद करायचे?",
       "closeYes": "बंद करा",
       "closeNo": "उघडे ठेवा",
+      "moveQuestion": "ब्लॉक्स न बनवता {tool} हलवायचे? त्यातील तुमचे काम जाईल.",
       "minimize": "लहान करा",
       "backToWindow": "खिडकीकडे परत",
       "minimizeStage": "स्टेज लहान करा",

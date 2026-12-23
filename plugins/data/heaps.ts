@@ -2,8 +2,8 @@ import type { BlockCtx, BlockId, Value } from '@rbs/plugin-api';
 import type { TurtleService } from '../turtle/services';
 import memory from './memory';
 
-// A heap holds at most 1,000 entries.
-const LARGEST_HEAP = 1000;
+// The last place `index heap` and `set heap entry` reach. `push` may go past it.
+const LAST_PLACE = 1000;
 // In index heap, -1 means the last entry.
 const LAST_ENTRY = -1;
 
@@ -35,7 +35,7 @@ export function replaceHeap(ctx: BlockCtx, entries: Value[]): void {
 /** A place in the heap, counting from 1, kept from 1 to 1,000. */
 export function heapPlace(heap: readonly Value[], index: number): number {
   if (index === LAST_ENTRY) return Math.max(heap.length, 1);
-  return Math.min(Math.max(Math.floor(index), 1), LARGEST_HEAP);
+  return Math.min(Math.max(Math.floor(index), 1), LAST_PLACE);
 }
 
 /** Reading or setting past the end first fills the gap with 0. */

@@ -137,6 +137,8 @@ export function tupletGroupSize(events: readonly ScoreEvent[], first: number): n
   let count = 0;
   for (const event of events.slice(first)) {
     if (tupletSize(event.length) !== size) break;
+    // A new meter starts a new bar, so it ends the tuplet too.
+    if (count > 0 && event.change?.meter !== undefined) break;
     total = addFractions(total, event.length);
     count += 1;
     if (isPowerOfTwoValue(total)) break;

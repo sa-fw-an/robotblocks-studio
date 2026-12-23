@@ -88,3 +88,13 @@ test('Apply on a named temperament changes that one', async () => {
   expect(record.applied).toHaveLength(1);
   expect(record.named[0]?.ratios).toEqual(['1/1', '5/3', '2/1']);
 });
+
+test('while changes are held, Make blocks waits for Apply or Cancel', async () => {
+  await showWithPreview();
+  typeRatio(2, '4/3');
+  expect(screen.getByRole('button', { name: 'Make blocks' })).toHaveProperty('disabled', true);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
+
+  expect(screen.getByRole('button', { name: 'Make blocks' })).toHaveProperty('disabled', false);
+});

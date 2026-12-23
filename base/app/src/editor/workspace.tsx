@@ -1,5 +1,5 @@
 import './editor.css';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { BlockId, Position, Project } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
@@ -13,6 +13,7 @@ import { DragGhost } from './drag-ghost';
 import { useAnnounceHiddenBlocks, useShowBlocksForWork } from './hide-blocks';
 import { OpenMenu } from './menus';
 import { OtherPeople } from './other-people';
+import { useLetGoOfDrag } from './let-go-of-drag';
 import { useOpenView } from './open-view';
 import { panToBlock } from './pan-zoom';
 import { findBox } from './find-box';
@@ -21,18 +22,18 @@ import { findSpotPoint } from './spot-targets';
 import { SlotPicker } from './slot-picker';
 import { ThumbnailsContext } from './thumbnails';
 import { findDrawnArea, StackView } from './stack-view';
-import type { Size } from './stack-view';
 import { openWorkspaceMenu, useWorkspaceGestures } from './use-workspace-gestures';
 import { pressWorkspaceKey } from './workspace-keys';
 import { BlockBubble, WorkspaceButtons } from './workspace-panels';
 import { OffScreenMarks } from './off-screen-marks';
 import { TrashPanel } from './trash-panel';
 import { SaveMyBlockForm } from './my-block-form';
-import { useAnnounceSelection } from './announce-selection';
+import { useAnnounceSelection, useDropHiddenSelection } from './announce-selection';
 import { SelectionBar } from './selection-bar';
 import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
 import { WorkspaceGrid } from './workspace-grid';
+import { useWorkspaceSize } from './workspace-size';
 import {
   useDragParts,
   useRunningByStack,
@@ -46,22 +47,6 @@ type DropPreview = { spot: Spot; point: Position; width: number };
 
 const KEYBOARD_MARK_WIDTH = 120;
 const NOTHING_RUNNING: ReadonlySet<BlockId> = new Set();
-
-function useWorkspaceSize(editor: BlockEditor): Size {
-  const [size, setSize] = useState<Size>({ width: 0, height: 0 });
-  useEffect(() => {
-    const element = editor.elements.workspace;
-    if (element === null) return undefined;
-    const observer = new ResizeObserver(() => {
-      setSize({ width: element.clientWidth, height: element.clientHeight });
-    });
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-    };
-  }, [editor]);
-  return size;
-}
 
 // Off-screen blocks are not drawn, so a block that gets keyboard focus is brought into view first.
 // A press on the workspace focuses what it pressed; panning then would move it from under the finger.
@@ -211,6 +196,8 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
 /** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space. */
 export function Workspace({ editor }: { editor: BlockEditor }) {
   useReportPlace(editor);
+  useLetGoOfDrag(editor);
+  useDropHiddenSelection(editor);
   return (
     <ThumbnailsContext value={editor.thumbnails}>
       <WorkspaceArea editor={editor} />

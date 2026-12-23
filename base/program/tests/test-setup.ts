@@ -4,6 +4,7 @@ import type {
   MayPause,
   PlainValue,
   Project,
+  ProjectAsset,
   ProjectBlock,
   Stack,
   Value,
@@ -62,6 +63,15 @@ export const TEST_BLOCKS: Record<string, BlockDefinition> = {
     run: giveZero,
   }),
   'logic.stop': defineBlock({ name: 'stop', palette: 'logic', shape: 'end', run: doNothing }),
+};
+
+export const BELL: ProjectAsset = {
+  id: 'a1',
+  name: 'bell.wav',
+  type: 'audio/wav',
+  size: 4,
+  hash: 'bell-hash',
+  file: 'assets/a1.wav',
 };
 
 const LOGIC_PLUGIN: InstalledPlugin = { name: 'logic', version: 1, upgrades: [] };

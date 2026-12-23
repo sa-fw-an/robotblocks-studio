@@ -1,8 +1,10 @@
-import { rm } from 'node:fs/promises';
+import { getGitHost, gitHostMode } from '../lib/choose-git-host.ts';
 import { getDb } from '../lib/db.ts';
 import type { Row } from '../lib/db.ts';
-import { existingRepoFolder, isSafeName, repoFolder } from '../lib/local-github-paths.ts';
+import { httpError } from '../lib/http-error.ts';
+import { existingRepoFolder, isSafeName } from '../lib/local-github-paths.ts';
 import { clearIssues, listIssues } from '../lib/local-github-records.ts';
+import { keepNameTaken } from './project-names.ts';
 
 const DEFAULT_MODERATION_REPO = 'planet-moderation';
 const MOST_LISTED = 100;
@@ -34,14 +36,19 @@ export function listNewest(): Row[] {
 
 /** Deletes a project for good: its repo with every version, and its place in the lists. Copies others made stay. */
 export async function removeProject(repoName: string): Promise<void> {
-  // An older project may have a name no folder can have: then only its place in the lists goes.
-  if (isSafeName(repoName)) await rm(repoFolder(repoName), { recursive: true, force: true });
+  keepNameTaken(repoName);
+  // An older project may have a name no repo can have: then only its place in the lists goes.
+  if (isSafeName(repoName)) await getGitHost().deleteRepo(repoName);
   getDb().prepare('DELETE FROM projects WHERE repoName = ?').run(repoName);
 }
 
 /** Like removeProject, for a name typed by hand: fails when there is no such project. */
 export async function deleteProject(repoName: string): Promise<void> {
   const row = getDb().prepare('SELECT 1 FROM projects WHERE repoName = ?').get(repoName);
-  if (row === undefined) existingRepoFolder(repoName);
+  if (row === undefined) {
+    // On GitHub, a repo outside Planet's lists may be anything: it is not Planet's to delete.
+    if (gitHostMode() === 'real') throw httpError(404, 'Not Found');
+    existingRepoFolder(repoName);
+  }
   await removeProject(repoName);
 }

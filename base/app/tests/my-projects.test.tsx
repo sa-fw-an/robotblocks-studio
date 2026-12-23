@@ -1,19 +1,21 @@
 // @vitest-environment happy-dom
+import { strToU8, zipSync } from 'fflate';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import type { FileOpener } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
 import { MyProjects } from '../src/storage/index';
 import { startStorage } from './storage-base';
-import { addSwim } from './test-base';
+import { addSwim, messagesDelivered } from './test-base';
 import { makeHugeLookingBackup } from './zip-sizes';
 
 const findText = makeFindText({}, english);
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
 });
 
 // No plugin adds a file opener unless a test gives one.
@@ -22,6 +24,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
   await started.storage.openLastProject();
   const reports: OpenProblem[][] = [];
   const announcer = makeAnnouncer();
+  const changedSettings: string[] = [];
   render(
     <MyProjects
       storage={started.storage}
@@ -31,10 +34,16 @@ async function showMyProjects(openers: FileOpener[] = []) {
       mergeSpot={() => ({ x: 900, y: 40 })}
       registry={{ fileOpeners: new Map([['sea', openers]]) }}
       openReport={{ showPluginLines: () => undefined }}
+      userSettings={{
+        change: (name) => {
+          changedSettings.push(name);
+          return Promise.resolve();
+        },
+      }}
     />,
   );
   await screen.findByText('Untitled project');
-  return { ...started, reports, announcer };
+  return { ...started, reports, announcer, changedSettings };
 }
 
 test('My Projects lists the stored projects, with Untitled project for an empty title, as the title bar says', async () => {
@@ -74,6 +83,18 @@ test('New project adds a project to the list', async () => {
   });
 });
 
+test('New project says so when the open project can not be saved, and leaves it open', async () => {
+  const { database, program, source } = await showMyProjects();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  database.failWith = new DOMException('The disk is full', 'QuotaExceededError');
+
+  fireEvent.click(screen.getByRole('button', { name: 'New project' }));
+
+  expect(await screen.findByText(/Your browser is out of space/)).toBeDefined();
+  expect(program.read().blocks.b1).toBeDefined();
+});
+
 test('a project is renamed by typing a name and pressing Enter', async () => {
   await showMyProjects();
 
@@ -83,14 +104,20 @@ test('a project is renamed by typing a name and pressing Enter', async () => {
   fireEvent.submit(nameBox);
 
   expect(await screen.findByText('Counting')).toBeDefined();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Rename Counting' }));
 });
 
-test('Escape stops renaming without changing the name', async () => {
+test('Escape stops renaming without changing the name, and goes no further', async () => {
   await showMyProjects();
+  const heard: string[] = [];
+  const hearKey = (event: KeyboardEvent) => heard.push(event.key);
+  window.addEventListener('keydown', hearKey);
 
   fireEvent.click(screen.getByRole('button', { name: 'Rename Untitled project' }));
   fireEvent.keyDown(screen.getByLabelText('Project name'), { key: 'Escape' });
+  window.removeEventListener('keydown', hearKey);
 
+  expect(heard).toEqual([]);
   expect(screen.queryByLabelText('Project name')).toBeNull();
   expect(screen.getByText('Untitled project')).toBeDefined();
 });
@@ -139,12 +166,15 @@ test('New project counts as opening a project, so whoever showed My Projects can
 });
 
 test('opening a project passes on what the open check found', async () => {
-  const { reports } = await showMyProjects();
+  const { reports, database, program } = await showOneWithBlocks();
+  const { id } = program.read();
+  const stored = program.save().replaceAll('sea.swim', 'paint.stamp');
+  await database.write([{ store: 'projects', key: id, value: stored }]);
 
   fireEvent.click(screen.getByRole('button', { name: 'Open Untitled project' }));
 
   await waitFor(() => {
-    expect(reports).toEqual([[]]);
+    expect(reports).toEqual([[{ kind: 'missingPlugin', block: 'b1', plugin: 'paint' }]]);
   });
 });
 
@@ -177,6 +207,40 @@ test('a backup that is too big shows a plain message', async () => {
   fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [backup] } });
 
   expect(await screen.findByText(/This backup is too big to open/)).toBeDefined();
+});
+
+test('the list has the focus after its focused project is deleted', async () => {
+  await showMyProjects();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Delete Untitled project' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  await waitFor(() => {
+    expect(document.activeElement?.tagName).toBe('UL');
+  });
+});
+
+test('Export all says at once when the backup is too big to import again', async () => {
+  const { storage } = await showMyProjects();
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
+  vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+  vi.spyOn(storage, 'exportAll').mockResolvedValue(makeHugeLookingBackup());
+
+  fireEvent.click(screen.getByRole('button', { name: 'Export all' }));
+
+  expect(await screen.findByText(/This backup is too big to open/)).toBeDefined();
+});
+
+test('Import backup tells the running app about the settings it brings', async () => {
+  const { changedSettings } = await showMyProjects();
+  const bytes = zipSync({ 'settings.json': strToU8('{"app.theme":"dark"}') });
+  const backup = new File([new Uint8Array(bytes)], 'backup.zip');
+
+  fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [backup] } });
+
+  await waitFor(() => {
+    expect(changedSettings).toEqual(['app.theme']);
+  });
 });
 
 const WAVE_OPENER: FileOpener = {
@@ -228,6 +292,7 @@ async function deleteTheProject(): Promise<void> {
 async function showOneWithBlocks() {
   const shown = await showMyProjects();
   shown.program.apply(addSwim('b1'));
+  await messagesDelivered();
   await shown.storage.flush();
   return shown;
 }

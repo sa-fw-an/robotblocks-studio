@@ -95,7 +95,7 @@ export function ProjectViewer(props: ViewerProps): ReactNode {
       <div className="planet-viewer-body">
         <ProjectPicture
           src={picture}
-          alt={find('card.pictureAlt').replace('{title}', project.title)}
+          alt={find('card.pictureAlt').replace('{title}', () => project.title)}
         >
           <ProjectBlocks parts={planet.parts} repoName={project.repoName} />
         </ProjectPicture>

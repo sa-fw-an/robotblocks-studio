@@ -29,7 +29,7 @@ function readPart(part: string | undefined): unknown {
   return JSON.parse(Buffer.from(part ?? '', 'base64url').toString());
 }
 
-test('the App token is an RS256 JWT signed with the App key, for the App, good for 11 minutes', () => {
+test('the App token is an RS256 JWT signed with the App key, for the App, ending within the 10 minutes GitHub allows', () => {
   const [header, payload, signature] = generateAppJWT().split('.');
 
   const isSigned = verify(
@@ -43,5 +43,6 @@ test('the App token is an RS256 JWT signed with the App key, for the App, good f
   expect(readPart(header)).toEqual({ alg: 'RS256', typ: 'JWT' });
   const claims = readPart(payload);
   expect(claims).toMatchObject({ iss: '12345' });
-  expect(Number(fieldOf(claims, 'exp')) - Number(fieldOf(claims, 'iat'))).toBe(11 * 60);
+  // The minute back at the start, and 9 minutes from now.
+  expect(Number(fieldOf(claims, 'exp')) - Number(fieldOf(claims, 'iat'))).toBe(10 * 60);
 });

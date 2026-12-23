@@ -113,6 +113,32 @@ test('the Builder uses the app itself, like opening a tool, and takes the last c
   expect(record.actions).toEqual(['undo', 'tool.phrase-maker.grid']);
 });
 
+test('Stop while the Builder does its steps skips the rest, and the chat still says what it did', async () => {
+  serverAnswersInTurn([{ ...DONE, actions: ['tool.phrase-maker.grid', 'play'] }]);
+  const pressStop = async () => {
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Stop the answer' }));
+      await Promise.resolve();
+    });
+  };
+  const record = await showBuilder({ duringAction: pressStop });
+
+  await wish('Open the phrase maker and play');
+
+  expect(await screen.findByText('Done: Open Phrase maker')).toBeTruthy();
+  expect(record.plays).toBe(0);
+  expect(screen.queryByText('You stopped this answer.')).toBeNull();
+});
+
+test('an app action that breaks ends the thinking, and the message can be sent again', async () => {
+  serverAnswersInTurn([{ ...DONE, actions: ['tool.phrase-maker.grid'] }]);
+  await showBuilder({ duringAction: () => Promise.reject(new Error('storage is full')) });
+
+  await wish('Open the phrase maker');
+
+  expect(await screen.findByRole('button', { name: 'Try again' })).toBeTruthy();
+});
+
 test('blocks changed while the AI worked are left alone', async () => {
   const record = await showBuilder();
   vi.stubGlobal('fetch', () => {
@@ -124,6 +150,19 @@ test('blocks changed while the AI worked are left alone', async () => {
   await screen.findByText(/changed/);
 
   expect(record.code.puts).toEqual([]);
+});
+
+test('a project opened while the AI worked keeps its title', async () => {
+  const record = await showBuilder();
+  vi.stubGlobal('fetch', () => {
+    record.openAnother();
+    return Promise.resolve(Response.json({ ...DONE, title: 'Rain' }));
+  });
+
+  await wish('Call this Rain');
+  await screen.findByText(/changed/);
+
+  expect(record.actions).toEqual([]);
 });
 
 test('when another mode can’t do it, one button sends the same words to the Builder', async () => {
@@ -145,10 +184,11 @@ test('when another mode can’t do it, one button sends the same words to the Bu
   });
 });
 
-test('a wish sent on while the Builder works waits in its box, so only one job runs', async () => {
+test('a wish sent on while the Builder works waits in its box, under what is typed there, so only one job runs', async () => {
   const fetchFake = serverStaysSilent();
   await showBuilder();
   await wish('Make a song');
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Add a cat' } });
   pickMode('Tune maker');
   fetchFake.mockResolvedValueOnce(
     Response.json({ answer: 'Ask the Builder.', needsBuilder: true }),
@@ -157,6 +197,6 @@ test('a wish sent on while the Builder works waits in its box, so only one job r
 
   fireEvent.click(await screen.findByRole('button', { name: 'Let the Builder do it' }));
 
-  expect(screen.getByRole('textbox')).toHaveProperty('value', 'Clear my space');
+  expect(screen.getByRole('textbox')).toHaveProperty('value', 'Add a cat\nClear my space');
   expect(fetchFake).toHaveBeenCalledTimes(2);
 });

@@ -43,8 +43,8 @@ test('save as ABC saves the notes played before it, and not the ones after', asy
 
   expect(saved.map((file) => file.fileName)).toEqual(['tune.abc']);
   const text = await saved[0]?.text;
-  expect(text).toContain('C');
-  expect(text).not.toContain('A');
+  expect(text).toContain('C4');
+  expect(text).not.toContain('A4');
 });
 
 test('save as MusicXML and save as LilyPond save their own kind of file', async () => {

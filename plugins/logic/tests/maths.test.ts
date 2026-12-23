@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import acos from '../blocks/acos';
 import asin from '../blocks/asin';
 import atan from '../blocks/atan';
@@ -11,7 +12,7 @@ import sin from '../blocks/sin';
 import tan from '../blocks/tan';
 import toDegrees from '../blocks/to-degrees';
 import toRadians from '../blocks/to-radians';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 
 test('round gives back the nearest whole number', () => {
   expect(runBlock(round, makeFakeWorld(), { value: 2.4 })).toBe(2);

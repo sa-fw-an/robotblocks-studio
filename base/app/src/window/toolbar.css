@@ -47,7 +47,7 @@
   padding-inline-end: 0.5rem;
 }
 
-/* The title is a quiet button that renames the project. It is a 44 px touch target that takes only one line
+/* The title is a quiet button that opens the project menu. It is a 44 px touch target that takes only one line
    of room: the extra hangs under the words, over the save state, never above the toolbar's top edge. */
 .rbs-title-name {
   display: flex;
@@ -67,7 +67,7 @@
   background: transparent;
   border: none;
   text-align: start;
-  cursor: text;
+  cursor: pointer;
 }
 
 /* The words' padding is pulled back so they line up with the save state under them. A shift, not a
@@ -76,7 +76,7 @@
   translate: 0.25rem 0;
 }
 
-/* A long title is cut with "…"; the whole title is in its tip. */
+/* A long title is cut with "…"; the project menu shows the whole title. */
 .rbs-title-words {
   min-width: 0;
   padding-inline: 0.25rem;
@@ -95,12 +95,13 @@
   outline: none;
 }
 
+/* The ring hugs the words, so it stays off the save state under them. */
 .rbs-title-name:focus-visible .rbs-title-words {
   outline: var(--rbs-focus-outline);
-  outline-offset: var(--rbs-focus-offset);
+  outline-offset: -1px;
 }
 
-/* Drawn on top of the title's touch target, which hangs over it: its words let presses through to rename,
+/* Drawn on top of the title's touch target, which hangs over it: its words let presses through to the title,
    while a Download button in the save state still gets its own presses. */
 .rbs-title-save {
   position: relative;
@@ -113,10 +114,6 @@
 .rbs-title-save button {
   pointer-events: auto;
 }
-
-/* The rename box, drawn like every text box (look.css). Text of 16 px or more keeps a phone from zooming in when its keyboard opens. */
-
-/* While renaming, the save state steps aside, so the box fits and the toolbar keeps its height. */
 
 /* Undo and redo are one small group, set apart from the title by a hairline. */
 .rbs-undo-redo {

@@ -13,33 +13,29 @@ export type LoopBracket = {
   level: number;
 };
 
-/** A note or a move that played: its place in the thread's notes or moves, and where it is drawn. */
-type Played = { kind: 'note' | 'move'; index: number; left: number; right: number };
+/** Where a note or a move is drawn. */
+type Place = { left: number; right: number };
+
+/** Everything a thread played, in the order it played. */
+type Played = { notes: Place[]; moves: Place[] };
 
 /** One run of a loop block: its passes in a row, from pass 1, and its end once the loop finished. */
 type LoopRun = { loop: BlockId; passes: LivePass[]; end?: LiveLoopEnd };
 
-/** A loop run that played notes or moves, with those notes and moves. */
-type FoundRun = { run: LoopRun; inRun: Played[] };
-
 /** Where the thread was when a pass began or a loop ended: how many notes and moves it had played. */
 type Mark = { notesBefore: number; movesBefore: number };
 
+/** A loop run, and where the thread was when it began and when it ended. */
+type MarkedRun = { run: LoopRun; from: Mark; to: Mark };
+
 // Notes sit at their run time; moves where the turtle clef draws them, grace moves apart.
-function playedIn(thread: LiveThread): Played[] {
-  const notes = thread.notes.map((note, index) => ({
-    kind: 'note' as const,
-    index,
+function playedIn(thread: LiveThread): Played {
+  const notes = thread.notes.map((note) => ({
     left: timeX(note.start),
     right: timeX(note.start + note.length),
   }));
-  const moves = planTurtleClef(thread.moves).map(({ x }, index) => ({
-    kind: 'move' as const,
-    index,
-    left: x,
-    right: x,
-  }));
-  return [...notes, ...moves];
+  const moves = planTurtleClef(thread.moves).map(({ x }) => ({ left: x, right: x }));
+  return { notes, moves };
 }
 
 // An end closes the newest open run of its loop, since an action calling itself nests runs.
@@ -66,41 +62,55 @@ function findRuns(thread: LiveThread): LoopRun[] {
   return runs;
 }
 
-function isAfter(played: Played, mark: Mark): boolean {
-  return played.index >= (played.kind === 'note' ? mark.notesBefore : mark.movesBefore);
-}
-
 // A thread plays one thing after another, so everything from a run's first pass to its end played
 // inside the loop, notes from an action called there too. A run not ended yet is still playing.
-function findInRun(played: readonly Played[], run: LoopRun): Played[] {
-  const [first] = run.passes;
-  const { end } = run;
-  if (first === undefined) return [];
-  return played.filter(
-    (item) => isAfter(item, first) && (end === undefined || !isAfter(item, end)),
-  );
+function markRun(run: LoopRun, thread: LiveThread): MarkedRun[] {
+  const [from] = run.passes;
+  const now = { notesBefore: thread.notes.length, movesBefore: thread.moves.length };
+  return from === undefined ? [] : [{ run, from, to: run.end ?? now }];
+}
+
+function placesBetween(played: Played, from: Mark, to: Mark): Place[] {
+  return [
+    ...played.notes.slice(from.notesBefore, to.notesBefore),
+    ...played.moves.slice(from.movesBefore, to.movesBefore),
+  ];
+}
+
+// A long loop has more places than `Math.min(...)` can take at once.
+function leftOf(places: readonly Place[]): number {
+  return places.reduce((left, place) => Math.min(left, place.left), Infinity);
+}
+
+function rightOf(places: readonly Place[]): number {
+  return places.reduce((right, place) => Math.max(right, place.right), -Infinity);
 }
 
 // A divider goes before the first note or move of each pass after the first.
-function dividersOf({ run, inRun }: FoundRun): number[] {
+function dividersOf(played: Played, { run, to }: MarkedRun): number[] {
   return run.passes.slice(1).flatMap((pass, index) => {
-    const after = run.passes[index + 2];
-    const inPass = inRun.filter(
-      (item) => isAfter(item, pass) && (after === undefined || !isAfter(item, after)),
-    );
-    return inPass.length === 0 ? [] : [Math.min(...inPass.map((item) => item.left))];
+    const inPass = placesBetween(played, pass, run.passes[index + 2] ?? to);
+    return inPass.length === 0 ? [] : [leftOf(inPass)];
   });
+}
+
+function isInside(inner: MarkedRun, outer: MarkedRun): boolean {
+  return (
+    inner.from.notesBefore >= outer.from.notesBefore &&
+    inner.from.movesBefore >= outer.from.movesBefore &&
+    inner.to.notesBefore <= outer.to.notesBefore &&
+    inner.to.movesBefore <= outer.to.movesBefore
+  );
 }
 
 // Nested loops stack: a bracket sits one level above each bracket inside it. An inner run starts
 // after its outer one, so the levels are worked out from the last run back.
-function levelsOf(found: readonly FoundRun[]): number[] {
-  const levels = found.map(() => 0);
-  for (let outer = found.length - 1; outer >= 0; outer--) {
-    const outerPlayed = new Set(found[outer]?.inRun);
-    for (let inner = outer + 1; inner < found.length; inner++) {
-      const isNested = found[inner]?.inRun.every((item) => outerPlayed.has(item)) ?? false;
-      if (isNested) levels[outer] = Math.max(levels[outer] ?? 0, (levels[inner] ?? 0) + 1);
+function levelsOf(runs: readonly MarkedRun[]): number[] {
+  const levels = runs.map(() => 0);
+  for (const [outerIndex, outer] of [...runs.entries()].reverse()) {
+    for (const [innerIndex, inner] of runs.entries()) {
+      if (innerIndex <= outerIndex || !isInside(inner, outer)) continue;
+      levels[outerIndex] = Math.max(levels[outerIndex] ?? 0, (levels[innerIndex] ?? 0) + 1);
     }
   }
   return levels;
@@ -109,17 +119,19 @@ function levelsOf(found: readonly FoundRun[]): number[] {
 /** The loop brackets of one thread: one per run of a loop block that sent passes, over the notes and moves played from its first pass to its end, nested loops stacked. */
 export function findLoopBrackets(thread: LiveThread): LoopBracket[] {
   const played = playedIn(thread);
-  const found = findRuns(thread).flatMap((run) => {
-    const inRun = findInRun(played, run);
-    return inRun.length === 0 ? [] : [{ run, inRun }];
+  const runs = findRuns(thread)
+    .flatMap((run) => markRun(run, thread))
+    .filter(({ from, to }) => placesBetween(played, from, to).length > 0);
+  const levels = levelsOf(runs);
+  return runs.map((marked, index) => {
+    const places = placesBetween(played, marked.from, marked.to);
+    return {
+      loop: marked.run.loop,
+      left: leftOf(places),
+      right: rightOf(places),
+      passes: marked.run.passes.length,
+      dividers: dividersOf(played, marked),
+      level: levels[index] ?? 0,
+    };
   });
-  const levels = levelsOf(found);
-  return found.map((each, index) => ({
-    loop: each.run.loop,
-    left: Math.min(...each.inRun.map((item) => item.left)),
-    right: Math.max(...each.inRun.map((item) => item.right)),
-    passes: each.run.passes.length,
-    dividers: dividersOf(each),
-    level: levels[index] ?? 0,
-  }));
 }

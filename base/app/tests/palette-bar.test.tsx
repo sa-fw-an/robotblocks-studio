@@ -1,10 +1,13 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { mountEditor } from './editor-mount';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 const emptyProject = makeToyProject({}, []);
 
@@ -248,11 +251,14 @@ test('a finger moving up over a palette block scrolls the list: no drag starts a
 const LONG_PRESS_WAIT_MS = 550;
 
 test('a finger held on a palette block picks it up, so moving down then drags it out', async () => {
+  vi.useFakeTimers();
   const mounted = await mountEditor(emptyProject);
   const pointer = { pointerId: 2, pointerType: 'touch', button: 0, isPrimary: true };
 
   fireEvent.pointerDown(row('step 0'), { ...pointer, clientX: 0, clientY: 0 });
-  await new Promise((resolve) => setTimeout(resolve, LONG_PRESS_WAIT_MS));
+  act(() => {
+    vi.advanceTimersByTime(LONG_PRESS_WAIT_MS);
+  });
   fireEvent.pointerMove(window, { ...pointer, clientX: 10, clientY: 150 });
   fireEvent.pointerUp(window, { ...pointer, clientX: 10, clientY: 150 });
 
@@ -273,11 +279,14 @@ test('while a block is dragged out, a finger moving does not scroll the palette 
 });
 
 test('a finger held on a palette block and let go without moving adds no block', async () => {
+  vi.useFakeTimers();
   const mounted = await mountEditor(emptyProject);
   const pointer = { pointerId: 2, pointerType: 'touch', button: 0, isPrimary: true };
 
   fireEvent.pointerDown(row('step 0'), { ...pointer, clientX: 40, clientY: 100 });
-  await new Promise((resolve) => setTimeout(resolve, LONG_PRESS_WAIT_MS));
+  act(() => {
+    vi.advanceTimersByTime(LONG_PRESS_WAIT_MS);
+  });
   fireEvent.pointerUp(window, { ...pointer, clientX: 40, clientY: 100 });
 
   expect(Object.keys(mounted.source.read().blocks)).toHaveLength(0);

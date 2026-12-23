@@ -20,7 +20,7 @@ import { drawingsOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-st
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
-import { makeTestPlugin } from './test-base';
+import { makeTestPlugin, quietSoundService } from './test-base';
 
 // About 20 seconds of each example is enough to hear its notes and see it draw.
 const EXAMPLE_SECONDS = 20;
@@ -59,21 +59,9 @@ export function readExampleList(): ListedExample[] {
 
 function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
   const sound: SoundService = {
-    registerInstrument: () => undefined,
-    listInstruments: () => [],
-    listTunedInstruments: () => [],
-    load: () => Promise.resolve({ failed: [] }),
+    ...quietSoundService,
     play: (note) => notes.push(note),
     hit: (hit) => notes.push(hit),
-    setMasterVolume: () => undefined,
-    playNow: () => undefined,
-    hitNow: () => undefined,
-    silence: () => undefined,
-    stopInstrument: () => undefined,
-    holdNow: () => undefined,
-    bendNow: () => undefined,
-    releaseNow: () => undefined,
-    playPreview: () => () => undefined,
   };
   // A headless run never opens the microphone, so it always hears silence.
   const mic: SoundMicService = {

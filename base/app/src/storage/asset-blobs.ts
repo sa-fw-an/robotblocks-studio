@@ -10,8 +10,7 @@ export async function hashBytes(bytes: Uint8Array<ArrayBuffer>): Promise<string>
 
 /** The hashes of every asset stored in this browser, so a paste can copy them. */
 export async function listBlobHashes(database: Database): Promise<Set<string>> {
-  const rows = await database.readAll('blobs');
-  return new Set(rows.map(([hash]) => hash));
+  return new Set(await database.readKeys('blobs'));
 }
 
 /** The writes that store a project's asset files once each, by hash. */

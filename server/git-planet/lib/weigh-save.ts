@@ -2,22 +2,33 @@ import type { Request } from 'express';
 import { getGitHost } from './choose-git-host.ts';
 import { textField } from './request-fields.ts';
 
-/** The bytes of the save in a call's body. */
-export function weighSent(req: Request): number {
-  const save = textField(req.body, 'projectData') ?? textField(req.body, 'updatedProjectData');
-  return Buffer.byteLength(save ?? '');
+// Each route says which field its handler reads. Guessing among several would let a caller hide a big save
+// behind a small one.
+
+/** Weighs the save in `field` of a call's body. */
+export function weighSent(field: 'projectData' | 'updatedProjectData') {
+  return (req: Request) => Buffer.byteLength(textField(req.body, field) ?? '');
 }
 
-/** The bytes of the save a copy starts from. */
-export function weighSource(req: Request): Promise<number> {
-  const source = textField(req.body, 'repositoryName') ?? textField(req.body, 'sourceRepo');
-  return getGitHost().saveBytes(source ?? '');
+/** Weighs the newest save of the project that `field` of a call's body names. */
+export function weighSource(field: 'repositoryName' | 'sourceRepo') {
+  return (req: Request) => getGitHost().saveBytes(textField(req.body, field) ?? '');
 }
 
-/** The bytes of the save a reader asks for, now or at one version. */
-export function weighRead(req: Request): Promise<number> {
-  const repo = textField(req.query, 'repoName') ?? textField(req.params, 'repoName');
-  return getGitHost().saveBytes(repo ?? '', textField(req.query, 'sha'));
+/** Weighs the newest save of the project in `?repoName=`. */
+export function weighNewest(req: Request): Promise<number> {
+  return getGitHost().saveBytes(textField(req.query, 'repoName') ?? '');
+}
+
+/** Weighs the save of the project in `?repoName=` at the version in `?sha=`. */
+export function weighVersion(req: Request): Promise<number> {
+  const repo = textField(req.query, 'repoName') ?? '';
+  return getGitHost().saveBytes(repo, textField(req.query, 'sha'));
+}
+
+/** Weighs the newest save of the project named in the path. */
+export function weighDownload(req: Request): Promise<number> {
+  return getGitHost().saveBytes(textField(req.params, 'repoName') ?? '');
 }
 
 /** The bytes of all the saves offered to a project. An offer of unknown size counts as the biggest. */

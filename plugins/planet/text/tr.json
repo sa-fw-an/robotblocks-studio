@@ -121,7 +121,9 @@
     "duplicate": "Çoğalt",
     "offer": "Değişikliklerimi öner…",
     "download": "İndir",
-    "pictureAlt": "“{message}” anındaki sahne"
+    "pictureAlt": "“{message}” anındaki sahne",
+    "edit": "Ayrıntıları düzenle…",
+    "delete": "Gezegen'den sil…"
   },
   "offers": {
     "title": "Sana önerilen değişiklikler",
@@ -152,6 +154,11 @@
     "confirm": "Paylaş",
     "cancel": "İptal"
   },
+  "detailsDialog": {
+    "title": "Ayrıntıları düzenle",
+    "confirm": "Kaydet",
+    "cancel": "İptal"
+  },
   "picture": {
     "making": "Sahnenin resmi yapılıyor…",
     "made": "Projenin sonunda sahnede görünen.",
@@ -179,6 +186,24 @@
     "body": "Projen, en son kaydettiğin gibi “{message}” anına döner. Geri Al değişiklikleri geri getirir.",
     "confirm": "Değişikliklerimi geri al",
     "cancel": "Düzenlemeye devam et"
+  },
+  "removeDialog": {
+    "title": "Bu kayıt kaldırılsın mı?",
+    "body": "“{message}” yalnızca bu tarayıcıda ve Gezegen'e gitmedi. Kaldırılınca geri gelmez. Açık projen olduğu gibi kalır.",
+    "confirm": "Kaldır",
+    "cancel": "Kalsın"
+  },
+  "removeProjectDialog": {
+    "title": "Bu proje kaldırılsın mı?",
+    "body": "“{message}” henüz Gezegen'e gitmedi. Bu tarayıcıda bekleyen tüm anları da kaldırılır ve geri gelmez. Açık projen olduğu gibi kalır.",
+    "confirm": "Kaldır",
+    "cancel": "Kalsın"
+  },
+  "deleteProjectDialog": {
+    "title": "Bu proje Gezegen'den silinsin mi?",
+    "body": "“{title}” ve kaydedilen tüm anları Gezegen'den kalıcı olarak silinir, bağlantısı da çalışmaz. Başkalarının yaptığı remiksler kalır. Bu cihazdaki kopya da kalır. Gönderilmeyi bekleyen anlar da silinir.",
+    "confirm": "Sil",
+    "cancel": "Kalsın"
   },
   "reportDialog": {
     "title": "Bu proje bildirilsin mi?",
@@ -237,6 +262,7 @@
     "synced": "Çevrimdışıyken yaptığın kayıtlar artık Gezegen'de.",
     "wentBack": "O ana geri dönüldü. Geri Al değişikliklerini geri getirir.",
     "cleared": "Değişikliklerin geri alındı. Geri Al onları geri getirir.",
+    "removed": "Kaldırıldı.",
     "branched": "Dal oluşturuldu.",
     "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir.",
     "offerClosed": "Öneri reddedildi.",
@@ -244,13 +270,15 @@
     "signedOut": "Çıkış yaptın.",
     "claimed": "Bu tarayıcıdan hesabına geçen projeler: {count}.",
     "passwordChanged": "Parola değişti.",
-    "accountDeleted": "Hesabın silindi."
+    "accountDeleted": "Hesabın silindi.",
+    "detailsSaved": "Ayrıntılar kaydedildi.",
+    "deleted": "Gezegen'den silindi."
   },
   "problems": {
     "off": "Bu sunucu Gezegen olmadan çalışıyor.",
     "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
     "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",
-    "full": "Planet dolu. Şimdilik yeni bir şey sığmıyor.",
+    "full": "Gezegen dolu. Şimdilik yeni bir şey sığmıyor.",
     "wrongKey": "Hesabın bu projeyi değiştiremez.",
     "notFound": "O proje artık Gezegen'de yok.",
     "badInput": "Gezegen bunu kullanamadı. Yazdıklarını kontrol et ve yeniden dene.",
@@ -269,7 +297,8 @@
     "notYourPassword": "Bu senin parolan değil.",
     "wrongCode": "Kullanıcı adı veya kurtarma kodu doğru değil.",
     "tooManyTries": "Çok fazla deneme. Birkaç dakika bekle, sonra yeniden dene.",
-    "draftsNeedSignIn": "Çevrimdışı kaydettiklerini Gezegen'e göndermek için giriş yap."
+    "draftsNeedSignIn": "Çevrimdışı kaydettiklerini Gezegen'e göndermek için giriş yap.",
+    "onItsWay": "Gezegen'e zaten gitti ya da şu anda gidiyor, bu yüzden kaldırılmadı."
   },
   "link": {
     "pressPlay": "Bu projeyi dinlemek için Çal'a bas.",

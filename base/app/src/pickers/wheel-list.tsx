@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import type { WheelRing } from '@rbs/plugin-api';
+import { keyAsLeftToRight } from '../reading-direction';
 import { useRovingFocus } from './roving-focus';
 import type { TypedValue } from './typed-value';
 import { TypedValueBox } from './typed-value-box';
@@ -35,7 +36,7 @@ function RingList({ ring, onPick }: RingListProps) {
             className={isPicked ? 'rbs-picker-button is-picked' : 'rbs-picker-button'}
             onClick={pick}
             onKeyDown={(event) => {
-              roving.handleKey(event, pick);
+              roving.handleKey(event, keyAsLeftToRight(event), pick);
             }}
           >
             {wedge.word}

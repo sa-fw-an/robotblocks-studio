@@ -43,13 +43,13 @@ export function listenToRecording(state: RecordingState, listener: () => void): 
   return () => state.listeners.delete(listener);
 }
 
-async function saveRecording(api: PluginApi, video: Blob): Promise<void> {
+function saveRecording(api: PluginApi, video: Blob): void {
   if (video.size === 0) {
     api.notify('record.empty', { kind: 'warning' });
     return;
   }
   const fileName = `${api.text.find('record.fileName')}.${extensionOf(video.type)}`;
-  downloadFile(fileName, new Uint8Array(await video.arrayBuffer()), video.type);
+  downloadFile(fileName, video, video.type);
   api.notify('record.saved', { kind: 'success' });
 }
 
@@ -64,19 +64,34 @@ async function finishRecording(
   setPhase(state, 'idle');
   const video = await recorder.finish();
   source.stop();
-  await saveRecording(api, video);
+  saveRecording(api, video);
+}
+
+// A browser can still refuse to record a stream; then nothing stays shared.
+function tryRecorder(source: RecordSource, type: string): LiveRecorder | undefined {
+  try {
+    return startRecorder(source.stream, type);
+  } catch {
+    source.stop();
+    return undefined;
+  }
 }
 
 async function startRecording(api: PluginApi, state: RecordingState, type: string): Promise<void> {
   setPhase(state, 'starting');
   // Saying no to sharing the window is a choice, not a fault: the user hears that recording didn't start.
   const source = await openRecordSource(api).catch(() => undefined);
-  if (source === undefined) {
+  // The plugin was switched off while the browser asked.
+  if (state.phase !== 'starting') {
+    source?.stop();
+    return;
+  }
+  const recorder = source && tryRecorder(source, type);
+  if (source === undefined || recorder === undefined) {
     setPhase(state, 'idle');
     api.notify('record.failed', { kind: 'warning' });
     return;
   }
-  const recorder = startRecorder(source.stream, type);
   state.startedAt = performance.now();
   state.stop = () => void finishRecording(api, state, source, recorder);
   // The browser's own "Stop sharing" ends the pictures; the recording then stops and saves.
@@ -94,10 +109,11 @@ export function toggleRecording(api: PluginApi): void {
   else void startRecording(api, state, type);
 }
 
-/** Stops and saves a recording still running, as when the plugin is switched off. */
+/** Stops and saves a recording still running, or gives up one about to start, as when the plugin is switched off. */
 export function stopRecording(api: PluginApi): void {
   const state = findRecording(api);
   if (state.phase === 'recording') state.stop();
+  else setPhase(state, 'idle');
 }
 
 function canRecord(): boolean {

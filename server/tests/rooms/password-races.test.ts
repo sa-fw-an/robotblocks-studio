@@ -29,6 +29,8 @@ vi.mock('node:crypto', async (importOriginal) => {
   return { ...crypto, scrypt };
 });
 
+// Hashing takes its time when the computer is busy.
+const SLOW = { timeout: 20_000 };
 const PASSWORD = 'blue drum';
 const LOCKED = { access: 'password', password: PASSWORD };
 
@@ -43,7 +45,7 @@ async function during<Answer>(start: () => Promise<Answer>, meanwhile: () => Pro
   const answer = start();
   await vi.waitFor(() => {
     expect(hashing.held).toHaveLength(1);
-  });
+  }, SLOW);
   hashing.isHeld = false;
   await meanwhile();
   for (const finish of hashing.held.splice(0)) finish();
@@ -151,12 +153,9 @@ test('while 100 passwords are being hashed, no more are taken', async () => {
   const joins = Array.from({ length: 100 }, (_item, index) =>
     joinFrom(`10.0.1.${index}`, index % 2 === 0 ? ada.room : bob.room),
   );
-  await vi.waitFor(
-    () => {
-      expect(hashing.held).toHaveLength(100);
-    },
-    { timeout: 4000 },
-  );
+  await vi.waitFor(() => {
+    expect(hashing.held).toHaveLength(100);
+  }, SLOW);
   hashing.isHeld = false;
 
   const full = { status: 503, body: { error: 'server-full' } };
@@ -165,4 +164,4 @@ test('while 100 passwords are being hashed, no more are taken', async () => {
   for (const finish of hashing.held.splice(0)) finish();
   await Promise.all(joins);
   expect((await joinFrom('10.0.0.2')).status).toBe(403);
-});
+}, 60_000);

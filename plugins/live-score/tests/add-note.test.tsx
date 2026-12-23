@@ -1,9 +1,14 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import type { PlainObject, ProjectBlock, SentMessage } from '@rbs/plugin-api';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
 import { chooseEditMode, showLiveScore } from './show-live-score';
+
+// New ids get no random letters here, so the tests know them.
+beforeEach(() => {
+  vi.spyOn(crypto, 'getRandomValues').mockReturnValue(new Uint8Array());
+});
 
 afterEach(() => {
   cleanup();
@@ -26,9 +31,9 @@ function notePlayed(changes: PlainObject = {}): SentMessage {
   return { name: 'music.notePlayed', data: { ...data, ...changes }, runTime: 0 };
 }
 
-// A start block s1 with note n1 under it, then n2.
+// A Start block s1 with note n1 in its mouth, then n2.
 const BLOCKS: Record<string, ProjectBlock> = {
-  s1: { name: 'logic.start', next: 'n1' },
+  s1: { name: 'logic.start', inside: { do: 'n1' } },
   n1: { name: 'music.note', slots: { value: '1/4' }, next: 'n2' },
   n2: { name: 'music.note', slots: { value: '1/4' } },
 };

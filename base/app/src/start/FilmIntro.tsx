@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { IntroDefinition, PluginApi } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { isMotionReduced } from '../motion-reduced';
 import { CURTAIN_COLORS } from '../themes/theme';
 import { FailureBoundary } from '../window/FailureBoundary';
 import { leaveOnAnyKey } from './keys-that-stay';
@@ -16,10 +17,6 @@ type FilmIntroProps = {
   handOver: () => void;
   finish: () => void;
 };
-
-function isMotionReduced(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
 
 // A view that throws while drawing counts as an intro that cannot play.
 function FailNow({ fail }: { fail: () => void }): ReactNode {

@@ -3,7 +3,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { PieceButtonState } from '@rbs/plugin-api';
 import { recordWhatSetting } from '../record-setting';
 import { findRecording, toggleRecording, watchRecordButton } from '../recording-state';
-import { fakeRecordingBrowser, recorded, recorders } from './fake-recording';
+import { FakeMediaRecorder, fakeRecordingBrowser, recorded, recorders } from './fake-recording';
 import { startRecording } from './start-recording';
 
 afterEach(() => {
@@ -141,6 +141,36 @@ test('switching the plugin off saves the recording that is running', async () =>
   await vi.waitFor(() => {
     expect(browser.downloads).toHaveLength(1);
   });
+});
+
+test('switching the plugin off while the browser asks what to share starts no recording', async () => {
+  const browser = fakeRecordingBrowser();
+  const { kernel, api } = await startRecording();
+
+  toggleRecording(api);
+  kernel.stopPlugins();
+  await vi.waitFor(() => {
+    expect(browser.windowStreams[0]?.tracks.map((track) => track.isStopped)).toEqual([true, true]);
+  });
+
+  expect(findRecording(api).phase).toBe('idle');
+  expect(recorders).toHaveLength(0);
+});
+
+test('a recorder that cannot start stops sharing the window, says so, and can be tried again', async () => {
+  const browser = fakeRecordingBrowser();
+  const { api, notified } = await startRecording();
+  vi.spyOn(FakeMediaRecorder.prototype, 'start').mockImplementationOnce(() => {
+    throw new Error('NotSupportedError');
+  });
+
+  toggleRecording(api);
+  await vi.waitFor(() => {
+    expect(notified).toEqual(['export-video.record.failed']);
+  });
+
+  expect(browser.windowStreams[0]?.tracks.map((track) => track.isStopped)).toEqual([true, true]);
+  expect(findRecording(api).phase).toBe('idle');
 });
 
 test('the Record button hides while recording, where Stop takes its place, and shows again after', async () => {

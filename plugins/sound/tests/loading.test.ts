@@ -44,6 +44,54 @@ test('"If a sample fails to load, that instrument falls back to a simple synth s
   expect(events).toMatchObject([{ kind: 'start', sound: { kind: 'synth', synth: 'triangle' } }]);
 });
 
+test('a sound that failed to load is tried again the next time it is asked for', async () => {
+  const { sound, events, missingUrls } = await makeTestSound();
+  missingUrls.add('piano.mp3');
+  sound.registerInstrument(PIANO, {
+    kind: 'sample',
+    recordings: [{ url: 'piano.mp3', note: 'C4' }],
+  });
+  await sound.load([PIANO]);
+  missingUrls.clear();
+
+  expect(await sound.load([PIANO])).toEqual({ failed: [] });
+  sound.play({ ...TONE, instrument: PIANO, channel: 'a', hz: 440, at: 0, length: 1 });
+
+  expect(events).toMatchObject([{ kind: 'start', sound: { kind: 'sample' } }]);
+});
+
+test('a key held on a sound that failed to load plays a short sound, not one that never ends', async () => {
+  const { sound, events, missingUrls } = await makeTestSound();
+  missingUrls.add('piano.mp3');
+  sound.registerInstrument(PIANO, {
+    kind: 'sample',
+    recordings: [{ url: 'piano.mp3', note: 'C4' }],
+  });
+  await sound.load([PIANO]);
+
+  sound.holdNow({ ...TONE, instrument: PIANO, channel: 'key', hz: 440 });
+  sound.releaseNow('key');
+  await sound.load([PIANO]);
+
+  expect(events).toMatchObject([{ kind: 'start', length: 0.5 }]);
+});
+
+test('a sample changed while it loads plays with its new tuning', async () => {
+  const { sound, events } = await makeTestSound();
+  const tunedBy = (cents: number) => ({
+    kind: 'sample' as const,
+    recordings: [{ url: 'voice.wav', note: 'A4', cents }],
+  });
+  sound.registerInstrument(PIANO, tunedBy(0));
+  const loading = sound.load([PIANO]);
+  sound.registerInstrument(PIANO, tunedBy(1200));
+  await loading;
+
+  sound.play({ ...TONE, instrument: PIANO, channel: 'a', hz: 440, at: 0, length: 1 });
+
+  expect(events).toMatchObject([{ kind: 'start', sound: { recordedHz: 220 } }]);
+});
+
 test('two loads of one sample instrument fetch its recording once', async () => {
   const { sound, loadedUrls } = await makeTestSound();
   sound.registerInstrument(PIANO, {

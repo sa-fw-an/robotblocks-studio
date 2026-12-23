@@ -45,10 +45,13 @@ export async function startLive({ hasPlayStack = true } = {}) {
     },
   });
   const api = kernel.apiFor(info.name);
+  const press = () => {
+    kernel.registry.projectMenuItems.get('export-wav.record')?.act(api);
+  };
   // Waits until Play was pressed, as the listener gets ready first.
   const record = async () => {
     const plays = calls.length;
-    kernel.registry.projectMenuItems.get('export-wav.record')?.act(api);
+    press();
     await vi.waitUntil(() => calls.length > plays, { interval: 1 });
   };
   // Messages arrive after the current step.
@@ -57,5 +60,5 @@ export async function startLive({ hasPlayStack = true } = {}) {
       kernel.messages.send(name, {});
       await Promise.resolve();
     });
-  return { downloads, api, calls, notified, isReleased, record, send };
+  return { downloads, api, calls, notified, isReleased, press, record, send };
 }

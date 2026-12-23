@@ -23,8 +23,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
   `||`, `&&`, `===`, `!==`, `<`, `>`, `<=`, `>=`, `+`, `-`, `*`, `/` and `%`, in JavaScript's
   order: `a + b * c` is `a + (b * c)`. Brackets are written only where the blocks need them,
   like `(a + b) * c` or `a - (b - c)`, and a list beside a sign is always in brackets.
-- Slot values are written as JavaScript values: `4`, `'1/4'`, `true`, `null`, `[1, 2]`,
-  `{ name: 'sol', octave: 4 }` (`write-value.ts`). A slot with no saved value shows its default.
+- Slot values are written as JavaScript values: `4`, `'1/4'`, `true`, `[1, 2]`, `{ name: 'sol', octave: 4 }`
+  (`write-value.ts`). A slot with no saved value shows its default; an empty slot shows `null`.
 - A block with no code shape, or with one plugged into it, is a `// !` line that names it, like
   `// ! media.image: …`. Its mouths are left out.
 - A value block with a mouth takes several lines, which all show the block it is plugged into.
@@ -34,8 +34,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
   move between lines; Enter, Space or a click on a line shows its block in the editor.
 - **Play**, first in the bar, plays the project as the app's Play does; while a run goes it is
   **Stop**, and while paused the bar shows **Continue**, **Step** and **Stop**. **Edit code**
-  follows. The ⋯ menu holds **Copy code**, **Load an example** (a scale written from blocks,
-  `example-program.ts`) and **Show the console**.
+  follows. The ⋯ menu holds **Copy code**, **Show the console** and, only while viewing,
+  **Load an example** (a scale written from blocks, `example-program.ts`).
 - **The console** shows what print blocks print and each block that stops with a problem, with
   its code line; pressing such a line shows the block. A new run clears it. Its divider resizes it.
 - **Code map** (a chip beside **Code**): a box per stack, with a line to each action it calls by
@@ -141,8 +141,8 @@ tools list. Optional `logic` sends `logic.printed`, whose `block` gives the cons
   - `findProblem(code)`: the words for the code's first problem, as Make blocks says them, or
     nothing when it reads.
   - `put(code, way)`: reads the code and puts its stacks in the project in one edit step, so one
-    undo takes it back: `replace` takes every stack away first and starts the new ones at the top
-    left; `add` puts them to the right of the old ones (`code-step.ts`). A problem changes nothing
+    undo takes it back: `replace` swaps every stack as Make blocks does, so `stack1` keeps the
+    old first stack's place, Mute and Solo; `add` puts them to the right of the old ones (`code-step.ts`). A problem changes nothing
     and gives its words.
 
 ## Messages it sends

@@ -532,6 +532,7 @@
       "closeQuestion": "Close {tool} without making blocks?",
       "closeYes": "Close",
       "closeNo": "Keep open",
+      "moveQuestion": "Move {tool} without making blocks? Your work in it will be lost.",
       "minimize": "Minimise",
       "backToWindow": "Back to window",
       "minimizeStage": "Minimise the stage",

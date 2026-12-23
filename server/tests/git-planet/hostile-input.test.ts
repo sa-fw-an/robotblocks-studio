@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { readPicture } from '../../git-planet/lib/picture-check.ts';
 import { deleteProject } from '../../git-planet/services/moderate.ts';
 import { fieldOf } from '../../json.ts';
@@ -11,7 +11,6 @@ import { asDataUrl, pngOfSize } from './sample-pictures.ts';
 import { signedInAs } from './test-accounts.ts';
 
 // No mocks: a stranger's calls run end to end against the local stand-in for GitHub.
-vi.stubEnv('SQLITE_PATH', ':memory:');
 const folder = useTemporaryLocalGithub();
 const repos = join(folder, 'repos', 'local');
 

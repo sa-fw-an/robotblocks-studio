@@ -37,9 +37,13 @@ function fill(words: string, marks: Record<string, string>): string {
   );
 }
 
+function fractionWords(value: Fraction, words: (key: string) => string): string {
+  return fill(words('values.other'), { value: fractionToText(value) });
+}
+
 function headWords(head: NoteHead, value: Fraction, words: (key: string) => string): string {
   const valueWord = VALUE_WORDS[head.valueBottom];
-  if (valueWord === undefined) return fill(words('values.other'), { value: fractionToText(value) });
+  if (valueWord === undefined) return fractionWords(value, words);
   const plain = words(`values.${valueWord}`);
   const dots = DOT_WORDS[head.dots] ?? '';
   return dots === '' ? plain : fill(words(`values.${dots}`), { value: plain });
@@ -47,7 +51,12 @@ function headWords(head: NoteHead, value: Fraction, words: (key: string) => stri
 
 /** A note value in words, like "quarter note" or "dotted half note"; a value no head shows reads as its fraction. */
 export function valueWords(note: LiveNote, words: (key: string) => string): string {
-  return headWords(noteHead(note.noteValue), note.noteValue, words);
+  const { top, bottom } = note.noteValue;
+  const head = noteHead(note.noteValue);
+  // One dot makes a head last 3/2 of its plain value, two dots 7/4.
+  const headLength = (2 - 1 / 2 ** head.dots) / head.valueBottom;
+  if (headLength !== top / bottom) return fractionWords(note.noteValue, words);
+  return headWords(head, note.noteValue, words);
 }
 
 // A pickup is bar 0, which a reader says as "pickup", not as a bar number.

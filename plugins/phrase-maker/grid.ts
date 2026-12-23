@@ -58,11 +58,6 @@ export function setLyric(grid: Grid, columnIndex: number, lyric: string): Grid {
   return replaceColumns(grid, columnIndex, 1, [{ ...column, lyric }]);
 }
 
-/** Tells whether any cell is marked. */
-export function hasMarks(grid: Grid): boolean {
-  return grid.columns.some((column) => column.marked.length > 0);
-}
-
 /** Tells whether a note of this value is 1/256 or longer, so the grid can hold it. */
 export function isLongEnough(value: Fraction): boolean {
   return value.bottom <= SHORTEST_NOTE_BOTTOM * value.top;

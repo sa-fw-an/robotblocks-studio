@@ -14,6 +14,7 @@ import type {
   ScorePitch,
   WrittenNote,
 } from '../score/services';
+import { barLengthOf } from './bars';
 
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const LETTERS_PER_OCTAVE = 7;
@@ -62,10 +63,6 @@ function soundsOf(written: WrittenNote): PlannedSound[] {
     drum,
   }));
   return [...pitches, ...drums];
-}
-
-function barLengthOf(meter: ScoreMeter): Fraction {
-  return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
 }
 
 // A pickup is the end of a bar, so its first note starts that far before the bar's end.

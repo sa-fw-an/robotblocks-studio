@@ -176,10 +176,12 @@
   object-fit: contain;
 }
 
-/* Right to left, the workspace and the palette blocks are mirrored: shapes, places and slots.
+/* Right to left, the workspace, its grid, the palette blocks and the trash pictures are mirrored: shapes, places and slots.
    Their words are flipped back, so they still read. The drag ghost mirrors itself in drag-ghost.tsx. */
 [dir='rtl'] .rbs-surface,
+[dir='rtl'] .rbs-workspace-grid,
 [dir='rtl'] .rbs-palette-block,
+[dir='rtl'] .rbs-trash-picture .rbs-palette-frame,
 [dir='rtl'] .rbs-block .rbs-block-label,
 [dir='rtl'] .rbs-block .rbs-slot-name,
 [dir='rtl'] .rbs-block .rbs-failure,

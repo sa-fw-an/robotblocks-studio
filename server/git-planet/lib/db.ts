@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { SQLOutputValue } from 'node:sqlite';
-import { ACCOUNT_TABLES, PROJECT_TABLES, SEARCH_INDEX } from './db-tables.ts';
+import { ACCOUNT_TABLES, DELETED_NAMES_TABLE, PROJECT_TABLES, SEARCH_INDEX } from './db-tables.ts';
 
 const DEFAULT_PATH = 'data/projects.sqlite';
 const IN_MEMORY = ':memory:';
@@ -17,10 +17,9 @@ export function openDatabase(path: string): DatabaseSync {
   db.exec('PRAGMA foreign_keys = ON');
   db.exec('PRAGMA journal_mode = WAL');
   db.exec('PRAGMA busy_timeout = 5000');
-  // INSERT OR REPLACE deletes the old row first; this lets that delete reach the search index too.
-  db.exec('PRAGMA recursive_triggers = ON');
   db.exec(PROJECT_TABLES);
   db.exec(ACCOUNT_TABLES);
+  db.exec(DELETED_NAMES_TABLE);
   db.exec(SEARCH_INDEX);
   return db;
 }

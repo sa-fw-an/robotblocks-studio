@@ -127,6 +127,9 @@ function useRailLink(
   const showPalettes = link?.showPalettes;
   const jump = link?.jump;
   useEffect(() => {
+    if (link !== undefined) editor.elements.openPalettes = link.openPalettes;
+  }, [link, editor]);
+  useEffect(() => {
     showPalettes?.(editor.palettes);
   }, [showPalettes, editor]);
   useEffect(() => {

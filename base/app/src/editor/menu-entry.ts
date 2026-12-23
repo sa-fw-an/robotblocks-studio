@@ -6,8 +6,6 @@ export type MenuFor = {
   editor: BlockEditor;
   block: BlockId;
   world: Position;
-  // Shows the palette bar, which may be hidden or, on a phone, a closed drawer.
-  openPalettes: () => void;
 };
 
 /** One item the block menu or the workspace menu can show. */

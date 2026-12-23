@@ -7,6 +7,7 @@
     "tapToTurnOn": "Touche pour activer le son",
     "pausedByDevice": "Le son a été mis en pause. Touche pour le réactiver."
   },
+  "notLoaded": "Impossible de charger certains sons.",
   "picker": {
     "label": "Instrument",
     "families": "Type d'instrument",

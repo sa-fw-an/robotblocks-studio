@@ -21,3 +21,9 @@ export function makeHugeLookingBackup(): Uint8Array {
   for (let i = 0; i < 5; i++) entries[`projects/p${i}.rbs`] = [strToU8('{}'), { level: 0 }];
   return claimEverySize(zipSync(entries), 110 * MEGABYTE);
 }
+
+/** A small save file whose project claims to unpack to 30 MB. */
+export function makeHugeLookingSaveFile(): Uint8Array {
+  const zip = zipSync({ 'project.json': [strToU8('{}'), { level: 0 }] });
+  return claimEverySize(zip, 30 * MEGABYTE);
+}

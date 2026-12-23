@@ -366,6 +366,7 @@
       "closeQuestion": "إغلاق {tool} بدون إنشاء كتل؟",
       "closeYes": "إغلاق",
       "closeNo": "إبقاؤها مفتوحة",
+      "moveQuestion": "نقل {tool} بدون إنشاء كتل؟ سيضيع عملك فيها.",
       "minimize": "تصغير",
       "backToWindow": "العودة إلى النافذة",
       "minimizeStage": "صغّر المسرح",

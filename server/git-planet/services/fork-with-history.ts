@@ -5,13 +5,13 @@ import { join } from 'node:path';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { runGit } from '../lib/run-git.ts';
 import { makeForkMeta, shortName } from './fork-repo.ts';
+import { orUndoRepo } from './undo-new-repo.ts';
 
 const BOT = { name: 'Planet Bot', email: 'planet-bot@users.noreply.github.com' };
 
 /** What a fork with history gives back: its repo, its save and its description. */
 export type ForkWithHistory = {
   repoName: string;
-  success: boolean;
   projectData: unknown;
   description: string;
 };
@@ -42,21 +42,28 @@ export async function forkWithHistory(
   projectName: string,
 ): Promise<ForkWithHistory> {
   const host = getGitHost();
-  const repoName = `${shortName(originalRepo)}-fork-${randomUUID()}`;
+  // A deleted project fails here with a 404; cloning would only say that git failed.
+  await host.getBranchSha(originalRepo, 'main');
+  const newName = `${shortName(originalRepo)}-fork-${randomUUID()}`;
   const folder = mkdtempSync(join(tmpdir(), 'planet-fork-'));
   try {
     // Every project repo is public, so cloning needs no token.
     await runGit(['clone', '--', host.cloneUrl(originalRepo), folder]);
-    await host.createRepo(repoName, `Fork with history of ${originalRepo}`);
-    const oldMeta = readJsonFile(join(folder, 'metaData.json'), { theme: 'default' });
-    const meta = makeForkMeta(host.repoUrl(originalRepo), oldMeta, projectName);
-    await commitNewMeta(folder, meta);
-    const push = await host.pushAccess(repoName);
-    await runGit(['-C', folder, 'push', '--', push.url, 'HEAD:main'], push.env);
-    host.noteSize(repoName);
-    const projectData = readJsonFile(join(folder, 'projectData.json'), {});
-    const description = await host.getDescription(originalRepo);
-    return { repoName, success: true, projectData, description };
+    const { name: repoName } = await host.createRepo(
+      newName,
+      `Fork with history of ${originalRepo}`,
+    );
+    return await orUndoRepo(repoName, async () => {
+      const oldMeta = readJsonFile(join(folder, 'metaData.json'), { theme: 'default' });
+      const meta = makeForkMeta(host.repoUrl(originalRepo), oldMeta, projectName);
+      await commitNewMeta(folder, meta);
+      const push = await host.pushAccess(repoName);
+      await runGit(['-C', folder, 'push', '--', push.url, 'HEAD:main'], push.env);
+      host.noteSize(repoName);
+      const projectData = readJsonFile(join(folder, 'projectData.json'), {});
+      const description = await host.getDescription(originalRepo);
+      return { repoName, projectData, description };
+    });
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

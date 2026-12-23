@@ -22,8 +22,9 @@ export function usePhoneView(isDragging: boolean) {
     setIsPaletteOpen(!isPaletteOpen);
   }
 
-  // For the workspace menu's search, whose box is in the drawer.
+  // For the workspace menu's search, whose box is in the drawer, and for a plugin that shows a palette.
   function openPalettes(): void {
+    setView('blocks');
     setIsPaletteOpen(true);
   }
 

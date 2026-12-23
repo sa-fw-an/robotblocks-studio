@@ -53,4 +53,10 @@
 
 .rbs-splash p {
   margin: 0;
+  text-align: center;
+}
+
+/* The Reload button, shown only when the app can't start. */
+.rbs-splash button {
+  font: inherit;
 }

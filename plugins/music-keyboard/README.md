@@ -38,7 +38,8 @@ keys from C4 to C5.
   one beat (`key-button.tsx`, `key-row.tsx`).
 - **Add a rest**, or the computer key left of the bottom row (Z), adds a quarter rest after the notes.
 - **Connect MIDI** shows only where the browser has Web MIDI (not Safari or iPad), and asks for it
-  only when pressed. MIDI note 60 is C4. A refusal or no device says "No MIDI keyboard found".
+  only when pressed. MIDI note 60 is C4. A refusal or no device says "No MIDI keyboard found"; plug one
+  in and press it again. Once connected, it connects by itself when the tool is drawn again, as after an undo.
 - A key sounds while it is held, on the mouth's instrument, in equal temperament from A4 = 440 Hz
   (the `sound` service's `holdNow`, then `releaseNow` when it is let go; each key has its own
   channel, so a chord's other keys sound on). A drum key hits its drum, which plays to its end.

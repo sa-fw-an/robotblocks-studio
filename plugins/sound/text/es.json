@@ -7,6 +7,7 @@
     "tapToTurnOn": "Toca para encender el sonido",
     "pausedByDevice": "El sonido se pausó. Toca para volver a encenderlo."
   },
+  "notLoaded": "No se pudieron cargar algunos sonidos.",
   "picker": {
     "label": "Instrumento",
     "families": "Tipo de instrumento",

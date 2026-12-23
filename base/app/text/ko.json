@@ -511,6 +511,7 @@
       "closeQuestion": "블록을 만들지 않고 {tool}을(를) 닫을까요?",
       "closeYes": "닫기",
       "closeNo": "열어 두기",
+      "moveQuestion": "블록을 만들지 않고 {tool}을(를) 옮길까요? 하던 작업이 사라져요.",
       "minimize": "최소화",
       "backToWindow": "창으로 돌아가기",
       "minimizeStage": "무대 최소화",

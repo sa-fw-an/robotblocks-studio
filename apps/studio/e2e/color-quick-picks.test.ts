@@ -28,7 +28,9 @@ test('each named colour is at least 44 px on a phone', async ({ page }) => {
   await page.setViewportSize(PHONE);
   const namedColors = await openNamedColors(page);
 
-  for (const button of await namedColors.getByRole('button').all()) {
+  const buttons = namedColors.getByRole('button');
+  await expect(buttons.first()).toBeVisible();
+  for (const button of await buttons.all()) {
     const box = await button.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(TOUCH_TARGET_PX);
     expect(box?.height).toBeGreaterThanOrEqual(TOUCH_TARGET_PX);

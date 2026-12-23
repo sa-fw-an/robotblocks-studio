@@ -48,6 +48,7 @@ import type { LanguageWords } from './language-words';
 import { OFFERED_LANGUAGES } from './offered-languages';
 import { makeOtherTabWarning } from './other-tab-warning';
 import { makePluginOffer } from './plugin-offer';
+import { CATALOG_INFOS } from './PluginsSettings';
 import { makePluginSet } from './plugin-set';
 import type { PluginSet, PluginSetView } from './plugin-set';
 import { withPresetUnderneath } from './settings-with-preset';
@@ -86,7 +87,10 @@ function firstBlocksFor({ base, preset }: PluginSetView) {
 async function startStorage(
   base: Base,
   opened: Opened,
-  parts: Pick<AppParts, 'source' | 'otherTab'> & { setNow: () => PluginSetView },
+  parts: Pick<AppParts, 'source' | 'otherTab'> & {
+    setNow: () => PluginSetView;
+    notify: AppParts['waitingNotifications']['notify'];
+  },
 ) {
   const storage = startProjectStorage({
     database: opened.database,
@@ -101,7 +105,11 @@ async function startStorage(
     replaceKeepers: () => listReplaceKeepers(parts.setNow().base.kernel.registry),
     firstBlocks: () => firstBlocksFor(parts.setNow()),
   });
-  await storage.openLastProject(readProjectInAddress());
+  const problem = await storage.openLastProject(readProjectInAddress());
+  // The words are still loading, so this holds the text key until they arrive.
+  if (problem !== undefined) {
+    parts.notify({ kind: 'warning', words: `storage.fileProblems.${problem}` });
+  }
   base.setStorage({
     saveFile: () => storage.saveFile(),
     readFile: (bytes) => storage.readFile(bytes),
@@ -122,7 +130,7 @@ function startPluginSet(
     first,
     userSettings: storedSettings,
     // The rebuild stops the run itself; waiting changes are saved first.
-    beforeRebuild: () => storage.flush(),
+    beforeRebuild: () => storage.saveInBackground(),
     afterRebuild: () => {
       // A project nobody has changed yet starts again with blocks that suit the new set.
       void storage.giveFirstBlocks();
@@ -155,6 +163,7 @@ async function startParts(
   early: EarlyParts,
 ): Promise<AppParts> {
   const { storedValues, languageWords, people, ...shared } = early;
+  const { notify } = early.waitingNotifications;
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
   const otherTab = makeOtherTabWarning();
@@ -164,7 +173,7 @@ async function startParts(
   // Storage starts before the plugin set, so until then the first set is the one in use.
   const late: { pluginSet?: PluginSet } = {};
   const setNow = () => late.pluginSet?.read() ?? first;
-  const storage = await startStorage(base, opened, { source, otherTab, setNow });
+  const storage = await startStorage(base, opened, { source, otherTab, setNow, notify });
   const storedSettings = keepUserSettings(storage.appStorage, storedValues);
   const pluginSet = startPluginSet(first, storage, storedSettings);
   late.pluginSet = pluginSet;
@@ -256,8 +265,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const storedValues = await readUserSettings(database);
   const choice = readPresetChoice(storedValues);
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(storedValues));
-  const infos = catalog.map((entry) => entry.info);
-  const first = { preset, changes: keepPluginsOff(infos, preset, choice.changes) };
+  const first = { preset, changes: keepPluginsOff(CATALOG_INFOS, preset, choice.changes) };
   // Made before the base, so plugins can speak, notify and open tools from their start.
   const announcer = makeAnnouncer();
   const notifications = makeNotificationStore(announcer);

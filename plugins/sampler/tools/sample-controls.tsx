@@ -62,6 +62,8 @@ export function FileField(props: ControlProps): ReactNode {
           accept="audio/*"
           onChange={(event) => {
             const file = event.target.files?.[0];
+            // An emptied field lets the same file be picked again.
+            event.target.value = '';
             if (file === undefined) return;
             setIsRefused(false);
             // The store refuses big or unusual files; the user is told and can pick another.

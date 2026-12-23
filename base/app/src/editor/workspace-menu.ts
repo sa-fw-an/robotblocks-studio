@@ -1,4 +1,3 @@
-import { flushSync } from 'react-dom';
 import { pasteClipboard } from './block-actions';
 import type { BlockEditor } from './block-editor';
 import { makeCollapseAllStep, makeExpandAllStep } from './collapse-steps';
@@ -25,9 +24,7 @@ function startSelecting({ editor }: MenuFor): void {
   editor.workspace.setState({ isSelecting: true });
 }
 
-// The palettes are drawn at once, so their search box is there to take the focus.
-function searchBlocks({ editor, openPalettes }: MenuFor): void {
-  flushSync(openPalettes);
+function searchBlocks({ editor }: MenuFor): void {
   focusSearch(editor);
 }
 

@@ -63,11 +63,14 @@ export type BlockEditorParts = {
   readAsset: AssetsApi['read'];
 };
 
-// The page elements the drag needs to hit-test. The components fill these in when they mount.
+// The page elements the drag needs to hit-test, and the window's way to show the palettes.
+// The components fill these in when they mount.
 type EditorElements = {
   workspace: HTMLElement | null;
   palette: HTMLElement | null;
   trashButton: HTMLElement | null;
+  // Shows the palette bar, which may be hidden or, on a phone, a closed drawer.
+  openPalettes: () => void;
 };
 
 /** One block editor: its parts, its state, and its words and layouts. Mount it with `Workspace` and `PaletteBar`. */
@@ -138,6 +141,6 @@ export function makeBlockEditor(parts: BlockEditorParts, state: EditorState): Bl
     findLook,
     ...makeLayouts(parts, findLook),
     thumbnails: makeThumbnails(parts.readAsset),
-    elements: { workspace: null, palette: null, trashButton: null },
+    elements: { workspace: null, palette: null, trashButton: null, openPalettes: () => undefined },
   };
 }

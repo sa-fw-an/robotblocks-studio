@@ -33,8 +33,9 @@
 
   .rbs-window[data-phone-view] .rbs-dialog-header {
     padding-top: max(0.75rem, env(safe-area-inset-top));
-    padding-right: max(0.75rem, env(safe-area-inset-right));
-    padding-left: max(1.25rem, env(safe-area-inset-left));
+    /* The title starts at the left or the right with the language, so each end stays clear of the notch on both sides. */
+    padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right))
+      max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 }
 

@@ -8,8 +8,8 @@ import { TAIL_SECONDS } from './sound-pieces';
 
 const MILLISECONDS = 1000;
 
-/** Where the recording is. It waits while Play gets ready, so the file starts with the first sound. */
-type Phase = 'idle' | 'waiting' | 'recording';
+/** Where the recording is. The listener opens, then waits while Play gets ready, so the file starts with the first sound. */
+type Phase = 'idle' | 'opening' | 'waiting' | 'recording';
 
 type LiveRecording = {
   phase: Phase;
@@ -71,6 +71,12 @@ function startListening(api: PluginApi): void {
   api.announce('live.started');
 }
 
+// A finished listener still holds every sample it heard, about 10 MB a minute.
+function letGo(recording: LiveRecording): void {
+  recording.listener = undefined;
+  recording.captured = undefined;
+}
+
 /** Stops the run and the recording, and saves the file. Does nothing while nothing records. */
 export function stopRecording(api: PluginApi): void {
   const recording = find(api);
@@ -81,6 +87,7 @@ export function stopRecording(api: PluginApi): void {
   api.tools.stop();
   const wav = recording.listener?.finish();
   recording.captured?.release();
+  letGo(recording);
   if (wav !== undefined) save(api, wav);
 }
 
@@ -92,12 +99,21 @@ export async function recordLive(api: PluginApi): Promise<void> {
     return;
   }
   const recording = find(api);
-  recording.listener = await openListener();
+  // The phase changes first, so a second press opens no second listener.
+  setPhase(api, 'opening');
+  const listener = await openListener().catch(() => undefined);
+  if (listener === undefined) {
+    setPhase(api, 'idle');
+    api.notify('live.cannotRecord', { kind: 'warning' });
+    return;
+  }
+  recording.listener = listener;
   setPhase(api, 'waiting');
   const hasPlayStack = await api.tools.play();
   // The run's start moves the phase on, so still waiting means that nothing started.
   if (recording.phase !== 'waiting') return;
-  recording.listener.finish();
+  listener.finish();
+  letGo(recording);
   setPhase(api, 'idle');
   if (!hasPlayStack) api.notify('live.nothingPlays', { kind: 'warning' });
 }

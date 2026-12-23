@@ -1,11 +1,12 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import action from '../blocks/action';
 import calc from '../blocks/calc';
 import doBlock from '../blocks/do';
 import input from '../blocks/input';
 import returnBlock from '../blocks/return';
 import start from '../blocks/start';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 
 const JUMP_ACTION = { id: 'a1', slots: { name: 'jump' } };
 

@@ -116,10 +116,12 @@ function ProjectLine({ planet, id }: { planet: Planet; id: string }): ReactNode 
     <div className="planet-menu-head" id={id}>
       <span className="planet-dot is-on" aria-hidden="true" />
       <div>
-        <strong>{find('tracked').replace('{title}', tracked.title)}</strong>
+        <strong>{find('tracked').replace('{title}', () => tracked.title)}</strong>
         <span>{find(isWaiting(tracked) ? 'waiting' : 'trackedHint')}</span>
         {credit !== null && (
-          <span>{planet.api.text.find('card.remixedFrom').replace('{title}', credit.title)}</span>
+          <span>
+            {planet.api.text.find('card.remixedFrom').replace('{title}', () => credit.title)}
+          </span>
         )}
       </div>
     </div>

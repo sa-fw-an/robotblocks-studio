@@ -161,8 +161,10 @@ test('work saved with an edit step is one undo step with it', async () => {
 test('saves with edit steps close together, like a drag, are one undo step', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
+  const pageTime = vi.spyOn(performance, 'now').mockReturnValue(0);
 
   fireEvent.click(screen.getByRole('button', { name: NET_WORDS.make }));
+  pageTime.mockReturnValue(100);
   fireEvent.click(screen.getByRole('button', { name: NET_WORDS.make }));
   expect(shown.project.read().stacks).toHaveLength(2);
   await changeProject(() => {

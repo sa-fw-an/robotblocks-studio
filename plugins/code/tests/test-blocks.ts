@@ -1,6 +1,6 @@
 import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { BlockDefinition, SlotDefinitions } from '@rbs/plugin-api';
+import { makePlugin } from '../../../base/kernel/tests/test-plugins';
 import { codeShapesOf } from '../code-shapes';
 import type { CodeShapes } from '../code-shapes';
 
@@ -100,10 +100,9 @@ const MUSIC: BlockDefinition[] = [
 const OWNERS: Record<string, BlockDefinition[]> = { logic: LOGIC, turtle: TURTLE, music: MUSIC };
 
 /** Stand-in plugins that add the test blocks, to start the Code tool beside. */
-export const TEST_PLUGINS: CatalogEntry[] = Object.entries(OWNERS).map(([name, blocks]) => ({
-  info: { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '', needs: [] },
-  load: () => Promise.resolve({ blocks }),
-}));
+export const TEST_PLUGINS: CatalogEntry[] = Object.entries(OWNERS).map(([name, blocks]) =>
+  makePlugin(name, { contents: { blocks } }),
+);
 
 /** The code shapes of these blocks, by full name, as the Code tool makes them from `api.blocks`. */
 export function shapesOf(definitions: ReadonlyMap<string, BlockDefinition>): CodeShapes {

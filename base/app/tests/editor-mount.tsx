@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import type { Highlight } from '@rbs/engine';
 import type { BlockId, PlainValue, Project, ProjectAsset, SentMessage } from '@rbs/plugin-api';
@@ -200,4 +200,12 @@ export function findBlock(name: string): HTMLElement {
   const found = items.find((item) => blockNameOf(item) === name);
   if (found === undefined) throw new Error(`No block is named ${name}`);
   return found;
+}
+
+/** Messages, project changes and announcements arrive a moment after what caused them. This waits for them. */
+export async function settle(): Promise<void> {
+  await act(async () => {
+    await Promise.resolve();
+    await Promise.resolve();
+  });
 }

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import asThread from '../blocks/as-thread';
 import nameBlock from '../blocks/name';
 import setThreadColor from '../blocks/set-thread-color';
@@ -8,7 +9,7 @@ import threadHeading from '../blocks/thread-heading';
 import threadHeap from '../blocks/thread-heap';
 import threadX from '../blocks/thread-x';
 import threadY from '../blocks/thread-y';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 
 function worldWithMyrtle() {
   const world = makeFakeWorld(['Yertle', 'Myrtle']);

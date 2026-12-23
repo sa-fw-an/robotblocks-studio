@@ -56,7 +56,7 @@ export function importInto(base: TestBase, fileName: string, bytes: Uint8Array):
   if ('problem' in read) throw new Error(`The file was not read: ${read.problem}`);
   const song = read.songs[0]?.song;
   if (song === undefined) throw new Error('The file has no song');
-  addParts(api, songParts(api, song));
+  addParts(api, songParts(api, song) ?? []);
 }
 
 /** A list field of a message's data, or an empty list. */

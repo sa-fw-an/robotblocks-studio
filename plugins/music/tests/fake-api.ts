@@ -1,5 +1,6 @@
 import { makeApiStandIns } from '@rbs/kernel';
-import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeNoteHearers } from '../note-hearers';
 import type { NoteHearers } from '../note-hearers';
 import { makeFakeSound } from './fake-world';
@@ -8,22 +9,6 @@ import type { FakeSound } from './fake-world';
 /** The clock reads 10 s and the offset is 4 s, so "now" is run time 6. */
 const CLOCK_NOW = 10;
 const OFFSET = 4;
-
-// An empty project, with no saved settings: a test sets what it needs through `setup.settings`.
-const EMPTY_PROJECT: Project = {
-  format: 1,
-  id: '',
-  title: '',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
 
 type FakeApiSetup = {
   settings?: Record<string, PlainValue>;

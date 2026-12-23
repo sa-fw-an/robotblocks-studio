@@ -1,8 +1,13 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { makeProject } from './make-project';
 import { showCode } from './show-code';
+
+// New ids get no random letters here, so the tests know them.
+beforeEach(() => {
+  vi.spyOn(crypto, 'getRandomValues').mockReturnValue(new Uint8Array());
+});
 
 afterEach(cleanup);
 
@@ -121,4 +126,13 @@ test('Replace the blocks anyway matches stack2 to the second stack the code was 
   fireEvent.click(screen.getByRole('button', { name: 'Replace the blocks anyway' }));
 
   expect(record.applied[0]?.focus).toEqual(['code1', 'b2']);
+});
+
+test('while editing, the menu has no Load an example, which would throw the typed code away', async () => {
+  await editCode('async function a(mouse) {\n}');
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+
+  expect(screen.getByRole('menuitem', { name: 'Copy code' })).toBeTruthy();
+  expect(screen.queryByRole('menuitem', { name: 'Load an example' })).toBeNull();
 });

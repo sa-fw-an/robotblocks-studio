@@ -31,9 +31,13 @@ export default definePlugin({
     // Play is the click that may ask for the microphone; a headless run never asks.
     async prepare(api, run) {
       if (run.isHeadless || !usesMic(api)) return;
-      openMic = api.services.get<SoundMicService>('sound.mic');
-      const isOpen = await openMic.open();
-      if (!isOpen) api.announce('refused');
+      // Clicking a stack can start a run while Play still asks, without a Stop between them.
+      letGo();
+      const mic = api.services.get<SoundMicService>('sound.mic');
+      openMic = mic;
+      const isOpen = await mic.open();
+      // After Stop, the answer no longer matters.
+      if (!isOpen && openMic === mic) api.announce('refused');
     },
     stopped: letGo,
   },
