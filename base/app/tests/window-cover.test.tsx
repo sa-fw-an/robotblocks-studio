@@ -78,6 +78,21 @@ for (const cover of COVERS) {
   });
 }
 
+// A box that Escape closes may be gone, and the focus with it, before the page hears the key.
+test('Escape that a part of the dialog already used leaves the dialog open', async () => {
+  await showWindow();
+  const dialog = openAbout();
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  const escape = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+  escape.preventDefault();
+
+  act(() => {
+    document.body.dispatchEvent(escape);
+  });
+
+  expect(dialog.isConnected).toBe(true);
+});
+
 test('a bookmark of Examples opens it over Home, and only Home is blocked', async () => {
   history.replaceState(null, '', '/#examples');
 
