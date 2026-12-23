@@ -81,6 +81,8 @@ export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
   const code = joinCode(lines);
   if (editFrom !== undefined) {
     const close = () => {
+      // New blocks can take the ids of the last run of edited code, so its lines no longer count.
+      setRunLines(new Map());
       setEditFrom(undefined);
     };
     const parts = { api, toolWindow, code, tops, output, run, close, lineOf, setRunLines };
