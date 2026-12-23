@@ -93,9 +93,8 @@ export function addBlock(builder: StepBuilder, id: BlockId, block: ProjectBlock)
 export function removeBlock(builder: StepBuilder, id: BlockId): void {
   const block = getBlock(builder, id);
   builder.changes.push({ kind: 'removeBlock', id, block });
-  builder.project.blocks = Object.fromEntries(
-    Object.entries(builder.project.blocks).filter(([otherId]) => otherId !== id),
-  );
+  // Taken out in place: a copy of the list for each block would make a big delete slow.
+  Reflect.deleteProperty(builder.project.blocks, id);
 }
 
 // A new stack goes at the end of the stack order unless a place is given.
