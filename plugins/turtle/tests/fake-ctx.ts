@@ -8,19 +8,12 @@ import type {
   PlainValue,
   PluginMemory,
   Project,
-  RunResult,
   Signal,
 } from '@rbs/plugin-api';
+import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 import type { MoveTiming } from '../../music/services';
 import { makeFakeStage } from './fake-stage';
 import type { FakeStage } from './fake-stage';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(readonly code: string) {
-    super(`ctx.fail('${code}')`);
-  }
-}
 
 /** The run, as all threads see it: one stage, one shared memory per plugin, when music says a move happens,
  * the project's turtle settings by name (a setting not there reads as its default), and the project. */
@@ -132,18 +125,7 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
   return Object.assign(thread, { ctx });
 }
 
-function isGenerator<Result>(result: RunResult<Result>): result is MayPause<Result> {
-  return typeof result === 'object' && result !== null && 'next' in result;
-}
-
 /** Runs one block to its end in this thread, as the engine would, and gives back its value or signal. */
 export function runBlock(block: BlockDefinition, thread: FakeThread, slots: AnySlotValues = {}) {
-  if (block.shape === 'start' || block.run === undefined)
-    throw new Error(`${block.name} has no run`);
-  const result: RunResult<unknown> = block.run(thread.ctx, slots);
-  if (!isGenerator(result)) return result;
-  for (;;) {
-    const step = result.next();
-    if (step.done === true) return step.value;
-  }
+  return runBlockToEnd(block, thread.ctx, slots);
 }

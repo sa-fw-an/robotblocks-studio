@@ -111,6 +111,8 @@ expect(result.errors).toMatchObject([{ data: { code: 'tooLong' } }]);
 
 Sometimes you need to test a block alone. Spread `makeCtxStandIns()` from `@rbs/kernel` and fill in only the parts of `ctx` your blocks use, as `plugins/stage/tests/fake-ctx.ts` does. The rest throw, so a test fails loudly if a block uses something new. `makeApiStandIns()` and `makeToolWindowStandIn()` do the same for an `api` and a tool window.
 
+`base/kernel/tests/run-block.ts` has `runBlockToEnd(block, ctx, slots)`, which runs one block as the engine would, and `FakeFailure`, for your fake `ctx.fail` to throw.
+
 ## Start one plugin alone
 
 A plugin's tests may not import another plugin, so a stand-in takes the place of each one yours needs. The helpers are in `base/kernel/tests/test-plugins.ts`:

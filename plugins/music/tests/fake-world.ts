@@ -14,15 +14,9 @@ import type {
   SettingDefinition,
   Signal,
 } from '@rbs/plugin-api';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import type { HitBooking, NoteBooking, SoundService } from '../../sound/services';
 import { makeNoteHearers } from '../note-hearers';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(readonly code: string) {
-    super(`ctx.fail('${code}')`);
-  }
-}
 
 /** What the blocks inside a mouth do, given the same ctx: usually running more blocks. */
 type MouthRun = (ctx: BlockCtx) => MayPause<Signal | undefined>;

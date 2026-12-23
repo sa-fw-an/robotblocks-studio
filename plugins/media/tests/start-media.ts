@@ -10,6 +10,7 @@ import type {
   Project,
   ProjectAsset,
 } from '@rbs/plugin-api';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import {
   makePlugin,
   makeServicePlugin,
@@ -21,13 +22,6 @@ import type { TurtleService } from '../../turtle/services';
 import contents from '../main';
 import memory from '../memory';
 import info from '../plugin';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(readonly code: string) {
-    super(`ctx.fail('${code}')`);
-  }
-}
 
 /** A picture asset the test project holds, and its bytes in this browser. */
 export const PICTURE: ProjectAsset = {

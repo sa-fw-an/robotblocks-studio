@@ -1,10 +1,11 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import nameBlock from '../blocks/name';
 import nthThread from '../blocks/nth-thread';
 import setName from '../blocks/set-name';
 import threadCount from '../blocks/thread-count';
 import threadExists from '../blocks/thread-exists';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 
 test("turtle name gives this turtle's start block name", () => {
   const world = makeFakeWorld(['Yertle', 'Myrtle']);
