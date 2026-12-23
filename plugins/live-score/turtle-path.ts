@@ -55,18 +55,53 @@ export function pathLinesOf(moves: readonly TurtleMoved[]): PathLine[] {
   return moves.flatMap((move) => pathLineOf(move) ?? []);
 }
 
-/** The square of the screen, as an SVG `viewBox`, that fits all these lines with a margin. The screen's y goes down, so y is turned over. */
-export function fitViewBox(lines: readonly PathLine[]): string {
-  const points = lines.flatMap((line) => line.points);
-  if (points.length === 0) return `0 0 ${String(SMALLEST_SIZE)} ${String(SMALLEST_SIZE)}`;
-  const xs = points.map((point) => point.x);
-  const ys = points.map((point) => -point.y);
-  const left = Math.min(...xs);
-  const top = Math.min(...ys);
-  const width = Math.max(...xs) - left;
-  const height = Math.max(...ys) - top;
-  const size = Math.max(width, height, SMALLEST_SIZE) * (1 + 2 * MARGIN_SHARE);
-  const boxLeft = left + width / 2 - size / 2;
-  const boxTop = top + height / 2 - size / 2;
+/** Lines as SVG path data: those the pen drew, and those the turtle went with its pen up. */
+export type PathText = { down: string; up: string };
+
+export const NO_PATH: PathText = { down: '', up: '' };
+
+// Stage y goes up and the screen's goes down, so each y is turned over.
+function lineText(line: PathLine): string {
+  return `M${line.points.map((point) => `${String(point.x)},${String(-point.y)}`).join('L')}`;
+}
+
+/** These lines drawn after a path already drawn. */
+export function addToPath(path: PathText, lines: readonly PathLine[]): PathText {
+  const textOf = (isPenDown: boolean) =>
+    lines
+      .filter((line) => line.isPenDown === isPenDown)
+      .map(lineText)
+      .join('');
+  return { down: path.down + textOf(true), up: path.up + textOf(false) };
+}
+
+/** The part of the stage a drawing covers. */
+export type DrawnArea = { left: number; right: number; bottom: number; top: number };
+
+export const NO_AREA: DrawnArea = {
+  left: Infinity,
+  right: -Infinity,
+  bottom: Infinity,
+  top: -Infinity,
+};
+
+/** An area grown to cover these lines too. */
+export function growArea(area: DrawnArea, lines: readonly PathLine[]): DrawnArea {
+  const grown = { ...area };
+  for (const { x, y } of lines.flatMap((line) => line.points)) {
+    grown.left = Math.min(grown.left, x);
+    grown.right = Math.max(grown.right, x);
+    grown.bottom = Math.min(grown.bottom, y);
+    grown.top = Math.max(grown.top, y);
+  }
+  return grown;
+}
+
+/** The square of the screen, as an SVG `viewBox`, that fits this area with a margin. The screen's y goes down, so y is turned over. */
+export function fitViewBox({ left, right, bottom, top }: DrawnArea): string {
+  if (left > right) return `0 0 ${String(SMALLEST_SIZE)} ${String(SMALLEST_SIZE)}`;
+  const size = Math.max(right - left, top - bottom, SMALLEST_SIZE) * (1 + 2 * MARGIN_SHARE);
+  const boxLeft = (left + right) / 2 - size / 2;
+  const boxTop = -(top + bottom) / 2 - size / 2;
   return [boxLeft, boxTop, size, size].map(String).join(' ');
 }

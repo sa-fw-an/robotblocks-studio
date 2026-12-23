@@ -2,19 +2,26 @@ import {
   divideFractions,
   fractionToNumber,
   makeFraction,
+  multiplyFractions,
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
+import type { ScoreMeter } from '../score/services';
 
 /** How a thread counts bars: the whole notes played where its meter began, that bar's number, and how long a bar is. */
 export type BarCount = { from: Fraction; firstBar: number; barLength: Fraction };
 
-// A thread starts in 4/4, so one bar is one whole note.
+// A thread not heard starting is taken to be in 4/4, so one bar is one whole note.
 export const FIRST_BAR_COUNT: BarCount = {
   from: makeFraction(0, 1),
   firstBar: 1,
   barLength: makeFraction(1, 1),
 };
+
+/** How long one bar of a meter is, in whole notes. */
+export function barLengthOf(meter: ScoreMeter): Fraction {
+  return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
+}
 
 function barsSince(count: BarCount, wholeNotesPlayed: Fraction): Fraction {
   return divideFractions(subtractFractions(wholeNotesPlayed, count.from), count.barLength);

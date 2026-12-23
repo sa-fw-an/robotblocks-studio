@@ -23,6 +23,8 @@ Adds two ways to make a video. They do different jobs, and their names say which
   file one second at a time, just before that second's frames, so the sound is never copied whole
   a second time and neither track waits long in memory for the other. Without the sound plugin,
   the video is silent.
+- While the frames are made, a bar shows how much is done, with **Cancel**, which stops at the next
+  frame and saves nothing.
 - A 1.5 s tail keeps the last picture on screen while the last notes fade out.
 - A video is cut at 10 minutes on computers and 3 minutes on phones and tablets (a finger as the
   main pointer), because the whole video is held in memory. A `forever` program is cut there too.

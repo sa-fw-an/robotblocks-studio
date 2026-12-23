@@ -19,7 +19,6 @@ const FIFTHS_PER_SHARP = 7;
 const MOST_SIGNS = 7;
 // Twelve fifths go round the circle back to the same pitch.
 const FIFTHS_IN_CIRCLE = 12;
-const MINOR_FIFTHS = -3;
 // Music's modes with a minor third but no major one, whose names don't say minor: ethiopian and geez are the
 // natural minor, minyo the minor pentatonic. They are written in their minor key, as music spells them.
 const MINOR_MODES_NAMED_OTHERWISE = [
@@ -41,11 +40,18 @@ function tonicAtFifths(tonicFifths: number): ScoreKey['tonic'] {
   };
 }
 
-/** The key signature of a key, like `Bb` and `major`. A mode sheet music has no name for takes the signature of its major or minor key. */
+// The nine modes above have a name in every sheet music format; any other is written as minor or major.
+function writtenMode(mode: string): string {
+  if (MODE_FIFTHS[mode] !== undefined) return mode;
+  const isMinor = mode.includes('minor') || MINOR_MODES_NAMED_OTHERWISE.includes(mode);
+  return isMinor ? 'minor' : 'major';
+}
+
+/** The key signature of a key, like `Bb` and `major`. A mode sheet music has no name for is written as its major or minor key. */
 export function keySignature(tonicName: string, modeName: string): ScoreKey {
   const tonic = readPitchName(`${tonicName} 4`) ?? { step: 'C', alter: 0, octave: 4 };
-  const mode = MINOR_MODES_NAMED_OTHERWISE.includes(modeName) ? 'minor' : modeName;
-  const modeFifths = MODE_FIFTHS[mode] ?? (mode.includes('minor') ? MINOR_FIFTHS : 0);
+  const mode = writtenMode(modeName);
+  const modeFifths = MODE_FIFTHS[mode] ?? 0;
   const tonicFifths = (LETTER_FIFTHS[tonic.step] ?? 0) + FIFTHS_PER_SHARP * tonic.alter;
   const fifths = tonicFifths + modeFifths;
   if (Math.abs(fifths) <= MOST_SIGNS) {

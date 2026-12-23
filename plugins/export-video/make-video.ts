@@ -26,8 +26,8 @@ function makeVideoCanvas() {
   return { canvas, context };
 }
 
-/** Makes an MP4 video of one headless render: the stage as live play shows it, 30 times a second, with the sound if there is any. */
-export async function makeVideo(ctx: ExportCtx): Promise<Uint8Array> {
+/** Makes an MP4 video of one headless render: the stage as live play shows it, 30 times a second, with the sound if there is any. Gives back `undefined` when the user cancels. */
+export async function makeVideo(ctx: ExportCtx): Promise<Uint8Array | undefined> {
   const { canEncode } = await import('mediabunny');
   if (!(await canEncode('avc'))) {
     ctx.api.announce('cannotEncode', 'assertive');
@@ -44,5 +44,5 @@ export async function makeVideo(ctx: ExportCtx): Promise<Uint8Array> {
     width: VIDEO_WIDTH,
     height: VIDEO_HEIGHT,
   });
-  return writeMp4({ canvas, film, seconds, sound });
+  return writeMp4(ctx, { canvas, film, seconds, sound });
 }
