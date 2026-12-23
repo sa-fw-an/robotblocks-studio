@@ -64,6 +64,7 @@
     "notPitch": "'{value}' abụghị pitch. Nwaa aha na octave, dị ka sol 4 ma ọ bụ G4.",
     "notInstrument": "'{value}' abụghị ngwa egwu.",
     "noAction": "Enweghị edinam a na-akpọ '{name}'.",
+    "needsTwoPitches": "Tinye pitch abụọ n'ime, iji tụọ site na nke mbụ ruo nke abụọ.",
     "notTemperament": "'{value}' abụghị agwa ngọngọ a nwere ike iji. Nke gị chọrọ oke dị ka 1/1 9/8 5/4 n'ntọala agwa nke gị.",
     "notChoice": "'{value}' abụghị otu n'ime nhọrọ ngọngọ a.",
     "needsStage": "Ngọngọ a chọrọ ngwa mgbakwunye Ogbo. Gbanye ya na Ntọala."
@@ -302,6 +303,14 @@
       "action": "edinam"
     },
     "help": "Ogologo oge ndetu nke edinam ahụ na-ewe, na ndetu zuru oke, a gụrụ n’akpọghị ha: ndetu 1/4 na ndetu 1/8 na-enye 3/8."
+  },
+  "note-count-inside": {
+    "label": "ọnụ ọgụgụ ndetu dị n'ime",
+    "help": "Ndetu ole blọk ndị dị n'ime na-akpọ, a gụrụ ha n’akpọghị ha. A na-agụkwa nkwụsị."
+  },
+  "note-values-sum-inside": {
+    "label": "nchikota uru ndetu dị n'ime",
+    "help": "Ogologo oge ndetu ndị dị n'ime na-ewe, na ndetu zuru oke, a gụrụ n’akpọghị ha: ndetu 1/4 na ndetu 1/8 na-enye 3/8."
   },
   "pitch": {
     "label": "pitch",
@@ -934,6 +943,14 @@
       "to": "ruo"
     },
     "help": "Nzọụkwụ usoro ụda ole ka ọ dị site na pitch mbụ ruo nke abụọ."
+  },
+  "measure-semitones-inside": {
+    "label": "ọkara ụda dị n'ime",
+    "help": "Ọkara ụda ole ka ọ dị site na pitch mbụ dị n'ime ruo nke abụọ. A naghị akpọ ihe ọ bụla dị n'ime."
+  },
+  "measure-scalar-inside": {
+    "label": "nzọụkwụ usoro ụda dị n'ime",
+    "help": "Nzọụkwụ usoro ụda ole ka ọ dị site na pitch mbụ dị n'ime ruo nke abụọ. A naghị akpọ ihe ọ bụla dị n'ime."
   },
   "temperament-length": {
     "label": "ogologo agwa",

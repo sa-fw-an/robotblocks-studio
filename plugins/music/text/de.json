@@ -65,6 +65,7 @@
     "notPitch": "'{value}' ist keine Tonhöhe. Versuch einen Namen und eine Oktave, wie sol 4 oder G4.",
     "notInstrument": "'{value}' ist kein Instrument.",
     "noAction": "Es gibt keine Aktion mit dem Namen '{name}'.",
+    "needsTwoPitches": "Leg zwei Tonhöhen hinein, um von der ersten bis zur zweiten zu messen.",
     "notTemperament": "'{value}' ist kein Temperament, das dieser Block benutzen kann. Ein eigenes braucht Verhältnisse wie 1/1 9/8 5/4 in der Einstellung für das eigene Temperament.",
     "notChoice": "'{value}' ist keine der Auswahlmöglichkeiten dieses Blocks.",
     "noChord": "Es gibt keinen Akkord namens '{name}'. Mach ihn zuerst mit Akkord definieren.",
@@ -304,6 +305,14 @@
       "action": "Aktion"
     },
     "help": "Wie lange die Noten der Aktion dauern, in ganzen Noten, gezählt, ohne sie zu spielen: eine 1/4- und eine 1/8-Note ergeben 3/8."
+  },
+  "note-count-inside": {
+    "label": "Notenzähler innen",
+    "help": "Wie viele Noten die Blöcke darin spielen, gezählt, ohne sie zu spielen. Pausen zählen mit."
+  },
+  "note-values-sum-inside": {
+    "label": "Summe der Notenwerte innen",
+    "help": "Wie lange die Noten darin dauern, in ganzen Noten, gezählt, ohne sie zu spielen: eine 1/4- und eine 1/8-Note ergeben 3/8."
   },
   "pitch": {
     "label": "Tonhöhe",
@@ -971,6 +980,14 @@
       "to": "bis"
     },
     "help": "Wie viele Tonleiterschritte es von der ersten Tonhöhe bis zur zweiten sind."
+  },
+  "measure-semitones-inside": {
+    "label": "Halbtöne innen",
+    "help": "Wie viele Halbtöne es von der ersten Tonhöhe darin bis zur zweiten sind. Nichts darin wird gespielt."
+  },
+  "measure-scalar-inside": {
+    "label": "Tonleiterschritte innen",
+    "help": "Wie viele Tonleiterschritte es von der ersten Tonhöhe darin bis zur zweiten sind. Nichts darin wird gespielt."
   },
   "temperament-length": {
     "label": "Temperamentlänge",

@@ -17,6 +17,8 @@ import notesPlayedBlock from './blocks/notes-played';
 import wholeNotesPlayedBlock from './blocks/whole-notes-played';
 import noteCountBlock from './blocks/note-count';
 import noteValuesSumBlock from './blocks/note-values-sum';
+import noteCountInsideBlock from './blocks/note-count-inside';
+import noteValuesSumInsideBlock from './blocks/note-values-sum-inside';
 import pitchBlock from './blocks/pitch';
 import pitchNumberBlock from './blocks/pitch-number';
 import hertzBlock from './blocks/hertz';
@@ -64,6 +66,8 @@ import intervalNameBlock from './blocks/interval-name';
 import currentIntervalBlock from './blocks/current-interval';
 import measureSemitonesBlock from './blocks/measure-semitones';
 import measureScalarBlock from './blocks/measure-scalar';
+import measureSemitonesInsideBlock from './blocks/measure-semitones-inside';
+import measureScalarInsideBlock from './blocks/measure-scalar-inside';
 import temperamentLengthBlock from './blocks/temperament-length';
 import setInstrumentBlock from './blocks/set-instrument';
 import vibratoBlock from './blocks/vibrato';
@@ -150,6 +154,8 @@ export default definePlugin({
     wholeNotesPlayedBlock,
     noteCountBlock,
     noteValuesSumBlock,
+    noteCountInsideBlock,
+    noteValuesSumInsideBlock,
     pitchBlock,
     fixedPitchBlock,
     pitchNumberBlock,
@@ -199,6 +205,8 @@ export default definePlugin({
     currentIntervalBlock,
     measureSemitonesBlock,
     measureScalarBlock,
+    measureSemitonesInsideBlock,
+    measureScalarInsideBlock,
     temperamentLengthBlock,
     setInstrumentBlock,
     fixedInstrumentBlock,

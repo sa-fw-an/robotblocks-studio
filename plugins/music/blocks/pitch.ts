@@ -1,7 +1,7 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { BlockCtx } from '@rbs/plugin-api';
 import { addHertz, addPitch } from '../add-pitch';
-import { PITCH_SLOT } from '../block-slots';
+import { PITCH_MEASURERS, PITCH_SLOT } from '../block-slots';
 import type { PitchValue } from '../pitch-names';
 import { tuningForBlock } from '../pitch-for-blocks';
 import { readPitch } from '../pitch-value';
@@ -48,7 +48,7 @@ export default defineBlock({
   },
   slots: { pitch: PITCH_SLOT },
   // Inside the drums plugin's `map-pitch-to-drum`, a pitch names what the drum plays for.
-  belongsInside: ['music.note', 'music.define-mode', 'drums.map-pitch-to-drum'],
+  belongsInside: ['music.note', 'music.define-mode', 'drums.map-pitch-to-drum', ...PITCH_MEASURERS],
   *run(ctx, { pitch }) {
     const read = readPitch(pitch);
     if (read === undefined) return ctx.fail('notPitch', { value: pitch });

@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { BlockCtx } from '@rbs/plugin-api';
+import { PITCH_MEASURERS } from '../block-slots';
 import musicMemory from '../memory';
 import { addPitchFromBlock, tuningForBlock } from '../pitch-for-blocks';
 import { semitoneOf } from '../pitch-hertz';
@@ -42,7 +43,7 @@ export default defineBlock({
     name: { type: 'dropdown', default: 'do', options: SOLFEGE },
     octave: { type: 'dropdown', default: 'current', options: Object.keys(OCTAVES_AWAY) },
   },
-  belongsInside: ['music.note'],
+  belongsInside: ['music.note', ...PITCH_MEASURERS],
   // A tune written this way keeps its shape from any first note: no octave numbers to work out.
   *run(ctx, { name, octave }) {
     const octavesAway = OCTAVES_AWAY[octave];

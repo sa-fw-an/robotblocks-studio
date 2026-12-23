@@ -65,6 +65,7 @@
     "notPitch": "'{value}' não é uma altura. Tente um nome e uma oitava, como sol 4 ou G4.",
     "notInstrument": "'{value}' não é um instrumento.",
     "noAction": "Não existe nenhuma ação chamada '{name}'.",
+    "needsTwoPitches": "Coloque duas alturas dentro, para medir da primeira até a segunda.",
     "notTemperament": "'{value}' não é um temperamento que este bloco possa usar. Um temperamento personalizado precisa de proporções como 1/1 9/8 5/4 na configuração de temperamento personalizado.",
     "notChoice": "'{value}' não é uma das opções deste bloco.",
     "noChord": "Não há nenhum acorde chamado '{name}'. Crie-o primeiro com definir acorde.",
@@ -304,6 +305,14 @@
       "action": "ação"
     },
     "help": "Quanto duram as notas da ação, em semibreves, contadas sem tocá-las: uma nota de 1/4 e uma de 1/8 dão 3/8."
+  },
+  "note-count-inside": {
+    "label": "contador de notas de dentro",
+    "help": "Quantas notas os blocos de dentro tocam, contadas sem tocá-las. As pausas também contam."
+  },
+  "note-values-sum-inside": {
+    "label": "soma dos valores das notas de dentro",
+    "help": "Quanto duram as notas de dentro, em semibreves, contadas sem tocá-las: uma nota de 1/4 e uma de 1/8 dão 3/8."
   },
   "pitch": {
     "label": "altura",
@@ -971,6 +980,14 @@
       "to": "até"
     },
     "help": "Quantos passos da escala há da primeira altura até a segunda."
+  },
+  "measure-semitones-inside": {
+    "label": "semitons dentro",
+    "help": "Quantos semitons há da primeira altura de dentro até a segunda. Nada de dentro é tocado."
+  },
+  "measure-scalar-inside": {
+    "label": "passos da escala dentro",
+    "help": "Quantos passos da escala há da primeira altura de dentro até a segunda. Nada de dentro é tocado."
   },
   "temperament-length": {
     "label": "comprimento do temperamento",

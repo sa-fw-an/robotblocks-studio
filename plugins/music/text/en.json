@@ -65,6 +65,7 @@
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
     "notInstrument": "'{value}' isn't an instrument.",
     "noAction": "There's no action called '{name}'.",
+    "needsTwoPitches": "Put two pitches inside, to measure from the first to the second.",
     "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
     "notChoice": "'{value}' isn't one of this block's choices.",
     "noChord": "There's no chord called '{name}'. Make it with define chord first.",
@@ -313,6 +314,14 @@
       "action": "action"
     },
     "help": "How long the notes of the action last, in whole notes, counted without playing them: a 1/4 and a 1/8 note give 3/8."
+  },
+  "note-count-inside": {
+    "label": "note count inside",
+    "help": "How many notes the blocks inside play, counted without playing them. Rests count too."
+  },
+  "note-values-sum-inside": {
+    "label": "sum note values inside",
+    "help": "How long the notes inside last, in whole notes, counted without playing them: a 1/4 and a 1/8 note give 3/8."
   },
   "pitch": {
     "label": "pitch",
@@ -1020,6 +1029,14 @@
       "to": "to"
     },
     "help": "How many steps of the scale it is from the first pitch to the second."
+  },
+  "measure-semitones-inside": {
+    "label": "semitones inside",
+    "help": "How many semitones it is from the first pitch inside to the second. Nothing inside is played."
+  },
+  "measure-scalar-inside": {
+    "label": "scale steps inside",
+    "help": "How many steps of the scale it is from the first pitch inside to the second. Nothing inside is played."
   },
   "temperament-length": {
     "label": "temperament length",

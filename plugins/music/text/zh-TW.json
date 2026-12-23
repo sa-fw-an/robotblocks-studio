@@ -65,6 +65,7 @@
     "notPitch": "「{value}」不是音高。試試名稱加八度，像是 sol 4 或 G4。",
     "notInstrument": "「{value}」不是樂器。",
     "noAction": "沒有叫做「{name}」的動作。",
+    "needsTwoPitches": "在裡面放兩個音高，才能從第一個量到第二個。",
     "notTemperament": "「{value}」不是這個積木能用的律制。自訂律制需要在自訂律制設定裡填上比率，像是 1/1 9/8 5/4。",
     "notChoice": "「{value}」不是這個積木的選項。",
     "noChord": "沒有叫「{name}」的和弦。請先用定義和弦做出來。",
@@ -304,6 +305,14 @@
       "action": "動作"
     },
     "help": "這個動作的音符一共持續多少個全音符，不演奏就算出來：一個 1/4 音符和一個 1/8 音符得 3/8。"
+  },
+  "note-count-inside": {
+    "label": "裡面的音符計數",
+    "help": "裡面的積木演奏幾個音符，不演奏就數出來。休止符也算。"
+  },
+  "note-values-sum-inside": {
+    "label": "裡面的音符時值總和",
+    "help": "裡面的音符一共持續多少個全音符，不演奏就算出來：一個 1/4 音符和一個 1/8 音符得 3/8。"
   },
   "pitch": {
     "label": "音高",
@@ -971,6 +980,14 @@
       "to": "到"
     },
     "help": "從第一個音高到第二個音高有幾個音階步。"
+  },
+  "measure-semitones-inside": {
+    "label": "裡面的半音數",
+    "help": "從裡面第一個音高到第二個音高有幾個半音。裡面的內容不會演奏。"
+  },
+  "measure-scalar-inside": {
+    "label": "裡面的音階步數",
+    "help": "從裡面第一個音高到第二個音高有幾個音階步。裡面的內容不會演奏。"
   },
   "temperament-length": {
     "label": "律制長度",

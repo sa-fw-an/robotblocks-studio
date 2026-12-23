@@ -65,6 +65,7 @@
     "notPitch": "'{value}' non è un'altezza. Prova un nome e un'ottava, come sol 4 o G4.",
     "notInstrument": "'{value}' non è uno strumento.",
     "noAction": "Non c'è nessuna azione chiamata '{name}'.",
+    "needsTwoPitches": "Metti due altezze all'interno, per misurare dalla prima alla seconda.",
     "notTemperament": "'{value}' non è un temperamento che questo blocco può usare. Uno personalizzato ha bisogno di rapporti come 1/1 9/8 5/4 nell'impostazione del temperamento personalizzato.",
     "notChoice": "'{value}' non è una delle scelte di questo blocco.",
     "noChord": "Non c'è nessun accordo chiamato '{name}'. Crealo prima con definisci accordo.",
@@ -304,6 +305,14 @@
       "action": "azione"
     },
     "help": "Quanto durano le note dell'azione, in semibrevi, contate senza suonarle: una nota da 1/4 e una da 1/8 danno 3/8."
+  },
+  "note-count-inside": {
+    "label": "contatore delle note all'interno",
+    "help": "Quante note suonano i blocchi all'interno, contate senza suonarle. Contano anche le pause."
+  },
+  "note-values-sum-inside": {
+    "label": "somma dei valori delle note all'interno",
+    "help": "Quanto durano le note all'interno, in semibrevi, contate senza suonarle: una nota da 1/4 e una da 1/8 danno 3/8."
   },
   "pitch": {
     "label": "altezza",
@@ -971,6 +980,14 @@
       "to": "a"
     },
     "help": "Quanti passi della scala ci sono dalla prima altezza alla seconda."
+  },
+  "measure-semitones-inside": {
+    "label": "semitoni all'interno",
+    "help": "Quanti semitoni ci sono dalla prima altezza all'interno alla seconda. Niente all'interno viene suonato."
+  },
+  "measure-scalar-inside": {
+    "label": "passi della scala all'interno",
+    "help": "Quanti passi della scala ci sono dalla prima altezza all'interno alla seconda. Niente all'interno viene suonato."
   },
   "temperament-length": {
     "label": "lunghezza del temperamento",
