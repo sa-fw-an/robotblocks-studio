@@ -29,7 +29,7 @@ import { BlockBubble, WorkspaceButtons } from './workspace-panels';
 import { OffScreenMarks } from './off-screen-marks';
 import { TrashPanel } from './trash-panel';
 import { SaveMyBlockForm } from './my-block-form';
-import { useAnnounceSelection } from './announce-selection';
+import { useAnnounceSelection, useDropHiddenSelection } from './announce-selection';
 import { SelectionBar } from './selection-bar';
 import { SelectionBoxView } from './selection-box';
 import { pressSelectionKey } from './selection-keys';
@@ -213,6 +213,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
 export function Workspace({ editor }: { editor: BlockEditor }) {
   useReportPlace(editor);
   useLetGoOfDrag(editor);
+  useDropHiddenSelection(editor);
   return (
     <ThumbnailsContext value={editor.thumbnails}>
       <WorkspaceArea editor={editor} />
