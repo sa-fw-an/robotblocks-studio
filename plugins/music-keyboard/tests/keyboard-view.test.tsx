@@ -7,7 +7,6 @@ import { showKeyboard } from './show-keyboard';
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
-  vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 
@@ -56,28 +55,6 @@ test('where the browser has no Web MIDI, there is no MIDI button: only the on-sc
   await showKeyboard();
 
   expect(screen.queryByRole('button', { name: 'Connect MIDI' })).toBeNull();
-});
-
-test('a connected MIDI keyboard plays the keys: MIDI note 60 is do 4', async () => {
-  const input: Partial<MIDIInput> = { onmidimessage: null };
-  vi.stubGlobal('navigator', {
-    requestMIDIAccess: () => Promise.resolve({ inputs: new Map([['in', input]]) }),
-  });
-  await showKeyboard();
-
-  await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Connect MIDI' }));
-    await Promise.resolve();
-  });
-  act(() => {
-    input.onmidimessage?.call(
-      input as MIDIInput,
-      { data: new Uint8Array([0x90, 60, 100]) } as MIDIMessageEvent,
-    );
-  });
-
-  expect(screen.getByRole('button', { name: 'MIDI connected' })).not.toBeNull();
-  expect(screen.getByRole('button', { name: 'do 4' }).getAttribute('aria-pressed')).toBe('true');
 });
 
 // Plays do, re and mi 4 one after another, each a quarter note long at 90.

@@ -11,6 +11,9 @@ const STATUS_KIND = 0xf0;
 // MIDI note 12 is C0, so MIDI's middle C, 60, is C4.
 const MIDI_C0 = 12;
 
+// The tool is drawn again after an undo, which must not disconnect the keyboard, so the page remembers it.
+let wasConnected = false;
+
 // Note on with no velocity is a note off, as many keyboards send it.
 function hearMessage(data: Uint8Array | null, hands: KeyHands): void {
   if (data === null) return;
@@ -28,24 +31,28 @@ export function useMidi(hands: KeyHands) {
   const handsNow = useRef(hands);
   handsNow.current = hands;
   const inputs = useRef<MIDIInput[]>([]);
-  useEffect(
-    () => () => {
-      for (const input of inputs.current) input.onmidimessage = null;
-    },
-    [],
-  );
-  return {
-    state,
-    connect: async () => {
-      // Refused, or no device: the on-screen keys still work, and the button says so.
-      const access = await navigator.requestMIDIAccess().catch(() => undefined);
-      inputs.current = access === undefined ? [] : [...access.inputs.values()];
-      for (const input of inputs.current) {
-        input.onmidimessage = (event) => {
-          hearMessage(event.data, handsNow.current);
-        };
-      }
-      setState(inputs.current.length > 0 ? 'connected' : 'unavailable');
-    },
+  const isOpen = useRef(true);
+  const connect = async () => {
+    // Refused, or no device: the on-screen keys still work, and the button says so.
+    const access = await navigator.requestMIDIAccess().catch(() => undefined);
+    // The tool may have closed while the browser asked.
+    if (!isOpen.current) return;
+    inputs.current = access === undefined ? [] : [...access.inputs.values()];
+    for (const input of inputs.current) {
+      input.onmidimessage = (event) => {
+        hearMessage(event.data, handsNow.current);
+      };
+    }
+    wasConnected = inputs.current.length > 0;
+    setState(wasConnected ? 'connected' : 'unavailable');
   };
+  useEffect(() => {
+    isOpen.current = true;
+    if (wasConnected && state === 'ready') void connect();
+    return () => {
+      isOpen.current = false;
+      for (const input of inputs.current) input.onmidimessage = null;
+    };
+  }, []);
+  return { state, connect };
 }
