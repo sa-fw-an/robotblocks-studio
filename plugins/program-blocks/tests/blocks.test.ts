@@ -1,10 +1,11 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import connectBlock from '../blocks/connect-block';
 import deleteBlock from '../blocks/delete-block';
 import makeBlock from '../blocks/make-block';
 import moveBlock from '../blocks/move-block';
 import runBlockBlock from '../blocks/run-block';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 
 const START_WITH_NOTE = {
   s1: { name: 'logic.start', inside: { do: 'n1' } },

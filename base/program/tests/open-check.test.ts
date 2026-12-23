@@ -193,7 +193,7 @@ const BLOCK_CASES: RepairCase[] = [
   },
 ];
 
-describe('Opening a file with each problem in section 6 repairs it and lists it in the report.', () => {
+describe('Opening a file with each problem repairs it and lists it in the report', () => {
   test.each([...LINK_CASES, ...BLOCK_CASES])('$name', (repairCase) => {
     const { setup } = makeSetup();
     const program = createProgram(setup, makeProject({}, []));

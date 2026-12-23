@@ -1,5 +1,5 @@
 // The "ratio repeated" change: stack one ratio again and again, like 3/2 to build a scale of fifths.
-import { readFraction } from '@rbs/plugin-api';
+import { greatestCommonDivisor, readFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { ratioOfCents, writeRatio } from './custom-ratios';
 import type { StepCents } from './custom-ratios';
@@ -13,10 +13,6 @@ const LARGEST_PART = 1_000_000;
 /** How many times a ratio may be stacked. */
 export const MOST_TIMES = 56;
 
-function greatestDivisor(first: number, second: number): number {
-  return second === 0 ? first : greatestDivisor(second, first % second);
-}
-
 // The fraction raised to a power, folded into one octave of 2/1 by halving or doubling, in lowest terms.
 function foldedPower({ top, bottom }: Fraction, times: number): string | undefined {
   let up = top ** times;
@@ -24,7 +20,7 @@ function foldedPower({ top, bottom }: Fraction, times: number): string | undefin
   if (up > Number.MAX_SAFE_INTEGER / 2 || down > Number.MAX_SAFE_INTEGER / 2) return undefined;
   while (up >= 2 * down) down *= 2;
   while (up < down) up *= 2;
-  const divisor = greatestDivisor(up, down);
+  const divisor = greatestCommonDivisor(up, down);
   if (up / divisor > LARGEST_PART || down / divisor > LARGEST_PART) return undefined;
   return `${String(up / divisor)}/${String(down / divisor)}`;
 }

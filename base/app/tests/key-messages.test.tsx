@@ -4,6 +4,7 @@ import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { messagesDelivered } from './test-base';
 import { showWindow } from './window-setup';
+import { addTextField } from './window-fakes';
 
 afterEach(cleanup);
 
@@ -39,13 +40,10 @@ test("a base shortcut, like Escape for Stop, is the window's and not news for pl
 
 test('typing in a text field, or a Ctrl shortcut, never reaches plugins', async () => {
   const heard = await hearKeys();
-  const field = document.createElement('input');
-  document.body.append(field);
 
-  fireEvent.keyDown(field, { key: 'a', code: 'KeyA' });
+  fireEvent.keyDown(addTextField(), { key: 'a', code: 'KeyA' });
   fireEvent.keyDown(document.body, { key: 'c', code: 'KeyC', ctrlKey: true });
   await messagesDelivered();
 
   expect(heard).toEqual([]);
-  field.remove();
 });

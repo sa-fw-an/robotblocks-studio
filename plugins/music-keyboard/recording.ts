@@ -1,3 +1,4 @@
+import { greatestCommonDivisor } from '@rbs/plugin-api';
 import type { NewBlock } from '@rbs/plugin-api';
 import type { ToolKey } from './tool-keys';
 
@@ -55,13 +56,9 @@ export function recordNotes(presses: readonly Press[], bpm: number): RecordedNot
   return notes;
 }
 
-function greatestDivisor(left: number, right: number): number {
-  return right === 0 ? left : greatestDivisor(right, left % right);
-}
-
 /** A note's value as a note value slot saves it: 4 sixteenths is `1/4`, 6 is `3/8`. */
 export function noteValueText(sixteenths: number): string {
-  const divisor = greatestDivisor(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
+  const divisor = greatestCommonDivisor(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
   return `${String(sixteenths / divisor)}/${String(SIXTEENTHS_PER_WHOLE_NOTE / divisor)}`;
 }
 

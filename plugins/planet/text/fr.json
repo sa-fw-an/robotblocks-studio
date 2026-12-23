@@ -180,6 +180,18 @@
     "confirm": "Annuler mes changements",
     "cancel": "Continuer à modifier"
   },
+  "removeDialog": {
+    "title": "Supprimer cette sauvegarde ?",
+    "body": "« {message} » est seulement dans ce navigateur et n'est pas arrivé sur Planète. Une fois supprimé, il est perdu. Le projet ouvert reste comme il est.",
+    "confirm": "Supprimer",
+    "cancel": "Garder"
+  },
+  "removeProjectDialog": {
+    "title": "Supprimer ce projet ?",
+    "body": "« {message} » n'est pas encore arrivé sur Planète. Tous ses moments qui attendent dans ce navigateur sont supprimés aussi, et ils sont perdus. Le projet ouvert reste comme il est.",
+    "confirm": "Supprimer",
+    "cancel": "Garder"
+  },
   "reportDialog": {
     "title": "Signaler ce projet ?",
     "body": "Signale « {title} » s'il est méchant ou dangereux. Une personne qui s'occupe de Planète va le vérifier.",
@@ -237,6 +249,7 @@
     "synced": "Ce que tu as enregistré hors ligne est maintenant sur Planète.",
     "wentBack": "Retour à ce moment. Annuler fait revenir tes changements.",
     "cleared": "Tes changements sont annulés. Annuler les fait revenir.",
+    "removed": "Supprimé.",
     "branched": "Branche créée.",
     "offered": "Tes changements sont proposés. Son auteur peut les reprendre.",
     "offerClosed": "Proposition refusée.",
@@ -250,7 +263,7 @@
     "off": "Ce serveur fonctionne sans Planète.",
     "noAnswer": "Planète ne répond pas. Réessaie dans un moment.",
     "tooMany": "Trop de demandes à la fois. Attends un peu, puis réessaie.",
-    "full": "Planet est plein. Rien de nouveau ne rentre pour le moment.",
+    "full": "Planète est pleine. Rien de nouveau ne rentre pour le moment.",
     "wrongKey": "Ton compte ne peut pas modifier ce projet.",
     "notFound": "Ce projet n'est plus sur Planète.",
     "badInput": "Planète n'a pas pu utiliser ça. Vérifie les mots et réessaie.",
@@ -269,7 +282,8 @@
     "notYourPassword": "Ce n'est pas ton mot de passe.",
     "wrongCode": "Le nom d'utilisateur ou le code de secours n'est pas bon.",
     "tooManyTries": "Trop d'essais. Attends quelques minutes, puis réessaie.",
-    "draftsNeedSignIn": "Connecte-toi pour envoyer à Planète ce que tu as enregistré hors ligne."
+    "draftsNeedSignIn": "Connecte-toi pour envoyer à Planète ce que tu as enregistré hors ligne.",
+    "onItsWay": "C'est déjà arrivé sur Planète, ou c'est en route, donc rien n'a été supprimé."
   },
   "link": {
     "pressPlay": "Appuie sur Jouer pour écouter ce projet.",

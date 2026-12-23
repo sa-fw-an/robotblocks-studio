@@ -1,21 +1,9 @@
 import { expect, test } from 'vitest';
 import { choicesNow } from '../src/settings';
 import type { Project } from '../src/project';
+import { EMPTY_PROJECT } from './empty-project';
 
-const EMPTY: Project = {
-  format: 1,
-  id: 'p',
-  title: '',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: { sea: ['conch', 'round'] },
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, pluginData: { sea: ['conch', 'round'] } };
 
 const SHELL = {
   name: 'shell',
@@ -27,7 +15,7 @@ const SHELL = {
 } as const;
 
 test('a choice setting without added choices has only its fixed ones', () => {
-  expect(choicesNow(SHELL, EMPTY)).toEqual(['round', 'spiral']);
+  expect(choicesNow(SHELL, PROJECT)).toEqual(['round', 'spiral']);
 });
 
 test('choices the plugin adds from the project come after the fixed ones, each once', () => {
@@ -39,5 +27,5 @@ test('choices the plugin adds from the project come after the fixed ones, each o
     },
   };
 
-  expect(choicesNow(shell, EMPTY)).toEqual(['round', 'spiral', 'conch']);
+  expect(choicesNow(shell, PROJECT)).toEqual(['round', 'spiral', 'conch']);
 });

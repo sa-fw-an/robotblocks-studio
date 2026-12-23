@@ -39,7 +39,7 @@ Pictures, text and sounds: add a picture or sound file to the project, show it o
 ## Run hooks
 
 - `prepare`: on every run, live or headless, turns each added file the project uses into a URL and registers each sound as an instrument (`media.file-<asset id>`), so an export plays the sound files without an earlier Play. While a headless render runs blocks (`api.engine.isRendering()`, asked at each use) it speaks nothing, but `show` and `costume` still give their pictures: the stage records them, so the PNG and video exports show them, animated GIFs included.
-- `stopped`: stops speaking. Turning the plugin off also lets go of the file URLs.
+- `stopped`: stops speaking. Opening another project, or turning the plugin off, lets go of the file URLs.
 
 ## Upgrades
 

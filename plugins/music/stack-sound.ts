@@ -37,13 +37,11 @@ export function isStackSilent(project: Project, stack: BlockId): boolean {
   return isAnySoloed && !soloed.includes(stack);
 }
 
-// The Start a thread's sounds belong to: its home, so a listen action follows the stack it listens for,
-// or for an on-every-beat helper, its owner's home. The helper keeps its own home, so it keeps its own turtle.
-function soundingStack(ctx: BlockCtx): BlockId {
+// An on-every-beat helper keeps its own home, so it keeps its own turtle.
+/** The Start a thread's sounds belong to: its home, so a listen action follows the stack it listens for, or for an on-every-beat helper, its owner's. */
+export function soundingStack(ctx: BlockCtx): BlockId {
   const owner = ctx.sharedMemory(musicMemory).beatHelperOwners[String(ctx.thread.id)];
-  if (owner === undefined) return ctx.thread.home;
-  const ownerThread = ctx.listThreads().find((thread) => thread.id === owner);
-  return ownerThread?.home ?? ctx.thread.home;
+  return owner?.home ?? ctx.thread.home;
 }
 
 /** Whether this thread's sounds are dropped, read from the project now, so a change mid-run counts at once. */

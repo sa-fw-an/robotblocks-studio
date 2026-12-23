@@ -1,3 +1,5 @@
+import { makeListeners } from '../listeners';
+
 /** Polite words wait until the screen reader is free; assertive words, like errors, cut in. */
 export type Loudness = 'polite' | 'assertive';
 
@@ -20,13 +22,13 @@ function makeDifferent(words: string, before: string): string {
 export function makeAnnouncer(): Announcer {
   let announcements: Announcements = { polite: '', assertive: '' };
   const waiting: Record<Loudness, string[]> = { polite: [], assertive: [] };
-  const listeners = new Set<() => void>();
+  const listeners = makeListeners();
 
   function speakWaiting(loudness: Loudness): void {
     const words = waiting[loudness].join('. ');
     waiting[loudness] = [];
     announcements = { ...announcements, [loudness]: makeDifferent(words, announcements[loudness]) };
-    for (const listener of listeners) listener();
+    listeners.tell();
   }
 
   return {
@@ -38,11 +40,6 @@ export function makeAnnouncer(): Announcer {
       });
     },
     read: () => announcements,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
   };
 }

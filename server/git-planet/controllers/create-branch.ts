@@ -6,12 +6,15 @@ import { createBranch } from '../services/create-branch.ts';
 // A slash would make a folder for each part of the name.
 const BRANCH_NAME = /^[A-Za-z0-9._-]+$/;
 
-/** POST /createBranch, after verifyOwner: makes `branchName` in `repoName`, from `branchedFrom` (default `main`). */
-export async function handleCreateBranch(req: Request, res: Response): Promise<void> {
-  const repoName = textField(req.body, 'repoName');
+/** POST /createBranch, for the owner: makes `branchName` in `repoName`, from `branchedFrom` (default `main`). */
+export async function handleCreateBranch(
+  req: Request,
+  res: Response,
+  repoName: string,
+): Promise<void> {
   const branchName = textField(req.body, 'branchName');
   const branchedFrom = textField(req.body, 'branchedFrom') ?? 'main';
-  if (!repoName || !branchName) {
+  if (!branchName) {
     res.status(400).json({ error: 'Missing required fields: repoName, branchName' });
     return;
   }

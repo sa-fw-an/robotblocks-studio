@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, test, vi } from 'vitest';
+import { runBlockToEnd } from '../../../base/kernel/tests/run-block';
 import push from '../blocks/push';
 import type { DataService } from '../services';
-import { makeFakeCtx, makeFakeRun, runBlock } from './fake-ctx';
+import { makeFakeCtx, makeFakeRun } from './fake-ctx';
 import { startData } from './start-data';
 
 afterEach(() => {
@@ -18,7 +19,7 @@ async function findDataService(isRendering = false): Promise<DataService> {
 test("the data service reads another stack's heap, counting from 1", async () => {
   const service = await findDataService();
   const run = makeFakeRun();
-  runBlock(push, makeFakeCtx(run, 'yertle'), { value: 'sol' });
+  runBlockToEnd(push, makeFakeCtx(run, 'yertle'), { value: 'sol' });
 
   expect(service.readHeapEntry(makeFakeCtx(run, 'other'), 'yertle', 1)).toBe('sol');
 });

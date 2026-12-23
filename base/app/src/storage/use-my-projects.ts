@@ -2,15 +2,17 @@ import { useCallback, useEffect, useState } from 'react';
 import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import { isQuotaError } from './autosave';
 import { OpenerProblem } from './open-any-file';
 import type { DeletedProject } from './deleted-projects';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
 
-/** The plain words for a file that can't be opened. Any other error goes on to the part that reports it. */
+/** The plain words for a file that can't be opened, or a full disk. Any other error goes on to the part that reports it. */
 export function fileProblemText(error: unknown, findText: FindText): string {
   if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
   if (error instanceof OpenerProblem) return error.words;
+  if (isQuotaError(error)) return findText('storage.full');
   throw error;
 }
 

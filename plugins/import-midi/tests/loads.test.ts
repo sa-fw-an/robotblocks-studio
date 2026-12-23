@@ -1,7 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
 import { expect, test } from 'vitest';
 import type { PluginApi } from '@rbs/plugin-api';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { ImportSongService, SongFileType } from '../../import-song/services';
 import contents from '../main';
 import info from '../plugin';
@@ -17,26 +17,14 @@ function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[] 
     instrumentOf: () => 'sound.piano',
     drumOf: () => 'kick',
   };
-  const label = { name: 'import-song', version: 1, api: PLUGIN_API_VERSION, title: '' };
-  return startPlugins({
-    catalog: [
+  return startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      {
-        info: { ...label, description: '', needs: [] },
-        load: () =>
-          Promise.resolve({
-            start: (api) => {
-              api.services.provide('import-song', service);
-            },
-          }),
-      },
+      makeServicePlugin('import-song', { 'import-song': service }),
     ],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+    [info.name],
+    makeBaseStandIns(),
+  );
 }
 
 test('the plugin loads with only its needs and adds a reader of .mid and .midi files', async () => {

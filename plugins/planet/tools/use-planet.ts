@@ -6,6 +6,7 @@ import { findPlanet } from '../planet-state';
 import type { PlanetState, Shown, WaitingTask } from '../planet-state';
 import type { Offer } from '../read-versions';
 import { carryOnTask, signOutTask } from './account-tasks';
+import { removeDraftTask, removeWaitingTask } from './draft-tasks';
 import { downloadTask, openTask, remixTask, reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import type { Moment } from './moments';
@@ -32,6 +33,8 @@ type PlanetActions = {
   openMoment: (target: MyProject, moment: Moment) => void;
   goBack: (target: MyProject, moment: Moment) => void;
   clearChanges: (target: MyProject, here: Moment) => void;
+  removeDraft: (target: MyProject, id: string) => void;
+  removeWaiting: (target: MyProject) => void;
   branch: (target: MyProject, name: string) => void;
   offer: (target: MyProject) => void;
   openOffer: (offer: Offer) => void;
@@ -82,6 +85,9 @@ function projectActions(parts: TaskParts, run: Run) {
     hide: (target: MyProject) => {
       run(() => hideTask(parts, target));
     },
+    removeWaiting: (target: MyProject) => {
+      run(() => removeWaitingTask(parts, target));
+    },
   };
 }
 
@@ -105,6 +111,9 @@ function momentActions(parts: TaskParts, run: Run) {
     },
     clearChanges: (target: MyProject, here: Moment) => {
       run(() => clearChangesTask(parts, target, here));
+    },
+    removeDraft: (target: MyProject, id: string) => {
+      run(() => removeDraftTask(parts, target, id));
     },
     branch: (target: MyProject, name: string) => {
       run(() => branchTask(parts, target, name));

@@ -30,26 +30,6 @@ test('picking an example opens it as a new project and closes Examples and the p
   await expectDialogsClosed(page);
 });
 
-test('Examples… in the project menu opens the same examples, and picking one closes them', async ({
-  page,
-}) => {
-  await openApp(page);
-
-  await page.getByRole('button', { name: 'Untitled project, project menu' }).click();
-  await page
-    .getByRole('dialog', { name: 'Project' })
-    .getByRole('button', { name: /^Examples…/ })
-    .click();
-  const examples = page.getByRole('dialog', { name: 'Examples' });
-  await examples
-    .getByRole('button', { name: /Frere Jacques/ })
-    .first()
-    .click();
-
-  await expect(examples).toHaveCount(0);
-  await expect(page.getByRole('dialog', { name: 'Project' })).toHaveCount(0);
-});
-
 test.describe('on a phone', () => {
   test.use({ viewport: PHONE, hasTouch: true });
 

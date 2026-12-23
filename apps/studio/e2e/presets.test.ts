@@ -66,9 +66,7 @@ test('no palette block label runs past its block or under its slot, in any prese
   }
 });
 
-test('the picker shows once: a later visit opens at Home, with the chosen preset', async ({
-  page,
-}) => {
+test('the picker shows once: a later visit opens at Home', async ({ page }) => {
   await openAppAtPicker(page);
   await answerPicker(page, 'Art');
 

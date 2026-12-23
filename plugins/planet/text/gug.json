@@ -180,6 +180,18 @@
     "confirm": "Embogue che moambue",
     "cancel": "Esegi emoambue"
   },
+  "removeDialog": {
+    "title": "¿Eipeʼa ko mbaʼe reñongatuvaʼekue?",
+    "body": "“{message}” oĩ ko kundahárape añoite ha ndohói gueteri Planeta-pe. Reipeʼáramo, ndojevymoʼãi. Pe tembiapo reipeʼavaʼekue opyta oĩháicha.",
+    "confirm": "Peʼa",
+    "cancel": "Toĩnte"
+  },
+  "removeProjectDialog": {
+    "title": "¿Eipeʼa ko tembiapo?",
+    "body": "“{message}” ndohói gueteri Planeta-pe. Opaite iñarapaʼũ ohaʼarõva ko kundahárape ojepeʼáta avei, ha ndojevymoʼãi. Pe tembiapo reipeʼavaʼekue opyta oĩháicha.",
+    "confirm": "Peʼa",
+    "cancel": "Toĩnte"
+  },
   "reportDialog": {
     "title": "Emombe’u piko ko proyecto?",
     "body": "Emombe’u “{title}” ndaha’éiramo iporã térã ndaha’éiramo seguro. Peteĩ tapicha oñangarekóva Planeta rehe ohecháta.",
@@ -237,6 +249,7 @@
     "synced": "Umi reñongatu va’ekue internet’ỹre oĩma Planeta-pe ko’ág̃a.",
     "wentBack": "Rejevýma upe momento-pe. Embojevy ogueru jey ne moambue.",
     "cleared": "Ne moambue oñemboguéma. Embojevy ogueru jey chupekuéra.",
+    "removed": "Ojepeʼáma.",
     "branched": "Rakã ojejapóma.",
     "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra.",
     "offerClosed": "Oñemboyke pe moambue.",
@@ -250,7 +263,7 @@
     "off": "Ko servidor omba’apo Planeta’ỹre.",
     "noAnswer": "Planeta ndombohováiri. Eñeha’ã jey sapy’ami rire.",
     "tooMany": "Hetaiterei peteĩ jave. Eha’arõ sapy’ami, upéi eñeha’ã jey.",
-    "full": "Planet henyhẽma. Ko'ág̃a ndaikatúi oike mba'e pyahu.",
+    "full": "Planeta henyhẽma. Ko'ág̃a ndaikatúi oike mba'e pyahu.",
     "wrongKey": "Ne mba’ete ndaikatúi omoambue upe proyecto.",
     "notFound": "Upe proyecto ndaipóri véima Planeta-pe.",
     "badInput": "Planeta ndaikatúi oipuru upéva. Ehecha umi ñe’ẽ ha eñeha’ã jey.",
@@ -269,7 +282,8 @@
     "notYourPassword": "Upéva ndaha’éi ne ñe’ẽñemi.",
     "wrongCode": "Puruhára réra térã código de recuperación ndaha’éi hekópe.",
     "tooManyTries": "Hetaiterei reñeha’ã. Eha’arõ mbovy aravo’i, upéi eha’ã jey.",
-    "draftsNeedSignIn": "Eike remondo hag̃ua Planeta-pe reñongatu va’ekue ñanduti’ỹre."
+    "draftsNeedSignIn": "Eike remondo hag̃ua Planeta-pe reñongatu va’ekue ñanduti’ỹre.",
+    "onItsWay": "Ohóma Planeta-pe, térã oho hína koʼág̃a, upévare ndojepeʼái."
   },
   "link": {
     "pressPlay": "Ejopy Embopu rehendu hag̃ua ko tembiapo.",

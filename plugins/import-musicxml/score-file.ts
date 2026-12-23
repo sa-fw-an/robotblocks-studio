@@ -21,17 +21,24 @@ function decodeText(bytes: Uint8Array): string {
   return new TextDecoder().decode(bytes);
 }
 
+// A whole symphony is under 100 MB of text. Anything bigger is left packed, so a small zip that
+// unpacks to gigabytes never fills the memory.
+const LARGEST_UNPACKED_BYTES = 100_000_000;
+
 // The zip is the user's own file, so a broken one is said kindly, not thrown.
-function unzip(bytes: Uint8Array): Record<string, Uint8Array> | undefined {
+function unzipFile(bytes: Uint8Array, path: string): Uint8Array | undefined {
   try {
-    return unzipSync(bytes);
+    const files = unzipSync(bytes, {
+      filter: (file) => file.name === path && file.originalSize <= LARGEST_UNPACKED_BYTES,
+    });
+    return Object.values(files)[0];
   } catch {
     return undefined;
   }
 }
 
-function rootfilePath(files: Record<string, Uint8Array>): string | undefined {
-  const container = files[CONTAINER];
+function rootfilePath(bytes: Uint8Array): string | undefined {
+  const container = unzipFile(bytes, CONTAINER);
   if (container === undefined) return undefined;
   const document = new DOMParser().parseFromString(decodeText(container), 'application/xml');
   return document.getElementsByTagName('rootfile')[0]?.getAttribute('full-path') ?? undefined;
@@ -40,8 +47,7 @@ function rootfilePath(files: Record<string, Uint8Array>): string | undefined {
 /** The score's XML text: the file itself, or from a compressed file (.mxl), the score it holds. */
 export function scoreText(bytes: Uint8Array): ScoreText {
   if (!startsWith(bytes, ZIP_START)) return { text: decodeText(bytes) };
-  const files = unzip(bytes);
-  const path = files === undefined ? undefined : rootfilePath(files);
-  const score = path === undefined ? undefined : files?.[path];
+  const path = rootfilePath(bytes);
+  const score = path === undefined ? undefined : unzipFile(bytes, path);
   return score === undefined ? { problem: 'brokenMxl' } : { text: decodeText(score) };
 }

@@ -1,11 +1,10 @@
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 import { asDataUrl, pngOfSize } from './sample-pictures.ts';
 
 // No mocks: the git routes run end to end against the local stand-in for GitHub.
-vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
 
 const listOf = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);

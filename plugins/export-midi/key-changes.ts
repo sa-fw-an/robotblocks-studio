@@ -8,7 +8,7 @@ export type KeyChange = { seconds: number; fifths: number; isMinor: boolean };
 
 // MIDI knows only major and minor keys; any other mode keeps the signature and is called major.
 function isMinorMode(mode: string): boolean {
-  return mode.includes('minor') || mode === 'aeolian';
+  return mode === 'minor' || mode === 'aeolian';
 }
 
 function keyChange(seconds: number, tonic: string, mode: string, score: ScoreService): KeyChange {

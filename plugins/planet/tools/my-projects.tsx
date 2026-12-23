@@ -39,7 +39,10 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
           planet.state.showTimeTravel(mine.repoName);
         }}
       >
-        <ProjectPicture src={picture} alt={find('card.pictureAlt').replace('{title}', mine.title)}>
+        <ProjectPicture
+          src={picture}
+          alt={find('card.pictureAlt').replace('{title}', () => mine.title)}
+        >
           {isWaiting(mine) ? (
             <NoBlocks />
           ) : (
@@ -138,7 +141,8 @@ export function MyProjects({ planet, ask }: MineProps): ReactNode {
         <ul className="planet-grid is-mine">
           {shown.map((mine) => (
             <MineCard
-              key={mine.repoName}
+              // Sharing sends a new picture, so the card starts again with it.
+              key={`${mine.repoName} ${String(mine.isShown)}`}
               planet={planet}
               mine={mine}
               isPicked={mine.repoName === picked.repoName}

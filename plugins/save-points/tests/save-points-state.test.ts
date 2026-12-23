@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
-import { listReplaceKeepers, makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { listReplaceKeepers, makeBaseStandIns } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import { openSavePointStorage } from '../save-point-database';
@@ -19,16 +21,7 @@ afterEach(() => {
 });
 
 function projectWithId(id: string): Project {
-  const project = { format: 1, id, title: '', created: '', modified: '', app: '' };
-  return {
-    ...project,
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [],
-    blocks: {},
-  };
+  return { ...EMPTY_PROJECT, id };
 }
 
 // The plugin, started on a fake browser database, with an open project a test can swap.
@@ -42,14 +35,11 @@ async function startSavePoints() {
   base.notify = () => undefined;
   base.findText = (fullKey) =>
     fullKey === 'save-points.beforeOpening' ? 'Before {title}' : fullKey;
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   const state = findSavePointsState(kernel.apiFor('save-points'));
   await loadSavePoints(state);
   return { state, open, kernel };
@@ -137,7 +127,7 @@ test('Replace keeps a save point of the old project first, named after the proje
   const { kernel } = await startSavePoints();
   const [keep] = listReplaceKeepers(kernel.registry);
 
-  await keep?.({ title: 'Swim' });
+  await keep?.({ title: 'Ca$$h' });
 
-  expect(await namesStoredFor('p1')).toEqual(['Before Swim']);
+  expect(await namesStoredFor('p1')).toEqual(['Before Ca$$h']);
 });

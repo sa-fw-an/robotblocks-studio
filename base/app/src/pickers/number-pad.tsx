@@ -88,9 +88,14 @@ function NumberKeys({ typed }: { typed: TypedValue }) {
   );
 }
 
+// In many languages a phone's number keys have a comma and no point.
+function readWithComma(text: string): number | undefined {
+  return readNumber(text.replace(',', '.'));
+}
+
 /** The picker for a `number` slot: quick picks, a text box and big number keys. */
 export function NumberPad(props: PickerProps) {
-  const typed = useTypedValue(props, valueToText(props.value), readNumber);
+  const typed = useTypedValue(props, valueToText(props.value), readWithComma);
   return (
     <div className="rbs-picker-column">
       <QuickPicks picker={props} onPick={typed.change} />

@@ -90,6 +90,14 @@ test('a grace chord sounds together, and the main chord starts after it', () => 
   expect(notesOf(onePart([music]))).toEqual(['D4 0 1/4', 'F4 0 1/4', 'C4 1/4 1/4', 'E4 1/4 1/4']);
 });
 
+test('a grace note of a broken type or with far too many dots is still read', () => {
+  const oddType = grace('D4', '<grace/>', '<type>constructor</type>');
+  const manyDots = grace('D4', '<grace/>', `<type>16th</type>${'<dot/>'.repeat(2000)}`);
+
+  expect(notesOf(onePart([DIVISIONS + oddType + note('C4', 2)]))).toHaveLength(2);
+  expect(notesOf(onePart([DIVISIONS + manyDots + note('C4', 2)]))).toHaveLength(2);
+});
+
 test('grace notes before a rest are left out', () => {
   const music = DIVISIONS + grace('D4', '<grace/>') + note('R', 2) + note('C4', 2);
 

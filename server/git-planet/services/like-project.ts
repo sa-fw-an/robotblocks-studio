@@ -37,9 +37,3 @@ export function likeProject(input: LikeProjectInput) {
     return { repoName: input.repoName, liked: wasChanged, likes: likesOf(input.repoName) ?? 0 };
   });
 }
-
-/** A published project's likes, or null when there is no such project. */
-export function getLikeCount(repoName: string) {
-  const likes = likesOf(repoName);
-  return likes === null ? null : { likes };
-}

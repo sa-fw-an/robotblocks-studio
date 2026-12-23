@@ -14,6 +14,17 @@ export function growOrShrinkStage(
   void userSettings.change(setting, storedStageCard({ ...memory, mode }));
 }
 
+/** Skip to stage: a minimized stage comes back as a window. Any other stays as it is. */
+export function showStageCard(
+  userSettings: Pick<UserSettings, 'read' | 'change'>,
+  size: LayoutSize,
+): void {
+  const setting = stageCardSetting(size);
+  const memory = readStageCardMemory(userSettings.read()[setting]);
+  if (memory.mode !== 'minimized') return;
+  void userSettings.change(setting, storedStageCard({ ...memory, mode: 'card' }));
+}
+
 /** Escape: the stage goes back to its window when it fills the screen. Gives back false when it did not fill it. */
 export function leaveFullStage(
   userSettings: Pick<UserSettings, 'read' | 'change'>,

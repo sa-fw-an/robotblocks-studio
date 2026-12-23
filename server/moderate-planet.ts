@@ -26,9 +26,15 @@ function printList(list: readonly unknown[]): void {
   process.stdout.write(`${String(list.length)} in all\n`);
 }
 
-// GitHub has pages of its own for the repos and reports kept there.
+// On GitHub each report is an issue, on a page of its own.
 function refuseOnGitHub(): void {
-  if (gitHostMode() === 'real') throw new Error('Planet uses GitHub: moderate the repos there');
+  if (gitHostMode() === 'real') throw new Error('Planet uses GitHub: the reports are issues there');
+}
+
+function runReportsCommand(command: 'reports' | 'clear-reports'): void {
+  refuseOnGitHub();
+  if (command === 'reports') printList(listReports());
+  else clearReports();
 }
 
 async function deleteAccountNamed(username: string): Promise<void> {
@@ -40,17 +46,9 @@ async function deleteAccountNamed(username: string): Promise<void> {
 async function runCommand([command, name]: string[]): Promise<void> {
   if (command === 'accounts') printList(listAccounts());
   else if (command === 'delete-account' && name !== undefined) await deleteAccountNamed(name);
-  else {
-    refuseOnGitHub();
-    await runProjectCommand(command, name);
-  }
-}
-
-async function runProjectCommand(command?: string, repoName?: string): Promise<void> {
-  if (command === 'reports') printList(listReports());
-  else if (command === 'clear-reports') clearReports();
   else if (command === 'projects') printList(listNewest());
-  else if (command === 'delete' && repoName !== undefined) await deleteProject(repoName);
+  else if (command === 'delete' && name !== undefined) await deleteProject(name);
+  else if (command === 'reports' || command === 'clear-reports') runReportsCommand(command);
   else process.stdout.write(HOW_TO);
 }
 

@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react';
-import type { PluginApi } from '@rbs/plugin-api';
+import { useState } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
+import { cellAfterKey, placeInside } from '@rbs/plugin-api';
+import type { CellPlace, GridSize, PluginApi } from '@rbs/plugin-api';
 import type { Beats } from './progression';
 
 type GridProps = {
@@ -22,10 +24,15 @@ function cellLabel(api: PluginApi, bar: number, beat: number, chordWords: string
     .replace('{chord}', chordWords);
 }
 
-type BarProps = GridProps & { bar: number };
+type BarProps = GridProps & {
+  bar: number;
+  focused: CellPlace;
+  onFocusBeat: (place: CellPlace) => void;
+};
 
 // One bar: its number, then a button for each of its beats.
-function BarRow({ api, beats, beatsPerBar, soundingBeat, placeOnBeat, bar }: BarProps): ReactNode {
+function BarRow(props: BarProps): ReactNode {
+  const { api, beats, beatsPerBar, bar, focused } = props;
   return (
     <tr>
       <th scope="row">{bar + 1}</th>
@@ -38,10 +45,14 @@ function BarRow({ api, beats, beatsPerBar, soundingBeat, placeOnBeat, bar }: Bar
             <button
               type="button"
               aria-label={cellLabel(api, bar + 1, number, chordWords)}
+              tabIndex={focused.row === bar && focused.column === number - 1 ? 0 : -1}
               data-chord={chord !== undefined || undefined}
-              data-sounding={beat === soundingBeat || undefined}
+              data-sounding={beat === props.soundingBeat || undefined}
+              onFocus={() => {
+                props.onFocusBeat({ row: bar, column: number - 1 });
+              }}
               onClick={() => {
-                placeOnBeat(beat);
+                props.placeOnBeat(beat);
               }}
             >
               {chord === undefined ? '' : chordWords}
@@ -53,13 +64,34 @@ function BarRow({ api, beats, beatsPerBar, soundingBeat, placeOnBeat, bar }: Bar
   );
 }
 
-/** The bars, one row each, with a button for each beat showing its chord. Pressing one places the picked chord. */
+// Focuses the beat the key leads to; its own onFocus then makes it the one Tab stop.
+function moveFocus(event: KeyboardEvent<HTMLTableElement>, from: CellPlace, size: GridSize): void {
+  const table = event.currentTarget;
+  const isMirrored = getComputedStyle(table).direction === 'rtl';
+  const next = cellAfterKey(event.key, from, size, isMirrored);
+  if (next === undefined) return;
+  event.preventDefault();
+  // The table's only buttons are its beats, bar after bar.
+  table.querySelectorAll('button')[next.row * size.columns + next.column]?.focus();
+}
+
+/** The bars, one row each, with a button for each beat showing its chord. Pressing one places the picked chord. One Tab stop; the arrow keys move inside. */
 export function BeatGrid(props: GridProps): ReactNode {
   const { api, beats, beatsPerBar } = props;
   const bars = Array.from({ length: beats.length / beatsPerBar }, (_unused, bar) => bar);
+  const [lastFocused, setLastFocused] = useState<CellPlace>({ row: 0, column: 0 });
+  const size = { rows: bars.length, columns: beatsPerBar };
+  // Fewer bars or beats may have taken the focused beat away.
+  const focused = placeInside(lastFocused, size);
   return (
     <div className="chord-builder-scroll">
-      <table className="chord-builder-grid" aria-label={api.text.find('grid')}>
+      <table
+        className="chord-builder-grid"
+        aria-label={api.text.find('grid')}
+        onKeyDown={(event) => {
+          moveFocus(event, focused, size);
+        }}
+      >
         <thead>
           <tr>
             <th scope="col">{api.text.find('bar')}</th>
@@ -72,7 +104,7 @@ export function BeatGrid(props: GridProps): ReactNode {
         </thead>
         <tbody>
           {bars.map((bar) => (
-            <BarRow key={bar} {...props} bar={bar} />
+            <BarRow key={bar} {...props} bar={bar} focused={focused} onFocusBeat={setLastFocused} />
           ))}
         </tbody>
       </table>

@@ -1,7 +1,6 @@
 import type { Page } from '@playwright/test';
-
-/** A box on the page, in page pixels. */
-type Box = { x: number; y: number; width: number; height: number };
+import { boxOf } from './pointer-page';
+import type { Box } from './pointer-page';
 
 /** Whether two boxes share some room; boxes that only touch at an edge don't. */
 export function overlaps(first: Box, second: Box): boolean {
@@ -30,8 +29,6 @@ export function readStackBoxes(page: Page): Promise<Box[]> {
 }
 
 /** The stage window's box on the page. */
-export async function readStageBox(page: Page): Promise<Box> {
-  const stage = await page.locator('#rbs-stage').boundingBox();
-  if (stage === null) throw new Error('The stage window is not shown');
-  return stage;
+export function readStageBox(page: Page): Promise<Box> {
+  return boxOf(page.locator('#rbs-stage'));
 }

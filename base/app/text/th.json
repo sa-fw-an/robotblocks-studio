@@ -511,6 +511,7 @@
       "closeQuestion": "ปิด {tool} โดยไม่สร้างบล็อกไหม?",
       "closeYes": "ปิด",
       "closeNo": "เปิดไว้",
+      "moveQuestion": "ย้าย {tool} โดยไม่สร้างบล็อกไหม? งานในนั้นจะหายไป",
       "minimize": "ย่อเก็บ",
       "backToWindow": "กลับไปที่หน้าต่าง",
       "minimizeStage": "ย่อเก็บเวที",

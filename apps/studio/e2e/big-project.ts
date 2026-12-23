@@ -70,6 +70,8 @@ export async function openBigProject(page: Page, title: string, text: string): P
 }
 
 const DRAG_STEPS = 60;
+// Fewer frames than this means the page was frozen, so there is no frame time to trust.
+const LEAST_FRAMES = 3;
 
 // A fast computer hides slow code, so the check runs 4 times slower, like a mid-range laptop.
 const MID_LAPTOP_SLOWDOWN = 4;
@@ -101,7 +103,10 @@ export async function readFrameTimes(page: Page): Promise<FrameTimes> {
     const times: unknown = Reflect.get(window, 'frameTimes');
     return Array.isArray(times) ? times.filter((time) => typeof time === 'number') : [];
   });
-  const sorted = frames.slice(1).toSorted((first, second) => first - second);
+  // The first frame waited for what started the watch, so it doesn't count.
+  const counted = frames.slice(1);
+  if (counted.length < LEAST_FRAMES) throw new Error(`Only ${counted.length} frames were drawn`);
+  const sorted = counted.toSorted((first, second) => first - second);
   const at = (share: number): number => sorted[Math.floor(share * (sorted.length - 1))] ?? 0;
   return { median: Math.round(at(0.5) * 10) / 10, slowest95: Math.round(at(0.95) * 10) / 10 };
 }

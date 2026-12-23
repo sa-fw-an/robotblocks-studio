@@ -30,7 +30,10 @@ function useOffers(planet: Planet, repoName: string): Offer[] {
 function sayFrom(planet: Planet, offer: Offer): string {
   const when = sayWhen(planet.api, offer.created);
   if (offer.maker === '') return when;
-  return planet.api.text.find('offers.by').replace('{maker}', offer.maker).replace('{when}', when);
+  return planet.api.text
+    .find('offers.by')
+    .replace('{maker}', () => offer.maker)
+    .replace('{when}', when);
 }
 
 type OfferProps = { planet: Planet; target: MyProject; offer: Offer };

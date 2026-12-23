@@ -511,6 +511,7 @@
       "closeQuestion": "ब्लॉक बनाए बिना {tool} बंद करें?",
       "closeYes": "बंद करें",
       "closeNo": "खुला रखें",
+      "moveQuestion": "ब्लॉक बनाए बिना {tool} को हटाकर दूसरी जगह रखें? इसमें किया काम खो जाएगा।",
       "minimize": "छोटा करें",
       "backToWindow": "विंडो पर वापस",
       "minimizeStage": "मंच को छोटा करें",

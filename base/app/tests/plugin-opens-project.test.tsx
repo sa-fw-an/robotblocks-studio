@@ -1,16 +1,11 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { makeEmptyProject, writeSaveFile } from '@rbs/program';
 import { addSwim } from './test-base';
 import { showWindow } from './window-setup';
+import { makeSaveFile } from './window-fakes';
 
 afterEach(cleanup);
-
-function makeSaveFile(title: string): Uint8Array {
-  const project = makeEmptyProject({ id: 'p_rain', title, now: '', appVersion: '0.1.0' });
-  return writeSaveFile({ projectText: JSON.stringify(project), assetFiles: new Map() });
-}
 
 async function showOpenWindow() {
   const shown = await showWindow();

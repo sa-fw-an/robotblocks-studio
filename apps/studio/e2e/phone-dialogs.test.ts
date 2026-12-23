@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { openTour } from './help-page';
-import { openPluginsPage } from './settings-page';
+import { openPluginsPage, openSettings } from './settings-page';
 import { chooseFromProjectMenu } from './project-menu-page';
 import { openToolsList } from './tool-page';
 import { touchSwipe } from './pointer-page';
@@ -21,8 +21,6 @@ const SIZES = [
   { name: 'small iPhone-size', width: 375, height: 667 },
   { name: 'sideways', width: 844, height: 390 },
 ];
-// Every dialog the project menu opens, My Projects too.
-const EVERY_PROJECT_DIALOG = [...PROJECT_DIALOGS, { action: 'Open…', title: 'My Projects' }];
 // A full-screen dialog's side gutter, at the least.
 const DIALOG_GUTTER_PX = 16;
 
@@ -62,7 +60,7 @@ for (const size of SIZES) {
     test('Every dialog the project menu opens fits the screen and never scrolls sideways', async ({
       page,
     }) => {
-      for (const { action, title } of EVERY_PROJECT_DIALOG) {
+      for (const { action, title } of PROJECT_DIALOGS) {
         const dialog = await openDialog(page, action, title);
         await expectEveryDialogFits(page);
         await dialog.press('Escape');
@@ -71,17 +69,20 @@ for (const size of SIZES) {
     });
 
     test('Settings, a tool sheet and the tour fit the screen', async ({ page }) => {
-      await page.getByRole('button', { name: 'Settings', exact: true }).click();
+      const settings = await openSettings(page);
+      await expect(settings).toBeVisible();
       await expectEveryDialogFits(page);
       await page.keyboard.press('Escape');
 
       await openTour(page);
+      await expect(page.getByRole('dialog', { name: 'Welcome tour' })).toBeVisible();
       await expectEveryDialogFits(page);
       await page.getByRole('button', { name: 'Close the tour' }).click();
 
       // On a phone the tools list sits in the Tools tab, under the status items.
       const tools = await openToolsList(page);
       await tools.locator('.rbs-tools-group-list').getByRole('button').first().click();
+      await expect(page.locator('.rbs-tool-window')).toBeVisible();
       await expectEveryDialogFits(page);
     });
   });

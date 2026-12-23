@@ -29,7 +29,7 @@ a stack's pickup and for edits.
 - **Piano roll:** the Staff/Piano roll switch turns each pitch staff into a row per key, keys
   named on the left (`C4`, `C♯4`…), each note a bar as long as its sound, joined to the bar before
   when a tie held it on (`heldHz`). A bar sits at the height it sounds (music's `hz`, against
-  the project's A4 from `music.settings`, as the staff spells it), so a pitch between two keys sits between their rows, its tooltip giving the cents; a pitch with no hertz
+  the project's A4 and the first meter from `music.settings`, as the staff spells it), so a pitch between two keys sits between their rows, its tooltip giving the cents; a pitch with no hertz
   sits by its name. The keys sounding now show in the theme's accent, never black.
 - **Condensed:** the Separate parts/Condensed switch puts every thread's pitches on one grand staff, a reduction: from C4 up on the treble staff, lower on the bass. Parts sharing a staff in a bar point their stems up (the higher half) or down (the lower half); parts of one direction and one rhythm merge into chords, otherwise later ones move a head right; a unison of one value shares a head, of two values the lower moves right. Rests are hidden. Bars, key, meter and tempo come from the first part; parts in different meters make it unavailable, and the score says why. Drums keep their own staves. A view only: an edit tried there says "Switch to Separate parts to edit."
 - **Drum staff:** the kit by the score's drum key and heads (× hi-hat, crash, clap; diamond ride
@@ -110,7 +110,7 @@ The parts, each in its own file:
 
 - `read-messages.ts`: checks each message's fields, since they come from other plugins;
 - `live-score.ts`: the score model, plain data and plain functions, tested without React;
-- `bars.ts`: which bar each note starts in, from music's meter, and where bar lines go;
+- `bars.ts`: which bar each note starts in, from the project's meter and music's changes to it, and where bar lines go;
 - `heard-notes.ts`, `written-*.ts`, `accidentals.ts`, `beams.ts`, `stem-lines.ts`,
   `key-signature-signs.ts`, `instrument-names.ts`: the written notes and notation rules;
 - `score-keeper.ts`: listens to the messages and keeps the score for the window;
@@ -118,8 +118,8 @@ The parts, each in its own file:
 - `staff-glyphs.ts`, `staff-symbols.ts`, `rest-place.ts`: the clefs and accidentals as outlines measured in steps (a music font's letters sit differently in every font), and where each clef, sign, time signature number, dot and rest sits on the lines;
 - `piano-roll-plan.ts`, `condensed-score.ts`, `condensed-voices.ts`: the piano roll, and Condensed;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
-- `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
-- `path-strip-plan.ts`: which lines each square of the path strip draws;
+- `turtle-path.ts`: the lines a turtle's moves drew, as SVG path data, and the square that fits them;
+- `path-strip-plan.ts`: the path each square of the path strip draws, going on from the square before;
 - `loop-brackets.ts`: which notes and moves came from one run of a loop, and its passes;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`, `score-playback.ts`: where a run time goes, and playing a note or a bar;

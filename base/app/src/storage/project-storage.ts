@@ -1,14 +1,21 @@
-import { readSaveFile } from '@rbs/program';
+import { ProjectFileError, readSaveFile } from '@rbs/program';
 import type { Kernel } from '@rbs/kernel';
-import type { OpenProblem, Program } from '@rbs/program';
-import type { Position, Project, ReadFileResult, ReplaceKeeper } from '@rbs/plugin-api';
+import type { OpenProblem, Program, ProjectFileProblem } from '@rbs/program';
+import type {
+  PlainObject,
+  Position,
+  Project,
+  ReadFileResult,
+  ReplaceKeeper,
+} from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { listBlobHashes } from './asset-blobs';
-import { startAutosave } from './autosave';
+import { isQuotaError, startAutosave } from './autosave';
 import { readExampleAssets } from './example-assets';
 import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
+import type { UnsavedProject } from './backup';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
 import {
@@ -67,8 +74,9 @@ export type ProjectStorage = DeletedProjectActions & {
   appStorage: AppStorage;
   listProjects(): Promise<ProjectSummary[]>;
   /** Opens the project the page's address names, if it is stored; else the last opened one, or a new one if
-      none is stored. Call it once at start. */
-  openLastProject(idInAddress?: string): Promise<OpenProblem[]>;
+      none is stored. One that can't be opened stays stored, and the next one opens; the answer says why.
+      Call it once at start. */
+  openLastProject(idInAddress?: string): Promise<ProjectFileProblem | undefined>;
   openProject(id: string): Promise<OpenProblem[]>;
   /** Opens a new project with its first blocks. A blank open project becomes it, so none is left behind. */
   newProject(): Promise<void>;
@@ -104,7 +112,8 @@ export type ProjectStorage = DeletedProjectActions & {
     at: Position,
   ): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
-  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<void>;
+  /** Adds a backup's projects and settings, and gives back the settings it stored, by name. */
+  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<PlainObject>;
   /** The ids of the projects that have a backup from before an upgrade. */
   listUpgradeBackups(): Promise<Set<string>>;
   /** A project's backup from before its upgrade, as a save file to download. */
@@ -113,8 +122,10 @@ export type ProjectStorage = DeletedProjectActions & {
   cleanUp(): Promise<void>;
   /** Hashes of the assets stored in this browser, for `pasteFragment`. */
   storedAssetHashes(): Promise<Set<string>>;
-  /** Saves any waiting change now: before a reload or a plugin rebuild. */
+  /** Saves any waiting change now, and rejects if it can't be saved: before a reload. */
   flush(): Promise<void>;
+  /** The same, but a full disk only shows as the save state: before a plugin rebuild, which keeps the project open. */
+  saveInBackground(): Promise<void>;
   /** A stored project as a save file, without opening it. */
   storedProjectFile(id: string, untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
   duplicateProject(id: string, title: string): Promise<void>;
@@ -122,7 +133,7 @@ export type ProjectStorage = DeletedProjectActions & {
   readStoredProject(id: string): Promise<Project | undefined>;
 };
 
-async function openProject(running: Running, id: string): Promise<OpenProblem[]> {
+async function openStored(running: Running, id: string): Promise<OpenProblem[]> {
   const text = await store.readProjectText(running.database, id);
   if (text === undefined) throw new Error(`Project ${id} is not stored`);
   const problems = await openText(running, text);
@@ -130,17 +141,41 @@ async function openProject(running: Running, id: string): Promise<OpenProblem[]>
   return problems;
 }
 
+// The waiting changes are saved before the stored text is read, so opening the open project again keeps them.
+async function openProject(running: Running, id: string): Promise<OpenProblem[]> {
+  await running.autosave.flush();
+  return openStored(running, id);
+}
+
+// Opens the first of these that can be opened, or else a new project. Gives back why the first refused one was refused.
+async function openFirstThatCan(
+  running: Running,
+  projects: readonly ProjectSummary[],
+): Promise<ProjectFileProblem | undefined> {
+  let problem: ProjectFileProblem | undefined;
+  for (const { id } of projects) {
+    try {
+      await openProject(running, id);
+      return problem;
+    } catch (error) {
+      if (!(error instanceof ProjectFileError)) throw error;
+      problem ??= error.problem;
+    }
+  }
+  await makeNewProject(running);
+  return problem;
+}
+
 // The project the address names, else the last opened one if it is still stored, else the last changed one, else a new one.
-async function openLastProject(running: Running, idInAddress?: string): Promise<OpenProblem[]> {
+async function openLastProject(
+  running: Running,
+  idInAddress?: string,
+): Promise<ProjectFileProblem | undefined> {
   const lastOpened = await running.database.read('appState', LAST_PROJECT_KEY);
   const projects = await store.listProjects(running.database);
-  const last =
-    projects.find((project) => project.id === idInAddress) ??
-    projects.find((project) => project.id === lastOpened) ??
-    projects[0];
-  if (last !== undefined) return openProject(running, last.id);
-  await makeNewProject(running);
-  return [];
+  const named = projects.filter((project) => project.id === idInAddress);
+  const last = projects.filter((project) => project.id === lastOpened);
+  return openFirstThatCan(running, [...named, ...last, ...projects]);
 }
 
 async function renameProject(running: Running, id: string, title: string): Promise<void> {
@@ -158,9 +193,10 @@ async function deleteProject(running: Running, id: string): Promise<void> {
   if (open.id === id) {
     const isBlank = isOpenProjectBlank(running.program);
     const projects = await store.listProjects(running.database);
-    const other = projects.find((project) => project.id !== id);
-    if (other === undefined) await makeNewProject(running);
-    else await openProject(running, other.id);
+    await openFirstThatCan(
+      running,
+      projects.filter((project) => project.id !== id),
+    );
     // Leaving a blank project has deleted it already, and told the plugins.
     if (isBlank) return;
   }
@@ -209,11 +245,12 @@ async function importBackupOver(
   running: Running,
   bytes: Uint8Array,
   choose: ChooseForSameProject,
-): Promise<void> {
+): Promise<PlainObject> {
   await running.autosave.flush();
-  const storedIds = await importBackup(running.database, bytes, choose);
+  const { projectIds, settings } = await importBackup(running.database, bytes, choose);
   const openId = running.program.read().id;
-  if (storedIds.includes(openId)) await openProject(running, openId);
+  if (projectIds.includes(openId)) await openStored(running, openId);
+  return settings;
 }
 
 async function cleanUp(running: Running): Promise<void> {
@@ -223,11 +260,23 @@ async function cleanUp(running: Running): Promise<void> {
   );
 }
 
+// Saves the waiting changes. If the disk is full they are only in memory, so the open project's text is given back.
+async function saveOrGiveText(running: Running): Promise<UnsavedProject | undefined> {
+  try {
+    await running.autosave.flush();
+    return undefined;
+  } catch (error) {
+    if (!isQuotaError(error)) throw error;
+    return { id: running.program.read().id, text: saveProjectText(running) };
+  }
+}
+
 // The open project's waiting changes are saved first, so its stored copy is up to date.
 function makeStoredActions(running: Running) {
   return {
     storedProjectFile: async (id: string, untitled: string) => {
-      await running.autosave.flush();
+      const unsaved = await saveOrGiveText(running);
+      if (unsaved?.id === id) return saveToFile(running, untitled);
       return storedProjectFile(running.database, id, untitled);
     },
     duplicateProject: async (id: string, title: string) => {
@@ -280,16 +329,14 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     mergeFromFile: (bytes, at) => mergeFromFile(parts, bytes, at),
     mergeExample: (projectText, readAssetFile, at) =>
       mergeExample(parts, projectText, readAssetFile, at),
-    exportAll: async () => {
-      await autosave.flush();
-      return exportAll(parts.database);
-    },
+    exportAll: async () => exportAll(parts.database, await saveOrGiveText(running)),
     importBackup: (bytes, choose) => importBackupOver(running, bytes, choose),
     listUpgradeBackups: () => listUpgradeBackups(parts.database),
     upgradeBackupFile: (id, untitled) => upgradeBackupFile(parts.database, id, untitled),
     cleanUp: () => cleanUp(running),
     storedAssetHashes: () => listBlobHashes(parts.database),
     flush: () => autosave.flush(),
+    saveInBackground: () => autosave.saveInBackground(),
     ...makeStoredActions(running),
     ...makeDeletedProjectActions(running),
   };

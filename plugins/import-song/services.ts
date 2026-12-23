@@ -73,8 +73,6 @@ export type SongFileType = {
 export type SongReader = SongFileType & {
   /** The words of one of the reader plugin's text keys, for its problems. */
   findText(key: string): string;
-  /** Says one of the reader plugin's text keys out loud, for its problems. */
-  announce(key: string): void;
 };
 
 /** A sign or words that make play jump: a segno or coda marks where its bar starts; the others,
@@ -94,6 +92,15 @@ export type BarRepeat = {
   jumps: JumpMark[];
 };
 
+/** One bar (a measure) of a part: its notes and changes, timed from the bar's start, and how long it lasts. */
+export type SongBar = { notes: ImportedNote[]; changes: SongChange[]; length: Fraction };
+
+/** A part's bars as the file writes them, and their indexes in played order. */
+export type PlayedBars = { bars: readonly SongBar[]; order: readonly number[] };
+
+/** Each part's notes, and every part's changes, timed from the start of the song. */
+export type TimedSong = { notes: ImportedNote[][]; changes: SongChange[] };
+
 /** The grace notes before one main note: slashed (an acciaccatura) or not (an appoggiatura), and
  * each one's written length in whole notes, when the file gives it. */
 export type GraceGroup = { isSlashed: boolean; written: (Fraction | undefined)[] };
@@ -108,8 +115,9 @@ export type ImportSongService = {
   addReader(fileType: SongFileType, readerApi: PluginApi): void;
   /** Every file type added so far, for the window. */
   listReaders(): SongReader[];
-  /** Adds every part of a song as Start stacks, side by side, in one edit step, as Add to project does. */
-  addSong(song: ImportedSong): void;
+  /** Adds every part of a song as Start stacks, side by side, in one edit step, as Add to project does.
+   * Gives false, and adds nothing, when its note lengths are too odd to write as blocks. */
+  addSong(song: ImportedSong): boolean;
   /** Our nearest instrument for a General MIDI program (0 to 127), like `sound.violin` for 40. */
   instrumentOf(program: number): string;
   /** The nearest kit sound for a General MIDI drum key, like `snare` for 38. */
@@ -121,6 +129,9 @@ export type ImportSongService = {
   /** The bars' indexes in played order: each repeat played again, each ending only on its own pass,
    * then D.C. and D.S. jumps. Undefined when the bars would play too long, for a broken file. */
   playOrder(bars: readonly BarRepeat[]): number[] | undefined;
+  /** Times every part's bars from the start of the song, after the changes it starts with. Where play goes back or
+   * skips on, the tempo, meter and key written before that bar hold again. */
+  timeBars(parts: readonly PlayedBars[], startChanges: readonly SongChange[]): TimedSong;
   /** How long each grace note of a group plays, from the start of the main note, which plays the rest. */
   graceLengths(mainLength: Fraction, group: GraceGroup): Fraction[];
   /** A pitch written as a letter, sharps (above 0) or flats (below 0) and octave, like F♯4, as a key and spelling. */

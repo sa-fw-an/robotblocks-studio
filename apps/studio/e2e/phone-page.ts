@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import { middleOf } from './pointer-page';
+import { boxOf, middleOf } from './pointer-page';
 
 /** The two phone sizes the app is checked at, in portrait. */
 export const PHONES = [
@@ -9,7 +9,10 @@ export const PHONES = [
 ];
 
 /** The dialogs the project menu opens that fill a phone's screen, by menu item and title. */
-export const PROJECT_DIALOGS = [{ action: 'Examples…', title: 'Examples' }];
+export const PROJECT_DIALOGS = [
+  { action: 'Open…', title: 'My Projects' },
+  { action: 'Examples…', title: 'Examples' },
+];
 
 /** The phone's one bottom bar. */
 export function bottomBar(page: Page): Locator {
@@ -136,8 +139,7 @@ export function overlappingToolbarParts(page: Page): Promise<string[]> {
 export async function roundedBox(
   target: Locator,
 ): Promise<Record<'x' | 'y' | 'width' | 'height', number>> {
-  const box = await target.boundingBox();
-  if (box === null) throw new Error('The element is not on the page');
+  const box = await boxOf(target);
   return {
     x: Math.round(box.x),
     y: Math.round(box.y),

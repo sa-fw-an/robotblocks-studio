@@ -180,6 +180,18 @@
     "confirm": "Meine Änderungen rückgängig machen",
     "cancel": "Weiter bearbeiten"
   },
+  "removeDialog": {
+    "title": "Diese Speicherung entfernen?",
+    "body": "„{message}“ ist nur in diesem Browser und noch nicht auf Planet. Einmal entfernt, kommt es nicht zurück. Dein geöffnetes Projekt bleibt, wie es ist.",
+    "confirm": "Entfernen",
+    "cancel": "Behalten"
+  },
+  "removeProjectDialog": {
+    "title": "Dieses Projekt entfernen?",
+    "body": "„{message}“ ist noch nicht auf Planet. Auch alle seine Momente, die in diesem Browser warten, werden entfernt und kommen nicht zurück. Dein geöffnetes Projekt bleibt, wie es ist.",
+    "confirm": "Entfernen",
+    "cancel": "Behalten"
+  },
   "reportDialog": {
     "title": "Dieses Projekt melden?",
     "body": "Melde „{title}“, wenn es gemein oder nicht sicher ist. Jemand, der sich um Planet kümmert, schaut es sich an.",
@@ -237,6 +249,7 @@
     "synced": "Was du offline gespeichert hast, ist jetzt auf Planet.",
     "wentBack": "Zu diesem Moment zurückgegangen. Rückgängig holt deine Änderungen zurück.",
     "cleared": "Deine Änderungen sind rückgängig gemacht. Rückgängig holt sie zurück.",
+    "removed": "Entfernt.",
     "branched": "Zweig gemacht.",
     "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen.",
     "offerClosed": "Angebot abgelehnt.",
@@ -269,7 +282,8 @@
     "notYourPassword": "Das ist nicht dein Passwort.",
     "wrongCode": "Benutzername oder Wiederherstellungscode stimmt nicht.",
     "tooManyTries": "Zu viele Versuche. Warte ein paar Minuten und probiere es noch einmal.",
-    "draftsNeedSignIn": "Melde dich an, um offline Gespeichertes an Planet zu senden."
+    "draftsNeedSignIn": "Melde dich an, um offline Gespeichertes an Planet zu senden.",
+    "onItsWay": "Es ist schon auf Planet oder gerade unterwegs, deshalb wurde es nicht entfernt."
   },
   "link": {
     "pressPlay": "Drück Spielen, um dieses Projekt zu hören.",

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Icon, IconButton } from '@rbs/plugin-api';
 import type { ListQuery } from '../explore-calls';
@@ -61,7 +61,7 @@ function SearchBox({
       className="planet-search"
       onSubmit={(event) => {
         event.preventDefault();
-        search({ ...query, text: typed, page: 1 });
+        search({ ...query, text: typed });
       }}
     >
       <Icon name="search" />
@@ -175,6 +175,10 @@ export function PlanetPage(props: PageProps): ReactNode {
   const { planet } = props;
   const titleId = useId();
   const page = useTakeFocus();
+  // A task disables or removes the button that started it, and with the focus nowhere, Escape would not close the page.
+  useEffect(() => {
+    if (document.activeElement === document.body) page.current?.focus();
+  }, [page, planet.isBusy]);
   return (
     <section
       ref={page}

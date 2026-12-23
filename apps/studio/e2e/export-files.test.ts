@@ -1,13 +1,10 @@
 import { readFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { chooseFromProjectMenu, exportFromProjectMenu } from './project-menu-page';
 import { turnOnPlugins } from './settings-page';
-import { openFile } from './open-project-page';
-
-const EXPORT_TONES = readFileSync(new URL('../tests/projects/export-tones.json', import.meta.url));
+import { openTestProject } from './stage-page';
 
 // Export tones plays A4 on a sine for 0.5 s, then rests 1 s, three times at 120 a minute:
 // 4.5 s, plus the WAV's 1.5 s tail. These are the run times live play books.
@@ -43,11 +40,7 @@ test.beforeEach(async ({ page }) => {
   await openApp(page);
   await pickPreset(page, 'Music');
   await turnOnPlugins(page, ['MIDI export', 'WAV export']);
-  await openFile(page, {
-    name: 'export-tones.json',
-    mimeType: 'application/json',
-    buffer: EXPORT_TONES,
-  });
+  await openTestProject(page, 'export-tones.json');
   await expect(page.locator('.rbs-title-name')).toHaveText('Export tones');
 });
 
@@ -103,11 +96,7 @@ const LOUDNESS_SPAN_SECONDS = 0.25;
 const TOLERANCE_DECIBELS = 1.5;
 
 test('a WAV export plays each instrument at its set loudness, within 1.5 dB', async ({ page }) => {
-  await openFile(page, {
-    name: 'loudness.json',
-    mimeType: 'application/json',
-    buffer: readFileSync(new URL('../tests/projects/loudness.json', import.meta.url)),
-  });
+  await openTestProject(page, 'loudness.json');
   await expect(page.locator('.rbs-title-name')).toHaveText('Loudness');
 
   const wav = await exportFile(page, 'WAV sound file');

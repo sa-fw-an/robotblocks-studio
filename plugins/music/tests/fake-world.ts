@@ -14,15 +14,10 @@ import type {
   SettingDefinition,
   Signal,
 } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import type { HitBooking, NoteBooking, SoundService } from '../../sound/services';
 import { makeNoteHearers } from '../note-hearers';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(readonly code: string) {
-    super(`ctx.fail('${code}')`);
-  }
-}
 
 /** What the blocks inside a mouth do, given the same ctx: usually running more blocks. */
 type MouthRun = (ctx: BlockCtx) => MayPause<Signal | undefined>;
@@ -155,20 +150,7 @@ function partsMusicNeverUses() {
 }
 
 function fakeProject(setup: FakeSetup): Project {
-  return {
-    format: 1,
-    id: 'fake',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: setup.pluginData ?? {},
-    assets: [],
-    stacks: [],
-    blocks: setup.blocks ?? {},
-  };
+  return { ...EMPTY_PROJECT, pluginData: setup.pluginData ?? {}, blocks: setup.blocks ?? {} };
 }
 
 /** Makes a fake ctx for one thread at run time 0, with a fake sound service. */

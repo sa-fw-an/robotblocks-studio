@@ -28,13 +28,16 @@ function readKept(): Record<string, unknown> {
 
 /** Keeps the server's answer for the first page of a list, so Explore shows it again when Planet can't be reached. */
 export function keepList(query: ListQuery, answer: unknown): void {
-  if (query.page !== 1) return;
   const kept = Object.entries(readKept()).filter(([name]) => name !== nameOf(query));
   const newest = [[nameOf(query), answer], ...kept].slice(0, MOST_KEPT_LISTS);
-  localStorage.setItem(storageKey(), JSON.stringify(Object.fromEntries(newest)));
+  try {
+    localStorage.setItem(storageKey(), JSON.stringify(Object.fromEntries(newest)));
+  } catch {
+    // The browser's storage is full. The kept list is only a spare for offline, so Explore goes on without it.
+  }
 }
 
 /** The server's answer for the first page of a list as last seen here, unchecked, or undefined when none was kept. */
 export function findKeptList(query: ListQuery): unknown {
-  return query.page === 1 ? readKept()[nameOf(query)] : undefined;
+  return readKept()[nameOf(query)];
 }

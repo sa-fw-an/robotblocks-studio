@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { Incoming, IncomingChanges } from '@rbs/plugin-api';
 import { copyBlocks, createProgram, pasteFragment } from '../src/index';
-import { makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
+import { BELL, makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
 // A logic plugin whose hook writes down what it heard and gives back the changes it is handed.
 function setupWithHook(changes: IncomingChanges) {
@@ -57,15 +57,6 @@ test('a plugin can only change blocks that are coming in', () => {
   ).toThrow('Block mine is not coming in');
 });
 
-const BELL = {
-  id: 'a1',
-  name: 'bell.wav',
-  type: 'audio/wav',
-  size: 4,
-  hash: 'bell',
-  file: 'assets/a1.wav',
-};
-
 test("the plugin hears each incoming file's id in the project: a new one, or the same file's id", () => {
   const { setup, heard } = setupWithHook({});
   const horn = { ...BELL, id: 'a2', name: 'horn.wav', hash: 'horn', file: 'assets/a2.wav' };
@@ -76,7 +67,7 @@ test("the plugin hears each incoming file's id in the project: a new one, or the
     ...makeProject({ p1: picture }, [{ top: 'p1', x: 0, y: 0 }]),
     assets: [BELL, horn],
   };
-  const merge = makePasteSetup(['bell', 'horn']);
+  const merge = makePasteSetup([BELL.hash, 'horn']);
 
   program.merge(JSON.stringify(other), merge);
 

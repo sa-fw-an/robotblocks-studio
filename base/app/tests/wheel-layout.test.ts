@@ -49,7 +49,7 @@ test('a ring grows deeper when its long words need more room', () => {
 });
 
 test('a ring too crowded for flat words turns them along the radius, never upside down', () => {
-  const names = [...Array(20).keys()].map((index) => `drums.sound-${String(index)}`);
+  const names = [...Array(20).keys()].map((index) => `shore.sound-${String(index)}`);
   const [ring] = layOutWheel([ringOf(names)], measure).rings;
   const turns = ring?.wedges.map((wedge) => wedge.fit.turn) ?? [];
   expect(turns.every((turn) => turn !== 0)).toBe(true);

@@ -1,5 +1,6 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import { expect, test } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import { findEnglish } from './old-files';
@@ -10,13 +11,9 @@ function findFullKey(fullKey: string): string {
 }
 
 function startWithOnlyItsNeeds() {
-  return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
-    base: { ...makeBaseStandIns(), findText: findFullKey },
-    reportError: (error) => {
-      throw error;
-    },
+  return startWithBase([{ info, load: () => Promise.resolve(contents) }], [info.name], {
+    ...makeBaseStandIns(),
+    findText: findFullKey,
   });
 }
 

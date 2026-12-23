@@ -3,6 +3,7 @@ import type { MusicKeyService } from '../music/services';
 import type { ToolsService } from '../tools/services';
 import type { ImportedPart, ImportedSong } from './services';
 import { songStacks } from './song-stacks';
+import { hasTooOddLengths } from './song-steps';
 import { joinTies } from './tied-notes';
 
 /** One part of the chosen song: what it is, its Start stacks (one for each voice), how many blocks they are, and whether to add it. */
@@ -13,8 +14,10 @@ export type SongPart = {
   isChosen: boolean;
 };
 
-/** The parts of a song, every one chosen, each with its ties joined and the Start stacks written for it. */
-export function songParts(api: PluginApi, song: ImportedSong): SongPart[] {
+/** The parts of a song, every one chosen, each with its ties joined and the Start stacks written for it.
+ * Undefined when its note lengths are too odd to write as blocks. */
+export function songParts(api: PluginApi, song: ImportedSong): SongPart[] | undefined {
+  if (hasTooOddLengths(song)) return undefined;
   const key = api.services.get<MusicKeyService>('music.key');
   const joined = joinTies(song);
   const stacks = songStacks(joined, (semitones, songKey) => key.spellPitch(semitones, songKey));

@@ -68,7 +68,6 @@ export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
   const { state, keepState } = useKeptRulers(toolWindow, setup);
   const [made, setMade] = useState<Made | undefined>(undefined);
 
-  // Unsaved work is told from the click itself, not an effect: the App hands over a new toolWindow each time it draws.
   const save = (makeStep: MakeStep, madeWords: string) => {
     saveRulers(api, state.rulers, openedFrom, makeStep);
     setMade({ rulers: state.rulers, words: madeWords });

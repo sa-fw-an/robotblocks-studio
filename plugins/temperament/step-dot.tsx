@@ -5,6 +5,8 @@ import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
 const CENTS_PER_KEY = 1;
 const CENTS_PER_SHIFT_KEY = 10;
 const CENTS_DECIMALS = 1;
+// A click may move the pointer a little; only a longer move is a drag.
+const DRAG_START_PIXELS = 4;
 const DOT_SIZE = 8;
 const PICKED_DOT_SIZE = 12;
 const MOVE_KEYS: Record<string, number> = {
@@ -34,25 +36,34 @@ function keyCents(event: KeyboardEvent): number | undefined {
   return direction * (event.shiftKey ? CENTS_PER_SHIFT_KEY : CENTS_PER_KEY);
 }
 
+/** Where the pointer was pressed, and the cents it has dragged the dot to, once it has moved far enough. */
+type Drag = { startX: number; startY: number; cents?: number };
+
 // A drag shows the dot where the pointer is, and changes the step once, when it lets go.
 function useDrag(props: StepDotProps) {
-  const [dragCents, setDragCents] = useState<number | undefined>(undefined);
+  const [drag, setDrag] = useState<Drag | undefined>(undefined);
   const { move, index, centsAt } = props;
   const canMove = move !== undefined && index > 0;
   return {
-    shownCents: dragCents ?? props.cents,
+    shownCents: drag?.cents ?? props.cents,
     onPointerDown: (event: PointerEvent<SVGCircleElement>) => {
       if (!canMove) return;
       event.currentTarget.setPointerCapture(event.pointerId);
-      setDragCents(props.cents);
+      setDrag({ startX: event.clientX, startY: event.clientY });
     },
     onPointerMove: (event: PointerEvent<SVGCircleElement>) => {
-      if (dragCents !== undefined) setDragCents(centsAt(event));
+      if (drag === undefined) return;
+      const moved = Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY);
+      if (drag.cents === undefined && moved < DRAG_START_PIXELS) return;
+      setDrag({ ...drag, cents: centsAt(event) });
     },
     onPointerUp: () => {
-      if (dragCents === undefined) return;
-      setDragCents(undefined);
-      if (Math.abs(dragCents - props.cents) > 0) move?.(index, dragCents);
+      setDrag(undefined);
+      if (drag?.cents !== undefined) move?.(index, drag.cents);
+    },
+    // The browser took the touch over, as for a scroll, so the step stays where it was.
+    onPointerCancel: () => {
+      setDrag(undefined);
     },
   };
 }
@@ -96,6 +107,7 @@ export function StepDot(props: StepDotProps): ReactNode {
       onPointerDown={drag.onPointerDown}
       onPointerMove={drag.onPointerMove}
       onPointerUp={drag.onPointerUp}
+      onPointerCancel={drag.onPointerCancel}
     />
   );
 }

@@ -112,6 +112,7 @@
     "ask": "Tapuy",
     "askAbout": "Kay proyectomanta kutichiykuna",
     "helper": "Yanapaq",
+    "builder": "Ruwaq",
     "tuneMaker": "Taki ruwaq",
     "reflection": "Yuyaymanay",
     "askModes": "Imaynakuna",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Tapuy",
-      "text": "Tapuyqa bloqueykikunapa ladonpi kichakun. Yanapaqqa tapukuykunata kutichin, huk proyectotapas ruwanman allichanmanpas, Taki ruwaqqa takikunata ruwan, Yuyaymanaytaq ruwasqaykimanta riman. Tapuyqa huk servidorta munan."
+      "text": "Tapuyqa bloqueykikunapa ladonpi kichakun. Yanapaqqa tapukuykunata kutichin, huk proyectotapas ruwanman allichanmanpas, Ruwaqqa proyectoykipi nisqaykita ruwan, Taki ruwaqqa takikunata ruwan, Yuyaymanaytaq ruwasqaykimanta riman. Tapuyqa huk servidorta munan."
     },
     "planet": {
       "title": "Planeta",

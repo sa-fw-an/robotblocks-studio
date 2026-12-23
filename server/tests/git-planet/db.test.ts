@@ -12,19 +12,17 @@ test("Node's SQLite has FTS5, which Planet's search needs", () => {
   expect(options).toContain('ENABLE_FTS5');
 });
 
-test('the search index follows each new, changed and replaced project', () => {
+test('the search index follows each new, changed and deleted project', () => {
   const db = openDatabase(':memory:');
   const find = (word: string) =>
     db.prepare('SELECT repoName FROM projects_fts WHERE projects_fts MATCH ?').all(word);
   db.prepare("INSERT INTO projects (repoName, projectName) VALUES ('song', 'Thunder')").run();
   db.prepare("UPDATE projects SET projectName = 'Rain' WHERE repoName = 'song'").run();
-  db.prepare(
-    "INSERT OR REPLACE INTO projects (repoName, projectName) VALUES ('song', 'Snow')",
-  ).run();
 
   expect(find('thunder')).toEqual([]);
+  expect(find('rain')).toEqual([{ repoName: 'song' }]);
+  db.prepare("DELETE FROM projects WHERE repoName = 'song'").run();
   expect(find('rain')).toEqual([]);
-  expect(find('snow')).toEqual([{ repoName: 'song' }]);
 });
 
 test('runInTransaction keeps none of the changes when its work throws', () => {

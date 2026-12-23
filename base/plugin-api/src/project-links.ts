@@ -1,5 +1,5 @@
 import type { LinkPlace } from './edit-steps';
-import type { BlockId, Project } from './project';
+import type { BlockId, Project, ProjectBlock } from './project';
 
 /** The block another one hangs from, and the place on it where it hangs. */
 export type ParentLink = { parent: BlockId; place: LinkPlace };
@@ -9,6 +9,19 @@ export function listChain(project: Pick<Project, 'blocks'>, first: BlockId | und
   const chain: BlockId[] = [];
   for (let id = first; id !== undefined; id = project.blocks[id]?.next) chain.push(id);
   return chain;
+}
+
+/** Every block from `first` on, with its id, in the order they run: a block, the blocks in its mouths, then the block below. */
+export function listBlocksFrom(
+  project: Project,
+  first: BlockId | undefined,
+): { id: BlockId; block: ProjectBlock }[] {
+  return listChain(project, first).flatMap((id) => {
+    const block = project.blocks[id];
+    if (block === undefined) return [];
+    const inside = Object.values(block.inside ?? {});
+    return [{ id, block }, ...inside.flatMap((mouthTop) => listBlocksFrom(project, mouthTop))];
+  });
 }
 
 /** The block this one hangs from by `next` or a mouth, and where; undefined for a stack top or a plugged block. */

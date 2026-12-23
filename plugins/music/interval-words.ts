@@ -28,6 +28,7 @@ const NAMES_BY_SEMITONES: Record<number, Record<number, string>> = {
   21: { 5: 'Major thirteenth', 6: 'Diminished seventh, plus an octave' },
 };
 const LARGEST_NAMED = 21;
+const DIMINISHED_OCTAVE = 11;
 const COUNT_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 
 function countWord(octaves: number): string {
@@ -57,7 +58,10 @@ function nameOfSize(size: number, letterGap: number, octaves: number): string {
   let within = size;
   while (within > SEMITONES_PER_OCTAVE) within -= SEMITONES_PER_OCTAVE;
   const name = NAMES_BY_SEMITONES[within]?.[letterGap] ?? `${String(within)} steps`;
-  return `${name}, plus ${countWord(octaves)} ${octaveWord(octaves)}`;
+  // A diminished octave is one of the octaves already.
+  const isOctave = letterGap === 0 && within === DIMINISHED_OCTAVE;
+  const added = isOctave ? octaves - 1 : octaves;
+  return `${name}, plus ${countWord(added)} ${octaveWord(added)}`;
 }
 
 /** Names an interval in words, like `Perfect fifth` or `Major third below`. */

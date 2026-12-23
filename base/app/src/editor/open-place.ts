@@ -1,21 +1,11 @@
 import type { Position } from '@rbs/plugin-api';
-import { overlaps } from './area';
-import type { Area } from './area';
+import { overlaps, stackArea } from './area';
 import type { StackLayout } from './layout-types';
 
 // The room left between a new stack and the stack above it that was in its way.
 const GAP_BELOW_STACK = 16;
 
 type Size = { width: number; height: number };
-
-function stackArea(stack: StackLayout): Area {
-  return {
-    left: stack.x,
-    top: stack.y,
-    right: stack.x + stack.width,
-    bottom: stack.y + stack.height,
-  };
-}
 
 function findStackInTheWay(stacks: readonly StackLayout[], place: Position, size: Size) {
   const area = {

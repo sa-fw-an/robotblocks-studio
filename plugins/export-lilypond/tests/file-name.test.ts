@@ -1,22 +1,10 @@
 import type { ExportCtx, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { lilypondSettings } from '../lilypond-settings';
 import { startWithOnlyItsNeeds } from './start-lilypond';
 
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: 'Song',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Song' };
 
 // The Export menu's name for the file, with the file name setting set to `typed`.
 async function exportedName(typed: string): Promise<string | undefined> {

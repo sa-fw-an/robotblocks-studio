@@ -1,4 +1,4 @@
-import { fractionToText, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import { compareFractions, fractionToText, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { Fraction, WheelRing } from '@rbs/plugin-api';
 
 // The note wheel: 1/1 to 1/64 on the inside, then plain, dotted or triplet.
@@ -23,16 +23,12 @@ function choiceValue(choice: NoteChoice): Fraction {
   return multiplyFractions(makeFraction(1, choice.bottom), factor);
 }
 
-function isSameFraction(first: Fraction, second: Fraction): boolean {
-  return first.top === second.top && first.bottom === second.bottom;
-}
-
 /** The wedges that make this note value, if the wheel has them, like 1/4 dotted for 3/8. */
 export function findNoteChoice(noteValue: Fraction | undefined): NoteChoice | undefined {
   if (noteValue === undefined) return undefined;
   for (const bottom of NOTE_BOTTOMS) {
     const kind = NOTE_KINDS.find((candidate) => {
-      return isSameFraction(choiceValue({ bottom, kind: candidate }), noteValue);
+      return compareFractions(choiceValue({ bottom, kind: candidate }), noteValue) === 0;
     });
     if (kind !== undefined) return { bottom, kind };
   }

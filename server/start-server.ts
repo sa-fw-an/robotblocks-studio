@@ -63,17 +63,6 @@ async function runHandler(handler: Handler, request: RouteRequest): Promise<Repl
   }
 }
 
-// The caller's network address. A proxy adds the address it saw to the end of X-Forwarded-For, and a
-// caller can write anything before it, so only the last one is trusted, and only when TRUST_PROXY says so.
-function callerAddressOf(request: IncomingMessage, trustsProxy: boolean): string {
-  const forwarded = request.headers['x-forwarded-for'];
-  const lastForwarded =
-    typeof forwarded === 'string' ? forwarded.split(',').at(-1)?.trim() : undefined;
-  if (trustsProxy && lastForwarded !== undefined && lastForwarded !== '') return lastForwarded;
-  // A closed connection has no address; it gets no answer anyway.
-  return request.socket.remoteAddress ?? '';
-}
-
 // Aborts when the connection closes. After a sent answer that changes nothing.
 function hangUpSignal(response: ServerResponse): AbortSignal {
   const hangUp = new AbortController();
@@ -83,19 +72,15 @@ function hangUpSignal(response: ServerResponse): AbortSignal {
   return hangUp.signal;
 }
 
-async function answerRoute(
-  request: IncomingMessage,
-  response: ServerResponse,
-  handler: Handler,
-  trustsProxy: boolean,
-): Promise<Reply> {
+async function answerRoute(request: Request, response: Response, handler: Handler): Promise<Reply> {
   const hungUp = hangUpSignal(response);
   // A GET has no body to read, whatever it says.
   const body = request.method === 'GET' ? undefined : await readJson(request, BODY_SIZE);
   return runHandler(handler, {
-    url: new URL(request.url ?? '/', 'http://localhost'),
+    url: new URL(request.url, 'http://localhost'),
     body,
-    callerAddress: callerAddressOf(request, trustsProxy),
+    // A closed connection has no address; it gets no answer anyway.
+    callerAddress: request.ip ?? '',
     hungUp,
   });
 }
@@ -139,7 +124,7 @@ function checkCaller(allowedOrigins: readonly string[]): RequestHandler {
 }
 
 /** Answers the routes of the features that give plain routes, like health and ai. Any other path goes on. */
-function answerOwnRoutes(routes: Routes, trustsProxy: boolean): RequestHandler {
+function answerOwnRoutes(routes: Routes): RequestHandler {
   return (request, response, next) => {
     // No address in it, or none that can be read, like `//`: no route has that path.
     const path = URL.parse(request.originalUrl, 'http://localhost')?.pathname ?? '';
@@ -148,7 +133,7 @@ function answerOwnRoutes(routes: Routes, trustsProxy: boolean): RequestHandler {
       next();
       return;
     }
-    answerRoute(request, response, handler, trustsProxy).then((reply) => {
+    answerRoute(request, response, handler).then((reply) => {
       // A caller that hung up gets no answer.
       if (!response.destroyed) sendReply(request, response, reply);
     }, next);
@@ -185,13 +170,14 @@ export function makeServer(config: Config, features: readonly (Feature | RouterF
   const { routes, routers, featuresOn } = listFeatures(config, features);
   const app = express();
   app.disable('x-powered-by');
-  // Behind a trusted proxy, Express reads the caller's address the same way callerAddressOf does.
+  // A proxy adds the address it saw to the end of X-Forwarded-For, and a caller can write anything before it.
+  // So `request.ip` is the last one there, and only when TRUST_PROXY says so.
   app.set('trust proxy', config.trustsProxy ? 1 : false);
   app.use(checkCaller(config.allowedOrigins));
   app.use(limitOpenCalls());
   app.use(guardBodies());
   app.get('/events', makeEventsRoute(featuresOn));
-  app.use(answerOwnRoutes(routes, config.trustsProxy));
+  app.use(answerOwnRoutes(routes));
   for (const { path, router } of routers) app.use(path, router);
   app.use((request: Request, response: Response) => {
     sendReply(request, response, NOT_FOUND);

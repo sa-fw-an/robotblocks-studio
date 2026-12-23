@@ -2,17 +2,16 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { isRightToLeft } from '../reading-direction';
 import { ARROW_MOVES, ARROW_STEP } from './arrow-steps';
-import type { CardPlace } from './card-place';
+import { isMotionReduced } from '../motion-reduced';
+import { measureArea } from './card-place';
+import type { CardPlace, PlaceChange } from './card-place';
 import { followDrag } from './follow-drag';
 import { cornerAfterArrow, keepInside, nearestCorner } from './stage-card-place';
 import type { StageCardMemory, StageCorner } from './stage-card-place';
-import { measureArea, measurePlace } from './use-card-moves';
-import type { PlaceChange } from './use-card-moves';
 
 // The glide into a corner after a drop: calm, no bounce. Matches --rbs-motion-normal and --rbs-ease-out.
 const GLIDE_MS = 200;
 const GLIDE_EASE = 'cubic-bezier(0.2, 0.7, 0.3, 1)';
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 type StageMoveParts = {
   card: HTMLElement | null;
@@ -23,9 +22,14 @@ type StageMoveParts = {
 
 type Point = { x: number; y: number };
 
+// Where the card is now, measured in the page.
+function measurePlace(card: HTMLElement): CardPlace {
+  return { x: card.offsetLeft, y: card.offsetTop, width: card.offsetWidth };
+}
+
 // The window slides from where it was let go into its corner. With less motion asked for it just lands there.
 function glide(card: HTMLElement, from: Point): void {
-  if (window.matchMedia(REDUCED_MOTION).matches) return;
+  if (isMotionReduced()) return;
   const along = from.x - card.offsetLeft;
   const down = from.y - card.offsetTop;
   if (along === 0 && down === 0) return;

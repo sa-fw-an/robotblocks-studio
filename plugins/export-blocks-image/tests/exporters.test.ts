@@ -1,25 +1,14 @@
 // @vitest-environment happy-dom
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { ExportCtx, ExporterDefinition, Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 
 const PICTURE = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"></svg>';
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: 'Blocks',
-  created: '',
-  modified: '',
-  app: '0.1.0',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Blocks' };
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -29,14 +18,11 @@ afterEach(() => {
 async function findExporter(
   name: string,
 ): Promise<{ exporter: ExporterDefinition; ctx: ExportCtx }> {
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
+    makeBaseStandIns(),
+  );
   const exporter = kernel.registry.exporters.get(`${info.name}.${name}`);
   if (exporter === undefined) throw new Error(`No exporter called ${name}`);
   // Exporters of the blocks need only the picture, so the other parts fail if they are used.

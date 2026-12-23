@@ -31,7 +31,8 @@ The file is read as UTF-8 text, without any library.
   double; `^/` and `_/` a quarter tone up and down, and `^3/2` or `_1/4` that many semitones, which
   play as a pitch in `music.transpose`; capitals are octave 4 (C is middle C), small letters octave 5, and each `'` goes up an
   octave and each `,` down. Lengths multiply the unit: `2`, `/2`, `3/2`, `/` (a half) and `//` (a
-  quarter). Rests `z` and `x`; `Z4` and `X4` rest for 4 whole bars.
+  quarter). Rests `z` and `x`; `Z4` and `X4` rest for 4 whole bars,
+  each a bar of its own, so a jump falls on the same bar in every voice.
 - **Accidentals** hold to the bar line for their letter and octave only, as notation does; a
   natural cancels the signature until the bar line. A tie carries its pitch across the bar line to
   the tied note, but not to later notes. Every pitch keeps the file's spelling (B♭ stays ti♭).
@@ -78,7 +79,7 @@ The file is read as UTF-8 text, without any library.
 - **Fields in the music**, on their own line or inline like `[K:D]`, `[M:3/4]`, `[L:1/16]` and
   `[Q:1/4=60]`, change the key, meter, unit and tempo from their place on. Tempo, meter and key
   changes from every voice hold for the whole song.
-- **Octave clefs:** a voice or key with `clef=treble-8` or `clef=bass-8` sounds each note an
+- **Octave clefs:** a voice or key with `clef=treble-8` or `clef=bass-8` (`clef=` may be left out) sounds each note an
   octave lower than written, and `+8` an octave higher, until a key field names another clef.
 - **Drums:** a voice or key with `clef=perc` (or `perc`) is a drum part. Each note is a kit sound
   by its place on the staff, by the standard drum key the sheet music exporters write (F4 kick,

@@ -14,8 +14,8 @@ type FoundList = {
   problem: string | null;
 };
 
-/** What Explore found so far, how many times it was asked again, and how to ask again. */
-export type Found = FoundList & { tries: number; tryAgain: () => void };
+/** What Explore found so far, how many times it was asked again, and how to ask again or for the next page. */
+export type Found = FoundList & { tries: number; tryAgain: () => void; showMore: () => void };
 
 const LOADING: FoundList = {
   projects: [],
@@ -44,7 +44,7 @@ function withAnswer(now: FoundList, answer: Answer<ListedPage>): FoundList {
   };
 }
 
-// When the server comes back, or a new one is set, a list that failed or is an old one is asked for again.
+// When the server comes back, a list that failed or is an old one is asked for again.
 function useServerBack(planet: Planet, isStale: boolean, tryAgain: () => void): void {
   useEffect(() => {
     if (!isStale) return undefined;
@@ -64,23 +64,29 @@ export function useFound(planet: Planet, query: ListQuery): Found {
   const [tries, setTries] = useState(0);
   const latestAsk = useRef(0);
   const queryKey = JSON.stringify(query);
+  // The page asked for belongs to its query, so another query starts at the first page again.
+  const [asked, setAsked] = useState({ queryKey, page: 1 });
+  const page = asked.queryKey === queryKey ? asked.page : 1;
   useEffect(() => {
     // Only the newest ask's answer is shown.
     latestAsk.current += 1;
     const ask = latestAsk.current;
-    setFound((now) => (query.page === 1 ? LOADING : { ...now, isLoading: true }));
-    void listProjects(planet.server, query).then((answer) => {
+    setFound((now) => (page === 1 ? LOADING : { ...now, isLoading: true }));
+    void listProjects(planet.server, query, page).then((answer) => {
       if (ask !== latestAsk.current) return;
       setFound((now) => withAnswer(now, answer));
       // With no projects the problem takes the list's place; under a list, the status line says it.
-      if (!answer.isOk && query.page > 1) planet.say(answer.problem);
+      if (!answer.isOk && page > 1) planet.say(answer.problem);
     });
     // The query's words say everything that changes the answer.
-  }, [queryKey, tries]);
+  }, [queryKey, page, tries]);
   const tryAgain = () => {
     planet.hush();
     setTries((count) => count + 1);
   };
   useServerBack(planet, found.problem !== null || found.isKeptHere, tryAgain);
-  return { ...found, tries, tryAgain };
+  const showMore = () => {
+    setAsked({ queryKey, page: page + 1 });
+  };
+  return { ...found, tries, tryAgain, showMore };
 }

@@ -15,6 +15,7 @@ test('scalar steps inside a transpose follow the written scale, so each repeat i
   const run = await runMusicText(readExampleFile('arpeggios-extended-to-13th.json'));
   const heard = run.bookings.notes.map((note) => semitonesFromA4(note.hz));
   const first = heard.slice(0, NOTES_PER_REPEAT);
+  expect(heard.length).toBeGreaterThan(NOTES_PER_REPEAT);
 
   // The example transposes each repeat a whole step (2 semitones) lower than the one before.
   for (let repeat = 1; repeat * NOTES_PER_REPEAT < heard.length; repeat += 1) {

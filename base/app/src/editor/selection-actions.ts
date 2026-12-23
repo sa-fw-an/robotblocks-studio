@@ -16,7 +16,7 @@ export function deleteSelection(editor: BlockEditor, tops: readonly BlockId[]): 
   const project = editor.source.read();
   const items = tops.map((top) => makeTrashItem(editor, project, top));
   editor.source.apply(makeDeleteManyStep(project, tops));
-  for (const item of items) putInTrash(editor.trash, item);
+  putInTrash(editor.trash, ...items);
   editor.view.setState({ selection: [] });
 }
 

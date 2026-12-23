@@ -1,14 +1,12 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
-import { openFile } from './open-project-page';
+import { openTestProject } from './stage-page';
 import { workspace, workspaceBlocks } from './workspace-page';
 import { dropdown } from './dropdown-page';
 import { chooseTheme } from './settings-page';
 import { openTool } from './tool-page';
 
-const KEYBOARD_DO_TO_SOL = new URL('../tests/projects/keyboard-do-to-sol.json', import.meta.url);
 // Longer than the 100 ms in which presses make one chord, so each key is a note of its own.
 const HOLD_MILLISECONDS = 300;
 // The narrowest window that still shows tool windows rather than phone sheets squeezes each note's controls.
@@ -18,11 +16,7 @@ const NARROW_WINDOW = { width: 700, height: 800 };
 async function openKeyboardBlock(page: Page): Promise<Locator> {
   await openApp(page);
   await pickPreset(page, 'Music');
-  await openFile(page, {
-    name: 'keyboard-do-to-sol.json',
-    mimeType: 'application/json',
-    buffer: await readFile(KEYBOARD_DO_TO_SOL),
-  });
+  await openTestProject(page, 'keyboard-do-to-sol.json');
   const keyboardBlock = workspace(page).locator('[data-block="k1"]');
   await expect(keyboardBlock).toHaveAttribute('aria-label', /^music keyboard/);
   await keyboardBlock.click({ position: { x: 30, y: 12 } });
@@ -101,12 +95,18 @@ test('the computer keys play as soon as the tool opens, a picked note takes a ne
 
   await page.keyboard.press('a', { delay: HOLD_MILLISECONDS });
   await tool.getByRole('button', { name: 'Make blocks' }).click();
+  // The keyboard block's own pitches are named do to sol. The tool writes the recorded note with a letter.
+  const pitches = (words: string) =>
+    workspace(page).getByRole('treeitem', { name: new RegExp(`^pitch ${words}`) });
+  await expect(pitches('C 4')).toHaveCount(1);
   const count = await workspaceBlocks(page).count();
   await recorded.getByRole('button', { name: 'do 4, play new keys for note 1' }).click();
   await page.keyboard.press('d', { delay: HOLD_MILLISECONDS });
   await expect(recorded).toContainText('mi 4');
   await tool.getByRole('button', { name: 'Update blocks' }).click();
 
+  await expect(pitches('E 4')).toHaveCount(1);
+  await expect(pitches('C 4')).toHaveCount(0);
   await expect(workspaceBlocks(page)).toHaveCount(count);
 });
 

@@ -1,3 +1,4 @@
+import { addFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   HairpinKind,
@@ -6,12 +7,13 @@ import type {
   Score,
   ScoreChange,
   ScoreKey,
+  ScoreMeasure,
   ScoreMeter,
   ScorePart,
   ScorePitch,
   WrittenNote,
 } from '../score/services';
-import { isDrumPart, lineNames } from './lilypond-drums';
+import { isDrumPart } from './lilypond-drums';
 import type { LilypondOptions } from './lilypond-score';
 import { verseWords } from './lilypond-lyrics';
 import { lilypondString, partIdentifier } from './lilypond-names';
@@ -22,18 +24,7 @@ const LILYPOND_VERSION = '2.24.0';
 const PLAIN_OCTAVE = 3;
 const SHARPS = ['', 'is', 'isis'];
 const FLATS = ['', 'es', 'eses'];
-// The modes LilyPond knows by name. Others are written as major or minor.
-const LILYPOND_MODES = [
-  'major',
-  'minor',
-  'ionian',
-  'dorian',
-  'phrygian',
-  'lydian',
-  'mixolydian',
-  'aeolian',
-  'locrian',
-];
+
 function alterName(step: string, alter: number): string {
   const name = alter < 0 ? (FLATS[-alter] ?? '') : (SHARPS[alter] ?? '');
   return step.toLowerCase() + name;
@@ -67,13 +58,8 @@ function isTiedAfter(note: WrittenNote): boolean {
   return note.isTiedToNext || (isSingle && isTiedPitch(note, 0));
 }
 
-function lilypondMode(mode: string): string {
-  if (LILYPOND_MODES.includes(mode)) return mode;
-  return mode.includes('minor') ? 'minor' : 'major';
-}
-
 function keyText(key: ScoreKey): string {
-  return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${lilypondMode(key.mode)}`;
+  return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${key.mode}`;
 }
 
 function meterText(meter: ScoreMeter, meterNumbers: MeterNumbers): string {
@@ -123,8 +109,8 @@ function marksText(marks: NoteMarks | undefined): string {
 }
 
 // A percussion line names its sound above the note, small, where the sound changes.
-function nameMarkup(name: string | undefined): string {
-  return name === undefined ? '' : `^\\markup \\small ${lilypondString(name)}`;
+function nameMarkup(names: readonly string[] | undefined): string {
+  return names === undefined ? '' : `^\\markup \\small ${lilypondString(names.join(' + '))}`;
 }
 
 // A whole-bar rest is LilyPond's R, as long as the bar: R1 in 4/4, R1*3/4 in 3/4.
@@ -137,9 +123,9 @@ function soundAndDuration(note: WrittenNote): string {
 }
 
 // `change` is the note's key, meter and tempo change, already written.
-function noteText(note: WrittenNote, change: string, name: string | undefined): string {
+function noteText(note: WrittenNote, change: string): string {
   const tie = isTiedAfter(note) ? ' ~' : '';
-  const text = soundAndDuration(note) + marksText(note.marks) + nameMarkup(name) + tie;
+  const text = soundAndDuration(note) + marksText(note.marks) + nameMarkup(note.soundNames) + tie;
   const tuplet = note.tuplet;
   if (tuplet === undefined) return change + text;
   const opening = `${change}\\tuplet ${String(tuplet.actual)}/${String(tuplet.normal)} { `;
@@ -148,10 +134,16 @@ function noteText(note: WrittenNote, change: string, name: string | undefined): 
   return tuplet.place === 'last' ? `${change}${text} }` : change + text;
 }
 
-// LilyPond wants the pickup's length as a note length, times a count when it isn't one note: 3/8 is `8*3`.
-function partialText(pickup: Fraction): string {
-  const count = pickup.top === 1 ? '' : `*${String(pickup.top)}`;
-  return `\\partial ${String(pickup.bottom)}${count}`;
+// How much of a bar is left to play, as a part of a whole note, since a tuplet's 1/12 is no note length.
+function partialText(length: Fraction): string {
+  return `\\partial 1*${String(length.top)}/${String(length.bottom)}`;
+}
+
+// LilyPond counts beats itself, so a bar a meter change cuts short must say how long it is.
+function cutShortText(measure: ScoreMeasure): string {
+  if (measure.isCutShort !== true) return '';
+  const lengths = measure.notes.map((note) => note.length);
+  return `${partialText(lengths.reduce(addFractions))} `;
 }
 
 function partHead(
@@ -162,22 +154,10 @@ function partHead(
   const head = isDrumPart(part) ? [] : [keyText(part.key)];
   head.push(meterText(part.meter, meterNumbers));
   // After the meter, since LilyPond prefers the meter before a partial.
-  if (part.pickup !== undefined) head.push(partialText(part.pickup));
+  const isPickupCut = part.measures[0]?.isCutShort === true;
+  if (part.pickup !== undefined && !isPickupCut) head.push(partialText(part.pickup));
   if (tempo !== undefined) head.push(tempoText(tempo));
   return head;
-}
-
-// Only on a percussion line, and only where the sound changes: the first sound, then each new one.
-function namesToShow(part: ScorePart): (string | undefined)[][] {
-  let shown = '';
-  return part.measures.map((measure) =>
-    measure.notes.map((note) => {
-      const names = lineNames(note);
-      if (part.clef !== 'percussion-line' || names === '' || names === shown) return undefined;
-      shown = names;
-      return names;
-    }),
-  );
 }
 
 function partMusic(
@@ -187,13 +167,11 @@ function partMusic(
   meterNumbers: MeterNumbers,
 ): string {
   const opening = isDrumPart(part) ? '\\drummode {' : '{';
-  const names = namesToShow(part);
-  const bars = part.measures.map((measure, bar) => {
-    const notes = measure.notes.map((note, place) => {
-      const change = changeText(note.change, part, meterNumbers);
-      return noteText(note, change, names[bar]?.[place]);
-    });
-    return `  ${notes.join(' ')} |`;
+  const bars = part.measures.map((measure) => {
+    const notes = measure.notes.map((note) =>
+      noteText(note, changeText(note.change, part, meterNumbers)),
+    );
+    return `  ${cutShortText(measure)}${notes.join(' ')} |`;
   });
   const head = partHead(part, tempo, meterNumbers).map((line) => `  ${line}`);
   const lines = [`${partIdentifier(index)} = ${opening}`, ...head, ...bars, '  \\bar "|."', '}'];

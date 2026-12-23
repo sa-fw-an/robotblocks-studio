@@ -1,7 +1,7 @@
 import { isUntouchedProject } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import { makeEmptyProject } from '@rbs/program';
-import { isOpenProjectBlank } from './blank-project';
+import { isOpenProjectBlank, isStoredCopyBlank } from './blank-project';
 import { openAsNewEntry, saveProjectText } from './open-text';
 import type { Running } from './open-text';
 import { newProjectId } from './project-files';
@@ -34,14 +34,18 @@ async function startOpenProjectAgain(running: Running): Promise<void> {
   await running.database.write(store.projectWrites(saveProjectText(running)));
 }
 
+async function canStartAgain({ program, database }: Running): Promise<boolean> {
+  return isOpenProjectBlank(program) && (await isStoredCopyBlank(database, program.read().id));
+}
+
 /** New: a blank project open now becomes the new project. Any other one stays stored, and a new one is made. */
 export async function newProject(running: Running): Promise<void> {
-  if (isOpenProjectBlank(running.program)) await startOpenProjectAgain(running);
+  if (await canStartAgain(running)) await startOpenProjectAgain(running);
   else await makeNewProject(running);
 }
 
 /** Gives an untouched open project the first blocks for the plugins that are on now. Any other project stays as it is. */
 export async function giveFirstBlocks(running: Running): Promise<void> {
   const isUntouched = isUntouchedProject(running.program.read());
-  if (isUntouched && isOpenProjectBlank(running.program)) await startOpenProjectAgain(running);
+  if (isUntouched && (await canStartAgain(running))) await startOpenProjectAgain(running);
 }

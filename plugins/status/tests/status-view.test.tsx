@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen, within } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type {
-  PlainValue,
-  PluginApi,
-  Project,
-  ProjectBlock,
-  ThreadStatus,
-  ToolWindow,
-} from '@rbs/plugin-api';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
+import type { PlainValue, Project, ProjectBlock, ThreadStatus, ToolWindow } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { FoundBlock } from '../../tools/services';
 import { afterEach, expect, test, vi } from 'vitest';
 import contents from '../main';
@@ -24,14 +23,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { status: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ status: english });
 
 const TOOL_WINDOW: ToolWindow = {
   ...makeToolWindowStandIn(),
@@ -39,8 +31,7 @@ const TOOL_WINDOW: ToolWindow = {
 };
 
 function projectOf(blocks: Record<string, ProjectBlock>): Project {
-  const project = { format: 1, id: 'p1', title: '', created: '', modified: '', app: '' };
-  return { ...project, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 // The blocks inside the status block, as the tools service lists them, and every block they plug in.
@@ -56,26 +47,16 @@ async function showStatus(
   base.findText = findEnglish;
   base.engine = { ...base.engine, listThreads: () => threads.now };
   base.program = { ...base.program, read: () => projectOf(setup.blocks) };
-  const tools = { name: 'tools', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
   const listSetup = () => setup.inside;
-  const start = (api: PluginApi) => {
-    api.services.provide('tools', { listSetup });
-  };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      { info: { ...tools, needs: [] }, load: () => Promise.resolve({ start }) },
-      {
-        info: { ...tools, name: 'music', needs: [] },
-        load: () => Promise.resolve(musicStandIn(pitchNames ?? 'letters')),
-      },
+      makeServicePlugin('tools', { tools: { listSetup } }),
+      makePlugin('music', { contents: musicStandIn(pitchNames ?? 'letters') }),
     ],
-    chosen: pitchNames === undefined ? [info.name] : [info.name, 'music'],
+    pitchNames === undefined ? [info.name] : [info.name, 'music'],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   render(<StatusView api={kernel.apiFor('status')} toolWindow={TOOL_WINDOW} />);
 }
 

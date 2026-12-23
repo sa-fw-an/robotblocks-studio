@@ -84,6 +84,9 @@ function changeMeter(bars: Bars, meter: ScoreMeter): void {
   bars.barLength = barLengthOf(meter);
   bars.meter = meter;
   if (bars.position.top === 0) return;
+  // A tuplet that ran over leaves an empty bar after its own.
+  const cut = bars.measures.findLast((measure) => measure.notes.length > 0);
+  if (cut !== undefined) cut.isCutShort = true;
   bars.measures.push({ notes: [] });
   bars.position = makeFraction(0, 1);
 }

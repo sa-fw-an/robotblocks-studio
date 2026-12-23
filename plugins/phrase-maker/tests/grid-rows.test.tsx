@@ -164,3 +164,15 @@ test('with the drums plugin off, there is no drum row', async () => {
 
   expect(screen.queryByRole('button', { name: 'snare, note 1' })).toBeNull();
 });
+
+test('after Remove row or Sort no row is picked, so a second press cannot change another row', async () => {
+  await showPhraseMaker();
+
+  fireEvent.click(screen.getByRole('button', { name: 'la 4' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Remove row' }));
+  expect(screen.queryByRole('button', { name: 'Remove row' })).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4' }));
+  chooseMore('Sort');
+  expect(screen.queryByRole('button', { name: 'Remove row' })).toBeNull();
+});

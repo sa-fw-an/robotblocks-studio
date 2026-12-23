@@ -81,9 +81,10 @@ test("the neighbour pitch is tuned in the thread's temperament, like the note", 
   });
   runBlock(setTemperament, world, { temperament: 'just', base: { name: 'C', octave: 4 } });
 
-  runBlock(neighbour, world, { steps: 1, value: '1/16' });
+  runBlock(neighbour, world, { steps: 2, value: '1/16' });
 
-  expect(world.sound.notes[1]?.hz).toBeCloseTo(440, 10);
+  // Ti is 15/8 above a do of 264 Hz, and 493.88 Hz in equal temperament.
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(495, 10);
 });
 
 test('a note too short for its neighbour plays as it is', () => {
@@ -94,6 +95,7 @@ test('a note too short for its neighbour plays as it is', () => {
   runBlock(neighbour, world, { steps: 1, value: '1/16' });
 
   expect(world.sent.map((sent) => sent.data)).toMatchObject([{ pitches: ['sol 4'] }]);
+  expect(world.sound.notes).toMatchObject([{ at: 0, length: SIXTEENTH_SECONDS }]);
 });
 
 test('glide slides each note in from the first pitch of the note before it', () => {

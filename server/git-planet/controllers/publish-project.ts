@@ -44,14 +44,12 @@ function publishRow(repoName: string, body: unknown, hasThumbnail: boolean): voi
     .run(...values, repoName);
 }
 
-/** POST /publish, after verifyOwner: shows a project on Planet, with a new name, description, tags or picture if sent. */
-export async function handlePublishProject(req: Request, res: Response): Promise<void> {
-  // Only the name verifyOwner checked, never one read from the request again.
-  const repoName: unknown = res.locals.repoName;
-  if (typeof repoName !== 'string') {
-    res.status(403).json({ error: 'Project ownership not verified' });
-    return;
-  }
+/** POST /publish, for the owner: shows a project on Planet, with a new name, description, tags or picture if sent. */
+export async function handlePublishProject(
+  req: Request,
+  res: Response,
+  repoName: string,
+): Promise<void> {
   try {
     publishRow(repoName, req.body, await writeThumbnail(repoName, fieldOf(req.body, 'thumbnail')));
     res.status(200).json({ message: 'Project published successfully' });

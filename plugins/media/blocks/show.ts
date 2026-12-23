@@ -1,7 +1,12 @@
 import { defineBlock, fractionToNumber, isFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Value } from '@rbs/plugin-api';
 import type { LogicService } from '../../logic/services';
-import type { StagePen, StageService } from '../../stage/services';
+import type {
+  StagePen,
+  StageService,
+  StageSprite,
+  StageSpritesService,
+} from '../../stage/services';
 import type { TurtleService } from '../../turtle/services';
 import { TEXT_COLOR } from '../colors';
 import { readPicture } from '../media-state';
@@ -11,19 +16,28 @@ import { drivenStack, findTurtle } from '../turtle-sprite';
 const TEXT_FONT = 'sans-serif';
 const DEGREES_TO_RADIANS = Math.PI / 180;
 
-// Each picture is its own sprite, remembered by the turtle that showed it, for `clear-media`.
-function showPicture(ctx: BlockCtx, picture: string, size: number): void {
-  const shared = ctx.sharedMemory(memory);
-  shared.shownCount += 1;
-  const id = `media.${ctx.thread.home}.${String(shared.shownCount)}`;
-  (shared.shown[ctx.thread.home] ??= []).push(id);
-  const turtle = findTurtle(ctx);
-  ctx.service<StageService>('stage').showSprite(ctx.now(), id, {
-    image: picture,
-    size,
-    layer: 'scene',
-    ...turtle,
-  });
+// The camera plugin's pictures. A JPEG is never see-through, so a new one hides the one under it.
+const SNAPSHOT_START = 'data:image/jpeg';
+
+// The camera's video is one picture after another in one place, so they share a sprite and don't pile up.
+function isNextSnapshot(last: StageSprite | undefined, next: StageSprite): boolean {
+  if (last === undefined) return false;
+  if (!last.image.startsWith(SNAPSHOT_START) || !next.image.startsWith(SNAPSHOT_START))
+    return false;
+  const isSamePlace = last.at.x === next.at.x && last.at.y === next.at.y;
+  return isSamePlace && last.heading === next.heading && last.size === next.size;
+}
+
+// Any other picture is its own sprite, remembered by the turtle that showed it, for `clear-media`.
+function showPicture(ctx: BlockCtx, image: string, size: number): void {
+  const shown = (ctx.sharedMemory(memory).shown[ctx.thread.home] ??= []);
+  const sprite: StageSprite = { image, size, layer: 'scene', ...findTurtle(ctx) };
+  const newId = `media.${ctx.thread.home}.${String(shown.length + 1)}`;
+  const lastId = shown.at(-1) ?? newId;
+  const last = ctx.service<StageSpritesService>('stage.sprites').findSprite(lastId);
+  const id = isNextSnapshot(last, sprite) ? lastId : newId;
+  if (id === newId) shown.push(id);
+  ctx.service<StageService>('stage').showSprite(ctx.now(), id, sprite);
 }
 
 // Fixed words for yes and no, as the engine reads them into text slots. Another plugin's value,

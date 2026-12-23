@@ -1,11 +1,12 @@
 import { makeFraction } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import changeBy from '../blocks/change-by';
 import get from '../blocks/get';
 import set from '../blocks/set';
 import memory from '../memory';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 import type { FakeWorld } from './fake-ctx';
 
 function withVariables(variables: PlainValue[]) {

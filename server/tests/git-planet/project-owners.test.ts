@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { hashKey } from '../../git-planet/lib/hash.ts';
 import {
@@ -12,7 +12,6 @@ import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, sendAs, startPlanet } from './planet-server.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 const folder = useTemporaryLocalGithub();
 const KEY = 'the-old-owner-key';
 
@@ -47,9 +46,9 @@ test('a project says its maker from the account, whatever the call says', async 
   });
   await send(address, 'PUT', '/toggleVisibility', show('signed-song'));
 
-  const { body } = await sendAs(null)(address, 'GET', '/project/signed-song');
+  const { body } = await sendAs(null)(address, 'GET', '/search?q=signed-song');
 
-  expect(body).toMatchObject({ maker: 'ana', creatorName: 'ana' });
+  expect(body).toMatchObject({ data: [{ maker: 'ana', creatorName: 'ana' }] });
   expect(JSON.stringify(body)).not.toContain('accountId');
 });
 
@@ -72,8 +71,8 @@ test('a project from before accounts opens with its key, until its maker claims 
   expect((await toggle(null, KEY)).status).toBe(401);
   expect((await toggle('ben', KEY)).status).toBe(403);
   expect((await toggle('ana')).status).toBe(200);
-  const { body } = await send(address, 'GET', '/project/old-song');
-  expect(body).toMatchObject({ maker: 'ana' });
+  const { body } = await send(address, 'GET', '/search?q=old-song');
+  expect(body).toMatchObject({ data: [{ maker: 'ana' }] });
 });
 
 test('a project with no key and no owner is nobody`s, not everybody`s', async () => {

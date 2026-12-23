@@ -28,17 +28,27 @@ async function turnOnEveryPlugin(page: Page): Promise<void> {
   await page.keyboard.press('Escape');
 }
 
-// The title can change a moment before the new stacks are drawn, so wait until two reads agree.
-async function waitForStacksToSettle(page: Page): Promise<void> {
-  let lastRead = '';
+// Every drawn stack's words and place, as text to compare.
+async function readStacks(page: Page): Promise<string> {
+  const words = await page.locator('.rbs-stack').allTextContents();
+  return JSON.stringify([words, await readStackBoxes(page)]);
+}
+
+// Opens a project and waits until its own stacks are drawn and stand still: the title can change a
+// moment before them, so the old stacks must be gone and two reads must agree.
+async function openAndSettle(page: Page, open: () => Promise<void>): Promise<void> {
+  const oldStacks = await readStacks(page);
+  await open();
+  let lastRead = oldStacks;
   await expect
     .poll(async () => {
-      const read = JSON.stringify(await readStackBoxes(page));
-      const isSame = read === lastRead;
+      const read = await readStacks(page);
+      const isSettled = read === lastRead && read !== oldStacks;
       lastRead = read;
-      return isSame;
+      return isSettled;
     })
     .toBe(true);
+  expect(await readStackBoxes(page)).not.toEqual([]);
 }
 
 async function listStacksUnderStage(page: Page) {
@@ -62,8 +72,7 @@ for (let start = 0; start < EXAMPLES.length; start += GROUP_SIZE) {
     const examplesWithStacksUnder: string[] = [];
 
     for (const { title } of group) {
-      await openExample(page, title);
-      await waitForStacksToSettle(page);
+      await openAndSettle(page, () => openExample(page, title));
       const under = await listStacksUnderStage(page);
       if (under.length > 0) examplesWithStacksUnder.push(`${title}: ${under.length} stacks`);
     }
@@ -80,15 +89,13 @@ test('on a tablet an example and a lesson open with no stack under the stage win
   await pickPreset(page, 'Skip');
   await turnOnEveryPlugin(page);
 
-  await openExample(page, 'Winter waltz');
-  await waitForStacksToSettle(page);
+  await openAndSettle(page, () => openExample(page, 'Winter waltz'));
   expect(await listStacksUnderStage(page)).toEqual([]);
 
   await toolsTab(page).click();
   const sidePanel = page.getByRole('region', { name: 'Side panel' });
   await sidePanel.getByRole('button', { name: /^Lessons/ }).click();
   await page.getByRole('button', { name: /Echo Island/ }).click();
-  await page.getByRole('button', { name: 'Open the lesson' }).click();
-  await waitForStacksToSettle(page);
+  await openAndSettle(page, () => page.getByRole('button', { name: 'Open the lesson' }).click());
   expect(await listStacksUnderStage(page)).toEqual([]);
 });

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import type { FindText } from '../find-text';
-import { Dropdown, Icon, useFocusReturn } from '@rbs/plugin-api';
+import { Dropdown, Icon, IconButton, useFocusReturn } from '@rbs/plugin-api';
 import { SettingsPage } from './SettingsPage';
 import type { SettingsScreenProps } from './SettingsPage';
 import type { SettingSection } from './setting-sections';
@@ -105,14 +105,7 @@ function SettingsHeader({ titleId, findText, close }: SettingsHeaderProps): Reac
   return (
     <div className="rbs-settings-header">
       <h2 id={titleId}>{findText('window.settings.title')}</h2>
-      <button
-        type="button"
-        className="rbs-icon-button"
-        aria-label={findText('window.settings.close')}
-        onClick={close}
-      >
-        <Icon name="close" />
-      </button>
+      <IconButton icon="close" label={findText('window.settings.close')} onClick={close} />
     </div>
   );
 }

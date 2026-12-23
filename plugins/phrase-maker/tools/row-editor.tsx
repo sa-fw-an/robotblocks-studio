@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
+import { Dropdown } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../../music/services';
 import { DRAWING_COMMANDS, startingValues } from '../drawing-rows';
 import type { DrawingValues } from '../drawing-rows';
 import type { GridRow } from '../grid';
 import type { Pitch, PitchServices } from '../pitches';
-import { Choice, NumberBox } from './row-controls';
+import { NumberBox } from './row-controls';
 
 // The pitch picker offers the 12 pitches of one octave, and octaves 1 to 8.
 const SEMITONES_PER_OCTAVE = 12;
@@ -63,11 +64,11 @@ function PitchPicker(props: RowEditorProps & { pitch: Pitch }): ReactNode {
   const typed = { value: '', label: `${pitch.name} ${String(pitch.octave)}` };
   return (
     <>
-      <Choice
+      <Dropdown
         label={words('pitch')}
         value={semitones === undefined ? '' : String(semitones)}
         options={semitones === undefined ? [typed, ...options] : options}
-        onPick={(picked) => {
+        onChange={(picked) => {
           write(Number(picked));
         }}
       />
@@ -84,11 +85,11 @@ function PitchPicker(props: RowEditorProps & { pitch: Pitch }): ReactNode {
 function DrumPicker(props: RowEditorProps & { drum: string }): ReactNode {
   const drums = props.drums.includes(props.drum) ? props.drums : [props.drum, ...props.drums];
   return (
-    <Choice
+    <Dropdown
       label={props.words('drumName')}
       value={props.drum}
       options={drums.map((drum) => ({ value: drum, label: drum }))}
-      onPick={(drum) => {
+      onChange={(drum) => {
         props.onChange({ kind: 'drum', drum });
       }}
     />
@@ -110,14 +111,14 @@ function DrawingPicker(
   };
   return (
     <>
-      <Choice
+      <Dropdown
         label={words('drawing')}
         value={command}
         options={DRAWING_COMMANDS.map((drawing) => ({
           value: drawing.command,
           label: words(`drawings.${drawing.command}`),
         }))}
-        onPick={(picked) => {
+        onChange={(picked) => {
           pick(picked, startingValues(picked) ?? {});
         }}
       />

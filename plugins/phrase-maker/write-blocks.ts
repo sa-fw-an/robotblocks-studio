@@ -44,18 +44,28 @@ export function spellPitchRows(
   return { ...grid, rows };
 }
 
+// The notes go inside the instrument the tool block names, so they play as the tool played them.
+function actionBlocks(grid: Grid, instrument: string | undefined): NewBlock[] {
+  const notes = grid.columns.map((column) => noteBlock(grid, column));
+  if (instrument === undefined) return notes;
+  return [{ name: 'music.set-instrument', slots: { instrument }, inside: { do: notes } }];
+}
+
+/** The tool block the window opened from, and the instrument it names, if any. */
+type SavedFrom = { toolBlock?: BlockId | undefined; instrument?: string | undefined };
+
 /** The one edit step "save as action" applies: an action holding one note per column, beside the tool block. One step, so one undo takes it back. */
 export function makeSaveStep(
   project: Project,
   grid: Grid,
   actionWord: string,
-  toolBlock: BlockId | undefined,
+  { toolBlock, instrument }: SavedFrom,
 ): EditStep {
   const action: NewBlock = {
     name: 'logic.action',
     slots: { name: actionWord },
     uniqueSlot: 'name',
-    inside: { do: grid.columns.map((column) => noteBlock(grid, column)) },
+    inside: { do: actionBlocks(grid, instrument) },
   };
   return newStacksStep(project, {
     label: 'phrase-maker.steps.save',

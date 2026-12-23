@@ -95,18 +95,24 @@ function withAccidentals(
   return { key: start.key, alters };
 }
 
+// ABC lets `clef=` be left out before these names, like `treble-8` or `bass`.
+const BARE_CLEF = /^(perc|(treble|alto|tenor|bass)\d?([+-]8)?)$/;
+
+function findClef(words: readonly string[]): string | undefined {
+  const clef = words.find((word) => word.startsWith('clef=') || BARE_CLEF.test(word));
+  return clef?.replace('clef=', '');
+}
+
 /** Whether a `K:` or `V:` field's words mark a drum staff (`perc` or `clef=perc`), a pitched one (any
  * other clef), or say nothing of it. */
 export function readIsDrums(words: readonly string[]): boolean | undefined {
-  const clef = words.find((word) => word.startsWith('clef=') || word === 'perc');
-  if (clef === undefined) return undefined;
-  return clef === 'perc' || clef.startsWith('clef=perc');
+  return findClef(words)?.startsWith('perc');
 }
 
-/** How many octaves a `K:` or `V:` field's clef moves each written note: `clef=treble-8` sounds an
- * octave lower, `clef=bass+8` an octave higher, any other clef 0. Undefined when it names no clef. */
+/** How many octaves a `K:` or `V:` field's clef moves each written note: `treble-8` sounds an
+ * octave lower, `bass+8` an octave higher, any other clef 0. Undefined when it names no clef. */
 export function readOctaveShift(words: readonly string[]): number | undefined {
-  const clef = words.find((word) => word.startsWith('clef='));
+  const clef = findClef(words);
   if (clef === undefined) return undefined;
   if (clef.endsWith('-8')) return -1;
   return clef.endsWith('+8') ? 1 : 0;

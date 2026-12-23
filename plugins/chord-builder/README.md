@@ -47,7 +47,8 @@ it starts in the key kept for that tool block, else C major.
   Make blocks leave them out; **Clear** deletes them too.
 - The grid has a row for each bar and a column for each beat. Pressing a beat places the
   picked chord there and plays it; pressing a beat that holds that chord empties it.
-  **Clear**, in the ⋯ menu, empties every beat.
+  **Clear**, in the ⋯ menu, empties every beat. The grid is one Tab stop; the **arrow keys** move between
+  beats (mirrored in right to left), and **Home** and **End** go to the first and last beat of the bar.
 - Changing the key keeps each chord on its step. A chord keeps its numeral when the new mode has
   it (V, V7, vii° between major and minor), else takes the one on the same step, with as many
   notes when there is one: IV becomes iv, VII becomes vii°, V7 in dorian becomes v.
