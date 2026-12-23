@@ -43,11 +43,11 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `POST /fork`                                 | Body: `repositoryName`, `creatorName`. Copies the newest save into a new repo with a new key: `{ repoName, key, projectData, description }`.                                                                                                        |
 | `POST /forkHistory`                          | Body: `sourceRepo`, `creatorName`. Like `/fork`, but the new repo keeps every commit.                                                                                                                         |
 | `PUT /edit`                                  | Owner only. Body: `repoName`, `key`, `projectData`, `commitMessage`. Commits the new save.                                                                                                                                                          |
-| `POST /publish`                              | Owner only. Body: `repoName`, `key`, and any of `projectName`, `description`, `tags` (a list), `thumbnail` (an image data URL). Shows the project on Planet.                                                                                        |
+| `POST /publish`                              | Owner only. Body: `repoName`, `key`, and any of `projectName`, `description`, `tags` (a list), `thumbnail` (a PNG data URL). Shows the project on Planet.                                                                                        |
 | `PUT /toggleVisibility`                      | Body: `repoName`, `key`, `visible` (true or false). The owner shows or hides the project.                                                                                                                                                           |
-| `POST /create-pr`                            | Body: `forkRepo`, `updatedProjectData`. Opens a pull request on the project the fork came from: `{ success, prUrl }`.                                                                                                                               |
+| `POST /create-pr`                            | Owner of the fork only. Body: `forkRepo`, `key`, `updatedProjectData`. Opens a pull request on the project the fork came from: `{ success, prUrl }`.                                                                                                                               |
 | `GET /openPR?repo=`                          | The repo's open pull requests, each with the save on its branch.                                                                                                                                                                                    |
-| `POST /createBranch`                         | Body: `repoName`, `branchName`, `branchedFrom` (default `main`).                                                                                                                                                                                    |
+| `POST /createBranch`                         | Owner only. Body: `repoName`, `key`, `branchName`, `branchedFrom` (default `main`).                                                                                                                                                                                    |
 | `GET /commitHistory?repoName=`               | The repo's commits, as GitHub lists them.                                                                                                                                                                                                           |
 | `GET /getProjectData?repoName=`              | The newest save, as `{ content }`.                                                                                                                                                                                                                  |
 | `GET /getProjectDataAtCommit?repoName=&sha=` | The save as it was at one commit.                                                                                                                                                                                                                   |
@@ -61,11 +61,34 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `GET /download/:repoName`                    | The repo as a zip file. Counts one more download.                                                                                                                                                                                                   |
 | `POST /report`                               | Body: `repoName`, `description` (why). Opens an issue in `MODERATION_REPO`; locally, adds it to `issues/<org>/<repo>.json`.                                                                                                                                                                         |
 
-One caller may publish 10 times, report 5 times and toggle visibility 20 times an hour; more answers 429. A caller is counted by address, an IPv6 address by its /64.
+## Limits
+
+What comes in is from strangers, so each thing has a limit:
+
+- **Calls an hour** from one caller: 60 new projects, 300 changes and likes, 10 publishes, 5 reports, 20 changes of visibility, 600 reads of whole saves, versions or zips, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /64.
+- **Bytes a day** from one caller: 100 MB sent or copied (`middleware/daily-share.ts`), then 429.
+- **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
+- **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.
+- **Disk**, in local mode (`lib/storage.ts`): 30 MB for one project (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`).
+- **Offers**: 30 open on one project, then 429. **Reports**: 1000 kept.
+- **git** (`lib/run-git.ts`): 8 at once, 20 seconds each, with none of the server's keys and none of the computer's git settings or hooks.
+
+## Moderate
+
+Reports and projects in local mode are looked after from the server's computer, in `server/`:
+
+```sh
+node --env-file-if-exists=.env moderate-planet.ts reports
+node --env-file-if-exists=.env moderate-planet.ts projects
+node --env-file-if-exists=.env moderate-planet.ts delete my-song
+node --env-file-if-exists=.env moderate-planet.ts clear-reports
+```
+
+`reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project is only left out of the lists: anyone who knows its repo name can still open it. So delete what must be gone.
 
 ## Files
 
-Each folder holds one kind of part: `routes/` lists the routes, `middleware/` has the owner check, `controllers/` read each request and answer it, `services/` do the work through the `GitHost` and SQLite, `lib/` has the small parts they share, and `config/` reads the settings.
+Each folder holds one kind of part: `routes/` lists the routes, `middleware/` has the owner check and the limits, `controllers/` read each request and answer it, `services/` do the work through the `GitHost` and SQLite, `lib/` has the small parts they share, and `config/` reads the settings.
 
 ## Test
 

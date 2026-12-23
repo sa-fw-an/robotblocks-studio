@@ -237,6 +237,7 @@
     "off": "Bu sunucu Gezegen olmadan çalışıyor.",
     "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
     "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",
+    "full": "Planet dolu. Şimdilik yeni bir şey sığmıyor.",
     "wrongKey": "Bu tarayıcı o projeyi değiştiremez.",
     "notFound": "O proje artık Gezegen'de yok.",
     "badInput": "Gezegen bunu kullanamadı. Yazdıklarını kontrol et ve yeniden dene.",

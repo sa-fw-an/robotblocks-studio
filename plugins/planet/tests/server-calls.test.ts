@@ -4,7 +4,7 @@ import type { ServerCheckService } from '../../server-check/services';
 import { fetchThumbnail, likeProject, listProjects } from '../explore-calls';
 import { makeProject, remixProject, saveVersion } from '../project-calls';
 import { remixedToSave } from '../save-text';
-import { fetchVersions } from '../version-calls';
+import { fetchVersions, makeBranch } from '../version-calls';
 import { ADDRESS, LIST, ROW, SAVE_BASE64, SAVE_BYTES, fakeServer } from './show-planet';
 
 afterEach(() => {
@@ -27,6 +27,14 @@ test('Explore asks for one page of projects in an order, with a tag', async () =
   await listProjects(SERVER, { text: '', tag: 'loop', order: 'likes', page: 2 });
 
   expect(calls[0]?.path).toBe('/allRepos?page=2&limit=24&sort=likes&topic=loop');
+});
+
+test('making a branch sends the owner key, so only my own projects get one', async () => {
+  const calls = fakeServer({ '/createBranch': { success: true } });
+
+  await makeBranch(SERVER, { repoName: 'my-tune', ownerKey: 'secret' }, 'idea');
+
+  expect(calls[0]?.body).toMatchObject({ repoName: 'my-tune', key: 'secret', branchName: 'idea' });
 });
 
 test('search words use the search route, which finds the best matches first', async () => {
@@ -139,6 +147,7 @@ test.each([
   [403, 'problems.wrongKey'],
   [404, 'problems.notFound'],
   [429, 'problems.tooMany'],
+  [507, 'problems.full'],
   [500, 'problems.other'],
 ])('an answer with status %i says %s', async (status, problem) => {
   fakeServer({ '/edit': { status, json: { error: 'no' } } });

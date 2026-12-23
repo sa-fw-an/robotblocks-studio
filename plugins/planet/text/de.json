@@ -237,6 +237,7 @@
     "off": "Dieser Server läuft ohne Planet.",
     "noAnswer": "Planet antwortet nicht. Versuch es gleich noch einmal.",
     "tooMany": "Zu viel auf einmal. Warte ein bisschen und versuch es dann noch einmal.",
+    "full": "Planet ist voll. Im Moment passt nichts Neues hinein.",
     "wrongKey": "Dieser Browser kann dieses Projekt nicht ändern.",
     "notFound": "Dieses Projekt ist nicht mehr auf Planet.",
     "badInput": "Planet konnte das nicht benutzen. Prüf die Wörter und versuch es noch einmal.",

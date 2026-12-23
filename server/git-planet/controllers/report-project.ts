@@ -1,9 +1,8 @@
 import type { Request, Response } from 'express';
 import { getGitHost } from '../lib/choose-git-host.ts';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
-
-const DEFAULT_MODERATION_REPO = 'planet-moderation';
+import { moderationRepo } from '../services/moderate.ts';
 
 function reportBody(repoName: string, description: string | undefined): string {
   const githubLink = getGitHost().repoUrl(repoName);
@@ -27,14 +26,13 @@ export async function handleReportProject(req: Request, res: Response): Promise<
     return;
   }
   try {
-    await getGitHost().createIssue(process.env.MODERATION_REPO || DEFAULT_MODERATION_REPO, {
+    await getGitHost().createIssue(moderationRepo(), {
       title: `Report: Project ${repoName}`,
       body: reportBody(repoName, textField(req.body, 'description')),
       labels: ['report', 'moderation'],
     });
     res.status(200).json({ message: 'Project reported successfully' });
   } catch (error) {
-    logError('handleReportProject', error);
-    res.status(500).json({ message: 'Internal Server Error' });
+    answerFailure(res, 'handleReportProject', error, 'Internal Server Error');
   }
 }

@@ -3,7 +3,7 @@ import { logError } from '../lib/log-error.ts';
 import { textField } from '../lib/request-fields.ts';
 import { createBranch } from '../services/create-branch.ts';
 
-/** POST /createBranch: makes `branchName` in `repoName`, from `branchedFrom` (default `main`). */
+/** POST /createBranch, after verifyOwner: makes `branchName` in `repoName`, from `branchedFrom` (default `main`). */
 export async function handleCreateBranch(req: Request, res: Response): Promise<void> {
   const repoName = textField(req.body, 'repoName');
   const branchName = textField(req.body, 'branchName');

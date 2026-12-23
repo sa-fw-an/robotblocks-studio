@@ -264,6 +264,7 @@ test('a remix offers its changes to the project it came from', async () => {
   await vi.waitFor(() => {
     expect(calls.find((call) => call.path === '/create-pr')?.body).toEqual({
       forkRepo: 'my-tune',
+      key: 'secret',
       updatedProjectData: SAVE_BASE64,
     });
   });

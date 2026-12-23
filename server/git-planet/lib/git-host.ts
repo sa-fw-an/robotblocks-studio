@@ -43,4 +43,7 @@ export type GitHost = {
   repoUrl(repo: string): string;
   cloneUrl(repo: string): string;
   pushAccess(repo: string): Promise<PushAccess>;
+  // The bytes a repo takes on this computer, and measuring it again after a push. GitHub's own take none.
+  sizeOf(repo: string): number;
+  noteSize(repo: string): void;
 };
