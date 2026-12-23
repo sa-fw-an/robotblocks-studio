@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { useFocusReturn } from '@rbs/plugin-api';
 import { IconButton } from '@rbs/plugin-api';
+import { WindowCover } from './WindowCover';
 
 type WindowDialogProps = {
   title: string;
@@ -12,8 +13,7 @@ type WindowDialogProps = {
   children: ReactNode;
 };
 
-/** A dialog over the window, like My Projects. It takes focus when it opens; Escape or Close shuts it and gives focus back. */
-export function WindowDialog(props: WindowDialogProps): ReactNode {
+function DialogPanel(props: WindowDialogProps): ReactNode {
   const { title, closeLabel, close, className } = props;
   const titleId = useId();
   const dialog = useRef<HTMLDivElement>(null);
@@ -45,5 +45,15 @@ export function WindowDialog(props: WindowDialogProps): ReactNode {
         {props.children}
       </div>
     </div>
+  );
+}
+
+/** A dialog over the window, like My Projects. It takes focus when it opens and blocks what is behind it;
+ * Escape or Close shuts it and gives focus back. */
+export function WindowDialog(props: WindowDialogProps): ReactNode {
+  return (
+    <WindowCover close={props.close}>
+      <DialogPanel {...props} />
+    </WindowCover>
   );
 }
