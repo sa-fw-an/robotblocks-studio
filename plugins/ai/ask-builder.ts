@@ -121,6 +121,7 @@ export async function askBuilder(
   if (tried.problem?.canPut === false) {
     return { message: { role: 'ai', text: api.text.find('builder.gaveUp'), code, problem } };
   }
-  const steps = await carryOut(api, plan);
-  return { message: { ...message, code, isPut: code !== undefined, problem, steps } };
+  const steps = await carryOut(api, plan, asking.stop);
+  const isPut = code !== undefined;
+  return { message: { ...message, code, isPut, problem, steps }, hasDoneSteps: steps.length > 0 };
 }

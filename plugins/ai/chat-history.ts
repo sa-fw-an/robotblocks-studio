@@ -4,8 +4,9 @@ export type SentMessage = { role: string; text: string };
 /** Why the AI gave no answer: words ready to show, and whether asking the same again could help. */
 export type AskFailure = { words: string; canTryAgain: boolean };
 
-/** What asking the AI gives: its message, or why there is none. */
-export type ChatReply<Message> = { message: Message } | AskFailure;
+/** What asking the AI gives: its message, or why there is none. With `hasDoneSteps` the app has already
+ * changed something for it, so the chat shows it even when the learner pressed Stop. */
+export type ChatReply<Message> = { message: Message; hasDoneSteps?: boolean } | AskFailure;
 
 /** How much of a chat goes to the server: the newest messages, at most this many, with at most this many characters in all. */
 export type ChatCap = { mostMessages: number; mostCharacters: number };

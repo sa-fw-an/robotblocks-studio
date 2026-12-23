@@ -113,6 +113,23 @@ test('the Builder uses the app itself, like opening a tool, and takes the last c
   expect(record.actions).toEqual(['undo', 'tool.phrase-maker.grid']);
 });
 
+test('Stop while the Builder does its steps skips the rest, and the chat still says what it did', async () => {
+  serverAnswersInTurn([{ ...DONE, actions: ['tool.phrase-maker.grid', 'play'] }]);
+  const pressStop = async () => {
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Stop the answer' }));
+      await Promise.resolve();
+    });
+  };
+  const record = await showBuilder({ duringAction: pressStop });
+
+  await wish('Open the phrase maker and play');
+
+  expect(await screen.findByText('Done: Open Phrase maker')).toBeTruthy();
+  expect(record.plays).toBe(0);
+  expect(screen.queryByText('You stopped this answer.')).toBeNull();
+});
+
 test('blocks changed while the AI worked are left alone', async () => {
   const record = await showBuilder();
   vi.stubGlobal('fetch', () => {
