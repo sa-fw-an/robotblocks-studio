@@ -4,15 +4,16 @@ import { Icon, ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rb
 import type { BlockId, EditStep, PluginApi, Project, ToolProps } from '@rbs/plugin-api';
 import { findStackTops, listMouth } from '../mouth-chain';
 import { fillPlugged } from '../plugged-values';
+import type { PreviewedTimbre } from '../preview-steps';
 import { instrumentOf, readDesign } from '../read-designs';
 import { addTimbreStep } from '../timbre-edits';
 import { EffectsSection } from './effects-section';
 import { EnvelopeSection } from './envelope-section';
 import { FilterSection, PartialSection } from './list-sections';
-import { playPreview } from './play-preview';
 import type { SectionProps } from './section-props';
 import { SynthSection } from './synth-section';
 import { usePluggedValues } from './use-plugged-values';
+import { usePreviewPlayer } from './use-preview-player';
 import './timbre-tool.css';
 
 // The tool edits the timbre block that opened it; opened from the Tools list, the first one in the project.
@@ -46,14 +47,15 @@ function NoTimbre({ api, addTimbre }: { api: PluginApi; addTimbre: () => void })
   );
 }
 
-function PlayAction({ api, instrument }: { api: PluginApi; instrument: string }): ReactNode {
-  const play = () => {
-    playPreview(api, instrument);
+function PlayAction({ api, timbre }: { api: PluginApi; timbre: PreviewedTimbre }): ReactNode {
+  const { isPlaying, play, stop } = usePreviewPlayer(api);
+  const name = isPlaying ? 'stop' : 'play';
+  const act = () => {
+    if (isPlaying) stop();
+    else void play(timbre);
   };
   return (
-    <ToolActions
-      main={{ name: 'play', label: api.text.find('tool.play'), icon: 'play', act: play }}
-    />
+    <ToolActions main={{ name: 'play', label: api.text.find(`tool.${name}`), icon: name, act }} />
   );
 }
 
@@ -99,7 +101,7 @@ export function TimbreTool({ api, toolWindow }: ToolProps): ReactNode {
   };
   return (
     <div className="rbs-tool-recipe">
-      <PlayAction api={api} instrument={instrument} />
+      <PlayAction api={api} timbre={{ top, instrument }} />
       <div className="rbs-tool-recipe-body timbre-columns">
         <div className="timbre-column">
           <SynthSection {...props} />

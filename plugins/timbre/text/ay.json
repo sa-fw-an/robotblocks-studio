@@ -1,6 +1,9 @@
 {
   "title": "Timbre",
   "description": "Juma pachpa instrumentom mä sintetizadorat, mä envolventet ukat filtronakat luram, ukat instrumento uchaña ukamp waqayam.",
+  "templates": {
+    "timbre": "timbre"
+  },
   "timbre": {
     "label": "timbre",
     "slots": {
@@ -86,6 +89,7 @@
     "line": "Juma pachpa instrumenton sonidop luram",
     "useIt": "Instrumento uchaña {name} ukamp waqayam.",
     "play": "waqachiy",
+    "stop": "Sayachiy",
     "synth": "Sintetizador",
     "kinds": {
       "oscillator": "Oscilador",

@@ -2,6 +2,7 @@
   "title": "Klangfarbe",
   "description": "Gestalte dein eigenes Instrument aus einem Synthesizer, einer Hüllkurve und Filtern und spiel es dann mit Setze Instrument.",
   "templates": {
+    "timbre": "Timbre",
     "weighted-partials": "gewichtete Teiltöne"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "Forme den Klang deines eigenen Instruments",
     "useIt": "Spiel es mit Setze Instrument {name}.",
     "play": "Spielen",
+    "stop": "Anhalten",
     "synth": "Synthesizer",
     "kinds": {
       "oscillator": "Oszillator",

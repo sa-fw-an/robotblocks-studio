@@ -57,7 +57,7 @@ does with the `logic` plugin off. A value outside the slot's limits is kept to t
 ## The Timbre tool
 
 Opened by clicking a `timbre` block, or from the tools list (then it edits the first
-`timbre` block, or offers to add one). It follows the tool recipe: **Play** (sol on the instrument) on
+`timbre` block, or offers to add one). It follows the tool recipe: **Play** on
 top, the parts in two columns that become one in a narrow window, and a status line that names
 the instrument to use with `set instrument`. Right after **Add a timbre block** it says the block
 is made and that Undo takes it back, until the next change. The parts are the synth (four chips, plus that
@@ -68,9 +68,15 @@ plugged block shows its value and can't be moved. Sliders change the project onc
 missing adds the block at the end of the timbre; choosing another synth swaps the synth block
 that counts.
 
+**Play** plays the notes inside the block, all on its own instrument, then turns into **Stop** until they
+end. A silent run finds them (`preview-steps.ts`), so a repeat, a chord or an action counts as it does in a
+program, at the project's tempo and for a minute at most. With no notes inside, or with the `logic`
+plugin off, it plays one sol. A new timbre block, from the palette or from **Add a timbre block**, comes
+with sol, mi and a longer sol (`starting-notes.ts`). Notes don't change the design.
+
 The Effects part offers tremolo, vibrato, chorus, phaser and distortion as chips. Picking one the timbre
 doesn't have adds its block, with these starting numbers (tremolo 10 and 50, vibrato 5 and 1/16, chorus 2, 4 and 70, phaser 5, 3 and 100,
-distortion 40). Its sliders then change that block, and each change plays the preview, G4.
+distortion 40). Its sliders then change that block, and each change plays one sol, G4.
 Remove takes the block out.
 
 ## Needs
@@ -78,7 +84,7 @@ Remove takes the block out.
 - `tools`: the Tool blocks palette for the `timbre` block.
 - `music`: the Tone palette for the synth-design blocks, and `set instrument`.
 - `sound`: plays the designed instruments.
-- `logic` (optional): works out the blocks plugged into a design's slots.
+- `logic` (optional): works out the blocks plugged into a design's slots, and runs the notes inside for **Play**.
 
 ## Services it gives
 

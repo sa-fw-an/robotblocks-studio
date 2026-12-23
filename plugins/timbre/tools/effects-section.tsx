@@ -7,17 +7,17 @@ import type { TimbreEffect } from '../effect-parts';
 import { readSlot } from '../read-designs';
 import { addBlockStep, setSettingStep } from '../timbre-edits';
 import { RemoveButton } from './list-sections';
-import { playPreview } from './play-preview';
 import { pluggedWords } from './section-props';
 import type { SectionProps } from './section-props';
 import { SettingChoice, SettingSlider } from './setting-slider';
+import { playSol } from './use-preview-player';
 
-// Each change plays the preview at once, so every slider move is heard.
+// Each change plays a sol at once, so every slider move is heard.
 function makeSetter(props: SectionProps, effect: TimbreEffect, slot: string) {
   return (value: PlainValue): void => {
     const setting = { block: effect.block, slot, value };
     props.apply((project) => setSettingStep(project, props.top, setting));
-    playPreview(props.api, props.instrument);
+    playSol(props.api, props.instrument);
   };
 }
 
