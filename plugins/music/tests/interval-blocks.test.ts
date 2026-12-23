@@ -213,12 +213,26 @@ test('scalar chords follow the key: a triad on re in C major plays re, fa, la', 
   expect(playedPitches(world)).toEqual([['re 4', 'fa 4', 'la 4']]);
 });
 
-test('a chord whose table has no root still plays the root', () => {
+test.each([
+  ['triad-first-inversion', ['do 4', 'mi 3', 'sol 3']],
+  ['triad-second-inversion', ['do 4', 'sol 3', 'mi 4']],
+  ['seventh-first-inversion', ['do 4', 'mi 3', 'sol 3', 'ti 3']],
+])('%s keeps the root as written and puts the lowest note below it', (name, notes) => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'do 4' }])] });
 
-  runBlock(chord, world, { chord: 'triad-first-inversion' });
+  runBlock(chord, world, { chord: name });
 
-  expect(playedPitches(world)).toEqual([['do 4', 'mi 4', 'sol 4', 'do 5']]);
+  expect(playedPitches(world)).toEqual([notes]);
+});
+
+test('an arpeggio of a first inversion starts on its lowest note', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 'do 4' }])],
+  });
+
+  runBlock(arpeggio, world, { chord: 'triad-first-inversion' });
+
+  expect(playedPitches(world)).toEqual([['mi 3'], ['sol 3'], ['do 4']]);
 });
 
 test('interval name gives the semitones of named intervals: a perfect fifth is 7, an augmented octave 13', () => {
