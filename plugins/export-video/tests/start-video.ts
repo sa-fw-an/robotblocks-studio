@@ -77,7 +77,6 @@ export async function startVideo(hasSound: boolean, log: string[] = []) {
   const announced: string[] = [];
   const maxTimes: (number | undefined)[] = [];
   const progress: number[] = [];
-  const canceller = new AbortController();
   const needs = [stageStandIn(filmings, log), ...(hasSound ? [soundStandIn(offlineRenders)] : [])];
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }, ...needs],
@@ -91,7 +90,7 @@ export async function startVideo(hasSound: boolean, log: string[] = []) {
       throw error;
     },
   });
-  const exportRender = (render: HeadlessRender) => {
+  const exportRender = (render: HeadlessRender, signal = new AbortController().signal) => {
     const exporter = kernel.registry.exporters.get('export-video.mp4');
     if (exporter === undefined) throw new Error('export-video added no exporter');
     const ctx = {
@@ -103,18 +102,10 @@ export async function startVideo(hasSound: boolean, log: string[] = []) {
       blocksPicture: () => '',
       playerPage: () => Promise.resolve(''),
       showProgress: (share: number) => progress.push(share),
-      signal: canceller.signal,
+      signal,
     };
     return exporter.run(ANY_PROJECT, ctx);
   };
-  return {
-    kernel,
-    offlineRenders,
-    filmings,
-    announced,
-    maxTimes,
-    progress,
-    canceller,
-    exportRender,
-  };
+  const heard = { offlineRenders, filmings, announced, maxTimes, progress };
+  return { kernel, ...heard, exportRender };
 }

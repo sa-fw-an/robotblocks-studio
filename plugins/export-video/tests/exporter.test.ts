@@ -194,10 +194,9 @@ test('the export says how much is done, once for each second of video', async ()
 });
 
 test('Cancel stops the export: no more frames, and no file', async () => {
-  const { exportRender, canceller } = await startVideo(false);
-  canceller.abort();
+  const { exportRender } = await startVideo(false);
 
-  const file = await exportRender(renderOf([LINE], 2.5));
+  const file = await exportRender(renderOf([LINE], 2.5), AbortSignal.abort());
 
   expect(file).toBeUndefined();
   expect(written.isCancelled).toBe(true);
