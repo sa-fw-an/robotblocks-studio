@@ -41,6 +41,7 @@ export const browserCameraDevices: CameraDevices = {
 
 /** The one camera: opened on Play when a project uses it, read as snapshots, let go on Stop. */
 export type Camera = {
+  // False only when the user says no or there is no camera.
   open(): Promise<boolean>;
   // Empty text while closed, refused or in a headless render: no picture.
   snapshot(): string;
@@ -89,15 +90,12 @@ async function keepAndWatch(
   return undefined;
 }
 
-// Done asking, even if the video fails to start, so the next Play may ask again.
 async function ask(devices: CameraDevices, state: CameraState): Promise<boolean> {
-  try {
-    const stream = await askForStream(devices);
-    state.input = stream === undefined ? undefined : await keepAndWatch(devices, state, stream);
-    return state.input !== undefined;
-  } finally {
-    state.opening = undefined;
-  }
+  const stream = await askForStream(devices);
+  if (stream === undefined) return false;
+  const input = await keepAndWatch(devices, state, stream);
+  if (input !== undefined) state.input = input;
+  return true;
 }
 
 /** Asks for the camera, takes one still photo and lets the camera go at once. Undefined when refused. */
@@ -125,11 +123,18 @@ export function makeCamera(devices: CameraDevices, engine: Pick<EngineApi, 'isRe
     state.isWanted = true;
     if (state.input !== undefined) return Promise.resolve(true);
     // A second Play while the user is still answering waits for the same answer.
-    state.opening ??= ask(devices, state);
-    return state.opening;
+    if (state.opening !== undefined) return state.opening;
+    // Done asking, even if the video fails to start, so the next Play may ask again.
+    const opening = ask(devices, state).finally(() => {
+      if (state.opening === opening) state.opening = undefined;
+    });
+    state.opening = opening;
+    return opening;
   }
   function close(): void {
     state.isWanted = false;
+    // This stream is let go while its video may still start, so the next Play asks for a new one.
+    if (state.stream !== undefined) state.opening = undefined;
     letGo(state.stream);
     state.input?.close();
     state.stream = undefined;

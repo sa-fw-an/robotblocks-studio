@@ -1,10 +1,10 @@
 import { makeCtxStandIns } from '@rbs/kernel';
 import type { BlockCtx, BlockDefinition } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import cameraBlock from '../blocks/camera';
 import stopCameraBlock from '../blocks/stop-camera';
 import videoBlock from '../blocks/video';
-import type { Camera } from '../camera';
+import type { Camera, CameraDevices } from '../camera';
 import { makeFakeDevices, startCamera } from './start-camera';
 
 const USES_CAMERA = { b1: { name: 'camera.camera' } };
@@ -121,6 +121,31 @@ test('a camera stopped while its video is starting is let go at once', async () 
 
   expect(fake.events).toEqual(['asked', 'track stopped', 'video closed']);
   expect(runWithCamera(cameraBlock, world.camera)).toEqual({ picture: '' });
+});
+
+test('Stop then Play while the video is starting opens the camera again, and nothing says it was refused', async () => {
+  const fake = makeFakeDevices();
+  const slowVideos: (() => void)[] = [];
+  const watch: CameraDevices['watch'] = async (stream) => {
+    await new Promise<void>((resolve) => slowVideos.push(resolve));
+    return fake.devices.watch(stream);
+  };
+  const world = await startCamera({ ...fake.devices, watch }, USES_CAMERA);
+  const first = world.prepare(false);
+  fake.allow();
+  await vi.waitUntil(() => slowVideos.length === 1);
+
+  world.pressStop();
+  const second = world.prepare(false);
+  fake.allow();
+  await vi.waitUntil(() => slowVideos.length === 2);
+  for (const start of slowVideos) start();
+  await Promise.all([first, second]);
+
+  expect(world.announced).toEqual([]);
+  expect(runWithCamera(videoBlock, world.camera)).toEqual({
+    picture: 'data:image/jpeg;base64,AAAA',
+  });
 });
 
 test('a run that finishes by itself lets go of the camera', async () => {
