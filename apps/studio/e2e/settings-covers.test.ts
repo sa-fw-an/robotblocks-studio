@@ -35,6 +35,9 @@ test('the stage, the toolbar and the blocks take no hover, click or drag from be
 }) => {
   await openApp(page);
   await openTestProject(page, 'music-and-drawing.json');
+  // The project has blocks this app doesn't know, and says so in a dialog.
+  await page.getByRole('button', { name: 'OK, close' }).click();
+  await expect(page.getByRole('alertdialog')).toHaveCount(0);
   const spots = await Promise.all(partsBehind(page).map(middleOf));
   const block = workspaceBlocks(page).first();
   const blockPlace = await block.boundingBox();
