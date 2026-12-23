@@ -33,6 +33,10 @@ const BIG_REQUEST: RequestSize = { mostTokens: 20_000, leastAnswer: 4_000, mostA
 const MARK = /\[\[[^\]\n]*\]\]/g;
 const DO = /\[\[\s*do:\s*([^\]\n]*)\]\]/gi;
 const TITLE = /\[\[\s*title:\s*([^\]\n]+)\]\]/i;
+// A code block that is no program: empty, or a few lines of one. The Builder never shows code in its words.
+const LOOSE_CODE = /```[a-z]*\n([\s\S]*?)```/gi;
+const LOOSE_LINES =
+  'the code block is not a whole program: write every stack as async function stackN(mouse) with its start block. Without a change to the blocks, write no code block';
 const NO_DO_LINE =
   'the last line, [[do: ]], is missing. Write [[do: nothing]] only if the app has nothing to do besides the code block';
 // The app's code writes this for a block it can't show: a program written again would lose that block.
@@ -132,12 +136,24 @@ export function readPlan(text: string, appActions: readonly AppAction[]): BuildP
   const names = [...BUILD_ACTIONS, ...appActions.map(({ name }) => name)];
   const title = TITLE.exec(answer)?.[1];
   return {
-    answer: withoutLinks(answer.replace(MARK, '')),
+    answer: withoutLinks(answer.replace(LOOSE_CODE, '').replace(MARK, '')).trim(),
     isAdded: asked.includes(ADD),
     actions: names.filter((name) => asked.includes(name)),
     ...(code === undefined ? {} : { code }),
     ...(title === undefined ? {} : { title: shortName(title) }),
   };
+}
+
+// What is wrong with the answer itself, in words for the model, before asking if its program may go in.
+function answerProblem(text: string, { code }: BuildPlan): string | undefined {
+  if (code !== undefined) {
+    const problem = codeProblem(code);
+    if (problem !== undefined) return problem;
+  } else if ([...text.matchAll(LOOSE_CODE)].some((found) => found[1]?.includes('mouse.'))) {
+    return LOOSE_LINES;
+  }
+  // Without its last line the model may say it did something that nobody did.
+  return text.search(DO) === -1 ? NO_DO_LINE : undefined;
 }
 
 /** `POST /ai/build`: the Builder's chat. The body and reply fields are listed in server/ai/README.md. */
@@ -159,10 +175,8 @@ export function makeBuildTool(specs: BlockSpecs, knowledge: Knowledge): AiTool {
     toSmallRequest: (body) => makeRequest(body, SMALL_REQUEST)?.request,
     toReply(text, body, isSmall = false) {
       const plan = planOf(text, body);
-      const problem = plan.code === undefined ? undefined : codeProblem(plan.code);
+      const problem = answerProblem(text, plan);
       if (problem !== undefined) return { problem };
-      // Without its last line the model may say it did something that nobody did.
-      if (text.search(DO) === -1) return { problem: NO_DO_LINE };
       if (isUnsafeRewrite(plan, body, isSmall)) return { problem: PART_ONLY };
       return { status: 200, body: plan };
     },

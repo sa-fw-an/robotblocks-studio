@@ -111,3 +111,10 @@ test('a project that is only the first blocks may be written over, and one with 
   expect(untouched?.system).toContain(ONLY_FIRST_BLOCKS);
   expect(buildTool.toRequest(BODY)?.system).not.toContain(ONLY_FIRST_BLOCKS);
 });
+
+test('an empty code block never shows in the words, and loose lines of code go back', () => {
+  expect(readPlan('Cleared.\n```js\n```\n[[do: clear]]', ACTIONS).answer).toBe('Cleared.');
+  expect(
+    buildTool.toReply('Done.\n```js\nawait mouse.forward(1);\n```\n[[do: nothing]]', BODY),
+  ).toHaveProperty('problem');
+});
