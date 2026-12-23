@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { IncomingMessage, ServerResponse } from 'node:http';
 import { Socket } from 'node:net';
+import { gzipSync } from 'node:zlib';
 import { expect, test, vi } from 'vitest';
 import { readServerLimits } from '../../rooms/room-limits.ts';
 import { makeAnswers } from '../../rooms/send-answer.ts';
@@ -238,4 +239,24 @@ test('the limits of the whole server have safe defaults', () => {
 
 test('a limit that is not a whole number stops the server from starting', () => {
   expect(() => readServerLimits({ ROOMS_MOST_ROOMS: 'many' })).toThrow('ROOMS_MOST_ROOMS');
+});
+
+test('a packed body is refused, so a small one can never fill the memory', async () => {
+  const address = await startRooms();
+
+  const response = await fetch(address, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'content-encoding': 'gzip' },
+    body: gzipSync(JSON.stringify(ROOM)),
+  });
+
+  expect(response.status).toBe(400);
+});
+
+test('a room with a body of very many parts is refused', async () => {
+  const address = await startRooms();
+
+  const answer = await post(address, { ...ROOM, more: Array.from({ length: 300 }, () => ({})) });
+
+  expect(answer).toEqual(TOO_BIG);
 });

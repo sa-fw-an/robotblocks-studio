@@ -5,6 +5,8 @@ import { fieldOf, statusOfError } from '../json.ts';
 import type { Reply } from '../json.ts';
 import { makeRateLimit } from '../rate-limit.ts';
 import type { RateRule } from '../rate-limit.ts';
+import { jsonBody, MANY_PARTS } from '../read-body.ts';
+import type { BodySize } from '../read-body.ts';
 import { addAsset, readAsset } from './assets.ts';
 import { findWaiter, openDoorStream } from './door.ts';
 import { checkPassword, readEntry } from './entry.ts';
@@ -48,7 +50,7 @@ function limitCallers(rule: RateRule, now: () => number, send: SendAnswer): Requ
   };
 }
 
-// Express's JSON reader marks a body or path it can't read with a 4xx status.
+// The reader of bodies, and Express for a path, mark one they can't read with a 4xx status.
 function answerBadCall(refusals: Refusals): ErrorRequestHandler {
   return (error: unknown, request, response, next) => {
     const status = Number(statusOfError(error));
@@ -70,10 +72,10 @@ type MemberGate = {
   knowRoom: RoomHandler;
   checkBig: RoomHandler;
 };
-type AddMemberRoute = (path: string, mostBytes: number, act: MemberAction) => void;
+type AddMemberRoute = (path: string, size: BodySize, act: MemberAction) => void;
 
 function makeAddRoute(router: Router, rooms: Rooms, gate: MemberGate): AddMemberRoute {
-  return (path, mostBytes, act) => {
+  return (path, size, act) => {
     const answer: RoomHandler = async (request, response) => {
       const body: unknown = request.body;
       const caller = findCaller(rooms, request.params.room, body);
@@ -82,19 +84,24 @@ function makeAddRoute(router: Router, rooms: Rooms, gate: MemberGate): AddMember
       // A caller that hung up gets no answer.
       if (!response.destroyed) gate.send(response, () => reply);
     };
-    const checkFirst = mostBytes > SMALL_BODY_BYTES ? gate.checkBig : gate.knowRoom;
-    router.post(`/:room/${path}`, checkFirst, express.json({ limit: mostBytes }), answer);
+    const checkFirst = size.mostBytes > SMALL_BODY_BYTES ? gate.checkBig : gate.knowRoom;
+    router.post(`/:room/${path}`, checkFirst, jsonBody(size), answer);
   };
 }
 
+const SMALL_BODY: BodySize = { mostBytes: SMALL_BODY_BYTES };
+
 function addMemberRoutes(addRoute: AddMemberRoute, rooms: Rooms) {
-  addRoute('steps', STEPS_BODY_BYTES, (room, member, body) => addSteps(rooms, room, member, body));
-  addRoute('snapshot', PROJECT_BODY_BYTES, (room, _member, body) =>
+  const stepsSize = { mostBytes: STEPS_BODY_BYTES, mostParts: MANY_PARTS };
+  addRoute('steps', stepsSize, (room, member, body) => addSteps(rooms, room, member, body));
+  addRoute('snapshot', { mostBytes: PROJECT_BODY_BYTES }, (room, _member, body) =>
     saveSnapshot(rooms, room, body),
   );
-  addRoute('assets', ASSET_BODY_BYTES, (room, _member, body) => addAsset(rooms, room, body));
-  addRoute('place', SMALL_BODY_BYTES, savePlace);
-  addRoute('leave', SMALL_BODY_BYTES, (room, member) => {
+  addRoute('assets', { mostBytes: ASSET_BODY_BYTES }, (room, _member, body) =>
+    addAsset(rooms, room, body),
+  );
+  addRoute('place', SMALL_BODY, savePlace);
+  addRoute('leave', SMALL_BODY, (room, member) => {
     removeMember(rooms, room, member);
     return DONE;
   });
@@ -102,7 +109,7 @@ function addMemberRoutes(addRoute: AddMemberRoute, rooms: Rooms) {
 
 function addHostRoutes(addRoute: AddMemberRoute, rooms: Rooms) {
   const addHostRoute = (path: string, act: MemberAction) => {
-    addRoute(path, SMALL_BODY_BYTES, (room, member, body) =>
+    addRoute(path, SMALL_BODY, (room, member, body) =>
       room.hostId === member.id ? act(room, member, body) : NOT_HOST,
     );
   };
@@ -195,14 +202,14 @@ export function makeRoomRouter(limits: ServerLimits, now: () => number): Router 
   router.post(
     '/',
     limitCallers(MAKE_ROOM_RULE, now, send),
-    express.json({ limit: PROJECT_BODY_BYTES }),
+    jsonBody({ mostBytes: PROJECT_BODY_BYTES }),
     answerMake(rooms, send),
   );
   router.post(
     '/:room/join',
     limitCallers(JOIN_RULE, now, send),
     knowRoom,
-    express.json({ limit: SMALL_BODY_BYTES }),
+    jsonBody(SMALL_BODY),
     answerJoin(rooms, sendBig),
   );
   const addRoute = makeAddRoute(router, rooms, { send, refusals, knowRoom, checkBig });

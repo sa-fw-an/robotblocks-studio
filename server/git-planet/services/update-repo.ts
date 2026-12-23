@@ -3,7 +3,7 @@ import { getGitHost } from '../lib/choose-git-host.ts';
 /** Commits a new projectData.json to a project repo, with the commit message given. */
 export async function updateProjectDataFile(
   repoName: string,
-  newProjectData: unknown,
+  newProjectData: string,
   commitMessage: string,
 ): Promise<void> {
   const host = getGitHost();

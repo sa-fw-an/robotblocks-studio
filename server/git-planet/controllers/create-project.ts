@@ -1,5 +1,4 @@
 import type { Request, Response } from 'express';
-import { fieldOf } from '../../json.ts';
 import { getDb } from '../lib/db.ts';
 import { getRepoName } from '../lib/get-repo-name.ts';
 import { createMetaData, generateKey, hashKey } from '../lib/hash.ts';
@@ -53,8 +52,8 @@ function insertProjectRow(
 
 /** POST /create: makes a project repo from `projectData`, and answers its name and its secret owner key. */
 export async function handleCreateProject(req: Request, res: Response): Promise<void> {
-  const projectData = fieldOf(req.body, 'projectData');
-  if (projectData === undefined || projectData === null || projectData === '') {
+  const projectData = textField(req.body, 'projectData');
+  if (!projectData) {
     res.status(400).json({ message: 'projectData is required' });
     return;
   }

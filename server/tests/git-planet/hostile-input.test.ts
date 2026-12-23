@@ -1,5 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { expect, test, vi } from 'vitest';
 import { readPicture } from '../../git-planet/lib/picture-check.ts';
 import { fieldOf } from '../../json.ts';
@@ -106,4 +107,32 @@ test('a remix of a remix keeps a name short enough for a folder', async () => {
 
   expect(repoName).toMatch(/^fork-/);
   expect(repoName.length).toBeLessThan(200);
+});
+
+test('a save that is not one text is refused everywhere a save comes in', async () => {
+  const address = await startPlanet();
+  const { repoName, key } = await createProject(address, { repoName: 'text-song' });
+  const parts = [{}, {}];
+
+  const made = await createProject(address, { projectData: parts });
+  const edit = { repoName, key, commitMessage: 'Parts', projectData: parts };
+  const offer = { forkRepo: repoName, key, updatedProjectData: parts };
+
+  expect(made.status).toBe(400);
+  expect((await send(address, 'PUT', '/edit', edit)).status).toBe(400);
+  expect((await send(address, 'POST', '/create-pr', offer)).status).toBe(400);
+});
+
+test('a packed body is refused by every route of Planet that reads one', async () => {
+  const address = await startPlanet();
+  const packed = gzipSync(JSON.stringify({ projectData: 'b25l' }));
+
+  for (const path of ['/create', '/fork', '/forkHistory', '/create-pr', '/createBranch']) {
+    const { status } = await fetch(`${address}${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'content-encoding': 'gzip' },
+      body: packed,
+    });
+    expect(status, path).toBe(415);
+  }
 });

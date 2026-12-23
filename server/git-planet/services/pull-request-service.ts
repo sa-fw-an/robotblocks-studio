@@ -31,7 +31,7 @@ export async function createPRFromFork({
   updatedProjectData,
 }: {
   forkRepo: string;
-  updatedProjectData: unknown;
+  updatedProjectData: string;
 }) {
   const host = getGitHost();
   const baseRepo = await findBaseRepo(host, forkRepo);

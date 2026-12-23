@@ -45,7 +45,7 @@ function listFiles(projectData: unknown, metaData: unknown, thumbnail?: string) 
 /** Makes a public project repo with its save, metadata, picture and topics, and gives back its address. */
 export async function createRepo(
   repoName: string,
-  projectData: unknown,
+  projectData: string,
   metaData: unknown,
   details: { description: string; theme: string; thumbnail?: string },
 ): Promise<string> {
