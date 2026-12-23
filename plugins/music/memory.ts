@@ -96,6 +96,8 @@ export type PlannedNote = {
   shift: number | null;
   start: number;
   end: number;
+  // The tempo it plays at, in quarter notes per minute.
+  bpm: number;
   soundLength: number;
   wholeNotesBefore: Fraction;
   noteValue: Fraction;
