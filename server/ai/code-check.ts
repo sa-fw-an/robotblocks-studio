@@ -17,10 +17,24 @@ const MISTAKES: readonly { pattern: RegExp; fix: string }[] = [
   },
 ];
 
+// A shape drawn at a new place comes out turned when the stack never faced the turtle anywhere.
+const FILL_WITHOUT_HEADING =
+  'a filled shape after setXY has no setHeading before it, so it comes out turned: start every shape with penUp, setXY, setHeading (0 to go up from its bottom left corner), penDown';
+
+function hasTurnedFill(bare: string): boolean {
+  return bare.split(/\basync function\b/).some((stack) => {
+    const firstFill = stack.search(/\.fill\(/);
+    if (firstFill === -1 || !stack.slice(firstFill).includes('.forward(')) return false;
+    const before = stack.slice(0, firstFill);
+    return before.includes('.setXY(') && !/\.(setHeading|right|left)\(/.test(before);
+  });
+}
+
 /** What is wrong with a program, in words for the model to fix it, or undefined when none of the
  * common mistakes is in it. */
 export function codeProblem(code: string): string | undefined {
   // Words in comments and text, like '// let it ring', are not code.
   const bare = code.replace(/\/\/.*$/gm, '').replace(/'(?:[^'\\\n]|\\.)*'/g, "''");
-  return MISTAKES.find((mistake) => mistake.pattern.test(bare))?.fix;
+  const mistake = MISTAKES.find(({ pattern }) => pattern.test(bare))?.fix;
+  return mistake ?? (hasTurnedFill(bare) ? FILL_WITHOUT_HEADING : undefined);
 }

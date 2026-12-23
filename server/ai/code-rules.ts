@@ -27,14 +27,20 @@ DRAWING (the turtle)
 - Move without drawing: await mouse.penUp(); await mouse.setXY(-300, 200); await mouse.penDown();
 - Colour: await mouse.setColor('#RRGGBB'); takes a web colour: six hex digits for red, green and blue, as in CSS. Use a web colour for every real colour, like a flag's or a fruit's. A number is only a rough hue (0 red, 10 orange, 20 yellow, 40 green, 70 blue, 90 purple), with no white or black. Pen width: await mouse.setPenSize(5);
 - A filled shape: set the colour, then draw its outline inside await mouse.fill(async () => { … }); and it is filled with that colour.
-  A filled rectangle 600 wide and 100 high with its top left corner at (-300, 150) (a flag stripe, a wall, a door):
-    await mouse.penUp(); await mouse.setXY(-300, 150); await mouse.setHeading(90); await mouse.penDown();
+  A filled rectangle 600 wide and 100 high whose BOTTOM left corner is (-300, 50) (a flag stripe, a wall, a door): start there, face up, and go up its height first.
+    await mouse.penUp(); await mouse.setXY(-300, 50); await mouse.setHeading(0); await mouse.penDown();
     await mouse.fill(async () => {
       for (let i = 0; i < 2; i++) {
-        await mouse.forward(600); await mouse.right(90); await mouse.forward(100); await mouse.right(90);
+        await mouse.forward(100); await mouse.right(90); await mouse.forward(600); await mouse.right(90);
       }
     });
-  The next stripe down starts at (-300, 50), the one after at (-300, -50).
+  The next stripe down starts at (-300, -50), the one after at (-300, -150).
+- A roof: a triangle 400 wide and 200 high, pointing up, its flat side on the wall's top edge, from (-200, 0) to (200, 0). It starts at the left end, facing up and right:
+    await mouse.penUp(); await mouse.setXY(-200, 0); await mouse.setHeading(45); await mouse.penDown();
+    await mouse.fill(async () => { await mouse.forward(283); await mouse.right(90); await mouse.forward(283); });
+- Parts that touch share a corner or an edge, so work each one out from the last. With the roof above, a house is:
+    its wall, 400 wide and 250 high: bottom left corner (-200, -250), so its top is -250 + 250 = 0, where the roof starts.
+    its door, 80 wide and 150 high, on the same ground as the wall: bottom left corner (-40, -250).
 - A circle never starts at its centre. For a circle of radius 50 around the point (0, 0), start at (-50, 0), 50 to the LEFT of the centre, facing up, because arc turns right as it moves:
     await mouse.penUp(); await mouse.setXY(-50, 0); await mouse.setHeading(0); await mouse.penDown(); await mouse.arc(360, 50);
 - Spokes from a centre: in a loop, await mouse.forward(50); await mouse.back(50); await mouse.right(15);
@@ -56,8 +62,8 @@ async function stack1(mouse) {
 async function stack2(mouse) {
   await mouse.start('', async () => {
     await mouse.penUp();
-    await mouse.setXY(-100, 100);
-    await mouse.setHeading(90);
+    await mouse.setXY(-100, -100);
+    await mouse.setHeading(0);
     await mouse.penDown();
     await mouse.setColor(0);
     await mouse.fill(async () => {
@@ -81,4 +87,6 @@ export const CODE_CHECK = `Before you answer with a program, check it:
 - Every stack is one async function holding one start block, and uses only blocks from the list above.
 - No const, let or variables, and every number is written out: i is never used in a value, so never setHeading(i * 15); turn with right(15) in the loop instead.
 - A song has every one of its notes written out: never a comment like "add more notes here".
+- Every shape starts with the same four calls: penUp, setXY, setHeading, penDown. Without setHeading it comes out turned.
+- In a picture, y goes UP: a roof has a bigger y than its wall, and the ground the smallest. Follow each shape's corners from its start, and check that parts that belong together touch.
 - Every line ends with ); and every { has its }.`;
