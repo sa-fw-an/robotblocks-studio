@@ -75,6 +75,20 @@ test('a thread that sounds later gets its wave from then on', () => {
   expect(scope.readWaves().map(({ thread }) => thread)).toEqual([1, 3]);
 });
 
+test('a thread whose gain was let go has no wave, and a new gain with its id gets a new analyser', () => {
+  const threadOutputs = new Map([[1, makeThreadOutput(1)]]);
+  const scope = makeSoundScope(threadOutputs);
+  scope.readWaves();
+
+  threadOutputs.delete(1);
+  expect(scope.readWaves()).toEqual([]);
+  expect(happened.at(-1)).toBe('disconnect 1');
+
+  threadOutputs.set(1, makeThreadOutput(1));
+  scope.readWaves();
+  expect(happened.slice(-2)).toEqual(['createAnalyser', 'connect thread 1']);
+});
+
 test('switching the sound plugin off lets go of every analyser', () => {
   const scope = makeSoundScope(new Map([[1, makeThreadOutput(1)]]));
   scope.readWaves();
