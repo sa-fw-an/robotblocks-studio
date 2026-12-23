@@ -20,7 +20,7 @@ function dropOldPass(room: Room): void {
 /** Makes a new pass for a room. Only its hash is kept, so `text` must reach its owner now. */
 export function addPass(room: Room, isHost: boolean): { pass: Pass; text: string } {
   const text = makeSecret();
-  const pass = { hash: hashPass(text), isHost };
+  const pass = { hash: hashPass(text), isHost, lastColor: undefined };
   // First, so the new pass is never the one dropped.
   dropOldPass(room);
   room.passes.push(pass);

@@ -5,6 +5,7 @@ import { makeCode, makePublicId, makeSecret, isSameKey } from './codes.ts';
 import { askingEventFor, closeDoor, sweepDoor } from './door.ts';
 import { countBytes, hasSpace } from './memory.ts';
 import { ENDED_EVENT, endStreams, tellMembers } from './member-streams.ts';
+import { chooseColor } from './colors.ts';
 import { addPass } from './passes.ts';
 import { tellPlace } from './places.ts';
 import { makeRefusals } from './refusals.ts';
@@ -46,11 +47,14 @@ export function readName(body: unknown): string | undefined {
 
 /** Adds someone to a room and tells the others. */
 export function addMember(room: Room, name: string, pass: Pass, now: () => number): Member {
+  const color = chooseColor(room, pass);
+  pass.lastColor = color;
   const member: Member = {
     id: makePublicId(),
     key: makeSecret(),
     name,
     pass,
+    color,
     place: null,
     streams: new Set(),
     quietSince: now(),

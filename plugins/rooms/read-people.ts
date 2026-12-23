@@ -1,8 +1,11 @@
 import type { WorkspacePlace } from '@rbs/plugin-api';
 import { fieldsOf } from './read-answers';
 
-/** One person in the room. */
-export type Member = { member: string; name: string };
+// The themes have this many colours for people.
+const COLOR_COUNT = 8;
+
+/** One person in the room. Their colour, a number from 0, is the same in everyone's app. */
+export type Member = { member: string; name: string; color: number };
 
 /** Who may come in: anyone with the link, people with the password, or people the host lets in. */
 export type Access = 'open' | 'password' | 'ask';
@@ -16,10 +19,15 @@ export type Asker = { waiting: string; name: string };
 /** Where each member who moved is now, by member id. */
 export type Places = Readonly<Record<string, WorkspacePlace | null>>;
 
+function readColor(value: unknown): number {
+  const isColor = Number.isInteger(value) && Number(value) >= 0 && Number(value) < COLOR_COUNT;
+  return isColor ? Number(value) : 0;
+}
+
 function readMember(value: unknown): Member | undefined {
   const fields = fieldsOf(value);
   if (typeof fields?.member !== 'string' || typeof fields.name !== 'string') return undefined;
-  return { member: fields.member, name: fields.name };
+  return { member: fields.member, name: fields.name, color: readColor(fields.color) };
 }
 
 function readAccess(value: unknown): Access {

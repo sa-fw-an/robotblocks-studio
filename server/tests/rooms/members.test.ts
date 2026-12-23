@@ -39,13 +39,13 @@ test('a stream starts with who is here, oldest member first, and tells each chan
   const address = await startRooms();
   const ada = await makeRoom(address);
   const stream = await openStream(address, ada);
-  const adaShown = { member: ada.member, name: 'Ada' };
+  const adaShown = { member: ada.member, name: 'Ada', color: 0 };
   const room = { host: ada.member, access: 'open' };
   expect(await stream.next()).toEqual({ name: 'members', data: { members: [adaShown], ...room } });
   expect(await stream.next()).toEqual({ name: 'asking', data: { waiting: [] } });
 
   const { me: ben } = await join(address, ada.room);
-  const benShown = { member: ben.member, name: 'Ben' };
+  const benShown = { member: ben.member, name: 'Ben', color: 1 };
   expect((await stream.next())?.data).toEqual({ members: [adaShown, benShown], ...room });
 
   await callAs(address, ben, 'leave');

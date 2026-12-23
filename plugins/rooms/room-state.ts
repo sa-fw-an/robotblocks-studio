@@ -1,7 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
-import type { Person } from './person-colors';
-import type { Access, Asker, Places } from './read-people';
+import type { Access, Asker, Member, Places } from './read-people';
 import { readIsHidingPeople } from './remembered';
 import type { RoomLine } from './room-line';
 
@@ -22,7 +21,7 @@ export type RoomShown =
       room: string;
       me: string;
       isLive: boolean;
-      members: readonly Person[];
+      members: readonly Member[];
       // The host's member id.
       host: string;
       access: Access;

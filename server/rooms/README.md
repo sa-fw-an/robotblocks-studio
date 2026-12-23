@@ -22,7 +22,7 @@ The order of steps is adapted from ProseMirror's collaborative editing server: s
 - `password`: people who also know the password, of 4 to 64 characters.
 - `ask`: people wait at the door until the host lets them in.
 
-Making or joining a room also gives back a `pass`. Joining again with it skips the password and the asking, so a page that reloads goes straight back in, and is not in the list twice. A pass that is not good counts as none.
+Making or joining a room also gives back a `pass`. Joining again with it skips the password and the asking, so a page that reloads goes straight back in, and is not in the list twice. A pass that is not good counts as none. Each member has a `color` from 0 to 7, so one person looks the same in everyone's app. It is the lowest one nobody here has, or with more than eight people one that the fewest have. The pass remembers it: someone who comes back gets the same one while it is free, and all tabs of one person share it.
 
 - **Host.** Whoever made the room has the host's pass, and is host while here, in their newest tab. While they are gone, the member here longest acts as host.
 - **Removing** someone ends their pass and closes all their tabs. In an `open` room they can come back with the code as a new person: change `access` first to keep them out.
@@ -59,7 +59,7 @@ Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives 
 | Event | When |
 |---|---|
 | `step` `{ seq, from, id, step }` | A step, also to the member who made it. |
-| `members` `{ members: [{ member, name }], host, access }` | At the start and on each change, oldest member first. `host` is a member id. |
+| `members` `{ members: [{ member, name, color }], host, access }` | At the start and on each change, oldest member first. `host` is a member id. |
 | `asking` `{ waiting: [{ waiting, name }] }` | Only to the host: at the start, on becoming host, and on each change. |
 | `places` `{ places: { [member]: place } }` | At the start with every place there is, then those that changed. `null` for someone who left or is nowhere. |
 | `removed` `{}` | The host removed this member. The stream ends. |
@@ -134,7 +134,7 @@ One process carried 500 rooms of 5 people, each sending 2 small steps a second, 
 | `door.ts` | The people who wait, their streams, and the host's answers. |
 | `host-calls.ts` | What only the host may do. |
 | `places.ts`, `assets.ts` | Where members are; the sounds and pictures. |
-| `codes.ts` | Making ids and secrets, and comparing keys. |
+| `codes.ts`, `colors.ts` | Making ids and secrets, and comparing keys; choosing each person's color. |
 | `steps.ts` | Checking and numbering steps, and keeping snapshots. |
 | `step-history.ts` | The list of numbered steps of one room. |
 | `member-streams.ts`, `stream-writes.ts` | The event streams of members, and writing to one. |

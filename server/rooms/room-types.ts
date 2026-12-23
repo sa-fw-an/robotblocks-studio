@@ -25,7 +25,12 @@ export type MemberStream = {
 export type Place = { x: number; y: number; blocks: string[] };
 
 /** What lets its owner back into a room without asking. The owner has the text; the server keeps only its hash. */
-export type Pass = { hash: Buffer; isHost: boolean };
+export type Pass = {
+  hash: Buffer;
+  isHost: boolean;
+  // The color its owner had here last. Undefined until they first came in.
+  lastColor: number | undefined;
+};
 
 export type PasswordHash = { salt: Buffer; hash: Buffer };
 
@@ -52,6 +57,8 @@ export type Member = {
   name: string;
   // Shared by all the tabs one person has open.
   pass: Pass;
+  // From 0 to 7: which of the app's colors for people shows them, the same in everyone's app.
+  color: number;
   place: Place | null;
   streams: Set<MemberStream>;
   // When they joined, last called, or last had a stream close.
