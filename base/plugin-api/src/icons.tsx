@@ -29,7 +29,9 @@ const ICON_PATHS = {
   expandAll: 'M7 9l5-5 5 5M7 15l5 5 5-5',
   collapseAll: 'M7 4l5 5 5-5M7 20l5-5 5 5',
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20',
-  blocks: 'M4 5h10v5H4zM4 14h16v5H4z',
+  // A start block with one block in its mouth.
+  blocks:
+    'M4.8 5.8H6.2L8.3 3.2l2.1 2.6h8.8a.8.8 0 0 1 .8.8v4H8.6v6h5.6a.8.8 0 0 1 .8.8v3a.8.8 0 0 1-.8.8H4.8a.8.8 0 0 1-.8-.8V6.6a.8.8 0 0 1 .8-.8zM20 10.6v5.2a.8.8 0 0 1-.8.8H14',
   stage: 'M3 5h18v14H3zM7 15l3-4 3 3 2-2 3 3',
   panels: 'M3 4h18v16H3zM15 4v16',
   // The tool window's own buttons.
