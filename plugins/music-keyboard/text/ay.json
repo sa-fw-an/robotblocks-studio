@@ -1,6 +1,10 @@
 {
   "title": "Música teclado",
   "description": "Piano teclanakan, computadora teclanakan jan ukax mä MIDI teclado ukan kunkanak waqayam, ukat kunka bloquenakar qillqantam.",
+  "templates": {
+    "music-keyboard": "música teclado",
+    "chromatic-keyboard": "teclado cromático"
+  },
   "music-keyboard": {
     "label": "música teclado",
     "help": "Ch'iqt'am Música teclado jist'arañataki: kunkanak waqayam ukat kunka bloquenakar qillqantam."

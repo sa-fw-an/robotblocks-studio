@@ -1,6 +1,10 @@
 {
   "title": "음악 키보드",
   "description": "피아노 건반, 컴퓨터 키보드, MIDI 키보드로 음을 연주하고 음표 블록으로 녹음해요.",
+  "templates": {
+    "music-keyboard": "음악 키보드",
+    "chromatic-keyboard": "반음계 키보드"
+  },
   "music-keyboard": {
     "label": "음악 키보드",
     "help": "누르면 음악 키보드가 열려요. 음을 연주하고 음표 블록으로 녹음해 보세요."

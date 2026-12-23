@@ -1,6 +1,10 @@
 {
   "title": "Music keyboard",
   "description": "Play notes on piano keys, on the computer keys or on a MIDI keyboard, and record them into note blocks.",
+  "templates": {
+    "music-keyboard": "music keyboard",
+    "chromatic-keyboard": "chromatic keyboard"
+  },
   "music-keyboard": {
     "label": "music keyboard",
     "help": "Click to open the Music keyboard: play notes and record them into note blocks.",

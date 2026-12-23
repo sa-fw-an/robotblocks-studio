@@ -1,6 +1,10 @@
 {
   "title": "Teclado mba’epu",
   "description": "Ombopu nota piano tecla-pe, computadora tecla-pe térã teclado MIDI-pe, ha eñongatu nota bloque-pe.",
+  "templates": {
+    "music-keyboard": "teclado mba’epu",
+    "chromatic-keyboard": "teclado cromático"
+  },
   "music-keyboard": {
     "label": "teclado mba’epu",
     "help": "Eikutu embojuruja hag̃ua Teclado mba’epu: ombopu nota ha eñongatu nota bloque-pe."

@@ -45,6 +45,7 @@
     "sharp": "diyez",
     "pitch-as": "səsin yüksəkliyi çeviricisi",
     "midi": "MIDI",
+    "fifty-cents": "50 sent",
     "octave": "oktava",
     "unison": "prima",
     "second": "sekunda",
@@ -56,7 +57,9 @@
     "down-third": "aşağı tersiya",
     "down-sixth": "aşağı seksta",
     "define-mode": "ladı müəyyən et",
-    "define-chord": "akkord müəyyən et"
+    "define-chord": "akkord müəyyən et",
+    "major-3": "böyük 3",
+    "perfect-5": "xalis 5"
   },
   "errors": {
     "notNoteValue": "Nota dəyəri ədəd olmalıdır, məsələn 1/4, amma '{value}' gəldi.",
@@ -912,7 +915,7 @@
     "slots": {
       "interval": "interval"
     },
-    "help": "İntervalın ölçüsünü iki dəfə artırır."
+    "help": "Adı olan artırılmış intervalı ikiqat artırılmış edir, bir yarımton genişləndirir, əskildilmiş intervalı isə ikiqat əskildilmiş edir, bir yarımton daraldır. Başqa hər intervalı və ya ədədi ikiqat artırır."
   },
   "set-temperament": {
     "label": "temperasiyanı təyin et",

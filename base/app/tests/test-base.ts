@@ -48,6 +48,7 @@ export function startSea(
     description: 'sea.description',
     icon: 'wave',
     needs: [],
+    optionalNeeds: ['tide'],
   };
   return startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }],

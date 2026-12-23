@@ -12,7 +12,7 @@ import type {
 } from '@rbs/plugin-api';
 import type { CameraStreamService } from '../../camera/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
-import type { NoteBooking } from '../../sound/services';
+import type { HitBooking, NoteBooking } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
 import info from '../plugin';
@@ -24,6 +24,7 @@ export type ToolRecord = {
   applied: EditStep[];
   written: { word: string; blocks: NewBlock[] }[];
   played: Omit<NoteBooking, 'at'>[];
+  hits: Omit<HitBooking, 'at'>[];
   announced: string[];
   unsavedWork: boolean[];
 };
@@ -168,7 +169,10 @@ function musicStandIns(
   key: MusicKeyService,
   setup: FoundBlock[],
 ): CatalogEntry[] {
-  const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
+  const sound = {
+    playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
+    hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
+  };
   return [
     standIn('tools', (api) => {
       api.services.provide('tools', fakeTools(record, setup));
@@ -181,13 +185,20 @@ function musicStandIns(
     standIn('sound', (api) => {
       api.services.provide('sound', sound);
     }),
+    standIn('drums', (api) => {
+      const nameOf = (instrument: string) => `${instrument.replace('drums.', '')} drum`;
+      api.services.provide('drums.names', { nameOf });
+    }),
     standIn('logic'),
   ];
 }
 
+// The plugins the scanner uses only when they are on.
+type OptionalPlugins = { camera: CameraStreamService | undefined; hasDrums: boolean };
+
 function startTool(
   record: ToolRecord,
-  camera: CameraStreamService | undefined,
+  { camera, hasDrums }: OptionalPlugins,
   key: MusicKeyService,
   setup: FoundBlock[],
 ) {
@@ -208,7 +219,11 @@ function startTool(
       ...musicStandIns(record, key, setup),
       cameraStandIn,
     ],
-    chosen: camera === undefined ? [info.name] : [info.name, 'camera'],
+    chosen: [
+      info.name,
+      ...(camera === undefined ? [] : ['camera']),
+      ...(hasDrums ? ['drums'] : []),
+    ],
     base,
     reportError: (error) => {
       throw error;
@@ -216,20 +231,22 @@ function startTool(
   });
 }
 
-/** Shows the Lego Scanner with its needs as stand-ins, and the camera only when one is handed in. `setup` is the blocks in its tool block's mouth. */
+/** Shows the Lego Scanner with its needs as stand-ins, the camera only when one is handed in, and drums unless `hasDrums` is false. `setup` is the blocks in its tool block's mouth. */
 export async function showScanner(
   camera?: CameraStreamService,
   key = KEY,
   setup: FoundBlock[] = [],
+  hasDrums = true,
 ) {
   const record: ToolRecord = {
     applied: [],
     written: [],
     played: [],
+    hits: [],
     announced: [],
     unsavedWork: [],
   };
-  const kernel = await startTool(record, camera, key, setup);
+  const kernel = await startTool(record, { camera, hasDrums }, key, setup);
   const shown = render(
     <ScannerView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />,
   );

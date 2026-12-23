@@ -45,6 +45,7 @@
     "sharp": "升記號",
     "pitch-as": "音高轉換器",
     "midi": "MIDI",
+    "fifty-cents": "50 音分",
     "octave": "八度",
     "unison": "同度",
     "second": "二度",
@@ -56,7 +57,9 @@
     "down-third": "往下三度",
     "down-sixth": "往下六度",
     "define-mode": "定義調式",
-    "define-chord": "定義和弦"
+    "define-chord": "定義和弦",
+    "major-3": "大三度",
+    "perfect-5": "完全五度"
   },
   "errors": {
     "notNoteValue": "音符時值必須是數字，像是 1/4，但收到的是「{value}」。",
@@ -912,7 +915,7 @@
     "slots": {
       "interval": "音程"
     },
-    "help": "把音程的大小變成兩倍。"
+    "help": "把有名稱的增音程變成倍增音程，寬一個半音；把減音程變成倍減音程，窄一個半音。其他音程或數字則變成兩倍。"
   },
   "set-temperament": {
     "label": "設定律制",

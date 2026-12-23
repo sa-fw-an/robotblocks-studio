@@ -1,21 +1,28 @@
 import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { EditStep, PluginContents, Project, ProjectBlock } from '@rbs/plugin-api';
-import type { InstrumentSource, NoteBooking, SoundService } from '../../sound/services';
+import type { Booking, EditStep, PluginContents, Project, ProjectBlock } from '@rbs/plugin-api';
+import type {
+  InstrumentSource,
+  NoteBooking,
+  PreviewStep,
+  SoundService,
+} from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
 
-/** What the fake sound service was asked: each instrument added, each load and each preview. */
+/** What the fake sound service was asked: each instrument added, each load, each note played now and each preview, with how many were stopped. */
 export type SoundCalls = {
   registered: [string, InstrumentSource][];
   loaded: string[][];
   previews: Omit<NoteBooking, 'at'>[];
+  tunes: (readonly PreviewStep[])[];
+  stopCount: number;
 };
 
 /** A sound service that only writes down what it is asked. */
 function makeFakeSound(): { sound: SoundService; calls: SoundCalls } {
-  const calls: SoundCalls = { registered: [], loaded: [], previews: [] };
+  const calls: SoundCalls = { registered: [], loaded: [], previews: [], tunes: [], stopCount: 0 };
   const sound: SoundService = {
     registerInstrument: (name, source) => calls.registered.push([name, source]),
     listInstruments: () => [],
@@ -34,7 +41,13 @@ function makeFakeSound(): { sound: SoundService; calls: SoundCalls } {
     holdNow: () => undefined,
     bendNow: () => undefined,
     releaseNow: () => undefined,
-    playPreview: () => () => undefined,
+    // A tune keeps sounding until it is stopped.
+    playPreview: (steps) => {
+      calls.tunes.push(steps);
+      return () => {
+        calls.stopCount += 1;
+      };
+    },
   };
   return { sound, calls };
 }
@@ -71,8 +84,8 @@ function standIn(name: string, standInContents: PluginContents): CatalogEntry {
   return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
 }
 
-/** Starts timbre with only its needs, over a project the test can swap, and records every edit step. */
-export async function startTimbre(project: Project) {
+/** Starts timbre with only its needs, over a project the test can swap, and records every edit step. `bookings` is what a silent run books. */
+export async function startTimbre(project: Project, bookings: Booking[] = []) {
   const { sound, calls } = makeFakeSound();
   const steps: EditStep[] = [];
   const shown = { project };
@@ -83,11 +96,11 @@ export async function startTimbre(project: Project) {
     apply: (step) => steps.push(step),
     findSlotValues: () => [],
   };
-  // The fake run prints nothing, so every plugged block gives nothing.
+  // The fake run sends no messages, so every plugged block gives nothing.
   base.engine = {
     ...base.engine,
     renderHeadless: () =>
-      Promise.resolve({ bookings: [], messages: [], endReason: 'finished', endTime: 0 }),
+      Promise.resolve({ bookings, messages: [], endReason: 'finished', endTime: 0 }),
   };
   const kernel = await startPlugins({
     catalog: [

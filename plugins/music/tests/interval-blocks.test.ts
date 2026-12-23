@@ -192,8 +192,29 @@ test('interval name gives the semitones of named intervals: a perfect fifth is 7
   );
 });
 
-test('doubly doubles an interval', () => {
+test('doubly doubles a number', () => {
   expect(runBlock(doubly, makeFakeWorld(), { interval: 3 })).toBe(6);
+});
+
+// The fake world runs its block as `block1`.
+function doublyOfName(interval: string, semitones: number): unknown {
+  const world = makeFakeWorld({
+    blocks: {
+      block1: { name: 'music.doubly', slots: { interval: { block: 'name1' } } },
+      name1: { name: 'music.interval-name', slots: { interval } },
+    },
+  });
+  return runBlock(doubly, world, { interval: semitones });
+}
+
+test('doubly makes an augmented interval name a semitone wider and a diminished one a semitone narrower', () => {
+  expect(doublyOfName('augmented-4', 6)).toBe(7);
+  expect(doublyOfName('diminished-5', 6)).toBe(5);
+});
+
+test('doubly doubles a perfect, major or minor interval name, which has no doubly form', () => {
+  expect(doublyOfName('perfect-5', 7)).toBe(14);
+  expect(doublyOfName('minor-3', 3)).toBe(6);
 });
 
 test('key and current-mode give the thread’s key, else the settings’', () => {

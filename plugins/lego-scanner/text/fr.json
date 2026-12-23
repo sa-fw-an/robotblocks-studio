@@ -1,6 +1,9 @@
 {
   "title": "Scanner LEGO",
   "description": "Transforme une photo de briques colorées en notes, écoute-les, et garde-les comme action.",
+  "templates": {
+    "lego-scanner": "scanner lego"
+  },
   "lego-scanner": {
     "label": "scanner lego",
     "help": "Clique pour ouvrir le Scanner LEGO. Prends ou choisis une photo de briques colorées sur un fond uni : chaque brique devient une note."
