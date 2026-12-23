@@ -110,7 +110,7 @@ export function lastTwoSemitones(ctx: BlockCtx): { before: number; last: number 
 /** Semitones from the last written pitch (sol 4 before any) to the note this many steps along the key's scale: 1 is the next note up. */
 export function scaleStepSize(ctx: BlockCtx, steps: number): number {
   const tuning = tuningForBlock(ctx);
-  const last = ctx.memory(musicMemory).lastWrittenPitch ?? FIRST_PITCH;
+  const last = playedNotesMemory(ctx).lastWrittenPitch ?? FIRST_PITCH;
   const next = stepPitch(last, steps, tuning);
   return (semitoneOf(next, tuning) ?? 0) - (semitoneOf(last, tuning) ?? 0);
 }
