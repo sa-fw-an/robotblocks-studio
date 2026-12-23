@@ -544,6 +544,11 @@
     },
     "help": "設定所有聲音的音量，從 0（無聲）到 100（最大聲）。"
   },
+  "change-master-volume": {
+    "label": "改變總音量",
+    "slots": { "by": "增加" },
+    "help": "把這個數字加到總音量上，總音量一直在 0 到 100 之間。用負數就是減掉。"
+  },
   "multiply-note-value": {
     "label": "音符時值乘以",
     "slots": {

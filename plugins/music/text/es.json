@@ -569,6 +569,12 @@
     "help": "Elige el volumen de todos los sonidos, de 0 (silencio) a 100 (lo más fuerte).",
     "searchWords": "fuerte, suave, sonido, intensidad"
   },
+  "change-master-volume": {
+    "label": "cambiar volumen general",
+    "slots": { "by": "en" },
+    "help": "Suma este número al volumen general, que se queda entre 0 y 100. Usa un número negativo para restar.",
+    "searchWords": "fuerte, suave, sumar, subir"
+  },
   "multiply-note-value": {
     "label": "multiplicar figura",
     "slots": {

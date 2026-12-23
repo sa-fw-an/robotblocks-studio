@@ -522,6 +522,11 @@
     },
     "help": "Omohenda opa pu hatã, 0 (kirirĩ) guive 100 (hatãvéva) peve."
   },
+  "change-master-volume": {
+    "label": "emoambue pu hatã guasu",
+    "slots": { "by": "rupi" },
+    "help": "Ombojoapy ko papaha pu hatã guasúre, opytáva 0 guive 100 peve. Eipuru papaha sa’ive cero-gui reipe’a hag̃ua."
+  },
   "multiply-note-value": {
     "label": "embohetave nota repy",
     "slots": {

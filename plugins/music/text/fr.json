@@ -544,6 +544,11 @@
     },
     "help": "Choisit le volume de tous les sons, de 0 (silence) à 100 (le plus fort)."
   },
+  "change-master-volume": {
+    "label": "changer le volume principal",
+    "slots": { "by": "de" },
+    "help": "Ajoute ce nombre au volume principal, qui reste entre 0 et 100. Utilise un nombre négatif pour enlever."
+  },
   "multiply-note-value": {
     "label": "multiplier la valeur de note",
     "slots": {

@@ -2678,6 +2678,22 @@
     "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
   },
   {
+    "name": "music.change-master-volume",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "change master volume",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "by",
+        "label": "by"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds this number to the master volume, which stays from 0 to 100. Use a minus number to take away."
+  },
+  {
     "name": "music.chord-note",
     "plugin": "Music",
     "palette": "Intervals",

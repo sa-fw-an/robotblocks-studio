@@ -522,6 +522,11 @@
     },
     "help": "Sapa t’uqyaypa volumenninta churan, 0 (ch’in) manta 100 (aswan qapariq) kama."
   },
+  "change-master-volume": {
+    "label": "llapanpa volumenninta t’ikray",
+    "slots": { "by": "kaywan" },
+    "help": "Kay yupayta llapanpa volumenninman yapan, 0 manta 100 kamalla. Pisi yupayta llamk’achiy qichunaykipaq."
+  },
   "multiply-note-value": {
     "label": "nota valorta mirachiy",
     "slots": {

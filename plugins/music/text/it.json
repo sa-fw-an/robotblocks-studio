@@ -544,6 +544,11 @@
     },
     "help": "Imposta il volume di ogni suono, da 0 (silenzio) a 100 (il più forte)."
   },
+  "change-master-volume": {
+    "label": "cambia volume generale",
+    "slots": { "by": "di" },
+    "help": "Aggiunge questo numero al volume generale, che resta da 0 a 100. Usa un numero col meno per togliere."
+  },
   "multiply-note-value": {
     "label": "moltiplica valore della nota",
     "slots": {

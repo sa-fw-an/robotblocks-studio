@@ -569,6 +569,12 @@
     "help": "Sets the volume of every sound, from 0 (silent) to 100 (loudest).",
     "searchWords": "loud, quiet, louder, softer"
   },
+  "change-master-volume": {
+    "label": "change master volume",
+    "slots": { "by": "by" },
+    "help": "Adds this number to the master volume, which stays from 0 to 100. Use a minus number to take away.",
+    "searchWords": "louder, quieter, add, increase"
+  },
   "multiply-note-value": {
     "label": "multiply note value",
     "slots": {

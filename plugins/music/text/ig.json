@@ -522,6 +522,11 @@
     },
     "help": "Na-atọ olu ụda ọ bụla, site na 0 (nkịtị) ruo 100 (kachasị ụda)."
   },
+  "change-master-volume": {
+    "label": "gbanwee olu ukwu",
+    "slots": { "by": "site na" },
+    "help": "Na-agbakwunye nọmba a n'olu ukwu, nke na-anọ site na 0 ruo 100. Jiri nọmba mwepu wepụ."
+  },
   "multiply-note-value": {
     "label": "mụbaa uru ndetu",
     "slots": {

@@ -73,6 +73,7 @@ import setVolumeBlock from './blocks/set-volume';
 import crescendoBlock from './blocks/crescendo';
 import decrescendoBlock from './blocks/decrescendo';
 import setMasterVolumeBlock from './blocks/set-master-volume';
+import changeMasterVolumeBlock from './blocks/change-master-volume';
 import multiplyNoteValueBlock from './blocks/multiply-note-value';
 import swingBlock from './blocks/swing';
 import tupletBlock from './blocks/tuplet';
@@ -209,6 +210,7 @@ export default definePlugin({
     crescendoBlock,
     decrescendoBlock,
     setMasterVolumeBlock,
+    changeMasterVolumeBlock,
     multiplyNoteValueBlock,
     swingBlock,
     tupletBlock,
