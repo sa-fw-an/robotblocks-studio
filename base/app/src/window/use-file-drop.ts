@@ -26,9 +26,10 @@ export function useFileDrop(openFile: (file: File) => void) {
       setIsFileOver(false);
     },
     onDrop: (event: DragEvent<HTMLElement>) => {
-      if (!isFileDrag(event)) return;
-      event.preventDefault();
       setIsFileOver(false);
+      // A tool that takes files, like one that imports them, may have used this one already.
+      if (event.defaultPrevented || !isFileDrag(event)) return;
+      event.preventDefault();
       const file = event.dataTransfer.files[0];
       if (file !== undefined) openFile(file);
     },
