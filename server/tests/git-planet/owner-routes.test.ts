@@ -141,8 +141,15 @@ test.each(MODES)(
     });
 
     expect(status).toBe(200);
-    const { body } = await send(address, 'GET', `/project/publish-right-${mode}`);
-    expect(body).toMatchObject({ projectName: 'Rain song', theme: 'rain,loop', visible: 1 });
+    const { body } = await send(address, 'GET', '/allRepos?topic=rain');
+    expect(fieldOf(body, 'data')).toContainEqual(
+      expect.objectContaining({
+        repoName: `publish-right-${mode}`,
+        projectName: 'Rain song',
+        theme: 'rain,loop',
+        visible: 1,
+      }),
+    );
   },
 );
 

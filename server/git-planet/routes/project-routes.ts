@@ -10,12 +10,11 @@ import { handleForkWithHistory } from '../controllers/fork-with-history.ts';
 import { handleGetCommits } from '../controllers/get-commits.ts';
 import { handleGetProjectData } from '../controllers/get-project-data.ts';
 import { handleGetProjectDataWithCommit } from '../controllers/get-project-data-with-commit.ts';
-import { handleGetProjectDetails } from '../controllers/get-project-details.ts';
 import { handleGetProjects } from '../controllers/get-projects.ts';
 import { handleGetOpenPullRequests } from '../controllers/get-pull-request.ts';
 import { handleGetTagManifest } from '../controllers/get-tag-manifest.ts';
 import { handleGetThumbnail } from '../controllers/get-thumbnail.ts';
-import { handleGetLikeCount, handleLikeProject } from '../controllers/like-project.ts';
+import { handleLikeProject } from '../controllers/like-project.ts';
 import { handleClaim, handleGetMaker, handleGetMine } from '../controllers/own-projects.ts';
 import { handlePublishProject } from '../controllers/publish-project.ts';
 import { handleCreatePR } from '../controllers/pull-request.ts';
@@ -78,8 +77,6 @@ function addReads(router: Router, { withSave }: SaveGate): void {
   router.get('/mine', read, withAccount(handleGetMine));
   router.get('/search', read, handleSearchProjects);
   router.get('/tagManifest', read, handleGetTagManifest);
-  router.get('/project/:repoName', read, handleGetProjectDetails);
-  router.get('/likes/:repoName', read, handleGetLikeCount);
   router.get('/thumbnail/:repoName', read, handleGetThumbnail);
 }
 
