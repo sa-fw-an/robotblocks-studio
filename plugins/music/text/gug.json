@@ -45,6 +45,7 @@
     "sharp": "sostenido",
     "pitch-as": "pu moambueha",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "octava",
     "unison": "unísono",
     "second": "mokõiha",
@@ -55,7 +56,9 @@
     "seventh": "pokõiha",
     "down-third": "mbohapyha guýpe",
     "down-sixth": "poteĩha guýpe",
-    "define-mode": "emohenda kokatu"
+    "define-mode": "emohenda kokatu",
+    "major-3": "guasuve 3",
+    "perfect-5": "hekopete 5"
   },
   "errors": {
     "notNoteValue": "Nota repy oikotevẽ papapy, ha’eháicha 1/4, ha katu ou '{value}'.",

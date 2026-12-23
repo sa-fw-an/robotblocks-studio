@@ -45,6 +45,7 @@
     "sharp": "nkọ",
     "pitch-as": "ngbanwe pitch",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "octave",
     "unison": "otu ụda",
     "second": "nke abụọ",
@@ -55,7 +56,9 @@
     "seventh": "nke asaa",
     "down-third": "nke atọ ala",
     "down-sixth": "nke isii ala",
-    "define-mode": "kọwaa ọnọdụ"
+    "define-mode": "kọwaa ọnọdụ",
+    "major-3": "isi 3",
+    "perfect-5": "zuru oke 5"
   },
   "errors": {
     "notNoteValue": "Uru ndetu kwesịrị ịbụ nọmba, dị ka 1/4, mana ọ nwetara '{value}'.",

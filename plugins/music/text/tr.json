@@ -45,6 +45,7 @@
     "sharp": "diyez",
     "pitch-as": "perde dönüştürücü",
     "midi": "MIDI",
+    "fifty-cents": "50 sent",
     "octave": "oktav",
     "unison": "aynı ses",
     "second": "ikili",
@@ -56,7 +57,9 @@
     "down-third": "aşağı üçlü",
     "down-sixth": "aşağı altılı",
     "define-mode": "modu tanımla",
-    "define-chord": "akoru tanımla"
+    "define-chord": "akoru tanımla",
+    "major-3": "büyük 3'lü",
+    "perfect-5": "tam 5'li"
   },
   "errors": {
     "notNoteValue": "Nota değeri 1/4 gibi bir sayı olmalı, ama '{value}' geldi.",

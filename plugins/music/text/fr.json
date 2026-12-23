@@ -45,6 +45,7 @@
     "sharp": "dièse",
     "pitch-as": "convertisseur de hauteur",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "octave",
     "unison": "unisson",
     "second": "seconde",
@@ -56,7 +57,9 @@
     "down-third": "tierce en bas",
     "down-sixth": "sixte en bas",
     "define-mode": "définir un mode",
-    "define-chord": "créer un accord"
+    "define-chord": "créer un accord",
+    "major-3": "tierce majeure",
+    "perfect-5": "quinte juste"
   },
   "errors": {
     "notNoteValue": "Une valeur de note doit être un nombre, comme 1/4, mais j'ai reçu '{value}'.",

@@ -45,6 +45,7 @@
     "sharp": "शार्प",
     "pitch-as": "पिच बदलने वाला",
     "midi": "MIDI",
+    "fifty-cents": "50 सेंट",
     "octave": "ऑक्टेव",
     "unison": "यूनिसन",
     "second": "दूसरा",
@@ -56,7 +57,9 @@
     "down-third": "नीचे तीसरा",
     "down-sixth": "नीचे छठा",
     "define-mode": "मोड परिभाषित करें",
-    "define-chord": "कॉर्ड परिभाषित करें"
+    "define-chord": "कॉर्ड परिभाषित करें",
+    "major-3": "मेजर 3",
+    "perfect-5": "परफ़ेक्ट 5"
   },
   "errors": {
     "notNoteValue": "नोट मान एक संख्या होना चाहिए, जैसे 1/4, पर मिला '{value}'।",
