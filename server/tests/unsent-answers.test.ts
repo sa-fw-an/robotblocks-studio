@@ -30,3 +30,13 @@ test('a reader that takes a few bytes at a time is cut off after two minutes', (
 
   expect(response.destroyed).toBe(true);
 });
+
+test('an answer to a caller who has hung up already does not count', () => {
+  const unsent = countUnsentAnswers({ perCaller: 100, total: 100 });
+  const gone = makeResponseFor('10.0.0.1');
+  gone.destroy();
+
+  unsent.hold(gone, 100);
+
+  expect(unsent.isFullFor(makeResponseFor('10.0.0.1'))).toBe(false);
+});

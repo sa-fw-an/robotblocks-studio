@@ -26,6 +26,8 @@ export function countUnsentAnswers(limits: ShareLimits): UnsentAnswers {
       return !memory.hasLeft(callerOf(response), 1);
     },
     hold(response, bytes) {
+      // The caller hung up before the answer was ready: nobody will read it, and no `close` comes any more.
+      if (response.destroyed) return;
       const caller = callerOf(response);
       memory.add(caller, bytes);
       // Node closes the connection when nothing moves for this long, or twice as long for a big answer.
