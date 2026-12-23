@@ -6,6 +6,8 @@ import { IconButton, useFocusReturn } from '@rbs/plugin-api';
 import type { Position, Project } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import { Notifications } from '../notifications/Notifications';
+import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
 import type { ProjectStorage } from '../storage/index';
 import { ExamplesList } from '../window/ExamplesList';
@@ -23,6 +25,7 @@ type HomeScreenProps = {
   projectStorage: ProjectStorage;
   findText: FindText;
   announcer: Pick<Announcer, 'announce'>;
+  notifications: NotificationStore;
   examples: readonly ExampleProject[];
   mergeSpot: () => Position;
   blocksPicture: (project?: Project) => string;
@@ -138,6 +141,9 @@ function HomePanel(props: HomeScreenProps): ReactNode {
       aria-labelledby={titleId}
       onKeyDown={closeOnEscape}
     >
+      <div className="rbs-home-notifications">
+        <Notifications store={props.notifications} findText={findText} />
+      </div>
       <div className="rbs-home-top">
         <StartBrand findText={findText} />
         <IconButton icon="close" label={findText('window.start.closeHome')} onClick={close} />

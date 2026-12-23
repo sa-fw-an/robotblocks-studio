@@ -290,7 +290,8 @@ export function AppWindow(props: AppWindowProps): ReactNode {
         choosePhoneView: phone.choose,
         openHome: home.open,
       })}
-      <Notifications store={props.notifications} findText={findText} />
+      {/* Home covers this place, so it draws them itself. */}
+      {home.home === false && <Notifications store={props.notifications} findText={findText} />}
       {drawMiddle(props, parts, { isPhone, statusBar, phone, settingsDoor })}
       {/* On a phone the one bottom bar is the tab bar, so the status items move into the Tools tab. */}
       {isPhone ? (
