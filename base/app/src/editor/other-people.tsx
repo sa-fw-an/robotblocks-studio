@@ -1,6 +1,6 @@
 import './other-people.css';
 import { memo, useEffect, useState, useSyncExternalStore } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, Dispatch, ReactNode, SetStateAction } from 'react';
 import type { BlockId, Position, Project, ShownPerson } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { personColorVariable } from '../themes/theme';
@@ -20,29 +20,41 @@ function personColor(color: number): CSSProperties {
   return { color: `var(${personColorVariable(color)})` };
 }
 
-function useIsStill({ x, y }: Position): boolean {
-  const place = `${x} ${y}`;
-  const [stillPlace, setStillPlace] = useState<string>();
+// Where each person's pointer has been still long enough to fade, by their id.
+type StillPlaces = Readonly<Record<string, string>>;
+
+function placeText({ x, y }: Position): string {
+  return `${x} ${y}`;
+}
+
+function hasFaded(still: StillPlaces, id: string, place: Position): boolean {
+  return still[id] === placeText(place);
+}
+
+type PointerProps = Position & {
+  id: string;
+  name: string;
+  color: number;
+  zoom: number;
+  isFaded: boolean;
+  setStill: Dispatch<SetStateAction<StillPlaces>>;
+};
+
+// The arrow and the name keep their size on screen: they shrink by as much as the zoom grows.
+const PersonPointer = memo(function PersonPointer(props: PointerProps) {
+  const { id, x, y, name, color, zoom, isFaded, setStill } = props;
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setStillPlace(place);
+      setStill((still) => ({ ...still, [id]: placeText({ x, y }) }));
     }, STILL_MILLISECONDS);
     return () => {
       window.clearTimeout(timer);
     };
-  }, [place]);
-  return stillPlace === place;
-}
-
-type PointerProps = Position & { name: string; color: number; zoom: number };
-
-// The arrow and the name keep their size on screen: they shrink by as much as the zoom grows.
-const PersonPointer = memo(function PersonPointer({ x, y, name, color, zoom }: PointerProps) {
-  const isStill = useIsStill({ x, y });
+  }, [id, x, y, setStill]);
   return (
     <div
       className="rbs-person-pointer"
-      data-still={isStill || undefined}
+      data-still={isFaded || undefined}
       style={{ ...personColor(color), transform: `translate(${x}px, ${y}px)` }}
     >
       <div className="rbs-person-mark" style={{ scale: String(1 / zoom) }}>
@@ -94,17 +106,30 @@ type OtherPeopleProps = Pick<RingsProps, 'project' | 'layouts' | 'area'> & {
   editor: BlockEditor;
 };
 
-type TagsProps = Pick<RingsProps, 'layouts'> & { people: readonly ShownPerson[]; zoom: number };
+type TagsProps = Pick<RingsProps, 'layouts'> & {
+  people: readonly ShownPerson[];
+  zoom: number;
+  still: StillPlaces;
+};
+
+function isInside({ left, top, right, bottom }: Area, { x, y }: Position): boolean {
+  return x >= left && x <= right && y >= top && y <= bottom;
+}
 
 // The names on top of each selected block, side by side when several people selected the same one.
-function SelectionNames({ people, layouts, zoom }: TagsProps): ReactNode {
+function SelectionNames({ people, layouts, zoom, still }: TagsProps): ReactNode {
   return [...groupByBlock(people)].map(([block, selectors]) => {
     const found = findBox(layouts, block);
     if (found === undefined) return null;
-    const { left, top } = worldArea(found.stack, found.box);
+    const area = worldArea(found.stack, found.box);
+    const { left, top } = area;
+    // A pointer on the block says the name already, until it fades.
+    const named = selectors.filter(
+      ({ id, place }) => place === null || hasFaded(still, id, place) || !isInside(area, place),
+    );
     return (
       <div key={block} className="rbs-person-tags" style={{ left, top, scale: String(1 / zoom) }}>
-        {selectors.map(({ id, name, color }) => (
+        {named.map(({ id, name, color }) => (
           <span key={id} className="rbs-person-name" style={personColor(color)}>
             <span>{name}</span>
           </span>
@@ -119,6 +144,7 @@ function SelectionNames({ people, layouts, zoom }: TagsProps): ReactNode {
 export function OtherPeople({ editor, project, layouts, area }: OtherPeopleProps): ReactNode {
   const shown = useSyncExternalStore(editor.people.subscribe, editor.people.read);
   const zoom = useStore(editor.workspace, (state) => state.camera.zoom);
+  const [still, setStill] = useState<StillPlaces>({});
   if (shown.length === 0) return null;
   return (
     <div className="rbs-other-people" aria-hidden="true">
@@ -131,10 +157,16 @@ export function OtherPeople({ editor, project, layouts, area }: OtherPeopleProps
           />
         ),
       )}
-      <SelectionNames people={shown} layouts={layouts} zoom={zoom} />
+      <SelectionNames people={shown} {...{ layouts, zoom, still }} />
       {shown.map(({ id, name, color, place }) =>
         place === null ? null : (
-          <PersonPointer key={id} x={place.x} y={place.y} {...{ name, color, zoom }} />
+          <PersonPointer
+            key={id}
+            x={place.x}
+            y={place.y}
+            isFaded={hasFaded(still, id, place)}
+            {...{ id, name, color, zoom, setStill }}
+          />
         ),
       )}
     </div>
