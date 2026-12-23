@@ -17,8 +17,6 @@ export function openDatabase(path: string): DatabaseSync {
   db.exec('PRAGMA foreign_keys = ON');
   db.exec('PRAGMA journal_mode = WAL');
   db.exec('PRAGMA busy_timeout = 5000');
-  // INSERT OR REPLACE deletes the old row first; this lets that delete reach the search index too.
-  db.exec('PRAGMA recursive_triggers = ON');
   db.exec(PROJECT_TABLES);
   db.exec(ACCOUNT_TABLES);
   db.exec(SEARCH_INDEX);
