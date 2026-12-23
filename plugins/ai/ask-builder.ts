@@ -100,13 +100,13 @@ function problemWords(api: PluginApi, { problem }: Tried): string | undefined {
   return api.text.find(key).replace('{problem}', () => problem.words);
 }
 
-/** Sends the chat to the Builder's route, then does what the AI says in the project: a program is tried
- * unseen first, and goes back with its problem to be fixed. If the blocks changed meanwhile, it leaves them alone. */
+/** Sends the chat to the Builder's route, then does what the AI says. A program is tried unseen first, and
+ * goes back with its problem to be fixed. Blocks changed meanwhile, or another project, are left alone. */
 export async function askBuilder(
   api: PluginApi,
   asking: Asking,
 ): Promise<ChatReply<BuilderMessage>> {
-  const { blocks } = api.program.read();
+  const { id, blocks } = api.program.read();
   const tried = await askUntilItRuns(api, asking);
   if (!('plan' in tried)) return tried;
   const message: BuilderMessage = { role: 'ai', text: tried.text };
@@ -114,7 +114,8 @@ export async function askBuilder(
   const { plan } = tried;
   const { code } = plan;
   const shouldChangeBlocks = code !== undefined || plan.isClearing || plan.isUndoing;
-  if (shouldChangeBlocks && api.program.read().blocks !== blocks) {
+  const now = api.program.read();
+  if (now.id !== id || (shouldChangeBlocks && now.blocks !== blocks)) {
     return { message: { role: 'ai', text: api.text.find('builder.blocksChanged') } };
   }
   const problem = problemWords(api, tried);

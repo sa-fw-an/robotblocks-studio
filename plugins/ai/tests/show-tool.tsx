@@ -32,6 +32,8 @@ export type ToolRecord = {
   actions: string[];
   // Changes the project, as a learner does while the AI works.
   changeBlocks: () => void;
+  // Opens another project, as a learner does while the AI works.
+  openAnother: () => void;
 };
 
 /** What Ask is shown with: the server check's answer, the tool block it was opened from, and how many
@@ -59,7 +61,10 @@ function addBuilderParts(base: BaseParts, record: ToolRecord, options: AskOption
       await options.duringAction?.();
       return true;
     },
-    rename: () => Promise.resolve(),
+    rename: (title) => {
+      record.actions.push(`rename to ${title}`);
+      return Promise.resolve();
+    },
   };
   base.engine.renderHeadless = () => {
     const data = { block: 'n2', code: 'emptySlot', params: {} };
@@ -85,7 +90,11 @@ function keepProject(project: Project, edits: string[], tellChanged: () => void)
     current = { ...current, blocks: { ...current.blocks } };
     tellChanged();
   };
-  return { program: { read: () => current, apply }, changeBlocks };
+  const openAnother = () => {
+    current = { ...current, id: 'another' };
+    tellChanged();
+  };
+  return { program: { read: () => current, apply }, changeBlocks, openAnother };
 }
 
 /** Shows Ask over this project, as if opened from `openedFrom`, with the server check giving `check`. */
@@ -99,6 +108,7 @@ export async function showAsk(project: Project, options: AskOptions = {}): Promi
     edits: [],
     actions: [],
     changeBlocks: () => undefined,
+    openAnother: () => undefined,
   };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -107,6 +117,7 @@ export async function showAsk(project: Project, options: AskOptions = {}): Promi
   });
   base.program = { ...base.program, ...kept.program };
   record.changeBlocks = kept.changeBlocks;
+  record.openAnother = kept.openAnother;
   addBuilderParts(base, record, options);
   base.tools.showBlock = (block) => record.shownBlocks.push(block);
   base.tools.play = () => {
