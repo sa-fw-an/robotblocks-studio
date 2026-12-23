@@ -170,3 +170,14 @@ test('with the ai feature off, Ask says why and its starters and Send are off', 
   expect(screen.getByRole('button', { name: 'Give me a hint' })).toHaveProperty('disabled', true);
   expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
 });
+
+test.each(['Helper', 'Tune maker', 'Reflection'])(
+  'the %s says that words go to an AI company, and to write nothing private',
+  async (mode) => {
+    serverAnswersInTurn([{}]);
+    await showHelper();
+    if (mode !== 'Helper') pickMode(mode);
+
+    expect(screen.getByText(/go to an AI company\. Don't write your name/)).toBeTruthy();
+  },
+);
