@@ -140,6 +140,8 @@ export const githubLocal: GitHost = {
     const folder = repoFolder(name);
     if (existsSync(folder))
       throw httpError(422, 'Repository creation failed: name already exists on this account');
+    // A deleted project with this name may still be counted.
+    noteSize(folder);
     checkSpace(folder, MOST_NEW_BYTES);
     mkdirSync(folder, { recursive: true });
     // With no template, the repo gets no example hooks, which only take space.

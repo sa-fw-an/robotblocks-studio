@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { rmSync } from 'node:fs';
+import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
@@ -80,6 +80,32 @@ test.each([
   }
 
   expect(statuses).toEqual([200, 200, 429]);
+});
+
+test('a new project is not refused for the size of a deleted one with its name', async () => {
+  const repoFolder = join(folder, 'repos', 'local', 'reused-name');
+  await githubLocal.createRepo('reused-name', '');
+  writeFileSync(join(repoFolder, 'big'), randomBytes(28_000_000));
+  githubLocal.noteSize('reused-name');
+  rmSync(repoFolder, { recursive: true });
+
+  await expect(githubLocal.createRepo('reused-name', '')).resolves.toMatchObject({
+    name: 'reused-name',
+  });
+});
+
+test('a project that is full takes no more versions, and says so', async () => {
+  const address = await startPlanet();
+  await send(address, 'POST', '/create', { repoName: 'full-song', projectData: 'b25l' });
+  writeFileSync(join(folder, 'repos', 'local', 'full-song', 'big'), randomBytes(35_000_000));
+  githubLocal.noteSize('full-song');
+
+  const edit = { repoName: 'full-song', projectData: 'dHdv', commitMessage: 'x' };
+
+  expect(await send(address, 'PUT', '/edit', edit)).toEqual({
+    status: 413,
+    body: { error: 'project-full' },
+  });
 });
 
 test('a storage limit that is not a number stops the server from starting', () => {
