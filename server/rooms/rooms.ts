@@ -1,4 +1,4 @@
-import { fieldOf, readTrimmedText } from '../json.ts';
+import { fieldOf } from '../json.ts';
 import type { Reply } from '../json.ts';
 import { makeRateLimit } from '../rate-limit.ts';
 import { makeCode, makePublicId, makeSecret, isSameKey } from './codes.ts';
@@ -6,6 +6,7 @@ import { askingEventFor, closeDoor, sweepDoor } from './door.ts';
 import { countBytes, hasSpace } from './memory.ts';
 import { ENDED_EVENT, endStreams, tellMembers } from './member-streams.ts';
 import { chooseColor } from './colors.ts';
+import { readName } from './names.ts';
 import { addPass } from './passes.ts';
 import { tellPlace } from './places.ts';
 import { makeRefusals } from './refusals.ts';
@@ -15,7 +16,6 @@ import {
   ASK_RULE,
   EMPTY_ROOM_MS,
   MEMBER_CALL_RULE,
-  MOST_NAME_CHARS,
   MOST_PROJECT_BYTES,
   MOST_ROOMS_A_CALLER,
   QUIET_MEMBER_MS,
@@ -37,12 +37,6 @@ export function makeRooms(limits: ServerLimits, now: () => number): Rooms {
     used: { projectBytes: 0, assetBytes: 0 },
     waitingHashes: 0,
   };
-}
-
-/** The name a caller sent, or undefined when it can't be used. */
-export function readName(body: unknown): string | undefined {
-  // An empty name counts as none.
-  return readTrimmedText(fieldOf(body, 'name'), MOST_NAME_CHARS) || undefined;
 }
 
 /** Adds someone to a room and tells the others. */

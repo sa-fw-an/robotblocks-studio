@@ -25,7 +25,7 @@ test('a place goes to the others, and not to the one who sent it', async () => {
   const { address, ada, ben } = await startPair();
   const adaStream = await openStream(address, ada);
   const benStream = await openStream(address, ben);
-  await nextNamed(adaStream, 'asking');
+  for (const stream of [adaStream, benStream]) await nextNamed(stream, 'places');
 
   expect(await callAs(address, ada, 'place', { place: HERE })).toEqual({ status: 204, body: {} });
 
@@ -43,6 +43,19 @@ test('someone who joins gets every place there is now', async () => {
   const told = await nextNamed(await openStream(address, ben), 'places');
 
   expect(told.data).toEqual({ places: { [ada.member]: HERE } });
+});
+
+test('a stream that was cut hears next time that a place went away', async () => {
+  const { address, ada, ben } = await startPair();
+  await callAs(address, ada, 'place', { place: HERE });
+  const cut = await openStream(address, ben);
+  await nextNamed(cut, 'places');
+  cut.close();
+  await callAs(address, ada, 'place', { place: null });
+
+  const told = await nextNamed(await openStream(address, ben), 'places');
+
+  expect(told.data).toEqual({ places: { [ada.member]: null } });
 });
 
 test('a room sends its places at most every 100 ms, always with the newest', async () => {
@@ -66,6 +79,7 @@ test('a room sends its places at most every 100 ms, always with the newest', asy
 test('a member who leaves, or hides their page, has no place', async () => {
   const { address, ada, ben } = await startPair();
   const stream = await openStream(address, ben);
+  await nextNamed(stream, 'places');
   await callAs(address, ada, 'place', { place: HERE });
   await nextNamed(stream, 'places');
   await callAs(address, ada, 'place', { place: null });

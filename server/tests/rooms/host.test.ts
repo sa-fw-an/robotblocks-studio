@@ -50,6 +50,7 @@ test('only the host is told who asks', async () => {
   await callAs(address, ada, 'access', { access: 'ask' });
   const benStream = await openStream(address, ben);
   expect((await benStream.next())?.data.access).toBe('ask');
+  await nextNamed(benStream, 'places');
 
   await askToJoin(address, ada.room, 'Dee');
   await sendSteps(address, ada, 0, ['a']);
