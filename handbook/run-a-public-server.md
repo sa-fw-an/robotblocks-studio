@@ -94,9 +94,11 @@ docker compose exec server node moderate-planet.ts reports
 docker compose exec server node moderate-planet.ts projects
 docker compose exec server node moderate-planet.ts delete my-song
 docker compose exec server node moderate-planet.ts clear-reports
+docker compose exec server node moderate-planet.ts accounts
+docker compose exec server node moderate-planet.ts delete-account ana
 ```
 
-`delete` is for good. Remixes of a project stay: find them with `projects`, and delete each. More in [git-planet/README.md](../server/git-planet/README.md#moderate).
+`delete` is for good. `delete-account` is too, and takes all the projects of that account with it. Remixes of a project stay: find them with `projects`, and delete each. More in [git-planet/README.md](../server/git-planet/README.md#moderate).
 
 ## Back up, restore and wipe
 

@@ -29,6 +29,35 @@ export const PROJECT_TABLES = `
   );
 `;
 
+// Kept apart from `projects`, so a database from before accounts gets them the next time it is opened.
+/** Who has an account, where they are signed in, and which projects are theirs. */
+export const ACCOUNT_TABLES = `
+  CREATE TABLE IF NOT EXISTS accounts (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    username     TEXT NOT NULL UNIQUE,
+    passwordHash TEXT NOT NULL,
+    recoveryHash TEXT NOT NULL,
+    createdAt    TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS account_sessions (
+    tokenHash TEXT PRIMARY KEY,
+    accountId INTEGER NOT NULL,
+    expiresAt INTEGER NOT NULL,
+    FOREIGN KEY (accountId) REFERENCES accounts(id) ON DELETE CASCADE
+  );
+  CREATE INDEX IF NOT EXISTS idx_sessions_account ON account_sessions(accountId);
+
+  CREATE TABLE IF NOT EXISTS project_owners (
+    repoName    TEXT PRIMARY KEY,
+    accountId   INTEGER NOT NULL,
+    remixedFrom TEXT NOT NULL DEFAULT '',
+    FOREIGN KEY (repoName) REFERENCES projects(repoName) ON DELETE CASCADE,
+    FOREIGN KEY (accountId) REFERENCES accounts(id) ON DELETE CASCADE
+  );
+  CREATE INDEX IF NOT EXISTS idx_owners_account ON project_owners(accountId);
+`;
+
 // The search index reads its words from `projects`; the three triggers keep it in step with each change.
 /** The full-text search index over the projects' names, descriptions and makers (SQLite's FTS5). */
 export const SEARCH_INDEX = `

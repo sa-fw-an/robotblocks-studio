@@ -1,13 +1,6 @@
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 
-const KEY_BYTES = 32;
-
-/** A new secret owner key, as 64 hex letters. Only its hash is kept. */
-export function generateKey(): string {
-  return randomBytes(KEY_BYTES).toString('hex');
-}
-
-/** The SHA-256 hash of an owner key, as hex. */
+/** The SHA-256 hash of a long random secret, like a session token or an owner key, as hex. */
 export function hashKey(key: string): string {
   return createHash('sha256').update(key).digest('hex');
 }
@@ -19,20 +12,14 @@ export function isSameText(first: string, second: string): boolean {
   return firstBytes.length === secondBytes.length && timingSafeEqual(firstBytes, secondBytes);
 }
 
-/** The metaData.json each project repo keeps: its name, dates, tags and the hash of its owner key. */
-export function createMetaData(
-  hash: string,
-  theme: string,
-  projectName?: string,
-  creatorName?: string,
-) {
+// Anyone can read it, so it says nothing of whose the project is: the database knows that.
+/** The metaData.json each project repo keeps: its name, dates and tags. */
+export function createMetaData(theme: string, projectName?: string) {
   const date = new Date().toISOString();
   return {
     projectName: projectName ?? '',
     createdAt: date,
     updatedAt: date,
     theme: theme === '' ? 'default' : theme,
-    originalCreator: creatorName === undefined || creatorName === '' ? 'anonymous' : creatorName,
-    hashedKey: hash,
   };
 }

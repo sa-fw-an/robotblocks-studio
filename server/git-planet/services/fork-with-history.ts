@@ -5,14 +5,12 @@ import { join } from 'node:path';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { runGit } from '../lib/run-git.ts';
 import { makeForkMeta, shortName } from './fork-repo.ts';
-import type { ForkNames } from './fork-repo.ts';
 
 const BOT = { name: 'Planet Bot', email: 'planet-bot@users.noreply.github.com' };
 
-/** What a fork with history gives back: its repo, its owner key, its save and its description. */
+/** What a fork with history gives back: its repo, its save and its description. */
 export type ForkWithHistory = {
   repoName: string;
-  key: string;
   success: boolean;
   projectData: unknown;
   description: string;
@@ -33,15 +31,15 @@ async function commitNewMeta(folder: string, meta: unknown): Promise<void> {
   };
   await runGit(['-C', folder, 'add', 'metaData.json'], env);
   await runGit(
-    ['-C', folder, 'commit', '--no-verify', '-m', 'Update metaData.json with new hashedKey'],
+    ['-C', folder, 'commit', '--no-verify', '-m', 'Update metaData.json for the new copy'],
     env,
   );
 }
 
-/** Copies a project into a new repo with all its commits, plus one that gives it a new owner key. */
+/** Copies a project into a new repo with all its commits, plus one that says where it came from. */
 export async function forkWithHistory(
   originalRepo: string,
-  names: ForkNames,
+  projectName: string,
 ): Promise<ForkWithHistory> {
   const host = getGitHost();
   const repoName = `${shortName(originalRepo)}-fork-${randomUUID()}`;
@@ -51,14 +49,14 @@ export async function forkWithHistory(
     await runGit(['clone', '--', host.cloneUrl(originalRepo), folder]);
     await host.createRepo(repoName, `Fork with history of ${originalRepo}`);
     const oldMeta = readJsonFile(join(folder, 'metaData.json'), { theme: 'default' });
-    const { key, meta } = makeForkMeta(host.repoUrl(originalRepo), oldMeta, names);
+    const meta = makeForkMeta(host.repoUrl(originalRepo), oldMeta, projectName);
     await commitNewMeta(folder, meta);
     const push = await host.pushAccess(repoName);
     await runGit(['-C', folder, 'push', '--', push.url, 'HEAD:main'], push.env);
     host.noteSize(repoName);
     const projectData = readJsonFile(join(folder, 'projectData.json'), {});
     const description = await host.getDescription(originalRepo);
-    return { repoName, key, success: true, projectData, description };
+    return { repoName, success: true, projectData, description };
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

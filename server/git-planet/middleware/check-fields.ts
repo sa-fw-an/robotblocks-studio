@@ -13,7 +13,6 @@ const MOST_CHARS: Readonly<Record<string, number>> = {
   projectName: 100,
   description: 1_000,
   theme: 300,
-  creatorName: 100,
   commitMessage: 200,
   branchName: 100,
   branchedFrom: 100,

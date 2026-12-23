@@ -7,7 +7,7 @@ test('an allowed page may read the answers', () => {
   const headers = corsHeaders('http://localhost:5173', ALLOWED);
 
   expect(headers['access-control-allow-origin']).toBe('http://localhost:5173');
-  expect(headers['access-control-allow-headers']).toBe('content-type');
+  expect(headers['access-control-allow-headers']).toBe('authorization, content-type');
 });
 
 test('a page that is not allowed gets no CORS headers', () => {

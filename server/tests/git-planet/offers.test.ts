@@ -3,6 +3,7 @@ import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { startPlanet } from './planet-server.ts';
+import { signedInAs } from './test-accounts.ts';
 
 vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
@@ -12,13 +13,20 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-type Owned = { repoName: string; key: string };
-
 // Calls a route from a network address of its own, like a stranger somewhere else.
-async function post(address: string, path: string, body: object, caller = '10.0.0.1') {
+async function post(
+  address: string,
+  path: string,
+  body: object,
+  { caller = '10.0.0.1', username = 'ana' } = {},
+) {
   const response = await fetch(`${address}${path}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-forwarded-for': caller },
+    headers: {
+      'content-type': 'application/json',
+      'x-forwarded-for': caller,
+      ...signedInAs(username),
+    },
     body: JSON.stringify(body),
   });
   const answer: unknown = await response.json();
@@ -28,20 +36,17 @@ async function post(address: string, path: string, body: object, caller = '10.0.
 /** A project, a remix of it, and a way to offer the remix's save from any address. */
 async function startWithRemix(repoName: string) {
   const address = await startPlanet({ TRUST_PROXY: 'yes' });
-  const made = await post(address, '/create', { repoName, projectData: 'b25l' });
-  const mine: Owned = { repoName, key: String(fieldOf(made.body, 'key')) };
+  await post(address, '/create', { repoName, projectData: 'b25l' });
+  const mine = { repoName };
   const forked = await post(address, '/fork', { repositoryName: repoName });
-  const remix: Owned = {
-    repoName: String(fieldOf(forked.body, 'repoName')),
-    key: String(fieldOf(forked.body, 'key')),
-  };
+  const remix = { repoName: String(fieldOf(forked.body, 'repoName')) };
   const offer = async (save: string, caller?: string) =>
     (
       await post(
         address,
         '/create-pr',
-        { forkRepo: remix.repoName, key: remix.key, updatedProjectData: save },
-        caller,
+        { forkRepo: remix.repoName, updatedProjectData: save },
+        { caller },
       )
     ).status;
   return { address, mine, remix, offer };
@@ -77,14 +82,14 @@ test('offers have a small space of their own, and the owner can still save when 
 test('the owner turns an offer down, and a stranger cannot', async () => {
   const { address, mine, offer } = await startWithRemix('picky-song');
   await offer('dHdv');
-  const close = (key: string) =>
-    post(address, '/closePR', { repoName: mine.repoName, key, number: 1 });
+  const close = (username: string) =>
+    post(address, '/closePR', { ...mine, number: 1 }, { username });
 
-  expect((await close('not-the-key')).status).toBe(403);
+  expect((await close('ben')).status).toBe(403);
   expect(await readOffers(address, mine.repoName)).toHaveLength(1);
-  expect(await close(mine.key)).toEqual({ status: 200, body: { success: true } });
+  expect(await close('ana')).toEqual({ status: 200, body: { success: true } });
   expect(await readOffers(address, mine.repoName)).toEqual([]);
-  expect((await close(mine.key)).status).toBe(404);
+  expect((await close('ana')).status).toBe(404);
 });
 
 test('an offered save of loose parts, from before saves had to be a text, is not opened', async () => {

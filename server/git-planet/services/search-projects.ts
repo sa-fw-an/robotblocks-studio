@@ -4,11 +4,10 @@ import { pageOf } from './get-all-repos.ts';
 import { PUBLIC_PROJECT_COLUMNS } from './project-columns.ts';
 
 const MAX_TERMS = 8;
-const PUBLIC_COLUMNS = PUBLIC_PROJECT_COLUMNS.map((column) => `p.${column}`).join(', ');
 const MATCHES = `
   FROM projects_fts fts
-  JOIN projects p ON fts.rowid = p.rowid
-  WHERE projects_fts MATCH ? AND p.visible = 1
+  JOIN projects ON fts.rowid = projects.rowid
+  WHERE projects_fts MATCH ? AND projects.visible = 1
 `;
 
 // Each word becomes a quoted prefix, like "dru"*, so a word typed by a person is never read as a search command.
@@ -38,7 +37,7 @@ export function searchProjects(queryText: string, pagination: Pagination) {
   const db = getDb();
   try {
     const projects = db
-      .prepare(`SELECT ${PUBLIC_COLUMNS} ${MATCHES} ORDER BY rank LIMIT ? OFFSET ?`)
+      .prepare(`SELECT ${PUBLIC_PROJECT_COLUMNS} ${MATCHES} ORDER BY rank LIMIT ? OFFSET ?`)
       .all(safeQuery, pagination.limit, pagination.offset);
     const countRow = db.prepare(`SELECT count(*) AS total ${MATCHES}`).get(safeQuery);
     return pageOf(projects, pagination, countRow === undefined ? 0 : numberOf(countRow, 'total'));

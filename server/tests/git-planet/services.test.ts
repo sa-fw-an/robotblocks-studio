@@ -1,13 +1,7 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { getDb } from '../../git-planet/lib/db.ts';
-import { hashKey } from '../../git-planet/lib/hash.ts';
 import { createRepo } from '../../git-planet/services/create-repo.ts';
 import { getCommitHistory } from '../../git-planet/services/get-commit-history.ts';
 import { getProjectData } from '../../git-planet/services/get-project-data.ts';
-import {
-  toggleProjectVisibility,
-  VisibilityError,
-} from '../../git-planet/services/toggle-visibility.ts';
 import { fieldOf } from '../../json.ts';
 import { fileAnswer, github } from './fake-github.ts';
 
@@ -105,28 +99,4 @@ test('getProjectData gives a saved text as it is, and encodes an older save for 
   expect(JSON.parse(decodeURIComponent(Buffer.from(encoded, 'base64').toString()))).toEqual([
     [0, 'start'],
   ]);
-});
-
-test('toggleProjectVisibility changes only a project whose key matches', () => {
-  getDb()
-    .prepare('INSERT INTO projects (repoName, visible, hashedKey) VALUES (?, 1, ?)')
-    .run('owned', hashKey('owner-key'));
-  getDb()
-    .prepare("INSERT INTO projects (repoName, visible, hashedKey) VALUES ('no-key', 1, '')")
-    .run();
-
-  toggleProjectVisibility('owned', 'owner-key', false);
-
-  expect(getDb().prepare("SELECT visible FROM projects WHERE repoName = 'owned'").get()).toEqual({
-    visible: 0,
-  });
-  expect(() => {
-    toggleProjectVisibility('owned', 'wrong', true);
-  }).toThrow(VisibilityError);
-  expect(() => {
-    toggleProjectVisibility('no-key', '', true);
-  }).toThrow('Invalid key');
-  expect(() => {
-    toggleProjectVisibility('missing', 'owner-key', true);
-  }).toThrow('Project not found');
 });
