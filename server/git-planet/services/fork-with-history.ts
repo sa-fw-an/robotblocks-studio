@@ -42,6 +42,8 @@ export async function forkWithHistory(
   projectName: string,
 ): Promise<ForkWithHistory> {
   const host = getGitHost();
+  // A deleted project fails here with a 404; cloning would only say that git failed.
+  await host.getBranchSha(originalRepo, 'main');
   const newName = `${shortName(originalRepo)}-fork-${randomUUID()}`;
   const folder = mkdtempSync(join(tmpdir(), 'planet-fork-'));
   try {
