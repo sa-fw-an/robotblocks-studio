@@ -1,3 +1,4 @@
+import { makeBaseStandIns } from '@rbs/kernel';
 import { expect, test } from 'vitest';
 import type { Base } from '../src/start-base';
 import { makeTestPlugin, startTestBase } from './test-base';
@@ -17,6 +18,8 @@ async function startSea() {
   const sea = makeTestPlugin('sea', [], {});
   return startTestBase(['logic', 'sea'], [sea]);
 }
+
+const { actions: NO_ACTIONS } = makeBaseStandIns();
 
 test("a plugin's api.files.saveFile reaches the App's storage, and keeps reaching it after a rebuild", async () => {
   const base = await startSea();
@@ -40,6 +43,7 @@ test("a plugin's api.files.openProject reaches the window's way of opening files
   const base = await startSea();
   const opened: string[] = [];
   base.setWindowParts({
+    actions: NO_ACTIONS,
     blocksPicture: () => '',
     openProject: (file) => {
       opened.push(file.title);
@@ -58,6 +62,7 @@ test("a plugin's api.files.openProject asked before the window draws waits for t
 
   const opening = base.kernel.apiFor('sea').files.openProject({ bytes: SAVED, title: 'Rain' });
   base.setWindowParts({
+    actions: NO_ACTIONS,
     blocksPicture: () => '',
     openProject: (file) => {
       opened.push(file.title);
@@ -72,6 +77,7 @@ test("a plugin's api.files.openProject asked before the window draws waits for t
 test("a plugin's api.files.blocksPicture reaches the window's drawing of a project that is not open", async () => {
   const base = await startSea();
   base.setWindowParts({
+    actions: NO_ACTIONS,
     openProject: () => Promise.resolve(false),
     blocksPicture: (project) => `<svg>${project.title}</svg>`,
   });

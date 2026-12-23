@@ -553,6 +553,10 @@
       "cancel": "やめる",
       "cancelled": "{name} を やめました。"
     },
+    "actions": {
+      "open": "{name}を ひらく",
+      "save": "{name}を ほぞん"
+    },
     "toolsList": {
       "search": "ツールを さがす",
       "noMatches": "さがした ツールは みつかりません。",
@@ -684,6 +688,15 @@
     "zoomIn": "ズームイン",
     "zoomOut": "ズームアウト",
     "select": "ブロックを えらぶ",
+    "selection": {
+      "cut": "きりとる",
+      "clear": "えらぶのを やめる",
+      "hint": "ブロックを タップするか、 かこむように ドラッグしてね",
+      "done": "おわり",
+      "duplicate": "えらんだ ブロックを ふくせい",
+      "copy": "えらんだ ブロックを コピー",
+      "delete": "えらんだ ブロックを けす"
+    },
     "hideBlocks": "ブロックを かくす",
     "showBlocks": "ブロックを みせる",
     "blockMenu": "ブロックの メニュー",

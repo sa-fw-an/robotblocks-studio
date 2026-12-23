@@ -30,6 +30,7 @@ It imports nothing from the other layers.
 | `block-menu-items.ts` | items a plugin adds to a block's menu |
 | `project-menu-items.ts` | `ProjectMenuItemDefinition`: items a plugin adds to the project menu. `watchItem` can grey or hide one |
 | `templates.ts` | small ready-made stacks: palette entries, and the `example` of a block or a Guide page |
+| `actions.ts` | `api.actions`: every action a press in the app does, like opening any tool or saving a picture, for a plugin that does things for the user when asked |
 | `icons.tsx` | the base's icons, with `Icon` and `IconButton` |
 | `dialog-box.tsx` | `DialogBox`, the one dialog every plugin uses |
 | `assets.ts` | `api.assets`: keeping and reading a project's sounds and pictures |

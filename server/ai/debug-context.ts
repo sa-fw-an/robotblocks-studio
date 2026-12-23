@@ -64,6 +64,15 @@ export function readDebugContext(
   return { guide, code, error, borrowCode, ...parts, chat };
 }
 
+/** The open project as the model first sees it: its code, or its outline when the app says the code is too long to send, with ''. */
+export function shownProject({ code, outline }: DebugContext): {
+  project: string;
+  isOutline: boolean;
+} {
+  const isOutline = code === '' && outline !== '';
+  return { project: isOutline ? outline : code, isOutline };
+}
+
 function latestOf(chat: readonly ModelMessage[]): string {
   return chat.findLast((message) => message.role === 'user')?.text ?? '';
 }

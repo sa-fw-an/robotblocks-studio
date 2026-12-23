@@ -86,7 +86,8 @@ type Runner = Pick<BaseParts['tools'], 'play' | 'stop' | 'step' | 'resume'> & {
 
 /** The parts of browser storage that plugins reach through `api.files`. */
 type StorageParts = Pick<BaseParts['files'], 'saveFile' | 'readFile' | 'openAsNew'>;
-type WindowParts = Pick<BaseParts['files'], 'openProject' | 'blocksPicture'>;
+type WindowParts = Pick<BaseParts['files'], 'openProject' | 'blocksPicture'> &
+  Pick<BaseParts, 'actions'>;
 
 /** Every layer of the base, wired together. Copy and paste use the Program's setup too. */
 export type Base = {
@@ -179,6 +180,20 @@ function makeForwardingTools(late: LateParts, setup: BaseSetup): BaseParts['tool
     resume: () => {
       joined(late.runner).resume();
     },
+    undo: () => {
+      const program = joined(late.program);
+      const canUndo = program.canUndo();
+      program.undo();
+      return canUndo;
+    },
+  };
+}
+
+function makeForwardingActions(late: LateParts): BaseParts['actions'] {
+  return {
+    list: () => joined(late.window).actions.list(),
+    run: (name) => joined(late.window).actions.run(name),
+    rename: (title) => joined(late.window).actions.rename(title),
   };
 }
 
@@ -203,6 +218,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
     notify: setup.notify,
     assets: setup.assets,
     tools: makeForwardingTools(late, setup),
+    actions: makeForwardingActions(late),
     files: {
       saveFile: () => joined(late.storage).saveFile(),
       readFile: (bytes) => joined(late.storage).readFile(bytes),

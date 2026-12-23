@@ -9,6 +9,7 @@
   "modes": {
     "label": "Ihe Jụọ na-eme",
     "helper": "Onye enyemaka",
+    "builder": "Onye nrụpụta",
     "tune": "Onye na-emepụta egwu",
     "reflection": "Ntụgharị uche"
   },
@@ -23,6 +24,15 @@
       "beat": "Tinye ụda ịgba n'egwu m",
       "drawing": "Mee ka eserese m nwekwuo agba",
       "next": "Gịnị ka m ga-atinye ọzọ?"
+    },
+    "builder": {
+      "songAndPicture": "Mee egwu nwere eserese",
+      "dance": "Mee egwu ịgba egwu nwere ịgbà",
+      "house": "See ụlọ nwere agba",
+      "addDrums": "Tinye ịgbà",
+      "faster": "Mee ya ngwa ngwa",
+      "clear": "Hichapụ oghere ọrụ m",
+      "openScore": "Mepee akwụkwọ egwu ozugbo"
     },
     "tune": {
       "happy": "Mee egwu obi ụtọ",
@@ -55,6 +65,35 @@
     "notPlaying": "Mmemme ahụ dị n'ọrụ gị, mana ọ dịghị ihe na-amalite mgbe Gwuo egwu. Otu Wepu ga-eweghachi ya.",
     "makeChange": "Mee mgbanwe a",
     "makeChangeWords": "Ee, biko mee mgbanwe ahụ n'ọrụ m."
+  },
+  "builder": {
+    "log": "Mkparịta ụka gị na Onye nrụpụta",
+    "wish": "Kwuo ihe a ga-eme, m ga-eme ya",
+    "example": "Hichapụ oghere ọrụ m ma mee egwu obi ụtọ",
+    "intro": "Kwuo ihe ị chọrọ, m ga-eme ya n'ọrụ gị.",
+    "note": "Wepu na-eweghachi mgbanwe ọ bụla na blọk gị.",
+    "done": "Emechara m.",
+    "letIt": "Ka Onye nrụpụta mee ya",
+    "fixing": "Ahụrụ m nsogbu. Ana m edozi ya…",
+    "stepsLabel": "Ihe Onye nrụpụta mere",
+    "did": "Emere: {step}",
+    "notDone": "Enweghị ike ime: {step}",
+    "stillFails": "Ọ dị n'ọrụ gị, mana otu akụkụ ka na-ada: {problem}",
+    "cantRead": "Ngwa enweghị ike ịgụ mmemme a: {problem}",
+    "gaveUp": "Agbalịrị m, mana ọ gaghị nke ọma, ya mere ahapụrụ m ọrụ gị otú ọ dị. Jụọ ya n'okwu ndị ọzọ.",
+    "blocksChanged": "Ngọngọ gị gbanwere mgbe m na-arụ ọrụ, ya mere ametụghị m ha aka. Jụọ m ọzọ.",
+    "steps": {
+      "undone": "Emeghachiri m mgbanwe ikpeazụ",
+      "nothingToUndo": "Enweghị ihe a ga-emeghachi",
+      "stopped": "Akwụsịrị m",
+      "cleared": "Ehichapụrụ m oghere ọrụ",
+      "alreadyEmpty": "Oghere ọrụ adịlarị efu",
+      "made": "Emere m ngọngọ",
+      "added": "Atinyere m ngọngọ ọhụrụ",
+      "renamed": "Agbanwere m aha",
+      "playing": "Ọ na-akpọ",
+      "notPlaying": "Ọ nweghị ihe na-amalite na Gwuo egwu"
+    }
   },
   "tune": {
     "wish": "Kedu egwu m ga-eme?",
@@ -111,7 +150,8 @@
     "tooLong": "Ohere gwụrụ AI tupu o mechaa azịza ya. Jụọ onye na-agba sava ahụ ka ọ họrọ model na-adịghị ebu ụzọ eche echiche, ma ọ bụ ka ọ tọọ AI_REASONING_EFFORT.",
     "noCredit": "Akaụntụ AI agwụla kredit, ya mere ịnwa ọzọ agaghị enyere aka. Jụọ onye na-agba sava ahụ ka ọ lelee akaụntụ AI ahụ.",
     "tooManyToday": "Ị jụọla ọtụtụ ihe taa. Lọghachi echi ka ị jụọ ọzọ.",
-    "allUsedToday": "Jụọ azaala ihe niile o nwere ike ịza maka onye ọ bụla taa. Nwaa ọzọ echi."
+    "allUsedToday": "Jụọ azaala ihe niile o nwere ike ịza maka onye ọ bụla taa. Nwaa ọzọ echi.",
+    "tooBig": "Ọrụ a toro ogologo nke na AI enweghị ike ịgbanwe ya niile otu mgbe. Rịọ otu akụkụ ọhụrụ, ma ọ bụ jiri aka gị gbanwee ya."
   },
   "chat": {
     "newChat": "Mkparịta ụka ọhụrụ",
@@ -141,5 +181,8 @@
     "add": "Tinye dị ka ikpo ọhụrụ",
     "cancel": "Kagbuo",
     "done": "Ọ dị n'ọrụ gị. Wepu na-eweghachi ya."
+  },
+  "edits": {
+    "clear": "ihichapụ oghere ọrụ"
   }
 }

@@ -106,6 +106,30 @@ function ShownText({ text, label }: { text: string; label: string }): ReactNode 
   );
 }
 
+type ShownTextButtonProps = { text: string; label: string; showWords: string };
+
+/** A quiet button that shows a made thing as text, and hides it again. */
+export function ShownTextButton({ text, label, showWords }: ShownTextButtonProps): ReactNode {
+  const [isShown, setIsShown] = useState(false);
+  return (
+    <>
+      <div className="ai-made-row">
+        <button
+          type="button"
+          className="ai-quiet"
+          aria-expanded={isShown}
+          onClick={() => {
+            setIsShown(!isShown);
+          }}
+        >
+          {showWords}
+        </button>
+      </div>
+      {isShown && <ShownText text={text} label={label} />}
+    </>
+  );
+}
+
 /** What the AI made, under its message: Put it in my project, and a button that shows it as text. */
 export function MadeCard(props: MadeCardProps): ReactNode {
   const [isShown, setIsShown] = useState(false);

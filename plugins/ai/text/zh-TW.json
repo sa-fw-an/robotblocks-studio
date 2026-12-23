@@ -9,6 +9,7 @@
   "modes": {
     "label": "「提問」會做什麼",
     "helper": "小幫手",
+    "builder": "建造師",
     "tune": "曲調製作器",
     "reflection": "回顧"
   },
@@ -23,6 +24,15 @@
       "beat": "幫我的曲子加上鼓點",
       "drawing": "讓我的畫更多彩",
       "next": "接下來我可以加什麼？"
+    },
+    "builder": {
+      "songAndPicture": "做一首配圖畫的歌",
+      "dance": "做一首帶鼓的舞曲",
+      "house": "畫一座彩色的房子",
+      "addDrums": "加上鼓",
+      "faster": "變快一點",
+      "clear": "清空我的工作區",
+      "openScore": "打開即時樂譜"
     },
     "tune": {
       "happy": "做一段快樂的曲調",
@@ -55,6 +65,35 @@
     "notPlaying": "程式已經放進你的專案，但按「播放」時沒有東西會開始。復原一次就能拿回來。",
     "makeChange": "做這個修改",
     "makeChangeWords": "好，請在我的專案裡做這個修改。"
+  },
+  "builder": {
+    "log": "你和建造師的對話",
+    "wish": "說要做什麼，我來做",
+    "example": "清空我的工作區，做一首歡快的歌",
+    "intro": "說出你想要的，我直接在你的專案裡做。",
+    "note": "按復原就能拿回積木的每次改動。",
+    "done": "完成了。",
+    "letIt": "讓建造師來做",
+    "fixing": "發現一個問題，正在修復…",
+    "stepsLabel": "建造師做了什麼",
+    "did": "已完成：{step}",
+    "notDone": "沒能做到：{step}",
+    "stillFails": "已放進你的專案，但有一處仍然出錯：{problem}",
+    "cantRead": "應用程式讀不懂這個程式：{problem}",
+    "gaveUp": "我試過了，但沒做好，所以你的專案保持原樣。換個說法再試試。",
+    "blocksChanged": "我工作時你的積木變了，所以我沒有動它們。請再說一次。",
+    "steps": {
+      "undone": "復原了上一次改動",
+      "nothingToUndo": "沒有可復原的內容",
+      "stopped": "已停止",
+      "cleared": "清空了工作區",
+      "alreadyEmpty": "工作區本來就是空的",
+      "made": "做好了積木",
+      "added": "加了新積木",
+      "renamed": "改了標題",
+      "playing": "正在播放",
+      "notPlaying": "按播放時還沒有任何東西會開始"
+    }
   },
   "tune": {
     "wish": "要我做什麼樣的曲調？",
@@ -114,7 +153,8 @@
     "tooLong": "AI 還沒答完就用完空間了。請負責伺服器的人選一個不會先思考的模型，或設定 AI_REASONING_EFFORT。",
     "noCredit": "AI 帳戶的額度用完了，所以再試也沒用。請負責伺服器的人檢查 AI 帳戶。",
     "tooManyToday": "你今天問了很多。明天再來問吧。",
-    "allUsedToday": "「提問」今天已經替大家回答了它能回答的全部。明天再試試吧。"
+    "allUsedToday": "「提問」今天已經替大家回答了它能回答的全部。明天再試試吧。",
+    "tooBig": "這個專案太長，AI 不能一次全部改完。請讓它加一個新部分，或者自己動手改。"
   },
   "chat": {
     "newChat": "新對話",
@@ -147,6 +187,7 @@
   },
   "edits": {
     "keepSummary": "儲存總結",
-    "removeSummary": "移除總結"
+    "removeSummary": "移除總結",
+    "clear": "清空工作區"
   }
 }

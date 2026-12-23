@@ -9,6 +9,7 @@
   "modes": {
     "label": "Mba’épa ojapo Porandu",
     "helper": "Pytyvõhára",
+    "builder": "Mopu'ãhára",
     "tune": "Purahéi apoha",
     "reflection": "Ñepy’amongeta"
   },
@@ -23,6 +24,15 @@
       "beat": "Embojoapy angu'a pu che purahéipe",
       "drawing": "Emoĩve sa'y che ra'ãngápe",
       "next": "Mba'épa ikatu ambojoapy upéi?"
+    },
+    "builder": {
+      "songAndPicture": "Ejapo purahéi ta'anga ndive",
+      "dance": "Ejapo purahéi jerokyrã angu'a ndive",
+      "house": "Eha'ãnga peteĩ óga isa'y hetáva",
+      "addDrums": "Emoĩ angu'a",
+      "faster": "Ejapo ipya'evévaicha",
+      "clear": "Emonandi che mba’apoha renda",
+      "openScore": "Eipe'a partitura oikovéva"
     },
     "tune": {
       "happy": "Ejapo peteĩ purahéi vy’apáva",
@@ -55,6 +65,35 @@
     "notPlaying": "Pe programa oĩ ne proyecto-pe, ha katu mba’eve noñepyrũi Embopu-pe. Peteĩ ñembojevy oipe’a jey.",
     "makeChange": "Ejapo ko ñemoambue",
     "makeChangeWords": "Héẽ, ejapo katu upe ñemoambue che proyecto-pe."
+  },
+  "builder": {
+    "log": "Ne ñomongeta Mopu'ãhára ndive",
+    "wish": "Ere mba'épa ajapóta, ha ajapo",
+    "example": "Emonandi che mba’apoha renda ha ejapo peteĩ purahéi vy'a",
+    "intro": "Ere mba'épa reipota, ha ajapo ne rembiapópe.",
+    "note": "Ñembojevy oipe’a opa ñemoambue nde bloque-kuérape.",
+    "done": "Oĩma.",
+    "letIt": "Tojapo Mopu'ãhára",
+    "fixing": "Ajuhu peteĩ apañuãi. Amyatyrõ hína…",
+    "stepsLabel": "Mba'épa ojapo Mopu'ãhára",
+    "did": "Ojejapóma: {step}",
+    "notDone": "Ndaikatúi: {step}",
+    "stillFails": "Oĩma ne rembiapópe, ha katu peteĩ pehẽ ndoikói gueteri: {problem}",
+    "cantRead": "Pe tembipuru'i ndaikatúi omoñe'ẽ ko programa: {problem}",
+    "gaveUp": "Añeha'ã, ha katu nosẽporãi, upévare ahejánte ne rembiapo oĩháicha. Ejerure ambue ñe'ẽme.",
+    "blocksChanged": "Umi bloque oñemoambue amba'apo aja, upévare ndapokói hesekuéra. Ejerure jey.",
+    "steps": {
+      "undone": "Ambojevy pe moambue paha",
+      "nothingToUndo": "Ndaipóri mba'e ambojevy haguã",
+      "stopped": "Ajoko",
+      "cleared": "Amonandi pe mba’apoha renda",
+      "alreadyEmpty": "Pe mba’apoha renda nandi voi",
+      "made": "Ajapo umi bloque",
+      "added": "Amoĩve bloque pyahu",
+      "renamed": "Amoambue pe téra",
+      "playing": "Ipu hína",
+      "notPlaying": "Ndaipóri gueteri oñepyrũva Embopu ndive"
+    }
   },
   "tune": {
     "wish": "Mba’e purahéipa ajapóta?",
@@ -111,7 +150,8 @@
     "tooLong": "IA ndorekovéi tenda omohu’ã mboyve imbohovái. Eporandu pe tapicha omboguatávape servidor toiporavo peteĩ modelo noñepy’amongetáiva raẽ, térã tomoĩ AI_REASONING_EFFORT.",
     "noCredit": "IA cuenta opa crédito, upévare eha’ã jeývo nopytyvõmo’ãi. Eporandu pe tapicha omboguatávape servidor tohecha IA cuenta.",
     "tooManyToday": "Reporandu heta ko árape. Eju jey ko’ẽrõ reporandu hag̃ua hetave.",
-    "allUsedToday": "Porandu ombohovái opa ikatúva opavavépe g̃uarã ko árape. Eñeha’ã jey ko’ẽrõ."
+    "allUsedToday": "Porandu ombohovái opa ikatúva opavavépe g̃uarã ko árape. Eñeha’ã jey ko’ẽrõ.",
+    "tooBig": "Ko tembiapo ipukueterei IA omoambue haguã opaite peteĩ jey. Ejerure peteĩ pehẽ pyahu, térã emoambue nde po rupi."
   },
   "chat": {
     "newChat": "Ñemongeta pyahu",
@@ -141,5 +181,8 @@
     "add": "Embojoapy rysýi pyahúramo",
     "cancel": "Heja",
     "done": "Oĩma ne proyecto-pe. Ñembojevy oipe’a jey."
+  },
+  "edits": {
+    "clear": "emonandi mba’apoha renda"
   }
 }

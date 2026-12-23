@@ -19,6 +19,8 @@ export type AssistantMessage = {
   problem?: string;
   // The words offer a change, with no program yet: the app offers to ask for it.
   canChange?: boolean;
+  // The Builder can do what was asked, and this mode can't: the app offers to switch.
+  needsBuilder?: boolean;
   // Checked places to learn more, shown under the words.
   links?: LearnLink[];
   // The program is in the project now, so it goes to the model as the project, not again here.
@@ -28,6 +30,9 @@ export type AssistantMessage = {
 // The server takes 12 messages; an AI message with a whole program can be long.
 const CHAT_CAP: ChatCap = { mostMessages: 10, mostCharacters: 24_000 };
 
+// The server takes no longer code; past this it reads the project's outline from its file.
+const MOST_CODE_CHARACTERS = 20_000;
+
 // A message as the model reads it: the AI's program goes back inside it, so "make it faster" can
 // change it. A program put in the project goes only as the project, so a chat sends it once.
 function sentText(message: AssistantMessage): string {
@@ -36,7 +41,8 @@ function sentText(message: AssistantMessage): string {
   return `${message.text}\n\n\`\`\`js\n${message.code}\n\`\`\``;
 }
 
-function chatBody(api: PluginApi, messages: readonly AssistantMessage[]): PlainObject {
+/** What the server needs to work on the project: the code guide, the project as code and as its file, its last error, and the chat. */
+export function chatBody(api: PluginApi, messages: readonly AssistantMessage[]): PlainObject {
   const code = api.services.get<CodeService>('code');
   const sent = newestMessages(messages, 'learner', CHAT_CAP).map((message) => ({
     role: message.role,
@@ -44,7 +50,9 @@ function chatBody(api: PluginApi, messages: readonly AssistantMessage[]): PlainO
   }));
   const error = failureText(api.program.read(), findLastFailure());
   const project = api.program.read();
-  return { guide: code.guide(), code: code.write(), error, project, messages: sent };
+  const written = code.write();
+  const sentCode = written.length > MOST_CODE_CHARACTERS ? '' : written;
+  return { guide: code.guide(), code: sentCode, error, project, messages: sent };
 }
 
 /** The AI's answer, or why there is none. */
@@ -68,6 +76,7 @@ function readAnswer(api: PluginApi, answer: PlainObject): AssistantMessage | und
   if (typeof answer.answer !== 'string') return undefined;
   const text = answer.answer === '' ? api.text.find('debug.made') : answer.answer;
   const message: AssistantMessage = { role: 'ai', text, links: readLinks(answer.links) };
+  if (answer.needsBuilder === true) return { ...message, needsBuilder: true };
   return answer.canChange === true ? { ...message, canChange: true } : message;
 }
 
@@ -86,11 +95,11 @@ async function askOnce(
   return { message: problem === undefined ? { ...message, code } : { ...message, code, problem } };
 }
 
-// Sent for the model only, never shown: what the app couldn't read, so it writes the program again.
-function fixRequest(problem: string): AssistantMessage {
+/** Sent for the model only, never shown: what the app couldn't read, so it writes the program again. */
+export function fixRequest(problem: string): AssistantMessage {
   return {
     role: 'learner',
-    text: `The app can't read that code: ${problem} Write the whole program again, fixed, keeping to the code language. Answer as if for the first time: the learner sees only this answer.`,
+    text: `The app can't use that code: ${problem} Write the whole program again, fixed, keeping to the code language. Answer as if for the first time: the learner sees only this answer.`,
   };
 }
 

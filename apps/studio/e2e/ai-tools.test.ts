@@ -26,6 +26,7 @@ test.beforeAll(async () => {
   provider = await startFakeProvider({
     hint: 'Look at the **repeat** block.\n- How many times does it run?',
     program: `Here is a square.\n\n\`\`\`js\n${SQUARE}\n\`\`\``,
+    builder: `Here is a square.\n\n\`\`\`js\n${SQUARE}\n\`\`\`\n[[do: nothing]]`,
     tune: 'A happy one.\nX:1\nT:Happy\nM:4/4\nL:1/4\nK:C\nC D E F | G2 G2 |',
     // Reflection's model answers each turn as one JSON object: the question and its reads of the learner.
     question: JSON.stringify({
@@ -164,4 +165,19 @@ test('Reflection asks a question, takes an answer, and sums up', async ({ page }
   await expect(ask.getByRole('region', { name: 'Summary of your last talk' })).toContainText(
     'You learned about repeat.',
   );
+});
+
+test('the Builder puts what it makes in the project and plays it, and Undo takes it back', async ({
+  page,
+}) => {
+  const ask = await openAsk(page, 'Builder');
+
+  await ask.getByRole('textbox').fill('Make a square');
+  await ask.getByRole('button', { name: 'Send' }).click();
+
+  await expect(ask.getByText('Made the blocks')).toBeVisible();
+  await expect(workspaceBlocks(page).filter({ hasText: 'forward' })).toHaveCount(1);
+  await expect(workspaceBlocks(page).filter({ hasText: 'pitch' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(workspaceBlocks(page).filter({ hasText: 'pitch' })).toHaveCount(2);
 });

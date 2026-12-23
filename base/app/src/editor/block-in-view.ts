@@ -1,7 +1,7 @@
 import type { BlockId } from '@rbs/plugin-api';
 import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { BlockEditor } from './block-editor';
-import { overlaps, worldArea } from './area';
+import { overlaps, rowArea, worldArea } from './area';
 import type { Area } from './area';
 import { findBox } from './find-box';
 import type { StackLayout } from './layout-types';
@@ -123,6 +123,18 @@ export function isBlockInView(
     box.right <= whole.right &&
     box.bottom <= whole.bottom;
   return isInside && !covers.some((cover) => overlaps(box, cover));
+}
+
+/** How far a block's own row reaches down past the top of a bar at the bottom of the workspace, in screen px.
+ * 0 when the row is clear of the bar, beside it, or out of the view. */
+export function depthUnderBar(editor: BlockEditor, block: BlockId, bar: HTMLElement): number {
+  const found = findBox(editor.layoutsFor(editor.source.read()), block);
+  const area = areaInWorkspace(editor, bar);
+  const measured = measureWorkspace(editor);
+  if (found === undefined || area === undefined || measured === undefined) return 0;
+  const row = onScreen(rowArea(found.stack, found.box), editor.workspace.getState().camera);
+  const barToBottom = { ...area, bottom: measured.whole.bottom };
+  return overlaps(row, barToBottom) ? row.bottom - area.top : 0;
 }
 
 /** The view that shows the block in the middle of the biggest clear part of the workspace.

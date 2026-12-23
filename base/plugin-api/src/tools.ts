@@ -76,6 +76,8 @@ export type ToolsApi = {
   step(): Promise<void>;
   /** Carries on a paused run. */
   resume(): void;
+  /** Takes back the last edit step, as the Undo button does. Gives false when there is nothing to undo. */
+  undo(): boolean;
 };
 
 /** How `playProject` plays: the run pauses each time it reaches one of the `pauseAt` blocks, and `run.paused` names that block. */

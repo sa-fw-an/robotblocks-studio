@@ -1,6 +1,7 @@
 import { useContext } from 'react';
-import type { BlockId } from '@rbs/plugin-api';
+import type { BlockId, IconName, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
+import { useAccess } from '../access/access-provider';
 import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
 import { copyToClipboard, deleteBlocks, duplicateBlocks, takeOutJustThis } from './block-actions';
@@ -13,6 +14,10 @@ import { canCollapse, makeFoldStep } from './collapse-steps';
 import { always, findBlockOf } from './menu-entry';
 import type { MenuEntry, MenuFor } from './menu-entry';
 import { screenToWorld } from './pan-zoom';
+import { selectedWords } from './announce-selection';
+import { listSelectedBlocks } from './selection';
+import { actOnSelection } from './selection-keys';
+import type { SelectionAction } from './selection-keys';
 import { listWorkspaceMenu } from './workspace-menu';
 
 function isRealBlock({ editor, block }: MenuFor): boolean {
@@ -153,13 +158,47 @@ function listPluginItems(editor: BlockEditor, block: BlockId): MenuItem[] {
     }));
 }
 
-/** The block menu or the workspace menu, whichever is open. */
+// A selected block's menu acts on every selected block, and its words say so.
+const SELECTION_MENU: readonly { action: SelectionAction; words: string; icon: IconName }[] = [
+  { action: 'duplicate', words: 'editor.selection.duplicate', icon: 'duplicate' },
+  { action: 'copy', words: 'editor.selection.copy', icon: 'copy' },
+  { action: 'delete', words: 'editor.selection.delete', icon: 'trash' },
+  { action: 'clear', words: 'editor.selection.clear', icon: 'close' },
+];
+
+function SelectionMenu(props: { editor: BlockEditor; at: Position; count: number }) {
+  const { editor, at, count } = props;
+  const { announcer } = useAccess().state;
+  const items = SELECTION_MENU.map(({ action, words, icon }) => ({
+    words: editor.findText(words),
+    icon,
+    act: () => {
+      actOnSelection(editor, announcer, action);
+    },
+  }));
+  return (
+    <Menu
+      label={selectedWords(editor.findText, count)}
+      at={at}
+      items={items}
+      close={() => {
+        editor.workspace.setState({ menu: undefined });
+      }}
+    />
+  );
+}
+
+/** The block menu, the selection's menu or the workspace menu, whichever is open. */
 export function OpenMenu(props: { editor: BlockEditor }) {
   const { editor } = props;
   const menu = useStore(editor.workspace, (state) => state.menu);
   const link = useContext(BlocksLinkContext);
   if (menu === undefined) return null;
   const isBlock = menu.kind === 'block';
+  const selected = listSelectedBlocks(editor.source.read(), editor.view.getState().selection);
+  if (isBlock && selected.size > 1 && selected.has(menu.block)) {
+    return <SelectionMenu editor={editor} at={menu.at} count={selected.size} />;
+  }
   const menuFor: MenuFor = {
     editor,
     block: isBlock ? menu.block : '',

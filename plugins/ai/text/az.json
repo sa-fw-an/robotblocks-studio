@@ -9,6 +9,7 @@
   "modes": {
     "label": "Soruş nə edir",
     "helper": "Köməkçi",
+    "builder": "Qurucu",
     "tune": "Melodiya yaradıcısı",
     "reflection": "Düşüncə"
   },
@@ -23,6 +24,15 @@
       "beat": "Melodiyama zərb ritmi əlavə et",
       "drawing": "Rəsmimi daha rəngarəng et",
       "next": "Bundan sonra nə əlavə edə bilərəm?"
+    },
+    "builder": {
+      "songAndPicture": "Şəkilli mahnı düzəlt",
+      "dance": "Nağaralı rəqs melodiyası düzəlt",
+      "house": "Rəngli ev çək",
+      "addDrums": "Nağara əlavə et",
+      "faster": "Daha sürətli et",
+      "clear": "İş sahəmi təmizlə",
+      "openScore": "Canlı partituranı aç"
     },
     "tune": {
       "happy": "Şən melodiya yarat",
@@ -55,6 +65,35 @@
     "notPlaying": "Proqram layihəndədir, amma Səsləndir basılanda heç nə başlamır. Bir dəfə geri almaq onu geri qaytarır.",
     "makeChange": "Bu dəyişikliyi et",
     "makeChangeWords": "Bəli, lütfən, bu dəyişikliyi layihəmdə et."
+  },
+  "builder": {
+    "log": "Qurucu ilə söhbətin",
+    "wish": "Nə edim, de, edim",
+    "example": "İş sahəmi təmizlə və şən mahnı düzəlt",
+    "intro": "Nə istədiyini de, layihəndə mən edim.",
+    "note": "Geri al bloklarındakı hər dəyişikliyi geri qaytarır.",
+    "done": "Hazırdır.",
+    "letIt": "Qoy Qurucu etsin",
+    "fixing": "Problem tapdım. Düzəldirəm…",
+    "stepsLabel": "Qurucunun etdikləri",
+    "did": "Edildi: {step}",
+    "notDone": "Alınmadı: {step}",
+    "stillFails": "Layihəndədir, amma bir hissəsi hələ də səhv işləyir: {problem}",
+    "cantRead": "Tətbiq bu proqramı oxuya bilmir: {problem}",
+    "gaveUp": "Çalışdım, amma alınmadı, ona görə layihəni olduğu kimi saxladım. Başqa sözlərlə istə.",
+    "blocksChanged": "Mən işləyərkən blokların dəyişdi, ona görə onlara toxunmadım. Yenidən istə.",
+    "steps": {
+      "undone": "Son dəyişiklik geri alındı",
+      "nothingToUndo": "Geri alınası heç nə yoxdur",
+      "stopped": "Dayandırıldı",
+      "cleared": "İş sahəsi təmizləndi",
+      "alreadyEmpty": "İş sahəsi onsuz da boş idi",
+      "made": "Bloklar düzəldildi",
+      "added": "Yeni bloklar əlavə edildi",
+      "renamed": "Başlıq dəyişdirildi",
+      "playing": "Səslənir",
+      "notPlaying": "Səsləndir basılanda hələ heç nə başlamır"
+    }
   },
   "tune": {
     "wish": "Hansı melodiyanı yaradım?",
@@ -114,7 +153,8 @@
     "tooLong": "Süni intellektin cavabı bitməmiş yeri qurtardı. Serveri idarə edən adamdan əvvəlcə düşünməyən model seçməsini və ya AI_REASONING_EFFORT təyin etməsini xahiş et.",
     "noCredit": "Süni intellekt hesabında kredit qurtarıb, ona görə yenidən cəhd etmək kömək etməyəcək. Serveri idarə edən adamdan süni intellekt hesabını yoxlamasını xahiş et.",
     "tooManyToday": "Bu gün çox sual verdin. Daha çox soruşmaq üçün sabah yenə gəl.",
-    "allUsedToday": "Soruş bu gün hamı üçün verə biləcəyi bütün cavabları verdi. Sabah yenidən cəhd et."
+    "allUsedToday": "Soruş bu gün hamı üçün verə biləcəyi bütün cavabları verdi. Sabah yenidən cəhd et.",
+    "tooBig": "Bu layihə süni intellektin hamısını birdən dəyişməsi üçün çox uzundur. Bir yeni hissə istə və ya əllə dəyiş."
   },
   "chat": {
     "newChat": "Yeni söhbət",
@@ -147,6 +187,7 @@
   },
   "edits": {
     "keepSummary": "xülasəni saxla",
-    "removeSummary": "xülasəni sil"
+    "removeSummary": "xülasəni sil",
+    "clear": "iş sahəsini təmizləmək"
   }
 }

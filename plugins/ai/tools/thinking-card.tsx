@@ -10,9 +10,15 @@ const LATER_WORDS = [
   { afterMs: 120_000, key: 'status.verySlow' },
 ];
 
+type ThinkingCardProps = {
+  find: (key: string) => string;
+  // What it is doing, when the mode knows, in place of its first words.
+  words?: string;
+};
+
 /** The AI's card while it works: three quiet dots and a line that changes in a long wait, so the chat never looks stuck. */
-export function ThinkingCard({ find }: { find: (key: string) => string }): ReactNode {
-  const [key, setKey] = useState('status.asking');
+export function ThinkingCard({ find, words }: ThinkingCardProps): ReactNode {
+  const [key, setKey] = useState<string>();
   useEffect(() => {
     const timers = LATER_WORDS.map((later) =>
       window.setTimeout(() => {
@@ -30,7 +36,7 @@ export function ThinkingCard({ find }: { find: (key: string) => string }): React
         <span />
         <span />
       </span>
-      <span>{find(key)}</span>
+      <span>{key === undefined ? (words ?? find('status.asking')) : find(key)}</span>
     </li>
   );
 }

@@ -1,5 +1,5 @@
 import type { Kernel } from '@rbs/kernel';
-import type { BlockId, FilesApi, PluginInfo, Position, Project } from '@rbs/plugin-api';
+import type { ActionsApi, BlockId, FilesApi, PluginInfo, Position, Project } from '@rbs/plugin-api';
 import type { ReactNode } from 'react';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
@@ -94,6 +94,8 @@ export type AppWindowProps = {
   installOffer: InstallOffer;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;
-  // The window hands its way of opening save files and of drawing blocks to the join, for a plugin's `api.files`.
-  keepWindowParts: (parts: Pick<FilesApi, 'openProject' | 'blocksPicture'>) => void;
+  // The window hands its way of opening save files, of drawing blocks and of doing what its buttons do to the join, for a plugin's `api`.
+  keepWindowParts: (
+    parts: Pick<FilesApi, 'openProject' | 'blocksPicture'> & { actions: ActionsApi },
+  ) => void;
 };
