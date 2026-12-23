@@ -125,12 +125,18 @@ export type ProjectStorage = DeletedProjectActions & {
   readStoredProject(id: string): Promise<Project | undefined>;
 };
 
-async function openProject(running: Running, id: string): Promise<OpenProblem[]> {
+async function openStored(running: Running, id: string): Promise<OpenProblem[]> {
   const text = await store.readProjectText(running.database, id);
   if (text === undefined) throw new Error(`Project ${id} is not stored`);
   const problems = await openText(running, text);
   await keepUpgradeBackup(running.database, text, running.program.read());
   return problems;
+}
+
+// The waiting changes are saved before the stored text is read, so opening the open project again keeps them.
+async function openProject(running: Running, id: string): Promise<OpenProblem[]> {
+  await running.autosave.flush();
+  return openStored(running, id);
 }
 
 // The project the address names, else the last opened one if it is still stored, else the last changed one, else a new one.
@@ -216,7 +222,7 @@ async function importBackupOver(
   await running.autosave.flush();
   const storedIds = await importBackup(running.database, bytes, choose);
   const openId = running.program.read().id;
-  if (storedIds.includes(openId)) await openProject(running, openId);
+  if (storedIds.includes(openId)) await openStored(running, openId);
 }
 
 async function cleanUp(running: Running): Promise<void> {

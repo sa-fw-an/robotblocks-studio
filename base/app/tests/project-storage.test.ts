@@ -71,6 +71,17 @@ test('opening a project keeps its place in My Projects', async () => {
   expect(await storage.listProjects()).toEqual(before);
 });
 
+test('opening the open project again keeps a change that was still waiting to be saved', async () => {
+  const { storage, program, source } = await startStorage();
+  await storage.openLastProject();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+
+  await storage.openProject(program.read().id);
+
+  expect(program.read().blocks.b1).toBeDefined();
+});
+
 test('renaming the open project changes its title in the project and in My Projects', async () => {
   const { storage, program } = await startStorage();
   await storage.openLastProject();
