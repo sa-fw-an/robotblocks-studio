@@ -2,10 +2,37 @@ import type { Octokit } from 'octokit';
 import { config } from '../config/git-config.ts';
 import { getInstallationToken } from '../services/get-token.ts';
 import type { FileToPut, GitHost, RepoFile } from './git-host.ts';
+import { httpError } from './http-error.ts';
 import { getAuthenticatedOctokit } from './octokit.ts';
 import { gitEnvironment } from './run-git.ts';
 
 const API_VERSION = { 'X-GitHub-Api-Version': '2022-11-28' };
+
+// The list of a repo's files has the sha and size of each, and nothing of what is in them.
+async function findFile(repo: string, path: string, ref?: string) {
+  const octokit = await getAuthenticatedOctokit();
+  const { data } = await octokit.request('GET /repos/{owner}/{repo}/contents/{path}', {
+    owner: config.org,
+    repo,
+    path: '',
+    ...(ref === undefined ? {} : { ref }),
+    headers: API_VERSION,
+  });
+  const file = Array.isArray(data) ? data.find((entry) => entry.path === path) : undefined;
+  if (file === undefined) throw httpError(404, 'Not Found');
+  return file;
+}
+
+// The contents API leaves a file over 1 MB empty; the blobs API gives up to 100 MB.
+async function readBlob(octokit: Octokit, repo: string, sha: string): Promise<string> {
+  const { data } = await octokit.request('GET /repos/{owner}/{repo}/git/blobs/{file_sha}', {
+    owner: config.org,
+    repo,
+    file_sha: sha,
+    headers: API_VERSION,
+  });
+  return data.content;
+}
 
 async function getFile(
   octokit: Octokit,
@@ -18,12 +45,14 @@ async function getFile(
     repo,
     path,
     ...(ref === undefined ? {} : { ref }),
-    headers: API_VERSION,
+    // The usual kind of answer is only for files up to 1 MB.
+    headers: { ...API_VERSION, accept: 'application/vnd.github.object+json' },
   });
   // The contents API also answers for folders and links; a project's files are always plain files.
   if (Array.isArray(data) || data.type !== 'file') throw new Error(`${path} is not a file`);
+  const content = data.encoding === 'none' ? await readBlob(octokit, repo, data.sha) : data.content;
   // GitHub breaks long base64 into lines.
-  const base64 = data.content.replace(/\n/g, '');
+  const base64 = content.replace(/\n/g, '');
   return { base64, text: Buffer.from(base64, 'base64').toString(), sha: data.sha };
 }
 
@@ -61,7 +90,7 @@ async function pushAccess(repo: string) {
   return { url: `https://github.com/${config.org}/${repo}.git`, env };
 }
 
-/** Calls the real GitHub, as the Planet GitHub App, with a fresh installation token each call. */
+/** Calls the real GitHub, as the Planet GitHub App, and answers the way `github-local.ts` does. */
 export const githubReal: GitHost = {
   async createRepo(name, description) {
     const octokit = await getAuthenticatedOctokit();
@@ -98,9 +127,11 @@ export const githubReal: GitHost = {
     return getFile(await getAuthenticatedOctokit(), repo, path, ref);
   },
   async getFileSha(repo, path, ref) {
-    return (await getFile(await getAuthenticatedOctokit(), repo, path, ref)).sha;
+    return (await findFile(repo, path, ref)).sha;
   },
-  saveBytes: () => Promise.resolve(Infinity),
+  async saveBytes(repo, ref) {
+    return (await findFile(repo, 'projectData.json', ref)).size;
+  },
   async putFile(repo, file) {
     await putFile(await getAuthenticatedOctokit(), repo, file);
   },

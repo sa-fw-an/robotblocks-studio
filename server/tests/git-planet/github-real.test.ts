@@ -1,5 +1,7 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
+import { githubReal } from '../../git-planet/lib/github-real.ts';
+import { fieldOf } from '../../json.ts';
 import { gitHubError, github, makeFakeRepos } from './fake-github.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
@@ -20,6 +22,9 @@ vi.mock('../../git-planet/config/git-config.ts', () => ({
 useTemporaryLocalGithub();
 vi.stubEnv('GITHUB_MODE', 'real');
 
+const BIG_SAVE = 'a'.repeat(1_500_000);
+const toBase64 = (words: string) => Buffer.from(words).toString('base64');
+
 const log = vi.spyOn(process.stderr, 'write');
 let fake = makeFakeRepos();
 
@@ -29,6 +34,38 @@ beforeEach(() => {
   getDb().exec('DELETE FROM projects; DELETE FROM accounts;');
   fake = makeFakeRepos();
   github.request.mockImplementation(fake.answer);
+});
+
+async function makeRepo(name: string, save = 'song'): Promise<void> {
+  await githubReal.createRepo(name, '');
+  const file = { path: 'projectData.json', base64: toBase64(save), message: 'Add' };
+  await githubReal.putFile(name, file);
+}
+
+test('a save over 1 MB comes back whole', async () => {
+  await makeRepo('big', BIG_SAVE);
+
+  expect((await githubReal.getFile('big', 'projectData.json')).text).toBe(BIG_SAVE);
+});
+
+test('the sha and size of a save come without the save itself', async () => {
+  await makeRepo('big', BIG_SAVE);
+  const { sha } = await githubReal.getFile('big', 'projectData.json');
+  github.request.mockClear();
+
+  expect(await githubReal.getFileSha('big', 'projectData.json')).toBe(sha);
+  expect(await githubReal.saveBytes('big')).toBe(BIG_SAVE.length);
+
+  const paths = github.request.mock.calls.map((call) => fieldOf(call[1], 'path'));
+  expect(paths).toEqual(['', '']);
+});
+
+test('a file that is not there has no sha', async () => {
+  await makeRepo('plain');
+
+  await expect(githubReal.getFileSha('plain', 'thumbnail.png')).rejects.toMatchObject({
+    status: 404,
+  });
 });
 
 test.each([
