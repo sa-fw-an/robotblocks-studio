@@ -84,6 +84,7 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
 ## Known limits
 
 - Swing and harmonics get no markings.
+- A note from `note-seconds` has a length in seconds and no note value, so sheet music leaves it out.
 - Notes inside notes are not written as separate voices: a thread plays one note after another, so its part
   never has two notes at once.
 
