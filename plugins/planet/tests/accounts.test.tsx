@@ -220,6 +220,21 @@ test('deleting the account asks for the password, and its projects leave My proj
   expect(storedMemory()).toMatchObject({ account: null, mine: [] });
 });
 
+test('deleting the account asks Explore for its list again', async () => {
+  storeMemory({ account: SIGNED_IN });
+  const calls = fakeServer({ ...LIST, '/account/delete': { success: true } });
+  await showPlanet();
+  press(await openAccount(), 'Delete account');
+  const dialog = screen.getByRole('dialog', { name: 'Delete account' });
+  type(dialog, 'Password', PASSWORD);
+  submit(dialog);
+
+  await screen.findByText('Your account is deleted.');
+  await vi.waitFor(() => {
+    expect(calls.at(-1)?.path).toContain('/allRepos');
+  });
+});
+
 test('a maker with an account is a button that lists their projects, and there is a way back', async () => {
   const row = { ...ROW, maker: 'ana' };
   const list = { data: [row], meta: { page: 1, totalPages: 1 } };
