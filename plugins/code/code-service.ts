@@ -1,6 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import { codeShapesOf } from './code-shapes';
-import { makeCodeProject, putStacksStep } from './code-step';
+import { addStacksStep, makeCodeProject, replaceStacksStep } from './code-step';
 import { findCodeProblem, problemWords } from './make-blocks';
 import { readCode } from './read-code';
 import type { CodeService } from './services';
@@ -34,7 +34,13 @@ export function makeCodeService(api: PluginApi): CodeService {
     put(code, way) {
       const read = readCode(code, codeShapesOf(api.blocks));
       if ('problem' in read) return problemWords(api, read.problem);
-      api.program.apply(putStacksStep(api.program.read(), read.stacks, way, 'code.steps.put'));
+      const project = api.program.read();
+      const tops = project.stacks.map((stack) => stack.top);
+      const step =
+        way === 'replace'
+          ? replaceStacksStep(project, read.stacks, tops, 'code.steps.put')
+          : addStacksStep(project, read.stacks, 'code.steps.put');
+      api.program.apply(step);
       return undefined;
     },
   };

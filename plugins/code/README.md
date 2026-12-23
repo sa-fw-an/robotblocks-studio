@@ -141,8 +141,8 @@ tools list. Optional `logic` sends `logic.printed`, whose `block` gives the cons
   - `findProblem(code)`: the words for the code's first problem, as Make blocks says them, or
     nothing when it reads.
   - `put(code, way)`: reads the code and puts its stacks in the project in one edit step, so one
-    undo takes it back: `replace` takes every stack away first and starts the new ones at the top
-    left; `add` puts them to the right of the old ones (`code-step.ts`). A problem changes nothing
+    undo takes it back: `replace` swaps every stack as Make blocks does, so `stack1` keeps the
+    old first stack's place, Mute and Solo; `add` puts them to the right of the old ones (`code-step.ts`). A problem changes nothing
     and gives its words.
 
 ## Messages it sends
