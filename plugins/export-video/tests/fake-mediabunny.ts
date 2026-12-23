@@ -3,13 +3,14 @@
 /** What this browser can encode, set by each test. */
 export const encoders = { canEncodeVideo: true, canEncodeSound: true };
 
-/** What was put in the file: each frame as `frame <run time>` and each sound piece as `sound <time>` in `log`, the tracks, the sound pieces, and the file's Fast Start choice. */
+/** What was put in the file: each frame as `frame <run time>` and each sound piece as `sound <time>` in `log`, the tracks, the sound pieces, and the file's Fast Start choice, and whether it was cancelled. */
 export const written = {
   log: [] as string[],
   frameLengths: [] as number[],
   tracks: [] as string[],
   sounds: [] as { timestamp: number }[],
   fastStart: undefined as false | string | undefined,
+  isCancelled: false,
 };
 
 /** The bytes of every finished file. */
@@ -23,6 +24,7 @@ export function resetFake(): void {
   written.tracks = [];
   written.sounds = [];
   written.fastStart = undefined;
+  written.isCancelled = false;
 }
 
 export class Quality {
@@ -60,6 +62,10 @@ export class Output {
     written.tracks.push('sound');
   }
   start() {
+    return Promise.resolve();
+  }
+  cancel() {
+    written.isCancelled = true;
     return Promise.resolve();
   }
   finalize() {

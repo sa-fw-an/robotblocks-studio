@@ -1,3 +1,4 @@
+import type { ExportCtx } from '@rbs/plugin-api';
 import type { AudioSampleInit } from 'mediabunny';
 import type { RenderedSound } from '../sound/services';
 import type { StageFilm } from '../stage/services';
@@ -40,8 +41,11 @@ function soundPiece(sound: RenderedSound, startSeconds: number): AudioSampleInit
   };
 }
 
-/** Writes the film, one frame at a time, and its sound as an MP4 file: H.264 pictures and AAC sound. */
-export async function writeMp4({ canvas, film, seconds, sound }: VideoParts): Promise<Uint8Array> {
+/** Writes the film, one frame at a time, and its sound as an MP4 file: H.264 pictures and AAC sound. Gives back `undefined` when the user cancels. */
+export async function writeMp4(
+  ctx: Pick<ExportCtx, 'showProgress' | 'signal'>,
+  { canvas, film, seconds, sound }: VideoParts,
+): Promise<Uint8Array | undefined> {
   const mediabunny = await import('mediabunny');
   const output = new mediabunny.Output({
     // The index goes at the end, so the encoded video isn't held twice while the file is finished.
@@ -66,6 +70,12 @@ export async function writeMp4({ canvas, film, seconds, sound }: VideoParts): Pr
     }
   };
   for (const time of frameTimes(seconds)) {
+    if (ctx.signal.aborted) {
+      await output.cancel();
+      return undefined;
+    }
+    // Once a second is often enough for the bar to move.
+    if (Number.isInteger(time)) ctx.showProgress(time / seconds);
     // The file is written in time order, so each second of sound goes in just before its pictures:
     // then neither track waits long in memory for the other.
     await addSoundUntil(time);

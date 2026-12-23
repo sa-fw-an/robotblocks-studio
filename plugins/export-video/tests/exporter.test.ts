@@ -184,3 +184,22 @@ test('the exporter gives back the finished MP4 file', async () => {
 
   expect(file).toEqual(FINISHED_FILE);
 });
+
+test('the export says how much is done, once for each second of video', async () => {
+  const { exportRender, progress } = await startVideo(false);
+
+  await exportRender(renderOf([LINE], 2.5));
+
+  expect(progress).toEqual([0, 0.25, 0.5, 0.75]);
+});
+
+test('Cancel stops the export: no more frames, and no file', async () => {
+  const { exportRender, canceller } = await startVideo(false);
+  canceller.abort();
+
+  const file = await exportRender(renderOf([LINE], 2.5));
+
+  expect(file).toBeUndefined();
+  expect(written.isCancelled).toBe(true);
+  expect(written.frameLengths).toHaveLength(0);
+});
