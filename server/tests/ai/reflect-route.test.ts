@@ -11,7 +11,7 @@ const CONFIG: AiConfig = {
   style: 'openai',
   tokensField: 'max_tokens',
   reasoningEffort: undefined,
-  backupModel: undefined,
+  backup: undefined,
 };
 const URL_OF_ROUTE = new URL('http://localhost/ai/reflect');
 const QUESTION = {
