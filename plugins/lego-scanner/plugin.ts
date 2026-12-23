@@ -8,6 +8,6 @@ export default {
   description: 'lego-scanner.description',
   icon: 'scanBlock',
   needs: ['tools', 'music', 'sound', 'logic'],
-  optionalNeeds: ['camera'],
+  optionalNeeds: ['camera', 'drums'],
   group: 'tools',
 } satisfies PluginInfo;

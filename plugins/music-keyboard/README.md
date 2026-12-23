@@ -9,6 +9,10 @@ and record them into note blocks.
 | --------------------- | -------------------------------------------------------------------------- |
 | Tools (`tools.tools`) | `music-keyboard` (Start, trigger `tool`): a click opens the Music keyboard |
 
+The palette gives the block ready-made (`templates.ts`): tempo 90, a 4/4 meter and the keys do to sol 4.
+The tool reads the tempo and the keys, not the meter. A second one, the chromatic keyboard, holds all 13
+keys from C4 to C5.
+
 ## The tool
 
 - The blocks in the tool block's mouth pick the keys: each `music.pitch` gives a piano
@@ -42,7 +46,7 @@ and record them into note blocks.
   an octave change, and the computer keys are let go when focus leaves the tool. Every held key
   is let go when the window loses focus or is hidden, and its
   sound stops when the tool closes. Keys pressed within 100 ms of each other are one chord.
-- The tempo box starts at the project's tempo (from music's `music.tempo` service). Lengths are
+- The tempo box starts at the tempo of the first `music.set-tempo` in the mouth, else the project's (from music's `music.tempo` service). Lengths are
   read at the tempo in the box and rounded to the nearest sixteenth note, at least one; a gap of a
   sixteenth or more becomes a rest.
 - The recorded notes show as a table in a line: each note's keys (or "rest"), a list

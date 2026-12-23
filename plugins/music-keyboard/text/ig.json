@@ -1,6 +1,10 @@
 {
   "title": "Ahụigodo egwu",
   "description": "Kpọọ ndetu na igodo piano, na igodo kọmputa ma ọ bụ na ahụigodo MIDI, ma dekọọ ha n'ime ngọngọ ndetu.",
+  "templates": {
+    "music-keyboard": "ahụigodo egwu",
+    "chromatic-keyboard": "ahụigodo chromatic"
+  },
   "music-keyboard": {
     "label": "ahụigodo egwu",
     "help": "Pịa ka imepe Ahụigodo egwu: kpọọ ndetu ma dekọọ ha n'ime ngọngọ ndetu."

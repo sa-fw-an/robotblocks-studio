@@ -45,6 +45,7 @@
     "sharp": "diesis",
     "pitch-as": "convertitore di altezza",
     "midi": "MIDI",
+    "fifty-cents": "50 cent",
     "octave": "ottava",
     "unison": "unisono",
     "second": "seconda",
@@ -56,7 +57,9 @@
     "down-third": "terza sotto",
     "down-sixth": "sesta sotto",
     "define-mode": "definisci modo",
-    "define-chord": "definisci accordo"
+    "define-chord": "definisci accordo",
+    "major-3": "3 maggiore",
+    "perfect-5": "5 giusta"
   },
   "errors": {
     "notNoteValue": "Il valore di una nota deve essere un numero, come 1/4, ma è arrivato '{value}'.",
@@ -912,7 +915,7 @@
     "slots": {
       "interval": "intervallo"
     },
-    "help": "Raddoppia la grandezza di un intervallo."
+    "help": "Rende più che aumentato un intervallo aumentato con un nome, un semitono più ampio, e più che diminuito uno diminuito, un semitono più stretto. Raddoppia ogni altro intervallo o numero."
   },
   "set-temperament": {
     "label": "imposta temperamento",

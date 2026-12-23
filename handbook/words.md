@@ -20,7 +20,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **slot** | An editable space on a block, like the `4` in `repeat 4`. | argument, input, field |
 | **lazy slot** | A slot worked out only when the block asks, like the test in `while`. | |
 | **palette** | A group of blocks with one colour, like Graphics. | category, drawer |
-| **template** | A palette entry that drops in a small ready-made stack. | macro |
+| **template** | A palette entry that drops in a small ready-made stack. Its blocks come from its own plugin, its needs or its optional needs; while one of them is off, the palette hides the template. | macro |
 | **project template** | A palette entry a plugin makes from the open project, like `do jump` for the action jump. | |
 | **hide blocks** | Put every block out of sight, to perform or look at the drawing. The project stays the same. Show blocks brings them back. | collapse |
 | **picker** | The small window that opens to choose a slot's value. | widget |

@@ -45,6 +45,7 @@
     "sharp": "sostenido",
     "pitch-as": "convertidor de altura",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "octava",
     "unison": "unísono",
     "second": "segunda",
@@ -56,7 +57,9 @@
     "down-third": "tercera abajo",
     "down-sixth": "sexta abajo",
     "define-mode": "definir modo",
-    "define-chord": "definir acorde"
+    "define-chord": "definir acorde",
+    "major-3": "3.ª mayor",
+    "perfect-5": "5.ª justa"
   },
   "errors": {
     "notNoteValue": "Una figura necesita ser un número, como 1/4, pero recibió '{value}'.",
@@ -960,7 +963,7 @@
     "slots": {
       "interval": "intervalo"
     },
-    "help": "Duplica el tamaño de un intervalo."
+    "help": "Hace doblemente aumentado un intervalo aumentado con nombre, un semitono más ancho, y doblemente disminuido uno disminuido, un semitono más estrecho. Duplica cualquier otro intervalo o número."
   },
   "set-temperament": {
     "label": "poner temperamento",

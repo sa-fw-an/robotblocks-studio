@@ -1,6 +1,9 @@
 {
   "title": "Durum",
   "description": "Program çalışırken her kaplumbağanın değerlerini, örneğin temposunu ve son perdesini gösteren canlı bir tablo.",
+  "templates": {
+    "status": "durum"
+  },
   "status": {
     "label": "durum",
     "help": "Durum aracını açmak için tıkla: program çalışırken her kaplumbağanın değerlerinin canlı tablosu. Sütunları seçmek için içine, her biri x ya da bir değişken gibi bir değer tutan print blokları koy."

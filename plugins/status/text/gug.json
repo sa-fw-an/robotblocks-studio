@@ -1,6 +1,9 @@
 {
   "title": "Henda",
   "description": "Peteĩ tabla ko’ag̃agua peteĩteĩ karumbe repy rehegua, ha’eháicha hempo ha ipu ipahaitéva, programa oguata aja.",
+  "templates": {
+    "status": "henda"
+  },
   "status": {
     "label": "henda",
     "help": "Eikutu embojuruja hag̃ua Henda tembipuru’i: peteĩ tabla ko’ag̃agua peteĩteĩ karumbe repy rehegua programa oguata aja. Emoĩ ehai bloque ipype, peteĩteĩ oguerekóva peteĩ tepy ha’eháicha x térã peteĩ variable, eiporavo hag̃ua columna."

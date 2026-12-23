@@ -45,6 +45,7 @@
     "sharp": "sostenido ♯",
     "pitch-as": "kunka t’ikraq",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "pusaq pata",
     "unison": "kikin kunka",
     "second": "iskay kaq",
@@ -55,7 +56,9 @@
     "seventh": "qanchis kaq",
     "down-third": "kimsa kaq uraman",
     "down-sixth": "suqta kaq uraman",
-    "define-mode": "modota riqsichiy"
+    "define-mode": "modota riqsichiy",
+    "major-3": "kuraq 3",
+    "perfect-5": "hunt’asqa 5"
   },
   "errors": {
     "notNoteValue": "Nota valorqa huk yupay kanan, 1/4 hina, ichaqa '{value}' chayamurqan.",
@@ -875,7 +878,7 @@
     "slots": {
       "interval": "intervalo"
     },
-    "help": "Huk intervalopa sayayninta iskaychan."
+    "help": "Sutiyuq yapasqa intervalota iskay kuti yapasqaman tukuchin, huk semitonowan aswan hatun, pisiyachisqatataq iskay kuti pisiyachisqaman, huk semitonowan aswan huch’uy. Wakin intervalota yupaytapas iskaychan."
   },
   "set-temperament": {
     "label": "temperamento churay",

@@ -2,6 +2,7 @@
   "title": "Timbre",
   "description": "Crée ton propre instrument à partir d'un synthé, d'une enveloppe et de filtres, puis joue-le avec définir l'instrument.",
   "templates": {
+    "timbre": "timbre",
     "weighted-partials": "partiels pondérés"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "Façonne le son de ton propre instrument",
     "useIt": "Joue-le avec définir l'instrument {name}.",
     "play": "Jouer",
+    "stop": "Arrêter",
     "synth": "Synthé",
     "kinds": {
       "oscillator": "Oscillateur",

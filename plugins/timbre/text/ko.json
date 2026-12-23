@@ -2,6 +2,7 @@
   "title": "음색",
   "description": "신디사이저, 엔벨로프, 필터로 나만의 악기를 만들고 악기 정하기로 연주해요.",
   "templates": {
+    "timbre": "음색",
     "weighted-partials": "부분음 섞기"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "나만의 악기 소리를 다듬어요",
     "useIt": "악기 정하기 {name}(으)로 연주해 보세요.",
     "play": "재생",
+    "stop": "정지",
     "synth": "신디사이저",
     "kinds": {
       "oscillator": "오실레이터",
