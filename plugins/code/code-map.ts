@@ -1,5 +1,6 @@
 import { nameKey } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
+import { listPlugged } from './write-value';
 
 /** One stack in the map: its top block, its name, and whether it is an action others call by name. */
 export type MapNode = { top: BlockId; name: string; isAction: boolean };
@@ -13,7 +14,7 @@ export type CodeMap = { nodes: MapNode[]; calls: MapCall[]; dynamicCallers: Bloc
 const ACTION = 'logic.action';
 const CALLS = new Set(['logic.do', 'logic.calc']);
 
-// Every block of a stack, from its top: the chain below it and every chain inside, like the engine runs them.
+// Every block of a stack, from its top: the chain below it, every chain inside, and the blocks plugged into slots.
 function listStackBlocks(project: Project, top: BlockId): ProjectBlock[] {
   const found: ProjectBlock[] = [];
   const waiting: BlockId[] = [top];
@@ -22,7 +23,7 @@ function listStackBlocks(project: Project, top: BlockId): ProjectBlock[] {
     if (block === undefined) continue;
     found.push(block);
     if (block.next !== undefined) waiting.push(block.next);
-    waiting.push(...Object.values(block.inside ?? {}));
+    waiting.push(...Object.values(block.inside ?? {}), ...listPlugged(block));
   }
   return found;
 }
