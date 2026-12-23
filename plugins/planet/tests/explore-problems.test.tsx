@@ -92,3 +92,21 @@ test('Show more asks for the same page again when it did not come', async () => 
   });
   expect(screen.getByRole('button', { name: /Rain song/ })).toBeTruthy();
 });
+
+test('with full browser storage, Explore still shows the projects', async () => {
+  fakeServer(LIST);
+  const { planet } = await showPlanet({ shown: 'nothing' });
+  vi.stubGlobal('localStorage', {
+    getItem: () => null,
+    setItem: () => {
+      throw new DOMException('full', 'QuotaExceededError');
+    },
+    clear: () => undefined,
+  });
+
+  act(() => {
+    planet.show('explore');
+  });
+
+  expect(await screen.findByRole('button', { name: /Rain song/ })).toBeTruthy();
+});
