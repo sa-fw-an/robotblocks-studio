@@ -4,6 +4,8 @@ import type { AddressInfo } from 'node:net';
 import express from 'express';
 import { afterEach, expect, test } from 'vitest';
 import { guardBodies } from '../body-guard.ts';
+import { jsonBody } from '../read-body.ts';
+import type { ShareLimits } from '../shares.ts';
 
 const running: Server[] = [];
 
@@ -11,9 +13,11 @@ afterEach(() => {
   for (const server of running.splice(0)) server.close();
 });
 
-async function startWith(limits: { perCaller: number; total: number }): Promise<number> {
+async function startWith(limits: ShareLimits): Promise<number> {
   const app = express();
-  app.use(guardBodies(limits), express.text(), (_request, response) => {
+  // Express writes an error to the console, unless it runs in production.
+  app.set('env', 'test');
+  app.use(guardBodies(limits), jsonBody({ mostBytes: 1000 }), (_request, response) => {
     response.json('read');
   });
   const server = app.listen(0, '127.0.0.1');
@@ -23,15 +27,14 @@ async function startWith(limits: { perCaller: number; total: number }): Promise<
   return (server.address() as AddressInfo).port;
 }
 
-const post = (port: number, body: string) =>
-  fetch(`http://127.0.0.1:${port}`, { method: 'POST', body });
+const post = async (port: number, letters: number) =>
+  (await fetch(`http://127.0.0.1:${port}`, { method: 'POST', body: `"${'x'.repeat(letters)}"` }))
+    .status;
 
-// Says a body of 80 bytes comes, sends none of it, and stays.
-async function startSlowBody(port: number) {
+// Says a body of 90 bytes comes, sends only this much of it, and stays.
+async function startBody(port: number, method: string, sent: string) {
   const socket = connect(port, '127.0.0.1');
-  socket.write(
-    'POST / HTTP/1.1\r\nHost: x\r\nContent-Type: text/plain\r\nContent-Length: 80\r\n\r\n',
-  );
+  socket.write(`${method} / HTTP/1.1\r\nHost: x\r\nContent-Length: 90\r\n\r\n${sent}`);
   await new Promise((resolve) => setTimeout(resolve, 50));
   return socket;
 }
@@ -41,10 +44,19 @@ test.each([
   { perCaller: 1000, total: 100 },
 ])('bodies over the limits get 503 until the ones before them end: %o', async (limits) => {
   const port = await startWith(limits);
-  const slow = await startSlowBody(port);
+  const slow = await startBody(port, 'POST', 'x'.repeat(80));
 
-  expect((await post(port, 'x'.repeat(30))).status).toBe(503);
+  expect(await post(port, 30)).toBe(503);
   slow.destroy();
 
-  await expect.poll(async () => (await post(port, 'x'.repeat(30))).status).toBe(200);
+  await expect.poll(() => post(port, 30)).toBe(200);
+});
+
+test('a caller that only says it will send a body takes no memory from the others', async () => {
+  const port = await startWith({ perCaller: 100, total: 100 });
+  const idle = [await startBody(port, 'POST', ''), await startBody(port, 'GET', '')];
+
+  expect(await post(port, 90)).toBe(200);
+
+  for (const socket of idle) socket.destroy();
 });

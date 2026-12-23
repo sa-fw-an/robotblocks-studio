@@ -5,6 +5,7 @@ import type { AddressInfo } from 'node:net';
 import express from 'express';
 import { afterEach, expect, test } from 'vitest';
 import { readConfig } from '../config.ts';
+import { jsonBody } from '../read-body.ts';
 import type { Feature, RouterFeature } from '../routes.ts';
 import { makeServer } from '../start-server.ts';
 
@@ -189,7 +190,7 @@ test('a body too big for the limit of a router feature gets 413', async () => {
   const small: RouterFeature = {
     name: 'small',
     path: '/small',
-    makeRouter: () => express.Router().use(express.json({ limit: 10 })),
+    makeRouter: () => express.Router().use(jsonBody({ mostBytes: 10 })),
   };
   const { address } = await startOnFreePort({}, [small]);
 

@@ -19,6 +19,8 @@ const MOST_CHARS: Readonly<Record<string, number>> = {
   branchedFrom: 100,
   userId: 100,
 };
+// The app always sends a save as one text. A save of loose parts would be opened again on every read.
+const SAVES = ['projectData', 'updatedProjectData'];
 const MOST_TAGS = 10;
 const MOST_TAG_CHARS = 50;
 
@@ -28,16 +30,23 @@ function areTagsFine(tags: unknown): boolean {
   return tags.every((tag) => typeof tag === 'string' && tag.length <= MOST_TAG_CHARS);
 }
 
-/** Answers 400 when a text in the body is longer than anyone would type, or there are too many tags. */
-export function checkFields(req: Request, res: Response, next: NextFunction): void {
-  const body: unknown = req.body;
+// What is wrong with the body, or undefined when it is fine.
+function problemIn(body: unknown): string | undefined {
   const tooLong = Object.entries(MOST_CHARS).find(([name, most]) => {
     const value = fieldOf(body, name);
     return typeof value === 'string' && value.length > most;
   });
-  if (tooLong !== undefined || !areTagsFine(fieldOf(body, 'tags'))) {
-    res.status(400).json({ error: `${tooLong?.[0] ?? 'tags'} is too long` });
-    return;
-  }
-  next();
+  if (tooLong !== undefined) return `${tooLong[0]} is too long`;
+  if (!areTagsFine(fieldOf(body, 'tags'))) return 'tags is too long';
+  const notText = SAVES.find(
+    (name) => !['string', 'undefined'].includes(typeof fieldOf(body, name)),
+  );
+  return notText === undefined ? undefined : `${notText} must be a text`;
+}
+
+/** Answers 400 when a text in the body is longer than anyone would type, there are too many tags, or a save is not one text. */
+export function checkFields(req: Request, res: Response, next: NextFunction): void {
+  const problem = problemIn(req.body);
+  if (problem === undefined) next();
+  else res.status(400).json({ error: problem });
 }

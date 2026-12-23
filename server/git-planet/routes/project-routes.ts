@@ -21,6 +21,8 @@ import { handleCreatePR } from '../controllers/pull-request.ts';
 import { handleReportProject } from '../controllers/report-project.ts';
 import { handleSearchProjects } from '../controllers/search-projects.ts';
 import { handleToggleVisibility } from '../controllers/toggle-visibility.ts';
+import { jsonBody } from '../../read-body.ts';
+import type { BodySize } from '../../read-body.ts';
 import { announceGitHostMode } from '../lib/choose-git-host.ts';
 import { readStorageLimit } from '../lib/storage.ts';
 import { checkFields } from '../middleware/check-fields.ts';
@@ -29,7 +31,9 @@ import { verifyOwner } from '../middleware/verify-owner.ts';
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
 // A project's save and picture fit well inside this.
-const MOST_BODY_SIZE = '10mb';
+const SAVE_BODY: BodySize = { mostBytes: 10_000_000 };
+// For the calls with no save: a picture is the biggest thing in them.
+const SMALL_BODY: BodySize = { mostBytes: 300_000 };
 // One home or phone often holds a whole IPv6 /64, so it counts as one caller, as in the rest of the server.
 const IPV6_SUBNET = 64;
 
@@ -66,18 +70,19 @@ function addReads(router: Router): void {
 // Each limit stands before the body is read, so a caller over it costs nothing.
 function addChanges(router: Router): void {
   const share = makeDailyShare();
-  const body = [share.body, express.json({ limit: MOST_BODY_SIZE }), checkFields];
+  const save = [share.body, jsonBody(SAVE_BODY), checkFields];
+  const body = [share.body, jsonBody(SMALL_BODY), checkFields];
   const make = hourlyLimit(60, 'Too many new projects from this IP. Limit: 60 per hour.');
   const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
   // Stops scripted mass publishing, floods of reports, and guessing an owner key.
   const publish = hourlyLimit(10, 'Too many publish requests from this IP. Limit: 10 per hour.');
   const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
   const toggle = hourlyLimit(20, 'Too many visibility requests from this IP. Limit: 20 per hour.');
-  router.post('/create', make, body, handleCreateProject);
+  router.post('/create', make, save, handleCreateProject);
   router.post('/fork', make, body, share.copy, handleForkProject);
   router.post('/forkHistory', make, body, share.copy, handleForkWithHistory);
-  router.put('/edit', change, body, verifyOwner, handleEditProject);
-  router.post('/create-pr', change, body, verifyOwner, handleCreatePR);
+  router.put('/edit', change, save, verifyOwner, handleEditProject);
+  router.post('/create-pr', change, save, verifyOwner, handleCreatePR);
   router.post('/createBranch', change, body, verifyOwner, handleCreateBranch);
   router.post('/like', change, body, handleLikeProject);
   router.post('/publish', publish, body, verifyOwner, handlePublishProject);

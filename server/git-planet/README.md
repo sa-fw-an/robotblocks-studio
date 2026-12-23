@@ -35,7 +35,7 @@ To switch to the real GitHub later, set it up as below and put `GITHUB_MODE=real
 
 ## Routes
 
-Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON, up to 10 MB. An owner-only route checks `key` against the hash in the repo's `metaData.json` first (`middleware/verify-owner.ts`): a wrong key answers 403, a repo it can't read 404.
+Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON, up to 10 MB with a save in it and 300 KB without. A save is one text, never loose JSON. An owner-only route checks `key` against the hash in the repo's `metaData.json` first (`middleware/verify-owner.ts`): a wrong key answers 403, a repo it can't read 404.
 
 | Route                                        | What                                                                                                                                                                                                                                                |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
