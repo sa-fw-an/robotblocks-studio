@@ -100,6 +100,7 @@ export function makeCtxStandIns(): BlockCtx {
   return {
     value: notJoinedYet,
     runMouth: notJoinedYet,
+    rehearse: notJoinedYet,
     wait: notJoinedYet,
     waitUntil: notJoinedYet,
     waitUntilTrue: notJoinedYet,

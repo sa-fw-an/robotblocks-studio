@@ -186,13 +186,13 @@ test('the old note to frequency gives the hertz of its name and octave, as our p
   });
 });
 
-test('the old note counter around a do action counts that action without playing it, as our note count does', async () => {
+test('the old note counters keep the blocks they count inside them', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],
-    [1, ['print', {}], 0, 0, [0, 2, null]],
+    [1, ['print', {}], 0, 0, [0, 2, 4]],
     [2, ['notecounter2', {}], 0, 0, [1, 3]],
     [3, ['nameddo', { value: 'riff' }], 0, 0, [2, null]],
-    [4, ['print', {}], 0, 0, [null, 5, null]],
+    [4, ['print', {}], 0, 0, [1, 5, null]],
     [5, ['notecounter', {}], 0, 0, [4, 6]],
     [6, ['nameddo', { value: 'riff' }], 0, 0, [5, 7]],
     [7, ['nameddo', { value: 'more' }], 0, 0, [6, null]],
@@ -200,8 +200,9 @@ test('the old note counter around a do action counts that action without playing
 
   const { project } = await openAsProject('counter.tb', JSON.stringify(blocks));
 
-  expect(project.blocks.b2).toEqual({ name: 'music.note-count', slots: { action: 'riff' } });
-  expect(project.blocks.b5?.name).toBe('old-app.notecounter');
+  expect(project.blocks.b2).toEqual({ name: 'music.note-count-inside', inside: { do: 'b3' } });
+  expect(project.blocks.b5).toEqual({ name: 'music.note-values-sum-inside', inside: { do: 'b6' } });
+  expect(project.blocks.b6?.next).toBe('b7');
 });
 
 test('the old app heap blocks read and send a heap at their web address, as our web heap blocks do', async () => {

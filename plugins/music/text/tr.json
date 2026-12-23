@@ -68,6 +68,7 @@
     "notPitch": "'{value}' bir perde değil. sol 4 ya da G4 gibi bir ad ve bir oktav dene.",
     "notInstrument": "'{value}' bir enstrüman değil.",
     "noAction": "'{name}' adında bir eylem yok.",
+    "needsTwoPitches": "Birinciden ikinciye ölçmek için içine iki perde koy.",
     "notTemperament": "'{value}' bu bloğun kullanabileceği bir mizaç değil. Özel bir mizaç için, özel mizaç ayarına 1/1 9/8 5/4 gibi oranlar yazman gerekir.",
     "notChoice": "'{value}' bu bloğun seçeneklerinden biri değil.",
     "noChord": "'{name}' adında bir akor yok. Önce akoru tanımla ile yap.",
@@ -307,6 +308,14 @@
       "action": "eylem"
     },
     "help": "Eylemin notalarının birlik nota cinsinden ne kadar sürdüğü, çalınmadan sayılır: bir 1/4 ve bir 1/8 nota 3/8 eder."
+  },
+  "note-count-inside": {
+    "label": "içindeki nota sayısı",
+    "help": "İçindeki blokların kaç nota çaldığı, notalar çalınmadan sayılır. Suslar da sayılır."
+  },
+  "note-values-sum-inside": {
+    "label": "içindeki nota değerleri toplamı",
+    "help": "İçindeki notaların birlik nota cinsinden ne kadar sürdüğü, çalınmadan sayılır: bir 1/4 ve bir 1/8 nota 3/8 eder."
   },
   "pitch": {
     "label": "perde",
@@ -979,6 +988,14 @@
       "to": "bitiş"
     },
     "help": "Birinci perdeden ikinciye dizide kaç adım olduğu."
+  },
+  "measure-semitones-inside": {
+    "label": "içindeki yarım tonlar",
+    "help": "İçindeki birinci perdeden ikinciye kaç yarım ton olduğu. İçindeki hiçbir şey çalınmaz."
+  },
+  "measure-scalar-inside": {
+    "label": "içindeki dizi adımları",
+    "help": "İçindeki birinci perdeden ikinciye dizide kaç adım olduğu. İçindeki hiçbir şey çalınmaz."
   },
   "temperament-length": {
     "label": "mizaç uzunluğu",

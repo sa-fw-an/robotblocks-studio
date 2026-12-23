@@ -1,4 +1,4 @@
-import { assetIdOf, isList, pluggedBlockId } from '@rbs/plugin-api';
+import { assetIdOf, isList, mouthsOf, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   AssetRef,
   BlockDefinition,
@@ -114,19 +114,22 @@ export function describeSlot(reading: Reading, id: BlockId, slot: string): strin
   });
 }
 
-function describeShape(reading: Reading, definition: BlockDefinition): string {
-  const { findText } = reading;
+function nameShape({ findText }: Reading, definition: BlockDefinition): string {
   const shape = findText(`access.shapes.${definition.shape}`);
-  if (definition.shape === 'value') {
-    // A plugin's value type has no words of its own yet, so it is read by its short name, like "color".
-    const type = BASE_TYPES.includes(definition.gives)
-      ? findText(`access.types.${definition.gives}`)
-      : definition.gives.slice(definition.gives.indexOf('.') + 1);
-    return fillWords(shape, { type });
-  }
-  if (definition.shape !== 'holder') return shape;
-  const count = definition.mouths.length;
-  const mouths = count === 1 ? findText('access.mouthsOne') : findText('access.mouthsMany');
+  if (definition.shape !== 'value') return shape;
+  // A plugin's value type has no words of its own yet, so it is read by its short name, like "color".
+  const type = BASE_TYPES.includes(definition.gives)
+    ? findText(`access.types.${definition.gives}`)
+    : definition.gives.slice(definition.gives.indexOf('.') + 1);
+  return fillWords(shape, { type });
+}
+
+function describeShape(reading: Reading, definition: BlockDefinition): string {
+  const shape = nameShape(reading, definition);
+  if (definition.shape !== 'holder' && definition.shape !== 'value') return shape;
+  const count = mouthsOf(definition).length;
+  if (count === 0) return shape;
+  const mouths = reading.findText(count === 1 ? 'access.mouthsOne' : 'access.mouthsMany');
   return `${shape}, ${fillWords(mouths, { count })}`;
 }
 

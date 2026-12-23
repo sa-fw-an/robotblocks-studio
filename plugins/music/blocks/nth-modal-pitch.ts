@@ -1,4 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
+import { PITCH_MEASURERS } from '../block-slots';
 import { addPitchFromBlock, tuningForBlock } from '../pitch-for-blocks';
 import { pitchAtPlace } from '../scale-places';
 import { semitoneOfDegree } from '../scales';
@@ -17,7 +18,7 @@ export default defineBlock({
     },
     octave: { type: 'number', default: 4, rules: { whole: true }, whenBroken: 'fix' },
   },
-  belongsInside: ['music.note'],
+  belongsInside: ['music.note', ...PITCH_MEASURERS],
   // Counts notes of the mode from 0, the tonic; past the end of the mode it goes on into the next octave.
   // Named in solfège, so every user's trace is the same.
   *run(ctx, { number, octave }) {

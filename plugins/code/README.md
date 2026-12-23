@@ -27,7 +27,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
   `{ name: 'sol', octave: 4 }` (`write-value.ts`). A slot with no saved value shows its default.
 - A block with no code shape, or with one plugged into it, is a `// !` line that names it, like
   `// ! media.image: …`. Its mouths are left out.
-- A block folded in the editor has `// folded` at the end of its first line.
+- A value block with a mouth takes several lines, which all show the block it is plugged into.
+- A block folded in the editor has `// folded` at the end of the line that opens its first mouth.
 - The code follows every change to the project, undo and redo included.
 - The code is one list with one tab stop (`tools/code-lines.tsx`). The arrow keys, Home and End
   move between lines; Enter, Space or a click on a line shows its block in the editor.
@@ -64,8 +65,8 @@ A project with no blocks saves nothing and says so.
   of the old second stack, even if the functions moved. Its top block keeps the old top's id when it
   is the same kind of block, so a Start's Mute and Solo and its kept tool work stay with it, and
   never pass to a different block; any other stack goes to the right.
-  A block with `// folded` at the end of its first line stays folded. Code that is the same as
-  the blocks write changes nothing. **Cancel** leaves the blocks as they were.
+  A block marked `// folded` stays folded. Code that is the same as the blocks write changes
+  nothing. **Cancel** leaves the blocks as they were.
 - While editing, **Play** comes first, then **Make blocks** and **Cancel**. Play reads the code
   as typed: a problem goes to the console and nothing plays; else the code becomes blocks in a
   project of their own, played with `api.tools.playProject`, so the real project never changes
@@ -80,22 +81,21 @@ A project with no blocks saves nothing and says so.
   tool says so and offers **Load the new code** or **Replace the blocks anyway**
   (`tools/code-editor.tsx`). `stack2` still means the second stack when the code was written,
   so a stack deleted meanwhile passes nothing to another.
-- The code is only read, never run. The reader knows only what the tool writes
-  (`read-code.ts`, `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls
-  and plain JavaScript forms above, `else if`, values, the signs above with brackets, `//` comments, and
-  `await` and `;` left out or not. Signs are read in JavaScript's order, by the tool's own small
-  reader. A sign's block still reads back from its call, like `mouse.plus(1, 2)`.
+- The code is only read, never run. The reader knows only what the tool writes (`read-code.ts`,
+  `read-value.ts`): one `async function name(mouse) { … }` per stack, the calls and plain JavaScript
+  forms above, `else if`, values, the signs above with brackets, `//` comments, and `await` and `;`
+  left out or not. A sign's block still reads back from its call, like `mouse.plus(1, 2)`.
 - Comments: a `//` comment on a line of its own inside a function is a comment block. The only
-  other comment line the tool writes there is a `// !` line, which is a problem (below). A comment after code on its line, like
-  `// folded`, or one outside every function, is only a comment. With the logic plugin off, every
-  comment is only a comment.
+  other comment line the tool writes there is a `// !` line, which is a problem (below). A comment
+  after code on its line, like `// folded`, or one outside every function, is only a comment, as
+  every comment is with the logic plugin off.
 - Anything else, like `**`, `==`, or a call that isn't on `mouse`, is a problem: the tool
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
-  slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a plain value block
-  like `mouse.number(…)`, a `// !` line as the tool writes it (a
-  comment of your own that starts with `// !` is a comment block), a call with the wrong parts (the tool shows how to write it), a Start block that isn't alone in
-  its function, a block after an End block, an object like `{ block: 'b1' }` (the way a project links a
-  plugged block), and code nested deeper than 200 levels (`code-reader.ts`).
+  slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a
+  plain value block like `mouse.number(…)`, a `// !` line as the tool writes it (a comment of your
+  own that starts with `// !` is a comment block), a call with the wrong parts (the tool shows how to write it),
+  a Start block that isn't alone in its function, a block after an End block, an object like
+  `{ block: 'b1' }`, and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before
   is saved with its default after.
 

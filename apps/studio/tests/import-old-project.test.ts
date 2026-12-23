@@ -52,7 +52,7 @@ test('an unknown block opens as a placeholder, and the notes before it still pla
     [3, ['pitch', {}], 0, 0, [1, 4, 6, null]],
     [4, ['solfege', { value: 'sol' }], 0, 0, [3]],
     [6, ['number', { value: 4 }], 0, 0, [3]],
-    [5, ['notecounter', {}], 0, 0, [1, null]],
+    [5, ['notarealblock', {}], 0, 0, [1, null]],
   ];
   const { project } = await openAsProject('unknown.tb', JSON.stringify(blocks));
   const base = await startTestBase(PLUGINS);

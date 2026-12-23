@@ -65,7 +65,7 @@ TypeScript in this app's style; tables keep their values unless the file says wh
 | `plugins/music/` | `js/blocks/PitchBlocks.js`, `RhythmBlocks.js`, `OrnamentBlocks.js`, `ToneBlocks.js`, `IntervalsBlocks.js`, `VolumeBlocks.js` (the volume holders and the dynamics ppp to fff), `js/turtleactions/MeterActions.js`, `RhythmActions.js`, `ToneActions.js` |
 | `plugins/music/modes.ts`, `chords.ts`, `blocks/interval-name.ts` | `PITCH_COLLECTIONS`, `PITCH_COLLECTION_ALIASES`, `CHORDNAMES`, `INTERVALVALUES` in `js/utils/musicutils-constants.js`, `CHORDVALUES` in `js/utils/musicutils-modecore.js` |
 | `plugins/music/interval-words.ts` | `SEMITONETOINTERVALMAP` in `js/utils/musicutils-i18n.js` |
-| `plugins/music/count-notes.ts`, `blocks/note-count.ts`, `blocks/note-values-sum.ts` | `NoteCounterBlock` and `NoteCounterBlock2` in `js/blocks/MeterBlocks.js`, `Singer.noteCounter` and `Singer.numberOfNotes` in `js/turtle-singer.js` |
+| `plugins/music/count-notes.ts`, `blocks/note-count.ts`, `blocks/note-values-sum.ts`, `blocks/note-count-inside.ts`, `blocks/note-values-sum-inside.ts` | `NoteCounterBlock` and `NoteCounterBlock2` in `js/blocks/MeterBlocks.js`, `Singer.noteCounter` and `Singer.numberOfNotes` in `js/turtle-singer.js` |
 | `plugins/music/interval-temperaments.ts` | `TEMPERAMENT` in `js/utils/musicutils-temperament.js` (the ratios follow each tuning's definition) |
 | `plugins/music/staff-clefs.ts`, `staff-grid.ts`, staff colours in `colors.ts` | `TREBLE`, `ALTO`, `BASS`, `GRAND_G` in `js/artwork.js` |
 | `plugins/live-score/staff-glyphs.ts` (the treble and bass clef outlines, rescaled to staff steps) | `TREBLE`, `BASS` in `js/artwork.js` |

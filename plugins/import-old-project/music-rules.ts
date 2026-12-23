@@ -77,6 +77,15 @@ export const MUSIC_RULES: Readonly<Record<string, BlockRule>> = {
   doubly: { name: 'music.doubly', slots: ['interval'], isValue: true },
   ratiointerval: { name: 'music.ratio-interval', slots: ['ratio'], mouths: ['do'] },
   intervalnumber: { name: 'music.interval-number', isValue: true },
+  // The old counters and measures hold the blocks they measure, as ours with a mouth do.
+  notecounter: { name: 'music.note-values-sum-inside', mouths: ['do'], isValue: true },
+  notecounter2: { name: 'music.note-count-inside', mouths: ['do'], isValue: true },
+  measureintervalsemitones: {
+    name: 'music.measure-semitones-inside',
+    mouths: ['do'],
+    isValue: true,
+  },
+  measureintervalscalar: { name: 'music.measure-scalar-inside', mouths: ['do'], isValue: true },
   temperamentlength: { name: 'music.temperament-length', isValue: true },
   glide: { name: 'music.glide', slots: ['length'], mouths: ['do'] },
   // Inside a 1/16 slur or a 1/32 staccato, the old factors give 16 and 32, as ours do.

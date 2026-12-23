@@ -53,6 +53,14 @@ const SEA_BLOCKS: PluginContents = {
       run: giveZero,
     }),
     defineBlock({
+      name: 'count',
+      palette: 'waves',
+      shape: 'value',
+      gives: 'number',
+      mouths: ['do'],
+      run: giveZero,
+    }),
+    defineBlock({
       name: 'collect',
       palette: 'waves',
       shape: 'command',
@@ -84,6 +92,7 @@ const SEA_WORDS = {
     mouths: { then: 'then', else: 'else' },
   },
   depth: { label: 'depth', help: '' },
+  count: { label: 'count', help: '' },
   collect: { label: 'collect', help: '', slots: { shell: 'shell' } },
   pearl: { label: 'pearl', help: '' },
 };
