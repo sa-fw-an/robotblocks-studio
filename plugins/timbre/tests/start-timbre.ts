@@ -1,5 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { Booking, EditStep, Project, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import {
   makePlugin,
   makeServicePlugin,
@@ -65,20 +66,7 @@ export function timbreProject(name: string, inside: ProjectBlock[] = []): Projec
     const next = ids[index + 1];
     blocks[`in${index + 1}`] = next === undefined ? block : { ...block, next };
   });
-  return {
-    format: 1,
-    id: 'test',
-    title: 'Test',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [{ top: 'top', x: 0, y: 0 }],
-    blocks,
-  };
+  return { ...EMPTY_PROJECT, id: 'test', stacks: [{ top: 'top', x: 0, y: 0 }], blocks };
 }
 
 /** Starts timbre with only its needs, over a project the test can swap, and records every edit step. `bookings` is what a silent run books. */

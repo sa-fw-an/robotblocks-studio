@@ -1,6 +1,7 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
 import type { Booking, HeadlessRender, Project } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { RenderedSound, SoundOutputService, SoundRenderService } from '../../sound/services';
 import contents from '../main';
@@ -10,20 +11,7 @@ import info from '../plugin';
 type OfflineRender = { bookings: readonly Booking[]; seconds: number; sampleRate: number };
 
 /** A project for exporters that never read it. */
-export const ANY_PROJECT: Project = {
-  format: 1,
-  id: 'p_any',
-  title: 'Any',
-  created: '2026-10-22T00:00:00Z',
-  modified: '2026-10-22T00:00:00Z',
-  app: '0.1.0',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+export const ANY_PROJECT: Project = { ...EMPTY_PROJECT, title: 'Any' };
 
 // A steady quiet sound for as long as asked, so it shows where two pieces overlap.
 function steadySound(seconds: number, sampleRate: number): RenderedSound {

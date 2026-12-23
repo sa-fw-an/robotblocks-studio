@@ -1,6 +1,7 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { Project, SharedProject } from '@rbs/plugin-api';
 import { expect, test, vi } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import type { ServerRequest } from '../../server-check/services';
 import { makeRoom } from '../room-actions';
 import { sendFiles } from '../room-files';
@@ -35,20 +36,7 @@ test('a file that is too big does not stop the files after it', async () => {
   expect(sent).toEqual(['a', 'big', 'c']);
 });
 
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: '',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: files,
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, assets: files };
 
 // Already over, so the room closes again once the files went.
 const ENDED_SHARING: SharedProject = {

@@ -1,5 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { MicReading, SoundMicService } from '../../sound/services';
 import contents from '../main';
@@ -22,9 +23,7 @@ export function makeFakeMic(isAllowed: boolean, reading: MicReading) {
 }
 
 function projectWith(blocks: Record<string, ProjectBlock>): Project {
-  const made = '2026-10-22T00:00:00Z';
-  const empty = { format: 1, id: 'p_test', title: '', created: made, modified: made, app: '' };
-  return { ...empty, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 /** Starts mic with a stand-in sound plugin that gives this microphone, and a project of these blocks. */

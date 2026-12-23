@@ -1,5 +1,6 @@
 import type { EditStep, Project } from '@rbs/plugin-api';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { addActionStep, addStacksStep, addStackStep } from '../new-stack';
 import { listSetup } from '../setup-blocks';
 
@@ -14,16 +15,8 @@ afterEach(() => {
 
 function makeProject(): Project {
   return {
-    format: 1,
-    id: 'p1',
+    ...EMPTY_PROJECT,
     title: 'Song',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
     stacks: [{ top: 'tool1', x: 100, y: 60 }],
     blocks: {
       tool1: { name: 'keys.keyboard', inside: { do: 'b2' } },

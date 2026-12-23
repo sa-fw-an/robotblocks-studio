@@ -2,25 +2,13 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { ExportCtx, ExporterDefinition, Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 
 const PICTURE = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"></svg>';
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: 'Blocks',
-  created: '',
-  modified: '',
-  app: '0.1.0',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Blocks' };
 
 afterEach(() => {
   vi.unstubAllGlobals();

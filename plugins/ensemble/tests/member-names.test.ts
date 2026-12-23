@@ -1,6 +1,7 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
@@ -8,11 +9,9 @@ import type { EnsembleService } from '../services';
 
 // Two start blocks named Yertle, then one named Myrtle.
 function makeProject(): Project {
-  const made = '2026-10-22T00:00:00Z';
   const start = (name: string) => ({ name: 'logic.start', slots: { name } });
   return {
-    ...{ format: 1, id: 'p_test', title: '', created: made, modified: made, app: '' },
-    ...{ plugins: [], settings: {}, pluginData: {}, assets: [] },
+    ...EMPTY_PROJECT,
     stacks: ['s1', 's2', 's3'].map((top) => ({ top, x: 0, y: 0 })),
     blocks: { s1: start('Yertle'), s2: start('Yertle'), s3: start('Myrtle') },
   };

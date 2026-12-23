@@ -1,5 +1,6 @@
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { countBlocksByPlugin } from '../block-counts';
 
 function projectOf(blockNames: string[]): Project {
@@ -7,8 +8,7 @@ function projectOf(blockNames: string[]): Project {
   blockNames.forEach((name, index) => {
     blocks[`b${String(index)}`] = { name };
   });
-  const project = { format: 1, id: 'p1', title: '', created: '', modified: '', app: '' };
-  return { ...project, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 const TITLES: Record<string, string> = { logic: 'Logic', music: 'Music', turtle: 'Turtle' };

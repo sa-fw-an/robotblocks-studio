@@ -2,6 +2,7 @@
 import { listReplaceKeepers, makeBaseStandIns } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
@@ -20,16 +21,7 @@ afterEach(() => {
 });
 
 function projectWithId(id: string): Project {
-  const project = { format: 1, id, title: '', created: '', modified: '', app: '' };
-  return {
-    ...project,
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [],
-    blocks: {},
-  };
+  return { ...EMPTY_PROJECT, id };
 }
 
 // The plugin, started on a fake browser database, with an open project a test can swap.

@@ -121,6 +121,8 @@ A plugin's tests may not import another plugin, so a stand-in takes the place of
 - `makeServicePlugin('sound', { sound })` is a plugin that only gives services.
 - `startWithBase([yours, ...standIns], ['wiggle'], makeBaseStandIns())` starts them. The base parts throw when used, so swap in your own for the ones your plugin uses.
 
+For a test project, spread `EMPTY_PROJECT` from `base/plugin-api/tests/empty-project.ts` and add your blocks. For English words, use `makeFindWords` from `base/kernel/tests/find-words.ts`.
+
 `plugins/arpeggio/tests/loads.test.ts` is a short example.
 
 ## Golden traces

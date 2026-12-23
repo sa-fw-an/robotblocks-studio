@@ -1,7 +1,8 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import { makeFraction } from '@rbs/plugin-api';
-import type { HeadlessRender, Project } from '@rbs/plugin-api';
+import type { HeadlessRender } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import {
   makePlugin,
   makeServicePlugin,
@@ -11,21 +12,6 @@ import type { MusicSettingsService } from '../../music/services';
 import contents from '../main';
 import info from '../plugin';
 import type { ScoreService } from '../services';
-
-const EMPTY_PROJECT: Project = {
-  format: 1,
-  id: 'p',
-  title: 'Quiet',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
 
 // A plugin's tests may not import another plugin, so `music` is a stand-in giving only the starting music.
 const MUSIC_SETTINGS: MusicSettingsService = {

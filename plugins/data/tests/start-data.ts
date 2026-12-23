@@ -1,5 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { Project, ProjectAsset } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
@@ -8,10 +9,7 @@ import info from '../plugin';
 export type AddedFiles = { asset: ProjectAsset; text: string | undefined }[];
 
 function projectWith(files: AddedFiles): Project {
-  const made = '2026-10-22T00:00:00Z';
-  const empty = { format: 1, id: 'p_test', title: '', created: made, modified: made, app: '' };
-  const assets = files.map((file) => file.asset);
-  return { ...empty, plugins: [], settings: {}, pluginData: {}, assets, stacks: [], blocks: {} };
+  return { ...EMPTY_PROJECT, assets: files.map((file) => file.asset) };
 }
 
 /** Starts data with only its needs. `isRendering` says whether a headless render is running; every added file is in a file slot. */

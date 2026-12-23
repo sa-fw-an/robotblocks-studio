@@ -1,19 +1,13 @@
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import type { Starter } from '../starters/starter';
 
 /** A project with these blocks, and a stack for each top, in order. */
 export function makeProject(blocks: Record<BlockId, ProjectBlock>, tops: BlockId[]): Project {
   return {
-    format: 1,
+    ...EMPTY_PROJECT,
     id: 'test',
-    title: 'Test',
-    created: '2026-12-01T10:00:00Z',
-    modified: '2026-12-01T10:00:00Z',
     app: 'test',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
     stacks: tops.map((top, index) => ({ top, x: 100, y: 60 * index })),
     blocks,
   };

@@ -1,23 +1,11 @@
 import type { Booking, HeadlessRender, Project, SentMessage } from '@rbs/plugin-api';
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import type { StartingMusic } from '../../music/services';
 import { readScore } from '../read-score';
 
-const PROJECT: Project = {
-  format: 1,
-  id: 'p_test',
-  title: 'Song',
-  created: '2026-10-22T00:00:00Z',
-  modified: '2026-10-22T00:00:00Z',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Song' };
 
 // The music settings a project starts with when it changes none: 90, 4/4, C major, A4 at 440 Hz.
 const MUSIC: StartingMusic = {

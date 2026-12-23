@@ -10,6 +10,7 @@ import type {
   Project,
   ProjectAsset,
 } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import {
   makePlugin,
@@ -111,9 +112,7 @@ function optionalStandIns(isMusicSilent: boolean, turtleFacts: TurtleFacts | und
 }
 
 function projectWith(assets: ProjectAsset[]): Project {
-  const made = '2026-10-22T00:00:00Z';
-  const empty = { format: 1, id: 'p_test', title: '', created: made, modified: made, app: '' };
-  return { ...empty, plugins: [], settings: {}, pluginData: {}, assets, stacks: [], blocks: {} };
+  return { ...EMPTY_PROJECT, assets };
 }
 
 function makeBase(

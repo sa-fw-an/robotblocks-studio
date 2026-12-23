@@ -2,6 +2,7 @@
 import { act, cleanup, render, screen, within } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { PlainValue, Project, ProjectBlock, ThreadStatus, ToolWindow } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
@@ -30,8 +31,7 @@ const TOOL_WINDOW: ToolWindow = {
 };
 
 function projectOf(blocks: Record<string, ProjectBlock>): Project {
-  const project = { format: 1, id: 'p1', title: '', created: '', modified: '', app: '' };
-  return { ...project, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 // The blocks inside the status block, as the tools service lists them, and every block they plug in.

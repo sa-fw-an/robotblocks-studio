@@ -8,6 +8,7 @@ import type {
   Project,
   ProjectBlock,
 } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 
 /** A fake world for the thread of stack `s1`: the project it reads, and what its blocks asked for. */
@@ -23,16 +24,7 @@ export type FakeWorld = {
 
 function makeProject(blocks: Record<string, ProjectBlock>, tops: string[]): Project {
   return {
-    format: 1,
-    id: 'p_test',
-    title: 'Test',
-    created: '2026-10-22T00:00:00Z',
-    modified: '2026-10-22T00:00:00Z',
-    app: '0.0.0',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
+    ...EMPTY_PROJECT,
     stacks: tops.map((top, index) => ({ top, x: 100, y: 20 + index * 100 })),
     blocks,
   };

@@ -13,6 +13,7 @@ import type {
   Project,
   ThreadStatus,
 } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 import type { PlayedSoFar } from '../../music/services';
 import type { TurtleFacts } from '../../turtle/services';
@@ -49,20 +50,7 @@ export type FakeWorld = {
 const AT_HOME: TurtleFacts = { x: 0, y: 0, heading: 0, hue: 0 };
 
 function makeProject(): Project {
-  return {
-    format: 1,
-    id: 'p_test',
-    title: 'Test',
-    created: '2026-10-22T00:00:00Z',
-    modified: '2026-10-22T00:00:00Z',
-    app: '0.0.0',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [{ top: 's1', x: 100, y: 20 }],
-    blocks: {},
-  };
+  return { ...EMPTY_PROJECT, stacks: [{ top: 's1', x: 100, y: 20 }] };
 }
 
 function notInThisFake(what: string): never {

@@ -10,6 +10,7 @@ import type {
   ToolWindow,
 } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
@@ -31,8 +32,7 @@ const findEnglish = makeFindWords({ statistics: english, ...OTHER_PLUGINS });
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 function projectOf(blocks: Record<string, ProjectBlock>): Project {
-  const project = { format: 1, id: 'p1', title: '', created: '', modified: '', app: '' };
-  return { ...project, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 function renderOf(messages: SentMessage[], ending: Partial<HeadlessRender> = {}): HeadlessRender {

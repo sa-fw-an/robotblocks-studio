@@ -1,6 +1,7 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import type { Booking, HeadlessRender, Project } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { RenderedSound, SoundRenderService } from '../../sound/services';
 import type { StagePictureService } from '../../stage/services';
@@ -14,20 +15,7 @@ type OfflineRender = { bookings: readonly Booking[]; seconds: number; sampleRate
 type Filming = { bookings: readonly Booking[]; width: number; height: number };
 
 /** A project for exporters that never read it. */
-const ANY_PROJECT: Project = {
-  format: 1,
-  id: 'p_any',
-  title: 'Any',
-  created: '2026-11-02T00:00:00Z',
-  modified: '2026-11-02T00:00:00Z',
-  app: '0.1.0',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const ANY_PROJECT: Project = { ...EMPTY_PROJECT, title: 'Any' };
 
 /** 2.5 s of sound at 4 samples a second, so its pieces are easy to check. The left channel counts 1 to 10, the right 11 to 20. */
 const TEST_SOUND: RenderedSound = {
