@@ -103,6 +103,31 @@ function CloseQuestion({ store, findText, shown }: ToolFrameProps): ReactNode {
   );
 }
 
+function MoveQuestion(props: ToolFrameProps & { frame: Frame }): ReactNode {
+  const { frame, findText, shown } = props;
+  const title = findText(shown.definition.title);
+  return (
+    <DialogBox
+      role="alertdialog"
+      title={title}
+      confirm={{
+        words: findText(props.mode === 'docked' ? 'window.tools.undock' : 'window.tools.dock'),
+        press: () => {
+          frame.docking.answer(true);
+        },
+      }}
+      cancel={{
+        words: findText('storage.cancel'),
+        press: () => {
+          frame.docking.answer(false);
+        },
+      }}
+    >
+      <p>{fillWords(findText('window.tools.moveQuestion'), { tool: title })}</p>
+    </DialogBox>
+  );
+}
+
 function ToolBody(props: ToolFrameProps): ReactNode {
   const { findText, shown } = props;
   const View = shown.definition.view;
@@ -181,6 +206,7 @@ function FrameInside(props: ToolFrameProps & { frame: Frame; titleId: string }):
         />
       )}
       {shown.open.isAskingToClose && <CloseQuestion {...props} />}
+      {frame.docking.isAsking && <MoveQuestion {...props} />}
     </>
   );
 }
@@ -191,7 +217,12 @@ export function ToolFrame(props: ToolFrameProps): ReactNode {
   const { tool } = shown.open;
   const titleId = useId();
   const smallest = { width: shown.definition.minWidth, height: shown.definition.minHeight };
-  const frame = useToolFrame({ ...props, tool, smallest });
+  const frame = useToolFrame({
+    ...props,
+    tool,
+    smallest,
+    hasUnsavedWork: shown.open.hasUnsavedWork,
+  });
   return (
     <section
       ref={frame.setFrame}
