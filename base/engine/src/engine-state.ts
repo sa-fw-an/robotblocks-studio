@@ -12,6 +12,7 @@ import type {
   ThreadId,
 } from '@rbs/plugin-api';
 import { createRandom } from './random';
+import type { RandomSource } from './random';
 import type { Thread } from './thread';
 import type { Highlight } from './visual-queue';
 
@@ -53,7 +54,7 @@ export type EngineState = RunParts & {
   threads: Map<ThreadId, Thread>;
   nextThreadId: number;
   nextTurn: number;
-  random: () => number;
+  random: RandomSource;
   // How many more blocks may run: Infinity normally, 0 while paused, 1 for a step.
   blocksAllowed: number;
   // The run time of the thread that ran last.

@@ -11,6 +11,7 @@ export default defineBlock({
   // Semitones from the first pitch inside up to the second, less than 0 going down.
   run(ctx) {
     const { from, to, tuning } = firstTwoPitchesInside(ctx);
-    return (semitoneOf(to, tuning) ?? 0) - (semitoneOf(from, tuning) ?? 0);
+    const semitones = (semitoneOf(to.pitch, tuning) ?? 0) - (semitoneOf(from.pitch, tuning) ?? 0);
+    return semitones + to.partSemitones - from.partSemitones;
   },
 });

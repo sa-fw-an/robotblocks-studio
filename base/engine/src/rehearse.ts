@@ -18,6 +18,7 @@ function copyRun(state: EngineState, thread: Thread, plugin: string) {
     ...state,
     sharedMemory: copied.shared,
     threads,
+    random: state.random.copy(),
     program: { ...program, apply: () => undefined },
     bookings: [],
     blocksAllowed: Infinity,
@@ -39,6 +40,14 @@ function runWithoutWaiting<Result>(thread: Thread, running: MayPause<Result>): R
   throw new BlockFailure('neverEnds');
 }
 
+// Each plugin sets its own things aside, and gives back how to put them back.
+function setPluginsAside(state: EngineState): (() => void)[] {
+  return state.plugins.flatMap(({ name, contents }) => {
+    const putBack = contents.run?.rehearse?.(state.apiFor(name));
+    return putBack === undefined ? [] : [putBack];
+  });
+}
+
 /** Runs `act` to its end on a copy of this thread, then throws the copy away. Services record into it, as in a headless render. */
 export function rehearse<Result>(
   state: EngineState,
@@ -49,10 +58,14 @@ export function rehearse<Result>(
   const { quietState, quietThread } = copyRun(state, thread, plugin);
   const { renders } = state;
   const outer = renders.running;
+  const putBacks = setPluginsAside(state);
   renders.running = quietState;
   try {
     return runWithoutWaiting(quietThread, act(quietState, quietThread));
   } finally {
     renders.running = outer;
+    for (const putBack of putBacks) putBack();
+    // The blocks count for the real thread, so a loop that measures again and again still lets the page breathe.
+    thread.blocksSinceWait = quietThread.blocksSinceWait;
   }
 }

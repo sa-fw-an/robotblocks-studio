@@ -22,6 +22,9 @@ export type MeterStart = { place: Fraction; barsBefore: number; beatsBefore: num
  * and the semitones the Holders around that block raise its written pitch (null when not one even shift). */
 type SoundingPitch = { hz: number; text: string; block: BlockId; shift: number | null };
 
+/** A pitch as the pitch Holders around it move it, and the part of a semitone (like `transpose` 0.5) its name can't hold. */
+export type MeasuredPitch = { pitch: PitchValue; partSemitones: number };
+
 /** A note sounding now: each pitch as its nearest semitone above C0, the run time it started, and the pitches
  * this thread sounded just before it (none after a gap), so the Harmony row compares one chord with the one before. */
 export type Sounding = { semitones: number[]; since: number; before: number[] };
@@ -212,7 +215,7 @@ export type MusicThreadMemory = {
   // While blocks run only to be counted or measured, as in `note-count` or `measure-semitones-inside`.
   isCounting: boolean;
   // While `measure-semitones-inside` or `measure-scalar-inside` runs its mouth, each pitch inside is written down here.
-  measuredPitches: PitchValue[] | null;
+  measuredPitches: MeasuredPitch[] | null;
   // Notes inside a `tie` wait here, so pitches the notes share can be held before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
