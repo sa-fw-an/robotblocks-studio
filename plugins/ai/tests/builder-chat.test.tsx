@@ -152,6 +152,19 @@ test('blocks changed while the AI worked are left alone', async () => {
   expect(record.code.puts).toEqual([]);
 });
 
+test('a project opened while the AI worked keeps its title', async () => {
+  const record = await showBuilder();
+  vi.stubGlobal('fetch', () => {
+    record.openAnother();
+    return Promise.resolve(Response.json({ ...DONE, title: 'Rain' }));
+  });
+
+  await wish('Call this Rain');
+  await screen.findByText(/changed/);
+
+  expect(record.actions).toEqual([]);
+});
+
 test('when another mode can’t do it, one button sends the same words to the Builder', async () => {
   const fetchFake = serverAnswersInTurn([
     { answer: 'The Builder can do that.', needsBuilder: true },
