@@ -5,7 +5,7 @@ import { afterEach, expect, test } from 'vitest';
 import type { Project } from '@rbs/plugin-api';
 import { HiddenProblemNotice } from '../src/editor/hidden-problem';
 import { makeToyProject } from './editor-test-base';
-import { descriptionOf, findBlock, mountEditor } from './editor-mount';
+import { descriptionOf, findBlock, mountEditor, settle } from './editor-mount';
 
 afterEach(cleanup);
 
@@ -31,14 +31,6 @@ function makeProject(collapsed: string[] = []): Project {
     if (block !== undefined) block.collapsed = true;
   }
   return project;
-}
-
-// The project tells the workspace about a change a moment after it happens.
-async function settle(): Promise<void> {
-  await act(async () => {
-    await Promise.resolve();
-    await Promise.resolve();
-  });
 }
 
 function drawnNames(): string[] {

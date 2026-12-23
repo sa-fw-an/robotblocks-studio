@@ -2,15 +2,13 @@
 import { cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import type { FileOpener } from '@rbs/plugin-api';
-import { makeEmptyProject, writeSaveFile } from '@rbs/program';
 import { showWindow } from './window-setup';
+import { makeSaveFile } from './window-fakes';
 
 afterEach(cleanup);
 
 function makeProjectFile(title: string): File {
-  const project = makeEmptyProject({ id: 'p_rain', title, now: '', appVersion: '0.1.0' });
-  const bytes = writeSaveFile({ projectText: JSON.stringify(project), assetFiles: new Map() });
-  return new File([new Uint8Array(bytes)], `${title}.rbs`);
+  return new File([makeSaveFile(title)], `${title}.rbs`);
 }
 
 function theWindow(): Element {

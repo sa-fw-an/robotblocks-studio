@@ -1,6 +1,6 @@
 import type { PlainObject, PlainValue, Project, RunState, SentMessage } from '@rbs/plugin-api';
-import { makeEmptyProject } from '@rbs/program';
-import { vi } from 'vitest';
+import { makeEmptyProject, writeSaveFile } from '@rbs/program';
+import { onTestFinished, vi } from 'vitest';
 import type { AppStorage, SaveState } from '../src/index';
 import type { RunEngine } from '../src/window/run-source';
 
@@ -11,6 +11,45 @@ export function fakePhoneScreen(): void {
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
   }));
+}
+
+/** A text field beside the window, so keys pressed in it are typing. It goes away after the test. */
+export function addTextField(): HTMLInputElement {
+  const field = document.createElement('input');
+  document.body.append(field);
+  onTestFinished(() => {
+    field.remove();
+  });
+  return field;
+}
+
+/** Pretends the browser matches only the media queries listed. Undo with `vi.unstubAllGlobals`. */
+export function matchOnly(matchingQueries: string[]): void {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: matchingQueries.includes(query),
+    addEventListener: () => undefined,
+    removeEventListener: () => undefined,
+  }));
+}
+
+/** Catches downloads, which go through a link the browser clicks, and keeps their file names. Undo with `vi.restoreAllMocks`. */
+export function catchDownloads(): string[] {
+  const names: string[] = [];
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
+  vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    names.push(this.download);
+  });
+  return names;
+}
+
+/** The bytes of a `.rbs` file holding an empty project with this title. */
+export function makeSaveFile(title: string): Uint8Array<ArrayBuffer> {
+  const project = makeEmptyProject({ id: 'p_rain', title, now: '', appVersion: '0.1.0' });
+  const bytes = writeSaveFile({ projectText: JSON.stringify(project), assetFiles: new Map() });
+  return new Uint8Array(bytes);
 }
 
 /** The base's messages without the Kernel: `on` to listen, `send` to deliver at once. */

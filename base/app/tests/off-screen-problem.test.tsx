@@ -4,7 +4,7 @@ import { afterEach, expect, test } from 'vitest';
 import type { Project } from '@rbs/plugin-api';
 import { HiddenProblemNotice } from '../src/editor/hidden-problem';
 import { makeToyProject } from './editor-test-base';
-import { mountEditor } from './editor-mount';
+import { mountEditor, settle } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
 
 afterEach(cleanup);
@@ -39,14 +39,6 @@ async function mountWithNotice(project: Project): Promise<MountedEditor> {
 function fail(mounted: MountedEditor, block: string): void {
   act(() => {
     mounted.run.send('run.blockFailed', { block, code: 'pluginBug', params: {} });
-  });
-}
-
-// The project tells the workspace about a change a moment after it happens.
-async function settle(): Promise<void> {
-  await act(async () => {
-    await Promise.resolve();
-    await Promise.resolve();
   });
 }
 

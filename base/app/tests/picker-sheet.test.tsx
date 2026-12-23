@@ -2,20 +2,12 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { PickerPanel } from '../src/pickers/picker-panel';
-import { fakePhoneScreen } from './window-fakes';
+import { fakePhoneScreen, matchOnly } from './window-fakes';
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
-
-function matchOnly(matchingQueries: string[]): void {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: matchingQueries.includes(query),
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }));
-}
 
 function showPanel(onTapAway: () => void = () => {}): HTMLElement {
   const slotBox = { left: 100, top: 100, width: 40, height: 30 };
