@@ -121,7 +121,9 @@
     "duplicate": "Embokõi",
     "offer": "Eikuave’ẽ che moambue…",
     "download": "Emboguejy",
-    "pictureAlt": "Ñehechaukaha “{message}”-pe"
+    "pictureAlt": "Ñehechaukaha “{message}”-pe",
+    "edit": "Emoambue mba’emimi…",
+    "delete": "Embogue Planeta-gui…"
   },
   "offers": {
     "title": "Moambue ojeikuave’ẽva ndéve",
@@ -150,6 +152,11 @@
     "addTag": "Embojoapy",
     "tagsNote": "{count} etiqueta peve.",
     "confirm": "Emoherakuã",
+    "cancel": "Heja"
+  },
+  "detailsDialog": {
+    "title": "Emoambue mba’emimi",
+    "confirm": "Eñongatu",
     "cancel": "Heja"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "¿Eipeʼa ko tembiapo?",
     "body": "“{message}” ndohói gueteri Planeta-pe. Opaite iñarapaʼũ ohaʼarõva ko kundahárape ojepeʼáta avei, ha ndojevymoʼãi. Pe tembiapo reipeʼavaʼekue opyta oĩháicha.",
     "confirm": "Peʼa",
+    "cancel": "Toĩnte"
+  },
+  "deleteProjectDialog": {
+    "title": "¿Embogue ko tembiapo Planeta-gui?",
+    "body": "“{title}” ha opaite momento eñongatuva’ekue ogue Planeta-gui tapiaite g̃uarã, ha ijoaju ndoikovéima. Ambuekuéra remix opyta. Ko mba’e’okápe oĩva kopia opyta avei. Umi momento oha'arõva oñemondo haguã ogue avei.",
+    "confirm": "Embogue",
     "cancel": "Toĩnte"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Resẽma.",
     "claimed": "Proyecto ohasáva ko navegador-gui ne mba’etépe: {count}.",
     "passwordChanged": "Oñemoambue ñe’ẽñemi.",
-    "accountDeleted": "Oñembogue ne mba’ete."
+    "accountDeleted": "Oñembogue ne mba’ete.",
+    "detailsSaved": "Mba’emimi oñeñongatúma.",
+    "deleted": "Oñembogue Planeta-gui."
   },
   "problems": {
     "off": "Ko servidor omba’apo Planeta’ỹre.",

@@ -24,18 +24,23 @@ async function removeDraft(parts: TaskParts, target: MyProject, id: string): Pro
   return 'done.removed';
 }
 
+/** Stops tracking a project, and drops its moments that wait to go to Planet. */
+export async function forgetProject({ planet }: TaskParts, repoName: string): Promise<void> {
+  const storage = await planet.openDrafts();
+  for (const draft of await storage.list()) {
+    if (draft.repoName === repoName) await storage.remove(draft.id);
+  }
+  planet.remember((memory) => ({
+    ...memory,
+    mine: memory.mine.filter((mine) => mine.repoName !== repoName),
+  }));
+}
+
 async function removeWaiting(parts: TaskParts, { repoName }: MyProject): Promise<string> {
   // Once made on Planet, the project has its new repo's name.
   const isStillWaiting = parts.planet.readMemory().mine.some((mine) => mine.repoName === repoName);
   if (!isStillWaiting) return ON_ITS_WAY;
-  const storage = await parts.planet.openDrafts();
-  for (const draft of await storage.list()) {
-    if (draft.repoName === repoName) await storage.remove(draft.id);
-  }
-  parts.planet.remember((memory) => ({
-    ...memory,
-    mine: memory.mine.filter((mine) => mine.repoName !== repoName),
-  }));
+  await forgetProject(parts, repoName);
   return 'done.removed';
 }
 

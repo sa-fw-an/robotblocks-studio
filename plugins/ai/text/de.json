@@ -69,7 +69,7 @@
   "builder": {
     "log": "Dein Chat mit dem Baumeister",
     "wish": "Sag, was ich tun soll, und ich mache es",
-    "example": "Leere meinen Arbeitsplatz und mach ein fröhliches Lied",
+    "example": "Mach ein fröhliches Lied",
     "intro": "Sag, was du willst, und ich mache es in deinem Projekt.",
     "note": "Rückgängig nimmt jede Änderung an deinen Blöcken zurück.",
     "done": "Fertig.",

@@ -121,7 +121,9 @@
     "duplicate": "복제",
     "offer": "내 변경 제안하기…",
     "download": "다운로드",
-    "pictureAlt": "“{message}” 때의 무대"
+    "pictureAlt": "“{message}” 때의 무대",
+    "edit": "정보 수정하기…",
+    "delete": "플래닛에서 삭제하기…"
   },
   "offers": {
     "title": "나에게 제안된 변경",
@@ -150,6 +152,11 @@
     "addTag": "추가",
     "tagsNote": "태그는 {count}개까지예요.",
     "confirm": "공유",
+    "cancel": "취소"
+  },
+  "detailsDialog": {
+    "title": "정보 수정하기",
+    "confirm": "저장",
     "cancel": "취소"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "이 프로젝트를 지울까요?",
     "body": "“{message}”은(는) 아직 플래닛에 올라가지 않았습니다. 이 브라우저에서 기다리는 모든 순간도 함께 지워지며 되돌릴 수 없습니다. 열려 있는 프로젝트는 그대로 있습니다.",
     "confirm": "지우기",
+    "cancel": "그대로 두기"
+  },
+  "deleteProjectDialog": {
+    "title": "이 프로젝트를 플래닛에서 삭제할까요?",
+    "body": "“{title}”과(와) 저장한 모든 순간이 플래닛에서 영원히 사라지고, 링크도 더 이상 열리지 않아요. 다른 사람이 만든 리믹스는 남아요. 이 기기에 있는 사본도 남아요. 아직 보내지 못한 순간도 사라져요.",
+    "confirm": "삭제",
     "cancel": "그대로 두기"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "로그아웃했어요.",
     "claimed": "이 브라우저에서 내 계정으로 옮긴 프로젝트: {count}개.",
     "passwordChanged": "비밀번호를 바꿨어요.",
-    "accountDeleted": "계정을 삭제했어요."
+    "accountDeleted": "계정을 삭제했어요.",
+    "detailsSaved": "정보를 저장했어요.",
+    "deleted": "플래닛에서 삭제했어요."
   },
   "problems": {
     "off": "이 서버는 플래닛 없이 실행 중이에요.",

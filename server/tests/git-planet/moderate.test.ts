@@ -27,7 +27,7 @@ test('whoever runs the server sees a report, and can delete the project for good
   clearReports();
 
   expect(existsSync(join(folder, 'repos', 'local', 'rude-song'))).toBe(false);
-  expect((await send(address, 'GET', '/getProjectData?repoName=rude-song')).status).toBe(500);
+  expect((await send(address, 'GET', '/getProjectData?repoName=rude-song')).status).toBe(404);
   expect(listNames()).not.toContain('rude-song');
   expect(listReports()).toEqual([]);
 });

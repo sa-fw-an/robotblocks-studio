@@ -121,7 +121,9 @@
     "duplicate": "Nüsxəsini yarat",
     "offer": "Dəyişikliklərimi təklif et…",
     "download": "Endir",
-    "pictureAlt": "“{message}” anında səhnə"
+    "pictureAlt": "“{message}” anında səhnə",
+    "edit": "Təfərrüatları dəyiş…",
+    "delete": "Planetdən sil…"
   },
   "offers": {
     "title": "Sənə təklif olunan dəyişikliklər",
@@ -150,6 +152,11 @@
     "addTag": "Əlavə et",
     "tagsNote": "Ən çox {count} teq.",
     "confirm": "Paylaş",
+    "cancel": "Ləğv et"
+  },
+  "detailsDialog": {
+    "title": "Təfərrüatları dəyiş",
+    "confirm": "Yadda saxla",
     "cancel": "Ləğv et"
   },
   "picture": {
@@ -189,6 +196,12 @@
   "removeProjectDialog": {
     "title": "Bu layihə silinsin?",
     "body": "“{message}” hələ Planet-ə getməyib. Onun bu brauzerdə gözləyən bütün anları da silinir və geri qayıtmır. Açıq layihən olduğu kimi qalır.",
+    "confirm": "Sil",
+    "cancel": "Saxla"
+  },
+  "deleteProjectDialog": {
+    "title": "Bu layihə Planetdən silinsin?",
+    "body": "“{title}” və onun bütün saxlanmış anları Planetdən həmişəlik silinir, keçidi işləmir. Başqalarının etdiyi remikslər qalır. Bu cihazdakı nüsxə də qalır. Göndərilməyi gözləyən anlar da silinir.",
     "confirm": "Sil",
     "cancel": "Saxla"
   },
@@ -257,7 +270,9 @@
     "signedOut": "Çıxış etdin.",
     "claimed": "Bu brauzerdən hesabına keçən layihələr: {count}.",
     "passwordChanged": "Parol dəyişdi.",
-    "accountDeleted": "Hesabın silindi."
+    "accountDeleted": "Hesabın silindi.",
+    "detailsSaved": "Təfərrüatlar saxlandı.",
+    "deleted": "Planetdən silindi."
   },
   "problems": {
     "off": "Bu server Planetsiz işləyir.",

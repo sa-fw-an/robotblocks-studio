@@ -121,7 +121,9 @@
     "duplicate": "複製する",
     "offer": "自分の変更をていあんする…",
     "download": "ダウンロード",
-    "pictureAlt": "「{message}」のときのステージ"
+    "pictureAlt": "「{message}」のときのステージ",
+    "edit": "詳細を編集…",
+    "delete": "プラネットから削除…"
   },
   "offers": {
     "title": "あなたへの変更のていあん",
@@ -150,6 +152,11 @@
     "addTag": "追加",
     "tagsNote": "タグは {count} 個まで。",
     "confirm": "公開する",
+    "cancel": "キャンセル"
+  },
+  "detailsDialog": {
+    "title": "詳細を編集",
+    "confirm": "保存",
     "cancel": "キャンセル"
   },
   "picture": {
@@ -189,6 +196,12 @@
   "removeProjectDialog": {
     "title": "このプロジェクトを削除しますか？",
     "body": "「{message}」はまだプラネットに届いていません。このブラウザーで待っている記録もすべて削除され、元に戻せません。開いているプロジェクトはそのままです。",
+    "confirm": "削除",
+    "cancel": "残す"
+  },
+  "deleteProjectDialog": {
+    "title": "このプロジェクトをプラネットから削除しますか？",
+    "body": "「{title}」と保存したすべての記録がプラネットから完全に消え、リンクも使えなくなります。ほかの人のリミックスは残ります。この端末にあるコピーも残ります。まだ送信されていない記録も消えます。",
     "confirm": "削除",
     "cancel": "残す"
   },
@@ -257,7 +270,9 @@
     "signedOut": "サインアウトしました。",
     "claimed": "このブラウザーからアカウントに移ったプロジェクト：{count}。",
     "passwordChanged": "パスワードを変更しました。",
-    "accountDeleted": "アカウントを削除しました。"
+    "accountDeleted": "アカウントを削除しました。",
+    "detailsSaved": "詳細を保存しました。",
+    "deleted": "プラネットから削除しました。"
   },
   "problems": {
     "off": "このサーバーはプラネットなしで動いています。",

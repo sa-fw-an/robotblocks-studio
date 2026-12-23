@@ -121,7 +121,9 @@
     "duplicate": "Megharịa",
     "offer": "Nye mgbanwe m…",
     "download": "Budata",
-    "pictureAlt": "Ogbo na “{message}”"
+    "pictureAlt": "Ogbo na “{message}”",
+    "edit": "Dezie nkọwa…",
+    "delete": "Hichapụ na Planet…"
   },
   "offers": {
     "title": "Mgbanwe e nyere gị",
@@ -150,6 +152,11 @@
     "addTag": "Tinye",
     "tagsNote": "Mkpado ruo {count}.",
     "confirm": "Kesaa",
+    "cancel": "Kagbuo"
+  },
+  "detailsDialog": {
+    "title": "Dezie nkọwa",
+    "confirm": "Chekwaa",
     "cancel": "Kagbuo"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "Wepụ ọrụ a?",
     "body": "“{message}” erutebeghị na Planet. A ga-ewepụkwa oge ya niile na-eche na ihe nchọgharị a, ha agaghị alọta. Ọrụ i meghere ga-adị ka ọ dị.",
     "confirm": "Wepụ",
+    "cancel": "Debe ya"
+  },
+  "deleteProjectDialog": {
+    "title": "Hichapụ ọrụ a na Planet?",
+    "body": "“{title}” na oge ya niile echekwara ga-apụ na Planet kpamkpam, njikọ ya agaghịkwa arụ ọrụ. Remix ndị ọzọ mere ga-anọgide. Nke dị na ngwaọrụ a ga-anọgidekwa. A ga-ehichapụkwa oge ndị ka na-eche izipu.",
+    "confirm": "Hichapụ",
     "cancel": "Debe ya"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Ị pụọla.",
     "claimed": "Ọrụ si na ihe nchọgharị a banye n'akaụntụ gị: {count}.",
     "passwordChanged": "Agbanweela okwuntughe.",
-    "accountDeleted": "Ehichapụla akaụntụ gị."
+    "accountDeleted": "Ehichapụla akaụntụ gị.",
+    "detailsSaved": "Echekwala nkọwa.",
+    "deleted": "Ehichapụla na Planet."
   },
   "problems": {
     "off": "Sava a na-arụ ọrụ na-enweghị Planet.",
