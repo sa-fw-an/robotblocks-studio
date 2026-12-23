@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { EditStep } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { hideOrShowBlocks } from '../src/index';
+import { deleteBlocks } from '../src/editor/block-actions';
 import { showBlock } from '../src/editor/show-block';
 import { HiddenProblemNotice } from '../src/editor/hidden-problem';
 import { makeToyProject } from './editor-test-base';
@@ -113,4 +114,25 @@ test('a block that fails while hidden shows in the status bar, and Show me bring
   fireEvent.click(screen.getByRole('button', { name: 'Show me' }));
 
   expect(isHiding(mounted)).toBe(false);
+});
+
+test('deleting a failed block, or opening another project, takes its problem away', async () => {
+  const mounted = await mountHidden();
+  const failBlock = () => {
+    mounted.run.send('run.blockFailed', { block: 'a', code: 'pluginBug', params: {} });
+  };
+  act(failBlock);
+
+  await act(async () => {
+    deleteBlocks(mounted.editor, 'a', true);
+    await Promise.resolve();
+  });
+  expect(mounted.editor.feedback.store.getState().failures).toEqual({});
+
+  act(failBlock);
+  await act(async () => {
+    mounted.program.open(mounted.program.save());
+    await Promise.resolve();
+  });
+  expect(mounted.editor.feedback.store.getState().failures).toEqual({});
 });
