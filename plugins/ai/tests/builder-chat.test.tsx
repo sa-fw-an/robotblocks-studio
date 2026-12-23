@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { sentBody, serverAnswersInTurn } from './fake-server';
+import { sentBody, serverAnswersInTurn, serverStaysSilent } from './fake-server';
 import { showAsk } from './show-tool';
 import type { AskOptions } from './show-tool';
 import { MELODY } from './test-project';
@@ -108,7 +108,7 @@ test('the Builder uses the app itself, like opening a tool, and takes the last c
   const record = await showBuilder();
 
   await wish('Undo that and open the phrase maker');
-  await screen.findByText('Open Phrase maker');
+  await screen.findByText('Done: Open Phrase maker');
 
   expect(record.actions).toEqual(['undo', 'tool.phrase-maker.grid']);
 });
@@ -139,7 +139,24 @@ test('when another mode can’t do it, one button sends the same words to the Bu
   await screen.findByText('Cleared the workspace');
 
   expect(record.edits).toEqual(['ai.edits.clear']);
+  expect(document.activeElement).not.toBe(document.body);
   expect(sentBody(fetchFake, 1)).toMatchObject({
     messages: [{ role: 'learner', text: 'Clear my space' }],
   });
+});
+
+test('a wish sent on while the Builder works waits in its box, so only one job runs', async () => {
+  const fetchFake = serverStaysSilent();
+  await showBuilder();
+  await wish('Make a song');
+  pickMode('Tune maker');
+  fetchFake.mockResolvedValueOnce(
+    Response.json({ answer: 'Ask the Builder.', needsBuilder: true }),
+  );
+  await wish('Clear my space');
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Let the Builder do it' }));
+
+  expect(screen.getByRole('textbox')).toHaveProperty('value', 'Clear my space');
+  expect(fetchFake).toHaveBeenCalledTimes(2);
 });

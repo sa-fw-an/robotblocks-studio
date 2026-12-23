@@ -126,6 +126,7 @@ function actionsOf<Message extends SavedMessage>(
  * so switching back finds it as it was. A tool block opens Ask in its own mode. */
 export function AskView({ api, toolWindow }: ToolProps): ReactNode {
   const [mode, setMode] = useState(() => modeOpenedFrom(api.program.read(), toolWindow.openedFrom));
+  const [isSentOn, setIsSentOn] = useState(false);
   const check = useAiCheck(api);
   const helper = useChat<AssistantMessage>();
   const builder = useBuilderChat(api);
@@ -140,16 +141,23 @@ export function AskView({ api, toolWindow }: ToolProps): ReactNode {
   // The learner's own words go to the Builder, as if typed there.
   const sendToBuilder = (text: string) => {
     setMode('builder');
-    builder.send(text);
+    setIsSentOn(true);
+    builder.sendOn(text);
+  };
+  const pickMode = (picked: AskMode) => {
+    setMode(picked);
+    setIsSentOn(false);
   };
   return (
     <div className="ai-ask">
       <FirstNotice api={api} />
-      <AskBar api={api} mode={mode} onMode={setMode} chat={chats[mode]} />
+      <AskBar api={api} mode={mode} onMode={pickMode} chat={chats[mode]} />
       {mode === 'helper' && (
         <HelperChat api={api} check={check} chat={helper} sendToBuilder={sendToBuilder} />
       )}
-      {mode === 'builder' && <BuilderChat api={api} check={check} talk={builder} />}
+      {mode === 'builder' && (
+        <BuilderChat api={api} check={check} talk={builder} needsFocus={isSentOn} />
+      )}
       {mode === 'tune' && (
         <TuneChat api={api} check={check} chat={tune} sendToBuilder={sendToBuilder} />
       )}

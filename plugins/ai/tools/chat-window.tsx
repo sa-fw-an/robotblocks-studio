@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ReactNode, RefObject } from 'react';
 import type { PluginApi, ToolAction } from '@rbs/plugin-api';
 import { blocksNamed } from '../block-links';
@@ -11,8 +11,8 @@ import { UnansweredCard } from './unanswered-card';
 import type { AiCheck } from './use-ai-check';
 import type { useChat } from './use-chat';
 
-/** The words one mode's chat shows: the log's name, and the box's label and example. */
-export type ChatWords = { log: string; input: string; example: string };
+/** The words one mode's chat shows: the log's name, the box's label and example, and the mode's own line about undo, if any. */
+export type ChatWords = { log: string; input: string; example: string; note?: string };
 
 type ChatWindowProps<Message extends ShownMessage> = {
   api: PluginApi;
@@ -35,6 +35,8 @@ type ChatWindowProps<Message extends ShownMessage> = {
   isInputOff?: boolean;
   // What the AI is doing now, like fixing a problem, when the mode knows.
   workingWords?: string;
+  // Moves the focus to the chat when it opens, as the button that opened it is gone.
+  needsFocus?: boolean;
 };
 
 // The one line a screen reader hears change: the server check, or what Ask just did.
@@ -108,9 +110,14 @@ function ChatFoot<Message extends ShownMessage>(props: ChatFootProps<Message>): 
         onSend={props.onSend}
         onStop={chat.stop}
       />
-      <p className="ai-note">{find('chat.note')}</p>
+      <p className="ai-note">{props.words.note ?? find('chat.note')}</p>
     </div>
   );
+}
+
+// New work, like fixing a problem, starts the card and its later words from the beginning.
+function WorkingCard({ api, words }: { api: PluginApi; words: string | undefined }): ReactNode {
+  return <ThinkingCard key={words} find={(key) => api.text.find(key)} words={words} />;
 }
 
 type ChatMessagesProps<Message extends ShownMessage> = ChatWindowProps<Message> & {
@@ -133,9 +140,7 @@ function ChatMessages<Message extends ShownMessage>(props: ChatMessagesProps<Mes
         linkBlocks={(words) => blockLink(api, words)}
         linkTip={api.text.find('chat.showBlocks')}
       >
-        {chat.state.kind === 'thinking' && (
-          <ThinkingCard find={(key) => api.text.find(key)} words={props.workingWords} />
-        )}
+        {chat.state.kind === 'thinking' && <WorkingCard api={api} words={props.workingWords} />}
         <UnansweredCard
           api={api}
           state={chat.state}
@@ -164,10 +169,13 @@ function ChatMessages<Message extends ShownMessage>(props: ChatMessagesProps<Mes
 export function ChatWindow<Message extends ShownMessage>(
   props: ChatWindowProps<Message>,
 ): ReactNode {
-  const { chat } = props;
+  const { chat, needsFocus = false } = props;
   const scroll = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   const isOff = props.check.kind !== 'on' || chat.state.kind === 'thinking';
+  useEffect(() => {
+    if (needsFocus) scroll.current?.focus();
+  }, [needsFocus]);
   return (
     <div className="ai-chat">
       {props.tools}

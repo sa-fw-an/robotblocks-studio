@@ -25,10 +25,21 @@ export function useBuilderChat(api: PluginApi) {
       return askBuilder(api, { messages, stop, onFixing });
     });
   };
-  return { chat, send, isFixing };
+  // A wish from another mode. While the Builder works, it waits in the box.
+  const sendOn = (text: string) => {
+    if (chat.state.kind === 'thinking') chat.setDraft(text);
+    else send(text);
+  };
+  return { chat, send, sendOn, isFixing };
 }
 
-type BuilderChatProps = { api: PluginApi; check: AiCheck; talk: ReturnType<typeof useBuilderChat> };
+type BuilderChatProps = {
+  api: PluginApi;
+  check: AiCheck;
+  talk: ReturnType<typeof useBuilderChat>;
+  // Another mode sent the learner here with a button that is gone now.
+  needsFocus: boolean;
+};
 
 // What the app did, a line each, then the program as text for anyone who wants to read it.
 function BuilderMade({ api, message }: { api: PluginApi; message: BuilderMessage }): ReactNode {
@@ -42,9 +53,7 @@ function BuilderMade({ api, message }: { api: PluginApi; message: BuilderMessage
           {steps.map((step) => (
             <li key={step.words} className="ai-done" data-done={step.isDone}>
               <Icon name={step.isDone ? 'check' : 'close'} />
-              {step.isDone
-                ? step.words
-                : find('builder.notDone').replace('{step}', () => step.words)}
+              {step.words}
             </li>
           ))}
         </ul>
@@ -66,11 +75,12 @@ function builderWords(api: PluginApi): ChatWords {
     log: api.text.find('builder.log'),
     input: api.text.find('builder.wish'),
     example: api.text.find('builder.example'),
+    note: api.text.find('builder.note'),
   };
 }
 
 /** Ask's Builder: say what you want, and it does it in the project itself: clears, makes, changes, tries, fixes and plays. */
-export function BuilderChat({ api, check, talk }: BuilderChatProps): ReactNode {
+export function BuilderChat({ api, check, talk, needsFocus }: BuilderChatProps): ReactNode {
   const { chat, send, isFixing } = talk;
   // The starters suit the project, which the Builder itself changes.
   useRedrawOnProjectChange(api);
@@ -80,6 +90,7 @@ export function BuilderChat({ api, check, talk }: BuilderChatProps): ReactNode {
       check={check}
       chat={chat}
       words={builderWords(api)}
+      needsFocus={needsFocus}
       speakers={{ learner: api.text.find('chat.you'), ai: api.text.find('chat.ai') }}
       starters={sendingStarters(api, 'builder', builderStarterNames(api.program.read()), send)}
       workingWords={isFixing ? api.text.find('builder.fixing') : undefined}
