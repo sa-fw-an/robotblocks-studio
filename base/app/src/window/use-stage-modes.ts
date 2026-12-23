@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { StageCardMemory, StageMode } from './stage-card-place';
 
@@ -12,18 +12,20 @@ export function useStageModes(
   memory: StageCardMemory,
   remember: (next: StageCardMemory) => void,
 ) {
-  const [focusButton, setFocusButton] = useState<StageButton | undefined>(undefined);
+  // Set by a button press and used up once, so a later change by key leaves the focus where it is.
+  const buttonToFocus = useRef<StageButton | undefined>(undefined);
 
   useEffect(() => {
-    if (focusButton === undefined) return;
-    card?.querySelector<HTMLElement>(`[data-card-button="${focusButton}"]`)?.focus();
-  }, [card, memory.mode, focusButton]);
+    const button = buttonToFocus.current;
+    if (button === undefined) return;
+    buttonToFocus.current = undefined;
+    card?.querySelector<HTMLElement>(`[data-card-button="${button}"]`)?.focus();
+  }, [card, memory.mode]);
 
   function changeMode(mode: StageMode): void {
+    if (mode === 'full') buttonToFocus.current = 'back';
+    else if (memory.mode === 'full') buttonToFocus.current = 'maximize';
     remember({ ...memory, mode });
-    if (mode === 'full') setFocusButton('back');
-    else if (memory.mode === 'full') setFocusButton('maximize');
-    else setFocusButton(undefined);
   }
 
   // Esc leaves full screen before it does anything else, like stopping the program.
