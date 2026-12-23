@@ -124,7 +124,8 @@
     "none": "还没有人提供修改。",
     "by": "来自 {maker}，{when}",
     "open": "打开",
-    "close": "拒绝"
+    "close": "拒绝",
+    "fromRemix": "来自改编作品的修改"
   },
   "trackDialog": {
     "title": "跟踪我的项目",

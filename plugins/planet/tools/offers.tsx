@@ -5,6 +5,7 @@ import type { Offer } from '../read-versions';
 import { fetchOffers } from '../version-calls';
 import { ActionButtons } from './action-buttons';
 import type { Action } from './action-buttons';
+import { offerName } from './offer-tasks';
 import { sayWhen } from './relative-time';
 import type { Planet } from './use-planet';
 
@@ -25,10 +26,18 @@ function useOffers(planet: Planet, repoName: string): Offer[] {
   return offers;
 }
 
+// Who offered it and when, or only when while the maker is unknown.
+function sayFrom(planet: Planet, offer: Offer): string {
+  const when = sayWhen(planet.api, offer.created);
+  if (offer.maker === '') return when;
+  return planet.api.text.find('offers.by').replace('{maker}', offer.maker).replace('{when}', when);
+}
+
 type OfferProps = { planet: Planet; target: MyProject; offer: Offer };
 
 function OfferRow({ planet, target, offer }: OfferProps): ReactNode {
   const find = (key: string) => planet.api.text.find(`offers.${key}`);
+  const name = offerName(planet.api, offer);
   const open: Action = {
     words: find('open'),
     look: 'is-small',
@@ -46,16 +55,12 @@ function OfferRow({ planet, target, offer }: OfferProps): ReactNode {
   return (
     <li>
       <div>
-        <strong>{offer.title}</strong>
-        <span className="planet-quiet">
-          {find('by')
-            .replace('{maker}', offer.maker)
-            .replace('{when}', sayWhen(planet.api, offer.created))}
-        </span>
+        <strong>{name}</strong>
+        <span className="planet-quiet">{sayFrom(planet, offer)}</span>
       </div>
       <ActionButtons
         className="planet-moment-actions"
-        label={offer.title}
+        label={name}
         actions={[open, close]}
         isBusy={planet.isBusy}
       />

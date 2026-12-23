@@ -124,7 +124,8 @@
     "none": "No one has offered changes yet.",
     "by": "From {maker}, {when}",
     "open": "Open",
-    "close": "Turn down"
+    "close": "Turn down",
+    "fromRemix": "Changes from a remix"
   },
   "trackDialog": {
     "title": "Track my project",

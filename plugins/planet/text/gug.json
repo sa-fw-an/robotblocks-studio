@@ -124,7 +124,8 @@
     "none": "Avave ndoikuave’ẽi gueteri moambue.",
     "by": "{maker}-gui, {when}",
     "open": "Embojuruja",
-    "close": "Emboyke"
+    "close": "Emboyke",
+    "fromRemix": "Moambue peteĩ remix-gui"
   },
   "trackDialog": {
     "title": "Ehapykueho che proyecto",

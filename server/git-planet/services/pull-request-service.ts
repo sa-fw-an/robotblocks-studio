@@ -23,6 +23,9 @@ async function makeBranchFromMain(host: GitHost, baseRepo: string): Promise<stri
   return newBranch;
 }
 
+/** What an offer's text says before the name of the fork it comes from. */
+export const OFFER_FROM = 'Automated PR to update projectData.json from fork ';
+
 /** A fork's changed save, and the caller group of who sends it. */
 type ForkOffer = { forkRepo: string; updatedProjectData: string; caller: string };
 
@@ -47,7 +50,7 @@ export async function createPRFromFork({ forkRepo, updatedProjectData, caller }:
       title: 'Update projectData.json from fork',
       head: newBranch,
       base: 'main',
-      body: `Automated PR to update projectData.json from fork ${forkRepo}`,
+      body: `${OFFER_FROM}${forkRepo}`,
       bytes: save.length,
     });
   });

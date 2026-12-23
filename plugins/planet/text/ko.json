@@ -124,7 +124,8 @@
     "none": "아직 아무도 변경을 제안하지 않았어요.",
     "by": "{maker} 님, {when}",
     "open": "열기",
-    "close": "거절하기"
+    "close": "거절하기",
+    "fromRemix": "리믹스에서 온 변경"
   },
   "trackDialog": {
     "title": "내 프로젝트 기록하기",

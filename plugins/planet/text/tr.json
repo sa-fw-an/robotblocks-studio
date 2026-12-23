@@ -124,7 +124,8 @@
     "none": "Henüz kimse değişiklik önermedi.",
     "by": "{maker} tarafından, {when}",
     "open": "Aç",
-    "close": "Reddet"
+    "close": "Reddet",
+    "fromRemix": "Bir remiksten değişiklikler"
   },
   "trackDialog": {
     "title": "Projemi takip et",

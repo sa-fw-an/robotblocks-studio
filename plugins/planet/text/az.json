@@ -124,7 +124,8 @@
     "none": "Hələ heç kim dəyişiklik təklif etməyib.",
     "by": "{maker} göndərib, {when}",
     "open": "Aç",
-    "close": "Rədd et"
+    "close": "Rədd et",
+    "fromRemix": "Remiksdən dəyişikliklər"
   },
   "trackDialog": {
     "title": "Layihəmi izlə",

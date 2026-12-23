@@ -124,7 +124,8 @@
     "none": "Ọ dịbeghị onye nyere mgbanwe.",
     "by": "Site n'aka {maker}, {when}",
     "open": "Mepee",
-    "close": "Jụ"
+    "close": "Jụ",
+    "fromRemix": "Mgbanwe sitere na remix"
   },
   "trackDialog": {
     "title": "Soro ọrụ m",

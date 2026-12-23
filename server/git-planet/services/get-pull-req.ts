@@ -1,4 +1,7 @@
 import { getGitHost } from '../lib/choose-git-host.ts';
+import { UNNAMED_FORK } from './fork-repo.ts';
+import { OFFER_FROM } from './pull-request-service.ts';
+import { getDb, textOf } from '../lib/db.ts';
 import type { GitHost, PullRequest } from '../lib/git-host.ts';
 
 // Many big saves in one answer would fill the server's memory.
@@ -22,15 +25,26 @@ function parseSave(json: string): unknown {
   }
 }
 
-/** The open pull requests of a project repo, each with the save on its branch (null when it can't be read, or once the answer is very big). */
+// The name the remix's owner gave it, or '' while it has only the one it was made with.
+function findRemixTitle(pr: PullRequest): string {
+  const text = pr.body ?? '';
+  if (!text.startsWith(OFFER_FROM)) return '';
+  const row = getDb()
+    .prepare('SELECT projectName FROM projects WHERE repoName = ?')
+    .get(text.slice(OFFER_FROM.length));
+  const name = row === undefined ? '' : textOf(row, 'projectName');
+  return name.startsWith(UNNAMED_FORK) ? '' : name;
+}
+
+/** The open pull requests of a project repo, each with its remix's title and the save on its branch (null when it can't be read, or once the answer is very big). */
 export async function getOpenPullRequestsWithProjectData(repoName: string) {
   const host = getGitHost();
-  const offers: { pr: PullRequest; projectData: unknown }[] = [];
+  const offers: { pr: PullRequest; remixTitle: string; projectData: unknown }[] = [];
   let chars = 0;
   for (const pr of await host.listOpenPulls(repoName)) {
     const json = chars < MOST_SAVE_CHARS ? await readOffered(host, repoName, pr.head.ref) : '';
     chars += json.length;
-    offers.push({ pr, projectData: parseSave(json) });
+    offers.push({ pr, remixTitle: findRemixTitle(pr), projectData: parseSave(json) });
   }
   return offers;
 }
