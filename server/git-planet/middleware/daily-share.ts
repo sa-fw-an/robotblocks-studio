@@ -14,8 +14,9 @@ function refuse(res: Response): void {
   res.status(429).json({ error: 'Too much sent today. Try again tomorrow.' });
 }
 
-/** Counts the bytes each caller adds in a day: `body` before a body is read, and `copy` for the project a fork copies. */
-export function makeDailyShare(): { body: RequestHandler; copy: RequestHandler } {
+/** Counts the bytes each caller adds in a day: `body` before a body is read, and `copy` for the project a fork copies,
+ * named in the `field` its handler reads. */
+export function makeDailyShare() {
   let day = 0;
   const usedBy = new Map<string, number>();
   const mayAdd = (req: Request, bytes: number): boolean => {
@@ -28,15 +29,15 @@ export function makeDailyShare(): { body: RequestHandler; copy: RequestHandler }
     usedBy.set(caller, used);
     return true;
   };
-  return {
-    body(req, res, next) {
-      if (mayAdd(req, Number(req.headers['content-length'] ?? UNKNOWN_BODY_BYTES))) next();
-      else refuse(res);
-    },
-    copy(req, res, next) {
-      const source = textField(req.body, 'repositoryName') ?? textField(req.body, 'sourceRepo');
-      if (mayAdd(req, getGitHost().sizeOf(source ?? ''))) next();
-      else refuse(res);
-    },
+  const body: RequestHandler = (req, res, next) => {
+    if (mayAdd(req, Number(req.headers['content-length'] ?? UNKNOWN_BODY_BYTES))) next();
+    else refuse(res);
   };
+  const copy = (field: 'repositoryName' | 'sourceRepo'): RequestHandler => {
+    return (req, res, next) => {
+      if (mayAdd(req, getGitHost().sizeOf(textField(req.body, field) ?? ''))) next();
+      else refuse(res);
+    };
+  };
+  return { body, copy };
 }

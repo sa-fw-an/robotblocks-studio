@@ -1,5 +1,7 @@
+import type { Request } from 'express';
 import { afterEach, expect, test, vi } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
+import { weighSent } from '../../git-planet/lib/weigh-save.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 import { signedInAs } from './test-accounts.ts';
@@ -67,8 +69,16 @@ test('only a few big saves are copied, made or opened at once, and the rest are 
     callAs('10.0.0.4', `${address}/download/big`),
     callAs('10.0.0.4', `${address}/forkHistory`, { sourceRepo: 'big' }),
   ];
+  // Each also names a small project, or none, in a field its route doesn't read.
+  const disguised = [
+    callAs('10.0.0.4', `${address}/getProjectData?repoName=big&sha=nope`),
+    callAs('10.0.0.4', `${address}/download/big?repoName=small`),
+    callAs('10.0.0.4', `${address}/download/big?sha=nope`),
+    callAs('10.0.0.4', `${address}/forkHistory`, { sourceRepo: 'big', repositoryName: 'small' }),
+  ];
 
   expect(await Promise.all(others)).toEqual([503, 503, 503, 503, 503]);
+  expect(await Promise.all(disguised)).toEqual([503, 503, 503, 503]);
   // A small save still finds a place between the big ones.
   expect(await callAs('10.0.0.5', `${address}/getProjectData?repoName=small`)).toBe(200);
   finish();
@@ -77,6 +87,13 @@ test('only a few big saves are copied, made or opened at once, and the rest are 
   expect(statuses.filter((status) => status === 503)).toHaveLength(11);
   expect(await callAs('10.0.0.4', `${address}/getProjectData?repoName=big`)).toBe(200);
 }, 60_000);
+
+test('an offer weighs as much as the save it offers, whatever else is in the body', () => {
+  const body = { projectData: 'x', updatedProjectData: 'a longer save' };
+
+  // Weighing reads only the body of a call.
+  expect(weighSent('updatedProjectData')({ body } as Request)).toBe(13);
+});
 
 test('a caller who hangs up does not free the place of a save still in work', async () => {
   const address = await startWithBigSong();
