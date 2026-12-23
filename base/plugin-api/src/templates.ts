@@ -2,7 +2,8 @@ import type { PlainValue } from './plain-value';
 
 /** One block of a template: its full name, its slot values, and the blocks plugged in and inside it. */
 export type TemplateBlock = {
-  // A full name, like `logic.case`: one of the plugin's own blocks or a block of a plugin it needs.
+  // A full name, like `logic.case`: one of the plugin's own blocks, or a block of a plugin in its needs or optional needs.
+  // While that plugin is off, the palette hides the template.
   name: string;
   // Only the slots that differ from the block's defaults.
   slots?: Record<string, PlainValue>;
