@@ -28,7 +28,8 @@ function beatOf(note: PlannedNote): number {
 // A tuplet keeps its notes under one beam, even across a beat.
 function isSameGroup(before: PlannedNote, note: PlannedNote): boolean {
   if (before.bar !== note.bar) return false;
-  const isSameTuplet = note.written.tuplet !== undefined && note.written.tuplet.place !== 'first';
+  const place = note.written.tuplet?.place;
+  const isSameTuplet = place === 'middle' || place === 'last';
   return isSameTuplet || beatOf(before) === beatOf(note);
 }
 
