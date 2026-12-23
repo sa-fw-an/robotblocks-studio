@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { PullRequest } from './git-host.ts';
+import type { NewPull, PullRequest } from './git-host.ts';
 import { httpError } from './http-error.ts';
 import { branchSha } from './local-git.ts';
 import {
@@ -39,11 +39,22 @@ export function listOpenPulls(repo: string): Promise<PullRequest[]> {
   return Promise.resolve(pulls.filter((pull) => pull.state === 'open'));
 }
 
+/** Marks an open pull request of a local repo as closed, and gives back its branch. */
+export function takeOutPull(repo: string, number: number): string {
+  const path = pullsFile(repo);
+  // Kept only by createPull below, so each one has this shape.
+  const pulls = readList(path) as Pull[];
+  const closing = pulls.find((pull) => pull.number === number && pull.state === 'open');
+  if (closing === undefined) throw httpError(404, 'Not Found');
+  writeList(
+    path,
+    pulls.map((pull) => (pull === closing ? { ...pull, state: 'closed' } : pull)),
+  );
+  return closing.head.ref;
+}
+
 /** Opens a pull request in a local repo, from a branch that exists, and answers it the way GitHub does. */
-export async function createPull(
-  repo: string,
-  pull: { title: string; head: string; base: string; body: string },
-): Promise<{ html_url: string }> {
+export async function createPull(repo: string, pull: NewPull): Promise<{ html_url: string }> {
   const path = pullsFile(repo);
   if ((await branchSha(existingRepoFolder(repo), pull.head)) === undefined) {
     throw httpError(422, 'Validation Failed: head branch not found');
@@ -55,6 +66,7 @@ export async function createPull(
     title: pull.title,
     body: pull.body,
     state: 'open',
+    bytes: pull.bytes,
     html_url: localHtmlUrl(repo, `/pull/${number}`),
     head: { ref: pull.head },
     base: { ref: pull.base },

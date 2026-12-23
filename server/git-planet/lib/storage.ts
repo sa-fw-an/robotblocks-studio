@@ -7,13 +7,12 @@ const MB = 1_000_000;
 const DEFAULT_STORAGE_MB = 2_000;
 // Far more than a project with sounds and hundreds of versions takes.
 const MOST_PROJECT_BYTES = 30 * MB;
+/** What the offers waiting on a project may take together, on top of the owner's own space. */
+export const OFFERS_SHARE_BYTES = 5 * MB;
 // A disk gives out space in blocks, and `stat` counts them in units of this size.
 const BLOCK_BYTES = 512;
-// A full Planet is measured again after this long, in case projects were deleted by hand.
-const MEASURE_AGAIN_MS = 60_000;
-
-/** The bytes each project takes on the disk, by the folder of its repo, and which folder of repos was measured when. */
-const known = { sizes: new Map<string, number>(), reposFolder: '', measuredAt: 0 };
+/** The bytes each project takes on the disk, by the folder of its repo, and which folder of repos was measured. */
+const known = { sizes: new Map<string, number>(), reposFolder: '' };
 
 /** The most Planet's local repos may take together, from PLANET_STORAGE_MB. */
 export function readStorageLimit(): number {
@@ -40,9 +39,15 @@ export function noteSize(folder: string): void {
 function measureAll(reposFolder: string): void {
   known.sizes.clear();
   known.reposFolder = reposFolder;
-  known.measuredAt = Date.now();
   if (!existsSync(reposFolder)) return;
   for (const name of readdirSync(reposFolder)) noteSize(join(reposFolder, name));
+}
+
+// Projects may have been deleted by hand. Only looks which are left: measuring all of a full Planet takes seconds.
+function forgetDeleted(): void {
+  for (const folder of known.sizes.keys()) {
+    if (!existsSync(folder)) known.sizes.delete(folder);
+  }
 }
 
 function totalBytes(): number {
@@ -54,9 +59,9 @@ export function checkSpace(folder: string, bytes: number): void {
   const reposFolder = dirname(folder);
   if (known.reposFolder !== reposFolder) measureAll(reposFolder);
   const hasRoom = () => totalBytes() + bytes <= readStorageLimit();
-  if (!hasRoom() && Date.now() - known.measuredAt > MEASURE_AGAIN_MS) measureAll(reposFolder);
+  if (!hasRoom()) forgetDeleted();
   if (!hasRoom()) throw httpError(507, 'planet-full');
-  if ((known.sizes.get(folder) ?? 0) + bytes > MOST_PROJECT_BYTES) {
+  if ((known.sizes.get(folder) ?? 0) + bytes > MOST_PROJECT_BYTES + OFFERS_SHARE_BYTES) {
     throw httpError(413, 'project-full');
   }
 }

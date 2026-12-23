@@ -47,7 +47,8 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `PUT /toggleVisibility`                      | Body: `repoName`, `key`, `visible` (true or false). The owner shows or hides the project.                                                                                                                                                           |
 | `POST /create-pr`                            | Owner of the fork only. Body: `forkRepo`, `key`, `updatedProjectData`. Opens a pull request on the project the fork came from: `{ success, prUrl }`.                                                                                                                               |
 | `GET /openPR?repo=`                          | The repo's open pull requests, each with the save on its branch.                                                                                                                                                                                    |
-| `POST /createBranch`                         | Owner only. Body: `repoName`, `key`, `branchName`, `branchedFrom` (default `main`).                                                                                                                                                                                    |
+| `POST /closePR`                              | Owner of the project it was offered to only. Body: `repoName`, `key`, `number`. Closes an open pull request without taking it, and deletes its branch.                                                                                                                              |
+| `POST /createBranch`                         | Owner only. Body: `repoName`, `key`, `branchName` (letters, digits, dots and dashes), `branchedFrom` (default `main`).                                                                                                                                                                                    |
 | `GET /commitHistory?repoName=`               | The repo's commits, as GitHub lists them.                                                                                                                                                                                                           |
 | `GET /getProjectData?repoName=`              | The newest save, as `{ content }`.                                                                                                                                                                                                                  |
 | `GET /getProjectDataAtCommit?repoName=&sha=` | The save as it was at one commit.                                                                                                                                                                                                                   |
@@ -70,8 +71,10 @@ What comes in is from strangers, so each thing has a limit:
 - **Answers not read yet** (`lib/send-read.ts`): 50 MB for one caller and 100 MB in all, then 503 `busy`.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
 - **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.
-- **Disk**, in local mode (`lib/storage.ts`): 30 MB for one project (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`).
-- **Offers**: 30 open on one project, then 429. **Reports**: 1000 kept.
+- **Disk**, in local mode (`lib/storage.ts`): 30 MB for one project, and 5 MB more for the offers to it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`).
+- **Offers** (`services/offer-limits.ts`): 1 MB each, 30 open and 5 MB together on one project, and from one caller 10 a day and 2 MB to one project. More answers 429 until the owner closes some.
+- **Branches**: 80 in one project, in local mode, with those of the offers. **Reports**: 1000 kept.
+- **Copies with every version** (`/forkHistory`): 2 made at once and 20 waiting, then 503 `busy`.
 - **git** (`lib/run-git.ts`): 8 at once, 20 seconds each, with none of the server's keys and none of the computer's git settings or hooks.
 
 ## Moderate

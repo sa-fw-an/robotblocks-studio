@@ -1,0 +1,132 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import { githubLocal } from '../../git-planet/lib/github-local.ts';
+import { fieldOf } from '../../json.ts';
+import { useTemporaryLocalGithub } from './local-folder.ts';
+import { startPlanet } from './planet-server.ts';
+
+vi.stubEnv('SQLITE_PATH', ':memory:');
+useTemporaryLocalGithub();
+const HALF_MB = 'x'.repeat(500_000);
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+type Owned = { repoName: string; key: string };
+
+// Calls a route from a network address of its own, like a stranger somewhere else.
+async function post(address: string, path: string, body: object, caller = '10.0.0.1') {
+  const response = await fetch(`${address}${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': caller },
+    body: JSON.stringify(body),
+  });
+  const answer: unknown = await response.json();
+  return { status: response.status, body: answer };
+}
+
+/** A project, a remix of it, and a way to offer the remix's save from any address. */
+async function startWithRemix(repoName: string) {
+  const address = await startPlanet({ TRUST_PROXY: 'yes' });
+  const made = await post(address, '/create', { repoName, projectData: 'b25l' });
+  const mine: Owned = { repoName, key: String(fieldOf(made.body, 'key')) };
+  const remix = await post(address, '/fork', { repositoryName: repoName });
+  const owned = {
+    forkRepo: String(fieldOf(remix.body, 'repoName')),
+    key: String(fieldOf(remix.body, 'key')),
+  };
+  const offer = async (save: string, caller?: string) =>
+    (await post(address, '/create-pr', { ...owned, updatedProjectData: save }, caller)).status;
+  return { address, mine, offer };
+}
+
+async function readOffers(address: string, repoName: string): Promise<unknown[]> {
+  const list: unknown = await (await fetch(`${address}/openPR?repo=${repoName}`)).json();
+  return Array.isArray(list) ? Array.from<unknown>(list) : [];
+}
+
+test('one caller cannot take up all the offers a project keeps', async () => {
+  const { offer } = await startWithRemix('popular-song');
+
+  const statuses = [];
+  for (let count = 0; count < 11; count += 1) statuses.push(await offer('dHdv'));
+
+  expect(statuses).toEqual([...Array.from({ length: 10 }, () => 200), 429]);
+  expect(await offer('dHdv', '10.0.0.2')).toBe(200);
+});
+
+test('offers have a small space of their own, and the owner can still save when it is full', async () => {
+  const { address, mine, offer } = await startWithRemix('full-song');
+
+  expect(await offer('x'.repeat(1_000_001))).toBe(413);
+  for (let count = 0; count < 9; count += 1) {
+    expect(await offer(HALF_MB, `10.0.1.${count}`)).toBe(200);
+  }
+  expect(await offer(HALF_MB, '10.0.1.9')).toBe(429);
+  const { status } = await post(address, '/createBranch', { ...mine, branchName: 'still-mine' });
+  expect(status).toBe(200);
+});
+
+test('the owner turns an offer down, and a stranger cannot', async () => {
+  const { address, mine, offer } = await startWithRemix('picky-song');
+  await offer('dHdv');
+  const close = (key: string) =>
+    post(address, '/closePR', { repoName: mine.repoName, key, number: 1 });
+
+  expect((await close('not-the-key')).status).toBe(403);
+  expect(await readOffers(address, mine.repoName)).toHaveLength(1);
+  expect(await close(mine.key)).toEqual({ status: 200, body: { success: true } });
+  expect(await readOffers(address, mine.repoName)).toEqual([]);
+  expect((await close(mine.key)).status).toBe(404);
+});
+
+test('an offered save of loose parts, from before saves had to be a text, is not opened', async () => {
+  const { address, mine } = await startWithRemix('old-song');
+  const sha = await githubLocal.getBranchSha(mine.repoName, 'main');
+  await githubLocal.createBranch(mine.repoName, 'old', sha);
+  const file = await githubLocal.getFile(mine.repoName, 'projectData.json', 'old');
+  const base64 = Buffer.from('[{},{}]').toString('base64');
+  await githubLocal.putFile(mine.repoName, {
+    path: 'projectData.json',
+    base64,
+    message: 'old',
+    branch: 'old',
+    sha: file.sha,
+  });
+  const pull = { title: 'Old', head: 'old', base: 'main', body: '', bytes: 7 };
+  await githubLocal.createPull(mine.repoName, pull);
+
+  expect(await readOffers(address, mine.repoName)).toMatchObject([{ projectData: null }]);
+});
+
+test('a project takes only so many branches, each with a plain name', async () => {
+  const { address, mine } = await startWithRemix('branchy-song');
+  const branch = async (branchName: string) =>
+    (await post(address, '/createBranch', { ...mine, branchName })).status;
+
+  expect(await branch('a/b/c')).toBe(400);
+  // One is there already: main.
+  for (let count = 0; count < 79; count += 1) expect(await branch(`b${count}`)).toBe(200);
+  expect(await branch('one-more')).toBe(413);
+}, 30_000);
+
+test('copies with every version are made two at a time', async () => {
+  const { address, mine } = await startWithRemix('copied-song');
+  let atOnce = 0;
+  let mostAtOnce = 0;
+  const createRepo = githubLocal.createRepo.bind(githubLocal);
+  vi.spyOn(githubLocal, 'createRepo').mockImplementation(async (name, description) => {
+    atOnce += 1;
+    mostAtOnce = Math.max(mostAtOnce, atOnce);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    atOnce -= 1;
+    return createRepo(name, description);
+  });
+
+  const copies = await Promise.all(
+    Array.from({ length: 5 }, () => post(address, '/forkHistory', { sourceRepo: mine.repoName })),
+  );
+
+  expect(copies.map(({ status }) => status)).toEqual([200, 200, 200, 200, 200]);
+  expect(mostAtOnce).toBe(2);
+});

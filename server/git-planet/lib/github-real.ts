@@ -128,14 +128,33 @@ export const githubReal: GitHost = {
     });
     return data;
   },
-  async createPull(repo, pull) {
+  async createPull(repo, { title, head, base, body }) {
     const octokit = await getAuthenticatedOctokit();
     const { data } = await octokit.request('POST /repos/{owner}/{repo}/pulls', {
       owner: config.org,
       repo,
-      ...pull,
+      title,
+      head,
+      base,
+      body,
     });
     return data;
+  },
+  async closePull(repo, number) {
+    const octokit = await getAuthenticatedOctokit();
+    const { data } = await octokit.request('PATCH /repos/{owner}/{repo}/pulls/{pull_number}', {
+      owner: config.org,
+      repo,
+      pull_number: number,
+      state: 'closed',
+      headers: API_VERSION,
+    });
+    await octokit.request('DELETE /repos/{owner}/{repo}/git/refs/{ref}', {
+      owner: config.org,
+      repo,
+      ref: `heads/${data.head.ref}`,
+      headers: API_VERSION,
+    });
   },
   async downloadZip(repo) {
     const octokit = await getAuthenticatedOctokit();

@@ -1,6 +1,7 @@
 import express from 'express';
 import type { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
+import { handleCloseOffer } from '../controllers/close-offer.ts';
 import { handleCreateBranch } from '../controllers/create-branch.ts';
 import { handleCreateProject } from '../controllers/create-project.ts';
 import { handleDownloadProject } from '../controllers/download-project.ts';
@@ -33,6 +34,8 @@ import { verifyOwner } from '../middleware/verify-owner.ts';
 const ONE_HOUR_MS = 60 * 60 * 1000;
 // A project's save and picture fit well inside this.
 const SAVE_BODY: BodySize = { mostBytes: 10_000_000 };
+// An offered save may take 1 MB, and its text a little more inside JSON.
+const OFFER_BODY: BodySize = { mostBytes: 1_200_000 };
 // For the calls with no save: a picture is the biggest thing in them.
 const SMALL_BODY: BodySize = { mostBytes: 300_000 };
 
@@ -70,6 +73,7 @@ function addReads(router: Router): void {
 function addChanges(router: Router): void {
   const share = makeDailyShare();
   const save = [share.body, jsonBody(SAVE_BODY), checkFields];
+  const offer = [share.body, jsonBody(OFFER_BODY), checkFields];
   const body = [share.body, jsonBody(SMALL_BODY), checkFields];
   const make = hourlyLimit(60, 'Too many new projects from this IP. Limit: 60 per hour.');
   const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
@@ -81,7 +85,8 @@ function addChanges(router: Router): void {
   router.post('/fork', make, body, share.copy, handleForkProject);
   router.post('/forkHistory', make, body, share.copy, handleForkWithHistory);
   router.put('/edit', change, save, verifyOwner, handleEditProject);
-  router.post('/create-pr', change, save, verifyOwner, handleCreatePR);
+  router.post('/create-pr', change, offer, verifyOwner, handleCreatePR);
+  router.post('/closePR', change, body, verifyOwner, handleCloseOffer);
   router.post('/createBranch', change, body, verifyOwner, handleCreateBranch);
   router.post('/like', change, body, handleLikeProject);
   router.post('/publish', publish, body, verifyOwner, handlePublishProject);
