@@ -24,7 +24,8 @@ Settings, or else the project title.
   tied and slurred notes too, so LilyPond's own rule for held syllables is off (`lilypond-lyrics.ts`).
 - Volume marks and note marks: a dynamic as `\p`, a crescendo from `\<` to `\!`, a decrescendo from
   `\>` to `\!`, an accent as `->`, staccato as `\staccato`, a slur in `( )`.
-- A pickup (a short first bar) as `\partial`.
+- A pickup (a short first bar) as `\partial`, as a part of a whole note: `\partial 1*1/4`. A bar a
+  meter change cuts short starts with one too, since LilyPond counts the beats itself.
 - Drum parts in `\drummode` with LilyPond's drum names, on a drum staff. Each drum staff brings its
   own `drumStyleTable`, so each drum has the head and place of the score's drum key. The percussion
   line is a one-line drum staff whose sounds are named above the notes (`^\markup \small "gong"`)
