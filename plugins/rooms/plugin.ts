@@ -6,7 +6,7 @@ export default {
   api: 2,
   title: 'rooms.title',
   description: 'rooms.description',
-  icon: 'people',
+  icon: 'addPerson',
   needs: ['server-check'],
   serverFeature: 'rooms',
   group: 'tools',

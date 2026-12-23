@@ -47,7 +47,7 @@ function OutOfRoom({ state, shown }: OutProps): ReactNode {
           />
         </label>
         <button type="submit" className="rbs-tool-main" disabled={name.trim() === ''}>
-          <Icon name="people" />
+          <Icon name="addPerson" />
           {find(invitedTo === undefined ? 'make' : 'join')}
         </button>
       </form>

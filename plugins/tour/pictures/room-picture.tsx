@@ -16,7 +16,7 @@ export function RoomPicture({ find }: { find: Find }): ReactNode {
   };
   return (
     <div className="rbs-tool-window tour-window">
-      <ToolHeaderPicture find={find} icon="people" titleWords="room" lineWords="roomAbout">
+      <ToolHeaderPicture find={find} icon="addPerson" titleWords="room" lineWords="roomAbout">
         <PictureButton find={find} icon="close" words="toolWindow.close" />
       </ToolHeaderPicture>
       <div className="rbs-tool-body tour-window-body">

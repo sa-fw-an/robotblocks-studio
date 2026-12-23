@@ -45,7 +45,7 @@ export default definePlugin({
       name: 'room',
       title: 'rooms.title',
       description: 'rooms.toolLine',
-      icon: 'people',
+      icon: 'addPerson',
       view: RoomView,
       minWidth: MIN_WIDTH,
       minHeight: MIN_HEIGHT,
@@ -57,7 +57,7 @@ export default definePlugin({
       space: 'toolbar.end',
       order: BUTTON_ORDER,
       label: 'rooms.title',
-      icon: 'people',
+      icon: 'addPerson',
       act: (api) => {
         api.tools.open('room');
       },
