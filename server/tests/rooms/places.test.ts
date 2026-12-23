@@ -25,7 +25,7 @@ test('a place goes to the others, and not to the one who sent it', async () => {
   const { address, ada, ben } = await startPair();
   const adaStream = await openStream(address, ada);
   const benStream = await openStream(address, ben);
-  await nextNamed(adaStream, 'members');
+  await nextNamed(adaStream, 'asking');
 
   expect(await callAs(address, ada, 'place', { place: HERE })).toEqual({ status: 204, body: {} });
 

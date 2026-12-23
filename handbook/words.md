@@ -126,6 +126,10 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has three modes: the **Helper** (hints, and making or changing a project), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
 | **room** | One project that several people edit together through the server. The window calls it a *Live room*. It lives in the server's memory only, and people join it with its code. | session, channel |
 | **member** | One person in a room, with a public id and a secret key. The window says *people*. | user, client |
+| **host** | The member who chooses who may join, lets people in and removes them: whoever made the room, or the member here longest while they are gone. | owner, admin |
+| **access** | Who may join a room: `open` (anyone with the link), `password`, or `ask` (the host lets each person in). | privacy, permission |
+| **pass** | A member's secret for one room, which lets them back in without the password or asking. A member's *key* is for one visit; the pass outlives it. | token, session |
+| **waiting** | Having asked to join an `ask` room, with no answer yet. People wait at the room's *door*. | pending, lobby |
 | **place** | Where a member is in the workspace: their pointer and the blocks they selected. | cursor, presence |
 | **room snapshot** | The whole project of a room as it was after one step, sent by a member, so a new member needs only the steps after it. | save point (that one is kept in the browser) |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
