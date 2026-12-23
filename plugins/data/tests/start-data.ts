@@ -1,22 +1,8 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { Project, ProjectAsset } from '@rbs/plugin-api';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
-
-// A plugin's tests may not import another plugin, so its need, logic, is an empty stand-in.
-const logicStandIn: CatalogEntry = {
-  info: {
-    name: 'logic',
-    version: 1,
-    api: PLUGIN_API_VERSION,
-    title: '',
-    description: '',
-    needs: [],
-  },
-  load: () => Promise.resolve({}),
-};
 
 /** A project file's added files, each with its bytes in this browser, or none when the browser lacks them. */
 export type AddedFiles = { asset: ProjectAsset; text: string | undefined }[];
@@ -53,12 +39,9 @@ export async function startData(
       return Promise.resolve(text === undefined ? undefined : new TextEncoder().encode(text));
     },
   };
-  return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, logicStandIn],
-    chosen: [info.name],
+  return startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }, makePlugin('logic')],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
 }

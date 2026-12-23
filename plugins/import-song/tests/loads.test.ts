@@ -1,43 +1,34 @@
-import { listFileOpeners, makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { PluginContents } from '@rbs/plugin-api';
+import { listFileOpeners, makeBaseStandIns } from '@rbs/kernel';
 import { expect, test } from 'vitest';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { ImportSongService } from '../services';
 
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, standInContents: PluginContents = {}): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
-
 // The score service's General MIDI table gives full drum names, like `drums.snare` for 38.
-const scoreStandIn = standIn('score', {
-  start(api) {
-    api.services.provide('score', {
-      instrumentOf: () => 'sound.violin',
-      drumOf: () => 'drums.snare',
-      drumOfKeyAt: (_key: number, placed: string) => placed,
-    });
+const scoreStandIn = makeServicePlugin('score', {
+  score: {
+    instrumentOf: () => 'sound.violin',
+    drumOf: () => 'drums.snare',
+    drumOfKeyAt: (_key: number, placed: string) => placed,
   },
 });
 
 function startWithOnlyItsNeeds() {
-  return startPlugins({
-    catalog: [
+  return startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
-      ...['music', 'drums', 'sound', 'logic'].map((name) => standIn(name)),
+      makePlugin('tools', { contents: { palettes: [{ name: 'tools', color: 'tools' }] } }),
+      ...['music', 'drums', 'sound', 'logic'].map((name) => makePlugin(name)),
       scoreStandIn,
     ],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+    [info.name],
+    makeBaseStandIns(),
+  );
 }
 
 test('the plugin loads and starts with only its needs, with its tool and tool block', async () => {

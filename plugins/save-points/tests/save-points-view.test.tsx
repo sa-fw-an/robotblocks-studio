@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { SavePoint } from '../save-point';
@@ -83,14 +84,11 @@ async function showSavePoints() {
   base.program = { ...base.program, read: () => PROJECT, apply: (step) => applied.push(step) };
   base.files.saveFile = () => Promise.resolve(SAVE_FILE);
   base.files.readFile = () => Promise.resolve({ project: PROJECT });
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   render(<SavePointsView api={kernel.apiFor('save-points')} toolWindow={TOOL_WINDOW} />);
   return { applied };
 }

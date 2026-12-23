@@ -1,7 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import { definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { Booking, HeadlessRender, Project } from '@rbs/plugin-api';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { RenderedSound, SoundOutputService, SoundRenderService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
@@ -42,14 +42,7 @@ function soundStandIn(offlineRenders: OfflineRender[], release: () => void) {
   const output: SoundOutputService = {
     captureStream: () => ({ stream: {} as MediaStream, release }), // A fake: nothing reads it.
   };
-  const label = { name: 'sound', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  const standIn = definePlugin({
-    start(api) {
-      api.services.provide('sound.render', renderer);
-      api.services.provide('sound.output', output);
-    },
-  });
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standIn) };
+  return makeServicePlugin('sound', { 'sound.render': renderer, 'sound.output': output });
 }
 
 /** Starts export-wav with only its needs, and says whether it let go of the captured sound. */
@@ -58,17 +51,11 @@ export async function startWithSound(offlineRenders: OfflineRender[], base: Base
   const release = () => {
     hasReleased = true;
   };
-  const kernel = await startPlugins({
-    catalog: [
-      { info, load: () => Promise.resolve(contents) },
-      soundStandIn(offlineRenders, release),
-    ],
-    chosen: [info.name],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }, soundStandIn(offlineRenders, release)],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return { kernel, isReleased: () => hasReleased };
 }
 

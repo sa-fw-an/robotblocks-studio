@@ -1,15 +1,8 @@
 import { render } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type {
-  EditStep,
-  NewBlock,
-  PlainValue,
-  PluginContents,
-  Project,
-  ToolWindow,
-} from '@rbs/plugin-api';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { MusicKeyService } from '../../music/services';
 import type { HitBooking, NoteBooking, PreviewStep } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
@@ -30,12 +23,6 @@ export type ToolRecord = {
   hits: Omit<HitBooking, 'at'>[];
   kept: PlainValue[];
 };
-
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
-}
 
 function findEnglish(fullKey: string): string {
   let found: PlainValue = { [info.name]: english };
@@ -142,30 +129,25 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: Mu
     read: () => PROJECT,
   };
   const sound = fakeSound(record);
-  return startPlugins({
-    catalog: [
+  return startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools', (api) => {
-        api.services.provide('tools', fakeTools(setup, record));
+      makeServicePlugin('tools', { tools: fakeTools(setup, record) }),
+      makeServicePlugin('music', {
+        'music.tempo': { projectTempo: () => bpm },
+        'music.pitches': PITCHES,
+        'music.key': key,
       }),
-      standIn('music', (api) => {
-        api.services.provide('music.tempo', { projectTempo: () => bpm });
-        api.services.provide('music.pitches', PITCHES);
-        api.services.provide('music.key', key);
-      }),
-      standIn('sound', (api) => {
-        api.services.provide('sound', sound);
-        api.services.provide('sound.names', {
+      makeServicePlugin('sound', {
+        sound,
+        'sound.names': {
           nameOf: (instrument: string) => instrument.replace('sound.', ''),
-        });
+        },
       }),
     ],
-    chosen: [info.name],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
 }
 
 /** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm` in `key`, with what its window kept before. */

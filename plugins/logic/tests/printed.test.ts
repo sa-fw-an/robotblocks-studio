@@ -1,5 +1,6 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import { expect, test } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import { findPrintedLine } from '../printed-line';
@@ -7,14 +8,11 @@ import type { LogicService } from '../services';
 import { makeFakeWorld } from './fake-ctx';
 
 async function startLogic() {
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
+    makeBaseStandIns(),
+  );
   return kernel.apiFor(info.name);
 }
 

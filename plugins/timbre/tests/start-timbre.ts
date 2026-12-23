@@ -1,7 +1,10 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { Booking, EditStep, PluginContents, Project, ProjectBlock } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { Booking, EditStep, Project, ProjectBlock } from '@rbs/plugin-api';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type {
   InstrumentSource,
   NoteBooking,
@@ -78,12 +81,6 @@ export function timbreProject(name: string, inside: ProjectBlock[] = []): Projec
   };
 }
 
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, standInContents: PluginContents): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
-
 /** Starts timbre with only its needs, over a project the test can swap, and records every edit step. `bookings` is what a silent run books. */
 export async function startTimbre(project: Project, bookings: Booking[] = []) {
   const { sound, calls } = makeFakeSound();
@@ -102,22 +99,15 @@ export async function startTimbre(project: Project, bookings: Booking[] = []) {
     renderHeadless: () =>
       Promise.resolve({ bookings, messages: [], endReason: 'finished', endTime: 0 }),
   };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('sound', {
-        start(api) {
-          api.services.provide('sound', sound);
-        },
-      }),
-      standIn('music', { palettes: [{ name: 'tone', color: 'tone' }] }),
-      standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
+      makeServicePlugin('sound', { sound }),
+      makePlugin('music', { contents: { palettes: [{ name: 'tone', color: 'tone' }] } }),
+      makePlugin('tools', { contents: { palettes: [{ name: 'tools', color: 'tools' }] } }),
     ],
-    chosen: [info.name],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return { kernel, calls, steps, shown };
 }

@@ -1,7 +1,8 @@
 import { act, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import { IconButton, isPlainObject } from '@rbs/plugin-api';
 import type { PieceProps, PlainValue, ServerApi } from '@rbs/plugin-api';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -50,18 +51,15 @@ export function TourPiece({ api }: PieceProps) {
 /** Starts the tour plugin and shows a button that opens it. No server is set, unless `server` says so. */
 export async function showTourButton(server: Partial<ServerApi> = {}) {
   const base = makeBaseStandIns();
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
-    base: {
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
+    {
       ...base,
       server: { ...base.server, ...server },
       findText: findEnglish,
     },
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   render(<TourPiece api={kernel.apiFor(info.name)} />);
   return kernel;
 }

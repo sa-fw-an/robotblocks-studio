@@ -1,7 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { EnsembleService } from '../services';
@@ -21,18 +21,11 @@ function makeProject(): Project {
 async function startWithProject() {
   const base = makeBaseStandIns();
   base.program = { ...base.program, read: makeProject };
-  const logic = { name: 'logic', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  const kernel = await startPlugins({
-    catalog: [
-      { info, load: () => Promise.resolve(contents) },
-      { info: { ...logic, needs: [] }, load: () => Promise.resolve({}) },
-    ],
-    chosen: [info.name],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }, makePlugin('logic')],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   const api = kernel.apiFor(info.name);
   return { kernel, api, names: api.services.get<EnsembleService>('ensemble') };
 }

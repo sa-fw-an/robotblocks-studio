@@ -1,17 +1,11 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { PlainValue, PluginContents, Project, ProjectBlock } from '@rbs/plugin-api';
+import type { PlainValue, Project, ProjectBlock } from '@rbs/plugin-api';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { StageColor, StagePointerEvent, StagePointerService } from '../../stage/services';
 import contents from '../main';
 import info from '../plugin';
 import type { SensorsService } from '../sensor-state';
-
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, standInContents: PluginContents): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
 
 /** A fake stage: a pointer the test moves, and a colour under every point. */
 export type FakeStage = {
@@ -69,11 +63,7 @@ function projectWith(blocks: Record<string, ProjectBlock>): Project {
 }
 
 function stageStandIn(fake: ReturnType<typeof makeFakeStage>): CatalogEntry {
-  return standIn('stage', {
-    start(api) {
-      api.services.provide('stage.pointer', fake.pointer);
-    },
-  });
+  return makeServicePlugin('stage', { 'stage.pointer': fake.pointer });
 }
 
 // `home` is the stack a trigger's stacks run as, if it names one.
@@ -99,19 +89,13 @@ function makeBase(
 function turtleStandIn(): CatalogEntry {
   const stackOfSprite = (sprite: string | undefined) =>
     sprite?.startsWith('turtle.') === true ? sprite.slice('turtle.'.length) : undefined;
-  return standIn('turtle', {
-    start(api) {
-      api.services.provide('turtle', { stackOfSprite });
-    },
-  });
+  return makeServicePlugin('turtle', { turtle: { stackOfSprite } });
 }
 
 // A stand-in ensemble that names each turtle's stack as the test says.
 function ensembleStandIn(memberNames: Record<string, string>): CatalogEntry {
-  return standIn('ensemble', {
-    start(api) {
-      api.services.provide('ensemble', { memberName: (stack: string) => memberNames[stack] });
-    },
+  return makeServicePlugin('ensemble', {
+    ensemble: { memberName: (stack: string) => memberNames[stack] },
   });
 }
 
@@ -126,19 +110,16 @@ export async function startSensors(
   // A headless render the test can switch on, as the engine does while one runs blocks.
   const render = { isOn: false };
   const base = makeBase(blocks, triggered, render);
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
       stageStandIn(fake),
       turtleStandIn(),
       ...(memberNames === undefined ? [] : [ensembleStandIn(memberNames)]),
     ],
-    chosen: [info.name, 'turtle', ...(memberNames === undefined ? [] : ['ensemble'])],
+    [info.name, 'turtle', ...(memberNames === undefined ? [] : ['ensemble'])],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   const api = kernel.apiFor(info.name);
   return {
     kernel,

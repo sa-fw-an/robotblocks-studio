@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen, within } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
+import { isPlainObject } from '@rbs/plugin-api';
 import type {
   HeadlessRender,
   PlainValue,
@@ -12,6 +12,7 @@ import type {
   ToolWindow,
 } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -67,22 +68,15 @@ async function showStatistics(fake: FakeBase) {
   };
   base.program = { ...base.program, read: () => fake.project };
   base.engine = { ...base.engine, renderHeadless: () => Promise.resolve(fake.render) };
-  const tools = { name: 'tools', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      {
-        info: { ...tools, needs: [] },
-        load: () => Promise.resolve({ palettes: [{ name: 'tools', color: 'tools' }] }),
-      },
-      { info: { ...tools, name: 'music', needs: [] }, load: () => Promise.resolve(MUSIC) },
+      makePlugin('tools', { contents: { palettes: [{ name: 'tools', color: 'tools' }] } }),
+      makePlugin('music', { contents: MUSIC }),
     ],
-    chosen: [info.name, 'music'],
+    [info.name, 'music'],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   await act(async () => {
     render(<StatisticsView api={kernel.apiFor('statistics')} toolWindow={TOOL_WINDOW} />);
     await Promise.resolve();
