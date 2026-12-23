@@ -1,7 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { BaseParts, CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { BaseParts } from '@rbs/kernel';
 import type { PluginContents } from '@rbs/plugin-api';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { CodeService, PutWay } from '../../code/services';
 import type { ImportedSong, ImportSongService, SongReader } from '../../import-song/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
@@ -12,11 +12,6 @@ import { MELODY } from './test-project';
 
 /** The server address the stand-in server check gives when the ai feature is on. */
 export const SERVER = 'http://server.test';
-
-function standIn(name: string, standInContents: PluginContents): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
 
 // A plugin's tests may not import another plugin, so each need is a stand-in.
 function serverCheckSaying(check: FeatureCheck): PluginContents {
@@ -147,21 +142,21 @@ type AiStandIns = {
 export function startAi(standIns: AiStandIns = {}) {
   const { previews } = standIns;
   // Sound is optional: only a test that plays a tune gives it.
-  const sound = previews === undefined ? [] : [standIn('sound', soundKeeping(previews))];
-  return startPlugins({
-    catalog: [
+  const sound =
+    previews === undefined ? [] : [makePlugin('sound', { contents: soundKeeping(previews) })];
+  return startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
-      standIn('server-check', serverCheckSaying(standIns.check ?? { isOn: true, address: SERVER })),
-      standIn('import-song', importSongKeeping(standIns.addedSongs ?? [])),
-      standIn('import-abc', {}),
-      standIn('code', codeKeeping(standIns.codeRecord ?? newCodeRecord())),
+      makePlugin('tools', { contents: { palettes: [{ name: 'tools', color: 'tools' }] } }),
+      makePlugin('server-check', {
+        contents: serverCheckSaying(standIns.check ?? { isOn: true, address: SERVER }),
+      }),
+      makePlugin('import-song', { contents: importSongKeeping(standIns.addedSongs ?? []) }),
+      makePlugin('import-abc'),
+      makePlugin('code', { contents: codeKeeping(standIns.codeRecord ?? newCodeRecord()) }),
       ...sound,
     ],
-    chosen: previews === undefined ? [info.name] : [info.name, 'sound'],
-    base: standIns.base ?? makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+    previews === undefined ? [info.name] : [info.name, 'sound'],
+    standIns.base ?? makeBaseStandIns(),
+  );
 }

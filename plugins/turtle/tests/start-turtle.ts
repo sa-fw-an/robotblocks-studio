@@ -1,18 +1,11 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { BaseParts, CatalogEntry } from '@rbs/kernel';
-import { definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type {
-  BlockCtx,
-  BlockId,
-  EditStep,
-  PluginContents,
-  Project,
-  RunState,
-} from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { BaseParts, startPlugins } from '@rbs/kernel';
+import type { BlockCtx, BlockId, EditStep, Project, RunState } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { MusicNotesService, NoteHearer } from '../../music/services';
 import type { StagePoint, StagePointerEvent, StagePointerService } from '../../stage/services';
 import contents from '../main';
-import { EMPTY_PROJECT } from './fake-ctx';
 import info from '../plugin';
 import { makeFakeSprites, makeFakeStage } from './fake-stage';
 import type { FakeStage } from './fake-stage';
@@ -42,11 +35,6 @@ export type TurtleWorld = {
   program: { project: Project; applied: EditStep[] };
   kernel: Awaited<ReturnType<typeof startPlugins>>;
 };
-
-function standIn(name: string, plugin: PluginContents): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(definePlugin(plugin)) };
-}
 
 function makeFakePointer(
   listeners: Set<PointerListener>,
@@ -112,19 +100,13 @@ function makeFakeNotes(hearers: Set<NoteHearer>): MusicNotesService {
 // A plugin's tests may not import another plugin, so the stage and music are stand-ins giving fake services.
 function standIns(stage: FakeStage, pointer: StagePointerService, hearers: Set<NoteHearer>) {
   return [
-    standIn('stage', {
-      start(api) {
-        api.services.provide('stage', stage);
-        api.services.provide('stage.sprites', makeFakeSprites(stage));
-        api.services.provide('stage.pointer', pointer);
-        api.services.provide('stage.viewMenu', { offerSwitch: () => undefined });
-      },
+    makeServicePlugin('stage', {
+      stage,
+      'stage.sprites': makeFakeSprites(stage),
+      'stage.pointer': pointer,
+      'stage.viewMenu': { offerSwitch: () => undefined },
     }),
-    standIn('music', {
-      start(api) {
-        api.services.provide('music.notes', makeFakeNotes(hearers));
-      },
-    }),
+    makeServicePlugin('music', { 'music.notes': makeFakeNotes(hearers) }),
   ];
 }
 
@@ -148,22 +130,19 @@ export async function startTurtle({ isMusicOn = true } = {}): Promise<TurtleWorl
   const run: TurtleWorld['run'] = { status: 'stopped' };
   const program: TurtleWorld['program'] = { project: EMPTY_PROJECT, applied: [] };
   const standInBase = makeBaseStandIns();
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
       ...standIns(stage, makeFakePointer(listeners, dragRules), hearers),
     ],
-    chosen: isMusicOn ? [info.name, 'music'] : [info.name],
-    base: {
+    isMusicOn ? [info.name, 'music'] : [info.name],
+    {
       ...standInBase,
       tools: { ...standInBase.tools, showBlock: (id) => shownBlocks.push(id) },
       engine: { ...standInBase.engine, status: () => run.status },
       program: makeFakeProgram(program),
     },
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return {
     stage,
     shownBlocks,

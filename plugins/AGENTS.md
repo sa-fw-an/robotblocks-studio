@@ -14,6 +14,7 @@ These add to the rules in the root [AGENTS.md](../AGENTS.md). How-to pages: [han
 ## Imports
 
 - Import only `@rbs/plugin-api`, your own files, and allowed libraries.
+- Tests may also import `@rbs/kernel` and the test helpers in `base/kernel/tests/` and `base/plugin-api/tests/`.
 - From another plugin, import only types, and only from its `services.ts`: `import type { StageService } from '../stage/services';`.
 - Every plugin you call must be in `needs` (or `optionalNeeds`, and then use `api.services.find`).
 

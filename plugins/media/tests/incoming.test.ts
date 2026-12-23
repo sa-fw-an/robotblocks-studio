@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { defineBlock } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { adjustIncoming } from '../incoming';
 
 // A stand-in for the music plugin's block that plays an instrument by name.
@@ -13,16 +14,7 @@ const PLAY_WITH = defineBlock({
 
 function projectPlaying(instrument: string): Project {
   return {
-    format: 1,
-    id: 'p1',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
+    ...EMPTY_PROJECT,
     stacks: [{ top: 'p1', x: 0, y: 0 }],
     blocks: { p1: { name: 'test.play-with', slots: { instrument } } },
   };

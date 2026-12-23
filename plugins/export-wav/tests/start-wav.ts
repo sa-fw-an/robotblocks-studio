@@ -1,7 +1,8 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import { definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { Booking, HeadlessRender, Project } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { RenderedSound, SoundOutputService, SoundRenderService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
@@ -10,20 +11,7 @@ import info from '../plugin';
 type OfflineRender = { bookings: readonly Booking[]; seconds: number; sampleRate: number };
 
 /** A project for exporters that never read it. */
-export const ANY_PROJECT: Project = {
-  format: 1,
-  id: 'p_any',
-  title: 'Any',
-  created: '2026-10-22T00:00:00Z',
-  modified: '2026-10-22T00:00:00Z',
-  app: '0.1.0',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+export const ANY_PROJECT: Project = { ...EMPTY_PROJECT, title: 'Any' };
 
 // A steady quiet sound for as long as asked, so it shows where two pieces overlap.
 function steadySound(seconds: number, sampleRate: number): RenderedSound {
@@ -42,14 +30,7 @@ function soundStandIn(offlineRenders: OfflineRender[], release: () => void) {
   const output: SoundOutputService = {
     captureStream: () => ({ stream: {} as MediaStream, release }), // A fake: nothing reads it.
   };
-  const label = { name: 'sound', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  const standIn = definePlugin({
-    start(api) {
-      api.services.provide('sound.render', renderer);
-      api.services.provide('sound.output', output);
-    },
-  });
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standIn) };
+  return makeServicePlugin('sound', { 'sound.render': renderer, 'sound.output': output });
 }
 
 /** Starts export-wav with only its needs, and says whether it let go of the captured sound. */
@@ -58,17 +39,11 @@ export async function startWithSound(offlineRenders: OfflineRender[], base: Base
   const release = () => {
     hasReleased = true;
   };
-  const kernel = await startPlugins({
-    catalog: [
-      { info, load: () => Promise.resolve(contents) },
-      soundStandIn(offlineRenders, release),
-    ],
-    chosen: [info.name],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }, soundStandIn(offlineRenders, release)],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return { kernel, isReleased: () => hasReleased };
 }
 

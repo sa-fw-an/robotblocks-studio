@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import relativePitch from '../blocks/relative-pitch';
 import transpose from '../blocks/transpose';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 
 function playAfter(first: string, name: string, octave: string): unknown {
   const world = makeFakeWorld({

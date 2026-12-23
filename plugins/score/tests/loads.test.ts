@@ -1,26 +1,17 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { makeFraction, PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { HeadlessRender, PluginApi, Project } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import { makeFraction } from '@rbs/plugin-api';
+import type { HeadlessRender } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { MusicSettingsService } from '../../music/services';
 import contents from '../main';
 import info from '../plugin';
 import type { ScoreService } from '../services';
-
-const EMPTY_PROJECT: Project = {
-  format: 1,
-  id: 'p',
-  title: 'Quiet',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
 
 // A plugin's tests may not import another plugin, so `music` is a stand-in giving only the starting music.
 const MUSIC_SETTINGS: MusicSettingsService = {
@@ -32,38 +23,17 @@ const MUSIC_SETTINGS: MusicSettingsService = {
   }),
 };
 
-const musicStandIn = {
-  info: {
-    name: 'music',
-    version: 1,
-    api: PLUGIN_API_VERSION,
-    title: '',
-    description: '',
-    needs: [],
-  },
-  load: () =>
-    Promise.resolve({
-      start(api: PluginApi) {
-        api.services.provide('music.settings', MUSIC_SETTINGS);
-      },
-    }),
-};
-
-const logicStandIn = {
-  info: { ...musicStandIn.info, name: 'logic' },
-  load: () => Promise.resolve({}),
-};
-
 function startWithOnlyItsNeeds() {
-  return startPlugins({
-    catalog: [musicStandIn, logicStandIn, { info, load: () => Promise.resolve(contents) }],
-    chosen: ['music', 'logic', info.name],
+  return startWithBase(
+    [
+      makeServicePlugin('music', { 'music.settings': MUSIC_SETTINGS }),
+      makePlugin('logic'),
+      { info, load: () => Promise.resolve(contents) },
+    ],
+    ['music', 'logic', info.name],
     // The score words the pitches it rounds; here a text key stands for its words.
-    base: { ...makeBaseStandIns(), findText: (key: string) => key, notify: () => undefined },
-    reportError: (error) => {
-      throw error;
-    },
-  });
+    { ...makeBaseStandIns(), findText: (key: string) => key, notify: () => undefined },
+  );
 }
 
 const EMPTY_RENDER: HeadlessRender = {
