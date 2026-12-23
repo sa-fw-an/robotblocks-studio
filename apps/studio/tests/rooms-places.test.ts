@@ -57,7 +57,7 @@ test("another person's place is drawn with their name and colour, and their sele
   const [ana] = await startTwo(rooms);
   rooms.tellPlaces('member1', { member2: PLACE });
 
-  expect(ana.drawn()).toEqual([{ id: 'member2', name: 'Ben', color: 1, place: PLACE }]);
+  expect(ana.drawn()).toEqual([{ id: 'member2', name: 'Ben', color: 5, place: PLACE }]);
   expect(shownTo(ana)).toMatchObject({ blocks: { member2: 'b1' } });
 });
 
@@ -81,4 +81,12 @@ test('leaving the room draws nobody, and sends no more places', async () => {
 
   expect(ana.drawn()).toEqual([]);
   expect(rooms.places).toEqual([]);
+});
+
+test("a person has the colour the server gave them, in their own list and in everyone else's", async () => {
+  const both = await startTwo(rooms);
+
+  for (const person of both) {
+    expect(shownTo(person)).toMatchObject({ members: [{ color: 6 }, { color: 5 }] });
+  }
 });

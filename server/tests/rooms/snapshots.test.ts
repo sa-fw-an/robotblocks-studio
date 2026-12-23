@@ -34,8 +34,8 @@ test('a new member gets the newest snapshot, and their stream brings the steps a
   expect(body).toMatchObject({ member: me.member, key: me.key, seq: 2, project: '{"new":1}' });
   expect((await stream.next())?.data).toEqual({
     members: [
-      { member: ada.member, name: 'Ada' },
-      { member: me.member, name: 'Ben' },
+      { member: ada.member, name: 'Ada', color: 0 },
+      { member: me.member, name: 'Ben', color: 1 },
     ],
     host: ada.member,
     access: 'open',

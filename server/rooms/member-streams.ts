@@ -46,7 +46,7 @@ export function sendToRoom(room: Room): void {
 
 // Who is in a room, oldest member first, as others may see them: never with their keys.
 function listMembers(room: Room) {
-  return [...room.members.values()].map(({ id, name }) => ({ member: id, name }));
+  return [...room.members.values()].map(({ id, name, color }) => ({ member: id, name, color }));
 }
 
 // The newest tab with the host's pass, since an older one may be a page that was closed. Without one, the member here longest.

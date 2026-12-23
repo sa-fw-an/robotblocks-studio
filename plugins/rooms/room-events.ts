@@ -1,6 +1,5 @@
 import { drawPeople } from './draw-people';
 import { answerAsker } from './host-actions';
-import { giveColors } from './person-colors';
 import type { Seat } from './read-answers';
 import type { Asker, Member, Places, RoomPeople } from './read-people';
 import type { RoomEvents } from './room-line';
@@ -28,7 +27,7 @@ function takePeople(state: RoomState, { members, host, access }: RoomPeople): vo
   tellWhoMoved(state, members);
   // Only the host hears who asks, so a new host's list comes right after this.
   const askers = host === state.shown.me ? state.shown.askers : [];
-  change(state, { members: giveColors(state.shown.members, members), host, access, askers });
+  change(state, { members, host, access, askers });
   drawPeople(state);
 }
 

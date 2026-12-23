@@ -26,7 +26,7 @@ const ADDRESS = 'http://rooms.test';
 export class FakeRooms {
   room = 'room-code-1234567';
   steps: FakeStep[] = [];
-  members: { member: string; name: string }[] = [];
+  members: { member: string; name: string; color: number }[] = [];
   calls: string[] = [];
   access = 'open';
   password = '';
@@ -110,7 +110,8 @@ export class FakeRooms {
   private addMember(name: string): { member: string; key: string; pass: string } {
     this.madeMembers += 1;
     const member = `member${String(this.madeMembers)}`;
-    this.members.push({ member, name });
+    // Not in the order people came, so a test sees that the colour is the server's.
+    this.members.push({ member, name, color: 7 - this.madeMembers });
     this.tellMembers();
     const pass = `pass of ${member}`;
     this.passes.set(member, pass);

@@ -2,8 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import { answerAsker, removePerson } from '../host-actions';
-import type { Person } from '../person-colors';
-import type { Asker } from '../read-people';
+import type { Asker, Member } from '../read-people';
 import type { RoomShown, RoomState } from '../room-state';
 
 type RowButtonProps = { label: string; name: string; isDanger?: boolean; act: () => void };
@@ -53,7 +52,7 @@ export function AskerList({ state, askers }: { state: RoomState; askers: readonl
 }
 
 type In = Extract<RoomShown, { kind: 'in' }>;
-type PersonRowProps = { state: RoomState; shown: In; person: Person; askToRemove: () => void };
+type PersonRowProps = { state: RoomState; shown: In; person: Member; askToRemove: () => void };
 
 // One person, with a button to the block they selected or changed last while it is still in the project.
 function PersonRow({ state, shown, person, askToRemove }: PersonRowProps): ReactNode {
@@ -94,7 +93,7 @@ function PersonRow({ state, shown, person, askToRemove }: PersonRowProps): React
   );
 }
 
-type RemoveDialogProps = { state: RoomState; person: Person; close: () => void };
+type RemoveDialogProps = { state: RoomState; person: Member; close: () => void };
 
 function RemoveDialog({ state, person, close }: RemoveDialogProps): ReactNode {
   const find = (key: string) => state.api.text.find(key).replace('{name}', person.name);
