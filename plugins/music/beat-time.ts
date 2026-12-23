@@ -20,12 +20,15 @@ export function secondsAt(stretch: TempoStretch, wholeNotes: Fraction): number {
 }
 
 // A new stretch starts when the tempo changes, or when something else, like a wait in seconds, moved the time.
+/** The stretch that goes on at this place, time and tempo: `stretch` when it still fits them, else the fresh one starting there. */
+export function continueStretch(stretch: TempoStretch | null, fresh: TempoStretch): TempoStretch {
+  const isSameTempo = stretch !== null && stretch.bpm === fresh.bpm;
+  return isSameTempo && secondsAt(stretch, fresh.wholeNotes) === fresh.seconds ? stretch : fresh;
+}
+
 /** The tempo stretch a note starting at run time `startTime` is in, starting a new one when needed. */
 export function stretchAt(memory: MusicThreadMemory, startTime: number, bpm: number): TempoStretch {
-  const stretch = memory.stretch;
-  const isSameTempo = stretch !== null && stretch.bpm === bpm;
-  if (isSameTempo && secondsAt(stretch, memory.wholeNotesPlayed) === startTime) return stretch;
   const fresh = { seconds: startTime, wholeNotes: memory.wholeNotesPlayed, bpm };
-  memory.stretch = fresh;
-  return fresh;
+  memory.stretch = continueStretch(memory.stretch, fresh);
+  return memory.stretch;
 }
