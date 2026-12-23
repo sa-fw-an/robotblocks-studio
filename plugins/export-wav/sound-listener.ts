@@ -18,20 +18,29 @@ export function canListen(): boolean {
 /** Gets a listener ready. The browser's own recorder would be shorter code, but it leaves long silences out. */
 export async function openListener(): Promise<SoundListener> {
   const context = new AudioContext();
-  await context.audioWorklet.addModule(workletAddress);
+  try {
+    await context.audioWorklet.addModule(workletAddress);
+  } catch (error) {
+    void context.close();
+    throw error;
+  }
   const node = new AudioWorkletNode(context, 'listener', {
     channelCount: CHANNEL_COUNT,
     channelCountMode: 'explicit',
   });
   const heard: Int16Array<ArrayBuffer>[] = [];
-  node.port.addEventListener('message', ({ data }: MessageEvent<Float32Array[]>) => {
+  const keep = ({ data }: MessageEvent<Float32Array[]>) => {
     heard.push(wavSamples(data, data[0]?.length ?? 0));
-  });
+  };
   node.port.start();
   // It plays only silence, but some browsers run only what leads to the speakers.
   node.connect(context.destination);
   return {
-    start: (stream) => context.createMediaStreamSource(stream).connect(node),
+    start: (stream) => {
+      // Only from here: the audio thread sends silence too while Play gets ready.
+      node.port.addEventListener('message', keep);
+      context.createMediaStreamSource(stream).connect(node);
+    },
     finish: () => {
       void context.close();
       const samples = heard.reduce((sum, part) => sum + part.length, 0);
