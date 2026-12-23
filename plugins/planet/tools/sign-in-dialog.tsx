@@ -99,7 +99,10 @@ function SignInForm({ planet, take }: FormProps): ReactNode {
       confirm={{ words: find(isRecovering ? 'setPassword' : step), press }}
       cancel={{
         words: planet.api.text.find('trackDialog.cancel'),
-        press: planet.state.closeSignIn,
+        press: () => {
+          // The server may already have made the account, and it gives the recovery code only once.
+          if (!isSending) planet.state.closeSignIn();
+        },
       }}
     >
       <div className="planet-form">

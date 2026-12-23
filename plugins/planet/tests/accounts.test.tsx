@@ -114,6 +114,20 @@ test('when the session ended, it asks to sign in again as the same person, then 
   });
 });
 
+test('an account on its way can not be cancelled, so its recovery code is always shown', async () => {
+  fakeServer({ ...LIST, '/account/signUp': NEW_ACCOUNT });
+  await showPlanet();
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+  press(within(signInDialog()).getByRole('group'), 'Create account');
+  type(signInDialog(), 'Username', 'ana');
+  type(signInDialog(), 'Password', PASSWORD);
+  submit(signInDialog());
+
+  press(signInDialog(), 'Cancel');
+
+  expect(await screen.findByDisplayValue('AAAA-BBBB')).toBeTruthy();
+});
+
 test('a wrong password says so and keeps what was typed', async () => {
   fakeServer({
     ...LIST,
