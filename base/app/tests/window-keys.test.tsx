@@ -229,3 +229,17 @@ test('Shift+Space makes the stage fill the screen, and again puts it back, witho
   expect(stage.dataset.mode).toBe('card');
   expect(calls.map((call) => call[0])).not.toContain('play');
 });
+
+test('F6 passes over a space that is out of sight or blocked', async () => {
+  await showWindowWithStart();
+  const sidePanel = screen.getByRole('region', { name: 'Side panel' });
+  // As a phone's CSS hides its closed drawer, and as a minimized tool window is blocked.
+  sidePanel.style.display = 'none';
+  screen.getByRole('region', { name: 'Stage' }).inert = true;
+  screen.getByRole('banner').focus();
+
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
+  expect(document.activeElement).toBe(screen.getByRole('main'));
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
+  expect(document.activeElement).toBe(screen.getByRole('contentinfo'));
+});
