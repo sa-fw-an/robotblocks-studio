@@ -136,3 +136,16 @@ test('a packed body is refused by every route of Planet that reads one', async (
     expect(status, path).toBe(415);
   }
 });
+
+test('one IPv6 home is one caller for the hourly limits, whichever of its networks it calls from', async () => {
+  const address = await startPlanet({ TRUST_PROXY: 'yes' });
+  const report = async (caller: string) => {
+    const headers = { 'content-type': 'application/json', 'x-forwarded-for': caller };
+    return (await fetch(`${address}/report`, { method: 'POST', headers, body: '{}' })).status;
+  };
+
+  for (let network = 0; network < 5; network += 1) await report(`2001:db8:1:${network}::1`);
+
+  expect(await report('2001:db8:1:ff::1')).toBe(429);
+  expect(await report('2001:db8:1:100::1')).toBe(400);
+});
