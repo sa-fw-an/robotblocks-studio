@@ -1,30 +1,18 @@
 import { expect, test } from 'vitest';
 import { findParentLink, listChain } from '../src/index';
 import type { Project } from '../src/index';
-
-function makeProject(blocks: Project['blocks']): Project {
-  return {
-    format: 1,
-    id: 'p1',
-    title: 'Test',
-    created: '2026-12-15T00:00:00Z',
-    modified: '2026-12-15T00:00:00Z',
-    app: '0.1.0',
-    plugins: [],
-    blocks,
-    stacks: [{ top: 'b1', x: 0, y: 0 }],
-    settings: {},
-    pluginData: {},
-    assets: [],
-  };
-}
+import { EMPTY_PROJECT } from './empty-project';
 
 // b1 holds b2 in its mouth, and b3 hangs below b2.
-const PROJECT = makeProject({
-  b1: { name: 'test.start', inside: { do: 'b2' } },
-  b2: { name: 'test.say', next: 'b3' },
-  b3: { name: 'test.say' },
-});
+const PROJECT: Project = {
+  ...EMPTY_PROJECT,
+  stacks: [{ top: 'b1', x: 0, y: 0 }],
+  blocks: {
+    b1: { name: 'test.start', inside: { do: 'b2' } },
+    b2: { name: 'test.say', next: 'b3' },
+    b3: { name: 'test.say' },
+  },
+};
 
 test('listChain follows next from the first block to the last', () => {
   expect(listChain(PROJECT, 'b2')).toEqual(['b2', 'b3']);

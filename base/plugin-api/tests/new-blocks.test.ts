@@ -1,19 +1,11 @@
 import { expect, test } from 'vitest';
 import { makeIdMaker, newStacksStep } from '../src/index';
 import type { EditStep, Project } from '../src/index';
+import { EMPTY_PROJECT } from './empty-project';
 
 function makeProject(): Project {
   return {
-    format: 1,
-    id: 'p1',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
+    ...EMPTY_PROJECT,
     stacks: [
       { top: 'tool1', x: 100, y: 60 },
       { top: 'other', x: 500, y: 20 },
