@@ -66,6 +66,12 @@ test('an on-every-beat helper follows its Start: silent when muted, silent when 
   expect(soloOwn).toContain(LA_4_HZ);
 });
 
+test('an on-every-beat helper that plays on after its muted Start ends stays silent', async () => {
+  const longTune = { tune: [noteOf('1/4', 'la'), noteOf('1/4', 'la')] };
+
+  expect(await bookedHertz(makeProject([BEAT_HELPER], longTune, { muted: [0] }))).toEqual([]);
+});
+
 test('a "when I receive" stack still sounds while a Start is soloed', async () => {
   const stacks = [[block('logic.broadcast', { name: 'go' })], [noteOf('1/4')]];
   const receiver = { go: [noteOf('1/4', 'la')] };

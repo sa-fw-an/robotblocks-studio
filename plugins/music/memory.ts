@@ -270,8 +270,8 @@ type MusicSharedMemory = {
   masterTempo: { at: number; bpm: number; source: TempoSource | null }[];
   // The last `set-master-volume`, which the `volume` block gives.
   masterVolume: number;
-  // The thread each `on-every-beat` helper reads the notes of, by the helper's thread id.
-  beatHelperOwners: Record<string, ThreadId>;
+  // By each `on-every-beat` helper's thread id: the thread it reads the notes of, and the stack Mute and Solo follow.
+  beatHelperOwners: Record<string, { thread: ThreadId; home: BlockId }>;
   // The music memory of the latest thread each stack ran as, kept once it ends, so it can still be read.
   playedByStack: Record<BlockId, MusicThreadMemory>;
 };
