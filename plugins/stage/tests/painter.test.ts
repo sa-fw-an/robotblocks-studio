@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { expect, test } from 'vitest';
 import type { StageDrawing, StageSprite, StageSpriteLayer } from '../services';
+import type { FindImage } from '../paint-sprites';
 import { makeStagePainter } from '../stage-painter';
 import {
   addDrawing,
@@ -10,7 +11,9 @@ import {
   setBackground,
   setGrid,
   setMiddle,
+  spriteImages,
 } from '../stage-picture';
+import type { SpriteImage } from '../sprite-frames';
 import { callNames, makeFakeContext } from './fake-context';
 
 const WHITE = { hue: 0, shade: 100, grey: 0 };
@@ -33,12 +36,13 @@ function spriteOf(image: string, size: number, layer: StageSpriteLayer): StageSp
   return { image, at: { x: 0, y: 0 }, heading: 0, size, layer };
 }
 
-function startPainter() {
+const LOADED: SpriteImage = { image: new Image(), width: 40, height: 40 };
+
+function startPainter(findImage: FindImage = () => LOADED) {
   const picture = makePicture();
   const backdropContext = makeFakeContext();
   const drawingContext = makeFakeContext();
   const spriteContext = makeFakeContext();
-  const image = new Image();
   const painter = makeStagePainter({
     picture,
     backdropContext,
@@ -46,7 +50,7 @@ function startPainter() {
     spriteContext,
     findDefaultBackground: () => WHITE,
     isMotionReduced: () => false,
-    findImage: () => ({ image, width: 40, height: 40 }),
+    findImage,
   });
   painter.resize(1200, 900);
   backdropContext.calls.length = 0;
@@ -207,4 +211,26 @@ test('"50 turtles drawing together stay under about 16 ms per screen frame" (pai
 
   expect(linesPerFrame).toEqual(Array(FRAME_COUNT).fill(TURTLE_COUNT));
   expect(spritesPerFrame).toEqual(Array(FRAME_COUNT).fill(TURTLE_COUNT));
+});
+
+test('a sprite keeps its last loaded picture while its new ones load, so it never blinks', () => {
+  const loaded = new Map([['one', LOADED]]);
+  const { picture, painter, spriteContext } = startPainter((url) => loaded.get(url));
+  placeSprite(picture, 'turtle.s1', spriteOf('one', 40, 'actor'), 0);
+  painter.paint(0);
+
+  // Two new pictures come before the first of them has loaded.
+  placeSprite(picture, 'turtle.s1', spriteOf('two', 40, 'actor'), 1);
+  painter.paint(1);
+  placeSprite(picture, 'turtle.s1', spriteOf('three', 40, 'actor'), 2);
+  painter.paint(2);
+  const second = { ...LOADED, image: new Image() };
+  loaded.set('two', second);
+  painter.paint(3);
+
+  const drawn = spriteContext.drawnImages;
+  expect(drawn).toHaveLength(4);
+  expect(drawn[2]).toBe(LOADED.image);
+  expect(drawn[3]).toBe(second.image);
+  expect([...spriteImages(picture)]).toEqual(['three', 'two']);
 });
