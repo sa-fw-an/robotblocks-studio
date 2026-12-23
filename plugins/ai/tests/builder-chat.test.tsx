@@ -184,10 +184,11 @@ test('when another mode can’t do it, one button sends the same words to the Bu
   });
 });
 
-test('a wish sent on while the Builder works waits in its box, so only one job runs', async () => {
+test('a wish sent on while the Builder works waits in its box, under what is typed there, so only one job runs', async () => {
   const fetchFake = serverStaysSilent();
   await showBuilder();
   await wish('Make a song');
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Add a cat' } });
   pickMode('Tune maker');
   fetchFake.mockResolvedValueOnce(
     Response.json({ answer: 'Ask the Builder.', needsBuilder: true }),
@@ -196,6 +197,6 @@ test('a wish sent on while the Builder works waits in its box, so only one job r
 
   fireEvent.click(await screen.findByRole('button', { name: 'Let the Builder do it' }));
 
-  expect(screen.getByRole('textbox')).toHaveProperty('value', 'Clear my space');
+  expect(screen.getByRole('textbox')).toHaveProperty('value', 'Add a cat\nClear my space');
   expect(fetchFake).toHaveBeenCalledTimes(2);
 });
