@@ -42,13 +42,15 @@ test('one caller may send only so much in a day, even when nothing is kept', asy
   vi.stubEnv('PLANET_STORAGE_MB', '2000');
   const address = await startPlanet();
   const statuses: number[] = [];
-  const big = 'x'.repeat(9_000_000);
-  // 9 MB each: 11 fit in the day's 100 MB.
-  for (let round = 0; round < 12; round += 1) {
-    statuses.push((await send(address, 'PUT', '/edit', { projectData: big })).status);
+  // 9.99 MB each: 10 fit in the day's 100 MB, and leave less than the last, small one needs. The server hangs up
+  // on the one it refuses, so a big one would sometimes still be on its way.
+  const sizes = [...Array.from({ length: 10 }, () => 9_990_000), 150_000];
+  for (const size of sizes) {
+    const projectData = 'x'.repeat(size);
+    statuses.push((await send(address, 'PUT', '/edit', { projectData })).status);
   }
 
-  expect(statuses).toEqual([...Array.from({ length: 11 }, () => 400), 429]);
+  expect(statuses).toEqual([...Array.from({ length: 10 }, () => 400), 429]);
 });
 
 test('a storage limit that is not a number stops the server from starting', () => {
