@@ -42,8 +42,7 @@ file is the user's own, so anything in it may be wrong.
 `addReader` also adds a file opener for those endings with the reader plugin's `api.files`, so
 the app's Open a file… and a dropped file open them in Import music. It is the reader plugin's
 opener, so its problems are the reader's own text keys, and it goes when the reader plugin stops.
-The file opener reads the file, keeps its songs for the window (`opened-songs.ts`), opens the
-window, and says it handled the file.
+The file opener reads the file, keeps its songs for the window (`opened-songs.ts`), opens the window, and says it handled the file.
 
 ## The imported song
 
@@ -132,6 +131,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
     the bar that ends the repeat says it is played again after the jump (`isRepeatedAfterJump`).
   - **Too long:** bars that would play more than 20000 bars, which only a broken file makes (like
     a D.C. in every bar), give no order, so the reader says the file plays too long.
+- `timeBars(parts, startChanges)`: the bars' notes and changes in played order, timed from the start of the song. Where play goes back or skips on, the tempo, meter and key written before that bar, in any part, hold again.
 - `graceLengths(mainLength, group)`: how long each grace note before a main note plays. Grace
   notes take their time from the start of the main note, which plays the rest, so the bar keeps
   its length. A slashed group (acciaccatura) is crushed in: a 32nd note each, but at most half the

@@ -9,6 +9,7 @@ import { addParts, songParts } from './song-parts';
 import type { ImportSongService, SongFileType, SongReader } from './services';
 import { volumeOf } from './dynamic-volumes';
 import { drumOnStaff } from './staff-drums';
+import { timeBars } from './time-bars';
 import { ImportView } from './tools/import-view';
 import { writtenPitch } from './written-pitch';
 
@@ -59,6 +60,7 @@ export default definePlugin({
       drumOnStaff,
       graceLengths,
       playOrder,
+      timeBars,
       writtenPitch,
       volumeOf,
     };

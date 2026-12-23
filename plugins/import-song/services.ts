@@ -92,6 +92,15 @@ export type BarRepeat = {
   jumps: JumpMark[];
 };
 
+/** One bar (a measure) of a part: its notes and changes, timed from the bar's start, and how long it lasts. */
+export type SongBar = { notes: ImportedNote[]; changes: SongChange[]; length: Fraction };
+
+/** A part's bars as the file writes them, and their indexes in played order. */
+export type PlayedBars = { bars: readonly SongBar[]; order: readonly number[] };
+
+/** Each part's notes, and every part's changes, timed from the start of the song. */
+export type TimedSong = { notes: ImportedNote[][]; changes: SongChange[] };
+
 /** The grace notes before one main note: slashed (an acciaccatura) or not (an appoggiatura), and
  * each one's written length in whole notes, when the file gives it. */
 export type GraceGroup = { isSlashed: boolean; written: (Fraction | undefined)[] };
@@ -120,6 +129,9 @@ export type ImportSongService = {
   /** The bars' indexes in played order: each repeat played again, each ending only on its own pass,
    * then D.C. and D.S. jumps. Undefined when the bars would play too long, for a broken file. */
   playOrder(bars: readonly BarRepeat[]): number[] | undefined;
+  /** Times every part's bars from the start of the song, after the changes it starts with. Where play goes back or
+   * skips on, the tempo, meter and key written before that bar hold again. */
+  timeBars(parts: readonly PlayedBars[], startChanges: readonly SongChange[]): TimedSong;
   /** How long each grace note of a group plays, from the start of the main note, which plays the rest. */
   graceLengths(mainLength: Fraction, group: GraceGroup): Fraction[];
   /** A pitch written as a letter, sharps (above 0) or flats (below 0) and octave, like F♯4, as a key and spelling. */
