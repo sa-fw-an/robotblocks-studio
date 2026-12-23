@@ -40,6 +40,15 @@ async function putFile(octokit: Octokit, repo: string, file: FileToPut): Promise
   });
 }
 
+async function deleteBranch(octokit: Octokit, repo: string, branch: string): Promise<void> {
+  await octokit.request('DELETE /repos/{owner}/{repo}/git/refs/{ref}', {
+    owner: config.org,
+    repo,
+    ref: `heads/${branch}`,
+    headers: API_VERSION,
+  });
+}
+
 // The installation token travels in git's settings through the environment, never in the command line,
 // where another program on this computer could read it.
 async function pushAccess(repo: string) {
@@ -123,6 +132,9 @@ export const githubReal: GitHost = {
     });
     return data;
   },
+  async deleteBranch(repo, branch) {
+    await deleteBranch(await getAuthenticatedOctokit(), repo, branch);
+  },
   async listOpenPulls(repo) {
     const octokit = await getAuthenticatedOctokit();
     const { data } = await octokit.request('GET /repos/{owner}/{repo}/pulls', {
@@ -153,12 +165,7 @@ export const githubReal: GitHost = {
       state: 'closed',
       headers: API_VERSION,
     });
-    await octokit.request('DELETE /repos/{owner}/{repo}/git/refs/{ref}', {
-      owner: config.org,
-      repo,
-      ref: `heads/${data.head.ref}`,
-      headers: API_VERSION,
-    });
+    await deleteBranch(octokit, repo, data.head.ref);
   },
   async downloadZip(repo) {
     const octokit = await getAuthenticatedOctokit();

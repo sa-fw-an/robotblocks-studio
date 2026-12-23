@@ -4,7 +4,13 @@ import type { FileToPut, GitHost, NewBranch, RepoFile } from './git-host.ts';
 import { httpError } from './http-error.ts';
 import { branchSha, commitFile, git, gitBytes, emptyUnlessBusy } from './local-git.ts';
 import { existingRepoFolder, isSafeName, localHtmlUrl, repoFolder } from './local-github-paths.ts';
-import { createIssue, createPull, listOpenPulls, takeOutPull } from './local-github-records.ts';
+import {
+  createIssue,
+  createPull,
+  findOpenPull,
+  listOpenPulls,
+  markClosed,
+} from './local-github-records.ts';
 import { gitEnvironment } from './run-git.ts';
 import { checkSpace, folderBytes, noteSize } from './storage.ts';
 import { inTurn } from './turns.ts';
@@ -123,14 +129,24 @@ async function createBranch(repo: string, branch: string, sha: string): Promise<
   return { ref, object: { sha }, url: localHtmlUrl(repo, `/tree/${branch}`) };
 }
 
-// GitHub keeps a closed pull request's commits. Here its branch goes, and git throws away what only that branch held.
+// Git throws away what only that branch held. A branch that is gone already is fine.
+async function removeBranch(folder: string, branch: string): Promise<void> {
+  await git(folder, ['update-ref', '-d', `refs/heads/${checkRef(branch)}`]);
+  await git(folder, ['prune', '--expire=now']);
+  noteSize(folder);
+}
+
+async function deleteBranch(repo: string, branch: string): Promise<void> {
+  const folder = existingRepoFolder(repo);
+  await inTurn(folder, () => removeBranch(folder, branch));
+}
+
+// GitHub keeps a closed pull request's commits. Here its branch goes first, so when that fails it can be closed again.
 async function closePull(repo: string, number: number): Promise<void> {
   const folder = existingRepoFolder(repo);
   await inTurn(folder, async () => {
-    const branch = takeOutPull(repo, number);
-    await git(folder, ['update-ref', '-d', `refs/heads/${checkRef(branch)}`]);
-    await git(folder, ['prune', '--expire=now']);
-    noteSize(folder);
+    await removeBranch(folder, findOpenPull(repo, number).head.ref);
+    markClosed(repo, number);
   });
 }
 
@@ -173,6 +189,7 @@ export const githubLocal: GitHost = {
     return sha;
   },
   createBranch,
+  deleteBranch,
   listOpenPulls,
   createPull,
   closePull,

@@ -48,6 +48,7 @@ export type GitHost = {
   listCommits(repo: string): Promise<unknown[]>;
   getBranchSha(repo: string, branch: string): Promise<string>;
   createBranch(repo: string, branch: string, sha: string): Promise<NewBranch>;
+  deleteBranch(repo: string, branch: string): Promise<void>;
   listOpenPulls(repo: string): Promise<PullRequest[]>;
   createPull(repo: string, pull: NewPull): Promise<{ html_url: string }>;
   /** Closes an open pull request without taking it, and deletes its branch. */
