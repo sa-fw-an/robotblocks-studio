@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
+
+async function chooseCartesianGrid(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'View', exact: true }).click();
+  await page.getByRole('menuitemradio', { name: 'Cartesian', exact: true }).click();
+}
 
 test('the stage window has View and Clear before minimize and maximize', async ({ page }) => {
   await openApp(page);
@@ -31,8 +37,7 @@ test('the View menu lists the plane grids and the staffs, and ticks the chosen o
 
 test('Clear asks first, and Cancel keeps the grid chosen in the menu', async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'View', exact: true }).click();
-  await page.getByRole('menuitemradio', { name: 'Cartesian', exact: true }).click();
+  await chooseCartesianGrid(page);
 
   await page.getByRole('button', { name: 'Clear the stage' }).click();
 
@@ -45,8 +50,7 @@ test('Clear asks first, and Cancel keeps the grid chosen in the menu', async ({ 
 
 test('Clear hides a grid chosen in the menu', async ({ page }) => {
   await openApp(page);
-  await page.getByRole('button', { name: 'View', exact: true }).click();
-  await page.getByRole('menuitemradio', { name: 'Cartesian', exact: true }).click();
+  await chooseCartesianGrid(page);
 
   await page.getByRole('button', { name: 'Clear the stage' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Clear' }).click();
