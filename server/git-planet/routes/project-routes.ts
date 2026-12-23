@@ -116,6 +116,8 @@ function addChanges(router: Router, { checkFirst, withSave }: SaveGate, share: D
   // A browser claims every project it has a key for at once.
   const claim = hourlyLimit(600, 'Too many claims from this IP. Limit: 600 per hour.');
   const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
+  // A script can make up a new person for each like, so one caller gets only enough for a class.
+  const like = hourlyLimit(150, 'Too many likes from this IP. Limit: 150 per hour.');
   // Stops scripted mass publishing, floods of reports, and guessing an owner key.
   const publish = hourlyLimit(10, 'Too many publish requests from this IP. Limit: 10 per hour.');
   const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
@@ -126,7 +128,7 @@ function addChanges(router: Router, { checkFirst, withSave }: SaveGate, share: D
   router.post('/create-pr', change, offer, withSave(weighOffer, forOwner(handleCreatePR)));
   router.post('/closePR', change, body, forOwner(handleCloseOffer));
   router.post('/createBranch', change, body, forOwner(handleCreateBranch));
-  router.post('/like', change, body, handleLikeProject);
+  router.post('/like', like, body, handleLikeProject);
   router.post('/publish', publish, body, forOwner(handlePublishProject));
   router.put('/toggleVisibility', toggle, body, forOwner(handleToggleVisibility));
   router.post('/claim', claim, refuseSignedOut, body, withAccount(handleClaim));
