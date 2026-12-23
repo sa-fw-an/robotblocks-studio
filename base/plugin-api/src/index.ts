@@ -1,3 +1,4 @@
+export type { ActionsApi, AppAction } from './actions';
 export type { BlocksApi, EngineApi, PluginApi, ProgramApi } from './api';
 export type { AddedFile, AssetsApi } from './assets';
 export { base64ToBytes, bytesToBase64 } from './base64';

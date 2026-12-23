@@ -33,3 +33,12 @@ test('the card says more as the wait grows: after 10 seconds, 45 seconds and 2 m
   waitSeconds(75);
   expect(screen.getByText('status.verySlow')).toBeDefined();
 });
+
+test('what the AI is doing shows first, then the later words take over', () => {
+  cleanup();
+  render(<ThinkingCard find={(key) => key} words="Fixing it" />);
+  expect(screen.getByText('Fixing it')).toBeDefined();
+
+  waitSeconds(10);
+  expect(screen.getByText('status.stillWorking')).toBeDefined();
+});

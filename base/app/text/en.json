@@ -554,6 +554,10 @@
       "cancel": "Cancel",
       "cancelled": "{name} was cancelled."
     },
+    "actions": {
+      "open": "Open {name}",
+      "save": "Save {name}"
+    },
     "toolsList": {
       "search": "Find a tool",
       "noMatches": "No tools match your search.",
@@ -685,6 +689,15 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "select": "Select blocks",
+    "selection": {
+      "cut": "Cut",
+      "clear": "Clear selection",
+      "hint": "Tap blocks, or drag a box around them",
+      "done": "Done",
+      "duplicate": "Duplicate the selected blocks",
+      "copy": "Copy the selected blocks",
+      "delete": "Delete the selected blocks"
+    },
     "hideBlocks": "Hide blocks",
     "showBlocks": "Show blocks",
     "blockMenu": "Block menu",

@@ -523,6 +523,10 @@
       "cancel": "取消",
       "cancelled": "已取消{name}。"
     },
+    "actions": {
+      "open": "開啟{name}",
+      "save": "儲存{name}"
+    },
     "toolsList": {
       "search": "尋找工具",
       "noMatches": "沒有符合搜尋的工具。",
@@ -684,6 +688,15 @@
     "zoomIn": "放大",
     "zoomOut": "縮小",
     "select": "選取積木",
+    "selection": {
+      "cut": "剪下",
+      "clear": "取消選取",
+      "hint": "點選積木，或拖曳方框圈住它們",
+      "done": "完成",
+      "duplicate": "再製選取的積木",
+      "copy": "複製選取的積木",
+      "delete": "刪除選取的積木"
+    },
     "hideBlocks": "隱藏積木",
     "showBlocks": "顯示積木",
     "blockMenu": "積木選單",

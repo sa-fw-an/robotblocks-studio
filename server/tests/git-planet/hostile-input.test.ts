@@ -162,7 +162,7 @@ test.each(['.git', '.GIT', '.git.git'])(
     const made = await asThief(address, 'POST', '/create', asked);
 
     expect(fieldOf(made.body, 'repository')).not.toBe(mine.repoName);
-    const edit = { repoName: mine.repoName, projectData: 'dHdv' };
+    const edit = { repoName: mine.repoName, projectData: 'dHdv', commitMessage: 'Two' };
     expect((await asThief(address, 'PUT', '/edit', edit)).status).toBe(403);
     expect((await send(address, 'PUT', '/edit', edit)).status).toBe(200);
   },

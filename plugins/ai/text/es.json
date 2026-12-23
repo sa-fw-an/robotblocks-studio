@@ -9,6 +9,7 @@
   "modes": {
     "label": "Qué hace Preguntar",
     "helper": "Ayudante",
+    "builder": "Constructor",
     "tune": "Creador de melodías",
     "reflection": "Reflexión"
   },
@@ -23,6 +24,15 @@
       "beat": "Añade un ritmo de batería a mi melodía",
       "drawing": "Pon más colores en mi dibujo",
       "next": "¿Qué podría añadir ahora?"
+    },
+    "builder": {
+      "songAndPicture": "Haz una canción con un dibujo",
+      "dance": "Haz una melodía para bailar con batería",
+      "house": "Dibuja una casa de colores",
+      "addDrums": "Añade batería",
+      "faster": "Hazlo más rápido",
+      "clear": "Vacía mi espacio de trabajo",
+      "openScore": "Abre la partitura en vivo"
     },
     "tune": {
       "happy": "Haz una melodía alegre",
@@ -58,6 +68,35 @@
     "notPlaying": "El programa está en tu proyecto, pero nada empieza con Reproducir. Un deshacer lo quita.",
     "makeChange": "Hacer este cambio",
     "makeChangeWords": "Sí, por favor haz ese cambio en mi proyecto."
+  },
+  "builder": {
+    "log": "Tu chat con el Constructor",
+    "wish": "Di qué hacer y lo hago",
+    "example": "Vacía mi espacio y haz una canción alegre",
+    "intro": "Di lo que quieres y lo hago en tu proyecto.",
+    "note": "Deshacer quita cada cambio en tus bloques.",
+    "done": "Hecho.",
+    "letIt": "Que lo haga el Constructor",
+    "fixing": "Encontré un problema. Lo estoy arreglando…",
+    "stepsLabel": "Lo que hizo el Constructor",
+    "did": "Hecho: {step}",
+    "notDone": "No se pudo: {step}",
+    "stillFails": "Está en tu proyecto, pero una parte aún falla: {problem}",
+    "cantRead": "La aplicación no puede leer este programa: {problem}",
+    "gaveUp": "Lo intenté, pero no me salió bien, así que dejé tu proyecto como estaba. Prueba a pedirlo con otras palabras.",
+    "blocksChanged": "Tus bloques cambiaron mientras trabajaba, así que no los toqué. Pídemelo otra vez.",
+    "steps": {
+      "undone": "Deshice el último cambio",
+      "nothingToUndo": "No hay nada que deshacer",
+      "stopped": "Detenido",
+      "cleared": "Vacié el espacio de trabajo",
+      "alreadyEmpty": "El espacio de trabajo ya estaba vacío",
+      "made": "Hice los bloques",
+      "added": "Añadí bloques nuevos",
+      "renamed": "Cambié el título",
+      "playing": "Sonando",
+      "notPlaying": "Todavía nada empieza al tocar"
+    }
   },
   "tune": {
     "wish": "¿Qué melodía hago?",
@@ -117,7 +156,8 @@
     "tooLong": "La IA se quedó sin espacio antes de terminar su respuesta. Pide a quien lleva el servidor que elija un modelo que no piense antes, o que ponga AI_REASONING_EFFORT.",
     "noCredit": "La cuenta de la IA se ha quedado sin crédito, así que volver a intentarlo no servirá. Pide a quien lleva el servidor que revise la cuenta de la IA.",
     "tooManyToday": "Hoy has preguntado mucho. Vuelve mañana para preguntar más.",
-    "allUsedToday": "Preguntar ya respondió todo lo que puede hoy para todos. Inténtalo mañana."
+    "allUsedToday": "Preguntar ya respondió todo lo que puede hoy para todos. Inténtalo mañana.",
+    "tooBig": "Este proyecto es demasiado largo para que la IA lo cambie todo de una vez. Pide una parte nueva o cámbialo a mano."
   },
   "chat": {
     "newChat": "Nuevo chat",
@@ -150,6 +190,7 @@
   },
   "edits": {
     "keepSummary": "guardar el resumen",
-    "removeSummary": "quitar el resumen"
+    "removeSummary": "quitar el resumen",
+    "clear": "vaciar el espacio de trabajo"
   }
 }

@@ -523,6 +523,10 @@
       "cancel": "Cancelar",
       "cancelled": "{name} foi cancelado."
     },
+    "actions": {
+      "open": "Abrir {name}",
+      "save": "Salvar {name}"
+    },
     "toolsList": {
       "search": "Procurar uma ferramenta",
       "noMatches": "Nenhuma ferramenta combina com a sua busca.",
@@ -684,6 +688,15 @@
     "zoomIn": "Ampliar",
     "zoomOut": "Reduzir",
     "select": "Selecionar blocos",
+    "selection": {
+      "cut": "Recortar",
+      "clear": "Desfazer a seleção",
+      "hint": "Toque nos blocos ou arraste uma caixa em volta deles",
+      "done": "Concluir",
+      "duplicate": "Duplicar os blocos selecionados",
+      "copy": "Copiar os blocos selecionados",
+      "delete": "Excluir os blocos selecionados"
+    },
     "hideBlocks": "Esconder blocos",
     "showBlocks": "Mostrar blocos",
     "blockMenu": "Menu do bloco",

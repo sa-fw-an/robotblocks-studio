@@ -103,3 +103,15 @@ test('put with a problem changes nothing and gives its words', async () => {
   expect(code.put('mouse.fly(', 'replace')).toBeDefined();
   expect(applied).toEqual([]);
 });
+
+test('tryOut gives the project as it would be, and changes nothing', async () => {
+  const applied: EditStep[] = [];
+  const code = await codeService(TWO_STACKS, applied);
+
+  expect(code.tryOut(SQUARE, 'replace')?.stacks).toHaveLength(1);
+  const added = code.tryOut(SQUARE, 'add');
+  expect(added?.stacks).toHaveLength(3);
+  expect(Object.values(added?.blocks ?? {}).map((block) => block.name)).toContain('turtle.pen-up');
+  expect(code.tryOut('mouse.fly(', 'add')).toBeUndefined();
+  expect(applied).toEqual([]);
+});

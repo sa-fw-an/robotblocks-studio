@@ -9,6 +9,7 @@
   "modes": {
     "label": "Sor ne yapar",
     "helper": "Yardımcı",
+    "builder": "Yapıcı",
     "tune": "Melodi yapıcı",
     "reflection": "Düşünme"
   },
@@ -23,6 +24,15 @@
       "beat": "Melodime davul ritmi ekle",
       "drawing": "Çizimimi daha renkli yap",
       "next": "Sırada ne ekleyebilirim?"
+    },
+    "builder": {
+      "songAndPicture": "Resimli bir şarkı yap",
+      "dance": "Davullu bir dans ezgisi yap",
+      "house": "Renkli bir ev çiz",
+      "addDrums": "Davul ekle",
+      "faster": "Daha hızlı yap",
+      "clear": "Çalışma alanımı temizle",
+      "openScore": "Canlı notayı aç"
     },
     "tune": {
       "happy": "Neşeli bir melodi yap",
@@ -55,6 +65,35 @@
     "notPlaying": "Program projende, ama Çal'a basınca hiçbir şey başlamıyor. Bir kez geri almak onu kaldırır.",
     "makeChange": "Bu değişikliği yap",
     "makeChangeWords": "Evet, lütfen bu değişikliği projemde yap."
+  },
+  "builder": {
+    "log": "Yapıcı ile sohbetin",
+    "wish": "Ne yapılacağını söyle, ben yapayım",
+    "example": "Çalışma alanımı temizle ve neşeli bir şarkı yap",
+    "intro": "Ne istediğini söyle, projende ben yapayım.",
+    "note": "Geri Al, bloklarındaki her değişikliği geri alır.",
+    "done": "Tamam.",
+    "letIt": "Bunu Yapıcı yapsın",
+    "fixing": "Bir sorun buldum. Düzeltiyorum…",
+    "stepsLabel": "Yapıcı'nın yaptıkları",
+    "did": "Yapıldı: {step}",
+    "notDone": "Yapılamadı: {step}",
+    "stillFails": "Projende, ama bir yeri hâlâ hatalı: {problem}",
+    "cantRead": "Uygulama bu programı okuyamıyor: {problem}",
+    "gaveUp": "Denedim ama olmadı, bu yüzden projeni olduğu gibi bıraktım. Başka sözcüklerle iste.",
+    "blocksChanged": "Ben çalışırken blokların değişti, bu yüzden onlara dokunmadım. Yeniden iste.",
+    "steps": {
+      "undone": "Son değişiklik geri alındı",
+      "nothingToUndo": "Geri alınacak bir şey yok",
+      "stopped": "Durduruldu",
+      "cleared": "Çalışma alanı temizlendi",
+      "alreadyEmpty": "Çalışma alanı zaten boştu",
+      "made": "Bloklar yapıldı",
+      "added": "Yeni bloklar eklendi",
+      "renamed": "Başlık değiştirildi",
+      "playing": "Çalıyor",
+      "notPlaying": "Çal'a basınca henüz bir şey başlamıyor"
+    }
   },
   "tune": {
     "wish": "Hangi melodiyi yapayım?",
@@ -114,7 +153,8 @@
     "tooLong": "Yapay zekânın cevabını bitirmeden yeri doldu. Sunucuyu çalıştıran kişiden önce düşünmeyen bir model seçmesini ya da AI_REASONING_EFFORT ayarını yapmasını iste.",
     "noCredit": "Yapay zekâ hesabının kredisi bitti, bu yüzden tekrar denemek işe yaramaz. Sunucuyu çalıştıran kişiden yapay zekâ hesabını kontrol etmesini iste.",
     "tooManyToday": "Bugün çok soru sordun. Daha fazla sormak için yarın yine gel.",
-    "allUsedToday": "Sor bugün herkes için verebileceği bütün cevapları verdi. Yarın tekrar dene."
+    "allUsedToday": "Sor bugün herkes için verebileceği bütün cevapları verdi. Yarın tekrar dene.",
+    "tooBig": "Bu proje, yapay zekânın hepsini birden değiştirmesi için çok uzun. Yeni bir parça iste ya da elle değiştir."
   },
   "chat": {
     "newChat": "Yeni sohbet",
@@ -147,6 +187,7 @@
   },
   "edits": {
     "keepSummary": "özeti sakla",
-    "removeSummary": "özeti kaldır"
+    "removeSummary": "özeti kaldır",
+    "clear": "çalışma alanını temizleme"
   }
 }

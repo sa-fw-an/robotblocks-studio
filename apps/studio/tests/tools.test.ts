@@ -148,3 +148,19 @@ test('on a page with no tool windows, api.tools.open says so instead of waiting 
     base.kernel.apiFor('sea').tools.open('net');
   }).toThrow('This page has no tool windows');
 });
+
+test("a plugin's api.tools.undo takes back the last edit step, and says when there is none", async () => {
+  const sea = makeTestPlugin('sea', [], {});
+  const base = await startTestBase(['logic', 'sea'], [sea]);
+  const { program, tools } = base.kernel.apiFor('sea');
+  const stack = { top: 'x1', x: 0, y: 0 };
+  const changes: Change[] = [
+    { kind: 'addBlock', id: 'x1', block: { name: 'logic.print' } },
+    { kind: 'addStack', index: 0, stack },
+  ];
+  program.apply({ label: 'Add', source: 'tool', changes, focus: [] });
+
+  expect(tools.undo()).toBe(true);
+  expect(program.read().stacks).toEqual([]);
+  expect(tools.undo()).toBe(false);
+});

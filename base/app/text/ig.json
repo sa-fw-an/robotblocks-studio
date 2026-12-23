@@ -513,6 +513,10 @@
       "failed": "Enweghị ike ime {name}.",
       "cancel": "Kagbuo"
     },
+    "actions": {
+      "open": "Mepee {name}",
+      "save": "Chekwaa {name}"
+    },
     "toolsList": {
       "search": "Chọta ngwaọrụ",
       "noMatches": "Ọ dịghị ngwaọrụ dabara n'ihe ị chọrọ.",
@@ -674,6 +678,15 @@
     "zoomIn": "Mee ka ọ dị nso",
     "zoomOut": "Mee ka ọ dị anya",
     "select": "Họrọ ngọngọ",
+    "selection": {
+      "cut": "Bipụ",
+      "clear": "Hichapụ nhọrọ",
+      "hint": "Pịa ngọngọ, ma ọ bụ dọrọ igbe gburugburu ha",
+      "done": "Emechaala",
+      "duplicate": "Megharịa ngọngọ ahọrọ",
+      "copy": "Detuo ngọngọ ahọrọ",
+      "delete": "Hichapụ ngọngọ ahọrọ"
+    },
     "hideBlocks": "Zoo ngọngọ",
     "showBlocks": "Gosi ngọngọ",
     "blockMenu": "Menu ngọngọ",

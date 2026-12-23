@@ -48,10 +48,13 @@ export function useChat<Message extends SentMessage>() {
     setMessages((current) => current.map((message) => (message === old ? changed : message)));
   };
 
+  /** The learner's words this AI message answers. */
+  const wordsBefore = (message: Message) => messages[messages.indexOf(message) - 1]?.text ?? '';
+
   const shown = unanswered === undefined ? messages : [...messages, unanswered];
   // Nothing said and nothing asked yet: the place for starters.
   const isBlank = shown.length === 0 && state.kind === 'ready';
   const canEdit = unanswered !== undefined;
-  const actions = { setDraft, send, stop, tryAgain, edit, newChat, changeMessage };
+  const actions = { setDraft, send, stop, tryAgain, edit, newChat, changeMessage, wordsBefore };
   return { messages, shown, isBlank, canEdit, state, draft, ...actions };
 }
