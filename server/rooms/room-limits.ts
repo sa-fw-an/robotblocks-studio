@@ -52,6 +52,8 @@ export const MOST_ROOMS_A_CALLER = 50;
 export const JOIN_RULE: RateRule = { most: 60, windowMs: MINUTE_MS };
 // Counted for each member, not each address: about 30 calls a second, faster than anyone edits.
 export const MEMBER_CALL_RULE: RateRule = { most: 300, windowMs: 10 * SECOND_MS };
+// Wrong keys and broken bodies, all from one address: room for a class that reconnects together.
+export const REFUSED_CALL_RULE: RateRule = { most: 100, windowMs: MINUTE_MS };
 
 const DEFAULT_ROOMS = 500;
 const DEFAULT_PROJECTS_MB = 500;
