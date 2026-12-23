@@ -95,9 +95,10 @@
   outline: none;
 }
 
+/* The ring hugs the words, so it stays off the save state under them. */
 .rbs-title-name:focus-visible .rbs-title-words {
   outline: var(--rbs-focus-outline);
-  outline-offset: var(--rbs-focus-offset);
+  outline-offset: -1px;
 }
 
 /* Drawn on top of the title's touch target, which hangs over it: its words let presses through to the title,
