@@ -1,0 +1,147 @@
+/* The selection bar: what can be done with the selected blocks. Colours come only from the theme's CSS variables. */
+
+/* Its tray look is in overlays.css. The room at its end is for the workspace buttons. */
+.rbs-selection-bar {
+  inset-inline-start: 10px;
+  align-items: center;
+  max-width: calc(100% - 310px);
+  color: var(--ui-text);
+  font-size: var(--rbs-text-md);
+}
+
+.rbs-selection-bar > p {
+  margin: 0;
+  padding-inline: 12px;
+  font-weight: var(--rbs-weight-strong);
+}
+
+/* The hint in select mode is plain words; Done beside it is the one thing to press. */
+.rbs-selection-bar > p:has(+ .rbs-selection-done) {
+  font-weight: 400;
+}
+
+.rbs-selection-actions {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rbs-selection-button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: auto;
+  padding-inline: 10px 12px;
+  color: var(--ui-text);
+  font: inherit;
+  font-weight: 500;
+}
+
+.rbs-selection-button > .rbs-icon {
+  flex: none;
+}
+
+.rbs-selection-button > span {
+  white-space: nowrap;
+}
+
+.rbs-selection-clear {
+  flex: none;
+}
+
+.rbs-selection-bar .rbs-selection-done {
+  flex: none;
+  width: auto;
+  padding-inline: 14px;
+  color: var(--ui-focus);
+  font: inherit;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.rbs-selection-button[data-action='delete'],
+.rbs-selection-button[data-action='delete']:hover {
+  color: var(--ui-error);
+}
+
+/* A button that shows its words needs no tip. The others' tips show above, as the workspace buttons' do. */
+.rbs-selection-button[data-tip]::after {
+  display: none;
+}
+
+.rbs-selection-bar .rbs-square-button[data-tip]::after {
+  top: auto;
+  bottom: calc(100% + 0.375rem);
+  transform-origin: 50% 100%;
+}
+
+/* A mark for a stack below the view stays above the bar. */
+.rbs-editor-workspace:has(.rbs-selection-bar) .rbs-off-screen-mark[data-side='down'] {
+  margin-block-end: 64px;
+}
+
+/* With less room, only Delete keeps its word. */
+@container (max-width: 63rem) {
+  .rbs-selection-button:not([data-action='delete']) {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .rbs-selection-button:not([data-action='delete']) > span {
+    display: none;
+  }
+
+  .rbs-selection-button:not([data-action='delete'])[data-tip]::after {
+    display: block;
+  }
+}
+
+/* On a phone, or beside a wide palette bar, it is a row of its own above the workspace buttons:
+   the count and Clear, then the four actions with their words. */
+@container (max-width: 47rem) {
+  .rbs-editor-workspace .rbs-selection-bar {
+    inset-inline: 10px;
+    bottom: calc(68px + var(--rbs-tray-room, 0px));
+    flex-wrap: wrap;
+    max-width: 28rem;
+  }
+
+  .rbs-selection-bar > p {
+    flex: 1;
+  }
+
+  .rbs-selection-actions {
+    display: grid;
+    flex: 1 0 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    order: 1;
+  }
+
+  .rbs-selection-bar .rbs-selection-button[data-action] {
+    flex-direction: column;
+    gap: 2px;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    min-height: 52px;
+    padding: 4px;
+    font-size: var(--rbs-text-xs);
+    line-height: 1.2;
+  }
+
+  .rbs-selection-bar .rbs-selection-button[data-action] > span {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .rbs-selection-bar .rbs-selection-button[data-action]::after {
+    display: none;
+  }
+
+  /* A stage card in a bottom corner moves up above it. */
+  .rbs-workspace:has(.rbs-selection-bar) .rbs-stage-card[data-corner^='bottom'] {
+    margin-block-end: calc(var(--rbs-tray-room, 0px) + 7.5rem);
+  }
+}

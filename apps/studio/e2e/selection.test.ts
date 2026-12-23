@@ -64,3 +64,31 @@ test('select several blocks: they move as one undo step, and Ctrl A then Delete 
   await undo.click();
   await expect(workspaceBlocks(page)).toHaveCount(blockCount);
 });
+
+test('select mode: a box selects blocks, and the bar deletes them as one undo step', async ({
+  page,
+}) => {
+  await openApp(page);
+  await mouseDrag(
+    page,
+    await middleOf(paletteBlock(page, 'repeat 4')),
+    await inWorkspace(page, { x: 160, y: 300 }),
+  );
+  await expect(repeats(page)).toHaveCount(1);
+  await page.getByRole('button', { name: 'Select blocks' }).click();
+  const hint = page.getByRole('group', { name: 'Tap blocks, or drag a box around them' });
+  await expect(hint).toBeVisible();
+
+  const box = await repeats(page).boundingBox();
+  if (box === null) throw new Error('The block is not on the page');
+  await mouseDrag(page, { x: box.x - 30, y: box.y - 30 }, { x: box.x + 20, y: box.y + 20 });
+  const bar = page.getByRole('group', { name: '1 block selected' });
+  await bar.getByRole('button', { name: 'Delete' }).click();
+
+  await expect(workspaceBlocks(page)).toHaveCount(0);
+  await expect(workspace(page)).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(hint).toHaveCount(0);
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(repeats(page)).toHaveCount(1);
+});

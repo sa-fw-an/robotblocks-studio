@@ -678,6 +678,15 @@
     "zoomIn": "Hatunyachiy",
     "zoomOut": "Huch’uyyachiy",
     "select": "Bloquekunata akllay",
+    "selection": {
+      "cut": "Kuchuy",
+      "clear": "Akllasqata pichay",
+      "hint": "Bloquekunata llamiy, utaq muyuriqninpi cajata aysay",
+      "done": "Listo",
+      "duplicate": "Akllasqa bloquekunata iskay kuti ruway",
+      "copy": "Akllasqa bloquekunata kikinchay",
+      "delete": "Akllasqa bloquekunata chinkachiy"
+    },
     "hideBlocks": "Bloquekunata pakay",
     "showBlocks": "Bloquekunata rikuchiy",
     "blockMenu": "Bloquepa menún",

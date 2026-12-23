@@ -688,6 +688,15 @@
     "zoomIn": "Yakınlaştır",
     "zoomOut": "Uzaklaştır",
     "select": "Blokları seç",
+    "selection": {
+      "cut": "Kes",
+      "clear": "Seçimi temizle",
+      "hint": "Bloklara dokun ya da çevrelerine bir kutu çiz",
+      "done": "Bitti",
+      "duplicate": "Seçilen blokları çoğalt",
+      "copy": "Seçilen blokları kopyala",
+      "delete": "Seçilen blokları sil"
+    },
     "hideBlocks": "Blokları gizle",
     "showBlocks": "Blokları göster",
     "blockMenu": "Blok menüsü",

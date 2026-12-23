@@ -689,6 +689,15 @@
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
     "select": "Seleccionar bloques",
+    "selection": {
+      "cut": "Cortar",
+      "clear": "Quitar la selección",
+      "hint": "Toca bloques o arrastra un cuadro a su alrededor",
+      "done": "Listo",
+      "duplicate": "Duplicar los bloques seleccionados",
+      "copy": "Copiar los bloques seleccionados",
+      "delete": "Borrar los bloques seleccionados"
+    },
     "hideBlocks": "Ocultar bloques",
     "showBlocks": "Mostrar bloques",
     "blockMenu": "Menú del bloque",
