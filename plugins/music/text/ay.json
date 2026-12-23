@@ -45,6 +45,7 @@
     "sharp": "sostenido",
     "pitch-as": "tono mayjt'ayiri",
     "midi": "MIDI",
+    "fifty-cents": "50 centnaka",
     "octave": "octava",
     "unison": "unísono",
     "second": "segunda",
@@ -55,7 +56,9 @@
     "seventh": "séptima",
     "down-third": "aynachar tercera",
     "down-sixth": "aynachar sexta",
-    "define-mode": "modo uñt'ayaña"
+    "define-mode": "modo uñt'ayaña",
+    "major-3": "jila 3",
+    "perfect-5": "justa 5"
   },
   "errors": {
     "notNoteValue": "Mä kunka chanix mä jakhuñapawa, 1/4 ukham, ukampis '{value}' katuqi.",

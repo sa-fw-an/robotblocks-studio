@@ -45,6 +45,7 @@
     "sharp": "샤프",
     "pitch-as": "음높이 변환기",
     "midi": "MIDI",
+    "fifty-cents": "50센트",
     "octave": "옥타브",
     "unison": "완전 1도",
     "second": "2도",
@@ -56,7 +57,9 @@
     "down-third": "아래 3도",
     "down-sixth": "아래 6도",
     "define-mode": "선법 정하기",
-    "define-chord": "화음 정의"
+    "define-chord": "화음 정의",
+    "major-3": "장3도",
+    "perfect-5": "완전 5도"
   },
   "errors": {
     "notNoteValue": "음표 길이는 1/4처럼 숫자여야 하는데 '{value}'가 들어왔어요.",

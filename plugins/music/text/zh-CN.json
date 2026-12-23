@@ -45,6 +45,7 @@
     "sharp": "升号",
     "pitch-as": "音高转换器",
     "midi": "MIDI",
+    "fifty-cents": "50 音分",
     "octave": "八度",
     "unison": "同度",
     "second": "二度",
@@ -56,7 +57,9 @@
     "down-third": "向下三度",
     "down-sixth": "向下六度",
     "define-mode": "定义调式",
-    "define-chord": "定义和弦"
+    "define-chord": "定义和弦",
+    "major-3": "大 3 度",
+    "perfect-5": "纯 5 度"
   },
   "errors": {
     "notNoteValue": "音符时值必须是数字，比如 1/4，但收到的是“{value}”。",

@@ -45,6 +45,7 @@
     "sharp": "シャープ",
     "pitch-as": "音の高さの変かん",
     "midi": "MIDI",
+    "fifty-cents": "50セント",
     "octave": "オクターヴ",
     "unison": "ユニゾン（同じ音）",
     "second": "2度",
@@ -56,7 +57,9 @@
     "down-third": "3度下",
     "down-sixth": "6度下",
     "define-mode": "モードを定義する",
-    "define-chord": "和音を定義する"
+    "define-chord": "和音を定義する",
+    "major-3": "長3度",
+    "perfect-5": "完全5度"
   },
   "errors": {
     "notNoteValue": "音の長さは 1/4 のような数でなければなりませんが、'{value}' でした。",

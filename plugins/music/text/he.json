@@ -45,6 +45,7 @@
     "sharp": "דיאז",
     "pitch-as": "ממיר גובה צליל",
     "midi": "MIDI",
+    "fifty-cents": "50 סנטים",
     "octave": "אוקטבה",
     "unison": "יוניסון",
     "second": "סקונדה",
@@ -56,7 +57,9 @@
     "down-third": "טרצה למטה",
     "down-sixth": "סקסטה למטה",
     "define-mode": "הגדר מודוס",
-    "define-chord": "הגדר אקורד"
+    "define-chord": "הגדר אקורד",
+    "major-3": "טרצה גדולה",
+    "perfect-5": "קווינטה זכה"
   },
   "errors": {
     "notNoteValue": "ערך תו צריך להיות מספר, כמו 1/4, אבל התקבל '{value}'.",

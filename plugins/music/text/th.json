@@ -45,6 +45,7 @@
     "sharp": "ชาร์ป",
     "pitch-as": "ตัวแปลงระดับเสียง",
     "midi": "MIDI",
+    "fifty-cents": "50 เซนต์",
     "octave": "อ็อกเทฟ",
     "unison": "ยูนิซัน",
     "second": "คู่ 2",
@@ -56,7 +57,9 @@
     "down-third": "คู่ 3 ลง",
     "down-sixth": "คู่ 6 ลง",
     "define-mode": "กำหนดโหมด",
-    "define-chord": "กำหนดคอร์ด"
+    "define-chord": "กำหนดคอร์ด",
+    "major-3": "เมเจอร์ 3",
+    "perfect-5": "เพอร์เฟกต์ 5"
   },
   "errors": {
     "notNoteValue": "ค่าโน้ตต้องเป็นตัวเลข เช่น 1/4 แต่ได้ '{value}'",

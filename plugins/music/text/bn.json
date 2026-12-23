@@ -45,6 +45,7 @@
     "sharp": "শার্প",
     "pitch-as": "পিচ রূপান্তরক",
     "midi": "MIDI",
+    "fifty-cents": "50 সেন্ট",
     "octave": "অষ্টক",
     "unison": "একস্বর",
     "second": "দ্বিতীয়",
@@ -56,7 +57,9 @@
     "down-third": "নিচে তৃতীয়",
     "down-sixth": "নিচে ষষ্ঠ",
     "define-mode": "মোড সংজ্ঞায়িত করুন",
-    "define-chord": "কর্ড বানাও"
+    "define-chord": "কর্ড বানাও",
+    "major-3": "মেজর 3",
+    "perfect-5": "খাঁটি 5"
   },
   "errors": {
     "notNoteValue": "নোট মান একটা সংখ্যা হতে হবে, যেমন 1/4, কিন্তু পাওয়া গেল '{value}'।",
