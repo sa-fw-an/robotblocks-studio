@@ -137,9 +137,9 @@ test('the old invert takes its pitch from a name and an octave, then its style',
   });
 });
 
-test('the old measure block measures from the first pitch inside it to the last', async () => {
+test('the old measure blocks keep the pitches, and any other blocks, inside them', async () => {
   const blocks = [
-    [0, ['print', {}], 0, 0, [null, 1, null]],
+    [0, ['print', {}], 0, 0, [null, 1, 8]],
     [1, ['measureintervalsemitones', {}], 0, 0, [0, 2]],
     [2, ['pitch', {}], 0, 0, [1, 3, 4, 5]],
     [3, ['solfege', { value: 'sol' }], 0, 0, [2]],
@@ -147,29 +147,20 @@ test('the old measure block measures from the first pitch inside it to the last'
     [5, ['pitch', {}], 0, 0, [2, 6, 7, null]],
     [6, ['solfege', { value: 'do' }], 0, 0, [5]],
     [7, ['number', { value: 5 }], 0, 0, [5]],
+    [8, ['print', {}], 0, 0, [0, 9, null]],
+    [9, ['measureintervalscalar', {}], 0, 0, [8, 10]],
+    [10, ['forward', {}], 0, 0, [9, 11, null]],
+    [11, ['number', { value: 10 }], 0, 0, [10]],
   ];
 
   const { project } = await openAsProject('measure.tb', JSON.stringify(blocks));
 
   expect(project.blocks.b1).toEqual({
-    name: 'music.measure-semitones',
-    slots: { from: { name: 'sol', octave: 4 }, to: { name: 'do', octave: 5 } },
+    name: 'music.measure-semitones-inside',
+    inside: { do: 'b2' },
   });
-  expect(project.blocks.b2).toBeUndefined();
-});
-
-test('an old measure block around anything but typed pitches stays a placeholder', async () => {
-  const blocks = [
-    [0, ['print', {}], 0, 0, [null, 1, null]],
-    [1, ['measureintervalscalar', {}], 0, 0, [0, 2]],
-    [2, ['forward', {}], 0, 0, [1, 3, null]],
-    [3, ['number', { value: 10 }], 0, 0, [2]],
-  ];
-
-  const { project } = await openAsProject('measure-other.tb', JSON.stringify(blocks));
-
-  expect(project.blocks.b1?.name).toBe('old-app.measureintervalscalar');
-  expect(project.blocks.b1?.inside).toEqual({ mouth1: 'b2' });
+  expect(project.blocks.b2).toMatchObject({ name: 'music.pitch', next: 'b5' });
+  expect(project.blocks.b9).toEqual({ name: 'music.measure-scalar-inside', inside: { do: 'b10' } });
 });
 
 test('the old set relative volume makes the notes inside louder by a percent, as our accent does', async () => {
