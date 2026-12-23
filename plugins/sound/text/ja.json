@@ -7,6 +7,7 @@
     "tapToTurnOn": "タップすると音が出るようになります",
     "pausedByDevice": "音が止まりました。タップするとまた出るようになります。"
   },
+  "notLoaded": "いくつかの音を読みこめませんでした。",
   "picker": {
     "label": "楽器",
     "families": "楽器の種類",

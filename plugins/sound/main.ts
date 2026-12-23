@@ -39,7 +39,12 @@ async function loadProjectInstruments(api: PluginApi, run: RunInfo): Promise<voi
   await sound.untilQuiet();
   const values = api.program.findSlotValues('sound.instrument');
   const instruments = values.filter((value) => typeof value === 'string');
-  await showWhileLoading(api, sound.load(instruments));
+  const { failed } = await showWhileLoading(api, sound.load(instruments));
+  // Another plugin may add its instruments after this, so a name not added yet has not failed.
+  const added = sound.listInstruments();
+  if (failed.some((instrument) => added.includes(instrument))) {
+    api.notify('notLoaded', { kind: 'warning' });
+  }
 }
 
 export default definePlugin({

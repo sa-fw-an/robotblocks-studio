@@ -39,7 +39,7 @@ Nothing.
 - Other plugins add their own, like the drums plugin's kit, with `registerInstrument`. A source is a synth, a pitched sample (recordings and their notes) or an unpitched sample, which plays as recorded to its end, like a drum. A recording may carry `cents`: every note plays it that many cents higher, as the Sampler's cents slider tunes a sample.
 - A **designed synth** (`kind: 'designed-synth'`) is an instrument made in the Timbre tool: an oscillator (a wave and how many of its harmonics), an AM, FM or duo synth, partial weights, an envelope, filters and effects (`SynthDesign` in `services.ts`). Every note of it plays through the design's effects, then the note's own, and uses the design's vibrato when the note has none. Its release may be longer than the 0.5 s of the ready-made synths: each voice is counted as sounding, and kept, until its own fade-out is over. It plays live and offline through the same voice code (`tone-designed-synth.ts`).
 - Synths for noise: `white-noise`, `pink-noise` and `brown-noise`, which last the whole length of the sound.
-- An unknown instrument, or one whose file fails to load, plays a simple synth instead, and `load` reports it.
+- An unknown instrument, or one whose file fails to load, plays a simple synth instead, and `load` reports it. The next Play or preview tries the file again, and Play shows a warning when a sound did not load.
 
 ## Messages it sends
 

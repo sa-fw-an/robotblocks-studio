@@ -7,6 +7,7 @@
     "tapToTurnOn": "Tippe, um den Ton einzuschalten",
     "pausedByDevice": "Der Ton wurde angehalten. Tippe, um ihn wieder einzuschalten."
   },
+  "notLoaded": "Einige Klänge konnten nicht geladen werden.",
   "picker": {
     "label": "Instrument",
     "families": "Art des Instruments",
