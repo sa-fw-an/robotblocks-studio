@@ -17,12 +17,14 @@ import type { PlayedChange } from './played-changes';
  * and whether a tie held it on from the note before instead of striking it again. */
 export type PlayedPitch = { text: string; hz: number | undefined; isHeld: boolean };
 
-/** One note a thread played: where it starts and how long it is, in whole notes, and its markings. */
+/** One note a thread played: where it starts and how long it is, in whole notes and in seconds of run time, and its markings. */
 export type PlayedNote = {
   pitches: PlayedPitch[];
   drums: string[];
   start: Fraction;
   value: Fraction;
+  at: number;
+  seconds: number;
   articulation?: 'staccato' | 'slur';
   hairpin?: HairpinKind;
   isAccented: boolean;
@@ -36,8 +38,14 @@ export type PlayedNote = {
   source?: NoteSource;
 };
 
-/** Everything one thread played, in order. */
-export type PlayedThread = { thread: number; stack: string; name: string; notes: PlayedNote[] };
+/** Everything one thread played, in order, and the run time it started at. */
+export type PlayedThread = {
+  thread: number;
+  stack: string;
+  name: string;
+  startedAt: number;
+  notes: PlayedNote[];
+};
 
 // What the music plugin sends as `music.notePlayed` (plugins/music/README.md).
 type NotePlayed = {
@@ -45,6 +53,7 @@ type NotePlayed = {
   pitches: string[];
   drums: string[];
   start: number;
+  length: number;
   wholeNotesPlayed: string;
   noteValue: string;
   articulation?: 'staccato' | 'slur';
@@ -94,6 +103,8 @@ function readNote(
     drums: played.drums,
     start: readFraction(played.wholeNotesPlayed) ?? { top: 0, bottom: 1 },
     value: readFraction(played.noteValue) ?? { top: 0, bottom: 1 },
+    at: played.start,
+    seconds: played.length,
     isAccented,
     ...(articulation === undefined ? {} : { articulation }),
     ...(hairpin === undefined ? {} : { hairpin }),
@@ -149,8 +160,9 @@ function blocksOf(data: PlainObject): string[] {
 // Undefined when a field is missing or of the wrong type, so the message is skipped.
 function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   if (!isPlainObject(data)) return undefined;
-  const { thread, start, wholeNotesPlayed, noteValue } = data;
+  const { thread, start, length, wholeNotesPlayed, noteValue } = data;
   if (typeof thread !== 'number' || typeof start !== 'number') return undefined;
+  if (typeof length !== 'number') return undefined;
   if (typeof wholeNotesPlayed !== 'string' || typeof noteValue !== 'string') return undefined;
   const pitches = textListIn(data, 'pitches');
   const drums = textListIn(data, 'drums');
@@ -160,6 +172,7 @@ function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   const fields = {
     thread,
     start,
+    length,
     wholeNotesPlayed,
     noteValue,
     pitches,
@@ -182,6 +195,7 @@ function startedThreads(messages: readonly SentMessage[]): PlayedThread[] {
         thread: index + 1,
         stack: textIn(data, 'stack'),
         name: textIn(data, 'name'),
+        startedAt: message.runTime ?? 0,
         notes: [],
       };
     });

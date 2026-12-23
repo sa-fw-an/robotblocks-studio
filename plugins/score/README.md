@@ -36,6 +36,9 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   music from `music.settings` (the project's settings, else the preset's, else music's
   defaults), as Play starts.
   The score's tempo is the first part's.
+- A stack that starts after the first one, as on a broadcast, rests until its place in the first
+  one's music, to the nearest sixteenth note (`late-start.ts`). It shares the first one's pickup.
+  The Live score counts each turtle's bars from its own first note instead.
 - A key past seven sharps or flats is written as the key that sounds the same, tonic and
   signature both: G♯ major is A♭ major with four flats, D♭ minor is C♯ minor (`key-signature.ts`).
 - A key, meter or tempo change later on is written just before the next note, and only when it
