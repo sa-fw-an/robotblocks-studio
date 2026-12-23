@@ -74,6 +74,10 @@ function isSameArea(first: Area | undefined, second: Area | undefined): boolean 
   );
 }
 
+function hasSameBlocks(first: ReadonlySet<BlockId>, second: ReadonlySet<BlockId>): boolean {
+  return first.size === second.size && [...first].every((id) => second.has(id));
+}
+
 // A stack is drawn again only when something it shows changed, so a pan or a glow skips the others.
 function isSameStack(before: StackViewProps, after: StackViewProps): boolean {
   return (
@@ -81,7 +85,7 @@ function isSameStack(before: StackViewProps, after: StackViewProps): boolean {
     isSameArea(before.area, after.area) &&
     before.status === after.status &&
     before.actions === after.actions &&
-    before.running === after.running &&
+    hasSameBlocks(before.running, after.running) &&
     before.slotTarget === after.slotTarget
   );
 }
