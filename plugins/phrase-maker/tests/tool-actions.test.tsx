@@ -60,6 +60,18 @@ test('Clear, in the more menu, clears every mark', async () => {
   expect(cell('snare', 2).getAttribute('aria-pressed')).toBe('false');
 });
 
+test('Clear also empties the lyrics when no cell is marked', async () => {
+  await showPhraseMaker();
+  chooseMore('Show lyrics');
+  const box = screen.getByRole<HTMLInputElement>('textbox', { name: 'Lyrics, note 1' });
+  fireEvent.change(box, { target: { value: 'twin' } });
+  fireEvent.blur(box);
+
+  chooseMore('Clear');
+
+  expect(screen.getByRole<HTMLInputElement>('textbox', { name: 'Lyrics, note 1' }).value).toBe('');
+});
+
 test('Hide lyrics takes the lyric boxes away again', async () => {
   await showPhraseMaker();
   chooseMore('Show lyrics');
