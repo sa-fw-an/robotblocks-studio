@@ -96,7 +96,8 @@ one it shows equal temperament from C4.
   held. The tool shows the held changes, and the steps and Play all play it, but the project
   doesn't change. **Apply** puts every held change in as one edit step, so one undo takes them all
   back; **Cancel** drops them. Picking another temperament, turning the switch off, or closing the
-  tool drops them too. A held change is checked as a saved one is, and refused the same way.
+  tool drops them too. **Make blocks** is off until held changes are applied or cancelled, as its block
+  plays the saved steps. A held change is checked as a saved one is, and refused the same way.
 
 ## Needs
 
