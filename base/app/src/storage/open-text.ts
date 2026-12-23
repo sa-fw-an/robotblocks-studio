@@ -2,8 +2,9 @@ import type { ReplaceKeeper } from '@rbs/plugin-api';
 import type { AssetFiles, OpenProblem } from '@rbs/program';
 import { blobWrites } from './asset-blobs';
 import type { Autosave } from './autosave';
-import { forgetLeftBlankProject, isOpenProjectBlank } from './blank-project';
+import { forgetLeftBlankProject, isOpenProjectBlank, isStoredCopyBlank } from './blank-project';
 import type { OtherTabs } from './other-tabs';
+import { newProjectId } from './project-files';
 import * as store from './project-store';
 import type { ProjectStorageParts } from './project-storage';
 
@@ -63,6 +64,12 @@ export async function replaceOpenProject(
   assetFiles: AssetFiles,
 ): Promise<OpenProblem[]> {
   await running.autosave.flush();
+  const openId = running.program.read().id;
+  const isBlankHere = isOpenProjectBlank(running.program);
+  // Another tab has saved work into the project that is still blank here, so this one gets its own entry.
+  if (isBlankHere && !(await isStoredCopyBlank(running.database, openId))) {
+    return openAsNewEntry(running, store.withField(projectText, 'id', newProjectId()), assetFiles);
+  }
   const title = store.summaryOf(projectText)?.title ?? '';
   await keepOldProject(running, running.replaceKeepers(), title);
   const open = running.program.read();
