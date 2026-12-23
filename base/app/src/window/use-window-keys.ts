@@ -13,6 +13,7 @@ import { togglePaletteBar } from './palette-bar-shown';
 import { focusNextSpace } from './space-focus';
 import { findPluginShortcut } from './plugin-shortcuts';
 import { growOrShrinkStage, leaveFullStage } from './stage-grow';
+import type { SharedPlay } from './use-play';
 import type { UserSettings } from './user-settings';
 import { findWindowKeyAction, isKeyForPlugins, isSpaceForProgram } from './window-keys';
 import type { WindowKeyAction } from './window-keys';
@@ -20,6 +21,7 @@ import type { WindowKeyAction } from './window-keys';
 /** What the window's shortcuts act on. */
 export type WindowKeyParts = {
   run: RunSource;
+  pressPlay: SharedPlay['pressPlay'];
   engine: RunEngine;
   project: ProjectSource;
   announcer: Pick<Announcer, 'announce'>;
@@ -46,7 +48,7 @@ function announceSpace(workspace: HTMLElement | undefined, parts: WindowKeyParts
 }
 
 function playOrStop(parts: WindowKeyParts): void {
-  if (parts.run.read().status === 'stopped') void parts.run.play();
+  if (parts.run.read().status === 'stopped') void parts.pressPlay();
   else parts.engine.stop();
 }
 
@@ -56,7 +58,7 @@ type KeyParts = WindowKeyParts & { layoutSize: LayoutSize };
 const ACTIONS: Record<WindowKeyAction, (parts: KeyParts, root: HTMLElement) => void> = {
   playOrStop,
   play(parts) {
-    void parts.run.play();
+    void parts.pressPlay();
   },
   stop(parts) {
     parts.engine.stop();
