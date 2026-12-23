@@ -1,8 +1,9 @@
 import type { Request, Response } from 'express';
+import { getGitHost } from '../lib/choose-git-host.ts';
 import { logError } from '../lib/log-error.ts';
+import { getRepoJson } from '../lib/repo-file.ts';
 import { textField } from '../lib/request-fields.ts';
 import { sendRead } from '../lib/send-read.ts';
-import { getProjectDataAtCommit } from '../services/get-project-data-at-commit.ts';
 
 /** GET /getProjectDataAtCommit?repoName=&sha=: the project's projectData.json as it was at that commit. */
 export async function handleGetProjectDataWithCommit(req: Request, res: Response): Promise<void> {
@@ -13,8 +14,7 @@ export async function handleGetProjectDataWithCommit(req: Request, res: Response
     return;
   }
   try {
-    const result = await getProjectDataAtCommit(repoName, sha);
-    sendRead(res, result.projectData);
+    sendRead(res, await getRepoJson(getGitHost(), repoName, 'projectData.json', sha));
   } catch (error) {
     logError('handleGetProjectDataWithCommit', error);
     res.status(500).json({ message: 'Internal error' });
