@@ -44,7 +44,8 @@ function useBlockBehind(cover: RefObject<HTMLElement | null>): void {
 function useEscapeWhenFocusIsLost(cover: RefObject<HTMLElement | null>, close: () => void): void {
   useEffect(() => {
     function closeIfLost(event: KeyboardEvent): void {
-      if (event.key !== 'Escape' || document.activeElement !== document.body) return;
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (document.activeElement !== document.body) return;
       if (cover.current?.inert === true) return;
       event.preventDefault();
       close();
