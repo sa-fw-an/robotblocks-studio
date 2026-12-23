@@ -148,3 +148,25 @@ test('a plugin’s api.notify shows its own words in a banner under the toolbar'
   const toolbar = screen.getByRole('banner', { name: 'Toolbar' });
   expect(banner?.previousElementSibling).toBe(toolbar);
 });
+
+test("pressing a toast's action closes the toast, and a banner stays for another press", () => {
+  const { notify } = showNotifications();
+  const pressed: string[] = [];
+  notify({
+    kind: 'info',
+    words: 'Ben asks',
+    action: { words: 'Let in', act: () => pressed.push('in') },
+  });
+  notify({
+    kind: 'warning',
+    words: 'Full',
+    action: { words: 'Save', act: () => pressed.push('save') },
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Let in' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  expect(pressed).toEqual(['in', 'save']);
+  expect(screen.queryByText('Ben asks')).toBeNull();
+  expect(screen.queryByText('Full')).not.toBeNull();
+});
