@@ -1,4 +1,5 @@
 import './my-projects.css';
+import { useRef } from 'react';
 import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import { listFileOpeners } from '@rbs/kernel';
@@ -89,6 +90,15 @@ async function downloadOldVersion(storage: ProjectStorage, findText: FindText, i
   downloadFile(file.fileName, file.bytes, 'application/zip');
 }
 
+async function deleteAndSay(
+  { storage, findText, announcer }: Pick<MyProjectsProps, 'storage' | 'findText' | 'announcer'>,
+  project: ProjectSummary,
+): Promise<void> {
+  await storage.deleteProject(project.id);
+  const title = project.title || findText('window.untitled');
+  announcer.announce(fillWords(findText('storage.recentlyDeleted.moved'), { title }));
+}
+
 function ProjectList(props: {
   listed: ListedProjects;
   findText: FindText;
@@ -99,16 +109,17 @@ function ProjectList(props: {
 }) {
   const { storage, attempt, findText } = props;
   const { projects, backupIds } = props.listed;
+  const list = useRef<HTMLUListElement>(null);
   async function deleteProject(project: ProjectSummary): Promise<void> {
-    await storage.deleteProject(project.id);
-    const title = project.title || findText('window.untitled');
-    props.announcer.announce(fillWords(findText('storage.recentlyDeleted.moved'), { title }));
+    await attempt(() => deleteAndSay(props, project));
+    // The deleted row had the focus, so the list takes it.
+    list.current?.focus();
   }
   if (projects.length === 0) {
     return <EmptyState icon="folder" words={findText('storage.noProjects')} />;
   }
   return (
-    <ul className="rbs-project-list">
+    <ul ref={list} tabIndex={-1} className="rbs-project-list">
       {projects.map((project) => (
         <ProjectRow
           key={project.id}
@@ -116,7 +127,7 @@ function ProjectList(props: {
           findText={findText}
           onOpen={() => void props.openRow(project)}
           onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
-          onDelete={() => void attempt(() => deleteProject(project))}
+          onDelete={() => void deleteProject(project)}
           onDownloadOldVersion={
             backupIds.has(project.id)
               ? () => void attempt(() => downloadOldVersion(storage, findText, project.id))
