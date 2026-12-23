@@ -51,7 +51,10 @@
     "offlineText": "Yenidən onlayn olanda paylaşılan layihələr görünəcək.",
     "failedTitle": "Layihələr yüklənmədi",
     "firstTitle": "Hələ heç nə paylaşılmayıb",
-    "firstText": "Layihələrindən birini paylaş, burada görünsün."
+    "firstText": "Layihələrindən birini paylaş, burada görünsün.",
+    "byMaker": "{maker} layihələri",
+    "everyone": "Hamının layihələrini göstər",
+    "makerEmpty": "Bu müəllif hazırda heç nə paylaşmır."
   },
   "card": {
     "by": "müəllif: {maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "Keçidi buradan kopyala"
   },
   "mineList": {
-    "label": "Bu brauzerdən izlənənlər",
     "emptyTitle": "Hələ heç nə izlənmir",
     "empty": "Yadda saxladığın hər anı saxlamaq üçün layihəni izlə, hazır olanda isə onu Planetdə paylaş.",
     "track": "Layihəmi izlə…",
@@ -90,7 +92,9 @@
     "waiting": "Onlayn olmağı gözləyir",
     "open": "Aç",
     "search": "Layihələrimdə tap",
-    "noneFound": "Layihələrinin heç biri uyğun gəlmir."
+    "noneFound": "Layihələrinin heç biri uyğun gəlmir.",
+    "unclaimed": "Hələ hesabda deyil",
+    "signedOut": "Bütün layihələrini istənilən cihazdan görmək üçün daxil ol."
   },
   "travel": {
     "title": "Zamanda səyahət",
@@ -132,7 +136,7 @@
     "intro": "Planet bunu ilk an kimi saxlayır. Paylaşana qədər gizli qalır, amma keçidi olan hər kəs onu aça bilər. Sonra daha çox an yadda saxla, istənilən birinə geri qayıt və hazır olanda paylaş.",
     "name": "Ad",
     "description": "Bu nədir?",
-    "keyNote": "Sonradan onu yalnız bu brauzer dəyişə bilər. Bu saytın məlumatları silinsə və ya başqa brauzerdən istifadə etsən, heç kim dəyişə bilməz.",
+    "keyNote": "O, sənin hesabına aiddir, ona görə istənilən cihazdan dəyişə bilərsən.",
     "confirm": "İzləməyə başla",
     "cancel": "Ləğv et"
   },
@@ -235,14 +239,19 @@
     "cleared": "Dəyişikliklərin geri alındı. Geri al onları qaytarır.",
     "branched": "Budaq yaradıldı.",
     "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər.",
-    "offerClosed": "Təklif rədd edildi."
+    "offerClosed": "Təklif rədd edildi.",
+    "signedIn": "Daxil oldun.",
+    "signedOut": "Çıxış etdin.",
+    "claimed": "Bu brauzerdən hesabına keçən layihələr: {count}.",
+    "passwordChanged": "Parol dəyişdi.",
+    "accountDeleted": "Hesabın silindi."
   },
   "problems": {
     "off": "Bu server Planetsiz işləyir.",
     "noAnswer": "Planet cavab vermir. Bir azdan yenə yoxla.",
     "tooMany": "Eyni anda çox sorğu var. Bir az gözlə, sonra yenə yoxla.",
     "full": "Planet doludur. Hələlik ona yeni heç nə sığmır.",
-    "wrongKey": "Bu brauzer həmin layihəni dəyişə bilməz.",
+    "wrongKey": "Hesabın o layihəni dəyişə bilməz.",
     "notFound": "Həmin layihə artıq Planetdə yoxdur.",
     "badInput": "Planet bundan istifadə edə bilmədi. Sözləri yoxla və yenə cəhd et.",
     "tooBig": "Layihə paylaşmaq üçün çox böyükdür. Daha az səs və ya şəkillə yoxla.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "Artıq 5 yadda saxlama sinxronlaşmanı gözləyir. Əvvəlcə onları göndərmək üçün onlayn ol.",
     "stillWaiting": "Bu layihə əvvəlcə onlayn olmağı gözləyir.",
     "other": "Serverdə nəsə səhv getdi. Yenə yoxla.",
-    "notConnected": "Planetə server lazımdır."
+    "notConnected": "Planetə server lazımdır.",
+    "signIn": "Bunu etmək üçün daxil ol.",
+    "usernameTaken": "Bu istifadəçi adı tutulub. Başqasını yoxla.",
+    "easyPassword": "Bu parolu tapmaq çox asandır. Yan-yana bir neçə söz yoxla.",
+    "wrongPassword": "İstifadəçi adı və ya parol düz deyil.",
+    "notYourPassword": "Bu sənin parolun deyil.",
+    "wrongCode": "İstifadəçi adı və ya bərpa kodu düz deyil.",
+    "tooManyTries": "Həddən çox cəhd. Bir neçə dəqiqə gözlə, sonra yenidən yoxla.",
+    "draftsNeedSignIn": "Oflayn saxladıqlarını Planetə göndərmək üçün daxil ol."
   },
   "link": {
     "pressPlay": "Bu layihəni eşitmək üçün Səsləndir düyməsinə bas.",
     "play": "Səsləndir",
     "notConnected": "Bu keçid Planetdəki layihəni açır, amma Planet qoşulmayıb."
+  },
+  "account": {
+    "signIn": "Daxil ol",
+    "signUp": "Hesab yarat",
+    "yours": "Hesabın",
+    "signedInAs": "{username} kimi daxil olmusan",
+    "title": "Planetə daxil ol",
+    "why": "Hesabla layihələrin hər cihazda sənin qalır. Onları yalnız sən dəyişə bilərsən.",
+    "sessionEnded": "Sessiyan bitdi. Davam etmək üçün yenidən daxil ol. İşin saxlanılıb.",
+    "username": "İstifadəçi adı",
+    "usernameHint": "3-dən 20-yə qədər simvol: a-dan z-yə hərflər, rəqəmlər, - və ya _.",
+    "password": "Parol",
+    "passwordHint": "Ən azı 8 simvol. Yan-yana bir neçə söz yaxşıdır.",
+    "newPassword": "Yeni parol",
+    "passwordNow": "İndiki parol",
+    "showPassword": "Parolu göstər",
+    "hidePassword": "Parolu gizlət",
+    "forgot": "Parolu unutmusan?",
+    "backToSignIn": "Girişə qayıt",
+    "recoverNote": "Hesabı yaradanda saxladığın bərpa kodundan istifadə et. Sonra yeni kod alacaqsan.",
+    "signUpNote": "Əsl adını yazma: istifadəçi adını hamı görür. Planet e-poçtdan istifadə etmir, ona görə indi saxlamaq üçün bərpa kodu alacaqsan.",
+    "setPassword": "Parolu yadda saxla",
+    "changePassword": "Parolu dəyiş",
+    "changePasswordNote": "Burada girişin açıq qalır, bütün başqa yerlərdə bağlanır.",
+    "signOut": "Çıxış",
+    "delete": "Hesabı sil",
+    "deleteNote": "Hesabın və bütün layihələri Planetdən həmişəlik silinir. Bu cihazdakı layihələr qalır."
+  },
+  "recoveryCode": {
+    "title": "Bərpa kodunu saxla",
+    "body": "Parolu unutsan, “{username}” hesabına qayıtmağın tək yolu bu koddur. O, yalnız bu dəfə göstərilir.",
+    "label": "Bərpa kodu",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "save": "Fayl kimi saxla",
+    "done": "Saxladım",
+    "note": "Onu təhlükəsiz yerdə saxla və heç kimə göstərmə.",
+    "file": "{username} üçün Planet bərpa kodu: {code}"
   }
 }

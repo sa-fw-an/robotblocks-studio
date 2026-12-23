@@ -1,6 +1,6 @@
 import { useStore } from 'zustand';
 import type { BlockId, Position } from '@rbs/plugin-api';
-import { overlaps, worldArea } from './area';
+import { overlaps, rowArea } from './area';
 import type { Area } from './area';
 import type { BlockEditor } from './block-editor';
 import type { PressHandlers } from './pointer-press';
@@ -17,15 +17,13 @@ function areaBetween(first: Position, second: Position): Area {
   };
 }
 
-// The stacks' own blocks that the box touches; what is inside them comes with them.
+// The blocks whose row the box touches; what is below and inside them comes with them.
 function listBlocksInBox(editor: BlockEditor, box: SelectionBox): BlockId[] {
   const area = areaBetween(screenToWorld(editor, box.from), screenToWorld(editor, box.to));
   return editor
     .layoutsFor(editor.source.read())
     .flatMap((stack) =>
-      stack.boxes
-        .filter((block) => block.depth === 1 && overlaps(worldArea(stack, block), area))
-        .map((block) => block.id),
+      stack.boxes.filter((block) => overlaps(rowArea(stack, block), area)).map((block) => block.id),
     );
 }
 

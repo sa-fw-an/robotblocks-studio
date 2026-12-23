@@ -6,7 +6,12 @@ import { makeMemoryDatabase } from '../../../base/app/tests/memory-database';
 import { addMine } from '../../../plugins/planet/planet-memory';
 import { findPlanet } from '../../../plugins/planet/planet-state';
 import { makeFakeDraftsDb } from '../../../plugins/planet/tests/fake-drafts-db';
-import { storedMemory, storeMemory, TRACKED } from '../../../plugins/planet/tests/show-planet';
+import {
+  storedMemory,
+  storeMemory,
+  SIGNED_IN,
+  TRACKED,
+} from '../../../plugins/planet/tests/show-planet';
 import { messagesDelivered, startTestBase } from './test-base';
 
 afterEach(() => {
@@ -30,7 +35,7 @@ async function startWithTrackedProject() {
   });
   await storage.openLastProject();
   const { id } = program.read();
-  storeMemory({ mine: [{ ...TRACKED, project: id }] });
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, project: id }] });
   return { kernel, storage, program, id };
 }
 

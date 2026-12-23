@@ -51,7 +51,10 @@
     "offlineText": "Internetman kutimuptiyki rakinakusqa proyectokuna wakmanta rikukunqa.",
     "failedTitle": "Proyectokuna mana cargakurqanchu",
     "firstTitle": "Manaraq imapas rakinakusqachu",
-    "firstText": "Huk proyectoykita rakinakuy, kaypi rikukunqa."
+    "firstText": "Huk proyectoykita rakinakuy, kaypi rikukunqa.",
+    "byMaker": "{maker}-pa proyectonkuna",
+    "everyone": "Llapa runap proyectonkunata rikuchiy",
+    "makerEmpty": "Kaypi manam imapas kunan rakisqachu."
   },
   "card": {
     "by": "{maker} nisqapa",
@@ -80,7 +83,6 @@
     "linkLabel": "T'inkita kaymanta kikinchay"
   },
   "mineList": {
-    "label": "Kay navegadormanta qatipasqa",
     "emptyTitle": "Manaraq imapas qatipasqachu",
     "empty": "Huk proyectota qatipay waqaychasqayki sapa pachata hap’inaykipaq, listo kaspataq Planetapi rakinakuy.",
     "track": "Proyectoyta qatipay…",
@@ -90,7 +92,9 @@
     "waiting": "Internetman rinanpaq suyashan",
     "open": "Kichay",
     "search": "Mis proyectos nisqapi maskay",
-    "noneFound": "Mana mayqin proyectoykipas tupanchu."
+    "noneFound": "Mana mayqin proyectoykipas tupanchu.",
+    "unclaimed": "Manaraq cuentapichu",
+    "signedOut": "Yaykuy llapan proyectoykikunata mayqin aparatomantapas rikunaykipaq."
   },
   "travel": {
     "title": "Pachapi puriy",
@@ -132,7 +136,7 @@
     "intro": "Planetaqa kayta ñawpaq pacha hina waqaychan. Rakinaykikama pakasqa kanqa, ichaqa t'inkiyuqkunaqa kichayta atinkum. Qhipaman aswan pachakunata waqaychay, mayqinmanpas kutiy, listo kaspataq rakinakuy.",
     "name": "Suti",
     "description": "Imataq?",
-    "keyNote": "Kay navegadorllam qhipaman t’ikrayta atinqa. Kay sitiopa datonkuna pichasqa kaptin, utaq huk navegadorta llamk’achinki chayqa, manam pipas atinqachu.",
+    "keyNote": "Cuentaykipa kaqninmi, chayrayku mayqin aparatomantapas t'ikrayta atinki.",
     "confirm": "Qatipayta qallariy",
     "cancel": "Cancelar"
   },
@@ -235,14 +239,19 @@
     "cleared": "T’ikrasqaykikunaqa paskasqam. Paskayqa kutichimun.",
     "branched": "K’allma ruwasqa.",
     "offered": "T’ikrasqaykikunaqa haywarisqam. Ruwaqnin hap’iyta atin.",
-    "offerClosed": "Haywarisqa t'ikrayqa mana chaskisqachu."
+    "offerClosed": "Haywarisqa t'ikrayqa mana chaskisqachu.",
+    "signedIn": "Yaykurqankiña.",
+    "signedOut": "Lluqsirqankiña.",
+    "claimed": "Kay navegadormanta cuentaykiman pasaq proyectokuna: {count}.",
+    "passwordChanged": "Contraseña t'ikrasqa.",
+    "accountDeleted": "Cuentayki pichasqa."
   },
   "problems": {
     "off": "Kay servidorqa mana Planetayuqmi.",
     "noAnswer": "Planetaqa mana kutichinchu. Huk ratumanta wakmanta ruway.",
     "tooMany": "Ancha achkam huk kutipi. Huk rato suyay, chaymanta wakmanta ruway.",
     "full": "Planet hunt'asqaña. Kunanqa manan mosoqta waqaychayta atikunchu.",
-    "wrongKey": "Kay navegadorqa mana chay proyectota t’ikrayta atinchu.",
+    "wrongKey": "Cuentaykiqa manam chay proyectota t'ikrayta atinchu.",
     "notFound": "Chay proyectoqa manañam Planetapichu kashan.",
     "badInput": "Planetaqa mana chayta llamk’achiyta atirqanchu. Simikunata qhaway, wakmanta ruwaytaq.",
     "tooBig": "Proyectoqa ancha hatunmi rakinakunapaq. Aswan pisi t’uqyaykunawan utaq siq’ikunawan ruway.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "5 waqaychasqakunam ña kuskachanapaq suyashanku. Ñawpaqta internetman yaykuy kachanaykipaq.",
     "stillWaiting": "Kay proyectoqa ñawpaqta internetman rinanpaq suyashan.",
     "other": "Servidorpi imapas mana allinchu karqan. Wakmanta ruway.",
-    "notConnected": "Planetaqa servidorta munan."
+    "notConnected": "Planetaqa servidorta munan.",
+    "signIn": "Chayta ruwanaykipaq yaykuy.",
+    "usernameTaken": "Chay ruraqpa sutinqa kachkanñam. Hukta churay.",
+    "easyPassword": "Chay contraseñaqa facilla yachanapaq. Iskay kimsa simikunata huñuy.",
+    "wrongPassword": "Ruraqpa sutin utaq contraseña mana allinchu.",
+    "notYourPassword": "Chayqa manam contraseñaykichu.",
+    "wrongCode": "Ruraqpa sutin utaq código de recuperación mana allinchu.",
+    "tooManyTries": "Ancha achkha kutita yanarqanki. Huk minutokunata suyay, chaymanta hukmanta yanay.",
+    "draftsNeedSignIn": "Mana internetwan waqaychasqaykita Planetaman apachinaykipaq yaykuy."
   },
   "link": {
     "pressPlay": "Kay llamk'ayta uyarinaykipaq Waqachiy ñit'iy.",
     "play": "Waqachiy",
     "notConnected": "Kay t'inkiqa Planetapi huk proyectota kichan, ichaqa Planetaqa mana t'inkisqachu."
+  },
+  "account": {
+    "signIn": "Yaykuy",
+    "signUp": "Cuentata ruway",
+    "yours": "Cuentayki",
+    "signedInAs": "{username} hina yaykusqanki",
+    "title": "Planetaman yaykuy",
+    "why": "Cuentawanqa proyectoykikuna qampa kanku, mayqin aparatopipas. Qamllam t'ikrayta atinki.",
+    "sessionEnded": "Sesionniyki tukukun. Qatinaykipaq hukmanta yaykuy. Llamk'asqayki waqaychasqa kachkan.",
+    "username": "Ruraqpa sutin",
+    "usernameHint": "3-manta 20-kama: a-manta z-kama qillqakuna, yupaykuna, - utaq _.",
+    "password": "Contraseña",
+    "passwordHint": "Aswan pisi 8 qillqa. Iskay kimsa simikuna huñusqa allinmi.",
+    "newPassword": "Musuq contraseña",
+    "passwordNow": "Kunan contraseña",
+    "showPassword": "Contraseñata rikuchiy",
+    "hidePassword": "Contraseñata pakay",
+    "forgot": "¿Contraseñaykita qunqarqankichu?",
+    "backToSignIn": "Yaykuyman kutiy",
+    "recoverNote": "Cuentata ruwaspa waqaychasqayki código de recuperación nisqata llamk'achiy. Chaymanta musuq códigota chaskinki.",
+    "signUpNote": "Ama chiqap sutiykita churaychu: ruraqpa sutinta llapa runa rikun. Planetaqa manam correota llamk'achinchu, chayrayku kunan código de recuperación nisqata chaskinki allin waqaychanaykipaq.",
+    "setPassword": "Contraseñata waqaychay",
+    "changePassword": "Contraseñata t'ikray",
+    "changePasswordNote": "Kaypiqa ukhupi qhipanki, huk sitiokunamantaqa llapanmanta lluqsinki.",
+    "signOut": "Lluqsiy",
+    "delete": "Cuentata pichay",
+    "deleteNote": "Cuentayki llapan proyectonkunawan Planetamanta wiñaypaq chinkanqa. Kay aparatopi proyectokuna qhipanqa."
+  },
+  "recoveryCode": {
+    "title": "Código de recuperación nisqaykita waqaychay",
+    "body": "Contraseñaykita qunqaptiykiqa, kay códigollawanmi “{username}”-man kutiyta atinki. Kunallanmi rikukun.",
+    "label": "Código de recuperación",
+    "copy": "Kikinchay",
+    "copied": "Kikinchasqa",
+    "save": "Archivopi waqaychay",
+    "done": "Waqaycharqaniña",
+    "note": "Allin waqaychasqa kitipi churay, ama pimanpas rikuchiychu.",
+    "file": "{username}-paq Planeta código de recuperación: {code}"
   }
 }

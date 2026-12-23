@@ -27,38 +27,37 @@ export async function fetchSaveAt(
 /** Makes a branch, a second line of versions, from the newest version of a project of mine. */
 export async function makeBranch(
   server: ServerCheckService,
-  mine: Owned,
+  { repoName, token }: Owned,
   branchName: string,
 ): Promise<Answer<true>> {
   const body = {
-    repoName: mine.repoName,
-    key: mine.ownerKey,
+    repoName,
     branchName,
     branchedFrom: 'main',
   };
-  const answer = await askPlanet(server, { path: '/createBranch', method: 'POST', body });
+  const answer = await askPlanet(server, { path: '/createBranch', method: 'POST', body, token });
   return checked(answer, () => true);
 }
 
 /** Offers my remix's save to the project it came from, as a pull request its owner can take. */
 export async function offerChanges(
   server: ServerCheckService,
-  mine: Owned,
+  { repoName, token }: Owned,
   save: string,
 ): Promise<Answer<true>> {
-  const body = { forkRepo: mine.repoName, key: mine.ownerKey, updatedProjectData: save };
-  const answer = await askPlanet(server, { path: '/create-pr', method: 'POST', body });
+  const body = { forkRepo: repoName, updatedProjectData: save };
+  const answer = await askPlanet(server, { path: '/create-pr', method: 'POST', body, token });
   return checked(answer, () => true);
 }
 
 /** Turns down a change someone offered to a project of mine. Its maker keeps their remix. */
 export async function closeOffer(
   server: ServerCheckService,
-  mine: Owned,
+  { repoName, token }: Owned,
   number: number,
 ): Promise<Answer<true>> {
-  const body = { repoName: mine.repoName, key: mine.ownerKey, number };
-  const answer = await askPlanet(server, { path: '/closePR', method: 'POST', body });
+  const body = { repoName, number };
+  const answer = await askPlanet(server, { path: '/closePR', method: 'POST', body, token });
   return checked(answer, () => true);
 }
 

@@ -1,11 +1,18 @@
 import type { JsonValue, Reply } from '../json.ts';
 import type { AiTool } from './ai-route.ts';
 import type { BlockSpecs } from './block-specs.ts';
+import { BUILDER_MARK } from './build-rules.ts';
 import { CHILD_SAFE_RULES } from './child-safe.ts';
 import { codeProblem } from './code-check.ts';
 import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
 import type { DebugContext } from './debug-context.ts';
-import { debugReference, latestAsk, readDebugContext, readLatestAsk } from './debug-context.ts';
+import {
+  debugReference,
+  latestAsk,
+  readDebugContext,
+  readLatestAsk,
+  shownProject,
+} from './debug-context.ts';
 import type { HelperParts } from './debug-fit.ts';
 import { fitRequest, smallerParts } from './debug-fit.ts';
 import { BORROW_RULES, CAN_DO, CHANGE_MARK, DEBUG_RULES, STYLE } from './debug-rules.ts';
@@ -76,7 +83,8 @@ function projectMessage(context: DebugContext, sent: HelperParts): string {
   return parts.join('\n\n');
 }
 
-function debugMessages(context: DebugContext, sent: HelperParts): ModelMessage[] {
+/** The chat for a tool that works on the project: the project and its problems first, then the chat. */
+export function projectChat(context: DebugContext, sent: HelperParts): ModelMessage[] {
   const understood = 'I have your project. What shall we do?';
   return [
     { role: 'user', text: projectMessage(context, sent) },
@@ -88,8 +96,7 @@ function debugMessages(context: DebugContext, sent: HelperParts): ModelMessage[]
 // The whole request, or, when that is too big for the provider, a smaller one rather than none.
 function helperRequest(knowledge: Knowledge, context: DebugContext): ModelRequest {
   const whole: HelperParts = {
-    project: context.code,
-    isOutline: false,
+    ...shownProject(context),
     reference: debugReference(knowledge, context),
     guide: context.guide,
     borrowCode: context.borrowCode,
@@ -97,7 +104,7 @@ function helperRequest(knowledge: Knowledge, context: DebugContext): ModelReques
   };
   const promptOf = (sent: HelperParts) => ({
     system: systemPrompt(context, sent),
-    messages: debugMessages(context, sent),
+    messages: projectChat(context, sent),
   });
   const [first, ...smaller] = smallerParts(whole, context);
   return fitRequest([promptOf(first), ...smaller.map(promptOf)]);
@@ -108,10 +115,14 @@ function helperRequest(knowledge: Knowledge, context: DebugContext): ModelReques
 function debugReply(text: string, ask: string): Reply {
   const { answer, code } = splitProgram(text);
   const canChange = code === undefined && answer.includes(CHANGE_MARK);
-  const taken = takeLinks(answer.replace(CHANGE_MARK, ''), learnLinksFor(ask));
+  const taken = takeLinks(
+    answer.replace(CHANGE_MARK, '').replace(BUILDER_MARK, ''),
+    learnLinksFor(ask),
+  );
   const reply: Record<string, JsonValue> = { answer: taken.text };
   if (code !== undefined) reply.code = code;
   if (canChange) reply.canChange = true;
+  if (code === undefined && answer.includes(BUILDER_MARK)) reply.needsBuilder = true;
   if (taken.links.length > 0) reply.links = taken.links;
   return { status: 200, body: reply };
 }

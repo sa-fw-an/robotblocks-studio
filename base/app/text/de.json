@@ -523,6 +523,10 @@
       "cancel": "Abbrechen",
       "cancelled": "{name} wurde abgebrochen."
     },
+    "actions": {
+      "open": "{name} öffnen",
+      "save": "{name} speichern"
+    },
     "toolsList": {
       "search": "Ein Werkzeug finden",
       "noMatches": "Kein Werkzeug passt zu deiner Suche.",
@@ -684,6 +688,15 @@
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
     "select": "Blöcke auswählen",
+    "selection": {
+      "cut": "Ausschneiden",
+      "clear": "Auswahl aufheben",
+      "hint": "Tippe auf Blöcke oder ziehe einen Rahmen um sie",
+      "done": "Fertig",
+      "duplicate": "Ausgewählte Blöcke duplizieren",
+      "copy": "Ausgewählte Blöcke kopieren",
+      "delete": "Ausgewählte Blöcke löschen"
+    },
     "hideBlocks": "Blöcke verstecken",
     "showBlocks": "Blöcke zeigen",
     "blockMenu": "Blockmenü",

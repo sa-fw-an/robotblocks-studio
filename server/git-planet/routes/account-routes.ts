@@ -1,0 +1,38 @@
+import express from 'express';
+import type { RequestHandler, Router } from 'express';
+import { limitOpenCalls } from '../../open-calls.ts';
+import { jsonBody } from '../../read-body.ts';
+import { handleMe, handleSignOut, makeAccountHandlers } from '../controllers/account.ts';
+import { refuseSignedOut } from '../middleware/signed-in.ts';
+import { makePasswordCheck } from '../services/check-password.ts';
+import { hourlyLimit } from './hourly-limit.ts';
+
+// A name, two passwords or a code. A longer password is refused, not cut.
+const ACCOUNT_BODY = jsonBody({ mostBytes: 5_000 });
+
+// The answers hold tokens and recovery codes, which no browser or proxy may keep.
+const neverKept: RequestHandler = (_req, res, next) => {
+  res.setHeader('cache-control', 'no-store');
+  next();
+};
+
+/** Planet's account routes, mounted at /api/github/account. A class shares one address, so the limits fit a class. */
+export function makeAccountRouter(): Router {
+  const router = express.Router();
+  const handlers = makeAccountHandlers(makePasswordCheck());
+  const make = hourlyLimit(40, 'Too many new accounts from this IP. Limit: 40 per hour.');
+  const signIn = hourlyLimit(150, 'Too many sign-ins from this IP. Limit: 150 per hour.');
+  const recover = hourlyLimit(30, 'Too many recovery codes from this IP. Limit: 30 per hour.');
+  const change = hourlyLimit(30, 'Too many account changes from this IP. Limit: 30 per hour.');
+  const read = hourlyLimit(1200, 'Too many calls. Limit: 1200 per hour.');
+  // Passwords are checked one at a time. No caller may take the whole line.
+  router.use(neverKept, limitOpenCalls({ perCaller: 30, total: 60 }));
+  router.post('/signUp', make, ACCOUNT_BODY, handlers.signUp);
+  router.post('/signIn', signIn, ACCOUNT_BODY, handlers.signIn);
+  router.post('/recover', recover, ACCOUNT_BODY, handlers.recover);
+  router.get('/me', read, handleMe);
+  router.post('/signOut', read, ACCOUNT_BODY, handleSignOut);
+  router.post('/changePassword', change, refuseSignedOut, ACCOUNT_BODY, handlers.changePassword);
+  router.post('/delete', change, refuseSignedOut, ACCOUNT_BODY, handlers.deleteAccount);
+  return router;
+}

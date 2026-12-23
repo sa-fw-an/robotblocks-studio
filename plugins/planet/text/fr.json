@@ -51,7 +51,10 @@
     "offlineText": "Les projets partagés reviendront quand tu seras de nouveau en ligne.",
     "failedTitle": "Les projets n'ont pas pu se charger",
     "firstTitle": "Rien n'est encore partagé",
-    "firstText": "Partage un de tes projets et il apparaîtra ici."
+    "firstText": "Partage un de tes projets et il apparaîtra ici.",
+    "byMaker": "Projets de {maker}",
+    "everyone": "Voir les projets de tout le monde",
+    "makerEmpty": "Cette personne ne partage rien pour le moment."
   },
   "card": {
     "by": "par {maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "Copie le lien ici"
   },
   "mineList": {
-    "label": "Suivis depuis ce navigateur",
     "emptyTitle": "Rien de suivi pour l'instant",
     "empty": "Suis un projet pour garder chaque moment que tu enregistres, et partage-le sur Planète quand tu es prêt.",
     "track": "Suivre mon projet…",
@@ -90,7 +92,9 @@
     "waiting": "En attente d'être en ligne",
     "open": "Ouvrir",
     "search": "Chercher dans mes projets",
-    "noneFound": "Aucun de tes projets ne correspond."
+    "noneFound": "Aucun de tes projets ne correspond.",
+    "unclaimed": "Pas encore dans un compte",
+    "signedOut": "Connecte-toi pour voir tous tes projets, depuis n'importe quel appareil."
   },
   "travel": {
     "title": "Voyage dans le temps",
@@ -132,7 +136,7 @@
     "intro": "Planète garde ceci comme premier moment. Il reste caché jusqu'à ce que tu le partages, mais toute personne qui a le lien peut l'ouvrir. Enregistre d'autres moments plus tard, reviens à n'importe lequel, et partage-le quand tu es prêt.",
     "name": "Nom",
     "description": "Qu'est-ce que c'est ?",
-    "keyNote": "Seul ce navigateur pourra le modifier plus tard. Si les données de ce site sont effacées, ou si tu utilises un autre navigateur, personne ne pourra.",
+    "keyNote": "Il appartient à ton compte, donc tu peux le modifier depuis n'importe quel appareil.",
     "confirm": "Commencer le suivi",
     "cancel": "Annuler"
   },
@@ -235,14 +239,19 @@
     "cleared": "Tes changements sont annulés. Annuler les fait revenir.",
     "branched": "Branche créée.",
     "offered": "Tes changements sont proposés. Son auteur peut les reprendre.",
-    "offerClosed": "Proposition refusée."
+    "offerClosed": "Proposition refusée.",
+    "signedIn": "La connexion est faite.",
+    "signedOut": "La déconnexion est faite.",
+    "claimed": "Projets passés de ce navigateur à ton compte : {count}.",
+    "passwordChanged": "Mot de passe changé.",
+    "accountDeleted": "Ton compte est supprimé."
   },
   "problems": {
     "off": "Ce serveur fonctionne sans Planète.",
     "noAnswer": "Planète ne répond pas. Réessaie dans un moment.",
     "tooMany": "Trop de demandes à la fois. Attends un peu, puis réessaie.",
     "full": "Planet est plein. Rien de nouveau ne rentre pour le moment.",
-    "wrongKey": "Ce navigateur ne peut pas modifier ce projet.",
+    "wrongKey": "Ton compte ne peut pas modifier ce projet.",
     "notFound": "Ce projet n'est plus sur Planète.",
     "badInput": "Planète n'a pas pu utiliser ça. Vérifie les mots et réessaie.",
     "tooBig": "Le projet est trop gros pour être partagé. Essaie avec moins de sons ou d'images.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "5 enregistrements attendent déjà d'être synchronisés. Connecte-toi pour les envoyer d'abord.",
     "stillWaiting": "Ce projet doit d'abord être mis en ligne.",
     "other": "Un problème est arrivé sur le serveur. Réessaie.",
-    "notConnected": "Planète a besoin d'un serveur."
+    "notConnected": "Planète a besoin d'un serveur.",
+    "signIn": "Connecte-toi pour faire ça.",
+    "usernameTaken": "Ce nom d'utilisateur est déjà pris. Essaies-en un autre.",
+    "easyPassword": "Ce mot de passe est trop facile à deviner. Essaie quelques mots à la suite.",
+    "wrongPassword": "Le nom d'utilisateur ou le mot de passe n'est pas bon.",
+    "notYourPassword": "Ce n'est pas ton mot de passe.",
+    "wrongCode": "Le nom d'utilisateur ou le code de secours n'est pas bon.",
+    "tooManyTries": "Trop d'essais. Attends quelques minutes, puis réessaie.",
+    "draftsNeedSignIn": "Connecte-toi pour envoyer à Planète ce que tu as enregistré hors ligne."
   },
   "link": {
     "pressPlay": "Appuie sur Jouer pour écouter ce projet.",
     "play": "Jouer",
     "notConnected": "Ce lien ouvre un projet de Planète, mais Planète n'est pas connectée."
+  },
+  "account": {
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "yours": "Ton compte",
+    "signedInAs": "Connecté au compte {username}",
+    "title": "Se connecter à Planète",
+    "why": "Avec un compte, tes projets restent à toi, sur tous tes appareils. Toi seul peux les modifier.",
+    "sessionEnded": "Ta session est terminée. Reconnecte-toi pour continuer. Ton travail est gardé.",
+    "username": "Nom d'utilisateur",
+    "usernameHint": "3 à 20 caractères : lettres de a à z, chiffres, - ou _.",
+    "password": "Mot de passe",
+    "passwordHint": "Au moins 8 caractères. Quelques mots à la suite, c'est bien.",
+    "newPassword": "Nouveau mot de passe",
+    "passwordNow": "Mot de passe actuel",
+    "showPassword": "Montrer le mot de passe",
+    "hidePassword": "Cacher le mot de passe",
+    "forgot": "Mot de passe oublié ?",
+    "backToSignIn": "Retour à la connexion",
+    "recoverNote": "Utilise le code de secours gardé à la création du compte. Tu recevras ensuite un nouveau code.",
+    "signUpNote": "N'utilise pas ton vrai nom : tout le monde voit ton nom d'utilisateur. Planète n'utilise pas d'e-mail, alors tu recevras ensuite un code de secours à garder.",
+    "setPassword": "Enregistrer le mot de passe",
+    "changePassword": "Changer le mot de passe",
+    "changePasswordNote": "Tu restes connecté ici, et tu es déconnecté partout ailleurs.",
+    "signOut": "Se déconnecter",
+    "delete": "Supprimer le compte",
+    "deleteNote": "Ton compte et tous ses projets disparaissent de Planète pour toujours. Les projets de cet appareil restent."
+  },
+  "recoveryCode": {
+    "title": "Garde ton code de secours",
+    "body": "Si tu oublies ton mot de passe, ce code est le seul moyen de revenir dans « {username} ». Il n'est montré que cette fois.",
+    "label": "Code de secours",
+    "copy": "Copier",
+    "copied": "Copié",
+    "save": "Enregistrer dans un fichier",
+    "done": "Je l'ai gardé",
+    "note": "Garde-le en lieu sûr et ne le montre à personne.",
+    "file": "Code de secours Planète pour {username} : {code}"
   }
 }

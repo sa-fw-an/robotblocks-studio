@@ -5,12 +5,17 @@ import type { Version } from './read-versions';
 /** The project a remix came from, so it can say who made the first one. */
 export type Credit = { repoName: string; title: string };
 
-/** A project this browser tracks on Planet, with the secret owner key that lets it change it. */
+/** Who is signed in here. The token is null once the session ended, until the person signs in again. */
+type Account = { username: string; token: string | null };
+
+/** A project on Planet that is mine, or that waits here to be. */
 export type MyProject = {
   // The repo's name. While it waits to be made, it is a waiting name that starts with `waiting-`.
   repoName: string;
   title: string;
-  // Null while the project waits to be made on Planet, offline.
+  // The username of the account it belongs to; null while it waits to be made, or to be claimed with its key.
+  account: string | null;
+  // The key of a project from before accounts. It only serves to claim the project for an account.
   ownerKey: string | null;
   // The id of the project here that it tracks, so Save this moment knows where to save; null when none.
   project: string | null;
@@ -25,6 +30,7 @@ export type MyProject = {
 
 /** What Planet keeps in this browser, never in the project. */
 export type PlanetMemory = {
+  account: Account | null;
   mine: MyProject[];
   // This browser's anonymous id, so each like counts once.
   userId: string;
@@ -37,6 +43,7 @@ export type PlanetMemory = {
 
 /** What Planet keeps before anything is tracked. The id is made on first use. */
 export const EMPTY_MEMORY: PlanetMemory = {
+  account: null,
   mine: [],
   userId: '',
   liked: [],
@@ -72,6 +79,12 @@ function readCredit(value: PlainValue | undefined): Credit | null {
   return repoName === undefined || title === undefined ? null : { repoName, title };
 }
 
+function readAccount(value: PlainValue | undefined): Account | null {
+  if (value === undefined || !isPlainObject(value)) return null;
+  const username = textOf(value.username);
+  return username === undefined ? null : { username, token: textOf(value.token) ?? null };
+}
+
 function readVersion(value: PlainValue): Version | undefined {
   if (!isPlainObject(value)) return undefined;
   const { sha, message, created } = value;
@@ -89,6 +102,7 @@ function readMyProject(value: PlainValue): MyProject | undefined {
   return {
     repoName,
     title,
+    account: textOf(value.account) ?? null,
     ownerKey: textOf(value.ownerKey) ?? null,
     project: textOf(value.project) ?? null,
     remixedFrom: readCredit(value.remixedFrom),
@@ -103,6 +117,7 @@ export function readMemory(saved: PlainValue | undefined): PlanetMemory {
   if (saved === undefined || !isPlainObject(saved)) return EMPTY_MEMORY;
   const mine = isList(saved.mine) ? saved.mine.map(readMyProject) : [];
   return {
+    account: readAccount(saved.account),
     mine: mine.filter((project) => project !== undefined),
     userId: textOf(saved.userId) ?? '',
     liked: textsOf(saved.liked),
@@ -112,9 +127,21 @@ export function readMemory(saved: PlainValue | undefined): PlanetMemory {
   };
 }
 
+/** True for a project that waits to be made on Planet. */
+export function isWaiting(mine: MyProject): boolean {
+  return mine.account === null && mine.ownerKey === null;
+}
+
+/** The projects to show as mine: the signed-in account's, and those that belong to no account yet. Another account's
+ * stay in memory unseen, so they are tracked again when that person signs in. */
+export function myProjects(memory: PlanetMemory): MyProject[] {
+  const username = memory.account?.username ?? null;
+  return memory.mine.filter((mine) => mine.account === null || mine.account === username);
+}
+
 /** The project of mine that tracks the project open here, if any. */
 export function findTracked(memory: PlanetMemory, openProjectId: string): MyProject | undefined {
-  return memory.mine.find((mine) => mine.project === openProjectId);
+  return myProjects(memory).find((mine) => mine.project === openProjectId);
 }
 
 /** Memory with one project of mine changed, found by its repo's name. */
@@ -155,11 +182,17 @@ export function addMine(memory: PlanetMemory, added: MyProject): PlanetMemory {
   return { ...memory, mine: [added, ...others] };
 }
 
-/** A new project of mine with nothing saved about it yet but its name, key and the project it tracks. */
+/** Memory after the signed-in account was deleted, with its projects. */
+export function withoutAccount(memory: PlanetMemory): PlanetMemory {
+  const mine = memory.mine.filter((each) => each.account !== memory.account?.username);
+  return { ...memory, account: null, mine };
+}
+
+/** A new project of an account, or one that waits when `account` is null, and the project here it tracks. */
 export function newMine(
-  made: { repoName: string; title: string; ownerKey: string | null },
+  made: { repoName: string; title: string; account: string | null },
   project: string | null,
   remixedFrom: Credit | null = null,
 ): MyProject {
-  return { ...made, project, remixedFrom, isShown: false, here: null, recent: [] };
+  return { ...made, ownerKey: null, project, remixedFrom, isShown: false, here: null, recent: [] };
 }

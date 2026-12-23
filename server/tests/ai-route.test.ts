@@ -192,3 +192,21 @@ test('when asking again fails, a tool that can show words anyway gets the first 
 
   expect(reply).toEqual({ status: 200, body: { anyway: 'first' } });
 });
+
+test('a request the provider refuses is asked again smaller, when the tool has a smaller one', async () => {
+  const answers = [
+    new Response('{}', { status: 413 }),
+    Response.json({ choices: [{ message: { content: 'short' } }] }),
+  ];
+  vi.stubGlobal('fetch', () => Promise.resolve(answers.shift()));
+  vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+  const tool: AiTool = {
+    ...REPEAT,
+    toReply: (text, _body, isSmall) => replyWithAnswer(`${text} ${String(isSmall)}`),
+    toSmallRequest: () => ({ system: '', messages: [{ role: 'user', text: 'hi' }], maxTokens: 5 }),
+  };
+
+  const reply = await makeAiRoute(CONFIG, NO_LIMIT, tool)({ ...CALL, body: { say: 'hello' } });
+
+  expect(reply).toEqual({ status: 200, body: { answer: 'short true' } });
+});

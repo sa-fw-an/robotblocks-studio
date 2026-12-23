@@ -88,5 +88,5 @@ networks:
   outside: {}
 
 volumes:
-  # Planet's projects and its list of them. Only the server's container sees it.
+  # Planet's projects, its list of them, and its accounts. Only the server's container sees it.
   data: {}

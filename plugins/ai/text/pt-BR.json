@@ -9,6 +9,7 @@
   "modes": {
     "label": "O que Perguntar faz",
     "helper": "Ajudante",
+    "builder": "Construtor",
     "tune": "Criador de melodias",
     "reflection": "Reflexão"
   },
@@ -23,6 +24,15 @@
       "beat": "Adicione uma batida de bateria à minha melodia",
       "drawing": "Deixe meu desenho mais colorido",
       "next": "O que eu poderia adicionar agora?"
+    },
+    "builder": {
+      "songAndPicture": "Faça uma música com um desenho",
+      "dance": "Faça uma música de dança com bateria",
+      "house": "Desenhe uma casa colorida",
+      "addDrums": "Adicione bateria",
+      "faster": "Deixe mais rápido",
+      "clear": "Limpe meu espaço de trabalho",
+      "openScore": "Abra a partitura ao vivo"
     },
     "tune": {
       "happy": "Faça uma melodia alegre",
@@ -55,6 +65,35 @@
     "notPlaying": "O programa está no seu projeto, mas nada começa ao Executar. Um Desfazer tira ele de volta.",
     "makeChange": "Fazer esta mudança",
     "makeChangeWords": "Sim, por favor, faça essa mudança no meu projeto."
+  },
+  "builder": {
+    "log": "Sua conversa com o Construtor",
+    "wish": "Diga o que fazer e eu faço",
+    "example": "Limpe meu espaço e faça uma música alegre",
+    "intro": "Diga o que você quer e eu faço no seu projeto.",
+    "note": "Desfazer tira cada mudança nos seus blocos.",
+    "done": "Pronto.",
+    "letIt": "Deixar o Construtor fazer",
+    "fixing": "Achei um problema. Estou consertando…",
+    "stepsLabel": "O que o Construtor fez",
+    "did": "Feito: {step}",
+    "notDone": "Não deu: {step}",
+    "stillFails": "Está no seu projeto, mas uma parte ainda dá errado: {problem}",
+    "cantRead": "O aplicativo não consegue ler este programa: {problem}",
+    "gaveUp": "Tentei, mas não deu certo, então deixei seu projeto como estava. Tente pedir com outras palavras.",
+    "blocksChanged": "Seus blocos mudaram enquanto eu trabalhava, então não mexi neles. Peça de novo.",
+    "steps": {
+      "undone": "Desfiz a última mudança",
+      "nothingToUndo": "Nada para desfazer",
+      "stopped": "Parado",
+      "cleared": "Limpei o espaço de trabalho",
+      "alreadyEmpty": "O espaço de trabalho já estava vazio",
+      "made": "Fiz os blocos",
+      "added": "Adicionei blocos novos",
+      "renamed": "Mudei o título",
+      "playing": "Tocando",
+      "notPlaying": "Nada começa ao tocar ainda"
+    }
   },
   "tune": {
     "wish": "Que melodia eu devo fazer?",
@@ -114,7 +153,8 @@
     "tooLong": "A IA ficou sem espaço antes de terminar a resposta. Peça para a pessoa que cuida do servidor escolher um modelo que não pensa antes, ou configurar AI_REASONING_EFFORT.",
     "noCredit": "A conta da IA ficou sem crédito, então tentar de novo não vai adiantar. Peça para a pessoa que cuida do servidor verificar a conta da IA.",
     "tooManyToday": "Você perguntou bastante hoje. Volte amanhã para perguntar mais.",
-    "allUsedToday": "Perguntar já respondeu tudo o que pode para todo mundo hoje. Tente de novo amanhã."
+    "allUsedToday": "Perguntar já respondeu tudo o que pode para todo mundo hoje. Tente de novo amanhã.",
+    "tooBig": "Este projeto é longo demais para a IA mudar tudo de uma vez. Peça uma parte nova ou mude à mão."
   },
   "chat": {
     "newChat": "Nova conversa",
@@ -147,6 +187,7 @@
   },
   "edits": {
     "keepSummary": "guardar o resumo",
-    "removeSummary": "remover o resumo"
+    "removeSummary": "remover o resumo",
+    "clear": "limpar o espaço de trabalho"
   }
 }
