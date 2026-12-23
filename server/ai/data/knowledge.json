@@ -225,7 +225,7 @@
     "id": "plugin:turtle",
     "kind": "plugin",
     "title": "Turtle",
-    "text": "A turtle for each stack that moves and draws with its pen. Its blocks: arc, back, bezier, clear, colour, control point 1, control point 2, fill, forward, turtle value, grey, heading, hollow line, left, blue, pen colour, pen down, green, red, pen size, pen up, right, set colour, set font, set grey, set heading, set hue, set pen size, set shade, set translucency, set turtle value, set xy, shade, wrap, write, x, y."
+    "text": "A turtle for each stack that moves and draws with its pen. Its blocks: arc, back, bezier, change turtle value, clear, colour, control point 1, control point 2, fill, forward, turtle value, grey, heading, hollow line, left, blue, pen colour, pen down, green, red, pen size, pen up, right, set colour, set font, set grey, set heading, set hue, set pen size, set shade, set translucency, set turtle value, set xy, shade, wrap, write, x, y."
   },
   {
     "id": "plugin:web-links",
@@ -2170,6 +2170,12 @@
     "kind": "block",
     "title": "bezier",
     "text": "Block: bezier (full name turtle.bezier). Palette: Graphics, in the Turtle plugin. Slots: x, y. Draws a smooth curve to this place, pulled towards control points 1 and 2."
+  },
+  {
+    "id": "block:turtle.change-value",
+    "kind": "block",
+    "title": "change turtle value",
+    "text": "Block: change turtle value (full name turtle.change-value). Palette: Graphics, in the Turtle plugin. Slots: key, by. Adds this number to one of the turtle's values by its key, like the pen size. Use a minus number to take away."
   },
   {
     "id": "block:turtle.clear",

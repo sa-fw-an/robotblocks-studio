@@ -260,5 +260,19 @@
       "font": "font"
     },
     "help": "Tortugan mä chanip llavepampi mayjt'ayi, uka llavetak uchaña bloque kikpa."
+  },
+  "change-value": {
+    "label": "tortuga chani mayjt'ayaña",
+    "slots": { "key": "llave", "by": "ukampi" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "uñtawi",
+      "color": "llimp'i",
+      "shade": "llanthu",
+      "grey": "uqi",
+      "pen-size": "qillqana jach'a jisk'a"
+    },
+    "help": "Tortugan mä chanipar aka jakhu yapxati llavepampi, qillqana jach'a jisk'a ukhama. Apsuñatakix mä jakhuqat jakhu apnaqam."
   }
 }

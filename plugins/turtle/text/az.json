@@ -260,5 +260,19 @@
       "font": "şrift"
     },
     "help": "Tısbağanın dəyərlərindən birini açarı ilə dəyişir, həmin açarın təyin et bloku kimi."
+  },
+  "change-value": {
+    "label": "tısbağanın dəyərini dəyiş",
+    "slots": { "key": "açar", "by": "bu qədər" },
+    "options": {
+      "x": "x koordinatı",
+      "y": "y koordinatı",
+      "heading": "istiqamət",
+      "color": "rəng",
+      "shade": "çalar",
+      "grey": "boz",
+      "pen-size": "qələmin ölçüsü"
+    },
+    "help": "Bu ədədi tısbağanın dəyərlərindən birinə açarı ilə əlavə edir, məsələn qələmin ölçüsünə. Çıxmaq üçün mənfi ədəd istifadə et."
   }
 }
