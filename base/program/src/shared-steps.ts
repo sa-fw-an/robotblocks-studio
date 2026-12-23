@@ -47,17 +47,31 @@ function putWaitingBack(shared: SharedState, setup: ProgramSetup): Received {
   return { project, dropped };
 }
 
-/** Takes in numbered steps and gives the project to show now. Changes nothing when a step doesn't fit. */
+// A step that doesn't fit is skipped. Every app skips the same one, so one broken step can't end the sharing.
+function applyIfFits(project: Project, step: unknown, setup: ProgramSetup): Project {
+  try {
+    return applyStep(project, readSharedStep(step), setup);
+  } catch {
+    // Every check throws a plain Error, and all of them mean the same here: the step doesn't fit.
+    return project;
+  }
+}
+
+/** Takes in numbered steps and gives the project to show now. */
 export function receiveSteps(
   shared: SharedState,
   steps: readonly NumberedStep[],
   setup: ProgramSetup,
 ): Received {
-  let agreed = shared.agreed;
-  for (const { step } of steps) agreed = applyStep(agreed, readSharedStep(step), setup);
+  for (const { step } of steps) shared.agreed = applyIfFits(shared.agreed, step, setup);
   const mine = steps.filter((step) => step.isMine).length;
-  shared.agreed = agreed;
   shared.seq += steps.length;
   shared.waiting = shared.waiting.slice(mine);
+  return putWaitingBack(shared, setup);
+}
+
+/** Drops the oldest waiting step, and gives the project to show now. */
+export function dropFirstStep(shared: SharedState, setup: ProgramSetup): Received {
+  shared.waiting = shared.waiting.slice(1);
   return putWaitingBack(shared, setup);
 }

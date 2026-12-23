@@ -15,7 +15,6 @@
   "people": "People in this room",
   "you": "You",
   "showBlock": "Show block",
-  "showBlockOf": "Show the block {name} changed last",
   "leave": "Leave the room",
   "live": "Everyone sees your changes as you make them. Play runs only on your computer.",
   "lost": "The connection is lost. Your changes wait here and go out when it is back.",

@@ -3,10 +3,9 @@ import type { ServerCheckService } from '../server-check/services';
 import type { Member, Seat } from './read-answers';
 import type { RoomEvents, RoomLine } from './room-line';
 
-/** What the Live room tool shows: not in a room, perhaps with an invitation or a problem; busy; or in one. */
+/** What the Live room tool shows: not in a room, perhaps with an invitation, a problem or a room being opened; or in one. */
 export type RoomShown =
-  | { kind: 'out'; invitedTo?: string; problem?: string }
-  | { kind: 'busy' }
+  | { kind: 'out'; invitedTo?: string; problem?: string | undefined; isBusy?: boolean }
   | {
       kind: 'in';
       room: string;
@@ -23,8 +22,6 @@ export type RoomState = {
   server: ServerCheckService;
   shown: RoomShown;
   line: RoomLine | undefined;
-  // The open project the room shares: opening another one leaves the room.
-  project: string;
   listeners: Set<() => void>;
 };
 
@@ -38,7 +35,6 @@ export function makeRoomState(api: PluginApi): RoomState {
     server,
     shown: { kind: 'out' },
     line: undefined,
-    project: '',
     listeners: new Set(),
   };
   states.set(api, state);

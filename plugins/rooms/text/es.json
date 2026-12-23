@@ -15,7 +15,6 @@
   "people": "Personas en esta sala",
   "you": "Tú",
   "showBlock": "Mostrar bloque",
-  "showBlockOf": "Mostrar el último bloque que cambió {name}",
   "leave": "Salir de la sala",
   "live": "Todos ven tus cambios mientras los haces. Reproducir funciona solo en tu ordenador.",
   "lost": "Se ha perdido la conexión. Tus cambios esperan aquí y se envían cuando vuelva.",

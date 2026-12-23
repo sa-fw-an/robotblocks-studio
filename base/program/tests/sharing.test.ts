@@ -120,13 +120,15 @@ test.each([
   ['an unknown change', { ...setTimes(4, 5), changes: [{ kind: 'runCode' }] }],
   ['a step on a missing block', setSlot('nope', 'times', 1, 2)],
   ['a value the slot refuses', setSlot('b2', 'times', 4, 'lots')],
-])('receiving %s throws and changes nothing', (_what, broken) => {
-  const { program, shared } = shareSmallProgram();
-  const before = program.read();
+])('receiving %s counts it, changes nothing, and lets the next step in', (_what, broken) => {
+  const person = shareSmallProgram();
+  const before = blocksAndStacks(person);
+  receiveOne(person.shared, broken);
 
-  expect(() => receiveOne(shared, broken)).toThrow();
-  expect(program.read()).toBe(before);
-  expect(shared.seq()).toBe(0);
+  expect(blocksAndStacks(person)).toEqual(before);
+  expect(person.shared.seq()).toBe(1);
+  receiveOne(person.shared, setTimes(4, 9));
+  expect(person.program.read().blocks.b2?.slots).toEqual({ times: 9 });
 });
 
 test('the agreed text leaves out the steps still waiting', () => {
@@ -137,13 +139,15 @@ test('the agreed text leaves out the steps still waiting', () => {
   expect(program.save()).toContain('"times": 5');
 });
 
-test('dropping the waiting steps goes back to the agreed project', () => {
+test('dropping the oldest waiting step keeps the ones after it', () => {
   const { program, shared } = shareSmallProgram();
   program.apply(setTimes(4, 5));
-  shared.dropWaiting();
+  program.apply(setWords('hi', 'mine'));
 
+  expect(shared.dropFirstWaiting()).toEqual({ dropped: 0 });
   expect(program.read().blocks.b2?.slots).toEqual({ times: 4 });
-  expect(shared.waiting()).toEqual([]);
+  expect(program.read().blocks.b3?.slots).toEqual({ words: 'mine' });
+  expect(shared.waiting()).toHaveLength(1);
 });
 
 test('a new title stays when steps come in', () => {
@@ -158,8 +162,11 @@ test('opening another project ends the sharing', () => {
   const { program, shared } = shareSmallProgram();
   program.open(program.save());
   program.apply(setTimes(4, 5));
+  receiveOne(shared, setTimes(4, 9));
 
+  expect(shared.isOn()).toBe(false);
   expect(shared.waiting()).toEqual([]);
+  expect(program.read().blocks.b2?.slots).toEqual({ times: 5 });
 });
 
 test("joining again takes the project the others have, under this project's own id", () => {
