@@ -34,8 +34,9 @@ export function PathStrip({ squares, width }: { squares: StripSquare[]; width: n
             style={{ left, top: SQUARE_GAP }}
           >
             <PathDrawing
-              lines={square.lines}
-              newLines={square.newLines}
+              path={square.path}
+              newPath={square.newPath}
+              viewBox={square.viewBox}
               size={squareSize(left, lefts[index + 1])}
             />
           </div>

@@ -5,7 +5,7 @@ import type { PlannedMove } from '../turtle-clef-plan';
 import { moveWords, numberText } from '../move-words';
 import { moveLabel } from '../note-labels';
 import type { Labels } from '../note-labels';
-import { pathLinesOf } from '../turtle-path';
+import { addToPath, fitViewBox, growArea, NO_AREA, NO_PATH, pathLinesOf } from '../turtle-path';
 import { PathDrawing } from './path-drawing';
 import { NAME_WIDTH } from './staff-name';
 import { TurtlePoses } from './turtle-pose';
@@ -95,12 +95,14 @@ function ClefLineNames({ words }: { words: (key: string) => string }) {
 
 /** The floor plan: the turtle's whole path so far in a small box, as a dance score shows each dancer's. */
 function FloorPlan({ moves }: { moves: readonly TurtleMoved[] }) {
+  const lines = pathLinesOf(moves);
+  const viewBox = fitViewBox(growArea(NO_AREA, lines));
   return (
     <div
       className="live-score-floor-plan"
       style={{ left: FLOOR_PLAN_LEFT, top: clefLineY(2) - FLOOR_PLAN_SIZE / 2 }}
     >
-      <PathDrawing lines={pathLinesOf(moves)} newLines={[]} size={FLOOR_PLAN_SIZE} />
+      <PathDrawing path={addToPath(NO_PATH, lines)} viewBox={viewBox} size={FLOOR_PLAN_SIZE} />
     </div>
   );
 }
