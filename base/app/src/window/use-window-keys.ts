@@ -128,6 +128,8 @@ function hearKey(event: KeyboardEvent, parts: KeyParts, root: HTMLElement): void
     return;
   }
   event.preventDefault();
+  // Held down, a key goes on repeating: Play and Stop, or hide and show, would take turns.
+  if (event.repeat && action !== 'undo' && action !== 'redo') return;
   ACTIONS[action](parts, root);
 }
 
