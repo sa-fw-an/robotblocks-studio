@@ -60,16 +60,17 @@ test('a file no reader reads says so, and lists no parts', async () => {
 
   await chooseFile('song.txt', 'song');
 
-  expect(record.announced).toEqual(["Import music can't read that kind of file."]);
+  expect(screen.getByRole('status').textContent).toBe("Import music can't read that kind of file.");
+  // The status line is read out by itself, so the words are not announced a second time.
+  expect(record.announced).toEqual([]);
   expect(screen.queryByRole('table')).toBeNull();
 });
 
 test("a reader's problem is said in the reader's own words", async () => {
-  const record = await showImport({});
+  await showImport({});
 
   await chooseFile('song.FAKE', 'not music');
 
-  expect(record.announced).toEqual(['The fake reader says broken.']);
   expect(screen.getByRole('status').textContent).toBe('The fake reader says broken.');
 });
 

@@ -73,8 +73,6 @@ export type SongFileType = {
 export type SongReader = SongFileType & {
   /** The words of one of the reader plugin's text keys, for its problems. */
   findText(key: string): string;
-  /** Says one of the reader plugin's text keys out loud, for its problems. */
-  announce(key: string): void;
 };
 
 /** A sign or words that make play jump: a segno or coda marks where its bar starts; the others,
