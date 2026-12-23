@@ -30,6 +30,9 @@ export type AssistantMessage = {
 // The server takes 12 messages; an AI message with a whole program can be long.
 const CHAT_CAP: ChatCap = { mostMessages: 10, mostCharacters: 24_000 };
 
+// The server refuses the whole chat when one AI message, with its program, is longer than this.
+const MOST_MESSAGE_CHARACTERS = 12_000;
+
 // The server takes no longer code; past this it reads the project's outline from its file.
 const MOST_CODE_CHARACTERS = 20_000;
 
@@ -38,7 +41,9 @@ const MOST_CODE_CHARACTERS = 20_000;
 function sentText(message: AssistantMessage): string {
   if (message.code === undefined) return message.text;
   if (message.isPut === true) return `${message.text}\n\n(The program is in my project now.)`;
-  return `${message.text}\n\n\`\`\`js\n${message.code}\n\`\`\``;
+  const whole = `${message.text}\n\n\`\`\`js\n${message.code}\n\`\`\``;
+  if (whole.length <= MOST_MESSAGE_CHARACTERS) return whole;
+  return `${message.text}\n\n(The program is too long to send again.)`;
 }
 
 /** What the server needs to work on the project: the code guide, the project as code and as its file, its last error, and the chat. */
