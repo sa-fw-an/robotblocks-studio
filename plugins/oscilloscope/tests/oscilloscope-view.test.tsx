@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, ThreadStatus, ToolWindow } from '@rbs/plugin-api';
+import type { ThreadStatus, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
   makeServicePlugin,
@@ -20,14 +20,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { oscilloscope: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ oscilloscope: english });
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 

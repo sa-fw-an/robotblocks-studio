@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
 import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
   makeServicePlugin,
@@ -26,14 +26,7 @@ export type ToolRecord = {
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
 export const TEMPO = 120;
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { [info.name]: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ [info.name]: english });
 
 const PROJECT: Project = {
   format: 1,

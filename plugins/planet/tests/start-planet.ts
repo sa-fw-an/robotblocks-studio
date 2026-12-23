@@ -1,7 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
@@ -12,14 +11,7 @@ import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 
 // The words for a full text key, from Planet's English words, like a running app finds them.
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { planet: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ planet: english });
 
 /** What the stand-in server-check says of Planet now, and who watches it, so a test can change it. */
 export function makeCheck(first: FeatureCheck) {

@@ -1,10 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen, within } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
 import type {
   HeadlessRender,
-  PlainValue,
   PluginContents,
   Project,
   ProjectBlock,
@@ -12,6 +10,7 @@ import type {
   ToolWindow,
 } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
@@ -27,14 +26,7 @@ const OTHER_PLUGINS = {
   turtle: { title: 'Turtle' },
 };
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { statistics: english, ...OTHER_PLUGINS };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ statistics: english, ...OTHER_PLUGINS });
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 

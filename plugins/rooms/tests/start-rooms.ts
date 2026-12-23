@@ -1,7 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { ServerAnswer, ServerCheckService } from '../../server-check/services';
 import contents from '../main';
@@ -9,14 +8,7 @@ import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 
 // The words for a full text key, from this plugin's English words, like a running app finds them.
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { rooms: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ rooms: english });
 
 /** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. `watchers` holds who
  * listens to the server's connection. */

@@ -1,7 +1,8 @@
 import { act, render, screen } from '@testing-library/react';
 import { makeBaseStandIns } from '@rbs/kernel';
-import { IconButton, isPlainObject } from '@rbs/plugin-api';
-import type { PieceProps, PlainValue, ServerApi } from '@rbs/plugin-api';
+import { IconButton } from '@rbs/plugin-api';
+import type { PieceProps, ServerApi } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
@@ -15,13 +16,7 @@ export type TestBox = { x: number; y: number; width: number; height: number };
 export const SHOWN_BOX: TestBox = { x: 10, y: 10, width: 200, height: 100 };
 
 // The English words for a full key like `tour.steps.play`, as the App would find them.
-function findEnglish(fullKey: string): string {
-  let words: PlainValue | undefined = english;
-  for (const part of fullKey.split('.').slice(1)) {
-    words = isPlainObject(words) ? words[part] : undefined;
-  }
-  return typeof words === 'string' ? words : fullKey;
-}
+const findEnglish = makeFindWords({ tour: english });
 
 /** Adds a window part with this tour target name, where the box says it is. */
 export function addTarget(name: string, box: TestBox, isHidden = false): void {

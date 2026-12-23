@@ -1,7 +1,7 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, Project } from '@rbs/plugin-api';
+import type { EditStep, Project } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
   makeServicePlugin,
@@ -23,14 +23,7 @@ type Preview = {
   isStopped: boolean;
 };
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { 'rhythm-maker': english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ 'rhythm-maker': english });
 
 function notInThisFake(): never {
   throw new Error('The Rhythm Maker should not need this');

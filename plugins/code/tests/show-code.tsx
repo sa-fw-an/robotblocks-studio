@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react';
 import { makeBaseStandIns } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
 import type { BlockId, EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
@@ -26,14 +26,7 @@ type CodeRecord = {
   controls: string[];
 };
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { [info.name]: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ [info.name]: english });
 
 function fakeWindow(record: CodeRecord): ToolWindow {
   return {

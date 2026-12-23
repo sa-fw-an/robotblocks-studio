@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import type { EditStep, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
@@ -49,14 +49,7 @@ afterEach(() => {
   stored.clear();
 });
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { 'save-points': english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ 'save-points': english });
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
