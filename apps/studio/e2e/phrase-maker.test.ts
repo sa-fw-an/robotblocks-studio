@@ -3,6 +3,7 @@ import type { Locator } from '@playwright/test';
 import { workspace, workspaceBlocks } from './workspace-page';
 import { PHONES } from './phone-page';
 import { openFromBlock, openPhraseAndRhythm } from './phrase-and-rhythm-page';
+import { boxOf } from './pointer-page';
 import { openTool, dropdownArrow } from './tool-page';
 
 // One action, seven notes, three pitches and four rests.
@@ -19,8 +20,7 @@ async function markMelody(tool: Locator): Promise<void> {
 }
 
 async function middleOf(tool: Locator, name: string): Promise<{ x: number; y: number }> {
-  const box = await tool.getByRole('button', { name }).boundingBox();
-  if (box === null) throw new Error(`${name} is not on the page`);
+  const box = await boxOf(tool.getByRole('button', { name }));
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
 
@@ -256,8 +256,7 @@ test('a drag paints the cells it crosses, and dragging a note’s end makes the 
     await expect(cell).toHaveAttribute('aria-pressed', 'true');
   }
 
-  const value = await tool.getByRole('button', { name: 'Note 1, 1/4' }).boundingBox();
-  if (value === null) throw new Error('The note value is not on the page');
+  const value = await boxOf(tool.getByRole('button', { name: 'Note 1, 1/4' }));
   const end = { x: value.x + value.width - 3, y: value.y + value.height / 2 };
   await page.mouse.move(end.x, end.y);
   await page.mouse.down();

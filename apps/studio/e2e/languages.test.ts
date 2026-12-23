@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { SHIPPED_PRESETS, openApp, pickPreset } from './app-page';
 import { chooseLanguage } from './settings-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock, paletteBlocks } from './palette-page';
-import { mouseDrag } from './pointer-page';
+import { boxOf, mouseDrag } from './pointer-page';
 import { isEveryLoadedFileKept } from './offline-page';
 import { listPaletteOverflows } from './label-fit';
 import { readsLeftToRight } from './letter-order';
@@ -18,12 +18,6 @@ const DONE_WHEN = 'A right-to-left pseudo-language and a right-to-left language 
 async function openInLanguage(page: Page, language: string): Promise<void> {
   await openApp(page, WITH_TEST_LANGUAGES);
   await chooseLanguage(page, language);
-}
-
-async function boxOf(element: Locator): Promise<{ x: number; y: number; width: number }> {
-  const box = await element.boundingBox();
-  if (box === null) throw new Error('The element is not on the page');
-  return box;
 }
 
 for (const language of LANGUAGES) {
