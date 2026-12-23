@@ -24,9 +24,11 @@ import { handleSearchProjects } from '../controllers/search-projects.ts';
 import { handleToggleVisibility } from '../controllers/toggle-visibility.ts';
 import { IPV6_CALLER_BITS } from '../../caller-group.ts';
 import { jsonBody } from '../../read-body.ts';
+import { limitOpenCalls } from '../../open-calls.ts';
 import type { BodySize } from '../../read-body.ts';
 import { announceGitHostMode } from '../lib/choose-git-host.ts';
 import { readStorageLimit } from '../lib/storage.ts';
+import { refuseWhileUnread } from '../lib/send-read.ts';
 import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
 import { verifyOwner } from '../middleware/verify-owner.ts';
@@ -55,7 +57,12 @@ function hourlyLimit(limit: number, error: string) {
 function addReads(router: Router): void {
   const read = hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.');
   // These hand out whole saves, or run git over many versions.
-  const readMuch = hourlyLimit(600, 'Too many calls. Limit: 600 per hour.');
+  const readMuch = [
+    hourlyLimit(600, 'Too many calls. Limit: 600 per hour.'),
+    // Each runs git, and a zip of a full project keeps it busy half a second. More would only wait in line.
+    limitOpenCalls({ perCaller: 40, total: 100 }),
+    refuseWhileUnread,
+  ];
   router.get('/openPR', readMuch, handleGetOpenPullRequests);
   router.get('/commitHistory', readMuch, handleGetCommits);
   router.get('/getProjectDataAtCommit', readMuch, handleGetProjectDataWithCommit);

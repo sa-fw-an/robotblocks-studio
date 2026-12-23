@@ -68,7 +68,7 @@ What comes in is from strangers, so each thing has a limit:
 
 - **Calls an hour** from one caller: 60 new projects, 300 changes and likes, 10 publishes, 5 reports, 20 changes of visibility, 600 reads of whole saves, versions, offers or zips, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
 - **Bytes a day** from one caller: 100 MB sent or copied (`middleware/daily-share.ts`), then 429.
-- **Answers not read yet** (`lib/send-read.ts`): 50 MB for one caller and 100 MB in all, then 503 `busy`.
+- **Big reads** (`lib/send-read.ts`): 40 at once from one caller and 100 in all, then 429; and answers not read yet of 50 MB for one caller and 100 MB in all, then 503 `busy`.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
 - **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.
 - **Disk**, in local mode (`lib/storage.ts`): 30 MB for one project, and 5 MB more for the offers to it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`).

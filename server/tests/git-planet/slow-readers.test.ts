@@ -1,6 +1,7 @@
 import { get } from 'node:http';
 import type { IncomingMessage } from 'node:http';
 import { expect, test, vi } from 'vitest';
+import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
@@ -36,3 +37,24 @@ test.each(['/getProjectData?repoName=big', '/getProjectDataAtCommit?repoName=big
     await expect.poll(async () => (await fetch(`${address}${path}`)).status).toBe(200);
   },
 );
+
+test('one caller has only so many big reads running at once', async () => {
+  const address = await startPlanet();
+  await send(address, 'POST', '/create', { repoName: 'small', projectData: 'b25l' });
+  // Reads that take as long as the test wants, like zips of full projects.
+  let finish = (): void => undefined;
+  const isDone = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  vi.spyOn(githubLocal, 'downloadZip').mockImplementation(async () => {
+    await isDone;
+    return Buffer.from('zip');
+  });
+  const read = async () => (await fetch(`${address}/download/small`)).status;
+
+  const first = Array.from({ length: 41 }, read);
+
+  expect(await Promise.race(first)).toBe(429);
+  finish();
+  expect((await Promise.all(first)).filter((status) => status === 200)).toHaveLength(40);
+});

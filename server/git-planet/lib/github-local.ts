@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { FileToPut, GitHost, NewBranch, RepoFile } from './git-host.ts';
 import { httpError } from './http-error.ts';
-import { branchSha, commitFile, git, gitBytes } from './local-git.ts';
+import { branchSha, commitFile, git, gitBytes, emptyUnlessBusy } from './local-git.ts';
 import { existingRepoFolder, isSafeName, localHtmlUrl, repoFolder } from './local-github-paths.ts';
 import { createIssue, createPull, listOpenPulls, takeOutPull } from './local-github-records.ts';
 import { gitEnvironment } from './run-git.ts';
@@ -34,7 +34,7 @@ async function fileSha(folder: string, path: string, ref: string): Promise<strin
     '--verify',
     '--quiet',
     `${checkRef(ref)}:${path}`,
-  ]).catch(() => '');
+  ]).catch(emptyUnlessBusy);
   return sha === '' ? undefined : sha;
 }
 

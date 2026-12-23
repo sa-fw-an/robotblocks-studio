@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { fieldOf } from '../../json.ts';
 import { hashKey, isSameText } from '../lib/hash.ts';
+import { statusOf } from '../lib/http-error.ts';
 import { logError } from '../lib/log-error.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { textField } from '../lib/request-fields.ts';
@@ -23,6 +24,10 @@ export async function verifyOwner(req: Request, res: Response, next: NextFunctio
     }
     res.locals.repoName = repoName;
   } catch (error) {
+    if (statusOf(error) === 503) {
+      res.status(503).json({ error: 'busy' });
+      return;
+    }
     logError('verifyOwner', error);
     res.status(404).json({ error: 'metaData.json not found or repo invalid' });
     return;
