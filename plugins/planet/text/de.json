@@ -129,7 +129,7 @@
   },
   "trackDialog": {
     "title": "Mein Projekt verfolgen",
-    "intro": "Planet behält das als ersten Moment, nur für dich. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
+    "intro": "Planet behält das als ersten Moment. Es bleibt versteckt, bis du es teilst, aber wer den Link hat, kann es öffnen. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
     "name": "Name",
     "description": "Was ist es?",
     "keyNote": "Nur dieser Browser kann es später ändern. Wenn die Daten dieser Seite gelöscht werden oder du einen anderen Browser benutzt, kann es niemand mehr.",

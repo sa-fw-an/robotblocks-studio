@@ -129,7 +129,7 @@
   },
   "trackDialog": {
     "title": "Projemi takip et",
-    "intro": "Gezegen bunu, yalnızca senin için, ilk an olarak saklar. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
+    "intro": "Gezegen bunu ilk an olarak saklar. Sen paylaşana kadar gizli kalır, ama bağlantısı olan herkes onu açabilir. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
     "name": "Ad",
     "description": "Bu ne?",
     "keyNote": "Onu sonradan yalnızca bu tarayıcı değiştirebilir. Bu sitenin verileri silinirse ya da başka bir tarayıcı kullanırsan, kimse değiştiremez.",

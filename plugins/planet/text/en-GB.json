@@ -129,7 +129,7 @@
   },
   "trackDialog": {
     "title": "Track my project",
-    "intro": "Planet keeps this as the first moment, only for you. Save more moments later, travel back to any of them, and share it when you are ready.",
+    "intro": "Planet keeps this as the first moment. It stays hidden until you share it, but anyone with the link can open it. Save more moments later, travel back to any of them, and share it when you are ready.",
     "name": "Name",
     "description": "What is it?",
     "keyNote": "Only this browser can change it later. If this site's data is cleared, or you use another browser, nobody can.",

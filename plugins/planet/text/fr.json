@@ -129,7 +129,7 @@
   },
   "trackDialog": {
     "title": "Suivre mon projet",
-    "intro": "Planète garde ceci comme premier moment, seulement pour toi. Enregistre d'autres moments plus tard, reviens à n'importe lequel, et partage-le quand tu es prêt.",
+    "intro": "Planète garde ceci comme premier moment. Il reste caché jusqu'à ce que tu le partages, mais toute personne qui a le lien peut l'ouvrir. Enregistre d'autres moments plus tard, reviens à n'importe lequel, et partage-le quand tu es prêt.",
     "name": "Nom",
     "description": "Qu'est-ce que c'est ?",
     "keyNote": "Seul ce navigateur pourra le modifier plus tard. Si les données de ce site sont effacées, ou si tu utilises un autre navigateur, personne ne pourra.",
