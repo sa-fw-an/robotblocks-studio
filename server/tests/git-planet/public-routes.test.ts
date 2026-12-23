@@ -76,6 +76,20 @@ test('a like counts once, and an unlike takes it away once', async () => {
   expect((await like(false)).body).toEqual({ repoName: 'liked-song', liked: false, likes: 0 });
 });
 
+test('one caller changes only so many likes in an hour, and can still save after that', async () => {
+  const address = await startPlanet();
+  addProject('pushed-song');
+  const statuses: number[] = [];
+  for (let person = 0; person < 151; person += 1) {
+    const like = { repoName: 'pushed-song', userId: `person ${person}`, like: true };
+    statuses.push((await send(address, 'POST', '/like', like)).status);
+  }
+
+  expect(statuses.slice(0, 150)).not.toContain(429);
+  expect(statuses[150]).toBe(429);
+  expect((await send(address, 'PUT', '/edit', { repoName: 'none' })).status).toBe(404);
+});
+
 test('a hidden project cannot be liked or seen', async () => {
   const address = await startPlanet();
   addProject('hidden-song', { visible: 0 });
