@@ -4,6 +4,7 @@ import type { SharedProject } from '../read-projects';
 import { AccountDialog } from './account-dialog';
 import { ChangePasswordDialog, DeleteAccountDialog } from './account-forms';
 import { AskDialog } from './ask-dialog';
+import { DetailsDialog } from './details-dialog';
 import type { NamedProject } from './explore-tasks';
 import { MomentDialog } from './moment-dialog';
 import { idOf } from './moments';
@@ -20,6 +21,8 @@ export type Dialog =
   | { kind: 'viewer'; project: SharedProject }
   | { kind: 'track' }
   | { kind: 'share'; target: MyProject }
+  | { kind: 'details'; target: MyProject }
+  | { kind: 'delete'; target: MyProject }
   // `then` is the moment to go back to once it is saved, from the unsaved-changes question.
   | { kind: 'moment'; target: MyProject; then: Moment | null }
   | { kind: 'goBack'; target: MyProject; moment: Moment }
@@ -149,6 +152,46 @@ function RemoveQuestion({ planet, dialog, ask }: OwnProps<'remove'>): ReactNode 
   );
 }
 
+function DetailsForm({ planet, dialog, ask }: OwnProps<'details'>): ReactNode {
+  return (
+    <DetailsDialog
+      planet={planet}
+      target={dialog.target}
+      save={(details) => {
+        ask(null);
+        planet.changeDetails(details, dialog.target);
+      }}
+      signIn={() => {
+        ask(null);
+        planet.state.askToSignIn(() => {
+          ask(dialog);
+          return Promise.resolve('done.signedIn');
+        });
+      }}
+      cancel={() => {
+        ask(null);
+      }}
+    />
+  );
+}
+
+function DeleteQuestion({ planet, dialog, ask }: OwnProps<'delete'>): ReactNode {
+  return (
+    <AskDialog
+      api={planet.api}
+      words="deleteProjectDialog"
+      fill={{ title: dialog.target.title }}
+      confirm={() => {
+        ask(null);
+        planet.deleteProject(dialog.target);
+      }}
+      cancel={() => {
+        ask(null);
+      }}
+    />
+  );
+}
+
 function AskWords({ planet, dialog, ask }: OwnProps<'report' | 'branch'>): ReactNode {
   const isReport = dialog.kind === 'report';
   const find = (key: string) => planet.api.text.find(key);
@@ -188,13 +231,27 @@ function Tutorial({ planet, ask }: OwnProps<'tutorial'>): ReactNode {
 
 // The dialogs that ask before one task with a project of mine or someone else's.
 type TaskKind =
-  'track' | 'share' | 'moment' | 'goBack' | 'clear' | 'remove' | 'offer' | 'report' | 'branch';
+  | 'track'
+  | 'share'
+  | 'details'
+  | 'delete'
+  | 'moment'
+  | 'goBack'
+  | 'clear'
+  | 'remove'
+  | 'offer'
+  | 'report'
+  | 'branch';
 
 function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
   switch (dialog.kind) {
     case 'track':
     case 'share':
       return <FormDialog planet={planet} dialog={dialog} ask={ask} />;
+    case 'details':
+      return <DetailsForm planet={planet} dialog={dialog} ask={ask} />;
+    case 'delete':
+      return <DeleteQuestion planet={planet} dialog={dialog} ask={ask} />;
     case 'moment':
       return <SaveMoment planet={planet} dialog={dialog} ask={ask} />;
     case 'goBack':

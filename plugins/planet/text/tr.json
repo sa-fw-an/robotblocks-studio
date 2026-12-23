@@ -121,7 +121,9 @@
     "duplicate": "Çoğalt",
     "offer": "Değişikliklerimi öner…",
     "download": "İndir",
-    "pictureAlt": "“{message}” anındaki sahne"
+    "pictureAlt": "“{message}” anındaki sahne",
+    "edit": "Ayrıntıları düzenle…",
+    "delete": "Gezegen'den sil…"
   },
   "offers": {
     "title": "Sana önerilen değişiklikler",
@@ -150,6 +152,11 @@
     "addTag": "Ekle",
     "tagsNote": "En fazla {count} etiket.",
     "confirm": "Paylaş",
+    "cancel": "İptal"
+  },
+  "detailsDialog": {
+    "title": "Ayrıntıları düzenle",
+    "confirm": "Kaydet",
     "cancel": "İptal"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "Bu proje kaldırılsın mı?",
     "body": "“{message}” henüz Gezegen'e gitmedi. Bu tarayıcıda bekleyen tüm anları da kaldırılır ve geri gelmez. Açık projen olduğu gibi kalır.",
     "confirm": "Kaldır",
+    "cancel": "Kalsın"
+  },
+  "deleteProjectDialog": {
+    "title": "Bu proje Gezegen'den silinsin mi?",
+    "body": "“{title}” ve kaydedilen tüm anları Gezegen'den kalıcı olarak silinir, bağlantısı da çalışmaz. Başkalarının yaptığı remiksler kalır. Bu cihazdaki kopya da kalır. Gönderilmeyi bekleyen anlar da silinir.",
+    "confirm": "Sil",
     "cancel": "Kalsın"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Çıkış yaptın.",
     "claimed": "Bu tarayıcıdan hesabına geçen projeler: {count}.",
     "passwordChanged": "Parola değişti.",
-    "accountDeleted": "Hesabın silindi."
+    "accountDeleted": "Hesabın silindi.",
+    "detailsSaved": "Ayrıntılar kaydedildi.",
+    "deleted": "Gezegen'den silindi."
   },
   "problems": {
     "off": "Bu sunucu Gezegen olmadan çalışıyor.",

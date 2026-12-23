@@ -196,42 +196,63 @@
   gap: 0.375rem;
 }
 
+/* One frame around the words and Send, so the button sits in its corner however many lines there are. */
 .ai-chat-input-row {
   display: flex;
   align-items: flex-end;
-  gap: 0.5rem;
-}
-
-/* The box grows with its words, up to a few lines, then scrolls. */
-.ai-chat-input textarea {
-  flex: 1;
-  min-width: 0;
-  min-height: 2.5rem;
-  max-height: 8rem;
-  box-sizing: border-box;
-  padding: 0.5625rem 0.75rem;
-  font: inherit;
-  line-height: 1.35;
-  color: var(--ui-text);
+  gap: 0.25rem;
+  padding: 0.25rem;
   background: var(--ui-panel);
   border: 1px solid var(--rbs-border-strong);
   border-radius: var(--rbs-radius-control);
-  resize: none;
-  field-sizing: content;
 }
 
-.ai-chat-input textarea:focus-visible {
-  /* A see-through outline still shows when the system forces its own colours. */
-  outline: 2px solid transparent;
+.ai-chat-input-row:has(textarea:focus-visible) {
   border-color: var(--ui-accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 22%, transparent);
 }
 
+.rbs-tool-body .ai-chat-input textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 2rem;
+  max-height: 8rem;
+  box-sizing: border-box;
+  padding: 0.3125rem 0.5rem;
+  font: inherit;
+  line-height: 1.35;
+  color: var(--ui-text);
+  background: transparent;
+  border: none;
+  resize: none;
+  field-sizing: content;
+  /* A see-through outline still shows when the system forces its own colours. */
+  outline: 2px solid transparent;
+}
+
+/* An empty box stays one line, so Send is level with the example in every language. */
+.ai-chat-input textarea::placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The halo of a box being typed in goes round the frame, not the words alone. */
+.rbs-tool-body .ai-ask .ai-chat-input textarea:focus {
+  box-shadow: none;
+}
+
 .rbs-tool-body .ai-ask button.ai-send {
   justify-content: center;
-  width: 2.5rem;
-  min-height: 2.5rem;
+  width: 2rem;
+  min-height: 2rem;
   padding: 0;
+  border-radius: var(--rbs-radius-badge);
+}
+
+.rbs-tool-body .ai-ask button.ai-send:disabled {
+  border-color: transparent;
+  background: transparent;
 }
 
 .ai-note {
@@ -252,7 +273,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ai-chat-input textarea {
+  .ai-chat-input-row {
     transition:
       border-color var(--rbs-motion-fast) ease,
       box-shadow var(--rbs-motion-fast) ease;
@@ -263,5 +284,14 @@
 @media (pointer: coarse) {
   .rbs-tool-body .ai-ask :is(button, textarea) {
     min-height: var(--rbs-touch);
+  }
+
+  .rbs-tool-body .ai-ask button.ai-send {
+    width: var(--rbs-touch);
+    min-height: var(--rbs-touch);
+  }
+
+  .rbs-tool-body .ai-chat-input textarea {
+    padding-block: 0.6875rem;
   }
 }

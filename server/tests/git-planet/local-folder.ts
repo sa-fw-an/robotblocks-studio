@@ -9,7 +9,7 @@ function emptyDatabase(): void {
   const db = getDb();
   // Only a database in memory has no location: a real one is never emptied.
   if (db.location() !== null) throw new Error('Another test file opened a real database');
-  db.exec('DELETE FROM projects; DELETE FROM accounts;');
+  db.exec('DELETE FROM projects; DELETE FROM accounts; DELETE FROM deleted_names;');
 }
 
 /** Points the local stand-in for GitHub at a new temporary folder, removed after the test file, and empties the database. */

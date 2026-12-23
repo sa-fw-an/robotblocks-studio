@@ -121,7 +121,9 @@
     "duplicate": "Verdoppeln",
     "offer": "Meine Änderungen anbieten…",
     "download": "Herunterladen",
-    "pictureAlt": "Die Bühne bei „{message}“"
+    "pictureAlt": "Die Bühne bei „{message}“",
+    "edit": "Angaben ändern…",
+    "delete": "Von Planet löschen…"
   },
   "offers": {
     "title": "Änderungen, die dir angeboten wurden",
@@ -150,6 +152,11 @@
     "addTag": "Hinzufügen",
     "tagsNote": "Bis zu {count} Schlagwörter.",
     "confirm": "Teilen",
+    "cancel": "Abbrechen"
+  },
+  "detailsDialog": {
+    "title": "Angaben ändern",
+    "confirm": "Speichern",
     "cancel": "Abbrechen"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "Dieses Projekt entfernen?",
     "body": "„{message}“ ist noch nicht auf Planet. Auch alle seine Momente, die in diesem Browser warten, werden entfernt und kommen nicht zurück. Dein geöffnetes Projekt bleibt, wie es ist.",
     "confirm": "Entfernen",
+    "cancel": "Behalten"
+  },
+  "deleteProjectDialog": {
+    "title": "Dieses Projekt von Planet löschen?",
+    "body": "„{title}“ und alle gespeicherten Momente verschwinden für immer von Planet, und der Link funktioniert nicht mehr. Remixe von anderen bleiben. Eine Kopie auf diesem Gerät bleibt auch. Momente, die noch auf das Senden warten, werden auch gelöscht.",
+    "confirm": "Löschen",
     "cancel": "Behalten"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Du bist abgemeldet.",
     "claimed": "Projekte, die von diesem Browser in dein Konto gekommen sind: {count}.",
     "passwordChanged": "Passwort geändert.",
-    "accountDeleted": "Dein Konto ist gelöscht."
+    "accountDeleted": "Dein Konto ist gelöscht.",
+    "detailsSaved": "Angaben gespeichert.",
+    "deleted": "Von Planet gelöscht."
   },
   "problems": {
     "off": "Dieser Server läuft ohne Planet.",

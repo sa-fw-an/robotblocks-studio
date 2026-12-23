@@ -69,7 +69,7 @@
   "builder": {
     "log": "Yapıcı ile sohbetin",
     "wish": "Ne yapılacağını söyle, ben yapayım",
-    "example": "Çalışma alanımı temizle ve neşeli bir şarkı yap",
+    "example": "Neşeli bir şarkı yap",
     "intro": "Ne istediğini söyle, projende ben yapayım.",
     "note": "Geri Al, bloklarındaki her değişikliği geri alır.",
     "done": "Tamam.",

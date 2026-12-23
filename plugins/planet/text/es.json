@@ -121,7 +121,9 @@
     "duplicate": "Duplicar",
     "offer": "Ofrecer mis cambios…",
     "download": "Descargar",
-    "pictureAlt": "El escenario en «{message}»"
+    "pictureAlt": "El escenario en «{message}»",
+    "edit": "Editar detalles…",
+    "delete": "Eliminar de Planeta…"
   },
   "offers": {
     "title": "Cambios que te ofrecen",
@@ -150,6 +152,11 @@
     "addTag": "Añadir",
     "tagsNote": "Hasta {count} etiquetas.",
     "confirm": "Compartir",
+    "cancel": "Cancelar"
+  },
+  "detailsDialog": {
+    "title": "Editar detalles",
+    "confirm": "Guardar",
     "cancel": "Cancelar"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "¿Quitar este proyecto?",
     "body": "“{message}” todavía no ha llegado a Planeta. También se quitan todos sus momentos que esperan en este navegador, y no se pueden recuperar. El proyecto que tienes abierto queda como está.",
     "confirm": "Quitar",
+    "cancel": "Conservar"
+  },
+  "deleteProjectDialog": {
+    "title": "¿Eliminar este proyecto de Planeta?",
+    "body": "«{title}» y todos sus momentos guardados se borran de Planeta para siempre, y su enlace deja de funcionar. Las remezclas de otras personas se quedan. Una copia en este dispositivo también se queda. Los momentos que esperan ser enviados también se borran.",
+    "confirm": "Eliminar",
     "cancel": "Conservar"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Has cerrado sesión.",
     "claimed": "Proyectos que pasaron de este navegador a tu cuenta: {count}.",
     "passwordChanged": "Contraseña cambiada.",
-    "accountDeleted": "Tu cuenta se ha eliminado."
+    "accountDeleted": "Tu cuenta se ha eliminado.",
+    "detailsSaved": "Detalles guardados.",
+    "deleted": "Eliminado de Planeta."
   },
   "problems": {
     "off": "Este servidor funciona sin Planeta.",

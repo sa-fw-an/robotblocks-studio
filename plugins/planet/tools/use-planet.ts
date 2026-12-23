@@ -4,6 +4,7 @@ import type { ServerCheckService } from '../../server-check/services';
 import type { MyProject, PlanetMemory } from '../planet-memory';
 import { findPlanet } from '../planet-state';
 import type { PlanetState, Shown, WaitingTask } from '../planet-state';
+import type { Details } from '../project-calls';
 import type { Offer } from '../read-versions';
 import { carryOnTask, signOutTask } from './account-tasks';
 import { removeDraftTask, removeWaitingTask } from './draft-tasks';
@@ -11,7 +12,7 @@ import { downloadTask, openTask, remixTask, reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import type { Moment } from './moments';
 import { branchTask, closeOfferTask, offerTask, openOfferTask } from './offer-tasks';
-import { hideTask, shareTask, trackTask } from './project-tasks';
+import { changeDetailsTask, deleteTask, hideTask, shareTask, trackTask } from './project-tasks';
 import type { ProjectForm } from './project-tasks';
 import type { TaskParts } from './task-parts';
 import { useTaskRunner } from './use-task-runner';
@@ -27,6 +28,8 @@ type PlanetActions = {
   track: (form: ProjectForm) => void;
   share: (form: ProjectForm, target: MyProject) => void;
   hide: (target: MyProject) => void;
+  changeDetails: (details: Details, target: MyProject) => void;
+  deleteProject: (target: MyProject) => void;
   saveMoment: (message: string, target: MyProject) => void;
   // Saves a moment first, then goes back, from the unsaved-changes question.
   saveThenGoBack: (message: string, target: MyProject, moment: Moment) => void;
@@ -84,6 +87,12 @@ function projectActions(parts: TaskParts, run: Run) {
     },
     hide: (target: MyProject) => {
       run(() => hideTask(parts, target));
+    },
+    changeDetails: (details: Details, target: MyProject) => {
+      run(() => changeDetailsTask(parts, details, target));
+    },
+    deleteProject: (target: MyProject) => {
+      run(() => deleteTask(parts, target));
     },
     removeWaiting: (target: MyProject) => {
       run(() => removeWaitingTask(parts, target));

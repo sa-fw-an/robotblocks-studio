@@ -121,7 +121,9 @@
     "duplicate": "ふくせい",
     "offer": "へんこうを ていあん する…",
     "download": "ダウンロード",
-    "pictureAlt": "「{message}」の ときの ステージ"
+    "pictureAlt": "「{message}」の ときの ステージ",
+    "edit": "せつめいを かえる…",
+    "delete": "プラネットから けす…"
   },
   "offers": {
     "title": "あなたに ていあん された へんこう",
@@ -150,6 +152,11 @@
     "addTag": "ついか",
     "tagsNote": "タグは {count}こ まで。",
     "confirm": "シェア",
+    "cancel": "キャンセル"
+  },
+  "detailsDialog": {
+    "title": "せつめいを かえる",
+    "confirm": "ほぞん",
     "cancel": "キャンセル"
   },
   "picture": {
@@ -189,6 +196,12 @@
   "removeProjectDialog": {
     "title": "この プロジェクトを けしますか？",
     "body": "「{message}」は まだ プラネットに とどいていません。この ブラウザーで まっている きろくも すべて きえて、もとに もどせません。ひらいている プロジェクトは そのままです。",
+    "confirm": "けす",
+    "cancel": "のこす"
+  },
+  "deleteProjectDialog": {
+    "title": "この プロジェクトを プラネットから けしますか？",
+    "body": "「{title}」と ほぞんした ばめんは、ぜんぶ プラネットから きえて もどりません。リンクも つかえなく なります。ほかの ひとの リミックスは のこります。この きかいに ある コピーも のこります。 まだ おくって いない ばめんも きえます。",
     "confirm": "けす",
     "cancel": "のこす"
   },
@@ -257,7 +270,9 @@
     "signedOut": "サインアウトしました。",
     "claimed": "この ブラウザーから アカウントに うつった プロジェクト：{count}。",
     "passwordChanged": "パスワードを かえました。",
-    "accountDeleted": "アカウントを けしました。"
+    "accountDeleted": "アカウントを けしました。",
+    "detailsSaved": "せつめいを ほぞんしました。",
+    "deleted": "プラネットから けしました。"
   },
   "problems": {
     "off": "この サーバーは プラネットなしで うごいて います。",
