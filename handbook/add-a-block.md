@@ -75,6 +75,8 @@ If `run` waits or runs a mouth, write it as a generator (`*run`) and call each w
 
 A holder lists its mouths with `mouths: ['do']`. Return what `runMouth` gives back, so `stop` and `return` inside it still work.
 
+A value can have one mouth too, always `mouths: ['do']`, to measure the blocks inside it, like `music.note-count-inside`.
+
 ## 5. What `ctx` gives you
 
 | Need | Use |
