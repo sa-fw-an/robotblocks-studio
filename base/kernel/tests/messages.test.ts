@@ -7,6 +7,7 @@ const bellPlugin = makePlugin('bell', { contents: { messages: ['rang', 'chimed']
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 async function startBellAndListener() {
