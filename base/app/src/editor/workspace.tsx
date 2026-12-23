@@ -173,7 +173,6 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
   const tree = useWorkspaceTree();
   const access = useAccess().state;
   useAutoScroll(editor);
-  useLetGoOfDrag(editor);
   useOpenView(editor);
   useFocusInView(editor);
   useAnnounceSelection(editor);
@@ -213,6 +212,7 @@ function WorkspaceArea({ editor }: { editor: BlockEditor }) {
 /** The workspace: every stack of the project, redrawn after every change. Mount it in the `workspace` space. */
 export function Workspace({ editor }: { editor: BlockEditor }) {
   useReportPlace(editor);
+  useLetGoOfDrag(editor);
   return (
     <ThumbnailsContext value={editor.thumbnails}>
       <WorkspaceArea editor={editor} />
