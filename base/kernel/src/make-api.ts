@@ -224,8 +224,9 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
         parts.base.tools.open(`${plugin.info.name}.${name}`, options);
       },
     },
-    announce: (key, loudness) => {
-      parts.base.announce(parts.base.findText(`${plugin.info.name}.${key}`), loudness);
+    announce: (key, loudness, values) => {
+      const words = parts.base.findText(`${plugin.info.name}.${key}`);
+      parts.base.announce(fillValues(words, values), loudness);
     },
     notify: makeNotify(plugin, parts.base),
   };

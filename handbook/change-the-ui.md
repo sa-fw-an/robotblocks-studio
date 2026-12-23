@@ -380,7 +380,7 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - Every button and input has a name a screen reader can say. Icons alone need an `aria-label` from `text/`.
 - Focus is always visible. Use `--ui-focus`.
 - A text box whose Enter does something spreads `useEnterKeys(onEnter)` from `@rbs/plugin-api` on itself. Then the Enter that finishes a Japanese or Chinese word does not count.
-- Something that changes without a click, like a result, is said out loud with `api.announce('key')`.
+- Something that changes without a click, like a result, is said out loud with `api.announce('key')`. Its words can name values too: `api.announce('key', 'polite', { name })`.
 - Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`.
 - Touch targets are big enough for a finger on a phone.
 
