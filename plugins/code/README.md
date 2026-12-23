@@ -23,8 +23,8 @@ shows its block in the editor. The code can be edited and made back into blocks.
   `||`, `&&`, `===`, `!==`, `<`, `>`, `<=`, `>=`, `+`, `-`, `*`, `/` and `%`, in JavaScript's
   order: `a + b * c` is `a + (b * c)`. Brackets are written only where the blocks need them,
   like `(a + b) * c` or `a - (b - c)`, and a list beside a sign is always in brackets.
-- Slot values are written as JavaScript values: `4`, `'1/4'`, `true`, `null`, `[1, 2]`,
-  `{ name: 'sol', octave: 4 }` (`write-value.ts`). A slot with no saved value shows its default.
+- Slot values are written as JavaScript values: `4`, `'1/4'`, `true`, `[1, 2]`, `{ name: 'sol', octave: 4 }`
+  (`write-value.ts`). A slot with no saved value shows its default; an empty slot shows `null`.
 - A block with no code shape, or with one plugged into it, is a `// !` line that names it, like
   `// ! media.image: …`. Its mouths are left out.
 - A value block with a mouth takes several lines, which all show the block it is plugged into.

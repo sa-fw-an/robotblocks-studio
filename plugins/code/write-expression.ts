@@ -1,6 +1,6 @@
 import { isList } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
-import type { CodeShape } from './code-shape';
+import type { CodeShape, SlotShape } from './code-shape';
 import type { CodeShapes } from './code-shapes';
 import type { Operator } from './operators';
 import { pluggedId, writeSlotValue } from './write-value';
@@ -41,6 +41,12 @@ export function canWriteStatement(source: CodeSource, block: ProjectBlock): bool
   return listPlugged(block).every((plugged) => canWriteValue(source, plugged));
 }
 
+// A slot that was never saved holds its default. A saved `null` is an empty slot, and stays empty.
+function slotValue(block: ProjectBlock, slot: SlotShape): ProjectSlotValue {
+  const saved = block.slots?.[slot.name];
+  return saved === undefined ? slot.default : saved;
+}
+
 /** A block's slot values as JavaScript, in the shape's order. An unsaved slot gives its default. */
 export function writeArguments(
   source: CodeSource,
@@ -48,10 +54,7 @@ export function writeArguments(
   shape: CodeShape,
 ): string[] {
   return shape.slots.map((slot) =>
-    writeSlotValue(
-      block.slots?.[slot.name] ?? slot.default,
-      (id) => writeValueBlock(source, id).text,
-    ),
+    writeSlotValue(slotValue(block, slot), (id) => writeValueBlock(source, id).text),
   );
 }
 
@@ -82,7 +85,7 @@ function writeOperator(
   { sign, precedence }: Operator,
 ): Written {
   const sides = shape.slots.map((slot, index) =>
-    writeOperand(source, block.slots?.[slot.name] ?? slot.default, precedence + index),
+    writeOperand(source, slotValue(block, slot), precedence + index),
   );
   const text = sides.length === 1 ? `${sign}${sides.join('')}` : sides.join(` ${sign} `);
   return { text, precedence };
