@@ -523,6 +523,10 @@
       "cancel": "취소",
       "cancelled": "{name} 만들기를 취소했어요."
     },
+    "actions": {
+      "open": "{name} 열기",
+      "save": "{name} 저장"
+    },
     "toolsList": {
       "search": "도구 찾기",
       "noMatches": "찾는 도구가 없어요.",

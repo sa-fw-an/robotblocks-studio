@@ -513,6 +513,10 @@
       "failed": "Enweghị ike ime {name}.",
       "cancel": "Kagbuo"
     },
+    "actions": {
+      "open": "Mepee {name}",
+      "save": "Chekwaa {name}"
+    },
     "toolsList": {
       "search": "Chọta ngwaọrụ",
       "noMatches": "Ọ dịghị ngwaọrụ dabara n'ihe ị chọrọ.",

@@ -523,6 +523,10 @@
       "cancel": "रद्द करा",
       "cancelled": "{name} रद्द केले."
     },
+    "actions": {
+      "open": "{name} उघडा",
+      "save": "{name} जतन करा"
+    },
     "toolsList": {
       "search": "साधन शोधा",
       "noMatches": "तुमच्या शोधाशी जुळणारे एकही साधन नाही.",

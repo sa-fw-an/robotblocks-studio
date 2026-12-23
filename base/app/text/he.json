@@ -523,6 +523,10 @@
       "cancel": "ביטול",
       "cancelled": "{name} בוטל."
     },
+    "actions": {
+      "open": "פתיחת {name}",
+      "save": "שמירת {name}"
+    },
     "toolsList": {
       "search": "חפש כלי",
       "noMatches": "אין כלים שמתאימים לחיפוש.",

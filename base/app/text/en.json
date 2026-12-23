@@ -554,6 +554,10 @@
       "cancel": "Cancel",
       "cancelled": "{name} was cancelled."
     },
+    "actions": {
+      "open": "Open {name}",
+      "save": "Save {name}"
+    },
     "toolsList": {
       "search": "Find a tool",
       "noMatches": "No tools match your search.",

@@ -523,6 +523,10 @@
       "cancel": "Cancelar",
       "cancelled": "{name} foi cancelado."
     },
+    "actions": {
+      "open": "Abrir {name}",
+      "save": "Salvar {name}"
+    },
     "toolsList": {
       "search": "Procurar uma ferramenta",
       "noMatches": "Nenhuma ferramenta combina com a sua busca.",
