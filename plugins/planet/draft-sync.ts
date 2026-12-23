@@ -47,6 +47,7 @@ async function sendVersion(parts: SignedInParts, draft: Extract<Draft, { kind: '
   const answer = await saveVersion(parts.server, owned, draft);
   if (!answer.isOk) return answer.problem;
   await parts.drafts.remove(draft.id);
+  parts.planet.sharedBlocks.forget(draft.repoName);
   // The project was at this draft; now it is the newest version on Planet.
   parts.planet.remember((memory) =>
     changeMine(memory, draft.repoName, (each) =>

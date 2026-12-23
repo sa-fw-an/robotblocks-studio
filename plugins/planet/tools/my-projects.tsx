@@ -138,7 +138,8 @@ export function MyProjects({ planet, ask }: MineProps): ReactNode {
         <ul className="planet-grid is-mine">
           {shown.map((mine) => (
             <MineCard
-              key={mine.repoName}
+              // Sharing sends a new picture, so the card starts again with it.
+              key={`${mine.repoName} ${String(mine.isShown)}`}
               planet={planet}
               mine={mine}
               isPicked={mine.repoName === picked.repoName}

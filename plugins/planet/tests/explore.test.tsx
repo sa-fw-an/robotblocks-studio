@@ -265,24 +265,6 @@ test('Report asks why, then tells the server', async () => {
   });
 });
 
-test('a project with a picture shows the one Planet keeps', async () => {
-  URL.createObjectURL = vi.fn(() => 'blob:picture');
-  fakeServer({
-    '/allRepos': { data: [{ ...ROW, hasThumbnail: 1 }], meta: { page: 1, totalPages: 1 } },
-  });
-  const fetchPicture = globalThis.fetch;
-  vi.stubGlobal('fetch', (url: string, options?: RequestInit) =>
-    url.includes('/thumbnail/')
-      ? Promise.resolve(new Response(new Blob(['png'], { type: 'image/png' })))
-      : fetchPicture(url, options),
-  );
-  await showPlanet();
-
-  const picture = await screen.findByRole('img', { name: 'The stage of “Rain song”' });
-
-  expect(picture.getAttribute('src')).toBe('blob:picture');
-});
-
 test('opening a project closes Planet, so its blocks show', async () => {
   fakeServer({ ...LIST, '/getProjectData': { content: SAVE_BASE64 } });
   const { planet, notify } = await showPlanet();

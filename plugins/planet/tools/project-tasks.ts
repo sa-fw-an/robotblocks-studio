@@ -7,6 +7,7 @@ import type { NewProject } from '../project-calls';
 import { saveToText } from '../save-text';
 import { withOwned, withSession } from './task-parts';
 import type { TaskParts } from './task-parts';
+import { projectPictureName } from './use-picture';
 
 /** What the person typed in Track my project or Share on Planet, and the picture it made. */
 export type ProjectForm = {
@@ -73,6 +74,8 @@ export async function shareTask(parts: TaskParts, form: ProjectForm, target: MyP
   return withOwned(parts, target, async (owned) => {
     const answer = await showProject(parts.server, owned, { ...form, title });
     if (!answer.isOk) return answer.problem;
+    // Sharing sent a new picture.
+    parts.planet.pictures.delete(projectPictureName(target.repoName));
     parts.planet.remember((memory) =>
       changeMine(memory, target.repoName, (mine) => ({ ...mine, title, isShown: true })),
     );
