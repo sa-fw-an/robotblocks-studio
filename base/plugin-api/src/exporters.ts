@@ -17,7 +17,7 @@ export type ExportCtx = {
   signal: AbortSignal;
 };
 
-/** A file type a plugin can save the project as, listed in Settings › Project › Export. */
+/** A file type a plugin can save the project as, listed under Export… in the project menu. */
 export type ExporterDefinition = {
   name: string;
   // A full text key, like `export-midi.label`.

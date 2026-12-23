@@ -182,3 +182,16 @@ test('My projects lists the other stored projects, and a card opens one', async 
   });
   expect(home()).toBeNull();
 });
+
+test('Home shows the notifications itself, as it covers their place under the toolbar', async () => {
+  history.replaceState(null, '', '/#project/not-here');
+  await showWindow(LATER_VISIT);
+  const words = /That project isn't in this browser/;
+
+  expect(
+    within(screen.getByRole('dialog', { name: 'Welcome back' })).getByText(words),
+  ).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Close Home' }));
+
+  expect(screen.getByText(words)).toBeTruthy();
+});

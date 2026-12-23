@@ -6,10 +6,11 @@ import type { ToolbarPieceRoom, ToolbarRoom } from './toolbar-fit';
 /** The `data-rbs-target` of the More button, which the measuring leaves out: the fitting adds it. */
 const MORE_TARGET = 'base.more';
 
-// More is an icon button, and every icon button is the touch size (--rbs-touch in window.css).
-const MORE_BUTTON_WIDTH = 44;
+// Both in rem, because Text size makes every button bigger. More is an icon button, and every icon button is
+// the touch size (--rbs-touch in look.css).
+const MORE_BUTTON_REM = 2.75;
 // Pause and the gap before it, which join the run buttons during a run.
-const PAUSE_WIDTH = 48;
+const PAUSE_REM = 3;
 // The toolbar CSS's own sizes: the run controls sit in the middle on a wide window and get their own row on an upright phone.
 const CENTERED_RUN_QUERY = '(min-width: 1024px)';
 const OWN_ROW_RUN_QUERY = '(max-width: 599px)';
@@ -18,6 +19,10 @@ const OWN_ROW_RUN_QUERY = '(max-width: 599px)';
 function readPixels(value: string): number {
   const pixels = Number.parseFloat(value);
   return Number.isNaN(pixels) ? 0 : pixels;
+}
+
+function remToPixels(rem: number): number {
+  return rem * readPixels(getComputedStyle(document.documentElement).fontSize);
 }
 
 // Everything that stays put: the base's items and the pieces with no `act`, which can't move.
@@ -47,7 +52,7 @@ function measureToolbar(header: HTMLElement, movable: readonly string[]): Toolba
     isRunCentered: window.matchMedia(CENTERED_RUN_QUERY).matches,
     sideGap: readPixels(style.columnGap),
     itemGap: start === null ? 0 : readPixels(getComputedStyle(start).columnGap),
-    moreWidth: MORE_BUTTON_WIDTH,
+    moreWidth: remToPixels(MORE_BUTTON_REM),
   };
 }
 
@@ -72,7 +77,9 @@ function measurePieces(
 
 // Room the run buttons will need once Pause joins them, so pressing Play never takes the words away.
 function roomForPause(header: HTMLElement): number {
-  return header.querySelector('.rbs-run[data-state="stopped"]') === null ? 0 : PAUSE_WIDTH;
+  return header.querySelector('.rbs-run[data-state="stopped"]') === null
+    ? 0
+    : remToPixels(PAUSE_REM);
 }
 
 // Which buttons show their words beside their icons: all of them, or Play alone.
@@ -116,18 +123,22 @@ function isSameList(first: string[], second: string[]): boolean {
 }
 
 /** Which plugin pieces don't fit in the toolbar and move into More. When all fit, it also shows the buttons' words
- * if there is room. It decides again when the toolbar changes size. */
+ * if there is room. It decides again when the toolbar, the title or the run controls change size. */
 export function usePiecesToMove(header: HTMLElement | null, pieces: PlacedPiece[]): string[] {
   const [moved, setMoved] = useState<string[]>([]);
-  const [, setToolbarWidth] = useState(0);
+  const [, setResizeCount] = useState(0);
   const widths = useRef(new Map<string, number>());
-  // A new width draws the toolbar again, and the layout effect below decides again.
+  // A new size draws the toolbar again, and the layout effect below decides again. The title and the run controls
+  // redraw without the toolbar, so they are watched too.
   useEffect(() => {
     if (header === null) return;
     const observer = new ResizeObserver(() => {
-      setToolbarWidth(header.clientWidth);
+      setResizeCount((count) => count + 1);
     });
     observer.observe(header);
+    for (const part of header.querySelectorAll('.rbs-toolbar-start > *, .rbs-run')) {
+      observer.observe(part);
+    }
     return () => {
       observer.disconnect();
     };

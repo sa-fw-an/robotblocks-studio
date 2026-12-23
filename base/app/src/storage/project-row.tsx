@@ -18,15 +18,19 @@ export type ProjectRowProps = {
 
 type RowMode = 'normal' | 'renaming' | 'deleting';
 
+// The key is marked as used, so the dialog around the list stays open.
+function leaveOnEscape(event: KeyboardEvent, leave: () => void): void {
+  if (event.key !== 'Escape') return;
+  event.preventDefault();
+  leave();
+}
+
 function RenameForm(props: {
   title: string;
   findText: FindText;
   onDone: (title?: string) => void;
 }) {
   const [title, setTitle] = useState(props.title);
-  function onKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
-    if (event.key === 'Escape') props.onDone();
-  }
   return (
     <form
       className="rbs-project-change"
@@ -43,7 +47,9 @@ function RenameForm(props: {
           onChange={(event) => {
             setTitle(event.target.value);
           }}
-          onKeyDown={onKeyDown}
+          onKeyDown={(event) => {
+            leaveOnEscape(event, props.onDone);
+          }}
         />
       </label>
       <button type="submit">{props.findText('storage.save')}</button>

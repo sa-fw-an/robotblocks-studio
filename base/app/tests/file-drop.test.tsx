@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import type { DragEvent } from 'react';
 import type { FileOpener } from '@rbs/plugin-api';
 import { makeEmptyProject, writeSaveFile } from '@rbs/program';
 import { showWindow } from './window-setup';
@@ -35,9 +36,8 @@ test('a file dropped on the window opens like a file chosen with Open a file…'
   });
 });
 
-test('only the first of several dropped files opens', async () => {
-  const shown = await showWindow();
-  await shown.projectStorage.openLastProject();
+// Opens `.wave` files, and lists their names in place of opening them.
+function addWaveOpener(shown: Awaited<ReturnType<typeof showWindow>>): string[] {
   const asked: string[] = [];
   const opener: FileOpener = {
     extensions: ['.wave'],
@@ -47,12 +47,40 @@ test('only the first of several dropped files opens', async () => {
     },
   };
   shown.kernel.apiFor('sea').files.addOpener(opener);
-  const files = ['one.wave', 'two.wave'].map((name) => new File([new Uint8Array([1])], name));
+  return asked;
+}
 
-  fireEvent.drop(theWindow(), carrying(files));
+function makeWave(name: string): File {
+  return new File([new Uint8Array([1])], name);
+}
+
+test('only the first of several dropped files opens', async () => {
+  const shown = await showWindow();
+  await shown.projectStorage.openLastProject();
+  const asked = addWaveOpener(shown);
+
+  fireEvent.drop(theWindow(), carrying([makeWave('one.wave'), makeWave('two.wave')]));
 
   await waitFor(() => {
     expect(asked).toEqual(['one.wave']);
+  });
+});
+
+test('a file that a tool took is not opened by the window too', async () => {
+  const takeDrop = (event: DragEvent) => {
+    event.preventDefault();
+  };
+  const shown = await showWindow({ workspace: <div data-testid="tool" onDrop={takeDrop} /> });
+  await shown.projectStorage.openLastProject();
+  const asked = addWaveOpener(shown);
+  fireEvent.dragOver(screen.getByTestId('tool'), carrying([makeWave('taken.wave')]));
+
+  fireEvent.drop(screen.getByTestId('tool'), carrying([makeWave('taken.wave')]));
+  expect(theWindow().hasAttribute('data-file-over')).toBe(false);
+  fireEvent.drop(theWindow(), carrying([makeWave('next.wave')]));
+
+  await waitFor(() => {
+    expect(asked).toEqual(['next.wave']);
   });
 });
 

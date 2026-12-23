@@ -1,6 +1,7 @@
 import type { WindowNotification } from '@rbs/kernel';
 import type { NotificationKind } from '@rbs/plugin-api';
 import type { Announcer, Loudness } from '../access/announcer';
+import { makeListeners } from '../listeners';
 
 /** A notification to show. One with `progress`, from 0 to 1, has a bar and stays until it is dismissed. */
 type NewNotification = WindowNotification & { progress?: number };
@@ -63,11 +64,11 @@ function countUp(
 export function makeNotificationStore(announcer: Pick<Announcer, 'announce'>): NotificationStore {
   let shown: readonly ShownNotification[] = [];
   let lastId = 0;
-  const listeners = new Set<() => void>();
+  const listeners = makeListeners();
 
   function change(next: readonly ShownNotification[]): void {
     shown = next;
-    for (const listener of listeners) listener();
+    listeners.tell();
   }
 
   function dismiss(id: number): void {
@@ -96,11 +97,6 @@ export function makeNotificationStore(announcer: Pick<Announcer, 'announce'>): N
     },
     dismiss,
     read: () => shown,
-    subscribe: (listener) => {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
   };
 }

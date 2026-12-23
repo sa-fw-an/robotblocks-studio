@@ -4,10 +4,9 @@
   position: relative;
 }
 
-/* The title opens a menu now, so it has a small arrow after its words. */
+/* The title opens a menu, so it has a small arrow after its words. */
 .rbs-title .rbs-title-name {
   gap: 0.125rem;
-  cursor: pointer;
 }
 
 /* The words sit at the top of the tall touch target, so the arrow lines up with their middle. */
@@ -44,7 +43,8 @@
   display: flex;
   align-items: flex-end;
   gap: 0.25rem;
-  padding: 0 0 0.5rem 0.5rem;
+  padding-block-end: 0.5rem;
+  padding-inline-start: 0.5rem;
   border-block-end: 1px solid var(--ui-border);
 }
 
@@ -153,7 +153,8 @@
   display: grid;
   gap: 1px;
   margin: 0 0 0.25rem;
-  padding: 0 0 0 2.375rem;
+  padding: 0;
+  padding-inline-start: 2.375rem;
   list-style: none;
 }
 

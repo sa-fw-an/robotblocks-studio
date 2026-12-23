@@ -1,4 +1,5 @@
 import type { BlockId } from '@rbs/plugin-api';
+import { makeListeners } from '../listeners';
 
 /** One open tool window. There is one per tool, named by the tool's full name. */
 export type OpenTool = {
@@ -144,24 +145,8 @@ function makePaletteShowing(): Pick<ToolStore, 'showPalette' | 'listenForShownPa
 
 // Plugins ask for Settings; the window listens and opens it.
 function makeSettingsOpening(): Pick<ToolStore, 'openSettings' | 'listenForSettings'> {
-  const { subscribe, tellAll } = makeListeners();
-  return { openSettings: tellAll, listenForSettings: subscribe };
-}
-
-// The views that redraw after each change to the store.
-function makeListeners(): Pick<ToolStore, 'subscribe'> & { tellAll: () => void } {
-  const listeners = new Set<() => void>();
-  return {
-    tellAll: () => {
-      for (const listener of listeners) listener();
-    },
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
-  };
+  const { subscribe, tell } = makeListeners();
+  return { openSettings: tell, listenForSettings: subscribe };
 }
 
 function makeTrayActions(change: (next: Change) => void): Pick<ToolStore, 'minimize' | 'restore'> {
@@ -181,7 +166,7 @@ export function makeToolStore(): ToolStore {
   const listeners = makeListeners();
   function change(next: Change): void {
     open = next(open);
-    listeners.tellAll();
+    listeners.tell();
   }
   return {
     read: () => open,

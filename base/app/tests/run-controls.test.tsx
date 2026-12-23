@@ -6,6 +6,7 @@ import { afterEach, expect, test } from 'vitest';
 import { makeAnnouncer, makeFindText } from '../src/index';
 import { BASE_ENGLISH } from '../src/window/language-files';
 import { RunControls } from '../src/window/RunControls';
+import { usePlay } from '../src/window/use-play';
 import { connectRun } from '../src/window/run-source';
 import { makeFakeEngine, makeFakeMessages, makeStartProject } from './window-fakes';
 
@@ -24,17 +25,20 @@ function showControls(project: Project = makeStartProject()) {
     findBlock: (fullName) => (fullName === 'sea.start' ? START : undefined),
   });
   const announcer = makeAnnouncer();
-  render(
-    <RunControls
-      run={run}
-      engine={engine}
-      project={{ read: () => project, subscribe: () => () => undefined }}
-      addStartBlock={undefined}
-      slowSeconds={0.5}
-      announcer={announcer}
-      findText={findText}
-    />,
-  );
+  function Controls() {
+    return (
+      <RunControls
+        run={run}
+        engine={engine}
+        project={{ read: () => project, subscribe: () => () => undefined }}
+        addStartBlock={undefined}
+        slowSeconds={0.5}
+        play={usePlay({ run, announcer, findText })}
+        findText={findText}
+      />
+    );
+  }
+  render(<Controls />);
   return { calls, announcer };
 }
 
