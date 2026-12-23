@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeToolWindowStandIn } from '@rbs/kernel';
-import type { Project, ToolWindow } from '@rbs/plugin-api';
+import type { Booking, Project, ToolWindow } from '@rbs/plugin-api';
 import { TimbreTool } from '../tools/timbre-tool';
 import { startTimbre, timbreProject } from './start-timbre';
 
@@ -13,8 +13,8 @@ const TOOL_WINDOW: ToolWindow = {
   openedFrom: 'top',
 };
 
-async function showTool(project: Project) {
-  const started = await startTimbre(project);
+async function showTool(project: Project, bookings: Booking[] = []) {
+  const started = await startTimbre(project, bookings);
   render(<TimbreTool api={started.kernel.apiFor('timbre')} toolWindow={TOOL_WINDOW} />);
   return started;
 }
@@ -45,12 +45,47 @@ test('dragging a slider changes the project once, when the drag ends', async () 
   });
 });
 
-test('Play previews the designed instrument at sol', async () => {
+// Presses Play and waits while the tool finds the notes in a silent run.
+async function pressPlay(): Promise<void> {
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.play' }));
+    await Promise.resolve();
+  });
+}
+
+test('with no notes inside, Play plays one sol on the designed instrument', async () => {
   const { calls } = await showTool(timbreProject('bell'));
 
-  fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.play' }));
+  await pressPlay();
 
-  expect(calls.previews).toEqual([expect.objectContaining({ instrument: 'timbre.bell', hz: 392 })]);
+  const sol = expect.objectContaining({ instrument: 'timbre.bell', hz: 392 }) as unknown;
+  expect(calls.tunes).toEqual([[{ seconds: 1, notes: [sol], hits: [] }]]);
+});
+
+function noteAt(at: number, hz: number): Booking {
+  const note = { channel: '1/x', instrument: 'sound.piano', hz, at, length: 0.5, volume: 50 };
+  return { name: 'sound.note', runTime: at, data: note };
+}
+
+test('Play plays the notes inside in time on the designed instrument, those that start together at once', async () => {
+  const notes = [noteAt(0, 392), noteAt(0.75, 330), noteAt(0.75, 440)];
+  const { calls } = await showTool(timbreProject('bell', [{ name: 'music.note' }]), notes);
+
+  await pressPlay();
+
+  const [steps = []] = calls.tunes;
+  expect(steps.map((step) => step.seconds)).toEqual([0.75, 0.5]);
+  expect(steps.map((step) => step.notes.map((note) => note.hz))).toEqual([[392], [330, 440]]);
+  expect(steps[0]?.notes[0]?.instrument).toBe('timbre.bell');
+});
+
+test('while the notes play, the button is Stop, which stops them', async () => {
+  const { calls } = await showTool(timbreProject('bell'));
+  await pressPlay();
+
+  fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.stop' }));
+
+  expect(calls.stopCount).toBe(1);
 });
 
 test('each filter has its own row, and removing one is one edit step', async () => {
@@ -122,13 +157,17 @@ test('the vibrato rate is a note value, saved as text like the vibrato block kee
   expect(steps[0]?.changes[0]).toMatchObject({ kind: 'setSlot', slot: 'rate', after: '1/8' });
 });
 
-test('in a project with no timbre block, the tool offers to add one', async () => {
+test('in a project with no timbre block, the tool offers to add one, with three notes inside', async () => {
   const project = { ...timbreProject('bell'), stacks: [], blocks: {} };
   const { steps } = await showTool(project);
 
   fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.addTimbre' }));
 
-  expect(steps[0]?.changes.map((change) => change.kind)).toEqual(['addBlock', 'addStack']);
+  const added = steps[0]?.changes.flatMap((change) =>
+    change.kind === 'addBlock' ? [change.block.name] : [],
+  );
+  expect(added?.filter((name) => name === 'timbre.timbre')).toHaveLength(1);
+  expect(added?.filter((name) => name === 'music.note')).toHaveLength(3);
 });
 
 test('after Add a timbre block the status line says it is made and undo takes it back', async () => {

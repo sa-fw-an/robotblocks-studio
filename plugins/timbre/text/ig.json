@@ -1,6 +1,9 @@
 {
   "title": "Timbre",
   "description": "Chepụta ngwa egwu nke gị site na synth, envelope na filter, wee kpọọ ya site na tọọ ngwa egwu.",
+  "templates": {
+    "timbre": "timbre"
+  },
   "timbre": {
     "label": "timbre",
     "slots": {
@@ -86,6 +89,7 @@
     "line": "Chepụta ụda ngwa egwu nke gị",
     "useIt": "Kpọọ ya site na tọọ ngwa egwu {name}.",
     "play": "Gwuo egwu",
+    "stop": "Kwụsị",
     "synth": "Synth",
     "kinds": {
       "oscillator": "Oscillator",

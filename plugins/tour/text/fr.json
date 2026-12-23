@@ -116,6 +116,12 @@
     "reflection": "Réflexion",
     "askModes": "Modes",
     "askStatus": "Tout ce que Demander ajoute compte pour une seule étape. Annuler le retire.",
+    "room": "Salon en direct",
+    "roomAbout": "Modifier ce projet ensemble",
+    "copyLink": "Copier le lien",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Tout le monde voit tes changements au fur et à mesure.",
     "general": "Général",
     "look": "Apparence et taille",
     "plugins": "Blocs et outils",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planète",
       "text": "Planète partage tes projets et trouve ce que les autres partagent. Ouvre-la depuis l'Accueil ou depuis la liste des outils."
+    },
+    "room": {
+      "title": "Salon en direct",
+      "text": "Modifie un projet avec tes amis en même temps. Crée un salon, puis envoie-leur son lien."
     },
     "lessons": {
       "title": "Leçons",

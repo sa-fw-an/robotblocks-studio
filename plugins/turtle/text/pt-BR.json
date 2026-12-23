@@ -260,5 +260,19 @@
       "font": "fonte"
     },
     "help": "Muda um dos valores da tartaruga pela sua chave, igual ao bloco definir dessa chave."
+  },
+  "change-value": {
+    "label": "mudar valor da tartaruga",
+    "slots": { "key": "chave", "by": "por" },
+    "options": {
+      "x": "x",
+      "y": "y",
+      "heading": "direção",
+      "color": "cor",
+      "shade": "claridade",
+      "grey": "cinza",
+      "pen-size": "tamanho da caneta"
+    },
+    "help": "Soma este número a um dos valores da tartaruga pela sua chave, como o tamanho da caneta. Use um número negativo para tirar."
   }
 }

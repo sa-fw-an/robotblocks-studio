@@ -150,6 +150,16 @@ test('the tempo box starts at the project tempo', async () => {
   );
 });
 
+test('a set-tempo in the tool block sets the tempo box, not the project tempo', async () => {
+  const setTempo = { name: 'music.set-tempo', slots: { bpm: 72, 'beat-value': '1/4' } };
+  await showKeyboard([{ id: 't1', block: setTempo }], 120);
+
+  expect(screen.getByRole('spinbutton', { name: 'Tempo (beats per minute)' })).toHaveProperty(
+    'value',
+    '72',
+  );
+});
+
 test('the recorded notes are kept: closing the keyboard and opening it again from its block brings them back', async () => {
   const record = await showKeyboard();
   pressAQuarterNote('do 4');

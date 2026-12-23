@@ -1,6 +1,10 @@
 {
   "title": "Teclado musical",
   "description": "Toque notas em teclas de piano, nas teclas do computador ou em um teclado MIDI, e grave tudo em blocos de nota.",
+  "templates": {
+    "music-keyboard": "teclado musical",
+    "chromatic-keyboard": "teclado cromático"
+  },
   "music-keyboard": {
     "label": "teclado musical",
     "help": "Clique para abrir o Teclado musical: toque notas e grave tudo em blocos de nota."

@@ -9,7 +9,7 @@ import type {
   TimeApi,
 } from '@rbs/plugin-api';
 import { createEngineState } from './engine-state';
-import type { EngineState } from './engine-state';
+import type { Renders } from './engine-state';
 import { finishHeadless, prepareHeadless } from './headless';
 import type { HeadlessResult } from './headless';
 import {
@@ -68,14 +68,11 @@ export type Engine = {
   listThreads(): ThreadStatus[];
   // A headless render of the project in `program`, a throwaway copy.
   render(program: ProgramApi, options?: RenderOptions): Promise<HeadlessResult>;
-  // True only while a render runs blocks, so booking services know to record.
+  // True only while a render or a rehearsal runs blocks, so booking services know to record.
   isRendering(): boolean;
   // The Kernel has already checked the name belongs to the plugin that records it.
   record(booking: Booking): void;
 };
-
-// Only one render runs blocks at a time: that part never waits, so nothing else can start meanwhile.
-type Renders = { running: EngineState | undefined };
 
 function createLiveRun(parts: EngineParts): LiveRun {
   const live: LiveRun = {
@@ -128,7 +125,6 @@ function renderSeed(program: ProgramApi, options: RenderOptions): number {
 
 async function render(
   live: LiveRun,
-  renders: Renders,
   program: ProgramApi,
   options: RenderOptions = {},
 ): Promise<HeadlessResult> {
@@ -137,6 +133,8 @@ async function render(
     readProject: () => program.read(),
     program,
   });
+  const { renders } = live.state;
+  prepared.state.renders = renders;
   renders.running = prepared.state;
   try {
     return finishHeadless(prepared, { ...options, seed: renderSeed(program, options) });
@@ -176,7 +174,7 @@ function makeVisualsPart(live: LiveRun): VisualsPart {
 
 export function createEngine(parts: EngineParts): Engine {
   const live = createLiveRun(parts);
-  const renders: Renders = { running: undefined };
+  const { renders } = live.state;
   return {
     status: () => live.status,
     play: (seed, options) => play(live, seed, options),
@@ -204,7 +202,7 @@ export function createEngine(parts: EngineParts): Engine {
     ...makeVisualsPart(live),
     time: makeTimeApi(live),
     listThreads: () => listThreads(live.state),
-    render: (program, options) => render(live, renders, program, options),
+    render: (program, options) => render(live, program, options),
     isRendering: () => renders.running !== undefined,
     record: (booking) => {
       record(renders, booking);

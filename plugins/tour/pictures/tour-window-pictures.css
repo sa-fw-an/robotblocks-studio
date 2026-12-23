@@ -145,6 +145,21 @@
   zoom: 0.8;
 }
 
+.tour-people {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-people > li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.5rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
 .tour-tray {
   position: static;
   align-self: flex-end;

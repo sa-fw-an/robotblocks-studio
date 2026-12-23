@@ -1,13 +1,12 @@
-import { makeIdMaker } from '@rbs/plugin-api';
+import { makeIdMaker, newStacksStep } from '@rbs/plugin-api';
 import type { BlockId, Change, EditStep, PlainValue, Project, ProjectBlock } from '@rbs/plugin-api';
 import { SYNTH_BLOCKS } from './design-parts';
 import { effectStarts } from './effect-parts';
 import { listMouth } from './mouth-chain';
 import type { ChainLink } from './mouth-chain';
+import { STARTING_NOTES } from './starting-notes';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 
-// Where the tool puts a new timbre block, when the project has none.
-const NEW_STACK_PLACE = { x: 40, y: 40 };
 const MOUTH = { kind: 'mouth', mouth: 'do' } as const;
 
 // Ids only need to be unique inside the project.
@@ -59,18 +58,14 @@ function setSlotChanges(link: ChainLink, slot: string, value: PlainValue): Chang
   return [{ kind: 'setSlot', id: link.id, slot, before, after: value }];
 }
 
-/** Adds a timbre block as a new stack, for a tool opened from the Tools list in a project with none. */
+/** Adds a timbre block with its starting notes as a new stack, for a tool opened from the Tools list in a project with none. */
 export function addTimbreStep(project: Project): EditStep {
-  const id = makeIdMaker(project, ID_START)();
-  const stack = { top: id, ...NEW_STACK_PLACE };
-  return makeStep(
-    'addTimbre',
-    [
-      { kind: 'addBlock', id, block: makeDesignBlock('timbre.timbre') },
-      { kind: 'addStack', index: project.stacks.length, stack },
-    ],
-    [id],
-  );
+  const timbre = { ...makeDesignBlock('timbre.timbre'), inside: { do: STARTING_NOTES } };
+  return newStacksStep(project, {
+    label: 'timbre.edits.addTimbre',
+    idStart: ID_START,
+    stacks: [[timbre]],
+  });
 }
 
 /** Sets one slot of the last block of this name inside the timbre, adding the block if it has none. */

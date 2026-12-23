@@ -31,6 +31,7 @@ export type BlockRunners = {
   runMouth: (mouth: string, options?: MouthOptions) => MayPause<Signal | undefined>;
   runStack: (top: BlockId) => MayPause<Signal | undefined>;
   isLastBlockOf: (top: BlockId) => boolean;
+  rehearse: <Result>(act: (ctx: BlockCtx) => MayPause<Result>) => Result;
 };
 
 function startHelperOrThread(
@@ -106,11 +107,12 @@ export function makeBlockCtx(
     ...makeThreadControls(state, thread, place.plugin),
     value: runners.value,
     runMouth: runners.runMouth,
+    rehearse: runners.rehearse,
     wait: (seconds) => waitUntil(thread.time + seconds),
     waitUntil,
     waitUntilTrue: (check) => waitUntilTrue(thread, check),
     waitForThreads: (ids) => waitForThreads(state, ids),
-    random: () => state.random(),
+    random: () => state.random.next(),
     block: place.id,
     stackDepth: thread.calledFrom.length,
     // That thread's memory was made from this same memory.ts, which is what gives it its type.

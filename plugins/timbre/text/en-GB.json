@@ -2,6 +2,7 @@
   "title": "Timbre",
   "description": "Design your own instrument from a synth, an envelope and filters, then play it with set instrument.",
   "templates": {
+    "timbre": "timbre",
     "weighted-partials": "weighted partials"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "Shape your own instrument sound",
     "useIt": "Play it with set instrument {name}.",
     "play": "Play",
+    "stop": "Stop",
     "synth": "Synth",
     "kinds": {
       "oscillator": "Oscillator",

@@ -45,6 +45,7 @@
     "sharp": "sostenido ♯",
     "pitch-as": "kunka t’ikraq",
     "midi": "MIDI",
+    "fifty-cents": "50 cents",
     "octave": "pusaq pata",
     "unison": "kikin kunka",
     "second": "iskay kaq",
@@ -55,7 +56,9 @@
     "seventh": "qanchis kaq",
     "down-third": "kimsa kaq uraman",
     "down-sixth": "suqta kaq uraman",
-    "define-mode": "modota riqsichiy"
+    "define-mode": "modota riqsichiy",
+    "major-3": "kuraq 3",
+    "perfect-5": "hunt’asqa 5"
   },
   "errors": {
     "notNoteValue": "Nota valorqa huk yupay kanan, 1/4 hina, ichaqa '{value}' chayamurqan.",
@@ -64,6 +67,7 @@
     "notPitch": "'{value}' nisqaqa manam kunkachu. Huk suti, huk pusaq patatawan churay, sol 4 utaq G4 hina.",
     "notInstrument": "'{value}' nisqaqa manam rawkanachu.",
     "noAction": "Manam kanchu '{name}' sutiyuq ruwayqa.",
+    "needsTwoPitches": "Iskay kunkata ukhuman churay, ñawpaqmanta iskay kaqkama tupunapaq.",
     "notTemperament": "'{value}' nisqaqa manam kay bloque llamk’achiyta atisqan temperamentochu. Runachasqa temperamentoqa ratiokunata necesitan, 1/1 9/8 5/4 hina, runachasqa temperamento churanapi.",
     "notChoice": "'{value}' nisqaqa manam kay bloquepa akllanankunamantachu.",
     "needsStage": "Kay bloqueqa Qhawana pampa yapanata munan. Allichanakunapi hap’ichiy."
@@ -303,6 +307,14 @@
     },
     "help": "Hayk’a unaytaq ruwaypa notankuna hunt’a notakunapi, mana waqachispa yupasqa: 1/4 notawan 1/8 notawan 3/8 kan."
   },
+  "note-count-inside": {
+    "label": "ukhupi nota yupana",
+    "help": "Hayk’a notakunata ukhupi kaq bloquekuna waqachin, mana waqachispa yupasqa. Samarikunapas yupakunmi."
+  },
+  "note-values-sum-inside": {
+    "label": "ukhupi nota chaninkuna huñusqa",
+    "help": "Hayk’a unaytaq ukhupi kaq notakuna hunt’a notakunapi, mana waqachispa yupasqa: 1/4 notawan 1/8 notawan 3/8 kan."
+  },
   "pitch": {
     "label": "kunka",
     "slots": {
@@ -521,6 +533,11 @@
       "volume": "volumen"
     },
     "help": "Sapa t’uqyaypa volumenninta churan, 0 (ch’in) manta 100 (aswan qapariq) kama."
+  },
+  "change-master-volume": {
+    "label": "llapanpa volumenninta t’ikray",
+    "slots": { "by": "kaywan" },
+    "help": "Kay yupayta llapanpa volumenninman yapan, 0 manta 100 kamalla. Pisi yupayta llamk’achiy qichunaykipaq."
   },
   "multiply-note-value": {
     "label": "nota valorta mirachiy",
@@ -875,7 +892,7 @@
     "slots": {
       "interval": "intervalo"
     },
-    "help": "Huk intervalopa sayayninta iskaychan."
+    "help": "Sutiyuq yapasqa intervalota iskay kuti yapasqaman tukuchin, huk semitonowan aswan hatun, pisiyachisqatataq iskay kuti pisiyachisqaman, huk semitonowan aswan huch’uy. Wakin intervalota yupaytapas iskaychan."
   },
   "set-temperament": {
     "label": "temperamento churay",
@@ -934,6 +951,14 @@
       "to": "kaykama"
     },
     "help": "Ñawpaq kunkamanta iskay kaqkama escalapa hayk’a patankuna kasqan."
+  },
+  "measure-semitones-inside": {
+    "label": "ukhupi kuskan tonokuna",
+    "help": "Ukhupi ñawpaq kunkamanta iskay kaqkama hayk’a kuskan tonokuna kasqan. Ukhupi kaqqa manam waqanchu."
+  },
+  "measure-scalar-inside": {
+    "label": "ukhupi escala patakuna",
+    "help": "Ukhupi ñawpaq kunkamanta iskay kaqkama escalapa hayk’a patankuna kasqan. Ukhupi kaqqa manam waqanchu."
   },
   "temperament-length": {
     "label": "temperamentopa sunin",

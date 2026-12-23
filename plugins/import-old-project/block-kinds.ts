@@ -84,8 +84,6 @@ export const SPECIAL_VALUES: ReadonlySet<string> = new Set([
   'getDict2',
   'customsample',
   'doubly',
-  'measureintervalsemitones',
-  'measureintervalscalar',
 ]);
 
 /** Our tool blocks: Start blocks that a click opens a tool from. The old app ran its tool blocks anywhere. */

@@ -68,7 +68,8 @@ function vibratoOf(thread: MusicThreadMemory, bpm: number): PlannedNote['vibrato
   return { depth: thread.vibrato.intensity, rateHz: 1 / secondsFor(thread.vibrato.rate, bpm) };
 }
 
-function changedVolume(volume: number, change: number): number {
+/** A volume louder or softer by this much, kept from 0 to 100. */
+export function changedVolume(volume: number, change: number): number {
   return Math.min(Math.max(volume + change, LOWEST_VOLUME), HIGHEST_VOLUME);
 }
 

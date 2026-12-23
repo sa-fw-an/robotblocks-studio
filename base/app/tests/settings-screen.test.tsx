@@ -227,15 +227,6 @@ test('Esc still closes the settings when a button that greyed out dropped the fo
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
-test('"Stop works from a dialog": the settings screen leaves Stop pressable', async () => {
-  const { calls } = await showWindow();
-  openSettings();
-
-  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
-
-  expect(calls).toContainEqual(['stop']);
-});
-
 test('a text setting with values to pick from is a dropdown of their words, and picking one changes the project', async () => {
   const boatName = {
     name: 'boat',

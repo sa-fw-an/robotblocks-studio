@@ -1,6 +1,9 @@
 {
   "title": "LEGO ñemoñe’ẽha",
   "description": "Ombojere peteĩ ta’ãnga ladrillo sa’ykuéra rehegua nota ramo, ehendu, ha ejoko apopy ramo.",
+  "templates": {
+    "lego-scanner": "lego ñemoñe’ẽha"
+  },
   "lego-scanner": {
     "label": "lego ñemoñe’ẽha",
     "help": "Epoko embojuruja hag̃ua LEGO ñemoñe’ẽha. Eguenohẽ térã eiporavo peteĩ ta’ãnga ladrillo sa’ykuéra rehegua peteĩ hapykue sa’y peteĩchaguáre: peteĩteĩ ladrillo oiko nota ramo."

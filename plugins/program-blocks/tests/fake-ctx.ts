@@ -4,6 +4,7 @@ import type {
   BlockCtx,
   BlockDefinition,
   EditStep,
+  FoundStack,
   MayPause,
   Project,
   ProjectBlock,
@@ -25,6 +26,7 @@ export type FakeWorld = {
   applied: EditStep[];
   started: string[];
   stackRuns: string[];
+  actions: FoundStack[];
 };
 
 function makeProject(blocks: Record<string, ProjectBlock>, tops: string[]): Project {
@@ -63,6 +65,7 @@ function makeCtx(world: FakeWorld): BlockCtx {
       return undefined;
     },
     isLastBlockOf: () => false,
+    findStacks: () => world.actions,
     startThread: (top) => {
       world.started.push(top);
       return 2;
@@ -86,6 +89,7 @@ export function makeFakeWorld(blocks: Record<string, ProjectBlock> = {}, tops: s
     applied: [],
     started: [],
     stackRuns: [],
+    actions: [],
   };
   world.ctx = makeCtx(world);
   return world;

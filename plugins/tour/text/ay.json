@@ -116,6 +116,12 @@
     "reflection": "Amuyt'awi",
     "askModes": "Kunjamanaka",
     "askStatus": "Jiskt'añax kuns uchki ukax mä saräwikiwa. Paskañax kutt'ayi.",
+    "room": "Jichha cuarto",
+    "roomAbout": "Aka proyecto mayacht'asisa mayjt'ayapxam",
+    "copyLink": "Enlace apaqaña",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Kuna mayjt'ayktas ukxa taqiniw uka pachpa uñjapxi.",
     "general": "Taqinitaki",
     "look": "Uñnaqa, jach'a jisk'a",
     "plugins": "Bloquenaka, herramientanaka",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planeta",
       "text": "Planeta ukax proyectonakam yaqhanakamp chikt'i, yaqhanakan chikt'atanakap thaqhi. Uta ukat jist'aram, jan ukax herramientanakan listapat."
+    },
+    "room": {
+      "title": "Jichha cuarto",
+      "text": "Mä proyecto masinakamamp pachpa pachan mayjt'ayam. Mä cuarto luram, ukat enlacep jupanakar apayam."
     },
     "lessons": {
       "title": "Yatichäwinaka",

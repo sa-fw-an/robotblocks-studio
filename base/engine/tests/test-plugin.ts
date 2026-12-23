@@ -274,6 +274,19 @@ const blocks = [
     },
   }),
   defineBlock({
+    name: 'secondsInside',
+    palette: 'test',
+    shape: 'value',
+    gives: 'number',
+    mouths: ['do'],
+    run: (ctx) =>
+      ctx.rehearse(function* (trial) {
+        const start = trial.now();
+        yield* trial.runMouth('do');
+        return trial.now() - start;
+      }),
+  }),
+  defineBlock({
     name: 'text',
     palette: 'test',
     shape: 'value',

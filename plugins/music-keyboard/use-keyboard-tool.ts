@@ -7,7 +7,7 @@ import { usePlayback } from './keyboard-actions';
 import type { Recording } from './keyboard-actions';
 import { FIRST_OCTAVE, showPianoKeys, withAddedPianoKeys } from './key-layout';
 import { DEFAULT_INSTRUMENT } from './key-sounds';
-import { readInstrument, readKeys } from './read-setup';
+import { readInstrument, readKeys, readTempo } from './read-setup';
 import { restoreInstrument, restoreTempo } from './saved-notes';
 import { keyId } from './tool-keys';
 import type { KeyHands, ToolKey } from './tool-keys';
@@ -16,16 +16,20 @@ import { useKeyboardNotes } from './use-keyboard-notes';
 import { useMetronome } from './use-metronome';
 import { useMidi } from './use-midi';
 
-/** What the tool block's mouth sets up: the keys, and the instrument they play, if it names one. */
-type Setup = { keys: ToolKey[]; instrument: string | undefined };
+/** What the tool block's mouth sets up: the keys, and the instrument and tempo they play at, if it names them. */
+type Setup = { keys: ToolKey[]; instrument: string | undefined; tempo: number | undefined };
 
-// The pitch, hertz and drum blocks in the tool block's mouth pick the keys, and a set-instrument their sound.
+// The pitch, hertz and drum blocks in the tool block's mouth pick the keys, a set-instrument their sound and a set-tempo their tempo.
 function useSetup(api: PluginApi, toolWindow: ToolProps['toolWindow']): Setup {
   const [setup] = useState(() => {
     const tools = api.services.get<ToolsService>('tools');
     const pitches = api.services.get<MusicPitchesService>('music.pitches');
     const found = tools.listSetup(api.program.read(), toolWindow.openedFrom);
-    return { keys: readKeys(found, pitches), instrument: readInstrument(found) };
+    return {
+      keys: readKeys(found, pitches),
+      instrument: readInstrument(found),
+      tempo: readTempo(found),
+    };
   });
   return setup;
 }
@@ -38,12 +42,14 @@ function listExtraKeys(setupKeys: readonly ToolKey[], added: readonly ToolKey[])
   );
 }
 
-// The tempo, starting at the project's, and the instrument: the one picked in the tool, else the mouth's, else the default.
+// The tempo, starting at the mouth's, else the project's, and the instrument: the one picked in the tool, else the mouth's, else the default.
 function useKeyboardSound({ api, toolWindow }: ToolProps, setup: Setup) {
   const { savedWork } = toolWindow;
   const [bpm, setBpm] = useState(
     () =>
-      restoreTempo(savedWork) ?? api.services.get<MusicTempoService>('music.tempo').projectTempo(),
+      restoreTempo(savedWork) ??
+      setup.tempo ??
+      api.services.get<MusicTempoService>('music.tempo').projectTempo(),
   );
   const [picked, setPicked] = useState(() =>
     restoreInstrument(savedWork, api.services.get<SoundService>('sound').listTunedInstruments()),

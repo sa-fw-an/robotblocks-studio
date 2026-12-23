@@ -35,6 +35,16 @@ function readOrigins(text: string | undefined): string[] {
     .filter((origin) => origin !== '');
 }
 
+/** A whole number above 0 from the variable `name`, or `fallback` when it is left out. */
+export function readCount(text: string | undefined, name: string, fallback: number): number {
+  if (text === undefined || text.trim() === '') return fallback;
+  const count = Number(text);
+  if (!Number.isInteger(count) || count < 1) {
+    throw new Error(`${name} must be a whole number above 0, not "${text}"`);
+  }
+  return count;
+}
+
 /** Reads the server's settings from the environment, with a default for each one left out. */
 export function readConfig(environment: Environment): Config {
   return {

@@ -48,10 +48,12 @@ export function makeBaseStandIns(): BaseParts {
       saveFile: notJoinedYet,
       readFile: notJoinedYet,
       openProject: notJoinedYet,
+      openAsNew: notJoinedYet,
       blocksPicture: notJoinedYet,
     },
     assets: { store: notJoinedYet, read: notJoinedYet },
     program: { read: notJoinedYet, apply: notJoinedYet, findSlotValues: notJoinedYet },
+    sharing: { start: notJoinedYet },
     engine: {
       trigger: notJoinedYet,
       holdRunUntil: notJoinedYet,
@@ -98,6 +100,7 @@ export function makeCtxStandIns(): BlockCtx {
   return {
     value: notJoinedYet,
     runMouth: notJoinedYet,
+    rehearse: notJoinedYet,
     wait: notJoinedYet,
     waitUntil: notJoinedYet,
     waitUntilTrue: notJoinedYet,

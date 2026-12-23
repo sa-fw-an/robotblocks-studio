@@ -1,6 +1,9 @@
 {
   "title": "Scanner LEGO",
   "description": "Trasforma la foto di mattoncini colorati in note, ascoltale e tienile come azione.",
+  "templates": {
+    "lego-scanner": "scanner lego"
+  },
   "lego-scanner": {
     "label": "scanner lego",
     "help": "Clicca per aprire lo Scanner LEGO. Scatta o scegli una foto di mattoncini colorati su uno sfondo semplice: ogni mattoncino diventa una nota."

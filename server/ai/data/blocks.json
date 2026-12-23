@@ -2678,6 +2678,22 @@
     "help": "How many beats the note this block is inside lasts: a 1/8 note in 4/4 is 1/2 a beat. Outside a note, the last note played."
   },
   {
+    "name": "music.change-master-volume",
+    "plugin": "Music",
+    "palette": "Volume",
+    "label": "change master volume",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "by",
+        "label": "by"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds this number to the master volume, which stays from 0 to 100. Use a minus number to take away."
+  },
+  {
     "name": "music.chord-note",
     "plugin": "Music",
     "palette": "Intervals",
@@ -2964,7 +2980,7 @@
       }
     ],
     "mouths": [],
-    "help": "Doubles the size of an interval."
+    "help": "Makes an augmented interval name doubly augmented, one semitone wider, and a diminished one doubly diminished, one semitone narrower. Doubles any other interval or number."
   },
   {
     "name": "music.duplicate",
@@ -3250,6 +3266,22 @@
     "help": "Sets how fast every turtle plays, unless it has set its own tempo."
   },
   {
+    "name": "music.measure-scalar-inside",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "scale steps inside",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "How many steps of the scale it is from the first pitch inside to the second. Nothing inside is played."
+  },
+  {
     "name": "music.measure-scalar",
     "plugin": "Music",
     "palette": "Intervals",
@@ -3268,6 +3300,22 @@
     ],
     "mouths": [],
     "help": "How many steps of the scale it is from the first pitch to the second."
+  },
+  {
+    "name": "music.measure-semitones-inside",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "semitones inside",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "How many semitones it is from the first pitch inside to the second. Nothing inside is played."
   },
   {
     "name": "music.measure-semitones",
@@ -3363,6 +3411,22 @@
     "help": "Each note inside quickly visits a nearby pitch and comes back, like sol la sol."
   },
   {
+    "name": "music.note-count-inside",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "note count inside",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "How many notes the blocks inside play, counted without playing them. Rests count too."
+  },
+  {
     "name": "music.note-count",
     "plugin": "Music",
     "palette": "Meter",
@@ -3409,6 +3473,22 @@
     "slots": [],
     "mouths": [],
     "help": "The value of the note this block is inside, like 1/4. Outside a note, the value of the last note played."
+  },
+  {
+    "name": "music.note-values-sum-inside",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "sum note values inside",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "How long the notes inside last, in whole notes, counted without playing them: a 1/4 and a 1/8 note give 3/8."
   },
   {
     "name": "music.note-values-sum",
@@ -4715,7 +4795,7 @@
       }
     ],
     "mouths": [],
-    "help": "Moves the stack with this id to x and y in the workspace."
+    "help": "Moves the block with this id, and the blocks below it, to x and y in the workspace, as its own stack."
   },
   {
     "name": "program-blocks.run-block",
@@ -4731,7 +4811,7 @@
       }
     ],
     "mouths": [],
-    "help": "Runs the block with this id, and the blocks below it. A start block starts its own stack."
+    "help": "Runs the block with this id or name, and the blocks below it. A name can be an action's, or a block's, like forward. A start block starts its own stack."
   },
   {
     "name": "rhythm-maker.rhythm-maker",
@@ -5545,6 +5625,26 @@
     ],
     "mouths": [],
     "help": "Draws a smooth curve to this place, pulled towards control points 1 and 2."
+  },
+  {
+    "name": "turtle.change-value",
+    "plugin": "Turtle",
+    "palette": "Graphics",
+    "label": "change turtle value",
+    "shape": "command",
+    "trigger": "",
+    "slots": [
+      {
+        "name": "key",
+        "label": "key"
+      },
+      {
+        "name": "by",
+        "label": "by"
+      }
+    ],
+    "mouths": [],
+    "help": "Adds this number to one of the turtle's values by its key, like the pen size. Use a minus number to take away."
   },
   {
     "name": "turtle.clear",

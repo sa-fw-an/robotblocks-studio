@@ -51,6 +51,11 @@ type Reading = {
   hiddenWords: string | undefined;
 };
 
+// A Value's plug sits on its left, inside its width, so its words and mouth start after it.
+function plugWidthOf(form: BlockForm): number {
+  return form.shape === 'value' || form.shape === 'yes-no' ? PLUG_WIDTH : 0;
+}
+
 function readHiddenWords(layout: Layout, id: BlockId, block: ProjectBlock): string | undefined {
   if (block.collapsed !== true) return undefined;
   const count = countHiddenBlocks(layout.project, id);
@@ -70,10 +75,11 @@ function readBlock(layout: Layout, id: BlockId, isInSlot: boolean): Reading {
 // The badge sits just after the label, a word's gap away.
 function placeHiddenBadge(
   layout: Layout,
-  { label, hiddenWords }: Reading,
+  { form, label, hiddenWords }: Reading,
 ): HiddenBadge | undefined {
   if (hiddenWords === undefined) return undefined;
-  const left = Math.ceil(2 * TEXT_PADDING + layout.measureText(label, BLOCK_FONT_SIZE));
+  const labelEnd = plugWidthOf(form) + TEXT_PADDING + layout.measureText(label, BLOCK_FONT_SIZE);
+  const left = Math.ceil(labelEnd + TEXT_PADDING);
   const width = Math.ceil(layout.measureText(hiddenWords, BADGE_FONT_SIZE) + 2 * BADGE_PADDING);
   return { words: hiddenWords, left, width };
 }
@@ -99,15 +105,16 @@ function measureBody(layout: Layout, reading: Reading): number {
     plugRoom;
   const mouthLabels = Object.values(look?.text.mouths ?? {});
   const mouthWidth = widest(layout, mouthLabels, BLOCK_FONT_SIZE) + 2 * TEXT_PADDING;
-  const plug = form.shape === 'value' || form.shape === 'yes-no' ? PLUG_WIDTH : 0;
   // Whole px keep the right edge and the slots on the pixel grid.
-  return plug + Math.ceil(Math.max(MIN_BODY_WIDTH, labelWidth, mouthWidth));
+  return plugWidthOf(form) + Math.ceil(Math.max(MIN_BODY_WIDTH, labelWidth, mouthWidth));
 }
 
 // Each mouth grows with the stack inside it; with two or more, each has its own label row.
 function layoutMouths(layout: Layout, { block, form, look }: Reading, place: Place): MouthColumn {
   const column: MouthColumn = { places: [], plan: [], width: 0, bottom: place.y };
-  const innerPlace = { ...place, x: place.x + ARM_WIDTH, depth: place.depth + 1 };
+  const armRight = plugWidthOf(form) + ARM_WIDTH;
+  // The blocks in a Value's mouth are in a stack of their own, not in a slot.
+  const innerPlace = { x: place.x + armRight, depth: place.depth + 1, isInSlot: false };
   for (const mouth of form.mouths) {
     const label = look?.text.mouths[mouth];
     const labelY = column.bottom;
@@ -119,7 +126,7 @@ function layoutMouths(layout: Layout, { block, form, look }: Reading, place: Pla
     column.places.push({ mouth, x: innerPlace.x, y: column.bottom, label, labelY });
     column.plan.push({ top: column.bottom, bottom: column.bottom + height });
     column.bottom += height;
-    column.width = Math.max(column.width, ARM_WIDTH + inner.width);
+    column.width = Math.max(column.width, armRight + inner.width);
   }
   return column;
 }

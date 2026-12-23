@@ -13,7 +13,7 @@ import {
 } from './code-reader';
 import type { Reader } from './code-reader';
 import type { Token } from './code-tokens';
-import type { ReadBlock, ReadItem, ReadSlot } from './read-block';
+import type { ReadBlock, ReadItem, ReadMouth, ReadSlot } from './read-block';
 import { fitsSlot } from './slot-check';
 import { writeExample } from './write-example';
 import { findSign } from './operators';
@@ -100,6 +100,60 @@ export function nameSlots(
   return slots;
 }
 
+// What one argument of a call is: a slot's value, or a mouth written as `async () => { … }`.
+type Argument = { slot: ReadSlot } | { mouth: ReadMouth };
+
+/** What a block is made of, as read: its first line, its slots' values and its mouths. */
+export type BlockParts = { line: number; values: ReadSlot[]; mouths: ReadMouth[] };
+
+/** Makes the block these parts were read for, folded when the line that opens its first mouth says so. */
+export function makeBlock(
+  reader: Reader,
+  name: string,
+  shape: CodeShape,
+  parts: BlockParts,
+): ReadBlock {
+  const inside: Record<string, ReadBlock[]> = {};
+  shape.mouths.forEach((mouth, index) => {
+    inside[mouth] = parts.mouths[index]?.blocks ?? [];
+  });
+  const slots = nameSlots(shape, parts.values, parts.line);
+  const block: ReadBlock = { name, line: parts.line, slots, inside };
+  const [firstMouth] = parts.mouths;
+  if (firstMouth !== undefined && reader.foldedLines.has(firstMouth.line)) block.collapsed = true;
+  return block;
+}
+
+function readArgument(reader: Reader): Argument {
+  if (!takeIfNext(reader, 'async')) return { slot: readSlot(reader) };
+  takeText(reader, '(');
+  takeText(reader, ')');
+  takeText(reader, '=>');
+  return { mouth: reader.readMouth(reader) };
+}
+
+/** Reads `(…)`: the arguments of a call. */
+export function readArguments(reader: Reader, line: number): Argument[] {
+  takeText(reader, '(');
+  return deeper(reader, line, () => readUntil(reader, ')', () => readArgument(reader)));
+}
+
+/** Sorts a call's arguments: its slots' values, then one `async () => { … }` for each mouth. Any other number of them is a problem. */
+export function splitArguments(args: Argument[], shape: CodeShape, line: number): BlockParts {
+  const values = args
+    .slice(0, shape.slots.length)
+    .flatMap((arg) => ('slot' in arg ? [arg.slot] : []));
+  const mouths = args
+    .slice(shape.slots.length)
+    .flatMap((arg) => ('mouth' in arg ? [arg.mouth] : []));
+  const isRightShape =
+    values.length === shape.slots.length && mouths.length === shape.mouths.length;
+  if (!isRightShape || args.length !== values.length + mouths.length) {
+    throw new CodeProblem('problems.wrongParts', line, { text: writeExample(shape) });
+  }
+  return { line, values, mouths };
+}
+
 /** Reads `mouse.method(…)` for a block that gives a value, like `mouse.random(1, 10)`. */
 function readValueCall(reader: Reader): ReadBlock {
   takeText(reader, 'mouse');
@@ -111,10 +165,8 @@ function readValueCall(reader: Reader): ReadBlock {
   if (found.shape.form !== 'value') {
     throw new CodeProblem('problems.notValue', method.line, { text: method.text });
   }
-  takeText(reader, '(');
-  const values = deeper(reader, method.line, () => readUntil(reader, ')', () => readSlot(reader)));
-  const slots = nameSlots(found.shape, values, method.line);
-  return { name: found.fullName, line: method.line, slots, inside: {} };
+  const parts = splitArguments(readArguments(reader, method.line), found.shape, method.line);
+  return makeBlock(reader, found.fullName, found.shape, parts);
 }
 
 function readItem(reader: Reader): ReadItem {

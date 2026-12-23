@@ -1,6 +1,9 @@
 {
   "title": "Kakusqan",
   "description": "Sapa tortugapa valorninkunapa kawsaq tablan, tempon qhipa kunkanpas hina, programa purishaqtin.",
+  "templates": {
+    "status": "kakusqan"
+  },
   "status": {
     "label": "kakusqan",
     "help": "Ñit’iy Kakusqan llamk’anata kicharinaykipaq: sapa tortugapa valorninkunapa kawsaq tablan programa purishaqtin. Ukhunpi ñit’iy bloquekunata churay, sapakama huk valorta hap’ispa, x utaq huk variable hina, columnakunata akllanaykipaq."

@@ -39,5 +39,5 @@ test('after the first visit, the compass button opens all the slides', async () 
 
   fireEvent.click(startButton());
 
-  expect(slidesWindow().textContent).toContain(`1/${listSlides(false).length}`);
+  expect(slidesWindow().textContent).toContain(`1/${listSlides([]).length}`);
 });

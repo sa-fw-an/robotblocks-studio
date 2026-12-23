@@ -733,6 +733,7 @@
     "errors": {
       "pluginBug": "Ihe adịghị mma mere n'ime ngọngọ a.",
       "tooDeep": "Omume dị n'ime ibe ha karịrị akarị.",
+      "neverEnds": "Blọk ndị dị n'ime anaghị agwụcha.",
       "tooManyThreads": "Ikpo na-agba n'otu oge karịrị akarị.",
       "missingPlugin": "Ngọngọ a chọrọ ngwa mgbakwunye gbanyụrụ.",
       "needsNumber": "Nke a chọrọ nọmba, mana ọ nwetara {value}.",

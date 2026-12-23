@@ -164,5 +164,6 @@ test('on a laptop there is no bottom bar, and the status bar sits at the bottom'
 
   expect(screen.queryByRole('navigation', { name: 'Views' })).toBeNull();
   expect(windowRoot().dataset.phoneView).toBeUndefined();
-  expect(windowRoot().lastElementChild?.getAttribute('aria-label')).toBe('Status');
+  const parts = windowRoot().querySelector('.rbs-window-parts');
+  expect(parts?.lastElementChild?.getAttribute('aria-label')).toBe('Status');
 });

@@ -1,4 +1,4 @@
-/* A dialog over the window, like My Projects; not modal, so Stop still works. */
+/* A dialog over the window, like My Projects. The window waits behind it (WindowCover.tsx). */
 .rbs-dialog {
   position: fixed;
   inset-block: 5vh;

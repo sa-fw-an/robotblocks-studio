@@ -1,6 +1,9 @@
 {
   "title": "Nyocha LEGO",
   "description": "Mee ka foto brik nwere agba ghọọ ndetu, nụ ha, wee debe ha dị ka edinam.",
+  "templates": {
+    "lego-scanner": "nyocha lego"
+  },
   "lego-scanner": {
     "label": "nyocha lego",
     "help": "Pịa ka imepe Nyocha LEGO. See ma ọ bụ họrọ foto brik nwere agba n'elu ndabere dị larịị: brik ọ bụla na-aghọ ndetu."

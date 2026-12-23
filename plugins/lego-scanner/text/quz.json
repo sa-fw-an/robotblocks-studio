@@ -1,6 +1,9 @@
 {
   "title": "LEGO qhawaq",
   "description": "Llimp’isqa ladrillokunapa fotonta notakunaman t’ikray, uyariy, ruway hinataq waqaychay.",
+  "templates": {
+    "lego-scanner": "lego qhawaq"
+  },
   "lego-scanner": {
     "label": "lego qhawaq",
     "help": "Ñit’iy LEGO qhawaqta kichanapaq. Ch’uya pampapi llimp’isqa ladrillokunapa fotonta hurquy utaq akllay: sapa ladrillom huk nota kanqa."

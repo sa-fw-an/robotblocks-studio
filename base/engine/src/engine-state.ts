@@ -12,6 +12,7 @@ import type {
   ThreadId,
 } from '@rbs/plugin-api';
 import { createRandom } from './random';
+import type { RandomSource } from './random';
 import type { Thread } from './thread';
 import type { Highlight } from './visual-queue';
 
@@ -35,7 +36,8 @@ export type RunParts = {
 
 export type RunMessage = SentMessage & { sender: string; thread?: ThreadId };
 
-type FoundBlock = { definition: BlockDefinition; plugin: string };
+/** A block's definition, and the name of the plugin that adds it. */
+export type FoundBlock = { definition: BlockDefinition; plugin: string };
 
 export type EngineState = RunParts & {
   sendMessage(message: RunMessage): void;
@@ -52,7 +54,7 @@ export type EngineState = RunParts & {
   threads: Map<ThreadId, Thread>;
   nextThreadId: number;
   nextTurn: number;
-  random: () => number;
+  random: RandomSource;
   // How many more blocks may run: Infinity normally, 0 while paused, 1 for a step.
   blocksAllowed: number;
   // The run time of the thread that ran last.
@@ -61,9 +63,14 @@ export type EngineState = RunParts & {
   failureCounts: Map<string, number>;
   // How many edit steps running blocks made in this run, against the limit.
   runEdits: number;
-  // What plugins recorded instead of playing or drawing. Only a headless render records.
+  // What plugins recorded instead of playing or drawing. Only a headless render and a rehearsal record.
   bookings: Booking[];
+  // The live run and the renders of one engine share this, so booking services know when to record.
+  renders: Renders;
 };
+
+/** The render running blocks now, or the rehearsal. Only one runs at a time: that part never waits, so nothing else can start meanwhile. */
+export type Renders = { running: EngineState | undefined };
 
 type StateParts = RunParts & Pick<EngineState, 'sendMessage' | 'pauseRun' | 'bookHighlight'>;
 
@@ -120,6 +127,7 @@ export function createEngineState(parts: StateParts): EngineState {
     failureCounts: new Map(),
     runEdits: 0,
     bookings: [],
+    renders: { running: undefined },
     pauseAt: new Set(),
   };
 }

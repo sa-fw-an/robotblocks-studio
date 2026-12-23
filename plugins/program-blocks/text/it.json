@@ -6,11 +6,11 @@
   },
   "errors": {
     "noBlock": "Non c'è nessun blocco con l'id '{block}'.",
+    "noBlockNamed": "Non c'è nessun blocco con l'id o il nome '{block}'.",
     "unknownBlock": "Crea blocco non conosce '{name}'. Usa note, tempo, silence, start, o il nome completo di un blocco come turtle.forward.",
     "notLoose": "Il blocco '{block}' deve stare in cima alla sua pila.",
     "insideItself": "Una pila non può essere collegata dentro se stessa.",
-    "placeTaken": "Il blocco '{block}' ha già un blocco lì.",
-    "pluggedBlock": "Il blocco '{block}' è inserito in uno spazio, quindi non si può eliminare da solo."
+    "placeTaken": "Il blocco '{block}' ha già un blocco lì."
   },
   "make-block": {
     "label": "crea blocco",
@@ -38,7 +38,7 @@
     "slots": {
       "block": "blocco"
     },
-    "help": "Esegue il blocco con questo id e i blocchi sotto di lui. Un blocco inizio avvia la sua pila."
+    "help": "Esegue il blocco con questo id o nome e i blocchi sotto di lui. Il nome può essere quello di un'azione, o quello di un blocco, come forward. Un blocco inizio avvia la sua pila."
   },
   "move-block": {
     "label": "sposta blocco",
@@ -47,7 +47,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Sposta la pila con questo id a x e y nello spazio di lavoro."
+    "help": "Sposta il blocco con questo id, e i blocchi sotto di lui, a x e y nello spazio di lavoro, come una pila a sé."
   },
   "delete-block": {
     "label": "elimina blocco",

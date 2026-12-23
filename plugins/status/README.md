@@ -9,6 +9,10 @@ value the blocks inside the status block pick.
 |---|---|
 | Tools (`tools.tools`) | `status` (Start, trigger `tool`): a click opens the Status tool |
 
+With logic and music on, the palette gives the block ready-made, with five `print` blocks inside: the
+current pitch, the beat count, the bar count, the whole notes played and the tempo. Without them, the
+block comes empty.
+
 ## The tool
 
 - **Play**, first in the bar, plays the project as the app's Play does. The status line says
@@ -73,9 +77,10 @@ read from music's `sounding` field: each pitch, as its nearest semitone, is one 
 
 ## Optional needs
 
-- `music`: the Harmony row reads the key's tonic and mode through `music.pitches`, `music.key`
-  and `music.modes`, and names chords in the person's pitch names through `music.words`. Without
-  music, it hides.
+- `logic`: the `print` blocks the palette's Status starts with.
+- `music`: the values in those `print` blocks. The Harmony row also reads the key's tonic and mode
+  through `music.pitches`, `music.key` and `music.modes`, and names chords in the person's pitch
+  names through `music.words`. Without music, the row hides.
 
 ## Services it gives
 

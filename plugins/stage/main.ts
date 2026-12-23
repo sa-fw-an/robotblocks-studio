@@ -16,7 +16,13 @@ import { colorFromText, colorToText } from './color-reading';
 import colors from './colors';
 import { makePictureService } from './picture-service';
 import { backgroundSetting, keepDrawingSetting, readDefaultBackground } from './settings';
-import { findStage, makeRenderedPart, resetStage, startStage } from './stage-booking';
+import {
+  findStage,
+  makeRenderedPart,
+  startRehearsedPart,
+  resetStage,
+  startStage,
+} from './stage-booking';
 import { dropGrowingLines } from './stage-picture';
 import { startGrids } from './stage-grids';
 import { startPointer } from './stage-pointer';
@@ -102,6 +108,7 @@ export default definePlugin({
       if (run.isHeadless) stage.rendered = makeRenderedPart();
       else resetStage(stage, api.settings.read(keepDrawingSetting));
     },
+    rehearse: startRehearsedPart,
     // Stop shows every booked drawing first, so a growing line has its whole line by now, unless none was booked.
     stopped(api) {
       dropGrowingLines(findStage(api).picture);

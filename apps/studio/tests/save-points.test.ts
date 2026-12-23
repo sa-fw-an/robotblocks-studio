@@ -20,6 +20,7 @@ function useSaveFiles(base: Base): void {
       const { project } = base.program.check(readSaveFile(bytes).projectText);
       return Promise.resolve({ project });
     },
+    openAsNew: () => Promise.reject(new Error('This storage opens nothing')),
   });
 }
 

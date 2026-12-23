@@ -1,6 +1,9 @@
 {
   "title": "Leitor de LEGO",
   "description": "Transforme uma foto de peças coloridas em notas, ouça e guarde como uma ação.",
+  "templates": {
+    "lego-scanner": "leitor de lego"
+  },
   "lego-scanner": {
     "label": "leitor de lego",
     "help": "Clique para abrir o Leitor de LEGO. Tire ou escolha uma foto de peças coloridas num fundo liso: cada peça vira uma nota."

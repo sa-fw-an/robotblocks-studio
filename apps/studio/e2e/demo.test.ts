@@ -2,35 +2,14 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { inWorkspace, workspace } from './workspace-page';
-import { choosePalette, paletteBlock } from './palette-page';
+import { choosePalette, cornerOf, dragBlock } from './palette-page';
 import type { Point } from './pointer-page';
 
 test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
-// Where a press grabs a palette block, from its top-left corner.
-const GRAB = { x: 10, y: 10 };
 // A Start's mouth and a holder's mouth start this far in and down from the block's corner.
 const START_MOUTH = { x: 12, y: 40.5 };
 const HOLDER_MOUTH = { x: 12, y: 32 };
-
-async function cornerOf(block: Locator): Promise<Point> {
-  const box = await block.boundingBox();
-  if (box === null) throw new Error('The block is not on the page');
-  return { x: box.x, y: box.y };
-}
-
-// Drags a palette block so its top-left corner lands on `corner`, close enough to snap there.
-// The palette scrolls first: with music and drawing on, its blocks start below a 768 px screen.
-async function dragBlock(page: Page, name: string, corner: Point): Promise<void> {
-  // The drawn block, not its row in the tree, which is indented.
-  const picture = paletteBlock(page, name).locator('.rbs-palette-frame');
-  await picture.scrollIntoViewIfNeeded();
-  const from = await cornerOf(picture);
-  await page.mouse.move(from.x + GRAB.x, from.y + GRAB.y);
-  await page.mouse.down();
-  await page.mouse.move(corner.x + GRAB.x, corner.y + GRAB.y, { steps: 10 });
-  await page.mouse.up();
-}
 
 function block(page: Page, name: RegExp): Locator {
   return workspace(page).getByRole('treeitem', { name });

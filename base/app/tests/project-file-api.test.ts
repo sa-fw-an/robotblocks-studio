@@ -68,3 +68,17 @@ test('deleting a stored project tells plugins its id with app.projectDeleted', a
 
   expect(heard).toEqual([{ id: firstId }]);
 });
+
+test('openAsNew opens the text as another project, and keeps the one open before', async () => {
+  const { storage, source, program } = await startStorage();
+  await storage.openLastProject();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  const openId = program.read().id;
+
+  await storage.openAsNew(JSON.stringify({ ...program.read(), title: 'Together' }));
+
+  expect(program.read().title).toBe('Together');
+  expect(program.read().id).not.toBe(openId);
+  expect((await storage.listProjects()).map((project) => project.id)).toContain(openId);
+});

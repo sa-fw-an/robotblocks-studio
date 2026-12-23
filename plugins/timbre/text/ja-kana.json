@@ -2,6 +2,7 @@
   "title": "ねいろ",
   "description": "シンセ、エンベロープ、フィルターから じぶんの がっきを つくって、「ねいろを せってい」で ならします。",
   "templates": {
+    "timbre": "ねいろ",
     "weighted-partials": "ばいおんの くみあわせ"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "じぶんの がっきの おとを つくろう",
     "useIt": "「ねいろを せってい {name}」で ならします。",
     "play": "じっこう",
+    "stop": "ていし",
     "synth": "シンセ",
     "kinds": {
       "oscillator": "オシレーター",

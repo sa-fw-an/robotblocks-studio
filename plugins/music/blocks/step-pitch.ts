@@ -1,5 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { BlockCtx } from '@rbs/plugin-api';
+import { PITCH_MEASURERS } from '../block-slots';
 import { addPitch } from '../add-pitch';
 import musicMemory from '../memory';
 import { FIRST_PITCH } from '../pitch-names';
@@ -24,7 +25,7 @@ export default defineBlock({
   slots: {
     steps: { type: 'number', default: 1, rules: { whole: true }, quickPicks: [-2, -1, 1, 2] },
   },
-  belongsInside: ['music.note'],
+  belongsInside: ['music.note', ...PITCH_MEASURERS],
   // Steps along the key's scale from the last note's written pitch: one step up from sol is la.
   *run(ctx, { steps }) {
     const player = playerForBlock(ctx);

@@ -72,6 +72,19 @@ test('a template that uses a block the preset hides is hidden too, and its block
   expect(entries).toEqual(['block sea.start', 'block sea.if-wet']);
 });
 
+test('a template that uses a block of an optional plugin that is off is hidden, and its block comes back', async () => {
+  const withTide: TemplateDefinition = {
+    ...WET_SWIM,
+    block: { name: 'sea.if-wet', inside: { then: [{ name: 'tide.flow' }] } },
+  };
+
+  expect(await wavesEntries(withTemplates(withTide))).toEqual([
+    'block sea.start',
+    'block sea.swim',
+    'block sea.if-wet',
+  ]);
+});
+
 test('a template becomes new blocks: its slot values over the defaults, and its mouths filled in order', async () => {
   const kernel = await startSea(withTemplates(WET_SWIM));
 

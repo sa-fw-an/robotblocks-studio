@@ -2,6 +2,7 @@
   "title": "Tembr",
   "description": "Sintezator, zərf və filtrlərdən öz musiqi alətini qur, sonra onu musiqi alətini təyin et bloku ilə çal.",
   "templates": {
+    "timbre": "tembr",
     "weighted-partials": "çəkili harmoniklər"
   },
   "timbre": {
@@ -93,6 +94,7 @@
     "line": "Öz musiqi alətinin səsini qur",
     "useIt": "Onu musiqi alətini təyin et {name} ilə çal.",
     "play": "Səsləndir",
+    "stop": "Dayandır",
     "synth": "Sintezator",
     "kinds": {
       "oscillator": "Osilyator",

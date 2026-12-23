@@ -743,6 +743,7 @@
     "errors": {
       "pluginBug": "这个积木内部出了问题。",
       "tooDeep": "动作里面套了太多层动作。",
+      "neverEnds": "里面的积木永远不会结束。",
       "tooManyThreads": "同时运行的积木组太多了。",
       "missingPlugin": "这个积木需要一个已关闭的插件。",
       "needsNumber": "这里需要一个数字，但收到的是 {value}。",

@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { chooseFromProjectMenu } from './project-menu-page';
-import { setServerAddress, SILENT_SERVER, turnOnPlugins } from './settings-page';
+import { fakeConnection, SILENT_SERVER } from './server-page';
+import { setServerAddress, turnOnPlugins } from './settings-page';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -25,6 +26,7 @@ test('Settings scrolls with the same thin, quiet scrollbar as the palette bar', 
 test('a plugin’s toolbar button is as quiet as the window’s own, not the browser’s raw button', async ({
   page,
 }) => {
+  await fakeConnection(page, ['ai']);
   await openApp(page);
   await setServerAddress(page, SILENT_SERVER);
   await turnOnPlugins(page, ['Ask']);
@@ -151,4 +153,18 @@ test('once the trash is open, its button hides its tip, which the panel would co
   await trash.hover();
   const tipShown = await trash.evaluate((button) => getComputedStyle(button, '::after').visibility);
   expect(tipShown).toBe('hidden');
+});
+
+test('while the trash is open, the tip of a button beside it shows over the panel', async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Trash', exact: true }).click();
+  await page.getByRole('button', { name: 'Select blocks', exact: true }).hover();
+
+  const layerOf = (selector: string) =>
+    page.locator(selector).evaluate((part) => Number(getComputedStyle(part).zIndex));
+  expect(await layerOf('.rbs-workspace-buttons')).toBeGreaterThan(
+    await layerOf('.rbs-trash-panel'),
+  );
 });

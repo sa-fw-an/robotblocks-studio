@@ -29,7 +29,31 @@ test('before the code arrives, the page shows the logo and name', async ({ page 
   await openWithoutCode(page);
 
   await expect(page.getByText('RobotBlocks Studio')).toBeVisible();
-  await expect(page.locator('.rbs-splash img')).toBeVisible();
+  await expect(page.locator('.rbs-splash-logo')).toBeVisible();
+});
+
+test("the logo's note moves while the app loads, and stays still for people who want less motion", async ({
+  page,
+}) => {
+  await openWithoutCode(page);
+  const animation = () =>
+    page.locator('.rbs-splash-note').evaluate((note) => getComputedStyle(note).animationName);
+
+  expect(await animation()).toBe('rbs-splash-sway');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await animation()).toBe('none');
+});
+
+test("the splash's words have the window's font from the start", async ({ page }) => {
+  const fontOf = (selector: string) =>
+    page.locator(selector).evaluate((part) => getComputedStyle(part).fontFamily);
+  await openWithoutCode(page);
+  const splashFont = await fontOf('.rbs-splash');
+
+  await page.unroute(/\.js$/);
+  await openApp(page);
+
+  expect(splashFont).toBe(await fontOf('.rbs-window'));
 });
 
 test('the app takes the place of the splash', async ({ page }) => {

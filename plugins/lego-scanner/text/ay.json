@@ -1,6 +1,9 @@
 {
   "title": "LEGO uñakipiri",
   "description": "Llimp'it ladrillonakan mä fotop kunkanakar tukuyaña, ist'aña, mä lurawijam imaña.",
+  "templates": {
+    "lego-scanner": "lego uñakipiri"
+  },
   "lego-scanner": {
     "label": "lego uñakipiri",
     "help": "LEGO uñakipiri jist'arañatak ch'iqt'am. Mä jan kuna dibujoni pampan llimp'it ladrillonakan mä foto apsum jan ukax ajllim: sapa ladrillox mä kunkar tukuyi."

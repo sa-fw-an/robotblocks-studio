@@ -11,7 +11,7 @@ What a new maintainer needs to run RobotBlocks Studio on their own.
 | The live app | GitHub Pages, from the same repo | The repo owner and its admins |
 | The address `rbs.safwansayeed.in` | The DNS of `safwansayeed.in` | The domain's owner |
 
-The live app needs no server, database, paid service or secret key. Ask and Planet use the optional server, which each person runs for themselves ([server/README.md](../server/README.md)). GitHub Actions and Pages are free for a public repo.
+The live app needs no server, database, paid service or secret key. Ask, Planet and Live room use the optional server, which each person runs for themselves ([server/README.md](../server/README.md)). GitHub Actions and Pages are free for a public repo.
 
 ## Give someone control
 

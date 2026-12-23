@@ -3,7 +3,7 @@ import { openAsProject } from './old-files';
 
 // Each old block becomes ours acting as the old block does while running, not only as its name says.
 
-test('adding to the old color sets our colour, so shade and grey reset as the old setter does', async () => {
+test('adding to the old color changes our turtle colour, which resets shade and grey as the old setter does', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],
     [1, ['incrementOne', {}], 0, 0, [0, 2, null]],
@@ -13,8 +13,46 @@ test('adding to the old color sets our colour, so shade and grey reset as the ol
   const { project } = await openAsProject('add-color.tb', JSON.stringify(blocks));
 
   expect(project.blocks.b1).toEqual({
-    name: 'turtle.set-color',
-    slots: { color: { block: 'b1p' } },
+    name: 'turtle.change-value',
+    slots: { key: 'color', by: 1 },
+  });
+});
+
+test('the old add and subtract 1 on the pen size and the volume become our blocks that change them', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['decrementOne', {}], 0, 0, [0, 2, 3]],
+    [2, ['pensize', {}], 0, 0, [1]],
+    [3, ['increment', {}], 0, 0, [1, 4, 5, null]],
+    [4, ['notevolumefactor', {}], 0, 0, [3]],
+    [5, ['text', { value: '-10' }], 0, 0, [3]],
+  ];
+
+  const { project } = await openAsProject('add-to-values.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'turtle.change-value',
+    slots: { key: 'pen-size', by: -1 },
+    next: 'b3',
+  });
+  expect(project.blocks.b3).toEqual({
+    name: 'music.change-master-volume',
+    slots: { by: -10 },
+  });
+});
+
+test('an old run block keeps the name it was given, since ours finds a block by name too', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['runblock', {}], 0, 0, [0, 2, null]],
+    [2, ['text', { value: 'chorus' }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('run-block.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b1).toEqual({
+    name: 'program-blocks.run-block',
+    slots: { block: 'chorus' },
   });
 });
 
@@ -148,13 +186,13 @@ test('the old note to frequency gives the hertz of its name and octave, as our p
   });
 });
 
-test('the old note counter around a do action counts that action without playing it, as our note count does', async () => {
+test('the old note counters keep the blocks they count inside them', async () => {
   const blocks = [
     [0, ['start', {}], 0, 0, [null, 1, null]],
-    [1, ['print', {}], 0, 0, [0, 2, null]],
+    [1, ['print', {}], 0, 0, [0, 2, 4]],
     [2, ['notecounter2', {}], 0, 0, [1, 3]],
     [3, ['nameddo', { value: 'riff' }], 0, 0, [2, null]],
-    [4, ['print', {}], 0, 0, [null, 5, null]],
+    [4, ['print', {}], 0, 0, [1, 5, null]],
     [5, ['notecounter', {}], 0, 0, [4, 6]],
     [6, ['nameddo', { value: 'riff' }], 0, 0, [5, 7]],
     [7, ['nameddo', { value: 'more' }], 0, 0, [6, null]],
@@ -162,8 +200,9 @@ test('the old note counter around a do action counts that action without playing
 
   const { project } = await openAsProject('counter.tb', JSON.stringify(blocks));
 
-  expect(project.blocks.b2).toEqual({ name: 'music.note-count', slots: { action: 'riff' } });
-  expect(project.blocks.b5?.name).toBe('old-app.notecounter');
+  expect(project.blocks.b2).toEqual({ name: 'music.note-count-inside', inside: { do: 'b3' } });
+  expect(project.blocks.b5).toEqual({ name: 'music.note-values-sum-inside', inside: { do: 'b6' } });
+  expect(project.blocks.b6?.next).toBe('b7');
 });
 
 test('the old app heap blocks read and send a heap at their web address, as our web heap blocks do', async () => {

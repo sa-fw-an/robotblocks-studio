@@ -1,3 +1,4 @@
+import { offeredFeatures } from '@rbs/plugin-api';
 import type { ServerApi, ServerConnection } from '@rbs/plugin-api';
 
 // The server pings every 25 seconds, so a minute of quiet means two pings went missing.
@@ -54,7 +55,9 @@ function readFeatures(data: unknown): string[] | undefined {
 function loseStream(link: Link): void {
   closeStream(link);
   // Each failed try says nothing new, so watchers hear "lost" once.
-  if (link.connection.kind !== 'lost') show(link, { kind: 'lost' });
+  if (link.connection.kind !== 'lost') {
+    show(link, { kind: 'lost', features: offeredFeatures(link.connection) });
+  }
   link.retryTimer = setTimeout(() => {
     openStream(link);
   }, link.retryMs);
