@@ -1,14 +1,17 @@
-import type { EditStep, Project, ProgramApi } from '@rbs/plugin-api';
+import type { EditStep, Project, ProgramApi, SharedProject, SharingOptions } from '@rbs/plugin-api';
 import { applyStep, isEmptyStep, reverseStep } from './apply-step';
-import { describeStep } from './changed-message';
+import { describeShared, describeStep } from './changed-message';
 import type { ChangeSource } from './changed-message';
 import { joinVisit } from './join-visit';
+import { fitStep } from './fit-step';
 import { mergeProjectFile } from './merge-project';
 import { openProjectFile } from './open-project-file';
 import type { OpenProblem } from './open-report';
 import type { PasteSetup } from './paste-fragment';
 import { listProjectPlugins } from './plugin-list';
 import type { ProgramSetup } from './program-setup';
+import { addWaiting, receiveSteps, startSharing } from './shared-steps';
+import type { SharedState } from './shared-steps';
 import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
 
@@ -41,6 +44,8 @@ export type Program = ProgramApi & {
   startVisit(label: string): () => void;
   // The run stopped or finished: its next edits start a new undo step.
   closeRunGroup(): void;
+  // Shares the open project with other people's apps, as `api.sharing.start` says.
+  share(options: SharingOptions): SharedProject;
 };
 
 type ProgramState = {
@@ -50,6 +55,8 @@ type ProgramState = {
   redoSteps: EditStep[];
   // True while the last undo step is the running program's group, still open for more of its edits.
   isRunGroupOpen: boolean;
+  // Set while the project is shared.
+  shared?: SharedState;
 };
 
 // Listeners hear this after the step is done, so an edit they make starts a new step.
@@ -81,34 +88,47 @@ function applyNewStep(state: ProgramState, step: EditStep): void {
   addToHistory(state, savedStep);
   state.redoSteps = [];
   sendChanged(state, savedStep, savedStep.source);
+  addWaiting(state.shared, savedStep);
 }
 
-// Better lose the undo history than leave the project broken.
-function applyFromHistory(state: ProgramState, step: EditStep, source: ChangeSource): void {
+// Undoes or redoes one step, and gives it as it fitted. Alone, a step always fits: if not, better lose
+// the undo history than leave the project broken. Shared, someone may have changed the same thing since.
+function applyFromHistory(state: ProgramState, step: EditStep): EditStep | undefined {
   try {
-    state.project = applyStep(state.project, step, state.setup);
+    const fitted = fitStep(state.project, step, state.setup);
+    state.project = fitted.project;
+    return fitted.step;
   } catch (error) {
+    if (state.shared !== undefined) {
+      state.setup.send('program.undoDropped', {});
+      return undefined;
+    }
     state.undoSteps = [];
     state.redoSteps = [];
     throw error;
   }
-  sendChanged(state, step, source);
 }
 
 function undo(state: ProgramState): void {
   state.isRunGroupOpen = false;
   const step = state.undoSteps.pop();
   if (step === undefined) return;
-  state.redoSteps.push(step);
-  applyFromHistory(state, reverseStep(step), 'undo');
+  const undone = applyFromHistory(state, reverseStep(step));
+  if (undone === undefined) return;
+  state.redoSteps.push(state.shared === undefined ? step : reverseStep(undone));
+  sendChanged(state, undone, 'undo');
+  addWaiting(state.shared, undone);
 }
 
 function redo(state: ProgramState): void {
   state.isRunGroupOpen = false;
   const step = state.redoSteps.pop();
   if (step === undefined) return;
-  state.undoSteps.push(step);
-  applyFromHistory(state, step, 'redo');
+  const redone = applyFromHistory(state, step);
+  if (redone === undefined) return;
+  state.undoSteps.push(state.shared === undefined ? step : redone);
+  sendChanged(state, redone, 'redo');
+  addWaiting(state.shared, redone);
 }
 
 // Undo keeps the same step objects, so the last step before the visit still marks where it began.
@@ -125,6 +145,7 @@ function open(state: ProgramState, fileText: string): OpenProblem[] {
   state.undoSteps = [];
   state.redoSteps = [];
   state.isRunGroupOpen = false;
+  state.shared = undefined;
   state.setup.send('program.opened', { id: opened.project.id, problems: opened.problems });
   return opened.problems;
 }
@@ -141,6 +162,47 @@ function changeSetup(state: ProgramState, newSetup: ProgramSetup): void {
   const plugins = listProjectPlugins(state.project, state.setup.plugins);
   state.project = { ...state.project, plugins };
   state.setup = newSetup;
+}
+
+// Shows the project with other people's steps in it. The title and the like are each person's own.
+function showShared(state: ProgramState, project: Project): void {
+  const before = state.project;
+  const { title, modified, app, plugins } = before;
+  state.project = { ...project, title, modified, app, plugins };
+  const change = describeShared(before, state.project);
+  state.setup.send('program.changed', change);
+}
+
+// The old undo steps were made on other blocks, so they go.
+function showAgreedText(state: ProgramState, agreedText: string): void {
+  const { project } = openProjectFile(agreedText, state.setup);
+  state.undoSteps = [];
+  state.redoSteps = [];
+  showShared(state, { ...project, id: state.project.id, created: state.project.created });
+}
+
+function share(state: ProgramState, options: SharingOptions): SharedProject {
+  if (options.agreedText !== undefined) showAgreedText(state, options.agreedText);
+  const shared = startSharing(state.project, options.seq, options.onWaiting);
+  state.shared = shared;
+  return {
+    seq: () => shared.seq,
+    waiting: () => shared.waiting,
+    receive: (steps) => {
+      const received = receiveSteps(shared, steps, state.setup);
+      const isOnlyMine = steps.every((step) => step.isMine) && received.dropped === 0;
+      if (!isOnlyMine) showShared(state, received.project);
+      return { dropped: received.dropped };
+    },
+    dropWaiting: () => {
+      shared.waiting = [];
+      showShared(state, shared.agreed);
+    },
+    agreedText: () => writeProjectFile(shared.agreed, state.setup),
+    stop: () => {
+      if (state.shared === shared) state.shared = undefined;
+    },
+  };
 }
 
 function firstState(setup: ProgramSetup, firstProject: Project): ProgramState {
@@ -185,5 +247,6 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
     closeRunGroup: () => {
       state.isRunGroupOpen = false;
     },
+    share: (options) => share(state, options),
   };
 }

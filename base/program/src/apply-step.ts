@@ -7,7 +7,7 @@ import { isSameValue } from './same-value';
 
 // Copies only the outer lists. Each change swaps in its own copy of a block or stack it changes,
 // so the project before the step stays as it was and untouched blocks are shared, not copied.
-function copyOuterLists(project: Project): Project {
+export function copyOuterLists(project: Project): Project {
   return {
     ...project,
     blocks: { ...project.blocks },
@@ -17,12 +17,19 @@ function copyOuterLists(project: Project): Project {
   };
 }
 
+/** Throws when the project after a step breaks a rule. */
+export function checkProject(project: Project, step: EditStep, setup: ProgramSetup): void {
+  if (step.changes.some((change) => change.kind === 'addBlock')) {
+    checkBlockCount(countBlocks(project));
+  }
+  checkProjectRules(project, setup);
+}
+
 /** The project after one edit step. All or nothing: the changes go on a copy, used only if every rule still holds. */
 export function applyStep(project: Project, step: EditStep, setup: ProgramSetup): Project {
   const copy = copyOuterLists(project);
   for (const change of step.changes) applyChange(copy, change, setup);
-  if (step.changes.some((change) => change.kind === 'addBlock')) checkBlockCount(countBlocks(copy));
-  checkProjectRules(copy, setup);
+  checkProject(copy, step, setup);
   return copy;
 }
 

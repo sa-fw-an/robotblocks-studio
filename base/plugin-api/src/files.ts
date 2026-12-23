@@ -43,6 +43,8 @@ export type FilesApi = {
   readFile(bytes: Uint8Array): Promise<ReadFileResult>;
   /** Opens save file bytes the way Open a file… does: it asks "Replace or merge?" and shows what the open check found. `title` names the file in that question. Gives back true once it replaced or merged; false after Cancel, or when the file couldn't open (the app says why). */
   openProject(file: { bytes: Uint8Array; title: string }): Promise<boolean>;
+  /** Opens project.json text as a project of its own in My Projects, with a new id and no question. The project open before stays there. Store the files it names with `api.assets.store` first. */
+  openAsNew(projectText: string): Promise<void>;
   /** Draws a project's blocks as the editor shows them, as SVG text in the theme's colours now. The project need not be the open one, like one from `readFile`. Show it as an image, never as HTML in the page. */
   blocksPicture(project: Project): string;
 };

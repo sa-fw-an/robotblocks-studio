@@ -120,6 +120,13 @@ export type {
 export { RunButtons } from './run-buttons';
 export type { RunButtonsProps, RunButtonWords } from './run-buttons';
 export type { RunHooks, RunInfo, ThreadStartCtx } from './run-hooks';
+export type {
+  NumberedStep,
+  SharedProject,
+  SharingApi,
+  SharingOptions,
+  WaitingStep,
+} from './sharing';
 export { offeredFeatures } from './server';
 export type { ServerApi, ServerConnection } from './server';
 export type { ServiceName, ServicesApi } from './services';
