@@ -1,27 +1,16 @@
 import type { ServerResponse } from 'node:http';
 import { eventText, PING_EVERY_MS } from '../routes/events.ts';
+import { sendPlaces } from './places.ts';
 import { MOST_STREAMS_A_MEMBER } from './room-limits.ts';
 import type { Member, MemberStream, Room } from './room-types.ts';
+import { canWrite, closeStream, write } from './stream-writes.ts';
 
 const PING_EVENT = eventText('ping', {});
 const RESTART_EVENT = eventText('restart', {});
-const ENDED_EVENT = eventText('ended', {});
-
-// Not blocked, and not ended or cut off while its 'close' event is still on the way.
-function canWrite({ isBlocked, response }: MemberStream): boolean {
-  return !isBlocked && !response.writableEnded && !response.destroyed;
-}
-
-function write(stream: MemberStream, event: string | Buffer): void {
-  // `write` says false when the reader is slow; 'drain' tells when it has caught up.
-  stream.isBlocked = !stream.response.write(event);
-}
-
-// Ends a stream with a last event. A blocked reader would never take it, so that one is cut off.
-function closeStream(stream: MemberStream, lastEvent: string): void {
-  if (stream.isBlocked) stream.response.destroy();
-  else stream.response.end(lastEvent);
-}
+/** The last event of a member who left. */
+export const ENDED_EVENT = eventText('ended', {});
+/** The last event of a member the host put out. */
+export const REMOVED_EVENT = eventText('removed', {});
 
 // Sends what this stream has not had yet. Its place is `sentSeq`, so no step is lost, repeated or out of order.
 function sendWaiting(room: Room, stream: MemberStream): void {
@@ -33,6 +22,12 @@ function sendWaiting(room: Room, stream: MemberStream): void {
     if (stream.sentMembersEvent !== room.membersEvent) {
       stream.sentMembersEvent = room.membersEvent;
       write(stream, room.membersEvent);
+      continue;
+    }
+    const askingEvent = room.hostId === stream.member.id ? room.askingEvent : '';
+    if (stream.sentAskingEvent !== askingEvent) {
+      stream.sentAskingEvent = askingEvent;
+      if (askingEvent !== '') write(stream, askingEvent);
       continue;
     }
     const step = room.history.eventAfter(stream.sentSeq);
@@ -54,9 +49,20 @@ function listMembers(room: Room) {
   return [...room.members.values()].map(({ id, name }) => ({ member: id, name }));
 }
 
-/** Tells everyone in a room who is here. */
+// The newest tab with the host's pass, since an older one may be a page that was closed. Without one, the member here longest.
+function findHost(room: Room): Member | undefined {
+  const members = [...room.members.values()];
+  return members.findLast((member) => member.pass.isHost) ?? members[0];
+}
+
+/** Tells everyone in a room who is here, who is host, and who may come in. */
 export function tellMembers(room: Room): void {
-  room.membersEvent = eventText('members', { members: listMembers(room) });
+  room.hostId = findHost(room)?.id ?? '';
+  room.membersEvent = eventText('members', {
+    members: listMembers(room),
+    host: room.hostId,
+    access: room.entry.access,
+  });
   sendToRoom(room);
 }
 
@@ -74,10 +80,14 @@ export function openStream(
   response: ServerResponse,
   options: { after: number; now: () => number },
 ): void {
+  const others = [...room.members.values()].filter((other) => other !== member);
   const stream: MemberStream = {
+    member,
     response,
     sentSeq: options.after,
     sentMembersEvent: '',
+    sentAskingEvent: '',
+    movedMembers: new Set(others.filter(({ place }) => place !== null).map(({ id }) => id)),
     isBlocked: false,
     wasBlockedAtLastPing: false,
   };
@@ -91,6 +101,7 @@ export function openStream(
     stream.isBlocked = false;
     stream.wasBlockedAtLastPing = false;
     sendWaiting(room, stream);
+    sendPlaces(room, stream);
   });
   response.on('close', () => {
     clearInterval(pinger);
@@ -99,9 +110,10 @@ export function openStream(
   });
   response.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store' });
   sendWaiting(room, stream);
+  sendPlaces(room, stream);
 }
 
 /** Tells a member's streams that it is over for them, and closes them. */
-export function endStreams(member: Member): void {
-  for (const stream of member.streams) closeStream(stream, ENDED_EVENT);
+export function endStreams(member: Member, lastEvent: string): void {
+  for (const stream of member.streams) closeStream(stream, lastEvent);
 }
