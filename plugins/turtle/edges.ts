@@ -66,7 +66,8 @@ export function wrapAcrossEdges(segment: Segment, edges: StageEdges): Segment[] 
       pieces.push({ from: start, to: pointAlong(start, dx, dy, 1) });
       return pieces;
     }
-    pieces.push({ from: start, to: pointAlong(start, dx, dy, share) });
+    // Going back over the edge it stands on, the turtle jumps first: a piece of no length would draw a dot.
+    if (share > 0) pieces.push({ from: start, to: pointAlong(start, dx, dy, share) });
     // Jump to the opposite edge exactly, so rounding never leaves the turtle just inside.
     start = pointAlong(start, dx, dy, share);
     if (shareX === share) start.x = dx > 0 ? edges.left : edges.right;
