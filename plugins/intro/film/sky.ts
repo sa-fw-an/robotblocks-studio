@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { AIR } from '../colors';
-import { disposeScene } from './dispose-scene';
 
 const SKY_SIZE = 3000;
 const SUN_DISK = 'L0 += ( vSunE * 19000.0 * Fex ) * sundisk;';
@@ -55,8 +54,8 @@ function makeSky(air: SkyAir, sunDisk: string): Sky {
 export const makeVisibleSky = (air: SkyAir): Sky => makeSky(air, SOFT_SUN_DISK);
 
 /** Lights a scene by its sky: every surface takes soft light, and shiny ones reflections, from the sky's own
-    colours. `update` keeps it right as the sun moves, and `dispose` frees it. */
-export type SkyLight = { update: (seconds: number) => void; dispose: () => void };
+    colours. `update` keeps it right as the sun moves. */
+export type SkyLight = { update: (seconds: number) => void };
 
 // The painter throws away its background's shader after each painting, and building it again stalls the film.
 // This unseen box uses the same shader, so the graphics card keeps it.
@@ -91,11 +90,6 @@ export function makeSkyLight(
       scene.environment = picture.texture;
       before?.dispose();
       paintedAt = seconds;
-    },
-    dispose() {
-      picture?.dispose();
-      painter.dispose();
-      disposeScene(skyScene);
     },
   };
 }
