@@ -4,9 +4,15 @@ import { useStore } from 'zustand';
 import { useAccess } from '../access/access-provider';
 import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
-import { copyToClipboard, deleteBlocks, duplicateBlocks, takeOutJustThis } from './block-actions';
+import {
+  copyToClipboard,
+  deleteBlocks,
+  duplicateBlocks,
+  makeTakeOutStep,
+  takeOutJustThis,
+} from './block-actions';
 import type { BlockEditor } from './block-editor';
-import { pluginIcon } from '@rbs/plugin-api';
+import { pluggedBlockId, pluginIcon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { BlocksLinkContext } from '../window/rail/blocks-link';
 import { isSlotHidden } from './block-form';
@@ -106,17 +112,24 @@ function addOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): voi
   editor.view.setState({ openPicker: { block, slot }, focus: { block } });
 }
 
-// Removing it puts back its default, which hides it, as one edit step.
+// Removing it puts back its default, which hides it, as one edit step. A block plugged in goes beside the stack.
 function removeOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): void {
   const saved = editor.source.read().blocks[block];
   const definition = saved === undefined ? undefined : editor.findLook(saved.name)?.definition;
   const after = definition?.slots?.[slot]?.default;
   const before = saved?.slots?.[slot];
   if (after === undefined || before === undefined) return;
+  const plugged = pluggedBlockId(before);
+  const takenOut = plugged === undefined ? undefined : makeTakeOutStep(editor, plugged);
+  // Taking the block out leaves the slot empty.
+  const now = takenOut === undefined ? before : null;
   editor.source.apply({
     label: 'editor.steps.setSlot',
     source: 'user',
-    changes: [{ kind: 'setSlot', id: block, slot, before, after }],
+    changes: [
+      ...(takenOut?.changes ?? []),
+      { kind: 'setSlot', id: block, slot, before: now, after },
+    ],
     focus: [block],
   });
 }

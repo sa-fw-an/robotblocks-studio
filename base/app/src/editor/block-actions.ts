@@ -1,4 +1,4 @@
-import type { BlockId, Position, Project } from '@rbs/plugin-api';
+import type { BlockId, EditStep, Position, Project } from '@rbs/plugin-api';
 import { markStack } from '@rbs/program';
 import type { Spot } from '../spots';
 import type { BlockEditor } from './block-editor';
@@ -107,13 +107,16 @@ export async function pasteClipboard(editor: BlockEditor, at: Position): Promise
   }
 }
 
-/** Takes just this block out to a new stack beside its own, as one edit step: the blocks below close up.
- * The menu's way to move one block, since only Alt-drag does it with a mouse. */
-export function takeOutJustThis(editor: BlockEditor, block: BlockId): void {
+/** The edit step that takes just this block out to a new stack beside its own: the blocks below close up. */
+export function makeTakeOutStep(editor: BlockEditor, block: BlockId): EditStep | undefined {
   const project = editor.source.read();
   const place = placeBesideStack(editor, project, block);
   const spot: Spot = { kind: 'newStack', x: place.x, y: place.y };
-  const moving = { kind: 'existing', block, justThis: true } as const;
-  const step = makeMoveStep(project, editor.registry, moving, spot);
+  return makeMoveStep(project, editor.registry, { kind: 'existing', block, justThis: true }, spot);
+}
+
+/** The menu's way to move one block, since only Alt-drag does it with a mouse. */
+export function takeOutJustThis(editor: BlockEditor, block: BlockId): void {
+  const step = makeTakeOutStep(editor, block);
   if (step !== undefined) editor.source.apply(step);
 }

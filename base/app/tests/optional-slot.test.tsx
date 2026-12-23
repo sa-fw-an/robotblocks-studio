@@ -63,3 +63,21 @@ test('"Remove name" puts the default back, which hides the slot, as one undo ste
   mounted.source.undo();
   expect(mounted.source.read().blocks.go?.slots?.name).toBe('tune');
 });
+
+test('"Remove name" with a block plugged in puts that block beside the stack, as one undo step', async () => {
+  const project = makeToyProject(
+    {
+      go: { name: 'toy.start', slots: { name: { block: 'w1' } } },
+      w1: { name: 'toy.word' },
+    },
+    [{ top: 'go', x: 0, y: 0 }],
+  );
+  const mounted = await mountEditor(project);
+
+  chooseFromMenu('start word', 'Remove name');
+
+  expect(mounted.source.read().blocks.go?.slots?.name).toBe('');
+  expect(mounted.source.read().stacks.map((stack) => stack.top)).toEqual(['go', 'w1']);
+  mounted.source.undo();
+  expect(mounted.source.read()).toEqual(project);
+});
