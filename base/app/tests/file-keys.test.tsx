@@ -1,27 +1,14 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { makeEmptyProject, writeSaveFile } from '@rbs/program';
 import { addSwim } from './test-base';
 import { showWindow } from './window-setup';
+import { catchDownloads, makeSaveFile } from './window-fakes';
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
 });
-
-// Downloads go through a link the browser clicks; the test keeps the file names.
-function catchDownloads(): string[] {
-  const names: string[] = [];
-  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
-  vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
-  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
-    this: HTMLAnchorElement,
-  ) {
-    names.push(this.download);
-  });
-  return names;
-}
 
 // The browser's file picker, picking this file as soon as it opens.
 function pickFileWhenAsked(file: File): void {
@@ -34,9 +21,7 @@ function pickFileWhenAsked(file: File): void {
 }
 
 function makeProjectFile(title: string): File {
-  const project = makeEmptyProject({ id: 'p_rain', title, now: '', appVersion: '0.1.0' });
-  const bytes = writeSaveFile({ projectText: JSON.stringify(project), assetFiles: new Map() });
-  return new File([new Uint8Array(bytes)], `${title}.rbs`);
+  return new File([makeSaveFile(title)], `${title}.rbs`);
 }
 
 async function showStoredProject(title: string) {

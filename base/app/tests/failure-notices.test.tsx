@@ -33,7 +33,7 @@ test('a promise that failed with nobody waiting shows an error notice', async ()
 
 test('the notice is left to the browser too: the error is not hidden from its console', async () => {
   await showWindow();
-  const event = new ErrorEvent('error', { cancelable: true });
+  const event = new ErrorEvent('error', { error: new Error('lost'), cancelable: true });
 
   act(() => {
     window.dispatchEvent(event);

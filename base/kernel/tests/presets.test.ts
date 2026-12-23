@@ -27,7 +27,7 @@ test('Presets load from JSON: plugins, block lists and settings', () => {
 });
 
 test('a file that is not a preset is refused', () => {
-  expect(() => readPresetFile(JSON.stringify({ format: 'rbs-project' }))).toThrow();
+  expect(() => readPresetFile(presetFile({ format: 'rbs-project' }))).toThrow();
 });
 
 test('a plugin with both only and hide uses only', () => {

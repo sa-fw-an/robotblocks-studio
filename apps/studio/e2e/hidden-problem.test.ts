@@ -3,6 +3,8 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { workspace } from './workspace-page';
 import { PHONES, showView } from './phone-page';
+import { boxOf } from './pointer-page';
+import { overlaps } from './stack-boxes';
 import { openTestProject } from './stage-page';
 
 // The failing stack sits this far down the world; scrolling stops this far short, so it shows near the top.
@@ -15,19 +17,6 @@ function statusBar(page: Page): Locator {
 
 function caseBlock(page: Page): Locator {
   return workspace(page).getByRole('treeitem', { name: /^case 1,/ });
-}
-
-// True when one box overlaps the other.
-function isOverlapping(
-  first: { x: number; y: number; width: number; height: number },
-  second: { x: number; y: number; width: number; height: number },
-): boolean {
-  return (
-    first.x < second.x + second.width &&
-    second.x < first.x + first.width &&
-    first.y < second.y + second.height &&
-    second.y < first.y + first.height
-  );
 }
 
 test('a failure far off screen: "Show me" expands it, brings it clear of the stage card and focuses it', async ({
@@ -43,9 +32,9 @@ test('a failure far off screen: "Show me" expands it, brings it clear of the sta
   await expect(caseBlock(page)).toBeFocused();
   await expect(caseBlock(page)).toBeInViewport({ ratio: 1 });
   await expect(statusBar(page).getByRole('button', { name: 'Show me' })).toHaveCount(0);
-  const block = await caseBlock(page).boundingBox();
-  const card = await page.locator('.rbs-stage-card').boundingBox();
-  expect(block !== null && card !== null && isOverlapping(block, card)).toBe(false);
+  const block = await boxOf(caseBlock(page));
+  const card = await boxOf(page.locator('.rbs-stage-card'));
+  expect(overlaps(block, card)).toBe(false);
 });
 
 test('scrolling the failed block into view clears the notice', async ({ page }) => {

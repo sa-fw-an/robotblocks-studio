@@ -42,8 +42,10 @@ for (const size of SIZES) {
 
       const settings = await openSettings(page);
 
-      for (const action of ['New project', 'My projects…', 'Download a file', 'Export…']) {
-        await expect(settings.getByRole('button', { name: action, exact: true })).toHaveCount(0);
+      await expect(settings).toBeVisible();
+      for (const action of ['New', 'Open…', 'Download a file', 'Export…']) {
+        const button = settings.getByRole('button', { name: new RegExp(`^${action}`) });
+        await expect(button).toHaveCount(0);
       }
     });
 

@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
-import { openFile } from './open-project-page';
+import { openBigProject, readFrameTimes, startFrameClock } from './big-project';
+import { countDrawnPixels } from './stage-page';
 
+const TITLE = 'Fifty turtles';
 const TURTLES = 50;
 // 50 turtles of 300 moves is 45,050 blocks, under the 50,000 a project may hold, and runs 5 seconds.
 const MOVES = 300;
@@ -58,7 +59,7 @@ function makeFiftyTurtles(): string {
   return JSON.stringify({
     format: 1,
     id: 'p_fifty_turtles',
-    title: 'Fifty turtles',
+    title: TITLE,
     created: now,
     modified: now,
     app: '0.1.0',
@@ -71,45 +72,20 @@ function makeFiftyTurtles(): string {
   });
 }
 
-// The frame time this share of the way up the sorted times, to a tenth of a millisecond.
-function timeAt(sortedTimes: number[], share: number): number {
-  const time = sortedTimes[Math.floor(share * (sortedTimes.length - 1))] ?? 0;
-  return Math.round(time * 10) / 10;
-}
-
-// The time between screen frames while the turtles draw, as the median and the slowest 5%.
-async function watchFrames(page: Page): Promise<{ median: number; slowest95: number }> {
-  const frames = await page.evaluate(async (watchMs) => {
-    const times: number[] = [];
-    let last = performance.now();
-    const ends = last + watchMs;
-    while (last < ends) {
-      const now = await new Promise<number>((resolve) => requestAnimationFrame(resolve));
-      times.push(now - last);
-      last = now;
-    }
-    return times;
-  }, WATCH_MS);
-  // The first frame waited for Play itself, so it doesn't count.
-  const sorted = frames.slice(1).toSorted((first, second) => first - second);
-  return { median: timeAt(sorted, 0.5), slowest95: timeAt(sorted, 0.95) };
-}
-
 test('50 turtles drawing together stay under about 16 ms per screen frame', async ({ page }) => {
   await openApp(page);
-  await openFile(page, {
-    name: 'fifty-turtles.json',
-    mimeType: 'application/json',
-    buffer: Buffer.from(makeFiftyTurtles()),
-  });
+  await openBigProject(page, TITLE, makeFiftyTurtles());
   await expect(page.getByRole('img', { name: 'The stage picture' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Play' }).click();
-  const frames = await watchFrames(page);
+  await startFrameClock(page);
+  await page.waitForTimeout(WATCH_MS);
+  const frames = await readFrameTimes(page);
 
   test.info().annotations.push({
     type: '50 turtles frame ms (median, 95%)',
     description: `${frames.median}, ${frames.slowest95}`,
   });
+  expect(await countDrawnPixels(page)).toBeGreaterThan(0);
   expect(frames.median).toBeLessThan(CLEAR_SLOWDOWN_MS);
 });

@@ -19,6 +19,8 @@ export async function openExample(page: Page, title: string): Promise<void> {
   const examples = page.getByRole('dialog', { name: 'Examples' });
   await examples.getByRole('button', { name: title, exact: true }).click();
   await replaceIfAsked(page, examples);
+  // Examples closes only when the example opened; the title alone may already say its name.
+  await expect(examples).toHaveCount(0);
   await expect(page.locator('.rbs-title-name')).toHaveText(title);
 }
 

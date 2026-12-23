@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { BASE_ENGLISH, makeFindText, makeLanguageFiles, PluginsScreen } from '../src/index';
 import type { PresetActions } from '../src/index';
 import { WindowRoot } from '../src/window/WindowCover';
+import { catchDownloads } from './window-fakes';
 
 afterEach(() => {
   cleanup();
@@ -58,18 +59,6 @@ function openFromPluginsPage(action: string): HTMLElement {
   return screen.getByRole('dialog', { name: action.replace('…', '') });
 }
 
-// Downloads go through a link the browser clicks; the test keeps what would be saved.
-function catchDownloads(): { names: string[] } {
-  const downloads = { names: [] as string[] };
-  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
-  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
-    this: HTMLAnchorElement,
-  ) {
-    downloads.names.push(this.download);
-  });
-  return downloads;
-}
-
 function chooseFile(dialog: HTMLElement, text: string): void {
   const input = within(dialog).getByLabelText('Choose a preset file…');
   fireEvent.change(input, { target: { files: [new File([text], 'class.json')] } });
@@ -83,7 +72,7 @@ test('"A teacher can save a preset file": Save as preset downloads it, named aft
   fireEvent.change(within(dialog).getByLabelText('Preset name'), { target: { value: 'Year 3' } });
   fireEvent.click(within(dialog).getByRole('button', { name: 'Save preset' }));
 
-  expect(downloads.names).toEqual(['Year 3.json']);
+  expect(downloads).toEqual(['Year 3.json']);
   expect(within(dialog).getByRole('status').textContent).toBe(
     'Year 3 is saved. Share the file with your class.',
   );

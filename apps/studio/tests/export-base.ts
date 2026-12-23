@@ -2,7 +2,13 @@ import { exportProject } from '@rbs/app';
 import type { ExportParts } from '@rbs/app';
 import type { Booking, PlainValue } from '@rbs/plugin-api';
 import type { RenderedSound, SoundService } from '../../../plugins/sound/services';
-import { makeTestPlugin, openProject, readTestFile, startTestBase } from './test-base';
+import {
+  makeTestPlugin,
+  openProject,
+  quietSoundService,
+  readTestFile,
+  startTestBase,
+} from './test-base';
 import type { TestBase } from './test-base';
 
 /** What the stand-in `sound.render` was asked to make. */
@@ -31,10 +37,7 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
         else liveBookings.push({ name, runTime, data });
       };
       const sound: SoundService = {
-        registerInstrument: () => undefined,
-        listInstruments: () => [],
-        listTunedInstruments: () => [],
-        load: () => Promise.resolve({ failed: [] }),
+        ...quietSoundService,
         play(note) {
           book('sound.note', note.at, note);
         },
@@ -44,14 +47,6 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
         setMasterVolume(volume, at) {
           book('sound.masterVolume', at, { volume });
         },
-        playNow: () => undefined,
-        hitNow: () => undefined,
-        silence: () => undefined,
-        stopInstrument: () => undefined,
-        holdNow: () => undefined,
-        bendNow: () => undefined,
-        releaseNow: () => undefined,
-        playPreview: () => () => undefined,
       };
       api.services.provide('sound', sound);
       api.services.provide('sound.render', {
@@ -88,8 +83,8 @@ export async function startExportBase(
   return { base, liveBookings, offlineRenders };
 }
 
-/** Makes one exporter's file, with nobody watching or cancelling, and gives back its bytes. */
-export async function exportFile(parts: ExportParts, exporter: string) {
+// Makes one exporter's file, with nobody watching or cancelling, and gives back its bytes.
+async function exportFile(parts: ExportParts, exporter: string) {
   const watch = { showProgress: () => undefined, signal: new AbortController().signal };
   const file = await exportProject(parts, exporter, 'Untitled', watch);
   if (file === undefined) return undefined;

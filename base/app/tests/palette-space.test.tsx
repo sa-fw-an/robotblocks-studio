@@ -2,20 +2,15 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showWindow } from './window-setup';
+import { matchOnly } from './window-fakes';
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
 
-// Pretends the window is tablet-sized: narrower than a desktop, but not a phone.
-function fakeTabletScreen(): void {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: query === '(max-width: 1023px)',
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }));
-}
+// Narrower than a desktop, but not a phone.
+const TABLET_SCREEN = '(max-width: 1023px)';
 
 function paletteSpace(): HTMLElement {
   return screen.getByRole('region', { name: 'Side panel' });
@@ -184,7 +179,7 @@ test('hiding the panel with the keys while focus is in it moves focus to the rai
 });
 
 test('a tablet keeps its own palette bar width, apart from a desktop’s', async () => {
-  fakeTabletScreen();
+  matchOnly([TABLET_SCREEN]);
   const { written } = await showWindow({ stored: { 'app.paletteBarWidth': 400 } });
   expect(paletteSpace().style.width).toBe('208px');
 
@@ -194,7 +189,7 @@ test('a tablet keeps its own palette bar width, apart from a desktop’s', async
 });
 
 test('on a tablet the palette bar stops at a narrower widest, to leave room for blocks', async () => {
-  fakeTabletScreen();
+  matchOnly([TABLET_SCREEN]);
   await showWindow({ stored: { 'app.paletteBarTabletWidth': 9999 } });
 
   expect(paletteSpace().style.width).toBe('320px');

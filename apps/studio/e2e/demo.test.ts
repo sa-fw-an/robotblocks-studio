@@ -1,14 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
-import { inWorkspace, workspace } from './workspace-page';
+import { START_MOUTH, inWorkspace, workspace } from './workspace-page';
 import { choosePalette, cornerOf, dragBlock } from './palette-page';
 import type { Point } from './pointer-page';
 
 test.use({ viewport: { width: 1024, height: 768 }, hasTouch: true });
 
-// A Start's mouth and a holder's mouth start this far in and down from the block's corner.
-const START_MOUTH = { x: 12, y: 40.5 };
+// A holder's mouth starts this far in and down from the block's corner.
 const HOLDER_MOUTH = { x: 12, y: 32 };
 
 function block(page: Page, name: RegExp): Locator {

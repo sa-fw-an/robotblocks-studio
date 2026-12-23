@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
+import { boxOf } from './pointer-page';
+import { overlaps } from './stack-boxes';
 import { openApp, openAppAtPicker, presetPicker } from './app-page';
 import { openTour } from './help-page';
 import { chooseLanguage } from './settings-page';
@@ -45,12 +47,7 @@ async function readAllSteps(page: Page): Promise<string[]> {
 
 // Whether two parts of the page cover each other.
 async function doOverlap(first: Locator, second: Locator): Promise<boolean> {
-  const one = await first.boundingBox();
-  const other = await second.boundingBox();
-  if (one === null || other === null) throw new Error('Both parts must be drawn');
-  const isBeside = one.x + one.width <= other.x || other.x + other.width <= one.x;
-  const isAboveOrBelow = one.y + one.height <= other.y || other.y + other.height <= one.y;
-  return !isBeside && !isAboveOrBelow;
+  return overlaps(await boxOf(first), await boxOf(second));
 }
 
 // The parts of the open slide's picture that reach outside the picture's box, by class name.
@@ -224,8 +221,17 @@ test('arrow keys move between slides, and Escape closes them with focus back on 
 
 test('the slides settle: no animation is left running after a slide change', async ({ page }) => {
   await openApp(page);
+  // Listened for from before the slides open, as the opening is over in a moment.
+  const opening = page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        document.addEventListener('animationstart', (event) => {
+          if (event.animationName === 'tour-open') resolve();
+        });
+      }),
+  );
   await openTour(page);
-  expect(await runningAnimations(page)).toContain('tour-open');
+  await opening;
 
   await page.keyboard.press('ArrowRight');
 

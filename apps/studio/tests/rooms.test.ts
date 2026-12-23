@@ -177,7 +177,9 @@ test('sending that keeps failing is tried less and less often', async () => {
   addPrint(ana, 'fromAna');
   await vi.advanceTimersByTimeAsync(60_000);
 
-  expect(rooms.calls.filter((call) => call === 'steps').length).toBeLessThan(20);
+  const tries = rooms.calls.filter((call) => call === 'steps').length;
+  expect(tries).toBeGreaterThan(1);
+  expect(tries).toBeLessThan(20);
 });
 
 test('edits made while a room is being made reach the people who join', async () => {
