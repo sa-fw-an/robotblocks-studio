@@ -89,3 +89,42 @@ test('a project that could not be deleted stays in My projects', async () => {
   expect(await screen.findByText(/Something went wrong on the server/)).toBeTruthy();
   expect(planet.readMemory().mine).toHaveLength(1);
 });
+
+test('a session that ended asks to sign in instead of leaving Edit details stuck', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...ANSWERS, '/mine': { status: 401, json: {} } });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Edit details…');
+
+  await waitFor(() => {
+    expect(planet.readSignIn()).not.toBeNull();
+  });
+  expect(screen.queryByRole('dialog', { name: 'Edit details' })).toBeNull();
+});
+
+test('closing Edit details puts the focus back on its button', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer(ANSWERS);
+  await showPlanet({ shown: 'mine' });
+  const button = await within(travelPanel()).findByRole('button', { name: 'Edit details…' });
+  button.focus();
+  fireEvent.click(button);
+  await screen.findByLabelText('Description');
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  await waitFor(() => {
+    expect(document.activeElement).toBe(button);
+  });
+});
+
+test('a project that is deleted already leaves My projects too', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...ANSWERS, '/delete': { status: 404, json: {} } });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Delete from Planet…');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  await waitFor(() => {
+    expect(planet.readMemory().mine).toEqual([]);
+  });
+});

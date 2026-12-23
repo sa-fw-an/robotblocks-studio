@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "Bu proje Gezegen'den silinsin mi?",
-    "body": "“{title}” ve kaydedilen tüm anları Gezegen'den kalıcı olarak silinir, bağlantısı da çalışmaz. Başkalarının yaptığı remiksler kalır. Bu cihazdaki kopya da kalır.",
+    "body": "“{title}” ve kaydedilen tüm anları Gezegen'den kalıcı olarak silinir, bağlantısı da çalışmaz. Başkalarının yaptığı remiksler kalır. Bu cihazdaki kopya da kalır. Gönderilmeyi bekleyen anlar da silinir.",
     "confirm": "Sil",
     "cancel": "Kalsın"
   },

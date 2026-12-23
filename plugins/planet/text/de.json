@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "Dieses Projekt von Planet löschen?",
-    "body": "„{title}“ und alle gespeicherten Momente verschwinden für immer von Planet, und der Link funktioniert nicht mehr. Remixe von anderen bleiben. Eine Kopie auf diesem Gerät bleibt auch.",
+    "body": "„{title}“ und alle gespeicherten Momente verschwinden für immer von Planet, und der Link funktioniert nicht mehr. Remixe von anderen bleiben. Eine Kopie auf diesem Gerät bleibt auch. Momente, die noch auf das Senden warten, werden auch gelöscht.",
     "confirm": "Löschen",
     "cancel": "Behalten"
   },

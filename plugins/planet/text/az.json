@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "Bu layihə Planetdən silinsin?",
-    "body": "“{title}” və onun bütün saxlanmış anları Planetdən həmişəlik silinir, keçidi işləmir. Başqalarının etdiyi remikslər qalır. Bu cihazdakı nüsxə də qalır.",
+    "body": "“{title}” və onun bütün saxlanmış anları Planetdən həmişəlik silinir, keçidi işləmir. Başqalarının etdiyi remikslər qalır. Bu cihazdakı nüsxə də qalır. Göndərilməyi gözləyən anlar da silinir.",
     "confirm": "Sil",
     "cancel": "Saxla"
   },

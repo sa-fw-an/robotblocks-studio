@@ -201,7 +201,7 @@
   },
   "deleteProjectDialog": {
     "title": "¿Embogue ko tembiapo Planeta-gui?",
-    "body": "“{title}” ha opaite momento eñongatuva’ekue ogue Planeta-gui tapiaite g̃uarã, ha ijoaju ndoikovéima. Ambuekuéra remix opyta. Ko mba’e’okápe oĩva kopia opyta avei.",
+    "body": "“{title}” ha opaite momento eñongatuva’ekue ogue Planeta-gui tapiaite g̃uarã, ha ijoaju ndoikovéima. Ambuekuéra remix opyta. Ko mba’e’okápe oĩva kopia opyta avei. Umi momento oha'arõva oñemondo haguã ogue avei.",
     "confirm": "Embogue",
     "cancel": "Toĩnte"
   },
