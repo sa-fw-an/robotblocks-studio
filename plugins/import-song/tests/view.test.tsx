@@ -123,6 +123,29 @@ test('a file of several tunes lets you choose the tune, and lists its parts', as
   expect(rowNames()[1]).toBe('Flutesound.violin38');
 });
 
+test('a tune with no notes leaves the tune picker, so the other tunes can be reached', async () => {
+  const songs = [
+    ...('songs' in SILENT ? SILENT.songs : []),
+    ...('songs' in SONG ? SONG.songs : []),
+  ];
+  await showImport({ tunes: { songs } });
+  await chooseFile('tunes.fake', 'tunes');
+
+  fireEvent.click(screen.getByRole('button', { name: /^Tune/ }));
+  fireEvent.click(screen.getByRole('option', { name: 'Tune 2' }));
+
+  expect(rowNames()[1]).toBe('Tunesound.violin26');
+});
+
+test('after Add to project the tune picker goes', async () => {
+  await showImport({ tunes: TWO_TUNES });
+  await chooseFile('tunes.fake', 'tunes');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Add to project' }));
+
+  expect(screen.queryByRole('button', { name: /^Tune/ })).toBeNull();
+});
+
 test('Add to project adds only the chosen parts, in one edit step', async () => {
   const record = await showImport({ song: SONG });
   await chooseFile('song.fake', 'song');

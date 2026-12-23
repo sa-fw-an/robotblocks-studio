@@ -93,6 +93,7 @@ export function useImport({ api, toolWindow }: ToolProps) {
   };
   const add = () => {
     addParts(api, parts);
+    setSongs([]);
     showParts([], { key: 'added' });
   };
   const chooseSong = (index: number) => {

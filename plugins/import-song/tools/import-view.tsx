@@ -41,8 +41,8 @@ function ManyBlocksWarning({ api, importer }: PartProps): ReactNode {
   return <p className="import-warning">{words}</p>;
 }
 
-// The parts of the chosen file, or a place to drop one while there are none.
-function ImportBody({ api, importer, choose }: PartProps & { choose: () => void }): ReactNode {
+// The parts of the chosen song, or a place to drop a file while there are none.
+function SongBody({ api, importer, choose }: PartProps & { choose: () => void }): ReactNode {
   if (importer.parts.length === 0) {
     const types = fileEndings(importer).join(' ');
     return (
@@ -56,7 +56,6 @@ function ImportBody({ api, importer, choose }: PartProps & { choose: () => void 
   }
   return (
     <>
-      <TunePicker api={api} importer={importer} />
       <ManyBlocksWarning api={api} importer={importer} />
       <PartsTable api={api} importer={importer} />
       <p className="import-hint">{api.text.find('howItReads')}</p>
@@ -98,7 +97,8 @@ export function ImportView(props: ToolProps): ReactNode {
         }}
       />
       <div className="rbs-tool-recipe-body import-body">
-        <ImportBody api={api} importer={importer} choose={choose} />
+        <TunePicker api={api} importer={importer} />
+        <SongBody api={api} importer={importer} choose={choose} />
       </div>
       <ToolStatusLine words={messageWords({ api, importer })} />
     </div>
