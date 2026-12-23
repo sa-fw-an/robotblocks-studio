@@ -141,7 +141,8 @@ function checkCaller(allowedOrigins: readonly string[]): RequestHandler {
 /** Answers the routes of the features that give plain routes, like health and ai. Any other path goes on. */
 function answerOwnRoutes(routes: Routes, trustsProxy: boolean): RequestHandler {
   return (request, response, next) => {
-    const path = new URL(request.originalUrl, 'http://localhost').pathname;
+    // No address in it, or none that can be read, like `//`: no route has that path.
+    const path = URL.parse(request.originalUrl, 'http://localhost')?.pathname ?? '';
     const handler = findHandler(routes, request.method, path);
     if (handler === undefined) {
       next();
