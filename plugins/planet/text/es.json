@@ -11,7 +11,6 @@
     "back": "Volver a mi proyecto",
     "tutorial": "Cómo funciona",
     "search": "Buscar proyectos y personas",
-    "openSettings": "Abrir Ajustes",
     "tryAgain": "Intentar de nuevo"
   },
   "screens": {
@@ -235,7 +234,7 @@
     "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos."
   },
   "problems": {
-    "off": "Este servidor funciona sin Planeta. Elige otro en Ajustes.",
+    "off": "Este servidor funciona sin Planeta.",
     "noAnswer": "Planeta no responde. Inténtalo de nuevo en un momento.",
     "tooMany": "Demasiados a la vez. Espera un rato y vuelve a intentarlo.",
     "wrongKey": "Este navegador no puede cambiar ese proyecto.",
@@ -248,11 +247,11 @@
     "tooManyWaiting": "Ya hay 5 guardados esperando. Conéctate para enviarlos primero.",
     "stillWaiting": "Este proyecto espera a estar en línea primero.",
     "other": "Algo salió mal en el servidor. Inténtalo de nuevo.",
-    "notConnected": "Planeta necesita un servidor. Añade su dirección en Ajustes."
+    "notConnected": "Planeta necesita un servidor."
   },
   "link": {
     "pressPlay": "Pulsa Reproducir para escuchar este proyecto.",
     "play": "Reproducir",
-    "notConnected": "Este enlace abre un proyecto de Planeta, pero Planeta no está conectado. Añade un servidor en Ajustes y abre el enlace otra vez."
+    "notConnected": "Este enlace abre un proyecto de Planeta, pero Planeta no está conectado."
   }
 }

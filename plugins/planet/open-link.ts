@@ -1,7 +1,7 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
-import { NO_ANSWER, isFixedInSettings } from './planet-request';
-import { findPlanet, openServerSettings } from './planet-state';
+import { NO_ANSWER } from './planet-request';
+import { findPlanet } from './planet-state';
 import { openTask } from './tools/explore-tasks';
 
 /** What a link to the app asks of Planet: the project to open, by its repo, and whether to play it. */
@@ -57,14 +57,10 @@ function offerPlay(api: PluginApi): void {
   });
 }
 
-// The link is gone from the address by now, so its notification offers what helps: Settings, or another try.
+// The link is gone from the address by now, so its notification offers another try when that may help.
 function tellProblem(api: PluginApi, link: PlanetLink, problem: string): void {
-  if (isFixedInSettings(problem)) {
-    const act = () => {
-      openServerSettings(api);
-    };
-    const words = problem === 'problems.off' ? problem : 'link.notConnected';
-    api.notify(words, { kind: 'warning', action: { label: 'page.openSettings', act } });
+  if (problem === 'problems.notConnected') {
+    api.notify('link.notConnected', { kind: 'warning' });
   } else if (problem === NO_ANSWER) {
     const act = () => {
       void openLink(api, link);

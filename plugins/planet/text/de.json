@@ -11,7 +11,6 @@
     "back": "Zurück zu meinem Projekt",
     "tutorial": "So funktioniert es",
     "search": "Projekte und Leute suchen",
-    "openSettings": "Einstellungen öffnen",
     "tryAgain": "Noch einmal versuchen"
   },
   "screens": {
@@ -235,7 +234,7 @@
     "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen."
   },
   "problems": {
-    "off": "Dieser Server läuft ohne Planet. Wähle in den Einstellungen einen anderen.",
+    "off": "Dieser Server läuft ohne Planet.",
     "noAnswer": "Planet antwortet nicht. Versuch es gleich noch einmal.",
     "tooMany": "Zu viel auf einmal. Warte ein bisschen und versuch es dann noch einmal.",
     "wrongKey": "Dieser Browser kann dieses Projekt nicht ändern.",
@@ -248,11 +247,11 @@
     "tooManyWaiting": "5 Speicherungen warten schon aufs Abgleichen. Geh online, um sie zuerst zu senden.",
     "stillWaiting": "Dieses Projekt wartet darauf, zuerst online zu gehen.",
     "other": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal.",
-    "notConnected": "Planet braucht einen Server. Trag seine Adresse in den Einstellungen ein."
+    "notConnected": "Planet braucht einen Server."
   },
   "link": {
     "pressPlay": "Drück Spielen, um dieses Projekt zu hören.",
     "play": "Spielen",
-    "notConnected": "Dieser Link öffnet ein Projekt auf Planet, aber Planet ist nicht verbunden. Trag in den Einstellungen einen Server ein und öffne den Link dann noch einmal."
+    "notConnected": "Dieser Link öffnet ein Projekt auf Planet, aber Planet ist nicht verbunden."
   }
 }

@@ -206,7 +206,7 @@
     },
     "ask": {
       "title": "Perguntar",
-      "text": "Perguntar abre ao lado dos seus blocos. O Ajudante responde perguntas e pode criar ou consertar um projeto, o Criador de melodias cria melodias, e Reflexão conversa sobre o que você criou. Perguntar precisa de um servidor: coloque o endereço dele em Configurações › On-line."
+      "text": "Perguntar abre ao lado dos seus blocos. O Ajudante responde perguntas e pode criar ou consertar um projeto, o Criador de melodias cria melodias, e Reflexão conversa sobre o que você criou. Perguntar precisa de um servidor."
     },
     "planet": {
       "title": "Planeta",

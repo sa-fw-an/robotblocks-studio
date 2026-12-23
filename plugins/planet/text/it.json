@@ -11,7 +11,6 @@
     "back": "Torna al mio progetto",
     "tutorial": "Come funziona",
     "search": "Cerca progetti e persone",
-    "openSettings": "Apri Impostazioni",
     "tryAgain": "Riprova"
   },
   "screens": {
@@ -235,7 +234,7 @@
     "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle."
   },
   "problems": {
-    "off": "Questo server funziona senza il Pianeta. Scegline un altro nelle Impostazioni.",
+    "off": "Questo server funziona senza il Pianeta.",
     "noAnswer": "Il Pianeta non risponde. Riprova tra un momento.",
     "tooMany": "Troppe richieste insieme. Aspetta un po', poi riprova.",
     "wrongKey": "Questo browser non può cambiare quel progetto.",
@@ -248,11 +247,11 @@
     "tooManyWaiting": "5 salvataggi aspettano già di sincronizzarsi. Prima vai online per inviarli.",
     "stillWaiting": "Questo progetto aspetta prima di andare online.",
     "other": "Qualcosa è andato storto sul server. Riprova.",
-    "notConnected": "Il Pianeta ha bisogno di un server. Aggiungi il suo indirizzo nelle Impostazioni."
+    "notConnected": "Il Pianeta ha bisogno di un server."
   },
   "link": {
     "pressPlay": "Premi Suona per ascoltare questo progetto.",
     "play": "Suona",
-    "notConnected": "Questo link apre un progetto del Pianeta, ma il Pianeta non è connesso. Aggiungi un server nelle Impostazioni, poi apri di nuovo il link."
+    "notConnected": "Questo link apre un progetto del Pianeta, ma il Pianeta non è connesso."
   }
 }

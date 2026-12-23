@@ -2,8 +2,8 @@
   "title": "Controllo del server",
   "description": "Chiede al server condiviso che cosa offre, così i plugin che ne hanno bisogno si spengono e dicono perché.",
   "whyOff": {
-    "noAddress": "Nessun server è impostato. Scrivi il suo indirizzo nelle Impostazioni, sotto Online.",
-    "noAnswer": "Il server non risponde. Controlla che sia acceso e che il suo indirizzo nelle Impostazioni sia giusto.",
+    "noAddress": "Nessun server è impostato.",
+    "noAnswer": "Il server non risponde. Riprova.",
     "featureOff": "Il server risponde, ma questa sua parte non è configurata."
   }
 }

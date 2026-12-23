@@ -40,7 +40,7 @@ import { makeAppTimer } from './app-timer';
 import { AppRoot } from './AppRoot';
 import type { AppParts } from './AppRoot';
 import { followCurrentEngine } from './current-engine';
-import { connectAtStart, followServerAddress } from './follow-server-address';
+import { connectToServer } from './connect-to-server';
 import { startLanguageWords } from './language-words';
 import type { LanguageWords } from './language-words';
 import { OFFERED_LANGUAGES } from './offered-languages';
@@ -268,11 +268,10 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     languageWords: startWords(storedValues, preset),
   };
   const started: { parts?: AppParts } = {};
-  connectAtStart(early.serverConnector, storedValues);
+  connectToServer(early.serverConnector);
   const base = await startFirstBase(first, database, early, started);
   const parts = await startParts({ base, ...first }, { database, channelName }, early);
   started.parts = parts;
-  followServerAddress(parts.serverConnector, parts.userSettings);
   createRoot(rootElement).render(
     <StrictMode>
       <AppRoot parts={parts} />

@@ -26,7 +26,7 @@ Only maintainers make releases. A release is a version number and a git tag on `
 
    ```sh
    pnpm check
-   pnpm build
+   pnpm build:e2e
    pnpm test:e2e
    ```
 
@@ -70,4 +70,4 @@ Only maintainers make releases. A release is a version number and a git tag on `
 |---|---|
 | after each small change | the tests for the part you touched |
 | before each commit | `pnpm check` |
-| before a release | `pnpm check`, `pnpm build`, `pnpm test:e2e` |
+| before a release | `pnpm check`, `pnpm build:e2e`, `pnpm test:e2e` |

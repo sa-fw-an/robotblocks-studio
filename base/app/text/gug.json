@@ -212,7 +212,6 @@
       "sections": {
         "general": "Opaichagua",
         "look": "Ta’ãngarupi ha tuichakue",
-        "online": "Internet",
         "plugins": "Bloque ha tembipuru’i"
       },
       "reset": "Emoĩ jey ypyguaicha",
@@ -265,19 +264,6 @@
       "whatYouMake": {
         "label": "Mba’e rejapóva",
         "help": "Mba’e bloque ha tembipuru’ípa ojehechauka raẽ. Remoambuéramo, oñemoambue avei plugin-kuéra iguýpe oĩva."
-      },
-      "server": {
-        "label": "Servidor rendaite",
-        "help": "Peteĩ servidor ne computadora-pe ikatu ombojoapy Porandu ha Planet. Ehejamína nandi rejapo hag̃ua nde añónte.",
-        "example": "http://localhost:8787",
-        "off": "Remba’apo nde añónte.",
-        "connecting": "Oñembojoaju hína…",
-        "lost": "Ñembojoaju okañy, oñeha’ã jey hína. Ehecha servidor omba’apópa hína.",
-        "connected": "Oñembojoaju: ko servidor ome’ẽ {features}.",
-        "offersNothing": "Oñembojoaju, ko servidor katu nome’ẽi mba’eve gueteri.",
-        "badAddress": "Upéva ndaha’éi rendaite web-pegua. Oñepyrũ http:// térã https:// reheve.",
-        "turnOn": "Emyendy {plugins}",
-        "allOn": "Opa mba’e ome’ẽva oĩma hendypáva"
       },
       "install": "Emoĩ aplicación",
       "installHelp": "Emoĩ RobotBlocks Studio ko mba’e’okápe, ojeike haĝua aplicación-icha, internet’ỹre jepe."

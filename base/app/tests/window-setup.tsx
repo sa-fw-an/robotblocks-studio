@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { render } from '@testing-library/react';
-import type { FilesApi, PlainValue, PluginContents, ServerConnection } from '@rbs/plugin-api';
+import type { FilesApi, PlainValue, PluginContents } from '@rbs/plugin-api';
 import {
   connectProgram,
   makeFindText,
@@ -43,7 +43,6 @@ type WindowOptions = {
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 // One object, so the server row sees the connection stay the same.
-const NO_SERVER: ServerConnection = { kind: 'off' };
 
 // The parts that exist only later: the Program once it is made, and the window's way of opening save files.
 type LateParts = { program?: Program; openProject?: FilesApi['openProject'] };
@@ -214,10 +213,6 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     pluginsPage: (links: SettingsLinks) => <PluginsPageStandIn {...links} />,
     pluginSwitches: { list: [], turnOn: () => undefined, turnOff: () => undefined },
     hiddenPlugins: options.hiddenPlugins ?? new Set<string>(),
-    serverConnection: {
-      connection: () => NO_SERVER,
-      watchConnection: () => () => undefined,
-    },
     toolStore: parts.toolStore,
     blocksPicture: () => '<svg>blocks</svg>',
     playerPage: () => Promise.resolve('<html>player</html>'),

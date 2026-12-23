@@ -2,11 +2,8 @@ import { expect } from '@playwright/test';
 import type { Locator, Page, Route } from '@playwright/test';
 import { openApp } from './app-page';
 import { chooseFromProjectMenu } from './project-menu-page';
-import { fakeConnection } from './server-page';
-import { setServerAddress, turnOnPlugins } from './settings-page';
-
-/** The server address the tests set. Nothing listens there: every call is answered by `fakePlanet`. */
-const FAKE_SERVER = 'http://127.0.0.1:8899';
+import { BUILT_SERVER, fakeConnection } from './server-page';
+import { turnOnPlugins } from './settings-page';
 
 /** A project as Planet's server lists it. */
 const RAIN_SONG = {
@@ -59,19 +56,18 @@ export async function fakePlanet(
 ): Promise<PlanetCall[]> {
   const calls: PlanetCall[] = [];
   await fakeConnection(page, features);
-  await page.route(`${FAKE_SERVER}/health`, (route) =>
+  await page.route(`${BUILT_SERVER}/health`, (route) =>
     route.fulfill({ json: { ok: true, features } }),
   );
-  await page.route(`${FAKE_SERVER}/api/github/**`, (route) =>
+  await page.route(`${BUILT_SERVER}/api/github/**`, (route) =>
     answerOf(route, { ...LIST_ANSWERS, ...answers }, calls),
   );
   return calls;
 }
 
-/** Opens the app with Planet on, at the fake server. */
+/** Opens the app with Planet on. */
 export async function openWithPlanet(page: Page): Promise<void> {
   await openApp(page);
-  await setServerAddress(page, FAKE_SERVER);
   await turnOnPlugins(page, ['Planet']);
 }
 
