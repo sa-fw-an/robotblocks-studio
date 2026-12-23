@@ -2,12 +2,17 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { defineBlock } from '@rbs/plugin-api';
 import type { SentMessage } from '@rbs/plugin-api';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { addSwim, messagesDelivered, SEA_CONTENTS } from './test-base';
+import { CLOSED_SETTING } from '../src/window/palette-bar-shown';
 import { showWindow } from './window-setup';
 import { addStart, SEA_WITH_PIECES } from './sea-pieces';
+import { fakePhoneScreen } from './window-fakes';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 async function showWindowWithStart() {
   const shown = await showWindow();
@@ -261,4 +266,13 @@ test('a held key acts once, but a held Ctrl+Z goes on undoing', async () => {
   fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true });
   fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true, repeat: true });
   expect(project.read().stacks).toEqual([]);
+});
+
+test('on a phone, Ctrl+B leaves the side panel of a bigger window as it was', async () => {
+  fakePhoneScreen();
+  const { userSettings } = await showWindow();
+
+  fireEvent.keyDown(document.body, { key: 'b', ctrlKey: true });
+
+  expect(userSettings.read()[CLOSED_SETTING]).toBeUndefined();
 });

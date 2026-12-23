@@ -85,8 +85,9 @@ const ACTIONS: Record<WindowKeyAction, (parts: KeyParts, root: HTMLElement) => v
     announceSpace(focusNextSpace(root, -1), parts);
   },
   // Focus in the panel moves to the rail's button that shows it again (rail/use-side-panel.ts).
+  // A phone has a drawer in the panel's place, so there the key would change the bigger window's panel out of sight.
   togglePalettes(parts) {
-    togglePaletteBar(parts.userSettings);
+    if (parts.layoutSize !== 'phone') togglePaletteBar(parts.userSettings);
   },
   growOrShrinkStage(parts) {
     growOrShrinkStage(parts.userSettings, parts.layoutSize);
