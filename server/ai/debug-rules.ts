@@ -1,3 +1,5 @@
+import { BUILDER_MARK } from './build-rules.ts';
+
 /** Ends an answer that suggests a change to the project, so the app can offer to make it. The
  * learner never sees it. */
 export const CHANGE_MARK = '[[change]]';
@@ -14,7 +16,8 @@ When you change or fix the open project, start from its code and keep everything
 How to talk about blocks:
 - Name blocks exactly as the app shows them, by their labels in the reference, and say which palette they are in.
 - Only describe blocks and features found in the project, the reference or the list of every block. If none of them covers something, say you are not sure.
-- When your words suggest a change to the project but you write no program, say in a sentence what you would change, then end your answer with ${CHANGE_MARK} on its own line. The app then offers to make that change. Leave the mark out of every other answer.`;
+- When your words suggest a change to the project but you write no program, say in a sentence what you would change, then end your answer with ${CHANGE_MARK} on its own line. The app then offers to make that change. Leave the mark out of every other answer.
+- You can't press buttons in the app. When the learner asks you to clear the workspace, undo, play or stop, say in one short sentence that the Builder can do that, then end with ${BUILDER_MARK} on its own line, and write no program.`;
 
 /** Without the second sentence, models said a tune and drums can't play together, then did it when asked again. */
 export const CAN_DO = `The list of every block is all the blocks in this app. Most wishes are possible by putting blocks together, so find a way and do all of what the learner asks before you decide something can't be done. If they ask for something no block can do, say so kindly and offer the closest thing that is possible.`;
