@@ -21,18 +21,6 @@ import { xmlText } from './xml-text';
 
 // No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element.
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
-// The modes MusicXML names. Others are written as the major or minor key that gives their signature.
-const MUSICXML_MODES = [
-  'major',
-  'minor',
-  'ionian',
-  'dorian',
-  'phrygian',
-  'lydian',
-  'mixolydian',
-  'aeolian',
-  'locrian',
-];
 const CLEF_ELEMENTS: Record<ScorePart['clef'], string> = {
   treble: '<clef><sign>G</sign><line>2</line></clef>',
   bass: '<clef><sign>F</sign><line>4</line></clef>',
@@ -62,13 +50,8 @@ function divisionsOf(part: ScorePart): number {
   return wholeBottom / greatestCommonDivisor(wholeBottom, QUARTERS_PER_WHOLE);
 }
 
-function musicXmlMode(mode: string): string {
-  if (MUSICXML_MODES.includes(mode)) return mode;
-  return mode.includes('minor') ? 'minor' : 'major';
-}
-
 function keyElement(key: ScoreKey): string {
-  return `<key><fifths>${String(key.fifths)}</fifths><mode>${musicXmlMode(key.mode)}</mode></key>`;
+  return `<key><fifths>${String(key.fifths)}</fifths><mode>${key.mode}</mode></key>`;
 }
 
 function timeElement(meter: ScoreMeter, meterNumbers: MeterNumbers): string {

@@ -24,18 +24,7 @@ const LILYPOND_VERSION = '2.24.0';
 const PLAIN_OCTAVE = 3;
 const SHARPS = ['', 'is', 'isis'];
 const FLATS = ['', 'es', 'eses'];
-// The modes LilyPond knows by name. Others are written as major or minor.
-const LILYPOND_MODES = [
-  'major',
-  'minor',
-  'ionian',
-  'dorian',
-  'phrygian',
-  'lydian',
-  'mixolydian',
-  'aeolian',
-  'locrian',
-];
+
 function alterName(step: string, alter: number): string {
   const name = alter < 0 ? (FLATS[-alter] ?? '') : (SHARPS[alter] ?? '');
   return step.toLowerCase() + name;
@@ -69,13 +58,8 @@ function isTiedAfter(note: WrittenNote): boolean {
   return note.isTiedToNext || (isSingle && isTiedPitch(note, 0));
 }
 
-function lilypondMode(mode: string): string {
-  if (LILYPOND_MODES.includes(mode)) return mode;
-  return mode.includes('minor') ? 'minor' : 'major';
-}
-
 function keyText(key: ScoreKey): string {
-  return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${lilypondMode(key.mode)}`;
+  return `\\key ${alterName(key.tonic.step, key.tonic.alter)} \\${key.mode}`;
 }
 
 function meterText(meter: ScoreMeter, meterNumbers: MeterNumbers): string {

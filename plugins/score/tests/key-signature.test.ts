@@ -13,6 +13,12 @@ test('a mode sheet music has no name for takes the signature of its minor or maj
   expect(keySignature('C', 'chromatic').fifths).toBe(0);
 });
 
+test('a mode sheet music has no name for is written as major or minor, and a church mode keeps its name', () => {
+  expect(keySignature('D', 'harmonic-minor').mode).toBe('minor');
+  expect(keySignature('C', 'chromatic').mode).toBe('major');
+  expect(keySignature('D', 'dorian').mode).toBe('dorian');
+});
+
 test('a minor mode whose name does not say minor is written in its minor key: A ethiopian is A minor', () => {
   expect(keySignature('A', 'ethiopian')).toEqual({
     tonic: { step: 'A', alter: 0 },
