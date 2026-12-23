@@ -50,8 +50,10 @@ test('select several blocks: they move as one undo step, and Ctrl A then Delete 
   const before = await repeats(page).last().boundingBox();
   const from = await onTopBar(repeats(page).first());
   await mouseDrag(page, from, { x: from.x + 120, y: from.y });
-  const after = await repeats(page).last().boundingBox();
-  expect(Math.round((after?.x ?? 0) - (before?.x ?? 0))).toBeGreaterThan(60);
+  // A busy computer may draw the drop a moment later.
+  await expect
+    .poll(async () => ((await repeats(page).last().boundingBox())?.x ?? 0) - (before?.x ?? 0))
+    .toBeGreaterThan(60);
   await undo.click();
   await expect.poll(async () => (await repeats(page).last().boundingBox())?.x).toBe(before?.x);
 
