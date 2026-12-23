@@ -5,7 +5,6 @@ import { useTemporaryLocalGithub } from './local-folder.ts';
 import { startPlanet } from './planet-server.ts';
 import { signedInAs } from './test-accounts.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
 const HALF_MB = 'x'.repeat(500_000);
 

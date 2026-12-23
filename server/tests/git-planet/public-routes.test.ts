@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { readConfig } from '../../config.ts';
 import { planet } from '../../routes/planet.ts';
@@ -8,7 +8,6 @@ import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
 // No mocks: these run against the local stand-in for GitHub, the default.
-vi.stubEnv('SQLITE_PATH', ':memory:');
 const localGithub = useTemporaryLocalGithub();
 
 function addProject(
