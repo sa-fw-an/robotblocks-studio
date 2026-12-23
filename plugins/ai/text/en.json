@@ -72,7 +72,7 @@
   "builder": {
     "log": "Your chat with the Builder",
     "wish": "Say what to do, and I do it",
-    "example": "Clear my workspace and make a happy song",
+    "example": "Make a happy song",
     "intro": "Say what you want, and I do it in your project.",
     "note": "Undo takes back each change to your blocks.",
     "done": "Done.",

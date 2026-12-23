@@ -72,7 +72,7 @@
   "builder": {
     "log": "Tu chat con el Constructor",
     "wish": "Di qué hacer y lo hago",
-    "example": "Vacía mi espacio y haz una canción alegre",
+    "example": "Haz una canción alegre",
     "intro": "Di lo que quieres y lo hago en tu proyecto.",
     "note": "Deshacer quita cada cambio en tus bloques.",
     "done": "Hecho.",
