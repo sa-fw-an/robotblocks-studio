@@ -1,21 +1,6 @@
 import { expect, test } from 'vitest';
 import { defineBlock, firstFreeName, followRenames } from '../src/index';
-import type { Project } from '../src/index';
-
-const EMPTY: Project = {
-  format: 1,
-  id: 'p1',
-  title: '',
-  created: '',
-  modified: '',
-  app: '0.1.0',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+import { EMPTY_PROJECT } from './empty-project';
 
 const USE_BLOCK = defineBlock({
   name: 'use',
@@ -42,8 +27,8 @@ test('followRenames sets each incoming slot of the type whose text was renamed, 
   };
   const incoming = {
     way: 'merge' as const,
-    project: EMPTY,
-    incoming: { ...EMPTY, blocks },
+    project: EMPTY_PROJECT,
+    incoming: { ...EMPTY_PROJECT, blocks },
     assetIds: new Map<string, string>(),
     findBlock: () => USE_BLOCK,
   };

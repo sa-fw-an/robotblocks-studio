@@ -1,19 +1,11 @@
 import { expect, test } from 'vitest';
 import { clearProjectChanges } from '../src/index';
 import type { Project } from '../src/index';
+import { EMPTY_PROJECT } from './empty-project';
 
 test('clearing a project takes away its stacks, last first, then every block', () => {
   const project: Project = {
-    format: 1,
-    id: 'p1',
-    title: '',
-    created: '',
-    modified: '',
-    app: '0.1.0',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
+    ...EMPTY_PROJECT,
     stacks: [
       { top: 'a', x: 0, y: 0 },
       { top: 'b', x: 0, y: 100 },
