@@ -11,6 +11,7 @@ import type {
 } from '@rbs/plugin-api';
 import { vi } from 'vitest';
 import type { StartingMusic } from '../../music/services';
+import type { ScoreMeter } from '../../score/services';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -48,11 +49,14 @@ const START_BLOCK = defineBlock({
   trigger: 'play',
 });
 
-const musicStandIn = standIn('music', {
-  start: (api) => {
-    api.services.provide('music.settings', { startingMusic: () => STARTING_MUSIC });
-  },
-});
+function musicStandIn(meter: ScoreMeter): CatalogEntry {
+  return standIn('music', {
+    start: (api) => {
+      const startingMusic = () => ({ ...STARTING_MUSIC, meter });
+      api.services.provide('music.settings', { startingMusic });
+    },
+  });
+}
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
@@ -73,8 +77,30 @@ function makeSoundStandIn(played: PlayedSound[]) {
   };
 }
 
-/** Starts the plugin with stand-ins for its needs, shows its window, and gives a way to send it messages and see what it played. */
-export async function showLiveScore(changeBase: (base: BaseParts) => void = () => undefined) {
+// What the plugin needs, as stand-ins.
+function standInNeeds(meter: ScoreMeter, played: PlayedSound[]): CatalogEntry[] {
+  return [
+    standIn('tools'),
+    musicStandIn(meter),
+    standIn('logic', { blocks: [START_BLOCK] }),
+    standIn('score', {
+      start: (api) => {
+        api.services.provide('score', { placeDrum, writeHeard, pickupOf, meterNumbers });
+      },
+    }),
+    standIn('sound', {
+      start: (api) => {
+        api.services.provide('sound', makeSoundStandIn(played));
+      },
+    }),
+  ];
+}
+
+/** Starts the plugin with stand-ins for its needs, in a project set to this meter, shows its window, and gives a way to send it messages and see what it played. */
+export async function showLiveScore(
+  changeBase: (base: BaseParts) => void = () => undefined,
+  meter = STARTING_MUSIC.meter,
+) {
   vi.useFakeTimers();
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -85,22 +111,7 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
   changeBase(base);
   const played: PlayedSound[] = [];
   const kernel = await startPlugins({
-    catalog: [
-      { info, load: () => Promise.resolve(contents) },
-      standIn('tools'),
-      musicStandIn,
-      standIn('logic', { blocks: [START_BLOCK] }),
-      standIn('score', {
-        start: (api) => {
-          api.services.provide('score', { placeDrum, writeHeard, pickupOf, meterNumbers });
-        },
-      }),
-      standIn('sound', {
-        start: (api) => {
-          api.services.provide('sound', makeSoundStandIn(played));
-        },
-      }),
-    ],
+    catalog: [{ info, load: () => Promise.resolve(contents) }, ...standInNeeds(meter, played)],
     chosen: [info.name, 'sound', 'logic'],
     base,
     reportError: (error) => {
