@@ -20,6 +20,7 @@ import {
   MOST_PROJECT_BYTES,
   MOST_ROOMS_A_CALLER,
   QUIET_MEMBER_MS,
+  ROOM_WRONG_PASSWORD_RULE,
   WRONG_PASSWORD_RULE,
 } from './room-limits.ts';
 import type { ServerLimits } from './room-limits.ts';
@@ -82,6 +83,7 @@ function makeEmptyRoom(rooms: Rooms, maker: Maker, entry: Entry, project: Buffer
     passes: [],
     endedPasses: [],
     wrongPasswords: makeRefusals(WRONG_PASSWORD_RULE, rooms.now),
+    allWrongPasswords: makeRefusals(ROOM_WRONG_PASSWORD_RULE, rooms.now),
     waiters: new Map(),
     askingEvent: askingEventFor([]),
     mayAsk: makeRateLimit(ASK_RULE, rooms.now),

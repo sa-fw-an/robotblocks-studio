@@ -7,6 +7,9 @@ import { TOO_MANY, WRONG_PASSWORD } from './replies.ts';
 import { FEWEST_PASSWORD_CHARS, MOST_PASSWORD_CHARS } from './room-limits.ts';
 import type { Entry, Room, Rooms } from './room-types.ts';
 
+// Counts the wrong passwords of a room over all addresses.
+const EVERYONE = 'everyone';
+
 /** Reads `access` and `password` from a body, and hashes the password. Gives the reply that refuses them when they can't be used. */
 export async function readEntry(rooms: Rooms, body: unknown): Promise<Entry | Reply> {
   const access = fieldOf(body, 'access');
@@ -20,6 +23,10 @@ export async function readEntry(rooms: Rooms, body: unknown): Promise<Entry | Re
   if (!isGoodLength) return BAD_REQUEST;
   if (isHashingFull(rooms)) return SERVER_FULL;
   return { access, passwordHash: await hashPassword(rooms, password) };
+}
+
+function hasTooManyGuesses({ wrongPasswords, allWrongPasswords }: Room, address: string): boolean {
+  return wrongPasswords.hasTooMany(address) || allWrongPasswords.hasTooMany(EVERYONE);
 }
 
 /** What checking a joiner's password gave: a refusal, or the entry whose password they knew. */
@@ -38,11 +45,14 @@ export async function checkPassword(
   if (sent === undefined || sent === '') return { refusal: PASSWORD_NEEDED };
   if (typeof sent !== 'string') return { refusal: BAD_REQUEST };
   if (sent.length > MOST_PASSWORD_CHARS) return { refusal: WRONG_PASSWORD };
-  if (room.wrongPasswords.hasTooMany(callerAddress)) return { refusal: TOO_MANY };
+  const { wrongPasswords, allWrongPasswords } = room;
+  if (hasTooManyGuesses(room, callerAddress)) return { refusal: TOO_MANY };
   if (isHashingFull(rooms)) return { refusal: SERVER_FULL };
   // Counted as wrong until it proves right, so many guesses sent at once can't slip past the limit.
-  room.wrongPasswords.add(callerAddress);
+  wrongPasswords.add(callerAddress);
+  allWrongPasswords.add(EVERYONE);
   if (!(await isRightPassword(rooms, sent, entry.passwordHash))) return { refusal: WRONG_PASSWORD };
-  room.wrongPasswords.takeBack(callerAddress);
+  wrongPasswords.takeBack(callerAddress);
+  allWrongPasswords.takeBack(EVERYONE);
   return { provedEntry: entry };
 }

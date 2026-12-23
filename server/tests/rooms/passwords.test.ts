@@ -33,16 +33,19 @@ test('a room with a password lets in only those who know it', async () => {
 
 test('an accented password is right however the computer writes the accent', async () => {
   const address = await startRooms();
-  const ada = await makeClosedRoom(address, { access: 'password', password: 'caf\u00e9' });
+  const ada = await makeClosedRoom(address, { access: 'password', password: 'un caf\u00e9' });
 
-  const joined = await post(`${address}/${ada.room}/join`, { name: 'Ben', password: 'cafe\u0301' });
+  const joined = await post(`${address}/${ada.room}/join`, {
+    name: 'Ben',
+    password: 'un cafe\u0301',
+  });
 
   expect(joined.status).toBe(200);
 });
 
 test.each([
   [{ access: 'password' }],
-  [{ access: 'password', password: 'abc' }],
+  [{ access: 'password', password: 'abcde' }],
   [{ access: 'password', password: 'x'.repeat(65) }],
   [{ access: 'password', password: 1234 }],
   [{ access: 'open', password: PASSWORD }],
@@ -70,6 +73,20 @@ test('after ten wrong passwords, even many at once, the right one must wait too'
   expect(await post(url, { name: 'Ben', password: PASSWORD })).toEqual(TOO_MANY);
   expect((await post(url, { name: 'Ben', password: PASSWORD }, '10.0.0.2')).status).toBe(200);
   expect((await post(url, { name: 'Ada', pass: ada.pass })).status).toBe(200);
+});
+
+test('a room takes only 100 wrong passwords a minute, from however many addresses', async () => {
+  const address = await startRooms({ TRUST_PROXY: 'yes' });
+  const ada = await makeClosedRoom(address, LOCKED);
+  const url = `${address}/${ada.room}/join`;
+  const ben = (await post(url, { name: 'Ben', password: PASSWORD })).body;
+  for (let count = 0; count < 100; count += 1) {
+    const guess = await post(url, { name: 'Mal', password: 'red drum' }, `10.0.1.${count}`);
+    expect(guess).toEqual(WRONG);
+  }
+
+  expect(await post(url, { name: 'Mal', password: PASSWORD }, '10.0.2.1')).toEqual(TOO_MANY);
+  expect((await post(url, { name: 'Ben', pass: ben.pass })).status).toBe(200);
 });
 
 test('right passwords do not count towards the limit', async () => {
