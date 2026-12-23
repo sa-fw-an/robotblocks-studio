@@ -5,8 +5,9 @@ import { openAsProject } from '../../../plugins/import-old-project/tests/old-fil
 import { openProject, startTestBase } from './test-base';
 
 const PLUGINS = ['logic', 'stage', 'turtle'];
-// Far past every edge of the stage, so a turtle that wraps can't end there.
+// Far past the top of the stage, which is 900 high, so a turtle that wraps comes back in from the bottom.
 const FAR_STEPS = 1000;
+const WRAPPED_Y = 100;
 
 type SavedPlugin = { name: string; version: number };
 
@@ -59,7 +60,7 @@ test('a project saved before the wrap setting keeps stopping at the edges', asyn
 });
 
 test('a project saved with the wrap setting wraps at the edges', async () => {
-  expect(await turtleEndY(farForwardProject(2))).not.toBe(FAR_STEPS);
+  expect(await turtleEndY(farForwardProject(2))).toBe(WRAPPED_Y);
 });
 
 test('a brand-new project is saved with the current turtle version, so it opens again still wrapping', async () => {
@@ -70,7 +71,7 @@ test('a brand-new project is saved with the current turtle version, so it opens 
 
   expect(base.program.read().settings).toEqual({});
   expect(saved).toContain('"name": "turtle",\n      "version": 2');
-  expect(await turtleEndY(saved)).not.toBe(FAR_STEPS);
+  expect(await turtleEndY(saved)).toBe(WRAPPED_Y);
 });
 
 test('a project from the old app wraps at the edges, as it did there', async () => {
@@ -81,5 +82,5 @@ test('a project from the old app wraps at the edges, as it did there', async () 
   ];
   const { project } = await openAsProject('far.tb', JSON.stringify(blocks));
 
-  expect(await turtleEndY(JSON.stringify(project))).not.toBe(FAR_STEPS);
+  expect(await turtleEndY(JSON.stringify(project))).toBe(WRAPPED_Y);
 });

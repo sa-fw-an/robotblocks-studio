@@ -15,5 +15,6 @@ test('Snoopy invaders moves its ball a little at a time, so each step shows', as
   for (const show of run.spriteShows.filter((each) => each.id === BALL_SPRITE && each.at > 0)) {
     movesAtEachTime.set(show.at, (movesAtEachTime.get(show.at) ?? 0) + 1);
   }
+  expect(movesAtEachTime.size).toBeGreaterThan(0);
   expect(Math.max(...movesAtEachTime.values())).toBeLessThanOrEqual(MOST_MOVES_IN_ONE_PASS);
 }, 120_000);
