@@ -92,3 +92,39 @@ test('an ABC voice that rests for 3 bars with Z3 goes back and stops with the ot
   const lowNotes = heard.filter((note) => note.endsWith(G4));
   expect(lowNotes.map((note) => note.split(' ')[0])).toEqual(['0.000', '2.000', '2.500']);
 });
+
+/** When each note heard starts, in seconds, to the millisecond. */
+async function startsOf(fileName: string, text: string): Promise<number[]> {
+  const imported = await startEmpty();
+  importInto(imported, fileName, encode(text));
+  return (await heardNotes(imported)).map((note) => Number(note.split(' ')[0]));
+}
+
+test('an ABC tune that goes back plays the bar at the tempo it was written under', async () => {
+  // Half a second a note, then a whole second in the middle, then half a second again.
+  const tune = 'X:1\nL:1/4\nQ:1/4=120\nK:C\nC | D !fine! | [Q:1/4=60] E !D.C.alfine! |]\n';
+
+  expect(await startsOf('song.abc', tune)).toEqual([0, 0.5, 1, 2, 2.5]);
+});
+
+test("one voice's tempo holds when every voice goes back to a bar under it", async () => {
+  const tune =
+    'X:1\nL:1/4\nQ:1/4=120\nV:1\nV:2\nK:C\n' +
+    '[V:1] C | [Q:1/4=60] D | !segno! E | F !D.S.! |]\n[V:2] z | z | z | z |]\n';
+
+  expect(await startsOf('song.abc', tune)).toEqual([0, 0.5, 1.5, 2.5, 3.5, 4.5]);
+});
+
+test('a MusicXML score that goes back to its start plays at the tempo it started with', async () => {
+  const slow = '<direction><sound tempo="60"/></direction>';
+  const goBack = '<direction><sound dacapo="yes"/></direction>';
+  const measures = [
+    measure('C', '<attributes><divisions>1</divisions></attributes>'),
+    measure('D', slow + goBack),
+  ];
+  const score =
+    '<score-partwise><part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>' +
+    `<part id="P1">${measures.join('')}</part></score-partwise>`;
+
+  expect(await startsOf('song.musicxml', score)).toEqual([0, 0.5, 1.5, 2]);
+});

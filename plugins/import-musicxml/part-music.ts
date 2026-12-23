@@ -1,13 +1,14 @@
 import { makeFraction } from '@rbs/plugin-api';
+import type { SongBar } from '../import-song/services';
 import { giveTimedMarks } from './note-marks';
 import { readNote } from './note-reading';
 import { readMeasureMark } from './part-reading';
-import type { MeasureMusic, PartReading, ReaderTools } from './part-reading';
+import type { PartReading, ReaderTools } from './part-reading';
 import type { ScorePart } from './score-parts';
 import { childText, holds } from './xml-elements';
 
 /** A part's measures as music, in the file's order, and whether it is a drum part. */
-export type PartMusic = { part: ScorePart; isDrums: boolean; measures: MeasureMusic[] };
+export type PartMusic = { part: ScorePart; isDrums: boolean; measures: SongBar[] };
 
 // MusicXML counts every duration in divisions; a file that never says how many is read as 1 a quarter note.
 const DEFAULT_DIVISIONS = 1;
@@ -32,7 +33,7 @@ function isOneLinePart(part: ScorePart): boolean {
   });
 }
 
-function readMeasure(reading: PartReading, measure: Element | undefined): MeasureMusic {
+function readMeasure(reading: PartReading, measure: Element | undefined): SongBar {
   reading.music = { notes: [], changes: [], length: NO_TIME };
   reading.at = NO_TIME;
   reading.lastStart = NO_TIME;
