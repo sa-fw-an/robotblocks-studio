@@ -22,8 +22,15 @@ function valuesOf(variable: string): string[] {
 test('the page itself shows the logo and the name, inside the element the app draws over', () => {
   const root = /<div id="root">([\s\S]*?)<script/.exec(PAGE)?.[1];
 
-  expect(root).toContain('<img src="./favicon.svg" alt="" />');
+  expect(root).toContain('class="rbs-splash-logo"');
   expect(root).toContain('<p>RobotBlocks Studio</p>');
+});
+
+test('the splash draws the same shapes as the icon, so the two logos never differ', () => {
+  const shapes = [...readText('../public/favicon.svg').matchAll(/ d="([^"]+)"/g)];
+
+  expect(shapes).toHaveLength(4);
+  for (const [shape] of shapes) expect(PAGE).toContain(shape);
 });
 
 test("the splash has each theme's own page and text colors, so nothing flashes when the app draws", () => {
