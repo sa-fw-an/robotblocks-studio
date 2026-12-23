@@ -1,6 +1,7 @@
 import { readCount } from '../config.ts';
 import type { Environment } from '../config.ts';
 import type { RateRule } from '../rate-limit.ts';
+import type { ShareLimits } from '../shares.ts';
 
 const KILOBYTE = 1024;
 const MEGABYTE = 1024 * KILOBYTE;
@@ -54,9 +55,8 @@ export const ASSET_BODY_BYTES = Math.ceil((MOST_ASSET_BYTES * 4) / 3) + SMALL_BO
 
 // Two, so a new stream can open before the server hears that the old one is gone.
 export const MOST_STREAMS_A_MEMBER = 2;
-// Answers made but not yet taken by their callers, all together.
-export const MOST_UNSENT_BYTES = 200 * MEGABYTE;
-export const UNREAD_ANSWER_MS = 30 * SECOND_MS;
+// Answers made but not yet taken by their callers. A class that joins together from one address shares a half.
+export const MOST_UNSENT: ShareLimits = { perCaller: 100 * MEGABYTE, total: 200 * MEGABYTE };
 
 export const SWEEP_EVERY_MS = 5 * SECOND_MS;
 export const QUIET_MEMBER_MS = MINUTE_MS;

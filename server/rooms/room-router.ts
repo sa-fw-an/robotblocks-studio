@@ -22,7 +22,7 @@ import {
   ASSET_BODY_BYTES,
   JOIN_RULE,
   MAKE_ROOM_RULE,
-  MOST_UNSENT_BYTES,
+  MOST_UNSENT,
   PROJECT_BODY_BYTES,
   REFUSED_CALL_RULE,
   SMALL_BODY_BYTES,
@@ -183,7 +183,7 @@ function answerAsset(rooms: Rooms, sendBig: SendAnswer): RequestHandler<AssetPar
 /** The routes of live rooms, mounted at /api/rooms. Each call makes new rooms and rate limits, so each server has its own. */
 export function makeRoomRouter(limits: ServerLimits, now: () => number): Router {
   const rooms = makeRooms(limits, now);
-  const { send, sendBig } = makeAnswers(MOST_UNSENT_BYTES);
+  const { send, sendBig } = makeAnswers(MOST_UNSENT);
   // One timer for every room. It never keeps a stopping server alive.
   setInterval(sweepRooms, SWEEP_EVERY_MS, rooms).unref();
   // Checked before the body is read, so only people with a room's code can make the server read a big one.

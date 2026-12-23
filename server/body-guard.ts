@@ -19,13 +19,14 @@ export function guardBodies(limits: ShareLimits = DEFAULT_LIMITS): RequestHandle
     const caller = callerGroup(request.ip ?? '');
     let heldBytes = 0;
     counters.set(request, (bytes) => {
-      if (!memory.take(caller, bytes)) return false;
+      if (!memory.hasLeft(caller, bytes)) return false;
+      memory.add(caller, bytes);
       heldBytes += bytes;
       return true;
     });
     response.on('close', () => {
       counters.delete(request);
-      memory.giveBack(caller, heldBytes);
+      memory.add(caller, -heldBytes);
     });
     next();
   };

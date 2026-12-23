@@ -3,6 +3,7 @@ import { getDb, textOf } from '../lib/db.ts';
 import { hashKey } from '../lib/hash.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
+import { sendRead } from '../lib/send-read.ts';
 import { forkRepo } from '../services/fork-repo.ts';
 
 /** A fork's row: hidden (visible = 0) until its owner publishes it. */
@@ -60,7 +61,7 @@ export async function handleForkProject(req: Request, res: Response): Promise<vo
     const fork = await forkRepo(repositoryName, { creatorName, projectName });
     const description = fork.description || `Fork of ${repositoryName}`;
     insertForkRow({ ...fork, projectName, description, theme, creatorName });
-    res.json({
+    sendRead(res, {
       repoName: fork.repoName,
       key: fork.key,
       projectData: fork.projectData,

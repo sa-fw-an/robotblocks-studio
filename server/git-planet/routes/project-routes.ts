@@ -57,7 +57,7 @@ function addReads(router: Router): void {
   router.get('/commitHistory', readMuch, handleGetCommits);
   router.get('/getProjectDataAtCommit', readMuch, handleGetProjectDataWithCommit);
   router.get('/download/:repoName', readMuch, handleDownloadProject);
-  router.get('/getProjectData', read, handleGetProjectData);
+  router.get('/getProjectData', readMuch, handleGetProjectData);
   router.get('/allRepos', read, handleGetProjects);
   router.get('/search', read, handleSearchProjects);
   router.get('/tagManifest', read, handleGetTagManifest);

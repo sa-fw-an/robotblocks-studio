@@ -3,6 +3,7 @@ import { statusOf } from '../lib/http-error.ts';
 import { logError } from '../lib/log-error.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { textField } from '../lib/request-fields.ts';
+import { sendRead } from '../lib/send-read.ts';
 
 const ETAG_LENGTH = 16;
 
@@ -16,8 +17,7 @@ function sendImage(req: Request, res: Response, image: Buffer, etag: string): vo
   res.setHeader('Content-Type', 'image/png');
   res.setHeader('ETag', etag);
   res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
-  res.setHeader('Content-Length', image.length.toString());
-  res.status(200).send(image);
+  sendRead(res, image);
 }
 
 /** GET /thumbnail/:repoName: the project's thumbnail.png from its repo. */
