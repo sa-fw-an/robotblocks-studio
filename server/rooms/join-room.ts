@@ -1,12 +1,13 @@
 import type { Reply } from '../json.ts';
 import { addWaiter } from './door.ts';
 import type { PasswordCheck } from './entry.ts';
+import { readName } from './names.ts';
 import { addPass, findPass } from './passes.ts';
 import { tellPlace } from './places.ts';
 import { BAD_REQUEST, ROOM_FULL, WRONG_PASSWORD } from './replies.ts';
 import { MOST_MEMBERS } from './room-limits.ts';
 import type { Pass, Room, Rooms } from './room-types.ts';
-import { addMember, readName } from './rooms.ts';
+import { addMember } from './rooms.ts';
 
 // A page that reloads comes back before its old self counts as gone, and would be here twice.
 function dropClosedPages(room: Room, pass: Pass): void {

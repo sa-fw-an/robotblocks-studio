@@ -30,7 +30,7 @@ Making or joining a room also gives back a `pass`. Joining again with it skips t
 - **What is kept.** Of a pass, only a hash, except that an answer with a new pass is kept until about 30 seconds after it was given, in case the stream was cut. Of a password, only a salted scrypt hash, which is slow to guess from. Neither is logged or sent to others. A room keeps about 100 passes; when it needs a new one, the oldest that nobody here holds goes, but never the host's.
 - **Hashing takes time**, and other calls go on meanwhile. So when it is done, the server looks again: whether the room is still there, has space, and has the same password, and whether the host is still host.
 
-What this does not stop: someone with the code of an `ask` room can fill its ten places at the door until the host turns them away. And wrong passwords count for an address, so one person can make a class behind the same address wait a minute. People with a pass don't have to.
+What this does not stop: someone with the code of an `ask` room can fill its ten places at the door until the host turns them away. And wrong passwords count for an address and for the room, so a guesser can make a class behind the same address, or with many addresses everyone who is new, wait a minute. People with a pass don't have to.
 
 ## Where people are
 
@@ -61,7 +61,7 @@ Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives 
 | `step` `{ seq, from, id, step }` | A step, also to the member who made it. |
 | `members` `{ members: [{ member, name, color }], host, access }` | At the start and on each change, oldest member first. `host` is a member id. |
 | `asking` `{ waiting: [{ waiting, name }] }` | Only to the host: at the start, on becoming host, and on each change. |
-| `places` `{ places: { [member]: place } }` | At the start with every place there is, then those that changed. `null` for someone who left or is nowhere. |
+| `places` `{ places: { [member]: place } }` | At the start with everyone else, then those that changed. `null` for someone who left or is nowhere. |
 | `removed` `{}` | The host removed this member. The stream ends. |
 | `restart` `{}` | The steps after `after` are no longer kept: join again. The stream ends. |
 | `ended` `{}` | The member has left the room. The stream ends. |
@@ -129,7 +129,7 @@ One process carried 500 rooms of 5 people, each sending 2 small steps a second, 
 | File | What |
 |---|---|
 | `room-router.ts` | The Express routes, with their body limits and rate limits. |
-| `rooms.ts`, `join-room.ts` | Making, leaving and ending a room, and checking a member's key; joining. |
+| `rooms.ts`, `join-room.ts`, `names.ts` | Making, leaving and ending a room, and checking a member's key; joining; reading a name. |
 | `entry.ts`, `passwords.ts`, `passes.ts` | Who may come in: the host's choice, passwords and passes. |
 | `door.ts` | The people who wait, their streams, and the host's answers. |
 | `host-calls.ts` | What only the host may do. |

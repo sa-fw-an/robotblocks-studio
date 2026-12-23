@@ -80,14 +80,14 @@ export function openStream(
   response: ServerResponse,
   options: { after: number; now: () => number },
 ): void {
-  const others = [...room.members.values()].filter((other) => other !== member);
   const stream: MemberStream = {
     member,
     response,
     sentSeq: options.after,
     sentMembersEvent: '',
     sentAskingEvent: '',
-    movedMembers: new Set(others.filter(({ place }) => place !== null).map(({ id }) => id)),
+    // Those with no place too: the member may have been cut off before hearing that someone's place went away.
+    movedMembers: new Set([...room.members.keys()].filter((id) => id !== member.id)),
     isBlocked: false,
     wasBlockedAtLastPing: false,
   };
