@@ -17,12 +17,13 @@ const ADDRESS = 'http://rooms.test';
 
 /** A stand-in for the server's rooms, with one room. It numbers steps and sends them to every open stream, as the real one does. */
 export class FakeRooms {
+  room = 'room-code-1234567';
   steps: FakeStep[] = [];
   members: { member: string; name: string }[] = [];
   calls: string[] = [];
   // A test sets this to make every call of one route give an error.
   refused: { path: string; error: string } | undefined;
-  private project = '';
+  project = '';
   private streams = new Set<FakeStream>();
   private madeMembers = 0;
 
@@ -53,6 +54,11 @@ export class FakeRooms {
     }
     // Only the parts the rooms plugin uses are here.
     return RoomStream as unknown as typeof EventSource;
+  }
+
+  // One more step from someone outside the test, with the next number.
+  addStep(step: unknown): void {
+    this.number({ member: 'stranger', after: this.steps.length, steps: [{ id: 'x', step }] });
   }
 
   // Every stream breaks, as when the network goes away.
@@ -91,7 +97,7 @@ export class FakeRooms {
     const name = body.name ?? '';
     if (route === 'rooms') {
       this.project = body.project ?? '';
-      return { isOk: true, value: { room: 'room-code-1234567', ...this.addMember(name), seq: 0 } };
+      return { isOk: true, value: { room: this.room, ...this.addMember(name), seq: 0 } };
     }
     if (route === 'join') {
       return { isOk: true, value: { ...this.addMember(name), seq: 0, project: this.project } };

@@ -22,7 +22,8 @@ export function stackIndexOf(project: Project, id: BlockId): number {
   return project.stacks.findIndex((stack) => stack.top === id);
 }
 
-function idsPluggedInto(saved: ProjectSlotValue): BlockId[] {
+/** The blocks plugged into a slot: none, one, or one for each item of a list. */
+export function idsPluggedInto(saved: ProjectSlotValue): BlockId[] {
   const items = isList(saved) ? saved : [saved];
   return items.flatMap((item) => pluggedBlockId(item) ?? []);
 }

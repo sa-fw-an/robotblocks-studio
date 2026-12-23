@@ -146,15 +146,89 @@ test('an app out of step with the others starts again from the room', async () =
   const [ana, ben] = await startTwo();
   addPrint(ana, 'fromAna');
   await settle();
-  // A step that fits nobody's project: taking it in fails, and joining again puts things right.
-  const line = findRoomState(ben.api).line;
-  line?.arrived.push({ seq: 2, from: 'member1', id: 'x', step: { changes: 'broken' } });
+  // Ben made this one, and is told of a step whose number is too high, so one is missing.
+  addPrint(ben, 'fromBen');
+  await settle();
+  findRoomState(ben.api).line?.arrived.push({ seq: 9, from: 'member1', id: 'x', step: {} });
   addPrint(ana, 'second');
   await settle();
   await vi.advanceTimersByTimeAsync(RETRY_MS);
 
   expect(rooms.calls.filter((call) => call === 'join')).toHaveLength(2);
   expect(blocksOf(ben)).toEqual(blocksOf(ana));
+});
+
+test("a step that fits nobody's project ends the room for nobody", async () => {
+  const [ana, ben] = await startTwo();
+  rooms.addStep({ nope: 1 });
+  addPrint(ana, 'fromAna');
+  await settle();
+
+  expect(shownTo(ben)).toMatchObject({ kind: 'in', isLive: true });
+  expect(blocksOf(ben)).toEqual(blocksOf(ana));
+  expect(blocksOf(ben).blocks.fromAna).toBeDefined();
+});
+
+test('one huge edit does not take the next one with it', async () => {
+  const [ana, ben] = await startTwo();
+  const call = rooms.service.call.bind(rooms.service);
+  rooms.service.call = (path, request) =>
+    JSON.stringify(request.body).includes('huge')
+      ? Promise.resolve({ isOk: false, error: 'too-big' })
+      : call(path, request);
+  addPrint(ana, 'huge');
+  addPrint(ana, 'small');
+  await settle();
+
+  expect(blocksOf(ana).blocks.huge).toBeUndefined();
+  expect(blocksOf(ben).blocks.small).toBeDefined();
+  expect(blocksOf(ana)).toEqual(blocksOf(ben));
+});
+
+test('sending that keeps failing is tried less and less often', async () => {
+  const [ana] = await startTwo();
+  rooms.refused = { path: 'steps', error: 'too-many' };
+  addPrint(ana, 'fromAna');
+  await vi.advanceTimersByTimeAsync(60_000);
+
+  expect(rooms.calls.filter((call) => call === 'steps').length).toBeLessThan(20);
+});
+
+test('edits made while a room is being made reach the people who join', async () => {
+  const [ana, ben] = [await startPerson(), await startPerson()];
+  openProject(ana.base, readTestFile('projects/logic-tour.json'));
+  const making = makeRoom(findRoomState(ana.api), 'Ana');
+  addPrint(ana, 'early');
+  await making;
+  await joinRoom(findRoomState(ben.api), ROOM, 'Ben');
+  await settle();
+
+  expect(blocksOf(ana).blocks.early).toBeDefined();
+  expect(blocksOf(ben)).toEqual(blocksOf(ana));
+});
+
+test('an edit made while a joined project is still being stored reaches the others', async () => {
+  const [ana, ben] = [await startPerson(), await startPerson()];
+  openProject(ana.base, readTestFile('projects/logic-tour.json'));
+  await makeRoom(findRoomState(ana.api), 'Ana');
+  ben.base.kernel.apiFor('logic').messages.on('program.opened', () => {
+    queueMicrotask(() => {
+      addPrint(ben, 'early');
+    });
+  });
+  await joinRoom(findRoomState(ben.api), ROOM, 'Ben');
+  await settle();
+
+  expect(blocksOf(ana).blocks.early).toBeDefined();
+  expect(blocksOf(ben)).toEqual(blocksOf(ana));
+});
+
+test('a room whose project is damaged says so, and opens nothing', async () => {
+  const ben = await startPerson();
+  rooms.project = 'not a project';
+  await joinRoom(findRoomState(ben.api), ROOM, 'Ben');
+
+  expect(shownTo(ben)).toEqual({ kind: 'out', problem: 'problems.cantOpen' });
 });
 
 test('leaving keeps the project here, and later edits stay here', async () => {
@@ -179,6 +253,18 @@ test('opening another project leaves the room and changes nothing in it', async 
   expect(blocksOf(ana)).toEqual(before);
 });
 
+test('a project opened in the same place as the old one leaves the room too', async () => {
+  const [ana, ben] = await startTwo();
+  const { id } = ben.base.program.read();
+  const other = JSON.parse(readTestFile('projects/logic-tour.json')) as object;
+  openProject(ben.base, JSON.stringify({ ...other, id, blocks: {}, stacks: [] }));
+  addPrint(ana, 'fromAna');
+  await settle();
+
+  expect(shownTo(ben)).toEqual({ kind: 'out' });
+  expect(blocksOf(ben).blocks).toEqual({});
+});
+
 test('a link to a room that is over says so, and opens nothing', async () => {
   const ben = await startPerson();
   const before = ben.base.program.read().id;
@@ -189,13 +275,38 @@ test('a link to a room that is over says so, and opens nothing', async () => {
   expect(ben.base.program.read().id).toBe(before);
 });
 
-test('after a reload the tab goes back to its room', async () => {
+function keepSessionStorage(): void {
   const kept = new Map<string, string>();
   vi.stubGlobal('sessionStorage', {
     getItem: (key: string) => kept.get(key) ?? null,
     setItem: (key: string, value: string) => kept.set(key, value),
     removeItem: (key: string) => kept.delete(key),
   });
+}
+
+test("a copy of a tab leaves the first one's place in the room alone", async () => {
+  keepSessionStorage();
+  rooms.room = 'room-of-a-copied-tab';
+  // Another tab holds every place.
+  const request = (_name: string, _options: object, act: (lock: null) => void) => {
+    act(null);
+    return Promise.resolve();
+  };
+  vi.stubGlobal('navigator', { locks: { request } });
+  const ana = await startPerson();
+  const text = readTestFile('projects/logic-tour.json');
+  openProject(ana.base, text);
+  await makeRoom(findRoomState(ana.api), 'Ana');
+  const copy = await startPerson();
+  openProject(copy.base, text);
+  await settle();
+
+  expect(rooms.calls).not.toContain('leave');
+  expect(shownTo(copy)).toEqual({ kind: 'out' });
+});
+
+test('after a reload the tab goes back to its room', async () => {
+  keepSessionStorage();
   const ana = await startPerson();
   const text = readTestFile('projects/logic-tour.json');
   openProject(ana.base, text);

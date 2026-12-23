@@ -6,6 +6,9 @@ import { callRooms } from './room-calls';
 
 type FileParts = { api: PluginApi; server: ServerCheckService };
 
+// With these answers the next file may still go: it can be smaller.
+const NO_SPACE_ERRORS = ['too-big', 'server-full'];
+
 /** Sends the pictures and sounds the others need. Gives the server's error when one could not be sent. */
 export async function sendFiles(
   { api, server }: FileParts,
@@ -13,15 +16,18 @@ export async function sendFiles(
   assets: readonly ProjectAsset[],
 ): Promise<string | undefined> {
   const { room, member, key } = seat;
+  let problem: string | undefined;
   for (const asset of assets) {
     const bytes = await api.assets.read(asset);
     // A file this browser lacks shows as missing for everyone, as it does here.
     if (bytes === undefined) continue;
     const body = { member, key, hash: asset.hash, data: bytesToBase64(bytes) };
     const answer = await callRooms(server, `/${room}/assets`, body);
-    if (!answer.isOk) return answer.error;
+    if (answer.isOk) continue;
+    problem = answer.error;
+    if (!NO_SPACE_ERRORS.includes(problem)) return problem;
   }
-  return undefined;
+  return problem;
 }
 
 function readData(value: unknown): Uint8Array | undefined {

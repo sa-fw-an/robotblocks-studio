@@ -2,6 +2,9 @@ import type { PluginApi, SharedProject } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
 import type { Member, RoomStep, Seat } from './read-answers';
 
+/** After a lost stream the first try again waits this long. */
+export const FIRST_RETRY_MS = 500;
+
 /** What an open room tells the plugin. */
 export type RoomEvents = {
   onLive: (isLive: boolean) => void;

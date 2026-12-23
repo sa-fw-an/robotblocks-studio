@@ -34,9 +34,18 @@ export function blockInStep(step: unknown): string | undefined {
   return typeof first === 'string' ? first : undefined;
 }
 
+function readJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    // Broken text names no files. Opening the project then says what is wrong.
+    return undefined;
+  }
+}
+
 /** The pictures and sounds a project's text names. */
 export function filesInProject(projectText: string): ProjectAsset[] {
-  const { assets } = fieldsOf(JSON.parse(projectText));
+  const { assets } = fieldsOf(readJson(projectText));
   if (!Array.isArray(assets)) return [];
   return assets.map(readAsset).filter((asset) => asset !== undefined);
 }
