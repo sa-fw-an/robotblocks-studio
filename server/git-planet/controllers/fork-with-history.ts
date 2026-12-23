@@ -25,7 +25,7 @@ export async function handleForkWithHistory(
     const { projectName, theme } = forkNamesOf(sourceRepo);
     const fork = await takeTurn(() => forkWithHistory(sourceRepo, projectName));
     const description = fork.description || `Fork with history of ${sourceRepo}`;
-    keepFork({ ...fork, projectName, description, theme, remixedFrom: sourceRepo, account });
+    await keepFork({ ...fork, projectName, description, theme, remixedFrom: sourceRepo, account });
     const { repoName, projectData } = fork;
     sendRead(res, { success: true, repoName, projectData, description: fork.description });
   } catch (error) {

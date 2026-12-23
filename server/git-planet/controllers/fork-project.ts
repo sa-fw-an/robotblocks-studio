@@ -5,6 +5,7 @@ import { textField } from '../lib/request-fields.ts';
 import { sendRead } from '../lib/send-read.ts';
 import { UNNAMED_FORK, forkRepo } from '../services/fork-repo.ts';
 import { setOwner } from '../services/project-owners.ts';
+import { orUndoRepo } from '../services/undo-new-repo.ts';
 import type { SignedIn } from '../services/sessions.ts';
 
 /** A new fork, the project it was made from, and the account it belongs to. */
@@ -49,11 +50,14 @@ function insertForkRow(fork: ForkRow): void {
 }
 
 /** Keeps a new fork in the list of projects, and whose it is. */
-export function keepFork(fork: ForkRow): void {
+export async function keepFork(fork: ForkRow): Promise<void> {
   const { repoName, remixedFrom, account } = fork;
-  runInTransaction(getDb(), () => {
-    insertForkRow(fork);
-    setOwner({ repoName, accountId: account.accountId, remixedFrom });
+  // This fails too when the account was deleted meanwhile.
+  await orUndoRepo(repoName, () => {
+    runInTransaction(getDb(), () => {
+      insertForkRow(fork);
+      setOwner({ repoName, accountId: account.accountId, remixedFrom });
+    });
   });
 }
 
@@ -72,7 +76,14 @@ export async function handleForkProject(
     const { projectName, theme } = forkNamesOf(repositoryName);
     const fork = await forkRepo(repositoryName, projectName);
     const description = fork.description || `Fork of ${repositoryName}`;
-    keepFork({ ...fork, projectName, description, theme, remixedFrom: repositoryName, account });
+    await keepFork({
+      ...fork,
+      projectName,
+      description,
+      theme,
+      remixedFrom: repositoryName,
+      account,
+    });
     sendRead(res, {
       repoName: fork.repoName,
       projectData: fork.projectData,
