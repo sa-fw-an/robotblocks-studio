@@ -259,6 +259,16 @@ test('the workspace menu shows Tidy up with its icon', async () => {
   expect(tidyUp.querySelector('svg.rbs-icon-tidy')).not.toBeNull();
 });
 
+test('Tidy up brings the view along, so the moved stacks stay in sight', async () => {
+  const { editor } = await mountEditor(project);
+  editor.workspace.setState({ camera: { x: -5000, y: -5000, zoom: 1 } });
+
+  openWorkspaceMenu();
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Tidy up' }));
+
+  expect(editor.workspace.getState().camera.x).toBeGreaterThan(-100);
+});
+
 test('the workspace corner buttons draw the window icons, hidden from screen readers', async () => {
   await mountEditor(project);
 

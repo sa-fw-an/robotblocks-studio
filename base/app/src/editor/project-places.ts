@@ -39,7 +39,7 @@ export function findPlaces(project: Project): Places {
   return places;
 }
 
-/** Stacks top to bottom, then left to right: reading order, which Ctrl ↓ and tidy up follow. */
+/** Stacks top to bottom, then left to right: reading order, which Ctrl ↓ follows. */
 export function sortStacks<Placed extends Stack>(stacks: readonly Placed[]): Placed[] {
   return stacks.toSorted((first, second) => first.y - second.y || first.x - second.x);
 }
