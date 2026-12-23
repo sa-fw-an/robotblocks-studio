@@ -43,13 +43,13 @@ export function listenToRecording(state: RecordingState, listener: () => void): 
   return () => state.listeners.delete(listener);
 }
 
-async function saveRecording(api: PluginApi, video: Blob): Promise<void> {
+function saveRecording(api: PluginApi, video: Blob): void {
   if (video.size === 0) {
     api.notify('record.empty', { kind: 'warning' });
     return;
   }
   const fileName = `${api.text.find('record.fileName')}.${extensionOf(video.type)}`;
-  downloadFile(fileName, new Uint8Array(await video.arrayBuffer()), video.type);
+  downloadFile(fileName, video, video.type);
   api.notify('record.saved', { kind: 'success' });
 }
 
@@ -64,7 +64,7 @@ async function finishRecording(
   setPhase(state, 'idle');
   const video = await recorder.finish();
   source.stop();
-  await saveRecording(api, video);
+  saveRecording(api, video);
 }
 
 // A browser can still refuse to record a stream; then nothing stays shared.
