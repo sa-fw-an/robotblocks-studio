@@ -58,6 +58,17 @@ Give your plugin `serverFeature: 'share'` in `plugin.ts`. Until the server says 
 
 A server that offered the feature and then goes away hides nothing, so a chat or a page in use stays: your plugin says why, as below. `offeredFeatures(api.server.connection())` gives the same list to a plugin that needs it, like the tour.
 
+## Edit one project together
+
+`api.sharing.start` shares the open project, so several apps can edit it at once. The `rooms` plugin uses it. The server gives each edit step a number, and every app takes in the same steps in the same order:
+
+- `waiting()` gives the steps made here that have no number yet. Send them with `seq()`, the count of numbered steps this app has. If the server has newer ones, take those in first, then send again.
+- `receive(steps)` takes in the next numbered steps, your own too. It puts the waiting steps back on top, and gives how many no longer fitted and were `dropped`.
+- When `receive` throws, this app's project differs from the others'. Get the project from the server again and start with it as `agreedText`.
+- Opening another project ends the sharing.
+
+The base checks every step that comes in, so a broken one never reaches the project.
+
 ## Switch off when there is no server
 
 Don't ask the server yourself. The `server-check` plugin reads the connection, and tells you why a feature is off.

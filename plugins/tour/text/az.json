@@ -116,6 +116,12 @@
     "reflection": "Düşüncə",
     "askModes": "Rejimlər",
     "askStatus": "Soruşun qoyduğu hər şey bir addımdır. Geri al onu geri qaytarır.",
+    "room": "Canlı otaq",
+    "roomAbout": "Bu layihəni birlikdə dəyişin",
+    "copyLink": "Keçidi kopyala",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Etdiyin dəyişiklikləri hamı dərhal görür.",
     "general": "Ümumi",
     "look": "Görünüş və ölçü",
     "plugins": "Bloklar və alətlər",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planet",
       "text": "Planet layihələrini paylaşır və başqalarının paylaşdıqlarını tapır. Onu Əsas səhifədən və ya alətlər siyahısından aç."
+    },
+    "room": {
+      "title": "Canlı otaq",
+      "text": "Bir layihəni dostlarınla eyni vaxtda dəyiş. Otaq yarat, sonra onlara keçidini göndər."
     },
     "lessons": {
       "title": "Dərslər",

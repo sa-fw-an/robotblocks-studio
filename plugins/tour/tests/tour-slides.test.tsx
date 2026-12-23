@@ -104,7 +104,9 @@ test('every slide has a title and words in English', () => {
 test('a slide about a server feature shows only while the server offers it', () => {
   const names = (offered: string[]) => listSlides(offered).map((slide) => slide.name);
 
-  expect(names(['ai', 'planet'])).toEqual(expect.arrayContaining(['ask', 'planet', 'lessons']));
+  expect(names(['ai', 'planet', 'rooms'])).toEqual(
+    expect.arrayContaining(['ask', 'planet', 'lessons']),
+  );
   expect(names([])).toContain('lessons');
   expect(names([])).not.toContain('ask');
   expect(names(['ai'])).toContain('ask');
@@ -112,7 +114,9 @@ test('a slide about a server feature shows only while the server offers it', () 
 });
 
 test('with a server that offers everything, the open tour counts the slides about it too', async () => {
-  await showTourButton({ connection: () => ({ kind: 'connected', features: ['ai', 'planet'] }) });
+  await showTourButton({
+    connection: () => ({ kind: 'connected', features: ['ai', 'planet', 'rooms'] }),
+  });
 
   fireEvent.click(startButton());
 
@@ -126,7 +130,7 @@ test('the slides stay the same after "Show me", even if the server connected mea
   fireEvent.click(startButton());
   fireEvent.click(screen.getByRole('button', { name: english.showAround }));
 
-  connection = { kind: 'connected', features: ['ai', 'planet'] };
+  connection = { kind: 'connected', features: ['ai', 'planet', 'rooms'] };
   fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
 
   expect(slidesWindow().textContent).toContain(`1/${LAST}`);

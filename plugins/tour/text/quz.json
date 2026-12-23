@@ -116,6 +116,12 @@
     "reflection": "Yuyaymanay",
     "askModes": "Imaynakuna",
     "askStatus": "Tapuy churasqan llapanqa huk puriylla. Paskayqa kutichinmi.",
+    "room": "Kunan cuarto",
+    "roomAbout": "Kay proyectota kuska t’ikraychik",
+    "copyLink": "T'inkita kikinchay",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "T’ikrasqaykita llapanmi chaylla rikunku.",
     "general": "Llapanpaq",
     "look": "Rikchaynin, sayaynin ima",
     "plugins": "Bloquekuna, llamk’anakuna",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planeta",
       "text": "Planetaqa proyectoykikunata rakin, hukkunapa rakisqantataq tarin. Wasimanta kichay, utaq llamk’anakunapa listanmanta."
+    },
+    "room": {
+      "title": "Kunan cuarto",
+      "text": "Huk proyectota masiykikunawan huk kutilla t’ikray. Cuartota ruray, chaymanta t’inkinta paykunaman apachiy."
     },
     "lessons": {
       "title": "Yachaqanakuna",

@@ -31,6 +31,7 @@ export const SLIDES: readonly Slide[] = [
   { name: 'tools', picture: 'tools' },
   { name: 'ask', picture: 'ask', target: 'ai.ask', serverFeature: 'ai' },
   { name: 'planet', picture: 'planet', serverFeature: 'planet' },
+  { name: 'room', picture: 'room', target: 'rooms.room', serverFeature: 'rooms' },
   { name: 'lessons', picture: 'lessons' },
   { name: 'settings', picture: 'settings', target: 'base.settings' },
   { name: 'help', picture: 'help', target: 'base.help' },

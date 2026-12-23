@@ -159,6 +159,7 @@ and others, used under the MIT licence below.
 
 | Our files | Adapted from |
 | --- | --- |
+| `plugins/rooms/room-connection.ts` | `src/collab/client/collab.js` in <https://github.com/ProseMirror/website> (commit `a16b4ec`) |
 | `base/program/src/shared-steps.ts` | `src/collab.ts` in <https://github.com/ProseMirror/prosemirror-collab> (commit `7736c6c`) |
 
 **Changes:** it works on this app's edit steps and project instead of a text document, and drops a waiting step
