@@ -89,7 +89,7 @@ export function InRoom({ state, shown }: InRoomProps): ReactNode {
         </ul>
         <button
           type="button"
-          className="rbs-tool-quiet rooms-leave"
+          className="rooms-leave"
           onClick={() => {
             leaveRoom(state);
           }}

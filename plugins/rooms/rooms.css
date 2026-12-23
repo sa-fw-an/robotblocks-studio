@@ -16,6 +16,14 @@
   justify-self: start;
 }
 
+/* The icon sits beside the word, on the same middle line. */
+.rooms-form > button,
+.rooms-link > button {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 /* The link and its button side by side, one under the other in a narrow window. */
 .rooms-link {
   display: flex;

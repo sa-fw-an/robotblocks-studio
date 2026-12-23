@@ -1,7 +1,6 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { base64ToBytes, bytesToBase64, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue, PluginApi, ProjectAsset, WaitingStep } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
-import { base64ToBytes, bytesToBase64 } from './base64';
 import type { Seat } from './read-answers';
 import { callRooms } from './room-calls';
 

@@ -1,5 +1,6 @@
 export type { BlocksApi, EngineApi, PluginApi, ProgramApi } from './api';
 export type { AddedFile, AssetsApi } from './assets';
+export { base64ToBytes, bytesToBase64 } from './base64';
 export type { BlockMenuItemDefinition } from './block-menu-items';
 export { START_MOUTH, defineBlock, mouthsOf } from './blocks';
 export type {

@@ -117,7 +117,7 @@
     "id": "plugin:music",
     "kind": "plugin",
     "title": "Music",
-    "text": "Notes, rests, pitch, tempo, meter, key, instrument and volume. Its blocks: accent, accidental, arpeggio, backward, bar count, beat count, beat factor, change master volume, chord note, chord, chorus, scalar step down, scalar step up, crescendo, current interval, current meter, current mode, current pitch, decrescendo, define chord, define mode, change in pitch, distortion, dot, doubly, duplicate, instrument, note value, pitch, flat ♭, free time, glide, harmonic, hertz, instrument volume for, instrument volume, interval, interval number, invert, current key, master tempo, scale steps between, semitones between, mode length, movable do, multiply note value, neighbour, note count, note in seconds, note value, sum note values, note, notes played, nth modal pitch, number to octave, number to pitch, on every beat do, on every note do, on strong beat, on weak beat do, phaser, pickup, pitch as, pitch number, pitch to hertz, pitch, random solfège, ratio interval, transpose by ratio, relative pitch, rest, rhythm, scalar change in pitch, scalar interval, scalar transpose, scale degree, semitone interval, semitone neighbour, set default instrument, set instrument volume, set instrument, set key, set master volume, set meter, set octave, set pan, set pitch number offset, set temperament, set tempo, set volume, sharp ♯, show staff, simple tuplet, skip notes, slur factor, slur, staccato factor, staccato, scalar step, swing, temperament length, tempo for, tempo, tie, semitone transpose, tremolo, tuplet, vibrato, master volume, wait beats, whole notes played, y to pitch."
+    "text": "Notes, rests, pitch, tempo, meter, key, instrument and volume. Its blocks: accent, accidental, arpeggio, backward, bar count, beat count, beat factor, change master volume, chord note, chord, chorus, scalar step down, scalar step up, crescendo, current interval, current meter, current mode, current pitch, decrescendo, define chord, define mode, change in pitch, distortion, dot, doubly, duplicate, instrument, note value, pitch, flat ♭, free time, glide, harmonic, hertz, instrument volume for, instrument volume, interval, interval number, invert, current key, master tempo, scale steps inside, scale steps between, semitones inside, semitones between, mode length, movable do, multiply note value, neighbour, note count inside, note count, note in seconds, note value, sum note values inside, sum note values, note, notes played, nth modal pitch, number to octave, number to pitch, on every beat do, on every note do, on strong beat, on weak beat do, phaser, pickup, pitch as, pitch number, pitch to hertz, pitch, random solfège, ratio interval, transpose by ratio, relative pitch, rest, rhythm, scalar change in pitch, scalar interval, scalar transpose, scale degree, semitone interval, semitone neighbour, set default instrument, set instrument volume, set instrument, set key, set master volume, set meter, set octave, set pan, set pitch number offset, set temperament, set tempo, set volume, sharp ♯, show staff, simple tuplet, skip notes, slur factor, slur, staccato factor, staccato, scalar step, swing, temperament length, tempo for, tempo, tie, semitone transpose, tremolo, tuplet, vibrato, master volume, wait beats, whole notes played, y to pitch."
   },
   {
     "id": "plugin:music-keyboard",
@@ -1281,7 +1281,7 @@
     "id": "block:music.doubly",
     "kind": "block",
     "title": "doubly",
-    "text": "Block: doubly (full name music.doubly). Palette: Intervals, in the Music plugin. Slots: interval. Doubles the size of an interval."
+    "text": "Block: doubly (full name music.doubly). Palette: Intervals, in the Music plugin. Slots: interval. Makes an augmented interval name doubly augmented, one semitone wider, and a diminished one doubly diminished, one semitone narrower. Doubles any other interval or number."
   },
   {
     "id": "block:music.duplicate",
@@ -1380,10 +1380,22 @@
     "text": "Block: master tempo (full name music.master-tempo). Palette: Meter, in the Music plugin. Slots: beats per minute, beat value. Sets how fast every turtle plays, unless it has set its own tempo."
   },
   {
+    "id": "block:music.measure-scalar-inside",
+    "kind": "block",
+    "title": "scale steps inside",
+    "text": "Block: scale steps inside (full name music.measure-scalar-inside). Palette: Intervals, in the Music plugin. It holds other blocks inside it. How many steps of the scale it is from the first pitch inside to the second. Nothing inside is played."
+  },
+  {
     "id": "block:music.measure-scalar",
     "kind": "block",
     "title": "scale steps between",
     "text": "Block: scale steps between (full name music.measure-scalar). Palette: Intervals, in the Music plugin. Slots: from, to. How many steps of the scale it is from the first pitch to the second."
+  },
+  {
+    "id": "block:music.measure-semitones-inside",
+    "kind": "block",
+    "title": "semitones inside",
+    "text": "Block: semitones inside (full name music.measure-semitones-inside). Palette: Intervals, in the Music plugin. It holds other blocks inside it. How many semitones it is from the first pitch inside to the second. Nothing inside is played."
   },
   {
     "id": "block:music.measure-semitones",
@@ -1416,6 +1428,12 @@
     "text": "Block: neighbour (full name music.neighbour). Palette: Ornament, in the Music plugin. Slots: steps, note value. It holds other blocks inside it. Each note inside quickly visits a nearby pitch and comes back, like sol la sol."
   },
   {
+    "id": "block:music.note-count-inside",
+    "kind": "block",
+    "title": "note count inside",
+    "text": "Block: note count inside (full name music.note-count-inside). Palette: Meter, in the Music plugin. It holds other blocks inside it. How many notes the blocks inside play, counted without playing them. Rests count too."
+  },
+  {
     "id": "block:music.note-count",
     "kind": "block",
     "title": "note count",
@@ -1432,6 +1450,12 @@
     "kind": "block",
     "title": "note value",
     "text": "Block: note value (full name music.note-value). Palette: Rhythm, in the Music plugin. The value of the note this block is inside, like 1/4. Outside a note, the value of the last note played."
+  },
+  {
+    "id": "block:music.note-values-sum-inside",
+    "kind": "block",
+    "title": "sum note values inside",
+    "text": "Block: sum note values inside (full name music.note-values-sum-inside). Palette: Meter, in the Music plugin. It holds other blocks inside it. How long the notes inside last, in whole notes, counted without playing them: a 1/4 and a 1/8 note give 3/8."
   },
   {
     "id": "block:music.note-values-sum",

@@ -16,6 +16,7 @@ export async function fakeConnection(page: Page, features: readonly string[]): P
         window.addEventListener('test-server-offers', (event) => {
           if (event instanceof CustomEvent) this.dispatchEvent(helloWith(event.detail as string[]));
         });
+        document.documentElement.dataset.testServer = 'open';
         window.addEventListener('test-server-lost', () => this.dispatchEvent(new Event('error')));
       }
       close = (): void => undefined;
@@ -24,8 +25,9 @@ export async function fakeConnection(page: Page, features: readonly string[]): P
   }, features);
 }
 
-/** The fake server says hello again, now with these features. */
+/** The fake server says hello again, now with these features, once the app has opened its connection. */
 export async function changeOffer(page: Page, features: readonly string[]): Promise<void> {
+  await page.waitForSelector('html[data-test-server="open"]');
   await page.evaluate((detail) => {
     window.dispatchEvent(new CustomEvent('test-server-offers', { detail }));
   }, features);
