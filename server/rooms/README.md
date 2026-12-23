@@ -46,7 +46,7 @@ Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives 
 | 409 `old-snapshot` | The snapshot is not newer than the one the room has. |
 | 409 `room-full` | Ten people are in it. |
 | 413 `too-big` | A step, call, project or file is over its limit, or the room's files are. |
-| 429 `too-many` | Too many calls, or the room keeps too many steps: send a snapshot, then try again. |
+| 429 `too-many` | Too many calls, or too many refused ones from this address: wait, then try again. Or the room keeps too many steps: send a snapshot first. |
 | 503 `server-full` | The server has no space for more rooms, steps or files, or too many big answers are still being read. |
 
 ## Limits
@@ -62,6 +62,7 @@ Each is a named number in `room-limits.ts`. The main ones:
 | Steps a room keeps | 10,000, 20 MB |
 | Rooms one caller may make | 30 in 10 minutes, 50 at once |
 | Joins by one caller | 60 a minute |
+| Refused calls by one caller: wrong keys and broken bodies | 100 a minute, then 429 before the body is read |
 | Calls by one member | 300 in 10 seconds |
 | Open streams of one member | 2: a third closes the oldest |
 
@@ -96,6 +97,7 @@ To run more than one process, all calls for one room must reach the same process
 | `step-history.ts` | The list of numbered steps of one room. |
 | `member-streams.ts` | The event streams. |
 | `assets.ts` | The sounds and pictures. |
+| `refusals.ts` | Counting the calls refused to each caller. |
 | `send-answer.ts` | Sending a JSON answer, and counting the ones not yet read. |
 | `room-limits.ts`, `room-types.ts`, `replies.ts` | The limits, the types and the error answers. |
 

@@ -167,6 +167,25 @@ test('one caller may try only so many room codes in a minute', async () => {
   expect(await post(`${address}/guess/join`, { name: 'Ben' })).toEqual(TOO_MANY);
 });
 
+test('after too many refused calls, a caller is turned away before the body is read', async () => {
+  stopClock();
+  const address = await startRooms({ TRUST_PROXY: 'yes' });
+  const ada = await makeRoom(address);
+  const steps = `${address}/${ada.room}/steps`;
+  const mine = { ...ada, after: 0, steps: [] };
+  // Half with a wrong key, half with a body that can't be read.
+  for (let count = 0; count < 50; count += 1) {
+    expect((await post(steps, { ...mine, key: 'wrong' })).status).toBe(403);
+    expect((await post(steps, '{')).status).toBe(400);
+  }
+
+  // Read, this body would give 400.
+  expect(await post(steps, '{')).toEqual(TOO_MANY);
+  expect((await post(steps, mine, '10.0.0.2')).status).toBe(200);
+  vi.advanceTimersByTime(60 * 1000);
+  expect((await post(steps, '{')).status).toBe(400);
+});
+
 test('the limits of the whole server have safe defaults', () => {
   expect(readServerLimits({})).toEqual({
     rooms: 500,
