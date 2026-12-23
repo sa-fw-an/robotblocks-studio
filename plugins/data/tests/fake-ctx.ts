@@ -1,21 +1,7 @@
 import { makeCtxStandIns } from '@rbs/kernel';
-import type {
-  AnySlotValues,
-  BlockCtx,
-  BlockDefinition,
-  MayPause,
-  PlainObject,
-  PluginMemory,
-  RunResult,
-} from '@rbs/plugin-api';
+import type { BlockCtx, MayPause, PlainObject, PluginMemory } from '@rbs/plugin-api';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import type { WebTrip } from '../services';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(readonly code: string) {
-    super(`ctx.fail('${code}')`);
-  }
-}
 
 /** The run, as all threads see it: one shared memory per plugin, the printed lines, the saved files, the data files' text by asset id, and web pages' text by address. */
 export type FakeRun = {
@@ -90,21 +76,4 @@ export function makeFakeCtx(run: FakeRun, stack = 's1'): BlockCtx {
     block: 'block1',
     now: () => 0,
   };
-}
-
-function isGenerator<Result>(result: RunResult<Result>): result is MayPause<Result> {
-  return typeof result === 'object' && result !== null && 'next' in result;
-}
-
-/** Runs one block to its end, as the engine would, and gives back its value or signal. */
-export function runBlock(block: BlockDefinition, ctx: BlockCtx, slots: AnySlotValues = {}) {
-  if (block.shape === 'start' || block.run === undefined) {
-    throw new Error(`${block.name} has no run`);
-  }
-  const result: RunResult<unknown> = block.run(ctx, slots);
-  if (!isGenerator(result)) return result;
-  for (;;) {
-    const step = result.next();
-    if (step.done === true) return step.value;
-  }
 }

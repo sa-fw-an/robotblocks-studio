@@ -1,7 +1,12 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, Project } from '@rbs/plugin-api';
+import type { EditStep, Project } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { HitBooking, PreviewStep, SoundService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
@@ -18,20 +23,7 @@ type Preview = {
   isStopped: boolean;
 };
 
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, standInContents: PluginContents = {}): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
-
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { 'rhythm-maker': english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ 'rhythm-maker': english });
 
 function notInThisFake(): never {
   throw new Error('The Rhythm Maker should not need this');
@@ -65,11 +57,7 @@ function makeFakeSound(asked: Asked): SoundService {
 
 // Music's stand-in gives only the project tempo, which the preview plays at.
 function musicAt(bpm: number): CatalogEntry {
-  return standIn('music', {
-    start: (api) => {
-      api.services.provide('music.tempo', { projectTempo: () => bpm });
-    },
-  });
+  return makeServicePlugin('music', { 'music.tempo': { projectTempo: () => bpm } });
 }
 
 /** Starts the Rhythm Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
@@ -83,27 +71,22 @@ export async function startRhythmMaker(project: Project = makeProject(), bpm = 9
     findSlotValues: notInThisFake,
   };
   const sound = makeFakeSound(asked);
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools', {
-        palettes: [{ name: 'tools', color: 'tools' }],
-        colors: { tools: 'green' },
-      }),
-      standIn('sound', {
-        start: (api) => {
-          api.services.provide('sound', sound);
+      makePlugin('tools', {
+        contents: {
+          palettes: [{ name: 'tools', color: 'tools' }],
+          colors: { tools: 'green' },
         },
       }),
+      makeServicePlugin('sound', { sound }),
       musicAt(bpm),
-      standIn('drums'),
-      standIn('logic'),
+      makePlugin('drums'),
+      makePlugin('logic'),
     ],
-    chosen: [info.name],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return { kernel, api: kernel.apiFor(info.name), asked };
 }

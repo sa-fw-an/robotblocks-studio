@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { WindowNotification } from '@rbs/kernel';
 import { afterEach, expect, test, vi } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { WebLinksService } from '../services';
@@ -23,20 +24,17 @@ async function startAt(search: string, answer: unknown = {}, isRendering = false
   const notes: WindowNotification[] = [];
   const shownPalettes: string[] = [];
   const standIns = makeBaseStandIns();
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
-    base: {
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
+    {
       ...standIns,
       findText: (key) => key,
       notify: (note) => notes.push(note),
       engine: { ...standIns.engine, isRendering: () => isRendering },
       tools: { ...standIns.tools, showPalette: (palette) => shownPalettes.push(palette) },
     },
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   const api = kernel.apiFor(info.name);
   await contents.run?.prepare?.(api, { isHeadless: false });
   return { service: api.services.get<WebLinksService>('web-links'), sent, notes, shownPalettes };

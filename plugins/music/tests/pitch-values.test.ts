@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import consonantStepDown from '../blocks/consonant-step-down';
 import consonantStepUp from '../blocks/consonant-step-up';
 import deltaPitch from '../blocks/delta-pitch';
@@ -12,7 +13,7 @@ import setKey from '../blocks/set-key';
 import setTemperament from '../blocks/set-temperament';
 import yToPitch from '../blocks/y-to-pitch';
 import musicMemory from '../memory';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-world';
+import { makeFakeWorld, runBlock } from './fake-world';
 
 const C4 = { name: 'C', octave: 4 };
 

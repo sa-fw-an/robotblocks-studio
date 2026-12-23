@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import colorValue from '../blocks/color';
 import forward from '../blocks/forward';
 import greyValue from '../blocks/grey';
@@ -17,7 +18,7 @@ import setShade from '../blocks/set-shade';
 import setTranslucency from '../blocks/set-translucency';
 import shadeValue from '../blocks/shade';
 import write from '../blocks/write';
-import { FakeFailure, makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
+import { makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
 import { drawingsOn, linesOn } from './fake-stage';
 
 function startThread() {

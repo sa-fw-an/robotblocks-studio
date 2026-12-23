@@ -1,8 +1,9 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import threadNoteValue from '../blocks/thread-note-value';
 import threadNotesPlayed from '../blocks/thread-notes-played';
 import threadPitch from '../blocks/thread-pitch';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 
 // Myrtle's stack s2 has played this much so far.
 function worldWithMyrtlePlaying() {

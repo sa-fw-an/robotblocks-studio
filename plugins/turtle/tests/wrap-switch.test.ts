@@ -1,6 +1,7 @@
 import { makeApiStandIns } from '@rbs/kernel';
 import type { EditStep, PlainValue, PluginApi, SettingDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import type { StageViewMenuService, StageViewSwitch } from '../../stage/services';
 import { offerWrapSwitch } from '../wrap-switch';
 
@@ -22,7 +23,7 @@ function makeWorld() {
     },
     program: {
       ...stand.program,
-      read: () => ({ ...emptyProject(), settings: { turtle: { ...saved } } }),
+      read: () => ({ ...EMPTY_PROJECT, settings: { turtle: { ...saved } } }),
       apply(step) {
         applied.push(step);
         for (const change of step.changes) {
@@ -41,23 +42,6 @@ function makeWorld() {
   const wrap = offers[0];
   if (wrap === undefined) throw new Error('The turtle offered no switch');
   return { wrap, applied };
-}
-
-function emptyProject() {
-  return {
-    format: 1,
-    id: 'p1',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [],
-    blocks: {},
-  };
 }
 
 test("Wrap in the stage's View menu is on in a new project, where turtles wrap", () => {

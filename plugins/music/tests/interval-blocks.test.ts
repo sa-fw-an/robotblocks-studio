@@ -1,5 +1,6 @@
 import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import arpeggio from '../blocks/arpeggio';
 import chord from '../blocks/chord';
 import currentInterval from '../blocks/current-interval';
@@ -24,7 +25,7 @@ import semitoneInterval from '../blocks/semitone-interval';
 import setKey from '../blocks/set-key';
 import stepPitch from '../blocks/step-pitch';
 import main from '../main';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 function playedPitches(world: FakeWorld): unknown[] {

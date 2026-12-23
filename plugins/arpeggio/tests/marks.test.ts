@@ -1,5 +1,6 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import type { FoundBlock } from '../../tools/services';
 import { readColumnCount, readSetupNotes } from '../arpeggio-setup';
 import { listSounds, shiftMarks, toggleMark } from '../marks';
@@ -11,20 +12,7 @@ const NOTE_OF_SOL: FoundBlock[] = [
 ];
 
 function projectWithColumns(columns: number): Project {
-  return {
-    format: 1,
-    id: 'p1',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [],
-    blocks: { tool1: { name: 'arpeggio.arpeggio', slots: { columns } } },
-  };
+  return { ...EMPTY_PROJECT, blocks: { tool1: { name: 'arpeggio.arpeggio', slots: { columns } } } };
 }
 
 test('each note inside, with its first pitch, is a note the grid plays; do 4 at 1/16 when none', () => {

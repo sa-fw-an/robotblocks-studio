@@ -1,7 +1,11 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { Booking, EditStep, PluginContents, Project, ProjectBlock } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { Booking, EditStep, Project, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type {
   InstrumentSource,
   NoteBooking,
@@ -62,26 +66,7 @@ export function timbreProject(name: string, inside: ProjectBlock[] = []): Projec
     const next = ids[index + 1];
     blocks[`in${index + 1}`] = next === undefined ? block : { ...block, next };
   });
-  return {
-    format: 1,
-    id: 'test',
-    title: 'Test',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [{ top: 'top', x: 0, y: 0 }],
-    blocks,
-  };
-}
-
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, standInContents: PluginContents): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
+  return { ...EMPTY_PROJECT, id: 'test', stacks: [{ top: 'top', x: 0, y: 0 }], blocks };
 }
 
 /** Starts timbre with only its needs, over a project the test can swap, and records every edit step. `bookings` is what a silent run books. */
@@ -102,22 +87,15 @@ export async function startTimbre(project: Project, bookings: Booking[] = []) {
     renderHeadless: () =>
       Promise.resolve({ bookings, messages: [], endReason: 'finished', endTime: 0 }),
   };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('sound', {
-        start(api) {
-          api.services.provide('sound', sound);
-        },
-      }),
-      standIn('music', { palettes: [{ name: 'tone', color: 'tone' }] }),
-      standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
+      makeServicePlugin('sound', { sound }),
+      makePlugin('music', { contents: { palettes: [{ name: 'tone', color: 'tone' }] } }),
+      makePlugin('tools', { contents: { palettes: [{ name: 'tools', color: 'tools' }] } }),
     ],
-    chosen: [info.name],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return { kernel, calls, steps, shown };
 }

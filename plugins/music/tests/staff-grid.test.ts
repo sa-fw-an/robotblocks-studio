@@ -1,10 +1,11 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import type { StageGridMark, StageGridsService, StageRowGrid } from '../../stage/services';
 import setKey from '../blocks/set-key';
 import showStaff from '../blocks/show-staff';
 import { STAFF_GUIDE_COLOR, STAFF_LINE_COLOR } from '../colors';
 import { BASS_CLEF, C_CLEF, TREBLE_CLEF } from '../staff-clefs';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-world';
+import { makeFakeWorld, runBlock } from './fake-world';
 
 function startWorld() {
   const shown: { at: number; grid: StageRowGrid }[] = [];

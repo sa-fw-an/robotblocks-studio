@@ -1,6 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { EditStep, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { CodeService } from '../services';
@@ -24,14 +25,11 @@ async function codeService(project: Project, applied: EditStep[] = []): Promise<
   const base = makeBaseStandIns();
   base.findText = (key) => key;
   base.program = { ...base.program, read: () => project, apply: (step) => applied.push(step) };
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, ...TEST_PLUGINS],
-    chosen: [info.name, ...TEST_PLUGINS.map((plugin) => plugin.info.name)],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }, ...TEST_PLUGINS],
+    [info.name, ...TEST_PLUGINS.map((plugin) => plugin.info.name)],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return kernel.apiFor(info.name).services.get<CodeService>('code');
 }
 

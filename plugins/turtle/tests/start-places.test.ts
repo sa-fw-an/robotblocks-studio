@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
 import type { Project } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import forward from '../blocks/forward';
-import { EMPTY_PROJECT, makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
+import { makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
 import { lastSpriteOn } from './fake-stage';
 import { startTurtle } from './start-turtle';
 import type { TurtleWorld } from './start-turtle';

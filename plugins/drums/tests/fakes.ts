@@ -1,24 +1,8 @@
 import { makeCtxStandIns } from '@rbs/kernel';
-import type {
-  AnySlotValues,
-  BlockCtx,
-  BlockDefinition,
-  PlainObject,
-  RunResult,
-  Signal,
-} from '@rbs/plugin-api';
+import type { AnySlotValues, BlockCtx, BlockDefinition, Signal } from '@rbs/plugin-api';
+import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 import type { MusicService } from '../../music/services';
 import type { HitBooking, InstrumentSource, SoundService } from '../../sound/services';
-
-/** What `ctx.fail` throws in a test, so the test can check the code and its words. */
-export class FakeFailure extends Error {
-  constructor(
-    readonly code: string,
-    readonly params: PlainObject | undefined,
-  ) {
-    super(`ctx.fail('${code}')`);
-  }
-}
 
 /** A thread for block tests: a fake `music` service, and one list of everything that happened, in order. */
 export type FakeThread = { ctx: BlockCtx; happened: string[] };
@@ -81,19 +65,9 @@ export function makeFakeThread(mouthSignal?: Signal): FakeThread {
   return { ctx, happened };
 }
 
-function isGenerator(result: RunResult<unknown>): result is Generator<unknown, unknown> {
-  return typeof result === 'object' && result !== null && 'next' in result;
-}
-
 /** Runs one block to its end in the fake thread, as the engine would, and gives back its signal. */
 export function runBlock(block: BlockDefinition, thread: FakeThread, slots: AnySlotValues) {
-  if (block.shape === 'start' || block.run === undefined) throw new Error('no run');
-  const result = block.run(thread.ctx, slots);
-  if (!isGenerator(result)) return result;
-  for (;;) {
-    const step = result.next();
-    if (step.done === true) return step.value;
-  }
+  return runBlockToEnd(block, thread.ctx, slots);
 }
 
 /** Everything a fake `sound` service was asked, so tests can check it. */
