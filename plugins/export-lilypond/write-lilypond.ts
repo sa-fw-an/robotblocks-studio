@@ -13,7 +13,7 @@ import type {
   ScorePitch,
   WrittenNote,
 } from '../score/services';
-import { isDrumPart, lineNames } from './lilypond-drums';
+import { isDrumPart } from './lilypond-drums';
 import type { LilypondOptions } from './lilypond-score';
 import { verseWords } from './lilypond-lyrics';
 import { lilypondString, partIdentifier } from './lilypond-names';
@@ -109,8 +109,8 @@ function marksText(marks: NoteMarks | undefined): string {
 }
 
 // A percussion line names its sound above the note, small, where the sound changes.
-function nameMarkup(name: string | undefined): string {
-  return name === undefined ? '' : `^\\markup \\small ${lilypondString(name)}`;
+function nameMarkup(names: readonly string[] | undefined): string {
+  return names === undefined ? '' : `^\\markup \\small ${lilypondString(names.join(' + '))}`;
 }
 
 // A whole-bar rest is LilyPond's R, as long as the bar: R1 in 4/4, R1*3/4 in 3/4.
@@ -123,9 +123,9 @@ function soundAndDuration(note: WrittenNote): string {
 }
 
 // `change` is the note's key, meter and tempo change, already written.
-function noteText(note: WrittenNote, change: string, name: string | undefined): string {
+function noteText(note: WrittenNote, change: string): string {
   const tie = isTiedAfter(note) ? ' ~' : '';
-  const text = soundAndDuration(note) + marksText(note.marks) + nameMarkup(name) + tie;
+  const text = soundAndDuration(note) + marksText(note.marks) + nameMarkup(note.soundNames) + tie;
   const tuplet = note.tuplet;
   if (tuplet === undefined) return change + text;
   const opening = `${change}\\tuplet ${String(tuplet.actual)}/${String(tuplet.normal)} { `;
@@ -160,19 +160,6 @@ function partHead(
   return head;
 }
 
-// Only on a percussion line, and only where the sound changes: the first sound, then each new one.
-function namesToShow(part: ScorePart): (string | undefined)[][] {
-  let shown = '';
-  return part.measures.map((measure) =>
-    measure.notes.map((note) => {
-      const names = lineNames(note);
-      if (part.clef !== 'percussion-line' || names === '' || names === shown) return undefined;
-      shown = names;
-      return names;
-    }),
-  );
-}
-
 function partMusic(
   part: ScorePart,
   index: number,
@@ -180,12 +167,10 @@ function partMusic(
   meterNumbers: MeterNumbers,
 ): string {
   const opening = isDrumPart(part) ? '\\drummode {' : '{';
-  const names = namesToShow(part);
-  const bars = part.measures.map((measure, bar) => {
-    const notes = measure.notes.map((note, place) => {
-      const change = changeText(note.change, part, meterNumbers);
-      return noteText(note, change, names[bar]?.[place]);
-    });
+  const bars = part.measures.map((measure) => {
+    const notes = measure.notes.map((note) =>
+      noteText(note, changeText(note.change, part, meterNumbers)),
+    );
     return `  ${cutShortText(measure)}${notes.join(' ')} |`;
   });
   const head = partHead(part, tempo, meterNumbers).map((line) => `  ${line}`);

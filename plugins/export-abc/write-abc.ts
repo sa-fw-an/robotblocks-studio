@@ -82,9 +82,7 @@ function partBody(part: ScorePart, index: number, meterNumbers: MeterNumbers): s
   const place: PartPlace = {
     key: part.key,
     changeFields: (change) => changeFields(change, part.clef, meterNumbers),
-    isPercussionLine: part.clef === 'percussion-line',
     octavesWrittenAbove: OCTAVES_WRITTEN_ABOVE[part.clef] ?? 0,
-    shownName: '',
   };
   const bars = part.measures.map((measure) => measureText(measure, place));
   const lines: string[] = [];

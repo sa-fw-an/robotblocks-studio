@@ -109,6 +109,17 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
   return withPickup({ name: frame.name, clef, key, meter, measures: [] }, events, frame.pickup);
 }
 
+// The first note of a percussion line names its sounds, then each note whose sounds are new.
+function nameSounds(part: ScorePart): void {
+  let shown = '';
+  for (const note of part.measures.flatMap((measure) => measure.notes)) {
+    const names = note.drums.map((drum) => drum.name);
+    if (names.length === 0 || names.join() === shown) continue;
+    note.soundNames = names;
+    shown = names.join();
+  }
+}
+
 // The drum kit staff holds the kit's sounds; the percussion line every other sound.
 /** A thread's drum kit (`kit`) or percussion line (`line`) as one part, or undefined when it played none there. */
 export function drumPart(
@@ -135,6 +146,8 @@ export function drumPart(
   });
   const { key, meter } = frame.start;
   const clef = staff === 'kit' ? 'percussion' : 'percussion-line';
-  const part: ScorePart = { name: frame.name, clef, key, meter, measures: [] };
-  return withPickup(part, events, frame.pickup);
+  const empty: ScorePart = { name: frame.name, clef, key, meter, measures: [] };
+  const part = withPickup(empty, events, frame.pickup);
+  if (staff === 'line') nameSounds(part);
+  return part;
 }

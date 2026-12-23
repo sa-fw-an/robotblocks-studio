@@ -123,7 +123,10 @@ test("a whole-bar rest is ABC's Z, one bar long in any meter", () => {
 });
 
 test('a percussion line has one staff line and names its sound above the note where it changes', () => {
-  const notes = [eighth([], { drums: [GONG] }), eighth([], { drums: [GONG] })];
+  const notes = [
+    eighth([], { drums: [GONG], soundNames: ['gong'] }),
+    eighth([], { drums: [GONG] }),
+  ];
 
   const text = writeAbc(scoreOf({ clef: 'percussion-line', measures: [{ notes }] }), meterNumbers);
 

@@ -65,6 +65,8 @@ export type WrittenNote = {
   // Empty in both lists: a rest.
   pitches: ScorePitch[];
   drums: ScoreDrum[];
+  // Only on a percussion line, where the sound changes: the names to write above the note.
+  soundNames?: string[];
   // The note head's value: 1 is a whole note, 1/4 a quarter note. Always one over a power of two.
   value: Fraction;
   dots: number;
