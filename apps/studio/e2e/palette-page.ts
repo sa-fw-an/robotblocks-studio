@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import type { Point } from './pointer-page';
 
 /** The Logic palettes, in the order the palette bar shows them. */
 export const LOGIC_PALETTES = ['Flow', 'Action', 'Boxes', 'Number', 'Boolean', 'Extras'];
@@ -93,4 +94,27 @@ export async function choosePaletteWithKeys(page: Page, name: string): Promise<v
   await walkToPalette(page, palette);
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowRight');
+}
+
+// Where a press grabs a palette block, from its top-left corner: right of a Value's plug.
+const GRAB = { x: 20, y: 10 };
+
+/** The top-left corner of a block on the page. */
+export async function cornerOf(block: Locator): Promise<Point> {
+  const box = await block.boundingBox();
+  if (box === null) throw new Error('The block is not on the page');
+  return { x: box.x, y: box.y };
+}
+
+/** Drags a palette block so its top-left corner lands on `corner`, close enough to snap there. */
+export async function dragBlock(page: Page, name: string, corner: Point): Promise<void> {
+  // The palette scrolls first: with music and drawing on, its blocks start below a 768 px screen.
+  // The drawn block, not its row in the tree, which is indented.
+  const picture = paletteBlock(page, name).locator('.rbs-palette-frame');
+  await picture.scrollIntoViewIfNeeded();
+  const from = await cornerOf(picture);
+  await page.mouse.move(from.x + GRAB.x, from.y + GRAB.y);
+  await page.mouse.down();
+  await page.mouse.move(corner.x + GRAB.x, corner.y + GRAB.y, { steps: 10 });
+  await page.mouse.up();
 }
