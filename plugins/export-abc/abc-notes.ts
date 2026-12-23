@@ -87,12 +87,10 @@ function tupletOpening(note: WrittenNote, notes: readonly WrittenNote[], index: 
   return `(${String(tuplet.actual)}:${String(tuplet.normal)}:${String(lastIndex + 1)}`;
 }
 
-/** Where a part has got to: the key in force, which a key change moves on, how its changes are written, on a percussion line the sound last named, and how many octaves above its sound its clef writes each pitch. */
+/** Where a part has got to: the key in force, which a key change moves on, how its changes are written, and how many octaves above its sound its clef writes each pitch. */
 export type PartPlace = {
   key: ScoreKey;
   changeFields: (change: ScoreChange) => string;
-  isPercussionLine: boolean;
-  shownName: string;
   octavesWrittenAbove: number;
 };
 
@@ -107,11 +105,8 @@ export function abcText(text: string): string {
 }
 
 // A percussion line names its sound above the note where the sound changes.
-function lineName(note: WrittenNote, place: PartPlace): string {
-  const names = note.drums.map((drum) => drum.name).join(' + ');
-  if (!place.isPercussionLine || names === '' || names === place.shownName) return '';
-  place.shownName = names;
-  return `"^${abcText(names)}"`;
+function lineName(note: WrittenNote): string {
+  return note.soundNames === undefined ? '' : `"^${abcText(note.soundNames.join(' + '))}"`;
 }
 
 const HAIRPIN_SIGNS: Record<HairpinKind, string> = { crescendo: '<', decrescendo: '>' };
@@ -141,7 +136,7 @@ function noteText(note: WrittenNote, place: PartPlace, written: BarAccidentals):
   if (note.isWholeBarRest === true) return 'Z';
   const tie = isTiedAfter(note) ? '-' : '';
   const sound = soundText(note, place, written) + lengthText(note) + tie;
-  return lineName(note, place) + marksBefore(note.marks) + sound + marksAfter(note.marks);
+  return lineName(note) + marksBefore(note.marks) + sound + marksAfter(note.marks);
 }
 
 // A key change wipes the bar's accidentals too, so the new key's signs are written where needed.

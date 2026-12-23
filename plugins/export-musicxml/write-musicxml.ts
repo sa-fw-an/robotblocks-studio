@@ -11,9 +11,9 @@ import type {
 import {
   drumIdsOf,
   isDrumPart,
-  lineNameDirections,
   midiInstruments,
   scoreInstruments,
+  soundNameDirections,
 } from './musicxml-drums';
 import type { DrumIds } from './musicxml-drums';
 import { directionsAfter, directionsBefore, noteElements, tiedSounds } from './musicxml-notes';
@@ -83,11 +83,10 @@ function changeElements(
   return change.tempo === undefined ? elements : [...elements, tempoDirection(change.tempo)];
 }
 
-/** What every note of a part is written with: its divisions, drum ids, percussion-line names and the score service's meter rule. */
+/** What every note of a part is written with: its divisions, drum ids and the score service's meter rule. */
 type PartWriting = {
   divisions: number;
   drumIds: DrumIds;
-  names: string[][];
   meterNumbers: MeterNumbers;
 };
 
@@ -99,6 +98,7 @@ function noteLines(
 ) {
   const { divisions, drumIds } = writing;
   return [
+    ...soundNameDirections(note),
     ...changeElements(note.change, part, writing.meterNumbers),
     ...directionsBefore(note.marks),
     ...noteElements({ note, tiedBefore, divisions, drumIds }),
@@ -115,17 +115,15 @@ function partElement(
 ): string[] {
   const divisions = divisionsOf(part);
   const drumIds = drumIdsOf(part, partId(index));
-  const names = lineNameDirections(part);
-  const writing: PartWriting = { divisions, drumIds, names, meterNumbers };
+  const writing: PartWriting = { divisions, drumIds, meterNumbers };
   let tiedBefore: string[] = [];
   const measures = part.measures.map((measure, measureIndex) => {
     const opening = measureIndex === 0 ? [attributes(part, divisions, meterNumbers)] : [];
     if (measureIndex === 0 && index === 0) opening.push(tempoDirection(tempo));
-    const notes = measure.notes.flatMap((note, place) => {
-      const name = writing.names[measureIndex]?.[place] ?? '';
+    const notes = measure.notes.flatMap((note) => {
       const elements = noteLines(note, part, tiedBefore, writing);
       tiedBefore = tiedSounds(note);
-      return name === '' ? elements : [name, ...elements];
+      return elements;
     });
     const isLast = measureIndex === part.measures.length - 1;
     // A pickup bar is bar 0, marked implicit so it is not counted (MusicXML's anacrusis).

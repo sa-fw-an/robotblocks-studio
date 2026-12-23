@@ -164,13 +164,15 @@ test('each drum plays on channel 10 as its General MIDI drum key, counted from 1
 });
 
 test('a percussion line has one staff line and names its sound where the sound changes', () => {
-  const measures = [{ notes: [hit([GONG]), hit([GONG]), hit([DOG])] }];
+  const named = { ...hit([GONG, DOG]), soundNames: ['gong', 'dog'] };
+  const measures = [{ notes: [named, hit([GONG])] }];
 
   const text = writeMusicXml(scoreOf({ clef: 'percussion-line', measures }), meterNumbers);
 
   expect(text).toContain('<staff-details><staff-lines>1</staff-lines></staff-details>');
-  expect(text.match(/<words font-size="small">gong<\/words>/g)).toHaveLength(1);
-  expect(text).toContain('<words font-size="small">dog</words>');
+  expect(text.match(/<words font-size="small">[^<]+/g)).toEqual([
+    '<words font-size="small">gong + dog',
+  ]);
 });
 
 test('a whole-bar rest is a measure rest as long as the bar', () => {

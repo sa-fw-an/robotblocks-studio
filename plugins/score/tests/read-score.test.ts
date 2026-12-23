@@ -261,6 +261,21 @@ test('kit sounds go on the drum kit staff and every other sound on the percussio
   expect(instruments(1)).toEqual([['drums.triangle-bell'], ['drums.dog']]);
 });
 
+test('a percussion line names its sound on the first note and where the sound changes, past a rest too', () => {
+  const [gong, dog] = [['drums.gong'], ['drums.dog']];
+  const hits = [drumsAt('0', gong), drumsAt('1/2', gong), drumsAt('3/4', [...dog, ...gong])];
+
+  const score = readScore(PROJECT, renderOf([STARTED, ...hits]), MUSIC, WORDS);
+
+  const notes = score.parts[0]?.measures[0]?.notes ?? [];
+  expect(notes.map((note) => note.soundNames)).toEqual([
+    ['gong'],
+    undefined,
+    undefined,
+    ['dog', 'gong'],
+  ]);
+});
+
 test('a drum carries its name from the drums plugin, for the exporters and the Live score', () => {
   const score = readScore(PROJECT, renderOf([STARTED, drumsAt('0', ['drums.gong'])]), MUSIC, WORDS);
 

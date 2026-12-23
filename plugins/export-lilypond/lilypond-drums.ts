@@ -1,4 +1,4 @@
-import type { DrumHead, ScoreDrum, ScorePart, WrittenNote } from '../score/services';
+import type { DrumHead, ScoreDrum, ScorePart } from '../score/services';
 
 // LilyPond's note head style for each of the drum key's heads.
 const HEAD_STYLES: Record<DrumHead, string> = {
@@ -41,9 +41,4 @@ function styleTable(part: ScorePart): string {
 export function drumStaffSettings(part: ScorePart): string[] {
   const lines = part.clef === 'percussion-line' ? ['\\override StaffSymbol.line-count = #1'] : [];
   return [styleTable(part), ...lines];
-}
-
-/** The names of a percussion-line note's sounds, joined, like "gong"; empty for a rest. */
-export function lineNames(note: WrittenNote): string {
-  return note.drums.map((drum) => drum.name).join(' + ');
 }

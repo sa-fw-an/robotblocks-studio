@@ -167,7 +167,10 @@ test('a drum part brings its own drum key: each drum with its head and place fro
 });
 
 test('a percussion line has one staff line and names its sound above the note where it changes', () => {
-  const notes = [quarter([], { drums: [GONG] }), quarter([], { drums: [GONG] })];
+  const notes = [
+    quarter([], { drums: [GONG], soundNames: ['gong'] }),
+    quarter([], { drums: [GONG] }),
+  ];
 
   const text = writeLilypond(
     scoreOf({ clef: 'percussion-line', measures: [{ notes }] }),

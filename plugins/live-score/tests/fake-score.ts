@@ -91,10 +91,15 @@ function partOf(
   });
   if (sounding.length === 0) return undefined;
   const measures: ScoreMeasure[] = [];
+  let shown = '';
   for (const note of sounding) {
     const bar = barOf(note, pickup);
     while (measures.length <= bar) measures.push({ notes: [] });
-    measures[bar]?.notes.push(writtenNote(note, kind));
+    const written = writtenNote(note, kind);
+    const names = written.drums.map((drum) => drum.name);
+    if (kind === 'line' && names.join() !== shown) written.soundNames = names;
+    shown = names.join();
+    measures[bar]?.notes.push(written);
   }
   const clefs: Record<PartKind, ScorePart['clef']> = {
     pitch: 'treble',
