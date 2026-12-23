@@ -29,6 +29,6 @@ export function fitsSlotValue(
   if (value === null && canBeEmpty) return true;
   if (slot.type === 'dropdown') return isAllowedOption(slot, value);
   const check = VALUE_CHECKS[slot.type];
-  // `anything` takes any value, and a plugin's slot type has no value check in Plugin API v0.
+  // `anything` takes any value, and a plugin's slot type has no value check.
   return check === undefined || check(value);
 }

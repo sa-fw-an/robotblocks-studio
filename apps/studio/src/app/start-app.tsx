@@ -48,6 +48,7 @@ import type { LanguageWords } from './language-words';
 import { OFFERED_LANGUAGES } from './offered-languages';
 import { makeOtherTabWarning } from './other-tab-warning';
 import { makePluginOffer } from './plugin-offer';
+import { CATALOG_INFOS } from './PluginsSettings';
 import { makePluginSet } from './plugin-set';
 import type { PluginSet, PluginSetView } from './plugin-set';
 import { withPresetUnderneath } from './settings-with-preset';
@@ -264,8 +265,7 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const storedValues = await readUserSettings(database);
   const choice = readPresetChoice(storedValues);
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(storedValues));
-  const infos = catalog.map((entry) => entry.info);
-  const first = { preset, changes: keepPluginsOff(infos, preset, choice.changes) };
+  const first = { preset, changes: keepPluginsOff(CATALOG_INFOS, preset, choice.changes) };
   // Made before the base, so plugins can speak, notify and open tools from their start.
   const announcer = makeAnnouncer();
   const notifications = makeNotificationStore(announcer);
