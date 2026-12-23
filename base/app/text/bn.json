@@ -511,6 +511,7 @@
       "closeQuestion": "ব্লক না বানিয়েই {tool} বন্ধ করবে?",
       "closeYes": "বন্ধ",
       "closeNo": "খোলা রাখো",
+      "moveQuestion": "ব্লক না বানিয়েই {tool} সরাবে? এতে করা তোমার কাজ হারিয়ে যাবে।",
       "minimize": "ছোট করো",
       "backToWindow": "উইন্ডোতে ফেরাও",
       "minimizeStage": "মঞ্চ ছোট করো",

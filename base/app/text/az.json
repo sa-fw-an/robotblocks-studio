@@ -511,6 +511,7 @@
       "closeQuestion": "{tool} blok yaratmadan bağlansın?",
       "closeYes": "Bağla",
       "closeNo": "Açıq saxla",
+      "moveQuestion": "{tool} blok yaratmadan köçürülsün? Oradakı işin itəcək.",
       "minimize": "Kiçilt",
       "backToWindow": "Pəncərəyə qayıt",
       "minimizeStage": "Səhnəni kiçilt",

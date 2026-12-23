@@ -511,6 +511,7 @@
       "closeQuestion": "不创建积木就关闭 {tool} 吗？",
       "closeYes": "关闭",
       "closeNo": "保持打开",
+      "moveQuestion": "不创建积木就移动 {tool} 吗？里面的内容会丢失。",
       "minimize": "最小化",
       "backToWindow": "回到窗口",
       "minimizeStage": "最小化舞台",

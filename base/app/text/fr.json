@@ -511,6 +511,7 @@
       "closeQuestion": "Fermer {tool} sans créer de blocs ?",
       "closeYes": "Fermer",
       "closeNo": "Garder ouvert",
+      "moveQuestion": "Déplacer {tool} sans créer de blocs ? Ton travail dedans sera perdu.",
       "minimize": "Réduire",
       "backToWindow": "Revenir à la fenêtre",
       "minimizeStage": "Réduire la scène",
