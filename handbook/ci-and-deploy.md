@@ -51,7 +51,7 @@ The app uses relative paths, so the same build works on any host and in any fold
 
 Set the GitHub variable `VITE_RBS_SERVER` under **Settings › Secrets and variables › Actions › Variables**, like `https://api.example.org`. The deploy builds the app with it. People using the app can't change it.
 
-Empty or missing, the app has no server, and hides Ask, Planet and Live room. After you change it, run the deploy again (**Actions › Deploy › Run workflow**).
+Empty or missing, the app has no server, and hides Ask, Planet and Live room. After you change it, run the deploy again (**Actions › Deploy › Run workflow**). How to run the server: [run-a-public-server.md](run-a-public-server.md).
 
 ## How it is set up
 

@@ -6,7 +6,7 @@
       "project": ["scripts/*.ts", "scripts/tests/*.ts", "*.{js,ts}"]
     },
     "server": {
-      "entry": ["moderate-planet.ts"],
+      "entry": ["moderate-planet.ts", "container/*.ts"],
       "project": ["**/*.ts"]
     },
     "plugins/*": {
