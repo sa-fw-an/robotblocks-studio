@@ -40,23 +40,15 @@ export function tempoChangesIn(messages: readonly SentMessage[]): TempoChange[] 
   });
 }
 
-/** A meter written like `4/4`, or undefined when MIDI can't write it: its bottom number must be 1, 2, 4, 8… */
-function readMeter(text: string): Meter | undefined {
-  const [numerator, denominator] = text.split('/').map(Number);
-  if (numerator === undefined || denominator === undefined) return undefined;
-  if (!Number.isInteger(numerator) || numerator < 1) return undefined;
-  if (denominator < 1 || !Number.isInteger(Math.log2(denominator))) return undefined;
-  return { numerator, denominator };
-}
-
-// The score service's rule gives the numbers, like 6/8 for 2 beats of 3/8.
+// The score service's rule gives the numbers, like 6/8 for 2 beats of 3/8. MIDI can only write a bottom of 1, 2, 4, 8…
 function meterOf(data: PlainValue, meterNumbers: MeterNumbers): Meter | undefined {
   const beatsPerBar = numberIn(data, 'beatsPerBar');
   const beatText = textIn(data, 'beatValue');
   const beatValue = beatText === undefined ? undefined : readFraction(beatText);
   if (beatsPerBar === undefined || beatValue === undefined) return undefined;
   const { top, bottom } = meterNumbers({ beatsPerBar, beatValue });
-  return readMeter(`${String(top)}/${String(bottom)}`);
+  if (!Number.isInteger(top) || top < 1 || !Number.isInteger(Math.log2(bottom))) return undefined;
+  return { numerator: top, denominator: bottom };
 }
 
 function tempoEvent(step: TempoStep): MidiEvent {
