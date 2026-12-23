@@ -154,6 +154,8 @@ function PageBody({ planet, screen, ask, query, search }: PageProps): ReactNode 
       </p>
       {screen === 'explore' ? (
         <Explore
+          // Deleting an account takes its projects off Planet, so a change of account asks for the list again.
+          key={planet.memory.account?.username}
           planet={planet}
           query={query}
           search={search}
