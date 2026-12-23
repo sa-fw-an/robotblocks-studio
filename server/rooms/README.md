@@ -122,7 +122,7 @@ A caller is a network address, and a school often shares one. Behind a proxy, se
 
 ## How many people one server carries
 
-One process carried 500 rooms of 5 people, each sending 2 small steps a second, on half a processor core. How this was measured, and what to know before going bigger: [capacity.md](capacity.md).
+One process carried 500 rooms of 5 people, each sending 2 small steps a second, on half a processor core. With every pointer moving all the time, 100 such rooms took 37% of a core. How this was measured, and what to know before going bigger: [capacity.md](capacity.md).
 
 ## Files
 
