@@ -64,7 +64,7 @@ export default definePlugin({
     letGoOfSound = () => {
       stopListening();
       scope.dispose();
-      mic.close();
+      mic.dispose();
       void mic.stopRecording();
       output.dispose();
     };
