@@ -21,7 +21,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 1.25rem 0 1.75rem;
+  padding-block-start: 1rem;
+  padding-inline: 1.75rem 1.25rem;
 }
 
 /* On Home the brand sits in the top row, not in the corner as on the picker. */
