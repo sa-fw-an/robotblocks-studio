@@ -47,21 +47,26 @@ function Chips({ label, chips, chosen, choose }: ChipsProps): ReactNode {
   );
 }
 
-// A search finds the best matches first, so while one shows, it says so instead of the tags and order.
-function SearchNote({ planet, query, search }: FiltersProps): ReactNode {
+// A search or one maker's projects have an order of their own, so while one shows, it says so instead of the tags and
+// order, with the way back to everything.
+function ListNote({ planet, query, search }: FiltersProps): ReactNode {
   const find = (key: string) => planet.api.text.find(`find.${key}`);
+  const isSearch = query.text.trim() !== '';
+  const words = isSearch
+    ? find('searching').replace('{words}', query.text)
+    : find('byMaker').replace('{maker}', query.maker);
   return (
     <div className="planet-filters">
-      <p className="planet-search-note">{find('searching').replace('{words}', query.text)}</p>
+      <h3 className="planet-search-note">{words}</h3>
       <button
         type="button"
         className="planet-button is-quiet"
         onClick={() => {
-          search({ ...query, text: '', page: 1 });
+          search({ ...query, text: '', maker: '', page: 1 });
         }}
       >
         <Icon name="close" />
-        {find('clearSearch')}
+        {find(isSearch ? 'clearSearch' : 'everyone')}
       </button>
     </div>
   );
@@ -72,7 +77,7 @@ export function ExploreFilters(props: FiltersProps): ReactNode {
   const { planet, query, search } = props;
   const find = (key: string) => planet.api.text.find(`find.${key}`);
   const tags = useShownTags(planet);
-  if (query.text.trim() !== '') return <SearchNote {...props} />;
+  if (query.text.trim() !== '' || query.maker !== '') return <ListNote {...props} />;
   const tagChips = [
     { value: '', words: find('allTags') },
     ...tags.map((tag) => ({ value: tag.name, words: tag.words })),

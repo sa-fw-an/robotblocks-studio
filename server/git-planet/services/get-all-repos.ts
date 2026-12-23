@@ -14,6 +14,16 @@ export function pageOf(data: Row[], pagination: Pagination, total: number) {
   return { data, meta: { page, limit, total, totalPages: Math.ceil(total / limit) } };
 }
 
+// `which` is the WHERE and ORDER BY, and `params` what stands for each `?` in it.
+function readPage(which: string, params: string[], pagination: Pagination) {
+  const db = getDb();
+  const projects = db
+    .prepare(`SELECT ${PUBLIC_PROJECT_COLUMNS} FROM projects ${which} LIMIT ? OFFSET ?`)
+    .all(...params, pagination.limit, pagination.offset);
+  const countRow = db.prepare(`SELECT count(*) AS total FROM projects ${which}`).get(...params);
+  return pageOf(projects, pagination, countRow === undefined ? 0 : numberOf(countRow, 'total'));
+}
+
 /** One page of the published projects, newest first or by `sort`, with only those tagged `topic` when given. */
 export function getAllRepositories(pagination: Pagination, sort = 'createdAt', topic?: string) {
   let where = 'WHERE visible = 1';
@@ -25,12 +35,13 @@ export function getAllRepositories(pagination: Pagination, sort = 'createdAt', t
   }
   const orderBy = ALLOWED_SORTS.includes(sort) ? sort : 'createdAt';
   const direction = orderBy === 'projectName' ? 'ASC' : 'DESC';
-  const db = getDb();
-  const projects = db
-    .prepare(
-      `SELECT ${PUBLIC_PROJECT_COLUMNS.join(', ')} FROM projects ${where} ORDER BY ${orderBy} ${direction} LIMIT ? OFFSET ?`,
-    )
-    .all(...params, pagination.limit, pagination.offset);
-  const countRow = db.prepare(`SELECT count(*) AS total FROM projects ${where}`).get(...params);
-  return pageOf(projects, pagination, countRow === undefined ? 0 : numberOf(countRow, 'total'));
+  return readPage(`${where} ORDER BY ${orderBy} ${direction}`, params, pagination);
+}
+
+/** One page of the published projects of the account named `username`, newest first. */
+export function getMakerProjects(username: string, pagination: Pagination) {
+  const which = `WHERE visible = 1 AND repoName IN (
+    SELECT repoName FROM project_owners JOIN accounts ON accounts.id = accountId WHERE username = ?
+  ) ORDER BY createdAt DESC`;
+  return readPage(which, [username], pagination);
 }

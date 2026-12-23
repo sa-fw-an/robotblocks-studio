@@ -51,7 +51,10 @@
     "offlineText": "Shared projects show again once you are back online.",
     "failedTitle": "The projects didn't load",
     "firstTitle": "Nothing shared yet",
-    "firstText": "Share one of your projects, and it shows up here."
+    "firstText": "Share one of your projects, and it shows up here.",
+    "byMaker": "Projects by {maker}",
+    "everyone": "Show everyone's projects",
+    "makerEmpty": "This maker shares nothing right now."
   },
   "card": {
     "by": "by {maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "Copy the link from here"
   },
   "mineList": {
-    "label": "Tracked from this browser",
     "emptyTitle": "Nothing tracked yet",
     "empty": "Track a project to keep every moment you save, and share it on Planet when you are ready.",
     "track": "Track my project…",
@@ -90,7 +92,9 @@
     "waiting": "Waits to go online",
     "open": "Open",
     "search": "Find in my projects",
-    "noneFound": "None of your projects match."
+    "noneFound": "None of your projects match.",
+    "unclaimed": "Not in an account yet",
+    "signedOut": "Sign in to see all your projects, from any device."
   },
   "travel": {
     "title": "Time travel",
@@ -132,7 +136,7 @@
     "intro": "Planet keeps this as the first moment. It stays hidden until you share it, but anyone with the link can open it. Save more moments later, travel back to any of them, and share it when you are ready.",
     "name": "Name",
     "description": "What is it?",
-    "keyNote": "Only this browser can change it later. If this site's data is cleared, or you use another browser, nobody can.",
+    "keyNote": "It belongs to your account, so you can change it from any device.",
     "confirm": "Start tracking",
     "cancel": "Cancel"
   },
@@ -235,14 +239,19 @@
     "cleared": "Your changes are undone. Undo brings them back.",
     "branched": "Branch made.",
     "offered": "Your changes are offered. Its maker can take them.",
-    "offerClosed": "Offer turned down."
+    "offerClosed": "Offer turned down.",
+    "signedIn": "You are signed in.",
+    "signedOut": "You are signed out.",
+    "claimed": "Projects moved from this browser into your account: {count}.",
+    "passwordChanged": "Password changed.",
+    "accountDeleted": "Your account is deleted."
   },
   "problems": {
     "off": "This server runs without Planet.",
     "noAnswer": "Planet does not answer. Try again in a moment.",
     "tooMany": "Too many at once. Wait a while, then try again.",
     "full": "Planet is full. Nothing new fits for now.",
-    "wrongKey": "This browser can't change that project.",
+    "wrongKey": "Your account can't change that project.",
     "notFound": "That project is not on Planet any more.",
     "badInput": "Planet could not use that. Check the words and try again.",
     "tooBig": "The project is too big to share. Try it with fewer sounds or pictures.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "5 saves already wait to sync. Go online to send them first.",
     "stillWaiting": "This project waits to go online first.",
     "other": "Something went wrong on the server. Try again.",
-    "notConnected": "Planet needs a server."
+    "notConnected": "Planet needs a server.",
+    "signIn": "Sign in to do that.",
+    "usernameTaken": "That username is taken. Try another one.",
+    "easyPassword": "That password is too easy to guess. Try a few words together.",
+    "wrongPassword": "The username or the password is not right.",
+    "notYourPassword": "That is not your password.",
+    "wrongCode": "The username or the recovery code is not right.",
+    "tooManyTries": "Too many tries. Wait a few minutes, then try again.",
+    "draftsNeedSignIn": "Sign in to send what you saved offline to Planet."
   },
   "link": {
     "pressPlay": "Press Play to hear this project.",
     "play": "Play",
     "notConnected": "This link opens a project on Planet, but Planet isn't connected."
+  },
+  "account": {
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "yours": "Your account",
+    "signedInAs": "Signed in as {username}",
+    "title": "Sign in to Planet",
+    "why": "An account keeps your projects yours, on any device. Only you can change them.",
+    "sessionEnded": "Your session ended. Sign in again to carry on. Your work is kept.",
+    "username": "Username",
+    "usernameHint": "3 to 20 characters: letters a to z, numbers, - or _.",
+    "password": "Password",
+    "passwordHint": "At least 8 characters. A few words together work well.",
+    "newPassword": "New password",
+    "passwordNow": "Password now",
+    "showPassword": "Show the password",
+    "hidePassword": "Hide the password",
+    "forgot": "Forgot your password?",
+    "backToSignIn": "Back to sign in",
+    "recoverNote": "Use the recovery code you kept when you made the account. You get a new code after.",
+    "signUpNote": "Don't use your real name: everyone can see your username. Planet has no email, so next you get a recovery code to keep safe.",
+    "setPassword": "Save password",
+    "changePassword": "Change password",
+    "changePasswordNote": "You stay signed in here, and are signed out everywhere else.",
+    "signOut": "Sign out",
+    "delete": "Delete account",
+    "deleteNote": "Your account and all its projects go from Planet for good. The projects on this device stay."
+  },
+  "recoveryCode": {
+    "title": "Keep your recovery code",
+    "body": "If you forget your password, this code is the only way back into “{username}”. It is shown only this once.",
+    "label": "Recovery code",
+    "copy": "Copy",
+    "copied": "Copied",
+    "save": "Save as a file",
+    "done": "I kept it",
+    "note": "Keep it somewhere safe, and show it to nobody.",
+    "file": "Planet recovery code for {username}: {code}"
   }
 }

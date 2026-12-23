@@ -51,7 +51,10 @@
     "offlineText": "Os projetos compartilhados voltam quando a internet voltar.",
     "failedTitle": "Os projetos não carregaram",
     "firstTitle": "Nada compartilhado ainda",
-    "firstText": "Compartilhe um dos seus projetos e ele aparece aqui."
+    "firstText": "Compartilhe um dos seus projetos e ele aparece aqui.",
+    "byMaker": "Projetos de {maker}",
+    "everyone": "Mostrar os projetos de todos",
+    "makerEmpty": "Esta pessoa não compartilha nada agora."
   },
   "card": {
     "by": "por {maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "Copie o link daqui"
   },
   "mineList": {
-    "label": "Acompanhados neste navegador",
     "emptyTitle": "Nada acompanhado ainda",
     "empty": "Acompanhe um projeto para guardar cada momento que você salvar e compartilhe no Planeta quando estiver pronto.",
     "track": "Acompanhar meu projeto…",
@@ -90,7 +92,9 @@
     "waiting": "Esperando para ir para a internet",
     "open": "Abrir",
     "search": "Procurar nos meus projetos",
-    "noneFound": "Nenhum dos seus projetos combina."
+    "noneFound": "Nenhum dos seus projetos combina.",
+    "unclaimed": "Ainda sem conta",
+    "signedOut": "Entre para ver todos os seus projetos, de qualquer aparelho."
   },
   "travel": {
     "title": "Viagem no tempo",
@@ -132,7 +136,7 @@
     "intro": "O Planeta guarda isto como o primeiro momento. Ele fica escondido até você compartilhar, mas quem tem o link pode abrir. Salve mais momentos depois, volte para qualquer um deles e compartilhe quando estiver pronto.",
     "name": "Nome",
     "description": "O que é?",
-    "keyNote": "Só este navegador pode mudar isso depois. Se os dados deste site forem apagados, ou se você usar outro navegador, ninguém mais pode.",
+    "keyNote": "Ele pertence à sua conta, então você pode mudá-lo de qualquer aparelho.",
     "confirm": "Começar a acompanhar",
     "cancel": "Cancelar"
   },
@@ -235,14 +239,19 @@
     "cleared": "As suas mudanças foram desfeitas. Desfazer traz elas de volta.",
     "branched": "Ramo criado.",
     "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar.",
-    "offerClosed": "Oferta recusada."
+    "offerClosed": "Oferta recusada.",
+    "signedIn": "Você entrou.",
+    "signedOut": "Você saiu.",
+    "claimed": "Projetos que passaram deste navegador para sua conta: {count}.",
+    "passwordChanged": "Senha mudada.",
+    "accountDeleted": "Sua conta foi excluída."
   },
   "problems": {
     "off": "Este servidor funciona sem o Planeta.",
     "noAnswer": "O Planeta não responde. Tente de novo daqui a pouco.",
     "tooMany": "Muitos pedidos de uma vez. Espere um pouco e tente de novo.",
     "full": "O Planet está cheio. Por enquanto, nada novo cabe nele.",
-    "wrongKey": "Este navegador não pode mudar esse projeto.",
+    "wrongKey": "Sua conta não pode mudar esse projeto.",
     "notFound": "Esse projeto não está mais no Planeta.",
     "badInput": "O Planeta não conseguiu usar isso. Confira as palavras e tente de novo.",
     "tooBig": "O projeto é grande demais para compartilhar. Tente com menos sons ou imagens.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "Já tem 5 salvamentos esperando para sincronizar. Conecte-se à internet para enviá-los primeiro.",
     "stillWaiting": "Este projeto está esperando para ir para a internet primeiro.",
     "other": "Algo deu errado no servidor. Tente de novo.",
-    "notConnected": "O Planeta precisa de um servidor."
+    "notConnected": "O Planeta precisa de um servidor.",
+    "signIn": "Entre para fazer isso.",
+    "usernameTaken": "Esse nome de usuário já existe. Tente outro.",
+    "easyPassword": "Essa senha é fácil demais de adivinhar. Tente algumas palavras juntas.",
+    "wrongPassword": "O nome de usuário ou a senha não está certo.",
+    "notYourPassword": "Essa não é sua senha.",
+    "wrongCode": "O nome de usuário ou o código de recuperação não está certo.",
+    "tooManyTries": "Tentativas demais. Espere alguns minutos e tente de novo.",
+    "draftsNeedSignIn": "Entre para enviar ao Planeta o que você salvou offline."
   },
   "link": {
     "pressPlay": "Toque em Executar para ouvir este projeto.",
     "play": "Executar",
     "notConnected": "Este link abre um projeto do Planeta, mas o Planeta não está conectado."
+  },
+  "account": {
+    "signIn": "Entrar",
+    "signUp": "Criar conta",
+    "yours": "Sua conta",
+    "signedInAs": "Você entrou como {username}",
+    "title": "Entrar no Planeta",
+    "why": "Com uma conta, seus projetos são seus em qualquer aparelho. Só você pode mudá-los.",
+    "sessionEnded": "Sua sessão terminou. Entre de novo para continuar. Seu trabalho está guardado.",
+    "username": "Nome de usuário",
+    "usernameHint": "De 3 a 20 caracteres: letras de a a z, números, - ou _.",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 8 caracteres. Algumas palavras juntas funcionam bem.",
+    "newPassword": "Nova senha",
+    "passwordNow": "Senha atual",
+    "showPassword": "Mostrar a senha",
+    "hidePassword": "Esconder a senha",
+    "forgot": "Esqueceu sua senha?",
+    "backToSignIn": "Voltar para entrar",
+    "recoverNote": "Use o código de recuperação que você guardou ao criar a conta. Depois você recebe um código novo.",
+    "signUpNote": "Não use seu nome real: todos podem ver seu nome de usuário. O Planeta não usa e-mail, então a seguir você recebe um código de recuperação para guardar bem.",
+    "setPassword": "Salvar senha",
+    "changePassword": "Mudar senha",
+    "changePasswordNote": "Você continua dentro aqui e sai em todos os outros lugares.",
+    "signOut": "Sair",
+    "delete": "Excluir conta",
+    "deleteNote": "Sua conta e todos os projetos dela saem do Planeta para sempre. Os projetos deste aparelho ficam."
+  },
+  "recoveryCode": {
+    "title": "Guarde seu código de recuperação",
+    "body": "Se você esquecer a senha, este código é o único jeito de voltar para “{username}”. Ele só aparece desta vez.",
+    "label": "Código de recuperação",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "save": "Salvar como arquivo",
+    "done": "Já guardei",
+    "note": "Guarde em um lugar seguro e não mostre a ninguém.",
+    "file": "Código de recuperação do Planeta para {username}: {code}"
   }
 }

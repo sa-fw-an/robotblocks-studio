@@ -1,7 +1,7 @@
 import type { ChildProcess } from 'node:child_process';
 import type { Server } from 'node:http';
 import { expect, test } from '@playwright/test';
-import { workspaceBlocks } from './workspace-page';
+import { workspace, workspaceBlocks } from './workspace-page';
 import { openAsk, startAiServer, startFakeProvider } from './ai-page';
 import { fakeConnection, loseServer, SILENT_SERVER } from './server-page';
 
@@ -176,8 +176,8 @@ test('the Builder puts what it makes in the project and plays it, and Undo takes
   await ask.getByRole('button', { name: 'Send' }).click();
 
   await expect(ask.getByText('Made the blocks')).toBeVisible();
-  await expect(workspaceBlocks(page).filter({ hasText: 'forward' })).toHaveCount(1);
-  await expect(workspaceBlocks(page).filter({ hasText: 'pitch' })).toHaveCount(0);
+  await expect(workspace(page).getByRole('treeitem', { name: /^forward / })).toHaveCount(1);
+  await expect(workspaceBlocks(page)).toHaveCount(4);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
-  await expect(workspaceBlocks(page).filter({ hasText: 'pitch' })).toHaveCount(2);
+  await expect(workspaceBlocks(page)).toHaveCount(0);
 });

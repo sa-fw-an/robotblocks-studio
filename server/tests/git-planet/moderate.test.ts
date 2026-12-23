@@ -7,6 +7,7 @@ import {
   listNewest,
   listReports,
 } from '../../git-planet/services/moderate.ts';
+import { getDb } from '../../git-planet/lib/db.ts';
 import { toPlainText } from '../../git-planet/lib/plain-text.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
@@ -23,7 +24,7 @@ test('whoever runs the server sees a report, and can delete the project for good
   expect(JSON.stringify(listReports())).toContain('Rude words');
   expect(listNames()).toContain('rude-song');
 
-  deleteProject('rude-song');
+  await deleteProject('rude-song');
   clearReports();
 
   expect(existsSync(join(folder, 'repos', 'local', 'rude-song'))).toBe(false);
@@ -32,13 +33,17 @@ test('whoever runs the server sees a report, and can delete the project for good
   expect(listReports()).toEqual([]);
 });
 
-test('deleting takes only the name of a project, never a path', () => {
-  expect(() => {
-    deleteProject('../issues');
-  }).toThrow('Not Found');
-  expect(() => {
-    deleteProject('no-such-song');
-  }).toThrow('Not Found');
+test('deleting takes only the name of a project, never a path', async () => {
+  await expect(deleteProject('../issues')).rejects.toThrow('Not Found');
+  await expect(deleteProject('no-such-song')).rejects.toThrow('Not Found');
+});
+
+test('a project from before with a name no folder can have can still be deleted', async () => {
+  getDb().prepare("INSERT INTO projects (repoName, projectName) VALUES ('..', 'Rude')").run();
+
+  await deleteProject('..');
+
+  expect(listNames()).not.toContain('..');
 });
 
 test("a stranger's words are shown in the terminal with hidden codes written out", () => {

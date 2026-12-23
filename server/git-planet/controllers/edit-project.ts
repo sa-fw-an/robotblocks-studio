@@ -4,7 +4,7 @@ import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
 import { updateProjectDataFile } from '../services/update-repo.ts';
 
-/** PUT /edit, after verifyOwner: commits a new `projectData` with `commitMessage` to the repo whose key was checked. */
+/** PUT /edit, after verifyOwner: commits a new `projectData` with `commitMessage` to the repo whose owner was checked. */
 export async function handleEditProject(req: Request, res: Response): Promise<void> {
   const commitMessage = textField(req.body, 'commitMessage');
   const projectData = textField(req.body, 'projectData');

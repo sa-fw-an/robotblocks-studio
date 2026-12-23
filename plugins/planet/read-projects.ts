@@ -6,7 +6,10 @@ export type SharedProject = {
   title: string;
   description: string;
   tags: string[];
+  // The maker's username, or for a project from before accounts the name typed then, or ''.
   maker: string;
+  // Made with an account, so the maker's other projects can be listed.
+  hasMakerPage: boolean;
   likes: number;
   downloads: number;
   hasThumbnail: boolean;
@@ -39,7 +42,8 @@ function readProject(value: unknown): SharedProject | undefined {
     title: textOr(fields.projectName, '') || repoName,
     description: textOr(fields.description, ''),
     tags: splitTags(textOr(fields.theme, '')),
-    maker: textOr(fields.creatorName, ''),
+    maker: textOr(fields.maker, textOr(fields.creatorName, '')),
+    hasMakerPage: typeof fields.maker === 'string',
     likes: numberOr(fields.likes, 0),
     downloads: numberOr(fields.downloads, 0),
     hasThumbnail: fields.hasThumbnail === 1,
@@ -57,6 +61,21 @@ export function readProjectPage(value: unknown): ProjectPage | undefined {
   const page = numberOr(meta.page, 1);
   const totalPages = numberOr(meta.totalPages, 1);
   return { projects: listOf(fields.data, readProject), hasMore: page < totalPages };
+}
+
+/** A project of the signed-in account from `/mine`, with the repo it was remixed from, or ''. */
+export type OwnProject = SharedProject & { remixedFrom: string };
+
+function readOwnProject(value: unknown): OwnProject | undefined {
+  const project = readProject(value);
+  if (project === undefined) return undefined;
+  return { ...project, remixedFrom: textOr(fieldsOf(value)?.remixedFrom, '') };
+}
+
+/** Every project of the signed-in account, from `/mine`. */
+export function readOwnProjects(value: unknown): OwnProject[] | undefined {
+  const data = fieldsOf(value)?.data;
+  return Array.isArray(data) ? listOf(data, readOwnProject) : undefined;
 }
 
 function readTag(name: string, value: unknown): TagChoice | undefined {

@@ -11,19 +11,22 @@ export const ORDERS = ['createdAt', 'likes', 'downloads', 'projectName'] as cons
 /** An order Explore lists in: newest, most liked, most downloaded, or by name. */
 type Order = (typeof ORDERS)[number];
 
-/** What a list page asks for: words to search, one tag, the order, and the page from 1. */
-export type ListQuery = { text: string; tag: string; order: Order; page: number };
+/** What a list page asks for: words to search, one maker's username or '' for everyone's, one tag, the order, and the
+ * page from 1. */
+export type ListQuery = { text: string; maker: string; tag: string; order: Order; page: number };
 
 // Enough cards for a few rows on a wide window; the server gives at most 50.
 const PAGE_SIZE = 24;
 
-function listPath({ text, tag, order, page }: ListQuery): string {
+function listPath({ text, maker, tag, order, page }: ListQuery): string {
   const search = new URLSearchParams({ page: String(page), limit: String(PAGE_SIZE) });
   // A search finds the best matches first, so it has no order or tag of its own.
   if (text.trim() !== '') {
     search.set('q', text.trim());
     return `/search?${search.toString()}`;
   }
+  // A maker's projects come newest first.
+  if (maker !== '') return `/maker/${encodeURIComponent(maker)}?${search.toString()}`;
   search.set('sort', order);
   if (tag !== '') search.set('topic', tag);
   return `/allRepos?${search.toString()}`;

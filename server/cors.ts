@@ -10,7 +10,8 @@ export function corsHeaders(
     ...headers,
     'access-control-allow-origin': origin,
     'access-control-allow-methods': 'GET, POST, PUT, OPTIONS',
-    'access-control-allow-headers': 'content-type',
+    // Planet's session token comes in `authorization`.
+    'access-control-allow-headers': 'authorization, content-type',
   };
 }
 

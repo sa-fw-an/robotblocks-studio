@@ -51,7 +51,10 @@
     "offlineText": "Geteilte Projekte erscheinen wieder, wenn du online bist.",
     "failedTitle": "Die Projekte wurden nicht geladen",
     "firstTitle": "Noch nichts geteilt",
-    "firstText": "Teile eines deiner Projekte, dann erscheint es hier."
+    "firstText": "Teile eines deiner Projekte, dann erscheint es hier.",
+    "byMaker": "Projekte von {maker}",
+    "everyone": "Projekte von allen zeigen",
+    "makerEmpty": "Hier ist gerade nichts geteilt."
   },
   "card": {
     "by": "von {maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "Kopiere den Link von hier"
   },
   "mineList": {
-    "label": "Von diesem Browser verfolgt",
     "emptyTitle": "Noch nichts verfolgt",
     "empty": "Verfolge ein Projekt, um jeden Moment zu behalten, den du speicherst, und teile es auf Planet, wenn du so weit bist.",
     "track": "Mein Projekt verfolgen…",
@@ -90,7 +92,9 @@
     "waiting": "Wartet darauf, online zu gehen",
     "open": "Öffnen",
     "search": "In meinen Projekten suchen",
-    "noneFound": "Keins deiner Projekte passt."
+    "noneFound": "Keins deiner Projekte passt.",
+    "unclaimed": "Noch in keinem Konto",
+    "signedOut": "Melde dich an, um alle deine Projekte von jedem Gerät aus zu sehen."
   },
   "travel": {
     "title": "Zeitreise",
@@ -132,7 +136,7 @@
     "intro": "Planet behält das als ersten Moment. Es bleibt versteckt, bis du es teilst, aber wer den Link hat, kann es öffnen. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
     "name": "Name",
     "description": "Was ist es?",
-    "keyNote": "Nur dieser Browser kann es später ändern. Wenn die Daten dieser Seite gelöscht werden oder du einen anderen Browser benutzt, kann es niemand mehr.",
+    "keyNote": "Es gehört zu deinem Konto, darum kannst du es von jedem Gerät aus ändern.",
     "confirm": "Verfolgen starten",
     "cancel": "Abbrechen"
   },
@@ -235,14 +239,19 @@
     "cleared": "Deine Änderungen sind rückgängig gemacht. Rückgängig holt sie zurück.",
     "branched": "Zweig gemacht.",
     "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen.",
-    "offerClosed": "Angebot abgelehnt."
+    "offerClosed": "Angebot abgelehnt.",
+    "signedIn": "Du bist angemeldet.",
+    "signedOut": "Du bist abgemeldet.",
+    "claimed": "Projekte, die von diesem Browser in dein Konto gekommen sind: {count}.",
+    "passwordChanged": "Passwort geändert.",
+    "accountDeleted": "Dein Konto ist gelöscht."
   },
   "problems": {
     "off": "Dieser Server läuft ohne Planet.",
     "noAnswer": "Planet antwortet nicht. Versuch es gleich noch einmal.",
     "tooMany": "Zu viel auf einmal. Warte ein bisschen und versuch es dann noch einmal.",
     "full": "Planet ist voll. Im Moment passt nichts Neues hinein.",
-    "wrongKey": "Dieser Browser kann dieses Projekt nicht ändern.",
+    "wrongKey": "Dein Konto kann dieses Projekt nicht ändern.",
     "notFound": "Dieses Projekt ist nicht mehr auf Planet.",
     "badInput": "Planet konnte das nicht benutzen. Prüf die Wörter und versuch es noch einmal.",
     "tooBig": "Das Projekt ist zu groß zum Teilen. Versuch es mit weniger Klängen oder Bildern.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "5 Speicherungen warten schon aufs Abgleichen. Geh online, um sie zuerst zu senden.",
     "stillWaiting": "Dieses Projekt wartet darauf, zuerst online zu gehen.",
     "other": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal.",
-    "notConnected": "Planet braucht einen Server."
+    "notConnected": "Planet braucht einen Server.",
+    "signIn": "Melde dich dafür an.",
+    "usernameTaken": "Dieser Benutzername ist vergeben. Probiere einen anderen.",
+    "easyPassword": "Dieses Passwort ist zu leicht zu erraten. Probiere ein paar Wörter hintereinander.",
+    "wrongPassword": "Benutzername oder Passwort stimmt nicht.",
+    "notYourPassword": "Das ist nicht dein Passwort.",
+    "wrongCode": "Benutzername oder Wiederherstellungscode stimmt nicht.",
+    "tooManyTries": "Zu viele Versuche. Warte ein paar Minuten und probiere es noch einmal.",
+    "draftsNeedSignIn": "Melde dich an, um offline Gespeichertes an Planet zu senden."
   },
   "link": {
     "pressPlay": "Drück Spielen, um dieses Projekt zu hören.",
     "play": "Spielen",
     "notConnected": "Dieser Link öffnet ein Projekt auf Planet, aber Planet ist nicht verbunden."
+  },
+  "account": {
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "yours": "Dein Konto",
+    "signedInAs": "Angemeldet als {username}",
+    "title": "Bei Planet anmelden",
+    "why": "Mit einem Konto gehören deine Projekte dir, auf jedem Gerät. Nur du kannst sie ändern.",
+    "sessionEnded": "Deine Sitzung ist abgelaufen. Melde dich wieder an, um weiterzumachen. Deine Arbeit ist noch da.",
+    "username": "Benutzername",
+    "usernameHint": "3 bis 20 Zeichen: Buchstaben a bis z, Zahlen, - oder _.",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 8 Zeichen. Ein paar Wörter hintereinander sind gut.",
+    "newPassword": "Neues Passwort",
+    "passwordNow": "Jetziges Passwort",
+    "showPassword": "Passwort zeigen",
+    "hidePassword": "Passwort verbergen",
+    "forgot": "Passwort vergessen?",
+    "backToSignIn": "Zurück zum Anmelden",
+    "recoverNote": "Nimm den Wiederherstellungscode, den du beim Erstellen des Kontos aufgehoben hast. Danach bekommst du einen neuen.",
+    "signUpNote": "Nimm nicht deinen echten Namen: Alle können deinen Benutzernamen sehen. Planet nutzt keine E-Mail, darum bekommst du gleich einen Wiederherstellungscode zum Aufheben.",
+    "setPassword": "Passwort speichern",
+    "changePassword": "Passwort ändern",
+    "changePasswordNote": "Hier bleibst du angemeldet, überall sonst wirst du abgemeldet.",
+    "signOut": "Abmelden",
+    "delete": "Konto löschen",
+    "deleteNote": "Dein Konto und alle seine Projekte verschwinden für immer von Planet. Die Projekte auf diesem Gerät bleiben."
+  },
+  "recoveryCode": {
+    "title": "Hebe deinen Wiederherstellungscode auf",
+    "body": "Wenn du dein Passwort vergisst, kommst du nur mit diesem Code wieder in „{username}“. Er wird nur dieses eine Mal gezeigt.",
+    "label": "Wiederherstellungscode",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "save": "Als Datei speichern",
+    "done": "Ich habe ihn aufgehoben",
+    "note": "Bewahre ihn sicher auf und zeige ihn niemandem.",
+    "file": "Planet-Wiederherstellungscode für {username}: {code}"
   }
 }
