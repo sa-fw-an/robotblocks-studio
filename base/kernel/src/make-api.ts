@@ -156,6 +156,11 @@ function findPluginTitle(base: BaseParts, plugin: string): string {
   return words === key ? plugin : words;
 }
 
+// Fills each `{name}` in a notification's words. A name with no value stays as it is.
+function fillValues(words: string, values: Readonly<Record<string, string>> = {}): string {
+  return words.replaceAll(/\{(\w+)\}/g, (mark, name: string) => values[name] ?? mark);
+}
+
 // A plugin names its words by its own text keys, for the notification and for its action button.
 function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] {
   const find = (key: string) => base.findText(`${plugin.info.name}.${key}`);
@@ -163,7 +168,7 @@ function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] 
     const { action } = options;
     base.notify({
       kind: options.kind ?? 'info',
-      words: find(key),
+      words: fillValues(find(key), options.values),
       action: action === undefined ? undefined : { words: find(action.label), act: action.act },
     });
   };
