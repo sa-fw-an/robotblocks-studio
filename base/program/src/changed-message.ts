@@ -39,9 +39,10 @@ export function describeStep(step: EditStep, source: ChangeSource): ChangedMessa
   const removed = step.changes.flatMap((change) =>
     change.kind === 'removeBlock' ? [change.id] : [],
   );
+  const addedOrRemoved = new Set([...added, ...removed]);
   const changed = step.changes.flatMap((change) => {
     const id = changedBlockId(change);
-    return id === undefined || added.includes(id) || removed.includes(id) ? [] : [id];
+    return id === undefined || addedOrRemoved.has(id) ? [] : [id];
   });
   return {
     label: step.label,

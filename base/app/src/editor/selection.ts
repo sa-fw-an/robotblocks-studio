@@ -19,6 +19,8 @@ export function listSelectedTops(project: Project, selection: readonly BlockId[]
   const existing = listExisting(project, selection);
   const coveredByOthers = new Set<BlockId>();
   for (const id of existing) {
+    // What is below a covered block is covered already.
+    if (coveredByOthers.has(id)) continue;
     const below = new Set<BlockId>();
     markStack(project, id, below);
     below.delete(id);

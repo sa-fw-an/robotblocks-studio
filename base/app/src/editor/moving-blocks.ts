@@ -77,15 +77,18 @@ export function emptySlot(builder: StepBuilder, place: SlotSpot): void {
 
 // `below` is the block under a block that moves on its own: it takes that block's place.
 function detach(builder: StepBuilder, id: BlockId, below: BlockId | undefined): void {
+  // Asked first, because finding a place looks at every block, which is slow for each of many stacks.
+  if (builder.project.stacks.some((stack) => stack.top === id)) {
+    const { index, stack } = removeStack(builder, id);
+    if (below !== undefined) addStack(builder, { top: below, x: stack.x, y: stack.y }, index);
+    return;
+  }
   const place = findPlaces(builder.project).get(id);
   if (place?.kind === 'next') setLink(builder, place.block, { kind: 'next' }, below);
   if (place?.kind === 'mouth') {
     setLink(builder, place.block, { kind: 'mouth', mouth: place.mouth }, below);
   }
   if (place?.kind === 'slot') emptySlot(builder, place);
-  if (place?.kind !== 'newStack') return;
-  const { index, stack } = removeStack(builder, id);
-  if (below !== undefined) addStack(builder, { top: below, x: stack.x, y: stack.y }, index);
 }
 
 /** Takes the moving blocks out of where they are, or adds the new ones, as changes in the step. */
