@@ -86,8 +86,9 @@ function traceParts(context: StageContext, parts: readonly (readonly StagePoint[
 
 function usePen(context: StageContext, pen: StagePen): void {
   context.globalAlpha = opacity(pen.translucency);
-  context.strokeStyle = colorToCss(pen.color);
-  context.fillStyle = colorToCss(pen.color);
+  const color = colorToCss(pen.color);
+  context.strokeStyle = color;
+  context.fillStyle = color;
   context.lineWidth = pen.size;
   context.lineCap = 'round';
   context.lineJoin = 'round';
