@@ -124,7 +124,8 @@
     "none": "まだだれも変更をていあんしていません。",
     "by": "{maker} から、{when}",
     "open": "開く",
-    "close": "ことわる"
+    "close": "ことわる",
+    "fromRemix": "リミックスからの変更"
   },
   "trackDialog": {
     "title": "プロジェクトの記録を始める",

@@ -124,7 +124,8 @@
     "none": "Janiw khitis mayjt'awinak churkiti.",
     "by": "{maker} ukat, {when}",
     "open": "Jist'araña",
-    "close": "Janiw saña"
+    "close": "Janiw saña",
+    "fromRemix": "Remix ukat mayjt'awinaka"
   },
   "trackDialog": {
     "title": "Proyectoj arkaña",

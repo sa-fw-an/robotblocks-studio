@@ -10,6 +10,9 @@ export type Fork = { repoName: string; key: string; projectData: string; descrip
 /** The names a fork is made with: its maker's and its own. */
 export type ForkNames = { creatorName: string; projectName: string };
 
+/** How a fork's name starts until its owner gives it one of its own. */
+export const UNNAMED_FORK = 'Fork of ';
+
 /** The metaData.json of a fork: a new owner key, and where it came from. */
 export function makeForkMeta(originalRepoUrl: string, originalMeta: unknown, names: ForkNames) {
   const key = generateKey();

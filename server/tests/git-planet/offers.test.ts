@@ -30,14 +30,21 @@ async function startWithRemix(repoName: string) {
   const address = await startPlanet({ TRUST_PROXY: 'yes' });
   const made = await post(address, '/create', { repoName, projectData: 'b25l' });
   const mine: Owned = { repoName, key: String(fieldOf(made.body, 'key')) };
-  const remix = await post(address, '/fork', { repositoryName: repoName });
-  const owned = {
-    forkRepo: String(fieldOf(remix.body, 'repoName')),
-    key: String(fieldOf(remix.body, 'key')),
+  const forked = await post(address, '/fork', { repositoryName: repoName });
+  const remix: Owned = {
+    repoName: String(fieldOf(forked.body, 'repoName')),
+    key: String(fieldOf(forked.body, 'key')),
   };
   const offer = async (save: string, caller?: string) =>
-    (await post(address, '/create-pr', { ...owned, updatedProjectData: save }, caller)).status;
-  return { address, mine, offer };
+    (
+      await post(
+        address,
+        '/create-pr',
+        { forkRepo: remix.repoName, key: remix.key, updatedProjectData: save },
+        caller,
+      )
+    ).status;
+  return { address, mine, remix, offer };
 }
 
 async function readOffers(address: string, repoName: string): Promise<unknown[]> {
@@ -129,4 +136,14 @@ test('copies with every version are made two at a time', async () => {
 
   expect(copies.map(({ status }) => status)).toEqual([200, 200, 200, 200, 200]);
   expect(mostAtOnce).toBe(2);
+});
+
+test('an offer says the title its remix was given, and none while it has only its first name', async () => {
+  const { address, mine, remix, offer } = await startWithRemix('titled-song');
+  await offer('dHdv');
+
+  expect(await readOffers(address, mine.repoName)).toMatchObject([{ remixTitle: '' }]);
+  await post(address, '/publish', { ...remix, projectName: 'Louder' });
+
+  expect(await readOffers(address, mine.repoName)).toMatchObject([{ remixTitle: 'Louder' }]);
 });

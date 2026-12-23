@@ -1,3 +1,4 @@
+import type { PluginApi } from '@rbs/plugin-api';
 import type { MyProject } from '../planet-memory';
 import type { Offer } from '../read-versions';
 import { saveToText, textToSave } from '../save-text';
@@ -34,9 +35,14 @@ export async function offerTask(parts: TaskParts, target: MyProject) {
   return answer.isOk ? 'done.offered' : answer.problem;
 }
 
+/** What an offer is called: the title of the remix it comes from, or plain words when nobody named it. */
+export function offerName(api: PluginApi, offer: Offer): string {
+  return offer.title === '' ? api.text.find('offers.fromRemix') : offer.title;
+}
+
 /** Opens a change someone offered, the way Open a file… does, to look at it. */
 export async function openOfferTask({ api }: TaskParts, offer: Offer) {
-  const problem = await openSaveFile(api, textToSave(offer.save), offer.title);
+  const problem = await openSaveFile(api, textToSave(offer.save), offerName(api, offer));
   return problem ?? 'done.opened';
 }
 

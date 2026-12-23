@@ -124,7 +124,8 @@
     "none": "Manaraq pipas t’ikraykunata haywarinchu.",
     "by": "{maker} nisqamanta, {when}",
     "open": "Kichay",
-    "close": "Mana chaskiy"
+    "close": "Mana chaskiy",
+    "fromRemix": "Huk remixmanta t'ikraykuna"
   },
   "trackDialog": {
     "title": "Proyectoyta qatipay",

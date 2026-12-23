@@ -124,7 +124,8 @@
     "none": "Ninguém ofereceu mudanças ainda.",
     "by": "De {maker}, {when}",
     "open": "Abrir",
-    "close": "Recusar"
+    "close": "Recusar",
+    "fromRemix": "Mudanças de um remix"
   },
   "trackDialog": {
     "title": "Acompanhar meu projeto",

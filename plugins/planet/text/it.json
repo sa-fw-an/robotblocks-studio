@@ -124,7 +124,8 @@
     "none": "Ancora nessuno ha proposto modifiche.",
     "by": "Da {maker}, {when}",
     "open": "Apri",
-    "close": "Rifiuta"
+    "close": "Rifiuta",
+    "fromRemix": "Modifiche da un remix"
   },
   "trackDialog": {
     "title": "Segui il mio progetto",

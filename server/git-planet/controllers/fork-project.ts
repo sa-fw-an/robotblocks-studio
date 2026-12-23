@@ -4,7 +4,7 @@ import { hashKey } from '../lib/hash.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
 import { sendRead } from '../lib/send-read.ts';
-import { forkRepo } from '../services/fork-repo.ts';
+import { UNNAMED_FORK, forkRepo } from '../services/fork-repo.ts';
 
 /** A fork's row: hidden (visible = 0) until its owner publishes it. */
 export type ForkRow = {
@@ -23,7 +23,7 @@ export function forkNamesOf(sourceRepo: string) {
     .get(sourceRepo);
   const originalName = original === undefined ? '' : textOf(original, 'projectName');
   const theme = original === undefined ? '' : textOf(original, 'theme');
-  return { projectName: `Fork of ${originalName || sourceRepo}`, theme: theme || 'default' };
+  return { projectName: `${UNNAMED_FORK}${originalName || sourceRepo}`, theme: theme || 'default' };
 }
 
 /** Keeps a new fork's row, unless one by that name is there already. */

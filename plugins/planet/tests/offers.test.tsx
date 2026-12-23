@@ -19,7 +19,8 @@ afterEach(() => {
 
 const HISTORY = { '/commitHistory': [] };
 const OFFER = {
-  pr: { number: 4, title: 'Louder', user: { login: 'ana' }, created_at: '' },
+  pr: { number: 4, title: 'Update projectData.json from fork', created_at: '' },
+  remixTitle: 'Louder',
   projectData: SAVE_BASE64,
 };
 
@@ -55,4 +56,21 @@ test('an offered change can be turned down, and leaves the list', async () => {
     key: 'secret',
     number: 4,
   });
+});
+
+test('an offer from a remix without a name or a maker has plain words, and says only when', async () => {
+  storeMemory({ mine: [TRACKED] });
+  const pr = { ...OFFER.pr, created_at: new Date().toISOString() };
+  const named = { ...OFFER, pr: { ...pr, number: 5, user: { login: 'ana' } } };
+  // A server from before remix titles sends none.
+  const unnamed = { pr, projectData: SAVE_BASE64 };
+  fakeServer({ ...HISTORY, '/openPR': [unnamed, named] });
+  await showPlanet({ shown: 'mine' });
+
+  const offers = await screen.findByRole('region', { name: 'Changes offered to you' });
+  await within(offers).findByText('Changes from a remix');
+
+  expect(within(offers).getByText('just now')).toBeDefined();
+  expect(within(offers).getByText('From ana, just now')).toBeDefined();
+  expect(within(offers).queryByText(/projectData/)).toBeNull();
 });
