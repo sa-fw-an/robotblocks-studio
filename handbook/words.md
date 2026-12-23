@@ -60,6 +60,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
 | **minimize** | Put a window away into the tray without closing it, so its work stays. Tool windows and the stage minimize; a phone has no tray. Code spells it `minimize`. | collapse, hide, roll up |
 | **Home** | The screen of tiles shown first, before a tool or the blocks fill the window. Plugins add tiles in the `home` space. | dashboard, landing |
+| **cover** | Settings or a dialog like About, drawn over the window. Everything behind it is blocked until it closes. Tool windows are not covers. | modal, overlay |
 | **address** | What the browser's address bar holds after `#`, for each screen: `#home`, `#examples` and `#project/<id>`, so Back, Forward, reload and bookmarks work. A plugin's full page may have its own, like `#planet`. Settings, dialogs and tool windows have none. See [change-the-ui.md](change-the-ui.md#addresses). | route, URL |
 | **intro** | What plays over the whole window the first time someone opens the app: a plugin's film in the `intro` space, or the base's still title. It ends with a fade into the next screen. | splash, onboarding |
 | **preset picker** | The "Who's making today?" screen after the intro, shown once: choosing a card picks the preset. Settings can change it later, under Blocks and tools › "What you make". Save as preset and Open preset sit under it. | onboarding, wizard |

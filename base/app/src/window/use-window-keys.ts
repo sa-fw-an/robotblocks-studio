@@ -157,7 +157,7 @@ function hearKey(event: KeyboardEvent, parts: KeyParts, root: HTMLElement): void
   doAction(action, parts, root);
 }
 
-/** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused. */
+/** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused, but not from behind Settings or a dialog. */
 export function useWindowKeys(rootRef: RefObject<HTMLElement | null>, parts: WindowKeyParts): void {
   const layoutSize = useLayoutSize();
   // Each key press reads the newest parts, so the page listeners are added only once.
@@ -167,7 +167,9 @@ export function useWindowKeys(rootRef: RefObject<HTMLElement | null>, parts: Win
   });
   useEffect(() => {
     function hearKeyDown(event: KeyboardEvent): void {
-      if (rootRef.current !== null) hearKey(event, latest.current, rootRef.current);
+      // Inert while Settings or a dialog covers the window: its shortcuts wait too.
+      if (rootRef.current === null || rootRef.current.inert) return;
+      hearKey(event, latest.current, rootRef.current);
     }
     function hearKeyUp(event: KeyboardEvent): void {
       tellPlugins(event, latest.current, 'app.keyReleased');

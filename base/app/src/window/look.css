@@ -116,7 +116,7 @@
   box-shadow: var(--rbs-shadow);
 }
 
-/* A shadow wider than the window dims all of it, and takes no presses, so Stop still works. */
+/* A shadow wider than the window dims all of it. */
 .rbs-settings,
 .rbs-dialog:not(.rbs-dialog-box) {
   box-shadow:

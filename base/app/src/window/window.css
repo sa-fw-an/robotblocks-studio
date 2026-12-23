@@ -33,6 +33,11 @@ body {
   outline-offset: var(--rbs-focus-offset);
 }
 
+/* The window's own parts, in one element that can be blocked, laid out as if it wasn't there. */
+.rbs-window-parts {
+  display: contents;
+}
+
 /* Selected text takes a soft accent tint, not the browser's loud blue. */
 .rbs-window ::selection {
   background: color-mix(in srgb, var(--ui-accent) 24%, transparent);

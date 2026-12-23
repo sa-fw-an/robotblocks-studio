@@ -1,0 +1,79 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test } from 'vitest';
+import { addStart, SEA_WITH_PIECES } from './sea-pieces';
+import { showWindow } from './window-setup';
+
+afterEach(cleanup);
+
+const NET_TOOL = {
+  name: 'net',
+  title: 'sea.net',
+  minWidth: 200,
+  minHeight: 100,
+  view: () => null,
+} as const;
+const SEA_WITH_TOOL = { ...SEA_WITH_PIECES, tools: [NET_TOOL] };
+
+function openSettings(): HTMLElement {
+  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+  return screen.getByRole('dialog', { name: 'Settings' });
+}
+
+function openAbout(): HTMLElement {
+  fireEvent.click(screen.getByRole('button', { name: 'Help' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'About' }));
+  return screen.getByRole('dialog', { name: 'About RobotBlocks Studio' });
+}
+
+const COVERS = [
+  { name: 'Settings', open: openSettings },
+  { name: 'About', open: openAbout },
+];
+
+for (const cover of COVERS) {
+  test(`${cover.name} blocks the window behind it until it closes`, async () => {
+    await showWindow();
+    const toolbar = screen.getByRole('banner');
+
+    const dialog = cover.open();
+
+    expect(toolbar.closest('[inert]')).not.toBeNull();
+    expect(dialog.closest('[inert]')).toBeNull();
+    fireEvent.click(within(dialog).getByRole('button', { name: /^Close/ }));
+    expect(toolbar.closest('[inert]')).toBeNull();
+  });
+
+  test(`Undo and Play wait while ${cover.name} is open`, async () => {
+    const { project, calls } = await showWindow();
+    project.apply(addStart('b1'));
+    cover.open();
+
+    fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true });
+    fireEvent.keyDown(document.body, { key: ' ' });
+
+    expect(project.read().blocks.b1).toBeDefined();
+    expect(calls.map((call) => call[0])).not.toContain('play');
+  });
+
+  test(`Escape closes ${cover.name} after a press on the dim dropped the focus`, async () => {
+    await showWindow();
+    cover.open();
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+}
+
+test('a tool window leaves the window behind it working', async () => {
+  const { toolStore } = await showWindow({ contents: SEA_WITH_TOOL });
+
+  act(() => {
+    toolStore.open('sea.net');
+  });
+
+  expect(screen.getByRole('dialog', { name: 'Net' })).toBeTruthy();
+  expect(screen.getByRole('banner').closest('[inert]')).toBeNull();
+});

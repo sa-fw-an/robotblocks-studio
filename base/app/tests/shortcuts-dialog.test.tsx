@@ -6,6 +6,7 @@ import english from '../text/en.json' with { type: 'json' };
 import { makeFindText } from '../src/index';
 import { splitKeys } from '../src/window/shortcut-list';
 import { ShortcutsDialog } from '../src/window/ShortcutsDialog';
+import { WindowRoot } from '../src/window/WindowCover';
 
 afterEach(cleanup);
 
@@ -13,11 +14,13 @@ const NO_SHORTCUTS = new Map<string, ShortcutDefinition>();
 
 function showShortcuts(shortcuts = NO_SHORTCUTS) {
   render(
-    <ShortcutsDialog
-      findText={makeFindText({}, english)}
-      shortcuts={shortcuts}
-      close={() => undefined}
-    />,
+    <WindowRoot>
+      <ShortcutsDialog
+        findText={makeFindText({}, english)}
+        shortcuts={shortcuts}
+        close={() => undefined}
+      />
+    </WindowRoot>,
   );
 }
 
