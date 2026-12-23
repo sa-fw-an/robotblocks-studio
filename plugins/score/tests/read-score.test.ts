@@ -119,6 +119,29 @@ test('a key, meter or tempo change between notes goes on the next note', () => {
   });
 });
 
+test('after a change to a flat key, a pitch known by its hertz is written with a flat, in the notes and the rounded list', () => {
+  const quarterTone = {
+    name: 'music.notePlayed',
+    data: { ...GOOD_NOTE, wholeNotesPlayed: '1/4', pitches: ['315 Hz'], hz: [315] },
+  };
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      noteAt('0'),
+      { name: 'music.keyChanged', data: { thread: 1, key: 'Eb', mode: 'major' } },
+      quarterTone,
+    ]),
+    MUSIC,
+    WORDS,
+  );
+
+  expect(score.parts[0]?.measures[0]?.notes[1]?.pitches).toEqual([
+    { step: 'E', alter: -1, octave: 4 },
+  ]);
+  expect(score.rounded[0]).toContain('E♭4');
+});
+
 test('a change to what the part already has is not written', () => {
   const score = readScore(
     PROJECT,

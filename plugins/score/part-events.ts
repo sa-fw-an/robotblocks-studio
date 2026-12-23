@@ -77,11 +77,11 @@ function gapRest(before: PlayedNote | undefined, note: PlayedNote, length: Fract
   return { pitches: [], drums: [], length, ...(source === undefined ? {} : { source }) };
 }
 
-/** A part's notes and rests, in the order played: a gap before a note is a rest, and each change goes on the next note. `content` says what each note sounds. */
+/** A part's notes and rests, in the order played: a gap before a note is a rest, and each change goes on the next note. `content` says what each note sounds, in the key it is in. */
 export function eventsOf(
   notes: readonly PlayedNote[],
   start: PartState,
-  content: (note: PlayedNote, index: number) => Omit<ScoreEvent, 'change'>,
+  content: (note: PlayedNote, index: number, key: ScoreKey) => Omit<ScoreEvent, 'change'>,
 ): ScoreEvent[] {
   const events: ScoreEvent[] = [];
   const state = { ...start };
@@ -93,7 +93,7 @@ export function eventsOf(
     // The first note's change is the part's start, written in its head.
     const change =
       index === 0 || note.change === undefined ? undefined : writtenChange(state, note.change);
-    const event = content(note, index);
+    const event = content(note, index, state.key);
     addEvent(events, change === undefined ? event : { ...event, change });
     position = addFractions(note.start, note.value);
   });

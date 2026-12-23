@@ -80,11 +80,11 @@ function tiedPitchesOf(written: readonly PlayedPitch[], next: PlayedNote | undef
 /** A thread's pitches as one part, or undefined when it played none. */
 export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
-  const spelling = { a4: frame.a4, isFlat: key.fifths < 0 };
   // Only the pitches carry markings and words; the drum staff has none.
   const marks = marksOf(thread.notes);
   const lyrics = lyricsOf(thread.notes);
-  const events = eventsOf(thread.notes, frame.start, (note, index) => {
+  const events = eventsOf(thread.notes, frame.start, (note, index, keyThen) => {
+    const spelling = { a4: frame.a4, isFlat: keyThen.fifths < 0 };
     const noteMarks = marks[index];
     const noteLyrics = lyrics[index] ?? [];
     const spelled = note.pitches.map((pitch) => spellPitch(pitch, spelling));

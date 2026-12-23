@@ -1,3 +1,4 @@
+import { keySignature } from './key-signature';
 import type { PartState } from './part-events';
 import type { PlayedThread } from './played-notes';
 import type { ScorePitch } from './services';
@@ -10,21 +11,29 @@ type RoundedPitch = { hz: number; written: ScorePitch; cents: number };
 const IN_TUNE_CENTS = 0.5;
 const SIGNS: Record<number, string> = { [-2]: '𝄫', [-1]: '♭', 0: '', 1: '♯', 2: '𝄪' };
 
+// A thread's pitches, each with whether the key it was played in has flats.
+function pitchesInKeys({ thread, start }: { thread: PlayedThread; start: PartState }) {
+  let { key } = start;
+  return thread.notes.flatMap((note) => {
+    const newKey = note.change?.key;
+    if (newKey !== undefined) key = keySignature(newKey.tonic, newKey.mode);
+    const isFlat = key.fifths < 0;
+    return note.pitches.map((pitch) => ({ pitch, isFlat }));
+  });
+}
+
 // Each pitch once, by its hertz, spelled as its thread's part spells it.
 function roundedPitchesOf(
   threads: readonly { thread: PlayedThread; start: PartState }[],
   a4: number,
 ): RoundedPitch[] {
   const rounded = new Map<number, RoundedPitch>();
-  for (const { thread, start } of threads) {
-    const spelling = { a4, isFlat: start.key.fifths < 0 };
-    for (const pitch of thread.notes.flatMap((note) => note.pitches)) {
-      if (pitch.hz === undefined || rounded.has(pitch.hz)) continue;
-      const cents = centsOffKey(pitch.hz, a4);
-      const written = spellPitch(pitch, spelling);
-      if (Math.abs(cents) < IN_TUNE_CENTS || written === undefined) continue;
-      rounded.set(pitch.hz, { hz: pitch.hz, written, cents });
-    }
+  for (const { pitch, isFlat } of threads.flatMap(pitchesInKeys)) {
+    if (pitch.hz === undefined || rounded.has(pitch.hz)) continue;
+    const cents = centsOffKey(pitch.hz, a4);
+    const written = spellPitch(pitch, { a4, isFlat });
+    if (Math.abs(cents) < IN_TUNE_CENTS || written === undefined) continue;
+    rounded.set(pitch.hz, { hz: pitch.hz, written, cents });
   }
   return [...rounded.values()];
 }
