@@ -95,18 +95,18 @@ test('the computer keys play as soon as the tool opens, a picked note takes a ne
 
   await page.keyboard.press('a', { delay: HOLD_MILLISECONDS });
   await tool.getByRole('button', { name: 'Make blocks' }).click();
-  // The keyboard block holds one of each pitch already, so a second one is the recorded note's.
+  // The keyboard block's own pitches are named do to sol. The tool writes the recorded note with a letter.
   const pitches = (words: string) =>
     workspace(page).getByRole('treeitem', { name: new RegExp(`^pitch ${words}`) });
-  await expect(pitches('do 4')).toHaveCount(2);
+  await expect(pitches('C 4')).toHaveCount(1);
   const count = await workspaceBlocks(page).count();
   await recorded.getByRole('button', { name: 'do 4, play new keys for note 1' }).click();
   await page.keyboard.press('d', { delay: HOLD_MILLISECONDS });
   await expect(recorded).toContainText('mi 4');
   await tool.getByRole('button', { name: 'Update blocks' }).click();
 
-  await expect(pitches('mi 4')).toHaveCount(2);
-  await expect(pitches('do 4')).toHaveCount(1);
+  await expect(pitches('E 4')).toHaveCount(1);
+  await expect(pitches('C 4')).toHaveCount(0);
   await expect(workspaceBlocks(page)).toHaveCount(count);
 });
 
