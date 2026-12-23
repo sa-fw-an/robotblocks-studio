@@ -1,8 +1,17 @@
-import { expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { EditStep } from '@rbs/plugin-api';
 import { replaceStacksStep } from '../code-step';
 import type { ReadBlock, ReadStack } from '../read-block';
 import { makeProject } from './make-project';
+
+// New ids get no random letters here, so the tests know them.
+beforeEach(() => {
+  vi.spyOn(crypto, 'getRandomValues').mockReturnValue(new Uint8Array());
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 const OLD = makeProject({ code1: { name: 'turtle.clear' }, b2: { name: 'turtle.pen-up' } }, [
   'code1',
