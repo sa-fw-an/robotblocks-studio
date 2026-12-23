@@ -33,3 +33,13 @@ test('the server trusts a proxy only when TRUST_PROXY is yes', () => {
   expect(readConfig({}).trustsProxy).toBe(false);
   expect(readConfig({ TRUST_PROXY: 'yes' }).trustsProxy).toBe(true);
 });
+
+test('a PUBLIC or TRUST_PROXY that is not yes stops the server, so a typo is never missed', () => {
+  expect(() => readConfig({ PUBLIC: 'true' })).toThrow('PUBLIC must be yes');
+  expect(() => readConfig({ TRUST_PROXY: 'on' })).toThrow('TRUST_PROXY must be yes');
+});
+
+test('an ALLOWED_ORIGINS that is not a page address stops the server', () => {
+  expect(() => readConfig({ ALLOWED_ORIGINS: '*' })).toThrow('ALLOWED_ORIGINS');
+  expect(() => readConfig({ ALLOWED_ORIGINS: 'https://app.test/' })).toThrow('ALLOWED_ORIGINS');
+});
