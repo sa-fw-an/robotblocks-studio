@@ -103,7 +103,11 @@ test('put add keeps the old stacks and puts the new one to their right', async (
 
   const kinds = applied[0]?.changes.map((change) => change.kind);
   expect(kinds).not.toContain('removeStack');
-  expect(applied[0]?.changes.at(-1)).toMatchObject({ kind: 'addStack', stack: { x: 340 + 320 } });
+  expect(applied[0]?.changes.at(-1)).toMatchObject({
+    kind: 'addStack',
+    index: 2,
+    stack: { x: 340 + 320 },
+  });
 });
 
 test('put with a problem changes nothing and gives its words', async () => {
