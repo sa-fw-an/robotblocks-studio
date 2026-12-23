@@ -51,7 +51,9 @@ export default definePlugin({
   slotTypes: [instrumentSlot],
   pieces: [{ name: 'hint', space: 'status.bar', order: 450, label: 'sound.hint', view: SoundHint }],
   start(api) {
-    const output = makeToneOutput();
+    const output = makeToneOutput((thread) =>
+      api.engine.listThreads().some(({ id }) => id === thread),
+    );
     api.time.provideClock(output);
     const sound = makeSoundService(api.time, api.engine, output);
     addBuiltInInstruments(sound);
