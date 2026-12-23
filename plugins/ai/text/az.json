@@ -124,7 +124,6 @@
     "put": "Layihəmə qoy",
     "starters": "Tez başlanğıclar",
     "note": "Soruşun qoyduğu hər şey bir addımdır. Geri al onu geri qaytarır.",
-    "privacy": "Sözlərin və layihən bir süni intellekt şirkətinə göndərilir. Adını və ya şəxsi heç nə yazma.",
     "save": "Söhbəti yadda saxla",
     "showBlocks": "Bu blokları iş sahəsində göstər",
     "learnMore": "Ətraflı",
@@ -132,6 +131,12 @@
     "stopped": "Bu cavabı dayandırdın.",
     "tryAgain": "Yenidən cəhd et",
     "edit": "Mesajı düzəlt"
+  },
+  "notice": {
+    "title": "Soruşmazdan əvvəl",
+    "words": "Sözlərin və layihən bir süni intellekt şirkətinə göndərilir. Adını və ya şəxsi heç nə yazma.",
+    "ok": "OK",
+    "close": "Bağla"
   },
   "put": {
     "where": "Hara qoyulsun?",

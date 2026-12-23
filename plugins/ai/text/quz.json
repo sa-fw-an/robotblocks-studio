@@ -121,7 +121,6 @@
     "put": "Proyectoyman churay",
     "starters": "Utqaylla qallarinakuna",
     "note": "Tapuy churasqan llapanqa huk puriylla. Paskayqa kutichinmi.",
-    "privacy": "Rimasqaykikuna proyectoykipas huk IA empresaman rin. Ama sutiykita nitaq pakasqa imatapas qillqaychu.",
     "save": "Rimanakuyta waqaychay",
     "showBlocks": "Kay bloquekunata llamkana pampapi rikuchiy",
     "learnMore": "Aswanta yachay",
@@ -129,6 +128,12 @@
     "stopped": "Kay kutichiyta sayachinki.",
     "tryAgain": "Yapa kallpachakuy",
     "edit": "Willayta allinchay"
+  },
+  "notice": {
+    "title": "Manaraq tapukuchkaspa",
+    "words": "Rimasqaykikuna proyectoykipas huk IA empresaman rin. Ama sutiykita nitaq pakasqa imatapas qillqaychu.",
+    "ok": "Allinmi",
+    "close": "wisq’ay"
   },
   "put": {
     "where": "Maymantaq rinan?",
