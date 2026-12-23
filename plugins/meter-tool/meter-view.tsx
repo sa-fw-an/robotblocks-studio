@@ -37,6 +37,8 @@ type BoxProps = { label: string; value: number; most?: number; change: (value: n
 
 // Any whole number from 1, as `set-meter` allows; the beats box stops at its most.
 function WholeNumberBox({ label, value, most, change }: BoxProps): ReactNode {
+  // The words being typed, kept until the box is left, so it can be emptied for a new number.
+  const [typedText, setTypedText] = useState<string | undefined>(undefined);
   return (
     <input
       type="number"
@@ -44,10 +46,14 @@ function WholeNumberBox({ label, value, most, change }: BoxProps): ReactNode {
       min={1}
       max={most}
       aria-label={label}
-      value={value}
+      value={typedText ?? value}
       onChange={(event) => {
+        setTypedText(event.target.value);
         const typed = Number(event.target.value);
         if (Number.isInteger(typed) && typed >= 1) change(typed);
+      }}
+      onBlur={() => {
+        setTypedText(undefined);
       }}
     />
   );

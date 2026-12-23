@@ -6,13 +6,7 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import type {
-  Hairpin,
-  ImportedNote,
-  ImportSongService,
-  SongChange,
-  WrittenPitch,
-} from '../import-song/services';
+import type { Hairpin, ImportSongService, SongBar, WrittenPitch } from '../import-song/services';
 import { readKey, readTranspose } from './concert-pitch';
 import { dynamicsVolume, wedgeHairpin } from './note-marks';
 import type { TimedMark } from './note-marks';
@@ -29,6 +23,7 @@ export type ReaderTools = Pick<
   | 'drumOfKeyAt'
   | 'instrumentOf'
   | 'playOrder'
+  | 'timeBars'
   | 'graceLengths'
   | 'volumeOf'
 >;
@@ -42,9 +37,6 @@ type WaitingGraces = {
   isSlashed: boolean;
   graces: { sounds: NoteSound[]; written: Fraction | undefined }[];
 };
-
-/** One measure of a part: its notes and changes, timed from the measure's start, and how far its music reaches. */
-export type MeasureMusic = { notes: ImportedNote[]; changes: SongChange[]; length: Fraction };
 
 /** A part while its measures are read: what holds now, and where the measure being read has got to. */
 export type PartReading = {
@@ -68,7 +60,7 @@ export type PartReading = {
   // The hairpin the measure starts under, and the wedges of the measure being read.
   hairpin: Hairpin | undefined;
   hairpinMarks: TimedMark<Hairpin | undefined>[];
-  music: MeasureMusic;
+  music: SongBar;
 };
 
 const QUARTERS_PER_WHOLE = 4;

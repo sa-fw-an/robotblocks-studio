@@ -19,7 +19,7 @@ It imports nothing from the other layers.
 | `memory.ts` | thread memory and shared memory for a run |
 | `project.ts`, `edit-steps.ts` | the project's data shape, and the edit steps that change it |
 | `clear-project.ts` | `clearProjectChanges`: the changes that take away every stack and block, for a step that puts new ones in their place |
-| `project-links.ts` | `listChain` and `findParentLink`: read how a project's blocks hang together |
+| `project-links.ts` | `listChain`, `listBlocksFrom` and `findParentLink`: read how a project's blocks hang together |
 | `run-hooks.ts` | functions the engine calls at moments of a run |
 | `tools.ts`, `pickers.ts`, `settings.ts`, `exporters.ts`, `files.ts` | what a plugin can add to the app. A tool may also name a `description`, a `group` from a plugin's `toolGroups`, a tile `color`, and `opensDocked`. A choice setting may add `moreChoices`, choices worked out from the project as it is now, like names made in it; `choicesNow` gives the fixed choices, then those. A text setting may give `pickFrom`, the values Settings offers in a dropdown, each with its words. An exporter may give `fileName`, its file's name without the extension; without one the file is named after the project title |
 | `tool-recipe.tsx` | the tool recipe's parts: `ToolActions` (the action bar, one main action first), `ToolMoreMenu` (the ⋯ menu), `ToolChoices` (chips) and `ToolStatusLine` (the status line) |

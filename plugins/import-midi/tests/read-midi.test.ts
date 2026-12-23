@@ -27,6 +27,7 @@ test('a format 0 file gives its one track, with ticks counted from the start', (
     [
       { kind: 'note', tick: 0, channel: 0, key: 60, velocity: 100 },
       { kind: 'note', tick: QUARTER, channel: 0, key: 60, velocity: 0 },
+      { kind: 'end', tick: QUARTER },
     ],
   ]);
 });
@@ -37,7 +38,10 @@ test('a format 1 file gives each of its tracks', () => {
   );
 
   expect(file.tracks).toHaveLength(2);
-  expect(file.tracks[0]).toEqual([{ kind: 'tempo', tick: 0, microsecondsPerQuarter: 500_000 }]);
+  expect(file.tracks[0]).toEqual([
+    { kind: 'tempo', tick: 0, microsecondsPerQuarter: 500_000 },
+    { kind: 'end', tick: 0 },
+  ]);
 });
 
 test('an event without a status byte repeats the last one (running status)', () => {
@@ -71,13 +75,15 @@ test('the tempo, meter, key and track name are read from their meta events', () 
     { kind: 'tempo', tick: 0, microsecondsPerQuarter: 600_000 },
     { kind: 'meter', tick: 0, numerator: 6, denominator: 8 },
     { kind: 'key', tick: 0, sharps: -3, isMinor: true },
+    { kind: 'end', tick: 0 },
   ]);
 });
 
 test('controllers and pitch bend are read past and left out', () => {
   const events = [0, 0xb0, 7, 100, 0, 0xe0, 0, 64, ...noteOn(0, 60)];
 
-  expect(readFile(midiFile(0, [events])).tracks[0]).toHaveLength(1);
+  const kinds = readFile(midiFile(0, [events])).tracks[0]?.map((event) => event.kind);
+  expect(kinds).toEqual(['note', 'end']);
 });
 
 test('a file that is not MIDI says so', () => {

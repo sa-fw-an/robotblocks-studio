@@ -33,6 +33,8 @@ export type StagePicture = {
   costumes: Map<string, StageCostume>;
   // The picture each sprite shows and the run time it first showed, by sprite id, so an animated GIF starts at its first frame.
   pictureStarts: Map<string, { image: string; shownAt: number }>;
+  // The pictures each sprite was painted with, by sprite id: the last one that loaded, then those still loading.
+  paintedImages: Map<string, string[]>;
   // The newest effect on each sprite, by sprite id. Only Play and taking the sprite off end it.
   effects: Map<string, StageStartedEffect>;
   // Goes up whenever every drawing must be painted again, not just the newest: a clear, a scroll or Play.
@@ -53,6 +55,7 @@ export function makePicture(): StagePicture {
     sprites: new Map(),
     costumes: new Map(),
     pictureStarts: new Map(),
+    paintedImages: new Map(),
     effects: new Map(),
     repaintCount: 0,
     backdropCount: 0,
@@ -219,11 +222,13 @@ export function dressedSprites(picture: StagePicture): DressedSprite[] {
   );
 }
 
-/** Every picture a sprite has now: its own, and the costume it wears. */
+/** Every picture a sprite has now: its own, the costume it wears, and those it was painted with. */
 export function spriteImages(picture: StagePicture): Set<string> {
   const images = new Set<string>();
   for (const sprite of picture.sprites.values()) images.add(sprite.image);
   for (const costume of picture.costumes.values()) images.add(costume.image);
+  for (const painted of picture.paintedImages.values())
+    for (const image of painted) images.add(image);
   return images;
 }
 
@@ -232,6 +237,7 @@ export function resetPicture(picture: StagePicture, isKeepingDrawing: boolean): 
   picture.sprites.clear();
   picture.costumes.clear();
   picture.pictureStarts.clear();
+  picture.paintedImages.clear();
   picture.effects.clear();
   picture.growing.clear();
   if (!isKeepingDrawing) {

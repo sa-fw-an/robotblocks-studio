@@ -1,6 +1,6 @@
-import { addFractions, compareFractions, makeFraction } from '@rbs/plugin-api';
+import { compareFractions, makeFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import type { ImportedPart, ImportedSong, SongChange, SongsRead } from '../import-song/services';
+import type { ImportedSong, SongBar, SongChange, SongsRead } from '../import-song/services';
 import { barRepeats } from './bar-repeats';
 import { readPartMusic } from './part-music';
 import type { PartMusic } from './part-music';
@@ -27,22 +27,12 @@ function measureLengths(parts: readonly PartMusic[]): Fraction[] {
   return lengths;
 }
 
-/** Each part's notes and changes, the measures in played order, timed from the start of the song. */
-function timePart(music: PartMusic, order: readonly number[], lengths: readonly Fraction[]) {
-  const notes: ImportedPart['notes'] = [];
-  const changes: SongChange[] = [];
-  let measureStart = NO_TIME;
-  for (const index of order) {
+// The part's measures at the song's lengths, with an empty one where the part has none.
+function fullMeasures(music: PartMusic, lengths: readonly Fraction[]): SongBar[] {
+  return lengths.map((length, index) => {
     const measure = music.measures[index];
-    for (const note of measure?.notes ?? []) {
-      notes.push({ ...note, start: addFractions(measureStart, note.start) });
-    }
-    for (const change of measure?.changes ?? []) {
-      changes.push({ ...change, at: addFractions(measureStart, change.at) });
-    }
-    measureStart = addFractions(measureStart, lengths[index] ?? NO_TIME);
-  }
-  return { notes, changes };
+    return { notes: measure?.notes ?? [], changes: measure?.changes ?? [], length };
+  });
 }
 
 // The measures play in the first part's repeat order and every part's jumps, as far as the
@@ -53,24 +43,21 @@ function scoreSong(root: Element, tools: ReaderTools): ImportedSong | undefined 
   const columns = lengths.map((_length, index) => parts.map((music) => music.part.measures[index]));
   const order = tools.playOrder(barRepeats(columns));
   if (order === undefined) return undefined;
-  const timed = parts.map((music) => ({ music, ...timePart(music, order, lengths) }));
   const startTempo: SongChange = { at: NO_TIME, kind: 'tempo', quartersPerMinute: DEFAULT_TEMPO };
+  const played = parts.map((music) => ({ bars: fullMeasures(music, lengths), order }));
+  const timed = tools.timeBars(played, [startTempo]);
   return {
-    changes: [
-      startTempo,
-      ...timed.flatMap((part) => part.changes),
-      ...pickupOf(parts, lengths[0] ?? NO_TIME),
-    ],
-    parts: timed
-      .filter((part) => part.notes.length > 0)
-      .map(({ music, notes }) => ({
+    changes: [...timed.changes, ...pickupOf(parts, lengths[0] ?? NO_TIME)],
+    parts: parts
+      .map((music, index) => ({
         name: music.part.info.name,
         instrument: music.isDrums
           ? ''
           : tools.instrumentOf(music.part.info.program ?? DEFAULT_PROGRAM),
         isDrums: music.isDrums,
-        notes,
-      })),
+        notes: timed.notes[index] ?? [],
+      }))
+      .filter((part) => part.notes.length > 0),
   };
 }
 

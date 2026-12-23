@@ -23,7 +23,6 @@ export type Picture = {
   resize: (width: number, height: number) => void;
   // Tells the picture how long the last frame took, so a slow computer gets a lighter film.
   judge: (frameMs: number) => void;
-  dispose: () => void;
 };
 
 // The steps from the 3D scene to the finished picture: draw it, add the glare, then fit its light to the screen.
@@ -40,11 +39,10 @@ function makeComposer(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera:
     GLARE.radius,
     GLARE.from,
   );
-  const output = new OutputPass();
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(glare);
-  composer.addPass(output);
-  return { composer, glare, output };
+  composer.addPass(new OutputPass());
+  return { composer, glare };
 }
 
 /** Makes the picture of `scene` seen by `camera`. */
@@ -53,7 +51,7 @@ export function makePicture(
   scene: THREE.Scene,
   camera: THREE.Camera,
 ): Picture {
-  const { composer, glare, output } = makeComposer(renderer, scene, camera);
+  const { composer, glare } = makeComposer(renderer, scene, camera);
   const frames: number[] = [];
   let total = 0;
   let isJudged = false;
@@ -81,11 +79,6 @@ export function makePicture(
       renderer.shadowMap.autoUpdate = !isVerySlow;
       renderer.setPixelRatio(isVerySlow ? FEWEST_PIXELS : 1);
       composer.setPixelRatio(renderer.getPixelRatio());
-    },
-    dispose() {
-      glare.dispose();
-      output.dispose();
-      composer.dispose();
     },
   };
 }

@@ -27,7 +27,7 @@ export function stepNotes(notes: readonly ImportedNote[], perWholeNote: number):
 
 // Every step where something starts or ends.
 function findEdges(notes: readonly StepNote[], changeSteps: readonly number[]) {
-  const end = Math.max(0, ...notes.map((note) => note.end));
+  const end = notes.reduce((latest, note) => Math.max(latest, note.end), 0);
   const edges = new Set([0, end]);
   for (const note of notes) {
     edges.add(note.start);

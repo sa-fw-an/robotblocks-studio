@@ -70,14 +70,13 @@ const ABC_READER: SongReader = {
         }
       : { problem: 'noTune' },
   findText: (key) => `the ABC reader says ${key}`,
-  announce: () => undefined,
 };
 
 // Import Music's stand-in keeps each song added, so a test can see it.
 function importSongKeeping(addedSongs: ImportedSong[]): PluginContents {
   const service: Pick<ImportSongService, 'listReaders' | 'addSong'> = {
     listReaders: () => [ABC_READER],
-    addSong: (song) => addedSongs.push(song),
+    addSong: (song) => addedSongs.push(song) > 0,
   };
   return {
     start: (api) => {

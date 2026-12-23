@@ -27,7 +27,7 @@ function valueNoise(x: number, y: number): number {
 }
 
 /** Several layers of noise, each finer and fainter: soft natural shapes, about 0 to 1. */
-export function fbm(x: number, y: number, layers = 5): number {
+export function fbm(x: number, y: number, layers: number): number {
   let sum = 0;
   let strength = 0.5;
   let scale = 1;
@@ -39,13 +39,15 @@ export function fbm(x: number, y: number, layers = 5): number {
   return sum;
 }
 
+const RIDGE_LAYERS = 6;
+
 /** Sharp ridges with crisp crests, like a mountain range, about 0 to 1. */
-export function ridged(x: number, y: number, layers = 6): number {
+export function ridged(x: number, y: number): number {
   let sum = 0;
   let strength = 0.55;
   let scale = 1;
   let weight = 1;
-  for (let i = 0; i < layers; i++) {
+  for (let i = 0; i < RIDGE_LAYERS; i++) {
     let ridge = 1 - Math.abs(valueNoise(x * scale, y * scale) * 2 - 1);
     ridge *= ridge * weight;
     weight = Math.min(1, ridge * 2);
