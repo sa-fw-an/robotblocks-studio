@@ -10,7 +10,7 @@ It may import every layer below it.
 |---|---|
 | `src/window/` | the main window: toolbar, run buttons, rail and side panel, stage window, tray, project menu, Settings, dialogs and addresses |
 | `src/start/` | the intro and Home |
-| `src/editor/` | the block editor: workspace, palettes, drag and drop, selection, trash, and the block and workspace menus (with the items plugins add to a block's menu) |
+| `src/editor/` | the block editor: workspace, palettes, drag and drop, selection and its bar, trash, and the block and workspace menus (with the items plugins add to a block's menu) |
 | `src/pickers/` | the base's slot pickers: number pad, fraction wheel, lists, names and files |
 | `src/tools/` | tool windows that plugins open |
 | `src/plugins-screen/` | Settings' Blocks and tools page, and the preset picker on a first visit |

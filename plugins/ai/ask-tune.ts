@@ -5,7 +5,14 @@ import type { ChatCap, ChatReply } from './chat-history';
 
 /** One message of Ask's Tune maker chat. The AI's holds the tune it made, in ABC notation, and
  * whether it is in the project now. */
-export type TuneMessage = { role: 'learner' | 'ai'; text: string; abc?: string; isPut?: boolean };
+export type TuneMessage = {
+  role: 'learner' | 'ai';
+  text: string;
+  abc?: string;
+  isPut?: boolean;
+  // The learner asked for something other than a tune, which the Builder can do: the app offers to switch.
+  needsBuilder?: boolean;
+};
 
 // The server takes 12 messages; a tune is a few thousand characters at most.
 const CHAT_CAP: ChatCap = { mostMessages: 10, mostCharacters: 16_000 };
@@ -28,6 +35,8 @@ export async function askTune(
   const result = await askAi(api, '/ai/tune', { messages: sent }, stop);
   if ('words' in result) return result;
   const { abc, answer } = result.answer;
+  if (result.answer.needsBuilder === true && typeof answer === 'string')
+    return { message: { role: 'ai', text: answer, needsBuilder: true } };
   if (typeof abc !== 'string') return badAnswer(api);
   const text = typeof answer === 'string' && answer !== '' ? answer : api.text.find('tune.made');
   return { message: { role: 'ai', text, abc } };

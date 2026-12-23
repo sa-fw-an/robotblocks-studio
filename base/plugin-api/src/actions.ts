@@ -1,0 +1,12 @@
+/** Something one press in the app does, like opening a tool or saving a picture: its name for `run`, and its words. */
+export type AppAction = { name: string; words: string };
+
+/** What a press in the app can do, for a plugin that does things for the user when asked. */
+export type ActionsApi = {
+  /** Every action the app has now, from every plugin that is on: opening each tool, each exporter, and the buttons of the window and the project menu. */
+  list(): readonly AppAction[];
+  /** Does one, as its button would. Gives false when there is no such action, or its button can't be pressed now. */
+  run(name: string): Promise<boolean>;
+  /** Gives the open project this title, as typing one in the title box does. */
+  rename(title: string): Promise<void>;
+};

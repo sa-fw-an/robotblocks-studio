@@ -2,13 +2,14 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
+import { AskButton } from './ask-button';
+import type { AiCheck } from './use-ai-check';
 import { askTune } from '../ask-tune';
 import type { TuneMessage } from '../ask-tune';
 import { addTune } from '../tune-song';
 import { ChatWindow, sendingStarters } from './chat-window';
 import type { ChatWords } from './chat-window';
 import { MadeCard } from './made-card';
-import type { AiCheck } from './use-ai-check';
 import type { useChat } from './use-chat';
 import { useTunePlayer } from './use-tune-player';
 
@@ -18,6 +19,7 @@ type TuneChatProps = {
   api: PluginApi;
   check: AiCheck;
   chat: ReturnType<typeof useChat<TuneMessage>>;
+  sendToBuilder: (text: string) => void;
 };
 
 type TuneCardProps = {
@@ -26,6 +28,7 @@ type TuneCardProps = {
   player: ReturnType<typeof useTunePlayer>;
   onPut: (abc: string) => void;
   onProblem: (words: string) => void;
+  onAskBuilder: () => void;
 };
 
 // Plays the tune before it is in the project; pressed again, it stops.
@@ -34,7 +37,7 @@ function PlayButton({
   abc,
   player,
   onProblem,
-}: Omit<TuneCardProps, 'message' | 'onPut'> & { abc: string }) {
+}: Pick<TuneCardProps, 'api' | 'player' | 'onProblem'> & { abc: string }) {
   if (!player.canPlay) return null;
   const isPlaying = player.playing === abc;
   return (
@@ -54,8 +57,11 @@ function PlayButton({
 }
 
 // A tune is always added beside the blocks, as new Start stacks, so it never asks where.
-function TuneCard({ api, message, player, onPut, onProblem }: TuneCardProps): ReactNode {
+function TuneCard(props: TuneCardProps): ReactNode {
+  const { api, message, player, onPut, onProblem } = props;
   const { abc } = message;
+  if (message.needsBuilder === true)
+    return <AskButton words={api.text.find('builder.letIt')} onAsk={props.onAskBuilder} />;
   if (abc === undefined) return null;
   return (
     <MadeCard
@@ -82,7 +88,7 @@ function tuneWords(api: PluginApi): ChatWords {
 }
 
 /** Ask's Tune maker: a chat that makes a tune in ABC notation from each wish, like "slower", to add as blocks. */
-export function TuneChat({ api, check, chat }: TuneChatProps): ReactNode {
+export function TuneChat({ api, check, chat, sendToBuilder }: TuneChatProps): ReactNode {
   // What adding a tune said, until the next message is sent.
   const [said, setSaid] = useState<string>();
   const player = useTunePlayer(api);
@@ -110,6 +116,9 @@ export function TuneChat({ api, check, chat }: TuneChatProps): ReactNode {
           message={message}
           player={player}
           onProblem={setSaid}
+          onAskBuilder={() => {
+            sendToBuilder(chat.wordsBefore(message));
+          }}
           onPut={(abc) => {
             addToProject(message, abc);
           }}

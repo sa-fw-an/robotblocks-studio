@@ -25,6 +25,8 @@ export function useAsk<Message>() {
 
   /** Asks the AI with these messages. `onAnswer` gets its reply, unless the ask is stopped or fails. */
   const start = (next: OpenAsk<Message>, sent: Message[], onAnswer: (reply: Message) => void) => {
+    // A chat has one ask at a time, so Stop always reaches the one at work.
+    stopper.current?.abort();
     const stopping = new AbortController();
     stopper.current = stopping;
     setOpen(next);

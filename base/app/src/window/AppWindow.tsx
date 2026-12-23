@@ -35,6 +35,7 @@ import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
 import { WindowRoot } from './WindowCover';
 import { WindowMiddle } from './WindowMiddle';
+import { makeAppActions } from './app-actions';
 import type { AppWindowProps } from './app-window-props';
 import '../dropdown.css';
 import './window.css';
@@ -79,6 +80,7 @@ function useWindowSetup(partsRef: RefObject<HTMLDivElement | null>, props: AppWi
     props.keepWindowParts({
       openProject: files.openProject,
       blocksPicture: props.blocksPicture,
+      actions: makeAppActions(props),
     });
   });
   useWindowKeys(partsRef, {

@@ -1,5 +1,6 @@
 import { tuneProblem } from './abc-check.ts';
 import type { AiTool } from './ai-route.ts';
+import { BUILDER_MARK } from './build-rules.ts';
 import { newestTurns, readChat } from './chat-messages.ts';
 import type { ChatLimits } from './chat-messages.ts';
 import { CHILD_SAFE_RULES } from './child-safe.ts';
@@ -26,7 +27,7 @@ Use single notes only: no chords, no lyrics, and no chord names in quotes. One v
 Write a sharp as ^ before the note (^F) and a flat as _ before it (_B), never # or b.
 When the learner asks for a change, like "slower" or "add a second part", change your last tune and write all of it again.
 When the learner names a song, like a nursery rhyme, a folk song or a national anthem, write that song's real melody as well as you remember it, with its real title. Never swap a named song for a different tune.
-Only if the wish is not about music at all, write a short happy tune in C instead.`;
+If the learner wants something other than a tune, like clearing the workspace, playing the project, a drawing, or a change to their blocks, write no tune: say in one short sentence that you only make tunes and the Builder can do that, then end with ${BUILDER_MARK} on its own line.`;
 
 /** The ABC tune in a model's words, from its first `X:` line, with code fences left out, and the
  * words before it; or what is wrong with it, in words for the model. The app reads it again with its own reader. */
@@ -53,6 +54,10 @@ export const tuneTool: AiTool = {
     };
   },
   toReply(text) {
+    if (text.includes(BUILDER_MARK)) {
+      const answer = withoutLinks(text.replace(BUILDER_MARK, ''));
+      return { status: 200, body: { answer, needsBuilder: true } };
+    }
     const found = findTune(text);
     return 'problem' in found ? found : { status: 200, body: found };
   },
