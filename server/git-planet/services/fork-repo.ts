@@ -34,8 +34,8 @@ export async function forkRepo(originalRepo: string, projectName: string): Promi
   const save = await host.getFile(originalRepo, 'projectData.json');
   const originalMeta = await getRepoJson(host, originalRepo, 'metaData.json');
   const meta = makeForkMeta(host.repoUrl(originalRepo), originalMeta, projectName);
-  const repoName = `fork-${shortName(originalRepo)}-${randomUUID()}`;
-  await host.createRepo(repoName, `Fork of ${originalRepo}`);
+  const newName = `fork-${shortName(originalRepo)}-${randomUUID()}`;
+  const { name: repoName } = await host.createRepo(newName, `Fork of ${originalRepo}`);
   // The save goes over as it is: each time it is opened and packed again is one more copy in memory.
   const files = {
     'projectData.json': save.base64,

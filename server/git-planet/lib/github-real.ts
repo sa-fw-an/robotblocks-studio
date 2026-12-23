@@ -3,7 +3,7 @@ import { fieldOf } from '../../json.ts';
 import { config } from '../config/git-config.ts';
 import { getInstallationToken } from '../services/get-token.ts';
 import type { FileToPut, GitHost, RepoFile } from './git-host.ts';
-import { PAGE_SIZE, readPages } from './github-limits.ts';
+import { PAGE_SIZE, fitDescription, fitName, fitTopics, readPages } from './github-limits.ts';
 import { httpError } from './http-error.ts';
 import { getAuthenticatedOctokit } from './octokit.ts';
 import { gitEnvironment } from './run-git.ts';
@@ -109,12 +109,13 @@ export const githubReal: GitHost = {
     const octokit = await getAuthenticatedOctokit();
     const { data } = await octokit.request('POST /orgs/{org}/repos', {
       org: config.org,
-      name,
-      description,
+      name: fitName(name),
+      description: fitDescription(description),
       private: false,
-      has_issues: true,
-      has_projects: true,
-      has_wiki: true,
+      // Planet uses none of these, and strangers could write there with nobody looking.
+      has_issues: false,
+      has_projects: false,
+      has_wiki: false,
       headers: API_VERSION,
     });
     return { name: data.name, htmlUrl: data.html_url };
@@ -132,7 +133,7 @@ export const githubReal: GitHost = {
     await octokit.request('PUT /repos/{owner}/{repo}/topics', {
       owner: config.org,
       repo,
-      names,
+      names: fitTopics(names),
       headers: API_VERSION,
     });
   },
@@ -235,7 +236,14 @@ export const githubReal: GitHost = {
   },
   async createIssue(repo, { title, body, labels }) {
     const octokit = await getAuthenticatedOctokit();
-    await octokit.rest.issues.create({ owner: config.org, repo, title, body, labels });
+    await octokit.rest.issues.create({
+      owner: config.org,
+      repo,
+      title,
+      // With an invisible space after it, an @name in a stranger's words calls nobody.
+      body: body.replaceAll('@', '@\u200b'),
+      labels,
+    });
   },
   repoUrl(repo) {
     return `https://github.com/${config.org}/${repo}`;
