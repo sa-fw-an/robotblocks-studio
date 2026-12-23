@@ -7,6 +7,7 @@
     "tapToTurnOn": "Səsi yandırmaq üçün toxun",
     "pausedByDevice": "Səs dayandırıldı. Yenidən yandırmaq üçün toxun."
   },
+  "notLoaded": "Bəzi səsləri yükləmək olmadı.",
   "picker": {
     "label": "Musiqi aləti",
     "families": "Musiqi alətinin növü",

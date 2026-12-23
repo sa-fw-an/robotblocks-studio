@@ -58,19 +58,30 @@ function loadOne(state: SoundState, instrument: string): Promise<boolean> {
   const files = filesOf(source).map((url) =>
     state.output.loadSample(url).then((seconds) => state.recordingSeconds.set(url, seconds)),
   );
-  return Promise.all(files).then(
-    () => {
-      state.loaded.set(instrument, source);
-      return true;
-    },
-    () => {
-      state.loaded.set(instrument, FALLBACK);
-      return false;
-    },
+  const loading = Promise.all(files).then(
+    () => true,
+    () => false,
   );
+  return loading.then((isLoaded) => {
+    // A sample changed while its files loaded, so what it plays now loads instead.
+    if (state.registered.get(instrument) !== source) return loadOne(state, instrument);
+    state.loaded.set(instrument, isLoaded ? source : FALLBACK);
+    if (!isLoaded) state.failed.add(instrument);
+    return isLoaded;
+  });
+}
+
+// So the next Play or preview tries a failed file again. Notes until then play the fallback.
+function forgetFailed(state: SoundState, instruments: readonly string[]): void {
+  for (const instrument of instruments) {
+    if (!state.failed.delete(instrument)) continue;
+    state.loaded.delete(instrument);
+    state.loading.delete(instrument);
+  }
 }
 
 function load(state: SoundState, instruments: readonly string[]): Promise<LoadReport> {
+  forgetFailed(state, instruments);
   const notLoaded = [...new Set(instruments)].filter((instrument) => !state.loaded.has(instrument));
   const loads = notLoaded.map((instrument) => {
     const pending = state.loading.get(instrument) ?? loadOne(state, instrument);
@@ -143,7 +154,8 @@ const LONGEST_HOLD_SECONDS = 30;
 const FIRST_PRESS_SECONDS = 0.5;
 
 function hold(state: SoundState, note: Untimed<Omit<NoteBooking, 'length'>>): void {
-  const length = state.loaded.has(note.instrument) ? LONGEST_HOLD_SECONDS : FIRST_PRESS_SECONDS;
+  const isReady = state.loaded.has(note.instrument) && !state.failed.has(note.instrument);
+  const length = isReady ? LONGEST_HOLD_SECONDS : FIRST_PRESS_SECONDS;
   preview(state, note.instrument, (source) => ({ ...note, length, ...asNote(source, note.hz) }));
 }
 

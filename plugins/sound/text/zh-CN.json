@@ -7,6 +7,7 @@
     "tapToTurnOn": "点一下打开声音",
     "pausedByDevice": "声音被暂停了。点一下重新打开。"
   },
+  "notLoaded": "有些声音没能载入。",
   "picker": {
     "label": "乐器",
     "families": "乐器种类",

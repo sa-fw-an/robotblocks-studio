@@ -7,6 +7,7 @@
     "tapToTurnOn": "Sesi açmak için dokun",
     "pausedByDevice": "Ses duraklatıldı. Yeniden açmak için dokun."
   },
+  "notLoaded": "Bazı sesler yüklenemedi.",
   "picker": {
     "label": "Enstrüman",
     "families": "Enstrüman türü",
