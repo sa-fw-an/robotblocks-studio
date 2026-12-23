@@ -94,6 +94,12 @@ test('the header names the voice, its clef and the key, and % in a title cannot 
   ]);
 });
 
+test('a backslash in a title cannot start an ABC accent', () => {
+  const text = writeAbc({ ...scoreOf({}), title: "caf\\'e" }, meterNumbers);
+
+  expect(text).toContain("T:caf＼'e");
+});
+
 const GONG: ScoreDrum = {
   instrument: 'drums.gong',
   name: 'gong',
