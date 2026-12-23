@@ -1,7 +1,7 @@
 # Notice
 
 RobotBlocks Studio is free software under the GNU Affero General Public License, version 3 or later
-(AGPL-3.0-or-later, see `LICENSE`). Some of its files come from another project under the same licence. This
+(AGPL-3.0-or-later, see `LICENSE`). Some of its files come from other projects. This
 file says which ones, who made them, and what we changed.
 
 ## Example projects
@@ -154,36 +154,41 @@ used under its licence; GPL-3.0-or-later code may be combined with this AGPL-3.0
 
 ## Editing one project together
 
-Several people editing one project is adapted from **ProseMirror**'s collaborative editing, © Marijn Haverbeke
-and others, used under the MIT licence below.
+Several people editing one project in a live room is adapted from **ProseMirror**'s collaborative editing,
+© Marijn Haverbeke and others, used under the MIT licence below.
 
 | Our files | Adapted from |
 | --- | --- |
-| `plugins/rooms/room-connection.ts` | `src/collab/client/collab.js` in <https://github.com/ProseMirror/website> (commit `a16b4ec`) |
 | `base/program/src/shared-steps.ts` | `src/collab.ts` in <https://github.com/ProseMirror/prosemirror-collab> (commit `7736c6c`) |
+| `plugins/rooms/room-connection.ts` | `src/collab/client/collab.js` in <https://github.com/ProseMirror/website> (commit `a16b4ec`) |
+| `server/rooms/step-history.ts`, `server/rooms/steps.ts` | `src/collab/server/instance.js` in the same website repo (the numbered steps, the version check and the capped history) |
 
-**Changes:** it works on this app's edit steps and project instead of a text document, and drops a waiting step
-that no longer fits.
+**Changes:** rewritten in TypeScript in this app's style, for this app's edit steps and project instead of a text
+document. The app drops a waiting step that no longer fits. The server never applies or understands a step, answers
+a retry, and drops old steps only once a snapshot holds them. The document schema, comments, saving to disk,
+counting users by address and long polling were left out.
 
-> Copyright (C) 2015-2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
->
-> Permission is hereby granted, free of charge, to any person obtaining a copy
-> of this software and associated documentation files (the "Software"), to deal
-> in the Software without restriction, including without limitation the rights
-> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-> copies of the Software, and to permit persons to whom the Software is
-> furnished to do so, subject to the following conditions:
->
-> The above copyright notice and this permission notice shall be included in
-> all copies or substantial portions of the Software.
->
-> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-> THE SOFTWARE.
+```text
+Copyright (C) 2015-2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
 
 ## The intro's title font
 

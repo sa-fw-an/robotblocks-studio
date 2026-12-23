@@ -2,9 +2,10 @@ import type { Server } from 'node:http';
 import { request as sendRequest } from 'node:http';
 import { connect } from 'node:net';
 import type { AddressInfo } from 'node:net';
+import express from 'express';
 import { afterEach, expect, test } from 'vitest';
 import { readConfig } from '../config.ts';
-import type { Feature } from '../routes.ts';
+import type { Feature, RouterFeature } from '../routes.ts';
 import { makeServer } from '../start-server.ts';
 
 const ECHO: Feature = {
@@ -37,7 +38,10 @@ afterEach(() => {
 });
 
 // Port 0 asks the system for any free port, so tests never clash.
-async function startOnFreePort(environment: Record<string, string>, features: Feature[]) {
+async function startOnFreePort(
+  environment: Record<string, string>,
+  features: (Feature | RouterFeature)[],
+) {
   const server = makeServer(readConfig(environment), features);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   running.push(server);
@@ -179,6 +183,24 @@ test('a body with no length gets 413 as soon as it passes 5 MB, without waiting 
   const { port } = await startOnFreePort({ ECHO_ON: 'yes' }, [ECHO]);
 
   expect(await statusForUnfinishedBody(port, JSON_TYPE, OVER_THE_LIMIT)).toBe(413);
+});
+
+test('a body too big for the limit of a router feature gets 413', async () => {
+  const small: RouterFeature = {
+    name: 'small',
+    path: '/small',
+    makeRouter: () => express.Router().use(express.json({ limit: 10 })),
+  };
+  const { address } = await startOnFreePort({}, [small]);
+
+  const response = await fetch(`${address}/small`, {
+    method: 'POST',
+    headers: JSON_TYPE,
+    body: '{"text":"long"}',
+  });
+
+  expect(response.status).toBe(413);
+  expect(await response.json()).toEqual({ error: 'too-big' });
 });
 
 test('a POST that is not JSON gets 403, so a form on another site cannot send it', async () => {
