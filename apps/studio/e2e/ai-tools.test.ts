@@ -89,17 +89,12 @@ test('Stop ends a slow answer and keeps the message, to edit', async ({ page }) 
   await expect(box).toBeFocused();
 });
 
-test('the Helper makes a program and puts it in the project, asking where when there are blocks', async ({
-  page,
-}) => {
+test('the Helper makes a program and puts it in the project', async ({ page }) => {
   const ask = await openAsk(page);
 
   await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Make a square');
   await ask.getByRole('button', { name: 'Send' }).click();
   await ask.getByRole('button', { name: 'Put it in my project' }).click();
-  const where = ask.getByRole('group', { name: 'Where should it go?' });
-  if ((await where.count()) > 0)
-    await where.getByRole('button', { name: 'Replace my stack' }).click();
 
   await expect(ask.getByRole('status')).toHaveText(
     'The program is in your project and playing. One undo takes it back.',

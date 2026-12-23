@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
+import { boxOf } from './pointer-page';
+import { overlaps } from './stack-boxes';
 
 // The window fills the page exactly: nothing sticks out to make the page scroll.
 function pageOverflow(page: Page) {
@@ -28,13 +30,8 @@ test.describe('phone', () => {
 
 // True when the stage card's box and the workspace's trash, Home and zoom buttons meet.
 async function cardMeetsButtons(page: Page): Promise<boolean> {
-  const card = await page.locator('.rbs-stage-card').boundingBox();
-  const buttons = await page.locator('.rbs-workspace-buttons').boundingBox();
-  if (card === null || buttons === null)
-    throw new Error('The stage card or the buttons are missing');
-  const isApartAcross = card.x + card.width <= buttons.x || buttons.x + buttons.width <= card.x;
-  const isApartDown = card.y + card.height <= buttons.y || buttons.y + buttons.height <= card.y;
-  return !isApartAcross && !isApartDown;
+  const card = await boxOf(page.locator('.rbs-stage-card'));
+  return overlaps(card, await boxOf(page.locator('.rbs-workspace-buttons')));
 }
 
 for (const viewport of [

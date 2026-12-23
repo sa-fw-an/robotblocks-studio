@@ -5,7 +5,7 @@ import { chooseFromProjectMenu } from './project-menu-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock, paletteTree } from './palette-page';
 import { bodyOf, middleOf, mouseDrag } from './pointer-page';
-import { chooseFromDropdown, languageName } from './dropdown-page';
+import { chooseLanguage } from './settings-page';
 import { readsLeftToRight } from './letter-order';
 
 // Drags "repeat 4" from the Flow palette into the workspace, so there is a stack to save.
@@ -55,12 +55,8 @@ test('right to left, a My Block shows its name readable above its blocks', async
   await addRepeat(page);
   await saveAsMyBlock(page, 'Four times');
 
-  await page.getByRole('button', { name: 'Settings' }).click();
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  await settings.getByRole('button', { name: 'General' }).click();
-  await chooseFromDropdown(settings, 'Language', languageName('ar'));
+  await chooseLanguage(page, 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await page.keyboard.press('Escape');
   await paletteTree(page).getByRole('treeitem', { name: 'كتلي' }).click();
 
   expect(await readsLeftToRight(page.locator('.rbs-my-block-name').first())).toBe(true);

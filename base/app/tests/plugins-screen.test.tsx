@@ -380,9 +380,9 @@ test('a plugin with its own settings section has a button that opens it', () => 
   expect(screen.queryByRole('button', { name: 'Poems settings' })).toBeNull();
 });
 
-test('the What you make help says what the cards do, not when they were picked', () => {
+test('the What you make help says what the cards do', () => {
   showScreen([]);
 
   const group = screen.getByRole('group', { name: 'What you make' });
-  expect(within(group).queryByText(/when you started/)).toBeNull();
+  expect(within(group).getByText(/^Which blocks and tools show first/)).toBeTruthy();
 });

@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { chooseFromDropdown } from './dropdown-page';
+import { middleOf } from './pointer-page';
 import { openSettings, openSettingsSection } from './settings-page';
 import { openTestProject } from './stage-page';
 import { workspaceBlocks } from './workspace-page';
@@ -11,15 +12,6 @@ test.use({ viewport: { width: 1800, height: 900 } });
 
 // More presses than Settings has controls, so Tab goes all the way round.
 const TAB_PRESSES = 40;
-
-type Point = { x: number; y: number };
-
-// Playwright's own hover and click refuse a covered button, so the mouse goes to its middle by hand.
-async function middleOf(part: Locator): Promise<Point> {
-  const box = await part.boundingBox();
-  if (box === null) throw new Error('This part is not on the page');
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-}
 
 function partsBehind(page: Page) {
   return [
@@ -38,6 +30,7 @@ test('the stage, the toolbar and the blocks take no hover, click or drag from be
   // The project has blocks this app doesn't know, and says so in a dialog.
   await page.getByRole('button', { name: 'OK, close' }).click();
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
+  // Playwright's own hover and click refuse a covered button, so the mouse goes to each middle by hand.
   const spots = await Promise.all(partsBehind(page).map(middleOf));
   const block = workspaceBlocks(page).first();
   const blockPlace = await block.boundingBox();

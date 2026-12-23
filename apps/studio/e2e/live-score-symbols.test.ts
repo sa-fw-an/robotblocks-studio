@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
 import { playIntoLiveScore } from './live-score-page';
+import { boxOf } from './pointer-page';
 
 // The y of each line in the clef's name cell, top to bottom: the treble staff's five, then the bass staff's.
 async function lineYs(tool: Locator): Promise<number[]> {
@@ -9,18 +10,6 @@ async function lineYs(tool: Locator): Promise<number[]> {
     found.map((line) => line.getBoundingClientRect().top),
   );
   return boxes.sort((above, below) => above - below);
-}
-
-async function boxOf(locator: Locator) {
-  const box = await locator.boundingBox();
-  if (box === null) throw new Error('Not drawn');
-  return { top: box.y, bottom: box.y + box.height, height: box.height };
-}
-
-async function sidesOf(locator: Locator) {
-  const box = await locator.boundingBox();
-  if (box === null) throw new Error('Not drawn');
-  return { left: box.x, right: box.x + box.width };
 }
 
 test('the treble clef spans its staff, from below the bottom line to above the top line', async ({
@@ -32,8 +21,8 @@ test('the treble clef spans its staff, from below the bottom line to above the t
 
   const clef = await boxOf(tool.locator('[data-clef="treble"]'));
 
-  expect(clef.top).toBeLessThan(top - space);
-  expect(clef.bottom).toBeGreaterThan(bottom + space);
+  expect(clef.y).toBeLessThan(top - space);
+  expect(clef.y + clef.height).toBeGreaterThan(bottom + space);
   expect(clef.height / space).toBeGreaterThan(6.5);
   expect(clef.height / space).toBeLessThan(7.5);
 });
@@ -54,8 +43,8 @@ test('the bass clef starts at its top line and its dots sit either side of the F
     }),
   );
 
-  expect(Math.abs(clef.top - bassTop)).toBeLessThan(space / 2);
-  expect(clef.bottom).toBeGreaterThan(fLine + 2 * space);
+  expect(Math.abs(clef.y - bassTop)).toBeLessThan(space / 2);
+  expect(clef.y + clef.height).toBeGreaterThan(fLine + 2 * space);
   expect(dots.map((dot) => Math.round(dot - fLine))).toEqual([
     Math.round(-space / 2),
     Math.round(space / 2),
@@ -93,8 +82,8 @@ test('a grand staff, separate or condensed, parts its two staves by two staff he
     const staffTall = (ys[4] ?? 0) - (ys[0] ?? 0);
     expect((ys[5] ?? 0) - (ys[4] ?? 0)).toBeCloseTo(2 * staffTall, 0);
     await expect(tool.locator('[data-staff="pitch"] .live-score-brace')).toBeVisible();
-    const tempo = await sidesOf(tool.locator('[data-staff="pitch"] .live-score-tempo'));
-    const names = await sidesOf(tool.locator('[data-staff="pitch"] .live-score-name'));
-    expect(tempo.left).toBeGreaterThanOrEqual(names.right);
+    const tempo = await boxOf(tool.locator('[data-staff="pitch"] .live-score-tempo'));
+    const names = await boxOf(tool.locator('[data-staff="pitch"] .live-score-name'));
+    expect(tempo.x).toBeGreaterThanOrEqual(names.x + names.width);
   }
 });

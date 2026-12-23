@@ -4,6 +4,7 @@ import type { ExporterDefinition, PluginContents } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { addSwim } from './test-base';
 import { showWindow } from './window-setup';
+import { catchDownloads } from './window-fakes';
 import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(() => {
@@ -35,19 +36,6 @@ async function openMenu(contents?: PluginContents) {
   const title = await screen.findByRole('button', { name: 'Untitled project, project menu' });
   fireEvent.click(title);
   return { ...shown, title, menu: screen.getByRole('dialog', { name: 'Project' }) };
-}
-
-// Downloads go through a link the browser clicks; the test keeps what would be saved.
-function catchDownloads(): string[] {
-  const names: string[] = [];
-  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
-  vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
-  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
-    this: HTMLAnchorElement,
-  ) {
-    names.push(this.download);
-  });
-  return names;
 }
 
 function listItems(menu: HTMLElement): (string | null)[] {

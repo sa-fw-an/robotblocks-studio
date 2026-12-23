@@ -2,18 +2,11 @@
 import { act, cleanup, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, onTestFinished, test } from 'vitest';
+import { settle } from '../editor-mount';
 import { makeSeaProject } from './sea-project';
 import { renderWorkspace } from './test-workspace';
 
 afterEach(cleanup);
-
-// Messages and announcements arrive a moment after the key, so tests wait for them.
-async function settle(): Promise<void> {
-  await act(async () => {
-    await Promise.resolve();
-    await Promise.resolve();
-  });
-}
 
 function focusedLabel(): string | null | undefined {
   return document.activeElement?.getAttribute('aria-label');

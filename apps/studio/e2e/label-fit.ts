@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { choosePalette, paletteRows } from './palette-page';
 
@@ -31,6 +32,7 @@ function findLabelOverflows(): string[] {
 /** Opens every palette in turn and lists the labels that don't fit, each with its palette's name. */
 export async function listPaletteOverflows(page: Page): Promise<string[]> {
   const overflows: string[] = [];
+  await expect(paletteRows(page).first()).toBeVisible();
   for (const row of await paletteRows(page).all()) {
     const palette = (await row.innerText()).trim();
     await choosePalette(page, palette);

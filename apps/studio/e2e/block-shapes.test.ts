@@ -1,10 +1,7 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
-import { openFile } from './open-project-page';
-
-const SHAPE_GALLERY = new URL('../tests/projects/shape-gallery.json', import.meta.url);
+import { openTestProject } from './stage-page';
 
 // Block sizes in whole px.
 const ARM_WIDTH = 12;
@@ -68,11 +65,7 @@ function find(blocks: Record<string, DrawnBlock>, id: string): DrawnBlock {
 
 async function openGallery(page: Page): Promise<Record<string, DrawnBlock>> {
   await openApp(page);
-  await openFile(page, {
-    name: 'shape-gallery.json',
-    mimeType: 'application/json',
-    buffer: await readFile(SHAPE_GALLERY),
-  });
+  await openTestProject(page, 'shape-gallery.json');
   await expect(page.getByText('Shape gallery')).toBeVisible();
   return readBlocks(page);
 }

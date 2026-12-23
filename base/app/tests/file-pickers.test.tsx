@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { makeEmptyProject, writeSaveFile } from '@rbs/program';
 import { startStorage } from './storage-base';
 import { showWindow } from './window-setup';
+import { makeSaveFile } from './window-fakes';
 
 afterEach(() => {
   cleanup();
@@ -43,9 +43,7 @@ class FakeFileHandle {
 }
 
 function makeProjectFile(title: string): FakeFileHandle {
-  const project = makeEmptyProject({ id: 'p_rain', title, now: '', appVersion: '0.1.0' });
-  const bytes = writeSaveFile({ projectText: JSON.stringify(project), assetFiles: new Map() });
-  return new FakeFileHandle(`${title}.rbs`, bytes);
+  return new FakeFileHandle(`${title}.rbs`, makeSaveFile(title));
 }
 
 // The browser's open and save pickers: open picks `opened`, save picks `saved`, or the user closes it.
@@ -138,7 +136,7 @@ test('Download a copy in the project menu asks for a new file even when the proj
 });
 
 test('closing the save picker is a quiet cancel: nothing is written and no problem shows', async () => {
-  const { projectStorage, program } = await showStoredProject('Song');
+  const { projectStorage, program, notifications } = await showStoredProject('Song');
   const pickers = stubPickers(makeProjectFile('Rain'), 'closed');
 
   pressKey('s');
@@ -146,7 +144,9 @@ test('closing the save picker is a quiet cancel: nothing is written and no probl
   await waitFor(() => {
     expect(pickers.showSaveFilePicker).toHaveBeenCalled();
   });
-  expect(screen.queryByRole('alertdialog')).toBeNull();
+  // The rest of the save is only promises, so it has ended by the browser's next task.
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(notifications.read()).toEqual([]);
   expect(await projectStorage.fileHandleOf(program.read().id)).toBeUndefined();
 });
 

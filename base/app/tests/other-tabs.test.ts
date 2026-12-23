@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { watchOtherTabs } from '../src/storage/other-tabs';
 import type { OtherTabs } from '../src/storage/other-tabs';
 
@@ -14,7 +14,7 @@ function openTab(warnings: string[]): OtherTabs {
   return tab;
 }
 
-// Messages between tabs arrive a little later, like events.
+// Messages between tabs arrive a little later, like events. Only for a check that none arrived, which has nothing to wait for.
 function messagesArrive(): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, 20);
@@ -28,9 +28,10 @@ test('A project opened in a second tab shows the "open in another tab" warning',
   await messagesArrive();
 
   openTab(secondWarnings).announce('p1');
-  await messagesArrive();
 
-  expect(secondWarnings).toEqual(['p1']);
+  await vi.waitFor(() => {
+    expect(secondWarnings).toEqual(['p1']);
+  });
   expect(firstWarnings).toEqual([]);
 });
 

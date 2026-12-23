@@ -100,6 +100,7 @@ test('a saved phrase with lyrics and a drawing row runs: it prints the words and
 
   expect(result.errors).toEqual([]);
   expect(printedLines(result.messages)).toEqual(['twin', 'kle']);
+  expect(result.messages.filter((message) => message.name === 'turtle.moved')).toHaveLength(1);
 });
 
 test('a 1/4 note split into 5 saves five notes that play in the time of that one 1/4 note', async () => {

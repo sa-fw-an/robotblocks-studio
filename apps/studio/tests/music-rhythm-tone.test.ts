@@ -3,9 +3,6 @@ import { expect, test } from 'vitest';
 import { block, noteOf, times } from './music-rhythm-project';
 import { expectExactNotes, runStacks } from './music-rhythm-timing';
 
-// Each test is one of "Every music block in 11 has a golden timing test", for the Tone
-// palette and the crescendo and vibrato blocks; none of them may move a note.
-
 const NOTE_VALUES = ['1/4', '1/8', '1/8'];
 
 function notesInside(name: string, slots: Record<string, ProjectSlotValue>) {

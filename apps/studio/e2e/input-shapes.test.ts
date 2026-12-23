@@ -1,10 +1,7 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
-import { openFile } from './open-project-page';
-
-const INPUT_SHAPES = new URL('../tests/projects/input-shapes.json', import.meta.url);
+import { openTestProject } from './stage-page';
 
 // Block sizes in whole px.
 const PLUG_WIDTH = 12;
@@ -54,11 +51,7 @@ function readBlocks(page: Page): Promise<Record<string, DrawnBlock>> {
 
 async function openShapes(page: Page): Promise<Record<string, DrawnBlock>> {
   await openApp(page);
-  await openFile(page, {
-    name: 'input-shapes.json',
-    mimeType: 'application/json',
-    buffer: await readFile(INPUT_SHAPES),
-  });
+  await openTestProject(page, 'input-shapes.json');
   await expect(page.getByText('Input shapes')).toBeVisible();
   return readBlocks(page);
 }
