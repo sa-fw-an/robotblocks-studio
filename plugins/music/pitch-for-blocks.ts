@@ -91,7 +91,7 @@ export function placeOfSlot(ctx: BlockCtx, value: Value, tuning: Tuning): number
 /** The music memory whose notes this thread reads: an on-every-beat helper reads its owner's. */
 export function playedNotesMemory(ctx: BlockCtx): MusicThreadMemory {
   const owner = ctx.sharedMemory(musicMemory).beatHelperOwners[String(ctx.thread.id)];
-  const ownerMemory = owner === undefined ? undefined : ctx.memoryOf(owner, musicMemory);
+  const ownerMemory = owner === undefined ? undefined : ctx.memoryOf(owner.thread, musicMemory);
   return ownerMemory ?? ctx.memory(musicMemory);
 }
 
