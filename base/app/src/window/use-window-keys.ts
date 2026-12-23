@@ -50,77 +50,51 @@ function playOrStop(parts: WindowKeyParts): void {
   else parts.engine.stop();
 }
 
-function isFileAction(action: WindowKeyAction): action is 'save' | 'open' {
-  return action === 'save' || action === 'open';
-}
-
-// Ctrl/Cmd+S writes back to the project's own file when it has one, like Download a file in the project menu.
-function doFileAction(action: 'save' | 'open', files: WindowKeyParts['files']): void {
-  if (action === 'save') files.save('save');
-  else files.open();
-}
-
 // The stage remembers its size for each layout, so Shift Space changes the one shown now.
 type KeyParts = WindowKeyParts & { layoutSize: LayoutSize };
 
-type ViewAction = 'togglePalettes' | 'growOrShrinkStage' | 'hideOrShowBlocks';
-
-// The keys that change what shows, not the project or the run.
-function isViewAction(action: WindowKeyAction): action is ViewAction {
-  return (
-    action === 'togglePalettes' || action === 'growOrShrinkStage' || action === 'hideOrShowBlocks'
-  );
-}
-
-function doViewAction(action: ViewAction, parts: KeyParts): void {
-  // Focus in the panel moves to the rail's button that shows it again (rail/use-side-panel.ts).
-  if (action === 'togglePalettes') togglePaletteBar(parts.userSettings);
-  else if (action === 'hideOrShowBlocks') parts.hideOrShowBlocks();
-  else growOrShrinkStage(parts.userSettings, parts.layoutSize);
-}
-
-type RunAction = 'playOrStop' | 'play' | 'stop' | 'escape';
-
-// The keys that start or stop the run.
-function isRunAction(action: WindowKeyAction): action is RunAction {
-  return action === 'playOrStop' || action === 'play' || action === 'stop' || action === 'escape';
-}
-
-function doRunAction(action: RunAction, parts: KeyParts): void {
-  if (action === 'playOrStop') playOrStop(parts);
-  else if (action === 'play') void parts.run.play();
-  else if (action === 'stop') parts.engine.stop();
+const ACTIONS: Record<WindowKeyAction, (parts: KeyParts, root: HTMLElement) => void> = {
+  playOrStop,
+  play(parts) {
+    void parts.run.play();
+  },
+  stop(parts) {
+    parts.engine.stop();
+  },
   // Escape leaves a full-screen stage first, wherever focus is, as the stage's own Escape does.
-  else if (!leaveFullStage(parts.userSettings, parts.layoutSize)) parts.engine.stop();
-}
-
-function doAction(action: WindowKeyAction, parts: KeyParts, root: HTMLElement): void {
-  if (isFileAction(action)) {
-    doFileAction(action, parts.files);
-    return;
-  }
-  if (isViewAction(action)) {
-    doViewAction(action, parts);
-    return;
-  }
-  if (isRunAction(action)) {
-    doRunAction(action, parts);
-    return;
-  }
-  switch (action) {
-    case 'undo':
-      parts.project.undo();
-      return;
-    case 'redo':
-      parts.project.redo();
-      return;
-    case 'nextSpace':
-      announceSpace(focusNextSpace(root, 1), parts);
-      return;
-    case 'previousSpace':
-      announceSpace(focusNextSpace(root, -1), parts);
-  }
-}
+  escape(parts) {
+    if (!leaveFullStage(parts.userSettings, parts.layoutSize)) parts.engine.stop();
+  },
+  undo(parts) {
+    parts.project.undo();
+  },
+  redo(parts) {
+    parts.project.redo();
+  },
+  // Writes back to the project's own file when it has one, like Download a file in the project menu.
+  save(parts) {
+    parts.files.save('save');
+  },
+  open(parts) {
+    parts.files.open();
+  },
+  nextSpace(parts, root) {
+    announceSpace(focusNextSpace(root, 1), parts);
+  },
+  previousSpace(parts, root) {
+    announceSpace(focusNextSpace(root, -1), parts);
+  },
+  // Focus in the panel moves to the rail's button that shows it again (rail/use-side-panel.ts).
+  togglePalettes(parts) {
+    togglePaletteBar(parts.userSettings);
+  },
+  growOrShrinkStage(parts) {
+    growOrShrinkStage(parts.userSettings, parts.layoutSize);
+  },
+  hideOrShowBlocks(parts) {
+    parts.hideOrShowBlocks();
+  },
+};
 
 // A key nothing else used is news for plugins; they turn it into a trigger at the horizon.
 function tellPlugins(event: KeyboardEvent, parts: WindowKeyParts, name: string): void {
@@ -154,7 +128,7 @@ function hearKey(event: KeyboardEvent, parts: KeyParts, root: HTMLElement): void
     return;
   }
   event.preventDefault();
-  doAction(action, parts, root);
+  ACTIONS[action](parts, root);
 }
 
 /** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused, but not from behind Settings or a dialog. */
