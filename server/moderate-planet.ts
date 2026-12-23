@@ -1,4 +1,5 @@
 import { gitHostMode } from './git-planet/lib/choose-git-host.ts';
+import { toPlainText } from './git-planet/lib/plain-text.ts';
 import {
   clearReports,
   deleteProject,
@@ -13,9 +14,8 @@ const HOW_TO = `Use one of:
   node moderate-planet.ts delete my-song   delete a project for good
 `;
 
-// Written as JSON, so a stranger's words can't hold codes that change what the terminal shows.
 function printList(list: readonly unknown[]): void {
-  for (const item of list) process.stdout.write(`${JSON.stringify(item)}\n`);
+  for (const item of list) process.stdout.write(`${toPlainText(item)}\n`);
   process.stdout.write(`${String(list.length)} in all\n`);
 }
 

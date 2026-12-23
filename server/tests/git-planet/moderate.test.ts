@@ -7,6 +7,7 @@ import {
   listNewest,
   listReports,
 } from '../../git-planet/services/moderate.ts';
+import { toPlainText } from '../../git-planet/lib/plain-text.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
@@ -38,4 +39,15 @@ test('deleting takes only the name of a project, never a path', () => {
   expect(() => {
     deleteProject('no-such-song');
   }).toThrow('Not Found');
+});
+
+test("a stranger's words are shown in the terminal with hidden codes written out", () => {
+  const words = 'Añu ❤ 名\u001b[2J\u009b2J\u202eevil\u200b\u{e0041}\n';
+
+  const line = toPlainText({ words });
+
+  expect(line).toContain('Añu ❤ 名');
+  expect(line).toContain('\\u009b2J\\u202eevil\\u200b\\udb40\\udc41');
+  expect(line).not.toMatch(/\p{C}/u);
+  expect(JSON.parse(line)).toEqual({ words });
 });
