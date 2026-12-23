@@ -1,8 +1,8 @@
 import { act, render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, Project } from '@rbs/plugin-api';
+import type { EditStep, Project } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import type { ImportedSong } from '../../import-song/services';
 import type { FeatureCheck } from '../../server-check/services';
 import type { PreviewStep } from '../../sound/services';
@@ -11,14 +11,7 @@ import { AskView } from '../tools/ask-view';
 import { newCodeRecord, startAi } from './stand-ins';
 import type { CodeRecord } from './stand-ins';
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { ai: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ ai: english });
 
 /** What Ask did: the songs it added, the programs it put, its Play presses, the blocks it showed, the tunes it played and its edit steps. */
 export type ToolRecord = {

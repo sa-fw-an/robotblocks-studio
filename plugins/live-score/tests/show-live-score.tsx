@@ -1,9 +1,10 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
-import { defineBlock, isPlainObject, makeFraction } from '@rbs/plugin-api';
-import type { PlainObject, PlainValue, SentMessage, ToolWindow } from '@rbs/plugin-api';
+import { defineBlock, makeFraction } from '@rbs/plugin-api';
+import type { PlainObject, SentMessage, ToolWindow } from '@rbs/plugin-api';
 import { vi } from 'vitest';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
   makeServicePlugin,
@@ -18,14 +19,7 @@ import { LiveScoreView } from '../tools/live-score-view';
 import { fakeProgram } from './fake-program';
 import { meterNumbers, pickupOf, placeDrum, writeHeard } from './fake-score';
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { 'live-score': english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ 'live-score': english });
 
 // The music a project starts with when it changes none: 90, 4/4, C major, A4 at 440 Hz.
 const STARTING_MUSIC: StartingMusic = {

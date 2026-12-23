@@ -1,6 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
   makeServicePlugin,
@@ -12,14 +12,7 @@ import english from '../text/en.json' with { type: 'json' };
 import { makeFakeSound } from './fakes';
 
 // Finds words like `drums.sounds.kick` in the English file, or gives back the key.
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { drums: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ drums: english });
 
 /** Starts drums with only its needs: a fake `sound` service, and an empty `music`. */
 export async function startDrums(

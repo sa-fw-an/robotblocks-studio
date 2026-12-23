@@ -1,14 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import { makeFraction, isPlainObject } from '@rbs/plugin-api';
-import type {
-  EditStep,
-  NewBlock,
-  PlainValue,
-  PluginContents,
-  Project,
-  ToolWindow,
-} from '@rbs/plugin-api';
+import { makeFraction } from '@rbs/plugin-api';
+import type { EditStep, NewBlock, PluginContents, Project, ToolWindow } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
   makeServicePlugin,
@@ -32,15 +26,12 @@ export type ToolRecord = {
 };
 
 // The fake reader's words name the key, like "The fake reader says broken.".
+const findOwnWords = makeFindWords({ [info.name]: english });
+
 function findEnglish(fullKey: string): string {
   const [plugin, key] = fullKey.split('.');
   if (plugin === 'fake-reader') return `The fake reader says ${key ?? ''}.`;
-  let found: PlainValue = { [info.name]: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
+  return findOwnWords(fullKey);
 }
 
 const PROJECT: Project = {
