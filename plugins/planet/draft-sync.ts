@@ -28,6 +28,7 @@ const NOT_MINE = 'notMine';
 // A waiting project becomes a real repo of the account: its drafts and its memory move to the repo's name.
 async function sendMake(parts: SignedInParts, draft: Extract<Draft, { kind: 'make' }>) {
   const { username, token } = parts.session;
+  if (draft.username !== undefined && draft.username !== username) return NOT_MINE;
   const answer = await makeProject(parts.server, draft.project, token);
   if (!answer.isOk) return answer.problem;
   const repoName = answer.value;

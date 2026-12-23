@@ -102,6 +102,7 @@ test('offline, Track my project waits, and the project is made once the browser 
     expect(planet.readMemory().mine[0]).toMatchObject({ title: 'Song', account: null });
   });
   expect(calls).toEqual([]);
+  expect(await (await planet.openDrafts()).list()).toMatchObject([{ username: 'ana' }]);
 
   onLine.mockReturnValue(true);
   window.dispatchEvent(new Event('online'));

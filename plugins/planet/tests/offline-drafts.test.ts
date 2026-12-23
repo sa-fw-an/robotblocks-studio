@@ -154,6 +154,19 @@ test("another person's draft is never sent as mine", async () => {
   expect(await drafts.list()).toHaveLength(1);
 });
 
+test('a project tracked offline by another person waits until they sign in', async () => {
+  const make = { kind: 'make' as const, repoName: 'waiting-1', project: NEW_PROJECT };
+  await drafts.add({ ...make, id: 'm', created: '2026-12-01', username: 'ana' });
+  const calls = fakeServer({ '/create': { success: true, repository: 'my-tune' } });
+
+  planet.remember((memory) => ({ ...memory, account: { username: 'ben', token: 't2' } }));
+  await syncDrafts({ server: SERVER, planet, drafts });
+  expect(calls).toEqual([]);
+
+  planet.remember((memory) => ({ ...memory, account: SIGNED_IN }));
+  expect(await syncDrafts({ server: SERVER, planet, drafts })).toEqual({ sent: 1 });
+});
+
 test('a draft refused because the session ended is kept, and the session is forgotten', async () => {
   planet.remember((memory) =>
     addMine(memory, newMine({ repoName: 'a', title: 'A', account: 'ana' }, null)),
