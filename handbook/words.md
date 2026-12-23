@@ -55,6 +55,9 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **rail** | The thin column that takes the side panel's place while it is hidden: a button that shows the panel again, one for each palette, with its icon on a tile in its colour, grouped by plugin, then Tools and Add. A palette and Tools open the side panel at their part. | sidebar, nav |
 | **Add menu** | The menu Add opens, at the foot of the side panel, or of the rail while the panel is hidden: More blocks, More tools, then what plugins add to the project, like a picture. More blocks and More tools show the plugins that are off in the side panel. On a phone, Add is at the foot of the Tools tab. | add panel |
 | **tools list** | Every tool the plugins add, in its tool group. The side panel's Tools tab shows it; on a phone it is the bottom bar's Tools tab. | tools menu |
+| **select mode** | On after Select blocks is pressed: a tap selects a block instead of running it, and a drag on empty space draws a box. Done or Escape leaves it. | multi-select |
+| **selection** | The selected blocks. Each counts with everything below and inside it. | |
+| **selection bar** | The bar at the bottom of the workspace while blocks are selected: how many, then Duplicate, Copy, Cut, Delete and Clear selection. In select mode with nothing selected it says how to select. | action bar, toolbar |
 | **side panel** | The panel at the window's start edge, with a Blocks and a Tools tab, and Add at its foot. While it is hidden, the rail takes its place. | drawer, sidebar |
 | **Guide** | Help's short pages for people who make projects, with blocks to try. Plugins add its **help pages**. | manual, tutorial |
 | **tray** | The strip that holds a chip for each minimized window. Pressing a chip brings its window back. | dock, taskbar |
@@ -125,7 +128,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **branch** | A second line of versions in a project, started from its newest one. | |
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take or turn down: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork, with a new owner key, that says where it came from. | |
-| **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has three modes: the **Helper** (hints, and making or changing a project), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
+| **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has four modes: the **Helper** (hints, and making or changing a project), the **Builder** (does what you say in the project and the app at once), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
 | **room** | One project that several people edit together through the server. The window calls it a *Live room*. It lives in the server's memory only, and people join it with its code. | session, channel |
 | **member** | One person in a room, with a public id and a secret key. The window says *people*. | user, client |
 | **host** | The member who chooses who may join, lets people in and removes them: whoever made the room, or the member here longest while they are gone. | owner, admin |

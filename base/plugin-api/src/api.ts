@@ -1,3 +1,4 @@
+import type { ActionsApi } from './actions';
 import type { AssetsApi } from './assets';
 import type { BlockDefinition } from './blocks';
 import type { EditStep } from './edit-steps';
@@ -63,6 +64,7 @@ export type PluginApi = {
   engine: EngineApi;
   time: TimeApi;
   tools: ToolsApi;
+  actions: ActionsApi;
   assets: AssetsApi;
   files: FilesApi;
   server: ServerApi;

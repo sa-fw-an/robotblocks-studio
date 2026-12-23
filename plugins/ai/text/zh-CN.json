@@ -9,6 +9,7 @@
   "modes": {
     "label": "“提问”做什么",
     "helper": "助手",
+    "builder": "建造师",
     "tune": "曲子制作器",
     "reflection": "回顾"
   },
@@ -23,6 +24,15 @@
       "beat": "给我的曲子加上鼓点",
       "drawing": "让我的画更多彩",
       "next": "接下来我可以加什么？"
+    },
+    "builder": {
+      "songAndPicture": "做一首配图画的歌",
+      "dance": "做一首带鼓的舞曲",
+      "house": "画一座彩色的房子",
+      "addDrums": "加上鼓",
+      "faster": "变快一点",
+      "clear": "清空我的工作空间",
+      "openScore": "打开实时乐谱"
     },
     "tune": {
       "happy": "做一段欢快的曲子",
@@ -55,6 +65,35 @@
     "notPlaying": "程序已经放进你的项目，但按播放时什么也不会开始。撤销一次就能还原。",
     "makeChange": "做这个修改",
     "makeChangeWords": "好的，请在我的项目里做这个修改。"
+  },
+  "builder": {
+    "log": "你和建造师的对话",
+    "wish": "说要做什么，我来做",
+    "example": "清空我的工作空间，做一首欢快的歌",
+    "intro": "说出你想要的，我直接在你的项目里做。",
+    "note": "撤销可以还原对积木的每次改动。",
+    "done": "完成了。",
+    "letIt": "让建造师来做",
+    "fixing": "发现一个问题，正在修复…",
+    "stepsLabel": "建造师做了什么",
+    "did": "已完成：{step}",
+    "notDone": "没能做到：{step}",
+    "stillFails": "已放进你的项目，但有一处仍然出错：{problem}",
+    "cantRead": "应用读不懂这个程序：{problem}",
+    "gaveUp": "我试过了，但没做好，所以你的项目保持原样。换个说法再试试。",
+    "blocksChanged": "我工作时你的积木变了，所以我没有动它们。请再说一次。",
+    "steps": {
+      "undone": "撤销了上一次改动",
+      "nothingToUndo": "没有可撤销的内容",
+      "stopped": "已停止",
+      "cleared": "清空了工作空间",
+      "alreadyEmpty": "工作空间本来就是空的",
+      "made": "做好了积木",
+      "added": "加了新积木",
+      "renamed": "改了标题",
+      "playing": "正在播放",
+      "notPlaying": "按播放时还没有任何东西会开始"
+    }
   },
   "tune": {
     "wish": "我要做什么样的曲子？",
@@ -114,7 +153,8 @@
     "tooLong": "AI 还没答完就用完了空间。请让运行服务器的人选一个不会先思考的模型，或者设置 AI_REASONING_EFFORT。",
     "noCredit": "AI 账户的额度用完了，所以再试也没用。请让运行服务器的人检查一下 AI 账户。",
     "tooManyToday": "你今天问了很多。明天再来问吧。",
-    "allUsedToday": "“提问”今天已经为大家回答了它能回答的全部问题。明天再试吧。"
+    "allUsedToday": "“提问”今天已经为大家回答了它能回答的全部问题。明天再试吧。",
+    "tooBig": "这个项目太长，AI 不能一次全部改完。请让它加一个新部分，或者自己动手改。"
   },
   "chat": {
     "newChat": "新聊天",
@@ -147,6 +187,7 @@
   },
   "edits": {
     "keepSummary": "保存总结",
-    "removeSummary": "移除总结"
+    "removeSummary": "移除总结",
+    "clear": "清空工作空间"
   }
 }

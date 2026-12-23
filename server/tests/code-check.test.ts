@@ -23,3 +23,13 @@ test('variables, functions of its own and the loop counter in a value are proble
   expect(codeProblem('async function drawStripe(x, y) {}')).toContain('functions of your own');
   expect(codeProblem('    await mouse.setHeading(i * 15);')).toContain('loop counter');
 });
+
+const fillAfter = (calls: string) =>
+  `async function stack1(mouse) {\n${calls}\nawait mouse.fill(async () => {\nawait mouse.forward(100);\n});\n}`;
+
+test('a filled shape at a new place that never faces the turtle is sent back, as it comes out turned', () => {
+  expect(codeProblem(fillAfter('await mouse.setXY(-600, -200);'))).toContain('setHeading');
+  expect(
+    codeProblem(fillAfter('await mouse.setXY(-600, -200);\nawait mouse.setHeading(90);')),
+  ).toBeUndefined();
+});

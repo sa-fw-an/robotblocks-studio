@@ -1,3 +1,5 @@
+import type { Project } from '@rbs/plugin-api';
+
 /** How code goes into the project: in place of every stack, or beside them. */
 export type PutWay = 'replace' | 'add';
 
@@ -9,6 +11,8 @@ export type CodeService = {
   write(): string;
   /** The words for the code's first problem, with its line, as Make blocks says it; undefined when it reads cleanly. */
   findProblem(code: string): string | undefined;
+  /** The project as it would be with the code's blocks put in this way, to try in a run before `put`; undefined when the code can't be read. */
+  tryOut(code: string, way: PutWay): Project | undefined;
   /** Puts the code's blocks in the project in one edit step, in place of every stack or beside them. Gives the problem's words, or undefined once done. */
   put(code: string, way: PutWay): string | undefined;
 };

@@ -6,9 +6,15 @@ import type { ModelMessage, ModelRequest } from './model-types.ts';
 export const MOST_REQUEST_TOKENS = 7_000;
 // About 3.6 for these prompts, of English, code and lists of notes; rounded down, so the estimate runs high.
 const CHARACTERS_PER_TOKEN = 3.5;
-// Room for a whole program, like a song of 60 notes, after a little thinking.
-const LEAST_ANSWER_TOKENS = 2_000;
-const MOST_ANSWER_TOKENS = 4_000;
+/** How big a request may be, its answer limit included, and the least and most room its answer gets. */
+export type RequestSize = { mostTokens: number; leastAnswer: number; mostAnswer: number };
+
+/** A size every provider takes. The answer has room for a whole program, like a song of 60 notes, after a little thinking. */
+export const SMALL_REQUEST: RequestSize = {
+  mostTokens: MOST_REQUEST_TOKENS,
+  leastAnswer: 2_000,
+  mostAnswer: 4_000,
+};
 // A shortened project keeps each stack's heading and first lines, for its first stacks.
 const SHORT_STACK_LINES = 4;
 const SHORT_PROJECT_STACKS = 8;
@@ -30,7 +36,7 @@ export type HelperParts = {
 };
 
 /** A request before its answer limit is chosen. */
-type Prompt = Pick<ModelRequest, 'system' | 'messages'>;
+export type Prompt = Pick<ModelRequest, 'system' | 'messages'>;
 
 function shortStack(stack: string): string {
   const lines = stack.split('\n').map((line) => line.slice(0, MOST_LINE_CHARS));
@@ -50,8 +56,8 @@ export function shortenProject(project: string): string {
   return shown.join('\n\n');
 }
 
-// The guide's groups for the plugins the project uses, like `## music`, each slot with its first choice only.
-function guideForUsedPlugins(guide: string, usedBlocks: readonly string[]): string {
+/** The guide's groups for the plugins the project uses, like `## music`, each slot with its first choice only. */
+export function guideForUsedPlugins(guide: string, usedBlocks: readonly string[]): string {
   const plugins = new Set(usedBlocks.map((name) => `## ${name.split('.')[0] ?? name}`));
   const groups = guide.split(/\n(?=## )/);
   const used = groups.filter((group) => plugins.has(group.split('\n')[0] ?? ''));
@@ -87,8 +93,8 @@ export function requestTokens(request: ModelRequest): number {
 }
 
 // Cuts the end of the first message, the one about the project, until the whole prompt fits.
-function cutToFit(prompt: Prompt): Prompt {
-  const tooMany = promptTokens(prompt) + LEAST_ANSWER_TOKENS - MOST_REQUEST_TOKENS;
+function cutToFit(prompt: Prompt, size: RequestSize): Prompt {
+  const tooMany = promptTokens(prompt) + size.leastAnswer - size.mostTokens;
   const [project, ...chat] = prompt.messages;
   if (tooMany <= 0 || project === undefined) return prompt;
   const cutChars = Math.ceil(tooMany * CHARACTERS_PER_TOKEN) + CUT.length;
@@ -97,12 +103,15 @@ function cutToFit(prompt: Prompt): Prompt {
 }
 
 /** The first prompt that fits with room for a whole program, or else the last and smallest, cut to
- * fit and never refused. Its answer limit is the room left, up to MOST_ANSWER_TOKENS. */
-export function fitRequest(prompts: readonly [Prompt, ...Prompt[]]): ModelRequest {
-  const fits = (prompt: Prompt) =>
-    promptTokens(prompt) + LEAST_ANSWER_TOKENS <= MOST_REQUEST_TOKENS;
-  const chosen = prompts.find(fits) ?? cutToFit(prompts.at(-1) ?? prompts[0]);
-  const room = MOST_REQUEST_TOKENS - promptTokens(chosen);
-  const maxTokens = Math.min(MOST_ANSWER_TOKENS, Math.max(LEAST_ANSWER_TOKENS, room));
+ * fit and never refused. Its answer limit is the room left, up to the size's most. */
+export function fitRequest(
+  prompts: readonly [Prompt, ...Prompt[]],
+  size: RequestSize = SMALL_REQUEST,
+): ModelRequest {
+  const { mostTokens, leastAnswer, mostAnswer } = size;
+  const fits = (prompt: Prompt) => promptTokens(prompt) + leastAnswer <= mostTokens;
+  const chosen = prompts.find(fits) ?? cutToFit(prompts.at(-1) ?? prompts[0], size);
+  const room = mostTokens - promptTokens(chosen);
+  const maxTokens = Math.min(mostAnswer, Math.max(leastAnswer, room));
   return { ...chosen, maxTokens };
 }

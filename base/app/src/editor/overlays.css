@@ -2,10 +2,11 @@
    Colours come only from the theme's CSS variables. */
 
 /* The workspace buttons sit together on one small raised tray in the corner. With its edge it is 50 px tall,
-   so 10 px up it stays inside the strip the stage card keeps clear (stage-card-place.ts). */
-.rbs-workspace-buttons {
+   so 10 px up it stays inside the strip the stage card keeps clear (stage-card-place.ts).
+   The selection bar is a second such tray, at the start of the strip (selection-bar.css). */
+.rbs-workspace-buttons,
+.rbs-selection-bar {
   position: absolute;
-  inset-inline-end: 10px;
   bottom: 10px;
   display: flex;
   gap: 2px;
@@ -14,6 +15,10 @@
   border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
   box-shadow: var(--rbs-shadow);
+}
+
+.rbs-workspace-buttons {
+  inset-inline-end: 10px;
 }
 
 /* Hit targets are at least 44 × 44 px. */

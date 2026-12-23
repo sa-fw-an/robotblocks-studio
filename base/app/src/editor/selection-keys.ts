@@ -12,31 +12,34 @@ import {
 } from './selection-actions';
 import { hasSomethingOpen } from './workspace-keys';
 
-type SelectionKey = 'delete' | 'copy' | 'cut' | 'duplicate' | 'clear';
+/** What can be done to the selected blocks, by a key, the selection bar or a selected block's menu. */
+export type SelectionAction = 'delete' | 'copy' | 'cut' | 'duplicate' | 'clear';
+
+type Voice = Pick<Announcer, 'announce'>;
 
 // Keys pressed with Ctrl or Cmd. `A` selects all; the others act on the selection.
-const COMMAND_KEYS: Record<string, SelectionKey | 'all'> = {
+const COMMAND_KEYS: Record<string, SelectionAction | 'all'> = {
   a: 'all',
   c: 'copy',
   x: 'cut',
   d: 'duplicate',
 };
 
-const PLAIN_KEYS: Record<string, SelectionKey> = {
+const PLAIN_KEYS: Record<string, SelectionAction> = {
   Delete: 'delete',
   Backspace: 'delete',
   Escape: 'clear',
 };
 
-function readSelectionKey(event: KeyboardEvent): SelectionKey | 'all' | undefined {
+function readSelectionKey(event: KeyboardEvent): SelectionAction | 'all' | undefined {
   if (event.altKey) return undefined;
   if (event.ctrlKey || event.metaKey) return COMMAND_KEYS[event.key.toLowerCase()];
   return PLAIN_KEYS[event.key];
 }
 
-// What each key does to the selection, and the text key of the words the screen reader then hears.
+// What each action does to the selection, and the text key of the words the screen reader then hears.
 const SELECTION_ACTIONS: Record<
-  SelectionKey,
+  SelectionAction,
   { act: (editor: BlockEditor, tops: BlockId[]) => void; words: string }
 > = {
   delete: { act: deleteSelection, words: 'access.selectionDeleted' },
@@ -57,11 +60,34 @@ const SELECTION_ACTIONS: Record<
   },
 };
 
+/** Does one thing to every selected block, and says so. */
+export function actOnSelection(
+  editor: BlockEditor,
+  announcer: Voice,
+  action: SelectionAction,
+): void {
+  const { act, words } = SELECTION_ACTIONS[action];
+  act(editor, listSelectedTops(editor.source.read(), editor.view.getState().selection));
+  announcer.announce(editor.findText(words));
+}
+
+// Escape closes an open menu or picker first, then clears the selection, then leaves select mode.
+function pressEscape(editor: BlockEditor, announcer: Voice, hasSelection: boolean): boolean {
+  if (hasSomethingOpen(editor)) return false;
+  if (hasSelection) {
+    actOnSelection(editor, announcer, 'clear');
+    return true;
+  }
+  if (!editor.workspace.getState().isSelecting) return false;
+  editor.workspace.setState({ isSelecting: false });
+  return true;
+}
+
 /** `Ctrl/Cmd A`, and Delete, copy, cut, duplicate and Escape on a selection. True when the key was used. */
 // With nothing selected, the keys are left to the focused block.
 export function pressSelectionKey(
   editor: BlockEditor,
-  announcer: Pick<Announcer, 'announce'>,
+  announcer: Voice,
   event: KeyboardEvent,
 ): boolean {
   if (isTyping(event.target) || editor.view.getState().openPicker !== undefined) return false;
@@ -73,11 +99,14 @@ export function pressSelectionKey(
     selectAll(editor.view, project);
     return true;
   }
-  const tops = listSelectedTops(project, editor.view.getState().selection);
-  // Escape closes an open menu or picker before it clears the selection.
-  if (tops.length === 0 || (key === 'clear' && hasSomethingOpen(editor))) return false;
+  const hasSelection = listSelectedTops(project, editor.view.getState().selection).length > 0;
+  if (key === 'clear') {
+    const isUsed = pressEscape(editor, announcer, hasSelection);
+    if (isUsed) event.preventDefault();
+    return isUsed;
+  }
+  if (!hasSelection) return false;
   event.preventDefault();
-  SELECTION_ACTIONS[key].act(editor, tops);
-  announcer.announce(editor.findText(SELECTION_ACTIONS[key].words));
+  actOnSelection(editor, announcer, key);
   return true;
 }

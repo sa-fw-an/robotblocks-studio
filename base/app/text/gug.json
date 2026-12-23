@@ -513,6 +513,10 @@
       "failed": "{name} ndaikatúi ojejapo.",
       "cancel": "Heja"
     },
+    "actions": {
+      "open": "Eipe'a {name}",
+      "save": "Eñongatu {name}"
+    },
     "toolsList": {
       "search": "Eheka peteĩ tembipuru’i",
       "noMatches": "Ndaipóri tembipuru’i ojojogua ne jehekáre.",
@@ -674,6 +678,15 @@
     "zoomIn": "Emotuichave",
     "zoomOut": "Emomichĩve",
     "select": "Eiporavo bloque",
+    "selection": {
+      "cut": "Eikytĩ",
+      "clear": "Emboguete poravo",
+      "hint": "Epoko umi bloque rehe, térã embotyryry peteĩ kora ijerére",
+      "done": "Oĩma",
+      "duplicate": "Embokõi umi bloque poravopyre",
+      "copy": "Ekopia umi bloque poravopyre",
+      "delete": "Embogue umi bloque poravopyre"
+    },
     "hideBlocks": "Emokañy bloque",
     "showBlocks": "Ehechauka bloque",
     "blockMenu": "Bloque menú",
