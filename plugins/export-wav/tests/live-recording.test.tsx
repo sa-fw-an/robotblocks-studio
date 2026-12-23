@@ -5,12 +5,14 @@ import { LiveLight } from '../live-light';
 import { startLive } from './start-live';
 
 // What the stand-in listener did. It hears nothing: the browser test checks the real one.
-const heard = vi.hoisted(() => ({ streams: 0, hasFinished: false }));
+const heard = vi.hoisted(() => ({ streams: 0, opened: 0, hasFinished: false, canOpen: true }));
 
 vi.mock('../sound-listener', () => ({
   canListen: () => true,
-  openListener: () =>
-    Promise.resolve({
+  openListener: () => {
+    heard.opened += 1;
+    if (!heard.canOpen) return Promise.reject(new Error('no worklet'));
+    return Promise.resolve({
       start: () => {
         heard.streams += 1;
       },
@@ -18,11 +20,14 @@ vi.mock('../sound-listener', () => ({
         heard.hasFinished = true;
         return new Blob(['a WAV file']);
       },
-    }),
+    });
+  },
 }));
 
 afterEach(() => {
   heard.streams = 0;
+  heard.opened = 0;
+  heard.canOpen = true;
   heard.hasFinished = false;
   cleanup();
   vi.useRealTimers();
@@ -98,4 +103,28 @@ test('a run without a recording asked for is not recorded', async () => {
   await live.send('run.started');
 
   expect(heard.streams).toBe(0);
+});
+
+test('pressing Record twice starts one recording', async () => {
+  const live = await startLive();
+
+  live.press();
+  await live.record();
+
+  expect(heard.opened).toBe(1);
+  expect(live.calls).toEqual(['play']);
+});
+
+test('a browser that cannot get ready to listen says so, and Record can be pressed again', async () => {
+  const live = await startLive();
+  heard.canOpen = false;
+
+  live.press();
+  await waitFor(() => {
+    expect(live.notified).toEqual(['export-wav.live.cannotRecord']);
+  });
+
+  heard.canOpen = true;
+  await live.record();
+  expect(live.calls).toEqual(['play']);
 });
