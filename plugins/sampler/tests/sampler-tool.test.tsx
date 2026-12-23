@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { Project, ToolWindow } from '@rbs/plugin-api';
 import { SamplerTool } from '../tools/sampler-tool';
@@ -23,6 +23,16 @@ async function showTool(project: Project, isMicRefused = false) {
   render(<SamplerTool api={started.kernel.apiFor('sampler')} toolWindow={TOOL_WINDOW} />);
   return started;
 }
+
+test('uploading empties the file field, so the same file can be picked again', async () => {
+  await showTool(samplerProject());
+  const field = screen.getByLabelText<HTMLInputElement>('sampler.tool.upload');
+  const emptied = vi.spyOn(field, 'value', 'set');
+
+  fireEvent.change(field, { target: { files: [new File(['kick'], 'kick.wav')] } });
+
+  expect(emptied).toHaveBeenCalledWith('');
+});
 
 test('uploading a sound keeps it, then puts it in the project with one edit step', async () => {
   const { calls } = await showTool({ ...samplerProject(), assets: [] });
