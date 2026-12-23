@@ -43,6 +43,25 @@ test('a call finds its action whatever the capitals and extra spaces in its name
   expect(readCodeMap(project).calls).toEqual([{ from: 's1', name: ' Jump', to: 'a1' }]);
 });
 
+test('a calc block plugged into a slot, or into a block that is, counts as a call', () => {
+  const project = makeProject(
+    {
+      s1: { name: 'logic.start', inside: { do: 'f1' } },
+      f1: { name: 'turtle.forward', slots: { steps: { block: 'p1' } } },
+      p1: { name: 'logic.plus', slots: { left: 1, right: { block: 'k1' } } },
+      k1: { name: 'logic.calc', slots: { name: 'size', inputs: [{ block: 'k2' }] } },
+      k2: { name: 'logic.calc', slots: { name: 'width' } },
+      a1: { name: 'logic.action', slots: { name: 'size' } },
+    },
+    ['s1', 'a1'],
+  );
+
+  expect(readCodeMap(project).calls).toEqual([
+    { from: 's1', name: 'size', to: 'a1' },
+    { from: 's1', name: 'width', to: undefined },
+  ]);
+});
+
 test('a call whose name is plugged in from another block is a dynamic call', () => {
   const project = makeProject(
     {

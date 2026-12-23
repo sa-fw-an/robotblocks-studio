@@ -3,15 +3,7 @@ import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plug
 import type { CodeShape, SlotShape } from './code-shape';
 import type { CodeShapes } from './code-shapes';
 import type { Operator } from './operators';
-import { pluggedId, writeSlotValue } from './write-value';
-
-/** Every block plugged into a block's slots, in any order. */
-function listPlugged(block: ProjectBlock): BlockId[] {
-  return Object.values(block.slots ?? {}).flatMap((value) => {
-    const items = isList(value) ? value : [value];
-    return items.flatMap((item) => pluggedId(item) ?? []);
-  });
-}
+import { listPlugged, pluggedId, writeSlotValue } from './write-value';
 
 /** The project being written, the code shape of each block it may hold, and how to write the mouth of a value block. */
 export type CodeSource = {

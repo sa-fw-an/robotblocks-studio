@@ -1,5 +1,5 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
-import type { BlockId, PlainValue, ProjectSlotValue } from '@rbs/plugin-api';
+import type { BlockId, PlainValue, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 
 // A key that needs no quotes in a JavaScript object, like `octave`.
 const BARE_KEY = /^[A-Za-z_$][\w$]*$/;
@@ -37,6 +37,14 @@ export function writeLiteral(value: PlainValue): string {
 export function pluggedId(value: ProjectSlotValue): BlockId | undefined {
   if (!isPlainObject(value) || !('block' in value)) return undefined;
   return typeof value.block === 'string' ? value.block : undefined;
+}
+
+/** Every block plugged into a block's slots, in any order. */
+export function listPlugged(block: ProjectBlock): BlockId[] {
+  return Object.values(block.slots ?? {}).flatMap((value) => {
+    const items = isList(value) ? value : [value];
+    return items.flatMap((item) => pluggedId(item) ?? []);
+  });
 }
 
 /** A slot's value as JavaScript: a plugged block, or each item of a slot that grows, is written by `writeBlock`. */
