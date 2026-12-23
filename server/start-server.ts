@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import express from 'express';
 import type { NextFunction, Request, RequestHandler, Response, Router } from 'express';
+import { guardBodies } from './body-guard.ts';
 import type { Config } from './config.ts';
 import { corsHeaders, mayChange } from './cors.ts';
 import { NOT_FOUND, readJsonBody, statusOfError, writeJson } from './json.ts';
@@ -177,6 +178,7 @@ export function makeServer(config: Config, features: readonly (Feature | RouterF
   // Behind a trusted proxy, Express reads the caller's address the same way callerAddressOf does.
   app.set('trust proxy', config.trustsProxy ? 1 : false);
   app.use(checkCaller(config.allowedOrigins));
+  app.use(guardBodies());
   app.get('/events', makeEventsRoute(featuresOn));
   app.use(answerOwnRoutes(routes, config.trustsProxy));
   for (const { path, router } of routers) app.use(path, router);
