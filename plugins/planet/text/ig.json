@@ -11,7 +11,6 @@
     "back": "Laghachi n'ọrụ m",
     "tutorial": "Otu o si arụ ọrụ",
     "search": "Chọọ ọrụ na mmadụ",
-    "openSettings": "Mepee Ntọala",
     "tryAgain": "Nwaa ọzọ"
   },
   "screens": {
@@ -235,9 +234,10 @@
     "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha."
   },
   "problems": {
-    "off": "Sava a na-arụ ọrụ na-enweghị Planet. Họrọ nke ọzọ na Ntọala.",
+    "off": "Sava a na-arụ ọrụ na-enweghị Planet.",
     "noAnswer": "Planet anaghị aza. Nwaa ọzọ n'oge na-adịghị anya.",
     "tooMany": "Ọ dị ọtụtụ n'otu oge. Chere obere oge, wee nwaa ọzọ.",
+    "full": "Planet ejula. Ihe ọhụrụ agaghị abanye ugbu a.",
     "wrongKey": "Ihe nchọgharị a enweghị ike ịgbanwe ọrụ ahụ.",
     "notFound": "Ọrụ ahụ adịkwaghị na Planet.",
     "badInput": "Planet enweghị ike iji nke ahụ. Lelee okwu ndị ahụ wee nwaa ọzọ.",
@@ -248,11 +248,11 @@
     "tooManyWaiting": "Nchekwa 5 na-eche ijikọ. Banye n'ịntanetị ka izipụ ha mbụ.",
     "stillWaiting": "Ọrụ a na-eche ịbanye n'ịntanetị mbụ.",
     "other": "Ihe mebiri na sava. Nwaa ọzọ.",
-    "notConnected": "Planet chọrọ sava. Tinye adreesị ya na Ntọala."
+    "notConnected": "Planet chọrọ sava."
   },
   "link": {
     "pressPlay": "Pịa Gwuo egwu ka ị nụ ọrụ a.",
     "play": "Gwuo egwu",
-    "notConnected": "Njikọ a na-emepe ọrụ dị na Planet, mana Planet ejikọghị. Tinye sava na Ntọala, wee mepee njikọ ahụ ọzọ."
+    "notConnected": "Njikọ a na-emepe ọrụ dị na Planet, mana Planet ejikọghị."
   }
 }

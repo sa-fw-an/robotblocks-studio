@@ -2,19 +2,20 @@ import { expect, test, vi } from 'vitest';
 import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
+import { asDataUrl, pngOfSize } from './sample-pictures.ts';
 
 // No mocks: the git routes run end to end against the local stand-in for GitHub.
 vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
 
 const listOf = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
-const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10]);
+const PNG = pngOfSize(240, 180);
 
 async function createProject(address: string, repoName: string) {
   const { body } = await send(address, 'POST', '/create', {
     repoName,
     projectData: 'b25l',
-    thumbnail: `data:image/png;base64,${PNG.toString('base64')}`,
+    thumbnail: asDataUrl(PNG),
   });
   return { repository: String(fieldOf(body, 'repository')), key: String(fieldOf(body, 'key')) };
 }
@@ -90,6 +91,7 @@ test('a fork can send its changed save back as a pull request, which openPR list
 
   const { status, body } = await send(address, 'POST', '/create-pr', {
     forkRepo: String(fieldOf(fork, 'repoName')),
+    key: String(fieldOf(fork, 'key')),
     updatedProjectData: 'bmV3',
   });
   const { body: pulls } = await send(address, 'GET', `/openPR?repo=${repository}`);
@@ -101,10 +103,11 @@ test('a fork can send its changed save back as a pull request, which openPR list
 
 test('createBranch makes a branch from main', async () => {
   const address = await startPlanet();
-  const { repository } = await createProject(address, 'branch-song');
+  const { repository, key } = await createProject(address, 'branch-song');
 
   const { status, body } = await send(address, 'POST', '/createBranch', {
     repoName: repository,
+    key,
     branchName: 'idea',
   });
 

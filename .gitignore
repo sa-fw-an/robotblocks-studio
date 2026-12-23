@@ -19,6 +19,7 @@ docs/
 server/.env
 server/data/
 server/*.pem
+server/container/public.env
 
 # Build-time values for this computer only, like the server's address.
 apps/studio/.env.local

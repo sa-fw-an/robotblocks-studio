@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
-import { NO_ANSWER, isFixedInSettings } from '../planet-request';
-import { openServerSettings } from '../planet-state';
+import { NO_ANSWER, isWithoutPlanet } from '../planet-request';
 import { EmptyState } from './empty-state';
 import type { Planet } from './use-planet';
 
@@ -22,25 +21,14 @@ function wordsFor(problem: string): Words {
 
 type ProblemProps = { planet: Planet; problem: string; tryAgain: () => void };
 
-/** Explore with no projects to show because something is wrong: what it is, and the button that helps. */
+/** Explore with no projects to show because something is wrong: what it is, and Try again when that may help. */
 export function ExploreProblem({ planet, problem, tryAgain }: ProblemProps): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
   const words = wordsFor(problem);
   return (
     <div role="alert">
       <EmptyState icon={words.icon} title={find(words.title)} text={find(words.text)}>
-        {isFixedInSettings(problem) ? (
-          <button
-            type="button"
-            className="planet-button is-primary"
-            onClick={() => {
-              openServerSettings(planet.api);
-            }}
-          >
-            <Icon name="settings" />
-            {find('page.openSettings')}
-          </button>
-        ) : (
+        {!isWithoutPlanet(problem) && (
           <button
             type="button"
             className="planet-button is-primary"

@@ -21,7 +21,7 @@ export async function branchTask(parts: TaskParts, target: MyProject, typed: str
   if (owned === undefined) return 'problems.stillWaiting';
   const name = branchNameFor(typed);
   if (name === '') return 'problems.badInput';
-  const answer = await makeBranch(parts.server, { repoName: owned.repoName, name });
+  const answer = await makeBranch(parts.server, owned, name);
   return answer.isOk ? 'done.branched' : answer.problem;
 }
 
@@ -30,7 +30,7 @@ export async function offerTask(parts: TaskParts, target: MyProject) {
   const owned = ownedOf(target);
   if (owned === undefined) return 'problems.stillWaiting';
   const save = saveToText(await parts.api.files.saveFile());
-  const answer = await offerChanges(parts.server, { repoName: owned.repoName, save });
+  const answer = await offerChanges(parts.server, owned, save);
   return answer.isOk ? 'done.offered' : answer.problem;
 }
 

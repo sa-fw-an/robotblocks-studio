@@ -1,8 +1,12 @@
 import { fieldOf } from '../../json.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import type { GitHost } from '../lib/git-host.ts';
+import { httpError } from '../lib/http-error.ts';
 import { getRepoName } from '../lib/get-repo-name.ts';
 import { getRepoJson } from '../lib/repo-file.ts';
+
+// Anyone may fork and offer, so a project keeps only so many offers waiting.
+const MOST_OPEN_OFFERS = 30;
 
 // A fork's metaData.json says where it came from, like https://github.com/org/my-song.
 async function findBaseRepo(host: GitHost, forkRepo: string): Promise<string> {
@@ -31,6 +35,9 @@ export async function createPRFromFork({
 }) {
   const host = getGitHost();
   const baseRepo = await findBaseRepo(host, forkRepo);
+  if ((await host.listOpenPulls(baseRepo)).length >= MOST_OPEN_OFFERS) {
+    throw httpError(429, 'too-many-offers');
+  }
   const newBranch = await makeBranchFromMain(host, baseRepo);
   const baseFile = await host.getFile(baseRepo, 'projectData.json', newBranch);
   await host.putFile(baseRepo, {

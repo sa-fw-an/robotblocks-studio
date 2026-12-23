@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test';
 import { home } from './app-page';
 import { notification } from './notification-page';
 import { explorePlanet, fakePlanet, openWithPlanet } from './planet-page';
-import { setServerAddress } from './settings-page';
 
 // Every Planet route is answered in the page, so these tests never call a real server.
 
@@ -19,20 +18,6 @@ test('a link to a project Planet no longer has says so, and leaves the address',
   expect(calls.map((call) => call.path)).toContain('/getProjectData');
   expect(new URL(page.url()).search).toBe('');
   await expect(page.getByText('Press Play to hear this project.')).toHaveCount(0);
-});
-
-test('a link with no server says so, and its button opens Settings at the server address', async ({
-  page,
-}) => {
-  await fakePlanet(page);
-  await openWithPlanet(page);
-  await setServerAddress(page, '');
-
-  await page.goto('/?id=rain-song');
-  await page.getByRole('button', { name: 'Open Settings' }).click();
-
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  await expect(settings.getByRole('textbox', { name: 'Server address' })).toBeVisible();
 });
 
 test('Copy link puts a link on the clipboard that names the project', async ({ page }) => {

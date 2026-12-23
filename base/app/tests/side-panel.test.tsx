@@ -104,7 +104,7 @@ test("a plugin's api.tools.showPalette brings the blocks back to the side panel"
   expect(tab('Blocks').getAttribute('aria-pressed')).toBe('true');
 });
 
-test("a plugin's api.tools.openSettings opens Settings at Online", async () => {
+test("a plugin's api.tools.openSettings opens Settings", async () => {
   const shown = await showWindow({});
 
   act(() => {
@@ -112,7 +112,7 @@ test("a plugin's api.tools.openSettings opens Settings at Online", async () => {
   });
 
   const settings = screen.getByRole('dialog', { name: 'Settings' });
-  expect(within(settings).getByRole('heading', { name: 'Online' })).toBeTruthy();
+  expect(within(settings).getByRole('heading', { name: 'General' })).toBeTruthy();
 });
 
 test('a view stored long ago that no longer exists starts on the blocks', async () => {

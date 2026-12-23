@@ -6,9 +6,9 @@ import { getGitHost } from '../lib/choose-git-host.ts';
 import { textField } from '../lib/request-fields.ts';
 
 // The handler after this writes only to res.locals.repoName, the exact name whose key was checked here.
-/** Lets a call through only when `key` matches the hash in the repo's metaData.json. */
+/** Lets a call through only when `key` fits the project named by `repoName`, or by `forkRepo` for an offer. */
 export async function verifyOwner(req: Request, res: Response, next: NextFunction): Promise<void> {
-  const repoName = textField(req.body, 'repoName');
+  const repoName = textField(req.body, 'repoName') ?? textField(req.body, 'forkRepo');
   const key = textField(req.body, 'key');
   if (!repoName || !key) {
     res.status(400).json({ error: 'Missing key or RepoName' });
@@ -21,7 +21,6 @@ export async function verifyOwner(req: Request, res: Response, next: NextFunctio
       res.status(403).json({ error: 'Invalid key, permission denied' });
       return;
     }
-    res.locals.metaSha = metaFile.sha;
     res.locals.repoName = repoName;
   } catch (error) {
     logError('verifyOwner', error);

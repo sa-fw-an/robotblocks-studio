@@ -22,6 +22,9 @@ import { handleReportProject } from '../controllers/report-project.ts';
 import { handleSearchProjects } from '../controllers/search-projects.ts';
 import { handleToggleVisibility } from '../controllers/toggle-visibility.ts';
 import { announceGitHostMode } from '../lib/choose-git-host.ts';
+import { readStorageLimit } from '../lib/storage.ts';
+import { checkFields } from '../middleware/check-fields.ts';
+import { makeDailyShare } from '../middleware/daily-share.ts';
 import { verifyOwner } from '../middleware/verify-owner.ts';
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
@@ -42,41 +45,53 @@ function hourlyLimit(limit: number, error: string) {
   });
 }
 
+// Reading a list or a picture is quick; a class looking at Planet from one address stays under this.
+function addReads(router: Router): void {
+  const read = hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.');
+  // These hand out whole saves, or run git over many versions.
+  const readMuch = hourlyLimit(600, 'Too many calls. Limit: 600 per hour.');
+  router.get('/openPR', readMuch, handleGetOpenPullRequests);
+  router.get('/commitHistory', readMuch, handleGetCommits);
+  router.get('/getProjectDataAtCommit', readMuch, handleGetProjectDataWithCommit);
+  router.get('/download/:repoName', readMuch, handleDownloadProject);
+  router.get('/getProjectData', read, handleGetProjectData);
+  router.get('/allRepos', read, handleGetProjects);
+  router.get('/search', read, handleSearchProjects);
+  router.get('/tagManifest', read, handleGetTagManifest);
+  router.get('/project/:repoName', read, handleGetProjectDetails);
+  router.get('/likes/:repoName', read, handleGetLikeCount);
+  router.get('/thumbnail/:repoName', read, handleGetThumbnail);
+}
+
+// Each limit stands before the body is read, so a caller over it costs nothing.
+function addChanges(router: Router): void {
+  const share = makeDailyShare();
+  const body = [share.body, express.json({ limit: MOST_BODY_SIZE }), checkFields];
+  const make = hourlyLimit(60, 'Too many new projects from this IP. Limit: 60 per hour.');
+  const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
+  // Stops scripted mass publishing, floods of reports, and guessing an owner key.
+  const publish = hourlyLimit(10, 'Too many publish requests from this IP. Limit: 10 per hour.');
+  const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
+  const toggle = hourlyLimit(20, 'Too many visibility requests from this IP. Limit: 20 per hour.');
+  router.post('/create', make, body, handleCreateProject);
+  router.post('/fork', make, body, share.copy, handleForkProject);
+  router.post('/forkHistory', make, body, share.copy, handleForkWithHistory);
+  router.put('/edit', change, body, verifyOwner, handleEditProject);
+  router.post('/create-pr', change, body, verifyOwner, handleCreatePR);
+  router.post('/createBranch', change, body, verifyOwner, handleCreateBranch);
+  router.post('/like', change, body, handleLikeProject);
+  router.post('/publish', publish, body, verifyOwner, handlePublishProject);
+  router.put('/toggleVisibility', toggle, body, handleToggleVisibility);
+  router.post('/report', report, body, handleReportProject);
+}
+
 /** Planet's routes, mounted at /api/github. Each call makes new rate limits, so each server counts on its own. */
 export function makeProjectRouter(): Router {
   announceGitHostMode();
+  // A wrong limit stops the server at its start, not at the first upload.
+  readStorageLimit();
   const router = express.Router();
-  router.use(express.json({ limit: MOST_BODY_SIZE }));
-  // Stops scripted mass publishing, floods of reports, and guessing an owner key.
-  const publishLimiter = hourlyLimit(
-    10,
-    'Too many publish requests from this IP. Limit: 10 per hour.',
-  );
-  const reportLimiter = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
-  const toggleLimiter = hourlyLimit(
-    20,
-    'Too many visibility requests from this IP. Limit: 20 per hour.',
-  );
-  router.post('/create', handleCreateProject);
-  router.post('/fork', handleForkProject);
-  router.post('/forkHistory', handleForkWithHistory);
-  router.put('/edit', verifyOwner, handleEditProject);
-  router.post('/create-pr', handleCreatePR);
-  router.get('/openPR', handleGetOpenPullRequests);
-  router.get('/commitHistory', handleGetCommits);
-  router.get('/getProjectDataAtCommit', handleGetProjectDataWithCommit);
-  router.get('/getProjectData', handleGetProjectData);
-  router.get('/allRepos', handleGetProjects);
-  router.get('/search', handleSearchProjects);
-  router.get('/tagManifest', handleGetTagManifest);
-  router.get('/project/:repoName', handleGetProjectDetails);
-  router.post('/like', handleLikeProject);
-  router.get('/likes/:repoName', handleGetLikeCount);
-  router.post('/createBranch', handleCreateBranch);
-  router.get('/thumbnail/:repoName', handleGetThumbnail);
-  router.get('/download/:repoName', handleDownloadProject);
-  router.post('/publish', publishLimiter, verifyOwner, handlePublishProject);
-  router.put('/toggleVisibility', toggleLimiter, handleToggleVisibility);
-  router.post('/report', reportLimiter, handleReportProject);
+  addReads(router);
+  addChanges(router);
   return router;
 }

@@ -26,13 +26,21 @@ export function makeForkMeta(originalRepoUrl: string, originalMeta: unknown, nam
   return { key, meta };
 }
 
+// A fork of a fork of a fork would soon have a name too long for a folder.
+const MOST_KEPT_NAME_CHARS = 100;
+
+/** The start of a fork's name: the original's, cut when it is long. */
+export function shortName(repo: string): string {
+  return repo.slice(0, MOST_KEPT_NAME_CHARS);
+}
+
 /** Copies a project's newest save into a new repo of its own, with a new owner key. */
 export async function forkRepo(originalRepo: string, names: ForkNames): Promise<Fork> {
   const host = getGitHost();
   const projectData = await getRepoJson(host, originalRepo, 'projectData.json');
   const originalMeta = await getRepoJson(host, originalRepo, 'metaData.json');
   const { key, meta } = makeForkMeta(host.repoUrl(originalRepo), originalMeta, names);
-  const repoName = `fork-${originalRepo}-${randomUUID()}`;
+  const repoName = `fork-${shortName(originalRepo)}-${randomUUID()}`;
   await host.createRepo(repoName, `Fork of ${originalRepo}`);
   const files = { 'projectData.json': projectData, 'metaData.json': meta };
   await Promise.all(

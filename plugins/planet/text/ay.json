@@ -11,7 +11,6 @@
     "back": "Proyectojar kutt'aña",
     "tutorial": "Kunjams irnaqi",
     "search": "Proyectonaka jaqinaka thaqaña",
-    "openSettings": "Wakicht'awinak jist'araña",
     "tryAgain": "Mayamp yant'aña"
   },
   "screens": {
@@ -235,9 +234,10 @@
     "offered": "Mayjt'awinakamax churatawa. Luririx katuqaspawa."
   },
   "problems": {
-    "off": "Aka servidorax jan Planetampiw irnaqaski. Wakicht'awinakan yaqha ajllim.",
+    "off": "Aka servidorax jan Planetampiw irnaqaski.",
     "noAnswer": "Planetax janiw jaysiti. Mä juk'a pachat wasitat yant'am.",
     "tooMany": "Walja mayakiw. Mä juk'a suyam, ukat wasitat yant'am.",
+    "full": "Planet phuqhantatawa. Jichhax janiw machaq imañjamäkiti.",
     "wrongKey": "Aka navegadorax janiw uka proyecto mayjt'aykaspati.",
     "notFound": "Uka proyectox janiw Planetankxiti.",
     "badInput": "Planetax janiw uk apnaqkaspati. Arunak uñakipam ukat wasitat yant'am.",
@@ -248,11 +248,11 @@
     "tooManyWaiting": "5 waqaychatanakaw mayachañ suyaski. Internetar mantam nayraqat apayañataki.",
     "stillWaiting": "Aka proyectox nayraqat internetar mantañ suyaski.",
     "other": "Servidoran kunas jan walikïtayna. Wasitat yant'am.",
-    "notConnected": "Planetatakix mä servidor munasi. Direccionap Wakicht'awinakan yapxatam."
+    "notConnected": "Planetatakix mä servidor munasi."
   },
   "link": {
     "pressPlay": "Aka lurawi ist'añatakix Waqachiy limt'am.",
     "play": "Waqachiy",
-    "notConnected": "Aka enlacex Planetankir mä proyecto jist'ari, ukampis Planetax janiw mayachatäkiti. Wakicht'awinakan mä servidor yapxatam, ukat enlace wasitat jist'aram."
+    "notConnected": "Aka enlacex Planetankir mä proyecto jist'ari, ukampis Planetax janiw mayachatäkiti."
   }
 }

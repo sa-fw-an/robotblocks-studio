@@ -242,7 +242,6 @@
       "sections": {
         "general": "Taqinitaki",
         "look": "Uñnaqa, jach'a jisk'a",
-        "online": "Internet",
         "plugins": "Bloquenaka, herramientanaka"
       },
       "reset": "Nayrir wakicht'awinakar kutt'ayaña",
@@ -295,19 +294,6 @@
       "whatYouMake": {
         "label": "Kuns luraskta",
         "help": "Kawkïr bloquenaksa, herramientanaksa nayraqat uñacht'ayaña. Mayjt'ayasax aka manqhankir pluginanakaw mayjt'i."
-      },
-      "server": {
-        "label": "Servidor chiqapa",
-        "help": "Computadoraman mä servidorax Jiskt'aña, Planet ukanak yapxatarakispawa. Ch'usa jaytam, sapaki irnaqañataki.",
-        "example": "http://localhost:8787",
-        "off": "Sapakiw irnaqaskta.",
-        "connecting": "Mayachasiski…",
-        "lost": "Mayachawix pirdxiwa, wasitat yant'askiwa. Servidorax sarantaski uk uñakipam.",
-        "connected": "Mayachatawa: aka servidorax {features} churi.",
-        "offersNothing": "Mayachatawa, ukampis aka servidorax janiw kunsa churkiti.",
-        "badAddress": "Ukax janiw web chiqäkiti. http:// jan ukax https:// ukampiw qallti.",
-        "turnOn": "{plugins} qhantayaña",
-        "allOn": "Taqi churkixa qhantatawa"
       },
       "install": "App uchaña",
       "installHelp": "RobotBlocks Studio aka aparatur uchma, ukhamat app ukham jist’asispa, internet janis utjkipansa."

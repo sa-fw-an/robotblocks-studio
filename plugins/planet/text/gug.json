@@ -11,7 +11,6 @@
     "back": "Ejevy che proyecto-pe",
     "tutorial": "Mba’éichapa omba’apo",
     "search": "Eheka proyecto ha tapicha",
-    "openSettings": "Embojuruja Ñemboheko",
     "tryAgain": "Eñeha'ã jey"
   },
   "screens": {
@@ -235,9 +234,10 @@
     "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra."
   },
   "problems": {
-    "off": "Ko servidor omba’apo Planeta’ỹre. Eiporavo ambue Ñemboheko-pe.",
+    "off": "Ko servidor omba’apo Planeta’ỹre.",
     "noAnswer": "Planeta ndombohováiri. Eñeha’ã jey sapy’ami rire.",
     "tooMany": "Hetaiterei peteĩ jave. Eha’arõ sapy’ami, upéi eñeha’ã jey.",
+    "full": "Planet henyhẽma. Ko'ág̃a ndaikatúi oike mba'e pyahu.",
     "wrongKey": "Ko navegador ndaikatúi omoambue upe proyecto.",
     "notFound": "Upe proyecto ndaipóri véima Planeta-pe.",
     "badInput": "Planeta ndaikatúi oipuru upéva. Ehecha umi ñe’ẽ ha eñeha’ã jey.",
@@ -248,11 +248,11 @@
     "tooManyWaiting": "5 ñongatupyre oha’arõma oñembojoja hag̃ua. Eike internet-pe emondo hag̃ua raẽ.",
     "stillWaiting": "Ko proyecto oha’arõ raẽ oike hag̃ua internet-pe.",
     "other": "Oĩ mba’e osẽ vaíva servidor-pe. Eñeha’ã jey.",
-    "notConnected": "Planeta oikotevẽ peteĩ servidor. Emoĩ hu’ãha Ñemboheko-pe."
+    "notConnected": "Planeta oikotevẽ peteĩ servidor."
   },
   "link": {
     "pressPlay": "Ejopy Embopu rehendu hag̃ua ko tembiapo.",
     "play": "Embopu",
-    "notConnected": "Ko joaju ombojuruja peteĩ proyecto Planeta-pegua, ha katu Planeta ndojoajúi. Emoĩ peteĩ servidor Ñemboheko-pe, upéi embojuruja jey joaju."
+    "notConnected": "Ko joaju ombojuruja peteĩ proyecto Planeta-pegua, ha katu Planeta ndojoajúi."
   }
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ListQuery } from '../explore-calls';
-import { isFixedInSettings } from '../planet-request';
+import { isWithoutPlanet } from '../planet-request';
 import type { SharedProject } from '../read-projects';
 import { EmptyState, LoadingCards } from './empty-state';
 import { ExploreFilters } from './explore-filters';
@@ -59,7 +59,7 @@ function FoundProjects({ planet, query, found, show }: FoundProps): ReactNode {
 /** Explore: what everyone shares, by tag and order or by search words. A card opens the project up close. */
 export function Explore({ planet, query, search, show }: ExploreProps): ReactNode {
   const found = useFound(planet, query);
-  const canFilter = found.problem === null || !isFixedInSettings(found.problem);
+  const canFilter = found.problem === null || !isWithoutPlanet(found.problem);
   return (
     <div className="planet-explore">
       {canFilter && (

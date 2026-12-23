@@ -6,25 +6,14 @@ import { textField } from '../lib/request-fields.ts';
 
 const ETAG_LENGTH = 16;
 
-/** The picture type, read from the first bytes of the picture. */
-function detectMimeType(image: Buffer): string {
-  const startsWith = (bytes: number[], at = 0) =>
-    bytes.every((byte, index) => image[at + index] === byte);
-  if (startsWith([0x89, 0x50, 0x4e, 0x47])) return 'image/png';
-  if (startsWith([0xff, 0xd8])) return 'image/jpeg';
-  if (startsWith([0x52, 0x49, 0x46, 0x46]) && startsWith([0x57, 0x45, 0x42, 0x50], 8))
-    return 'image/webp';
-  if (startsWith([0x47, 0x49, 0x46])) return 'image/gif';
-  return 'application/octet-stream';
-}
-
 // The ETag changes with the picture, so a browser that has this one gets a short 304 instead.
 function sendImage(req: Request, res: Response, image: Buffer, etag: string): void {
   if (req.headers['if-none-match'] === etag) {
     res.status(304).end();
     return;
   }
-  res.setHeader('Content-Type', detectMimeType(image));
+  // Every picture was checked to be a PNG when it was kept.
+  res.setHeader('Content-Type', 'image/png');
   res.setHeader('ETag', etag);
   res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
   res.setHeader('Content-Length', image.length.toString());

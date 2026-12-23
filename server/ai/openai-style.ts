@@ -1,9 +1,9 @@
 import { fieldOf } from '../json.ts';
-import type { AiConfig } from './ai-config.ts';
+import type { AiProvider } from './ai-config.ts';
 import type { ModelRequest, ProviderCall } from './model-types.ts';
 
 /** A Chat Completions call, as OpenAI, Groq, OpenRouter, Ollama, LM Studio and vLLM all take it. */
-export function openAiCall(config: AiConfig, request: ModelRequest): ProviderCall {
+export function openAiCall(config: AiProvider, request: ModelRequest): ProviderCall {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
   // A local provider, like Ollama, needs no key.
   if (config.apiKey !== '') headers.authorization = `Bearer ${config.apiKey}`;

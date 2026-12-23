@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Browser, Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { paletteBlock } from './palette-page';
-import { setServerAddress } from './settings-page';
+import { setServerAddress } from './server-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 
 // The server Playwright starts beside the app, with live rooms on.
@@ -15,9 +15,9 @@ function roomTool(page: Page): Locator {
 async function openAppWithRooms(browser: Browser): Promise<Page> {
   const context = await browser.newContext();
   const page = await context.newPage();
+  await setServerAddress(page, ROOMS_SERVER);
   await openApp(page);
   await pickPreset(page, 'Studio');
-  await setServerAddress(page, ROOMS_SERVER);
   return page;
 }
 

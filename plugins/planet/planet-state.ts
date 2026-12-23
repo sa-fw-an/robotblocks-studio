@@ -3,7 +3,7 @@ import type { PluginApi, Project } from '@rbs/plugin-api';
 import { loadMemory, storeMemory } from './memory-storage';
 import { openDraftStorage } from './offline-drafts';
 import type { DraftStorage } from './offline-drafts';
-import { followPlanetAddress, goToBlocks, takeHomesEntry } from './planet-address';
+import { followPlanetAddress, takeHomesEntry } from './planet-address';
 import { afterReplace, afterRestore } from './planet-memory';
 import type { PlanetMemory } from './planet-memory';
 import { makeSharedBlocks } from './shared-blocks';
@@ -152,12 +152,6 @@ export function findPlanet(api: PluginApi): PlanetState {
 /** The press of Planet… in the project menu: opens the Planet menu. */
 export function openMenu(api: PluginApi): void {
   findPlanet(api).show('menu');
-}
-
-/** Opens Settings, where the server address is. Settings opens under the Planet page and over the blocks, so those show first. */
-export function openServerSettings(api: PluginApi): void {
-  goToBlocks(findPlanet(api));
-  api.tools.openSettings();
 }
 
 /** The Home tile's press: opens Planet at Explore. */

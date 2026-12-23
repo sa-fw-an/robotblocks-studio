@@ -11,6 +11,9 @@ import {
   localOrg,
 } from './local-github-paths.ts';
 
+// Reports past this many are refused until someone clears them, so they can't fill the disk.
+const MOST_REPORTS = 1_000;
+
 type Pull = PullRequest & { number: number; state: string };
 
 // Pull requests and issues are not part of git itself, so the stand-in keeps them as JSON lists.
@@ -61,14 +64,29 @@ export async function createPull(
   return created;
 }
 
+function issuesFile(repo: string): string {
+  return join(localGithubDir(), 'issues', localOrg(), `${repo}.json`);
+}
+
+/** Every issue kept for the repo named, oldest first. */
+export function listIssues(repo: string): unknown[] {
+  return readList(issuesFile(repo));
+}
+
+/** Forgets every issue of the repo named. */
+export function clearIssues(repo: string): void {
+  writeList(issuesFile(repo), []);
+}
+
 /** Keeps a new issue, like a report, for the repo named. The repo needs not exist, so reports are never lost. */
 export function createIssue(
   repo: string,
   issue: { title: string; body: string; labels: string[] },
 ): Promise<void> {
   if (!isSafeName(repo)) return Promise.reject(httpError(404, 'Not Found'));
-  const path = join(localGithubDir(), 'issues', localOrg(), `${repo}.json`);
+  const path = issuesFile(repo);
   const list = readList(path);
+  if (list.length >= MOST_REPORTS) return Promise.reject(httpError(507, 'planet-full'));
   writeList(path, [
     ...list,
     { number: list.length + 1, state: 'open', created_at: new Date().toISOString(), ...issue },
