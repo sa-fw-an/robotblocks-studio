@@ -17,16 +17,19 @@ function useHeardHz(api: PluginApi, isListening: boolean, stop: () => void): num
     if (!isListening) return;
     const mic = api.services.get<SoundMicService>('sound.mic');
     let frame = 0;
+    let isClosed = false;
     const listen = () => {
       const { loudness, hz } = mic.read();
       setHeardHz(loudness >= LOUD_ENOUGH && hz > 0 ? hz : undefined);
       frame = requestAnimationFrame(listen);
     };
     void mic.open().then((isOpen) => {
+      if (isClosed) return;
       if (isOpen) frame = requestAnimationFrame(listen);
       else stop();
     });
     return () => {
+      isClosed = true;
       cancelAnimationFrame(frame);
       mic.close();
     };
@@ -61,7 +64,7 @@ export function LiveTuner({ api, sample }: ControlProps): ReactNode {
       </button>
       {isListening && <Needle api={api} off={off} />}
       {isListening && (
-        <p aria-live="polite">
+        <p>
           {heard === undefined
             ? find('tool.listening')
             : find('tool.liveHeard')

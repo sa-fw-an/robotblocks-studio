@@ -7,6 +7,7 @@
     "tapToTurnOn": "Toque para ligar o som",
     "pausedByDevice": "O som foi pausado. Toque para ligar de novo."
   },
+  "notLoaded": "Não foi possível carregar alguns sons.",
   "picker": {
     "label": "Instrumento",
     "families": "Tipo de instrumento",

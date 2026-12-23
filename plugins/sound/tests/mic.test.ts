@@ -139,6 +139,27 @@ test('close lets go of the microphone', async () => {
   expect(mic.read().loudness).toBe(0);
 });
 
+test('a microphone two parts opened stays on until both have closed it', async () => {
+  const { mic, events } = await openedMic({ level: 0.5 });
+  await mic.open();
+
+  mic.close();
+  expect(mic.read().loudness).toBe(50);
+  mic.close();
+
+  expect(mic.read().loudness).toBe(0);
+  expect(events).toContain('track stopped');
+});
+
+test('turning the sound plugin off lets go of the microphone, however many parts opened it', async () => {
+  const { mic, events } = await openedMic({ level: 0.5 });
+  await mic.open();
+
+  mic.dispose();
+
+  expect(events).toContain('track stopped');
+});
+
 test('a microphone that arrives after close is let go at once', async () => {
   const fake = makeFakeDevices();
   const mic = makeMicService(fake.devices, LIVE);

@@ -159,17 +159,20 @@ test.each([
   expect(semitoneOf({ name: 'do', octave: 4 }, tuning)).toBe(48);
 });
 
-test('with movable do in A minor, la is the tonic A and do is C, as minor is la-based', () => {
-  const aMinor = {
-    ...C_MAJOR,
-    key: { tonic: 'A', mode: 'minor' },
-    scale: { tonic: 9, offsets: [0, 2, 3, 5, 7, 8, 10] },
-    isMovableDo: true,
-  };
-  expect(semitoneOf({ name: 'la', octave: 4 }, aMinor)).toBe(57);
-  expect(semitoneOf({ name: 'do', octave: 4 }, aMinor)).toBe(48);
-  expect(pitchFromSemitone(57, 'solfege', aMinor)).toEqual({ name: 'la', octave: 4 });
-});
+test.each(['minor', 'aeolian', 'natural-minor', 'ethiopian', 'geez'])(
+  'with movable do in A %s, la is the tonic A and do is C, as minor is la-based',
+  (mode) => {
+    const aMinor = {
+      ...C_MAJOR,
+      key: { tonic: 'A', mode },
+      scale: { tonic: 9, offsets: [0, 2, 3, 5, 7, 8, 10] },
+      isMovableDo: true,
+    };
+    expect(semitoneOf({ name: 'la', octave: 4 }, aMinor)).toBe(57);
+    expect(semitoneOf({ name: 'do', octave: 4 }, aMinor)).toBe(48);
+    expect(pitchFromSemitone(57, 'solfege', aMinor)).toEqual({ name: 'la', octave: 4 });
+  },
+);
 
 test('a semitone is named with sharps, or with flats in a flat key, and reads back the same', () => {
   const fMajor = { ...C_MAJOR, key: { tonic: 'F', mode: 'major' } };

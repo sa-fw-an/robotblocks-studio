@@ -16,4 +16,6 @@ test('octaves are named in words: an octave, two above, one below', () => {
 
 test('an interval past a thirteenth is named within an octave plus the octaves', () => {
   expect(intervalInWords(18, 31)).toBe('Perfect fifth, plus two octaves');
+  expect(intervalInWords(14, 23)).toBe('Diminished octave, plus one octave');
+  expect(intervalInWords(21, 35)).toBe('Diminished octave, plus two octaves');
 });

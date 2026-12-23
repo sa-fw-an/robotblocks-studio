@@ -11,6 +11,7 @@ import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
 import setKey from '../blocks/set-key';
 import setTemperament from '../blocks/set-temperament';
 import yToPitch from '../blocks/y-to-pitch';
+import musicMemory from '../memory';
 import { FakeFailure, makeFakeWorld, runBlock } from './fake-world';
 
 const C4 = { name: 'C', octave: 4 };
@@ -94,6 +95,16 @@ test('consonant-step-up and -down give the semitones to the next scale notes fro
 
   runBlock(pitch, world, { pitch: 'do 5' });
   expect(runBlock(consonantStepDown, world)).toBe(-1);
+});
+
+test("consonant-step-up in a beat helper steps from its owner's last pitch", () => {
+  const owner = makeFakeWorld();
+  runBlock(pitch, owner, { pitch: 'ti 4' });
+  const helper = makeFakeWorld();
+  helper.ctx.sharedMemory(musicMemory).beatHelperOwners['1'] = { thread: 2, home: 's2' };
+  helper.ctx.memoryOf = (_thread, definition) => owner.ctx.memory(definition);
+
+  expect(runBlock(consonantStepUp, helper)).toBe(1);
 });
 
 test('random solfège picks a name from the first up to the second, both included', () => {
