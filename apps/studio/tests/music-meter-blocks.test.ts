@@ -10,7 +10,6 @@ import {
   runStacks,
 } from './music-rhythm-timing';
 
-// Each test is one of "Every music block in 11 has a golden timing test", for the Meter palette.
 // At the setting's 90 quarter notes a minute, one 1/4 beat lasts exactly 2/3 of a second.
 
 const PRINT_ACTION = (word: string) => [block('logic.print', { value: word })];

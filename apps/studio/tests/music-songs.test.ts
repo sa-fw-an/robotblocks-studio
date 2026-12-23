@@ -1,29 +1,8 @@
 import { formatTrace } from '@rbs/engine';
-import { addFractions, makeFraction, readFraction } from '@rbs/plugin-api';
-import type { Fraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { musicMessages, runMusicProject } from './music-base';
+import { exactStarts } from './music-rhythm-timing';
 import { readTestFile } from './test-base';
-
-const SECONDS_PER_WHOLE_NOTE_AT_ONE_BPM = 240; // 4 quarter notes × 60 seconds
-
-type Stretch = { startSeconds: number; bpm: number; noteValues: string[] };
-
-// The expected start of each note, from exact fractions: one stretch per tempo.
-function expectedStarts(stretches: Stretch[]): number[] {
-  const starts: number[] = [];
-  for (const stretch of stretches) {
-    let place: Fraction = makeFraction(0, 1);
-    for (const noteValue of stretch.noteValues) {
-      starts.push(
-        stretch.startSeconds +
-          (place.top * SECONDS_PER_WHOLE_NOTE_AT_ONE_BPM) / (place.bottom * stretch.bpm),
-      );
-      place = addFractions(place, readFraction(noteValue) ?? makeFraction(0, 1));
-    }
-  }
-  return starts;
-}
 
 async function expectTrace(name: string) {
   const result = await runMusicProject(`${name}.json`);
@@ -48,13 +27,7 @@ test('Booked note times equal the exact expected times (from fractions) for a se
   const { bookings } = await runMusicProject('music-triplets.json');
 
   expect(bookings.notes.map((booking) => booking.at)).toEqual(
-    expectedStarts([
-      {
-        startSeconds: 0,
-        bpm: 90,
-        noteValues: ['1/4', '1/12', '1/12', '1/12', '3/8', '1/8', '1/2'],
-      },
-    ]),
+    exactStarts(['1/4', '1/12', '1/12', '1/12', '3/8', '1/8', '1/2']),
   );
 });
 
@@ -65,18 +38,14 @@ test('Booked note times equal the exact expected times (from fractions) for a se
       .filter((booking) => booking.channel.startsWith(`${thread}/`))
       .map((booking) => booking.at);
 
-  expect(byThread('1')).toEqual(
-    expectedStarts([
-      { startSeconds: 0, bpm: 120, noteValues: ['1/4', '1/4'] },
-      { startSeconds: 1, bpm: 60, noteValues: ['1/4', '1/2'] },
-    ]),
-  );
-  expect(byThread('2')).toEqual(
-    expectedStarts([
-      { startSeconds: 0, bpm: 180, noteValues: ['1/4', '1/4'] },
-      { startSeconds: 2 / 3, bpm: 90, noteValues: ['1/2'] },
-    ]),
-  );
+  expect(byThread('1')).toEqual([
+    ...exactStarts(['1/4', '1/4'], 0, 120),
+    ...exactStarts(['1/4', '1/2'], 1, 60),
+  ]);
+  expect(byThread('2')).toEqual([
+    ...exactStarts(['1/4', '1/4'], 0, 180),
+    ...exactStarts(['1/2'], 2 / 3, 90),
+  ]);
 });
 
 test('Booked note times equal the exact expected times (from fractions) for a set of golden songs: a round', async () => {
@@ -86,9 +55,7 @@ test('Booked note times equal the exact expected times (from fractions) for a se
   const voice2 = bookings.notes.filter((booking) => booking.channel.startsWith('2/'));
 
   // Voice 2 rests for two whole notes first, in the same tempo stretch.
-  const starts = expectedStarts([
-    { startSeconds: 0, bpm: 90, noteValues: ['2', ...melody, ...ending] },
-  ]);
+  const starts = exactStarts(['2', ...melody, ...ending]);
 
   expect(voice2.map((booking) => booking.at)).toEqual(starts.slice(1));
 });

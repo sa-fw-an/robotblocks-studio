@@ -1,12 +1,10 @@
 import { formatTrace } from '@rbs/engine';
-import { addFractions, makeFraction, readFraction } from '@rbs/plugin-api';
-import type { Fraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { musicMessages, runMusicProject } from './music-base';
 import type { Bookings } from './music-base';
+import { exactStarts } from './music-rhythm-timing';
 import { readTestFile } from './test-base';
 
-const SECONDS_PER_WHOLE_NOTE = 240 / 90; // at the default 90 quarter notes per minute
 const C4_HZ = 440 * 2 ** (-9 / 12);
 
 // One line per booking, its time and hertz rounded to a millionth, so the golden file reads easily.
@@ -45,14 +43,9 @@ test('golden song: every booked hertz of the tuning song matches its golden file
   expect(formatBookings(bookings)).toBe(readTestFile('music-tuning.hertz').trimEnd());
 });
 
-test('Every music block in 11 has a golden timing test: each note of the tuning song starts at its exact place from fractions', async () => {
+test('each note of the tuning song starts at its exact place from fractions', async () => {
   const { notes } = await runTuningSong();
-  let place: Fraction = makeFraction(0, 1);
-  const expectedStarts = notes.map((note) => {
-    const start = (place.top * SECONDS_PER_WHOLE_NOTE) / place.bottom;
-    place = addFractions(place, readFraction(note.noteValue) ?? makeFraction(0, 1));
-    return start;
-  });
+  const expectedStarts = exactStarts(notes.map((note) => note.noteValue));
 
   expect(notes.map((note) => note.start)).toEqual(
     expectedStarts.map((start) => expect.closeTo(start, 9) as number),
