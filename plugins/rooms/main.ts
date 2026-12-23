@@ -2,7 +2,7 @@ import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { closeDoor } from './door';
 import { goBackToRoom, leaveRoom } from './room-actions';
-import { closeLine, endLine } from './room-line';
+import { closeLine } from './room-line';
 import { forgetRoomLink, readRoomLink } from './room-link';
 import { findRoomState, makeRoomState, show } from './room-state';
 import type { RoomState } from './room-state';
@@ -28,8 +28,6 @@ function start(api: PluginApi): void {
   const state = makeRoomState(api);
   state.stopWatching = state.server.watchFeature('rooms', (found) => {
     if (!found.isOn) return;
-    // The rooms are at the old address, so this one is over here.
-    if (state.line !== undefined && state.line.address !== found.address) endLine(state.line);
     openInvitation(state);
     void goBackToRoom(state);
   });
