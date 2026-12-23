@@ -225,3 +225,14 @@ test('the ids of the blocks made are kept, so the next Make blocks can find them
 
   expect(record.kept.at(-1)).toMatchObject({ made: ['new1'] });
 });
+
+test('the beats box can be emptied to type a new number, and left empty shows the old one', async () => {
+  await showMeter(THREE_FOUR);
+  const box = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Beats in a bar' });
+
+  fireEvent.change(box, { target: { value: '' } });
+  expect(box.value).toBe('');
+  fireEvent.blur(box);
+
+  expect(box.value).toBe('3');
+});
