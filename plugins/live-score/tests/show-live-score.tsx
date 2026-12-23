@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject, makeFraction } from '@rbs/plugin-api';
+import { defineBlock, PLUGIN_API_VERSION, isPlainObject, makeFraction } from '@rbs/plugin-api';
 import type {
   PlainObject,
   PlainValue,
@@ -27,9 +27,9 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
+function standIn(name: string, contents: PluginContents = {}): CatalogEntry {
   const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
+  return { info: { ...label, needs: [] }, load: () => Promise.resolve(contents) };
 }
 
 // The music a project starts with when it changes none: 90, 4/4, C major, A4 at 440 Hz.
@@ -40,8 +40,18 @@ const STARTING_MUSIC: StartingMusic = {
   a4: 440,
 };
 
-const musicStandIn = standIn('music', (api) => {
-  api.services.provide('music.settings', { startingMusic: () => STARTING_MUSIC });
+// The Start block, with the shape and the mouth of logic's own.
+const START_BLOCK = defineBlock({
+  name: 'start',
+  palette: 'action',
+  shape: 'start',
+  trigger: 'play',
+});
+
+const musicStandIn = standIn('music', {
+  start: (api) => {
+    api.services.provide('music.settings', { startingMusic: () => STARTING_MUSIC });
+  },
 });
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
@@ -79,14 +89,19 @@ export async function showLiveScore(changeBase: (base: BaseParts) => void = () =
       { info, load: () => Promise.resolve(contents) },
       standIn('tools'),
       musicStandIn,
-      standIn('score', (api) => {
-        api.services.provide('score', { placeDrum, writeHeard, pickupOf, meterNumbers });
+      standIn('logic', { blocks: [START_BLOCK] }),
+      standIn('score', {
+        start: (api) => {
+          api.services.provide('score', { placeDrum, writeHeard, pickupOf, meterNumbers });
+        },
       }),
-      standIn('sound', (api) => {
-        api.services.provide('sound', makeSoundStandIn(played));
+      standIn('sound', {
+        start: (api) => {
+          api.services.provide('sound', makeSoundStandIn(played));
+        },
       }),
     ],
-    chosen: [info.name, 'sound'],
+    chosen: [info.name, 'sound', 'logic'],
     base,
     reportError: (error) => {
       throw error;
