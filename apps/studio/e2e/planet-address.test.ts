@@ -27,8 +27,10 @@ test('Open Settings from a Planet opened at Home shows Settings over the blocks,
   await openWithPlanet(page);
   const planet = await openPlanetFromHome(page);
 
-  // A server that stops offering Planet is a reason to open Settings.
+  // A server that stops offering Planet is a reason to open Settings. The open page hears of it at its next question.
   await changeOffer(page, ['ai']);
+  await planet.getByRole('searchbox').fill('rain');
+  await page.keyboard.press('Enter');
   await planet.getByRole('button', { name: 'Open Settings' }).click();
 
   const settings = page.getByRole('dialog', { name: 'Settings' });

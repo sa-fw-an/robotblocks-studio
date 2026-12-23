@@ -2980,7 +2980,7 @@
       }
     ],
     "mouths": [],
-    "help": "Doubles the size of an interval."
+    "help": "Makes an augmented interval name doubly augmented, one semitone wider, and a diminished one doubly diminished, one semitone narrower. Doubles any other interval or number."
   },
   {
     "name": "music.duplicate",
@@ -3266,6 +3266,22 @@
     "help": "Sets how fast every turtle plays, unless it has set its own tempo."
   },
   {
+    "name": "music.measure-scalar-inside",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "scale steps inside",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "How many steps of the scale it is from the first pitch inside to the second. Nothing inside is played."
+  },
+  {
     "name": "music.measure-scalar",
     "plugin": "Music",
     "palette": "Intervals",
@@ -3284,6 +3300,22 @@
     ],
     "mouths": [],
     "help": "How many steps of the scale it is from the first pitch to the second."
+  },
+  {
+    "name": "music.measure-semitones-inside",
+    "plugin": "Music",
+    "palette": "Intervals",
+    "label": "semitones inside",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "How many semitones it is from the first pitch inside to the second. Nothing inside is played."
   },
   {
     "name": "music.measure-semitones",
@@ -3379,6 +3411,22 @@
     "help": "Each note inside quickly visits a nearby pitch and comes back, like sol la sol."
   },
   {
+    "name": "music.note-count-inside",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "note count inside",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "How many notes the blocks inside play, counted without playing them. Rests count too."
+  },
+  {
     "name": "music.note-count",
     "plugin": "Music",
     "palette": "Meter",
@@ -3425,6 +3473,22 @@
     "slots": [],
     "mouths": [],
     "help": "The value of the note this block is inside, like 1/4. Outside a note, the value of the last note played."
+  },
+  {
+    "name": "music.note-values-sum-inside",
+    "plugin": "Music",
+    "palette": "Meter",
+    "label": "sum note values inside",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "How long the notes inside last, in whole notes, counted without playing them: a 1/4 and a 1/8 note give 3/8."
   },
   {
     "name": "music.note-values-sum",

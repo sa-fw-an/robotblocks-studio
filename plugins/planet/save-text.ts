@@ -1,4 +1,4 @@
-import { base64ToBytes, bytesToBase64 } from './base64';
+import { base64ToBytes, bytesToBase64 } from '@rbs/plugin-api';
 
 const BASE64 = /^[A-Za-z0-9+/]*={0,2}$/;
 
