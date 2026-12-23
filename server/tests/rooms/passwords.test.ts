@@ -80,10 +80,10 @@ test('a room takes only 100 wrong passwords a minute, from however many addresse
   const ada = await makeClosedRoom(address, LOCKED);
   const url = `${address}/${ada.room}/join`;
   const ben = (await post(url, { name: 'Ben', password: PASSWORD })).body;
-  for (let count = 0; count < 100; count += 1) {
-    const guess = await post(url, { name: 'Mal', password: 'red drum' }, `10.0.1.${count}`);
-    expect(guess).toEqual(WRONG);
-  }
+  const guesses = Array.from({ length: 100 }, (_item, index) =>
+    post(url, { name: 'Mal', password: 'red drum' }, `10.0.1.${index}`),
+  );
+  for (const guess of await Promise.all(guesses)) expect(guess).toEqual(WRONG);
 
   expect(await post(url, { name: 'Mal', password: PASSWORD }, '10.0.2.1')).toEqual(TOO_MANY);
   expect((await post(url, { name: 'Ben', pass: ben.pass })).status).toBe(200);
