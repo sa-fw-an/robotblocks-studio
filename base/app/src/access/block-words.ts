@@ -120,7 +120,7 @@ function nameShape({ findText }: Reading, definition: BlockDefinition): string {
   // A plugin's value type has no words of its own yet, so it is read by its short name, like "color".
   const type = BASE_TYPES.includes(definition.gives)
     ? findText(`access.types.${definition.gives}`)
-    : definition.gives.slice(definition.gives.indexOf('.') + 1);
+    : shortNameOf(definition.gives);
   return fillWords(shape, { type });
 }
 

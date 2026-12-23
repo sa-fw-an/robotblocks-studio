@@ -51,7 +51,7 @@ export function SavePointRow({
   remove,
 }: SavePointRowProps): ReactNode {
   const { name, made, blockCount } = savePoint;
-  const find = (key: string) => api.text.find(key).replace('{name}', name);
+  const find = (key: string) => api.text.find(key).replace('{name}', () => name);
   return (
     <li className="save-points-row">
       <span className="save-points-dot" aria-hidden="true" />

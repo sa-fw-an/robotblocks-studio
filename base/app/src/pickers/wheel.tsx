@@ -101,7 +101,8 @@ type RingViewProps = {
 // One ring is one Tab stop, so Tab moves to the next ring; arrows move round its wedges.
 function RingView({ layout, isAlternate, onPick }: RingViewProps) {
   const { ring } = layout;
-  const roving = useRovingFocus(ring.wedges.length, 0);
+  const pickedIndex = ring.wedges.findIndex((wedge) => wedge.key === ring.picked);
+  const roving = useRovingFocus(ring.wedges.length, Math.max(0, pickedIndex));
   const [hasFocus, setHasFocus] = useState(false);
   // Every other ring is a shade darker, so the rings read apart at a glance.
   const className = isAlternate ? 'rbs-wheel-ring is-alternate' : 'rbs-wheel-ring';
@@ -126,7 +127,7 @@ function RingView({ layout, isAlternate, onPick }: RingViewProps) {
             onPick(wedge.key);
           }}
           onKeyDown={(event) => {
-            roving.handleKey(event, () => {
+            roving.handleKey(event, event.key, () => {
               onPick(wedge.key);
             });
           }}

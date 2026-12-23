@@ -1,7 +1,12 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, PluginContents, ProgramApi, Project } from '@rbs/plugin-api';
+import type { EditStep, ProgramApi, Project } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { MusicKeyService } from '../../music/services';
 import type { HitBooking, NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import contents from '../main';
@@ -17,20 +22,7 @@ type Asked = {
   hits: Omit<HitBooking, 'at'>[];
 };
 
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, standInContents: PluginContents): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
-
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { 'phrase-maker': english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ 'phrase-maker': english });
 
 function notInThisFake(): never {
   throw new Error('The Phrase Maker should not need this');
@@ -89,21 +81,15 @@ function playInTime(
 
 // Music's stand-in gives the project tempo, which the preview plays at, its pitch reader and its key speller.
 function musicAt(bpm: number, musicKey: MusicKeyService): CatalogEntry {
-  return standIn('music', {
-    start: (api) => {
-      api.services.provide('music.tempo', { projectTempo: () => bpm });
-      api.services.provide('music.pitches', PITCHES);
-      api.services.provide('music.key', musicKey);
-    },
+  return makeServicePlugin('music', {
+    'music.tempo': { projectTempo: () => bpm },
+    'music.pitches': PITCHES,
+    'music.key': musicKey,
   });
 }
 
 // The turtle's stand-in only gives its service, which tells the Phrase Maker it is on.
-const TURTLE = standIn('turtle', {
-  start: (api) => {
-    api.services.provide('turtle', {});
-  },
-});
+const TURTLE = makeServicePlugin('turtle', { turtle: {} });
 
 // It shows whatever project the test put in `shown`, and only records the edit steps it is given.
 function makeFakeProgram(shown: { project: Project }, record: Asked): ProgramApi {
@@ -130,27 +116,22 @@ export async function startPhraseMaker(
   const shown = { project };
   base.program = makeFakeProgram(shown, record);
   const sound = makeFakeSound(record, hasDrums);
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools', {
-        palettes: [{ name: 'tools', color: 'tools' }],
-        colors: { tools: 'green' },
-      }),
-      standIn('sound', {
-        start: (api) => {
-          api.services.provide('sound', sound);
+      makePlugin('tools', {
+        contents: {
+          palettes: [{ name: 'tools', color: 'tools' }],
+          colors: { tools: 'green' },
         },
       }),
+      makeServicePlugin('sound', { sound }),
       musicAt(bpm, musicKey),
-      standIn('logic', {}),
+      makePlugin('logic'),
       ...(hasTurtle ? [TURTLE] : []),
     ],
-    chosen: hasTurtle ? [info.name, 'turtle'] : [info.name],
+    hasTurtle ? [info.name, 'turtle'] : [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return { kernel, api: kernel.apiFor(info.name), record, shown };
 }

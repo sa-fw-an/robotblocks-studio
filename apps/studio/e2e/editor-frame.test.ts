@@ -3,7 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { paletteBlock, paletteTree } from './palette-page';
-import { middleOf, mouseDrag } from './pointer-page';
+import { boxOf, middleOf, mouseDrag } from './pointer-page';
 import { toolsTab } from './tool-page';
 
 function rail(page: Page): Locator {
@@ -20,8 +20,7 @@ function railPalette(page: Page, name: string): Locator {
 
 // Where an element starts and ends along the window's width.
 async function sidesOf(element: Locator): Promise<{ start: number; end: number }> {
-  const box = await element.boundingBox();
-  if (box === null) throw new Error('The element is not on the page');
+  const box = await boxOf(element);
   return { start: box.x, end: box.x + box.width };
 }
 

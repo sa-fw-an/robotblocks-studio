@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import arpeggio from '../blocks/arpeggio';
 import chord from '../blocks/chord';
 import chordNote from '../blocks/chord-note';
@@ -7,7 +8,7 @@ import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import rest from '../blocks/rest';
 import setKey from '../blocks/set-key';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 function playedPitches(world: FakeWorld): unknown[] {

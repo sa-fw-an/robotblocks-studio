@@ -1,15 +1,13 @@
 import { render } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type {
-  EditStep,
-  NewBlock,
-  PlainValue,
-  PluginContents,
-  Project,
-  ToolWindow,
-} from '@rbs/plugin-api';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
+import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { NoteBooking, PreviewStep, SoundService } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
@@ -29,35 +27,9 @@ export type ToolRecord = {
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
 export const TEMPO = 120;
 
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
-}
+const findEnglish = makeFindWords({ [info.name]: english });
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { [info.name]: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
-
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: 'Song',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Song' };
 
 function notInThisFake(): never {
   throw new Error('This tool should not need this');
@@ -142,28 +114,21 @@ function startTool(setup: FoundBlock[], record: ToolRecord, columns: number) {
     apply: (step) => record.applied.push(step),
   };
   const sound = fakeSound(record);
-  return startPlugins({
-    catalog: [
+  return startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools', (api) => {
-        api.services.provide('tools', fakeTools(setup, record));
+      makeServicePlugin('tools', { tools: fakeTools(setup, record) }),
+      makeServicePlugin('music', {
+        'music.tempo': { projectTempo: () => TEMPO },
+        'music.pitches': PITCHES,
+        'music.key': F_MAJOR_KEY,
       }),
-      standIn('music', (api) => {
-        api.services.provide('music.tempo', { projectTempo: () => TEMPO });
-        api.services.provide('music.pitches', PITCHES);
-        api.services.provide('music.key', F_MAJOR_KEY);
-      }),
-      standIn('sound', (api) => {
-        api.services.provide('sound', sound);
-      }),
-      standIn('logic'),
+      makeServicePlugin('sound', { sound }),
+      makePlugin('logic'),
     ],
-    chosen: [info.name],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
 }
 
 /** Shows the Arpeggio tool with only its needs as stand-ins, opened from a tool block with `columns` steps holding `setup`, with what its window kept before. */

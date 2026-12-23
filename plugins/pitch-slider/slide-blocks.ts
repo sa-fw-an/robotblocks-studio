@@ -1,3 +1,4 @@
+import { greatestCommonDivisor } from '@rbs/plugin-api';
 import type { NewBlock } from '@rbs/plugin-api';
 import type { PreviewStep } from '../sound/services';
 import { splitAtRests } from './slide-path';
@@ -9,13 +10,9 @@ const GLIDE_LENGTH = '1/16';
 // Hertz keep two decimals, as the label shows.
 const HUNDREDTHS = 100;
 
-function greatestDivisor(left: number, right: number): number {
-  return right === 0 ? left : greatestDivisor(right, left % right);
-}
-
 // 4 sixteenths is `1/4`, as a note value slot saves it.
 function noteValueText(sixteenths: number): string {
-  const divisor = greatestDivisor(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
+  const divisor = greatestCommonDivisor(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
   return `${String(sixteenths / divisor)}/${String(SIXTEENTHS_PER_WHOLE_NOTE / divisor)}`;
 }
 

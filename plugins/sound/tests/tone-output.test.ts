@@ -7,12 +7,16 @@ const toneContext = vi.hoisted(() => {
   return {
     listeners,
     timerSeconds: [] as number[],
+    timers: [] as (() => void)[],
     isOffline: false,
     state: 'suspended',
     rawContext: { currentTime: 0 },
     on: (_event: string, listener: () => void) => listeners.add(listener),
     off: (_event: string, listener: () => void) => listeners.delete(listener),
-    setTimeout: (_callback: () => void, seconds: number) => toneContext.timerSeconds.push(seconds),
+    setTimeout: (callback: () => void, seconds: number) => {
+      toneContext.timers.push(callback);
+      toneContext.timerSeconds.push(seconds);
+    },
   };
 });
 
@@ -90,6 +94,7 @@ beforeEach(() => {
   heard.wiring.length = 0;
   heard.fetched.length = 0;
   toneContext.timerSeconds.length = 0;
+  toneContext.timers.length = 0;
   toneContext.isOffline = false;
 });
 
@@ -178,6 +183,21 @@ test("each thread's voices play into that thread's own gain, which leads to the 
     output.threadOutputs.get(5),
   ]);
   expect(heard.wiring.filter((wire) => wire === 'Gain -> Gain')).toHaveLength(2);
+});
+
+test("an ended thread's gain is let go when the next thread first sounds, a running or sounding one's is kept", () => {
+  const running = new Set([1, 2, 3]);
+  const output = makeToneOutput((thread) => running.has(thread));
+  output.startVoice({ ...SYNTH_VOICE, channel: '1/sound.sine' });
+  output.startVoice({ ...SYNTH_VOICE, channel: '2/sound.sine' });
+  for (const letGo of toneContext.timers) letGo();
+  output.startVoice({ ...SYNTH_VOICE, channel: '3/sound.sine' });
+  running.delete(2);
+  running.delete(3);
+
+  output.startVoice({ ...SYNTH_VOICE, channel: '4/sound.sine' });
+
+  expect([...output.threadOutputs.keys()]).toEqual([1, 3, 4]);
 });
 
 test('a preview, which belongs to no thread, plays straight into the master volume', () => {

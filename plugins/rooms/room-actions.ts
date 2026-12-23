@@ -8,7 +8,7 @@ import type { RememberedRoom } from './remembered';
 import { forgetRoom, readName, readRememberedRoom, rememberName, rememberRoom } from './remembered';
 import { callRooms, leaveSeat } from './room-calls';
 import { openRoom, sendWaiting } from './room-connection';
-import { fetchFiles, sendFiles } from './room-files';
+import { NO_SPACE_ERRORS, fetchFiles, sendFiles } from './room-files';
 import { closeLine } from './room-line';
 import { holdSeat } from './seat-lock';
 import { makeRoomEvents } from './room-events';
@@ -106,7 +106,10 @@ export async function makeRoom(
     return;
   }
   const problem = await sendFiles(state, seat, assets);
-  if (problem !== undefined) api.notify('tooBig', { kind: 'warning' });
+  if (problem !== undefined) {
+    const words = NO_SPACE_ERRORS.includes(problem) ? 'tooBig' : problemKey(problem);
+    api.notify(words, { kind: 'warning' });
+  }
   await enter(state, seat, name, shared);
 }
 

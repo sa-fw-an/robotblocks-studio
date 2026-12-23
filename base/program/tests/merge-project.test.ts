@@ -1,17 +1,8 @@
 import { expect, test } from 'vitest';
-import type { Project, ProjectAsset } from '@rbs/plugin-api';
+import type { Project } from '@rbs/plugin-api';
 import { createProgram, ProjectFileError } from '../src/index';
 import type { InstalledPlugin } from '../src/index';
-import { makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
-
-const BELL: ProjectAsset = {
-  id: 'a1',
-  name: 'bell.wav',
-  type: 'audio/wav',
-  size: 4,
-  hash: 'bell-hash',
-  file: 'assets/a1.wav',
-};
+import { BELL, makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
 // Two stacks: start → print "sea" at 40, 60, and a repeat holding a print at 240, 20.
 function makeOtherProject(): Project {
@@ -88,7 +79,7 @@ test("the other project's files come along, and a file this project has is used 
   });
   const other = { ...makeOtherProject(), assets: [BELL, horn] };
 
-  program.merge(JSON.stringify(other), makePasteSetup(['bell-hash', 'horn-hash']));
+  program.merge(JSON.stringify(other), makePasteSetup([BELL.hash, 'horn-hash']));
 
   expect(program.read().assets.map((asset) => asset.name)).toEqual(['bell.wav', 'horn.wav']);
 });

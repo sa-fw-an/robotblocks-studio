@@ -1,4 +1,4 @@
-import { isList, isPlainObject } from '@rbs/plugin-api';
+import { base64ToBytes, isList, isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import { strToU8, zipSync } from 'fflate';
 
@@ -25,7 +25,7 @@ function parseJson(text: string): PlainValue | undefined {
 
 function bytesFromBase64(text: string): Uint8Array | undefined {
   if (!BASE64.test(text) || text.length % BASE64_BLOCK === 1) return undefined;
-  return Uint8Array.from(atob(text), (letter) => letter.charCodeAt(0));
+  return base64ToBytes(text);
 }
 
 // Each added file the project lists, at its path in the save file; undefined when one can't be read.

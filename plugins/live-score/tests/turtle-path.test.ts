@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { TurtleMoved } from '../read-messages';
-import { fitViewBox, pathLinesOf } from '../turtle-path';
+import { addToPath, fitViewBox, growArea, NO_AREA, NO_PATH, pathLinesOf } from '../turtle-path';
 
 function move(changes: Partial<TurtleMoved>): TurtleMoved {
   return {
@@ -46,5 +46,11 @@ test('an arc of 90 to the right, facing up, curves round to its end', () => {
 
 test('the view box is a square round the drawing, with y turned over for the screen', () => {
   // A line 100 up: x from 0 to 0 and screen y from -100 to 0, centred in a 120 square.
-  expect(fitViewBox(pathLinesOf([move({})]))).toBe('-60 -110 120 120');
+  expect(fitViewBox(growArea(NO_AREA, pathLinesOf([move({})])))).toBe('-60 -110 120 120');
+});
+
+test('a path holds pen-down and pen-up lines apart, with y turned over for the screen', () => {
+  const lines = pathLinesOf([move({}), move({ isPenDown: false })]);
+
+  expect(addToPath(NO_PATH, lines)).toEqual({ down: 'M0,0L0,-100', up: 'M0,0L0,-100' });
 });

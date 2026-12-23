@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Project } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { scoreRubric } from '../rubric-scores';
 
 const PALETTES: Record<string, string> = {
@@ -11,20 +12,7 @@ const PALETTES: Record<string, string> = {
 
 function projectOf(names: string[]): Project {
   const blocks = Object.fromEntries(names.map((name, index) => [`b${String(index)}`, { name }]));
-  return {
-    format: 1,
-    id: 'p',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [],
-    blocks,
-  };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 test('each area counts the different kinds of block from its palettes, not how many of each', () => {

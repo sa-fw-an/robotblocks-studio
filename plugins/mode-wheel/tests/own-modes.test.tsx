@@ -66,6 +66,17 @@ test('a deleted mode can be put back', async () => {
   expect(screen.getByRole('button', { name: 'My mode' })).toBeTruthy();
 });
 
+test('Put it back goes away when another mode takes the deleted name', async () => {
+  await showModeWheel();
+  saveAs('My mode');
+  press('Delete My mode');
+  fireEvent.click(screen.getByRole('checkbox', { name: 'do♯' }));
+
+  saveAs('My mode');
+
+  expect(screen.queryByRole('button', { name: 'Put it back' })).toBeNull();
+});
+
 test('kept data that is not a mode is left out', async () => {
   const major = [true, false, true, false, true, true, false, true, false, true, false, true];
   const ownModes: PlainValue = [

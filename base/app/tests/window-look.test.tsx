@@ -7,21 +7,12 @@ import { loadBaseWords } from '../src/window/languages';
 import { makePseudoLanguage } from '../src/window/pseudo-languages';
 import { showWindow } from './window-setup';
 import { SEA_WORDS } from './sea-pieces';
-import { fakePhoneScreen } from './window-fakes';
+import { fakePhoneScreen, matchOnly } from './window-fakes';
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
-
-// Pretends the browser matches only the media queries listed.
-function matchOnly(matchingQueries: string[]): void {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: matchingQueries.includes(query),
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }));
-}
 
 function pageVariable(name: string): string {
   return document.documentElement.style.getPropertyValue(name);

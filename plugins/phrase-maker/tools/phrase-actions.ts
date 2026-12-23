@@ -42,16 +42,16 @@ export function moreActions(phrase: Phrase, words: Words): ToolAction[] {
       name: 'clear',
       label: words('clear'),
       icon: 'trash',
-      isDisabled: countMarked(grid) === 0,
+      isDisabled: countMarked(grid) === 0 && !hasLyricWords(grid),
       act: () => {
-        phrase.change(clearMarks(grid));
+        phrase.change(clearMarks(grid), phrase.selection);
       },
     },
     {
       name: 'lyrics',
       label: words(grid.hasLyrics ? 'hideLyrics' : 'showLyrics'),
       act: () => {
-        phrase.change({ ...grid, hasLyrics: !grid.hasLyrics });
+        phrase.change({ ...grid, hasLyrics: !grid.hasLyrics }, phrase.selection);
       },
     },
     { name: 'export', label: words('export'), icon: 'export', act: phrase.exportPage },
@@ -60,6 +60,10 @@ export function moreActions(phrase: Phrase, words: Words): ToolAction[] {
 
 function countMarked(grid: Grid): number {
   return grid.columns.reduce((count, column) => count + column.marked.length, 0);
+}
+
+function hasLyricWords(grid: Grid): boolean {
+  return grid.columns.some((column) => Boolean(column.lyric));
 }
 
 /** The status line's words: the note playing now, the action just made, the deleted tool block, how to start on an empty grid, or the size of the grid. */

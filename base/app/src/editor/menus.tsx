@@ -1,14 +1,18 @@
-import { useContext } from 'react';
-import type { BlockId, IconName, Position } from '@rbs/plugin-api';
+import type { BlockId, Change, IconName, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useAccess } from '../access/access-provider';
 import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
-import { copyToClipboard, deleteBlocks, duplicateBlocks, takeOutJustThis } from './block-actions';
+import {
+  copyToClipboard,
+  deleteBlocks,
+  duplicateBlocks,
+  makeTakeOutStep,
+  takeOutJustThis,
+} from './block-actions';
 import type { BlockEditor } from './block-editor';
-import { pluginIcon } from '@rbs/plugin-api';
+import { pluggedBlockId, pluginIcon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
-import { BlocksLinkContext } from '../window/rail/blocks-link';
 import { isSlotHidden } from './block-form';
 import { canCollapse, makeFoldStep } from './collapse-steps';
 import { always, findBlockOf } from './menu-entry';
@@ -106,6 +110,16 @@ function addOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): voi
   editor.view.setState({ openPicker: { block, slot }, focus: { block } });
 }
 
+type SlotChange = Extract<Change, { kind: 'setSlot' }>;
+
+// A block plugged into the slot first goes to a stack beside, which leaves the slot empty.
+function withPluggedTakenOut(editor: BlockEditor, change: SlotChange): Change[] {
+  const plugged = pluggedBlockId(change.before);
+  const takenOut = plugged === undefined ? undefined : makeTakeOutStep(editor, plugged);
+  if (takenOut === undefined) return [change];
+  return [...takenOut.changes, { ...change, before: null }];
+}
+
 // Removing it puts back its default, which hides it, as one edit step.
 function removeOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): void {
   const saved = editor.source.read().blocks[block];
@@ -116,7 +130,7 @@ function removeOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): 
   editor.source.apply({
     label: 'editor.steps.setSlot',
     source: 'user',
-    changes: [{ kind: 'setSlot', id: block, slot, before, after }],
+    changes: withPluggedTakenOut(editor, { kind: 'setSlot', id: block, slot, before, after }),
     focus: [block],
   });
 }
@@ -192,7 +206,6 @@ function SelectionMenu(props: { editor: BlockEditor; at: Position; count: number
 export function OpenMenu(props: { editor: BlockEditor }) {
   const { editor } = props;
   const menu = useStore(editor.workspace, (state) => state.menu);
-  const link = useContext(BlocksLinkContext);
   if (menu === undefined) return null;
   const isBlock = menu.kind === 'block';
   const selected = listSelectedBlocks(editor.source.read(), editor.view.getState().selection);
@@ -203,9 +216,6 @@ export function OpenMenu(props: { editor: BlockEditor }) {
     editor,
     block: isBlock ? menu.block : '',
     world: isBlock ? screenToWorld(editor, menu.at) : menu.world,
-    openPalettes: () => {
-      link?.openPalettes();
-    },
   };
   const items = (isBlock ? BLOCK_MENU : listWorkspaceMenu(editor))
     .filter((entry) => entry.isShown(menuFor))

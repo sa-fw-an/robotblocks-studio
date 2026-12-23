@@ -180,6 +180,18 @@
     "confirm": "Mayjt'awinakaj paskaña",
     "cancel": "Mayjt'ayaskakiña"
   },
+  "removeDialog": {
+    "title": "¿Aka imatxa apsuñati?",
+    "body": "“{message}” aka navegador ukankakiwa, janiw Planeta ukar sarkiti. Apsusax janiw kuttʼankaniti. Jistʼarat proyectoxa ukhamakiwa qhiparani.",
+    "confirm": "Apsuña",
+    "cancel": "Ukhamakiw"
+  },
+  "removeProjectDialog": {
+    "title": "¿Aka proyecto apsuñati?",
+    "body": "“{message}” janiw Planeta ukar sarkiti. Aka navegador ukan suyki uka imatanakapas apsutarakiniwa, janiw kuttʼankaniti. Jistʼarat proyectoxa ukhamakiwa qhiparani.",
+    "confirm": "Apsuña",
+    "cancel": "Ukhamakiw"
+  },
   "reportDialog": {
     "title": "Aka proyecto yatiyañati?",
     "body": "“{title}” yatiyam jan suma jan ukax jan jark'atäkchixa. Planeta uñjirix uñakipaniwa.",
@@ -237,6 +249,7 @@
     "synced": "Internetat anqäxan waqaychatanakamax jichhax Planetankiwa.",
     "wentBack": "Uka pacharuw kutt'awayta. Paskayax mayjt'awinakam kutt'ayaniwa.",
     "cleared": "Mayjt'awinakamax paskatawa. Paskayax kutt'ayaniwa.",
+    "removed": "Apsutaxiwa.",
     "branched": "Rama luratawa.",
     "offered": "Mayjt'awinakamax churatawa. Luririx katuqaspawa.",
     "offerClosed": "Uka mayjt'äwix janiw katuqatäkiti.",
@@ -250,7 +263,7 @@
     "off": "Aka servidorax jan Planetampiw irnaqaski.",
     "noAnswer": "Planetax janiw jaysiti. Mä juk'a pachat wasitat yant'am.",
     "tooMany": "Walja mayakiw. Mä juk'a suyam, ukat wasitat yant'am.",
-    "full": "Planet phuqhantatawa. Jichhax janiw machaq imañjamäkiti.",
+    "full": "Planeta phuqhantatawa. Jichhax janiw machaq imañjamäkiti.",
     "wrongKey": "Cuentamax janiw uka proyecto mayjtʼaykaspati.",
     "notFound": "Uka proyectox janiw Planetankxiti.",
     "badInput": "Planetax janiw uk apnaqkaspati. Arunak uñakipam ukat wasitat yant'am.",
@@ -269,7 +282,8 @@
     "notYourPassword": "Ukax janiw contraseñamäkiti.",
     "wrongCode": "Apnaqirin sutipas código de recuperación ukas janiw chiqäkiti.",
     "tooManyTries": "Walja kutiw yantʼtaxa. Mä qawqha minuto suyam, ukat wasitat yantʼam.",
-    "draftsNeedSignIn": "Jan internetan imatanak Planetar apayañatakix mantam."
+    "draftsNeedSignIn": "Jan internetan imatanak Planetar apayañatakix mantam.",
+    "onItsWay": "Planeta ukar sarxiwa, jan ukax jichhaw saraski, ukat janiw apsutäkiti."
   },
   "link": {
     "pressPlay": "Aka lurawi ist'añatakix Waqachiy limt'am.",

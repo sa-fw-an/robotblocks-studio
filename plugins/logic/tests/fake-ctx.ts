@@ -11,21 +11,12 @@ import type {
   PlainValue,
   PluginMemory,
   Project,
-  RunResult,
   Signal,
   ThreadId,
   Value,
 } from '@rbs/plugin-api';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(
-    readonly code: string,
-    readonly params: PlainObject | undefined,
-  ) {
-    super(`ctx.fail('${code}', ${JSON.stringify(params)})`);
-  }
-}
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 
 type FakeSetup = {
   // Values a lazy slot gives back, one per ask, by slot name.
@@ -59,20 +50,7 @@ export type FakeWorld = FakeRecord & { ctx: BlockCtx };
 const THREAD = { id: 1, name: 'Stack 1', stack: 'b1', home: 'b1' };
 
 function makeProject(pluginData: Record<string, PlainValue>): Project {
-  return {
-    format: 1,
-    id: 'p_test',
-    title: 'Test',
-    created: '2026-10-22T00:00:00Z',
-    modified: '2026-10-22T00:00:00Z',
-    app: '0.0.0',
-    plugins: [{ name: 'logic', version: 1 }],
-    settings: {},
-    pluginData,
-    assets: [],
-    stacks: [],
-    blocks: {},
-  };
+  return { ...EMPTY_PROJECT, plugins: [{ name: 'logic', version: 1 }], pluginData };
 }
 
 function* waitFor(record: FakeRecord, pause: Pause): MayPause<void> {
@@ -218,23 +196,7 @@ export function makeFakeWorld(setup: FakeSetup = {}): FakeWorld {
   return Object.assign(record, { ctx });
 }
 
-function isGenerator<Result>(result: RunResult<Result>): result is MayPause<Result> {
-  return typeof result === 'object' && result !== null && 'next' in result;
-}
-
-/** Runs a run result to its end, as the engine would, and gives back what it returned. */
-function finish<Result>(result: RunResult<Result>): Result {
-  if (!isGenerator(result)) return result;
-  for (;;) {
-    const step = result.next();
-    if (step.done === true) return step.value;
-  }
-}
-
 /** Runs one block in the fake world with these slot values, and gives back its value or signal. */
 export function runBlock(block: BlockDefinition, world: FakeWorld, slots: AnySlotValues = {}) {
-  if (block.shape === 'start' || block.run === undefined) {
-    throw new Error(`${block.name} has no run`);
-  }
-  return finish<unknown>(block.run(world.ctx, slots));
+  return runBlockToEnd(block, world.ctx, slots);
 }

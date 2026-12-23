@@ -177,3 +177,15 @@ test('Examples lists the examples A to Z, and its search box keeps only the matc
   });
   expect(titles()).toEqual(['Swim']);
 });
+
+test('Escape while renaming in My Projects stops the renaming and leaves the dialog open', async () => {
+  const { projectStorage } = await showWindow();
+  await projectStorage.openLastProject();
+  chooseInProjectMenu('Open…');
+  fireEvent.click(await screen.findByRole('button', { name: 'Rename Untitled project' }));
+
+  fireEvent.keyDown(screen.getByLabelText('Project name'), { key: 'Escape' });
+
+  expect(screen.queryByLabelText('Project name')).toBeNull();
+  expect(screen.getByRole('dialog', { name: 'My Projects' })).toBeTruthy();
+});

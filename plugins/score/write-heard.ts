@@ -3,6 +3,7 @@ import type { StartingMusic } from '../music/services';
 import { startOf } from './music-settings';
 import { drumPart, pitchedPart } from './parts';
 import type { NameOf, PartFrame } from './parts';
+import { notesWithLength } from './played-notes';
 import type { PlayedNote, PlayedThread } from './played-notes';
 import type { HeardNote, HeardScore } from './services';
 
@@ -14,6 +15,8 @@ function playedNoteOf(heard: HeardNote): PlayedNote {
     drums: drums.map(({ instrument }) => instrument),
     start: heard.start,
     value: heard.value,
+    at: heard.at,
+    seconds: heard.seconds,
     isAccented: false,
     ...(change === undefined ? {} : { change }),
     source: {
@@ -33,8 +36,8 @@ export function writeHeard(
   pickup: Fraction | undefined,
   nameOf: NameOf,
 ): HeardScore {
-  const played = notes.map(playedNoteOf);
-  const thread: PlayedThread = { thread: 1, stack: '', name: '', notes: played };
+  const played = notesWithLength(notes.map(playedNoteOf));
+  const thread: PlayedThread = { thread: 1, stack: '', name: '', startedAt: 0, notes: played };
   const start = startOf(music, played);
   const frame: PartFrame = { name: '', start, a4: music.a4, pickup, nameOf };
   const parts = {

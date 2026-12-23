@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, test, vi } from 'vitest';
+import { makeServicePlugin } from '../../../base/kernel/tests/test-plugins';
 import type { SoundOutputService } from '../../sound/services';
 import { recordWhatSetting } from '../record-setting';
 import { findRecording, toggleRecording } from '../recording-state';
 import { FakeStream, FakeTrack, fakeRecordingBrowser, recorders } from './fake-recording';
 import { startRecording } from './start-recording';
-import { standIn } from './start-video';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -24,9 +24,7 @@ function soundStandIn() {
       },
     }),
   };
-  const entry = standIn('sound', (api) => {
-    api.services.provide('sound.output', output);
-  });
+  const entry = makeServicePlugin('sound', { 'sound.output': output });
   return { entry, sound };
 }
 

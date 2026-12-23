@@ -49,11 +49,7 @@ function useEyeDropper(grid: Grid, pixels: Picture | undefined, say: (key: strin
 export function useScanner(props: ToolProps) {
   const { api, toolWindow } = props;
   const [rows] = useState(() => startingRows(api, toolWindow.openedFrom));
-  const [message, setMessage] = useState('noPicture');
-  const say = (key: string) => {
-    setMessage(key);
-    api.announce(key);
-  };
+  const [message, say] = useState('noPicture');
   const player = useSweepPlayer(api);
   const grid = useGrid(props, rows.length, player.stop);
   const scanned = useScanPicture(api, grid, say);

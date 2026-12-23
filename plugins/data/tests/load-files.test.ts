@@ -1,12 +1,13 @@
 import { expect, test } from 'vitest';
 import type { ProjectAsset } from '@rbs/plugin-api';
+import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 import get from '../blocks/get';
 import heap from '../blocks/heap';
 import loadDictionary from '../blocks/load-dictionary';
 import loadHeap from '../blocks/load-heap';
 import contents from '../main';
 import type { DataService } from '../services';
-import { FakeFailure, makeFakeCtx, makeFakeRun, runBlock } from './fake-ctx';
+import { makeFakeCtx, makeFakeRun } from './fake-ctx';
 import { startData } from './start-data';
 
 const HEAP_FILE: ProjectAsset = {
@@ -51,15 +52,15 @@ test('a picture, a file this browser lacks, or no file chosen reads as no text',
 test('load heap fills the heap from the list in the file', () => {
   const ctx = makeFakeCtx(makeFakeRun({ a1: '[7, "sol", 3]' }));
 
-  runBlock(loadHeap, ctx, { file: { asset: 'a1' } });
+  runBlockToEnd(loadHeap, ctx, { file: { asset: 'a1' } });
 
-  expect(runBlock(heap, ctx)).toBe('[7,"sol",3]');
+  expect(runBlockToEnd(heap, ctx)).toBe('[7,"sol",3]');
 });
 
 test('load heap with no file to read stops with "missing file"', () => {
   const ctx = makeFakeCtx(makeFakeRun());
 
-  expect(() => runBlock(loadHeap, ctx, { file: { asset: 'a1' } })).toThrow(
+  expect(() => runBlockToEnd(loadHeap, ctx, { file: { asset: 'a1' } })).toThrow(
     new FakeFailure('missingFile'),
   );
 });
@@ -67,7 +68,7 @@ test('load heap with no file to read stops with "missing file"', () => {
 test('load heap from a file that holds no list stops kindly', () => {
   const ctx = makeFakeCtx(makeFakeRun({ a1: '{"a": 1}' }));
 
-  expect(() => runBlock(loadHeap, ctx, { file: { asset: 'a1' } })).toThrow(
+  expect(() => runBlockToEnd(loadHeap, ctx, { file: { asset: 'a1' } })).toThrow(
     new FakeFailure('notAHeap'),
   );
 });
@@ -75,7 +76,7 @@ test('load heap from a file that holds no list stops kindly', () => {
 test('load dictionary fills the named dictionary from the object in the file', () => {
   const ctx = makeFakeCtx(makeFakeRun({ a2: '{"pitch": "sol", "octave": 4}' }));
 
-  runBlock(loadDictionary, ctx, { name: 'card', file: { asset: 'a2' } });
+  runBlockToEnd(loadDictionary, ctx, { name: 'card', file: { asset: 'a2' } });
 
-  expect(runBlock(get, ctx, { name: 'card', key: 'octave' })).toBe(4);
+  expect(runBlockToEnd(get, ctx, { name: 'card', key: 'octave' })).toBe(4);
 });

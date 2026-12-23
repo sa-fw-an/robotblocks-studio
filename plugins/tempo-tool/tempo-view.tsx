@@ -59,13 +59,14 @@ type ListProps = {
 };
 
 function MetronomeList({ api, tool, taps, isPlaying }: ListProps): ReactNode {
-  const elapsed = useMetronomes(api, tool.metronomes, isPlaying);
+  const beatsPlayed = useMetronomes(api, tool.metronomes, isPlaying);
   return (
     <div className="tempo-tool-list">
       {tool.metronomes.map(({ bpm }, index) => (
         <MetronomeRow
           key={index}
-          {...{ api, bpm, elapsed, isPlaying, index }}
+          {...{ api, bpm, isPlaying, index }}
+          beatsPlayed={beatsPlayed[index] ?? 0}
           isTapWaiting={taps.isWaiting(index)}
           tap={() => {
             taps.tap(index);

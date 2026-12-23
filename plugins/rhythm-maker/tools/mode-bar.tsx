@@ -30,7 +30,7 @@ type ModeBarProps = {
 
 function readParts(text: string): number | undefined {
   const parts = Number(text);
-  if (!Number.isInteger(parts)) return undefined;
+  if (text === '' || !Number.isInteger(parts)) return undefined;
   return Math.min(MOST_PARTS, Math.max(FEWEST_PARTS, parts));
 }
 
@@ -38,8 +38,14 @@ function isMode(value: string): value is Mode {
   return MODES.some((mode) => mode === value);
 }
 
+// The number counts when the box is left or Enter is pressed, so typing 12 doesn't stop at 1.
 function PartsBox({ words, parts, onParts }: Pick<ModeBarProps, 'words' | 'parts' | 'onParts'>) {
   const partsId = useId();
+  const takeTyped = (box: HTMLInputElement) => {
+    const typed = readParts(box.value) ?? parts;
+    box.value = String(typed);
+    onParts(typed);
+  };
   return (
     <span className="rhythm-maker-parts">
       <label htmlFor={partsId}>{words('parts')}</label>
@@ -48,10 +54,12 @@ function PartsBox({ words, parts, onParts }: Pick<ModeBarProps, 'words' | 'parts
         type="number"
         min={FEWEST_PARTS}
         max={MOST_PARTS}
-        value={parts}
-        onChange={(event) => {
-          const read = readParts(event.target.value);
-          if (read !== undefined) onParts(read);
+        defaultValue={parts}
+        onBlur={(event) => {
+          takeTyped(event.currentTarget);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') takeTyped(event.currentTarget);
         }}
       />
     </span>

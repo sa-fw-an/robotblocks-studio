@@ -9,6 +9,7 @@ import { addParts, songParts } from './song-parts';
 import type { ImportSongService, SongFileType, SongReader } from './services';
 import { volumeOf } from './dynamic-volumes';
 import { drumOnStaff } from './staff-drums';
+import { timeBars } from './time-bars';
 import { ImportView } from './tools/import-view';
 import { writtenPitch } from './written-pitch';
 
@@ -20,9 +21,6 @@ function withReaderWords(fileType: SongFileType, readerApi: PluginApi): SongRead
   return {
     ...fileType,
     findText: (key) => readerApi.text.find(key),
-    announce: (key) => {
-      readerApi.announce(key);
-    },
   };
 }
 
@@ -53,12 +51,16 @@ export default definePlugin({
       },
       listReaders: () => [...readers],
       addSong: (song) => {
-        addParts(api, songParts(api, song));
+        const parts = songParts(api, song);
+        if (parts === undefined) return false;
+        addParts(api, parts);
+        return true;
       },
       ...generalMidiOf(api),
       drumOnStaff,
       graceLengths,
       playOrder,
+      timeBars,
       writtenPitch,
       volumeOf,
     };

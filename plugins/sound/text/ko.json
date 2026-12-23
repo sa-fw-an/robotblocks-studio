@@ -7,6 +7,7 @@
     "tapToTurnOn": "눌러서 소리 켜기",
     "pausedByDevice": "소리가 멈췄어요. 눌러서 다시 켜 주세요."
   },
+  "notLoaded": "일부 소리를 불러오지 못했어요.",
   "picker": {
     "label": "악기",
     "families": "악기 종류",

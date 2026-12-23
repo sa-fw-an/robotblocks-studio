@@ -2,18 +2,11 @@
 import { act, cleanup, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, onTestFinished, test } from 'vitest';
+import { settle } from '../editor-mount';
 import { makeSeaProject } from './sea-project';
 import { renderWorkspace } from './test-workspace';
 
 afterEach(cleanup);
-
-// Messages and announcements arrive a moment after the key, so tests wait for them.
-async function settle(): Promise<void> {
-  await act(async () => {
-    await Promise.resolve();
-    await Promise.resolve();
-  });
-}
 
 function focusedLabel(): string | null | undefined {
   return document.activeElement?.getAttribute('aria-label');
@@ -45,6 +38,24 @@ test('arrow keys walk into the stack and out again', async () => {
   expect(focusedLabel()).toBe('times: 2');
   await user.keyboard('{ArrowLeft}{ArrowLeft}');
   expect(view.getState().focus).toEqual({ block: 's1' });
+});
+
+test('collapsing the block around the focused one leaves the first block as the Tab stop', async () => {
+  const { source, view } = await renderWorkspace();
+  act(() => {
+    view.setState({ focus: { block: 'l1' } });
+  });
+
+  source.apply({
+    label: 'editor.collapse',
+    source: 'user',
+    changes: [{ kind: 'setCollapsed', id: 's1', before: false, after: true }],
+    focus: ['s1'],
+  });
+  await settle();
+  await userEvent.setup().tab();
+
+  expect(focusedLabel()).toContain('start, start, block 1 of 1');
 });
 
 test('Enter on a slot opens its picker', async () => {

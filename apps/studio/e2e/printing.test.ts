@@ -1,17 +1,10 @@
-import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { openApp } from './app-page';
-import { openFile } from './open-project-page';
-
-const TWO_COUNTERS = new URL('../tests/projects/two-counters.json', import.meta.url);
+import { openTestProject } from './stage-page';
 
 test('running Two counters shows the printed lines in the status bar', async ({ page }) => {
   await openApp(page);
-  await openFile(page, {
-    name: 'two-counters.json',
-    mimeType: 'application/json',
-    buffer: await readFile(TWO_COUNTERS),
-  });
+  await openTestProject(page, 'two-counters.json');
   await expect(page.getByText('Two counters')).toBeVisible();
   const status = page.getByRole('contentinfo', { name: 'Status' });
 

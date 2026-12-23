@@ -49,9 +49,9 @@ export type AppWindowProps = {
   announcer: Announcer;
   // What plugins and the App send with `notify`, shown under the toolbar.
   notifications: NotificationStore;
-  // Settings' Project section saves and opens projects here.
+  // The project menu and Home save and open projects here.
   projectStorage: ProjectStorage;
-  // The example projects Settings' Project section offers; the join holds their files.
+  // The example projects that Home and the project menu offer; the join holds their files.
   examples: readonly ExampleProject[];
   // Settings' Plugins page: What you make and every plugin's switch. The join draws it, since each change rebuilds the app.
   pluginsPage: (links: SettingsLinks) => ReactNode;
@@ -90,7 +90,7 @@ export type AppWindowProps = {
   playerPage: (project: Project) => Promise<string>;
   // Where a merged project's blocks go: right of the blocks now, from the editor's layout.
   mergeSpot: () => Position;
-  // The browser's offer to install the app, which Settings › Project shows.
+  // The browser's offer to install the app, which Settings › General shows.
   installOffer: InstallOffer;
   // A file opener's own lines about the file it opened go in the open report.
   openReport: Pick<OpenReport, 'showPluginLines'>;

@@ -1,6 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { ServerConnection } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { ServerCheckService } from '../services';
@@ -32,18 +33,15 @@ async function startServerCheck(
   address: string | null,
   connection = makeConnection({ kind: 'connecting' }),
 ): Promise<ServerCheckService> {
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
-    base: {
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
+    {
       ...makeBaseStandIns(),
       server: { address: () => address, ...connection },
       findText: (key) => `words for ${key}`,
     },
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return kernel.apiFor(info.name).services.get<ServerCheckService>('server-check');
 }
 

@@ -95,6 +95,40 @@ test('Capture keeps the frame as the picture, lets go of the camera and says so'
   expect(screen.getByRole('status').textContent).toBe('Picture captured. Click a cell to fix it.');
 });
 
+test('Capture before the video has a picture keeps the camera live', async () => {
+  const world = await goLive();
+  Object.defineProperty(screen.getByLabelText("The camera's live picture"), 'videoWidth', {
+    value: 0,
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Capture' }));
+
+  expect(world.camera.events).toEqual(['start']);
+  expect(screen.getByLabelText("The camera's live picture")).toBeDefined();
+});
+
+test('choosing a file while the browser still asks never says the camera was refused', async () => {
+  const camera = fakeLiveCamera();
+  let answer = (): void => undefined;
+  const start = () =>
+    new Promise<undefined>((resolve) => {
+      answer = () => {
+        resolve(undefined);
+      };
+    });
+  await showScanner({ ...camera.service, start });
+  fireEvent.click(screen.getByRole('button', { name: 'Live camera' }));
+  await chooseFile();
+  const said = screen.getByRole('status').textContent;
+
+  await act(async () => {
+    answer();
+    await Promise.resolve();
+  });
+
+  expect(screen.getByRole('status').textContent).toBe(said);
+});
+
 test('closing the tool lets go of the live camera', async () => {
   const world = await goLive();
 
@@ -105,7 +139,7 @@ test('closing the tool lets go of the live camera', async () => {
 
 test('a refused camera says so, and nothing goes live', async () => {
   const camera = fakeLiveCamera(false);
-  await showScanner(camera.service);
+  const record = await showScanner(camera.service);
 
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name: 'Live camera' }));
@@ -115,6 +149,8 @@ test('a refused camera says so, and nothing goes live', async () => {
   expect(screen.getByRole('status').textContent).toBe(
     'No photo: the camera was not allowed, or there is no camera.',
   );
+  // The status line is read out by itself, so the words are not announced a second time.
+  expect(record.announced).toEqual([]);
   expect(screen.queryByLabelText("The camera's live picture")).toBeNull();
 });
 

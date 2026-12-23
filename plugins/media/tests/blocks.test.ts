@@ -1,4 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import clearMediaBlock from '../blocks/clear-media';
 import costumeBlock from '../blocks/costume';
 import imageBlock from '../blocks/image';
@@ -6,7 +7,7 @@ import playSoundFileBlock from '../blocks/play-sound-file';
 import showBlock from '../blocks/show';
 import speakBlock from '../blocks/speak';
 import stopSoundFileBlock from '../blocks/stop-sound-file';
-import { FakeFailure, PICTURE, SOUND, runBlock, startMedia } from './start-media';
+import { PICTURE, SOUND, runBlock, startMedia } from './start-media';
 import type { StageSprite } from '../../stage/services';
 
 const TURTLE_PEN = { color: { hue: 30, shade: 50, grey: 100 }, translucency: 0, size: 3 };
@@ -250,6 +251,42 @@ test('a turtle that hasn’t moved shows things at home', async () => {
   runBlock(showBlock, world.ctx, { size: 24, what: 'hi' });
 
   expect(world.happened.drawings[0]?.drawing).toMatchObject({ at: { x: 0, y: 0 }, heading: 0 });
+});
+
+const SNAPSHOT = { picture: 'data:image/jpeg;base64,AAAA' };
+const NEXT_SNAPSHOT = { picture: 'data:image/jpeg;base64,BBBB' };
+
+function shownIds(world: Awaited<ReturnType<typeof preparedMedia>>): string[] {
+  return world.happened.sprites.map((shown) => shown.id);
+}
+
+test('show with the camera’s video in a loop is one picture that changes', async () => {
+  const world = await preparedMedia();
+
+  runBlock(showBlock, world.ctx, { size: 80, what: SNAPSHOT });
+  runBlock(showBlock, world.ctx, { size: 80, what: NEXT_SNAPSHOT });
+
+  expect(shownIds(world)).toEqual(['media.s1.1', 'media.s1.1']);
+  expect(world.happened.sprites[1]?.sprite).toMatchObject({ image: NEXT_SNAPSHOT.picture });
+});
+
+test('show with a camera picture of another size leaves the one before on the stage', async () => {
+  const world = await preparedMedia();
+
+  runBlock(showBlock, world.ctx, { size: 80, what: SNAPSHOT });
+  runBlock(showBlock, world.ctx, { size: 40, what: NEXT_SNAPSHOT });
+
+  expect(shownIds(world)).toEqual(['media.s1.1', 'media.s1.2']);
+});
+
+test('show after erase media uses the same sprite again, so a picture loop doesn’t blink', async () => {
+  const world = await preparedMedia();
+  runBlock(showBlock, world.ctx, { size: 80, what: SNAPSHOT });
+  runBlock(clearMediaBlock, world.ctx);
+
+  runBlock(showBlock, world.ctx, { size: 80, what: NEXT_SNAPSHOT });
+
+  expect(shownIds(world)).toEqual(['media.s1.1', 'media.s1.1', 'media.s1.1']);
 });
 
 test('erase media takes away the pictures this turtle showed', async () => {

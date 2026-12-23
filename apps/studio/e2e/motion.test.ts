@@ -7,7 +7,7 @@ import { choosePalette, paletteBlocks } from './palette-page';
 import { showTool } from './tool-page';
 import type { Point } from './pointer-page';
 
-const CALM_KEYFRAMES = /bounce|pop|jump|wiggle|pulse|shake|spring/i;
+const BOUNCY_NAMES = /bounce|pop|jump|wiggle|pulse|shake|spring/i;
 
 // Where a popup grows from, in px from its own unmoved top left corner, and its unmoved box.
 function readGrowth(popup: Locator) {
@@ -141,22 +141,26 @@ test('no style makes a control jump: no pressed-state moves and no bouncy keyfra
 }) => {
   await openApp(page);
 
-  const jumpy = await page.evaluate((calmPattern) => {
-    const found: string[] = [];
-    const visit = (rules: CSSRuleList) => {
-      for (const rule of rules) {
-        if (rule instanceof CSSStyleRule && rule.selectorText.includes(':active')) {
-          if (rule.style.transform !== '' || rule.style.scale !== '') found.push(rule.selectorText);
+  const jumpy = await page.evaluate(
+    ({ source, flags }) => {
+      const found: string[] = [];
+      const visit = (rules: CSSRuleList) => {
+        for (const rule of rules) {
+          if (rule instanceof CSSStyleRule && rule.selectorText.includes(':active')) {
+            if (rule.style.transform !== '' || rule.style.scale !== '')
+              found.push(rule.selectorText);
+          }
+          if (rule instanceof CSSKeyframesRule && new RegExp(source, flags).test(rule.name)) {
+            found.push(rule.name);
+          }
+          if (rule instanceof CSSGroupingRule) visit(rule.cssRules);
         }
-        if (rule instanceof CSSKeyframesRule && new RegExp(calmPattern).test(rule.name)) {
-          found.push(rule.name);
-        }
-        if (rule instanceof CSSGroupingRule) visit(rule.cssRules);
-      }
-    };
-    for (const sheet of document.styleSheets) visit(sheet.cssRules);
-    return found;
-  }, CALM_KEYFRAMES.source);
+      };
+      for (const sheet of document.styleSheets) visit(sheet.cssRules);
+      return found;
+    },
+    { source: BOUNCY_NAMES.source, flags: BOUNCY_NAMES.flags },
+  );
 
   expect(jumpy).toEqual([]);
 });

@@ -36,25 +36,28 @@ function pullsFile(repo: string): string {
   return join(existingRepoFolder(repo), 'planet-pulls.json');
 }
 
+// Kept only by createPull below, so each one has this shape.
+const readPulls = (repo: string) => readList(pullsFile(repo)) as Pull[];
+
 /** The open pull requests of a local repo. */
 export function listOpenPulls(repo: string): Promise<PullRequest[]> {
-  // Kept only by createPull below, so each one has this shape.
-  const pulls = readList(pullsFile(repo)) as Pull[];
-  return Promise.resolve(pulls.filter((pull) => pull.state === 'open'));
+  return Promise.resolve(readPulls(repo).filter((pull) => pull.state === 'open'));
 }
 
-/** Marks an open pull request of a local repo as closed, and gives back its branch. */
-export function takeOutPull(repo: string, number: number): string {
-  const path = pullsFile(repo);
-  // Kept only by createPull below, so each one has this shape.
-  const pulls = readList(path) as Pull[];
-  const closing = pulls.find((pull) => pull.number === number && pull.state === 'open');
-  if (closing === undefined) throw httpError(404, 'Not Found');
+/** An open pull request of a local repo, or a 404 error like GitHub's. */
+export function findOpenPull(repo: string, number: number): PullRequest {
+  const found = readPulls(repo).find((pull) => pull.number === number && pull.state === 'open');
+  if (found === undefined) throw httpError(404, 'Not Found');
+  return found;
+}
+
+/** Marks a pull request of a local repo as closed. */
+export function markClosed(repo: string, number: number): void {
+  const pulls = readPulls(repo);
   writeList(
-    path,
-    pulls.map((pull) => (pull === closing ? { ...pull, state: 'closed' } : pull)),
+    pullsFile(repo),
+    pulls.map((pull) => (pull.number === number ? { ...pull, state: 'closed' } : pull)),
   );
-  return closing.head.ref;
 }
 
 /** Opens a pull request in a local repo, from a branch that exists, and answers it the way GitHub does. */

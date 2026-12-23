@@ -131,3 +131,12 @@ test('a .scl file of quarter tones lands on 24 steps', () => {
     mode: { steps: stepsOfOffsets([0, 3, 7], 24), tuning: '' },
   });
 });
+
+test('a .scl file with an empty description, or cents like .5, reads too, named after the file', () => {
+  expect(readModeFile('five.scl', '!\n\n2\n700.0\n2/1\n', TWELVE)).toEqual({
+    name: 'five',
+    mode: inTwelve([0, 7]),
+  });
+  // Half a cent is no step of the wheel, but it is a pitch.
+  expect(readModeFile('half.scl', 'Half\n2\n.5\n2/1\n', TWELVE)).toEqual({ problem: 'notEqual' });
+});

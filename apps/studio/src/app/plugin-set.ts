@@ -20,7 +20,7 @@ export type PluginSet = {
   subscribe: (listener: () => void) => () => void;
   /** Switches preset. The user's changes stay on top of the new one. Settles once the app is built for it. */
   choosePreset: (id: string) => Promise<void>;
-  /** Settles once the app is built for the last change wanted; at once when no rebuild is going. */
+  /** Settles once no rebuild is going, whether the last one worked or not. */
   whenBuilt: () => Promise<void>;
   /** Turns these plugins on, as the user's own change; their needs come with them. */
   turnOn: (plugins: readonly string[]) => void;
@@ -121,7 +121,10 @@ export function makePluginSet(parts: PluginSetParts): PluginSet {
       const preset = findPreset(id, readCustomPresets(parts.userSettings.read()));
       return want(state, parts, { preset, changes: state.wanted.changes });
     },
-    whenBuilt: () => state.building,
+    // A rebuild stopped by a failed save leaves the old base, which can still play. Whoever asked for the rebuild hears why.
+    whenBuilt: async () => {
+      await Promise.allSettled([state.building]);
+    },
     turnOn: (plugins) => {
       const wanted = state.wanted;
       void want(state, parts, {

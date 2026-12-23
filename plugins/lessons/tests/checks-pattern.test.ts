@@ -56,6 +56,13 @@ test('lesson 1 is done when Start calls A A B A with a repeat', () => {
   expect(isLessonDone(solvedLesson1(), LESSON_1)).toBe(true);
 });
 
+test('a call that differs from the action only in capitals and spaces still counts, as it plays', () => {
+  const project = solvedLesson1();
+  project.blocks.b60 = { name: 'logic.do', slots: { name: ' a' } };
+
+  expect(isLessonDone(project, LESSON_1)).toBe(true);
+});
+
 test('lesson 1 is not done when the repeat runs less than once', () => {
   const project = solvedLesson1();
   project.blocks.b56 = { ...project.blocks.b56, name: 'logic.repeat', slots: { times: 0.5 } };

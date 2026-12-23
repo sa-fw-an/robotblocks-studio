@@ -61,6 +61,22 @@ test('Import backup with replace over the open project opens the backup copy', a
   expect(database.stores.get('projects')?.get(program.read().id)).not.toContain('"b1"');
 });
 
+test('Import backup keeps the settings this browser has, and adds only the others', async () => {
+  const { storage } = await startStorage();
+  await storage.appStorage.writeUserSetting('app.myBlocks', ['mine']);
+  await storage.appStorage.writeUserSetting('app.theme', null);
+  const settings = { 'app.myBlocks': ['theirs'], 'app.theme': 'dark' };
+  const backup = zipSync({ 'settings.json': strToU8(JSON.stringify(settings)) });
+
+  const added = await storage.importBackup(backup, keepBoth);
+
+  expect(added).toEqual({ 'app.theme': 'dark' });
+  expect(await storage.appStorage.readUserSettings()).toEqual({
+    'app.myBlocks': ['mine'],
+    'app.theme': 'dark',
+  });
+});
+
 test('a backup that is not a zip is damaged', async () => {
   expect(await importProblem(new Uint8Array([1, 2, 3]))).toBe('damaged');
 });

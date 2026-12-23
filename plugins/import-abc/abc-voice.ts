@@ -11,7 +11,7 @@ import type {
   Hairpin,
   ImportedNote,
   ImportSongService,
-  SongChange,
+  SongBar,
 } from '../import-song/services';
 import type { Meter } from './abc-fields';
 import type { Signature } from './abc-key';
@@ -26,17 +26,13 @@ export type ReaderTools = Pick<
   | 'drumOf'
   | 'instrumentOf'
   | 'playOrder'
+  | 'timeBars'
   | 'graceLengths'
   | 'volumeOf'
 >;
 
-/** One bar of a voice: its notes and changes, timed from the bar's start, how long it lasts, and its place in the repeats. */
-export type AbcBar = {
-  notes: ImportedNote[];
-  changes: SongChange[];
-  length: Fraction;
-  repeat: BarRepeat;
-};
+/** One bar of a voice, and its place in the repeats. */
+export type AbcBar = SongBar & { repeat: BarRepeat };
 
 /** A voice while its music is read: what holds now, its bars so far, and the bar being written. */
 export type AbcVoice = {

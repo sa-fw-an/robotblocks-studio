@@ -1,7 +1,8 @@
 import { act, render } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { BlockId, EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -25,14 +26,7 @@ type CodeRecord = {
   controls: string[];
 };
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { [info.name]: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ [info.name]: english });
 
 function fakeWindow(record: CodeRecord): ToolWindow {
   return {
@@ -94,14 +88,11 @@ export async function showCode(project: Project) {
   };
   const shown = { project };
   const base = recordingBase(record, () => shown.project);
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, ...TEST_PLUGINS],
-    chosen: [info.name, ...TEST_PLUGINS.map((plugin) => plugin.info.name)],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }, ...TEST_PLUGINS],
+    [info.name, ...TEST_PLUGINS.map((plugin) => plugin.info.name)],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   render(<CodeView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />);
   // Acts out the Program: the project changes, then program.changed comes after the step.
   const changeProject = async (next: Project) => {

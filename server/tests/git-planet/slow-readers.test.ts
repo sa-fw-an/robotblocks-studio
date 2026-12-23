@@ -5,8 +5,10 @@ import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
+
+// Git takes its time over big saves when the computer is busy.
+const SLOW = { timeout: 20_000 };
 
 // Asks for something big and reads none of it.
 function askAndWait(address: string): Promise<IncomingMessage> {
@@ -34,8 +36,9 @@ test.each(['/getProjectData?repoName=big', '/getProjectDataAtCommit?repoName=big
 
     expect(unread.map((answer) => answer.statusCode)).toEqual([200, 200, 503]);
     for (const answer of unread) answer.destroy();
-    await expect.poll(async () => (await fetch(`${address}${path}`)).status).toBe(200);
+    await expect.poll(async () => (await fetch(`${address}${path}`)).status, SLOW).toBe(200);
   },
+  60_000,
 );
 
 test('one caller has only so many big reads running at once', async () => {

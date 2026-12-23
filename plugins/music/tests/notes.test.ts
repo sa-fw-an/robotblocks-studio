@@ -1,5 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import currentPitch from '../blocks/current-pitch';
 import flat from '../blocks/flat';
 import hertz from '../blocks/hertz';
@@ -13,7 +14,7 @@ import setKey from '../blocks/set-key';
 import sharp from '../blocks/sharp';
 import stepPitch from '../blocks/step-pitch';
 import transpose from '../blocks/transpose';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
 const QUARTER_SECONDS = 2 / 3; // a 1/4 note at the default 90 beats per minute

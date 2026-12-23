@@ -233,3 +233,11 @@ test('each stack comes with how many blocks it is', () => {
 
   expect(songStacks(song, spellPitch)[0]?.blockCount).toBe(4);
 });
+
+test('a part of 150,000 notes still becomes blocks', () => {
+  const notes = Array.from({ length: 150_000 }, (_note, index) => note(C4, `${index}/4`, '1/4'));
+
+  const [stack] = songStacks({ changes: [], parts: [part(notes)] }, spellPitch)[0]?.stacks ?? [];
+
+  expect(stack?.inside?.do?.[0]?.inside?.do).toHaveLength(150_000);
+});

@@ -1,3 +1,5 @@
+import { makeListeners } from '../listeners';
+
 type InstallPromptEvent = Event & { prompt: () => Promise<unknown> };
 
 // Chrome and Edge's install offer, which TypeScript's browser types leave out.
@@ -20,10 +22,10 @@ const RUNNING_INSTALLED = '(display-mode: standalone)';
 /** Starts listening for the browser's install offer. Start it early: the offer can come before the window is drawn. */
 export function watchInstallOffer(page: Window): InstallOffer {
   let offer: InstallPromptEvent | undefined;
-  const listeners = new Set<() => void>();
+  const listeners = makeListeners();
   function change(newOffer: InstallPromptEvent | undefined): void {
     offer = newOffer;
-    for (const listener of listeners) listener();
+    listeners.tell();
   }
   page.addEventListener('beforeinstallprompt', (event) => {
     // Kept for Settings › General › Install app, instead of the browser's own install bar.
@@ -35,12 +37,7 @@ export function watchInstallOffer(page: Window): InstallOffer {
   });
   return {
     isOffered: () => offer !== undefined && !page.matchMedia(RUNNING_INSTALLED).matches,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
     async install() {
       const waiting = offer;
       if (waiting === undefined) return;

@@ -36,3 +36,22 @@ test('Play pressed while plugins load waits, then plays on the new engine, not t
   expect(oldBase.engine.status()).toBe('stopped');
   expect(newBase.engine.status()).toBe('running');
 });
+
+test('Stop pressed while Play waits for plugins cancels that Play', async () => {
+  const base = await startWithProject('forever.json');
+  const view = {
+    base,
+    preset: findPreset('starter', []),
+    changes: { pluginsOn: [], pluginsOff: [] },
+  };
+  let finishBuilding = () => {};
+  const building = new Promise<void>((resolve) => (finishBuilding = resolve));
+  const engine = followCurrentEngine({ read: () => view, whenBuilt: () => building });
+
+  const playing = engine.play(1);
+  engine.stop();
+  finishBuilding();
+  await playing;
+
+  expect(base.engine.status()).toBe('stopped');
+});

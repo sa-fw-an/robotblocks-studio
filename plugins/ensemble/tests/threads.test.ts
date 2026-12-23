@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import newThread from '../blocks/new-thread';
 import startThread from '../blocks/start-thread';
 import stopThread from '../blocks/stop-thread';
 import sync from '../blocks/sync';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 
 function runningThread(id: number, stack: string, time: number) {
   return { id, name: '', stack, home: stack, time, fields: {} };

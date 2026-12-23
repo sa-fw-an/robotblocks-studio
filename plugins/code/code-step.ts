@@ -1,4 +1,4 @@
-import { clearProjectChanges } from '@rbs/plugin-api';
+import { clearProjectChanges, makeIdMaker } from '@rbs/plugin-api';
 import type {
   BlockId,
   Change,
@@ -9,7 +9,6 @@ import type {
   Stack,
 } from '@rbs/plugin-api';
 import type { ReadBlock, ReadItem, ReadSlot, ReadStack } from './read-block';
-import type { PutWay } from './services';
 
 const ID_START = 'code';
 // Room between stacks for a stack the old project had no place for, since the tool doesn't know how wide blocks are.
@@ -18,16 +17,6 @@ const FIRST_STACK = { x: 40, y: 40 };
 
 // `lines` keeps each new block's code line, for a run of the code that pauses and points at lines.
 type Adder = { changes: Change[]; makeId: () => BlockId; lines?: Map<BlockId, number> };
-
-// Ids only need to be unique in this project, so a counter that skips taken ids is enough.
-function makeIdMaker(project: Project): () => BlockId {
-  let number = 0;
-  return () => {
-    do number += 1;
-    while (project.blocks[`${ID_START}${String(number)}`] !== undefined);
-    return `${ID_START}${String(number)}`;
-  };
-}
 
 function addItem(adder: Adder, item: ReadItem): ProjectSlotValue {
   return 'plain' in item ? item.plain : { block: addBlock(adder, item.block) };
@@ -128,7 +117,7 @@ export function replaceStacksStep(
   label: string,
 ): EditStep {
   const changes = clearProjectChanges(project);
-  const adder: Adder = { changes, makeId: makeIdMaker(project) };
+  const adder: Adder = { changes, makeId: makeIdMaker(project, ID_START) };
   const olds = findOldStacks(project, stacks, writtenTops);
   const places = placeStacks(project, olds);
   const tops: BlockId[] = [];
@@ -142,24 +131,21 @@ export function replaceStacksStep(
   return { label, source: 'tool', changes, focus: tops };
 }
 
-/** One edit step that puts the stacks read from the code in the project: in place of every stack
- * (`replace`), from the top left, or to the right of them (`add`). One undo takes it back. */
-export function putStacksStep(
+/** One edit step that puts the stacks read from the code to the right of the project's own. One undo takes it back. */
+export function addStacksStep(
   project: Project,
   stacks: readonly ReadStack[],
-  way: PutWay,
   label: string,
 ): EditStep {
-  const changes: Change[] = way === 'replace' ? clearProjectChanges(project) : [];
-  // Replaced stacks are gone, so the new ones start where the first stack of an empty project goes.
-  const placedBeside = way === 'replace' ? { ...project, stacks: [] } : project;
-  const adder: Adder = { changes, makeId: makeIdMaker(project) };
+  const changes: Change[] = [];
+  const adder: Adder = { changes, makeId: makeIdMaker(project, ID_START) };
   const tops: BlockId[] = [];
   for (const stack of stacks) {
     const top = addChain(adder, stack.blocks);
     if (top === undefined) continue;
-    const place = placeBeside(placedBeside, tops.length + 1);
-    changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
+    const place = placeBeside(project, tops.length + 1);
+    const index = project.stacks.length + tops.length;
+    changes.push({ kind: 'addStack', index, stack: { top, ...place } });
     tops.push(top);
   }
   return { label, source: 'tool', changes, focus: tops };
@@ -173,7 +159,7 @@ export function makeCodeProject(
   const empty: Project = { ...project, stacks: [], blocks: {} };
   const lines = new Map<BlockId, number>();
   // New ids skip the real project's, so the editor's highlights never land on a real block.
-  const adder: Adder = { changes: [], makeId: makeIdMaker(project), lines };
+  const adder: Adder = { changes: [], makeId: makeIdMaker(project, ID_START), lines };
   const made: Project = structuredClone(empty);
   for (const stack of stacks) {
     const top = addChain(adder, stack.blocks);

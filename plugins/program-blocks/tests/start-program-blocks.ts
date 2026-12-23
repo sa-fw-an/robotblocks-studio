@@ -1,30 +1,13 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 
-// A plugin's tests may not import another plugin, so its need, logic, is an empty stand-in.
-const logicStandIn: CatalogEntry = {
-  info: {
-    name: 'logic',
-    version: 1,
-    api: PLUGIN_API_VERSION,
-    title: '',
-    description: '',
-    needs: [],
-  },
-  load: () => Promise.resolve({}),
-};
-
 /** Starts program-blocks with only its needs. */
 export function startProgramBlocks() {
-  return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, logicStandIn],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  return startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }, makePlugin('logic')],
+    [info.name],
+    makeBaseStandIns(),
+  );
 }

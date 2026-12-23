@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { PieceButtonState, PieceDefinition } from '@rbs/plugin-api';
 import { showWindow } from './window-setup';
+import { matchOnly } from './window-fakes';
 import { SEA_WITH_PIECES } from './sea-pieces';
 
 // happy-dom lays nothing out, so every toolbar item is 50 px wide and the toolbar `room` px.
@@ -32,11 +33,7 @@ beforeEach(() => {
     return this.classList.contains('rbs-toolbar') ? sizes.room : 0;
   });
   vi.stubGlobal('ResizeObserver', FakeResizeObserver);
-  vi.stubGlobal('matchMedia', () => ({
-    matches: false,
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }));
+  matchOnly([]);
 });
 
 afterEach(() => {

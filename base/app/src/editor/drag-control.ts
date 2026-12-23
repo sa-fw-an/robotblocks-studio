@@ -1,5 +1,6 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { BlockId, Position } from '@rbs/plugin-api';
+import type { ChangedMessage } from '@rbs/program';
 import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { Spot } from '../spots';
 import { deleteBlocks, findBlockPosition } from './block-actions';
@@ -80,6 +81,18 @@ function beginDrag(editor: BlockEditor, start: DragStart, event: PointerEvent): 
   moveDrag(editor, pointer);
 }
 
+// Spots are placed on the blocks as they show while dragging, so the snap matches the picture.
+function findDragSpots(
+  editor: BlockEditor,
+  moving: MovingBlocks,
+  chunk: StackLayout,
+): Pick<DragState, 'lifted' | 'targets'> {
+  const project = editor.source.read();
+  const lifted = projectWithoutMoving(project, moving);
+  const spots = findSpots(project, editor.registry, moving, { x: 0, y: 0 });
+  return { lifted, targets: makeSpotGrid(placeSpots(spots, editor.layoutsFor(lifted), chunk)) };
+}
+
 /** Starts dragging blocks. Nothing in the project changes until the drop. */
 export function startDrag(
   editor: BlockEditor,
@@ -87,13 +100,9 @@ export function startDrag(
   event: PointerEvent,
   grab: Position,
 ): void {
-  const project = editor.source.read();
-  const chunk = editor.layoutMoving(project, moving);
-  const lifted = projectWithoutMoving(project, moving);
-  const spots = findSpots(project, editor.registry, moving, { x: 0, y: 0 });
-  // Spots are placed on the blocks as they show while dragging, so the snap matches the picture.
-  const targets = makeSpotGrid(placeSpots(spots, editor.layoutsFor(lifted), chunk));
-  beginDrag(editor, { moving, chunk, lifted, grab, targets, group: undefined }, event);
+  const chunk = editor.layoutMoving(editor.source.read(), moving);
+  const spots = findDragSpots(editor, moving, chunk);
+  beginDrag(editor, { moving, chunk, grab, group: undefined, ...spots }, event);
 }
 
 // The ghost of several selected blocks: each one's boxes, placed around the pressed block's corner.
@@ -173,8 +182,9 @@ export function endDrag(editor: BlockEditor, event: PointerEvent): void {
   moveDrag(editor, point);
   const drag = editor.workspace.getState().drag;
   if (drag === undefined) return;
+  // The drag ends before the edit, so an edit the project refuses leaves no ghost behind.
+  cancelDrag(editor);
   if (drag.isOverTrash) {
-    editor.workspace.setState({ drag: undefined });
     dropOnTrash(editor, drag);
     return;
   }
@@ -186,7 +196,37 @@ export function endDrag(editor: BlockEditor, event: PointerEvent): void {
     const top = movingTop(drag.moving);
     glideFromGhost(editor.layoutsFor(editor.source.read()), { top, ids: dropped }, ghost);
   }
-  editor.workspace.setState({ drag: undefined });
+}
+
+// True when a change took away or edited a held block, or the slot a held value was pulled out of.
+function isHeldChanged(editor: BlockEditor, drag: DragState, change: ChangedMessage): boolean {
+  const { moving, group } = drag;
+  const touched = new Set([...change.added, ...change.removed, ...change.changed]);
+  if (moving.kind === 'new') return moving.from !== undefined && touched.has(moving.from.block);
+  const tops = group?.tops ?? [moving.block];
+  // A block that goes from inside the held ones changes the block that held it.
+  if (tops.some((top) => touched.has(top))) return true;
+  return [...listDroppedIds(editor, drag)].some((id) => touched.has(id));
+}
+
+/** Keeps a drag going when the project changes elsewhere, with its spots found again. It ends when a held block changed. */
+export function followChange(editor: BlockEditor, change: ChangedMessage): void {
+  const drag = editor.workspace.getState().drag;
+  if (drag === undefined) return;
+  if (isHeldChanged(editor, drag, change)) {
+    cancelDrag(editor);
+    return;
+  }
+  const { moving, chunk, group } = drag;
+  const found =
+    group === undefined
+      ? findDragSpots(editor, moving, chunk)
+      : {
+          lifted: editor.source.read(),
+          group: { ...group, from: findBlockPosition(editor, movingTop(moving)) },
+        };
+  editor.workspace.setState({ drag: { ...drag, ...found } });
+  moveDrag(editor, drag.pointer);
 }
 
 export function cancelDrag(editor: BlockEditor): void {

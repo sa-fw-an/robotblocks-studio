@@ -12,6 +12,9 @@ const TONIC_SYLLABLE: Record<string, number> = {
   mixolydian: 4,
   minor: 5,
   aeolian: 5,
+  'natural-minor': 5,
+  ethiopian: 5,
+  geez: 5,
   locrian: 6,
 };
 // A do from F♯ to B is set an octave down, "since going down is closer than going up".

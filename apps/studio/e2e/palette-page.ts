@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import { boxOf } from './pointer-page';
 import type { Point } from './pointer-page';
 
 /** The Logic palettes, in the order the palette bar shows them. */
@@ -101,8 +102,7 @@ const GRAB = { x: 20, y: 10 };
 
 /** The top-left corner of a block on the page. */
 export async function cornerOf(block: Locator): Promise<Point> {
-  const box = await block.boundingBox();
-  if (box === null) throw new Error('The block is not on the page');
+  const box = await boxOf(block);
   return { x: box.x, y: box.y };
 }
 

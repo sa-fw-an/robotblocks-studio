@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from 'vitest';
+import { getGitHost } from '../../git-planet/lib/choose-git-host.ts';
 import { createRepo } from '../../git-planet/services/create-repo.ts';
-import { getCommitHistory } from '../../git-planet/services/get-commit-history.ts';
 import { getProjectData } from '../../git-planet/services/get-project-data.ts';
 import { fieldOf } from '../../json.ts';
 import { fileAnswer, github } from './fake-github.ts';
@@ -79,11 +79,11 @@ test('createRepo passes on any other GitHub error', async () => {
   );
 });
 
-test('getCommitHistory gives the list of commits, not the whole answer', async () => {
+test('listCommits gives the list of commits, not the whole answer', async () => {
   const commits = [{ sha: 'one' }, { sha: 'two' }];
   github.request.mockResolvedValueOnce({ status: 200, headers: {}, data: commits });
 
-  expect(await getCommitHistory('my-song')).toEqual(commits);
+  expect(await getGitHost().listCommits('my-song')).toEqual(commits);
   expect(github.request).toHaveBeenCalledWith(
     'GET /repos/{owner}/{repo}/commits',
     expect.objectContaining({ owner: 'test-org', repo: 'my-song' }),

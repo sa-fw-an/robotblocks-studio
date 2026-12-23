@@ -1,16 +1,7 @@
 import { expect, test } from 'vitest';
-import type { Project, ProjectAsset } from '@rbs/plugin-api';
+import type { Project } from '@rbs/plugin-api';
 import { copyBlocks, createProgram, pasteFragment } from '../src/index';
-import { makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
-
-const BELL: ProjectAsset = {
-  id: 'a1',
-  name: 'bell.wav',
-  type: 'audio/wav',
-  size: 4,
-  hash: 'bell-hash',
-  file: 'assets/a1.wav',
-};
+import { BELL, makePasteSetup, makeProject, makeSetup, makeSmallProgram } from './test-setup';
 
 // A project whose one block is a placeholder from a plugin that isn't on, holding a picture.
 function makeStampProject(): Project {
@@ -105,7 +96,7 @@ test('an asset whose bytes are stored in this browser is added to the target pro
   const { setup } = makeSetup();
   const fragment = copyBlocks(makeStampProject(), ['s1'], setup);
 
-  const paste = pasteFragment(fragment, makeProject({}, []), setup, makePasteSetup(['bell-hash']));
+  const paste = pasteFragment(fragment, makeProject({}, []), setup, makePasteSetup([BELL.hash]));
 
   expect(paste?.step.changes[0]).toEqual({
     kind: 'addAsset',
@@ -129,7 +120,7 @@ test('blocks from a plugin that is not on paste as placeholders, without its set
   const fragment = copyBlocks(makeStampProject(), ['s1'], setup);
   const target = createProgram(setup, makeProject({}, []));
 
-  const paste = pasteFragment(fragment, target.read(), setup, makePasteSetup(['bell-hash']));
+  const paste = pasteFragment(fragment, target.read(), setup, makePasteSetup([BELL.hash]));
   if (paste === undefined) throw new Error('Expected a fragment');
   target.apply(paste.step);
 

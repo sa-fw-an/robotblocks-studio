@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test } from 'vitest';
 import { makeToyProject } from './editor-test-base';
-import { findBlock, mountEditor } from './editor-mount';
+import { findBlock, mountEditor, settle } from './editor-mount';
 
 afterEach(cleanup);
 
@@ -16,14 +16,6 @@ const project = makeToyProject(
   },
   [{ top: 'go', x: 0, y: 0 }],
 );
-
-// Announcements and messages arrive a moment after the key.
-async function settle(): Promise<void> {
-  await act(async () => {
-    await Promise.resolve();
-    await Promise.resolve();
-  });
-}
 
 test('the drawn workspace is one Tab stop: its first block', async () => {
   await mountEditor(project);

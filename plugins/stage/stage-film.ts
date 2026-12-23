@@ -19,9 +19,14 @@ function makeLayer(width: number, height: number): Layer {
 
 // The stage records exactly StageBookings under these names (stage-booking.ts).
 function spriteImagesIn(bookings: readonly Booking[]): string[] {
-  return bookings
-    .filter((booking) => booking.name === 'stage.sprite')
-    .map((booking) => (booking.data as StageBookings['stage.sprite']).sprite.image);
+  const images: string[] = [];
+  for (const { name, data } of bookings) {
+    if (name === 'stage.sprite') images.push((data as StageBookings['stage.sprite']).sprite.image);
+    if (name !== 'stage.costume') continue;
+    const { costume } = data as StageBookings['stage.costume'];
+    if (costume !== null) images.push(costume.image);
+  }
+  return images;
 }
 
 // Live play paints each booking when it falls due, on three canvases: the backdrop, the drawing, then sprites on top.

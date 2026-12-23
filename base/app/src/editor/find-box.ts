@@ -1,4 +1,4 @@
-import type { BlockId } from '@rbs/plugin-api';
+import type { BlockId, Position } from '@rbs/plugin-api';
 import type { BlockBox, StackLayout } from './layout-types';
 
 /** A block's box, and the stack it is drawn in. */
@@ -23,4 +23,14 @@ export function findBox(layouts: readonly StackLayout[], block: BlockId): FoundB
     indexes.set(layouts, index);
   }
   return index.get(block);
+}
+
+/** Where a drawn block's top-left corner is in the world. Undefined for one that is gone, or that a collapsed block hides. */
+export function findBlockPlace(
+  layouts: readonly StackLayout[],
+  block: BlockId,
+): Position | undefined {
+  const found = findBox(layouts, block);
+  if (found === undefined) return undefined;
+  return { x: found.stack.x + found.box.x, y: found.stack.y + found.box.y };
 }

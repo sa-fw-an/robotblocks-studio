@@ -1,4 +1,11 @@
-import { exactFraction, isList, pluggedBlockId, readFraction } from '@rbs/plugin-api';
+import {
+  exactFraction,
+  isList,
+  listChain,
+  nameKey,
+  pluggedBlockId,
+  readFraction,
+} from '@rbs/plugin-api';
 import type { BlockId, Fraction, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 
 /** Every block id in the project whose block has one of these names. */
@@ -24,16 +31,9 @@ export function hasConnectedBlock(project: Project, names: readonly string[]): b
   return blocksNamed(project, names).some((id) => isConnected(project, id));
 }
 
-// The ids of a chain: this block, then each block below it.
-function chainFrom(project: Project, top: BlockId | undefined): BlockId[] {
-  const chain: BlockId[] = [];
-  for (let id = top; id !== undefined; id = project.blocks[id]?.next) chain.push(id);
-  return chain;
-}
-
 /** The ids of the chain in this block's mouth. */
 export function mouthChain(project: Project, id: BlockId, mouth: string): BlockId[] {
-  return chainFrom(project, project.blocks[id]?.inside?.[mouth]);
+  return listChain(project, project.blocks[id]?.inside?.[mouth]);
 }
 
 function pluggedIds(block: ProjectBlock): BlockId[] {
@@ -45,7 +45,7 @@ function pluggedIds(block: ProjectBlock): BlockId[] {
 
 /** This block and every block below it, inside its mouths and plugged into its slots. */
 export function treeFrom(project: Project, top: BlockId | undefined): BlockId[] {
-  return chainFrom(project, top).flatMap((id) => {
+  return listChain(project, top).flatMap((id) => {
     const block = project.blocks[id];
     if (block === undefined) return [];
     const mouths = Object.values(block.inside ?? {}).flatMap((inside) => treeFrom(project, inside));
@@ -117,12 +117,12 @@ export function fractionIn(
   return number === undefined ? undefined : exactFraction(number);
 }
 
-/** The name each action block in the project has, with the action's id. */
+/** Each action in the project by its name key, since a call finds its action whatever the capitals and extra spaces. */
 export function actionsByName(project: Project): Map<string, BlockId> {
   const actions = new Map<string, BlockId>();
   for (const id of blocksNamed(project, ['logic.action'])) {
     const name = slotText(project, id, 'name');
-    if (name !== undefined && name !== '') actions.set(name, id);
+    if (name !== undefined && name !== '') actions.set(nameKey(name), id);
   }
   return actions;
 }

@@ -5,6 +5,7 @@ import type { AccessState, KeyboardMove } from './access-state';
 import { findNextFocus } from './block-tree';
 import type { Focus, FocusStep } from './block-tree';
 import { describeSlot, nameBlock } from './block-words';
+import { commandLetter } from '../command-letter';
 import { canCollapse, makeFoldStep } from '../editor/collapse-steps';
 import { keyAsLeftToRight } from '../reading-direction';
 import { fillWords } from '../window/language-files';
@@ -137,7 +138,7 @@ function readBlockKey(event: KeyboardEvent): BlockKey | undefined {
   if (event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey)) return 'menu';
   if (event.altKey) return undefined;
   if (event.key === 'Enter' && event.shiftKey) return 'moveJustThis';
-  if (event.ctrlKey || event.metaKey) return COMMAND_KEYS[event.key.toLowerCase()];
+  if (event.ctrlKey || event.metaKey) return COMMAND_KEYS[commandLetter(event)];
   return PLAIN_KEYS[event.key];
 }
 

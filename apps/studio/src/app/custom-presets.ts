@@ -2,6 +2,7 @@ import { listBaseSettings, settingValue } from '@rbs/app';
 import type { PresetActions, UserSettings } from '@rbs/app';
 import { makeCustomPreset, readPresetFile, writePresetFile } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { PlainObject, SettingDefinition } from '@rbs/plugin-api';
 import { withoutShippedId } from '../presets/shipped-presets';
 import type { PluginSet } from './plugin-set';
@@ -25,7 +26,7 @@ function withTeacherSettings(preset: Preset, pluginSet: PluginSet, userSettings:
   for (const [fullName, definition] of listSharedSettings(pluginSet)) {
     const stored = userValues[fullName];
     if (stored === undefined || settingValue(definition, stored) !== stored) continue;
-    const [owner = ''] = fullName.split('.');
+    const owner = pluginOfName(fullName);
     settings[owner] = { ...settings[owner], [definition.name]: stored };
   }
   return { ...preset, settings };

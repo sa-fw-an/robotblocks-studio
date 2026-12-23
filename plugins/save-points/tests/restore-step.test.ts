@@ -1,23 +1,10 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { restoreStep } from '../restore-step';
 
 function projectWith(parts: Partial<Project>): Project {
-  const project: Project = {
-    format: 1,
-    id: 'p1',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [],
-    blocks: {},
-  };
-  return { ...project, ...parts };
+  return { ...EMPTY_PROJECT, ...parts };
 }
 
 test('the restore step takes the blocks now out and puts the saved blocks in', () => {

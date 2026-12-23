@@ -73,6 +73,11 @@ test.each([
   expect(notesOf(`X:1\nL:1/4\nK:C clef=${clef}\nC\n`)).toEqual([`${sounds} 0 1/4`]);
 });
 
+test('a clef may leave out clef=, in a key or a voice', () => {
+  expect(notesOf('X:1\nL:1/4\nK:G treble-8\nC\n')).toEqual(['C3 0 1/4']);
+  expect(notesOf('X:1\nL:1/4\nV:T treble-8\nK:C\nC\n')).toEqual(['C3 0 1/4']);
+});
+
 test('an octave clef holds for its voice until a key field changes the clef', () => {
   const text = 'X:1\nL:1/4\nV:1 clef=treble-8\nK:C\nC [K:C clef=treble+8] D [K:C clef=treble] E\n';
 

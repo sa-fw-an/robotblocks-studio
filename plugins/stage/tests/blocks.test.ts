@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import bottomBlock from '../blocks/bottom';
 import heightBlock from '../blocks/height';
 import leftBlock from '../blocks/left';
@@ -8,7 +9,7 @@ import setBackgroundBlock from '../blocks/set-background';
 import showGridBlock from '../blocks/show-grid';
 import topBlock from '../blocks/top';
 import widthBlock from '../blocks/width';
-import { FakeFailure, makeFakeCtx, runBlock } from './fake-ctx';
+import { makeFakeCtx, runBlock } from './fake-ctx';
 import { startStageWorld } from './stage-world';
 
 const RUN_TIME = 2.5;

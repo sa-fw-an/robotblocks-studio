@@ -120,3 +120,35 @@ test('opening a project saves nothing, so its last-changed time stays as it was'
   expect(storedText(database)).toBeUndefined();
   expect(states).toEqual([]);
 });
+
+test('flush fails while the disk is full, and saves the change once there is room', async () => {
+  const { database, source, autosave } = await startAutosaving();
+  const diskFull = new DOMException('The disk is full', 'QuotaExceededError');
+  database.failWith = diskFull;
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(1000);
+
+  await expect(autosave.flush()).rejects.toBe(diskFull);
+  database.failWith = undefined;
+  await autosave.flush();
+
+  expect(storedText(database)).toContain('"b1"');
+});
+
+test('flush during a save that is being written ends only once the change is stored', async () => {
+  const { database, source, autosave } = await startAutosaving();
+  const write = database.write.bind(database);
+  database.write = async (writes) => {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    await write(writes);
+  };
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(1000);
+
+  const flushed = autosave.flush().then(() => storedText(database));
+  await vi.advanceTimersByTimeAsync(200);
+
+  expect(await flushed).toContain('"b1"');
+});

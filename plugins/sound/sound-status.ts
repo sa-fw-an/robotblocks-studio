@@ -62,14 +62,17 @@ export function findSoundStatus(api: PluginApi): SoundStatus {
 }
 
 /** Waits for `loading`, saying "Loading sounds…" if it takes a while. */
-export async function showWhileLoading(api: PluginApi, loading: Promise<unknown>): Promise<void> {
+export async function showWhileLoading<Report>(
+  api: PluginApi,
+  loading: Promise<Report>,
+): Promise<Report> {
   const status = findSoundStatus(api);
   const timer = setTimeout(() => {
     status.facts.isLoading = true;
     status.tell();
   }, LOADING_HINT_DELAY_MILLISECONDS);
   try {
-    await loading;
+    return await loading;
   } finally {
     clearTimeout(timer);
     status.facts.isLoading = false;

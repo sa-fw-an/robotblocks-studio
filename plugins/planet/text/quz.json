@@ -180,6 +180,18 @@
     "confirm": "T’ikrasqaykunata paskay",
     "cancel": "Llamk’ashallay"
   },
+  "removeDialog": {
+    "title": "¿Kay waqaychasqata qichunkichu?",
+    "body": "“{message}” kay navegadorllapi kachkan, manaraqmi Planetaman rinchu. Qichuptiykiqa manam kutimunqachu. Kichasqa ruwayniykiqa kasqanpi qhipanqa.",
+    "confirm": "Qichuy",
+    "cancel": "Hina kachun"
+  },
+  "removeProjectDialog": {
+    "title": "¿Kay ruwayta qichunkichu?",
+    "body": "“{message}” manaraqmi Planetaman rinchu. Kay navegadorpi suyaq llapan waqaychasqankunapas qichusqa kanqa, manam kutimunqachu. Kichasqa ruwayniykiqa kasqanpi qhipanqa.",
+    "confirm": "Qichuy",
+    "cancel": "Hina kachun"
+  },
   "reportDialog": {
     "title": "Kay proyectotachu willanki?",
     "body": "“{title}” nisqata willay mana sumaq sunquyuq utaq manchakuypaq kaptin. Planetata qhawaq runam qhawanqa.",
@@ -237,6 +249,7 @@
     "synced": "Mana internetyuq waqaychasqaykikunaqa kunan Planetapim kashan.",
     "wentBack": "Chay pachaman kutirqan. Paskayqa t’ikrasqaykikunata kutichimun.",
     "cleared": "T’ikrasqaykikunaqa paskasqam. Paskayqa kutichimun.",
+    "removed": "Qichusqañam.",
     "branched": "K’allma ruwasqa.",
     "offered": "T’ikrasqaykikunaqa haywarisqam. Ruwaqnin hap’iyta atin.",
     "offerClosed": "Haywarisqa t'ikrayqa mana chaskisqachu.",
@@ -250,7 +263,7 @@
     "off": "Kay servidorqa mana Planetayuqmi.",
     "noAnswer": "Planetaqa mana kutichinchu. Huk ratumanta wakmanta ruway.",
     "tooMany": "Ancha achkam huk kutipi. Huk rato suyay, chaymanta wakmanta ruway.",
-    "full": "Planet hunt'asqaña. Kunanqa manan mosoqta waqaychayta atikunchu.",
+    "full": "Planeta hunt'asqaña. Kunanqa manan mosoqta waqaychayta atikunchu.",
     "wrongKey": "Cuentaykiqa manam chay proyectota t'ikrayta atinchu.",
     "notFound": "Chay proyectoqa manañam Planetapichu kashan.",
     "badInput": "Planetaqa mana chayta llamk’achiyta atirqanchu. Simikunata qhaway, wakmanta ruwaytaq.",
@@ -269,7 +282,8 @@
     "notYourPassword": "Chayqa manam contraseñaykichu.",
     "wrongCode": "Ruraqpa sutin utaq código de recuperación mana allinchu.",
     "tooManyTries": "Ancha achkha kutita yanarqanki. Huk minutokunata suyay, chaymanta hukmanta yanay.",
-    "draftsNeedSignIn": "Mana internetwan waqaychasqaykita Planetaman apachinaykipaq yaykuy."
+    "draftsNeedSignIn": "Mana internetwan waqaychasqaykita Planetaman apachinaykipaq yaykuy.",
+    "onItsWay": "Planetamanqa ñam rirqan, icha kunan richkan, chaymi mana qichusqachu."
   },
   "link": {
     "pressPlay": "Kay llamk'ayta uyarinaykipaq Waqachiy ñit'iy.",

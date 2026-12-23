@@ -47,6 +47,24 @@ test('"First note of every instrument is heard (preload test)."', async () => {
   );
 });
 
+test('Play says so when a sound the project uses did not load', async () => {
+  const { api, notified, sound } = startedApi(['drums.gone', 'sound.nothing']);
+  sound().registerInstrument('drums.gone', { kind: 'unpitched-sample', url: 'gone.mp3' });
+  fake.missingUrls.add('gone.mp3');
+
+  await plugin.run?.prepare?.(api, LIVE_RUN);
+
+  expect(notified).toEqual(['notLoaded']);
+});
+
+test('Play says nothing about a name no plugin has added yet', async () => {
+  const { api, notified } = startedApi(['sound.nothing']);
+
+  await plugin.run?.prepare?.(api, LIVE_RUN);
+
+  expect(notified).toEqual([]);
+});
+
 test('prepare skips slot values that are not names', async () => {
   const { api } = startedApi([42, true]);
   await expect(plugin.run?.prepare?.(api, LIVE_RUN)).resolves.toBeUndefined();

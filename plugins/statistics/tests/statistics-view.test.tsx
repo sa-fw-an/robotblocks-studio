@@ -1,10 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, render, screen, within } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type {
   HeadlessRender,
-  PlainValue,
   PluginContents,
   Project,
   ProjectBlock,
@@ -12,6 +10,9 @@ import type {
   ToolWindow,
 } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -26,20 +27,12 @@ const OTHER_PLUGINS = {
   turtle: { title: 'Turtle' },
 };
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { statistics: english, ...OTHER_PLUGINS };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ statistics: english, ...OTHER_PLUGINS });
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 function projectOf(blocks: Record<string, ProjectBlock>): Project {
-  const project = { format: 1, id: 'p1', title: '', created: '', modified: '', app: '' };
-  return { ...project, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 function renderOf(messages: SentMessage[], ending: Partial<HeadlessRender> = {}): HeadlessRender {
@@ -67,22 +60,15 @@ async function showStatistics(fake: FakeBase) {
   };
   base.program = { ...base.program, read: () => fake.project };
   base.engine = { ...base.engine, renderHeadless: () => Promise.resolve(fake.render) };
-  const tools = { name: 'tools', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      {
-        info: { ...tools, needs: [] },
-        load: () => Promise.resolve({ palettes: [{ name: 'tools', color: 'tools' }] }),
-      },
-      { info: { ...tools, name: 'music', needs: [] }, load: () => Promise.resolve(MUSIC) },
+      makePlugin('tools', { contents: { palettes: [{ name: 'tools', color: 'tools' }] } }),
+      makePlugin('music', { contents: MUSIC }),
     ],
-    chosen: [info.name, 'music'],
+    [info.name, 'music'],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   await act(async () => {
     render(<StatisticsView api={kernel.apiFor('statistics')} toolWindow={TOOL_WINDOW} />);
     await Promise.resolve();

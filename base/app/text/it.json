@@ -511,6 +511,7 @@
       "closeQuestion": "Chiudere {tool} senza creare blocchi?",
       "closeYes": "Chiudi",
       "closeNo": "Tieni aperto",
+      "moveQuestion": "Spostare {tool} senza creare blocchi? Il tuo lavoro lì andrà perso.",
       "minimize": "Riduci a icona",
       "backToWindow": "Torna nella finestra",
       "minimizeStage": "Riduci il palco a icona",

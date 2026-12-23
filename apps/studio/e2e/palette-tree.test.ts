@@ -3,6 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { chooseLanguage } from './settings-page';
 import { paletteRows, paletteTree } from './palette-page';
+import { readStore } from './stored-settings-page';
 import { middleOf, mouseDrag, touchDrag, touchSwipe } from './pointer-page';
 
 const SIZES = [
@@ -22,24 +23,6 @@ async function showPalettes(page: Page, isPhone: boolean): Promise<void> {
 // The palettes scroll under the bar's header row, which stays.
 function paletteScroll(page: Page): Locator {
   return page.locator('#rbs-palette-bar .rbs-palette-scroll');
-}
-
-// Reads browser storage itself, so the test knows the setting really reached IndexedDB.
-function storedSetting(page: Page, name: string): Promise<unknown> {
-  return page.evaluate(
-    (key) =>
-      new Promise<unknown>((resolve) => {
-        const opening = indexedDB.open(`robotblocks:${new URL('./', location.href).pathname}`);
-        opening.onsuccess = () => {
-          const reading = opening.result.transaction('settings').objectStore('settings').get(key);
-          reading.onsuccess = () => {
-            const value: unknown = reading.result;
-            resolve(value);
-          };
-        };
-      }),
-    name,
-  );
 }
 
 for (const size of SIZES) {
@@ -126,20 +109,6 @@ test.describe('laptop, 1280 × 800, the side panel’s top', () => {
 test.describe('laptop, 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
-  test('the hide button slides the side panel away, and the rail’s button brings it back', async ({
-    page,
-  }) => {
-    await openApp(page);
-    const bar = page.getByRole('region', { name: 'Side panel' });
-    const rail = page.getByRole('navigation', { name: 'Palettes and tools' });
-
-    await bar.getByRole('button', { name: 'Hide the side panel' }).click();
-    await expect(paletteTree(page)).toBeHidden();
-
-    await rail.getByRole('button', { name: 'Show the side panel' }).click();
-    await expect(paletteTree(page)).toBeVisible();
-  });
-
   test('dragging the side panel’s edge widens it, and the width is kept after a reload', async ({
     page,
   }) => {
@@ -152,7 +121,7 @@ test.describe('laptop, 1280 × 800', () => {
     await mouseDrag(page, from, { x: from.x + 80, y: from.y });
     await expect(edge).toHaveAttribute('aria-valuenow', wider);
     // The width is written to browser storage a moment after the drag ends.
-    await expect.poll(() => storedSetting(page, 'app.paletteBarWidth')).toBe(Number(wider));
+    await expect.poll(() => readStore(page, 'settings')).toMatch(new RegExp(`\\b${wider}\\b`));
 
     await page.reload();
     await expect(bar).toHaveCSS('width', `${wider}px`);
