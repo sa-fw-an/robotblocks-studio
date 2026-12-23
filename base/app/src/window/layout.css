@@ -153,4 +153,11 @@
     display: flex;
     flex-direction: column-reverse;
   }
+
+  /* Minimized, it leaves its place to the blocks. */
+  .rbs-stage-card[data-minimized] {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+  }
 }

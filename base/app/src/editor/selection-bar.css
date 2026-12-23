@@ -140,8 +140,46 @@
     display: none;
   }
 
+  /* The bar sits higher here, and is taller with blocks selected. */
+  .rbs-editor-workspace:has(.rbs-selection-bar) .rbs-off-screen-mark[data-side='down'] {
+    margin-block-end: calc(176px + var(--rbs-tray-room, 0px));
+  }
+
+  .rbs-editor-workspace:has(.rbs-selection-done) .rbs-off-screen-mark[data-side='down'] {
+    margin-block-end: calc(122px + var(--rbs-tray-room, 0px));
+  }
+
   /* A stage card in a bottom corner moves up above it. */
   .rbs-workspace:has(.rbs-selection-bar) .rbs-stage-card[data-corner^='bottom'] {
     margin-block-end: calc(var(--rbs-tray-room, 0px) + 7.5rem);
+  }
+}
+
+/* A short workspace, as under a docked stage, has room for one row: the count, then icons. */
+@container (max-width: 47rem) and (max-height: 20rem) {
+  .rbs-editor-workspace .rbs-selection-bar {
+    flex-wrap: nowrap;
+  }
+
+  .rbs-selection-actions {
+    flex: none;
+    grid-template-columns: repeat(4, 44px);
+    order: 0;
+  }
+
+  .rbs-selection-bar .rbs-selection-button[data-action] {
+    min-height: 44px;
+  }
+
+  .rbs-selection-bar .rbs-selection-button[data-action] > span {
+    display: none;
+  }
+
+  .rbs-selection-bar .rbs-selection-button[data-action]::after {
+    display: block;
+  }
+
+  .rbs-editor-workspace:has(.rbs-selection-bar) .rbs-off-screen-mark[data-side='down'] {
+    margin-block-end: calc(122px + var(--rbs-tray-room, 0px));
   }
 }
