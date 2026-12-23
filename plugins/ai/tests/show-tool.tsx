@@ -36,11 +36,17 @@ export type ToolRecord = {
 
 /** What Ask is shown with: the server check's answer, the tool block it was opened from, and how many
  * programs fail when they are tried unseen. */
-export type AskOptions = { check?: FeatureCheck; openedFrom?: string; failuresWhenTried?: number };
+export type AskOptions = {
+  check?: FeatureCheck;
+  openedFrom?: string;
+  failuresWhenTried?: number;
+  // Runs while an app action the Builder pressed is still at work.
+  duringAction?: () => Promise<void>;
+};
 
 // What the Builder reaches of the app: its actions, Undo and Stop, and a run no one sees.
-function addBuilderParts(base: BaseParts, record: ToolRecord, failuresWhenTried: number) {
-  let failuresLeft = failuresWhenTried;
+function addBuilderParts(base: BaseParts, record: ToolRecord, options: AskOptions) {
+  let failuresLeft = options.failuresWhenTried ?? 0;
   base.tools.stop = () => undefined;
   base.tools.undo = () => {
     record.actions.push('undo');
@@ -48,9 +54,10 @@ function addBuilderParts(base: BaseParts, record: ToolRecord, failuresWhenTried:
   };
   base.actions = {
     list: () => [{ name: 'tool.phrase-maker.grid', words: 'Open Phrase maker' }],
-    run: (name) => {
+    run: async (name) => {
       record.actions.push(name);
-      return Promise.resolve(true);
+      await options.duringAction?.();
+      return true;
     },
     rename: () => Promise.resolve(),
   };
@@ -100,7 +107,7 @@ export async function showAsk(project: Project, options: AskOptions = {}): Promi
   });
   base.program = { ...base.program, ...kept.program };
   record.changeBlocks = kept.changeBlocks;
-  addBuilderParts(base, record, options.failuresWhenTried ?? 0);
+  addBuilderParts(base, record, options);
   base.tools.showBlock = (block) => record.shownBlocks.push(block);
   base.tools.play = () => {
     record.plays += 1;

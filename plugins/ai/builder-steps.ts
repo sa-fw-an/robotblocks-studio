@@ -74,15 +74,21 @@ async function rename(api: PluginApi, title: string | undefined): Promise<Builde
   return [ownStep(api, 'renamed')];
 }
 
-/** Does what the plan says, in an order that makes sense, and gives each thing done. */
-export async function carryOut(api: PluginApi, plan: BuilderPlan): Promise<BuilderStep[]> {
+/** Does what the plan says, in an order that makes sense, and gives each thing done. Once `stop` aborts, no app action or Play starts. */
+export async function carryOut(
+  api: PluginApi,
+  plan: BuilderPlan,
+  stop: AbortSignal,
+): Promise<BuilderStep[]> {
   const steps = goBackAndStop(api, plan);
   if (plan.isNewProject) steps.push(await runAppAction(api, NEW_PROJECT));
   const changed = changeBlocks(api, plan);
   if (changed !== undefined) steps.push(ownStep(api, changed));
   steps.push(...(await rename(api, plan.title)));
-  for (const name of plan.appActions) steps.push(await runAppAction(api, name));
-  if (plan.isPlaying) {
+  for (const name of plan.appActions) {
+    if (!stop.aborted) steps.push(await runAppAction(api, name));
+  }
+  if (plan.isPlaying && !stop.aborted) {
     const isPlaying = await api.tools.play();
     steps.push(ownStep(api, isPlaying ? 'playing' : 'notPlaying', isPlaying));
   }
