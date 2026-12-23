@@ -20,12 +20,14 @@ const PREVIEW_PAGE = 'http://localhost:4173';
 export type FakeAnswers = {
   hint: string;
   program: string;
+  builder: string;
   tune: string;
   question: string;
   summary: string;
 };
 
 function answerFor(rules: string, answers: FakeAnswers): string {
+  if (rules.includes('You are the Builder')) return answers.builder;
   if (rules.includes('coding coach')) {
     return rules.includes('Make a square') ? answers.program : answers.hint;
   }
