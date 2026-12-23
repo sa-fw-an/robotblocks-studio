@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { defineBlock } from '@rbs/plugin-api';
 import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
@@ -275,4 +275,15 @@ test('on a phone, Ctrl+B leaves the side panel of a bigger window as it was', as
   fireEvent.keyDown(document.body, { key: 'b', ctrlKey: true });
 
   expect(userSettings.read()[CLOSED_SETTING]).toBeUndefined();
+});
+
+test('a key that plays with no Start block shows why nothing plays, as the Play button does', async () => {
+  const { announcer } = await showWindow();
+
+  fireEvent.keyDown(document.body, { key: ' ' });
+
+  expect(await screen.findByText('Play needs a Start block.')).toBeTruthy();
+  await waitFor(() => {
+    expect(announcer.read().polite).toBe('Play needs a Start block.');
+  });
 });

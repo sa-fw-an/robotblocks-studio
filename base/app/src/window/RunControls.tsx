@@ -2,11 +2,11 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { IconButton, RunButtons } from '@rbs/plugin-api';
 import type { RunButtonWords, RunState } from '@rbs/plugin-api';
-import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { fillWords } from './language-files';
 import type { RunEngine, RunSource } from './run-source';
+import type { SharedPlay } from './use-play';
 import { useProject } from './use-project';
 
 type RunControlsProps = {
@@ -17,7 +17,7 @@ type RunControlsProps = {
   addStartBlock: (() => void) | undefined;
   // From the `app.slowSpeed` user setting.
   slowSeconds: number;
-  announcer: Announcer;
+  play: SharedPlay;
   findText: FindText;
 };
 
@@ -39,17 +39,10 @@ function PauseButton({ status, engine, findText }: PauseButtonProps): ReactNode 
   );
 }
 
-// Play with no Start stack shows a hint, also said out loud through the app's one announcer. It goes once a stack can start.
-function usePlay({ run, project, announcer, findText }: RunControlsProps) {
-  const [hasFoundNoStart, setHasFoundNoStart] = useState(false);
-  // Read again after every change to the project.
+// Read again after every change to the project, so the hint goes once a stack can start.
+function useStartHint({ run, project, play }: RunControlsProps): boolean {
   useProject(project);
-  async function pressPlay(): Promise<void> {
-    const hasStarted = await run.play();
-    setHasFoundNoStart(!hasStarted);
-    if (!hasStarted) announcer.announce(findText('window.noStartHint'));
-  }
-  return { needsStartHint: hasFoundNoStart && !run.hasPlayStack(), pressPlay };
+  return play.hasFoundNoStart && !run.hasPlayStack();
 }
 
 type StartHintProps = Pick<RunControlsProps, 'addStartBlock' | 'findText'> & {
@@ -91,10 +84,10 @@ function runWords(findText: FindText, isSlow: boolean): RunButtonWords {
 
 /** Play, Stop, Pause or Resume, Step and the Slow switch: the `toolbar.run` space. */
 export function RunControls(props: RunControlsProps): ReactNode {
-  const { run, engine, slowSeconds, findText } = props;
+  const { run, engine, slowSeconds, play, findText } = props;
   const { status } = useSyncExternalStore(run.subscribe, run.read);
   const [isSlow, setIsSlow] = useState(false);
-  const { needsStartHint, pressPlay } = usePlay(props);
+  const needsStartHint = useStartHint(props);
   const tray = useRef<HTMLDivElement>(null);
   useEffect(() => {
     engine.setSlow(isSlow ? slowSeconds : undefined);
@@ -114,7 +107,7 @@ export function RunControls(props: RunControlsProps): ReactNode {
       <RunButtons
         words={runWords(findText, isSlow)}
         isSlow={isSlow}
-        onPlay={() => void pressPlay()}
+        onPlay={() => void play.pressPlay()}
         onStop={() => {
           engine.stop();
         }}
