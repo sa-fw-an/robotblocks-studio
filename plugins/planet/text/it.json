@@ -182,7 +182,13 @@
   },
   "removeDialog": {
     "title": "Rimuovere questo salvataggio?",
-    "body": "“{message}” è solo in questo browser e non è arrivato su Planet. Una volta rimosso non può tornare. Il progetto aperto resta com'è.",
+    "body": "“{message}” è solo in questo browser e non è arrivato sul Pianeta. Una volta rimosso non può tornare. Il progetto aperto resta com'è.",
+    "confirm": "Rimuovi",
+    "cancel": "Tienilo"
+  },
+  "removeProjectDialog": {
+    "title": "Rimuovere questo progetto?",
+    "body": "“{message}” non è ancora arrivato sul Pianeta. Si rimuovono anche tutti i suoi momenti in attesa in questo browser, e non possono tornare. Il progetto aperto resta com'è.",
     "confirm": "Rimuovi",
     "cancel": "Tienilo"
   },
@@ -257,7 +263,7 @@
     "off": "Questo server funziona senza il Pianeta.",
     "noAnswer": "Il Pianeta non risponde. Riprova tra un momento.",
     "tooMany": "Troppe richieste insieme. Aspetta un po', poi riprova.",
-    "full": "Planet è pieno. Per ora non ci sta niente di nuovo.",
+    "full": "Il Pianeta è pieno. Per ora non ci sta niente di nuovo.",
     "wrongKey": "Il tuo account non può cambiare quel progetto.",
     "notFound": "Quel progetto non è più sul Pianeta.",
     "badInput": "Il Pianeta non ha potuto usarlo. Controlla le parole e riprova.",
@@ -276,7 +282,8 @@
     "notYourPassword": "Quella non è la tua password.",
     "wrongCode": "Il nome utente o il codice di recupero non è giusto.",
     "tooManyTries": "Troppi tentativi. Aspetta qualche minuto, poi riprova.",
-    "draftsNeedSignIn": "Accedi per inviare a Planet quello che hai salvato offline."
+    "draftsNeedSignIn": "Accedi per inviare a Planet quello che hai salvato offline.",
+    "onItsWay": "È già arrivato sul Pianeta, o ci sta andando ora, quindi non è stato rimosso."
   },
   "link": {
     "pressPlay": "Premi Suona per ascoltare questo progetto.",

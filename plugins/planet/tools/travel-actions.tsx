@@ -79,7 +79,7 @@ function otherActions(props: ActionsProps): Action[] {
     const remove = () => {
       ask({ kind: 'remove', target, moment: null });
     };
-    const words = planet.api.text.find('removeDialog.confirm');
+    const words = planet.api.text.find('removeProjectDialog.confirm');
     return [{ words, icon: 'trash', look: 'is-quiet', act: remove }];
   }
   return [...shareActions(props), ...moreActions(props)];

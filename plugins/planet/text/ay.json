@@ -182,7 +182,13 @@
   },
   "removeDialog": {
     "title": "¿Aka imatxa apsuñati?",
-    "body": "“{message}” aka navegador ukankakiwa, janiw Planet ukar sarkiti. Apsusax janiw kuttʼankaniti. Jistʼarat proyectoxa ukhamakiwa qhiparani.",
+    "body": "“{message}” aka navegador ukankakiwa, janiw Planeta ukar sarkiti. Apsusax janiw kuttʼankaniti. Jistʼarat proyectoxa ukhamakiwa qhiparani.",
+    "confirm": "Apsuña",
+    "cancel": "Ukhamakiw"
+  },
+  "removeProjectDialog": {
+    "title": "¿Aka proyecto apsuñati?",
+    "body": "“{message}” janiw Planeta ukar sarkiti. Aka navegador ukan suyki uka imatanakapas apsutarakiniwa, janiw kuttʼankaniti. Jistʼarat proyectoxa ukhamakiwa qhiparani.",
     "confirm": "Apsuña",
     "cancel": "Ukhamakiw"
   },
@@ -257,7 +263,7 @@
     "off": "Aka servidorax jan Planetampiw irnaqaski.",
     "noAnswer": "Planetax janiw jaysiti. Mä juk'a pachat wasitat yant'am.",
     "tooMany": "Walja mayakiw. Mä juk'a suyam, ukat wasitat yant'am.",
-    "full": "Planet phuqhantatawa. Jichhax janiw machaq imañjamäkiti.",
+    "full": "Planeta phuqhantatawa. Jichhax janiw machaq imañjamäkiti.",
     "wrongKey": "Cuentamax janiw uka proyecto mayjtʼaykaspati.",
     "notFound": "Uka proyectox janiw Planetankxiti.",
     "badInput": "Planetax janiw uk apnaqkaspati. Arunak uñakipam ukat wasitat yant'am.",
@@ -276,7 +282,8 @@
     "notYourPassword": "Ukax janiw contraseñamäkiti.",
     "wrongCode": "Apnaqirin sutipas código de recuperación ukas janiw chiqäkiti.",
     "tooManyTries": "Walja kutiw yantʼtaxa. Mä qawqha minuto suyam, ukat wasitat yantʼam.",
-    "draftsNeedSignIn": "Jan internetan imatanak Planetar apayañatakix mantam."
+    "draftsNeedSignIn": "Jan internetan imatanak Planetar apayañatakix mantam.",
+    "onItsWay": "Planeta ukar sarxiwa, jan ukax jichhaw saraski, ukat janiw apsutäkiti."
   },
   "link": {
     "pressPlay": "Aka lurawi ist'añatakix Waqachiy limt'am.",

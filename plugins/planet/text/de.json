@@ -186,6 +186,12 @@
     "confirm": "Entfernen",
     "cancel": "Behalten"
   },
+  "removeProjectDialog": {
+    "title": "Dieses Projekt entfernen?",
+    "body": "„{message}“ ist noch nicht auf Planet. Auch alle seine Momente, die in diesem Browser warten, werden entfernt und kommen nicht zurück. Dein geöffnetes Projekt bleibt, wie es ist.",
+    "confirm": "Entfernen",
+    "cancel": "Behalten"
+  },
   "reportDialog": {
     "title": "Dieses Projekt melden?",
     "body": "Melde „{title}“, wenn es gemein oder nicht sicher ist. Jemand, der sich um Planet kümmert, schaut es sich an.",
@@ -276,7 +282,8 @@
     "notYourPassword": "Das ist nicht dein Passwort.",
     "wrongCode": "Benutzername oder Wiederherstellungscode stimmt nicht.",
     "tooManyTries": "Zu viele Versuche. Warte ein paar Minuten und probiere es noch einmal.",
-    "draftsNeedSignIn": "Melde dich an, um offline Gespeichertes an Planet zu senden."
+    "draftsNeedSignIn": "Melde dich an, um offline Gespeichertes an Planet zu senden.",
+    "onItsWay": "Es ist schon auf Planet oder gerade unterwegs, deshalb wurde es nicht entfernt."
   },
   "link": {
     "pressPlay": "Drück Spielen, um dieses Projekt zu hören.",

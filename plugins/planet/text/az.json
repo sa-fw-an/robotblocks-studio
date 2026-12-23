@@ -186,6 +186,12 @@
     "confirm": "Sil",
     "cancel": "Saxla"
   },
+  "removeProjectDialog": {
+    "title": "Bu layihə silinsin?",
+    "body": "“{message}” hələ Planet-ə getməyib. Onun bu brauzerdə gözləyən bütün anları da silinir və geri qayıtmır. Açıq layihən olduğu kimi qalır.",
+    "confirm": "Sil",
+    "cancel": "Saxla"
+  },
   "reportDialog": {
     "title": "Bu layihədən şikayət edirsən?",
     "body": "“{title}” kobud və ya təhlükəlidirsə, ondan şikayət et. Planetə baxan biri onu yoxlayacaq.",
@@ -276,7 +282,8 @@
     "notYourPassword": "Bu sənin parolun deyil.",
     "wrongCode": "İstifadəçi adı və ya bərpa kodu düz deyil.",
     "tooManyTries": "Həddən çox cəhd. Bir neçə dəqiqə gözlə, sonra yenidən yoxla.",
-    "draftsNeedSignIn": "Oflayn saxladıqlarını Planetə göndərmək üçün daxil ol."
+    "draftsNeedSignIn": "Oflayn saxladıqlarını Planetə göndərmək üçün daxil ol.",
+    "onItsWay": "O artıq Planet-ə gedib və ya indi gedir, ona görə silinmədi."
   },
   "link": {
     "pressPlay": "Bu layihəni eşitmək üçün Səsləndir düyməsinə bas.",

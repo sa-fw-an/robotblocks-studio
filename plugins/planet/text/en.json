@@ -186,6 +186,12 @@
     "confirm": "Remove",
     "cancel": "Keep it"
   },
+  "removeProjectDialog": {
+    "title": "Remove this project?",
+    "body": "“{message}” has not gone to Planet yet. Every moment of it that waits in this browser goes too, and can't come back. The project you have open stays as it is.",
+    "confirm": "Remove",
+    "cancel": "Keep it"
+  },
   "reportDialog": {
     "title": "Report this project?",
     "body": "Report “{title}” if it is unkind or unsafe. Someone who looks after Planet will check it.",
@@ -276,7 +282,8 @@
     "notYourPassword": "That is not your password.",
     "wrongCode": "The username or the recovery code is not right.",
     "tooManyTries": "Too many tries. Wait a few minutes, then try again.",
-    "draftsNeedSignIn": "Sign in to send what you saved offline to Planet."
+    "draftsNeedSignIn": "Sign in to send what you saved offline to Planet.",
+    "onItsWay": "It already went to Planet, or is going there now, so it was not removed."
   },
   "link": {
     "pressPlay": "Press Play to hear this project.",

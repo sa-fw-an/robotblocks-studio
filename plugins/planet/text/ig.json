@@ -186,6 +186,12 @@
     "confirm": "Wepụ",
     "cancel": "Debe ya"
   },
+  "removeProjectDialog": {
+    "title": "Wepụ ọrụ a?",
+    "body": "“{message}” erutebeghị na Planet. A ga-ewepụkwa oge ya niile na-eche na ihe nchọgharị a, ha agaghị alọta. Ọrụ i meghere ga-adị ka ọ dị.",
+    "confirm": "Wepụ",
+    "cancel": "Debe ya"
+  },
   "reportDialog": {
     "title": "Kọọ ọrụ a?",
     "body": "Kọọ “{title}” ma ọ bụrụ na ọ dị njọ ma ọ bụ ọ dịghị mma. Onye na-elekọta Planet ga-enyocha ya.",
@@ -276,7 +282,8 @@
     "notYourPassword": "Nke ahụ abụghị okwuntughe gị.",
     "wrongCode": "Aha njirimara ma ọ bụ koodu mgbake ezighị ezi.",
     "tooManyTries": "Ị nwalela ọtụtụ ugboro. Chere nkeji ole na ole, wee nwaa ọzọ.",
-    "draftsNeedSignIn": "Banye ka i ziga ihe i chekwara mgbe ị nọghị n'ịntanetị na Planet."
+    "draftsNeedSignIn": "Banye ka i ziga ihe i chekwara mgbe ị nọghị n'ịntanetị na Planet.",
+    "onItsWay": "O ruola na Planet, ma ọ bụ ọ na-aga ugbu a, ya mere e wepụghị ya."
   },
   "link": {
     "pressPlay": "Pịa Gwuo egwu ka ị nụ ọrụ a.",

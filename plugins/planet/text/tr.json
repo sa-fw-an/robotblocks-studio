@@ -182,7 +182,13 @@
   },
   "removeDialog": {
     "title": "Bu kayıt kaldırılsın mı?",
-    "body": "“{message}” yalnızca bu tarayıcıda ve Planet'e gitmedi. Kaldırılınca geri gelmez. Açık projen olduğu gibi kalır.",
+    "body": "“{message}” yalnızca bu tarayıcıda ve Gezegen'e gitmedi. Kaldırılınca geri gelmez. Açık projen olduğu gibi kalır.",
+    "confirm": "Kaldır",
+    "cancel": "Kalsın"
+  },
+  "removeProjectDialog": {
+    "title": "Bu proje kaldırılsın mı?",
+    "body": "“{message}” henüz Gezegen'e gitmedi. Bu tarayıcıda bekleyen tüm anları da kaldırılır ve geri gelmez. Açık projen olduğu gibi kalır.",
     "confirm": "Kaldır",
     "cancel": "Kalsın"
   },
@@ -257,7 +263,7 @@
     "off": "Bu sunucu Gezegen olmadan çalışıyor.",
     "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
     "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",
-    "full": "Planet dolu. Şimdilik yeni bir şey sığmıyor.",
+    "full": "Gezegen dolu. Şimdilik yeni bir şey sığmıyor.",
     "wrongKey": "Hesabın bu projeyi değiştiremez.",
     "notFound": "O proje artık Gezegen'de yok.",
     "badInput": "Gezegen bunu kullanamadı. Yazdıklarını kontrol et ve yeniden dene.",
@@ -276,7 +282,8 @@
     "notYourPassword": "Bu senin parolan değil.",
     "wrongCode": "Kullanıcı adı veya kurtarma kodu doğru değil.",
     "tooManyTries": "Çok fazla deneme. Birkaç dakika bekle, sonra yeniden dene.",
-    "draftsNeedSignIn": "Çevrimdışı kaydettiklerini Gezegen'e göndermek için giriş yap."
+    "draftsNeedSignIn": "Çevrimdışı kaydettiklerini Gezegen'e göndermek için giriş yap.",
+    "onItsWay": "Gezegen'e zaten gitti ya da şu anda gidiyor, bu yüzden kaldırılmadı."
   },
   "link": {
     "pressPlay": "Bu projeyi dinlemek için Çal'a bas.",
