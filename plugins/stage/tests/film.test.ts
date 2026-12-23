@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import type { Booking } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
-import type { StageDrawing, StageFilm, StagePictureService } from '../services';
+import type { StageDrawing, StageFilm, StagePictureService, StageSprite } from '../services';
 import { callNames, makeFakeContext } from './fake-context';
 import type { FakeContext } from './fake-context';
+import { GIF_URL, RED_THEN_BLUE, stubBrowserGif } from './gif-world';
 import { startStageWorld } from './stage-world';
 
 const PEN = { color: { hue: 0, shade: 50, grey: 100 }, translucency: 0, size: 4 };
@@ -78,6 +79,27 @@ test('bookings recorded out of time order show at their own run time', async () 
   film.paintAt(1);
 
   expect(strokesOn(FakeCanvas.contexts[1])).toBe(1);
+});
+
+test('a turtle wearing a costume shows in the film', async () => {
+  stubBrowserGif(RED_THEN_BLUE);
+  const sprite: StageSprite = {
+    image: 'blob:turtle',
+    at: { x: 0, y: 0 },
+    heading: 0,
+    size: 40,
+    layer: 'actor',
+  };
+  const costume = { image: GIF_URL, size: 55 };
+  const { film } = await startTestFilm([
+    { name: 'stage.sprite', runTime: 0, data: { id: 'turtle.s1', sprite } },
+    { name: 'stage.costume', runTime: 1, data: { id: 'turtle.s1', costume } },
+  ]);
+  film.paintAt(0);
+
+  film.paintAt(1);
+
+  expect(FakeCanvas.contexts[2]?.drawnImages).toHaveLength(2);
 });
 
 test('each frame copies the backdrop, the drawing, then the sprites on top, onto the canvas', async () => {
