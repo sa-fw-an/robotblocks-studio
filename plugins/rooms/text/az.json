@@ -23,6 +23,33 @@
   "dropped": "Eyni blokları başqası əvvəl dəyişdi, ona görə son dəyişikliyin saxlanmadı.",
   "undoDropped": "Bunu sonradan kimsə dəyişib, ona görə geri almaq olmur.",
   "tooBig": "Bu, otaqla paylaşmaq üçün çox böyükdür, ona görə başqaları onu görmür.",
+  "access": {
+    "title": "Kim qoşula bilər",
+    "open": "Keçidi olan hər kəs",
+    "password": "Parolu bilənlər",
+    "ask": "İçəri buraxdığım adamlar",
+    "host": "Otaq sahibinin içəri buraxdığı adamlar"
+  },
+  "password": "Parol",
+  "newPassword": "Yeni parol, ən azı 4 simvol",
+  "setPassword": "Parolu təyin et",
+  "passwordSet": "Parol təyin edildi.",
+  "passwordHint": "Parolu dostlarına özün de. O, keçiddə yoxdur.",
+  "askHint": "Əvvəlcə hər kəsin adını görürsən, sonra onu içəri buraxır və ya rədd edirsən.",
+  "joinHint": "Otaqdakı başqaları adını görür.",
+  "passwordNeeded": "Bu otağın parolu var. Keçidi sənə göndərəndən soruş.",
+  "waiting": "Otaq sahibinin səni içəri buraxması gözlənilir…",
+  "waitingAbout": "Otaq sahibi indi adını görür. Səni içəri buraxanda layihə burada açılır.",
+  "cancel": "Ləğv et",
+  "askers": "Qoşulmağı gözləyənlər",
+  "someoneAsks": "{name} otağına qoşulmaq istəyir.",
+  "letIn": "İçəri burax",
+  "turnAway": "Rədd et",
+  "host": "Otaq sahibi",
+  "remove": "Çıxar",
+  "removeTitle": "{name} çıxarılsın?",
+  "removeQuestion": "{name} indi otaqdan çıxır. Keçidi olan hər kəs qoşula bildikcə, o qayıda bilər. Bunun qarşısını almaq üçün kimin qoşula biləcəyini dəyiş.",
+  "showPeople": "Başqalarının harada olduğunu göstər",
   "problems": {
     "noRoom": "Bu otaq bitib, ya da keçid tam deyil.",
     "cantOpen": "Bu otağın layihəsi səndəki tətbiq versiyasında açılmır. Səhifəni yenidən yüklə, sonra keçidi yenidən aç.",
@@ -31,6 +58,12 @@
     "tooBig": "Bu layihə otaq üçün çox böyükdür.",
     "tooMany": "Çox cəhd edildi. Bir dəqiqə gözlə, sonra yenidən cəhd et.",
     "noAnswer": "Server cavab vermir. Yenidən cəhd et.",
-    "ended": "Otaq bitdi. Layihə burada səndə qalır."
+    "ended": "Otaq bitdi. Layihə burada səndə qalır.",
+    "wrongPassword": "Parol bu deyil. Yenidən cəhd et.",
+    "turnedAway": "Otaq sahibi səni içəri buraxmadı.",
+    "waitEnded": "Artıq gözləmirsən. Qoşulmağı yenidən istə.",
+    "doorFull": "Qoşulmağı gözləyənlər həddən çoxdur. Sonra yenidən cəhd et.",
+    "removed": "Otaq sahibi səni otaqdan çıxardı. Layihə burada səndə qalır.",
+    "notHost": "Bunu yalnız otaq sahibi edə bilər."
   }
 }

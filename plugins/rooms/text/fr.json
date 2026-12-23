@@ -23,6 +23,33 @@
   "dropped": "Quelqu'un a changé les mêmes blocs avant toi, donc ton dernier changement n'a pas été gardé.",
   "undoDropped": "Quelqu'un a changé cela depuis, donc on ne peut pas l'annuler.",
   "tooBig": "C'est trop gros pour être partagé avec le salon, donc les autres ne le voient pas.",
+  "access": {
+    "title": "Qui peut entrer",
+    "open": "Toute personne qui a le lien",
+    "password": "Les personnes qui ont le mot de passe",
+    "ask": "Les personnes que je laisse entrer",
+    "host": "Les personnes que l'hôte laisse entrer"
+  },
+  "password": "Mot de passe",
+  "newPassword": "Nouveau mot de passe, 4 caractères ou plus",
+  "setPassword": "Définir le mot de passe",
+  "passwordSet": "Le mot de passe est défini.",
+  "passwordHint": "Donne toi-même le mot de passe à tes amis. Il n'est pas dans le lien.",
+  "askHint": "Tu vois d'abord le nom de chaque personne, puis tu la laisses entrer ou non.",
+  "joinHint": "Les autres dans le salon voient ton nom.",
+  "passwordNeeded": "Ce salon a un mot de passe. Demande-le à la personne qui t'a envoyé le lien.",
+  "waiting": "En attendant que l'hôte te laisse entrer…",
+  "waitingAbout": "L'hôte du salon voit maintenant ton nom. Le projet s'ouvre ici dès qu'il te laisse entrer.",
+  "cancel": "Annuler",
+  "askers": "Personnes qui attendent pour entrer",
+  "someoneAsks": "{name} veut entrer dans ton salon.",
+  "letIn": "Laisser entrer",
+  "turnAway": "Refuser",
+  "host": "Hôte",
+  "remove": "Retirer",
+  "removeTitle": "Retirer {name} ?",
+  "removeQuestion": "{name} quitte le salon maintenant. Tant que toute personne qui a le lien peut entrer, cette personne peut revenir. Pour l'éviter, change qui peut entrer.",
+  "showPeople": "Montrer où sont les autres",
   "problems": {
     "noRoom": "Ce salon est terminé, ou le lien n'est pas complet.",
     "cantOpen": "Le projet de ce salon ne s'ouvre pas dans ta version de l'application. Recharge la page, puis ouvre le lien à nouveau.",
@@ -31,6 +58,12 @@
     "tooBig": "Ce projet est trop gros pour un salon.",
     "tooMany": "Trop d'essais. Attends une minute, puis réessaie.",
     "noAnswer": "Le serveur ne répond pas. Réessaie.",
-    "ended": "Le salon est terminé. Le projet reste ici avec toi."
+    "ended": "Le salon est terminé. Le projet reste ici avec toi.",
+    "wrongPassword": "Ce n'est pas le mot de passe. Réessaie.",
+    "turnedAway": "L'hôte ne t'a pas laissé entrer.",
+    "waitEnded": "Tu n'attends plus. Demande encore à entrer.",
+    "doorFull": "Trop de personnes attendent pour entrer. Réessaie plus tard.",
+    "removed": "L'hôte t'a retiré du salon. Le projet reste ici avec toi.",
+    "notHost": "Seul l'hôte peut faire ça."
   }
 }

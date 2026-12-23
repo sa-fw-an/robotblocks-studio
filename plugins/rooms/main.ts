@@ -1,5 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
+import { closeDoor } from './door';
 import { goBackToRoom, leaveRoom } from './room-actions';
 import { closeLine, endLine } from './room-line';
 import { forgetRoomLink, readRoomLink } from './room-link';
@@ -68,7 +69,8 @@ export default definePlugin({
   start,
   // The place in the room stays remembered, so a plugin set change goes straight back to it.
   stop(api) {
-    const { line } = findRoomState(api);
-    if (line !== undefined) closeLine(line);
+    const state = findRoomState(api);
+    closeDoor(state);
+    if (state.line !== undefined) closeLine(state.line);
   },
 });

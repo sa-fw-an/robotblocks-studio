@@ -23,6 +23,33 @@
   "dropped": "Otra persona cambió antes los mismos bloques, así que tu último cambio no se guardó.",
   "undoDropped": "Alguien ha cambiado esto después, así que no se puede deshacer.",
   "tooBig": "Esto es demasiado grande para compartirlo con la sala, así que los demás no lo ven.",
+  "access": {
+    "title": "Quién puede entrar",
+    "open": "Cualquiera con el enlace",
+    "password": "Personas con la contraseña",
+    "ask": "Personas que yo deje entrar",
+    "host": "Personas que el anfitrión deje entrar"
+  },
+  "password": "Contraseña",
+  "newPassword": "Contraseña nueva, de 4 caracteres o más",
+  "setPassword": "Poner contraseña",
+  "passwordSet": "La contraseña está puesta.",
+  "passwordHint": "Diles tú la contraseña a tus amigos. No está en el enlace.",
+  "askHint": "Primero ves el nombre de cada persona, y la dejas entrar o no.",
+  "joinHint": "Los demás en la sala ven tu nombre.",
+  "passwordNeeded": "Esta sala tiene contraseña. Pídesela a quien te envió el enlace.",
+  "waiting": "Esperando a que el anfitrión te deje entrar…",
+  "waitingAbout": "El anfitrión de la sala ya ve tu nombre. El proyecto se abre aquí cuando te deje entrar.",
+  "cancel": "Cancelar",
+  "askers": "Personas que esperan para entrar",
+  "someoneAsks": "{name} quiere entrar en tu sala.",
+  "letIn": "Dejar entrar",
+  "turnAway": "No dejar entrar",
+  "host": "Anfitrión",
+  "remove": "Quitar",
+  "removeTitle": "¿Quitar a {name}?",
+  "removeQuestion": "{name} sale ahora de la sala. Mientras cualquiera con el enlace pueda entrar, puede volver. Para evitarlo, cambia quién puede entrar.",
+  "showPeople": "Mostrar dónde están los demás",
   "problems": {
     "noRoom": "Esta sala ha terminado, o el enlace no está completo.",
     "cantOpen": "El proyecto de esta sala no se abre en tu versión de la aplicación. Vuelve a cargar la página y abre el enlace otra vez.",
@@ -31,6 +58,12 @@
     "tooBig": "Este proyecto es demasiado grande para una sala.",
     "tooMany": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
     "noAnswer": "El servidor no responde. Inténtalo de nuevo.",
-    "ended": "La sala ha terminado. El proyecto se queda aquí contigo."
+    "ended": "La sala ha terminado. El proyecto se queda aquí contigo.",
+    "wrongPassword": "Esa no es la contraseña. Inténtalo otra vez.",
+    "turnedAway": "El anfitrión no te dejó entrar.",
+    "waitEnded": "Ya no estás esperando. Pide entrar otra vez.",
+    "doorFull": "Hay demasiadas personas esperando para entrar. Inténtalo más tarde.",
+    "removed": "El anfitrión te sacó de la sala. El proyecto se queda aquí contigo.",
+    "notHost": "Solo el anfitrión puede hacer eso."
   }
 }
