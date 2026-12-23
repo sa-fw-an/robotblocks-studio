@@ -12,6 +12,7 @@ import { EmptyState } from '../window/EmptyState';
 import type { OpenReport } from '../window/open-report';
 import { FileButton } from '../window/FileButton';
 import type { UserSettings } from '../window/user-settings';
+import { checkBackup } from './backup';
 import type { ChooseForSameProject } from './project-files';
 import { makeAnyFileOpening, openAnyFile } from './open-any-file';
 import { openAsChosen } from './open-choice';
@@ -58,11 +59,18 @@ function BackupButtons(props: {
 }) {
   const { storage, findText } = props;
   async function exportEverything(): Promise<void> {
-    downloadFile(findText('storage.backupFileName'), await storage.exportAll(), 'application/zip');
+    const backup = await storage.exportAll();
+    downloadFile(findText('storage.backupFileName'), backup, 'application/zip');
+    // Said now, not on the day the backup is needed.
+    checkBackup(backup);
   }
   return (
     <div className="rbs-my-projects-actions is-backup">
-      <button type="button" className="rbs-with-icon" onClick={() => void exportEverything()}>
+      <button
+        type="button"
+        className="rbs-with-icon"
+        onClick={() => void props.attempt(exportEverything)}
+      >
         <Icon name="download" />
         {findText('storage.exportAll')}
       </button>
