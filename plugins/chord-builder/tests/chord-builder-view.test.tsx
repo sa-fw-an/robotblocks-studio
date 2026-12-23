@@ -329,3 +329,21 @@ test('the picked chord is the pressed chip', async () => {
       .map((chip) => chip.textContent),
   ).toEqual(['IV']);
 });
+
+test('the grid is one Tab stop: the arrow keys move between beats, and fewer beats keep it reachable', async () => {
+  await showChordBuilder({ bars: 2 });
+  const tabStops = () =>
+    within(screen.getByRole('table', { name: 'Chord progression' }))
+      .getAllByRole('button')
+      .filter((button) => button.tabIndex === 0);
+  expect(tabStops()).toEqual([beat(1, 1, 'empty')]);
+
+  beat(1, 1, 'empty').focus();
+  fireEvent.keyDown(beat(1, 1, 'empty'), { key: 'ArrowDown' });
+  fireEvent.keyDown(beat(2, 1, 'empty'), { key: 'End' });
+
+  expect(document.activeElement).toBe(beat(2, 4, 'empty'));
+  expect(tabStops()).toEqual([beat(2, 4, 'empty')]);
+  pickBeats('2');
+  expect(tabStops()).toEqual([beat(2, 2, 'empty')]);
+});
