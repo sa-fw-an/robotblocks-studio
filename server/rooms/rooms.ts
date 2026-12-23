@@ -4,6 +4,7 @@ import { makeRateLimit } from '../rate-limit.ts';
 import { isSameKey, makeCode, makePublicId, makeSecret } from './codes.ts';
 import { countBytes, hasSpace } from './memory.ts';
 import { endStreams, tellMembers } from './member-streams.ts';
+import { tellPlace } from './places.ts';
 import { BAD_REQUEST, FORBIDDEN, NO_ROOM, ROOM_FULL } from './replies.ts';
 import { SERVER_FULL, TOO_BIG, TOO_MANY } from './replies.ts';
 import {
@@ -42,6 +43,7 @@ function addMember(room: Room, name: string, now: () => number): Member {
     id: makePublicId(),
     key: makeSecret(),
     name,
+    place: null,
     streams: new Set(),
     quietSince: now(),
     stepNumbers: new Map(),
@@ -80,6 +82,8 @@ export function makeRoom(rooms: Rooms, caller: string, body: unknown): Reply {
     maker,
     members: new Map(),
     membersEvent: '',
+    isGatheringPlaces: false,
+    hasGatheredPlaces: false,
     history: new StepHistory(),
     project,
     projectSeq: 0,
@@ -124,6 +128,7 @@ export function findCaller(
 export function removeMember(rooms: Rooms, room: Room, member: Member): void {
   room.members.delete(member.id);
   endStreams(member);
+  if (member.place !== null) tellPlace(room, member);
   if (room.members.size === 0) room.emptySince = rooms.now();
   tellMembers(room);
 }

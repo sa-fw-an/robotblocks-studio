@@ -38,8 +38,10 @@ export async function startRooms(environment: Record<string, string> = {}): Prom
 }
 
 async function readAnswer(response: Response): Promise<Answer> {
-  // Every route answers a JSON object.
-  return { status: response.status, body: (await response.json()) as Record<string, unknown> };
+  const text = await response.text();
+  // Every route answers a JSON object, or nothing with 204.
+  const body = (text === '' ? {} : JSON.parse(text)) as Record<string, unknown>;
+  return { status: response.status, body };
 }
 
 export async function post(url: string, body: unknown, caller = '10.0.0.1'): Promise<Answer> {
