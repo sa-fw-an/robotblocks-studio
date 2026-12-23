@@ -73,7 +73,7 @@ What comes in is from strangers, so each thing has a limit:
 - **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.
 - **Disk**, in local mode (`lib/storage.ts`): 30 MB for one project, and 5 MB more for the offers to it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`).
 - **Offers** (`services/offer-limits.ts`): 1 MB each, 30 open and 5 MB together on one project, and from one caller 10 a day and 2 MB to one project. More answers 429 until the owner closes some.
-- **Branches**: 80 in one project, in local mode, with those of the offers. **Reports**: 1000 kept.
+- **Branches**: 80 in one project, in local mode, with those of the offers. **Reports**: 1000 kept. Then a new one takes the place of the oldest whose project is gone, or that the same caller sent again for the same project; with none of those it answers 507.
 - **Copies with every version** (`/forkHistory`): 2 made at once and 20 waiting, then 503 `busy`.
 - **git** (`lib/run-git.ts`): 8 at once, 20 seconds each, with none of the server's keys and none of the computer's git settings or hooks.
 

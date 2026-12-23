@@ -13,9 +13,19 @@ export type FileToPut = {
 /** A new branch, as GitHub answers it. */
 export type NewBranch = { ref: string; object: { sha: string }; url: string };
 
-/** An open pull request, as GitHub lists it. Planet reads only its branch; the rest goes to the app as it is. `bytes`,
+/** An open pull request, as GitHub lists it. Planet reads only its branch and text; the rest goes to the app as it is. `bytes`,
  * the size of the save it offers, is known only for one kept on this computer. */
-export type PullRequest = { head: { ref: string }; bytes?: number };
+export type PullRequest = { head: { ref: string }; body?: string | null; bytes?: number };
+
+/** An issue to open for a report. `about` is the project reported, and `sentBy` a mark that is the same when one
+ * caller reports one project again. Only the list on this computer keeps those two. */
+export type NewIssue = {
+  title: string;
+  body: string;
+  labels: string[];
+  about: string;
+  sentBy: string;
+};
 
 /** A pull request to open, with the size of the save it offers. */
 export type NewPull = { title: string; head: string; base: string; body: string; bytes: number };
@@ -39,10 +49,7 @@ export type GitHost = {
   /** Closes an open pull request without taking it, and deletes its branch. */
   closePull(repo: string, number: number): Promise<void>;
   downloadZip(repo: string): Promise<Buffer>;
-  createIssue(
-    repo: string,
-    issue: { title: string; body: string; labels: string[] },
-  ): Promise<void>;
+  createIssue(repo: string, issue: NewIssue): Promise<void>;
   repoUrl(repo: string): string;
   cloneUrl(repo: string): string;
   pushAccess(repo: string): Promise<PushAccess>;

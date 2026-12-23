@@ -166,9 +166,9 @@ export const githubReal: GitHost = {
     if (!(response.data instanceof ArrayBuffer)) throw new Error('GitHub sent no zip file');
     return Buffer.from(response.data);
   },
-  async createIssue(repo, issue) {
+  async createIssue(repo, { title, body, labels }) {
     const octokit = await getAuthenticatedOctokit();
-    await octokit.rest.issues.create({ owner: config.org, repo, ...issue });
+    await octokit.rest.issues.create({ owner: config.org, repo, title, body, labels });
   },
   repoUrl(repo) {
     return `https://github.com/${config.org}/${repo}`;
