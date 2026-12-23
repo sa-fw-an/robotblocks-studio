@@ -11,9 +11,9 @@ import type {
 import {
   drumIdsOf,
   isDrumPart,
-  lineNameDirections,
   midiInstruments,
   scoreInstruments,
+  soundNameDirections,
 } from './musicxml-drums';
 import type { DrumIds } from './musicxml-drums';
 import { directionsAfter, directionsBefore, noteElements, tiedSounds } from './musicxml-notes';
@@ -21,18 +21,6 @@ import { xmlText } from './xml-text';
 
 // No DOCTYPE: its address would be a link outside the app, and notation programs know the file by its root element.
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>';
-// The modes MusicXML names. Others are written as the major or minor key that gives their signature.
-const MUSICXML_MODES = [
-  'major',
-  'minor',
-  'ionian',
-  'dorian',
-  'phrygian',
-  'lydian',
-  'mixolydian',
-  'aeolian',
-  'locrian',
-];
 const CLEF_ELEMENTS: Record<ScorePart['clef'], string> = {
   treble: '<clef><sign>G</sign><line>2</line></clef>',
   bass: '<clef><sign>F</sign><line>4</line></clef>',
@@ -62,13 +50,8 @@ function divisionsOf(part: ScorePart): number {
   return wholeBottom / greatestCommonDivisor(wholeBottom, QUARTERS_PER_WHOLE);
 }
 
-function musicXmlMode(mode: string): string {
-  if (MUSICXML_MODES.includes(mode)) return mode;
-  return mode.includes('minor') ? 'minor' : 'major';
-}
-
 function keyElement(key: ScoreKey): string {
-  return `<key><fifths>${String(key.fifths)}</fifths><mode>${musicXmlMode(key.mode)}</mode></key>`;
+  return `<key><fifths>${String(key.fifths)}</fifths><mode>${key.mode}</mode></key>`;
 }
 
 function timeElement(meter: ScoreMeter, meterNumbers: MeterNumbers): string {
@@ -100,11 +83,10 @@ function changeElements(
   return change.tempo === undefined ? elements : [...elements, tempoDirection(change.tempo)];
 }
 
-/** What every note of a part is written with: its divisions, drum ids, percussion-line names and the score service's meter rule. */
+/** What every note of a part is written with: its divisions, drum ids and the score service's meter rule. */
 type PartWriting = {
   divisions: number;
   drumIds: DrumIds;
-  names: string[][];
   meterNumbers: MeterNumbers;
 };
 
@@ -116,6 +98,7 @@ function noteLines(
 ) {
   const { divisions, drumIds } = writing;
   return [
+    ...soundNameDirections(note),
     ...changeElements(note.change, part, writing.meterNumbers),
     ...directionsBefore(note.marks),
     ...noteElements({ note, tiedBefore, divisions, drumIds }),
@@ -132,17 +115,15 @@ function partElement(
 ): string[] {
   const divisions = divisionsOf(part);
   const drumIds = drumIdsOf(part, partId(index));
-  const names = lineNameDirections(part);
-  const writing: PartWriting = { divisions, drumIds, names, meterNumbers };
+  const writing: PartWriting = { divisions, drumIds, meterNumbers };
   let tiedBefore: string[] = [];
   const measures = part.measures.map((measure, measureIndex) => {
     const opening = measureIndex === 0 ? [attributes(part, divisions, meterNumbers)] : [];
     if (measureIndex === 0 && index === 0) opening.push(tempoDirection(tempo));
-    const notes = measure.notes.flatMap((note, place) => {
-      const name = writing.names[measureIndex]?.[place] ?? '';
+    const notes = measure.notes.flatMap((note) => {
       const elements = noteLines(note, part, tiedBefore, writing);
       tiedBefore = tiedSounds(note);
-      return name === '' ? elements : [name, ...elements];
+      return elements;
     });
     const isLast = measureIndex === part.measures.length - 1;
     // A pickup bar is bar 0, marked implicit so it is not counted (MusicXML's anacrusis).

@@ -10,7 +10,7 @@ import { lyricLines } from './abc-lyrics';
 import { abcText, measureText, UNIT_BOTTOM } from './abc-notes';
 import type { PartPlace } from './abc-notes';
 
-// The modes ABC names, and the ending each takes after the tonic.
+// The ending each mode takes after the tonic.
 const MODE_ENDINGS: Record<string, string> = {
   major: '',
   ionian: '',
@@ -44,10 +44,9 @@ const OCTAVES_WRITTEN_ABOVE: Partial<Record<ScorePart['clef'], number>> = {
 };
 const BARS_PER_LINE = 4;
 
-// A mode ABC has no name for is written in the major or minor key that gives its signature.
 function keyField(key: ScoreKey): string {
-  const ending = MODE_ENDINGS[key.mode] ?? (key.mode.includes('minor') ? 'm' : '');
-  return key.tonic.step + (ACCIDENTAL_ENDINGS[key.tonic.alter] ?? '') + ending;
+  const { tonic, mode } = key;
+  return tonic.step + (ACCIDENTAL_ENDINGS[tonic.alter] ?? '') + (MODE_ENDINGS[mode] ?? '');
 }
 
 function meterField(meter: ScoreMeter, meterNumbers: MeterNumbers): string {
@@ -83,9 +82,7 @@ function partBody(part: ScorePart, index: number, meterNumbers: MeterNumbers): s
   const place: PartPlace = {
     key: part.key,
     changeFields: (change) => changeFields(change, part.clef, meterNumbers),
-    isPercussionLine: part.clef === 'percussion-line',
     octavesWrittenAbove: OCTAVES_WRITTEN_ABOVE[part.clef] ?? 0,
-    shownName: '',
   };
   const bars = part.measures.map((measure) => measureText(measure, place));
   const lines: string[] = [];

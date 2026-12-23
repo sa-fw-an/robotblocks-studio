@@ -141,3 +141,17 @@ test("the path strip sits above the turtle clef, one square per bar, its bar's l
   expect(squares[0]?.querySelectorAll('.live-score-path-line.is-new')).toHaveLength(1);
   expect(squares[1]?.querySelectorAll('.live-score-path-line.is-new')).toHaveLength(0);
 });
+
+test('a bar of the path strip draws all the lines before it as one path, however many there are', async () => {
+  const liveScore = await showLiveScore();
+  const notePlayed = (start: number, wholeNotesPlayed: string): SentMessage => ({
+    name: 'music.notePlayed',
+    data: { thread: 1, drums: ['drums.snare'], start, length: 2, wholeNotesPlayed, noteValue: '1' },
+    runTime: start,
+  });
+
+  await liveScore.send(notePlayed(0, '0'), moved(0, {}), moved(1, {}), notePlayed(2, '1'));
+
+  const second = document.querySelector('[data-path-bar="2"]');
+  expect(second?.querySelectorAll('.live-score-path-line')).toHaveLength(1);
+});

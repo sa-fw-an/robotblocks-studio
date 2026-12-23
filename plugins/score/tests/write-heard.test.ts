@@ -83,6 +83,19 @@ test('the key, meter and tempo set before the first heard note are where the par
   expect(written.tempo).toBe(120);
 });
 
+test('a heard note with a length in seconds only is left out, and its change waits for the next note', () => {
+  const change = { tempo: 120 };
+  const notes = [
+    heard([0, 1], [1, 4]),
+    heard([1, 4], [0, 1], { change }),
+    heard([1, 4], [1, 4], { at: 3 }),
+  ];
+
+  const written = writeHeard(MUSIC, notes, undefined, nameOf).pitch?.measures[0]?.notes;
+
+  expect(written?.map((note) => note.change)).toEqual([undefined, change]);
+});
+
 test('a heard pitch held on from the note before is tied from that note, not written as a new strike', () => {
   const sol = { text: 'sol 4', hz: 392, block: 'p1' };
   const notes = [

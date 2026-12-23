@@ -32,6 +32,7 @@ const GOOD_NOTE = {
   pitches: ['sol 4'],
   drums: [],
   start: 0,
+  length: 0.5,
   wholeNotesPlayed: '0/1',
   noteValue: '1/4',
 };
@@ -118,6 +119,29 @@ test('a key, meter or tempo change between notes goes on the next note', () => {
   });
 });
 
+test('after a change to a flat key, a pitch known by its hertz is written with a flat, in the notes and the rounded list', () => {
+  const quarterTone = {
+    name: 'music.notePlayed',
+    data: { ...GOOD_NOTE, wholeNotesPlayed: '1/4', pitches: ['315 Hz'], hz: [315] },
+  };
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      noteAt('0'),
+      { name: 'music.keyChanged', data: { thread: 1, key: 'Eb', mode: 'major' } },
+      quarterTone,
+    ]),
+    MUSIC,
+    WORDS,
+  );
+
+  expect(score.parts[0]?.measures[0]?.notes[1]?.pitches).toEqual([
+    { step: 'E', alter: -1, octave: 4 },
+  ]);
+  expect(score.rounded[0]).toContain('E♭4');
+});
+
 test('a change to what the part already has is not written', () => {
   const score = readScore(
     PROJECT,
@@ -153,6 +177,67 @@ test('a meter change starts a new bar, even after a bar that is not full', () =>
   expect(measures[1]?.notes[0]?.change?.meter?.beatsPerBar).toBe(3);
 });
 
+test('a note with a length in seconds only is left out, and a change before it waits for the next note', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      STARTED,
+      noteAt('0'),
+      { name: 'music.keyChanged', data: { thread: 1, key: 'D', mode: 'major' } },
+      noteAt('1/4', '0/1'),
+      noteAt('1/4'),
+    ]),
+    MUSIC,
+    WORDS,
+  );
+  const notes = score.parts[0]?.measures[0]?.notes ?? [];
+
+  expect(notes).toHaveLength(2);
+  expect(notes[1]?.change?.key?.fifths).toBe(2);
+});
+
+test('a thread that played only notes with a length in seconds gives no part', () => {
+  const score = readScore(PROJECT, renderOf([STARTED, noteAt('0', '0/1')]), MUSIC, WORDS);
+
+  expect(score.parts).toEqual([]);
+});
+
+// A quarter note that lasts half a second, so a whole note lasts two.
+function timedNote(thread: number, start: number, wholeNotesPlayed: string): SentMessage {
+  const data = { ...GOOD_NOTE, thread, start, length: 0.5, wholeNotesPlayed };
+  return { name: 'music.notePlayed', data, runTime: start };
+}
+
+test('a stack that starts after a bar of the first one rests a bar before its first note', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([
+      { ...STARTED, runTime: 0 },
+      timedNote(1, 0, '0'),
+      timedNote(1, 1.5, '3/4'),
+      { ...STARTED, runTime: 2 },
+      timedNote(2, 2, '0'),
+    ]),
+    MUSIC,
+    WORDS,
+  );
+  const answer = score.parts[1]?.measures ?? [];
+
+  expect(answer.map((measure) => measure.notes[0]?.isWholeBarRest)).toEqual([true, undefined]);
+  expect(answer[1]?.notes[0]?.pitches).toHaveLength(1);
+});
+
+test('when the first stack plays only later, as on a click, its music still starts at bar 1', () => {
+  const score = readScore(
+    PROJECT,
+    renderOf([{ ...STARTED, runTime: 9 }, timedNote(1, 9, '0')]),
+    MUSIC,
+    WORDS,
+  );
+
+  expect(score.parts[0]?.measures[0]?.notes[0]?.pitches).toHaveLength(1);
+});
+
 function drumsAt(wholeNotesPlayed: string, drums: string[]): SentMessage {
   return { name: 'music.notePlayed', data: { ...GOOD_NOTE, pitches: [], drums, wholeNotesPlayed } };
 }
@@ -174,6 +259,21 @@ test('kit sounds go on the drum kit staff and every other sound on the percussio
   expect(score.parts.map((part) => part.clef)).toEqual(['percussion', 'percussion-line']);
   expect(instruments(0)).toEqual([['drums.snare'], []]);
   expect(instruments(1)).toEqual([['drums.triangle-bell'], ['drums.dog']]);
+});
+
+test('a percussion line names its sound on the first note and where the sound changes, past a rest too', () => {
+  const [gong, dog] = [['drums.gong'], ['drums.dog']];
+  const hits = [drumsAt('0', gong), drumsAt('1/2', gong), drumsAt('3/4', [...dog, ...gong])];
+
+  const score = readScore(PROJECT, renderOf([STARTED, ...hits]), MUSIC, WORDS);
+
+  const notes = score.parts[0]?.measures[0]?.notes ?? [];
+  expect(notes.map((note) => note.soundNames)).toEqual([
+    ['gong'],
+    undefined,
+    undefined,
+    ['dog', 'gong'],
+  ]);
 });
 
 test('a drum carries its name from the drums plugin, for the exporters and the Live score', () => {

@@ -65,6 +65,8 @@ export type WrittenNote = {
   // Empty in both lists: a rest.
   pitches: ScorePitch[];
   drums: ScoreDrum[];
+  // Only on a percussion line, where the sound changes: the names to write above the note.
+  soundNames?: string[];
   // The note head's value: 1 is a whole note, 1/4 a quarter note. Always one over a power of two.
   value: Fraction;
   dots: number;
@@ -85,10 +87,10 @@ export type WrittenNote = {
   source?: NoteSource;
 };
 
-/** One bar of a part. */
-export type ScoreMeasure = { notes: WrittenNote[] };
+/** One bar of a part. `isCutShort` is only on a bar a meter change ends before it is full. */
+export type ScoreMeasure = { notes: WrittenNote[]; isCutShort?: boolean };
 
-/** A key signature: `fifths` counts sharps (more than 0) or flats (less than 0). */
+/** A key signature: `fifths` counts sharps (more than 0) or flats (less than 0). `mode` is `major`, `minor`, `ionian`, `dorian`, `phrygian`, `lydian`, `mixolydian`, `aeolian` or `locrian`; any other mode is written as major or minor. */
 export type ScoreKey = { tonic: { step: string; alter: number }; mode: string; fifths: number };
 
 /** A time signature, like 3 beats of 1/4. */

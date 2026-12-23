@@ -94,6 +94,12 @@ test('the header names the voice, its clef and the key, and % in a title cannot 
   ]);
 });
 
+test('a backslash in a title cannot start an ABC accent', () => {
+  const text = writeAbc({ ...scoreOf({}), title: "caf\\'e" }, meterNumbers);
+
+  expect(text).toContain("T:caf＼'e");
+});
+
 const GONG: ScoreDrum = {
   instrument: 'drums.gong',
   name: 'gong',
@@ -117,7 +123,10 @@ test("a whole-bar rest is ABC's Z, one bar long in any meter", () => {
 });
 
 test('a percussion line has one staff line and names its sound above the note where it changes', () => {
-  const notes = [eighth([], { drums: [GONG] }), eighth([], { drums: [GONG] })];
+  const notes = [
+    eighth([], { drums: [GONG], soundNames: ['gong'] }),
+    eighth([], { drums: [GONG] }),
+  ];
 
   const text = writeAbc(scoreOf({ clef: 'percussion-line', measures: [{ notes }] }), meterNumbers);
 
