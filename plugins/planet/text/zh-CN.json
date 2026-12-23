@@ -121,7 +121,9 @@
     "duplicate": "复制一份",
     "offer": "提供我的修改…",
     "download": "下载",
-    "pictureAlt": "“{message}”时的舞台"
+    "pictureAlt": "“{message}”时的舞台",
+    "edit": "编辑信息…",
+    "delete": "从星球删除…"
   },
   "offers": {
     "title": "别人提供给你的修改",
@@ -150,6 +152,11 @@
     "addTag": "添加",
     "tagsNote": "最多 {count} 个标签。",
     "confirm": "分享",
+    "cancel": "取消"
+  },
+  "detailsDialog": {
+    "title": "编辑信息",
+    "confirm": "保存",
     "cancel": "取消"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "移除这个项目？",
     "body": "“{message}”还没有传到星球。它在这个浏览器里等待的所有时刻也会移除，无法找回。打开的项目保持不变。",
     "confirm": "移除",
+    "cancel": "保留"
+  },
+  "deleteProjectDialog": {
+    "title": "从星球删除这个项目？",
+    "body": "“{title}”和它保存的所有时刻会从星球永久消失，链接也会失效。别人做的改编会保留。这台设备上的副本也会保留。",
+    "confirm": "删除",
     "cancel": "保留"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "你已退出登录。",
     "claimed": "从这个浏览器移到你账号的项目：{count}。",
     "passwordChanged": "密码已修改。",
-    "accountDeleted": "你的账号已删除。"
+    "accountDeleted": "你的账号已删除。",
+    "detailsSaved": "信息已保存。",
+    "deleted": "已从星球删除。"
   },
   "problems": {
     "off": "这个服务器没有开启星球。",

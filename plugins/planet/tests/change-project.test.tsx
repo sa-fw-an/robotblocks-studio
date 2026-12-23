@@ -1,0 +1,91 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import {
+  ROW,
+  SIGNED_IN,
+  TRACKED,
+  fakeServer,
+  showPlanet,
+  storeMemory,
+  travelPanel,
+} from './show-planet';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  localStorage.clear();
+});
+
+const MINE = { data: [{ ...ROW, repoName: 'my-tune', projectName: 'My tune', remixedFrom: '' }] };
+const ANSWERS = {
+  '/commitHistory': [],
+  '/openPR': [],
+  '/mine': MINE,
+  '/tagManifest': { data: {} },
+};
+
+async function pressInTimeTravel(words: string) {
+  const button = await within(travelPanel()).findByRole('button', { name: words });
+  fireEvent.click(button);
+}
+
+test('Edit details starts with the words on Planet, and can clear them', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const calls = fakeServer({ ...ANSWERS, '/details': { success: true } });
+  await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Edit details…');
+
+  const description = await screen.findByLabelText<HTMLTextAreaElement>('Description');
+  expect(description.value).toBe('Drops');
+  fireEvent.change(screen.getByLabelText('Title'), { target: { value: ' New name ' } });
+  fireEvent.change(description, { target: { value: '' } });
+  fireEvent.click(screen.getByRole('button', { name: 'calm' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  expect(await screen.findByText('Details saved.')).toBeTruthy();
+  expect(calls.find((call) => call.path === '/details')).toEqual({
+    path: '/details',
+    method: 'PUT',
+    token: 't1',
+    body: { repoName: 'my-tune', projectName: 'New name', description: '', tags: ['loop'] },
+  });
+});
+
+test('when the words on Planet can not be read, Edit details says why and sends nothing', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const calls = fakeServer({ ...ANSWERS, '/mine': { status: 500, json: {} } });
+  await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Edit details…');
+
+  const dialog = screen.getByRole('dialog', { name: 'Edit details' });
+  expect(await within(dialog).findByText(/Something went wrong on the server/)).toBeTruthy();
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+  expect(calls.some((call) => call.path === '/details')).toBe(false);
+});
+
+test('Delete from Planet asks first, then the project is gone from My projects', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const calls = fakeServer({ ...ANSWERS, '/delete': { success: true } });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Delete from Planet…');
+  const question = screen.getByRole('alertdialog', { name: 'Delete this project from Planet?' });
+  expect(calls.some((call) => call.path === '/delete')).toBe(false);
+  fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
+
+  await waitFor(() => {
+    expect(planet.readMemory().mine).toEqual([]);
+  });
+  expect(calls.find((call) => call.path === '/delete')?.body).toEqual({ repoName: 'my-tune' });
+});
+
+test('a project that could not be deleted stays in My projects', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...ANSWERS, '/delete': { status: 500, json: {} } });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Delete from Planet…');
+  fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+  expect(await screen.findByText(/Something went wrong on the server/)).toBeTruthy();
+  expect(planet.readMemory().mine).toHaveLength(1);
+});

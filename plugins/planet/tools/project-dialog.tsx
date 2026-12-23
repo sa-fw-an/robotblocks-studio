@@ -9,7 +9,8 @@ import { TextBox } from './text-box';
 import type { Planet } from './use-planet';
 
 // Matches what GitHub takes for a repo's description, so the box stops the person before the server would.
-const MOST_TITLE_CHARS = 80;
+/** The most letters a project's title may have. */
+export const MOST_TITLE_CHARS = 80;
 const MOST_DESCRIPTION_CHARS = 350;
 
 type ProjectDialogProps = {
@@ -23,7 +24,8 @@ type ProjectDialogProps = {
 
 type FieldProps = { label: string; value: string; change: (value: string) => void };
 
-function TextArea({ label, value, change }: FieldProps): ReactNode {
+/** The box for a project's description. */
+export function DescriptionBox({ label, value, change }: FieldProps): ReactNode {
   const id = useId();
   return (
     <div className="planet-field">
@@ -76,7 +78,7 @@ export function ProjectDialog(props: ProjectDialogProps): ReactNode {
           change={setTitle}
           mostChars={MOST_TITLE_CHARS}
         />
-        <TextArea label={find('description')} value={description} change={setDescription} />
+        <DescriptionBox label={find('description')} value={description} change={setDescription} />
         {kind === 'share' && <TagPicker planet={planet} chosen={tags} choose={setTags} />}
         <PicturePreview api={api} picture={picture} />
         <KeyNote api={api} kind={kind} />

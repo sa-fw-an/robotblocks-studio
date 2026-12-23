@@ -121,7 +121,9 @@
     "duplicate": "複製一份",
     "offer": "提供我的修改…",
     "download": "下載",
-    "pictureAlt": "「{message}」時的舞台"
+    "pictureAlt": "「{message}」時的舞台",
+    "edit": "編輯資訊…",
+    "delete": "從星球刪除…"
   },
   "offers": {
     "title": "別人提供給你的修改",
@@ -150,6 +152,11 @@
     "addTag": "新增",
     "tagsNote": "最多 {count} 個標籤。",
     "confirm": "分享",
+    "cancel": "取消"
+  },
+  "detailsDialog": {
+    "title": "編輯資訊",
+    "confirm": "儲存",
     "cancel": "取消"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "移除這個專案？",
     "body": "「{message}」還沒有傳到星球。它在這個瀏覽器裡等待的所有時刻也會移除，無法找回。開啟的專案保持不變。",
     "confirm": "移除",
+    "cancel": "保留"
+  },
+  "deleteProjectDialog": {
+    "title": "從星球刪除這個專案？",
+    "body": "「{title}」和它儲存的所有時刻會從星球永久消失，連結也會失效。別人做的改編會保留。這台裝置上的副本也會保留。",
+    "confirm": "刪除",
     "cancel": "保留"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "你已登出。",
     "claimed": "從這個瀏覽器移到你帳號的專案：{count}。",
     "passwordChanged": "密碼已變更。",
-    "accountDeleted": "你的帳號已刪除。"
+    "accountDeleted": "你的帳號已刪除。",
+    "detailsSaved": "資訊已儲存。",
+    "deleted": "已從星球刪除。"
   },
   "problems": {
     "off": "這個伺服器沒有開啟星球。",

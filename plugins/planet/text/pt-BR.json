@@ -121,7 +121,9 @@
     "duplicate": "Duplicar",
     "offer": "Oferecer minhas mudanças…",
     "download": "Baixar",
-    "pictureAlt": "O palco em “{message}”"
+    "pictureAlt": "O palco em “{message}”",
+    "edit": "Editar detalhes…",
+    "delete": "Excluir do Planeta…"
   },
   "offers": {
     "title": "Mudanças oferecidas a você",
@@ -150,6 +152,11 @@
     "addTag": "Adicionar",
     "tagsNote": "Até {count} etiquetas.",
     "confirm": "Compartilhar",
+    "cancel": "Cancelar"
+  },
+  "detailsDialog": {
+    "title": "Editar detalhes",
+    "confirm": "Salvar",
     "cancel": "Cancelar"
   },
   "picture": {
@@ -190,6 +197,12 @@
     "title": "Remover este projeto?",
     "body": "“{message}” ainda não chegou ao Planeta. Todos os momentos dele que esperam neste navegador também são removidos e não voltam. O projeto aberto fica como está.",
     "confirm": "Remover",
+    "cancel": "Manter"
+  },
+  "deleteProjectDialog": {
+    "title": "Excluir este projeto do Planeta?",
+    "body": "“{title}” e todos os seus momentos salvos saem do Planeta para sempre, e o link para de funcionar. Os remixes de outras pessoas ficam. Uma cópia neste aparelho também fica.",
+    "confirm": "Excluir",
     "cancel": "Manter"
   },
   "reportDialog": {
@@ -257,7 +270,9 @@
     "signedOut": "Você saiu.",
     "claimed": "Projetos que passaram deste navegador para sua conta: {count}.",
     "passwordChanged": "Senha mudada.",
-    "accountDeleted": "Sua conta foi excluída."
+    "accountDeleted": "Sua conta foi excluída.",
+    "detailsSaved": "Detalhes salvos.",
+    "deleted": "Excluído do Planeta."
   },
   "problems": {
     "off": "Este servidor funciona sem o Planeta.",

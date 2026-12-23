@@ -121,7 +121,9 @@
     "duplicate": "Dupliquer",
     "offer": "Proposer mes changements…",
     "download": "Télécharger",
-    "pictureAlt": "La scène à « {message} »"
+    "pictureAlt": "La scène à « {message} »",
+    "edit": "Modifier les détails…",
+    "delete": "Supprimer de Planète…"
   },
   "offers": {
     "title": "Changements qu'on te propose",
@@ -150,6 +152,11 @@
     "addTag": "Ajouter",
     "tagsNote": "Jusqu'à {count} étiquettes.",
     "confirm": "Partager",
+    "cancel": "Annuler"
+  },
+  "detailsDialog": {
+    "title": "Modifier les détails",
+    "confirm": "Enregistrer",
     "cancel": "Annuler"
   },
   "picture": {
@@ -189,6 +196,12 @@
   "removeProjectDialog": {
     "title": "Supprimer ce projet ?",
     "body": "« {message} » n'est pas encore arrivé sur Planète. Tous ses moments qui attendent dans ce navigateur sont supprimés aussi, et ils sont perdus. Le projet ouvert reste comme il est.",
+    "confirm": "Supprimer",
+    "cancel": "Garder"
+  },
+  "deleteProjectDialog": {
+    "title": "Supprimer ce projet de Planète ?",
+    "body": "« {title} » et tous ses moments enregistrés disparaissent de Planète pour toujours, et son lien ne marche plus. Les remix des autres restent. Une copie sur cet appareil reste aussi.",
     "confirm": "Supprimer",
     "cancel": "Garder"
   },
@@ -257,7 +270,9 @@
     "signedOut": "La déconnexion est faite.",
     "claimed": "Projets passés de ce navigateur à ton compte : {count}.",
     "passwordChanged": "Mot de passe changé.",
-    "accountDeleted": "Ton compte est supprimé."
+    "accountDeleted": "Ton compte est supprimé.",
+    "detailsSaved": "Détails enregistrés.",
+    "deleted": "Supprimé de Planète."
   },
   "problems": {
     "off": "Ce serveur fonctionne sans Planète.",

@@ -63,6 +63,28 @@ export async function showProject(
   return checked(await askPlanet(server, { path: '/publish', method: 'POST', body, token }), done);
 }
 
+/** The words others see of a project of mine. */
+export type Details = { title: string; description: string; tags: string[] };
+
+/** Changes the words others see of a project of mine. A hidden one stays hidden. */
+export async function changeDetails(
+  server: ServerCheckService,
+  { repoName, token }: Owned,
+  { title, description, tags }: Details,
+): Promise<Answer<true>> {
+  const body = { repoName, projectName: title, description, tags };
+  return checked(await askPlanet(server, { path: '/details', method: 'PUT', body, token }), done);
+}
+
+/** Deletes a project of mine from Planet for good, with every version. */
+export async function deleteProject(
+  server: ServerCheckService,
+  { repoName, token }: Owned,
+): Promise<Answer<true>> {
+  const call = { path: '/delete', method: 'POST' as const, body: { repoName }, token };
+  return checked(await askPlanet(server, call), done);
+}
+
 /** Hides a project of mine from Planet, so only its owner finds it. Showing it again shares it again. */
 export async function hideProject(
   server: ServerCheckService,

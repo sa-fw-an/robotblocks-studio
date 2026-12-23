@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { readSession } from '../own-projects';
 import { isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { ActionButtons } from './action-buttons';
@@ -56,6 +57,10 @@ function shareActions({ planet, target, ask }: ActionsProps): Action[] {
 // A duplicate is a remix of my own project: a second repo of mine, with every saved moment.
 function moreActions({ planet, target, ask }: ActionsProps): Action[] {
   const find = (key: string) => planet.api.text.find(`travel.${key}`);
+  const edit = () => {
+    if (readSession(planet.state) === undefined) planet.state.askToSignIn(null);
+    else ask({ kind: 'details', target });
+  };
   const branch = () => {
     ask({ kind: 'branch', target });
   };
@@ -65,10 +70,15 @@ function moreActions({ planet, target, ask }: ActionsProps): Action[] {
   const download = () => {
     planet.download(target);
   };
+  const deleteIt = () => {
+    ask({ kind: 'delete', target });
+  };
   return [
+    { words: find('edit'), icon: 'pen', look: 'is-quiet', act: edit },
     { words: find('branch'), icon: 'branch', look: 'is-quiet', act: branch },
     { words: find('duplicate'), icon: 'duplicate', look: 'is-quiet', act: duplicate },
     { words: find('download'), icon: 'download', look: 'is-quiet', act: download },
+    { words: find('delete'), icon: 'trash', look: 'is-quiet', act: deleteIt },
   ];
 }
 
