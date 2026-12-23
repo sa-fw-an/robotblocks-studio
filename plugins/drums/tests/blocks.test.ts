@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import type { MusicService } from '../../music/services';
 import playDrum from '../blocks/play-drum';
 import playEffect from '../blocks/play-effect';
@@ -6,7 +7,7 @@ import playNoise from '../blocks/play-noise';
 import setDrum from '../blocks/set-drum';
 import mapPitchToDrum from '../blocks/map-pitch-to-drum';
 import setDrumVolume from '../blocks/set-drum-volume';
-import { FakeFailure, makeFakeThread, runBlock } from './fakes';
+import { makeFakeThread, runBlock } from './fakes';
 
 test('play-drum asks music to play that drum of the kit', () => {
   const thread = makeFakeThread();

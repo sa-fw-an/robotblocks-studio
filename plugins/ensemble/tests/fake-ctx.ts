@@ -11,18 +11,11 @@ import type {
   PlainValue,
   PluginMemory,
   Project,
-  RunResult,
   ThreadStatus,
 } from '@rbs/plugin-api';
+import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 import type { PlayedSoFar } from '../../music/services';
 import type { TurtleFacts } from '../../turtle/services';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(readonly code: string) {
-    super(`ctx.fail('${code}')`);
-  }
-}
 
 /** A fake world for one thread: what it can see, and a record of what its blocks asked for. */
 export type FakeWorld = {
@@ -201,19 +194,7 @@ export function makeFakeWorld(names: string[] = []): FakeWorld {
   return world;
 }
 
-function isGenerator<Result>(result: RunResult<Result>): result is MayPause<Result> {
-  return typeof result === 'object' && result !== null && 'next' in result;
-}
-
 /** Runs one block to its end, as the engine would, and gives back its value or signal. */
 export function runBlock(block: BlockDefinition, world: FakeWorld, slots: AnySlotValues = {}) {
-  if (block.shape === 'start' || block.run === undefined) {
-    throw new Error(`${block.name} has no run`);
-  }
-  const result: RunResult<unknown> = block.run(world.ctx, slots);
-  if (!isGenerator(result)) return result;
-  for (;;) {
-    const step = result.next();
-    if (step.done === true) return step.value;
-  }
+  return runBlockToEnd(block, world.ctx, slots);
 }

@@ -1,4 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import clearMediaBlock from '../blocks/clear-media';
 import costumeBlock from '../blocks/costume';
 import imageBlock from '../blocks/image';
@@ -6,7 +7,7 @@ import playSoundFileBlock from '../blocks/play-sound-file';
 import showBlock from '../blocks/show';
 import speakBlock from '../blocks/speak';
 import stopSoundFileBlock from '../blocks/stop-sound-file';
-import { FakeFailure, PICTURE, SOUND, runBlock, startMedia } from './start-media';
+import { PICTURE, SOUND, runBlock, startMedia } from './start-media';
 import type { StageSprite } from '../../stage/services';
 
 const TURTLE_PEN = { color: { hue: 30, shade: 50, grey: 100 }, translucency: 0, size: 3 };

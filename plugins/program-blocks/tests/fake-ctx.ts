@@ -5,18 +5,10 @@ import type {
   BlockDefinition,
   EditStep,
   FoundStack,
-  MayPause,
   Project,
   ProjectBlock,
-  RunResult,
 } from '@rbs/plugin-api';
-
-/** What `ctx.fail` throws in a test, so the test can check the code. */
-export class FakeFailure extends Error {
-  constructor(readonly code: string) {
-    super(`ctx.fail('${code}')`);
-  }
-}
+import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 
 /** A fake world for the thread of stack `s1`: the project it reads, and what its blocks asked for. */
 export type FakeWorld = {
@@ -95,19 +87,7 @@ export function makeFakeWorld(blocks: Record<string, ProjectBlock> = {}, tops: s
   return world;
 }
 
-function isGenerator<Result>(result: RunResult<Result>): result is MayPause<Result> {
-  return typeof result === 'object' && result !== null && 'next' in result;
-}
-
 /** Runs one block to its end, as the engine would, and gives back its value or signal. */
 export function runBlock(block: BlockDefinition, world: FakeWorld, slots: AnySlotValues = {}) {
-  if (block.shape === 'start' || block.run === undefined) {
-    throw new Error(`${block.name} has no run`);
-  }
-  const result: RunResult<unknown> = block.run(world.ctx, slots);
-  if (!isGenerator(result)) return result;
-  for (;;) {
-    const step = result.next();
-    if (step.done === true) return step.value;
-  }
+  return runBlockToEnd(block, world.ctx, slots);
 }

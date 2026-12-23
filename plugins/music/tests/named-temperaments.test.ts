@@ -1,5 +1,6 @@
 import type { PlainValue, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import pitch from '../blocks/pitch';
 import setTemperament from '../blocks/set-temperament';
 import temperamentLength from '../blocks/temperament-length';
@@ -11,7 +12,7 @@ import {
 import { STACK_SOUND_ITEMS } from '../stack-sound';
 import { makeTuningService } from '../tuning-service';
 import { makeFakeApi } from './fake-api';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-world';
+import { makeFakeWorld, runBlock } from './fake-world';
 
 const C4 = { name: 'C', octave: 4 };
 const C4_HZ = 440 * 2 ** (-9 / 12);

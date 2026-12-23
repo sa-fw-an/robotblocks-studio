@@ -1,5 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import abs from '../blocks/abs';
 import blend from '../blocks/blend';
 import distance from '../blocks/distance';
@@ -18,7 +19,7 @@ import rescale from '../blocks/rescale';
 import roundDown from '../blocks/round-down';
 import sqrt from '../blocks/sqrt';
 import times from '../blocks/times';
-import { FakeFailure, makeFakeWorld, runBlock } from './fake-ctx';
+import { makeFakeWorld, runBlock } from './fake-ctx';
 
 const THIRD = makeFraction(1, 3);
 const HALF = makeFraction(1, 2);
