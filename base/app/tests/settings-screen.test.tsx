@@ -40,6 +40,17 @@ test('Settings opens on its General section', async () => {
   expect(within(dialog).getByRole('heading', { name: 'General', level: 3 })).toBeTruthy();
 });
 
+test('each section is a new page, so it opens at its top', async () => {
+  await showWindow();
+  const dialog = openSettings();
+  const page = () => within(dialog).getByRole('heading', { level: 3 }).closest('section');
+  const generalPage = page();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Look and size' }));
+
+  expect(page()).not.toBe(generalPage);
+});
+
 test('the open section is marked as current', async () => {
   await showWindow();
   const dialog = openSettings();

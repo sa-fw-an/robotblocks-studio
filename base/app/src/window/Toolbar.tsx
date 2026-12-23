@@ -1,7 +1,6 @@
 import type { Registry } from '@rbs/kernel';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import type { Announcer } from '../access/announcer';
 import type { ProjectSource } from '../project-source';
 import { HomeButton } from '../start/HomeButton';
 import { MoreButton } from './MoreButton';
@@ -12,6 +11,7 @@ import type { BuiltInItem, PieceParts } from './PieceView';
 import { UndoRedo } from './ProjectBar';
 import { RunControls } from './RunControls';
 import type { RunEngine, RunSource } from './run-source';
+import type { SharedPlay } from './use-play';
 import { buttonStateOf, usePieceButtons } from './use-piece-buttons';
 import { usePiecesToMove } from './use-toolbar-fit';
 
@@ -31,7 +31,7 @@ export type ToolbarProps = {
   project: ProjectSource;
   // Adds a block that starts on Play. Undefined when no plugin that is on has one.
   addStartBlock: (() => void) | undefined;
-  announcer: Announcer;
+  play: SharedPlay;
   registry: Pick<Registry, 'pieces'>;
   parts: PieceParts;
   // The project's title with its menu and save state, which the window draws.
@@ -113,7 +113,7 @@ export function Toolbar(props: ToolbarProps): ReactNode {
         project={props.project}
         addStartBlock={props.addStartBlock}
         slowSeconds={props.slowSeconds}
-        announcer={props.announcer}
+        play={props.play}
         findText={parts.findText}
       />
       <div className="rbs-toolbar-end">

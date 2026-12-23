@@ -226,10 +226,6 @@
     display: none;
   }
 
-  .rbs-window[data-phone-view] .rbs-title {
-    padding-inline-end: 0;
-  }
-
   .rbs-window[data-phone-view] .rbs-title-words {
     padding-inline-end: 0;
   }
