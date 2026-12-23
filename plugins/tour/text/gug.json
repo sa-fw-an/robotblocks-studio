@@ -112,6 +112,7 @@
     "ask": "Porandu",
     "askAbout": "Ñembohovái ko proyecto rehegua",
     "helper": "Pytyvõhára",
+    "builder": "Mopu'ãhára",
     "tuneMaker": "Purahéi apoha",
     "reflection": "Ñepy’amongeta",
     "askModes": "Mba’éicha",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Porandu",
-      "text": "Porandu ijuruja ne bloque ykére. Pytyvõhára ombohovái porandu ha ikatu ojapo térã omyatyrõ peteĩ proyecto, Purahéi apoha ojapo purahéi, ha Ñepy’amongeta oñe’ẽ rejapo va’ekuére. Porandu oikotevẽ peteĩ servidor."
+      "text": "Porandu ijuruja ne bloque ykére. Pytyvõhára ombohovái porandu ha ikatu ojapo térã omyatyrõ peteĩ proyecto, Mopu'ãhára ojapo ne proyecto-pe ere va’ekue, Purahéi apoha ojapo purahéi, ha Ñepy’amongeta oñe’ẽ rejapo va’ekuére. Porandu oikotevẽ peteĩ servidor."
     },
     "planet": {
       "title": "Planeta",

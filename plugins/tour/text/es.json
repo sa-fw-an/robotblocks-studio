@@ -112,6 +112,7 @@
     "ask": "Preguntar",
     "askAbout": "Respuestas sobre este proyecto",
     "helper": "Ayudante",
+    "builder": "Constructor",
     "tuneMaker": "Creador de melodías",
     "reflection": "Reflexión",
     "askModes": "Modos",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Preguntar",
-      "text": "Preguntar se abre junto a tus bloques. El Ayudante responde preguntas y puede crear o arreglar un proyecto, el Creador de melodías crea melodías, y Reflexión habla de lo que has creado. Preguntar necesita un servidor."
+      "text": "Preguntar se abre junto a tus bloques. El Ayudante responde preguntas y puede crear o arreglar un proyecto, el Constructor hace en tu proyecto lo que le dices, el Creador de melodías crea melodías, y Reflexión habla de lo que has creado. Preguntar necesita un servidor."
     },
     "planet": {
       "title": "Planeta",

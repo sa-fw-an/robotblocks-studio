@@ -112,6 +112,7 @@
     "ask": "Soruş",
     "askAbout": "Bu layihə haqqında cavablar",
     "helper": "Köməkçi",
+    "builder": "Qurucu",
     "tuneMaker": "Melodiya yaradıcısı",
     "reflection": "Düşüncə",
     "askModes": "Rejimlər",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Soruş",
-      "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır."
+      "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Qurucu layihəndə dediyini edir, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır."
     },
     "planet": {
       "title": "Planet",

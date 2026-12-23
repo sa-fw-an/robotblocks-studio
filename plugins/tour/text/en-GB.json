@@ -112,6 +112,7 @@
     "ask": "Ask",
     "askAbout": "Answers about this project",
     "helper": "Helper",
+    "builder": "Builder",
     "tuneMaker": "Tune maker",
     "reflection": "Reflection",
     "askModes": "Modes",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Ask",
-      "text": "Ask opens beside your blocks. The Helper answers questions and can make or fix a project, the Tune maker makes tunes, and Reflection talks about what you made. Ask needs a server."
+      "text": "Ask opens beside your blocks. The Helper answers questions and can make or fix a project, the Builder does what you say in your project, the Tune maker makes tunes, and Reflection talks about what you made. Ask needs a server."
     },
     "planet": {
       "title": "Planet",

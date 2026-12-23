@@ -112,6 +112,7 @@
     "ask": "Jiskt'aña",
     "askAbout": "Aka proyectot jaysawinaka",
     "helper": "Yanapiri",
+    "builder": "Utachiri",
     "tuneMaker": "Q'uchu luriri",
     "reflection": "Amuyt'awi",
     "askModes": "Kunjamanaka",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Jiskt'aña",
-      "text": "Jiskt'aña ukax bloquenakam jak'an jist'arasi. Yanapiri ukax jiskt'awinak jaysi, mä proyecto luraspa jan ukax askichaspawa, Q'uchu luriri ukax q'uchunak luri, ukat Amuyt'awi ukax kuns lurta uka tuqit arsu. Jiskt'añax mä servidor munaraki."
+      "text": "Jiskt'aña ukax bloquenakam jak'an jist'arasi. Yanapiri ukax jiskt'awinak jaysi, mä proyecto luraspa jan ukax askichaspawa, Utachiri ukax proyectoman kuntix siskta uk luri, Q'uchu luriri ukax q'uchunak luri, ukat Amuyt'awi ukax kuns lurta uka tuqit arsu. Jiskt'añax mä servidor munaraki."
     },
     "planet": {
       "title": "Planeta",

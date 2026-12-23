@@ -112,6 +112,7 @@
     "ask": "Jụọ",
     "askAbout": "Azịza gbasara ọrụ a",
     "helper": "Onye enyemaka",
+    "builder": "Onye nrụpụta",
     "tuneMaker": "Onye na-emepụta egwu",
     "reflection": "Ntụgharị uche",
     "askModes": "Ụdị",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Jụọ",
-      "text": "Jụọ na-emeghe n'akụkụ ngọngọ gị. Onye enyemaka na-aza ajụjụ ma nwee ike ime ma ọ bụ dozie ọrụ, Onye na-emepụta egwu na-eme egwu, Ntụgharị uche na-ekwu maka ihe i mere. Jụọ chọrọ sava."
+      "text": "Jụọ na-emeghe n'akụkụ ngọngọ gị. Onye enyemaka na-aza ajụjụ ma nwee ike ime ma ọ bụ dozie ọrụ, Onye nrụpụta na-eme ihe i kwuru n'ọrụ gị, Onye na-emepụta egwu na-eme egwu, Ntụgharị uche na-ekwu maka ihe i mere. Jụọ chọrọ sava."
     },
     "planet": {
       "title": "Planet",

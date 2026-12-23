@@ -159,9 +159,9 @@ export function ToolsPicture({ find }: { find: Find }): ReactNode {
   );
 }
 
-const ASK_MODES = ['helper', 'tuneMaker', 'reflection'];
+const ASK_MODES = ['helper', 'builder', 'tuneMaker', 'reflection'];
 
-/** Ask, docked beside the blocks, with its three modes and the Helper chosen. */
+/** Ask, docked beside the blocks, with its modes and the Helper chosen. */
 export function AskPicture({ find }: { find: Find }): ReactNode {
   const choices = ASK_MODES.map((mode) => ({ value: mode, label: word(find, mode) }));
   return (

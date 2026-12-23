@@ -112,6 +112,7 @@
     "ask": "Chiedi",
     "askAbout": "Risposte su questo progetto",
     "helper": "Aiutante",
+    "builder": "Costruttore",
     "tuneMaker": "Crea melodie",
     "reflection": "Riflessione",
     "askModes": "Modalità",
@@ -206,7 +207,7 @@
     },
     "ask": {
       "title": "Chiedi",
-      "text": "Chiedi si apre accanto ai tuoi blocchi. L'Aiutante risponde alle domande e può creare o sistemare un progetto, Crea melodie crea melodie, e Riflessione parla di quello che hai creato. Chiedi ha bisogno di un server."
+      "text": "Chiedi si apre accanto ai tuoi blocchi. L'Aiutante risponde alle domande e può creare o sistemare un progetto, il Costruttore fa nel tuo progetto quello che dici, Crea melodie crea melodie, e Riflessione parla di quello che hai creato. Chiedi ha bisogno di un server."
     },
     "planet": {
       "title": "Pianeta",
