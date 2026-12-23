@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent } from '@testing-library/react';
+import { makeFraction } from '@rbs/plugin-api';
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showLiveScore } from './show-live-score';
@@ -105,6 +106,25 @@ test('clicking a bar number replays that bar at its own timing, on the sound clo
     ['play', 6.6],
     ['hit', 6.6],
   ]);
+});
+
+test("in a project set to 3/4, a bar's number replays the notes from its fourth quarter note on", async () => {
+  const liveScore = await showLiveScore(undefined, {
+    beatsPerBar: 3,
+    beatValue: makeFraction(1, 4),
+  });
+  const quarters = ['0', '1/4', '1/2', '3/4', '1'].map((wholeNotesPlayed, index) =>
+    notePlayed({ start: index / 2, wholeNotesPlayed }),
+  );
+  await liveScore.send(
+    { name: 'run.threadStarted', data: { stack: 's1', name: '' }, runTime: 0 },
+    ...quarters,
+  );
+
+  fireEvent.click(find('[data-bar="2"]'));
+  await act(() => Promise.resolve());
+
+  expect(liveScore.played).toHaveLength(2);
 });
 
 test('bar 1 has a number too: a button whose tooltip says "Play bar 1"', async () => {

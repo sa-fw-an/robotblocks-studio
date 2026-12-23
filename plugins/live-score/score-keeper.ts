@@ -1,5 +1,7 @@
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
+import type { MusicSettingsService } from '../music/services';
 import type { ScoreService } from '../score/services';
+import { barLengthOf, startBars } from './bars';
 import { HEARD_MESSAGES, hearMessage, makeScore } from './live-score';
 import type { LiveScore } from './live-score';
 
@@ -8,10 +10,13 @@ export type ScoreKeeper = { score: LiveScore; changes: number };
 
 const keepers = new WeakMap<PluginApi, ScoreKeeper>();
 
-// No message says a stack's pickup, so it is read from the project as its thread starts.
-function readPickup(api: PluginApi, score: LiveScore): void {
+// No message says the meter the project starts in, or a stack's pickup, so both are read as its thread starts.
+function readThreadStart(api: PluginApi, score: LiveScore): void {
   const thread = score.threads.find((each) => each.id === score.startedCount);
-  if (thread === undefined || thread.stack === '') return;
+  if (thread === undefined) return;
+  thread.meter = api.services.get<MusicSettingsService>('music.settings').startingMusic().meter;
+  thread.bars = startBars(undefined, barLengthOf(thread.meter));
+  if (thread.stack === '') return;
   const scoreService = api.services.get<ScoreService>('score');
   const pickup = scoreService.pickupOf(api.program.read(), thread.stack);
   if (pickup !== undefined) thread.pickup = pickup;
@@ -25,7 +30,7 @@ export function startScoreKeeper(api: PluginApi): void {
   for (const name of HEARD_MESSAGES) {
     api.messages.on(name, (message) => {
       hearMessage(keeper.score, message);
-      if (name === 'run.threadStarted') readPickup(api, keeper.score);
+      if (name === 'run.threadStarted') readThreadStart(api, keeper.score);
       keeper.changes += 1;
     });
   }
