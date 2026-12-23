@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { LIST, TRACKED, fakeServer, showPlanet, storeMemory } from './show-planet';
+import { LIST, SIGNED_IN, TRACKED, fakeServer, showPlanet, storeMemory } from './show-planet';
 
 afterEach(() => {
   cleanup();
@@ -46,7 +46,13 @@ test('when the browser refuses the clipboard, the link shows, to copy by hand', 
 
 test('a project of mine offers Copy link only while it is shared', async () => {
   fakeServer({ '/commitHistory': [], '/openPR': [] });
-  storeMemory({ userId: 'u', mine: [{ ...TRACKED, isShown: true }], liked: [], reported: [] });
+  storeMemory({
+    account: SIGNED_IN,
+    userId: 'u',
+    mine: [{ ...TRACKED, isShown: true }],
+    liked: [],
+    reported: [],
+  });
   const { planet } = await showPlanet({ shown: 'mine' });
   expect(await screen.findByRole('button', { name: 'Copy link' })).toBeTruthy();
 

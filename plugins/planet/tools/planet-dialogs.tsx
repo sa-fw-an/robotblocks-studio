@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import type { MyProject } from '../planet-memory';
 import type { SharedProject } from '../read-projects';
+import { AccountDialog } from './account-dialog';
+import { ChangePasswordDialog, DeleteAccountDialog } from './account-forms';
 import { AskDialog } from './ask-dialog';
 import type { NamedProject } from './explore-tasks';
 import { MomentDialog } from './moment-dialog';
@@ -24,20 +26,27 @@ export type Dialog =
   | { kind: 'report'; project: NamedProject }
   | { kind: 'branch'; target: MyProject }
   | { kind: 'offer'; target: MyProject }
-  | { kind: 'tutorial' };
+  | { kind: 'tutorial' }
+  | { kind: 'account' }
+  | { kind: 'changePassword' }
+  | { kind: 'deleteAccount' };
 
 /** What a dialog may do: open another one in its place, or close. */
 export type DialogProps<Kind extends Dialog['kind']> = {
   planet: Planet;
   dialog: Extract<Dialog, { kind: Kind }>;
   ask: (dialog: Dialog | null) => void;
+  // Shows one maker's projects on the Planet page.
+  showMaker: (username: string) => void;
 };
+
+type OwnProps<Kind extends Dialog['kind']> = Omit<DialogProps<Kind>, 'showMaker'>;
 
 // Fits a branch name GitHub takes, and a short reason for a report.
 const MOST_BRANCH_CHARS = 40;
 const MOST_REASON_CHARS = 300;
 
-function FormDialog({ planet, dialog, ask }: DialogProps<'track' | 'share'>): ReactNode {
+function FormDialog({ planet, dialog, ask }: OwnProps<'track' | 'share'>): ReactNode {
   const isShare = dialog.kind === 'share';
   return (
     <ProjectDialog
@@ -56,7 +65,7 @@ function FormDialog({ planet, dialog, ask }: DialogProps<'track' | 'share'>): Re
   );
 }
 
-function SaveMoment({ planet, dialog, ask }: DialogProps<'moment'>): ReactNode {
+function SaveMoment({ planet, dialog, ask }: OwnProps<'moment'>): ReactNode {
   const { target, then } = dialog;
   return (
     <MomentDialog
@@ -75,7 +84,7 @@ function SaveMoment({ planet, dialog, ask }: DialogProps<'moment'>): ReactNode {
   );
 }
 
-function GoBackQuestion({ planet, dialog, ask }: DialogProps<'goBack'>): ReactNode {
+function GoBackQuestion({ planet, dialog, ask }: OwnProps<'goBack'>): ReactNode {
   const { target, moment } = dialog;
   return (
     <AskDialog
@@ -96,7 +105,7 @@ function GoBackQuestion({ planet, dialog, ask }: DialogProps<'goBack'>): ReactNo
   );
 }
 
-function SimpleQuestion({ planet, dialog, ask }: DialogProps<'clear' | 'offer'>): ReactNode {
+function SimpleQuestion({ planet, dialog, ask }: OwnProps<'clear' | 'offer'>): ReactNode {
   const isClear = dialog.kind === 'clear';
   const fill: Record<string, string> = isClear
     ? { message: wordsOf(planet, dialog.here) }
@@ -118,7 +127,7 @@ function SimpleQuestion({ planet, dialog, ask }: DialogProps<'clear' | 'offer'>)
   );
 }
 
-function AskWords({ planet, dialog, ask }: DialogProps<'report' | 'branch'>): ReactNode {
+function AskWords({ planet, dialog, ask }: OwnProps<'report' | 'branch'>): ReactNode {
   const isReport = dialog.kind === 'report';
   const find = (key: string) => planet.api.text.find(key);
   const box = isReport
@@ -147,7 +156,7 @@ function AskWords({ planet, dialog, ask }: DialogProps<'report' | 'branch'>): Re
   );
 }
 
-function Tutorial({ planet, ask }: DialogProps<'tutorial'>): ReactNode {
+function Tutorial({ planet, ask }: OwnProps<'tutorial'>): ReactNode {
   const close = () => {
     ask(null);
     planet.state.remember((memory) => ({ ...memory, hasSeenTutorial: true }));
@@ -155,22 +164,11 @@ function Tutorial({ planet, ask }: DialogProps<'tutorial'>): ReactNode {
   return <TutorialDialog api={planet.api} close={close} />;
 }
 
-/** The dialog open over Planet now. */
-export function PlanetDialog({ planet, dialog, ask }: DialogProps<Dialog['kind']>): ReactNode {
+// The dialogs that ask before one task with a project of mine or someone else's.
+type TaskKind = 'track' | 'share' | 'moment' | 'goBack' | 'clear' | 'offer' | 'report' | 'branch';
+
+function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
   switch (dialog.kind) {
-    case 'viewer':
-      return (
-        <ProjectViewer
-          planet={planet}
-          project={dialog.project}
-          close={() => {
-            ask(null);
-          }}
-          askToReport={() => {
-            ask({ kind: 'report', project: dialog.project });
-          }}
-        />
-      );
     case 'track':
     case 'share':
       return <FormDialog planet={planet} dialog={dialog} ask={ask} />;
@@ -181,10 +179,45 @@ export function PlanetDialog({ planet, dialog, ask }: DialogProps<Dialog['kind']
     case 'clear':
     case 'offer':
       return <SimpleQuestion planet={planet} dialog={dialog} ask={ask} />;
-    case 'report':
-    case 'branch':
-      return <AskWords planet={planet} dialog={dialog} ask={ask} />;
     default:
+      return <AskWords planet={planet} dialog={dialog} ask={ask} />;
+  }
+}
+
+function Viewer({ planet, dialog, ask, showMaker }: DialogProps<'viewer'>): ReactNode {
+  return (
+    <ProjectViewer
+      planet={planet}
+      project={dialog.project}
+      close={() => {
+        ask(null);
+      }}
+      askToReport={() => {
+        ask({ kind: 'report', project: dialog.project });
+      }}
+      showMaker={(username) => {
+        ask(null);
+        showMaker(username);
+      }}
+    />
+  );
+}
+
+/** The dialog open over Planet now. */
+export function PlanetDialog(props: DialogProps<Dialog['kind']>): ReactNode {
+  const { planet, dialog, ask } = props;
+  switch (dialog.kind) {
+    case 'viewer':
+      return <Viewer {...props} dialog={dialog} />;
+    case 'tutorial':
       return <Tutorial planet={planet} dialog={dialog} ask={ask} />;
+    case 'account':
+      return <AccountDialog planet={planet} ask={ask} />;
+    case 'changePassword':
+      return <ChangePasswordDialog planet={planet} ask={ask} />;
+    case 'deleteAccount':
+      return <DeleteAccountDialog planet={planet} ask={ask} />;
+    default:
+      return <TaskDialog planet={planet} dialog={dialog} ask={ask} />;
   }
 }

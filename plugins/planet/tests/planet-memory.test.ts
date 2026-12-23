@@ -5,12 +5,14 @@ import {
   afterReplace,
   afterRestore,
   EMPTY_MEMORY,
+  findTracked,
+  isWaiting,
   newMine,
   readMemory,
 } from '../planet-memory';
 import { repoNameFor } from '../tools/project-tasks';
 import { branchNameFor } from '../tools/offer-tasks';
-import { ADDRESS, storedMemory, TRACKED } from './show-planet';
+import { ADDRESS, SIGNED_IN, storedMemory, TRACKED } from './show-planet';
 import { findPlanet } from '../planet-state';
 import { startPlanet } from './start-planet';
 
@@ -20,12 +22,14 @@ afterEach(() => {
 
 test('what was kept is read field by field, and a project from before repos is left out', () => {
   const memory = readMemory({
+    account: SIGNED_IN,
     mine: [TRACKED, { id: 'old', title: 'Old', ownerKey: 'k' }, 'broken'],
     userId: 'u1',
     liked: ['a', 3],
   });
 
   expect(memory).toEqual({
+    account: SIGNED_IN,
     mine: [TRACKED],
     userId: 'u1',
     liked: ['a'],
@@ -49,19 +53,30 @@ test('a save point of a project never replaced keeps it tracked', () => {
   expect(afterRestore(memory, 'p1', '2020-01-01T00:00:00.000Z')).toBe(memory);
 });
 
-test('a project waits offline with no owner key', () => {
-  const waiting = readMemory({ mine: [{ ...TRACKED, ownerKey: null }] }).mine[0];
+test('a project kept before accounts waits when it has no owner key, and can be claimed when it has one', () => {
+  const old = { repoName: 'a', title: 'A', project: 'p1' };
+  const { mine } = readMemory({ mine: [old, { ...old, repoName: 'b', ownerKey: 'k' }] });
 
-  expect(waiting?.ownerKey).toBeNull();
+  expect(mine.map(isWaiting)).toEqual([true, false]);
+  expect(mine[1]).toMatchObject({ account: null, ownerKey: 'k' });
+});
+
+test("signed out, an account's projects are not shown, and signing in tracks them again", () => {
+  const memory = addMine(EMPTY_MEMORY, TRACKED);
+  const asBen = { ...memory, account: { username: 'ben', token: 't2' } };
+
+  expect(findTracked(memory, 'p1')).toBeUndefined();
+  expect(findTracked(asBen, 'p1')).toBeUndefined();
+  expect(findTracked({ ...memory, account: SIGNED_IN }, 'p1')).toEqual(TRACKED);
 });
 
 test('a project here tracks only one of mine: a new one takes the link from the old one', () => {
   const before = addMine(
     readMemory(undefined),
-    newMine({ repoName: 'a', title: 'A', ownerKey: 'k' }, 'p1'),
+    newMine({ repoName: 'a', title: 'A', account: 'ana' }, 'p1'),
   );
 
-  const after = addMine(before, newMine({ repoName: 'b', title: 'B', ownerKey: 'k' }, 'p1'));
+  const after = addMine(before, newMine({ repoName: 'b', title: 'B', account: 'ana' }, 'p1'));
 
   expect(after.mine.map((mine) => [mine.repoName, mine.project])).toEqual([
     ['b', 'p1'],

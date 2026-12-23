@@ -19,22 +19,26 @@ const SERVER: ServerCheckService = {
   call: () => Promise.resolve({ isOk: false, error: 'no-answer' }),
 };
 
-const NEWEST = { text: '', tag: '', order: 'createdAt' as const, page: 1 };
+const NEWEST = { text: '', maker: '', tag: '', order: 'createdAt' as const, page: 1 };
 
 test('Explore asks for one page of projects in an order, with a tag', async () => {
   const calls = fakeServer(LIST);
 
-  await listProjects(SERVER, { text: '', tag: 'loop', order: 'likes', page: 2 });
+  await listProjects(SERVER, { text: '', maker: '', tag: 'loop', order: 'likes', page: 2 });
 
   expect(calls[0]?.path).toBe('/allRepos?page=2&limit=24&sort=likes&topic=loop');
 });
 
-test('making a branch sends the owner key, so only my own projects get one', async () => {
+test('making a branch sends the token of my session, and never in the body', async () => {
   const calls = fakeServer({ '/createBranch': { success: true } });
 
-  await makeBranch(SERVER, { repoName: 'my-tune', ownerKey: 'secret' }, 'idea');
+  await makeBranch(SERVER, { repoName: 'my-tune', token: 't1' }, 'idea');
 
-  expect(calls[0]?.body).toMatchObject({ repoName: 'my-tune', key: 'secret', branchName: 'idea' });
+  expect(calls[0]).toMatchObject({
+    body: { repoName: 'my-tune', branchName: 'idea', branchedFrom: 'main' },
+    token: 't1',
+  });
+  expect(JSON.stringify(calls[0]?.body)).not.toContain('t1');
 });
 
 test('search words use the search route, which finds the best matches first', async () => {
@@ -62,6 +66,7 @@ test('a page of projects is read field by field, leaving out rows that are not p
           description: 'Drops',
           tags: ['loop', 'calm'],
           maker: 'Ana',
+          hasMakerPage: false,
           likes: 3,
           downloads: 7,
           hasThumbnail: false,
@@ -98,21 +103,20 @@ test('a list never seen offline says the server does not answer', async () => {
   });
 });
 
-test('Track my project sends the save, its words and tags, and reads back the owner key', async () => {
-  const calls = fakeServer({ '/create': { success: true, key: 'k1', repository: 'my-tune' } });
+test('Track my project sends the save, its words and tags, and reads back the repo', async () => {
+  const calls = fakeServer({ '/create': { success: true, repository: 'my-tune' } });
   const project = {
     repoName: 'My-tune',
     title: 'My tune',
     description: 'Drums',
     tags: ['beat', 'loop'],
-    maker: '',
     save: SAVE_BASE64,
     thumbnail: null,
   };
 
-  const answer = await makeProject(SERVER, project);
+  const answer = await makeProject(SERVER, project, 't1');
 
-  expect(answer).toEqual({ isOk: true, value: { repoName: 'my-tune', ownerKey: 'k1' } });
+  expect(answer).toEqual({ isOk: true, value: 'my-tune' });
   expect(calls[0]).toEqual({
     path: '/create',
     method: 'POST',
@@ -121,29 +125,31 @@ test('Track my project sends the save, its words and tags, and reads back the ow
       projectName: 'My tune',
       description: 'Drums',
       theme: 'beat,loop',
-      creatorName: '',
       projectData: SAVE_BASE64,
     },
+    token: 't1',
   });
 });
 
-test('Save this moment is a PUT with the owner key and the commit message', async () => {
+test("Save this moment is a PUT with the session's token and the commit message", async () => {
   const calls = fakeServer({ '/edit': { message: 'Project updated successfully' } });
 
   await saveVersion(
     SERVER,
-    { repoName: 'my-tune', ownerKey: 'k1' },
+    { repoName: 'my-tune', token: 't1' },
     { save: SAVE_BASE64, message: 'Faster' },
   );
 
   expect(calls[0]).toEqual({
     path: '/edit',
     method: 'PUT',
-    body: { repoName: 'my-tune', key: 'k1', projectData: SAVE_BASE64, commitMessage: 'Faster' },
+    body: { repoName: 'my-tune', projectData: SAVE_BASE64, commitMessage: 'Faster' },
+    token: 't1',
   });
 });
 
 test.each([
+  [401, 'problems.signIn'],
   [403, 'problems.wrongKey'],
   [404, 'problems.notFound'],
   [429, 'problems.tooMany'],
@@ -154,7 +160,7 @@ test.each([
 
   const answer = await saveVersion(
     SERVER,
-    { repoName: 'r', ownerKey: 'k' },
+    { repoName: 'r', token: 't1' },
     { save: '', message: 'm' },
   );
 
@@ -183,24 +189,20 @@ test('the versions are read from the commits GitHub lists', async () => {
   });
 });
 
-test('a remix keeps its new repo and owner key, and its save decodes to the save file', async () => {
+test('a remix keeps its new repo, and its save decodes to the save file', async () => {
   const encoded = btoa(encodeURIComponent(JSON.stringify(SAVE_BASE64)));
-  const calls = fakeServer({ '/fork': { repoName: 'fork-1', key: 'k2', projectData: encoded } });
+  const calls = fakeServer({ '/fork': { repoName: 'fork-1', projectData: encoded } });
 
-  const answer = await remixProject(SERVER, {
-    repoName: 'rain-song',
-    maker: '',
-    withHistory: false,
-  });
+  const answer = await remixProject(SERVER, { repoName: 'rain-song', withHistory: false }, 't1');
 
-  expect(calls[0]?.body).toEqual({ repositoryName: 'rain-song', creatorName: '' });
+  expect(calls[0]?.body).toEqual({ repositoryName: 'rain-song' });
   expect(answer.isOk && remixedToSave(answer.value.save)).toEqual(SAVE_BYTES);
 });
 
 test('a remix with history uses the history route', async () => {
   const calls = fakeServer({});
 
-  await remixProject(SERVER, { repoName: 'rain-song', maker: '', withHistory: true });
+  await remixProject(SERVER, { repoName: 'rain-song', withHistory: true }, 't1');
 
   expect(calls[0]).toMatchObject({ path: '/forkHistory', body: { sourceRepo: 'rain-song' } });
 });

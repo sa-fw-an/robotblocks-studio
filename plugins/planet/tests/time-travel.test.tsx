@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import {
   SAVE_BASE64,
   SAVE_BYTES,
+  SIGNED_IN,
   TRACKED,
   fakeServer,
   showPlanet,
@@ -45,7 +46,7 @@ test('for a project not tracked yet, the Planet menu offers Track my project', a
 });
 
 test('for a tracked project, the menu says so and offers Save this moment and Time travel', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({});
   await showPlanet({ shown: 'menu' });
 
@@ -63,8 +64,9 @@ test('the Planet menu has one item for Explore, not a second one that leads to t
   expect(items).toEqual(['Track my project…', 'Explore Planet', 'My projects', 'How it works']);
 });
 
-test('Track my project makes a repo of the open project and keeps its owner key here', async () => {
-  const calls = fakeServer({ '/create': { success: true, key: 'k1', repository: 'Song' } });
+test('Track my project makes a repo of the open project for the signed-in account', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  const calls = fakeServer({ '/create': { success: true, repository: 'Song' } });
   const { planet } = await showPlanet({ shown: 'menu' });
 
   fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
@@ -75,7 +77,7 @@ test('Track my project makes a repo of the open project and keeps its owner key 
   await vi.waitFor(() => {
     expect(planet.readMemory().mine[0]).toMatchObject({
       repoName: 'Song',
-      ownerKey: 'k1',
+      account: 'ana',
       project: 'p1',
     });
   });
@@ -87,15 +89,16 @@ test('Track my project makes a repo of the open project and keeps its owner key 
 });
 
 test('offline, Track my project waits, and the project is made once the browser is back online', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
   const onLine = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
-  const calls = fakeServer({ '/create': { success: true, key: 'k1', repository: 'Song' } });
+  const calls = fakeServer({ '/create': { success: true, repository: 'Song' } });
   const { planet, notify } = await showPlanet({ shown: 'menu' });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
   await screen.findByText('It goes with no picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
   await vi.waitFor(() => {
-    expect(planet.readMemory().mine[0]?.ownerKey).toBeNull();
+    expect(planet.readMemory().mine[0]).toMatchObject({ title: 'Song', account: null });
   });
   expect(calls).toEqual([]);
 
@@ -110,11 +113,11 @@ test('offline, Track my project waits, and the project is made once the browser 
       }),
     );
   });
-  expect(planet.readMemory().mine[0]).toMatchObject({ repoName: 'Song', ownerKey: 'k1' });
+  expect(planet.readMemory().mine[0]).toMatchObject({ repoName: 'Song', account: 'ana' });
 });
 
 test('Time travel lists the saved moments newest first, with the first files as one start', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer(HISTORY);
   await showPlanet({ shown: 'mine' });
 
@@ -129,7 +132,7 @@ test('Time travel lists the saved moments newest first, with the first files as 
 });
 
 test('Time travel leaves out the version that only saved a new picture when the project was shared', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const picture = {
     sha: 's4',
     commit: { message: 'Update thumbnail.png', author: { date: '2026-12-04T10:00:00Z' } },
@@ -148,7 +151,7 @@ test('Time travel leaves out the version that only saved a new picture when the 
 });
 
 test('Save this moment sends the open project as a new version with its message', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer({ ...HISTORY, '/edit': { message: 'ok' } });
   await showPlanet({ shown: 'menu' });
 
@@ -162,17 +165,20 @@ test('Save this moment sends the open project as a new version with its message'
       method: 'PUT',
       body: {
         repoName: 'my-tune',
-        key: 'secret',
         projectData: SAVE_BASE64,
         commitMessage: 'Faster',
       },
+      token: 't1',
     });
   });
 });
 
 test('offline, a saved moment waits in Time travel until the browser is back online', async () => {
   vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
-  storeMemory({ mine: [{ ...TRACKED, recent: [{ sha: 's1', message: 'Start', created: '' }] }] });
+  storeMemory({
+    account: SIGNED_IN,
+    mine: [{ ...TRACKED, recent: [{ sha: 's1', message: 'Start', created: '' }] }],
+  });
   fakeServer({});
   await showPlanet({ shown: 'mine' });
 
@@ -187,7 +193,7 @@ test('offline, a saved moment waits in Time travel until the browser is back onl
 });
 
 test('going back with unsaved changes asks first, and Go back without saving restores that moment', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer(HISTORY);
   const restore = vi.fn(() => Promise.resolve(undefined));
   const { planet } = await showPlanet({ shown: 'mine', restore: { restore } });
@@ -207,7 +213,7 @@ test('going back with unsaved changes asks first, and Go back without saving res
 });
 
 test('Undo my changes puts back the moment the project is at', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer(HISTORY);
   const restore = vi.fn(() => Promise.resolve(undefined));
   await showPlanet({ shown: 'mine', restore: { restore } });
@@ -224,7 +230,7 @@ test('Undo my changes puts back the moment the project is at', async () => {
 });
 
 test('Share on Planet sends the words, tags and picture others see', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer({
     ...HISTORY,
     '/publish': { message: 'ok' },
@@ -243,7 +249,6 @@ test('Share on Planet sends the words, tags and picture others see', async () =>
   });
   expect(calls.find((call) => call.path === '/publish')?.body).toEqual({
     repoName: 'my-tune',
-    key: 'secret',
     projectName: 'My tune',
     description: '',
     tags: ['drums'],
@@ -252,6 +257,7 @@ test('Share on Planet sends the words, tags and picture others see', async () =>
 
 test('a remix offers its changes to the project it came from', async () => {
   storeMemory({
+    account: SIGNED_IN,
     mine: [{ ...TRACKED, remixedFrom: { repoName: 'rain-song', title: 'Rain song' } }],
   });
   const calls = fakeServer({ ...HISTORY, '/create-pr': { success: true, prUrl: 'x' } });
@@ -264,7 +270,6 @@ test('a remix offers its changes to the project it came from', async () => {
   await vi.waitFor(() => {
     expect(calls.find((call) => call.path === '/create-pr')?.body).toEqual({
       forkRepo: 'my-tune',
-      key: 'secret',
       updatedProjectData: SAVE_BASE64,
     });
   });

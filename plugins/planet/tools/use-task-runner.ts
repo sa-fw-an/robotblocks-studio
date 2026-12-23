@@ -1,0 +1,45 @@
+import { useState } from 'react';
+import type { PluginApi } from '@rbs/plugin-api';
+import { goToBlocks } from '../planet-address';
+import { SIGN_IN } from '../planet-request';
+import type { PlanetState } from '../planet-state';
+import { syncAndTell } from '../watch-online';
+
+/** Starts a task. It gives back the text key that says how it went. */
+export type Run = (task: () => Promise<string>) => void;
+
+// These opened a project, or added one to the project that is open, so the blocks come into view.
+const OPENED = ['done.opened', 'done.remixOpened', 'done.remixKept'];
+
+/** One task at a time: the buttons wait while one runs, and how it went is said when it ends. With the Planet page
+ * closed, it is said as a notification. A task that went well is a good time to send drafts. */
+export function useTaskRunner(api: PluginApi, state: PlanetState) {
+  const [message, setMessage] = useState('');
+  const [isBusy, setBusy] = useState(false);
+  const say = (key: string) => {
+    setMessage(api.text.find(key));
+  };
+  function finish(key: string): void {
+    if (OPENED.includes(key)) goToBlocks(state);
+    const isPageOpen = state.readShown() === 'explore' || state.readShown() === 'mine';
+    if (!isPageOpen) api.notify(key);
+    if (key.startsWith('done.') && navigator.onLine) void syncAndTell(api);
+  }
+  const run: Run = (task) => {
+    setBusy(true);
+    say('done.working');
+    void task()
+      .catch(() => 'problems.other')
+      .then((key) => {
+        say(key);
+        setBusy(false);
+        // The same task runs again after signing in, so nothing the person typed is lost.
+        if (key === SIGN_IN) state.askToSignIn(task);
+        else finish(key);
+      });
+  };
+  const hush = () => {
+    setMessage('');
+  };
+  return { message, isBusy, say, hush, run };
+}

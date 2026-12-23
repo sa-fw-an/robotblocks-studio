@@ -1,6 +1,6 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
-import { loadMemory, storeMemory } from './memory-storage';
+import { loadMemory, storeMemory, watchOtherTabs } from './memory-storage';
 import { openDraftStorage } from './offline-drafts';
 import type { DraftStorage } from './offline-drafts';
 import { followPlanetAddress, takeHomesEntry } from './planet-address';
@@ -11,6 +11,9 @@ import type { SharedBlocks } from './shared-blocks';
 
 /** What Planet shows now: nothing, its menu, or the Planet page at one of its screens. */
 export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
+
+/** A task that waits for the person to sign in, or null when they only want to sign in. */
+export type WaitingTask = (() => Promise<string>) | null;
 
 /** Planet's state, shared by its item in the project menu, its views, the tool and the offline sync. */
 export type PlanetState = {
@@ -25,6 +28,12 @@ export type PlanetState = {
   /** What this browser keeps: read from local storage the first time it is needed. */
   readMemory: () => PlanetMemory;
   remember: (change: (memory: PlanetMemory) => PlanetMemory) => void;
+  /** The sign-in dialog, while it shows, with the task to carry on with after. */
+  readSignIn: () => { then: WaitingTask } | null;
+  askToSignIn: (then: WaitingTask) => void;
+  closeSignIn: () => void;
+  /** Reads what this browser keeps again, after another tab changed it. */
+  rereadMemory: () => void;
   /** Notes the project as it is now, just saved as a version or gone back to one. */
   markSaved: (project: Project) => void;
   /** True when the project changed since it was last saved as a version here, or that is not known. */
@@ -72,17 +81,51 @@ function makeDraftOpener(): () => Promise<DraftStorage> {
   };
 }
 
-function makePlanetState(): PlanetState {
-  let shown: Shown = 'nothing';
-  let picked: string | null = null;
+// What this browser keeps, read from local storage the first time.
+function makeMemory(tell: () => void) {
   let memory: PlanetMemory | undefined;
-  // Every edit step makes a new project object, so the same object means nothing changed.
-  let savedProject: Project | undefined;
-  const listeners = makeListeners();
   const readMemory = () => {
     memory ??= withUserId(loadMemory());
     return memory;
   };
+  return {
+    readMemory,
+    remember(change: (memory: PlanetMemory) => PlanetMemory) {
+      memory = change(readMemory());
+      storeMemory(memory);
+      tell();
+    },
+    rereadMemory() {
+      memory = undefined;
+      tell();
+    },
+  };
+}
+
+// The sign-in dialog opens over the page, the menu or the blocks, so it is not one of `Shown`.
+function makeSignIn(tell: () => void) {
+  let signIn: { then: WaitingTask } | null = null;
+  const change = (next: typeof signIn) => {
+    signIn = next;
+    tell();
+  };
+  return {
+    readSignIn: () => signIn,
+    askToSignIn(then: WaitingTask) {
+      change({ then });
+    },
+    closeSignIn() {
+      change(null);
+    },
+  };
+}
+
+function makePlanetState(): PlanetState {
+  let shown: Shown = 'nothing';
+  let picked: string | null = null;
+  // Every edit step makes a new project object, so the same object means nothing changed.
+  let savedProject: Project | undefined;
+  const listeners = makeListeners();
   const show = (next: Shown) => {
     shown = next;
     listeners.tell();
@@ -96,12 +139,8 @@ function makePlanetState(): PlanetState {
       picked = repoName;
       show('mine');
     },
-    readMemory,
-    remember(change) {
-      memory = change(readMemory());
-      storeMemory(memory);
-      listeners.tell();
-    },
+    ...makeMemory(listeners.tell),
+    ...makeSignIn(listeners.tell),
     markSaved(project) {
       savedProject = project;
     },
@@ -112,8 +151,8 @@ function makePlanetState(): PlanetState {
   };
 }
 
-// Each start stops following the page's address when it ends.
-const addressStops = new WeakMap<PluginApi, () => void>();
+// Each start stops following the page's address and the other tabs when it ends.
+const stops = new WeakMap<PluginApi, () => void>();
 
 // Replace keeps the open project's id, so without this a moment of the new project would go to the old one's repo.
 function untrackWhenReplaced(api: PluginApi, planet: PlanetState): void {
@@ -133,13 +172,18 @@ function untrackWhenReplaced(api: PluginApi, planet: PlanetState): void {
 export function startPlanetState(api: PluginApi): void {
   const planet = makePlanetState();
   states.set(api, planet);
-  addressStops.set(api, followPlanetAddress(planet));
+  const stopAddress = followPlanetAddress(planet);
+  const stopTabs = watchOtherTabs(planet.rereadMemory);
+  stops.set(api, () => {
+    stopAddress();
+    stopTabs();
+  });
   untrackWhenReplaced(api, planet);
 }
 
-/** Stops following the page's address as the plugin stops. */
+/** Stops following the page's address and the other tabs as the plugin stops. */
 export function stopPlanetState(api: PluginApi): void {
-  addressStops.get(api)?.();
+  stops.get(api)?.();
 }
 
 /** Planet's state for this start of the plugin. */

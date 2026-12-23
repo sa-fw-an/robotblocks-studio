@@ -51,7 +51,10 @@
     "offlineText": "Yeniden çevrimiçi olduğunda paylaşılan projeler görünür.",
     "failedTitle": "Projeler yüklenmedi",
     "firstTitle": "Henüz bir şey paylaşılmadı",
-    "firstText": "Projelerinden birini paylaş, burada görünsün."
+    "firstText": "Projelerinden birini paylaş, burada görünsün.",
+    "byMaker": "{maker} projeleri",
+    "everyone": "Herkesin projelerini göster",
+    "makerEmpty": "Bu kişi şu anda bir şey paylaşmıyor."
   },
   "card": {
     "by": "yapan: {maker}",
@@ -80,7 +83,6 @@
     "linkLabel": "Bağlantıyı buradan kopyala"
   },
   "mineList": {
-    "label": "Bu tarayıcıdan takip edilenler",
     "emptyTitle": "Henüz takip edilen bir şey yok",
     "empty": "Kaydettiğin her anı saklamak için bir projeyi takip et; hazır olduğunda onu Gezegen'de paylaş.",
     "track": "Projemi takip et…",
@@ -90,7 +92,9 @@
     "waiting": "Çevrimiçi olmayı bekliyor",
     "open": "Aç",
     "search": "Projelerimde bul",
-    "noneFound": "Projelerinden hiçbiri eşleşmiyor."
+    "noneFound": "Projelerinden hiçbiri eşleşmiyor.",
+    "unclaimed": "Henüz bir hesapta değil",
+    "signedOut": "Tüm projelerini her cihazdan görmek için giriş yap."
   },
   "travel": {
     "title": "Zamanda yolculuk",
@@ -132,7 +136,7 @@
     "intro": "Gezegen bunu ilk an olarak saklar. Sen paylaşana kadar gizli kalır, ama bağlantısı olan herkes onu açabilir. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
     "name": "Ad",
     "description": "Bu ne?",
-    "keyNote": "Onu sonradan yalnızca bu tarayıcı değiştirebilir. Bu sitenin verileri silinirse ya da başka bir tarayıcı kullanırsan, kimse değiştiremez.",
+    "keyNote": "Hesabına aittir, bu yüzden onu her cihazdan değiştirebilirsin.",
     "confirm": "Takibe başla",
     "cancel": "İptal"
   },
@@ -235,14 +239,19 @@
     "cleared": "Değişikliklerin geri alındı. Geri Al onları geri getirir.",
     "branched": "Dal oluşturuldu.",
     "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir.",
-    "offerClosed": "Öneri reddedildi."
+    "offerClosed": "Öneri reddedildi.",
+    "signedIn": "Giriş yaptın.",
+    "signedOut": "Çıkış yaptın.",
+    "claimed": "Bu tarayıcıdan hesabına geçen projeler: {count}.",
+    "passwordChanged": "Parola değişti.",
+    "accountDeleted": "Hesabın silindi."
   },
   "problems": {
     "off": "Bu sunucu Gezegen olmadan çalışıyor.",
     "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
     "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",
     "full": "Planet dolu. Şimdilik yeni bir şey sığmıyor.",
-    "wrongKey": "Bu tarayıcı o projeyi değiştiremez.",
+    "wrongKey": "Hesabın bu projeyi değiştiremez.",
     "notFound": "O proje artık Gezegen'de yok.",
     "badInput": "Gezegen bunu kullanamadı. Yazdıklarını kontrol et ve yeniden dene.",
     "tooBig": "Proje paylaşmak için çok büyük. Daha az ses ya da resimle dene.",
@@ -252,11 +261,57 @@
     "tooManyWaiting": "Zaten 5 kayıt eşitlenmeyi bekliyor. Önce onları göndermek için çevrimiçi ol.",
     "stillWaiting": "Bu proje önce çevrimiçi olmayı bekliyor.",
     "other": "Sunucuda bir şeyler ters gitti. Yeniden dene.",
-    "notConnected": "Gezegen'in bir sunucuya ihtiyacı var."
+    "notConnected": "Gezegen'in bir sunucuya ihtiyacı var.",
+    "signIn": "Bunu yapmak için giriş yap.",
+    "usernameTaken": "Bu kullanıcı adı alınmış. Başka bir tane dene.",
+    "easyPassword": "Bu parolayı tahmin etmek çok kolay. Yan yana birkaç kelime dene.",
+    "wrongPassword": "Kullanıcı adı veya parola doğru değil.",
+    "notYourPassword": "Bu senin parolan değil.",
+    "wrongCode": "Kullanıcı adı veya kurtarma kodu doğru değil.",
+    "tooManyTries": "Çok fazla deneme. Birkaç dakika bekle, sonra yeniden dene.",
+    "draftsNeedSignIn": "Çevrimdışı kaydettiklerini Gezegen'e göndermek için giriş yap."
   },
   "link": {
     "pressPlay": "Bu projeyi dinlemek için Çal'a bas.",
     "play": "Çal",
     "notConnected": "Bu bağlantı Gezegen'deki bir projeyi açar, ama Gezegen bağlı değil."
+  },
+  "account": {
+    "signIn": "Giriş yap",
+    "signUp": "Hesap oluştur",
+    "yours": "Hesabın",
+    "signedInAs": "{username} olarak giriş yaptın",
+    "title": "Gezegen'e giriş yap",
+    "why": "Bir hesapla projelerin her cihazda senin kalır. Onları yalnızca sen değiştirebilirsin.",
+    "sessionEnded": "Oturumun sona erdi. Devam etmek için yeniden giriş yap. Çalışman duruyor.",
+    "username": "Kullanıcı adı",
+    "usernameHint": "3 ile 20 karakter: a'dan z'ye harfler, sayılar, - veya _.",
+    "password": "Parola",
+    "passwordHint": "En az 8 karakter. Yan yana birkaç kelime iyi olur.",
+    "newPassword": "Yeni parola",
+    "passwordNow": "Şimdiki parola",
+    "showPassword": "Parolayı göster",
+    "hidePassword": "Parolayı gizle",
+    "forgot": "Parolanı mı unuttun?",
+    "backToSignIn": "Girişe dön",
+    "recoverNote": "Hesabı oluştururken sakladığın kurtarma kodunu kullan. Sonra yeni bir kod alırsın.",
+    "signUpNote": "Gerçek adını kullanma: kullanıcı adını herkes görebilir. Gezegen e-posta kullanmaz, bu yüzden şimdi saklaman için bir kurtarma kodu alacaksın.",
+    "setPassword": "Parolayı kaydet",
+    "changePassword": "Parolayı değiştir",
+    "changePasswordNote": "Burada girişin açık kalır, diğer her yerde kapanır.",
+    "signOut": "Çıkış yap",
+    "delete": "Hesabı sil",
+    "deleteNote": "Hesabın ve tüm projeleri Gezegen'den kalıcı olarak silinir. Bu cihazdaki projeler kalır."
+  },
+  "recoveryCode": {
+    "title": "Kurtarma kodunu sakla",
+    "body": "Parolanı unutursan “{username}” hesabına dönmenin tek yolu bu koddur. Yalnızca bu kez gösterilir.",
+    "label": "Kurtarma kodu",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "save": "Dosya olarak kaydet",
+    "done": "Sakladım",
+    "note": "Güvenli bir yerde sakla ve kimseye gösterme.",
+    "file": "{username} için Gezegen kurtarma kodu: {code}"
   }
 }
