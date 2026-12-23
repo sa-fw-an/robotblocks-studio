@@ -130,6 +130,15 @@ test('Stop while the Builder does its steps skips the rest, and the chat still s
   expect(screen.queryByText('You stopped this answer.')).toBeNull();
 });
 
+test('an app action that breaks ends the thinking, and the message can be sent again', async () => {
+  serverAnswersInTurn([{ ...DONE, actions: ['tool.phrase-maker.grid'] }]);
+  await showBuilder({ duringAction: () => Promise.reject(new Error('storage is full')) });
+
+  await wish('Open the phrase maker');
+
+  expect(await screen.findByRole('button', { name: 'Try again' })).toBeTruthy();
+});
+
 test('blocks changed while the AI worked are left alone', async () => {
   const record = await showBuilder();
   vi.stubGlobal('fetch', () => {
