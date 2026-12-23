@@ -19,12 +19,12 @@ const SERVER: ServerCheckService = {
   call: () => Promise.resolve({ isOk: false, error: 'no-answer' }),
 };
 
-const NEWEST = { text: '', maker: '', tag: '', order: 'createdAt' as const, page: 1 };
+const NEWEST = { text: '', maker: '', tag: '', order: 'createdAt' as const };
 
 test('Explore asks for one page of projects in an order, with a tag', async () => {
   const calls = fakeServer(LIST);
 
-  await listProjects(SERVER, { text: '', maker: '', tag: 'loop', order: 'likes', page: 2 });
+  await listProjects(SERVER, { text: '', maker: '', tag: 'loop', order: 'likes' }, 2);
 
   expect(calls[0]?.path).toBe('/allRepos?page=2&limit=24&sort=likes&topic=loop');
 });
@@ -44,7 +44,7 @@ test('making a branch sends the token of my session, and never in the body', asy
 test('search words use the search route, which finds the best matches first', async () => {
   const calls = fakeServer({});
 
-  await listProjects(SERVER, { ...NEWEST, text: ' rain ', tag: 'loop' });
+  await listProjects(SERVER, { ...NEWEST, text: ' rain ', tag: 'loop' }, 1);
 
   expect(calls[0]?.path).toBe('/search?page=1&limit=24&q=rain');
 });
@@ -54,7 +54,7 @@ test('a page of projects is read field by field, leaving out rows that are not p
     '/allRepos': { data: [ROW, { projectName: 'no repo' }], meta: { page: 1, totalPages: 2 } },
   });
 
-  const answer = await listProjects(SERVER, NEWEST);
+  const answer = await listProjects(SERVER, NEWEST, 1);
 
   expect(answer).toEqual({
     isOk: true,
@@ -83,10 +83,10 @@ test('a page of projects is read field by field, leaving out rows that are not p
 
 test('when Planet can not be reached, Explore shows the page this browser saw last', async () => {
   fakeServer(LIST);
-  await listProjects(SERVER, NEWEST);
+  await listProjects(SERVER, NEWEST, 1);
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('offline')));
 
-  const answer = await listProjects(SERVER, NEWEST);
+  const answer = await listProjects(SERVER, NEWEST, 1);
 
   expect(answer.isOk && answer.value.projects.map((project) => project.repoName)).toEqual([
     'rain-song',
@@ -97,7 +97,7 @@ test('when Planet can not be reached, Explore shows the page this browser saw la
 test('a list never seen offline says the server does not answer', async () => {
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('offline')));
 
-  expect(await listProjects(SERVER, NEWEST)).toEqual({
+  expect(await listProjects(SERVER, NEWEST, 1)).toEqual({
     isOk: false,
     problem: 'problems.noAnswer',
   });
