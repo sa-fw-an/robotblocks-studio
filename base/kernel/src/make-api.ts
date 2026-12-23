@@ -26,6 +26,8 @@ export type WindowNotification = {
   kind: NotificationKind;
   words: string;
   action?: { words: string; act: () => void };
+  // Set for one that waits for an answer: it stays until then.
+  until?: AbortSignal;
 };
 
 /** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api`. */
@@ -170,6 +172,7 @@ function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] 
       kind: options.kind ?? 'info',
       words: fillValues(find(key), options.values),
       action: action === undefined ? undefined : { words: find(action.label), act: action.act },
+      until: options.until,
     });
   };
 }

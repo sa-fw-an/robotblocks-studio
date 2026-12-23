@@ -5,7 +5,7 @@ import { Icon, IconButton } from '@rbs/plugin-api';
 import type { NotificationKind } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import { fillWords } from '../window/language-files';
-import { isToast } from './notification-store';
+import { isPassing, isToast } from './notification-store';
 import type { NotificationStore, ShownNotification } from './notification-store';
 
 // Info stays 5 s and success 3 s; warnings and errors stay until closed.
@@ -21,11 +21,11 @@ type CardProps = {
 function useToastTimer({ notification, dismiss }: CardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-  const { id, kind, count, progress } = notification;
-  const isWorking = progress !== undefined;
+  const { id, kind, count } = notification;
+  const canLeave = isPassing(notification);
   useEffect(() => {
     const wait = TOAST_MILLISECONDS[kind];
-    if (wait === undefined || isWorking || isHovered || isFocused) return;
+    if (wait === undefined || !canLeave || isHovered || isFocused) return;
     // A repeat counts up and starts the time again, since `count` changed.
     const timer = window.setTimeout(() => {
       dismiss(id);
@@ -33,7 +33,7 @@ function useToastTimer({ notification, dismiss }: CardProps) {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [id, kind, count, isWorking, isHovered, isFocused, dismiss]);
+  }, [id, kind, count, canLeave, isHovered, isFocused, dismiss]);
   return {
     onPointerEnter: () => {
       setIsHovered(true);

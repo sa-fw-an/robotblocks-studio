@@ -393,6 +393,7 @@ The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks page
 - In the base, Settings and every `WindowDialog` (About, Keyboard shortcuts, My projects, Examples, Guide) block the window behind them: no presses, scrolling, Tab or shortcuts until they close. A new one gets this from `WindowCover` (`base/app/src/window/WindowCover.tsx`).
 - Tool windows never block: people use them beside the blocks.
 - A short notice: `api.notify('key')`. Its words may name values, like `{name}`: give them in `values`.
+- A notice that asks something, with an `action` button: give it `until`, an `AbortSignal`. It then stays until it is closed, answered, or the signal aborts, like when the person who asked has gone.
 
 ## Test it
 

@@ -48,6 +48,24 @@ function waitSeconds(seconds: number): void {
   });
 }
 
+test('a toast that waits for an answer stays until its button is pressed', () => {
+  const { notify } = showNotifications();
+  const letIn = vi.fn();
+  const { signal } = new AbortController();
+
+  notify({
+    kind: 'info',
+    words: 'Ben asks',
+    action: { words: 'Let in', act: letIn },
+    until: signal,
+  });
+  waitSeconds(60);
+  fireEvent.click(screen.getByRole('button', { name: 'Let in' }));
+
+  expect(letIn).toHaveBeenCalledOnce();
+  expect(screen.queryByText('Ben asks')).toBeNull();
+});
+
 test('an info toast leaves by itself after 5 seconds', () => {
   const { notify } = showNotifications();
 

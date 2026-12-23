@@ -50,6 +50,28 @@ test('banners stay when toasts come and go', () => {
   expect(wordsOf(store)).toEqual(['Phrase Maker was turned off', 'two', 'three', 'four']);
 });
 
+test('two that wait for an answer never count up together, and never leave to make room', () => {
+  const { store } = makeStore();
+  const { signal } = new AbortController();
+  store.notify({ kind: 'info', words: 'Ben asks', until: signal });
+  store.notify({ kind: 'info', words: 'Ben asks', until: signal });
+
+  for (const words of ['one', 'two', 'three', 'four']) store.notify({ kind: 'info', words });
+
+  expect(wordsOf(store)).toEqual(['Ben asks', 'Ben asks', 'two', 'three', 'four']);
+});
+
+test('one that waits for an answer goes when there is nothing to answer any more', () => {
+  const { store } = makeStore();
+  const ben = new AbortController();
+  store.notify({ kind: 'info', words: 'Ben asks', until: ben.signal });
+  store.notify({ kind: 'info', words: 'Saved' });
+
+  ben.abort();
+
+  expect(wordsOf(store)).toEqual(['Saved']);
+});
+
 test('dismiss takes one notification away by its id', () => {
   const { store } = makeStore();
   const first = store.notify({ kind: 'warning', words: 'first' });
