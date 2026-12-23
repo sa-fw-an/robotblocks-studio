@@ -140,3 +140,24 @@ test('wrap on overrides the wrap setting when the setting is off', () => {
 
   expect(runBlock(yValue, thread)).toBe(-100);
 });
+
+test('with wrap on, going back from the edge the turtle stopped on leaves no dot on the other side', () => {
+  const run = makeFakeRun();
+  const thread = makeFakeThread(run);
+
+  wrapOn(thread, () => {
+    runBlock(forward, thread, { steps: 150 });
+    runBlock(forward, thread, { steps: -150 });
+  });
+
+  expect(linesOn(run.stage)).toEqual([
+    [
+      { x: 0, y: 0 },
+      { x: 0, y: 150 },
+    ],
+    [
+      { x: 0, y: 150 },
+      { x: 0, y: 0 },
+    ],
+  ]);
+});
