@@ -154,7 +154,8 @@ export function addStacksStep(
     const top = addChain(adder, stack.blocks);
     if (top === undefined) continue;
     const place = placeBeside(project, tops.length + 1);
-    changes.push({ kind: 'addStack', index: tops.length, stack: { top, ...place } });
+    const index = project.stacks.length + tops.length;
+    changes.push({ kind: 'addStack', index, stack: { top, ...place } });
     tops.push(top);
   }
   return { label, source: 'tool', changes, focus: tops };
