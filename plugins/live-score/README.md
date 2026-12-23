@@ -118,8 +118,8 @@ The parts, each in its own file:
 - `staff-glyphs.ts`, `staff-symbols.ts`, `rest-place.ts`: the clefs and accidentals as outlines measured in steps (a music font's letters sit differently in every font), and where each clef, sign, time signature number, dot and rest sits on the lines;
 - `piano-roll-plan.ts`, `condensed-score.ts`, `condensed-voices.ts`: the piano roll, and Condensed;
 - `turtle-clef-plan.ts`, `move-words.ts`: where each move goes on the turtle clef, and its words;
-- `turtle-path.ts`: the lines a turtle's moves drew, and the square that fits them;
-- `path-strip-plan.ts`: which lines each square of the path strip draws;
+- `turtle-path.ts`: the lines a turtle's moves drew, as SVG path data, and the square that fits them;
+- `path-strip-plan.ts`: the path each square of the path strip draws, going on from the square before;
 - `loop-brackets.ts`: which notes and moves came from one run of a loop, and its passes;
 - `note-labels.ts`, `note-keys.ts`: what each note reads out, and where the arrow keys go;
 - `timeline.ts`, `score-playback.ts`: where a run time goes, and playing a note or a bar;
