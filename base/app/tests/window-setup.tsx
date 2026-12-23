@@ -39,15 +39,14 @@ type WindowOptions = {
   examples?: readonly ExampleProject[];
   hideOrShowBlocks?: () => void;
   workspace?: ReactNode;
+  palettes?: ReactNode;
 };
 
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
-// One object, so the server row sees the connection stay the same.
 
 // The parts that exist only later: the Program once it is made, and the window's way of opening save files.
 type LateParts = { program?: Program; openProject?: FilesApi['openProject']; actions?: ActionsApi };
 
-// The window's parts: the sea plugin started by the Kernel, a fake engine, and storage in memory.
 // Plugins start before the Program exists, so their api reaches it once it is made, as in the app.
 function joinedProgram(late: LateParts): BaseParts['program'] {
   const program = (): Program => {
@@ -106,6 +105,7 @@ function connectFakeRun(kernel: Kernel, program: Program) {
   return { fakeEngine, run };
 }
 
+// The window's parts: the sea plugin started by the Kernel, a fake engine, and storage in memory.
 async function startWindowParts(options: WindowOptions) {
   const late: LateParts = {};
   const toolStore = makeToolStore();
@@ -180,7 +180,6 @@ function editorStandIns(shownBlocks: string[]) {
       </button>
     ),
     showBlock: (block: string) => shownBlocks.push(block),
-    palettes: <Words text="palettes" />,
     guide: () => <Words text="the guide's pages" />,
     blockHelp: () => <Words text="every block's help" />,
     isDragging: false,
@@ -193,6 +192,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
   return {
     ...editorStandIns(noted.shownBlocks),
     addStartBlock: options.addStartBlock,
+    palettes: options.palettes ?? <Words text="palettes" />,
     workspace: options.workspace ?? <Words text="workspace" />,
     hideOrShowBlocks: options.hideOrShowBlocks ?? (() => undefined),
     kernel,

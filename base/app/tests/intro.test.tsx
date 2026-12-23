@@ -92,11 +92,10 @@ test('Skip fades the still intro out, then hands over and finishes it once', () 
   expect(counts).toEqual({ handedOver: 1, finished: 1 });
 });
 
-test('any key finishes the still intro, and Escape too', () => {
+test.each(['Escape', 'a'])('any key finishes the still intro: %s', (key) => {
   const { intro, counts } = showIntro();
 
-  fireEvent.keyDown(intro, { key: 'Escape' });
-  fireEvent.keyDown(intro, { key: 'a' });
+  fireEvent.keyDown(intro, { key });
   vi.runAllTimers();
 
   expect(counts.finished).toBe(1);
@@ -178,7 +177,7 @@ test('any key skips the film, but Tab does not', () => {
 
   fireEvent.keyDown(intro, { key: 'Tab' });
   expect(intro.dataset.leave).toBeUndefined();
-  fireEvent.keyDown(intro, { key: 'Escape' });
+  fireEvent.keyDown(intro, { key: 'a' });
 
   expect(intro.dataset.leave).toBe('quick');
 });

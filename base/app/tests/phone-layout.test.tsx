@@ -1,24 +1,17 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, renderHook, screen, within } from '@testing-library/react';
+import { useContext } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
+import { BlocksLinkContext } from '../src/window/rail/blocks-link';
 import { usePhoneView } from '../src/window/use-phone-view';
 import { showWindow } from './window-setup';
-import { SEA_WITH_PIECES } from './sea-pieces';
-import { fakePhoneScreen } from './window-fakes';
+import { SEA_WITH_PIECES, Words } from './sea-pieces';
+import { fakePhoneScreen, matchOnly } from './window-fakes';
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
-
-// Pretends the browser matches only the media queries listed.
-function matchOnly(matchingQueries: string[]): void {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: matchingQueries.includes(query),
-    addEventListener: () => undefined,
-    removeEventListener: () => undefined,
-  }));
-}
 
 function windowRoot(): HTMLElement {
   const root = document.querySelector<HTMLElement>('.rbs-window');
@@ -88,17 +81,25 @@ test('the palette drawer slides away as soon as a drag starts', () => {
   expect(result.current.isPaletteOpen).toBe(false);
 });
 
-test('the palette drawer slides away once a tap has added blocks, so they show', () => {
-  const { result } = renderHook(() => usePhoneView(false));
-  act(() => {
-    result.current.togglePalettes();
-  });
+// Stands in for a palette block: a tap tells the window that blocks were added.
+function PaletteBlock() {
+  const link = useContext(BlocksLinkContext);
+  return (
+    <button type="button" onClick={link?.tellBlocksAdded}>
+      <Words text="wave" />
+    </button>
+  );
+}
 
-  act(() => {
-    result.current.closePalettes();
-  });
+test('the palette drawer slides away once a tap has added blocks, so they show', async () => {
+  fakePhoneScreen();
+  await showWindow({ palettes: <PaletteBlock /> });
+  fireEvent.click(screen.getByRole('button', { name: 'Palettes' }));
+  expect(windowRoot().dataset.palettes).toBe('open');
 
-  expect(result.current.isPaletteOpen).toBe(false);
+  fireEvent.click(screen.getByRole('button', { name: 'wave' }));
+
+  expect(windowRoot().dataset.palettes).not.toBe('open');
 });
 
 test('on a phone the status items show in the Tools tab, not in a second bottom bar', async () => {

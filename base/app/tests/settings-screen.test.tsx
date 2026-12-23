@@ -54,7 +54,7 @@ test('the open section is marked as current', async () => {
   );
 });
 
-test('General no longer shows What you make, which lives under Blocks and tools', async () => {
+test('General does not show What you make', async () => {
   await showWindow();
   const dialog = openSettings();
   fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
