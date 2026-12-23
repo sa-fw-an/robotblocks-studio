@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { descriptionOf, findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
@@ -100,4 +100,29 @@ test('the error clears on the next Play', async () => {
   });
 
   expect(step().hasAttribute('aria-describedby')).toBe(false);
+});
+
+test('a glow that moves on in one stack does not draw another glowing stack again', async () => {
+  const twoStacks = makeToyProject(
+    {
+      a1: { name: 'toy.step', slots: { far: 1 }, next: 'a2' },
+      a2: { name: 'toy.step', slots: { far: 2 } },
+      b1: { name: 'toy.stop' },
+    },
+    [
+      { top: 'a1', x: 0, y: 0 },
+      { top: 'b1', x: 400, y: 0 },
+    ],
+  );
+  const mounted = await mountEditor(twoStacks);
+  mounted.run.highlights.push({ thread: 2, block: 'b1' });
+  showHighlight(mounted, 'a1');
+  const other = mounted.editor.layoutsFor(mounted.source.read())[1];
+  if (other === undefined) throw new Error('The second stack is not laid out');
+  // Drawing a stack goes through its boxes.
+  const drawBoxes = vi.spyOn(other.boxes, 'filter');
+
+  showHighlight(mounted, 'a2');
+
+  expect(drawBoxes).not.toHaveBeenCalled();
 });
