@@ -59,6 +59,9 @@ test('a pitch reads out what it is and where, like "C 4, quarter note, bar 2, tu
 test('a dotted value says so, and a value no head shows reads as its fraction', () => {
   expect(valueWords(noteOf('3/8', 1), findWord)).toBe('dotted quarter note');
   expect(valueWords(noteOf('1/256', 1), findWord)).toBe('1/256 note');
+  expect(valueWords(noteOf('1/12', 1), findWord)).toBe('1/12 note');
+  expect(valueWords(noteOf('5/16', 1), findWord)).toBe('5/16 note');
+  expect(valueWords(noteOf('7/16', 1), findWord)).toBe('double-dotted quarter note');
 });
 
 test('a move reads out what it did and when', () => {
