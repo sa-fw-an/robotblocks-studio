@@ -45,7 +45,7 @@ export function useRunOutput(api: PluginApi, lineOf: LineOf, output: CodeConsole
         const block = blockIn(data);
         const line = block === undefined ? undefined : latest.current.lineOf(block);
         const words = printedWords(api, text, line);
-        latest.current.output.add({ kind: 'printed', words, line, block: blockToShow(api, block) });
+        latest.current.output.add({ kind: 'printed', words, block: blockToShow(api, block) });
       }),
       api.messages.on('run.blockFailed', ({ data }) => {
         const block = blockIn(data);
@@ -53,7 +53,7 @@ export function useRunOutput(api: PluginApi, lineOf: LineOf, output: CodeConsole
         const line = latest.current.lineOf(block);
         const key = line === undefined ? 'console.failedNoLine' : 'console.failed';
         const words = api.text.find(key).replace('{line}', String(line));
-        latest.current.output.add({ kind: 'problem', words, line, block: blockToShow(api, block) });
+        latest.current.output.add({ kind: 'problem', words, block: blockToShow(api, block) });
       }),
     ];
     return () => {
