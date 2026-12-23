@@ -47,6 +47,27 @@ test('a triplet eighth lasts 1 of the 3 divisions of a quarter note and carries 
   );
 });
 
+test('a chord starts its tuplet once, not once for each pitch', () => {
+  const chord = head(1, 8, {
+    pitches: [C4, { ...C4, step: 'E' }, { ...C4, step: 'G' }],
+    length: makeFraction(1, 12),
+    tuplet: { actual: 3, normal: 2, place: 'first' },
+  });
+
+  const text = writeMusicXml(scoreOf({ measures: [{ notes: [chord] }] }), meterNumbers);
+
+  expect(text.match(/<tuplet type="start"\/>/g)).toHaveLength(1);
+});
+
+test('the shortest notes MusicXML names keep their own type', () => {
+  const notes = [head(1, 512), head(1, 1024)];
+
+  const text = writeMusicXml(scoreOf({ measures: [{ notes }] }), meterNumbers);
+
+  expect(text).toContain('<type>512th</type>');
+  expect(text).toContain('<type>1024th</type>');
+});
+
 test('a tie across a bar line starts on one note and stops on the next', () => {
   const bars = [{ notes: [head(1, 2, { isTiedToNext: true })] }, { notes: [head(1, 4)] }];
 

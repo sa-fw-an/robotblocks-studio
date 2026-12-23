@@ -23,6 +23,8 @@ const TYPE_NAMES: Record<number, string> = {
   64: '64th',
   128: '128th',
   256: '256th',
+  512: '512th',
+  1024: '1024th',
 };
 const QUARTERS_PER_WHOLE = 4;
 
@@ -41,7 +43,13 @@ function timeModification(tuplet: ScoreTuplet | undefined): string {
   return `<time-modification><actual-notes>${String(tuplet.actual)}</actual-notes><normal-notes>${String(tuplet.normal)}</normal-notes></time-modification>`;
 }
 
-// A slur and the articulations go on a chord's first note only, so a chord gets one of each.
+// A tuplet's ends, a slur and the articulations go on a chord's first note only, so a chord gets one of each.
+function tupletNotations(tuplet: ScoreTuplet | undefined): string[] {
+  const place = tuplet?.place;
+  const start = place === 'first' || place === 'only' ? ['<tuplet type="start"/>'] : [];
+  return place === 'last' || place === 'only' ? [...start, '<tuplet type="stop"/>'] : start;
+}
+
 function markNotations(marks: NoteMarks | undefined): string[] {
   if (marks === undefined) return [];
   const slurType = marks.slur === 'end' ? 'stop' : 'start';
@@ -55,10 +63,7 @@ function markNotations(marks: NoteMarks | undefined): string[] {
 
 function notationsElement(note: WrittenNote, ties: readonly string[], isFirstSound: boolean) {
   const notations = ties.map((type) => `<tied type="${type}"/>`);
-  const place = note.tuplet?.place;
-  if (place === 'first' || place === 'only') notations.push('<tuplet type="start"/>');
-  if (place === 'last' || place === 'only') notations.push('<tuplet type="stop"/>');
-  if (isFirstSound) notations.push(...markNotations(note.marks));
+  if (isFirstSound) notations.push(...tupletNotations(note.tuplet), ...markNotations(note.marks));
   return notations.length === 0 ? '' : `<notations>${notations.join('')}</notations>`;
 }
 
