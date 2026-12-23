@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { STILL_AT } from '../film-times';
 import { cameraAt, exposureAt, fieldOfViewFor, sunAt } from './camera-path';
-import { disposeScene } from './dispose-scene';
 import { updateLogo } from './logo-flight';
 import { makeLogo } from './logo-shape';
 import { makePicture } from './picture';
@@ -81,10 +80,8 @@ function makeStage(host: HTMLElement, words: FilmWords, title: { current?: Title
     }
     picture.draw();
   };
+  // Giving up the canvas's 3D context frees every shape, material and texture on the graphics card at once.
   const dispose = () => {
-    skyLight.dispose();
-    picture.dispose();
-    disposeScene(scene);
     renderer.dispose();
     renderer.forceContextLoss();
     renderer.domElement.remove();
@@ -139,10 +136,7 @@ export function startFilm(host: HTMLElement, words: FilmWords, isStill: boolean)
     ? Promise.resolve()
     : makeTitle(words.titleLines).then((made) => {
         // The film may have stopped while the font loaded.
-        if (isStopped) {
-          disposeScene(made.group);
-          return;
-        }
+        if (isStopped) return;
         title.current = made;
         camera.add(made.group);
         // Build the letters' shaders now, not on the frame they first show.

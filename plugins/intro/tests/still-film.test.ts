@@ -16,10 +16,10 @@ vi.mock('three', async (importOriginal) => ({
   },
 }));
 vi.mock('../film/picture', () => ({
-  makePicture: () => ({ draw: drawPicture, resize: () => undefined, dispose: () => undefined }),
+  makePicture: () => ({ draw: drawPicture, resize: () => undefined }),
 }));
 vi.mock('../film/sky', () => ({
-  makeSkyLight: () => ({ update: () => undefined, dispose: () => undefined }),
+  makeSkyLight: () => ({ update: () => undefined }),
 }));
 vi.mock('../film/world', () => ({ buildWorld: () => ({}) }));
 vi.mock('../film/world-update', () => ({ updateWorld: () => undefined }));
