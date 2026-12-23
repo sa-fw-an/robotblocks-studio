@@ -321,3 +321,25 @@ test('after a reload the tab goes back to its room', async () => {
   expect(shownTo(reloaded)).toMatchObject({ kind: 'in', isLive: true });
   expect(blocksOf(reloaded).blocks.fromAna).toBeDefined();
 });
+
+test('a server found before there is a project to read asks for no room, and breaks nothing', async () => {
+  keepSessionStorage();
+  const ana = await startPerson();
+  const text = readTestFile('projects/logic-tour.json');
+  openProject(ana.base, text);
+  await makeRoom(findRoomState(ana.api), 'Ana');
+  const broken: unknown[] = [];
+  const hear = (reason: unknown) => broken.push(reason);
+  process.on('unhandledRejection', hear);
+  rooms.isFoundAtOnce = true;
+  const reloaded = await startPerson();
+  await settle();
+  expect(shownTo(reloaded)).toEqual({ kind: 'out' });
+
+  openProject(reloaded.base, text);
+  await settle();
+  process.off('unhandledRejection', hear);
+
+  expect(broken).toEqual([]);
+  expect(shownTo(reloaded)).toMatchObject({ kind: 'in', isLive: true });
+});

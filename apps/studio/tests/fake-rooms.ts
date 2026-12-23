@@ -24,14 +24,17 @@ export class FakeRooms {
   // A test sets this to make every call of one route give an error.
   refused: { path: string; error: string } | undefined;
   project = '';
+  // True when the app's connection to the server is open before the plugins start.
+  isFoundAtOnce = false;
   private streams = new Set<FakeStream>();
   private madeMembers = 0;
 
   readonly service: ServerCheckService = {
     checkFeature: () => Promise.resolve({ isOn: true, address: ADDRESS }),
     watchFeature: (_feature, show) => {
-      // As in the app, the server is found only after the base has started.
-      setTimeout(show, 0, { isOn: true, address: ADDRESS });
+      if (this.isFoundAtOnce) show({ isOn: true, address: ADDRESS });
+      // Most often the server is found only after the base has started.
+      else setTimeout(show, 0, { isOn: true, address: ADDRESS });
       return () => undefined;
     },
     whyOff: (reason) => reason,
