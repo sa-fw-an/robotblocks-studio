@@ -96,11 +96,12 @@ export type PartPlace = {
   octavesWrittenAbove: number;
 };
 
-// ABC has no escape for % (it starts a comment), so it becomes the full-width ％.
+// % starts a comment and \ an accented letter. Their full-width twins are safe even where a program skips ABC's escapes.
 /** Text made safe for an ABC field or annotation. */
 export function abcText(text: string): string {
   return text
     .replace(/%/g, '％')
+    .replace(/\\/g, '＼')
     .replace(/"/g, "'")
     .replace(/[\r\n]+/g, ' ');
 }
