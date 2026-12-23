@@ -76,6 +76,8 @@ export async function startVideo(hasSound: boolean, log: string[] = []) {
   const filmings: Filming[] = [];
   const announced: string[] = [];
   const maxTimes: (number | undefined)[] = [];
+  const progress: number[] = [];
+  const canceller = new AbortController();
   const needs = [stageStandIn(filmings, log), ...(hasSound ? [soundStandIn(offlineRenders)] : [])];
   const kernel = await startPlugins({
     catalog: [{ info, load: () => Promise.resolve(contents) }, ...needs],
@@ -100,10 +102,19 @@ export async function startVideo(hasSound: boolean, log: string[] = []) {
       },
       blocksPicture: () => '',
       playerPage: () => Promise.resolve(''),
-      showProgress: () => undefined,
-      signal: new AbortController().signal,
+      showProgress: (share: number) => progress.push(share),
+      signal: canceller.signal,
     };
     return exporter.run(ANY_PROJECT, ctx);
   };
-  return { kernel, offlineRenders, filmings, announced, maxTimes, exportRender };
+  return {
+    kernel,
+    offlineRenders,
+    filmings,
+    announced,
+    maxTimes,
+    progress,
+    canceller,
+    exportRender,
+  };
 }
