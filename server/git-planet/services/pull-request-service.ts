@@ -28,6 +28,28 @@ export const OFFER_FROM = 'Automated PR to update projectData.json from fork ';
 
 /** A fork's changed save, and the caller group of who sends it. */
 type ForkOffer = { forkRepo: string; updatedProjectData: string; caller: string };
+/** The same save as bytes, ready to write. */
+type Offered = { forkRepo: string; save: Buffer };
+
+// Puts the save on its new branch, and asks for it to be taken.
+async function openOffer(host: GitHost, baseRepo: string, branch: string, offer: Offered) {
+  const { save, forkRepo } = offer;
+  const sha = await host.getFileSha(baseRepo, 'projectData.json', branch);
+  await host.putFile(baseRepo, {
+    path: 'projectData.json',
+    message: 'Update projectData.json from fork',
+    base64: save.toString('base64'),
+    branch,
+    sha,
+  });
+  return host.createPull(baseRepo, {
+    title: 'Update projectData.json from fork',
+    head: branch,
+    base: 'main',
+    body: `${OFFER_FROM}${forkRepo}`,
+    bytes: save.length,
+  });
+}
 
 /** Opens a pull request on the project a fork came from, which puts the fork's new save in its projectData.json. */
 export async function createPRFromFork({ forkRepo, updatedProjectData, caller }: ForkOffer) {
@@ -38,20 +60,12 @@ export async function createPRFromFork({ forkRepo, updatedProjectData, caller }:
   return inTurn(`offers to ${baseRepo}`, async () => {
     checkOffer({ baseRepo, caller, bytes: save.length }, await host.listOpenPulls(baseRepo));
     const newBranch = await makeBranchFromMain(host, baseRepo);
-    const sha = await host.getFileSha(baseRepo, 'projectData.json', newBranch);
-    await host.putFile(baseRepo, {
-      path: 'projectData.json',
-      message: 'Update projectData.json from fork',
-      base64: save.toString('base64'),
-      branch: newBranch,
-      sha,
-    });
-    return host.createPull(baseRepo, {
-      title: 'Update projectData.json from fork',
-      head: newBranch,
-      base: 'main',
-      body: `${OFFER_FROM}${forkRepo}`,
-      bytes: save.length,
-    });
+    try {
+      return await openOffer(host, baseRepo, newBranch, { save, forkRepo });
+    } catch (error) {
+      // With no offer to close, nobody could remove the branch.
+      await host.deleteBranch(baseRepo, newBranch);
+      throw error;
+    }
   });
 }

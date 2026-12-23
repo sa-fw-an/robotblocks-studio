@@ -1,11 +1,14 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
+import { httpError } from '../../git-planet/lib/http-error.ts';
 import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { startPlanet } from './planet-server.ts';
 import { signedInAs } from './test-accounts.ts';
 
-useTemporaryLocalGithub();
+const folder = useTemporaryLocalGithub();
 const HALF_MB = 'x'.repeat(500_000);
 
 afterEach(() => {
@@ -89,6 +92,40 @@ test('the owner turns an offer down, and a stranger cannot', async () => {
   expect(await close('ana')).toEqual({ status: 200, body: { success: true } });
   expect(await readOffers(address, mine.repoName)).toEqual([]);
   expect((await close('ana')).status).toBe(404);
+});
+
+// Git keeps each branch as a file of its own.
+function countBranches(repoName: string): number {
+  const heads = join(folder, 'repos', 'local', repoName, 'refs', 'heads');
+  return readdirSync(heads).length;
+}
+
+test.each(['putFile', 'createPull'] as const)(
+  'an offer that fails at %s leaves no branch behind',
+  async (step) => {
+    const { mine, offer } = await startWithRemix(`failing-${step.toLowerCase()}`);
+    vi.spyOn(githubLocal, step).mockRejectedValueOnce(httpError(413, 'project-full'));
+
+    expect(await offer('dHdv')).toBe(413);
+
+    expect(countBranches(mine.repoName)).toBe(1);
+  },
+);
+
+test('an offer whose branch could not be deleted stays open, so closing it can be tried again', async () => {
+  const { address, mine, offer } = await startWithRemix('stuck-song');
+  await offer('dHdv');
+  const close = async () => (await post(address, '/closePR', { ...mine, number: 1 })).status;
+  const { PATH } = process.env;
+
+  vi.stubEnv('PATH', '');
+  const failed = await close();
+  vi.stubEnv('PATH', PATH);
+
+  expect(failed).toBe(500);
+  expect(await readOffers(address, mine.repoName)).toHaveLength(1);
+  expect(await close()).toBe(200);
+  expect(countBranches(mine.repoName)).toBe(1);
 });
 
 test('an offered save of loose parts, from before saves had to be a text, is not opened', async () => {
