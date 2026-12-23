@@ -17,15 +17,14 @@ async function createProject(address: string, repoName: string) {
     projectData: 'b25l',
     thumbnail: asDataUrl(PNG),
   });
-  return { repository: String(fieldOf(body, 'repository')), key: String(fieldOf(body, 'key')) };
+  return { repository: String(fieldOf(body, 'repository')) };
 }
 
 test('commitHistory lists each change, and getProjectDataAtCommit gives the save at an old one', async () => {
   const address = await startPlanet();
-  const { repository, key } = await createProject(address, 'history-song');
+  const { repository } = await createProject(address, 'history-song');
   await send(address, 'PUT', '/edit', {
     repoName: repository,
-    key,
     projectData: 'dHdv',
     commitMessage: 'Second tune',
   });
@@ -69,7 +68,7 @@ test('thumbnail and download give the picture and a zip file', async () => {
   ).toBe('PK');
 });
 
-test('forkHistory copies every commit, plus one with the new owner key', async () => {
+test('forkHistory copies every commit, plus one that says where it came from', async () => {
   const address = await startPlanet();
   const { repository } = await createProject(address, 'old-song');
 
@@ -80,7 +79,7 @@ test('forkHistory copies every commit, plus one with the new owner key', async (
   expect(status).toBe(200);
   expect(fieldOf(body, 'projectData')).toBe('b25l');
   const messages = listOf(commits).map((commit) => fieldOf(fieldOf(commit, 'commit'), 'message'));
-  expect(messages[0]).toBe('Update metaData.json with new hashedKey');
+  expect(messages[0]).toBe('Update metaData.json for the new copy');
   expect(messages).toContain('Add projectData.json');
 });
 
@@ -91,7 +90,6 @@ test('a fork can send its changed save back as a pull request, which openPR list
 
   const { status, body } = await send(address, 'POST', '/create-pr', {
     forkRepo: String(fieldOf(fork, 'repoName')),
-    key: String(fieldOf(fork, 'key')),
     updatedProjectData: 'bmV3',
   });
   const { body: pulls } = await send(address, 'GET', `/openPR?repo=${repository}`);
@@ -103,11 +101,10 @@ test('a fork can send its changed save back as a pull request, which openPR list
 
 test('createBranch makes a branch from main', async () => {
   const address = await startPlanet();
-  const { repository, key } = await createProject(address, 'branch-song');
+  const { repository } = await createProject(address, 'branch-song');
 
   const { status, body } = await send(address, 'POST', '/createBranch', {
     repoName: repository,
-    key,
     branchName: 'idea',
   });
 

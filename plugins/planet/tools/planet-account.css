@@ -1,0 +1,208 @@
+/* The account place and its dialogs: signing in, the recovery code, and who made a project.
+   Colours come only from the theme's CSS variables. */
+
+.planet-account-button span {
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The box keeps its full width, and the eye sits inside its end. */
+.planet-password {
+  position: relative;
+}
+
+.planet-field .planet-password input {
+  padding-inline-end: 2.75rem;
+}
+
+.planet-password .rbs-icon-button {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0.125rem;
+  margin-block: auto;
+}
+
+/* The tip ends where the button does: past the dialog's edge it would make the dialog scroll sideways. */
+.planet-password .rbs-icon-button[data-tip]::after {
+  inset-inline-end: 0;
+  transform-origin: var(--rbs-tip-end-origin);
+}
+
+.planet-form .planet-hint {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.planet-form .planet-tabs {
+  justify-self: start;
+  gap: 0.375rem;
+}
+
+.planet-form-status:empty {
+  display: none;
+}
+
+.planet-problem {
+  color: var(--ui-error);
+}
+
+/* A button that reads as a link, inside a line of words. */
+.planet-link {
+  justify-self: start;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--ui-accent);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.planet-link:focus-visible {
+  outline: var(--rbs-focus-outline);
+  outline-offset: 2px;
+}
+
+/* A dialog draws every button with an edge and a margin; these line up with the boxes instead. */
+.rbs-dialog .planet-form .planet-link {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ui-accent);
+}
+
+.rbs-dialog .planet-form :is(.planet-tabs button, .planet-code-buttons button) {
+  margin: 0;
+}
+
+/* A code is read and typed one letter at a time, left to right in every language. */
+.planet-code {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+  color: var(--ui-text);
+  font-family: ui-monospace, monospace;
+  font-size: var(--rbs-text-md);
+  text-align: center;
+  direction: ltr;
+}
+
+.planet-code:focus-visible {
+  outline: var(--rbs-focus-outline);
+}
+
+.planet-code-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.planet-account-name {
+  margin: 0 0 0.75rem;
+  color: var(--ui-text);
+  overflow-wrap: anywhere;
+}
+
+.planet-account-rows {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.rbs-dialog .planet-account-rows button {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  text-align: start;
+}
+
+.planet-account-rows button .rbs-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--ui-muted);
+}
+
+.rbs-dialog .planet-account-rows button.is-danger,
+.planet-account-rows button.is-danger .rbs-icon {
+  color: var(--ui-error);
+}
+
+.planet-signed-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  background: var(--rbs-surface-sunken);
+}
+
+/* A shared card opens where it is pressed: its button's area covers the card, and the maker's sits on top. */
+.planet-card.is-shared {
+  position: relative;
+  box-sizing: border-box;
+}
+
+.planet-card-open {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.planet-card-open::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.planet-card-open:focus-visible {
+  outline: none;
+}
+
+.planet-card.is-shared:has(.planet-card-open:focus-visible) {
+  outline: var(--rbs-focus-outline);
+  outline-offset: 2px;
+}
+
+.planet-card-open .planet-card-body {
+  padding-block-end: 0.125rem;
+}
+
+.planet-card-foot {
+  display: grid;
+  justify-items: start;
+  gap: 0.125rem;
+  padding: 0 0.75rem 0.75rem;
+}
+
+.planet-card-foot .planet-link {
+  position: relative;
+  z-index: 1;
+}
+
+@media (pointer: coarse) {
+  .planet-link,
+  .rbs-dialog .planet-form .planet-link {
+    min-height: 2rem;
+  }
+}
+
+/* On a phone the icon alone opens the account, so Back stays on the same row. */
+@media (max-width: 480px) {
+  .planet-account-button[aria-label] span {
+    display: none;
+  }
+}

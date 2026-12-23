@@ -119,7 +119,11 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **ping** | The small message the server sends on the connection every 25 seconds, so the app knows it is still there. | heartbeat, keep-alive |
 | **Planet** | The server feature for sharing projects: each project is a repo with its history. Track, save moments, travel back, share, find, like and remix. | gallery, community |
 | **repo** | One project on Planet, with its save, picture and every saved version. Its name is the `repoName`. | folder, record |
-| **owner key** | The secret Planet gives back when you track a project or remix one. Only it can save, share or hide that project. This browser keeps it. | password, token |
+| **account** | A username and a password for Planet. You need one to track, share or change a project, never to look. It has no email and no real name. | profile, user |
+| **maker** | The account a project on Planet belongs to, shown as "by" and its username. The maker's page lists what they shared. | author, creator |
+| **recovery code** | 24 random letters you get once, when you make an account. It gives you a new password if you forget the old one. | backup key |
+| **session** | Being signed in on one browser. It ends when you sign out, or after 30 days without use. The browser keeps its token. | login |
+| **owner key** | The secret a project got before accounts. Whoever signs in with it in their browser claims the project, and the key stops working. | password, token |
 | **version** | One saved state of a project on Planet, a commit with a short message. The window calls it a *saved moment*; **Save this moment** adds one. | revision |
 | **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Replace** ends it. **Track my project** makes the repo, hidden until you share it. | synced |
 | **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Hide** takes it out of the lists; its link still opens it. | publish (the server's word) |
@@ -127,7 +131,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **draft** | A new project or version saved while offline. It waits in this browser and goes to Planet when the browser is back online. | queue item |
 | **branch** | A second line of versions in a project, started from its newest one. | |
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take or turn down: a pull request. | |
-| **remix** | A copy of someone's project on Planet that is yours: a fork, with a new owner key, that says where it came from. | |
+| **remix** | A copy of someone's project on Planet that is yours: a fork that says where it came from. | |
 | **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has four modes: the **Helper** (hints, and making or changing a project), the **Builder** (does what you say in the project and the app at once), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
 | **room** | One project that several people edit together through the server. The window calls it a *Live room*. It lives in the server's memory only, and people join it with its code. | session, channel |
 | **member** | One person in a room, with a public id and a secret key. The window says *people*. | user, client |

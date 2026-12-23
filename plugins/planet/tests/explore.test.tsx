@@ -10,6 +10,7 @@ import {
   showPlanet,
   storeMemory,
   storedMemory,
+  SIGNED_IN,
   TRACKED,
 } from './show-planet';
 
@@ -28,7 +29,8 @@ test('Explore shows each shared project as a card with its maker and likes', asy
   fakeServer(LIST);
   await showPlanet();
 
-  const card = await screen.findByRole('button', { name: /Rain song/ });
+  await screen.findByRole('button', { name: /Rain song/ });
+  const card = screen.getByRole('listitem');
 
   expect(card.textContent).toContain('by Ana');
   expect(card.textContent).toContain('Likes: 3');
@@ -99,12 +101,12 @@ const REMIXED = {
   ...LIST,
   '/fork': {
     repoName: 'fork-rain',
-    key: 'k2',
     projectData: btoa(encodeURIComponent(JSON.stringify(SAVE_BASE64))),
   },
 };
 
 test('Remix makes a copy that is mine, opens it, and tracks it with credit to the original', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
   const calls = fakeServer(REMIXED);
   const { openProject } = await showPlanet();
 
@@ -115,13 +117,12 @@ test('Remix makes a copy that is mine, opens it, and tracks it with credit to th
   });
   expect(calls.find((call) => call.path === '/fork')?.body).toEqual({
     repositoryName: 'rain-song',
-    creatorName: '',
   });
   expect(storedMemory()).toMatchObject({
     mine: [
       {
         repoName: 'fork-rain',
-        ownerKey: 'k2',
+        account: 'ana',
         project: 'p1',
         remixedFrom: { repoName: 'rain-song', title: 'Rain song' },
       },
@@ -130,6 +131,7 @@ test('Remix makes a copy that is mine, opens it, and tracks it with credit to th
 });
 
 test('a Remix merged into the open project is mine, but does not track that project', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
   fakeServer(REMIXED);
   const { openProject } = await showPlanet({ isMerged: true });
 
@@ -144,7 +146,7 @@ test('a Remix merged into the open project is mine, but does not track that proj
 const OPENABLE = { ...LIST, '/getProjectData': { content: SAVE_BASE64 } };
 
 test("opening someone else's project in place of mine stops tracking it, so no moment goes to my repo", async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer(OPENABLE);
   const { notify } = await showPlanet();
 
@@ -157,7 +159,7 @@ test("opening someone else's project in place of mine stops tracking it, so no m
 });
 
 test("merging someone else's project into mine keeps tracking mine", async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer(OPENABLE);
   const { notify } = await showPlanet({ isMerged: true });
 
@@ -171,7 +173,7 @@ test("merging someone else's project into mine keeps tracking mine", async () =>
 
 test('opening my own project tracks it again, in place of the one that was open', async () => {
   const rain = { ...TRACKED, repoName: 'rain-song', title: 'Rain song', project: null };
-  storeMemory({ mine: [TRACKED, rain] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED, rain] });
   fakeServer(OPENABLE);
   const { notify } = await showPlanet();
 

@@ -1,7 +1,6 @@
 import type { Request, Response } from 'express';
 import { fieldOf } from '../../json.ts';
-import { getDb, textOf } from '../lib/db.ts';
-import { hashKey, isSameText } from '../lib/hash.ts';
+import { getDb } from '../lib/db.ts';
 import { logError } from '../lib/log-error.ts';
 import { readPicture } from '../lib/picture-check.ts';
 import { textField } from '../lib/request-fields.ts';
@@ -47,22 +46,13 @@ function publishRow(repoName: string, body: unknown, hasThumbnail: boolean): voi
 
 /** POST /publish, after verifyOwner: shows a project on Planet, with a new name, description, tags or picture if sent. */
 export async function handlePublishProject(req: Request, res: Response): Promise<void> {
-  const repoName = textField(req.body, 'repoName');
-  const key = textField(req.body, 'key');
-  if (!repoName || !key) {
-    res.status(400).json({ error: repoName ? 'key is required' : 'repoName is required' });
+  // Only the name verifyOwner checked, never one read from the request again.
+  const repoName: unknown = res.locals.repoName;
+  if (typeof repoName !== 'string') {
+    res.status(403).json({ error: 'Project ownership not verified' });
     return;
   }
   try {
-    const row = getDb().prepare('SELECT hashedKey FROM projects WHERE repoName = ?').get(repoName);
-    if (row === undefined) {
-      res.status(404).json({ error: 'Project not found' });
-      return;
-    }
-    if (!isSameText(hashKey(key), textOf(row, 'hashedKey'))) {
-      res.status(403).json({ error: 'Invalid key — permission denied' });
-      return;
-    }
     publishRow(repoName, req.body, await writeThumbnail(repoName, fieldOf(req.body, 'thumbnail')));
     res.status(200).json({ message: 'Project published successfully' });
   } catch (error) {

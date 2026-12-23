@@ -11,7 +11,7 @@ import type { Found } from './use-found';
 import type { Planet } from './use-planet';
 
 /** What Explore asks for as it opens: the newest projects, every tag. */
-export const FIRST_QUERY: ListQuery = { text: '', tag: '', order: 'createdAt', page: 1 };
+export const FIRST_QUERY: ListQuery = { text: '', maker: '', tag: '', order: 'createdAt', page: 1 };
 
 type ExploreProps = {
   planet: Planet;
@@ -23,6 +23,9 @@ type ExploreProps = {
 // A search or a tag may match nothing; with neither, nobody has shared a project yet.
 function NoProjects({ planet, query }: Pick<ExploreProps, 'planet' | 'query'>): ReactNode {
   const find = (key: string) => planet.api.text.find(`find.${key}`);
+  if (query.maker !== '') {
+    return <EmptyState icon="people" title={find('emptyTitle')} text={find('makerEmpty')} />;
+  }
   const isFiltered = query.text.trim() !== '' || query.tag !== '';
   if (isFiltered) {
     return <EmptyState icon="search" title={find('emptyTitle')} text={find('emptyText')} />;
@@ -30,9 +33,9 @@ function NoProjects({ planet, query }: Pick<ExploreProps, 'planet' | 'query'>): 
   return <EmptyState icon="globe" title={find('firstTitle')} text={find('firstText')} />;
 }
 
-type FoundProps = Pick<ExploreProps, 'planet' | 'query' | 'show'> & { found: Found };
+type FoundProps = ExploreProps & { found: Found };
 
-function FoundProjects({ planet, query, found, show }: FoundProps): ReactNode {
+function FoundProjects({ planet, query, search, found, show }: FoundProps): ReactNode {
   if (found.projects.length === 0) {
     if (found.isLoading) return <LoadingCards label={planet.api.text.find('find.loading')} />;
     if (found.problem !== null) {
@@ -50,6 +53,9 @@ function FoundProjects({ planet, query, found, show }: FoundProps): ReactNode {
           show={() => {
             show(project);
           }}
+          showMaker={(maker) => {
+            search({ ...FIRST_QUERY, maker });
+          }}
         />
       ))}
     </ul>
@@ -66,7 +72,7 @@ export function Explore({ planet, query, search, show }: ExploreProps): ReactNod
         <ExploreFilters key={found.tries} planet={planet} query={query} search={search} />
       )}
       {found.isKeptHere && <p className="planet-note">{planet.api.text.find('find.keptHere')}</p>}
-      <FoundProjects planet={planet} query={query} found={found} show={show} />
+      <FoundProjects planet={planet} query={query} search={search} found={found} show={show} />
       {found.hasMore && (
         <button
           type="button"

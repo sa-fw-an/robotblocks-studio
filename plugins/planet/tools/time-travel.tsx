@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
+import { isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { idOf } from './moments';
 import type { Moment } from './moments';
@@ -43,9 +44,7 @@ function MomentNotes(props: {
   const find = (key: string) => planet.api.text.find(`travel.${key}`);
   return (
     <>
-      {loaded.isKeptHere && target.ownerKey !== null && (
-        <p className="planet-note">{find('failed')}</p>
-      )}
+      {loaded.isKeptHere && !isWaiting(target) && <p className="planet-note">{find('failed')}</p>}
       <WaitingNote planet={planet} moments={loaded.moments} />
       {loaded.moments.length === 0 && <p className="planet-quiet">{find('empty')}</p>}
     </>
@@ -106,7 +105,7 @@ export function TimeTravel({ planet, target, ask }: TravelProps): ReactNode {
       )}
       <TravelActions planet={planet} target={target} ask={ask} />
       <MomentList planet={planet} target={target} ask={ask} />
-      {target.ownerKey !== null && <Offers planet={planet} target={target} />}
+      {!isWaiting(target) && <Offers planet={planet} target={target} />}
     </aside>
   );
 }

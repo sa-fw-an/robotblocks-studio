@@ -4,6 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import {
   SAVE_BASE64,
   SAVE_BYTES,
+  SIGNED_IN,
   TRACKED,
   fakeServer,
   showPlanet,
@@ -25,7 +26,7 @@ const OFFER = {
 };
 
 test('changes others offered show under Time travel, each to open', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...HISTORY, '/openPR': [OFFER] });
   const { openProject } = await showPlanet({ shown: 'mine' });
 
@@ -39,7 +40,7 @@ test('changes others offered show under Time travel, each to open', async () => 
 });
 
 test('an offered change can be turned down, and leaves the list', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const answers: Parameters<typeof fakeServer>[0] = { ...HISTORY, '/openPR': [OFFER] };
   const calls = fakeServer(answers);
   await showPlanet({ shown: 'mine' });
@@ -53,13 +54,12 @@ test('an offered change can be turned down, and leaves the list', async () => {
   await within(offers).findByText('No one has offered changes yet.');
   expect(calls.find((call) => call.path === '/closePR')?.body).toEqual({
     repoName: 'my-tune',
-    key: 'secret',
     number: 4,
   });
 });
 
 test('an offer from a remix without a name or a maker has plain words, and says only when', async () => {
-  storeMemory({ mine: [TRACKED] });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const pr = { ...OFFER.pr, created_at: new Date().toISOString() };
   const named = { ...OFFER, pr: { ...pr, number: 5, user: { login: 'ana' } } };
   // A server from before remix titles sends none.
