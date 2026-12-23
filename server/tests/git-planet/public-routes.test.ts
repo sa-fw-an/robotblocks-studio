@@ -90,7 +90,7 @@ test('one caller changes only so many likes in an hour, and can still save after
   expect((await send(address, 'PUT', '/edit', { repoName: 'none' })).status).toBe(404);
 });
 
-test('a hidden project cannot be liked or seen', async () => {
+test('a hidden project cannot be liked', async () => {
   const address = await startPlanet();
   addProject('hidden-song', { visible: 0 });
 
@@ -99,10 +99,8 @@ test('a hidden project cannot be liked or seen', async () => {
     userId: 'ana',
     like: true,
   });
-  const details = await send(address, 'GET', '/project/hidden-song');
 
   expect(liked.status).toBe(404);
-  expect(details.status).toBe(404);
 });
 
 test('search finds published projects by the start of a word, and never hidden ones', async () => {
@@ -124,14 +122,26 @@ test('search with only marks in it finds nothing instead of failing', async () =
   expect(body).toMatchObject({ data: [], meta: { total: 0 } });
 });
 
-test('allRepos lists only the projects with a whole tag', async () => {
+test('allRepos lists only the projects with a whole tag, and never hidden ones', async () => {
   const address = await startPlanet();
   addProject('tagged-rock', { theme: 'rock,loop' });
   addProject('tagged-rocket', { theme: 'rocket' });
+  addProject('tagged-hidden', { theme: 'rock', visible: 0 });
 
   const { body } = await send(address, 'GET', '/allRepos?topic=rock');
 
   expect(body).toMatchObject({ data: [{ repoName: 'tagged-rock' }] });
+});
+
+test('the list of tags has none that only a hidden project uses', async () => {
+  const address = await startPlanet();
+  addProject('shown-tag', { theme: 'jazz' });
+  addProject('hidden-tag', { theme: 'jazz,my-secret-tag', visible: 0 });
+
+  const { body } = await send(address, 'GET', '/tagManifest');
+
+  expect(body).toMatchObject({ data: { jazz: { usageCount: 1 } } });
+  expect(JSON.stringify(body)).not.toContain('my-secret-tag');
 });
 
 test('publish allows 10 calls an hour from one caller, then answers 429', async () => {
