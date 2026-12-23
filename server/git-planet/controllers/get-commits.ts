@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import { getGitHost } from '../lib/choose-git-host.ts';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { readRepoNameQuery } from '../lib/repo-name-query.ts';
 import { sendRead } from '../lib/send-read.ts';
 
@@ -11,7 +11,6 @@ export async function handleGetCommits(req: Request, res: Response): Promise<voi
   try {
     sendRead(res, await getGitHost().listCommits(repoName));
   } catch (error) {
-    logError('handleGetCommits', error);
-    res.status(500).json({ error: 'Failed to fetch commit history' });
+    answerFailure(res, 'handleGetCommits', error, 'Failed to fetch commit history');
   }
 }

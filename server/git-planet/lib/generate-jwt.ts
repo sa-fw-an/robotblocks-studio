@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs';
 import jwt from 'jsonwebtoken';
 import { config } from '../config/git-config.ts';
 
-// GitHub allows an App token at most 10 minutes; the minute back covers a clock that runs a little fast.
+// GitHub takes an App token that ends at most 10 minutes from now. The minute less, and the minute back, cover a
+// clock that runs a little fast.
 const CLOCK_DRIFT_SECONDS = 60;
-const TOKEN_LIFE_SECONDS = 10 * 60;
+const TOKEN_LIFE_SECONDS = 9 * 60;
 
 /** A short token, signed with the GitHub App's private key, that asks GitHub for an installation token. */
 export function generateAppJWT(): string {
