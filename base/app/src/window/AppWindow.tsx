@@ -280,7 +280,7 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const settingsDoor = useSettingsDoor(props.toolStore);
   return (
     <WindowRoot partsRef={partsRef} {...phoneAttributes(isPhone, phone)} {...fileDrop}>
-      <SkipLinks findText={findText} hasStage={hasStage} />
+      <SkipLinks {...props} hasStage={hasStage} choosePhoneView={phone.choose} />
       <PageTitle project={props.project} findText={findText} />
       {props.notices}
       {drawToolbar(props, parts, {

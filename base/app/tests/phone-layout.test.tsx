@@ -53,6 +53,16 @@ test('a tab shows its own area, one at a time', async () => {
   expect(screen.getByRole('tab', { name: 'Stage' }).getAttribute('aria-selected')).toBe('true');
 });
 
+test('Skip to stage opens the Stage tab', async () => {
+  fakePhoneScreen();
+  await showWindow();
+
+  fireEvent.click(screen.getByText('Skip to stage'));
+
+  expect(windowRoot().dataset.phoneView).toBe('stage');
+  expect(document.activeElement?.id).toBe('rbs-stage');
+});
+
 test('the Palettes button opens the drawer over the blocks', async () => {
   fakePhoneScreen();
   await showWindow();
