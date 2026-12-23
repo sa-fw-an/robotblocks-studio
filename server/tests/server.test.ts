@@ -64,6 +64,22 @@ function hangUpMidBody(port: number): Promise<void> {
   });
 }
 
+test('an address that is only slashes is not found, like any other wrong one', async () => {
+  const { port } = await startOnFreePort({}, []);
+
+  // fetch would tidy the address up first.
+  const status = await new Promise((resolve, reject) => {
+    sendRequest({ port, host: '127.0.0.1', path: '//' }, (response) => {
+      response.resume();
+      resolve(response.statusCode);
+    })
+      .on('error', reject)
+      .end();
+  });
+
+  expect(status).toBe(404);
+});
+
 test('GET /health says the server is up, with no features when none is on', async () => {
   const { address } = await startOnFreePort({}, [ECHO]);
 
