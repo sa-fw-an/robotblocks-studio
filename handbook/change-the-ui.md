@@ -350,6 +350,7 @@ Use the theme's CSS variables. Never write a colour value like `#FFAA00` or `rgb
 |---|---|
 | backgrounds | `--ui-bg`, `--ui-panel` |
 | text | `--ui-text`, `--ui-muted`, `--ui-textOnColor` |
+| people who edit together | `--ui-person-0` to `--ui-person-7`, with `--ui-textOnColor` for words on them |
 | lines | `--ui-border`, `--rbs-border-strong` |
 | states | `--ui-accent`, `--ui-focus`, `--ui-error`, `--ui-warning`, `--ui-success` |
 | corners | `--rbs-radius-control`, `--rbs-radius-panel`, `--rbs-radius-badge` |
@@ -379,7 +380,7 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - Every button and input has a name a screen reader can say. Icons alone need an `aria-label` from `text/`.
 - Focus is always visible. Use `--ui-focus`.
 - A text box whose Enter does something spreads `useEnterKeys(onEnter)` from `@rbs/plugin-api` on itself. Then the Enter that finishes a Japanese or Chinese word does not count.
-- Something that changes without a click, like a result, is said out loud with `api.announce('key')`.
+- Something that changes without a click, like a result, is said out loud with `api.announce('key')`. Its words can name values too: `api.announce('key', 'polite', { name })`.
 - Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`.
 - Touch targets are big enough for a finger on a phone.
 
@@ -391,7 +392,8 @@ The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks page
 - `DialogBox` leaves the window behind it working, so Stop still takes a press while a question waits.
 - In the base, Settings and every `WindowDialog` (About, Keyboard shortcuts, My projects, Examples, Guide) block the window behind them: no presses, scrolling, Tab or shortcuts until they close. A new one gets this from `WindowCover` (`base/app/src/window/WindowCover.tsx`).
 - Tool windows never block: people use them beside the blocks.
-- A short notice: `api.notify('key')`.
+- A short notice: `api.notify('key')`. Its words may name values, like `{name}`: give them in `values`.
+- A notice that asks something, with an `action` button: give it `until`, an `AbortSignal`. It then stays until it is closed, answered, or the signal aborts, like when the person who asked has gone.
 
 ## Test it
 

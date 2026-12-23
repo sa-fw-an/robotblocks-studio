@@ -48,6 +48,24 @@ function waitSeconds(seconds: number): void {
   });
 }
 
+test('a toast that waits for an answer stays until its button is pressed', () => {
+  const { notify } = showNotifications();
+  const letIn = vi.fn();
+  const { signal } = new AbortController();
+
+  notify({
+    kind: 'info',
+    words: 'Ben asks',
+    action: { words: 'Let in', act: letIn },
+    until: signal,
+  });
+  waitSeconds(60);
+  fireEvent.click(screen.getByRole('button', { name: 'Let in' }));
+
+  expect(letIn).toHaveBeenCalledOnce();
+  expect(screen.queryByText('Ben asks')).toBeNull();
+});
+
 test('an info toast leaves by itself after 5 seconds', () => {
   const { notify } = showNotifications();
 
@@ -147,4 +165,26 @@ test('a plugin’s api.notify shows its own words in a banner under the toolbar'
   const banner = screen.getByText('Harbour').closest('.rbs-banners');
   const toolbar = screen.getByRole('banner', { name: 'Toolbar' });
   expect(banner?.previousElementSibling).toBe(toolbar);
+});
+
+test("pressing a toast's action closes the toast, and a banner stays for another press", () => {
+  const { notify } = showNotifications();
+  const pressed: string[] = [];
+  notify({
+    kind: 'info',
+    words: 'Ben asks',
+    action: { words: 'Let in', act: () => pressed.push('in') },
+  });
+  notify({
+    kind: 'warning',
+    words: 'Full',
+    action: { words: 'Save', act: () => pressed.push('save') },
+  });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Let in' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  expect(pressed).toEqual(['in', 'save']);
+  expect(screen.queryByText('Ben asks')).toBeNull();
+  expect(screen.queryByText('Full')).not.toBeNull();
 });

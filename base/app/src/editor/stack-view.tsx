@@ -61,7 +61,8 @@ type StackViewProps = {
   slotTarget: SlotTarget | undefined;
 };
 
-function isDrawn(area: Area | undefined, stack: StackLayout, box: BlockBox): boolean {
+/** True when a block's box is in the drawn area. */
+export function isDrawn(area: Area | undefined, stack: StackLayout, box: BlockBox): boolean {
   return area === undefined || overlaps(worldArea(stack, box), area);
 }
 

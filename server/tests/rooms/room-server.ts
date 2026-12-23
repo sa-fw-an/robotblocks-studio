@@ -38,8 +38,10 @@ export async function startRooms(environment: Record<string, string> = {}): Prom
 }
 
 async function readAnswer(response: Response): Promise<Answer> {
-  // Every route answers a JSON object.
-  return { status: response.status, body: (await response.json()) as Record<string, unknown> };
+  const text = await response.text();
+  // Every route answers a JSON object, or nothing with 204.
+  const body = (text === '' ? {} : JSON.parse(text)) as Record<string, unknown>;
+  return { status: response.status, body };
 }
 
 export async function post(url: string, body: unknown, caller = '10.0.0.1'): Promise<Answer> {
@@ -53,6 +55,16 @@ export async function post(url: string, body: unknown, caller = '10.0.0.1'): Pro
 
 export async function get(url: string): Promise<Answer> {
   return readAnswer(await fetch(url));
+}
+
+/** Makes a room only some can join, and gives back its host with their pass. */
+export async function makeClosedRoom(
+  address: string,
+  entry: { access: string; password?: string },
+) {
+  const { body } = await post(address, { name: 'Ada', project: '{}', ...entry });
+  const me: Me = { room: String(body.room), member: String(body.member), key: String(body.key) };
+  return { ...me, pass: String(body.pass) };
 }
 
 /** Makes a room and gives back its first member. */
@@ -89,11 +101,26 @@ export function eventsUrl(address: string, me: Me, after: number): string {
   return `${address}/${me.room}/events?member=${me.member}&key=${me.key}&after=${after}`;
 }
 
-/** Opens a member's event stream. `next` gives the next event, or undefined once the stream has ended. */
-export async function openStream(address: string, me: Me, after = 0) {
+/** Asks to come into a room where the host answers, and gives back who waits. */
+export async function askToJoin(address: string, room: string, name = 'Ben', caller?: string) {
+  const { status, body } = await post(`${address}/${room}/join`, { name }, caller);
+  return { status, body, waiting: String(body.waiting), key: String(body.key) };
+}
+
+export function doorUrl(address: string, room: string, waiter: { waiting: string; key: string }) {
+  return `${address}/${room}/door?waiting=${waiter.waiting}&key=${waiter.key}`;
+}
+
+/** Opens a member's event stream. */
+export function openStream(address: string, me: Me, after = 0) {
+  return openEvents(eventsUrl(address, me, after));
+}
+
+/** Opens an event stream. `next` gives the next event, or undefined once the stream has ended. */
+export async function openEvents(url: string) {
   const hangUp = new AbortController();
   hangUps.push(hangUp);
-  const response = await fetch(eventsUrl(address, me, after), { signal: hangUp.signal });
+  const response = await fetch(url, { signal: hangUp.signal });
   const reader: ReadableStreamDefaultReader<Uint8Array> | undefined = response.body?.getReader();
   if (reader === undefined) throw new Error('The answer has no body');
   const decoder = new TextDecoder();

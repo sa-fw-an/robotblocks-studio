@@ -5,6 +5,7 @@ export type RememberedRoom = Seat & { project: string };
 
 const NAME_KEY = 'rooms.name';
 const ROOM_KEY = 'rooms.room';
+const HIDE_PEOPLE_KEY = 'rooms.hidePeople';
 
 // A browser may refuse storage, like in a private window. Then nothing is remembered, and rooms still work.
 function tryStorage<Value>(use: () => Value): Value | undefined {
@@ -22,6 +23,17 @@ export function readName(): string {
 export function rememberName(name: string): void {
   tryStorage(() => {
     localStorage.setItem(NAME_KEY, name);
+  });
+}
+
+/** Whether this person chose not to see where the others are. */
+export function readIsHidingPeople(): boolean {
+  return tryStorage(() => localStorage.getItem(HIDE_PEOPLE_KEY)) === 'yes';
+}
+
+export function rememberIsHidingPeople(isHiding: boolean): void {
+  tryStorage(() => {
+    localStorage.setItem(HIDE_PEOPLE_KEY, isHiding ? 'yes' : 'no');
   });
 }
 

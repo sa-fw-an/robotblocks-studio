@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { ToolStatusLine } from '@rbs/plugin-api';
+import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolAction } from '@rbs/plugin-api';
-import type { Member } from '../read-answers';
+import { setHidingPeople } from '../draw-people';
+import { leaveRoom } from '../room-actions';
 import { linkToRoom } from '../room-link';
 import type { RoomShown, RoomState } from '../room-state';
+import { AskerList, PeopleList } from './people-lists';
+import { RoomAccess } from './room-access';
 
 type InRoomProps = { state: RoomState; shown: Extract<RoomShown, { kind: 'in' }> };
 
 /** The action that copies the room's link. It says so once it has. */
-export function useCopyLink(api: PluginApi, shown: RoomShown): ToolAction {
-  const link = shown.kind === 'in' ? linkToRoom(shown.room) : '';
+function useCopyLink(api: PluginApi, room: string): ToolAction {
+  const link = linkToRoom(room);
   const [copied, setCopied] = useState('');
   const copy = async () => {
     try {
@@ -47,50 +50,42 @@ function RoomLink({ api, room }: { api: PluginApi; room: string }): ReactNode {
   );
 }
 
-type PersonProps = { state: RoomState; person: Member; isMe: boolean; block: string | undefined };
-
-/** One person, with a button to the block they changed last while it is still in the project. */
-function Person({ state, person, isMe, block }: PersonProps): ReactNode {
-  const { api } = state;
-  const isThere = block !== undefined && api.program.read().blocks[block] !== undefined;
+// Hiding the others' pointers changes only this browser: the others still see everyone.
+function PeopleSwitch({ state }: { state: RoomState }): ReactNode {
   return (
-    <li className="rooms-person">
-      <span className="rooms-name">{person.name}</span>
-      {isMe && <span className="rooms-me">{api.text.find('you')}</span>}
-      {!isMe && isThere && (
-        <button
-          type="button"
-          className="rbs-tool-quiet"
-          aria-label={`${api.text.find('showBlock')}: ${person.name}`}
-          onClick={() => {
-            api.tools.showBlock(block);
-          }}
-        >
-          {api.text.find('showBlock')}
-        </button>
-      )}
-    </li>
+    <label className="rbs-tool-row">
+      <input
+        type="checkbox"
+        role="switch"
+        checked={!state.isHidingPeople}
+        onChange={(event) => {
+          setHidingPeople(state, !event.target.checked);
+        }}
+      />
+      {state.api.text.find('showPeople')}
+    </label>
   );
 }
 
-/** In a room: its link, and who is here. */
+/** In a room: who waits to come in, its link, who is here, and who can join. */
 export function InRoom({ state, shown }: InRoomProps): ReactNode {
   const { api } = state;
+  const copy = useCopyLink(api, shown.room);
+  const leave = () => {
+    leaveRoom(state);
+  };
   return (
     <>
+      <ToolActions
+        main={copy}
+        others={[{ name: 'leave', label: api.text.find('leave'), act: leave }]}
+      />
       <div className="rbs-tool-recipe-body rooms-body">
+        <AskerList state={state} askers={shown.askers} />
         <RoomLink api={api} room={shown.room} />
-        <ul className="rooms-people" aria-label={api.text.find('people')}>
-          {shown.members.map((person) => (
-            <Person
-              key={person.member}
-              state={state}
-              person={person}
-              isMe={person.member === shown.me}
-              block={shown.blocks[person.member]}
-            />
-          ))}
-        </ul>
+        <PeopleList state={state} shown={shown} />
+        <PeopleSwitch state={state} />
+        <RoomAccess state={state} access={shown.access} isHost={shown.host === shown.me} />
       </div>
       <ToolStatusLine
         words={api.text.find(shown.isLive ? 'live' : 'lost')}

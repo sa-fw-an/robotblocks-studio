@@ -25,6 +25,8 @@ export type UiColorName =
 /** A theme: the window colours, the colour of words on blocks, and the colours of each block colour name it lists. */
 export type Theme = {
   ui: Record<UiColorName, string>;
+  // One colour for each person who edits together, 8 in all. Words on them take `textOnColor`.
+  people: string[];
   blockText: string;
   // How much contrast words need in this theme: 4.5 in Light and Dark, 7 in High contrast.
   minimumContrast: number;
@@ -47,6 +49,11 @@ export const lightTheme: Theme = light;
 /** The CSS variable a theme sets for a window colour, like `--ui-bg`. Views use only these. */
 export function uiColorVariable(name: UiColorName): string {
   return `--ui-${name}`;
+}
+
+/** The CSS variable a theme sets for a person's colour, like `--ui-person-0`. */
+export function personColorVariable(color: number): string {
+  return `--ui-person-${color}`;
 }
 
 /** The CSS variables a theme sets for a block colour name, like `--block-logic-flow-fill`. */

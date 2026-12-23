@@ -36,3 +36,17 @@ test("a notification's action button gets its words from the plugin's own text k
   expect(shown[0]?.action?.words).toBe('words for bell.fix');
   expect(pressed).toEqual(['fix']);
 });
+
+test('notify puts its values into the words, and leaves a name with no value as it is', async () => {
+  const shown: WindowNotification[] = [];
+  const base = {
+    ...makeBaseStandIns(),
+    findText: () => '{who} rang {what}',
+    notify: (notification: WindowNotification) => shown.push(notification),
+  };
+  const kernel = await startWithBase([makePlugin('bell')], ['bell'], base);
+
+  kernel.apiFor('bell').notify('rang', { values: { who: 'Ana' } });
+
+  expect(shown[0]?.words).toBe('Ana rang {what}');
+});
