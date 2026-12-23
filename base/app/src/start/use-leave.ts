@@ -1,11 +1,8 @@
 import { useRef, useState } from 'react';
+import { isMotionReduced } from '../motion-reduced';
 
 /** How long a screen takes to ease out, with full motion and with reduced motion: the same times as its CSS. */
 type LeaveTimes = { full: number; reduced: number };
-
-function isMotionReduced(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
 
 /** A start screen eases out before it goes: `leaveThen` marks it leaving, then acts once the motion has played. It acts once only. */
 export function useLeave(times: LeaveTimes) {
