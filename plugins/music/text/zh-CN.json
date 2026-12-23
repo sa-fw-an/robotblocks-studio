@@ -544,6 +544,11 @@
     },
     "help": "设置所有声音的音量，从 0（无声）到 100（最响）。"
   },
+  "change-master-volume": {
+    "label": "改变主音量",
+    "slots": { "by": "增加" },
+    "help": "把这个数加到主音量上，主音量始终在 0 到 100 之间。用负数就是减去。"
+  },
   "multiply-note-value": {
     "label": "音符时值乘以",
     "slots": {

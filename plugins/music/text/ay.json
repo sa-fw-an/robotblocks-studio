@@ -522,6 +522,11 @@
     },
     "help": "Taqi sonidon volumenap uchi, 0 (amukt'ata) ukat 100 (juk'amp ch'amani) ukakama."
   },
+  "change-master-volume": {
+    "label": "jach'a volumen mayjt'ayaña",
+    "slots": { "by": "ukampi" },
+    "help": "Jach'a volumenar aka jakhu yapxati, 0 ukat 100 ukakamakiw. Apsuñatakix mä jakhuqat jakhu apnaqam."
+  },
   "multiply-note-value": {
     "label": "kunka chani miraychaña",
     "slots": {

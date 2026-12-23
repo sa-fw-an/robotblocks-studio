@@ -42,6 +42,7 @@ const CORE_SET = [
   'set-volume',
   'crescendo',
   'set-master-volume',
+  'change-master-volume',
 ];
 
 function readCodeFiles(): string[] {
