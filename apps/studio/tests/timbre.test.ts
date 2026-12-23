@@ -8,7 +8,7 @@ import {
 } from '../../../plugins/timbre/timbre-edits';
 import { catalog } from '../src/catalog';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
-import { makeTestPlugin, openProject, readTestFile } from './test-base';
+import { makeTestPlugin, openProject, quietSoundService, readTestFile } from './test-base';
 
 const PLUGINS = ['logic', 'music', 'tools', 'timbre'];
 const SOL_4_HZ = 392;
@@ -18,21 +18,11 @@ function makeRecordingSound() {
   const registered = new Map<string, InstrumentSource>();
   const notes: NoteBooking[] = [];
   const sound: SoundService = {
+    ...quietSoundService,
     registerInstrument: (name, source) => registered.set(name, source),
     listInstruments: () => [...registered.keys()],
     listTunedInstruments: () => [...registered.keys()],
-    load: () => Promise.resolve({ failed: [] }),
     play: (note) => notes.push(note),
-    hit: () => undefined,
-    setMasterVolume: () => undefined,
-    playNow: () => undefined,
-    hitNow: () => undefined,
-    silence: () => undefined,
-    stopInstrument: () => undefined,
-    holdNow: () => undefined,
-    bendNow: () => undefined,
-    releaseNow: () => undefined,
-    playPreview: () => () => undefined,
   };
   const plugin = makeTestPlugin('sound', [], {
     start(api) {
