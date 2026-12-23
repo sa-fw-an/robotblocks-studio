@@ -1,10 +1,10 @@
-import { useCallback } from 'react';
-import type { PointerEvent } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import type { KeyboardEvent, PointerEvent } from 'react';
 import { isRightToLeft, keyAsLeftToRight } from '../reading-direction';
 import { ARROW_MOVES, ARROW_STEP } from '../window/arrow-steps';
-import type { CardPlace } from '../window/card-place';
-import { measureArea, useCardMoves } from '../window/use-card-moves';
-import type { FitCard, KeyMove, PlaceChange } from '../window/use-card-moves';
+import { measureArea } from '../window/card-place';
+import type { PlaceChange } from '../window/card-place';
+import { followDrag } from '../window/follow-drag';
 import { keepInside } from './tool-place';
 import type { Size, ToolPlace } from './tool-place';
 
@@ -28,46 +28,84 @@ type MoveParts = {
   remember: (place: ToolPlace) => void;
 };
 
+type FitTool = (frame: HTMLElement, place: ToolPlace) => ToolPlace;
+
 // From its first move or resize on, a window keeps the height it has now.
-function withHeight(place: CardPlace, frame: HTMLElement | null): CardPlace {
-  return { ...place, height: place.height ?? frame?.offsetHeight ?? 0 };
+function withHeight(place: ToolPlace, frame: HTMLElement): ToolPlace {
+  return { ...place, height: place.height ?? frame.offsetHeight };
 }
 
 // Alt and arrow keys move the window; Alt, Shift and arrow keys resize it.
-const placeAfterToolKey: KeyMove = (start, event) => {
+function placeAfterKey(start: ToolPlace, event: KeyboardEvent): ToolPlace | undefined {
   const move = ARROW_MOVES[keyAsLeftToRight(event)];
   if (!event.altKey || move === undefined) return undefined;
   const change = event.shiftKey ? resizeWindow : moveWindow;
   return change(start, move.x * ARROW_STEP, move.y * ARROW_STEP);
-};
+}
 
-function useFitTool(smallest: Size): FitCard<ToolPlace> {
+// The same function between draws, because a new one starts watching the workspace again.
+function useFitTool(smallest: Size): FitTool {
   const { width, height } = smallest;
   return useCallback(
-    (frame: HTMLElement, place: CardPlace) =>
-      keepInside(place, measureArea(frame), { width, height }),
+    (frame, place) => keepInside(place, measureArea(frame), { width, height }),
     [width, height],
   );
 }
 
+// When the workspace gets smaller, the window is pushed back inside it; the remembered place stays for later.
+function useKeepInside(
+  { frame, place }: MoveParts,
+  fit: FitTool,
+  setLivePlace: (place: ToolPlace) => void,
+): void {
+  useEffect(() => {
+    const area = frame?.parentElement;
+    if (frame === null || area === null || area === undefined) return;
+    const observer = new ResizeObserver(() => {
+      // A workspace with no size is not laid out yet, so there is nothing to fit inside.
+      if (area.clientWidth === 0) return;
+      setLivePlace(fit(frame, place));
+    });
+    observer.observe(area);
+    return () => {
+      observer.disconnect();
+    };
+  }, [frame, place, fit, setLivePlace]);
+}
+
 /** Moves and resizes a floating tool window by pointer and by keys, keeping it inside the window. */
 export function useToolMoves(parts: MoveParts) {
-  const moves = useCardMoves({
-    card: parts.frame,
-    place: parts.place,
-    fit: useFitTool(parts.smallest),
-    remember: parts.remember,
-    placeAfterKey: (start, event) => placeAfterToolKey(withHeight(start, parts.frame), event),
-  });
+  const { frame, remember } = parts;
+  const fit = useFitTool(parts.smallest);
+  // Differs from the remembered place during a drag, or while the workspace is too small for it.
+  const [livePlace, setLivePlace] = useState<ToolPlace | undefined>(undefined);
+  useKeepInside(parts, fit, setLivePlace);
+  const shownPlace = livePlace ?? parts.place;
 
-  // Right to left, a place counts from the right edge, so a pointer moving right moves along less.
-  function followPointer(event: PointerEvent<HTMLElement>, change: PlaceChange): void {
-    const sign = isRightToLeft(event.currentTarget) ? -1 : 1;
-    const { height } = withHeight(moves.shownPlace ?? parts.place, parts.frame);
-    moves.followPointer(event, (start, moveX, moveY) =>
-      change({ ...start, height }, sign * moveX, moveY),
-    );
+  function moveByKey(event: KeyboardEvent): void {
+    if (frame === null) return;
+    const next = placeAfterKey(withHeight(shownPlace, frame), event);
+    if (next === undefined) return;
+    event.preventDefault();
+    setLivePlace(undefined);
+    remember(fit(frame, next));
   }
 
-  return { shownPlace: moves.shownPlace ?? parts.place, moveByKey: moves.moveByKey, followPointer };
+  function followPointer(event: PointerEvent<HTMLElement>, change: PlaceChange): void {
+    if (frame === null || event.button !== 0) return;
+    // Right to left, a place counts from the right edge, so a pointer moving right moves along less.
+    const sign = isRightToLeft(event.currentTarget) ? -1 : 1;
+    const start = withHeight(shownPlace, frame);
+    let latest = fit(frame, shownPlace);
+    const move = (moveX: number, moveY: number) => {
+      latest = fit(frame, change(start, sign * moveX, moveY));
+      setLivePlace(latest);
+    };
+    followDrag(event, move, () => {
+      setLivePlace(undefined);
+      remember(latest);
+    });
+  }
+
+  return { shownPlace, moveByKey, followPointer };
 }
