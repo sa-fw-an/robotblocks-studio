@@ -8,7 +8,7 @@
 partOne = {
   \key c \major
   \time 3/4
-  \partial 4
+  \partial 1*1/4
   \tempo 4 = 90
   g4 |
   c'2 e'4 |

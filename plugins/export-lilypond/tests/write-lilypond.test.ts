@@ -102,6 +102,39 @@ test("a whole-bar rest is LilyPond's R, as long as the bar", () => {
   expect(text).toContain('  R1*3/4 |');
 });
 
+const C5 = { step: 'C', alter: 0, octave: 5 };
+
+test('a bar a meter change cuts short says how long it is, so the later bar lines are right', () => {
+  const change = { meter: { beatsPerBar: 3, beatValue: makeFraction(1, 4) } };
+  const measures = [
+    { notes: [quarter([C5]), quarter([C5])], isCutShort: true },
+    { notes: [quarter([C5], { change })] },
+  ];
+
+  const text = writeLilypond(scoreOf({ measures }), meterNumbers);
+
+  expect(text).toContain("  \\partial 1*1/2 c''4 c''4 |\n  \\time 3/4 c''4 |");
+});
+
+test('a pickup of one triplet eighth is a length LilyPond can read', () => {
+  const pickup = makeFraction(1, 12);
+
+  const text = writeLilypond(
+    scoreOf({ pickup, measures: [{ notes: [quarter([C5])] }] }),
+    meterNumbers,
+  );
+
+  expect(text).toContain('  \\partial 1*1/12\n');
+});
+
+test('a pickup a meter change cuts short is written once, as long as it is', () => {
+  const measures = [{ notes: [quarter([C5])], isCutShort: true }];
+
+  const text = writeLilypond(scoreOf({ pickup: makeFraction(1, 2), measures }), meterNumbers);
+
+  expect(text.match(/\\partial \S+/g)).toEqual(['\\partial 1*1/4']);
+});
+
 const SNARE: ScoreDrum = {
   instrument: 'drums.snare',
   name: 'snare drum',

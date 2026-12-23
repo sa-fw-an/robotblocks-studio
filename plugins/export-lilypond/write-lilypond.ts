@@ -1,3 +1,4 @@
+import { addFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type {
   HairpinKind,
@@ -6,6 +7,7 @@ import type {
   Score,
   ScoreChange,
   ScoreKey,
+  ScoreMeasure,
   ScoreMeter,
   ScorePart,
   ScorePitch,
@@ -148,10 +150,16 @@ function noteText(note: WrittenNote, change: string, name: string | undefined): 
   return tuplet.place === 'last' ? `${change}${text} }` : change + text;
 }
 
-// LilyPond wants the pickup's length as a note length, times a count when it isn't one note: 3/8 is `8*3`.
-function partialText(pickup: Fraction): string {
-  const count = pickup.top === 1 ? '' : `*${String(pickup.top)}`;
-  return `\\partial ${String(pickup.bottom)}${count}`;
+// How much of a bar is left to play, as a part of a whole note, since a tuplet's 1/12 is no note length.
+function partialText(length: Fraction): string {
+  return `\\partial 1*${String(length.top)}/${String(length.bottom)}`;
+}
+
+// LilyPond counts beats itself, so a bar a meter change cuts short must say how long it is.
+function cutShortText(measure: ScoreMeasure): string {
+  if (measure.isCutShort !== true) return '';
+  const lengths = measure.notes.map((note) => note.length);
+  return `${partialText(lengths.reduce(addFractions))} `;
 }
 
 function partHead(
@@ -162,7 +170,8 @@ function partHead(
   const head = isDrumPart(part) ? [] : [keyText(part.key)];
   head.push(meterText(part.meter, meterNumbers));
   // After the meter, since LilyPond prefers the meter before a partial.
-  if (part.pickup !== undefined) head.push(partialText(part.pickup));
+  const isPickupCut = part.measures[0]?.isCutShort === true;
+  if (part.pickup !== undefined && !isPickupCut) head.push(partialText(part.pickup));
   if (tempo !== undefined) head.push(tempoText(tempo));
   return head;
 }
@@ -193,7 +202,7 @@ function partMusic(
       const change = changeText(note.change, part, meterNumbers);
       return noteText(note, change, names[bar]?.[place]);
     });
-    return `  ${notes.join(' ')} |`;
+    return `  ${cutShortText(measure)}${notes.join(' ')} |`;
   });
   const head = partHead(part, tempo, meterNumbers).map((line) => `  ${line}`);
   const lines = [`${partIdentifier(index)} = ${opening}`, ...head, ...bars, '  \\bar "|."', '}'];

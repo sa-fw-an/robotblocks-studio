@@ -85,8 +85,8 @@ export type WrittenNote = {
   source?: NoteSource;
 };
 
-/** One bar of a part. */
-export type ScoreMeasure = { notes: WrittenNote[] };
+/** One bar of a part. `isCutShort` is only on a bar a meter change ends before it is full. */
+export type ScoreMeasure = { notes: WrittenNote[]; isCutShort?: boolean };
 
 /** A key signature: `fifths` counts sharps (more than 0) or flats (less than 0). */
 export type ScoreKey = { tonic: { step: string; alter: number }; mode: string; fifths: number };
