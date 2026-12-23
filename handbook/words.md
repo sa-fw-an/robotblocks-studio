@@ -121,10 +121,10 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **branch** | A second line of versions in a project, started from its newest one. | |
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork, with a new owner key, that says where it came from. | |
-| **live room** | A project several people edit at the same time, through the server's `rooms` feature. The window says *Live room*, or *the room*. | session, meeting |
-| **member** | One person in a live room. The window says *people*. | user, client |
-| **snapshot** | Only in live rooms: the whole project after a numbered step, kept by the server for people who join later. A copy a person keeps is a **save point**. | |
 | **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has three modes: the **Helper** (hints, and making or changing a project), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
+| **room** | One project that several people edit together through the server. The window calls it a *Live room*. It lives in the server's memory only, and people join it with its code. | session, channel |
+| **member** | One person in a room, with a public id and a secret key. The window says *people*. | user, client |
+| **room snapshot** | The whole project of a room as it was after one step, sent by a member, so a new member needs only the steps after it. | save point (that one is kept in the browser) |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
 | **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
 | **mentor** | The AI that talks with the learner in Ask's Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |
