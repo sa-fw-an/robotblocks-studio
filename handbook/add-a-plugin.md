@@ -20,7 +20,6 @@ plugins/wiggle/
   text/en.json       the English words
   text/*.json        one words file for each other language
   tests/
-    label.test.ts    checks the label
     loads.test.ts    checks the plugin starts and stops cleanly
 ```
 
@@ -127,8 +126,10 @@ Every word a user sees lives in `text/`. Edit `text/en.json`:
 ## 7. Test it
 
 ```sh
-pnpm vitest run plugins/wiggle
+pnpm vitest run plugins/wiggle apps/studio/tests/plugin-
 ```
+
+The tests named `plugin-…` in `apps/studio/tests/` check every plugin, yours too, like the label in `plugin-labels.test.ts`.
 
 Then add a test that runs your block in the real app. See [testing.md](testing.md#run-a-block-in-the-real-app).
 
