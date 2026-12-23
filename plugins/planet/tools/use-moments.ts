@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { listDrafts } from '../draft-sync';
 import { changeMine, isWaiting, RECENT_VERSIONS } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import type { Version } from '../read-versions';
@@ -39,7 +40,7 @@ export function useMoments(planet: Planet, target: MyProject): LoadedMoments {
     if (planet.isBusy) return;
     let isShown = true;
     const load = async () => {
-      const drafts = await (await planet.state.openDrafts()).list();
+      const drafts = await listDrafts(planet.state);
       const { versions, isKeptHere } = await loadVersions(planet, target);
       const own = drafts.filter((draft) => draft.repoName === target.repoName);
       if (isShown) setLoaded({ kind: 'loaded', moments: listMoments(versions, own), isKeptHere });

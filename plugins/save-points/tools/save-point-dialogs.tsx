@@ -51,7 +51,7 @@ export function DeleteDialog({ api, name, done, cancel }: DeleteDialogProps): Re
       cancel={{ words: api.text.find('cancel'), press: cancel }}
       isDestructive
     >
-      <p>{api.text.find('deleteQuestion').replace('{name}', name)}</p>
+      <p>{api.text.find('deleteQuestion').replace('{name}', () => name)}</p>
     </DialogBox>
   );
 }

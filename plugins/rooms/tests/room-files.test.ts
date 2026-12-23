@@ -1,6 +1,8 @@
 import { makeBaseStandIns } from '@rbs/kernel';
-import { expect, test } from 'vitest';
+import type { Project, SharedProject } from '@rbs/plugin-api';
+import { expect, test, vi } from 'vitest';
 import type { ServerRequest } from '../../server-check/services';
+import { makeRoom } from '../room-actions';
 import { sendFiles } from '../room-files';
 import { findRoomState } from '../room-state';
 import { startRooms } from './start-rooms';
@@ -31,4 +33,53 @@ test('a file that is too big does not stop the files after it', async () => {
 
   expect(await sendFiles(state, seat, files)).toBe('too-big');
   expect(sent).toEqual(['a', 'big', 'c']);
+});
+
+const PROJECT: Project = {
+  format: 1,
+  id: 'p1',
+  title: '',
+  created: '',
+  modified: '',
+  app: '',
+  plugins: [],
+  settings: {},
+  pluginData: {},
+  assets: files,
+  stacks: [],
+  blocks: {},
+};
+
+// Already over, so the room closes again once the files went.
+const ENDED_SHARING: SharedProject = {
+  seq: () => 0,
+  waiting: () => [],
+  receive: () => ({ dropped: 0 }),
+  dropFirstWaiting: () => ({ dropped: 0 }),
+  isOn: () => false,
+  agreedText: () => '',
+  stop: () => undefined,
+};
+
+test('a file lost to a broken connection is not called too big', async () => {
+  const { assets, sharing } = makeBaseStandIns();
+  const notify = vi.fn();
+  const kernel = await startRooms(undefined, {
+    assets: { ...assets, read: () => Promise.resolve(new Uint8Array(1)) },
+    sharing: { ...sharing, start: () => ENDED_SHARING },
+    program: { read: () => PROJECT, apply: vi.fn(), findSlotValues: () => [] },
+    notify,
+  });
+  const state = findRoomState(kernel.apiFor('rooms'));
+  const place = { room: 'r', member: 'm', key: 'k', pass: 'p' };
+  state.server.call = (path) =>
+    Promise.resolve(
+      path.endsWith('/assets') ? { isOk: false, error: 'no-answer' } : { isOk: true, value: place },
+    );
+
+  await makeRoom(state, 'Ana');
+
+  expect(notify).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({ words: 'The server does not answer. Try again.' }),
+  );
 });

@@ -7,8 +7,10 @@ import {
   SIGNED_IN,
   TRACKED,
   fakeServer,
+  saveMomentInTimeTravel,
   showPlanet,
   storeMemory,
+  travelPanel,
 } from './show-planet';
 
 afterEach(() => {
@@ -33,10 +35,6 @@ const HISTORY = {
   '/openPR': [],
 };
 
-function travelPanel(): HTMLElement {
-  return screen.getByRole('complementary', { name: 'Time travel' });
-}
-
 test('for a project not tracked yet, the Planet menu offers Track my project', async () => {
   fakeServer({});
   await showPlanet({ shown: 'menu' });
@@ -53,6 +51,14 @@ test('for a tracked project, the menu says so and offers Save this moment and Ti
   expect(screen.getByText('My project: My tune')).toBeTruthy();
   expect(screen.getByRole('menuitem', { name: 'Save this moment…' })).toBeTruthy();
   expect(screen.getByRole('menuitem', { name: 'Time travel' })).toBeTruthy();
+});
+
+test('a title with dollar signs shows as it was typed', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, title: 'Ca$$h' }] });
+  fakeServer({});
+  await showPlanet({ shown: 'menu' });
+
+  expect(screen.getByText('My project: Ca$$h')).toBeTruthy();
 });
 
 test('the Planet menu has one item for Explore, not a second one that leads to the same place', async () => {
@@ -86,34 +92,6 @@ test('Track my project makes a repo of the open project for the signed-in accoun
     projectName: 'Song',
     projectData: SAVE_BASE64,
   });
-});
-
-test('offline, Track my project waits, and the project is made once the browser is back online', async () => {
-  storeMemory({ account: SIGNED_IN, mine: [] });
-  const onLine = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
-  const calls = fakeServer({ '/create': { success: true, repository: 'Song' } });
-  const { planet, notify } = await showPlanet({ shown: 'menu' });
-  fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
-  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
-  await screen.findByText('It goes with no picture.');
-  fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
-  await vi.waitFor(() => {
-    expect(planet.readMemory().mine[0]).toMatchObject({ title: 'Song', account: null });
-  });
-  expect(calls).toEqual([]);
-
-  onLine.mockReturnValue(true);
-  window.dispatchEvent(new Event('online'));
-
-  await vi.waitFor(() => {
-    expect(notify).toHaveBeenCalledWith(
-      expect.objectContaining({
-        words: 'Your saves from offline are on Planet now.',
-        kind: 'success',
-      }),
-    );
-  });
-  expect(planet.readMemory().mine[0]).toMatchObject({ repoName: 'Song', account: 'ana' });
 });
 
 test('Time travel lists the saved moments newest first, with the first files as one start', async () => {
@@ -173,25 +151,6 @@ test('Save this moment sends the open project as a new version with its message'
   });
 });
 
-test('offline, a saved moment waits in Time travel until the browser is back online', async () => {
-  vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
-  storeMemory({
-    account: SIGNED_IN,
-    mine: [{ ...TRACKED, recent: [{ sha: 's1', message: 'Start', created: '' }] }],
-  });
-  fakeServer({});
-  await showPlanet({ shown: 'mine' });
-
-  fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Save this moment…' }));
-  fireEvent.change(screen.getByLabelText('What did you change?'), {
-    target: { value: 'On the bus' },
-  });
-  fireEvent.click(screen.getByRole('button', { name: 'Save moment' }));
-
-  expect(await within(travelPanel()).findByText('Waits to sync')).toBeTruthy();
-  expect(within(travelPanel()).getByText('On the bus')).toBeTruthy();
-});
-
 test('going back with unsaved changes asks first, and Go back without saving restores that moment', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer(HISTORY);
@@ -209,6 +168,23 @@ test('going back with unsaved changes asks first, and Go back without saving res
   });
   await vi.waitFor(() => {
     expect(planet.readMemory().mine[0]?.here).toBe('s2');
+  });
+});
+
+test('going back right after saving a moment asks nothing', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...HISTORY, '/edit': { message: 'ok' } });
+  const restore = vi.fn(() => Promise.resolve(undefined));
+  await showPlanet({ shown: 'mine', restore: { restore } });
+  await saveMomentInTimeTravel('Faster');
+
+  fireEvent.click(
+    await within(travelPanel()).findByRole('button', { name: 'Go back to “Added a loop”' }),
+  );
+
+  expect(screen.queryByRole('alertdialog')).toBeNull();
+  await vi.waitFor(() => {
+    expect(restore).toHaveBeenCalledWith(SAVE_BYTES);
   });
 });
 

@@ -151,6 +151,26 @@ test('one huge edit does not take the next one with it', async () => {
   expect(blocksOf(ana)).toEqual(blocksOf(ben));
 });
 
+test('an edit made while a room is joined again waits, and does not join a second time', async () => {
+  const ana = await startAna(rooms);
+  const service = { ...rooms.service };
+  rooms.service.call = async (path, request) => {
+    if (path.endsWith('/join')) await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
+    return service.call(path, request);
+  };
+  // The server no longer knows Ana's place.
+  rooms.members = [];
+  addPrint(ana, 'first');
+  await settle();
+
+  addPrint(ana, 'second');
+  await vi.advanceTimersByTimeAsync(2 * RETRY_MS);
+
+  expect(rooms.calls.filter((route) => route === 'join')).toHaveLength(1);
+  expect(Object.keys(blocksOf(ana).blocks)).toEqual(expect.arrayContaining(['first', 'second']));
+  expect(rooms.steps).toHaveLength(2);
+});
+
 test('sending that keeps failing is tried less and less often', async () => {
   const [ana] = await startTwo(rooms);
   rooms.refused = { path: 'steps', error: 'too-many' };

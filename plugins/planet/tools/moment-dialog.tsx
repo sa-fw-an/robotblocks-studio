@@ -34,7 +34,7 @@ export function MomentDialog(props: MomentDialogProps): ReactNode {
       cancel={{ words: find('cancel'), press: cancel }}
     >
       <div className="planet-form">
-        <p className="planet-quiet">{find('intro').replace('{title}', projectTitle)}</p>
+        <p className="planet-quiet">{find('intro').replace('{title}', () => projectTitle)}</p>
         <TextBox
           label={find('message')}
           value={message}

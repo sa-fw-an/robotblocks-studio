@@ -26,7 +26,7 @@ type RowProps = {
   target: MyProject;
   moment: Moment;
   place: RowPlace;
-  // Go back and Undo my changes ask first, in a dialog.
+  // Undo my changes asks first, in a dialog, and so does Go back when there are unsaved changes.
   ask: (dialog: Dialog) => void;
 };
 
@@ -44,7 +44,7 @@ function rowActions(props: RowProps): Action[] {
   const open: Action = {
     words: find('open'),
     look: 'is-small is-quiet',
-    label: find('openLabel').replace('{message}', words),
+    label: find('openLabel').replace('{message}', () => words),
     act: () => {
       planet.openMoment(target, moment);
     },
@@ -64,9 +64,11 @@ function rowActions(props: RowProps): Action[] {
     words: find('goBack'),
     look: 'is-small is-soft',
     icon: 'undo',
-    label: find('goBackLabel').replace('{message}', words),
+    label: find('goBackLabel').replace('{message}', () => words),
     act: () => {
-      props.ask({ kind: 'goBack', target, moment });
+      const hasChanges = planet.state.hasUnsavedChanges(planet.api.program.read());
+      if (hasChanges) props.ask({ kind: 'goBack', target, moment });
+      else planet.goBack(target, moment);
     },
   };
   return [goBack, open];
@@ -91,7 +93,7 @@ function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'ta
   const picture = useMomentPicture(planet.parts, target, moment);
   const alt = planet.api.text
     .find('travel.pictureAlt')
-    .replace('{message}', wordsOf(planet, moment));
+    .replace('{message}', () => wordsOf(planet, moment));
   return (
     <ProjectPicture src={picture} alt={alt}>
       <NoBlocks />

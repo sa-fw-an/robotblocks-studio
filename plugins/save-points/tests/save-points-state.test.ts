@@ -137,7 +137,7 @@ test('Replace keeps a save point of the old project first, named after the proje
   const { kernel } = await startSavePoints();
   const [keep] = listReplaceKeepers(kernel.registry);
 
-  await keep?.({ title: 'Swim' });
+  await keep?.({ title: 'Ca$$h' });
 
-  expect(await namesStoredFor('p1')).toEqual(['Before Swim']);
+  expect(await namesStoredFor('p1')).toEqual(['Before Ca$$h']);
 });

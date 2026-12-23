@@ -17,29 +17,11 @@ function findEnglish(fullKey: string): string {
   return typeof found === 'string' ? found : fullKey;
 }
 
-/** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. */
-export function startRooms(
-  answer: ServerAnswer = { isOk: false, error: 'no-answer' },
-  base: Partial<BaseParts> = {},
-) {
-  const service: ServerCheckService = {
-    checkFeature: () => Promise.resolve({ isOn: true, address: 'http://rooms.test' }),
-    watchFeature: (_feature, show) => {
-      show({ isOn: true, address: 'http://rooms.test' });
-      return () => undefined;
-    },
-    whyOff: (reason) => reason,
-    call: () => Promise.resolve(answer),
-  };
-  const serverCheck = {
-    info: {
-      name: 'server-check',
-      version: 1,
-      api: PLUGIN_API_VERSION,
-      title: '',
-      description: '',
-      needs: [],
-    },
+// A plugin's tests may not import another plugin, so this one gives the service in its place.
+function serverCheckStandIn(service: ServerCheckService) {
+  const label = { name: 'server-check', version: 1, api: PLUGIN_API_VERSION, title: '' };
+  return {
+    info: { ...label, description: '', needs: [] },
     load: () =>
       Promise.resolve({
         start: (api: PluginApi) => {
@@ -47,8 +29,29 @@ export function startRooms(
         },
       }),
   };
+}
+
+/** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. `watchers` holds who
+ * listens to the server's connection. */
+export function startRooms(
+  answer: ServerAnswer = { isOk: false, error: 'no-answer' },
+  base: Partial<BaseParts> = {},
+  watchers = new Set<object>(),
+) {
+  const service: ServerCheckService = {
+    checkFeature: () => Promise.resolve({ isOn: true, address: 'http://rooms.test' }),
+    watchFeature: (_feature, show) => {
+      watchers.add(show);
+      show({ isOn: true, address: 'http://rooms.test' });
+      return () => {
+        watchers.delete(show);
+      };
+    },
+    whyOff: (reason) => reason,
+    call: () => Promise.resolve(answer),
+  };
   return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, serverCheck],
+    catalog: [{ info, load: () => Promise.resolve(contents) }, serverCheckStandIn(service)],
     chosen: [info.name],
     base: { ...makeBaseStandIns(), findText: findEnglish, ...base },
     reportError: (error) => {
