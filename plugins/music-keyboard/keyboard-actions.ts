@@ -68,7 +68,8 @@ export function playAction(
     name: 'play',
     label: api.text.find(playback.isPlaying ? 'stop' : 'play'),
     icon: playback.isPlaying ? 'stop' : 'play',
-    isDisabled: !hasNotes,
+    // Notes cleared while they play can still be stopped.
+    isDisabled: !hasNotes && !playback.isPlaying,
     act: playback.togglePlay,
   };
 }
