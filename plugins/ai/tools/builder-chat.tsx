@@ -27,10 +27,10 @@ export function useBuilderChat(api: PluginApi) {
       return askBuilder(api, { messages, stop, onFixing }).catch(() => badAnswer(api));
     });
   };
-  // A wish from another mode. While the Builder works, it waits in the box.
+  // A wish from another mode. While the Builder works, it waits in the box, under what is typed there.
   const sendOn = (text: string) => {
-    if (chat.state.kind === 'thinking') chat.setDraft(text);
-    else send(text);
+    if (chat.state.kind !== 'thinking') send(text);
+    else chat.setDraft(chat.draft === '' ? text : `${chat.draft}\n${text}`);
   };
   return { chat, send, sendOn, isFixing };
 }
