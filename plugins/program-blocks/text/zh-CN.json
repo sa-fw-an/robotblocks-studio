@@ -6,6 +6,7 @@
   },
   "errors": {
     "noBlock": "没有 id 为“{block}”的积木。",
+    "noBlockNamed": "没有 id 或名称为“{block}”的积木。",
     "unknownBlock": "创建积木不认识“{name}”。请用 note、tempo、silence、start，或者积木的完整名称，比如 turtle.forward。",
     "notLoose": "积木“{block}”必须在它自己那一叠的最上面。",
     "insideItself": "一叠积木不能连接到它自己里面。",
@@ -37,7 +38,7 @@
     "slots": {
       "block": "积木"
     },
-    "help": "运行这个 id 的积木，以及它下面的积木。开始积木会启动它自己的那一叠。"
+    "help": "运行这个 id 或名称的积木，以及它下面的积木。名称可以是动作的名称，也可以是积木的名称，比如 forward。开始积木会启动它自己的那一叠。"
   },
   "move-block": {
     "label": "移动积木",

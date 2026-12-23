@@ -6,6 +6,7 @@
   },
   "errors": {
     "noBlock": "No hay ningún bloque con el id '{block}'.",
+    "noBlockNamed": "No hay ningún bloque con el id o el nombre '{block}'.",
     "unknownBlock": "Crear bloque no conoce '{name}'. Usa note, tempo, silence, start o el nombre completo de un bloque, como turtle.forward.",
     "notLoose": "El bloque '{block}' tiene que estar arriba de su propio grupo.",
     "insideItself": "Un grupo de bloques no se puede conectar dentro de sí mismo.",
@@ -26,7 +27,7 @@
   "run-block": {
     "label": "ejecutar bloque",
     "slots": { "block": "bloque" },
-    "help": "Ejecuta el bloque con este id y los bloques de debajo. Un bloque de inicio inicia su propio grupo."
+    "help": "Ejecuta el bloque con este id o nombre y los bloques de debajo. Sirve el nombre de una acción o el de un bloque, como forward. Un bloque de inicio inicia su propio grupo."
   },
   "move-block": {
     "label": "mover bloque",

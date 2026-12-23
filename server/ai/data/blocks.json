@@ -4731,7 +4731,7 @@
       }
     ],
     "mouths": [],
-    "help": "Runs the block with this id, and the blocks below it. A start block starts its own stack."
+    "help": "Runs the block with this id or name, and the blocks below it. A name can be an action's, or a block's, like forward. A start block starts its own stack."
   },
   {
     "name": "rhythm-maker.rhythm-maker",

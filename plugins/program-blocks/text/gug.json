@@ -6,6 +6,7 @@
   },
   "errors": {
     "noBlock": "Ndaipóri bloque id '{block}' reheve.",
+    "noBlockNamed": "Ndaipóri bloque id térã téra '{block}' reheve.",
     "unknownBlock": "Ejapo bloque ndoikuaái '{name}'. Eipuru nota, tempo, kirirĩ, ñepyrũ, térã peteĩ bloque réra henyhẽva ha’eháicha turtle.forward.",
     "notLoose": "Bloque '{block}' oĩva’erã hysýi ru’ãme.",
     "insideItself": "Peteĩ rysýi ndaikatúi ojoaju ijupe ipype.",
@@ -37,7 +38,7 @@
     "slots": {
       "block": "bloque"
     },
-    "help": "Omboguata bloque ko id reheve, ha umi bloque oĩva iguýpe. Peteĩ bloque ñepyrũ omoñepyrũ hysýi."
+    "help": "Omboguata bloque ko id térã téra reheve, ha umi bloque oĩva iguýpe. Pe téra ikatu peteĩ apopy réra térã peteĩ bloque réra, forward-icha. Peteĩ bloque ñepyrũ omoñepyrũ hysýi."
   },
   "move-block": {
     "label": "emongu’e bloque",
