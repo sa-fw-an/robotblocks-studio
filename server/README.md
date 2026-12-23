@@ -11,7 +11,7 @@ cp server/.env.example server/.env   # once; fill in what you need
 pnpm server
 ```
 
-It listens at <http://127.0.0.1:8787>, which only this computer can reach. Check it with:
+It listens at <http://127.0.0.1:8787>, which only this computer can reach. For a server people on the internet can reach, see [run-a-public-server.md](../handbook/run-a-public-server.md). Check it with:
 
 ```sh
 curl http://127.0.0.1:8787/health
@@ -56,6 +56,8 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `json.ts` | Reading a JSON body and sending a JSON answer. Reading one field of it (`fieldOf`), and a text field, trimmed before its length is checked (`readTrimmedText`). |
 | `body-guard.ts` | Refuses a call (503 `busy`) when too many big bodies are being read at once: 50 MB from one caller, 200 MB from all. |
 | `cors.ts` | The headers that let an allowed app page read the answers. |
+| `container/` | The public server's containers: the image, the door, the exit and their settings. |
+| `moderate-planet.ts` | The command that lists reports and deletes a project from Planet. |
 | `features.ts` | The list of every feature. |
 | `caller-group.ts` | The group a caller's address counts in: an IPv6 address by its /64, any other as itself. |
 | `rate-limit.ts` | Counts each caller's calls in a window of time, for routes anyone can call. A caller quiet for a whole window is forgotten. |

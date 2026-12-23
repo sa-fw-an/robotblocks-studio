@@ -1,0 +1,60 @@
+import { createServer, request } from 'node:http';
+import { connect } from 'node:net';
+import type { AddressInfo, Server } from 'node:net';
+import { afterEach, expect, test } from 'vitest';
+import { makeDoor } from '../../container/door.ts';
+import { makeExit, readHosts } from '../../container/exit.ts';
+
+const running: Server[] = [];
+
+afterEach(() => {
+  for (const server of running.splice(0)) server.close();
+});
+
+async function listen(server: Server): Promise<number> {
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  running.push(server);
+  // A server listening on a port gives its address as an AddressInfo, never as a pipe name.
+  return (server.address() as AddressInfo).port;
+}
+
+const startWeb = () => listen(createServer((_request, response) => response.end('hello')));
+
+// Asks the exit for a way to `place`, and gives the status it answers.
+function askFor(port: number, place: string): Promise<number | undefined> {
+  return new Promise((resolve, reject) => {
+    const asking = request({ port, host: '127.0.0.1', method: 'CONNECT', path: place });
+    asking.on('connect', (response, socket) => {
+      socket.destroy();
+      resolve(response.statusCode);
+    });
+    asking.on('error', reject);
+    asking.end();
+  });
+}
+
+test('the door hands a call to the server, and its answer back', async () => {
+  const door = await listen(makeDoor('127.0.0.1', await startWeb()));
+
+  const response = await fetch(`http://127.0.0.1:${door}`);
+
+  expect(await response.text()).toBe('hello');
+});
+
+test('the exit opens a way only to the hosts named, only by https', async () => {
+  const web = await startWeb();
+  const goToWeb = (_port: number, _host: string, done: () => void) =>
+    connect(web, '127.0.0.1', done);
+  const exit = await listen(makeExit(['ai.example.org'], goToWeb as typeof connect));
+
+  expect(await askFor(exit, 'ai.example.org:443')).toBe(200);
+  expect(await askFor(exit, 'ai.example.org:22')).toBe(403);
+  expect(await askFor(exit, 'evil-ai.example.org:443')).toBe(403);
+  expect(await askFor(exit, '192.168.1.1:443')).toBe(403);
+  expect((await fetch(`http://127.0.0.1:${exit}/ai.example.org`)).status).toBe(403);
+});
+
+test('an exit with no hosts named lets nothing out', () => {
+  expect(readHosts('')).toEqual([]);
+  expect(readHosts(' a.test , b.test,')).toEqual(['a.test', 'b.test']);
+});
