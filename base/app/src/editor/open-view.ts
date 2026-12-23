@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ProjectUpdate } from '../project-source';
 import { clamp } from '../window/card-place';
 import { overlaps } from './area';
@@ -90,6 +90,8 @@ function hasAllNewBlocks(editor: BlockEditor, update: ProjectUpdate): boolean {
 
 /** Shows a project from its first stacks, clear of the stage, when it opens and when the workspace first shows. */
 export function useOpenView(editor: BlockEditor): void {
+  // A new language makes a new editor for the same workspace, and the view then stays where it was.
+  const hasShown = useRef(false);
   useEffect(() => {
     let frame = 0;
     // One frame later the window has drawn the project, so the stage is where it will stay.
@@ -97,9 +99,10 @@ export function useOpenView(editor: BlockEditor): void {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         showFromStart(editor);
+        hasShown.current = true;
       });
     }
-    if (findStage(editor) !== undefined) showSoon();
+    if (!hasShown.current && findStage(editor) !== undefined) showSoon();
     const stopListening = editor.source.subscribe((update) => {
       if (hasAllNewBlocks(editor, update)) showSoon();
     });
