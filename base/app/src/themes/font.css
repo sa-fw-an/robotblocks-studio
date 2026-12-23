@@ -1,0 +1,4 @@
+/* The window's font. The splash uses it too, before any code has loaded, so its words never change font. */
+:root {
+  --rbs-font: 'IBM Plex Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+}

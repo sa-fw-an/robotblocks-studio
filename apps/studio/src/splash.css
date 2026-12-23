@@ -1,4 +1,5 @@
 @import '../../../base/app/src/themes/first-paint.css';
+@import '../../../base/app/src/themes/font.css';
 
 /* The logo and name index.html shows at once. The app's first drawing takes the place of all of it. */
 .rbs-splash {
@@ -14,6 +15,7 @@
   font-family: var(--rbs-font);
   font-size: 1.25rem;
   font-weight: 600;
+  -webkit-font-smoothing: antialiased;
 }
 
 .rbs-splash-logo {
