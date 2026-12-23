@@ -6,7 +6,6 @@ import { FLOW_SPECIALS } from './flow-blocks';
 import { INTERVAL_SPECIALS } from './interval-blocks';
 import { MEDIA_SPECIALS } from './media-blocks';
 import { MUSIC_SPECIALS } from './music-specials';
-import { NOTE_COUNTER_SPECIALS } from './note-counters';
 import { connectBlocks, makeBlock } from './program-blocks';
 import { STAGE_SPECIALS } from './stage-blocks';
 import { TOOL_SPECIALS } from './tool-blocks';
@@ -15,7 +14,6 @@ import { TOOL_SPECIALS } from './tool-blocks';
 export const SPECIAL_RULES: Readonly<Record<string, SpecialRule>> = {
   ...FLOW_SPECIALS,
   ...MUSIC_SPECIALS,
-  ...NOTE_COUNTER_SPECIALS,
   ...STAGE_SPECIALS,
   ...MEDIA_SPECIALS,
   ...DATA_SPECIALS,
