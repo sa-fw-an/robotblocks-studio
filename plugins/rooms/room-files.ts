@@ -6,8 +6,8 @@ import { callRooms } from './room-calls';
 
 type FileParts = { api: PluginApi; server: ServerCheckService };
 
-// With these answers the next file may still go: it can be smaller.
-const NO_SPACE_ERRORS = ['too-big', 'server-full'];
+/** With these answers the next file may still go: it can be smaller. */
+export const NO_SPACE_ERRORS = ['too-big', 'server-full'];
 
 /** Sends the pictures and sounds the others need. Gives the server's error when one could not be sent. */
 export async function sendFiles(
