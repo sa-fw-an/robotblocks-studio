@@ -915,7 +915,7 @@
     "slots": {
       "interval": "Intervall"
     },
-    "help": "Verdoppelt die Größe eines Intervalls."
+    "help": "Macht ein benanntes übermäßiges Intervall doppelt übermäßig, einen Halbton größer, und ein vermindertes doppelt vermindert, einen Halbton kleiner. Verdoppelt jedes andere Intervall und jede Zahl."
   },
   "set-temperament": {
     "label": "Setze Temperament",

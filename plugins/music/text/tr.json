@@ -915,7 +915,7 @@
     "slots": {
       "interval": "aralık"
     },
-    "help": "Bir aralığın büyüklüğünü iki katına çıkarır."
+    "help": "Adı olan artık bir aralığı çift artık yapar, yarım ton genişletir; eksik bir aralığı çift eksik yapar, yarım ton daraltır. Başka her aralığı veya sayıyı iki katına çıkarır."
   },
   "set-temperament": {
     "label": "mizaç ayarla",

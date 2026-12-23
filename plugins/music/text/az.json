@@ -915,7 +915,7 @@
     "slots": {
       "interval": "interval"
     },
-    "help": "İntervalın ölçüsünü iki dəfə artırır."
+    "help": "Adı olan artırılmış intervalı ikiqat artırılmış edir, bir yarımton genişləndirir, əskildilmiş intervalı isə ikiqat əskildilmiş edir, bir yarımton daraldır. Başqa hər intervalı və ya ədədi ikiqat artırır."
   },
   "set-temperament": {
     "label": "temperasiyanı təyin et",

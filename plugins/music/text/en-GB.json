@@ -915,7 +915,7 @@
     "slots": {
       "interval": "interval"
     },
-    "help": "Doubles the size of an interval."
+    "help": "Makes an augmented interval name doubly augmented, one semitone wider, and a diminished one doubly diminished, one semitone narrower. Doubles any other interval or number."
   },
   "set-temperament": {
     "label": "set temperament",

@@ -878,7 +878,7 @@
     "slots": {
       "interval": "intervalo"
     },
-    "help": "Huk intervalopa sayayninta iskaychan."
+    "help": "Sutiyuq yapasqa intervalota iskay kuti yapasqaman tukuchin, huk semitonowan aswan hatun, pisiyachisqatataq iskay kuti pisiyachisqaman, huk semitonowan aswan huch’uy. Wakin intervalota yupaytapas iskaychan."
   },
   "set-temperament": {
     "label": "temperamento churay",
