@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
   LIST,
@@ -106,6 +106,18 @@ test('leaving My projects goes back to every page of Explore, not only the last 
   fireEvent.click(screen.getByRole('button', { name: 'Explore' }));
 
   expect(await screen.findByRole('button', { name: /Song 1/ })).toBeTruthy();
+});
+
+test("the browser's Back takes the viewer away with the page under it", async () => {
+  fakeServer(LIST);
+  const { planet } = await showPlanet();
+  await openViewer();
+
+  act(() => {
+    planet.show('nothing');
+  });
+
+  expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
 });
 
 test('the viewer has one way back to the list, All projects, and it closes the viewer', async () => {
