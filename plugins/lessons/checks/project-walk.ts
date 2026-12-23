@@ -1,4 +1,4 @@
-import { exactFraction, isList, pluggedBlockId, readFraction } from '@rbs/plugin-api';
+import { exactFraction, isList, nameKey, pluggedBlockId, readFraction } from '@rbs/plugin-api';
 import type { BlockId, Fraction, Project, ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
 
 /** Every block id in the project whose block has one of these names. */
@@ -117,12 +117,12 @@ export function fractionIn(
   return number === undefined ? undefined : exactFraction(number);
 }
 
-/** The name each action block in the project has, with the action's id. */
+/** Each action in the project by its name key, since a call finds its action whatever the capitals and extra spaces. */
 export function actionsByName(project: Project): Map<string, BlockId> {
   const actions = new Map<string, BlockId>();
   for (const id of blocksNamed(project, ['logic.action'])) {
     const name = slotText(project, id, 'name');
-    if (name !== undefined && name !== '') actions.set(name, id);
+    if (name !== undefined && name !== '') actions.set(nameKey(name), id);
   }
   return actions;
 }

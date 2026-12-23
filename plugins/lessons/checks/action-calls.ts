@@ -1,3 +1,4 @@
+import { nameKey } from '@rbs/plugin-api';
 import type { BlockId, Project } from '@rbs/plugin-api';
 import { mouthChain, numberIn, slotText, stackTopsNamed } from './project-walk';
 
@@ -24,7 +25,7 @@ function callsOfRepeat(project: Project, repeatId: BlockId, limit: number): stri
 // Any other block's mouths are walked once, so an action called inside an instrument block still counts.
 function callsOfBlock(project: Project, id: BlockId, limit: number): string[] {
   const block = project.blocks[id];
-  if (block?.name === 'logic.do') return [slotText(project, id, 'name') ?? ''];
+  if (block?.name === 'logic.do') return [nameKey(slotText(project, id, 'name') ?? '')];
   if (block?.name === 'logic.repeat') return callsOfRepeat(project, id, limit);
   return Object.keys(block?.inside ?? {}).flatMap((mouth) =>
     callsInChain(project, mouthChain(project, id, mouth), limit),
