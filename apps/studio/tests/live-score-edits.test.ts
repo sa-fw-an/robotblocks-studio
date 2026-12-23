@@ -168,3 +168,37 @@ test('a tied note moved up a step stays one tied note at the next Play', async (
   expect(notes.map(({ noteValue }) => fractionToText(noteValue))).toEqual(['1/2']);
   expect(heardPitches(keeper)).toEqual(['D 4']);
 });
+
+test('a note added before every note of a Start goes at the end of its mouth', async () => {
+  const { api, keeper } = await playChords();
+
+  addNote(api, keeper, { thread: 1, key: 48, time: -1 });
+
+  const { n2 } = api.program.read().blocks;
+  expect(api.program.read().blocks[n2?.next ?? '']?.name).toBe('music.note');
+});
+
+test('a Start with an empty mouth takes the added note in it', async () => {
+  const { base, api, keeper } = await playChords();
+  openProject(base, JSON.stringify({ ...CHORDS, blocks: { s1: { name: 'logic.start' } } }));
+
+  addNote(api, keeper, { thread: 1, key: 48, time: -1 });
+
+  const { blocks } = api.program.read();
+  expect(blocks[blocks.s1?.inside?.do ?? '']?.name).toBe('music.note');
+});
+
+test('nothing is added below a forever, which no block can follow, and the words say so', async () => {
+  const { base, api, keeper } = await playChords();
+  const blocks = {
+    s1: { name: 'logic.start', inside: { do: 'f1' } },
+    f1: { name: 'logic.forever' },
+  };
+  openProject(base, JSON.stringify({ ...CHORDS, blocks }));
+  const opened = structuredClone(api.program.read().blocks);
+
+  const words = addNote(api, keeper, { thread: 1, key: 48, time: -1 });
+
+  expect(words).toBe(api.text.find('edit.onlyInBlocks'));
+  expect(api.program.read().blocks).toEqual(opened);
+});
