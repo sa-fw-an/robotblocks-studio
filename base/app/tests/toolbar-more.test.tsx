@@ -13,15 +13,18 @@ const ITEM_WIDTH = 50;
 const RUN_WIDTH = 100;
 // What a button's words add at the toolbar's end.
 const WORDS_WIDTH = 30;
-const sizes = { room: 1000 };
-const resizeListeners: (() => void)[] = [];
+const sizes = { room: 1000, title: ITEM_WIDTH };
+const resizeWatchers: FakeResizeObserver[] = [];
 const pressed: string[] = [];
 
 class FakeResizeObserver {
-  constructor(listener: () => void) {
-    resizeListeners.push(listener);
+  watched: Element[] = [];
+  constructor(readonly tell: () => void) {
+    resizeWatchers.push(this);
   }
-  observe(): void {}
+  observe(element: Element): void {
+    this.watched.push(element);
+  }
   disconnect(): void {}
 }
 
@@ -32,6 +35,7 @@ beforeEach(() => {
     if (this.classList.contains('rbs-run')) return RUN_WIDTH;
     if (!this.classList.contains('rbs-space-item')) return 0;
     if (this.childElementCount === 0) return 0;
+    if (this.dataset.rbsTarget === 'base.title') return sizes.title;
     const hasWords = this.closest('.rbs-toolbar[data-words="all"] .rbs-toolbar-end') !== null;
     return hasWords ? ITEM_WIDTH + WORDS_WIDTH : ITEM_WIDTH;
   });
@@ -52,7 +56,8 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
-  resizeListeners.length = 0;
+  resizeWatchers.length = 0;
+  sizes.title = ITEM_WIDTH;
   pressed.length = 0;
 });
 
@@ -97,11 +102,18 @@ async function showToolbar(room: number): Promise<void> {
   await showWindow({ contents });
 }
 
+// Tells the watchers of the element that matches, as the browser does once its size changes.
+function tellResized(selector: string): void {
+  act(() => {
+    for (const watcher of resizeWatchers) {
+      if (watcher.watched.some((element) => element.matches(selector))) watcher.tell();
+    }
+  });
+}
+
 function resizeTo(room: number): void {
   sizes.room = room;
-  act(() => {
-    for (const resized of resizeListeners) resized();
-  });
+  tellResized('.rbs-toolbar');
 }
 
 // A moved piece has no toolbar button, so its item is marked moved and holds only its view.
@@ -134,6 +146,15 @@ test('all the words show only when they fit with room for Pause, then Play’s a
   resizeTo(547);
   expect(toolbar.dataset.words).toBeUndefined();
   expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
+});
+
+test('a title that grows takes the words’ room, without the window changing size', async () => {
+  await showToolbar(728);
+
+  sizes.title = ITEM_WIDTH + 1;
+  tellResized('[data-rbs-target="base.title"]');
+
+  expect(screen.getByRole('banner').dataset.words).toBe('play');
 });
 
 test('at a bigger Text size, Pause needs more room beside the words', async () => {
@@ -234,10 +255,7 @@ test('the base’s own buttons never move into More', async () => {
 test('a wider toolbar brings the moved pieces back and More goes away', async () => {
   await showToolbar(100);
 
-  sizes.room = 1000;
-  act(() => {
-    for (const listener of resizeListeners) listener();
-  });
+  resizeTo(1000);
 
   expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
   expect(isMoved('boat')).toBe(false);

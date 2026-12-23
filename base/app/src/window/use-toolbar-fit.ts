@@ -123,18 +123,22 @@ function isSameList(first: string[], second: string[]): boolean {
 }
 
 /** Which plugin pieces don't fit in the toolbar and move into More. When all fit, it also shows the buttons' words
- * if there is room. It decides again when the toolbar changes size. */
+ * if there is room. It decides again when the toolbar, the title or the run controls change size. */
 export function usePiecesToMove(header: HTMLElement | null, pieces: PlacedPiece[]): string[] {
   const [moved, setMoved] = useState<string[]>([]);
-  const [, setToolbarWidth] = useState(0);
+  const [, setResizeCount] = useState(0);
   const widths = useRef(new Map<string, number>());
-  // A new width draws the toolbar again, and the layout effect below decides again.
+  // A new size draws the toolbar again, and the layout effect below decides again. The title and the run controls
+  // redraw without the toolbar, so they are watched too.
   useEffect(() => {
     if (header === null) return;
     const observer = new ResizeObserver(() => {
-      setToolbarWidth(header.clientWidth);
+      setResizeCount((count) => count + 1);
     });
     observer.observe(header);
+    for (const part of header.querySelectorAll('.rbs-toolbar-start > *, .rbs-run')) {
+      observer.observe(part);
+    }
     return () => {
       observer.disconnect();
     };
