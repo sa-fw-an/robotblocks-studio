@@ -122,3 +122,12 @@ test('Replace the blocks anyway matches stack2 to the second stack the code was 
 
   expect(record.applied[0]?.focus).toEqual(['code1', 'b2']);
 });
+
+test('while editing, the menu has no Load an example, which would throw the typed code away', async () => {
+  await editCode('async function a(mouse) {\n}');
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+
+  expect(screen.getByRole('menuitem', { name: 'Copy code' })).toBeTruthy();
+  expect(screen.queryByRole('menuitem', { name: 'Load an example' })).toBeNull();
+});

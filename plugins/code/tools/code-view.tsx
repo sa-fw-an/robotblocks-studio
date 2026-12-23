@@ -5,7 +5,7 @@ import type { BlockId, PluginApi, ToolAction, ToolProps } from '@rbs/plugin-api'
 import './code.css';
 import { joinCode } from '../write-code';
 import type { CodeLine } from '../write-code';
-import { moreActions, playProject, runActions } from './code-actions';
+import { exampleAction, moreActions, playProject, runActions } from './code-actions';
 import { CodeConsolePanel } from './code-console';
 import { CodeEditor } from './code-editor';
 import { CodeLines } from './code-lines';
@@ -79,15 +79,15 @@ export function CodeView({ api, toolWindow }: ToolProps): ReactNode {
   useRunOutput(api, lineOf, output);
   const run = useRunState(api);
   const code = joinCode(lines);
-  const items = moreActions({ api, code, output, loadExample: setEditFrom });
   if (editFrom !== undefined) {
     const close = () => {
       setEditFrom(undefined);
     };
     const parts = { api, toolWindow, code, tops, output, run, close, lineOf, setRunLines };
-    return <CodeEditor key={editFrom} {...parts} startText={editFrom} loadExample={setEditFrom} />;
+    return <CodeEditor {...parts} startText={editFrom} />;
   }
   const actions = runActions(api, run.status, () => void playProject(api, output));
+  const items = [...moreActions({ api, code, output }), exampleAction(api, setEditFrom)];
   const edit: ToolAction = {
     name: 'edit',
     label: find('edit'),

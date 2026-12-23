@@ -22,7 +22,6 @@ type CodeEditorProps = EditParts & {
   run: RunNow;
   lineOf: LineOf;
   setRunLines: (lines: Map<BlockId, number>) => void;
-  loadExample: (text: string) => void;
 };
 
 type StaleProps = { api: PluginApi; loadNewCode: () => void; replaceAnyway: () => void };
@@ -68,11 +67,7 @@ function editorMore(props: CodeEditorProps, edited: EditedCode, marks: EditorMar
       if (box !== null) marks.breakpoints.toggle(cursorLine(box));
     },
   };
-  return [
-    makeAndPlay,
-    breakpoint,
-    ...moreActions({ api, code: edited.text, output, loadExample: props.loadExample }),
-  ];
+  return [makeAndPlay, breakpoint, ...moreActions({ api, code: edited.text, output })];
 }
 
 type EditorMarks = { breakpoints: Breakpoints; textRef: RefObject<HTMLTextAreaElement | null> };
