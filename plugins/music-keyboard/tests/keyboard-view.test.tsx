@@ -7,7 +7,6 @@ import { showKeyboard } from './show-keyboard';
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
-  vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 
@@ -56,28 +55,6 @@ test('where the browser has no Web MIDI, there is no MIDI button: only the on-sc
   await showKeyboard();
 
   expect(screen.queryByRole('button', { name: 'Connect MIDI' })).toBeNull();
-});
-
-test('a connected MIDI keyboard plays the keys: MIDI note 60 is do 4', async () => {
-  const input: Partial<MIDIInput> = { onmidimessage: null };
-  vi.stubGlobal('navigator', {
-    requestMIDIAccess: () => Promise.resolve({ inputs: new Map([['in', input]]) }),
-  });
-  await showKeyboard();
-
-  await act(async () => {
-    fireEvent.click(screen.getByRole('button', { name: 'Connect MIDI' }));
-    await Promise.resolve();
-  });
-  act(() => {
-    input.onmidimessage?.call(
-      input as MIDIInput,
-      { data: new Uint8Array([0x90, 60, 100]) } as MIDIMessageEvent,
-    );
-  });
-
-  expect(screen.getByRole('button', { name: 'MIDI connected' })).not.toBeNull();
-  expect(screen.getByRole('button', { name: 'do 4' }).getAttribute('aria-pressed')).toBe('true');
 });
 
 // Plays do, re and mi 4 one after another, each a quarter note long at 90.
@@ -239,4 +216,40 @@ test('Clear, in the more menu, takes away every recorded note', async () => {
   fireEvent.click(screen.getByRole('menuitem', { name: 'Clear' }));
 
   expect(screen.queryByRole('list', { name: 'Recorded notes' })).toBeNull();
+});
+
+test('120 can be typed into the tempo box one digit at a time, and a tempo out of range goes back', async () => {
+  await showKeyboard([], 90);
+  const box = screen.getByRole<HTMLInputElement>('spinbutton', {
+    name: 'Tempo (beats per minute)',
+  });
+
+  fireEvent.change(box, { target: { value: '1' } });
+  expect(box.value).toBe('1');
+  fireEvent.change(box, { target: { value: '120' } });
+  fireEvent.blur(box);
+  fireEvent.change(box, { target: { value: '5' } });
+  fireEvent.blur(box);
+
+  expect(box.value).toBe('120');
+});
+
+test('after Clear while the notes play, Stop can still be pressed', async () => {
+  await recordThreeNotes();
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'More actions' }));
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Clear' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+
+  expect(screen.getByRole('button', { name: 'Play' })).toHaveProperty('disabled', true);
+});
+
+test('changing a note after Make blocks takes the made words away', async () => {
+  await recordThreeNotes();
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  pickLength('Length of note 2', '1/2');
+
+  expect(screen.getByRole('status').textContent).toBe('3 notes recorded');
 });

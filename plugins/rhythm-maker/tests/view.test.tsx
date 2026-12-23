@@ -38,11 +38,18 @@ function pieceNames(): (string | null)[] {
     .map((button) => button.getAttribute('aria-label'));
 }
 
+// The number counts when the box is left, as when a person types and moves on.
+function typeParts(value: string): void {
+  const box = screen.getByRole('spinbutton', { name: 'Parts' });
+  fireEvent.change(box, { target: { value } });
+  fireEvent.blur(box);
+}
+
 test('in Split mode a click cuts a piece in 2, or in as many parts as the number box says', async () => {
   await showRhythmMaker();
 
   fireEvent.click(piece('snare, piece 1, 1'));
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Parts' }), { target: { value: '3' } });
+  typeParts('3');
   fireEvent.click(piece('snare, piece 2, 1/2'));
 
   expect(pieceNames()).toEqual([
@@ -51,6 +58,18 @@ test('in Split mode a click cuts a piece in 2, or in as many parts as the number
     'snare, piece 3, 1/6',
     'snare, piece 4, 1/6',
   ]);
+});
+
+test('the Parts box lets 12 be typed one digit at a time, and an empty box goes back', async () => {
+  await showRhythmMaker();
+  const box = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Parts' });
+
+  fireEvent.change(box, { target: { value: '1' } });
+  expect(box.value).toBe('1');
+  typeParts('12');
+  expect(box.value).toBe('12');
+  typeParts('');
+  expect(box.value).toBe('12');
 });
 
 test('the rulers are remembered: closing the window and opening it again brings them back', async () => {
@@ -319,7 +338,7 @@ test('in Resize mode a drag moves the piece’s end in one change, and so do the
 
 test('in Join mode a drag over the pieces joins them, and its click does not join more', async () => {
   await showRhythmMaker();
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Parts' }), { target: { value: '4' } });
+  typeParts('4');
   fireEvent.click(piece('snare, piece 1, 1'));
   fireEvent.click(screen.getByRole('button', { name: 'Join' }));
   layOut([1, 2, 3, 4].map((number) => `snare, piece ${String(number)}, 1/4`));

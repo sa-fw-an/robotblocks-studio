@@ -25,6 +25,8 @@ export type ToolRecord = {
   written: NewBlock[][];
   played: Omit<NoteBooking, 'at'>[];
   keptWork: PlainValue[];
+  /** The edit step kept together with each piece of work, if any. */
+  keptWith: (EditStep | undefined)[];
   keptForTool: PlainValue[];
 };
 
@@ -109,7 +111,11 @@ function fakeWindow(opening: Opening, record: ToolRecord): ToolWindow {
     openedFrom: 'tool1',
     saved: opening.saved,
     savedWork: opening.savedWork,
-    saveWork: (value) => record.keptWork.push(value),
+    saveWork: (value, step) => {
+      record.keptWork.push(value);
+      record.keptWith.push(step);
+      if (step !== undefined) record.applied.push(step);
+    },
     save: (value) => record.keptForTool.push(value),
   };
 }
@@ -187,6 +193,7 @@ export async function showChordBuilder(opening: Opening = {}) {
     written: [],
     played: [],
     keptWork: [],
+    keptWith: [],
     keptForTool: [],
   };
   const kernel = await startTool(opening, record);

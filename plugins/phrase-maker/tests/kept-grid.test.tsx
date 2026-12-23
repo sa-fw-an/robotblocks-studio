@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
-import type { EditStep, PlainValue, ToolWindow } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, ProjectBlock, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { PhraseMakerView } from '../tools/phrase-maker-view';
 import { makeProject, makeToolProject } from './projects';
@@ -36,6 +36,57 @@ test('the marked cells are remembered: closing the window and opening it again b
 
   expect(isMarked('sol 4, note 1')).toBe(true);
   expect(isMarked('sol 4, note 2')).toBe(false);
+});
+
+test('opened from the tools list, an added row and its marks come back when it opens again', async () => {
+  const { kept } = await showPhraseMaker();
+  fireEvent.click(screen.getByRole('button', { name: 'Hertz' }));
+  fireEvent.click(screen.getByRole('button', { name: '392 Hz, note 2' }));
+  cleanup();
+
+  await showPhraseMaker(kept.at(-1));
+
+  expect(isMarked('392 Hz, note 2')).toBe(true);
+});
+
+test('work kept by an older version, without its own rows, still opens with its marks', async () => {
+  const columns = Array.from({ length: 7 }, (_unused, index) => ({
+    value: index < 6 ? '1/4' : '1/2',
+    marked: index === 0 ? [2] : [],
+  }));
+  const older = {
+    setupValues: columns.map((column) => column.value),
+    rows: ['pitch:ti:4', 'pitch:la:4', 'pitch:sol:4', 'pitch:mi:4', 'pitch:re:4', 'drum:snare'],
+    hasLyrics: false,
+    columns,
+  };
+
+  await showPhraseMaker(older);
+
+  expect(isMarked('sol 4, note 1')).toBe(true);
+});
+
+test('a tool whose tool block was deleted keeps its rows and notes when it is drawn again', async () => {
+  const inside: ProjectBlock[] = [
+    { name: 'music.pitch', slots: { pitch: { name: 'do', octave: 5 } } },
+    { name: 'music.rhythm', slots: { count: 2, value: '1/8' } },
+  ];
+  const started = await startPhraseMaker(makeToolProject(inside));
+  const kept: PlainValue[] = [];
+  const toolWindow = (savedWork?: PlainValue): ToolWindow => ({
+    ...makeToolWindowStandIn(),
+    openedFrom: 't1',
+    savedWork,
+    saveWork: (value) => kept.push(value),
+  });
+  render(<PhraseMakerView api={started.api} toolWindow={toolWindow()} />);
+  started.shown.project = makeProject();
+  fireEvent.click(screen.getByRole('button', { name: 'do 5, note 2' }));
+  cleanup();
+
+  render(<PhraseMakerView api={started.api} toolWindow={toolWindow(kept.at(-1))} />);
+
+  expect(isMarked('do 5, note 2')).toBe(true);
 });
 
 // Looking at a tool must not change the project.

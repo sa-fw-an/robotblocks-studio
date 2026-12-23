@@ -107,11 +107,16 @@ function playAction(api: PluginApi, { player }: Temperament): ToolAction {
   };
 }
 
-function makeAction({ api, toolWindow }: ToolProps, { choice, markMade }: Temperament): ToolAction {
+// The block plays the saved steps, so held changes must be applied or cancelled first.
+function makeAction(
+  { api, toolWindow }: ToolProps,
+  { choice, markMade, preview }: Temperament,
+): ToolAction {
   return {
     name: 'makeBlocks',
     label: api.text.find('makeBlocks'),
     icon: 'blocks',
+    isDisabled: preview.held !== undefined,
     act: () => {
       makeTemperamentBlock(api, choice, toolWindow.openedFrom);
       markMade();

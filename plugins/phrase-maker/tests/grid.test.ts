@@ -6,7 +6,6 @@ import {
   canSplit,
   changeRow,
   clearMarks,
-  hasMarks,
   joinWithNext,
   removeColumn,
   removeRow,
@@ -49,8 +48,7 @@ test('several marks in one column make a chord, kept in row order', () => {
 
 test('clear unmarks every cell but keeps the rows and columns', () => {
   const grid = clearMarks(toggleCell(makeGrid(), 0, 1));
-  expect(hasMarks(grid)).toBe(false);
-  expect(grid.columns).toHaveLength(2);
+  expect(grid.columns.map((column) => column.marked)).toEqual([[], []]);
   expect(grid.rows).toHaveLength(3);
 });
 
