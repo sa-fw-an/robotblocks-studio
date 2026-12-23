@@ -23,8 +23,8 @@ const REQUEST: ModelRequest = {
   messages: [{ role: 'user', text: 'Hello' }],
   maxTokens: 100,
 };
-// The caller waits for the answer: a signal that never aborts.
-const CALLER_STAYS = new AbortController().signal;
+// The caller waits for the answer, and nothing is used up yet.
+const CALLER_STAYS = { hungUp: new AbortController().signal, takeCall: () => true };
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -163,12 +163,12 @@ test('the openai style sends reasoning_effort only when it is set', async () => 
   });
 });
 
-test('the openai style sends no answer limit to a model that thinks, so thinking cannot use it up', async () => {
+test('a model that thinks gets a bigger answer limit, so thinking cannot use it up, but never none', async () => {
   const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
 
   await askModel({ ...OPENAI, reasoningEffort: 'medium' }, REQUEST, CALLER_STAYS);
 
-  expect(sentCall(fetchFake).body).not.toHaveProperty('max_tokens');
+  expect(sentCall(fetchFake).body).toMatchObject({ max_tokens: 3000 });
 });
 
 test('a busy model hands the same question to the backup model', async () => {

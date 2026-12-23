@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { learnLinksFor, learnLinksRule } from '../../ai/learn-links.ts';
-import { takeLinks } from '../../ai/take-links.ts';
+import { takeLinks, withoutLinks } from '../../ai/take-links.ts';
 
 test('a question about rhythm is offered two places to play and two to read', () => {
   const links = learnLinksFor('How do I make a drum rhythm?');
@@ -53,3 +53,22 @@ test('a bare checked address is listed by its title', () => {
 
   expect(taken).toEqual({ text: 'Read about it at .', links: offered });
 });
+
+test.each([
+  'https://bad.zone/x',
+  'HTTP://BAD.ZONE',
+  'www.bad.zone',
+  'bad-place.com',
+  'play.bad.co.uk/now',
+  'bad.zone/page',
+  'плохо.com',
+])('the address %s is taken out, however it is written', (address) => {
+  expect(withoutLinks(`Go to ${address} now`)).toBe('Go to now');
+});
+
+test.each(['Try mouse.forward(100) next.', 'It is 1/4.And then 3.5 beats, e.g. a rest.'])(
+  'words and code that are no address stay: %s',
+  (words) => {
+    expect(withoutLinks(words)).toBe(words);
+  },
+);

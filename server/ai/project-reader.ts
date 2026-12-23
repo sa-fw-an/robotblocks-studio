@@ -18,11 +18,12 @@ export type TreeBlock = {
 /** A project as a tree: each stack is its blocks from the top down. */
 export type ProjectTree = TreeBlock[][];
 
-// Deeper than any real program; a project file this deep, or with a loop in its links, is cut there.
+// Deeper and bigger than any real program, and small enough to walk in a moment.
 const MOST_DEPTH = 100;
+const MOST_BLOCKS = 5_000;
 
-/** What the reader needs while it reads: every saved block by id, and the ids already read. */
-type Reading = { blocks: unknown; seen: Set<string> };
+/** What the reader needs while it reads: every saved block by id, the ids already read, and whether one was too deep. */
+type Reading = { blocks: unknown; seen: Set<string>; isTooDeep: boolean };
 
 function readSlot(reading: Reading, value: unknown, depth: number): TreeSlot {
   if (value === null) return { kind: 'empty' };
@@ -46,11 +47,15 @@ function readMouths(reading: Reading, saved: unknown, depth: number): [string, T
   return Object.entries(inside).map(([mouth, top]) => [mouth, readChain(reading, top, depth + 1)]);
 }
 
-// One block by its id, or undefined when it is missing, already read, or too deep.
+// One block by its id, or undefined when it is missing, already read (a loop in the links), or too deep.
 function readBlock(reading: Reading, id: string, depth: number): TreeBlock | undefined {
   const saved = fieldOf(reading.blocks, id);
   const name = fieldOf(saved, 'name');
-  if (typeof name !== 'string' || reading.seen.has(id) || depth > MOST_DEPTH) return undefined;
+  if (typeof name !== 'string' || reading.seen.has(id)) return undefined;
+  if (depth > MOST_DEPTH) {
+    reading.isTooDeep = true;
+    return undefined;
+  }
   reading.seen.add(id);
   return {
     name,
@@ -72,23 +77,39 @@ function readChain(reading: Reading, top: unknown, depth: number): TreeBlock[] {
   return chain;
 }
 
-/** A project file's stacks as trees, or undefined when it has no list of stacks or no blocks. It
- * comes from outside, so every part is checked as it is read. */
+/** A project file's stacks as trees, or undefined when it has no list of stacks or no blocks, or is too big
+ * or too deep. It comes from outside, so every part is checked as it is read. */
 export function readProject(project: unknown): ProjectTree | undefined {
   const stacks = fieldOf(project, 'stacks');
   const blocks = fieldOf(project, 'blocks');
   if (!Array.isArray(stacks) || typeof blocks !== 'object' || blocks === null) return undefined;
-  const reading: Reading = { blocks, seen: new Set() };
-  return stacks
-    .map((stack) => readChain(reading, fieldOf(stack, 'top'), 0))
-    .filter((chain) => chain.length > 0);
+  if (Object.keys(blocks).length > MOST_BLOCKS) return undefined;
+  const reading: Reading = { blocks, seen: new Set(), isTooDeep: false };
+  const chains = stacks.map((stack) => readChain(reading, fieldOf(stack, 'top'), 0));
+  return reading.isTooDeep ? undefined : chains.filter((chain) => chain.length > 0);
+}
+
+/** The blocks right inside a block: those plugged in its slots, and those in its mouths. */
+export function blocksInside(block: TreeBlock): { plugged: TreeBlock[]; held: TreeBlock[] } {
+  return {
+    plugged: block.slots.flatMap(([, slot]) => (slot.kind === 'block' ? [slot.block] : [])),
+    held: block.mouths.flatMap(([, inside]) => inside),
+  };
+}
+
+function addAll(found: TreeBlock[], blocks: readonly TreeBlock[]): void {
+  for (const block of blocks) {
+    found.push(block);
+    const { plugged, held } = blocksInside(block);
+    addAll(found, plugged);
+    addAll(found, held);
+  }
 }
 
 /** Every block in a stack and in its mouths and slots, the outer ones first. */
 export function allBlocks(blocks: readonly TreeBlock[]): TreeBlock[] {
-  return blocks.flatMap((block) => [
-    block,
-    ...block.slots.flatMap(([, slot]) => (slot.kind === 'block' ? allBlocks([slot.block]) : [])),
-    ...block.mouths.flatMap(([, inside]) => allBlocks(inside)),
-  ]);
+  // One list for the whole walk: a list for each level would copy the deepest blocks again and again.
+  const found: TreeBlock[] = [];
+  addAll(found, blocks);
+  return found;
 }

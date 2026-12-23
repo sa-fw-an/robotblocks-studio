@@ -60,3 +60,10 @@ test("every block the check counts as sounding is one of the app's blocks", () =
 
   expect([...SOUND_BLOCKS].filter((name) => !specs.has(name))).toEqual([]);
 });
+
+test('only the first 20 problems are told', () => {
+  const tops = Array.from({ length: 50 }, (_item, index) => `b${index}`);
+  const blocks = Object.fromEntries(tops.map((top) => [top, { name: 'robot.dance' }]));
+
+  expect(check(projectWith(tops, blocks))).toHaveLength(20);
+});

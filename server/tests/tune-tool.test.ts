@@ -61,3 +61,26 @@ test('an empty chat, a blank wish, or a wish longer than the box takes is refuse
     tuneTool.toRequest({ messages: [{ role: 'learner', text: 'a'.repeat(2_000) }] }),
   ).toBeDefined();
 });
+
+test('no address stays in a tune, its title or the words about it', () => {
+  const found = findTune(
+    `See www.bad.zone now.\n${TUNE.replace('Happy', 'Song bad.com')}\n"HTTP://bad.zone" A4 |`,
+  );
+
+  expect(found).toMatchObject({ answer: 'See now.' });
+  expect(JSON.stringify(found)).not.toMatch(/bad/i);
+});
+
+test('of a very long chat only the newest turns go to the model, a learner first', () => {
+  const turns = Array.from({ length: 5 }, () => [
+    { role: 'learner', text: 'slower' },
+    { role: 'ai', text: 'x'.repeat(5_000) },
+  ]);
+
+  const request = tuneTool.toRequest({
+    messages: [...turns.flat(), { role: 'learner', text: 'faster' }],
+  });
+
+  expect(request?.messages).toHaveLength(7);
+  expect(request?.messages[0]?.role).toBe('user');
+});

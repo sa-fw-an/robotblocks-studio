@@ -21,7 +21,10 @@ test('the limits have defaults, and each one can be set', () => {
 
 test('a caller over the minute waits for the minute to pass', () => {
   const time = clock(0);
-  const check = makeAiLimit({ perMinute: 2, perCallerDaily: 100, dailyTotal: 500 }, time.now);
+  const { checkLimit: check } = makeAiLimit(
+    { perMinute: 2, perCallerDaily: 100, dailyTotal: 500 },
+    time.now,
+  );
 
   expect([check('1.2.3.4'), check('1.2.3.4'), check('1.2.3.4')]).toEqual([
     undefined,
@@ -34,7 +37,10 @@ test('a caller over the minute waits for the minute to pass', () => {
 
 test('a caller over the day waits for tomorrow, and others may still ask', () => {
   const time = clock(0);
-  const check = makeAiLimit({ perMinute: 10, perCallerDaily: 2, dailyTotal: 500 }, time.now);
+  const { checkLimit: check } = makeAiLimit(
+    { perMinute: 10, perCallerDaily: 2, dailyTotal: 500 },
+    time.now,
+  );
 
   expect([check('1.2.3.4'), check('1.2.3.4'), check('1.2.3.4')]).toEqual([
     undefined,
@@ -46,21 +52,25 @@ test('a caller over the day waits for tomorrow, and others may still ask', () =>
   expect(check('1.2.3.4')).toBeUndefined();
 });
 
-test("once everyone's asks for the day are used, no one may ask until tomorrow", () => {
+test("once everyone's calls for the day are used, no one may ask until tomorrow", () => {
   const time = clock(0);
-  const check = makeAiLimit({ perMinute: 10, perCallerDaily: 100, dailyTotal: 2 }, time.now);
+  const limits = { perMinute: 10, perCallerDaily: 100, dailyTotal: 2 };
+  const { checkLimit, takeCall } = makeAiLimit(limits, time.now);
 
-  expect([check('1.1.1.1'), check('2.2.2.2'), check('3.3.3.3')]).toEqual([
-    undefined,
-    undefined,
-    'all-used-today',
-  ]);
+  expect(checkLimit('1.1.1.1')).toBeUndefined();
+  // One ask can take more than one call, like one more to the backup.
+  expect([takeCall(), takeCall(), takeCall()]).toEqual([true, true, false]);
+  expect(checkLimit('3.3.3.3')).toBe('all-used-today');
   time.wait(DAY_MS);
-  expect(check('3.3.3.3')).toBeUndefined();
+  expect(checkLimit('3.3.3.3')).toBeUndefined();
+  expect(takeCall()).toBe(true);
 });
 
 test('a caller over both limits hears about the day, which lasts longer', () => {
-  const check = makeAiLimit({ perMinute: 1, perCallerDaily: 1, dailyTotal: 500 }, () => 0);
+  const { checkLimit: check } = makeAiLimit(
+    { perMinute: 1, perCallerDaily: 1, dailyTotal: 500 },
+    () => 0,
+  );
 
   check('1.2.3.4');
 
