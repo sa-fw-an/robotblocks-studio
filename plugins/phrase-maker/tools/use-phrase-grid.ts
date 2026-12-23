@@ -120,12 +120,12 @@ function useGridState({ api, toolWindow, optional }: GridSetup, stopPreview: () 
     firstRows: grid.rows,
     takeRows,
   });
-  const change = (next: Grid, nextSelection: Selection = selection, step?: EditStep) => {
+  const change = (next: Grid, nextSelection: Selection, step?: EditStep) => {
     stopPreview();
     if (next !== grid) keepGrid(next, step);
     setSelection(nextSelection);
   };
-  const changeRows = (next: Grid, label: string, nextSelection: Selection = selection) => {
+  const changeRows = (next: Grid, label: string, nextSelection: Selection) => {
     if (openedFrom === undefined) {
       change(next, nextSelection);
       return;
@@ -161,7 +161,7 @@ export function usePhraseGrid(api: PluginApi, toolWindow: ToolWindow) {
   const toggle = (column: number, row: number) => {
     const next = toggleCell(grid, column, row);
     hear(next, { row, column });
-    change(next);
+    change(next, state.selection);
   };
   // The status line says the action is made until the grid changes.
   const [madeFrom, setMadeFrom] = useState<Grid | undefined>(undefined);

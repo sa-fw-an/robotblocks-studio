@@ -44,14 +44,14 @@ export function moreActions(phrase: Phrase, words: Words): ToolAction[] {
       icon: 'trash',
       isDisabled: countMarked(grid) === 0,
       act: () => {
-        phrase.change(clearMarks(grid));
+        phrase.change(clearMarks(grid), phrase.selection);
       },
     },
     {
       name: 'lyrics',
       label: words(grid.hasLyrics ? 'hideLyrics' : 'showLyrics'),
       act: () => {
-        phrase.change({ ...grid, hasLyrics: !grid.hasLyrics });
+        phrase.change({ ...grid, hasLyrics: !grid.hasLyrics }, phrase.selection);
       },
     },
     { name: 'export', label: words('export'), icon: 'export', act: phrase.exportPage },
