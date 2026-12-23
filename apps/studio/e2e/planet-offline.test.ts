@@ -36,5 +36,5 @@ test('offline, a tracked project waits as a draft, and is made on Planet once th
   });
   const again = await openPlanetMenu(page);
   await again.getByRole('menuitem', { name: 'My projects' }).click();
-  await expect((await planetPage(page)).getByText('Only you')).toBeVisible();
+  await expect((await planetPage(page)).getByText('Hidden', { exact: true })).toBeVisible();
 });

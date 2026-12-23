@@ -86,7 +86,7 @@
     "track": "Seguir mi proyecto…",
     "openHere": "Abierto ahora",
     "shown": "En Planeta",
-    "hidden": "Solo tú",
+    "hidden": "Oculto",
     "waiting": "Espera a estar en línea",
     "open": "Abrir",
     "search": "Buscar en mis proyectos",
@@ -112,6 +112,7 @@
     "waitingNote": "{count} guardados aquí esperan para sincronizar. Pueden esperar {room} más.",
     "share": "Compartir en Planeta…",
     "hide": "Ocultar de Planeta",
+    "hideNote": "Aunque esté oculto, quien tenga el enlace puede abrirlo.",
     "branch": "Crear una rama…",
     "duplicate": "Duplicar",
     "offer": "Ofrecer mis cambios…",
@@ -122,7 +123,8 @@
     "title": "Cambios que te ofrecen",
     "none": "Nadie ha ofrecido cambios todavía.",
     "by": "De {maker}, {when}",
-    "open": "Abrir"
+    "open": "Abrir",
+    "close": "Rechazar"
   },
   "trackDialog": {
     "title": "Seguir mi proyecto",
@@ -222,7 +224,7 @@
     "tracked": "Empezó el seguimiento. Se guarda cada momento que marcas.",
     "trackWaiting": "Estás sin conexión. El seguimiento empieza cuando vuelvas a estar en línea.",
     "shared": "Compartido en Planeta.",
-    "hidden": "Oculto. Solo tú puedes encontrarlo.",
+    "hidden": "Oculto. Quien tenga el enlace todavía puede abrirlo.",
     "reported": "Denunciado. Gracias.",
     "downloaded": "Descargado.",
     "momentSaved": "Momento guardado. Está en Viaje en el tiempo.",
@@ -231,7 +233,8 @@
     "wentBack": "Volviste a ese momento. Deshacer trae tus cambios de vuelta.",
     "cleared": "Tus cambios están deshechos. Deshacer los trae de vuelta.",
     "branched": "Rama creada.",
-    "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos."
+    "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos.",
+    "offerClosed": "Oferta rechazada."
   },
   "problems": {
     "off": "Este servidor funciona sin Planeta.",

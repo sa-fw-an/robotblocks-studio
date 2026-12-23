@@ -86,7 +86,7 @@
     "track": "Acompanhar meu projeto…",
     "openHere": "Aberto agora",
     "shown": "No Planeta",
-    "hidden": "Só você",
+    "hidden": "Escondido",
     "waiting": "Esperando para ir para a internet",
     "open": "Abrir",
     "search": "Procurar nos meus projetos",
@@ -112,6 +112,7 @@
     "waitingNote": "Salvos aqui esperando para sincronizar: {count}. Cabem mais {room}.",
     "share": "Compartilhar no Planeta…",
     "hide": "Esconder do Planeta",
+    "hideNote": "Mesmo escondido, quem tem o link pode abrir.",
     "branch": "Criar um ramo…",
     "duplicate": "Duplicar",
     "offer": "Oferecer minhas mudanças…",
@@ -122,7 +123,8 @@
     "title": "Mudanças oferecidas a você",
     "none": "Ninguém ofereceu mudanças ainda.",
     "by": "De {maker}, {when}",
-    "open": "Abrir"
+    "open": "Abrir",
+    "close": "Recusar"
   },
   "trackDialog": {
     "title": "Acompanhar meu projeto",
@@ -222,7 +224,7 @@
     "tracked": "Acompanhamento iniciado. Cada momento que você salva fica guardado.",
     "trackWaiting": "Você está sem internet. O acompanhamento começa quando a internet voltar.",
     "shared": "Compartilhado no Planeta.",
-    "hidden": "Escondido. Só você consegue encontrar.",
+    "hidden": "Escondido. Quem tem o link ainda pode abrir.",
     "reported": "Denunciado. Obrigado.",
     "downloaded": "Baixado.",
     "momentSaved": "Momento salvo. Ele está na Viagem no tempo.",
@@ -231,7 +233,8 @@
     "wentBack": "Voltou para aquele momento. Desfazer traz as suas mudanças de volta.",
     "cleared": "As suas mudanças foram desfeitas. Desfazer traz elas de volta.",
     "branched": "Ramo criado.",
-    "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar."
+    "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar.",
+    "offerClosed": "Oferta recusada."
   },
   "problems": {
     "off": "Este servidor funciona sem o Planeta.",

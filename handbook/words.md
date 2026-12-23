@@ -119,11 +119,11 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **owner key** | The secret Planet gives back when you track a project or remix one. Only it can save, share or hide that project. This browser keeps it. | password, token |
 | **version** | One saved state of a project on Planet, a commit with a short message. The window calls it a *saved moment*; **Save this moment** adds one. | revision |
 | **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Replace** ends it. **Track my project** makes the repo, hidden until you share it. | synced |
-| **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Hide** takes it back. | publish (the server's word) |
+| **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Hide** takes it out of the lists; its link still opens it. | publish (the server's word) |
 | **Time travel** | Planet's list of a project's versions, newest first, to go back to one, open it, or undo your changes since. | history panel |
 | **draft** | A new project or version saved while offline. It waits in this browser and goes to Planet when the browser is back online. | queue item |
 | **branch** | A second line of versions in a project, started from its newest one. | |
-| **offer** | Changes from a remix sent back to the project it came from, for its maker to take: a pull request. | |
+| **offer** | Changes from a remix sent back to the project it came from, for its maker to take or turn down: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork, with a new owner key, that says where it came from. | |
 | **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has three modes: the **Helper** (hints, and making or changing a project), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
 | **room** | One project that several people edit together through the server. The window calls it a *Live room*. It lives in the server's memory only, and people join it with its code. | session, channel |

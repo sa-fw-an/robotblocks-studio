@@ -12,6 +12,7 @@ const PROBLEMS: Readonly<Record<number, string>> = {
   404: 'notFound',
   413: 'tooBig',
   429: 'tooMany',
+  503: 'tooMany',
   507: 'full',
 };
 

@@ -86,7 +86,7 @@
     "track": "Suivre mon projet…",
     "openHere": "Ouvert maintenant",
     "shown": "Sur Planète",
-    "hidden": "Seulement toi",
+    "hidden": "Caché",
     "waiting": "En attente d'être en ligne",
     "open": "Ouvrir",
     "search": "Chercher dans mes projets",
@@ -112,6 +112,7 @@
     "waitingNote": "Moments enregistrés ici en attente de synchronisation : {count}. Encore {room} peuvent attendre.",
     "share": "Partager sur Planète…",
     "hide": "Cacher de Planète",
+    "hideNote": "Même caché, toute personne qui a le lien peut l'ouvrir.",
     "branch": "Créer une branche…",
     "duplicate": "Dupliquer",
     "offer": "Proposer mes changements…",
@@ -122,7 +123,8 @@
     "title": "Changements qu'on te propose",
     "none": "Personne n'a encore proposé de changements.",
     "by": "De {maker}, {when}",
-    "open": "Ouvrir"
+    "open": "Ouvrir",
+    "close": "Refuser"
   },
   "trackDialog": {
     "title": "Suivre mon projet",
@@ -222,7 +224,7 @@
     "tracked": "Le suivi a commencé. Chaque moment que tu enregistres est gardé.",
     "trackWaiting": "Tu n'es pas connecté. Le suivi commencera quand tu seras de nouveau en ligne.",
     "shared": "Partagé sur Planète.",
-    "hidden": "Caché. Toi seul peux le trouver.",
+    "hidden": "Caché. Toute personne qui a le lien peut encore l'ouvrir.",
     "reported": "Signalé. Merci.",
     "downloaded": "Téléchargé.",
     "momentSaved": "Moment enregistré. Il est dans Voyage dans le temps.",
@@ -231,7 +233,8 @@
     "wentBack": "Retour à ce moment. Annuler fait revenir tes changements.",
     "cleared": "Tes changements sont annulés. Annuler les fait revenir.",
     "branched": "Branche créée.",
-    "offered": "Tes changements sont proposés. Son auteur peut les reprendre."
+    "offered": "Tes changements sont proposés. Son auteur peut les reprendre.",
+    "offerClosed": "Proposition refusée."
   },
   "problems": {
     "off": "Ce serveur fonctionne sans Planète.",

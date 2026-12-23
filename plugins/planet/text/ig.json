@@ -86,7 +86,7 @@
     "track": "Soro ọrụ m…",
     "openHere": "Mepee ugbu a",
     "shown": "Na Planet",
-    "hidden": "Naanị gị",
+    "hidden": "Ezoro ya",
     "waiting": "Na-eche ịbanye n'ịntanetị",
     "open": "Mepee",
     "search": "Chọọ n'ọrụ m",
@@ -112,6 +112,7 @@
     "waitingNote": "{count} echekwara ebe a na-eche ijikọ. {room} ọzọ nwere ike ichere.",
     "share": "Kesaa na Planet…",
     "hide": "Zoo ya na Planet",
+    "hideNote": "Ọ bụrụgodị na ezoro ya, onye ọ bụla nwere njikọ ahụ nwere ike imepe ya.",
     "branch": "Mee alaka…",
     "duplicate": "Megharịa",
     "offer": "Nye mgbanwe m…",
@@ -122,7 +123,8 @@
     "title": "Mgbanwe e nyere gị",
     "none": "Ọ dịbeghị onye nyere mgbanwe.",
     "by": "Site n'aka {maker}, {when}",
-    "open": "Mepee"
+    "open": "Mepee",
+    "close": "Jụ"
   },
   "trackDialog": {
     "title": "Soro ọrụ m",
@@ -222,7 +224,7 @@
     "tracked": "Iso ya amalitela. A na-edebe oge ọ bụla ị chekwara.",
     "trackWaiting": "Ị nọghị n'ịntanetị. Iso ya ga-amalite mgbe ị laghachiri n'ịntanetị.",
     "shared": "Ekesara ya na Planet.",
-    "hidden": "Ezoro ya. Naanị gị nwere ike ịchọta ya.",
+    "hidden": "Ezoro ya. Onye ọ bụla nwere njikọ ahụ ka nwere ike imepe ya.",
     "reported": "Akọọla ya. Daalụ.",
     "downloaded": "Ebudatala ya.",
     "momentSaved": "Echekwala oge ahụ. Ọ dị na Njem n'oge.",
@@ -231,7 +233,8 @@
     "wentBack": "Alaghachila n'oge ahụ. Wepu na-eweghachi mgbanwe gị.",
     "cleared": "Ewepụla mgbanwe gị. Wepu na-eweghachi ha.",
     "branched": "Emeela alaka.",
-    "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha."
+    "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha.",
+    "offerClosed": "Ajụrụ mgbanwe ahụ."
   },
   "problems": {
     "off": "Sava a na-arụ ọrụ na-enweghị Planet.",

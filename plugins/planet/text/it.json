@@ -86,7 +86,7 @@
     "track": "Segui il mio progetto…",
     "openHere": "Aperto ora",
     "shown": "Sul Pianeta",
-    "hidden": "Solo tu",
+    "hidden": "Nascosto",
     "waiting": "Aspetta di andare online",
     "open": "Apri",
     "search": "Cerca nei miei progetti",
@@ -112,6 +112,7 @@
     "waitingNote": "Momenti salvati qui che aspettano di sincronizzarsi: {count}. Ne possono aspettare ancora {room}.",
     "share": "Condividi sul Pianeta…",
     "hide": "Nascondi dal Pianeta",
+    "hideNote": "Anche se nascosto, chi ha il link può aprirlo.",
     "branch": "Crea un ramo…",
     "duplicate": "Duplica",
     "offer": "Proponi le mie modifiche…",
@@ -122,7 +123,8 @@
     "title": "Modifiche proposte a te",
     "none": "Ancora nessuno ha proposto modifiche.",
     "by": "Da {maker}, {when}",
-    "open": "Apri"
+    "open": "Apri",
+    "close": "Rifiuta"
   },
   "trackDialog": {
     "title": "Segui il mio progetto",
@@ -222,7 +224,7 @@
     "tracked": "Ora lo segui. Ogni momento che salvi viene tenuto.",
     "trackWaiting": "Sei offline. Inizierà a essere seguito quando tornerai online.",
     "shared": "Condiviso sul Pianeta.",
-    "hidden": "Nascosto. Solo tu puoi trovarlo.",
+    "hidden": "Nascosto. Chi ha il link può ancora aprirlo.",
     "reported": "Segnalato. Grazie.",
     "downloaded": "Scaricato.",
     "momentSaved": "Momento salvato. Lo trovi in Viaggio nel tempo.",
@@ -231,7 +233,8 @@
     "wentBack": "Sei tornato a quel momento. Annulla riporta indietro le tue modifiche.",
     "cleared": "Le tue modifiche sono state annullate. Annulla le riporta indietro.",
     "branched": "Ramo creato.",
-    "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle."
+    "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle.",
+    "offerClosed": "Proposta rifiutata."
   },
   "problems": {
     "off": "Questo server funziona senza il Pianeta.",

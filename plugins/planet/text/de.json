@@ -86,7 +86,7 @@
     "track": "Mein Projekt verfolgen…",
     "openHere": "Jetzt öffnen",
     "shown": "Auf Planet",
-    "hidden": "Nur du",
+    "hidden": "Versteckt",
     "waiting": "Wartet darauf, online zu gehen",
     "open": "Öffnen",
     "search": "In meinen Projekten suchen",
@@ -112,6 +112,7 @@
     "waitingNote": "{count} hier gespeichert warten aufs Abgleichen. {room} weitere können noch warten.",
     "share": "Auf Planet teilen…",
     "hide": "Vor Planet verstecken",
+    "hideNote": "Auch versteckt kann es jeder öffnen, der den Link hat.",
     "branch": "Einen Zweig machen…",
     "duplicate": "Verdoppeln",
     "offer": "Meine Änderungen anbieten…",
@@ -122,7 +123,8 @@
     "title": "Änderungen, die dir angeboten wurden",
     "none": "Noch hat dir niemand Änderungen angeboten.",
     "by": "Von {maker}, {when}",
-    "open": "Öffnen"
+    "open": "Öffnen",
+    "close": "Ablehnen"
   },
   "trackDialog": {
     "title": "Mein Projekt verfolgen",
@@ -222,7 +224,7 @@
     "tracked": "Verfolgen gestartet. Jeder Moment, den du speicherst, wird behalten.",
     "trackWaiting": "Du bist offline. Das Verfolgen startet, wenn du wieder online bist.",
     "shared": "Auf Planet geteilt.",
-    "hidden": "Versteckt. Nur du kannst es finden.",
+    "hidden": "Versteckt. Wer den Link hat, kann es weiter öffnen.",
     "reported": "Gemeldet. Danke!",
     "downloaded": "Heruntergeladen.",
     "momentSaved": "Moment gespeichert. Er ist in der Zeitreise.",
@@ -231,7 +233,8 @@
     "wentBack": "Zu diesem Moment zurückgegangen. Rückgängig holt deine Änderungen zurück.",
     "cleared": "Deine Änderungen sind rückgängig gemacht. Rückgängig holt sie zurück.",
     "branched": "Zweig gemacht.",
-    "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen."
+    "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen.",
+    "offerClosed": "Angebot abgelehnt."
   },
   "problems": {
     "off": "Dieser Server läuft ohne Planet.",

@@ -86,7 +86,7 @@
     "track": "Projemi takip et…",
     "openHere": "Şimdi aç",
     "shown": "Gezegen'de",
-    "hidden": "Yalnızca sen",
+    "hidden": "Gizli",
     "waiting": "Çevrimiçi olmayı bekliyor",
     "open": "Aç",
     "search": "Projelerimde bul",
@@ -112,6 +112,7 @@
     "waitingNote": "Burada kaydedilen {count} an eşitlenmeyi bekliyor. {room} tane daha bekleyebilir.",
     "share": "Gezegen'de paylaş…",
     "hide": "Gezegen'den gizle",
+    "hideNote": "Gizli olsa da bağlantısı olan herkes onu açabilir.",
     "branch": "Bir dal oluştur…",
     "duplicate": "Çoğalt",
     "offer": "Değişikliklerimi öner…",
@@ -122,7 +123,8 @@
     "title": "Sana önerilen değişiklikler",
     "none": "Henüz kimse değişiklik önermedi.",
     "by": "{maker} tarafından, {when}",
-    "open": "Aç"
+    "open": "Aç",
+    "close": "Reddet"
   },
   "trackDialog": {
     "title": "Projemi takip et",
@@ -222,7 +224,7 @@
     "tracked": "Takip başladı. Kaydettiğin her an saklanır.",
     "trackWaiting": "Çevrimdışısın. Takip, yeniden çevrimiçi olduğunda başlar.",
     "shared": "Gezegen'de paylaşıldı.",
-    "hidden": "Gizlendi. Onu yalnızca sen bulabilirsin.",
+    "hidden": "Gizlendi. Bağlantısı olan herkes onu hâlâ açabilir.",
     "reported": "Bildirildi. Teşekkürler.",
     "downloaded": "İndirildi.",
     "momentSaved": "An kaydedildi. Zamanda yolculuk'ta.",
@@ -231,7 +233,8 @@
     "wentBack": "O ana geri dönüldü. Geri Al değişikliklerini geri getirir.",
     "cleared": "Değişikliklerin geri alındı. Geri Al onları geri getirir.",
     "branched": "Dal oluşturuldu.",
-    "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir."
+    "offered": "Değişikliklerin önerildi. Projeyi yapan onları alabilir.",
+    "offerClosed": "Öneri reddedildi."
   },
   "problems": {
     "off": "Bu sunucu Gezegen olmadan çalışıyor.",
