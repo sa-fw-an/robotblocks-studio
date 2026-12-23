@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import type { BlockId, IconName, Position } from '@rbs/plugin-api';
+import type { BlockId, Change, IconName, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useAccess } from '../access/access-provider';
 import { Menu } from '../menu';
@@ -112,24 +112,27 @@ function addOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): voi
   editor.view.setState({ openPicker: { block, slot }, focus: { block } });
 }
 
-// Removing it puts back its default, which hides it, as one edit step. A block plugged in goes beside the stack.
+type SlotChange = Extract<Change, { kind: 'setSlot' }>;
+
+// A block plugged into the slot first goes to a stack beside, which leaves the slot empty.
+function withPluggedTakenOut(editor: BlockEditor, change: SlotChange): Change[] {
+  const plugged = pluggedBlockId(change.before);
+  const takenOut = plugged === undefined ? undefined : makeTakeOutStep(editor, plugged);
+  if (takenOut === undefined) return [change];
+  return [...takenOut.changes, { ...change, before: null }];
+}
+
+// Removing it puts back its default, which hides it, as one edit step.
 function removeOptionalSlot(editor: BlockEditor, block: BlockId, slot: string): void {
   const saved = editor.source.read().blocks[block];
   const definition = saved === undefined ? undefined : editor.findLook(saved.name)?.definition;
   const after = definition?.slots?.[slot]?.default;
   const before = saved?.slots?.[slot];
   if (after === undefined || before === undefined) return;
-  const plugged = pluggedBlockId(before);
-  const takenOut = plugged === undefined ? undefined : makeTakeOutStep(editor, plugged);
-  // Taking the block out leaves the slot empty.
-  const now = takenOut === undefined ? before : null;
   editor.source.apply({
     label: 'editor.steps.setSlot',
     source: 'user',
-    changes: [
-      ...(takenOut?.changes ?? []),
-      { kind: 'setSlot', id: block, slot, before: now, after },
-    ],
+    changes: withPluggedTakenOut(editor, { kind: 'setSlot', id: block, slot, before, after }),
     focus: [block],
   });
 }
