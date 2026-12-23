@@ -127,7 +127,6 @@
     "put": "Ponerlo en mi proyecto",
     "starters": "Para empezar",
     "note": "Todo lo que Preguntar añade es un solo paso. Deshacer lo quita.",
-    "privacy": "Tus palabras y tu proyecto se envían a una empresa de IA. No escribas tu nombre ni nada privado.",
     "save": "Guardar el chat",
     "showBlocks": "Mostrar estos bloques en el espacio de trabajo",
     "learnMore": "Aprende más",
@@ -135,6 +134,12 @@
     "stopped": "Detuviste esta respuesta.",
     "tryAgain": "Intentar de nuevo",
     "edit": "Editar el mensaje"
+  },
+  "notice": {
+    "title": "Antes de preguntar",
+    "words": "Tus palabras y tu proyecto se envían a una empresa de IA. No escribas tu nombre ni nada privado.",
+    "ok": "Aceptar",
+    "close": "Cerrar"
   },
   "put": {
     "where": "¿Dónde lo pongo?",

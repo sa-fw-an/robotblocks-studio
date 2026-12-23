@@ -121,7 +121,6 @@
     "put": "Tinye ya n'ọrụ m",
     "starters": "Mmalite ngwa ngwa",
     "note": "Ihe ọ bụla Jụọ tinyere bụ otu nzọụkwụ. Wepu na-eweghachi ya.",
-    "privacy": "Okwu gị na ọrụ gị na-aga n'ụlọ ọrụ AI. Edela aha gị ma ọ bụ ihe nzuzo ọ bụla.",
     "save": "Chekwaa mkparịta ụka ahụ",
     "showBlocks": "Gosi ngọngọ ndị a n'oghere ọrụ",
     "learnMore": "Mụtakwuo",
@@ -129,6 +128,12 @@
     "stopped": "Ị kwụsịrị azịza a.",
     "tryAgain": "Nwaa ọzọ",
     "edit": "Dezie ozi ahụ"
+  },
+  "notice": {
+    "title": "Tupu ị jụọ",
+    "words": "Okwu gị na ọrụ gị na-aga n'ụlọ ọrụ AI. Edela aha gị ma ọ bụ ihe nzuzo ọ bụla.",
+    "ok": "Ọ dị mma",
+    "close": "Mechie"
   },
   "put": {
     "where": "Ebee ka o kwesịrị ịga?",

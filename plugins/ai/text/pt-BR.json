@@ -124,7 +124,6 @@
     "put": "Colocar no meu projeto",
     "starters": "Começos rápidos",
     "note": "Tudo o que Perguntar coloca é um passo só. Desfazer tira de volta.",
-    "privacy": "Suas palavras e seu projeto vão para uma empresa de IA. Não escreva seu nome nem nada particular.",
     "save": "Salvar a conversa",
     "showBlocks": "Mostrar estes blocos no espaço de trabalho",
     "learnMore": "Saiba mais",
@@ -132,6 +131,12 @@
     "stopped": "Você parou esta resposta.",
     "tryAgain": "Tentar de novo",
     "edit": "Editar a mensagem"
+  },
+  "notice": {
+    "title": "Antes de perguntar",
+    "words": "Suas palavras e seu projeto vão para uma empresa de IA. Não escreva seu nome nem nada particular.",
+    "ok": "OK",
+    "close": "Fechar"
   },
   "put": {
     "where": "Onde isso deve ficar?",

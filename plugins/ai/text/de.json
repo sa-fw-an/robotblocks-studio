@@ -124,7 +124,6 @@
     "put": "In mein Projekt einfügen",
     "starters": "Schnellstart",
     "note": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
-    "privacy": "Deine Worte und dein Projekt gehen an eine KI-Firma. Schreib nicht deinen Namen und nichts Privates.",
     "save": "Den Chat speichern",
     "showBlocks": "Diese Blöcke im Arbeitsplatz zeigen",
     "learnMore": "Mehr erfahren",
@@ -132,6 +131,12 @@
     "stopped": "Du hast diese Antwort angehalten.",
     "tryAgain": "Noch einmal versuchen",
     "edit": "Nachricht bearbeiten"
+  },
+  "notice": {
+    "title": "Bevor du fragst",
+    "words": "Deine Worte und dein Projekt gehen an eine KI-Firma. Schreib nicht deinen Namen und nichts Privates.",
+    "ok": "OK",
+    "close": "Schließen"
   },
   "put": {
     "where": "Wohin soll es?",

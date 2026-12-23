@@ -3,6 +3,7 @@ import type { KeyboardEvent, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useContractOnClose } from './close-motion';
 import { useFocusReturn } from './focus-return';
+import { IconButton } from './icons';
 
 /** One of a dialog box's buttons: its words, and what pressing it does. */
 export type DialogButton = { words: string; press: () => void };
@@ -19,6 +20,8 @@ export type DialogBoxProps = {
   other?: DialogButton;
   // A confirm that can't be undone, like Delete, is drawn in the error colour, and Cancel takes the focus.
   isDestructive?: boolean;
+  // The name of a close button (an X) beside the title. It does what Escape does. Left out, there is none.
+  closeWords?: string;
 };
 
 function DialogButtons({
@@ -46,13 +49,24 @@ function DialogButtons({
   );
 }
 
+type DialogTopProps = DialogBoxProps & { titleId: string; close: () => void };
+
+function DialogTop({ titleId, title, closeWords, close }: DialogTopProps): ReactNode {
+  return (
+    <div className="rbs-dialog-box-top">
+      <h2 id={titleId}>{title}</h2>
+      {closeWords !== undefined && <IconButton icon="close" label={closeWords} onClick={close} />}
+    </div>
+  );
+}
+
 // It takes the focus as it opens: a text box first, else the main answer, else Cancel, which comes first
 // when the answer can't be undone.
 function focusFirstAnswer(layer: HTMLElement): void {
   const answer =
     layer.querySelector('input') ??
-    layer.querySelector('.is-primary') ??
-    layer.querySelector('button');
+    layer.querySelector<HTMLElement>('.is-primary') ??
+    layer.querySelector<HTMLElement>('.rbs-dialog-box-buttons button');
   answer?.focus();
 }
 
@@ -66,12 +80,13 @@ export function DialogBox(props: DialogBoxProps): ReactNode {
     if (layer.current !== null) focusFirstAnswer(layer.current);
   }, []);
   useContractOnClose(layer);
+  const closing = props.cancel ?? props.confirm;
   function cancelOnEscape(event: KeyboardEvent): void {
     if (event.key !== 'Escape') return;
     // Escape answers this dialog only; it must not also close the screen under it or stop the program.
     event.preventDefault();
     event.stopPropagation();
-    (props.cancel ?? props.confirm).press();
+    closing.press();
   }
   // Drawn on the page itself, so no panel it opened from can clip it or cover it.
   return createPortal(
@@ -87,7 +102,7 @@ export function DialogBox(props: DialogBoxProps): ReactNode {
           props.confirm.press();
         }}
       >
-        <h2 id={titleId}>{props.title}</h2>
+        <DialogTop {...props} titleId={titleId} close={closing.press} />
         <div id={bodyId} className="rbs-dialog-box-body">
           {props.children}
         </div>
