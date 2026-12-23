@@ -52,7 +52,7 @@ test('two people edit one project, each in their own browser', async ({ browser 
   await paletteBlock(ben, 'forever').click();
   await expect(workspaceBlocks(ana)).toHaveCount(2);
 
-  const showBlock = { name: 'Show the block Ben changed last' };
+  const showBlock = { name: 'Show block: Ben' };
   await expect(roomTool(ana).getByRole('button', showBlock)).toBeVisible();
 
   await undo(ana);

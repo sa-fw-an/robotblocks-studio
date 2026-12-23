@@ -4,20 +4,15 @@ import { hasClosed } from './room-line';
 import type { RoomLine } from './room-line';
 import { blockInStep, filesInStep } from './step-parts';
 
-// Takes in the steps this app doesn't have yet. False when one is missing or doesn't fit: this app is then out of step.
+// Takes in the steps this app doesn't have yet. False when one is missing: this app is then out of step.
 function takeBatch(line: RoomLine, batch: readonly RoomStep[]): boolean {
   const { shared, events } = line;
   const steps = batch.filter((step) => step.seq > shared.seq());
   if (steps.some((step, index) => step.seq !== shared.seq() + index + 1)) return false;
-  try {
-    const { dropped } = shared.receive(
-      steps.map(({ from, step }) => ({ isMine: line.myIds.has(from), step })),
-    );
-    if (dropped > 0) events.onDropped();
-  } catch {
-    // The caller joins again, which gives this app the project the others have.
-    return false;
-  }
+  const { dropped } = shared.receive(
+    steps.map(({ from, step }) => ({ isMine: line.myIds.has(from), step })),
+  );
+  if (dropped > 0) events.onDropped();
   for (const { from, step } of steps) events.onStep(from, blockInStep(step));
   return true;
 }
