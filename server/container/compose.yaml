@@ -59,6 +59,10 @@ services:
     # 127.0.0.1: only this computer can call it, so strangers must come through your tunnel or reverse
     # proxy. Never take it out: Docker opens a port past the computer's firewall.
     ports: ['127.0.0.1:${PUBLIC_PORT:-8790}:8787']
+    # What the system keeps of each connection counts as the door's memory too, so it stays small.
+    sysctls:
+      net.ipv4.tcp_rmem: 4096 32768 65536
+      net.ipv4.tcp_wmem: 4096 16384 65536
     mem_limit: 256m
     cpus: 1
     pids_limit: 50
