@@ -43,3 +43,17 @@ test("the workspace's search opens the palette drawer on a phone", async () => {
 
   expect(document.querySelector<HTMLElement>('.rbs-window')?.dataset.palettes).toBe('open');
 });
+
+test('a plugin that shows a palette opens the drawer over the Blocks tab on a phone', async () => {
+  fakePhoneScreen();
+  const { toolStore, userSettings } = await showWindow();
+  fireEvent.click(screen.getByRole('tab', { name: 'Tools' }));
+
+  act(() => {
+    toolStore.showPalette('sea.waves');
+  });
+
+  const root = document.querySelector<HTMLElement>('.rbs-window');
+  expect([root?.dataset.palettes, root?.dataset.phoneView]).toEqual(['open', 'blocks']);
+  expect(userSettings.read()[CLOSED_SETTING]).toBeUndefined();
+});
