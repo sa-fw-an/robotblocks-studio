@@ -1,8 +1,8 @@
-import { act, render } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
 import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
-import { vi } from 'vitest';
+import { expect, vi } from 'vitest';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck } from '../../server-check/services';
 import { findPlanet } from '../planet-state';
@@ -185,3 +185,18 @@ export const TRACKED = {
   here: null,
   recent: [],
 };
+
+/** The Time travel panel of My projects. */
+export function travelPanel(): HTMLElement {
+  return screen.getByRole('complementary', { name: 'Time travel' });
+}
+
+/** Saves the open project as a moment from Time travel, and waits until that is done. */
+export async function saveMomentInTimeTravel(message: string): Promise<void> {
+  fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Save this moment…' }));
+  fireEvent.change(screen.getByLabelText('What did you change?'), { target: { value: message } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save moment' }));
+  await vi.waitFor(() => {
+    expect(screen.queryByText('Working…')).toBeNull();
+  });
+}
