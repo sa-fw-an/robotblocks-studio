@@ -74,6 +74,13 @@
   z-index: 13;
 }
 
+/* The open trash (20) sits just above too, so a tip rises over it as well. */
+.rbs-workspace-buttons:has([aria-expanded='true']):has(
+    .rbs-square-button:is(:hover, :focus-visible)
+  ) {
+  z-index: 21;
+}
+
 .rbs-workspace-buttons .rbs-square-button[data-tip]:last-child::after {
   inset-inline-end: 0;
   transform-origin: var(--rbs-tip-end-bottom-origin);

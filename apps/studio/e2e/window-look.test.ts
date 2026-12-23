@@ -154,3 +154,17 @@ test('once the trash is open, its button hides its tip, which the panel would co
   const tipShown = await trash.evaluate((button) => getComputedStyle(button, '::after').visibility);
   expect(tipShown).toBe('hidden');
 });
+
+test('while the trash is open, the tip of a button beside it shows over the panel', async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole('button', { name: 'Trash', exact: true }).click();
+  await page.getByRole('button', { name: 'Select blocks', exact: true }).hover();
+
+  const layerOf = (selector: string) =>
+    page.locator(selector).evaluate((part) => Number(getComputedStyle(part).zIndex));
+  expect(await layerOf('.rbs-workspace-buttons')).toBeGreaterThan(
+    await layerOf('.rbs-trash-panel'),
+  );
+});
