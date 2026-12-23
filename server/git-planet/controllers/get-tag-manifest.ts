@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { getDb, textOf } from '../lib/db.ts';
 import { logError } from '../lib/log-error.ts';
+import { sendRead } from '../lib/send-read.ts';
 
 // The most used tags are the ones shown as buttons.
 const DISPLAYED_TAGS = 8;
@@ -45,7 +46,7 @@ export function handleGetTagManifest(_req: Request, res: Response): void {
         usageCount: count,
       };
     });
-    res.status(200).json({ success: true, data: manifest });
+    sendRead(res, { success: true, data: manifest });
   } catch (error) {
     logError('handleGetTagManifest', error);
     res.status(500).json({ error: 'Failed to fetch tag manifest' });

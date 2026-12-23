@@ -12,8 +12,8 @@ afterEach(() => {
 });
 
 /** Starts the server with Planet on, on a free port, and gives back its address. Each start has new rate limits. */
-export async function startPlanet(): Promise<string> {
-  const server = makeServer(readConfig({ GIT_PLANET: 'on' }), [planet]);
+export async function startPlanet(environment: Record<string, string> = {}): Promise<string> {
+  const server = makeServer(readConfig({ GIT_PLANET: 'on', ...environment }), [planet]);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   running.push(server);
   // A server listening on a port gives its address as an AddressInfo, never as a pipe name.

@@ -80,3 +80,23 @@ test('every block is listed, the outer ones first, with plugged blocks and mouth
     'music.pitch',
   ]);
 });
+
+// A stack of notes, each inside the one before it.
+function nestedNotes(count: number) {
+  const names = Array.from({ length: count }, (_item, index) => `n${index}`);
+  const blocks = names.map((name, index) => [
+    name,
+    { name: 'music.note', inside: { do: names[index + 1] ?? null } },
+  ]);
+  return projectWith(['n0'], Object.fromEntries(blocks) as Record<string, never>);
+}
+
+test('a project with far more blocks, or far deeper, than any real one is refused', () => {
+  const many = Object.fromEntries(
+    Array.from({ length: 5001 }, (_item, index) => [`b${index}`, { name: 'music.rest' }]),
+  );
+
+  expect(readProject(nestedNotes(50))).toHaveLength(1);
+  expect(readProject(nestedNotes(150))).toBeUndefined();
+  expect(readProject(projectWith([], many))).toBeUndefined();
+});

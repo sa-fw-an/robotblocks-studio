@@ -123,7 +123,7 @@ export async function showPlanet({
   isMerged = false,
 }: ShowOptions = {}) {
   const { app, opener } = makeOpener(projectWithId('p1'), isMerged);
-  const [notify, announce, openSettings] = [vi.fn(), vi.fn(), vi.fn()];
+  const [notify, announce] = [vi.fn(), vi.fn()];
   const planetCheck = makeCheck(check);
   const kernel = await startPlanet(
     planetCheck,
@@ -138,7 +138,6 @@ export async function showPlanet({
       program: { read: () => app.open, apply: vi.fn(), findSlotValues: () => [] },
       notify,
       announce,
-      tools: { ...makeBaseStandIns().tools, openSettings },
     },
     restore,
   );
@@ -148,7 +147,7 @@ export async function showPlanet({
   const api = kernel.apiFor('planet');
   const planet = drawAt(api, shown);
   const changeCheck = planetCheck.change;
-  return { api, planet, openProject: opener, notify, announce, openSettings, changeCheck };
+  return { api, planet, openProject: opener, notify, announce, changeCheck };
 }
 
 /** What Planet keeps in this browser's local storage now. */

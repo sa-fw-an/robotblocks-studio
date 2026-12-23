@@ -1,0 +1,76 @@
+// @vitest-environment happy-dom
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import {
+  SAVE_BASE64,
+  SAVE_BYTES,
+  TRACKED,
+  fakeServer,
+  showPlanet,
+  storeMemory,
+} from './show-planet';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  localStorage.clear();
+});
+
+const HISTORY = { '/commitHistory': [] };
+const OFFER = {
+  pr: { number: 4, title: 'Update projectData.json from fork', created_at: '' },
+  remixTitle: 'Louder',
+  projectData: SAVE_BASE64,
+};
+
+test('changes others offered show under Time travel, each to open', async () => {
+  storeMemory({ mine: [TRACKED] });
+  fakeServer({ ...HISTORY, '/openPR': [OFFER] });
+  const { openProject } = await showPlanet({ shown: 'mine' });
+
+  const offers = await screen.findByRole('region', { name: 'Changes offered to you' });
+  await within(offers).findByText('Louder');
+  fireEvent.click(within(offers).getByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(openProject).toHaveBeenCalledWith({ bytes: SAVE_BYTES, title: 'Louder' });
+  });
+});
+
+test('an offered change can be turned down, and leaves the list', async () => {
+  storeMemory({ mine: [TRACKED] });
+  const answers: Parameters<typeof fakeServer>[0] = { ...HISTORY, '/openPR': [OFFER] };
+  const calls = fakeServer(answers);
+  await showPlanet({ shown: 'mine' });
+
+  const offers = await screen.findByRole('region', { name: 'Changes offered to you' });
+  await within(offers).findByText('Louder');
+  answers['/openPR'] = [];
+  answers['/closePR'] = { success: true };
+  fireEvent.click(within(offers).getByRole('button', { name: 'Turn down' }));
+
+  await within(offers).findByText('No one has offered changes yet.');
+  expect(calls.find((call) => call.path === '/closePR')?.body).toEqual({
+    repoName: 'my-tune',
+    key: 'secret',
+    number: 4,
+  });
+});
+
+test('an offer from a remix without a name or a maker has plain words, and says only when', async () => {
+  storeMemory({ mine: [TRACKED] });
+  const pr = { ...OFFER.pr, created_at: new Date().toISOString() };
+  const named = { ...OFFER, pr: { ...pr, number: 5, user: { login: 'ana' } } };
+  // A server from before remix titles sends none.
+  const unnamed = { pr, projectData: SAVE_BASE64 };
+  fakeServer({ ...HISTORY, '/openPR': [unnamed, named] });
+  await showPlanet({ shown: 'mine' });
+
+  const offers = await screen.findByRole('region', { name: 'Changes offered to you' });
+  await within(offers).findByText('Changes from a remix');
+
+  expect(within(offers).getByText('just now')).toBeDefined();
+  expect(within(offers).getByText('From ana, just now')).toBeDefined();
+  expect(within(offers).queryByText(/projectData/)).toBeNull();
+});

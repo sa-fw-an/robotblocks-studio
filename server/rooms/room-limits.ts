@@ -1,6 +1,7 @@
 import { readCount } from '../config.ts';
 import type { Environment } from '../config.ts';
 import type { RateRule } from '../rate-limit.ts';
+import type { ShareLimits } from '../shares.ts';
 
 const KILOBYTE = 1024;
 const MEGABYTE = 1024 * KILOBYTE;
@@ -11,6 +12,22 @@ export const MOST_MEMBERS = 10;
 export const MOST_NAME_CHARS = 40;
 // Long enough for any step id.
 export const MOST_ID_CHARS = 100;
+
+export const FEWEST_PASSWORD_CHARS = 6;
+export const MOST_PASSWORD_CHARS = 64;
+// For the whole server. A hash takes a few hundredths of a second, so the last of these waits about a second.
+export const MOST_WAITING_HASHES = 100;
+// Far more than ever come back to one room. When a new one is needed, the oldest nobody here holds goes.
+export const MOST_PASSES = 100;
+
+// People waiting at the door of one room.
+export const MOST_WAITING = 10;
+export const QUIET_WAITER_MS = 30 * SECOND_MS;
+export const LONGEST_WAIT_MS = 10 * MINUTE_MS;
+
+export const MOST_PLACE_BLOCKS = 20;
+export const MOST_BLOCK_ID_CHARS = 64;
+export const PLACES_EVERY_MS = 100;
 
 export const MOST_STEPS_A_CALL = 50;
 export const MOST_STEP_BYTES = MEGABYTE;
@@ -38,9 +55,8 @@ export const ASSET_BODY_BYTES = Math.ceil((MOST_ASSET_BYTES * 4) / 3) + SMALL_BO
 
 // Two, so a new stream can open before the server hears that the old one is gone.
 export const MOST_STREAMS_A_MEMBER = 2;
-// Answers made but not yet taken by their callers, all together.
-export const MOST_UNSENT_BYTES = 200 * MEGABYTE;
-export const UNREAD_ANSWER_MS = 30 * SECOND_MS;
+// Answers made but not yet taken by their callers. A class that joins together from one address shares a half.
+export const MOST_UNSENT: ShareLimits = { perCaller: 100 * MEGABYTE, total: 200 * MEGABYTE };
 
 export const SWEEP_EVERY_MS = 5 * SECOND_MS;
 export const QUIET_MEMBER_MS = MINUTE_MS;
@@ -50,6 +66,14 @@ export const EMPTY_ROOM_MS = 10 * MINUTE_MS;
 export const MAKE_ROOM_RULE: RateRule = { most: 30, windowMs: 10 * MINUTE_MS };
 export const MOST_ROOMS_A_CALLER = 50;
 export const JOIN_RULE: RateRule = { most: 60, windowMs: MINUTE_MS };
+// For each room and address, so one person can't use up the guesses of the whole room.
+export const WRONG_PASSWORD_RULE: RateRule = { most: 10, windowMs: MINUTE_MS };
+// For each room, over all addresses: a guesser with many networks gets no more. Nobody with a pass has to guess.
+export const ROOM_WRONG_PASSWORD_RULE: RateRule = { most: 100, windowMs: MINUTE_MS };
+// For each room and address, so someone turned away can't keep calling the host.
+export const ASK_RULE: RateRule = { most: 10, windowMs: MINUTE_MS };
+// Counted for each member who acts as host. Each change to a password costs a slow hash.
+export const ACCESS_RULE: RateRule = { most: 30, windowMs: MINUTE_MS };
 // Counted for each member, not each address: about 30 calls a second, faster than anyone edits.
 export const MEMBER_CALL_RULE: RateRule = { most: 300, windowMs: 10 * SECOND_MS };
 // Wrong keys and broken bodies, all from one address: room for a class that reconnects together.

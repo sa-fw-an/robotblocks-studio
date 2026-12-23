@@ -26,6 +26,8 @@ export type WindowNotification = {
   kind: NotificationKind;
   words: string;
   action?: { words: string; act: () => void };
+  // Set for one that waits for an answer: it stays until then.
+  until?: AbortSignal;
 };
 
 /** The parts of the upper layers that the entry hands the Kernel, so they show up on each `api`. */
@@ -156,6 +158,11 @@ function findPluginTitle(base: BaseParts, plugin: string): string {
   return words === key ? plugin : words;
 }
 
+// Fills each `{name}` in a notification's words. A name with no value stays as it is.
+function fillValues(words: string, values: Readonly<Record<string, string>> = {}): string {
+  return words.replaceAll(/\{(\w+)\}/g, (mark, name: string) => values[name] ?? mark);
+}
+
 // A plugin names its words by its own text keys, for the notification and for its action button.
 function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] {
   const find = (key: string) => base.findText(`${plugin.info.name}.${key}`);
@@ -163,8 +170,9 @@ function makeNotify(plugin: LoadedPlugin, base: BaseParts): PluginApi['notify'] 
     const { action } = options;
     base.notify({
       kind: options.kind ?? 'info',
-      words: find(key),
+      words: fillValues(find(key), options.values),
       action: action === undefined ? undefined : { words: find(action.label), act: action.act },
+      until: options.until,
     });
   };
 }
@@ -219,8 +227,9 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
         parts.base.tools.open(`${plugin.info.name}.${name}`, options);
       },
     },
-    announce: (key, loudness) => {
-      parts.base.announce(parts.base.findText(`${plugin.info.name}.${key}`), loudness);
+    announce: (key, loudness, values) => {
+      const words = parts.base.findText(`${plugin.info.name}.${key}`);
+      parts.base.announce(fillValues(words, values), loudness);
     },
     notify: makeNotify(plugin, parts.base),
   };

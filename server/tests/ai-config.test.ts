@@ -17,18 +17,60 @@ test('a local provider needs no key, and the style is openai unless set', () => 
     style: 'openai',
     tokensField: 'max_tokens',
     reasoningEffort: undefined,
-    backupModel: undefined,
+    backup: undefined,
   });
 });
 
-test('AI_BACKUP_MODEL names the model to ask when the first is busy', () => {
+const FIRST = {
+  AI_BASE_URL: 'https://first.test/v1',
+  AI_API_KEY: 'first-key',
+  AI_MODEL: 'm',
+  AI_REASONING_EFFORT: 'none',
+};
+
+test('a backup with only a model is another model on the same provider', () => {
+  const config = readAiConfig({ ...FIRST, AI_BACKUP_MODEL: ' spare ' });
+
+  expect(config?.backup).toEqual({
+    baseUrl: 'https://first.test/v1',
+    apiKey: 'first-key',
+    model: 'spare',
+    style: 'openai',
+    tokensField: 'max_tokens',
+    reasoningEffort: 'none',
+  });
+});
+
+test('a backup may be another provider, with its own address, key and settings', () => {
   const config = readAiConfig({
-    AI_BASE_URL: 'http://x.test',
-    AI_MODEL: 'm',
-    AI_BACKUP_MODEL: ' spare ',
+    ...FIRST,
+    AI_BACKUP_BASE_URL: 'https://second.test/v1/',
+    AI_BACKUP_API_KEY: 'second-key',
+    AI_BACKUP_MODEL: 'spare',
+    AI_BACKUP_STYLE: 'anthropic',
+    AI_BACKUP_TOKENS_FIELD: 'max_completion_tokens',
+    AI_BACKUP_REASONING_EFFORT: 'low',
   });
 
-  expect(config?.backupModel).toBe('spare');
+  expect(config?.backup).toEqual({
+    baseUrl: 'https://second.test/v1',
+    apiKey: 'second-key',
+    model: 'spare',
+    style: 'anthropic',
+    tokensField: 'max_completion_tokens',
+    reasoningEffort: 'low',
+  });
+});
+
+test('a half-filled backup stops the server, so the first key never goes to another address', () => {
+  const elsewhere = { ...FIRST, AI_BACKUP_BASE_URL: 'https://second.test/v1' };
+
+  expect(() => readAiConfig({ ...elsewhere, AI_BACKUP_MODEL: 'spare' })).toThrow(
+    'AI_BACKUP_API_KEY',
+  );
+  expect(() => readAiConfig({ ...elsewhere, AI_BACKUP_API_KEY: 'second-key' })).toThrow(
+    'AI_BACKUP_MODEL',
+  );
 });
 
 test('an AI_STYLE that is not openai or anthropic stops the server from starting', () => {

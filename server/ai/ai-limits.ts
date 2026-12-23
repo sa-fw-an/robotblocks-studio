@@ -3,14 +3,23 @@ import { readCount } from '../config.ts';
 import type { Environment } from '../config.ts';
 import { makeRateLimit } from '../rate-limit.ts';
 
-/** How much the AI tools may be asked: by one caller in a minute and in a day, and by everyone in a day. */
+/** How much the AI tools may be asked: by one caller in a minute and in a day; and how many calls to the providers everyone's asks may take in a day. */
 export type AiLimits = { perMinute: number; perCallerDaily: number; dailyTotal: number };
 
 /** Why a caller may not ask now, as a word safe to send to the app. */
 type LimitProblem = 'too-many' | 'too-many-today' | 'all-used-today';
 
 /** Counts one ask when the caller may make it, or says why they may not. */
-export type CheckLimit = (callerAddress: string) => LimitProblem | undefined;
+type CheckLimit = (callerAddress: string) => LimitProblem | undefined;
+
+/** Counts one call to a provider for everyone's day, or says false when the day is used up. One ask can take a few. */
+type TakeCall = () => boolean;
+
+/** What keeps the AI tools within their limits. */
+export type AiLimit = { checkLimit: CheckLimit; takeCall: TakeCall };
+
+/** Who an ask is for: `hungUp` aborts when they stop waiting, and `takeCall` counts each call made for them. */
+export type Asker = { hungUp: AbortSignal; takeCall: TakeCall };
 
 // Enough for a learner who asks again and again, too few to run up a big bill. A script can claim
 // to be any page, so these counts are what stop one from using up the day for every learner.
@@ -34,25 +43,33 @@ function dayOf(time: number): string {
   return new Date(time).toISOString().slice(0, 'YYYY-MM-DD'.length);
 }
 
-/** Checks and counts each ask: everyone's for the day first, then the caller's for the day, then
- * the caller's in the last minute. Counts start again each day (by UTC) and when the server starts. */
-export function makeAiLimit(limits: AiLimits, now: () => number): CheckLimit {
+/** Checks each ask: everyone's calls for the day first, then the caller's asks for the day, then in the
+ * last minute. Counts start again each day (by UTC) and when the server starts. */
+export function makeAiLimit(limits: AiLimits, now: () => number): AiLimit {
   const isAllowedThisMinute = makeRateLimit({ most: limits.perMinute, windowMs: MINUTE_MS }, now);
-  const today = { day: dayOf(now()), total: 0, byCaller: new Map<string, number>() };
-  return (callerAddress) => {
+  const today = { day: dayOf(now()), calls: 0, byCaller: new Map<string, number>() };
+  const startNewDay = () => {
     const day = dayOf(now());
-    if (day !== today.day) {
-      today.day = day;
-      today.total = 0;
-      today.byCaller.clear();
-    }
+    if (day === today.day) return;
+    today.day = day;
+    today.calls = 0;
+    today.byCaller.clear();
+  };
+  const checkLimit: CheckLimit = (callerAddress) => {
+    startNewDay();
     const caller = callerGroup(callerAddress);
     const callerCount = today.byCaller.get(caller) ?? 0;
-    if (today.total >= limits.dailyTotal) return 'all-used-today';
+    if (today.calls >= limits.dailyTotal) return 'all-used-today';
     if (callerCount >= limits.perCallerDaily) return 'too-many-today';
     if (!isAllowedThisMinute(callerAddress)) return 'too-many';
-    today.total += 1;
     today.byCaller.set(caller, callerCount + 1);
     return undefined;
   };
+  const takeCall = () => {
+    startNewDay();
+    if (today.calls >= limits.dailyTotal) return false;
+    today.calls += 1;
+    return true;
+  };
+  return { checkLimit, takeCall };
 }

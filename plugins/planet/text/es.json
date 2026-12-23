@@ -11,7 +11,6 @@
     "back": "Volver a mi proyecto",
     "tutorial": "Cómo funciona",
     "search": "Buscar proyectos y personas",
-    "openSettings": "Abrir Ajustes",
     "tryAgain": "Intentar de nuevo"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Seguir mi proyecto…",
     "openHere": "Abierto ahora",
     "shown": "En Planeta",
-    "hidden": "Solo tú",
+    "hidden": "Oculto",
     "waiting": "Espera a estar en línea",
     "open": "Abrir",
     "search": "Buscar en mis proyectos",
@@ -113,6 +112,7 @@
     "waitingNote": "{count} guardados aquí esperan para sincronizar. Pueden esperar {room} más.",
     "share": "Compartir en Planeta…",
     "hide": "Ocultar de Planeta",
+    "hideNote": "Aunque esté oculto, quien tenga el enlace puede abrirlo.",
     "branch": "Crear una rama…",
     "duplicate": "Duplicar",
     "offer": "Ofrecer mis cambios…",
@@ -123,11 +123,13 @@
     "title": "Cambios que te ofrecen",
     "none": "Nadie ha ofrecido cambios todavía.",
     "by": "De {maker}, {when}",
-    "open": "Abrir"
+    "open": "Abrir",
+    "close": "Rechazar",
+    "fromRemix": "Cambios de una remezcla"
   },
   "trackDialog": {
     "title": "Seguir mi proyecto",
-    "intro": "Planeta guarda esto como el primer momento, solo para ti. Guarda más momentos después, viaja a cualquiera de ellos y compártelo cuando quieras.",
+    "intro": "Planeta guarda esto como el primer momento. Queda oculto hasta que lo compartas, pero quien tenga el enlace puede abrirlo. Guarda más momentos después, viaja a cualquiera de ellos y compártelo cuando quieras.",
     "name": "Nombre",
     "description": "¿Qué es?",
     "keyNote": "Solo este navegador podrá cambiarlo después. Si se borran los datos de este sitio, o usas otro navegador, nadie podrá.",
@@ -223,7 +225,7 @@
     "tracked": "Empezó el seguimiento. Se guarda cada momento que marcas.",
     "trackWaiting": "Estás sin conexión. El seguimiento empieza cuando vuelvas a estar en línea.",
     "shared": "Compartido en Planeta.",
-    "hidden": "Oculto. Solo tú puedes encontrarlo.",
+    "hidden": "Oculto. Quien tenga el enlace todavía puede abrirlo.",
     "reported": "Denunciado. Gracias.",
     "downloaded": "Descargado.",
     "momentSaved": "Momento guardado. Está en Viaje en el tiempo.",
@@ -232,12 +234,14 @@
     "wentBack": "Volviste a ese momento. Deshacer trae tus cambios de vuelta.",
     "cleared": "Tus cambios están deshechos. Deshacer los trae de vuelta.",
     "branched": "Rama creada.",
-    "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos."
+    "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos.",
+    "offerClosed": "Oferta rechazada."
   },
   "problems": {
-    "off": "Este servidor funciona sin Planeta. Elige otro en Ajustes.",
+    "off": "Este servidor funciona sin Planeta.",
     "noAnswer": "Planeta no responde. Inténtalo de nuevo en un momento.",
     "tooMany": "Demasiados a la vez. Espera un rato y vuelve a intentarlo.",
+    "full": "Planet está lleno. Por ahora no cabe nada nuevo.",
     "wrongKey": "Este navegador no puede cambiar ese proyecto.",
     "notFound": "Ese proyecto ya no está en Planeta.",
     "badInput": "Planeta no pudo usar eso. Revisa las palabras e inténtalo de nuevo.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "Ya hay 5 guardados esperando. Conéctate para enviarlos primero.",
     "stillWaiting": "Este proyecto espera a estar en línea primero.",
     "other": "Algo salió mal en el servidor. Inténtalo de nuevo.",
-    "notConnected": "Planeta necesita un servidor. Añade su dirección en Ajustes."
+    "notConnected": "Planeta necesita un servidor."
   },
   "link": {
     "pressPlay": "Pulsa Reproducir para escuchar este proyecto.",
     "play": "Reproducir",
-    "notConnected": "Este enlace abre un proyecto de Planeta, pero Planeta no está conectado. Añade un servidor en Ajustes y abre el enlace otra vez."
+    "notConnected": "Este enlace abre un proyecto de Planeta, pero Planeta no está conectado."
   }
 }

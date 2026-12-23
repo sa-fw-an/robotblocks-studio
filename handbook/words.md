@@ -108,26 +108,34 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 |---|---|---|
 | **server** | The optional local program in `server/` that some plugins call, like for sharing projects. The app works without it. | backend, API |
 | **server feature** | One part of the server with its own routes, like sharing projects. It is on when its lines in `server/.env` are filled in. | service, module |
-| **server address** | Where the app finds the server, like `http://localhost:8787`. A plugin reads it with `api.server.address()`. | server URL |
+| **server address** | Where the app finds the server, like `http://localhost:8787`. It is set when the app is built (`VITE_RBS_SERVER`). A plugin reads it with `api.server.address()`. | server URL |
+| **public server** | A server that people on the internet can reach. It starts only with safe settings. | production |
+| **container** | A closed box with its own files and network that a program runs in. The public server has three: the **door** callers come in by, the server, and the **exit** to the AI providers. | VM |
 | **route** | One thing the server answers, by method and path, like `GET /health`. | endpoint |
-| **connection** | The one line the app keeps open to the server (`GET /events`). The server says hello with its features when it opens, and pings every 25 seconds. Settings shows it: Connected, Connecting…, Lost connection, or Working on your own. | socket, link, subscription |
+| **connection** | The one line the app keeps open to the server (`GET /events`). The server says hello with its features when it opens, and pings every 25 seconds. It is `connected`, `connecting`, `lost`, or `off` when the app has no server. | socket, link, subscription |
 | **ping** | The small message the server sends on the connection every 25 seconds, so the app knows it is still there. | heartbeat, keep-alive |
 | **Planet** | The server feature for sharing projects: each project is a repo with its history. Track, save moments, travel back, share, find, like and remix. | gallery, community |
 | **repo** | One project on Planet, with its save, picture and every saved version. Its name is the `repoName`. | folder, record |
 | **owner key** | The secret Planet gives back when you track a project or remix one. Only it can save, share or hide that project. This browser keeps it. | password, token |
 | **version** | One saved state of a project on Planet, a commit with a short message. The window calls it a *saved moment*; **Save this moment** adds one. | revision |
 | **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Replace** ends it. **Track my project** makes the repo, hidden until you share it. | synced |
-| **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Hide** takes it back. | publish (the server's word) |
+| **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Hide** takes it out of the lists; its link still opens it. | publish (the server's word) |
 | **Time travel** | Planet's list of a project's versions, newest first, to go back to one, open it, or undo your changes since. | history panel |
 | **draft** | A new project or version saved while offline. It waits in this browser and goes to Planet when the browser is back online. | queue item |
 | **branch** | A second line of versions in a project, started from its newest one. | |
-| **offer** | Changes from a remix sent back to the project it came from, for its maker to take: a pull request. | |
+| **offer** | Changes from a remix sent back to the project it came from, for its maker to take or turn down: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork, with a new owner key, that says where it came from. | |
 | **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has three modes: the **Helper** (hints, and making or changing a project), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
 | **room** | One project that several people edit together through the server. The window calls it a *Live room*. It lives in the server's memory only, and people join it with its code. | session, channel |
 | **member** | One person in a room, with a public id and a secret key. The window says *people*. | user, client |
+| **host** | The member who chooses who may join, lets people in and removes them: whoever made the room, or the member here longest while they are gone. | owner, admin |
+| **access** | Who may join a room: `open` (anyone with the link), `password`, or `ask` (the host lets each person in). | privacy, permission |
+| **pass** | A member's secret for one room, which lets them back in without the password or asking. A member's *key* is for one visit; the pass outlives it. | token, session |
+| **waiting** | Having asked to join an `ask` room, with no answer yet. People wait at the room's *door*. | pending, lobby |
+| **place** | Where a member is in the workspace: their pointer and the blocks they selected. | cursor, presence |
 | **room snapshot** | The whole project of a room as it was after one step, sent by a member, so a new member needs only the steps after it. | save point (that one is kept in the browser) |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
+| **backup** | The second AI model, asked when the first is busy, used up, down or slow. Meanwhile the first one **rests**. | fallback |
 | **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
 | **mentor** | The AI that talks with the learner in Ask's Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |
 

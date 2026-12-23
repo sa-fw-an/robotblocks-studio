@@ -126,7 +126,9 @@ export type {
   SharedProject,
   SharingApi,
   SharingOptions,
+  ShownPerson,
   WaitingStep,
+  WorkspacePlace,
 } from './sharing';
 export { offeredFeatures } from './server';
 export type { ServerApi, ServerConnection } from './server';

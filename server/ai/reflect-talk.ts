@@ -2,15 +2,19 @@ import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
 import type { BlockSpecs } from './block-specs.ts';
 import { readProject } from './project-reader.ts';
+import { asData } from './prompt-text.ts';
 import type { MentorTurn, TalkTurn, Work } from './reflect-types.ts';
 import { ENGAGEMENTS, TURN_KINDS } from './reflect-types.ts';
 import { renderProject } from './render-project.ts';
 
 const MOST_OUTLINE_CHARACTERS = 20_000;
+// Enough to ask a good question about any project: a longer outline only costs more.
+const MOST_SENT_OUTLINE_CHARACTERS = 8_000;
 const MOST_TITLE_CHARACTERS = 200;
 // A whole talk, to its hard cap and the answer about next time: the turns are counted, so none are cut.
 const MOST_MESSAGES = 24;
 const MOST_MESSAGE_CHARACTERS = 2_000;
+const MOST_TALK_CHARACTERS = 16_000;
 // About a week of work, more than any one project takes.
 const MOST_SPENT_SECONDS = 604_800;
 
@@ -54,8 +58,9 @@ function readTalk(body: JsonValue | undefined): TalkTurn[] | undefined {
   if (!Array.isArray(messages) || messages.length > MOST_MESSAGES || messages.length % 2 === 1) {
     return undefined;
   }
-  const talk = messages.map(readTurn);
-  return talk.every((turn) => turn !== undefined) ? talk : undefined;
+  const talk = messages.map(readTurn).filter((turn) => turn !== undefined);
+  const chars = talk.reduce((sum, { text }) => sum + text.length, 0);
+  return talk.length === messages.length && chars <= MOST_TALK_CHARACTERS ? talk : undefined;
 }
 
 // The project's blocks: rendered from the project file when the app sends one, else the app's outline.
@@ -64,9 +69,7 @@ function readOutline(specs: BlockSpecs, body: JsonValue | undefined): string | u
   if (project === undefined)
     return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
   const tree = readProject(project);
-  return tree === undefined
-    ? undefined
-    : renderProject(specs, tree).slice(0, MOST_OUTLINE_CHARACTERS);
+  return tree === undefined ? undefined : renderProject(specs, tree);
 }
 
 function readOptionalText(
@@ -98,7 +101,8 @@ function readWork(specs: BlockSpecs, body: JsonValue | undefined): Work | undefi
   const spentSeconds = readSpentSeconds(body);
   if (outline === undefined || kind === undefined || title === undefined) return undefined;
   if (previousNextStep === undefined || spentSeconds === null) return undefined;
-  return { title, outline, kind, spentSeconds, previousNextStep };
+  const sentOutline = asData(outline.slice(0, MOST_SENT_OUTLINE_CHARACTERS));
+  return { title, outline: sentOutline, kind, spentSeconds, previousNextStep };
 }
 
 /** A reflection body, or undefined when a field is missing, wrong or too long: `{ outline, mentor,

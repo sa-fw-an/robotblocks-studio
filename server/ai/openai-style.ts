@@ -1,9 +1,13 @@
 import { fieldOf } from '../json.ts';
-import type { AiConfig } from './ai-config.ts';
+import type { AiProvider } from './ai-config.ts';
 import type { ModelRequest, ProviderCall } from './model-types.ts';
 
+// A thinking model's thinking counts towards the answer limit. This leaves room for a little thinking and an
+// answer, and still fits a free tier that counts the limit itself, like Groq's.
+const LEAST_THINKING_TOKENS = 3_000;
+
 /** A Chat Completions call, as OpenAI, Groq, OpenRouter, Ollama, LM Studio and vLLM all take it. */
-export function openAiCall(config: AiConfig, request: ModelRequest): ProviderCall {
+export function openAiCall(config: AiProvider, request: ModelRequest): ProviderCall {
   const headers: Record<string, string> = { 'content-type': 'application/json' };
   // A local provider, like Ollama, needs no key.
   if (config.apiKey !== '') headers.authorization = `Bearer ${config.apiKey}`;
@@ -12,12 +16,12 @@ export function openAiCall(config: AiConfig, request: ModelRequest): ProviderCal
     ...request.messages.map((message) => ({ role: message.role, content: message.text })),
   ];
   const effort = config.reasoningEffort;
-  // A thinking model's thinking counts towards the answer limit and can use it all up, so a model
-  // that thinks gets no limit: the tool's rules keep its words short.
   const isThinking = effort !== undefined && effort !== 'none';
-  const body = isThinking
-    ? { model: config.model, messages }
-    : { model: config.model, messages, [config.tokensField]: request.maxTokens };
+  // Never without a limit: an answer that goes on and on is paid for too.
+  const mostTokens = isThinking
+    ? Math.max(request.maxTokens, LEAST_THINKING_TOKENS)
+    : request.maxTokens;
+  const body = { model: config.model, messages, [config.tokensField]: mostTokens };
   return {
     url: `${config.baseUrl}/chat/completions`,
     headers,

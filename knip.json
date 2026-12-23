@@ -6,13 +6,14 @@
       "project": ["scripts/*.ts", "scripts/tests/*.ts", "*.{js,ts}"]
     },
     "server": {
+      "entry": ["moderate-planet.ts", "container/*.ts"],
       "project": ["**/*.ts"]
     },
     "plugins/*": {
       "entry": ["plugin.ts", "main.ts", "services.ts"]
     },
     "apps/studio": {
-      "entry": ["example-pictures/draw-picture.ts"],
+      "entry": ["example-pictures/draw-picture.ts", "e2e/check-build.ts"],
       "project": [
         "src/**/*.{ts,tsx}",
         "sw/**/*.ts",

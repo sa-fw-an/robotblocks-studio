@@ -212,7 +212,6 @@
       "sections": {
         "general": "Llapanpaq",
         "look": "Rikchaynin, sayaynin ima",
-        "online": "Internet",
         "plugins": "Bloquekuna, llamk’anakuna"
       },
       "reset": "Ñawpaq kasqanman kutichiy",
@@ -265,19 +264,6 @@
       "whatYouMake": {
         "label": "Ima ruwasqayki",
         "help": "Mayqin bloquekuna, llamk’anakunapas ñawpaqta rikhurinku. Tikrachispaqa uraypi yapanakunatapas tikrachinki."
-      },
-      "server": {
-        "label": "Servidorpa tiyanan",
-        "help": "Computadoraykipi huk servidor Tapuy, Planeta ima yapayta atin. Ch’usaqta saqiy sapallayki llamk’anaykipaq.",
-        "example": "http://localhost:8787",
-        "off": "Sapallayki llamk'achkanki.",
-        "connecting": "Tinkichkan…",
-        "lost": "Tinkiy chinkarqun, huktawan kallpachakuchkan. Servidor purichkanchus chayta qhaway.",
-        "connected": "Tinkisqa: kay servidorqa {features} quykun.",
-        "offersNothing": "Tinkisqa, ichaqa kay servidorqa manaraq imatapas quykunchu.",
-        "badAddress": "Chayqa mana web tiyanachu. http:// utaq https:// nisqawan qallarin.",
-        "turnOn": "{plugins} hap’ichiy",
-        "allOn": "Llapan quykusqanqa hap’ichisqañam"
       },
       "install": "Appta churay",
       "installHelp": "RobotBlocks Studio kay aparatupi churay, app hina kicharikunanpaq, internet mana kaqtinpas."
