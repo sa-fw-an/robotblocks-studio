@@ -105,6 +105,22 @@ test('text with $ signs in it prints as it is', async () => {
   expect(screen.getByRole('log').textContent).toContain('Line 2: $$5 $&');
 });
 
+test('once the editor closes, a block prints with its line in the code of the blocks', async () => {
+  const { record, changeProject, sendMessage } = await editCode(TWO_LINES);
+  await pressPlay();
+  const ran = record.ran[0]?.project.blocks ?? {};
+  const [clear = ''] = Object.keys(ran).filter((id) => ran[id]?.name === 'turtle.clear');
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+  await changeProject(makeProject({ [clear]: { name: 'turtle.clear' } }, [clear]));
+
+  await act(async () => {
+    sendMessage('logic.printed', { text: 'hello', thread: 1, block: clear });
+    await Promise.resolve();
+  });
+
+  expect(screen.getByRole('log').textContent).toContain('Line 2: hello');
+});
+
 test('blocks of a run of edited code never take the id of a block in the project', async () => {
   const { record } = await showCode(makeProject({ code1: { name: 'turtle.clear' } }, ['code1']));
   fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
