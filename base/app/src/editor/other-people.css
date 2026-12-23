@@ -1,0 +1,101 @@
+/* The other people in the workspace: their pointers, names and rings. They take no presses.
+   Each part's `color` is the person's own, set where it is drawn (other-people.tsx). */
+
+.rbs-other-people {
+  pointer-events: none;
+}
+
+.rbs-person-pointer {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.rbs-person-pointer[data-still] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Places come about every 120 ms, so an even glide of that length joins one to the next. */
+  .rbs-person-pointer {
+    transition:
+      transform 120ms linear,
+      opacity var(--rbs-motion-calm) var(--rbs-ease-out);
+  }
+}
+
+.rbs-person-mark {
+  transform-origin: 0 0;
+}
+
+.rbs-person-arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.rbs-person-arrow path {
+  fill: currentColor;
+  stroke: var(--ui-panel);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+
+.rbs-person-mark > .rbs-person-name {
+  position: absolute;
+  left: 13px;
+  top: 17px;
+}
+
+.rbs-person-name {
+  display: block;
+  box-sizing: border-box;
+  max-width: 160px;
+  padding: 2px 6px;
+  overflow: hidden;
+  border-radius: var(--rbs-radius-badge);
+  background: currentColor;
+  font-size: var(--rbs-text-xs);
+  font-weight: var(--rbs-weight-strong);
+  line-height: 16px;
+}
+
+.rbs-person-name > span {
+  display: block;
+  overflow: hidden;
+  color: var(--ui-textOnColor);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rbs-person-tags {
+  position: absolute;
+  display: flex;
+  gap: 2px;
+  width: max-content;
+  transform: translateY(calc(-100% - 4px));
+  transform-origin: 0 0;
+}
+
+.rbs-person-rings {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+}
+
+.rbs-person-rings path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+/* The right-to-left workspace is drawn mirrored, so the arrow and the names are flipped back. */
+[dir='rtl'] .rbs-person-mark,
+[dir='rtl'] .rbs-person-tags .rbs-person-name > span {
+  transform: scaleX(-1);
+}

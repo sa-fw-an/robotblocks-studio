@@ -66,6 +66,8 @@ A server that offered the feature and then goes away hides nothing, so a chat or
 - `receive(steps)` takes in the next numbered steps, your own too. It puts the waiting steps back on top, and gives how many no longer fitted and were `dropped`.
 - When `receive` throws, this app's project differs from the others'. Get the project from the server again and start with it as `agreedText`.
 - Opening another project ends the sharing.
+- `watchPlace(report)` tells you where this app's own pointer is in the workspace and which blocks are selected, or null for nowhere. It can come many times a second, so send only the newest one, now and then.
+- `showPeople(people)` draws the others: a pointer with a name for each, and a ring round the blocks they selected. Give each person a colour from 0 to 7. Call it with an empty list when you leave.
 
 The base checks every step that comes in, so a broken one never reaches the project.
 
