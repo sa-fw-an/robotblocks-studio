@@ -5,6 +5,8 @@ import { sendRead } from '../lib/send-read.ts';
 
 // The most used tags are the ones shown as buttons.
 const DISPLAYED_TAGS = 8;
+// What a project made without tags has in their place.
+const NO_TAGS = 'default';
 
 type TagEntry = {
   TagName: string;
@@ -26,7 +28,7 @@ function countTopics(): Map<string, number> {
     const topics = textOf(row, 'theme')
       .split(',')
       .map((topic) => topic.trim().toLowerCase());
-    for (const topic of topics.filter((name) => name !== '')) {
+    for (const topic of topics.filter((name) => name !== '' && name !== NO_TAGS)) {
       topicCounts.set(topic, (topicCounts.get(topic) ?? 0) + 1);
     }
   }
