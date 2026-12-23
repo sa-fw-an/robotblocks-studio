@@ -65,7 +65,7 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 
 What comes in is from strangers, so each thing has a limit:
 
-- **Calls an hour** from one caller: 60 new projects, 300 changes and likes, 10 publishes, 5 reports, 20 changes of visibility, 600 reads of whole saves, versions or zips, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /64.
+- **Calls an hour** from one caller: 60 new projects, 300 changes and likes, 10 publishes, 5 reports, 20 changes of visibility, 600 reads of whole saves, versions or zips, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
 - **Bytes a day** from one caller: 100 MB sent or copied (`middleware/daily-share.ts`), then 429.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
 - **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.

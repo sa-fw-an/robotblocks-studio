@@ -21,6 +21,7 @@ import { handleCreatePR } from '../controllers/pull-request.ts';
 import { handleReportProject } from '../controllers/report-project.ts';
 import { handleSearchProjects } from '../controllers/search-projects.ts';
 import { handleToggleVisibility } from '../controllers/toggle-visibility.ts';
+import { IPV6_CALLER_BITS } from '../../caller-group.ts';
 import { jsonBody } from '../../read-body.ts';
 import type { BodySize } from '../../read-body.ts';
 import { announceGitHostMode } from '../lib/choose-git-host.ts';
@@ -34,8 +35,6 @@ const ONE_HOUR_MS = 60 * 60 * 1000;
 const SAVE_BODY: BodySize = { mostBytes: 10_000_000 };
 // For the calls with no save: a picture is the biggest thing in them.
 const SMALL_BODY: BodySize = { mostBytes: 300_000 };
-// One home or phone often holds a whole IPv6 /64, so it counts as one caller, as in the rest of the server.
-const IPV6_SUBNET = 64;
 
 /** At most `limit` calls an hour from one caller, then 429 with `error`. */
 function hourlyLimit(limit: number, error: string) {
@@ -44,7 +43,7 @@ function hourlyLimit(limit: number, error: string) {
     limit,
     standardHeaders: true,
     legacyHeaders: false,
-    ipv6Subnet: IPV6_SUBNET,
+    ipv6Subnet: IPV6_CALLER_BITS,
     message: { error },
   });
 }
