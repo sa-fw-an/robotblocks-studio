@@ -1,5 +1,5 @@
 import type { Clock } from '@rbs/plugin-api';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { LOOK_AHEAD_SECONDS, runHeadless } from '../src/index';
 import {
   makeLiveEngine,
@@ -9,6 +9,11 @@ import {
   saidWords,
   sayWaitSay,
 } from './test-program';
+
+// A tick stops early after 8 ms of page time, so a busy computer could split one tick in two.
+beforeEach(() => {
+  vi.spyOn(performance, 'now').mockReturnValue(0);
+});
 
 afterEach(() => {
   vi.restoreAllMocks();
