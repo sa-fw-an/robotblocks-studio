@@ -28,11 +28,16 @@ export type Member = {
   mayCall: IsAllowed;
 };
 
+/** The bytes used by rooms: for their snapshots with kept steps, and for their files. */
+type UsedMemory = { projectBytes: number; assetBytes: number };
+
+/** A caller group with rooms it made, and the memory those rooms use together. */
+export type Maker = UsedMemory & { caller: string; roomCount: number };
+
 /** One project that several people edit. It lives in memory only. */
 export type Room = {
   code: string;
-  // The caller group that made it.
-  madeBy: string;
+  maker: Maker;
   members: Map<string, Member>;
   membersEvent: string;
   history: StepHistory;
@@ -48,9 +53,9 @@ export type Room = {
 /** Every room, with the memory they use together. */
 export type Rooms = {
   byCode: Map<string, Room>;
+  // By caller group. One with no rooms left is forgotten.
+  makers: Map<string, Maker>;
   limits: ServerLimits;
   now: () => number;
-  // The bytes of every room's snapshot and kept steps.
-  projectBytes: number;
-  assetBytes: number;
+  used: UsedMemory;
 };

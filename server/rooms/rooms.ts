@@ -2,6 +2,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { fieldOf, readTrimmedText } from '../json.ts';
 import type { Reply } from '../json.ts';
 import { makeRateLimit } from '../rate-limit.ts';
+import { countBytes, hasSpace } from './memory.ts';
 import { endStreams, tellMembers } from './member-streams.ts';
 import { BAD_REQUEST, FORBIDDEN, NO_ROOM, ROOM_FULL } from './replies.ts';
 import { SERVER_FULL, TOO_BIG, TOO_MANY } from './replies.ts';
@@ -28,7 +29,13 @@ function makeCode(byteCount: number): string {
 }
 
 export function makeRooms(limits: ServerLimits, now: () => number): Rooms {
-  return { byCode: new Map(), limits, now, projectBytes: 0, assetBytes: 0 };
+  return {
+    byCode: new Map(),
+    makers: new Map(),
+    limits,
+    now,
+    used: { projectBytes: 0, assetBytes: 0 },
+  };
 }
 
 function readName(body: unknown): string | undefined {
@@ -51,23 +58,32 @@ function addMember(room: Room, name: string, now: () => number): Member {
   return member;
 }
 
-function countRoomsMadeBy(rooms: Rooms, caller: string): number {
-  return [...rooms.byCode.values()].filter((room) => room.madeBy === caller).length;
+function addRoom(rooms: Rooms, room: Room): void {
+  rooms.byCode.set(room.code, room);
+  rooms.makers.set(room.maker.caller, room.maker);
+  room.maker.roomCount += 1;
+  countBytes(rooms, room, 'projectBytes', room.project.length);
 }
 
-/** Makes a room with the caller as its first member. `madeBy` is their caller group. */
-export function makeRoom(rooms: Rooms, madeBy: string, body: unknown): Reply {
+/** Makes a room with the caller as its first member. `caller` is their caller group. */
+export function makeRoom(rooms: Rooms, caller: string, body: unknown): Reply {
   const name = readName(body);
   const text = fieldOf(body, 'project');
   if (name === undefined || typeof text !== 'string' || text === '') return BAD_REQUEST;
   const project = Buffer.from(text);
   if (project.length > MOST_PROJECT_BYTES) return TOO_BIG;
-  if (countRoomsMadeBy(rooms, madeBy) >= MOST_ROOMS_A_CALLER) return TOO_MANY;
-  const isOutOfMemory = rooms.projectBytes + project.length > rooms.limits.projectBytes;
-  if (rooms.byCode.size >= rooms.limits.rooms || isOutOfMemory) return SERVER_FULL;
+  const maker = rooms.makers.get(caller) ?? {
+    caller,
+    roomCount: 0,
+    projectBytes: 0,
+    assetBytes: 0,
+  };
+  if (maker.roomCount >= MOST_ROOMS_A_CALLER) return TOO_MANY;
+  if (rooms.byCode.size >= rooms.limits.rooms) return SERVER_FULL;
+  if (!hasSpace(rooms, maker, 'projectBytes', project.length)) return SERVER_FULL;
   const room: Room = {
     code: makeCode(ROOM_CODE_BYTES),
-    madeBy,
+    maker,
     members: new Map(),
     membersEvent: '',
     history: new StepHistory(),
@@ -77,8 +93,7 @@ export function makeRoom(rooms: Rooms, madeBy: string, body: unknown): Reply {
     assetBytes: 0,
     emptySince: rooms.now(),
   };
-  rooms.byCode.set(room.code, room);
-  rooms.projectBytes += project.length;
+  addRoom(rooms, room);
   const { id, key } = addMember(room, name, rooms.now);
   return { status: 201, body: { room: room.code, member: id, key, seq: 0 } };
 }
@@ -128,8 +143,10 @@ export function removeMember(rooms: Rooms, room: Room, member: Member): void {
 
 function endRoom(rooms: Rooms, room: Room): void {
   rooms.byCode.delete(room.code);
-  rooms.projectBytes -= room.project.length + room.history.bytes;
-  rooms.assetBytes -= room.assetBytes;
+  countBytes(rooms, room, 'projectBytes', -(room.project.length + room.history.bytes));
+  countBytes(rooms, room, 'assetBytes', -room.assetBytes);
+  room.maker.roomCount -= 1;
+  if (room.maker.roomCount === 0) rooms.makers.delete(room.maker.caller);
 }
 
 /** Takes out every member with no open stream and no call for a minute, and ends every room that stayed empty. */
