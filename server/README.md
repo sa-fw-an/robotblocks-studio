@@ -60,7 +60,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `open-calls.ts` | Lets one caller keep 700 calls open at once, event streams too, then answers 429. |
 | `cors.ts` | The headers that let an allowed app page read the answers. |
 | `container/` | The public server's containers: the image, the door, the exit and their settings. |
-| `moderate-planet.ts` | The command that lists reports and deletes a project from Planet. |
+| `moderate-planet.ts` | The command that lists reports, projects and accounts, and deletes a project or an account from Planet. |
 | `features.ts` | The list of every feature. |
 | `caller-group.ts` | The group a caller's address counts in: an IPv6 address by its /56, any other as itself. |
 | `rate-limit.ts` | Counts each caller's calls in a window of time, for routes anyone can call. A caller quiet for a whole window is forgotten. |
@@ -71,7 +71,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 
 ## Planet
 
-Planet shares projects: each one is a public repo in a GitHub organisation, with its save, a picture and its history of commits. Anyone can find, like, download, fork and report a project; only its owner, with the secret owner key it got when it was made, can change, publish or hide it. It is on when `GIT_PLANET=on`, and its routes are at `/api/github`. Until you switch it with `GITHUB_MODE=real` and the GitHub App settings, it uses a local stand-in for GitHub that keeps every repo in `server/data/git-planet/`, so nothing is published. How it works, its settings and routes: [git-planet/README.md](git-planet/README.md).
+Planet shares projects: each one is a public repo in a GitHub organisation, with its save, a picture and its history of commits. Anyone can find, like, download, fork and report a project; only its maker, signed in with a username and a password, can change, publish or hide it. It is on when `GIT_PLANET=on`, and its routes are at `/api/github`. Until you switch it with `GITHUB_MODE=real` and the GitHub App settings, it uses a local stand-in for GitHub that keeps every repo in `server/data/git-planet/`, so nothing is published. How it works, its settings and routes: [git-planet/README.md](git-planet/README.md).
 
 ## Live rooms
 

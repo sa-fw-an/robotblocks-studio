@@ -5,8 +5,9 @@ import { expect, test, vi } from 'vitest';
 import { readPicture } from '../../git-planet/lib/picture-check.ts';
 import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
-import { send, startPlanet } from './planet-server.ts';
+import { send, sendAs, startPlanet } from './planet-server.ts';
 import { asDataUrl, pngOfSize } from './sample-pictures.ts';
+import { signedInAs } from './test-accounts.ts';
 
 // No mocks: a stranger's calls run end to end against the local stand-in for GitHub.
 vi.stubEnv('SQLITE_PATH', ':memory:');
@@ -15,11 +16,7 @@ const repos = join(folder, 'repos', 'local');
 
 async function createProject(address: string, more: object) {
   const { status, body } = await send(address, 'POST', '/create', { projectData: 'b25l', ...more });
-  return {
-    status,
-    repoName: String(fieldOf(body, 'repository')),
-    key: String(fieldOf(body, 'key')),
-  };
+  return { status, repoName: String(fieldOf(body, 'repository')) };
 }
 
 test.each(['../../escape', '..', '--upload-pack=touch x', '/etc/passwd', 'a\0b'])(
@@ -39,10 +36,10 @@ test.each(['../../escape', '..', '--upload-pack=touch x', '/etc/passwd', 'a\0b']
 
 test('a commit message that looks like a git option is only words', async () => {
   const address = await startPlanet();
-  const { repoName, key } = await createProject(address, { repoName: 'option-song' });
+  const { repoName } = await createProject(address, { repoName: 'option-song' });
 
   const commitMessage = '--amend; $(touch pwned)';
-  await send(address, 'PUT', '/edit', { repoName, key, projectData: 'dHdv', commitMessage });
+  await send(address, 'PUT', '/edit', { repoName, projectData: 'dHdv', commitMessage });
 
   const { body } = await send(address, 'GET', `/commitHistory?repoName=${repoName}`);
   expect(JSON.stringify(body)).toContain(commitMessage);
@@ -61,17 +58,16 @@ test.each(['--output=x', ':/Add', 'main^{/Add}', 'HEAD@{1}'])(
   },
 );
 
-test('a branch, and an offer from a remix, need the owner key', async () => {
+test("a branch, and an offer from a remix, need the project's owner", async () => {
   const address = await startPlanet();
   const victim = await createProject(address, { repoName: 'victim-song' });
-  const mine = await createProject(address, { repoName: 'stranger-song' });
-  const wrongKey = { key: mine.key };
+  const branch = { repoName: victim.repoName, branchName: 'mine' };
+  const offer = { forkRepo: victim.repoName, updatedProjectData: 'bmV3' };
 
-  const branch = { repoName: victim.repoName, branchName: 'mine', ...wrongKey };
-  const offer = { forkRepo: victim.repoName, updatedProjectData: 'bmV3', ...wrongKey };
-
-  expect((await send(address, 'POST', '/createBranch', branch)).status).toBe(403);
-  expect((await send(address, 'POST', '/create-pr', offer)).status).toBe(403);
+  expect((await sendAs('ben')(address, 'POST', '/createBranch', branch)).status).toBe(403);
+  expect((await sendAs('ben')(address, 'POST', '/create-pr', offer)).status).toBe(403);
+  expect((await sendAs(null)(address, 'POST', '/createBranch', branch)).status).toBe(401);
+  expect((await sendAs(null)(address, 'POST', '/create-pr', offer)).status).toBe(401);
 });
 
 test('a text longer than anyone types, or too many tags, gets 400', async () => {
@@ -79,7 +75,7 @@ test('a text longer than anyone types, or too many tags, gets 400', async () => 
 
   const long = await createProject(address, { projectName: 'x'.repeat(101) });
   const tags = Array.from({ length: 11 }, () => 'loop');
-  const tagged = await send(address, 'POST', '/publish', { repoName: 'any', key: 'k', tags });
+  const tagged = await send(address, 'POST', '/publish', { repoName: 'any', tags });
 
   expect(long.status).toBe(400);
   expect(tagged.status).toBe(400);
@@ -111,12 +107,12 @@ test('a remix of a remix keeps a name short enough for a folder', async () => {
 
 test('a save that is not one text is refused everywhere a save comes in', async () => {
   const address = await startPlanet();
-  const { repoName, key } = await createProject(address, { repoName: 'text-song' });
+  const { repoName } = await createProject(address, { repoName: 'text-song' });
   const parts = [{}, {}];
 
   const made = await createProject(address, { projectData: parts });
-  const edit = { repoName, key, commitMessage: 'Parts', projectData: parts };
-  const offer = { forkRepo: repoName, key, updatedProjectData: parts };
+  const edit = { repoName, commitMessage: 'Parts', projectData: parts };
+  const offer = { forkRepo: repoName, updatedProjectData: parts };
 
   expect(made.status).toBe(400);
   expect((await send(address, 'PUT', '/edit', edit)).status).toBe(400);
@@ -130,7 +126,11 @@ test('a packed body is refused by every route of Planet that reads one', async (
   for (const path of ['/create', '/fork', '/forkHistory', '/create-pr', '/createBranch']) {
     const { status } = await fetch(`${address}${path}`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'content-encoding': 'gzip' },
+      headers: {
+        'content-type': 'application/json',
+        'content-encoding': 'gzip',
+        ...signedInAs('ana'),
+      },
       body: packed,
     });
     expect(status, path).toBe(415);

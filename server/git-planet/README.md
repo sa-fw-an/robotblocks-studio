@@ -5,12 +5,24 @@ Planet shares projects as repos in one GitHub organisation. Each project is a pu
 | File               | What                                                                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `projectData.json` | The project's save. Each change is a commit, so the repo is its history.                                                                               |
-| `metaData.json`    | Its name, tags (`theme`), maker, dates, and the SHA-256 hash of its **owner key**. A fork also has `forkedFrom`, the address of the repo it came from. |
+| `metaData.json`    | Its name, tags (`theme`) and dates. A fork also has `forkedFrom`, the address of the repo it came from. It says nothing of whose the project is. |
 | `thumbnail.png`    | Its picture, when it has one.                                                                                                                          |
 
-There are no accounts. Making a project gives back a secret owner key; the app keeps it, and only the key's owner can change, publish or hide the project. The server keeps only its hash, in `metaData.json` and in SQLite.
+Anyone may look, open, like and report. Making, changing, publishing or hiding a project needs an **account**: see [Accounts](#accounts).
 
 Until it is switched to the real GitHub, Planet uses a **local stand-in** for it, and nothing leaves this computer: see [Local or real GitHub](#local-or-real-github). On the real GitHub, the server acts as a **GitHub App**: it signs a short token with the App's private key (RS256, `lib/generate-jwt.ts`), trades it for an installation token (`services/get-token.ts`), and calls GitHub with octokit. A list of every project, the likes and a search index are kept in SQLite (`node:sqlite`, with its FTS5 full-text search), so listing and searching never call GitHub. A new project stays hidden there (`visible = 0`) until its owner publishes it.
+
+## Accounts
+
+An account is a username and a password, and nothing else about the person: no email, no real name. They are kept only in SQLite, never in a repo, a zip or the log. A project belongs to the account that made it (`project_owners`), and the server writes the maker's name from there, never from what a call says.
+
+- **Password**: 8 to 200 characters of any kind, but not one of the 2000 most common (`lib/easy-passwords.txt`), only digits, one letter again and again, or the username. Kept as a scrypt hash with its own salt and its settings (`lib/password-hash.ts`): 32 MB each, one at a time, 60 in line, then 503 `busy`.
+- **Session**: signing in gives a token of 32 random bytes, sent as `Authorization: Bearer <token>`. Only its hash is kept. It ends 30 days after its last use, or a little before (`services/sessions.ts`), and an account has at most 20.
+- **Recovery code**: 24 random letters, shown once when the account is made. It gives a new password without the old one, works once, and the answer has the next code. Without the password and the code, nobody can open the account again.
+- **A new password**, by either way, ends every other session. Changing it, or deleting the account, asks for the password again.
+- **Guessing** (`services/check-password.ts`): after each wrong password one caller waits longer for that name, up to 5 minutes. All callers together get 50 tries for one name in 10 minutes. The recovery code and open sessions work all the while, so nobody can lock an owner out. An unknown name and a wrong password get the same answer in about the same time.
+
+A project from before accounts has no owner, only the hash of its **owner key**. Its key still opens it, until someone signed in claims it with that key. Then the key stops working.
 
 ## Local or real GitHub
 
@@ -35,27 +47,37 @@ To switch to the real GitHub later, set it up as below and put `GITHUB_MODE=real
 
 ## Routes
 
-Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON, up to 10 MB with a save in it and 300 KB without. A save is one text, never loose JSON. An owner-only route checks `key` against the hash in the repo's `metaData.json` first (`middleware/verify-owner.ts`): a wrong key answers 403, a repo it can't read 404.
+Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON, up to 10 MB with a save in it and 300 KB without. A save is one text, never loose JSON. A route marked **account** answers 401 without a session. An **owner only** route (`middleware/verify-owner.ts`) needs the session of the project's owner: someone else gets 403, an unknown project 404. For a project nobody claimed yet, it takes `key`, the owner key, instead.
 
 | Route                                        | What                                                                                                                                                                                                                                                |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /create`                               | Body: `projectData` (needed), `repoName`, `projectName`, `description`, `theme` (tags, split by commas), `creatorName`, `thumbnail` (a PNG data URL). Makes the repo and answers `{ success, key, repository }`. A taken name gets a random ending. |
-| `POST /fork`                                 | Body: `repositoryName`, `creatorName`. Copies the newest save into a new repo with a new key: `{ repoName, key, projectData, description }`.                                                                                                        |
-| `POST /forkHistory`                          | Body: `sourceRepo`, `creatorName`. Like `/fork`, but the new repo keeps every commit.                                                                                                                                                               |
-| `PUT /edit`                                  | Owner only. Body: `repoName`, `key`, `projectData`, `commitMessage`. Commits the new save.                                                                                                                                                          |
-| `POST /publish`                              | Owner only. Body: `repoName`, `key`, and any of `projectName`, `description`, `tags` (a list), `thumbnail` (a PNG data URL). Shows the project on Planet.                                                                                           |
-| `PUT /toggleVisibility`                      | Body: `repoName`, `key`, `visible` (true or false). The owner shows or hides the project.                                                                                                                                                           |
-| `POST /create-pr`                            | Owner of the fork only. Body: `forkRepo`, `key`, `updatedProjectData`. Opens a pull request on the project the fork came from: `{ success, prUrl }`.                                                                                                |
+| `POST /create`                               | Account. Body: `projectData` (needed), `repoName`, `projectName`, `description`, `theme` (tags, split by commas), `thumbnail` (a PNG data URL). Makes the repo and answers `{ success, repository }`. A taken name gets a random ending. |
+| `POST /fork`                                 | Account. Body: `repositoryName`. Copies the newest save into a new repo of your own: `{ repoName, projectData, description }`.                                                                                                        |
+| `POST /forkHistory`                          | Account. Body: `sourceRepo`. Like `/fork`, but the new repo keeps every commit.                                                                                                                                                               |
+| `PUT /edit`                                  | Owner only. Body: `repoName`, `projectData`, `commitMessage`. Commits the new save.                                                                                                                                                          |
+| `POST /publish`                              | Owner only. Body: `repoName`, and any of `projectName`, `description`, `tags` (a list), `thumbnail` (a PNG data URL). Shows the project on Planet.                                                                                           |
+| `PUT /toggleVisibility`                      | Owner only. Body: `repoName`, `visible` (true or false). Shows or hides the project.                                                                                                                                                           |
+| `POST /create-pr`                            | Owner of the fork only. Body: `forkRepo`, `updatedProjectData`. Opens a pull request on the project the fork came from: `{ success, prUrl }`.                                                                                                |
 | `GET /openPR?repo=`                          | The repo's open pull requests, each with the save on its branch.                                                                                                                                                                                    |
-| `POST /closePR`                              | Owner of the project it was offered to only. Body: `repoName`, `key`, `number`. Closes an open pull request without taking it, and deletes its branch.                                                                                              |
-| `POST /createBranch`                         | Owner only. Body: `repoName`, `key`, `branchName` (letters, digits, dots and dashes), `branchedFrom` (default `main`).                                                                                                                              |
+| `POST /closePR`                              | Owner of the project it was offered to only. Body: `repoName`, `number`. Closes an open pull request without taking it, and deletes its branch.                                                                                              |
+| `POST /createBranch`                         | Owner only. Body: `repoName`, `branchName` (letters, digits, dots and dashes), `branchedFrom` (default `main`).                                                                                                                              |
 | `GET /commitHistory?repoName=`               | The repo's commits, as GitHub lists them.                                                                                                                                                                                                           |
 | `GET /getProjectData?repoName=`              | The newest save, as `{ content }`.                                                                                                                                                                                                                  |
 | `GET /getProjectDataAtCommit?repoName=&sha=` | The save as it was at one commit.                                                                                                                                                                                                                   |
 | `GET /allRepos?page=&limit=&sort=&topic=`    | One page of the published projects: `{ data, meta: { page, limit, total, totalPages } }`. `sort` is `createdAt` (default), `likes`, `downloads` or `projectName`; `topic` keeps only those with that tag. 24 a page, at most 50.                    |
 | `GET /search?q=&page=&limit=`                | Like `allRepos`, for the projects whose name, description or maker has every word of `q` (up to 100 letters), best match first.                                                                                                                     |
+| `GET /mine` | Account. Every project of yours, hidden ones too, last changed first, each with `remixedFrom`: `{ data }`. |
+| `GET /maker/:username?page=&limit=` | Like `allRepos`, for the published projects of one maker, newest first. |
+| `POST /claim` | Account. Body: `repoName`, `key`. Makes a project from before accounts yours. |
+| `POST /account/signUp` | Body: `username`, `password`. Answers `{ username, token, recoveryCode }`. |
+| `POST /account/signIn` | Body: `username`, `password`. Answers `{ username, token }`. |
+| `POST /account/recover` | Body: `username`, `recoveryCode`, `newPassword`. Answers like `signUp`, with the next code. |
+| `GET /account/me` | Account. `{ username }`. |
+| `POST /account/signOut` | Account. Ends this session. |
+| `POST /account/changePassword` | Account. Body: `password`, `newPassword`. Answers `{ username, token }`. |
+| `POST /account/delete` | Account. Body: `password`. Deletes the account and all its projects. |
 | `GET /tagManifest`                           | Every tag of the published projects, with how often each is used; the 8 most used are shown as buttons.                                                                                                                                             |
-| `GET /project/:repoName`                     | One published project's public columns.                                                                                                                                                                                                             |
+| `GET /project/:repoName`                     | One published project's public columns. `maker` is its owner's username, or null.                                                                                                                                                                                                             |
 | `POST /like`                                 | Body: `repoName`, `userId`, `like` (true or false). Each `userId` counts once: `{ repoName, liked, likes }`, where `liked` says whether anything changed.                                                                                           |
 | `GET /likes/:repoName`                       | `{ repoName, likes }`.                                                                                                                                                                                                                              |
 | `GET /thumbnail/:repoName`                   | The picture, with an `ETag` so a browser that has it gets a short 304.                                                                                                                                                                              |
@@ -66,7 +88,7 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 
 What comes in is from strangers, so each thing has a limit:
 
-- **Calls an hour** from one caller: 60 new projects, 300 changes and likes, 10 publishes, 5 reports, 20 changes of visibility, 600 reads of whole saves, versions, offers or zips, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
+- **Calls an hour** from one caller: 60 new projects, 300 changes and likes, 10 publishes, 5 reports, 20 changes of visibility, 40 new accounts, 150 sign-ins, 30 recovery codes, 30 changes of an account, 600 claims, 600 reads of whole saves, versions, offers or zips, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
 - **Bytes a day** from one caller: 100 MB sent or copied (`middleware/daily-share.ts`), then 429.
 - **Big reads** (`lib/send-read.ts`): 40 at once from one caller and 100 in all, then 429; and answers not read yet of 10 MB for one caller and 120 MB in all, then 503 `busy`.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
@@ -87,13 +109,17 @@ node --env-file-if-exists=.env moderate-planet.ts reports
 node --env-file-if-exists=.env moderate-planet.ts projects
 node --env-file-if-exists=.env moderate-planet.ts delete my-song
 node --env-file-if-exists=.env moderate-planet.ts clear-reports
+node --env-file-if-exists=.env moderate-planet.ts accounts
+node --env-file-if-exists=.env moderate-planet.ts delete-account ana
 ```
 
 `reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project is only left out of the lists: anyone who knows its repo name can still open it. So delete what must be gone.
 
+`accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can. These two work on the real GitHub too; there the repos stay in the organisation and only leave Planet's lists, so delete them there.
+
 ## Files
 
-Each folder holds one kind of part: `routes/` lists the routes, `middleware/` has the owner check and the limits, `controllers/` read each request and answer it, `services/` do the work through the `GitHost` and SQLite, `lib/` has the small parts they share, and `config/` reads the settings.
+Each folder holds one kind of part: `routes/` lists the routes, `middleware/` has the sign-in check, the owner check and the limits, `controllers/` read each request and answer it, `services/` do the work through the `GitHost` and SQLite, `lib/` has the small parts they share, and `config/` reads the settings.
 
 ## Test
 

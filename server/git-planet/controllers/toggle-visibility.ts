@@ -1,35 +1,18 @@
 import type { Request, Response } from 'express';
 import { fieldOf } from '../../json.ts';
-import { logError } from '../lib/log-error.ts';
-import { textField } from '../lib/request-fields.ts';
-import { toggleProjectVisibility, VisibilityError } from '../services/toggle-visibility.ts';
+import { getDb } from '../lib/db.ts';
 
-/** PUT /toggleVisibility: the owner shows (`visible: true`) or hides their project. */
+/** PUT /toggleVisibility, after verifyOwner: shows (`visible: true`) or hides a project. */
 export function handleToggleVisibility(req: Request, res: Response): void {
-  const repoName = textField(req.body, 'repoName')?.trim();
-  const key = textField(req.body, 'key');
+  // Only the name verifyOwner checked, never one read from the request again.
+  const repoName: unknown = res.locals.repoName;
   const visible = fieldOf(req.body, 'visible');
-  if (!repoName) {
-    res.status(400).json({ error: 'repoName is required' });
-    return;
-  }
-  if (!key) {
-    res.status(400).json({ error: 'key is required' });
-    return;
-  }
-  if (typeof visible !== 'boolean') {
+  if (typeof repoName !== 'string' || typeof visible !== 'boolean') {
     res.status(400).json({ error: 'visible must be a boolean' });
     return;
   }
-  try {
-    toggleProjectVisibility(repoName, key, visible);
-    res.status(200).json({ success: true, visible });
-  } catch (error) {
-    if (error instanceof VisibilityError) {
-      res.status(error.status).json({ error: error.message });
-      return;
-    }
-    logError('handleToggleVisibility', error);
-    res.status(500).json({ error: 'Internal server error' });
-  }
+  getDb()
+    .prepare('UPDATE projects SET visible = ? WHERE repoName = ?')
+    .run(visible ? 1 : 0, repoName);
+  res.status(200).json({ success: true, visible });
 }

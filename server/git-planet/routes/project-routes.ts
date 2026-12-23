@@ -1,6 +1,5 @@
 import express from 'express';
 import type { Router } from 'express';
-import { rateLimit } from 'express-rate-limit';
 import { handleCloseOffer } from '../controllers/close-offer.ts';
 import { handleCreateBranch } from '../controllers/create-branch.ts';
 import { handleCreateProject } from '../controllers/create-project.ts';
@@ -17,12 +16,12 @@ import { handleGetOpenPullRequests } from '../controllers/get-pull-request.ts';
 import { handleGetTagManifest } from '../controllers/get-tag-manifest.ts';
 import { handleGetThumbnail } from '../controllers/get-thumbnail.ts';
 import { handleGetLikeCount, handleLikeProject } from '../controllers/like-project.ts';
+import { handleClaim, handleGetMaker, handleGetMine } from '../controllers/own-projects.ts';
 import { handlePublishProject } from '../controllers/publish-project.ts';
 import { handleCreatePR } from '../controllers/pull-request.ts';
 import { handleReportProject } from '../controllers/report-project.ts';
 import { handleSearchProjects } from '../controllers/search-projects.ts';
 import { handleToggleVisibility } from '../controllers/toggle-visibility.ts';
-import { IPV6_CALLER_BITS } from '../../caller-group.ts';
 import { jsonBody } from '../../read-body.ts';
 import { limitOpenCalls } from '../../open-calls.ts';
 import type { BodySize } from '../../read-body.ts';
@@ -33,29 +32,19 @@ import { weighOffers, weighRead, weighSent, weighSource } from '../lib/weigh-sav
 import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
 import { makeSaveGate } from '../middleware/save-gate.ts';
+import { refuseSignedOut, withAccount } from '../middleware/signed-in.ts';
 import { forOwner, verifyOwner } from '../middleware/verify-owner.ts';
+import { makeAccountRouter } from './account-routes.ts';
+import { hourlyLimit } from './hourly-limit.ts';
 
 type SaveGate = ReturnType<typeof makeSaveGate>;
 
-const ONE_HOUR_MS = 60 * 60 * 1000;
 // A project's save and picture fit well inside this.
 const SAVE_BODY: BodySize = { mostBytes: 10_000_000 };
 // An offered save may take 1 MB, and its text a little more inside JSON.
 const OFFER_BODY: BodySize = { mostBytes: 1_200_000 };
 // For the calls with no save: a picture is the biggest thing in them.
 const SMALL_BODY: BodySize = { mostBytes: 300_000 };
-
-/** At most `limit` calls an hour from one caller, then 429 with `error`. */
-function hourlyLimit(limit: number, error: string) {
-  return rateLimit({
-    windowMs: ONE_HOUR_MS,
-    limit,
-    standardHeaders: true,
-    legacyHeaders: false,
-    ipv6Subnet: IPV6_CALLER_BITS,
-    message: { error },
-  });
-}
 
 // Reading a list or a picture is quick; a class looking at Planet from one address stays under this.
 function addReads(router: Router, { withSave }: SaveGate): void {
@@ -77,6 +66,8 @@ function addReads(router: Router, { withSave }: SaveGate): void {
   router.get('/download/:repoName', readMuch, withSave(weighRead, handleDownloadProject));
   router.get('/getProjectData', readMuch, withSave(weighRead, handleGetProjectData));
   router.get('/allRepos', read, handleGetProjects);
+  router.get('/maker/:username', read, handleGetMaker);
+  router.get('/mine', read, withAccount(handleGetMine));
   router.get('/search', read, handleSearchProjects);
   router.get('/tagManifest', read, handleGetTagManifest);
   router.get('/project/:repoName', read, handleGetProjectDetails);
@@ -90,22 +81,40 @@ function addChanges(router: Router, { checkFirst, withSave }: SaveGate): void {
   const save = [checkFirst, share.body, jsonBody(SAVE_BODY), checkFields];
   const offer = [checkFirst, share.body, jsonBody(OFFER_BODY), checkFields];
   const body = [share.body, jsonBody(SMALL_BODY), checkFields];
-  const make = hourlyLimit(60, 'Too many new projects from this IP. Limit: 60 per hour.');
+  const make = [
+    hourlyLimit(60, 'Too many new projects from this IP. Limit: 60 per hour.'),
+    refuseSignedOut,
+  ];
+  // A browser claims every project it has a key for at once.
+  const claim = hourlyLimit(600, 'Too many claims from this IP. Limit: 600 per hour.');
   const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
   // Stops scripted mass publishing, floods of reports, and guessing an owner key.
   const publish = hourlyLimit(10, 'Too many publish requests from this IP. Limit: 10 per hour.');
   const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
   const toggle = hourlyLimit(20, 'Too many visibility requests from this IP. Limit: 20 per hour.');
-  router.post('/create', make, save, withSave(weighSent, handleCreateProject));
-  router.post('/fork', make, body, share.copy, withSave(weighSource, handleForkProject));
-  router.post('/forkHistory', make, body, share.copy, withSave(weighSource, handleForkWithHistory));
+  router.post('/create', make, save, withSave(weighSent, withAccount(handleCreateProject)));
+  router.post(
+    '/fork',
+    make,
+    body,
+    share.copy,
+    withSave(weighSource, withAccount(handleForkProject)),
+  );
+  router.post(
+    '/forkHistory',
+    make,
+    body,
+    share.copy,
+    withSave(weighSource, withAccount(handleForkWithHistory)),
+  );
   router.put('/edit', change, save, withSave(weighSent, forOwner(handleEditProject)));
   router.post('/create-pr', change, offer, withSave(weighSent, forOwner(handleCreatePR)));
   router.post('/closePR', change, body, verifyOwner, handleCloseOffer);
   router.post('/createBranch', change, body, verifyOwner, handleCreateBranch);
   router.post('/like', change, body, handleLikeProject);
   router.post('/publish', publish, body, verifyOwner, handlePublishProject);
-  router.put('/toggleVisibility', toggle, body, handleToggleVisibility);
+  router.put('/toggleVisibility', toggle, body, verifyOwner, handleToggleVisibility);
+  router.post('/claim', claim, refuseSignedOut, body, withAccount(handleClaim));
   router.post('/report', report, body, handleReportProject);
 }
 
@@ -118,5 +127,6 @@ export function makeProjectRouter(): Router {
   const gate = makeSaveGate();
   addReads(router, gate);
   addChanges(router, gate);
+  router.use('/account', makeAccountRouter());
   return router;
 }

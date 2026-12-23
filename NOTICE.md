@@ -190,6 +190,18 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
+## Planet's accounts
+
+| Our files | Rewritten from |
+| --- | --- |
+| `server/git-planet/services/sessions.ts`, `check-password.ts`, `accounts.ts`, `lib/guess-limits.ts`, `controllers/account.ts` | `lib/server/session.ts`, `rate-limit.ts`, `user.ts` and the sign-up, sign-in and settings actions of **Lucia**'s email and password example, © 2024 pilcrowOnPaper and contributors, <https://github.com/lucia-auth/example-nextjs-email-password-2fa>, 0BSD |
+| `makeRecoveryCode` in `server/git-planet/lib/secret-codes.ts` | `generateRandomId` in `code/auth_session.ts` of **Lucia**, © 2026 pilcrowonpaper, <https://github.com/lucia-auth/lucia>, 0BSD |
+| `server/git-planet/lib/easy-passwords.txt` | `Passwords/Common-Credentials/xato-net-10-million-passwords-10000.txt` and `-100000.txt` of **SecLists**, © 2018 Daniel Miessler, <https://github.com/danielmiessler/SecLists>, used under the MIT licence, whose words are those under "Editing one project together" |
+
+**Changes:** a username instead of an email, a token in a header instead of a cookie, scrypt instead of Argon2, the
+recovery code opens the account by itself, and the same answer for an unknown name and a wrong password. The list of
+passwords keeps the first 2000 of 8 characters or more, without rude words and without those made of digits only.
+
 ## The intro's title font
 
 The intro plugin draws its 3D title with **Helvetiker Bold**, the `helvetiker_bold.typeface.json` font that ships

@@ -1,7 +1,7 @@
-import { rmSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
 import { getDb } from '../lib/db.ts';
 import type { Row } from '../lib/db.ts';
-import { existingRepoFolder } from '../lib/local-github-paths.ts';
+import { existingRepoFolder, repoFolder } from '../lib/local-github-paths.ts';
 import { clearIssues, listIssues } from '../lib/local-github-records.ts';
 
 const DEFAULT_MODERATION_REPO = 'planet-moderation';
@@ -33,7 +33,13 @@ export function listNewest(): Row[] {
 }
 
 /** Deletes a project for good: its repo with every version, and its place in the lists. Copies others made stay. */
-export function deleteProject(repoName: string): void {
-  rmSync(existingRepoFolder(repoName), { recursive: true, force: true });
+export async function removeProject(repoName: string): Promise<void> {
+  await rm(repoFolder(repoName), { recursive: true, force: true });
   getDb().prepare('DELETE FROM projects WHERE repoName = ?').run(repoName);
+}
+
+/** Like removeProject, for a name typed by hand: fails when there is no such project. */
+export async function deleteProject(repoName: string): Promise<void> {
+  existingRepoFolder(repoName);
+  await removeProject(repoName);
 }
