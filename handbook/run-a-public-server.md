@@ -126,7 +126,7 @@ docker compose build --pull --no-cache
 docker compose up -d
 ```
 
-For a newer Node, change the version in both `FROM` lines of `server/container/Dockerfile`.
+For a newer Node, or the same one with newer fixes, change both `FROM` lines of `server/container/Dockerfile`. Its first lines say how.
 
 ## A key leaked
 

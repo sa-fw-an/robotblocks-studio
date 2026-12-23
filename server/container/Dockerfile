@@ -1,8 +1,10 @@
 # The server's image: Node, git, and the files of server/. Build it with compose.yaml, next to this file.
-# To update Node, change the version in the two FROM lines. It must fit .node-version.
+# The long number is the exact image, so what is behind the name can't change unseen. To update Node, change the
+# version in the two FROM lines (it must fit .node-version), and the number to the `Digest` this prints:
+#   docker buildx imagetools inspect node:26.15.1-alpine3.25
 
 # 1. Get the libraries. This part is thrown away afterwards, and pnpm with it.
-FROM node:26.15.1-alpine3.25 AS libraries
+FROM node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS libraries
 WORKDIR /app
 RUN npm install --global pnpm@10.33.2
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -10,7 +12,7 @@ COPY server/package.json server/
 RUN pnpm install --filter @rbs/server --prod --frozen-lockfile --ignore-scripts
 
 # 2. The image that runs.
-FROM node:26.15.1-alpine3.25
+FROM node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 # git keeps Planet's projects. npm is not needed to run, and what is not there can't be misused.
 RUN apk upgrade --no-cache && apk add --no-cache git && rm -rf /usr/local/lib/node_modules /opt/yarn*
 WORKDIR /app/server

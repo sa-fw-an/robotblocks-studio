@@ -17,6 +17,8 @@ export function makeExit(allowedHosts: readonly string[], open = connect): Serve
   // A program asks a proxy for https with CONNECT and the place it wants, like `api.example.org:443`.
   exit.on('connect', (request, caller) => {
     const host = allowedHosts.find((name) => request.url === `${name}:${HTTPS_PORT}`);
+    // Without this, a caller who hangs up at a bad moment would stop the whole exit.
+    caller.on('error', () => caller.destroy());
     if (host === undefined) {
       caller.end(REFUSED);
       return;
