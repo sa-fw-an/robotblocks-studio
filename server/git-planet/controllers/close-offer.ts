@@ -4,12 +4,14 @@ import { answerFailure } from '../lib/answer-failure.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { statusOf } from '../lib/http-error.ts';
 
-/** POST /closePR, after verifyOwner: turns down offer `number` on the owner's project, and frees its space. */
-export async function handleCloseOffer(req: Request, res: Response): Promise<void> {
-  // Only the name verifyOwner checked, never one read from the request again.
-  const repoName: unknown = res.locals.repoName;
+/** POST /closePR, for the owner: turns down offer `number` on their project, and frees its space. */
+export async function handleCloseOffer(
+  req: Request,
+  res: Response,
+  repoName: string,
+): Promise<void> {
   const number = fieldOf(req.body, 'number');
-  if (typeof repoName !== 'string' || typeof number !== 'number') {
+  if (typeof number !== 'number') {
     res.status(400).json({ error: 'number is required' });
     return;
   }

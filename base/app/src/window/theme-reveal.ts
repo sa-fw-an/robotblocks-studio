@@ -1,4 +1,5 @@
 import './theme-reveal.css';
+import { isMotionReduced } from '../motion-reduced';
 import { themeShown } from './use-window-look';
 
 const PERCENT = 100;
@@ -67,9 +68,8 @@ export async function revealTheme(
   nextTheme: string,
   swap: () => void,
 ): Promise<void> {
-  const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // People who asked for less motion get a plain swap.
-  if (isMotionReduced) {
+  if (isMotionReduced()) {
     swap();
     return;
   }

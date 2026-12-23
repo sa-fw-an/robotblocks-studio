@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginInfo } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
@@ -34,19 +35,16 @@ const turtleContents = definePlugin({
 async function showTurtleSlide(isTurtleOn: boolean): Promise<HTMLElement> {
   const tour = { info, load: () => Promise.resolve(contents) };
   const turtle = { info: turtleInfo, load: () => Promise.resolve(turtleContents) };
-  const kernel = await startPlugins({
-    catalog: [turtle, tour],
-    chosen: isTurtleOn ? ['turtle', info.name] : [info.name],
-    base: {
+  const kernel = await startWithBase(
+    [turtle, tour],
+    isTurtleOn ? ['turtle', info.name] : [info.name],
+    {
       ...makeBaseStandIns(),
       findText: (key) => key,
       readSetting: (_fullName, setting) => setting.default,
       changeUserSetting: () => undefined,
     },
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   render(<TourPiece api={kernel.apiFor(info.name)} />);
   fireEvent.click(screen.getByRole('button', { name: 'tour.start' }));
   fireEvent.click(screen.getByRole('button', { name: 'tour.nextSlide' }));

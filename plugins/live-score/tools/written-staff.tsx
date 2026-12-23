@@ -47,19 +47,11 @@ function InstrumentMarks({ marks, plan }: { marks: InstrumentMark[]; plan: Writt
 // percussion parts do.
 function LineSoundNames({ plan }: { plan: WrittenStaffPlan }) {
   const top = stepY(plan.range, Math.max(...staffLines(plan.clef)));
-  let shown = '';
-  return plan.notes.map((note) => {
-    const names = note.sounds.map(({ drum }) => capitalized(drum?.name ?? '')).join(' + ');
-    if (names === '' || names === shown) return null;
-    shown = names;
+  return plan.notes.map(({ at, written }) => {
+    if (written.soundNames === undefined) return null;
     return (
-      <text
-        key={note.at}
-        className="live-score-instrument"
-        x={timeX(note.at)}
-        y={top - LINE_NAME_ABOVE}
-      >
-        {names}
+      <text key={at} className="live-score-instrument" x={timeX(at)} y={top - LINE_NAME_ABOVE}>
+        {written.soundNames.map(capitalized).join(' + ')}
       </text>
     );
   });
@@ -83,7 +75,7 @@ export function WrittenStaff(props: WrittenStaffProps) {
       <WrittenStems plan={plan} />
       <WrittenHeads plan={plan} labels={labels} />
       <InstrumentMarks marks={instrumentMarks} plan={plan} />
-      {plan.kind === 'line' && <LineSoundNames plan={plan} />}
+      <LineSoundNames plan={plan} />
     </svg>
   );
 }

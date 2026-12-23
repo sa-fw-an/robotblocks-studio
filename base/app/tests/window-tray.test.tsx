@@ -150,3 +150,12 @@ test('several windows minimize to their own chips, and a restored one comes to t
 
   expect(shown.toolStore.read().at(-1)?.tool).toBe('sea.net');
 });
+
+test('Skip to stage brings a minimized stage back, with the focus in it', async () => {
+  await showWindow({ stored: MINIMIZED_STAGE });
+
+  fireEvent.click(screen.getByText('Skip to stage'));
+
+  expect(screen.queryByRole('group', { name: 'Minimized windows' })).toBeNull();
+  expect(document.activeElement).toBe(stageWindow());
+});

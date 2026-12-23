@@ -1,10 +1,10 @@
+import { request } from 'node:http';
 import { expect, test, vi } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { fieldOf } from '../../json.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
 import { startPlanet } from './planet-server.ts';
 
-vi.stubEnv('SQLITE_PATH', ':memory:');
 useTemporaryLocalGithub();
 const PASSWORD = 'two frogs jump';
 
@@ -49,6 +49,25 @@ test('sign up, sign out and sign in again', async () => {
   expect(await whoIs(address, again.text('token'))).toBe(200);
 });
 
+// Says a body is coming and never sends it, and gives back the status.
+function signOutWithoutBody(address: string): Promise<number | undefined> {
+  return new Promise((resolve, reject) => {
+    const headers = { 'content-type': 'application/json', 'content-length': 100 };
+    const call = request(`${address}/account/signOut`, { method: 'POST', headers }, (answer) => {
+      resolve(answer.statusCode);
+      call.destroy();
+    });
+    call.on('error', reject);
+    call.write('{');
+  });
+}
+
+test('a sign-out is answered before its body, so slow ones cannot take every place', async () => {
+  const address = await startPlanet();
+
+  expect(await signOutWithoutBody(address)).toBe(401);
+});
+
 test('the database keeps no password, token or recovery code as it is', async () => {
   const { token, code } = await startWith('secretive');
 
@@ -71,10 +90,18 @@ test('a name is taken whatever its capitals are, and by one of two who ask at on
 
 test('an unknown name and a wrong password get the same answer, and both cost a password check', async () => {
   const { address } = await startWith('erik');
+  // The shortest of three, each from someone else: one stall of a busy computer says nothing.
   const wrong = async (username: string) => {
-    const start = performance.now();
-    const { status, body } = await post(address, '/signIn', { username, password: 'not this one' });
-    return { answer: { status, body }, took: performance.now() - start };
+    const times: number[] = [];
+    let answer = {};
+    for (const caller of ['10.0.2.1', '10.0.2.2', '10.0.2.3']) {
+      const start = performance.now();
+      const attempt = { username, password: 'not this one' };
+      const { status, body } = await post(address, '/signIn', attempt, { caller });
+      times.push(performance.now() - start);
+      answer = { status, body };
+    }
+    return { answer, took: Math.min(...times) };
   };
 
   const known = await wrong('erik');
@@ -138,6 +165,19 @@ test('a new password ends every other session, and needs the old one', async () 
   expect(await whoIs(address, changed.text('token'))).toBe(200);
   expect(await whoIs(address, token)).toBe(401);
   expect(await whoIs(address, other.text('token'))).toBe(401);
+});
+
+test('deleting my account with my password ends it, and nobody else`s', async () => {
+  const { address, token } = await startWith('mira');
+  const other = await post(address, '/signUp', { username: 'nils', password: PASSWORD });
+
+  const deleted = await post(address, '/delete', { password: PASSWORD }, { token });
+
+  expect(deleted.body).toEqual({ success: true });
+  expect(await whoIs(address, token)).toBe(401);
+  expect(await whoIs(address, other.text('token'))).toBe(200);
+  const again = await post(address, '/signIn', { username: 'mira', password: PASSWORD });
+  expect(again.status).toBe(403);
 });
 
 test('a recovery code works once, ends every session and gives the next code', async () => {

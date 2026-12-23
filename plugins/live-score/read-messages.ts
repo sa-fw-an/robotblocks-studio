@@ -1,11 +1,6 @@
-import {
-  isList,
-  isPlainObject,
-  multiplyFractions,
-  makeFraction,
-  readFraction,
-} from '@rbs/plugin-api';
+import { isList, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
+import type { ScoreMeter } from '../score/services';
 
 /** One pitch of a played note, as music named it, like `fa♯ 4`, the block that gave it, how high it really sounds in hertz,
  * when music said, whether a tie held it on from the note before instead of striking it again, and its block's shift. */
@@ -208,12 +203,8 @@ export function readTurtleMoved(message: SentMessage): TurtleMoved | undefined {
   };
 }
 
-/** A `music.meterChanged` message: its thread, the meter, and how long one bar now is, in whole notes. */
-export type MeterChanged = {
-  thread: number;
-  meter: { beatsPerBar: number; beatValue: Fraction };
-  barLength: Fraction;
-};
+/** A `music.meterChanged` message: its thread and the meter. */
+type MeterChanged = { thread: number; meter: ScoreMeter };
 
 /** Reads a `music.meterChanged` message; undefined when a field it needs is missing. */
 export function readMeterChanged(data: PlainValue): MeterChanged | undefined {
@@ -224,8 +215,7 @@ export function readMeterChanged(data: PlainValue): MeterChanged | undefined {
   if (thread === undefined || beatsPerBar === undefined || beatValue === undefined) {
     return undefined;
   }
-  const barLength = multiplyFractions(makeFraction(beatsPerBar, 1), beatValue);
-  return { thread, meter: { beatsPerBar, beatValue }, barLength };
+  return { thread, meter: { beatsPerBar, beatValue } };
 }
 
 /** Reads a `music.keyChanged` message as its thread and key, by music's names, like `Bb` and `major`. */

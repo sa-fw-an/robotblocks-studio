@@ -121,7 +121,9 @@
     "duplicate": "複製一份",
     "offer": "提供我的修改…",
     "download": "下載",
-    "pictureAlt": "「{message}」時的舞台"
+    "pictureAlt": "「{message}」時的舞台",
+    "edit": "編輯資訊…",
+    "delete": "從星球刪除…"
   },
   "offers": {
     "title": "別人提供給你的修改",
@@ -152,6 +154,11 @@
     "confirm": "分享",
     "cancel": "取消"
   },
+  "detailsDialog": {
+    "title": "編輯資訊",
+    "confirm": "儲存",
+    "cancel": "取消"
+  },
   "picture": {
     "making": "正在做舞台的圖片…",
     "made": "專案結束時舞台上顯示的畫面。",
@@ -179,6 +186,24 @@
     "body": "你的專案會回到「{message}」，也就是你上次存的樣子。復原可以把修改找回來。",
     "confirm": "復原我的修改",
     "cancel": "繼續編輯"
+  },
+  "removeDialog": {
+    "title": "移除這次儲存？",
+    "body": "「{message}」只在這個瀏覽器裡，還沒有傳到星球。移除後無法找回。開啟的專案保持不變。",
+    "confirm": "移除",
+    "cancel": "保留"
+  },
+  "removeProjectDialog": {
+    "title": "移除這個專案？",
+    "body": "「{message}」還沒有傳到星球。它在這個瀏覽器裡等待的所有時刻也會移除，無法找回。開啟的專案保持不變。",
+    "confirm": "移除",
+    "cancel": "保留"
+  },
+  "deleteProjectDialog": {
+    "title": "從星球刪除這個專案？",
+    "body": "「{title}」和它儲存的所有時刻會從星球永久消失，連結也會失效。別人做的改編會保留。這台裝置上的副本也會保留。還在等待傳送的時刻也會刪除。",
+    "confirm": "刪除",
+    "cancel": "保留"
   },
   "reportDialog": {
     "title": "要檢舉這個專案嗎？",
@@ -237,6 +262,7 @@
     "synced": "你離線時的存檔現在已經在星球上了。",
     "wentBack": "已回到那個時刻。復原可以把你的修改找回來。",
     "cleared": "你的修改已經復原。再按復原可以把它們找回來。",
+    "removed": "已移除。",
     "branched": "分支已建立。",
     "offered": "你的修改已經提供出去。它的作者可以採用。",
     "offerClosed": "已拒絕這個修改。",
@@ -244,13 +270,15 @@
     "signedOut": "你已登出。",
     "claimed": "從這個瀏覽器移到你帳號的專案：{count}。",
     "passwordChanged": "密碼已變更。",
-    "accountDeleted": "你的帳號已刪除。"
+    "accountDeleted": "你的帳號已刪除。",
+    "detailsSaved": "資訊已儲存。",
+    "deleted": "已從星球刪除。"
   },
   "problems": {
     "off": "這個伺服器沒有開啟星球。",
     "noAnswer": "星球沒有回應。等一下再試試。",
     "tooMany": "一次太多了。等一會兒再試試。",
-    "full": "Planet 已滿，暫時放不下新的內容。",
+    "full": "星球已滿，暫時放不下新的內容。",
     "wrongKey": "你的帳號不能修改那個專案。",
     "notFound": "那個專案已經不在星球上了。",
     "badInput": "星球無法使用這些內容。檢查一下文字再試試。",
@@ -269,7 +297,8 @@
     "notYourPassword": "這不是你的密碼。",
     "wrongCode": "使用者名稱或復原碼不正確。",
     "tooManyTries": "嘗試次數太多。請等幾分鐘再試。",
-    "draftsNeedSignIn": "登入後才能把離線儲存的內容傳送到星球。"
+    "draftsNeedSignIn": "登入後才能把離線儲存的內容傳送到星球。",
+    "onItsWay": "它已經傳到星球，或者正在傳送，所以沒有移除。"
   },
   "link": {
     "pressPlay": "按「播放」來聽這個專案。",

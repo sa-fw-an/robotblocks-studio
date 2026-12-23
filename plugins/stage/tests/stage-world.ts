@@ -1,6 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
 import type { PlainValue, RunState } from '@rbs/plugin-api';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import { findStage } from '../stage-booking';
@@ -57,14 +58,7 @@ function makeBase(
 }
 
 function startStageAlone(base: BaseParts) {
-  return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
-    base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  return startWithBase([{ info, load: () => Promise.resolve(contents) }], [info.name], base);
 }
 
 /** Starts the stage plugin alone, with a fake clock that records every booking instead of showing it. */

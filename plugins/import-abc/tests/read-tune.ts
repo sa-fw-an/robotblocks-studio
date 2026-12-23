@@ -1,4 +1,4 @@
-import { fractionToText, makeFraction, multiplyFractions } from '@rbs/plugin-api';
+import { addFractions, fractionToText, makeFraction, multiplyFractions } from '@rbs/plugin-api';
 import type { BarRepeat, ImportedNote, NamedSong, SongsRead } from '../../import-song/services';
 import type { ReaderTools } from '../abc-voice';
 import { readAbcSongs } from '../read-abc';
@@ -31,6 +31,20 @@ const TOOLS: ReaderTools = {
   playOrder: (bars) => {
     handedBars.push([...bars]);
     return bars.map((_bar, index) => index);
+  },
+  timeBars: (parts, startChanges) => {
+    const changes = [...startChanges];
+    const notes = parts.map(({ bars }) => {
+      let start = makeFraction(0, 1);
+      return bars.flatMap((bar) => {
+        const barStart = start;
+        start = addFractions(start, bar.length);
+        for (const change of bar.changes)
+          changes.push({ ...change, at: addFractions(barStart, change.at) });
+        return bar.notes.map((note) => ({ ...note, start: addFractions(barStart, note.start) }));
+      });
+    });
+    return { notes, changes };
   },
   graceLengths: (main, { isSlashed, written }) =>
     written.map(() =>

@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
-import { isPlainObject } from '@rbs/plugin-api';
-import type { EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
+import type { EditStep, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
+import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { SavePoint } from '../save-point';
@@ -48,28 +50,12 @@ afterEach(() => {
   stored.clear();
 });
 
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { 'save-points': english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ 'save-points': english });
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: '',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
+  ...EMPTY_PROJECT,
   stacks: [{ top: 'b1', x: 0, y: 0 }],
   blocks: { b1: { name: 'logic.start' } },
 };
@@ -83,14 +69,11 @@ async function showSavePoints() {
   base.program = { ...base.program, read: () => PROJECT, apply: (step) => applied.push(step) };
   base.files.saveFile = () => Promise.resolve(SAVE_FILE);
   base.files.readFile = () => Promise.resolve({ project: PROJECT });
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }],
-    chosen: [info.name],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   render(<SavePointsView api={kernel.apiFor('save-points')} toolWindow={TOOL_WINDOW} />);
   return { applied };
 }

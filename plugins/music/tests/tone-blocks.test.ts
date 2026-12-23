@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import chorus from '../blocks/chorus';
 import distortion from '../blocks/distortion';
 import harmonic from '../blocks/harmonic';
@@ -8,7 +9,7 @@ import pitch from '../blocks/pitch';
 import setDefaultInstrument from '../blocks/set-default-instrument';
 import setInstrument from '../blocks/set-instrument';
 import tremolo from '../blocks/tremolo';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
 const NOTE_OF_SOL = [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: SOL_4 }])];

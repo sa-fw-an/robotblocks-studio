@@ -1,27 +1,15 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
-import { makeEmptyProject, writeSaveFile } from '@rbs/program';
 import { addSwim } from './test-base';
 import { showWindow } from './window-setup';
+import { catchDownloads, makeSaveFile } from './window-fakes';
+import { makeHugeLookingSaveFile } from './zip-sizes';
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
 });
-
-// Downloads go through a link the browser clicks; the test keeps the file names.
-function catchDownloads(): string[] {
-  const names: string[] = [];
-  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
-  vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
-  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
-    this: HTMLAnchorElement,
-  ) {
-    names.push(this.download);
-  });
-  return names;
-}
 
 // The browser's file picker, picking this file as soon as it opens.
 function pickFileWhenAsked(file: File): void {
@@ -34,9 +22,7 @@ function pickFileWhenAsked(file: File): void {
 }
 
 function makeProjectFile(title: string): File {
-  const project = makeEmptyProject({ id: 'p_rain', title, now: '', appVersion: '0.1.0' });
-  const bytes = writeSaveFile({ projectText: JSON.stringify(project), assetFiles: new Map() });
-  return new File([new Uint8Array(bytes)], `${title}.rbs`);
+  return new File([makeSaveFile(title)], `${title}.rbs`);
 }
 
 async function showStoredProject(title: string) {
@@ -108,6 +94,20 @@ test('a save that fails says so in an error notification, and the project stays'
   const notification = (await screen.findByText(words)).closest('.rbs-notification');
   expect(notification?.getAttribute('data-kind')).toBe('error');
   expect(screen.queryByRole('alertdialog')).toBeNull();
+});
+
+test('a saved file too big to open again is still written, and a warning says so', async () => {
+  const { projectStorage } = await showStoredProject('Song');
+  const downloads = catchDownloads();
+  const file = { fileName: 'Song.rbs', bytes: makeHugeLookingSaveFile() };
+  vi.spyOn(projectStorage, 'saveToFile').mockResolvedValue(file);
+
+  fireEvent.keyDown(document.body, { key: 's', ctrlKey: true });
+
+  const words = 'This project is too big to open (over 20 MB).';
+  const notification = (await screen.findByText(words)).closest('.rbs-notification');
+  expect(notification?.getAttribute('data-kind')).toBe('warning');
+  expect(downloads).toEqual(['Song.rbs']);
 });
 
 test('Ctrl+S while typing in a text field is left to the text field', async () => {

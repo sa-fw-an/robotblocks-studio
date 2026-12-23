@@ -2,6 +2,7 @@ import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { Kernel } from '@rbs/kernel';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { makeListeners } from '../listeners';
 import { fillWords } from './language-files';
 
 /** One thing the open check found, as the report needs it: its kind, and the plugin or file it is about. */
@@ -36,21 +37,18 @@ function readProblems(data: PlainValue): ReportedProblem[] {
 export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenReport {
   let problems: readonly ReportedProblem[] = [];
   let pluginLines: readonly string[] = [];
-  const listeners = new Set<() => void>();
-  function tellListeners(): void {
-    for (const listener of listeners) listener();
-  }
+  const listeners = makeListeners();
   function show(newProblems: readonly ReportedProblem[]): void {
     problems = newProblems;
     pluginLines = [];
-    tellListeners();
+    listeners.tell();
   }
   // The opener made the blocks that no plugin here has, so its lines say better what they are.
   // A plugin that is off but can be turned on is still offered with the report.
   function showPluginLines(newLines: readonly string[]): void {
     problems = problems.filter((problem) => problem.kind !== 'missingPlugin');
     pluginLines = newLines;
-    tellListeners();
+    listeners.tell();
   }
   for (const name of ['program.opened', 'program.merged']) {
     messages.on(name, (message) => {
@@ -60,12 +58,7 @@ export function makeOpenReport(messages: Pick<Kernel['messages'], 'on'>): OpenRe
   return {
     read: () => problems,
     readPluginLines: () => pluginLines,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => {
-        listeners.delete(listener);
-      };
-    },
+    subscribe: listeners.subscribe,
     show,
     showPluginLines,
   };

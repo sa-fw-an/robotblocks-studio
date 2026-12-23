@@ -38,7 +38,7 @@ export function WordsDialog({
       cancel={{ words: find('cancel'), press: cancel }}
     >
       <div className="planet-form">
-        <p>{find('body').replace('{title}', title)}</p>
+        <p>{find('body').replace('{title}', () => title)}</p>
         <TextBox
           label={box.label}
           value={typed}

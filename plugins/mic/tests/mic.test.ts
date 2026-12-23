@@ -63,6 +63,17 @@ test('a refused microphone gives one warning, and the run goes on', async () => 
   expect(world.announced).toEqual(['mic.refused']);
 });
 
+test('Stop while the browser still asks for the microphone says nothing was refused', async () => {
+  const { mic } = makeFakeMic(false, HEARD);
+  const world = await startMic(mic, USES_MIC);
+
+  const prepared = world.prepare(false);
+  world.pressStop();
+  await prepared;
+
+  expect(world.announced).toEqual([]);
+});
+
 test('Stop lets go of the microphone', async () => {
   const { mic, events } = makeFakeMic(true, HEARD);
   const world = await startMic(mic, USES_MIC);

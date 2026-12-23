@@ -4,7 +4,9 @@ import { expect, test } from 'vitest';
 import defineMode from '../blocks/define-mode';
 import multiplyNoteValue from '../blocks/multiply-note-value';
 import note from '../blocks/note';
+import noteSeconds from '../blocks/note-seconds';
 import pitch from '../blocks/pitch';
+import setTempo from '../blocks/set-tempo';
 import skipNotes from '../blocks/skip-notes';
 import swing from '../blocks/swing';
 import tie from '../blocks/tie';
@@ -67,6 +69,49 @@ test('each note keeps its share of a tuplet: a 1/4 and a 1/8 in a 1/2 take 1/3 a
   expect(noteValues(world)).toEqual(['1/3', '1/6']);
   expect(world.sound.notes.map((booking) => booking.at)).toEqual([0, SECONDS_PER_WHOLE_NOTE / 3]);
   expect(world.now).toBe(SECONDS_PER_WHOLE_NOTE / 2);
+});
+
+test('a tempo change inside a tuplet counts from its place: a 1/4 at 60, then one at 120, in a 1/2', () => {
+  const world = makeFakeWorld({
+    settings: { tempo: 60 },
+    mouths: [
+      mouthOf(
+        [note, { value: '1/4' }],
+        [setTempo, { bpm: 120, 'beat-value': '1/4' }],
+        [note, { value: '1/4' }],
+      ),
+      PITCH_OF_SOL,
+      PITCH_OF_SOL,
+    ],
+  });
+
+  runBlock(tuplet, world, { value: '1/2' });
+
+  expect(world.sound.notes).toMatchObject([
+    { at: 0, length: 1 },
+    { at: 1, length: 0.5 },
+  ]);
+  expect(world.now).toBe(1.5);
+});
+
+test('a note-seconds inside a tuplet keeps its seconds, and the notes around it stay back to back', () => {
+  const world = makeFakeWorld({
+    settings: { tempo: 60 },
+    mouths: [
+      mouthOf([note, { value: '1/4' }], [noteSeconds, { seconds: 3 }], [note, { value: '1/4' }]),
+      PITCH_OF_SOL,
+      PITCH_OF_SOL,
+      PITCH_OF_SOL,
+    ],
+  });
+
+  runBlock(tuplet, world, { value: '1/4' });
+
+  expect(world.sound.notes).toMatchObject([
+    { at: 0, length: 0.5 },
+    { at: 0.5, length: 3 },
+    { at: 3.5, length: 0.5 },
+  ]);
 });
 
 test('a tie inside a tuplet joins its notes: two 1/4 sol in a 1/2 tuplet book one note', () => {

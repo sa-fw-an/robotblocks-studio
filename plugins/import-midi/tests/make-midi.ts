@@ -2,7 +2,7 @@
 
 /** Ticks a quarter note in the test files. */
 export const QUARTER = 480;
-const END_OF_TRACK = [0x00, 0xff, 0x2f, 0x00];
+const END_OF_TRACK = [0xff, 0x2f, 0x00];
 
 // The ticks since the event before, 7 bits a byte, biggest first.
 export function ticks(value: number): number[] {
@@ -53,11 +53,16 @@ function fourBytes(value: number): number[] {
   return [value >>> 24, (value >>> 16) & 0xff, (value >>> 8) & 0xff, value & 0xff];
 }
 
-/** A Standard MIDI File of these tracks, each a list of events that this file ends. */
-export function midiFile(format: number, tracks: number[][], division = QUARTER): Uint8Array {
+/** A Standard MIDI File of these tracks, each a list of events that this file ends, `waitToEnd` ticks after the last. */
+export function midiFile(
+  format: number,
+  tracks: number[][],
+  division = QUARTER,
+  waitToEnd = ticks(0),
+): Uint8Array {
   const header = [0x4d, 0x54, 0x68, 0x64, ...fourBytes(6), 0, format, 0, tracks.length];
   const chunks = tracks.flatMap((events) => {
-    const body = [...events, ...END_OF_TRACK];
+    const body = [...events, ...waitToEnd, ...END_OF_TRACK];
     return [0x4d, 0x54, 0x72, 0x6b, ...fourBytes(body.length), ...body];
   });
   return Uint8Array.from([...header, division >>> 8, division & 0xff, ...chunks]);

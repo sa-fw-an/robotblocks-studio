@@ -36,6 +36,8 @@ export type PlanetState = {
   rereadMemory: () => void;
   /** Notes the project as it is now, just saved as a version or gone back to one. */
   markSaved: (project: Project) => void;
+  /** Notes that the project as it is now is saved nowhere, after its draft was removed. */
+  markUnsaved: () => void;
   /** True when the project changed since it was last saved as a version here, or that is not known. */
   hasUnsavedChanges: (project: Project) => boolean;
   /** Pictures already made or fetched, by a name like a repo's or a version's, so each is made once. */
@@ -72,12 +74,17 @@ function makeListeners() {
   return { subscribe, tell };
 }
 
-// The drafts' database opens the first time it is needed, and once.
+// The drafts' database opens the first time it is needed, and once. One that failed to open is tried again next time.
 function makeDraftOpener(): () => Promise<DraftStorage> {
   let drafts: Promise<DraftStorage> | undefined;
   return () => {
-    drafts ??= openDraftStorage();
-    return drafts;
+    if (drafts !== undefined) return drafts;
+    const opening = openDraftStorage();
+    drafts = opening;
+    opening.catch(() => {
+      drafts = undefined;
+    });
+    return opening;
   };
 }
 
@@ -143,6 +150,9 @@ function makePlanetState(): PlanetState {
     ...makeSignIn(listeners.tell),
     markSaved(project) {
       savedProject = project;
+    },
+    markUnsaved() {
+      savedProject = undefined;
     },
     hasUnsavedChanges: (project) => project !== savedProject,
     pictures: new Map(),

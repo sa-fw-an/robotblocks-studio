@@ -31,7 +31,7 @@ function makeMemorySettings(): UserSettings {
   };
 }
 
-async function startPluginSet(presetId: string) {
+async function startPluginSet(presetId: string, beforeRebuild = () => Promise.resolve()) {
   const preset = findPreset(presetId, []);
   const base = await startTestBase(choosePlugins(preset, NO_CHANGES), [], {
     presetSettings: preset.settings,
@@ -41,7 +41,7 @@ async function startPluginSet(presetId: string) {
   const pluginSet = makePluginSet({
     first: { base, preset, changes: NO_CHANGES },
     userSettings,
-    beforeRebuild: () => Promise.resolve(),
+    beforeRebuild,
     afterRebuild: () => (rebuildCount += 1),
   });
   return { pluginSet, userSettings, rebuilds: () => rebuildCount };
@@ -80,6 +80,15 @@ test("the user's changes stay on top when the preset changes", async () => {
 
   expect(readPresetChoice(userSettings.read()).changes.pluginsOn).toEqual(['music']);
   expect(pluginsOn(pluginSet)).toContain('music');
+});
+
+test('a rebuild stopped by a save that failed still lets Play go on, with the plugins that are on', async () => {
+  const closed = new Error('The database is closed');
+  const { pluginSet } = await startPluginSet('art', () => Promise.reject(closed));
+
+  await expect(pluginSet.choosePreset('music')).rejects.toBe(closed);
+
+  await expect(pluginSet.whenBuilt()).resolves.toBeUndefined();
 });
 
 test('toggles made during a rebuild are all kept, in one more rebuild', async () => {

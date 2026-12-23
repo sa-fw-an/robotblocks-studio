@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
+import { endDrag } from '../src/editor/drag-control';
 import { makeToyProject } from './editor-test-base';
 import { findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
@@ -235,4 +236,34 @@ test('a dragged block leaves its place while it is away from any spot', async ()
   await waitFor(() => {
     expect(document.querySelector('[data-block="b1"]')).toBeNull();
   });
+});
+
+test('dropping blocks the project refuses still ends the drag', async () => {
+  const mounted = await mountEditor(makeProject());
+  fireEvent.pointerDown(findBlock('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
+  fireEvent.pointerMove(window, { ...MOUSE, clientX: 300, clientY: 500 });
+  mounted.editor.source.apply = () => {
+    throw new Error('Refused');
+  };
+
+  const drop = new PointerEvent('pointerup', { ...MOUSE, clientX: 300, clientY: 500 });
+  expect(() => {
+    endDrag(mounted.editor, drop);
+  }).toThrow('Refused');
+
+  expect(mounted.editor.workspace.getState().drag).toBeUndefined();
+});
+
+test('Escape lets go of a drag wherever the focus is, and goes no further', async () => {
+  const mounted = await mountEditor(makeProject());
+  const heard = vi.fn();
+  window.addEventListener('keydown', heard);
+  fireEvent.pointerDown(findBlock('repeat 4'), { ...MOUSE, clientX: 5, clientY: 5 });
+  fireEvent.pointerMove(window, { ...MOUSE, clientX: 300, clientY: 500 });
+
+  fireEvent.keyDown(document.body, { key: 'Escape' });
+  window.removeEventListener('keydown', heard);
+
+  expect(mounted.editor.workspace.getState().drag).toBeUndefined();
+  expect(heard).not.toHaveBeenCalled();
 });

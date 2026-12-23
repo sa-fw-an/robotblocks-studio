@@ -1,4 +1,4 @@
-import { defineBlock, makeIdMaker } from '@rbs/plugin-api';
+import { defineBlock, makeCountedIdMaker } from '@rbs/plugin-api';
 import type { BlockCtx, BlockId, EditStep, Project } from '@rbs/plugin-api';
 import { blocksFor } from '../templates';
 import type { MadeBlocks } from '../templates';
@@ -25,7 +25,7 @@ function stepFor(ctx: BlockCtx, project: Project, made: MadeBlocks, top: BlockId
   if (made.inside === undefined) {
     step.changes.push({ kind: 'addBlock', id: top, block: made.top });
   } else {
-    const inside = makeIdMaker(project, INSIDE_ID_START)();
+    const inside = makeCountedIdMaker(project, INSIDE_ID_START)();
     step.changes.push({ kind: 'addBlock', id: inside, block: made.inside });
     step.changes.push({
       kind: 'addBlock',
@@ -50,7 +50,7 @@ export default defineBlock({
   *run(ctx, { name, inputs }) {
     const made = blocksFor(name, inputs) ?? ctx.fail('unknownBlock', { name });
     const project = ctx.program.read();
-    const top = makeIdMaker(project, TOP_ID_START)();
+    const top = makeCountedIdMaker(project, TOP_ID_START)();
     ctx.program.apply(stepFor(ctx, project, made, top));
     yield* ctx.wait(WAIT_AFTER_MAKING);
     return top;

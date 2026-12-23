@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 // A start block in view, a step far to the right and a say far below. The workspace is 800 by 600.
 const project = makeToyProject(
@@ -79,4 +82,29 @@ test('stacks beyond the same edge, side by side, share one mark, which shows the
 
   expect(mark('say near')).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Show the stack say far' })).toBeNull();
+});
+
+test('the marks are placed again when only the workspace changes size, as when the side panel opens', async () => {
+  const tellResized: (() => void)[] = [];
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(tell: () => void) {
+        tellResized.push(tell);
+      }
+      observe(): void {}
+      disconnect(): void {}
+    },
+  );
+  const mounted = await mountEditor(project);
+  panALittle(mounted);
+  expect(screen.queryByRole('button', { name: 'Show the stack start' })).toBeNull();
+
+  const { workspace } = mounted.editor.elements;
+  if (workspace !== null) workspace.getBoundingClientRect = () => new DOMRect(0, 0, 90, 600);
+  act(() => {
+    for (const tell of tellResized) tell();
+  });
+
+  expect(mark('start').dataset.side).toBe('end');
 });

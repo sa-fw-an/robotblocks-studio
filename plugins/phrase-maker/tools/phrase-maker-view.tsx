@@ -31,11 +31,13 @@ function PhraseWork({ phrase, words }: WorkProps): ReactNode {
         words={words}
         pitchWords={phrase.pitchWords}
         onToggle={phrase.toggle}
-        onChange={phrase.change}
+        onChange={(changed) => {
+          phrase.change(changed, phrase.selection);
+        }}
         hear={phrase.hear}
         onSelect={phrase.setSelection}
         onLyric={(column, lyric) => {
-          phrase.change(setLyric(grid, column, lyric));
+          phrase.change(setLyric(grid, column, lyric), phrase.selection);
         }}
       />
       <EditBar

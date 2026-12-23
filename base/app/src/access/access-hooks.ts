@@ -26,11 +26,15 @@ function isSameFocus(first: Focus | undefined, second: Focus): boolean {
   return first?.block === second.block && first.slot === second.slot;
 }
 
+// A block just added has no place until the message about it arrives. One inside a collapsed block isn't drawn, so it has none.
+function canStandOn({ state }: AccessContextValue, block: BlockId): boolean {
+  const project = state.source.read();
+  return project === state.project ? state.places.has(block) : project.blocks[block] !== undefined;
+}
+
 // The one block or slot with tabIndex 0: the focus, or the first block when focus is gone.
 function isTabStop(access: AccessContextValue, focus: Focus | undefined, target: Focus): boolean {
-  // The project is read fresh: the focus may name a new block before the message about it arrives.
-  const project = access.state.source.read();
-  const isFocusValid = focus !== undefined && project.blocks[focus.block] !== undefined;
+  const isFocusValid = focus !== undefined && canStandOn(access, focus.block);
   return isSameFocus(isFocusValid ? focus : access.firstFocus, target);
 }
 

@@ -23,7 +23,22 @@ import {
 import type { AbcVoice, ReaderTools } from './abc-voice';
 
 /** A tune's voices while its music is read, by id in the order they start, and the one being written. */
-type TuneVoices = { header: TuneHeader; byId: Map<string, AbcVoice>; currentId: string };
+type TuneVoices = {
+  header: TuneHeader;
+  byId: Map<string, AbcVoice>;
+  currentId: string;
+  longRests: LongRests;
+};
+
+/** How many more bars the file's long rests, like `Z4`, may be written as, so a broken file never fills the memory. */
+export type LongRests = { barsLeft: number };
+
+const PLAIN_BAR_LINE = {
+  kind: 'bar',
+  endsRepeat: 0,
+  startsRepeat: false,
+  endsSection: false,
+} as const;
 
 // A voice on MIDI's drum channel is a drum part, whatever its clef.
 function makeVoice(header: TuneHeader, field: VoiceField): AbcVoice {
@@ -77,10 +92,21 @@ function switchVoice(voices: TuneVoices, value: string): void {
   currentVoice(voices, field);
 }
 
+// `Z4` is written as 4 bars, so a jump falls on the same bar in every voice. Past the file's
+// limit the rest stays one long bar.
+function playLongRest(voice: AbcVoice, bars: number, longRests: LongRests): void {
+  const singleBars = Math.min(Math.max(bars - 1, 0), longRests.barsLeft);
+  for (let bar = 0; bar < singleBars; bar++) {
+    playBarRest(voice, 1);
+    playBarLine(voice, PLAIN_BAR_LINE);
+  }
+  longRests.barsLeft -= singleBars;
+  playBarRest(voice, bars - singleBars);
+}
+
 function playNotes(voice: AbcVoice, token: AbcToken, tools: ReaderTools): void {
   if (token.kind === 'sound') playSound(voice, token, tools);
   if (token.kind === 'rest') playRest(voice, token.length);
-  if (token.kind === 'barRest') playBarRest(voice, token.bars);
   if (token.kind === 'tuplet') startTuplet(voice, token);
   if (token.kind === 'broken') playBroken(voice, token.before, token.after);
   if (token.kind === 'grace') playGrace(voice, token);
@@ -103,6 +129,7 @@ function playToken(voices: TuneVoices, token: AbcToken, tools: ReaderTools): voi
     return;
   }
   const voice = currentVoice(voices);
+  if (token.kind === 'barRest') playLongRest(voice, token.bars, voices.longRests);
   playNotes(voice, token, tools);
   playMarks(voice, token);
 }
@@ -120,8 +147,10 @@ export function readBody(
   header: TuneHeader,
   lines: readonly string[],
   tools: ReaderTools,
+  longRests: LongRests,
 ): AbcVoice[] {
-  const voices: TuneVoices = { header, byId: new Map(), currentId: header.voices[0]?.id ?? '' };
+  const currentId = header.voices[0]?.id ?? '';
+  const voices: TuneVoices = { header, byId: new Map(), currentId, longRests };
   for (const line of lines) {
     for (const token of lineTokens(line)) playToken(voices, token, tools);
   }

@@ -1,16 +1,20 @@
+import type { AnySlotValues, BlockDefinition } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { FakeFailure } from '../../../base/kernel/tests/run-block';
 import arpeggio from '../blocks/arpeggio';
 import chord from '../blocks/chord';
 import currentInterval from '../blocks/current-interval';
 import currentMode from '../blocks/current-mode';
 import defineMode from '../blocks/define-mode';
 import doubly from '../blocks/doubly';
+import hertz from '../blocks/hertz';
 import intervalName from '../blocks/interval-name';
 import intervalNumber from '../blocks/interval-number';
 import key from '../blocks/key';
 import measureScalar from '../blocks/measure-scalar';
 import measureSemitones from '../blocks/measure-semitones';
 import modeLength from '../blocks/mode-length';
+import neighbour from '../blocks/neighbour';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import pitchNumber from '../blocks/pitch-number';
@@ -21,7 +25,7 @@ import semitoneInterval from '../blocks/semitone-interval';
 import setKey from '../blocks/set-key';
 import stepPitch from '../blocks/step-pitch';
 import main from '../main';
-import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 function playedPitches(world: FakeWorld): unknown[] {
@@ -100,6 +104,41 @@ test('ratio-interval also plays each pitch at its hertz times the ratio', () => 
   expect(playedPitches(world)).toEqual([['A 4', 'E 5 +2¢']]);
 });
 
+function playHertzInside(holder: BlockDefinition, slots: AnySlotValues, hz: number): FakeWorld {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([hertz, { hz }])],
+  });
+  runBlock(holder, world, slots);
+  return world;
+}
+
+test('ratio-interval also plays a pitch given in hertz at its hertz times the ratio', () => {
+  const world = playHertzInside(ratioInterval, { ratio: 1.5 }, 440);
+
+  expect(world.sound.notes.map((booking) => booking.hz)).toEqual([440, 660]);
+  expect(playedPitches(world)).toEqual([['440 Hz', 'E 5 +2¢']]);
+});
+
+test('arpeggio plays a pitch given in hertz once per chord note', () => {
+  const world = playHertzInside(arpeggio, { chord: 'major' }, 440);
+
+  expect(playedPitches(world)).toEqual([['440 Hz'], ['C♯ 5'], ['E 5']]);
+});
+
+test('neighbour visits the pitch a step away from a pitch given in hertz', () => {
+  const world = playHertzInside(neighbour, { steps: 1, value: '1/16' }, 440);
+
+  expect(world.sound.notes).toHaveLength(3);
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(440 * 2 ** (2 / 12), 8);
+});
+
+test('an interval on a pitch between two semitones keeps its cents: 7 semitones above 450 Hz', () => {
+  const world = playHertzInside(semitoneInterval, { semitones: 7 }, 450);
+
+  expect(world.sound.notes[0]?.hz).toBe(450);
+  expect(world.sound.notes[1]?.hz).toBeCloseTo(450 * 2 ** (7 / 12), 8);
+});
+
 test('chord plays each pitch as the root of the chord, all at the same time', () => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'do 4' }])] });
 
@@ -175,12 +214,26 @@ test('scalar chords follow the key: a triad on re in C major plays re, fa, la', 
   expect(playedPitches(world)).toEqual([['re 4', 'fa 4', 'la 4']]);
 });
 
-test('a chord whose table has no root still plays the root', () => {
+test.each([
+  ['triad-first-inversion', ['do 4', 'mi 3', 'sol 3']],
+  ['triad-second-inversion', ['do 4', 'sol 3', 'mi 4']],
+  ['seventh-first-inversion', ['do 4', 'mi 3', 'sol 3', 'ti 3']],
+])('%s keeps the root as written and puts the lowest note below it', (name, notes) => {
   const world = makeFakeWorld({ mouths: [mouthOf([pitch, { pitch: 'do 4' }])] });
 
-  runBlock(chord, world, { chord: 'triad-first-inversion' });
+  runBlock(chord, world, { chord: name });
 
-  expect(playedPitches(world)).toEqual([['do 4', 'mi 4', 'sol 4', 'do 5']]);
+  expect(playedPitches(world)).toEqual([notes]);
+});
+
+test('an arpeggio of a first inversion starts on its lowest note', () => {
+  const world = makeFakeWorld({
+    mouths: [mouthOf([note, { value: '1/4' }]), mouthOf([pitch, { pitch: 'do 4' }])],
+  });
+
+  runBlock(arpeggio, world, { chord: 'triad-first-inversion' });
+
+  expect(playedPitches(world)).toEqual([['mi 3'], ['sol 3'], ['do 4']]);
 });
 
 test('interval name gives the semitones of named intervals: a perfect fifth is 7, an augmented octave 13', () => {

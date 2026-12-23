@@ -44,8 +44,7 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
   value or the volume, do and calculate with inputs, listen (a turtle's click becomes a sensors Start), begin and
   end fill (our fill holder), print of a grid (our grid or staff), set key worked out while running,
   random between two solfège names, note to frequency (our pitch to hertz, from the same name and
-  octave), note in milliseconds, a transpose by part of a semitone (our
-  transpose by ratio, as for the old 50 cents block), make block and connect blocks, the heap and
+  octave), note in milliseconds, make block and connect blocks, the heap and
   dictionary loaders, and media. Also the interval blocks (`interval-blocks.ts`): "doubly" before an augmented or
   diminished interval name adds or takes away a semitone, as the old block did, and doubles
   anything else; an interval name in ratio interval plays its pure ratio, like 3/2 for a perfect 5;

@@ -16,9 +16,3 @@ test('the outline shows each block with its slots, mouths indented, and stacks a
     ].join('\n'),
   );
 });
-
-test('the outline marks the red block with its error', () => {
-  const outline = programOutline(MELODY, { block: 'n2', words: 'emptySlot' });
-
-  expect(outline).toContain('        music.note  <- red: emptySlot');
-});

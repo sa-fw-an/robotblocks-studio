@@ -6,7 +6,7 @@ import { fileNameFor } from '../storage/project-files';
 import { FileButton } from './FileButton';
 import { fillWords } from './language-files';
 
-/** What Settings › Project needs to save and open teachers' presets. The join builds it, since a preset rebuilds the app. */
+/** What Settings › Blocks and tools needs to save and open teachers' presets. The join builds it, since a preset rebuilds the app. */
 export type PresetActions = {
   /** The preset file's text for the plugins that are on now and the user's settings, named `name`. */
   save(name: string): string;

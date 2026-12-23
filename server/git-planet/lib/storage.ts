@@ -5,9 +5,9 @@ import { httpError } from './http-error.ts';
 
 const MB = 1_000_000;
 const DEFAULT_STORAGE_MB = 2_000;
-// Far more than a project with sounds and hundreds of versions takes.
-const MOST_PROJECT_BYTES = 30 * MB;
-/** What the offers waiting on a project may take together, on top of the owner's own space. */
+// Far more than a project with sounds and hundreds of versions takes, with the offers waiting on it.
+const MOST_PROJECT_BYTES = 35 * MB;
+/** What the offers waiting on a project may take together. The rest is always left for its owner. */
 export const OFFERS_SHARE_BYTES = 5 * MB;
 // A disk gives out space in blocks, and `stat` counts them in units of this size.
 const BLOCK_BYTES = 512;
@@ -61,7 +61,7 @@ export function checkSpace(folder: string, bytes: number): void {
   const hasRoom = () => totalBytes() + bytes <= readStorageLimit();
   if (!hasRoom()) forgetDeleted();
   if (!hasRoom()) throw httpError(507, 'planet-full');
-  if ((known.sizes.get(folder) ?? 0) + bytes > MOST_PROJECT_BYTES + OFFERS_SHARE_BYTES) {
+  if ((known.sizes.get(folder) ?? 0) + bytes > MOST_PROJECT_BYTES) {
     throw httpError(413, 'project-full');
   }
 }

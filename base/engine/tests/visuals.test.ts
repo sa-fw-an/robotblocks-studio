@@ -20,12 +20,11 @@ test('only the newest due highlight of each thread is given', async () => {
   const { engine, clock } = makeLiveEngine(makeRunParts(sayWaitSay));
   await engine.play(1);
   clock.advance(0);
+  clock.advance(0.2);
 
   clock.advance(0.1);
-  const highlights = engine.takeDueHighlights();
 
-  expect(highlights).toHaveLength(1);
-  expect(highlights[0]?.block).toBe('a2');
+  expect(engine.takeDueHighlights()).toEqual([{ thread: 1, block: undefined }]);
 });
 
 test('a thread that ends books an empty highlight at its end time', async () => {

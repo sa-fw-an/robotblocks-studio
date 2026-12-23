@@ -1,4 +1,3 @@
-import { gitHostMode } from '../lib/choose-git-host.ts';
 import { getDb, numberOf, textOf } from '../lib/db.ts';
 import type { Row } from '../lib/db.ts';
 import { removeProject } from './moderate.ts';
@@ -22,16 +21,11 @@ export function findAccountId(username: string): number | undefined {
   return row === undefined ? undefined : numberOf(row, 'id');
 }
 
-// On the real GitHub the repos stay there, and only leave Planet's lists.
 async function deleteProjectsOf(accountId: number): Promise<void> {
   const rows = getDb()
     .prepare('SELECT repoName FROM project_owners WHERE accountId = ?')
     .all(accountId);
-  for (const row of rows) {
-    const repoName = textOf(row, 'repoName');
-    if (gitHostMode() === 'local') await removeProject(repoName);
-    else getDb().prepare('DELETE FROM projects WHERE repoName = ?').run(repoName);
-  }
+  for (const row of rows) await removeProject(textOf(row, 'repoName'));
 }
 
 /** Deletes an account for good, with all its projects. The projects go first, so one that fails can be tried again. */

@@ -1,19 +1,12 @@
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { listActionTemplates } from '../action-templates';
 
 function makeProject(tops: BlockId[], blocks: Record<BlockId, ProjectBlock>): Project {
   return {
-    format: 1,
-    id: 'p',
-    title: '',
-    created: '',
-    modified: '',
-    app: '0.1.0',
+    ...EMPTY_PROJECT,
     plugins: [{ name: 'logic', version: 1 }],
-    settings: {},
-    pluginData: {},
-    assets: [],
     stacks: tops.map((top) => ({ top, x: 0, y: 0 })),
     blocks,
   };

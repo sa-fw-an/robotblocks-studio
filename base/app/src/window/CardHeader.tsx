@@ -2,11 +2,12 @@ import { useId } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
-import type { CardMoves, PlaceChange } from './use-card-moves';
+import type { PlaceChange } from './card-place';
+import type { StageMoves } from './use-stage-moves';
 import './card.css';
 
 /** How the title moves the card, and the words that tell a screen reader how. */
-type CardHandle = { moves: CardMoves; help: string };
+type CardHandle = { moves: Pick<StageMoves, 'moveByKey' | 'followPointer'>; help: string };
 
 /** One button at the end of a card's header. Its name lets focus come back to it after a change. With
     `hasWords` it shows its label beside its icon. */
@@ -99,8 +100,7 @@ const moveCard: PlaceChange = (start, moveX, moveY) => ({
   y: start.y + moveY,
 });
 
-/** A card's header: its icon and name, which move the card, and its buttons. The stage window and the floating
-    palette bar share it. */
+/** A card's header: its icon and name, which move the card, and its buttons. */
 export function CardHeader(props: CardHeaderProps): ReactNode {
   const { handle } = props;
 

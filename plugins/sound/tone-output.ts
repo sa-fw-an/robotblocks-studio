@@ -54,13 +54,16 @@ async function unlockSound(): Promise<boolean> {
   return getContext().state === 'running';
 }
 
+type PlayingVoice = ToneVoice & { thread: ThreadId | undefined };
+
 // Every sound goes through one master volume, so Stop can fade them all at once.
 // Each thread's voices meet in its own gain first, so the Oscilloscope can show each thread.
 type ToneVoices = {
   master: Gain;
   limiter: Limiter;
   threadOutputs: Map<ThreadId, Gain>;
-  playing: Map<number, ToneVoice>;
+  isRunning: (thread: ThreadId) => boolean;
+  playing: Map<number, PlayingVoice>;
   nextVoice: number;
   // Decoded recordings by address. They stay in memory once loaded.
   recordings: Map<string, ToneAudioBuffer>;
@@ -87,11 +90,22 @@ function threadOf(channel: string): ThreadId | undefined {
   return threadId === undefined ? undefined : Number(threadId);
 }
 
+// Each beat of an on-every-beat action is a new thread, so the gains of ended threads would pile up.
+function letGoOfEndedThreads(voices: ToneVoices): void {
+  const sounding = new Set([...voices.playing.values()].map((voice) => voice.thread));
+  for (const [thread, threadOutput] of voices.threadOutputs) {
+    if (sounding.has(thread) || voices.isRunning(thread)) continue;
+    threadOutput.dispose();
+    voices.threadOutputs.delete(thread);
+  }
+}
+
 function outputFor(voices: ToneVoices, channel: string): Gain {
   const thread = threadOf(channel);
   if (thread === undefined) return voices.master;
   const known = voices.threadOutputs.get(thread);
   if (known !== undefined) return known;
+  letGoOfEndedThreads(voices);
   const made = new Gain(1).connect(voices.master);
   voices.threadOutputs.set(thread, made);
   return made;
@@ -112,7 +126,7 @@ function startVoice(voices: ToneVoices, request: VoiceRequest): number {
   const id = voices.nextVoice;
   voices.nextVoice += 1;
   const voice = startToneVoice(voices, request);
-  voices.playing.set(id, voice);
+  voices.playing.set(id, { ...voice, thread: threadOf(request.channel) });
   // An offline render runs every timer before it renders, so letting go would silence the voice.
   if (getContext().isOffline) return id;
   getContext().setTimeout(
@@ -148,12 +162,14 @@ function disposeVoices({ master, limiter, threadOutputs, playing }: ToneVoices):
 /** The output on Tone, plus each thread's gain, by thread id, for the scope to listen to. */
 export type ToneOutput = SoundOutput & { threadOutputs: ReadonlyMap<ThreadId, Gain> };
 
-export function makeToneOutput(): ToneOutput {
+/** Makes the output. `isRunning` says whether a thread may still sound, so its gain is kept. */
+export function makeToneOutput(isRunning: (thread: ThreadId) => boolean = () => true): ToneOutput {
   const limiter = new Limiter(LIMIT_DECIBELS).toDestination();
   const voices: ToneVoices = {
     master: new Gain(1).connect(limiter),
     limiter,
     threadOutputs: new Map(),
+    isRunning,
     playing: new Map(),
     nextVoice: 0,
     recordings: new Map(),

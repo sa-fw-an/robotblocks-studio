@@ -1,7 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { Camera, CameraDevices } from '../camera';
 import { makeCameraPlugin } from '../main';
 import info from '../plugin';
@@ -37,15 +37,8 @@ export function makeFakeDevices(isAllowed = true, whileWatching: () => void = ()
   };
 }
 
-function standIn(name: string): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({}) };
-}
-
 function projectWith(blocks: Record<string, ProjectBlock>): Project {
-  const made = '2026-10-22T00:00:00Z';
-  const empty = { format: 1, id: 'p_test', title: '', created: made, modified: made, app: '' };
-  return { ...empty, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 /** Starts camera on fake devices, with stand-ins for its needs and a project of these blocks. */
@@ -61,14 +54,11 @@ export async function startCamera(
   base.announce = (words) => announced.push(words);
   base.program = { ...base.program, read: () => projectWith(blocks) };
   const contents = makeCameraPlugin(devices);
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, standIn('stage'), standIn('media')],
-    chosen: [info.name],
+  const kernel = await startWithBase(
+    [{ info, load: () => Promise.resolve(contents) }, makePlugin('stage'), makePlugin('media')],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   const api = kernel.apiFor(info.name);
   return {
     kernel,

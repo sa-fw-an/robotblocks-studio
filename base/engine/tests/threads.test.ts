@@ -264,6 +264,7 @@ test('a stack that triggers itself restarts, so the blocks after the trigger nev
   const result = await runHeadless(makeRunParts(selfStarting), { seed: 1, maxTime: 0.05 });
   const said = namedMessages(result.messages, 'test.said');
 
+  expect(said.length).toBeGreaterThan(1);
   expect(said.every((message) => message.data === 'before')).toBe(true);
   expect(new Set(said.map((message) => message.thread)).size).toBe(said.length);
 });

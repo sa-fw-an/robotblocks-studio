@@ -86,7 +86,7 @@ export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
 export { clearProjectChanges } from './clear-project';
 export { isUntouchedProject } from './untouched-project';
-export { makeIdMaker, newStacksStep } from './new-blocks';
+export { makeCountedIdMaker, makeIdMaker, newStacksStep } from './new-blocks';
 export type { NewBlock, NewStacks } from './new-blocks';
 export type { MessagesApi, SentMessage } from './messages';
 export type { NotificationKind, NotifyOptions } from './notifications';
@@ -103,7 +103,7 @@ export type {
 export { useRedrawOnProjectChange } from './redraw-on-change';
 export { isList, isPlainObject } from './plain-value';
 export { fitsSlotValue } from './slot-check';
-export { findParentLink, listChain } from './project-links';
+export { findParentLink, listBlocksFrom, listChain } from './project-links';
 export type { ParentLink } from './project-links';
 export type { PlainObject, PlainValue } from './plain-value';
 export { PLUGIN_API_VERSION } from './plugin-info';

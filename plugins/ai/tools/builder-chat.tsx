@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon, useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
+import { badAnswer } from '../ask-ai';
 import { askBuilder } from '../ask-builder';
 import type { BuilderMessage } from '../ask-builder';
 import { builderStarterNames } from '../starter-names';
@@ -22,13 +23,14 @@ export function useBuilderChat(api: PluginApi) {
       const onFixing = () => {
         setIsFixing(true);
       };
-      return askBuilder(api, { messages, stop, onFixing });
+      // A step can break, like a rename when storage is full, and must not leave the chat thinking for good.
+      return askBuilder(api, { messages, stop, onFixing }).catch(() => badAnswer(api));
     });
   };
-  // A wish from another mode. While the Builder works, it waits in the box.
+  // A wish from another mode. While the Builder works, it waits in the box, under what is typed there.
   const sendOn = (text: string) => {
-    if (chat.state.kind === 'thinking') chat.setDraft(text);
-    else send(text);
+    if (chat.state.kind !== 'thinking') send(text);
+    else chat.setDraft(chat.draft === '' ? text : `${chat.draft}\n${text}`);
   };
   return { chat, send, sendOn, isFixing };
 }

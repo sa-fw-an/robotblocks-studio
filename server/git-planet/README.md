@@ -10,7 +10,7 @@ Planet shares projects as repos in one GitHub organisation. Each project is a pu
 
 Anyone may look, open, like and report. Making, changing, publishing or hiding a project needs an **account**: see [Accounts](#accounts).
 
-Until it is switched to the real GitHub, Planet uses a **local stand-in** for it, and nothing leaves this computer: see [Local or real GitHub](#local-or-real-github). On the real GitHub, the server acts as a **GitHub App**: it signs a short token with the App's private key (RS256, `lib/generate-jwt.ts`), trades it for an installation token (`services/get-token.ts`), and calls GitHub with octokit. A list of every project, the likes and a search index are kept in SQLite (`node:sqlite`, with its FTS5 full-text search), so listing and searching never call GitHub. A new project stays hidden there (`visible = 0`) until its owner publishes it.
+Until it is switched to the real GitHub, Planet uses a **local stand-in** for it, and nothing leaves this computer: see [Local or real GitHub](#local-or-real-github). On the real GitHub, the server acts as a **GitHub App**: it signs a short token with the App's private key (RS256, `lib/generate-jwt.ts`), trades it for an installation token (`services/get-token.ts`), which it keeps for most of the hour it lasts, and calls GitHub with octokit. When GitHub is down or a rate limit is reached, a call answers 503 `busy` (`lib/github-client.ts`). A list of every project, the likes and a search index are kept in SQLite (`node:sqlite`, with its FTS5 full-text search), so listing and searching never call GitHub. A new project stays hidden there (`visible = 0`) until its owner publishes it.
 
 ## Accounts
 
@@ -39,9 +39,11 @@ To switch to the real GitHub later, set it up as below and put `GITHUB_MODE=real
 
 ## Set up the real GitHub
 
-1. Make a GitHub organisation for the project repos, and a GitHub App in it with read and write access to the repos' contents, administration, issues and pull requests.
+This half has only been tested against a stand-in for GitHub, never the real one.
+
+1. Make a GitHub organisation for the project repos and nothing else: Planet can read any repo in it, and deletes one that has the name of a deleted project. Keep `main` as its default branch name. Make a GitHub App in it with read and write access to the repos' contents, administration, issues and pull requests.
 2. Install the App on the organisation, and download its private key (`.pem`) into `server/`. Git never keeps a `.pem` file there.
-3. Fill in `server/.env`: `GIT_PLANET=on`, `GITHUB_MODE=real`, `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY_PATH`, `ORG_NAME`, and `MODERATION_REPO`, a repo in the organisation where each report becomes an issue. Every variable is in [.env.example](../.env.example).
+3. Fill in `server/.env`: `GIT_PLANET=on`, `GITHUB_MODE=real`, `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY_PATH`, `ORG_NAME`, and `MODERATION_REPO`, a repo you make in the organisation, best a private one, where each report becomes an issue. Every variable is in [.env.example](../.env.example).
 
 `SQLITE_PATH` says where the database goes; empty, it is `data/projects.sqlite`. It is made the first time Planet is used. In local mode only `GIT_PLANET=on` is needed.
 
@@ -56,6 +58,8 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `POST /forkHistory`                          | Account. Body: `sourceRepo`. Like `/fork`, but the new repo keeps every commit.                                                                                                                                                               |
 | `PUT /edit`                                  | Owner only. Body: `repoName`, `projectData`, `commitMessage`. Commits the new save.                                                                                                                                                          |
 | `POST /publish`                              | Owner only. Body: `repoName`, and any of `projectName`, `description`, `tags` (a list), `thumbnail` (a PNG data URL). Shows the project on Planet.                                                                                           |
+| `PUT /details` | Owner only. Body: `repoName`, `projectName`, `description`, `tags` (a list). Changes the words others see. |
+| `POST /delete` | Owner only. Body: `repoName`. Deletes the project for good, with every version. Copies others made stay, and no new project gets its name. |
 | `PUT /toggleVisibility`                      | Owner only. Body: `repoName`, `visible` (true or false). Shows or hides the project.                                                                                                                                                           |
 | `POST /create-pr`                            | Owner of the fork only. Body: `forkRepo`, `updatedProjectData`. Opens a pull request on the project the fork came from: `{ success, prUrl }`.                                                                                                |
 | `GET /openPR?repo=`                          | The repo's open pull requests, each with the save on its branch.                                                                                                                                                                                    |
@@ -64,7 +68,7 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `GET /commitHistory?repoName=`               | The repo's commits, as GitHub lists them.                                                                                                                                                                                                           |
 | `GET /getProjectData?repoName=`              | The newest save, as `{ content }`.                                                                                                                                                                                                                  |
 | `GET /getProjectDataAtCommit?repoName=&sha=` | The save as it was at one commit.                                                                                                                                                                                                                   |
-| `GET /allRepos?page=&limit=&sort=&topic=`    | One page of the published projects: `{ data, meta: { page, limit, total, totalPages } }`. `sort` is `createdAt` (default), `likes`, `downloads` or `projectName`; `topic` keeps only those with that tag. 24 a page, at most 50.                    |
+| `GET /allRepos?page=&limit=&sort=&topic=`    | One page of the published projects: `{ data, meta: { page, limit, total, totalPages } }`. `sort` is `createdAt` (default), `likes`, `downloads` or `projectName`; `topic` keeps only those with that tag. 24 a page, at most 50. `maker` of each is its owner's username, or null.                    |
 | `GET /search?q=&page=&limit=`                | Like `allRepos`, for the projects whose name, description or maker has every word of `q` (up to 100 letters), best match first.                                                                                                                     |
 | `GET /mine` | Account. Every project of yours, hidden ones too, last changed first, each with `remixedFrom`: `{ data }`. |
 | `GET /maker/:username?page=&limit=` | Like `allRepos`, for the published projects of one maker, newest first. |
@@ -77,9 +81,7 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `POST /account/changePassword` | Account. Body: `password`, `newPassword`. Answers `{ username, token }`. |
 | `POST /account/delete` | Account. Body: `password`. Deletes the account and all its projects. |
 | `GET /tagManifest`                           | Every tag of the published projects, with how often each is used; the 8 most used are shown as buttons.                                                                                                                                             |
-| `GET /project/:repoName`                     | One published project's public columns. `maker` is its owner's username, or null.                                                                                                                                                                                                             |
 | `POST /like`                                 | Body: `repoName`, `userId`, `like` (true or false). Each `userId` counts once: `{ repoName, liked, likes }`, where `liked` says whether anything changed.                                                                                           |
-| `GET /likes/:repoName`                       | `{ repoName, likes }`.                                                                                                                                                                                                                              |
 | `GET /thumbnail/:repoName`                   | The picture, with an `ETag` so a browser that has it gets a short 304.                                                                                                                                                                              |
 | `GET /download/:repoName`                    | The repo as a zip file. Counts one more download.                                                                                                                                                                                                   |
 | `POST /report`                               | Body: `repoName`, `description` (why). Opens an issue in `MODERATION_REPO`; locally, adds it to `issues/<org>/<repo>.json`.                                                                                                                         |
@@ -88,12 +90,12 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 
 What comes in is from strangers, so each thing has a limit:
 
-- **Calls an hour** from one caller: 60 new projects, 300 changes and likes, 10 publishes, 5 reports, 20 changes of visibility, 40 new accounts, 150 sign-ins, 30 recovery codes, 30 changes of an account, 600 claims, 600 reads of whole saves, versions, offers or zips, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
+- **Calls an hour** from one caller: 60 new projects, 300 changes, 150 likes, 10 publishes, 5 reports, 20 changes of visibility, 40 new accounts, 150 sign-ins, 30 recovery codes, 30 changes of an account, 600 claims, 600 reads of whole saves, versions, offers or zips, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
 - **Bytes a day** from one caller: 100 MB sent or copied (`middleware/daily-share.ts`), then 429.
 - **Big reads** (`lib/send-read.ts`): 40 at once from one caller and 100 in all, then 429; and answers not read yet of 10 MB for one caller and 120 MB in all, then 503 `busy`.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
 - **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.
-- **Disk**, in local mode (`lib/storage.ts`): 30 MB for one project, and 5 MB more for the offers to it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`).
+- **Disk**, in local mode (`lib/storage.ts`): 35 MB for one project, with at most 5 MB of offers in it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`). A new project that fails halfway is deleted again (`services/undo-new-repo.ts`), so it takes no space nobody can find. If GitHub can't delete it then, the log names the repo.
 - **Offers** (`services/offer-limits.ts`): 1 MB each, 30 open and 5 MB together on one project, and from one caller 10 a day and 2 MB to one project. More answers 429 until the owner closes some.
 - **Branches**: 80 in one project, in local mode, with those of the offers. **Reports**: 1000 kept. Then a new one takes the place of the oldest whose project is gone, or that the same caller sent again for the same project; with none of those it answers 507.
 - **Saves in work** (`middleware/save-gate.ts`): every route that reads, copies or writes a whole save counts its size until the work is done, 20 MB for one caller and 40 MB in all. None wait: more answer 503 `busy`, and a small save still finds a place between big ones.
@@ -102,7 +104,7 @@ What comes in is from strangers, so each thing has a limit:
 
 ## Moderate
 
-Reports and projects in local mode are looked after from the server's computer, in `server/`:
+Reports, projects and accounts are looked after from the server's computer, in `server/`:
 
 ```sh
 node --env-file-if-exists=.env moderate-planet.ts reports
@@ -115,7 +117,9 @@ node --env-file-if-exists=.env moderate-planet.ts delete-account ana
 
 `reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project is only left out of the lists: anyone who knows its repo name can still open it. So delete what must be gone.
 
-`accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can. These two work on the real GitHub too; there the repos stay in the organisation and only leave Planet's lists, so delete them there.
+`accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can.
+
+On the real GitHub, `reports` and `clear-reports` don't work: there each report is an issue in `MODERATION_REPO`. The others do, and deleting takes the repo off GitHub too, but only one in Planet's lists. Delete a project here and not on GitHub, or it stays in the lists.
 
 ## Files
 

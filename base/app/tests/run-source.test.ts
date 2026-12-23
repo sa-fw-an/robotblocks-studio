@@ -97,38 +97,43 @@ test('a run that finishes by itself shows as stopped', async () => {
 });
 
 test('listeners hear every change of the run', async () => {
-  const { run } = setUp();
-  let heard = 0;
-  run.subscribe(() => heard++);
+  const { run, engine } = setUp();
+  const heard: string[] = [];
+  run.subscribe(() => heard.push(run.read().status));
 
   await run.play();
+  engine.stop();
 
-  expect(heard).toBeGreaterThan(0);
+  expect(heard.slice(-2)).toEqual(['running', 'stopped']);
 });
 
 test('Step while stopped picks a seed; Step while paused keeps the run going', async () => {
-  const { run, calls } = setUp(makeStartProject({ app: { seed: 7 } }));
+  const { run, calls } = setUp();
 
   await run.step();
+  const seed = run.read().seed;
   await run.step();
 
+  expect(seed).toBeTypeOf('number');
   expect(calls).toEqual([
-    ['step', 7],
-    ['step', 7],
+    ['step', seed],
+    ['step', seed],
   ]);
 });
 
 test('a tapped stack starts a run with a seed, and joins a running one with the same seed', async () => {
-  const { run, calls } = setUp(makeStartProject({ app: { seed: 7 } }));
+  const { run, calls } = setUp();
 
   await run.runStack('top');
+  const seed = run.read().seed;
   await run.runStack('top');
 
+  expect(seed).toBeTypeOf('number');
   expect(calls).toEqual([
-    ['clickStack', 'top', 7],
-    ['clickStack', 'top', 7],
+    ['clickStack', 'top', seed],
+    ['clickStack', 'top', seed],
   ]);
-  expect(run.read().seed).toBe(7);
+  expect(run.read().seed).toBe(seed);
 });
 
 test('while an export works, Play, Step and a tapped stack start no run', async () => {

@@ -31,9 +31,9 @@ const CHORDS = {
   },
 };
 
-async function playChords() {
+async function playProject(project: object) {
   const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
-  openProject(base, JSON.stringify(CHORDS));
+  openProject(base, JSON.stringify(project));
   const api = base.kernel.apiFor('live-score');
   const keeper = findScoreKeeper(api);
   await runLive(base);
@@ -41,7 +41,7 @@ async function playChords() {
 }
 
 test('T on a chord ties it to the next chord with a tie block, holding only the pitch they share', async () => {
-  const { base, api, keeper } = await playChords();
+  const { base, api, keeper } = await playProject(CHORDS);
 
   toggleTie(api, keeper, 'n1', 0);
   await runLive(base);
@@ -58,7 +58,7 @@ test('T on a chord ties it to the next chord with a tie block, holding only the 
 });
 
 test('T again takes the tie block away, and Undo brings it back', async () => {
-  const { base, api, keeper } = await playChords();
+  const { base, api, keeper } = await playProject(CHORDS);
   const untied = structuredClone(api.program.read().blocks);
   toggleTie(api, keeper, 'n1', 0);
   const tied = structuredClone(api.program.read().blocks);
@@ -84,11 +84,7 @@ test('3 on the first of three quarter notes makes them a triplet: each plays a t
       p3: { name: 'music.pitch', slots: { pitch: { name: 'E', octave: 4 } } },
     },
   };
-  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
-  openProject(base, JSON.stringify(quarters));
-  const api = base.kernel.apiFor('live-score');
-  const keeper = findScoreKeeper(api);
-  await runLive(base);
+  const { base, api, keeper } = await playProject(quarters);
 
   toggleTuplet(api, keeper, { noteBlock: 'n1', at: 0 }, 3);
   await runLive(base);
@@ -109,22 +105,13 @@ const TRANSPOSED = {
 };
 const C5_KEY = 60;
 
-async function playTransposed() {
-  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
-  openProject(base, JSON.stringify(TRANSPOSED));
-  const api = base.kernel.apiFor('live-score');
-  const keeper = findScoreKeeper(api);
-  await runLive(base);
-  return { base, api, keeper };
-}
-
 function heardPitches(keeper: ReturnType<typeof findScoreKeeper>): string[] {
   const notes = keeper.score.threads[0]?.notes ?? [];
   return notes.flatMap((note) => note.pitches.map((pitch) => pitch.text));
 }
 
 test('a note added on the C5 row inside a transpose plays C5 at the next Play', async () => {
-  const { base, api, keeper } = await playTransposed();
+  const { base, api, keeper } = await playProject(TRANSPOSED);
 
   addNote(api, keeper, { thread: 1, key: C5_KEY, time: 0.1 });
   await runLive(base);
@@ -133,7 +120,7 @@ test('a note added on the C5 row inside a transpose plays C5 at the next Play', 
 });
 
 test('a pitch moved up a step inside a transpose shows and then plays the same pitch', async () => {
-  const { base, api, keeper } = await playTransposed();
+  const { base, api, keeper } = await playProject(TRANSPOSED);
 
   editPitch(api, keeper, 'p1', 1);
   const shown = heardPitches(keeper);
@@ -155,11 +142,7 @@ test('a tied note moved up a step stays one tied note at the next Play', async (
       p2: { name: 'music.pitch', slots: { pitch: { name: 'C', octave: 4 } } },
     },
   };
-  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
-  openProject(base, JSON.stringify(tied));
-  const api = base.kernel.apiFor('live-score');
-  const keeper = findScoreKeeper(api);
-  await runLive(base);
+  const { base, api, keeper } = await playProject(tied);
 
   editPitch(api, keeper, 'p2', 1);
   await runLive(base);
@@ -167,4 +150,38 @@ test('a tied note moved up a step stays one tied note at the next Play', async (
   const notes = keeper.score.threads[0]?.notes ?? [];
   expect(notes.map(({ noteValue }) => fractionToText(noteValue))).toEqual(['1/2']);
   expect(heardPitches(keeper)).toEqual(['D 4']);
+});
+
+test('a note added before every note of a Start goes at the end of its mouth', async () => {
+  const { api, keeper } = await playProject(CHORDS);
+
+  addNote(api, keeper, { thread: 1, key: 48, time: -1 });
+
+  const { n2 } = api.program.read().blocks;
+  expect(api.program.read().blocks[n2?.next ?? '']?.name).toBe('music.note');
+});
+
+test('a Start with an empty mouth takes the added note in it', async () => {
+  const { base, api, keeper } = await playProject(CHORDS);
+  openProject(base, JSON.stringify({ ...CHORDS, blocks: { s1: { name: 'logic.start' } } }));
+
+  addNote(api, keeper, { thread: 1, key: 48, time: -1 });
+
+  const { blocks } = api.program.read();
+  expect(blocks[blocks.s1?.inside?.do ?? '']?.name).toBe('music.note');
+});
+
+test('nothing is added below a forever, which no block can follow, and the words say so', async () => {
+  const { base, api, keeper } = await playProject(CHORDS);
+  const blocks = {
+    s1: { name: 'logic.start', inside: { do: 'f1' } },
+    f1: { name: 'logic.forever' },
+  };
+  openProject(base, JSON.stringify({ ...CHORDS, blocks }));
+  const opened = structuredClone(api.program.read().blocks);
+
+  const words = addNote(api, keeper, { thread: 1, key: 48, time: -1 });
+
+  expect(words).toBe(api.text.find('edit.onlyInBlocks'));
+  expect(api.program.read().blocks).toEqual(opened);
 });

@@ -1,7 +1,12 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { ExportCtx, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type { StageEndPicture, StagePictureService } from '../../stage/services';
 import contents from '../main';
 import info from '../plugin';
@@ -23,20 +28,7 @@ const PICTURE_NOW: StageEndPicture = {
   sprites: [],
 };
 
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: 'Drawing',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Drawing' };
 
 function notUsed(): never {
   throw new Error('not used');
@@ -52,25 +44,15 @@ async function startWithStage(): Promise<ExportCtx> {
     pictureNow: () => PICTURE_NOW,
     paintNow: notUsed,
   };
-  const label = { name: 'stage', version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  const stage = {
-    info: { ...label, needs: [] },
-    load: () =>
-      Promise.resolve({
-        start: (api: ExportCtx['api']) => {
-          api.services.provide('stage.picture', picture);
-        },
-      }),
-  };
-  const logic = { info: { ...label, name: 'logic', needs: [] }, load: () => Promise.resolve({}) };
-  const kernel = await startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, stage, logic],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  const kernel = await startWithBase(
+    [
+      { info, load: () => Promise.resolve(contents) },
+      makeServicePlugin('stage', { 'stage.picture': picture }),
+      makePlugin('logic'),
+    ],
+    [info.name],
+    makeBaseStandIns(),
+  );
   return {
     api: kernel.apiFor(info.name),
     render: notUsed,

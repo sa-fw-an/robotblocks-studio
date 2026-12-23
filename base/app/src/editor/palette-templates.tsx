@@ -3,6 +3,7 @@ import { useStore } from 'zustand';
 import type { TemplateBlock } from '@rbs/plugin-api';
 import { templateTextKey } from '../palette-list';
 import type { BlockEditor } from './block-editor';
+import { useStackLayout } from './block-example';
 import type { StackLayout } from './layout-types';
 import { boxWords, PaletteFrame, PaletteRow, stackWords } from './palette-blocks';
 import type { PaletteRowPlace } from './palette-blocks';
@@ -49,10 +50,7 @@ export function ProjectTemplateRow(props: PaletteRowPlace & { block: TemplateBlo
   const { editor, block } = props;
   const makeMoving = () => stackToMoving(editor.registry, editor.source.read(), block);
   const scale = useStore(editor.workspace, (state) => state.blockScale);
-  const layout = useMemo(() => {
-    const moving = makeMoving();
-    return moving === undefined ? undefined : editor.layoutMoving(editor.source.read(), moving);
-  }, [editor, block]);
+  const layout = useStackLayout(editor, block);
   if (layout === undefined) return null;
   return (
     <PaletteRow

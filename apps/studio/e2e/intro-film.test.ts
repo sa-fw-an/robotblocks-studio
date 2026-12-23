@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { intro, presetPicker } from './app-page';
 
 const TITLE_LOAD_MS = 1500;
+const SETTLE_TIMEOUT = 15_000;
 // The film paints its sky light 4 times a second, so this look sees several paintings.
 const FILM_LOOK_MS = 2000;
 
@@ -50,13 +51,21 @@ test('the film builds no shader again and again while it plays, which would stal
     page.evaluate(() => (window as unknown as { shadersBuilt: number }).shadersBuilt);
   await page.goto('/');
   await expect(intro(page).getByText('Once, the world was quiet.')).toBeVisible();
-  // The title's letters build theirs early in the film, once their font has loaded.
-  await page.waitForTimeout(TITLE_LOAD_MS);
-  const before = await shadersBuilt();
+  // The title's letters build theirs early in the film, once their font has loaded, so wait until two looks agree.
+  let before = 0;
+  await expect
+    .poll(
+      async () => {
+        const last = before;
+        before = await shadersBuilt();
+        return before > 0 && before === last;
+      },
+      { intervals: [TITLE_LOAD_MS], timeout: SETTLE_TIMEOUT },
+    )
+    .toBe(true);
 
   await page.waitForTimeout(FILM_LOOK_MS);
 
-  expect(before).toBeGreaterThan(0);
   expect(await shadersBuilt()).toBe(before);
 });
 

@@ -11,7 +11,7 @@ import type { Found } from './use-found';
 import type { Planet } from './use-planet';
 
 /** What Explore asks for as it opens: the newest projects, every tag. */
-export const FIRST_QUERY: ListQuery = { text: '', maker: '', tag: '', order: 'createdAt', page: 1 };
+export const FIRST_QUERY: ListQuery = { text: '', maker: '', tag: '', order: 'createdAt' };
 
 type ExploreProps = {
   planet: Planet;
@@ -80,7 +80,7 @@ export function Explore({ planet, query, search, show }: ExploreProps): ReactNod
           disabled={found.isLoading}
           onClick={() => {
             // A page that did not come is asked for again, not skipped.
-            if (found.problem === null) search({ ...query, page: query.page + 1 });
+            if (found.problem === null) found.showMore();
             else found.tryAgain();
           }}
         >

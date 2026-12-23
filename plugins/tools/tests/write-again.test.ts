@@ -1,7 +1,9 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, defineBlock } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import { defineBlock } from '@rbs/plugin-api';
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 import type { ToolsService } from '../services';
@@ -9,16 +11,8 @@ import { stillMade } from '../write-again';
 
 function projectOf(blocks: Record<string, ProjectBlock>, tops: string[]): Project {
   return {
-    format: 1,
-    id: 'p1',
+    ...EMPTY_PROJECT,
     title: 'Song',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
     stacks: tops.map((top, index) => ({ top, x: index * 300, y: 40 })),
     blocks,
   };
@@ -52,27 +46,14 @@ test('blocksToUpdate gives the program’s only block with the name, not one tha
     trigger: 'tool',
     tool: 'dial',
   });
-  const label = {
-    version: 1,
-    api: PLUGIN_API_VERSION,
-    title: '',
-    description: '',
-    needs: ['tools'],
-  };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      {
-        info: { ...label, name: 'dial' },
-        load: () => Promise.resolve({ blocks: [opener] }),
-      },
+      makePlugin('dial', { needs: ['tools'], contents: { blocks: [opener] } }),
     ],
-    chosen: ['tools', 'dial'],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+    ['tools', 'dial'],
+    makeBaseStandIns(),
+  );
   const project = projectOf(
     { ...SONG.blocks, d1: { name: 'dial.opener', inside: { do: 't2' } }, t2: SLOWER },
     ['d1', 's1'],

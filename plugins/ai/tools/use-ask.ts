@@ -23,7 +23,7 @@ export function useAsk<Message>() {
   // Closing Ask stops the AI too: nobody is left to read the answer.
   useEffect(() => () => stopper.current?.abort(), []);
 
-  /** Asks the AI with these messages. `onAnswer` gets its reply, unless the ask is stopped or fails. */
+  /** Asks the AI with these messages. `onAnswer` gets its reply, unless the ask fails, or is stopped before the app did anything. */
   const start = (next: OpenAsk<Message>, sent: Message[], onAnswer: (reply: Message) => void) => {
     // A chat has one ask at a time, so Stop always reaches the one at work.
     stopper.current?.abort();
@@ -32,8 +32,10 @@ export function useAsk<Message>() {
     setOpen(next);
     setState({ kind: 'thinking' });
     void next.ask(sent, stopping.signal).then((reply) => {
-      // Stopped or dropped: nobody waits for this reply.
-      if (stopping.signal.aborted) return;
+      // Dropped, or another ask took its place: nobody waits for this reply.
+      if (stopper.current !== stopping) return;
+      const hasDoneSteps = 'message' in reply && reply.hasDoneSteps === true;
+      if (stopping.signal.aborted && !hasDoneSteps) return;
       if ('words' in reply) {
         setState({ kind: 'failed', ...reply });
         return;
@@ -53,6 +55,7 @@ export function useAsk<Message>() {
   /** Stops and forgets the ask. */
   const drop = () => {
     stopper.current?.abort();
+    stopper.current = undefined;
     setOpen(undefined);
     setState({ kind: 'ready' });
   };

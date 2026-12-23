@@ -1,25 +1,18 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
 import { expect, test } from 'vitest';
+import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
 
-// A plugin's tests may not import another plugin, so each need is an empty stand-in.
-function standIn(name: string): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({}) };
-}
-
 function startWithOnlyItsNeeds() {
-  return startPlugins({
-    catalog: [{ info, load: () => Promise.resolve(contents) }, ...info.needs.map(standIn)],
-    chosen: [info.name],
-    base: makeBaseStandIns(),
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  return startWithBase(
+    [
+      { info, load: () => Promise.resolve(contents) },
+      ...info.needs.map((name) => makePlugin(name)),
+    ],
+    [info.name],
+    makeBaseStandIns(),
+  );
 }
 
 test('the plugin loads and starts with only its needs', async () => {

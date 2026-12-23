@@ -4,7 +4,15 @@ import type { NewProject } from './project-calls';
 
 /** Something saved while offline, waiting to go to Planet: a new project to make, or a new version of one. */
 export type Draft =
-  | { kind: 'make'; id: string; repoName: string; created: string; project: NewProject }
+  | {
+      kind: 'make';
+      id: string;
+      repoName: string;
+      created: string;
+      project: NewProject;
+      // Who was signed in when it was tracked. Missing when nobody was, and in drafts from before this was kept.
+      username?: string | undefined;
+    }
   | {
       kind: 'version';
       id: string;

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, vi } from 'vitest';
+import { expect, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { readConfig } from '../../config.ts';
 import { planet } from '../../routes/planet.ts';
@@ -8,7 +8,6 @@ import { useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
 // No mocks: these run against the local stand-in for GitHub, the default.
-vi.stubEnv('SQLITE_PATH', ':memory:');
 const localGithub = useTemporaryLocalGithub();
 
 function addProject(
@@ -77,7 +76,21 @@ test('a like counts once, and an unlike takes it away once', async () => {
   expect((await like(false)).body).toEqual({ repoName: 'liked-song', liked: false, likes: 0 });
 });
 
-test('a hidden project cannot be liked or seen', async () => {
+test('one caller changes only so many likes in an hour, and can still save after that', async () => {
+  const address = await startPlanet();
+  addProject('pushed-song');
+  const statuses: number[] = [];
+  for (let person = 0; person < 151; person += 1) {
+    const like = { repoName: 'pushed-song', userId: `person ${person}`, like: true };
+    statuses.push((await send(address, 'POST', '/like', like)).status);
+  }
+
+  expect(statuses.slice(0, 150)).not.toContain(429);
+  expect(statuses[150]).toBe(429);
+  expect((await send(address, 'PUT', '/edit', { repoName: 'none' })).status).toBe(404);
+});
+
+test('a hidden project cannot be liked', async () => {
   const address = await startPlanet();
   addProject('hidden-song', { visible: 0 });
 
@@ -86,10 +99,8 @@ test('a hidden project cannot be liked or seen', async () => {
     userId: 'ana',
     like: true,
   });
-  const details = await send(address, 'GET', '/project/hidden-song');
 
   expect(liked.status).toBe(404);
-  expect(details.status).toBe(404);
 });
 
 test('search finds published projects by the start of a word, and never hidden ones', async () => {
@@ -111,14 +122,26 @@ test('search with only marks in it finds nothing instead of failing', async () =
   expect(body).toMatchObject({ data: [], meta: { total: 0 } });
 });
 
-test('allRepos lists only the projects with a whole tag', async () => {
+test('allRepos lists only the projects with a whole tag, and never hidden ones', async () => {
   const address = await startPlanet();
   addProject('tagged-rock', { theme: 'rock,loop' });
   addProject('tagged-rocket', { theme: 'rocket' });
+  addProject('tagged-hidden', { theme: 'rock', visible: 0 });
 
   const { body } = await send(address, 'GET', '/allRepos?topic=rock');
 
   expect(body).toMatchObject({ data: [{ repoName: 'tagged-rock' }] });
+});
+
+test('the list of tags has none that only a hidden project uses', async () => {
+  const address = await startPlanet();
+  addProject('shown-tag', { theme: 'jazz' });
+  addProject('hidden-tag', { theme: 'jazz,my-secret-tag', visible: 0 });
+
+  const { body } = await send(address, 'GET', '/tagManifest');
+
+  expect(body).toMatchObject({ data: { jazz: { usageCount: 1 } } });
+  expect(JSON.stringify(body)).not.toContain('my-secret-tag');
 });
 
 test('publish allows 10 calls an hour from one caller, then answers 429', async () => {

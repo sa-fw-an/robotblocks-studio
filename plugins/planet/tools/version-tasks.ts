@@ -1,19 +1,27 @@
+import type { Project } from '@rbs/plugin-api';
 import type { SavePointsRestoreService } from '../../save-points/services';
+import { hasDraftToSend } from '../draft-sync';
 import { MOST_WAITING_VERSIONS } from '../offline-drafts';
 import { changeMine, isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
-import { NO_ANSWER } from '../planet-request';
+import { readSession } from '../own-projects';
+import { NO_ANSWER, SIGN_IN } from '../planet-request';
 import type { Answer } from '../planet-request';
 import { saveVersion } from '../project-calls';
 import { saveToText, textToSave } from '../save-text';
 import { fetchSaveAt } from '../version-calls';
+import { syncAndTell } from '../watch-online';
 import type { Moment } from './moments';
 import { idOf } from './moments';
 import { openAndWatch, openSaveFile, trackIfMine, withOwned } from './task-parts';
 import type { TaskParts } from './task-parts';
 
 // Offline, the version waits as a draft, and goes to Planet when the browser is back online.
-async function saveLater(parts: TaskParts, target: MyProject, message: string, save: string) {
+async function saveLater(
+  parts: TaskParts,
+  target: MyProject,
+  { project, message, save }: { project: Project; message: string; save: string },
+) {
   const drafts = await parts.planet.openDrafts();
   const id = crypto.randomUUID();
   const created = new Date().toISOString();
@@ -23,21 +31,33 @@ async function saveLater(parts: TaskParts, target: MyProject, message: string, s
   parts.planet.remember((memory) =>
     changeMine(memory, target.repoName, (mine) => ({ ...mine, here: id })),
   );
-  parts.planet.markSaved(parts.api.program.read());
+  parts.planet.markSaved(project);
   return 'done.momentWaiting';
 }
 
+// Older drafts go first, so the newest version on Planet is always the newest work. True when one is still here.
+async function isBehindDrafts({ api, planet }: TaskParts, { repoName }: MyProject) {
+  if (!(await hasDraftToSend(planet, repoName))) return false;
+  await syncAndTell(api);
+  return hasDraftToSend(planet, repoName);
+}
+
 /** Save this moment: sends the open project as a new version of the project of mine that tracks it.
- * Offline, or while the project itself waits to be made, it waits as a draft. */
+ * Offline, or while the project itself or an older moment waits to go, it waits as a draft. */
 export async function saveMomentTask(parts: TaskParts, message: string, target: MyProject) {
   const project = parts.api.program.read();
   const save = saveToText(await parts.api.files.saveFile());
-  const later = () => saveLater(parts, target, message.trim(), save);
+  const moment = { project, message: message.trim(), save };
+  const later = () => saveLater(parts, target, moment);
   if (isWaiting(target) || !navigator.onLine) return later();
   return withOwned(parts, target, async (owned) => {
-    const answer = await saveVersion(parts.server, owned, { save, message: message.trim() });
+    if (await isBehindDrafts(parts, target)) {
+      return readSession(parts.planet) === undefined ? SIGN_IN : later();
+    }
+    const answer = await saveVersion(parts.server, owned, moment);
     if (!answer.isOk && answer.problem === NO_ANSWER) return later();
     if (!answer.isOk) return answer.problem;
+    parts.planet.sharedBlocks.forget(target.repoName);
     parts.planet.remember((memory) =>
       changeMine(memory, target.repoName, (mine) => ({ ...mine, here: null })),
     );

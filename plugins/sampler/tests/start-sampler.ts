@@ -1,14 +1,11 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type {
-  AddedFile,
-  EditStep,
-  PluginContents,
-  Project,
-  ProjectAsset,
-  ProjectBlock,
-} from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
+import type { AddedFile, EditStep, Project, ProjectAsset, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import type {
   InstrumentSource,
   NoteBooking,
@@ -105,15 +102,8 @@ export function samplerProject(inside: ProjectBlock[] = []): Project {
   });
   if (inside.length > 0) blocks.top = { name: 'sampler.sampler', inside: { do: 'in1' } };
   return {
-    format: 1,
+    ...EMPTY_PROJECT,
     id: 'test',
-    title: 'Test',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
     assets: [VOICE_FILE],
     stacks: [{ top: 'top', x: 0, y: 0 }],
     blocks,
@@ -127,12 +117,6 @@ class FakeDecoder {
   }
 }
 vi.stubGlobal('OfflineAudioContext', FakeDecoder);
-
-// A plugin's tests may not import another plugin, so each need is a stand-in.
-function standIn(name: string, standInContents: PluginContents): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve(standInContents) };
-}
 
 /** Starts sampler with only its needs, over a project the test can swap. Stored files come back as the voice file. */
 export async function startSampler(project: Project, isMicRefused = false) {
@@ -154,24 +138,15 @@ export async function startSampler(project: Project, isMicRefused = false) {
     },
     read: () => Promise.resolve(new Uint8Array([1, 2, 3, 4])),
   };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('sound', {
-        start(api) {
-          api.services.provide('sound', sound);
-          api.services.provide('sound.mic', mic);
-          api.services.provide('sound.pitch', FAKE_PITCH);
-        },
-      }),
-      standIn('music', { palettes: [{ name: 'tone', color: 'tone' }] }),
-      standIn('tools', { palettes: [{ name: 'tools', color: 'tools' }] }),
+      makeServicePlugin('sound', { sound, 'sound.mic': mic, 'sound.pitch': FAKE_PITCH }),
+      makePlugin('music', { contents: { palettes: [{ name: 'tone', color: 'tone' }] } }),
+      makePlugin('tools', { contents: { palettes: [{ name: 'tools', color: 'tools' }] } }),
     ],
-    chosen: [info.name],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   return { kernel, calls, shown };
 }

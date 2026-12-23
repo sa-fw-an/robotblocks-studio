@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { deleteBlocks } from '../src/editor/block-actions';
+import { deleteSelection } from '../src/editor/selection-actions';
+import { restoreAll } from '../src/editor/trash';
 import { makeToyProject } from './editor-test-base';
 import { mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
@@ -234,4 +236,37 @@ test('with one item, the trash offers only its own Restore and Delete forever, n
   expect(screen.getByRole('button', { name: 'Restore' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Restore all' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Empty trash' })).toBeNull();
+});
+
+test('redoing a delete puts its item back in the trash', async () => {
+  const { mounted } = await openTrashWithTwo();
+
+  mounted.source.undo();
+  await waitFor(() => {
+    expect(mounted.editor.trash.getState().items.map((item) => item.top)).toEqual(['go']);
+  });
+  mounted.source.redo();
+
+  await waitFor(() => {
+    const tops = mounted.editor.trash.getState().items.map((item) => item.top);
+    expect(tops.toSorted()).toEqual(['b1', 'go']);
+  });
+});
+
+test('deleting more than 100 stacks at once keeps every one in the trash, and Restore all can be undone', async () => {
+  const names = [...Array(120).keys()].map((index) => `s${index}`);
+  const blocks = Object.fromEntries(names.map((name) => [name, { name: 'toy.stop' }]));
+  const stacks = names.map((top, index) => ({ top, x: 0, y: index * 60 }));
+  const mounted = await mountEditor(makeToyProject(blocks, stacks));
+
+  act(() => {
+    deleteSelection(mounted.editor, names);
+  });
+  expect(mounted.editor.trash.getState().items).toHaveLength(120);
+  await act(() => restoreAll(mounted.editor.trash, mounted.editor));
+  mounted.source.undo();
+
+  await waitFor(() => {
+    expect(mounted.editor.trash.getState().items).toHaveLength(120);
+  });
 });

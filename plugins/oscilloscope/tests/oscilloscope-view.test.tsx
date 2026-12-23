@@ -1,10 +1,14 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns, makeToolWindowStandIn, startPlugins } from '@rbs/kernel';
-import type { CatalogEntry } from '@rbs/kernel';
-import { PLUGIN_API_VERSION, isPlainObject } from '@rbs/plugin-api';
-import type { PlainValue, PluginContents, ThreadStatus, ToolWindow } from '@rbs/plugin-api';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
+import type { ThreadStatus, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { makeFindWords } from '../../../base/kernel/tests/find-words';
+import {
+  makePlugin,
+  makeServicePlugin,
+  startWithBase,
+} from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import { OscilloscopeView } from '../oscilloscope-view';
 import info from '../plugin';
@@ -16,19 +20,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function standIn(name: string, start?: PluginContents['start']): CatalogEntry {
-  const label = { name, version: 1, api: PLUGIN_API_VERSION, title: '', description: '' };
-  return { info: { ...label, needs: [] }, load: () => Promise.resolve({ start }) };
-}
-
-function findEnglish(fullKey: string): string {
-  let found: PlainValue = { oscilloscope: english };
-  for (const part of fullKey.split('.')) {
-    if (!isPlainObject(found)) return fullKey;
-    found = found[part] ?? fullKey;
-  }
-  return typeof found === 'string' ? found : fullKey;
-}
+const findEnglish = makeFindWords({ oscilloscope: english });
 
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
@@ -58,25 +50,20 @@ async function showOscilloscope(threads: number[] = [1], hasStart = true) {
     },
   };
   base.engine = { ...base.engine, listThreads: () => threads.map(threadWithPen) };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      standIn('tools'),
-      standIn('stage', (api) => {
-        api.services.provide('stage.picture', {
+      makePlugin('tools'),
+      makeServicePlugin('stage', {
+        'stage.picture': {
           colorToCss: ({ hue }: { hue: number }) => `hue ${String(hue)}`,
-        });
+        },
       }),
-      standIn('sound', (api) => {
-        api.services.provide('sound.scope', scope);
-      }),
+      makeServicePlugin('sound', { 'sound.scope': scope }),
     ],
-    chosen: [info.name, 'stage'],
+    [info.name, 'stage'],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   render(<OscilloscopeView api={kernel.apiFor('oscilloscope')} toolWindow={TOOL_WINDOW} />);
   return reads;
 }

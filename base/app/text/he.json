@@ -511,6 +511,7 @@
       "closeQuestion": "לסגור את {tool} בלי ליצור בלוקים?",
       "closeYes": "סגור",
       "closeNo": "השאר פתוח",
+      "moveQuestion": "להעביר את {tool} בלי ליצור בלוקים? העבודה שלך שם תאבד.",
       "minimize": "מזער",
       "backToWindow": "חזרה לחלון",
       "minimizeStage": "מזער את הבמה",

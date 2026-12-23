@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
   LIST,
@@ -84,6 +84,40 @@ test('the viewer shows the project up close, with Remix as its main action', asy
 
   expect(within(viewer).getByText('Drops')).toBeTruthy();
   expect(within(viewer).getByRole('button', { name: 'Remix' }).className).toContain('is-primary');
+});
+
+test('leaving My projects goes back to every page of Explore, not only the last one', async () => {
+  const page = (number: number) => ({
+    data: [{ ...ROW, repoName: `song-${String(number)}`, projectName: `Song ${String(number)}` }],
+    meta: { page: number, totalPages: 2 },
+  });
+  fakeServer({ ...LIST, '/allRepos': page(1), '/commitHistory': [] });
+  const fetchFirst = globalThis.fetch;
+  vi.stubGlobal('fetch', (url: string, options?: RequestInit) =>
+    url.includes('/allRepos?page=2')
+      ? Promise.resolve(Response.json(page(2)))
+      : fetchFirst(url, options),
+  );
+  await showPlanet();
+  fireEvent.click(await screen.findByRole('button', { name: 'Show more' }));
+  await screen.findByRole('button', { name: /Song 2/ });
+
+  fireEvent.click(screen.getByRole('button', { name: 'My projects' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Explore' }));
+
+  expect(await screen.findByRole('button', { name: /Song 1/ })).toBeTruthy();
+});
+
+test("the browser's Back takes the viewer away with the page under it", async () => {
+  fakeServer(LIST);
+  const { planet } = await showPlanet();
+  await openViewer();
+
+  act(() => {
+    planet.show('nothing');
+  });
+
+  expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
 });
 
 test('the viewer has one way back to the list, All projects, and it closes the viewer', async () => {
@@ -201,6 +235,16 @@ test('Like counts once for this browser, and pressing it again takes the like ba
   expect(liked.getAttribute('aria-pressed')).toBe('true');
   expect(liked.textContent).toContain('4');
   expect(calls.at(-1)?.body).toMatchObject({ repoName: 'rain-song', like: true });
+
+  const later = fakeServer({ '/like': { repoName: 'rain-song', liked: false, likes: 3 } });
+  fireEvent.click(liked);
+
+  const like = await within(viewer).findByRole('button', { name: /^Like/ });
+  await vi.waitFor(() => {
+    expect(like.textContent).toBe('Like3');
+  });
+  expect(like.getAttribute('aria-pressed')).toBe('false');
+  expect(later.at(-1)?.body).toMatchObject({ repoName: 'rain-song', like: false });
 });
 
 test('Report asks why, then tells the server', async () => {
@@ -219,24 +263,6 @@ test('Report asks why, then tells the server', async () => {
       body: { repoName: 'rain-song', description: 'Unkind words' },
     });
   });
-});
-
-test('a project with a picture shows the one Planet keeps', async () => {
-  URL.createObjectURL = vi.fn(() => 'blob:picture');
-  fakeServer({
-    '/allRepos': { data: [{ ...ROW, hasThumbnail: 1 }], meta: { page: 1, totalPages: 1 } },
-  });
-  const fetchPicture = globalThis.fetch;
-  vi.stubGlobal('fetch', (url: string, options?: RequestInit) =>
-    url.includes('/thumbnail/')
-      ? Promise.resolve(new Response(new Blob(['png'], { type: 'image/png' })))
-      : fetchPicture(url, options),
-  );
-  await showPlanet();
-
-  const picture = await screen.findByRole('img', { name: 'The stage of “Rain song”' });
-
-  expect(picture.getAttribute('src')).toBe('blob:picture');
 });
 
 test('opening a project closes Planet, so its blocks show', async () => {

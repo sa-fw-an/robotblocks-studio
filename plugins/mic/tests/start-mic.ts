@@ -1,6 +1,7 @@
-import { makeBaseStandIns, startPlugins } from '@rbs/kernel';
-import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import { makeBaseStandIns } from '@rbs/kernel';
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { MicReading, SoundMicService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
@@ -22,9 +23,7 @@ export function makeFakeMic(isAllowed: boolean, reading: MicReading) {
 }
 
 function projectWith(blocks: Record<string, ProjectBlock>): Project {
-  const made = '2026-10-22T00:00:00Z';
-  const empty = { format: 1, id: 'p_test', title: '', created: made, modified: made, app: '' };
-  return { ...empty, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 /** Starts mic with a stand-in sound plugin that gives this microphone, and a project of these blocks. */
@@ -34,32 +33,14 @@ export async function startMic(mic: SoundMicService, blocks: Record<string, Proj
   base.findText = (key) => key;
   base.announce = (words) => announced.push(words);
   base.program = { ...base.program, read: () => projectWith(blocks) };
-  const soundLabel = {
-    name: 'sound',
-    version: 1,
-    api: PLUGIN_API_VERSION,
-    title: '',
-    description: '',
-  };
-  const kernel = await startPlugins({
-    catalog: [
+  const kernel = await startWithBase(
+    [
       { info, load: () => Promise.resolve(contents) },
-      {
-        info: { ...soundLabel, needs: [] },
-        load: () =>
-          Promise.resolve({
-            start(api) {
-              api.services.provide('sound.mic', mic);
-            },
-          }),
-      },
+      makeServicePlugin('sound', { 'sound.mic': mic }),
     ],
-    chosen: [info.name],
+    [info.name],
     base,
-    reportError: (error) => {
-      throw error;
-    },
-  });
+  );
   const api = kernel.apiFor(info.name);
   return {
     kernel,

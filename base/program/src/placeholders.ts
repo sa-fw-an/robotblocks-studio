@@ -12,11 +12,11 @@ function listUpToDatePlugins(project: Project, setup: ProgramSetup): Set<string>
   return new Set(upToDate.map((plugin) => plugin.name));
 }
 
+/** Gives a block's definition, or undefined for a placeholder. */
+export type DefinitionFinder = (block: ProjectBlock) => BlockDefinition | undefined;
+
 /** Finds block definitions for many blocks of one project, looking up the plugin versions only once. */
-export function makeDefinitionFinder(
-  project: Project,
-  setup: ProgramSetup,
-): (block: ProjectBlock) => BlockDefinition | undefined {
+export function makeDefinitionFinder(project: Project, setup: ProgramSetup): DefinitionFinder {
   const upToDatePlugins = listUpToDatePlugins(project, setup);
   return (block) => {
     const definition = setup.findBlock(block.name);

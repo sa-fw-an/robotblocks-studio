@@ -26,7 +26,7 @@ type RowProps = {
   target: MyProject;
   moment: Moment;
   place: RowPlace;
-  // Go back and Undo my changes ask first, in a dialog.
+  // Undo my changes and Remove ask first, in a dialog, and so does Go back when there are unsaved changes.
   ask: (dialog: Dialog) => void;
 };
 
@@ -37,14 +37,27 @@ export function wordsOf(planet: Planet, moment: Moment): string {
   return messageOf(moment);
 }
 
-function rowActions(props: RowProps): Action[] {
+function removeAction({ planet, target, moment, ask }: RowProps): Action {
+  const words = planet.api.text.find('removeDialog.confirm');
+  return {
+    words,
+    label: `${words}: ${wordsOf(planet, moment)}`,
+    look: 'is-small is-quiet',
+    icon: 'trash',
+    act: () => {
+      ask({ kind: 'remove', target, moment });
+    },
+  };
+}
+
+function openActions(props: RowProps): Action[] {
   const { planet, target, moment, place } = props;
   const find = (key: string) => planet.api.text.find(`travel.${key}`);
   const words = wordsOf(planet, moment);
   const open: Action = {
     words: find('open'),
     look: 'is-small is-quiet',
-    label: find('openLabel').replace('{message}', words),
+    label: find('openLabel').replace('{message}', () => words),
     act: () => {
       planet.openMoment(target, moment);
     },
@@ -64,12 +77,20 @@ function rowActions(props: RowProps): Action[] {
     words: find('goBack'),
     look: 'is-small is-soft',
     icon: 'undo',
-    label: find('goBackLabel').replace('{message}', words),
+    label: find('goBackLabel').replace('{message}', () => words),
     act: () => {
-      props.ask({ kind: 'goBack', target, moment });
+      const hasChanges = planet.state.hasUnsavedChanges(planet.api.program.read());
+      if (hasChanges) props.ask({ kind: 'goBack', target, moment });
+      else planet.goBack(target, moment);
     },
   };
   return [goBack, open];
+}
+
+// Only a moment still waiting here can be removed: Planet keeps every version it has.
+function rowActions(props: RowProps): Action[] {
+  const actions = openActions(props);
+  return props.moment.kind === 'draft' ? [...actions, removeAction(props)] : actions;
 }
 
 // A draft always says it waits; the moment the project is at says so, else the newest says it is.
@@ -91,7 +112,7 @@ function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'ta
   const picture = useMomentPicture(planet.parts, target, moment);
   const alt = planet.api.text
     .find('travel.pictureAlt')
-    .replace('{message}', wordsOf(planet, moment));
+    .replace('{message}', () => wordsOf(planet, moment));
   return (
     <ProjectPicture src={picture} alt={alt}>
       <NoBlocks />

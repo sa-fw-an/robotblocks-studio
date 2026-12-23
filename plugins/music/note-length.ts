@@ -1,15 +1,16 @@
-import { addFractions, multiplyFractions, subtractFractions } from '@rbs/plugin-api';
+import {
+  addFractions,
+  compareFractions,
+  multiplyFractions,
+  subtractFractions,
+} from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import type { MusicThreadMemory, Swing } from './memory';
-
-function isSameFraction(first: Fraction, second: Fraction): boolean {
-  return first.top === second.top && first.bottom === second.bottom;
-}
 
 // A note of any other value is left alone and doesn't break the pair. The swing block
 // keeps the amount less than the value, so a second note always has some length.
 function swung(swing: Swing, noteValue: Fraction): Fraction {
-  if (!isSameFraction(noteValue, swing.value)) return noteValue;
+  if (compareFractions(noteValue, swing.value) !== 0) return noteValue;
   const isSecond = swing.isSecond;
   swing.isSecond = !isSecond;
   if (!isSecond) return addFractions(noteValue, swing.amount);

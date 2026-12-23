@@ -3,6 +3,7 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import type { ExporterDefinition, PluginContents, Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showWindow } from './window-setup';
+import { catchDownloads } from './window-fakes';
 import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(() => {
@@ -74,19 +75,6 @@ async function openExports() {
   const list = document.getElementById(exportItem.getAttribute('aria-controls') ?? '');
   if (list === null) throw new Error('Export… opened no list');
   return { ...shown, list };
-}
-
-// Downloads go through a link the browser clicks; the test keeps what would be saved.
-function catchDownloads(): string[] {
-  const names: string[] = [];
-  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:test');
-  vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
-  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
-    this: HTMLAnchorElement,
-  ) {
-    names.push(this.download);
-  });
-  return names;
 }
 
 test('Export… lists the file types A to Z, each with its file ending', async () => {

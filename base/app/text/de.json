@@ -511,6 +511,7 @@
       "closeQuestion": "{tool} schließen, ohne Blöcke zu machen?",
       "closeYes": "Schließen",
       "closeNo": "Offen lassen",
+      "moveQuestion": "{tool} verschieben, ohne Blöcke zu machen? Deine Arbeit darin geht verloren.",
       "minimize": "Minimieren",
       "backToWindow": "Zurück ins Fenster",
       "minimizeStage": "Die Bühne minimieren",

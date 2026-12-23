@@ -8,7 +8,9 @@ import { readPicture } from '../lib/picture-check.ts';
 import { repoNameFrom } from '../lib/repo-name-from.ts';
 import { textField, textOrDefault } from '../lib/request-fields.ts';
 import { createRepo } from '../services/create-repo.ts';
+import { isNameUsed } from '../services/project-names.ts';
 import { setOwner } from '../services/project-owners.ts';
+import { orUndoRepo } from '../services/undo-new-repo.ts';
 import type { SignedIn } from '../services/sessions.ts';
 
 function readCreateBody(body: unknown) {
@@ -23,11 +25,10 @@ function readCreateBody(body: unknown) {
   };
 }
 
-// A project whose repo is gone still keeps its name, so a new one gets a random ending.
+// A project that was deleted, or whose repo is gone, still keeps its name, so a new one gets a random ending.
 function freeRepoName(words: string): string {
   const name = repoNameFrom(words);
-  const row = getDb().prepare('SELECT 1 FROM projects WHERE repoName = ?').get(name);
-  return row === undefined ? name : `${name}-${randomUUID()}`;
+  return isNameUsed(name) ? `${name}-${randomUUID()}` : name;
 }
 
 // The row stays hidden (visible = 0) until its owner publishes it. It never takes the place of another's row.
@@ -72,9 +73,12 @@ export async function handleCreateProject(
   try {
     const repoUrl = await createRepo(freeRepoName(fields.repoName), projectData, metadata, fields);
     const repository = getRepoName(repoUrl);
-    runInTransaction(getDb(), () => {
-      insertProjectRow(repository, fields, username);
-      setOwner({ repoName: repository, accountId, remixedFrom: '' });
+    // This fails too when the account was deleted meanwhile.
+    await orUndoRepo(repository, () => {
+      runInTransaction(getDb(), () => {
+        insertProjectRow(repository, fields, username);
+        setOwner({ repoName: repository, accountId, remixedFrom: '' });
+      });
     });
     res.json({ success: true, repository });
   } catch (error) {

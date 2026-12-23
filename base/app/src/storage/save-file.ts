@@ -1,4 +1,5 @@
 import type { Project } from '@rbs/plugin-api';
+import { checkSaveFile } from '@rbs/program';
 import { downloadProject } from './download-file';
 import { findFilePickers, mayWrite, unlessCancelled } from './file-pickers';
 import type { FilePickers } from './file-pickers';
@@ -56,7 +57,8 @@ async function writeFile(handle: FileSystemFileHandle, bytes: Uint8Array): Promi
   await writable.close();
 }
 
-/** Saves the open project to a file on the device. Without file pickers it downloads a new file each time. */
+/** Saves the open project to a file on the device. Without file pickers it downloads a new file each time.
+ * A file too big to open again is still written, as it may be the only copy, and then a ProjectFileError says so. */
 export async function saveProjectFile(
   storage: SaveStorage,
   words: SaveWords,
@@ -64,7 +66,7 @@ export async function saveProjectFile(
 ): Promise<void> {
   const pickers = findFilePickers();
   if (pickers === undefined) {
-    await downloadProject(storage, words.untitled);
+    checkSaveFile(await downloadProject(storage, words.untitled));
     return;
   }
   const projectId = storage.currentProject().id;
@@ -73,4 +75,5 @@ export async function saveProjectFile(
   const file = await storage.saveToFile(words.untitled);
   await writeFile(handle, file.bytes);
   await storage.keepFileHandle(projectId, handle);
+  checkSaveFile(file.bytes);
 }

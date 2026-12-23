@@ -6,10 +6,17 @@ import type { ReportedProblem } from '../window/open-report';
 const ID_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const ID_LENGTH = 6;
 
-/** A short random block id. Ids only need to be unique inside one project, so callers skip taken ones. */
+/** A short random block id. Ids only need to be unique inside one project, so a paste skips taken ones. */
 export function makeBlockId(): BlockId {
   const numbers = crypto.getRandomValues(new Uint8Array(ID_LENGTH));
   return [...numbers].map((number) => ID_LETTERS[number % ID_LETTERS.length]).join('');
+}
+
+/** A new block id that no block of the project has. */
+export function makeFreeBlockId(project: Project): BlockId {
+  let id = makeBlockId();
+  while (id in project.blocks) id = makeBlockId();
+  return id;
 }
 
 /** One fragment text to paste, and where its first stack lands. */

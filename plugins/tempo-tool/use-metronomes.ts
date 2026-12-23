@@ -21,29 +21,31 @@ function playClick(api: PluginApi): void {
   });
 }
 
-/** While playing, gives the milliseconds since Play on every screen frame, and clicks each metronome on its beats. A preview, so page time is fine. */
+/** While playing, gives the beats each metronome has played on every screen frame, and clicks on each beat. A preview, so page time is fine. */
 export function useMetronomes(
   api: PluginApi,
   metronomes: readonly Metronome[],
   isPlaying: boolean,
-): number {
-  const [elapsed, setElapsed] = useState(0);
+): readonly number[] {
+  const [beatsPlayed, setBeatsPlayed] = useState<readonly number[]>([]);
   const metronomesNow = useRef(metronomes);
   metronomesNow.current = metronomes;
   useEffect(() => {
     if (!isPlaying) return;
-    const start = performance.now();
-    const lastBeats = new Map<number, number>();
+    let lastFrame = performance.now();
+    let counts: readonly number[] = [];
     let frame = 0;
     const showFrame = (now: number) => {
-      const gone = now - start;
-      metronomesNow.current.forEach(({ bpm }, index) => {
-        const beat = Math.floor(beatsGoneBy(gone, bpm));
-        if (beat === lastBeats.get(index)) return;
-        lastBeats.set(index, beat);
-        playClick(api);
+      const gone = now - lastFrame;
+      lastFrame = now;
+      // Each frame adds its own beats, so a changed tempo counts only from now on.
+      counts = metronomesNow.current.map(({ bpm }, index) => {
+        const before = counts[index];
+        const count = before === undefined ? 0 : before + beatsGoneBy(gone, bpm);
+        if (before === undefined || Math.floor(count) > Math.floor(before)) playClick(api);
+        return count;
       });
-      setElapsed(gone);
+      setBeatsPlayed(counts);
       frame = requestAnimationFrame(showFrame);
     };
     frame = requestAnimationFrame(showFrame);
@@ -51,5 +53,5 @@ export function useMetronomes(
       cancelAnimationFrame(frame);
     };
   }, [api, isPlaying]);
-  return elapsed;
+  return beatsPlayed;
 }

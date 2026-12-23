@@ -1,19 +1,13 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { upgrades } from '../upgrades';
 
 function projectWith(blocks: Project['blocks']): Project {
   return {
-    format: 1,
+    ...EMPTY_PROJECT,
     id: 'p',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
     plugins: [{ name: 'music', version: 1 }],
-    settings: {},
-    pluginData: {},
-    assets: [],
     stacks: [{ top: 'b1', x: 0, y: 0 }],
     blocks,
   };

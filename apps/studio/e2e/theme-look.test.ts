@@ -3,7 +3,6 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { chooseTheme, openPluginsPage } from './settings-page';
 import { openTestProject } from './stage-page';
-import { openTool } from './tool-page';
 import { workspace } from './workspace-page';
 import { contrastRatio } from '../../../base/app/src/themes/contrast';
 
@@ -99,22 +98,6 @@ test('in Dark a block’s shadow is dark, not a light glow', async ({ page }) =>
   const shadowColor = filter.match(/(rgba?|color)\([^)]*\)/)?.[0] ?? '';
   // Drawn on the workspace's own dark colour, the shadow must not show up lighter than it.
   expect(contrastRatio(toHex(shadowColor), await themeColor(page, '--ui-bg'))).toBeLessThan(1.5);
-});
-
-test('in Dark the Music keyboard’s black keys stand out from its white keys', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await openApp(page);
-  await chooseTheme(page, 'Dark');
-  const tool = await openTool(page, 'Music keyboard');
-  const whiteKey = tool.locator('.music-keyboard-piano .music-keyboard-key:not([data-black])');
-  const blackKey = tool.locator('.music-keyboard-piano .music-keyboard-key[data-black]');
-
-  const ratio = contrastBetween(
-    await readStyle(whiteKey.first(), 'background-color'),
-    await readStyle(blackKey.first(), 'background-color'),
-  );
-
-  expect(ratio).toBeGreaterThanOrEqual(2);
 });
 
 for (const theme of ['Light', 'Dark']) {

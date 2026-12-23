@@ -1,6 +1,5 @@
-import { isPlainObject } from '@rbs/plugin-api';
+import { bytesToBase64, isPlainObject } from '@rbs/plugin-api';
 import type { AssetsApi, PlainValue, Project } from '@rbs/plugin-api';
-import { bytesToBase64 } from './embedded-assets';
 
 /** The id of the element in the play-only page that holds the project and its files as JSON. */
 export const PROJECT_ELEMENT_ID = 'rbs-project';

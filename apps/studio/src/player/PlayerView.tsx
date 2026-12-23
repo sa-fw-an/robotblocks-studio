@@ -2,6 +2,7 @@ import { useMemo, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { useVisualFrames } from '@rbs/app';
 import type { RunSource } from '@rbs/app';
+import { pluginOfName } from '@rbs/plugin-api';
 import type { Base } from '../start-base';
 import words from './text/en.json';
 
@@ -20,7 +21,7 @@ function StagePieces({ base }: { base: Base }): ReactNode {
   return pieces.map(([fullName, piece]) => {
     const View = piece.view;
     if (View === undefined) return null;
-    const plugin = fullName.slice(0, fullName.indexOf('.'));
+    const plugin = pluginOfName(fullName);
     return <View key={fullName} api={base.kernel.apiFor(plugin)} />;
   });
 }

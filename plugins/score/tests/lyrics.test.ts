@@ -1,24 +1,12 @@
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { findLyrics, lyricsOf } from '../lyrics';
 import type { PlayedNote } from '../played-notes';
 
 function projectOf(blocks: Record<string, ProjectBlock>): Project {
-  return {
-    format: 1,
-    id: 'p_test',
-    title: 'Song',
-    created: '2026-12-22T00:00:00Z',
-    modified: '2026-12-22T00:00:00Z',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [{ top: 'start', x: 0, y: 0 }],
-    blocks,
-  };
+  return { ...EMPTY_PROJECT, title: 'Song', stacks: [{ top: 'start', x: 0, y: 0 }], blocks };
 }
 
 function printOf(value: string, next?: string): ProjectBlock {
@@ -78,6 +66,8 @@ function sung(lyrics: string[]): PlayedNote {
     drums: [],
     start: makeFraction(0, 1),
     value: makeFraction(1, 4),
+    at: 0,
+    seconds: 0.5,
     isAccented: false,
     lyrics,
   };

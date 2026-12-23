@@ -1,11 +1,20 @@
+import type { Project } from '@rbs/plugin-api';
 import { addMine, changeMine, newMine } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
-import { NO_ANSWER } from '../planet-request';
-import { hideProject, makeProject, showProject } from '../project-calls';
-import type { NewProject } from '../project-calls';
+import { NO_ANSWER, NOT_FOUND } from '../planet-request';
+import {
+  changeDetails,
+  deleteProject,
+  hideProject,
+  makeProject,
+  showProject,
+} from '../project-calls';
+import type { Details, NewProject } from '../project-calls';
 import { saveToText } from '../save-text';
+import { forgetProject } from './draft-tasks';
 import { withOwned, withSession } from './task-parts';
 import type { TaskParts } from './task-parts';
+import { projectPictureName } from './use-picture';
 
 /** What the person typed in Track my project or Share on Planet, and the picture it made. */
 export type ProjectForm = {
@@ -36,12 +45,13 @@ async function newProjectOf(parts: TaskParts, form: ProjectForm): Promise<NewPro
 }
 
 // Offline, the project waits under a waiting name, and is made on Planet when the browser is back online.
-async function trackLater(parts: TaskParts, project: NewProject): Promise<string> {
+async function trackLater(parts: TaskParts, tracks: Project, project: NewProject) {
   const id = crypto.randomUUID();
   const repoName = `waiting-${id}`;
   const drafts = await parts.planet.openDrafts();
-  await drafts.add({ kind: 'make', id, repoName, created: new Date().toISOString(), project });
-  const tracks = parts.api.program.read();
+  const created = new Date().toISOString();
+  const username = parts.planet.readMemory().account?.username;
+  await drafts.add({ kind: 'make', id, repoName, created, project, username });
   const waiting = newMine({ repoName, title: project.title, account: null }, tracks.id);
   parts.planet.remember((memory) => addMine(memory, waiting));
   parts.planet.markSaved(tracks);
@@ -51,13 +61,13 @@ async function trackLater(parts: TaskParts, project: NewProject): Promise<string
 /** Track my project: makes a repo on Planet for the open project, hidden from others, as its first
  * version. Offline, it waits and is made later. */
 export async function trackTask(parts: TaskParts, form: ProjectForm) {
+  const tracks = parts.api.program.read();
   const project = await newProjectOf(parts, form);
-  if (!navigator.onLine) return trackLater(parts, project);
+  if (!navigator.onLine) return trackLater(parts, tracks, project);
   return withSession(parts, async ({ username, token }) => {
     const answer = await makeProject(parts.server, project, token);
-    if (!answer.isOk && answer.problem === NO_ANSWER) return trackLater(parts, project);
+    if (!answer.isOk && answer.problem === NO_ANSWER) return trackLater(parts, tracks, project);
     if (!answer.isOk) return answer.problem;
-    const tracks = parts.api.program.read();
     const made = { repoName: answer.value, title: project.title, account: username };
     parts.planet.remember((memory) => addMine(memory, newMine(made, tracks.id)));
     parts.planet.markSaved(tracks);
@@ -71,6 +81,8 @@ export async function shareTask(parts: TaskParts, form: ProjectForm, target: MyP
   return withOwned(parts, target, async (owned) => {
     const answer = await showProject(parts.server, owned, { ...form, title });
     if (!answer.isOk) return answer.problem;
+    // Sharing sent a new picture.
+    parts.planet.pictures.delete(projectPictureName(target.repoName));
     parts.planet.remember((memory) =>
       changeMine(memory, target.repoName, (mine) => ({ ...mine, title, isShown: true })),
     );
@@ -87,5 +99,29 @@ export async function hideTask(parts: TaskParts, target: MyProject) {
       changeMine(memory, target.repoName, (mine) => ({ ...mine, isShown: false })),
     );
     return 'done.hidden';
+  });
+}
+
+/** Edit details: changes the title, description and tags others see of a project of mine. */
+export async function changeDetailsTask(parts: TaskParts, details: Details, target: MyProject) {
+  const title = details.title.trim();
+  return withOwned(parts, target, async (owned) => {
+    const answer = await changeDetails(parts.server, owned, { ...details, title });
+    if (!answer.isOk) return answer.problem;
+    parts.planet.remember((memory) =>
+      changeMine(memory, target.repoName, (mine) => ({ ...mine, title })),
+    );
+    return 'done.detailsSaved';
+  });
+}
+
+/** Deletes a project of mine from Planet for good. The project here stays as it is. */
+export async function deleteTask(parts: TaskParts, target: MyProject) {
+  return withOwned(parts, target, async (owned) => {
+    const answer = await deleteProject(parts.server, owned);
+    // Not found means it is deleted already, like after an answer that got lost on its way.
+    if (!answer.isOk && answer.problem !== NOT_FOUND) return answer.problem;
+    await forgetProject(parts, target.repoName);
+    return 'done.deleted';
   });
 }

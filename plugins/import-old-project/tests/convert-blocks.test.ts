@@ -25,6 +25,19 @@ test('an old block we have no block for becomes a placeholder that keeps its nam
   });
 });
 
+test('a broken file whose plus blocks are plugged into themselves still opens', async () => {
+  const blocks = [
+    [0, ['start', {}], 0, 0, [null, 1, null]],
+    [1, ['listen', {}], 0, 0, [0, 2, 3, null]],
+    [2, ['plus', {}], 0, 0, [1, 2, 2]],
+    [3, ['text', { value: 'jump' }], 0, 0, [1]],
+  ];
+
+  const { project } = await openAsProject('loop.tb', JSON.stringify(blocks));
+
+  expect(project.blocks.b0?.name).toBe('logic.start');
+});
+
 test('a picture in a media block becomes one of the project files, and the image block points at it', async () => {
   const blocks = [
     [0, ['show', {}], 0, 0, [null, 1, 2, null]],

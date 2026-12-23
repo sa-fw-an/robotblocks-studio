@@ -55,16 +55,11 @@ export function noteheadElement(drum: ScoreDrum): string {
   return drum.head === 'normal' ? '' : `<notehead>${drum.head}</notehead>`;
 }
 
-// A percussion line names its sound above the note, small, where the sound changes.
-/** The words above each note of a percussion line: the first sound's name, then each new one. Empty for every note of another part. */
-export function lineNameDirections(part: ScorePart): string[][] {
-  let shown = '';
-  return part.measures.map((measure) =>
-    measure.notes.map((note: WrittenNote) => {
-      const names = note.drums.map((drum) => drum.name).join(' + ');
-      if (part.clef !== 'percussion-line' || names === '' || names === shown) return '';
-      shown = names;
-      return `<direction placement="above"><direction-type><words font-size="small">${xmlText(names)}</words></direction-type></direction>`;
-    }),
-  );
+/** The small words above a note of a percussion line where the sound changes. */
+export function soundNameDirections(note: WrittenNote): string[] {
+  if (note.soundNames === undefined) return [];
+  const words = xmlText(note.soundNames.join(' + '));
+  return [
+    `<direction placement="above"><direction-type><words font-size="small">${words}</words></direction-type></direction>`,
+  ];
 }

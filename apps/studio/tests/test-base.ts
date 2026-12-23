@@ -30,7 +30,8 @@ export function makeTestPlugin(
   return { info, load: () => Promise.resolve(contents) };
 }
 
-const quietSoundService: SoundService = {
+// The whole sound service, playing nothing. A test's own stand-in spreads it and replaces the parts it watches.
+export const quietSoundService: SoundService = {
   registerInstrument: () => undefined,
   listInstruments: () => [],
   listTunedInstruments: () => [],

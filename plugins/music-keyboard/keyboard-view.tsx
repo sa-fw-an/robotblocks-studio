@@ -42,8 +42,8 @@ function ShownKeys({ api, keyboard }: { api: PluginApi; keyboard: Keyboard }): R
   );
 }
 
-// What the last Make blocks did, and how many notes there were: a new note takes the words away.
-type Made = { words: 'made' | 'updated'; count: number };
+// What the last Make blocks did, and the recording it wrote, as text: any change to it takes the words away.
+type Made = { words: 'made' | 'updated'; recordingText: string };
 
 // The words at the foot: Playing while it plays, the count-in, the note picked for new keys, that the blocks are made, else how many notes are recorded, else how to start.
 function statusWords(api: PluginApi, keyboard: Keyboard, made: Made | undefined): string {
@@ -54,7 +54,7 @@ function statusWords(api: PluginApi, keyboard: Keyboard, made: Made | undefined)
   if (countIn !== undefined) return find('countIn').replace('{count}', String(countIn));
   if (replace.index !== undefined)
     return find('replaceHint').replace('{number}', String(replace.index + 1));
-  if (made?.count === notes.length) return find(made.words);
+  if (made?.recordingText === JSON.stringify(keyboard.recording)) return find(made.words);
   if (notes.length === 0) return find('hint');
   if (notes.length === 1) return find('oneNote');
   return find('notes').replace('{count}', String(notes.length));
@@ -91,7 +91,7 @@ function useMakeBlocks({ api, toolWindow }: ToolProps, { notes, recording }: Key
   const make = () => {
     const written = writeKeyboardStep(api, recording, notes.made, toolWindow.openedFrom);
     notes.keepMade(written.made, written.step);
-    setMade({ words: isUpdate ? 'updated' : 'made', count: notes.notes.length });
+    setMade({ words: isUpdate ? 'updated' : 'made', recordingText: JSON.stringify(recording) });
   };
   return { made, isUpdate, make };
 }

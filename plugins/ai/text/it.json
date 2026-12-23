@@ -69,7 +69,7 @@
   "builder": {
     "log": "La tua chat con il Costruttore",
     "wish": "Di' cosa fare e lo faccio",
-    "example": "Svuota il mio spazio e fai una canzone allegra",
+    "example": "Fai una canzone allegra",
     "intro": "Di' cosa vuoi e lo faccio nel tuo progetto.",
     "note": "Annulla toglie ogni modifica ai tuoi blocchi.",
     "done": "Fatto.",

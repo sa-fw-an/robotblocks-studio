@@ -18,7 +18,7 @@ type AskDialogProps = {
 export function AskDialog({ api, words, fill, confirm, cancel, other }: AskDialogProps): ReactNode {
   const find = (key: string) => api.text.find(`${words}.${key}`);
   let body = find('body');
-  for (const [name, value] of Object.entries(fill)) body = body.replace(`{${name}}`, value);
+  for (const [name, value] of Object.entries(fill)) body = body.replace(`{${name}}`, () => value);
   const otherButton: DialogButton | undefined =
     other === undefined ? undefined : { words: find('other'), press: other };
   return (

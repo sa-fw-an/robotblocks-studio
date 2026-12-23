@@ -81,7 +81,7 @@ test('a project waiting offline is made, then its versions go in the order they 
     '/edit': { message: 'ok' },
   });
 
-  const sent = await syncDrafts({ server: SERVER, planet, drafts });
+  const { sent } = await syncDrafts({ server: SERVER, planet, drafts });
 
   expect(sent).toBe(3);
   expect(calls.map((call) => call.path)).toEqual(['/create', '/edit', '/edit']);
@@ -110,7 +110,7 @@ test('when one version fails, the rest of its project wait, and other projects s
     return Promise.resolve(Response.json({}, { status: edits === 1 ? 500 : 200 }));
   });
 
-  const sent = await syncDrafts({ server: SERVER, planet, drafts });
+  const { sent } = await syncDrafts({ server: SERVER, planet, drafts });
 
   expect(sent).toBe(1);
   expect((await drafts.list()).map((draft) => draft.id)).toEqual(['a1', 'a2']);
@@ -136,7 +136,7 @@ test('signed out, drafts wait, and none is sent', async () => {
   await drafts.add(version('a1', 'a', '2026-12-01'));
   const calls = fakeServer({ '/edit': { message: 'ok' } });
 
-  expect(await syncDrafts({ server: SERVER, planet, drafts })).toBe(0);
+  expect(await syncDrafts({ server: SERVER, planet, drafts })).toEqual({ sent: 0 });
   expect(calls).toEqual([]);
   expect(await drafts.list()).toHaveLength(1);
 });
@@ -154,6 +154,19 @@ test("another person's draft is never sent as mine", async () => {
   expect(await drafts.list()).toHaveLength(1);
 });
 
+test('a project tracked offline by another person waits until they sign in', async () => {
+  const make = { kind: 'make' as const, repoName: 'waiting-1', project: NEW_PROJECT };
+  await drafts.add({ ...make, id: 'm', created: '2026-12-01', username: 'ana' });
+  const calls = fakeServer({ '/create': { success: true, repository: 'my-tune' } });
+
+  planet.remember((memory) => ({ ...memory, account: { username: 'ben', token: 't2' } }));
+  await syncDrafts({ server: SERVER, planet, drafts });
+  expect(calls).toEqual([]);
+
+  planet.remember((memory) => ({ ...memory, account: SIGNED_IN }));
+  expect(await syncDrafts({ server: SERVER, planet, drafts })).toEqual({ sent: 1 });
+});
+
 test('a draft refused because the session ended is kept, and the session is forgotten', async () => {
   planet.remember((memory) =>
     addMine(memory, newMine({ repoName: 'a', title: 'A', account: 'ana' }, null)),
@@ -165,4 +178,24 @@ test('a draft refused because the session ended is kept, and the session is forg
 
   expect(await drafts.list()).toHaveLength(1);
   expect(planet.readMemory().account).toEqual({ username: 'ana', token: null });
+});
+
+test('two open tabs send a waiting project once', async () => {
+  const otherTab = await startPlanet({ isOn: true, address: ADDRESS });
+  const otherPlanet = findPlanet(otherTab.apiFor('planet'));
+  await drafts.add({
+    kind: 'make',
+    id: 'm',
+    repoName: 'waiting-1',
+    created: '2026-12-01',
+    project: NEW_PROJECT,
+  });
+  const calls = fakeServer({ '/create': { success: true, repository: 'my-tune' } });
+
+  await Promise.all([
+    syncDrafts({ server: SERVER, planet, drafts }),
+    syncDrafts({ server: SERVER, planet: otherPlanet, drafts }),
+  ]);
+
+  expect(calls.map((call) => call.path)).toEqual(['/create']);
 });

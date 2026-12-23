@@ -1,13 +1,19 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { defineBlock } from '@rbs/plugin-api';
 import type { SentMessage } from '@rbs/plugin-api';
-import { afterEach, expect, test } from 'vitest';
-import { messagesDelivered, SEA_CONTENTS } from './test-base';
+import { afterEach, expect, test, vi } from 'vitest';
+import { addSwim, messagesDelivered, SEA_CONTENTS } from './test-base';
+import { CLOSED_SETTING } from '../src/window/palette-bar-shown';
 import { showWindow } from './window-setup';
+import { addTextField } from './window-fakes';
 import { addStart, SEA_WITH_PIECES } from './sea-pieces';
+import { fakePhoneScreen } from './window-fakes';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 async function showWindowWithStart() {
   const shown = await showWindow();
@@ -114,9 +120,8 @@ test('Ctrl+Enter plays and Esc stops', async () => {
 
 test('shortcuts never fire while typing in a text field', async () => {
   const { calls } = await showWindowWithStart();
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
 
-  fireEvent.keyDown(screen.getByRole('searchbox', { name: 'Search settings' }), { key: ' ' });
+  fireEvent.keyDown(addTextField(), { key: ' ' });
 
   expect(calls.map((call) => call[0])).not.toContain('play');
 });
@@ -203,13 +208,8 @@ test('Alt+H hides the blocks or shows them again', async () => {
 
 test('Alt+R does not play while typing in a text field', async () => {
   const { calls } = await showWindowWithStart();
-  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
 
-  fireEvent.keyDown(screen.getByRole('searchbox', { name: 'Search settings' }), {
-    key: '®',
-    code: 'KeyR',
-    altKey: true,
-  });
+  fireEvent.keyDown(addTextField(), { key: '®', code: 'KeyR', altKey: true });
 
   expect(calls.map((call) => call[0])).not.toContain('play');
 });
@@ -228,4 +228,57 @@ test('Shift+Space makes the stage fill the screen, and again puts it back, witho
 
   expect(stage.dataset.mode).toBe('card');
   expect(calls.map((call) => call[0])).not.toContain('play');
+});
+
+test('F6 passes over a space that is out of sight or blocked', async () => {
+  await showWindowWithStart();
+  const sidePanel = screen.getByRole('region', { name: 'Side panel' });
+  // As a phone's CSS hides its closed drawer, and as a minimized tool window is blocked.
+  sidePanel.style.display = 'none';
+  screen.getByRole('region', { name: 'Stage' }).inert = true;
+  screen.getByRole('banner').focus();
+
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
+  expect(document.activeElement).toBe(screen.getByRole('main'));
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'F6' });
+  expect(document.activeElement).toBe(screen.getByRole('contentinfo'));
+});
+
+test('a held key acts once, but a held Ctrl+Z goes on undoing', async () => {
+  const { calls, project } = await showWindowWithStart();
+  await act(async () => {
+    project.apply(addSwim('b2'));
+    await messagesDelivered();
+  });
+
+  await act(async () => {
+    fireEvent.keyDown(document.body, { key: ' ' });
+    await messagesDelivered();
+  });
+  fireEvent.keyDown(document.body, { key: ' ', repeat: true });
+  expect(calls.map((call) => call[0])).toEqual(['setSlow', 'play']);
+
+  fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true });
+  fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true, repeat: true });
+  expect(project.read().stacks).toEqual([]);
+});
+
+test('on a phone, Ctrl+B leaves the side panel of a bigger window as it was', async () => {
+  fakePhoneScreen();
+  const { userSettings } = await showWindow();
+
+  fireEvent.keyDown(document.body, { key: 'b', ctrlKey: true });
+
+  expect(userSettings.read()[CLOSED_SETTING]).toBeUndefined();
+});
+
+test('a key that plays with no Start block shows why nothing plays, as the Play button does', async () => {
+  const { announcer } = await showWindow();
+
+  fireEvent.keyDown(document.body, { key: ' ' });
+
+  expect(await screen.findByText('Play needs a Start block.')).toBeTruthy();
+  await waitFor(() => {
+    expect(announcer.read().polite).toBe('Play needs a Start block.');
+  });
 });

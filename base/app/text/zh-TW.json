@@ -511,6 +511,7 @@
       "closeQuestion": "不做積木就關閉 {tool} 嗎？",
       "closeYes": "關閉",
       "closeNo": "保持開啟",
+      "moveQuestion": "不做積木就移動 {tool} 嗎？裡面的內容會遺失。",
       "minimize": "最小化",
       "backToWindow": "回到視窗",
       "minimizeStage": "把舞台最小化",

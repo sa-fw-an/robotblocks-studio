@@ -69,7 +69,7 @@
   "builder": {
     "log": "Ta discussion avec le Constructeur",
     "wish": "Dis quoi faire, et je le fais",
-    "example": "Vide mon espace et fais une chanson joyeuse",
+    "example": "Fais une chanson joyeuse",
     "intro": "Dis ce que tu veux, et je le fais dans ton projet.",
     "note": "Annuler retire chaque changement dans tes blocs.",
     "done": "C'est fait.",

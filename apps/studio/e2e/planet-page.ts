@@ -23,6 +23,7 @@ const RAIN_SONG = {
 /** One call the fake server got. */
 export type PlanetCall = {
   path: string;
+  search: string;
   method: string;
   body: unknown;
   authorization?: string;
@@ -46,6 +47,7 @@ function answerOf(route: Route, answers: Answers, calls: PlanetCall[]) {
   const body = route.request().postData();
   calls.push({
     path,
+    search: url.search,
     method: route.request().method(),
     body: body === null ? undefined : JSON.parse(body),
     authorization: route.request().headers().authorization,
@@ -55,12 +57,9 @@ function answerOf(route: Route, answers: Answers, calls: PlanetCall[]) {
   return route.fulfill({ json: answer });
 }
 
-/** Answers the server's connection, its health and Planet's routes in the page, so no test ever reaches GitHub. Gives back every call. The server offers Planet unless `features` leaves it out. */
-export async function fakePlanet(
-  page: Page,
-  answers: Answers = {},
-  features: readonly string[] = ['planet'],
-): Promise<PlanetCall[]> {
+/** Answers the server's connection, its health and Planet's routes in the page, so no test ever reaches GitHub. Gives back every call. */
+export async function fakePlanet(page: Page, answers: Answers = {}): Promise<PlanetCall[]> {
+  const features = ['planet'];
   const calls: PlanetCall[] = [];
   await fakeConnection(page, features);
   await page.route(`${BUILT_SERVER}/health`, (route) =>
