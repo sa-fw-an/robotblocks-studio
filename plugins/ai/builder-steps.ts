@@ -20,7 +20,7 @@ export type BuilderPlan = {
 /** The app's own action that opens a new project. It goes first, so a program goes in the new one. */
 export const NEW_PROJECT = 'app.newProject';
 
-/** One thing the Builder did, in words, and whether it worked: a tool whose button is off can't open. */
+/** One thing the Builder did, or why it couldn't, in words, and whether it worked: a tool whose button is off can't open. */
 export type BuilderStep = { words: string; isDone: boolean };
 
 function clearWorkspace(api: PluginApi): string {
@@ -39,7 +39,10 @@ function putProgram(api: PluginApi, code: string, way: PutWay): string {
 
 async function runAppAction(api: PluginApi, name: string): Promise<BuilderStep> {
   const words = api.actions.list().find((action) => action.name === name)?.words ?? name;
-  return { words, isDone: await api.actions.run(name) };
+  const isDone = await api.actions.run(name);
+  // A button's words say what to press, like "Open Live score", so they say too if it is done.
+  const key = isDone ? 'builder.did' : 'builder.notDone';
+  return { words: api.text.find(key).replace('{step}', () => words), isDone };
 }
 
 // Changes the blocks, and gives the key of what happened, or undefined when the plan changes none.
