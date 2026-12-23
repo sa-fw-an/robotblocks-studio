@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import type { NewPull, PullRequest } from './git-host.ts';
+import type { NewIssue, NewPull, PullRequest } from './git-host.ts';
 import { httpError } from './http-error.ts';
 import { branchSha } from './local-git.ts';
 import {
@@ -9,10 +9,14 @@ import {
   localGithubDir,
   localHtmlUrl,
   localOrg,
+  repoFolder,
 } from './local-github-paths.ts';
 
-// Reports past this many are refused until someone clears them, so they can't fill the disk.
+// Reports past this many only take the place of one that no longer matters, so they can't fill the disk.
 const MOST_REPORTS = 1_000;
+
+// Reports kept before `about` and `sentBy` were added have neither.
+type Issue = { number: number; about?: string; sentBy?: string };
 
 type Pull = PullRequest & { number: number; state: string };
 
@@ -90,18 +94,33 @@ export function clearIssues(repo: string): void {
   writeList(issuesFile(repo), []);
 }
 
+const hasRepo = (repo: string) => isSafeName(repo) && existsSync(repoFolder(repo));
+
+// The oldest report that can go: its project is gone, or the same caller reported the same project again later.
+function findSpare(list: Issue[], newest: NewIssue): number {
+  const lastFrom = new Map<string | undefined, number>(
+    list.map((issue, index) => [issue.sentBy, index]),
+  );
+  lastFrom.set(newest.sentBy, list.length);
+  return list.findIndex(
+    ({ about, sentBy }, index) =>
+      about !== undefined && (!hasRepo(about) || lastFrom.get(sentBy) !== index),
+  );
+}
+
 /** Keeps a new issue, like a report, for the repo named. The repo needs not exist, so reports are never lost. */
-export function createIssue(
-  repo: string,
-  issue: { title: string; body: string; labels: string[] },
-): Promise<void> {
+export function createIssue(repo: string, issue: NewIssue): Promise<void> {
   if (!isSafeName(repo)) return Promise.reject(httpError(404, 'Not Found'));
   const path = issuesFile(repo);
-  const list = readList(path);
-  if (list.length >= MOST_REPORTS) return Promise.reject(httpError(507, 'planet-full'));
-  writeList(path, [
-    ...list,
-    { number: list.length + 1, state: 'open', created_at: new Date().toISOString(), ...issue },
-  ]);
+  // Kept only by this function, so each one has this shape.
+  const list = readList(path) as Issue[];
+  const number = (list.at(-1)?.number ?? 0) + 1;
+  if (list.length >= MOST_REPORTS) {
+    const spare = findSpare(list, issue);
+    if (spare === -1) return Promise.reject(httpError(507, 'planet-full'));
+    list.splice(spare, 1);
+  }
+  const created = { number, state: 'open', created_at: new Date().toISOString(), ...issue };
+  writeList(path, [...list, created]);
   return Promise.resolve();
 }
