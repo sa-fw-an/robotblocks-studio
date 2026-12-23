@@ -141,7 +141,7 @@ test('a third stream of one member closes their oldest', async () => {
   }
 });
 
-test('a member with no open stream for a minute has left, and one with a stream stays', async () => {
+test('a member with no open stream and no call for a minute has left, and one with a stream stays', async () => {
   stopClock();
   const address = await startRooms();
   const ada = await makeRoom(address);
@@ -151,7 +151,10 @@ test('a member with no open stream for a minute has left, and one with a stream 
 
   vi.advanceTimersByTime(55 * SECOND_MS);
   expect((await sendSteps(address, ben, 0, [])).status).toBe(200);
-  vi.advanceTimersByTime(5 * SECOND_MS);
+  vi.advanceTimersByTime(55 * SECOND_MS);
+  // Two minutes without a stream, like while sending many files: each call shows Ben is still here.
+  expect((await sendSteps(address, ben, 0, [])).status).toBe(200);
+  vi.advanceTimersByTime(MINUTE_MS);
 
   expect(await sendSteps(address, ben, 0, [])).toEqual(FORBIDDEN);
   expect((await sendSteps(address, ada, 0, [])).status).toBe(200);

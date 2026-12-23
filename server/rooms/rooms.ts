@@ -113,7 +113,9 @@ export function findCaller(
   if (typeof id !== 'string' || typeof key !== 'string') return FORBIDDEN;
   const member = room.members.get(id);
   if (member === undefined || !isSameKey(key, member.key)) return FORBIDDEN;
-  return member.mayCall(member.id) ? { room, member } : TOO_MANY;
+  if (!member.mayCall(member.id)) return TOO_MANY;
+  member.quietSince = rooms.now();
+  return { room, member };
 }
 
 /** Takes a member out of their room and tells the others. */
@@ -130,7 +132,7 @@ function endRoom(rooms: Rooms, room: Room): void {
   rooms.assetBytes -= room.assetBytes;
 }
 
-/** Takes out every member with no open stream for a minute, and ends every room that stayed empty. */
+/** Takes out every member with no open stream and no call for a minute, and ends every room that stayed empty. */
 export function sweepRooms(rooms: Rooms): void {
   const time = rooms.now();
   for (const room of rooms.byCode.values()) {
