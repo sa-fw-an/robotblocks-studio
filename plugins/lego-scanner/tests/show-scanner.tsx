@@ -193,9 +193,12 @@ function musicStandIns(
   ];
 }
 
+// The plugins the scanner uses only when they are on.
+type OptionalPlugins = { camera: CameraStreamService | undefined; hasDrums: boolean };
+
 function startTool(
   record: ToolRecord,
-  camera: CameraStreamService | undefined,
+  { camera, hasDrums }: OptionalPlugins,
   key: MusicKeyService,
   setup: FoundBlock[],
 ) {
@@ -216,7 +219,11 @@ function startTool(
       ...musicStandIns(record, key, setup),
       cameraStandIn,
     ],
-    chosen: camera === undefined ? [info.name] : [info.name, 'camera'],
+    chosen: [
+      info.name,
+      ...(camera === undefined ? [] : ['camera']),
+      ...(hasDrums ? ['drums'] : []),
+    ],
     base,
     reportError: (error) => {
       throw error;
@@ -224,11 +231,12 @@ function startTool(
   });
 }
 
-/** Shows the Lego Scanner with its needs as stand-ins, and the camera only when one is handed in. `setup` is the blocks in its tool block's mouth. */
+/** Shows the Lego Scanner with its needs as stand-ins, the camera only when one is handed in, and drums unless `hasDrums` is false. `setup` is the blocks in its tool block's mouth. */
 export async function showScanner(
   camera?: CameraStreamService,
   key = KEY,
   setup: FoundBlock[] = [],
+  hasDrums = true,
 ) {
   const record: ToolRecord = {
     applied: [],
@@ -238,7 +246,7 @@ export async function showScanner(
     announced: [],
     unsavedWork: [],
   };
-  const kernel = await startTool(record, camera, key, setup);
+  const kernel = await startTool(record, { camera, hasDrums }, key, setup);
   const shown = render(
     <ScannerView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record)} />,
   );

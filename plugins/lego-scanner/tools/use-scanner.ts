@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { BlockId, PluginApi, ToolProps } from '@rbs/plugin-api';
+import type { DrumsNamesService } from '../../drums/services';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 import type { ToolsService } from '../../tools/services';
 import { findNotes } from '../grid-notes';
@@ -17,7 +18,9 @@ const KEY_ROW_COUNT = 8;
 // The pitch and drum blocks in the tool block's mouth, else the key's notes. The highest pitch is the top row, as on a staff.
 function startingRows(api: PluginApi, toolBlock: BlockId | undefined): Row[] {
   const setup = api.services.get<ToolsService>('tools').listSetup(api.program.read(), toolBlock);
-  const rows = readSetupRows(setup, api.services.get<MusicPitchesService>('music.pitches'));
+  const hasDrums = api.services.find<DrumsNamesService>('drums.names') !== undefined;
+  const pitches = api.services.get<MusicPitchesService>('music.pitches');
+  const rows = readSetupRows(setup, pitches, hasDrums);
   if (rows.length > 0) return rows;
   return api.services.get<MusicKeyService>('music.key').scaleNotes(KEY_ROW_COUNT).toReversed();
 }

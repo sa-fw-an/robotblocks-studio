@@ -33,8 +33,9 @@ const NOTES = [
   { row: 0, start: 2, length: 1 },
 ];
 
-async function startWithScanner(isMovableDo = false): Promise<TestBase> {
-  const base = await startTestBase(['logic', 'music', 'sound', 'tools', 'lego-scanner']);
+async function startWithScanner(isMovableDo = false, optional: string[] = []): Promise<TestBase> {
+  const needs = ['logic', 'music', 'sound', 'tools'];
+  const base = await startTestBase([...needs, ...optional, 'lego-scanner']);
   const settings = { music: { key: 'G', mode: 'major', 'movable-do': isMovableDo } };
   openProject(base, JSON.stringify({ ...PROJECT, settings }));
   return base;
@@ -83,7 +84,7 @@ test('with movable do on, the saved bricks still play the rows the scanner previ
 });
 
 test('a kick brick under a held note is hit where it starts, once', async () => {
-  const base = await startWithScanner();
+  const base = await startWithScanner(false, ['drums']);
   const bricks = [
     { row: 0, start: 0, length: 4 },
     { row: 1, start: 2, length: 2 },

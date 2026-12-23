@@ -21,7 +21,8 @@ const PERCENT = 100;
 export function rowLabel(api: PluginApi, row: Row | undefined): string {
   if (row === undefined) return '';
   if ('drum' in row) {
-    return api.services.get<DrumsNamesService>('drums.names').nameOf(`drums.${row.drum}`);
+    const names = api.services.find<DrumsNamesService>('drums.names');
+    return names?.nameOf(`drums.${row.drum}`) ?? row.drum;
   }
   const semitones = api.services.get<MusicPitchesService>('music.pitches').semitonesOf(row);
   if (semitones === undefined) return `${row.name} ${String(row.octave)}`;
