@@ -87,10 +87,11 @@
   overflow: visible;
 }
 
+/* Half of the line falls inside the block's edge, so 2 px of it show around the block. */
 .rbs-person-rings path {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2px;
+  stroke-width: 4px;
   stroke-linejoin: round;
 }
 
