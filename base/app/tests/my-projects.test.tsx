@@ -7,7 +7,7 @@ import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
 import { MyProjects } from '../src/storage/index';
 import { startStorage } from './storage-base';
-import { addSwim } from './test-base';
+import { addSwim, messagesDelivered } from './test-base';
 import { makeHugeLookingBackup } from './zip-sizes';
 
 const findText = makeFindText({}, english);
@@ -72,6 +72,18 @@ test('New project adds a project to the list', async () => {
   await waitFor(() => {
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
   });
+});
+
+test('New project says so when the open project can not be saved, and leaves it open', async () => {
+  const { database, program, source } = await showMyProjects();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  database.failWith = new DOMException('The disk is full', 'QuotaExceededError');
+
+  fireEvent.click(screen.getByRole('button', { name: 'New project' }));
+
+  expect(await screen.findByText(/Your browser is out of space/)).toBeDefined();
+  expect(program.read().blocks.b1).toBeDefined();
 });
 
 test('a project is renamed by typing a name and pressing Enter', async () => {

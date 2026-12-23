@@ -9,8 +9,10 @@ const LONGEST_WAIT_MS = 5000;
 
 /** Saves the open project to browser storage shortly after every change. */
 export type Autosave = {
-  /** Saves now if anything is waiting. Call it before opening another project or reloading. */
+  /** Saves now if a change is not stored yet, and rejects if it can't. Call it before opening another project or reloading. */
   flush(): Promise<void>;
+  /** The same, but a full disk doesn't reject. Only for when the open project stays in memory. */
+  saveInBackground(): Promise<void>;
   onSaveState(listener: (state: SaveState) => void): () => void;
 };
 
@@ -28,8 +30,18 @@ function changeTime(created: string): string {
   return new Date(now.getTime() + 1).toISOString();
 }
 
-function isQuotaError(error: unknown): boolean {
+/** True when a write failed because the browser's storage is full. */
+export function isQuotaError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'QuotaExceededError';
+}
+
+// A full disk is told by the save state: the notification offers a download.
+async function unlessDiskFull(saving: Promise<void>): Promise<void> {
+  try {
+    await saving;
+  } catch (error) {
+    if (!isQuotaError(error)) throw error;
+  }
 }
 
 function makeSaveStates() {
@@ -53,7 +65,6 @@ function makeSaveTimers(save: () => Promise<void>) {
   let quietTimer: Timer | undefined;
   let longestTimer: Timer | undefined;
   return {
-    isWaiting: () => quietTimer !== undefined,
     clear(): void {
       clearTimeout(quietTimer);
       clearTimeout(longestTimer);
@@ -69,27 +80,29 @@ function makeSaveTimers(save: () => Promise<void>) {
 }
 
 // Phones and tablets kill hidden tabs without warning.
-function saveWhenPageHides(flush: () => Promise<void>): void {
+function saveWhenPageHides(save: () => Promise<void>): void {
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') void flush();
+    if (document.visibilityState === 'hidden') void save();
   });
   window.addEventListener('pagehide', () => {
-    void flush();
+    void save();
   });
 }
 
 /** Starts autosave: 1 s after the last change, at least every 5 s while changes go on, and when the tab is hidden. */
 export function startAutosave(parts: AutosaveParts): Autosave {
   const saveStates = makeSaveStates();
-  const timers = makeSaveTimers(saveNow);
+  const timers = makeSaveTimers(saveInBackground);
+  let changeCount = 0;
+  let storedChangeCount = 0;
 
   function writeChangeTime(): void {
     parts.program.setModified(changeTime(parts.source.read().created));
   }
 
-  // A failed write keeps the project safe in memory; the banner asks for a download.
   async function saveNow(): Promise<void> {
     timers.clear();
+    const savedChangeCount = changeCount;
     saveStates.tell('saving');
     writeChangeTime();
     parts.program.setAppVersion(parts.appVersion);
@@ -97,14 +110,19 @@ export function startAutosave(parts: AutosaveParts): Autosave {
       await parts.database.write(projectWrites(parts.program.save()));
     } catch (error) {
       saveStates.tell('failed');
-      if (isQuotaError(error)) return;
       throw error;
     }
+    storedChangeCount = savedChangeCount;
     saveStates.tell('saved');
   }
 
-  function flush(): Promise<void> {
-    return timers.isWaiting() ? saveNow() : Promise.resolve();
+  // A change counts as stored only once its write has worked, so a failed or unfinished save is written again.
+  async function flush(): Promise<void> {
+    if (storedChangeCount !== changeCount) await saveNow();
+  }
+
+  function saveInBackground(): Promise<void> {
+    return unlessDiskFull(flush());
   }
 
   // Only edits are saved: opening or renaming a project must not change its last-changed time.
@@ -112,11 +130,13 @@ export function startAutosave(parts: AutosaveParts): Autosave {
     if (update.kind !== 'changed') return;
     // At once, not only at the save, so Home shows a project as changed straight after its first edit.
     writeChangeTime();
+    changeCount += 1;
     timers.schedule();
   });
-  saveWhenPageHides(flush);
+  saveWhenPageHides(saveInBackground);
   return {
     flush,
+    saveInBackground,
     onSaveState: (listener) => saveStates.listen(listener),
   };
 }

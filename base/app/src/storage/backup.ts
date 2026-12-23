@@ -15,11 +15,16 @@ const MAX_ENTRY_BYTES = 120 * MEGABYTE; // one save file at its limits
 const MAX_BACKUP_ENTRIES = 1000;
 const MAX_BACKUP_BYTES = 500 * MEGABYTE;
 
-/** One zip with every stored project as a save file, plus the user settings. Nothing is uploaded. */
-export async function exportAll(database: Database): Promise<Uint8Array> {
+/** The open project's id and text, when a full disk keeps its newest changes out of storage. */
+export type UnsavedProject = { id: string; text: string };
+
+/** One zip with every stored project as a save file, plus the user settings. Nothing is uploaded.
+ * An open project that can't be saved comes as it is now, not as it was last stored. */
+export async function exportAll(database: Database, unsaved?: UnsavedProject): Promise<Uint8Array> {
   const entries: Record<string, Uint8Array> = {};
   for (const summary of await listProjects(database)) {
-    const text = await readProjectText(database, summary.id);
+    const text =
+      summary.id === unsaved?.id ? unsaved.text : await readProjectText(database, summary.id);
     if (text === undefined) continue;
     entries[`${PROJECTS_FOLDER}${summary.id}.rbs`] = await makeSaveFile(
       database,
