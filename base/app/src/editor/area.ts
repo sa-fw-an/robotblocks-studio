@@ -19,3 +19,11 @@ export function worldArea(stack: StackLayout, box: BlockBox): Area {
   const top = stack.y + box.y;
   return { left, top, right: left + box.width, bottom: top + box.height };
 }
+
+/** Where a drawn block's own row sits in the world, without what its mouths hold. */
+// A box drawn inside a big block then selects what it touches there, not the whole block.
+export function rowArea(stack: StackLayout, box: BlockBox): Area {
+  const area = worldArea(stack, box);
+  const [firstMouth] = box.mouths;
+  return firstMouth === undefined ? area : { ...area, bottom: stack.y + firstMouth.y };
+}
