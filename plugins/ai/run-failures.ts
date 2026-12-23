@@ -7,7 +7,8 @@ export type Failure = { block: BlockId; code: string; params: PlainValue };
 // The engine says when a block fails, but no one can ask it later, so the last one is kept here.
 let lastFailure: Failure | undefined;
 
-function readFailure(data: PlainValue): Failure | undefined {
+/** The failure a `run.blockFailed` message tells of, or undefined when its data has another shape. */
+export function readFailure(data: PlainValue): Failure | undefined {
   if (!isPlainObject(data)) return undefined;
   const { block, code, params } = data;
   if (typeof block !== 'string' || typeof code !== 'string') return undefined;

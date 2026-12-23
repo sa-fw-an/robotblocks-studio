@@ -9,6 +9,7 @@
   "modes": {
     "label": "Was Fragen macht",
     "helper": "Helfer",
+    "builder": "Baumeister",
     "tune": "Melodiemacher",
     "reflection": "Rückblick"
   },
@@ -23,6 +24,15 @@
       "beat": "Füge meiner Melodie einen Schlagzeugrhythmus hinzu",
       "drawing": "Mach meine Zeichnung bunter",
       "next": "Was könnte ich als Nächstes hinzufügen?"
+    },
+    "builder": {
+      "songAndPicture": "Mach ein Lied mit einem Bild",
+      "dance": "Mach eine Tanzmelodie mit Schlagzeug",
+      "house": "Zeichne ein buntes Haus",
+      "addDrums": "Füge Schlagzeug hinzu",
+      "faster": "Mach es schneller",
+      "clear": "Leere meinen Arbeitsplatz",
+      "openScore": "Öffne die Live-Partitur"
     },
     "tune": {
       "happy": "Mach eine fröhliche Melodie",
@@ -55,6 +65,33 @@
     "notPlaying": "Das Programm ist in deinem Projekt, aber bei Spielen startet nichts. Einmal Rückgängig nimmt es zurück.",
     "makeChange": "Diese Änderung machen",
     "makeChangeWords": "Ja, bitte mach diese Änderung in meinem Projekt."
+  },
+  "builder": {
+    "log": "Dein Chat mit dem Baumeister",
+    "wish": "Sag, was ich tun soll, und ich mache es",
+    "example": "Leere meinen Arbeitsplatz und mach ein fröhliches Lied",
+    "intro": "Sag, was du willst, und ich mache es in deinem Projekt.",
+    "done": "Fertig.",
+    "letIt": "Lass es den Baumeister machen",
+    "fixing": "Problem gefunden. Ich behebe es…",
+    "stepsLabel": "Was der Baumeister gemacht hat",
+    "notDone": "Ging nicht: {step}",
+    "stillFails": "Es ist in deinem Projekt, aber ein Teil klappt noch nicht: {problem}",
+    "cantRead": "Die App kann dieses Programm nicht lesen: {problem}",
+    "gaveUp": "Ich habe es versucht, aber es hat nicht geklappt. Dein Projekt ist unverändert. Versuch es mit anderen Worten.",
+    "blocksChanged": "Deine Blöcke haben sich geändert, während ich gearbeitet habe. Ich habe sie nicht angefasst. Frag mich noch einmal.",
+    "steps": {
+      "undone": "Letzte Änderung rückgängig gemacht",
+      "nothingToUndo": "Nichts zum Rückgängigmachen",
+      "stopped": "Gestoppt",
+      "cleared": "Arbeitsplatz geleert",
+      "alreadyEmpty": "Der Arbeitsplatz war schon leer",
+      "made": "Blöcke gebaut",
+      "added": "Neue Blöcke hinzugefügt",
+      "renamed": "Titel geändert",
+      "playing": "Spielt",
+      "notPlaying": "Beim Abspielen startet noch nichts"
+    }
   },
   "tune": {
     "wish": "Welche Melodie soll ich machen?",
@@ -114,7 +151,8 @@
     "tooLong": "Der KI ist der Platz ausgegangen, bevor sie ihre Antwort fertig hatte. Bitte die Person, die den Server betreibt, ein Modell zu wählen, das nicht erst nachdenkt, oder AI_REASONING_EFFORT einzustellen.",
     "noCredit": "Das KI-Konto hat kein Guthaben mehr, deshalb hilft nochmal Versuchen nicht. Bitte die Person, die den Server betreibt, das KI-Konto zu prüfen.",
     "tooManyToday": "Du hast heute viel gefragt. Komm morgen wieder, um mehr zu fragen.",
-    "allUsedToday": "Fragen hat heute für alle so viel geantwortet, wie es kann. Versuch es morgen noch einmal."
+    "allUsedToday": "Fragen hat heute für alle so viel geantwortet, wie es kann. Versuch es morgen noch einmal.",
+    "tooBig": "Dieses Projekt ist zu lang, als dass die KI alles auf einmal ändern kann. Bitte um einen neuen Teil oder ändere es von Hand."
   },
   "chat": {
     "newChat": "Neuer Chat",
@@ -147,6 +185,7 @@
   },
   "edits": {
     "keepSummary": "Zusammenfassung behalten",
-    "removeSummary": "Zusammenfassung entfernen"
+    "removeSummary": "Zusammenfassung entfernen",
+    "clear": "Arbeitsplatz leeren"
   }
 }
