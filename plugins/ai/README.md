@@ -50,7 +50,7 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
   Send button. Enter sends, Shift+Enter starts a new line, and Enter while an input method builds a
   word, like Japanese, picks the word instead. **Send** is off while the box is empty or only spaces.
 - One **status line** (`role="status"`) says why Ask is off, or what Ask did. Under the
-  box, one line says that undo takes back anything Ask puts in, and one not to write private things.
+  box, one line says that undo takes back anything Ask puts in. The first time, a notice says to write nothing private.
 - **No chat is kept** (`tools/use-chat.ts`), only Reflection's summary. The server keeps nothing: the
   app sends the newest turns each time, up to a set size (`chat-history.ts`).
 

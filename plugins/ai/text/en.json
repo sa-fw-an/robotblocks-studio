@@ -127,7 +127,6 @@
     "put": "Put it in my project",
     "starters": "Quick starts",
     "note": "Anything Ask puts in is one step. Undo takes it back.",
-    "privacy": "Your words and your project go to an AI company. Don't write your name or anything private.",
     "save": "Save the chat",
     "showBlocks": "Show these blocks in the workspace",
     "learnMore": "Learn more",
@@ -135,6 +134,12 @@
     "stopped": "You stopped this answer.",
     "tryAgain": "Try again",
     "edit": "Edit the message"
+  },
+  "notice": {
+    "title": "Before you ask",
+    "words": "Your words and your project go to an AI company. Don't write your name or anything private.",
+    "ok": "OK",
+    "close": "Close"
   },
   "put": {
     "where": "Where should it go?",
