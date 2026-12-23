@@ -18,7 +18,7 @@
   "leave": "Quitter le salon",
   "live": "Tout le monde voit tes changements au fur et à mesure. Jouer ne marche que sur ton ordinateur.",
   "lost": "La connexion est perdue. Tes changements attendent ici et partiront quand elle reviendra.",
-  "someoneJoined": "Quelqu'un a rejoint ton salon.",
+  "someoneJoined": "{name} a rejoint ton salon.",
   "someoneLeft": "Quelqu'un a quitté ton salon.",
   "dropped": "Quelqu'un a changé les mêmes blocs avant toi, donc ton dernier changement n'a pas été gardé.",
   "undoDropped": "Quelqu'un a changé cela depuis, donc on ne peut pas l'annuler.",

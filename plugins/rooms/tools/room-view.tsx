@@ -1,5 +1,5 @@
 import '../rooms.css';
-import { useSyncExternalStore } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { ToolProps } from '@rbs/plugin-api';
 import { findRoomState } from '../room-state';
@@ -24,8 +24,14 @@ function useShown(state: RoomState): RoomShown {
 export function RoomView({ api }: ToolProps): ReactNode {
   const state = findRoomState(api);
   const shown = useShown(state);
+  const setView = useCallback(
+    (view: HTMLElement | null) => {
+      state.view = view ?? undefined;
+    },
+    [state],
+  );
   return (
-    <div className="rbs-tool-recipe">
+    <div className="rbs-tool-recipe" ref={setView}>
       {shown.kind === 'out' && <OutOfRoom state={state} shown={shown} />}
       {shown.kind === 'waiting' && <WaitingView state={state} />}
       {shown.kind === 'in' && <InRoom state={state} shown={shown} />}

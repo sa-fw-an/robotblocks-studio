@@ -77,6 +77,7 @@ async function enter(
   remember(seat);
   const { room, member: me } = seat;
   state.places = {};
+  state.letIn.clear();
   const nobody = { members: [], host: '', askers: [], blocks: {} };
   show(state, { kind: 'in', room, me, isLive: false, access: 'open', ...nobody });
   state.line = openRoom({ api, server, address: check.address, name, events, seat, shared });

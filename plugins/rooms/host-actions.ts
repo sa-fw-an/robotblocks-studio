@@ -17,8 +17,17 @@ async function callAsHost(state: RoomState, route: string, body: object): Promis
 }
 
 /** Lets in someone who waits, or turns them away. */
-export function answerAsker(state: RoomState, waiting: string, isLetIn: boolean): Promise<boolean> {
-  return callAsHost(state, 'answer', { waiting, isLetIn });
+export async function answerAsker(
+  state: RoomState,
+  waiting: string,
+  isLetIn: boolean,
+): Promise<void> {
+  const askers = state.shown.kind === 'in' ? state.shown.askers : [];
+  const name = askers.find((asker) => asker.waiting === waiting)?.name;
+  // Before the call: they can come in before its answer is here.
+  if (isLetIn && name !== undefined) state.letIn.add(name);
+  const isDone = await callAsHost(state, 'answer', { waiting, isLetIn });
+  if (!isDone && name !== undefined) state.letIn.delete(name);
 }
 
 /** Changes who may come in from now on. A password goes only, and always, with `password`. */

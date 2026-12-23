@@ -18,7 +18,7 @@
   "leave": "Esci dalla stanza",
   "live": "Tutti vedono le tue modifiche mentre le fai. Suona funziona solo sul tuo computer.",
   "lost": "La connessione è persa. Le tue modifiche aspettano qui e partono quando torna.",
-  "someoneJoined": "Qualcuno è entrato nella tua stanza.",
+  "someoneJoined": "{name} è entrato nella tua stanza.",
   "someoneLeft": "Qualcuno è uscito dalla tua stanza.",
   "dropped": "Qualcun altro ha cambiato prima gli stessi blocchi, quindi la tua ultima modifica non è stata tenuta.",
   "undoDropped": "Qualcuno ha cambiato questa cosa dopo di te, quindi non si può annullare.",

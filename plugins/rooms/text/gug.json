@@ -18,7 +18,7 @@
   "leave": "Esẽ kotýgui",
   "live": "Opavave ohecha umi mba’e remoambuéva rejapokuévo. Embopu oiko ne computadora-pe añónte.",
   "lost": "Ojepe’a joaju. Ne ñemoambuekuéra oha’arõ ápe ha oho oujeývo.",
-  "someoneJoined": "Peteĩ tapicha oike nde kotype.",
+  "someoneJoined": "{name} oike ne kotype.",
   "someoneLeft": "Peteĩ tapicha osẽ nde kotýgui.",
   "dropped": "Ambue tapicha omoambue raẽ umi bloque peteĩchagua, upévare nde ñemoambue pahague noñeñongatúi.",
   "undoDropped": "Oĩ omoambuéva ko’ã mba’e upe rire, upévare ndaikatúi oñembojevy.",
