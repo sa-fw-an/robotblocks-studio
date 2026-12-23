@@ -50,6 +50,8 @@ const USED_BLOCK_BADGES: Partial<Record<Criterion, readonly string[]>> = {
     'music.whole-notes-played',
     'music.note-values-sum',
     'music.note-count',
+    'music.note-values-sum-inside',
+    'music.note-count-inside',
     'music.beat-count',
     'music.bar-count',
     'ensemble.thread-note-value',

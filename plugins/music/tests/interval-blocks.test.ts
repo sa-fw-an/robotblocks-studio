@@ -20,6 +20,7 @@ import scalarInterval from '../blocks/scalar-interval';
 import semitoneInterval from '../blocks/semitone-interval';
 import setKey from '../blocks/set-key';
 import stepPitch from '../blocks/step-pitch';
+import main from '../main';
 import { FakeFailure, makeFakeWorld, mouthOf, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
@@ -267,4 +268,20 @@ test('set key changes the key and says so, for sheet music', () => {
   expect(world.sent).toMatchObject([
     { name: 'music.keyChanged', data: { key: 'G', mode: 'minor' } },
   ]);
+});
+
+test.each([
+  'pitch',
+  'relative-pitch',
+  'pitch-number',
+  'scale-degree',
+  'nth-modal-pitch',
+  'hertz',
+  'step-pitch',
+])('%s belongs inside the blocks that measure pitches, so it gets no warning there', (name) => {
+  const block = main.blocks?.find((made) => made.name === name);
+
+  expect(block?.belongsInside).toEqual(
+    expect.arrayContaining(['music.measure-semitones-inside', 'music.measure-scalar-inside']),
+  );
 });

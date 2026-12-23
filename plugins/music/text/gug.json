@@ -64,6 +64,7 @@
     "notPitch": "'{value}' ndaha’éi peteĩ pu. Eñeha’ã peteĩ téra ha peteĩ octava ndive, ha’eháicha sol 4 térã G4.",
     "notInstrument": "'{value}' ndaha’éi peteĩ tembiporu.",
     "noAction": "Ndaipóri apopy hérava '{name}'.",
+    "needsTwoPitches": "Emoĩ mokõi pu hyepýpe, eñha’ã hag̃ua peteĩhágui mokõiha peve.",
     "notTemperament": "'{value}' ndaha’éi temperamento ko bloque ikatúva oipuru. Peteĩ mboavarekoha oikotevẽ ratio, ha’eháicha 1/1 9/8 5/4, temperamento mboavarekoha ñemboheko-pe.",
     "notChoice": "'{value}' ndaha’éi ko bloque poravopyrã.",
     "needsStage": "Ko bloque oikotevẽ Ñehechaukaha plugin. Emyendy Ñemboheko-pe."
@@ -302,6 +303,14 @@
       "action": "apopy"
     },
     "help": "Mboy aja opuku apopy nota, nota entera-pe, ojepapa ombopu’ỹre: nota 1/4 ha nota 1/8 ome’ẽ 3/8."
+  },
+  "note-count-inside": {
+    "label": "nota papaha hyepypegua",
+    "help": "Mbovy nota ombopu umi bloque hyepypegua, ojepapa ombopu’ỹre. Pytu’u avei ojepapa."
+  },
+  "note-values-sum-inside": {
+    "label": "nota repykue ñembyaty hyepypegua",
+    "help": "Mboy aja opuku umi nota hyepypegua, nota entera-pe, ojepapa ombopu’ỹre: nota 1/4 ha nota 1/8 ome’ẽ 3/8."
   },
   "pitch": {
     "label": "pu",
@@ -934,6 +943,14 @@
       "to": "peve"
     },
     "help": "Mbovy escala grado oĩ pu peteĩhágui mokõiha peve."
+  },
+  "measure-semitones-inside": {
+    "label": "semitono hyepypegua",
+    "help": "Mbovy semitono oĩ pu peteĩha hyepypeguágui mokõiha peve. Mba’eve hyepypegua noñembopúi."
+  },
+  "measure-scalar-inside": {
+    "label": "escala grado hyepypegua",
+    "help": "Mbovy escala grado oĩ pu peteĩha hyepypeguágui mokõiha peve. Mba’eve hyepypegua noñembopúi."
   },
   "temperament-length": {
     "label": "temperamento pukukue",

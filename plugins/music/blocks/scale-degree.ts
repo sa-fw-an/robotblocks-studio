@@ -1,4 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
+import { PITCH_MEASURERS } from '../block-slots';
 import { addPitchFromBlock, tuningForBlock } from '../pitch-for-blocks';
 import { pitchAtPlace } from '../scale-places';
 import { semitoneOfDegree } from '../scales';
@@ -17,7 +18,7 @@ export default defineBlock({
     },
     octave: { type: 'number', default: 4, rules: { whole: true }, whenBroken: 'fix' },
   },
-  belongsInside: ['music.note'],
+  belongsInside: ['music.note', ...PITCH_MEASURERS],
   // Degree 1 is the key's tonic in that octave, so degree 5 in C major, octave 4, is sol 4.
   // Named in solfège, so every user's trace is the same.
   *run(ctx, { degree, octave }) {
