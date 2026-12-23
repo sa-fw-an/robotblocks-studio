@@ -1,4 +1,3 @@
-import { useContext } from 'react';
 import type { BlockId, Change, IconName, Position } from '@rbs/plugin-api';
 import { useStore } from 'zustand';
 import { useAccess } from '../access/access-provider';
@@ -14,7 +13,6 @@ import {
 import type { BlockEditor } from './block-editor';
 import { pluggedBlockId, pluginIcon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
-import { BlocksLinkContext } from '../window/rail/blocks-link';
 import { isSlotHidden } from './block-form';
 import { canCollapse, makeFoldStep } from './collapse-steps';
 import { always, findBlockOf } from './menu-entry';
@@ -208,7 +206,6 @@ function SelectionMenu(props: { editor: BlockEditor; at: Position; count: number
 export function OpenMenu(props: { editor: BlockEditor }) {
   const { editor } = props;
   const menu = useStore(editor.workspace, (state) => state.menu);
-  const link = useContext(BlocksLinkContext);
   if (menu === undefined) return null;
   const isBlock = menu.kind === 'block';
   const selected = listSelectedBlocks(editor.source.read(), editor.view.getState().selection);
@@ -219,9 +216,6 @@ export function OpenMenu(props: { editor: BlockEditor }) {
     editor,
     block: isBlock ? menu.block : '',
     world: isBlock ? screenToWorld(editor, menu.at) : menu.world,
-    openPalettes: () => {
-      link?.openPalettes();
-    },
   };
   const items = (isBlock ? BLOCK_MENU : listWorkspaceMenu(editor))
     .filter((entry) => entry.isShown(menuFor))
