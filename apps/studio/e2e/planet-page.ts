@@ -21,7 +21,12 @@ const RAIN_SONG = {
 };
 
 /** One call the fake server got. */
-export type PlanetCall = { path: string; method: string; body: unknown };
+export type PlanetCall = {
+  path: string;
+  method: string;
+  body: unknown;
+  authorization?: string;
+};
 
 type Answers = Record<string, unknown>;
 
@@ -32,6 +37,7 @@ const LIST_ANSWERS: Answers = {
     data: { loop: { TagName: 'Loop', IsTagUserAddable: '1', IsDisplayTag: '1', usageCount: 1 } },
   },
   '/openPR': [],
+  '/account/signIn': { username: 'ana', token: 'token-1' },
 };
 
 function answerOf(route: Route, answers: Answers, calls: PlanetCall[]) {
@@ -42,6 +48,7 @@ function answerOf(route: Route, answers: Answers, calls: PlanetCall[]) {
     path,
     method: route.request().method(),
     body: body === null ? undefined : JSON.parse(body),
+    authorization: route.request().headers().authorization,
   });
   const answer = answers[path];
   if (answer === undefined) return route.fulfill({ status: 404, json: { error: 'Not found' } });
@@ -100,7 +107,21 @@ export async function openRainSong(page: Page, planet: Locator): Promise<void> {
   await page.getByRole('button', { name: 'Open', exact: true }).click();
 }
 
-/** Tracks the open project from the Planet menu, with this name. */
+/** Types Ana's username and password in the sign-in dialog and sends them, to sign in or to make the account. */
+export async function sendAsAna(dialog: Locator): Promise<void> {
+  await dialog.getByRole('textbox', { name: 'Username' }).fill('ana');
+  await dialog.getByLabel('Password', { exact: true }).fill('purple drum river');
+  await dialog.getByLabel('Password', { exact: true }).press('Enter');
+}
+
+/** Signs in with the sign-in dialog, which opens when something needs an account. */
+export async function signInWhenAsked(page: Page): Promise<void> {
+  const dialog = page.getByRole('dialog', { name: 'Sign in to Planet' });
+  await sendAsAna(dialog);
+  await expect(dialog).toHaveCount(0);
+}
+
+/** Tracks the open project from the Planet menu, with this name. Signed out, Planet then asks to sign in. */
 export async function trackProject(page: Page, name: string): Promise<void> {
   const menu = await openPlanetMenu(page);
   await menu.getByRole('menuitem', { name: 'Track my project…' }).click();

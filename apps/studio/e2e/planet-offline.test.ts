@@ -5,15 +5,16 @@ import {
   openPlanetMenu,
   openWithPlanet,
   planetPage,
+  signInWhenAsked,
   trackProject,
 } from './planet-page';
 
-test('offline, a tracked project waits as a draft, and is made on Planet once the browser is back online', async ({
+test('offline, a tracked project waits as a draft, and is made on Planet once back online and signed in', async ({
   page,
   context,
 }) => {
   const calls = await fakePlanet(page, {
-    '/create': { success: true, key: 'k1', repository: 'Bus-song' },
+    '/create': { success: true, repository: 'Bus-song' },
     '/commitHistory': [],
   });
   await openWithPlanet(page);
@@ -29,6 +30,9 @@ test('offline, a tracked project waits as a draft, and is made on Planet once th
   expect(calls.some((call) => call.path === '/create')).toBe(false);
 
   await context.setOffline(false);
+  const needsSignIn = notification(page, 'Sign in to send what you saved offline to Planet.');
+  await needsSignIn.getByRole('button', { name: 'Sign in' }).click();
+  await signInWhenAsked(page);
 
   await expect(notification(page, 'Your saves from offline are on Planet now.')).toBeVisible();
   expect(calls.find((call) => call.path === '/create')?.body).toMatchObject({
