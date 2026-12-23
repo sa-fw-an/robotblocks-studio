@@ -53,8 +53,8 @@ function ListNote({ planet, query, search }: FiltersProps): ReactNode {
   const find = (key: string) => planet.api.text.find(`find.${key}`);
   const isSearch = query.text.trim() !== '';
   const words = isSearch
-    ? find('searching').replace('{words}', query.text)
-    : find('byMaker').replace('{maker}', query.maker);
+    ? find('searching').replace('{words}', () => query.text)
+    : find('byMaker').replace('{maker}', () => query.maker);
   return (
     <div className="planet-filters">
       <h3 className="planet-search-note">{words}</h3>
@@ -62,7 +62,7 @@ function ListNote({ planet, query, search }: FiltersProps): ReactNode {
         type="button"
         className="planet-button is-quiet"
         onClick={() => {
-          search({ ...query, text: '', maker: '', page: 1 });
+          search({ ...query, text: '', maker: '' });
         }}
       >
         <Icon name="close" />
@@ -90,7 +90,7 @@ export function ExploreFilters(props: FiltersProps): ReactNode {
         chips={tagChips}
         chosen={query.tag}
         choose={(tag) => {
-          search({ ...query, tag, page: 1 });
+          search({ ...query, tag });
         }}
       />
       <span className="planet-grow" />
@@ -103,7 +103,7 @@ export function ExploreFilters(props: FiltersProps): ReactNode {
         chosen={query.order}
         choose={(order) => {
           const found = ORDERS.find((each) => each === order);
-          if (found !== undefined) search({ ...query, order: found, page: 1 });
+          if (found !== undefined) search({ ...query, order: found });
         }}
       />
     </div>

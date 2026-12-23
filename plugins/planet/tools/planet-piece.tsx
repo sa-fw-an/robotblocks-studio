@@ -23,8 +23,12 @@ export function PlanetPiece({ api }: PieceProps): ReactNode {
   const isPageOpen = shown === 'explore' || shown === 'mine';
   // The first time Planet opens in this browser, How it works shows once.
   useEffect(() => {
-    // Each time it opens, Explore starts at the newest projects of everyone.
-    if (!isPageOpen) setQuery(FIRST_QUERY);
+    if (!isPageOpen) {
+      // Each time it opens, Explore starts at the newest projects of everyone.
+      setQuery(FIRST_QUERY);
+      // The browser's Back closes the page, and what was open over it goes too.
+      setDialog(null);
+    }
     if (isPageOpen && !planet.memory.hasSeenTutorial) setDialog({ kind: 'tutorial' });
   }, [isPageOpen]);
   return (

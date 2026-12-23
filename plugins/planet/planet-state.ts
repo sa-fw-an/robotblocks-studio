@@ -72,12 +72,17 @@ function makeListeners() {
   return { subscribe, tell };
 }
 
-// The drafts' database opens the first time it is needed, and once.
+// The drafts' database opens the first time it is needed, and once. One that failed to open is tried again next time.
 function makeDraftOpener(): () => Promise<DraftStorage> {
   let drafts: Promise<DraftStorage> | undefined;
   return () => {
-    drafts ??= openDraftStorage();
-    return drafts;
+    if (drafts !== undefined) return drafts;
+    const opening = openDraftStorage();
+    drafts = opening;
+    opening.catch(() => {
+      drafts = undefined;
+    });
+    return opening;
   };
 }
 

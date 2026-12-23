@@ -59,6 +59,19 @@ export function isWithoutPlanet(problem: string): boolean {
   return problem === OFF_PROBLEMS.noAddress || problem === OFF_PROBLEMS.featureOff;
 }
 
+// The save or its project is what is wrong, so the same call can't go well later.
+const LASTING_PROBLEMS = [
+  'problems.badInput',
+  'problems.wrongKey',
+  'problems.notFound',
+  'problems.tooBig',
+];
+
+/** True when the server refused a call in a way that sending it again would not help. */
+export function isRefusedForGood(problem: string): boolean {
+  return LASTING_PROBLEMS.includes(problem);
+}
+
 /** The address Planet's routes start with, like `http://localhost:8787/api/github`, or the text key that says why there is none. */
 async function findPlanetAddress(server: ServerCheckService): Promise<Answer<string>> {
   const check = await server.checkFeature('planet');

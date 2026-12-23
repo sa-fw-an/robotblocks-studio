@@ -8,7 +8,8 @@ import { idOf } from './moments';
 import type { TaskParts } from './task-parts';
 import { saveOf } from './version-tasks';
 
-// Each picture is made once and kept for the page's life, by its name, so scrolling back never asks again.
+// Each picture is made once and kept for the page's life, by its name, so scrolling back never asks again. One that
+// failed is made again the next time it shows.
 function keptPicture(
   { planet }: TaskParts,
   name: string,
@@ -18,6 +19,10 @@ function keptPicture(
   if (kept !== undefined) return kept;
   const made = make();
   planet.pictures.set(name, made);
+  const forget = () => planet.pictures.delete(name);
+  made.then((picture) => {
+    if (picture === null) forget();
+  }, forget);
   return made;
 }
 
@@ -61,9 +66,14 @@ export function usePromised<Value>(make: () => Promise<Value | null>, name: stri
   return made;
 }
 
+/** The name a project's picture is kept under. */
+export function projectPictureName(repoName: string): string {
+  return `project:${repoName}`;
+}
+
 /** A project's picture on Planet as an address to show: undefined while it loads, null when it has none. */
 export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture: boolean) {
-  const name = `project:${repoName}`;
+  const name = projectPictureName(repoName);
   const make = () =>
     hasPicture
       ? keptPicture(parts, name, () => fetchProjectPicture(parts, repoName))

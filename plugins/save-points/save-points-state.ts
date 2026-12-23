@@ -112,7 +112,7 @@ async function forgetProject(state: SavePointsState, projectId: string): Promise
 // Named after what comes in, so the list says what this save point was kept before.
 function nameBeforeOpening(api: PluginApi, title: string): string {
   if (title === '') return api.text.find('beforeOpeningUntitled');
-  return api.text.find('beforeOpening').replace('{title}', title);
+  return api.text.find('beforeOpening').replace('{title}', () => title);
 }
 
 /** Keeps the open project as a save point just before Replace puts another project in its place. A save point that
