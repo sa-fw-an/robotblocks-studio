@@ -116,6 +116,12 @@
     "reflection": "Riflessione",
     "askModes": "Modalità",
     "askStatus": "Tutto quello che Chiedi aggiunge è un solo passo. Annulla lo toglie.",
+    "room": "Stanza dal vivo",
+    "roomAbout": "Modificate insieme questo progetto",
+    "copyLink": "Copia link",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Tutti vedono le tue modifiche mentre le fai.",
     "general": "Generale",
     "look": "Aspetto e dimensioni",
     "plugins": "Blocchi e strumenti",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Pianeta",
       "text": "Pianeta condivide i tuoi progetti e trova quello che condividono gli altri. Aprilo dalla Home o dall'elenco degli strumenti."
+    },
+    "room": {
+      "title": "Stanza dal vivo",
+      "text": "Modifica un progetto con gli amici nello stesso momento. Crea una stanza, poi manda loro il link."
     },
     "lessons": {
       "title": "Lezioni",

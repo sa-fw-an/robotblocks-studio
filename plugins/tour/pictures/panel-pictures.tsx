@@ -101,7 +101,7 @@ type HeaderProps = {
 };
 
 /** A tool window's title bar: its tile, title and one line, and its buttons. */
-function ToolHeaderPicture(props: HeaderProps): ReactNode {
+export function ToolHeaderPicture(props: HeaderProps): ReactNode {
   const colors = props.colorName === undefined ? undefined : blockColors(props.colorName);
   const style = colors && { background: colors.fill, borderColor: colors.stroke };
   return (

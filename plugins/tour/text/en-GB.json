@@ -116,6 +116,12 @@
     "reflection": "Reflection",
     "askModes": "Modes",
     "askStatus": "Anything Ask puts in is one step. Undo takes it back.",
+    "room": "Live room",
+    "roomAbout": "Edit this project together",
+    "copyLink": "Copy link",
+    "firstPerson": "Ana",
+    "secondPerson": "Ben",
+    "roomStatus": "Everyone sees your changes as you make them.",
     "general": "General",
     "look": "Look and size",
     "plugins": "Blocks and tools",
@@ -205,6 +211,10 @@
     "planet": {
       "title": "Planet",
       "text": "Planet shares your projects and finds what others share. Open it from Home, or from the tools list."
+    },
+    "room": {
+      "title": "Live room",
+      "text": "Edit one project with friends at the same time. Make a room, then send them its link."
     },
     "lessons": {
       "title": "Lessons",
