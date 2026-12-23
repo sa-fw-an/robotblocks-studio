@@ -10,7 +10,7 @@ notes on a grid, to fix by hand, hear and keep as an action.
 | Tools (`tools.tools`) | `lego-scanner` (Start, trigger `tool`): a click opens the LEGO scanner |
 
 The `music.pitch` and `drums.play-drum` blocks in the block's mouth are the grid's rows (see below). The
-palette gives the block ready-made: do to sol 4 and a kick drum. The tools list opens it too.
+palette gives the block ready-made while drums is on: do to sol 4 and a kick drum. The tools list opens it too.
 
 ## The tool
 
@@ -75,9 +75,10 @@ palette gives the block ready-made: do to sol 4 and a kick drum. The tools list 
 - `music`: the key's notes and their spelling (`music.key`), the tempo (`music.tempo`), the hertz of each pitch
   (`music.pitches`), and the blocks it writes.
 - `sound`: plays the notes.
-- `drums`: the drum rows, their names (`drums.names`) and the kick drum the palette's scanner starts with.
 - `logic`: the action it writes.
 - `camera` (optional): `camera.stream` for **Live camera** and **Capture**.
+- `drums` (optional): the drum rows, their names (`drums.names`) and the kick drum the palette's scanner
+  starts with. Without it the grid has no drum rows, and the palette gives the block empty.
 
 ## Services it gives
 

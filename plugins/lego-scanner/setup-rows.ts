@@ -38,7 +38,11 @@ function readDrumRows(setup: readonly FoundBlock[]): Row[] {
   return [...new Set(drums)].map((drum) => ({ drum }));
 }
 
-/** The rows the pitch and drum blocks in the tool block's mouth ask for: pitches with the highest at the top, then drums. Empty when there are none. */
-export function readSetupRows(setup: readonly FoundBlock[], pitches: MusicPitchesService): Row[] {
-  return [...readPitchRows(setup, pitches), ...readDrumRows(setup)];
+/** The rows the pitch and drum blocks in the tool block's mouth ask for: pitches with the highest at the top, then drums, while the drums plugin is on. Empty when there are none. */
+export function readSetupRows(
+  setup: readonly FoundBlock[],
+  pitches: MusicPitchesService,
+  hasDrums: boolean,
+): Row[] {
+  return [...readPitchRows(setup, pitches), ...(hasDrums ? readDrumRows(setup) : [])];
 }

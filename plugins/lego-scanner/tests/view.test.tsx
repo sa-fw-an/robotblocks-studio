@@ -56,13 +56,26 @@ test('the pitch blocks inside the tool block are the rows, highest at the top, e
   ]);
 });
 
-test('the palette scanner has the rows sol down to do, then a kick drum that Play hits', async () => {
+// The blocks in the mouth of the palette's scanner, as the tools service lists them.
+function paletteSetup() {
   const blocks = contents.templates?.[0]?.block.inside?.do ?? [];
-  const setup = blocks.map(({ name, slots }, index) => ({
+  return blocks.map(({ name, slots }, index) => ({
     id: `b${String(index)}`,
     block: { name, slots },
   }));
-  const record = await showScanner(undefined, undefined, setup);
+}
+
+test('with drums off, a drum block in the tool block gives no row, and the pitches still do', async () => {
+  await showScanner(undefined, undefined, paletteSetup(), false);
+
+  const firstCells = cellNames().filter((name) => name.includes('column 1,'));
+  expect(firstCells).toEqual(
+    ['sol 4', 'fa 4', 'mi 4', 're 4', 'do 4'].map((row) => `${row}, column 1, off`),
+  );
+});
+
+test('the palette scanner has the rows sol down to do, then a kick drum that Play hits', async () => {
+  const record = await showScanner(undefined, undefined, paletteSetup());
 
   const names = [0, 1, 2, 3, 4, 5].map((row) => cellNames()[row * 16]);
   expect(names).toEqual(
