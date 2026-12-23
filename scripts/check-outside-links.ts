@@ -23,9 +23,9 @@ const ALLOWED_STARTS = [
 
 /** Every outside address in a built file that is not on the allow list, or the server address the app is built with. */
 export function findOutsideLinks(fileText: string, serverAddress?: string): string[] {
-  // An empty address is no address: every link starts with it, so it would let all of them through.
-  const hasServer = serverAddress !== undefined && serverAddress !== '';
-  const allowed = hasServer ? [...ALLOWED_STARTS, serverAddress] : ALLOWED_STARTS;
+  // The page's policy names only the origin, like https://server.example, so that is what is allowed.
+  const hasServer = serverAddress !== undefined && URL.canParse(serverAddress);
+  const allowed = hasServer ? [...ALLOWED_STARTS, new URL(serverAddress).origin] : ALLOWED_STARTS;
   const links = fileText.match(LINK) ?? [];
   return links.filter(
     (link) => !THIS_COMPUTER.test(link) && !allowed.some((start) => link.startsWith(start)),
@@ -38,7 +38,7 @@ function listTextFiles(folder: string): string[] {
 }
 
 // Run after the build: `node scripts/check-outside-links.ts apps/studio/dist`.
-// The app's build passes `--env-file-if-exists=.env.local`, so a server address set there is allowed.
+// The app's build passes `--env-file-if-exists=.env.local`, so a server address set there, or by the shell, is allowed.
 function checkFolder(folder: string): void {
   for (const path of listTextFiles(folder)) {
     const fileText = readFileSync(path, 'utf8');

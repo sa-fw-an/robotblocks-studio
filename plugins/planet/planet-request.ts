@@ -12,6 +12,8 @@ const PROBLEMS: Readonly<Record<number, string>> = {
   404: 'notFound',
   413: 'tooBig',
   429: 'tooMany',
+  503: 'tooMany',
+  507: 'full',
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */
@@ -30,8 +32,8 @@ const OFF_PROBLEMS: Readonly<Record<OffReason, string>> = {
   featureOff: 'problems.off',
 };
 
-/** True for a problem that only changing the server in Settings can fix. */
-export function isFixedInSettings(problem: string): boolean {
+/** True when the app has no server, or one without Planet: trying again would not help. */
+export function isWithoutPlanet(problem: string): boolean {
   return problem === OFF_PROBLEMS.noAddress || problem === OFF_PROBLEMS.featureOff;
 }
 
@@ -57,7 +59,7 @@ function problemOf(status: number): string {
   return `problems.${PROBLEMS[status] ?? 'other'}`;
 }
 
-/** Fetches one Planet route at the address set now, as a raw answer for pictures and zip files. Never throws. */
+/** Fetches one Planet route as a raw answer for pictures and zip files. Never throws. */
 export async function fetchPlanet(
   server: ServerCheckService,
   call: PlanetCall,

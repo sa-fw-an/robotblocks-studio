@@ -1,12 +1,9 @@
-import { execFile } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { promisify } from 'node:util';
+import { statusOf } from './http-error.ts';
+import { runGit } from './run-git.ts';
 
-const runFile = promisify(execFile);
-// A zip of a whole project, pictures and all, fits well inside this.
-const MOST_OUTPUT_BYTES = 100_000_000;
 // Commits made here say who made them, the same each time, so git never asks.
 const AUTHOR = {
   GIT_AUTHOR_NAME: 'Planet',
@@ -21,26 +18,19 @@ export async function git(
   args: string[],
   env: NodeJS.ProcessEnv = {},
 ): Promise<string> {
-  const { stdout } = await runFile('git', [`--git-dir=${gitDir}`, ...args], {
-    env: { ...process.env, ...AUTHOR, ...env },
-    maxBuffer: MOST_OUTPUT_BYTES,
-  });
-  return stdout.replace(/\n$/, '');
+  const printed = await runGit([`--git-dir=${gitDir}`, ...args], { ...AUTHOR, ...env });
+  return printed.toString().replace(/\n$/, '');
 }
 
 /** Runs git and gives back what it printed as bytes, for files that are not text, like pictures and zips. */
-export async function gitBytes(gitDir: string, args: string[]): Promise<Buffer> {
-  const { stdout } = await runFile('git', [`--git-dir=${gitDir}`, ...args], {
-    encoding: 'buffer',
-    maxBuffer: MOST_OUTPUT_BYTES,
-  });
-  return stdout;
+export function gitBytes(gitDir: string, args: string[]): Promise<Buffer> {
+  return runGit([`--git-dir=${gitDir}`, ...args]);
 }
 
 /** The commit sha a branch points at, or undefined when it has no commits yet. */
 export async function branchSha(gitDir: string, branch: string): Promise<string | undefined> {
   const sha = await git(gitDir, ['rev-parse', '--verify', '--quiet', `refs/heads/${branch}`]).catch(
-    () => '',
+    emptyUnlessBusy,
   );
   return sha === '' ? undefined : sha;
 }
@@ -76,4 +66,11 @@ export async function commitFile(
   } finally {
     rmSync(workFolder, { recursive: true, force: true });
   }
+}
+
+/** For a git call that fails when what it asks for is not there: gives ''. A busy server says nothing about
+ * that, so its error goes on, and a project never seems gone while git is only waiting. */
+export function emptyUnlessBusy(error: unknown): string {
+  if (statusOf(error) === 503) throw error;
+  return '';
 }

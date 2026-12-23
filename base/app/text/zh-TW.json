@@ -212,7 +212,6 @@
       "sections": {
         "general": "一般",
         "look": "外觀和大小",
-        "online": "線上",
         "plugins": "積木和工具"
       },
       "reset": "恢復成預設值",
@@ -265,19 +264,6 @@
       "whatYouMake": {
         "label": "你要做什麼",
         "help": "哪些積木和工具排在最前面。改了它，下面的外掛也會跟著變。"
-      },
-      "server": {
-        "label": "伺服器位址",
-        "help": "你電腦上的伺服器可以加入「提問」和「星球」。留空就可以自己做。",
-        "example": "http://localhost:8787",
-        "off": "你正在獨自工作。",
-        "connecting": "連線中…",
-        "lost": "連線中斷了，正在重試。請確認伺服器正在執行。",
-        "connected": "已連線：這個伺服器提供 {features}。",
-        "offersNothing": "已連線，但這個伺服器還沒有提供任何東西。",
-        "badAddress": "這不是網址。網址是以 http:// 或 https:// 開頭的。",
-        "turnOn": "開啟 {plugins}",
-        "allOn": "它提供的功能都已經開啟"
       },
       "install": "安裝 App",
       "installHelp": "把 RobotBlocks Studio 裝到這台裝置上，它會像 App 一樣開啟，沒有網路也能用。"

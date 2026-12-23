@@ -11,7 +11,6 @@
     "back": "Layihəmə qayıt",
     "tutorial": "Necə işləyir",
     "search": "Layihələri və adamları axtar",
-    "openSettings": "Ayarları aç",
     "tryAgain": "Yenidən cəhd et"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Layihəmi izlə…",
     "openHere": "İndi aç",
     "shown": "Planetdə",
-    "hidden": "Yalnız sən",
+    "hidden": "Gizlədilib",
     "waiting": "Onlayn olmağı gözləyir",
     "open": "Aç",
     "search": "Layihələrimdə tap",
@@ -113,6 +112,7 @@
     "waitingNote": "Burada saxlananlardan {count} ədədi sinxronlaşmanı gözləyir. Daha {room} ədədi gözləyə bilər.",
     "share": "Planetdə paylaş…",
     "hide": "Planetdən gizlət",
+    "hideNote": "Gizli olsa belə, keçidi olan hər kəs onu aça bilər.",
     "branch": "Budaq yarat…",
     "duplicate": "Nüsxəsini yarat",
     "offer": "Dəyişikliklərimi təklif et…",
@@ -123,11 +123,13 @@
     "title": "Sənə təklif olunan dəyişikliklər",
     "none": "Hələ heç kim dəyişiklik təklif etməyib.",
     "by": "{maker} göndərib, {when}",
-    "open": "Aç"
+    "open": "Aç",
+    "close": "Rədd et",
+    "fromRemix": "Remiksdən dəyişikliklər"
   },
   "trackDialog": {
     "title": "Layihəmi izlə",
-    "intro": "Planet bunu ilk an kimi yalnız sənin üçün saxlayır. Sonra daha çox an yadda saxla, istənilən birinə geri qayıt və hazır olanda paylaş.",
+    "intro": "Planet bunu ilk an kimi saxlayır. Paylaşana qədər gizli qalır, amma keçidi olan hər kəs onu aça bilər. Sonra daha çox an yadda saxla, istənilən birinə geri qayıt və hazır olanda paylaş.",
     "name": "Ad",
     "description": "Bu nədir?",
     "keyNote": "Sonradan onu yalnız bu brauzer dəyişə bilər. Bu saytın məlumatları silinsə və ya başqa brauzerdən istifadə etsən, heç kim dəyişə bilməz.",
@@ -223,7 +225,7 @@
     "tracked": "İzləmə başladı. Yadda saxladığın hər an saxlanılır.",
     "trackWaiting": "Sən oflaynsan. İzləmə onlayn olanda başlayacaq.",
     "shared": "Planetdə paylaşıldı.",
-    "hidden": "Gizlədildi. Onu yalnız sən tapa bilərsən.",
+    "hidden": "Gizlədildi. Keçidi olan hər kəs onu yenə aça bilər.",
     "reported": "Şikayət edildi. Təşəkkür edirik.",
     "downloaded": "Endirildi.",
     "momentSaved": "An yadda saxlanıldı. O, Zamanda səyahət bölməsindədir.",
@@ -232,12 +234,14 @@
     "wentBack": "Həmin ana geri qayıdıldı. Geri al dəyişikliklərini qaytarır.",
     "cleared": "Dəyişikliklərin geri alındı. Geri al onları qaytarır.",
     "branched": "Budaq yaradıldı.",
-    "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər."
+    "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər.",
+    "offerClosed": "Təklif rədd edildi."
   },
   "problems": {
-    "off": "Bu server Planetsiz işləyir. Ayarlarda başqasını seç.",
+    "off": "Bu server Planetsiz işləyir.",
     "noAnswer": "Planet cavab vermir. Bir azdan yenə yoxla.",
     "tooMany": "Eyni anda çox sorğu var. Bir az gözlə, sonra yenə yoxla.",
+    "full": "Planet doludur. Hələlik ona yeni heç nə sığmır.",
     "wrongKey": "Bu brauzer həmin layihəni dəyişə bilməz.",
     "notFound": "Həmin layihə artıq Planetdə yoxdur.",
     "badInput": "Planet bundan istifadə edə bilmədi. Sözləri yoxla və yenə cəhd et.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "Artıq 5 yadda saxlama sinxronlaşmanı gözləyir. Əvvəlcə onları göndərmək üçün onlayn ol.",
     "stillWaiting": "Bu layihə əvvəlcə onlayn olmağı gözləyir.",
     "other": "Serverdə nəsə səhv getdi. Yenə yoxla.",
-    "notConnected": "Planetə server lazımdır. Ünvanını Ayarlarda əlavə et."
+    "notConnected": "Planetə server lazımdır."
   },
   "link": {
     "pressPlay": "Bu layihəni eşitmək üçün Səsləndir düyməsinə bas.",
     "play": "Səsləndir",
-    "notConnected": "Bu keçid Planetdəki layihəni açır, amma Planet qoşulmayıb. Ayarlarda server əlavə et, sonra keçidi yenidən aç."
+    "notConnected": "Bu keçid Planetdəki layihəni açır, amma Planet qoşulmayıb."
   }
 }

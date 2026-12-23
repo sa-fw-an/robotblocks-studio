@@ -2,17 +2,34 @@ import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import express from 'express';
 import type { NextFunction, Request, RequestHandler, Response, Router } from 'express';
+import { guardBodies } from './body-guard.ts';
 import type { Config } from './config.ts';
 import { corsHeaders, mayChange } from './cors.ts';
-import { NOT_FOUND, readJsonBody, statusOfError, writeJson } from './json.ts';
+import { NOT_FOUND, statusOfError, writeJson } from './json.ts';
 import type { Reply } from './json.ts';
+import { limitOpenCalls } from './open-calls.ts';
+import { MANY_PARTS, readJson } from './read-body.ts';
 import { findHandler } from './routes.ts';
 import type { Feature, Handler, RouteRequest, RouterFeature, Routes } from './routes.ts';
 import { makeEventsRoute } from './routes/events.ts';
 import { makeHealthRoutes } from './routes/health.ts';
 
-const BAD_JSON: Reply = { status: 400, body: { error: 'bad-json' } };
-const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
+// A caller that sends slowly on purpose holds a connection open for nothing. Node's own limits are 60
+// seconds for the headers and 300 for the body; the biggest body fits in these on a slow line.
+const SLOWEST_HEADERS_MS = 20_000;
+const SLOWEST_BODY_MS = 120_000;
+// Each connection takes memory. Enough for a few schools, with live rooms open in every tab.
+const MOST_CONNECTIONS = 3_000;
+// Projects and prompts are small. Planet and rooms, which take whole saves and files, have limits of their own.
+const BODY_SIZE = { mostBytes: 5_000_000, mostParts: MANY_PARTS };
+// Why a body was not read, by the status its error carries.
+const BODY_REPLIES: readonly Reply[] = [
+  { status: 400, body: { error: 'bad-json' } },
+  { status: 408, body: { error: 'too-slow' } },
+  { status: 413, body: { error: 'too-big' } },
+  { status: 415, body: { error: 'packed' } },
+  { status: 503, body: { error: 'busy' } },
+];
 const FORBIDDEN: Reply = { status: 403, body: { error: 'forbidden' } };
 const SERVER_ERROR: Reply = { status: 500, body: { error: 'server-error' } };
 
@@ -73,12 +90,11 @@ async function answerRoute(
   trustsProxy: boolean,
 ): Promise<Reply> {
   const hungUp = hangUpSignal(response);
-  const body = await readJsonBody(request);
-  if (body.kind === 'bad-json') return BAD_JSON;
-  if (body.kind === 'too-big') return TOO_BIG;
+  // A GET has no body to read, whatever it says.
+  const body = request.method === 'GET' ? undefined : await readJson(request, BODY_SIZE);
   return runHandler(handler, {
     url: new URL(request.url ?? '/', 'http://localhost'),
-    body: body.kind === 'json' ? body.value : undefined,
+    body,
     callerAddress: callerAddressOf(request, trustsProxy),
     hungUp,
   });
@@ -86,8 +102,8 @@ async function answerRoute(
 
 function sendReply(request: IncomingMessage, response: ServerResponse, reply: Reply): void {
   writeJson(response, reply, {});
-  // The rest of a too-big body is never read: hang up once the answer is sent.
-  if (reply === TOO_BIG) {
+  // The rest of a refused body is never read: hang up once the answer is sent.
+  if (BODY_REPLIES.includes(reply)) {
     response.on('finish', () => {
       request.destroy();
     });
@@ -97,6 +113,12 @@ function sendReply(request: IncomingMessage, response: ServerResponse, reply: Re
 // Every call gets the CORS headers. The browser asks first before some calls from another page: they are the answer.
 function checkCaller(allowedOrigins: readonly string[]): RequestHandler {
   return (request, response, next) => {
+    // Strangers' files are only data: no browser may guess another type for them, or run or frame them.
+    response.setHeader('x-content-type-options', 'nosniff');
+    response.setHeader(
+      'content-security-policy',
+      "default-src 'none'; frame-ancestors 'none'; sandbox",
+    );
     for (const [name, value] of Object.entries(
       corsHeaders(request.headers.origin, allowedOrigins),
     )) {
@@ -119,7 +141,8 @@ function checkCaller(allowedOrigins: readonly string[]): RequestHandler {
 /** Answers the routes of the features that give plain routes, like health and ai. Any other path goes on. */
 function answerOwnRoutes(routes: Routes, trustsProxy: boolean): RequestHandler {
   return (request, response, next) => {
-    const path = new URL(request.originalUrl, 'http://localhost').pathname;
+    // No address in it, or none that can be read, like `//`: no route has that path.
+    const path = URL.parse(request.originalUrl, 'http://localhost')?.pathname ?? '';
     const handler = findHandler(routes, request.method, path);
     if (handler === undefined) {
       next();
@@ -132,11 +155,11 @@ function answerOwnRoutes(routes: Routes, trustsProxy: boolean): RequestHandler {
   };
 }
 
-// Express's JSON reader marks a broken or too-big body with its status.
+// The reader of bodies marks one it can't take with its status.
 function replyForError(error: unknown): Reply {
   const status = statusOfError(error);
-  if (status === BAD_JSON.status) return BAD_JSON;
-  if (status === TOO_BIG.status) return TOO_BIG;
+  const bodyReply = BODY_REPLIES.find((reply) => reply.status === status);
+  if (bodyReply !== undefined) return bodyReply;
   process.stderr.write(`${String(error)}\n`);
   return SERVER_ERROR;
 }
@@ -165,6 +188,8 @@ export function makeServer(config: Config, features: readonly (Feature | RouterF
   // Behind a trusted proxy, Express reads the caller's address the same way callerAddressOf does.
   app.set('trust proxy', config.trustsProxy ? 1 : false);
   app.use(checkCaller(config.allowedOrigins));
+  app.use(limitOpenCalls());
+  app.use(guardBodies());
   app.get('/events', makeEventsRoute(featuresOn));
   app.use(answerOwnRoutes(routes, config.trustsProxy));
   for (const { path, router } of routers) app.use(path, router);
@@ -172,5 +197,8 @@ export function makeServer(config: Config, features: readonly (Feature | RouterF
     sendReply(request, response, NOT_FOUND);
   });
   app.use(answerAfterError);
-  return createServer(app);
+  const timeLimits = { headersTimeout: SLOWEST_HEADERS_MS, requestTimeout: SLOWEST_BODY_MS };
+  const server = createServer(timeLimits, app);
+  server.maxConnections = MOST_CONNECTIONS;
+  return server;
 }

@@ -10,16 +10,21 @@ const OPENAI: AiConfig = {
   style: 'openai',
   tokensField: 'max_tokens',
   reasoningEffort: undefined,
-  backupModel: undefined,
+  backup: undefined,
 };
+// Made new for each test, since a first model that fails rests for a while.
+function withBackup(): AiConfig {
+  const place = { baseUrl: 'https://spare.test/v1', apiKey: 'spare-key' };
+  return { ...OPENAI, backup: { ...OPENAI, ...place, model: 'spare' } };
+}
 const ANTHROPIC: AiConfig = { ...OPENAI, style: 'anthropic' };
 const REQUEST: ModelRequest = {
   system: 'Be kind.',
   messages: [{ role: 'user', text: 'Hello' }],
   maxTokens: 100,
 };
-// The caller waits for the answer: a signal that never aborts.
-const CALLER_STAYS = new AbortController().signal;
+// The caller waits for the answer, and nothing is used up yet.
+const CALLER_STAYS = { hungUp: new AbortController().signal, takeCall: () => true };
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -158,15 +163,15 @@ test('the openai style sends reasoning_effort only when it is set', async () => 
   });
 });
 
-test('the openai style sends no answer limit to a model that thinks, so thinking cannot use it up', async () => {
+test('a model that thinks gets a bigger answer limit, so thinking cannot use it up, but never none', async () => {
   const fetchFake = providerAnswers({ choices: [{ message: { content: 'Hi' } }] });
 
   await askModel({ ...OPENAI, reasoningEffort: 'medium' }, REQUEST, CALLER_STAYS);
 
-  expect(sentCall(fetchFake).body).not.toHaveProperty('max_tokens');
+  expect(sentCall(fetchFake).body).toMatchObject({ max_tokens: 3000 });
 });
 
-test('a busy model hands the same question to the backup model, on the same provider', async () => {
+test('a busy model hands the same question to the backup model', async () => {
   const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>((_url, init) => {
     const body = typeof init.body === 'string' ? init.body : '';
     const isFirst = body.includes('"model":"small"');
@@ -178,10 +183,87 @@ test('a busy model hands the same question to the backup model, on the same prov
   });
   vi.stubGlobal('fetch', fetchFake);
 
-  const answer = await askModel({ ...OPENAI, backupModel: 'spare' }, REQUEST, CALLER_STAYS);
+  const answer = await askModel(withBackup(), REQUEST, CALLER_STAYS);
 
   expect(answer).toEqual({ text: 'From the backup' });
   expect(fetchFake).toHaveBeenCalledTimes(2);
+});
+
+// Stands in for two providers: the first answers with this status, the backup always answers.
+function firstAnswers(status: number, headers: Record<string, string> = {}) {
+  const fetchFake = vi.fn<(url: string, init: RequestInit) => Promise<Response>>((url) =>
+    Promise.resolve(
+      url.startsWith('https://provider.test')
+        ? Response.json({}, { status, headers })
+        : Response.json({ choices: [{ message: { content: 'From the backup' } }] }),
+    ),
+  );
+  vi.stubGlobal('fetch', fetchFake);
+  return fetchFake;
+}
+
+test("the backup's address gets only the backup's key, never the first provider's", async () => {
+  const fetchFake = firstAnswers(429);
+
+  await askModel(withBackup(), REQUEST, CALLER_STAYS);
+
+  const [url, init] = fetchFake.mock.calls[1] ?? ['', {}];
+  expect(url).toBe('https://spare.test/v1/chat/completions');
+  expect(init.headers).toMatchObject({ authorization: 'Bearer spare-key' });
+  expect(JSON.stringify(init)).not.toContain('secret-key');
+});
+
+test('a used-up first provider rests: the next question goes straight to the backup', async () => {
+  // Even a short wait it asks for is not waited out when a backup can answer now.
+  const fetchFake = firstAnswers(429, { 'retry-after': '30' });
+  const config = withBackup();
+
+  expect(await askModel(config, REQUEST, CALLER_STAYS)).toEqual({ text: 'From the backup' });
+  expect(await askModel(config, REQUEST, CALLER_STAYS)).toEqual({ text: 'From the backup' });
+
+  const hosts = fetchFake.mock.calls.map(([url]) => new URL(url).host);
+  expect(hosts).toEqual(['provider.test', 'spare.test', 'spare.test']);
+});
+
+test('after its rest the first provider is asked again, and rests longer when it still cannot answer', async () => {
+  vi.useFakeTimers();
+  const fetchFake = firstAnswers(402);
+  const config = withBackup();
+  const askedAfter = async (ms: number) => {
+    vi.advanceTimersByTime(ms);
+    fetchFake.mockClear();
+    await askModel(config, REQUEST, CALLER_STAYS);
+    return fetchFake.mock.calls.map(([url]) => new URL(url).host)[0];
+  };
+
+  expect(await askedAfter(0)).toBe('provider.test');
+  expect(await askedAfter(59_000)).toBe('spare.test');
+  expect(await askedAfter(1_000)).toBe('provider.test');
+  expect(await askedAfter(60_000)).toBe('spare.test');
+  expect(await askedAfter(60_000)).toBe('provider.test');
+  vi.useRealTimers();
+});
+
+test('when the backup is busy too, a resting first provider is still asked', async () => {
+  const fetchFake = firstAnswers(429);
+  const config = withBackup();
+  await askModel(config, REQUEST, CALLER_STAYS);
+
+  fetchFake.mockImplementation((url) =>
+    Promise.resolve(
+      url.startsWith('https://spare.test')
+        ? Response.json({}, { status: 503 })
+        : Response.json({ choices: [{ message: { content: 'From the first' } }] }),
+    ),
+  );
+
+  expect(await askModel(config, REQUEST, CALLER_STAYS)).toEqual({ text: 'From the first' });
+});
+
+test('a wrong key is not hidden by the backup, so whoever runs the server hears of it', async () => {
+  firstAnswers(401);
+
+  expect(await askModel(withBackup(), REQUEST, CALLER_STAYS)).toMatchObject({ problem: 'bad-key' });
 });
 
 test('with no backup model, a busy model stays busy', async () => {
@@ -273,7 +355,7 @@ test('a first model that stays silent for 45 seconds is given up on, and the bac
   });
   vi.stubGlobal('fetch', fetchFake);
 
-  const answer = askModel({ ...OPENAI, backupModel: 'spare' }, REQUEST, CALLER_STAYS);
+  const answer = askModel(withBackup(), REQUEST, CALLER_STAYS);
   await vi.advanceTimersByTimeAsync(45_000);
 
   expect(await answer).toEqual({ text: 'Hi' });

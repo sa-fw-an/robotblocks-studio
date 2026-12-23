@@ -5,6 +5,7 @@ import type { AddressInfo } from 'node:net';
 import express from 'express';
 import { afterEach, expect, test } from 'vitest';
 import { readConfig } from '../config.ts';
+import { jsonBody } from '../read-body.ts';
 import type { Feature, RouterFeature } from '../routes.ts';
 import { makeServer } from '../start-server.ts';
 
@@ -62,6 +63,22 @@ function hangUpMidBody(port: number): Promise<void> {
     });
   });
 }
+
+test('an address that is only slashes is not found, like any other wrong one', async () => {
+  const { port } = await startOnFreePort({}, []);
+
+  // fetch would tidy the address up first.
+  const status = await new Promise((resolve, reject) => {
+    sendRequest({ port, host: '127.0.0.1', path: '//' }, (response) => {
+      response.resume();
+      resolve(response.statusCode);
+    })
+      .on('error', reject)
+      .end();
+  });
+
+  expect(status).toBe(404);
+});
 
 test('GET /health says the server is up, with no features when none is on', async () => {
   const { address } = await startOnFreePort({}, [ECHO]);
@@ -189,7 +206,7 @@ test('a body too big for the limit of a router feature gets 413', async () => {
   const small: RouterFeature = {
     name: 'small',
     path: '/small',
-    makeRouter: () => express.Router().use(express.json({ limit: 10 })),
+    makeRouter: () => express.Router().use(jsonBody({ mostBytes: 10 })),
   };
   const { address } = await startOnFreePort({}, [small]);
 
@@ -258,4 +275,21 @@ test('a caller cannot fake its address by writing its own X-Forwarded-For before
   });
 
   expect(await response.json()).toBe('203.0.113.7');
+});
+
+test('every answer tells the browser to take it as data, never as a page', async () => {
+  const { address } = await startOnFreePort({}, []);
+
+  const { headers } = await fetch(`${address}/no-such-route`);
+
+  expect(headers.get('x-content-type-options')).toBe('nosniff');
+  expect(headers.get('content-security-policy')).toContain("default-src 'none'");
+});
+
+test('a caller that sends slowly, and too many callers at once, are cut off', () => {
+  const server = makeServer(readConfig({}), []);
+
+  expect(server.headersTimeout).toBe(20_000);
+  expect(server.requestTimeout).toBe(120_000);
+  expect(server.maxConnections).toBe(3_000);
 });

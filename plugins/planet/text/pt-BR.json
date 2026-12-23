@@ -11,7 +11,6 @@
     "back": "Voltar para o meu projeto",
     "tutorial": "Como funciona",
     "search": "Buscar projetos e pessoas",
-    "openSettings": "Abrir Configurações",
     "tryAgain": "Tentar de novo"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Acompanhar meu projeto…",
     "openHere": "Aberto agora",
     "shown": "No Planeta",
-    "hidden": "Só você",
+    "hidden": "Escondido",
     "waiting": "Esperando para ir para a internet",
     "open": "Abrir",
     "search": "Procurar nos meus projetos",
@@ -113,6 +112,7 @@
     "waitingNote": "Salvos aqui esperando para sincronizar: {count}. Cabem mais {room}.",
     "share": "Compartilhar no Planeta…",
     "hide": "Esconder do Planeta",
+    "hideNote": "Mesmo escondido, quem tem o link pode abrir.",
     "branch": "Criar um ramo…",
     "duplicate": "Duplicar",
     "offer": "Oferecer minhas mudanças…",
@@ -123,11 +123,13 @@
     "title": "Mudanças oferecidas a você",
     "none": "Ninguém ofereceu mudanças ainda.",
     "by": "De {maker}, {when}",
-    "open": "Abrir"
+    "open": "Abrir",
+    "close": "Recusar",
+    "fromRemix": "Mudanças de um remix"
   },
   "trackDialog": {
     "title": "Acompanhar meu projeto",
-    "intro": "O Planeta guarda isto como o primeiro momento, só para você. Salve mais momentos depois, volte para qualquer um deles e compartilhe quando estiver pronto.",
+    "intro": "O Planeta guarda isto como o primeiro momento. Ele fica escondido até você compartilhar, mas quem tem o link pode abrir. Salve mais momentos depois, volte para qualquer um deles e compartilhe quando estiver pronto.",
     "name": "Nome",
     "description": "O que é?",
     "keyNote": "Só este navegador pode mudar isso depois. Se os dados deste site forem apagados, ou se você usar outro navegador, ninguém mais pode.",
@@ -223,7 +225,7 @@
     "tracked": "Acompanhamento iniciado. Cada momento que você salva fica guardado.",
     "trackWaiting": "Você está sem internet. O acompanhamento começa quando a internet voltar.",
     "shared": "Compartilhado no Planeta.",
-    "hidden": "Escondido. Só você consegue encontrar.",
+    "hidden": "Escondido. Quem tem o link ainda pode abrir.",
     "reported": "Denunciado. Obrigado.",
     "downloaded": "Baixado.",
     "momentSaved": "Momento salvo. Ele está na Viagem no tempo.",
@@ -232,12 +234,14 @@
     "wentBack": "Voltou para aquele momento. Desfazer traz as suas mudanças de volta.",
     "cleared": "As suas mudanças foram desfeitas. Desfazer traz elas de volta.",
     "branched": "Ramo criado.",
-    "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar."
+    "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar.",
+    "offerClosed": "Oferta recusada."
   },
   "problems": {
-    "off": "Este servidor funciona sem o Planeta. Escolha outro nas Configurações.",
+    "off": "Este servidor funciona sem o Planeta.",
     "noAnswer": "O Planeta não responde. Tente de novo daqui a pouco.",
     "tooMany": "Muitos pedidos de uma vez. Espere um pouco e tente de novo.",
+    "full": "O Planet está cheio. Por enquanto, nada novo cabe nele.",
     "wrongKey": "Este navegador não pode mudar esse projeto.",
     "notFound": "Esse projeto não está mais no Planeta.",
     "badInput": "O Planeta não conseguiu usar isso. Confira as palavras e tente de novo.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "Já tem 5 salvamentos esperando para sincronizar. Conecte-se à internet para enviá-los primeiro.",
     "stillWaiting": "Este projeto está esperando para ir para a internet primeiro.",
     "other": "Algo deu errado no servidor. Tente de novo.",
-    "notConnected": "O Planeta precisa de um servidor. Adicione o endereço dele nas Configurações."
+    "notConnected": "O Planeta precisa de um servidor."
   },
   "link": {
     "pressPlay": "Toque em Executar para ouvir este projeto.",
     "play": "Executar",
-    "notConnected": "Este link abre um projeto do Planeta, mas o Planeta não está conectado. Adicione um servidor nas Configurações e abra o link de novo."
+    "notConnected": "Este link abre um projeto do Planeta, mas o Planeta não está conectado."
   }
 }

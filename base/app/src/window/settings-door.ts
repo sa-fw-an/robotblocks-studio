@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { PluginGroup } from '@rbs/plugin-api';
 import type { ToolStore } from '../tools/tool-store';
-import { ONLINE_SECTION } from './setting-sections';
+import { GENERAL_SECTION } from './setting-sections';
 
 /** Where Settings opens: a section, and on the Plugins page, the group of plugins to scroll to. */
 export type SettingsPlace = { section: string; group?: PluginGroup };
@@ -12,7 +12,7 @@ export function useSettingsDoor(store: ToolStore) {
   useEffect(
     () =>
       store.listenForSettings(() => {
-        setPlace({ section: ONLINE_SECTION });
+        setPlace({ section: GENERAL_SECTION });
       }),
     [store],
   );

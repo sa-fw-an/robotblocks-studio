@@ -3,6 +3,8 @@ import { getGitHost } from '../lib/choose-git-host.ts';
 import type { GitHost } from '../lib/git-host.ts';
 import { getRepoName } from '../lib/get-repo-name.ts';
 import { getRepoJson } from '../lib/repo-file.ts';
+import { inTurn } from '../lib/turns.ts';
+import { checkOffer } from './offer-limits.ts';
 
 // A fork's metaData.json says where it came from, like https://github.com/org/my-song.
 async function findBaseRepo(host: GitHost, forkRepo: string): Promise<string> {
@@ -21,29 +23,35 @@ async function makeBranchFromMain(host: GitHost, baseRepo: string): Promise<stri
   return newBranch;
 }
 
+/** What an offer's text says before the name of the fork it comes from. */
+export const OFFER_FROM = 'Automated PR to update projectData.json from fork ';
+
+/** A fork's changed save, and the caller group of who sends it. */
+type ForkOffer = { forkRepo: string; updatedProjectData: string; caller: string };
+
 /** Opens a pull request on the project a fork came from, which puts the fork's new save in its projectData.json. */
-export async function createPRFromFork({
-  forkRepo,
-  updatedProjectData,
-}: {
-  forkRepo: string;
-  updatedProjectData: unknown;
-}) {
+export async function createPRFromFork({ forkRepo, updatedProjectData, caller }: ForkOffer) {
   const host = getGitHost();
   const baseRepo = await findBaseRepo(host, forkRepo);
-  const newBranch = await makeBranchFromMain(host, baseRepo);
-  const baseFile = await host.getFile(baseRepo, 'projectData.json', newBranch);
-  await host.putFile(baseRepo, {
-    path: 'projectData.json',
-    message: 'Update projectData.json from fork',
-    base64: Buffer.from(JSON.stringify(updatedProjectData)).toString('base64'),
-    branch: newBranch,
-    sha: baseFile.sha,
-  });
-  return host.createPull(baseRepo, {
-    title: 'Update projectData.json from fork',
-    head: newBranch,
-    base: 'main',
-    body: `Automated PR to update projectData.json from fork ${forkRepo}`,
+  const save = Buffer.from(JSON.stringify(updatedProjectData));
+  // One at a time per project, so offers sent together can't slip past the limits.
+  return inTurn(`offers to ${baseRepo}`, async () => {
+    checkOffer({ baseRepo, caller, bytes: save.length }, await host.listOpenPulls(baseRepo));
+    const newBranch = await makeBranchFromMain(host, baseRepo);
+    const sha = await host.getFileSha(baseRepo, 'projectData.json', newBranch);
+    await host.putFile(baseRepo, {
+      path: 'projectData.json',
+      message: 'Update projectData.json from fork',
+      base64: save.toString('base64'),
+      branch: newBranch,
+      sha,
+    });
+    return host.createPull(baseRepo, {
+      title: 'Update projectData.json from fork',
+      head: newBranch,
+      base: 'main',
+      body: `${OFFER_FROM}${forkRepo}`,
+      bytes: save.length,
+    });
   });
 }

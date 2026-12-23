@@ -1,6 +1,7 @@
 import { fieldOf } from '../json.ts';
 import type { ModelTurn } from './reflect-types.ts';
 import { ENGAGEMENTS } from './reflect-types.ts';
+import { withoutLinks } from './take-links.ts';
 
 // Long enough for any question a learner will read, short enough to catch a model that started lecturing.
 const MOST_TURN_CHARACTERS = 200;
@@ -106,5 +107,5 @@ export function readModelTurn(reply: string): ModelTurn | undefined {
   const flags = readFlags(raw);
   if (typeof text !== 'string' || text.trim() === '') return undefined;
   if (engagement === undefined || flags === undefined) return undefined;
-  return { text: text.trim(), engagement, ...flags };
+  return { text: withoutLinks(text), engagement, ...flags };
 }

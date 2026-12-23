@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test';
 import type { Browser, Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { paletteBlock } from './palette-page';
-import { setServerAddress } from './settings-page';
-import { workspace, workspaceBlocks } from './workspace-page';
+import { setServerAddress } from './server-page';
+import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 
 // The server Playwright starts beside the app, with live rooms on.
 const ROOMS_SERVER = 'http://localhost:4175';
@@ -15,9 +15,9 @@ function roomTool(page: Page): Locator {
 async function openAppWithRooms(browser: Browser): Promise<Page> {
   const context = await browser.newContext();
   const page = await context.newPage();
+  await setServerAddress(page, ROOMS_SERVER);
   await openApp(page);
   await pickPreset(page, 'Studio');
-  await setServerAddress(page, ROOMS_SERVER);
   return page;
 }
 
@@ -25,20 +25,35 @@ async function undo(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
 }
 
-async function makeRoom(page: Page, name: string): Promise<string> {
+type Entry = { whoCanJoin?: string; password?: string };
+
+async function makeRoom(page: Page, name: string, entry: Entry = {}): Promise<string> {
   await page.getByRole('button', { name: 'Live room', exact: true }).click();
   const tool = roomTool(page);
   await tool.getByLabel('Your name').fill(name);
+  const { whoCanJoin, password } = entry;
+  if (whoCanJoin !== undefined) await tool.getByRole('button', { name: whoCanJoin }).click();
+  if (password !== undefined) await tool.getByLabel('New password').fill(password);
   await tool.getByRole('button', { name: 'Make a room' }).click();
   return tool.getByLabel('Link to this room').inputValue();
 }
 
-async function joinRoom(page: Page, link: string, name: string): Promise<void> {
+async function askToJoin(page: Page, link: string, name: string): Promise<void> {
   await page.goto(link);
   const tool = roomTool(page);
   await tool.getByLabel('Your name').fill(name);
   await tool.getByRole('button', { name: 'Join the room' }).click();
-  await expect(tool.getByRole('listitem')).toHaveCount(2);
+}
+
+async function joinRoom(page: Page, link: string, name: string): Promise<void> {
+  await askToJoin(page, link, name);
+  await expect(roomTool(page).getByRole('listitem')).toHaveCount(2);
+}
+
+async function closeTool(page: Page): Promise<void> {
+  await roomTool(page)
+    .getByRole('button', { name: /^Close/ })
+    .click();
 }
 
 test('two people edit one project, each in their own browser', async ({ browser }) => {
@@ -67,4 +82,56 @@ test('a reload goes back to the room', async ({ browser }) => {
   await ana.getByRole('button', { name: 'Live room', exact: true }).click();
 
   await expect(roomTool(ana).getByRole('listitem')).toHaveText([/Ana/]);
+});
+
+test('a room with a password opens only with the right one', async ({ browser }) => {
+  const [ana, ben] = [await openAppWithRooms(browser), await openAppWithRooms(browser)];
+  const entry = { whoCanJoin: 'People with the password', password: 'blue whale' };
+  await askToJoin(ben, await makeRoom(ana, 'Ana', entry), 'Ben');
+  const tool = roomTool(ben);
+
+  await tool.getByLabel('Password').fill('red whale');
+  await ben.keyboard.press('Enter');
+  await expect(tool.getByRole('status')).toContainText('That is not the password');
+  await tool.getByLabel('Password').fill('blue whale');
+  await ben.keyboard.press('Enter');
+
+  await expect(tool.getByRole('listitem')).toHaveCount(2);
+});
+
+test('the host lets someone in from the notification, then removes them', async ({ browser }) => {
+  const [ana, ben] = [await openAppWithRooms(browser), await openAppWithRooms(browser)];
+  const link = await makeRoom(ana, 'Ana', { whoCanJoin: 'People I let in' });
+  await closeTool(ana);
+  await askToJoin(ben, link, 'Ben');
+  await expect(roomTool(ben).getByRole('status')).toContainText('Waiting for the host');
+
+  await ana.getByRole('button', { name: 'Let in' }).click();
+  await expect(roomTool(ben).getByRole('listitem')).toHaveCount(2);
+
+  await ana.getByRole('button', { name: 'Live room', exact: true }).click();
+  await roomTool(ana).getByRole('button', { name: 'Remove: Ben' }).click();
+  await ana.getByRole('alertdialog').getByRole('button', { name: 'Remove' }).click();
+  await expect(roomTool(ben).getByRole('status')).toContainText('took you out');
+});
+
+test("someone's pointer shows with their name, also while they drag a block", async ({
+  browser,
+}) => {
+  const [ana, ben] = [await openAppWithRooms(browser), await openAppWithRooms(browser)];
+  await paletteBlock(ana, 'repeat 4').click();
+  await joinRoom(ben, await makeRoom(ana, 'Ana'), 'Ben');
+  await closeTool(ana);
+  await closeTool(ben);
+
+  await workspace(ana)
+    .getByRole('treeitem')
+    .hover({ position: { x: 15, y: 10 } });
+  await ana.mouse.down();
+  const from = await inWorkspace(ana, { x: 100, y: 300 });
+  await ana.mouse.move(from.x, from.y, { steps: 5 });
+
+  const pointer = ben.locator('.rbs-person-pointer', { hasText: 'Ana' });
+  await expect(pointer).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 100, 300)');
+  await ana.mouse.up();
 });

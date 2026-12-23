@@ -1,9 +1,9 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { IncomingMessage, ServerResponse } from 'node:http';
-import { Socket } from 'node:net';
+import { gzipSync } from 'node:zlib';
 import { expect, test, vi } from 'vitest';
 import { readServerLimits } from '../../rooms/room-limits.ts';
 import { makeAnswers } from '../../rooms/send-answer.ts';
+import { makeResponseFor } from '../fake-response.ts';
 import type { Me } from './room-server.ts';
 import {
   callAs,
@@ -183,8 +183,8 @@ test('one caller may have only so many rooms at once, however slowly they make t
 });
 
 test('big answers wait while too much is still unread, and small ones do not', () => {
-  const { send, sendBig } = makeAnswers(10);
-  const makeResponse = () => new ServerResponse(new IncomingMessage(new Socket()));
+  const { send, sendBig } = makeAnswers({ perCaller: 10, total: 1000 });
+  const makeResponse = () => makeResponseFor('10.0.0.1');
   const reply = () => ({ status: 200, body: 'more than 10 bytes' });
   const unread = makeResponse();
   sendBig(unread, reply);
@@ -192,12 +192,16 @@ test('big answers wait while too much is still unread, and small ones do not', (
   const refused = makeResponse();
   sendBig(refused, reply);
   const small = makeResponse();
+  const other = makeResponseFor('10.0.0.2');
+  sendBig(other, reply);
   send(small, reply);
-  for (const response of [unread, refused, small]) response.emit('close');
+  for (const response of [unread, refused, small, other]) response.emit('close');
   const later = makeResponse();
   sendBig(later, reply);
 
   expect([refused.statusCode, small.statusCode, later.statusCode]).toEqual([503, 200, 200]);
+  // Another caller has a share of their own.
+  expect(other.statusCode).toBe(200);
 });
 
 test('one caller may try only so many room codes in a minute', async () => {
@@ -238,4 +242,24 @@ test('the limits of the whole server have safe defaults', () => {
 
 test('a limit that is not a whole number stops the server from starting', () => {
   expect(() => readServerLimits({ ROOMS_MOST_ROOMS: 'many' })).toThrow('ROOMS_MOST_ROOMS');
+});
+
+test('a packed body is refused, so a small one can never fill the memory', async () => {
+  const address = await startRooms();
+
+  const response = await fetch(address, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'content-encoding': 'gzip' },
+    body: gzipSync(JSON.stringify(ROOM)),
+  });
+
+  expect(response.status).toBe(400);
+});
+
+test('a room with a body of very many parts is refused', async () => {
+  const address = await startRooms();
+
+  const answer = await post(address, { ...ROOM, more: Array.from({ length: 300 }, () => ({})) });
+
+  expect(answer).toEqual(TOO_BIG);
 });

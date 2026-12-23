@@ -19,7 +19,7 @@ Try it at <https://rbs.safwansayeed.in>. Nothing to install, and no account.
 - **Your work stays with you:** projects are kept in your browser. Save points keep older copies, and a deleted project can be restored for 30 days.
 - **For many people:** 27 languages, right to left too, with keyboard control, screen reader support, a high-contrast theme and a phone layout. You can install the app and use it offline.
 
-Three features need the optional server below: **Ask AI**, which gives hints, writes tunes and talks about your project, **Planet**, for sharing projects with their history, and **Live room**, where several people edit one project at the same time. The live app has no server of its own, so they are hidden there until you set the address of a server that offers them in Settings.
+Three features need the optional server below: **Ask AI**, which gives hints, writes tunes and talks about your project, **Planet**, for sharing projects with their history, and **Live room**, where several people edit one project at the same time. Without a server that offers them, they are hidden.
 
 ## Run it on your computer
 
@@ -53,7 +53,13 @@ cp server/.env.example server/.env   # once; fill in what you need
 pnpm server                          # at http://localhost:8787
 ```
 
-Then type that address in **Settings › Online**. More in [server/README.md](server/README.md).
+Then tell the app where it is, in `apps/studio/.env.local`, and start the app again:
+
+```sh
+VITE_RBS_SERVER=http://localhost:8787
+```
+
+More in [server/README.md](server/README.md).
 
 ## Read more
 

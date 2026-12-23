@@ -2,8 +2,8 @@
   "title": "Server-Prüfung",
   "description": "Fragt den gemeinsamen Server, was er anbietet, damit Plugins, die ihn brauchen, sich ausschalten und sagen, warum.",
   "whyOff": {
-    "noAddress": "Es ist kein Server eingestellt. Tippe seine Adresse in den Einstellungen unter Online ein.",
-    "noAnswer": "Der Server antwortet nicht. Prüf, ob er läuft und ob seine Adresse in den Einstellungen stimmt.",
+    "noAddress": "Es ist kein Server eingestellt.",
+    "noAnswer": "Der Server antwortet nicht. Versuch es noch einmal.",
     "featureOff": "Der Server antwortet, aber dieser Teil von ihm ist nicht eingerichtet."
   }
 }

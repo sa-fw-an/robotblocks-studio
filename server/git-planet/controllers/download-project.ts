@@ -3,6 +3,7 @@ import { getGitHost } from '../lib/choose-git-host.ts';
 import { getDb } from '../lib/db.ts';
 import { statusOf } from '../lib/http-error.ts';
 import { logError } from '../lib/log-error.ts';
+import { sendRead } from '../lib/send-read.ts';
 
 /** GET /download/:repoName: the project repo as a zip file, and one more download counted. */
 export async function handleDownloadProject(req: Request, res: Response): Promise<void> {
@@ -18,7 +19,7 @@ export async function handleDownloadProject(req: Request, res: Response): Promis
       .run(repoName);
     res.setHeader('Content-Type', 'application/zip');
     res.setHeader('Content-Disposition', `attachment; filename="${repoName}.zip"`);
-    res.send(zip);
+    sendRead(res, zip);
   } catch (error) {
     logError('handleDownloadProject', error);
     if (statusOf(error) === 404) {

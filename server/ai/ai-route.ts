@@ -1,9 +1,10 @@
 import type { JsonValue, Reply } from '../json.ts';
 import type { Handler } from '../routes.ts';
 import type { AiConfig } from './ai-config.ts';
-import type { CheckLimit } from './ai-limits.ts';
+import type { AiLimit, Asker } from './ai-limits.ts';
 import { askModel } from './ask-model.ts';
 import type { ModelRequest } from './model-types.ts';
+import { isPromptTooLong } from './prompt-text.ts';
 
 /** The answer to a body with a field missing, wrong or too long. */
 export const BAD_REQUEST: Reply = { status: 400, body: { error: 'bad-request' } };
@@ -21,6 +22,7 @@ export type AiTool = {
 };
 
 const BAD_ANSWER: Reply = { status: 502, body: { error: 'bad-answer' } };
+const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
 
 // The model's first answer, then what is wrong with it, so the next answer can fix it.
 function askAgain(request: ModelRequest, text: string, problem: string): ModelRequest {
@@ -36,35 +38,37 @@ function writeProblem(problem: string, detail: string): void {
   process.stderr.write(`ai: ${problem} (${detail})\n`);
 }
 
-/** The model's words, or the 502 reply for why there are none. */
+/** The model's words, or the reply for why there are none. */
 export async function askForText(
   config: AiConfig,
   request: ModelRequest,
-  hungUp: AbortSignal,
+  asker: Asker,
 ): Promise<string | Reply> {
-  const answer = await askModel(config, request, hungUp);
+  if (isPromptTooLong(request)) return TOO_BIG;
+  const answer = await askModel(config, request, asker);
   if ('text' in answer) return answer.text;
   writeProblem(answer.problem, answer.detail);
+  if (answer.problem === 'all-used-today') return limitReply(answer.problem);
   return { status: 502, body: { error: answer.problem } };
 }
 
 /** What a route asks about: the model's settings, the request, the tool, the body it came from, and
- * the signal that aborts when the caller hangs up. */
+ * who asks. */
 type Asking = {
   config: AiConfig;
   request: ModelRequest;
   tool: AiTool;
   body: JsonValue | undefined;
-  hungUp: AbortSignal;
+  asker: Asker;
 };
 
 // Asks the model, and once more if the tool can't use the first answer.
-async function askForReply({ config, request, tool, body, hungUp }: Asking): Promise<Reply> {
-  const first = await askForText(config, request, hungUp);
+async function askForReply({ config, request, tool, body, asker }: Asking): Promise<Reply> {
+  const first = await askForText(config, request, asker);
   if (typeof first !== 'string') return first;
   const reply = tool.toReply(first, body);
   if (!('problem' in reply)) return reply;
-  const second = await askForText(config, askAgain(request, first, reply.problem), hungUp);
+  const second = await askForText(config, askAgain(request, first, reply.problem), asker);
   // When asking again fails, like a busy provider, the first words are still better than none.
   if (typeof second !== 'string') return tool.toReplyAnyway?.(first, body) ?? second;
   const secondReply = tool.toReply(second, body);
@@ -78,15 +82,16 @@ export function limitReply(problem: string): Reply {
   return { status: 429, body: { error: problem } };
 }
 
-/** The route of one AI tool: checks the body before the limits (so junk can't use up asks), asks the
- * model, and asks once more, told what was wrong, when the tool can't use the model's words. */
-export function makeAiRoute(config: AiConfig, checkLimit: CheckLimit, tool: AiTool): Handler {
+/** The route of one AI tool: checks the limits first, so reading a big project costs nothing once they are
+ * used up, asks the model, and asks once more, told what was wrong, when the tool can't use its words. */
+export function makeAiRoute(config: AiConfig, limit: AiLimit, tool: AiTool): Handler {
   return async ({ body, callerAddress, hungUp }) => {
+    const problem = limit.checkLimit(callerAddress);
+    if (problem !== undefined) return limitReply(problem);
     const request = tool.toRequest(body);
     if (request === undefined) return BAD_REQUEST;
-    const problem = checkLimit(callerAddress);
-    if (problem !== undefined) return limitReply(problem);
-    return askForReply({ config, request, tool, body, hungUp });
+    const asker = { hungUp, takeCall: limit.takeCall };
+    return askForReply({ config, request, tool, body, asker });
   };
 }
 

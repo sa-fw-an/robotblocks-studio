@@ -85,7 +85,7 @@ export default defineConfig(({ mode }) => ({
     offline,
     entryWithoutPlugins(),
     shipPlayerPage(),
-    // The page's policy lets the app call the server address set in `.env.local`.
+    // The page's policy lets the app call the server address the app is built with.
     appPagePolicy(loadEnv(mode, import.meta.dirname).VITE_RBS_SERVER),
   ],
   build: {

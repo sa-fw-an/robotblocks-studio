@@ -90,7 +90,12 @@ export function TravelActions(props: ActionsProps): ReactNode {
         actions={[mainAction(props), ...otherActions(props)]}
         isBusy={planet.isBusy}
       />
-      {target.isShown && <CopyLink planet={planet} repoName={target.repoName} />}
+      {target.isShown && (
+        <>
+          <CopyLink planet={planet} repoName={target.repoName} />
+          <p className="planet-quiet">{planet.api.text.find('travel.hideNote')}</p>
+        </>
+      )}
     </>
   );
 }

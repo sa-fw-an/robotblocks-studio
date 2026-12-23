@@ -10,7 +10,7 @@ import { syncAndTell } from '../watch-online';
 import { downloadTask, openTask, remixTask, reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import type { Moment } from './moments';
-import { branchTask, offerTask, openOfferTask } from './offer-tasks';
+import { branchTask, closeOfferTask, offerTask, openOfferTask } from './offer-tasks';
 import { hideTask, shareTask, trackTask } from './project-tasks';
 import type { ProjectForm } from './project-tasks';
 import type { TaskParts } from './task-parts';
@@ -34,6 +34,7 @@ type PlanetActions = {
   branch: (target: MyProject, name: string) => void;
   offer: (target: MyProject) => void;
   openOffer: (offer: Offer) => void;
+  closeOffer: (target: MyProject, offer: Offer) => void;
 };
 
 /** Planet's state for its views, and what their buttons do. Each action says how it went in `message`. */
@@ -142,6 +143,9 @@ function momentActions(parts: TaskParts, run: Run) {
     },
     openOffer: (offer: Offer) => {
       run(() => openOfferTask(parts, offer));
+    },
+    closeOffer: (target: MyProject, offer: Offer) => {
+      run(() => closeOfferTask(parts, target, offer));
     },
   };
 }

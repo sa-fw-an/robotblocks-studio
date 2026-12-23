@@ -15,12 +15,12 @@ export const ai: Feature = {
     const config = readAiConfig(environment);
     if (config === null) return null;
     // One set of limits for all the tools, so a caller can't ask more by using another tool.
-    const checkLimit = makeAiLimit(readAiLimits(environment), Date.now);
+    const limit = makeAiLimit(readAiLimits(environment), Date.now);
     const specs = loadBlockSpecs();
     return {
-      'POST /ai/debug': makeAiRoute(config, checkLimit, makeDebugTool(specs, loadKnowledge())),
-      'POST /ai/tune': makeAiRoute(config, checkLimit, tuneTool),
-      'POST /ai/reflect': makeReflectRoute(config, checkLimit, specs),
+      'POST /ai/debug': makeAiRoute(config, limit, makeDebugTool(specs, loadKnowledge())),
+      'POST /ai/tune': makeAiRoute(config, limit, tuneTool),
+      'POST /ai/reflect': makeReflectRoute(config, limit, specs),
     };
   },
 };

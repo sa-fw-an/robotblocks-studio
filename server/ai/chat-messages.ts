@@ -36,3 +36,17 @@ export function readChat(body: unknown, limits: ChatLimits): ModelMessage[] | un
   }
   return chat.at(-1)?.role === 'user' ? chat : undefined;
 }
+
+/** The newest turns that fit in `mostChars` together, starting with a learner's. The newest one always stays. */
+export function newestTurns(chat: readonly ModelMessage[], mostChars: number): ModelMessage[] {
+  const kept: ModelMessage[] = [];
+  let chars = 0;
+  for (const message of chat.toReversed()) {
+    chars += message.text.length;
+    if (kept.length > 0 && chars > mostChars) break;
+    kept.unshift(message);
+  }
+  // Some providers, like Anthropic, refuse a chat that starts with the model's own turn.
+  while (kept[0]?.role === 'assistant') kept.shift();
+  return kept;
+}

@@ -21,7 +21,6 @@ async function startAt(search: string, check = PLANET_ON) {
   const opened: { bytes: Uint8Array; title: string }[] = [];
   const notes: WindowNotification[] = [];
   const play = vi.fn(() => Promise.resolve(true));
-  const openSettings = vi.fn();
   const kernel = await startPlanet(check, {
     files: {
       ...makeBaseStandIns().files,
@@ -33,9 +32,9 @@ async function startAt(search: string, check = PLANET_ON) {
       },
     },
     notify: (note) => notes.push(note),
-    tools: { ...makeBaseStandIns().tools, play, openSettings },
+    tools: { ...makeBaseStandIns().tools, play },
   });
-  return { opened, notes, play, openSettings, kernel };
+  return { opened, notes, play, kernel };
 }
 
 test('a link names a Planet project by id or repo, in any case, and may ask to play it', () => {
@@ -105,24 +104,18 @@ test('a link that runs offers Play again once Home closes, since Home covers the
   });
 });
 
-test('a link with no server says why it did not open, and offers Settings', async () => {
-  const { notes, openSettings } = await startAt('?id=rain-song', {
+test('a link with no server says why it did not open', async () => {
+  const { notes } = await startAt('?id=rain-song', {
     isOn: false,
     reason: 'noAddress',
   });
   await vi.waitFor(() => {
     expect(notes.map((note) => [note.kind, note.words])).toEqual([
-      [
-        'warning',
-        "This link opens a project on Planet, but Planet isn't connected. Add a server in Settings, then open the link again.",
-      ],
+      ['warning', "This link opens a project on Planet, but Planet isn't connected."],
     ]);
   });
 
-  expect(notes[0]?.action?.words).toBe('Open Settings');
-  notes[0]?.action?.act();
-
-  expect(openSettings).toHaveBeenCalledOnce();
+  expect(notes[0]?.action).toBeUndefined();
 });
 
 test('a link Planet did not answer offers to try again, and that opens the project', async () => {

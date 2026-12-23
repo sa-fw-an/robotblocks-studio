@@ -13,40 +13,8 @@ provider on your own computer. `.env.example` has the lines for each provider, l
 `AI_MODEL=openai/gpt-oss-20b` for Groq. Model names change: check your provider's list of models
 before you choose one; a name it no longer has gives `model-not-found`.
 
-Choose a plain chat model, or set `AI_REASONING_EFFORT` for a thinking one. A reasoning model
-(OpenAI's o-series and GPT-5, or a Claude model with thinking on) thinks before it answers, and its
-thinking counts towards each tool's answer limit (300 to 4000 tokens), so it may run out and give no
-answer (`too-long`). In the openai style, any `AI_REASONING_EFFORT` but `none` sends no answer
-limit at all, so the thinking can't use it up; each tool's rules still keep the words short. The
-openai style names that limit `max_tokens`, which most providers know; newer OpenAI models want
-`max_completion_tokens` instead: set `AI_TOKENS_FIELD=max_completion_tokens` for them.
-
-When an answer stops because it ran out of tokens (`finish_reason` `length`, or Anthropic's
-`stop_reason` `max_tokens`), the half answer is never shown: the problem is `too-long`, and the app
-asks the owner to choose a model that doesn't think first, or to set `AI_REASONING_EFFORT`. That
-setting (`none`, `minimal`, `low`, `medium` or `high`) is sent as `reasoning_effort` in the openai
-style; each provider takes some of the values.
-
-A free tier is often full and answers busy (HTTP 429 or 503): the server gives `provider-busy`,
-and the app says the AI is busy and to try again in a minute. `AI_BACKUP_MODEL` names
-a second model on the same provider, with the same key and settings, that gets the question when
-the first one is busy, is down, or has not answered in 45 seconds. NVIDIA's free models, with a thinking one first and a backup:
-
-```sh
-AI_BASE_URL=https://integrate.api.nvidia.com/v1
-AI_MODEL=moonshotai/kimi-k3.1-pro
-AI_REASONING_EFFORT=low
-AI_BACKUP_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
-```
-
-Amazon Bedrock works through its OpenAI-style address, with a Bedrock API key:
-
-```sh
-AI_BASE_URL=https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1
-AI_API_KEY=your Bedrock API key
-AI_MODEL=openai.gpt-oss-120b-1:0
-AI_TOKENS_FIELD=max_completion_tokens
-```
+Which model to choose, thinking models, and a **backup** model for when the first is busy or used up:
+[choose-a-model.md](choose-a-model.md).
 
 ## Its parts
 
@@ -62,10 +30,11 @@ AI_TOKENS_FIELD=max_completion_tokens
 - **Stop:** when the app closes the connection, like when the learner presses Stop, `askModel` ends its
   call at once and asks nothing more, and the server writes `stopped`. The ask still counts.
 - `child-safe.ts`: the rules every tool gives the model first. The learner may be a child.
-- `ai-route.ts`: one tool's route. It checks the body first, so a body with a field missing or too
-  long gets 400 `bad-request` and never counts. Then the limits (`ai-limits.ts`), shared by every
-  tool: each caller may ask 10 times a minute and 100 times a day, and everyone together 500 times
-  a day, unless `AI_PER_MINUTE`, `AI_PER_CALLER_DAILY` or `AI_DAILY_TOTAL` says otherwise. Over them is 429 `too-many`, `too-many-today` or `all-used-today`. Counts are kept in
+- `ai-route.ts`: one tool's route. It checks the limits first (`ai-limits.ts`), shared by every
+  tool, so a caller over them costs nothing: each caller may ask 10 times a minute and 100 times a
+  day, and everyone's asks together may take 500 calls to the providers a day, unless `AI_PER_MINUTE`, `AI_PER_CALLER_DAILY` or `AI_DAILY_TOTAL` says otherwise. Over them is 429 `too-many`, `too-many-today` or `all-used-today`. One ask can take more than one call,
+  like a second try or the backup's: each counts. Then it reads the body: a field missing or too long
+  gets 400 `bad-request`, and a prompt over 60000 characters is never sent (413). Counts are kept in
   memory, start again each day (UTC) and when the server starts, and count callers by
   `callerGroup`, so behind a proxy set `TRUST_PROXY`, or everyone shares one limit. A provider's
   problem gets 502 with its safe word. When the tool can't use the model's words, like a tune the app
@@ -73,8 +42,8 @@ AI_TOKENS_FIELD=max_completion_tokens
   unless the tool can show the words anyway (`toReplyAnyway`), as the Helper can: then the app
   reads them and says what is wrong. If asking again fails, like a busy provider, such a tool gets
   the first words.
-- `ask-model.ts` also waits when a busy provider (429) says to come back within 40 seconds
-  (`Retry-After`), then asks once more. Free tiers count tokens a minute, so a second ask often
+- With no other model left to ask, `ask-model.ts` also waits when a busy provider (429) says to come
+  back within 40 seconds (`Retry-After`), then asks once more. Free tiers count tokens a minute, so a second ask often
   needs this.
 - `chat-messages.ts`: reads a chat the app sent, `[{ role: 'learner' | 'ai', text }]`, as the
   model's messages. It must end with the learner's message; too many or too long messages, or a
@@ -97,11 +66,15 @@ AI_TOKENS_FIELD=max_completion_tokens
   written as text for the model (a heading for each stack that says when it runs, one block a line
   by its label, a run of plain notes on one line, like `notes sol4 1/4, fa4 1/4`), and checked for
   common mistakes: no start block, loose stacks, unknown blocks, silent notes, empty slots, and
-  actions used but not made, or made but not used.
+  actions used but not made, or made but not used. At most 20 are told. A project over 5000 blocks
+  or 100 levels deep is refused.
+- `prompt-text.ts`: a project may come from a stranger, so its text is data. A name from it stays on
+  one line of 40 characters, it can't end the part of the prompt marked as data, and none of it goes
+  in the system message.
 - `learn-links.ts`, `take-links.ts`: checked places to learn more, like Chrome Music Lab or
   musictheory.net, offered to the Helper by the words of the question. The model may link at most
   two; the server takes every link out of its words, keeps the checked ones in `links`, and drops
-  any other address.
+  any other address, also from Reflection's and Tune's words.
 - `debug-rules.ts`, `debug-context.ts`, `debug-tool.ts`: the Helper. Its rules: answer a question
   with a hint, or write a whole program for a wish, with a "Try it yourself:" line; how to write a
   program like the example projects; and `[[change]]`, which ends words that suggest a change, so
@@ -126,8 +99,8 @@ Its routes, one for each AI tool (`*-tool.ts`):
 | Route | Body | Answer |
 | --- | --- | --- |
 | `POST /ai/debug` | `{ guide, code, error, messages }`: the code language's list of blocks (up to 40000 characters), the open project as code (up to 20000), its last error (or `''`, up to 1000 characters) and the chat (up to 12 messages; the learner's up to 2000 characters, the AI's up to 12000), ending with the learner's. May add `project` (the project file, for the check and the block cards) and `borrowCode` (another project as code, to borrow from) | `{ answer }`: words, like a hint that leads to a fix; with `code` when the model wrote a whole program in a fenced code block, `canChange: true` when the words offer a change, and `links` (`[{ title, url }]`) to checked places |
-| `POST /ai/tune` | `{ messages }`: the chat, like "a happy tune in C" then "slower" (up to 12 messages) | `{ abc, answer }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`, and the model's words before it; else 502 `bad-answer` |
-| `POST /ai/reflect` | `{ outline, mentor, messages, isEnding }`: the project's blocks (up to 20000 characters), the mentor (`guide`, `music` or `code`: the kind of work), the whole talk (up to 24 messages of up to 2000 characters, mentor and learner by turns, mentor first) and whether to sum up. Each mentor message sends back the `kind`, `engagement` and `simplified` the server gave it (left out, it is a plain question). May add `project` (read in place of `outline`), `title`, `spentSeconds` and `previousNextStep` | A turn: `{ answer, kind, engagement, simplified, isOpen, peopleAdjacent }`; a floor request has no `answer`. The end: `{ end: { reason, nextStep, asked } }`, `reason` being `child-done`, `disengaged`, `budget` or `guard-exhausted`. With `isEnding`: `{ answer }`, a short note of the talk, with no praise |
+| `POST /ai/tune` | `{ messages }`: the chat, like "a happy tune in C" then "slower" (up to 12 messages, of which the newest 16000 characters are sent) | `{ abc, answer }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`, and the model's words before it; else 502 `bad-answer` |
+| `POST /ai/reflect` | `{ outline, mentor, messages, isEnding }`: the project's blocks (up to 20000 characters, the first 8000 sent), the mentor (`guide`, `music` or `code`: the kind of work), the whole talk (up to 24 messages of up to 2000 characters, 16000 in all, mentor and learner by turns, mentor first) and whether to sum up. Each mentor message sends back the `kind`, `engagement` and `simplified` the server gave it (left out, it is a plain question). May add `project` (read in place of `outline`), `title`, `spentSeconds` and `previousNextStep` | A turn: `{ answer, kind, engagement, simplified, isOpen, peopleAdjacent }`; a floor request has no `answer`. The end: `{ end: { reason, nextStep, asked } }`, `reason` being `child-done`, `disengaged`, `budget` or `guard-exhausted`. With `isEnding`: `{ answer }`, a short note of the talk, with no praise |
 
 The server keeps nothing of a chat: the app sends its newest turns each time (Reflection: the whole talk, since its turns are counted).
 
@@ -136,7 +109,7 @@ refuses (413, `refused`) more than 8000 tokens a minute, answer limit included. 
 keeps each ask at 7000 tokens or fewer (about 3.5 characters a token), with 2000 to 4000 left for
 the answer. When it doesn't fit, it is sent smaller, step by step: the project as an outline; its
 first 8 stacks of 4 lines and no reference; only the used plugins' blocks; no list of blocks; only
-the newest message. The rules always go whole, and an ask is never refused for its size.
+the newest message, with the project cut to what is left. The rules always go whole.
 
 Try it with Ollama, on your own computer, with no key:
 

@@ -91,6 +91,19 @@ describe.each(Object.entries(THEMES))(
   },
 );
 
+test.each(Object.entries(THEMES))(
+  'the 8 colours for people carry words, and stand out from the workspace: %s',
+  (_name, theme) => {
+    expect(new Set(theme.people).size).toBe(8);
+    for (const color of theme.people) {
+      expect(contrastRatio(theme.ui.textOnColor, color)).toBeGreaterThanOrEqual(
+        theme.minimumContrast,
+      );
+      expect(contrastRatio(color, theme.ui.bg)).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
+    }
+  },
+);
+
 test('in High contrast a selected item stands out from the panel', () => {
   const { ui } = THEMES['high-contrast'] ?? lightTheme;
   expect(contrastRatio(ui.selected, ui.panel)).toBeGreaterThan(2.9);

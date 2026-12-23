@@ -243,7 +243,6 @@
       "sections": {
         "general": "General",
         "look": "Look and size",
-        "online": "Online",
         "plugins": "Blocks and tools"
       },
       "reset": "Reset to defaults",
@@ -296,19 +295,6 @@
       "whatYouMake": {
         "label": "What you make",
         "help": "Which blocks and tools show first. Changing it changes the plugins below."
-      },
-      "server": {
-        "label": "Server address",
-        "help": "A server on your computer can add Ask and Planet. Leave it empty to work on your own.",
-        "example": "http://localhost:8787",
-        "off": "Working on your own.",
-        "connecting": "Connecting…",
-        "lost": "Lost connection, trying again. Check that the server is running.",
-        "connected": "Connected: this server offers {features}.",
-        "offersNothing": "Connected, but this server offers nothing yet.",
-        "badAddress": "That isn't a web address. It starts with http:// or https://.",
-        "turnOn": "Turn on {plugins}",
-        "allOn": "Everything it offers is on"
       },
       "install": "Install app",
       "installHelp": "Put RobotBlocks Studio on this device, so it opens like an app, even offline."

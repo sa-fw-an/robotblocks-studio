@@ -11,10 +11,24 @@ export type FileToPut = {
 };
 
 /** A new branch, as GitHub answers it. */
-type NewBranch = { ref: string; object: { sha: string }; url: string };
+export type NewBranch = { ref: string; object: { sha: string }; url: string };
 
-/** An open pull request, as GitHub lists it. Planet reads only its branch; the rest goes to the app as it is. */
-export type PullRequest = { head: { ref: string } };
+/** An open pull request, as GitHub lists it. Planet reads only its branch and text; the rest goes to the app as it is. `bytes`,
+ * the size of the save it offers, is known only for one kept on this computer. */
+export type PullRequest = { head: { ref: string }; body?: string | null; bytes?: number };
+
+/** An issue to open for a report. `about` is the project reported, and `sentBy` a mark that is the same when one
+ * caller reports one project again. Only the list on this computer keeps those two. */
+export type NewIssue = {
+  title: string;
+  body: string;
+  labels: string[];
+  about: string;
+  sentBy: string;
+};
+
+/** A pull request to open, with the size of the save it offers. */
+export type NewPull = { title: string; head: string; base: string; body: string; bytes: number };
 
 /** Where `git push` sends a fork with history, and the environment that lets it in. */
 type PushAccess = { url: string; env: NodeJS.ProcessEnv };
@@ -26,21 +40,24 @@ export type GitHost = {
   getDescription(repo: string): Promise<string>;
   setTopics(repo: string, names: string[]): Promise<void>;
   getFile(repo: string, path: string, ref?: string): Promise<RepoFile>;
+  /** The sha of a file, for replacing it. On this computer the file itself is not read. */
+  getFileSha(repo: string, path: string, ref?: string): Promise<string>;
+  /** The size of a project's save, or Infinity when it is not known before reading it. */
+  saveBytes(repo: string, ref?: string): Promise<number>;
   putFile(repo: string, file: FileToPut): Promise<void>;
   listCommits(repo: string): Promise<unknown[]>;
   getBranchSha(repo: string, branch: string): Promise<string>;
   createBranch(repo: string, branch: string, sha: string): Promise<NewBranch>;
   listOpenPulls(repo: string): Promise<PullRequest[]>;
-  createPull(
-    repo: string,
-    pull: { title: string; head: string; base: string; body: string },
-  ): Promise<{ html_url: string }>;
+  createPull(repo: string, pull: NewPull): Promise<{ html_url: string }>;
+  /** Closes an open pull request without taking it, and deletes its branch. */
+  closePull(repo: string, number: number): Promise<void>;
   downloadZip(repo: string): Promise<Buffer>;
-  createIssue(
-    repo: string,
-    issue: { title: string; body: string; labels: string[] },
-  ): Promise<void>;
+  createIssue(repo: string, issue: NewIssue): Promise<void>;
   repoUrl(repo: string): string;
   cloneUrl(repo: string): string;
   pushAccess(repo: string): Promise<PushAccess>;
+  // The bytes a repo takes on this computer, and measuring it again after a push. GitHub's own take none.
+  sizeOf(repo: string): number;
+  noteSize(repo: string): void;
 };

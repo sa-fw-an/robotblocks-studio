@@ -11,7 +11,6 @@
     "back": "Ejevy che proyecto-pe",
     "tutorial": "Mba’éichapa omba’apo",
     "search": "Eheka proyecto ha tapicha",
-    "openSettings": "Embojuruja Ñemboheko",
     "tryAgain": "Eñeha'ã jey"
   },
   "screens": {
@@ -87,7 +86,7 @@
     "track": "Ehapykueho che proyecto…",
     "openHere": "Embojuruja ko’ág̃a",
     "shown": "Planeta-pe",
-    "hidden": "Nde añoite",
+    "hidden": "Oñeñomi",
     "waiting": "Oha’arõ oike hag̃ua internet-pe",
     "open": "Embojuruja",
     "search": "Eheka che proyecto-kuérape",
@@ -113,6 +112,7 @@
     "waitingNote": "{count} oñeñongatúva ko’ápe oha’arõ oñembojoja hag̃ua. Ikatu oha’arõ {room} hetave.",
     "share": "Emoherakuã Planeta-pe…",
     "hide": "Emokañy Planeta-gui",
+    "hideNote": "Oñeñomíramo jepe, oimeraẽ oguerekóva joaju ikatu ombojuruja.",
     "branch": "Ejapo peteĩ rakã…",
     "duplicate": "Embokõi",
     "offer": "Eikuave’ẽ che moambue…",
@@ -123,11 +123,13 @@
     "title": "Moambue ojeikuave’ẽva ndéve",
     "none": "Avave ndoikuave’ẽi gueteri moambue.",
     "by": "{maker}-gui, {when}",
-    "open": "Embojuruja"
+    "open": "Embojuruja",
+    "close": "Emboyke",
+    "fromRemix": "Moambue peteĩ remix-gui"
   },
   "trackDialog": {
     "title": "Ehapykueho che proyecto",
-    "intro": "Planeta oñongatu ko momento peteĩha-icha, nde añoitépe g̃uarã. Eñongatu hetave momento upe rire, ejevy oimeraẽvape, ha emoherakuã reime pyhápe.",
+    "intro": "Planeta oñongatu ko momento peteĩha-icha. Opyta ñemihápe emoherakuã peve, ha katu oimeraẽ oguerekóva joaju ikatu ombojuruja. Eñongatu hetave momento upe rire, ejevy oimeraẽvape, ha emoherakuã reime pyhápe.",
     "name": "Téra",
     "description": "Mba’épa ha’e?",
     "keyNote": "Ko navegador añoite ikatu omoambue upe rire. Oñemboguéramo ko tenda rehegua mba’ekuaarã, térã reipurúramo ambue navegador, avave ndaikatumo’ãi.",
@@ -223,7 +225,7 @@
     "tracked": "Oñepyrũma ñehapykueho. Opa momento reñongatúva oñeñongatu.",
     "trackWaiting": "Ndereíri internet-pe. Ñehapykueho oñepyrũta reike jeývo internet-pe.",
     "shared": "Oñemoherakuãma Planeta-pe.",
-    "hidden": "Oñeñomíma. Nde añoite ikatu rejuhu.",
+    "hidden": "Oñeñomíma. Oimeraẽ oguerekóva joaju ikatu gueteri ombojuruja.",
     "reported": "Oñemombe’úma. Aguyje.",
     "downloaded": "Oñemboguejýma.",
     "momentSaved": "Momento oñeñongatúma. Oĩ Eñeha’ã tiempo rupi-pe.",
@@ -232,12 +234,14 @@
     "wentBack": "Rejevýma upe momento-pe. Embojevy ogueru jey ne moambue.",
     "cleared": "Ne moambue oñemboguéma. Embojevy ogueru jey chupekuéra.",
     "branched": "Rakã ojejapóma.",
-    "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra."
+    "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra.",
+    "offerClosed": "Oñemboyke pe moambue."
   },
   "problems": {
-    "off": "Ko servidor omba’apo Planeta’ỹre. Eiporavo ambue Ñemboheko-pe.",
+    "off": "Ko servidor omba’apo Planeta’ỹre.",
     "noAnswer": "Planeta ndombohováiri. Eñeha’ã jey sapy’ami rire.",
     "tooMany": "Hetaiterei peteĩ jave. Eha’arõ sapy’ami, upéi eñeha’ã jey.",
+    "full": "Planet henyhẽma. Ko'ág̃a ndaikatúi oike mba'e pyahu.",
     "wrongKey": "Ko navegador ndaikatúi omoambue upe proyecto.",
     "notFound": "Upe proyecto ndaipóri véima Planeta-pe.",
     "badInput": "Planeta ndaikatúi oipuru upéva. Ehecha umi ñe’ẽ ha eñeha’ã jey.",
@@ -248,11 +252,11 @@
     "tooManyWaiting": "5 ñongatupyre oha’arõma oñembojoja hag̃ua. Eike internet-pe emondo hag̃ua raẽ.",
     "stillWaiting": "Ko proyecto oha’arõ raẽ oike hag̃ua internet-pe.",
     "other": "Oĩ mba’e osẽ vaíva servidor-pe. Eñeha’ã jey.",
-    "notConnected": "Planeta oikotevẽ peteĩ servidor. Emoĩ hu’ãha Ñemboheko-pe."
+    "notConnected": "Planeta oikotevẽ peteĩ servidor."
   },
   "link": {
     "pressPlay": "Ejopy Embopu rehendu hag̃ua ko tembiapo.",
     "play": "Embopu",
-    "notConnected": "Ko joaju ombojuruja peteĩ proyecto Planeta-pegua, ha katu Planeta ndojoajúi. Emoĩ peteĩ servidor Ñemboheko-pe, upéi embojuruja jey joaju."
+    "notConnected": "Ko joaju ombojuruja peteĩ proyecto Planeta-pegua, ha katu Planeta ndojoajúi."
   }
 }

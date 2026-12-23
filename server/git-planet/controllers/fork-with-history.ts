@@ -1,8 +1,13 @@
 import type { Request, Response } from 'express';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
+import { sendRead } from '../lib/send-read.ts';
+import { makeTurns } from '../lib/turns.ts';
 import { forkWithHistory } from '../services/fork-with-history.ts';
 import { forkNamesOf, insertForkRow } from './fork-project.ts';
+
+// Each copies a whole repo through the server's small working space, so only two run at once and none wait.
+const takeTurn = makeTurns(2, 0);
 
 /** POST /forkHistory: like /fork, but the new repo keeps every commit of `sourceRepo`. Slower. */
 export async function handleForkWithHistory(req: Request, res: Response): Promise<void> {
@@ -14,13 +19,12 @@ export async function handleForkWithHistory(req: Request, res: Response): Promis
   }
   try {
     const { projectName, theme } = forkNamesOf(sourceRepo);
-    const fork = await forkWithHistory(sourceRepo, { creatorName, projectName });
+    const fork = await takeTurn(() => forkWithHistory(sourceRepo, { creatorName, projectName }));
     const description = fork.description || `Fork with history of ${sourceRepo}`;
     insertForkRow({ ...fork, projectName, description, theme, creatorName });
     const { repoName, key, projectData } = fork;
-    res.json({ success: true, repoName, key, projectData, description: fork.description });
+    sendRead(res, { success: true, repoName, key, projectData, description: fork.description });
   } catch (error) {
-    logError('handleForkWithHistory', error);
-    res.status(500).json({ error: 'Failed to fork with history.' });
+    answerFailure(res, 'handleForkWithHistory', error, 'Failed to fork with history.');
   }
 }
