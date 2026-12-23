@@ -58,3 +58,19 @@ export function isStemUp(steps: readonly number[], middle: number): boolean {
   const above = Math.max(0, ...steps.map((step) => step - middle));
   return below > above;
 }
+
+/** Which way each note's stem points: a beamed group shares one direction, given by all its steps. */
+export function stemDirections(
+  notes: readonly PlannedNote[],
+  beams: readonly PlannedNote[][],
+  isUpFor: (steps: number[]) => boolean,
+): Map<PlannedNote, boolean> {
+  const directions = new Map<PlannedNote, boolean>();
+  const beamed = new Set(beams.flat());
+  const alone = notes.filter((note) => !beamed.has(note)).map((note) => [note]);
+  for (const group of [...beams, ...alone]) {
+    const isUp = isUpFor(group.flatMap((note) => note.sounds.map(({ step }) => step)));
+    for (const note of group) directions.set(note, isUp);
+  }
+  return directions;
+}

@@ -1,6 +1,6 @@
 import type { ScoreKey, ScoreMeter, ScorePart } from '../score/services';
 import { markAccidentals } from './accidentals';
-import { findBeams, isStemUp } from './beams';
+import { findBeams, isStemUp, stemDirections } from './beams';
 import {
   BASS_MIDDLE,
   chooseClef,
@@ -45,26 +45,6 @@ function middleOf(clef: Clef, steps: readonly number[]): number {
   return average >= MIDDLE_C ? TREBLE_MIDDLE : BASS_MIDDLE;
 }
 
-// A beamed group shares one stem direction; drums in one voice have every stem up (Gould).
-function stemDirections(
-  kind: StaffKind,
-  clef: Clef,
-  notes: readonly PlannedNote[],
-  beams: PlannedNote[][],
-) {
-  const directions = new Map<PlannedNote, boolean>();
-  const groups = [
-    ...beams,
-    ...notes.filter((note) => !beams.flat().includes(note)).map((note) => [note]),
-  ];
-  for (const group of groups) {
-    const steps = group.flatMap((note) => note.sounds.map(({ step }) => step));
-    const isUp = kind !== 'pitch' || isStemUp(steps, middleOf(clef, steps));
-    for (const note of group) directions.set(note, isUp);
-  }
-  return directions;
-}
-
 /** Plans one written part of a thread as a staff: pitches on a treble, bass or grand staff, the drum kit on a five-line staff, other sounds on the one-line percussion line. */
 export function planWrittenStaff(
   part: ScorePart,
@@ -77,13 +57,15 @@ export function planWrittenStaff(
   const clef = clefOf(kind, steps);
   const plain = staffRange(clef, steps);
   const beams = findBeams(notes);
+  // Drums in one voice have every stem up (Gould).
+  const isUpFor = (group: number[]) => kind !== 'pitch' || isStemUp(group, middleOf(clef, group));
   return {
     kind,
     clef,
     range: { ...plain, top: plain.top + MARKS_ABOVE_STEPS },
     notes,
     beams,
-    stemUp: stemDirections(kind, clef, notes, beams),
+    stemUp: stemDirections(notes, beams, isUpFor),
     ties: findTies(notes),
     tuplets: findTuplets(notes),
     start: { key: part.key, meter: part.meter, tempo },

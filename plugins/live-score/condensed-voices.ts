@@ -1,5 +1,5 @@
 import { compareFractions, fractionToText } from '@rbs/plugin-api';
-import { findBeams, isStemUp } from './beams';
+import { findBeams, isStemUp, stemDirections } from './beams';
 import { findTuplets } from './written-notes';
 import type { PlannedNote, PlannedSound } from './written-notes';
 
@@ -66,24 +66,6 @@ function mergeChords(parts: readonly BarPart[]): BarPart {
   return { notes, headsOf: (note) => heads.get(note) ?? [] };
 }
 
-// Alone on its staff, a beamed group or a note points its stem by its farthest note from the middle line.
-function stemsOf(
-  notes: PlannedNote[],
-  beams: PlannedNote[][],
-  isUp: boolean | undefined,
-  middle: number,
-) {
-  const stemUp = new Map<PlannedNote, boolean>();
-  const beamed = new Set(beams.flat());
-  const groups = [...beams, ...notes.filter((note) => !beamed.has(note)).map((note) => [note])];
-  for (const group of groups) {
-    const steps = group.flatMap((note) => note.sounds.map(({ step }) => step));
-    const isGroupUp = isUp ?? isStemUp(steps, middle);
-    for (const note of group) stemUp.set(note, isGroupUp);
-  }
-  return stemUp;
-}
-
 // The notes that rest on this staff stay in until the beams are found, so a rest breaks a beam.
 function makeVoice(part: BarPart, isUp: boolean | undefined, middle: number, isShifted = false) {
   const beams = findBeams(part.notes);
@@ -92,7 +74,8 @@ function makeVoice(part: BarPart, isUp: boolean | undefined, middle: number, isS
     .map((group) => group.filter(hasSounds))
     .filter((group) => group.length > 0);
   const heads = new Map(notes.map((note) => [note, part.headsOf(note)]));
-  const stemUp = stemsOf(notes, beams, isUp, middle);
+  // Alone on its staff, a beamed group or a note points its stem by its farthest note from the middle line.
+  const stemUp = stemDirections(notes, beams, (steps) => isUp ?? isStemUp(steps, middle));
   return { notes, beams, stemUp, tuplets, shifted: new Set(isShifted ? notes : []), heads };
 }
 
