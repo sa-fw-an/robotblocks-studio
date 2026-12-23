@@ -13,6 +13,7 @@ import {
   program,
   QUARTER,
   tempo,
+  ticks,
   trackName,
 } from './make-midi';
 
@@ -181,6 +182,14 @@ test('a part takes its track name, and a track with no notes makes no part', () 
   );
 
   expect(song.parts.map((part) => part.name)).toEqual(['Bass']);
+});
+
+test("a last chord the track never ends lasts to the track's end", () => {
+  const restToTheEnd = ticks(2 * QUARTER);
+
+  const song = songOf(midiFile(0, [noteOn(0, 60)], QUARTER, restToTheEnd));
+
+  expect(notesOf(song)).toEqual(['60 0 1/2']);
 });
 
 test('a key struck twice before its first note ends gives two notes, ended in order', () => {
