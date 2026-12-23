@@ -29,7 +29,7 @@ The tool reads nothing from the block's mouth. The tools list opens it too.
 - **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count, so
   you can choose fewer parts first. Adding is still allowed.
 - **A file that can't be read** is said kindly: an ending no reader reads, a file the browser
-  can't read, a song with no notes, or the reader's own problem, in the reader's own words.
+  can't read, a song with no notes, a song whose odd note lengths need more than a billion steps a whole note, or the reader's own problem, in the reader's own words.
   Nothing is added.
 
 ## Readers
@@ -114,7 +114,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   name, like `splash` for 55; else the piano or the kick), and `drumOfKeyAt(key, placed)`, which
   keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
-  project** does, for a plugin that makes a song itself, like the AI Tune Maker.
+  project** does, or gives false when its note lengths are too odd to write, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by
   the drum key the sheet music exporters write (`staff-drums.ts`); an empty head reads as the first
   sound there, an unused place as the kick, and a one-line staff skips the newer kit places.

@@ -53,7 +53,10 @@ export default definePlugin({
       },
       listReaders: () => [...readers],
       addSong: (song) => {
-        addParts(api, songParts(api, song));
+        const parts = songParts(api, song);
+        if (parts === undefined) return false;
+        addParts(api, parts);
+        return true;
       },
       ...generalMidiOf(api),
       drumOnStaff,
