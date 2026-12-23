@@ -47,6 +47,12 @@ There is no `gh-pages` branch. The built files go straight from the workflow to 
 
 The app uses relative paths, so the same build works on any host and in any folder.
 
+## The server the live app calls
+
+Set the GitHub variable `VITE_RBS_SERVER` under **Settings › Secrets and variables › Actions › Variables**, like `https://api.example.org`. The deploy builds the app with it. People using the app can't change it.
+
+Empty or missing, the app has no server, and hides Ask, Planet and Live room. After you change it, run the deploy again (**Actions › Deploy › Run workflow**).
+
 ## How it is set up
 
 | Where | Setting |
