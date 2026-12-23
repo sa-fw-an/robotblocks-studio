@@ -78,6 +78,17 @@ export function makeRenderedPart(): RunningPart {
   return { middle: { x: 0, y: 0 }, sprites: new Map() };
 }
 
+/** A rehearsal starts: it moves its own copy of the middle and sprites. Gives the function that ends that. */
+export function startRehearsedPart(api: PluginApi): () => void {
+  const stage = findStage(api);
+  const { rendered } = stage;
+  const { middle, sprites } = runningPart(api, stage);
+  stage.rendered = { middle, sprites: new Map(sprites) };
+  return () => {
+    stage.rendered = rendered;
+  };
+}
+
 function makeSharedPart(api: PluginApi, stage: Stage, book: Book): StageService {
   const picture = stage.picture;
   return {

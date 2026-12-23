@@ -29,8 +29,14 @@ export function* countNotesIn(ctx: BlockCtx, action: string): MayPause<NoteTally
 /** Runs the block's mouth in a rehearsal and gives back the notes in it, collected as inside a tie, so not one is booked. */
 export function* collectNotesInside(trial: BlockCtx): MayPause<PlannedNote[]> {
   const collected: PlannedNote[] = [];
-  // Without a note being built, a pitch in the mouth counts as a note of its own.
-  Object.assign(trial.memory(musicMemory), { tied: collected, isCounting: true, building: null });
+  // Without a note being built, a pitch in the mouth counts as a note of its own, and none goes to a mode or a drum.
+  Object.assign(trial.memory(musicMemory), {
+    tied: collected,
+    isCounting: true,
+    building: null,
+    definingMode: null,
+    mappingDrum: null,
+  });
   yield* trial.runMouth('do');
   return collected;
 }

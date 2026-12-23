@@ -112,7 +112,7 @@ export function makeBlockCtx(
     waitUntil,
     waitUntilTrue: (check) => waitUntilTrue(thread, check),
     waitForThreads: (ids) => waitForThreads(state, ids),
-    random: () => state.random(),
+    random: () => state.random.next(),
     block: place.id,
     stackDepth: thread.calledFrom.length,
     // That thread's memory was made from this same memory.ts, which is what gives it its type.

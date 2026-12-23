@@ -12,7 +12,7 @@ export default defineBlock({
   // Steps of the key's scale from the first pitch inside up to the second, less than 0 going down.
   run(ctx) {
     const { from, to, tuning } = firstTwoPitchesInside(ctx);
-    const fromPlace = placeOnScale(from, tuning) ?? 0;
-    return scaleStepsBetween(fromPlace, placeOnScale(to, tuning) ?? 0, tuning.scale);
+    const fromPlace = placeOnScale(from.pitch, tuning) ?? 0;
+    return scaleStepsBetween(fromPlace, placeOnScale(to.pitch, tuning) ?? 0, tuning.scale);
   },
 });

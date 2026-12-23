@@ -138,3 +138,77 @@ test('a turtle inside draws nothing and stays where it is, while playing', async
   expect(picture.drawings).toEqual([]);
   expect(picture.sprites.map(({ sprite }) => sprite.at)).toEqual([{ x: 0, y: 0 }]);
 });
+
+const printRandom = withPlug(
+  block('logic.print'),
+  'value',
+  block('logic.random', { from: 1, to: 1000 }),
+);
+
+test('random numbers used inside leave the ones after as they were', async () => {
+  const plain = await runStacks([[printRandom, printRandom]]);
+  const measured = await runStacks([
+    [printMeasured('music.note-count-inside', [printRandom]), printRandom, printRandom],
+  ]);
+
+  expect(printedTexts(measured.messages).slice(1)).toEqual(printedTexts(plain.messages));
+});
+
+test('measuring again and again meets the loop guard, so the page can breathe', async () => {
+  const twentyNotes = block('logic.repeat', { times: 20 }, [noteOf('1/4')]);
+  const measure = withPlug(
+    block('logic.set', { name: 'count' }),
+    'value',
+    block('music.note-count-inside', {}, [twentyNotes]),
+  );
+
+  const { messages } = await runStacks([
+    [block('logic.repeat', { times: 1000 }, [measure]), block('logic.print', { value: 'done' })],
+  ]);
+
+  expect(printTimes(messages)[0]).toBeGreaterThan(0);
+});
+
+test('scrolling inside moves the edges only inside', async () => {
+  const printRight = withPlug(block('logic.print'), 'value', block('stage.right'));
+  const scroll = block('stage.scroll', { x: 100, y: 0 });
+  const base = await startTestBase(['logic', 'stage', 'sound', 'music']);
+  const timesRight = withPlug(
+    block('logic.repeat', {}, [noteOf('1/4')]),
+    'times',
+    block('stage.right'),
+  );
+  const chain = [
+    scroll,
+    printRight,
+    printMeasured('music.note-count-inside', [timesRight, scroll]),
+    printRight,
+  ];
+  openProject(base, projectText([chain]));
+
+  const { messages } = await base.engine.render(base.program, { seed: 1 });
+
+  const [right, countedInside, rightAfter] = printedTexts(messages);
+  expect(countedInside).toBe(right);
+  expect(rightAfter).toBe(right);
+});
+
+test('half a semitone counts as a half', async () => {
+  const raised = block('music.transpose', { semitones: 0.5 }, [pitch('sol', 4)]);
+  const { messages } = await runStacks([
+    [printMeasured('music.measure-semitones-inside', [pitch('sol', 4), raised])],
+  ]);
+
+  expect(printedTexts(messages)).toEqual(['0.5']);
+});
+
+test('an interval is measured inside define mode too', async () => {
+  const pitchNumber = withPlug(
+    block('music.pitch-number'),
+    'number',
+    block('music.measure-semitones-inside', {}, SOL_TO_DO),
+  );
+  const mode = block('music.define-mode', { name: 'mine' }, [pitchNumber]);
+
+  expect((await runMusicText(projectText([[mode]]))).errors).toEqual([]);
+});
