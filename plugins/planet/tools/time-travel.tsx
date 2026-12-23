@@ -90,17 +90,18 @@ function MomentList({ planet, target, ask }: TravelProps): ReactNode {
 /** Time travel for one project of mine: every saved moment, newest first, drawn as a path, with what it can do. */
 export function TimeTravel({ planet, target, ask }: TravelProps): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
+  const { remixedFrom } = target;
   return (
     <aside className="planet-travel" aria-label={find('travel.title')}>
       <div className="planet-travel-head">
         <Icon name="layers" />
         <h3>{find('travel.title')}</h3>
       </div>
-      <p className="planet-quiet">{find('travel.intro').replace('{title}', target.title)}</p>
-      {target.remixedFrom !== null && (
+      <p className="planet-quiet">{find('travel.intro').replace('{title}', () => target.title)}</p>
+      {remixedFrom !== null && (
         <p className="planet-remixed">
           <Icon name="loop" />
-          {find('card.remixedFrom').replace('{title}', target.remixedFrom.title)}
+          {find('card.remixedFrom').replace('{title}', () => remixedFrom.title)}
         </p>
       )}
       <TravelActions planet={planet} target={target} ask={ask} />
