@@ -40,7 +40,7 @@ import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
 import { makeSaveGate } from '../middleware/save-gate.ts';
 import { refuseSignedOut, withAccount } from '../middleware/signed-in.ts';
-import { forOwner, verifyOwner } from '../middleware/verify-owner.ts';
+import { forOwner } from '../middleware/verify-owner.ts';
 import { makeAccountRouter } from './account-routes.ts';
 import { hourlyLimit } from './hourly-limit.ts';
 
@@ -124,11 +124,11 @@ function addChanges(router: Router, { checkFirst, withSave }: SaveGate, share: D
   const weighOffer = weighSent('updatedProjectData');
   router.put('/edit', change, save, withSave(weighEdit, forOwner(handleEditProject)));
   router.post('/create-pr', change, offer, withSave(weighOffer, forOwner(handleCreatePR)));
-  router.post('/closePR', change, body, verifyOwner, handleCloseOffer);
-  router.post('/createBranch', change, body, verifyOwner, handleCreateBranch);
+  router.post('/closePR', change, body, forOwner(handleCloseOffer));
+  router.post('/createBranch', change, body, forOwner(handleCreateBranch));
   router.post('/like', change, body, handleLikeProject);
-  router.post('/publish', publish, body, verifyOwner, handlePublishProject);
-  router.put('/toggleVisibility', toggle, body, verifyOwner, handleToggleVisibility);
+  router.post('/publish', publish, body, forOwner(handlePublishProject));
+  router.put('/toggleVisibility', toggle, body, forOwner(handleToggleVisibility));
   router.post('/claim', claim, refuseSignedOut, body, withAccount(handleClaim));
   router.post('/report', report, body, handleReportProject);
 }
