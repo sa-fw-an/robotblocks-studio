@@ -62,6 +62,11 @@ function NotificationCard(props: CardProps): ReactNode {
   const { notification, findText, dismiss } = props;
   const { action, progress } = notification;
   const timer = useToastTimer(props);
+  const pressAction = () => {
+    action?.act();
+    // The action answers a toast, so it goes. A banner's action may be wanted again, like a download.
+    if (isToast(notification.kind) && progress === undefined) dismiss(notification.id);
+  };
   return (
     <div className="rbs-notification" data-kind={notification.kind} {...timer}>
       {notification.kind === 'error' && <Icon name="alert" />}
@@ -69,7 +74,7 @@ function NotificationCard(props: CardProps): ReactNode {
         {notification.words} <Count count={notification.count} findText={findText} />
       </p>
       {action !== undefined && (
-        <button type="button" className="rbs-notification-action" onClick={action.act}>
+        <button type="button" className="rbs-notification-action" onClick={pressAction}>
           {action.words}
         </button>
       )}
