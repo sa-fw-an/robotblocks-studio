@@ -7,7 +7,7 @@ import type { Fragments } from './fragments';
 import { keepTrash, readKeptTrash } from './trash-keeping';
 import type { ViewStates } from './trash-keeping';
 
-// The trash keeps the last 100 deletes per project; the oldest drop off.
+// The trash keeps the last 100 deleted stacks per project; the oldest drop off. One delete of more keeps them all.
 const TRASH_LIMIT = 100;
 // A restored stack that would land exactly on another one is moved by this much, until the place is free.
 const RESTORE_NUDGE = 20;
@@ -30,6 +30,8 @@ type TrashState = {
   items: TrashItem[];
   // Restores made since the project opened. Not kept: undo only reaches this visit's steps.
   restored: Restored[];
+  // Items that undoing their delete took out, so redoing it can put them back.
+  undone: TrashItem[];
   // The project this trash belongs to; undefined while its kept trash is still loading.
   projectId?: string;
 };
@@ -45,10 +47,10 @@ async function loadTrash(
   viewStates: ViewStates,
 ): Promise<void> {
   const projectId = source.read().id;
-  trash.setState({ items: [], restored: [], projectId: undefined });
+  trash.setState({ items: [], restored: [], undone: [], projectId: undefined });
   const kept = await readKeptTrash(viewStates, projectId);
   if (source.read().id !== projectId) return;
-  const items = [...trash.getState().items, ...kept].slice(0, TRASH_LIMIT);
+  const items = [...trash.getState().items, ...kept].slice(0, Math.max(TRASH_LIMIT, kept.length));
   trash.setState({ items, projectId });
   if (items.length !== kept.length) await keepTrash(viewStates, projectId, items);
 }
@@ -65,21 +67,41 @@ function newestFirst(items: readonly TrashItem[]): TrashItem[] {
   return items.toSorted((first, second) => second.deletedAt - first.deletedAt);
 }
 
-// Undoing a delete takes its item out of the trash; undoing a restore puts its item back in,
-// and redoing that restore takes it out again.
-function followUndoAndRedo(trash: Trash, change: ChangedMessage): void {
-  const { items, restored } = trash.getState();
+// Swaps items in and out. With none to swap nothing is set, so the trash is not written again.
+function swapItems(trash: Trash, taken: readonly TrashItem[], back: readonly TrashItem[]): void {
+  if (taken.length === 0 && back.length === 0) return;
+  trash.setState(({ items }) => ({
+    items: newestFirst([...items.filter((item) => !taken.includes(item)), ...back]),
+  }));
+}
+
+// Undoing a delete takes its items out of the trash, and undoing a restore puts its items back in.
+function followUndo(trash: Trash, change: ChangedMessage): void {
+  const { items, restored, undone } = trash.getState();
   const added = new Set(change.added);
-  if (change.source === 'undo') {
-    const removed = new Set(change.removed);
-    const back = restored.filter(({ top }) => removed.has(top)).map(({ item }) => item);
-    const kept = items.filter((item) => !added.has(item.top));
-    trash.setState({ items: newestFirst([...kept, ...back]) });
-  }
-  if (change.source === 'redo') {
-    const again = new Set(restored.filter(({ top }) => added.has(top)).map(({ item }) => item));
-    trash.setState({ items: items.filter((item) => !again.has(item)) });
-  }
+  const removed = new Set(change.removed);
+  const taken = items.filter((item) => added.has(item.top));
+  const back = restored.filter(({ top }) => removed.has(top)).map(({ item }) => item);
+  swapItems(trash, taken, back);
+  if (taken.length > 0) trash.setState({ undone: [...undone, ...taken] });
+}
+
+// Redo does the same the other way round.
+function followRedo(trash: Trash, change: ChangedMessage): void {
+  const { restored, undone } = trash.getState();
+  const added = new Set(change.added);
+  const removed = new Set(change.removed);
+  const taken = restored.filter(({ top }) => added.has(top)).map(({ item }) => item);
+  const back = undone.filter((item) => removed.has(item.top));
+  swapItems(trash, taken, back);
+  if (back.length > 0) trash.setState({ undone: undone.filter((item) => !back.includes(item)) });
+}
+
+function followChange(trash: Trash, change: ChangedMessage): void {
+  if (change.source === 'undo') followUndo(trash, change);
+  else if (change.source === 'redo') followRedo(trash, change);
+  // A new edit leaves nothing to redo. Someone else's edit doesn't.
+  else if (change.source !== 'shared') trash.setState({ undone: [] });
 }
 
 /** Makes the trash of the open project. Undo and redo of a delete or a restore move its item in or out, and each project has its own trash. */
@@ -87,7 +109,7 @@ export function makeTrash(
   source: Pick<ProjectSource, 'read' | 'subscribe'>,
   viewStates: ViewStates,
 ): Trash {
-  const trash = createStore<TrashState>()(() => ({ items: [], restored: [] }));
+  const trash = createStore<TrashState>()(() => ({ items: [], restored: [], undone: [] }));
   keepEveryChange(trash, viewStates);
   void loadTrash(trash, source, viewStates);
   source.subscribe((update) => {
@@ -95,13 +117,15 @@ export function makeTrash(
       void loadTrash(trash, source, viewStates);
       return;
     }
-    if (update.kind === 'changed') followUndoAndRedo(trash, update.change);
+    if (update.kind === 'changed') followChange(trash, update.change);
   });
   return trash;
 }
 
-export function putInTrash(trash: Trash, item: TrashItem): void {
-  trash.setState((state) => ({ items: [item, ...state.items].slice(0, TRASH_LIMIT) }));
+/** Puts the items of one delete in the trash together. */
+export function putInTrash(trash: Trash, ...items: readonly TrashItem[]): void {
+  const limit = Math.max(TRASH_LIMIT, items.length);
+  trash.setState((state) => ({ items: [...items, ...state.items].slice(0, limit) }));
 }
 
 function findFreePlace(taken: readonly Position[], at: Position): Position {
@@ -157,7 +181,8 @@ async function restoreItems(
     return top === undefined ? [] : [{ top, item }];
   });
   // Only the newest restores are remembered, like the trash itself.
-  trash.setState((state) => ({ restored: [...restored, ...state.restored].slice(0, TRASH_LIMIT) }));
+  const limit = Math.max(TRASH_LIMIT, restored.length);
+  trash.setState((state) => ({ restored: [...restored, ...state.restored].slice(0, limit) }));
 }
 
 /** Puts a trash item back as a stack where it was, or next to it, as one edit step. */

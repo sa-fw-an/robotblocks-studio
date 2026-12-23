@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ProjectUpdate } from '../project-source';
 import { clamp } from '../window/card-place';
-import { overlaps } from './area';
+import { onScreen, overlaps, stackArea } from './area';
 import type { Area } from './area';
 import type { BlockEditor } from './block-editor';
 import { areaInWorkspace } from './block-in-view';
@@ -24,11 +24,10 @@ function viewFrom(layouts: readonly StackLayout[], zoom: number, down: number): 
 }
 
 function isUnderStage(stack: StackLayout, camera: Camera, stage: Area): boolean {
-  const left = stack.x * camera.zoom + camera.x;
-  const top = stack.y * camera.zoom + camera.y;
-  const right = left + stack.width * camera.zoom + GAP_BESIDE_STAGE;
-  const bottom = top + stack.height * camera.zoom + GAP_BESIDE_STAGE;
-  return overlaps({ left, top, right, bottom }, stage);
+  const area = onScreen(stackArea(stack), camera);
+  const right = area.right + GAP_BESIDE_STAGE;
+  const bottom = area.bottom + GAP_BESIDE_STAGE;
+  return overlaps({ ...area, right, bottom }, stage);
 }
 
 // The biggest view with every stack beside or under the stage window. Undefined when even the smallest is covered.
@@ -90,6 +89,8 @@ function hasAllNewBlocks(editor: BlockEditor, update: ProjectUpdate): boolean {
 
 /** Shows a project from its first stacks, clear of the stage, when it opens and when the workspace first shows. */
 export function useOpenView(editor: BlockEditor): void {
+  // A new language makes a new editor for the same workspace, and the view then stays where it was.
+  const hasShown = useRef(false);
   useEffect(() => {
     let frame = 0;
     // One frame later the window has drawn the project, so the stage is where it will stay.
@@ -97,9 +98,10 @@ export function useOpenView(editor: BlockEditor): void {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         showFromStart(editor);
+        hasShown.current = true;
       });
     }
-    if (findStage(editor) !== undefined) showSoon();
+    if (!hasShown.current && findStage(editor) !== undefined) showSoon();
     const stopListening = editor.source.subscribe((update) => {
       if (hasAllNewBlocks(editor, update)) showSoon();
     });

@@ -173,8 +173,9 @@ export function endDrag(editor: BlockEditor, event: PointerEvent): void {
   moveDrag(editor, point);
   const drag = editor.workspace.getState().drag;
   if (drag === undefined) return;
+  // The drag ends before the edit, so an edit the project refuses leaves no ghost behind.
+  cancelDrag(editor);
   if (drag.isOverTrash) {
-    editor.workspace.setState({ drag: undefined });
     dropOnTrash(editor, drag);
     return;
   }
@@ -186,7 +187,6 @@ export function endDrag(editor: BlockEditor, event: PointerEvent): void {
     const top = movingTop(drag.moving);
     glideFromGhost(editor.layoutsFor(editor.source.read()), { top, ids: dropped }, ghost);
   }
-  editor.workspace.setState({ drag: undefined });
 }
 
 export function cancelDrag(editor: BlockEditor): void {
