@@ -133,3 +133,22 @@ test('a panel closing behind an open dialog box leaves the focus in the dialog',
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'OK' }));
   opener.remove();
 });
+
+test('the close button beside the title does what Escape does', () => {
+  const pressed: string[] = [];
+  render(
+    <DialogBox
+      role="dialog"
+      title={TITLE}
+      closeWords="Close"
+      confirm={{ words: 'OK', press: () => pressed.push('confirm') }}
+    >
+      <p>{WORDS}</p>
+    </DialogBox>,
+  );
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'OK' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+  expect(pressed).toEqual(['confirm']);
+});

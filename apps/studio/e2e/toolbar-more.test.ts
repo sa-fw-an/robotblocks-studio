@@ -86,7 +86,7 @@ test('the Ask item in More opens Ask, as its own button does', async ({ page }) 
   await toolbar(page).getByRole('button', { name: 'More' }).click();
   await page.getByRole('menu', { name: 'More' }).getByRole('menuitem', { name: 'Ask AI' }).click();
 
-  await expect(page.getByRole('dialog', { name: 'Ask' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Ask', exact: true })).toBeVisible();
 });
 
 test('Take a tour in the Help menu opens the tour, even on a narrow window', async ({ page }) => {

@@ -10,6 +10,7 @@ import type { SavedMessage } from '../chat-file';
 import type { AskMode } from '../ask-modes';
 import type { TuneMessage } from '../ask-tune';
 import { HelperChat } from './assistant-chat';
+import { FirstNotice } from './first-notice';
 import { ReflectionChat, useReflectionChat } from './reflection-chat';
 import { TuneChat } from './tune-chat';
 import { useAiCheck } from './use-ai-check';
@@ -133,6 +134,7 @@ export function AskView({ api, toolWindow }: ToolProps): ReactNode {
   };
   return (
     <div className="ai-ask">
+      <FirstNotice api={api} />
       <AskBar api={api} mode={mode} onMode={setMode} chat={chats[mode]} />
       {mode === 'helper' && <HelperChat api={api} check={check} chat={helper} />}
       {mode === 'tune' && <TuneChat api={api} check={check} chat={tune} />}
