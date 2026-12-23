@@ -160,25 +160,9 @@ function removeOwned(added: Map<string, unknown>, plugin: string): void {
   for (const name of added.keys()) if (isOwnedBy(name, plugin)) added.delete(name);
 }
 
+// Every list is keyed by the plugin's name, or by a full name that starts with it.
 export function removePlugin(registry: Registry, plugin: string): void {
-  removeOwned(registry.blocks, plugin);
-  removeOwned(registry.palettes, plugin);
-  removeOwned(registry.templates, plugin);
-  registry.projectTemplates.delete(plugin);
-  removeOwned(registry.colors, plugin);
-  removeOwned(registry.slotTypes, plugin);
-  removeOwned(registry.services, plugin);
-  removeOwned(registry.pieces, plugin);
-  removeOwned(registry.tools, plugin);
-  removeOwned(registry.toolGroups, plugin);
-  removeOwned(registry.exporters, plugin);
-  removeOwned(registry.settings, plugin);
-  removeOwned(registry.projectMenuItems, plugin);
-  removeOwned(registry.helpPages, plugin);
-  removeOwned(registry.blockMenuItems, plugin);
-  removeOwned(registry.shortcuts, plugin);
-  registry.fileOpeners.delete(plugin);
-  registry.replaceKeepers.delete(plugin);
+  for (const added of Object.values(registry)) removeOwned(added, plugin);
 }
 
 /** A plugin's file opener, with the plugin's name, so its problem key finds the plugin's words. */
