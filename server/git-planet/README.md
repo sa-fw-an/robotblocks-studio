@@ -93,7 +93,7 @@ What comes in is from strangers, so each thing has a limit:
 - **Big reads** (`lib/send-read.ts`): 40 at once from one caller and 100 in all, then 429; and answers not read yet of 10 MB for one caller and 120 MB in all, then 503 `busy`.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
 - **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.
-- **Disk**, in local mode (`lib/storage.ts`): 30 MB for one project, and 5 MB more for the offers to it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`).
+- **Disk**, in local mode (`lib/storage.ts`): 30 MB for one project, and 5 MB more for the offers to it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`). A new project that fails halfway is deleted again (`services/undo-new-repo.ts`), so it takes no space nobody can find.
 - **Offers** (`services/offer-limits.ts`): 1 MB each, 30 open and 5 MB together on one project, and from one caller 10 a day and 2 MB to one project. More answers 429 until the owner closes some.
 - **Branches**: 80 in one project, in local mode, with those of the offers. **Reports**: 1000 kept. Then a new one takes the place of the oldest whose project is gone, or that the same caller sent again for the same project; with none of those it answers 507.
 - **Saves in work** (`middleware/save-gate.ts`): every route that reads, copies or writes a whole save counts its size until the work is done, 20 MB for one caller and 40 MB in all. None wait: more answer 503 `busy`, and a small save still finds a place between big ones.

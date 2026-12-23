@@ -4,6 +4,7 @@ import { getGitHost } from '../lib/choose-git-host.ts';
 import type { GitHost } from '../lib/git-host.ts';
 import { statusOf } from '../lib/http-error.ts';
 import { sanitizeTopics } from '../lib/sanitize-topics.ts';
+import { orUndoRepo } from './undo-new-repo.ts';
 
 type RepoFileToWrite = { path: string; base64: string };
 
@@ -52,9 +53,12 @@ export async function createRepo(
   const host = getGitHost();
   const repo = await makeRepoWithFreeName(host, repoName, details.description);
   const files = listFiles(projectData, metaData, details.thumbnail);
-  await Promise.all(
-    files.map((file) => host.putFile(repo.name, { ...file, message: `Add ${file.path}` })),
-  );
-  await host.setTopics(repo.name, sanitizeTopics(details.theme.split(',')));
-  return repo.htmlUrl;
+  return orUndoRepo(repo.name, async () => {
+    // One after the other, so when one fails no other is still being written.
+    for (const file of files) {
+      await host.putFile(repo.name, { ...file, message: `Add ${file.path}` });
+    }
+    await host.setTopics(repo.name, sanitizeTopics(details.theme.split(',')));
+    return repo.htmlUrl;
+  });
 }

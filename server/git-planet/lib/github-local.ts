@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { FileToPut, GitHost, NewBranch, RepoFile } from './git-host.ts';
 import { httpError } from './http-error.ts';
@@ -143,7 +143,13 @@ export const githubLocal: GitHost = {
     checkSpace(folder, MOST_NEW_BYTES);
     mkdirSync(folder, { recursive: true });
     // With no template, the repo gets no example hooks, which only take space.
-    await git(folder, ['init', '--bare', '--template=', '--initial-branch', MAIN]);
+    try {
+      await git(folder, ['init', '--bare', '--template=', '--initial-branch', MAIN]);
+    } catch (error) {
+      // An empty folder would keep the name taken.
+      rmSync(folder, { recursive: true, force: true });
+      throw error;
+    }
     writeFileSync(join(folder, 'description'), description);
     return { name, htmlUrl: localHtmlUrl(name) };
   },

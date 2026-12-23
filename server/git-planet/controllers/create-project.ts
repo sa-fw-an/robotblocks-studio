@@ -9,6 +9,7 @@ import { repoNameFrom } from '../lib/repo-name-from.ts';
 import { textField, textOrDefault } from '../lib/request-fields.ts';
 import { createRepo } from '../services/create-repo.ts';
 import { setOwner } from '../services/project-owners.ts';
+import { orUndoRepo } from '../services/undo-new-repo.ts';
 import type { SignedIn } from '../services/sessions.ts';
 
 function readCreateBody(body: unknown) {
@@ -72,9 +73,12 @@ export async function handleCreateProject(
   try {
     const repoUrl = await createRepo(freeRepoName(fields.repoName), projectData, metadata, fields);
     const repository = getRepoName(repoUrl);
-    runInTransaction(getDb(), () => {
-      insertProjectRow(repository, fields, username);
-      setOwner({ repoName: repository, accountId, remixedFrom: '' });
+    // This fails too when the account was deleted meanwhile.
+    await orUndoRepo(repository, () => {
+      runInTransaction(getDb(), () => {
+        insertProjectRow(repository, fields, username);
+        setOwner({ repoName: repository, accountId, remixedFrom: '' });
+      });
     });
     res.json({ success: true, repository });
   } catch (error) {

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { runGit } from '../lib/run-git.ts';
 import { makeForkMeta, shortName } from './fork-repo.ts';
+import { orUndoRepo } from './undo-new-repo.ts';
 
 const BOT = { name: 'Planet Bot', email: 'planet-bot@users.noreply.github.com' };
 
@@ -48,15 +49,17 @@ export async function forkWithHistory(
     // Every project repo is public, so cloning needs no token.
     await runGit(['clone', '--', host.cloneUrl(originalRepo), folder]);
     await host.createRepo(repoName, `Fork with history of ${originalRepo}`);
-    const oldMeta = readJsonFile(join(folder, 'metaData.json'), { theme: 'default' });
-    const meta = makeForkMeta(host.repoUrl(originalRepo), oldMeta, projectName);
-    await commitNewMeta(folder, meta);
-    const push = await host.pushAccess(repoName);
-    await runGit(['-C', folder, 'push', '--', push.url, 'HEAD:main'], push.env);
-    host.noteSize(repoName);
-    const projectData = readJsonFile(join(folder, 'projectData.json'), {});
-    const description = await host.getDescription(originalRepo);
-    return { repoName, success: true, projectData, description };
+    return await orUndoRepo(repoName, async () => {
+      const oldMeta = readJsonFile(join(folder, 'metaData.json'), { theme: 'default' });
+      const meta = makeForkMeta(host.repoUrl(originalRepo), oldMeta, projectName);
+      await commitNewMeta(folder, meta);
+      const push = await host.pushAccess(repoName);
+      await runGit(['-C', folder, 'push', '--', push.url, 'HEAD:main'], push.env);
+      host.noteSize(repoName);
+      const projectData = readJsonFile(join(folder, 'projectData.json'), {});
+      const description = await host.getDescription(originalRepo);
+      return { repoName, success: true, projectData, description };
+    });
   } finally {
     rmSync(folder, { recursive: true, force: true });
   }

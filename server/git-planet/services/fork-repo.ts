@@ -3,6 +3,7 @@ import { fieldOf } from '../../json.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { createMetaData } from '../lib/hash.ts';
 import { getRepoJson } from '../lib/repo-file.ts';
+import { orUndoRepo } from './undo-new-repo.ts';
 
 /** What a new fork gives back: its repo, its save (encoded for the app) and its description. */
 export type Fork = { repoName: string; projectData: string; description: string };
@@ -40,13 +41,14 @@ export async function forkRepo(originalRepo: string, projectName: string): Promi
     'projectData.json': save.base64,
     'metaData.json': Buffer.from(JSON.stringify(meta)).toString('base64'),
   };
-  await Promise.all(
-    Object.entries(files).map(([path, base64]) =>
-      host.putFile(repoName, { path, message: `Add ${path}`, base64 }),
-    ),
-  );
-  // Encoded the way getProjectData encodes an older repo's save, so the app decodes it the same way.
-  const encodedProjectData = Buffer.from(encodeURIComponent(save.text)).toString('base64');
-  const description = await host.getDescription(originalRepo);
-  return { repoName, projectData: encodedProjectData, description };
+  return orUndoRepo(repoName, async () => {
+    // One after the other, so when one fails no other is still being written.
+    for (const [path, base64] of Object.entries(files)) {
+      await host.putFile(repoName, { path, message: `Add ${path}`, base64 });
+    }
+    // Encoded the way getProjectData encodes an older repo's save, so the app decodes it the same way.
+    const encodedProjectData = Buffer.from(encodeURIComponent(save.text)).toString('base64');
+    const description = await host.getDescription(originalRepo);
+    return { repoName, projectData: encodedProjectData, description };
+  });
 }
