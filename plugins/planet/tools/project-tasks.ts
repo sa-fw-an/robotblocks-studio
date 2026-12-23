@@ -40,7 +40,9 @@ async function trackLater(parts: TaskParts, project: NewProject): Promise<string
   const id = crypto.randomUUID();
   const repoName = `waiting-${id}`;
   const drafts = await parts.planet.openDrafts();
-  await drafts.add({ kind: 'make', id, repoName, created: new Date().toISOString(), project });
+  const created = new Date().toISOString();
+  const username = parts.planet.readMemory().account?.username;
+  await drafts.add({ kind: 'make', id, repoName, created, project, username });
   const tracks = parts.api.program.read();
   const waiting = newMine({ repoName, title: project.title, account: null }, tracks.id);
   parts.planet.remember((memory) => addMine(memory, waiting));
