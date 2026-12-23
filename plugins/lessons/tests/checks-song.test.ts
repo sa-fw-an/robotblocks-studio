@@ -58,6 +58,13 @@ test('lesson 8 is done when Start plays A1 A2 B B A1 A2', () => {
   expect(isLessonDone(solvedLesson8(), LESSON_8)).toBe(true);
 });
 
+test('lesson 8 is done when calls differ from the actions only in capitals and spaces', () => {
+  const project = solvedLesson8();
+  playUnderStart(project, ['Action', 'Action1', 'ACTION2', 'Action2 ', 'action', 'action1']);
+
+  expect(isLessonDone(project, LESSON_8)).toBe(true);
+});
+
 test('lesson 8 is not done when the phrases play in another order', () => {
   const project = solvedLesson8();
   playUnderStart(project, ['action', 'action2', 'action1', 'action2', 'action', 'action1']);
