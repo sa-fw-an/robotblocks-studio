@@ -1,6 +1,6 @@
 import { defineBlock, nameKey } from '@rbs/plugin-api';
 import type { BlockCtx, BlockId, Project } from '@rbs/plugin-api';
-import { BLOCK_SLOTS, listBlocksFrom } from '../project-blocks';
+import { BLOCK_SLOTS, idsPluggedInto, listBlocksFrom } from '../project-blocks';
 
 function findActionNamed(ctx: BlockCtx, name: string): BlockId | undefined {
   const action = ctx.findStacks('logic.action').find(({ slots }) => {
@@ -10,10 +10,17 @@ function findActionNamed(ctx: BlockCtx, name: string): BlockId | undefined {
 }
 
 // The first block called this, like `forward`, `pen up` or `turtle.forward`, reading down each stack in turn.
+// A block plugged into a slot only gives a value, so it is passed over.
 function findBlockCalled(project: Project, name: string): BlockId | undefined {
   const blockName = nameKey(name).replaceAll(' ', '-');
   const ids = project.stacks.flatMap((stack) => listBlocksFrom(project, stack.top));
+  const plugged = new Set(
+    Object.values(project.blocks).flatMap(({ slots = {} }) =>
+      Object.values(slots).flatMap(idsPluggedInto),
+    ),
+  );
   return ids.find((id) => {
+    if (plugged.has(id)) return false;
     const fullName = project.blocks[id]?.name;
     return fullName === blockName || fullName?.endsWith(`.${blockName}`);
   });
