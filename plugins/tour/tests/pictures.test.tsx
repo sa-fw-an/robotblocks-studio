@@ -57,6 +57,14 @@ test("the run slides draw the toolbar's own Play, Stop, Step and speed icons", (
   }
 });
 
+test('the ask slide shows every mode of Ask', () => {
+  const picture = showPicture('ask');
+
+  for (const mode of ['helper', 'builder', 'tuneMaker', 'reflection']) {
+    expect(picture.textContent).toContain(`pictureWords.${mode}`);
+  }
+});
+
 test("the help slide draws the toolbar's own Help and Settings icons, and the tour's in the menu", () => {
   const picture = showPicture('help');
 
