@@ -20,8 +20,8 @@ export function useChat<Message extends SentMessage>() {
 
   /** Asks the AI with the chat and the learner's new message, if any, then adds the AI's reply. */
   const send = (message: Message | undefined, ask: AskChat<Message>) => {
-    // An ask with no message, like Reflection's summary, keeps what the learner is typing.
-    if (message !== undefined) setDraft('');
+    // A starter or button sends its own words, and keeps what the learner is typing.
+    if (message?.text === draft.trim()) setDraft('');
     startAsk({ message, ask });
   };
 

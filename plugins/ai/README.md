@@ -67,7 +67,7 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - **What it sends** (`ask-assistant.ts`, to `/ai/debug`): the guide to the code language (every block
   that is on, with its slots), the open project written as code, the project file itself, the last
   error, and the chat. The AI's earlier programs go back inside its messages.
-- **The error** (`run-failures.ts`, `debug-question.ts`): the last block that failed since Play, sent
+- **The error** (`run-failures.ts`, `debug-question.ts`): the project's last block that failed since Play, sent
   like `music.note failed with emptySlot`.
 - **Words or a program:** a question gets words, a bug gets a hint that leads to the fix, and a wish
   to make, change or fix a project gets a whole program in the code language.

@@ -32,15 +32,23 @@ export type ToolRecord = {
   actions: string[];
   // Changes the project, as a learner does while the AI works.
   changeBlocks: () => void;
+  // Opens another project, as a learner does while the AI works.
+  openAnother: () => void;
 };
 
 /** What Ask is shown with: the server check's answer, the tool block it was opened from, and how many
  * programs fail when they are tried unseen. */
-export type AskOptions = { check?: FeatureCheck; openedFrom?: string; failuresWhenTried?: number };
+export type AskOptions = {
+  check?: FeatureCheck;
+  openedFrom?: string;
+  failuresWhenTried?: number;
+  // Runs while an app action the Builder pressed is still at work.
+  duringAction?: () => Promise<void>;
+};
 
 // What the Builder reaches of the app: its actions, Undo and Stop, and a run no one sees.
-function addBuilderParts(base: BaseParts, record: ToolRecord, failuresWhenTried: number) {
-  let failuresLeft = failuresWhenTried;
+function addBuilderParts(base: BaseParts, record: ToolRecord, options: AskOptions) {
+  let failuresLeft = options.failuresWhenTried ?? 0;
   base.tools.stop = () => undefined;
   base.tools.undo = () => {
     record.actions.push('undo');
@@ -48,11 +56,15 @@ function addBuilderParts(base: BaseParts, record: ToolRecord, failuresWhenTried:
   };
   base.actions = {
     list: () => [{ name: 'tool.phrase-maker.grid', words: 'Open Phrase maker' }],
-    run: (name) => {
+    run: async (name) => {
       record.actions.push(name);
-      return Promise.resolve(true);
+      await options.duringAction?.();
+      return true;
     },
-    rename: () => Promise.resolve(),
+    rename: (title) => {
+      record.actions.push(`rename to ${title}`);
+      return Promise.resolve();
+    },
   };
   base.engine.renderHeadless = () => {
     const data = { block: 'n2', code: 'emptySlot', params: {} };
@@ -78,7 +90,11 @@ function keepProject(project: Project, edits: string[], tellChanged: () => void)
     current = { ...current, blocks: { ...current.blocks } };
     tellChanged();
   };
-  return { program: { read: () => current, apply }, changeBlocks };
+  const openAnother = () => {
+    current = { ...current, id: 'another' };
+    tellChanged();
+  };
+  return { program: { read: () => current, apply }, changeBlocks, openAnother };
 }
 
 /** Shows Ask over this project, as if opened from `openedFrom`, with the server check giving `check`. */
@@ -92,6 +108,7 @@ export async function showAsk(project: Project, options: AskOptions = {}): Promi
     edits: [],
     actions: [],
     changeBlocks: () => undefined,
+    openAnother: () => undefined,
   };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
@@ -100,7 +117,8 @@ export async function showAsk(project: Project, options: AskOptions = {}): Promi
   });
   base.program = { ...base.program, ...kept.program };
   record.changeBlocks = kept.changeBlocks;
-  addBuilderParts(base, record, options.failuresWhenTried ?? 0);
+  record.openAnother = kept.openAnother;
+  addBuilderParts(base, record, options);
   base.tools.showBlock = (block) => record.shownBlocks.push(block);
   base.tools.play = () => {
     record.plays += 1;

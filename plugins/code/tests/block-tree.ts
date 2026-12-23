@@ -36,7 +36,8 @@ function treeOf(source: CodeSource, id: BlockId): BlockTree {
   if (shape === undefined) throw new Error(`No code shape for ${block.name}`);
   const slots: Record<string, TreeValue> = {};
   for (const slot of shape.slots) {
-    slots[slot.name] = treeValue(source, block.slots?.[slot.name] ?? slot.default);
+    const saved = block.slots?.[slot.name];
+    slots[slot.name] = treeValue(source, saved === undefined ? slot.default : saved);
   }
   const inside: Record<string, BlockTree[]> = {};
   for (const mouth of shape.mouths) inside[mouth] = chainOf(source, block.inside?.[mouth]);

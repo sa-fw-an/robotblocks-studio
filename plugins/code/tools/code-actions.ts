@@ -20,15 +20,10 @@ export async function playProject(api: PluginApi, output: CodeConsole): Promise<
   if (!hasStarted) output.add({ kind: 'note', words: api.text.find('console.nothingPlays') });
 }
 
-type MoreParts = {
-  api: PluginApi;
-  code: string;
-  output: CodeConsole;
-  loadExample: (text: string) => void;
-};
+type MoreParts = { api: PluginApi; code: string; output: CodeConsole };
 
 /** The ⋯ menu's less used actions, the same while viewing and editing. */
-export function moreActions({ api, code, output, loadExample }: MoreParts): ToolAction[] {
+export function moreActions({ api, code, output }: MoreParts): ToolAction[] {
   const find = (key: string) => api.text.find(key);
   return [
     {
@@ -41,14 +36,6 @@ export function moreActions({ api, code, output, loadExample }: MoreParts): Tool
       },
     },
     {
-      name: 'example',
-      label: find('loadExample'),
-      icon: 'examples',
-      act: () => {
-        loadExample(writeExampleProgram(api.blocks, find('cantShow')));
-      },
-    },
-    {
       name: 'console',
       label: find(output.isShown ? 'console.hide' : 'console.show'),
       icon: 'panels',
@@ -57,6 +44,18 @@ export function moreActions({ api, code, output, loadExample }: MoreParts): Tool
       },
     },
   ];
+}
+
+/** Opens the editor with an example program. Only for viewing: while editing it would throw the typed code away. */
+export function exampleAction(api: PluginApi, loadExample: (text: string) => void): ToolAction {
+  return {
+    name: 'example',
+    label: api.text.find('loadExample'),
+    icon: 'examples',
+    act: () => {
+      loadExample(writeExampleProgram(api.blocks, api.text.find('cantShow')));
+    },
+  };
 }
 
 /** The bar's run actions: Play when stopped, Stop while running, and Continue, Step and Stop while paused. */
