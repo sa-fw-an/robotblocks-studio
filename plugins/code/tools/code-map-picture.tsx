@@ -76,8 +76,10 @@ function MapBoxShape({ api, box, notes, isDynamic, isLooping }: BoxProps): React
         if (top !== undefined) api.tools.showBlock(top);
       }}
       onKeyDown={(event) => {
-        if (top !== undefined && (event.key === 'Enter' || event.key === ' '))
-          api.tools.showBlock(top);
+        if (top === undefined || (event.key !== 'Enter' && event.key !== ' ')) return;
+        // Space would scroll the map too.
+        event.preventDefault();
+        api.tools.showBlock(top);
       }}
     >
       <title>{words}</title>
