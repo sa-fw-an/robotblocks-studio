@@ -91,7 +91,9 @@ export type Room = {
   passes: Pass[];
   // The hashes of passes ended when someone was removed, oldest first, to tell their owners so.
   endedPasses: Buffer[];
+  // Counted for each caller, and for all of them together.
   wrongPasswords: Refusals;
+  allWrongPasswords: Refusals;
   waiters: Map<string, Waiter>;
   askingEvent: string;
   mayAsk: IsAllowed;

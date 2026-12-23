@@ -19,7 +19,7 @@ The order of steps is adapted from ProseMirror's collaborative editing server: s
 `access` says who may join. The host chooses it, and may change it later:
 
 - `open`: anyone with the code.
-- `password`: people who also know the password, of 4 to 64 characters.
+- `password`: people who also know the password, of 6 to 64 characters.
 - `ask`: people wait at the door until the host lets them in.
 
 Making or joining a room also gives back a `pass`. Joining again with it skips the password and the asking, so a page that reloads goes straight back in, and is not in the list twice. A pass that ended because someone was removed gets 403 `pass-ended`; any other that is not good counts as none. Each member has a `color` from 0 to 7, so one person looks the same in everyone's app. It is the lowest one nobody here has, or with more than eight people one that the fewest have. The pass remembers it: someone who comes back gets the same one while it is free, and all tabs of one person share it.
@@ -38,7 +38,7 @@ A member's `place` is their pointer in the workspace and the blocks they selecte
 
 ## Routes
 
-Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives back a `member` id, which others see, and a `key`, which is that member's secret. Every other call needs both, except `door`, which needs the `waiting` id and `key` of someone who waits.
+Every route is at `/api/rooms`. Bodies are JSON. Making or joining a room gives back a `member` id, which others see, and a `key`, which is that member's secret. A `name` loses its line breaks and direction marks, and needs something to see. Every other call needs both, except `door`, which needs the `waiting` id and `key` of someone who waits.
 
 | Route | What |
 |---|---|
@@ -105,7 +105,7 @@ Each is a named number in `room-limits.ts`. The main ones:
 | Rooms one caller may make | 30 in 10 minutes, 50 at once |
 | Memory of the rooms one caller made | a quarter of `ROOMS_PROJECTS_MB`, and of `ROOMS_ASSETS_MB` |
 | Joins by one caller | 60 a minute |
-| Wrong passwords, and asking to come in, by one caller | 10 a minute of each for one room |
+| Wrong passwords, and asking to come in, by one caller | 10 a minute of each for one room; 100 wrong passwords a minute for a room from all callers |
 | Passwords being hashed at once | 100 in the whole server |
 | Changes to who may join by one host | 30 a minute |
 | People waiting at a room's door | 10, for 10 minutes each, or 30 seconds without a stream |

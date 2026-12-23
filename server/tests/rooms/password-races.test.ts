@@ -143,11 +143,14 @@ test('someone who hangs up while their password is checked takes no place in the
 test('while 100 passwords are being hashed, no more are taken', async () => {
   const address = await startRooms({ TRUST_PROXY: 'yes' });
   const ada = await makeClosedRoom(address, LOCKED);
-  const url = `${address}/${ada.room}/join`;
-  const joinFrom = (caller: string) => post(url, { name: 'Ben', password: 'red drum' }, caller);
+  const bob = await makeClosedRoom(address, LOCKED);
+  const joinFrom = (caller: string, room = ada.room) =>
+    post(`${address}/${room}/join`, { name: 'Ben', password: 'red drum' }, caller);
   hashing.isHeld = true;
-  // Each from its own address, past the limit on wrong passwords.
-  const joins = Array.from({ length: 100 }, (_item, index) => joinFrom(`10.0.1.${index}`));
+  // Each from its own address and in two rooms, past both limits on wrong passwords.
+  const joins = Array.from({ length: 100 }, (_item, index) =>
+    joinFrom(`10.0.1.${index}`, index % 2 === 0 ? ada.room : bob.room),
+  );
   await vi.waitFor(
     () => {
       expect(hashing.held).toHaveLength(100);
