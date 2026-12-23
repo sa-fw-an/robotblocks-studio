@@ -140,6 +140,16 @@ test('the percussion line is a one-line staff, its sounds on the line with stems
   expect(isFirstStemUp(plan)).toBe(true);
 });
 
+test('a tuplet of one note in the next beat does not join the beam of the note before it', () => {
+  const tuplet = { actual: 3, normal: 2, place: 'only' as const };
+  const alone = note(8, ['C5'], { length: makeFraction(1, 12), tuplet });
+  const bar = [note(8, ['C5']), note(8, ['C5']), alone];
+
+  const plan = planWrittenStaff(partOf([bar]), 'pitch', 90);
+
+  expect(plan.beams.map((group) => group.length)).toEqual([2]);
+});
+
 test('the notes of a tuplet group from its first to its last', () => {
   const triplet = (place: 'first' | 'middle' | 'last') =>
     note(8, ['C5'], { length: makeFraction(1, 12), tuplet: { actual: 3, normal: 2, place } });
