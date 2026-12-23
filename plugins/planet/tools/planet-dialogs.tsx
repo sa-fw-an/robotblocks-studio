@@ -135,7 +135,7 @@ function RemoveQuestion({ planet, dialog, ask }: OwnProps<'remove'>): ReactNode 
   return (
     <AskDialog
       api={planet.api}
-      words="removeDialog"
+      words={moment === null ? 'removeProjectDialog' : 'removeDialog'}
       fill={{ message: moment === null ? target.title : wordsOf(planet, moment) }}
       confirm={() => {
         ask(null);

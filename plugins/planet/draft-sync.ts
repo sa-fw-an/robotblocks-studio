@@ -15,7 +15,7 @@ type Synced = { sent: number; refusal?: string };
 
 type SignedInParts = SyncParts & { session: Session };
 
-// One sync at a time for each start of the plugin: the online event and a finished task may both ask.
+// One tab at a time sends or removes drafts; this keeps two parts of one tab from doing so at once too.
 const syncing = new WeakSet<PlanetState>();
 
 // The ids of drafts the server refused for good. Each stays kept, but goes again only after the page loads again, and
@@ -85,26 +85,33 @@ async function sendAll(parts: SignedInParts): Promise<Synced> {
   return synced;
 }
 
-// Every open tab hears that the browser is back online, and all have the same drafts, so one tab at a time sends them.
-async function whenNoOtherTabSends(send: () => Promise<Synced>): Promise<Synced> {
-  // Browsers have no locks on a page served over plain http.
-  if (!('locks' in navigator)) return send();
-  const name = `robotblocks-planet-sync:${new URL('./', location.href).pathname}`;
-  return navigator.locks.request(name, { ifAvailable: true }, (lock) =>
-    lock === null ? { sent: 0 } : send(),
-  );
+/** Does work with the drafts while nobody sends them, in this tab or another. Gives back undefined, doing nothing, when
+ * they are being sent now. */
+export async function whenNotSending<Result>(
+  planet: PlanetState,
+  work: () => Promise<Result>,
+): Promise<Result | undefined> {
+  if (syncing.has(planet)) return undefined;
+  syncing.add(planet);
+  try {
+    // Browsers have no locks on a page served over plain http.
+    if (!('locks' in navigator)) return await work();
+    const name = `robotblocks-planet-sync:${new URL('./', location.href).pathname}`;
+    return await navigator.locks.request(name, { ifAvailable: true }, (lock) =>
+      lock === null ? undefined : work(),
+    );
+  } finally {
+    syncing.delete(planet);
+  }
 }
 
 /** Sends every draft saved offline to the signed-in account on Planet, oldest first. Signed out, they wait. */
 export async function syncDrafts(parts: SyncParts): Promise<Synced> {
   const session = readSession(parts.planet);
-  if (session === undefined || syncing.has(parts.planet)) return { sent: 0 };
-  syncing.add(parts.planet);
-  try {
-    return await whenNoOtherTabSends(() => sendAll({ ...parts, session }));
-  } finally {
-    syncing.delete(parts.planet);
-  }
+  if (session === undefined) return { sent: 0 };
+  // Every open tab hears that the browser is back online, and all have the same drafts, so one at a time sends them.
+  const synced = await whenNotSending(parts.planet, () => sendAll({ ...parts, session }));
+  return synced ?? { sent: 0 };
 }
 
 /** True while a draft of this project has yet to go, so a newer version must wait behind it. */

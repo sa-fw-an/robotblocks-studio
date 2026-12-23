@@ -182,7 +182,13 @@
   },
   "removeDialog": {
     "title": "¿Quitar esto?",
-    "body": "“{message}” solo está en este navegador y no ha llegado a Planet. Si lo quitas, no se puede recuperar. El proyecto que tienes abierto queda como está.",
+    "body": "“{message}” solo está en este navegador y no ha llegado a Planeta. Si lo quitas, no se puede recuperar. El proyecto que tienes abierto queda como está.",
+    "confirm": "Quitar",
+    "cancel": "Conservar"
+  },
+  "removeProjectDialog": {
+    "title": "¿Quitar este proyecto?",
+    "body": "“{message}” todavía no ha llegado a Planeta. También se quitan todos sus momentos que esperan en este navegador, y no se pueden recuperar. El proyecto que tienes abierto queda como está.",
     "confirm": "Quitar",
     "cancel": "Conservar"
   },
@@ -257,7 +263,7 @@
     "off": "Este servidor funciona sin Planeta.",
     "noAnswer": "Planeta no responde. Inténtalo de nuevo en un momento.",
     "tooMany": "Demasiados a la vez. Espera un rato y vuelve a intentarlo.",
-    "full": "Planet está lleno. Por ahora no cabe nada nuevo.",
+    "full": "Planeta está lleno. Por ahora no cabe nada nuevo.",
     "wrongKey": "Tu cuenta no puede cambiar ese proyecto.",
     "notFound": "Ese proyecto ya no está en Planeta.",
     "badInput": "Planeta no pudo usar eso. Revisa las palabras e inténtalo de nuevo.",
@@ -276,7 +282,8 @@
     "notYourPassword": "Esa no es tu contraseña.",
     "wrongCode": "El nombre de usuario o el código de recuperación no son correctos.",
     "tooManyTries": "Demasiados intentos. Espera unos minutos y prueba otra vez.",
-    "draftsNeedSignIn": "Inicia sesión para enviar a Planeta lo que guardaste sin conexión."
+    "draftsNeedSignIn": "Inicia sesión para enviar a Planeta lo que guardaste sin conexión.",
+    "onItsWay": "Ya llegó a Planeta, o está en camino, así que no se ha quitado."
   },
   "link": {
     "pressPlay": "Pulsa Reproducir para escuchar este proyecto.",

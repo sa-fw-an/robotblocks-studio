@@ -38,8 +38,10 @@ export function wordsOf(planet: Planet, moment: Moment): string {
 }
 
 function removeAction({ planet, target, moment, ask }: RowProps): Action {
+  const words = planet.api.text.find('removeDialog.confirm');
   return {
-    words: planet.api.text.find('removeDialog.confirm'),
+    words,
+    label: `${words}: ${wordsOf(planet, moment)}`,
     look: 'is-small is-quiet',
     icon: 'trash',
     act: () => {
