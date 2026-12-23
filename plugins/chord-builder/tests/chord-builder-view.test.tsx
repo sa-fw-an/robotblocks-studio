@@ -223,6 +223,14 @@ test('picking a key writes it into the tool block’s set-key in one edit step, 
   ]);
 });
 
+test('a new key and its set-key block are kept in one edit step, so one undo takes back both', async () => {
+  const record = await showChordBuilder({ setup: [SET_KEY_G] });
+
+  pick('Key', 'D minor');
+
+  expect(record.keptWith.map((step) => step?.label)).toEqual(['chord-builder.steps.changeKey']);
+});
+
 test('with no set-key inside the tool block, picking a key changes only the tool', async () => {
   const record = await showChordBuilder();
 
