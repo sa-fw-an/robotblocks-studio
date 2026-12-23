@@ -5,6 +5,7 @@ import {
   openPlanetMenu,
   openWithPlanet,
   planetPage,
+  signInWhenAsked,
   trackProject,
 } from './planet-page';
 
@@ -20,12 +21,13 @@ test('Time travel lists the saved moments, and Save this moment adds one with it
   page,
 }) => {
   const calls = await fakePlanet(page, {
-    '/create': { success: true, key: 'k1', repository: 'Square-spiral' },
+    '/create': { success: true, repository: 'Square-spiral' },
     '/edit': { message: 'Project updated successfully' },
     '/commitHistory': COMMITS,
   });
   await openWithPlanet(page);
   await trackProject(page, 'Square spiral');
+  await signInWhenAsked(page);
 
   let menu = await openPlanetMenu(page);
   await menu.getByRole('menuitem', { name: 'Save this moment…' }).click();
@@ -35,7 +37,7 @@ test('Time travel lists the saved moments, and Save this moment adds one with it
   await expect(notification(page, 'Moment saved. It is in Time travel.')).toBeVisible();
   expect(calls.find((call) => call.path === '/edit')).toMatchObject({
     method: 'PUT',
-    body: { repoName: 'Square-spiral', key: 'k1', commitMessage: 'Bigger square' },
+    body: { repoName: 'Square-spiral', commitMessage: 'Bigger square' },
   });
 
   menu = await openPlanetMenu(page);
