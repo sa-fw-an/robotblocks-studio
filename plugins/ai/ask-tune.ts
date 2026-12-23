@@ -17,9 +17,15 @@ export type TuneMessage = {
 // The server takes 12 messages; a tune is a few thousand characters at most.
 const CHAT_CAP: ChatCap = { mostMessages: 10, mostCharacters: 16_000 };
 
+// The server refuses the whole chat when one AI message, with its tune, is longer than this.
+const MOST_MESSAGE_CHARACTERS = 5_000;
+
 // The tune goes back inside the AI's message, so "slower" changes the tune it made last.
 function sentText(message: TuneMessage): string {
-  return message.abc === undefined ? message.text : `${message.text}\n\n${message.abc}`;
+  if (message.abc === undefined) return message.text;
+  const whole = `${message.text}\n\n${message.abc}`;
+  if (whole.length <= MOST_MESSAGE_CHARACTERS) return whole;
+  return `${message.text}\n\n(The tune is too long to send again.)`;
 }
 
 /** Sends the chat to the Tune maker's route and gives the AI's tune with its words. */
