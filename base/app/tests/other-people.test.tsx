@@ -66,6 +66,23 @@ test('the blocks they selected have a ring, and the name sits on the selected on
   expect(document.querySelectorAll('.rbs-person-tags')).toHaveLength(1);
 });
 
+test('the name shows once while the pointer is on the selected block, and stays there after it fades', async () => {
+  const mounted = await mountEditor(project);
+  vi.useFakeTimers();
+  const listTags = () => document.querySelectorAll('.rbs-person-tags .rbs-person-name');
+  showPeople(mounted, [ben({ x: 305, y: 5, blocks: ['b1'] })]);
+  expect(listTags()).toHaveLength(0);
+
+  showPeople(mounted, [ben({ x: 100, y: 200, blocks: ['b1'] })]);
+  expect(listTags()).toHaveLength(1);
+
+  showPeople(mounted, [ben({ x: 305, y: 5, blocks: ['b1'] })]);
+  act(() => {
+    vi.advanceTimersByTime(5000);
+  });
+  expect(listTags()).toHaveLength(1);
+});
+
 test('a person with no place is not drawn', async () => {
   showPeople(await mountEditor(project), [{ id: 'm2', name: 'Ben', color: 0, place: null }]);
 
