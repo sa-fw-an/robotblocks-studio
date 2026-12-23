@@ -10,6 +10,7 @@ import { fillWords } from '../window/language-files';
 import { EmptyState } from '../window/EmptyState';
 import type { OpenReport } from '../window/open-report';
 import { FileButton } from '../window/FileButton';
+import type { UserSettings } from '../window/user-settings';
 import type { ChooseForSameProject } from './project-files';
 import { makeAnyFileOpening, openAnyFile } from './open-any-file';
 import { openAsChosen } from './open-choice';
@@ -37,6 +38,8 @@ export type MyProjectsProps = {
   registry: Pick<Registry, 'fileOpeners'>;
   /** Where the file openers' own lines are shown. */
   openReport: Pick<OpenReport, 'showPluginLines'>;
+  /** Hears of the settings a backup brings. */
+  userSettings: Pick<UserSettings, 'change'>;
 };
 
 async function readBytes(file: File): Promise<Uint8Array> {
@@ -50,6 +53,7 @@ function BackupButtons(props: {
   findText: FindText;
   attempt: Attempt;
   choose: ChooseForSameProject;
+  userSettings: Pick<UserSettings, 'change'>;
 }) {
   const { storage, findText } = props;
   async function exportEverything(): Promise<void> {
@@ -67,7 +71,11 @@ function BackupButtons(props: {
         accept=".zip"
         onFile={(file) =>
           void props.attempt(async () => {
-            await storage.importBackup(await readBytes(file), props.choose);
+            const settings = await storage.importBackup(await readBytes(file), props.choose);
+            // The running app keeps its settings in memory, so they are changed there too.
+            for (const [name, value] of Object.entries(settings)) {
+              await props.userSettings.change(name, value);
+            }
           })
         }
       />
@@ -229,7 +237,7 @@ export function MyProjects(props: MyProjectsProps) {
         announcer={props.announcer}
         attempt={attempt}
       />
-      <BackupButtons storage={storage} findText={findText} attempt={attempt} choose={choose} />
+      <BackupButtons {...props} attempt={attempt} choose={choose} />
       {dialogs}
     </section>
   );

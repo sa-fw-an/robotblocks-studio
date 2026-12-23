@@ -50,6 +50,7 @@ export function ProjectDialog(props: ProjectDialogProps): ReactNode {
         mergeSpot={props.mergeSpot}
         registry={props.exportParts.kernel.registry}
         openReport={props.openReport}
+        userSettings={props.userSettings}
       />
     </WindowDialog>
   );
