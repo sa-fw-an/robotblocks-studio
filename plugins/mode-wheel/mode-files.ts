@@ -62,7 +62,7 @@ export function writeModeJson(name: string, mode: WheelMode): string {
 
 // A pitch word is cents when it has a dot, else a ratio like 3/2 or a whole number like 2.
 function centsOfWord(word: string): number | undefined {
-  if (word.includes('.')) return /^\d+(\.\d*)?$/.test(word) ? Number(word) : undefined;
+  if (word.includes('.')) return /^(\d+\.\d*|\.\d+)$/.test(word) ? Number(word) : undefined;
   const match = /^(\d+)(?:\/(\d+))?$/.exec(word);
   if (match === null) return undefined;
   const ratio = Number(match[1]) / Number(match[2] ?? '1');
@@ -99,16 +99,25 @@ function modeOfCents(cents: readonly number[], wheel: StepGrid): WheelMode | Mod
   return { problem: 'notEqual' };
 }
 
+// The description, which may be empty, then the count and the pitch lines. Lines starting with `!` are comments.
+function splitScala(text: string, fallbackName: string) {
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !line.startsWith('!'));
+  // A first line of only digits is the count, for a file with no description.
+  const [first = ''] = lines;
+  const hasDescription = !/^\d+$/.test(first);
+  const [countLine = '', ...pitchLines] = lines.slice(hasDescription ? 1 : 0);
+  return { name: hasDescription ? first : fallbackName, countLine, pitchLines };
+}
+
 function readModeScala(
   text: string,
   fallbackName: string,
   wheel: StepGrid,
 ): ModeFile | ModeFileProblem {
-  const lines = text
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0 && !line.startsWith('!'));
-  const [name = '', countLine = '', ...pitchLines] = lines;
+  const { name, countLine, pitchLines } = splitScala(text, fallbackName);
   const count = Number(countLine);
   if (!/^\d+$/.test(countLine) || count < 1 || pitchLines.length !== count) {
     return { problem: 'badScala' };
@@ -120,7 +129,7 @@ function readModeScala(
     wheel,
   );
   if ('problem' in mode) return mode;
-  return { name: name === '' ? fallbackName : name, mode };
+  return { name, mode };
 }
 
 // The text as plain values, or undefined when it isn't JSON.
@@ -145,13 +154,13 @@ function isStepCount(edo: PlainValue | undefined): edo is number {
   return Number.isInteger(edo) && Number(edo) >= FEWEST_STEPS && Number(edo) <= MOST_STEPS;
 }
 
-// The parsed file is unknown data, so each field is checked before it is used.
 // A file of the wheel's own tuning keeps it; any other tuning is read as equal steps.
 function tuningOfJson(temperament: PlainValue | undefined, edo: number, wheel: StepGrid): string {
   const isWheels = temperament === wheel.tuning && edo === wheel.cents.length;
   return isWheels ? wheel.tuning : EQUAL_STEPS;
 }
 
+// The parsed file is unknown data, so each field is checked before it is used.
 function readModeJson(
   text: string,
   fallbackName: string,
