@@ -94,6 +94,17 @@ test('what a print block prints shows with the line of its code', async () => {
   expect(screen.getByRole('log').textContent).toContain('Line 3: hello');
 });
 
+test('text with $ signs in it prints as it is', async () => {
+  const { sendMessage } = await showCode(ONE_CLEAR);
+
+  await act(async () => {
+    sendMessage('logic.printed', { text: '$$5 $&', thread: 1, block: 'b1' });
+    await Promise.resolve();
+  });
+
+  expect(screen.getByRole('log').textContent).toContain('Line 2: $$5 $&');
+});
+
 test('blocks of a run of edited code never take the id of a block in the project', async () => {
   const { record } = await showCode(makeProject({ code1: { name: 'turtle.clear' } }, ['code1']));
   fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));

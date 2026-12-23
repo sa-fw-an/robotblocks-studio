@@ -34,9 +34,9 @@ function shortName(name: string): string {
 
 // What a box is, in words, like `action jump`.
 function boxWords(api: PluginApi, box: MapBox): string {
-  if (box.top === undefined) return api.text.find('map.missing').replace('{name}', box.name);
+  if (box.top === undefined) return api.text.find('map.missing').replace('{name}', () => box.name);
   if (!box.isAction) return box.name === '' ? api.text.find('map.start') : box.name;
-  return api.text.find('map.action').replace('{name}', box.name);
+  return api.text.find('map.action').replace('{name}', () => box.name);
 }
 
 // How an action calls itself, in a sentence; none when it doesn't.

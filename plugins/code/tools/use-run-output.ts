@@ -22,7 +22,10 @@ function blockToShow(api: PluginApi, block: BlockId | undefined): BlockId | unde
 // A printed line starts with its code line when the code shows the print block.
 function printedWords(api: PluginApi, text: string, line: number | undefined): string {
   if (line === undefined) return text;
-  return api.text.find('console.printed').replace('{line}', String(line)).replace('{text}', text);
+  return api.text
+    .find('console.printed')
+    .replace('{line}', String(line))
+    .replace('{text}', () => text);
 }
 
 /** While the tool is open, each run's printed words and block errors go to the console, with their code line. */

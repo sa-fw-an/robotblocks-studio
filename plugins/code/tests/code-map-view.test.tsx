@@ -75,6 +75,14 @@ test('Zoom in makes the map bigger, and the percentage puts it back', async () =
   expect(widthNow()).toBe(width);
 });
 
+test('an action whose name has $ signs shows it as it is', async () => {
+  await showCode(makeProject({ a1: { name: 'logic.action', slots: { name: '$$' } } }, ['a1']));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Code map' }));
+
+  expect(screen.getByRole('button', { name: 'action $$' })).toBeTruthy();
+});
+
 test('dragging an empty place moves the view, and a press on a box still shows its stack', async () => {
   const { record } = await showMap();
   const map = screen.getByRole('group', { name: 'Code map' });
