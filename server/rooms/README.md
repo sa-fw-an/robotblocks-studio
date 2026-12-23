@@ -96,7 +96,8 @@ To run more than one process, all calls for one room must reach the same process
 | `rooms.ts` | Making, joining, leaving and ending a room, and checking a member's key. |
 | `steps.ts` | Checking and numbering steps, and keeping snapshots. |
 | `step-history.ts` | The list of numbered steps of one room. |
-| `member-streams.ts` | The event streams. |
+| `member-streams.ts`, `stream-writes.ts` | The event streams of members, and writing to one. |
+| `codes.ts` | Making ids and secrets, and comparing keys. |
 | `assets.ts` | The sounds and pictures. |
 | `memory.ts` | Counting the memory rooms use, in all and for each caller who made some. |
 | `refusals.ts` | Counting the calls refused to each caller. |

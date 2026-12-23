@@ -2,26 +2,11 @@ import type { ServerResponse } from 'node:http';
 import { eventText, PING_EVERY_MS } from '../routes/events.ts';
 import { MOST_STREAMS_A_MEMBER } from './room-limits.ts';
 import type { Member, MemberStream, Room } from './room-types.ts';
+import { canWrite, closeStream, write } from './stream-writes.ts';
 
 const PING_EVENT = eventText('ping', {});
 const RESTART_EVENT = eventText('restart', {});
 const ENDED_EVENT = eventText('ended', {});
-
-// Not blocked, and not ended or cut off while its 'close' event is still on the way.
-function canWrite({ isBlocked, response }: MemberStream): boolean {
-  return !isBlocked && !response.writableEnded && !response.destroyed;
-}
-
-function write(stream: MemberStream, event: string | Buffer): void {
-  // `write` says false when the reader is slow; 'drain' tells when it has caught up.
-  stream.isBlocked = !stream.response.write(event);
-}
-
-// Ends a stream with a last event. A blocked reader would never take it, so that one is cut off.
-function closeStream(stream: MemberStream, lastEvent: string): void {
-  if (stream.isBlocked) stream.response.destroy();
-  else stream.response.end(lastEvent);
-}
 
 // Sends what this stream has not had yet. Its place is `sentSeq`, so no step is lost, repeated or out of order.
 function sendWaiting(room: Room, stream: MemberStream): void {

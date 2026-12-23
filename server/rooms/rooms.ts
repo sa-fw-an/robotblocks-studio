@@ -1,7 +1,7 @@
-import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { fieldOf, readTrimmedText } from '../json.ts';
 import type { Reply } from '../json.ts';
 import { makeRateLimit } from '../rate-limit.ts';
+import { isSameKey, makeCode, makePublicId, makeSecret } from './codes.ts';
 import { countBytes, hasSpace } from './memory.ts';
 import { endStreams, tellMembers } from './member-streams.ts';
 import { BAD_REQUEST, FORBIDDEN, NO_ROOM, ROOM_FULL } from './replies.ts';
@@ -21,12 +21,6 @@ import { StepHistory } from './step-history.ts';
 
 // 16 bytes are 128 bits: far too many to guess.
 const ROOM_CODE_BYTES = 16;
-const MEMBER_ID_BYTES = 9;
-const KEY_BYTES = 32;
-
-function makeCode(byteCount: number): string {
-  return randomBytes(byteCount).toString('base64url');
-}
 
 export function makeRooms(limits: ServerLimits, now: () => number): Rooms {
   return {
@@ -45,8 +39,8 @@ function readName(body: unknown): string | undefined {
 
 function addMember(room: Room, name: string, now: () => number): Member {
   const member: Member = {
-    id: makeCode(MEMBER_ID_BYTES),
-    key: makeCode(KEY_BYTES),
+    id: makePublicId(),
+    key: makeSecret(),
     name,
     streams: new Set(),
     quietSince: now(),
@@ -106,13 +100,6 @@ export function joinRoom(rooms: Rooms, room: Room, body: unknown): Reply {
   const { id, key } = addMember(room, name, rooms.now);
   const project = room.project.toString();
   return { status: 200, body: { member: id, key, seq: room.projectSeq, project } };
-}
-
-// Takes the same time however much of the key is right, so the time tells a guesser nothing.
-function isSameKey(sent: string, key: string): boolean {
-  const sentBytes = Buffer.from(sent);
-  const keyBytes = Buffer.from(key);
-  return sentBytes.length === keyBytes.length && timingSafeEqual(sentBytes, keyBytes);
 }
 
 /** The room and member a call comes from, or the reply that refuses it. `sender` holds their `member` and `key`. */
