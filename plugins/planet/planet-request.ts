@@ -12,6 +12,7 @@ const PROBLEMS: Readonly<Record<number, string>> = {
   404: 'notFound',
   413: 'tooBig',
   429: 'tooMany',
+  507: 'full',
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */

@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
 import { fieldOf } from '../../json.ts';
 import { getDb } from '../lib/db.ts';
-import { logError } from '../lib/log-error.ts';
+import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
 import { updateProjectDataFile } from '../services/update-repo.ts';
 
@@ -25,7 +25,6 @@ export async function handleEditProject(req: Request, res: Response): Promise<vo
       .run(new Date().toISOString(), repoName);
     res.status(200).json({ message: 'Project updated successfully' });
   } catch (error) {
-    logError('handleEditProject', error);
-    res.status(500).json({ error: 'Failed to update project' });
+    answerFailure(res, 'handleEditProject', error, 'Failed to update project');
   }
 }

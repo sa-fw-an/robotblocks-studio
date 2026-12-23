@@ -3,6 +3,7 @@ import { config } from '../config/git-config.ts';
 import { getInstallationToken } from '../services/get-token.ts';
 import type { FileToPut, GitHost, RepoFile } from './git-host.ts';
 import { getAuthenticatedOctokit } from './octokit.ts';
+import { gitEnvironment } from './run-git.ts';
 
 const API_VERSION = { 'X-GitHub-Api-Version': '2022-11-28' };
 
@@ -43,12 +44,11 @@ async function putFile(octokit: Octokit, repo: string, file: FileToPut): Promise
 // where another program on this computer could read it.
 async function pushAccess(repo: string) {
   const basic = Buffer.from(`x-access-token:${await getInstallationToken()}`).toString('base64');
-  const env = {
-    ...process.env,
+  const env = gitEnvironment({
     GIT_CONFIG_COUNT: '1',
     GIT_CONFIG_KEY_0: 'http.https://github.com/.extraheader',
     GIT_CONFIG_VALUE_0: `AUTHORIZATION: basic ${basic}`,
-  };
+  });
   return { url: `https://github.com/${config.org}/${repo}.git`, env };
 }
 
@@ -158,4 +158,6 @@ export const githubReal: GitHost = {
     return `https://github.com/${config.org}/${repo}.git`;
   },
   pushAccess,
+  sizeOf: () => 0,
+  noteSize: () => undefined,
 };

@@ -3,10 +3,18 @@ import { join } from 'node:path';
 import type { FileToPut, GitHost, RepoFile } from './git-host.ts';
 import { httpError } from './http-error.ts';
 import { branchSha, commitFile, git, gitBytes } from './local-git.ts';
-import { existingRepoFolder, localHtmlUrl, repoFolder } from './local-github-paths.ts';
+import { existingRepoFolder, isSafeName, localHtmlUrl, repoFolder } from './local-github-paths.ts';
 import { createIssue, createPull, listOpenPulls } from './local-github-records.ts';
+import { gitEnvironment } from './run-git.ts';
+import { checkSpace, folderBytes, noteSize } from './storage.ts';
 
 const MAIN = 'main';
+// Only a plain branch name or commit sha. Git reads more into other signs, like an option or a search.
+const SAFE_REF = /^[A-Za-z0-9._][A-Za-z0-9._/-]*$/;
+// A new project may be this big, so one is started only when all of it surely fits.
+const MOST_NEW_BYTES = 10_000_000;
+// The newest versions the app lists; older ones stay in the repo.
+const MOST_COMMITS_LISTED = 500;
 // Fields of one commit in `git log`, and commits, split by characters no message holds.
 const FIELD = '\x1f';
 const RECORD = '\x1e';
@@ -15,16 +23,20 @@ const writing = new Map<string, Promise<unknown>>();
 // One change at a time per repo, like GitHub: two at once would both build on the same newest commit.
 function inTurn<Result>(folder: string, work: () => Promise<Result>): Promise<Result> {
   const turn = (writing.get(folder) ?? Promise.resolve()).then(work, work);
-  writing.set(
-    folder,
-    turn.catch(() => undefined),
+  const ended = turn.then(
+    () => undefined,
+    () => undefined,
   );
+  writing.set(folder, ended);
+  // The last in line leaves nothing behind.
+  void ended.then(() => {
+    if (writing.get(folder) === ended) writing.delete(folder);
+  });
   return turn;
 }
 
-// A ref or branch from a request must never be read by git as an option, like `--output`.
 function checkRef(ref: string): string {
-  if (ref === '' || ref.startsWith('-')) throw httpError(404, 'Not Found');
+  if (!SAFE_REF.test(ref)) throw httpError(404, 'Not Found');
   return ref;
 }
 
@@ -51,6 +63,8 @@ async function putFile(repo: string, file: FileToPut): Promise<void> {
   const folder = existingRepoFolder(repo);
   const branch = checkRef(file.branch ?? MAIN);
   await inTurn(folder, async () => {
+    const content = Buffer.from(file.base64, 'base64');
+    checkSpace(folder, content.length);
     if (branch !== MAIN && (await branchSha(folder, branch)) === undefined)
       throw httpError(404, 'Branch not found');
     const current = await fileSha(folder, file.path, branch);
@@ -60,10 +74,11 @@ async function putFile(repo: string, file: FileToPut): Promise<void> {
       throw httpError(409, `${file.path} does not match ${String(file.sha)}`);
     await commitFile(folder, {
       path: file.path,
-      content: Buffer.from(file.base64, 'base64'),
+      content,
       message: file.message,
       branch,
     });
+    noteSize(folder);
   });
 }
 
@@ -72,6 +87,7 @@ async function listCommits(repo: string): Promise<unknown[]> {
   if ((await branchSha(folder, MAIN)) === undefined) return [];
   const log = await git(folder, [
     'log',
+    `--max-count=${MOST_COMMITS_LISTED}`,
     `--format=%H${FIELD}%an${FIELD}%ae${FIELD}%aI${FIELD}%B${RECORD}`,
     MAIN,
   ]);
@@ -96,8 +112,10 @@ export const githubLocal: GitHost = {
     const folder = repoFolder(name);
     if (existsSync(folder))
       throw httpError(422, 'Repository creation failed: name already exists on this account');
+    checkSpace(folder, MOST_NEW_BYTES);
     mkdirSync(folder, { recursive: true });
-    await git(folder, ['init', '--bare', '--initial-branch', MAIN]);
+    // With no template, the repo gets no example hooks, which only take space.
+    await git(folder, ['init', '--bare', '--template=', '--initial-branch', MAIN]);
     writeFileSync(join(folder, 'description'), description);
     return { name, htmlUrl: localHtmlUrl(name) };
   },
@@ -143,6 +161,12 @@ export const githubLocal: GitHost = {
     return existingRepoFolder(repo);
   },
   pushAccess(repo) {
-    return Promise.resolve({ url: existingRepoFolder(repo), env: process.env });
+    return Promise.resolve({ url: existingRepoFolder(repo), env: gitEnvironment() });
+  },
+  sizeOf(repo) {
+    return isSafeName(repo) ? folderBytes(repoFolder(repo)) : 0;
+  },
+  noteSize(repo) {
+    noteSize(repoFolder(repo));
   },
 };
