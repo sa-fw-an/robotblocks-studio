@@ -27,7 +27,8 @@ export function clientPoint(event: PointerEvent): Position {
   return { x: event.clientX, y: event.clientY };
 }
 
-function isOver(element: HTMLElement | null, point: Position): boolean {
+/** True when a point of the page is over an element's area, whatever is drawn on top. */
+export function isOver(element: HTMLElement | null, point: Position): boolean {
   if (element === null) return false;
   const rect = element.getBoundingClientRect();
   return (

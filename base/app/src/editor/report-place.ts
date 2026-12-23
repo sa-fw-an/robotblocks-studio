@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { BlockId, Position, WorkspacePlace } from '@rbs/plugin-api';
 import { worldArea } from './area';
 import type { BlockEditor } from './block-editor';
+import { clientPoint, isOver } from './drag-control';
 import { findBox } from './find-box';
 import { screenToWorld } from './pan-zoom';
 import { listSelectedTops } from './selection';
@@ -31,16 +32,22 @@ function findPlace(editor: BlockEditor, pointer: OwnPointer): WorkspacePlace | n
   return at === undefined ? null : { x: Math.round(at.x), y: Math.round(at.y), blocks };
 }
 
+function isOverWorkspace(editor: BlockEditor, event: PointerEvent): boolean {
+  const { workspace } = editor.elements;
+  // A lifted block is drawn above the workspace, right under the pointer.
+  if (editor.workspace.getState().drag !== undefined) return isOver(workspace, clientPoint(event));
+  return event.target instanceof Node && workspace?.contains(event.target) === true;
+}
+
 function movePointer(editor: BlockEditor, pointer: OwnPointer, event: PointerEvent): void {
   const isTouch = event.pointerType === 'touch';
   // A touch counts only where it went down: after that it pans, or drags a block.
   if (isTouch && event.type !== 'pointerdown') return;
-  const { workspace } = editor.elements;
-  const isOver = event.target instanceof Node && workspace?.contains(event.target) === true;
-  if (!isOver && (isTouch || !pointer.isOver)) return;
-  pointer.isOver = isOver;
-  if (isOver) {
-    const at = { x: event.clientX, y: event.clientY };
+  const isOverNow = isOverWorkspace(editor, event);
+  if (!isOverNow && (isTouch || !pointer.isOver)) return;
+  pointer.isOver = isOverNow;
+  if (isOverNow) {
+    const at = clientPoint(event);
     pointer.onPage = isTouch ? undefined : at;
     pointer.inWorld = screenToWorld(editor, at);
   }

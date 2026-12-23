@@ -115,6 +115,23 @@ test('a selection is told at once, and stays told when the pointer leaves', asyn
   ]);
 });
 
+test('the place goes on being told while a block is dragged, though the lifted block covers the workspace', async () => {
+  const mounted = await mountEditor(project);
+  const places = watch(mounted);
+  const mouse = { pointerId: 1, pointerType: 'mouse', button: 0 };
+  // happy-dom has no layout.
+  vi.spyOn(
+    mounted.editor.elements.workspace as HTMLElement,
+    'getBoundingClientRect',
+  ).mockReturnValue(new DOMRect(0, 0, 800, 600));
+
+  fireEvent.pointerDown(findBlock('step 0'), { ...mouse, clientX: 10, clientY: 30 });
+  fireEvent.pointerMove(findBlock('step 0'), { ...mouse, clientX: 100, clientY: 130 });
+  fireEvent.pointerMove(document.body, { ...mouse, clientX: 200, clientY: 230 });
+
+  expect(places.at(-1)).toEqual({ x: 200, y: 230, blocks: [] });
+});
+
 test('a touch is told where it went down, not as it moves', async () => {
   const mounted = await mountEditor(project);
   const places = watch(mounted);
