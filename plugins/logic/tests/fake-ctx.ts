@@ -15,6 +15,7 @@ import type {
   ThreadId,
   Value,
 } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 
 type FakeSetup = {
@@ -49,20 +50,7 @@ export type FakeWorld = FakeRecord & { ctx: BlockCtx };
 const THREAD = { id: 1, name: 'Stack 1', stack: 'b1', home: 'b1' };
 
 function makeProject(pluginData: Record<string, PlainValue>): Project {
-  return {
-    format: 1,
-    id: 'p_test',
-    title: 'Test',
-    created: '2026-10-22T00:00:00Z',
-    modified: '2026-10-22T00:00:00Z',
-    app: '0.0.0',
-    plugins: [{ name: 'logic', version: 1 }],
-    settings: {},
-    pluginData,
-    assets: [],
-    stacks: [],
-    blocks: {},
-  };
+  return { ...EMPTY_PROJECT, plugins: [{ name: 'logic', version: 1 }], pluginData };
 }
 
 function* waitFor(record: FakeRecord, pause: Pause): MayPause<void> {

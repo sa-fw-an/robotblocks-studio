@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { EditStep, Project, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
@@ -54,16 +55,7 @@ const findEnglish = makeFindWords({ 'save-points': english });
 const TOOL_WINDOW: ToolWindow = makeToolWindowStandIn();
 
 const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: '',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
+  ...EMPTY_PROJECT,
   stacks: [{ top: 'b1', x: 0, y: 0 }],
   blocks: { b1: { name: 'logic.start' } },
 };

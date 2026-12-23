@@ -1,6 +1,7 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { ExportCtx, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import {
   makePlugin,
   makeServicePlugin,
@@ -27,20 +28,7 @@ const PICTURE_NOW: StageEndPicture = {
   sprites: [],
 };
 
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: 'Drawing',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Drawing' };
 
 function notUsed(): never {
   throw new Error('not used');

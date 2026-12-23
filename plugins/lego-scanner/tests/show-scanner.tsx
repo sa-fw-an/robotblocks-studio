@@ -2,6 +2,7 @@ import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
 import type { EditStep, NewBlock, Project, ToolWindow } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
@@ -103,20 +104,7 @@ const PITCHES: MusicPitchesService = {
 
 const findEnglish = makeFindWords({ [info.name]: english });
 
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: 'Song',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Song' };
 
 function notInThisFake(): never {
   throw new Error('This tool should not need this');

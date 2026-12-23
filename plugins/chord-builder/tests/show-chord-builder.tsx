@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { MusicPitchesService } from '../../music/services';
@@ -45,17 +46,8 @@ const findEnglish = makeFindWords({ [info.name]: english });
 
 function projectWithToolBlock(bars: number): Project {
   return {
-    format: 1,
-    id: 'p1',
+    ...EMPTY_PROJECT,
     title: 'Song',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [],
     blocks: { tool1: { name: 'chord-builder.chord-builder', slots: { bars } } },
   };
 }

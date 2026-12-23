@@ -1,5 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { AddedFile, EditStep, Project, ProjectAsset, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import {
   makePlugin,
   makeServicePlugin,
@@ -101,15 +102,8 @@ export function samplerProject(inside: ProjectBlock[] = []): Project {
   });
   if (inside.length > 0) blocks.top = { name: 'sampler.sampler', inside: { do: 'in1' } };
   return {
-    format: 1,
+    ...EMPTY_PROJECT,
     id: 'test',
-    title: 'Test',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
     assets: [VOICE_FILE],
     stacks: [{ top: 'top', x: 0, y: 0 }],
     blocks,

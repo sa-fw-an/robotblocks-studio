@@ -1,6 +1,7 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts, CatalogEntry } from '@rbs/kernel';
 import type { PlainValue, Project, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { StageColor, StagePointerEvent, StagePointerService } from '../../stage/services';
 import contents from '../main';
@@ -57,9 +58,7 @@ function makeFakeStage(): {
 }
 
 function projectWith(blocks: Record<string, ProjectBlock>): Project {
-  const made = '2026-10-22T00:00:00Z';
-  const empty = { format: 1, id: 'p_test', title: '', created: made, modified: made, app: '' };
-  return { ...empty, plugins: [], settings: {}, pluginData: {}, assets: [], stacks: [], blocks };
+  return { ...EMPTY_PROJECT, blocks };
 }
 
 function stageStandIn(fake: ReturnType<typeof makeFakeStage>): CatalogEntry {

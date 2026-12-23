@@ -10,6 +10,7 @@ import type {
   Project,
   Signal,
 } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { FakeFailure, runBlockToEnd } from '../../../base/kernel/tests/run-block';
 import type { MoveTiming } from '../../music/services';
 import { makeFakeStage } from './fake-stage';
@@ -23,22 +24,6 @@ export type FakeRun = {
   moveTiming: MoveTiming;
   settings: Record<string, PlainValue>;
   project: Project;
-};
-
-/** A project with no blocks, for a test to spread and fill. */
-export const EMPTY_PROJECT: Project = {
-  format: 1,
-  id: 'test',
-  title: 'Test',
-  created: '2026-10-01T10:00:00Z',
-  modified: '2026-10-01T10:00:00Z',
-  app: 'test',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
 };
 
 /** One thread in the fake run. A test sets `now` and what its mouths run. */

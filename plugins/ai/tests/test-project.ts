@@ -1,10 +1,10 @@
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 
 /** A project of these blocks, with a stack for each top block given. */
 function projectOf(blocks: Record<string, ProjectBlock>, tops: string[]): Project {
-  const project = { format: 1, id: 'p1', title: '', created: '', modified: '', app: '' };
   const stacks = tops.map((top) => ({ top, x: 0, y: 0 }));
-  return { ...project, plugins: [], settings: {}, pluginData: {}, assets: [], stacks, blocks };
+  return { ...EMPTY_PROJECT, stacks, blocks };
 }
 
 /** A start holding a repeat of one note, with a plugged-in random as the repeat's count. */

@@ -1,22 +1,16 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import info from '../plugin';
 import { upgrades } from '../upgrades';
 
 function oldProject(): Project {
+  // Its own settings, since the upgrade writes into them.
   return {
-    format: 1,
-    id: 'p_old',
+    ...EMPTY_PROJECT,
     title: 'Old',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [{ name: 'turtle', version: 1 }],
     settings: {},
-    pluginData: {},
-    assets: [],
-    stacks: [],
-    blocks: {},
+    plugins: [{ name: 'turtle', version: 1 }],
   };
 }
 

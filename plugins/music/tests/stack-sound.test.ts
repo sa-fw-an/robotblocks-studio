@@ -1,5 +1,6 @@
 import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import { STACK_SOUND_ITEMS, isStackSilent } from '../stack-sound';
@@ -9,20 +10,7 @@ const SOL_4 = { name: 'sol', octave: 4 };
 const STARTS = { s1: { name: 'logic.start' }, s2: { name: 'logic.start' } };
 
 function projectWith(pluginData: Project['pluginData']): Project {
-  return {
-    format: 1,
-    id: 'p',
-    title: '',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData,
-    assets: [],
-    stacks: [],
-    blocks: STARTS,
-  };
+  return { ...EMPTY_PROJECT, id: 'p', pluginData, blocks: STARTS };
 }
 
 function findItem(name: string) {

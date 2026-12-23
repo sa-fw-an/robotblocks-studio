@@ -2,6 +2,7 @@ import { makeBaseStandIns } from '@rbs/kernel';
 import { defineBlock } from '@rbs/plugin-api';
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
@@ -10,16 +11,8 @@ import { stillMade } from '../write-again';
 
 function projectOf(blocks: Record<string, ProjectBlock>, tops: string[]): Project {
   return {
-    format: 1,
-    id: 'p1',
+    ...EMPTY_PROJECT,
     title: 'Song',
-    created: '',
-    modified: '',
-    app: '',
-    plugins: [],
-    settings: {},
-    pluginData: {},
-    assets: [],
     stacks: tops.map((top, index) => ({ top, x: index * 300, y: 40 })),
     blocks,
   };

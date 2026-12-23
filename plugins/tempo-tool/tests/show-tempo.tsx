@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
@@ -25,20 +26,7 @@ export type ToolRecord = {
 
 const findEnglish = makeFindWords({ [info.name]: english });
 
-const PROJECT: Project = {
-  format: 1,
-  id: 'p1',
-  title: 'Song',
-  created: '',
-  modified: '',
-  app: '',
-  plugins: [],
-  settings: {},
-  pluginData: {},
-  assets: [],
-  stacks: [],
-  blocks: {},
-};
+const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Song' };
 
 function notInThisFake(): never {
   throw new Error('The Tempo tool should not need this');

@@ -1,11 +1,11 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts, startPlugins } from '@rbs/kernel';
 import type { BlockCtx, BlockId, EditStep, Project, RunState } from '@rbs/plugin-api';
+import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { MusicNotesService, NoteHearer } from '../../music/services';
 import type { StagePoint, StagePointerEvent, StagePointerService } from '../../stage/services';
 import contents from '../main';
-import { EMPTY_PROJECT } from './fake-ctx';
 import info from '../plugin';
 import { makeFakeSprites, makeFakeStage } from './fake-stage';
 import type { FakeStage } from './fake-stage';
