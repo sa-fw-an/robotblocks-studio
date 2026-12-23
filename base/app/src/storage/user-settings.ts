@@ -3,7 +3,8 @@ import type { PlainObject, PlainValue } from '@rbs/plugin-api';
 import type { AppStorage } from '../storage';
 import type { Database } from './database';
 
-function isPlainValue(value: unknown): value is PlainValue {
+/** True for plain data, the only kind a setting may hold. */
+export function isPlainValue(value: unknown): value is PlainValue {
   if (value === null) return true;
   if (['string', 'number', 'boolean'].includes(typeof value)) return true;
   if (Array.isArray(value)) return value.every(isPlainValue);

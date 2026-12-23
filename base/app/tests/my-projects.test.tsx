@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { strToU8, zipSync } from 'fflate';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import type { FileOpener } from '@rbs/plugin-api';
@@ -22,6 +23,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
   await started.storage.openLastProject();
   const reports: OpenProblem[][] = [];
   const announcer = makeAnnouncer();
+  const changedSettings: string[] = [];
   render(
     <MyProjects
       storage={started.storage}
@@ -31,10 +33,16 @@ async function showMyProjects(openers: FileOpener[] = []) {
       mergeSpot={() => ({ x: 900, y: 40 })}
       registry={{ fileOpeners: new Map([['sea', openers]]) }}
       openReport={{ showPluginLines: () => undefined }}
+      userSettings={{
+        change: (name) => {
+          changedSettings.push(name);
+          return Promise.resolve();
+        },
+      }}
     />,
   );
   await screen.findByText('Untitled project');
-  return { ...started, reports, announcer };
+  return { ...started, reports, announcer, changedSettings };
 }
 
 test('My Projects lists the stored projects, with Untitled project for an empty title, as the title bar says', async () => {
@@ -189,6 +197,18 @@ test('a backup that is too big shows a plain message', async () => {
   fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [backup] } });
 
   expect(await screen.findByText(/This backup is too big to open/)).toBeDefined();
+});
+
+test('Import backup tells the running app about the settings it brings', async () => {
+  const { changedSettings } = await showMyProjects();
+  const bytes = zipSync({ 'settings.json': strToU8('{"app.theme":"dark"}') });
+  const backup = new File([new Uint8Array(bytes)], 'backup.zip');
+
+  fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [backup] } });
+
+  await waitFor(() => {
+    expect(changedSettings).toEqual(['app.theme']);
+  });
 });
 
 const WAVE_OPENER: FileOpener = {

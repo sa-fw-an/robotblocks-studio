@@ -1,7 +1,13 @@
 import { ProjectFileError, readSaveFile } from '@rbs/program';
 import type { Kernel } from '@rbs/kernel';
 import type { OpenProblem, Program, ProjectFileProblem } from '@rbs/program';
-import type { Position, Project, ReadFileResult, ReplaceKeeper } from '@rbs/plugin-api';
+import type {
+  PlainObject,
+  Position,
+  Project,
+  ReadFileResult,
+  ReplaceKeeper,
+} from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage } from '../storage';
 import { listBlobHashes } from './asset-blobs';
@@ -106,7 +112,8 @@ export type ProjectStorage = DeletedProjectActions & {
     at: Position,
   ): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
-  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<void>;
+  /** Adds a backup's projects and settings, and gives back the settings it stored, by name. */
+  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<PlainObject>;
   /** The ids of the projects that have a backup from before an upgrade. */
   listUpgradeBackups(): Promise<Set<string>>;
   /** A project's backup from before its upgrade, as a save file to download. */
@@ -238,11 +245,12 @@ async function importBackupOver(
   running: Running,
   bytes: Uint8Array,
   choose: ChooseForSameProject,
-): Promise<void> {
+): Promise<PlainObject> {
   await running.autosave.flush();
-  const storedIds = await importBackup(running.database, bytes, choose);
+  const { projectIds, settings } = await importBackup(running.database, bytes, choose);
   const openId = running.program.read().id;
-  if (storedIds.includes(openId)) await openStored(running, openId);
+  if (projectIds.includes(openId)) await openStored(running, openId);
+  return settings;
 }
 
 async function cleanUp(running: Running): Promise<void> {

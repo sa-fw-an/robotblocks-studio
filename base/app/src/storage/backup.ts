@@ -1,11 +1,14 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { UnzipFileInfo } from 'fflate';
 import { ProjectFileError, readSaveFile, ZIP_ENTRY_TIME } from '@rbs/program';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { PlainObject } from '@rbs/plugin-api';
 import { blobWrites } from './asset-blobs';
 import type { Database, Write } from './database';
 import { makeSaveFile, settleSameProject } from './project-files';
 import type { ChooseForSameProject } from './project-files';
 import { assetsOf, listProjects, projectWrites, readProjectText, summaryOf } from './project-store';
+import { isPlainValue, readUserSettings } from './user-settings';
 
 const PROJECTS_FOLDER = 'projects/';
 const SETTINGS_ENTRY = 'settings.json';
@@ -61,12 +64,17 @@ function parseSettings(settingsBytes: Uint8Array): unknown {
   }
 }
 
-function settingsWrites(settingsBytes: Uint8Array | undefined): Write[] {
-  if (settingsBytes === undefined) return [];
-  const settings = parseSettings(settingsBytes);
-  if (typeof settings !== 'object' || settings === null) return [];
-  const entries: [string, unknown][] = Object.entries(settings);
-  return entries.map(([key, value]) => ({ store: 'settings', key, value }));
+// Only the settings this browser has no value for, so the user's own choices and My Blocks are never replaced.
+// Null means the user reset it, so it counts as no value.
+async function findNewSettings(
+  database: Database,
+  settingsBytes: Uint8Array | undefined,
+): Promise<PlainObject> {
+  const settings = settingsBytes === undefined ? {} : parseSettings(settingsBytes);
+  if (!isPlainValue(settings) || !isPlainObject(settings)) return {};
+  const own = await readUserSettings(database);
+  const entries = Object.entries(settings).filter(([name]) => (own[name] ?? null) === null);
+  return Object.fromEntries(entries);
 }
 
 function listBackupEntries(backupBytes: Uint8Array): UnzipFileInfo[] {
@@ -104,19 +112,28 @@ function checkBackupEntries(entries: readonly UnzipFileInfo[]): void {
   }
 }
 
-/** Adds the projects and settings from an Export all zip, and gives back the ids of the projects it stored. A same-id project is never replaced without asking. */
+/** What an import stored: the projects' ids, and the settings by name. */
+type StoredFromBackup = { projectIds: string[]; settings: PlainObject };
+
+/** Adds the projects and settings from an Export all zip, and gives back what it stored. A same-id project is never replaced without asking. */
 export async function importBackup(
   database: Database,
   backupBytes: Uint8Array,
   choose: ChooseForSameProject,
-): Promise<string[]> {
+): Promise<StoredFromBackup> {
   checkBackupEntries(listBackupEntries(backupBytes));
   const files = unpackBackup(backupBytes);
-  const writes = settingsWrites(files[SETTINGS_ENTRY]);
+  const settings = await findNewSettings(database, files[SETTINGS_ENTRY]);
+  const writes: Write[] = Object.entries(settings).map(([key, value]) => ({
+    store: 'settings',
+    key,
+    value,
+  }));
   for (const [path, fileBytes] of Object.entries(files)) {
     if (path === SETTINGS_ENTRY) continue;
     writes.push(...(await projectFileWrites(database, fileBytes, choose)));
   }
   await database.write(writes);
-  return writes.filter((entry) => entry.store === 'projects').map((entry) => entry.key);
+  const projectIds = writes.filter((entry) => entry.store === 'projects').map((entry) => entry.key);
+  return { projectIds, settings };
 }
