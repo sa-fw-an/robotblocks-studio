@@ -56,7 +56,7 @@ test('an old number to pitch joins a worked-out octave by its name alone', async
   expect(project.blocks.b1o?.slots).toEqual({ left: { block: 'b1n' }, right: { block: 'b3' } });
 });
 
-test('the old 50 cents transpose moves by a ratio, since our semitone transpose takes whole semitones', async () => {
+test('the old 50 cents transpose moves by half a semitone', async () => {
   const blocks = [
     [0, ['settransposition', {}], 0, 0, [null, 1, null, null]],
     [1, ['divide', {}], 0, 0, [0, 2, 3]],
@@ -67,8 +67,8 @@ test('the old 50 cents transpose moves by a ratio, since our semitone transpose 
   const { project } = await openAsProject('cents.tb', JSON.stringify(blocks));
 
   expect(project.blocks.b0).toEqual({
-    name: 'music.ratio-transpose',
-    slots: { ratio: 2 ** (0.5 / 12) },
+    name: 'music.transpose',
+    slots: { semitones: 0.5 },
   });
 });
 
