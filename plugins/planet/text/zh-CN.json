@@ -120,6 +120,7 @@
     "duplicate": "复制一份",
     "offer": "提供我的修改…",
     "download": "下载",
+    "blocks": "积木：{count}",
     "pictureAlt": "“{message}”时的舞台",
     "edit": "编辑信息…",
     "delete": "永久删除…"

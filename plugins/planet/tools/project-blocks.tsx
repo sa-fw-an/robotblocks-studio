@@ -4,21 +4,8 @@ import { Icon } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
 import type { TaskParts } from './task-parts';
+import { topStackOnly } from './top-stack';
 import { usePromised } from './use-picture';
-
-// A stack saved collapsed would show one block and hide the rest, so all are drawn unfolded.
-function unfolded(blocks: Project['blocks']): Project['blocks'] {
-  const open: Project['blocks'] = {};
-  for (const [id, block] of Object.entries(blocks)) open[id] = { ...block, collapsed: false };
-  return open;
-}
-
-// Only the topmost stack, moved to the picture's corner, so its blocks are big enough to read.
-function topStackOnly(project: Project): Project {
-  const [top] = [...project.stacks].sort((first, second) => first.y - second.y);
-  if (top === undefined) return project;
-  return { ...project, blocks: unfolded(project.blocks), stacks: [{ ...top, x: 0, y: 0 }] };
-}
 
 // The project comes from someone else, so its drawing is shown as an image, which runs nothing.
 function BlocksImage({ api, project }: { api: PluginApi; project: Project }): ReactNode {

@@ -120,6 +120,7 @@
     "duplicate": "Duplicate",
     "offer": "Offer my changes…",
     "download": "Download",
+    "blocks": "Blocks: {count}",
     "pictureAlt": "The stage at “{message}”",
     "edit": "Edit details…",
     "delete": "Delete for good…"

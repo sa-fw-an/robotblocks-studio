@@ -120,6 +120,7 @@
     "duplicate": "Duplicar",
     "offer": "Oferecer minhas mudanças…",
     "download": "Baixar",
+    "blocks": "Blocos: {count}",
     "pictureAlt": "O palco em “{message}”",
     "edit": "Editar detalhes…",
     "delete": "Excluir para sempre…"

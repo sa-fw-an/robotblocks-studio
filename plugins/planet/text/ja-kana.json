@@ -120,6 +120,7 @@
     "duplicate": "ふくせい",
     "offer": "へんこうを ていあん する…",
     "download": "ダウンロード",
+    "blocks": "ブロック：{count}",
     "pictureAlt": "「{message}」の ときの ステージ",
     "edit": "せつめいを かえる…",
     "delete": "ずっと けす…"

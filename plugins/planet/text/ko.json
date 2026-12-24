@@ -120,6 +120,7 @@
     "duplicate": "복제",
     "offer": "내 변경 제안하기…",
     "download": "다운로드",
+    "blocks": "블록: {count}",
     "pictureAlt": "“{message}” 때의 무대",
     "edit": "정보 수정하기…",
     "delete": "영구 삭제…"

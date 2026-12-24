@@ -3,25 +3,27 @@ import type { Project } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
 import { fetchThumbnail } from '../explore-calls';
 import type { MyProject } from '../planet-memory';
+import type { MomentLook } from '../planet-state';
 import { textToSave } from '../save-text';
 import { makeThumbnail } from '../thumbnail';
 import type { Moment } from './moments';
 import { idOf } from './moments';
 import type { TaskParts } from './task-parts';
+import { topStackOnly } from './top-stack';
 import { saveOf } from './version-tasks';
 
 // Each picture is made once and kept for the page's life, by its name, so scrolling back never asks again. One that
 // failed is made again the next time it shows.
-function keptPicture(
-  { planet }: TaskParts,
+function keep<Value>(
+  store: Map<string, Promise<Value | null>>,
   name: string,
-  make: () => Promise<string | null>,
-): Promise<string | null> {
-  const kept = planet.pictures.get(name);
+  make: () => Promise<Value | null>,
+): Promise<Value | null> {
+  const kept = store.get(name);
   if (kept !== undefined) return kept;
   const made = make();
-  planet.pictures.set(name, made);
-  const forget = () => planet.pictures.delete(name);
+  store.set(name, made);
+  const forget = () => store.delete(name);
   made.then((picture) => {
     if (picture === null) forget();
   }, forget);
@@ -37,23 +39,25 @@ async function fetchProjectPicture(parts: TaskParts, repoName: string): Promise<
 // The blocks stand in for a stage with nothing drawn. As an image, a project's own words in them run nothing.
 function drawBlocks({ api }: TaskParts, project: Project): string | null {
   if (project.stacks.length === 0) return null;
-  const svg = api.files.blocksPicture(project);
+  const svg = api.files.blocksPicture(topStackOnly(project));
   return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
 }
 
 // A version has no picture of its own on Planet, so it is drawn here from its save, like Share's picture.
-async function drawVersionPicture(
+async function drawMoment(
   parts: TaskParts,
   target: MyProject,
   moment: Moment,
-): Promise<string | null> {
+): Promise<MomentLook | null> {
   const save = await saveOf(parts, target, moment);
   const saveFile = save.isOk ? textToSave(save.value) : undefined;
   if (saveFile === undefined) return null;
   const read = await parts.api.files.readFile(saveFile);
   if (!('project' in read)) return null;
-  const picture = await makeThumbnail(parts.api, read.project);
-  return picture ?? drawBlocks(parts, read.project);
+  const { project } = read;
+  const stage = await makeThumbnail(parts.api, project);
+  const blocks = stage === null ? drawBlocks(parts, project) : null;
+  return { stage, blocks, blockCount: Object.keys(project.blocks).length };
 }
 
 /** What `make` gives, made again only when `name` changes: undefined while it is made, null when it fails. */
@@ -87,16 +91,16 @@ export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture
   const name = projectPictureName(repoName);
   const make = () =>
     hasPicture
-      ? keptPicture(parts, name, () => fetchProjectPicture(parts, repoName))
+      ? keep(parts.planet.pictures, name, () => fetchProjectPicture(parts, repoName))
       : Promise.resolve(null);
   return usePromised(make, `${name}:${String(hasPicture)}`);
 }
 
-/** A picture of one moment of a project of mine, drawn from its save: undefined while it is drawn, null when it can't be. */
-export function useMomentPicture(parts: TaskParts, target: MyProject, moment: Moment) {
-  const name = `moment:${target.repoName}:${idOf(moment)}`;
+/** How one moment of a project of mine looks, from its save: undefined while it is drawn, null when it can't be. */
+export function useMomentLook(parts: TaskParts, target: MyProject, moment: Moment) {
+  const name = `${target.repoName}:${idOf(moment)}`;
   return usePromised(
-    () => keptPicture(parts, name, () => drawVersionPicture(parts, target, moment)),
+    () => keep(parts.planet.momentLooks, name, () => drawMoment(parts, target, moment)),
     name,
   );
 }

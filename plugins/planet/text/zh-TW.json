@@ -120,6 +120,7 @@
     "duplicate": "複製一份",
     "offer": "提供我的修改…",
     "download": "下載",
+    "blocks": "積木：{count}",
     "pictureAlt": "「{message}」時的舞台",
     "edit": "編輯資訊…",
     "delete": "永久刪除…"

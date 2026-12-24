@@ -120,6 +120,7 @@
     "duplicate": "Dupliquer",
     "offer": "Proposer mes changements…",
     "download": "Télécharger",
+    "blocks": "Blocs : {count}",
     "pictureAlt": "La scène à « {message} »",
     "edit": "Modifier les détails…",
     "delete": "Supprimer pour toujours…"

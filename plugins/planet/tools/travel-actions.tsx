@@ -35,25 +35,36 @@ function mainAction({ planet, target, ask }: ActionsProps): Action {
   };
 }
 
-// Share on Planet, or Hide once it is shown; a remix may also offer its changes to the original.
-function shareActions({ planet, target, ask }: ActionsProps): Action[] {
+function shareAction({ planet, target, ask }: ActionsProps): Action {
+  const share = () => {
+    ask({ kind: 'share', target });
+  };
+  return { words: planet.api.text.find('travel.share'), icon: 'share', act: share };
+}
+
+// A remix may offer its changes to the original. An offer sends the open project, so that must be this remix.
+function offerActions({ planet, target, ask }: ActionsProps): Action[] {
+  if (target.remixedFrom === null || target.project !== planet.api.program.read().id) return [];
+  const offer = () => {
+    ask({ kind: 'offer', target });
+  };
+  return [
+    { words: planet.api.text.find('travel.offer'), icon: 'send', look: 'is-quiet', act: offer },
+  ];
+}
+
+// What ends something, last: Remove from Planet for a shared one, and Delete.
+function endActions({ planet, target, ask }: ActionsProps): Action[] {
   const find = (key: string) => planet.api.text.find(`travel.${key}`);
   const hide = () => {
     ask({ kind: 'hide', target });
   };
-  const share = () => {
-    ask({ kind: 'share', target });
+  const deleteIt = () => {
+    ask({ kind: 'delete', target });
   };
-  const offer = () => {
-    ask({ kind: 'offer', target });
-  };
-  const shown: Action = target.isShown
-    ? { words: find('hide'), icon: 'hide', act: hide }
-    : { words: find('share'), icon: 'share', act: share };
-  // An offer sends the open project, so that must be this remix.
-  const isOpenHere = target.project === planet.api.program.read().id;
-  if (target.remixedFrom === null || !isOpenHere) return [shown];
-  return [{ words: find('offer'), icon: 'send', act: offer }, shown];
+  const forGood: Action = { words: find('delete'), icon: 'trash', look: 'is-quiet', act: deleteIt };
+  if (!target.isShown) return [forGood];
+  return [{ words: find('hide'), icon: 'hide', look: 'is-quiet', act: hide }, forGood];
 }
 
 // A duplicate is a remix of my own project: a second repo of mine, with every saved moment.
@@ -72,15 +83,11 @@ function moreActions({ planet, target, ask }: ActionsProps): Action[] {
   const download = () => {
     planet.download(target);
   };
-  const deleteIt = () => {
-    ask({ kind: 'delete', target });
-  };
   return [
     { words: find('edit'), icon: 'pen', look: 'is-quiet', act: edit },
     { words: find('branch'), icon: 'branch', look: 'is-quiet', act: branch },
     { words: find('duplicate'), icon: 'duplicate', look: 'is-quiet', act: duplicate },
     { words: find('download'), icon: 'download', look: 'is-quiet', act: download },
-    { words: find('delete'), icon: 'trash', look: 'is-quiet', act: deleteIt },
   ];
 }
 
@@ -94,23 +101,30 @@ function otherActions(props: ActionsProps): Action[] {
     const words = planet.api.text.find('removeProjectDialog.confirm');
     return [{ words, icon: 'trash', look: 'is-quiet', act: remove }];
   }
-  return [...shareActions(props), ...moreActions(props)];
+  return [...offerActions(props), ...moreActions(props), ...endActions(props)];
 }
 
-/** What Time travel can do for a project of mine: save a moment or open it, share or hide it, and more. */
+/** What Time travel can do for a project of mine: the two main things side by side, then the rest in two columns. */
 export function TravelActions(props: ActionsProps): ReactNode {
   const { planet, target } = props;
   const isOpenHere = target.project === planet.api.program.read().id;
+  const canShare = !target.isShown && !isWaiting(target);
   return (
-    <>
+    <div className="planet-travel-does" role="group" aria-label={target.title}>
       {!isOpenHere && <p className="planet-note">{planet.api.text.find('travel.notOpen')}</p>}
+      <div className="planet-travel-main">
+        <ActionButtons
+          className="planet-travel-actions"
+          actions={canShare ? [mainAction(props), shareAction(props)] : [mainAction(props)]}
+          isBusy={planet.isBusy}
+        />
+        {target.isShown && <CopyLink planet={planet} repoName={target.repoName} />}
+      </div>
       <ActionButtons
-        className="planet-travel-actions"
-        label={target.title}
-        actions={[mainAction(props), ...otherActions(props)]}
+        className="planet-travel-more"
+        actions={otherActions(props)}
         isBusy={planet.isBusy}
       />
-      {target.isShown && <CopyLink planet={planet} repoName={target.repoName} />}
-    </>
+    </div>
   );
 }
