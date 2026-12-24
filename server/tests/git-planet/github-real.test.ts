@@ -236,7 +236,7 @@ test('a repo that could not be taken away again is named in the log', async () =
 
 test.each([
   '/getProjectData?repoName=song',
-  '/getProjectDataAtCommit?repoName=song&sha=abc',
+  `/getProjectDataAtCommit?repoName=song&sha=${'a'.repeat(40)}`,
   '/commitHistory?repoName=song',
   '/thumbnail/song',
 ])('while GitHub is down, %s answers busy', async (path) => {
