@@ -86,3 +86,16 @@ test('a remix with its history leaves out the save that only says where it came 
 
   expect(await within(travelPanel()).findAllByRole('listitem')).toHaveLength(1);
 });
+
+test('offline, Time travel still shows the older moment the project is at', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, here: 'm8' }] });
+  fakeServer({ '/commitHistory': MANY });
+  await showPlanet({ shown: 'mine' });
+  await within(travelPanel()).findByText('You are here');
+  cleanup();
+
+  fakeServer({});
+  await showPlanet({ shown: 'mine' });
+
+  expect(await within(travelPanel()).findByText('You are here')).toBeTruthy();
+});

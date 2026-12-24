@@ -53,7 +53,7 @@ export const EMPTY_MEMORY: PlanetMemory = {
 };
 
 /** How many versions Time travel keeps to show offline. */
-export const RECENT_VERSIONS = 3;
+export const RECENT_VERSIONS = 20;
 
 function textOf(value: PlainValue | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
