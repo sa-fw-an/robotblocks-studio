@@ -34,3 +34,16 @@ test('with a few projects there is no search box', async () => {
 
   expect(screen.queryByRole('searchbox')).toBeNull();
 });
+
+test('a picked project has a way back to My projects, which gives its card the focus', async () => {
+  await showMine(7);
+  const card = screen.getByRole('button', { name: /Tune 3/ });
+  fireEvent.click(card);
+  const back = document.querySelector<HTMLElement>('.planet-back-to-list');
+  expect(document.activeElement).toBe(back);
+
+  if (back !== null) fireEvent.click(back);
+
+  expect(document.querySelector('.planet-back-to-list')).toBeNull();
+  expect(document.activeElement).toBe(card);
+});

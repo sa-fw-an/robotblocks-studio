@@ -150,7 +150,11 @@ function makePlanetState(): PlanetState {
     readShown: () => shown,
     readPicked: () => picked,
     subscribe: listeners.subscribe,
-    show,
+    show(next) {
+      // My projects opens on its list; only showTimeTravel opens it on one project.
+      if (next === 'mine') picked = null;
+      show(next);
+    },
     showTimeTravel(repoName) {
       picked = repoName;
       show('mine');
