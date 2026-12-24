@@ -100,6 +100,7 @@ test('undo after restoring a save point still works once someone else changed an
   const [ana, ben] = [await openAppWithRooms(browser), await openAppWithRooms(browser)];
   await joinRoom(ben, await makeRoom(ana, 'Ana'), 'Ben');
   await closeTool(ana);
+  await closeTool(ben);
   await paletteBlock(ana, 'repeat 4').click();
   await makeSavePoint(ana, 'one block');
   await paletteBlock(ana, 'forever').click();
