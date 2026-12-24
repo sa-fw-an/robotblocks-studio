@@ -55,7 +55,16 @@ export function RunButtons(props: RunButtonsProps): ReactNode {
         <Icon name="play" />
         <span className="rbs-button-words">{words.play}</span>
       </button>
-      <IconButton icon="stop" label={words.stop} onClick={props.onStop} />
+      <button
+        type="button"
+        className="rbs-icon-button"
+        aria-label={words.stop}
+        data-tip={words.stop}
+        data-works-behind-dialog
+        onClick={props.onStop}
+      >
+        <Icon name="stop" />
+      </button>
       {props.pauseButton}
       <span className="rbs-run-quiet">
         <IconButton icon="step" label={words.step} onClick={props.onStep} />

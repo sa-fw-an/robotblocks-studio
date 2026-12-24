@@ -230,7 +230,7 @@
 }
 
 /* A dialog box (DialogBox in the Plugin API): a small card in the middle, over a soft dim.
-   The dim takes no presses, so Stop still works while a question waits. */
+   What is behind it is inert, all but Stop (block-behind.ts), so presses go through the dim to Stop alone. */
 .rbs-dialog-layer {
   position: fixed;
   inset: 0;

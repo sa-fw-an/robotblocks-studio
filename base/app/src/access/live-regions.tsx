@@ -21,7 +21,7 @@ export function LiveRegions({ announcer }: { announcer: Announcer }) {
   const read = useCallback(() => announcer.read(), [announcer]);
   const announcements = useSyncExternalStore(subscribe, read);
   return (
-    <div style={SCREEN_READER_ONLY}>
+    <div style={SCREEN_READER_ONLY} data-works-behind-dialog>
       <div role="status" aria-live="polite" aria-atomic="true">
         {announcements.polite}
       </div>
