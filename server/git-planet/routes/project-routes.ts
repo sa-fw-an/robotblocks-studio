@@ -40,7 +40,7 @@ import {
 import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
 import { makeSaveGate } from '../middleware/save-gate.ts';
-import { refuseHidden } from '../middleware/refuse-hidden.ts';
+import { refuseHidden, refuseOthersOffers } from '../middleware/refuse-hidden.ts';
 import { refuseSignedOut, withAccount } from '../middleware/signed-in.ts';
 import { forOwner } from '../middleware/verify-owner.ts';
 import { makeAccountRouter } from './account-routes.ts';
@@ -71,6 +71,7 @@ function addReads(router: Router, { withSave }: SaveGate): void {
     '/openPR',
     readMuch,
     refuseHidden('query', 'repo'),
+    refuseOthersOffers,
     withSave(weighOffers, handleGetOpenPullRequests),
   );
   router.get('/commitHistory', readMuch, byName, handleGetCommits);
