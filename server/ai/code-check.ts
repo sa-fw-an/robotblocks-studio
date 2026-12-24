@@ -12,7 +12,7 @@ const MISTAKES: readonly { pattern: RegExp; fix: string }[] = [
   },
   {
     // The loop counter in a value, like setHeading(i * 15), but not the loop's own head.
-    pattern: /^(?!\s*for\s*\().*[(,*+\-/%]\s*[ijk]\s*[,)*+\-/%]/m,
+    pattern: /^(?![ \t]*for\s*\().*[(,*+\-/%]\s*[ijk]\s*[,)*+\-/%]/m,
     fix: 'the loop counter (i, j or k) can only count, never be used in a value: turn or move a fixed step inside the loop instead, like right(15)',
   },
 ];
