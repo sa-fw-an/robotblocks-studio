@@ -298,3 +298,23 @@ test('Undo my changes does not show while the project is just as its moment has 
 
   expect(within(travelPanel()).queryByRole('button', { name: 'Undo my changes' })).toBeNull();
 });
+
+test('when Planet has had too many calls, Time travel says so and not that nothing was saved', async () => {
+  fakeServer({ ...HISTORY, '/commitHistory': { status: 429, json: {} } });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  await showPlanet({ shown: 'mine' });
+
+  await within(travelPanel()).findByText(
+    'Too many at once. Wait a while, then try again. Showing what this browser kept.',
+  );
+  expect(within(travelPanel()).queryByText('No saved moments yet.')).toBeNull();
+});
+
+test('when Planet gives no offers list, Time travel does not claim that no one offered changes', async () => {
+  fakeServer({ ...HISTORY, '/openPR': { status: 429, json: {} } });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  await showPlanet({ shown: 'mine' });
+
+  await within(travelPanel()).findByText('Faster drums');
+  expect(within(travelPanel()).queryByText('No one has offered changes yet.')).toBeNull();
+});

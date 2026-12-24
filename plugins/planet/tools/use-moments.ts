@@ -12,9 +12,9 @@ import type { Moment } from './moments';
 import type { Planet } from './use-planet';
 import { saveOf } from './version-tasks';
 
-/** A project's moments as Time travel shows them: loading, or loaded, maybe only from what this browser kept. */
+/** A project's moments as Time travel shows them: loading, or loaded, maybe only from what this browser kept, with the text key for why Planet gave none. */
 export type LoadedMoments =
-  { kind: 'loading' } | { kind: 'loaded'; moments: Moment[]; isKeptHere: boolean };
+  { kind: 'loading' } | { kind: 'loaded'; moments: Moment[]; problem: string | null };
 
 const isSameList = (first: readonly Version[], second: readonly Version[]) =>
   first.map((version) => version.sha).join() === second.map((version) => version.sha).join();
@@ -30,11 +30,11 @@ function keepRecent(planet: Planet, target: MyProject, versions: Version[]): voi
 
 // Planet's versions, or what this browser kept when Planet can't be reached or the project waits to be made.
 async function loadVersions(planet: Planet, target: MyProject) {
-  if (isWaiting(target)) return { versions: target.recent, isKeptHere: true };
+  if (isWaiting(target)) return { versions: target.recent, isKeptHere: true, problem: null };
   const answer = await fetchVersions(planet.server, target.repoName, readToken(planet.state));
-  if (!answer.isOk) return { versions: target.recent, isKeptHere: true };
+  if (!answer.isOk) return { versions: target.recent, isKeptHere: true, problem: answer.problem };
   keepRecent(planet, target, answer.value);
-  return { versions: answer.value, isKeptHere: false };
+  return { versions: answer.value, isKeptHere: false, problem: null };
 }
 
 // After a reload nobody knows whether the open project has changed since its moment, so the two are compared.
@@ -59,11 +59,11 @@ export function useMoments(planet: Planet, target: MyProject): LoadedMoments {
     let isShown = true;
     const load = async () => {
       const drafts = await listDrafts(planet.state);
-      const { versions, isKeptHere } = await loadVersions(planet, target);
+      const { versions, isKeptHere, problem } = await loadVersions(planet, target);
       const own = drafts.filter((draft) => draft.repoName === target.repoName);
       const moments = listMoments(versions, own);
       if (!isKeptHere || own.length > 0) await noteIfUnchanged(planet, target, moments);
-      if (isShown) setLoaded({ kind: 'loaded', moments, isKeptHere });
+      if (isShown) setLoaded({ kind: 'loaded', moments, problem });
     };
     void load();
     return () => {

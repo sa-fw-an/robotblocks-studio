@@ -101,6 +101,7 @@
     "intro": "Every moment you save of “{title}”. Going back never deletes newer ones.",
     "loading": "Loading saved moments…",
     "failed": "Can't reach Planet. Showing what this browser kept.",
+    "kept": "Showing what this browser kept.",
     "empty": "No saved moments yet.",
     "here": "You are here",
     "newest": "Newest",
