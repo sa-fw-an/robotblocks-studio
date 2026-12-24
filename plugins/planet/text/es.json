@@ -163,8 +163,8 @@
   },
   "picture": {
     "making": "Haciendo una imagen del escenario…",
-    "made": "Lo que muestra el escenario al final del proyecto.",
-    "alt": "El escenario al final del proyecto",
+    "made": "Lo que muestra el escenario.",
+    "alt": "El escenario",
     "none": "Se ven sus bloques en lugar de una imagen."
   },
   "momentDialog": {

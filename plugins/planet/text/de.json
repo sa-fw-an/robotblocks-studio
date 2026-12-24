@@ -162,8 +162,8 @@
   },
   "picture": {
     "making": "Ein Bild der Bühne wird gemacht…",
-    "made": "Was die Bühne am Ende des Projekts zeigt.",
-    "alt": "Die Bühne am Ende des Projekts",
+    "made": "Was die Bühne zeigt.",
+    "alt": "Die Bühne",
     "none": "Statt eines Bildes zeigt es seine Blöcke."
   },
   "momentDialog": {

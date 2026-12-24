@@ -162,8 +162,8 @@
   },
   "picture": {
     "making": "Sahnenin resmi yapılıyor…",
-    "made": "Projenin sonunda sahnede görünen.",
-    "alt": "Projenin sonundaki sahne",
+    "made": "Sahnede görünen.",
+    "alt": "Sahne",
     "none": "Resim yerine blokları görünür."
   },
   "momentDialog": {
