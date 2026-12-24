@@ -162,8 +162,8 @@
   },
   "picture": {
     "making": "Création d'une image de la scène…",
-    "made": "Ce que montre la scène à la fin du projet.",
-    "alt": "La scène à la fin du projet",
+    "made": "Ce que montre la scène.",
+    "alt": "La scène",
     "none": "Ses blocs s'affichent à la place d'une image."
   },
   "momentDialog": {

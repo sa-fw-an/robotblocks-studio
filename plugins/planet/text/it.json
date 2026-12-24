@@ -162,8 +162,8 @@
   },
   "picture": {
     "making": "Sto facendo un'immagine del palco…",
-    "made": "Quello che mostra il palco alla fine del progetto.",
-    "alt": "Il palco alla fine del progetto",
+    "made": "Quello che mostra il palco.",
+    "alt": "Il palco",
     "none": "Al posto di un'immagine si vedono i suoi blocchi."
   },
   "momentDialog": {

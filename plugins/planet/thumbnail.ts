@@ -5,7 +5,7 @@ import { bytesToBase64 } from '@rbs/plugin-api';
 // A small picture with the stage's own shape, 4 by 3.
 const THUMBNAIL_WIDTH = 240;
 const THUMBNAIL_HEIGHT = 180;
-// A project that runs forever is cut here, and the picture shows what the stage held then.
+// A project that runs longer, or forever, is cut here, and the picture shows what the stage held then.
 const RENDER_SECONDS = 10;
 // The server takes no bigger picture than this, as a data URL.
 const MOST_THUMBNAIL_CHARS = 150_000;
@@ -18,7 +18,7 @@ function hasDrawing(stage: StagePictureService, bookings: readonly Booking[]): b
   return drawings.length > 0 || sprites.some(({ sprite }) => sprite.layer === 'scene');
 }
 
-/** A small PNG of what the stage shows at the end of a project, as a data URL. Null with no stage, with nothing drawn, or when the picture is too big. */
+/** A small PNG of what the stage shows at the end of a project, or 10 seconds into a longer one, as a data URL. Null with no stage, with nothing drawn, or when the picture is too big. */
 export async function makeThumbnail(api: PluginApi, project: Project): Promise<string | null> {
   const stage = api.services.find<StagePictureService>('stage.picture');
   if (stage === undefined) return null;
