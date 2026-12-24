@@ -242,6 +242,7 @@ test.each([
   '/thumbnail/song',
 ])('while GitHub is down, %s answers busy', async (path) => {
   const address = await startPlanet();
+  getDb().prepare("INSERT OR IGNORE INTO projects (repoName, visible) VALUES ('song', 1)").run();
   github.request.mockRejectedValue(gitHubError(503, 'Service Unavailable'));
 
   expect(await send(address, 'GET', path)).toEqual({ status: 503, body: { error: 'busy' } });

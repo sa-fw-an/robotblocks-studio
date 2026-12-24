@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { fieldOf } from '../../json.ts';
-import { useTemporaryLocalGithub } from './local-folder.ts';
+import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 import { asDataUrl, pngOfSize } from './sample-pictures.ts';
 
@@ -53,6 +53,7 @@ test('getProjectData gives the newest save', async () => {
 test('thumbnail and download give the picture and a zip file', async () => {
   const address = await startPlanet();
   const { repository } = await createProject(address, 'picture-song');
+  shareOnPlanet(repository);
 
   const picture = await fetch(`${address}/thumbnail/${repository}`);
   const zip = await fetch(`${address}/download/${repository}`);

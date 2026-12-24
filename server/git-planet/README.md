@@ -60,7 +60,7 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `POST /publish`                              | Owner only. Body: `repoName`, and any of `projectName`, `description`, `tags` (a list), `thumbnail` (a PNG data URL). Shows the project on Planet.                                                                                           |
 | `PUT /details` | Owner only. Body: `repoName`, `projectName`, `description`, `tags` (a list). Changes the words others see. |
 | `POST /delete` | Owner only. Body: `repoName`. Deletes the project for good, with every version. Copies others made stay, and no new project gets its name. |
-| `PUT /toggleVisibility`                      | Owner only. Body: `repoName`, `visible` (true or false). Shows or hides the project.                                                                                                                                                           |
+| `PUT /toggleVisibility`                      | Owner only. Body: `repoName`, `visible` (true or false). Shows or hides the project. A hidden one can be read only by its owner.                                                                                                                                                           |
 | `POST /create-pr`                            | Owner of the fork only. Body: `forkRepo`, `updatedProjectData`. Opens a pull request on the project the fork came from: `{ success, prUrl }`.                                                                                                |
 | `GET /openPR?repo=`                          | The repo's open pull requests, each with the save on its branch.                                                                                                                                                                                    |
 | `POST /closePR`                              | Owner of the project it was offered to only. Body: `repoName`, `number`. Closes an open pull request without taking it, and deletes its branch.                                                                                              |
@@ -115,7 +115,7 @@ node --env-file-if-exists=.env moderate-planet.ts accounts
 node --env-file-if-exists=.env moderate-planet.ts delete-account ana
 ```
 
-`reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project is only left out of the lists: anyone who knows its repo name can still open it. So delete what must be gone.
+`reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project opens only for its owner (`middleware/refuse-hidden.ts`): every other read, a copy too, answers 404 `not-shared`. Its owner can show it again, so delete what must be gone. On the real GitHub each repo is public, so there a hidden project can still be found on GitHub itself.
 
 `accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can.
 

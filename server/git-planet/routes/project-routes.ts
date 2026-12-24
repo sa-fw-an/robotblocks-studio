@@ -40,6 +40,7 @@ import {
 import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
 import { makeSaveGate } from '../middleware/save-gate.ts';
+import { refuseHidden } from '../middleware/refuse-hidden.ts';
 import { refuseSignedOut, withAccount } from '../middleware/signed-in.ts';
 import { forOwner } from '../middleware/verify-owner.ts';
 import { makeAccountRouter } from './account-routes.ts';
@@ -65,21 +66,33 @@ function addReads(router: Router, { withSave }: SaveGate): void {
     limitOpenCalls({ perCaller: 40, total: 100 }),
     refuseWhileUnread,
   ];
-  router.get('/openPR', readMuch, withSave(weighOffers, handleGetOpenPullRequests));
-  router.get('/commitHistory', readMuch, handleGetCommits);
+  const byName = refuseHidden('query', 'repoName');
+  router.get(
+    '/openPR',
+    readMuch,
+    refuseHidden('query', 'repo'),
+    withSave(weighOffers, handleGetOpenPullRequests),
+  );
+  router.get('/commitHistory', readMuch, byName, handleGetCommits);
   router.get(
     '/getProjectDataAtCommit',
     readMuch,
+    byName,
     withSave(weighVersion, handleGetProjectDataWithCommit),
   );
-  router.get('/download/:repoName', readMuch, withSave(weighDownload, handleDownloadProject));
-  router.get('/getProjectData', readMuch, withSave(weighNewest, handleGetProjectData));
+  router.get(
+    '/download/:repoName',
+    readMuch,
+    refuseHidden('params', 'repoName'),
+    withSave(weighDownload, handleDownloadProject),
+  );
+  router.get('/getProjectData', readMuch, byName, withSave(weighNewest, handleGetProjectData));
   router.get('/allRepos', read, handleGetProjects);
   router.get('/maker/:username', read, handleGetMaker);
   router.get('/mine', read, withAccount(handleGetMine));
   router.get('/search', read, handleSearchProjects);
   router.get('/tagManifest', read, handleGetTagManifest);
-  router.get('/thumbnail/:repoName', read, handleGetThumbnail);
+  router.get('/thumbnail/:repoName', read, refuseHidden('params', 'repoName'), handleGetThumbnail);
 }
 
 // Each limit stands before the body is read, so a caller over it costs nothing.
@@ -96,6 +109,7 @@ function addNewProjects(router: Router, { checkFirst, withSave }: SaveGate, shar
     '/fork',
     make,
     body,
+    refuseHidden('body', 'repositoryName'),
     share.copy('repositoryName'),
     withSave(weighSource('repositoryName'), withAccount(handleForkProject)),
   );
@@ -103,6 +117,7 @@ function addNewProjects(router: Router, { checkFirst, withSave }: SaveGate, shar
     '/forkHistory',
     make,
     body,
+    refuseHidden('body', 'sourceRepo'),
     share.copy('sourceRepo'),
     withSave(weighSource('sourceRepo'), withAccount(handleForkWithHistory)),
   );

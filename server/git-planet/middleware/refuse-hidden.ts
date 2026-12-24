@@ -1,0 +1,34 @@
+import type { Request, RequestHandler } from 'express';
+import { getDb, numberOf } from '../lib/db.ts';
+import { textField } from '../lib/request-fields.ts';
+import { ownerOf } from '../services/project-owners.ts';
+import { askToSignIn, signedInAccount } from './signed-in.ts';
+
+function visibilityOf(repoName: string): 'missing' | 'hidden' | 'shown' {
+  const row = getDb().prepare('SELECT visible FROM projects WHERE repoName = ?').get(repoName);
+  if (row === undefined) return 'missing';
+  return numberOf(row, 'visible') === 1 ? 'shown' : 'hidden';
+}
+
+/** Lets a call read the project named in `field` only when it is shared on Planet, or the caller's own. */
+export function refuseHidden(from: 'query' | 'params' | 'body', field: string): RequestHandler {
+  return (req: Request, res, next) => {
+    const repoName = textField(req[from], field);
+    // Without a name, the handler says what is missing.
+    if (!repoName) {
+      next();
+      return;
+    }
+    const visibility = visibilityOf(repoName);
+    // A name in other capitals can still reach a repo's folder on some disks, so only a listed name goes on.
+    if (visibility === 'missing') {
+      res.status(404).json({ error: 'Project not found' });
+      return;
+    }
+    const account = signedInAccount(req);
+    if (visibility === 'shown' || (account && account.accountId === ownerOf(repoName))) next();
+    // The owner's session may be over, so signing in again may open it.
+    else if (account === undefined && req.headers.authorization !== undefined) askToSignIn(res);
+    else res.status(404).json({ error: 'not-shared' });
+  };
+}

@@ -55,7 +55,10 @@ async function startWithRemix(repoName: string) {
 }
 
 async function readOffers(address: string, repoName: string): Promise<unknown[]> {
-  const list: unknown = await (await fetch(`${address}/openPR?repo=${repoName}`)).json();
+  const response = await fetch(`${address}/openPR?repo=${repoName}`, {
+    headers: signedInAs('ana'),
+  });
+  const list: unknown = await response.json();
   return Array.isArray(list) ? Array.from<unknown>(list) : [];
 }
 
