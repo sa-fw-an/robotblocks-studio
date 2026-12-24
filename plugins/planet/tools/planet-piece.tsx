@@ -21,15 +21,15 @@ export function PlanetPiece({ api }: PieceProps): ReactNode {
   const signIn = useSyncExternalStore(planet.state.subscribe, planet.state.readSignIn);
   const { shown } = planet;
   const isPageOpen = shown === 'explore' || shown === 'mine';
-  // The first time Planet opens in this browser, How it works shows once.
   useEffect(() => {
-    if (!isPageOpen) {
-      // Each time it opens, Explore starts at the newest projects of everyone.
-      setQuery(FIRST_QUERY);
-      // The browser's Back closes the page, and what was open over it goes too.
-      setDialog(null);
-    }
-    if (isPageOpen && !planet.memory.hasSeenTutorial) setDialog({ kind: 'tutorial' });
+    // What an earlier task said is old news by now.
+    planet.hush();
+    // The browser's Back closes the page, and what was open over it goes too. The first time Planet opens in this
+    // browser, How it works shows once.
+    if (!isPageOpen) setDialog(null);
+    else if (!planet.memory.hasSeenTutorial) setDialog({ kind: 'tutorial' });
+    // Each time it opens, Explore starts at the newest projects of everyone.
+    if (!isPageOpen) setQuery(FIRST_QUERY);
   }, [isPageOpen]);
   return (
     <>

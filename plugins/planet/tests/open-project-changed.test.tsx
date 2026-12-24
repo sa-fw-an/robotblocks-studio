@@ -9,6 +9,7 @@ import {
   SIGNED_IN,
   TRACKED,
   fakeServer,
+  projectWithId,
   saveMomentInTimeTravel,
   showPlanet,
   storeMemory,
@@ -125,4 +126,18 @@ test('signed out, opening a project of mine that is not shared asks to sign in',
   fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Open' }));
 
   expect(await screen.findByRole('dialog', { name: 'Sign in to Planet' })).toBeTruthy();
+});
+
+test('Undo after going back puts You are here back too', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, here: 's1' }] });
+  fakeServer(ANSWERS);
+  const { planet } = await showPlanet({ shown: 'menu' });
+  // The open project is again as it was before the last Go back, when it was at the newest moment.
+  planet.beforeGoingBack = { project: projectWithId('p1'), here: null };
+
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Time travel' }));
+
+  await vi.waitFor(() => {
+    expect(planet.readMemory().mine[0]?.here).toBeNull();
+  });
 });

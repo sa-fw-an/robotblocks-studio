@@ -61,6 +61,8 @@ async function trackLater(parts: TaskParts, tracks: Project, project: NewProject
 /** Track my project: makes a repo on Planet for the open project, hidden from others, as its first
  * version. Offline, it waits and is made later. */
 export async function trackTask(parts: TaskParts, form: ProjectForm) {
+  // The name typed here is the project's first, so the toolbar and Home show it too.
+  if (parts.api.program.read().title === '') await parts.api.actions.rename(form.title.trim());
   const tracks = parts.api.program.read();
   const project = await newProjectOf(parts, form);
   if (!navigator.onLine) return trackLater(parts, tracks, project);

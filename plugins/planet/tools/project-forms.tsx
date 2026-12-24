@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { readToken } from '../own-projects';
 import { CurrentDetails, DetailsForm } from './details-dialog';
 import type { DialogProps } from './planet-dialogs';
 import { ProjectDialog } from './project-dialog';
@@ -11,6 +12,7 @@ function TrackForm({ planet, ask }: FormProps<'track'>): ReactNode {
     <ProjectDialog
       planet={planet}
       kind="track"
+      readProject={() => Promise.resolve(planet.api.program.read())}
       start={{ title: planet.api.program.read().title, description: '', tags: [] }}
       send={(form) => {
         ask(null);
@@ -50,6 +52,12 @@ function frameOf({ planet, dialog, ask }: FrameParts) {
 function ShareForm(props: FormProps<'share'>): ReactNode {
   const { planet, dialog, ask } = props;
   const frame = frameOf(props);
+  const { api, server, state } = planet;
+  // Others get the newest saved moment, whatever project is open here.
+  const readProject = () =>
+    state.sharedBlocks.read({ api, server, token: readToken(state) }, dialog.target.repoName);
+  const open = api.program.read();
+  const hasChanges = open.id === dialog.target.project && state.hasUnsavedChanges(open);
   return (
     <CurrentDetails {...frame}>
       {(start) => (
@@ -57,6 +65,8 @@ function ShareForm(props: FormProps<'share'>): ReactNode {
           planet={planet}
           kind="share"
           start={start}
+          readProject={readProject}
+          note={hasChanges ? api.text.find('shareDialog.unsaved') : undefined}
           send={(form) => {
             ask(null);
             planet.share(form, dialog.target);

@@ -144,6 +144,7 @@
   "shareDialog": {
     "title": "Planetapi rakinakuy",
     "intro": "Planetapi llapan runakuna tariyta, kichariyta, chaqruytapas atinku.",
+    "unsaved": "Hukkunaqa aswan musuq waqaychasqa pachaykita chaskinqaku, chaymanta qhipa t’ikraykunaykiqa manan rinqachu.",
     "name": "Sutin",
     "description": "Willakuy",
     "tags": "Etiquetakuna",

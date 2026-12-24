@@ -144,6 +144,7 @@
   "shareDialog": {
     "title": "Share on Planet",
     "intro": "Everyone on Planet can find it, open it and remix it.",
+    "unsaved": "Others get your newest saved moment, without the changes you made after it.",
     "name": "Title",
     "description": "Description",
     "tags": "Tags",

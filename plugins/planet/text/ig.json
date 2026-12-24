@@ -144,6 +144,7 @@
   "shareDialog": {
     "title": "Kesaa na Planet",
     "intro": "Onye ọ bụla nọ na Planet nwere ike ịchọta ya, imepe ya ma mee nke ha site na ya.",
+    "unsaved": "Ndị ọzọ ga-enweta oge kacha ọhụrụ ị chekwara, na-enweghị mgbanwe ndị i mere mgbe ọ gasịrị.",
     "name": "Isiokwu",
     "description": "Nkọwa",
     "tags": "Mkpado",
