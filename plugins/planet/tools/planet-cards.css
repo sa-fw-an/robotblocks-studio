@@ -241,6 +241,8 @@
 }
 
 .planet-viewer-words {
+  /* A name or a description can be one long word, which must not run off the page. */
+  overflow-wrap: anywhere;
   display: grid;
   gap: 0.875rem;
 }
