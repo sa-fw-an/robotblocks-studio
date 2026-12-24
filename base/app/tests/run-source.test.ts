@@ -39,6 +39,21 @@ test('Play hands the Engine a new seed and shows it', async () => {
   expect(calls).toEqual([['play', seed]]);
 });
 
+test('who listens for Play hears it before a run so short that it is over at once', async () => {
+  const { run, messages, finish } = setUp();
+  const heard: string[] = [];
+  run.listenForPlay(() => heard.push('play'));
+  messages.on('run.started', () => {
+    finish();
+    heard.push('finished');
+  });
+
+  await run.play();
+  await run.runStack('b1');
+
+  expect(heard).toEqual(['play', 'finished', 'finished']);
+});
+
 test('a fixed app.seed in the project makes every Play use it', async () => {
   const { run, calls } = setUp(makeStartProject({ app: { seed: 42 } }));
 

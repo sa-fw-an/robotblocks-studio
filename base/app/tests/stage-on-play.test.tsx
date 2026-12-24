@@ -252,7 +252,7 @@ test('a project that only makes sound stays on the blocks', async () => {
   expect(phoneView()).toBe('blocks');
 });
 
-test('a block that fails before anything is drawn leaves the person on the blocks for that run', async () => {
+test('a block that fails before anything is drawn is shown, and the person stays on the blocks for that run', async () => {
   const shown = await showPhone();
   await press('Play');
 
@@ -262,4 +262,5 @@ test('a block that fails before anything is drawn leaves the person on the block
   await draw(shown);
 
   expect(phoneView()).toBe('blocks');
+  expect(shown.shownBlocks).toEqual(['b1']);
 });
