@@ -8,7 +8,6 @@ import { EmptyState } from './empty-state';
 import type { Dialog } from './planet-dialogs';
 import { NoBlocks, ProjectBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
-import { TextBox } from './text-box';
 import { TimeTravel } from './time-travel';
 import { useProjectPicture } from './use-picture';
 import type { Planet } from './use-planet';
@@ -113,9 +112,32 @@ function NoneYet({ planet, ask }: MineProps): ReactNode {
 
 // Long enough for a project's title.
 const MOST_FIND_CHARS = 80;
+// Up to this many are seen at a glance, so a search box would only be in the way.
+const FEW_PROJECTS = 6;
 
 function matches(mine: MyProject, typed: string): boolean {
   return mine.title.toLocaleLowerCase().includes(typed.trim().toLocaleLowerCase());
+}
+
+type FindBoxProps = { label: string; typed: string; setTyped: (typed: string) => void };
+
+// Looks like Explore's search, but the list gets shorter with every letter.
+function FindBox({ label, typed, setTyped }: FindBoxProps): ReactNode {
+  return (
+    <div role="search" className="planet-search">
+      <Icon name="search" />
+      <input
+        type="search"
+        value={typed}
+        aria-label={label}
+        placeholder={label}
+        maxLength={MOST_FIND_CHARS}
+        onChange={(event) => {
+          setTyped(event.target.value);
+        }}
+      />
+    </div>
+  );
 }
 
 /** My projects: the signed-in person's projects, found by title, and the picked one's Time travel beside them. */
@@ -125,18 +147,14 @@ export function MyProjects({ planet, ask }: MineProps): ReactNode {
   useOwnProjects(planet);
   const picked = pickedProject(planet);
   if (picked === undefined) return <NoneYet planet={planet} ask={ask} />;
-  const shown = myProjects(planet.memory).filter((mine) => matches(mine, typed));
+  const all = myProjects(planet.memory);
+  const hasMany = all.length > FEW_PROJECTS;
+  const shown = hasMany ? all.filter((mine) => matches(mine, typed)) : all;
   return (
     <div className="planet-mine">
       <div className="planet-mine-list">
         <SignedOutNote planet={planet} />
-        <TextBox
-          label={find('search')}
-          type="search"
-          value={typed}
-          change={setTyped}
-          mostChars={MOST_FIND_CHARS}
-        />
+        {hasMany && <FindBox label={find('search')} typed={typed} setTyped={setTyped} />}
         {shown.length === 0 && <p className="planet-quiet">{find('noneFound')}</p>}
         <ul className="planet-grid is-mine">
           {shown.map((mine) => (
