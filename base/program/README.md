@@ -22,7 +22,7 @@ It may import only the layers below it: the Plugin API and the Kernel.
 | `open-project-file.ts` | read, upgrade, repair |
 | `read-project-file.ts`, `write-project-file.ts` | the file format |
 | `run-upgrades.ts` | each plugin upgrades its own saved data |
-| `repair-*.ts` | fixes broken links, slots and loose blocks in a file |
+| `repair-*.ts` | fixes broken links, slots, loose blocks and blocks nested too deep in a file |
 | `placeholders.ts` | blocks whose plugin is off or unknown |
 | `paste-fragment.ts`, `merge-project.ts` | adding blocks from somewhere else |
 | `block-limit.ts` | the most blocks a project may hold, checked on open, paste and each edit step |
