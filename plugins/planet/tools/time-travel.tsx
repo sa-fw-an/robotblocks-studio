@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import { isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
+import { NO_ANSWER } from '../planet-request';
 import { findHere, idOf } from './moments';
 import type { Moment } from './moments';
 import { MomentRow } from './moment-row';
@@ -29,19 +30,26 @@ function WaitingNote({ planet, moments }: { planet: Planet; moments: readonly Mo
   return <p className="planet-note">{words}</p>;
 }
 
+// Why the list may miss moments. Only a server that did not answer is one that can't be reached.
+function problemWords(planet: Planet, problem: string): string {
+  const find = (key: string) => planet.api.text.find(key);
+  return problem === NO_ANSWER ? find('travel.failed') : `${find(problem)} ${find('travel.kept')}`;
+}
+
 // What Time travel says above the path: when it shows only what was kept here, what waits, or that there is none.
 function MomentNotes(props: {
   planet: Planet;
-  target: MyProject;
   loaded: Extract<LoadedMoments, { kind: 'loaded' }>;
 }): ReactNode {
-  const { planet, target, loaded } = props;
-  const find = (key: string) => planet.api.text.find(`travel.${key}`);
+  const { planet, loaded } = props;
+  const { moments, problem } = loaded;
   return (
     <>
-      {loaded.isKeptHere && !isWaiting(target) && <p className="planet-note">{find('failed')}</p>}
-      <WaitingNote planet={planet} moments={loaded.moments} />
-      {loaded.moments.length === 0 && <p className="planet-quiet">{find('empty')}</p>}
+      {problem !== null && <p className="planet-note">{problemWords(planet, problem)}</p>}
+      <WaitingNote planet={planet} moments={moments} />
+      {problem === null && moments.length === 0 && (
+        <p className="planet-quiet">{planet.api.text.find('travel.empty')}</p>
+      )}
     </>
   );
 }
@@ -106,7 +114,7 @@ function MomentList(props: TravelProps): ReactNode {
     );
   return (
     <>
-      <MomentNotes planet={planet} target={target} loaded={loaded} />
+      <MomentNotes planet={planet} loaded={loaded} />
       <MomentPath {...props} moments={loaded.moments} />
     </>
   );
