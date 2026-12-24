@@ -270,3 +270,13 @@ test('hertz turn back into the nearest semitone', () => {
   expect(semitoneFromHertz(440, 440)).toBe(57);
   expect(semitoneFromHertz(395, 440)).toBe(55);
 });
+
+test('a pitch or a step too big to count exactly still ends its walk along the scale', () => {
+  const { scale } = C_MAJOR;
+  const tooBig = 2 ** 53;
+
+  expect(stepAlongScale(48, scale, 1e308)).toBeGreaterThan(1e307);
+  expect(Number.isFinite(stepAlongScale(tooBig, scale, 1))).toBe(true);
+  expect(Number.isFinite(intervalInScale(tooBig + 2, scale, 1))).toBe(true);
+  expect(scaleStepsBetween(0, tooBig * 4, scale)).toBeGreaterThan(tooBig);
+});
