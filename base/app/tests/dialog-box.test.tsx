@@ -1,12 +1,15 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { DialogBox, useFocusReturn } from '@rbs/plugin-api';
+import type { ReactNode } from 'react';
 import { afterEach, expect, test } from 'vitest';
 
 afterEach(cleanup);
 
 const TITLE = 'Delete project?';
 const WORDS = "This can't be undone.";
+const PLAY = 'Play';
+const STOP = 'Stop';
 const REPORT_WORDS = 'We fixed 1 problem.';
 
 function showDialog(isDestructive = false) {
@@ -149,6 +152,52 @@ test('the close button beside the title does what Escape does', () => {
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'OK' }));
 
   fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+  expect(pressed).toEqual(['confirm']);
+});
+
+function showDialogOver(page: ReactNode) {
+  const pressed: string[] = [];
+  const answer = { words: 'OK', press: () => pressed.push('confirm') };
+  const dialog = (
+    <DialogBox role="dialog" title={TITLE} confirm={answer}>
+      <p>{WORDS}</p>
+    </DialogBox>
+  );
+  const view = render(<>{page}</>);
+  view.rerender(
+    <>
+      {page}
+      {dialog}
+    </>,
+  );
+  const close = () => {
+    view.rerender(<>{page}</>);
+  };
+  return { pressed, close };
+}
+
+test('a dialog box blocks everything behind it but Stop, until it closes', () => {
+  const { close } = showDialogOver(
+    <div>
+      <button type="button">{PLAY}</button>
+      <button type="button" data-works-behind-dialog>
+        {STOP}
+      </button>
+    </div>,
+  );
+  const isBlocked = (words: string) => screen.getByText(words).closest('[inert]') !== null;
+
+  expect([isBlocked(PLAY), isBlocked(STOP), isBlocked('OK')]).toEqual([true, false, false]);
+  close();
+  expect(isBlocked(PLAY)).toBe(false);
+});
+
+test('Escape still answers a dialog box after a press on the dim took the focus away', () => {
+  const { pressed } = showDialogOver(null);
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+
+  fireEvent.keyDown(document.body, { key: 'Escape' });
 
   expect(pressed).toEqual(['confirm']);
 });
