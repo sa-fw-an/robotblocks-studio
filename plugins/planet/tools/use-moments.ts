@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { readToken } from '../own-projects';
 import { listDrafts } from '../draft-sync';
 import { changeMine, isWaiting, RECENT_VERSIONS } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
@@ -27,7 +28,7 @@ function keepRecent(planet: Planet, target: MyProject, versions: Version[]): voi
 // Planet's versions, or what this browser kept when Planet can't be reached or the project waits to be made.
 async function loadVersions(planet: Planet, target: MyProject) {
   if (isWaiting(target)) return { versions: target.recent, isKeptHere: true };
-  const answer = await fetchVersions(planet.server, target.repoName);
+  const answer = await fetchVersions(planet.server, target.repoName, readToken(planet.state));
   if (!answer.isOk) return { versions: target.recent, isKeptHere: true };
   keepRecent(planet, target, answer.value);
   return { versions: answer.value, isKeptHere: false };

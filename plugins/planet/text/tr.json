@@ -115,15 +115,15 @@
     "notOpen": "Anlarını kaydetmek için bu projeyi aç.",
     "waitingNote": "Burada kaydedilen {count} an eşitlenmeyi bekliyor. {room} tane daha bekleyebilir.",
     "share": "Gezegen'de paylaş…",
-    "hide": "Gezegen'den gizle",
-    "hideNote": "Gizli olsa da bağlantısı olan herkes onu açabilir.",
+    "hide": "Gezegen'den kaldır",
+    "hideNote": "Kaldırınca, bağlantısı olsa bile senden başka kimse onu açamaz.",
     "branch": "Bir dal oluştur…",
     "duplicate": "Çoğalt",
     "offer": "Değişikliklerimi öner…",
     "download": "İndir",
     "pictureAlt": "“{message}” anındaki sahne",
     "edit": "Ayrıntıları düzenle…",
-    "delete": "Gezegen'den sil…"
+    "delete": "Kalıcı olarak sil…"
   },
   "offers": {
     "title": "Sana önerilen değişiklikler",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Projemi takip et",
-    "intro": "Gezegen bunu ilk an olarak saklar. Sen paylaşana kadar gizli kalır, ama bağlantısı olan herkes onu açabilir. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
+    "intro": "Gezegen bunu ilk an olarak saklar. Sen paylaşana kadar onu yalnızca sen görebilirsin. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
     "name": "Ad",
     "description": "Bu ne?",
     "keyNote": "Hesabına aittir, bu yüzden onu her cihazdan değiştirebilirsin.",
@@ -254,7 +254,7 @@
     "tracked": "Takip başladı. Kaydettiğin her an saklanır.",
     "trackWaiting": "Çevrimdışısın. Takip, yeniden çevrimiçi olduğunda başlar.",
     "shared": "Gezegen'de paylaşıldı.",
-    "hidden": "Gizlendi. Bağlantısı olan herkes onu hâlâ açabilir.",
+    "hidden": "Gezegen'den kaldırıldı. Artık onu yalnızca sen açabilirsin.",
     "reported": "Bildirildi. Teşekkürler.",
     "downloaded": "İndirildi.",
     "momentSaved": "An kaydedildi. Zamanda yolculuk'ta.",
@@ -275,6 +275,8 @@
     "deleted": "Gezegen'den silindi."
   },
   "problems": {
+    "notShared": "Bu proje Gezegen'de paylaşılmıyor, bu yüzden onu yalnızca yapan kişi açabilir.",
+    "otherOpen": "Şimdi başka bir proje açık, bu yüzden hiçbir şey değişmedi.",
     "off": "Bu sunucu Gezegen olmadan çalışıyor.",
     "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
     "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",

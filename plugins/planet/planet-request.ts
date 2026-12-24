@@ -18,7 +18,7 @@ const PROBLEMS: Readonly<Record<number, string>> = {
   507: 'full',
 };
 
-// What the account routes say went wrong, more exactly than a status can, and the text key for it.
+// What a route says went wrong, more exactly than a status can, and the text key for it.
 const CODE_PROBLEMS: Readonly<Record<string, string>> = {
   'bad-username': 'account.usernameHint',
   'short-password': 'account.passwordHint',
@@ -27,6 +27,7 @@ const CODE_PROBLEMS: Readonly<Record<string, string>> = {
   'wrong-name-or-password': 'problems.wrongPassword',
   'wrong-name-or-code': 'problems.wrongCode',
   'too-many-tries': 'problems.tooManyTries',
+  'not-shared': 'problems.notShared',
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */

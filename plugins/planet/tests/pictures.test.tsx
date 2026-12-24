@@ -23,7 +23,14 @@ afterEach(() => {
 function fakePictures(answer: () => Promise<Response>): void {
   URL.createObjectURL = vi.fn(() => 'blob:picture');
   const withPicture = { data: [{ ...ROW, hasThumbnail: 1 }], meta: { page: 1, totalPages: 1 } };
-  fakeServer({ '/allRepos': withPicture, '/commitHistory': [], '/publish': { message: 'ok' } });
+  const mine = { ...ROW, repoName: 'my-tune', projectName: 'My tune', visible: 0, remixedFrom: '' };
+  fakeServer({
+    '/allRepos': withPicture,
+    '/commitHistory': [],
+    '/mine': { data: [mine] },
+    '/details': { success: true },
+    '/publish': { message: 'ok' },
+  });
   const fetchOther = globalThis.fetch;
   vi.stubGlobal('fetch', (url: string, options?: RequestInit) =>
     url.includes('/thumbnail/') ? answer() : fetchOther(url, options),
@@ -80,7 +87,7 @@ test('a saved moment has the blocks of its project read again', async () => {
     files: { readFile: () => Promise.resolve({ project }) },
   });
   const parts = { api, server: api.services.get<ServerCheckService>('server-check') };
-  await planet.sharedBlocks.read(parts, 'my-tune');
+  await planet.sharedBlocks.read({ ...parts, token: 't1' }, 'my-tune');
 
   fireEvent.click(screen.getByRole('menuitem', { name: 'Save this moment…' }));
   fireEvent.change(screen.getByLabelText('What did you change?'), { target: { value: 'Faster' } });
@@ -88,7 +95,7 @@ test('a saved moment has the blocks of its project read again', async () => {
   await vi.waitFor(() => {
     expect(notify).toHaveBeenCalled();
   });
-  await planet.sharedBlocks.read(parts, 'my-tune');
+  await planet.sharedBlocks.read({ ...parts, token: 't1' }, 'my-tune');
 
   expect(calls.filter((call) => call.path.startsWith('/getProjectData'))).toHaveLength(2);
 });

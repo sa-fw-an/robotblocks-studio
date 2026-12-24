@@ -115,15 +115,15 @@
     "notOpen": "Apri questo progetto per salvare i suoi momenti.",
     "waitingNote": "Momenti salvati qui che aspettano di sincronizzarsi: {count}. Ne possono aspettare ancora {room}.",
     "share": "Condividi sul Pianeta…",
-    "hide": "Nascondi dal Pianeta",
-    "hideNote": "Anche se nascosto, chi ha il link può aprirlo.",
+    "hide": "Togli dal Pianeta",
+    "hideNote": "Una volta tolto, nessuno tranne te può aprirlo, nemmeno con il link.",
     "branch": "Crea un ramo…",
     "duplicate": "Duplica",
     "offer": "Proponi le mie modifiche…",
     "download": "Scarica",
     "pictureAlt": "Il palco a “{message}”",
     "edit": "Modifica dettagli…",
-    "delete": "Elimina dal Pianeta…"
+    "delete": "Elimina per sempre…"
   },
   "offers": {
     "title": "Modifiche proposte a te",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Segui il mio progetto",
-    "intro": "Il Pianeta tiene questo come primo momento. Resta nascosto finché non lo condividi, ma chi ha il link può aprirlo. Salva altri momenti più tardi, torna a uno qualsiasi e condividilo quando sei pronto.",
+    "intro": "Il Pianeta tiene questo come primo momento. Solo tu puoi vederlo finché non lo condividi. Salva altri momenti più tardi, torna a uno qualsiasi e condividilo quando sei pronto.",
     "name": "Nome",
     "description": "Che cos'è?",
     "keyNote": "Appartiene al tuo account, quindi puoi cambiarlo da ogni dispositivo.",
@@ -254,7 +254,7 @@
     "tracked": "Ora lo segui. Ogni momento che salvi viene tenuto.",
     "trackWaiting": "Sei offline. Inizierà a essere seguito quando tornerai online.",
     "shared": "Condiviso sul Pianeta.",
-    "hidden": "Nascosto. Chi ha il link può ancora aprirlo.",
+    "hidden": "Tolto dal Pianeta. Ora solo tu puoi aprirlo.",
     "reported": "Segnalato. Grazie.",
     "downloaded": "Scaricato.",
     "momentSaved": "Momento salvato. Lo trovi in Viaggio nel tempo.",
@@ -275,6 +275,8 @@
     "deleted": "Eliminato dal Pianeta."
   },
   "problems": {
+    "notShared": "Questo progetto non è condiviso sul Pianeta, quindi può aprirlo solo chi l'ha fatto.",
+    "otherOpen": "Ora è aperto un altro progetto, quindi non è cambiato nulla.",
     "off": "Questo server funziona senza il Pianeta.",
     "noAnswer": "Il Pianeta non risponde. Riprova tra un momento.",
     "tooMany": "Troppe richieste insieme. Aspetta un po', poi riprova.",

@@ -115,15 +115,15 @@
     "notOpen": "Open this project to save its moments.",
     "waitingNote": "{count} saved here wait to sync. {room} more can wait.",
     "share": "Share on Planet…",
-    "hide": "Hide from Planet",
-    "hideNote": "Even hidden, anyone with the link can open it.",
+    "hide": "Remove from Planet",
+    "hideNote": "Once removed, nobody but you can open it, even with the link.",
     "branch": "Make a branch…",
     "duplicate": "Duplicate",
     "offer": "Offer my changes…",
     "download": "Download",
     "pictureAlt": "The stage at “{message}”",
     "edit": "Edit details…",
-    "delete": "Delete from Planet…"
+    "delete": "Delete for good…"
   },
   "offers": {
     "title": "Changes offered to you",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Track my project",
-    "intro": "Planet keeps this as the first moment. It stays hidden until you share it, but anyone with the link can open it. Save more moments later, travel back to any of them, and share it when you are ready.",
+    "intro": "Planet keeps this as the first moment. Only you can see it until you share it. Save more moments later, travel back to any of them, and share it when you are ready.",
     "name": "Name",
     "description": "What is it?",
     "keyNote": "It belongs to your account, so you can change it from any device.",
@@ -254,7 +254,7 @@
     "tracked": "Tracking started. Every moment you save is kept.",
     "trackWaiting": "You are offline. Tracking starts when you are back online.",
     "shared": "Shared on Planet.",
-    "hidden": "Hidden. Anyone with the link can still open it.",
+    "hidden": "Removed from Planet. Only you can open it now.",
     "reported": "Reported. Thank you.",
     "downloaded": "Downloaded.",
     "momentSaved": "Moment saved. It is in Time travel.",
@@ -275,6 +275,8 @@
     "deleted": "Deleted from Planet."
   },
   "problems": {
+    "notShared": "This project isn't shared on Planet, so only its maker can open it.",
+    "otherOpen": "Another project is open now, so nothing changed.",
     "off": "This server runs without Planet.",
     "noAnswer": "Planet does not answer. Try again in a moment.",
     "tooMany": "Too many at once. Wait a while, then try again.",

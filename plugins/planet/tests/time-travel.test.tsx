@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
+  ROW,
   SAVE_BASE64,
   SAVE_BYTES,
   SIGNED_IN,
@@ -205,16 +206,30 @@ test('Undo my changes puts back the moment the project is at', async () => {
   expect(calls.some((call) => call.path.includes('sha=s3'))).toBe(true);
 });
 
+const HIDDEN = {
+  ...ROW,
+  repoName: 'my-tune',
+  projectName: 'My tune',
+  remixedFrom: '',
+  visible: 0,
+};
+
 test('Share on Planet sends the words, tags and picture others see', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer({
     ...HISTORY,
+    '/mine': { data: [HIDDEN] },
+    '/details': { success: true },
     '/publish': { message: 'ok' },
     '/tagManifest': { success: true, data: {} },
   });
   const { planet } = await showPlanet({ shown: 'mine' });
 
   fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Share on Planet…' }));
+  // The form starts with the words Planet has already.
+  const description = await screen.findByLabelText<HTMLTextAreaElement>('Description');
+  expect(description.value).toBe('Drops');
+  fireEvent.change(description, { target: { value: '' } });
   fireEvent.change(screen.getByLabelText('New tag'), { target: { value: 'drums' } });
   fireEvent.click(screen.getByRole('button', { name: 'Add' }));
   await screen.findByText('It goes with no picture.');
@@ -223,12 +238,13 @@ test('Share on Planet sends the words, tags and picture others see', async () =>
   await vi.waitFor(() => {
     expect(planet.readMemory().mine[0]?.isShown).toBe(true);
   });
-  expect(calls.find((call) => call.path === '/publish')?.body).toEqual({
+  expect(calls.find((call) => call.path === '/details')?.body).toEqual({
     repoName: 'my-tune',
     projectName: 'My tune',
     description: '',
-    tags: ['drums'],
+    tags: ['loop', 'calm', 'drums'],
   });
+  expect(calls.find((call) => call.path === '/publish')?.body).toEqual({ repoName: 'my-tune' });
 });
 
 test('a remix offers its changes to the project it came from', async () => {

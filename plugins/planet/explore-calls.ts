@@ -78,13 +78,15 @@ export async function reportProject(
   return checked(answer, () => true);
 }
 
-/** A project's picture as bytes, or the text key that says why there is none. */
+/** A project's picture as bytes, or the text key that says why there is none. One not shared needs its maker's token. */
 export async function fetchThumbnail(
   server: ServerCheckService,
   repoName: string,
+  token?: string,
 ): Promise<Answer<Blob>> {
   const answer = await fetchPlanet(server, {
     path: `/thumbnail/${encodeURIComponent(repoName)}`,
+    token,
   });
   if (!answer.isOk) return answer;
   const picture = await answer.value.blob();
@@ -97,8 +99,12 @@ export async function fetchThumbnail(
 export async function fetchZip(
   server: ServerCheckService,
   repoName: string,
+  token?: string,
 ): Promise<Answer<Blob>> {
-  const answer = await fetchPlanet(server, { path: `/download/${encodeURIComponent(repoName)}` });
+  const answer = await fetchPlanet(server, {
+    path: `/download/${encodeURIComponent(repoName)}`,
+    token,
+  });
   if (!answer.isOk) return answer;
   return { isOk: true, value: await answer.value.blob() };
 }

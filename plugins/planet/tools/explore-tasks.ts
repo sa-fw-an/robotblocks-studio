@@ -1,3 +1,4 @@
+import { readToken } from '../own-projects';
 import { fetchZip, reportProject } from '../explore-calls';
 import { addMine, newMine } from '../planet-memory';
 import { fetchSave, remixProject } from '../project-calls';
@@ -14,7 +15,7 @@ export type NamedProject = Pick<SharedProject, 'repoName' | 'title'>;
  * else's is just to look at. */
 export async function openTask(parts: TaskParts, project: NamedProject) {
   const { api, server } = parts;
-  const save = await fetchSave(server, project.repoName);
+  const save = await fetchSave(server, project.repoName, readToken(parts.planet));
   const { problem, isReplaced } = await openAndWatch(api, () =>
     openFetched(api, save, project.title),
   );
@@ -75,8 +76,8 @@ function saveDownload(zip: Blob, fileName: string): void {
 }
 
 /** Downloads a project's repo as a zip file, with every saved version in it. */
-export async function downloadTask({ server }: TaskParts, project: NamedProject) {
-  const answer = await fetchZip(server, project.repoName);
+export async function downloadTask({ server, planet }: TaskParts, project: NamedProject) {
+  const answer = await fetchZip(server, project.repoName, readToken(planet));
   if (!answer.isOk) return answer.problem;
   saveDownload(answer.value, `${project.repoName}.zip`);
   return 'done.downloaded';

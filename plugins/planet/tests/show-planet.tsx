@@ -145,7 +145,11 @@ export async function showPlanet({
   const api = kernel.apiFor('planet');
   const planet = drawAt(api, shown);
   const changeCheck = planetCheck.change;
-  return { api, planet, openProject: opener, notify, announce, changeCheck };
+  // Opens another project, as Home does.
+  const openOther = (id: string) => {
+    app.open = projectWithId(id);
+  };
+  return { api, planet, openProject: opener, openOther, notify, announce, changeCheck };
 }
 
 /** What Planet keeps in this browser's local storage now. */

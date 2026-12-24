@@ -115,15 +115,15 @@
     "notOpen": "Ouvre ce projet pour enregistrer ses moments.",
     "waitingNote": "Moments enregistrés ici en attente de synchronisation : {count}. Encore {room} peuvent attendre.",
     "share": "Partager sur Planète…",
-    "hide": "Cacher de Planète",
-    "hideNote": "Même caché, toute personne qui a le lien peut l'ouvrir.",
+    "hide": "Retirer de Planète",
+    "hideNote": "Une fois retiré, personne d'autre que toi ne peut l'ouvrir, même avec le lien.",
     "branch": "Créer une branche…",
     "duplicate": "Dupliquer",
     "offer": "Proposer mes changements…",
     "download": "Télécharger",
     "pictureAlt": "La scène à « {message} »",
     "edit": "Modifier les détails…",
-    "delete": "Supprimer de Planète…"
+    "delete": "Supprimer pour toujours…"
   },
   "offers": {
     "title": "Changements qu'on te propose",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Suivre mon projet",
-    "intro": "Planète garde ceci comme premier moment. Il reste caché jusqu'à ce que tu le partages, mais toute personne qui a le lien peut l'ouvrir. Enregistre d'autres moments plus tard, reviens à n'importe lequel, et partage-le quand tu es prêt.",
+    "intro": "Planète garde ceci comme premier moment. Toi seul peux le voir jusqu'à ce que tu le partages. Enregistre d'autres moments plus tard, reviens à n'importe lequel, et partage-le quand tu es prêt.",
     "name": "Nom",
     "description": "Qu'est-ce que c'est ?",
     "keyNote": "Il appartient à ton compte, donc tu peux le modifier depuis n'importe quel appareil.",
@@ -254,7 +254,7 @@
     "tracked": "Le suivi a commencé. Chaque moment que tu enregistres est gardé.",
     "trackWaiting": "Tu n'es pas connecté. Le suivi commencera quand tu seras de nouveau en ligne.",
     "shared": "Partagé sur Planète.",
-    "hidden": "Caché. Toute personne qui a le lien peut encore l'ouvrir.",
+    "hidden": "Retiré de Planète. Toi seul peux l'ouvrir maintenant.",
     "reported": "Signalé. Merci.",
     "downloaded": "Téléchargé.",
     "momentSaved": "Moment enregistré. Il est dans Voyage dans le temps.",
@@ -275,6 +275,8 @@
     "deleted": "Supprimé de Planète."
   },
   "problems": {
+    "notShared": "Ce projet n'est pas partagé sur Planète, donc seule la personne qui l'a fait peut l'ouvrir.",
+    "otherOpen": "Un autre projet est ouvert maintenant, donc rien n'a changé.",
     "off": "Ce serveur fonctionne sans Planète.",
     "noAnswer": "Planète ne répond pas. Réessaie dans un moment.",
     "tooMany": "Trop de demandes à la fois. Attends un peu, puis réessaie.",

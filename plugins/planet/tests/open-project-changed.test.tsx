@@ -1,0 +1,89 @@
+// @vitest-environment happy-dom
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
+import { changeMine } from '../planet-memory';
+import {
+  SAVE_BASE64,
+  SIGNED_IN,
+  TRACKED,
+  fakeServer,
+  saveMomentInTimeTravel,
+  showPlanet,
+  storeMemory,
+  travelPanel,
+} from './show-planet';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  localStorage.clear();
+});
+
+const versionOf = (sha: string, message: string) => ({
+  sha,
+  commit: { message, author: { date: '2026-12-03T10:00:00Z' } },
+});
+const ANSWERS = {
+  '/commitHistory': [versionOf('s2', 'Newest'), versionOf('s1', 'Older')],
+  '/getProjectDataAtCommit': SAVE_BASE64,
+  '/openPR': [],
+};
+const REMIX = { ...TRACKED, remixedFrom: { repoName: 'rain-song', title: 'Rain song' } };
+
+test('going back changes nothing when another project was opened while the moment was fetched', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, here: 's2' }] });
+  fakeServer(ANSWERS);
+  const restore = vi.fn(() => Promise.resolve(undefined));
+  const { planet, openOther } = await showPlanet({ shown: 'mine', restore: { restore } });
+  const moment = { sha: 's1', message: 'Older', created: '' };
+  const row = await within(travelPanel()).findByRole('button', { name: /^Go back to “Older”/ });
+
+  fireEvent.click(row);
+  const goAnyway = screen.queryByRole('button', { name: 'Go back without saving' });
+  if (goAnyway !== null) fireEvent.click(goAnyway);
+  openOther('p2');
+
+  expect(await screen.findByText('Another project is open now, so nothing changed.')).toBeTruthy();
+  expect(restore).not.toHaveBeenCalled();
+  expect(planet.readMemory().mine[0]?.here).not.toBe(moment.sha);
+});
+
+test('a moment named while its project was made on Planet goes to the project’s real name', async () => {
+  const waiting = { ...TRACKED, repoName: 'waiting-1', account: null };
+  storeMemory({ account: SIGNED_IN, mine: [waiting] });
+  const calls = fakeServer({ ...ANSWERS, '/edit': { message: 'ok', sha: 's3' } });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Save this moment…' }));
+  fireEvent.change(screen.getByLabelText('What did you change?'), { target: { value: 'Faster' } });
+
+  act(() => {
+    planet.remember((memory) =>
+      changeMine(memory, 'waiting-1', (mine) => ({ ...mine, repoName: 'song', account: 'ana' })),
+    );
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Save moment' }));
+
+  await vi.waitFor(() => {
+    expect(calls.find((call) => call.path === '/edit')?.body).toMatchObject({ repoName: 'song' });
+  });
+});
+
+test('after a save, the project is at the version it made, whatever another device saves next', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...ANSWERS, '/edit': { message: 'ok', sha: 's1' } });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  await saveMomentInTimeTravel('Older');
+
+  await vi.waitFor(() => {
+    expect(planet.readMemory().mine[0]?.here).toBe('s1');
+  });
+});
+
+test('a remix that is not open can not offer its changes', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...REMIX, project: 'p9' }] });
+  fakeServer(ANSWERS);
+  await showPlanet({ shown: 'mine' });
+
+  expect(within(travelPanel()).queryByRole('button', { name: 'Offer my changes…' })).toBeNull();
+});
