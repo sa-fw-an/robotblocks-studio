@@ -56,6 +56,8 @@ export async function startLanguageWords(
       loaded.set('en', words);
     }),
   );
-  const [english] = await Promise.all([englishLoad, load(firstLanguage)]);
+  // Offline, a language never used before can't load. The app then starts in English, not with an error.
+  const firstLoad = load(firstLanguage).catch(() => undefined);
+  const [english] = await Promise.all([englishLoad, firstLoad]);
   return { english, read: (language) => loaded.get(language), load };
 }
