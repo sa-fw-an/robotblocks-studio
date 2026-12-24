@@ -326,11 +326,12 @@
 @media (max-width: 720px) {
   .planet-viewer-body {
     grid-template-columns: 1fr;
+    /* Each row is as tall as what it holds, so a long description neither flattens the picture nor goes under it. */
+    grid-auto-rows: max-content;
     gap: 1rem;
     padding: 1rem;
   }
 
-  /* Over the words, a long description must not press the picture flat. */
   .planet-viewer-body > .planet-picture {
     max-height: none;
   }
