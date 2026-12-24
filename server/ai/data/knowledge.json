@@ -2145,7 +2145,7 @@
     "id": "block:timbre.filter",
     "kind": "block",
     "title": "filter",
-    "text": "Block: filter (full name timbre.filter). Palette: , in the Timbre plugin. Slots: type, rolloff, frequency. Inside a timbre block: each note plays through this filter, which takes away some of its sound."
+    "text": "Block: filter (full name timbre.filter). Palette: , in the Timbre plugin. Slots: type, rolloff, frequency. Inside a timbre block: each note plays through this filter, which takes away or boosts part of its sound."
   },
   {
     "id": "block:timbre.fm-synth",

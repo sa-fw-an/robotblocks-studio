@@ -69,7 +69,7 @@
       "rolloff": "pendiente",
       "frequency": "frecuencia"
     },
-    "help": "Dentro de un bloque timbre: cada nota suena a través de este filtro, que le quita parte de su sonido.",
+    "help": "Dentro de un bloque timbre: cada nota suena a través de este filtro, que quita o refuerza parte de su sonido.",
     "options": {
       "highpass": "paso alto",
       "lowpass": "paso bajo",

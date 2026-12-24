@@ -144,11 +144,22 @@ test('the note plays through each filter in order, before its fader', () => {
 
   expect(heard.calls).toEqual(
     expect.arrayContaining([
-      'new Filter [392,"highpass",-12]',
-      'new Filter [2000,"lowpass",-24]',
+      'new Filter [{"type":"highpass","rolloff":-12,"frequency":392,"gain":12}]',
+      'new Filter [{"type":"lowpass","rolloff":-24,"frequency":2000,"gain":6}]',
       'Synth plays through 3 nodes',
     ]),
   );
+});
+
+test('a shelf or peak boosts by the same amount at every rolloff', () => {
+  const rolloffs = [-12, -24, -48, -96] as const;
+  const filters = rolloffs.map((rolloff) => ({ kind: 'peaking', rolloff, hz: 392 }) as const);
+
+  startDesignedVoice({ ...PLAIN, filters }, NOTE, OUTPUT);
+
+  const gains = heard.calls.flatMap((call) => /"gain":(\d+)/.exec(call)?.[1] ?? []);
+  // Tone plays these rolloffs through 1, 2, 3 and 4 filters, so each adds up to 12 decibels.
+  expect(gains).toEqual(['12', '6', '4', '3']);
 });
 
 test("the design's effects play before the note's own, and its vibrato when the note has none", () => {
