@@ -91,7 +91,7 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "ركّب. شغّل. اصنع.",
+      "tagline": "ركّب الكتل معًا، ثم اضغط تشغيل",
       "skipIntro": "تخطَّ",
       "anyKey": "اضغط أي مفتاح للبدء",
       "pickerTitle": "من يصنع اليوم؟",
@@ -123,6 +123,7 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "projectNotHere": "هذا المشروع غير موجود في هذا المتصفح. تبقى المشاريع في المتصفح الذي أُنشئت فيه.",
+    "languageNotLoaded": "هذه اللغة ليست على هذا الجهاز بعد. ستظهر عند اتصالك بالإنترنت.",
     "uncaughtFailure": "حدث خطأ ما. إذا تكرر، أعد تحميل الصفحة.",
     "errorDetails": {
       "copy": "نسخ تفاصيل الخطأ",

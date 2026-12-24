@@ -2,11 +2,13 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
+  ROW,
   SAVE_BASE64,
   SAVE_BYTES,
   SIGNED_IN,
   TRACKED,
   fakeServer,
+  projectWithId,
   saveMomentInTimeTravel,
   showPlanet,
   storeMemory,
@@ -77,7 +79,7 @@ test('Track my project makes a repo of the open project for the signed-in accoun
 
   fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
 
   await vi.waitFor(() => {
@@ -142,6 +144,7 @@ test('Save this moment sends the open project as a new version with its message'
       path: '/edit',
       method: 'PUT',
       body: {
+        sendId: expect.any(String) as string,
         repoName: 'my-tune',
         projectData: SAVE_BASE64,
         commitMessage: 'Faster',
@@ -205,29 +208,47 @@ test('Undo my changes puts back the moment the project is at', async () => {
   expect(calls.some((call) => call.path.includes('sha=s3'))).toBe(true);
 });
 
+const HIDDEN = {
+  ...ROW,
+  repoName: 'my-tune',
+  projectName: 'My tune',
+  remixedFrom: '',
+  visible: 0,
+};
+
 test('Share on Planet sends the words, tags and picture others see', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer({
     ...HISTORY,
+    '/mine': { data: [HIDDEN] },
+    '/details': { success: true },
     '/publish': { message: 'ok' },
     '/tagManifest': { success: true, data: {} },
   });
   const { planet } = await showPlanet({ shown: 'mine' });
 
   fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Share on Planet…' }));
-  fireEvent.change(screen.getByLabelText('Another tag'), { target: { value: 'drums' } });
+  // The form starts with the words Planet has already.
+  const description = await screen.findByLabelText<HTMLTextAreaElement>('Description');
+  expect(description.value).toBe('Drops');
+  fireEvent.change(description, { target: { value: '' } });
+  fireEvent.change(screen.getByLabelText('New tag'), { target: { value: 'drums' } });
   fireEvent.click(screen.getByRole('button', { name: 'Add' }));
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Share' }));
 
   await vi.waitFor(() => {
     expect(planet.readMemory().mine[0]?.isShown).toBe(true);
   });
-  expect(calls.find((call) => call.path === '/publish')?.body).toEqual({
+  expect(calls.find((call) => call.path === '/details')?.body).toEqual({
     repoName: 'my-tune',
     projectName: 'My tune',
     description: '',
-    tags: ['drums'],
+    tags: ['loop', 'calm', 'drums'],
+  });
+  expect(calls.find((call) => call.path === '/publish')?.body).toEqual({
+    repoName: 'my-tune',
+    thumbnail: null,
   });
 });
 
@@ -249,4 +270,53 @@ test('a remix offers its changes to the project it came from', async () => {
       updatedProjectData: SAVE_BASE64,
     });
   });
+});
+
+test('Remove from Planet says first that nobody else can open it, and only then removes it', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, isShown: true }] });
+  const calls = fakeServer({ ...HISTORY, '/toggleVisibility': { success: true, visible: false } });
+  const { planet } = await showPlanet({ shown: 'mine' });
+
+  fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Remove from Planet…' }));
+  const question = screen.getByRole('alertdialog', { name: 'Remove from Planet?' });
+  within(question).getByText(
+    'After that, only you can open it. The link stops working for everyone else.',
+  );
+  expect(calls.some((call) => call.path === '/toggleVisibility')).toBe(false);
+  fireEvent.click(within(question).getByRole('button', { name: 'Remove' }));
+
+  await vi.waitFor(() => {
+    expect(planet.readMemory().mine[0]?.isShown).toBe(false);
+  });
+});
+
+test('Undo my changes does not show while the project is just as its moment has it', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer(HISTORY);
+  const readFile = () => Promise.resolve({ project: projectWithId('saved') });
+  await showPlanet({ shown: 'mine', files: { readFile } });
+
+  await within(travelPanel()).findByText('You are here');
+
+  expect(within(travelPanel()).queryByRole('button', { name: 'Undo my changes' })).toBeNull();
+});
+
+test('when Planet has had too many calls, Time travel says so and not that nothing was saved', async () => {
+  fakeServer({ ...HISTORY, '/commitHistory': { status: 429, json: {} } });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  await showPlanet({ shown: 'mine' });
+
+  await within(travelPanel()).findByText(
+    'Too many at once. Wait a while, then try again. Showing what this browser kept.',
+  );
+  expect(within(travelPanel()).queryByText('No saved moments yet.')).toBeNull();
+});
+
+test('when Planet gives no offers list, Time travel does not claim that no one offered changes', async () => {
+  fakeServer({ ...HISTORY, '/openPR': { status: 429, json: {} } });
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  await showPlanet({ shown: 'mine' });
+
+  await within(travelPanel()).findByText('Faster drums');
+  expect(within(travelPanel()).queryByText('No one has offered changes yet.')).toBeNull();
 });

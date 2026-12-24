@@ -21,12 +21,14 @@ function makeClosingCopy(popup: HTMLElement): HTMLElement | undefined {
 // With less motion asked for, motion.css gives the copy no animation, so it goes at once.
 function playClosing(copy: HTMLElement, parent: Node): void {
   parent.appendChild(copy);
-  if (copy.getAnimations().length === 0) {
+  const motions = copy.getAnimations().map((motion) => motion.finished);
+  if (motions.length === 0) {
     copy.remove();
     return;
   }
-  copy.addEventListener('animationend', (event) => {
-    if (event.target === copy) copy.remove();
+  // Turning a phone can cancel the animation, which then never ends, so a cancelled one takes the copy away too.
+  void Promise.allSettled(motions).then(() => {
+    copy.remove();
   });
 }
 

@@ -45,7 +45,7 @@ export default definePlugin({
     widthBlock,
     heightBlock,
   ],
-  messages: ['cleared'],
+  messages: ['cleared', 'drew'],
   palettes: [{ name: 'stage', color: 'stage', icon: 'stage' }],
   colors,
   slotTypes: [
@@ -65,6 +65,7 @@ export default definePlugin({
       label: 'stage.title',
       view: StageView,
       aspectRatio: STAGE_WIDTH / STAGE_HEIGHT,
+      shownOn: 'stage.drew',
     },
     {
       name: 'view',

@@ -1,6 +1,6 @@
 {
   "title": "Video export",
-  "description": "Saves a video of the stage as an MP4 file, with the sound, just as Play shows it, made faster than it plays.",
+  "description": "Saves a video of the stage as an MP4 file, with the sound, just as Play shows it. Making it takes less time than playing it.",
   "label": "Stage video, made from the blocks (MP4)",
   "cannotEncode": "This browser can't make videos.",
   "record": {

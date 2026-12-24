@@ -177,7 +177,6 @@
     "makeChords": "Akkord blokları yarat",
     "changeKey": "Tonallığı dəyiş"
   },
-  "toolDescription": "Notaları akkordlara yığ",
   "more": "Başqa əməliyyatlar",
   "status": "{key}: {beats} zərbdən {placed} zərbdə akkord var",
   "playingStatus": "Səslənir: xanə {bar}, zərb {beat}",

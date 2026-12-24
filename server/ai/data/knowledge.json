@@ -9,7 +9,7 @@
     "id": "plugin:arpeggio",
     "kind": "plugin",
     "title": "Arpeggio",
-    "text": "Mark a semitone for each step of a grid and hear the notes inside played through it, then keep it as an action. Its blocks: arpeggio."
+    "text": "Set how many semitones each step of a grid moves the notes inside, hear the pattern, and keep it as an action. Its blocks: arpeggio."
   },
   {
     "id": "plugin:camera",
@@ -21,7 +21,7 @@
     "id": "plugin:chord-builder",
     "kind": "plugin",
     "title": "Chord builder",
-    "text": "Place chords by Roman numeral on the beats of a few bars in a major, minor or modal key, like D dorian, hear the progression, and keep it as blocks. Its blocks: chord builder."
+    "text": "Place Roman numeral chords on the beats, hear the progression, and keep it as blocks. Works in major, minor and modal keys, like D dorian. Its blocks: chord builder."
   },
   {
     "id": "plugin:data",
@@ -111,7 +111,7 @@
     "id": "plugin:mode-wheel",
     "kind": "plugin",
     "title": "Mode wheel",
-    "text": "A wheel of the steps of the octave, 12 or any number from 5 to 55: make your own mode, hear it, and keep it as a define mode block. Its blocks: mode wheel."
+    "text": "Make your own mode on a wheel of the octave's steps, hear it, and keep it as a define mode block. The octave can have 12 steps, or any number from 5 to 55. Its blocks: mode wheel."
   },
   {
     "id": "plugin:music",
@@ -129,7 +129,7 @@
     "id": "plugin:oscilloscope",
     "kind": "plugin",
     "title": "Oscilloscope",
-    "text": "See the shape of each turtle's sound now, as moving waves. Its blocks: oscilloscope."
+    "text": "See each turtle's sound as a moving wave. Its blocks: oscilloscope."
   },
   {
     "id": "plugin:phrase-maker",
@@ -279,7 +279,7 @@
     "id": "block:chord-builder.chord-builder",
     "kind": "block",
     "title": "chord builder",
-    "text": "Block: chord builder (full name chord-builder.chord-builder). Palette: , in the Chord builder plugin. Slots: bars. It holds other blocks inside it. Click to open the Chord builder, with this many bars, of 4 beats unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
+    "text": "Block: chord builder (full name chord-builder.chord-builder). Palette: , in the Chord builder plugin. Slots: bars. It holds other blocks inside it. Click to open the Chord builder with this many bars. Each bar has 4 beats, unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
   },
   {
     "id": "block:data.dictionary",
@@ -345,7 +345,7 @@
     "id": "block:data.pop",
     "kind": "block",
     "title": "pop",
-    "text": "Block: pop (full name data.pop). Palette: Heap, in the Data plugin. Takes the value on top of the heap off, and gives it back. An empty heap gives 0."
+    "text": "Block: pop (full name data.pop). Palette: Heap, in the Data plugin. Takes the top value off the heap and gives it back. An empty heap gives 0."
   },
   {
     "id": "block:data.push",
@@ -423,7 +423,7 @@
     "id": "block:drums.map-pitch-to-drum",
     "kind": "block",
     "title": "map pitch to drum",
-    "text": "Block: map pitch to drum (full name drums.map-pitch-to-drum). Palette: Drum, in the Drums plugin. Slots: drum. It holds other blocks inside it. From here on, every pitch inside plays this drum instead, wherever it comes, until the stack ends."
+    "text": "Block: map pitch to drum (full name drums.map-pitch-to-drum). Palette: Drum, in the Drums plugin. Slots: drum. It holds other blocks inside it. From here on, each pitch you put inside plays this drum instead, wherever it comes in the rest of the stack."
   },
   {
     "id": "block:drums.play-drum",
@@ -999,7 +999,7 @@
     "id": "block:logic.text",
     "kind": "block",
     "title": "text",
-    "text": "Block: text (full name logic.text). Palette: Extras, in the Logic plugin. Slots: text. The words themselves."
+    "text": "Block: text (full name logic.text). Palette: Extras, in the Logic plugin. Slots: text. Words to plug into another block, like print."
   },
   {
     "id": "block:logic.times",
@@ -1083,7 +1083,7 @@
     "id": "block:media.image",
     "kind": "block",
     "title": "image",
-    "text": "Block: image (full name media.image). Palette: Media, in the Media plugin. Slots: file. A picture added to the project, for the show and avatar blocks. With no file chosen, it is no picture."
+    "text": "Block: image (full name media.image). Palette: Media, in the Media plugin. Slots: file. A picture added to the project, for the show and avatar blocks. With no file chosen, it gives no picture."
   },
   {
     "id": "block:media.play-sound-file",
@@ -1251,13 +1251,13 @@
     "id": "block:music.define-chord",
     "kind": "block",
     "title": "define chord",
-    "text": "Block: define chord (full name music.define-chord). Palette: Intervals, in the Music plugin. Slots: name. It holds other blocks inside it. Makes a chord from the chord notes inside, by name. Use the name in chord or arpeggio."
+    "text": "Block: define chord (full name music.define-chord). Palette: Intervals, in the Music plugin. Slots: name. It holds other blocks inside it. Makes a chord with this name from the chord notes inside. Use the name in chord or arpeggio."
   },
   {
     "id": "block:music.define-mode",
     "kind": "block",
     "title": "define mode",
-    "text": "Block: define mode (full name music.define-mode). Palette: Intervals, in the Music plugin. Slots: name. It holds other blocks inside it. Makes a mode from the pitches inside, by name. Use the name in set key."
+    "text": "Block: define mode (full name music.define-mode). Palette: Intervals, in the Music plugin. Slots: name. It holds other blocks inside it. Makes a mode with this name from the pitches inside. Use the name in set key."
   },
   {
     "id": "block:music.delta-pitch",
@@ -1275,13 +1275,13 @@
     "id": "block:music.dot",
     "kind": "block",
     "title": "dot",
-    "text": "Block: dot (full name music.dot). Palette: Rhythm, in the Music plugin. Slots: dots. It holds other blocks inside it. Makes the notes inside half as long again: a dotted 1/4 lasts 3/8."
+    "text": "Block: dot (full name music.dot). Palette: Rhythm, in the Music plugin. Slots: dots. It holds other blocks inside it. Makes the notes inside longer: one dot turns a 1/4 into 3/8, two dots into 7/16."
   },
   {
     "id": "block:music.doubly",
     "kind": "block",
     "title": "doubly",
-    "text": "Block: doubly (full name music.doubly). Palette: Intervals, in the Music plugin. Slots: interval. Makes an augmented interval name doubly augmented, one semitone wider, and a diminished one doubly diminished, one semitone narrower. Doubles any other interval or number."
+    "text": "Block: doubly (full name music.doubly). Palette: Intervals, in the Music plugin. Slots: interval. Makes an augmented interval one semitone wider (doubly augmented), or a diminished one a semitone narrower (doubly diminished). Doubles any other interval or number."
   },
   {
     "id": "block:music.duplicate",
@@ -1353,7 +1353,7 @@
     "id": "block:music.interval-name",
     "kind": "block",
     "title": "interval",
-    "text": "Block: interval (full name music.interval-name). Palette: Intervals, in the Music plugin. Slots: interval. The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or transpose."
+    "text": "Block: interval (full name music.interval-name). Palette: Intervals, in the Music plugin. Slots: interval. The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or semitone transpose."
   },
   {
     "id": "block:music.interval-number",
@@ -1365,7 +1365,7 @@
     "id": "block:music.invert",
     "kind": "block",
     "title": "invert",
-    "text": "Block: invert (full name music.invert). Palette: Pitch, in the Music plugin. Slots: pitch, style. It holds other blocks inside it. Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the half step above it, scalar by scale steps."
+    "text": "Block: invert (full name music.invert). Palette: Pitch, in the Music plugin. Slots: pitch, style. It holds other blocks inside it. Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the point halfway to the next semitone up, scalar by scale steps."
   },
   {
     "id": "block:music.key",
@@ -1593,7 +1593,7 @@
     "id": "block:music.scalar-delta-pitch",
     "kind": "block",
     "title": "scalar change in pitch",
-    "text": "Block: scalar change in pitch (full name music.scalar-delta-pitch). Palette: Pitch, in the Music plugin. How many scale steps the last note moved from the note before it, less than 0 going down."
+    "text": "Block: scalar change in pitch (full name music.scalar-delta-pitch). Palette: Pitch, in the Music plugin. How many scale steps the last note moved from the note before it. The number is less than 0 when it moved down."
   },
   {
     "id": "block:music.scalar-interval",
@@ -1809,7 +1809,7 @@
     "id": "block:music.volume",
     "kind": "block",
     "title": "master volume",
-    "text": "Block: master volume (full name music.volume). Palette: Volume, in the Music plugin. The master volume of every sound, from 0 to 100, as the last set master volume left it."
+    "text": "Block: master volume (full name music.volume). Palette: Volume, in the Music plugin. The master volume now, from 0 to 100."
   },
   {
     "id": "block:music.wait-beats",
@@ -1839,13 +1839,13 @@
     "id": "block:oscilloscope.oscilloscope",
     "kind": "block",
     "title": "oscilloscope",
-    "text": "Block: oscilloscope (full name oscilloscope.oscilloscope). Palette: , in the Oscilloscope plugin. It holds other blocks inside it. Click to open the Oscilloscope: the shape of each turtle's sound now."
+    "text": "Block: oscilloscope (full name oscilloscope.oscilloscope). Palette: , in the Oscilloscope plugin. It holds other blocks inside it. Click to open the Oscilloscope, which shows each turtle's sound as a moving wave."
   },
   {
     "id": "block:phrase-maker.phrase-maker",
     "kind": "block",
     "title": "phrase maker",
-    "text": "Block: phrase maker (full name phrase-maker.phrase-maker). Palette: , in the Phrase maker plugin. It holds other blocks inside it. Click it to open the Phrase maker. The pitch, drum and rhythm blocks inside set its rows and columns."
+    "text": "Block: phrase maker (full name phrase-maker.phrase-maker). Palette: , in the Phrase maker plugin. It holds other blocks inside it. Click to open the Phrase maker. The pitch, drum and rhythm blocks inside set its rows and columns."
   },
   {
     "id": "block:pitch-drum-matrix.pitch-drum-matrix",
@@ -1899,13 +1899,13 @@
     "id": "block:rhythm-maker.rhythm-maker",
     "kind": "block",
     "title": "rhythm maker",
-    "text": "Block: rhythm maker (full name rhythm-maker.rhythm-maker). Palette: , in the Rhythm maker plugin. It holds other blocks inside it. Click it to open the Rhythm maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
+    "text": "Block: rhythm maker (full name rhythm-maker.rhythm-maker). Palette: , in the Rhythm maker plugin. It holds other blocks inside it. Click to open the Rhythm maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
   },
   {
     "id": "block:sampler.custom-sample",
     "kind": "block",
     "title": "sound file sample",
-    "text": "Block: sound file sample (full name sampler.custom-sample). Palette: , in the Sampler plugin. Slots: file, pitch, octave. Plays a sound file as an instrument, recorded at this pitch. Plug it into set instrument."
+    "text": "Block: sound file sample (full name sampler.custom-sample). Palette: , in the Sampler plugin. Slots: file, pitch, octave. An instrument made from a sound file recorded at this pitch. Plug it into set instrument."
   },
   {
     "id": "block:sampler.sample-instrument",
@@ -1929,7 +1929,7 @@
     "id": "block:sensors.answer",
     "kind": "block",
     "title": "answer",
-    "text": "Block: answer (full name sensors.answer). Palette: Sensors, in the Sensors plugin. The last answer typed for an ask block in this thread: a number if it reads as one, else text. 0 before any."
+    "text": "Block: answer (full name sensors.answer). Palette: Sensors, in the Sensors plugin. The last answer typed for an ask block in this thread: a number if it reads as one, else text. It is 0 before the first answer."
   },
   {
     "id": "block:sensors.ask",
@@ -2157,7 +2157,7 @@
     "id": "block:timbre.oscillator",
     "kind": "block",
     "title": "oscillator",
-    "text": "Block: oscillator (full name timbre.oscillator). Palette: , in the Timbre plugin. Slots: type, partials. Inside a timbre block: the instrument is a simple synth of this wave and its first partials."
+    "text": "Block: oscillator (full name timbre.oscillator). Palette: , in the Timbre plugin. Slots: type, partials. Inside a timbre block: the instrument is a simple synth with this wave. Partials is how many of its harmonics sound; 0 plays the whole wave."
   },
   {
     "id": "block:timbre.partial",
@@ -2331,7 +2331,7 @@
     "id": "block:turtle.set-grey",
     "kind": "block",
     "title": "set grey",
-    "text": "Block: set grey (full name turtle.set-grey). Palette: Pen, in the Turtle plugin. Slots: grey. Changes how bright the pen colour is: 0 is grey, 100 is full colour."
+    "text": "Block: set grey (full name turtle.set-grey). Palette: Pen, in the Turtle plugin. Slots: grey. Changes how strong the pen colour is: 0 is grey, 100 is full colour."
   },
   {
     "id": "block:turtle.set-heading",
@@ -2504,8 +2504,8 @@
   {
     "id": "example:bartok-fib-color.json",
     "kind": "example",
-    "title": "Bartok fib color",
-    "text": "Example project: Bartok fib color\nStack 1 (runs when Play is pressed):\nstart\n  do name fib, input 6\n  set name box, to 1\n  repeat (round down (heap length))\n    do name action, input {\"block\":\"b44\"}\n    change name box, by 1\n  repeat (round down (heap length))\n    change name box, by -1\n    do name action, input {\"block\":\"b55\"}\n\nStack 2 (an action, run by a do block):\naction fib\n  set name box, to 1\n  empty heap\n  push 1\n  push 1\n  repeat (round down (− left (input 1), right 2))\n    push (+ left (index heap (box box)), right (index heap (− left (box box), right -1)))\n    change name box, by 1\n  show heap\n\nStack 3 (an action, run by a do block):\naction action\n  set hue (× left (box box), right 12)\n  set instrument (one of this sound.cello, that sound.guitar)\n    note 1/4\n      pitch (one of this la, that mi)\n    repeat (round down (input 1))\n      note (÷ left 1, right (input 1))\n        scalar step (one of this 1, that -1)\n        arc angle (÷ left 90, right (input 1)), radius (× left (input 1), right 12)"
+    "title": "Bartok Fibonacci color",
+    "text": "Example project: Bartok Fibonacci color\nStack 1 (runs when Play is pressed):\nstart\n  do name fib, input 6\n  set name box, to 1\n  repeat (round down (heap length))\n    do name action, input {\"block\":\"b44\"}\n    change name box, by 1\n  repeat (round down (heap length))\n    change name box, by -1\n    do name action, input {\"block\":\"b55\"}\n\nStack 2 (an action, run by a do block):\naction fib\n  set name box, to 1\n  empty heap\n  push 1\n  push 1\n  repeat (round down (− left (input 1), right 2))\n    push (+ left (index heap (box box)), right (index heap (− left (box box), right -1)))\n    change name box, by 1\n  show heap\n\nStack 3 (an action, run by a do block):\naction action\n  set hue (× left (box box), right 12)\n  set instrument (one of this sound.cello, that sound.guitar)\n    note 1/4\n      pitch (one of this la, that mi)\n    repeat (round down (input 1))\n      note (÷ left 1, right (input 1))\n        scalar step (one of this 1, that -1)\n        arc angle (÷ left 90, right (input 1)), radius (× left (input 1), right 12)"
   },
   {
     "id": "example:beat-factor-fun.json",
@@ -2528,20 +2528,20 @@
   {
     "id": "example:crabcanon.json",
     "kind": "example",
-    "title": "Crabcanon",
-    "text": "Example project: Crabcanon\nStack 1 (runs when Play is pressed):\nstart\n  movable do true\n  set key key Eb, mode major\n  set instrument sound.acoustic-guitar\n    do part2\n    right 180\n    backward\n      do part1\n    right 180\n\nStack 2 (an action, run by a do block):\naction part1\n  notes la3 1/4, do4 1/4, mi4 1/4, la4 1/4, sol#4 1/8, la4 1/8, ti4 1/8, do5 1/8, re5 1/8, do5 1/8, ti4 1/8, la4 1/8, ti4 1/8, mi4 1/8, ti4 1/8, re5 1/8, do5 1/8, ti4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, sol#4 1/8, la4 1/8, do5 1/8, ti4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, mi4 1/8, fa4 1/8, sol4 1/8, tib4 1/8, la4 1/8, sol4 1/8, fa4 1/8, mi4 1/8, re4 1/8, mi4 1/8, fa4 1/8, sol4 1/8, fa4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, do4 1/8, re4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, fa4 1/8, mi4 1/8, re4 1/8, do4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, do4 1/8, mi4 1/8, la4 1/8, mi4 1/8, re4 1/8, mi4 1/8\n\nStack 3 (an action, run by a do block):\naction part2\n  notes la3 1/2, do4 1/2, mi4 1/2, fa4 1/2, sol#3 1/2, rest 1/4, mi4 1/4, mi4 1/4, re#4 1/2, re4 1/4, re4 1/4, do#4 1/2, do4 1/4, do4 1/4, ti3 1/4, tib3 1/4, la3 1/4, sol#3 1/4, mi3 1/4, ti3 1/4, re4 1/4, do4 1/2, ti3 1/2, la3 1/2, ti3 1/2\n\nStack 4 (runs when Play is pressed):\nstart\n  movable do true\n  set key key Eb, mode major\n  set instrument sound.acoustic-guitar\n    do part1\n    right 180\n    backward\n      do part2\n    right 180"
+    "title": "Crab canon",
+    "text": "Example project: Crab canon\nStack 1 (runs when Play is pressed):\nstart\n  movable do true\n  set key key Eb, mode major\n  set instrument sound.acoustic-guitar\n    do part2\n    right 180\n    backward\n      do part1\n    right 180\n\nStack 2 (an action, run by a do block):\naction part1\n  notes la3 1/4, do4 1/4, mi4 1/4, la4 1/4, sol#4 1/8, la4 1/8, ti4 1/8, do5 1/8, re5 1/8, do5 1/8, ti4 1/8, la4 1/8, ti4 1/8, mi4 1/8, ti4 1/8, re5 1/8, do5 1/8, ti4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, sol#4 1/8, la4 1/8, do5 1/8, ti4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, mi4 1/8, fa4 1/8, sol4 1/8, tib4 1/8, la4 1/8, sol4 1/8, fa4 1/8, mi4 1/8, re4 1/8, mi4 1/8, fa4 1/8, sol4 1/8, fa4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, do4 1/8, re4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, fa4 1/8, mi4 1/8, re4 1/8, do4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, do4 1/8, mi4 1/8, la4 1/8, mi4 1/8, re4 1/8, mi4 1/8\n\nStack 3 (an action, run by a do block):\naction part2\n  notes la3 1/2, do4 1/2, mi4 1/2, fa4 1/2, sol#3 1/2, rest 1/4, mi4 1/4, mi4 1/4, re#4 1/2, re4 1/4, re4 1/4, do#4 1/2, do4 1/4, do4 1/4, ti3 1/4, tib3 1/4, la3 1/4, sol#3 1/4, mi3 1/4, ti3 1/4, re4 1/4, do4 1/2, ti3 1/2, la3 1/2, ti3 1/2\n\nStack 4 (runs when Play is pressed):\nstart\n  movable do true\n  set key key Eb, mode major\n  set instrument sound.acoustic-guitar\n    do part1\n    right 180\n    backward\n      do part2\n    right 180"
   },
   {
     "id": "example:crabcanon-plot.json",
     "kind": "example",
-    "title": "Crabcanon plot",
-    "text": "Example project: Crabcanon plot\nStack 1 (runs when Play is pressed):\nstart\n  pen up\n  set xy x -400, y 0\n  pen down\n  on every note do action\n  movable do true\n  set key key Eb, mode major\n  set instrument sound.acoustic-guitar\n    do part2\n    backward\n      do part1\n\nStack 2 (an action, run by a do block):\naction part1\n  notes la3 1/4, do4 1/4, mi4 1/4, la4 1/4, sol#4 1/8, la4 1/8, ti4 1/8, do5 1/8, re5 1/8, do5 1/8, ti4 1/8, la4 1/8, ti4 1/8, mi4 1/8, ti4 1/8, re5 1/8, do5 1/8, ti4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, sol#4 1/8, la4 1/8, do5 1/8, ti4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, mi4 1/8, fa4 1/8, sol4 1/8, tib4 1/8, la4 1/8, sol4 1/8, fa4 1/8, mi4 1/8, re4 1/8, mi4 1/8, fa4 1/8, sol4 1/8, fa4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, do4 1/8, re4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, fa4 1/8, mi4 1/8, re4 1/8, do4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, do4 1/8, mi4 1/8, la4 1/8, mi4 1/8, re4 1/8, mi4 1/8\n\nStack 3 (an action, run by a do block):\naction part2\n  notes la3 1/2, do4 1/2, mi4 1/2, fa4 1/2, sol#3 1/2, rest 1/4, mi4 1/4, mi4 1/4, re#4 1/2, re4 1/4, re4 1/4, do#4 1/2, do4 1/4, do4 1/4, ti3 1/4, tib3 1/4, la3 1/4, sol#3 1/4, mi3 1/4, ti3 1/4, re4 1/4, do4 1/2, ti3 1/2, la3 1/2, ti3 1/2\n\nStack 4 (runs when Play is pressed):\nstart\n  pen up\n  set xy x -400, y 0\n  pen down\n  on every note do action\n  movable do true\n  set key key Eb, mode major\n  set instrument sound.acoustic-guitar\n    do part1\n    backward\n      do part2\n\nStack 5 (an action, run by a do block):\n\n..."
+    "title": "Crab canon plot",
+    "text": "Example project: Crab canon plot\nStack 1 (runs when Play is pressed):\nstart\n  pen up\n  set xy x -400, y 0\n  pen down\n  on every note do action\n  movable do true\n  set key key Eb, mode major\n  set instrument sound.acoustic-guitar\n    do part2\n    backward\n      do part1\n\nStack 2 (an action, run by a do block):\naction part1\n  notes la3 1/4, do4 1/4, mi4 1/4, la4 1/4, sol#4 1/8, la4 1/8, ti4 1/8, do5 1/8, re5 1/8, do5 1/8, ti4 1/8, la4 1/8, ti4 1/8, mi4 1/8, ti4 1/8, re5 1/8, do5 1/8, ti4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, sol#4 1/8, la4 1/8, do5 1/8, ti4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, mi4 1/8, fa4 1/8, sol4 1/8, tib4 1/8, la4 1/8, sol4 1/8, fa4 1/8, mi4 1/8, re4 1/8, mi4 1/8, fa4 1/8, sol4 1/8, fa4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, do4 1/8, re4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, fa4 1/8, mi4 1/8, re4 1/8, do4 1/8, la4 1/8, sol#4 1/8, fa#4 1/8, mi4 1/8, re4 1/8, do4 1/8, ti3 1/8, do4 1/8, mi4 1/8, la4 1/8, mi4 1/8, re4 1/8, mi4 1/8\n\nStack 3 (an action, run by a do block):\naction part2\n  notes la3 1/2, do4 1/2, mi4 1/2, fa4 1/2, sol#3 1/2, rest 1/4, mi4 1/4, mi4 1/4, re#4 1/2, re4 1/4, re4 1/4, do#4 1/2, do4 1/4, do4 1/4, ti3 1/4, tib3 1/4, la3 1/4, sol#3 1/4, mi3 1/4, ti3 1/4, re4 1/4, do4 1/2, ti3 1/2, la3 1/2, ti3 1/2\n\nStack 4 (runs when Play is pressed):\nstart\n  pen up\n  set xy x -400, y 0\n  pen down\n  on every note do action\n  movable do true\n  set key key Eb, mode major\n  set instrument sound.acoustic-guitar\n    do part1\n    backward\n      do part2\n\nStack 5 (an action, run by a do block):\n\n..."
   },
   {
     "id": "example:crosswordpuzzle.json",
     "kind": "example",
-    "title": "CrosswordPuzzle",
-    "text": "Example project: CrosswordPuzzle\nStack 1 (runs when its event happens):\nwhen turtle clicked 1,2\n  do name action, input\n\nStack 2 (runs when Play is pressed):\nstart 1,2\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 55, y 0\n\nStack 3 (runs when its event happens):\nwhen turtle clicked 1,1\n  do name action, input\n\nStack 4 (runs when Play is pressed):\nstart 1,1\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 0, y 0\n\nStack 5 (an action, run by a do block):\naction action\n  ask type a letter\n  empty heap\n  push (answer)\n  print (heap)\n  switch (answer)\n    case A\n      do A\n    default\n      print Try Again!\n    case B\n      do B\n    default\n      print Try Again!\n    case C\n      do C\n    default\n      print Try Again!\n    case D\n      do D\n    default\n      print Try Again!\n    case E\n      do E\n    default\n      print Try Again!\n    case F\n      do F\n    default\n      print Try Again!\n    case G\n      do G\n    default\n      print Try Again!\n\nStack 6 (an action, run by a do block):\naction A\n  avatar size 55, picture (image a file)\n  note A4 1/4\n\nStack 7 (runs when its event happens):\nwhen turtle clicked 1 across\n  do name test 1 across, input\n\nStack 8 (runs when Play is pressed):\nstart 1 across\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x -55, y 0\n\nStack 9 (runs when its event happens):\nwhen turtle clicked 1,3\n  do name action, input\n\nStack 10 (runs when Play is pressed):\nstart 1,3\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 110, y 0\n\nStack 11 (an action,\n..."
+    "title": "Crossword puzzle",
+    "text": "Example project: Crossword puzzle\nStack 1 (runs when its event happens):\nwhen turtle clicked 1,2\n  do name action, input\n\nStack 2 (runs when Play is pressed):\nstart 1,2\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 55, y 0\n\nStack 3 (runs when its event happens):\nwhen turtle clicked 1,1\n  do name action, input\n\nStack 4 (runs when Play is pressed):\nstart 1,1\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 0, y 0\n\nStack 5 (an action, run by a do block):\naction action\n  ask type a letter\n  empty heap\n  push (answer)\n  print (heap)\n  switch (answer)\n    case A\n      do A\n    default\n      print Try Again!\n    case B\n      do B\n    default\n      print Try Again!\n    case C\n      do C\n    default\n      print Try Again!\n    case D\n      do D\n    default\n      print Try Again!\n    case E\n      do E\n    default\n      print Try Again!\n    case F\n      do F\n    default\n      print Try Again!\n    case G\n      do G\n    default\n      print Try Again!\n\nStack 6 (an action, run by a do block):\naction A\n  avatar size 55, picture (image a file)\n  note A4 1/4\n\nStack 7 (runs when its event happens):\nwhen turtle clicked 1 across\n  do name test 1 across, input\n\nStack 8 (runs when Play is pressed):\nstart 1 across\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x -55, y 0\n\nStack 9 (runs when its event happens):\nwhen turtle clicked 1,3\n  do name action, input\n\nStack 10 (runs when Play is pressed):\nstart 1,3\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 110, y 0\n\nStack 11 (an action,\n..."
   },
   {
     "id": "example:deducto.json",
@@ -2642,8 +2642,8 @@
   {
     "id": "example:galton-box-with-retorgrade.json",
     "kind": "example",
-    "title": "Galton box with retorgrade",
-    "text": "Example project: Galton box with retorgrade\nStack 1 (runs when Play is pressed):\nstart\n  set key key C, mode major\n  set to (÷ left (height), right (mode length)), name box1\n  do goto top\n  repeat 4\n    repeat (round down (mode length))\n      do (one of this left, that right)\n    pen up\n    repeat (round down (mode length))\n      do (pop)\n    pen down\n\nStack 2 (an action, run by a do block):\naction common\n  note 1/4\n    scalar step (box box)\n    set hue (pitch as pitch (current pitch), as pitch-to-color)\n    forward (box box1)\n\nStack 3 (an action, run by a do block):\naction left\n  set to -1, name box\n  set heading 225\n  do common\n  push undo left\n\nStack 4 (an action, run by a do block):\naction right\n  set to 1, name box\n  set heading 135\n  do common\n  push undo right\n\nStack 5 (an action, run by a do block):\naction goto top\n  pen up\n  note 1/4\n    pitch sol4\n    set xy x 0, y (− left (top), right (box box1))\n  pen down\n  empty heap\n\nStack 6 (an action, run by a do block):\naction undo right\n  set to -1, name box\n  set heading 315\n  do common\n\nStack 7 (an action, run by a do block):\naction undo left\n  set to 1, name box\n  set heading 45\n  do common"
+    "title": "Galton box with retrograde",
+    "text": "Example project: Galton box with retrograde\nStack 1 (runs when Play is pressed):\nstart\n  set key key C, mode major\n  set to (÷ left (height), right (mode length)), name box1\n  do goto top\n  repeat 4\n    repeat (round down (mode length))\n      do (one of this left, that right)\n    pen up\n    repeat (round down (mode length))\n      do (pop)\n    pen down\n\nStack 2 (an action, run by a do block):\naction common\n  note 1/4\n    scalar step (box box)\n    set hue (pitch as pitch (current pitch), as pitch-to-color)\n    forward (box box1)\n\nStack 3 (an action, run by a do block):\naction left\n  set to -1, name box\n  set heading 225\n  do common\n  push undo left\n\nStack 4 (an action, run by a do block):\naction right\n  set to 1, name box\n  set heading 135\n  do common\n  push undo right\n\nStack 5 (an action, run by a do block):\naction goto top\n  pen up\n  note 1/4\n    pitch sol4\n    set xy x 0, y (− left (top), right (box box1))\n  pen down\n  empty heap\n\nStack 6 (an action, run by a do block):\naction undo right\n  set to -1, name box\n  set heading 315\n  do common\n\nStack 7 (an action, run by a do block):\naction undo left\n  set to 1, name box\n  set heading 45\n  do common"
   },
   {
     "id": "example:galton-music.json",
@@ -2672,8 +2672,8 @@
   {
     "id": "example:harry-potter.json",
     "kind": "example",
-    "title": "Harry potter",
-    "text": "Example project: Harry potter\nStack 1 (runs when Play is pressed):\nstart\n  master tempo beats per minute 70, beat value 1/4\n  pickup 1/8\n  set meter beats 6, beat value 1/8\n  do pickup\n  do bar 1\n  do bar 2\n  do bar 3\n  do bar 4\n  do bar 5\n  do bar 6\n  do bar 7\n  do bar 8\n  do bar 9\n  do bar 10\n  do bar 11\n  do bar 12\n  do bar 13\n  do bar 14\n  do bar 15\n\nStack 2 (an action, run by a do block):\naction pickup\n  note ti3 1/8\n\nStack 3 (an action, run by a do block):\naction bar 1\n  dot 1\n    note mi4 1/8\n  notes sol4 1/16, fa#4 1/8, mi4 1/4, ti4 1/8\n\nStack 4 (an action, run by a do block):\naction bar 2\n  notes la4 1/4, fa#4 1/8\n  dot 1\n    note mi4 1/8\n  notes sol4 1/16, fa#4 1/8\n\nStack 5 (an action, run by a do block):\naction bar 3\n  notes re4 1/4, fa4 1/8, ti3 1/4, ti3 1/8\n\nStack 6 (an action, run by a do block):\naction bar 4\n  notes mi4 1/4, sol4 1/8, fa#4 1/4, ti4 1/8\n\nStack 7 (an action, run by a do block):\naction bar 5\n  notes re5 1/4, reb5 1/8, do5 1/4, la4 1/8\n\nStack 8 (an action, run by a do block):\naction bar 6\n  dot 1\n    note do5 1/8\n  notes ti4 1/16, tib4 1/8, tib3 1/4, sol4 1/8\n\nStack 9 (an action, run by a do block):\naction bar 7\n  note mi4 4/8\n  note 1/8\n  set master volume 80\n  note sol4 1/8\n\nStack 10 (an action, run by a do block):\naction bar 8\n  notes ti4 1/4, sol4 1/8, ti4 1/4, sol4 1/8\n\nStack 11 (an action, run by a do block):\naction bar 9\n  notes do5 1/4, ti4 1/8, tib4 1/4, fa#4 1/8\n\nStack 12 (an action, run by a do block):\naction bar 10\n  dot 1\n    note sol4 1/8\n  notes ti4 1/16, tib4 1/\n..."
+    "title": "Harry Potter",
+    "text": "Example project: Harry Potter\nStack 1 (runs when Play is pressed):\nstart\n  master tempo beats per minute 70, beat value 1/4\n  pickup 1/8\n  set meter beats 6, beat value 1/8\n  do pickup\n  do bar 1\n  do bar 2\n  do bar 3\n  do bar 4\n  do bar 5\n  do bar 6\n  do bar 7\n  do bar 8\n  do bar 9\n  do bar 10\n  do bar 11\n  do bar 12\n  do bar 13\n  do bar 14\n  do bar 15\n\nStack 2 (an action, run by a do block):\naction pickup\n  note ti3 1/8\n\nStack 3 (an action, run by a do block):\naction bar 1\n  dot 1\n    note mi4 1/8\n  notes sol4 1/16, fa#4 1/8, mi4 1/4, ti4 1/8\n\nStack 4 (an action, run by a do block):\naction bar 2\n  notes la4 1/4, fa#4 1/8\n  dot 1\n    note mi4 1/8\n  notes sol4 1/16, fa#4 1/8\n\nStack 5 (an action, run by a do block):\naction bar 3\n  notes re4 1/4, fa4 1/8, ti3 1/4, ti3 1/8\n\nStack 6 (an action, run by a do block):\naction bar 4\n  notes mi4 1/4, sol4 1/8, fa#4 1/4, ti4 1/8\n\nStack 7 (an action, run by a do block):\naction bar 5\n  notes re5 1/4, reb5 1/8, do5 1/4, la4 1/8\n\nStack 8 (an action, run by a do block):\naction bar 6\n  dot 1\n    note do5 1/8\n  notes ti4 1/16, tib4 1/8, tib3 1/4, sol4 1/8\n\nStack 9 (an action, run by a do block):\naction bar 7\n  note mi4 4/8\n  note 1/8\n  set master volume 80\n  note sol4 1/8\n\nStack 10 (an action, run by a do block):\naction bar 8\n  notes ti4 1/4, sol4 1/8, ti4 1/4, sol4 1/8\n\nStack 11 (an action, run by a do block):\naction bar 9\n  notes do5 1/4, ti4 1/8, tib4 1/4, fa#4 1/8\n\nStack 12 (an action, run by a do block):\naction bar 10\n  dot 1\n    note sol4 1/8\n  notes ti4 1/16, tib4 1/\n..."
   },
   {
     "id": "example:heart-and-soul.json",
@@ -2726,8 +2726,8 @@
   {
     "id": "example:interactive-fj.json",
     "kind": "example",
-    "title": "Interactive fj",
-    "text": "Example project: Interactive fj\nStack 1 (runs when Play is pressed):\nstart\n  print Move your cursor around the screen to explore the musical round, Frere Jacques.\n  forever\n    set name box, to 0\n    if (> left (cursor x), right 0)\n      change name box, by 1\n    if (< left (cursor y), right 0)\n      change name box, by 2\n    do (+ left chunk, right (box box))\n\nStack 2 (an action, run by a do block):\naction chunk0\n  notes sol4 1/4, la4 1/4, ti4 1/4, sol4 1/4\n\nStack 3 (an action, run by a do block):\naction chunk1\n  notes ti4 1/4, do5 1/4, re5 1/2\n\nStack 4 (an action, run by a do block):\naction chunk2\n  notes sol4 1/4, re4 1/4, sol4 1/2\n\nStack 5 (an action, run by a do block):\naction chunk3\n  notes re5 1/8, mi5 1/8, re5 1/8, do5 1/8, ti4 1/4, sol4 1/4"
+    "title": "Interactive Frere Jacques",
+    "text": "Example project: Interactive Frere Jacques\nStack 1 (runs when Play is pressed):\nstart\n  print Move your cursor around the screen to explore the musical round, Frere Jacques.\n  forever\n    set name box, to 0\n    if (> left (cursor x), right 0)\n      change name box, by 1\n    if (< left (cursor y), right 0)\n      change name box, by 2\n    do (+ left chunk, right (box box))\n\nStack 2 (an action, run by a do block):\naction chunk0\n  notes sol4 1/4, la4 1/4, ti4 1/4, sol4 1/4\n\nStack 3 (an action, run by a do block):\naction chunk1\n  notes ti4 1/4, do5 1/4, re5 1/2\n\nStack 4 (an action, run by a do block):\naction chunk2\n  notes sol4 1/4, re4 1/4, sol4 1/2\n\nStack 5 (an action, run by a do block):\naction chunk3\n  notes re5 1/8, mi5 1/8, re5 1/8, do5 1/8, ti4 1/4, sol4 1/4"
   },
   {
     "id": "example:interactive-scales.json",
@@ -2900,8 +2900,8 @@
   {
     "id": "example:rainbowconnection.json",
     "kind": "example",
-    "title": "RainbowConnection",
-    "text": "Example project: RainbowConnection\nStack 1 (runs when Play is pressed):\nstart\n  avatar size 300, picture (image a file)\n  pen up\n  set xy x 0, y 0\n  set key key A, mode major\n  movable do true\n  set meter beats 3, beat value 1/4\n  set instrument sound.piano\n    do a1-4\n    do a-repeat\n    do a35-38\n    do a-repeat\n    do a39-42\n    do a43-47\n  set instrument sound.acoustic-guitar\n    set key key Bb, mode major\n    do a48-50\n    do a51-55\n    do a56-58\n    do a59-63\n    do a64-66\n    do a67-71\n    do a72-74\n    do a75-78\n    do a79-82\n    do a83-85\n\nStack 2 (runs when Play is pressed):\nstart\n  avatar size 150, picture (image a file)\n  pen up\n  set xy x 300, y 0\n  set key key A, mode major\n  movable do true\n  set meter beats 3, beat value 1/4\n  set instrument volume instrument sound.piano, volume 20\n  set instrument sound.piano\n    do b1, b3\n    do b2, b4\n    do b1, b3\n    do b2, b4\n    do repeat-b\n    do b35-38\n    do repeat-b\n    do a39-42\n    do b43-47\n    set key key Bb, mode major\n    do b48-50\n    do b51-55\n    do b56-58\n    do b59-63\n    do a64-66\n    do a67-71\n    do a72-74\n    do b75-78\n    do a79-82\n    do b83-85\n\nStack 3 (runs when Play is pressed):\nstart\n  avatar size 150, picture (image a file)\n  pen up\n  set xy x -300, y 0\n  set key key A, mode major\n  movable do true\n  set meter beats 3, beat value 1/4\n  set instrument volume instrument sound.piano, volume 20\n  set instrument sound.piano\n    repeat 4\n      do c1\n    do repeat-c\n    do c35-38\n    do repeat-c\n    do c39-42\n    do c43-47\n    set key \n..."
+    "title": "Rainbow Connection",
+    "text": "Example project: Rainbow Connection\nStack 1 (runs when Play is pressed):\nstart\n  avatar size 300, picture (image a file)\n  pen up\n  set xy x 0, y 0\n  set key key A, mode major\n  movable do true\n  set meter beats 3, beat value 1/4\n  set instrument sound.piano\n    do a1-4\n    do a-repeat\n    do a35-38\n    do a-repeat\n    do a39-42\n    do a43-47\n  set instrument sound.acoustic-guitar\n    set key key Bb, mode major\n    do a48-50\n    do a51-55\n    do a56-58\n    do a59-63\n    do a64-66\n    do a67-71\n    do a72-74\n    do a75-78\n    do a79-82\n    do a83-85\n\nStack 2 (runs when Play is pressed):\nstart\n  avatar size 150, picture (image a file)\n  pen up\n  set xy x 300, y 0\n  set key key A, mode major\n  movable do true\n  set meter beats 3, beat value 1/4\n  set instrument volume instrument sound.piano, volume 20\n  set instrument sound.piano\n    do b1, b3\n    do b2, b4\n    do b1, b3\n    do b2, b4\n    do repeat-b\n    do b35-38\n    do repeat-b\n    do a39-42\n    do b43-47\n    set key key Bb, mode major\n    do b48-50\n    do b51-55\n    do b56-58\n    do b59-63\n    do a64-66\n    do a67-71\n    do a72-74\n    do b75-78\n    do a79-82\n    do b83-85\n\nStack 3 (runs when Play is pressed):\nstart\n  avatar size 150, picture (image a file)\n  pen up\n  set xy x -300, y 0\n  set key key A, mode major\n  movable do true\n  set meter beats 3, beat value 1/4\n  set instrument volume instrument sound.piano, volume 20\n  set instrument sound.piano\n    repeat 4\n      do c1\n    do repeat-c\n    do c35-38\n    do repeat-c\n    do c39-42\n    do c43-47\n    set key \n..."
   },
   {
     "id": "example:random-jazz-flute.json",
@@ -2942,8 +2942,8 @@
   {
     "id": "example:row-row-row-your-boat-6-8-meter.json",
     "kind": "example",
-    "title": "Row row row your boat 6 8 meter",
-    "text": "Example project: Row row row your boat 6 8 meter\nStack 1 (runs when Play is pressed):\nstart\n  set meter beats 6, beat value 1/8\n  set octave 0\n  pen up\n  set xy x -50, y -50\n  pen down\n  set instrument sound.violin\n    repeat 3\n      do 2 measure rest\n    forever\n      do melody\n\nStack 2 (an action, run by a do block):\naction Row, Row, Row your Boat\n  notes do4 3/8, do4 3/8, do4 2/8, re4 1/8, mi4 3/8\n\nStack 3 (an action, run by a do block):\naction Gently, down the stream\n  notes mi4 2/8, re4 1/8, mi4 2/8, fa4 1/8, sol4 6/8\n\nStack 4 (an action, run by a do block):\naction Merrily, Merrily\n  repeat 3\n    note do5 1/8\n  repeat 3\n    note sol4 1/8\n  repeat 3\n    note mi4 1/8\n  repeat 3\n    note do4 1/8\n\nStack 5 (an action, run by a do block):\naction Life is but a dream\n  notes sol4 2/8, fa4 1/8, mi4 2/8, re4 1/8, do4 6/8\n\nStack 6 (runs when Play is pressed):\nstart\n  set octave -2\n  pen up\n  set xy x 50, y -50\n  pen down\n  set instrument sound.bass\n    repeat 2\n      do 2 measure rest\n    forever\n      do melody\n\nStack 7 (runs when Play is pressed):\nstart\n  set octave 1\n  pen up\n  set xy x -50, y 50\n  pen down\n  set instrument sound.violin\n    do 2 measure rest\n    forever\n      do melody\n\nStack 8 (runs when Play is pressed):\nstart\n  set octave -1\n  pen up\n  set xy x 50, y 50\n  pen down\n  set instrument sound.cello\n    forever\n      do melody\n\nStack 9 (an action, run by a do block):\naction 2 measure rest\n  note rest 12/8\n\nStack 10 (an action, run by a do block):\naction melody\n  do Row, Row, Row your Boat\n  do Gently, down the str\n..."
+    "title": "Row row row your boat in 6/8",
+    "text": "Example project: Row row row your boat in 6/8\nStack 1 (runs when Play is pressed):\nstart\n  set meter beats 6, beat value 1/8\n  set octave 0\n  pen up\n  set xy x -50, y -50\n  pen down\n  set instrument sound.violin\n    repeat 3\n      do 2 measure rest\n    forever\n      do melody\n\nStack 2 (an action, run by a do block):\naction Row, Row, Row your Boat\n  notes do4 3/8, do4 3/8, do4 2/8, re4 1/8, mi4 3/8\n\nStack 3 (an action, run by a do block):\naction Gently, down the stream\n  notes mi4 2/8, re4 1/8, mi4 2/8, fa4 1/8, sol4 6/8\n\nStack 4 (an action, run by a do block):\naction Merrily, Merrily\n  repeat 3\n    note do5 1/8\n  repeat 3\n    note sol4 1/8\n  repeat 3\n    note mi4 1/8\n  repeat 3\n    note do4 1/8\n\nStack 5 (an action, run by a do block):\naction Life is but a dream\n  notes sol4 2/8, fa4 1/8, mi4 2/8, re4 1/8, do4 6/8\n\nStack 6 (runs when Play is pressed):\nstart\n  set octave -2\n  pen up\n  set xy x 50, y -50\n  pen down\n  set instrument sound.bass\n    repeat 2\n      do 2 measure rest\n    forever\n      do melody\n\nStack 7 (runs when Play is pressed):\nstart\n  set octave 1\n  pen up\n  set xy x -50, y 50\n  pen down\n  set instrument sound.violin\n    do 2 measure rest\n    forever\n      do melody\n\nStack 8 (runs when Play is pressed):\nstart\n  set octave -1\n  pen up\n  set xy x 50, y 50\n  pen down\n  set instrument sound.cello\n    forever\n      do melody\n\nStack 9 (an action, run by a do block):\naction 2 measure rest\n  note rest 12/8\n\nStack 10 (an action, run by a do block):\naction melody\n  do Row, Row, Row your Boat\n  do Gently, down the str\n..."
   },
   {
     "id": "example:scale-degree.json",
@@ -3182,8 +3182,8 @@
   {
     "id": "example:turtle-flashingspirals.json",
     "kind": "example",
-    "title": "Turtle FlashingSpirals",
-    "text": "Example project: Turtle FlashingSpirals\nStack 1 (an action, run by a do block):\naction the core\n  forward 1\n  back 1\n  right 9\n  forward 10\n  if (= left (shade), right 100)\n    [then]\n    set shade 0\n    [else]\n    set shade 100\n    set pen size (− left (pen size), right 1)\n\nStack 2 (runs when Play is pressed):\nstart\n  pen up\n  set xy x 0, y 0\n  pen down\n  set pen size 1500\n  set shade 100\n  repeat 3000\n    do the core"
+    "title": "Turtle Flashing spirals",
+    "text": "Example project: Turtle Flashing spirals\nStack 1 (an action, run by a do block):\naction the core\n  forward 1\n  back 1\n  right 9\n  forward 10\n  if (= left (shade), right 100)\n    [then]\n    set shade 0\n    [else]\n    set shade 100\n    set pen size (− left (pen size), right 1)\n\nStack 2 (runs when Play is pressed):\nstart\n  pen up\n  set xy x 0, y 0\n  pen down\n  set pen size 1500\n  set shade 100\n  repeat 3000\n    do the core"
   },
   {
     "id": "example:turtle-fractal-dragon-curve.json",
@@ -3224,8 +3224,8 @@
   {
     "id": "example:turtle-graphics-cynthia-arcs.json",
     "kind": "example",
-    "title": "Turtle Graphics cynthia arcs",
-    "text": "Example project: Turtle Graphics cynthia arcs\nStack 1 (runs when Play is pressed):\nstart\n  set pen size 20\n  set hue 20\n  do bumps\n  set pen size 5\n  set hue 0\n  do bumps\n\nStack 2 (an action, run by a do block):\naction action\n  repeat 2\n    repeat 3\n      arc angle 90, radius 50\n      left 90\n    left 180\n\nStack 3 (an action, run by a do block):\naction bumps\n  repeat 12\n    do action\n    right 30"
+    "title": "Turtle Graphics Cynthia arcs",
+    "text": "Example project: Turtle Graphics Cynthia arcs\nStack 1 (runs when Play is pressed):\nstart\n  set pen size 20\n  set hue 20\n  do bumps\n  set pen size 5\n  set hue 0\n  do bumps\n\nStack 2 (an action, run by a do block):\naction action\n  repeat 2\n    repeat 3\n      arc angle 90, radius 50\n      left 90\n    left 180\n\nStack 3 (an action, run by a do block):\naction bumps\n  repeat 12\n    do action\n    right 30"
   },
   {
     "id": "example:turtle-graphics-dots-in-grid.json",
@@ -3362,8 +3362,8 @@
   {
     "id": "example:turtle-graphics-s-curve.json",
     "kind": "example",
-    "title": "Turtle Graphics s curve",
-    "text": "Example project: Turtle Graphics s curve\nStack 1 (runs when Play is pressed):\nstart\n  arc angle 180, radius 100\n  arc angle -180, radius 100"
+    "title": "Turtle Graphics S curve",
+    "text": "Example project: Turtle Graphics S curve\nStack 1 (runs when Play is pressed):\nstart\n  arc angle 180, radius 100\n  arc angle -180, radius 100"
   },
   {
     "id": "example:turtle-graphics-shrinking-filled-squares.json",
@@ -3422,8 +3422,8 @@
   {
     "id": "example:turtle-munsellchart.json",
     "kind": "example",
-    "title": "Turtle MunsellChart",
-    "text": "Example project: Turtle MunsellChart\nStack 1 (runs when Play is pressed):\nstart\n  pen up\n  set xy x -200, y -250\n  pen down\n  do action\n\nStack 2 (an action, run by a do block):\naction action\n  set hue 0\n  repeat 40\n    set shade 0\n    repeat 11\n      set grey 0\n      repeat 20\n        forward 5\n        set grey (+ left (grey), right 5)\n      set shade (+ left (shade), right 10)\n      pen up\n      set xy x (+ left (x), right 5), y (− left (y), right 100)\n      pen down\n    set hue (+ left (colour), right 2.5)\n    if (= left (mod left (colour), right 20), right 0)\n      pen up\n      set xy x -200, y (+ left (y), right 105)\n      pen down"
+    "title": "Turtle Munsell chart",
+    "text": "Example project: Turtle Munsell chart\nStack 1 (runs when Play is pressed):\nstart\n  pen up\n  set xy x -200, y -250\n  pen down\n  do action\n\nStack 2 (an action, run by a do block):\naction action\n  set hue 0\n  repeat 40\n    set shade 0\n    repeat 11\n      set grey 0\n      repeat 20\n        forward 5\n        set grey (+ left (grey), right 5)\n      set shade (+ left (shade), right 10)\n      pen up\n      set xy x (+ left (x), right 5), y (− left (y), right 100)\n      pen down\n    set hue (+ left (colour), right 2.5)\n    if (= left (mod left (colour), right 20), right 0)\n      pen up\n      set xy x -200, y (+ left (y), right 105)\n      pen down"
   },
   {
     "id": "example:turtle-r.json",

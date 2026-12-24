@@ -177,7 +177,6 @@
     "makeChords": "কর্ড ব্লক বানাও",
     "changeKey": "কী বদলাও"
   },
-  "toolDescription": "নোট সাজিয়ে কর্ড বানাও",
   "more": "আরও কাজ",
   "status": "{key}: {beats}টি বীটের মধ্যে {placed}টিতে কর্ড আছে",
   "playingStatus": "মাত্রা {bar}, বীট {beat} বাজছে",

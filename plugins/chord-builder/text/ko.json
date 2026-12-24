@@ -177,7 +177,6 @@
     "makeChords": "화음 블록 만들기",
     "changeKey": "조 바꾸기"
   },
-  "toolDescription": "음표를 쌓아 화음을 만들어요",
   "more": "동작 더 보기",
   "status": "{key}: {beats}박 중 {placed}박에 화음이 있어요",
   "playingStatus": "{bar}마디 {beat}박 연주 중",

@@ -25,7 +25,7 @@
   "steps": {
     "save": "حفظ التآلف المتتابع كإجراء"
   },
-  "toolDescription": "حوّل التآلف إلى نمط",
+  "toolDescription": "حوّل كل نوتة إلى تآلف متتابع",
   "more": "إجراءات أخرى",
   "status": "{marked} من {steps} خطوات معلّمة",
   "playingStatus": "يعزف الخطوة {step} من {steps}",

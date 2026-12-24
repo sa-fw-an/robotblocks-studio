@@ -757,7 +757,6 @@
       "pitch": "perde",
       "style": "biçim"
     },
-    "help": "İçindeki her perdeyi bu perdenin etrafında aynalar. Çift, perdenin etrafında; tek, üstündeki yarım tonun etrafında; skaler ise dizi adımlarıyla aynalar.",
     "options": {
       "even": "çift",
       "odd": "tek",

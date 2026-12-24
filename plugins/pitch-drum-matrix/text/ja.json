@@ -45,7 +45,6 @@
     "dog": "いぬ",
     "duck": "あひる"
   },
-  "toolDescription": "音符とドラムを 1 つのマス目でまぜよう",
   "more": "ほかの操作",
   "emptyStatus": "マスをおして、音の高さにドラムをつけよう",
   "pairStatus": "{pitch} で {drum} が鳴ります",

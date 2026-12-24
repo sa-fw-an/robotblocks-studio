@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { readAnything } from '../src/pickers/read-typed';
 import { AnythingBox, TextBox, makeTypedTextPicker } from '../src/pickers/text-pickers';
 import { renderPicker } from './picker-setup';
 
@@ -59,4 +60,13 @@ test("a plugin slot type's text box starts empty for an empty slot", () => {
   });
   renderPicker(ShellText, { value: null });
   expect(screen.getByRole('textbox', { name: 'Type a value' })).toHaveProperty('value', '');
+});
+
+test('100,000 pasted digits with a letter after them are kept as text at once', () => {
+  const text = `${'1'.repeat(100_000)}x`;
+  const start = performance.now();
+
+  expect(readAnything(text)).toBe(text);
+
+  expect(performance.now() - start).toBeLessThan(500);
 });

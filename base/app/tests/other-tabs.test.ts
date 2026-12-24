@@ -9,7 +9,10 @@ afterEach(() => {
 });
 
 function openTab(warnings: string[]): OtherTabs {
-  const tab = watchOtherTabs('robotblocks:/test/', (projectId) => warnings.push(projectId));
+  const tab = watchOtherTabs('robotblocks:/test/', {
+    onOpenElsewhere: (projectId) => warnings.push(projectId),
+    onSavedElsewhere: () => undefined,
+  });
   openTabs.push(tab);
   return tab;
 }

@@ -98,13 +98,13 @@ test('My projects is left out while the only project is the one to continue', as
   await act(() => window.projectStorage.listProjects());
 
   expect(screen.getByRole('button', { name: /Continue/ })).toBeTruthy();
-  expect(screen.queryByRole('heading', { name: 'My projects' })).toBeNull();
+  expect(screen.queryByRole('heading', { name: 'My Projects' })).toBeNull();
 });
 
 test('with no project at all, My projects says where projects will be', async () => {
   await showWindow({ isHomeAtStart: true });
 
-  expect(await screen.findByRole('heading', { name: 'My projects' })).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: 'My Projects' })).toBeTruthy();
   expect(screen.getByText('Projects you make are kept here, in this browser.')).toBeTruthy();
 });
 

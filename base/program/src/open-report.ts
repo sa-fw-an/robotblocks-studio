@@ -12,6 +12,7 @@ export type OpenProblem =
   | { kind: 'brokenLink'; block: BlockId }
   | { kind: 'twoParents'; block: BlockId }
   | { kind: 'loop'; block: BlockId }
+  | { kind: 'tooDeep'; block: BlockId }
   | { kind: 'noParent'; block: BlockId }
   | { kind: 'startNotAtTop'; block: BlockId }
   | { kind: 'startOrEndWithNext'; block: BlockId }

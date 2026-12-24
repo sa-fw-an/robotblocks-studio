@@ -4,6 +4,7 @@ import dot from '../blocks/dot';
 import note from '../blocks/note';
 import noteValue from '../blocks/note-value';
 import pitch from '../blocks/pitch';
+import rhythm from '../blocks/rhythm';
 import setPan from '../blocks/set-pan';
 import setVolume from '../blocks/set-volume';
 import tie from '../blocks/tie';
@@ -246,4 +247,12 @@ test('note value gives the value of the note it is inside, and 0 outside a note'
 
   expect(inside).toEqual(makeFraction(1, 8));
   expect(runBlock(noteValue, makeFakeWorld())).toBe(0);
+});
+
+test('a rhythm with a count of 20,000 from a file plays at most 10,000 notes', () => {
+  const world = makeFakeWorld();
+
+  runBlock(rhythm, world, { count: 20_000, value: '1/8' });
+
+  expect(notesPlayed(world)).toHaveLength(10_000);
 });

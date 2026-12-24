@@ -25,7 +25,7 @@
   "steps": {
     "save": "Guardar el arpegio como acción"
   },
-  "toolDescription": "Convierte un acorde en un patrón",
+  "toolDescription": "Convierte cada nota en un acorde arpegiado",
   "more": "Más acciones",
   "status": "{marked} de {steps} pasos marcados",
   "playingStatus": "Tocando el paso {step} de {steps}",

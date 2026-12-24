@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { DropdownList } from './dropdown-list';
+import { DropdownList, focusOnPress } from './dropdown-list';
 import type { DropdownOption } from './dropdown-options';
 import { Icon } from './icons';
 import type { IconName } from './icons';
@@ -60,6 +60,7 @@ function DropdownButton(props: {
       aria-controls={opened.isOpen ? `${id}-list` : undefined}
       aria-labelledby={`${id}-label ${id}-value`}
       disabled={props.isDisabled}
+      onMouseDown={focusOnPress}
       onClick={() => {
         opened.setIsOpen(!opened.isOpen);
       }}
@@ -95,6 +96,7 @@ function IconDropdownButton(props: {
       aria-expanded={opened.isOpen}
       aria-controls={opened.isOpen ? `${props.id}-list` : undefined}
       disabled={props.isDisabled}
+      onMouseDown={focusOnPress}
       onClick={() => {
         opened.setIsOpen(!opened.isOpen);
       }}

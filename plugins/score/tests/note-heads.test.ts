@@ -1,4 +1,4 @@
-import { makeFraction } from '@rbs/plugin-api';
+import { fractionToNumber, makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { noteHeadsFor } from '../note-heads';
 
@@ -22,4 +22,12 @@ test('5/16 is a quarter note tied to a sixteenth, longest first', () => {
 
 test('two whole notes are a dotted whole note tied to a half: no head is longer than a whole note', () => {
   expect(heads(2, 1)).toEqual(['1/1.', '1/2']);
+});
+
+test('a length that never splits evenly still ends, and is as long as it should be', () => {
+  const heads = noteHeadsFor(makeFraction(123_456_789, 1_000_000_000));
+
+  const total = heads.reduce((sum, head) => sum + fractionToNumber(head.length), 0);
+  expect(total).toBeCloseTo(0.123456789, 5);
+  expect(heads.length).toBeLessThan(20);
 });

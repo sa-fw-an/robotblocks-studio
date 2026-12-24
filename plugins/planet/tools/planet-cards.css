@@ -117,7 +117,7 @@
   align-self: center;
   padding: 0.0625rem 0.5rem;
   border-radius: var(--rbs-radius-badge);
-  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  background: color-mix(in srgb, var(--ui-accent) 8%, transparent);
   color: var(--ui-accent);
   font-size: var(--rbs-text-xs);
   font-weight: var(--rbs-weight-strong);
@@ -241,6 +241,8 @@
 }
 
 .planet-viewer-words {
+  /* A name or a description can be one long word, which must not run off the page. */
+  overflow-wrap: anywhere;
   display: grid;
   gap: 0.875rem;
 }
@@ -290,8 +292,20 @@
   gap: 0.5rem;
 }
 
+.planet-action-line,
 .planet-action-row.is-end {
   flex-basis: 100%;
+}
+
+.planet-action-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* These have no edge, so their words, not their boxes, line up with the buttons above. */
+.planet-action-row.is-end {
+  margin-inline-start: -0.875rem;
 }
 
 /* The viewer covers the page's own status line, so it has one, which takes no room while it is quiet. */
@@ -312,8 +326,14 @@
 @media (max-width: 720px) {
   .planet-viewer-body {
     grid-template-columns: 1fr;
+    /* Each row is as tall as what it holds, so a long description neither flattens the picture nor goes under it. */
+    grid-auto-rows: max-content;
     gap: 1rem;
     padding: 1rem;
+  }
+
+  .planet-viewer-body > .planet-picture {
+    max-height: none;
   }
 }
 

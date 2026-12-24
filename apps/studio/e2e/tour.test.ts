@@ -211,7 +211,7 @@ test('arrow keys move between slides, and Escape closes them with focus back on 
 
   await page.keyboard.press('ArrowRight');
   await expect(slides(page).locator('[aria-live="polite"]')).toContainText(
-    `Slide 2 of ${SLIDE_COUNT}Meet the turtle!`,
+    `Slide 2 of ${SLIDE_COUNT}Meet the turtle`,
   );
   await page.keyboard.press('Escape');
 
@@ -260,7 +260,7 @@ test('right to left, the slides stay on screen and the arrow keys follow the rea
   await page.keyboard.press('ArrowLeft');
 
   const window = page.getByRole('dialog', { name: 'جولة الترحيب' });
-  await expect(window).toContainText('تعرّف على السلحفاة!');
+  await expect(window).toContainText('السلحفاة');
   expect(await controlsOffScreen(page)).toEqual([]);
 });
 

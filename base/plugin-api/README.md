@@ -9,7 +9,7 @@ It imports nothing from the other layers.
 | File | What it defines |
 |---|---|
 | `define-plugin.ts` | `definePlugin` and `PluginContents`: everything a plugin's `main.ts` may add |
-| `plugin-info.ts` | `PluginInfo`, the label in `plugin.ts`, and `PLUGIN_API_VERSION`. `serverFeature` names the server feature a plugin needs, like `planet` |
+| `plugin-info.ts` | `PluginInfo`, the label in `plugin.ts`, and `PLUGIN_API_VERSION`. `serverFeature` names the server feature a plugin needs, like `planet`. `linkNames` names what links it opens, so the app turns it on for them |
 | `blocks.ts` | `defineBlock` and the six block shapes |
 | `slots.ts` | slot definitions, slot types and the values a block's `run` gets |
 | `ctx.ts` | `BlockCtx`, the object a block's `run` gets |

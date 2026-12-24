@@ -54,7 +54,7 @@
     "stackRatio": "Stack a ratio in the custom temperament",
     "newTemperament": "Make a new temperament",
     "renameTemperament": "Rename a temperament",
-    "applyPreview": "Apply the changes heard first"
+    "applyPreview": "Apply changes to a temperament"
   },
   "saveScala": "Save as .scl file",
   "equalDivision": "Equal divisions",
@@ -62,7 +62,7 @@
   "toStep": "to step",
   "divisions": "Divisions",
   "divide": "Divide",
-  "octaveSpace": "Octave space",
+  "octaveSpace": "Octave ratio",
   "changeOctave": "Change octave",
   "scalaProblems": {
     "empty": "That .scl file is empty: it has no description or count of pitches.",

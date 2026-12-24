@@ -1,11 +1,12 @@
 import { act, render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import type { BaseParts } from '@rbs/kernel';
+import type { BaseParts, Kernel } from '@rbs/kernel';
 import type { EditStep, Project } from '@rbs/plugin-api';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import type { ImportedSong } from '../../import-song/services';
 import type { FeatureCheck } from '../../server-check/services';
 import type { PreviewStep } from '../../sound/services';
+import { rememberNoticeClosed } from '../remembered-notice';
 import english from '../text/en.json' with { type: 'json' };
 import { AskView } from '../tools/ask-view';
 import { newCodeRecord, startAi } from './stand-ins';
@@ -34,6 +35,8 @@ export type ToolRecord = {
 export type AskOptions = {
   check?: FeatureCheck;
   openedFrom?: string;
+  // The first time Ask opens, its notice covers it, so tests start with it closed unless this is true.
+  keepsNotice?: boolean;
   failuresWhenTried?: number;
   // Runs while an app action the Builder pressed is still at work.
   duringAction?: () => Promise<void>;
@@ -90,6 +93,15 @@ function keepProject(project: Project, edits: string[], tellChanged: () => void)
   return { program: { read: () => current, apply }, changeBlocks, openAnother };
 }
 
+async function openAsk(kernel: Kernel, { openedFrom, keepsNotice = false }: AskOptions) {
+  if (!keepsNotice) rememberNoticeClosed();
+  await act(async () => {
+    const toolWindow = { ...makeToolWindowStandIn(), openedFrom };
+    render(<AskView api={kernel.apiFor('ai')} toolWindow={toolWindow} />);
+    await Promise.resolve();
+  });
+}
+
 /** Shows Ask over this project, as if opened from `openedFrom`, with the server check giving `check`. */
 export async function showAsk(project: Project, options: AskOptions = {}): Promise<ToolRecord> {
   const record: ToolRecord = {
@@ -124,10 +136,6 @@ export async function showAsk(project: Project, options: AskOptions = {}): Promi
     codeRecord: record.code,
     previews: record.previews,
   });
-  await act(async () => {
-    const toolWindow = { ...makeToolWindowStandIn(), openedFrom: options.openedFrom };
-    render(<AskView api={kernel.apiFor('ai')} toolWindow={toolWindow} />);
-    await Promise.resolve();
-  });
+  await openAsk(kernel, options);
   return record;
 }

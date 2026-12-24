@@ -177,7 +177,6 @@
     "makeChords": "わおん ブロックを つくる",
     "changeKey": "ちょうを かえる"
   },
-  "toolDescription": "おんぷを かさねて わおんに する",
   "more": "ほかの そうさ",
   "status": "{key}： {beats}はくの うち {placed}はくに わおんが あります",
   "playingStatus": "しょうせつ {bar}、はく {beat} を ならしちゅう",

@@ -45,7 +45,6 @@
     "dog": "köpek",
     "duck": "ördek"
   },
-  "toolDescription": "Notaları ve davulları tek bir ızgarada karıştır",
   "more": "Diğer işlemler",
   "emptyStatus": "Bir perdeye davul vermek için bir kareye bas",
   "pairStatus": "{pitch}, {drum} çalar",

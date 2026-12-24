@@ -46,7 +46,7 @@
     "dog": "perro",
     "duck": "pato"
   },
-  "toolDescription": "Mezcla notas y tambores en una cuadrícula",
+  "toolDescription": "Elige un tambor para cada altura",
   "more": "Más acciones",
   "emptyStatus": "Pulsa un cuadro para dar un tambor a un tono",
   "pairStatus": "{pitch} toca {drum}",

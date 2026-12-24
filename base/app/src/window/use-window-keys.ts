@@ -136,7 +136,19 @@ function hearKey(event: KeyboardEvent, parts: KeyParts, root: HTMLElement): void
   ACTIONS[action](parts, root);
 }
 
-/** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused, but not from behind Settings or a dialog. */
+function isDialogBoxOpen(): boolean {
+  return document.querySelector('.rbs-dialog-layer:not(.is-closing)') !== null;
+}
+
+// Behind a dialog box everything waits but Stop. Its Escape answers the dialog, so only the key for Stop counts.
+function stopOnly(event: KeyboardEvent, parts: KeyParts): void {
+  if (findWindowKeyAction(event) !== 'stop') return;
+  event.preventDefault();
+  parts.engine.stop();
+}
+
+/** Listens on the whole page, so Stop and Undo work from anywhere, even with nothing focused, but not from behind Settings or a
+ * dialog. Behind a dialog box only Stop works. */
 export function useWindowKeys(rootRef: RefObject<HTMLElement | null>, parts: WindowKeyParts): void {
   const layoutSize = useLayoutSize();
   // Each key press reads the newest parts, so the page listeners are added only once.
@@ -148,7 +160,8 @@ export function useWindowKeys(rootRef: RefObject<HTMLElement | null>, parts: Win
     function hearKeyDown(event: KeyboardEvent): void {
       // Inert while Settings or a dialog covers the window: its shortcuts wait too.
       if (rootRef.current === null || rootRef.current.inert) return;
-      hearKey(event, latest.current, rootRef.current);
+      if (isDialogBoxOpen()) stopOnly(event, latest.current);
+      else hearKey(event, latest.current, rootRef.current);
     }
     function hearKeyUp(event: KeyboardEvent): void {
       tellPlugins(event, latest.current, 'app.keyReleased');

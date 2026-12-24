@@ -20,7 +20,7 @@
     "slots": {
       "file": "file"
     },
-    "help": "A picture added to the project, for the show and avatar blocks. With no file chosen, it is no picture."
+    "help": "A picture added to the project, for the show and avatar blocks. With no file chosen, it gives no picture."
   },
   "show": {
     "label": "show",

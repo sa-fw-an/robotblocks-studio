@@ -19,7 +19,13 @@ Try it at <https://rbs.safwansayeed.in>. Nothing to install, and no account.
 - **Your work stays with you:** projects are kept in your browser. Save points keep older copies, and a deleted project can be restored for 30 days.
 - **For many people:** 27 languages, right to left too, with keyboard control, screen reader support, a high-contrast theme and a phone layout. You can install the app and use it offline.
 
-Three features need the optional server below: **Ask AI**, which gives hints, writes tunes and talks about your project, **Planet**, for sharing projects with their history, and **Live room**, where several people edit one project at the same time. Without a server that offers them, they are hidden.
+Three features need the optional server below:
+
+- **Ask AI** gives hints, writes tunes and talks about your project.
+- **Planet** is for sharing projects with their history.
+- **Live room** lets several people edit one project at the same time.
+
+Without a server that offers them, they are hidden.
 
 ## Run it on your computer
 
@@ -41,7 +47,7 @@ To check a change:
 
 ```sh
 pnpm check       # format, types, lint and unit tests
-pnpm test:e2e    # browser tests: run pnpm build first; Google Chrome must be installed
+pnpm test:e2e    # browser tests: run pnpm build:e2e first; Google Chrome must be installed
 ```
 
 ## The optional server

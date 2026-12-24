@@ -1,6 +1,6 @@
 import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
-import { cutLink, makeOwnStack } from './cut-link';
+import { cutLink, makeOwnStacks } from './cut-link';
 import { listLinks, markStack } from './links';
 import type { LinkSpot } from './links';
 import type { OpenProblem } from './open-report';
@@ -39,12 +39,14 @@ function rescueBlocksWithNoParent(
   parentLinks: Map<BlockId, ParentLink>,
 ): OpenProblem[] {
   const problems: OpenProblem[] = [];
+  const looseTops: BlockId[] = [];
   for (const [id] of sortedBlocks(project)) {
     if (reached.has(id) || parentLinks.has(id)) continue;
-    makeOwnStack(project, id);
     markStack(project, id, reached);
     problems.push({ kind: 'noParent', block: id });
+    looseTops.push(id);
   }
+  makeOwnStacks(project, looseTops);
   return problems;
 }
 
@@ -55,15 +57,17 @@ function breakLoops(
   reached: Set<BlockId>,
 ): OpenProblem[] {
   const problems: OpenProblem[] = [];
+  const loopTops: BlockId[] = [];
   for (const [id] of sortedBlocks(project)) {
     if (reached.has(id)) continue;
     const loopLink = findLoopLink(id, parentLinks);
     if (loopLink === undefined) continue;
     cutLink(loopLink.parent, loopLink.spot);
-    makeOwnStack(project, loopLink.child);
+    loopTops.push(loopLink.child);
     markStack(project, loopLink.child, reached);
     problems.push({ kind: 'loop', block: loopLink.child });
   }
+  makeOwnStacks(project, loopTops);
   return problems;
 }
 

@@ -115,15 +115,15 @@
     "notOpen": "Abra este projeto para salvar os momentos dele.",
     "waitingNote": "Salvos aqui esperando para sincronizar: {count}. Cabem mais {room}.",
     "share": "Compartilhar no Planeta…",
-    "hide": "Esconder do Planeta",
-    "hideNote": "Mesmo escondido, quem tem o link pode abrir.",
+    "hide": "Tirar do Planeta…",
     "branch": "Criar um ramo…",
     "duplicate": "Duplicar",
     "offer": "Oferecer minhas mudanças…",
     "download": "Baixar",
+    "blocks": "Blocos: {count}",
     "pictureAlt": "O palco em “{message}”",
     "edit": "Editar detalhes…",
-    "delete": "Excluir do Planeta…"
+    "delete": "Excluir para sempre…"
   },
   "offers": {
     "title": "Mudanças oferecidas a você",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Acompanhar meu projeto",
-    "intro": "O Planeta guarda isto como o primeiro momento. Ele fica escondido até você compartilhar, mas quem tem o link pode abrir. Salve mais momentos depois, volte para qualquer um deles e compartilhe quando estiver pronto.",
+    "intro": "O Planeta guarda isto como o primeiro momento. Só você pode vê-lo até compartilhar. Salve mais momentos depois, volte para qualquer um deles e compartilhe quando estiver pronto.",
     "name": "Nome",
     "description": "O que é?",
     "keyNote": "Ele pertence à sua conta, então você pode mudá-lo de qualquer aparelho.",
@@ -145,10 +145,11 @@
   "shareDialog": {
     "title": "Compartilhar no Planeta",
     "intro": "Todo mundo no Planeta pode encontrar, abrir e remixar.",
+    "unsaved": "Os outros recebem o seu momento salvo mais recente, sem as mudanças feitas depois.",
     "name": "Título",
     "description": "Descrição",
     "tags": "Etiquetas",
-    "newTag": "Outra etiqueta",
+    "newTag": "Nova etiqueta",
     "addTag": "Adicionar",
     "tagsNote": "Até {count} etiquetas.",
     "confirm": "Compartilhar",
@@ -161,9 +162,9 @@
   },
   "picture": {
     "making": "Fazendo uma imagem do palco…",
-    "made": "O que o palco mostra no fim do projeto.",
-    "alt": "O palco no fim do projeto",
-    "none": "Vai sem imagem."
+    "made": "O que o palco mostra.",
+    "alt": "O palco",
+    "none": "Os blocos aparecem no lugar de uma imagem."
   },
   "momentDialog": {
     "title": "Salvar este momento",
@@ -197,6 +198,12 @@
     "title": "Remover este projeto?",
     "body": "“{message}” ainda não chegou ao Planeta. Todos os momentos dele que esperam neste navegador também são removidos e não voltam. O projeto aberto fica como está.",
     "confirm": "Remover",
+    "cancel": "Manter"
+  },
+  "hideDialog": {
+    "title": "Tirar do Planeta?",
+    "body": "Depois de tirar, ninguém além de você pode abrir, nem com o link.",
+    "confirm": "Tirar",
     "cancel": "Manter"
   },
   "deleteProjectDialog": {
@@ -248,13 +255,14 @@
   "done": {
     "working": "Trabalhando…",
     "opened": "Aberto.",
+    "offerOpened": "As mudanças estão abertas. Salve este momento para ficar com elas.",
     "notOpened": "Nada foi aberto.",
     "remixOpened": "O seu remix está aberto e sendo acompanhado. Ele mostra quem fez o primeiro.",
     "remixKept": "O seu remix está em Meus projetos.",
     "tracked": "Acompanhamento iniciado. Cada momento que você salva fica guardado.",
     "trackWaiting": "Você está sem internet. O acompanhamento começa quando a internet voltar.",
     "shared": "Compartilhado no Planeta.",
-    "hidden": "Escondido. Quem tem o link ainda pode abrir.",
+    "hidden": "Tirado do Planeta. Agora só você pode abrir.",
     "reported": "Denunciado. Obrigado.",
     "downloaded": "Baixado.",
     "momentSaved": "Momento salvo. Ele está na Viagem no tempo.",
@@ -275,6 +283,8 @@
     "deleted": "Excluído do Planeta."
   },
   "problems": {
+    "notShared": "Este projeto não está compartilhado no Planeta, então só quem o fez pode abrir.",
+    "otherOpen": "Outro projeto está aberto agora, então nada mudou.",
     "off": "Este servidor funciona sem o Planeta.",
     "noAnswer": "O Planeta não responde. Tente de novo daqui a pouco.",
     "tooMany": "Muitos pedidos de uma vez. Espere um pouco e tente de novo.",

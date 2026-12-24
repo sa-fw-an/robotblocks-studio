@@ -177,7 +177,6 @@
     "makeChords": "Akor blokları yap",
     "changeKey": "Tonu değiştir"
   },
-  "toolDescription": "Notaları üst üste koyup akor yap",
   "more": "Diğer işlemler",
   "status": "{key}: {beats} vuruştan {placed} tanesinde akor var",
   "playingStatus": "Ölçü {bar}, vuruş {beat} çalıyor",

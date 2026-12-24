@@ -59,8 +59,8 @@ async function getFile(
   return { base64, text: Buffer.from(base64, 'base64').toString(), sha: data.sha };
 }
 
-async function putFile(octokit: Octokit, repo: string, file: FileToPut): Promise<void> {
-  await octokit.request('PUT /repos/{owner}/{repo}/contents/{path}', {
+async function putFile(octokit: Octokit, repo: string, file: FileToPut): Promise<string> {
+  const { data } = await octokit.request('PUT /repos/{owner}/{repo}/contents/{path}', {
     owner: config.org,
     repo,
     path: file.path,
@@ -70,6 +70,7 @@ async function putFile(octokit: Octokit, repo: string, file: FileToPut): Promise
     ...(file.branch === undefined ? {} : { branch: file.branch }),
     headers: API_VERSION,
   });
+  return data.commit.sha ?? '';
 }
 
 // A branch that is gone already is fine.
@@ -165,7 +166,7 @@ export const githubReal: GitHost = {
   },
   async putFile(repo, file) {
     // GitHub refuses two changes to one repo at the same time.
-    await inTurn(`files of ${repo}`, async () =>
+    return inTurn(`files of ${repo}`, async () =>
       putFile(await getAuthenticatedOctokit(), repo, file),
     );
   },

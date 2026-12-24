@@ -446,7 +446,7 @@
           "text": "Huk siq’ipa bloque montonninpa hawanpi, manaraq siq’iyta qallarichkaspa, llimp’ita churay utaq llimp’i rikchayta churay bloqueta churay, sapa siq’imantaq paypa llimp’inta qoy."
         },
         "extraPolygon": {
-          "title": "Soqta kaq siq’ita siq’iy",
+          "title": "Huk siq’ita siq’iy",
           "text": "Huk qallari montonta copiay, kutipay yupaytawan muyuytawan kuska t’ikray. Soqta patakuna 60-ta muyunku, pusaq 45-ta, qanchispaqtaq 360 ÷ 7-ta 51-man uraykachiyta atinki: qayllaqa allinmi. Aswan patakunata yapaspaykiqa, siq’iqa muyuman aswan qayllakun.",
           "why": "Huk hunt’ata aswan aswan kikin t’aqakunaman rakiyqa nota chanikunapa llamk’ayninmi, hunt’a notamanta uraykuspa."
         }
@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Takichkaptin siq’iy",
           "text": "Huk frase ruwayniyki ukhupi huk muyuy bloqueta churay, tortuga sapa frasepi kuyunanpaq, chaymanta urapinman huk ñawpaqman bloqueta yapay. Ima ángulopas imatapas siq’inmi, sapa frasetaq qhawana pampapi paypa siq’inta saqen.",
-          "why": "Frasekunata kuska siq’isqata rikuspaqa A1 A2-pas kikin siq’i kasqanmi rikukun, hukniray notakunamanta qallarispa."
+          "why": "Frasekunata kuska siq’isqata rikuspaqa A2 B-pas kikin siq’i kasqanmi rikukun, hukniray notakunamanta qallarispa."
         },
         "harmonize": {
           "title": "Iskay kaq kunkata yapay",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Ch’aska T’ikray",
-          "message": "Pakasqa tarisqa: Ch’aska T’ikray. Llapan takitam musuq chiqaman kuyuchirqanki, Mozart kikin kay takiwan ruwasqan hina."
+          "message": "Pakasqa tarisqa: Ch’aska T’ikray. Llapan takitam musuq chiqaman kuyuchirqanki."
         },
         "starDancer": {
           "label": "Ch’aska Tusuq",

@@ -6,6 +6,7 @@ import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
 import contents from '../main';
 import info from '../plugin';
+import { restoreSavePoint } from '../restore-save-point';
 import { openSavePointStorage } from '../save-point-database';
 import {
   addSavePoint,
@@ -130,4 +131,17 @@ test('Replace keeps a save point of the old project first, named after the proje
   await keep?.({ title: 'Ca$$h' });
 
   expect(await namesStoredFor('p1')).toEqual(['Before Ca$$h']);
+});
+
+test('restoring changes nothing when another project opens while the save point is read', async () => {
+  const { open, kernel } = await startSavePoints();
+  const apply = vi.fn();
+  const api = kernel.apiFor('save-points');
+  api.program.apply = apply;
+
+  const restoring = restoreSavePoint(api, new Uint8Array([1]));
+  open.project = projectWithId('p2');
+
+  expect(await restoring).toBe('otherOpen');
+  expect(apply).not.toHaveBeenCalled();
 });

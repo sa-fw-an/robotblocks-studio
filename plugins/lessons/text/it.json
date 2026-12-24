@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Disegna mentre canta",
           "text": "Metti un blocco che fa girare dentro una delle azioni delle frasi, così la tartaruga si muove a ogni frase, poi aggiungi lì sotto un blocco avanti. Qualsiasi angolo disegna qualcosa, e ogni frase lascia la sua forma sul palco.",
-          "why": "Vedere le frasi disegnate una accanto all'altra mostra che A1 e A2 hanno la stessa forma, ma partono da note diverse."
+          "why": "Vedere le frasi disegnate una accanto all'altra mostra che A2 e B hanno la stessa forma, ma partono da note diverse."
         },
         "harmonize": {
           "title": "Aggiungi una seconda voce",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Variazione delle stelle",
-          "message": "Scoperta nascosta: Variazione delle stelle. Hai spostato tutta la canzone in un posto nuovo, come fece Mozart proprio con questa melodia."
+          "message": "Scoperta nascosta: Variazione delle stelle. Hai spostato tutta la canzone in un posto nuovo."
         },
         "starDancer": {
           "label": "Ballerino delle stelle",

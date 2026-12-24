@@ -45,7 +45,6 @@
     "dog": "Hund",
     "duck": "Ente"
   },
-  "toolDescription": "Misch Noten und Trommeln in einem Raster",
   "more": "Mehr Aktionen",
   "emptyStatus": "Drück auf ein Feld, um einer Tonhöhe eine Trommel zu geben",
   "pairStatus": "{pitch} spielt {drum}",

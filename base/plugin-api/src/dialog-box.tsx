@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
+import { useBlockBehindDialog } from './block-behind';
 import { useContractOnClose } from './close-motion';
 import { useFocusReturn } from './focus-return';
 import { IconButton } from './icons';
@@ -70,24 +71,48 @@ function focusFirstAnswer(layer: HTMLElement): void {
   answer?.focus();
 }
 
-/** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape cancels. */
+// Escape answers the dialog, also with the focus on Stop or on nothing. Gives back what hears it inside.
+function useEscape(layer: RefObject<HTMLElement | null>, press: () => void) {
+  const latest = useRef(press);
+  useEffect(() => {
+    latest.current = press;
+  });
+  useEffect(() => {
+    function pressIfLost(event: globalThis.KeyboardEvent): void {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      // Another dialog box opened over this one, and answers first.
+      if (layer.current?.inert === true) return;
+      event.preventDefault();
+      latest.current();
+    }
+    document.addEventListener('keydown', pressIfLost);
+    return () => {
+      document.removeEventListener('keydown', pressIfLost);
+    };
+  }, [layer]);
+  return (event: KeyboardEvent): void => {
+    if (event.key !== 'Escape') return;
+    // Escape answers this dialog only; it must not also close the screen under it or stop the program.
+    event.preventDefault();
+    event.stopPropagation();
+    press();
+  };
+}
+
+/** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape cancels.
+ * What is behind it waits, all but Stop. */
 export function DialogBox(props: DialogBoxProps): ReactNode {
   const titleId = useId();
   const bodyId = useId();
   const layer = useRef<HTMLDivElement>(null);
   useFocusReturn();
+  useBlockBehindDialog(layer);
   useEffect(() => {
     if (layer.current !== null) focusFirstAnswer(layer.current);
   }, []);
   useContractOnClose(layer);
   const closing = props.cancel ?? props.confirm;
-  function cancelOnEscape(event: KeyboardEvent): void {
-    if (event.key !== 'Escape') return;
-    // Escape answers this dialog only; it must not also close the screen under it or stop the program.
-    event.preventDefault();
-    event.stopPropagation();
-    closing.press();
-  }
+  const cancelOnEscape = useEscape(layer, closing.press);
   // Drawn on the page itself, so no panel it opened from can clip it or cover it.
   return createPortal(
     <div ref={layer} className="rbs-dialog-layer">

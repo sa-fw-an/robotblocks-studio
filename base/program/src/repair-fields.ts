@@ -1,6 +1,6 @@
 import { findFreeSpace } from './free-space';
 import type { OpenProblem } from './open-report';
-import { isAsset, isBlock, isFields, isPluginEntry } from './project-shape';
+import { isAsset, isBlock, isFields, isPlace, isPluginEntry } from './project-shape';
 import type { Fields } from './project-shape';
 
 // An empty title is shown as "Untitled" by the App. An empty id gets a new one when stored.
@@ -55,17 +55,20 @@ function repairBlocks(data: Fields): OpenProblem[] {
     return [{ kind: 'badField', field: 'blocks' }];
   }
   const badIds = Object.keys(blocks).filter((id) => !isBlock(blocks[id]));
-  data.blocks = Object.fromEntries(Object.entries(blocks).filter(([id]) => !badIds.includes(id)));
+  data.blocks = Object.fromEntries(Object.entries(blocks).filter(([, block]) => isBlock(block)));
   return badIds.map((id): OpenProblem => ({ kind: 'badBlock', block: id }));
 }
 
 function placeStacksWithoutPosition(stacks: unknown[]): OpenProblem[] {
   const placed = stacks.filter(isFields);
   const problems: OpenProblem[] = [];
+  let placedYs = placed.flatMap((stack) => (isPlace(stack.y) ? [stack.y] : []));
   for (const stack of placed) {
-    if (typeof stack.x === 'number' && typeof stack.y === 'number') continue;
-    const placedYs = placed.flatMap((other) => (typeof other.y === 'number' ? [other.y] : []));
-    Object.assign(stack, findFreeSpace(placedYs));
+    if (isPlace(stack.x) && isPlace(stack.y)) continue;
+    const place = findFreeSpace(placedYs);
+    Object.assign(stack, place);
+    // Each placed stack is the lowest, so the next needs only its place.
+    placedYs = [place.y];
     if (typeof stack.top === 'string') {
       problems.push({ kind: 'stackWithoutPosition', block: stack.top });
     }

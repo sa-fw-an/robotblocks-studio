@@ -14,11 +14,17 @@ const PROBLEMS: Readonly<Record<number, string>> = {
   404: 'notFound',
   413: 'tooBig',
   429: 'tooMany',
+  // The way to the server broke, so it may have done the work or not.
+  502: 'noAnswer',
   503: 'tooMany',
+  504: 'noAnswer',
   507: 'full',
 };
 
-// What the account routes say went wrong, more exactly than a status can, and the text key for it.
+/** The text key for a project only its maker can open. */
+export const NOT_SHARED = 'problems.notShared';
+
+// What a route says went wrong, more exactly than a status can, and the text key for it.
 const CODE_PROBLEMS: Readonly<Record<string, string>> = {
   'bad-username': 'account.usernameHint',
   'short-password': 'account.passwordHint',
@@ -27,6 +33,7 @@ const CODE_PROBLEMS: Readonly<Record<string, string>> = {
   'wrong-name-or-password': 'problems.wrongPassword',
   'wrong-name-or-code': 'problems.wrongCode',
   'too-many-tries': 'problems.tooManyTries',
+  'not-shared': NOT_SHARED,
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */
@@ -39,6 +46,7 @@ export type PlanetCall = {
   method?: 'GET' | 'POST' | 'PUT';
   body?: object;
   token?: string;
+  cache?: RequestCache;
 };
 
 /** The text key for a task that needs the person to sign in first, or again. */
@@ -77,13 +85,14 @@ async function findPlanetAddress(server: ServerCheckService): Promise<Answer<str
   return { isOk: false, problem: OFF_PROBLEMS[check.reason] };
 }
 
-function optionsFor({ method = 'GET', body, token }: PlanetCall): RequestInit {
+function optionsFor({ method = 'GET', body, token, cache }: PlanetCall): RequestInit {
   const headers = {
     ...(token === undefined ? {} : { authorization: `Bearer ${token}` }),
     ...(body === undefined ? {} : { 'content-type': 'application/json' }),
   };
   const signal = AbortSignal.timeout(ANSWER_WAIT_MS);
-  return { method, signal, headers, body: body === undefined ? undefined : JSON.stringify(body) };
+  const text = body === undefined ? undefined : JSON.stringify(body);
+  return { method, signal, headers, body: text, cache };
 }
 
 async function readCode(response: Response): Promise<string> {
@@ -128,8 +137,10 @@ export async function askPlanet(
   try {
     const value: unknown = await answer.value.json();
     return { isOk: true, value };
-  } catch {
-    return { isOk: false, problem: 'problems.other' };
+  } catch (error) {
+    // Words that are not JSON came whole; any other error means the answer broke off on its way.
+    const isWhole = error instanceof SyntaxError;
+    return { isOk: false, problem: isWhole ? 'problems.other' : NO_ANSWER };
   }
 }
 

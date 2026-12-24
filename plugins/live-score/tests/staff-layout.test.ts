@@ -48,3 +48,8 @@ test('a bar line goes before each note that starts a new bar', () => {
     { at: 3, bar: 4, room: 20 },
   ]);
 });
+
+test('a pitch thousands of steps above or below the staff has at most 100 ledger lines', () => {
+  expect(ledgerSteps(100_000, 'treble')).toHaveLength(100);
+  expect(ledgerSteps(-100_000, 'treble')).toHaveLength(100);
+});

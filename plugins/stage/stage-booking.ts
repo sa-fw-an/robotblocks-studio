@@ -38,6 +38,8 @@ export type StageBlocksService = StageService & {
 /** One started stage: the picture on screen, and what the run already knows. */
 export type Stage = {
   picture: StagePicture;
+  // True once this run has drawn something and said so.
+  hasDrawn: boolean;
   // Moves at once when `scroll` runs, so `edges` is right straight away; the picture follows when due.
   middle: StagePoint;
   // Each sprite as it was last booked, by id, so other plugins can put things beside it.
@@ -89,18 +91,27 @@ export function startRehearsedPart(api: PluginApi): () => void {
   };
 }
 
+// Said once a run, as a run draws many times a second.
+function tellDrawn(api: PluginApi, stage: Stage): void {
+  if (stage.hasDrawn) return;
+  stage.hasDrawn = true;
+  api.messages.send('stage.drew', null);
+}
+
 function makeSharedPart(api: PluginApi, stage: Stage, book: Book): StageService {
   const picture = stage.picture;
   return {
     draw: (at, drawing) => {
       book(at, ['stage.drawing', drawing], () => {
         addDrawing(picture, drawing);
+        if (drawing.kind !== 'clear') tellDrawn(api, stage);
       });
     },
     showSprite: (at, id, sprite) => {
       bookedSprites(api, stage).set(id, sprite);
       book(at, ['stage.sprite', { id, sprite }], () => {
         placeSprite(picture, id, sprite, at);
+        if (sprite.layer === 'scene') tellDrawn(api, stage);
       });
     },
     hideSprite: (at, id) => {
@@ -155,6 +166,7 @@ function makeService(api: PluginApi, stage: Stage): StageBlocksService {
 export function startStage(api: PluginApi): void {
   const stage: Stage = {
     picture: makePicture(),
+    hasDrawn: false,
     middle: { x: 0, y: 0 },
     sprites: new Map(),
     rendered: makeRenderedPart(),
@@ -185,6 +197,7 @@ export function findStage(api: PluginApi): Stage {
 export function resetStage(stage: Stage, isKeepingDrawing: boolean): void {
   if (!isKeepingDrawing) stage.middle = { x: 0, y: 0 };
   stage.sprites.clear();
+  stage.hasDrawn = false;
   resetPicture(stage.picture, isKeepingDrawing);
 }
 

@@ -22,6 +22,8 @@ export type MyProject = {
   remixedFrom: Credit | null;
   // Shown to everyone on Planet, or only found here.
   isShown: boolean;
+  // How many changes others offered wait for an answer, as last seen.
+  offers: number;
   // The version the open project is at, a sha or a waiting draft's id; null at the newest.
   here: string | null;
   // The newest few versions last seen, so Time travel shows something offline.
@@ -53,7 +55,7 @@ export const EMPTY_MEMORY: PlanetMemory = {
 };
 
 /** How many versions Time travel keeps to show offline. */
-export const RECENT_VERSIONS = 3;
+export const RECENT_VERSIONS = 20;
 
 function textOf(value: PlainValue | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
@@ -107,6 +109,7 @@ function readMyProject(value: PlainValue): MyProject | undefined {
     project: textOf(value.project) ?? null,
     remixedFrom: readCredit(value.remixedFrom),
     isShown: value.isShown === true,
+    offers: typeof value.offers === 'number' ? value.offers : 0,
     here: textOf(value.here) ?? null,
     recent: recent.filter((version) => version !== undefined),
   };
@@ -142,6 +145,12 @@ export function myProjects(memory: PlanetMemory): MyProject[] {
 /** The project of mine that tracks the project open here, if any. */
 export function findTracked(memory: PlanetMemory, openProjectId: string): MyProject | undefined {
   return myProjects(memory).find((mine) => mine.project === openProjectId);
+}
+
+/** The project of mine that `target` was, when it is still the one open here. Its repo's name may be new by now, since
+ * one made offline gets its real name once it goes to Planet. Undefined when another project is open. */
+export function findIfOpen(memory: PlanetMemory, target: MyProject, openProjectId: string) {
+  return target.project === openProjectId ? findTracked(memory, openProjectId) : undefined;
 }
 
 /** Memory with one project of mine changed, found by its repo's name. */
@@ -194,5 +203,6 @@ export function newMine(
   project: string | null,
   remixedFrom: Credit | null = null,
 ): MyProject {
-  return { ...made, ownerKey: null, project, remixedFrom, isShown: false, here: null, recent: [] };
+  const nothingYet = { ownerKey: null, isShown: false, offers: 0, here: null, recent: [] };
+  return { ...made, ...nothingYet, project, remixedFrom };
 }

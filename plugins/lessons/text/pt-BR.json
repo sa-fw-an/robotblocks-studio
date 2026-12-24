@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Desenhar enquanto ela canta",
           "text": "Coloque um bloco de girar dentro de uma das suas ações de frase, para a tartaruga se mexer a cada frase, e depois coloque um bloco para frente embaixo dele. Qualquer ângulo desenha alguma coisa, e cada frase deixa a sua própria forma no palco.",
-          "why": "Ver as frases desenhadas lado a lado mostra que A1 e A2 têm a mesma forma, começando de notas diferentes."
+          "why": "Ver as frases desenhadas lado a lado mostra que A2 e B têm a mesma forma, começando de notas diferentes."
         },
         "harmonize": {
           "title": "Colocar uma segunda voz",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Variação Estrelada",
-          "message": "Descoberta escondida: Variação Estrelada. Você levou a música inteira para um lugar novo, como Mozart fez com esta mesma melodia."
+          "message": "Descoberta escondida: Variação Estrelada. Você levou a música inteira para um lugar novo."
         },
         "starDancer": {
           "label": "Dançarino das Estrelas",

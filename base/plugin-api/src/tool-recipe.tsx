@@ -114,8 +114,10 @@ export function ToolMoreMenu({ label, items }: ToolMoreMenuProps): ReactNode {
   const closeWhenFocusLeaves = (event: FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
   };
+  // Safari gives a pressed button no focus but its parent, if that can have it. So this can, or the menu would close
+  // before the press on one of its actions counts.
   return (
-    <div className="rbs-tool-more" onBlur={closeWhenFocusLeaves}>
+    <div className="rbs-tool-more" tabIndex={-1} onBlur={closeWhenFocusLeaves}>
       <button
         ref={opener}
         type="button"

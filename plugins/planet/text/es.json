@@ -87,6 +87,7 @@
     "empty": "Sigue un proyecto para guardar cada momento, y compártelo en Planeta cuando quieras.",
     "track": "Seguir mi proyecto…",
     "openHere": "Abierto ahora",
+    "offers": "Cambios ofrecidos: {count}",
     "shown": "En Planeta",
     "hidden": "Oculto",
     "waiting": "Espera a estar en línea",
@@ -101,6 +102,7 @@
     "intro": "Cada momento que guardas de «{title}». Volver atrás nunca borra los más nuevos.",
     "loading": "Cargando los momentos guardados…",
     "failed": "No se puede llegar a Planeta. Se muestra lo que guardó este navegador.",
+    "kept": "Se muestra lo que guardó este navegador.",
     "empty": "Aún no hay momentos guardados.",
     "here": "Estás aquí",
     "newest": "El más nuevo",
@@ -115,15 +117,15 @@
     "notOpen": "Abre este proyecto para guardar sus momentos.",
     "waitingNote": "{count} guardados aquí esperan para sincronizar. Pueden esperar {room} más.",
     "share": "Compartir en Planeta…",
-    "hide": "Ocultar de Planeta",
-    "hideNote": "Aunque esté oculto, quien tenga el enlace puede abrirlo.",
+    "hide": "Quitar de Planeta…",
     "branch": "Crear una rama…",
     "duplicate": "Duplicar",
     "offer": "Ofrecer mis cambios…",
     "download": "Descargar",
+    "blocks": "Bloques: {count}",
     "pictureAlt": "El escenario en «{message}»",
     "edit": "Editar detalles…",
-    "delete": "Eliminar de Planeta…"
+    "delete": "Eliminar para siempre…"
   },
   "offers": {
     "title": "Cambios que te ofrecen",
@@ -135,7 +137,7 @@
   },
   "trackDialog": {
     "title": "Seguir mi proyecto",
-    "intro": "Planeta guarda esto como el primer momento. Queda oculto hasta que lo compartas, pero quien tenga el enlace puede abrirlo. Guarda más momentos después, viaja a cualquiera de ellos y compártelo cuando quieras.",
+    "intro": "Planeta guarda esto como el primer momento. Solo tú puedes verlo hasta que lo compartas. Guarda más momentos después, viaja a cualquiera de ellos y compártelo cuando quieras.",
     "name": "Nombre",
     "description": "¿Qué es?",
     "keyNote": "Pertenece a tu cuenta, así que puedes cambiarlo desde cualquier dispositivo.",
@@ -145,10 +147,11 @@
   "shareDialog": {
     "title": "Compartir en Planeta",
     "intro": "Todos en Planeta podrán encontrarlo, abrirlo y remezclarlo.",
+    "unsaved": "Los demás reciben tu momento guardado más reciente, sin los cambios que hiciste después.",
     "name": "Título",
     "description": "Descripción",
     "tags": "Etiquetas",
-    "newTag": "Otra etiqueta",
+    "newTag": "Etiqueta nueva",
     "addTag": "Añadir",
     "tagsNote": "Hasta {count} etiquetas.",
     "confirm": "Compartir",
@@ -161,9 +164,9 @@
   },
   "picture": {
     "making": "Haciendo una imagen del escenario…",
-    "made": "Lo que muestra el escenario al final del proyecto.",
-    "alt": "El escenario al final del proyecto",
-    "none": "Va sin imagen."
+    "made": "Lo que muestra el escenario.",
+    "alt": "El escenario",
+    "none": "Se ven sus bloques en lugar de una imagen."
   },
   "momentDialog": {
     "title": "Guardar este momento",
@@ -196,6 +199,12 @@
   "removeProjectDialog": {
     "title": "¿Quitar este proyecto?",
     "body": "“{message}” todavía no ha llegado a Planeta. También se quitan todos sus momentos que esperan en este navegador, y no se pueden recuperar. El proyecto que tienes abierto queda como está.",
+    "confirm": "Quitar",
+    "cancel": "Conservar"
+  },
+  "hideDialog": {
+    "title": "¿Quitar de Planeta?",
+    "body": "Al quitarlo, nadie más que tú puede abrirlo, ni con el enlace.",
     "confirm": "Quitar",
     "cancel": "Conservar"
   },
@@ -248,13 +257,14 @@
   "done": {
     "working": "Trabajando…",
     "opened": "Abierto.",
+    "offerOpened": "Sus cambios están abiertos. Guarda este momento para conservarlos.",
     "notOpened": "No se abrió nada.",
     "remixOpened": "Tu remezcla está abierta y seguida. Dice quién hizo la primera.",
     "remixKept": "Tu remezcla está en Mis proyectos.",
     "tracked": "Empezó el seguimiento. Se guarda cada momento que marcas.",
     "trackWaiting": "Estás sin conexión. El seguimiento empieza cuando vuelvas a estar en línea.",
     "shared": "Compartido en Planeta.",
-    "hidden": "Oculto. Quien tenga el enlace todavía puede abrirlo.",
+    "hidden": "Quitado de Planeta. Ahora solo tú puedes abrirlo.",
     "reported": "Denunciado. Gracias.",
     "downloaded": "Descargado.",
     "momentSaved": "Momento guardado. Está en Viaje en el tiempo.",
@@ -275,6 +285,8 @@
     "deleted": "Eliminado de Planeta."
   },
   "problems": {
+    "notShared": "Este proyecto no está compartido en Planeta, así que solo puede abrirlo quien lo hizo.",
+    "otherOpen": "Ahora hay otro proyecto abierto, así que no cambió nada.",
     "off": "Este servidor funciona sin Planeta.",
     "noAnswer": "Planeta no responde. Inténtalo de nuevo en un momento.",
     "tooMany": "Demasiados a la vez. Espera un rato y vuelve a intentarlo.",

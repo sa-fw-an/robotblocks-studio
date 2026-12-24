@@ -177,7 +177,6 @@
     "makeChords": "Tinkuq kunka bloquekunata ruway",
     "changeKey": "Kichanapaqta t’ikray"
   },
-  "toolDescription": "Notakunata tinkuq kunkakunaman tawqay",
   "more": "Aswan ruwaykuna",
   "status": "{key}: {beats} p’ullpuqiykunamanta {placed} tinkuq kunkata hap’inku",
   "playingStatus": "{bar} tupusqata, {beat} p’ullpuqiyta waqachichkan",

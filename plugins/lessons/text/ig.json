@@ -446,7 +446,7 @@
           "text": "Tinye ngọngọ tọọ agba ma ọ bụ tọọ ụcha n'elu nchịkọta ọdịdị, tupu ọ malite ise ihe, ma nye ọdịdị ọ bụla agba nke ya."
         },
         "extraPolygon": {
-          "title": "See ọdịdị nke isii",
+          "title": "See ọdịdị ọzọ",
           "text": "Detuo otu nchịkọta bido ma gbanwee ọnụ ọgụgụ ugboro ugboro na ntụgharị ọnụ. Akụkụ isii na-atụgharị 60, asatọ na-atụgharị 45, maka asaa ị nwere ike ime ka 360 ÷ 7 bụrụ 51: ịdị nso zuru ezu. Ka ị na-agbakwunye akụkụ, ka ọdịdị ahụ na-abịaru okirikiri nso.",
           "why": "Ikewa otu ihe zuru ezu n'ọtụtụ akụkụ hà nhata bụ otu uru ndetu si arụ ọrụ, site na ndetu zuru ezu ruo ala."
         }
@@ -699,7 +699,7 @@
         "starDance": {
           "title": "See ihe ka ọ na-abụ abụ",
           "text": "Tinye ngọngọ ntụgharị n'ime otu n'ime edinam ahịrịokwu gị ka mbe ahụ megharịa n'ahịrịokwu ọ bụla, wee tinye ngọngọ gaa n'ihu n'okpuru ya. Akụkụ ọ bụla na-ese ihe, ahịrịokwu ọ bụla na-ahapụkwa ọdịdị nke ya n'ogbo.",
-          "why": "Ịhụ ahịrịokwu ndị ahụ e sere n'akụkụ ibe ha na-egosi na A1 na A2 nwere otu ọdịdị ahụ na-amalite na ndetu dị iche."
+          "why": "Ịhụ ahịrịokwu ndị ahụ e sere n'akụkụ ibe ha na-egosi na A2 na B nwere otu ọdịdị ahụ na-amalite na ndetu dị iche."
         },
         "harmonize": {
           "title": "Tinye olu nke abụọ",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Mgbanwe Kpakpando",
-          "message": "Ihe achọpụtara zoro ezo: Mgbanwe Kpakpando. I bugara egwu ahụ niile n'ebe ọhụrụ, dịka Mozart mere na egwu a n'onwe ya."
+          "message": "Ihe achọpụtara zoro ezo: Mgbanwe Kpakpando. I bugara egwu ahụ niile n'ebe ọhụrụ."
         },
         "starDancer": {
           "label": "Onye Na-agba Egwu Kpakpando",

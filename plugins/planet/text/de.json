@@ -115,15 +115,15 @@
     "notOpen": "Öffne dieses Projekt, um seine Momente zu speichern.",
     "waitingNote": "{count} hier gespeichert warten aufs Abgleichen. {room} weitere können noch warten.",
     "share": "Auf Planet teilen…",
-    "hide": "Vor Planet verstecken",
-    "hideNote": "Auch versteckt kann es jeder öffnen, der den Link hat.",
+    "hide": "Von Planet entfernen…",
     "branch": "Einen Zweig machen…",
     "duplicate": "Verdoppeln",
     "offer": "Meine Änderungen anbieten…",
     "download": "Herunterladen",
+    "blocks": "Blöcke: {count}",
     "pictureAlt": "Die Bühne bei „{message}“",
     "edit": "Angaben ändern…",
-    "delete": "Von Planet löschen…"
+    "delete": "Endgültig löschen…"
   },
   "offers": {
     "title": "Änderungen, die dir angeboten wurden",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Mein Projekt verfolgen",
-    "intro": "Planet behält das als ersten Moment. Es bleibt versteckt, bis du es teilst, aber wer den Link hat, kann es öffnen. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
+    "intro": "Planet behält das als ersten Moment. Nur du kannst es sehen, bis du es teilst. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
     "name": "Name",
     "description": "Was ist es?",
     "keyNote": "Es gehört zu deinem Konto, darum kannst du es von jedem Gerät aus ändern.",
@@ -145,10 +145,11 @@
   "shareDialog": {
     "title": "Auf Planet teilen",
     "intro": "Alle auf Planet können es finden, öffnen und remixen.",
+    "unsaved": "Andere bekommen deinen neuesten gespeicherten Moment, ohne die Änderungen danach.",
     "name": "Titel",
     "description": "Beschreibung",
     "tags": "Schlagwörter",
-    "newTag": "Noch ein Schlagwort",
+    "newTag": "Neues Schlagwort",
     "addTag": "Hinzufügen",
     "tagsNote": "Bis zu {count} Schlagwörter.",
     "confirm": "Teilen",
@@ -161,9 +162,9 @@
   },
   "picture": {
     "making": "Ein Bild der Bühne wird gemacht…",
-    "made": "Was die Bühne am Ende des Projekts zeigt.",
-    "alt": "Die Bühne am Ende des Projekts",
-    "none": "Es geht ohne Bild."
+    "made": "Was die Bühne zeigt.",
+    "alt": "Die Bühne",
+    "none": "Statt eines Bildes zeigt es seine Blöcke."
   },
   "momentDialog": {
     "title": "Diesen Moment speichern",
@@ -196,6 +197,12 @@
   "removeProjectDialog": {
     "title": "Dieses Projekt entfernen?",
     "body": "„{message}“ ist noch nicht auf Planet. Auch alle seine Momente, die in diesem Browser warten, werden entfernt und kommen nicht zurück. Dein geöffnetes Projekt bleibt, wie es ist.",
+    "confirm": "Entfernen",
+    "cancel": "Behalten"
+  },
+  "hideDialog": {
+    "title": "Von Planet entfernen?",
+    "body": "Danach kann es niemand außer dir öffnen, auch nicht mit dem Link.",
     "confirm": "Entfernen",
     "cancel": "Behalten"
   },
@@ -248,13 +255,14 @@
   "done": {
     "working": "Wird gemacht…",
     "opened": "Geöffnet.",
+    "offerOpened": "Die Änderungen sind offen. Speichere diesen Moment, um sie zu behalten.",
     "notOpened": "Es wurde nichts geöffnet.",
     "remixOpened": "Dein Remix ist offen und wird verfolgt. Darin steht, wer das Original gemacht hat.",
     "remixKept": "Dein Remix ist in Meine Projekte.",
     "tracked": "Verfolgen gestartet. Jeder Moment, den du speicherst, wird behalten.",
     "trackWaiting": "Du bist offline. Das Verfolgen startet, wenn du wieder online bist.",
     "shared": "Auf Planet geteilt.",
-    "hidden": "Versteckt. Wer den Link hat, kann es weiter öffnen.",
+    "hidden": "Von Planet entfernt. Jetzt kannst nur du es öffnen.",
     "reported": "Gemeldet. Danke!",
     "downloaded": "Heruntergeladen.",
     "momentSaved": "Moment gespeichert. Er ist in der Zeitreise.",
@@ -275,6 +283,8 @@
     "deleted": "Von Planet gelöscht."
   },
   "problems": {
+    "notShared": "Dieses Projekt ist nicht auf Planet geteilt, darum kann es nur öffnen, wer es gemacht hat.",
+    "otherOpen": "Jetzt ist ein anderes Projekt offen, deshalb hat sich nichts geändert.",
     "off": "Dieser Server läuft ohne Planet.",
     "noAnswer": "Planet antwortet nicht. Versuch es gleich noch einmal.",
     "tooMany": "Zu viel auf einmal. Warte ein bisschen und versuch es dann noch einmal.",

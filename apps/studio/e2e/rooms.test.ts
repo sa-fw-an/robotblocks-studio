@@ -3,6 +3,7 @@ import type { Browser, Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { paletteBlock } from './palette-page';
 import { bodyOf, boxOf } from './pointer-page';
+import { chooseFromProjectMenu } from './project-menu-page';
 import { setServerAddress } from './server-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 
@@ -57,6 +58,23 @@ async function closeTool(page: Page): Promise<void> {
     .click();
 }
 
+async function makeSavePoint(page: Page, name: string): Promise<void> {
+  await chooseFromProjectMenu(page, 'Save points…');
+  await page.getByRole('button', { name: 'Make a save point' }).click();
+  const box = page.getByRole('dialog', { name: 'Make a save point' });
+  await box.getByRole('textbox').fill(name);
+  await box.getByRole('button', { name: 'Save' }).click();
+  await expect(box).toHaveCount(0);
+}
+
+// Its number goes from 4 to 9, which the save point never needed to touch.
+async function changeFirstBlock(page: Page): Promise<void> {
+  await workspace(page).getByRole('button', { name: 'times: 4' }).click();
+  const picker = page.getByRole('dialog', { name: 'times' });
+  await picker.getByRole('textbox').fill('9');
+  await picker.getByRole('button', { name: 'OK' }).click();
+}
+
 test('two people edit one project, each in their own browser', async ({ browser }) => {
   const [ana, ben] = [await openAppWithRooms(browser), await openAppWithRooms(browser)];
   const link = await makeRoom(ana, 'Ana');
@@ -74,6 +92,29 @@ test('two people edit one project, each in their own browser', async ({ browser 
   await undo(ana);
   await expect(workspaceBlocks(ben)).toHaveCount(1);
   await expect(workspace(ben).getByRole('treeitem', { name: /^forever/ })).toBeVisible();
+});
+
+test('undo after restoring a save point still works once someone else changed another block', async ({
+  browser,
+}) => {
+  const [ana, ben] = [await openAppWithRooms(browser), await openAppWithRooms(browser)];
+  await joinRoom(ben, await makeRoom(ana, 'Ana'), 'Ben');
+  await closeTool(ana);
+  await closeTool(ben);
+  await paletteBlock(ana, 'repeat 4').click();
+  await makeSavePoint(ana, 'one block');
+  await paletteBlock(ana, 'forever').click();
+  await ana.getByRole('button', { name: 'Restore one block' }).click();
+  await expect(workspaceBlocks(ben)).toHaveCount(1);
+  await changeFirstBlock(ben);
+
+  await ana
+    .getByRole('dialog', { name: 'Save points' })
+    .getByRole('button', { name: 'Close' })
+    .click();
+  await undo(ana);
+
+  await expect(workspaceBlocks(ben)).toHaveCount(2);
 });
 
 test('a drag goes on while someone else adds a block', async ({ browser }) => {

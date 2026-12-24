@@ -1,15 +1,18 @@
 import type { ReactNode } from 'react';
+import type { PluginApi } from '@rbs/plugin-api';
 import type { MyProject } from '../planet-memory';
+import type { MomentLook } from '../planet-state';
 import { isStart } from '../read-versions';
 import { ActionButtons } from './action-buttons';
 import type { Action } from './action-buttons';
 import { createdOf, messageOf } from './moments';
 import type { Moment } from './moments';
 import type { Dialog } from './planet-dialogs';
-import { NoBlocks } from './project-blocks';
+import { BlocksImage, NoBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
 import { sayWhen } from './relative-time';
-import { useMomentPicture } from './use-picture';
+import { useMomentLook } from './use-picture';
+import { useSeen } from './use-seen';
 import type { Planet } from './use-planet';
 
 /** Where one row sits on the path, and what it may do. */
@@ -18,7 +21,6 @@ type RowPlace = {
   isNewest: boolean;
   // Only the project open now can go back to one of its moments.
   isOpenHere: boolean;
-  hasPicture: boolean;
 };
 
 type RowProps = {
@@ -63,6 +65,9 @@ function openActions(props: RowProps): Action[] {
     },
   };
   if (!place.isOpenHere) return [open];
+  const hasChanges = planet.state.hasUnsavedChanges(planet.api.program.read());
+  // With nothing changed since this moment, there is nothing to undo.
+  if (place.isHere && !hasChanges) return [open];
   if (place.isHere) {
     const clear = {
       words: find('clear'),
@@ -79,7 +84,6 @@ function openActions(props: RowProps): Action[] {
     icon: 'undo',
     label: find('goBackLabel').replace('{message}', () => words),
     act: () => {
-      const hasChanges = planet.state.hasUnsavedChanges(planet.api.program.read());
       if (hasChanges) props.ask({ kind: 'goBack', target, moment });
       else planet.goBack(target, moment);
     },
@@ -108,13 +112,18 @@ function Badges({ planet, moment, place }: Pick<RowProps, 'planet' | 'moment' | 
   );
 }
 
-function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'target' | 'moment'>) {
-  const picture = useMomentPicture(planet.parts, target, moment);
-  const alt = planet.api.text
-    .find('travel.pictureAlt')
-    .replace('{message}', () => wordsOf(planet, moment));
+type LookProps = { api: PluginApi; look: MomentLook | null | undefined; alt: string };
+
+// The stage at that moment, or its first blocks at a size to read. The row's words name it, so the blocks need none.
+function MomentPicture({ api, look, alt }: LookProps): ReactNode {
+  if (look?.stage === null && look.project.stacks.length > 0)
+    return (
+      <span className="planet-picture is-blocks" aria-hidden="true">
+        <BlocksImage api={api} project={look.project} />
+      </span>
+    );
   return (
-    <ProjectPicture src={picture} alt={alt}>
+    <ProjectPicture src={look === null ? null : look?.stage} alt={alt}>
       <NoBlocks />
     </ProjectPicture>
   );
@@ -122,19 +131,34 @@ function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'ta
 
 /** One moment on Time travel's path: a small picture, what changed and when, and Go back or Open. */
 export function MomentRow(props: RowProps): ReactNode {
-  const { planet, moment, place } = props;
+  const { planet, target, moment, place } = props;
   const words = wordsOf(planet, moment);
+  const { place: picturePlace, isSeen } = useSeen();
+  const look = useMomentLook(planet.parts, target, moment, isSeen);
+  const find = (key: string) => planet.api.text.find(`travel.${key}`);
+  const when = sayWhen(planet.api, createdOf(moment));
   return (
     <li className={place.isHere ? 'planet-moment is-here' : 'planet-moment'}>
-      <span className="planet-moment-picture">
-        {place.hasPicture && <MomentPicture {...props} />}
+      <span ref={picturePlace} className="planet-moment-picture">
+        <MomentPicture
+          api={planet.api}
+          look={look}
+          alt={find('pictureAlt').replace('{message}', () => words)}
+        />
       </span>
       <div className="planet-moment-words">
         <div className="planet-moment-head">
           <strong>{words}</strong>
           <Badges planet={planet} moment={moment} place={place} />
         </div>
-        <span className="planet-quiet">{sayWhen(planet.api, createdOf(moment))}</span>
+        <span className="planet-quiet planet-moment-facts">
+          <span>{when}</span>
+          {look && (
+            <span>
+              {find('blocks').replace('{count}', String(Object.keys(look.project.blocks).length))}
+            </span>
+          )}
+        </span>
         <ActionButtons
           className="planet-moment-actions"
           label={words}

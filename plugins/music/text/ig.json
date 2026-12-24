@@ -735,7 +735,6 @@
       "pitch": "pitch",
       "style": "ụdị"
     },
-    "help": "Na-eme ka pitch ọ bụla dị n'ime ya gbanwee dị ka enyo gburugburu pitch a. Nhata na-agbanwe gburugburu ya, enweghị nhata gburugburu ọkara nzọụkwụ dị n'elu ya, scalar site na nzọụkwụ usoro ụda.",
     "options": {
       "even": "nhata",
       "odd": "enweghị nhata",

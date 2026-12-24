@@ -114,13 +114,14 @@ test('Track my project sends the save, its words and tags, and reads back the re
     thumbnail: null,
   };
 
-  const answer = await makeProject(SERVER, project, 't1');
+  const answer = await makeProject(SERVER, { project, sendId: 'send1' }, 't1');
 
   expect(answer).toEqual({ isOk: true, value: 'my-tune' });
   expect(calls[0]).toEqual({
     path: '/create',
     method: 'POST',
     body: {
+      sendId: 'send1',
       repoName: 'My-tune',
       projectName: 'My tune',
       description: 'Drums',
@@ -137,13 +138,18 @@ test("Save this moment is a PUT with the session's token and the commit message"
   await saveVersion(
     SERVER,
     { repoName: 'my-tune', token: 't1' },
-    { save: SAVE_BASE64, message: 'Faster' },
+    { id: 'send1', save: SAVE_BASE64, message: 'Faster' },
   );
 
   expect(calls[0]).toEqual({
     path: '/edit',
     method: 'PUT',
-    body: { repoName: 'my-tune', projectData: SAVE_BASE64, commitMessage: 'Faster' },
+    body: {
+      sendId: 'send1',
+      repoName: 'my-tune',
+      projectData: SAVE_BASE64,
+      commitMessage: 'Faster',
+    },
     token: 't1',
   });
 });
@@ -155,13 +161,15 @@ test.each([
   [429, 'problems.tooMany'],
   [507, 'problems.full'],
   [500, 'problems.other'],
+  [502, 'problems.noAnswer'],
+  [504, 'problems.noAnswer'],
 ])('an answer with status %i says %s', async (status, problem) => {
   fakeServer({ '/edit': { status, json: { error: 'no' } } });
 
   const answer = await saveVersion(
     SERVER,
     { repoName: 'r', token: 't1' },
-    { save: '', message: 'm' },
+    { id: 'send1', save: '', message: 'm' },
   );
 
   expect(answer).toEqual({ isOk: false, problem });

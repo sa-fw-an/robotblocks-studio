@@ -22,8 +22,13 @@ export function cutLink(parent: ProjectBlock, spot: LinkSpot): void {
   else unplugSlot(parent, spot);
 }
 
-// A new stack goes at the end of the stack order.
-export function makeOwnStack(project: Project, top: BlockId): void {
-  const place = findFreeSpace(project.stacks.map((stack) => stack.y));
-  project.stacks.push({ top, x: place.x, y: place.y });
+// New stacks go at the end of the stack order.
+export function makeOwnStacks(project: Project, tops: readonly BlockId[]): void {
+  let stackYs = project.stacks.map((stack) => stack.y);
+  for (const top of tops) {
+    const place = findFreeSpace(stackYs);
+    project.stacks.push({ top, x: place.x, y: place.y });
+    // Each new stack is the lowest, so the next needs only its place: a file may have 50,000 loose blocks.
+    stackYs = [place.y];
+  }
 }

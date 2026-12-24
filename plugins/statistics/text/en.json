@@ -46,14 +46,14 @@
       "rhythm": "Rhythm",
       "pitch": "Pitch",
       "tone": "Tone",
-      "mouse": "Mouse",
+      "mouse": "Graphics",
       "pen": "Pen",
       "number": "Number",
       "flow": "Flow",
       "action": "Action",
       "sensors": "Sensors",
       "media": "Media",
-      "mice": "Mice"
+      "mice": "Ensemble"
     }
   }
 }

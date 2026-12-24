@@ -12,6 +12,11 @@ function emptyDatabase(): void {
   db.exec('DELETE FROM projects; DELETE FROM accounts; DELETE FROM deleted_names;');
 }
 
+/** Shares a project, so not only its owner may read it. */
+export function shareOnPlanet(repoName: string): void {
+  getDb().prepare('UPDATE projects SET visible = 1 WHERE repoName = ?').run(repoName);
+}
+
 /** Points the local stand-in for GitHub at a new temporary folder, removed after the test file, and empties the database. */
 export function useTemporaryLocalGithub(): string {
   vi.stubEnv('SQLITE_PATH', ':memory:');

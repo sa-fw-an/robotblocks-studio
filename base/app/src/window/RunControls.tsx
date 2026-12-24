@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { IconButton, RunButtons } from '@rbs/plugin-api';
 import type { RunButtonWords, RunState } from '@rbs/plugin-api';
@@ -86,7 +86,7 @@ function runWords(findText: FindText, isSlow: boolean): RunButtonWords {
 export function RunControls(props: RunControlsProps): ReactNode {
   const { run, engine, slowSeconds, play, findText } = props;
   const { status } = useSyncExternalStore(run.subscribe, run.read);
-  const [isSlow, setIsSlow] = useState(false);
+  const { isSlow, setIsSlow } = play;
   const needsStartHint = useStartHint(props);
   const tray = useRef<HTMLDivElement>(null);
   useEffect(() => {

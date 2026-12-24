@@ -53,13 +53,28 @@ for (const phone of PHONES.slice(0, 1)) {
   test.describe(`${phone.name} phone`, () => {
     test.use({ viewport: phone, hasTouch: true, isMobile: true });
 
+    test('a block that fails after Play brings the blocks back with that block in view', async ({
+      page,
+    }) => {
+      await openApp(page);
+      await openTestProject(page, 'far-failure.json');
+
+      await page.getByRole('button', { name: 'Play' }).tap();
+
+      await expect(caseBlock(page)).toBeInViewport({ ratio: 1 });
+      await expect(page.getByRole('tab', { name: 'Blocks' })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+    });
+
     test('"Show me" in the Tools tab switches to the blocks and focuses the failed block', async ({
       page,
     }) => {
       await openApp(page);
       await openTestProject(page, 'far-failure.json');
-      await page.getByRole('button', { name: 'Play' }).tap();
       await showView(page, 'Tools');
+      await page.getByRole('button', { name: 'Play', exact: true }).tap();
       // On a phone the status items sit in the Tools tab, above the tools list.
       const panels = page.getByRole('complementary', { name: 'Tools', exact: true });
       await expect(panels).toContainText('Problem in case');

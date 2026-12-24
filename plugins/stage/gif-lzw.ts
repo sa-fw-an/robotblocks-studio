@@ -2,6 +2,8 @@
 const MAX_CODE_BITS = 12;
 const MAX_TABLE_SIZE = 2 ** MAX_CODE_BITS;
 const BITS_PER_BYTE = 8;
+// A pixel's color index is one byte, so its codes never start wider than this.
+const MAX_MIN_CODE_SIZE = 8;
 
 /** Where the next code starts in the packed data, counted in bits. */
 type CodeReader = { data: Uint8Array; bitPosition: number };
@@ -55,6 +57,7 @@ function learn(decoding: Decoding, run: number[]): void {
 
 /** Unpacks one image's LZW data into a color index per pixel. Pixels a short file leaves out stay 0. */
 export function decodeLzw(data: Uint8Array, minCodeSize: number, pixelCount: number): Uint8Array {
+  if (minCodeSize > MAX_MIN_CODE_SIZE) throw new Error('The GIF file has a wrong code size');
   const clearCode = 2 ** minCodeSize;
   const endCode = clearCode + 1;
   const indices = new Uint8Array(pixelCount);

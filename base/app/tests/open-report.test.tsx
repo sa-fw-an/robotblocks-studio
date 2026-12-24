@@ -17,7 +17,7 @@ const plugins = {
   isInCatalog: (plugin: string) => plugin in PLUGIN_TITLES,
 };
 const NOT_IN_APP_LINE =
-  "1 block isn't available in this app, so it shows as a grey block and a stack stops when it gets to it.";
+  "1 block isn't available in this app. It shows as a grey block, and a stack stops when it gets to it.";
 
 afterEach(cleanup);
 
@@ -80,7 +80,7 @@ test('blocks from a plugin the app does not have are named as not in this app', 
   ];
 
   expect(describeOpenReport(problems, findText, plugins)).toEqual([
-    "2 blocks aren't available in this app, so they show as grey blocks and a stack stops when it gets to one.",
+    "2 blocks aren't available in this app. They show as grey blocks, and a stack stops when it gets to one.",
   ]);
 });
 

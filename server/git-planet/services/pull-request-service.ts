@@ -4,6 +4,7 @@ import type { GitHost } from '../lib/git-host.ts';
 import { getRepoName } from '../lib/get-repo-name.ts';
 import { getRepoJson } from '../lib/repo-file.ts';
 import { inTurn } from '../lib/turns.ts';
+import { countOffers } from './count-offers.ts';
 import { checkOffer } from './offer-limits.ts';
 
 // A fork's metaData.json says where it came from, like https://github.com/org/my-song.
@@ -60,12 +61,14 @@ export async function createPRFromFork({ forkRepo, updatedProjectData, caller }:
   return inTurn(`offers to ${baseRepo}`, async () => {
     checkOffer({ baseRepo, caller, bytes: save.length }, await host.listOpenPulls(baseRepo));
     const newBranch = await makeBranchFromMain(host, baseRepo);
-    try {
-      return await openOffer(host, baseRepo, newBranch, { save, forkRepo });
-    } catch (error) {
-      // With no offer to close, nobody could remove the branch.
-      await host.deleteBranch(baseRepo, newBranch);
-      throw error;
-    }
+    const opened = await openOffer(host, baseRepo, newBranch, { save, forkRepo }).catch(
+      async (error: unknown) => {
+        // With no offer to close, nobody could remove the branch.
+        await host.deleteBranch(baseRepo, newBranch);
+        throw error;
+      },
+    );
+    await countOffers(baseRepo);
+    return opened;
   });
 }
