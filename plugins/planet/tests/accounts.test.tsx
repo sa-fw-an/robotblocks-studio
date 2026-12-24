@@ -65,7 +65,7 @@ test('Track my project asks for an account, shows the recovery code once, then t
   const { planet } = await showPlanet({ shown: 'menu' });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
   const dialog = await screen.findByRole('dialog', { name: 'Sign in to Planet' });
 
