@@ -329,6 +329,11 @@
     gap: 1rem;
     padding: 1rem;
   }
+
+  /* Over the words, a long description must not press the picture flat. */
+  .planet-viewer-body > .planet-picture {
+    max-height: none;
+  }
 }
 
 @media (max-width: 480px) {
