@@ -254,6 +254,7 @@
   "done": {
     "working": "Trabajando…",
     "opened": "Abierto.",
+    "offerOpened": "Sus cambios están abiertos. Guarda este momento para conservarlos.",
     "notOpened": "No se abrió nada.",
     "remixOpened": "Tu remezcla está abierta y seguida. Dice quién hizo la primera.",
     "remixKept": "Tu remezcla está en Mis proyectos.",

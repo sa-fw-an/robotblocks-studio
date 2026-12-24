@@ -61,7 +61,7 @@ test('an offered change can be turned down, and leaves the list', async () => {
 test('an offer from a remix without a name or a maker has plain words, and says only when', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const pr = { ...OFFER.pr, created_at: new Date().toISOString() };
-  const named = { ...OFFER, pr: { ...pr, number: 5, user: { login: 'ana' } } };
+  const named = { ...OFFER, pr: { ...pr, number: 5 }, remixMaker: 'ana' };
   // A server from before remix titles sends none.
   const unnamed = { pr, projectData: SAVE_BASE64 };
   fakeServer({ ...HISTORY, '/openPR': [unnamed, named] });
@@ -73,4 +73,19 @@ test('an offer from a remix without a name or a maker has plain words, and says 
   expect(within(offers).getByText('just now')).toBeDefined();
   expect(within(offers).getByText('From ana, just now')).toBeDefined();
   expect(within(offers).queryByText(/projectData/)).toBeNull();
+});
+
+test('an offer opened in place of my project keeps it mine, so its changes can be saved', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...HISTORY, '/openPR': [OFFER] });
+  const { api, planet } = await showPlanet({ shown: 'mine' });
+
+  const offers = await screen.findByRole('region', { name: 'Changes offered to you' });
+  fireEvent.click(await within(offers).findByRole('button', { name: 'Open' }));
+
+  await vi.waitFor(() => {
+    expect(planet.readShown()).toBe('nothing');
+  });
+  expect(planet.readMemory().mine[0]?.project).toBe('p1');
+  expect(planet.hasUnsavedChanges(api.program.read())).toBe(true);
 });

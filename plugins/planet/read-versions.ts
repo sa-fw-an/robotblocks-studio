@@ -59,7 +59,7 @@ function readOffer(value: unknown): Offer | undefined {
   return {
     number: pr.number,
     title: textOr(fields.remixTitle, ''),
-    maker: textOr(fieldsOf(pr.user)?.login, ''),
+    maker: textOr(fields.remixMaker, ''),
     created: textOr(pr.created_at, ''),
     save: fields.projectData,
   };

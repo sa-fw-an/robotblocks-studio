@@ -3,7 +3,7 @@ import type { MyProject } from '../planet-memory';
 import type { Offer } from '../read-versions';
 import { saveToText, textToSave } from '../save-text';
 import { closeOffer, makeBranch, offerChanges } from '../version-calls';
-import { openSaveFile, withOwned } from './task-parts';
+import { openAndWatch, openSaveFile, trackIfMine, withOwned } from './task-parts';
 import type { TaskParts } from './task-parts';
 
 /** A branch name GitHub takes: letters, numbers, dashes and dots, with no spaces. */
@@ -39,10 +39,18 @@ export function offerName(api: PluginApi, offer: Offer): string {
   return offer.title === '' ? api.text.find('offers.fromRemix') : offer.title;
 }
 
-/** Opens a change someone offered, the way Open a file… does, to look at it. */
-export async function openOfferTask({ api }: TaskParts, offer: Offer) {
-  const problem = await openSaveFile(api, textToSave(offer.save), offerName(api, offer));
-  return problem ?? 'done.opened';
+/** Opens a change someone offered to a project of mine, the way Open a file… does. The open project is then that project
+ * with their changes, not saved yet, so Save this moment takes them. */
+export async function openOfferTask(parts: TaskParts, target: MyProject, offer: Offer) {
+  const { api, planet } = parts;
+  const { problem, isReplaced } = await openAndWatch(api, () =>
+    openSaveFile(api, textToSave(offer.save), offerName(api, offer)),
+  );
+  if (isReplaced) {
+    trackIfMine(parts, target.repoName, target.here);
+    planet.markUnsaved();
+  }
+  return problem ?? 'done.offerOpened';
 }
 
 /** Turns down a change someone offered to a project of mine. */

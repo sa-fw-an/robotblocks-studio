@@ -101,6 +101,7 @@ function SimpleQuestion({ planet, dialog, ask }: OwnProps<'clear' | 'offer'>): R
     <AskDialog
       api={planet.api}
       words={isClear ? 'clearDialog' : 'offerDialog'}
+      isSafe={!isClear}
       fill={fill}
       confirm={() => {
         ask(null);

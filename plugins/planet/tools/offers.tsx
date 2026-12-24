@@ -46,7 +46,7 @@ function OfferRow({ planet, target, offer }: OfferProps): ReactNode {
     words: find('open'),
     look: 'is-small',
     act: () => {
-      planet.openOffer(offer);
+      planet.openOffer(target, offer);
     },
   };
   const close: Action = {

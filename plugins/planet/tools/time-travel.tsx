@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import { isWaiting } from '../planet-memory';
@@ -13,8 +14,8 @@ import type { LoadedMoments } from './use-moments';
 import type { Planet } from './use-planet';
 import { roomLeft } from './version-tasks';
 
-// Drawing a picture runs the project, so only the newest few moments get one.
-const MOST_PICTURES = 6;
+// Drawing a moment's picture runs the project, so a long list shows a few at a time.
+const MOMENTS_AT_A_TIME = 6;
 
 type TravelProps = { planet: Planet; target: MyProject; ask: (dialog: Dialog) => void };
 
@@ -45,38 +46,55 @@ function MomentNotes(props: {
   );
 }
 
-function MomentList({ planet, target, ask }: TravelProps): ReactNode {
-  const loaded = useMoments(planet, target);
-  const find = (key: string) => planet.api.text.find(`travel.${key}`);
-  if (loaded.kind === 'loading')
-    return (
-      <p className="planet-quiet" role="status">
-        {find('loading')}
-      </p>
-    );
-  const { moments } = loaded;
+type PathProps = TravelProps & { moments: readonly Moment[] };
+
+// The moments as a path, newest first, with Show more under a long one.
+function MomentPath({ planet, target, ask, moments }: PathProps): ReactNode {
+  const [most, setMost] = useState(MOMENTS_AT_A_TIME);
   const isOpenHere = target.project === planet.api.program.read().id;
   const here = isOpenHere ? findHere(target.here, moments) : null;
   return (
     <>
-      <MomentNotes planet={planet} target={target} loaded={loaded} />
       <ol className="planet-path">
-        {moments.map((moment, index) => (
+        {moments.slice(0, most).map((moment, index) => (
           <MomentRow
             key={idOf(moment)}
             planet={planet}
             target={target}
             moment={moment}
-            place={{
-              isHere: moment === here,
-              isNewest: index === 0,
-              isOpenHere,
-              hasPicture: index < MOST_PICTURES,
-            }}
+            place={{ isHere: moment === here, isNewest: index === 0, isOpenHere }}
             ask={ask}
           />
         ))}
       </ol>
+      {moments.length > most && (
+        <button
+          type="button"
+          className="planet-button is-small"
+          onClick={() => {
+            setMost(most + MOMENTS_AT_A_TIME);
+          }}
+        >
+          {planet.api.text.find('find.more')}
+        </button>
+      )}
+    </>
+  );
+}
+
+function MomentList(props: TravelProps): ReactNode {
+  const { planet, target } = props;
+  const loaded = useMoments(planet, target);
+  if (loaded.kind === 'loading')
+    return (
+      <p className="planet-quiet" role="status">
+        {planet.api.text.find('travel.loading')}
+      </p>
+    );
+  return (
+    <>
+      <MomentNotes planet={planet} target={target} loaded={loaded} />
+      <MomentPath {...props} moments={loaded.moments} />
     </>
   );
 }

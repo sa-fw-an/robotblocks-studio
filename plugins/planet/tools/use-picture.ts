@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { Project } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
 import { fetchThumbnail } from '../explore-calls';
 import type { MyProject } from '../planet-memory';
@@ -33,6 +34,13 @@ async function fetchProjectPicture(parts: TaskParts, repoName: string): Promise<
   return answer.isOk ? URL.createObjectURL(answer.value) : null;
 }
 
+// The blocks stand in for a stage with nothing drawn. As an image, a project's own words in them run nothing.
+function drawBlocks({ api }: TaskParts, project: Project): string | null {
+  if (project.stacks.length === 0) return null;
+  const svg = api.files.blocksPicture(project);
+  return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+}
+
 // A version has no picture of its own on Planet, so it is drawn here from its save, like Share's picture.
 async function drawVersionPicture(
   parts: TaskParts,
@@ -43,7 +51,9 @@ async function drawVersionPicture(
   const saveFile = save.isOk ? textToSave(save.value) : undefined;
   if (saveFile === undefined) return null;
   const read = await parts.api.files.readFile(saveFile);
-  return 'project' in read ? makeThumbnail(parts.api, read.project) : null;
+  if (!('project' in read)) return null;
+  const picture = await makeThumbnail(parts.api, read.project);
+  return picture ?? drawBlocks(parts, read.project);
 }
 
 /** What `make` gives, made again only when `name` changes: undefined while it is made, null when it fails. */
