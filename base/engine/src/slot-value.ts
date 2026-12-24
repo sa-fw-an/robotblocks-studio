@@ -6,7 +6,15 @@ import {
   isList,
   readFraction,
 } from '@rbs/plugin-api';
-import type { Fraction, ProjectSlotValue, SlotDefinition, SlotRules, Value } from '@rbs/plugin-api';
+import type {
+  AnySlotValues,
+  BlockDefinition,
+  Fraction,
+  ProjectSlotValue,
+  SlotDefinition,
+  SlotRules,
+  Value,
+} from '@rbs/plugin-api';
 import { BlockFailure } from './block-failure';
 import type { EngineFailureCode } from './block-failure';
 
@@ -109,4 +117,21 @@ export function checkPluggedValue(slot: SlotDefinition, value: Value): Value {
     if (findBrokenRule(slot.rules, fixed) === undefined) return fixed;
   }
   throw new BlockFailure(broken, { value: converted });
+}
+
+// A saved value outside its slot's rules, like one typed as code, still runs. When the block then crashes, that value
+// is the reason to show.
+export function explainCrash(
+  definition: BlockDefinition,
+  values: AnySlotValues,
+  error: unknown,
+): unknown {
+  if (error instanceof BlockFailure) return error;
+  for (const [name, slot] of Object.entries(definition.slots ?? {})) {
+    const value = values[name];
+    if (slot.rules === undefined || value === undefined || isList(value)) continue;
+    const broken = findBrokenRule(slot.rules, value);
+    if (broken !== undefined) return new BlockFailure(broken, { value });
+  }
+  return error;
 }
