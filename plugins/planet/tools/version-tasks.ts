@@ -121,12 +121,16 @@ async function restore(
   const saveFile = textToSave(save.value);
   if (saveFile === undefined) return 'problems.notOurs';
   const problem = await restorer.restore(saveFile);
+  if (problem === 'otherOpen') return OTHER_OPEN;
   return problem === undefined ? undefined : 'problems.badVersion';
 }
 
 /** Go back to this version: puts a moment in place of the open project, and notes the project is there. */
 export async function goBackTask(parts: TaskParts, target: MyProject, moment: Moment) {
-  const before = { project: parts.api.program.read(), here: target.here };
+  const project = parts.api.program.read();
+  // A moment saved just before this one is where the project is now.
+  const from = findIfOpen(parts.planet.readMemory(), target, project.id) ?? target;
+  const before = { project, here: from.here };
   const problem = await restore(parts, target, moment);
   if (problem !== undefined) return problem;
   const open = parts.api.program.read();

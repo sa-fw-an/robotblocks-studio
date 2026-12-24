@@ -10,8 +10,11 @@ import { idOf } from './moments';
 import type { TaskParts } from './task-parts';
 import { saveOf } from './version-tasks';
 
-// Each picture is made once and kept for the page's life, by its name, so scrolling back never asks again. One that
-// failed is made again the next time it shows.
+// A look holds a whole project, so only the ones seen last are kept.
+const MOST_LOOKS = 60;
+
+// Each picture is made once and kept by its name, so scrolling back never asks again. One that failed is made again
+// the next time it shows.
 function keep<Value>(
   store: Map<string, Promise<Value | null>>,
   name: string,
@@ -26,6 +29,17 @@ function keep<Value>(
     if (picture === null) forget();
   }, forget);
   return made;
+}
+
+function keepLook(
+  looks: Map<string, Promise<MomentLook | null>>,
+  name: string,
+  make: () => Promise<MomentLook | null>,
+): Promise<MomentLook | null> {
+  const look = keep(looks, name, make);
+  const oldest = looks.keys().next();
+  if (looks.size > MOST_LOOKS && oldest.done !== true) looks.delete(oldest.value);
+  return look;
 }
 
 // The page may only show pictures from itself, so the server's picture is shown from a blob: address.
@@ -94,7 +108,7 @@ export function useMomentLook(
   const name = `${target.repoName}:${idOf(moment)}`;
   const make = () =>
     isSeen
-      ? keep(parts.planet.momentLooks, name, () => drawMoment(parts, target, moment))
+      ? keepLook(parts.planet.momentLooks, name, () => drawMoment(parts, target, moment))
       : Promise.resolve(undefined);
   return usePromised(make, `${name}:${String(isSeen)}`);
 }
