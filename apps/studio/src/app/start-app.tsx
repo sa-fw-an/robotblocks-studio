@@ -27,7 +27,13 @@ import {
 } from '@rbs/app/storage';
 import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
-import { choosePlugins, keepPluginsOff, listReplaceKeepers, turnPluginsOn } from '@rbs/kernel';
+import {
+  choosePlugins,
+  findNeedsThatAreOff,
+  keepPluginsOff,
+  listReplaceKeepers,
+  turnPluginsOn,
+} from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
 import type { PlainValue } from '@rbs/plugin-api';
 import { catalog } from '../catalog';
@@ -268,7 +274,10 @@ function firstChoice(
   const choice = readPresetChoice(storedValues);
   const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(storedValues));
   const changes = keepPluginsOff(CATALOG_INFOS, preset, choice.changes);
-  return { preset, changes: turnPluginsOn(preset, changes, linkPlugins) };
+  // What they need comes back on too, or a need turned off would turn them off again at the next start.
+  const on = choosePlugins(preset, changes);
+  const needs = linkPlugins.flatMap((plugin) => findNeedsThatAreOff(CATALOG_INFOS, on, plugin));
+  return { preset, changes: turnPluginsOn(preset, changes, [...linkPlugins, ...needs]) };
 }
 
 /** Reads the chosen preset, starts the base with its plugins, opens storage and the last project, then draws the app. */
