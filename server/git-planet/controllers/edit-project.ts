@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { getDb } from '../lib/db.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
+import { saveOnce } from '../services/save-once.ts';
 import { updateProjectDataFile } from '../services/update-repo.ts';
 
 /** PUT /edit, for the owner: commits a new `projectData` with `commitMessage`, and answers the new version's sha. */
@@ -17,7 +18,11 @@ export async function handleEditProject(
     return;
   }
   try {
-    const sha = await updateProjectDataFile(repoName, projectData, commitMessage);
+    const sendId = textField(req.body, 'sendId');
+    const sendKey = sendId === undefined ? undefined : `edit:${repoName}:${sendId}`;
+    const sha = await saveOnce(sendKey, () =>
+      updateProjectDataFile(repoName, projectData, commitMessage),
+    );
     getDb()
       .prepare('UPDATE projects SET updatedAt = ? WHERE repoName = ?')
       .run(new Date().toISOString(), repoName);

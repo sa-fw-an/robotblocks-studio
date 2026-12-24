@@ -23,16 +23,15 @@ const OTHER_OPEN = 'problems.otherOpen';
 async function saveLater(
   parts: TaskParts,
   target: MyProject,
-  { project, message, save }: { project: Project; message: string; save: string },
+  { project, ...moment }: { project: Project; id: string; message: string; save: string },
 ) {
   const drafts = await parts.planet.openDrafts();
-  const id = crypto.randomUUID();
   const created = new Date().toISOString();
-  const draft = { kind: 'version' as const, id, repoName: target.repoName, created, message, save };
+  const draft = { ...moment, kind: 'version' as const, repoName: target.repoName, created };
   const isKept = await drafts.add(draft);
   if (!isKept) return 'problems.tooManyWaiting';
   parts.planet.remember((memory) =>
-    changeMine(memory, target.repoName, (mine) => ({ ...mine, here: id })),
+    changeMine(memory, target.repoName, (mine) => ({ ...mine, here: moment.id })),
   );
   parts.planet.markSaved(project);
   return 'done.momentWaiting';
@@ -52,7 +51,9 @@ export async function saveMomentTask(parts: TaskParts, message: string, asked: M
   const save = saveToText(await parts.api.files.saveFile());
   const target = findIfOpen(parts.planet.readMemory(), asked, project.id);
   if (target === undefined) return OTHER_OPEN;
-  const moment = { project, message: message.trim(), save };
+  // Kept for a second try when no answer comes, so Planet never saves the moment twice.
+  const id = crypto.randomUUID();
+  const moment = { project, id, message: message.trim(), save };
   const later = () => saveLater(parts, target, moment);
   if (isWaiting(target) || !navigator.onLine) return later();
   return withOwned(parts, target, async (owned) => {

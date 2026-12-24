@@ -26,13 +26,15 @@ function readSha(value: unknown): string | null {
   return typeof sha === 'string' && sha !== '' ? sha : null;
 }
 
-/** Makes a repo for a project, its first version, hidden from others. Gives back the repo's name. */
+/** Makes a repo for a project, its first version, hidden from others. Gives back the repo's name. Sent again with the
+ * same `sendId` after a lost answer, it is made only once. */
 export async function makeProject(
   server: ServerCheckService,
-  project: NewProject,
+  { project, sendId }: { project: NewProject; sendId: string },
   token: string,
 ): Promise<Answer<string>> {
   const body = {
+    sendId,
     repoName: project.repoName,
     projectName: project.title,
     description: project.description,
@@ -88,13 +90,15 @@ export async function hideProject(
   return checked(answer, done);
 }
 
-/** Save this moment: a new version of a project of mine, a commit with the message given. */
+/** Save this moment: a new version of a project of mine, a commit with the message given. The
+ * same moment sent again after a lost answer is saved only once. */
 export async function saveVersion(
   server: ServerCheckService,
   { repoName, token }: Owned,
-  moment: { save: string; message: string },
+  moment: { id: string; save: string; message: string },
 ): Promise<Answer<string | null>> {
   const body = {
+    sendId: moment.id,
     repoName,
     projectData: moment.save,
     commitMessage: moment.message,

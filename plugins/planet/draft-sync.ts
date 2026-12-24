@@ -29,7 +29,11 @@ const NOT_MINE = 'notMine';
 async function sendMake(parts: SignedInParts, draft: Extract<Draft, { kind: 'make' }>) {
   const { username, token } = parts.session;
   if (draft.username !== undefined && draft.username !== username) return NOT_MINE;
-  const answer = await makeProject(parts.server, draft.project, token);
+  const answer = await makeProject(
+    parts.server,
+    { project: draft.project, sendId: draft.id },
+    token,
+  );
   if (!answer.isOk) return answer.problem;
   const repoName = answer.value;
   await parts.drafts.rename(draft.repoName, repoName);

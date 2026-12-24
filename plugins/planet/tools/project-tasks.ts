@@ -45,8 +45,11 @@ async function newProjectOf(parts: TaskParts, form: ProjectForm): Promise<NewPro
 }
 
 // Offline, the project waits under a waiting name, and is made on Planet when the browser is back online.
-async function trackLater(parts: TaskParts, tracks: Project, project: NewProject) {
-  const id = crypto.randomUUID();
+async function trackLater(
+  parts: TaskParts,
+  tracks: Project,
+  { project, sendId: id }: { project: NewProject; sendId: string },
+) {
   const repoName = `waiting-${id}`;
   const drafts = await parts.planet.openDrafts();
   const created = new Date().toISOString();
@@ -65,10 +68,12 @@ export async function trackTask(parts: TaskParts, form: ProjectForm) {
   if (parts.api.program.read().title === '') await parts.api.actions.rename(form.title.trim());
   const tracks = parts.api.program.read();
   const project = await newProjectOf(parts, form);
-  if (!navigator.onLine) return trackLater(parts, tracks, project);
+  // Kept for a second try when no answer comes, so Planet never makes the project twice.
+  const toSend = { project, sendId: crypto.randomUUID() };
+  if (!navigator.onLine) return trackLater(parts, tracks, toSend);
   return withSession(parts, async ({ username, token }) => {
-    const answer = await makeProject(parts.server, project, token);
-    if (!answer.isOk && answer.problem === NO_ANSWER) return trackLater(parts, tracks, project);
+    const answer = await makeProject(parts.server, toSend, token);
+    if (!answer.isOk && answer.problem === NO_ANSWER) return trackLater(parts, tracks, toSend);
     if (!answer.isOk) return answer.problem;
     const made = { repoName: answer.value, title: project.title, account: username };
     parts.planet.remember((memory) => addMine(memory, newMine(made, tracks.id)));
