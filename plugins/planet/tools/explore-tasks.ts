@@ -75,7 +75,7 @@ function saveDownload(zip: Blob, fileName: string): void {
   URL.revokeObjectURL(address);
 }
 
-/** Downloads a project's repo as a zip file, with every saved version in it. */
+/** Downloads a project's repo as a zip file. */
 export async function downloadTask({ server, planet }: TaskParts, project: NamedProject) {
   const answer = await fetchZip(server, project.repoName, readToken(planet));
   if (!answer.isOk) return answer.problem;

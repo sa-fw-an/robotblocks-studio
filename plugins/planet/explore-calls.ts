@@ -87,6 +87,8 @@ export async function fetchThumbnail(
   const answer = await fetchPlanet(server, {
     path: `/thumbnail/${encodeURIComponent(repoName)}`,
     token,
+    // Asked again each time, since a project shared again may have a new picture.
+    cache: 'no-cache',
   });
   if (!answer.isOk) return answer;
   const picture = await answer.value.blob();
@@ -95,7 +97,7 @@ export async function fetchThumbnail(
   return { isOk: true, value: picture };
 }
 
-/** A project's repo as a zip file, with every saved version in it. */
+/** A project's repo as a zip file. */
 export async function fetchZip(
   server: ServerCheckService,
   repoName: string,

@@ -46,6 +46,7 @@ export type PlanetCall = {
   method?: 'GET' | 'POST' | 'PUT';
   body?: object;
   token?: string;
+  cache?: RequestCache;
 };
 
 /** The text key for a task that needs the person to sign in first, or again. */
@@ -84,13 +85,14 @@ async function findPlanetAddress(server: ServerCheckService): Promise<Answer<str
   return { isOk: false, problem: OFF_PROBLEMS[check.reason] };
 }
 
-function optionsFor({ method = 'GET', body, token }: PlanetCall): RequestInit {
+function optionsFor({ method = 'GET', body, token, cache }: PlanetCall): RequestInit {
   const headers = {
     ...(token === undefined ? {} : { authorization: `Bearer ${token}` }),
     ...(body === undefined ? {} : { 'content-type': 'application/json' }),
   };
   const signal = AbortSignal.timeout(ANSWER_WAIT_MS);
-  return { method, signal, headers, body: body === undefined ? undefined : JSON.stringify(body) };
+  const text = body === undefined ? undefined : JSON.stringify(body);
+  return { method, signal, headers, body: text, cache };
 }
 
 async function readCode(response: Response): Promise<string> {
