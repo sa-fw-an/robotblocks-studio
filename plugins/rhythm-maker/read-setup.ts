@@ -5,7 +5,7 @@ import type { Ruler, RulerCell } from './rulers';
 // An empty Rhythm Maker block starts with a snare drum ruler and a kick drum ruler, each one whole note long.
 const DEFAULT_DRUMS = ['drums.snare', 'drums.kick'];
 const WHOLE_NOTE = makeFraction(1, 1);
-// A repeat inside a repeat could make a million pieces and freeze the page, so a ruler gets at most this many from repeats.
+// A repeat inside a repeat could make a million pieces and freeze the page, so a ruler gets at most this many.
 const MOST_REPEATED_PIECES = 256;
 
 // A slot holds plain data or a plugged block. Plugged blocks are skipped: working them out needs a run.
@@ -26,7 +26,8 @@ function pieceCount(block: ProjectBlock, slot: 'count' | 'times'): number {
 function rhythmCells(block: ProjectBlock): RulerCell[] {
   const value = readNoteValue(block.slots?.value);
   if (value === undefined) return [];
-  return Array.from({ length: pieceCount(block, 'count') }, () => ({ value, isRest: false }));
+  const count = Math.min(pieceCount(block, 'count'), MOST_REPEATED_PIECES);
+  return Array.from({ length: count }, () => ({ value, isRest: false }));
 }
 
 // Each rhythm block in a set-drum's mouth adds its count of pieces. A repeat adds its mouth's pieces `times` times.

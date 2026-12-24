@@ -6,6 +6,8 @@ const ARC_STEP_DEGREES = 5;
 // A bezier gets more steps the more it bends, so a big curve stays smooth and a small one stays light.
 const FEWEST_BEZIER_STEPS = 12;
 const BEZIER_STEPS_PER_ROOT_BEND = 3;
+// The most moves in one arc or curve, so a huge angle or place from a file can't freeze the page.
+const MOST_STEPS = 10_000;
 
 function toRadians(degrees: number): number {
   return (degrees * Math.PI) / 180;
@@ -30,7 +32,8 @@ export function arcMoves(heading: number, angle: number, radius: number): Move[]
   const start = toRadians(heading);
   // The circle's centre, from the turtle: off to its right for a right turn, to its left for a left turn.
   const centre = { x: side * radius * Math.cos(start), y: -side * radius * Math.sin(start) };
-  const stepCount = Math.max(1, Math.ceil(Math.abs(angle) / ARC_STEP_DEGREES));
+  const wantedSteps = Math.max(1, Math.ceil(Math.abs(angle) / ARC_STEP_DEGREES));
+  const stepCount = Math.min(wantedSteps, MOST_STEPS);
   const points: StagePoint[] = [];
   for (let index = 1; index <= stepCount; index++) {
     const turned = start + toRadians((angle * index) / stepCount);
@@ -67,7 +70,8 @@ function bezierStepCount(curve: Bezier): number {
   const throughControls =
     distance(start, control1) + distance(control1, control2) + distance(control2, end);
   const bend = throughControls - distance(start, end);
-  return Math.max(FEWEST_BEZIER_STEPS, Math.ceil(Math.sqrt(bend) * BEZIER_STEPS_PER_ROOT_BEND));
+  const wantedSteps = Math.ceil(Math.sqrt(bend) * BEZIER_STEPS_PER_ROOT_BEND);
+  return Math.min(Math.max(FEWEST_BEZIER_STEPS, wantedSteps), MOST_STEPS);
 }
 
 /** The moves along a bezier curve from `start` to `end`, pulled towards the two control points. */

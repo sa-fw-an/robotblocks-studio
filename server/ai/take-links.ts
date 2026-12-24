@@ -1,10 +1,11 @@
 import type { LearnLink } from './learn-links.ts';
 
-const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+// Each count has a most, so an answer of 40,000 brackets or dots can't keep the server busy for seconds.
+const MARKDOWN_LINK = /\[([^[\]]{1,1000})\]\(([^)\s]{1,2000})\)/g;
 // An address as people and models write it: with http or www, a name with a usual ending like example.com,
 // or any name with a path, like example.zone/page. Code like mouse.forward(100) is none of these.
 const BARE_ADDRESS =
-  /(?:https?:\/\/|www\.)[^\s)\]"]+|(?<![\p{L}\p{N}_])(?:[\p{L}\p{N}_-]+\.)+(?:(?:app|biz|cn|co|com|dev|edu|gg|gov|info|io|link|ly|me|net|online|org|ru|shop|site|tk|top|tv|uk|xyz)(?![\p{L}\p{N}_(])[^\s)\]"]*|[a-z]{2,}\/[^\s)\]"]+)/giu;
+  /(?:https?:\/\/|www\.)[^\s)\]"]+|(?<![\p{L}\p{N}_])(?:[\p{L}\p{N}_-]{1,63}\.){1,10}(?:(?:app|biz|cn|co|com|dev|edu|gg|gov|info|io|link|ly|me|net|online|org|ru|shop|site|tk|top|tv|uk|xyz)(?![\p{L}\p{N}_(])[^\s)\]"]*|[a-z]{2,}\/[^\s)\]"]+)/giu;
 // A full stop or comma after an address ends the sentence, not the address.
 const SENTENCE_END = /[.,;:!?]+$/;
 

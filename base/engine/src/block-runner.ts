@@ -250,6 +250,7 @@ function* runMouth(
 ): MayPause<Signal | undefined> {
   // Mouths count too, so `forever` with an empty mouth still gets the tiny wait.
   yield* passLoopGuard(run);
+  run.state.mouthsAllowed -= 1;
   const first = run.state.readProject().blocks[holder]?.inside?.[mouth];
   const eachTimes = options.eachTimes ?? 1;
   if (options.reverse !== true) return yield* runBlocks(run, first, eachTimes);
