@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' no se puede usar como nombre de variable. Elige otro.",
-    "noVariable": "No hay ninguna variable llamada '{name}'.",
+    "noVariable": "No hay ninguna variable llamada '{name}'. Ponle un valor primero o revisa el nombre.",
     "variableNotNumber": "La variable '{name}' necesita tener un número para poder cambiarla.",
-    "noAction": "No hay ninguna acción llamada '{name}'.",
-    "twoActions": "Hay dos acciones llamadas '{name}'.",
-    "noReturnValue": "La acción '{name}' no devolvió ningún valor.",
+    "noAction": "No hay ninguna acción llamada '{name}'. Revisa el nombre o crea un bloque acción con él.",
+    "twoActions": "Hay dos acciones llamadas '{name}'. Cambia el nombre de una.",
+    "noReturnValue": "La acción '{name}' no devolvió ningún valor. Añádele un bloque devolver.",
     "notInAction": "Esto solo funciona dentro de una acción.",
     "notInSwitch": "Esto solo funciona dentro de un según.",
-    "noInput": "Esta acción no recibió la entrada número {number}.",
+    "noInput": "Esta acción no recibió la entrada número {number}. Añádela al bloque que ejecuta la acción.",
     "divideByZero": "No se puede dividir entre cero.",
-    "noAnswer": "No hay respuesta para eso.",
+    "noAnswer": "Esto no tiene respuesta, o es demasiado grande. Prueba con otros números.",
     "negativeSquareRoot": "No se puede sacar la raíz cuadrada de {value}, porque es menor que cero.",
     "notFromMinusOneToOne": "Esto necesita un número entre −1 y 1, pero es {value}.",
     "emptyRange": "«Desde bajo» y «desde alto» tienen que ser números distintos.",
@@ -425,7 +425,7 @@
   "text": {
     "label": "texto",
     "slots": { "value": "texto" },
-    "help": "Las palabras mismas.",
+    "help": "Palabras para conectar a otro bloque, como imprimir.",
     "searchWords": "palabra, cadena, letras"
   },
   "wait": {

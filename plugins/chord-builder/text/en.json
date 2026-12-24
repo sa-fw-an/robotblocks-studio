@@ -1,6 +1,6 @@
 {
   "title": "Chord builder",
-  "description": "Place chords by Roman numeral on the beats of a few bars in a major, minor or modal key, like D dorian, hear the progression, and keep it as blocks.",
+  "description": "Place Roman numeral chords on the beats, hear the progression, and keep it as blocks. Works in major, minor and modal keys, like D dorian.",
   "templates": {
     "chord-builder": "chord builder"
   },
@@ -9,7 +9,7 @@
     "slots": {
       "bars": "bars"
     },
-    "help": "Click to open the Chord builder, with this many bars, of 4 beats unless you pick 2, 3 or 6. A set key block inside picks the key it starts in.",
+    "help": "Click to open the Chord builder with this many bars. Each bar has 4 beats, unless you pick 2, 3 or 6. A set key block inside picks the key it starts in.",
     "searchWords": "harmony, chords"
   },
   "play": "Play",
@@ -178,7 +178,7 @@
     "makeChords": "Make chord blocks",
     "changeKey": "Change the key"
   },
-  "toolDescription": "Stack notes into chords",
+  "toolDescription": "Build a chord progression",
   "more": "More actions",
   "status": "{key}: {placed} of {beats} beats hold a chord",
   "playingStatus": "Playing bar {bar}, beat {beat}",

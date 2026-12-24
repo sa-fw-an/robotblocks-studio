@@ -31,6 +31,6 @@
   "toolDescription": "Build a scale step by step",
   "more": "More actions",
   "stop": "Stop",
-  "status": "Stairs: {count}. Click a stair to add one {ratio} higher.",
+  "status": "Stairs: {count}. Click a stair to add one at {ratio} times its frequency.",
   "made": "Made the pitch staircase action. Undo takes it back."
 }

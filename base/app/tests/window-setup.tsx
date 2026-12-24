@@ -237,6 +237,7 @@ export async function showWindow(options: WindowOptions = {}) {
     kernel: parts.kernel,
     program: parts.program,
     project: parts.project,
+    run: parts.run,
     userSettings: parts.userSettings,
     projectStorage: parts.projectStorage,
     actions: () => {

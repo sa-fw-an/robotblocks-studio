@@ -177,7 +177,6 @@
     "makeChords": "做成和弦積木",
     "changeKey": "更改調"
   },
-  "toolDescription": "把音符疊成和弦",
   "more": "更多動作",
   "status": "{key}：{beats} 拍中有 {placed} 拍放了和弦",
   "playingStatus": "正在播放第 {bar} 小節，第 {beat} 拍",

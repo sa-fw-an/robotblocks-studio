@@ -19,3 +19,7 @@ test('an interval past a thirteenth is named within an octave plus the octaves',
   expect(intervalInWords(14, 23)).toBe('Diminished octave, plus one octave');
   expect(intervalInWords(21, 35)).toBe('Diminished octave, plus two octaves');
 });
+
+test('an interval too big to count down an octave at a time still gets a name', () => {
+  expect(intervalInWords(0, 1e17 + 16)).toContain('plus');
+});

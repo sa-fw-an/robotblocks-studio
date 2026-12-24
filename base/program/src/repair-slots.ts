@@ -14,7 +14,8 @@ import type { DefinitionFinder } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
 function fitsSlot(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boolean): boolean {
-  if (slot.many === undefined) return fitsSlotValue(slot, value, canBeEmpty);
+  // Some slot types take anything, but only a growing slot holds a list.
+  if (slot.many === undefined) return !isList(value) && fitsSlotValue(slot, value, canBeEmpty);
   return isList(value) && value.every((item) => fitsSlotValue(slot, item, canBeEmpty));
 }
 

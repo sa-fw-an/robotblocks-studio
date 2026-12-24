@@ -116,6 +116,8 @@ type LateParts = {
   program?: Program;
   programSetup?: ProgramSetup;
   engine?: Engine;
+  // The newest engine's time. It stays through a rebuild, since the old stage still paints until the new one shows.
+  time?: Engine['time'];
   providedClock?: Clock;
   findText?: (fullKey: string) => string;
   runner?: Runner;
@@ -251,8 +253,8 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
 
 function makeForwardingTime(late: LateParts): BaseParts['time'] {
   return {
-    now: () => joined(late.engine).time.now(),
-    toClockTime: (runTime) => joined(late.engine).time.toClockTime(runTime),
+    now: () => joined(late.time).now(),
+    toClockTime: (runTime) => joined(late.time).toClockTime(runTime),
     // The sound plugin hands over its clock in start, so it is kept until the Engine exists.
     provideClock: (clock) => {
       late.providedClock = clock;
@@ -311,7 +313,7 @@ function joinEngine(layers: Layers): Base {
     clock: setup.clock,
     timer: setup.timer,
   });
-  late.engine = engine;
+  Object.assign(late, { engine, time: engine.time });
   if (late.providedClock !== undefined) engine.time.provideClock(late.providedClock);
   return {
     kernel,

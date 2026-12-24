@@ -19,7 +19,7 @@
       "type": "type",
       "partials": "partials"
     },
-    "help": "Inside a timbre block: the instrument is a simple synth of this wave and its first partials.",
+    "help": "Inside a timbre block: the instrument is a simple synth with this wave. Partials is how many of its harmonics sound; 0 plays the whole wave.",
     "options": {
       "sine": "sine",
       "square": "square",

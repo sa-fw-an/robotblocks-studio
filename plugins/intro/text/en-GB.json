@@ -6,13 +6,13 @@
     "first": "RobotBlocks",
     "second": "Studio"
   },
-  "tagline": "Snap. Play. Make.",
+  "tagline": "Make music and drawings with blocks",
   "captions": {
     "quiet": "Once, the world was quiet.",
     "firstBlock": "Then someone snapped the first block.",
     "townWakes": "Each block made a sound, and the town woke up.",
     "turtleDraws": "The turtle woke up and began to draw.",
-    "yourTurn": "Now it is your turn."
+    "yourTurn": "Now it's your turn."
   },
   "blocks": {
     "start": "start",

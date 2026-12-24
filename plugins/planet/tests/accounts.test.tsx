@@ -65,7 +65,7 @@ test('Track my project asks for an account, shows the recovery code once, then t
   const { planet } = await showPlanet({ shown: 'menu' });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
   const dialog = await screen.findByRole('dialog', { name: 'Sign in to Planet' });
 
@@ -78,7 +78,7 @@ test('Track my project asks for an account, shows the recovery code once, then t
   expect(within(code).getByLabelText<HTMLInputElement>('Recovery code').value).toBe('AAAA-BBBB');
   expect(JSON.stringify(storedMemory())).not.toContain('AAAA-BBBB');
   expect(calls.some((call) => call.path === '/create')).toBe(false);
-  press(code, 'I kept it');
+  press(code, 'I saved it');
 
   await vi.waitFor(() => {
     expect(planet.readMemory().mine[0]).toMatchObject({ title: 'Song', account: 'ana' });
@@ -208,7 +208,7 @@ test('changing the password keeps the new session', async () => {
   await showPlanet();
   press(await openAccount(), 'Change password');
   const dialog = screen.getByRole('dialog', { name: 'Change password' });
-  type(dialog, 'Password now', 'the old password');
+  type(dialog, 'Current password', 'the old password');
   type(dialog, 'New password', PASSWORD);
   submit(dialog);
 

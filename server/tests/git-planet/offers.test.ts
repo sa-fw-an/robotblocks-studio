@@ -1,10 +1,11 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
+import { getDb } from '../../git-planet/lib/db.ts';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { httpError } from '../../git-planet/lib/http-error.ts';
 import { fieldOf } from '../../json.ts';
-import { useTemporaryLocalGithub } from './local-folder.ts';
+import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { startPlanet } from './planet-server.ts';
 import { signedInAs } from './test-accounts.ts';
 
@@ -55,9 +56,65 @@ async function startWithRemix(repoName: string) {
 }
 
 async function readOffers(address: string, repoName: string): Promise<unknown[]> {
-  const list: unknown = await (await fetch(`${address}/openPR?repo=${repoName}`)).json();
+  const response = await fetch(`${address}/openPR?repo=${repoName}`, {
+    headers: signedInAs('ana'),
+  });
+  const list: unknown = await response.json();
   return Array.isArray(list) ? Array.from<unknown>(list) : [];
 }
+
+test('only the owner of a project reads what was offered to it, even when it is shared', async () => {
+  const { address, offer } = await startWithRemix('liked-song');
+  shareOnPlanet('liked-song');
+  await offer('dHdv');
+  const read = async (headers: Record<string, string>) =>
+    (await fetch(`${address}/openPR?repo=liked-song`, { headers })).status;
+
+  expect(await read({})).toBe(401);
+  expect(await read(signedInAs('ben'))).toBe(403);
+  expect(await readOffers(address, 'liked-song')).toHaveLength(1);
+});
+
+test('a stranger cannot read an offer by guessing its branch or the start of its sha', async () => {
+  const { address, offer } = await startWithRemix('open-song');
+  shareOnPlanet('open-song');
+  await offer('dHdv');
+  const branches = await githubLocal.listOpenPulls('open-song');
+  const branch = String(branches[0]?.head.ref);
+  const sha = await githubLocal.getBranchSha('open-song', branch);
+  const read = async (version: string) =>
+    (await fetch(`${address}/getProjectDataAtCommit?repoName=open-song&sha=${version}`)).status;
+
+  expect(await read('main')).toBe(200);
+  expect(await read(branch)).toBe(404);
+  expect(await read(sha.slice(0, 4))).toBe(404);
+});
+
+test('the list of my projects says how many offers wait, until they are turned down', async () => {
+  const { address, mine, offer } = await startWithRemix('wanted-song');
+  const listMine = async () => {
+    const response = await fetch(`${address}/mine`, { headers: signedInAs('ana') });
+    return JSON.stringify(await response.json());
+  };
+  const row = (offers: number) => `"remixedFrom":"","offers":${String(offers)}`;
+
+  expect(await listMine()).toContain(row(0));
+  await offer('dHdv');
+  expect(await listMine()).toContain(row(1));
+  await post(address, '/closePR', { ...mine, number: 1 });
+  expect(await listMine()).toContain(row(0));
+});
+
+test('offers from before they were counted are counted once their owner looks at them', async () => {
+  const { address, offer } = await startWithRemix('older-song');
+  await offer('dHdv');
+  getDb().prepare("DELETE FROM open_offers WHERE repoName = 'older-song'").run();
+
+  await readOffers(address, 'older-song');
+
+  const row = getDb().prepare("SELECT offers FROM open_offers WHERE repoName = 'older-song'").get();
+  expect(row).toEqual({ offers: 1 });
+});
 
 test('one caller cannot take up all the offers a project keeps', async () => {
   const { offer } = await startWithRemix('popular-song');
@@ -183,11 +240,13 @@ test('only two copies with every version are made at once, and the rest are told
   expect(statuses.sort()).toEqual([200, 200, 503, 503, 503]);
 });
 
-test('an offer says the title its remix was given, and none while it has only its first name', async () => {
+test('an offer says who made it and the title its remix was given, and none while it has only its first name', async () => {
   const { address, mine, remix, offer } = await startWithRemix('titled-song');
   await offer('dHdv');
 
-  expect(await readOffers(address, mine.repoName)).toMatchObject([{ remixTitle: '' }]);
+  expect(await readOffers(address, mine.repoName)).toMatchObject([
+    { remixTitle: '', remixMaker: 'ana' },
+  ]);
   await post(address, '/publish', { ...remix, projectName: 'Louder' });
 
   expect(await readOffers(address, mine.repoName)).toMatchObject([{ remixTitle: 'Louder' }]);

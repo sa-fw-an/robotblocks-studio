@@ -34,7 +34,7 @@ export function forkNamesOf(sourceRepo: string) {
   };
 }
 
-// Hidden (visible = 0) until its owner publishes it.
+// Hidden (visible = 0) until its owner publishes it. It has a picture when the project it copies has one.
 function insertForkRow(fork: ForkRow): void {
   const now = new Date().toISOString();
   getDb()
@@ -42,7 +42,8 @@ function insertForkRow(fork: ForkRow): void {
       `INSERT OR IGNORE INTO projects
         (repoName, projectName, description, theme, creatorName, createdAt, updatedAt,
          likes, downloads, hasThumbnail, visible)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, 0, 0)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0,
+         COALESCE((SELECT hasThumbnail FROM projects WHERE repoName = ?), 0), 0)`,
     )
     .run(
       fork.repoName,
@@ -52,6 +53,7 @@ function insertForkRow(fork: ForkRow): void {
       fork.account.username,
       now,
       now,
+      fork.remixedFrom,
     );
 }
 

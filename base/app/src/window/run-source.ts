@@ -1,5 +1,6 @@
 import type { Engine } from '@rbs/engine';
 import type { Kernel } from '@rbs/kernel';
+import { isPlainObject } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
@@ -25,13 +26,17 @@ export type RunSource = {
   subscribe: (listener: () => void) => () => void;
   /** Plays with a new seed, or the project's fixed `app.seed`. Gives false, and plays nothing, if no stack starts on Play. Does nothing while an export works. */
   play: () => Promise<boolean>;
+  /** Calls `listener` each time `play` starts the project, before its blocks run. Gives back a function that stops listening. */
+  listenForPlay: (listener: () => void) => () => void;
+  /** Calls `listener` with each block that fails in a run. Gives back a function that stops listening. */
+  listenForFailedBlocks: (listener: (block: BlockId) => void) => () => void;
   /** Whether the project has a stack that starts on Play. */
   hasPlayStack: () => boolean;
   /** Plays a throwaway program, as a tool's own Play does, pausing at the `pauseAt` blocks. Gives false, and plays nothing, if no stack in it starts on Play. */
   playProgram: (program: ProgramApi, options?: PlayProjectOptions) => Promise<boolean>;
   /** Step starts a run when stopped, so it picks a seed as Play does. */
   step: () => Promise<void>;
-  /** Runs one stack, as a tap on it does. When stopped it starts a run, so it picks a seed as Play does. */
+  /** Runs one stack, as a tap on it does. When stopped it starts a run, so it picks a seed as Play does. A loose value block runs nothing. */
   runStack: (top: BlockId) => Promise<void>;
   /** Stops the run, then keeps Play, Step and taps from starting one until `work` is done, as an export needs. */
   whileExporting: <Result>(work: () => Promise<Result>) => Promise<Result>;
@@ -69,6 +74,13 @@ function hasPlayStack(parts: RunParts, project: Project): boolean {
     const top = project.blocks[stack.top];
     return top !== undefined && startsOnPlay(parts.findBlock(top.name));
   });
+}
+
+// A value block on its own has no slot to give its value to, so a tap on it is not a run.
+function isLooseValue(parts: RunParts, top: BlockId): boolean {
+  const block = parts.readProject().blocks[top];
+  const shape = block === undefined ? undefined : parts.findBlock(block.name)?.shape;
+  return shape === 'value' || shape === 'yes-no';
 }
 
 function hasKeyReadingBlock(parts: RunParts): boolean {
@@ -121,6 +133,38 @@ async function playIfAnyStarts(
   return true;
 }
 
+// The project's own Play, and who hears that it started.
+function makeProjectPlay(
+  parts: RunParts,
+  playProject: () => Promise<boolean>,
+): Pick<RunSource, 'play' | 'listenForPlay'> {
+  const listeners = makeListeners();
+  let isStarting = false;
+  // Told as the run starts, not once `play` is done: a short program has finished by then.
+  parts.messages.on('run.started', () => {
+    if (isStarting) listeners.tell();
+  });
+  return {
+    async play() {
+      isStarting = true;
+      try {
+        return await playProject();
+      } finally {
+        isStarting = false;
+      }
+    },
+    listenForPlay: listeners.subscribe,
+  };
+}
+
+function followFailedBlocks(parts: RunParts): RunSource['listenForFailedBlocks'] {
+  const listeners = makeListeners<BlockId>();
+  parts.messages.on('run.blockFailed', ({ data }) => {
+    if (isPlainObject(data) && typeof data.block === 'string') listeners.tell(data.block);
+  });
+  return listeners.subscribe;
+}
+
 /** Joins the Engine and its run messages into the one run source the window's parts share. */
 export function connectRun(parts: RunParts): RunSource {
   let view: RunView = { status: parts.engine.status() };
@@ -146,7 +190,8 @@ export function connectRun(parts: RunParts): RunSource {
   return {
     read: () => view,
     subscribe: listeners.subscribe,
-    play: () => playIfAnyStarts(parts, exports, startWithSeed),
+    ...makeProjectPlay(parts, () => playIfAnyStarts(parts, exports, startWithSeed)),
+    listenForFailedBlocks: followFailedBlocks(parts),
     hasPlayStack: () => hasPlayStack(parts, parts.readProject()),
     playProgram: (program, options = {}) =>
       playIfAnyStarts(parts, exports, startWithSeed, { ...options, program }),
@@ -154,7 +199,8 @@ export function connectRun(parts: RunParts): RunSource {
       if (exports.isFree()) await parts.engine.step(seedForJoining());
     },
     async runStack(top) {
-      if (exports.isFree()) await parts.engine.clickStack(top, seedForJoining());
+      if (!exports.isFree() || isLooseValue(parts, top)) return;
+      await parts.engine.clickStack(top, seedForJoining());
     },
     whileExporting: exports.whileExporting,
     isReadingKeys: () => view.status === 'running' && hasKeyReadingBlock(parts),

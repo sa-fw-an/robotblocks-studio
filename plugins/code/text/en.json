@@ -3,7 +3,7 @@
   "description": "Shows your blocks as JavaScript code, and turns edited code back into blocks.",
   "copy": "Copy code",
   "copied": "Code copied.",
-  "cantCopy": "The browser didn't let the code be copied.",
+  "cantCopy": "Your browser blocked the copy. Let this page use the clipboard, then try again.",
   "noStacks": "No blocks yet. Add some blocks to see their code here.",
   "cantShow": "the code view can't show this block, or the blocks inside it, yet.",
   "edit": "Edit code",

@@ -10,6 +10,7 @@ const MOST_CHARS: Readonly<Record<string, number>> = {
   sourceRepo: MOST_NAME_CHARS,
   forkRepo: MOST_NAME_CHARS,
   key: 100,
+  sendId: 100,
   projectName: 100,
   description: 1_000,
   theme: 300,

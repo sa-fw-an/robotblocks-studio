@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import type { StagePen, StageSprite } from '../services';
 import { startStageWorld } from './stage-world';
 
@@ -178,4 +178,22 @@ test('the service gives the screen red, green and blue of a colour, as the stage
     green: 255,
     blue: 255,
   });
+});
+
+test('a run says once that it has drawn, and a clear or a turtle alone is not a drawing', async () => {
+  const world = await startStageWorld();
+  const heard = vi.fn();
+  world.api.messages.on('stage.drew', heard);
+
+  world.service.draw(0, { kind: 'clear' });
+  world.service.showSprite(0, 'turtle.s1', SPRITE);
+  world.showBooked();
+  await Promise.resolve();
+  expect(heard).not.toHaveBeenCalled();
+
+  world.service.draw(0.5, LINE);
+  world.service.draw(1, LINE);
+  world.showBooked();
+  await Promise.resolve();
+  expect(heard).toHaveBeenCalledTimes(1);
 });

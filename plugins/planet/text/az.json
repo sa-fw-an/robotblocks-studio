@@ -115,15 +115,15 @@
     "notOpen": "Anlarını yadda saxlamaq üçün bu layihəni aç.",
     "waitingNote": "Burada saxlananlardan {count} ədədi sinxronlaşmanı gözləyir. Daha {room} ədədi gözləyə bilər.",
     "share": "Planetdə paylaş…",
-    "hide": "Planetdən gizlət",
-    "hideNote": "Gizli olsa belə, keçidi olan hər kəs onu aça bilər.",
+    "hide": "Planetdən çıxar…",
     "branch": "Budaq yarat…",
     "duplicate": "Nüsxəsini yarat",
     "offer": "Dəyişikliklərimi təklif et…",
     "download": "Endir",
+    "blocks": "Bloklar: {count}",
     "pictureAlt": "“{message}” anında səhnə",
     "edit": "Təfərrüatları dəyiş…",
-    "delete": "Planetdən sil…"
+    "delete": "Həmişəlik sil…"
   },
   "offers": {
     "title": "Sənə təklif olunan dəyişikliklər",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Layihəmi izlə",
-    "intro": "Planet bunu ilk an kimi saxlayır. Paylaşana qədər gizli qalır, amma keçidi olan hər kəs onu aça bilər. Sonra daha çox an yadda saxla, istənilən birinə geri qayıt və hazır olanda paylaş.",
+    "intro": "Planet bunu ilk an kimi saxlayır. Paylaşana qədər onu yalnız sən görürsən. Sonra daha çox an yadda saxla, istənilən birinə geri qayıt və hazır olanda paylaş.",
     "name": "Ad",
     "description": "Bu nədir?",
     "keyNote": "O, sənin hesabına aiddir, ona görə istənilən cihazdan dəyişə bilərsən.",
@@ -145,10 +145,11 @@
   "shareDialog": {
     "title": "Planetdə paylaş",
     "intro": "Planetdəki hər kəs onu tapa, aça və remiks edə bilər.",
+    "unsaved": "Başqaları ən son saxladığın anı alacaq, ondan sonra etdiyin dəyişikliklər olmadan.",
     "name": "Başlıq",
     "description": "Təsvir",
     "tags": "Teqlər",
-    "newTag": "Başqa teq",
+    "newTag": "Yeni teq",
     "addTag": "Əlavə et",
     "tagsNote": "Ən çox {count} teq.",
     "confirm": "Paylaş",
@@ -161,9 +162,9 @@
   },
   "picture": {
     "making": "Səhnənin şəkli çəkilir…",
-    "made": "Layihənin sonunda səhnədə görünən.",
-    "alt": "Layihənin sonunda səhnə",
-    "none": "Şəkilsiz göndərilir."
+    "made": "Səhnədə görünən.",
+    "alt": "Səhnə",
+    "none": "Şəkil əvəzinə blokları görünür."
   },
   "momentDialog": {
     "title": "Bu anı yadda saxla",
@@ -197,6 +198,12 @@
     "title": "Bu layihə silinsin?",
     "body": "“{message}” hələ Planet-ə getməyib. Onun bu brauzerdə gözləyən bütün anları da silinir və geri qayıtmır. Açıq layihən olduğu kimi qalır.",
     "confirm": "Sil",
+    "cancel": "Saxla"
+  },
+  "hideDialog": {
+    "title": "Planetdən çıxar?",
+    "body": "Siləndən sonra onu səndən başqa heç kim aça bilməz, keçidlə belə.",
+    "confirm": "Çıxar",
     "cancel": "Saxla"
   },
   "deleteProjectDialog": {
@@ -248,13 +255,14 @@
   "done": {
     "working": "İşlənir…",
     "opened": "Açıldı.",
+    "offerOpened": "Onların dəyişiklikləri açıqdır. Saxlamaq üçün bu anı yadda saxla.",
     "notOpened": "Heç nə açılmadı.",
     "remixOpened": "Remiksin açıqdır və izlənir. Orada birincisini kimin yaratdığı yazılır.",
     "remixKept": "Remiksin Layihələrim bölməsindədir.",
     "tracked": "İzləmə başladı. Yadda saxladığın hər an saxlanılır.",
     "trackWaiting": "Sən oflaynsan. İzləmə onlayn olanda başlayacaq.",
     "shared": "Planetdə paylaşıldı.",
-    "hidden": "Gizlədildi. Keçidi olan hər kəs onu yenə aça bilər.",
+    "hidden": "Planetdən silindi. İndi onu yalnız sən aça bilərsən.",
     "reported": "Şikayət edildi. Təşəkkür edirik.",
     "downloaded": "Endirildi.",
     "momentSaved": "An yadda saxlanıldı. O, Zamanda səyahət bölməsindədir.",
@@ -275,6 +283,8 @@
     "deleted": "Planetdən silindi."
   },
   "problems": {
+    "notShared": "Bu layihə Planetdə paylaşılmayıb, ona görə onu yalnız müəllifi aça bilər.",
+    "otherOpen": "İndi başqa layihə açıqdır, ona görə heç nə dəyişmədi.",
     "off": "Bu server Planetsiz işləyir.",
     "noAnswer": "Planet cavab vermir. Bir azdan yenə yoxla.",
     "tooMany": "Eyni anda çox sorğu var. Bir az gözlə, sonra yenə yoxla.",

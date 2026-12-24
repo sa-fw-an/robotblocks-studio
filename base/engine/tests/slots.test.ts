@@ -54,6 +54,15 @@ const slotBlocks = [
     },
   }),
   defineBlock({
+    name: 'fold',
+    palette: 'slots',
+    shape: 'command',
+    slots: { times: { type: 'number', default: 1, rules: { whole: true, max: 4 } } },
+    run(_ctx, { times }) {
+      if (!Number.isInteger(times)) throw new Error('half a fold');
+    },
+  }),
+  defineBlock({
     name: 'endless',
     palette: 'slots',
     shape: 'value',
@@ -248,4 +257,17 @@ test('an empty slot of a plugged block fails that plugged block', async () => {
   );
 
   expect(result.errors).toMatchObject([{ data: { block: 'v1', code: 'empty' } }]);
+});
+
+test('a growing slot with nothing saved yet runs with its default values', async () => {
+  const result = await runBlock({ name: 'slots.showList' });
+
+  expect(result.errors).toEqual([]);
+  expect(shown(result)).toEqual([[0, 0]]);
+});
+
+test('a block that crashes on a saved value outside its rules says what the value must be', async () => {
+  const result = await runBlock({ name: 'slots.fold', slots: { times: 0.5 } });
+
+  expect(result.errors).toMatchObject([{ data: { code: 'needsWhole', params: { value: 0.5 } } }]);
 });

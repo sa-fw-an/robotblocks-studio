@@ -62,15 +62,15 @@
     "perfect-5": "perfect 5"
   },
   "errors": {
-    "notNoteValue": "A note value needs to be a number, like 1/4, but got '{value}'.",
+    "notNoteValue": "'{value}' isn't a note value. Use a number, like 1/4.",
     "noteValueNotPositive": "A note length must be more than 0.",
     "swingTooLong": "Swing's amount must be less than the note value it swings, or the second note of each pair has no length left.",
     "notPitch": "'{value}' isn't a pitch. Try a name and an octave, like sol 4 or G4.",
-    "notInstrument": "'{value}' isn't an instrument.",
-    "noAction": "There's no action called '{name}'.",
+    "notInstrument": "'{value}' isn't an instrument. Pick one from the list.",
+    "noAction": "There's no action called '{name}'. Check the name, or make an action block with it.",
     "needsTwoPitches": "Put two pitches inside, to measure from the first to the second.",
     "notTemperament": "'{value}' isn't a temperament this block can use. A custom one needs ratios like 1/1 9/8 5/4 in the custom temperament setting.",
-    "notChoice": "'{value}' isn't one of this block's choices.",
+    "notChoice": "'{value}' isn't one of this block's choices. Pick one from its list.",
     "noChord": "There's no chord called '{name}'. Make it with define chord first.",
     "needsStage": "This block needs the Stage plugin. Turn it on in Settings."
   },
@@ -232,7 +232,7 @@
     "slots": {
       "dots": "dots"
     },
-    "help": "Makes the notes inside half as long again: a dotted 1/4 lasts 3/8."
+    "help": "Makes the notes inside longer: one dot turns a 1/4 into 3/8, two dots into 7/16."
   },
   "tie": {
     "label": "tie",
@@ -757,7 +757,7 @@
       "pitch": "pitch",
       "style": "style"
     },
-    "help": "Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the semitone above it, scalar by scale steps.",
+    "help": "Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the point halfway to the next semitone up, scalar by scale steps.",
     "options": {
       "even": "even",
       "odd": "odd",
@@ -831,7 +831,7 @@
     "slots": {
       "name": "name"
     },
-    "help": "Makes a mode from the pitches inside, by name. Use the name in set key."
+    "help": "Makes a mode with this name from the pitches inside. Use the name in set key."
   },
   "semitone-interval": {
     "label": "semitone interval",
@@ -914,7 +914,7 @@
     "slots": {
       "name": "name"
     },
-    "help": "Makes a chord from the chord notes inside, by name. Use the name in chord or arpeggio."
+    "help": "Makes a chord with this name from the chord notes inside. Use the name in chord or arpeggio."
   },
   "chord-note": {
     "label": "chord note",
@@ -929,7 +929,7 @@
     "slots": {
       "interval": "interval"
     },
-    "help": "Makes an augmented interval name doubly augmented, one semitone wider, and a diminished one doubly diminished, one semitone narrower. Doubles any other interval or number."
+    "help": "Makes an augmented interval one semitone wider (doubly augmented), or a diminished one a semitone narrower (doubly diminished). Doubles any other interval or number."
   },
   "set-temperament": {
     "label": "set temperament",
@@ -1083,7 +1083,7 @@
   },
   "volume": {
     "label": "master volume",
-    "help": "The master volume of every sound, from 0 to 100, as the last set master volume left it."
+    "help": "The master volume now, from 0 to 100."
   },
   "instrument-volume": {
     "label": "instrument volume",
@@ -1117,14 +1117,14 @@
   },
   "scalar-delta-pitch": {
     "label": "scalar change in pitch",
-    "help": "How many scale steps the last note moved from the note before it, less than 0 going down."
+    "help": "How many scale steps the last note moved from the note before it. The number is less than 0 when it moved down."
   },
   "interval-name": {
     "label": "interval",
     "slots": {
       "interval": "interval"
     },
-    "help": "The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or transpose.",
+    "help": "The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or semitone transpose.",
     "options": {
       "perfect-1": "perfect 1",
       "diminished-2": "diminished 2",

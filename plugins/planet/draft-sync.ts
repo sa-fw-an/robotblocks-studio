@@ -29,11 +29,16 @@ const NOT_MINE = 'notMine';
 async function sendMake(parts: SignedInParts, draft: Extract<Draft, { kind: 'make' }>) {
   const { username, token } = parts.session;
   if (draft.username !== undefined && draft.username !== username) return NOT_MINE;
-  const answer = await makeProject(parts.server, draft.project, token);
+  const answer = await makeProject(
+    parts.server,
+    { project: draft.project, sendId: draft.id },
+    token,
+  );
   if (!answer.isOk) return answer.problem;
   const repoName = answer.value;
   await parts.drafts.rename(draft.repoName, repoName);
   await parts.drafts.remove(draft.id);
+  parts.planet.renamePicked(draft.repoName, repoName);
   parts.planet.remember((memory) =>
     changeMine(memory, draft.repoName, (mine) => ({ ...mine, repoName, account: username })),
   );
@@ -46,12 +51,13 @@ async function sendVersion(parts: SignedInParts, draft: Extract<Draft, { kind: '
   const owned = { repoName: mine.repoName, token: parts.session.token };
   const answer = await saveVersion(parts.server, owned, draft);
   if (!answer.isOk) return answer.problem;
+  parts.planet.sentDrafts.set(draft.id, answer.value);
   await parts.drafts.remove(draft.id);
   parts.planet.sharedBlocks.forget(draft.repoName);
-  // The project was at this draft; now it is the newest version on Planet.
+  // The project was at this draft; now it is at the version made from it.
   parts.planet.remember((memory) =>
     changeMine(memory, draft.repoName, (each) =>
-      each.here === draft.id ? { ...each, here: null } : each,
+      each.here === draft.id ? { ...each, here: answer.value } : each,
     ),
   );
   return undefined;

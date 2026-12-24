@@ -76,5 +76,5 @@ test('the tools list shows the tool groups in order, with any tools that name no
   if (headings.includes('More tools')) expect(headings.at(-1)).toBe('More tools');
   await expect(
     list.getByRole('region', { name: 'Make music' }).getByRole('button', { name: /^Arpeggio/ }),
-  ).toContainText('Turn a chord into a pattern');
+  ).toContainText('Turn each note into a broken chord');
 });

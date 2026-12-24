@@ -9,5 +9,6 @@ export default {
   icon: 'addPerson',
   needs: ['server-check'],
   serverFeature: 'rooms',
+  linkNames: ['room'],
   group: 'tools',
 } satisfies PluginInfo;

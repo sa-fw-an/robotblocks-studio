@@ -6,6 +6,7 @@ import controlPoint2 from '../blocks/control-point-2';
 import headingValue from '../blocks/heading';
 import xValue from '../blocks/x';
 import yValue from '../blocks/y';
+import { arcMoves, bezierMoves } from '../curves';
 import { makeFakeRun, makeFakeThread, runBlock } from './fake-ctx';
 import type { FakeThread } from './fake-ctx';
 import { linesOn } from './fake-stage';
@@ -92,4 +93,14 @@ test('a bezier that bends more is drawn with more steps', () => {
 
   expect(linesOn(flat.stage)[0]).toHaveLength(13);
   expect(linesOn(bent.stage)[0]?.length).toBeGreaterThan(60);
+});
+
+test('a huge angle or a far away place gives at most 10,000 moves, so the page never freezes', () => {
+  const start = { x: 0, y: 0 };
+  const control = { x: 0, y: 1e12 };
+
+  expect(arcMoves(0, 1e6, 10)).toHaveLength(10_000);
+  expect(bezierMoves({ start, control1: control, control2: control, end: start })).toHaveLength(
+    10_000,
+  );
 });

@@ -236,12 +236,16 @@ test('a repo that could not be taken away again is named in the log', async () =
 
 test.each([
   '/getProjectData?repoName=song',
-  '/getProjectDataAtCommit?repoName=song&sha=abc',
+  `/getProjectDataAtCommit?repoName=song&sha=${'a'.repeat(40)}`,
   '/commitHistory?repoName=song',
-  '/openPR?repo=song',
   '/thumbnail/song',
 ])('while GitHub is down, %s answers busy', async (path) => {
   const address = await startPlanet();
+  getDb()
+    .prepare(
+      "INSERT OR IGNORE INTO projects (repoName, visible, hasThumbnail) VALUES ('song', 1, 1)",
+    )
+    .run();
   github.request.mockRejectedValue(gitHubError(503, 'Service Unavailable'));
 
   expect(await send(address, 'GET', path)).toEqual({ status: 503, body: { error: 'busy' } });

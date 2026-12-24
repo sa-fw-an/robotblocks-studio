@@ -1,11 +1,13 @@
 import {
   addFractions,
   compareFractions,
+  fractionToNumber,
   makeFraction,
   multiplyFractions,
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
+import { isPowerOfTwoValue } from './note-heads';
 import type { ScoreMeasure, ScoreMeter, WrittenNote } from './services';
 import {
   isRest,
@@ -18,6 +20,10 @@ import {
   writeTuplet,
 } from './tuplets';
 import type { ScoreEvent } from './tuplets';
+
+// In whole notes. Bars outside these fit no real music, and would make a note into thousands of bars.
+const SHORTEST_BAR = 1 / 64;
+const LONGEST_BAR = 64;
 
 /** Bars being filled: the bars so far, how far into the last one the next note starts, and the meter they are in. */
 type Bars = {
@@ -74,6 +80,13 @@ export function meterNumbers(meter: ScoreMeter): { top: number; bottom: number }
   return { top: meter.beatsPerBar * meter.beatValue.top, bottom: meter.beatValue.bottom };
 }
 
+/** True for a meter sheet music can show: a bar of at least 1/64 and at most 64 whole notes, with a beat like 1/4 or 3/8. */
+export function canWriteMeter(meter: ScoreMeter): boolean {
+  if (!isPowerOfTwoValue(makeFraction(1, meter.beatValue.bottom))) return false;
+  const barLength = fractionToNumber(barLengthOf(meter));
+  return barLength >= SHORTEST_BAR && barLength <= LONGEST_BAR;
+}
+
 /** How long one bar of a meter is, in whole notes. */
 export function barLengthOf(meter: ScoreMeter): Fraction {
   return multiplyFractions(makeFraction(meter.beatsPerBar, 1), meter.beatValue);
@@ -91,22 +104,34 @@ function changeMeter(bars: Bars, meter: ScoreMeter): void {
   bars.position = makeFraction(0, 1);
 }
 
+// A note this long, in whole notes, is a slip like 100000 for 1/4. Writing it all would fill the computer's memory.
+const LONGEST_EVENT = makeFraction(1000, 1);
+// Far more bars than any song has.
+const MOST_MEASURES = 20_000;
+
+function cutToLongest(event: ScoreEvent): ScoreEvent {
+  return compareFractions(event.length, LONGEST_EVENT) > 0
+    ? { ...event, length: LONGEST_EVENT }
+    : event;
+}
+
 function totalLength(events: readonly ScoreEvent[]): Fraction {
   return events.reduce((total, event) => addFractions(total, event.length), makeFraction(0, 1));
 }
 
 /** Writes a part's events into bars of its meter, with tuplets kept whole in the bar they start in. A pickup is a short first bar. */
 export function layOutMeasures(
-  events: readonly ScoreEvent[],
+  played: readonly ScoreEvent[],
   meter: ScoreMeter,
   pickup: Fraction | undefined,
 ): ScoreMeasure[] {
+  const events = played.map(cutToLongest);
   const barLength = barLengthOf(meter);
   // The pickup is the end of a bar, so the first bar starts that far before its end.
   const position = pickup === undefined ? makeFraction(0, 1) : subtractFractions(barLength, pickup);
   const bars: Bars = { measures: [], position, barLength, meter };
   let index = 0;
-  while (index < events.length) {
+  while (index < events.length && bars.measures.length < MOST_MEASURES) {
     const event = events[index];
     if (event === undefined) break;
     if (event.change?.meter !== undefined) changeMeter(bars, event.change.meter);

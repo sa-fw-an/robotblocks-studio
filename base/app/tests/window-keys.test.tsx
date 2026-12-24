@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
-import { defineBlock } from '@rbs/plugin-api';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { DialogBox, defineBlock } from '@rbs/plugin-api';
 import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { addSwim, messagesDelivered, SEA_CONTENTS } from './test-base';
@@ -281,4 +281,21 @@ test('a key that plays with no Start block shows why nothing plays, as the Play 
   await waitFor(() => {
     expect(announcer.read().polite).toBe('Play needs a Start block.');
   });
+});
+
+const QUESTION = 'Sure?';
+
+test('behind a dialog box only the key for Stop works', async () => {
+  const { calls } = await showWindowWithStart();
+  render(
+    <DialogBox role="dialog" title={QUESTION} confirm={{ words: 'OK', press: () => undefined }}>
+      {null}
+    </DialogBox>,
+  );
+
+  fireEvent.keyDown(document.body, { key: ' ' });
+  fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true });
+  fireEvent.keyDown(document.body, { key: 's', code: 'KeyS', altKey: true });
+
+  expect(calls.map((call) => call[0])).toEqual(['setSlow', 'stop']);
 });

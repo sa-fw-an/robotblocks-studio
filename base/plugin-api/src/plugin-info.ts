@@ -17,6 +17,8 @@ export type PluginInfo = {
   optionalNeeds?: string[];
   // The server feature this plugin needs to work, like `planet`. Without it the plugin still loads.
   serverFeature?: string;
+  // The names in a page address whose links this plugin opens, like `id` in `?id=rain-song`. Such a link turns it on.
+  linkNames?: string[];
   // The heading Settings › Blocks and tools lists it under. A plugin with none goes under Other, last.
   group?: PluginGroup;
 };

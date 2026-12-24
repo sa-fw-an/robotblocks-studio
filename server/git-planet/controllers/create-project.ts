@@ -9,6 +9,7 @@ import { repoNameFrom } from '../lib/repo-name-from.ts';
 import { textField, textOrDefault } from '../lib/request-fields.ts';
 import { createRepo } from '../services/create-repo.ts';
 import { isNameUsed } from '../services/project-names.ts';
+import { saveOnce } from '../services/save-once.ts';
 import { setOwner } from '../services/project-owners.ts';
 import { orUndoRepo } from '../services/undo-new-repo.ts';
 import type { SignedIn } from '../services/sessions.ts';
@@ -19,7 +20,7 @@ function readCreateBody(body: unknown) {
   return {
     repoName,
     theme: textOrDefault(body, 'theme', 'default'),
-    description: textField(body, 'description') || 'RobotBlocks Studio project',
+    description: textField(body, 'description')?.trim() ?? '',
     projectName: textOrDefault(body, 'projectName', repoName).trim(),
     thumbnail: readPicture(thumbnail),
   };
@@ -57,6 +58,25 @@ function insertProjectRow(
     );
 }
 
+// Makes the repo and its row, and gives back its name.
+async function makeProject(
+  projectData: string,
+  fields: ReturnType<typeof readCreateBody>,
+  { accountId, username }: Pick<SignedIn, 'accountId' | 'username'>,
+): Promise<string> {
+  const metadata = createMetaData(fields.theme, fields.projectName);
+  const repoUrl = await createRepo(freeRepoName(fields.repoName), projectData, metadata, fields);
+  const repository = getRepoName(repoUrl);
+  // This fails too when the account was deleted meanwhile.
+  await orUndoRepo(repository, () => {
+    runInTransaction(getDb(), () => {
+      insertProjectRow(repository, fields, username);
+      setOwner({ repoName: repository, accountId, remixedFrom: '' });
+    });
+  });
+  return repository;
+}
+
 /** POST /create: makes a project repo from `projectData`, owned by the account, and answers its name. */
 export async function handleCreateProject(
   req: Request,
@@ -68,18 +88,12 @@ export async function handleCreateProject(
     res.status(400).json({ message: 'projectData is required' });
     return;
   }
-  const fields = readCreateBody(req.body);
-  const metadata = createMetaData(fields.theme, fields.projectName);
+  const sendId = textField(req.body, 'sendId');
+  const sendKey = sendId === undefined ? undefined : `create:${accountId}:${sendId}`;
   try {
-    const repoUrl = await createRepo(freeRepoName(fields.repoName), projectData, metadata, fields);
-    const repository = getRepoName(repoUrl);
-    // This fails too when the account was deleted meanwhile.
-    await orUndoRepo(repository, () => {
-      runInTransaction(getDb(), () => {
-        insertProjectRow(repository, fields, username);
-        setOwner({ repoName: repository, accountId, remixedFrom: '' });
-      });
-    });
+    const repository = await saveOnce(sendKey, () =>
+      makeProject(projectData, readCreateBody(req.body), { accountId, username }),
+    );
     res.json({ success: true, repository });
   } catch (error) {
     answerFailure(res, 'handleCreateProject', error, 'Failed to create project');

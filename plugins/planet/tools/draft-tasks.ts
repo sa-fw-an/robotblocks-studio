@@ -12,6 +12,7 @@ async function removeDraft(parts: TaskParts, target: MyProject, id: string): Pro
   const place = drafts.findIndex((draft) => draft.id === id);
   if (place === -1) return ON_ITS_WAY;
   await storage.remove(id);
+  parts.planet.places.forgetMoment(id);
   if (target.here !== id) return 'done.removed';
   // The open project was at this moment, so now its changes are saved nowhere, and it is at the one before.
   const before = drafts

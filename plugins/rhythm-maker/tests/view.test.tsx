@@ -274,7 +274,7 @@ test('the status line counts the pieces and rests, and says what a click does in
   fireEvent.click(piece('snare, piece 2, 1/2'));
 
   expect(screen.getByRole('status').textContent).toBe(
-    'Pieces: 3, rests: 1. Click a piece to make it a rest, or sound again.',
+    'Pieces: 3, rests: 1. Click a piece to make it a rest. Click a rest to make it sound again.',
   );
 });
 

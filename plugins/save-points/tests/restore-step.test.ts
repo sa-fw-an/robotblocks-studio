@@ -36,3 +36,37 @@ test('plugin data and settings change only where they differ', () => {
     { kind: 'setSetting', plugin: 'music', setting: 'tempo', before: 90, after: 120 },
   ]);
 });
+
+test('what is the same in both projects is left alone', () => {
+  const same = { top: 'b1', x: 0, y: 0 };
+  const start = { name: 'logic.start' };
+  const now = projectWith({
+    stacks: [same, { top: 'b2', x: 5, y: 5 }],
+    blocks: { b1: start, b2: { name: 'logic.print', slots: { words: 'new' } } },
+  });
+  const saved = projectWith({
+    stacks: [same, { top: 'b2', x: 5, y: 5 }],
+    blocks: { b1: start, b2: { name: 'logic.print', slots: { words: 'old' } } },
+  });
+
+  const changes = restoreStep(now, saved).changes;
+
+  expect(changes.map((change) => change.kind)).toEqual(['removeBlock', 'addBlock']);
+});
+
+test('stacks in another order all go out and come back, in the saved order', () => {
+  const [first, second] = [
+    { top: 'b1', x: 0, y: 0 },
+    { top: 'b2', x: 5, y: 5 },
+  ];
+  const blocks = { b1: { name: 'logic.start' }, b2: { name: 'logic.start' } };
+  const now = projectWith({ stacks: [first, second], blocks });
+  const saved = projectWith({ stacks: [second, first], blocks });
+
+  expect(restoreStep(now, saved).changes).toEqual([
+    { kind: 'removeStack', index: 1, stack: second },
+    { kind: 'removeStack', index: 0, stack: first },
+    { kind: 'addStack', index: 0, stack: second },
+    { kind: 'addStack', index: 1, stack: first },
+  ]);
+});

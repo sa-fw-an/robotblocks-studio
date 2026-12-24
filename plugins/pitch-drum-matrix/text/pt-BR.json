@@ -45,7 +45,6 @@
     "dog": "cachorro",
     "duck": "pato"
   },
-  "toolDescription": "Misture notas e baterias em uma grade",
   "more": "Mais ações",
   "emptyStatus": "Aperte um quadrado para dar uma bateria a uma altura",
   "pairStatus": "{pitch} toca {drum}",

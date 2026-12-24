@@ -132,3 +132,12 @@ test('a repeat of 1000 inside a repeat of 1000 gives at most 256 note values, so
 
   expect(readSetup(project, 't1', NO_DRUMS).columns).toHaveLength(256);
 });
+
+test.each(['music.rhythm', 'music.simple-tuplet'])(
+  '%s with a count of a million gives at most 1,000 columns, so the page never freezes',
+  (name) => {
+    const project = makeToolProject([{ name, slots: { count: 1_000_000, value: '1/8' } }]);
+
+    expect(readSetup(project, 't1', NO_DRUMS).columns).toHaveLength(1000);
+  },
+);

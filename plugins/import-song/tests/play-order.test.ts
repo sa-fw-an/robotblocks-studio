@@ -122,3 +122,9 @@ test('jumps that would play more than 20000 bars give no order', () => {
 
   expect(playOrder(bars)).toBeUndefined();
 });
+
+test('a song of 60,000 bars is told apart as broken at once, whatever its endings', () => {
+  const bars = Array.from({ length: 60_000 }, () => bar({ endings: [16] }));
+
+  expect(playOrder(bars)).toBeUndefined();
+});

@@ -757,7 +757,6 @@
       "pitch": "altura",
       "style": "estilo"
     },
-    "help": "Espelha cada altura de dentro em volta desta altura. Par espelha em volta dela, ímpar em volta do meio-tom acima dela, escalar por passos da escala.",
     "options": {
       "even": "par",
       "odd": "ímpar",

@@ -1,6 +1,6 @@
 import { runHeadless } from '@rbs/engine';
 import { defineBlock, definePlugin } from '@rbs/plugin-api';
-import type { EditStep } from '@rbs/plugin-api';
+import type { EditStep, PluginApi } from '@rbs/plugin-api';
 import type { CatalogEntry } from '@rbs/kernel';
 import { makeEmptyProject } from '@rbs/program';
 import { expect, test } from 'vitest';
@@ -98,6 +98,21 @@ test('a rebuild stops a running program first', async () => {
   await base.rebuild(WITH_SNAIL);
 
   expect(base.engine.status()).toBe('stopped');
+});
+
+test('the old stage can still ask the time while a rebuild goes on, so a drawing in progress keeps painting', async () => {
+  let api: PluginApi | undefined;
+  const wall = makeTestPlugin('wall', [], {
+    start(started) {
+      api = started;
+    },
+  });
+  const base = await startTestBase(['logic', 'wall'], [wall]);
+
+  const rebuilding = base.rebuild(WITHOUT_SNAIL);
+
+  expect(api?.time.now()).toBe(0);
+  await rebuilding;
 });
 
 test("the base's listeners still hear the project change after a rebuild", async () => {

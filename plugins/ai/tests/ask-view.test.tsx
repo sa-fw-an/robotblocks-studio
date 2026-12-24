@@ -174,7 +174,7 @@ test('with the ai feature off, Ask says why and its starters and Send are off', 
 test('the first time Ask opens, a notice says to write nothing private, and X closes it for good', async () => {
   localStorage.clear();
   serverAnswersInTurn([{}, {}]);
-  await showAsk(MELODY);
+  await showAsk(MELODY, { keepsNotice: true });
   const notice = screen.getByRole('dialog', { name: 'Before you ask' });
   expect(notice.textContent).toContain("go to an AI company. Don't write your name");
 
@@ -182,6 +182,6 @@ test('the first time Ask opens, a notice says to write nothing private, and X cl
   expect(screen.queryByRole('dialog')).toBeNull();
 
   cleanup();
-  await showAsk(MELODY);
+  await showAsk(MELODY, { keepsNotice: true });
   expect(screen.queryByRole('dialog')).toBeNull();
 });

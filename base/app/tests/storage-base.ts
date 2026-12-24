@@ -8,10 +8,12 @@ import { makeProgram, startSea } from './test-base';
 
 let channelCount = 0;
 
-/** Starts a sea program with storage in memory. Each call gets its own tab channel. New projects start empty unless `firstBlocks` gives some. */
+/** Starts a sea program with storage in memory. Each call gets its own tab channel. New projects start empty unless `firstBlocks` gives some.
+ * Two with the same `channelName` are two tabs that hear each other. */
 export async function startStorage(
   database: MemoryDatabase = makeMemoryDatabase(),
   firstBlocks?: () => FirstBlocks | undefined,
+  channelName?: string,
 ) {
   const kernel = await startSea();
   const program = makeProgram(kernel);
@@ -22,7 +24,7 @@ export async function startStorage(
     database,
     program,
     source,
-    channelName: `test-${channelCount}`,
+    channelName: channelName ?? `test-${channelCount}`,
     appVersion: '0.1.0',
     onOpenElsewhere: (projectId) => openElsewhere.push(projectId),
     messages: kernel.messages,

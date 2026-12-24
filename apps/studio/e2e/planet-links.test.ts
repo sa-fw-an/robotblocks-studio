@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { home } from './app-page';
+import { home, openApp } from './app-page';
 import { notification } from './notification-page';
 import { explorePlanet, fakePlanet, openWithPlanet } from './planet-page';
 
@@ -18,6 +18,21 @@ test('a link to a project Planet no longer has says so, and leaves the address',
   expect(calls.map((call) => call.path)).toContain('/getProjectData');
   expect(new URL(page.url()).search).toBe('');
   await expect(page.getByText('Press Play to hear this project.')).toHaveCount(0);
+});
+
+test('a link to a project that is not shared says so, even with Planet turned off here', async ({
+  page,
+}) => {
+  await fakePlanet(page);
+  await page.route('**/api/github/getProjectData?**', (route) =>
+    route.fulfill({ status: 404, json: { error: 'not-shared' } }),
+  );
+  await openApp(page);
+
+  await page.goto('/?id=taken-back');
+
+  const words = "This project isn't shared on Planet, so only its maker can open it.";
+  await expect(notification(page, words)).toBeVisible();
 });
 
 test('Copy link puts a link on the clipboard that names the project', async ({ page }) => {

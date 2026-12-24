@@ -93,7 +93,7 @@ async function putFile(files: FakeFiles, params: unknown) {
   if (fieldOf(params, 'sha') !== sha) throw gitHubError(409, `${path} does not match`);
   const content = Buffer.from(text(params, 'content'), 'base64');
   files.set(path, { content, sha: shaOf(content) });
-  return { data: {} };
+  return { data: { commit: { sha: shaOf(content) } } };
 }
 
 function readContents(files: FakeFiles, path: string) {

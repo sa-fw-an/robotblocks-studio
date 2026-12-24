@@ -120,6 +120,11 @@
   padding: 0 1.5rem 2rem;
 }
 
+/* The arrow points back the way the page reads. */
+[dir='rtl'] .planet-page .rbs-icon-previous {
+  transform: scaleX(-1);
+}
+
 /* Says how the last action went; it keeps its line, so the page never jumps when it speaks. */
 .planet-status {
   min-height: 1.25rem;
@@ -299,8 +304,11 @@
   }
 
   .planet-search {
-    order: 1;
     width: 100%;
+  }
+
+  .planet-page-header .planet-search {
+    order: 1;
   }
 
   .planet-page-body {
@@ -311,6 +319,7 @@
 @media (pointer: coarse) {
   .planet-button,
   .planet-chips button,
+  .planet-search input,
   .planet-field :is(input, textarea) {
     min-height: var(--rbs-touch);
   }

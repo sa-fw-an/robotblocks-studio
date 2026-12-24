@@ -58,6 +58,9 @@ export type PieceDefinition = {
   watchButton?: (api: PluginApi, show: (state: PieceButtonState) => void) => () => void;
   // Only for the stage space: width ÷ height. The stage card keeps it and never stretches the view.
   aspectRatio?: number;
+  // Only for the stage space: the full name of the message that says a run has given it something to see. On a phone,
+  // Play then brings the stage forward.
+  shownOn?: string;
   // Only for the intro space: what plays. The first intro piece in order plays, once per user.
   intro?: IntroDefinition;
 };

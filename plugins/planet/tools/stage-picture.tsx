@@ -1,25 +1,30 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { PluginApi } from '@rbs/plugin-api';
+import type { PluginApi, Project } from '@rbs/plugin-api';
 import { makeThumbnail } from '../thumbnail';
 
 /** The picture of the stage for a dialog: still being made, or made (null: none). */
 export type Picture = { kind: 'making' } | { kind: 'made'; thumbnail: string | null };
 
-/** Makes the picture once as a dialog opens. A project that fails to run still shares, with no picture. */
-export function usePicture(api: PluginApi): Picture {
+/** Makes the picture of what `read` gives once as a dialog opens. A project that can't be read or run goes with none. */
+export function usePicture(api: PluginApi, read: () => Promise<Project | null>): Picture {
   const [picture, setPicture] = useState<Picture>({ kind: 'making' });
   useEffect(() => {
     let isShown = true;
     const show = (thumbnail: string | null) => {
       if (isShown) setPicture({ kind: 'made', thumbnail });
     };
-    makeThumbnail(api, api.program.read()).then(show, () => {
+    const make = async () => {
+      const project = await read();
+      return project === null ? null : makeThumbnail(api, project);
+    };
+    make().then(show, () => {
       show(null);
     });
     return () => {
       isShown = false;
     };
+    // `read` is a new function on every draw; the picture is made only once.
   }, [api]);
   return picture;
 }

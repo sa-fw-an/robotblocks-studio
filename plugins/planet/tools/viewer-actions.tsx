@@ -85,19 +85,12 @@ function mainActions({ planet, project, close }: ActionsProps): Action[] {
   ];
 }
 
-// Download, then the quiet ones: Remix with its history, and Report.
-function otherActions({ planet, project, close, askToReport }: ActionsProps): Action[] {
+// The quiet ones: Remix with its history, and Report.
+function quietActions({ planet, project, close, askToReport }: ActionsProps): Action[] {
   const find = (key: string) => planet.api.text.find(`viewer.${key}`);
   const then = (act: () => void) => closeThen(close, act);
   const isReported = planet.memory.reported.includes(project.repoName);
   return [
-    {
-      words: find('download'),
-      icon: 'download',
-      act: () => {
-        planet.download(project);
-      },
-    },
     {
       words: find('remixHistory'),
       look: 'is-quiet',
@@ -114,7 +107,14 @@ function otherActions({ planet, project, close, askToReport }: ActionsProps): Ac
   ];
 }
 
-/** The viewer's buttons: Remix first as the one main action, then Open, Like, Copy link and Download, then the quiet ones. */
+function downloadAction({ planet, project }: ActionsProps): Action {
+  const act = () => {
+    planet.download(project);
+  };
+  return { words: planet.api.text.find('viewer.download'), icon: 'download', act };
+}
+
+/** The viewer's buttons, one row each: Remix, Open and Like; Copy link and Download; then the quiet ones. */
 export function ViewerActions(props: ActionsProps): ReactNode {
   return (
     <div className="planet-viewer-actions">
@@ -125,11 +125,19 @@ export function ViewerActions(props: ActionsProps): ReactNode {
         isBusy={props.planet.isBusy}
       />
       <LikeButton planet={props.planet} project={props.project} />
-      <CopyLink planet={props.planet} repoName={props.project.repoName} />
+      <div className="planet-action-line">
+        <CopyLink planet={props.planet} repoName={props.project.repoName} />
+        <ActionButtons
+          className="planet-action-row"
+          label={props.project.title}
+          actions={[downloadAction(props)]}
+          isBusy={props.planet.isBusy}
+        />
+      </div>
       <ActionButtons
         className="planet-action-row is-end"
         label={props.project.title}
-        actions={otherActions(props)}
+        actions={quietActions(props)}
         isBusy={props.planet.isBusy}
       />
     </div>

@@ -1,5 +1,6 @@
 import { isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
+import { canWriteMeter } from './measures';
 import type { ScoreMeter } from './services';
 
 /** A key, meter or tempo a thread set before a note, as music's messages said it. A later one of the same kind wins. */
@@ -20,7 +21,10 @@ function readMeter(data: PlainObject): PlayedChange | undefined {
   const { beatsPerBar, beatValue } = data;
   if (typeof beatsPerBar !== 'number') return undefined;
   const beat = typeof beatValue === 'string' ? readFraction(beatValue) : undefined;
-  return beat === undefined ? undefined : { meter: { beatsPerBar, beatValue: beat } };
+  if (beat === undefined) return undefined;
+  const meter = { beatsPerBar, beatValue: beat };
+  // The part keeps the meter it had.
+  return canWriteMeter(meter) ? { meter } : undefined;
 }
 
 function readTempo(data: PlainObject): PlayedChange | undefined {

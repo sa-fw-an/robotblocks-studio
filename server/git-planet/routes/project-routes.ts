@@ -40,6 +40,7 @@ import {
 import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
 import { makeSaveGate } from '../middleware/save-gate.ts';
+import { refuseHidden, refuseOthersOffers } from '../middleware/refuse-hidden.ts';
 import { refuseSignedOut, withAccount } from '../middleware/signed-in.ts';
 import { forOwner } from '../middleware/verify-owner.ts';
 import { makeAccountRouter } from './account-routes.ts';
@@ -58,28 +59,46 @@ const SMALL_BODY: BodySize = { mostBytes: 300_000 };
 // Reading a list or a picture is quick; a class looking at Planet from one address stays under this.
 function addReads(router: Router, { withSave }: SaveGate): void {
   const read = [hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.'), refuseWhileUnread];
-  // These hand out whole saves, or run git over many versions.
-  const readMuch = [
-    hourlyLimit(600, 'Too many calls. Limit: 600 per hour.'),
-    // Each runs git, and a zip of a full project keeps it busy half a second. More would only wait in line.
-    limitOpenCalls({ perCaller: 40, total: 100 }),
+  // Each of these runs git, and a zip of a full project keeps it busy half a second. More would only wait in line.
+  const fewAtOnce = limitOpenCalls({ perCaller: 40, total: 100 });
+  const readAtMost = (limit: number) => [
+    hourlyLimit(limit, `Too many calls. Limit: ${String(limit)} per hour.`),
+    fewAtOnce,
     refuseWhileUnread,
   ];
-  router.get('/openPR', readMuch, withSave(weighOffers, handleGetOpenPullRequests));
-  router.get('/commitHistory', readMuch, handleGetCommits);
+  // These hand out whole saves.
+  const readMuch = readAtMost(600);
+  // Time travel reads these two after each save or step back, and a class shares one address.
+  const readVersions = readAtMost(3000);
+  const readOffers = readAtMost(1200);
+  const byName = refuseHidden('query', 'repoName');
+  router.get(
+    '/openPR',
+    readOffers,
+    refuseHidden('query', 'repo'),
+    refuseOthersOffers,
+    withSave(weighOffers, handleGetOpenPullRequests),
+  );
+  router.get('/commitHistory', readVersions, byName, handleGetCommits);
   router.get(
     '/getProjectDataAtCommit',
     readMuch,
+    byName,
     withSave(weighVersion, handleGetProjectDataWithCommit),
   );
-  router.get('/download/:repoName', readMuch, withSave(weighDownload, handleDownloadProject));
-  router.get('/getProjectData', readMuch, withSave(weighNewest, handleGetProjectData));
+  router.get(
+    '/download/:repoName',
+    readMuch,
+    refuseHidden('params', 'repoName'),
+    withSave(weighDownload, handleDownloadProject),
+  );
+  router.get('/getProjectData', readMuch, byName, withSave(weighNewest, handleGetProjectData));
   router.get('/allRepos', read, handleGetProjects);
   router.get('/maker/:username', read, handleGetMaker);
   router.get('/mine', read, withAccount(handleGetMine));
   router.get('/search', read, handleSearchProjects);
   router.get('/tagManifest', read, handleGetTagManifest);
-  router.get('/thumbnail/:repoName', read, handleGetThumbnail);
+  router.get('/thumbnail/:repoName', read, refuseHidden('params', 'repoName'), handleGetThumbnail);
 }
 
 // Each limit stands before the body is read, so a caller over it costs nothing.
@@ -96,6 +115,7 @@ function addNewProjects(router: Router, { checkFirst, withSave }: SaveGate, shar
     '/fork',
     make,
     body,
+    refuseHidden('body', 'repositoryName'),
     share.copy('repositoryName'),
     withSave(weighSource('repositoryName'), withAccount(handleForkProject)),
   );
@@ -103,6 +123,7 @@ function addNewProjects(router: Router, { checkFirst, withSave }: SaveGate, shar
     '/forkHistory',
     make,
     body,
+    refuseHidden('body', 'sourceRepo'),
     share.copy('sourceRepo'),
     withSave(weighSource('sourceRepo'), withAccount(handleForkWithHistory)),
   );

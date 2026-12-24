@@ -88,7 +88,7 @@ one it shows equal temperament from C4.
 - **Dragging a step on the circle** (custom only) moves it to where it is let go, in one edit step.
   Each custom step but 1/1 is a slider too: the arrow keys move it 1 cent, or 10 with Shift. A
   move that passes a neighbouring step is refused, like a typed one.
-- **Octave space** (custom only): type a new ratio for the custom
+- **Octave ratio** (custom only): type a new ratio for the custom
   temperament to repeat at, like `3/1`, and press **Change octave**. Each step keeps its share of
   the octave in cents, so a step halfway up stays halfway up. The ratio must be above 1/1. One
   edit step sets the steps and music's `custom-octave` setting.

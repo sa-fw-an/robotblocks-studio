@@ -32,7 +32,7 @@ test('offline, Track my project waits, and the project is made once the browser 
   const { planet, notify } = await showPlanet({ shown: 'menu' });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
   await vi.waitFor(() => {
     expect(planet.readMemory().mine[0]).toMatchObject({ title: 'Song', account: null });
@@ -69,7 +69,7 @@ test('offline, a saved moment waits in Time travel until the browser is back onl
   });
   fireEvent.click(screen.getByRole('button', { name: 'Save moment' }));
 
-  expect(await within(travelPanel()).findByText('Waits to sync')).toBeTruthy();
+  expect(await within(travelPanel()).findByText('Waits to go online')).toBeTruthy();
   expect(within(travelPanel()).getByText('On the bus')).toBeTruthy();
 });
 
@@ -93,6 +93,45 @@ test('a moment that waits goes to Planet before a newer one, so the newest work 
     expect(sentMessages(calls)).toEqual(['Moment A', 'Moment B']);
   });
   expect(await (await planet.openDrafts()).list()).toEqual([]);
+});
+
+test('a project whose answer was lost stays with who tracked it, also after they signed out', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  const { planet } = await showPlanet({ shown: 'menu' });
+  vi.stubGlobal('fetch', (url: string) => {
+    if (!url.includes('/create')) return Promise.resolve(Response.json([]));
+    planet.remember((memory) => ({ ...memory, account: null }));
+    return Promise.reject(new TypeError('the answer was lost'));
+  });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
+  await screen.findByText('Its blocks show in place of a picture.');
+  fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
+
+  await vi.waitFor(async () => {
+    expect(await (await planet.openDrafts()).list()).toMatchObject([{ username: 'ana' }]);
+  });
+});
+
+test('a moment that got no answer is sent again as the same one', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  const sent: unknown[] = [];
+  vi.stubGlobal('fetch', (url: string, options: { body: string }) => {
+    if (!url.includes('/edit')) return Promise.resolve(Response.json([]));
+    const { sendId } = JSON.parse(options.body) as { sendId: unknown };
+    sent.push(sendId);
+    if (sent.length === 1) return Promise.reject(new TypeError('the answer was lost'));
+    return Promise.resolve(Response.json({ sha: 's2' }));
+  });
+  await saveMomentInTimeTravel('Moment A');
+
+  window.dispatchEvent(new Event('online'));
+
+  await vi.waitFor(async () => {
+    expect(await (await planet.openDrafts()).list()).toEqual([]);
+  });
+  expect(sent).toEqual([expect.any(String), sent[0]]);
 });
 
 test('while an older moment can not go, a newer one waits behind it', async () => {
