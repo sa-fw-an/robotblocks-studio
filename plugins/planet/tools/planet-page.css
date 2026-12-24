@@ -311,6 +311,7 @@
 @media (pointer: coarse) {
   .planet-button,
   .planet-chips button,
+  .planet-search input,
   .planet-field :is(input, textarea) {
     min-height: var(--rbs-touch);
   }
