@@ -18,6 +18,8 @@ export const NOTES_PER_OCTAVE = LETTERS.length;
 export const MOST_ACCIDENTALS = 2;
 // A typed pitch with no octave, like `sol`, is in octave 4.
 const DEFAULT_OCTAVE = 4;
+// Longer text is no pitch, and reading 100,000 letters would freeze the page.
+const LONGEST_PITCH_TEXT = 100;
 const PITCH_WITH_OCTAVE = /^(.*?)\s*(-?\d+)$/;
 
 // x, * and 𝄪 also read as a double sharp, and 𝄫 as a double flat.
@@ -93,6 +95,7 @@ export function pitchToText(pitch: PitchValue): string {
 
 /** Reads text like `sol 4`, `G#4` or `sol` (octave 4) as a pitch in the fixed form. */
 export function readPitchText(text: string): PitchValue | undefined {
+  if (text.length > LONGEST_PITCH_TEXT) return undefined;
   const match = PITCH_WITH_OCTAVE.exec(text.trim());
   const nameText = match === null ? text : (match[1] ?? '');
   const octave = match === null ? DEFAULT_OCTAVE : Number(match[2]);

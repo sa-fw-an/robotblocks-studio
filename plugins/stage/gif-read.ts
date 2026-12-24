@@ -15,6 +15,8 @@ const TABLE_SIZE_BITS = 0x07;
 const HAS_TRANSPARENCY = 0x01;
 const DISPOSAL_SHIFT = 2;
 const DISPOSAL_BITS = 0x07;
+// A file of a few bytes can claim images of billions of pixels, so all its frames together may hold this many.
+const MOST_PIXELS = 250_000_000;
 
 /** One image in a GIF file as stored: a rectangle of color indices, and how to show it. */
 export type GifImage = {
@@ -127,11 +129,20 @@ function deinterlace(indices: Uint8Array, width: number, height: number): Uint8A
   return rows;
 }
 
-function readImage(bytes: Bytes, globalColors: Uint8Array | undefined, control: Control): GifImage {
+// Each image becomes a whole frame, and an image may be bigger than its frame.
+function countPixels(reading: Reading, width: number, height: number): void {
+  const { file } = reading;
+  reading.pixelCount += Math.max(width * height, file.width * file.height);
+  if (reading.pixelCount > MOST_PIXELS) throw new Error('The GIF file has too many pixels');
+}
+
+function readImage(reading: Reading): GifImage {
+  const { bytes, globalColors, control } = reading;
   const left = readNumber(bytes);
   const top = readNumber(bytes);
   const width = readNumber(bytes);
   const height = readNumber(bytes);
+  countPixels(reading, width, height);
   const flags = readByte(bytes);
   const colors = readColorTable(bytes, flags) ?? globalColors ?? new Uint8Array();
   const minCodeSize = readByte(bytes);
@@ -146,6 +157,7 @@ type Reading = {
   file: GifFile;
   globalColors: Uint8Array | undefined;
   control: Control;
+  pixelCount: number;
 };
 
 // Other extensions, like comments, are skipped.
@@ -169,6 +181,7 @@ export function readGif(data: Uint8Array): GifFile | undefined {
     file,
     globalColors: readColorTable(bytes, flags),
     control: NO_CONTROL,
+    pixelCount: 0,
   };
   // A file with no end marker ends where its bytes do, as browsers read it.
   while (bytes.position < data.length) {
@@ -177,7 +190,7 @@ export function readGif(data: Uint8Array): GifFile | undefined {
     if (kind === EXTENSION) {
       readExtension(reading);
     } else if (kind === IMAGE) {
-      file.images.push(readImage(bytes, reading.globalColors, reading.control));
+      file.images.push(readImage(reading));
       reading.control = NO_CONTROL;
     } else {
       throw new Error('The GIF file has a block the stage cannot read');

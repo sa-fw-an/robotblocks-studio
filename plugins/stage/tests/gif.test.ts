@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { composeFrames } from '../gif-frames';
+import { decodeLzw } from '../gif-lzw';
 import { readGif } from '../gif-read';
 import { writeGif } from './gif-bytes';
 import type { TestGif } from './gif-bytes';
@@ -175,4 +176,19 @@ test('a GIF cut short inside an image throws, so the browser loads it instead', 
   });
 
   expect(() => readGif(whole.subarray(0, whole.length - 6))).toThrow();
+});
+
+test('a GIF that claims codes wider than a color index throws, before it fills the memory', () => {
+  expect(() => decodeLzw(new Uint8Array([1, 2, 3]), 12, 10)).toThrow('wrong code size');
+});
+
+test('a tiny GIF that claims billions of pixels throws, so the browser loads it instead', () => {
+  const huge = writeGif({
+    width: 65_535,
+    height: 65_535,
+    colors: COLORS,
+    images: [{ width: 1, height: 1, indices: [1] }],
+  });
+
+  expect(() => readGif(huge)).toThrow('too many pixels');
 });

@@ -5,6 +5,7 @@ import type { OpenProblem } from './open-report';
 import type { ProgramSetup } from './program-setup';
 import { checkProjectRules } from './project-rules';
 import { readProjectFile } from './read-project-file';
+import { repairDeepBlocks } from './repair-deep-blocks';
 import { repairLinks } from './repair-links';
 import { repairLooseBlocks } from './repair-loose-blocks';
 import { repairSlots } from './repair-slots';
@@ -23,6 +24,7 @@ export function openProjectFile(
   const slotProblems = repairSlots(project, setup);
   const linkProblems = repairLinks(project, setup);
   const looseBlockProblems = repairLooseBlocks(project);
+  const deepBlockProblems = repairDeepBlocks(project);
   checkProjectRules(project, setup);
   return {
     project,
@@ -32,6 +34,7 @@ export function openProjectFile(
       ...slotProblems,
       ...linkProblems,
       ...looseBlockProblems,
+      ...deepBlockProblems,
       ...findPlaceholderProblems(project, setup),
     ],
   };

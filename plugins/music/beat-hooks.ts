@@ -22,6 +22,8 @@ import { soundingStack } from './stack-sound';
 
 // Actions belong to logic, so music finds them by the Start block's full name.
 const ACTION_BLOCK = 'logic.action';
+// The most beats listed for one note or bar, so a huge length or meter can't freeze the page.
+const MOST_BEATS = 10_000;
 
 function isSameName(first: string, second: string): boolean {
   return nameKey(first) === nameKey(second);
@@ -68,12 +70,15 @@ function firstBeatFrom(place: Fraction, countStart: Fraction, beatValue: Fractio
 // Every beat that starts inside the note, counted exactly from `countStart`.
 function beatTimesInside(note: NoteSpan, countStart: Fraction): number[] {
   const { beatValue } = note.meter;
+  const firstBeat = firstBeatFrom(note.before, countStart, beatValue);
   const times: number[] = [];
-  for (let beat = firstBeatFrom(note.before, countStart, beatValue); ; beat++) {
-    const place = addFractions(countStart, multiplyFractions(makeFraction(beat, 1), beatValue));
-    if (!isBefore(place, note.after)) return times;
+  for (let count = 0; count < MOST_BEATS; count++) {
+    const beat = makeFraction(firstBeat + count, 1);
+    const place = addFractions(countStart, multiplyFractions(beat, beatValue));
+    if (!isBefore(place, note.after)) break;
     times.push(secondsAt(note.stretch, place));
   }
+  return times;
 }
 
 const PULSES_PER_COMPOUND_BEAT = 3;
@@ -87,7 +92,7 @@ function defaultStrongBeats(beatsPerBar: number): number[] {
   const isCompound =
     beatsPerBar > PULSES_PER_COMPOUND_BEAT && beatsPerBar % PULSES_PER_COMPOUND_BEAT === 0;
   if (!isCompound) return [1];
-  const beats = beatsPerBar / PULSES_PER_COMPOUND_BEAT;
+  const beats = Math.min(beatsPerBar / PULSES_PER_COMPOUND_BEAT, MOST_BEATS);
   return Array.from({ length: beats }, (_beat, index) => 1 + index * PULSES_PER_COMPOUND_BEAT);
 }
 

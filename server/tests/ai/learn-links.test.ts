@@ -2,6 +2,9 @@ import { expect, test } from 'vitest';
 import { learnLinksFor, learnLinksRule } from '../../ai/learn-links.ts';
 import { takeLinks, withoutLinks } from '../../ai/take-links.ts';
 
+// Reading every place again from every letter takes seconds, and the server answers nobody meanwhile.
+const MOST_READ_MS = 500;
+
 test('a question about rhythm is offered two places to play and two to read', () => {
   const links = learnLinksFor('How do I make a drum rhythm?');
 
@@ -72,3 +75,11 @@ test.each(['Try mouse.forward(100) next.', 'It is 1/4.And then 3.5 beats, e.g. a
     expect(withoutLinks(words)).toBe(words);
   },
 );
+
+test.each(['[', '-', '1.', '[a]('])('an answer of 40,000 letters of %s is read at once', (part) => {
+  const start = performance.now();
+
+  withoutLinks(part.repeat(40_000 / part.length));
+
+  expect(performance.now() - start).toBeLessThan(MOST_READ_MS);
+});

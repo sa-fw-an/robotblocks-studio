@@ -55,8 +55,7 @@ function perfectOctaves(octaves: number, isBelow: boolean): string {
 function nameOfSize(size: number, letterGap: number, octaves: number): string {
   if (size <= LARGEST_NAMED)
     return NAMES_BY_SEMITONES[size]?.[letterGap] ?? `${String(size)} steps`;
-  let within = size;
-  while (within > SEMITONES_PER_OCTAVE) within -= SEMITONES_PER_OCTAVE;
+  const within = ((size - 1) % SEMITONES_PER_OCTAVE) + 1;
   const name = NAMES_BY_SEMITONES[within]?.[letterGap] ?? `${String(within)} steps`;
   // A diminished octave is one of the octaves already.
   const isOctave = letterGap === 0 && within === DIMINISHED_OCTAVE;

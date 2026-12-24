@@ -38,7 +38,7 @@ function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
     if (thread === undefined) return 'finished';
     if (thread.time > maxTime) return 'timeLimit';
     runThread(state, thread);
-    if (state.blocksAllowed === 0) return 'blockLimit';
+    if (state.blocksAllowed === 0 || state.mouthsAllowed <= 0) return 'blockLimit';
   }
 }
 
@@ -60,6 +60,7 @@ export function finishHeadless(prepared: PreparedRun, options: HeadlessOptions):
   const { state, messages } = prepared;
   startPlayRun(state, options.seed, true);
   state.blocksAllowed = MAX_BLOCKS;
+  state.mouthsAllowed = MAX_BLOCKS;
   const reason = runToEnd(state, options);
   const errors = messages.filter((message) => message.name === 'run.blockFailed');
   const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
