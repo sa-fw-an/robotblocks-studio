@@ -154,13 +154,13 @@ export function MyProjects({ planet, ask }: MineProps): ReactNode {
   useOwnProjects(planet);
   const picked = pickedProject(planet);
   const isTravel = picked !== undefined && picked.repoName === planet.picked;
-  const { back, list, pick, goBack } = usePhoneScreens(planet, isTravel);
+  const { back, list, pick, goBack, goBackOnEscape } = usePhoneScreens(planet, isTravel);
   if (picked === undefined) return <NoneYet planet={planet} ask={ask} />;
   const all = myProjects(planet.memory);
   const hasMany = all.length > FEW_PROJECTS;
   const shown = hasMany ? all.filter((mine) => matches(mine, typed)) : all;
   return (
-    <div className={isTravel ? 'planet-mine is-travel' : 'planet-mine'}>
+    <div className={isTravel ? 'planet-mine is-travel' : 'planet-mine'} onKeyDown={goBackOnEscape}>
       <div ref={list} className="planet-mine-list">
         <SignedOutNote planet={planet} />
         {hasMany && <FindBox label={find('search')} typed={typed} setTyped={setTyped} />}
