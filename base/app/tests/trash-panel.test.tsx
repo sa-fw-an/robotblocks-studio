@@ -270,3 +270,21 @@ test('deleting more than 100 stacks at once keeps every one in the trash, and Re
     expect(mounted.editor.trash.getState().items).toHaveLength(120);
   });
 });
+
+test('undoing a delete leaves an older item from the same example in the trash', async () => {
+  const mounted = await mountEditor(makeProject());
+  deleteBlocks(mounted.editor, 'b1', false);
+  const [newer] = mounted.editor.trash.getState().items;
+  if (newer === undefined) throw new Error('The trash is empty');
+  // The example opened again has the same ids, so its delete makes a second item with the same top.
+  mounted.editor.trash.setState({
+    items: [newer, { ...newer, deletedAt: newer.deletedAt - MINUTE_MS }],
+  });
+
+  mounted.source.undo();
+
+  await waitFor(() => {
+    const left = mounted.editor.trash.getState().items;
+    expect(left.map((item) => item.deletedAt)).toEqual([newer.deletedAt - MINUTE_MS]);
+  });
+});
