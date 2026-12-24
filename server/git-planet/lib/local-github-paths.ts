@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { config } from '../config/git-config.ts';
 import { httpError } from './http-error.ts';
 
@@ -31,7 +31,8 @@ export function isSafeName(name: string): boolean {
 /** The folder of a repo's bare git repository, which may not exist yet. */
 export function repoFolder(repo: string): string {
   if (!isSafeName(repo)) throw httpError(404, 'Not Found');
-  return join(localGithubDir(), 'repos', localOrg(), repo);
+  // A copy is pushed from a temporary folder, where a path from the server's own folder would lead nowhere.
+  return resolve(localGithubDir(), 'repos', localOrg(), repo);
 }
 
 /** The folder of a repo that exists, or a 404 error like GitHub's. */
