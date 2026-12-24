@@ -218,3 +218,14 @@ describe('Opening a file with each problem repairs it and lists it in the report
     repairCase.checkRepaired(program.read());
   });
 });
+
+test('a file with 45,000 loose blocks opens in seconds, each block in its own stack', () => {
+  const { setup } = makeSetup();
+  const program = createProgram(setup, makeProject({}, []));
+  const names = Array.from({ length: 45_000 }, (_name, index) => `b${String(index)}`);
+  const blocks = Object.fromEntries(names.map((name) => [name, PRINT_A]));
+
+  program.open(JSON.stringify(makeProject(blocks, [])));
+
+  expect(program.read().stacks).toHaveLength(45_000);
+});

@@ -1,6 +1,6 @@
 import type { BlockId, Project, Stack } from '@rbs/plugin-api';
 import { sortedBlocks } from './block-order';
-import { cutLink, makeOwnStack } from './cut-link';
+import { cutLink, makeOwnStacks } from './cut-link';
 import { listLinks } from './links';
 import type { OpenProblem } from './open-report';
 import { makeDefinitionFinder } from './placeholders';
@@ -22,13 +22,15 @@ function removeBrokenLinks(project: Project): OpenProblem[] {
 function removeBadStacks(project: Project): OpenProblem[] {
   const problems: OpenProblem[] = [];
   const keptStacks: Stack[] = [];
+  const keptTops = new Set<BlockId>();
   for (const stack of project.stacks) {
     if (project.blocks[stack.top] === undefined) {
       problems.push({ kind: 'brokenLink', block: stack.top });
-    } else if (keptStacks.some((kept) => kept.top === stack.top)) {
+    } else if (keptTops.has(stack.top)) {
       problems.push({ kind: 'twoParents', block: stack.top });
     } else {
       keptStacks.push(stack);
+      keptTops.add(stack.top);
     }
   }
   project.stacks = keptStacks;
@@ -55,6 +57,7 @@ function removeSecondParents(project: Project): OpenProblem[] {
 function detachMisplacedBlocks(project: Project, setup: ProgramSetup): OpenProblem[] {
   const findDefinition = makeDefinitionFinder(project, setup);
   const problems: OpenProblem[] = [];
+  const detached: BlockId[] = [];
   for (const [id, block] of sortedBlocks(project)) {
     const definition = findDefinition(block);
     for (const link of listLinks(block)) {
@@ -63,10 +66,11 @@ function detachMisplacedBlocks(project: Project, setup: ProgramSetup): OpenProbl
       const problem = findShapeProblem(id, definition, link, childDefinition);
       if (problem === undefined) continue;
       cutLink(block, link.spot);
-      makeOwnStack(project, link.child);
+      detached.push(link.child);
       problems.push(problem);
     }
   }
+  makeOwnStacks(project, detached);
   return problems;
 }
 
