@@ -95,6 +95,27 @@ test('a moment that waits goes to Planet before a newer one, so the newest work 
   expect(await (await planet.openDrafts()).list()).toEqual([]);
 });
 
+test('a moment that got no answer is sent again as the same one', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  const sent: unknown[] = [];
+  vi.stubGlobal('fetch', (url: string, options: { body: string }) => {
+    if (!url.includes('/edit')) return Promise.resolve(Response.json([]));
+    const { sendId } = JSON.parse(options.body) as { sendId: unknown };
+    sent.push(sendId);
+    if (sent.length === 1) return Promise.reject(new TypeError('the answer was lost'));
+    return Promise.resolve(Response.json({ sha: 's2' }));
+  });
+  await saveMomentInTimeTravel('Moment A');
+
+  window.dispatchEvent(new Event('online'));
+
+  await vi.waitFor(async () => {
+    expect(await (await planet.openDrafts()).list()).toEqual([]);
+  });
+  expect(sent).toEqual([expect.any(String), sent[0]]);
+});
+
 test('while an older moment can not go, a newer one waits behind it', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const { planet } = await showPlanet({ shown: 'mine' });

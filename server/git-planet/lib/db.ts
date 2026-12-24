@@ -2,7 +2,13 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { SQLOutputValue } from 'node:sqlite';
-import { ACCOUNT_TABLES, DELETED_NAMES_TABLE, PROJECT_TABLES, SEARCH_INDEX } from './db-tables.ts';
+import {
+  ACCOUNT_TABLES,
+  DELETED_NAMES_TABLE,
+  PROJECT_TABLES,
+  SEARCH_INDEX,
+  SENT_SAVES_TABLE,
+} from './db-tables.ts';
 
 const DEFAULT_PATH = 'data/projects.sqlite';
 const IN_MEMORY = ':memory:';
@@ -20,6 +26,7 @@ export function openDatabase(path: string): DatabaseSync {
   db.exec(PROJECT_TABLES);
   db.exec(ACCOUNT_TABLES);
   db.exec(DELETED_NAMES_TABLE);
+  db.exec(SENT_SAVES_TABLE);
   db.exec(SEARCH_INDEX);
   return db;
 }

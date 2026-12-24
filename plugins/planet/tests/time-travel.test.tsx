@@ -144,6 +144,7 @@ test('Save this moment sends the open project as a new version with its message'
       path: '/edit',
       method: 'PUT',
       body: {
+        sendId: expect.any(String) as string,
         repoName: 'my-tune',
         projectData: SAVE_BASE64,
         commitMessage: 'Faster',

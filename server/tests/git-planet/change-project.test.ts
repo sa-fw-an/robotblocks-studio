@@ -212,3 +212,45 @@ test('a hidden project is not reached by its name in other capitals', async () =
 
   expect(status).toBe(404);
 });
+
+test('a project sent again after a lost answer is made only once', async () => {
+  const address = await startPlanet();
+  const body = { repoName: 'sent-twice', projectData: 'b25l', sendId: 'send1' };
+
+  const first = await send(address, 'POST', '/create', body);
+  const second = await send(address, 'POST', '/create', body);
+
+  expect(second).toEqual(first);
+  const { count } = getDb()
+    .prepare("SELECT COUNT(*) AS count FROM projects WHERE repoName LIKE 'sent-twice%'")
+    .get() ?? { count: 0 };
+  expect(count).toBe(1);
+});
+
+test('a moment sent twice, even at the same time, is saved only once', async () => {
+  const address = await startPlanet();
+  await make(address, 'one-moment');
+  const edit = { repoName: 'one-moment', projectData: 'dHdv', commitMessage: 'A', sendId: 'send2' };
+
+  const [first, second] = await Promise.all([
+    send(address, 'PUT', '/edit', edit),
+    send(address, 'PUT', '/edit', edit),
+  ]);
+  const third = await send(address, 'PUT', '/edit', edit);
+
+  expect([second, third]).toEqual([first, first]);
+  const { body: commits } = await send(address, 'GET', '/commitHistory?repoName=one-moment');
+  const messages = JSON.stringify(commits).match(/"message":"A"/g);
+  expect(messages).toHaveLength(1);
+});
+
+test('a save that failed can be sent again with the same id', async () => {
+  const address = await startPlanet();
+  const edit = { repoName: 'late-song', projectData: 'dHdv', commitMessage: 'A', sendId: 'send3' };
+  const early = await send(address, 'PUT', '/edit', edit);
+  await make(address, 'late-song');
+
+  const again = await send(address, 'PUT', '/edit', edit);
+
+  expect([early.status, again.status]).toEqual([404, 200]);
+});
