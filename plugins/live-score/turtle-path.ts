@@ -8,6 +8,8 @@ export type PathLine = { points: PathPoint[]; isPenDown: boolean };
 
 // An arc is drawn as short straight pieces, each turning this many degrees.
 const ARC_STEP_DEGREES = 10;
+// The most pieces in one arc, so a huge angle from a file can't freeze the page.
+const MOST_ARC_STEPS = 5000;
 // Room around the drawing, as a share of its size, so no line sits on the edge.
 const MARGIN_SHARE = 0.1;
 // A drawing smaller than this, in stage units, is drawn this big, so a dot doesn't fill the box.
@@ -27,7 +29,8 @@ function arcPoints(from: Pose, angle: number, radius: number): PathPoint[] {
   const start = toRadians(from.heading);
   const centreX = from.x + side * radius * Math.cos(start);
   const centreY = from.y - side * radius * Math.sin(start);
-  const stepCount = Math.max(1, Math.ceil(Math.abs(angle) / ARC_STEP_DEGREES));
+  const wantedSteps = Math.max(1, Math.ceil(Math.abs(angle) / ARC_STEP_DEGREES));
+  const stepCount = Math.min(wantedSteps, MOST_ARC_STEPS);
   const points = [pointOf(from)];
   for (let index = 1; index <= stepCount; index++) {
     const turned = start + toRadians((angle * index) / stepCount);

@@ -23,6 +23,8 @@ const MARGIN_STEPS = 4;
 // A grand staff's bass staff sits this many steps lower than the pitches alone would put it, so
 // eight spaces part the two staves (two staff heights), with room for ledger lines round middle C.
 const GRAND_STAFF_GAP_STEPS = 12;
+// A pitch far past hearing would need millions of short lines and freeze the page.
+const MOST_LEDGERS = 100;
 
 /** Treble for notes from middle C up, bass for notes up to middle C, and a grand staff when they go below and above it. */
 export function chooseClef(steps: readonly number[]): Clef {
@@ -46,8 +48,10 @@ export function ledgerSteps(step: number, clef: Clef): number[] {
   const highest = Math.max(...lines);
   const lowest = Math.min(...lines);
   const ledgers: number[] = [];
-  for (let ledger = highest + 2; ledger <= step; ledger += 2) ledgers.push(ledger);
-  for (let ledger = lowest - 2; ledger >= step; ledger -= 2) ledgers.push(ledger);
+  for (let count = 1; count <= MOST_LEDGERS; count++) {
+    if (highest + 2 * count <= step) ledgers.push(highest + 2 * count);
+    if (lowest - 2 * count >= step) ledgers.push(lowest - 2 * count);
+  }
   if (clef === 'grand' && step === MIDDLE_C) ledgers.push(MIDDLE_C);
   return ledgers;
 }
