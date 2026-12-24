@@ -140,5 +140,9 @@ test('Enter in the tag box adds the tag and keeps the form open', async () => {
 
   const chip = screen.getByRole('button', { name: 'happy-tune' });
   expect(chip.getAttribute('aria-pressed')).toBe('true');
+  // A picked tag shows a cross, and a press takes it off.
+  expect(chip.querySelector('svg')).not.toBeNull();
+  fireEvent.click(chip);
+  expect(screen.queryByRole('button', { name: 'happy-tune' })).toBeNull();
   expect(box.value).toBe('');
 });
