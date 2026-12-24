@@ -46,6 +46,8 @@ export type Program = ProgramApi & {
   closeRunGroup(): void;
   // Shares the open project with other people's apps, as `api.sharing.start` says.
   share(options: SharingOptions): SharedProject;
+  // True while other people's apps share the open project.
+  isShared(): boolean;
 };
 
 type ProgramState = {
@@ -213,6 +215,13 @@ function firstState(setup: ProgramSetup, firstProject: Project): ProgramState {
   return { setup, project: firstProject, undoSteps: [], redoSteps: [], isRunGroupOpen: false };
 }
 
+function makeHistoryChecks(state: ProgramState): Pick<Program, 'canUndo' | 'canRedo'> {
+  return {
+    canUndo: () => state.undoSteps.length > 0,
+    canRedo: () => state.redoSteps.length > 0,
+  };
+}
+
 export function createProgram(setup: ProgramSetup, firstProject: Project): Program {
   const state = firstState(setup, firstProject);
   return {
@@ -227,8 +236,7 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
       redo(state);
     },
     findSlotValues: (slotType) => findSlotValues(state.project, state.setup, slotType),
-    canUndo: () => state.undoSteps.length > 0,
-    canRedo: () => state.redoSteps.length > 0,
+    ...makeHistoryChecks(state),
     open: (fileText) => open(state, fileText),
     check: (fileText) => openProjectFile(fileText, state.setup),
     merge: (fileText, place) => merge(state, fileText, place),
@@ -252,5 +260,6 @@ export function createProgram(setup: ProgramSetup, firstProject: Project): Progr
       state.isRunGroupOpen = false;
     },
     share: (options) => share(state, options),
+    isShared: () => state.shared !== undefined,
   };
 }

@@ -16,7 +16,7 @@ import { readExampleAssets } from './example-assets';
 import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
 import type { UnsavedProject } from './backup';
-import { catchUpOnReturn } from './catch-up';
+import { catchUp, catchUpOnReturn } from './catch-up';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
 import {
@@ -305,12 +305,28 @@ function makeFileActions(running: Running) {
   };
 }
 
+// Starts autosave, and hears and tells other tabs what is saved.
+function startRunning(parts: ProjectStorageParts): Running {
+  const autosave = startAutosave(parts);
+  const otherTabs = watchOtherTabs(parts.channelName, {
+    onOpenElsewhere: parts.onOpenElsewhere,
+    // A tab in the background may be playing, so it waits until the user comes back to it.
+    onSavedElsewhere: () => {
+      if (document.hasFocus()) void catchUp(running);
+    },
+  });
+  const running: Running = { ...parts, autosave, otherTabs };
+  autosave.onSaveState((state) => {
+    if (state === 'saved') otherTabs.tellSaved(parts.program.read().id);
+  });
+  catchUpOnReturn(running);
+  return running;
+}
+
 /** Starts autosave and the other-tab warning, and gives back the storage part's actions. */
 export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage {
-  const autosave = startAutosave(parts);
-  const otherTabs = watchOtherTabs(parts.channelName, parts.onOpenElsewhere);
-  const running: Running = { ...parts, autosave, otherTabs };
-  catchUpOnReturn(running);
+  const running = startRunning(parts);
+  const { autosave } = running;
   return {
     appStorage: {
       ...makeUserSettings(parts.database),

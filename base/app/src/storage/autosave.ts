@@ -81,21 +81,21 @@ function makeSaveTimers(save: () => Promise<void>) {
   };
 }
 
-// Phones and tablets kill hidden tabs without warning.
-function saveWhenPageHides(save: () => Promise<void>): void {
+// Phones and tablets kill hidden tabs without warning. A window that loses the focus stays visible, but its project may
+// be open in the window the user goes to.
+function saveWhenPageIsLeft(save: () => Promise<void>): void {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') void save();
   });
-  window.addEventListener('pagehide', () => {
-    void save();
-  });
+  window.addEventListener('pagehide', () => void save());
+  window.addEventListener('blur', () => void save());
 }
 
 function writeChangeTime({ program, source }: AutosaveParts): void {
   program.setModified(changeTime(source.read().created));
 }
 
-/** Starts autosave: 1 s after the last change, at least every 5 s while changes go on, and when the tab is hidden. */
+/** Starts autosave: 1 s after the last change, at least every 5 s while changes go on, and when the tab is left. */
 export function startAutosave(parts: AutosaveParts): Autosave {
   const saveStates = makeSaveStates();
   const saveInBackground = () => unlessDiskFull(flush());
@@ -133,7 +133,7 @@ export function startAutosave(parts: AutosaveParts): Autosave {
     changeCount += 1;
     timers.schedule();
   });
-  saveWhenPageHides(saveInBackground);
+  saveWhenPageIsLeft(saveInBackground);
   return {
     flush,
     saveInBackground,
