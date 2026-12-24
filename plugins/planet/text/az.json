@@ -115,8 +115,7 @@
     "notOpen": "Anlarını yadda saxlamaq üçün bu layihəni aç.",
     "waitingNote": "Burada saxlananlardan {count} ədədi sinxronlaşmanı gözləyir. Daha {room} ədədi gözləyə bilər.",
     "share": "Planetdə paylaş…",
-    "hide": "Planetdən çıxar",
-    "hideNote": "Siləndən sonra onu səndən başqa heç kim aça bilməz, keçidlə belə.",
+    "hide": "Planetdən çıxar…",
     "branch": "Budaq yarat…",
     "duplicate": "Nüsxəsini yarat",
     "offer": "Dəyişikliklərimi təklif et…",
@@ -197,6 +196,12 @@
     "title": "Bu layihə silinsin?",
     "body": "“{message}” hələ Planet-ə getməyib. Onun bu brauzerdə gözləyən bütün anları da silinir və geri qayıtmır. Açıq layihən olduğu kimi qalır.",
     "confirm": "Sil",
+    "cancel": "Saxla"
+  },
+  "hideDialog": {
+    "title": "Planetdən çıxar?",
+    "body": "Siləndən sonra onu səndən başqa heç kim aça bilməz, keçidlə belə.",
+    "confirm": "Çıxar",
     "cancel": "Saxla"
   },
   "deleteProjectDialog": {

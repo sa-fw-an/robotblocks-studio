@@ -21,6 +21,7 @@ export type Dialog =
   | { kind: 'track' }
   | { kind: 'share'; target: MyProject }
   | { kind: 'details'; target: MyProject }
+  | { kind: 'hide'; target: MyProject }
   | { kind: 'delete'; target: MyProject }
   // `then` is the moment to go back to once it is saved, from the unsaved-changes question.
   | { kind: 'moment'; target: MyProject; then: Moment | null }
@@ -132,15 +133,18 @@ function RemoveQuestion({ planet, dialog, ask }: OwnProps<'remove'>): ReactNode 
   );
 }
 
-function DeleteQuestion({ planet, dialog, ask }: OwnProps<'delete'>): ReactNode {
+// Before a project is taken off Planet: from everyone else, or for good.
+function TakeOffQuestion({ planet, dialog, ask }: OwnProps<'hide' | 'delete'>): ReactNode {
+  const isHide = dialog.kind === 'hide';
   return (
     <AskDialog
       api={planet.api}
-      words="deleteProjectDialog"
+      words={isHide ? 'hideDialog' : 'deleteProjectDialog'}
       fill={{ title: dialog.target.title }}
       confirm={() => {
         ask(null);
-        planet.deleteProject(dialog.target);
+        if (isHide) planet.hide(dialog.target);
+        else planet.deleteProject(dialog.target);
       }}
       cancel={() => {
         ask(null);
@@ -191,6 +195,7 @@ type TaskKind =
   | 'track'
   | 'share'
   | 'details'
+  | 'hide'
   | 'delete'
   | 'moment'
   | 'goBack'
@@ -208,8 +213,9 @@ function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
       return <ShareForm planet={planet} dialog={dialog} ask={ask} />;
     case 'details':
       return <EditForm planet={planet} dialog={dialog} ask={ask} />;
+    case 'hide':
     case 'delete':
-      return <DeleteQuestion planet={planet} dialog={dialog} ask={ask} />;
+      return <TakeOffQuestion planet={planet} dialog={dialog} ask={ask} />;
     case 'moment':
       return <SaveMoment planet={planet} dialog={dialog} ask={ask} />;
     case 'goBack':

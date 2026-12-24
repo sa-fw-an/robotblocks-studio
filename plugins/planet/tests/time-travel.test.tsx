@@ -266,3 +266,19 @@ test('a remix offers its changes to the project it came from', async () => {
     });
   });
 });
+
+test('Remove from Planet says first that nobody else can open it, and only then removes it', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, isShown: true }] });
+  const calls = fakeServer({ ...HISTORY, '/toggleVisibility': { success: true, visible: false } });
+  const { planet } = await showPlanet({ shown: 'mine' });
+
+  fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Remove from Planet…' }));
+  const question = screen.getByRole('alertdialog', { name: 'Remove from Planet?' });
+  within(question).getByText('Once removed, nobody but you can open it, even with the link.');
+  expect(calls.some((call) => call.path === '/toggleVisibility')).toBe(false);
+  fireEvent.click(within(question).getByRole('button', { name: 'Remove' }));
+
+  await vi.waitFor(() => {
+    expect(planet.readMemory().mine[0]?.isShown).toBe(false);
+  });
+});

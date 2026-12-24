@@ -115,8 +115,7 @@
     "notOpen": "Apri questo progetto per salvare i suoi momenti.",
     "waitingNote": "Momenti salvati qui che aspettano di sincronizzarsi: {count}. Ne possono aspettare ancora {room}.",
     "share": "Condividi sul Pianeta…",
-    "hide": "Togli dal Pianeta",
-    "hideNote": "Una volta tolto, nessuno tranne te può aprirlo, nemmeno con il link.",
+    "hide": "Togli dal Pianeta…",
     "branch": "Crea un ramo…",
     "duplicate": "Duplica",
     "offer": "Proponi le mie modifiche…",
@@ -197,6 +196,12 @@
     "title": "Rimuovere questo progetto?",
     "body": "“{message}” non è ancora arrivato sul Pianeta. Si rimuovono anche tutti i suoi momenti in attesa in questo browser, e non possono tornare. Il progetto aperto resta com'è.",
     "confirm": "Rimuovi",
+    "cancel": "Tienilo"
+  },
+  "hideDialog": {
+    "title": "Togli dal Pianeta?",
+    "body": "Una volta tolto, nessuno tranne te può aprirlo, nemmeno con il link.",
+    "confirm": "Togli",
     "cancel": "Tienilo"
   },
   "deleteProjectDialog": {
