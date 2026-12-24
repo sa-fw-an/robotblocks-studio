@@ -5,6 +5,17 @@ import { connectRun } from '../src/window/run-source';
 import { makeFakeEngine, makeFakeMessages, makeStartProject } from './window-fakes';
 
 const START = defineBlock({ name: 'start', palette: 'waves', shape: 'start', trigger: 'play' });
+const DEPTH = defineBlock({
+  name: 'depth',
+  palette: 'waves',
+  shape: 'value',
+  gives: 'number',
+  run: () => 3,
+});
+const BLOCKS = new Map([
+  ['sea.start', START],
+  ['sea.depth', DEPTH],
+]);
 
 function setUp(project: Project = makeStartProject()) {
   const messages = makeFakeMessages();
@@ -13,7 +24,7 @@ function setUp(project: Project = makeStartProject()) {
     engine,
     messages,
     readProject: () => project,
-    findBlock: (fullName) => (fullName === 'sea.start' ? START : undefined),
+    findBlock: (fullName) => BLOCKS.get(fullName),
   });
   return { run, engine, calls, finish, messages };
 }
@@ -154,4 +165,13 @@ test('while an export works, Play, Step and a tapped stack start no run', async 
   await run.play();
 
   expect(calls.map(([name]) => name)).toEqual(['stop', 'play']);
+});
+
+test('a tap on a value block that stands alone runs nothing', async () => {
+  const { run, calls } = setUp({ ...makeStartProject(), blocks: { b1: { name: 'sea.depth' } } });
+
+  await run.runStack('b1');
+
+  expect(calls).toEqual([]);
+  expect(run.read().status).toBe('stopped');
 });
