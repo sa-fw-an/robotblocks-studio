@@ -11,6 +11,8 @@ import { afterReplace, afterRestore } from './planet-memory';
 import type { PlanetMemory } from './planet-memory';
 import { makeSharedBlocks } from './shared-blocks';
 import type { SharedBlocks } from './shared-blocks';
+import { makeVersionSaves } from './version-saves';
+import type { VersionSaves } from './version-saves';
 
 /** What Planet shows now: nothing, its menu, or the Planet page at one of its screens. */
 export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
@@ -52,6 +54,8 @@ export type PlanetState = {
   pictures: Map<string, Promise<string | null>>;
   // How each moment in Time travel looks, by its repo and id, drawn once.
   momentLooks: Map<string, Promise<MomentLook | null>>;
+  /** The saves of the versions looked at last. */
+  versionSaves: VersionSaves;
   /** The projects read to draw their blocks. */
   sharedBlocks: SharedBlocks;
   /** The moments the open project has been at, so "You are here" follows Undo and Redo. */
@@ -188,6 +192,7 @@ function makePlanetState(): PlanetState {
     hasUnsavedChanges: (project) => project !== savedProject,
     pictures: new Map(),
     momentLooks: new Map(),
+    versionSaves: makeVersionSaves(),
     sharedBlocks: makeSharedBlocks(),
     places: makeMomentPlaces(),
     sentDrafts: new Map(),
