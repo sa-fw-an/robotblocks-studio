@@ -20,6 +20,24 @@ const NET_TOOL = {
   minHeight: 120,
 } as const;
 
+// Its stage piece says when a run has given it something to see.
+const SEA: PluginContents = {
+  ...SEA_WITH_PIECES,
+  messages: [...(SEA_WITH_PIECES.messages ?? []), 'drew'],
+  pieces: SEA_WITH_PIECES.pieces?.map((piece) =>
+    piece.space === 'stage' ? { ...piece, shownOn: 'sea.drew' } : piece,
+  ),
+};
+
+type Shown = Awaited<ReturnType<typeof showWindow>>;
+
+async function draw({ kernel }: Shown): Promise<void> {
+  await act(async () => {
+    kernel.apiFor('sea').messages.send('sea.drew', null);
+    await Promise.resolve();
+  });
+}
+
 function phoneView(): string | undefined {
   return document.querySelector<HTMLElement>('.rbs-window')?.dataset.phoneView;
 }
@@ -38,7 +56,7 @@ async function press(name: string): Promise<void> {
 // A phone with a project that Play can start.
 async function showPhone(options: Parameters<typeof showWindow>[0] = {}) {
   fakePhoneScreen();
-  const shown = await showWindow(options);
+  const shown = await showWindow({ contents: SEA, ...options });
   act(() => {
     shown.program.apply(addStart('b1'));
   });
@@ -46,11 +64,12 @@ async function showPhone(options: Parameters<typeof showWindow>[0] = {}) {
 }
 
 test('on a phone, Play on the blocks shows the stage, and its tab is the chosen one', async () => {
-  await showPhone();
+  const shown = await showPhone();
   const play = screen.getByRole('button', { name: 'Play' });
   play.focus();
 
   await press('Play');
+  await draw(shown);
 
   expect(phoneView()).toBe('stage');
   expect(screen.getByRole('tab', { name: 'Stage' }).getAttribute('aria-selected')).toBe('true');
@@ -63,6 +82,7 @@ test("a plugin's api.tools.play, like a shared link's Play, shows the stage too"
   await act(async () => {
     await shown.run.play();
   });
+  await draw(shown);
 
   expect(phoneView()).toBe('stage');
 });
@@ -70,6 +90,7 @@ test("a plugin's api.tools.play, like a shared link's Play, shows the stage too"
 test('a block that fails brings the blocks back and shows that block', async () => {
   const shown = await showPhone();
   await press('Play');
+  await draw(shown);
 
   act(() => {
     shown.fail('b1');
@@ -82,6 +103,7 @@ test('a block that fails brings the blocks back and shows that block', async () 
 test('Blocks tapped during a run stays, and so does a Stage the person tapped when a block fails', async () => {
   const shown = await showPhone();
   await press('Play');
+  await draw(shown);
 
   openTab('Blocks');
   await press('Pause');
@@ -98,39 +120,44 @@ test('Blocks tapped during a run stays, and so does a Stage the person tapped wh
 test('the next Play shows the stage again', async () => {
   const shown = await showPhone();
   await press('Play');
+  await draw(shown);
   openTab('Blocks');
   act(() => {
     shown.finish();
   });
 
   await press('Play');
+  await draw(shown);
 
   expect(phoneView()).toBe('stage');
 });
 
 test('Play with no Start block stays on the blocks', async () => {
   fakePhoneScreen();
-  await showWindow();
+  const shown = await showWindow({ contents: SEA });
 
   await press('Play');
+  await draw(shown);
 
   expect(phoneView()).toBe('blocks');
   expect(screen.getByText('Play needs a Start block.')).toBeTruthy();
 });
 
 test('Step stays on the blocks', async () => {
-  await showPhone();
+  const shown = await showPhone();
 
   await press('Step');
+  await draw(shown);
 
   expect(phoneView()).toBe('blocks');
 });
 
 test('Play with Slow on stays on the blocks', async () => {
-  await showPhone();
+  const shown = await showPhone();
   await press('Slow');
 
   await press('Play');
+  await draw(shown);
 
   expect(phoneView()).toBe('blocks');
 });
@@ -141,21 +168,23 @@ test('a tap that runs one stack stays on the blocks', async () => {
   await act(async () => {
     await shown.run.runStack('b1');
   });
+  await draw(shown);
 
   expect(phoneView()).toBe('blocks');
 });
 
 test('Play pressed in the Tools tab stays there', async () => {
-  await showPhone();
+  const shown = await showPhone();
   openTab('Tools');
 
   await press('Play');
+  await draw(shown);
 
   expect(phoneView()).toBe('tools');
 });
 
 test('Play pressed while a tool covers the blocks keeps the blocks under it', async () => {
-  const contents: PluginContents = { ...SEA_WITH_PIECES, tools: [NET_TOOL] };
+  const contents: PluginContents = { ...SEA, tools: [NET_TOOL] };
   const shown = await showPhone({ contents });
   act(() => {
     shown.toolStore.open('sea.net');
@@ -164,14 +193,16 @@ test('Play pressed while a tool covers the blocks keeps the blocks under it', as
   await act(async () => {
     await shown.run.play();
   });
+  await draw(shown);
 
   expect(phoneView()).toBe('blocks');
 });
 
 test('with no plugin that has a stage, Play stays on the blocks', async () => {
-  await showPhone({ contents: { ...SEA_WITH_PIECES, pieces: [] } });
+  const shown = await showPhone({ contents: { ...SEA, pieces: [] } });
 
   await press('Play');
+  await draw(shown);
 
   expect(phoneView()).toBe('blocks');
 });
@@ -189,6 +220,7 @@ test('Ctrl Enter in the blocks shows the stage and moves the focus there, then b
     fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Enter', ctrlKey: true });
     await Promise.resolve();
   });
+  await draw(shown);
   expect(phoneView()).toBe('stage');
   expect(document.activeElement?.id).toBe('rbs-stage');
 
@@ -201,12 +233,33 @@ test('Ctrl Enter in the blocks shows the stage and moves the focus there, then b
 
 test('on a wide window Play leaves the layout alone', async () => {
   matchOnly([]);
-  const shown = await showWindow();
+  const shown = await showWindow({ contents: SEA });
   act(() => {
     shown.program.apply(addStart('b1'));
   });
 
   await press('Play');
+  await draw(shown);
 
   expect(phoneView()).toBeUndefined();
+});
+
+test('a project that only makes sound stays on the blocks', async () => {
+  await showPhone();
+
+  await press('Play');
+
+  expect(phoneView()).toBe('blocks');
+});
+
+test('a block that fails before anything is drawn leaves the person on the blocks for that run', async () => {
+  const shown = await showPhone();
+  await press('Play');
+
+  act(() => {
+    shown.fail('b1');
+  });
+  await draw(shown);
+
+  expect(phoneView()).toBe('blocks');
 });
