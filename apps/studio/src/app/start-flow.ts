@@ -5,8 +5,13 @@ import { readPresetChoice } from '../presets/preset-choice';
 /** The start screen to show over the window now: the intro, then the picker, each only once; then none. */
 type StartScreen = 'intro' | 'picker' | 'none';
 
-/** Which start screen shows, from the user's stored values. Home is the window's own and comes on later visits. */
-export function findStartScreen(values: Readonly<Record<string, PlainValue>>): StartScreen {
+/** Which start screen shows, from the user's stored values. Home is the window's own and comes on later visits. A link
+ * opens straight at what it names, so the start screens wait for the next plain visit. */
+export function findStartScreen(
+  values: Readonly<Record<string, PlainValue>>,
+  isByLink: boolean,
+): StartScreen {
+  if (isByLink) return 'none';
   if (!isIntroSeen(values)) return 'intro';
   if (readPresetChoice(values).presetId === undefined) return 'picker';
   return 'none';

@@ -178,7 +178,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       run={parts.run}
       project={parts.source}
       userSettings={parts.userSettings}
-      isHomeAtStart={findStartScreen(parts.userSettings.read()) === 'none'}
+      isHomeAtStart={findStartScreen(parts.userSettings.read(), wasOpenedByLink) === 'none'}
       isLinkVisit={wasOpenedByLink}
       findText={findText}
       appVersion={APP_VERSION}
@@ -193,7 +193,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       )}
       pluginSwitches={makePluginSwitches(parts.pluginSet, set)}
       saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
-      notices={<Notices parts={parts} findText={findText} />}
+      notices={<Notices parts={parts} findText={findText} isLinkVisit={wasOpenedByLink} />}
       {...editorViews(parts, props.editor)}
       {...props.liveParts}
       toolStore={parts.toolStore}
