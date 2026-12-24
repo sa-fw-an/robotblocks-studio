@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
+import { getDb } from '../../git-planet/lib/db.ts';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { httpError } from '../../git-planet/lib/http-error.ts';
 import { fieldOf } from '../../json.ts';
@@ -102,6 +103,17 @@ test('the list of my projects says how many offers wait, until they are turned d
   expect(await listMine()).toContain(row(1));
   await post(address, '/closePR', { ...mine, number: 1 });
   expect(await listMine()).toContain(row(0));
+});
+
+test('offers from before they were counted are counted once their owner looks at them', async () => {
+  const { address, offer } = await startWithRemix('older-song');
+  await offer('dHdv');
+  getDb().prepare("DELETE FROM open_offers WHERE repoName = 'older-song'").run();
+
+  await readOffers(address, 'older-song');
+
+  const row = getDb().prepare("SELECT offers FROM open_offers WHERE repoName = 'older-song'").get();
+  expect(row).toEqual({ offers: 1 });
 });
 
 test('one caller cannot take up all the offers a project keeps', async () => {
