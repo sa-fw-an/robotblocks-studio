@@ -70,7 +70,7 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `GET /getProjectDataAtCommit?repoName=&sha=` | The save as it was at one commit.                                                                                                                                                                                                                   |
 | `GET /allRepos?page=&limit=&sort=&topic=`    | One page of the published projects: `{ data, meta: { page, limit, total, totalPages } }`. `sort` is `createdAt` (default), `likes`, `downloads` or `projectName`; `topic` keeps only those with that tag. 24 a page, at most 50. `maker` of each is its owner's username, or null.                    |
 | `GET /search?q=&page=&limit=`                | Like `allRepos`, for the projects whose name, description or maker has every word of `q` (up to 100 letters), best match first.                                                                                                                     |
-| `GET /mine` | Account. Every project of yours, hidden ones too, last changed first, each with `remixedFrom`: `{ data }`. |
+| `GET /mine` | Account. Every project of yours, hidden ones too, last changed first, each with `remixedFrom` and `offers`, how many open offers it has: `{ data }`. |
 | `GET /maker/:username?page=&limit=` | Like `allRepos`, for the published projects of one maker, newest first. |
 | `POST /claim` | Account. Body: `repoName`, `key`. Makes a project from before accounts yours. |
 | `POST /account/signUp` | Body: `username`, `password`. Answers `{ username, token, recoveryCode }`. |

@@ -199,6 +199,7 @@ export const TRACKED = {
   project: 'p1',
   remixedFrom: null,
   isShown: false,
+  offers: 0,
   here: null,
   recent: [],
 };

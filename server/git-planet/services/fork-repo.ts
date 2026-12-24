@@ -1,7 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { fieldOf } from '../../json.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
+import type { GitHost } from '../lib/git-host.ts';
 import { createMetaData } from '../lib/hash.ts';
+import { statusOf } from '../lib/http-error.ts';
 import { getRepoJson } from '../lib/repo-file.ts';
 import { orUndoRepo } from './undo-new-repo.ts';
 
@@ -41,7 +43,17 @@ export function encodeSave(text: string): string {
   return Buffer.from(encodeURIComponent(text)).toString('base64');
 }
 
-/** Copies a project's newest save into a new repo of its own. */
+// A project whose stage draws nothing has no picture.
+async function findPicture(host: GitHost, repo: string): Promise<string | undefined> {
+  try {
+    return (await host.getFile(repo, 'thumbnail.png')).base64;
+  } catch (error) {
+    if (statusOf(error) === 404) return undefined;
+    throw error;
+  }
+}
+
+/** Copies a project's newest save, and its picture, into a new repo of its own. */
 export async function forkRepo(originalRepo: string, projectName: string): Promise<Fork> {
   const host = getGitHost();
   const save = await host.getFile(originalRepo, 'projectData.json');
@@ -50,9 +62,11 @@ export async function forkRepo(originalRepo: string, projectName: string): Promi
   const newName = `fork-${shortName(originalRepo)}-${randomUUID()}`;
   const { name: repoName } = await host.createRepo(newName, `Fork of ${originalRepo}`);
   // The save goes over as it is: each time it is opened and packed again is one more copy in memory.
+  const picture = await findPicture(host, originalRepo);
   const files = {
     'projectData.json': save.base64,
     'metaData.json': Buffer.from(JSON.stringify(meta)).toString('base64'),
+    ...(picture === undefined ? {} : { 'thumbnail.png': picture }),
   };
   return orUndoRepo(repoName, async () => {
     // One after the other, so when one fails no other is still being written.
