@@ -104,6 +104,7 @@ Nothing.
 
 ## Messages it sends
 
+- `stage.drew`: a run has drawn its first line, shape, words or picture. On a phone, Play then brings the stage forward.
 - `stage.cleared`: the user pressed Clear, so plugins can forget what the stage showed, like the turtles' start places.
 
 ## Pieces
