@@ -148,7 +148,7 @@
     "name": "शीर्षक",
     "description": "जानकारी",
     "tags": "टैग",
-    "newTag": "एक और टैग",
+    "newTag": "नया टैग",
     "addTag": "जोड़ें",
     "tagsNote": "ज़्यादा से ज़्यादा {count} टैग।",
     "confirm": "शेयर करें",

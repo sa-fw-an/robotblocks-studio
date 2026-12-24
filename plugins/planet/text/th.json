@@ -148,7 +148,7 @@
     "name": "ชื่อเรื่อง",
     "description": "คำอธิบาย",
     "tags": "แท็ก",
-    "newTag": "แท็กอื่น",
+    "newTag": "แท็กใหม่",
     "addTag": "เพิ่ม",
     "tagsNote": "ได้สูงสุด {count} แท็ก",
     "confirm": "แชร์",

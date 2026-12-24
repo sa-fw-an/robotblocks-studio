@@ -148,7 +148,7 @@
     "name": "Titel",
     "description": "Beschreibung",
     "tags": "Schlagwörter",
-    "newTag": "Noch ein Schlagwort",
+    "newTag": "Neues Schlagwort",
     "addTag": "Hinzufügen",
     "tagsNote": "Bis zu {count} Schlagwörter.",
     "confirm": "Teilen",

@@ -148,7 +148,7 @@
     "name": "標題",
     "description": "說明",
     "tags": "標籤",
-    "newTag": "另一個標籤",
+    "newTag": "新標籤",
     "addTag": "新增",
     "tagsNote": "最多 {count} 個標籤。",
     "confirm": "分享",

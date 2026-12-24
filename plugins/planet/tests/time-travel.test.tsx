@@ -215,7 +215,7 @@ test('Share on Planet sends the words, tags and picture others see', async () =>
   const { planet } = await showPlanet({ shown: 'mine' });
 
   fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Share on Planet…' }));
-  fireEvent.change(screen.getByLabelText('Another tag'), { target: { value: 'drums' } });
+  fireEvent.change(screen.getByLabelText('New tag'), { target: { value: 'drums' } });
   fireEvent.click(screen.getByRole('button', { name: 'Add' }));
   await screen.findByText('It goes with no picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Share' }));

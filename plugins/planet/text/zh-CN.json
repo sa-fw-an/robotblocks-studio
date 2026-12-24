@@ -148,7 +148,7 @@
     "name": "标题",
     "description": "简介",
     "tags": "标签",
-    "newTag": "再加一个标签",
+    "newTag": "新标签",
     "addTag": "添加",
     "tagsNote": "最多 {count} 个标签。",
     "confirm": "分享",

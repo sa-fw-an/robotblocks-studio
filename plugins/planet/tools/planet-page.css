@@ -299,8 +299,11 @@
   }
 
   .planet-search {
-    order: 1;
     width: 100%;
+  }
+
+  .planet-page-header .planet-search {
+    order: 1;
   }
 
   .planet-page-body {

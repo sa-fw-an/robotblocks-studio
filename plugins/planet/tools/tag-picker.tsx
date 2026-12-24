@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode } from 'react';
 import { listTags } from '../explore-calls';
 import { splitTags } from '../read-projects';
-import { TextBox } from './text-box';
 import type { Planet } from './use-planet';
 
 // A few tags say what a project is; many make every search find it.
@@ -54,42 +53,68 @@ function TagChips({ label, shown, chosen, toggle }: ChipsProps): ReactNode {
   );
 }
 
-/** Tags for Share on Planet: chips of the tags used most, which press on and off, and a box for a new one. */
+type NewTagProps = { planet: Planet; isFull: boolean; add: (typed: string) => void };
+
+// A box for a tag nobody used yet, and Add beside it. Enter adds too.
+function NewTag({ planet, isFull, add }: NewTagProps): ReactNode {
+  const [typed, setTyped] = useState('');
+  const find = (key: string) => planet.api.text.find(`shareDialog.${key}`);
+  const addTyped = () => {
+    add(typed);
+    setTyped('');
+  };
+  const addOnEnter = (event: KeyboardEvent) => {
+    // While an input method builds a word, Enter picks the word instead.
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    if (!isFull && typed.trim() !== '') addTyped();
+  };
+  return (
+    <div className="planet-tag-add">
+      <input
+        type="text"
+        value={typed}
+        aria-label={find('newTag')}
+        placeholder={find('newTag')}
+        maxLength={MOST_TAG_CHARS}
+        onKeyDown={addOnEnter}
+        onChange={(event) => {
+          setTyped(event.target.value);
+        }}
+      />
+      <button
+        type="button"
+        className="planet-button"
+        disabled={isFull || typed.trim() === ''}
+        onClick={addTyped}
+      >
+        {find('addTag')}
+      </button>
+    </div>
+  );
+}
+
+/** Tags for Share on Planet and Edit details: chips of the tags used most, which press on and off, and a box for a new one. */
 export function TagPicker({ planet, chosen, choose }: TagPickerProps): ReactNode {
   const used = useUsedTags(planet);
-  const [typed, setTyped] = useState('');
   const find = (key: string) => planet.api.text.find(`shareDialog.${key}`);
   const isFull = chosen.length >= MOST_TAGS;
   const toggle = (tag: string) => {
     if (chosen.includes(tag)) choose(chosen.filter((each) => each !== tag));
     else if (!isFull) choose([...chosen, tag]);
   };
-  const addTyped = () => {
+  const add = (typed: string) => {
     const added = splitTags(typed.replace(/\s+/g, '-')).filter((tag) => !chosen.includes(tag));
     choose([...chosen, ...added].slice(0, MOST_TAGS));
-    setTyped('');
   };
   const shown = [...new Set([...chosen, ...used])];
   return (
     <div className="planet-field">
       <span className="planet-label">{find('tags')}</span>
-      <TagChips label={find('tags')} shown={shown} chosen={chosen} toggle={toggle} />
-      <div className="planet-tag-add">
-        <TextBox
-          label={find('newTag')}
-          value={typed}
-          change={setTyped}
-          mostChars={MOST_TAG_CHARS}
-        />
-        <button
-          type="button"
-          className="planet-button"
-          disabled={isFull || typed.trim() === ''}
-          onClick={addTyped}
-        >
-          {find('addTag')}
-        </button>
-      </div>
+      {shown.length > 0 && (
+        <TagChips label={find('tags')} shown={shown} chosen={chosen} toggle={toggle} />
+      )}
+      <NewTag planet={planet} isFull={isFull} add={add} />
       <p className="planet-quiet">{find('tagsNote').replace('{count}', String(MOST_TAGS))}</p>
     </div>
   );

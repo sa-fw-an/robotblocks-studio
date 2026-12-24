@@ -148,7 +148,7 @@
     "name": "タイトル",
     "description": "せつめい",
     "tags": "タグ",
-    "newTag": "べつの タグ",
+    "newTag": "あたらしい タグ",
     "addTag": "ついか",
     "tagsNote": "タグは {count}こ まで。",
     "confirm": "シェア",
