@@ -79,7 +79,7 @@ test('Track my project makes a repo of the open project for the signed-in accoun
 
   fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
 
   await vi.waitFor(() => {
@@ -233,7 +233,7 @@ test('Share on Planet sends the words, tags and picture others see', async () =>
   fireEvent.change(description, { target: { value: '' } });
   fireEvent.change(screen.getByLabelText('New tag'), { target: { value: 'drums' } });
   fireEvent.click(screen.getByRole('button', { name: 'Add' }));
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Share' }));
 
   await vi.waitFor(() => {

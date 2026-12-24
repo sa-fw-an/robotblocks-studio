@@ -46,7 +46,7 @@ test('sharing a project that is not open shows the picture of that project', asy
   });
 
   fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Share on Planet…' }));
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
 
   expect(make.mock.calls.map(([, project]) => project.id)).toEqual(['waltz-save']);
 });

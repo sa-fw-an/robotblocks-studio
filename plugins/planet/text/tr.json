@@ -163,7 +163,7 @@
     "making": "Sahnenin resmi yapılıyor…",
     "made": "Projenin sonunda sahnede görünen.",
     "alt": "Projenin sonundaki sahne",
-    "none": "Resimsiz gidiyor."
+    "none": "Resim yerine blokları görünür."
   },
   "momentDialog": {
     "title": "Bu anı kaydet",

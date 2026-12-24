@@ -32,7 +32,7 @@ test('offline, Track my project waits, and the project is made once the browser 
   const { planet, notify } = await showPlanet({ shown: 'menu' });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
   await vi.waitFor(() => {
     expect(planet.readMemory().mine[0]).toMatchObject({ title: 'Song', account: null });

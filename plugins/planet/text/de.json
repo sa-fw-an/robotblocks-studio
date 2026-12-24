@@ -163,7 +163,7 @@
     "making": "Ein Bild der Bühne wird gemacht…",
     "made": "Was die Bühne am Ende des Projekts zeigt.",
     "alt": "Die Bühne am Ende des Projekts",
-    "none": "Es geht ohne Bild."
+    "none": "Statt eines Bildes zeigt es seine Blöcke."
   },
   "momentDialog": {
     "title": "Diesen Moment speichern",

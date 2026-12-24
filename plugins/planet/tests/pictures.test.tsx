@@ -69,7 +69,7 @@ test('sharing a project shows its new picture', async () => {
   expect(answer).toHaveBeenCalledTimes(1);
 
   fireEvent.click(screen.getByRole('button', { name: 'Share on Planet…' }));
-  await screen.findByText('It goes with no picture.');
+  await screen.findByText('Its blocks show in place of a picture.');
   fireEvent.click(screen.getByRole('button', { name: 'Share' }));
 
   await vi.waitFor(() => {
