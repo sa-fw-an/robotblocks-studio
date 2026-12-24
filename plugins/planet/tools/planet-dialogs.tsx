@@ -9,7 +9,7 @@ import { MomentDialog } from './moment-dialog';
 import { idOf } from './moments';
 import type { Moment } from './moments';
 import { wordsOf } from './moment-row';
-import { EditForm, ShareForm, TrackForm } from './project-forms';
+import { ProjectForm } from './project-forms';
 import { ProjectViewer } from './project-viewer';
 import { TutorialDialog } from './tutorial-dialog';
 import type { Planet } from './use-planet';
@@ -208,11 +208,9 @@ type TaskKind =
 function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
   switch (dialog.kind) {
     case 'track':
-      return <TrackForm planet={planet} dialog={dialog} ask={ask} />;
     case 'share':
-      return <ShareForm planet={planet} dialog={dialog} ask={ask} />;
     case 'details':
-      return <EditForm planet={planet} dialog={dialog} ask={ask} />;
+      return <ProjectForm planet={planet} dialog={dialog} ask={ask} />;
     case 'hide':
     case 'delete':
       return <TakeOffQuestion planet={planet} dialog={dialog} ask={ask} />;
