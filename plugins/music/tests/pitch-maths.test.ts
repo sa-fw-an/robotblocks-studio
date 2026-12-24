@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import { hertzOf, pitchFromSemitone, semitoneFromHertz, semitoneOf } from '../pitch-hertz';
 import type { Tuning } from '../pitch-hertz';
 import { pitchToText, readPitchName, readPitchText, writePitchName } from '../pitch-names';
+import { readTypedPitch } from '../pitch-value';
 import { stepPitch } from '../pitch-moves';
 import { intervalInScale, scaleStepsBetween, stepAlongScale, tonicStep } from '../scales';
 import { EQUAL_TEMPERAMENT } from '../temperaments';
@@ -279,4 +280,10 @@ test('a pitch or a step too big to count exactly still ends its walk along the s
   expect(Number.isFinite(stepAlongScale(tooBig, scale, 1))).toBe(true);
   expect(Number.isFinite(intervalInScale(tooBig + 2, scale, 1))).toBe(true);
   expect(scaleStepsBetween(0, tooBig * 4, scale)).toBeGreaterThan(tooBig);
+});
+
+test('text longer than any pitch name is no pitch, and is read at once', () => {
+  expect(readPitchText(`C${' '.repeat(200)}4`)).toBeUndefined();
+  expect(readTypedPitch(`4${' '.repeat(100_000)}x`)).toBeUndefined();
+  expect(readTypedPitch('440 Hz')).toBe(440);
 });
