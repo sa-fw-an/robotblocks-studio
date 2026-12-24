@@ -18,6 +18,9 @@ const PROBLEMS: Readonly<Record<number, string>> = {
   507: 'full',
 };
 
+/** The text key for a project only its maker can open. */
+export const NOT_SHARED = 'problems.notShared';
+
 // What a route says went wrong, more exactly than a status can, and the text key for it.
 const CODE_PROBLEMS: Readonly<Record<string, string>> = {
   'bad-username': 'account.usernameHint',
@@ -27,7 +30,7 @@ const CODE_PROBLEMS: Readonly<Record<string, string>> = {
   'wrong-name-or-password': 'problems.wrongPassword',
   'wrong-name-or-code': 'problems.wrongCode',
   'too-many-tries': 'problems.tooManyTries',
-  'not-shared': 'problems.notShared',
+  'not-shared': NOT_SHARED,
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */

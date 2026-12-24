@@ -5,9 +5,12 @@ import { changeMine, isWaiting, RECENT_VERSIONS } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import type { Version } from '../read-versions';
 import { fetchVersions } from '../version-calls';
-import { listMoments } from './moments';
+import { textToSave } from '../save-text';
+import { isSameWork } from '../same-work';
+import { findHere, listMoments } from './moments';
 import type { Moment } from './moments';
 import type { Planet } from './use-planet';
+import { saveOf } from './version-tasks';
 
 /** A project's moments as Time travel shows them: loading, or loaded, maybe only from what this browser kept. */
 export type LoadedMoments =
@@ -34,6 +37,20 @@ async function loadVersions(planet: Planet, target: MyProject) {
   return { versions: answer.value, isKeptHere: false };
 }
 
+// After a reload nobody knows whether the open project has changed since its moment, so the two are compared.
+async function noteIfUnchanged(planet: Planet, target: MyProject, moments: Moment[]) {
+  const { api, state, parts } = planet;
+  const open = api.program.read();
+  if (target.project !== open.id || !state.hasUnsavedChanges(open)) return;
+  const here = findHere(target.here, moments);
+  if (here === null) return;
+  const save = await saveOf(parts, target, here);
+  const saveFile = save.isOk ? textToSave(save.value) : undefined;
+  if (saveFile === undefined) return;
+  const read = await api.files.readFile(saveFile);
+  if ('project' in read && isSameWork(read.project, open)) state.markSaved(open);
+}
+
 /** Loads a project's moments again after each task ends, so a saved moment shows at once. */
 export function useMoments(planet: Planet, target: MyProject): LoadedMoments {
   const [loaded, setLoaded] = useState<LoadedMoments>({ kind: 'loading' });
@@ -44,7 +61,9 @@ export function useMoments(planet: Planet, target: MyProject): LoadedMoments {
       const drafts = await listDrafts(planet.state);
       const { versions, isKeptHere } = await loadVersions(planet, target);
       const own = drafts.filter((draft) => draft.repoName === target.repoName);
-      if (isShown) setLoaded({ kind: 'loaded', moments: listMoments(versions, own), isKeptHere });
+      const moments = listMoments(versions, own);
+      if (!isKeptHere || own.length > 0) await noteIfUnchanged(planet, target, moments);
+      if (isShown) setLoaded({ kind: 'loaded', moments, isKeptHere });
     };
     void load();
     return () => {

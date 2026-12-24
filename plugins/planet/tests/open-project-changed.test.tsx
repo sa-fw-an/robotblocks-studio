@@ -1,7 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import type { ServerCheckService } from '../../server-check/services';
 import { changeMine } from '../planet-memory';
+import { goBackTask } from '../tools/version-tasks';
 import {
   SAVE_BASE64,
   SIGNED_IN,
@@ -86,4 +88,41 @@ test('a remix that is not open can not offer its changes', async () => {
   await showPlanet({ shown: 'mine' });
 
   expect(within(travelPanel()).queryByRole('button', { name: 'Offer my changes…' })).toBeNull();
+});
+
+test('going back to a draft that went to Planet meanwhile notes the version it became', async () => {
+  const waiting = { ...TRACKED, repoName: 'waiting-1', account: null };
+  storeMemory({ account: SIGNED_IN, mine: [waiting] });
+  const restore = vi.fn(() => Promise.resolve(undefined));
+  const { api, planet } = await showPlanet({ shown: 'mine', restore: { restore } });
+  const draft = {
+    kind: 'version' as const,
+    id: 'd1',
+    repoName: 'waiting-1',
+    created: '',
+    message: 'On the bus',
+    save: SAVE_BASE64,
+  };
+  planet.remember((memory) =>
+    changeMine(memory, 'waiting-1', (mine) => ({ ...mine, repoName: 'song', account: 'ana' })),
+  );
+  planet.sentDrafts.set('d1', 's7');
+
+  const server = api.services.get<ServerCheckService>('server-check');
+  await goBackTask({ api, planet, server }, waiting, { kind: 'draft', draft });
+
+  expect(planet.readMemory().mine[0]).toMatchObject({ repoName: 'song', here: 's7' });
+});
+
+test('signed out, opening a project of mine that is not shared asks to sign in', async () => {
+  storeMemory({
+    account: { username: 'ana', token: null },
+    mine: [{ ...TRACKED, project: 'p9' }],
+  });
+  fakeServer({ ...ANSWERS, '/getProjectData': { status: 404, json: { error: 'not-shared' } } });
+  await showPlanet({ shown: 'mine' });
+
+  fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Open' }));
+
+  expect(await screen.findByRole('dialog', { name: 'Sign in to Planet' })).toBeTruthy();
 });

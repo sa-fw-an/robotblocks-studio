@@ -118,13 +118,22 @@ async function restore(
   return problem === undefined ? undefined : 'problems.badVersion';
 }
 
+// Where the project is after going back. A draft may have gone to Planet while the question showed, as a version by now.
+function placeOf({ planet }: TaskParts, moment: Moment): string | null {
+  const sent = planet.sentDrafts.get(idOf(moment));
+  return sent === undefined ? idOf(moment) : sent;
+}
+
 /** Go back to this version: puts a moment in place of the open project, and notes the project is there. */
 export async function goBackTask(parts: TaskParts, target: MyProject, moment: Moment) {
   const problem = await restore(parts, target, moment);
   if (problem !== undefined) return problem;
-  parts.planet.remember((memory) =>
-    changeMine(memory, target.repoName, (mine) => ({ ...mine, here: idOf(moment) })),
-  );
+  const here = placeOf(parts, moment);
+  const openId = parts.api.program.read().id;
+  parts.planet.remember((memory) => {
+    const { repoName } = findIfOpen(memory, target, openId) ?? target;
+    return changeMine(memory, repoName, (mine) => ({ ...mine, here }));
+  });
   parts.planet.markSaved(parts.api.program.read());
   return 'done.wentBack';
 }

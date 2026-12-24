@@ -44,6 +44,8 @@ export type PlanetState = {
   pictures: Map<string, Promise<string | null>>;
   /** The projects read to draw their blocks. */
   sharedBlocks: SharedBlocks;
+  /** The version each draft sent from this page became, or null when the server did not say. */
+  sentDrafts: Map<string, string | null>;
   /** The drafts kept offline, opened the first time they are needed. */
   openDrafts: () => Promise<DraftStorage>;
 };
@@ -157,6 +159,7 @@ function makePlanetState(): PlanetState {
     hasUnsavedChanges: (project) => project !== savedProject,
     pictures: new Map(),
     sharedBlocks: makeSharedBlocks(),
+    sentDrafts: new Map(),
     openDrafts: makeDraftOpener(),
   };
 }

@@ -192,25 +192,10 @@ function Tutorial({ planet, ask }: OwnProps<'tutorial'>): ReactNode {
 
 // The dialogs that ask before one task with a project of mine or someone else's.
 type TaskKind =
-  | 'track'
-  | 'share'
-  | 'details'
-  | 'hide'
-  | 'delete'
-  | 'moment'
-  | 'goBack'
-  | 'clear'
-  | 'remove'
-  | 'offer'
-  | 'report'
-  | 'branch';
+  'hide' | 'delete' | 'moment' | 'goBack' | 'clear' | 'remove' | 'offer' | 'report' | 'branch';
 
 function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
   switch (dialog.kind) {
-    case 'track':
-    case 'share':
-    case 'details':
-      return <ProjectForm planet={planet} dialog={dialog} ask={ask} />;
     case 'hide':
     case 'delete':
       return <TakeOffQuestion planet={planet} dialog={dialog} ask={ask} />;
@@ -253,6 +238,10 @@ export function PlanetDialog(props: DialogProps<Dialog['kind']>): ReactNode {
   switch (dialog.kind) {
     case 'viewer':
       return <Viewer {...props} dialog={dialog} />;
+    case 'track':
+    case 'share':
+    case 'details':
+      return <ProjectForm planet={planet} dialog={dialog} ask={ask} />;
     case 'tutorial':
       return <Tutorial planet={planet} dialog={dialog} ask={ask} />;
     case 'account':
