@@ -29,7 +29,7 @@ type CardProps = {
   pick: (card: HTMLElement) => void;
 };
 
-// The picture is the one Planet keeps, sent when the project was tracked or shared.
+// The picture is the one Planet keeps, sent when the project was tracked, shared or remixed.
 function MineCard({ planet, mine, isPicked, pick }: CardProps): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
   const picture = useProjectPicture(planet.parts, mine.repoName, !isWaiting(mine));

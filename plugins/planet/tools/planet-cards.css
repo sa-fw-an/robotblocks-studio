@@ -117,7 +117,7 @@
   align-self: center;
   padding: 0.0625rem 0.5rem;
   border-radius: var(--rbs-radius-badge);
-  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  background: color-mix(in srgb, var(--ui-accent) 8%, transparent);
   color: var(--ui-accent);
   font-size: var(--rbs-text-xs);
   font-weight: var(--rbs-weight-strong);
