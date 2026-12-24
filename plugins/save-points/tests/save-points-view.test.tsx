@@ -139,3 +139,10 @@ test('Make a save point is the main action, and the status line says how many ar
   expect(screen.getAllByRole('button')[0]?.textContent).toBe('Make a save point');
   expect(screen.getByRole('status').textContent).toMatch(/\d+/);
 });
+
+test('the box for a name takes only as much as fits in the list', async () => {
+  await showSavePoints();
+  fireEvent.click(await screen.findByRole('button', { name: 'Make a save point' }));
+
+  expect(screen.getByRole('textbox')).toHaveProperty('maxLength', 100);
+});
