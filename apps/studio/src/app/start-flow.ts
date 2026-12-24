@@ -21,7 +21,7 @@ export function isLinkVisit(addressSearch: string): boolean {
 /** The plugins that open the link in the address, so a shared link works whatever preset the visitor has. */
 export function findLinkPlugins(plugins: readonly PluginInfo[], addressSearch: string): string[] {
   const named = [...new URLSearchParams(addressSearch)]
-    .filter(([, value]) => value !== '')
+    .filter(([, value]) => value.trim() !== '')
     .map(([name]) => name.toLowerCase());
   return plugins
     .filter(({ linkNames = [] }) => linkNames.some((name) => named.includes(name)))

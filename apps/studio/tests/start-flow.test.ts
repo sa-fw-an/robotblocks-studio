@@ -13,6 +13,7 @@ test.each([
   ['?REPO=rain-song&run=true', ['planet']],
   ['?room=k3v9k3v9k3v9k3v9', ['rooms']],
   ['?id=', []],
+  ['?id=%20', []],
   ['', []],
 ])('a visit to %s turns on %j', (search, names) => {
   const plugins = catalog.map((entry) => entry.info);
