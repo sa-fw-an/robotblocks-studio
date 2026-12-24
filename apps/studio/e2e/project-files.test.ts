@@ -105,7 +105,10 @@ test('with file pickers, Ctrl/Cmd+O keeps the opened file and Ctrl/Cmd+S writes 
   await renameByTitle(page, 'Rain', 'Rain again');
   await page.keyboard.press('ControlOrMeta+s');
 
-  await expect.poll(() => readPickedFile(page)).not.toEqual(saved.bytes);
+  // Reading fails for a moment while Chrome swaps the new file in, and only toPass tries again after an error.
+  await expect(async () => {
+    expect(await readPickedFile(page)).not.toEqual(saved.bytes);
+  }).toPass({ timeout: 5000 });
 });
 
 test('Install app shows in Settings only once the browser offers to install, and asks the browser', async ({

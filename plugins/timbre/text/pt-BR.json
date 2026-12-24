@@ -66,7 +66,7 @@
       "rolloff": "atenuação",
       "frequency": "frequência"
     },
-    "help": "Dentro de um bloco timbre: cada nota toca através deste filtro, que tira uma parte do som.",
+    "help": "Dentro de um bloco timbre: cada nota toca através deste filtro, que tira ou reforça uma parte do som.",
     "options": {
       "highpass": "passa-altas",
       "lowpass": "passa-baixas",
