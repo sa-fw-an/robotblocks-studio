@@ -59,22 +59,27 @@ const SMALL_BODY: BodySize = { mostBytes: 300_000 };
 // Reading a list or a picture is quick; a class looking at Planet from one address stays under this.
 function addReads(router: Router, { withSave }: SaveGate): void {
   const read = [hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.'), refuseWhileUnread];
-  // These hand out whole saves, or run git over many versions.
-  const readMuch = [
-    hourlyLimit(600, 'Too many calls. Limit: 600 per hour.'),
-    // Each runs git, and a zip of a full project keeps it busy half a second. More would only wait in line.
-    limitOpenCalls({ perCaller: 40, total: 100 }),
+  // Each of these runs git, and a zip of a full project keeps it busy half a second. More would only wait in line.
+  const fewAtOnce = limitOpenCalls({ perCaller: 40, total: 100 });
+  const readAtMost = (limit: number) => [
+    hourlyLimit(limit, `Too many calls. Limit: ${String(limit)} per hour.`),
+    fewAtOnce,
     refuseWhileUnread,
   ];
+  // These hand out whole saves.
+  const readMuch = readAtMost(600);
+  // Time travel reads these two after each save or step back, and a class shares one address.
+  const readVersions = readAtMost(3000);
+  const readOffers = readAtMost(1200);
   const byName = refuseHidden('query', 'repoName');
   router.get(
     '/openPR',
-    readMuch,
+    readOffers,
     refuseHidden('query', 'repo'),
     refuseOthersOffers,
     withSave(weighOffers, handleGetOpenPullRequests),
   );
-  router.get('/commitHistory', readMuch, byName, handleGetCommits);
+  router.get('/commitHistory', readVersions, byName, handleGetCommits);
   router.get(
     '/getProjectDataAtCommit',
     readMuch,
