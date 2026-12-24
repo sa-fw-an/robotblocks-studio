@@ -57,6 +57,8 @@ export type EngineState = RunParts & {
   random: RandomSource;
   // How many more blocks may run: Infinity normally, 0 while paused, 1 for a step.
   blocksAllowed: number;
+  // How many more mouths a headless run may enter, so a loop with an empty mouth ends too.
+  mouthsAllowed: number;
   // The run time of the thread that ran last.
   currentTime: number;
   latestTime: number;
@@ -122,6 +124,7 @@ export function createEngineState(parts: StateParts): EngineState {
     nextTurn: 1,
     random: createRandom(0),
     blocksAllowed: Infinity,
+    mouthsAllowed: Infinity,
     currentTime: 0,
     latestTime: 0,
     failureCounts: new Map(),

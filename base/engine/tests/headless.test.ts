@@ -134,3 +134,17 @@ test('plugins are told the run is headless in reset', async () => {
 
   expect(resets).toEqual([true]);
 });
+
+test('a repeat of 1e308 with an empty mouth ends at the block limit, before it fills the memory', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'r1' } },
+      r1: { name: 'test.repeat', slots: { times: 1e308 } },
+    },
+    ['s1'],
+  );
+
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.endReason).toBe('blockLimit');
+});
