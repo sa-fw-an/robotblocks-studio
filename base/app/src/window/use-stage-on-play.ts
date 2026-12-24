@@ -28,8 +28,8 @@ function moveHiddenFocusTo(area: string): void {
   }
 }
 
-/** On a phone, once Play pressed on the blocks has something to show, the stage comes forward. If a block of that run then
- * fails, the blocks come back with that block. With Slow on, the person follows the blocks, so they stay. */
+/** On a phone, once Play pressed on the blocks has something to show, the stage comes forward. If a block of that run
+ * fails, the blocks show that block. With Slow on, the person follows the blocks, so they stay. */
 export function useStageOnPlay(parts: StageOnPlayParts): void {
   const { kernel, run, toolStore, phone, isSlow } = parts;
   const { view } = phone;
@@ -56,8 +56,9 @@ export function useStageOnPlay(parts: StageOnPlayParts): void {
   }
 
   function showFailedBlock(block: BlockId): void {
+    const isAwaited = isStageAwaited.current && isFollowingPlay();
     isStageAwaited.current = false;
-    if (!isStageFromPlay.current) return;
+    if (!isStageFromPlay.current && !isAwaited) return;
     toolStore.showBlock(block);
     moveHiddenFocusTo('rbs-workspace');
   }

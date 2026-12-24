@@ -26,7 +26,7 @@ export type RunSource = {
   subscribe: (listener: () => void) => () => void;
   /** Plays with a new seed, or the project's fixed `app.seed`. Gives false, and plays nothing, if no stack starts on Play. Does nothing while an export works. */
   play: () => Promise<boolean>;
-  /** Calls `listener` each time `play` has started the project. Gives back a function that stops listening. */
+  /** Calls `listener` each time `play` starts the project, before its blocks run. Gives back a function that stops listening. */
   listenForPlay: (listener: () => void) => () => void;
   /** Calls `listener` with each block that fails in a run. Gives back a function that stops listening. */
   listenForFailedBlocks: (listener: (block: BlockId) => void) => () => void;
@@ -139,12 +139,19 @@ function makeProjectPlay(
   playProject: () => Promise<boolean>,
 ): Pick<RunSource, 'play' | 'listenForPlay'> {
   const listeners = makeListeners();
+  let isStarting = false;
+  // Told as the run starts, not once `play` is done: a short program has finished by then.
+  parts.messages.on('run.started', () => {
+    if (isStarting) listeners.tell();
+  });
   return {
     async play() {
-      const hasPlayStack = await playProject();
-      // An export, or Stop pressed while the plugins got ready, keeps the run from starting.
-      if (hasPlayStack && parts.engine.status() === 'running') listeners.tell();
-      return hasPlayStack;
+      isStarting = true;
+      try {
+        return await playProject();
+      } finally {
+        isStarting = false;
+      }
     },
     listenForPlay: listeners.subscribe,
   };
