@@ -75,12 +75,17 @@ function swapItems(trash: Trash, taken: readonly TrashItem[], back: readonly Tra
   }));
 }
 
+// Opening an example twice gives blocks with the same ids again, so two items can share a top. Only the newest is undone.
+function findNewest(items: readonly TrashItem[], tops: ReadonlySet<BlockId>): TrashItem[] {
+  return [...tops].flatMap((top) => items.find((item) => item.top === top) ?? []);
+}
+
 // Undoing a delete takes its items out of the trash, and undoing a restore puts its items back in.
 function followUndo(trash: Trash, change: ChangedMessage): void {
   const { items, restored, undone } = trash.getState();
   const added = new Set(change.added);
   const removed = new Set(change.removed);
-  const taken = items.filter((item) => added.has(item.top));
+  const taken = findNewest(items, added);
   const back = restored.filter(({ top }) => removed.has(top)).map(({ item }) => item);
   swapItems(trash, taken, back);
   if (taken.length > 0) trash.setState({ undone: [...undone, ...taken] });
