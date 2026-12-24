@@ -131,13 +131,54 @@ test('signed out, opening a project of mine that is not shared asks to sign in',
 test('Undo after going back puts You are here back too', async () => {
   storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, here: 's1' }] });
   fakeServer(ANSWERS);
-  const { planet } = await showPlanet({ shown: 'menu' });
-  // The open project is again as it was before the last Go back, when it was at the newest moment.
-  planet.beforeGoingBack = { project: projectWithId('p1'), here: null };
+  const { planet, undoTo } = await showPlanet({ shown: 'menu' });
+  planet.places.note(projectWithId('p1'), null);
 
-  fireEvent.click(screen.getByRole('menuitem', { name: 'Time travel' }));
+  await undoTo(projectWithId('p1'));
 
-  await vi.waitFor(() => {
-    expect(planet.readMemory().mine[0]?.here).toBeNull();
-  });
+  expect(planet.readMemory().mine[0]?.here).toBeNull();
+});
+
+const withTempo = (tempo: number) => ({ ...projectWithId('p1'), settings: { music: { tempo } } });
+
+test('Undo and Redo over two Go backs move You are here each time', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, here: 's1' }] });
+  fakeServer(ANSWERS);
+  const { planet, undoTo } = await showPlanet({ shown: 'menu' });
+  planet.places.note(withTempo(130), 's3');
+  planet.places.note(withTempo(120), 's2');
+  planet.places.note(withTempo(110), 's1');
+  const here = () => planet.readMemory().mine[0]?.here;
+
+  const seen = [];
+  for (const tempo of [120, 130, 120, 110]) {
+    await undoTo(withTempo(tempo));
+    seen.push(here());
+  }
+
+  expect(seen).toEqual(['s2', 's3', 's2', 's1']);
+});
+
+test('Undo back to a moment that waited, and went to Planet since, is at the version it became', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, here: 's1' }] });
+  fakeServer(ANSWERS);
+  const { planet, undoTo } = await showPlanet({ shown: 'menu' });
+  planet.places.noteSaved(withTempo(120), 'd1');
+  planet.sentDrafts.set('d1', 's2');
+
+  await undoTo(withTempo(120));
+
+  expect(planet.readMemory().mine[0]?.here).toBe('s2');
+});
+
+test('once a newer moment is saved, Undo past it does not call the work before it the newest', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, here: 's2' }] });
+  fakeServer(ANSWERS);
+  const { planet, undoTo } = await showPlanet({ shown: 'menu' });
+  planet.places.note(withTempo(110), null);
+  planet.places.noteSaved(withTempo(120), 's2');
+
+  await undoTo(withTempo(110));
+
+  expect(planet.readMemory().mine[0]?.here).toBe('s2');
 });

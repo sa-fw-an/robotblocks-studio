@@ -1,6 +1,7 @@
 import type { Project } from '@rbs/plugin-api';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import { hasDraftToSend } from '../draft-sync';
+import { placeNow } from '../follow-undo';
 import { MOST_WAITING_VERSIONS } from '../offline-drafts';
 import { changeMine, findIfOpen, isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
@@ -33,6 +34,7 @@ async function saveLater(
   parts.planet.remember((memory) =>
     changeMine(memory, target.repoName, (mine) => ({ ...mine, here: moment.id })),
   );
+  parts.planet.places.noteSaved(project, moment.id);
   parts.planet.markSaved(project);
   return 'done.momentWaiting';
 }
@@ -67,6 +69,7 @@ export async function saveMomentTask(parts: TaskParts, message: string, asked: M
     parts.planet.remember((memory) =>
       changeMine(memory, target.repoName, (mine) => ({ ...mine, here: answer.value })),
     );
+    parts.planet.places.noteSaved(project, answer.value);
     parts.planet.markSaved(project);
     return 'done.momentSaved';
   });
@@ -119,25 +122,21 @@ async function restore(
   return problem === undefined ? undefined : 'problems.badVersion';
 }
 
-// Where the project is after going back. A draft may have gone to Planet while the question showed, as a version by now.
-function placeOf({ planet }: TaskParts, moment: Moment): string | null {
-  const sent = planet.sentDrafts.get(idOf(moment));
-  return sent === undefined ? idOf(moment) : sent;
-}
-
 /** Go back to this version: puts a moment in place of the open project, and notes the project is there. */
 export async function goBackTask(parts: TaskParts, target: MyProject, moment: Moment) {
   const before = { project: parts.api.program.read(), here: target.here };
   const problem = await restore(parts, target, moment);
   if (problem !== undefined) return problem;
-  parts.planet.beforeGoingBack = before;
-  const here = placeOf(parts, moment);
-  const openId = parts.api.program.read().id;
+  const open = parts.api.program.read();
+  // A draft may have gone to Planet while the question showed, as a version by now.
+  const here = placeNow(parts.planet, idOf(moment));
+  parts.planet.places.note(before.project, before.here);
+  parts.planet.places.note(open, here);
   parts.planet.remember((memory) => {
-    const { repoName } = findIfOpen(memory, target, openId) ?? target;
+    const { repoName } = findIfOpen(memory, target, open.id) ?? target;
     return changeMine(memory, repoName, (mine) => ({ ...mine, here }));
   });
-  parts.planet.markSaved(parts.api.program.read());
+  parts.planet.markSaved(open);
   return 'done.wentBack';
 }
 
