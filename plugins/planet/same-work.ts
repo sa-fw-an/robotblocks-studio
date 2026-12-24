@@ -8,7 +8,9 @@ function sortFields(_name: string, value: unknown): unknown {
 }
 
 function workOf({ stacks, blocks, assets, settings, pluginData }: Project): string {
-  return JSON.stringify({ stacks, blocks, assets, settings, pluginData }, sortFields);
+  // Going back can list the same files in another order.
+  const files = assets.toSorted((first, second) => (first.id < second.id ? -1 : 1));
+  return JSON.stringify({ stacks, blocks, files, settings, pluginData }, sortFields);
 }
 
 /** True when two projects hold the same work, whatever their titles and dates. */
