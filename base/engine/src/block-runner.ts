@@ -89,7 +89,9 @@ function* workOutSlot(
 // A slot with no saved value yet holds its default. An empty slot is saved as null and stays empty.
 function readSlot(block: ProjectBlock, name: string, slot: SlotDefinition): ProjectSlotValue {
   const saved = block.slots?.[name];
-  return saved === undefined ? slot.default : saved;
+  if (saved !== undefined) return saved;
+  if (slot.many === undefined) return slot.default;
+  return Array.from({ length: slot.many.count }, () => slot.default);
 }
 
 function hasEmptyItem(saved: ProjectSlotValue): boolean {
