@@ -84,24 +84,28 @@ test('the blocks picture escapes words, so a project can never add markup to it'
   expect(picture).not.toContain('a < b');
 });
 
-test('a file in a slot whose plugin is off is drawn by its name, never as raw data', async () => {
-  const project = makeToyProject(
-    { photo: { name: 'gone.photo', slots: { file: { asset: 'a1' } } } },
-    [{ top: 'photo', x: 0, y: 0 }],
-  );
-  project.assets.push({
-    id: 'a1',
-    name: 'cat.png',
-    type: 'image/png',
-    size: 1,
-    hash: '',
-    file: '',
-  });
+const CAT = { id: 'a1', name: 'cat.png', type: 'image/png', size: 1, hash: '', file: '' };
 
-  const picture = drawBlocksPicture(await layoutsOf(project), findColor);
+// One block with the cat picture in its file slot.
+async function drawWithCat(name: string): Promise<string> {
+  const block = { name, slots: { file: { asset: CAT.id } } };
+  const project = makeToyProject({ photo: block }, [{ top: 'photo', x: 0, y: 0 }]);
+  project.assets.push(CAT);
+  return drawBlocksPicture(await layoutsOf(project), findColor);
+}
+
+test('a file in a slot whose plugin is off is drawn by its name, never as raw data', async () => {
+  const picture = await drawWithCat('gone.photo');
 
   expect(picture).toContain('>cat.png</text>');
   expect(picture).not.toContain('asset');
+});
+
+test('a picture file is drawn as an icon, since its name does not fit its box', async () => {
+  const picture = await drawWithCat('toy.picture');
+
+  expect(picture).not.toContain('cat.png');
+  expect(picture).toContain('fill="none"');
 });
 
 test('the picture is as big as its stacks plus a margin, even where a stack sits above 0', async () => {
