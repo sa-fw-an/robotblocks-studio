@@ -109,6 +109,11 @@
   grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
 }
 
+/* Only a phone needs the way back: there Time travel covers the list. */
+.planet-back-to-list {
+  display: none;
+}
+
 /* Beside many projects it stays in view and scrolls on its own, so old moments are reached without passing every
    project. The height leaves out the bar and the line above it. */
 .planet-travel {
@@ -405,6 +410,17 @@
 @media (max-width: 900px) {
   .planet-mine {
     grid-template-columns: 1fr;
+  }
+
+  /* One screen at a time: the list, or the picked project's Time travel with a way back. */
+  .planet-mine.is-travel > .planet-mine-list,
+  .planet-mine:not(.is-travel) > .planet-travel {
+    display: none;
+  }
+
+  .planet-mine .planet-back-to-list {
+    display: inline-flex;
+    justify-self: start;
   }
 
   .planet-travel {

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import { bringOwnProjects, readSession } from '../own-projects';
 import { findTracked, isWaiting, myProjects } from '../planet-memory';
@@ -21,10 +21,15 @@ function statusOf(planet: Planet, mine: MyProject): string {
   return find(mine.isShown ? 'shown' : 'hidden');
 }
 
-type CardProps = { planet: Planet; mine: MyProject; isPicked: boolean };
+type CardProps = {
+  planet: Planet;
+  mine: MyProject;
+  isPicked: boolean;
+  pick: (card: HTMLElement) => void;
+};
 
 // The picture is the one Planet keeps, sent when the project was tracked or shared.
-function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
+function MineCard({ planet, mine, isPicked, pick }: CardProps): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
   const picture = useProjectPicture(planet.parts, mine.repoName, !isWaiting(mine));
   const isOpenHere = mine.project === planet.api.program.read().id;
@@ -34,7 +39,8 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
         type="button"
         className="planet-card"
         aria-pressed={isPicked}
-        onClick={() => {
+        onClick={(event) => {
+          pick(event.currentTarget);
           planet.state.showTimeTravel(mine.repoName);
         }}
       >
@@ -140,18 +146,54 @@ function FindBox({ label, typed, setTyped }: FindBoxProps): ReactNode {
   );
 }
 
+// On a phone the picked project's Time travel is a screen of its own, and the focus moves with it, which also scrolls
+// there. On a wide window the way back is hidden, so it takes no focus and nothing moves.
+function usePhoneScreens(isTravel: boolean) {
+  const back = useRef<HTMLButtonElement>(null);
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (isTravel) back.current?.focus();
+    else card.current?.focus();
+  }, [isTravel]);
+  return { back, card };
+}
+
+function BackToList({
+  planet,
+  place,
+}: {
+  planet: Planet;
+  place: RefObject<HTMLButtonElement | null>;
+}) {
+  return (
+    <button
+      ref={place}
+      type="button"
+      className="planet-button planet-back-to-list"
+      onClick={() => {
+        planet.state.show('mine');
+      }}
+    >
+      <Icon name="previous" />
+      {planet.api.text.find('screens.mine')}
+    </button>
+  );
+}
+
 /** My projects: the signed-in person's projects, found by title, and the picked one's Time travel beside them. */
 export function MyProjects({ planet, ask }: MineProps): ReactNode {
   const [typed, setTyped] = useState('');
   const find = (key: string) => planet.api.text.find(`mineList.${key}`);
   useOwnProjects(planet);
   const picked = pickedProject(planet);
+  const isTravel = picked !== undefined && picked.repoName === planet.picked;
+  const { back, card } = usePhoneScreens(isTravel);
   if (picked === undefined) return <NoneYet planet={planet} ask={ask} />;
   const all = myProjects(planet.memory);
   const hasMany = all.length > FEW_PROJECTS;
   const shown = hasMany ? all.filter((mine) => matches(mine, typed)) : all;
   return (
-    <div className="planet-mine">
+    <div className={isTravel ? 'planet-mine is-travel' : 'planet-mine'}>
       <div className="planet-mine-list">
         <SignedOutNote planet={planet} />
         {hasMany && <FindBox label={find('search')} typed={typed} setTyped={setTyped} />}
@@ -164,10 +206,14 @@ export function MyProjects({ planet, ask }: MineProps): ReactNode {
               planet={planet}
               mine={mine}
               isPicked={mine.repoName === picked.repoName}
+              pick={(pressed) => {
+                card.current = pressed;
+              }}
             />
           ))}
         </ul>
       </div>
+      {isTravel && <BackToList planet={planet} place={back} />}
       <TimeTravel key={picked.repoName} planet={planet} target={picked} ask={ask} />
     </div>
   );
