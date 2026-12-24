@@ -33,3 +33,11 @@ test('a filled shape at a new place that never faces the turtle is sent back, as
     codeProblem(fillAfter('await mouse.setXY(-600, -200);\nawait mouse.setHeading(90);')),
   ).toBeUndefined();
 });
+
+test('a program of 40,000 empty lines is checked at once', () => {
+  const start = performance.now();
+
+  expect(codeProblem('\n'.repeat(40_000))).toBeUndefined();
+
+  expect(performance.now() - start).toBeLessThan(500);
+});
