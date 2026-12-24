@@ -43,7 +43,7 @@ test('a music file opened from the app while Import Music is open shows its part
   await act(() => openFromApp(started.kernel, 'song'));
 
   expect(rowNames()).toEqual(['AddPartInstrumentNotesBlocks', 'Tunesound.violin26']);
-  expect(screen.getByRole('status').textContent).toBe('The file is read. Choose the parts to add.');
+  expect(screen.getByRole('status').textContent).toBe('File read. Choose the parts to add.');
 });
 
 test("a file the reader can't read gives back the reader's problem, and opens no window", async () => {

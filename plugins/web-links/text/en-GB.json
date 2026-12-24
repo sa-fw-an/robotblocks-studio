@@ -38,7 +38,7 @@
   "problems": {
     "inputUnread": "Couldn't read the number the link gives. The project opens without it.",
     "returnFailed": "Couldn't send the result back. The page that opened this app didn't answer.",
-    "tabBlocked": "The browser stopped a new tab. Press Open to open the project."
+    "tabBlocked": "The browser blocked the new tab. Press Open to open the project."
   },
   "done": {
     "returned": "Sent the result back."

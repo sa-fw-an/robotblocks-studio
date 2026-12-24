@@ -147,71 +147,71 @@
   "slides": {
     "welcome": {
       "title": "Te damos la bienvenida a RobotBlocks Studio",
-      "text": "RobotBlocks Studio es un conjunto de herramientas para explorar la música y el dibujo de forma divertida. Une bloques y pulsa Reproducir."
+      "text": "Une bloques para crear música y dibujos. Pulsa Reproducir para oír y ver lo que has hecho."
     },
     "turtle": {
-      "title": "¡Conoce a la tortuga!",
-      "text": "Cada pila Inicio tiene una tortuga. Toca y dibuja mientras su pila se ejecuta. ¡Empecemos la visita!"
+      "title": "La tortuga",
+      "text": "Cada pila con un bloque Inicio arriba tiene su propia tortuga. Toca y dibuja mientras la pila se ejecuta."
     },
     "picker": {
       "title": "¿Quién crea hoy?",
-      "text": "La primera vez que entras, eliges quién crea hoy: Inicial, Música, Arte o Estudio. Sus bloques y herramientas salen primero. Puedes cambiarlo cuando quieras en Ajustes › Bloques y herramientas › Qué creas."
+      "text": "Elige Inicial, Música, Arte o Estudio, y sus bloques y herramientas salen primero. Para cambiarlo después, abre Ajustes › Bloques y herramientas."
     },
     "home": {
       "title": "Inicio",
-      "text": "Inicio se abre cada vez que vuelves. Continúa tu último proyecto, empieza un Proyecto nuevo o abre Ejemplos, Lecciones o uno de Mis proyectos. El icono de la app en la barra de herramientas vuelve a abrir Inicio."
+      "text": "Abre tu último proyecto, empieza uno nuevo o mira los ejemplos y las lecciones. El icono de la app en la barra de herramientas te trae de vuelta aquí."
     },
     "toolbar": {
       "title": "La barra de herramientas",
-      "text": "El nombre del proyecto, Deshacer y Rehacer están al principio de la barra de herramientas. Los botones para ejecutar están en el centro. Al final hay botones como Ayuda y Ajustes. Si la ventana es estrecha, los botones que no caben pasan a Más."
+      "text": "Primero van el nombre del proyecto, Deshacer y Rehacer, después los botones para ejecutar, y al final Ayuda y Ajustes. En una ventana estrecha, los botones que no caben pasan a Más."
     },
     "projectMenu": {
       "title": "El menú del proyecto",
-      "text": "Pulsa el nombre del proyecto para cambiarle el nombre. Desde ahí también puedes Descargar un archivo, Descargar una copia, Abrir… otro, empezar uno Nuevo, elegir en Ejemplos…, volver a uno de sus Puntos de guardado… o Exportar… el proyecto. Tus proyectos se guardan solos en este navegador."
+      "text": "Pulsa el nombre del proyecto para cambiarlo, descargar o exportar el proyecto, o abrir otro. Los proyectos se guardan solos en este navegador, y Puntos de guardado… recupera una versión anterior."
     },
     "palettes": {
       "title": "Paletas",
-      "text": "El panel lateral guarda los bloques, agrupados en paletas. Pulsa una paleta para ver sus bloques y arrastra uno al área de trabajo. Oculta el panel para dar más sitio a tus bloques: en su lugar queda una barra estrecha, con un botón para cada paleta que vuelve a abrir el panel."
+      "text": "Los bloques están agrupados en paletas. Pulsa una paleta para ver sus bloques y arrastra uno al área de trabajo. Si necesitas más sitio, oculta el panel lateral: una barra estrecha deja las paletas a mano."
     },
     "blockMenu": {
       "title": "El menú del bloque",
-      "text": "Haz clic derecho en un bloque, o mantenlo pulsado, para abrir su menú: Ayuda, Duplicar, Copiar, Borrar y Guardar en Mis bloques."
+      "text": "Haz clic derecho en un bloque, o mantenlo pulsado, para leer su ayuda, copiarlo, borrarlo o guardarlo en Mis bloques."
     },
     "delete": {
       "title": "Borrar, papelera y deshacer",
-      "text": "Elige Borrar en el menú de un bloque, o pulsa la tecla Supr. Los bloques borrados esperan en la papelera, así que puedes recuperarlos. Deshacer quita cualquier cambio."
+      "text": "Elige Borrar en el menú de un bloque, o pulsa la tecla Supr. Los bloques borrados van a la papelera, donde puedes recuperarlos. Deshacer quita cualquier cambio."
     },
     "workspace": {
       "title": "El área de trabajo",
-      "text": "Los botones de la esquina del área de trabajo sirven para seleccionar muchos bloques a la vez, abrir la papelera, Mostrar todos los bloques, y alejar y acercar. Haz clic derecho en el área de trabajo para pegar, ordenar tus bloques, o contraerlos y expandirlos todos."
+      "text": "Los botones de la esquina seleccionan varios bloques, abren la papelera, muestran todos tus bloques y cambian el zoom. Haz clic derecho en el área de trabajo para pegar, ordenar o contraer bloques."
     },
     "play": {
       "title": "Reproducir y Detener",
-      "text": "Pulsa Reproducir para ejecutar tu proyecto, y Detener para terminarlo. La tecla Espacio también reproduce y detiene, y Escape detiene."
+      "text": "Reproducir ejecuta tu proyecto, y Detener lo termina. La tecla Espacio hace las dos cosas, y Escape detiene."
     },
     "step": {
       "title": "Paso y Lento",
-      "text": "Pulsa Paso para ejecutar el proyecto bloque a bloque. Pulsa Lento para ejecutarlo despacio; en Ajustes › General eliges cuánto."
+      "text": "Paso ejecuta un bloque cada vez. Lento ejecuta todo el proyecto despacio, a la velocidad que eliges en Ajustes › General."
     },
     "stage": {
       "title": "La ventana del escenario",
-      "text": "El escenario muestra lo que dibuja tu programa. Arrastra su título para moverlo, y su esquina para cambiar su tamaño. Minimizar lo deja en la bandeja, y Maximizar hace que llene la ventana."
+      "text": "Tu dibujo aparece en el escenario. Arrastra su título para moverlo, o su esquina para cambiar su tamaño. Minimizar lo deja en la bandeja, y Maximizar llena la ventana."
     },
     "stageButtons": {
       "title": "Cuadrícula, Dar la vuelta y Limpiar",
-      "text": "El menú Vista, arriba en el escenario, tiene Cuadrícula y Dar la vuelta, y Limpiar está al lado: Cuadrícula dibuja líneas detrás del dibujo, Dar la vuelta hace que una tortuga que sale por un borde vuelva por el otro lado, y Limpiar borra el dibujo."
+      "text": "En el menú Vista, Cuadrícula muestra líneas detrás del dibujo, y Dar la vuelta hace que una tortuga que sale por un borde entre por el otro. Limpiar borra el dibujo."
     },
     "tools": {
       "title": "Herramientas",
-      "text": "La pestaña Herramientas, en la parte de arriba del panel lateral, muestra todas las herramientas por grupos, como Hacer música. En un teléfono, la pestaña Herramientas está abajo. Cada herramienta se abre en su propia ventana: primero su acción principal, luego su trabajo y abajo una línea de estado."
+      "text": "La pestaña Herramientas muestra todas las herramientas por grupos, como Hacer música. Cada una se abre en su propia ventana. En un teléfono, la pestaña está abajo."
     },
     "ask": {
       "title": "Preguntar",
-      "text": "Preguntar se abre junto a tus bloques. El Ayudante responde preguntas y puede crear o arreglar un proyecto, el Constructor hace en tu proyecto lo que le dices, el Creador de melodías crea melodías, y Reflexión habla de lo que has creado. Preguntar necesita un servidor."
+      "text": "El Ayudante responde preguntas y puede crear o arreglar un proyecto. El Constructor cambia tu proyecto como le pidas, el Creador de melodías escribe melodías, y Reflexión habla de lo que has creado."
     },
     "planet": {
       "title": "Planeta",
-      "text": "Planeta comparte tus proyectos y encuentra lo que comparten otras personas. Ábrelo desde Inicio o desde la lista de herramientas."
+      "text": "Comparte tus proyectos y abre los que comparten otras personas. Planeta está en Inicio y en la lista de herramientas."
     },
     "room": {
       "title": "Sala en vivo",
@@ -219,23 +219,23 @@
     },
     "lessons": {
       "title": "Lecciones",
-      "text": "Lecciones son pasos guiados con insignias y un Diario de Exploración. Ábrelas desde Inicio o desde la lista de herramientas."
+      "text": "Las lecciones te guían paso a paso. Ganas insignias y tomas notas en tu Diario de Exploración. Están en Inicio y en la lista de herramientas."
     },
     "settings": {
       "title": "Ajustes",
-      "text": "En Ajustes están el tema y el tamaño de los bloques en Aspecto y tamaño, tu idioma en General, y Qué creas y cada complemento en Bloques y herramientas. Añadir, al pie del panel lateral, añade más complementos a tu conjunto."
+      "text": "Cambia el tema y el tamaño de los bloques en Aspecto y tamaño, y tu idioma en General. En Bloques y herramientas activas o desactivas complementos."
     },
     "help": {
       "title": "Ayuda",
-      "text": "El botón Ayuda abre Ayuda de bloques, que explica qué hace cada bloque; Atajos de teclado, con todas las teclas; y Acerca de. Pulsa ? sobre un bloque para leer su ayuda. Su Guía tiene páginas cortas para leer, con bloques para probar."
+      "text": "Ayuda explica qué hace cada bloque y muestra los atajos de teclado. Su Guía tiene páginas cortas con bloques para probar. Para un solo bloque, pulsa ? sobre él."
     },
     "keys": {
       "title": "Teclado",
       "text": "Pulsa F6 para saltar entre la barra de herramientas, las paletas, el área de trabajo y el escenario. Tab se mueve dentro de cada uno."
     },
     "done": {
-      "title": "¡Enhorabuena!",
-      "text": "Has terminado la visita. ¡Disfruta de RobotBlocks Studio!"
+      "title": "Fin de la visita",
+      "text": "Abre un ejemplo o empieza tu propio proyecto. Puedes repetir esta visita desde Ayuda."
     }
   }
 }

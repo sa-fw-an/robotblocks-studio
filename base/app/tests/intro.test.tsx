@@ -66,7 +66,7 @@ function showFilm() {
 test('with no intro piece the still title shows, and takes focus to hear keys', () => {
   const { intro } = showIntro();
 
-  expect(screen.getByText('Snap. Play. Make.')).toBeTruthy();
+  expect(screen.getByText('Snap blocks together, then press Play')).toBeTruthy();
   expect(document.activeElement).toBe(intro);
 });
 
@@ -124,7 +124,7 @@ test("a plugin's intro plays in place of the still title, with the base's Skip b
   showFilm();
 
   expect(screen.getByTestId('film')).toBeTruthy();
-  expect(screen.queryByText('Snap. Play. Make.')).toBeNull();
+  expect(screen.queryByText('Snap blocks together, then press Play')).toBeNull();
   expect(screen.getByRole('button', { name: 'Skip' })).toBeTruthy();
 });
 
@@ -190,7 +190,7 @@ test('a film that cannot play gives way to the still title', () => {
   });
 
   expect(screen.queryByTestId('film')).toBeNull();
-  expect(screen.getByText('Snap. Play. Make.')).toBeTruthy();
+  expect(screen.getByText('Snap blocks together, then press Play')).toBeTruthy();
 });
 
 test('with reduced motion the film is asked for a still frame and leaves with a short plain fade', () => {

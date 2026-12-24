@@ -29,7 +29,7 @@ test('a new account shows its recovery code once, to copy or save as a file', as
   const download = page.waitForEvent('download');
   await code.getByRole('button', { name: 'Save as a file' }).click();
   expect((await download).suggestedFilename()).toBe('planet-ana.txt');
-  await code.getByRole('button', { name: 'I kept it' }).click();
+  await code.getByRole('button', { name: 'I saved it' }).click();
   await expect(planet.getByRole('button', { name: 'Your account' })).toHaveText('ana');
 });
 

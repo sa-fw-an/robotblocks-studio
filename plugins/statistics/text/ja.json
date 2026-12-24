@@ -45,14 +45,14 @@
       "rhythm": "音符",
       "pitch": "音の高さ",
       "tone": "音色",
-      "mouse": "カメ",
+      "mouse": "カメの動き",
       "pen": "ペン",
       "number": "すうち",
       "flow": "実行手順",
       "action": "アクション",
       "sensors": "センサー",
       "media": "メディア",
-      "mice": "カメたち"
+      "mice": "合奏"
     }
   }
 }

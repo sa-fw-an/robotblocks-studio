@@ -63,11 +63,3 @@ Only maintainers make releases. A release is a version number and a git tag on `
    ```
 
    Right after a release this only moves `develop` forward, so both branches point at the same commit.
-
-## While you work, and before a release
-
-| When | Run |
-|---|---|
-| after each small change | the tests for the part you touched |
-| before each commit | `pnpm check` |
-| before a release | `pnpm check`, `pnpm build:e2e`, `pnpm test:e2e` |

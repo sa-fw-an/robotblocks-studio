@@ -757,7 +757,6 @@
       "pitch": "səsin yüksəkliyi",
       "style": "üsul"
     },
-    "help": "İçindəki hər səsi bu səsə görə güzgü kimi əks etdirir. Cüt onun ətrafında, tək ondan yuxarıdakı yarımton ətrafında, qamma üzrə isə qamma pillələri ilə əks etdirir.",
     "options": {
       "even": "cüt",
       "odd": "tək",

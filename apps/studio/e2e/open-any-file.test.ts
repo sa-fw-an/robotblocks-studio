@@ -12,7 +12,7 @@ const SONG = readFileSync(new URL('../tests/golden/export-song.mid', import.meta
 async function expectImportMusicWithParts(page: Page): Promise<Locator> {
   const tool = page.getByRole('dialog', { name: 'Import music' });
   await expect(tool).toBeVisible();
-  await expect(tool.getByRole('status')).toHaveText('The file is read. Choose the parts to add.');
+  await expect(tool.getByRole('status')).toHaveText('File read. Choose the parts to add.');
   await expect(tool.getByRole('button', { name: 'Add to project' })).toBeEnabled();
   return tool;
 }

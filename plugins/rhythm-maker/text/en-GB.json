@@ -6,7 +6,7 @@
   },
   "rhythm-maker": {
     "label": "rhythm maker",
-    "help": "Click it to open the Rhythm maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
+    "help": "Click to open the Rhythm maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
   },
   "tool": {
     "rulers": "Rulers",
@@ -39,7 +39,7 @@
     "rowsView": "Rows",
     "splitHint": "Click a piece to cut it into {parts}, or drag along it for more parts.",
     "joinHint": "Click a piece to join it to the next one, or drag across the pieces to join.",
-    "restHint": "Click a piece to make it a rest, or sound again.",
+    "restHint": "Click a piece to make it a rest. Click a rest to make it sound again.",
     "tapHint": "Pick a ruler and start. After four clicks, tap your rhythm in time with the click.",
     "countIn": "Counting in…",
     "playing": "Playing. Press Stop to end.",

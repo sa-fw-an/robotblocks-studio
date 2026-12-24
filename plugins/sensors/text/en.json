@@ -101,7 +101,7 @@
   },
   "answer": {
     "label": "answer",
-    "help": "The last answer typed for an ask block in this thread: a number if it reads as one, else text. 0 before any.",
+    "help": "The last answer typed for an ask block in this thread: a number if it reads as one, else text. It is 0 before the first answer.",
     "searchWords": "reply, input, typed"
   }
 }

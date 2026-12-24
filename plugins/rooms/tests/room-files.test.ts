@@ -68,6 +68,6 @@ test('a file lost to a broken connection is not called too big', async () => {
   await makeRoom(state, 'Ana');
 
   expect(notify).toHaveBeenCalledExactlyOnceWith(
-    expect.objectContaining({ words: 'The server does not answer. Try again.' }),
+    expect.objectContaining({ words: "The server isn't answering. Try again." }),
   );
 });

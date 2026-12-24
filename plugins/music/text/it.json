@@ -757,7 +757,6 @@
       "pitch": "altezza",
       "style": "stile"
     },
-    "help": "Rispecchia ogni altezza che ha dentro intorno a questa altezza. Pari la rispecchia intorno a essa, dispari intorno al semitono sopra, scalare per passi della scala.",
     "options": {
       "even": "pari",
       "odd": "dispari",

@@ -46,7 +46,7 @@
     "dog": "dog",
     "duck": "duck"
   },
-  "toolDescription": "Mix notes and drums on one grid",
+  "toolDescription": "Choose a drum for each pitch",
   "more": "More actions",
   "emptyStatus": "Press a square to give a pitch a drum",
   "pairStatus": "{pitch} plays {drum}",

@@ -63,6 +63,6 @@
       "pitch": "pitch",
       "octave": "octave"
     },
-    "help": "Plays a sound file as an instrument, recorded at this pitch. Plug it into set instrument."
+    "help": "An instrument made from a sound file recorded at this pitch. Plug it into set instrument."
   }
 }

@@ -19,7 +19,7 @@
       "type": "tipo",
       "partials": "parciales"
     },
-    "help": "Dentro de un bloque timbre: el instrumento es un sintetizador simple de esta onda y sus primeros parciales.",
+    "help": "Dentro de un bloque timbre: el instrumento es un sintetizador simple con esta onda. Parciales es cuántos de sus armónicos suenan; 0 toca la onda completa.",
     "options": {
       "sine": "senoidal",
       "square": "cuadrada",

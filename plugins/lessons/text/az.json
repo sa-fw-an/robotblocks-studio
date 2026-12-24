@@ -446,7 +446,7 @@
           "text": "Fiqurun yığınının ən üstünə, çəkməyə başlamazdan əvvəl rəngi təyin et və ya rəng tonunu təyin et bloku qoy və hər fiqura öz rəngini ver."
         },
         "extraPolygon": {
-          "title": "Altıncı fiqur çək",
+          "title": "Başqa bir fiqur çək",
           "text": "Bir başla yığınının nüsxəsini çıxar və təkrar sayını və dönməni birlikdə dəyiş. Altı tərəf 60, səkkiz tərəf 45 dərəcə dönür, yeddi üçün isə 360 ÷ 7-ni 51-ə qədər yuvarlaqlaşdıra bilərsən: təxminən olması kifayətdir. Nə qədər çox tərəf əlavə etsən, fiqur dairəyə o qədər yaxınlaşır.",
           "why": "Bütövü getdikcə daha çox bərabər hissəyə bölmək nota dəyərlərinin də işləmə qaydasıdır, tam notadan başlayaraq aşağıya qədər."
         }
@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Oxuduqca çək",
           "text": "Fraza əməliyyatlarından birinin içinə dönmə bloku qoy ki, tısbağa hər frazada hərəkət etsin, sonra onun altına irəli get bloku əlavə et. İstənilən bucaq nəsə çəkir və hər fraza səhnədə öz fiqurunu qoyur.",
-          "why": "Frazaların yan-yana çəkildiyini görmək A1 və A2-nin fərqli notalardan başlayan eyni fiqur olduğunu göstərir."
+          "why": "Frazaların yan-yana çəkildiyini görmək A2 və B-nin fərqli notalardan başlayan eyni fiqur olduğunu göstərir."
         },
         "harmonize": {
           "title": "İkinci səs əlavə et",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Ulduz Variasiyası",
-          "message": "Gizli kəşf: Ulduz Variasiyası. Bütün mahnını yeni yerə köçürdün, eynilə Mozart-ın məhz bu melodiya ilə etdiyi kimi."
+          "message": "Gizli kəşf: Ulduz Variasiyası. Bütün mahnını yeni yerə köçürdün."
         },
         "starDancer": {
           "label": "Ulduz Rəqqası",

@@ -22,14 +22,14 @@
   "linkHint": "Changes here change the program's tempo block at once, even while it plays.",
   "linkNeedsBlocks": "Press Make blocks first: the link needs one tempo block in the program for each metronome.",
   "keysHint": "Keys: T taps the beat, Up and Down change the tempo by 1, with Shift by a tenth.",
-  "toolLine": "Set and feel the beat",
+  "toolLine": "Set the tempo and hear the beat",
   "slider": "Tempo",
   "status": {
     "ready": "Press Play to hear the beat, or tap it in.",
     "playing": "Playing. Change a tempo and hear it at once.",
     "made": "Made the set tempo blocks. Undo takes them back.",
     "updated": "Updated the tempo blocks. Undo takes it back.",
-    "linked": "Linked: this is the program's tempo, and changing it here changes it there."
+    "linked": "Linked: changing the tempo here changes the program's tempo too."
   },
   "names": {
     "largo": "Largo: very slow",

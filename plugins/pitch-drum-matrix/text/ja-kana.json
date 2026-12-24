@@ -45,7 +45,6 @@
     "dog": "いぬ",
     "duck": "あひる"
   },
-  "toolDescription": "おんぷと ドラムを 1つの マスめで まぜよう",
   "more": "ほかの そうさ",
   "emptyStatus": "マスを おして、おとの たかさに ドラムを わりあてて ください",
   "pairStatus": "{pitch} で {drum} が なります",

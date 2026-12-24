@@ -45,7 +45,6 @@
     "dog": "狗",
     "duck": "鸭子"
   },
-  "toolDescription": "在一个网格里混合音符和鼓",
   "more": "更多操作",
   "emptyStatus": "按一个方格，给音高配一个鼓",
   "pairStatus": "{pitch} 演奏 {drum}",

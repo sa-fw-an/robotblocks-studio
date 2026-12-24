@@ -3,7 +3,7 @@
   "description": "Asks the shared server what it offers, so plugins that need it switch off and say why.",
   "whyOff": {
     "noAddress": "No server is set.",
-    "noAnswer": "The server does not answer. Try again.",
+    "noAnswer": "The server isn't answering. Try again.",
     "featureOff": "The server answers, but this part of it is not set up."
   }
 }

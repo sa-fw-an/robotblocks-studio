@@ -279,7 +279,9 @@ test('Remove from Planet says first that nobody else can open it, and only then 
 
   fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Remove from Planet…' }));
   const question = screen.getByRole('alertdialog', { name: 'Remove from Planet?' });
-  within(question).getByText('Once removed, nobody but you can open it, even with the link.');
+  within(question).getByText(
+    'After that, only you can open it. The link stops working for everyone else.',
+  );
   expect(calls.some((call) => call.path === '/toggleVisibility')).toBe(false);
   fireEvent.click(within(question).getByRole('button', { name: 'Remove' }));
 

@@ -1,6 +1,6 @@
 {
   "title": "Mode wheel",
-  "description": "A wheel of the steps of the octave, 12 or any number from 5 to 55: make your own mode, hear it, and keep it as a define mode block.",
+  "description": "Make your own mode on a wheel of the octave's steps, hear it, and keep it as a define mode block. The octave can have 12 steps, or any number from 5 to 55.",
   "templates": {
     "mode-wheel": "mode wheel"
   },
