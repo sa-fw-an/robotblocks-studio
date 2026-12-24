@@ -23,6 +23,14 @@ afterEach(() => {
 
 test('a moment with nothing drawn shows its first blocks and says how many it has', async () => {
   URL.createObjectURL = vi.fn(() => 'blob:blocks');
+  class SeenAtOnce {
+    constructor(private tell: (entries: { isIntersecting: boolean }[]) => void) {}
+    observe = () => {
+      this.tell([{ isIntersecting: true }]);
+    };
+    disconnect = () => undefined;
+  }
+  vi.stubGlobal('IntersectionObserver', SeenAtOnce);
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ '/commitHistory': [ONE], '/getProjectDataAtCommit': SAVE_BASE64 });
   const project = {
@@ -43,17 +51,38 @@ test('a moment with nothing drawn shows its first blocks and says how many it ha
   expect(blocksPicture.mock.calls[0]?.[0].stacks).toEqual([{ top: 'high', x: 0, y: 0 }]);
 });
 
+const MANY = Array.from({ length: 10 }, (_each, index) => ({
+  sha: `m${String(index)}`,
+  commit: { message: `Moment ${String(index)}`, author: { date: '2026-12-03T10:00:00Z' } },
+}));
+
 test('many moments show a few at a time', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
-  const many = Array.from({ length: 10 }, (_each, index) => ({
-    sha: `m${String(index)}`,
-    commit: { message: `Moment ${String(index)}`, author: { date: '2026-12-03T10:00:00Z' } },
-  }));
-  fakeServer({ '/commitHistory': many });
+  fakeServer({ '/commitHistory': MANY });
   await showPlanet({ shown: 'mine' });
 
   expect(await within(travelPanel()).findAllByRole('listitem')).toHaveLength(6);
   fireEvent.click(within(travelPanel()).getByRole('button', { name: 'Show more' }));
 
-  expect(within(travelPanel()).getAllByRole('listitem')).toHaveLength(10);
+  const rows = within(travelPanel()).getAllByRole('listitem');
+  expect(rows).toHaveLength(10);
+  expect(rows[6]?.contains(document.activeElement)).toBe(true);
+});
+
+test('the moment the project is at always shows, however old it is', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [{ ...TRACKED, here: 'm8' }] });
+  fakeServer({ '/commitHistory': MANY });
+  await showPlanet({ shown: 'mine' });
+
+  expect(await within(travelPanel()).findByText('You are here')).toBeTruthy();
+  expect(within(travelPanel()).getByText('Moment 8')).toBeTruthy();
+});
+
+test('a remix with its history leaves out the save that only says where it came from', async () => {
+  const made = { message: 'Update metaData.json for the new copy', author: { date: '' } };
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ '/commitHistory': [{ sha: 'copy', commit: made }, ONE] });
+  await showPlanet({ shown: 'mine' });
+
+  expect(await within(travelPanel()).findAllByRole('listitem')).toHaveLength(1);
 });

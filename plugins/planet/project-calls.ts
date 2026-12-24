@@ -46,13 +46,13 @@ export async function makeProject(
   );
 }
 
-/** Shows a project of mine on Planet, with a new picture when there is one. */
+/** Shows a project of mine on Planet with a new picture, or with none, which takes an old one away. */
 export async function showProject(
   server: ServerCheckService,
   { repoName, token }: Owned,
   thumbnail: string | null,
 ): Promise<Answer<true>> {
-  const body = { repoName, ...(thumbnail === null ? {} : { thumbnail }) };
+  const body = { repoName, thumbnail };
   return checked(await askPlanet(server, { path: '/publish', method: 'POST', body, token }), done);
 }
 

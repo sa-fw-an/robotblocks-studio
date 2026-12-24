@@ -81,8 +81,11 @@ test('a project waiting offline is made, then its versions go in the order they 
     '/edit': { message: 'ok' },
   });
 
+  planet.showTimeTravel('waiting-1');
+
   const { sent } = await syncDrafts({ server: SERVER, planet, drafts });
 
+  expect(planet.readPicked()).toBe('my-tune');
   expect(sent).toBe(3);
   expect(calls.map((call) => call.path)).toEqual(['/create', '/edit', '/edit']);
   expect(calls.map((call) => (call.body as { commitMessage?: string }).commitMessage)).toEqual([

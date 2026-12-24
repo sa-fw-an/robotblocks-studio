@@ -245,7 +245,10 @@ test('Share on Planet sends the words, tags and picture others see', async () =>
     description: '',
     tags: ['loop', 'calm', 'drums'],
   });
-  expect(calls.find((call) => call.path === '/publish')?.body).toEqual({ repoName: 'my-tune' });
+  expect(calls.find((call) => call.path === '/publish')?.body).toEqual({
+    repoName: 'my-tune',
+    thumbnail: null,
+  });
 });
 
 test('a remix offers its changes to the project it came from', async () => {

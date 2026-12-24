@@ -13,7 +13,9 @@ const MOST_THUMBNAIL_CHARS = 150_000;
 // A stage with nothing drawn makes an empty picture, which says less than the project's blocks do.
 function hasDrawing(stage: StagePictureService, bookings: readonly Booking[]): boolean {
   if (bookings.some((booking) => booking.name === 'stage.costume')) return true;
-  return stage.pictureAfter(bookings).drawings.length > 0;
+  const { drawings, sprites } = stage.pictureAfter(bookings);
+  // A shown picture is a sprite in the scene; a turtle alone is an actor, and says nothing.
+  return drawings.length > 0 || sprites.some(({ sprite }) => sprite.layer === 'scene');
 }
 
 /** A small PNG of what the stage shows at the end of a project, as a data URL. Null with no stage, with nothing drawn, or when the picture is too big. */

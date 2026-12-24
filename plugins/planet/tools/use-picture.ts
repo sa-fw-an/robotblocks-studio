@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import type { Project } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
 import { fetchThumbnail } from '../explore-calls';
 import type { MyProject } from '../planet-memory';
@@ -9,7 +8,6 @@ import { makeThumbnail } from '../thumbnail';
 import type { Moment } from './moments';
 import { idOf } from './moments';
 import type { TaskParts } from './task-parts';
-import { topStackOnly } from './top-stack';
 import { saveOf } from './version-tasks';
 
 // Each picture is made once and kept for the page's life, by its name, so scrolling back never asks again. One that
@@ -36,13 +34,6 @@ async function fetchProjectPicture(parts: TaskParts, repoName: string): Promise<
   return answer.isOk ? URL.createObjectURL(answer.value) : null;
 }
 
-// The blocks stand in for a stage with nothing drawn. As an image, a project's own words in them run nothing.
-function drawBlocks({ api }: TaskParts, project: Project): string | null {
-  if (project.stacks.length === 0) return null;
-  const svg = api.files.blocksPicture(topStackOnly(project));
-  return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-}
-
 // A version has no picture of its own on Planet, so it is drawn here from its save, like Share's picture.
 async function drawMoment(
   parts: TaskParts,
@@ -54,14 +45,11 @@ async function drawMoment(
   if (saveFile === undefined) return null;
   const read = await parts.api.files.readFile(saveFile);
   if (!('project' in read)) return null;
-  const { project } = read;
-  const stage = await makeThumbnail(parts.api, project);
-  const blocks = stage === null ? drawBlocks(parts, project) : null;
-  return { stage, blocks, blockCount: Object.keys(project.blocks).length };
+  return { stage: await makeThumbnail(parts.api, read.project), project: read.project };
 }
 
 /** What `make` gives, made again only when `name` changes: undefined while it is made, null when it fails. */
-export function usePromised<Value>(make: () => Promise<Value | null>, name: string) {
+export function usePromised<Value>(make: () => Promise<Value | null | undefined>, name: string) {
   const [made, setMade] = useState<Value | null | undefined>(undefined);
   useEffect(() => {
     let isShown = true;
@@ -96,11 +84,17 @@ export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture
   return usePromised(make, `${name}:${String(hasPicture)}`);
 }
 
-/** How one moment of a project of mine looks, from its save: undefined while it is drawn, null when it can't be. */
-export function useMomentLook(parts: TaskParts, target: MyProject, moment: Moment) {
+/** How one moment of a project of mine looks, from its save, drawn once it is seen: undefined until then, null when it can't be. */
+export function useMomentLook(
+  parts: TaskParts,
+  target: MyProject,
+  moment: Moment,
+  isSeen: boolean,
+) {
   const name = `${target.repoName}:${idOf(moment)}`;
-  return usePromised(
-    () => keep(parts.planet.momentLooks, name, () => drawMoment(parts, target, moment)),
-    name,
-  );
+  const make = () =>
+    isSeen
+      ? keep(parts.planet.momentLooks, name, () => drawMoment(parts, target, moment))
+      : Promise.resolve(undefined);
+  return usePromised(make, `${name}:${String(isSeen)}`);
 }

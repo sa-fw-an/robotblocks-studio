@@ -18,12 +18,13 @@ export function isStart(version: Version): boolean {
   return FIRST_FILES.test(version.message.trim());
 }
 
-// Sharing saves the project's new picture as a commit of its own; the project in it has not changed.
-const PICTURE_ONLY = /^update thumbnail\.png$/i;
+// Sharing saves the project's new picture as a commit of its own, and a remix with its history starts with one that
+// says where it came from. The project in them has not changed.
+const SAME_PROJECT = /^update (thumbnail\.png|metadata\.json for the new copy)$/i;
 
-/** True for a version that only changed the project's picture, which Time travel leaves out. */
-export function isPictureOnly(version: Version): boolean {
-  return PICTURE_ONLY.test(version.message.trim());
+/** True for a version that changed only the files beside the project, which Time travel leaves out. */
+export function isSameProject(version: Version): boolean {
+  return SAME_PROJECT.test(version.message.trim());
 }
 
 // A commit as GitHub lists it: `{ sha, commit: { message, author: { date } } }`.
