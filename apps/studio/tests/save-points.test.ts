@@ -67,6 +67,27 @@ test('one undo after a restore brings back the work from before it', async () =>
   expect(api.program.read().blocks.a1?.slots?.times).toBe(9);
 });
 
+test('in a live room, undo after a restore still works once someone else changed another block', async () => {
+  const { base, api } = await startDice();
+  const { saveFile } = await makeSavePoint(api, 'five rolls', MADE);
+  changeProject(api);
+  const shared = base.program.share({ seq: 0, onWaiting: () => undefined });
+  await restoreSavePoint(api, saveFile);
+  // The server gives back the restore, then the other person's change to the second repeat.
+  const [restored] = shared.waiting();
+  const change = { kind: 'setSlot', id: 'b1', slot: 'times', before: 5, after: 3 };
+  const theirs = { label: 'test.change', source: 'user', changes: [change], focus: [] };
+  shared.receive([
+    { isMine: true, step: restored?.step },
+    { isMine: false, step: theirs },
+  ]);
+
+  base.program.undo();
+
+  expect(api.program.read().blocks.a1?.slots?.times).toBe(9);
+  expect(api.program.read().blocks.b1?.slots?.times).toBe(3);
+});
+
 // A plugin whose version 2 renames its saved data, as a real upgrade step would.
 const tide = {
   info: {

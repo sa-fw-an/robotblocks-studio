@@ -20,7 +20,7 @@ Start with live rooms only, and add the others when that works.
 |---|---|
 | Live rooms (`ROOMS=on`) | Use memory, up to the limits you set. Nothing is kept. |
 | Planet (`GIT_PLANET=on`) | Put words and projects where everyone sees them, until you delete them. Fill the space you give it: then nobody can share until you make room. You must look at the reports. |
-| AI tools (`AI_BASE_URL`, `AI_MODEL`) | Use up your key's day, so learners get "used up for today". Get answers to other questions through the Helper, up to the limits. Use a key with a spending limit, or a free one. |
+| AI tools (`AI_BASE_URL`, `AI_MODEL`) | Use up your key's limit for the day, so nobody else can ask until tomorrow. Get answers to other questions through the Helper, up to the limits. Use a key with a spending limit, or a free one. |
 
 ## Start it
 
@@ -144,4 +144,4 @@ Some hosts run an image but no compose file. Build it from the repo's main folde
 docker build -f server/container/Dockerfile -t rbs-server .
 ```
 
-Give it the same settings as environment variables, and a volume at `/data`. It still refuses unsafe settings. But the door, the exit and the lock are in `compose.yaml`, so set the host's own: a read-only file system with a writable `/tmp`, memory limits, and no way out but to the AI providers.
+Give it the same settings as environment variables, and a volume at `/data`. It still refuses unsafe settings. But the door, the exit and the limits on the container are in `compose.yaml`, so set the host's own: a read-only file system with a writable `/tmp`, memory limits, and no way out but to the AI providers.

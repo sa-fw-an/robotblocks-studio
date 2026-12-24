@@ -55,11 +55,11 @@
     "placeholder": "Descubrí…",
     "save": "Guardar",
     "skip": "Saltar",
-    "saved": "Tu Libro de Exploración tiene un recuerdo nuevo.",
-    "skipped": "El Libro de Exploración guarda una página en blanco para cuando quieras escribir."
+    "saved": "Tu Diario de Exploración tiene un recuerdo nuevo.",
+    "skipped": "Saltado. Puedes añadir un recuerdo a tu Diario de Exploración cuando quieras."
   },
   "journal": {
-    "title": "Mi Libro de Exploración",
+    "title": "Mi Diario de Exploración",
     "intro": "Recuerdos de cada isla que has ayudado a despertar.",
     "islandPages": "Páginas de las islas",
     "myNotes": "Mis notas",
@@ -71,7 +71,7 @@
     "noteCount": "Notas: {count}",
     "entryCount": "Entradas: {count}",
     "myNote": "Mi nota",
-    "back": "Mi Libro de Exploración",
+    "back": "Mi Diario de Exploración",
     "titleLabel": "Título",
     "titlePlaceholder": "Ponle un nombre a tu nota…",
     "firstThought": "Primera idea",
@@ -165,7 +165,7 @@
         "makeLonger": {
           "title": "Hazla más larga",
           "text": "Puedes alargar la canción añadiendo otro bloque hacer después, repitiendo tu acción favorita o poniendo más notas dentro de una acción antes de tocarla otra vez.",
-          "why": "Así la melodía tiene más tiempo para viajar sin cambiar la idea principal."
+          "why": "Muchas canciones crecen repitiendo una parte que ya conoces."
         },
         "renameChunks": {
           "title": "Cambia el nombre de las acciones",
@@ -233,7 +233,7 @@
         "makeLonger": {
           "title": "Haz un camino más largo",
           "text": "Puedes alargar el camino añadiendo otro bloque hacer, repitiendo tu acción de Sakura favorita o poniendo más notas dentro de una acción antes de usarla otra vez.",
-          "why": "Un camino más largo le da a la melodía más tiempo para florecer, y el patrón sigue sonando unido."
+          "why": "Cuando una parte vuelve, la melodía más larga sigue sonando como una sola canción."
         }
       },
       "notYet": {
@@ -439,14 +439,14 @@
         "useBox": {
           "title": "Guarda los lados en una caja",
           "text": "Pon un bloque poner encima de repetir, ponle a la caja el nombre que quieras y mete dentro el número de lados. Luego pon un bloque caja en el número de repetir, y otro a la derecha de un bloque ÷ debajo de 360. Ahora un solo número decide toda la forma.",
-          "why": "Una caja es como cuando un músico escribe una parte una vez y la usa en varios sitios: un solo cambio cambia todas las copias."
+          "why": "Repetir y el giro leen la misma caja, así que un solo cambio los mantiene de acuerdo y la forma siempre se cierra."
         },
         "colorShape": {
           "title": "Colorea cada forma",
           "text": "Pon un bloque poner color o poner tono arriba del todo en la pila de una forma, antes de que empiece a dibujar, y dale a cada forma su propio color."
         },
         "extraPolygon": {
-          "title": "Dibuja una sexta forma",
+          "title": "Dibuja otra forma",
           "text": "Copia una pila de inicio y cambia a la vez el número de repetir y el giro. Seis lados giran 60, ocho giran 45, y para siete puedes redondear 360 ÷ 7 a 51: casi es suficiente. Cuantos más lados añades, más se parece la forma a un círculo.",
           "why": "Dividir un todo en partes iguales cada vez más pequeñas es también como funcionan las figuras musicales, empezando por la redonda."
         }
@@ -601,7 +601,7 @@
         },
         "toggleTrick": {
           "title": "Alterna entre dos tambores",
-          "text": "Dentro de la acción de cambiar, pon en una caja una cuenta que solo pueda dar 0 o 1: 1 − la caja, o la caja + 1 resto 2. De las dos maneras, el número cambia cada vez que haces clic en la tortuga, y elige con cuál de los dos tambores responde.",
+          "text": "Crea una acción llamada change: se ejecuta cada vez que haces clic en la tortuga. Dentro, pon en una caja una cuenta que solo pueda dar 0 o 1: 1 − la caja, o (la caja + 1) resto 2. El número cambia con cada clic, y elige con cuál de los dos tambores responde la tortuga.",
           "why": "Turnarse entre dos sonidos en un solo músico es como un baterista mantiene el ritmo sin necesitar otro par de manos."
         },
         "readBox": {
@@ -690,7 +690,7 @@
         "changeOctave": {
           "title": "Sube una estrella",
           "text": "Cada bloque altura lleva un nombre y una octava, y esta canción usa el 4 todo el rato. Cambia una de ellas a otro número: 5 sube esa nota y 3 la baja. Pruébalo en la última nota de una frase y escucha dónde termina la frase.",
-          "why": "El mismo nombre de nota en otra octava es la misma estrella vista desde más lejos: más aguda, pero sigue siendo esa nota."
+          "why": "Una nota conserva su nombre en todas las octavas. Solo suena más aguda o más grave."
         },
         "useTranspose": {
           "title": "Mueve toda la canción",
@@ -698,8 +698,8 @@
         },
         "starDance": {
           "title": "Dibuja mientras canta",
-          "text": "Pon un bloque de giro dentro de una de tus acciones de frase para que la tortuga se mueva en cada frase, y luego añade un bloque adelante debajo. Cualquier ángulo dibuja algo, y cada frase deja su propia forma en el escenario.",
-          "why": "Ver las frases dibujadas una al lado de otra muestra que A1 y A2 tienen la misma forma pero empiezan en notas distintas."
+          "text": "Pon un bloque derecha dentro de una de tus acciones de frase, con un bloque adelante debajo, para que la tortuga se mueva cada vez que suene esa frase. Dale a cada frase su propio ángulo, y cada una dejará su propia forma en el escenario.",
+          "why": "Dibujar cada frase a su manera te deja ver la estructura: cuando vuelve una frase, vuelve su forma."
         },
         "harmonize": {
           "title": "Añade una segunda voz",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Variación de Estrellas",
-          "message": "Descubrimiento escondido: Variación de Estrellas. Moviste toda la canción a otro lugar, como hizo Mozart con esta misma melodía."
+          "message": "Descubrimiento escondido: Variación de Estrellas. Moviste toda la canción a otro lugar. Mozart escribió doce variaciones sobre esta misma melodía."
         },
         "starDancer": {
           "label": "Bailarín de las Estrellas",

@@ -120,7 +120,7 @@
         "label": "do"
       }
     ],
-    "help": "Click to open the Chord builder, with this many bars, of 4 beats unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
+    "help": "Click to open the Chord builder with this many bars. Each bar has 4 beats, unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
   },
   {
     "name": "data.dictionary",
@@ -279,7 +279,7 @@
     "trigger": "",
     "slots": [],
     "mouths": [],
-    "help": "Takes the value on top of the heap off, and gives it back. An empty heap gives 0."
+    "help": "Takes the top value off the heap and gives it back. An empty heap gives 0."
   },
   {
     "name": "data.push",
@@ -502,7 +502,7 @@
         "label": "do"
       }
     ],
-    "help": "From here on, every pitch inside plays this drum instead, wherever it comes, until the stack ends."
+    "help": "From here on, each pitch you put inside plays this drum instead, wherever it comes in the rest of the stack."
   },
   {
     "name": "drums.play-drum",
@@ -2200,7 +2200,7 @@
       }
     ],
     "mouths": [],
-    "help": "The words themselves."
+    "help": "Words to plug into another block, like print."
   },
   {
     "name": "logic.times",
@@ -2446,7 +2446,7 @@
       }
     ],
     "mouths": [],
-    "help": "A picture added to the project, for the show and avatar blocks. With no file chosen, it is no picture."
+    "help": "A picture added to the project, for the show and avatar blocks. With no file chosen, it gives no picture."
   },
   {
     "name": "media.play-sound-file",
@@ -2890,7 +2890,7 @@
         "label": "do"
       }
     ],
-    "help": "Makes a chord from the chord notes inside, by name. Use the name in chord or arpeggio."
+    "help": "Makes a chord with this name from the chord notes inside. Use the name in chord or arpeggio."
   },
   {
     "name": "music.define-mode",
@@ -2911,7 +2911,7 @@
         "label": "do"
       }
     ],
-    "help": "Makes a mode from the pitches inside, by name. Use the name in set key."
+    "help": "Makes a mode with this name from the pitches inside. Use the name in set key."
   },
   {
     "name": "music.delta-pitch",
@@ -2964,7 +2964,7 @@
         "label": "do"
       }
     ],
-    "help": "Makes the notes inside half as long again: a dotted 1/4 lasts 3/8."
+    "help": "Makes the notes inside longer: one dot turns a 1/4 into 3/8, two dots into 7/16."
   },
   {
     "name": "music.doubly",
@@ -2980,7 +2980,7 @@
       }
     ],
     "mouths": [],
-    "help": "Makes an augmented interval name doubly augmented, one semitone wider, and a diminished one doubly diminished, one semitone narrower. Doubles any other interval or number."
+    "help": "Makes an augmented interval one semitone wider (doubly augmented), or a diminished one a semitone narrower (doubly diminished). Doubles any other interval or number."
   },
   {
     "name": "music.duplicate",
@@ -3196,7 +3196,7 @@
       }
     ],
     "mouths": [],
-    "help": "The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or transpose."
+    "help": "The semitones in a named interval, like 7 for a perfect fifth. Plug it into semitone interval or semitone transpose."
   },
   {
     "name": "music.interval-number",
@@ -3232,7 +3232,7 @@
         "label": "do"
       }
     ],
-    "help": "Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the half step above it, scalar by scale steps."
+    "help": "Mirrors every pitch inside around this pitch. Even mirrors around it, odd around the point halfway to the next semitone up, scalar by scale steps."
   },
   {
     "name": "music.key",
@@ -3898,7 +3898,7 @@
     "trigger": "",
     "slots": [],
     "mouths": [],
-    "help": "How many scale steps the last note moved from the note before it, less than 0 going down."
+    "help": "How many scale steps the last note moved from the note before it. The number is less than 0 when it moved down."
   },
   {
     "name": "music.scalar-interval",
@@ -4572,7 +4572,7 @@
     "trigger": "",
     "slots": [],
     "mouths": [],
-    "help": "The master volume of every sound, from 0 to 100, as the last set master volume left it."
+    "help": "The master volume now, from 0 to 100."
   },
   {
     "name": "music.wait-beats",
@@ -4647,7 +4647,7 @@
         "label": "do"
       }
     ],
-    "help": "Click to open the Oscilloscope: the shape of each turtle's sound now."
+    "help": "Click to open the Oscilloscope, which shows each turtle's sound as a moving wave."
   },
   {
     "name": "phrase-maker.phrase-maker",
@@ -4663,7 +4663,7 @@
         "label": "do"
       }
     ],
-    "help": "Click it to open the Phrase maker. The pitch, drum and rhythm blocks inside set its rows and columns."
+    "help": "Click to open the Phrase maker. The pitch, drum and rhythm blocks inside set its rows and columns."
   },
   {
     "name": "pitch-drum-matrix.pitch-drum-matrix",
@@ -4827,7 +4827,7 @@
         "label": "do"
       }
     ],
-    "help": "Click it to open the Rhythm maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
+    "help": "Click to open the Rhythm maker. Each set drum or set instrument block inside makes a ruler, as long as the rhythm blocks inside it."
   },
   {
     "name": "sampler.custom-sample",
@@ -4851,7 +4851,7 @@
       }
     ],
     "mouths": [],
-    "help": "Plays a sound file as an instrument, recorded at this pitch. Plug it into set instrument."
+    "help": "An instrument made from a sound file recorded at this pitch. Plug it into set instrument."
   },
   {
     "name": "sampler.sample-instrument",
@@ -4921,7 +4921,7 @@
     "trigger": "",
     "slots": [],
     "mouths": [],
-    "help": "The last answer typed for an ask block in this thread: a number if it reads as one, else text. 0 before any."
+    "help": "The last answer typed for an ask block in this thread: a number if it reads as one, else text. It is 0 before the first answer."
   },
   {
     "name": "sensors.ask",
@@ -5515,7 +5515,7 @@
       }
     ],
     "mouths": [],
-    "help": "Inside a timbre block: the instrument is a simple synth of this wave and its first partials."
+    "help": "Inside a timbre block: the instrument is a simple synth with this wave. Partials is how many of its harmonics sound; 0 plays the whole wave."
   },
   {
     "name": "timbre.partial",
@@ -5949,7 +5949,7 @@
       }
     ],
     "mouths": [],
-    "help": "Changes how bright the pen colour is: 0 is grey, 100 is full colour."
+    "help": "Changes how strong the pen colour is: 0 is grey, 100 is full colour."
   },
   {
     "name": "turtle.set-heading",

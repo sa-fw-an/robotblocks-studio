@@ -45,7 +45,6 @@
     "dog": "chien",
     "duck": "canard"
   },
-  "toolDescription": "Mélange notes et tambours sur une seule grille",
   "more": "Plus d'actions",
   "emptyStatus": "Appuie sur une case pour donner un tambour à une hauteur",
   "pairStatus": "{pitch} joue {drum}",

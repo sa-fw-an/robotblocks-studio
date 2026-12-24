@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { readToken } from '../own-projects';
 import { fetchThumbnail } from '../explore-calls';
 import type { MyProject } from '../planet-memory';
+import type { MomentLook } from '../planet-state';
 import { textToSave } from '../save-text';
 import { makeThumbnail } from '../thumbnail';
 import type { Moment } from './moments';
@@ -8,45 +10,60 @@ import { idOf } from './moments';
 import type { TaskParts } from './task-parts';
 import { saveOf } from './version-tasks';
 
-// Each picture is made once and kept for the page's life, by its name, so scrolling back never asks again. One that
-// failed is made again the next time it shows.
-function keptPicture(
-  { planet }: TaskParts,
+// A look holds a whole project, so only the ones seen last are kept.
+const MOST_LOOKS = 60;
+
+// Each picture is made once and kept by its name, so scrolling back never asks again. One that failed is made again
+// the next time it shows.
+function keep<Value>(
+  store: Map<string, Promise<Value | null>>,
   name: string,
-  make: () => Promise<string | null>,
-): Promise<string | null> {
-  const kept = planet.pictures.get(name);
+  make: () => Promise<Value | null>,
+): Promise<Value | null> {
+  const kept = store.get(name);
   if (kept !== undefined) return kept;
   const made = make();
-  planet.pictures.set(name, made);
-  const forget = () => planet.pictures.delete(name);
+  store.set(name, made);
+  const forget = () => store.delete(name);
   made.then((picture) => {
     if (picture === null) forget();
   }, forget);
   return made;
 }
 
+function keepLook(
+  looks: Map<string, Promise<MomentLook | null>>,
+  name: string,
+  make: () => Promise<MomentLook | null>,
+): Promise<MomentLook | null> {
+  const look = keep(looks, name, make);
+  const oldest = looks.keys().next();
+  if (looks.size > MOST_LOOKS && oldest.done !== true) looks.delete(oldest.value);
+  return look;
+}
+
 // The page may only show pictures from itself, so the server's picture is shown from a blob: address.
 async function fetchProjectPicture(parts: TaskParts, repoName: string): Promise<string | null> {
-  const answer = await fetchThumbnail(parts.server, repoName);
+  const answer = await fetchThumbnail(parts.server, repoName, readToken(parts.planet));
   return answer.isOk ? URL.createObjectURL(answer.value) : null;
 }
 
 // A version has no picture of its own on Planet, so it is drawn here from its save, like Share's picture.
-async function drawVersionPicture(
+async function drawMoment(
   parts: TaskParts,
   target: MyProject,
   moment: Moment,
-): Promise<string | null> {
+): Promise<MomentLook | null> {
   const save = await saveOf(parts, target, moment);
   const saveFile = save.isOk ? textToSave(save.value) : undefined;
   if (saveFile === undefined) return null;
   const read = await parts.api.files.readFile(saveFile);
-  return 'project' in read ? makeThumbnail(parts.api, read.project) : null;
+  if (!('project' in read)) return null;
+  return { stage: await makeThumbnail(parts.api, read.project), project: read.project };
 }
 
 /** What `make` gives, made again only when `name` changes: undefined while it is made, null when it fails. */
-export function usePromised<Value>(make: () => Promise<Value | null>, name: string) {
+export function usePromised<Value>(make: () => Promise<Value | null | undefined>, name: string) {
   const [made, setMade] = useState<Value | null | undefined>(undefined);
   useEffect(() => {
     let isShown = true;
@@ -76,16 +93,22 @@ export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture
   const name = projectPictureName(repoName);
   const make = () =>
     hasPicture
-      ? keptPicture(parts, name, () => fetchProjectPicture(parts, repoName))
+      ? keep(parts.planet.pictures, name, () => fetchProjectPicture(parts, repoName))
       : Promise.resolve(null);
   return usePromised(make, `${name}:${String(hasPicture)}`);
 }
 
-/** A picture of one moment of a project of mine, drawn from its save: undefined while it is drawn, null when it can't be. */
-export function useMomentPicture(parts: TaskParts, target: MyProject, moment: Moment) {
-  const name = `moment:${target.repoName}:${idOf(moment)}`;
-  return usePromised(
-    () => keptPicture(parts, name, () => drawVersionPicture(parts, target, moment)),
-    name,
-  );
+/** How one moment of a project of mine looks, from its save, drawn once it is seen: undefined until then, null when it can't be. */
+export function useMomentLook(
+  parts: TaskParts,
+  target: MyProject,
+  moment: Moment,
+  isSeen: boolean,
+) {
+  const name = `${target.repoName}:${idOf(moment)}`;
+  const make = () =>
+    isSeen
+      ? keepLook(parts.planet.momentLooks, name, () => drawMoment(parts, target, moment))
+      : Promise.resolve(undefined);
+  return usePromised(make, `${name}:${String(isSeen)}`);
 }

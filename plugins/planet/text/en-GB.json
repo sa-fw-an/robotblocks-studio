@@ -77,7 +77,7 @@
     "download": "Download",
     "report": "Report…",
     "reported": "Reported",
-    "remixNote": "Remix makes a copy that is yours. It says who made the first one.",
+    "remixNote": "Remix makes a copy that is yours. It says who made the original.",
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
     "linkLabel": "Copy the link from here"
@@ -104,7 +104,7 @@
     "empty": "No saved moments yet.",
     "here": "You are here",
     "newest": "Newest",
-    "waiting": "Waits to sync",
+    "waiting": "Waits to go online",
     "start": "Where it started",
     "goBack": "Go back",
     "goBackLabel": "Go back to “{message}”",
@@ -113,14 +113,14 @@
     "clear": "Undo my changes",
     "saveMoment": "Save this moment…",
     "notOpen": "Open this project to save its moments.",
-    "waitingNote": "{count} saved here wait to sync. {room} more can wait.",
+    "waitingNote": "{count} saved here wait to go online. {room} more can wait.",
     "share": "Share on Planet…",
-    "hide": "Hide from Planet",
-    "hideNote": "Even hidden, anyone with the link can open it.",
+    "hide": "Remove from Planet…",
     "branch": "Make a branch…",
     "duplicate": "Duplicate",
     "offer": "Offer my changes…",
     "download": "Download",
+    "blocks": "Blocks: {count}",
     "pictureAlt": "The stage at “{message}”"
   },
   "offers": {
@@ -133,7 +133,7 @@
   },
   "trackDialog": {
     "title": "Track my project",
-    "intro": "Planet keeps this as the first moment. It stays hidden until you share it, but anyone with the link can open it. Save more moments later, travel back to any of them, and share it when you are ready.",
+    "intro": "Planet keeps this as the first moment. Save more later, and travel back to any of them. Only you can see the project until you share it.",
     "name": "Name",
     "description": "What is it?",
     "keyNote": "It belongs to your account, so you can change it from any device.",
@@ -154,9 +154,9 @@
   },
   "picture": {
     "making": "Making a picture of the stage…",
-    "made": "What the stage shows at the end of the project.",
-    "alt": "The stage at the end of the project",
-    "none": "It goes with no picture."
+    "made": "What the stage shows.",
+    "alt": "The stage",
+    "none": "Its blocks show in place of a picture."
   },
   "momentDialog": {
     "title": "Save this moment",
@@ -211,11 +211,11 @@
     "trackTitle": "Track my project",
     "trackText": "Press Track my project in the Planet menu. Planet keeps your project like a scrapbook that remembers every moment you save. You only do this once for each project.",
     "momentTitle": "Save this moment",
-    "momentText": "Made something you like? Press Save this moment and write a short note, like “added drums”. The note helps you find what changed if something breaks later.",
+    "momentText": "When you like what you made, press Save this moment and write a short note, like “added drums”. The note helps you find what changed if something breaks later.",
     "travelTitle": "Time travel",
     "travelText": "Time travel shows every moment you saved, newest first. Press Go back on one, and your project jumps back to it. Newer moments stay in the list.",
     "remixTitle": "Remix from Planet",
-    "remixText": "Seen a project you like on Planet? Press Remix to get your own copy, with credit to who made it. Change it, then offer your changes back to them."
+    "remixText": "Press Remix on a project you like to get your own copy, with credit to who made it. Change it, then offer your changes back to them."
   },
   "time": {
     "justNow": "just now"
@@ -224,12 +224,12 @@
     "working": "Working…",
     "opened": "Opened.",
     "notOpened": "Nothing was opened.",
-    "remixOpened": "Your remix is open and tracked. It says who made the first one.",
+    "remixOpened": "Your remix is open and tracked. It says who made the original.",
     "remixKept": "Your remix is in My projects.",
     "tracked": "Tracking started. Every moment you save is kept.",
     "trackWaiting": "You are offline. Tracking starts when you are back online.",
     "shared": "Shared on Planet.",
-    "hidden": "Hidden. Anyone with the link can still open it.",
+    "hidden": "Removed from Planet. Only you can open it now.",
     "reported": "Reported. Thank you.",
     "downloaded": "Downloaded.",
     "momentSaved": "Moment saved. It is in Time travel.",
@@ -248,7 +248,7 @@
   },
   "problems": {
     "off": "This server runs without Planet.",
-    "noAnswer": "Planet does not answer. Try again in a moment.",
+    "noAnswer": "Planet isn't answering. Try again in a moment.",
     "tooMany": "Too many at once. Wait a while, then try again.",
     "full": "Planet is full. Nothing new fits for now.",
     "wrongKey": "Your account can't change that project.",
@@ -258,8 +258,8 @@
     "notOurs": "That project was not made with this app, so it can't open here.",
     "badVersion": "That moment can't be read.",
     "noGoingBack": "Going back needs the Save points plugin. Open the moment instead.",
-    "tooManyWaiting": "5 saves already wait to sync. Go online to send them first.",
-    "stillWaiting": "This project waits to go online first.",
+    "tooManyWaiting": "5 saves are already waiting. Go online to send them first.",
+    "stillWaiting": "This project has not gone to Planet yet. Go online, then try again.",
     "other": "Something went wrong on the server. Try again.",
     "notConnected": "Planet needs a server.",
     "signIn": "Sign in to do that.",
@@ -289,13 +289,13 @@
     "password": "Password",
     "passwordHint": "At least 8 characters. A few words together work well.",
     "newPassword": "New password",
-    "passwordNow": "Password now",
+    "passwordNow": "Current password",
     "showPassword": "Show the password",
     "hidePassword": "Hide the password",
     "forgot": "Forgot your password?",
     "backToSignIn": "Back to sign in",
-    "recoverNote": "Use the recovery code you kept when you made the account. You get a new code after.",
-    "signUpNote": "Don't use your real name: everyone can see your username. Planet has no email, so next you get a recovery code to keep safe.",
+    "recoverNote": "Use the recovery code you kept when you made the account. You then get a new code.",
+    "signUpNote": "Don't use your real name: everyone can see your username. Planet doesn't ask for your email, so next you get a recovery code to keep safe.",
     "setPassword": "Save password",
     "changePassword": "Change password",
     "changePasswordNote": "You stay signed in here, and are signed out everywhere else.",
@@ -310,7 +310,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "save": "Save as a file",
-    "done": "I kept it",
+    "done": "I saved it",
     "note": "Keep it somewhere safe, and show it to nobody.",
     "file": "Planet recovery code for {username}: {code}"
   }

@@ -17,7 +17,14 @@ export function isOptional(value: unknown, isGiven: (given: unknown) => boolean)
 }
 
 export const isText = (value: unknown): boolean => typeof value === 'string';
-export const isNumber = (value: unknown): boolean => typeof value === 'number';
+const isNumber = (value: unknown): boolean => typeof value === 'number';
+// Past this many px the workspace can't tell places apart, and a drag there would never end.
+const FARTHEST_PLACE = 1_000_000_000;
+
+export function isPlace(value: unknown): value is number {
+  return typeof value === 'number' && Math.abs(value) <= FARTHEST_PLACE;
+}
+
 const isAnything = (): boolean => true;
 
 export function isPluginEntry(value: unknown): boolean {
@@ -31,7 +38,7 @@ export function isAsset(value: unknown): boolean {
 }
 
 export function isStack(value: unknown): boolean {
-  return isFields(value) && isText(value.top) && isNumber(value.x) && isNumber(value.y);
+  return isFields(value) && isText(value.top) && isPlace(value.x) && isPlace(value.y);
 }
 
 // Unknown fields are allowed and kept: a newer app may have written them.

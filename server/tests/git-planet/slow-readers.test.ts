@@ -2,7 +2,7 @@ import { get } from 'node:http';
 import type { IncomingMessage } from 'node:http';
 import { expect, test, vi } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
-import { useTemporaryLocalGithub } from './local-folder.ts';
+import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 
 useTemporaryLocalGithub();
@@ -29,6 +29,7 @@ test.each(['/getProjectData?repoName=big', '/getProjectDataAtCommit?repoName=big
       repoName: 'big',
       projectData: 'x'.repeat(9_000_000),
     });
+    shareOnPlanet('big');
     const unread: IncomingMessage[] = [];
 
     // 9 MB each: two are more than the 10 MB one caller may leave unread.
@@ -44,6 +45,7 @@ test.each(['/getProjectData?repoName=big', '/getProjectDataAtCommit?repoName=big
 test('one caller has only so many big reads running at once', async () => {
   const address = await startPlanet();
   await send(address, 'POST', '/create', { repoName: 'small', projectData: 'b25l' });
+  shareOnPlanet('small');
   // Reads that take as long as the test wants, like zips of full projects.
   let finish = (): void => undefined;
   const isDone = new Promise<void>((resolve) => {

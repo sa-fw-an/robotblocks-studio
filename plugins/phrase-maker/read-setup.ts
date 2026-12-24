@@ -71,8 +71,12 @@ export function readRow(block: ProjectBlock, plugins: OptionalPlugins): GridRow 
   return plugins.hasTurtle ? readDrawing(block) : undefined;
 }
 
+// A huge count from a file would freeze the page, so one block gives at most this many notes.
+const MOST_COUNTED_VALUES = 1000;
+
 function repeatValue(count: number, value: Fraction | undefined): Fraction[] {
-  return value === undefined ? [] : Array.from({ length: count }, () => value);
+  if (value === undefined) return [];
+  return Array.from({ length: Math.min(count, MOST_COUNTED_VALUES) }, () => value);
 }
 
 // A tuplet fits the notes inside into its own value, each keeping its share, as the music plugin plays it.

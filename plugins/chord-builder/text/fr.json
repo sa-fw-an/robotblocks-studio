@@ -177,7 +177,6 @@
     "makeChords": "Créer des blocs d'accords",
     "changeKey": "Changer la tonalité"
   },
-  "toolDescription": "Empiler des notes en accords",
   "more": "Plus d'actions",
   "status": "{key} : {placed} temps sur {beats} ont un accord",
   "playingStatus": "Lecture de la mesure {bar}, temps {beat}",

@@ -1,5 +1,5 @@
 import type { Draft } from '../offline-drafts';
-import { isPictureOnly, isStart } from '../read-versions';
+import { isSameProject, isStart } from '../read-versions';
 import type { Version } from '../read-versions';
 
 /** One stop on Time travel's path: a version saved on Planet, or a draft that waits to go there. */
@@ -29,12 +29,18 @@ function withOneStart(versions: readonly Version[]): Version[] {
 }
 
 /** A project's moments, newest first: its drafts waiting offline, then its versions on Planet. A version
- * that only changed the picture is not a moment the learner saved, so it is left out. */
+ * that changed only its picture or where it came from is not a moment the learner saved, so it is left out. */
 export function listMoments(versions: readonly Version[], drafts: readonly Draft[]): Moment[] {
-  const shown = withOneStart(versions).filter((version) => !isPictureOnly(version));
+  const shown = withOneStart(versions).filter((version) => !isSameProject(version));
   const waiting = drafts
     .filter((draft) => draft.kind === 'version')
     .toReversed()
     .map((draft): Moment => ({ kind: 'draft', draft }));
   return [...waiting, ...shown.map((version): Moment => ({ kind: 'version', version }))];
+}
+
+/** The moment the open project is at: the one gone back to, or else the newest on Planet. */
+export function findHere(here: string | null, moments: readonly Moment[]): Moment | null {
+  if (here !== null) return moments.find((moment) => idOf(moment) === here) ?? null;
+  return moments.find((moment) => moment.kind === 'version') ?? null;
 }

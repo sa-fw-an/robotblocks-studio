@@ -63,11 +63,11 @@ async function getFile(repo: string, path: string, ref = MAIN): Promise<RepoFile
 }
 
 // Like GitHub: replacing a file needs the sha of the one replaced, and a branch other than main must exist.
-async function putFile(repo: string, file: FileToPut): Promise<void> {
+async function putFile(repo: string, file: FileToPut): Promise<string> {
   const folder = existingRepoFolder(repo);
   const branch = checkRef(file.branch ?? MAIN);
   // One change at a time per repo, like GitHub: two at once would both build on the same newest commit.
-  await inTurn(folder, async () => {
+  return inTurn(folder, async () => {
     const content = Buffer.from(file.base64, 'base64');
     checkSpace(folder, content.length);
     if (branch !== MAIN && (await branchSha(folder, branch)) === undefined)
@@ -84,6 +84,7 @@ async function putFile(repo: string, file: FileToPut): Promise<void> {
       branch,
     });
     noteSize(folder);
+    return (await branchSha(folder, branch)) ?? '';
   });
 }
 

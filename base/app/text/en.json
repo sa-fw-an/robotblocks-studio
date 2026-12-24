@@ -91,11 +91,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "Snap. Play. Make.",
+      "tagline": "Snap blocks together, then press Play",
       "skipIntro": "Skip",
       "anyKey": "Press any key to begin",
       "pickerTitle": "Who's making today?",
-      "pickerAbout": "Pick what you want to make first. Its blocks and tools show first.",
+      "pickerAbout": "Pick what you want to make. Its blocks and tools show first.",
       "pickerHelp": "You can change this any time in Settings. Use the arrow keys to choose and Enter to start.",
       "begin": "Start",
       "skipPicker": "Skip",
@@ -110,7 +110,7 @@
       "newProjectAbout": "Start with a few blocks to play",
       "examples": "Examples",
       "examplesAbout": "Open a project that is ready to play",
-      "myProjects": "My projects",
+      "myProjects": "My Projects",
       "noProjects": "Projects you make are kept here, in this browser.",
       "findProject": "Find a project",
       "noProjectsMatch": "No projects match",
@@ -123,6 +123,7 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "projectNotHere": "That project isn't in this browser. Projects stay in the browser they were made in.",
+    "languageNotLoaded": "This language isn't on this device yet. It shows once you are online.",
     "uncaughtFailure": "Something went wrong. If it keeps happening, reload the page.",
     "errorDetails": {
       "copy": "Copy error details",
@@ -142,7 +143,7 @@
       "moreTools": "More tools",
       "showPanel": "Show the side panel",
       "hidePanel": "Hide the side panel",
-      "nothingToAdd": "Everything here is already in your set"
+      "nothingToAdd": "There's nothing more to add"
     },
     "phone": {
       "bar": "Views",
@@ -232,7 +233,7 @@
       "licence": "RobotBlocks Studio is free software under the GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later).",
       "licenceMeaning": "In plain words: anyone may use it, study it, share it and change it. Whoever shares a changed copy, or runs one online for others to use, must share its code under the same licence.",
       "thanksTitle": "Thanks",
-      "builtOn": "Built on earlier open-source work: some example projects, sounds, tables and code come from other free projects. The NOTICE.md file that comes with the code says who made them.",
+      "builtOn": "Some example projects, sounds, tables and code come from other free, open-source projects. The NOTICE.md file that comes with the code says who made them.",
       "translators": "Thank you to everyone who translated the words into other languages."
     },
     "settings": {
@@ -256,7 +257,7 @@
       },
       "theme": {
         "label": "Theme",
-        "help": "Light, Dark, High contrast, or the same as this device. Changes right away.",
+        "help": "Light, Dark, High contrast, or the same as this device.",
         "light": "Light",
         "dark": "Dark",
         "high-contrast": "High contrast",
@@ -311,7 +312,7 @@
       "saveCopy": "Download a copy",
       "saveCopyHelp": "A second file, under a name you choose.",
       "open": "Open…",
-      "openHelp": "A project from My projects or a file.",
+      "openHelp": "A project from My Projects or a file.",
       "newProject": "New",
       "newProjectHelp": "Start with a few blocks to play.",
       "examples": "Examples…",
@@ -352,7 +353,7 @@
       "rows": {
         "playOrStop": {
           "keys": "Space",
-          "action": "Play or stop. While a program that reads keys runs, Space goes to the program: stop with Escape"
+          "action": "Play or stop. If the running program reads keys, it gets Space: stop with Escape"
         },
         "play": {
           "keys": "Ctrl/Cmd+Enter",
@@ -519,10 +520,10 @@
       "fixedMany": "We fixed {count} problems in this project.",
       "needsPluginOne": "1 block needs the {plugin} plugin.",
       "needsPluginMany": "{count} blocks need the {plugin} plugin.",
-      "notInAppOne": "1 block isn't available in this app, so it shows as a grey block and a stack stops when it gets to it.",
-      "notInAppMany": "{count} blocks aren't available in this app, so they show as grey blocks and a stack stops when it gets to one.",
-      "unknownOne": "1 block is new to this version of RobotBlocks Studio, so it can't be used.",
-      "unknownMany": "{count} blocks are new to this version of RobotBlocks Studio, so they can't be used.",
+      "notInAppOne": "1 block isn't available in this app. It shows as a grey block, and a stack stops when it gets to it.",
+      "notInAppMany": "{count} blocks aren't available in this app. They show as grey blocks, and a stack stops when it gets to one.",
+      "unknownOne": "This version of RobotBlocks Studio doesn't know 1 block, so it can't be used.",
+      "unknownMany": "This version of RobotBlocks Studio doesn't know {count} blocks, so they can't be used.",
       "newerPlugin": "This project uses a newer {plugin} plugin, so some blocks can't be used yet.",
       "upgradeFailed": "We couldn't update the {plugin} blocks, so they can't be used for now.",
       "missingAsset": "The file {name} is missing.",

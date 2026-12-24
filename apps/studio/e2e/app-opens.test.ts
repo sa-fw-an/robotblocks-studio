@@ -15,7 +15,7 @@ test('the app opens with no errors', async ({ page }) => {
 test('a first visit shows the intro, then the picker, then the blocks', async ({ page }) => {
   await page.goto('/');
   await expect(intro(page)).toBeVisible();
-  await expect(intro(page).getByText('Snap. Play. Make.')).toBeVisible();
+  await expect(intro(page).getByText('Make music and drawings with blocks')).toBeVisible();
 
   await intro(page).getByRole('button', { name: 'Skip' }).click();
   await expect(presetPicker(page)).toBeVisible();

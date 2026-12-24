@@ -20,3 +20,14 @@ test('a message with hidden control characters makes one version, with spaces in
   expect(after).toHaveLength(before.length + 1);
   expect(after[0]).toMatchObject({ commit: { message: 'Faster  made-up name\nand louder' } });
 });
+
+test('looking at the list of versions does not use up the calls that open a version', async () => {
+  const address = await startPlanet();
+  const callsLeft = async (path: string) =>
+    Number((await fetch(`${address}${path}?repoName=song`)).headers.get('ratelimit-remaining'));
+
+  await callsLeft('/commitHistory');
+
+  expect(await callsLeft('/commitHistory')).toBe(2998);
+  expect(await callsLeft('/getProjectData')).toBe(599);
+});

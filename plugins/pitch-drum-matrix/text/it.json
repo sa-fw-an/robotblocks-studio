@@ -45,7 +45,6 @@
     "dog": "cane",
     "duck": "anatra"
   },
-  "toolDescription": "Mescola note e tamburi su una griglia",
   "more": "Altre azioni",
   "emptyStatus": "Premi un quadrato per dare un tamburo a un'altezza",
   "pairStatus": "{pitch} suona {drum}",

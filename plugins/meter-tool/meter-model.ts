@@ -6,6 +6,8 @@ export type ToolMeter = { beats: number; beatValue: Fraction; strongBeats: numbe
 
 // The limit on the beats box; the beat value can be any note value, as `set-meter` allows.
 export const MOST_BEATS = 16;
+// More in a part of the beat value is a slip of the finger, and too long for the meter sign.
+const MOST_IN_A_PART = 10_000;
 const DEFAULT_BEATS = 4;
 const QUARTER_NOTE: Fraction = { top: 1, bottom: 4 };
 const BEATS_IN_A_GROUP = 3;
@@ -34,12 +36,12 @@ function wholeAtLeastOne(number: number): number {
   return Math.max(1, Math.round(number));
 }
 
-/** A new meter, with beats kept from 1 to 16 and each part of the beat value a whole number of at least 1, and its default strong beats. */
+/** A new meter, with beats kept from 1 to 16 and each part of the beat value a whole number from 1 to 10,000, and its default strong beats. */
 export function makeMeter(beats: number, beatValue: Fraction): ToolMeter {
   const keptBeats = Math.min(MOST_BEATS, wholeAtLeastOne(beats));
   const keptValue = {
-    top: wholeAtLeastOne(beatValue.top),
-    bottom: wholeAtLeastOne(beatValue.bottom),
+    top: Math.min(MOST_IN_A_PART, wholeAtLeastOne(beatValue.top)),
+    bottom: Math.min(MOST_IN_A_PART, wholeAtLeastOne(beatValue.bottom)),
   };
   return {
     beats: keptBeats,

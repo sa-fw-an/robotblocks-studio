@@ -144,3 +144,13 @@ test('a strong or weak beat hook naming an action that does not exist stops the 
   expect(() => runBlock(onStrongBeat, world, { beat: 1, action: 'nothing' })).toThrow('noAction');
   expect(() => runBlock(onWeakBeat, world, { action: 'nothing' })).toThrow('noAction');
 });
+
+test('a meter of three thousand million beats still plays, with its first beat strong', () => {
+  const world = makeFakeWorld({ stacks: ACTIONS });
+  runBlock(setMeter, world, { beats: 3e9, value: '1/4' });
+  runBlock(onWeakBeat, world, { action: 'Tick' });
+
+  playQuarters(world, 2);
+
+  expect(startTimesOf(world, 'weak')).toEqual([BEAT_SECONDS]);
+});

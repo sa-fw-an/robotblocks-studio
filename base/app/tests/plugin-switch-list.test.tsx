@@ -94,7 +94,7 @@ test('a plugin that is hidden, as it needs a server and none is set, is not offe
 test('with nothing left to add, the list says so', () => {
   showList([{ info: info('logic', 'Logic'), isOn: true, isInPreset: true }]);
 
-  expect(screen.getByText('Everything here is already in your set')).toBeTruthy();
+  expect(screen.getByText("There's nothing more to add")).toBeTruthy();
 });
 
 test('More blocks lists the plugins that add blocks, and More tools all the others under headings', () => {

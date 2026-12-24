@@ -115,15 +115,15 @@
     "notOpen": "Anlarını kaydetmek için bu projeyi aç.",
     "waitingNote": "Burada kaydedilen {count} an eşitlenmeyi bekliyor. {room} tane daha bekleyebilir.",
     "share": "Gezegen'de paylaş…",
-    "hide": "Gezegen'den gizle",
-    "hideNote": "Gizli olsa da bağlantısı olan herkes onu açabilir.",
+    "hide": "Gezegen'den kaldır…",
     "branch": "Bir dal oluştur…",
     "duplicate": "Çoğalt",
     "offer": "Değişikliklerimi öner…",
     "download": "İndir",
+    "blocks": "Bloklar: {count}",
     "pictureAlt": "“{message}” anındaki sahne",
     "edit": "Ayrıntıları düzenle…",
-    "delete": "Gezegen'den sil…"
+    "delete": "Kalıcı olarak sil…"
   },
   "offers": {
     "title": "Sana önerilen değişiklikler",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Projemi takip et",
-    "intro": "Gezegen bunu ilk an olarak saklar. Sen paylaşana kadar gizli kalır, ama bağlantısı olan herkes onu açabilir. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
+    "intro": "Gezegen bunu ilk an olarak saklar. Sen paylaşana kadar onu yalnızca sen görebilirsin. Sonra daha fazla an kaydet, istediğin ana geri dön ve hazır olduğunda paylaş.",
     "name": "Ad",
     "description": "Bu ne?",
     "keyNote": "Hesabına aittir, bu yüzden onu her cihazdan değiştirebilirsin.",
@@ -145,10 +145,11 @@
   "shareDialog": {
     "title": "Gezegen'de paylaş",
     "intro": "Gezegen'deki herkes onu bulabilir, açabilir ve yeniden karıştırabilir.",
+    "unsaved": "Başkaları en son kaydettiğin anı alır, ondan sonra yaptığın değişiklikler olmadan.",
     "name": "Başlık",
     "description": "Açıklama",
     "tags": "Etiketler",
-    "newTag": "Başka bir etiket",
+    "newTag": "Yeni etiket",
     "addTag": "Ekle",
     "tagsNote": "En fazla {count} etiket.",
     "confirm": "Paylaş",
@@ -161,9 +162,9 @@
   },
   "picture": {
     "making": "Sahnenin resmi yapılıyor…",
-    "made": "Projenin sonunda sahnede görünen.",
-    "alt": "Projenin sonundaki sahne",
-    "none": "Resimsiz gidiyor."
+    "made": "Sahnede görünen.",
+    "alt": "Sahne",
+    "none": "Resim yerine blokları görünür."
   },
   "momentDialog": {
     "title": "Bu anı kaydet",
@@ -196,6 +197,12 @@
   "removeProjectDialog": {
     "title": "Bu proje kaldırılsın mı?",
     "body": "“{message}” henüz Gezegen'e gitmedi. Bu tarayıcıda bekleyen tüm anları da kaldırılır ve geri gelmez. Açık projen olduğu gibi kalır.",
+    "confirm": "Kaldır",
+    "cancel": "Kalsın"
+  },
+  "hideDialog": {
+    "title": "Gezegen'den kaldır?",
+    "body": "Kaldırınca, bağlantısı olsa bile senden başka kimse onu açamaz.",
     "confirm": "Kaldır",
     "cancel": "Kalsın"
   },
@@ -248,13 +255,14 @@
   "done": {
     "working": "Çalışıyor…",
     "opened": "Açıldı.",
+    "offerOpened": "Değişiklikleri açık. Onları tutmak için bu anı kaydet.",
     "notOpened": "Hiçbir şey açılmadı.",
     "remixOpened": "Yeniden karıştırman açık ve takip ediliyor. İlkini kimin yaptığını söyler.",
     "remixKept": "Yeniden karıştırman Projelerim'de.",
     "tracked": "Takip başladı. Kaydettiğin her an saklanır.",
     "trackWaiting": "Çevrimdışısın. Takip, yeniden çevrimiçi olduğunda başlar.",
     "shared": "Gezegen'de paylaşıldı.",
-    "hidden": "Gizlendi. Bağlantısı olan herkes onu hâlâ açabilir.",
+    "hidden": "Gezegen'den kaldırıldı. Artık onu yalnızca sen açabilirsin.",
     "reported": "Bildirildi. Teşekkürler.",
     "downloaded": "İndirildi.",
     "momentSaved": "An kaydedildi. Zamanda yolculuk'ta.",
@@ -275,6 +283,8 @@
     "deleted": "Gezegen'den silindi."
   },
   "problems": {
+    "notShared": "Bu proje Gezegen'de paylaşılmıyor, bu yüzden onu yalnızca yapan kişi açabilir.",
+    "otherOpen": "Şimdi başka bir proje açık, bu yüzden hiçbir şey değişmedi.",
     "off": "Bu sunucu Gezegen olmadan çalışıyor.",
     "noAnswer": "Gezegen yanıt vermiyor. Biraz sonra yeniden dene.",
     "tooMany": "Aynı anda çok fazla istek var. Biraz bekle, sonra yeniden dene.",

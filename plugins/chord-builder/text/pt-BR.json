@@ -177,7 +177,6 @@
     "makeChords": "Criar blocos de acordes",
     "changeKey": "Mudar a tonalidade"
   },
-  "toolDescription": "Empilhe notas para formar acordes",
   "more": "Mais ações",
   "status": "{key}: {placed} de {beats} batidas têm um acorde",
   "playingStatus": "Tocando o compasso {bar}, batida {beat}",

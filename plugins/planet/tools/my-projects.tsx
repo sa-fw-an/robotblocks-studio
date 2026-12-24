@@ -6,9 +6,9 @@ import { findTracked, isWaiting, myProjects } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { EmptyState } from './empty-state';
 import type { Dialog } from './planet-dialogs';
+import { BackToList, usePhoneScreens } from './phone-screens';
 import { NoBlocks, ProjectBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
-import { TextBox } from './text-box';
 import { TimeTravel } from './time-travel';
 import { useProjectPicture } from './use-picture';
 import type { Planet } from './use-planet';
@@ -22,10 +22,15 @@ function statusOf(planet: Planet, mine: MyProject): string {
   return find(mine.isShown ? 'shown' : 'hidden');
 }
 
-type CardProps = { planet: Planet; mine: MyProject; isPicked: boolean };
+type CardProps = {
+  planet: Planet;
+  mine: MyProject;
+  isPicked: boolean;
+  pick: (card: HTMLElement) => void;
+};
 
-// The picture is the one Planet keeps, sent when the project was tracked or shared.
-function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
+// The picture is the one Planet keeps, sent when the project was tracked, shared or remixed.
+function MineCard({ planet, mine, isPicked, pick }: CardProps): ReactNode {
   const find = (key: string) => planet.api.text.find(key);
   const picture = useProjectPicture(planet.parts, mine.repoName, !isWaiting(mine));
   const isOpenHere = mine.project === planet.api.program.read().id;
@@ -35,7 +40,8 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
         type="button"
         className="planet-card"
         aria-pressed={isPicked}
-        onClick={() => {
+        onClick={(event) => {
+          pick(event.currentTarget);
           planet.state.showTimeTravel(mine.repoName);
         }}
       >
@@ -53,6 +59,11 @@ function MineCard({ planet, mine, isPicked }: CardProps): ReactNode {
           <strong className="planet-card-title">{mine.title}</strong>
           <span className="planet-card-meta">{statusOf(planet, mine)}</span>
           {isOpenHere && <span className="planet-badge">{find('mineList.openHere')}</span>}
+          {mine.offers > 0 && (
+            <span className="planet-badge">
+              {find('mineList.offers').replace('{count}', String(mine.offers))}
+            </span>
+          )}
         </span>
       </button>
     </li>
@@ -113,9 +124,32 @@ function NoneYet({ planet, ask }: MineProps): ReactNode {
 
 // Long enough for a project's title.
 const MOST_FIND_CHARS = 80;
+// Up to this many are seen at a glance, so a search box would only be in the way.
+const FEW_PROJECTS = 6;
 
 function matches(mine: MyProject, typed: string): boolean {
   return mine.title.toLocaleLowerCase().includes(typed.trim().toLocaleLowerCase());
+}
+
+type FindBoxProps = { label: string; typed: string; setTyped: (typed: string) => void };
+
+// Looks like Explore's search, but the list gets shorter with every letter.
+function FindBox({ label, typed, setTyped }: FindBoxProps): ReactNode {
+  return (
+    <div role="search" className="planet-search">
+      <Icon name="search" />
+      <input
+        type="search"
+        value={typed}
+        aria-label={label}
+        placeholder={label}
+        maxLength={MOST_FIND_CHARS}
+        onChange={(event) => {
+          setTyped(event.target.value);
+        }}
+      />
+    </div>
+  );
 }
 
 /** My projects: the signed-in person's projects, found by title, and the picked one's Time travel beside them. */
@@ -124,19 +158,17 @@ export function MyProjects({ planet, ask }: MineProps): ReactNode {
   const find = (key: string) => planet.api.text.find(`mineList.${key}`);
   useOwnProjects(planet);
   const picked = pickedProject(planet);
+  const isTravel = picked !== undefined && picked.repoName === planet.picked;
+  const { back, list, pick, goBack } = usePhoneScreens(planet, isTravel);
   if (picked === undefined) return <NoneYet planet={planet} ask={ask} />;
-  const shown = myProjects(planet.memory).filter((mine) => matches(mine, typed));
+  const all = myProjects(planet.memory);
+  const hasMany = all.length > FEW_PROJECTS;
+  const shown = hasMany ? all.filter((mine) => matches(mine, typed)) : all;
   return (
-    <div className="planet-mine">
-      <div className="planet-mine-list">
+    <div className={isTravel ? 'planet-mine is-travel' : 'planet-mine'}>
+      <div ref={list} className="planet-mine-list">
         <SignedOutNote planet={planet} />
-        <TextBox
-          label={find('search')}
-          type="search"
-          value={typed}
-          change={setTyped}
-          mostChars={MOST_FIND_CHARS}
-        />
+        {hasMany && <FindBox label={find('search')} typed={typed} setTyped={setTyped} />}
         {shown.length === 0 && <p className="planet-quiet">{find('noneFound')}</p>}
         <ul className="planet-grid is-mine">
           {shown.map((mine) => (
@@ -146,10 +178,12 @@ export function MyProjects({ planet, ask }: MineProps): ReactNode {
               planet={planet}
               mine={mine}
               isPicked={mine.repoName === picked.repoName}
+              pick={pick}
             />
           ))}
         </ul>
       </div>
+      {isTravel && <BackToList planet={planet} place={back} goBack={goBack} />}
       <TimeTravel key={picked.repoName} planet={planet} target={picked} ask={ask} />
     </div>
   );

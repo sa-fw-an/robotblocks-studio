@@ -44,13 +44,18 @@ async function newProjectOf(parts: TaskParts, form: ProjectForm): Promise<NewPro
   return { ...form, title, repoName: repoNameFor(title), save };
 }
 
+// One id for every try, so Planet never makes the project twice, and who was signed in when it was tracked.
+type ToSend = { project: NewProject; sendId: string; username: string | undefined };
+
 // Offline, the project waits under a waiting name, and is made on Planet when the browser is back online.
-async function trackLater(parts: TaskParts, tracks: Project, project: NewProject) {
-  const id = crypto.randomUUID();
+async function trackLater(
+  parts: TaskParts,
+  tracks: Project,
+  { project, sendId: id, username }: ToSend,
+) {
   const repoName = `waiting-${id}`;
   const drafts = await parts.planet.openDrafts();
   const created = new Date().toISOString();
-  const username = parts.planet.readMemory().account?.username;
   await drafts.add({ kind: 'make', id, repoName, created, project, username });
   const waiting = newMine({ repoName, title: project.title, account: null }, tracks.id);
   parts.planet.remember((memory) => addMine(memory, waiting));
@@ -61,14 +66,18 @@ async function trackLater(parts: TaskParts, tracks: Project, project: NewProject
 /** Track my project: makes a repo on Planet for the open project, hidden from others, as its first
  * version. Offline, it waits and is made later. */
 export async function trackTask(parts: TaskParts, form: ProjectForm) {
+  // The name typed here is the project's first, so the toolbar and Home show it too.
+  if (parts.api.program.read().title === '') await parts.api.actions.rename(form.title.trim());
   const tracks = parts.api.program.read();
   const project = await newProjectOf(parts, form);
-  if (!navigator.onLine) return trackLater(parts, tracks, project);
-  return withSession(parts, async ({ username, token }) => {
-    const answer = await makeProject(parts.server, project, token);
-    if (!answer.isOk && answer.problem === NO_ANSWER) return trackLater(parts, tracks, project);
+  const username = parts.planet.readMemory().account?.username;
+  const toSend = { project, sendId: crypto.randomUUID(), username };
+  if (!navigator.onLine) return trackLater(parts, tracks, toSend);
+  return withSession(parts, async ({ username: maker, token }) => {
+    const answer = await makeProject(parts.server, toSend, token);
+    if (!answer.isOk && answer.problem === NO_ANSWER) return trackLater(parts, tracks, toSend);
     if (!answer.isOk) return answer.problem;
-    const made = { repoName: answer.value, title: project.title, account: username };
+    const made = { repoName: answer.value, title: project.title, account: maker };
     parts.planet.remember((memory) => addMine(memory, newMine(made, tracks.id)));
     parts.planet.markSaved(tracks);
     return 'done.tracked';
@@ -79,7 +88,10 @@ export async function trackTask(parts: TaskParts, form: ProjectForm) {
 export async function shareTask(parts: TaskParts, form: ProjectForm, target: MyProject) {
   const title = form.title.trim();
   return withOwned(parts, target, async (owned) => {
-    const answer = await showProject(parts.server, owned, { ...form, title });
+    // The details go first, so a description or tags taken out are gone before anyone sees it.
+    const changed = await changeDetails(parts.server, owned, { ...form, title });
+    if (!changed.isOk) return changed.problem;
+    const answer = await showProject(parts.server, owned, form.thumbnail);
     if (!answer.isOk) return answer.problem;
     // Sharing sent a new picture.
     parts.planet.pictures.delete(projectPictureName(target.repoName));

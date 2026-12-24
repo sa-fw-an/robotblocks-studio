@@ -19,6 +19,11 @@ const MARGIN = 16;
 // A value box's words start after its plug, as the editor's CSS puts them (editor.css).
 const VALUE_WORDS_START = 12;
 
+// The editor shows a picture file as a thumbnail, whose box is too small for a name. An SVG file can't reach the
+// project's pictures, so a small picture icon stands there: a frame, a sun and a hill, in a 24 by 24 square.
+const PICTURE_ICON = 'M3 5h18v14H3zM8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5-11 9';
+const PICTURE_ICON_SIZE = 24;
+
 function escapeXml(text: string): string {
   return text
     .replaceAll('&', '&amp;')
@@ -55,19 +60,19 @@ function wordsColor(box: BlockBox, findColor: FindColor): string {
   return findColor(box.look === undefined ? PLACEHOLDER_TEXT_VARIABLE : BLOCK_TEXT_VARIABLE);
 }
 
+function pictureIcon(middle: number, top: number, color: string): string {
+  const x = middle - PICTURE_ICON_SIZE / 2;
+  const y = top + (ROW_HEIGHT - PICTURE_ICON_SIZE) / 2;
+  return `<path transform="translate(${x} ${y})" d="${PICTURE_ICON}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
+}
+
 function valueBox(slot: SlotBox, stroke: string, findColor: FindColor): string[] {
   const middle = slot.x + VALUE_WORDS_START + (slot.boxWidth - VALUE_WORDS_START) / 2;
   const color = findColor(uiColorVariable('text'));
-  return [
-    pathElement(slot, slot.boxOutline, findColor(uiColorVariable('panel')), stroke),
-    wordsElement(shortText(slot.fullText), {
-      x: middle,
-      top: slot.y,
-      size: BLOCK_FONT_SIZE,
-      color,
-      anchor: 'middle',
-    }),
-  ];
+  const box = pathElement(slot, slot.boxOutline, findColor(uiColorVariable('panel')), stroke);
+  if (slot.file?.shows === 'picture') return [box, pictureIcon(middle, slot.y, color)];
+  const words = { x: middle, top: slot.y, size: BLOCK_FONT_SIZE, color, anchor: 'middle' };
+  return [box, wordsElement(shortText(slot.fullText), words)];
 }
 
 function slotElements(box: BlockBox, stroke: string, findColor: FindColor): string[] {

@@ -57,7 +57,7 @@
     "serverFull": "The server has no space for another room now. Try again later.",
     "tooBig": "This project is too big for a room.",
     "tooMany": "Too many tries. Wait a minute, then try again.",
-    "noAnswer": "The server does not answer. Try again.",
+    "noAnswer": "The server isn't answering. Try again.",
     "ended": "The room is over. The project stays here with you.",
     "wrongPassword": "That is not the password. Try again.",
     "turnedAway": "The host did not let you in.",

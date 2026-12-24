@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { makeBaseStandIns } from '@rbs/kernel';
-import type { BaseParts } from '@rbs/kernel';
+import type { BaseParts, Kernel } from '@rbs/kernel';
 import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { expect, vi } from 'vitest';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
@@ -112,6 +112,29 @@ function makeOpener(open: Project, isMerged: boolean) {
   return { app, opener };
 }
 
+function makeChanges(app: { open: Project }, kernel: Pick<Kernel, 'messages'>) {
+  return {
+    // Opens another project, as Home does.
+    openOther: (id: string) => {
+      app.open = projectWithId(id);
+    },
+    // Undo or Redo, as the app does it: the project is as it was, then the message goes out.
+    undoTo: async (project: Project) => {
+      app.open = project;
+      kernel.messages.send('program.changed', { source: 'undo' });
+      await act(() => Promise.resolve());
+    },
+  };
+}
+
+function fakeFiles(): BaseParts['files'] {
+  return {
+    ...makeBaseStandIns().files,
+    saveFile: () => Promise.resolve(SAVE_BYTES),
+    readFile: () => Promise.resolve({ problem: 'files.notOurs' }),
+  };
+}
+
 /** Starts Planet with project `p1` open and shows its piece view at `shown`. */
 export async function showPlanet({
   shown = 'explore',
@@ -126,13 +149,7 @@ export async function showPlanet({
   const kernel = await startPlanet(
     planetCheck,
     {
-      files: {
-        ...makeBaseStandIns().files,
-        saveFile: () => Promise.resolve(SAVE_BYTES),
-        readFile: vi.fn(),
-        openProject: opener,
-        ...files,
-      },
+      files: { ...fakeFiles(), openProject: opener, ...files },
       program: { read: () => app.open, apply: vi.fn(), findSlotValues: () => [] },
       notify,
       announce,
@@ -145,7 +162,15 @@ export async function showPlanet({
   const api = kernel.apiFor('planet');
   const planet = drawAt(api, shown);
   const changeCheck = planetCheck.change;
-  return { api, planet, openProject: opener, notify, announce, changeCheck };
+  return {
+    api,
+    planet,
+    openProject: opener,
+    ...makeChanges(app, kernel),
+    notify,
+    announce,
+    changeCheck,
+  };
 }
 
 /** What Planet keeps in this browser's local storage now. */
@@ -174,6 +199,7 @@ export const TRACKED = {
   project: 'p1',
   remixedFrom: null,
   isShown: false,
+  offers: 0,
   here: null,
   recent: [],
 };

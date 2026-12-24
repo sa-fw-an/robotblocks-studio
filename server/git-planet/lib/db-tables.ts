@@ -66,6 +66,26 @@ export const DELETED_NAMES_TABLE = `
   );
 `;
 
+// Counted when an offer comes or goes, so listing projects never has to read each repo's offers.
+/** How many open offers each project has. */
+export const OPEN_OFFERS_TABLE = `
+  CREATE TABLE IF NOT EXISTS open_offers (
+    repoName TEXT PRIMARY KEY,
+    offers   INTEGER NOT NULL,
+    FOREIGN KEY (repoName) REFERENCES projects(repoName) ON DELETE CASCADE
+  );
+`;
+
+// The app gives each save an id of its own, so one sent again after a lost answer is not saved twice.
+/** The answers to saves already made, by whose save it was and its id. */
+export const SENT_SAVES_TABLE = `
+  CREATE TABLE IF NOT EXISTS sent_saves (
+    sendKey   TEXT PRIMARY KEY,
+    answer    TEXT NOT NULL,
+    createdAt TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+`;
+
 // The search index reads its words from `projects`; the three triggers keep it in step with each change.
 /** The full-text search index over the projects' names, descriptions and makers (SQLite's FTS5). */
 export const SEARCH_INDEX = `

@@ -100,7 +100,8 @@ test('leaving My projects goes back to every page of Explore, not only the last 
   );
   await showPlanet();
   fireEvent.click(await screen.findByRole('button', { name: 'Show more' }));
-  await screen.findByRole('button', { name: /Song 2/ });
+  const second = await screen.findByRole('button', { name: /Song 2/ });
+  expect(document.activeElement).toBe(second);
 
   fireEvent.click(screen.getByRole('button', { name: 'My projects' }));
   fireEvent.click(screen.getByRole('button', { name: 'Explore' }));

@@ -1,6 +1,9 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
 import { loadMemory, storeMemory, watchOtherTabs } from './memory-storage';
+import { followUndo } from './follow-undo';
+import { makeMomentPlaces } from './moment-places';
+import type { MomentPlaces } from './moment-places';
 import { openDraftStorage } from './offline-drafts';
 import type { DraftStorage } from './offline-drafts';
 import { followPlanetAddress, takeHomesEntry } from './planet-address';
@@ -8,12 +11,17 @@ import { afterReplace, afterRestore } from './planet-memory';
 import type { PlanetMemory } from './planet-memory';
 import { makeSharedBlocks } from './shared-blocks';
 import type { SharedBlocks } from './shared-blocks';
+import { makeVersionSaves } from './version-saves';
+import type { VersionSaves } from './version-saves';
 
 /** What Planet shows now: nothing, its menu, or the Planet page at one of its screens. */
 export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
 
 /** A task that waits for the person to sign in, or null when they only want to sign in. */
 export type WaitingTask = (() => Promise<string>) | null;
+
+/** How a moment looks: a picture of its stage, or null with nothing drawn on it, and its project. */
+export type MomentLook = { stage: string | null; project: Project };
 
 /** Planet's state, shared by its item in the project menu, its views, the tool and the offline sync. */
 export type PlanetState = {
@@ -25,6 +33,8 @@ export type PlanetState = {
   show: (shown: Shown) => void;
   /** Opens My projects with one project picked, to see its Time travel. */
   showTimeTravel: (repoName: string) => void;
+  /** Keeps the picked project picked when it gets a new name, as one made offline does once it goes online. */
+  renamePicked: (from: string, to: string) => void;
   /** What this browser keeps: read from local storage the first time it is needed. */
   readMemory: () => PlanetMemory;
   remember: (change: (memory: PlanetMemory) => PlanetMemory) => void;
@@ -42,8 +52,16 @@ export type PlanetState = {
   hasUnsavedChanges: (project: Project) => boolean;
   /** Pictures already made or fetched, by a name like a repo's or a version's, so each is made once. */
   pictures: Map<string, Promise<string | null>>;
+  // How each moment in Time travel looks, by its repo and id, drawn once.
+  momentLooks: Map<string, Promise<MomentLook | null>>;
+  /** The saves of the versions looked at last. */
+  versionSaves: VersionSaves;
   /** The projects read to draw their blocks. */
   sharedBlocks: SharedBlocks;
+  /** The moments the open project has been at, so "You are here" follows Undo and Redo. */
+  places: MomentPlaces;
+  /** The version each draft sent from this page became, or null when the server did not say. */
+  sentDrafts: Map<string, string | null>;
   /** The drafts kept offline, opened the first time they are needed. */
   openDrafts: () => Promise<DraftStorage>;
 };
@@ -127,25 +145,42 @@ function makeSignIn(tell: () => void) {
   };
 }
 
-function makePlanetState(): PlanetState {
+type Screens = Pick<
+  PlanetState,
+  'readShown' | 'readPicked' | 'show' | 'showTimeTravel' | 'renamePicked'
+>;
+
+// Which screen shows, and the project picked in My projects.
+function makeScreens(tell: () => void): Screens {
   let shown: Shown = 'nothing';
   let picked: string | null = null;
-  // Every edit step makes a new project object, so the same object means nothing changed.
-  let savedProject: Project | undefined;
-  const listeners = makeListeners();
-  const show = (next: Shown) => {
-    shown = next;
-    listeners.tell();
-  };
   return {
     readShown: () => shown,
     readPicked: () => picked,
-    subscribe: listeners.subscribe,
-    show,
-    showTimeTravel(repoName) {
-      picked = repoName;
-      show('mine');
+    show(next) {
+      shown = next;
+      // My projects opens on its list; only showTimeTravel opens it on one project.
+      if (next === 'mine') picked = null;
+      tell();
     },
+    showTimeTravel(repoName) {
+      shown = 'mine';
+      picked = repoName;
+      tell();
+    },
+    renamePicked(from, to) {
+      if (picked === from) picked = to;
+    },
+  };
+}
+
+function makePlanetState(): PlanetState {
+  // Every edit step makes a new project object, so the same object means nothing changed.
+  let savedProject: Project | undefined;
+  const listeners = makeListeners();
+  return {
+    subscribe: listeners.subscribe,
+    ...makeScreens(listeners.tell),
     ...makeMemory(listeners.tell),
     ...makeSignIn(listeners.tell),
     markSaved(project) {
@@ -156,7 +191,11 @@ function makePlanetState(): PlanetState {
     },
     hasUnsavedChanges: (project) => project !== savedProject,
     pictures: new Map(),
+    momentLooks: new Map(),
+    versionSaves: makeVersionSaves(),
     sharedBlocks: makeSharedBlocks(),
+    places: makeMomentPlaces(),
+    sentDrafts: new Map(),
     openDrafts: makeDraftOpener(),
   };
 }
@@ -189,6 +228,7 @@ export function startPlanetState(api: PluginApi): void {
     stopTabs();
   });
   untrackWhenReplaced(api, planet);
+  followUndo(api, planet);
 }
 
 /** Stops following the page's address and the other tabs as the plugin stops. */

@@ -79,6 +79,11 @@ type FrameLook = {
   setIsMaximized: (isMaximized: boolean) => void;
 };
 
+// A dialog box is drawn on the page, but React also gives its keys to the tool it opened from.
+function isFromDialogBox({ target, currentTarget }: KeyboardEvent): boolean {
+  return target instanceof Node && !currentTarget.contains(target);
+}
+
 /** The state and handlers of one tool window: it takes focus, gives it back, moves, and answers its keys. */
 export function useToolFrame(setup: FrameSetup) {
   const [frame, setFrame] = useState<HTMLElement | null>(null);
@@ -100,7 +105,7 @@ export function useToolFrame(setup: FrameSetup) {
   const isMovable = setup.mode === 'floating' && !isMaximized;
 
   function hearKey(event: KeyboardEvent): void {
-    if (event.defaultPrevented) return;
+    if (event.defaultPrevented || isFromDialogBox(event)) return;
     if (event.key === 'Escape') {
       // Escape closes this window only; it must not also stop the program.
       event.preventDefault();
@@ -117,7 +122,7 @@ export function useToolFrame(setup: FrameSetup) {
 
   // Heard on the way down, so a button or a cell that has focus doesn't also take Enter as its own press.
   function hearPlayKey(event: KeyboardEvent): void {
-    if (!isToolPlayKey(event)) return;
+    if (!isToolPlayKey(event) || isFromDialogBox(event)) return;
     event.preventDefault();
     event.stopPropagation();
     if (!event.repeat) pressPlayButton(frame);

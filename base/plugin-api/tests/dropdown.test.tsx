@@ -239,3 +239,20 @@ test('a dropdown with an icon shows only the icon, named by its label, and still
   expect([button?.getAttribute('aria-label'), button?.textContent]).toEqual(['Grid', '']);
   expect(document.querySelectorAll('[role="option"]')).toHaveLength(4);
 });
+
+test('a press on the button of an open list closes it, also in Safari, which gives the button no focus', () => {
+  const button = showDropdown();
+  act(() => {
+    button.click();
+  });
+
+  act(() => {
+    button.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    (document.activeElement as HTMLElement).blur();
+  });
+  act(() => {
+    button.click();
+  });
+
+  expect(document.querySelector('[role="listbox"]')).toBeNull();
+});

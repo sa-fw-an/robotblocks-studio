@@ -21,15 +21,20 @@ async function openTwoCounters(page: Page): Promise<void> {
   await expect(workspaceBlocks(page)).toHaveCount(TWO_COUNTERS_BLOCKS);
 }
 
-// Clicks a switch, answers Yes to any question it asks, and waits for the rebuild to show the switch flipped.
-async function flipSwitch(screen: Locator, name: string): Promise<void> {
-  const pluginSwitch = screen.getByRole('switch', { name, exact: true });
-  const wasOn = await pluginSwitch.isChecked();
-  await pluginSwitch.click();
+// Clicks a switch, and answers Yes to any question it asks.
+async function pressSwitch(screen: Locator, name: string): Promise<void> {
+  await screen.getByRole('switch', { name, exact: true }).click();
   const question = screen.page().getByRole('alertdialog');
   if ((await question.count()) > 0) {
     await question.getByRole('button', { name: /^Turn (on|off)$/ }).click();
   }
+}
+
+// Presses a switch and waits for the rebuild to show it flipped.
+async function flipSwitch(screen: Locator, name: string): Promise<void> {
+  const pluginSwitch = screen.getByRole('switch', { name, exact: true });
+  const wasOn = await pluginSwitch.isChecked();
+  await pressSwitch(screen, name);
   await expect(pluginSwitch).toBeChecked({ checked: !wasOn });
 }
 
@@ -117,7 +122,7 @@ test('Switching preset keeps the project; blocks from turned-off plugins show as
   await openTwoCounters(page);
   const screen = await openPluginsPage(page);
 
-  await flipSwitch(screen, 'Logic');
+  await pressSwitch(screen, 'Logic');
   // The project uses Logic, so the app offers to turn it back on; this test keeps it off.
   await page
     .getByRole('alertdialog', { name: 'Turn on plugins?' })

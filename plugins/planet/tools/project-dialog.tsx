@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
-import type { PluginApi } from '@rbs/plugin-api';
+import type { PluginApi, Project } from '@rbs/plugin-api';
+import type { Details } from '../project-calls';
 import type { ProjectForm } from './project-tasks';
 import { PicturePreview, usePicture } from './stage-picture';
 import { TagPicker } from './tag-picker';
@@ -17,7 +18,11 @@ type ProjectDialogProps = {
   planet: Planet;
   // Track my project asks for a name and words; Share on Planet adds tags.
   kind: 'track' | 'share';
-  startTitle: string;
+  start: Details;
+  // Reads the project the picture shows: the one that others get.
+  readProject: () => Promise<Project | null>;
+  // One more line under the first, like what others don't get yet.
+  note?: string;
   send: (form: ProjectForm) => void;
   cancel: () => void;
 };
@@ -52,10 +57,10 @@ function KeyNote({ api, kind }: { api: PluginApi; kind: ProjectDialogProps['kind
 export function ProjectDialog(props: ProjectDialogProps): ReactNode {
   const { planet, kind } = props;
   const { api } = planet;
-  const [title, setTitle] = useState(props.startTitle);
-  const [description, setDescription] = useState('');
-  const [tags, setTags] = useState<string[]>([]);
-  const picture = usePicture(api);
+  const [title, setTitle] = useState(props.start.title);
+  const [description, setDescription] = useState(props.start.description);
+  const [tags, setTags] = useState(props.start.tags);
+  const picture = usePicture(api, props.readProject);
   const isReady = picture.kind === 'made' && title.trim() !== '';
   const find = (key: string) => api.text.find(`${kind}Dialog.${key}`);
   return (
@@ -72,6 +77,7 @@ export function ProjectDialog(props: ProjectDialogProps): ReactNode {
     >
       <div className="planet-form">
         <p className="planet-quiet">{find('intro')}</p>
+        {props.note !== undefined && <p className="planet-note">{props.note}</p>}
         <TextBox
           label={find('name')}
           value={title}

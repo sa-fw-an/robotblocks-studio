@@ -64,11 +64,11 @@ test('when the words on Planet can not be read, Edit details says why and sends 
   expect(calls.some((call) => call.path === '/details')).toBe(false);
 });
 
-test('Delete from Planet asks first, then the project is gone from My projects', async () => {
+test('Delete for good asks first, then the project is gone from My projects', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer({ ...ANSWERS, '/delete': { success: true } });
   const { planet } = await showPlanet({ shown: 'mine' });
-  await pressInTimeTravel('Delete from Planet…');
+  await pressInTimeTravel('Delete for good…');
   const question = screen.getByRole('alertdialog', { name: 'Delete this project from Planet?' });
   expect(calls.some((call) => call.path === '/delete')).toBe(false);
   fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
@@ -83,7 +83,7 @@ test('a project that could not be deleted stays in My projects', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...ANSWERS, '/delete': { status: 500, json: {} } });
   const { planet } = await showPlanet({ shown: 'mine' });
-  await pressInTimeTravel('Delete from Planet…');
+  await pressInTimeTravel('Delete for good…');
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
   expect(await screen.findByText(/Something went wrong on the server/)).toBeTruthy();
@@ -121,10 +121,28 @@ test('a project that is deleted already leaves My projects too', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...ANSWERS, '/delete': { status: 404, json: {} } });
   const { planet } = await showPlanet({ shown: 'mine' });
-  await pressInTimeTravel('Delete from Planet…');
+  await pressInTimeTravel('Delete for good…');
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
 
   await waitFor(() => {
     expect(planet.readMemory().mine).toEqual([]);
   });
+});
+
+test('Enter in the tag box adds the tag and keeps the form open', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer(ANSWERS);
+  await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Edit details…');
+  const box = await screen.findByLabelText<HTMLInputElement>('New tag');
+  fireEvent.change(box, { target: { value: 'happy tune' } });
+  fireEvent.keyDown(box, { key: 'Enter' });
+
+  const chip = screen.getByRole('button', { name: 'happy-tune' });
+  expect(chip.getAttribute('aria-pressed')).toBe('true');
+  // A picked tag shows a cross, and a press takes it off.
+  expect(chip.querySelector('svg')).not.toBeNull();
+  fireEvent.click(chip);
+  expect(screen.queryByRole('button', { name: 'happy-tune' })).toBeNull();
+  expect(box.value).toBe('');
 });

@@ -1,26 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
+import { readToken } from '../own-projects';
 import type { TaskParts } from './task-parts';
+import { topStackOnly } from './top-stack';
 import { usePromised } from './use-picture';
+import { useSeen } from './use-seen';
 
-// A stack saved collapsed would show one block and hide the rest, so all are drawn unfolded.
-function unfolded(blocks: Project['blocks']): Project['blocks'] {
-  const open: Project['blocks'] = {};
-  for (const [id, block] of Object.entries(blocks)) open[id] = { ...block, collapsed: false };
-  return open;
-}
-
-// Only the topmost stack, moved to the picture's corner, so its blocks are big enough to read.
-function topStackOnly(project: Project): Project {
-  const [top] = [...project.stacks].sort((first, second) => first.y - second.y);
-  if (top === undefined) return project;
-  return { ...project, blocks: unfolded(project.blocks), stacks: [{ ...top, x: 0, y: 0 }] };
-}
-
-// The project comes from someone else, so its drawing is shown as an image, which runs nothing.
-function BlocksImage({ api, project }: { api: PluginApi; project: Project }): ReactNode {
+/** A project's first blocks. They may come from someone else, so they are shown as an image, which runs nothing. */
+export function BlocksImage({ api, project }: { api: PluginApi; project: Project }): ReactNode {
   const [address, setAddress] = useState<string>();
   useEffect(() => {
     const shown = topStackOnly(project);
@@ -56,27 +45,13 @@ type BlocksProps = { parts: TaskParts; repoName: string };
 
 // Nothing while it loads. One that can't be read, or has no blocks, shows the blocks icon, as on Home.
 function LoadedBlocks({ parts, repoName }: BlocksProps): ReactNode {
-  const project = usePromised(() => parts.planet.sharedBlocks.read(parts, repoName), repoName);
+  const project = usePromised(
+    () => parts.planet.sharedBlocks.read({ ...parts, token: readToken(parts.planet) }, repoName),
+    repoName,
+  );
   if (project === undefined) return null;
   if (project === null || project.stacks.length === 0) return <Icon name="blocks" />;
   return <BlocksImage api={parts.api} project={project} />;
-}
-
-// True once the element has come into view, and from then on.
-function useSeen() {
-  const place = useRef<HTMLSpanElement>(null);
-  const [isSeen, setSeen] = useState(false);
-  useEffect(() => {
-    if (place.current === null) return undefined;
-    const watch = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) setSeen(true);
-    });
-    watch.observe(place.current);
-    return () => {
-      watch.disconnect();
-    };
-  }, []);
-  return { place, isSeen };
 }
 
 /** The first blocks of a project on Planet, as the editor draws them, fetched once this comes into view. */

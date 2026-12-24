@@ -6,7 +6,6 @@ type TextBoxProps = {
   value: string;
   change: (value: string) => void;
   mostChars: number;
-  type?: 'text' | 'search';
   placeholder?: string;
   // A line under the box that says what fits in it.
   hint?: string;
@@ -22,7 +21,6 @@ export function TextBox({
   value,
   change,
   mostChars,
-  type = 'text',
   placeholder,
   hint,
   autoComplete,
@@ -35,7 +33,7 @@ export function TextBox({
       <label htmlFor={id}>{label}</label>
       <input
         id={id}
-        type={type}
+        type="text"
         value={value}
         maxLength={mostChars}
         placeholder={placeholder}

@@ -20,6 +20,7 @@ import { findStartScreen } from './start-flow';
 import { answerWelcome } from './welcome-answer';
 
 type NoticeProps = { parts: AppParts; findText: FindText };
+type NoticesProps = NoticeProps & { isLinkVisit: boolean };
 
 // "This project uses Drums. Turn it on?" A plugin not in the catalog is not offered; its blocks stay placeholders.
 function usePluginOffer({ parts, findText }: NoticeProps): PluginOffer | undefined {
@@ -64,11 +65,11 @@ function listPickerCards(findText: FindText): PresetCard[] {
 
 // The intro, then "Who's making today?", each once per user of this browser. Both cover the window.
 // The intro stays on top while it fades up into the picker, which goes in underneath once the intro is seen.
-function StartScreens({ parts, findText }: NoticeProps): ReactNode {
+function StartScreens({ parts, findText, isLinkVisit }: NoticesProps): ReactNode {
   const values = useSyncExternalStore(parts.userSettings.subscribe, parts.userSettings.read);
   const { base } = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
   const [isIntroLeaving, setIsIntroLeaving] = useState(false);
-  const screen = findStartScreen(values);
+  const screen = findStartScreen(values, isLinkVisit);
   const isIntroShown = screen === 'intro' || isIntroLeaving;
   return (
     <>
@@ -101,7 +102,7 @@ function StartScreens({ parts, findText }: NoticeProps): ReactNode {
 }
 
 // The other-tab warning stays at the top of the window while it applies; the rest are dialogs.
-export function Notices({ parts, findText }: NoticeProps): ReactNode {
+export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNode {
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
   const { status } = useSyncExternalStore(parts.run.subscribe, parts.run.read);
   const update = useAppUpdate();
@@ -119,7 +120,7 @@ export function Notices({ parts, findText }: NoticeProps): ReactNode {
   return (
     <>
       {isOpenElsewhere && <p className="rbs-notice">{findText('storage.openInAnotherTab')}</p>}
-      <StartScreens parts={parts} findText={findText} />
+      <StartScreens parts={parts} findText={findText} isLinkVisit={isLinkVisit} />
       <OpenReportWithOffer parts={parts} findText={findText} />
       <UpdatePrompt
         isUpdateReady={update.isUpdateReady}

@@ -111,7 +111,7 @@ test('a failed ask keeps the answer in the talk and says why, with Sum up now go
   serverAnswers({ error: 'provider-down' }, 502);
   await sendAnswer('A tune');
 
-  await screen.findByText('The AI does not answer right now. Try again later.');
+  await screen.findByText("The AI isn't answering right now. Try again later.");
   expect(talkLines().slice(0, 2)).toEqual(['MentorWhat did you make?', 'YouA tune']);
   expect(screen.queryByRole('button', { name: 'Sum up now' })).toBeNull();
 });

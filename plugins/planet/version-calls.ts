@@ -5,23 +5,25 @@ import type { Owned } from './project-calls';
 import { readCommits, readOffers, readSaveAt } from './read-versions';
 import type { Offer, Version } from './read-versions';
 
-/** A project's saved versions, newest first. */
+/** A project's saved versions, newest first. As with each read here, one not shared answers only its maker's token. */
 export async function fetchVersions(
   server: ServerCheckService,
   repoName: string,
+  token?: string,
 ): Promise<Answer<Version[]>> {
   const path = `/commitHistory?repoName=${encodeURIComponent(repoName)}`;
-  return checked(await askPlanet(server, { path }), readCommits);
+  return checked(await askPlanet(server, { path, token }), readCommits);
 }
 
 /** The save text of one saved version. */
 export async function fetchSaveAt(
   server: ServerCheckService,
   version: { repoName: string; sha: string },
+  token?: string,
 ): Promise<Answer<string>> {
   const search = new URLSearchParams({ repoName: version.repoName, sha: version.sha });
   const path = `/getProjectDataAtCommit?${search.toString()}`;
-  return checked(await askPlanet(server, { path }), readSaveAt);
+  return checked(await askPlanet(server, { path, token }), readSaveAt);
 }
 
 /** Makes a branch, a second line of versions, from the newest version of a project of mine. */
@@ -65,7 +67,8 @@ export async function closeOffer(
 export async function fetchOffers(
   server: ServerCheckService,
   repoName: string,
+  token?: string,
 ): Promise<Answer<Offer[]>> {
   const path = `/openPR?repo=${encodeURIComponent(repoName)}`;
-  return checked(await askPlanet(server, { path }), readOffers);
+  return checked(await askPlanet(server, { path, token }), readOffers);
 }

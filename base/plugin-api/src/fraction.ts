@@ -38,7 +38,10 @@ export function makeFraction(top: number, bottom: number): Fraction {
   if (bottom === 0) throw new Error(`A fraction can't have 0 as its bottom: ${top}/0`);
   const reduced = reduce(top, bottom);
   if (Math.abs(reduced.top) <= LARGEST_PART && reduced.bottom <= LARGEST_PART) return reduced;
-  return reduce(Math.round((top / bottom) * ROUNDING_STEPS), ROUNDING_STEPS);
+  const value = top / bottom;
+  // Past here every number is whole already, and multiplying a huge one could go past the biggest number there is.
+  if (Math.abs(value) > Number.MAX_SAFE_INTEGER) return { top: value, bottom: 1 };
+  return reduce(Math.round(value * ROUNDING_STEPS), ROUNDING_STEPS);
 }
 
 /** Turns any number into the nearest fraction with a bottom of at most 10,000. */

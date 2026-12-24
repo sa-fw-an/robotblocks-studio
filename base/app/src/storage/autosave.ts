@@ -13,6 +13,8 @@ export type Autosave = {
   flush(): Promise<void>;
   /** The same, but a full disk doesn't reject. Only for when the open project stays in memory. */
   saveInBackground(): Promise<void>;
+  /** True while a change here is not stored yet. */
+  hasWaitingChange(): boolean;
   onSaveState(listener: (state: SaveState) => void): () => void;
 };
 
@@ -79,17 +81,21 @@ function makeSaveTimers(save: () => Promise<void>) {
   };
 }
 
-// Phones and tablets kill hidden tabs without warning.
-function saveWhenPageHides(save: () => Promise<void>): void {
+// Phones and tablets kill hidden tabs without warning. A window that loses the focus stays visible, but its project may
+// be open in the window the user goes to.
+function saveWhenPageIsLeft(save: () => Promise<void>): void {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') void save();
   });
-  window.addEventListener('pagehide', () => {
-    void save();
-  });
+  window.addEventListener('pagehide', () => void save());
+  window.addEventListener('blur', () => void save());
 }
 
-/** Starts autosave: 1 s after the last change, at least every 5 s while changes go on, and when the tab is hidden. */
+function writeChangeTime({ program, source }: AutosaveParts): void {
+  program.setModified(changeTime(source.read().created));
+}
+
+/** Starts autosave: 1 s after the last change, at least every 5 s while changes go on, and when the tab is left. */
 export function startAutosave(parts: AutosaveParts): Autosave {
   const saveStates = makeSaveStates();
   const saveInBackground = () => unlessDiskFull(flush());
@@ -97,15 +103,11 @@ export function startAutosave(parts: AutosaveParts): Autosave {
   let changeCount = 0;
   let storedChangeCount = 0;
 
-  function writeChangeTime(): void {
-    parts.program.setModified(changeTime(parts.source.read().created));
-  }
-
   async function saveNow(): Promise<void> {
     timers.clear();
     const savedChangeCount = changeCount;
     saveStates.tell('saving');
-    writeChangeTime();
+    writeChangeTime(parts);
     parts.program.setAppVersion(parts.appVersion);
     try {
       await parts.database.write(projectWrites(parts.program.save()));
@@ -118,22 +120,24 @@ export function startAutosave(parts: AutosaveParts): Autosave {
   }
 
   // A change counts as stored only once its write has worked, so a failed or unfinished save is written again.
+  const hasWaitingChange = () => storedChangeCount !== changeCount;
   async function flush(): Promise<void> {
-    if (storedChangeCount !== changeCount) await saveNow();
+    if (hasWaitingChange()) await saveNow();
   }
 
   // Only edits are saved: opening or renaming a project must not change its last-changed time.
   parts.source.subscribe((update) => {
     if (update.kind !== 'changed') return;
     // At once, not only at the save, so Home shows a project as changed straight after its first edit.
-    writeChangeTime();
+    writeChangeTime(parts);
     changeCount += 1;
     timers.schedule();
   });
-  saveWhenPageHides(saveInBackground);
+  saveWhenPageIsLeft(saveInBackground);
   return {
     flush,
     saveInBackground,
+    hasWaitingChange,
     onSaveState: (listener) => saveStates.listen(listener),
   };
 }

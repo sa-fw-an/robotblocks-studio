@@ -115,15 +115,15 @@
     "notOpen": "Embojuruja ko proyecto eñongatu hag̃ua imomento.",
     "waitingNote": "{count} oñeñongatúva ko’ápe oha’arõ oñembojoja hag̃ua. Ikatu oha’arõ {room} hetave.",
     "share": "Emoherakuã Planeta-pe…",
-    "hide": "Emokañy Planeta-gui",
-    "hideNote": "Oñeñomíramo jepe, oimeraẽ oguerekóva joaju ikatu ombojuruja.",
+    "hide": "Eipe'a Planeta-gui…",
     "branch": "Ejapo peteĩ rakã…",
     "duplicate": "Embokõi",
     "offer": "Eikuave’ẽ che moambue…",
     "download": "Emboguejy",
+    "blocks": "Bloque-kuéra: {count}",
     "pictureAlt": "Ñehechaukaha “{message}”-pe",
     "edit": "Emoambue mba’emimi…",
-    "delete": "Embogue Planeta-gui…"
+    "delete": "Embogue tapiaite g̃uarã…"
   },
   "offers": {
     "title": "Moambue ojeikuave’ẽva ndéve",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Ehapykueho che proyecto",
-    "intro": "Planeta oñongatu ko momento peteĩha-icha. Opyta ñemihápe emoherakuã peve, ha katu oimeraẽ oguerekóva joaju ikatu ombojuruja. Eñongatu hetave momento upe rire, ejevy oimeraẽvape, ha emoherakuã reime pyhápe.",
+    "intro": "Planeta oñongatu ko momento peteĩha-icha. Nde añoite ikatu rehecha emoherakuã peve. Eñongatu hetave momento upe rire, ejevy oimeraẽvape, ha emoherakuã reime pyhápe.",
     "name": "Téra",
     "description": "Mba’épa ha’e?",
     "keyNote": "Ne mba’ete mba’e, upévare ikatu remoambue oimeraẽ mba’e’oka guive.",
@@ -145,10 +145,11 @@
   "shareDialog": {
     "title": "Emoherakuã Planeta-pe",
     "intro": "Opavave Planeta-pe ikatu ojuhu, ombojuruja ha ojapo jey.",
+    "unsaved": "Ambuekuéra ohupytýta ne momento eñongatu ramovéva, umi moambue rejapova'ekue upe rire ndohói.",
     "name": "Téra",
     "description": "Ñemombe’u",
     "tags": "Etiqueta",
-    "newTag": "Ambue etiqueta",
+    "newTag": "Etiqueta pyahu",
     "addTag": "Embojoapy",
     "tagsNote": "{count} etiqueta peve.",
     "confirm": "Emoherakuã",
@@ -161,9 +162,9 @@
   },
   "picture": {
     "making": "Ojejapo ñehechaukaha ra’ãnga…",
-    "made": "Mba’épa ohechauka ñehechaukaha proyecto pahápe.",
-    "alt": "Ñehechaukaha proyecto pahápe",
-    "none": "Oho ta’ãnga’ỹre."
+    "made": "Mba’épa ohechauka ñehechaukaha.",
+    "alt": "Ñehechaukaha",
+    "none": "Ojehecháta ibloque-kuéra ta'anga rendaguépe."
   },
   "momentDialog": {
     "title": "Eñongatu ko momento",
@@ -197,6 +198,12 @@
     "title": "¿Eipeʼa ko tembiapo?",
     "body": "“{message}” ndohói gueteri Planeta-pe. Opaite iñarapaʼũ ohaʼarõva ko kundahárape ojepeʼáta avei, ha ndojevymoʼãi. Pe tembiapo reipeʼavaʼekue opyta oĩháicha.",
     "confirm": "Peʼa",
+    "cancel": "Toĩnte"
+  },
+  "hideDialog": {
+    "title": "Eipe'a Planeta-gui?",
+    "body": "Reipe’a rire, avave ndaikatúi ombojuruja ndehegui ambue, ni joaju reheve.",
+    "confirm": "Eipe'a",
     "cancel": "Toĩnte"
   },
   "deleteProjectDialog": {
@@ -248,13 +255,14 @@
   "done": {
     "working": "Omba’apo…",
     "opened": "Ojeipe’áma.",
+    "offerOpened": "Iñambue ojeipe’áma. Eñongatu ko momento eguereko hag̃ua.",
     "notOpened": "Ndojeipe’ái mba’eve.",
     "remixOpened": "Ne rembiapo jey ijurujáma ha ojehapykuehóma. He’i mávapa ojapo peteĩhagua.",
     "remixKept": "Ne rembiapo jey oĩ Che proyecto-kuérape.",
     "tracked": "Oñepyrũma ñehapykueho. Opa momento reñongatúva oñeñongatu.",
     "trackWaiting": "Ndereíri internet-pe. Ñehapykueho oñepyrũta reike jeývo internet-pe.",
     "shared": "Oñemoherakuãma Planeta-pe.",
-    "hidden": "Oñeñomíma. Oimeraẽ oguerekóva joaju ikatu gueteri ombojuruja.",
+    "hidden": "Oñemboguéma Planeta-gui. Ko’ág̃a nde añoite ikatu rembojuruja.",
     "reported": "Oñemombe’úma. Aguyje.",
     "downloaded": "Oñemboguejýma.",
     "momentSaved": "Momento oñeñongatúma. Oĩ Eñeha’ã tiempo rupi-pe.",
@@ -275,6 +283,8 @@
     "deleted": "Oñembogue Planeta-gui."
   },
   "problems": {
+    "notShared": "Ko proyecto noñemoherakuãi Planeta-pe, upévare ojapova’ekue añoite ikatu ombojuruja.",
+    "otherOpen": "Ko’ág̃a ojepe’a ambue proyecto, upévare mba’eve noñemoambuéi.",
     "off": "Ko servidor omba’apo Planeta’ỹre.",
     "noAnswer": "Planeta ndombohováiri. Eñeha’ã jey sapy’ami rire.",
     "tooMany": "Hetaiterei peteĩ jave. Eha’arõ sapy’ami, upéi eñeha’ã jey.",
