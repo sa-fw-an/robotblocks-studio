@@ -136,16 +136,15 @@
   font-weight: var(--rbs-weight-strong);
 }
 
-/* The main action and Copy link or Share, side by side, then the rest under them in two even columns. */
+/* The main action and Copy link or Share share a line, then the rest sit under them in two columns. */
 .planet-travel-does {
   display: grid;
   gap: 0.5rem;
 }
 
-.planet-travel-main,
-.planet-travel-more {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.planet-travel-main {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -153,22 +152,31 @@
   display: contents;
 }
 
-.planet-travel-main .planet-link-field {
-  grid-column: 1 / -1;
+.planet-travel-main > .planet-link-field {
+  flex-basis: 100%;
+}
+
+.planet-travel-main .planet-button {
+  flex: 1 1 auto;
 }
 
 .planet-travel-more {
-  gap: 0.125rem 0.5rem;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.125rem 0.25rem;
 }
 
-.planet-travel :is(.planet-travel-main, .planet-travel-more) .planet-button {
-  padding-inline: 0.5rem;
+/* Long words in other languages wrap inside their column. */
+.planet-travel-more .planet-button {
+  justify-content: flex-start;
+  padding-inline: 0.375rem;
+  font-size: var(--rbs-text-sm);
+  text-align: start;
   white-space: normal;
 }
 
-.planet-travel-more .planet-button {
-  justify-content: flex-start;
-  text-align: start;
+.planet-travel-more .rbs-icon {
+  flex: none;
 }
 
 /* The path of moments: a line joins each small picture to the next, newest at the top. */
@@ -239,6 +247,11 @@
   flex-wrap: wrap;
   gap: 0.25rem;
   margin-block-start: 0.25rem;
+}
+
+/* A quiet button has no edge, so its words line up with the words above it. */
+.planet-moment-actions .is-quiet:first-child {
+  margin-inline-start: -0.625rem;
 }
 
 .planet-offers {
