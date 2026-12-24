@@ -1,11 +1,12 @@
-import { expect, test } from 'vitest';
+import { relative } from 'node:path';
+import { expect, test, vi } from 'vitest';
 import { fieldOf } from '../../json.ts';
 import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 import { asDataUrl, pngOfSize } from './sample-pictures.ts';
 
 // No mocks: the git routes run end to end against the local stand-in for GitHub.
-useTemporaryLocalGithub();
+const folder = useTemporaryLocalGithub();
 
 const listOf = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const PNG = pngOfSize(240, 180);
@@ -82,6 +83,17 @@ test('forkHistory copies every commit, plus one that says where it came from', a
   const messages = listOf(commits).map((commit) => fieldOf(fieldOf(commit, 'commit'), 'message'));
   expect(messages[0]).toBe('Update metaData.json for the new copy');
   expect(messages).toContain('Add projectData.json');
+});
+
+test('forkHistory works when the folder of the repos is given from where the server runs', async () => {
+  const address = await startPlanet();
+  vi.stubEnv('LOCAL_GITHUB_DIR', relative(process.cwd(), folder));
+  const { repository } = await createProject(address, 'near-song');
+
+  const { status } = await send(address, 'POST', '/forkHistory', { sourceRepo: repository });
+
+  vi.stubEnv('LOCAL_GITHUB_DIR', folder);
+  expect(status).toBe(200);
 });
 
 test('a fork can send its changed save back as a pull request, which openPR lists', async () => {
