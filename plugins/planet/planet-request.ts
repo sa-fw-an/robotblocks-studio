@@ -14,7 +14,10 @@ const PROBLEMS: Readonly<Record<number, string>> = {
   404: 'notFound',
   413: 'tooBig',
   429: 'tooMany',
+  // The way to the server broke, so it may have done the work or not.
+  502: 'noAnswer',
   503: 'tooMany',
+  504: 'noAnswer',
   507: 'full',
 };
 
@@ -132,8 +135,10 @@ export async function askPlanet(
   try {
     const value: unknown = await answer.value.json();
     return { isOk: true, value };
-  } catch {
-    return { isOk: false, problem: 'problems.other' };
+  } catch (error) {
+    // Words that are not JSON came whole; any other error means the answer broke off on its way.
+    const isWhole = error instanceof SyntaxError;
+    return { isOk: false, problem: isWhole ? 'problems.other' : NO_ANSWER };
   }
 }
 
