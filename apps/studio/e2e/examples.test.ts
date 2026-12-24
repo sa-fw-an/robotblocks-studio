@@ -122,7 +122,7 @@ const CROWDED_EXAMPLES = [
   'Twinkle twinkle',
   'Musical dimensions',
   'Silly canons',
-  'CrosswordPuzzle',
+  'Crossword puzzle',
 ];
 
 test.describe('in a wide window', () => {

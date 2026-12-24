@@ -137,13 +137,15 @@ function PageHeader({ planet, screen, ask, titleId, query, search }: HeaderProps
   );
 }
 
-// Escape closes the page; it must not also stop the program.
+// Escape closes the page, or on a phone goes from Time travel back to the list. It must not also stop the program.
 function pressPageKey(event: KeyboardEvent<HTMLElement>, planet: Planet): void {
   trapTab(event);
   if (event.key !== 'Escape') return;
   event.preventDefault();
   event.stopPropagation();
-  planet.state.show('nothing');
+  const back = event.currentTarget.querySelector<HTMLElement>('.planet-back-to-list');
+  if (back?.checkVisibility() === true) back.click();
+  else planet.state.show('nothing');
 }
 
 function PageBody({ planet, screen, ask, query, search }: PageProps): ReactNode {

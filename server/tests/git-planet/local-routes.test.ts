@@ -1,11 +1,13 @@
-import { expect, test } from 'vitest';
+import { relative } from 'node:path';
+import { expect, test, vi } from 'vitest';
 import { fieldOf } from '../../json.ts';
-import { useTemporaryLocalGithub } from './local-folder.ts';
+import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 import { asDataUrl, pngOfSize } from './sample-pictures.ts';
+import { signedInAs } from './test-accounts.ts';
 
 // No mocks: the git routes run end to end against the local stand-in for GitHub.
-useTemporaryLocalGithub();
+const folder = useTemporaryLocalGithub();
 
 const listOf = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const PNG = pngOfSize(240, 180);
@@ -53,6 +55,7 @@ test('getProjectData gives the newest save', async () => {
 test('thumbnail and download give the picture and a zip file', async () => {
   const address = await startPlanet();
   const { repository } = await createProject(address, 'picture-song');
+  shareOnPlanet(repository);
 
   const picture = await fetch(`${address}/thumbnail/${repository}`);
   const zip = await fetch(`${address}/download/${repository}`);
@@ -67,6 +70,27 @@ test('thumbnail and download give the picture and a zip file', async () => {
   ).toBe('PK');
 });
 
+test('a remix starts with the picture of the project it copies', async () => {
+  const address = await startPlanet();
+  const { repository } = await createProject(address, 'painted-song');
+
+  const { body: fork } = await send(address, 'POST', '/fork', { repositoryName: repository });
+  const picture = await fetch(`${address}/thumbnail/${String(fieldOf(fork, 'repoName'))}`, {
+    headers: signedInAs('ana'),
+  });
+
+  expect(Buffer.from(await picture.arrayBuffer())).toEqual(PNG);
+});
+
+test('a project shared again with no picture shows none, not its old one', async () => {
+  const address = await startPlanet();
+  const { repository } = await createProject(address, 'bare-song');
+
+  await send(address, 'POST', '/publish', { repoName: repository, thumbnail: null });
+
+  expect((await fetch(`${address}/thumbnail/${repository}`)).status).toBe(404);
+});
+
 test('forkHistory copies every commit, plus one that says where it came from', async () => {
   const address = await startPlanet();
   const { repository } = await createProject(address, 'old-song');
@@ -76,10 +100,22 @@ test('forkHistory copies every commit, plus one that says where it came from', a
   const { body: commits } = await send(address, 'GET', `/commitHistory?repoName=${forkName}`);
 
   expect(status).toBe(200);
-  expect(fieldOf(body, 'projectData')).toBe('b25l');
+  // The same encoding as /fork: the repo's JSON, URI-encoded, as base64.
+  expect(atob(String(fieldOf(body, 'projectData')))).toBe(encodeURIComponent('"b25l"'));
   const messages = listOf(commits).map((commit) => fieldOf(fieldOf(commit, 'commit'), 'message'));
   expect(messages[0]).toBe('Update metaData.json for the new copy');
   expect(messages).toContain('Add projectData.json');
+});
+
+test('forkHistory works when the folder of the repos is given from where the server runs', async () => {
+  const address = await startPlanet();
+  vi.stubEnv('LOCAL_GITHUB_DIR', relative(process.cwd(), folder));
+  const { repository } = await createProject(address, 'near-song');
+
+  const { status } = await send(address, 'POST', '/forkHistory', { sourceRepo: repository });
+
+  vi.stubEnv('LOCAL_GITHUB_DIR', folder);
+  expect(status).toBe(200);
 });
 
 test('a fork can send its changed save back as a pull request, which openPR lists', async () => {

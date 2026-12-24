@@ -113,6 +113,6 @@
     "slots": {
       "drum": "drum"
     },
-    "help": "From here on, every pitch inside plays this drum instead, wherever it comes, until the stack ends."
+    "help": "From here on, each pitch you put inside plays this drum instead, wherever it comes in the rest of the stack."
   }
 }

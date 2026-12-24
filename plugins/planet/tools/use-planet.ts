@@ -40,7 +40,7 @@ type PlanetActions = {
   removeWaiting: (target: MyProject) => void;
   branch: (target: MyProject, name: string) => void;
   offer: (target: MyProject) => void;
-  openOffer: (offer: Offer) => void;
+  openOffer: (target: MyProject, offer: Offer) => void;
   closeOffer: (target: MyProject, offer: Offer) => void;
   // After signing in: brings in the account's projects, then does what waited for it.
   carryOn: (then: WaitingTask) => void;
@@ -130,8 +130,8 @@ function momentActions(parts: TaskParts, run: Run) {
     offer: (target: MyProject) => {
       run(() => offerTask(parts, target));
     },
-    openOffer: (offer: Offer) => {
-      run(() => openOfferTask(parts, offer));
+    openOffer: (target: MyProject, offer: Offer) => {
+      run(() => openOfferTask(parts, target, offer));
     },
     closeOffer: (target: MyProject, offer: Offer) => {
       run(() => closeOfferTask(parts, target, offer));

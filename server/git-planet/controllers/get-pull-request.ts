@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
 import { sendRead } from '../lib/send-read.ts';
+import { noteOffers } from '../services/count-offers.ts';
 import { getOpenPullRequestsWithProjectData } from '../services/get-pull-req.ts';
 
 // A browser can't send a body with GET, so the repo comes in the query.
@@ -13,7 +14,10 @@ export async function handleGetOpenPullRequests(req: Request, res: Response): Pr
     return;
   }
   try {
-    sendRead(res, await getOpenPullRequestsWithProjectData(repo));
+    const offers = await getOpenPullRequestsWithProjectData(repo);
+    // Offers from before they were counted are counted once their owner looks.
+    noteOffers(repo, offers.length);
+    sendRead(res, offers);
   } catch (error) {
     answerFailure(res, 'handleGetOpenPullRequests', error, 'Failed to fetch pull requests.');
   }

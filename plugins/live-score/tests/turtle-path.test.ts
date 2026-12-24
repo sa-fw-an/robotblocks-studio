@@ -54,3 +54,10 @@ test('a path holds pen-down and pen-up lines apart, with y turned over for the s
 
   expect(addToPath(NO_PATH, lines)).toEqual({ down: 'M0,0L0,-100', up: 'M0,0L0,-100' });
 });
+
+test('an arc with a huge angle has at most 5,000 pieces, so the page never freezes', () => {
+  const [line] = pathLinesOf([move({ kind: 'arc', angle: 1e6, radius: 10 })]);
+
+  // One more point than pieces: where the arc starts.
+  expect(line?.points).toHaveLength(5001);
+});

@@ -41,10 +41,10 @@ function gridLines(): string {
   return lines.join(' ');
 }
 
-// What the program drew: a line forward, or a line that goes off one edge and comes back on the other.
+// What the program drew: a line forward, centred so the turtle at its end fits, or a line that goes off one edge and comes back on the other.
 function Drawing({ mark }: { mark: Mark }): ReactNode {
   if (mark === 'line')
-    return <path d="M 0 0 V -100" className="tour-ink tour-draw" pathLength={1} />;
+    return <path d="M 0 50 V -50" className="tour-ink tour-draw" pathLength={1} />;
   if (mark === 'wrap') {
     return (
       <path
@@ -60,7 +60,7 @@ function Drawing({ mark }: { mark: Mark }): ReactNode {
 // Where the turtle ends up after each drawing.
 const TURTLE_PLACES: Record<Mark, { x: number; y: number; heading: number }> = {
   none: { x: 0, y: 0, heading: 0 },
-  line: { x: 0, y: 100, heading: 90 },
+  line: { x: 0, y: 50, heading: 90 },
   wrap: { x: -91, y: 68, heading: 72 },
 };
 

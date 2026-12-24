@@ -177,7 +177,6 @@
     "makeChords": "和音のブロックを作る",
     "changeKey": "調を変える"
   },
-  "toolDescription": "音符を重ねて和音にする",
   "more": "ほかの操作",
   "status": "{key}：{beats} 拍のうち {placed} 拍に和音があります",
   "playingStatus": "{bar} 小節目、{beat} 拍目を鳴らしています",

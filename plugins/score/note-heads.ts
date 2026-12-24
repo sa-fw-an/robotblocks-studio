@@ -11,6 +11,9 @@ import type { Fraction } from '@rbs/plugin-api';
 export type NoteHead = { value: Fraction; dots: number; length: Fraction };
 
 const DOTTED = makeFraction(3, 2);
+// Nobody hears less than 1/1,048,576 of a whole note. A length that never splits evenly, like 6/7, stops here.
+const SHORTEST_BOTTOM = 2 ** 20;
+const SHORTEST = makeFraction(1, SHORTEST_BOTTOM);
 
 /** True for 1, 1/2, 1/4 and so on: lengths one plain note head can show. */
 export function isPowerOfTwoValue(length: Fraction): boolean {
@@ -20,8 +23,15 @@ export function isPowerOfTwoValue(length: Fraction): boolean {
 // The longest plain value, a whole note at most, that still fits.
 function longestValueIn(length: Fraction): Fraction {
   let bottom = 1;
-  while (compareFractions(length, makeFraction(1, bottom)) < 0) bottom *= 2;
+  while (bottom < SHORTEST_BOTTOM && compareFractions(length, makeFraction(1, bottom)) < 0) {
+    bottom *= 2;
+  }
   return makeFraction(1, bottom);
+}
+
+// True while there is something left to write. A first head is always written, however short.
+function isMoreToWrite(left: Fraction, heads: readonly NoteHead[]): boolean {
+  return left.top > 0 && (heads.length === 0 || compareFractions(left, SHORTEST) >= 0);
 }
 
 function isMultipleOf(place: Fraction, value: Fraction): boolean {
@@ -34,9 +44,11 @@ export function restHeadsFor(start: Fraction, length: Fraction): NoteHead[] {
   const heads: NoteHead[] = [];
   let place = start;
   let left = length;
-  while (left.top > 0) {
+  while (isMoreToWrite(left, heads)) {
     let value = longestValueIn(left);
-    while (!isMultipleOf(place, value)) value = makeFraction(1, value.bottom * 2);
+    while (value.bottom < SHORTEST_BOTTOM && !isMultipleOf(place, value)) {
+      value = makeFraction(1, value.bottom * 2);
+    }
     heads.push({ value, dots: 0, length: value });
     place = addFractions(place, value);
     left = subtractFractions(left, value);
@@ -48,7 +60,7 @@ export function restHeadsFor(start: Fraction, length: Fraction): NoteHead[] {
 export function noteHeadsFor(length: Fraction): NoteHead[] {
   const heads: NoteHead[] = [];
   let left = length;
-  while (left.top > 0) {
+  while (isMoreToWrite(left, heads)) {
     const value = longestValueIn(left);
     const dotted = multiplyFractions(value, DOTTED);
     const head =

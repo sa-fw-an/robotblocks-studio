@@ -2,7 +2,12 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { choiceAfterKey } from './dropdown-keys';
-import { closeWhenFocusLeaves, useCloseOnPageMove, useListSpot } from './dropdown-list';
+import {
+  closeWhenFocusLeaves,
+  focusOnPress,
+  useCloseOnPageMove,
+  useListSpot,
+} from './dropdown-list';
 import { Icon } from './icons';
 import type { IconName } from './icons';
 
@@ -151,6 +156,7 @@ function MenuButton({ id, label, icon, button, isOpen, toggle }: MenuButtonProps
       aria-haspopup="menu"
       aria-expanded={isOpen}
       aria-controls={isOpen ? id : undefined}
+      onMouseDown={focusOnPress}
       onClick={toggle}
     >
       <Icon name={icon} />

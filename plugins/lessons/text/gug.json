@@ -446,7 +446,7 @@
           "text": "Emoĩ peteĩ bloque emoĩ sa’y térã emoĩ sa’y ypy peteĩ ta’ãnga bloque aty ári, oñepyrũ mboyve ohai, ha eme’ẽ opa ta’ãngape isa’y tee."
         },
         "extraPolygon": {
-          "title": "Ehai ta’ãnga poteĩha",
+          "title": "Ehai ambue ta’ãnga",
           "text": "Ekopia peteĩ bloque ñepyrũ aty ha emoambue japo jey papapy ha jere oñondive. Poteĩ hembe’y ojere 60, poapy 45, ha pokõi g̃uarã ikatu emboapu’a 360 ÷ 7 ha eguejy 51-pe: hi’aguĩ ha’e iporã. Hembe’y hetavévo, ta’ãnga hi’aguĩve círculo-gui.",
           "why": "Emboja’óvo peteĩ mba’e henyhẽva hetave ha hetave vore peteĩchaguápe ha’e avei mba’éichapa nota repy omba’apo, nota henyhẽva guive."
         }
@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Ehai opurahéi aja",
           "text": "Emoĩ peteĩ bloque jere peteĩ ne ñe’ẽjoaju apopy ryepýpe karumbe oñemongu’e hag̃ua opa ñe’ẽjoajúpe, upéi embojoapy peteĩ bloque tenonde gotyo iguýpe. Oimeraẽ ángulo ohai mba’e, ha opa ñe’ẽjoaju oheja ita’ãnga tee ñehechaukahápe.",
-          "why": "Rehechávo ñe’ẽjoaju ojehaipyre ojoykére ohechauka A1 ha A2 ha’eha ta’ãnga peteĩchagua oñepyrũva nota iñambuévagui."
+          "why": "Rehechávo ñe’ẽjoaju ojehaipyre ojoykére ohechauka A2 ha B ha’eha ta’ãnga peteĩchagua oñepyrũva nota iñambuévagui."
         },
         "harmonize": {
           "title": "Embojoapy mokõiha ñe’ẽ",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Mbyja Ñemoambue",
-          "message": "Jejuhu kañymbyre: Mbyja Ñemoambue. Remongu’e opaite purahéi peteĩ tenda pyahúpe, Mozart ojapova’ekueháicha ko purahéi tee ndive."
+          "message": "Jejuhu kañymbyre: Mbyja Ñemoambue. Remongu’e opaite purahéi peteĩ tenda pyahúpe."
         },
         "starDancer": {
           "label": "Mbyja Jerokyha",

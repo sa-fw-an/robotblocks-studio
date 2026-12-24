@@ -177,7 +177,6 @@
     "makeChords": "Akkordblöcke machen",
     "changeKey": "Die Tonart ändern"
   },
-  "toolDescription": "Noten zu Akkorden stapeln",
   "more": "Mehr Aktionen",
   "status": "{key}: {placed} von {beats} Schlägen haben einen Akkord",
   "playingStatus": "Spiele Takt {bar}, Schlag {beat}",

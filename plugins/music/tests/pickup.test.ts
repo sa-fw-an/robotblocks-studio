@@ -56,3 +56,12 @@ test('with a pickup of 1/8, every beat falls 1/8 later than without one', () => 
   // At 90 quarter notes a minute, 1/8 is 1/3 second and a beat is 2/3 second.
   expect(world.started.map((started) => started.runTime)).toEqual([1 / 3, 1]);
 });
+
+test('a note with 20,000 beats inside it starts at most 10,000 actions, so the page never freezes', () => {
+  const world = makeFakeWorld({ stacks: ACTIONS });
+  runBlock(onEveryBeat, world, { action: 'Clap' });
+
+  runBlock(note, world, { value: 5000 });
+
+  expect(world.started).toHaveLength(10_000);
+});

@@ -46,7 +46,7 @@
     "dog": "كلب",
     "duck": "بطة"
   },
-  "toolDescription": "امزج النوتات والطبول في شبكة واحدة",
+  "toolDescription": "اختر طبلًا لكل طبقة",
   "more": "إجراءات أخرى",
   "emptyStatus": "اضغط مربعًا لتعطي طبقة صوت طبلًا",
   "pairStatus": "{pitch} تعزف {drum}",

@@ -23,6 +23,8 @@ const LETTER_NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const CENTS_PER_SEMITONE = 100;
 // A key above and below the highest and lowest pitch, so no bar sits on the edge.
 const MARGIN_KEYS = 1;
+// A pitch far past hearing would need millions of rows and freeze the page, so only this many get a key.
+const MOST_KEYS = 1000;
 
 // A pitch that is no name or hertz, which music never sends, is left off.
 function rollBars(note: LiveNote, a4: number): RollBar[] {
@@ -50,9 +52,8 @@ export function planPianoRoll(notes: readonly LiveNote[], a4: number): PianoRoll
 
 /** Every key the roll shows, top to bottom, as semitones above C0. */
 export function rollKeys(roll: PianoRollPlan): number[] {
-  const keys: number[] = [];
-  for (let key = roll.top; key >= roll.bottom; key--) keys.push(key);
-  return keys;
+  const count = Math.min(roll.top - roll.bottom + 1, MOST_KEYS);
+  return Array.from({ length: count }, (_key, index) => roll.top - index);
 }
 
 /** How far down the roll a height's middle is drawn, in pixels. A height between two keys sits between their rows. */

@@ -77,3 +77,13 @@ test('a repeat of 1000 inside a repeat of 1000 gives at most 256 pieces, so the 
 
   expect(readRulers(project, 't1')[0]?.cells).toHaveLength(256);
 });
+
+test('a rhythm with a count of a million gives at most 256 pieces, so the page never freezes', () => {
+  const project = makeProject({
+    t1: { name: 'rhythm-maker.rhythm-maker', inside: { do: 'd1' } },
+    d1: { name: 'drums.set-drum', slots: { drum: 'kick' }, inside: { do: 'r1' } },
+    r1: { name: 'music.rhythm', slots: { count: 1_000_000, value: '1/8' } },
+  });
+
+  expect(readRulers(project, 't1')[0]?.cells).toHaveLength(256);
+});

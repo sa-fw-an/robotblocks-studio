@@ -7,7 +7,7 @@
   "save": "Save",
   "cancel": "Cancel",
   "loading": "Reading the save points…",
-  "unavailable": "This browser can't keep save points here, for example in a private window.",
+  "unavailable": "This browser can't keep save points. That can happen in a private window.",
   "empty": "No save points yet. Make one to come back to this moment later.",
   "listLabel": "Save points of this project",
   "blockCount": "Blocks: {count}",
@@ -27,8 +27,8 @@
   "restored": "Save point restored. Undo brings back what you had before.",
   "restoreStep": "Restore save point",
   "restoreFailed": "This save point can't be restored. Your project is as it was.",
-  "storageFailed": "The save points couldn't be written in this browser. Its storage may be full.",
-  "toolLine": "Keep and bring back versions of your project",
+  "storageFailed": "Couldn't change the save points in this browser. Its storage may be full.",
+  "toolLine": "Keep copies of your project to go back to",
   "beforeOpening": "Before opening {title}",
   "beforeOpeningUntitled": "Before opening another project"
 }

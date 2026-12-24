@@ -16,7 +16,8 @@ export type Action = {
 
 type ActionButtonsProps = {
   // Names the group, like the project's title, so a screen reader says which project each button is for.
-  label: string;
+  // Left out inside a group that is named already.
+  label?: string;
   actions: readonly Action[];
   // While a task runs, the buttons wait.
   isBusy: boolean;
@@ -31,7 +32,7 @@ export function ActionButtons({
   className,
 }: ActionButtonsProps): ReactNode {
   return (
-    <div className={className} role="group" aria-label={label}>
+    <div className={className} role={label === undefined ? undefined : 'group'} aria-label={label}>
       {actions.map((action) => (
         <button
           key={action.words}

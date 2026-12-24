@@ -126,6 +126,6 @@ export async function trackProject(page: Page, name: string): Promise<void> {
   await menu.getByRole('menuitem', { name: 'Track my project…' }).click();
   const dialog = page.getByRole('dialog', { name: 'Track my project' });
   await dialog.getByRole('textbox', { name: 'Name' }).fill(name);
-  await expect(dialog.getByText(/the stage|no picture/)).toBeVisible();
+  await expect(dialog.getByText(/the stage|Its blocks/)).toBeVisible();
   await dialog.getByRole('button', { name: 'Start tracking' }).click();
 }

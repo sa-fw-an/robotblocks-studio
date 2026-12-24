@@ -17,6 +17,11 @@ export function readSession(planet: PlanetState): Session | undefined {
   return { username: account.username, token: account.token };
 }
 
+/** The session's token, sent along with each read, since a project not shared opens only for its maker. */
+export function readToken(planet: PlanetState): string | undefined {
+  return readSession(planet)?.token;
+}
+
 /** Forgets a session the server ended, unless a newer one took its place. The username stays, to sign in again. */
 export function forgetSession(planet: PlanetState, ended: Session): void {
   if (readSession(planet)?.token !== ended.token) return;
@@ -49,10 +54,10 @@ function creditOf(own: OwnProject, kept: MyProject | undefined): Credit | null {
 }
 
 function withOwn(own: OwnProject, kept: MyProject | undefined, username: string): MyProject {
-  const { repoName, title, isShown } = own;
+  const { repoName, title, isShown, offers } = own;
   const remixedFrom = creditOf(own, kept);
   const before = kept ?? newMine({ repoName, title, account: username }, null);
-  return { ...before, title, isShown, remixedFrom, account: username, ownerKey: null };
+  return { ...before, title, isShown, offers, remixedFrom, account: username, ownerKey: null };
 }
 
 // Memory with an account's projects as the server lists them. One of `listedBefore` that it no longer has is gone.

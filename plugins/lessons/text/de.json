@@ -446,7 +446,7 @@
           "text": "Setz einen Setze Farbe- oder Setze Farbton-Block oben in den Stapel einer Form, bevor sie zu zeichnen beginnt, und gib jeder Form ihre eigene Farbe."
         },
         "extraPolygon": {
-          "title": "Eine sechste Form zeichnen",
+          "title": "Eine weitere Form zeichnen",
           "text": "Kopiere einen Starten-Stapel und ändere die Zahl bei wiederhole und die Drehung zusammen. Sechs Seiten drehen um 60, acht um 45, und bei sieben kannst du 360 ÷ 7 auf 51 abrunden: Ungefähr reicht. Je mehr Seiten du hinzufügst, desto näher kommt die Form an einen Kreis.",
           "why": "Ein Ganzes in immer mehr gleiche Teile zu teilen, so funktionieren auch Notenwerte, von der ganzen Note an abwärts."
         }
@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Zeichnen, während es singt",
           "text": "Leg einen Dreh-Block in eine deiner Phrasen-Aktionen, damit sich die Schildkröte bei jeder Phrase bewegt, und füge darunter einen vorwärts-Block hinzu. Jeder Winkel zeichnet etwas, und jede Phrase hinterlässt ihre eigene Form auf der Bühne.",
-          "why": "Wenn du die Phrasen nebeneinander gezeichnet siehst, erkennst du, dass A1 und A2 dieselbe Form haben, die bei verschiedenen Tönen beginnt."
+          "why": "Wenn du die Phrasen nebeneinander gezeichnet siehst, erkennst du, dass A2 und B dieselbe Form haben, die bei verschiedenen Tönen beginnt."
         },
         "harmonize": {
           "title": "Eine zweite Stimme hinzufügen",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Sternen-Variation",
-          "message": "Versteckte Entdeckung: Sternen-Variation. Du hast das ganze Lied an eine neue Stelle verschoben, so wie Mozart es mit genau dieser Melodie gemacht hat."
+          "message": "Versteckte Entdeckung: Sternen-Variation. Du hast das ganze Lied an eine neue Stelle verschoben."
         },
         "starDancer": {
           "label": "Sternentänzer",

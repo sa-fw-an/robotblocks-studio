@@ -81,3 +81,10 @@ test('a pitch a tie held on is a bar marked held, so it is drawn joined to the b
 
   expect(roll.bars.map((bar) => bar.isHeld)).toEqual([false, true]);
 });
+
+test('a pitch in octave 100,000 gives a roll of at most 1,000 keys, from the top', () => {
+  const roll = rollOf([noteOf(['C 4', 'C 100000'])]);
+
+  expect(rollKeys(roll)).toHaveLength(1000);
+  expect(rollKeys(roll)[0]).toBe(roll.top);
+});

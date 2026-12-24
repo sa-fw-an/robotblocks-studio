@@ -177,7 +177,6 @@
     "makeChords": "कॉर्ड ब्लॉक बनाएं",
     "changeKey": "कुंजी बदलें"
   },
-  "toolDescription": "नोटों को जोड़कर कॉर्ड बनाएं",
   "more": "और काम",
   "status": "{key}: {beats} में से {placed} बीटों पर कॉर्ड है",
   "playingStatus": "माप {bar}, बीट {beat} बज रहा है",

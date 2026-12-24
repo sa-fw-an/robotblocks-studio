@@ -757,7 +757,6 @@
       "pitch": "Tonhöhe",
       "style": "Art"
     },
-    "help": "Spiegelt jede Tonhöhe darin an dieser Tonhöhe. Gerade spiegelt genau an ihr, ungerade am Halbton darüber, Tonleiter in Tonleiterschritten.",
     "options": {
       "even": "gerade",
       "odd": "ungerade",

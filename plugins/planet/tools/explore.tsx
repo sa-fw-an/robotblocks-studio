@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import type { ListQuery } from '../explore-calls';
 import { isWithoutPlanet } from '../planet-request';
 import type { SharedProject } from '../read-projects';
@@ -33,9 +34,30 @@ function NoProjects({ planet, query }: Pick<ExploreProps, 'planet' | 'query'>): 
   return <EmptyState icon="globe" title={find('firstTitle')} text={find('firstText')} />;
 }
 
-type FoundProps = ExploreProps & { found: Found };
+type FoundProps = ExploreProps & { found: Found; grid: RefObject<HTMLUListElement | null> };
 
-function FoundProjects({ planet, query, search, found, show }: FoundProps): ReactNode {
+// Show more moves down or goes away, so the focus goes to the first project it brought.
+function useFocusOnNew({ projects, isLoading }: Found) {
+  const count = projects.length;
+  const grid = useRef<HTMLUListElement>(null);
+  const shownBefore = useRef<number | null>(null);
+  useEffect(() => {
+    if (isLoading) return;
+    const firstNew = shownBefore.current;
+    shownBefore.current = null;
+    // Someone who moved on while it loaded keeps their place.
+    const hasMovedOn =
+      document.activeElement?.matches('input, a, button:not(.planet-more)') === true;
+    if (firstNew === null || hasMovedOn) return;
+    grid.current?.children[firstNew]?.querySelector('button')?.focus();
+  }, [isLoading]);
+  const markShown = () => {
+    shownBefore.current = count;
+  };
+  return { grid, markShown };
+}
+
+function FoundProjects({ planet, query, search, found, show, grid }: FoundProps): ReactNode {
   if (found.projects.length === 0) {
     if (found.isLoading) return <LoadingCards label={planet.api.text.find('find.loading')} />;
     if (found.problem !== null) {
@@ -44,7 +66,7 @@ function FoundProjects({ planet, query, search, found, show }: FoundProps): Reac
     return <NoProjects planet={planet} query={query} />;
   }
   return (
-    <ul className="planet-grid">
+    <ul ref={grid} className="planet-grid">
       {found.projects.map((project) => (
         <ProjectCard
           key={project.repoName}
@@ -65,6 +87,7 @@ function FoundProjects({ planet, query, search, found, show }: FoundProps): Reac
 /** Explore: what everyone shares, by tag and order or by search words. A card opens the project up close. */
 export function Explore({ planet, query, search, show }: ExploreProps): ReactNode {
   const found = useFound(planet, query);
+  const { grid, markShown } = useFocusOnNew(found);
   const canFilter = found.problem === null || !isWithoutPlanet(found.problem);
   return (
     <div className="planet-explore">
@@ -72,13 +95,21 @@ export function Explore({ planet, query, search, show }: ExploreProps): ReactNod
         <ExploreFilters key={found.tries} planet={planet} query={query} search={search} />
       )}
       {found.isKeptHere && <p className="planet-note">{planet.api.text.find('find.keptHere')}</p>}
-      <FoundProjects planet={planet} query={query} search={search} found={found} show={show} />
+      <FoundProjects
+        planet={planet}
+        query={query}
+        search={search}
+        found={found}
+        show={show}
+        grid={grid}
+      />
       {found.hasMore && (
         <button
           type="button"
           className="planet-button planet-more"
           disabled={found.isLoading}
           onClick={() => {
+            markShown();
             // A page that did not come is asked for again, not skipped.
             if (found.problem === null) found.showMore();
             else found.tryAgain();

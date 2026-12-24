@@ -41,7 +41,7 @@
   },
   "result": {
     "doneTitle": "Lesson complete",
-    "doneLine": "Melody fragment restored. A page of Captain Cadence's journal is found.",
+    "doneLine": "Melody fragment restored. You found a page of Captain Cadence's journal.",
     "stillShining": "The lesson song is still shining.",
     "discovery": "Hidden discovery",
     "alreadyTitle": "Discovery already saved",
@@ -55,11 +55,11 @@
     "placeholder": "I discovered…",
     "save": "Save",
     "skip": "Skip",
-    "saved": "Your Explorer Book has a new memory.",
-    "skipped": "The Explorer Book keeps a blank page ready whenever you want to write."
+    "saved": "Your Explorer Journal has a new memory.",
+    "skipped": "Skipped. You can add a memory to your Explorer Journal at any time."
   },
   "journal": {
-    "title": "My Explorer Book",
+    "title": "My Explorer Journal",
     "intro": "Memories from every island you have helped wake up.",
     "islandPages": "Island pages",
     "myNotes": "My notes",
@@ -71,7 +71,7 @@
     "noteCount": "Notes: {count}",
     "entryCount": "Entries: {count}",
     "myNote": "My note",
-    "back": "My Explorer Book",
+    "back": "My Explorer Journal",
     "titleLabel": "Title",
     "titlePlaceholder": "Give your note a name…",
     "firstThought": "First thought",
@@ -79,7 +79,7 @@
     "saveNote": "Save note",
     "untitled": "Untitled note",
     "blank": "Write a title or a thought first.",
-    "noteSaved": "Your note is tucked safely in My notes.",
+    "noteSaved": "Your note is saved in My notes.",
     "addThought": "Add another thought",
     "morePlaceholder": "Write more here…",
     "addEntry": "Add entry",
@@ -89,12 +89,12 @@
     "addMemory": "Add a new memory",
     "memoryPlaceholder": "Today I discovered…",
     "addMemoryButton": "Add memory",
-    "noMemories": "No memories yet. This page is ready whenever you want to write.",
+    "noMemories": "No memories yet. Write one whenever you like.",
     "saveEdit": "Save edit",
     "delete": "Delete",
     "edit": "Edit",
     "added": "Added to your book.",
-    "updated": "Your Explorer Book remembers the new version.",
+    "updated": "Your change is saved.",
     "removed": "Removed from your book."
   },
   "story": {
@@ -165,7 +165,7 @@
         "makeLonger": {
           "title": "Make it longer",
           "text": "You can make the song longer by adding another do block after it, repeating a favourite action, or putting more notes inside an action before you play it again.",
-          "why": "This gives the melody more time to travel without changing the main idea."
+          "why": "Many songs grow by repeating a part you already know."
         },
         "renameChunks": {
           "title": "Rename the actions",
@@ -233,7 +233,7 @@
         "makeLonger": {
           "title": "Make a longer path",
           "text": "You can make the path longer by adding another do block, repeating a favourite Sakura action, or putting more notes inside an action before you use it again.",
-          "why": "A longer path gives the melody more time to bloom while the pattern still feels connected."
+          "why": "When a part comes back, the longer tune still feels like one song."
         }
       },
       "notYet": {
@@ -351,7 +351,7 @@
       "mission1": "This is the rhythm the cove is tapping. Say it out loud with Choon first, one body sound for every box.",
       "half1": "Half 1: Chest, Clap, Snap, Clap, Chest, Clap, Snap, Clap",
       "half2": "Half 2: Chest, Clap, Snap, Clap, Chest, Clap, Snap, Clap-clap",
-      "mission2": "Both halves are the same until the very last box. There the single clap becomes two quick claps in the same amount of time, so the rhythm runs straight on into the next round. Musicians call that quick pair two sixteenth notes.",
+      "mission2": "Both halves are the same until the last box. There the single clap becomes two quick claps in the same amount of time, so the rhythm runs straight on into the next round. Musicians call that pair two sixteenth notes.",
       "mission3": "Open Phrase maker and give each body sound its own drum row. Tap the boxes so the drums play in that order, then save Half 1 as an action. Build Half 2 the same way.",
       "mission4": "Call both actions from under start, wrap them in a repeat block, and press Play. The cove should clap back.",
       "secrets": "Secret body beats",
@@ -433,20 +433,20 @@
       "help": {
         "divideCircle": {
           "title": "Share out the circle",
-          "text": "Instead of typing the angle into the right block, put a ÷ block into it with 360 on the left and the number of sides on the right. The blocks work the angle out for you. It works for any shape, so the only number you ever change is the number of sides.",
+          "text": "Instead of typing the angle into the right block, put a ÷ block into it with 360 on the left and the number of sides on the right. The blocks work out the angle for any shape, so you only change the number of sides.",
           "why": "Sharing one whole circle between equal sides is the same move as sharing one whole beat between equal notes."
         },
         "useBox": {
           "title": "Keep the sides in a box",
           "text": "Put a set block above the repeat, give the box any name you like, and put the number of sides in it. Then put a box block into the repeat count, and another on the right of a ÷ block under 360. Now one number decides the whole shape.",
-          "why": "A box is how a musician writes a part once and uses it in several places, so one change changes every copy."
+          "why": "The repeat and the turn read the same box, so one change keeps them in step and the shape always closes."
         },
         "colorShape": {
           "title": "Colour each shape",
           "text": "Put a set colour or set hue block at the top of a shape's stack, before it starts drawing, and give each shape its own colour."
         },
         "extraPolygon": {
-          "title": "Draw a sixth shape",
+          "title": "Draw another shape",
           "text": "Copy one start stack and change the repeat number and the turn together. Six sides turn by 60, eight by 45, and for seven you can round 360 ÷ 7 down to 51: close is close enough. The more sides you add, the nearer the shape creeps to a circle.",
           "why": "Splitting a whole into more and more equal parts is how note values work too, all the way down from a whole note."
         }
@@ -498,20 +498,20 @@
       "mission1": "The two rhythm maker blocks in the workspace already tap in 2 and in 3, so leave them as they are. Everything else is lying loose and has to be snapped together.",
       "item1": "Snap the avatar block under the start block, so there is a turtle on the stage to watch.",
       "item2": "Snap on every note do underneath it, in the same start stack. Both blocks have to sit in that stack or nothing will run.",
-      "item3": "Drag an action block out of the Action palette, leave its name as action, and put something inside that moves the turtle. The loose right and ÷ blocks are there for exactly that.",
+      "item3": "Drag an action block out of the Action palette, leave its name as action, and put something inside that moves the turtle. Use the loose right and ÷ blocks for this.",
       "mission2": "Press Play and listen for the moment when the 2-beat ripple and the 3-beat ripple meet again.",
       "secrets": "Hidden ripple tricks",
       "secrets1": "The lagoon has extra marks for explorers who make the rhythm visible in new ways.",
       "help": {
         "turnMotion": {
           "title": "Turn on every note",
-          "text": "Put a turn block inside your action and give it any angle you like. 360 ÷ 4 carries the turtle right round in four notes, while a smaller angle draws a slow spiral instead.",
+          "text": "Put a right block inside your action and give it any angle you like. 360 ÷ 4 carries the turtle right round in four notes, while a smaller angle draws a slow spiral instead.",
           "why": "When the turn closes at the same moment the rhythm repeats, you can see the length of the pattern instead of counting it."
         },
         "noteMotion": {
           "title": "Let note length steer",
-          "text": "Put a note value block into the number of your turn block, so a short note makes a small turn and a long one makes a big turn. Note value and notes played both work.",
-          "why": "Note length is the part of rhythm that is easiest to hear and hardest to see, so drawing it is worth doing once."
+          "text": "Put a note value block into the number of your right block, so a short note makes a small turn and a long one makes a big turn. Note value and notes played both work.",
+          "why": "Note length is easy to hear and hard to see. A drawing shows it."
         },
         "pitchVoice": {
           "title": "Give a ripple a voice",
@@ -521,7 +521,7 @@
         "extraRipple": {
           "title": "Add a third ripple",
           "text": "Copy a rhythm maker block and change its rhythm to anything that is not 2 or 3. Four, five, seven: each one meets the other two at a different moment.",
-          "why": "Rhythms meeting again after a long stretch is how a groove can feel both steady and surprising at the same time."
+          "why": "When rhythms take longer to meet again, a groove can feel steady and surprising at the same time."
         }
       },
       "notYet": {
@@ -597,11 +597,11 @@
         "ringDrum": {
           "title": "Give a turtle its drum",
           "text": "Open the turtle setup action and put a drum block in beside the on … do block, so the turtle makes a sound when its name is called. Give each turtle a different drum and the ring turns into a whole kit.",
-          "why": "Different drums round the circle are what turn a row of taps into a rhythm you can actually follow."
+          "why": "Different drums round the circle turn a row of taps into a rhythm you can follow."
         },
         "toggleTrick": {
           "title": "Flip between two drums",
-          "text": "Inside the change action, set a box to a sum that can only ever land on 0 or 1: 1 − the box, or the box + 1 mod 2. Either way the number flips every time the turtle is clicked, and it chooses which of two drums the turtle answers with.",
+          "text": "Make an action named change: it runs each time the turtle is clicked. Inside it, set a box to a sum that can only be 0 or 1: 1 − the box, or (the box + 1) mod 2. The number flips on every click, and it chooses which of two drums the turtle answers with.",
           "why": "Taking turns between two sounds on one player is how a drummer keeps a backbeat going without a second pair of hands."
         },
         "readBox": {
@@ -611,7 +611,7 @@
         },
         "turtleDance": {
           "title": "Make the turtles dance",
-          "text": "Add a turn block inside the turtle setup action so every turtle moves a little when its name is called. Any angle works, and 30 degrees is an easy first try.",
+          "text": "Add a right block inside the turtle setup action so every turtle moves a little when its name is called. Any angle works, and 30 degrees is an easy first try.",
           "why": "Players move on the beat before they play it, which is how a group stays together without counting out loud."
         }
       },
@@ -647,7 +647,7 @@
         },
         "ringDancer": {
           "label": "Ring Dancer",
-          "message": "Secret Treasure Coin found. The drum turtles do not only play now, they dance when their name is called."
+          "message": "Secret Treasure Coin found. The drum turtles now dance when their name is called."
         }
       }
     },
@@ -685,12 +685,12 @@
         "renameChunks": {
           "title": "Name your three phrases",
           "text": "Phrase maker names your saved phrases action, action1 and action2. Click a name and type whatever you want over it, and change the do blocks to match. A1, A2 and B keep the shape of the song readable, but Twinkle and Sparkle work just as well.",
-          "why": "Musicians label sections with letters for exactly this reason: the letters show the form at a glance."
+          "why": "Musicians label sections with letters too, because the letters show the form at a glance."
         },
         "changeOctave": {
           "title": "Send one star higher",
           "text": "Every pitch block carries a name and an octave, and this song uses 4 all the way through. Change one of them to another number: 5 sends that note up, 3 sends it down. Try it on the last note of a phrase and listen to where the phrase lands.",
-          "why": "The same note name in a different octave is the same star seen from further away: higher, but still that note."
+          "why": "A note keeps its name in every octave. It only sounds higher or lower."
         },
         "useTranspose": {
           "title": "Move the whole song",
@@ -698,8 +698,8 @@
         },
         "starDance": {
           "title": "Draw while it sings",
-          "text": "Put a turn block inside one of your phrase actions so the turtle moves on every phrase, then add a forward block under it. Any angle draws something, and each phrase leaves its own shape on the stage.",
-          "why": "Seeing the phrases drawn side by side shows that A1 and A2 are the same shape starting from different notes."
+          "text": "Put a right block inside one of your phrase actions, with a forward block under it, so the turtle moves each time that phrase plays. Give each phrase its own angle, and each one leaves its own shape on the stage.",
+          "why": "Drawing each phrase its own way lets you see the form: when a phrase comes back, so does its shape."
         },
         "harmonize": {
           "title": "Add a second voice",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Star Variation",
-          "message": "Hidden discovery: Star Variation. You moved the whole song to a new place, the way Mozart did with this very tune."
+          "message": "Hidden discovery: Star Variation. You moved the whole song to a new place. Mozart wrote twelve variations on this same tune."
         },
         "starDancer": {
           "label": "Star Dancer",

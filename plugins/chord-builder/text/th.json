@@ -177,7 +177,6 @@
     "makeChords": "สร้างบล็อกคอร์ด",
     "changeKey": "เปลี่ยนคีย์"
   },
-  "toolDescription": "ซ้อนโน้ตให้เป็นคอร์ด",
   "more": "คำสั่งอื่น ๆ",
   "status": "{key}: มีคอร์ด {placed} จาก {beats} จังหวะ",
   "playingStatus": "กำลังเล่นห้องที่ {bar} จังหวะที่ {beat}",

@@ -6,6 +6,7 @@ import type { BlockEditor } from './block-editor';
 import { useCloseOnPressOutside } from '../press-outside';
 import { EmptyState } from '../window/EmptyState';
 import { emptyTrash, restoreAll } from './trash';
+import type { TrashItem } from './trash';
 import { TrashEntry } from './trash-item';
 import { closeOnEscape } from './workspace-panels';
 
@@ -75,6 +76,9 @@ function RestoreAllButton(props: { editor: BlockEditor }) {
   );
 }
 
+// Two items can hold blocks with the same ids, deleted at different times.
+const itemKey = ({ top, deletedAt }: TrashItem) => `${top} ${deletedAt}`;
+
 function OpenTrash(props: { editor: BlockEditor }) {
   const { editor } = props;
   const panel = useRef<HTMLElement>(null);
@@ -97,7 +101,7 @@ function OpenTrash(props: { editor: BlockEditor }) {
       ) : (
         <ul className="rbs-trash-list">
           {items.map((item, index) => (
-            <TrashEntry key={item.top} editor={editor} item={item} isTabStop={index === 0} />
+            <TrashEntry key={itemKey(item)} editor={editor} item={item} isTabStop={index === 0} />
           ))}
         </ul>
       )}

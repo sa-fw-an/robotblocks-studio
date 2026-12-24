@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Dessiner pendant qu'elle chante",
           "text": "Mets un bloc pour tourner dans une de tes actions de phrase, pour que la tortue bouge à chaque phrase, puis ajoute un bloc « avancer » en dessous. N'importe quel angle dessine quelque chose, et chaque phrase laisse sa propre forme sur la scène.",
-          "why": "Voir les phrases dessinées côte à côte montre que A1 et A2 ont la même forme, mais commencent sur des notes différentes."
+          "why": "Voir les phrases dessinées côte à côte montre que A2 et B ont la même forme, mais commencent sur des notes différentes."
         },
         "harmonize": {
           "title": "Ajouter une deuxième voix",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Variation des étoiles",
-          "message": "Découverte cachée : Variation des étoiles. Tu as déplacé toute la chanson ailleurs, comme Mozart l'a fait avec cet air-là."
+          "message": "Découverte cachée : Variation des étoiles. Tu as déplacé toute la chanson ailleurs."
         },
         "starDancer": {
           "label": "Danseur des étoiles",

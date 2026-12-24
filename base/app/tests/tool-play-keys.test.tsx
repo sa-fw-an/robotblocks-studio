@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { useState } from 'react';
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import { ToolActions } from '@rbs/plugin-api';
+import { DialogBox, ToolActions } from '@rbs/plugin-api';
 import type { ToolDefinition } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { SEA_WITH_PIECES } from './sea-pieces';
@@ -59,4 +59,29 @@ test('a tool that hears keys has the focus as soon as its window opens', async (
   await openWhistle();
 
   expect(document.activeElement).toBe(screen.getByRole('region', { name: KEYS }));
+});
+
+const QUESTION = 'Sure?';
+
+function AskingView() {
+  return (
+    <>
+      <WhistleView />
+      <DialogBox role="dialog" title={QUESTION} confirm={{ words: 'OK', press: () => undefined }}>
+        {null}
+      </DialogBox>
+    </>
+  );
+}
+
+test('keys pressed in a dialog box do not reach the tool it opened from', async () => {
+  const asking = { ...WHISTLE, view: AskingView };
+  const { toolStore } = await showWindow({ contents: { ...SEA_WITH_PIECES, tools: [asking] } });
+  act(() => {
+    toolStore.open('sea.whistle', {});
+  });
+
+  fireEvent.keyDown(screen.getByRole('button', { name: 'OK' }), { key: 'Enter', altKey: true });
+
+  expect(screen.getByRole('button', { name: 'Play whistle' })).toBeTruthy();
 });

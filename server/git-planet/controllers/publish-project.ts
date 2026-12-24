@@ -20,7 +20,7 @@ async function writeThumbnail(repoName: string, thumbnail: unknown): Promise<boo
 }
 
 // Each field the caller sent changes its column; visible and updatedAt always change.
-function publishRow(repoName: string, body: unknown, hasThumbnail: boolean): void {
+function publishRow(repoName: string, body: unknown, hasNewPicture: boolean): void {
   const setClauses = ['visible = 1', 'updatedAt = ?'];
   const values: (string | number)[] = [new Date().toISOString()];
   const projectName = textField(body, 'projectName')?.trim();
@@ -38,7 +38,9 @@ function publishRow(repoName: string, body: unknown, hasThumbnail: boolean): voi
     setClauses.push('theme = ?');
     values.push(tags.map(String).join(','));
   }
-  if (hasThumbnail) setClauses.push('hasThumbnail = 1');
+  if (hasNewPicture) setClauses.push('hasThumbnail = 1');
+  // The file stays in the repo's history, but is not shown any more.
+  if (fieldOf(body, 'thumbnail') === null) setClauses.push('hasThumbnail = 0');
   getDb()
     .prepare(`UPDATE projects SET ${setClauses.join(', ')} WHERE repoName = ?`)
     .run(...values, repoName);

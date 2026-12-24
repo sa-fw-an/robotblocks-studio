@@ -177,7 +177,6 @@
     "makeChords": "Mee ngọngọ ụdọ",
     "changeKey": "Gbanwee ntughe"
   },
-  "toolDescription": "Kpokọta ndetu ka ha ghọọ ụdọ",
   "more": "Edinam ndị ọzọ",
   "status": "{key}: iti {placed} n'ime {beats} jidere ụdọ",
   "playingStatus": "Ana m egwu ogwe {bar}, iti {beat}",

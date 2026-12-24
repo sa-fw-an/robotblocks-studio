@@ -49,10 +49,11 @@ async function buildProgram(page: Page): Promise<void> {
   await openPalettes(page);
   await choosePalette(page, 'Graphics');
   const start = await bodyOf(workspaceBlocks(page).first());
-  const forward = paletteBlock(page, 'forward 100');
-  const grab = await bodyOf(forward);
+  // Held at the drawn block, not its indented row, so the block's corner lands where the start block's is.
+  const grab = await bodyOf(paletteBlock(page, 'forward 100').locator('.rbs-palette-frame'));
   await touchDrag(touches, grab, { x: start.x + INTO_MOUTH.x, y: start.y + INTO_MOUTH.y });
   await expect(workspaceBlocks(page)).toHaveCount(2);
+  await expect(forwardBlock(page)).toHaveAttribute('aria-level', '2');
 }
 
 // "Pickers open as bottom sheets".
@@ -157,7 +158,7 @@ for (const phone of PHONES) {
       await editStepsInSheet(page);
 
       await page.getByRole('button', { name: 'Play', exact: true }).tap();
-      await showView(page, 'Stage');
+      await expect(bottomBar(page).getByRole('tab', { selected: true })).toHaveText('Stage');
       await expect(page.getByRole('region', { name: 'Stage' })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
       expect(await sidewaysOverflow(page)).toBe(0);

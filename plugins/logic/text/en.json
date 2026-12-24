@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' can't be used as a variable name. Please choose another.",
-    "noVariable": "There's no variable called '{name}'.",
+    "noVariable": "There's no variable called '{name}'. Set it first, or check the name.",
     "variableNotNumber": "The variable '{name}' needs to hold a number to change it.",
-    "noAction": "There's no action called '{name}'.",
-    "twoActions": "There are two actions called '{name}'.",
-    "noReturnValue": "The action '{name}' didn't give back a value.",
+    "noAction": "There's no action called '{name}'. Check the name, or make an action block with it.",
+    "twoActions": "There are two actions called '{name}'. Rename one of them.",
+    "noReturnValue": "The action '{name}' didn't give back a value. Add a return block to it.",
     "notInAction": "This only works inside an action.",
     "notInSwitch": "This only works inside a switch.",
-    "noInput": "This action wasn't given an input number {number}.",
+    "noInput": "This action wasn't given input {number}. Add it to the do or calc block that runs the action.",
     "divideByZero": "You can't divide by zero.",
-    "noAnswer": "There's no answer for that.",
+    "noAnswer": "This has no answer, or one too big to show. Try other numbers.",
     "negativeSquareRoot": "You can't take the square root of {value}, because it is less than zero.",
     "notFromMinusOneToOne": "This needs a number from −1 to 1, but it is {value}.",
     "emptyRange": "From low and from high need to be different numbers.",
@@ -425,7 +425,7 @@
   "text": {
     "label": "text",
     "slots": { "value": "text" },
-    "help": "The words themselves.",
+    "help": "Words to plug into another block, like print.",
     "searchWords": "word, string, letters"
   },
   "wait": {

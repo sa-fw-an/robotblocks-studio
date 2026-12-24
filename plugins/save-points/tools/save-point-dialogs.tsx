@@ -3,6 +3,9 @@ import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 
+// Plenty for a name; a longer one would push the other save points out of sight.
+const MOST_NAME_CHARS = 100;
+
 type NameDialogProps = {
   api: PluginApi;
   title: string;
@@ -31,6 +34,7 @@ export function NameDialog({ api, title, name, done, cancel }: NameDialogProps):
       <input
         id={inputId}
         value={typed}
+        maxLength={MOST_NAME_CHARS}
         onChange={(event) => {
           setTyped(event.target.value);
         }}

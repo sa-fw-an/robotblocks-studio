@@ -115,15 +115,15 @@
     "notOpen": "Aka proyecto jist'aram pachanakap waqaychañataki.",
     "waitingNote": "Akan waqaychat {count} mayachañ suyapxi. {room} juk'ampiw suyapxaspa.",
     "share": "Planetan apakipaña…",
-    "hide": "Planetat imantaña",
-    "hideNote": "Imantatäkchisa, enlaceniñanakax jist'arapkaspawa.",
+    "hide": "Planetat apsuña…",
     "branch": "Mä rama luraña…",
     "duplicate": "Pä kutiyaña",
     "offer": "Mayjt'awinakaj churaña…",
     "download": "Apaqaña",
+    "blocks": "Bloquenaka: {count}",
     "pictureAlt": "“{message}” ukan escenariopa",
     "edit": "Qhanañchawinak mayjtayaña…",
-    "delete": "Planetat chhaqtayaña…"
+    "delete": "Wiñayatak chhaqtayaña…"
   },
   "offers": {
     "title": "Jumar churat mayjt'awinaka",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Proyectoj arkaña",
-    "intro": "Planetax akax nayrïri pachjam waqaychi. Apakipañkamax imantatäskiwa, ukampis enlaceniñanakax jist'arapkaspawa. Qhipat juk'amp pachanak waqaycham, kuna pachaparus kutt'am, ukat wakichtatäxtaxa ukhax apakipam.",
+    "intro": "Planetax akax nayrïri pachjam waqaychi. Apakipañkamax jumakiw uñjasma. Qhipat juk'amp pachanak waqaycham, kuna pachaparus kutt'am, ukat wakichtatäxtaxa ukhax apakipam.",
     "name": "Suti",
     "description": "Kunasa?",
     "keyNote": "Cuentamankiwa, ukat kawkïr aparatotsa mayjtʼayasma.",
@@ -145,10 +145,11 @@
   "shareDialog": {
     "title": "Planetan apakipaña",
     "intro": "Planetan taqiniw jikxatapxaspa, jist'arapxaspa ukat machaqar lurapxaspa.",
+    "unsaved": "Yaqhanakax qhipa waqaychat pacham katuqapxani, uka qhipat mayjt’awinakamax janiw sarkaniti.",
     "name": "Sutipa",
     "description": "Qhanañchawi",
     "tags": "Chimpunaka",
-    "newTag": "Yaqha chimpu",
+    "newTag": "Machaq chimpu",
     "addTag": "Yapxataña",
     "tagsNote": "{count} chimpunakakama.",
     "confirm": "Chikt'aña",
@@ -161,9 +162,9 @@
   },
   "picture": {
     "making": "Escenarion mä jamuqap luraski…",
-    "made": "Proyecto tukuyanx escenariox kuns uñacht'ayi.",
-    "alt": "Proyecto tukuyan escenario",
-    "none": "Jan jamuqampiw sari."
+    "made": "Escenariox kuns uñacht'ayi.",
+    "alt": "Escenario",
+    "none": "Jamuqa lantixa bloquenakapaw uñsti."
   },
   "momentDialog": {
     "title": "Aka pacha waqaychaña",
@@ -196,6 +197,12 @@
   "removeProjectDialog": {
     "title": "¿Aka proyecto apsuñati?",
     "body": "“{message}” janiw Planeta ukar sarkiti. Aka navegador ukan suyki uka imatanakapas apsutarakiniwa, janiw kuttʼankaniti. Jistʼarat proyectoxa ukhamakiwa qhiparani.",
+    "confirm": "Apsuña",
+    "cancel": "Ukhamakiw"
+  },
+  "hideDialog": {
+    "title": "Planetat apsuña?",
+    "body": "Apsutäxani ukhaxa, janiw khitis jist'arkaspati, enlacempis janiwa.",
     "confirm": "Apsuña",
     "cancel": "Ukhamakiw"
   },
@@ -248,13 +255,14 @@
   "done": {
     "working": "Irnaqaski…",
     "opened": "Jist'aratawa.",
+    "offerOpened": "Mayjt’awinakapax jist’aratawa. Imañatakix aka pacha waqaychaña.",
     "notOpened": "Janiw kunas jist'aratäkiti.",
     "remixOpened": "Machaqar luratamax jist'aratawa ukat arkatawa. Khitis nayrïr luratayna uk qhanañchi.",
     "remixKept": "Machaqar luratamax Proyectonakajan utji.",
     "tracked": "Arkañax qalltawayi. Waqaychkta uka sapa pachax waqaychatawa.",
     "trackWaiting": "Internetat anqäxanktawa. Internetar kutt'ankasin arkañax qalltani.",
     "shared": "Planetan apakipatawa.",
-    "hidden": "Imantatawa. Enlaceniñanakax wali jist'arapkaspawa.",
+    "hidden": "Planetat apsutawa. Jichhax jumakiw jist'arasma.",
     "reported": "Yatiyatawa. Yuspagara.",
     "downloaded": "Apaqatawa.",
     "momentSaved": "Pachax waqaychatawa. Pachan sarañankiwa.",
@@ -275,6 +283,8 @@
     "deleted": "Planetat chhaqtayatawa."
   },
   "problems": {
+    "notShared": "Aka proyectox janiw Planetan apakipatäkiti, ukat luririparukiw jist'arasi.",
+    "otherOpen": "Yaqha proyecto jichhax jist’arata, ukat janiw kuns mayjt’ayktanti.",
     "off": "Aka servidorax jan Planetampiw irnaqaski.",
     "noAnswer": "Planetax janiw jaysiti. Mä juk'a pachat wasitat yant'am.",
     "tooMany": "Walja mayakiw. Mä juk'a suyam, ukat wasitat yant'am.",

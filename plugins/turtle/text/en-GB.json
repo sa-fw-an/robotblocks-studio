@@ -164,7 +164,7 @@
     "slots": {
       "grey": "grey"
     },
-    "help": "Changes how bright the pen colour is: 0 is grey, 100 is full colour."
+    "help": "Changes how strong the pen colour is: 0 is grey, 100 is full colour."
   },
   "set-translucency": {
     "label": "set translucency",

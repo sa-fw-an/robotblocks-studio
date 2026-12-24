@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import { statusOf } from '../lib/http-error.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
+import { getDb } from '../lib/db.ts';
 import { textField } from '../lib/request-fields.ts';
 import { sendRead } from '../lib/send-read.ts';
 
@@ -16,8 +17,15 @@ function sendImage(req: Request, res: Response, image: Buffer, etag: string): vo
   // Every picture was checked to be a PNG when it was kept.
   res.setHeader('Content-Type', 'image/png');
   res.setHeader('ETag', etag);
-  res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+  // Kept for a short while only, and by no proxy, since the project may be hidden at any time.
+  res.setHeader('Cache-Control', 'private, max-age=300');
   sendRead(res, image);
+}
+
+// Its owner may have shared it again with nothing drawn, which leaves an old picture in the repo.
+function isPictureOff(repoName: string): boolean {
+  const row = getDb().prepare('SELECT hasThumbnail FROM projects WHERE repoName = ?').get(repoName);
+  return row?.hasThumbnail === 0;
 }
 
 /** GET /thumbnail/:repoName: the project's thumbnail.png from its repo. */
@@ -25,6 +33,10 @@ export async function handleGetThumbnail(req: Request, res: Response): Promise<v
   const repoName = textField(req.params, 'repoName');
   if (!repoName) {
     res.status(400).json({ message: 'Invalid repoName' });
+    return;
+  }
+  if (isPictureOff(repoName)) {
+    res.status(404).json({ message: 'Thumbnail not found' });
     return;
   }
   try {

@@ -115,15 +115,15 @@
     "notOpen": "Apri questo progetto per salvare i suoi momenti.",
     "waitingNote": "Momenti salvati qui che aspettano di sincronizzarsi: {count}. Ne possono aspettare ancora {room}.",
     "share": "Condividi sul Pianeta…",
-    "hide": "Nascondi dal Pianeta",
-    "hideNote": "Anche se nascosto, chi ha il link può aprirlo.",
+    "hide": "Togli dal Pianeta…",
     "branch": "Crea un ramo…",
     "duplicate": "Duplica",
     "offer": "Proponi le mie modifiche…",
     "download": "Scarica",
+    "blocks": "Blocchi: {count}",
     "pictureAlt": "Il palco a “{message}”",
     "edit": "Modifica dettagli…",
-    "delete": "Elimina dal Pianeta…"
+    "delete": "Elimina per sempre…"
   },
   "offers": {
     "title": "Modifiche proposte a te",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Segui il mio progetto",
-    "intro": "Il Pianeta tiene questo come primo momento. Resta nascosto finché non lo condividi, ma chi ha il link può aprirlo. Salva altri momenti più tardi, torna a uno qualsiasi e condividilo quando sei pronto.",
+    "intro": "Il Pianeta tiene questo come primo momento. Solo tu puoi vederlo finché non lo condividi. Salva altri momenti più tardi, torna a uno qualsiasi e condividilo quando sei pronto.",
     "name": "Nome",
     "description": "Che cos'è?",
     "keyNote": "Appartiene al tuo account, quindi puoi cambiarlo da ogni dispositivo.",
@@ -145,10 +145,11 @@
   "shareDialog": {
     "title": "Condividi sul Pianeta",
     "intro": "Tutti sul Pianeta possono trovarlo, aprirlo e remixarlo.",
+    "unsaved": "Gli altri ricevono il tuo ultimo momento salvato, senza le modifiche fatte dopo.",
     "name": "Titolo",
     "description": "Descrizione",
     "tags": "Etichette",
-    "newTag": "Un'altra etichetta",
+    "newTag": "Nuova etichetta",
     "addTag": "Aggiungi",
     "tagsNote": "Etichette al massimo: {count}.",
     "confirm": "Condividi",
@@ -161,9 +162,9 @@
   },
   "picture": {
     "making": "Sto facendo un'immagine del palco…",
-    "made": "Quello che mostra il palco alla fine del progetto.",
-    "alt": "Il palco alla fine del progetto",
-    "none": "Va senza immagine."
+    "made": "Quello che mostra il palco.",
+    "alt": "Il palco",
+    "none": "Al posto di un'immagine si vedono i suoi blocchi."
   },
   "momentDialog": {
     "title": "Salva questo momento",
@@ -197,6 +198,12 @@
     "title": "Rimuovere questo progetto?",
     "body": "“{message}” non è ancora arrivato sul Pianeta. Si rimuovono anche tutti i suoi momenti in attesa in questo browser, e non possono tornare. Il progetto aperto resta com'è.",
     "confirm": "Rimuovi",
+    "cancel": "Tienilo"
+  },
+  "hideDialog": {
+    "title": "Togli dal Pianeta?",
+    "body": "Una volta tolto, nessuno tranne te può aprirlo, nemmeno con il link.",
+    "confirm": "Togli",
     "cancel": "Tienilo"
   },
   "deleteProjectDialog": {
@@ -248,13 +255,14 @@
   "done": {
     "working": "Ci sto lavorando…",
     "opened": "Aperto.",
+    "offerOpened": "Le modifiche sono aperte. Salva questo momento per tenerle.",
     "notOpened": "Non è stato aperto niente.",
     "remixOpened": "Il tuo remix è aperto e seguito. Dice chi ha fatto il primo.",
     "remixKept": "Il tuo remix è in I miei progetti.",
     "tracked": "Ora lo segui. Ogni momento che salvi viene tenuto.",
     "trackWaiting": "Sei offline. Inizierà a essere seguito quando tornerai online.",
     "shared": "Condiviso sul Pianeta.",
-    "hidden": "Nascosto. Chi ha il link può ancora aprirlo.",
+    "hidden": "Tolto dal Pianeta. Ora solo tu puoi aprirlo.",
     "reported": "Segnalato. Grazie.",
     "downloaded": "Scaricato.",
     "momentSaved": "Momento salvato. Lo trovi in Viaggio nel tempo.",
@@ -275,6 +283,8 @@
     "deleted": "Eliminato dal Pianeta."
   },
   "problems": {
+    "notShared": "Questo progetto non è condiviso sul Pianeta, quindi può aprirlo solo chi l'ha fatto.",
+    "otherOpen": "Ora è aperto un altro progetto, quindi non è cambiato nulla.",
     "off": "Questo server funziona senza il Pianeta.",
     "noAnswer": "Il Pianeta non risponde. Riprova tra un momento.",
     "tooMany": "Troppe richieste insieme. Aspetta un po', poi riprova.",
