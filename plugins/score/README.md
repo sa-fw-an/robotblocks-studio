@@ -43,6 +43,9 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   signature both: G♯ major is A♭ major with four flats, D♭ minor is C♯ minor (`key-signature.ts`).
 - A key, meter or tempo change later on is written just before the next note, and only when it
   changes something. A meter change starts a new bar, even when the bar before it is not full.
+  A meter no sheet music can show, like 7 beats of 1/997, is left out (`canWriteMeter`).
+- A note is written for at most 1000 whole notes, and a part for about 20,000 bars, so a slip like
+  a note of 100000 can't fill the computer's memory.
 - A pickup is the stack's first `music.pickup` block's typed length. It makes the first bar
   short: LilyPond writes `\partial`, MusicXML marks bar 0 implicit, and ABC just writes the short
   bar. A pickup as long as a bar is ignored.
