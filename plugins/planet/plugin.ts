@@ -10,5 +10,6 @@ export default {
   needs: ['server-check'],
   optionalNeeds: ['stage', 'save-points'],
   serverFeature: 'planet',
+  linkNames: ['id', 'repo'],
   group: 'tools',
 } satisfies PluginInfo;
