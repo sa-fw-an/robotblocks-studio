@@ -31,7 +31,7 @@ export type RunSource = {
   playProgram: (program: ProgramApi, options?: PlayProjectOptions) => Promise<boolean>;
   /** Step starts a run when stopped, so it picks a seed as Play does. */
   step: () => Promise<void>;
-  /** Runs one stack, as a tap on it does. When stopped it starts a run, so it picks a seed as Play does. */
+  /** Runs one stack, as a tap on it does. When stopped it starts a run, so it picks a seed as Play does. A loose value block runs nothing. */
   runStack: (top: BlockId) => Promise<void>;
   /** Stops the run, then keeps Play, Step and taps from starting one until `work` is done, as an export needs. */
   whileExporting: <Result>(work: () => Promise<Result>) => Promise<Result>;
@@ -69,6 +69,13 @@ function hasPlayStack(parts: RunParts, project: Project): boolean {
     const top = project.blocks[stack.top];
     return top !== undefined && startsOnPlay(parts.findBlock(top.name));
   });
+}
+
+// A value block on its own has no slot to give its value to, so a tap on it is not a run.
+function isLooseValue(parts: RunParts, top: BlockId): boolean {
+  const block = parts.readProject().blocks[top];
+  const shape = block === undefined ? undefined : parts.findBlock(block.name)?.shape;
+  return shape === 'value' || shape === 'yes-no';
 }
 
 function hasKeyReadingBlock(parts: RunParts): boolean {
@@ -154,7 +161,8 @@ export function connectRun(parts: RunParts): RunSource {
       if (exports.isFree()) await parts.engine.step(seedForJoining());
     },
     async runStack(top) {
-      if (exports.isFree()) await parts.engine.clickStack(top, seedForJoining());
+      if (!exports.isFree() || isLooseValue(parts, top)) return;
+      await parts.engine.clickStack(top, seedForJoining());
     },
     whileExporting: exports.whileExporting,
     isReadingKeys: () => view.status === 'running' && hasKeyReadingBlock(parts),
