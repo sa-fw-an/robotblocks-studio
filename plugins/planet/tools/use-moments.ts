@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import type { Project } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
 import { listDrafts } from '../draft-sync';
 import { changeMine, isWaiting, RECENT_VERSIONS } from '../planet-memory';
@@ -38,22 +37,11 @@ async function loadVersions(planet: Planet, target: MyProject) {
   return { versions: answer.value, isKeptHere: false };
 }
 
-// Undo after Go back puts the project back where it was, so "You are here" goes back with it.
-function noteIfUndone({ state }: Planet, target: MyProject, open: Project): void {
-  const before = state.beforeGoingBack;
-  if (before?.project.id !== open.id || !isSameWork(before.project, open)) return;
-  state.beforeGoingBack = undefined;
-  state.remember((memory) =>
-    changeMine(memory, target.repoName, (mine) => ({ ...mine, here: before.here })),
-  );
-}
-
 // After a reload nobody knows whether the open project has changed since its moment, so the two are compared.
 async function noteIfUnchanged(planet: Planet, target: MyProject, moments: Moment[]) {
   const { api, state, parts } = planet;
   const open = api.program.read();
   if (target.project !== open.id || !state.hasUnsavedChanges(open)) return;
-  noteIfUndone(planet, target, open);
   const here = findHere(target.here, moments);
   if (here === null) return;
   const save = await saveOf(parts, target, here);

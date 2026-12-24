@@ -1,6 +1,9 @@
 import { isPlainObject } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
 import { loadMemory, storeMemory, watchOtherTabs } from './memory-storage';
+import { followUndo } from './follow-undo';
+import { makeMomentPlaces } from './moment-places';
+import type { MomentPlaces } from './moment-places';
 import { openDraftStorage } from './offline-drafts';
 import type { DraftStorage } from './offline-drafts';
 import { followPlanetAddress, takeHomesEntry } from './planet-address';
@@ -51,8 +54,8 @@ export type PlanetState = {
   momentLooks: Map<string, Promise<MomentLook | null>>;
   /** The projects read to draw their blocks. */
   sharedBlocks: SharedBlocks;
-  /** The project just before the last Go back, and the moment it was at, so Undo is noticed. */
-  beforeGoingBack: { project: Project; here: string | null } | undefined;
+  /** The moments the open project has been at, so "You are here" follows Undo and Redo. */
+  places: MomentPlaces;
   /** The version each draft sent from this page became, or null when the server did not say. */
   sentDrafts: Map<string, string | null>;
   /** The drafts kept offline, opened the first time they are needed. */
@@ -186,7 +189,7 @@ function makePlanetState(): PlanetState {
     pictures: new Map(),
     momentLooks: new Map(),
     sharedBlocks: makeSharedBlocks(),
-    beforeGoingBack: undefined,
+    places: makeMomentPlaces(),
     sentDrafts: new Map(),
     openDrafts: makeDraftOpener(),
   };
@@ -220,6 +223,7 @@ export function startPlanetState(api: PluginApi): void {
     stopTabs();
   });
   untrackWhenReplaced(api, planet);
+  followUndo(api, planet);
 }
 
 /** Stops following the page's address and the other tabs as the plugin stops. */
