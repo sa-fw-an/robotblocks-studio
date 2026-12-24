@@ -177,7 +177,6 @@
     "makeChords": "Tinkuq kunka bloquenak luraña",
     "changeKey": "Tonalidad mayjt'ayaña"
   },
-  "toolDescription": "Kunkanak tinkuq kunkanakar tamachaña",
   "more": "Juk'amp lurawinaka",
   "status": "{key}: {beats} p'ullpuqiyat {placed} mä tinkuq kunka katuki",
   "playingStatus": "Compás {bar}, p'ullpuqiy {beat} waqaski",

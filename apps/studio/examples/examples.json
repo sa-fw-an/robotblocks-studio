@@ -73,7 +73,7 @@
   },
   {
     "file": "bartok-fib-color.json",
-    "title": "Bartok fib color",
+    "title": "Bartok Fibonacci color",
     "group": "drawing",
     "unsupported": []
   },
@@ -97,19 +97,19 @@
   },
   {
     "file": "crabcanon.json",
-    "title": "Crabcanon",
+    "title": "Crab canon",
     "group": "songs",
     "unsupported": []
   },
   {
     "file": "crabcanon-plot.json",
-    "title": "Crabcanon plot",
+    "title": "Crab canon plot",
     "group": "songs",
     "unsupported": []
   },
   {
     "file": "crosswordpuzzle.json",
-    "title": "CrosswordPuzzle",
+    "title": "Crossword puzzle",
     "group": "games",
     "unsupported": []
   },
@@ -213,7 +213,7 @@
   },
   {
     "file": "galton-box-with-retorgrade.json",
-    "title": "Galton box with retorgrade",
+    "title": "Galton box with retrograde",
     "group": "games",
     "unsupported": []
   },
@@ -243,7 +243,7 @@
   },
   {
     "file": "harry-potter.json",
-    "title": "Harry potter",
+    "title": "Harry Potter",
     "group": "songs",
     "unsupported": []
   },
@@ -299,7 +299,7 @@
   },
   {
     "file": "interactive-fj.json",
-    "title": "Interactive fj",
+    "title": "Interactive Frere Jacques",
     "group": "songs",
     "unsupported": []
   },
@@ -475,7 +475,7 @@
   },
   {
     "file": "rainbowconnection.json",
-    "title": "RainbowConnection",
+    "title": "Rainbow Connection",
     "group": "songs",
     "unsupported": []
   },
@@ -518,7 +518,7 @@
   },
   {
     "file": "row-row-row-your-boat-6-8-meter.json",
-    "title": "Row row row your boat 6 8 meter",
+    "title": "Row row row your boat in 6/8",
     "group": "songs",
     "unsupported": []
   },
@@ -758,7 +758,7 @@
   },
   {
     "file": "turtle-flashingspirals.json",
-    "title": "Turtle FlashingSpirals",
+    "title": "Turtle Flashing spirals",
     "group": "drawing",
     "unsupported": []
   },
@@ -800,7 +800,7 @@
   },
   {
     "file": "turtle-graphics-cynthia-arcs.json",
-    "title": "Turtle Graphics cynthia arcs",
+    "title": "Turtle Graphics Cynthia arcs",
     "group": "drawing",
     "unsupported": []
   },
@@ -938,7 +938,7 @@
   },
   {
     "file": "turtle-graphics-s-curve.json",
-    "title": "Turtle Graphics s curve",
+    "title": "Turtle Graphics S curve",
     "group": "drawing",
     "unsupported": []
   },
@@ -998,7 +998,7 @@
   },
   {
     "file": "turtle-munsellchart.json",
-    "title": "Turtle MunsellChart",
+    "title": "Turtle Munsell chart",
     "group": "drawing",
     "unsupported": []
   },

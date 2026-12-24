@@ -69,7 +69,7 @@ test('offline, a saved moment waits in Time travel until the browser is back onl
   });
   fireEvent.click(screen.getByRole('button', { name: 'Save moment' }));
 
-  expect(await within(travelPanel()).findByText('Waits to sync')).toBeTruthy();
+  expect(await within(travelPanel()).findByText('Waits to go online')).toBeTruthy();
   expect(within(travelPanel()).getByText('On the bus')).toBeTruthy();
 });
 

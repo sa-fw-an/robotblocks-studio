@@ -9,7 +9,7 @@
     "notAHeap": "This isn't a heap. A heap is a list in brackets, like [1, 2, 3].",
     "notADictionary": "This isn't a dictionary. A dictionary is in curly brackets, like {\"key\": 0}.",
     "reservedName": "'{key}' can't be used as a name here. Please choose another.",
-    "missingFile": "Choose a data file added to the project. If it is chosen, this browser doesn't have it: add it again.",
+    "missingFile": "Choose a data file added to the project. If you already chose one, this browser doesn't have it: add it again.",
     "otherSite": "Only addresses on this app's site or its server can be used. Try an address like /heap.json.",
     "pageUnread": "Couldn't load the heap from this address. Check that the page is there and answers.",
     "pageUnsent": "Couldn't send the heap to this address. Check that the page is there and answers."
@@ -22,7 +22,7 @@
   },
   "pop": {
     "label": "pop",
-    "help": "Takes the value on top of the heap off, and gives it back. An empty heap gives 0.",
+    "help": "Takes the top value off the heap and gives it back. An empty heap gives 0.",
     "searchWords": "list, take, stack, remove"
   },
   "index": {

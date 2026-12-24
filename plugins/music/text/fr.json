@@ -757,7 +757,6 @@
       "pitch": "hauteur",
       "style": "style"
     },
-    "help": "Renverse chaque hauteur à l'intérieur autour de cette hauteur, comme dans un miroir. Pair la renverse autour d'elle, impair autour du demi-ton au-dessus, scalaire par pas de la gamme.",
     "options": {
       "even": "pair",
       "odd": "impair",

@@ -55,7 +55,7 @@
     "stackRatio": "كدّس نسبة في نظام الضبط المخصص",
     "newTemperament": "إنشاء نظام ضبط جديد",
     "renameTemperament": "إعادة تسمية نظام ضبط",
-    "applyPreview": "تطبيق التغييرات التي سُمعت أولًا"
+    "applyPreview": "تطبيق التغييرات على نظام ضبط"
   },
   "saveScala": "احفظ كملف ‎.scl",
   "equalDivision": "أقسام متساوية",
@@ -63,7 +63,7 @@
   "toStep": "إلى الخطوة",
   "divisions": "الأقسام",
   "divide": "قسّم",
-  "octaveSpace": "مساحة الأوكتاف",
+  "octaveSpace": "نسبة الأوكتاف",
   "changeOctave": "غيّر الأوكتاف",
   "scalaProblems": {
     "empty": "ملف ‎.scl هذا فارغ: ليس فيه وصف ولا عدد للطبقات.",

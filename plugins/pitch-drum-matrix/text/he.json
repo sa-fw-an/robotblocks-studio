@@ -45,7 +45,6 @@
     "dog": "כלב",
     "duck": "ברווז"
   },
-  "toolDescription": "ערבב תווים ותופים ברשת אחת",
   "more": "עוד פעולות",
   "emptyStatus": "לחץ על משבצת כדי לתת תוף לצליל",
   "pairStatus": "{pitch} מנגן {drum}",

@@ -119,7 +119,7 @@ test('Ask is off, and says why, when the server goes away', async ({ page }) => 
 
   await loseServer(page);
 
-  await expect(ask.getByRole('status')).toHaveText(/The server does not answer/);
+  await expect(ask.getByRole('status')).toHaveText(/The server isn't answering/);
   await ask.getByRole('textbox', { name: DEBUG_BOX }).fill('Why?');
   await expect(ask.getByRole('button', { name: 'Send' })).toBeDisabled();
   await expect(ask.getByRole('button', { name: 'What can I make here?' })).toBeDisabled();

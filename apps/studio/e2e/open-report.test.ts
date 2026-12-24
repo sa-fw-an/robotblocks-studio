@@ -22,7 +22,7 @@ const PROJECT_WITH_PROBLEMS = {
 };
 
 const NOT_IN_APP_LINE =
-  "1 block isn't available in this app, so it shows as a grey block and a stack stops when it gets to it.";
+  "1 block isn't available in this app. It shows as a grey block, and a stack stops when it gets to it.";
 
 test('a project opened with problems says so kindly in a dialog, once, and closes by keyboard', async ({
   page,

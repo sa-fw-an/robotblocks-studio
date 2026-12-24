@@ -45,14 +45,14 @@
       "rhythm": "Rythme",
       "pitch": "Hauteur",
       "tone": "Ton",
-      "mouse": "Souris",
+      "mouse": "Graphismes",
       "pen": "Crayon",
       "number": "Nombre",
       "flow": "Flux",
       "action": "Action",
       "sensors": "Capteurs",
       "media": "Médias",
-      "mice": "Plusieurs souris"
+      "mice": "Ensemble"
     }
   }
 }

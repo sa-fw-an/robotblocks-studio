@@ -74,7 +74,7 @@ for (const phone of PHONES.slice(0, 1)) {
       await openApp(page);
       await openTestProject(page, 'far-failure.json');
       await showView(page, 'Tools');
-      await page.getByRole('button', { name: 'Play' }).tap();
+      await page.getByRole('button', { name: 'Play', exact: true }).tap();
       // On a phone the status items sit in the Tools tab, above the tools list.
       const panels = page.getByRole('complementary', { name: 'Tools', exact: true });
       await expect(panels).toContainText('Problem in case');

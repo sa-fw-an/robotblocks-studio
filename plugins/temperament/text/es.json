@@ -55,7 +55,7 @@
     "stackRatio": "Apilar una razón en el temperamento personalizado",
     "newTemperament": "Crear un temperamento nuevo",
     "renameTemperament": "Renombrar un temperamento",
-    "applyPreview": "Aplicar los cambios escuchados antes"
+    "applyPreview": "Aplicar cambios a un temperamento"
   },
   "saveScala": "Guardar como archivo .scl",
   "equalDivision": "Divisiones iguales",
@@ -63,7 +63,7 @@
   "toStep": "al paso",
   "divisions": "Divisiones",
   "divide": "Dividir",
-  "octaveSpace": "Espacio de octava",
+  "octaveSpace": "Razón de la octava",
   "changeOctave": "Cambiar octava",
   "scalaProblems": {
     "empty": "Ese archivo .scl está vacío: no tiene descripción ni número de alturas.",

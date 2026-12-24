@@ -446,7 +446,7 @@
           "text": "Bir şeklin yığınının en üstüne, çizmeye başlamadan önce bir renk ayarla ya da renk tonu ayarla bloğu koy ve her şekle kendi rengini ver."
         },
         "extraPolygon": {
-          "title": "Altıncı bir şekil çiz",
+          "title": "Başka bir şekil çiz",
           "text": "Bir başlangıç yığınını kopyala, tekrar sayısını ve dönüşü birlikte değiştir. Altı kenar 60, sekiz kenar 45 döner. Yedi için 360 ÷ 7'yi 51'e yuvarlayabilirsin: yaklaşık olması yeter. Ne kadar çok kenar eklersen şekil o kadar daireye benzer.",
           "why": "Bir bütünü giderek daha çok eşit parçaya bölmek, nota değerlerinin de işleyişidir, tam notadan aşağıya kadar."
         }
@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Şarkı söylerken çiz",
           "text": "Cümle eylemlerinden birinin içine bir dönme bloğu koy ki kaplumbağa her cümlede hareket etsin, sonra altına bir ileri bloğu ekle. Her açı bir şey çizer ve her cümle sahnede kendi şeklini bırakır.",
-          "why": "Cümlelerin yan yana çizildiğini görmek, A1 ile A2'nin farklı notalardan başlayan aynı şekil olduğunu gösterir."
+          "why": "Cümlelerin yan yana çizildiğini görmek, A2 ile B'nin farklı notalardan başlayan aynı şekil olduğunu gösterir."
         },
         "harmonize": {
           "title": "İkinci bir ses ekle",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Yıldız Çeşitlemesi",
-          "message": "Gizli keşif: Yıldız Çeşitlemesi. Bütün şarkıyı yeni bir yere taşıdın, tıpkı Mozart'ın bu ezgiyle yaptığı gibi."
+          "message": "Gizli keşif: Yıldız Çeşitlemesi. Bütün şarkıyı yeni bir yere taşıdın."
         },
         "starDancer": {
           "label": "Yıldız Dansçısı",

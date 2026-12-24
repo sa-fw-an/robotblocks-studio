@@ -137,7 +137,7 @@ test('the status line says how many stairs there are and what a click adds', asy
   clickStair('sol 3');
 
   expect(screen.getByRole('status').textContent).toBe(
-    'Stairs: 2. Click a stair to add one 3/2 higher.',
+    'Stairs: 2. Click a stair to add one at 3/2 times its frequency.',
   );
 });
 

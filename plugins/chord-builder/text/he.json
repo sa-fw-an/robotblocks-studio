@@ -177,7 +177,6 @@
     "makeChords": "יצירת בלוקי אקורדים",
     "changeKey": "שינוי הסולם"
   },
-  "toolDescription": "ערום תווים לאקורדים",
   "more": "עוד פעולות",
   "status": "{key}: ב-{placed} מתוך {beats} פעמות יש אקורד",
   "playingStatus": "מנגן תיבה {bar}, פעמה {beat}",

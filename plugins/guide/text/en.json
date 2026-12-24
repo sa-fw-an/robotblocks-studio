@@ -178,7 +178,7 @@
     },
     "share": {
       "title": "Share it",
-      "text": "Press the project's name, then {window.projectMenu.export}. There you can make a picture, a sound or sheet music. To save a sound with the microphone, the mouse or keys in it, press {export-wav.live.label} instead.\n{export-html.label} makes one page that plays your project in any browser. What is in the list depends on the plugins that are on."
+      "text": "Press the project's name, then {window.projectMenu.export}. There you can make a picture, a sound or sheet music. If your project uses the microphone, the mouse or keys, pick {export-wav.live.label}. It plays the project and records the sound.\n{export-html.label} makes one page that plays your project in any browser. The list depends on which plugins are on."
     },
     "offline": {
       "title": "No internet?",
@@ -254,7 +254,7 @@
     },
     "grey": {
       "title": "A block is grey",
-      "text": "The plugin of that block is off. Open {window.openSettings}, then {window.settings.sections.plugins}, and turn it on."
+      "text": "The block's plugin is off. Open {window.openSettings}, then {window.settings.sections.plugins}, and turn it on."
     },
     "lost": {
       "title": "My blocks are gone",

@@ -446,7 +446,7 @@
           "text": "Mä uñnaqan pilapan patapar llimp'i uchaña jan ukax llimp'in samip uchaña bloque uchantam, janïr dibujañ qalltkipana, ukat sapa uñnaqar pachpa llimp'ip churam."
         },
         "extraPolygon": {
-          "title": "Suxtïr uñnaqa dibujaña",
+          "title": "Yaqha uñnaqa dibujaña",
           "text": "Mä qalltaña pila copiam ukat mayampin jakhupampi muyumpi chikaw mayjt'ayam. Suxta thiyax 60 muyu, kimsaqallqux 45, ukat paqallqutakix 360 ÷ 7 aynachar 51 ukar muyuyasma: jak'akix walikiwa. Juk'amp thiyanak yapxattaxa, uñnaqax muyur juk'amp jak'achasi.",
           "why": "Mä phuqhat juk'amp juk'amp kikip t'aqanakar t'aqañax kunjamtix kunka chaninakax luraski ukhamarakiwa, mä phuqhat kunkat aynachkama."
         }
@@ -699,7 +699,7 @@
         "starDance": {
           "title": "Q'ochuskipan dibujaña",
           "text": "Mä frase lurawim manqhar mä muyu bloque uchantam, ukhamat tortugax sapa frasen kuyuñapataki, ukat manqhapar mä nayraqata bloque yapxatam. Kuna ángulos kuns dibuji, ukat sapa frasex escenarion pachpa uñnaqap jaytawayi.",
-          "why": "Frasenak jak'ana dibujatanak uñjasax A1 ukat A2 pachpa uñnaqaniwa yaqha kunkanakat qalltasa uk uñacht'ayi."
+          "why": "Frasenak jak'ana dibujatanak uñjasax A2 ukat B pachpa uñnaqaniwa yaqha kunkanakat qalltasa uk uñacht'ayi."
         },
         "harmonize": {
           "title": "Payïr kunka yapxataña",
@@ -731,7 +731,7 @@
         },
         "starVariation": {
           "label": "Warawar Mayjt'awi",
-          "message": "Imantat jikxatata: Warawar Mayjt'awi. Taqpach q'ochu machaq chiqar kuyuyta, kunjamtix Mozart chachax aka pachpa q'ochump luräna ukhama."
+          "message": "Imantat jikxatata: Warawar Mayjt'awi. Taqpach q'ochu machaq chiqar kuyuyta."
         },
         "starDancer": {
           "label": "Warawar Thuqt'iri",

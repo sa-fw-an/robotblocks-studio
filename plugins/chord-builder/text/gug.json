@@ -177,7 +177,6 @@
     "makeChords": "Ejapo acorde bloque",
     "changeKey": "Emoambue clave"
   },
-  "toolDescription": "Embyaty nota acorde ramo",
   "more": "Ambue tembiapo",
   "status": "{key}: {placed} {beats} tytýigui oguereko acorde",
   "playingStatus": "Opu hína compás {bar}, tytýi {beat}",

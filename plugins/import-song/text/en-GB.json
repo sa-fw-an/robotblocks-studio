@@ -8,7 +8,7 @@
   "chooseFile": "Choose a music file",
   "addParts": "Add to project",
   "noFile": "Choose a music file ({types}). Each part of the song becomes its own Start stack, and all of them play together.",
-  "fileRead": "The file is read. Choose the parts to add.",
+  "fileRead": "File read. Choose the parts to add.",
   "added": "The parts are added as Start stacks. One undo takes them all back.",
   "unknownType": "Import music can't read that kind of file.",
   "notReadable": "That file could not be read.",

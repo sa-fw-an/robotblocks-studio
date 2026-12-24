@@ -177,7 +177,6 @@
     "makeChords": "Crea blocchi accordo",
     "changeKey": "Cambia la tonalità"
   },
-  "toolDescription": "Impila le note in accordi",
   "more": "Altre azioni",
   "status": "{key}: {placed} battiti su {beats} hanno un accordo",
   "playingStatus": "Suono la battuta {bar}, battito {beat}",

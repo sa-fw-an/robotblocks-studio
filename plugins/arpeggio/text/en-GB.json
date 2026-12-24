@@ -1,6 +1,6 @@
 {
   "title": "Arpeggio",
-  "description": "Mark a semitone for each step of a grid and hear the notes inside played through it, then keep it as an action.",
+  "description": "Set how many semitones each step of a grid moves the notes inside, hear the pattern, and keep it as an action.",
   "templates": {
     "arpeggio": "arpeggio"
   },
@@ -24,7 +24,7 @@
   "steps": {
     "save": "Save the arpeggio as an action"
   },
-  "toolDescription": "Turn a chord into a pattern",
+  "toolDescription": "Turn each note into a broken chord",
   "more": "More actions",
   "status": "{marked} of {steps} steps marked",
   "playingStatus": "Playing step {step} of {steps}",

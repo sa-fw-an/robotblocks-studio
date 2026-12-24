@@ -45,7 +45,6 @@
     "dog": "개",
     "duck": "오리"
   },
-  "toolDescription": "음표와 드럼을 한 격자에서 섞어요",
   "more": "동작 더 보기",
   "emptyStatus": "칸을 눌러서 음높이에 드럼을 정해 주세요",
   "pairStatus": "{pitch}에서 {drum} 연주",

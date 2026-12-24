@@ -178,7 +178,7 @@
     "makeChords": "إنشاء كتل الكوردات",
     "changeKey": "تغيير المقام"
   },
-  "toolDescription": "اجمع النوتات في كوردات",
+  "toolDescription": "ابنِ تتابعًا من الكوردات",
   "more": "إجراءات أخرى",
   "status": "{key}: {placed} من {beats} نبضات فيها كورد",
   "playingStatus": "يعزف المازورة {bar}، النبضة {beat}",

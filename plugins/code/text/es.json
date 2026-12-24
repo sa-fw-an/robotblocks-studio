@@ -3,7 +3,7 @@
   "description": "Muestra tus bloques como código JavaScript y convierte el código editado de nuevo en bloques.",
   "copy": "Copiar código",
   "copied": "Código copiado.",
-  "cantCopy": "El navegador no dejó copiar el código.",
+  "cantCopy": "Tu navegador bloqueó la copia. Permite que esta página use el portapapeles e inténtalo de nuevo.",
   "noStacks": "Todavía no hay bloques. Añade algunos para ver su código aquí.",
   "cantShow": "la vista de código todavía no puede mostrar este bloque ni los bloques que tiene dentro.",
   "edit": "Editar código",

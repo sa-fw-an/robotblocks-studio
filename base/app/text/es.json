@@ -91,7 +91,7 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "Encaja. Toca. Crea.",
+      "tagline": "Une bloques y pulsa Reproducir",
       "skipIntro": "Saltar",
       "anyKey": "Pulsa cualquier tecla para empezar",
       "pickerTitle": "¿Quién crea hoy?",
