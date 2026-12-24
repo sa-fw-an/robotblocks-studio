@@ -157,7 +157,7 @@ for (const phone of PHONES) {
       await editStepsInSheet(page);
 
       await page.getByRole('button', { name: 'Play', exact: true }).tap();
-      await showView(page, 'Stage');
+      await expect(bottomBar(page).getByRole('tab', { selected: true })).toHaveText('Stage');
       await expect(page.getByRole('region', { name: 'Stage' })).toBeVisible();
       await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
       expect(await sidewaysOverflow(page)).toBe(0);

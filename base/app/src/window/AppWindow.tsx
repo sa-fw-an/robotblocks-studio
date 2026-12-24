@@ -32,6 +32,7 @@ import { Toolbar } from './Toolbar';
 import { usePlay } from './use-play';
 import type { SharedPlay } from './use-play';
 import { usePhoneView } from './use-phone-view';
+import { useStageOnPlay } from './use-stage-on-play';
 import { useShownBlocks } from './use-shown-blocks';
 import { useWindowKeys } from './use-window-keys';
 import { useWindowLook } from './use-window-look';
@@ -220,8 +221,8 @@ function useHome(props: AppWindowProps) {
   };
 }
 
-// On a phone, a block that a tool shows brings the Blocks tab forward first.
-function usePhoneWithShownBlocks(props: AppWindowProps) {
+// On a phone, a block that a tool shows brings the Blocks tab forward first, and Play brings the stage.
+function usePhoneTabs(props: AppWindowProps, isSlow: boolean) {
   const phone = usePhoneView(props.isDragging);
   useShownBlocks({
     ...props,
@@ -229,6 +230,7 @@ function usePhoneWithShownBlocks(props: AppWindowProps) {
       phone.choose('blocks');
     },
   });
+  useStageOnPlay({ ...props, phone, isSlow });
   return phone;
 }
 
@@ -271,8 +273,8 @@ export function AppWindow(props: AppWindowProps): ReactNode {
   const { kernel, findText } = props;
   const partsRef = useRef<HTMLDivElement>(null);
   const isPhone = useLayoutSize() === 'phone';
-  const phone = usePhoneWithShownBlocks(props);
   const { settings, play, fileDialogs, fileDrop } = useWindowSetup(partsRef, props);
+  const phone = usePhoneTabs(props, play.isSlow);
   const parts: PieceParts = { kernel, findText };
   const hasStage = listPieces(kernel.registry, 'stage').length > 0;
   const statusBar = drawStatusBar(props, parts, phone.choose);
