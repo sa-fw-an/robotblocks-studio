@@ -35,6 +35,18 @@ test('with a few projects there is no search box', async () => {
   expect(screen.queryByRole('searchbox')).toBeNull();
 });
 
+test('on a phone, Escape in Time travel goes back to the list, and does not close Planet', async () => {
+  await showMine(7);
+  fireEvent.click(screen.getByRole('button', { name: /Tune 3/ }));
+  const back = document.querySelector<HTMLElement>('.planet-back-to-list');
+  if (back === null) throw new Error('There is no way back to the list');
+
+  fireEvent.keyDown(back, { key: 'Escape' });
+
+  expect(document.querySelector('.planet-back-to-list')).toBeNull();
+  expect(screen.getByRole('button', { name: /Tune 3/ })).toBeTruthy();
+});
+
 test('a picked project has a way back to My projects, which gives its card the focus', async () => {
   await showMine(7);
   const card = screen.getByRole('button', { name: /Tune 3/ });
