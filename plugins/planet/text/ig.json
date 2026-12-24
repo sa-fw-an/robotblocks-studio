@@ -115,8 +115,7 @@
     "notOpen": "Mepee ọrụ a ka ichekwa oge ya.",
     "waitingNote": "{count} echekwara ebe a na-eche ijikọ. {room} ọzọ nwere ike ichere.",
     "share": "Kesaa na Planet…",
-    "hide": "Wepụ na Planet",
-    "hideNote": "Mgbe ewepụrụ ya, ọ dịghị onye ọzọ nwere ike imepe ya ma e wezụga gị, ọbụlagodi na njikọ ahụ.",
+    "hide": "Wepụ na Planet…",
     "branch": "Mee alaka…",
     "duplicate": "Megharịa",
     "offer": "Nye mgbanwe m…",
@@ -196,6 +195,12 @@
   "removeProjectDialog": {
     "title": "Wepụ ọrụ a?",
     "body": "“{message}” erutebeghị na Planet. A ga-ewepụkwa oge ya niile na-eche na ihe nchọgharị a, ha agaghị alọta. Ọrụ i meghere ga-adị ka ọ dị.",
+    "confirm": "Wepụ",
+    "cancel": "Debe ya"
+  },
+  "hideDialog": {
+    "title": "Wepụ na Planet?",
+    "body": "Mgbe ewepụrụ ya, ọ dịghị onye ọzọ nwere ike imepe ya ma e wezụga gị, ọbụlagodi na njikọ ahụ.",
     "confirm": "Wepụ",
     "cancel": "Debe ya"
   },

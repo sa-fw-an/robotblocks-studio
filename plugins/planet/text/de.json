@@ -115,8 +115,7 @@
     "notOpen": "Öffne dieses Projekt, um seine Momente zu speichern.",
     "waitingNote": "{count} hier gespeichert warten aufs Abgleichen. {room} weitere können noch warten.",
     "share": "Auf Planet teilen…",
-    "hide": "Von Planet entfernen",
-    "hideNote": "Danach kann es niemand außer dir öffnen, auch nicht mit dem Link.",
+    "hide": "Von Planet entfernen…",
     "branch": "Einen Zweig machen…",
     "duplicate": "Verdoppeln",
     "offer": "Meine Änderungen anbieten…",
@@ -196,6 +195,12 @@
   "removeProjectDialog": {
     "title": "Dieses Projekt entfernen?",
     "body": "„{message}“ ist noch nicht auf Planet. Auch alle seine Momente, die in diesem Browser warten, werden entfernt und kommen nicht zurück. Dein geöffnetes Projekt bleibt, wie es ist.",
+    "confirm": "Entfernen",
+    "cancel": "Behalten"
+  },
+  "hideDialog": {
+    "title": "Von Planet entfernen?",
+    "body": "Danach kann es niemand außer dir öffnen, auch nicht mit dem Link.",
     "confirm": "Entfernen",
     "cancel": "Behalten"
   },

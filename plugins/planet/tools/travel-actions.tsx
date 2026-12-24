@@ -39,7 +39,7 @@ function mainAction({ planet, target, ask }: ActionsProps): Action {
 function shareActions({ planet, target, ask }: ActionsProps): Action[] {
   const find = (key: string) => planet.api.text.find(`travel.${key}`);
   const hide = () => {
-    planet.hide(target);
+    ask({ kind: 'hide', target });
   };
   const share = () => {
     ask({ kind: 'share', target });
@@ -110,12 +110,7 @@ export function TravelActions(props: ActionsProps): ReactNode {
         actions={[mainAction(props), ...otherActions(props)]}
         isBusy={planet.isBusy}
       />
-      {target.isShown && (
-        <>
-          <CopyLink planet={planet} repoName={target.repoName} />
-          <p className="planet-quiet">{planet.api.text.find('travel.hideNote')}</p>
-        </>
-      )}
+      {target.isShown && <CopyLink planet={planet} repoName={target.repoName} />}
     </>
   );
 }

@@ -115,8 +115,7 @@
     "notOpen": "Ouvre ce projet pour enregistrer ses moments.",
     "waitingNote": "Moments enregistrés ici en attente de synchronisation : {count}. Encore {room} peuvent attendre.",
     "share": "Partager sur Planète…",
-    "hide": "Retirer de Planète",
-    "hideNote": "Une fois retiré, personne d'autre que toi ne peut l'ouvrir, même avec le lien.",
+    "hide": "Retirer de Planète…",
     "branch": "Créer une branche…",
     "duplicate": "Dupliquer",
     "offer": "Proposer mes changements…",
@@ -197,6 +196,12 @@
     "title": "Supprimer ce projet ?",
     "body": "« {message} » n'est pas encore arrivé sur Planète. Tous ses moments qui attendent dans ce navigateur sont supprimés aussi, et ils sont perdus. Le projet ouvert reste comme il est.",
     "confirm": "Supprimer",
+    "cancel": "Garder"
+  },
+  "hideDialog": {
+    "title": "Retirer de Planète ?",
+    "body": "Une fois retiré, personne d'autre que toi ne peut l'ouvrir, même avec le lien.",
+    "confirm": "Retirer",
     "cancel": "Garder"
   },
   "deleteProjectDialog": {

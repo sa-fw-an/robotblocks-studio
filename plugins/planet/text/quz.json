@@ -115,8 +115,7 @@
     "notOpen": "Kay proyectota kichariy pachankunata waqaychanaykipaq.",
     "waitingNote": "Kaypi waqaychasqa {count} kuskachanapaq suyashanku. {room} aswanraq suyayta atinku.",
     "share": "Planetapi rakinakuy…",
-    "hide": "Planetamanta hurquy",
-    "hideNote": "Qichusqa kaptinqa, manam pipas kichayta atinchu, t'inkiyuqpas, qamllam.",
+    "hide": "Planetamanta hurquy…",
     "branch": "Huk k’allmata ruway…",
     "duplicate": "Iskay kuti ruway",
     "offer": "T’ikrasqaykunata haywariy…",
@@ -197,6 +196,12 @@
     "title": "¿Kay ruwayta qichunkichu?",
     "body": "“{message}” manaraqmi Planetaman rinchu. Kay navegadorpi suyaq llapan waqaychasqankunapas qichusqa kanqa, manam kutimunqachu. Kichasqa ruwayniykiqa kasqanpi qhipanqa.",
     "confirm": "Qichuy",
+    "cancel": "Hina kachun"
+  },
+  "hideDialog": {
+    "title": "Planetamanta hurquy?",
+    "body": "Qichusqa kaptinqa, manam pipas kichayta atinchu, t'inkiyuqpas, qamllam.",
+    "confirm": "Hurquy",
     "cancel": "Hina kachun"
   },
   "deleteProjectDialog": {

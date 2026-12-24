@@ -115,8 +115,7 @@
     "notOpen": "Anlarını kaydetmek için bu projeyi aç.",
     "waitingNote": "Burada kaydedilen {count} an eşitlenmeyi bekliyor. {room} tane daha bekleyebilir.",
     "share": "Gezegen'de paylaş…",
-    "hide": "Gezegen'den kaldır",
-    "hideNote": "Kaldırınca, bağlantısı olsa bile senden başka kimse onu açamaz.",
+    "hide": "Gezegen'den kaldır…",
     "branch": "Bir dal oluştur…",
     "duplicate": "Çoğalt",
     "offer": "Değişikliklerimi öner…",
@@ -196,6 +195,12 @@
   "removeProjectDialog": {
     "title": "Bu proje kaldırılsın mı?",
     "body": "“{message}” henüz Gezegen'e gitmedi. Bu tarayıcıda bekleyen tüm anları da kaldırılır ve geri gelmez. Açık projen olduğu gibi kalır.",
+    "confirm": "Kaldır",
+    "cancel": "Kalsın"
+  },
+  "hideDialog": {
+    "title": "Gezegen'den kaldır?",
+    "body": "Kaldırınca, bağlantısı olsa bile senden başka kimse onu açamaz.",
     "confirm": "Kaldır",
     "cancel": "Kalsın"
   },

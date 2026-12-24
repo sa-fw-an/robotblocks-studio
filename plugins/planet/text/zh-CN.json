@@ -115,8 +115,7 @@
     "notOpen": "打开这个项目才能保存它的时刻。",
     "waitingNote": "这里保存的 {count} 个时刻在等待同步。还能再等 {room} 个。",
     "share": "分享到星球…",
-    "hide": "从星球移除",
-    "hideNote": "移除后，除了你谁也打不开，有链接也不行。",
+    "hide": "从星球移除…",
     "branch": "建一个分支…",
     "duplicate": "复制一份",
     "offer": "提供我的修改…",
@@ -196,6 +195,12 @@
   "removeProjectDialog": {
     "title": "移除这个项目？",
     "body": "“{message}”还没有传到星球。它在这个浏览器里等待的所有时刻也会移除，无法找回。打开的项目保持不变。",
+    "confirm": "移除",
+    "cancel": "保留"
+  },
+  "hideDialog": {
+    "title": "从星球移除？",
+    "body": "移除后，除了你谁也打不开，有链接也不行。",
     "confirm": "移除",
     "cancel": "保留"
   },

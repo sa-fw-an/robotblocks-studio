@@ -115,8 +115,7 @@
     "notOpen": "打開這個專案，才能存下它的時刻。",
     "waitingNote": "這裡有 {count} 個存檔在等待同步。還可以再等 {room} 個。",
     "share": "分享到星球…",
-    "hide": "從星球移除",
-    "hideNote": "移除後，除了你誰也打不開，有連結也不行。",
+    "hide": "從星球移除…",
     "branch": "建立分支…",
     "duplicate": "複製一份",
     "offer": "提供我的修改…",
@@ -196,6 +195,12 @@
   "removeProjectDialog": {
     "title": "移除這個專案？",
     "body": "「{message}」還沒有傳到星球。它在這個瀏覽器裡等待的所有時刻也會移除，無法找回。開啟的專案保持不變。",
+    "confirm": "移除",
+    "cancel": "保留"
+  },
+  "hideDialog": {
+    "title": "從星球移除？",
+    "body": "移除後，除了你誰也打不開，有連結也不行。",
     "confirm": "移除",
     "cancel": "保留"
   },
