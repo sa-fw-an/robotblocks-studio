@@ -16,6 +16,7 @@ import { readExampleAssets } from './example-assets';
 import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
 import type { UnsavedProject } from './backup';
+import { catchUpOnReturn } from './catch-up';
 import type { Database } from './database';
 import { watchOtherTabs } from './other-tabs';
 import {
@@ -309,6 +310,7 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
   const autosave = startAutosave(parts);
   const otherTabs = watchOtherTabs(parts.channelName, parts.onOpenElsewhere);
   const running: Running = { ...parts, autosave, otherTabs };
+  catchUpOnReturn(running);
   return {
     appStorage: {
       ...makeUserSettings(parts.database),
