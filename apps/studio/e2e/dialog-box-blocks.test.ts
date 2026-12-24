@@ -38,10 +38,12 @@ test('behind a dialog box nothing takes a press but Stop', async ({ page }) => {
     page.getByRole('button', { name: 'Help', exact: true }),
     workspaceBlocks(page).first(),
   ];
+  // A press may still put the focus on a whole part of the window, like the toolbar, which does nothing.
+  const pressed = page.locator('.rbs-window-parts :is(button, [role="treeitem"]):focus');
   // Playwright's own click refuses a blocked button, so the mouse goes to each middle by hand.
   for (const spot of await Promise.all(behind.map(middleOf))) {
     await page.mouse.click(spot.x, spot.y);
-    await expect(page.locator('.rbs-window-parts :focus')).toHaveCount(0);
+    await expect(pressed).toHaveCount(0);
   }
   await expect(page.getByRole('menu')).toHaveCount(0);
   await expect(workspaceBlocks(page)).toHaveCount(blocks);
