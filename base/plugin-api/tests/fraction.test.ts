@@ -148,3 +148,8 @@ test('the greatest common divisor of 8 and 12 is 4, and of a number and 0 is the
   expect(greatestCommonDivisor(-8, 12)).toBe(4);
   expect(greatestCommonDivisor(7, 0)).toBe(7);
 });
+
+test('the biggest numbers there are still make a fraction', () => {
+  expect(makeFraction(1e308, 1)).toEqual({ top: 1e308, bottom: 1 });
+  expect(multiplyFractions(makeFraction(1e200, 1), makeFraction(1e105, 1)).bottom).toBe(1);
+});
