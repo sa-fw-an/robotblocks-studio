@@ -100,17 +100,27 @@ function useBaseSettings(parts: AppParts): BaseSettingValues {
   return settings;
 }
 
-// A newly chosen language shows once its words have loaded; until then the last one stays.
+// A newly chosen language shows once its words have loaded; until then the last one stays. Offline, a language never
+// used before can't load, so the window says so, and it loads once the browser is back online.
 function useShownLanguage(parts: AppParts, chosen: string): string {
-  const [shown, setShown] = useState(chosen);
+  const [shown, setShown] = useState(() => (parts.languageWords.read(chosen) ? chosen : 'en'));
   useEffect(() => {
     let isStillChosen = true;
-    void parts.languageWords.load(chosen).then(() => {
+    const show = () => {
       if (isStillChosen) setShown(chosen);
       void keepLoadedFilesOffline();
-    });
+    };
+    const tell = () => {
+      parts.waitingNotifications.notify({ kind: 'warning', words: 'window.languageNotLoaded' });
+    };
+    const load = () => {
+      void parts.languageWords.load(chosen).then(show, tell);
+    };
+    load();
+    window.addEventListener('online', load);
     return () => {
       isStillChosen = false;
+      window.removeEventListener('online', load);
     };
   }, [parts, chosen]);
   return shown;

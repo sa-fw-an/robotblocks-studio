@@ -123,6 +123,7 @@
     },
     "pageTitle": "{title} – RobotBlocks Studio",
     "projectNotHere": "Ese proyecto no está en este navegador. Los proyectos se quedan en el navegador donde se crearon.",
+    "languageNotLoaded": "Este idioma aún no está en este dispositivo. Se mostrará cuando tengas conexión.",
     "uncaughtFailure": "Algo salió mal. Si sigue pasando, vuelve a cargar la página.",
     "errorDetails": {
       "copy": "Copiar detalles del error",
