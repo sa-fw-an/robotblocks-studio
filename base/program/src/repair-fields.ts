@@ -1,6 +1,6 @@
 import { findFreeSpace } from './free-space';
 import type { OpenProblem } from './open-report';
-import { isAsset, isBlock, isFields, isPluginEntry } from './project-shape';
+import { isAsset, isBlock, isFields, isPlace, isPluginEntry } from './project-shape';
 import type { Fields } from './project-shape';
 
 // An empty title is shown as "Untitled" by the App. An empty id gets a new one when stored.
@@ -63,8 +63,8 @@ function placeStacksWithoutPosition(stacks: unknown[]): OpenProblem[] {
   const placed = stacks.filter(isFields);
   const problems: OpenProblem[] = [];
   for (const stack of placed) {
-    if (typeof stack.x === 'number' && typeof stack.y === 'number') continue;
-    const placedYs = placed.flatMap((other) => (typeof other.y === 'number' ? [other.y] : []));
+    if (isPlace(stack.x) && isPlace(stack.y)) continue;
+    const placedYs = placed.flatMap((other) => (isPlace(other.y) ? [other.y] : []));
     Object.assign(stack, findFreeSpace(placedYs));
     if (typeof stack.top === 'string') {
       problems.push({ kind: 'stackWithoutPosition', block: stack.top });
