@@ -10,7 +10,7 @@ import { syncAndTell } from '../watch-online';
 export type Run = (task: () => Promise<string>) => void;
 
 // These opened a project, or added one to the project that is open, so the blocks come into view.
-const OPENED = ['done.opened', 'done.remixOpened', 'done.remixKept'];
+const OPENED = ['done.opened', 'done.offerOpened', 'done.remixOpened', 'done.remixKept'];
 
 /** One task at a time: the buttons wait while one runs, and how it went is said when it ends. With the Planet page
  * closed, it is said as a notification. A task that went well is a good time to send drafts. */

@@ -254,6 +254,7 @@
   "done": {
     "working": "Working…",
     "opened": "Opened.",
+    "offerOpened": "Their changes are open. Save this moment to keep them.",
     "notOpened": "Nothing was opened.",
     "remixOpened": "Your remix is open and tracked. It says who made the first one.",
     "remixKept": "Your remix is in My projects.",

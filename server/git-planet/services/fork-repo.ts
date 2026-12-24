@@ -9,7 +9,15 @@ import { orUndoRepo } from './undo-new-repo.ts';
 export type Fork = { repoName: string; projectData: string; description: string };
 
 /** How a fork's name starts until its owner gives it one of its own. */
-export const UNNAMED_FORK = 'Fork of ';
+export const UNNAMED_FORK = 'Remix of ';
+
+// Forks made before the app said remix are still named this way.
+const OLD_UNNAMED_FORK = 'Fork of ';
+
+/** True while a fork has only the name it was made with. */
+export function isUnnamedFork(name: string): boolean {
+  return name.startsWith(UNNAMED_FORK) || name.startsWith(OLD_UNNAMED_FORK);
+}
 
 /** The metaData.json of a fork, which says where it came from. */
 export function makeForkMeta(originalRepoUrl: string, originalMeta: unknown, projectName: string) {

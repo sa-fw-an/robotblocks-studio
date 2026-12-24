@@ -18,7 +18,6 @@ type RowPlace = {
   isNewest: boolean;
   // Only the project open now can go back to one of its moments.
   isOpenHere: boolean;
-  hasPicture: boolean;
 };
 
 type RowProps = {
@@ -129,7 +128,7 @@ export function MomentRow(props: RowProps): ReactNode {
   return (
     <li className={place.isHere ? 'planet-moment is-here' : 'planet-moment'}>
       <span className="planet-moment-picture">
-        {place.hasPicture && <MomentPicture {...props} />}
+        <MomentPicture {...props} />
       </span>
       <div className="planet-moment-words">
         <div className="planet-moment-head">

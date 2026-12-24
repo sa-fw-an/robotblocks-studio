@@ -10,12 +10,22 @@ type AskDialogProps = {
   fill: Readonly<Record<string, string>>;
   confirm: () => void;
   cancel: () => void;
+  // The confirm button is red, unless nothing is lost.
+  isSafe?: boolean;
   // A second answer, under `other` in the words, like "Save a moment first".
   other?: () => void;
 };
 
 /** Asks before something that changes the open project or goes to others, like going back or offering changes. Cancel takes the focus. */
-export function AskDialog({ api, words, fill, confirm, cancel, other }: AskDialogProps): ReactNode {
+export function AskDialog({
+  api,
+  words,
+  fill,
+  confirm,
+  cancel,
+  isSafe = false,
+  other,
+}: AskDialogProps): ReactNode {
   const find = (key: string) => api.text.find(`${words}.${key}`);
   let body = find('body');
   for (const [name, value] of Object.entries(fill)) body = body.replace(`{${name}}`, () => value);
@@ -28,7 +38,7 @@ export function AskDialog({ api, words, fill, confirm, cancel, other }: AskDialo
       confirm={{ words: find('confirm'), press: confirm }}
       cancel={{ words: find('cancel'), press: cancel }}
       other={otherButton}
-      isDestructive
+      isDestructive={!isSafe}
     >
       <p>{body}</p>
     </DialogBox>

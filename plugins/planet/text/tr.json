@@ -254,6 +254,7 @@
   "done": {
     "working": "Çalışıyor…",
     "opened": "Açıldı.",
+    "offerOpened": "Değişiklikleri açık. Onları tutmak için bu anı kaydet.",
     "notOpened": "Hiçbir şey açılmadı.",
     "remixOpened": "Yeniden karıştırman açık ve takip ediliyor. İlkini kimin yaptığını söyler.",
     "remixKept": "Yeniden karıştırman Projelerim'de.",

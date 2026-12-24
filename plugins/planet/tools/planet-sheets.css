@@ -171,6 +171,7 @@
 
 .planet-moment-picture .planet-picture {
   border: none;
+  object-fit: contain;
 }
 
 .planet-moment.is-here .planet-moment-picture {

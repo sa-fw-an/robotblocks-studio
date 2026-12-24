@@ -198,11 +198,13 @@ test('only two copies with every version are made at once, and the rest are told
   expect(statuses.sort()).toEqual([200, 200, 503, 503, 503]);
 });
 
-test('an offer says the title its remix was given, and none while it has only its first name', async () => {
+test('an offer says who made it and the title its remix was given, and none while it has only its first name', async () => {
   const { address, mine, remix, offer } = await startWithRemix('titled-song');
   await offer('dHdv');
 
-  expect(await readOffers(address, mine.repoName)).toMatchObject([{ remixTitle: '' }]);
+  expect(await readOffers(address, mine.repoName)).toMatchObject([
+    { remixTitle: '', remixMaker: 'ana' },
+  ]);
   await post(address, '/publish', { ...remix, projectName: 'Louder' });
 
   expect(await readOffers(address, mine.repoName)).toMatchObject([{ remixTitle: 'Louder' }]);
