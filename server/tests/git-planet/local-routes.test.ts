@@ -69,6 +69,15 @@ test('thumbnail and download give the picture and a zip file', async () => {
   ).toBe('PK');
 });
 
+test('a project shared again with no picture shows none, not its old one', async () => {
+  const address = await startPlanet();
+  const { repository } = await createProject(address, 'bare-song');
+
+  await send(address, 'POST', '/publish', { repoName: repository, thumbnail: null });
+
+  expect((await fetch(`${address}/thumbnail/${repository}`)).status).toBe(404);
+});
+
 test('forkHistory copies every commit, plus one that says where it came from', async () => {
   const address = await startPlanet();
   const { repository } = await createProject(address, 'old-song');
