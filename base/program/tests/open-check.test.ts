@@ -85,6 +85,15 @@ const LINK_CASES: RepairCase[] = [
     },
   },
   {
+    name: 'a stack too far away to reach is placed in free space',
+    blocks: { b1: { name: 'logic.start' } },
+    stacks: [{ top: 'b1', x: 1e300, y: 0 }],
+    problems: [{ kind: 'stackWithoutPosition', block: 'b1' }],
+    checkRepaired: (project) => {
+      expect(project.stacks).toEqual([{ top: 'b1', x: 0, y: 100 }]);
+    },
+  },
+  {
     name: 'a Start block that is not a stack top is detached into its own stack',
     blocks: {
       b1: { name: 'logic.start', inside: { do: 'b2' } },

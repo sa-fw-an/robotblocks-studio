@@ -4,15 +4,15 @@ import {
   isBlock,
   isFields,
   isListOf,
-  isNumber,
   isOptional,
+  isPlace,
   isStack,
   isText,
 } from './project-shape';
 import type { Fields } from './project-shape';
 
 const isPosition = (value: unknown): boolean =>
-  isFields(value) && isNumber(value.x) && isNumber(value.y);
+  isFields(value) && isPlace(value.x) && isPlace(value.y);
 const isYesNo = (value: unknown): boolean => typeof value === 'boolean';
 
 function isLinkPlace(value: unknown): boolean {
