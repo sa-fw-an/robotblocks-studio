@@ -95,6 +95,24 @@ test('a moment that waits goes to Planet before a newer one, so the newest work 
   expect(await (await planet.openDrafts()).list()).toEqual([]);
 });
 
+test('a project whose answer was lost stays with who tracked it, also after they signed out', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  const { planet } = await showPlanet({ shown: 'menu' });
+  vi.stubGlobal('fetch', (url: string) => {
+    if (!url.includes('/create')) return Promise.resolve(Response.json([]));
+    planet.remember((memory) => ({ ...memory, account: null }));
+    return Promise.reject(new TypeError('the answer was lost'));
+  });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Song' } });
+  await screen.findByText('Its blocks show in place of a picture.');
+  fireEvent.click(screen.getByRole('button', { name: 'Start tracking' }));
+
+  await vi.waitFor(async () => {
+    expect(await (await planet.openDrafts()).list()).toMatchObject([{ username: 'ana' }]);
+  });
+});
+
 test('a moment that got no answer is sent again as the same one', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const { planet } = await showPlanet({ shown: 'mine' });

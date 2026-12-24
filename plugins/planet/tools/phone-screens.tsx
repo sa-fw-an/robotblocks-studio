@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { KeyboardEvent, ReactNode, RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { Planet } from './use-planet';
 
@@ -25,14 +25,7 @@ export function usePhoneScreens(planet: Planet, isTravel: boolean) {
     isGoingBack.current = true;
     planet.state.show('mine');
   };
-  // On a phone Escape goes back one screen, as the button does. On a wide window it closes the page.
-  const goBackOnEscape = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape' || back.current?.checkVisibility() !== true) return;
-    event.preventDefault();
-    event.stopPropagation();
-    goBack();
-  };
-  return { back, list, pick, goBack, goBackOnEscape };
+  return { back, list, pick, goBack };
 }
 
 type BackProps = { planet: Planet; place: RefObject<HTMLButtonElement | null>; goBack: () => void };

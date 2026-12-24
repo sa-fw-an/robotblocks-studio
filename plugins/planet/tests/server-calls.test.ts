@@ -161,6 +161,8 @@ test.each([
   [429, 'problems.tooMany'],
   [507, 'problems.full'],
   [500, 'problems.other'],
+  [502, 'problems.noAnswer'],
+  [504, 'problems.noAnswer'],
 ])('an answer with status %i says %s', async (status, problem) => {
   fakeServer({ '/edit': { status, json: { error: 'no' } } });
 

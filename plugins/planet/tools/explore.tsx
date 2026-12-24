@@ -37,14 +37,20 @@ function NoProjects({ planet, query }: Pick<ExploreProps, 'planet' | 'query'>): 
 type FoundProps = ExploreProps & { found: Found; grid: RefObject<HTMLUListElement | null> };
 
 // Show more moves down or goes away, so the focus goes to the first project it brought.
-function useFocusOnNew(count: number) {
+function useFocusOnNew({ projects, isLoading }: Found) {
+  const count = projects.length;
   const grid = useRef<HTMLUListElement>(null);
   const shownBefore = useRef<number | null>(null);
   useEffect(() => {
-    if (shownBefore.current === null || count <= shownBefore.current) return;
-    grid.current?.children[shownBefore.current]?.querySelector('button')?.focus();
+    if (isLoading) return;
+    const firstNew = shownBefore.current;
     shownBefore.current = null;
-  }, [count]);
+    // Someone who moved on while it loaded keeps their place.
+    const hasMovedOn =
+      document.activeElement?.matches('input, a, button:not(.planet-more)') === true;
+    if (firstNew === null || hasMovedOn) return;
+    grid.current?.children[firstNew]?.querySelector('button')?.focus();
+  }, [isLoading]);
   const markShown = () => {
     shownBefore.current = count;
   };
@@ -81,7 +87,7 @@ function FoundProjects({ planet, query, search, found, show, grid }: FoundProps)
 /** Explore: what everyone shares, by tag and order or by search words. A card opens the project up close. */
 export function Explore({ planet, query, search, show }: ExploreProps): ReactNode {
   const found = useFound(planet, query);
-  const { grid, markShown } = useFocusOnNew(found.projects.length);
+  const { grid, markShown } = useFocusOnNew(found);
   const canFilter = found.problem === null || !isWithoutPlanet(found.problem);
   return (
     <div className="planet-explore">
