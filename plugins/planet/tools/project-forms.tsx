@@ -5,8 +5,8 @@ import { ProjectDialog } from './project-dialog';
 
 type FormProps<Kind extends 'track' | 'share' | 'details'> = Omit<DialogProps<Kind>, 'showMaker'>;
 
-/** Track my project: its form starts with the open project's title. */
-export function TrackForm({ planet, ask }: FormProps<'track'>): ReactNode {
+// Track my project: its form starts with the open project's title.
+function TrackForm({ planet, ask }: FormProps<'track'>): ReactNode {
   return (
     <ProjectDialog
       planet={planet}
@@ -46,8 +46,8 @@ function frameOf({ planet, dialog, ask }: FrameParts) {
   };
 }
 
-/** Share on Planet. Like Edit details, it starts with the words Planet has now, so neither loses what the other wrote. */
-export function ShareForm(props: FormProps<'share'>): ReactNode {
+// Share on Planet. Like Edit details, it starts with the words Planet has now, so neither loses what the other wrote.
+function ShareForm(props: FormProps<'share'>): ReactNode {
   const { planet, dialog, ask } = props;
   const frame = frameOf(props);
   return (
@@ -68,8 +68,8 @@ export function ShareForm(props: FormProps<'share'>): ReactNode {
   );
 }
 
-/** Edit details, starting with the words Planet has now. */
-export function EditForm(props: FormProps<'details'>): ReactNode {
+// Edit details, starting with the words Planet has now.
+function EditForm(props: FormProps<'details'>): ReactNode {
   const { planet, dialog, ask } = props;
   const frame = frameOf(props);
   return (
@@ -87,4 +87,20 @@ export function EditForm(props: FormProps<'details'>): ReactNode {
       )}
     </CurrentDetails>
   );
+}
+
+/** The form for a project's title, description and tags: to track it, to share it, or to change them. */
+export function ProjectForm({
+  planet,
+  dialog,
+  ask,
+}: FormProps<'track' | 'share' | 'details'>): ReactNode {
+  switch (dialog.kind) {
+    case 'track':
+      return <TrackForm planet={planet} dialog={dialog} ask={ask} />;
+    case 'share':
+      return <ShareForm planet={planet} dialog={dialog} ask={ask} />;
+    default:
+      return <EditForm planet={planet} dialog={dialog} ask={ask} />;
+  }
 }
