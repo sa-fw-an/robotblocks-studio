@@ -55,32 +55,25 @@ test('one caller may send only so much in a day, even when nothing is kept', asy
 });
 
 test.each([
-  ['/fork', { repositoryName: 'copied-song', sourceRepo: 'none' }],
-  ['/forkHistory', { sourceRepo: 'copied-song', repositoryName: 'none' }],
-])('a copy made by %s counts the project it copies, whatever else is named', async (path, body) => {
-  const address = await startPlanet();
-  await githubLocal.createRepo('copied-song', '');
-  await githubLocal.putFile('copied-song', {
-    path: 'projectData.json',
-    base64: Buffer.from('"b25l"').toString('base64'),
-    message: 'Add projectData.json',
-  });
-  await githubLocal.putFile('copied-song', {
-    path: 'metaData.json',
-    base64: Buffer.from('{}').toString('base64'),
-    message: 'Add metaData.json',
-  });
-  vi.spyOn(githubLocal, 'sizeOf').mockImplementation((repo) =>
-    repo === 'copied-song' ? 45_000_000 : 0,
-  );
+  ['/fork', 'one-song', { repositoryName: 'one-song', sourceRepo: 'none' }],
+  ['/forkHistory', 'two-song', { sourceRepo: 'two-song', repositoryName: 'none' }],
+])(
+  'a copy made by %s counts the project it copies, whatever else is named',
+  async (path, source, body) => {
+    const address = await startPlanet();
+    await send(address, 'POST', '/create', { repoName: source, projectData: 'b25l' });
+    vi.spyOn(githubLocal, 'sizeOf').mockImplementation((repo) =>
+      repo === source ? 45_000_000 : 0,
+    );
 
-  const statuses: number[] = [];
-  for (let count = 0; count < 3; count += 1) {
-    statuses.push((await send(address, 'POST', path, body)).status);
-  }
+    const statuses: number[] = [];
+    for (let count = 0; count < 3; count += 1) {
+      statuses.push((await send(address, 'POST', path, body)).status);
+    }
 
-  expect(statuses).toEqual([200, 200, 429]);
-});
+    expect(statuses).toEqual([200, 200, 429]);
+  },
+);
 
 test('a new project is not refused for the size of a deleted one with its name', async () => {
   const repoFolder = join(folder, 'repos', 'local', 'reused-name');

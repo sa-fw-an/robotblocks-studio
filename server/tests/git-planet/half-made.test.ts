@@ -4,7 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { httpError } from '../../git-planet/lib/http-error.ts';
-import { useTemporaryLocalGithub } from './local-folder.ts';
+import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, sendAs, startPlanet } from './planet-server.ts';
 
 const folder = useTemporaryLocalGithub();
@@ -46,6 +46,7 @@ test.each(COPIES)(
   async (path, body) => {
     const address = await startPlanet();
     await send(address, 'POST', '/create', { repoName: 'song', projectData: 'b25l' });
+    shareOnPlanet('song');
     const before = listRepos();
     const createRepo = githubLocal.createRepo.bind(githubLocal);
     vi.spyOn(githubLocal, 'createRepo').mockImplementation((...repo) => {

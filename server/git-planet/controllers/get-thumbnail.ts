@@ -16,7 +16,8 @@ function sendImage(req: Request, res: Response, image: Buffer, etag: string): vo
   // Every picture was checked to be a PNG when it was kept.
   res.setHeader('Content-Type', 'image/png');
   res.setHeader('ETag', etag);
-  res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+  // Kept for a short while only, and by no proxy, since the project may be hidden at any time.
+  res.setHeader('Cache-Control', 'private, max-age=300');
   sendRead(res, image);
 }
 

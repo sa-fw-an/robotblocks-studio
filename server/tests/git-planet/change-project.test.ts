@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { fieldOf } from '../../json.ts';
-import { useTemporaryLocalGithub } from './local-folder.ts';
+import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, sendAs, startPlanet } from './planet-server.ts';
 
 const folder = useTemporaryLocalGithub();
@@ -60,6 +60,7 @@ test('only the owner can change or delete a project', async () => {
 test('deleting takes the project and its repo away, and leaves a remix', async () => {
   const address = await startPlanet();
   await make(address, 'gone-song');
+  shareOnPlanet('gone-song');
   const remix = await sendAs('ben')(address, 'POST', '/fork', { repositoryName: 'gone-song' });
   const remixName = String(fieldOf(remix.body, 'repoName'));
 
@@ -70,7 +71,7 @@ test('deleting takes the project and its repo away, and leaves a remix', async (
   expect(status).toBe(200);
   expect(rowOf('gone-song')).toBeUndefined();
   expect(existsSync(join(folder, 'repos', 'local', 'gone-song'))).toBe(false);
-  const save = await send(address, 'GET', `/getProjectData?repoName=${remixName}`);
+  const save = await sendAs('ben')(address, 'GET', `/getProjectData?repoName=${remixName}`);
   expect(save.status).toBe(200);
   expect((await send(address, 'GET', '/getProjectData?repoName=gone-song')).status).toBe(404);
 });
@@ -104,6 +105,7 @@ test.each([
 ])('a remix by %s gets the description as its owner changed it', async (path, field) => {
   const address = await startPlanet();
   await make(address, 'edited-song');
+  shareOnPlanet('edited-song');
   const words = { projectName: 'Edited', description: 'New words', tags: [] };
   await send(address, 'PUT', '/details', { repoName: 'edited-song', ...words });
 
@@ -118,6 +120,7 @@ test.each([
 test('remixing a deleted project, or offering it changes, says it is not there', async () => {
   const address = await startPlanet();
   await make(address, 'left-song');
+  shareOnPlanet('left-song');
   const ben = sendAs('ben');
   const remix = await ben(address, 'POST', '/fork', { repositoryName: 'left-song' });
   await send(address, 'POST', '/delete', { repoName: 'left-song' });
@@ -156,4 +159,56 @@ test('two people whose projects have the same name get two links', async () => {
 
   expect(fieldOf(first.body, 'repository')).toBe('Heart-and-soul');
   expect(String(fieldOf(second.body, 'repository'))).toMatch(/^Heart-and-soul-.{36}$/);
+});
+
+const readsOf = (repo: string, sha: string) => [
+  `/getProjectData?repoName=${repo}`,
+  `/getProjectDataAtCommit?repoName=${repo}&sha=${sha}`,
+  `/commitHistory?repoName=${repo}`,
+  `/openPR?repo=${repo}`,
+  `/thumbnail/${repo}`,
+  `/download/${repo}`,
+];
+
+test('once a shared project is removed, its link and its versions open for nobody but its owner', async () => {
+  const address = await startPlanet();
+  await make(address, 'taken-back');
+  const turn = (visible: boolean) =>
+    send(address, 'PUT', '/toggleVisibility', { repoName: 'taken-back', visible });
+  const path = '/getProjectData?repoName=taken-back';
+  await turn(true);
+  expect((await sendAs(null)(address, 'GET', path)).status).toBe(200);
+
+  await turn(false);
+
+  for (const read of readsOf('taken-back', 'main')) {
+    for (const who of ['ben', null]) {
+      const refused = await sendAs(who)(address, 'GET', read);
+      expect(refused, read).toEqual({ status: 404, body: { error: 'not-shared' } });
+    }
+  }
+  expect((await send(address, 'GET', path)).status).toBe(200);
+});
+
+test.each([
+  ['/fork', 'repositoryName'],
+  ['/forkHistory', 'sourceRepo'],
+])('%s copies no hidden project of someone else', async (path, field) => {
+  const address = await startPlanet();
+  await make(address, `private-${field}`);
+
+  const { status, body } = await sendAs('ben')(address, 'POST', path, {
+    [field]: `private-${field}`,
+  });
+
+  expect({ status, body }).toEqual({ status: 404, body: { error: 'not-shared' } });
+});
+
+test('a hidden project is not reached by its name in other capitals', async () => {
+  const address = await startPlanet();
+  await make(address, 'quiet-song');
+
+  const { status } = await sendAs(null)(address, 'GET', '/getProjectData?repoName=Quiet-Song');
+
+  expect(status).toBe(404);
 });
