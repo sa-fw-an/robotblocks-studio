@@ -6,6 +6,8 @@ import { openTestProject } from './stage-page';
 test('C collapses the start to one row that says how many blocks it hides', async ({ page }) => {
   await openApp(page);
   await openTestProject(page, 'music-and-drawing.json');
+  // The project has blocks this app doesn't know, and says so in a dialog.
+  await page.getByRole('button', { name: 'OK, close' }).click();
   const start = workspace(page).getByRole('treeitem', { name: /^start draw and play,/ });
 
   await start.focus();

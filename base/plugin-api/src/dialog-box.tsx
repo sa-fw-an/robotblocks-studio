@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { useBlockBehind } from './block-behind';
+import { useBlockBehindDialog } from './block-behind';
 import { useContractOnClose } from './close-motion';
 import { useFocusReturn } from './focus-return';
 import { IconButton } from './icons';
@@ -71,7 +71,7 @@ function focusFirstAnswer(layer: HTMLElement): void {
   answer?.focus();
 }
 
-// Escape answers the dialog, also after a press on the dim dropped the focus to the page. Gives back what hears it inside.
+// Escape answers the dialog, also with the focus on Stop or on nothing. Gives back what hears it inside.
 function useEscape(layer: RefObject<HTMLElement | null>, press: () => void) {
   const latest = useRef(press);
   useEffect(() => {
@@ -80,7 +80,6 @@ function useEscape(layer: RefObject<HTMLElement | null>, press: () => void) {
   useEffect(() => {
     function pressIfLost(event: globalThis.KeyboardEvent): void {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
-      if (document.activeElement !== document.body) return;
       // Another dialog box opened over this one, and answers first.
       if (layer.current?.inert === true) return;
       event.preventDefault();
@@ -107,7 +106,7 @@ export function DialogBox(props: DialogBoxProps): ReactNode {
   const bodyId = useId();
   const layer = useRef<HTMLDivElement>(null);
   useFocusReturn();
-  useBlockBehind(layer);
+  useBlockBehindDialog(layer);
   useEffect(() => {
     if (layer.current !== null) focusFirstAnswer(layer.current);
   }, []);
