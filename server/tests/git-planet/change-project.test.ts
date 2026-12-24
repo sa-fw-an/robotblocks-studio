@@ -227,6 +227,23 @@ test('a project sent again after a lost answer is made only once', async () => {
   expect(count).toBe(1);
 });
 
+test('deleting a project leaves nothing of its saves, and a late second try makes a new one', async () => {
+  const address = await startPlanet();
+  const body = { repoName: 'secret-name', projectData: 'b25l', sendId: 'send4' };
+  await send(address, 'POST', '/create', body);
+  const edit = { ...body, commitMessage: 'A', sendId: 'send5' };
+  await send(address, 'PUT', '/edit', edit);
+
+  await send(address, 'POST', '/delete', { repoName: 'secret-name' });
+
+  const left = getDb()
+    .prepare("SELECT * FROM sent_saves WHERE sendKey || answer LIKE '%secret-name%'")
+    .all();
+  expect(left).toEqual([]);
+  const { body: again } = await send(address, 'POST', '/create', body);
+  expect(rowOf(String(fieldOf(again, 'repository')))).toBeDefined();
+});
+
 test('a moment sent twice, even at the same time, is saved only once', async () => {
   const address = await startPlanet();
   await make(address, 'one-moment');

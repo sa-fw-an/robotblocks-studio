@@ -5,6 +5,7 @@ import { httpError } from '../lib/http-error.ts';
 import { existingRepoFolder, isSafeName } from '../lib/local-github-paths.ts';
 import { clearIssues, listIssues } from '../lib/local-github-records.ts';
 import { keepNameTaken } from './project-names.ts';
+import { forgetSaves } from './save-once.ts';
 
 const DEFAULT_MODERATION_REPO = 'planet-moderation';
 const MOST_LISTED = 100;
@@ -40,6 +41,7 @@ export async function removeProject(repoName: string): Promise<void> {
   // An older project may have a name no repo can have: then only its place in the lists goes.
   if (isSafeName(repoName)) await getGitHost().deleteRepo(repoName);
   getDb().prepare('DELETE FROM projects WHERE repoName = ?').run(repoName);
+  forgetSaves(repoName);
 }
 
 /** Like removeProject, for a name typed by hand: fails when there is no such project. */

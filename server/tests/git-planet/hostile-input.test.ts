@@ -54,7 +54,7 @@ test.each(['--output=x', ':/Add', 'main^{/Add}', 'HEAD@{1}'])(
 
     const { status } = await send(address, 'GET', `/getProjectDataAtCommit?${query}`);
 
-    expect(status).toBe(500);
+    expect(status).toBe(404);
   },
 );
 

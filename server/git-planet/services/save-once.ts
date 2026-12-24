@@ -47,3 +47,11 @@ export async function saveOnce(
     underWay.delete(sendKey);
   }
 }
+
+/** Forgets the saves of a deleted project, so its name is not kept, and no second try is told it is still there. */
+export function forgetSaves(repoName: string): void {
+  const edits = `edit:${repoName}:`;
+  getDb()
+    .prepare('DELETE FROM sent_saves WHERE answer = ? OR substr(sendKey, 1, length(?)) = ?')
+    .run(repoName, edits, edits);
+}
