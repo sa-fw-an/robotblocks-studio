@@ -109,10 +109,16 @@
   grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
 }
 
+/* Beside many projects it stays in view and scrolls on its own, so old moments are reached without passing every
+   project. The height leaves out the bar and the line above it. */
 .planet-travel {
   position: sticky;
   top: 0;
   display: grid;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 7.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 0.75rem;
   padding: 1rem;
   border: 1px solid var(--ui-border);
@@ -403,6 +409,8 @@
 
   .planet-travel {
     position: static;
+    max-height: none;
+    overflow-y: visible;
   }
 }
 
