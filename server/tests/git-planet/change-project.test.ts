@@ -129,3 +129,31 @@ test('remixing a deleted project, or offering it changes, says it is not there',
     404,
   );
 });
+
+test('saving answers the sha of the version it made', async () => {
+  const address = await startPlanet();
+  await make(address, 'saved-song');
+  const edit = { repoName: 'saved-song', projectData: 'dHdv', commitMessage: 'Faster' };
+
+  const saved = await send(address, 'PUT', '/edit', edit);
+
+  const { body: commits } = await send(address, 'GET', '/commitHistory?repoName=saved-song');
+  expect(Array.isArray(commits) && fieldOf(commits[0], 'sha')).toBe(fieldOf(saved.body, 'sha'));
+});
+
+test('a project tracked without a description has none', async () => {
+  const address = await startPlanet();
+  await send(address, 'POST', '/create', { repoName: 'wordless', projectData: 'b25l' });
+
+  expect(rowOf('wordless')).toMatchObject({ description: '' });
+});
+
+test('two people whose projects have the same name get two links', async () => {
+  const address = await startPlanet();
+  const first = await make(address, 'Heart-and-soul');
+  const body = { repoName: 'Heart-and-soul', projectData: 'dHdv' };
+  const second = await sendAs('ben')(address, 'POST', '/create', body);
+
+  expect(fieldOf(first.body, 'repository')).toBe('Heart-and-soul');
+  expect(String(fieldOf(second.body, 'repository'))).toMatch(/^Heart-and-soul-.{36}$/);
+});

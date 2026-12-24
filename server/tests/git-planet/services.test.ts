@@ -28,6 +28,7 @@ const NAME_TAKEN = Object.assign(new Error('Repository creation failed.'), {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  github.request.mockResolvedValue({ data: { commit: { sha: 'c1' } } });
 });
 
 test('createRepo makes a public repo with the save, metadata and topics', async () => {
@@ -60,7 +61,11 @@ test('createRepo adds a random ending when the name is taken', async () => {
     .mockRejectedValueOnce(NAME_TAKEN)
     .mockImplementation((_route: string, params: { name?: string }) =>
       Promise.resolve({
-        data: { name: params.name, html_url: `https://github.com/test-org/${String(params.name)}` },
+        data: {
+          name: params.name,
+          html_url: `https://github.com/test-org/${String(params.name)}`,
+          commit: { sha: 'c1' },
+        },
       }),
     );
 
