@@ -3,6 +3,7 @@ import { fieldOf } from '../../json.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { statusOf } from '../lib/http-error.ts';
+import { countOffers } from '../services/count-offers.ts';
 
 /** POST /closePR, for the owner: turns down offer `number` on their project, and frees its space. */
 export async function handleCloseOffer(
@@ -17,6 +18,7 @@ export async function handleCloseOffer(
   }
   try {
     await getGitHost().closePull(repoName, number);
+    await countOffers(repoName);
     res.json({ success: true });
   } catch (error) {
     if (statusOf(error) === 404) res.status(404).json({ error: 'No such open offer' });

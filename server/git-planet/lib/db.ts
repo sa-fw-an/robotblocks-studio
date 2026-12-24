@@ -7,6 +7,7 @@ import {
   DELETED_NAMES_TABLE,
   PROJECT_TABLES,
   SEARCH_INDEX,
+  OPEN_OFFERS_TABLE,
   SENT_SAVES_TABLE,
 } from './db-tables.ts';
 
@@ -26,6 +27,7 @@ export function openDatabase(path: string): DatabaseSync {
   db.exec(PROJECT_TABLES);
   db.exec(ACCOUNT_TABLES);
   db.exec(DELETED_NAMES_TABLE);
+  db.exec(OPEN_OFFERS_TABLE);
   db.exec(SENT_SAVES_TABLE);
   db.exec(SEARCH_INDEX);
   return db;

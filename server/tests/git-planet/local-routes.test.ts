@@ -4,6 +4,7 @@ import { fieldOf } from '../../json.ts';
 import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
 import { asDataUrl, pngOfSize } from './sample-pictures.ts';
+import { signedInAs } from './test-accounts.ts';
 
 // No mocks: the git routes run end to end against the local stand-in for GitHub.
 const folder = useTemporaryLocalGithub();
@@ -67,6 +68,18 @@ test('thumbnail and download give the picture and a zip file', async () => {
       .subarray(0, 2)
       .toString(),
   ).toBe('PK');
+});
+
+test('a remix starts with the picture of the project it copies', async () => {
+  const address = await startPlanet();
+  const { repository } = await createProject(address, 'painted-song');
+
+  const { body: fork } = await send(address, 'POST', '/fork', { repositoryName: repository });
+  const picture = await fetch(`${address}/thumbnail/${String(fieldOf(fork, 'repoName'))}`, {
+    headers: signedInAs('ana'),
+  });
+
+  expect(Buffer.from(await picture.arrayBuffer())).toEqual(PNG);
 });
 
 test('a project shared again with no picture shows none, not its old one', async () => {

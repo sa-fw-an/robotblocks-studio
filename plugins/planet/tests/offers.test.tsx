@@ -39,6 +39,14 @@ test('changes others offered show under Time travel, each to open', async () => 
   });
 });
 
+test('the card of a project says how many changes were offered to it', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...HISTORY, '/openPR': [OFFER] });
+  await showPlanet({ shown: 'mine' });
+
+  expect(await screen.findByText('Changes offered: 1')).toBeDefined();
+});
+
 test('an offered change can be turned down, and leaves the list', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const answers: Parameters<typeof fakeServer>[0] = { ...HISTORY, '/openPR': [OFFER] };

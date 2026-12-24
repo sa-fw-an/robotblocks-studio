@@ -59,6 +59,11 @@ function MineCard({ planet, mine, isPicked, pick }: CardProps): ReactNode {
           <strong className="planet-card-title">{mine.title}</strong>
           <span className="planet-card-meta">{statusOf(planet, mine)}</span>
           {isOpenHere && <span className="planet-badge">{find('mineList.openHere')}</span>}
+          {mine.offers > 0 && (
+            <span className="planet-badge">
+              {find('mineList.offers').replace('{count}', String(mine.offers))}
+            </span>
+          )}
         </span>
       </button>
     </li>

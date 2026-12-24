@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { readToken } from '../own-projects';
+import { changeMine } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import type { Offer } from '../read-versions';
 import { fetchOffers } from '../version-calls';
@@ -18,12 +19,17 @@ function useOffers(planet: Planet, repoName: string): Offer[] | null {
     if (planet.isBusy) return undefined;
     let isShown = true;
     void fetchOffers(planet.server, repoName, readToken(planet.state)).then((answer) => {
-      if (isShown && answer.isOk) setOffers(answer.value);
+      if (!isShown || !answer.isOk) return;
+      const open = answer.value;
+      setOffers(open);
+      planet.state.remember((memory) =>
+        changeMine(memory, repoName, (mine) => ({ ...mine, offers: open.length })),
+      );
     });
     return () => {
       isShown = false;
     };
-  }, [planet.server, repoName, planet.isBusy]);
+  }, [planet.server, planet.state, repoName, planet.isBusy]);
   return offers;
 }
 

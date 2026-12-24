@@ -22,6 +22,8 @@ export type MyProject = {
   remixedFrom: Credit | null;
   // Shown to everyone on Planet, or only found here.
   isShown: boolean;
+  // How many changes others offered wait for an answer, as last seen.
+  offers: number;
   // The version the open project is at, a sha or a waiting draft's id; null at the newest.
   here: string | null;
   // The newest few versions last seen, so Time travel shows something offline.
@@ -107,6 +109,7 @@ function readMyProject(value: PlainValue): MyProject | undefined {
     project: textOf(value.project) ?? null,
     remixedFrom: readCredit(value.remixedFrom),
     isShown: value.isShown === true,
+    offers: typeof value.offers === 'number' ? value.offers : 0,
     here: textOf(value.here) ?? null,
     recent: recent.filter((version) => version !== undefined),
   };
@@ -200,5 +203,6 @@ export function newMine(
   project: string | null,
   remixedFrom: Credit | null = null,
 ): MyProject {
-  return { ...made, ownerKey: null, project, remixedFrom, isShown: false, here: null, recent: [] };
+  const nothingYet = { ownerKey: null, isShown: false, offers: 0, here: null, recent: [] };
+  return { ...made, ...nothingYet, project, remixedFrom };
 }

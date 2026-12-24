@@ -74,6 +74,36 @@ test('only the owner of a project reads what was offered to it, even when it is 
   expect(await readOffers(address, 'liked-song')).toHaveLength(1);
 });
 
+test('a stranger cannot read an offer by guessing its branch or the start of its sha', async () => {
+  const { address, offer } = await startWithRemix('open-song');
+  shareOnPlanet('open-song');
+  await offer('dHdv');
+  const branches = await githubLocal.listOpenPulls('open-song');
+  const branch = String(branches[0]?.head.ref);
+  const sha = await githubLocal.getBranchSha('open-song', branch);
+  const read = async (version: string) =>
+    (await fetch(`${address}/getProjectDataAtCommit?repoName=open-song&sha=${version}`)).status;
+
+  expect(await read('main')).toBe(200);
+  expect(await read(branch)).toBe(404);
+  expect(await read(sha.slice(0, 4))).toBe(404);
+});
+
+test('the list of my projects says how many offers wait, until they are turned down', async () => {
+  const { address, mine, offer } = await startWithRemix('wanted-song');
+  const listMine = async () => {
+    const response = await fetch(`${address}/mine`, { headers: signedInAs('ana') });
+    return JSON.stringify(await response.json());
+  };
+  const row = (offers: number) => `"remixedFrom":"","offers":${String(offers)}`;
+
+  expect(await listMine()).toContain(row(0));
+  await offer('dHdv');
+  expect(await listMine()).toContain(row(1));
+  await post(address, '/closePR', { ...mine, number: 1 });
+  expect(await listMine()).toContain(row(0));
+});
+
 test('one caller cannot take up all the offers a project keeps', async () => {
   const { offer } = await startWithRemix('popular-song');
 
