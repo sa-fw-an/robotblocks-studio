@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, FocusEvent, ReactNode, RefObject } from 'react';
+import type { CSSProperties, FocusEvent, MouseEvent, ReactNode, RefObject } from 'react';
 import { DropdownOptions, optionId } from './dropdown-options';
 import type { DropdownOption } from './dropdown-options';
 import { placeList } from './dropdown-place';
@@ -72,6 +72,11 @@ function useActiveIndex(listId: string, options: readonly DropdownOption[], valu
     document.getElementById(optionId(listId, activeIndex))?.scrollIntoView({ block: 'nearest' });
   }, [listId, activeIndex]);
   return [activeIndex, setActiveIndex] as const;
+}
+
+/** Gives a pressed list button the focus, which Safari doesn't. The open list would close, and the press open it again. */
+export function focusOnPress(event: MouseEvent<HTMLButtonElement>): void {
+  event.currentTarget.focus();
 }
 
 /** Focus that leaves for somewhere else, like a press on the page, closes the list. The button toggles it itself. */

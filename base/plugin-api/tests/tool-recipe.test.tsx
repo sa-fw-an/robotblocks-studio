@@ -80,6 +80,22 @@ test('the more button opens a menu and focuses its first item', () => {
   expect(document.activeElement?.textContent).toBe('Rename');
 });
 
+// Safari focuses the nearest part around a pressed button that can have the focus, not the button.
+test('a press on an action counts in Safari, where the pressed button gets no focus', () => {
+  const pressed: string[] = [];
+  const place = showBarWithMore(pressed);
+  click(place.querySelector('[aria-haspopup="menu"]'));
+  const share = place.querySelectorAll('[role="menuitem"]')[1];
+
+  act(() => {
+    share?.parentElement?.closest<HTMLElement>('[tabindex]')?.focus();
+    if (share?.closest('[tabindex]') === null) (document.activeElement as HTMLElement).blur();
+  });
+  click(share);
+
+  expect(pressed).toEqual(['Share']);
+});
+
 test('arrow keys move through the menu and wrap round', () => {
   const place = showBarWithMore();
   click(place.querySelector('[aria-haspopup="menu"]'));
