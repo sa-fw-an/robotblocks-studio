@@ -126,3 +126,7 @@ test('each beat lasts its note value: at 90, 1/8 a third of a second, 1/2 four t
   expect(beatMilliseconds({ top: 1, bottom: 2 }, 90)).toBeCloseTo(1333.33);
   expect(beatMilliseconds({ top: 1, bottom: 16 }, 90)).toBeCloseTo(166.67);
 });
+
+test('a beat value typed far too big stops at 10,000', () => {
+  expect(makeMeter(4, { top: 1e308, bottom: 4 }).beatValue).toEqual({ top: 10_000, bottom: 4 });
+});
