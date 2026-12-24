@@ -55,17 +55,20 @@ function repairBlocks(data: Fields): OpenProblem[] {
     return [{ kind: 'badField', field: 'blocks' }];
   }
   const badIds = Object.keys(blocks).filter((id) => !isBlock(blocks[id]));
-  data.blocks = Object.fromEntries(Object.entries(blocks).filter(([id]) => !badIds.includes(id)));
+  data.blocks = Object.fromEntries(Object.entries(blocks).filter(([, block]) => isBlock(block)));
   return badIds.map((id): OpenProblem => ({ kind: 'badBlock', block: id }));
 }
 
 function placeStacksWithoutPosition(stacks: unknown[]): OpenProblem[] {
   const placed = stacks.filter(isFields);
   const problems: OpenProblem[] = [];
+  let placedYs = placed.flatMap((stack) => (isPlace(stack.y) ? [stack.y] : []));
   for (const stack of placed) {
     if (isPlace(stack.x) && isPlace(stack.y)) continue;
-    const placedYs = placed.flatMap((other) => (isPlace(other.y) ? [other.y] : []));
-    Object.assign(stack, findFreeSpace(placedYs));
+    const place = findFreeSpace(placedYs);
+    Object.assign(stack, place);
+    // Each placed stack is the lowest, so the next needs only its place.
+    placedYs = [place.y];
     if (typeof stack.top === 'string') {
       problems.push({ kind: 'stackWithoutPosition', block: stack.top });
     }
