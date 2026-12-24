@@ -219,6 +219,25 @@ describe('Opening a file with each problem repairs it and lists it in the report
   });
 });
 
+test('blocks nested 1,000 deep are split into stacks of at most 300, so the editor can draw them', () => {
+  const { setup } = makeSetup();
+  const program = createProgram(setup, makeProject({}, []));
+  const blocks: Record<string, ProjectBlock> = { b1000: PRINT_A };
+  for (let depth = 1; depth < 1000; depth++) {
+    const inside = { do: `b${String(depth + 1)}` };
+    blocks[`b${String(depth)}`] = { name: 'logic.repeat', slots: { times: 1 }, inside };
+  }
+
+  const problems = program.open(JSON.stringify(makeProject(blocks, [START_AT_TOP])));
+
+  expect(problems).toEqual([
+    { kind: 'tooDeep', block: 'b301' },
+    { kind: 'tooDeep', block: 'b601' },
+    { kind: 'tooDeep', block: 'b901' },
+  ]);
+  expect(stackTops(program.read())).toEqual(['b1', 'b301', 'b601', 'b901']);
+});
+
 test('a file with 45,000 loose blocks opens in seconds, each block in its own stack', () => {
   const { setup } = makeSetup();
   const program = createProgram(setup, makeProject({}, []));
