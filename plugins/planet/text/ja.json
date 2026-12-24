@@ -148,7 +148,7 @@
     "name": "タイトル",
     "description": "説明",
     "tags": "タグ",
-    "newTag": "ほかのタグ",
+    "newTag": "新しいタグ",
     "addTag": "追加",
     "tagsNote": "タグは {count} 個まで。",
     "confirm": "公開する",

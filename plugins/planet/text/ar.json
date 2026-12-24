@@ -148,7 +148,7 @@
     "name": "العنوان",
     "description": "الوصف",
     "tags": "الوسوم",
-    "newTag": "وسم آخر",
+    "newTag": "وسم جديد",
     "addTag": "أضف",
     "tagsNote": "حتى {count} وسوم.",
     "confirm": "شارك",

@@ -128,3 +128,17 @@ test('a project that is deleted already leaves My projects too', async () => {
     expect(planet.readMemory().mine).toEqual([]);
   });
 });
+
+test('Enter in the tag box adds the tag and keeps the form open', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer(ANSWERS);
+  await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Edit details…');
+  const box = await screen.findByLabelText<HTMLInputElement>('New tag');
+  fireEvent.change(box, { target: { value: 'happy tune' } });
+  fireEvent.keyDown(box, { key: 'Enter' });
+
+  const chip = screen.getByRole('button', { name: 'happy-tune' });
+  expect(chip.getAttribute('aria-pressed')).toBe('true');
+  expect(box.value).toBe('');
+});

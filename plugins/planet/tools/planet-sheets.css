@@ -250,8 +250,19 @@
 .planet-tag-add {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
   gap: 0.5rem;
+}
+
+/* A dialog box gives its buttons a margin and a height of their own; here they line up with the boxes. */
+.rbs-dialog .planet-form :is(.planet-tag-add, .planet-chips) button {
+  min-height: 2.375rem;
+  margin: 0;
+}
+
+@media (pointer: coarse) {
+  .rbs-dialog .planet-form :is(.planet-tag-add, .planet-chips) button {
+    min-height: var(--rbs-touch);
+  }
 }
 
 .planet-preview {

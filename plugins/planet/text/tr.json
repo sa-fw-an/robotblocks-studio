@@ -148,7 +148,7 @@
     "name": "Başlık",
     "description": "Açıklama",
     "tags": "Etiketler",
-    "newTag": "Başka bir etiket",
+    "newTag": "Yeni etiket",
     "addTag": "Ekle",
     "tagsNote": "En fazla {count} etiket.",
     "confirm": "Paylaş",

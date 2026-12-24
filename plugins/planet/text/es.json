@@ -148,7 +148,7 @@
     "name": "Título",
     "description": "Descripción",
     "tags": "Etiquetas",
-    "newTag": "Otra etiqueta",
+    "newTag": "Etiqueta nueva",
     "addTag": "Añadir",
     "tagsNote": "Hasta {count} etiquetas.",
     "confirm": "Compartir",
