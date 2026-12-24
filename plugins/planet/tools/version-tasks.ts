@@ -80,7 +80,7 @@ export function roomLeft(waiting: number): number {
   return Math.max(0, MOST_WAITING_VERSIONS - waiting);
 }
 
-/** A moment's save text: a draft has it with it; a version's is fetched from Planet. */
+/** A moment's save text: a draft has it with it; a version's is fetched from Planet once. */
 export async function saveOf(
   parts: TaskParts,
   target: MyProject,
@@ -88,7 +88,9 @@ export async function saveOf(
 ): Promise<Answer<string>> {
   if (moment.kind === 'draft') return { isOk: true, value: moment.draft.save };
   const version = { repoName: target.repoName, sha: moment.version.sha };
-  return fetchSaveAt(parts.server, version, readToken(parts.planet));
+  return parts.planet.versionSaves.read(`${version.repoName}:${version.sha}`, () =>
+    fetchSaveAt(parts.server, version, readToken(parts.planet)),
+  );
 }
 
 /** Opens one moment the way Open a file… does: the app asks whether to replace or merge. Replaced, the
