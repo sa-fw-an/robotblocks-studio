@@ -32,3 +32,14 @@ export function refuseHidden(from: 'query' | 'params' | 'body', field: string): 
     else res.status(404).json({ error: 'not-shared' });
   };
 }
+
+/** Lets only the owner of the project in `?repo=` read what was offered to it: an offer holds the save of a remix that
+ * its maker may not have shared. */
+export const refuseOthersOffers: RequestHandler = (req, res, next) => {
+  const repoName = textField(req.query, 'repo');
+  const account = signedInAccount(req);
+  if (!repoName) next();
+  else if (account === undefined) askToSignIn(res);
+  else if (account.accountId === ownerOf(repoName)) next();
+  else res.status(403).json({ error: 'Not your project' });
+};

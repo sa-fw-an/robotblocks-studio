@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { httpError } from '../../git-planet/lib/http-error.ts';
 import { fieldOf } from '../../json.ts';
-import { useTemporaryLocalGithub } from './local-folder.ts';
+import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { startPlanet } from './planet-server.ts';
 import { signedInAs } from './test-accounts.ts';
 
@@ -61,6 +61,18 @@ async function readOffers(address: string, repoName: string): Promise<unknown[]>
   const list: unknown = await response.json();
   return Array.isArray(list) ? Array.from<unknown>(list) : [];
 }
+
+test('only the owner of a project reads what was offered to it, even when it is shared', async () => {
+  const { address, offer } = await startWithRemix('liked-song');
+  shareOnPlanet('liked-song');
+  await offer('dHdv');
+  const read = async (headers: Record<string, string>) =>
+    (await fetch(`${address}/openPR?repo=liked-song`, { headers })).status;
+
+  expect(await read({})).toBe(401);
+  expect(await read(signedInAs('ben'))).toBe(403);
+  expect(await readOffers(address, 'liked-song')).toHaveLength(1);
+});
 
 test('one caller cannot take up all the offers a project keeps', async () => {
   const { offer } = await startWithRemix('popular-song');

@@ -238,7 +238,6 @@ test.each([
   '/getProjectData?repoName=song',
   '/getProjectDataAtCommit?repoName=song&sha=abc',
   '/commitHistory?repoName=song',
-  '/openPR?repo=song',
   '/thumbnail/song',
 ])('while GitHub is down, %s answers busy', async (path) => {
   const address = await startPlanet();
