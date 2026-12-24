@@ -1,5 +1,5 @@
 import { isIntroSeen } from '@rbs/app';
-import type { PlainValue } from '@rbs/plugin-api';
+import type { PlainValue, PluginInfo } from '@rbs/plugin-api';
 import { readPresetChoice } from '../presets/preset-choice';
 
 /** The start screen to show over the window now: the intro, then the picker, each only once; then none. */
@@ -16,4 +16,14 @@ export function findStartScreen(values: Readonly<Record<string, PlainValue>>): S
 export function isLinkVisit(addressSearch: string): boolean {
   const named = [...new URLSearchParams(addressSearch).values()];
   return named.some((value) => value !== '');
+}
+
+/** The plugins that open the link in the address, so a shared link works whatever preset the visitor has. */
+export function findLinkPlugins(plugins: readonly PluginInfo[], addressSearch: string): string[] {
+  const named = [...new URLSearchParams(addressSearch)]
+    .filter(([, value]) => value !== '')
+    .map(([name]) => name.toLowerCase());
+  return plugins
+    .filter(({ linkNames = [] }) => linkNames.some((name) => named.includes(name)))
+    .map(({ name }) => name);
 }

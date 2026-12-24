@@ -27,13 +27,13 @@ import {
 } from '@rbs/app/storage';
 import type { Database } from '@rbs/app/storage';
 import { baseClock } from '@rbs/engine';
-import { choosePlugins, keepPluginsOff, listReplaceKeepers } from '@rbs/kernel';
+import { choosePlugins, keepPluginsOff, listReplaceKeepers, turnPluginsOn } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
 import type { PlainValue } from '@rbs/plugin-api';
 import { catalog } from '../catalog';
 import { presetValuesByFullName } from '../joined-settings';
 import { keepLoadedFilesOffline } from '../offline/keep-files-offline';
-import { readCustomPresets, readPresetChoice } from '../presets/preset-choice';
+import { PRESET_CHANGES_KEY, readCustomPresets, readPresetChoice } from '../presets/preset-choice';
 import { findFirstBlocks } from '../presets/first-blocks';
 import { DEFAULT_PRESET_ID, findPreset } from '../presets/shipped-presets';
 import { APP_VERSION, startBase } from '../start-base';
@@ -52,6 +52,7 @@ import { CATALOG_INFOS } from './PluginsSettings';
 import { makePluginSet } from './plugin-set';
 import type { PluginSet, PluginSetView } from './plugin-set';
 import { withPresetUnderneath } from './settings-with-preset';
+import { findLinkPlugins } from './start-flow';
 import { waitForWords } from './waiting-notifications';
 
 type Opened = { database: Database; channelName: string };
@@ -153,6 +154,8 @@ type EarlyParts = Pick<
 > & {
   people: PeopleStore;
   storedValues: StoredValues;
+  // The plugins that open the link in the page's address.
+  linkPlugins: string[];
   languageWords: Promise<LanguageWords>;
 };
 
@@ -162,7 +165,7 @@ async function startParts(
   opened: Opened,
   early: EarlyParts,
 ): Promise<AppParts> {
-  const { storedValues, languageWords, people, ...shared } = early;
+  const { storedValues, linkPlugins, languageWords, people, ...shared } = early;
   const { notify } = early.waitingNotifications;
   const base = first.base;
   const source = connectProgram(base.program, base.kernel.messages);
@@ -176,6 +179,8 @@ async function startParts(
   const storage = await startStorage(base, opened, { source, otherTab, setNow, notify });
   const storedSettings = keepUserSettings(storage.appStorage, storedValues);
   const pluginSet = startPluginSet(first, storage, storedSettings);
+  // What a link turned on stays on, so a reload of its project or room still has it.
+  if (linkPlugins.length > 0) void storedSettings.change(PRESET_CHANGES_KEY, first.changes);
   late.pluginSet = pluginSet;
   return {
     pluginSet,
@@ -255,6 +260,17 @@ function startFirstBase(
   });
 }
 
+// The preset and changes to start with. A plugin that a link in the address needs is turned on, or the link would do nothing.
+function firstChoice(
+  storedValues: StoredValues,
+  linkPlugins: string[],
+): Omit<PluginSetView, 'base'> {
+  const choice = readPresetChoice(storedValues);
+  const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(storedValues));
+  const changes = keepPluginsOff(CATALOG_INFOS, preset, choice.changes);
+  return { preset, changes: turnPluginsOn(preset, changes, linkPlugins) };
+}
+
 /** Reads the chosen preset, starts the base with its plugins, opens storage and the last project, then draws the app. */
 export async function startApp(rootElement: HTMLElement): Promise<void> {
   // The browser may offer to install before anything else is ready, so the app listens first.
@@ -263,9 +279,8 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const database = await openBrowserDatabase(channelName);
   // The preset choice is stored with the user's settings, and picks the plugins to start.
   const storedValues = await readUserSettings(database);
-  const choice = readPresetChoice(storedValues);
-  const preset = findPreset(choice.presetId ?? DEFAULT_PRESET_ID, readCustomPresets(storedValues));
-  const first = { preset, changes: keepPluginsOff(CATALOG_INFOS, preset, choice.changes) };
+  const linkPlugins = findLinkPlugins(CATALOG_INFOS, location.search);
+  const first = firstChoice(storedValues, linkPlugins);
   // Made before the base, so plugins can speak, notify and open tools from their start.
   const announcer = makeAnnouncer();
   const notifications = makeNotificationStore(announcer);
@@ -278,8 +293,9 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
     serverConnector: makeServerConnector(),
     people: makePeopleStore(),
     storedValues,
+    linkPlugins,
     // The words load while the base starts, since they need only the stored settings.
-    languageWords: startWords(storedValues, preset),
+    languageWords: startWords(storedValues, first.preset),
   };
   const started: { parts?: AppParts } = {};
   connectToServer(early.serverConnector);
