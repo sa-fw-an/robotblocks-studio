@@ -8,6 +8,7 @@ import type { MyProject } from '../planet-memory';
 import { readSession, readToken } from '../own-projects';
 import { NO_ANSWER, SIGN_IN } from '../planet-request';
 import type { Answer } from '../planet-request';
+import type { PlanetState } from '../planet-state';
 import { saveVersion } from '../project-calls';
 import { saveToText, textToSave } from '../save-text';
 import { fetchSaveAt } from '../version-calls';
@@ -20,11 +21,14 @@ import type { TaskParts } from './task-parts';
 // Saving or going back works on the open project, so it stops when that is not the one asked about.
 const OTHER_OPEN = 'problems.otherOpen';
 
+/** A moment as it was when Save was pressed. */
+type MomentToSave = { project: Project; id: string; message: string; save: string };
+
 // Offline, the version waits as a draft, and goes to Planet when the browser is back online.
 async function saveLater(
   parts: TaskParts,
   target: MyProject,
-  { project, ...moment }: { project: Project; id: string; message: string; save: string },
+  { project, ...moment }: MomentToSave,
 ) {
   const drafts = await parts.planet.openDrafts();
   const created = new Date().toISOString();
@@ -46,16 +50,10 @@ async function isBehindDrafts({ api, planet }: TaskParts, { repoName }: MyProjec
   return hasDraftToSend(planet, repoName);
 }
 
-/** Save this moment: sends the open project as a new version of the project of mine that tracks it.
- * Offline, or while the project itself or an older moment waits to go, it waits as a draft. */
-export async function saveMomentTask(parts: TaskParts, message: string, asked: MyProject) {
-  const project = parts.api.program.read();
-  const save = saveToText(await parts.api.files.saveFile());
+async function sendMoment(parts: TaskParts, moment: MomentToSave, asked: MyProject) {
+  const { project } = moment;
   const target = findIfOpen(parts.planet.readMemory(), asked, project.id);
   if (target === undefined) return OTHER_OPEN;
-  // Kept for a second try when no answer comes, so Planet never saves the moment twice.
-  const id = crypto.randomUUID();
-  const moment = { project, id, message: message.trim(), save };
   const later = () => saveLater(parts, target, moment);
   if (isWaiting(target) || !navigator.onLine) return later();
   return withOwned(parts, target, async (owned) => {
@@ -73,6 +71,26 @@ export async function saveMomentTask(parts: TaskParts, message: string, asked: M
     parts.planet.markSaved(project);
     return 'done.momentSaved';
   });
+}
+
+// The last save each Planet started, so the next one waits for it: a quick save must not overtake a slow one.
+const lastSaves = new WeakMap<PlanetState, Promise<unknown>>();
+
+/** Save this moment: sends the open project as a new version of the project of mine that tracks it, after the moments
+ * saved before it. Offline, or while the project itself or an older moment waits to go, it waits as a draft. */
+export function saveMomentTask(parts: TaskParts, message: string, asked: MyProject) {
+  const project = parts.api.program.read();
+  const saveFile = parts.api.files.saveFile();
+  const send = async () => {
+    const save = saveToText(await saveFile);
+    // The id is kept for a second try when no answer comes, so Planet never saves the moment twice.
+    const moment = { project, id: crypto.randomUUID(), message: message.trim(), save };
+    return sendMoment(parts, moment, asked);
+  };
+  const before = lastSaves.get(parts.planet) ?? Promise.resolve();
+  const saving = before.then(send, send);
+  lastSaves.set(parts.planet, saving);
+  return saving;
 }
 
 /** How many more versions of a project may wait offline. */
