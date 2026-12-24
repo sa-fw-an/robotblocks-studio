@@ -4,7 +4,7 @@ import { answerFailure } from '../lib/answer-failure.ts';
 import { textField } from '../lib/request-fields.ts';
 import { updateProjectDataFile } from '../services/update-repo.ts';
 
-/** PUT /edit, for the owner: commits a new `projectData` with `commitMessage`. */
+/** PUT /edit, for the owner: commits a new `projectData` with `commitMessage`, and answers the new version's sha. */
 export async function handleEditProject(
   req: Request,
   res: Response,
@@ -17,11 +17,11 @@ export async function handleEditProject(
     return;
   }
   try {
-    await updateProjectDataFile(repoName, projectData, commitMessage);
+    const sha = await updateProjectDataFile(repoName, projectData, commitMessage);
     getDb()
       .prepare('UPDATE projects SET updatedAt = ? WHERE repoName = ?')
       .run(new Date().toISOString(), repoName);
-    res.status(200).json({ message: 'Project updated successfully' });
+    res.status(200).json({ message: 'Project updated successfully', sha });
   } catch (error) {
     answerFailure(res, 'handleEditProject', error, 'Failed to update project');
   }

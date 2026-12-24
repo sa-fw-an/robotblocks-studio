@@ -76,7 +76,8 @@ test('forkHistory copies every commit, plus one that says where it came from', a
   const { body: commits } = await send(address, 'GET', `/commitHistory?repoName=${forkName}`);
 
   expect(status).toBe(200);
-  expect(fieldOf(body, 'projectData')).toBe('b25l');
+  // The same encoding as /fork: the repo's JSON, URI-encoded, as base64.
+  expect(atob(String(fieldOf(body, 'projectData')))).toBe(encodeURIComponent('"b25l"'));
   const messages = listOf(commits).map((commit) => fieldOf(fieldOf(commit, 'commit'), 'message'));
   expect(messages[0]).toBe('Update metaData.json for the new copy');
   expect(messages).toContain('Add projectData.json');

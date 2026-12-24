@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { runGit } from '../lib/run-git.ts';
-import { makeForkMeta, shortName } from './fork-repo.ts';
+import { encodeSave, makeForkMeta, shortName } from './fork-repo.ts';
 import { orUndoRepo } from './undo-new-repo.ts';
 
 const BOT = { name: 'Planet Bot', email: 'planet-bot@users.noreply.github.com' };
@@ -12,7 +12,7 @@ const BOT = { name: 'Planet Bot', email: 'planet-bot@users.noreply.github.com' }
 /** What a fork with history gives back: its repo, its save and its description. */
 export type ForkWithHistory = {
   repoName: string;
-  projectData: unknown;
+  projectData: string;
   description: string;
 };
 
@@ -60,7 +60,7 @@ export async function forkWithHistory(
       const push = await host.pushAccess(repoName);
       await runGit(['-C', folder, 'push', '--', push.url, 'HEAD:main'], push.env);
       host.noteSize(repoName);
-      const projectData = readJsonFile(join(folder, 'projectData.json'), {});
+      const projectData = encodeSave(readFileSync(join(folder, 'projectData.json'), 'utf8'));
       const description = await host.getDescription(originalRepo);
       return { repoName, projectData, description };
     });

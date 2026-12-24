@@ -46,7 +46,8 @@ export type GitHost = {
   getFileSha(repo: string, path: string, ref?: string): Promise<string>;
   /** The size of a project's save, without reading it. */
   saveBytes(repo: string, ref?: string): Promise<number>;
-  putFile(repo: string, file: FileToPut): Promise<void>;
+  /** Commits the file, and gives back the commit's sha. */
+  putFile(repo: string, file: FileToPut): Promise<string>;
   listCommits(repo: string): Promise<unknown[]>;
   getBranchSha(repo: string, branch: string): Promise<string>;
   createBranch(repo: string, branch: string, sha: string): Promise<NewBranch>;

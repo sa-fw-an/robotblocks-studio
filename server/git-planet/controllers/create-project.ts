@@ -19,7 +19,7 @@ function readCreateBody(body: unknown) {
   return {
     repoName,
     theme: textOrDefault(body, 'theme', 'default'),
-    description: textField(body, 'description') || 'RobotBlocks Studio project',
+    description: textField(body, 'description')?.trim() ?? '',
     projectName: textOrDefault(body, 'projectName', repoName).trim(),
     thumbnail: readPicture(thumbnail),
   };

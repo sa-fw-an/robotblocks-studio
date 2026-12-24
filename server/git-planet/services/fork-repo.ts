@@ -28,6 +28,11 @@ export function shortName(repo: string): string {
   return repo.slice(0, MOST_KEPT_NAME_CHARS);
 }
 
+/** A save as the app reads it from a new fork: encoded the way getProjectData encodes an older repo's save. */
+export function encodeSave(text: string): string {
+  return Buffer.from(encodeURIComponent(text)).toString('base64');
+}
+
 /** Copies a project's newest save into a new repo of its own. */
 export async function forkRepo(originalRepo: string, projectName: string): Promise<Fork> {
   const host = getGitHost();
@@ -46,9 +51,7 @@ export async function forkRepo(originalRepo: string, projectName: string): Promi
     for (const [path, base64] of Object.entries(files)) {
       await host.putFile(repoName, { path, message: `Add ${path}`, base64 });
     }
-    // Encoded the way getProjectData encodes an older repo's save, so the app decodes it the same way.
-    const encodedProjectData = Buffer.from(encodeURIComponent(save.text)).toString('base64');
     const description = await host.getDescription(originalRepo);
-    return { repoName, projectData: encodedProjectData, description };
+    return { repoName, projectData: encodeSave(save.text), description };
   });
 }
