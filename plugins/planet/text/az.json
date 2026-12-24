@@ -144,6 +144,7 @@
   "shareDialog": {
     "title": "Planetdə paylaş",
     "intro": "Planetdəki hər kəs onu tapa, aça və remiks edə bilər.",
+    "unsaved": "Başqaları ən son saxladığın anı alacaq, ondan sonra etdiyin dəyişikliklər olmadan.",
     "name": "Başlıq",
     "description": "Təsvir",
     "tags": "Teqlər",

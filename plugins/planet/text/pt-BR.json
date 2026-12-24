@@ -144,6 +144,7 @@
   "shareDialog": {
     "title": "Compartilhar no Planeta",
     "intro": "Todo mundo no Planeta pode encontrar, abrir e remixar.",
+    "unsaved": "Os outros recebem o seu momento salvo mais recente, sem as mudanças feitas depois.",
     "name": "Título",
     "description": "Descrição",
     "tags": "Etiquetas",

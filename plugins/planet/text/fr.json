@@ -144,6 +144,7 @@
   "shareDialog": {
     "title": "Partager sur Planète",
     "intro": "Tout le monde sur Planète peut le trouver, l'ouvrir et le remixer.",
+    "unsaved": "Les autres reçoivent ton dernier moment enregistré, sans les changements faits après.",
     "name": "Titre",
     "description": "Description",
     "tags": "Étiquettes",

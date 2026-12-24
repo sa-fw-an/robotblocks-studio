@@ -126,8 +126,10 @@ function placeOf({ planet }: TaskParts, moment: Moment): string | null {
 
 /** Go back to this version: puts a moment in place of the open project, and notes the project is there. */
 export async function goBackTask(parts: TaskParts, target: MyProject, moment: Moment) {
+  const before = { project: parts.api.program.read(), here: target.here };
   const problem = await restore(parts, target, moment);
   if (problem !== undefined) return problem;
+  parts.planet.beforeGoingBack = before;
   const here = placeOf(parts, moment);
   const openId = parts.api.program.read().id;
   parts.planet.remember((memory) => {
