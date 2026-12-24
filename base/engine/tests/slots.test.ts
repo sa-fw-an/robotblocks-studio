@@ -249,3 +249,10 @@ test('an empty slot of a plugged block fails that plugged block', async () => {
 
   expect(result.errors).toMatchObject([{ data: { block: 'v1', code: 'empty' } }]);
 });
+
+test('a growing slot with nothing saved yet runs with its default values', async () => {
+  const result = await runBlock({ name: 'slots.showList' });
+
+  expect(result.errors).toEqual([]);
+  expect(shown(result)).toEqual([[0, 0]]);
+});
