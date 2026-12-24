@@ -1,7 +1,7 @@
 import { fractionToText, readFraction } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 
-const PLAIN_NUMBER = /^-?(\d+\.?\d*|\.\d+)$/;
+const PLAIN_NUMBER = /^-?(\d+(\.\d*)?|\.\d+)$/;
 
 /** Reads typed text like `3`, `-2.5` or `.5` as a number. */
 export function readNumber(text: string): number | undefined {
