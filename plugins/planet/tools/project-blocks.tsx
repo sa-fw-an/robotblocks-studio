@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
+import { readToken } from '../own-projects';
 import type { TaskParts } from './task-parts';
 import { usePromised } from './use-picture';
 
@@ -56,7 +57,10 @@ type BlocksProps = { parts: TaskParts; repoName: string };
 
 // Nothing while it loads. One that can't be read, or has no blocks, shows the blocks icon, as on Home.
 function LoadedBlocks({ parts, repoName }: BlocksProps): ReactNode {
-  const project = usePromised(() => parts.planet.sharedBlocks.read(parts, repoName), repoName);
+  const project = usePromised(
+    () => parts.planet.sharedBlocks.read({ ...parts, token: readToken(parts.planet) }, repoName),
+    repoName,
+  );
   if (project === undefined) return null;
   if (project === null || project.stacks.length === 0) return <Icon name="blocks" />;
   return <BlocksImage api={parts.api} project={project} />;

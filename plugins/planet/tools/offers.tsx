@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { readToken } from '../own-projects';
 import type { MyProject } from '../planet-memory';
 import type { Offer } from '../read-versions';
 import { fetchOffers } from '../version-calls';
@@ -16,7 +17,7 @@ function useOffers(planet: Planet, repoName: string): Offer[] {
   useEffect(() => {
     if (planet.isBusy) return undefined;
     let isShown = true;
-    void fetchOffers(planet.server, repoName).then((answer) => {
+    void fetchOffers(planet.server, repoName, readToken(planet.state)).then((answer) => {
       if (isShown && answer.isOk) setOffers(answer.value);
     });
     return () => {

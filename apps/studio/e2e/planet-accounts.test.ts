@@ -74,7 +74,7 @@ test('the owner edits the details of a project, then deletes it from Planet', as
     projectName: 'Night bus',
   });
 
-  await planet.getByRole('button', { name: 'Delete from Planet…' }).click();
+  await planet.getByRole('button', { name: 'Delete for good…' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
   await expect(planet.getByText('Deleted from Planet.')).toBeVisible();
   await expect(planet.getByText('Nothing tracked yet')).toBeVisible();

@@ -4,13 +4,12 @@ import type { SharedProject } from '../read-projects';
 import { AccountDialog } from './account-dialog';
 import { ChangePasswordDialog, DeleteAccountDialog } from './account-forms';
 import { AskDialog } from './ask-dialog';
-import { DetailsDialog } from './details-dialog';
 import type { NamedProject } from './explore-tasks';
 import { MomentDialog } from './moment-dialog';
 import { idOf } from './moments';
 import type { Moment } from './moments';
 import { wordsOf } from './moment-row';
-import { ProjectDialog } from './project-dialog';
+import { EditForm, ShareForm, TrackForm } from './project-forms';
 import { ProjectViewer } from './project-viewer';
 import { TutorialDialog } from './tutorial-dialog';
 import type { Planet } from './use-planet';
@@ -51,25 +50,6 @@ type OwnProps<Kind extends Dialog['kind']> = Omit<DialogProps<Kind>, 'showMaker'
 // Fits a branch name GitHub takes, and a short reason for a report.
 const MOST_BRANCH_CHARS = 40;
 const MOST_REASON_CHARS = 300;
-
-function FormDialog({ planet, dialog, ask }: OwnProps<'track' | 'share'>): ReactNode {
-  const isShare = dialog.kind === 'share';
-  return (
-    <ProjectDialog
-      planet={planet}
-      kind={dialog.kind}
-      startTitle={isShare ? dialog.target.title : planet.api.program.read().title}
-      send={(form) => {
-        ask(null);
-        if (dialog.kind === 'share') planet.share(form, dialog.target);
-        else planet.track(form);
-      }}
-      cancel={() => {
-        ask(null);
-      }}
-    />
-  );
-}
 
 function SaveMoment({ planet, dialog, ask }: OwnProps<'moment'>): ReactNode {
   const { target, then } = dialog;
@@ -152,29 +132,6 @@ function RemoveQuestion({ planet, dialog, ask }: OwnProps<'remove'>): ReactNode 
   );
 }
 
-function DetailsForm({ planet, dialog, ask }: OwnProps<'details'>): ReactNode {
-  return (
-    <DetailsDialog
-      planet={planet}
-      target={dialog.target}
-      save={(details) => {
-        ask(null);
-        planet.changeDetails(details, dialog.target);
-      }}
-      signIn={() => {
-        ask(null);
-        planet.state.askToSignIn(() => {
-          ask(dialog);
-          return Promise.resolve('done.signedIn');
-        });
-      }}
-      cancel={() => {
-        ask(null);
-      }}
-    />
-  );
-}
-
 function DeleteQuestion({ planet, dialog, ask }: OwnProps<'delete'>): ReactNode {
   return (
     <AskDialog
@@ -246,10 +203,11 @@ type TaskKind =
 function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
   switch (dialog.kind) {
     case 'track':
+      return <TrackForm planet={planet} dialog={dialog} ask={ask} />;
     case 'share':
-      return <FormDialog planet={planet} dialog={dialog} ask={ask} />;
+      return <ShareForm planet={planet} dialog={dialog} ask={ask} />;
     case 'details':
-      return <DetailsForm planet={planet} dialog={dialog} ask={ask} />;
+      return <EditForm planet={planet} dialog={dialog} ask={ask} />;
     case 'delete':
       return <DeleteQuestion planet={planet} dialog={dialog} ask={ask} />;
     case 'moment':

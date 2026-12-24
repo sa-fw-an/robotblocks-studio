@@ -115,15 +115,15 @@
     "notOpen": "Mepee ọrụ a ka ichekwa oge ya.",
     "waitingNote": "{count} echekwara ebe a na-eche ijikọ. {room} ọzọ nwere ike ichere.",
     "share": "Kesaa na Planet…",
-    "hide": "Zoo ya na Planet",
-    "hideNote": "Ọ bụrụgodị na ezoro ya, onye ọ bụla nwere njikọ ahụ nwere ike imepe ya.",
+    "hide": "Wepụ na Planet",
+    "hideNote": "Mgbe ewepụrụ ya, ọ dịghị onye ọzọ nwere ike imepe ya ma e wezụga gị, ọbụlagodi na njikọ ahụ.",
     "branch": "Mee alaka…",
     "duplicate": "Megharịa",
     "offer": "Nye mgbanwe m…",
     "download": "Budata",
     "pictureAlt": "Ogbo na “{message}”",
     "edit": "Dezie nkọwa…",
-    "delete": "Hichapụ na Planet…"
+    "delete": "Hichapụ kpamkpam…"
   },
   "offers": {
     "title": "Mgbanwe e nyere gị",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Soro ọrụ m",
-    "intro": "Planet na-edebe nke a dị ka oge mbụ. Ọ na-ezo ezo ruo mgbe ị kesara ya, mana onye ọ bụla nwere njikọ ahụ nwere ike imepe ya. Chekwaa oge ndị ọzọ emesịa, laghachi na nke ọ bụla n'ime ha, ma kesaa ya mgbe ị dị njikere.",
+    "intro": "Planet na-edebe nke a dị ka oge mbụ. Naanị gị nwere ike ịhụ ya ruo mgbe ị kesara ya. Chekwaa oge ndị ọzọ emesịa, laghachi na nke ọ bụla n'ime ha, ma kesaa ya mgbe ị dị njikere.",
     "name": "Aha",
     "description": "Gịnị ka ọ bụ?",
     "keyNote": "Ọ bụ nke akaụntụ gị, ya mere ị nwere ike ịgbanwe ya site na ngwaọrụ ọ bụla.",
@@ -254,7 +254,7 @@
     "tracked": "Iso ya amalitela. A na-edebe oge ọ bụla ị chekwara.",
     "trackWaiting": "Ị nọghị n'ịntanetị. Iso ya ga-amalite mgbe ị laghachiri n'ịntanetị.",
     "shared": "Ekesara ya na Planet.",
-    "hidden": "Ezoro ya. Onye ọ bụla nwere njikọ ahụ ka nwere ike imepe ya.",
+    "hidden": "Ewepụla ya na Planet. Ugbu a naanị gị nwere ike imepe ya.",
     "reported": "Akọọla ya. Daalụ.",
     "downloaded": "Ebudatala ya.",
     "momentSaved": "Echekwala oge ahụ. Ọ dị na Njem n'oge.",
@@ -275,6 +275,8 @@
     "deleted": "Ehichapụla na Planet."
   },
   "problems": {
+    "notShared": "Ekesaghị ọrụ a na Planet, ya mere naanị onye mere ya nwere ike imepe ya.",
+    "otherOpen": "Ọrụ ọzọ mepere ugbu a, ya mere ọ dịghị ihe gbanwere.",
     "off": "Sava a na-arụ ọrụ na-enweghị Planet.",
     "noAnswer": "Planet anaghị aza. Nwaa ọzọ n'oge na-adịghị anya.",
     "tooMany": "Ọ dị ọtụtụ n'otu oge. Chere obere oge, wee nwaa ọzọ.",

@@ -115,15 +115,15 @@
     "notOpen": "Öffne dieses Projekt, um seine Momente zu speichern.",
     "waitingNote": "{count} hier gespeichert warten aufs Abgleichen. {room} weitere können noch warten.",
     "share": "Auf Planet teilen…",
-    "hide": "Vor Planet verstecken",
-    "hideNote": "Auch versteckt kann es jeder öffnen, der den Link hat.",
+    "hide": "Von Planet entfernen",
+    "hideNote": "Danach kann es niemand außer dir öffnen, auch nicht mit dem Link.",
     "branch": "Einen Zweig machen…",
     "duplicate": "Verdoppeln",
     "offer": "Meine Änderungen anbieten…",
     "download": "Herunterladen",
     "pictureAlt": "Die Bühne bei „{message}“",
     "edit": "Angaben ändern…",
-    "delete": "Von Planet löschen…"
+    "delete": "Endgültig löschen…"
   },
   "offers": {
     "title": "Änderungen, die dir angeboten wurden",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Mein Projekt verfolgen",
-    "intro": "Planet behält das als ersten Moment. Es bleibt versteckt, bis du es teilst, aber wer den Link hat, kann es öffnen. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
+    "intro": "Planet behält das als ersten Moment. Nur du kannst es sehen, bis du es teilst. Speichere später mehr Momente, reise zu jedem davon zurück und teile es, wenn du so weit bist.",
     "name": "Name",
     "description": "Was ist es?",
     "keyNote": "Es gehört zu deinem Konto, darum kannst du es von jedem Gerät aus ändern.",
@@ -254,7 +254,7 @@
     "tracked": "Verfolgen gestartet. Jeder Moment, den du speicherst, wird behalten.",
     "trackWaiting": "Du bist offline. Das Verfolgen startet, wenn du wieder online bist.",
     "shared": "Auf Planet geteilt.",
-    "hidden": "Versteckt. Wer den Link hat, kann es weiter öffnen.",
+    "hidden": "Von Planet entfernt. Jetzt kannst nur du es öffnen.",
     "reported": "Gemeldet. Danke!",
     "downloaded": "Heruntergeladen.",
     "momentSaved": "Moment gespeichert. Er ist in der Zeitreise.",
@@ -275,6 +275,8 @@
     "deleted": "Von Planet gelöscht."
   },
   "problems": {
+    "notShared": "Dieses Projekt ist nicht auf Planet geteilt, darum kann es nur öffnen, wer es gemacht hat.",
+    "otherOpen": "Jetzt ist ein anderes Projekt offen, deshalb hat sich nichts geändert.",
     "off": "Dieser Server läuft ohne Planet.",
     "noAnswer": "Planet antwortet nicht. Versuch es gleich noch einmal.",
     "tooMany": "Zu viel auf einmal. Warte ein bisschen und versuch es dann noch einmal.",

@@ -50,7 +50,9 @@ function shareActions({ planet, target, ask }: ActionsProps): Action[] {
   const shown: Action = target.isShown
     ? { words: find('hide'), icon: 'hide', act: hide }
     : { words: find('share'), icon: 'share', act: share };
-  if (target.remixedFrom === null) return [shown];
+  // An offer sends the open project, so that must be this remix.
+  const isOpenHere = target.project === planet.api.program.read().id;
+  if (target.remixedFrom === null || !isOpenHere) return [shown];
   return [{ words: find('offer'), icon: 'send', act: offer }, shown];
 }
 

@@ -115,15 +115,15 @@
     "notOpen": "Embojuruja ko proyecto eñongatu hag̃ua imomento.",
     "waitingNote": "{count} oñeñongatúva ko’ápe oha’arõ oñembojoja hag̃ua. Ikatu oha’arõ {room} hetave.",
     "share": "Emoherakuã Planeta-pe…",
-    "hide": "Emokañy Planeta-gui",
-    "hideNote": "Oñeñomíramo jepe, oimeraẽ oguerekóva joaju ikatu ombojuruja.",
+    "hide": "Eipe'a Planeta-gui",
+    "hideNote": "Reipe’a rire, avave ndaikatúi ombojuruja ndehegui ambue, ni joaju reheve.",
     "branch": "Ejapo peteĩ rakã…",
     "duplicate": "Embokõi",
     "offer": "Eikuave’ẽ che moambue…",
     "download": "Emboguejy",
     "pictureAlt": "Ñehechaukaha “{message}”-pe",
     "edit": "Emoambue mba’emimi…",
-    "delete": "Embogue Planeta-gui…"
+    "delete": "Embogue tapiaite g̃uarã…"
   },
   "offers": {
     "title": "Moambue ojeikuave’ẽva ndéve",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Ehapykueho che proyecto",
-    "intro": "Planeta oñongatu ko momento peteĩha-icha. Opyta ñemihápe emoherakuã peve, ha katu oimeraẽ oguerekóva joaju ikatu ombojuruja. Eñongatu hetave momento upe rire, ejevy oimeraẽvape, ha emoherakuã reime pyhápe.",
+    "intro": "Planeta oñongatu ko momento peteĩha-icha. Nde añoite ikatu rehecha emoherakuã peve. Eñongatu hetave momento upe rire, ejevy oimeraẽvape, ha emoherakuã reime pyhápe.",
     "name": "Téra",
     "description": "Mba’épa ha’e?",
     "keyNote": "Ne mba’ete mba’e, upévare ikatu remoambue oimeraẽ mba’e’oka guive.",
@@ -254,7 +254,7 @@
     "tracked": "Oñepyrũma ñehapykueho. Opa momento reñongatúva oñeñongatu.",
     "trackWaiting": "Ndereíri internet-pe. Ñehapykueho oñepyrũta reike jeývo internet-pe.",
     "shared": "Oñemoherakuãma Planeta-pe.",
-    "hidden": "Oñeñomíma. Oimeraẽ oguerekóva joaju ikatu gueteri ombojuruja.",
+    "hidden": "Oñemboguéma Planeta-gui. Ko’ág̃a nde añoite ikatu rembojuruja.",
     "reported": "Oñemombe’úma. Aguyje.",
     "downloaded": "Oñemboguejýma.",
     "momentSaved": "Momento oñeñongatúma. Oĩ Eñeha’ã tiempo rupi-pe.",
@@ -275,6 +275,8 @@
     "deleted": "Oñembogue Planeta-gui."
   },
   "problems": {
+    "notShared": "Ko proyecto noñemoherakuãi Planeta-pe, upévare ojapova’ekue añoite ikatu ombojuruja.",
+    "otherOpen": "Ko’ág̃a ojepe’a ambue proyecto, upévare mba’eve noñemoambuéi.",
     "off": "Ko servidor omba’apo Planeta’ỹre.",
     "noAnswer": "Planeta ndombohováiri. Eñeha’ã jey sapy’ami rire.",
     "tooMany": "Hetaiterei peteĩ jave. Eha’arõ sapy’ami, upéi eñeha’ã jey.",

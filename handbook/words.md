@@ -126,7 +126,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **owner key** | The secret a project got before accounts. Whoever signs in with it in their browser claims the project, and the key stops working. | password, token |
 | **version** | One saved state of a project on Planet, a commit with a short message. The window calls it a *saved moment*; **Save this moment** adds one. | revision |
 | **tracked** | A project here linked to one of yours on Planet, so Save this moment adds a version to it. **Replace** ends it. **Track my project** makes the repo, hidden until you share it. | synced |
-| **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Hide** takes it out of the lists; its link still opens it. | publish (the server's word) |
+| **share** | Show a tracked project to everyone on Planet, with its title, tags and picture. **Remove from Planet** ends that: only its maker can open it, even by its link. **Delete for good** takes it off Planet with every version. | publish (the server's word) |
 | **Time travel** | Planet's list of a project's versions, newest first, to go back to one, open it, or undo your changes since. | history panel |
 | **draft** | A new project or version saved while offline. It waits in this browser and goes to Planet when the browser is back online. | queue item |
 | **branch** | A second line of versions in a project, started from its newest one. | |
@@ -153,7 +153,7 @@ Planet's server keeps git's words. The window uses these instead:
 | create | Track my project |
 | commit, edit | Save this moment |
 | commit history | Time travel |
-| publish, toggle visibility | Share on Planet, Hide from Planet |
+| publish, toggle visibility | Share on Planet, Remove from Planet |
 | fork | Remix |
 | fork with history | Remix with its history, Duplicate |
 | pull request | Offer my changes, changes offered to you |

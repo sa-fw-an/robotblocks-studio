@@ -1,6 +1,7 @@
 import type { ServerCheckService } from '../server-check/services';
 import { askPlanet, checked } from './planet-request';
 import type { Answer } from './planet-request';
+import { fieldsOf } from './read-fields';
 import { readContent, readMade, readRemixed } from './read-versions';
 import type { Remixed } from './read-versions';
 
@@ -17,15 +18,13 @@ export type NewProject = {
   thumbnail: string | null;
 };
 
-/** What Share on Planet sends: the words others see, and a new picture of the stage. */
-export type Shown = {
-  title: string;
-  description: string;
-  tags: string[];
-  thumbnail: string | null;
-};
-
 const done = (): true => true;
+
+// An older server does not say which version it made.
+function readSha(value: unknown): string | null {
+  const sha = fieldsOf(value)?.sha;
+  return typeof sha === 'string' && sha !== '' ? sha : null;
+}
 
 /** Makes a repo for a project, its first version, hidden from others. Gives back the repo's name. */
 export async function makeProject(
@@ -47,19 +46,13 @@ export async function makeProject(
   );
 }
 
-/** Shows a project of mine on Planet, with the words and picture others see. */
+/** Shows a project of mine on Planet, with a new picture when there is one. */
 export async function showProject(
   server: ServerCheckService,
   { repoName, token }: Owned,
-  shown: Shown,
+  thumbnail: string | null,
 ): Promise<Answer<true>> {
-  const body = {
-    repoName,
-    projectName: shown.title,
-    description: shown.description,
-    tags: shown.tags,
-    ...(shown.thumbnail === null ? {} : { thumbnail: shown.thumbnail }),
-  };
+  const body = { repoName, ...(thumbnail === null ? {} : { thumbnail }) };
   return checked(await askPlanet(server, { path: '/publish', method: 'POST', body, token }), done);
 }
 
@@ -100,13 +93,13 @@ export async function saveVersion(
   server: ServerCheckService,
   { repoName, token }: Owned,
   moment: { save: string; message: string },
-): Promise<Answer<true>> {
+): Promise<Answer<string | null>> {
   const body = {
     repoName,
     projectData: moment.save,
     commitMessage: moment.message,
   };
-  return checked(await askPlanet(server, { path: '/edit', method: 'PUT', body, token }), done);
+  return checked(await askPlanet(server, { path: '/edit', method: 'PUT', body, token }), readSha);
 }
 
 /** A remix: a new repo of my own, a fork of another project, with its save. With `withHistory`,
@@ -122,11 +115,12 @@ export async function remixProject(
   return checked(await askPlanet(server, { ...call, method: 'POST', token }), readRemixed);
 }
 
-/** A project's newest save text. */
+/** A project's newest save text. One not shared answers only its maker's token. */
 export async function fetchSave(
   server: ServerCheckService,
   repoName: string,
+  token?: string,
 ): Promise<Answer<string>> {
   const path = `/getProjectData?repoName=${encodeURIComponent(repoName)}`;
-  return checked(await askPlanet(server, { path }), readContent);
+  return checked(await askPlanet(server, { path, token }), readContent);
 }

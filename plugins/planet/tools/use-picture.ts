@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { readToken } from '../own-projects';
 import { fetchThumbnail } from '../explore-calls';
 import type { MyProject } from '../planet-memory';
 import { textToSave } from '../save-text';
@@ -28,7 +29,7 @@ function keptPicture(
 
 // The page may only show pictures from itself, so the server's picture is shown from a blob: address.
 async function fetchProjectPicture(parts: TaskParts, repoName: string): Promise<string | null> {
-  const answer = await fetchThumbnail(parts.server, repoName);
+  const answer = await fetchThumbnail(parts.server, repoName, readToken(parts.planet));
   return answer.isOk ? URL.createObjectURL(answer.value) : null;
 }
 

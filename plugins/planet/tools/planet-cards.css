@@ -290,8 +290,20 @@
   gap: 0.5rem;
 }
 
+.planet-action-line,
 .planet-action-row.is-end {
   flex-basis: 100%;
+}
+
+.planet-action-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* These have no edge, so their words, not their boxes, line up with the buttons above. */
+.planet-action-row.is-end {
+  margin-inline-start: -0.875rem;
 }
 
 /* The viewer covers the page's own status line, so it has one, which takes no room while it is quiet. */

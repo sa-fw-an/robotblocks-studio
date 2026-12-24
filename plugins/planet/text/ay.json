@@ -115,15 +115,15 @@
     "notOpen": "Aka proyecto jist'aram pachanakap waqaychañataki.",
     "waitingNote": "Akan waqaychat {count} mayachañ suyapxi. {room} juk'ampiw suyapxaspa.",
     "share": "Planetan apakipaña…",
-    "hide": "Planetat imantaña",
-    "hideNote": "Imantatäkchisa, enlaceniñanakax jist'arapkaspawa.",
+    "hide": "Planetat apsuña",
+    "hideNote": "Apsutäxani ukhaxa, janiw khitis jist'arkaspati, enlacempis janiwa.",
     "branch": "Mä rama luraña…",
     "duplicate": "Pä kutiyaña",
     "offer": "Mayjt'awinakaj churaña…",
     "download": "Apaqaña",
     "pictureAlt": "“{message}” ukan escenariopa",
     "edit": "Qhanañchawinak mayjtayaña…",
-    "delete": "Planetat chhaqtayaña…"
+    "delete": "Wiñayatak chhaqtayaña…"
   },
   "offers": {
     "title": "Jumar churat mayjt'awinaka",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Proyectoj arkaña",
-    "intro": "Planetax akax nayrïri pachjam waqaychi. Apakipañkamax imantatäskiwa, ukampis enlaceniñanakax jist'arapkaspawa. Qhipat juk'amp pachanak waqaycham, kuna pachaparus kutt'am, ukat wakichtatäxtaxa ukhax apakipam.",
+    "intro": "Planetax akax nayrïri pachjam waqaychi. Apakipañkamax jumakiw uñjasma. Qhipat juk'amp pachanak waqaycham, kuna pachaparus kutt'am, ukat wakichtatäxtaxa ukhax apakipam.",
     "name": "Suti",
     "description": "Kunasa?",
     "keyNote": "Cuentamankiwa, ukat kawkïr aparatotsa mayjtʼayasma.",
@@ -254,7 +254,7 @@
     "tracked": "Arkañax qalltawayi. Waqaychkta uka sapa pachax waqaychatawa.",
     "trackWaiting": "Internetat anqäxanktawa. Internetar kutt'ankasin arkañax qalltani.",
     "shared": "Planetan apakipatawa.",
-    "hidden": "Imantatawa. Enlaceniñanakax wali jist'arapkaspawa.",
+    "hidden": "Planetat apsutawa. Jichhax jumakiw jist'arasma.",
     "reported": "Yatiyatawa. Yuspagara.",
     "downloaded": "Apaqatawa.",
     "momentSaved": "Pachax waqaychatawa. Pachan sarañankiwa.",
@@ -275,6 +275,8 @@
     "deleted": "Planetat chhaqtayatawa."
   },
   "problems": {
+    "notShared": "Aka proyectox janiw Planetan apakipatäkiti, ukat luririparukiw jist'arasi.",
+    "otherOpen": "Yaqha proyecto jichhax jist’arata, ukat janiw kuns mayjt’ayktanti.",
     "off": "Aka servidorax jan Planetampiw irnaqaski.",
     "noAnswer": "Planetax janiw jaysiti. Mä juk'a pachat wasitat yant'am.",
     "tooMany": "Walja mayakiw. Mä juk'a suyam, ukat wasitat yant'am.",

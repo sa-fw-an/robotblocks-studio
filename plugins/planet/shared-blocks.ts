@@ -3,7 +3,7 @@ import type { ServerCheckService } from '../server-check/services';
 import { fetchSave } from './project-calls';
 import { textToSave } from './save-text';
 
-type FetchParts = { api: PluginApi; server: ServerCheckService };
+type FetchParts = { api: PluginApi; server: ServerCheckService; token: string | undefined };
 
 /** The projects on Planet read for their blocks. Each is fetched once and kept until it changes here. */
 export type SharedBlocks = {
@@ -33,8 +33,8 @@ function makeTurns() {
   };
 }
 
-async function fetchProject({ api, server }: FetchParts, repoName: string) {
-  const save = await fetchSave(server, repoName);
+async function fetchProject({ api, server, token }: FetchParts, repoName: string) {
+  const save = await fetchSave(server, repoName, token);
   const saveFile = save.isOk ? textToSave(save.value) : undefined;
   if (saveFile === undefined) return null;
   const read = await api.files.readFile(saveFile);

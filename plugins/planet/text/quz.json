@@ -115,15 +115,15 @@
     "notOpen": "Kay proyectota kichariy pachankunata waqaychanaykipaq.",
     "waitingNote": "Kaypi waqaychasqa {count} kuskachanapaq suyashanku. {room} aswanraq suyayta atinku.",
     "share": "Planetapi rakinakuy…",
-    "hide": "Planetamanta pakay",
-    "hideNote": "Pakasqa kaqtinpas, t'inkiyuqkunaqa kichayta atinkum.",
+    "hide": "Planetamanta hurquy",
+    "hideNote": "Qichusqa kaptinqa, manam pipas kichayta atinchu, t'inkiyuqpas, qamllam.",
     "branch": "Huk k’allmata ruway…",
     "duplicate": "Iskay kuti ruway",
     "offer": "T’ikrasqaykunata haywariy…",
     "download": "Uraykachiy",
     "pictureAlt": "“{message}” pachapi qhawana pampa",
     "edit": "Willakuykunata t'ikray…",
-    "delete": "Planetamanta pichay…"
+    "delete": "Wiñaypaq pichay…"
   },
   "offers": {
     "title": "Qamman haywarisqa t’ikraykuna",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Proyectoyta qatipay",
-    "intro": "Planetaqa kayta ñawpaq pacha hina waqaychan. Rakinaykikama pakasqa kanqa, ichaqa t'inkiyuqkunaqa kichayta atinkum. Qhipaman aswan pachakunata waqaychay, mayqinmanpas kutiy, listo kaspataq rakinakuy.",
+    "intro": "Planetaqa kayta ñawpaq pacha hina waqaychan. Rakinaykikama qamllam rikuyta atinki. Qhipaman aswan pachakunata waqaychay, mayqinmanpas kutiy, listo kaspataq rakinakuy.",
     "name": "Suti",
     "description": "Imataq?",
     "keyNote": "Cuentaykipa kaqninmi, chayrayku mayqin aparatomantapas t'ikrayta atinki.",
@@ -254,7 +254,7 @@
     "tracked": "Qatipayqa qallarirqanmi. Waqaychasqayki sapa pachaqa hap’isqam.",
     "trackWaiting": "Mana internetpichu kashanki. Qatipayqa internetman kutimuptiyki qallarinqa.",
     "shared": "Planetapi rakinakusqa.",
-    "hidden": "Pakasqa. T'inkiyuqkunaqa kichayta atinkuraqmi.",
+    "hidden": "Planetamanta qichusqa. Kunanqa qamllam kichayta atinki.",
     "reported": "Willasqa. Sulpayki.",
     "downloaded": "Uraykachisqa.",
     "momentSaved": "Pacha waqaychasqa. Pachapi puriy nisqapim kashan.",
@@ -275,6 +275,8 @@
     "deleted": "Planetamanta pichasqa."
   },
   "problems": {
+    "notShared": "Kay proyectoqa manam Planetapi rakinasqachu, chayrayku ruwaqllanmi kichayta atin.",
+    "otherOpen": "Huk proyecto kunan kichasqa kachkan, chayrayku mana imapas tikrakunchu.",
     "off": "Kay servidorqa mana Planetayuqmi.",
     "noAnswer": "Planetaqa mana kutichinchu. Huk ratumanta wakmanta ruway.",
     "tooMany": "Ancha achkam huk kutipi. Huk rato suyay, chaymanta wakmanta ruway.",

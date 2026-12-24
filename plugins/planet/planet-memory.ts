@@ -144,6 +144,12 @@ export function findTracked(memory: PlanetMemory, openProjectId: string): MyProj
   return myProjects(memory).find((mine) => mine.project === openProjectId);
 }
 
+/** The project of mine that `target` was, when it is still the one open here. Its repo's name may be new by now, since
+ * one made offline gets its real name once it goes to Planet. Undefined when another project is open. */
+export function findIfOpen(memory: PlanetMemory, target: MyProject, openProjectId: string) {
+  return target.project === openProjectId ? findTracked(memory, openProjectId) : undefined;
+}
+
 /** Memory with one project of mine changed, found by its repo's name. */
 export function changeMine(
   memory: PlanetMemory,

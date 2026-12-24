@@ -115,15 +115,15 @@
     "notOpen": "Abre este proyecto para guardar sus momentos.",
     "waitingNote": "{count} guardados aquí esperan para sincronizar. Pueden esperar {room} más.",
     "share": "Compartir en Planeta…",
-    "hide": "Ocultar de Planeta",
-    "hideNote": "Aunque esté oculto, quien tenga el enlace puede abrirlo.",
+    "hide": "Quitar de Planeta",
+    "hideNote": "Al quitarlo, nadie más que tú puede abrirlo, ni con el enlace.",
     "branch": "Crear una rama…",
     "duplicate": "Duplicar",
     "offer": "Ofrecer mis cambios…",
     "download": "Descargar",
     "pictureAlt": "El escenario en «{message}»",
     "edit": "Editar detalles…",
-    "delete": "Eliminar de Planeta…"
+    "delete": "Eliminar para siempre…"
   },
   "offers": {
     "title": "Cambios que te ofrecen",
@@ -135,7 +135,7 @@
   },
   "trackDialog": {
     "title": "Seguir mi proyecto",
-    "intro": "Planeta guarda esto como el primer momento. Queda oculto hasta que lo compartas, pero quien tenga el enlace puede abrirlo. Guarda más momentos después, viaja a cualquiera de ellos y compártelo cuando quieras.",
+    "intro": "Planeta guarda esto como el primer momento. Solo tú puedes verlo hasta que lo compartas. Guarda más momentos después, viaja a cualquiera de ellos y compártelo cuando quieras.",
     "name": "Nombre",
     "description": "¿Qué es?",
     "keyNote": "Pertenece a tu cuenta, así que puedes cambiarlo desde cualquier dispositivo.",
@@ -254,7 +254,7 @@
     "tracked": "Empezó el seguimiento. Se guarda cada momento que marcas.",
     "trackWaiting": "Estás sin conexión. El seguimiento empieza cuando vuelvas a estar en línea.",
     "shared": "Compartido en Planeta.",
-    "hidden": "Oculto. Quien tenga el enlace todavía puede abrirlo.",
+    "hidden": "Quitado de Planeta. Ahora solo tú puedes abrirlo.",
     "reported": "Denunciado. Gracias.",
     "downloaded": "Descargado.",
     "momentSaved": "Momento guardado. Está en Viaje en el tiempo.",
@@ -275,6 +275,8 @@
     "deleted": "Eliminado de Planeta."
   },
   "problems": {
+    "notShared": "Este proyecto no está compartido en Planeta, así que solo puede abrirlo quien lo hizo.",
+    "otherOpen": "Ahora hay otro proyecto abierto, así que no cambió nada.",
     "off": "Este servidor funciona sin Planeta.",
     "noAnswer": "Planeta no responde. Inténtalo de nuevo en un momento.",
     "tooMany": "Demasiados a la vez. Espera un rato y vuelve a intentarlo.",

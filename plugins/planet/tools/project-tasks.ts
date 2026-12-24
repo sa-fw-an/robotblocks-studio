@@ -79,7 +79,10 @@ export async function trackTask(parts: TaskParts, form: ProjectForm) {
 export async function shareTask(parts: TaskParts, form: ProjectForm, target: MyProject) {
   const title = form.title.trim();
   return withOwned(parts, target, async (owned) => {
-    const answer = await showProject(parts.server, owned, { ...form, title });
+    // The details go first, so a description or tags taken out are gone before anyone sees it.
+    const changed = await changeDetails(parts.server, owned, { ...form, title });
+    if (!changed.isOk) return changed.problem;
+    const answer = await showProject(parts.server, owned, form.thumbnail);
     if (!answer.isOk) return answer.problem;
     // Sharing sent a new picture.
     parts.planet.pictures.delete(projectPictureName(target.repoName));

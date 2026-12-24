@@ -2,9 +2,9 @@ import type { Project } from '@rbs/plugin-api';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import { hasDraftToSend } from '../draft-sync';
 import { MOST_WAITING_VERSIONS } from '../offline-drafts';
-import { changeMine, isWaiting } from '../planet-memory';
+import { changeMine, findIfOpen, isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
-import { readSession } from '../own-projects';
+import { readSession, readToken } from '../own-projects';
 import { NO_ANSWER, SIGN_IN } from '../planet-request';
 import type { Answer } from '../planet-request';
 import { saveVersion } from '../project-calls';
@@ -15,6 +15,9 @@ import type { Moment } from './moments';
 import { idOf } from './moments';
 import { openAndWatch, openSaveFile, trackIfMine, withOwned } from './task-parts';
 import type { TaskParts } from './task-parts';
+
+// Saving or going back works on the open project, so it stops when that is not the one asked about.
+const OTHER_OPEN = 'problems.otherOpen';
 
 // Offline, the version waits as a draft, and goes to Planet when the browser is back online.
 async function saveLater(
@@ -44,9 +47,11 @@ async function isBehindDrafts({ api, planet }: TaskParts, { repoName }: MyProjec
 
 /** Save this moment: sends the open project as a new version of the project of mine that tracks it.
  * Offline, or while the project itself or an older moment waits to go, it waits as a draft. */
-export async function saveMomentTask(parts: TaskParts, message: string, target: MyProject) {
+export async function saveMomentTask(parts: TaskParts, message: string, asked: MyProject) {
   const project = parts.api.program.read();
   const save = saveToText(await parts.api.files.saveFile());
+  const target = findIfOpen(parts.planet.readMemory(), asked, project.id);
+  if (target === undefined) return OTHER_OPEN;
   const moment = { project, message: message.trim(), save };
   const later = () => saveLater(parts, target, moment);
   if (isWaiting(target) || !navigator.onLine) return later();
@@ -59,7 +64,7 @@ export async function saveMomentTask(parts: TaskParts, message: string, target: 
     if (!answer.isOk) return answer.problem;
     parts.planet.sharedBlocks.forget(target.repoName);
     parts.planet.remember((memory) =>
-      changeMine(memory, target.repoName, (mine) => ({ ...mine, here: null })),
+      changeMine(memory, target.repoName, (mine) => ({ ...mine, here: answer.value })),
     );
     parts.planet.markSaved(project);
     return 'done.momentSaved';
@@ -78,7 +83,8 @@ export async function saveOf(
   moment: Moment,
 ): Promise<Answer<string>> {
   if (moment.kind === 'draft') return { isOk: true, value: moment.draft.save };
-  return fetchSaveAt(parts.server, { repoName: target.repoName, sha: moment.version.sha });
+  const version = { repoName: target.repoName, sha: moment.version.sha };
+  return fetchSaveAt(parts.server, version, readToken(parts.planet));
 }
 
 /** Opens one moment the way Open a file… does: the app asks whether to replace or merge. Replaced, the
@@ -94,7 +100,15 @@ export async function openMomentTask(parts: TaskParts, target: MyProject, moment
 }
 
 // Puts save text in place of the open project in one edit step, so Undo brings the work back.
-async function restore(parts: TaskParts, save: Answer<string>): Promise<string | undefined> {
+async function restore(
+  parts: TaskParts,
+  target: MyProject,
+  moment: Moment,
+): Promise<string | undefined> {
+  const save = await saveOf(parts, target, moment);
+  // Fetching takes a while, and another project may be open by now.
+  const openId = parts.api.program.read().id;
+  if (findIfOpen(parts.planet.readMemory(), target, openId) === undefined) return OTHER_OPEN;
   const restorer = parts.api.services.find<SavePointsRestoreService>('save-points.restore');
   if (restorer === undefined) return 'problems.noGoingBack';
   if (!save.isOk) return save.problem;
@@ -106,7 +120,7 @@ async function restore(parts: TaskParts, save: Answer<string>): Promise<string |
 
 /** Go back to this version: puts a moment in place of the open project, and notes the project is there. */
 export async function goBackTask(parts: TaskParts, target: MyProject, moment: Moment) {
-  const problem = await restore(parts, await saveOf(parts, target, moment));
+  const problem = await restore(parts, target, moment);
   if (problem !== undefined) return problem;
   parts.planet.remember((memory) =>
     changeMine(memory, target.repoName, (mine) => ({ ...mine, here: idOf(moment) })),
@@ -117,7 +131,7 @@ export async function goBackTask(parts: TaskParts, target: MyProject, moment: Mo
 
 /** Undo my changes: puts back the moment the project is at, dropping the changes made since. */
 export async function clearChangesTask(parts: TaskParts, target: MyProject, here: Moment) {
-  const problem = await restore(parts, await saveOf(parts, target, here));
+  const problem = await restore(parts, target, here);
   if (problem !== undefined) return problem;
   parts.planet.markSaved(parts.api.program.read());
   return 'done.cleared';
