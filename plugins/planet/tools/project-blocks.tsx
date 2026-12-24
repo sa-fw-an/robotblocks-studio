@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
@@ -6,9 +6,10 @@ import { readToken } from '../own-projects';
 import type { TaskParts } from './task-parts';
 import { topStackOnly } from './top-stack';
 import { usePromised } from './use-picture';
+import { useSeen } from './use-seen';
 
-// The project comes from someone else, so its drawing is shown as an image, which runs nothing.
-function BlocksImage({ api, project }: { api: PluginApi; project: Project }): ReactNode {
+/** A project's first blocks. They may come from someone else, so they are shown as an image, which runs nothing. */
+export function BlocksImage({ api, project }: { api: PluginApi; project: Project }): ReactNode {
   const [address, setAddress] = useState<string>();
   useEffect(() => {
     const shown = topStackOnly(project);
@@ -51,23 +52,6 @@ function LoadedBlocks({ parts, repoName }: BlocksProps): ReactNode {
   if (project === undefined) return null;
   if (project === null || project.stacks.length === 0) return <Icon name="blocks" />;
   return <BlocksImage api={parts.api} project={project} />;
-}
-
-// True once the element has come into view, and from then on.
-function useSeen() {
-  const place = useRef<HTMLSpanElement>(null);
-  const [isSeen, setSeen] = useState(false);
-  useEffect(() => {
-    if (place.current === null) return undefined;
-    const watch = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) setSeen(true);
-    });
-    watch.observe(place.current);
-    return () => {
-      watch.disconnect();
-    };
-  }, []);
-  return { place, isSeen };
 }
 
 /** The first blocks of a project on Planet, as the editor draws them, fetched once this comes into view. */

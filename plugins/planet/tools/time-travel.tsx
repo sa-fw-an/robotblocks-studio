@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import { isWaiting } from '../planet-memory';
@@ -14,7 +14,7 @@ import type { LoadedMoments } from './use-moments';
 import type { Planet } from './use-planet';
 import { roomLeft } from './version-tasks';
 
-// Drawing a moment's picture runs the project, so a long list shows a few at a time.
+// A long history shows a few moments at a time.
 const MOMENTS_AT_A_TIME = 6;
 
 type TravelProps = { planet: Planet; target: MyProject; ask: (dialog: Dialog) => void };
@@ -46,17 +46,36 @@ function MomentNotes(props: {
   );
 }
 
+// The newest few moments, and more with each press of Show more. The one the project is at always shows.
+function useAFewFirst(moments: readonly Moment[], here: Moment | null) {
+  const [most, setMost] = useState(MOMENTS_AT_A_TIME);
+  const path = useRef<HTMLOListElement>(null);
+  const firstNew = useRef<number | null>(null);
+  const shown = moments.slice(0, Math.max(most, moments.findIndex((each) => each === here) + 1));
+  // Show more moves down or goes away, so the focus goes to the first moment it brought.
+  useEffect(() => {
+    if (firstNew.current === null) return;
+    path.current?.children[firstNew.current]?.querySelector('button')?.focus();
+    firstNew.current = null;
+  }, [most]);
+  const showMore = () => {
+    firstNew.current = shown.length;
+    setMost(shown.length + MOMENTS_AT_A_TIME);
+  };
+  return { path, shown, showMore };
+}
+
 type PathProps = TravelProps & { moments: readonly Moment[] };
 
 // The moments as a path, newest first, with Show more under a long one.
 function MomentPath({ planet, target, ask, moments }: PathProps): ReactNode {
-  const [most, setMost] = useState(MOMENTS_AT_A_TIME);
   const isOpenHere = target.project === planet.api.program.read().id;
   const here = isOpenHere ? findHere(target.here, moments) : null;
+  const { path, shown, showMore } = useAFewFirst(moments, here);
   return (
     <>
-      <ol className="planet-path">
-        {moments.slice(0, most).map((moment, index) => (
+      <ol ref={path} className="planet-path">
+        {shown.map((moment, index) => (
           <MomentRow
             key={idOf(moment)}
             planet={planet}
@@ -67,14 +86,8 @@ function MomentPath({ planet, target, ask, moments }: PathProps): ReactNode {
           />
         ))}
       </ol>
-      {moments.length > most && (
-        <button
-          type="button"
-          className="planet-button is-small"
-          onClick={() => {
-            setMost(most + MOMENTS_AT_A_TIME);
-          }}
-        >
+      {moments.length > shown.length && (
+        <button type="button" className="planet-button is-small" onClick={showMore}>
           {planet.api.text.find('find.more')}
         </button>
       )}

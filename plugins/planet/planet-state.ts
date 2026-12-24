@@ -15,8 +15,8 @@ export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
 /** A task that waits for the person to sign in, or null when they only want to sign in. */
 export type WaitingTask = (() => Promise<string>) | null;
 
-/** How a moment looks: its stage, or its first blocks when nothing is drawn on it, and how many blocks it has. */
-export type MomentLook = { stage: string | null; blocks: string | null; blockCount: number };
+/** How a moment looks: a picture of its stage, or null with nothing drawn on it, and its project. */
+export type MomentLook = { stage: string | null; project: Project };
 
 /** Planet's state, shared by its item in the project menu, its views, the tool and the offline sync. */
 export type PlanetState = {
@@ -28,6 +28,8 @@ export type PlanetState = {
   show: (shown: Shown) => void;
   /** Opens My projects with one project picked, to see its Time travel. */
   showTimeTravel: (repoName: string) => void;
+  /** Keeps the picked project picked when it gets a new name, as one made offline does once it goes online. */
+  renamePicked: (from: string, to: string) => void;
   /** What this browser keeps: read from local storage the first time it is needed. */
   readMemory: () => PlanetMemory;
   remember: (change: (memory: PlanetMemory) => PlanetMemory) => void;
@@ -136,29 +138,42 @@ function makeSignIn(tell: () => void) {
   };
 }
 
-function makePlanetState(): PlanetState {
+type Screens = Pick<
+  PlanetState,
+  'readShown' | 'readPicked' | 'show' | 'showTimeTravel' | 'renamePicked'
+>;
+
+// Which screen shows, and the project picked in My projects.
+function makeScreens(tell: () => void): Screens {
   let shown: Shown = 'nothing';
   let picked: string | null = null;
-  // Every edit step makes a new project object, so the same object means nothing changed.
-  let savedProject: Project | undefined;
-  const listeners = makeListeners();
-  const show = (next: Shown) => {
-    shown = next;
-    listeners.tell();
-  };
   return {
     readShown: () => shown,
     readPicked: () => picked,
-    subscribe: listeners.subscribe,
     show(next) {
+      shown = next;
       // My projects opens on its list; only showTimeTravel opens it on one project.
       if (next === 'mine') picked = null;
-      show(next);
+      tell();
     },
     showTimeTravel(repoName) {
+      shown = 'mine';
       picked = repoName;
-      show('mine');
+      tell();
     },
+    renamePicked(from, to) {
+      if (picked === from) picked = to;
+    },
+  };
+}
+
+function makePlanetState(): PlanetState {
+  // Every edit step makes a new project object, so the same object means nothing changed.
+  let savedProject: Project | undefined;
+  const listeners = makeListeners();
+  return {
+    subscribe: listeners.subscribe,
+    ...makeScreens(listeners.tell),
     ...makeMemory(listeners.tell),
     ...makeSignIn(listeners.tell),
     markSaved(project) {

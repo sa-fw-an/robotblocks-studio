@@ -120,6 +120,11 @@
   padding: 0 1.5rem 2rem;
 }
 
+/* The arrow points back the way the page reads. */
+[dir='rtl'] .planet-page .rbs-icon-previous {
+  transform: scaleX(-1);
+}
+
 /* Says how the last action went; it keeps its line, so the page never jumps when it speaks. */
 .planet-status {
   min-height: 1.25rem;

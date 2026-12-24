@@ -34,6 +34,7 @@ async function sendMake(parts: SignedInParts, draft: Extract<Draft, { kind: 'mak
   const repoName = answer.value;
   await parts.drafts.rename(draft.repoName, repoName);
   await parts.drafts.remove(draft.id);
+  parts.planet.renamePicked(draft.repoName, repoName);
   parts.planet.remember((memory) =>
     changeMine(memory, draft.repoName, (mine) => ({ ...mine, repoName, account: username })),
   );

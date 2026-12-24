@@ -120,6 +120,7 @@
   position: sticky;
   top: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   box-sizing: border-box;
   max-height: calc(100dvh - 7.5rem);
   overflow-y: auto;
@@ -129,6 +130,8 @@
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
   background: var(--ui-panel);
+  /* A long title with no spaces breaks, so nothing scrolls sideways. */
+  overflow-wrap: anywhere;
 }
 
 .planet-travel-head {
@@ -409,7 +412,7 @@
 
 @media (max-width: 900px) {
   .planet-mine {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* One screen at a time: the list, or the picked project's Time travel with a way back. */
