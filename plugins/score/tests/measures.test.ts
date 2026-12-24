@@ -1,6 +1,6 @@
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { layOutMeasures } from '../measures';
+import { canWriteMeter, layOutMeasures } from '../measures';
 import type { ScoreMeasure } from '../services';
 import type { ScoreEvent } from '../tuplets';
 
@@ -148,4 +148,19 @@ test('a rest of beats 2 and 3 of 12/8 is two dotted quarter rests, not one acros
   const measures = layOutMeasures([note(3, 8), rest(3, 4), note(3, 8)], TWELVE_EIGHT, undefined);
 
   expect(describe(measures)).toEqual(['c1/4. r1/4. r1/4. c1/4.']);
+});
+
+test('a note as long as a slip of the finger makes is written for 1000 whole notes only', () => {
+  const measures = layOutMeasures([note(1_000_000_000, 1)], THREE_FOUR, undefined);
+
+  // 1000 whole notes in bars of 3/4.
+  expect(measures).toHaveLength(1334);
+});
+
+test('a meter that sheet music can not show is told apart', () => {
+  expect(canWriteMeter(THREE_FOUR)).toBe(true);
+  expect(canWriteMeter({ beatsPerBar: 2, beatValue: makeFraction(3, 8) })).toBe(true);
+  expect(canWriteMeter({ beatsPerBar: 7, beatValue: makeFraction(1, 997) })).toBe(false);
+  expect(canWriteMeter({ beatsPerBar: 1, beatValue: makeFraction(1, 1024) })).toBe(false);
+  expect(canWriteMeter({ beatsPerBar: 1_000_000, beatValue: makeFraction(1, 4) })).toBe(false);
 });
