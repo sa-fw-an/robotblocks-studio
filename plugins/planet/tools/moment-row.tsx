@@ -63,6 +63,9 @@ function openActions(props: RowProps): Action[] {
     },
   };
   if (!place.isOpenHere) return [open];
+  const hasChanges = planet.state.hasUnsavedChanges(planet.api.program.read());
+  // With nothing changed since this moment, there is nothing to undo.
+  if (place.isHere && !hasChanges) return [open];
   if (place.isHere) {
     const clear = {
       words: find('clear'),
@@ -79,7 +82,6 @@ function openActions(props: RowProps): Action[] {
     icon: 'undo',
     label: find('goBackLabel').replace('{message}', () => words),
     act: () => {
-      const hasChanges = planet.state.hasUnsavedChanges(planet.api.program.read());
       if (hasChanges) props.ask({ kind: 'goBack', target, moment });
       else planet.goBack(target, moment);
     },

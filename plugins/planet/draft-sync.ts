@@ -46,6 +46,7 @@ async function sendVersion(parts: SignedInParts, draft: Extract<Draft, { kind: '
   const owned = { repoName: mine.repoName, token: parts.session.token };
   const answer = await saveVersion(parts.server, owned, draft);
   if (!answer.isOk) return answer.problem;
+  parts.planet.sentDrafts.set(draft.id, answer.value);
   await parts.drafts.remove(draft.id);
   parts.planet.sharedBlocks.forget(draft.repoName);
   // The project was at this draft; now it is at the version made from it.

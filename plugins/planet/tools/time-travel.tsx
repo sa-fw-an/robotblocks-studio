@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import { isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
-import { idOf } from './moments';
+import { findHere, idOf } from './moments';
 import type { Moment } from './moments';
 import { MomentRow } from './moment-row';
 import { Offers } from './offers';
@@ -17,12 +17,6 @@ import { roomLeft } from './version-tasks';
 const MOST_PICTURES = 6;
 
 type TravelProps = { planet: Planet; target: MyProject; ask: (dialog: Dialog) => void };
-
-/** The moment the open project is at: the one gone back to, or else the newest on Planet. */
-function findHere(target: MyProject, moments: readonly Moment[]): Moment | null {
-  if (target.here !== null) return moments.find((moment) => idOf(moment) === target.here) ?? null;
-  return moments.find((moment) => moment.kind === 'version') ?? null;
-}
 
 function WaitingNote({ planet, moments }: { planet: Planet; moments: readonly Moment[] }) {
   const waiting = moments.filter((moment) => moment.kind === 'draft').length;
@@ -62,7 +56,7 @@ function MomentList({ planet, target, ask }: TravelProps): ReactNode {
     );
   const { moments } = loaded;
   const isOpenHere = target.project === planet.api.program.read().id;
-  const here = isOpenHere ? findHere(target, moments) : null;
+  const here = isOpenHere ? findHere(target.here, moments) : null;
   return (
     <>
       <MomentNotes planet={planet} target={target} loaded={loaded} />

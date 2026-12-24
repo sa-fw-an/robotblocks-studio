@@ -8,6 +8,7 @@ import {
   SIGNED_IN,
   TRACKED,
   fakeServer,
+  projectWithId,
   saveMomentInTimeTravel,
   showPlanet,
   storeMemory,
@@ -281,4 +282,15 @@ test('Remove from Planet says first that nobody else can open it, and only then 
   await vi.waitFor(() => {
     expect(planet.readMemory().mine[0]?.isShown).toBe(false);
   });
+});
+
+test('Undo my changes does not show while the project is just as its moment has it', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer(HISTORY);
+  const readFile = () => Promise.resolve({ project: projectWithId('saved') });
+  await showPlanet({ shown: 'mine', files: { readFile } });
+
+  await within(travelPanel()).findByText('You are here');
+
+  expect(within(travelPanel()).queryByRole('button', { name: 'Undo my changes' })).toBeNull();
 });

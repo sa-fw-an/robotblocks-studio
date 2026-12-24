@@ -38,3 +38,9 @@ export function listMoments(versions: readonly Version[], drafts: readonly Draft
     .map((draft): Moment => ({ kind: 'draft', draft }));
   return [...waiting, ...shown.map((version): Moment => ({ kind: 'version', version }))];
 }
+
+/** The moment the open project is at: the one gone back to, or else the newest on Planet. */
+export function findHere(here: string | null, moments: readonly Moment[]): Moment | null {
+  if (here !== null) return moments.find((moment) => idOf(moment) === here) ?? null;
+  return moments.find((moment) => moment.kind === 'version') ?? null;
+}

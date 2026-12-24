@@ -129,7 +129,7 @@ export async function showPlanet({
       files: {
         ...makeBaseStandIns().files,
         saveFile: () => Promise.resolve(SAVE_BYTES),
-        readFile: vi.fn(),
+        readFile: () => Promise.resolve({ problem: 'files.notOurs' }),
         openProject: opener,
         ...files,
       },
