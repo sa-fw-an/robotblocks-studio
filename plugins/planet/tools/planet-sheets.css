@@ -253,6 +253,18 @@
   gap: 0.5rem;
 }
 
+/* A picked tag has a cross after its name, so it is plain that a press takes it off. */
+.planet-form .planet-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.planet-form .planet-chips svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
 /* A dialog box gives its buttons a margin and a height of their own; here they line up with the boxes. */
 .rbs-dialog .planet-form :is(.planet-tag-add, .planet-chips) button {
   min-height: 2.375rem;

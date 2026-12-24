@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
+import { Icon } from '@rbs/plugin-api';
 import { listTags } from '../explore-calls';
 import { splitTags } from '../read-projects';
 import type { Planet } from './use-planet';
@@ -47,6 +48,7 @@ function TagChips({ label, shown, chosen, toggle }: ChipsProps): ReactNode {
           }}
         >
           {tag}
+          {chosen.includes(tag) && <Icon name="close" />}
         </button>
       ))}
     </div>
@@ -94,7 +96,7 @@ function NewTag({ planet, isFull, add }: NewTagProps): ReactNode {
   );
 }
 
-/** Tags for Share on Planet and Edit details: chips of the tags used most, which press on and off, and a box for a new one. */
+/** Tags for Share on Planet and Edit details: chips of the tags used most, which press on and off (a picked one shows a cross), and a box for a new one. */
 export function TagPicker({ planet, chosen, choose }: TagPickerProps): ReactNode {
   const used = useUsedTags(planet);
   const find = (key: string) => planet.api.text.find(`shareDialog.${key}`);
