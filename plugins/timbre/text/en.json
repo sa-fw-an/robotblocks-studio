@@ -69,7 +69,7 @@
       "rolloff": "rolloff",
       "frequency": "frequency"
     },
-    "help": "Inside a timbre block: each note plays through this filter, which takes away some of its sound.",
+    "help": "Inside a timbre block: each note plays through this filter, which takes away or boosts part of its sound.",
     "options": {
       "highpass": "highpass",
       "lowpass": "lowpass",

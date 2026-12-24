@@ -25,7 +25,8 @@ run, except a `partial` inside `weighted-partials`:
   in hundredths of a second and a sustain level in percent. With none, the defaults
   count.
 - `filter` (`type`: highpass and 7 more; `rolloff`: -12, -24, -48 or -96; `frequency` 392 Hz).
-  Each one adds a filter, in order.
+  Each one adds a filter, in order. `highshelf`, `lowshelf` and `peaking` make the sound above, below or
+  around the frequency 12 decibels louder; the others take sound away or, for `allpass`, only shift it.
 - `partial` (`weight`, 0 to 1). Each one weighs the next harmonic, the note itself first.
 - Music's effect blocks count here too: `tremolo`, `chorus`, `phaser` and `distortion`
   each add their effect to every note of the instrument, in order, and the last `vibrato` gives it

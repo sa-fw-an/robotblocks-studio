@@ -66,7 +66,7 @@
       "rolloff": "pente",
       "frequency": "fréquence"
     },
-    "help": "Dans un bloc timbre : chaque note passe par ce filtre, qui enlève une partie de son son.",
+    "help": "Dans un bloc timbre : chaque note passe par ce filtre, qui enlève ou renforce une partie de son son.",
     "options": {
       "highpass": "passe-haut",
       "lowpass": "passe-bas",
