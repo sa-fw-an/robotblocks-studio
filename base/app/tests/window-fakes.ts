@@ -59,8 +59,8 @@ export function makeFakeMessages() {
     on(name: string, hear: (message: SentMessage) => void) {
       listeners.set(name, [...(listeners.get(name) ?? []), hear]);
     },
-    send(name: string) {
-      for (const hear of listeners.get(name) ?? []) hear({ name, data: null });
+    send(name: string, data: PlainValue = null) {
+      for (const hear of listeners.get(name) ?? []) hear({ name, data });
     },
   };
 }
@@ -106,7 +106,11 @@ export function makeFakeEngine(messages: FakeMessages) {
     status = 'stopped';
     messages.send('run.finished');
   }
-  return { engine, calls, finish };
+  // A block of the run fails, as an empty slot does.
+  function fail(block: string): void {
+    messages.send('run.blockFailed', { block });
+  }
+  return { engine, calls, finish, fail };
 }
 
 /** A project with one stack whose top block is `sea.start`, and any project settings. */

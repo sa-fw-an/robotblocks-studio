@@ -1,5 +1,6 @@
 import type { Engine } from '@rbs/engine';
 import type { Kernel } from '@rbs/kernel';
+import { isPlainObject } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
@@ -25,6 +26,10 @@ export type RunSource = {
   subscribe: (listener: () => void) => () => void;
   /** Plays with a new seed, or the project's fixed `app.seed`. Gives false, and plays nothing, if no stack starts on Play. Does nothing while an export works. */
   play: () => Promise<boolean>;
+  /** Calls `listener` each time `play` has started the project. Gives back a function that stops listening. */
+  listenForPlay: (listener: () => void) => () => void;
+  /** Calls `listener` with each block that fails in a run. Gives back a function that stops listening. */
+  listenForFailedBlocks: (listener: (block: BlockId) => void) => () => void;
   /** Whether the project has a stack that starts on Play. */
   hasPlayStack: () => boolean;
   /** Plays a throwaway program, as a tool's own Play does, pausing at the `pauseAt` blocks. Gives false, and plays nothing, if no stack in it starts on Play. */
@@ -128,6 +133,31 @@ async function playIfAnyStarts(
   return true;
 }
 
+// The project's own Play, and who hears that it started.
+function makeProjectPlay(
+  parts: RunParts,
+  playProject: () => Promise<boolean>,
+): Pick<RunSource, 'play' | 'listenForPlay'> {
+  const listeners = makeListeners();
+  return {
+    async play() {
+      const hasPlayStack = await playProject();
+      // An export, or Stop pressed while the plugins got ready, keeps the run from starting.
+      if (hasPlayStack && parts.engine.status() === 'running') listeners.tell();
+      return hasPlayStack;
+    },
+    listenForPlay: listeners.subscribe,
+  };
+}
+
+function followFailedBlocks(parts: RunParts): RunSource['listenForFailedBlocks'] {
+  const listeners = makeListeners<BlockId>();
+  parts.messages.on('run.blockFailed', ({ data }) => {
+    if (isPlainObject(data) && typeof data.block === 'string') listeners.tell(data.block);
+  });
+  return listeners.subscribe;
+}
+
 /** Joins the Engine and its run messages into the one run source the window's parts share. */
 export function connectRun(parts: RunParts): RunSource {
   let view: RunView = { status: parts.engine.status() };
@@ -153,7 +183,8 @@ export function connectRun(parts: RunParts): RunSource {
   return {
     read: () => view,
     subscribe: listeners.subscribe,
-    play: () => playIfAnyStarts(parts, exports, startWithSeed),
+    ...makeProjectPlay(parts, () => playIfAnyStarts(parts, exports, startWithSeed)),
+    listenForFailedBlocks: followFailedBlocks(parts),
     hasPlayStack: () => hasPlayStack(parts, parts.readProject()),
     playProgram: (program, options = {}) =>
       playIfAnyStarts(parts, exports, startWithSeed, { ...options, program }),
