@@ -48,15 +48,24 @@ function sectionFrom(bars: readonly BarRepeat[], index: number, isJumpedBack: bo
   return { index, start: index, pass: firstPass(bars, index, isJumpedBack), isJumpedBack };
 }
 
-// A To Coda mark; or, in a file that writes no To Coda, the first of two coda signs, as sheet
-// music draws the same sign at both places.
-function isToCoda(bars: readonly BarRepeat[], index: number): boolean {
-  if (hasJump(bars[index], 'toCoda')) return true;
-  if (bars.some((bar) => hasJump(bar, 'toCoda'))) return false;
-  return bars.findIndex((bar) => hasJump(bar, 'coda')) === index && codaAfter(bars, index) !== -1;
+/** The song's jumps: the bars whose D.C. or D.S. is taken, and its coda signs, found once, as looking for them at every bar would freeze the page on a long song. */
+type Jumps = { taken: Set<number>; hasToCoda: boolean; firstCoda: number; lastCoda: number };
+
+function findJumps(bars: readonly BarRepeat[]): Jumps {
+  return {
+    taken: new Set(),
+    hasToCoda: bars.some((bar) => hasJump(bar, 'toCoda')),
+    firstCoda: bars.findIndex((bar) => hasJump(bar, 'coda')),
+    lastCoda: bars.findLastIndex((bar) => hasJump(bar, 'coda')),
+  };
 }
 
-function codaAfter(bars: readonly BarRepeat[], index: number): number {
+// The coda to go to from this bar. It leaves from a To Coda mark; or, in a file that writes none,
+// from the first of two coda signs, as sheet music draws the same sign at both places.
+function codaFrom(bars: readonly BarRepeat[], index: number, jumps: Jumps): number | undefined {
+  if (jumps.lastCoda <= index) return undefined;
+  const isFirstSign = !jumps.hasToCoda && index === jumps.firstCoda;
+  if (!isFirstSign && !hasJump(bars[index], 'toCoda')) return undefined;
   return bars.findIndex((bar, at) => at > index && hasJump(bar, 'coda'));
 }
 
@@ -70,19 +79,15 @@ function segnoBefore(bars: readonly BarRepeat[], index: number): number {
 
 // At a bar's end, once its repeat is done: after a jump back, Fine ends the piece and To Coda goes
 // to the coda; a D.C. or D.S. jumps back, each only once.
-function jumpPlace(
-  bars: readonly BarRepeat[],
-  place: Place,
-  taken: Set<number>,
-): Place | undefined {
+function jumpPlace(bars: readonly BarRepeat[], place: Place, jumps: Jumps): Place | undefined {
   const { index, isJumpedBack } = place;
   const bar = bars[index];
   if (isJumpedBack && hasJump(bar, 'fine')) return { ...place, index: bars.length };
-  const coda = codaAfter(bars, index);
-  if (isJumpedBack && isToCoda(bars, index) && coda !== -1) return sectionFrom(bars, coda, true);
-  if (taken.has(index)) return undefined;
+  const coda = isJumpedBack ? codaFrom(bars, index, jumps) : undefined;
+  if (coda !== undefined) return sectionFrom(bars, coda, true);
+  if (jumps.taken.has(index)) return undefined;
   if (hasJump(bar, 'daCapo') || hasJump(bar, 'dalSegno')) {
-    taken.add(index);
+    jumps.taken.add(index);
     const target = hasJump(bar, 'daCapo') ? 0 : segnoBefore(bars, index);
     return sectionFrom(bars, target, true);
   }
@@ -95,7 +100,7 @@ function nextPlace(
   bars: readonly BarRepeat[],
   place: Place,
   isPlayed: boolean,
-  taken: Set<number>,
+  jumps: Jumps,
 ): Place {
   const { index, start, pass } = place;
   const bar = bars[index];
@@ -104,7 +109,7 @@ function nextPlace(
   if (bar.endsRepeat > 0 && pass < timesPlayed(bars, index)) {
     return { ...place, index: start, pass: pass + 1 };
   }
-  const jumped = jumpPlace(bars, place, taken);
+  const jumped = jumpPlace(bars, place, jumps);
   if (jumped !== undefined) return jumped;
   const isLastEndingDone = hasEndings(bar) && !hasEndings(bars[index + 1]);
   if (bar.endsRepeat > 0 || isLastEndingDone) {
@@ -116,8 +121,9 @@ function nextPlace(
 /** The bars' indexes in played order: repeats, endings, then D.C. and D.S. jumps (README, playOrder).
  * Undefined when they would play more than 20000 bars, which only a broken file does. */
 export function playOrder(bars: readonly BarRepeat[]): number[] | undefined {
+  if (bars.length > MOST_PLAYED_BARS) return undefined;
   const order: number[] = [];
-  const taken = new Set<number>();
+  const jumps = findJumps(bars);
   let place = sectionFrom(bars, 0, false);
   for (let bar = bars[0]; bar !== undefined; bar = bars[place.index]) {
     if (bar.startsRepeat && place.index !== place.start) {
@@ -126,7 +132,7 @@ export function playOrder(bars: readonly BarRepeat[]): number[] | undefined {
     const isPlayed = !hasEndings(bar) || bar.endings.includes(place.pass);
     if (isPlayed) order.push(place.index);
     if (order.length > MOST_PLAYED_BARS) return undefined;
-    place = nextPlace(bars, place, isPlayed, taken);
+    place = nextPlace(bars, place, isPlayed, jumps);
   }
   return order;
 }
