@@ -120,6 +120,7 @@
     "duplicate": "اصنع نسخة",
     "offer": "اعرض تغييراتي…",
     "download": "نزّل",
+    "blocks": "الكتل: {count}",
     "pictureAlt": "المسرح عند «{message}»",
     "edit": "تعديل التفاصيل…",
     "delete": "حذف نهائيًا…"

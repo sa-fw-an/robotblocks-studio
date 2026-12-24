@@ -120,6 +120,7 @@
     "duplicate": "Verdoppeln",
     "offer": "Meine Änderungen anbieten…",
     "download": "Herunterladen",
+    "blocks": "Blöcke: {count}",
     "pictureAlt": "Die Bühne bei „{message}“",
     "edit": "Angaben ändern…",
     "delete": "Endgültig löschen…"

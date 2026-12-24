@@ -120,6 +120,7 @@
     "duplicate": "Çoğalt",
     "offer": "Değişikliklerimi öner…",
     "download": "İndir",
+    "blocks": "Bloklar: {count}",
     "pictureAlt": "“{message}” anındaki sahne",
     "edit": "Ayrıntıları düzenle…",
     "delete": "Kalıcı olarak sil…"

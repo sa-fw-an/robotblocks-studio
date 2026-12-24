@@ -120,6 +120,7 @@
     "duplicate": "複製する",
     "offer": "自分の変更をていあんする…",
     "download": "ダウンロード",
+    "blocks": "ブロック：{count}",
     "pictureAlt": "「{message}」のときのステージ",
     "edit": "詳細を編集…",
     "delete": "完全に削除…"

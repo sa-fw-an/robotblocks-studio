@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { MyProject } from '../planet-memory';
+import type { MomentLook } from '../planet-state';
 import { isStart } from '../read-versions';
 import { ActionButtons } from './action-buttons';
 import type { Action } from './action-buttons';
@@ -9,7 +10,7 @@ import type { Dialog } from './planet-dialogs';
 import { NoBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
 import { sayWhen } from './relative-time';
-import { useMomentPicture } from './use-picture';
+import { useMomentLook } from './use-picture';
 import type { Planet } from './use-planet';
 
 /** Where one row sits on the path, and what it may do. */
@@ -109,13 +110,18 @@ function Badges({ planet, moment, place }: Pick<RowProps, 'planet' | 'moment' | 
   );
 }
 
-function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'target' | 'moment'>) {
-  const picture = useMomentPicture(planet.parts, target, moment);
-  const alt = planet.api.text
-    .find('travel.pictureAlt')
-    .replace('{message}', () => wordsOf(planet, moment));
+type LookProps = { look: MomentLook | null | undefined; alt: string };
+
+// The stage at that moment, or its first blocks at a size to read. The row's words name it, so the blocks need none.
+function MomentPicture({ look, alt }: LookProps): ReactNode {
+  if (look !== undefined && look !== null && look.blocks !== null)
+    return (
+      <span className="planet-picture is-blocks" aria-hidden="true">
+        <img src={look.blocks} role="presentation" />
+      </span>
+    );
   return (
-    <ProjectPicture src={picture} alt={alt}>
+    <ProjectPicture src={look === undefined ? undefined : (look?.stage ?? null)} alt={alt}>
       <NoBlocks />
     </ProjectPicture>
   );
@@ -123,19 +129,25 @@ function MomentPicture({ planet, target, moment }: Pick<RowProps, 'planet' | 'ta
 
 /** One moment on Time travel's path: a small picture, what changed and when, and Go back or Open. */
 export function MomentRow(props: RowProps): ReactNode {
-  const { planet, moment, place } = props;
+  const { planet, target, moment, place } = props;
   const words = wordsOf(planet, moment);
+  const look = useMomentLook(planet.parts, target, moment);
+  const find = (key: string) => planet.api.text.find(`travel.${key}`);
+  const when = sayWhen(planet.api, createdOf(moment));
   return (
     <li className={place.isHere ? 'planet-moment is-here' : 'planet-moment'}>
       <span className="planet-moment-picture">
-        <MomentPicture {...props} />
+        <MomentPicture look={look} alt={find('pictureAlt').replace('{message}', () => words)} />
       </span>
       <div className="planet-moment-words">
         <div className="planet-moment-head">
           <strong>{words}</strong>
           <Badges planet={planet} moment={moment} place={place} />
         </div>
-        <span className="planet-quiet">{sayWhen(planet.api, createdOf(moment))}</span>
+        <span className="planet-quiet planet-moment-facts">
+          <span>{when}</span>
+          {look && <span>{find('blocks').replace('{count}', String(look.blockCount))}</span>}
+        </span>
         <ActionButtons
           className="planet-moment-actions"
           label={words}

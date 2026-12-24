@@ -15,6 +15,9 @@ export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
 /** A task that waits for the person to sign in, or null when they only want to sign in. */
 export type WaitingTask = (() => Promise<string>) | null;
 
+/** How a moment looks: its stage, or its first blocks when nothing is drawn on it, and how many blocks it has. */
+export type MomentLook = { stage: string | null; blocks: string | null; blockCount: number };
+
 /** Planet's state, shared by its item in the project menu, its views, the tool and the offline sync. */
 export type PlanetState = {
   readShown: () => Shown;
@@ -42,6 +45,8 @@ export type PlanetState = {
   hasUnsavedChanges: (project: Project) => boolean;
   /** Pictures already made or fetched, by a name like a repo's or a version's, so each is made once. */
   pictures: Map<string, Promise<string | null>>;
+  // How each moment in Time travel looks, by its repo and id, drawn once.
+  momentLooks: Map<string, Promise<MomentLook | null>>;
   /** The projects read to draw their blocks. */
   sharedBlocks: SharedBlocks;
   /** The project just before the last Go back, and the moment it was at, so Undo is noticed. */
@@ -160,6 +165,7 @@ function makePlanetState(): PlanetState {
     },
     hasUnsavedChanges: (project) => project !== savedProject,
     pictures: new Map(),
+    momentLooks: new Map(),
     sharedBlocks: makeSharedBlocks(),
     beforeGoingBack: undefined,
     sentDrafts: new Map(),
