@@ -148,3 +148,19 @@ test('a repeat of 1e308 with an empty mouth ends at the block limit, before it f
 
   expect(result.endReason).toBe('blockLimit');
 });
+
+test('a repeat of 1e308 with a talking block ends before its messages fill the memory', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'r1' } },
+      r1: { name: 'test.repeat', slots: { times: 1e308 }, inside: { do: 'x1' } },
+      x1: { name: 'test.say', slots: { words: 'again' } },
+    },
+    ['s1'],
+  );
+
+  const result = await runHeadless(makeRunParts(project), { seed: 1 });
+
+  expect(result.endReason).toBe('blockLimit');
+  expect(result.messages.length).toBeLessThan(2_100_000);
+});

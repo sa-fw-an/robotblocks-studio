@@ -1,9 +1,11 @@
 import type { Request, Response } from 'express';
 import { fieldOf } from '../../json.ts';
+import { refuseHiddenHere } from '../lib/answer-failure.ts';
 import { getDb } from '../lib/db.ts';
 import { logError } from '../lib/log-error.ts';
 import { readPicture } from '../lib/picture-check.ts';
 import { textField } from '../lib/request-fields.ts';
+import { isHiddenHere } from '../services/hide-project.ts';
 import { updateThumbnailFile } from '../services/update-thumbnail.ts';
 
 // The picture is the canvas at the moment of publishing; a project is still published when it can't be written.
@@ -53,7 +55,13 @@ export async function handlePublishProject(
   repoName: string,
 ): Promise<void> {
   try {
-    publishRow(repoName, req.body, await writeThumbnail(repoName, fieldOf(req.body, 'thumbnail')));
+    const hasNewPicture = await writeThumbnail(repoName, fieldOf(req.body, 'thumbnail'));
+    // Checked after the wait, as the project may be hidden while its picture is written.
+    if (isHiddenHere(repoName)) {
+      refuseHiddenHere(res);
+      return;
+    }
+    publishRow(repoName, req.body, hasNewPicture);
     res.status(200).json({ message: 'Project published successfully' });
   } catch (error) {
     logError('handlePublishProject', error);

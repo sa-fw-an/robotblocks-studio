@@ -284,6 +284,7 @@
   },
   "problems": {
     "notShared": "Questo progetto non è condiviso sul Pianeta, quindi può aprirlo solo chi l'ha fatto.",
+    "hiddenByModerator": "Questo progetto è stato nascosto dopo una segnalazione, quindi non si può condividere. La tua copia è al sicuro.",
     "otherOpen": "Ora è aperto un altro progetto, quindi non è cambiato nulla.",
     "off": "Questo server funziona senza il Pianeta.",
     "noAnswer": "Il Pianeta non risponde. Riprova tra un momento.",

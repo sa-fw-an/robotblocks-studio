@@ -57,7 +57,6 @@
     "failed": "{line}. satır: bu blok bir sorunla durdu. Kırmızıyla çevrili.",
     "failedNoLine": "Bir blok bir sorunla durdu. Kırmızıyla çevrili.",
     "nothingPlays": "Çal'a basınca hiçbir şey başlamıyor. Bir başlangıç bloğu ekle.",
-    "makeFirst": "Kod temiz okunuyor. Onu bloklara dönüştürmek için Blok yap'a bas, sonra Çal'a basınca çalışırlar.",
     "printed": "Satır {line}: {text}",
     "noBlock": "{line}. satırda henüz bir blok yok, bu yüzden orada duraklayamaz."
   },

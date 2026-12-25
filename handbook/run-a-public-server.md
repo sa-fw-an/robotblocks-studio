@@ -2,15 +2,17 @@
 
 How to run the optional server so that people on the internet can use it: on a computer at home, a rented Linux server, or anywhere Docker runs. To run it only for yourself, see [server/README.md](../server/README.md) instead.
 
-Strangers will send it anything. So it runs in **containers**: closed boxes with their own files and network. `server/container/compose.yaml` makes three:
+Strangers will send it anything. So it runs in **containers**: closed boxes with their own files and network. `server/container/compose.yaml` makes four:
 
 ```text
 your tunnel or reverse proxy → door → server → exit → the AI providers, and nowhere else
+this computer, only you → reports-door → server
 ```
 
 - **door**: the only one that can be called, and only from this computer. It hands every byte on.
 - **server**: does the work. It is not an administrator, can write only in its data and a small folder in memory, and can reach neither the internet, your network nor this computer.
 - **exit**: the server's only way out. It opens https to the hosts in `ALLOWED_HOSTS` and refuses the rest.
+- **reports-door**: leads to the page where you read Planet's reports. Only this computer can open it, and nothing public leads there.
 
 ## What to turn on
 
@@ -46,7 +48,7 @@ For another port, start it with `PUBLIC_PORT=9000 docker compose up -d`.
 
 ## Put it on the internet
 
-Point one tunnel or reverse proxy, with https, at `http://127.0.0.1:8790`. It must:
+Point one tunnel or reverse proxy, with https, at `http://127.0.0.1:8790`, and never at 8791: that is the reports page, which asks for no password. It must:
 
 - add the caller's address to the end of `X-Forwarded-For`,
 - pass an answer on as it comes, without collecting it first: the connection and live rooms are streams that stay open,
@@ -89,6 +91,20 @@ Live rooms end when the server stops. The app keeps working without it.
 
 ## Look after Planet
 
+Open <http://localhost:8791> on the computer that runs the server. The page lists every reported project with the reasons people gave.
+
+| Button | What it does |
+|---|---|
+| Open | Opens the project in the app, so you can judge it. |
+| Hide | Nobody but its maker can open it any more, and they can't share it again. |
+| Show again | Takes Hide back. A project its maker had taken off Planet stays off. |
+| Dismiss reports | Forgets the reports you read. The project stays as it is. |
+| Delete for good… | Deletes the project with every version. It can't be undone. |
+
+Nothing tells you about a new report, so look now and then. For a server elsewhere, bring the page to your own computer over SSH, then open the same address: `ssh -N -L 8791:127.0.0.1:8791 you@your-server`. If 8791 is taken, start with `REPORTS_PORT=9001 docker compose up -d`.
+
+The same and more from the terminal, in `server/container/`:
+
 ```sh
 docker compose exec server node moderate-planet.ts reports
 docker compose exec server node moderate-planet.ts projects
@@ -117,6 +133,26 @@ docker compose down --volumes
 docker compose run --rm -T --no-deps server tar -xz -C /data < planet-backup.tgz
 docker compose up -d
 ```
+
+## Move to another server
+
+Planet, live rooms and the AI tools all run from this one folder, so they move together. Two things are yours and not in git: `public.env`, and the volume with Planet's data. The app keeps calling the same https address, so it needs no new build.
+
+1. On the new server, install Docker and get the same version of the code. Copy `public.env` into `server/container/`, over SSH, and `chmod 600` it.
+2. On the old one, make a backup as above, but don't start the door again: a project shared there now would be left behind. Stop everything, and keep the volume: `docker compose down`.
+3. Copy `planet-backup.tgz` to the new server. There, in `server/container/`:
+
+   ```sh
+   docker compose build
+   docker compose run --rm -T --no-deps server tar -xz -C /data < planet-backup.tgz
+   docker compose up -d
+   docker compose exec server node moderate-planet.ts projects   # the same list as before
+   ```
+
+4. Point your tunnel or reverse proxy at the new server, under the same https address. Go through [Before you go public](#before-you-go-public) there.
+5. Open a shared project and sign in. When both work, delete the backup and, on the old server, the data: `docker compose down --volumes`.
+
+People stay signed in. Live rooms end, as with every stop. Never let both servers take calls: each would keep its own projects.
 
 ## Update
 

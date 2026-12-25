@@ -1,5 +1,6 @@
-import { defineBlock, multiplyFractions, nearestFraction } from '@rbs/plugin-api';
+import { defineBlock, multiplyFractions } from '@rbs/plugin-api';
 import musicMemory from '../memory';
+import { lengthOrFail } from '../note-value';
 import { runMouthWith } from '../run-mouth-with';
 
 export default defineBlock({
@@ -18,7 +19,7 @@ export default defineBlock({
   // Every note value inside is multiplied exactly: a factor of 1/2 turns 1/4 notes into 1/8 notes.
   *run(ctx, { factor }) {
     const thread = ctx.memory(musicMemory);
-    const lengthFactor = multiplyFractions(thread.lengthFactor, nearestFraction(factor));
+    const lengthFactor = multiplyFractions(thread.lengthFactor, lengthOrFail(ctx, factor));
     return yield* runMouthWith(ctx, 'lengthFactor', lengthFactor);
   },
 });

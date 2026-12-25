@@ -57,7 +57,6 @@
     "failed": "Ligne {line} : ce bloc s'est arrêté à cause d'un problème. Il est entouré de rouge.",
     "failedNoLine": "Un bloc s'est arrêté à cause d'un problème. Il est entouré de rouge.",
     "nothingPlays": "Rien ne démarre avec Jouer. Ajoute un bloc commencer.",
-    "makeFirst": "Le code se lit sans problème. Appuie sur Créer les blocs pour le transformer en blocs, puis Jouer les lance.",
     "printed": "Ligne {line} : {text}",
     "noBlock": "La ligne {line} n'a pas encore de bloc, alors le programme ne peut pas s'y mettre en pause."
   },
