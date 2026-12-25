@@ -16,7 +16,7 @@ beforeEach(() => {
     value: { ready: Promise.resolve() },
     configurable: true,
   });
-  startFilmStandIn.mockReturnValue({ titleReady: Promise.resolve(), stop });
+  startFilmStandIn.mockResolvedValue({ titleReady: Promise.resolve(), stop });
 });
 
 afterEach(() => {
@@ -91,6 +91,17 @@ test('when the view goes, as the base hands over, the film frees everything it h
   unmount();
 
   expect(stop).toHaveBeenCalledOnce();
+});
+
+test('a film still not ready after 15 seconds, as on a very slow computer, gives way to the still title', async () => {
+  startFilmStandIn.mockReturnValue(new Promise(() => {}));
+  const { fail } = await showFilm();
+
+  act(() => {
+    vi.advanceTimersByTime(15000);
+  });
+
+  expect(fail).toHaveBeenCalledOnce();
 });
 
 test('a browser without 3D tells the base the film cannot play', async () => {

@@ -24,6 +24,10 @@ export type FilmWords = { blockLabels: readonly string[]; titleLines: readonly s
 /** A playing film. `titleReady` settles once the 3D title is in; `stop` frees everything the film holds. */
 export type Film = { titleReady: Promise<void>; stop: () => void };
 
+/** Waits a moment between two pieces of slow work, so the page can answer a press like Skip. It throws once the view
+    has gone, which ends the work. */
+export type LetPageAnswer = () => Promise<void>;
+
 function makeRenderer(host: HTMLElement): THREE.WebGLRenderer {
   const renderer = new THREE.WebGLRenderer({ powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true;
@@ -48,17 +52,21 @@ type Stage = {
   camera: THREE.PerspectiveCamera;
   picture: Picture;
   draw: (seconds: number) => void;
-  dispose: () => void;
 };
 
-function makeStage(host: HTMLElement, words: FilmWords, title: { current?: Title }): Stage {
-  const renderer = makeRenderer(host);
+async function makeStage(
+  renderer: THREE.WebGLRenderer,
+  words: FilmWords,
+  title: { current?: Title },
+  letPageAnswer: LetPageAnswer,
+): Promise<Stage> {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(fieldOfViewFor(1), 1, NEAR, FAR);
   // The title and the logo ride in front of the camera, so the camera joins the scene.
   scene.add(camera);
-  const world = buildWorld(scene);
+  const world = await buildWorld(scene, letPageAnswer);
   const skyLight = makeSkyLight(renderer, scene, world.air);
+  await letPageAnswer();
   const story = buildStory(scene, words.blockLabels);
   const logo = makeLogo();
   logo.logo.visible = false;
@@ -80,25 +88,33 @@ function makeStage(host: HTMLElement, words: FilmWords, title: { current?: Title
     }
     picture.draw();
   };
-  // Giving up the canvas's 3D context frees every shape, material and texture on the graphics card at once.
-  const dispose = () => {
-    renderer.dispose();
-    renderer.forceContextLoss();
-    renderer.domElement.remove();
-  };
-  return { renderer, scene, camera, picture, draw, dispose };
+  return { renderer, scene, camera, picture, draw };
+}
+
+// Giving up the canvas's 3D context frees every shape, material and texture on the graphics card at once.
+function freeRenderer(renderer: THREE.WebGLRenderer): void {
+  renderer.dispose();
+  renderer.forceContextLoss();
+  renderer.domElement.remove();
 }
 
 // The graphics card builds shaders and takes in shapes the first time they are drawn, which stalls a frame.
 // Drawing a few moments first, off-screen parts too, does that work before the film plays.
-function warmUp(scene: THREE.Scene, draw: (seconds: number) => void): void {
+async function warmUp(
+  scene: THREE.Scene,
+  draw: (seconds: number) => void,
+  letPageAnswer: LetPageAnswer,
+): Promise<void> {
   const setCulling = (isOn: boolean) => {
     scene.traverse((object) => {
       object.frustumCulled = isOn;
     });
   };
   setCulling(false);
-  for (const seconds of WARM_UP_MOMENTS) draw(seconds);
+  for (const seconds of WARM_UP_MOMENTS) {
+    await letPageAnswer();
+    draw(seconds);
+  }
   setCulling(true);
 }
 
@@ -120,31 +136,49 @@ function play({ draw, picture }: Stage): () => void {
   };
 }
 
-/** Starts the film in `host`. With `isStill` it draws only its last frame, without the 3D title: the page shows
-    its own. Throws if the browser has no 3D (WebGL). */
-export function startFilm(host: HTMLElement, words: FilmWords, isStill: boolean): Film {
+// Puts the 3D title in once its font has loaded.
+async function addTitle(
+  { renderer, scene, camera }: Stage,
+  title: { current?: Title },
+  titleLines: readonly string[],
+  isStopped: () => boolean,
+): Promise<void> {
+  const made = await makeTitle(titleLines);
+  // The film may have stopped while the font loaded.
+  if (isStopped()) return;
+  title.current = made;
+  camera.add(made.group);
+  // Build the letters' shaders now, not on the frame they first show.
+  renderer.compile(made.group, camera, scene);
+}
+
+type FilmWishes = { words: FilmWords; isStill: boolean; letPageAnswer: LetPageAnswer };
+
+// Builds the film, and plays it once it is ready.
+async function prepareFilm(
+  renderer: THREE.WebGLRenderer,
+  host: HTMLElement,
+  { words, isStill, letPageAnswer }: FilmWishes,
+): Promise<Film> {
   const title: { current?: Title } = {};
-  const stage = makeStage(host, words, title);
-  const { renderer, scene, camera, picture, draw } = stage;
+  const stage = await makeStage(renderer, words, title, letPageAnswer);
+  const { scene, camera, picture, draw } = stage;
   let isStopped = false;
   const resize = () => {
     fitToHost(host, picture, camera);
     // A new size clears the canvas, and a still film has no next frame to fill it again.
     if (isStill) draw(STILL_AT);
   };
-  const titleReady = isStill
-    ? Promise.resolve()
-    : makeTitle(words.titleLines).then((made) => {
-        // The film may have stopped while the font loaded.
-        if (isStopped) return;
-        title.current = made;
-        camera.add(made.group);
-        // Build the letters' shaders now, not on the frame they first show.
-        renderer.compile(made.group, camera, scene);
-      });
+  if (!isStill) {
+    fitToHost(host, picture, camera);
+    await warmUp(scene, draw, letPageAnswer);
+  }
+  // Only now, as the window may have changed size while the film got ready.
   resize();
   window.addEventListener('resize', resize);
-  if (!isStill) warmUp(scene, draw);
+  const titleReady = isStill
+    ? Promise.resolve()
+    : addTitle(stage, title, words.titleLines, () => isStopped);
   const stopPlaying = isStill ? () => undefined : play(stage);
   return {
     titleReady,
@@ -152,7 +186,25 @@ export function startFilm(host: HTMLElement, words: FilmWords, isStill: boolean)
       isStopped = true;
       stopPlaying();
       window.removeEventListener('resize', resize);
-      stage.dispose();
+      freeRenderer(renderer);
     },
   };
+}
+
+/** Starts the film in `host`, and settles once it plays. With `isStill` it draws only its last frame, without the 3D
+    title: the page shows its own. Fails if the browser has no 3D (WebGL). */
+export async function startFilm(
+  host: HTMLElement,
+  words: FilmWords,
+  isStill: boolean,
+  letPageAnswer: LetPageAnswer,
+): Promise<Film> {
+  const renderer = makeRenderer(host);
+  try {
+    return await prepareFilm(renderer, host, { words, isStill, letPageAnswer });
+  } catch (error) {
+    // The film could not be made, or the view has gone: the graphics card keeps nothing of it.
+    freeRenderer(renderer);
+    throw error;
+  }
 }
