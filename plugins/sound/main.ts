@@ -3,12 +3,13 @@ import type { PluginApi, RunInfo } from '@rbs/plugin-api';
 import { makeNamesService } from './instrument-names';
 import { instrumentSlot } from './instrument-slot';
 import { BUILT_IN_INSTRUMENTS } from './instruments';
-import type { SoundService } from './services';
+import type { SoundMixService, SoundService } from './services';
 import { SoundHint } from './sound-hint';
 import { soundPitchService } from './find-pitch';
 import { browserMicDevices, makeMicService } from './mic';
 import { makeSoundRender } from './sound-render';
 import { LOUDEST_VOLUME } from './loudness';
+import type { SoundOutput } from './sound-output';
 import { makeSoundService } from './sound-service';
 import type { FullSoundService } from './sound-service';
 import { showWhileLoading, startSoundStatus } from './sound-status';
@@ -24,6 +25,14 @@ function addBuiltInInstruments(sound: SoundService): void {
   for (const { name, source } of BUILT_IN_INSTRUMENTS) {
     sound.registerInstrument(`sound.${name}`, source);
   }
+}
+
+function makeMixService(output: SoundOutput): SoundMixService {
+  return {
+    moveThreads: (mixVolumeOf) => {
+      output.moveMixes((thread) => mixVolumeOf(thread) / LOUDEST_VOLUME);
+    },
+  };
 }
 
 function findSound(api: PluginApi): FullSoundService {
@@ -66,6 +75,7 @@ export default definePlugin({
     api.services.provide('sound.pitch', soundPitchService);
     api.services.provide('sound.names', makeNamesService(api));
     api.services.provide('sound.output', soundOutputService);
+    api.services.provide('sound.mix', makeMixService(output));
     startSoundStatus(api, output);
     const stopListening = unlockOnTouch(output);
     letGoOfSound = () => {

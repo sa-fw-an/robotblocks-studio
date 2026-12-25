@@ -1,6 +1,15 @@
 import { Gain, getContext, Limiter, start, ToneAudioBuffer } from 'tone';
 import type { ThreadId } from '@rbs/plugin-api';
 import type { SoundOutput, VoiceRequest } from './sound-output';
+import {
+  disposeThreadGains,
+  gainFor,
+  letGoOfEnded,
+  makeThreadGains,
+  moveMixes,
+  threadOf,
+} from './thread-gains';
+import type { ThreadGains } from './thread-gains';
 import { startDesignedVoice } from './tone-designed-synth';
 import { startSampleVoice, trimSilentStart } from './tone-samples';
 import { startSynthVoice } from './tone-synths';
@@ -61,7 +70,7 @@ type PlayingVoice = ToneVoice & { thread: ThreadId | undefined };
 type ToneVoices = {
   master: Gain;
   limiter: Limiter;
-  threadOutputs: Map<ThreadId, Gain>;
+  threads: ThreadGains;
   isRunning: (thread: ThreadId) => boolean;
   playing: Map<number, PlayingVoice>;
   nextVoice: number;
@@ -84,36 +93,20 @@ function letGoOfVoice(voices: ToneVoices, id: number): void {
   disposeToneVoice(voice);
 }
 
-// A channel like `3/sound.piano` belongs to thread 3. A preview's channel has no thread.
-function threadOf(channel: string): ThreadId | undefined {
-  const threadId = /^(\d+)\//.exec(channel)?.[1];
-  return threadId === undefined ? undefined : Number(threadId);
-}
-
-// Each beat of an on-every-beat action is a new thread, so the gains of ended threads would pile up.
-function letGoOfEndedThreads(voices: ToneVoices): void {
-  const sounding = new Set([...voices.playing.values()].map((voice) => voice.thread));
-  for (const [thread, threadOutput] of voices.threadOutputs) {
-    if (sounding.has(thread) || voices.isRunning(thread)) continue;
-    threadOutput.dispose();
-    voices.threadOutputs.delete(thread);
-  }
-}
-
-function outputFor(voices: ToneVoices, channel: string): Gain {
-  const thread = threadOf(channel);
+// The part a voice plays into: its thread's gain, or for a preview the master volume.
+function outputFor(voices: ToneVoices, request: VoiceRequest): Gain {
+  const thread = threadOf(request.channel);
   if (thread === undefined) return voices.master;
-  const known = voices.threadOutputs.get(thread);
-  if (known !== undefined) return known;
-  letGoOfEndedThreads(voices);
-  const made = new Gain(1).connect(voices.master);
-  voices.threadOutputs.set(thread, made);
-  return made;
+  if (!voices.threads.gains.has(thread)) {
+    const sounding = new Set([...voices.playing.values()].map((voice) => voice.thread));
+    letGoOfEnded(voices.threads, (other) => sounding.has(other) || voices.isRunning(other));
+  }
+  return gainFor(voices.threads, thread, request.mix ?? 1, request.at);
 }
 
 function startToneVoice(voices: ToneVoices, request: VoiceRequest): ToneVoice {
   const { sound } = request;
-  const output = outputFor(voices, request.channel);
+  const output = outputFor(voices, request);
   if (sound.kind === 'synth') return startSynthVoice(sound.synth, request, output);
   if (sound.kind === 'designed-synth') return startDesignedVoice(sound.design, request, output);
   const recording = voices.recordings.get(sound.url);
@@ -150,13 +143,26 @@ function silenceVoices({ master, playing }: ToneVoices, fadeSeconds: number): Pr
   });
 }
 
-function disposeVoices({ master, limiter, threadOutputs, playing }: ToneVoices): void {
+function disposeVoices({ master, limiter, threads, playing }: ToneVoices): void {
   for (const voice of playing.values()) disposeToneVoice(voice);
   playing.clear();
-  for (const threadOutput of threadOutputs.values()) threadOutput.dispose();
-  threadOutputs.clear();
+  disposeThreadGains(threads);
   master.dispose();
   limiter.dispose();
+}
+
+function makeVoices(isRunning: (thread: ThreadId) => boolean): ToneVoices {
+  const limiter = new Limiter(LIMIT_DECIBELS).toDestination();
+  const master = new Gain(1).connect(limiter);
+  return {
+    master,
+    limiter,
+    threads: makeThreadGains(master),
+    isRunning,
+    playing: new Map(),
+    nextVoice: 0,
+    recordings: new Map(),
+  };
 }
 
 /** The output on Tone, plus each thread's gain, by thread id, for the scope to listen to. */
@@ -164,19 +170,10 @@ export type ToneOutput = SoundOutput & { threadOutputs: ReadonlyMap<ThreadId, Ga
 
 /** Makes the output. `isRunning` says whether a thread may still sound, so its gain is kept. */
 export function makeToneOutput(isRunning: (thread: ThreadId) => boolean = () => true): ToneOutput {
-  const limiter = new Limiter(LIMIT_DECIBELS).toDestination();
-  const voices: ToneVoices = {
-    master: new Gain(1).connect(limiter),
-    limiter,
-    threadOutputs: new Map(),
-    isRunning,
-    playing: new Map(),
-    nextVoice: 0,
-    recordings: new Map(),
-  };
+  const voices = makeVoices(isRunning);
   const unlockListeners: (() => void)[] = [];
   return {
-    threadOutputs: voices.threadOutputs,
+    threadOutputs: voices.threads.gains,
     now: rawNow,
     ready: unlockSound,
     outputDelay: readOutputDelay,
@@ -190,6 +187,9 @@ export function makeToneOutput(isRunning: (thread: ThreadId) => boolean = () => 
     },
     setMasterVolume: (loudness, at) => {
       voices.master.gain.setValueAtTime(loudness, at);
+    },
+    moveMixes: (mixOf) => {
+      moveMixes(voices.threads, mixOf, rawNow());
     },
     silence: (fadeSeconds) => silenceVoices(voices, fadeSeconds),
     isUnlocked: () => getContext().state === 'running',

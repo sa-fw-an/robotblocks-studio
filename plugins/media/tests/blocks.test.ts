@@ -352,11 +352,11 @@ test('speak uses the voice of the app’s language', async () => {
 });
 
 test('speak keeps quiet in a stack that music mutes, and speaks when music lets it sound', async () => {
-  const silent = await startMedia({ isMusicSilent: true });
+  const silent = await startMedia({ music: { isSilent: true } });
   runBlock(speakBlock, silent.ctx, { text: 'hello' });
   expect(silent.happened.visuals).toEqual([]);
 
-  const heard = await startMedia({ isMusicSilent: false });
+  const heard = await startMedia({ music: {} });
   runBlock(speakBlock, heard.ctx, { text: 'hello' });
   expect(heard.happened.visuals).toHaveLength(1);
 });

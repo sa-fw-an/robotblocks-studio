@@ -97,6 +97,8 @@ export type NoteBooking = {
   glide?: { fromHz: number; seconds: number };
   // -100 is all the way left, 0 the middle, 100 all the way right.
   pan?: number;
+  // How loud the whole thread plays in the mix, 0 to 100, on top of its volumes. 100 when left out.
+  mixVolume?: number;
 };
 
 /** A sound with no pitch of its own, like a drum or a dog's bark, booked at an exact run time. */
@@ -108,6 +110,8 @@ export type HitBooking = {
   volume: number;
   // -100 is all the way left, 0 the middle, 100 all the way right.
   pan?: number;
+  // As on a note.
+  mixVolume?: number;
 };
 
 /** One step of a tool's preview: the notes and hits that start together, and how many seconds until the next step starts. */
@@ -192,6 +196,12 @@ export type ThreadWave = { thread: ThreadId; wave: Float32Array };
 export type SoundScopeService = {
   /** One wave for each thread that has made a sound, in the order they first sounded: one per turtle. */
   readWaves(): ThreadWave[];
+};
+
+/** The `sound.mix` service: moves threads in the mix while they sound. */
+export type SoundMixService = {
+  /** Slides each thread that has sounded to its mix volume, 0 to 100, in a moment, so a note held on follows it too. A thread's next booking brings its own `mixVolume`. */
+  moveThreads(mixVolumeOf: (thread: ThreadId) => number): void;
 };
 
 /** The sound going to the speakers as a stream, and how to stop sending it there. */

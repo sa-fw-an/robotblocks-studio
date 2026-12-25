@@ -1,0 +1,9 @@
+{
+  "play": "Gwuo egwu",
+  "stop": "Kwụsị",
+  "turtle": "mbe {number}",
+  "mute": "Mechie ụda",
+  "muteOf": "Mechie ụda: {name}",
+  "solo": "Naanị ya",
+  "soloOf": "Naanị ya: {name}"
+}

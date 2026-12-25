@@ -1239,5 +1239,9 @@
   "menu": {
     "muted": "Silenciar",
     "soloed": "Solo"
+  },
+  "mix": {
+    "stackVolume": "volumen de la pila",
+    "songVolume": "volumen de la canción"
   }
 }

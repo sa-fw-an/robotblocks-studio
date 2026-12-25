@@ -23,6 +23,7 @@ const quietOutput: SoundOutput = {
   bendVoice: () => undefined,
   stopVoice: () => undefined,
   setMasterVolume: () => undefined,
+  moveMixes: () => undefined,
   silence: () => Promise.resolve(),
   isUnlocked: () => true,
   onUnlockChange: () => undefined,
