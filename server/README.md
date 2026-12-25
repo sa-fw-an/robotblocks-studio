@@ -2,7 +2,7 @@
 
 A small local server for the plugins that need one, like sharing projects or asking an AI model. The app works without it: those plugins switch off when no server answers. How a plugin finds the server and switches off: [server-backed-plugins.md](../handbook/server-backed-plugins.md).
 
-It is Node and TypeScript, on [Express](https://expressjs.com). Besides Node's built-in parts it may use only express, express-rate-limit, cors, octokit (GitHub's client) and jsonwebtoken (only in `git-planet/`); lint checks this. The `cors` package is allowed but not installed: `cors.ts` does that job. Node runs the `.ts` files as they are, by stripping the types.
+It is Node and TypeScript, on [Express](https://expressjs.com). Besides Node's built-in parts it may use only express, express-rate-limit, octokit (GitHub's client) and jsonwebtoken (only in `git-planet/`); lint checks this. Node runs the `.ts` files as they are, by stripping the types.
 
 ## Run it
 

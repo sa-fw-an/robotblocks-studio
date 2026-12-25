@@ -41,6 +41,6 @@ export function checkPublicSettings(
   }
   if (isFilledIn(environment, 'AI_BASE_URL') && isFilledIn(environment, 'AI_MODEL')) {
     const limits = ['AI_PER_MINUTE', 'AI_PER_CALLER_DAILY', 'AI_DAILY_TOTAL'];
-    needs(environment, limits, 'how often strangers may use your AI key');
+    needs(environment, limits, 'how often other people may use your AI key');
   }
 }
