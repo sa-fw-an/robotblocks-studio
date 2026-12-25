@@ -36,13 +36,13 @@ function useCopyLink(api: PluginApi, room: string): ToolAction {
 }
 
 // Shows the same link as Copy link does, so whoever scans it still needs the password, or to be let in.
-function qrCodeActions(api: PluginApi, room: string): ToolAction[] {
-  const qrCode = api.services.find<QrCodeService>('qr-code');
-  if (qrCode === undefined) return [];
+function qrCodeAction(api: PluginApi, room: string): ToolAction {
   const act = () => {
-    qrCode.show({ link: linkToRoom(room), title: api.text.find('linkLabel') });
+    api.services
+      .get<QrCodeService>('qr-code')
+      .show({ link: linkToRoom(room), title: api.text.find('linkLabel') });
   };
-  return [{ name: 'qrCode', label: api.text.find('showQrCode'), icon: 'qrCode', act }];
+  return { name: 'qrCode', label: api.text.find('showQrCode'), icon: 'qrCode', act };
 }
 
 /** The room's link in a box, so it can be copied by hand where the browser refuses. */
@@ -90,7 +90,7 @@ export function InRoom({ state, shown }: InRoomProps): ReactNode {
       <ToolActions
         main={copy}
         others={[
-          ...qrCodeActions(api, shown.room),
+          qrCodeAction(api, shown.room),
           { name: 'leave', label: api.text.find('leave'), act: leave },
         ]}
       />

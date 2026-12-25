@@ -82,7 +82,7 @@ export function projectWithId(id: string): Project {
 type ShowOptions = {
   shown?: Exclude<Shown, 'playlist'>;
   restore?: SavePointsRestoreService;
-  qrCode?: QrCodeService;
+  showQrCode?: QrCodeService['show'];
   check?: FeatureCheck;
   // How the app reads and draws a project that is not open.
   files?: Partial<BaseParts['files']>;
@@ -151,19 +151,16 @@ function fakeFiles(): BaseParts['files'] {
 
 type OptionalPlugin = { plugin: string; services: Record<string, object> };
 
-function optionalPlugins({ restore, qrCode }: Pick<ShowOptions, 'restore' | 'qrCode'>) {
-  const plugins: OptionalPlugin[] = [];
-  if (restore !== undefined)
-    plugins.push({ plugin: 'save-points', services: { 'save-points.restore': restore } });
-  if (qrCode !== undefined) plugins.push({ plugin: 'qr-code', services: { 'qr-code': qrCode } });
-  return plugins;
+function optionalPlugins(restore: SavePointsRestoreService | undefined): OptionalPlugin[] {
+  if (restore === undefined) return [];
+  return [{ plugin: 'save-points', services: { 'save-points.restore': restore } }];
 }
 
 /** Starts Planet with project `p1` open and shows its piece view at `shown`. */
 export async function showPlanet({
   shown = 'explore',
   restore,
-  qrCode,
+  showQrCode,
   check = PLANET_ON,
   files,
   hasPlaylists = false,
@@ -181,7 +178,8 @@ export async function showPlanet({
       announce,
       server: fakeConnection(hasPlaylists),
     },
-    optionalPlugins({ restore, qrCode }),
+    optionalPlugins(restore),
+    showQrCode,
   );
   app.tellReplaced = (id) => {
     kernel.messages.send('app.projectReplaced', { id });

@@ -44,17 +44,12 @@ test('when the browser refuses the clipboard, the link shows, to copy by hand', 
   expect(box.value).toBe(LINK);
 });
 
-test('Show QR code hands on the same link, and is not there without the qr-code plugin', async () => {
+test('Show QR code hands on the same link', async () => {
   const show = vi.fn();
   fakeServer(LIST);
-  await showPlanet({ qrCode: { show } });
+  await showPlanet({ showQrCode: show });
   fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Show QR code' }));
   expect(show).toHaveBeenCalledWith({ link: LINK, title: 'Rain song' });
-
-  cleanup();
-  await showPlanet();
-  const viewer = await openViewer();
-  expect(within(viewer).queryByRole('button', { name: 'Show QR code' })).toBeNull();
 });
 
 test('a project of mine offers Copy link only while it is shared', async () => {

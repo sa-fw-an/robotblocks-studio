@@ -5,16 +5,14 @@ import type { Planet } from './use-planet';
 
 type QrCodeButtonProps = { planet: Planet; link: string; title: string };
 
-/** Shows a link as a QR code, for a phone to scan. There is no button while the qr-code plugin is off. */
+/** Shows a link as a QR code, for a phone to scan. */
 export function QrCodeButton({ planet, link, title }: QrCodeButtonProps): ReactNode {
-  const qrCode = planet.api.services.find<QrCodeService>('qr-code');
-  if (qrCode === undefined) return null;
   return (
     <button
       type="button"
       className="planet-button"
       onClick={() => {
-        qrCode.show({ link, title });
+        planet.api.services.get<QrCodeService>('qr-code').show({ link, title });
       }}
     >
       <Icon name="qrCode" />

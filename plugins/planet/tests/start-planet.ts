@@ -2,6 +2,7 @@ import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
+import type { QrCodeService } from '../../qr-code/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
 import { afterEach, vi } from 'vitest';
 import contents from '../main';
@@ -69,12 +70,13 @@ afterEach(() => {
   for (const kernel of running.splice(0)) kernel.stopPlugins();
 });
 
-/** Starts Planet with server-check giving `check`, its drafts in a fresh fake IndexedDB, and with
+/** Starts Planet with server-check giving `check`, `showQrCode` as the qr-code plugin, its drafts in a fresh fake IndexedDB, and with
  * a stand-in for each `optional` plugin, by the services it gives. */
 export async function startPlanet(
   check: FeatureCheck | ReturnType<typeof makeCheck>,
   base: Partial<BaseParts> = {},
   optional: { plugin: string; services: Record<string, object> }[] = [],
+  showQrCode: QrCodeService['show'] = () => undefined,
 ) {
   vi.stubGlobal('indexedDB', makeFakeDraftsDb().indexedDB);
   stubLocks();
@@ -82,6 +84,7 @@ export async function startPlanet(
     [
       { info, load: () => Promise.resolve(contents) },
       serverCheckStandIn('read' in check ? check : makeCheck(check)),
+      makeServicePlugin('qr-code', { 'qr-code': { show: showQrCode } }),
       ...optional.map(({ plugin, services }) => makeServicePlugin(plugin, services)),
     ],
     [info.name, ...optional.map(({ plugin }) => plugin)],
