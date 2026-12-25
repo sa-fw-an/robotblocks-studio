@@ -20,6 +20,8 @@ Name the file after the block: `blocks/pause.ts` holds `pause`.
 ```ts
 import { defineBlock } from '@rbs/plugin-api';
 
+const LONGEST_PAUSE_SECONDS = 60;
+
 export default defineBlock({
   name: 'pause',
   palette: 'wiggle',
@@ -28,7 +30,7 @@ export default defineBlock({
     seconds: { type: 'number', default: 1, rules: { min: 0 }, quickPicks: [0.5, 1, 2] },
   },
   *run(ctx, { seconds }) {
-    if (seconds > 60) return ctx.fail('tooLong');
+    if (seconds > LONGEST_PAUSE_SECONDS) return ctx.fail('tooLong');
     yield* ctx.wait(seconds);
   },
 });
