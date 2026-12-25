@@ -91,7 +91,7 @@ Live rooms end when the server stops. The app keeps working without it.
 
 ## Look after Planet
 
-Open <http://localhost:8791> on the computer that runs the server. The page lists every reported project with the reasons people gave.
+Open <http://localhost:8791> on the computer that runs the server. The page lists every reported project and playlist with the reasons people gave.
 
 | Button | What it does |
 |---|---|
@@ -100,6 +100,8 @@ Open <http://localhost:8791> on the computer that runs the server. The page list
 | Show again | Takes Hide back. A project its maker had taken off Planet stays off. |
 | Dismiss reports | Forgets the reports you read. The project stays as it is. |
 | Delete for good… | Deletes the project with every version. It can't be undone. |
+
+The buttons of a playlist do the same. Deleting a playlist leaves the projects in it on Planet.
 
 Nothing tells you about a new report, so look now and then. For a server elsewhere, bring the page to your own computer over SSH, then open the same address: `ssh -N -L 8791:127.0.0.1:8791 you@your-server`. If 8791 is taken, start with `REPORTS_PORT=9001 docker compose up -d`.
 
@@ -112,9 +114,10 @@ docker compose exec server node moderate-planet.ts delete my-song
 docker compose exec server node moderate-planet.ts clear-reports
 docker compose exec server node moderate-planet.ts accounts
 docker compose exec server node moderate-planet.ts delete-account ana
+docker compose exec server node moderate-planet.ts playlist-reports
 ```
 
-`delete` is for good. `delete-account` is too, and takes all the projects of that account with it. Remixes of a project stay: find them with `projects`, and delete each. More in [git-planet/README.md](../server/git-planet/README.md#moderate).
+`delete` is for good. `delete-account` is too, and takes all the projects and playlists of that account with it. Remixes of a project stay: find them with `projects`, and delete each. More in [git-planet/README.md](../server/git-planet/README.md#moderate).
 
 ## Back up, restore and wipe
 
