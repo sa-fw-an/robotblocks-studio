@@ -15,7 +15,8 @@
   },
   "screens": {
     "explore": "Entdecken",
-    "mine": "Meine Projekte"
+    "mine": "Meine Projekte",
+    "playlists": "Meine Playlists"
   },
   "menu": {
     "explore": "Planet entdecken",
@@ -28,7 +29,8 @@
     "notTrackedHint": "Verfolge es, um jeden Moment zu behalten, den du speicherst.",
     "tracked": "Mein Projekt: {title}",
     "trackedHint": "Jeder Moment, den du speicherst, wird behalten.",
-    "waiting": "Wartet darauf, online zu gehen"
+    "waiting": "Wartet darauf, online zu gehen",
+    "playlists": "Meine Playlists"
   },
   "find": {
     "allTags": "Alle",
@@ -79,8 +81,14 @@
     "reported": "Gemeldet",
     "remixNote": "Ein Remix macht eine Kopie, die dir gehört. Darin steht, wer das Original gemacht hat.",
     "copyLink": "Link kopieren",
+    "showQrCode": "QR-Code zeigen",
     "linkCopied": "Link kopiert",
-    "linkLabel": "Kopiere den Link von hier"
+    "linkLabel": "Kopiere den Link von hier",
+    "addToPlaylist": "Zu einer Playlist hinzufügen…",
+    "backToPlaylist": "Zurück zur Playlist",
+    "previous": "Vorheriges",
+    "next": "Nächstes",
+    "step": "{number} von {count}"
   },
   "mineList": {
     "emptyTitle": "Noch nichts verfolgt",
@@ -212,6 +220,69 @@
     "confirm": "Löschen",
     "cancel": "Behalten"
   },
+  "playlists": {
+    "new": "Neue Playlist…",
+    "loading": "Deine Playlists werden geladen…",
+    "loadingOne": "Die Playlist wird geladen…",
+    "listFailed": "Deine Playlists wurden nicht geladen",
+    "oneFailed": "Die Playlist wurde nicht geladen",
+    "emptyTitle": "Noch keine Playlists",
+    "empty": "Eine Playlist hält geteilte Projekte zusammen, in deiner Reihenfolge. Teile sie mit einem einzigen Link.",
+    "signIn": "Melde dich an, um Playlists mit Projekten zu machen, die dir gefallen, und jede mit einem Link zu teilen.",
+    "count": "Projekte: {count}",
+    "hidden": "Versteckt",
+    "hiddenNote": "Diese Playlist wurde nach einer Meldung ausgeblendet. Nur du kannst sie sehen.",
+    "byMaker": "Playlists von {maker}",
+    "showAll": "Alle {count} zeigen",
+    "back": "Zurück",
+    "edit": "Bearbeiten…",
+    "delete": "Löschen…",
+    "arrange": "Reihenfolge ändern",
+    "arrangeDone": "Fertig",
+    "noProjectsTitle": "Hier sind noch keine Projekte",
+    "noProjectsYet": "Öffne ein Projekt unter Entdecken und drücke „Zu einer Playlist hinzufügen“.",
+    "noProjects": "Es wurde noch keines hinzugefügt, oder sie sind gerade nicht geteilt.",
+    "goneTitle": "Diese Playlist ist nicht hier",
+    "gone": "Sie wurde gelöscht, oder der Link ist nicht vollständig.",
+    "notShown": "Gerade nicht geteilt, deshalb sieht sie hier niemand: {count}",
+    "removeNotShown": "Herausnehmen",
+    "placeOf": "Platz von „{title}“",
+    "moveUp": "„{title}“ nach oben",
+    "moveDown": "„{title}“ nach unten",
+    "remove": "„{title}“ aus der Playlist nehmen",
+    "moved": "„{title}“ ist jetzt {place} von {count}.",
+    "removed": "„{title}“ ist nicht mehr in der Playlist."
+  },
+  "playlistDialog": {
+    "newTitle": "Neue Playlist",
+    "editTitle": "Playlist bearbeiten",
+    "newConfirm": "Playlist erstellen",
+    "editConfirm": "Speichern",
+    "intro": "Alle mit dem Link können sie sehen, und sie steht bei deinen Projekten auf Planet.",
+    "name": "Name",
+    "description": "Beschreibung",
+    "cancel": "Abbrechen"
+  },
+  "addDialog": {
+    "title": "Zu einer Playlist hinzufügen",
+    "body": "Kreuze jede Playlist an, in die „{title}“ gehört.",
+    "new": "Neue Playlist",
+    "newName": "Name der neuen Playlist",
+    "make": "Erstellen",
+    "done": "Fertig"
+  },
+  "deletePlaylistDialog": {
+    "title": "Diese Playlist löschen?",
+    "body": "„{name}“ wird endgültig gelöscht, und der Link funktioniert nicht mehr. Die Projekte darin bleiben auf Planet.",
+    "confirm": "Löschen",
+    "cancel": "Behalten"
+  },
+  "reportPlaylistDialog": {
+    "title": "Diese Playlist melden?",
+    "body": "Melde „{title}“, wenn der Name oder die Beschreibung gemein oder nicht sicher ist. Jemand, der sich um Planet kümmert, schaut es sich an.",
+    "confirm": "Melden",
+    "cancel": "Abbrechen"
+  },
   "reportDialog": {
     "title": "Dieses Projekt melden?",
     "body": "Melde „{title}“, wenn es gemein oder nicht sicher ist. Jemand, der sich um Planet kümmert, schaut es sich an.",
@@ -280,7 +351,8 @@
     "passwordChanged": "Passwort geändert.",
     "accountDeleted": "Dein Konto ist gelöscht.",
     "detailsSaved": "Angaben gespeichert.",
-    "deleted": "Von Planet gelöscht."
+    "deleted": "Von Planet gelöscht.",
+    "playlistDeleted": "Playlist gelöscht."
   },
   "problems": {
     "notShared": "Dieses Projekt ist nicht auf Planet geteilt, darum kann es nur öffnen, wer es gemacht hat.",
@@ -309,7 +381,12 @@
     "wrongCode": "Benutzername oder Wiederherstellungscode stimmt nicht.",
     "tooManyTries": "Zu viele Versuche. Warte ein paar Minuten und probiere es noch einmal.",
     "draftsNeedSignIn": "Melde dich an, um offline Gespeichertes an Planet zu senden.",
-    "onItsWay": "Es ist schon auf Planet oder gerade unterwegs, deshalb wurde es nicht entfernt."
+    "onItsWay": "Es ist schon auf Planet oder gerade unterwegs, deshalb wurde es nicht entfernt.",
+    "noPlaylist": "Diese Playlist ist nicht mehr auf Planet.",
+    "playlistNameTaken": "Du hast schon eine Playlist mit diesem Namen. Versuche einen anderen.",
+    "playlistFull": "Diese Playlist ist voll. Nimm zuerst ein Projekt heraus.",
+    "tooManyPlaylists": "Mehr Playlists behält Planet nicht für eine Person. Lösche zuerst eine.",
+    "playlistsOff": "Dieser Server hat keine Playlists."
   },
   "link": {
     "pressPlay": "Drück Spielen, um dieses Projekt zu hören.",

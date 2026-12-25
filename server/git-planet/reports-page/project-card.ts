@@ -1,22 +1,6 @@
-import type { Report, ReportedProject } from '../services/reported-projects.ts';
+import type { ReportedProject } from '../services/reported-projects.ts';
 import { escapeHtml } from './html.ts';
-
-const MOST_REASONS = 20;
-
-const DAY = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
-
-// `bdi` and `dir` keep words that turn the line around, like Arabic, from moving what stands beside them.
-function reasonLine({ reason, sentAt }: Report): string {
-  return `<li><span dir="auto">${escapeHtml(reason)}</span> <time>${DAY.format(new Date(sentAt))}</time></li>`;
-}
-
-function reasonList(reports: Report[]): string {
-  if (reports.length === 0) return '';
-  const lines = reports.slice(0, MOST_REASONS).map(reasonLine).join('');
-  const left = reports.length - MOST_REASONS;
-  const more = left > 0 ? `<p class="quiet">And ${String(left)} more.</p>` : '';
-  return `<ul class="reasons">${lines}</ul>${more}`;
-}
+import { countWords, reasonList } from './report-parts.ts';
 
 type Button = { action: string; words: string; look?: string };
 
@@ -61,13 +45,12 @@ function picture(project: ReportedProject): string {
 
 /** One project: its picture, words and reports, and what can be done with it. */
 export function projectCard(project: ReportedProject, appAddress: string): string {
-  const count = project.reports.length;
   const isTakenOff = !project.isShown && !project.isHiddenHere;
   return `<li class="card">
     ${picture(project)}
     <div class="words">
       <h3 dir="auto">${escapeHtml(project.title || project.repoName)}</h3>
-      <p class="quiet">by <bdi>${escapeHtml(project.maker)}</bdi> · ${count === 1 ? '1 report' : `${String(count)} reports`}</p>
+      <p class="quiet">by <bdi>${escapeHtml(project.maker)}</bdi> · ${countWords(project.reports)}</p>
       ${project.isHiddenHere ? '<p class="quiet">Its maker can still change it, so look at it once it shows again.</p>' : ''}
       ${isTakenOff ? '<p class="quiet">Its maker is not sharing it now.</p>' : ''}
       <p class="description" dir="auto">${escapeHtml(project.description)}</p>

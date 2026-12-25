@@ -8,6 +8,7 @@ export default {
   description: 'rooms.description',
   icon: 'addPerson',
   needs: ['server-check'],
+  optionalNeeds: ['qr-code'],
   serverFeature: 'rooms',
   linkNames: ['room'],
   group: 'tools',

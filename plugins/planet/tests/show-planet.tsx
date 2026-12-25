@@ -4,10 +4,11 @@ import type { BaseParts, Kernel } from '@rbs/kernel';
 import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { expect, vi } from 'vitest';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import type { QrCodeService } from '../../qr-code/services';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck } from '../../server-check/services';
 import { findPlanet } from '../planet-state';
-import type { Shown } from '../planet-state';
+import type { Shown } from '../shown-screens';
 import { PlanetPiece } from '../tools/planet-piece';
 import { makeCheck, startPlanet } from './start-planet';
 
@@ -79,19 +80,32 @@ export function projectWithId(id: string): Project {
 }
 
 type ShowOptions = {
-  shown?: Shown;
+  shown?: Exclude<Shown, 'playlist'>;
   restore?: SavePointsRestoreService;
+  qrCode?: QrCodeService;
   check?: FeatureCheck;
   // How the app reads and draws a project that is not open.
   files?: Partial<BaseParts['files']>;
+  // An older server has no playlists.
+  hasPlaylists?: boolean;
   // Whether the person answers Merge when a file opens.
   isMerged?: boolean;
 };
 
+function fakeConnection(hasPlaylists: boolean): BaseParts['server'] {
+  const features = hasPlaylists ? ['planet', 'planet-playlists'] : ['planet'];
+  const connection = { kind: 'connected', features } as const;
+  return {
+    address: () => ADDRESS,
+    connection: () => connection,
+    watchConnection: () => () => undefined,
+  };
+}
+
 const PLANET_ON: FeatureCheck = { isOn: true, address: ADDRESS };
 
 // How it works counts as seen, so it doesn't open over the page.
-function drawAt(api: PluginApi, shown: Shown) {
+function drawAt(api: PluginApi, shown: Exclude<Shown, 'playlist'>) {
   const planet = findPlanet(api);
   planet.remember((memory) => ({ ...memory, hasSeenTutorial: true }));
   render(<PlanetPiece api={api} />);
@@ -135,12 +149,24 @@ function fakeFiles(): BaseParts['files'] {
   };
 }
 
+type OptionalPlugin = { plugin: string; services: Record<string, object> };
+
+function optionalPlugins({ restore, qrCode }: Pick<ShowOptions, 'restore' | 'qrCode'>) {
+  const plugins: OptionalPlugin[] = [];
+  if (restore !== undefined)
+    plugins.push({ plugin: 'save-points', services: { 'save-points.restore': restore } });
+  if (qrCode !== undefined) plugins.push({ plugin: 'qr-code', services: { 'qr-code': qrCode } });
+  return plugins;
+}
+
 /** Starts Planet with project `p1` open and shows its piece view at `shown`. */
 export async function showPlanet({
   shown = 'explore',
   restore,
+  qrCode,
   check = PLANET_ON,
   files,
+  hasPlaylists = false,
   isMerged = false,
 }: ShowOptions = {}) {
   const { app, opener } = makeOpener(projectWithId('p1'), isMerged);
@@ -153,8 +179,9 @@ export async function showPlanet({
       program: { read: () => app.open, apply: vi.fn(), findSlotValues: () => [] },
       notify,
       announce,
+      server: fakeConnection(hasPlaylists),
     },
-    restore,
+    optionalPlugins({ restore, qrCode }),
   );
   app.tellReplaced = (id) => {
     kernel.messages.send('app.projectReplaced', { id });

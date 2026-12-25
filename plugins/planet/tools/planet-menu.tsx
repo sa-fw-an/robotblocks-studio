@@ -3,7 +3,7 @@ import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { Icon, useFocusReturn } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { findTracked, isWaiting } from '../planet-memory';
-import type { Shown } from '../planet-state';
+import type { ListScreen } from '../shown-screens';
 import type { Dialog } from './planet-dialogs';
 import type { Planet } from './use-planet';
 
@@ -61,15 +61,17 @@ type Ask = (dialog: Dialog) => void;
 // The page's items, then How it works.
 function pageItems(planet: Planet, ask: Ask): Item[] {
   const find = (key: string) => planet.api.text.find(`menu.${key}`);
-  const show = (shown: Shown) => () => {
+  const show = (shown: ListScreen) => () => {
     planet.state.show(shown);
   };
   const tutorial = () => {
     ask({ kind: 'tutorial' });
   };
+  const playlists: Item = { words: find('playlists'), icon: 'layers', act: show('playlists') };
   return [
     { words: find('explore'), icon: 'globe', act: show('explore') },
     { words: find('mine'), icon: 'folder', act: show('mine') },
+    ...(planet.hasPlaylists ? [playlists] : []),
     { words: find('tutorial'), icon: 'help', act: tutorial },
   ];
 }
@@ -145,7 +147,7 @@ function MenuItems({ items, close }: { items: Item[]; close: () => void }): Reac
   ));
 }
 
-/** The Planet menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My projects and How it works. */
+/** The Planet menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My projects, My playlists and How it works. */
 export function PlanetMenu({
   planet,
   ask,

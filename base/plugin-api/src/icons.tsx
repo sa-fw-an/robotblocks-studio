@@ -117,6 +117,9 @@ const ICON_PATHS = {
     'M4 6h9M4 11h7M4 16h5M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM18 17V5c.5 1.5 3 2 3 4.5',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   upload: 'M12 15V4M7 9l5-5 5 5M5 20h14',
+  // The three big corner marks of a QR code, and some of its squares.
+  qrCode:
+    'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM7 7h.01M17 7h.01M7 17h.01M14 14h2v2M20 14v2h-1M14 20v-1M17 20h3v-1',
   share: 'M12 14V3M8 7l4-4 4 4M8 10H5v10h14V10h-3',
   bookmark: 'M6 3h12v18l-6-4.5L6 21z',
   keyboard: 'M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M8 14h8',
