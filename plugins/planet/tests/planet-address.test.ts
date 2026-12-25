@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, test, vi } from 'vitest';
-import { goToBlocks } from '../planet-address';
+import { goToBlocks, leavePlaylist } from '../planet-address';
 import { findPlanet, openExplore } from '../planet-state';
 import { startPlanet } from './start-planet';
 
@@ -74,6 +74,14 @@ test('going Back from a playlist shows the list it was opened from', async () =>
   window.dispatchEvent(new PopStateEvent('popstate'));
 
   expect(planet.readShown()).toBe('playlists');
+});
+
+test('Back in a playlist opened by its link goes to Explore', async () => {
+  const { planet } = await startAt('?playlist=rainy');
+
+  leavePlaylist(planet);
+
+  expect(planet.readShown()).toBe('explore');
 });
 
 test('leaving a playlist for the blocks takes its id out of the address', async () => {

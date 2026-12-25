@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { PluginApi, Project } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
+import { StandInBlocks } from './stand-in-picture';
 import type { TaskParts } from './task-parts';
 import { topStackOnly } from './top-stack';
 import { usePromised } from './use-picture';
@@ -32,7 +33,7 @@ export function BlocksImage({ api, project }: { api: PluginApi; project: Project
   return address === undefined ? null : <img src={address} role="presentation" />;
 }
 
-/** What stands in when there are no blocks to draw: the blocks icon, as on Home. */
+/** A moment with no blocks to draw: the blocks icon, as on Home. */
 export function NoBlocks(): ReactNode {
   return (
     <span className="planet-picture is-blocks" aria-hidden="true">
@@ -43,14 +44,14 @@ export function NoBlocks(): ReactNode {
 
 type BlocksProps = { parts: TaskParts; repoName: string };
 
-// Nothing while it loads. One that can't be read, or has no blocks, shows the blocks icon, as on Home.
+// Nothing while it loads. One that can't be read, or has no blocks, shows its stand-in.
 function LoadedBlocks({ parts, repoName }: BlocksProps): ReactNode {
   const project = usePromised(
     () => parts.planet.sharedBlocks.read({ ...parts, token: readToken(parts.planet) }, repoName),
     repoName,
   );
   if (project === undefined) return null;
-  if (project === null || project.stacks.length === 0) return <Icon name="blocks" />;
+  if (project === null || project.stacks.length === 0) return <StandInBlocks id={repoName} />;
   return <BlocksImage api={parts.api} project={project} />;
 }
 
