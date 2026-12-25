@@ -67,7 +67,7 @@ test('an optional need is never added by itself', async () => {
   expect(() => kernel.apiFor('zoo')).toThrow('zoo is not on');
 });
 
-test('Loader handles: missing plugin. A need not in the catalog turns off what needs it', async () => {
+test('a need not in the catalog turns off what needs it', async () => {
   const catalog = [
     makePlugin('mixer', { needs: ['sound'] }),
     makePlugin('looper', { needs: ['mixer'] }),
@@ -87,7 +87,7 @@ test('a chosen plugin that is not in the catalog is reported', async () => {
   expect(kernel.turnedOff).toEqual([{ plugin: 'ghost', reason: 'notInCatalog' }]);
 });
 
-test('Loader handles: loop in needs. No plugin in the loop loads, and the loop is shown', async () => {
+test('no plugin in a loop of needs loads, and the loop is shown', async () => {
   const catalog = [
     makePlugin('first', { needs: ['second'] }),
     makePlugin('second', { needs: ['first'] }),
@@ -103,7 +103,7 @@ test('Loader handles: loop in needs. No plugin in the loop loads, and the loop i
   ]);
 });
 
-test('Loader handles: wrong API version. The plugin is off and both versions are named', async () => {
+test('a plugin with the wrong API version is off, and both versions are named', async () => {
   const kernel = await startTestPlugins([makePlugin('old', { api: 1 })], ['old']);
 
   expect(kernel.turnedOff).toEqual([
