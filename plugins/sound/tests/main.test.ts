@@ -23,7 +23,7 @@ beforeEach(() => {
   vi.stubGlobal('window', new EventTarget());
 });
 
-test('"the sound plugin swaps in the audio clock"', () => {
+test('the sound plugin swaps in the audio clock', () => {
   const { clocks } = startedApi();
   expect(clocks).toEqual([fake.output]);
 });
@@ -33,7 +33,7 @@ test('start adds the named instruments, like sound.piano and the simple synths',
   expect(sound().listInstruments()).toEqual(expect.arrayContaining(['sound.piano', 'sound.sine']));
 });
 
-test('"First note of every instrument is heard (preload test)."', async () => {
+test('every instrument is loaded before its first note', async () => {
   const everyInstrument = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
   const { api, holds, sound } = startedApi(everyInstrument);
   await plugin.run?.prepare?.(api, LIVE_RUN);
@@ -70,7 +70,7 @@ test('prepare skips slot values that are not names', async () => {
   await expect(plugin.run?.prepare?.(api, LIVE_RUN)).resolves.toBeUndefined();
 });
 
-test('"Play pressed during the Stop fade waits", then gets ready', async () => {
+test('Play pressed during the Stop fade waits, then gets ready', async () => {
   const { api } = startedApi();
   plugin.run?.stopped?.(api);
   let isReady = false;
@@ -206,7 +206,7 @@ function stubMicrophone(events: string[]): void {
   );
 }
 
-test('"stop() lets go": turning the sound plugin off lets go of the microphone', async () => {
+test('turning the sound plugin off lets go of the microphone', async () => {
   const events: string[] = [];
   stubMicrophone(events);
   const { api } = startedApi();

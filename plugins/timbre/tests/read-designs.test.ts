@@ -124,7 +124,7 @@ test('a vibrato block gives the timbre a vibrato, its rate 1/16 wobbling 16 time
   expect(design.vibrato).toEqual({ depth: 10, rateHz: 16 });
 });
 
-test('an effect slot with no saved value reads as the value the Effects tab starts it at', () => {
+test('an effect slot with no saved value reads as the value the Effects part starts it at', () => {
   const design = readDesign([{ name: 'music.chorus' }, { name: 'music.vibrato' }]);
 
   expect(design.effects).toEqual([{ kind: 'chorus', rateHz: 2, delayMs: 4, depth: 70 }]);

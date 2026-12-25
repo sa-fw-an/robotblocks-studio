@@ -16,7 +16,7 @@ import type { Score, ScoreService } from './services';
 // A program with `forever` is cut here. A text file stays small, so it may be as long as a MIDI file may.
 const LONGEST_SECONDS = 600;
 
-// A file with no notes would only puzzle the user, so the save stops and says why, by `emptyKey`.
+// With no notes there is nothing to save, so the save stops and says why, by `emptyKey`.
 // The files list each pitch between two keys at the top; the warning says to look there.
 function checkScore(api: PluginApi, score: Score, emptyKey: string): Score | undefined {
   if (score.parts.length === 0) {

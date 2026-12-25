@@ -3,7 +3,7 @@ import { NOTE_NAMES, OCTAVES } from '../center-pitch';
 import { customSampleInstrument } from '../read-samples';
 
 // Plugged into set instrument, it plays this sound file as an instrument. The file slot holds an
-// audio file block. No file chosen plays a simple synth, so a converted example still runs.
+// audio file block. With no file chosen it plays a simple synth.
 export default defineBlock({
   name: 'custom-sample',
   palette: 'music.tone',

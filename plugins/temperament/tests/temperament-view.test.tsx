@@ -78,7 +78,7 @@ test('after Make blocks the status line says what it made and that undo takes it
   );
 });
 
-test('"Every tool that writes blocks undoes in one step": Make blocks writes one set-temperament in one edit step', async () => {
+test('Make blocks writes one set-temperament in one edit step', async () => {
   const record = await showTemperament(JUST_FROM_G3);
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));

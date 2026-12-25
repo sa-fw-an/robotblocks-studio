@@ -119,7 +119,7 @@ test('a scroll clears the drawing canvas and paints every drawing again where it
   expect(countOf(names, 'stroke')).toBe(2);
 });
 
-test('"The stage window is resized mid-run": the drawing is painted again at the new size', () => {
+test('a stage resized during a run paints the drawing again at the new size', () => {
   const { picture, painter, backdropContext, drawingContext } = startPainter();
   addDrawing(picture, lineFrom(0));
   painter.paint(0);
@@ -191,8 +191,7 @@ test('many changes in one frame tell the painter once', async () => {
 });
 
 // A frame's time grows with what it paints, so the paint calls are counted, not timed.
-// Counts give the same answer on a busy computer; the e2e test times the real page.
-test('"50 turtles drawing together stay under about 16 ms per screen frame" (paint calls counted per frame)', () => {
+test('50 turtles drawing together paint one line and one sprite each per frame', () => {
   const { picture, painter, drawingContext, spriteContext } = startPainter();
   const linesPerFrame: number[] = [];
   const spritesPerFrame: number[] = [];

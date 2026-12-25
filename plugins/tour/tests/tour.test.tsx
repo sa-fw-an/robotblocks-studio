@@ -36,7 +36,7 @@ function readAllSteps(): string[] {
   return words.map((step) => step ?? '');
 }
 
-test('"the tour plugin runs and skips hidden targets": missing, hidden and off-screen parts are left out', async () => {
+test('the tour skips parts that are missing, hidden or off screen', async () => {
   addTarget('palette.bar', SHOWN_BOX);
   addTarget('workspace', SHOWN_BOX);
   addTarget('run.controls', SHOWN_BOX, true);
