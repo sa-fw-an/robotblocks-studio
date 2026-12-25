@@ -39,8 +39,6 @@ To switch to the real GitHub later, set it up as below and put `GITHUB_MODE=real
 
 ## Set up the real GitHub
 
-This half has only been tested against a stand-in for GitHub, never the real one.
-
 1. Make a GitHub organisation for the project repos and nothing else: Planet can read any repo in it, and deletes one that has the name of a deleted project. Keep `main` as its default branch name. Make a GitHub App in it with read and write access to the repos' contents, administration, issues and pull requests.
 2. Install the App on the organisation, and download its private key (`.pem`) into `server/`. Git never keeps a `.pem` file there.
 3. Fill in `server/.env`: `GIT_PLANET=on`, `GITHUB_MODE=real`, `GITHUB_APP_ID`, `GITHUB_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY_PATH`, `ORG_NAME`, and `MODERATION_REPO`, a repo you make in the organisation, best a private one, where each report becomes an issue. Every variable is in [.env.example](../.env.example).

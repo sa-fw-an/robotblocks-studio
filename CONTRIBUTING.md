@@ -2,7 +2,7 @@
 
 Thanks for helping. This page gets you from a fresh clone to your first commit.
 
-If you are an AI agent, read [AGENTS.md](AGENTS.md) too. It has the rules every change must follow.
+The rules every change follows are in [AGENTS.md](AGENTS.md).
 
 ## Set up
 
@@ -85,14 +85,14 @@ One commit, one idea. Every commit must pass `pnpm check` on its own.
 
 ## Before you open a pull request
 
-- [ ] `pnpm check` passes. Paste what you ran and what it printed.
-- [ ] A beginner can read every file you touched from top to bottom.
+- [ ] `pnpm check` passes.
+- [ ] Every file you touched is easy to follow from top to bottom.
 - [ ] Nothing you added is unused.
 - [ ] No comment says what the code already says.
 - [ ] Nothing outside your task changed.
 - [ ] Your plugin's README says what changed.
 
-The full list is in [handbook/no-slop.md](handbook/no-slop.md).
+The full list is in [handbook/code-style.md](handbook/code-style.md).
 
 ## Licence
 

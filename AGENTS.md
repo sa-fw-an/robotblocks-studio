@@ -1,8 +1,8 @@
-# RobotBlocks Studio: rules for every agent
+# Rules for every change
 
-RobotBlocks Studio is a block-based app to make music and drawings in the browser: you snap blocks together and press Play. The base is small and every feature is a plugin. Steps 0 to 6 are built: the base, the block editor, saving and offline use, the music, drums, drawing and logic plugins, screen readers, many languages with right to left, phones and big projects, the tools and exporters, and the extras (sensors, media, data, ensemble, presets, the tour and My Blocks). Since then came the Live score and Code tools, lessons, save points, the intro, the Guide, and Ask (AI), Planet (sharing) and Live room (editing together), which use the optional server. The licence is AGPL-3.0-or-later (`LICENSE`). Where copied files come from is in `NOTICE.md`.
+RobotBlocks Studio is a block-based app to make music and drawings in the browser: you snap blocks together and press Play. The base is small and every feature is a plugin. Ask (AI), Planet (sharing) and Live room (editing together) use the optional server. The licence is AGPL-3.0-or-later (`LICENSE`). Where copied files come from is in `NOTICE.md`.
 
-**The owner of this project is learning to code.** They read and review every change. Write code a beginner can follow from top to bottom. When in doubt, choose the plainer way.
+Write code that anyone can follow from top to bottom. When in doubt, choose the plainer way.
 
 ## Where things are
 
@@ -11,13 +11,11 @@ RobotBlocks Studio is a block-based app to make music and drawings in the browse
 | `CONTRIBUTING.md` | Set up, make a change, commit. |
 | `handbook/README.md` | Start here. One how-to page per task: add a plugin, add a block, test, release. |
 | `handbook/words.md` | One word for one thing. Use these exact words in code, tests and docs. |
-| `handbook/no-slop.md` | These rules with good and bad examples. |
+| `handbook/code-style.md` | These rules with good and bad examples. |
 | `base/AGENTS.md`, `plugins/AGENTS.md`, `apps/studio/AGENTS.md` | More rules for each area. |
 | `server/README.md` | The optional local server: how to run it and add a server feature. |
 
 Code lives in `apps/studio`, `base/*` and `plugins/*`. The optional local server lives in `server/`.
-
-The maintainer also keeps design notes in `docs/`, which is not in the repo. If you have it, read the doc for the part you are changing too, but never cite it in the repo. `docs/pages/` is the illustrated guide: **local files only, never publish it online.**
 
 ## Before you write code
 
@@ -36,7 +34,7 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 - Name your numbers: `const LOOK_AHEAD_SECONDS = 0.1`, defined once, in the file that owns it.
 - TypeScript is strict. No `any`. No `as` casts to quiet the compiler, except at a checked boundary (a file, user input), with a one-line reason.
 
-## No slop
+## Nothing extra
 
 - No dead code, no commented-out code, no unused exports, no `TODO` without an issue link.
 - No checks for things the types already rule out. Check input only at the edges: files, user input, data from another plugin.
@@ -44,7 +42,7 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 - No `console.log` left behind. The base writes to the console in one place only: its dev-only logger, `base/engine/src/dev-log.ts`, which shows a crashed block's error with its trace while developing.
 - No wrapper that only calls another function. No grab-bag files called `utils`, `helpers` or `manager`. Name a file after what it does.
 - The server (`server/`) uses Node's built-in parts and only these libraries: express, express-rate-limit, cors, octokit, and jsonwebtoken (only in `server/git-planet/`). Nothing outside `server/` imports it or them, and it imports nothing from the app. Lint checks this.
-- No new library without a written reason and the owner's OK. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`), mediabunny (only inside the `export-video` plugin), three.js (only inside the `intro` plugin, loaded only when the intro plays), express, express-rate-limit, cors and octokit (only in `server/`), jsonwebtoken (only in `server/git-planet/`).
+- No new library without an agreed issue that says why. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`), mediabunny (only inside the `export-video` plugin), three.js (only inside the `intro` plugin, loaded only when the intro plays), express, express-rate-limit, cors and octokit (only in `server/`), jsonwebtoken (only in `server/git-planet/`).
 - Dev tools (only on our computers and in CI): Vite with @vitejs/plugin-react, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2. Also allowed, added when a step needs them: React Testing Library with happy-dom (editor tests, Step 2), @axe-core/playwright (accessibility checks), rollup-plugin-visualizer (bundle size check).
 - Don't reformat, rename or "tidy" code outside your task.
 - No compatibility shims for versions that don't exist yet.
@@ -53,7 +51,6 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 
 - Default to no comment. Good names and small functions already say *what* the code does.
 - Write a comment only for *why*: a reason that isn't obvious, a browser quirk, a rule a reader must keep. Say the reason itself in plain words: `// Use the raw audio time, not Tone.now(), so notes stay on the beat.`
-- Never point to a section or decision number of the design notes, like `07 section 3.1` written with a section sign, or `D72`. Readers of the repo can't open them. Lint stops section signs.
 - One line. Two at most. No banner blocks, no `// =====` dividers, no ASCII art.
 - Never restate the code (`// add 1 to i`), the types (`@param name the name`) or the history (`// new version`, `// fixed by X`). History belongs in git.
 - Each public export of `@rbs/plugin-api`, and each function in a plugin's `services.ts`, gets one short doc line saying what it is for.
@@ -88,13 +85,12 @@ The maintainer also keeps design notes in `docs/`, which is not in the repo. If 
 - One commit, one idea. Every commit must stand on its own.
 - Two long-lived branches: `develop` collects work, `main` holds only releases. Don't commit to either directly. The one exception is the catch-up after a release (`handbook/release.md`).
 - Make a branch from `develop`, then open a pull request into `develop`. Merge it once CI passes, with a plain merge, never squashed or rebased.
-- A release is a pull request from `develop` into `main`. CI runs only the quick checks; the browser tests run on the maintainer's computer before each release. Steps: `handbook/release.md`.
+- A release is a pull request from `develop` into `main`. The browser tests run before each release. Steps: `handbook/release.md`.
 - Never skip the hooks (`--no-verify`). Never switch a check off to make it pass. How to commit: `CONTRIBUTING.md`.
-- `docs/` and `Context/` are local only and never committed.
 
 ## Before you say you're done
 
-- [ ] Could a beginner read every file you touched from top to bottom and follow it?
+- [ ] Is every file you touched easy to follow from top to bottom?
 - [ ] Did you add anything that nothing uses yet? Remove it.
 - [ ] Does any comment say what the code already says? Remove it.
 - [ ] Did you touch anything outside the task? Undo it.

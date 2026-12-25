@@ -8,7 +8,7 @@ How to change RobotBlocks Studio. Each page is one task. Read the one you need.
 |---|---|
 | [project-layout.md](project-layout.md) | You are new. Where things are, and how the parts talk. |
 | [words.md](words.md) | You meet a word like *mouth*, *thread* or *service* and want its exact meaning. |
-| [no-slop.md](no-slop.md) | Before every commit. What good code looks like here. |
+| [code-style.md](code-style.md) | Before every commit. What good code looks like here. |
 
 ## I want to…
 

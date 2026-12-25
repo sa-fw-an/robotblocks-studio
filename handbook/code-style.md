@@ -1,6 +1,6 @@
-# No slop
+# Code style
 
-Slop is code that works but is harder to read than it needs to be. Every person who reads this code is learning. Write the plainest thing that works.
+Write the plainest thing that works.
 
 ## Names
 
@@ -113,13 +113,13 @@ No empty `catch`. No `catch` that only logs. No `console.log` left behind.
 count += 1;
 
 // Don't
-// new version, fixed by Sam
+// new version
 
 // Do: say why, when it isn't obvious
 // JavaScript's % keeps the sign of a negative number, so it is added back once to land inside.
 ```
 
-One line, two at most. No banners, no commented-out code, no `TODO` without an issue link. No pointers to sections or decision numbers of design notes: say the reason itself. Each function in a `services.ts` gets one doc line saying what it is for.
+One line, two at most. No banners, no commented-out code, no `TODO` without an issue link. Each function in a `services.ts` gets one doc line saying what it is for.
 
 ## Build only what is used now
 
@@ -144,16 +144,15 @@ No options, flags or layers nothing uses. No unused exports. Copying three lines
 
 - Don't reformat, rename or tidy code outside your task.
 - Don't add a library. Ask first, with a written reason.
-- Don't name the app this project grew from. Credits live only in `NOTICE.md`.
 
 ## Done checklist
 
 Before you say you're done:
 
-- [ ] Could a beginner read every file you touched from top to bottom?
+- [ ] Is every file you touched easy to follow from top to bottom?
 - [ ] Did you add anything nothing uses yet? Remove it.
 - [ ] Does any comment say what the code already says? Remove it.
 - [ ] Did you touch anything outside the task? Undo it.
 - [ ] Did you use the words in [words.md](words.md)?
 - [ ] Does the plugin's README match the code?
-- [ ] Does `pnpm check` pass? Say what you ran and what it printed.
+- [ ] Does `pnpm check` pass?

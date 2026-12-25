@@ -250,13 +250,13 @@ The recordings in `plugins/sound/samples/` and `plugins/drums/samples/` come fro
 
 Eleven of the drum recordings were added to Music Blocks from Sonic Pi (<https://github.com/sonic-pi-net/sonic-pi>), whose drum samples come from freesound.org under Creative Commons 0 (CC0 1.0 Universal, public domain). They are marked "Sonic Pi" in the table below.
 
-The instrument base notes, the drum kit list and the default volumes come from its `js/utils/synthutils.js` (`SAMPLECENTERNO`, `MULTIPITCH`, `DRUMNAMES`, `DEFAULTSYNTHVOLUME`). Seven base notes were measured again and corrected: banjo, celeste, clarinet, harmonium, trumpet, tuba and xylophone.
+The instrument base notes, the drum kit list and the default volumes come from its `js/utils/synthutils.js` (`SAMPLECENTERNO`, `MULTIPITCH`, `DRUMNAMES`, `DEFAULTSYNTHVOLUME`). Seven base notes were corrected: banjo, celeste, clarinet, harmonium, trumpet, tuba and xylophone.
 
 "Not recorded" below means the original file carries no note about where the sound came from or under what licence.
 
 ### Terms that clash with sharing
 
-These five carry terms that may not allow sharing them freely. Check them before a public release.
+These five carry terms that may not allow sharing them freely.
 
 | File | Why |
 | --- | --- |

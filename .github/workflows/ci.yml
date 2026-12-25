@@ -1,6 +1,6 @@
 name: CI
 
-# The quick checks for every pull request. The browser tests run on a maintainer's computer before a release.
+# The quick checks for every pull request.
 on:
   pull_request:
     branches: [develop, main]

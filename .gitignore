@@ -6,20 +6,13 @@ playwright-report/
 *.tsbuildinfo
 .DS_Store
 
-# The old apps, kept on this computer for reference only.
 Context/
-
-# The plan docs and the illustrated guide stay on this computer. They are never published online.
 docs/
-
-# Claude Code keeps its local settings and agent worktrees here.
 .claude/
 
-# The local server keeps its secrets and files here.
 server/.env
 server/data/
 server/*.pem
 server/container/public.env
 
-# Build-time values for this computer only, like the server's address.
 apps/studio/.env.local

@@ -19,7 +19,7 @@ const MILLISECONDS_PER_SECOND = 1000;
 // A gentle limiter at the end, so many loud voices together never clip and crackle.
 const LIMIT_DECIBELS = -3;
 // The limiter's compressor holds sound back by 6 ms to look ahead, in Chromium, WebKit and Firefox
-// alike (measured). outputLatency covers only the audio device, so it leaves this out.
+// alike. outputLatency covers only the audio device, so it leaves this out.
 const LIMITER_DELAY_SECONDS = 0.006;
 
 function waitSeconds(seconds: number): Promise<void> {
