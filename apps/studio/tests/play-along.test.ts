@@ -1,4 +1,4 @@
-import type { Block, HeadlessRender } from '@rbs/plugin-api';
+import type { HeadlessRender, Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { readSong } from '../../../plugins/play-along/read-song';
 import type { Song } from '../../../plugins/play-along/song';
@@ -6,7 +6,7 @@ import { openProject, startTestBase } from './test-base';
 
 const COMMON_TIME = { meter: { beats: 4, barLength: 1 }, secondsPerWhole: 240 / 90, pickup: 0 };
 
-type Blocks = Record<string, Block>;
+type Blocks = Project['blocks'];
 
 // A note holding one pitch in octave 4, and the block after it.
 function noteBlocks(id: string, pitch: string, next?: string): Blocks {
