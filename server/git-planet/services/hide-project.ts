@@ -1,4 +1,4 @@
-import { getDb, runInTransaction } from '../lib/db.ts';
+import { getDb, numberOf, runInTransaction } from '../lib/db.ts';
 
 /** True when whoever runs the server hid this project. Then its owner can't share it. */
 export function isHiddenHere(repoName: string): boolean {
@@ -37,13 +37,12 @@ export function hideProject(repoName: string): void {
 
 /** Takes hideProject back: the project is as its owner left it, and theirs to share. */
 export function unhideProject(repoName: string): void {
+  const hidden = getDb()
+    .prepare('SELECT wasShown FROM hidden_projects WHERE repoName = ?')
+    .get(repoName);
+  if (hidden === undefined) return;
   runInTransaction(getDb(), () => {
-    getDb()
-      .prepare(
-        `UPDATE projects SET visible = (SELECT wasShown FROM hidden_projects WHERE repoName = ?1)
-         WHERE repoName = ?1 AND EXISTS (SELECT 1 FROM hidden_projects WHERE repoName = ?1)`,
-      )
-      .run(repoName);
+    setVisible(repoName, numberOf(hidden, 'wasShown') === 1);
     getDb().prepare('DELETE FROM hidden_projects WHERE repoName = ?').run(repoName);
   });
 }

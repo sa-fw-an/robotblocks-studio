@@ -26,15 +26,18 @@ const HEADERS = {
   'cache-control': 'no-store',
 };
 
-/** Lets in only a browser on this computer, showing this page. A website open beside it can call this address too, by
- * its own name or in the open, so both the name called and, for a change, the page that sent it are checked. */
+/** True for a call from this page itself. Any website open in the same browser can call this address too, but it can't
+ * hide its own name: it shows in `host` when that name leads here, and in `origin` when it sends a form. */
+function isFromThisPage({ method, headers }: Request): boolean {
+  const pageAddress = `http://${headers.host ?? ''}`;
+  if (!URL.canParse(pageAddress) || !isOwnName(new URL(pageAddress).hostname)) return false;
+  return method === 'GET' || headers.origin === pageAddress;
+}
+
 const refuseOtherPages: RequestHandler = (request, response, next) => {
   response.set(HEADERS);
-  const own = `http://${request.headers.host ?? ''}`;
-  const isOwn = URL.canParse(own) && isOwnName(new URL(own).hostname);
-  if (isOwn && (request.method === 'GET' || request.headers.origin === own)) next();
-  else
-    response.status(403).type('text').send('Open this page on the computer that runs the server.');
+  if (isFromThisPage(request)) next();
+  else response.status(403).send('Open this page on the computer that runs the server.');
 };
 
 type Act = (repoName: string, upTo: number) => Promise<void> | void;

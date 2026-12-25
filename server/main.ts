@@ -8,8 +8,8 @@ import { makeServer } from './start-server.ts';
 // On GitHub each report is an issue, on a page of its own.
 function startReportsPage(config: Config): void {
   const { reportsPort, reportsHost, environment } = config;
-  if (reportsPort === undefined || environment.GIT_PLANET !== 'on' || gitHostMode() === 'real')
-    return;
+  const hasReportsHere = environment.GIT_PLANET === 'on' && gitHostMode() === 'local';
+  if (reportsPort === undefined || !hasReportsHere) return;
   makeReportsServer(config).listen(reportsPort, reportsHost, () => {
     process.stdout.write(`The reports page is on port ${reportsPort}\n`);
   });
