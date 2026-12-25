@@ -93,6 +93,17 @@ test('when the view goes, as the base hands over, the film frees everything it h
   expect(stop).toHaveBeenCalledOnce();
 });
 
+test('work on the film goes on while the view shows, and ends once the view goes', async () => {
+  vi.useRealTimers();
+  const { unmount } = await showFilm();
+  const letPageAnswer = startFilmStandIn.mock.calls[0]?.[3];
+
+  await expect(letPageAnswer?.()).resolves.toBeUndefined();
+  unmount();
+
+  await expect(letPageAnswer?.()).rejects.toThrow();
+});
+
 test('a film still not ready after 15 seconds, as on a very slow computer, gives way to the still title', async () => {
   startFilmStandIn.mockReturnValue(new Promise(() => {}));
   const { fail } = await showFilm();
