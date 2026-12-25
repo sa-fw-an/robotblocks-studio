@@ -97,6 +97,7 @@ test('Music, the preset for most people, has the core tools and the simple expor
     'lessons.lessons',
     'music-keyboard.keys',
     'phrase-maker.grid',
+    'play-along.play-along',
     'rhythm-maker.ruler',
     'save-points.list',
     'tempo-tool.tempo',
