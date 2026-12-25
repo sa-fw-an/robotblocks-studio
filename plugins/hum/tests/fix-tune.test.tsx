@@ -102,7 +102,7 @@ test('Play plays the tune at its tempo, marks the note that sounds, and stops', 
   expect(steps.map(({ seconds }) => seconds)).toEqual([60 / 90, 60 / 90, 60 / 90]);
   expect(Math.round(steps[0]?.notes[0]?.hz ?? 0)).toBe(262);
   expect(document.querySelectorAll('[data-playing]')).toHaveLength(1);
-  press('Stop playing');
+  press('Stop');
   expect(document.querySelectorAll('[data-playing]')).toHaveLength(0);
 });
 
