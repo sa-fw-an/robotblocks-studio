@@ -92,6 +92,18 @@ test('a note becomes a note on and a note off on its exact ticks, with volume 50
   ]);
 });
 
+test('a stack turned down in the Mixer is written softer, and one at 0 is left out', () => {
+  const mixed = (at: number, mixVolume: number): Booking => {
+    const plain = note({ hz: MIDDLE_C_HZ, at });
+    // Cast: `note` makes this data as an object.
+    return { ...plain, data: { ...(plain.data as object), mixVolume } };
+  };
+  const file = readWritten([mixed(0, 50), mixed(2, 0)]);
+
+  const noteOns = file.tracks[1]?.filter(({ bytes }) => bytes[0] === 0x90);
+  expect(noteOns).toEqual([{ tick: 0, bytes: [0x90, 60, 32] }]);
+});
+
 test('each instrument plays as its General MIDI program, like violin as 40', () => {
   const file = readWritten([note({ instrument: 'sound.violin' })]);
 
