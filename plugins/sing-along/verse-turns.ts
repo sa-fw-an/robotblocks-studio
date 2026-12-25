@@ -17,7 +17,7 @@ function runKey(keys: readonly string[], from: number): string | undefined {
 
 /** How many times each note with several verses has come by then: 1 the first time. A note comes again when its block
  * plays again, or, as in a song from a file, where repeats are written out, when notes with the same words follow. */
-export function countTurns(notes: readonly SungNote[]): number[] {
+function countTurns(notes: readonly SungNote[]): number[] {
   const keys = notes.map(lineKey);
   const turns: number[] = [];
   const lastOfBlock = new Map<string, number>();
