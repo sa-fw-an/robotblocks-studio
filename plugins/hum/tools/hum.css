@@ -129,6 +129,13 @@
   background: transparent;
 }
 
+/* The picked note keeps its colours: a full accent fill would drown the note that sounds. */
+.rbs-tool-body .hum-note[aria-pressed='true']:not([data-rest]) {
+  border-color: var(--block-music-pitch-stroke, var(--rbs-border-strong));
+  color: var(--block-text, var(--ui-text));
+  background: var(--block-music-pitch-fill, var(--ui-panel));
+}
+
 /* The note picked for the buttons below, and the one that sounds, get a strong ring in the words' colour. */
 .rbs-tool-body .hum-note:is([aria-pressed='true'], [data-playing]) {
   z-index: 1;
