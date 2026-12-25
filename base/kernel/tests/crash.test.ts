@@ -12,7 +12,7 @@ const crashingStart = {
   },
 };
 
-test('Loader handles: crash at start. The plugin is off with the plugins that need it', async () => {
+test('a plugin that crashes at start is off with the plugins that need it', async () => {
   const catalog = [
     makePlugin('sound', { contents: crashingStart }),
     makePlugin('mixer', { needs: ['sound'] }),

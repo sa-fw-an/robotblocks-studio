@@ -16,7 +16,7 @@ const POEMS: Preset = {
   settings: { app: { blockSize: 'large' } },
 };
 
-test('"A custom preset round-trips through a file": what is saved opens as the same preset', () => {
+test('a custom preset saved to a file opens as the same preset', () => {
   const custom = makeCustomPreset(POEMS, { pluginsOn: [], pluginsOff: [] }, 'Year 3 Poems');
 
   const opened = readPresetFile(writePresetFile(custom));
