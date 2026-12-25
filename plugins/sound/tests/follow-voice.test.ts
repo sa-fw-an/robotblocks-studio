@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { makeSingingService } from '../follow-voice';
+import { browserVoiceDevices, makeSingingService } from '../follow-voice';
 import type { VoiceDevices } from '../follow-voice';
 import type { VoiceMoment } from '../services';
 
@@ -63,6 +63,17 @@ test('a followed voice tells its pitch as it sings, until it is stopped', async 
   expect(listener.moments).toHaveLength(heard);
   expect(listener.moments.at(-1)?.hz).toBeCloseTo(220, 0);
   expect(events).toEqual(['input closed', 'track stopped']);
+});
+
+test("the browser's own filters stay off, as they take a steady hum for noise", async () => {
+  const getUserMedia = vi.fn(() => Promise.resolve());
+  vi.stubGlobal('navigator', { mediaDevices: { getUserMedia } });
+
+  await browserVoiceDevices.askForStream();
+
+  expect(getUserMedia).toHaveBeenCalledWith({
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+  });
 });
 
 test('stopping twice lets go once', async () => {

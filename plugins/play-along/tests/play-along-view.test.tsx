@@ -179,6 +179,26 @@ test('an edit is read again once it rests, but not in the middle of a song', asy
   expect(renderHeadless).toHaveBeenCalledTimes(3);
 });
 
+test('a slow reading of an older project does not replace the newer song', async () => {
+  const shown = await showPlayAlong(TUNE);
+  const read = await shown.renderHeadless();
+  let finishSlowReading: (emptySong: typeof read) => void = () => undefined;
+  shown.renderHeadless.mockReturnValueOnce(
+    new Promise((resolve) => {
+      finishSlowReading = resolve;
+    }),
+  );
+  await hearOfApp(shown, 'program.changed');
+  await hearOfApp(shown, 'program.changed');
+
+  await act(async () => {
+    finishSlowReading({ ...read, messages: [] });
+    await vi.advanceTimersByTimeAsync(0);
+  });
+
+  expect(status()).toBe('Ready when you are');
+});
+
 test('another project opened in the middle of a song stops it and is read', async () => {
   const shown = await showPlayAlong(TUNE);
   await press('Play');
