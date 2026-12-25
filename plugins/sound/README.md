@@ -53,6 +53,7 @@ None.
 - An instrument the scan couldn't see loads when first played. The whole run waits for it (`api.engine.holdRunUntil`), so threads stay in sync. Stop drops the bookings still waiting, and a load that ends after Stop never holds up the next run.
 - In a headless render (`api.engine.isRendering()`), notes, hits, stopped instruments and master volume changes are recorded with `api.engine.record` as `sound.note`, `sound.hit`, `sound.stopInstrument` and `sound.masterVolume`, and nothing plays or loads. Exporters read the same bookings Play would have played.
 - What a note or hit plays on each kind of source, and which files a source loads, is in `source-sounds.ts`.
+- Previews go by the audio clock itself, as the engine's clock is the page's until the first Play.
 - Bookings turn run time into clock time (`api.time.toClockTime`). A time already past plays at once. A sound shorter than 10 ms sounds for 10 ms.
 - A note may carry partials (how loud each harmonic is, in place of a synth's own; a recording and a noise keep theirs), vibrato, effects (tremolo, chorus, phaser, distortion), a glide from another pitch and a pan (-100 left to 100 right; a hit may carry a pan too). Each voice gets its own effect nodes, so one thread's effects never change another's.
 - A note's loudness is its voice's fader level, never the synth's velocity: on the AM and FM synths a velocity also softens the modulator and changes the sound.

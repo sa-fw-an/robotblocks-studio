@@ -55,7 +55,12 @@ export default definePlugin({
       api.engine.listThreads().some(({ id }) => id === thread),
     );
     api.time.provideClock(output);
-    const sound = makeSoundService(api.time, api.engine, output);
+    // The run's clock is the page's until the first Play, so a preview before it reads the sound clock itself.
+    const time = {
+      now: () => output.now(),
+      toClockTime: (runTime: number) => api.time.toClockTime(runTime),
+    };
+    const sound = makeSoundService(time, api.engine, output);
     addBuiltInInstruments(sound);
     api.services.provide('sound', sound);
     api.services.provide('sound.render', makeSoundRender(sound));
