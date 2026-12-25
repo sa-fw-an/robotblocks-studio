@@ -64,7 +64,7 @@ test('a line is stroked through its points in its pen colour, size and transluce
   ]);
 });
 
-test('"fill around an open shape": the shape is closed from the last point to the first', () => {
+test('a fill around an open shape is closed from the last point to the first', () => {
   const context = makeFakeContext();
   const drawing: StageDrawing = {
     kind: 'fill',

@@ -5,7 +5,7 @@ import { expect, test } from 'vitest';
 import { BUILT_IN_INSTRUMENTS } from '../instruments';
 import type { Recording } from '../services';
 
-// The note each recording sounds at, measured from the file.
+// The note each recording sounds at.
 const BASE_NOTES: Record<string, string[]> = {
   piano: ['C4'],
   harmonium: ['C3'],

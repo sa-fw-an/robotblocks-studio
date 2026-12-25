@@ -3,7 +3,7 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { colorFromHex } from './color-model';
 import type { StageColor } from './services';
 
-// A hue on its own gets a new turtle's shade and grey, so `set color 70` looks as lessons expect.
+// A hue on its own gets a new turtle's shade and grey.
 const HUE_SHADE = 50;
 const HUE_GREY = 100;
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;

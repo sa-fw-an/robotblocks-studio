@@ -46,7 +46,7 @@ export type StageDrawing =
 /** Where a sprite sits: `scene` sprites, like shown pictures, are painted under `actor` sprites, like turtles. */
 export type StageSpriteLayer = 'scene' | 'actor';
 
-/** A picture that moves over the drawing, like a turtle. The stage only draws it: it has no idea what it is. */
+/** A picture that moves over the drawing, like a turtle. The stage only draws it. */
 export type StageSprite = {
   // A picture the plugin ships, imported in its main.ts so it has a hashed URL.
   image: string;

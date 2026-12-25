@@ -51,7 +51,7 @@ function namesIn(palette: string): string[] {
   return blocks.filter((block) => block.palette === palette).map((block) => block.name);
 }
 
-test('every Step 3 turtle block exists, in its palette, by its exact name', () => {
+test('every turtle block exists, in its palette, by its exact name', () => {
   expect(namesIn('graphics')).toEqual(GRAPHICS_BLOCKS);
   expect(namesIn('pen')).toEqual(PEN_BLOCKS);
 });
