@@ -41,7 +41,7 @@ export function usePlayer(api: PluginApi, settings: PlaySettings): Player {
 export function useInterruptions(
   api: PluginApi,
   player: Player,
-  tell: (notice: Notice) => void,
+  tell: (notice: Notice | undefined) => void,
 ): void {
   useEffect(() => {
     const letGo = () => {
@@ -51,6 +51,7 @@ export function useInterruptions(
       if (document.hidden) pause(player);
     };
     const reopen = () => {
+      tell(undefined);
       openSong(player, player.practice.song);
     };
     window.addEventListener('blur', letGo);

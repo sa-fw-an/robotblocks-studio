@@ -189,6 +189,16 @@ test('another project opened in the middle of a song stops it and is read', asyn
   expect(status()).toBe('Ready when you are');
 });
 
+test('another project opened after a pause no longer says why the last one paused', async () => {
+  const shown = await showPlayAlong(TUNE);
+  await press('Play');
+  await hearOfApp(shown, 'run.started');
+
+  await hearOfApp(shown, 'program.opened');
+
+  expect(status()).toBe('Ready when you are');
+});
+
 test('an on-screen key sounds and shows while it is held, also by Enter, and lets go when the window loses the keyboard', async () => {
   const { held } = await showPlayAlong(TUNE);
   const key = button('key 57');
