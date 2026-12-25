@@ -1,0 +1,67 @@
+{
+  "title": "Jouer avec",
+  "description": "Ta chanson descend vers un piano et tu en joues une partie, avec tes touches ou un piano MIDI.",
+  "toolLine": "Joue une partie de ta chanson au piano",
+  "play-along": {
+    "label": "jouer avec",
+    "help": "Clique pour ouvrir l’outil Jouer avec : ta chanson descend vers un piano et tu joues une partie pendant que les autres t’accompagnent.",
+    "searchWords": "s’entraîner, piano, apprendre, midi, notes qui tombent"
+  },
+  "play": "Jouer",
+  "pause": "Pause",
+  "goOn": "Continuer à jouer",
+  "playAgain": "Rejouer",
+  "stop": "Arrêter",
+  "startAgain": "Recommencer",
+  "part": "Ma partie",
+  "partNumber": "Partie {number}",
+  "speed": "Vitesse",
+  "speeds": {
+    "50": "Moitié",
+    "75": "Plus lente",
+    "100": "Normale"
+  },
+  "waitForMe": "Attends-moi",
+  "hearMyPart": "Entendre ma partie doucement",
+  "midi": {
+    "connect": "Connecter le MIDI",
+    "on": "Piano MIDI connecté"
+  },
+  "piano": "Piano",
+  "keysHint": "Appuie sur chaque touche quand sa note atteint la ligne. Les lettres sur les touches marchent aussi. Toutes les octaves conviennent.",
+  "empty": "Il n’y a pas encore de notes à jouer. Fais une chanson avec des blocs note, puis reviens.",
+  "listSeparator": ", ",
+  "barRange": "{first} à {last}",
+  "status": {
+    "reading": "Lecture de ta chanson…",
+    "empty": "Pas encore de notes à jouer",
+    "ready": "Prêt quand tu veux",
+    "cut": "Ta chanson est très longue, alors seules ses {minutes} premières minutes sont ici.",
+    "blockFailed": "Un bloc a un problème, alors ta chanson peut s’arrêter trop tôt. Appuie sur le Jouer principal pour le trouver.",
+    "starting": "Préparation des sons…",
+    "playing": "En cours",
+    "waiting": "On attend {keys}",
+    "paused": "En pause",
+    "changed": "Ton projet a changé. Arrête pour jouer la nouvelle version.",
+    "programPlays": "En pause, car ton projet est en train de jouer",
+    "unplugged": "Le piano MIDI a été débranché",
+    "noSound": "Le navigateur n’a pas donné de son. Appuie sur Jouer pour réessayer.",
+    "midi": {
+      "none": "Aucun piano MIDI pour l’instant. Branches-en un et il marchera.",
+      "refused": "Le navigateur n’a pas autorisé le MIDI. Les autres touches marchent toujours."
+    }
+  },
+  "summary": {
+    "all": "Tu as joué toutes les notes !",
+    "played": "Tu as joué {played} notes sur {count}",
+    "listened": "Tu as écouté la chanson",
+    "tried": "C’était un premier essai",
+    "tryKeys": "Active Attends-moi, et la chanson attendra que tu trouves chaque touche.",
+    "onBeat": "Pile sur le temps : {count}",
+    "early": "Beaucoup de notes sont venues un peu tôt. Écoute le rythme.",
+    "late": "Beaucoup de notes sont venues un peu tard. Regarde déjà la note suivante.",
+    "again": "Mesures à rejouer : {bars}"
+  },
+  "practiseBars": "Jouer seulement ces mesures",
+  "playWhole": "Jouer toute la chanson"
+}

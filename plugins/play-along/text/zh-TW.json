@@ -1,0 +1,67 @@
+{
+  "title": "跟著彈",
+  "description": "你的歌會落向一架鋼琴，你用電腦按鍵或 MIDI 鋼琴彈其中一個聲部。",
+  "toolLine": "在鋼琴上彈你的歌的一個聲部",
+  "play-along": {
+    "label": "跟著彈",
+    "help": "點擊打開「跟著彈」工具：你的歌會落向一架鋼琴，你彈一個聲部，其他聲部和你一起演奏。",
+    "searchWords": "練習, 鋼琴, 學習, midi, 落下的音符"
+  },
+  "play": "播放",
+  "pause": "暫停",
+  "goOn": "繼續彈",
+  "playAgain": "再彈一次",
+  "stop": "停止",
+  "startAgain": "重新開始",
+  "part": "我的聲部",
+  "partNumber": "聲部 {number}",
+  "speed": "速度",
+  "speeds": {
+    "50": "一半",
+    "75": "慢一點",
+    "100": "正常"
+  },
+  "waitForMe": "等等我",
+  "hearMyPart": "輕聲播放我的聲部",
+  "midi": {
+    "connect": "連接 MIDI",
+    "on": "MIDI 鋼琴已連接"
+  },
+  "piano": "鋼琴",
+  "keysHint": "音符碰到線時按下它的琴鍵。琴鍵上的字母也能彈。哪個八度都可以。",
+  "empty": "還沒有可以彈的音符。用音符積木做一首歌，再回來吧。",
+  "listSeparator": "、",
+  "barRange": "{first} 到 {last}",
+  "status": {
+    "reading": "正在讀取你的歌…",
+    "empty": "還沒有可以彈的音符",
+    "ready": "準備好就開始吧",
+    "cut": "你的歌很長，所以這裡只有前 {minutes} 分鐘。",
+    "blockFailed": "有一個積木出了問題，所以你的歌可能會提前結束。按上方的播放就能找到它。",
+    "starting": "正在準備聲音…",
+    "playing": "正在播放",
+    "waiting": "等待 {keys}",
+    "paused": "已暫停",
+    "changed": "你的專案改變了。停止後就能彈新的版本。",
+    "programPlays": "已暫停，因為你的專案正在播放",
+    "unplugged": "MIDI 鋼琴已拔除",
+    "noSound": "瀏覽器沒有發出聲音。按「播放」再試一次。",
+    "midi": {
+      "none": "還沒有找到 MIDI 鋼琴。插上一架就能用。",
+      "refused": "瀏覽器不允許使用 MIDI。其他按鍵仍然可以用。"
+    }
+  },
+  "summary": {
+    "all": "你彈出了每一個音符！",
+    "played": "{count} 個音符中你彈出了 {played} 個",
+    "listened": "你聽了這首歌",
+    "tried": "你做了第一次嘗試",
+    "tryKeys": "打開「等等我」，歌曲會等你找到每一個琴鍵。",
+    "onBeat": "正好在拍子上：{count}",
+    "early": "很多音符早了一點。聽一聽拍子。",
+    "late": "很多音符晚了一點。提前看下一個音符。",
+    "again": "可以再彈一次的小節：{bars}"
+  },
+  "practiseBars": "只彈這些小節",
+  "playWhole": "彈整首歌"
+}
