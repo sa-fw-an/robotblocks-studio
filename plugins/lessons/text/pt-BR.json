@@ -575,7 +575,7 @@
       "tricks1": "Somar palavras. O bloco + soma números, mas também pode juntar palavras: \"event\" + 5 vira event5.",
       "tricks2": "Contar em círculo. O bloco mod conta e depois começa de novo. Mod 12 só dá 0, 1, 2 … 11 e depois volta para 0. Funciona como contar as batidas de um compasso, só que o anel começa no 0 em vez do 1.",
       "mission": "Missão do anel",
-      "mission1": "As duas ações na área de trabalho já são das tartarugas tamborileiras, e os blocos soltos ao lado são os seus ingredientes. Sua tarefa é acordar o maestro.",
+      "mission1": "As ações na área de trabalho já são das tartarugas tamborileiras, e os blocos soltos ao lado são os seus ingredientes. Sua tarefa é acordar o maestro.",
       "item1": "Encaixe o bloco para sempre embaixo do bloco iniciar do Mr. Turtle e coloque o bloco arco dentro dele, para o maestro ficar andando em volta do anel.",
       "item2": "Coloque um transmitir cujo nome é montado pelo bloco +, para ele chamar event0, event1, event2 e assim por diante.",
       "item3": "Use o bloco mod para a contagem voltar a 0 depois do 11, assim o maestro nunca fica sem tartarugas para chamar.",

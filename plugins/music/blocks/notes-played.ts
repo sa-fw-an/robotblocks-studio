@@ -1,6 +1,6 @@
 import { defineBlock, divideFractions } from '@rbs/plugin-api';
 import musicMemory from '../memory';
-import { readNoteValue } from '../note-value';
+import { lengthOrFail, readNoteValue } from '../note-value';
 
 export default defineBlock({
   name: 'notes-played',
@@ -14,6 +14,6 @@ export default defineBlock({
     const noteValue = readNoteValue(value);
     if (noteValue === undefined) return ctx.fail('notNoteValue', { value });
     if (noteValue.top === 0) return 0;
-    return divideFractions(ctx.memory(musicMemory).wholeNotesPlayed, noteValue);
+    return divideFractions(ctx.memory(musicMemory).wholeNotesPlayed, lengthOrFail(ctx, noteValue));
   },
 });
