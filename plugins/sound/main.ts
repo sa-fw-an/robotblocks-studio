@@ -8,6 +8,7 @@ import { SoundHint } from './sound-hint';
 import { soundPitchService } from './find-pitch';
 import { browserVoiceDevices, makeSingingService } from './follow-voice';
 import { browserMicDevices, makeMicService } from './mic';
+import { makeSoundClock } from './sound-clock';
 import { makeSoundRender } from './sound-render';
 import { LOUDEST_VOLUME } from './loudness';
 import type { SoundOutput } from './sound-output';
@@ -65,9 +66,15 @@ export default definePlugin({
       api.engine.listThreads().some(({ id }) => id === thread),
     );
     api.time.provideClock(output);
-    const sound = makeSoundService(api.time, api.engine, output);
+    // The run's clock is the page's until the first Play, so a preview before it reads the sound clock itself.
+    const time = {
+      now: () => output.now(),
+      toClockTime: (runTime: number) => api.time.toClockTime(runTime),
+    };
+    const sound = makeSoundService(time, api.engine, output);
     addBuiltInInstruments(sound);
     api.services.provide('sound', sound);
+    api.services.provide('sound.clock', makeSoundClock(output, sound.previewParts));
     api.services.provide('sound.render', makeSoundRender(sound));
     const scope = makeSoundScope(output.threadOutputs);
     api.services.provide('sound.scope', scope);

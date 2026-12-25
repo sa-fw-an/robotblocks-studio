@@ -156,6 +156,12 @@
     "text": "Build a staircase of pitches from frequency ratios, hear it as a scale or a chord, and keep it as an action. Its blocks: pitch staircase."
   },
   {
+    "id": "plugin:play-along",
+    "kind": "plugin",
+    "title": "Play along",
+    "text": "Your song comes down to a piano and you play a part of it, on your keys or a MIDI piano. Its blocks: play along."
+  },
+  {
     "id": "plugin:program-blocks",
     "kind": "plugin",
     "title": "Program",
@@ -1864,6 +1870,12 @@
     "kind": "block",
     "title": "pitch staircase",
     "text": "Block: pitch staircase (full name pitch-staircase.pitch-staircase). Palette: , in the Pitch staircase plugin. It holds other blocks inside it. Click to open the Pitch staircase. Each pitch or hertz block inside is a stair; click a stair to add one a ratio away."
+  },
+  {
+    "id": "block:play-along.play-along",
+    "kind": "block",
+    "title": "play along",
+    "text": "Block: play along (full name play-along.play-along). Palette: , in the Play along plugin. It holds other blocks inside it. Click to open the Play along tool: your song comes down to a piano, and you play one part while the others play with you."
   },
   {
     "id": "block:program-blocks.connect-block",
