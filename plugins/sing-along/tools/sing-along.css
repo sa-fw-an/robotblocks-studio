@@ -1,0 +1,168 @@
+/* The Sing-along tool. Colours come only from the theme's CSS variables. */
+
+.sing-along {
+  flex-shrink: 1;
+  height: 100%;
+}
+
+.sing-along-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sing-along-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 14rem;
+}
+
+.sing-along .rbs-tool-status {
+  min-height: 1.25em;
+}
+
+/* The words fill the room there is, and take their size from it. */
+.sing-along-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  container-type: size;
+  overflow: hidden;
+}
+
+.sing-along-voice {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Keeps its height when empty, so the words don't jump when it speaks. */
+.sing-along-wait {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: clamp(var(--rbs-text-md), 4cqmin, 2.5rem);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rows of one height, so the line to sing is always in the same place. */
+.sing-along-rows {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* A letter is about 0.58 of its size wide. The bigger of two sizes wins: the one where the widest line fits on one row
+   of words, and the one where it takes two. */
+.sing-along-line {
+  --row: calc(86cqb / var(--row-count) / 1.35);
+  --one-row: min(calc(96cqi / var(--letters) / 0.58), var(--row));
+  --two-rows: min(calc(96cqi / var(--letters) / 0.58 * 1.7), calc(var(--row) / 2));
+
+  display: grid;
+  align-items: center;
+  min-height: 0;
+  margin: 0;
+  font-size: calc(max(1rem, var(--one-row), var(--two-rows)) * var(--shrink, 1));
+  font-weight: var(--rbs-weight-strong);
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.sing-along-line[data-place='before'],
+.sing-along-line[data-place='next'] {
+  color: var(--ui-muted);
+}
+
+/* Lit by turning its colours round: the strongest contrast in every theme, and it reads without seeing colour. It
+   takes no room of its own, so no word moves and joined letters stay joined. */
+.sing-along-line [data-state='lit'] {
+  border-radius: 0.1em;
+  background: var(--ui-text);
+  outline: 0.08em solid var(--ui-text);
+  outline-offset: -1px;
+  color: var(--ui-panel);
+}
+
+.sing-along-line[data-place='now'] [data-state='sung'] {
+  color: var(--ui-muted);
+}
+
+.sing-along-nothing {
+  margin: auto;
+  color: var(--ui-muted);
+}
+
+/* Only for screen readers. */
+.sing-along-plain {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sing-along-empty {
+  margin: auto;
+}
+
+.sing-along-empty ol {
+  display: grid;
+  gap: 0.375rem;
+  max-width: 24rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  color: var(--ui-text);
+  text-align: start;
+}
+
+.sing-along-full {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.sing-along-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: max(1rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
+.sing-along-screen .sing-along-body {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sing-along-rows[data-glides] > .sing-along-line {
+    animation: sing-along-glide var(--rbs-motion-calm) var(--rbs-ease-out);
+  }
+}
+
+/* Every row starts where it was: one row lower. */
+@keyframes sing-along-glide {
+  from {
+    transform: translateY(100%);
+  }
+}

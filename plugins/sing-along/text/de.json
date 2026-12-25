@@ -1,0 +1,41 @@
+{
+  "title": "Mitsingen",
+  "description": "Zeigt den Text deines Liedes in großer Schrift und hebt jedes Wort hervor, wenn es gesungen wird.",
+  "toolLine": "Sing den Text deines Liedes mit, während er aufleuchtet",
+  "start": "Los geht’s",
+  "stop": "Anhalten",
+  "resume": "Fortsetzen",
+  "addExample": "Beispiellied hinzufügen",
+  "full": "Vollbild",
+  "leaveFull": "Vollbild verlassen",
+  "fullRefused": "Dieser Browser kann nicht den ganzen Bildschirm nutzen, darum füllt der Text die Seite. Drücke Escape oder Vollbild verlassen, um zurückzugehen.",
+  "startsIn": "Start in {seconds}",
+  "singingIn": "Gesang beginnt in {seconds}",
+  "allWords": "Der ganze Text",
+  "wordsComing": "Der Text erscheint hier, während er gesungen wird.",
+  "voiceLabel": "Wessen Text",
+  "everyVoice": "Alle",
+  "voiceNumber": "Stimme {number}",
+  "verseLabel": "Strophe",
+  "verseTurns": "Strophen nacheinander",
+  "verseNumber": "Strophe {number}",
+  "empty": {
+    "title": "Dieses Projekt hat noch keinen Text zum Singen.",
+    "first": "Setze einen Block „gib aus“ in einen Block „Note“, unter „Tonhöhe“.",
+    "second": "Schreib das Wort, das auf dieser Note gesungen wird. Beende es mit -, wenn das Wort auf der nächsten Note weitergeht, wie Son- und ne.",
+    "orExample": "Oder füge ein Beispiellied hinzu und sieh, wie es gemacht ist."
+  },
+  "status": {
+    "reading": "Text wird gelesen…",
+    "ready": "Bereit zum Singen.",
+    "singing": "Es wird gesungen.",
+    "paused": "Pausiert.",
+    "surprise": "Dieses Lied ist jedes Mal ein wenig anders, darum erscheint der Text, während er gesungen wird.",
+    "someVoices": "Hier singen viele Stimmen, darum erscheint der Text der nächsten drei. Wähle eine Stimme, um nur ihren Text zu sehen.",
+    "cut": "Dieses Lied dauert sehr lange. Der spätere Text erscheint, während er gesungen wird.",
+    "noPlay": "Beim Abspielen startet nichts. Setze die Noten zuerst in einen Block „Starten“."
+  },
+  "steps": {
+    "example": "Beispiellied hinzufügen"
+  }
+}
