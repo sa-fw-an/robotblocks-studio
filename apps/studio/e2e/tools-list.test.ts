@@ -31,6 +31,7 @@ test('the Music preset comes with the core tools', async ({ page }) => {
     'Play along',
     'Rhythm maker',
     'Tempo',
+    'Mixer',
     'Sing-along',
     'Save points',
   ]);
