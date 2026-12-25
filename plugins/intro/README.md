@@ -12,7 +12,7 @@ up beside it. It has no blocks.
   picker, reduced motion, and the still title if the film cannot play.
 - **The view** (`intro-film.tsx`) draws the letterbox bars, the captions, the page's own title and its
   line (`film-title.tsx`), Sound and the base's Skip button. Words come from `text/`.
-- **The 3D world** lives in `film/` and is a live three.js scene, so it is easy to change. The view loads it
+- **The 3D world** lives in `film/` and is a live three.js scene. The view loads it
   with a dynamic `import()` only when the intro plays (`use-film.ts`), so three.js never weighs down the
   app's start. `film/start-film.ts` builds the scene, draws a frame for each moment, and gives up
   the canvas's 3D context when the view goes, which frees everything on the graphics card. Before it plays, it draws a few
