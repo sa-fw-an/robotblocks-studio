@@ -35,7 +35,13 @@ type SoundSwitchProps = {
 function SoundSwitch({ api, choice, name, isOn, press }: SoundSwitchProps): ReactNode {
   const label = api.text.find(`${choice}Of`).replace('{name}', () => name);
   return (
-    <button type="button" aria-label={label} aria-pressed={isOn} onClick={press}>
+    <button
+      type="button"
+      className="rbs-tool-toggle"
+      aria-label={label}
+      aria-pressed={isOn}
+      onClick={press}
+    >
       {api.text.find(choice)}
     </button>
   );
