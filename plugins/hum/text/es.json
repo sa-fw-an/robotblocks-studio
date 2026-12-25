@@ -1,0 +1,58 @@
+{
+  "title": "Tararea y crea bloques",
+  "description": "Tararea, canta o silba una melodía y obtenla como bloques de nota.",
+  "toolLine": "Tararea una melodía y guárdala en bloques",
+  "record": "Grabar",
+  "stop": "Detener",
+  "play": "Reproducir",
+  "stopPlaying": "Dejar de reproducir",
+  "makeBlocks": "Crear bloques",
+  "updateBlocks": "Actualizar bloques",
+  "more": "Más acciones",
+  "fitKey": "Mover a la tonalidad del proyecto",
+  "octaveUp": "Una octava más alta",
+  "octaveDown": "Una octava más baja",
+  "clear": "Borrar",
+  "tempo": "Tempo (pulsos por minuto)",
+  "howTo": "Pulsa Grabar y tararea, canta o silba una melodía. Si cantas «da da da», cada nota se oye mejor.",
+  "privacy": "Tu voz se queda en este dispositivo. El sonido no se guarda ni se envía a ningún sitio: solo las notas pasan a tu proyecto.",
+  "notes": "Notas de tu melodía",
+  "rest": "silencio",
+  "note": "Nota {number}: {pitch}, {length}",
+  "selected": "{number} de {count}: {pitch}",
+  "lower": "Más grave",
+  "higher": "Más aguda",
+  "length": "Duración de la nota",
+  "split": "Dividir",
+  "join": "Unir con la siguiente",
+  "delete": "Eliminar",
+  "steps": {
+    "makeNotes": "Crear bloques de nota"
+  },
+  "status": {
+    "ready": "Listo para escuchar.",
+    "asking": "Permite el micrófono si tu navegador lo pide.",
+    "listening": "Escuchando. Tararea con las luces o a tu propio ritmo.",
+    "playing": "Reproduciendo tu melodía.",
+    "oneNote": "1 nota.",
+    "notes": "{count} notas.",
+    "ownTempo": "Has tarareado a unos {tempo} pulsos por minuto, así que el tempo ahora es {tempo}.",
+    "made": "Bloques de nota creados. Deshacer los quita.",
+    "updated": "Bloques de nota actualizados. Deshacer los devuelve a como estaban.",
+    "fitted": "Tu melodía está ahora en la tonalidad del proyecto.",
+    "fits": "Tu melodía ya encaja lo mejor posible en la tonalidad del proyecto."
+  },
+  "ended": {
+    "play": "La grabación se detuvo porque empezó el programa.",
+    "longest": "La grabación se detuvo a los 3 minutos, lo máximo que puede durar.",
+    "left": "La grabación se detuvo porque saliste de la página.",
+    "unplugged": "La grabación se detuvo porque el micrófono se apagó."
+  },
+  "problem": {
+    "refused": "El micrófono no está permitido. Permítelo para esta página en tu navegador y pulsa Grabar otra vez.",
+    "missing": "No se encontró ningún micrófono. Conecta uno y pulsa Grabar otra vez.",
+    "busy": "Ahora no se puede usar el micrófono. Quizá lo esté usando otra aplicación.",
+    "silent": "No se oyó nada. Comprueba que el micrófono está encendido y acércate a él.",
+    "noNotes": "No se oyeron notas claras. Tararea un poco más fuerte, en un sitio más tranquilo."
+  }
+}

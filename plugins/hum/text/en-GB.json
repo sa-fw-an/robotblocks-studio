@@ -1,0 +1,58 @@
+{
+  "title": "Hum to blocks",
+  "description": "Hum, sing or whistle a tune, and get it as note blocks.",
+  "toolLine": "Hum a tune and keep it as blocks",
+  "record": "Record",
+  "stop": "Stop",
+  "play": "Play",
+  "stopPlaying": "Stop playing",
+  "makeBlocks": "Make blocks",
+  "updateBlocks": "Update blocks",
+  "more": "More actions",
+  "fitKey": "Move into the project's key",
+  "octaveUp": "One octave higher",
+  "octaveDown": "One octave lower",
+  "clear": "Clear",
+  "tempo": "Tempo (beats per minute)",
+  "howTo": "Press Record, then hum, sing or whistle a tune. Singing \"da da da\" makes each note easy to hear.",
+  "privacy": "Your voice stays on this device. The sound is not kept or sent anywhere: only the notes go into your project.",
+  "notes": "Notes of your tune",
+  "rest": "rest",
+  "note": "Note {number}: {pitch}, {length}",
+  "selected": "{number} of {count}: {pitch}",
+  "lower": "Lower",
+  "higher": "Higher",
+  "length": "Length of the note",
+  "split": "Split",
+  "join": "Join with next",
+  "delete": "Delete",
+  "steps": {
+    "makeNotes": "Make note blocks"
+  },
+  "status": {
+    "ready": "Ready to listen.",
+    "asking": "Allow the microphone if your browser asks.",
+    "listening": "Listening. Hum along with the lights, or at your own speed.",
+    "playing": "Playing your tune.",
+    "oneNote": "1 note.",
+    "notes": "{count} notes.",
+    "ownTempo": "You hummed at about {tempo} beats per minute, so the tempo is now {tempo}.",
+    "made": "Made the note blocks. Undo takes them back.",
+    "updated": "Updated the note blocks. Undo takes it back.",
+    "fitted": "Moved your tune into the project's key.",
+    "fits": "Your tune already fits the project's key as well as it can."
+  },
+  "ended": {
+    "play": "Recording stopped because the program started.",
+    "longest": "Recording stopped after 3 minutes, the longest it can be.",
+    "left": "Recording stopped because you left the page.",
+    "unplugged": "Recording stopped because the microphone was turned off."
+  },
+  "problem": {
+    "refused": "The microphone is not allowed. Allow it for this page in your browser, then press Record again.",
+    "missing": "No microphone was found. Plug one in, then press Record again.",
+    "busy": "The microphone can't be used now. Another app may be using it.",
+    "silent": "Nothing was heard. Check that your microphone is on, and come closer to it.",
+    "noNotes": "No clear notes were heard. Hum a little louder, somewhere quieter."
+  }
+}

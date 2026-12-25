@@ -1,0 +1,21 @@
+{
+  "stop": "Durdur",
+  "play": "Çal",
+  "makeBlocks": "Blok yap",
+  "updateBlocks": "Blokları güncelle",
+  "more": "Diğer işlemler",
+  "octaveUp": "Oktav yukarı",
+  "octaveDown": "Oktav aşağı",
+  "clear": "Temizle",
+  "tempo": "Tempo (dakikadaki vuruş)",
+  "rest": "sus",
+  "split": "Böl",
+  "delete": "Sil",
+  "steps": {
+    "makeNotes": "Nota blokları yap"
+  },
+  "status": {
+    "made": "Nota blokları yapıldı. Geri Al onları kaldırır.",
+    "updated": "Nota blokları güncellendi. Geri Al eski haline döndürür."
+  }
+}

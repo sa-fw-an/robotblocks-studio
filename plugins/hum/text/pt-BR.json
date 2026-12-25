@@ -1,0 +1,58 @@
+{
+  "title": "Cantarole e crie blocos",
+  "description": "Cantarole, cante ou assobie uma melodia e receba-a em blocos de nota.",
+  "toolLine": "Cantarole uma melodia e guarde-a em blocos",
+  "record": "Gravar",
+  "stop": "Parar",
+  "play": "Executar",
+  "stopPlaying": "Parar de tocar",
+  "makeBlocks": "Criar blocos",
+  "updateBlocks": "Atualizar blocos",
+  "more": "Mais ações",
+  "fitKey": "Mover para o tom do projeto",
+  "octaveUp": "Oitava acima",
+  "octaveDown": "Oitava abaixo",
+  "clear": "Limpar",
+  "tempo": "Tempo (batidas por minuto)",
+  "howTo": "Aperte Gravar e cantarole, cante ou assobie uma melodia. Cantar “da da da” deixa cada nota fácil de ouvir.",
+  "privacy": "Sua voz fica neste aparelho. O som não é guardado nem enviado: só as notas vão para o seu projeto.",
+  "notes": "Notas da sua melodia",
+  "rest": "pausa",
+  "note": "Nota {number}: {pitch}, {length}",
+  "selected": "{number} de {count}: {pitch}",
+  "lower": "Mais grave",
+  "higher": "Mais aguda",
+  "length": "Duração da nota",
+  "split": "Dividir",
+  "join": "Juntar com a próxima",
+  "delete": "Excluir",
+  "steps": {
+    "makeNotes": "Criar blocos de nota"
+  },
+  "status": {
+    "ready": "Pronto para ouvir.",
+    "asking": "Permita o microfone se o navegador pedir.",
+    "listening": "Ouvindo. Cantarole com as luzes ou na sua própria velocidade.",
+    "playing": "Tocando sua melodia.",
+    "oneNote": "1 nota.",
+    "notes": "{count} notas.",
+    "ownTempo": "Você cantarolou a cerca de {tempo} batidas por minuto, então o tempo agora é {tempo}.",
+    "made": "Os blocos de nota foram feitos. Desfazer tira eles de volta.",
+    "updated": "Os blocos de notas foram atualizados. Desfazer volta atrás.",
+    "fitted": "Sua melodia agora está no tom do projeto.",
+    "fits": "Sua melodia já combina o melhor possível com o tom do projeto."
+  },
+  "ended": {
+    "play": "A gravação parou porque o programa começou.",
+    "longest": "A gravação parou depois de 3 minutos, o máximo possível.",
+    "left": "A gravação parou porque você saiu da página.",
+    "unplugged": "A gravação parou porque o microfone foi desligado."
+  },
+  "problem": {
+    "refused": "O microfone não está permitido. Permita-o para esta página no navegador e aperte Gravar de novo.",
+    "missing": "Nenhum microfone encontrado. Conecte um e aperte Gravar de novo.",
+    "busy": "O microfone não pode ser usado agora. Talvez outro aplicativo esteja usando.",
+    "silent": "Nada foi ouvido. Veja se o microfone está ligado e chegue mais perto dele.",
+    "noNotes": "Nenhuma nota clara foi ouvida. Cantarole um pouco mais alto, em um lugar mais silencioso."
+  }
+}
