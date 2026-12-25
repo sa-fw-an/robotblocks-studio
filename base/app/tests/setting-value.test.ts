@@ -19,7 +19,7 @@ test('a stored value that fits the setting is used', () => {
   expect(settingValue(SLOW_SPEED, 1.5)).toBe(1.5);
 });
 
-test('"Unknown or broken stored value": the default is used', () => {
+test('an unknown or broken stored value gives the default', () => {
   if (SLOW_SPEED === undefined) throw new Error('app.slowSpeed is missing');
 
   expect(settingValue(SLOW_SPEED, 'fast')).toBe(0.5);

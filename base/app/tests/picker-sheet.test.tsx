@@ -25,7 +25,7 @@ function showPanel(onTapAway: () => void = () => {}): HTMLElement {
   return screen.getByRole('dialog', { name: 'how far' });
 }
 
-test('"Pickers open as bottom sheets" on a phone', () => {
+test('pickers open as bottom sheets on a phone', () => {
   fakePhoneScreen();
 
   const panel = showPanel();

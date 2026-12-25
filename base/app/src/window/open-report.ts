@@ -79,7 +79,7 @@ function missingPluginLine(plugin: string | undefined, plugins: ReportPlugins): 
   return { key: 'needsPlugin', fillIns: { plugin: plugins.title(plugin) } };
 }
 
-// Repairs are counted together: a child needs to know the project changed, not each broken link.
+// Repairs are counted together: a user needs to know the project changed, not each broken link.
 function lineFor(problem: ReportedProblem, plugins: ReportPlugins): Line {
   const plugin = problem.plugin === undefined ? '' : plugins.title(problem.plugin);
   switch (problem.kind) {

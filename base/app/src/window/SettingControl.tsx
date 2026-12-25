@@ -7,7 +7,7 @@ import { DraftBox } from './DraftBox';
 import { settingValue } from './setting-value';
 import { revealTheme } from './theme-reveal';
 
-// The design shows up to four choices as a row of buttons; more become a dropdown.
+// Up to four choices show as a row of buttons; more become a dropdown.
 const MOST_CHOICE_BUTTONS = 4;
 
 /** What a setting's control needs: its value, its words, and how to change it. */
@@ -165,7 +165,7 @@ export function SettingControl(props: SettingControlProps): ReactNode {
         />
       );
     case 'choice':
-      // The design shows Language as a dropdown, however few languages there are.
+      // Language is a dropdown, however few languages there are.
       return definition.choices.length > MOST_CHOICE_BUTTONS ||
         props.fullName === 'app.language' ? (
         <ChoiceList {...props} choices={definition.choices} />

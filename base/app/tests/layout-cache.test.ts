@@ -84,7 +84,7 @@ function setFar(after: number): EditStep {
   };
 }
 
-test('"Changing one slot re-measures only that block and the blocks that hold it"', async () => {
+test('changing one slot re-measures only that block and the blocks that hold it', async () => {
   const { world, editor, measured } = await makeCountingEditor();
   editor.layoutsFor(world.source.read());
   measured.length = 0;
