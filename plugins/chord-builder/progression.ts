@@ -66,7 +66,7 @@ export function progressionToSave({ key, beatsPerBar, beats, cutOff }: Progressi
   return { tonic: key.tonic, mode: key.mode, beatsPerBar, beats: kept };
 }
 
-// Kept before there was a choice, a progression has 4 beats a bar.
+// A progression kept with no beats a bar has 4.
 function readBeatsPerBar(saved: PlainValue | undefined): number {
   return BEAT_CHOICES.find((choice) => choice === saved) ?? FIRST_BEATS_PER_BAR;
 }
