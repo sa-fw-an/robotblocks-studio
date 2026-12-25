@@ -86,10 +86,7 @@ export function makeMixerService(api: PluginApi): MusicMixer {
       drag({ stack, volume });
     },
     saveVolume(stack, volume) {
-      const project = api.program.read();
-      // Someone else in a live room may have deleted the stack while its slider moved.
-      const isGone = stack !== null && project.blocks[stack] === undefined;
-      if (!isGone) api.program.apply(makeMixStep(project, { stack, volume }));
+      api.program.apply(makeMixStep(api.program.read(), { stack, volume }));
       drag(null);
     },
     cancelDrag() {
