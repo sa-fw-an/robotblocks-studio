@@ -48,7 +48,9 @@ test('a moment with nothing drawn shows its first blocks and says how many it ha
   });
 
   expect((await within(travelPanel()).findAllByText('Blocks: 2')).length).toBeGreaterThan(0);
-  expect(blocksPicture.mock.calls[0]?.[0].stacks).toEqual([{ top: 'high', x: 0, y: 0 }]);
+  await vi.waitFor(() => {
+    expect(blocksPicture.mock.calls[0]?.[0].stacks).toEqual([{ top: 'high', x: 0, y: 0 }]);
+  });
 });
 
 const MANY = Array.from({ length: 10 }, (_each, index) => ({
