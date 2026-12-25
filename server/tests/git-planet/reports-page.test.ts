@@ -1,5 +1,7 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { join } from 'node:path';
 import { expect, onTestFinished, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { makeReportsServer } from '../../git-planet/reports-page/reports-server.ts';
@@ -7,7 +9,7 @@ import { deleteProject, listReports } from '../../git-planet/services/moderate.t
 import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, sendAs, startPlanet } from './planet-server.ts';
 
-useTemporaryLocalGithub();
+const folder = useTemporaryLocalGithub();
 const APP = 'https://app.example.org';
 
 async function startPage(): Promise<string> {
@@ -30,7 +32,7 @@ async function makeReported(planet: string, repoName: string, reasons: string[])
 }
 
 const readPage = async (page: string) => (await fetch(page)).text();
-const newestReport = () => String((listReports().at(-1) as { number: number }).number);
+const newestReport = () => String(listReports().at(-1)?.number);
 
 // Presses a button as the page's own form does.
 async function press(page: string, action: string, fields: Record<string, string>, origin = page) {
@@ -128,6 +130,53 @@ test('Dismiss clears the reports that were on the page, not one that came later'
   expect(html).toContain('Came later');
   expect(html).toContain('About another');
   expect(await isOpenToOthers(planet, 'fine')).toBe(true);
+});
+
+test('Dismiss on an old page never takes a report that came after the page was made', async () => {
+  const planet = await startPlanet();
+  const page = await startPage();
+  await makeReported(planet, 'two-tabs', ['Read']);
+  const upTo = newestReport();
+  await press(page, 'dismiss', { repoName: 'two-tabs', upTo });
+  await send(planet, 'POST', '/report', { repoName: 'two-tabs', description: 'Not read yet' });
+
+  await press(page, 'dismiss', { repoName: 'two-tabs', upTo });
+
+  expect(await readPage(page)).toContain('Not read yet');
+});
+
+test('a report that names its project only in its title still shows, and can be dismissed', async () => {
+  const planet = await startPlanet();
+  const page = await startPage();
+  await makeReported(planet, 'old-report', []);
+  // As a server from before projects were named in `about` kept it.
+  const sentAt = new Date().toISOString();
+  const old = {
+    number: 1,
+    title: 'Report: Project old-report',
+    body: 'Unkind',
+    created_at: sentAt,
+  };
+  mkdirSync(join(folder, 'issues', 'local'), { recursive: true });
+  writeFileSync(join(folder, 'issues', 'local', 'planet-moderation.json'), JSON.stringify([old]));
+  expect(await readPage(page)).toContain('Unkind');
+
+  await press(page, 'dismiss', { repoName: 'old-report', upTo: newestReport() });
+
+  expect(await readPage(page)).not.toContain('Unkind');
+});
+
+test('the maker of a hidden project can not share a copy of it instead', async () => {
+  const planet = await startPlanet();
+  await makeReported(planet, 'copy-me', ['Rude']);
+  await press(await startPage(), 'hide', { repoName: 'copy-me' });
+
+  const copies = [
+    await send(planet, 'POST', '/fork', { repositoryName: 'copy-me' }),
+    await send(planet, 'POST', '/forkHistory', { sourceRepo: 'copy-me' }),
+  ];
+
+  expect(copies.map(({ status }) => status)).toEqual([403, 403]);
 });
 
 test('Delete takes the project and its reports, and a second press does no harm', async () => {

@@ -5,12 +5,19 @@ import { gitHostMode } from './git-planet/lib/choose-git-host.ts';
 import { makeReportsServer } from './git-planet/reports-page/reports-server.ts';
 import { makeServer } from './start-server.ts';
 
-// On GitHub each report is an issue, on a page of its own.
 function startReportsPage(config: Config): void {
   const { reportsPort, reportsHost, environment } = config;
-  const hasReportsHere = environment.GIT_PLANET === 'on' && gitHostMode() === 'local';
-  if (reportsPort === undefined || !hasReportsHere) return;
-  makeReportsServer(config).listen(reportsPort, reportsHost, () => {
+  if (reportsPort === undefined || environment.GIT_PLANET !== 'on') return;
+  if (gitHostMode() === 'real') {
+    process.stdout.write('There is no reports page: on GitHub each report is an issue\n');
+    return;
+  }
+  const server = makeReportsServer(config);
+  // The page is only for whoever runs the server, so everyone else's server goes on without it.
+  server.on('error', (error) => {
+    process.stderr.write(`The reports page did not start. ${String(error)}\n`);
+  });
+  server.listen(reportsPort, reportsHost, () => {
     process.stdout.write(`The reports page is on port ${reportsPort}\n`);
   });
 }

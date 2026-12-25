@@ -40,6 +40,12 @@ p {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
 h1 {
   font-size: 1.5rem;
 }
@@ -141,14 +147,16 @@ section > form {
 button,
 .button,
 summary {
-  display: inline-block;
-  min-height: 2.25rem;
-  padding: 0.4rem 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.375rem;
+  padding: 0 0.875rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--panel);
   color: var(--text);
   font: inherit;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
 }
@@ -164,16 +172,23 @@ summary:hover {
   outline-offset: 2px;
 }
 
-.main {
-  border-color: var(--accent);
-  background: var(--accent);
+button.main,
+button.danger {
+  border-color: transparent;
   color: var(--on-color);
 }
 
+.main:hover,
+.danger:hover {
+  filter: brightness(0.93);
+}
+
+.main {
+  background: var(--accent);
+}
+
 .danger {
-  border-color: var(--error);
   background: var(--error);
-  color: var(--on-color);
 }
 
 summary {
@@ -202,6 +217,5 @@ details p {
   .button,
   summary {
     min-height: 2.75rem;
-    padding-block: 0.625rem;
   }
 }

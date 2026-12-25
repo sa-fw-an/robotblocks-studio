@@ -1,7 +1,7 @@
-import { fieldOf } from '../../json.ts';
 import { getDb, numberOf, textOf } from '../lib/db.ts';
 import type { Row } from '../lib/db.ts';
-import { clearIssuesAbout } from '../lib/local-github-records.ts';
+import { aboutOf, clearIssuesAbout } from '../lib/local-github-records.ts';
+import type { Issue } from '../lib/local-github-records.ts';
 import { listReports, moderationRepo } from './moderate.ts';
 import { PUBLIC_PROJECT_COLUMNS } from './project-columns.ts';
 
@@ -30,25 +30,15 @@ export type ReportList = {
 // What report-project.ts writes above the words a person typed.
 const REASON_HEADING = '## Reason provided\n';
 
-function textIn(issue: unknown, name: string): string {
-  const value = fieldOf(issue, name);
-  return typeof value === 'string' ? value : '';
-}
-
-function readReport(issue: unknown): Report {
-  const body = textIn(issue, 'body');
-  const start = body.indexOf(REASON_HEADING);
-  return {
-    number: Number(fieldOf(issue, 'number')),
-    reason: start === -1 ? body : body.slice(start + REASON_HEADING.length),
-    sentAt: textIn(issue, 'created_at'),
-  };
+function readReport({ number, body, created_at: sentAt }: Issue): Report {
+  const [, reason = body] = body.split(REASON_HEADING, 2);
+  return { number, reason, sentAt };
 }
 
 function reportsByProject(): Map<string, Report[]> {
   const byProject = new Map<string, Report[]>();
   for (const issue of listReports()) {
-    const about = textIn(issue, 'about');
+    const about = aboutOf(issue);
     byProject.set(about, [readReport(issue), ...(byProject.get(about) ?? [])]);
   }
   return byProject;

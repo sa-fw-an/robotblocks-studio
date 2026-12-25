@@ -1,6 +1,8 @@
 import type { Request, RequestHandler } from 'express';
+import { refuseHiddenHere } from '../lib/answer-failure.ts';
 import { getDb, numberOf } from '../lib/db.ts';
 import { textField } from '../lib/request-fields.ts';
+import { isHiddenHere } from '../services/hide-project.ts';
 import { ownerOf } from '../services/project-owners.ts';
 import { askToSignIn, signedInAccount } from './signed-in.ts';
 
@@ -43,3 +45,11 @@ export const refuseOthersOffers: RequestHandler = (req, res, next) => {
   else if (account.accountId === ownerOf(repoName)) next();
   else res.status(403).json({ error: 'Not your project' });
 };
+
+/** Stops the owner of a project that was hidden after a report from sharing a copy of it instead. */
+export function refuseHiddenCopy(field: string): RequestHandler {
+  return (req, res, next) => {
+    if (isHiddenHere(textField(req.body, field) ?? '')) refuseHiddenHere(res);
+    else next();
+  };
+}
