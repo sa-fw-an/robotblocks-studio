@@ -15,7 +15,8 @@
   },
   "screens": {
     "explore": "둘러보기",
-    "mine": "내 프로젝트"
+    "mine": "내 프로젝트",
+    "playlists": "내 재생목록"
   },
   "menu": {
     "explore": "플래닛 둘러보기",
@@ -28,7 +29,8 @@
     "notTrackedHint": "기록을 시작하면 저장하는 순간이 모두 남아요.",
     "tracked": "내 프로젝트: {title}",
     "trackedHint": "저장하는 순간이 모두 남아요.",
-    "waiting": "온라인 연결을 기다리는 중"
+    "waiting": "온라인 연결을 기다리는 중",
+    "playlists": "내 재생목록"
   },
   "find": {
     "allTags": "전체",
@@ -81,7 +83,12 @@
     "copyLink": "링크 복사",
     "showQrCode": "QR 코드 보기",
     "linkCopied": "링크를 복사했어요",
-    "linkLabel": "여기에서 링크를 복사하세요"
+    "linkLabel": "여기에서 링크를 복사하세요",
+    "addToPlaylist": "재생목록에 추가…",
+    "backToPlaylist": "재생목록으로 돌아가기",
+    "previous": "이전",
+    "next": "다음",
+    "step": "{count}개 중 {number}번째"
   },
   "mineList": {
     "emptyTitle": "아직 기록하는 것이 없어요",
@@ -213,6 +220,69 @@
     "confirm": "삭제",
     "cancel": "그대로 두기"
   },
+  "playlists": {
+    "new": "새 재생목록…",
+    "loading": "내 재생목록을 불러오는 중…",
+    "loadingOne": "재생목록을 불러오는 중…",
+    "listFailed": "내 재생목록을 불러오지 못했어요",
+    "oneFailed": "재생목록을 불러오지 못했어요",
+    "emptyTitle": "아직 재생목록이 없어요",
+    "empty": "재생목록은 공유된 프로젝트를 원하는 순서로 모아 둬요. 링크 하나로 공유할 수 있어요.",
+    "signIn": "로그인하면 좋아하는 프로젝트로 재생목록을 만들고, 링크 하나로 공유할 수 있어요.",
+    "count": "프로젝트: {count}",
+    "hidden": "숨김",
+    "hiddenNote": "이 재생목록은 신고된 뒤 숨겨져서 나만 볼 수 있어요.",
+    "byMaker": "{maker}의 재생목록",
+    "showAll": "모두 보기 ({count})",
+    "back": "뒤로",
+    "edit": "수정하기…",
+    "delete": "삭제…",
+    "arrange": "순서 바꾸기",
+    "arrangeDone": "완료",
+    "noProjectsTitle": "아직 프로젝트가 없어요",
+    "noProjectsYet": "둘러보기에서 프로젝트를 열고 재생목록에 추가를 누르세요.",
+    "noProjects": "아직 추가된 프로젝트가 없거나, 지금은 공유되지 않았어요.",
+    "goneTitle": "이 재생목록은 여기에 없어요",
+    "gone": "삭제되었거나 링크가 완전하지 않아요.",
+    "notShown": "지금은 공유되지 않아서 여기서 아무도 볼 수 없어요: {count}",
+    "removeNotShown": "빼기",
+    "placeOf": "“{title}”의 위치",
+    "moveUp": "“{title}” 위로 옮기기",
+    "moveDown": "“{title}” 아래로 옮기기",
+    "remove": "“{title}” 재생목록에서 빼기",
+    "moved": "“{title}”: 이제 {count}개 중 {place}번째예요.",
+    "removed": "“{title}”을(를) 재생목록에서 뺐어요."
+  },
+  "playlistDialog": {
+    "newTitle": "새 재생목록",
+    "editTitle": "재생목록 수정",
+    "newConfirm": "재생목록 만들기",
+    "editConfirm": "저장",
+    "intro": "링크가 있는 사람은 누구나 볼 수 있고, 플래닛에서 내 프로젝트와 함께 보여요.",
+    "name": "이름",
+    "description": "설명",
+    "cancel": "취소"
+  },
+  "addDialog": {
+    "title": "재생목록에 추가",
+    "body": "“{title}”을(를) 넣을 재생목록을 모두 선택하세요.",
+    "new": "새 재생목록",
+    "newName": "새 재생목록 이름",
+    "make": "만들기",
+    "done": "완료"
+  },
+  "deletePlaylistDialog": {
+    "title": "이 재생목록을 삭제할까요?",
+    "body": "“{name}”이(가) 영구 삭제되고 링크도 더는 열리지 않아요. 안에 있는 프로젝트는 플래닛에 남아요.",
+    "confirm": "삭제",
+    "cancel": "그대로 두기"
+  },
+  "reportPlaylistDialog": {
+    "title": "이 재생목록을 신고할까요?",
+    "body": "“{title}”의 이름이나 설명이 불친절하거나 안전하지 않으면 신고해 주세요. 플래닛을 돌보는 사람이 확인할 거예요.",
+    "confirm": "신고",
+    "cancel": "취소"
+  },
   "reportDialog": {
     "title": "이 프로젝트를 신고할까요?",
     "body": "“{title}”이(가) 불친절하거나 안전하지 않으면 신고해 주세요. 플래닛을 돌보는 사람이 확인할 거예요.",
@@ -281,7 +351,8 @@
     "passwordChanged": "비밀번호를 바꿨어요.",
     "accountDeleted": "계정을 삭제했어요.",
     "detailsSaved": "정보를 저장했어요.",
-    "deleted": "플래닛에서 삭제했어요."
+    "deleted": "플래닛에서 삭제했어요.",
+    "playlistDeleted": "재생목록을 삭제했어요."
   },
   "problems": {
     "notShared": "이 프로젝트는 플래닛에 공유되지 않아서 만든 사람만 열 수 있어요.",
@@ -309,7 +380,12 @@
     "wrongCode": "사용자 이름이나 복구 코드가 맞지 않아요.",
     "tooManyTries": "너무 많이 시도했어요. 몇 분 기다렸다가 다시 해 보세요.",
     "draftsNeedSignIn": "오프라인에서 저장한 것을 플래닛에 보내려면 로그인하세요.",
-    "onItsWay": "이미 플래닛에 올라갔거나 지금 올라가는 중이라 지우지 않았습니다."
+    "onItsWay": "이미 플래닛에 올라갔거나 지금 올라가는 중이라 지우지 않았습니다.",
+    "noPlaylist": "그 재생목록은 이제 플래닛에 없어요.",
+    "playlistNameTaken": "같은 이름의 재생목록이 이미 있어요. 다른 이름을 써 보세요.",
+    "playlistFull": "이 재생목록은 가득 찼어요. 먼저 프로젝트를 하나 빼세요.",
+    "tooManyPlaylists": "플래닛이 한 사람에게 보관하는 재생목록 수가 다 찼어요. 먼저 하나를 삭제하세요.",
+    "playlistsOff": "이 서버에는 재생목록이 없어요."
   },
   "link": {
     "pressPlay": "재생을 눌러 이 프로젝트를 들어 보세요.",

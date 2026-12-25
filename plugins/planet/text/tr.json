@@ -15,7 +15,8 @@
   },
   "screens": {
     "explore": "Keşfet",
-    "mine": "Projelerim"
+    "mine": "Projelerim",
+    "playlists": "Çalma listelerim"
   },
   "menu": {
     "explore": "Gezegen'i keşfet",
@@ -28,7 +29,8 @@
     "notTrackedHint": "Kaydettiğin her anı saklamak için onu takip et.",
     "tracked": "Projem: {title}",
     "trackedHint": "Kaydettiğin her an saklanır.",
-    "waiting": "Çevrimiçi olmayı bekliyor"
+    "waiting": "Çevrimiçi olmayı bekliyor",
+    "playlists": "Çalma listelerim"
   },
   "find": {
     "allTags": "Tümü",
@@ -81,7 +83,12 @@
     "copyLink": "Bağlantıyı kopyala",
     "showQrCode": "QR kodunu göster",
     "linkCopied": "Bağlantı kopyalandı",
-    "linkLabel": "Bağlantıyı buradan kopyala"
+    "linkLabel": "Bağlantıyı buradan kopyala",
+    "addToPlaylist": "Çalma listesine ekle…",
+    "backToPlaylist": "Çalma listesine dön",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "step": "{number} / {count}"
   },
   "mineList": {
     "emptyTitle": "Henüz takip edilen bir şey yok",
@@ -213,6 +220,69 @@
     "confirm": "Sil",
     "cancel": "Kalsın"
   },
+  "playlists": {
+    "new": "Yeni çalma listesi…",
+    "loading": "Çalma listelerin yükleniyor…",
+    "loadingOne": "Çalma listesi yükleniyor…",
+    "listFailed": "Çalma listelerin yüklenmedi",
+    "oneFailed": "Çalma listesi yüklenmedi",
+    "emptyTitle": "Henüz çalma listesi yok",
+    "empty": "Çalma listesi, paylaşılan projeleri seçtiğin sırayla bir arada tutar. Onu tek bir bağlantıyla paylaş.",
+    "signIn": "Beğendiğin projelerden çalma listeleri yapmak ve her birini tek bir bağlantıyla paylaşmak için giriş yap.",
+    "count": "Proje: {count}",
+    "hidden": "Gizli",
+    "hiddenNote": "Bu çalma listesi bir bildirimden sonra gizlendi, bu yüzden onu yalnızca sen görebilirsin.",
+    "byMaker": "{maker} çalma listeleri",
+    "showAll": "Tümünü göster ({count})",
+    "back": "Geri",
+    "edit": "Düzenle…",
+    "delete": "Sil…",
+    "arrange": "Sırayı değiştir",
+    "arrangeDone": "Bitti",
+    "noProjectsTitle": "Burada henüz proje yok",
+    "noProjectsYet": "Keşfet'te bir proje aç ve Çalma listesine ekle'ye bas.",
+    "noProjects": "Henüz proje eklenmemiş ya da projeler şu anda paylaşılmıyor.",
+    "goneTitle": "Bu çalma listesi burada değil",
+    "gone": "Silinmiş ya da bağlantı eksik.",
+    "notShown": "Şu anda paylaşılmıyor, bu yüzden burada kimse görmüyor: {count}",
+    "removeNotShown": "Bunları çıkar",
+    "placeOf": "“{title}” projesinin yeri",
+    "moveUp": "“{title}” projesini yukarı taşı",
+    "moveDown": "“{title}” projesini aşağı taşı",
+    "remove": "“{title}” projesini listeden çıkar",
+    "moved": "“{title}” artık {place} / {count}.",
+    "removed": "“{title}” listeden çıkarıldı."
+  },
+  "playlistDialog": {
+    "newTitle": "Yeni çalma listesi",
+    "editTitle": "Çalma listesini düzenle",
+    "newConfirm": "Liste yap",
+    "editConfirm": "Kaydet",
+    "intro": "Bağlantısı olan herkes onu görebilir; Gezegen'de projelerinle birlikte görünür.",
+    "name": "Ad",
+    "description": "Açıklama",
+    "cancel": "İptal"
+  },
+  "addDialog": {
+    "title": "Çalma listesine ekle",
+    "body": "“{title}” projesini koymak istediğin her listeyi işaretle.",
+    "new": "Yeni çalma listesi",
+    "newName": "Yeni çalma listesinin adı",
+    "make": "Yap",
+    "done": "Bitti"
+  },
+  "deletePlaylistDialog": {
+    "title": "Bu çalma listesi silinsin mi?",
+    "body": "“{name}” kalıcı olarak silinir ve bağlantısı çalışmaz. İçindeki projeler Gezegen'de kalır.",
+    "confirm": "Sil",
+    "cancel": "Kalsın"
+  },
+  "reportPlaylistDialog": {
+    "title": "Bu çalma listesi bildirilsin mi?",
+    "body": "“{title}” adı ya da açıklaması kaba veya güvensizse onu bildir. Gezegen'le ilgilenen biri onu kontrol edecek.",
+    "confirm": "Bildir",
+    "cancel": "İptal"
+  },
   "reportDialog": {
     "title": "Bu proje bildirilsin mi?",
     "body": "“{title}” kaba ya da güvensizse onu bildir. Gezegen'le ilgilenen biri onu kontrol edecek.",
@@ -281,7 +351,8 @@
     "passwordChanged": "Parola değişti.",
     "accountDeleted": "Hesabın silindi.",
     "detailsSaved": "Ayrıntılar kaydedildi.",
-    "deleted": "Gezegen'den silindi."
+    "deleted": "Gezegen'den silindi.",
+    "playlistDeleted": "Çalma listesi silindi."
   },
   "problems": {
     "notShared": "Bu proje Gezegen'de paylaşılmıyor, bu yüzden onu yalnızca yapan kişi açabilir.",
@@ -309,7 +380,12 @@
     "wrongCode": "Kullanıcı adı veya kurtarma kodu doğru değil.",
     "tooManyTries": "Çok fazla deneme. Birkaç dakika bekle, sonra yeniden dene.",
     "draftsNeedSignIn": "Çevrimdışı kaydettiklerini Gezegen'e göndermek için giriş yap.",
-    "onItsWay": "Gezegen'e zaten gitti ya da şu anda gidiyor, bu yüzden kaldırılmadı."
+    "onItsWay": "Gezegen'e zaten gitti ya da şu anda gidiyor, bu yüzden kaldırılmadı.",
+    "noPlaylist": "O çalma listesi artık Gezegen'de yok.",
+    "playlistNameTaken": "Bu adda bir çalma listen zaten var. Başka bir ad dene.",
+    "playlistFull": "Bu çalma listesi dolu. Önce bir projeyi çıkar.",
+    "tooManyPlaylists": "Gezegen bir kişi için daha fazla çalma listesi tutmuyor. Önce birini sil.",
+    "playlistsOff": "Bu sunucuda çalma listesi yok."
   },
   "link": {
     "pressPlay": "Bu projeyi dinlemek için Çal'a bas.",

@@ -15,7 +15,8 @@
   },
   "screens": {
     "explore": "Explorer",
-    "mine": "Mes projets"
+    "mine": "Mes projets",
+    "playlists": "Mes playlists"
   },
   "menu": {
     "explore": "Explorer Planète",
@@ -28,7 +29,8 @@
     "notTrackedHint": "Suis-le pour garder chaque moment que tu enregistres.",
     "tracked": "Mon projet : {title}",
     "trackedHint": "Chaque moment que tu enregistres est gardé.",
-    "waiting": "En attente d'être en ligne"
+    "waiting": "En attente d'être en ligne",
+    "playlists": "Mes playlists"
   },
   "find": {
     "allTags": "Tous",
@@ -81,7 +83,12 @@
     "copyLink": "Copier le lien",
     "showQrCode": "Afficher le code QR",
     "linkCopied": "Lien copié",
-    "linkLabel": "Copie le lien ici"
+    "linkLabel": "Copie le lien ici",
+    "addToPlaylist": "Ajouter à une playlist…",
+    "backToPlaylist": "Retour à la playlist",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "step": "{number} sur {count}"
   },
   "mineList": {
     "emptyTitle": "Rien de suivi pour l'instant",
@@ -213,6 +220,69 @@
     "confirm": "Supprimer",
     "cancel": "Garder"
   },
+  "playlists": {
+    "new": "Nouvelle playlist…",
+    "loading": "Chargement de tes playlists…",
+    "loadingOne": "Chargement de la playlist…",
+    "listFailed": "Tes playlists n'ont pas pu se charger",
+    "oneFailed": "La playlist n'a pas pu se charger",
+    "emptyTitle": "Pas encore de playlist",
+    "empty": "Une playlist réunit des projets partagés, dans l'ordre que tu choisis. Partage-la avec un seul lien.",
+    "signIn": "Connecte-toi pour faire des playlists avec les projets que tu aimes, et partager chacune avec un seul lien.",
+    "count": "Projets : {count}",
+    "hidden": "Cachée",
+    "hiddenNote": "Cette playlist a été masquée après un signalement, donc tu es la seule personne à la voir.",
+    "byMaker": "Playlists de {maker}",
+    "showAll": "Tout afficher ({count})",
+    "back": "Retour",
+    "edit": "Modifier…",
+    "delete": "Supprimer…",
+    "arrange": "Changer l'ordre",
+    "arrangeDone": "Terminé",
+    "noProjectsTitle": "Aucun projet ici pour le moment",
+    "noProjectsYet": "Ouvre un projet dans Explorer et appuie sur Ajouter à une playlist.",
+    "noProjects": "Aucun projet n'a été ajouté, ou ils ne sont pas partagés en ce moment.",
+    "goneTitle": "Cette playlist n'est pas ici",
+    "gone": "Elle a été supprimée, ou le lien n'est pas complet.",
+    "notShown": "Pas partagés en ce moment, donc personne ne les voit ici : {count}",
+    "removeNotShown": "Les retirer",
+    "placeOf": "Place de « {title} »",
+    "moveUp": "Monter « {title} »",
+    "moveDown": "Descendre « {title} »",
+    "remove": "Retirer « {title} » de la playlist",
+    "moved": "« {title} » est maintenant {place} sur {count}.",
+    "removed": "« {title} » n'est plus dans la playlist."
+  },
+  "playlistDialog": {
+    "newTitle": "Nouvelle playlist",
+    "editTitle": "Modifier la playlist",
+    "newConfirm": "Créer la playlist",
+    "editConfirm": "Enregistrer",
+    "intro": "Toute personne qui a le lien peut la voir, et elle apparaît avec tes projets sur Planète.",
+    "name": "Nom",
+    "description": "Description",
+    "cancel": "Annuler"
+  },
+  "addDialog": {
+    "title": "Ajouter à une playlist",
+    "body": "Coche chaque playlist où tu veux mettre « {title} ».",
+    "new": "Nouvelle playlist",
+    "newName": "Nom de la nouvelle playlist",
+    "make": "Créer",
+    "done": "Terminé"
+  },
+  "deletePlaylistDialog": {
+    "title": "Supprimer cette playlist ?",
+    "body": "« {name} » disparaît pour toujours et son lien ne marche plus. Ses projets restent sur Planète.",
+    "confirm": "Supprimer",
+    "cancel": "Garder"
+  },
+  "reportPlaylistDialog": {
+    "title": "Signaler cette playlist ?",
+    "body": "Signale « {title} » si son nom ou sa description est méchant ou dangereux. Une personne qui s'occupe de Planète va le vérifier.",
+    "confirm": "Signaler",
+    "cancel": "Annuler"
+  },
   "reportDialog": {
     "title": "Signaler ce projet ?",
     "body": "Signale « {title} » s'il est méchant ou dangereux. Une personne qui s'occupe de Planète va le vérifier.",
@@ -281,7 +351,8 @@
     "passwordChanged": "Mot de passe changé.",
     "accountDeleted": "Ton compte est supprimé.",
     "detailsSaved": "Détails enregistrés.",
-    "deleted": "Supprimé de Planète."
+    "deleted": "Supprimé de Planète.",
+    "playlistDeleted": "Playlist supprimée."
   },
   "problems": {
     "notShared": "Ce projet n'est pas partagé sur Planète, donc seule la personne qui l'a fait peut l'ouvrir.",
@@ -310,7 +381,12 @@
     "wrongCode": "Le nom d'utilisateur ou le code de secours n'est pas bon.",
     "tooManyTries": "Trop d'essais. Attends quelques minutes, puis réessaie.",
     "draftsNeedSignIn": "Connecte-toi pour envoyer à Planète ce que tu as enregistré hors ligne.",
-    "onItsWay": "C'est déjà arrivé sur Planète, ou c'est en route, donc rien n'a été supprimé."
+    "onItsWay": "C'est déjà arrivé sur Planète, ou c'est en route, donc rien n'a été supprimé.",
+    "noPlaylist": "Cette playlist n'est plus sur Planète.",
+    "playlistNameTaken": "Tu as déjà une playlist avec ce nom. Essaies-en un autre.",
+    "playlistFull": "Cette playlist est pleine. Retire d'abord un projet.",
+    "tooManyPlaylists": "Planète ne garde pas plus de playlists par personne. Supprimes-en une d'abord.",
+    "playlistsOff": "Ce serveur n'a pas de playlists."
   },
   "link": {
     "pressPlay": "Appuie sur Jouer pour écouter ce projet.",

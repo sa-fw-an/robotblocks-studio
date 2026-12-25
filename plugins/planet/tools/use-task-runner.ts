@@ -4,6 +4,7 @@ import { goToBlocks } from '../planet-address';
 import { readSession } from '../own-projects';
 import { NOT_SHARED, SIGN_IN } from '../planet-request';
 import type { PlanetState } from '../planet-state';
+import { isPageShown } from '../shown-screens';
 import { syncAndTell } from '../watch-online';
 
 /** Starts a task. It gives back the text key that says how it went. */
@@ -22,8 +23,7 @@ export function useTaskRunner(api: PluginApi, state: PlanetState) {
   };
   function finish(key: string): void {
     if (OPENED.includes(key)) goToBlocks(state);
-    const isPageOpen = state.readShown() === 'explore' || state.readShown() === 'mine';
-    if (!isPageOpen) api.notify(key);
+    if (!isPageShown(state.readShown())) api.notify(key);
     if (key.startsWith('done.') && navigator.onLine) void syncAndTell(api);
   }
   // Signed out, a project that is not shared may still be the person's own.

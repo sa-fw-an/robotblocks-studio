@@ -413,6 +413,7 @@ Each main screen has an address, so Back, Forward, reload and bookmarks work.
 | Examples, over Home | `#examples` |
 | A project | `#project/<id>` |
 | Planet, a plugin's page | `#planet` |
+| A playlist on Planet | `?playlist=<id>#planet` |
 
 - The base's addresses are read and written only in `base/app/src/window/app-address.ts`. `use-app-address.ts` beside it follows Back and Forward.
 - To add a screen, add it to `AddressScreen`, `readAddress` and `hashOf`, then show it in `AppWindow.tsx`.

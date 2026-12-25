@@ -35,6 +35,11 @@ const CODE_PROBLEMS: Readonly<Record<string, string>> = {
   'too-many-tries': 'problems.tooManyTries',
   'not-shared': NOT_SHARED,
   'hidden-by-moderator': 'problems.hiddenByModerator',
+  'no-playlist': 'problems.noPlaylist',
+  'no-name': 'problems.badInput',
+  'playlist-name-taken': 'problems.playlistNameTaken',
+  'playlist-full': 'problems.playlistFull',
+  'too-many-playlists': 'problems.tooManyPlaylists',
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */
