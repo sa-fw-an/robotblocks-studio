@@ -1021,7 +1021,7 @@
   },
   "current-interval": {
     "label": "intervalo actual",
-    "help": "El intervalo entre las dos primeras alturas de la última nota, como P5 (quinta justa) o m3 (tercera menor). ↓ significa que la segunda es más baja."
+    "help": "El intervalo entre las dos primeras alturas de la última nota, como quinta justa o tercera menor."
   },
   "measure-semitones": {
     "label": "semitonos entre",

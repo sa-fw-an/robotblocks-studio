@@ -970,7 +970,7 @@
   },
   "current-interval": {
     "label": "geçerli aralık",
-    "help": "Son notanın ilk iki perdesi arasındaki aralık, örneğin P5 (tam beşli) ya da m3 (küçük üçlü). ↓ ikincisinin daha pes olduğu anlamına gelir."
+    "help": "Son notanın ilk iki perdesi arasındaki aralık, örneğin tam beşli ya da küçük üçlü."
   },
   "measure-semitones": {
     "label": "aradaki yarım tonlar",
