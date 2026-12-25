@@ -284,6 +284,7 @@
   },
   "problems": {
     "notShared": "Ce projet n'est pas partagé sur Planète, donc seule la personne qui l'a fait peut l'ouvrir.",
+    "hiddenByModerator": "Ce projet a été masqué après un signalement, donc il ne peut pas être partagé. Ta propre copie est en sécurité.",
     "otherOpen": "Un autre projet est ouvert maintenant, donc rien n'a changé.",
     "off": "Ce serveur fonctionne sans Planète.",
     "noAnswer": "Planète ne répond pas. Réessaie dans un moment.",
