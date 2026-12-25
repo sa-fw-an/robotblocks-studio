@@ -575,7 +575,7 @@
       "tricks1": "Sommare parole. Il blocco + somma i numeri, ma può anche unire le parole: \"event\" + 5 diventa event5.",
       "tricks2": "Contare in cerchio. Il blocco resto conta e poi ricomincia. Resto 12 dà solo 0, 1, 2 … 11, e poi torna a 0. Funziona come contare i battiti in una battuta, solo che l'anello parte da 0 invece che da 1.",
       "mission": "Missione dell'anello",
-      "mission1": "Le due azioni nello spazio di lavoro appartengono già alle tartarughe con il tamburo, e i blocchi sciolti lì accanto sono i tuoi ingredienti. Il tuo compito è svegliare il direttore.",
+      "mission1": "Le azioni nello spazio di lavoro appartengono già alle tartarughe con il tamburo, e i blocchi sciolti lì accanto sono i tuoi ingredienti. Il tuo compito è svegliare il direttore.",
       "item1": "Aggancia il blocco per sempre sotto il blocco inizio del Signor Tartaruga, poi mettici dentro il blocco arco, così il direttore continua a camminare intorno all'anello.",
       "item2": "Aggiungi un trasmetti con un nome costruito dal blocco +, così chiama event0, event1, event2 e così via.",
       "item3": "Usa il blocco resto, così dopo 11 il conteggio torna a 0 e il direttore non resta mai senza tartarughe da chiamare.",

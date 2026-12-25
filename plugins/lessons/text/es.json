@@ -575,7 +575,7 @@
       "tricks1": "Sumar palabras. El bloque + suma números, pero también puede unir palabras: \"event\" + 5 se convierte en event5.",
       "tricks2": "Contar en círculo. El bloque resto cuenta y luego vuelve a empezar. Resto 12 solo da 0, 1, 2 … 11, y luego vuelve a 0. Funciona como contar los pulsos de un compás, solo que el anillo empieza en 0 en vez de en 1.",
       "mission": "Misión del anillo",
-      "mission1": "Las dos acciones del área de trabajo ya son de las tortugas tamborileras, y los bloques sueltos de al lado son tus ingredientes. Tu tarea es despertar al director.",
+      "mission1": "Las acciones del área de trabajo ya son de las tortugas tamborileras, y los bloques sueltos de al lado son tus ingredientes. Tu tarea es despertar al director.",
       "item1": "Encaja el bloque siempre debajo del bloque inicio de Mr. Turtle y luego mete dentro el bloque arco, para que el director siga caminando alrededor del anillo.",
       "item2": "Añade un anunciar cuyo nombre se construya con el bloque +, para que llame a event0, event1, event2 y así sucesivamente.",
       "item3": "Usa el bloque resto para que la cuenta vuelva a 0 después de 11 y al director nunca se le acaben las tortugas a las que llamar.",
@@ -601,7 +601,7 @@
         },
         "toggleTrick": {
           "title": "Alterna entre dos tambores",
-          "text": "Crea una acción llamada change: se ejecuta cada vez que haces clic en la tortuga. Dentro, pon en una caja una cuenta que solo pueda dar 0 o 1: 1 − la caja, o (la caja + 1) resto 2. El número cambia con cada clic, y elige con cuál de los dos tambores responde la tortuga.",
+          "text": "La acción change se ejecuta cada vez que haces clic en la tortuga. Dentro, pon en una caja una cuenta que solo pueda dar 0 o 1: 1 − la caja, o (la caja + 1) resto 2. El número cambia con cada clic, y elige con cuál de los dos tambores responde la tortuga.",
           "why": "Turnarse entre dos sonidos en un solo músico es como un baterista mantiene el ritmo sin necesitar otro par de manos."
         },
         "readBox": {

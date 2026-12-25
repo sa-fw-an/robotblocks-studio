@@ -57,7 +57,6 @@
     "failed": "Zeile {line}: Dieser Block hat wegen eines Problems angehalten. Er ist rot umrandet.",
     "failedNoLine": "Ein Block hat wegen eines Problems angehalten. Er ist rot umrandet.",
     "nothingPlays": "Bei Spielen startet nichts. Füge einen Starten-Block hinzu.",
-    "makeFirst": "Der Code lässt sich gut lesen. Drück Blöcke machen, um ihn in Blöcke zu verwandeln, dann führt Spielen sie aus.",
     "printed": "Zeile {line}: {text}",
     "noBlock": "Zeile {line} hat noch keinen Block, darum kann es dort nicht anhalten."
   },

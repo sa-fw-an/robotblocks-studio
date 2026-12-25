@@ -148,7 +148,7 @@ test('Remix makes a copy that is mine, opens it, and tracks it with credit to th
   fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
 
   await vi.waitFor(() => {
-    expect(openProject).toHaveBeenCalledWith({ bytes: SAVE_BYTES, title: 'Rain song' });
+    expect(openProject).toHaveBeenCalledWith({ bytes: SAVE_BYTES, title: 'Remix of Rain song' });
   });
   expect(calls.find((call) => call.path === '/fork')?.body).toEqual({
     repositoryName: 'rain-song',
@@ -157,6 +157,7 @@ test('Remix makes a copy that is mine, opens it, and tracks it with credit to th
     mine: [
       {
         repoName: 'fork-rain',
+        title: 'Remix of Rain song',
         account: 'ana',
         project: 'p1',
         remixedFrom: { repoName: 'rain-song', title: 'Rain song' },

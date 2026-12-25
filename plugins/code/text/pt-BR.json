@@ -57,7 +57,6 @@
     "failed": "Linha {line}: este bloco parou com um problema. Ele está contornado de vermelho.",
     "failedNoLine": "Um bloco parou com um problema. Ele está contornado de vermelho.",
     "nothingPlays": "Nada começa ao Executar. Coloque um bloco iniciar.",
-    "makeFirst": "O código está certinho. Aperte Criar blocos para transformar em blocos, depois Executar roda eles.",
     "printed": "Linha {line}: {text}",
     "noBlock": "A linha {line} ainda não tem um bloco, então não dá para pausar nela."
   },

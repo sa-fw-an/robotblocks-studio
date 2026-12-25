@@ -8,13 +8,15 @@ afterEach(() => {
   cleanup();
 });
 
+function readNumbers(element: Element | null, name: string): number[] {
+  return (element?.getAttribute(name)?.match(/-?[\d.]+/g) ?? []).map(Number);
+}
+
 // The turtle's place in its picture, how far it reaches when turned any way, and the part the picture shows.
 function readPicture(turtle: Element) {
-  const [x = NaN, y = NaN] = (turtle.getAttribute('transform')?.match(/-?[\d.]+/g) ?? []).map(
-    Number,
-  );
-  const [left = NaN, top = NaN, width = NaN, height = NaN] =
-    turtle.closest('svg')?.getAttribute('viewBox')?.split(' ').map(Number) ?? [];
+  const [x = NaN, y = NaN] = readNumbers(turtle, 'transform');
+  const picture = turtle.closest('svg');
+  const [left = NaN, top = NaN, width = NaN, height = NaN] = readNumbers(picture, 'viewBox');
   const reach =
     Math.max(Number(turtle.getAttribute('width')), Number(turtle.getAttribute('height'))) / 2;
   return { x, y, reach, left, top, right: left + width, bottom: top + height };

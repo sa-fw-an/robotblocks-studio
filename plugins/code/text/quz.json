@@ -57,7 +57,6 @@
     "failed": "{line} siq’i: kay bloqueqa sasachakuywan sayarqan. Puka siq’iwan muyusqa.",
     "failedNoLine": "Huk bloquem sasachakuywan sayarqan. Puka siq’iwan muyusqa.",
     "nothingPlays": "Waqachiyta ñit’ispa mana imapas qallarinchu. Huk Qallariy bloqueta yapay.",
-    "makeFirst": "Codigoqa allintam ñawinchakun. Bloquekunata ruwayta ñit’iy bloquekunaman t’ikranapaq, chaymanta Waqachiy purichinqa.",
     "printed": "{line} siq’i: {text}",
     "noBlock": "{line} siq’ipiqa manaraq bloque kanchu, chayrayku manam chaypi sayayta atinchu."
   },

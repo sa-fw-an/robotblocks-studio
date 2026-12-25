@@ -7,6 +7,8 @@ import { nextThread } from './scheduler';
 
 const DEFAULT_MAX_TIME_SECONDS = 600;
 const MAX_BLOCKS = 5_000_000;
+// Each message and booking is kept until the end, so more of them could fill the page's memory.
+const MOST_KEPT = 2_000_000;
 
 // A headless run has no outside triggers, like key presses: nobody is there to press them.
 export type HeadlessOptions = {
@@ -31,7 +33,7 @@ function furthestTime(state: EngineState): number {
 }
 
 // No real clock: time jumps straight to the next waiting thread.
-function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
+function runToEnd({ state, messages }: PreparedRun, options: HeadlessOptions): EndReason {
   const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
   for (;;) {
     const thread = nextThread(state);
@@ -39,6 +41,7 @@ function runToEnd(state: EngineState, options: HeadlessOptions): EndReason {
     if (thread.time > maxTime) return 'timeLimit';
     runThread(state, thread);
     if (state.blocksAllowed === 0 || state.mouthsAllowed <= 0) return 'blockLimit';
+    if (messages.length + state.bookings.length > MOST_KEPT) return 'blockLimit';
   }
 }
 
@@ -61,7 +64,7 @@ export function finishHeadless(prepared: PreparedRun, options: HeadlessOptions):
   startPlayRun(state, options.seed, true);
   state.blocksAllowed = MAX_BLOCKS;
   state.mouthsAllowed = MAX_BLOCKS;
-  const reason = runToEnd(state, options);
+  const reason = runToEnd(prepared, options);
   const errors = messages.filter((message) => message.name === 'run.blockFailed');
   const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
   const endTime = Math.min(furthestTime(state), maxTime);
