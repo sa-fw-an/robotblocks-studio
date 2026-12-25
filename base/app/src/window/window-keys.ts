@@ -23,6 +23,7 @@ export type KeyPress = Pick<
 >;
 
 const TYPING_FIELDS = 'input, textarea, select, [contenteditable="true"]';
+const SLIDER = 'input[type="range"]';
 // Space presses a focused control, so it only plays when the focus is on no control.
 const CONTROLS = `${TYPING_FIELDS}, button, a[href], [role="button"], [role="tab"], [role="switch"], [role="radio"]`;
 
@@ -69,12 +70,17 @@ function findSpaceAction(press: KeyPress): WindowKeyAction | undefined {
   return press.shiftKey ? 'growOrShrinkStage' : 'playOrStop';
 }
 
+// A slider holds no text of its own to undo, so Ctrl/Cmd+Z right after a drag is the window's.
+function isCommand({ ctrlKey, metaKey, target }: KeyPress): boolean {
+  return (ctrlKey || metaKey) && (isInside(target, SLIDER) || !isTyping(target));
+}
+
 /** The action for a key press, or undefined. A press another part already used, or one made while typing, does nothing. */
 export function findWindowKeyAction(press: KeyPress): WindowKeyAction | undefined {
   if (press.defaultPrevented) return undefined;
   if (press.key === 'F6') return press.shiftKey ? 'previousSpace' : 'nextSpace';
+  if (isCommand(press)) return findCommandAction(press);
   if (isTyping(press.target)) return undefined;
-  if (press.ctrlKey || press.metaKey) return findCommandAction(press);
   if (press.key === 'Escape') return 'escape';
   if (press.altKey) return findAltAction(press);
   return press.key === ' ' ? findSpaceAction(press) : undefined;
