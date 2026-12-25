@@ -8,7 +8,7 @@ import { readSetupStairs } from './stairs';
 // Hertz are saved with two decimals, as the stairs show them.
 const HUNDREDTHS = 100;
 
-/** The stairs the tool starts with, from the tool block that opened it; none opened it from Settings › Tools…. */
+/** The stairs the tool starts with, from the tool block that opened it; none when it opens from the tools list. */
 export function readStartingStairs(api: PluginApi, toolBlock: BlockId | undefined): Stair[] {
   const tools = api.services.get<ToolsService>('tools');
   const pitches = api.services.get<MusicPitchesService>('music.pitches');

@@ -45,13 +45,13 @@ export function restoreRulers(saved: PlainValue | undefined, setup: Ruler[]): Ru
   return isWhole && hasSameSounds(rulers, setup) ? rulers : setup;
 }
 
-// v0.8.9 kept one tool-wide value, `{ from, rulers }`, each ruler naming its drum by id, like `snare`.
+// An older project holds one tool-wide value, `{ from, rulers }`, each ruler naming its drum by id, like `snare`.
 function upgradeRuler(old: PlainValue): PlainValue {
   if (!isPlainObject(old) || typeof old.drum !== 'string') return old;
   return { sound: `drums.${old.drum}`, cells: old.cells ?? [] };
 }
 
-/** Upgrade step: the rulers v0.8.9 kept for this tool block, in today's form, or undefined when it kept none for it. */
+/** Upgrade step: the rulers an older project holds for this tool block, or undefined when it holds none for it. */
 export function upgradeOldRulers(
   old: PlainValue | undefined,
   openedFrom: BlockId | undefined,

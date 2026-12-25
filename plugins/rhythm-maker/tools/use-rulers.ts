@@ -47,7 +47,7 @@ function saveRulers(
 }
 
 // The window keeps the rulers shown for its tool block, so closing and opening it again brings them back.
-// Rulers v0.8.9 kept in its one tool-wide setting are read once, when this block has none of its own.
+// An older project's rulers, in one tool-wide setting, are read once, when this block has none of its own.
 function useKeptRulers(toolWindow: ToolWindow, setup: Ruler[]) {
   const [state, setState] = useState<RulerState>(() => {
     const kept = toolWindow.savedWork ?? upgradeOldRulers(toolWindow.saved, toolWindow.openedFrom);

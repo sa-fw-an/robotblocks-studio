@@ -56,7 +56,7 @@ test('the temperaments are the ones we offer, with two meantones: 19 and 21 step
   ]);
 });
 
-test('equal temperament gives exactly the first-release hertz for every pitch', () => {
+test('equal temperament gives exactly the hertz counted from A4 for every pitch', () => {
   const tuning = { ...tuningIn('equal'), temperament: EQUAL_TEMPERAMENT };
   for (let octave = 0; octave < 10; octave++) {
     expect(tunedHertz({ name: 'G', octave }, tuning)).toBe(hertzOf(octave * 12 + 7, 440));

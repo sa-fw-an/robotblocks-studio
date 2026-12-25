@@ -119,7 +119,7 @@ function useModeWheel({ api, toolWindow }: ToolProps) {
   return { mode, player, name, setName, modes, modeName, modeWords, share, isMade, markMade };
 }
 
-// Music plays a mode only in its own temperaments, so equal steps it has none for can't become blocks yet.
+// Music plays a mode only in its own temperaments, so equal steps it has none for can't become blocks.
 function noBlocksWords(api: PluginApi): string {
   const equal = api.services.get<MusicModesService>('music.modes').listEqualTemperaments();
   const counts = equal.map((found) => String(found.stepsPerOctave)).join(', ');

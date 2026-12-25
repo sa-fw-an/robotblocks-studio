@@ -5,7 +5,7 @@ import english from '../text/en.json' with { type: 'json' };
 
 const blocks = main.blocks ?? [];
 
-// The core set of blocks, released in v0.1.0.
+// The core set of blocks.
 const CORE_SET = [
   'note',
   'rest',
@@ -41,7 +41,7 @@ const CORE_SET = [
   'change-master-volume',
 ];
 
-test('every block of the first release core set is still there, as released names never change', () => {
+test('every block of the core set is still there, as released names never change', () => {
   expect(blocks.map((block) => block.name)).toEqual(expect.arrayContaining(CORE_SET));
 });
 

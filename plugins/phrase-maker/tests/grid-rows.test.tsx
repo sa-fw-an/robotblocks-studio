@@ -151,7 +151,7 @@ test('typing a number into a row makes one edit step when the box is left, not o
   ]);
 });
 
-test('opened from Settings without a tool block, row changes stay in the tool', async () => {
+test('opened from the tools list without a tool block, row changes stay in the tool', async () => {
   const { record } = await showPhraseMaker();
 
   fireEvent.click(screen.getByRole('button', { name: 'Pitch' }));

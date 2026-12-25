@@ -65,7 +65,7 @@ test('Play follows the project tempo: at 180 a quarter-note beat lasts a third o
   expect(record.played.map((note) => note.hz)).toEqual([880, 440, 440]);
 });
 
-test('"Every tool that writes blocks undoes in one step": Make blocks writes the meter in one edit step', async () => {
+test('Make blocks writes the meter in one edit step', async () => {
   const record = await showMeter(THREE_FOUR);
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Beats in a bar' }), {
     target: { value: '4' },
