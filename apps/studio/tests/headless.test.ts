@@ -40,7 +40,7 @@ test('Same program + same seed = same trace, 100 runs in a row.', async () => {
   }
 });
 
-test('Break a plugin on purpose: it turns off, the rest still loads.', async () => {
+test('A plugin that crashes at its start turns off, and the rest still loads.', async () => {
   const brokenPlugin = makeTestPlugin('broken', [], {
     start() {
       throw new Error('broken on purpose');

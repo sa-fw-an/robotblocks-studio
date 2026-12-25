@@ -19,7 +19,7 @@ const NO_TURTLE = -1;
 // Enough presses of Step for both turtles to reach their first `forward`.
 const MOST_STEPS = 20;
 
-// The same project with "keep drawing" on: the Settings screen only shows project settings for now.
+// The same project with "keep drawing" on.
 async function openWithKeepDrawing(page: Page): Promise<void> {
   // Our own test file, so it is a project object.
   const project = JSON.parse(readFileSync(WAIT_THEN_DRAW, 'utf8')) as Record<string, unknown>;
