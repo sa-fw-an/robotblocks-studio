@@ -133,6 +133,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take or turn down: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork that says where it came from. | |
 | **Ask** | The AI chat docked beside the blocks, opened with Ask AI in the toolbar. It has four modes: the **Helper** (hints, and making or changing a project), the **Builder** (does what you say in the project and the app at once), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
+| **QR code** | A link as a square picture that a phone's camera reads. The `qr-code` plugin draws it; Planet and the Live room show it. | barcode |
 | **room** | One project that several people edit together through the server. The window calls it a *Live room*. It lives in the server's memory only, and people join it with its code. | session, channel |
 | **member** | One person in a room, with a public id and a secret key. The window says *people*. | user, client |
 | **host** | The member who chooses who may join, lets people in and removes them: whoever made the room, or the member here longest while they are gone. | owner, admin |
