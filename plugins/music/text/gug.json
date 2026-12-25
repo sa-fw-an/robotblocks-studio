@@ -933,7 +933,7 @@
   },
   "current-interval": {
     "label": "intervalo ko’ag̃agua",
-    "help": "Intervalo nota ipahaitéva mokõi pu peteĩha pa’ũme, ha’eháicha P5 (poha hekopete) térã m3 (mbohapyha michĩve). ↓ he’ise mokõiha iguyvéva."
+    "help": "Intervalo nota ipahaitéva mokõi pu peteĩha pa’ũme, ha’eháicha poha hekopete térã mbohapyha michĩve."
   },
   "measure-semitones": {
     "label": "semitono pa’ũ",

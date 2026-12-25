@@ -970,7 +970,7 @@
   },
   "current-interval": {
     "label": "cari interval",
-    "help": "Son notanın ilk iki səsi arasındakı interval, məsələn P5 (xalis kvinta) və ya m3 (kiçik tersiya). ↓ ikincinin daha aşağı olduğunu bildirir."
+    "help": "Son notanın ilk iki səsi arasındakı interval, məsələn xalis kvinta və ya kiçik tersiya."
   },
   "measure-semitones": {
     "label": "arasındakı yarımtonlar",
