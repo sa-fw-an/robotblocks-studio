@@ -116,6 +116,20 @@ test('its maker moves a project down, and its button keeps the focus', async () 
   expect(announce).toHaveBeenCalledWith('“Rain song” is now 2 of 3.', 'polite');
 });
 
+test('moving a project that another tab took out says it is out', async () => {
+  signIn();
+  const { announce } = await openPlaylist({
+    '/playlists/move': playlistOf(['Sun song', 'Wind song']),
+  });
+  fireEvent.click(await screen.findByRole('button', { name: 'Change the order' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Move “Rain song” down' }));
+
+  await vi.waitFor(() => {
+    expect(announce).toHaveBeenCalledWith('“Rain song” is out of the playlist.', 'polite');
+  });
+});
+
 test('two quick presses move a project two places', async () => {
   signIn();
   const { calls } = await openPlaylist({
