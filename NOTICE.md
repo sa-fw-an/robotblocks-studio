@@ -9,6 +9,7 @@ RobotBlocks Studio is free software under the GNU Affero General Public License,
 
 - **Music Blocks**, <https://github.com/sugarlabs/musicblocks>, and its Turtle Blocks examples: example projects,
   sounds, translations, tables, pictures and code in `apps/studio/examples/`, `plugins/` and `base/`.
+- **Music Blocks v4**, <https://github.com/sugarlabs/musicblocks-v4>: the pitch tests in `plugins/music/tests/pitch-maths.test.ts`.
 - **Music Blocks Git backend**, <https://github.com/sugarlabs/musicblocks-git-backend>: `server/git-planet/`.
 - **mb-server-ai**, <https://github.com/sugarlabs/mb-server-ai>: parts of `server/ai/`.
 
