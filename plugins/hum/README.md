@@ -40,8 +40,8 @@ The Hum to blocks tool: hum, sing or whistle a tune, fix the notes the tool hear
 along to the lights and keeps that tempo. `tune/snap-lengths.ts` puts each note's start on an eighth note, or on a
 sixteenth around clearly short notes. A silence of a beat or more is a rest; a shorter one is a breath.
 
-It hears one voice at a time, and no triplets. Someone who sings each note more than a quarter tone off
-gets some wrong notes to fix.
+It hears one voice at a time, and no triplets. When each note is a quarter of a semitone or more off, some a
+little high and some a little low, a few notes come out wrong and need fixing by hand.
 
 ## Needs
 
