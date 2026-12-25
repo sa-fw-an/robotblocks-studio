@@ -12,12 +12,12 @@ import english from '../text/en.json' with { type: 'json' };
 const findEnglish = makeFindWords({ rooms: english });
 
 /** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. `watchers` holds who
- * listens to the server's connection. With `qrCode`, a stand-in qr-code plugin is on too. */
+ * listens to the server's connection. `showQrCode` stands in for the qr-code plugin. */
 export function startRooms(
   answer: ServerAnswer = { isOk: false, error: 'no-answer' },
   base: Partial<BaseParts> = {},
   watchers = new Set<object>(),
-  qrCode?: QrCodeService,
+  showQrCode: QrCodeService['show'] = () => undefined,
 ) {
   const service: ServerCheckService = {
     checkFeature: () => Promise.resolve({ isOn: true, address: 'http://rooms.test' }),
@@ -35,9 +35,9 @@ export function startRooms(
     [
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('server-check', { 'server-check': service }),
-      ...(qrCode === undefined ? [] : [makeServicePlugin('qr-code', { 'qr-code': qrCode })]),
+      makeServicePlugin('qr-code', { 'qr-code': { show: showQrCode } }),
     ],
-    [info.name, ...(qrCode === undefined ? [] : ['qr-code'])],
+    [info.name],
     { ...makeBaseStandIns(), findText: findEnglish, ...base },
   );
 }

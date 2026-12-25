@@ -17,8 +17,8 @@ afterEach(() => {
 // There is no workspace here to draw people in.
 const sharing = { ...makeBaseStandIns().sharing, showPeople: () => undefined };
 
-async function showTool(answer?: ServerAnswer, qrCode?: QrCodeService) {
-  const kernel = await startRooms(answer, { sharing }, undefined, qrCode);
+async function showTool(answer?: ServerAnswer, showQrCode?: QrCodeService['show']) {
+  const kernel = await startRooms(answer, { sharing }, undefined, showQrCode);
   const api = kernel.apiFor('rooms');
   render(<RoomView api={api} toolWindow={makeToolWindowStandIn()} />);
   return findRoomState(api);
@@ -55,8 +55,8 @@ const ANA_HOSTS: Extract<RoomShown, { kind: 'in' }> = {
   blocks: {},
 };
 
-async function showRoom(shown: RoomShown, qrCode?: QrCodeService): Promise<RoomState> {
-  const state = await showTool(undefined, qrCode);
+async function showRoom(shown: RoomShown, showQrCode?: QrCodeService['show']): Promise<RoomState> {
+  const state = await showTool(undefined, showQrCode);
   act(() => {
     show(state, shown);
   });
@@ -72,16 +72,12 @@ test('in a room it shows the link, who is here, and the lost connection', async 
   expect(screen.getByRole('status').textContent).toMatch('connection is lost');
 });
 
-test('a QR code holds only the link of the room, and is offered only with the qr-code plugin', async () => {
+test('a QR code holds only the link of the room', async () => {
   const show = vi.fn();
-  await showRoom({ ...ANA_HOSTS, access: 'password' }, { show });
+  await showRoom({ ...ANA_HOSTS, access: 'password' }, show);
   fireEvent.click(screen.getByRole('button', { name: 'Show QR code' }));
   const link = new URL('./?room=room-code-1234567', location.href).href;
   expect(show).toHaveBeenCalledWith({ link, title: 'Link to this room' });
-
-  cleanup();
-  await showRoom(ANA_HOSTS);
-  expect(screen.queryByRole('button', { name: 'Show QR code' })).toBeNull();
 });
 
 test('a room with a password can be made once the password is long enough', async () => {

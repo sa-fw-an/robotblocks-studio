@@ -35,7 +35,7 @@ Planet: track a project so every moment you save is kept, travel back to any of 
 - `server-check`: to know whether the server has Planet on, and its address.
 - `stage` (optional): to draw the pictures.
 - `save-points` (optional): to go back to a version in place.
-- `qr-code` (optional): to show a link as a QR code. Without it there is no **Show QR code**.
+- `qr-code`: to show a link as a QR code.
 
 ## Services it gives
 

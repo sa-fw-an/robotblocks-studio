@@ -16,7 +16,7 @@ None.
 
 ## Services it gives
 
-- `qr-code`: `show({ link, title })` opens the dialog. Use it as an optional need, and offer no button while it is off.
+- `qr-code`: `show({ link, title })` opens the dialog.
 
 ## Messages it sends
 
