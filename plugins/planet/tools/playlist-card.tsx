@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import type { PlaylistSummary } from '../read-playlists';
-import { NoBlocks, ProjectBlocks } from './project-blocks';
+import { ProjectBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
+import { StandInPicture } from './stand-in-picture';
 import { useProjectPicture } from './use-picture';
 import type { Planet } from './use-planet';
 
@@ -19,7 +20,7 @@ export function QuietPicture({ planet, repoName, hasThumbnail }: CoverProps): Re
 
 type PlaylistCardProps = { planet: Planet; playlist: PlaylistSummary };
 
-/** One playlist in a grid: the picture of its first project, its name and how many projects it has. */
+/** One playlist in a grid: the picture of its first project or a stand-in, its name and how many projects it has. */
 export function PlaylistCard({ planet, playlist }: PlaylistCardProps): ReactNode {
   const find = (key: string) => planet.api.text.find(`playlists.${key}`);
   const { cover, name, projectCount, isHidden } = playlist;
@@ -33,7 +34,11 @@ export function PlaylistCard({ planet, playlist }: PlaylistCardProps): ReactNode
           planet.state.showPlaylist(playlist.id);
         }}
       >
-        {cover === null ? <NoBlocks /> : <QuietPicture planet={planet} {...cover} />}
+        {cover === null ? (
+          <StandInPicture id={playlist.id} />
+        ) : (
+          <QuietPicture planet={planet} {...cover} />
+        )}
         <span className="planet-card-body">
           <strong className="planet-card-title">{name}</strong>
           <span className="planet-card-meta">

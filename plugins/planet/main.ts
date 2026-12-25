@@ -1,4 +1,5 @@
 import { definePlugin } from '@rbs/plugin-api';
+import colors from './colors';
 import { openLinkedProject } from './open-link';
 import { openExplore, openMenu, startPlanetState, stopPlanetState } from './planet-state';
 import { PlanetPiece } from './tools/planet-piece';
@@ -15,6 +16,7 @@ const VIEW_ORDER = 10;
 const HOME_ORDER = 600;
 
 export default definePlugin({
+  colors,
   tools: [
     {
       name: 'planet',
