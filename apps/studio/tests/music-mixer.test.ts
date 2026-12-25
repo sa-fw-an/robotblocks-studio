@@ -109,6 +109,27 @@ test('a drag sounds from the next note and in a held one, and is one undo step o
   expect(base.program.read().pluginData).toEqual({});
 });
 
+test('an on-every-beat action moves the level of the stack that asked for it', async () => {
+  const beats = [block('music.on-every-beat', { action: 'tune' }), noteOf('1/4')];
+  const { base, mixer } = await startMixer(projectText([beats], TUNE));
+  await base.engine.play(1);
+  base.clock.advance(0.1);
+
+  expect(mixer.stackOf(2)).toBe(mixer.listStacks()[0]?.stack);
+});
+
+test('an export in the middle of a run leaves the sliders on the run that plays', async () => {
+  const { base, mixer, booked } = await startMixer(projectText([times(8, noteOf('1/4'))]));
+  await base.engine.play(1);
+  base.clock.advance(0.025);
+  await base.kernel.apiFor('music').engine.renderHeadless(base.program.read(), { seed: 1 });
+
+  mixer.dragVolume(mixer.listStacks()[0]?.stack ?? '', 30);
+  base.clock.advance(1);
+
+  expect(booked.at(-1)?.mixVolume).toBe(30);
+});
+
 test('a drag given up in the middle leaves the saved volume playing', async () => {
   const { base, mixer, moved } = await startMixer(projectText([times(4, noteOf('1/4'))]));
   await base.engine.play(1);
