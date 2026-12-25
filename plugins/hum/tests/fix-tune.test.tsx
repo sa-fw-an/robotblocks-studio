@@ -87,7 +87,7 @@ test('the whole tune moves an octave, into the project key, or away', async () =
   expect(status()).toContain('Moved your tune');
   chooseMore("Move into the project's key");
   expect(status()).toContain('already fits');
-  chooseMore('One octave higher');
+  chooseMore('Octave up');
   expect(shownNotes()[0]).toBe('C 5');
   chooseMore('Clear');
   expect(shownNotes()).toEqual([]);
