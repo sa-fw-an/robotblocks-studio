@@ -7,6 +7,7 @@ import type { SoundService } from './services';
 import { SoundHint } from './sound-hint';
 import { soundPitchService } from './find-pitch';
 import { browserMicDevices, makeMicService } from './mic';
+import { makeSoundClock } from './sound-clock';
 import { makeSoundRender } from './sound-render';
 import { LOUDEST_VOLUME } from './loudness';
 import { makeSoundService } from './sound-service';
@@ -63,6 +64,7 @@ export default definePlugin({
     const sound = makeSoundService(time, api.engine, output);
     addBuiltInInstruments(sound);
     api.services.provide('sound', sound);
+    api.services.provide('sound.clock', makeSoundClock(output, sound.previewParts));
     api.services.provide('sound.render', makeSoundRender(sound));
     const scope = makeSoundScope(output.threadOutputs);
     api.services.provide('sound.scope', scope);

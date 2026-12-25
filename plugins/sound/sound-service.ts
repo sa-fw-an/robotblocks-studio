@@ -35,6 +35,8 @@ export type FullSoundService = SoundService & {
   untilQuiet(): Promise<void>;
   // Every instrument added so far and where its sound comes from, so an offline render plays the same.
   instrumentSources(): Map<string, InstrumentSource>;
+  // What books a preview's sounds at clock times, for the `sound.clock` service.
+  previewParts: PreviewParts;
 };
 
 const FALLBACK: InstrumentSource = { kind: 'synth', synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
@@ -347,5 +349,6 @@ export function makeSoundService(
     },
     untilQuiet: () => state.quiet,
     instrumentSources: () => new Map(state.registered),
+    previewParts: previewParts(state),
   };
 }
