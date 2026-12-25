@@ -91,6 +91,20 @@ test('a note and a hit carry their pan to the audio device', async () => {
   ]);
 });
 
+test('a note and a hit carry their volume in the mix to the audio device, apart from their loudness', async () => {
+  const { sound, events } = await makeTestSound();
+  sound.play({ channel: '1/a', ...TONE, hz: 440, at: 1, length: 1, mixVolume: 50 });
+  sound.hit({ channel: '2/a', ...TONE, at: 2, length: 1, mixVolume: 0 });
+  sound.play({ channel: '3/a', ...TONE, hz: 440, at: 3, length: 1 });
+
+  expect(events).toMatchObject([
+    { loudness: 1, mix: 0.5 },
+    { loudness: 1, mix: 0 },
+    { loudness: 1 },
+  ]);
+  expect(events[2]).not.toHaveProperty('mix');
+});
+
 test('"a sound shorter than about 10 ms sounds for 10 ms"', async () => {
   const { sound, events } = await makeTestSound();
   sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 0.001 });
