@@ -6,7 +6,7 @@ import { BUILT_SERVER, fakeConnection } from './server-page';
 import { turnOnPlugins } from './settings-page';
 
 /** A project as Planet's server lists it. */
-const RAIN_SONG = {
+export const RAIN_SONG = {
   repoName: 'rain-song',
   projectName: 'Rain song',
   description: 'Drops on a roof',
@@ -58,8 +58,11 @@ function answerOf(route: Route, answers: Answers, calls: PlanetCall[]) {
 }
 
 /** Answers the server's connection, its health and Planet's routes in the page, so no test ever reaches GitHub. Gives back every call. */
-export async function fakePlanet(page: Page, answers: Answers = {}): Promise<PlanetCall[]> {
-  const features = ['planet'];
+export async function fakePlanet(
+  page: Page,
+  answers: Answers = {},
+  features = ['planet'],
+): Promise<PlanetCall[]> {
   const calls: PlanetCall[] = [];
   await fakeConnection(page, features);
   await page.route(`${BUILT_SERVER}/health`, (route) =>

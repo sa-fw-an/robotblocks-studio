@@ -8,8 +8,8 @@ export default {
   description: 'planet.description',
   icon: 'globe',
   needs: ['server-check'],
-  optionalNeeds: ['stage', 'save-points'],
+  optionalNeeds: ['stage', 'save-points', 'qr-code'],
   serverFeature: 'planet',
-  linkNames: ['id', 'repo'],
+  linkNames: ['id', 'repo', 'playlist'],
   group: 'tools',
 } satisfies PluginInfo;

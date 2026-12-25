@@ -21,9 +21,10 @@ RobotBlocks Studio is free software under the GNU Affero General Public License,
 | `base/program/src/shared-steps.ts`, `plugins/rooms/room-connection.ts`, `server/rooms/step-history.ts`, `server/rooms/steps.ts` | **ProseMirror**, © Marijn Haverbeke and others, <https://github.com/ProseMirror> | MIT, below |
 | Accounts in `server/git-planet/` | **Lucia**, © pilcrowOnPaper and contributors, <https://github.com/lucia-auth> | 0BSD |
 | `server/git-planet/lib/easy-passwords.txt` | **SecLists**, © 2018 Daniel Miessler, <https://github.com/danielmiessler/SecLists> | MIT, below |
+| The QR code maker in `plugins/qr-code/` | **QR Code generator**, © Project Nayuki, <https://www.nayuki.io/page/qr-code-generator-library> | MIT, below |
 | The intro's title font, Helvetiker Bold | **MgOpen**, © 2004 MAGENTA Ltd., as shipped with three.js | MgOpen: may be copied and shared with this notice, not sold on its own; a changed font must not be called "MgOpen" |
 
-The MIT licence of ProseMirror, and of SecLists with its own copyright line:
+The MIT licence of ProseMirror, and of SecLists and QR Code generator with their own copyright lines:
 
 ```text
 Copyright (C) 2015-2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others

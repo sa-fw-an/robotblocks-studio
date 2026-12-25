@@ -125,6 +125,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **repo** | One project on Planet, with its save, picture and every saved version. Its name is the `repoName`. | folder, record |
 | **account** | A username and a password for Planet. You need one to track, share or change a project, never to look. | profile, user |
 | **maker** | The account a project on Planet belongs to, shown as "by" and its username. | author, creator |
+| **playlist** | A list of shared projects on Planet, in an order its maker chose, with one link. | collection, album |
 | **recovery code** | 24 random letters you get once, when you make an account. They give you a new password if you forget the old one. | backup key |
 | **session** | Being signed in on one browser. It ends when you sign out, or after 30 days without use. | login |
 | **owner key** | A secret that belongs to a project with no account. Whoever signs in with it in their browser claims the project, and the key stops working. | password, token |
@@ -137,6 +138,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take or turn down: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork that says where it came from. | |
 | **Ask** | The AI chat docked beside the blocks. It has four modes: the **Helper** (hints, and making or changing a project), the **Builder** (does what you say in the project and the app), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
+| **QR code** | A link as a square picture that a phone's camera reads. | barcode |
 | **room** | One project that several people edit together through the server, joined with its code. The window calls it a *Live room*. | session, channel |
 | **member** | One person in a room, with a public id and a secret key. The window says *people*. | user, client |
 | **host** | The member who chooses who may join, lets people in and removes them: whoever made the room, or the member here longest while they are gone. | owner, admin |

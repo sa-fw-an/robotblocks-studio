@@ -2,7 +2,6 @@ import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
-import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
 import { afterEach, vi } from 'vitest';
 import contents from '../main';
@@ -71,25 +70,21 @@ afterEach(() => {
 });
 
 /** Starts Planet with server-check giving `check`, its drafts in a fresh fake IndexedDB, and with
- * `restore` a stand-in save-points plugin for going back to a version. */
+ * a stand-in for each `optional` plugin, by the services it gives. */
 export async function startPlanet(
   check: FeatureCheck | ReturnType<typeof makeCheck>,
   base: Partial<BaseParts> = {},
-  restore?: SavePointsRestoreService,
+  optional: { plugin: string; services: Record<string, object> }[] = [],
 ) {
   vi.stubGlobal('indexedDB', makeFakeDraftsDb().indexedDB);
   stubLocks();
-  const savePoints =
-    restore === undefined
-      ? []
-      : [makeServicePlugin('save-points', { 'save-points.restore': restore })];
   const kernel = await startWithBase(
     [
       { info, load: () => Promise.resolve(contents) },
       serverCheckStandIn('read' in check ? check : makeCheck(check)),
-      ...savePoints,
+      ...optional.map(({ plugin, services }) => makeServicePlugin(plugin, services)),
     ],
-    restore === undefined ? [info.name] : [info.name, 'save-points'],
+    [info.name, ...optional.map(({ plugin }) => plugin)],
     { ...makeBaseStandIns(), findText: findEnglish, ...base },
   );
   running.push(kernel);

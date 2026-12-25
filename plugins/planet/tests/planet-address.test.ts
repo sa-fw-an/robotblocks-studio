@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, test, vi } from 'vitest';
+import { goToBlocks } from '../planet-address';
 import { findPlanet, openExplore } from '../planet-state';
 import { startPlanet } from './start-planet';
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   localStorage.clear();
   history.replaceState(null, '', '/');
 });
@@ -51,4 +53,46 @@ test('a stopped Planet no longer follows the address', async () => {
   window.dispatchEvent(new PopStateEvent('popstate'));
 
   expect(planet.readShown()).toBe('nothing');
+});
+
+test("a playlist's link opens the playlist, and its address keeps the id for a reload", async () => {
+  const { planet } = await startAt('?Playlist=rainy');
+
+  expect(planet.readShown()).toBe('playlist');
+  expect(planet.readPlaylist()).toBe('rainy');
+  expect(location.search + location.hash).toBe('?playlist=rainy#planet');
+});
+
+test('going Back from a playlist shows the list it was opened from', async () => {
+  const { planet } = await startAt('');
+  planet.show('playlists');
+  const list: unknown = history.state;
+  planet.showPlaylist('rainy');
+  expect(location.search).toBe('?playlist=rainy');
+
+  history.replaceState(list, '', '/#planet');
+  window.dispatchEvent(new PopStateEvent('popstate'));
+
+  expect(planet.readShown()).toBe('playlists');
+});
+
+test('leaving a playlist for the blocks takes its id out of the address', async () => {
+  const { planet } = await startAt('?playlist=rainy');
+
+  goToBlocks(planet);
+
+  expect(planet.readShown()).toBe('nothing');
+  expect(location.search + location.hash).toBe('');
+});
+
+test('closing the page goes back past every screen that was opened in it', async () => {
+  const { planet } = await startAt('');
+  const go = vi.spyOn(history, 'go').mockImplementation(() => undefined);
+  planet.show('playlists');
+  planet.showPlaylist('rainy');
+  planet.show('explore');
+
+  planet.show('nothing');
+
+  expect(go).toHaveBeenCalledExactlyOnceWith(-3);
 });

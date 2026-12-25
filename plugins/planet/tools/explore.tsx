@@ -6,6 +6,7 @@ import type { SharedProject } from '../read-projects';
 import { EmptyState, LoadingCards } from './empty-state';
 import { ExploreFilters } from './explore-filters';
 import { ExploreProblem } from './explore-problem';
+import { MakerPlaylists } from './maker-playlists';
 import { ProjectCard } from './project-card';
 import { useFound } from './use-found';
 import type { Found } from './use-found';
@@ -61,7 +62,14 @@ function FoundProjects({ planet, query, search, found, show, grid }: FoundProps)
   if (found.projects.length === 0) {
     if (found.isLoading) return <LoadingCards label={planet.api.text.find('find.loading')} />;
     if (found.problem !== null) {
-      return <ExploreProblem planet={planet} problem={found.problem} tryAgain={found.tryAgain} />;
+      return (
+        <ExploreProblem
+          planet={planet}
+          problem={found.problem}
+          failedTitle="find.failedTitle"
+          tryAgain={found.tryAgain}
+        />
+      );
     }
     return <NoProjects planet={planet} query={query} />;
   }
@@ -91,6 +99,9 @@ export function Explore({ planet, query, search, show }: ExploreProps): ReactNod
   const canFilter = found.problem === null || !isWithoutPlanet(found.problem);
   return (
     <div className="planet-explore">
+      {planet.hasPlaylists && query.maker !== '' && query.text.trim() === '' && (
+        <MakerPlaylists key={query.maker} planet={planet} maker={query.maker} />
+      )}
       {canFilter && (
         <ExploreFilters key={found.tries} planet={planet} query={query} search={search} />
       )}

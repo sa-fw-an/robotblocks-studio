@@ -11,6 +11,10 @@ import {
   listNewest,
   listReports,
 } from './git-planet/services/moderate.ts';
+import {
+  deleteReportedPlaylist,
+  listReportedPlaylists,
+} from './git-planet/services/reported-playlists.ts';
 
 const HOW_TO = `Use one of:
   node moderate-planet.ts reports          the reports people sent
@@ -19,6 +23,8 @@ const HOW_TO = `Use one of:
   node moderate-planet.ts delete my-song   delete a project for good
   node moderate-planet.ts accounts         the 100 newest accounts, and how many projects each has
   node moderate-planet.ts delete-account ana   delete an account for good, with all its projects
+  node moderate-planet.ts playlist-reports the reported and hidden playlists, each with its id
+  node moderate-planet.ts delete-playlist id   delete a playlist for good; its projects stay
 `;
 
 function printList(list: readonly unknown[]): void {
@@ -43,6 +49,14 @@ async function deleteAccountNamed(username: string): Promise<void> {
   await deleteAccount(accountId);
 }
 
+// Gives back false when the command is not about playlists.
+function runPlaylistCommand([command, id]: string[]): boolean {
+  if (command === 'playlist-reports') printList(listReportedPlaylists());
+  else if (command !== 'delete-playlist' || id === undefined) return false;
+  else if (!deleteReportedPlaylist(id)) throw new Error('No such playlist');
+  return true;
+}
+
 async function runCommand([command, name]: string[]): Promise<void> {
   if (command === 'accounts') printList(listAccounts());
   else if (command === 'delete-account' && name !== undefined) await deleteAccountNamed(name);
@@ -53,7 +67,8 @@ async function runCommand([command, name]: string[]): Promise<void> {
 }
 
 try {
-  await runCommand(process.argv.slice(2));
+  const words = process.argv.slice(2);
+  if (!runPlaylistCommand(words)) await runCommand(words);
 } catch (error) {
   process.stderr.write(`${String(error)}\n`);
   process.exitCode = 1;
