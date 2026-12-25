@@ -45,6 +45,15 @@ function mainAction(api: PluginApi, countIn: CountIn, isEmpty: boolean): ToolAct
   return { name: 'start', label: find('start'), icon: 'play', act: countIn.start };
 }
 
+// While paused the main button is Resume, so Stop stands beside it.
+function pausedActions(api: PluginApi): ToolAction[] {
+  if (api.engine.status() !== 'paused') return [];
+  const stop = () => {
+    api.tools.stop();
+  };
+  return [stopAction(api, stop)];
+}
+
 function otherActions(api: PluginApi, isEmpty: boolean, goFull: () => void): ToolAction[] {
   const full: ToolAction = {
     name: 'full',
@@ -52,11 +61,8 @@ function otherActions(api: PluginApi, isEmpty: boolean, goFull: () => void): Too
     icon: 'fullScreen',
     act: goFull,
   };
-  const stop = stopAction(api, () => {
-    api.tools.stop();
-  });
-  if (api.engine.status() === 'paused') return [stop, full];
-  return isEmpty ? [] : [full];
+  const paused = pausedActions(api);
+  return isEmpty && paused.length === 0 ? [] : [...paused, full];
 }
 
 type StatusParts = {
@@ -72,7 +78,7 @@ function statusKey({ api, song, voices, shown, hasNoPlay }: StatusParts): string
   if (hasNoPlay) return 'status.noPlay';
   if (song === undefined) return 'status.reading';
   if (api.engine.status() === 'paused') return 'status.paused';
-  if (voices.length === 0) return '';
+  if (voices.length === 0) return song.hasWords ? '' : 'status.empty';
   if (shown.some((voice) => voice.isSurprise)) return 'status.surprise';
   if (shown.length < voices.length) return 'status.someVoices';
   if (song.isCut) return 'status.cut';
@@ -128,7 +134,9 @@ export function SingAlongView({ api }: ToolProps): ReactNode {
         {isEmpty ? <NoWords api={api} /> : <WordsScreen {...words} />}
       </div>
       <ToolStatusLine words={status} isProblem={hasNoPlay} />
-      {isFull && <FullWords words={words} main={main} status={status} leave={leaveFull} />}
+      {isFull && (
+        <FullWords {...{ words, main, status }} others={pausedActions(api)} leave={leaveFull} />
+      )}
     </div>
   );
 }

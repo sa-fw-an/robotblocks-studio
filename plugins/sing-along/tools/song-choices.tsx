@@ -25,10 +25,14 @@ function numbered(words: string, number: number): string {
 function voiceOptions(api: PluginApi, voices: readonly Voice[]) {
   // A stack that plays many times, as when it hears a message, is one voice.
   const byStack = new Map(voices.map((voice) => [voice.stack, voice.name]));
-  const named = [...byStack].map(([stack, name], index) => ({
-    value: stack,
-    label: name === '' ? numbered(api.text.find('voiceNumber'), index + 1) : name,
-  }));
+  const names = [...byStack.values()];
+  const named = [...byStack].map(([stack, name], index) => {
+    const number = numbered(api.text.find('voiceNumber'), index + 1);
+    // Two voices with the same name get their number too, so no two read alike.
+    const isShared = names.indexOf(name) !== names.lastIndexOf(name);
+    const fullName = isShared ? `${name} (${number})` : name;
+    return { value: stack, label: name === '' ? number : fullName };
+  });
   return [{ value: EVERY_VOICE, label: api.text.find('everyVoice') }, ...named];
 }
 

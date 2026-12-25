@@ -26,6 +26,7 @@
     "orExample": "O añade una canción de ejemplo para ver cómo se hace."
   },
   "status": {
+    "empty": "Aún no hay letra para cantar.",
     "reading": "Leyendo la letra…",
     "ready": "Todo listo para cantar.",
     "singing": "Cantando.",

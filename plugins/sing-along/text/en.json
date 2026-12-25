@@ -26,6 +26,7 @@
     "orExample": "Or add an example song to see how it is made."
   },
   "status": {
+    "empty": "No words to sing yet.",
     "reading": "Reading the words…",
     "ready": "Ready to sing.",
     "singing": "Singing.",

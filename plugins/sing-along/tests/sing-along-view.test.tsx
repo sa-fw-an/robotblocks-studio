@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showSingAlong } from './show-sing-along';
 import { sungNotes } from './sung-notes';
@@ -27,6 +27,7 @@ test('a project with no words says how to add them, and offers an example song',
   await showSingAlong(sungNotes('~ ~'));
 
   expect(screen.getByText('This project has no words to sing yet.')).toBeTruthy();
+  expect(screen.getByRole('status').textContent).toBe('No words to sing yet.');
   expect(screen.getByRole('button', { name: 'Add an example song' })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Full screen' })).toBeNull();
 });
@@ -114,4 +115,15 @@ test('a browser with no full screen still fills the page, says so, and Escape go
 
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(stop).not.toHaveBeenCalled();
+});
+
+test('a song paused in full screen can be stopped there', async () => {
+  const { startRun, pauseRun, stop } = await showSingAlong(sungNotes('sing with me'));
+  await startRun();
+  press('Full screen');
+
+  await pauseRun();
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Stop' }));
+
+  expect(stop).toHaveBeenCalledOnce();
 });

@@ -8,12 +8,13 @@ import { WordsScreen } from './words-screen';
 type FullWordsProps = {
   words: SongWordsProps;
   main: ToolAction;
+  others: ToolAction[];
   status: string;
   leave: () => void;
 };
 
-/** The words filling the whole screen, with the main button and a way out. Escape leaves too. */
-export function FullWords({ words, main, status, leave }: FullWordsProps): ReactNode {
+/** The words filling the whole screen, with the main button, Stop while paused, and a way out. Escape leaves too. */
+export function FullWords({ words, main, others, status, leave }: FullWordsProps): ReactNode {
   const find = (key: string) => words.api.text.find(key);
   useFocusReturn();
   const { dialogRef, screenRef, isRefused } = useFullView(leave);
@@ -42,7 +43,7 @@ export function FullWords({ words, main, status, leave }: FullWordsProps): React
       }}
     >
       <div ref={screenRef} className="sing-along-screen">
-        <ToolActions main={main} others={[leaveAction]} />
+        <ToolActions main={main} others={[...others, leaveAction]} />
         <div className="sing-along-body">
           <WordsScreen {...words} />
         </div>

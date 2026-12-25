@@ -106,6 +106,10 @@ function runControls(run: ReturnType<typeof makeRun>, sendFromRun: (message: Sen
       run.status = 'running';
       return send(THREAD_STARTED);
     },
+    pauseRun: () => {
+      run.status = 'paused';
+      return send({ name: 'run.paused', data: {} });
+    },
     // Plays the next note, and lets it be heard.
     hearNote: async () => {
       await send(NOTE_PLAYED);
