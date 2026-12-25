@@ -37,7 +37,7 @@ for (const size of SIZES) {
       await openSettingsSection(page, 'Blocks and tools');
     });
 
-    test('Settings no longer repeats the project menu', async ({ page }) => {
+    test('Settings does not repeat the project menu', async ({ page }) => {
       await openApp(page);
 
       const settings = await openSettings(page);

@@ -13,7 +13,7 @@ const SILENCE_DECIBELS = -80;
 // The least a sound must reach at its loudest, so it is clearly playing.
 const PLAYING_DECIBELS = -50;
 // The least a sound must have above 200 Hz while it sounds, for small speakers to play it.
-// A pure low sine, like the old 87 Hz flute that laptops couldn't play, is far below this.
+// A pure low sine, like one of 87 Hz, is far below this.
 const SMALL_SPEAKERS_DECIBELS = -60;
 // The gong rings for 5 s; each sound waits until the last one is quiet.
 const QUIET_BEFORE_NEXT_MS = 6000;
