@@ -24,7 +24,7 @@ async function showWindowWithStart() {
   return shown;
 }
 
-test('"Space (when not typing)" plays, and Space again stops', async () => {
+test('Space plays when not typing, and Space again stops', async () => {
   const { calls } = await showWindowWithStart();
 
   await act(async () => {

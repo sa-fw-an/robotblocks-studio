@@ -64,7 +64,7 @@ function chooseFile(dialog: HTMLElement, text: string): void {
   fireEvent.change(input, { target: { files: [new File([text], 'class.json')] } });
 }
 
-test('"A teacher can save a preset file": Save as preset downloads it, named after the preset', () => {
+test('Save as preset downloads it, named after the preset', () => {
   showPluginsPage();
   const downloads = catchDownloads();
   const dialog = openFromPluginsPage('Save as preset…');
@@ -78,7 +78,7 @@ test('"A teacher can save a preset file": Save as preset downloads it, named aft
   );
 });
 
-test('"and another browser can open it": Open preset asks first, then switches and closes Settings', async () => {
+test('Open preset asks first, then switches and closes Settings', async () => {
   const shown = showPluginsPage();
   const dialog = openFromPluginsPage('Open preset…');
 

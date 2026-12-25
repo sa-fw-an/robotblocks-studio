@@ -26,7 +26,7 @@ test('the editor fills the side panel and the workspace', async () => {
   ).toBeTruthy();
 });
 
-test('"A test plugin adds a toolbar button, a status item and a stage": all appear', async () => {
+test("a plugin's toolbar button, status item and stage all appear", async () => {
   await showWindow();
 
   expect(within(screen.getByRole('banner')).getByText('boat')).toBeTruthy();
@@ -43,7 +43,7 @@ test('pieces sit between the base items by their order numbers', async () => {
   expect(endTexts[2]).toBe('harbour');
 });
 
-test('"All nine spaces exist and collapse when empty": no stage card and no panels without pieces', async () => {
+test('without pieces there is no stage card and no panels', async () => {
   await showWindow({ contents: { ...SEA_CONTENTS, colors: {} } });
 
   expect(screen.queryByRole('region', { name: 'Stage' })).toBeNull();

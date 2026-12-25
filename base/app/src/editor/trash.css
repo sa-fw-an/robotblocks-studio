@@ -86,7 +86,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Trash buttons look like the window's other quiet buttons, never the browser's grey default. */
+/* Trash buttons look like the window's other quiet buttons. */
 .rbs-trash-panel button {
   display: inline-flex;
   align-items: center;

@@ -48,7 +48,7 @@ function AdderView({ api, toolWindow }: ToolProps) {
   );
 }
 
-/** A tiny tool that proves the tool contract end to end. Used only in tests, never shipped. */
+/** A small tool that uses every part of the tool contract. Used only in tests. */
 export const ADDER_TOOL: ToolDefinition = {
   name: 'adder',
   title: 'sea.adder',
