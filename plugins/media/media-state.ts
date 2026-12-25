@@ -3,6 +3,8 @@ import type { PlainValue, PluginApi, ProjectAsset, Value } from '@rbs/plugin-api
 import type { SoundService } from '../sound/services';
 import type { MediaPicture } from './services';
 
+const FULL_VOLUME = 100;
+
 /** What the media plugin keeps between runs: a URL for each added file's bytes, by asset id. */
 export type MediaState = {
   urls: Map<string, string>;
@@ -18,7 +20,8 @@ export type MediaService = {
   soundOf(file: Value): string | undefined;
   // The instrument of every sound file this browser has loaded.
   listSounds(): string[];
-  speak(at: number, text: string): void;
+  // `volume` is 0 to 100. The voice is as loud as the browser makes it when left out.
+  speak(at: number, text: string, volume?: number): void;
 };
 
 /** Reads a value as a picture; undefined when it isn't one, like a number or text. */
@@ -90,13 +93,14 @@ function makeService(api: PluginApi, state: MediaState): MediaService {
         .read()
         .assets.filter((asset) => asset.type.startsWith('audio/') && state.urls.has(asset.id))
         .map((asset) => soundInstrumentOf(asset.id)),
-    speak: (at, text) => {
+    speak: (at, text, volume) => {
       if (api.engine.isRendering()) return;
       state.hasSpoken = true;
       api.time.bookVisual(at, () => {
         const utterance = new SpeechSynthesisUtterance(text);
         // Speak in the app's language, so Spanish words get a Spanish voice.
         utterance.lang = document.documentElement.lang;
+        if (volume !== undefined) utterance.volume = volume / FULL_VOLUME;
         speechSynthesis.speak(utterance);
       });
     },
