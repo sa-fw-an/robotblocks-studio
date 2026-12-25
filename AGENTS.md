@@ -43,7 +43,7 @@ Code lives in `apps/studio`, `base/*` and `plugins/*`. The optional local server
 - No wrapper that only calls another function. No grab-bag files called `utils`, `helpers` or `manager`. Name a file after what it does.
 - The server (`server/`) uses Node's built-in parts and only these libraries: express, express-rate-limit, cors, octokit, and jsonwebtoken (only in `server/git-planet/`). Nothing outside `server/` imports it or them, and it imports nothing from the app. Lint checks this.
 - No new library without an agreed issue that says why. Allowed today: React, Tone.js (only inside the `sound` plugin), zustand (only for editor view state), fflate (zip files), vite-plugin-pwa and its Workbox parts (only in `apps/studio`), mediabunny (only inside the `export-video` plugin), three.js (only inside the `intro` plugin, loaded only when the intro plays), express, express-rate-limit, cors and octokit (only in `server/`), jsonwebtoken (only in `server/git-planet/`).
-- Dev tools (only on our computers and in CI): Vite with @vitejs/plugin-react, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2. Also allowed, added when a step needs them: React Testing Library with happy-dom (editor tests, Step 2), @axe-core/playwright (accessibility checks), rollup-plugin-visualizer (bundle size check).
+- Dev tools (only on our computers and in CI): Vite with @vitejs/plugin-react, Vitest, Playwright, ESLint with typescript-eslint, Prettier, commitlint, lefthook, dependency-cruiser, jscpd, knip, markdownlint-cli2, React Testing Library with happy-dom (tests that draw a page), @axe-core/playwright (accessibility checks), rollup-plugin-visualizer (bundle size check).
 - Don't reformat, rename or "tidy" code outside your task.
 - No compatibility shims for versions that don't exist yet.
 
@@ -78,10 +78,12 @@ Code lives in `apps/studio`, `base/*` and `plugins/*`. The optional local server
 
 - If your change alters a rule in the handbook, a README or an `AGENTS.md`, update it in the same change. If code and docs disagree, stop and fix one of them.
 - Write in plain words. Short sentences. Explain a word before you use it. One word for one thing (`handbook/words.md`).
+- Write only what a contributor needs. No stories of how something was built or tested, no personal details, no apologies.
 
 ## Commits
 
 - Message: `type(scope): summary`, like `feat(engine): add pause`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`. Scope: a folder in `apps/`, `base/` or `plugins/`, or `server`, `repo`, `docs`, `ci`, `deps`. Summary: 72 characters or fewer, small first letter, no full stop.
+- No lines a tool adds to a commit message or pull request, like `Co-Authored-By` or "Generated with".
 - One commit, one idea. Every commit must stand on its own.
 - Two long-lived branches: `develop` collects work, `main` holds only releases. Don't commit to either directly. The one exception is the catch-up after a release (`handbook/release.md`).
 - Make a branch from `develop`, then open a pull request into `develop`. Merge it once CI passes, with a plain merge, never squashed or rebased.
