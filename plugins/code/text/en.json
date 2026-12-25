@@ -57,7 +57,6 @@
     "failed": "Line {line}: this block stopped with a problem. It is outlined in red.",
     "failedNoLine": "A block stopped with a problem. It is outlined in red.",
     "nothingPlays": "Nothing starts on Play. Add a Start block.",
-    "makeFirst": "The code reads cleanly. Press Make blocks to turn it into blocks, then Play runs them.",
     "printed": "Line {line}: {text}",
     "noBlock": "Line {line} has no block yet, so it can't pause there."
   },

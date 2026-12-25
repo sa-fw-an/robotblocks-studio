@@ -57,7 +57,6 @@
     "failed": "Riga {line}: questo blocco si è fermato per un problema. È contornato di rosso.",
     "failedNoLine": "Un blocco si è fermato per un problema. È contornato di rosso.",
     "nothingPlays": "Niente parte con Suona. Aggiungi un blocco Inizio.",
-    "makeFirst": "Il codice si legge bene. Premi Crea blocchi per trasformarlo in blocchi, poi Suona li esegue.",
     "printed": "Riga {line}: {text}",
     "noBlock": "La riga {line} non ha ancora un blocco, quindi non può fermarsi lì."
   },

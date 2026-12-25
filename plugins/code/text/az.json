@@ -57,7 +57,6 @@
     "failed": "Sətir {line}: bu blok problemlə dayandı. Onun ətrafı qırmızı xəttlə çəkilib.",
     "failedNoLine": "Bir blok problemlə dayandı. Onun ətrafı qırmızı xəttlə çəkilib.",
     "nothingPlays": "Səsləndir basılanda heç nə başlamır. Başla bloku əlavə et.",
-    "makeFirst": "Kod səhvsiz oxunur. Onu bloka çevirmək üçün Blok yarat düyməsini bas, sonra Səsləndir onları işə salır.",
     "printed": "Sətir {line}: {text}",
     "noBlock": "Sətir {line}-də hələ blok yoxdur, ona görə orada dayana bilmir."
   },
