@@ -71,7 +71,7 @@ type OneKeyProps = PianoProps & { placed: PianoKey; isTabStop: boolean };
 
 function OneKey({ player, piano, placed, nameOf, isTabStop }: OneKeyProps): ReactNode {
   const { key, isBlack, left, width } = placed;
-  const name = nameOf(key);
+  const [name = '', octave = ''] = nameOf(key).split(' ');
   const style: CSSProperties = {
     left: `${String((left / piano.whiteCount) * PERCENT)}%`,
     width: `${String((width / piano.whiteCount) * PERCENT)}%`,
@@ -82,14 +82,15 @@ function OneKey({ player, piano, placed, nameOf, isTabStop }: OneKeyProps): Reac
       className="play-along-key"
       data-black={isBlack || undefined}
       data-awaited={player.awaited.some((note) => note.key === key) || undefined}
-      aria-label={name}
+      aria-keyshortcuts={computerKeyName(key)}
       aria-pressed={[...player.heldKeys.values()].includes(key)}
       tabIndex={isTabStop ? 0 : -1}
       style={style}
       {...holdHandlers(player, key)}
     >
-      {!isBlack && <span>{name.split(' ')[0]}</span>}
-      <kbd>{computerKeyName(key)}</kbd>
+      <span className={isBlack ? 'rbs-hidden' : undefined}>{name}</span>
+      <span className="rbs-hidden">{` ${octave}`}</span>
+      <kbd aria-hidden="true">{computerKeyName(key)}</kbd>
     </button>
   );
 }
