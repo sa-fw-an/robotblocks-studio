@@ -16,7 +16,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-// Calls a route from a network address of its own, like a stranger somewhere else.
+// Calls a route from a network address of its own.
 async function post(
   address: string,
   path: string,
@@ -75,7 +75,7 @@ test('only the owner of a project reads what was offered to it, even when it is 
   expect(await readOffers(address, 'liked-song')).toHaveLength(1);
 });
 
-test('a stranger cannot read an offer by guessing its branch or the start of its sha', async () => {
+test('someone else cannot read an offer by guessing its branch or the start of its sha', async () => {
   const { address, offer } = await startWithRemix('open-song');
   shareOnPlanet('open-song');
   await offer('dHdv');
@@ -138,7 +138,7 @@ test('offers have a small space of their own, and the owner can still save when 
   expect(status).toBe(200);
 });
 
-test('the owner turns an offer down, and a stranger cannot', async () => {
+test('the owner turns an offer down, and someone else cannot', async () => {
   const { address, mine, offer } = await startWithRemix('picky-song');
   await offer('dHdv');
   const close = (username: string) =>

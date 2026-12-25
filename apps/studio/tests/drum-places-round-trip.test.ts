@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { exportWith, startExportBase } from './export-base';
 import { heardNotes, importInto, startEmpty } from './import-base';
 
-// newer-drums.json plays one 1/4 note of each drum, in this order.
+// drum-places.json plays one 1/4 note of each drum, in this order.
 const PLAYED = [
   'heavy-kick',
   'hard-snare',
@@ -56,16 +56,16 @@ function drumsHeard(heard: string[]): string[] {
   return heard.map((sound) => sound.split(' ')[1]?.replace('drums.', '') ?? '');
 }
 
-test('the project plays each newer drum once, in order', async () => {
-  const { base } = await startExportBase('newer-drums.json');
+test('the project plays each drum once, in order', async () => {
+  const { base } = await startExportBase('drum-places.json');
 
   expect(drumsHeard(await heardNotes(base))).toEqual(PLAYED);
 });
 
 // ABC keeps only a drum's place and head, so a sound comes back as the one written there.
 // MIDI and MusicXML keep its key: every-drum-round-trip.test.ts checks those.
-test('the newer drums exported as ABC and imported again come back by their place', async () => {
-  const { base: original } = await startExportBase('newer-drums.json', ['score', 'export-abc']);
+test('the drums exported as ABC and imported again come back by their place', async () => {
+  const { base: original } = await startExportBase('drum-places.json', ['score', 'export-abc']);
   const file = await exportWith(original, 'export-abc.abc');
   const imported = await startEmpty();
 

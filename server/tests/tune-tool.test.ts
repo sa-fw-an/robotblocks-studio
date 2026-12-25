@@ -64,11 +64,11 @@ test('an empty chat, a blank wish, or a wish longer than the box takes is refuse
 
 test('no address stays in a tune, its title or the words about it', () => {
   const found = findTune(
-    `See www.bad.zone now.\n${TUNE.replace('Happy', 'Song bad.com')}\n"HTTP://bad.zone" A4 |`,
+    `See www.example.zone now.\n${TUNE.replace('Happy', 'Song example.com')}\n"HTTP://example.zone" A4 |`,
   );
 
   expect(found).toMatchObject({ answer: 'See now.' });
-  expect(JSON.stringify(found)).not.toMatch(/bad/i);
+  expect(JSON.stringify(found)).not.toMatch(/example/i);
 });
 
 test('of a very long chat only the newest turns go to the model, a learner first', () => {

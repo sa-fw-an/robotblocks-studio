@@ -107,7 +107,7 @@ test('Music, the preset for most people, has the core tools and the simple expor
   ]);
 });
 
-test('someone who turned Drums off in Music keeps it off, now that Music has a tool that needs it', () => {
+test('someone who turned Drums off in Music keeps it off, though a tool of Music needs it', () => {
   const music = readPresetFile(readShippedFile('music'));
   const infos = catalog.map((entry) => entry.info);
   const changes = keepPluginsOff(infos, music, { pluginsOn: ['status'], pluginsOff: ['drums'] });

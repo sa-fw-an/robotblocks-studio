@@ -56,8 +56,7 @@ const LABEL_FIT_TIMEOUT = 120_000;
 test('no palette block label runs past its block or under its slot, in any preset', async ({
   browser,
 }) => {
-  // It measures every palette block in all four presets: about 16 s alone, and several times that when the
-  // full run fills every core.
+  // Measuring every palette block in all four presets takes more than the usual 30 seconds.
   test.setTimeout(LABEL_FIT_TIMEOUT);
   for (const preset of SHIPPED_PRESETS) {
     const page = await browser.newPage();

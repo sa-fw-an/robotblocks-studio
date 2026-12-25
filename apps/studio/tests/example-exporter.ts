@@ -8,7 +8,7 @@ function bookingLine(booking: Booking): string {
   return `${booking.runTime.toFixed(TIME_DECIMALS)} ${booking.name} ${JSON.stringify(booking.data)}`;
 }
 
-/** A tiny exporter that proves the exporter contract end to end: it writes a headless render's bookings as text. Used only in tests, never shipped. */
+/** An exporter for tests only: it writes a headless render's bookings as text. */
 const BOOKINGS_EXPORTER: ExporterDefinition = {
   name: 'bookings',
   label: 'sample.bookings',
