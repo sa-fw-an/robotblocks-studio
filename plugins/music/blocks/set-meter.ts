@@ -15,6 +15,8 @@ export default defineBlock({
     value: noteValueSlot('1/4'),
   },
   run(ctx, { beats, value }) {
+    // A saved value skips the slot's rules, and a bar this short would stop a later block instead.
+    if (beats < 1) return ctx.fail('tooSmall', { value: beats });
     const beatValue = noteValueOrFail(ctx, value);
     const thread = ctx.memory(musicMemory);
     const meter = { beatsPerBar: beats, beatValue };

@@ -4,6 +4,7 @@ import type { Row } from '../lib/db.ts';
 import { httpError } from '../lib/http-error.ts';
 import { existingRepoFolder, isSafeName } from '../lib/local-github-paths.ts';
 import { clearIssues, listIssues } from '../lib/local-github-records.ts';
+import type { Issue } from '../lib/local-github-records.ts';
 import { keepNameTaken } from './project-names.ts';
 import { forgetSaves } from './save-once.ts';
 
@@ -16,7 +17,7 @@ export function moderationRepo(): string {
 }
 
 /** Every report kept on this computer, oldest first. */
-export function listReports(): unknown[] {
+export function listReports(): Issue[] {
   return listIssues(moderationRepo());
 }
 

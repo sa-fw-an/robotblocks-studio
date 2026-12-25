@@ -15,18 +15,26 @@ export type Config = {
   port: number;
   host: string;
   allowedOrigins: string[];
+  // Where the reports page is, or undefined for none. Its host is this computer only, unless REPORTS_HOST says otherwise.
+  reportsPort: number | undefined;
+  reportsHost: string;
   // Behind a proxy every call comes from the proxy's address; then the caller's own is in X-Forwarded-For.
   trustsProxy: boolean;
   environment: Environment;
 };
 
-function readPort(text: string | undefined): number {
-  if (text === undefined || text === '') return DEFAULT_PORT;
+function readPort(environment: Environment, name: string): number | undefined {
+  const text = environment[name];
+  if (text === undefined || text === '') return undefined;
   const port = Number(text);
   if (!Number.isInteger(port) || port < 1 || port > HIGHEST_PORT) {
-    throw new Error(`PORT must be a whole number from 1 to ${HIGHEST_PORT}, not "${text}"`);
+    throw new Error(`${name} must be a whole number from 1 to ${HIGHEST_PORT}, not "${text}"`);
   }
   return port;
+}
+
+function readHost(text: string | undefined): string {
+  return text === undefined || text === '' ? DEFAULT_HOST : text;
 }
 
 // A browser sends its page's origin exactly like this, so anything else, like * or a path, would never match.
@@ -68,9 +76,10 @@ export function readConfig(environment: Environment): Config {
     checkPublicSettings(environment, allowedOrigins);
   }
   return {
-    port: readPort(environment.PORT),
-    host:
-      environment.HOST === undefined || environment.HOST === '' ? DEFAULT_HOST : environment.HOST,
+    port: readPort(environment, 'PORT') ?? DEFAULT_PORT,
+    host: readHost(environment.HOST),
+    reportsPort: readPort(environment, 'REPORTS_PORT'),
+    reportsHost: readHost(environment.REPORTS_HOST),
     allowedOrigins,
     trustsProxy: readYes(environment, 'TRUST_PROXY'),
     environment,

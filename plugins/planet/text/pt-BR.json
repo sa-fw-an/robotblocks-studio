@@ -284,6 +284,7 @@
   },
   "problems": {
     "notShared": "Este projeto não está compartilhado no Planeta, então só quem o fez pode abrir.",
+    "hiddenByModerator": "Este projeto foi ocultado depois de uma denúncia, então não pode ser compartilhado. A sua cópia está segura.",
     "otherOpen": "Outro projeto está aberto agora, então nada mudou.",
     "off": "Este servidor funciona sem o Planeta.",
     "noAnswer": "O Planeta não responde. Tente de novo daqui a pouco.",

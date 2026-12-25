@@ -4,7 +4,7 @@ import { pipeline } from 'node:stream';
 
 // As many as the server itself takes.
 const MOST_CONNECTIONS = 3_000;
-const PORT = 8787;
+const PUBLIC_PORT = 8787;
 // What each side of a connection may keep in memory here. compose.yaml keeps the system's own share as small.
 const BUFFER_BYTES = 16 * 1024;
 const CHECK_EVERY_MS = 15_000;
@@ -27,7 +27,7 @@ function dropSlowReader(caller: Socket, checkEveryMs: number): void {
   });
 }
 
-/** The door: the only container the outside can call. It hands every byte on to the server at `host`, unread. */
+/** The door: the only way in from outside. It hands every byte on to the server at `host`, unread. */
 export function makeDoor(host: string, port: number, checkEveryMs = CHECK_EVERY_MS): Server {
   // Its own line: Node takes `highWaterMark` here too, but its types leave it out.
   const toServer = { port, host, highWaterMark: BUFFER_BYTES };
@@ -42,4 +42,8 @@ export function makeDoor(host: string, port: number, checkEveryMs = CHECK_EVERY_
   return door;
 }
 
-if (import.meta.main) makeDoor('server', PORT).listen(PORT);
+if (import.meta.main) {
+  // compose.yaml gives the door of the reports page its own port.
+  const port = Number(process.env.DOOR_PORT ?? PUBLIC_PORT);
+  makeDoor('server', port).listen(port);
+}

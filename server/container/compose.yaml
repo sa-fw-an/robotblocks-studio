@@ -1,13 +1,15 @@
-# Runs the public server in three containers. How to use it: handbook/run-a-public-server.md
+# Runs the public server in containers. How to use it: handbook/run-a-public-server.md
 #
 #   outside -> door -> server -> exit -> the AI providers, and nowhere else
 #
-# Only the door can be called, and only the exit can call out. Both just pass bytes on. The server reads
+# The reports page has a door of its own, for this computer only: this computer -> reports-door -> server
+#
+# Only the doors can be called, and only the exit can call out. Both just pass bytes on. The server reads
 # what strangers send, so it sits on a network of its own with no way to the internet or to this computer.
 
 name: rbs-public
 
-# The same lock for all three containers.
+# The same lock for every container.
 x-locked: &locked
   image: rbs-server
   init: true
@@ -34,6 +36,9 @@ services:
       # Node's fetch goes through the exit.
       NODE_USE_ENV_PROXY: '1'
       HTTPS_PROXY: http://exit:8080
+      # The reports page. The door for strangers never leads to this port.
+      REPORTS_PORT: '8788'
+      REPORTS_HOST: 0.0.0.0
     networks: [inside]
     volumes: ['data:/data']
     # Working space in memory, for git.
@@ -65,6 +70,19 @@ services:
       net.ipv4.tcp_wmem: 4096 16384 65536
     mem_limit: 256m
     cpus: 1
+    pids_limit: 50
+    depends_on: [server]
+
+  # For whoever runs the server: Planet's reports, at http://localhost:8791. Never lead a tunnel or a
+  # reverse proxy to it, and never take 127.0.0.1 out: the page asks for no password.
+  reports-door:
+    <<: *locked
+    command: [node, container/door.ts]
+    environment: { DOOR_PORT: '8788' }
+    networks: [inside, outside]
+    ports: ['127.0.0.1:${REPORTS_PORT:-8791}:8788']
+    mem_limit: 64m
+    cpus: 0.5
     pids_limit: 50
     depends_on: [server]
 

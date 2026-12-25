@@ -5,6 +5,7 @@ import type { SQLOutputValue } from 'node:sqlite';
 import {
   ACCOUNT_TABLES,
   DELETED_NAMES_TABLE,
+  HIDDEN_PROJECTS_TABLE,
   PROJECT_TABLES,
   SEARCH_INDEX,
   OPEN_OFFERS_TABLE,
@@ -29,6 +30,7 @@ export function openDatabase(path: string): DatabaseSync {
   db.exec(DELETED_NAMES_TABLE);
   db.exec(OPEN_OFFERS_TABLE);
   db.exec(SENT_SAVES_TABLE);
+  db.exec(HIDDEN_PROJECTS_TABLE);
   db.exec(SEARCH_INDEX);
   return db;
 }

@@ -3,6 +3,8 @@ import {
   compareFractions,
   divideFractions,
   makeFraction,
+  multiplyFractions,
+  nearestFraction,
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
@@ -32,7 +34,10 @@ function fullBarsIn(beats: Fraction, meter: Meter): number {
 export function beatOfBar(place: Fraction, start: MeterStart, meter: Meter): Fraction {
   const beats = beatsSince(start, place, meter);
   if (beats === null) return makeFraction(0, 1);
-  const beatsInEarlierBars = makeFraction(fullBarsIn(beats, meter) * meter.beatsPerBar, 1);
+  // A saved meter may have a part of a beat, like 2.5 beats.
+  const beatsPerBar = nearestFraction(meter.beatsPerBar);
+  const fullBars = makeFraction(fullBarsIn(beats, meter), 1);
+  const beatsInEarlierBars = multiplyFractions(fullBars, beatsPerBar);
   return addFractions(subtractFractions(beats, beatsInEarlierBars), makeFraction(1, 1));
 }
 
