@@ -150,7 +150,7 @@
     },
     "make": {
       "title": "Haz música",
-      "text": "En {phrase-maker.title} marcas cuadros en una cuadrícula para escribir una melodía. En {music-keyboard.title} tocas teclas de piano. En {rhythm-maker.title} divides la línea de un tambor en un ritmo.\nCuando te guste lo que oyes, la herramienta lo convierte en bloques."
+      "text": "En {phrase-maker.title} marcas cuadros en una cuadrícula para escribir una melodía. En {music-keyboard.title} tocas teclas de piano. En {hum.title} tarareas tú la melodía. En {rhythm-maker.title} divides la línea de un tambor en un ritmo.\nCuando te guste lo que oyes, la herramienta lo convierte en bloques."
     },
     "see": {
       "title": "Mira qué pasa",
