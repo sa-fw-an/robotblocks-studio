@@ -101,7 +101,7 @@ ul {
   object-fit: contain;
 }
 
-/* Strangers' words: a long one breaks instead of widening the page. */
+/* Words people typed: a long one breaks instead of widening the page. */
 .words {
   overflow-wrap: anywhere;
   text-align: left;

@@ -58,12 +58,12 @@ test('a bare checked address is listed by its title', () => {
 });
 
 test.each([
-  'https://bad.zone/x',
-  'HTTP://BAD.ZONE',
-  'www.bad.zone',
-  'bad-place.com',
-  'play.bad.co.uk/now',
-  'bad.zone/page',
+  'https://example.zone/x',
+  'HTTP://EXAMPLE.ZONE',
+  'www.example.zone',
+  'example-place.com',
+  'play.example.co.uk/now',
+  'example.zone/page',
   'плохо.com',
 ])('the address %s is taken out, however it is written', (address) => {
   expect(withoutLinks(`Go to ${address} now`)).toBe('Go to now');

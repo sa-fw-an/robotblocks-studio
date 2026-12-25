@@ -35,7 +35,7 @@ Every GitHub call goes through one small interface, `GitHost` (`lib/git-host.ts`
 
 `lib/choose-git-host.ts` picks one on each call: **real only when `GITHUB_MODE=real` and every App setting is filled in and the key file is there**; anything else is local. The server writes which one is on to its log when it starts. The local repos stay where they are when you switch; they are never copied to GitHub.
 
-To switch to the real GitHub later, set it up as below and put `GITHUB_MODE=real` in `server/.env`. To go back, set `GITHUB_MODE=local` or remove the line.
+To switch to the real GitHub, set it up as below and put `GITHUB_MODE=real` in `server/.env`. To go back, set `GITHUB_MODE=local` or remove the line.
 
 ## Set up the real GitHub
 
@@ -86,7 +86,7 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 
 ## Limits
 
-What comes in is from strangers, so each thing has a limit:
+Everything that comes in has a limit:
 
 - **Calls an hour** from one caller: 60 new projects, 300 changes, 150 likes, 10 publishes, 5 reports, 20 changes of visibility, 40 new accounts, 150 sign-ins, 30 recovery codes, 30 changes of an account, 600 claims, 600 reads of whole saves or zips, 3000 of a project's versions, 1200 of its offers, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
 - **Bytes a day** from one caller: 100 MB sent or copied (`middleware/daily-share.ts`), then 429.

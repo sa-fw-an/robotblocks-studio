@@ -8,7 +8,7 @@ import { contrastRatio } from '../../../base/app/src/themes/contrast';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
-// "This only works inside a switch." on one line is about 190 px; one word to a line was 40 px.
+// "This only works inside a switch." on one line is about 190 px; one word to a line is about 40 px.
 const READABLE_BUBBLE_WIDTH = 120;
 
 // A computed colour as "#0E0F15", without its see-through part. Chrome gives "rgb(14, 15, 21)" for a plain

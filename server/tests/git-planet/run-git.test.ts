@@ -33,7 +33,7 @@ test('while git is too busy, a project says so and does not seem gone', async ()
   await others;
 });
 
-test("a stranger's words in an error make one short line in the log", () => {
+test("a caller's words in an error make one short line in the log", () => {
   const write = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
 
   logError('here', new Error(`one\n[fake] two\u001b[2J${'x'.repeat(1000)}`));
