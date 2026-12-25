@@ -1,0 +1,10 @@
+{
+  "title": "混音器",
+  "play": "播放",
+  "stop": "停止",
+  "turtle": "乌龟 {number}",
+  "mute": "静音",
+  "muteOf": "静音: {name}",
+  "solo": "独奏",
+  "soloOf": "独奏: {name}"
+}

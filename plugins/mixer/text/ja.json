@@ -1,0 +1,10 @@
+{
+  "title": "ミキサー",
+  "play": "実行",
+  "stop": "停止",
+  "turtle": "カメ {number}",
+  "mute": "ミュート",
+  "muteOf": "ミュート: {name}",
+  "solo": "ソロ",
+  "soloOf": "ソロ: {name}"
+}

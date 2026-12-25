@@ -1,0 +1,23 @@
+{
+  "title": "Mischpult",
+  "description": "Stell ein, wie laut jeder Stapel spielt, und schalte ihn stumm oder solo.",
+  "toolLine": "Gleiche die Lautstärke der Stapel an",
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "song": "Ganzes Lied",
+  "stacks": "Stapel, die klingen",
+  "turtle": "Schildkröte {number}",
+  "volumeOf": "Lautstärke von {name}",
+  "mute": "Stumm",
+  "muteOf": "Stumm: {name}",
+  "solo": "Solo",
+  "soloOf": "Solo: {name}",
+  "showBlocks": "{name}: Blöcke zeigen",
+  "noStacks": "Setz eine Note in einen Starten-Block, dann erscheint hier ihre Lautstärke.",
+  "status": {
+    "none": "Noch klingt nichts.",
+    "all": "Zieh einen Regler, um die Mischung zu ändern. Stapel, die nur zeichnen, fehlen hier.",
+    "muted": "Du hörst {heard} von {count} Stapeln. Die anderen sind stumm.",
+    "solo": "Solo ist an: Du hörst {heard} von {count} Stapeln."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Mixer",
+  "description": "Set how loud each stack plays, and mute or solo it.",
+  "toolLine": "Balance how loud each stack plays",
+  "play": "Play",
+  "stop": "Stop",
+  "song": "Whole song",
+  "stacks": "Stacks that make a sound",
+  "turtle": "turtle {number}",
+  "volumeOf": "Volume of {name}",
+  "mute": "Mute",
+  "muteOf": "Mute {name}",
+  "solo": "Solo",
+  "soloOf": "Solo {name}",
+  "showBlocks": "{name}: show its blocks",
+  "noStacks": "Put a note in a Start block, and its volume shows here.",
+  "status": {
+    "none": "Nothing makes a sound yet.",
+    "all": "Drag a slider to change the mix. Stacks that only draw are left out.",
+    "muted": "You hear {heard} of {count} stacks. The others are muted.",
+    "solo": "Solo is on: you hear {heard} of {count} stacks."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "play": "বাজাও",
+  "stop": "থামুন",
+  "turtle": "কচ্ছপ {number}",
+  "mute": "নিঃশব্দ",
+  "muteOf": "নিঃশব্দ: {name}",
+  "solo": "একা",
+  "soloOf": "একা: {name}"
+}
