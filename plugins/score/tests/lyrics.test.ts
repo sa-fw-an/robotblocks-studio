@@ -2,7 +2,7 @@ import type { Project, ProjectBlock } from '@rbs/plugin-api';
 import { makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
-import { findLyrics, lyricsOf } from '../lyrics';
+import { findLyrics, hasLyrics, lyricsOf } from '../lyrics';
 import type { PlayedNote } from '../played-notes';
 
 function projectOf(blocks: Record<string, ProjectBlock>): Project {
@@ -81,4 +81,17 @@ test('a hyphen at the end of a syllable says its word goes on, in each verse on 
     ['der middle', 'so single'],
     ['ful end'],
   ]);
+});
+
+test('a project has lyrics only when words are typed in a note, not in dots or beside a note', () => {
+  const withPrintIn = (value: string) =>
+    projectOf({
+      start: { name: 'logic.start', inside: { do: 'note' } },
+      note: { name: 'music.note', inside: { do: 'inside' }, next: 'after' },
+      inside: printOf(value),
+      after: printOf('not sung'),
+    });
+
+  expect(hasLyrics(withPrintIn('la'))).toBe(true);
+  expect(hasLyrics(withPrintIn('...'))).toBe(false);
 });

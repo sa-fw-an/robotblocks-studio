@@ -7,9 +7,11 @@ import type { MusicSettingsService } from '../music/services';
 import { scoreDrum } from './drum-names';
 import { drumOf, drumOfKeyAt, instrumentOf, programOf } from './general-midi';
 import { keySignature } from './key-signature';
+import { hasLyrics } from './lyrics';
 import { meterNumbers } from './measures';
 import { pickupOfStack } from './pickup';
 import { readScore } from './read-score';
+import { readSungNotes } from './sung-notes';
 import { writeHeard } from './write-heard';
 import type { Score, ScoreService } from './services';
 
@@ -57,6 +59,8 @@ function makeScoreService(api: PluginApi): ScoreService {
     },
     writeHeard: (notes, pickup) => writeHeard(startingMusic(), notes, pickup, nameOf),
     pickupOf: pickupOfStack,
+    hasLyrics,
+    readSungNotes: (readProject) => readSungNotes(readProject, startingMusic().meter),
     placeDrum: (instrument) => scoreDrum(instrument, nameOf),
     keySignature,
     meterNumbers,
