@@ -1,4 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
+import type { MusicService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
 import type { MediaService } from '../media-state';
 
@@ -21,6 +22,8 @@ export default defineBlock({
     if (sound === undefined) return ctx.fail('noSound');
     // The channel starts with the thread's id, so the Oscilloscope shows the file on this turtle's wave.
     const channel = `${String(ctx.thread.id)}/${instrument}`;
-    sound.hit({ channel, instrument, at: ctx.now(), length: FILE_LENGTH, volume: FILE_VOLUME });
+    const hit = { channel, instrument, at: ctx.now(), length: FILE_LENGTH, volume: FILE_VOLUME };
+    const mixVolume = ctx.service<MusicService | undefined>('music')?.mixVolume(ctx);
+    sound.hit(mixVolume === undefined ? hit : { ...hit, mixVolume });
   },
 });

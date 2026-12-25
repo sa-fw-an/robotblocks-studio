@@ -1,5 +1,6 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import musicMemory from './memory';
+import { FULL_MIX_VOLUME, mixVolumeOf } from './mix-volumes';
 import type {
   BlockCtx,
   BlockId,
@@ -12,7 +13,8 @@ import type {
 /** The Start blocks whose stacks are muted, and those that are soloed, kept as music's plugin data. */
 type StackSound = { muted: BlockId[]; soloed: BlockId[] };
 
-const START_BLOCK = 'logic.start';
+/** The Start block Mute, Solo and the Mixer work on. It is logic's, so music finds it by its full name. */
+export const START_BLOCK = 'logic.start';
 
 // Plugin data comes from a project file, so only the text in each list is kept.
 function readIds(value: PlainValue | undefined): BlockId[] {
@@ -24,6 +26,16 @@ function readStackSound(project: Project): StackSound {
   const data = project.pluginData.music;
   if (!isPlainObject(data)) return { muted: [], soloed: [] };
   return { muted: readIds(data.muted), soloed: readIds(data.soloed) };
+}
+
+/** Whether this Start is muted. */
+export function isStackMuted(project: Project, stack: BlockId): boolean {
+  return readStackSound(project).muted.includes(stack);
+}
+
+/** Whether this Start is soloed. */
+export function isStackSoloed(project: Project, stack: BlockId): boolean {
+  return readStackSound(project).soloed.includes(stack);
 }
 
 /** Whether a Start's stack is silent: it is muted, or another Start is soloed and it is not. */
@@ -49,8 +61,19 @@ export function isThreadSilent(ctx: BlockCtx): boolean {
   return isStackSilent(ctx.program.read(), soundingStack(ctx));
 }
 
-// Turns the choice on or off for this Start, as one edit step. Ids of deleted blocks are dropped on the way.
-function makeToggleStep(project: Project, block: BlockId, choice: keyof StackSound): EditStep {
+/** How loud this thread's sounds are in the mix, read from the project now, like `isThreadSilent`. Undefined when nothing turns them down. */
+export function threadMixVolume(ctx: BlockCtx): number | undefined {
+  const { draggedSlider } = ctx.sharedMemory(musicMemory);
+  const volume = mixVolumeOf(ctx.program.read(), soundingStack(ctx), draggedSlider);
+  return volume === FULL_MIX_VOLUME ? undefined : volume;
+}
+
+/** Turns the choice on or off for this Start, as one edit step. Ids of deleted blocks are dropped on the way. */
+export function makeToggleStep(
+  project: Project,
+  block: BlockId,
+  choice: keyof StackSound,
+): EditStep {
   const sound = readStackSound(project);
   const isOn = sound[choice].includes(block);
   const others = sound[choice].filter((id) => id !== block);
@@ -85,7 +108,7 @@ export const STACK_SOUND_ITEMS: BlockMenuItemDefinition[] = [
     block: START_BLOCK,
     label: 'music.menu.muted',
     icon: 'hide',
-    isTicked: (project, block) => readStackSound(project).muted.includes(block),
+    isTicked: (project, block) => isStackMuted(project, block),
     act: (project, block) => makeToggleStep(project, block, 'muted'),
   },
   {
@@ -93,7 +116,7 @@ export const STACK_SOUND_ITEMS: BlockMenuItemDefinition[] = [
     block: START_BLOCK,
     label: 'music.menu.soloed',
     icon: 'speaker',
-    isTicked: (project, block) => readStackSound(project).soloed.includes(block),
+    isTicked: (project, block) => isStackSoloed(project, block),
     act: (project, block) => makeToggleStep(project, block, 'soloed'),
   },
 ];

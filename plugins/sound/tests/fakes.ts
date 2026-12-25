@@ -20,6 +20,7 @@ type RecordedEvent =
   | { kind: 'stop'; voice: number; at: number }
   | { kind: 'bend'; voice: number; hz: number; at: number }
   | { kind: 'masterVolume'; loudness: number; at: number }
+  | { kind: 'mixes'; ofThreads1To3: number[] }
   | { kind: 'silence'; fadeSeconds: number }
   | { kind: 'unlock' }
   | { kind: 'dispose' };
@@ -89,6 +90,7 @@ export function makeFakeOutput(): FakeOutput {
     bendVoice: (voice, hz, at) => events.push({ kind: 'bend', voice, hz, at }),
     stopVoice: (voice, at) => events.push({ kind: 'stop', voice, at }),
     setMasterVolume: (loudness, at) => events.push({ kind: 'masterVolume', loudness, at }),
+    moveMixes: (mixOf) => events.push({ kind: 'mixes', ofThreads1To3: [1, 2, 3].map(mixOf) }),
     ...fade,
     ...unlock,
     dispose: () => events.push({ kind: 'dispose' }),

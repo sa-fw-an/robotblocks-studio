@@ -64,9 +64,12 @@ function turtleStandingAt(turtle: StageSprite): TurtleFacts & Pick<TurtleService
   };
 }
 
+/** Whether music's Mute or Solo silences the threads, and how loud the Mixer plays them. */
+type MusicSays = { isSilent?: boolean; mixVolume?: number };
+
 function makeStandIns(
   happened: Happened,
-  isMusicSilent: boolean,
+  music: MusicSays | undefined,
   turtleFacts: TurtleFacts | undefined,
 ): CatalogEntry[] {
   const stage: Pick<StageService, 'draw' | 'showSprite' | 'hideSprite'> = {
@@ -93,14 +96,16 @@ function makeStandIns(
       },
     }),
     makeServicePlugin('sound', { sound }),
-    ...optionalStandIns(isMusicSilent, turtleFacts),
+    ...optionalStandIns(music, turtleFacts),
   ];
 }
 
 // Music and turtle are on only when a test asks for them.
-function optionalStandIns(isMusicSilent: boolean, turtleFacts: TurtleFacts | undefined) {
+function optionalStandIns(music: MusicSays | undefined, turtleFacts: TurtleFacts | undefined) {
   return [
-    makeServicePlugin('music', { music: { isSilent: () => isMusicSilent } }),
+    makeServicePlugin('music', {
+      music: { isSilent: () => music?.isSilent === true, mixVolume: () => music?.mixVolume },
+    }),
     makePlugin('turtle', {
       contents: {
         start(api) {
@@ -164,8 +169,8 @@ type MediaOptions = {
   // The turtle plugin is on, with every turtle standing at this sprite, when this is given.
   turtle?: StageSprite;
   isSoundOn?: boolean;
-  // Music is on only when this is given: whether music's Mute or Solo silences the thread.
-  isMusicSilent?: boolean;
+  // Music is on only when this is given, and says this of every thread.
+  music?: MusicSays;
   // The turtle plugin is on, as these facts say, when this is given.
   turtleFacts?: TurtleFacts;
 };
@@ -179,7 +184,7 @@ function chosenPlugins(options: MediaOptions): string[] {
   return [
     info.name,
     ...(options.isSoundOn === false ? [] : ['sound']),
-    ...(options.isMusicSilent === undefined ? [] : ['music']),
+    ...(options.music === undefined ? [] : ['music']),
     ...(turtleFactsOf(options) === undefined ? [] : ['turtle']),
   ];
 }
@@ -193,7 +198,7 @@ export async function startMedia(options: MediaOptions = {}) {
   const kernel = await startWithBase(
     [
       { info, load: () => Promise.resolve(contents) },
-      ...makeStandIns(happened, options.isMusicSilent === true, turtleFactsOf(options)),
+      ...makeStandIns(happened, options.music, turtleFactsOf(options)),
     ],
     chosenPlugins(options),
     makeBase(happened, project, options.hasBytes ?? true, render),

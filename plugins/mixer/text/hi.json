@@ -1,0 +1,10 @@
+{
+  "title": "मिक्सर",
+  "play": "बजाएं",
+  "stop": "रोकें",
+  "turtle": "कछुआ {number}",
+  "mute": "म्यूट",
+  "muteOf": "म्यूट: {name}",
+  "solo": "सोलो",
+  "soloOf": "सोलो: {name}"
+}

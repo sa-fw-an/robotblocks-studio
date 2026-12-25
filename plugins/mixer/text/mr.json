@@ -1,0 +1,9 @@
+{
+  "play": "वाजवा",
+  "stop": "थांबवा",
+  "turtle": "कासव {number}",
+  "mute": "म्यूट",
+  "muteOf": "म्यूट: {name}",
+  "solo": "एकटा",
+  "soloOf": "एकटा: {name}"
+}

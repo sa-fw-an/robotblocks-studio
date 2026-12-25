@@ -1,0 +1,23 @@
+{
+  "title": "Mixer",
+  "description": "Escolha o volume de cada pilha, silencie ou ouça só ela.",
+  "toolLine": "Equilibre o volume de cada pilha",
+  "play": "Executar",
+  "stop": "Parar",
+  "song": "Música inteira",
+  "stacks": "Pilhas que fazem som",
+  "turtle": "tartaruga {number}",
+  "volumeOf": "Volume de {name}",
+  "mute": "Silenciar",
+  "muteOf": "Silenciar: {name}",
+  "solo": "Solo",
+  "soloOf": "Solo: {name}",
+  "showBlocks": "{name}: mostrar os blocos",
+  "noStacks": "Coloque uma nota em um bloco iniciar e o volume dela aparece aqui.",
+  "status": {
+    "none": "Nada faz som ainda.",
+    "all": "Arraste um controle para mudar a mixagem. Pilhas que só desenham não aparecem.",
+    "muted": "Você ouve {heard} de {count} pilhas. As outras estão silenciadas.",
+    "solo": "Solo está ligado: você ouve {heard} de {count} pilhas."
+  }
+}

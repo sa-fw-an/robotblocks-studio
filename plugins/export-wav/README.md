@@ -13,6 +13,7 @@ The WAV file is 16-bit PCM, stereo, 44,100 samples a second.
 
 - It asks for a headless render of the project. The render's `sound.*` bookings are exactly what
   live play books, so the file sounds the same as live play.
+- The Mixer's volumes are part of each booking, so the file is as loud as Play.
 - A muted or soloed-out stack is left out, as in every export: exports follow what you hear.
 - It hands those bookings to the sound plugin's `sound.render` service, which plays them into an
   offline audio graph through the same instruments, effects and limiter as live play.
