@@ -10,7 +10,7 @@ export function notationOf(thread: MusicThreadMemory): NoteNotation {
   };
 }
 
-/** The markings as `music.notePlayed` carries them: only the ones a note has, so a plain note's message stays as it was. */
+/** The markings as `music.notePlayed` carries them: only the ones a note has. */
 export function notationFields(notation: NoteNotation) {
   return {
     ...(notation.articulation === null ? {} : { articulation: notation.articulation }),

@@ -24,7 +24,7 @@ function pianoKeyNames(): (string | null)[] {
   return [...group.querySelectorAll('button')].map((key) => key.getAttribute('aria-label'));
 }
 
-test('"Every tool that writes blocks undoes in one step": Make blocks writes the recording in one edit step', async () => {
+test('Make blocks writes the recording in one edit step', async () => {
   const record = await showKeyboard();
   pressAQuarterNote('mi 4');
 

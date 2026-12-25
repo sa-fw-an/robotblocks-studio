@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import main from '../main';
 
-// The Rhythm, Ornament and Tone blocks. The synth design blocks wait for the Timbre tool.
+// The Rhythm, Ornament and Tone blocks.
 const RHYTHM_ORNAMENT_TONE = [
   'multiply-note-value',
   'swing',
@@ -24,7 +24,7 @@ const RHYTHM_ORNAMENT_TONE = [
   'distortion',
 ];
 
-test('The rest of music meets the same rule in Step 4: the Rhythm, Ornament and Tone blocks exist', () => {
+test('the Rhythm, Ornament and Tone blocks exist', () => {
   const names = (main.blocks ?? []).map((block) => block.name);
 
   expect(names).toEqual(expect.arrayContaining(RHYTHM_ORNAMENT_TONE));

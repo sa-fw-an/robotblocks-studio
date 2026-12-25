@@ -37,7 +37,7 @@ export function useToolBlock({ api, openedFrom, plugins, firstRows, takeRows }: 
       const project = api.program.read();
       const isThere = project.blocks[openedFrom] !== undefined;
       setIsLinked(isThere);
-      // A deleted tool block leaves the rows in the tool, as when it opens from Settings.
+      // A deleted tool block leaves the rows in the tool, as when it opens from the tools list.
       if (!isThere) return;
       const rows = readSetup(project, openedFrom, { hasDrums, hasTurtle }).rows;
       if (isSameRows(rows, seenRows.current)) return;

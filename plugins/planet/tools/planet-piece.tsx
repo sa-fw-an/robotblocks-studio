@@ -22,7 +22,7 @@ export function PlanetPiece({ api }: PieceProps): ReactNode {
   const { shown } = planet;
   const isPageOpen = shown === 'explore' || shown === 'mine';
   useEffect(() => {
-    // What an earlier task said is old news by now.
+    // The words of an earlier task are out of date here.
     planet.hush();
     // The browser's Back closes the page, and what was open over it goes too. The first time Planet opens in this
     // browser, How it works shows once.
