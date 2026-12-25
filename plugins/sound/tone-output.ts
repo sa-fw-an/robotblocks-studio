@@ -42,11 +42,16 @@ function rawNow(): number {
   return getContext().rawContext.currentTime;
 }
 
+// Tone's context is a wrapper that leaves outputLatency out, so it is read from the browser's own context inside.
+function browserDelay(): number {
+  const inside: unknown = Reflect.get(getContext().rawContext, '_nativeAudioContext');
+  // Safari doesn't report outputLatency yet.
+  if (typeof inside !== 'object' || inside === null || !('outputLatency' in inside)) return 0;
+  return typeof inside.outputLatency === 'number' ? inside.outputLatency : 0;
+}
+
 function readOutputDelay(): number {
-  const rawContext = getContext().rawContext;
-  // Safari doesn't report outputLatency yet, and then the browser's part is 0.
-  const browserDelay = 'outputLatency' in rawContext ? rawContext.outputLatency : 0;
-  return browserDelay + LIMITER_DELAY_SECONDS;
+  return browserDelay() + LIMITER_DELAY_SECONDS;
 }
 
 // Safari's audio session is newer than TypeScript's list of browser parts.

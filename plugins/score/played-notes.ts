@@ -47,8 +47,8 @@ export type PlayedThread = {
   notes: PlayedNote[];
 };
 
-// What the music plugin sends as `music.notePlayed` (plugins/music/README.md).
-type NotePlayed = {
+/** What the music plugin sends as `music.notePlayed` (plugins/music/README.md). */
+export type NotePlayed = {
   thread: number;
   pitches: string[];
   drums: string[];
@@ -113,8 +113,8 @@ function readNote(
   };
 }
 
-// Messages come from other plugins and the engine, so each field is checked before it is used.
-function textIn(data: PlainValue, field: string): string {
+/** A text field of a message, or empty. Messages come from other plugins and the engine, so each field is checked before it is used. */
+export function textIn(data: PlainValue, field: string): string {
   const value = isPlainObject(data) ? data[field] : undefined;
   return typeof value === 'string' ? value : '';
 }
@@ -157,8 +157,8 @@ function blocksOf(data: PlainObject): string[] {
   return [...tied, block].filter((each) => typeof each === 'string');
 }
 
-// Undefined when a field is missing or of the wrong type, so the message is skipped.
-function readNotePlayed(data: PlainValue): NotePlayed | undefined {
+/** The fields of a `music.notePlayed` message. Undefined when one is missing or of the wrong type, so the message is skipped. */
+export function readNotePlayed(data: PlainValue): NotePlayed | undefined {
   if (!isPlainObject(data)) return undefined;
   const { thread, start, length, wholeNotesPlayed, noteValue } = data;
   if (typeof thread !== 'number' || typeof start !== 'number') return undefined;

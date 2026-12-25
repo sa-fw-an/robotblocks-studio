@@ -112,6 +112,9 @@ const ICON_PATHS = {
   textFile: 'M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6',
   scoreFile:
     'M14 3H6v18h12V7zM14 3v4h4M11.5 17a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM11.5 17v-6l3 1.5',
+  // Lines of words with a quaver, for words that are sung.
+  lyrics:
+    'M4 6h9M4 11h7M4 16h5M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM18 17V5c.5 1.5 3 2 3 4.5',
   download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   upload: 'M12 15V4M7 9l5-5 5 5M5 20h14',
   share: 'M12 14V3M8 7l4-4 4 4M8 10H5v10h14V10h-3',

@@ -1,0 +1,41 @@
+{
+  "title": "Karaoké",
+  "description": "Affiche les paroles de ta chanson en grand et éclaire chacune quand on la chante.",
+  "toolLine": "Chante les paroles de ta chanson quand elles s'éclairent",
+  "start": "Chanter",
+  "stop": "Arrêter",
+  "resume": "Reprendre",
+  "addExample": "Ajouter une chanson d'exemple",
+  "full": "Plein écran",
+  "leaveFull": "Quitter le plein écran",
+  "fullRefused": "Ce navigateur ne peut pas utiliser tout l'écran, alors les paroles remplissent la page. Appuie sur Échap ou sur Quitter le plein écran pour revenir.",
+  "startsIn": "Début dans {seconds}",
+  "singingIn": "Le chant commence dans {seconds}",
+  "allWords": "Toutes les paroles",
+  "wordsComing": "Les paroles s'affichent ici quand on les chante.",
+  "voiceLabel": "Paroles de",
+  "everyVoice": "Tout le monde",
+  "voiceNumber": "Voix {number}",
+  "verseLabel": "Couplet",
+  "verseTurns": "Couplets à tour de rôle",
+  "verseNumber": "Couplet {number}",
+  "empty": {
+    "title": "Ce projet n'a pas encore de paroles à chanter.",
+    "first": "Mets un bloc « afficher » dans un bloc « note », sous « hauteur ».",
+    "second": "Écris le mot chanté sur cette note. Termine par - quand le mot continue sur la note suivante, comme so- et leil.",
+    "orExample": "Ou ajoute une chanson d'exemple pour voir comment elle est faite."
+  },
+  "status": {
+    "reading": "Lecture des paroles…",
+    "ready": "Prêt à chanter.",
+    "singing": "On chante.",
+    "paused": "En pause.",
+    "surprise": "Cette chanson change un peu à chaque fois, alors ses paroles s'affichent quand on les chante.",
+    "someVoices": "Beaucoup de voix chantent ici, alors seules les paroles des trois prochaines s'affichent. Choisis une voix pour ne voir que ses paroles.",
+    "cut": "Cette chanson dure très longtemps. La suite des paroles s'affiche quand on la chante.",
+    "noPlay": "Rien ne démarre avec Jouer. Mets d'abord les notes dans un bloc « commencer »."
+  },
+  "steps": {
+    "example": "Ajouter une chanson d'exemple"
+  }
+}

@@ -103,6 +103,8 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **thread memory** | A plugin's values for one thread, like the turtle it drives. | state |
 | **shared memory** | A plugin's values for the whole run. | global state |
 | **rehearsal** | Blocks run at once on a copy of a thread, only to measure them. Nothing is heard, drawn or kept. | dry run, simulation |
+| **verse** | One set of words for a tune. A note with a print block for each verse sings the next one each time it comes again. | stanza, couplet |
+| **voice** | In Sing-along, one running stack whose notes have words. | singer, part |
 | **headless run** | A run with no screen and no waiting, for exports and tests. | |
 | **booking** | Something a block asks to happen at a run time, like a note or a line. | |
 | **red block** | A block that failed: it turns red with a kind message. | |
