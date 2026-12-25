@@ -34,6 +34,7 @@ const CODE_PROBLEMS: Readonly<Record<string, string>> = {
   'wrong-name-or-code': 'problems.wrongCode',
   'too-many-tries': 'problems.tooManyTries',
   'not-shared': NOT_SHARED,
+  'hidden-by-moderator': 'problems.hiddenByModerator',
 };
 
 /** A call's answer: its value, or a text key under `problems` that says what went wrong. */

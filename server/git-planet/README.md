@@ -104,7 +104,9 @@ What comes in is from strangers, so each thing has a limit:
 
 ## Moderate
 
-Reports, projects and accounts are looked after from the server's computer, in `server/`:
+In local mode, with `REPORTS_PORT=8791` in `.env`, `http://localhost:8791` shows the reports as a page (`reports-page/`), where a project can be hidden, shown again or deleted. It is a server of its own, beside the public one: it has no password, listens only on this computer, and refuses calls from other websites. A project hidden there is in the table `hidden_projects`, and its owner gets 403 `hidden-by-moderator` when they share it.
+
+The rest is done from the server's computer, in `server/`:
 
 ```sh
 node --env-file-if-exists=.env moderate-planet.ts reports
@@ -115,7 +117,7 @@ node --env-file-if-exists=.env moderate-planet.ts accounts
 node --env-file-if-exists=.env moderate-planet.ts delete-account ana
 ```
 
-`reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project opens only for its owner (`middleware/refuse-hidden.ts`): every other read, a copy too, answers 404 `not-shared`. Its owner can show it again, so delete what must be gone. On the real GitHub each repo is public, so there a hidden project can still be found on GitHub itself.
+`reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project opens only for its owner (`middleware/refuse-hidden.ts`): every other read, a copy too, answers 404 `not-shared`. A project its owner hid can be shown again by them; one hidden on the reports page can't. On the real GitHub each repo is public, so there a hidden project can still be found on GitHub itself.
 
 `accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can.
 

@@ -43,3 +43,11 @@ test('an ALLOWED_ORIGINS that is not a page address stops the server', () => {
   expect(() => readConfig({ ALLOWED_ORIGINS: '*' })).toThrow('ALLOWED_ORIGINS');
   expect(() => readConfig({ ALLOWED_ORIGINS: 'https://app.test/' })).toThrow('ALLOWED_ORIGINS');
 });
+
+test('there is no reports page unless REPORTS_PORT is set, and then only for this computer', () => {
+  expect(readConfig({}).reportsPort).toBeUndefined();
+  const config = readConfig({ HOST: '0.0.0.0', REPORTS_PORT: '8791' });
+
+  expect(config.reportsPort).toBe(8791);
+  expect(config.reportsHost).toBe('127.0.0.1');
+});

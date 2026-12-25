@@ -3,9 +3,12 @@ import type { Environment } from './config.ts';
 // The address of this computer, by any of its names.
 const OWN_NAMES = ['localhost', '127.0.0.1', '[::1]'];
 
+/** True for a host name that means this computer. */
+export const isOwnName = (hostname: string): boolean => OWN_NAMES.includes(hostname);
+
 function isOnTheInternet(origin: string): boolean {
   const { protocol, hostname } = new URL(origin);
-  return protocol === 'https:' && !OWN_NAMES.includes(hostname);
+  return protocol === 'https:' && !isOwnName(hostname);
 }
 
 function isFilledIn(environment: Environment, name: string): boolean {

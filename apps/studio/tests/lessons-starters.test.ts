@@ -1,9 +1,12 @@
+import { runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
 import { isLessonDone } from '../../../plugins/lessons/checks/check-lesson';
 import { LESSONS } from '../../../plugins/lessons/lessons';
 import { openLessonStep } from '../../../plugins/lessons/open-lesson';
+import { LEVEL_7 } from '../../../plugins/lessons/starters/level-7';
+import { addStack, fromStarter, snapIn } from '../../../plugins/lessons/tests/checks-projects';
 import { catalog } from '../src/catalog';
-import { startTestBase } from './test-base';
+import { openProject, startTestBase } from './test-base';
 
 const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
 
@@ -31,4 +34,25 @@ test('opening a lesson is one step that undo takes back', async () => {
   expect(Object.keys(base.program.read().blocks).sort()).toEqual(
     Object.keys(first.starter.blocks).sort(),
   );
+});
+
+test('in lesson 7, a turtle that calls the setup action answers its signal without an error', async () => {
+  const base = await startTestBase(EVERY_PLUGIN);
+  const project = fromStarter(LEVEL_7);
+  addStack(project, 'player', {
+    name: 'logic.start',
+    slots: { name: '0' },
+    inside: { do: 'setup' },
+  });
+  project.blocks.setup = { name: 'logic.do', slots: { name: 'turtle setup' } };
+  project.blocks.b30 = { ...project.blocks.b30, name: 'logic.start', inside: { do: 'b35' } };
+  snapIn(project, ['b35']);
+  openProject(base, JSON.stringify(project));
+
+  const result = await runHeadless(base.runParts, { seed: 1 });
+
+  const threads = result.messages.filter((message) => message.name === 'run.threadStarted');
+  // Two starts, and the turtle's answer.
+  expect(threads).toHaveLength(3);
+  expect(result.errors).toEqual([]);
 });

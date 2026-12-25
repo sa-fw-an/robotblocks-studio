@@ -1,0 +1,221 @@
+/* The app's own light and dark colors, from base/app/src/themes. The server can't import them. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ecefea, #0e0f15);
+  --panel: light-dark(#fcfcf9, #16181f);
+  --border: light-dark(#c5cdc2, #3a3f4e);
+  --text: light-dark(#13201a, #e8e9f2);
+  --muted: light-dark(#58655e, #b4b8c6);
+  --accent: light-dark(#5257d8, #8b93f8);
+  --error: light-dark(#9f392a, #f08a7a);
+  --on-color: light-dark(#ffffff, #0e0f15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    0.875rem/1.5 'IBM Plex Sans',
+    'Avenir Next',
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+
+main {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.0625rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+}
+
+.quiet,
+time {
+  color: var(--muted);
+}
+
+.empty {
+  margin-top: 2rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.picture {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  object-fit: contain;
+}
+
+/* Strangers' words: a long one breaks instead of widening the page. */
+.words {
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.description {
+  max-height: 9rem;
+  margin-top: 0.5rem;
+  overflow-y: auto;
+}
+
+.reasons {
+  margin-top: 0.75rem;
+  max-height: 15rem;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+
+.reasons li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+time {
+  flex: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+section > form {
+  margin-top: 0.75rem;
+}
+
+button,
+.button,
+summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.375rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover,
+summary:hover {
+  border-color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.main,
+button.danger {
+  border-color: transparent;
+  color: var(--on-color);
+}
+
+.main:hover,
+.danger:hover {
+  filter: brightness(0.93);
+}
+
+.main {
+  background: var(--accent);
+}
+
+.danger {
+  background: var(--error);
+}
+
+summary {
+  color: var(--error);
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] {
+  flex-basis: 100%;
+}
+
+details p {
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 40rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  button,
+  .button,
+  summary {
+    min-height: 2.75rem;
+  }
+}

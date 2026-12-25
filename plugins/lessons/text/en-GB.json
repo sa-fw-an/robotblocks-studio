@@ -575,7 +575,7 @@
       "tricks1": "Adding words. The + block adds numbers, but it can also join words together: \"event\" + 5 becomes event5.",
       "tricks2": "Counting in a circle. The mod block counts and then starts over. Mod 12 only ever gives 0, 1, 2 … 11, and then goes back to 0. It works like counting beats in a bar, except the ring starts at 0 instead of 1.",
       "mission": "Ring mission",
-      "mission1": "The two actions in the workspace already belong to the drum turtles, and the loose blocks beside them are your ingredients. Your job is to wake up the conductor.",
+      "mission1": "The actions in the workspace already belong to the drum turtles, and the loose blocks beside them are your ingredients. Your job is to wake up the conductor.",
       "item1": "Snap the forever block under Mr. Turtle's start block, then put the arc block inside it so the conductor keeps walking round the ring.",
       "item2": "Add a broadcast whose name is built by the + block, so it calls event0, event1, event2 and onward.",
       "item3": "Use the mod block so the count wraps back to 0 after 11 and the conductor never runs out of turtles to call.",
@@ -601,7 +601,7 @@
         },
         "toggleTrick": {
           "title": "Flip between two drums",
-          "text": "Make an action named change: it runs each time the turtle is clicked. Inside it, set a box to a sum that can only be 0 or 1: 1 − the box, or (the box + 1) mod 2. The number flips on every click, and it chooses which of two drums the turtle answers with.",
+          "text": "The change action runs each time the turtle is clicked. Inside it, set a box to a sum that can only be 0 or 1: 1 − the box, or (the box + 1) mod 2. The number flips on every click, and it chooses which of two drums the turtle answers with.",
           "why": "Taking turns between two sounds on one player is how a drummer keeps a backbeat going without a second pair of hands."
         },
         "readBox": {
