@@ -8,6 +8,9 @@ import { remixedToSave } from '../save-text';
 import { openAndWatch, openFetched, openSaveFile, trackIfMine, withSession } from './task-parts';
 import type { TaskParts } from './task-parts';
 
+// The server names each new remix this way, in every language, until its maker names it.
+const REMIX_NAME_START = 'Remix of ';
+
 /** A project on Planet named by its repo and title, which is all opening and reporting need. */
 export type NamedProject = Pick<SharedProject, 'repoName' | 'title'>;
 
@@ -40,12 +43,13 @@ async function openRemix(
   source: NamedProject,
   remix: Remixed & { account: string },
 ) {
+  const title = `${REMIX_NAME_START}${source.title}`;
   const { problem, isReplaced } = await openAndWatch(api, () =>
-    openSaveFile(api, remixedToSave(remix.save), source.title),
+    openSaveFile(api, remixedToSave(remix.save), title),
   );
   // The copy is mine either way, so it is in My projects even when nothing opened, or it merged.
   const tracks = problem === undefined && isReplaced ? api.program.read().id : null;
-  const made = { repoName: remix.repoName, title: source.title, account: remix.account };
+  const made = { repoName: remix.repoName, title, account: remix.account };
   const credit = { repoName: source.repoName, title: source.title };
   planet.remember((memory) => addMine(memory, newMine(made, tracks, credit)));
   if (tracks !== null) planet.markSaved(api.program.read());

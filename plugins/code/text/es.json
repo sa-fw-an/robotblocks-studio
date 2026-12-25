@@ -57,7 +57,6 @@
     "failed": "Línea {line}: este bloque se paró con un problema. Está marcado en rojo.",
     "failedNoLine": "Un bloque se paró con un problema. Está marcado en rojo.",
     "nothingPlays": "Nada empieza con Tocar. Añade un bloque Empezar.",
-    "makeFirst": "El código se lee bien. Pulsa Crear bloques para convertirlo en bloques y luego Tocar los ejecuta.",
     "printed": "Línea {line}: {text}",
     "noBlock": "La línea {line} todavía no tiene bloque, así que no puede pararse ahí."
   },

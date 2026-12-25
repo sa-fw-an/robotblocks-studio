@@ -1,5 +1,6 @@
-import { defineBlock, nearestFraction } from '@rbs/plugin-api';
+import { defineBlock } from '@rbs/plugin-api';
 import musicMemory from '../memory';
+import { lengthOrFail } from '../note-value';
 
 export default defineBlock({
   name: 'pickup',
@@ -15,6 +16,6 @@ export default defineBlock({
   },
   // Notes in the first `length` whole notes come before bar 1, so beats and bars count from its end.
   run(ctx, { length }) {
-    ctx.memory(musicMemory).pickup = nearestFraction(length);
+    ctx.memory(musicMemory).pickup = lengthOrFail(ctx, length);
   },
 });
