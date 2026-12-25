@@ -1,0 +1,41 @@
+{
+  "title": "Karaokê",
+  "description": "Mostra a letra da sua música em tamanho grande e destaca cada palavra quando ela é cantada.",
+  "toolLine": "Cante a letra da sua música enquanto ela acende",
+  "start": "Cantar",
+  "stop": "Parar",
+  "resume": "Continuar",
+  "addExample": "Adicionar uma música de exemplo",
+  "full": "Tela cheia",
+  "leaveFull": "Sair da tela cheia",
+  "fullRefused": "Este navegador não consegue usar a tela inteira, então a letra preenche a página. Pressione Esc ou Sair da tela cheia para voltar.",
+  "startsIn": "Começa em {seconds}",
+  "singingIn": "O canto começa em {seconds}",
+  "allWords": "Toda a letra",
+  "wordsComing": "A letra aparece aqui enquanto é cantada.",
+  "voiceLabel": "Letra de",
+  "everyVoice": "Todos",
+  "voiceNumber": "Voz {number}",
+  "verseLabel": "Estrofe",
+  "verseTurns": "Estrofes em sequência",
+  "verseNumber": "Estrofe {number}",
+  "empty": {
+    "title": "Este projeto ainda não tem letra para cantar.",
+    "first": "Coloque um bloco “imprimir” dentro de um bloco “nota”, embaixo de “altura”.",
+    "second": "Escreva a palavra cantada nessa nota. Termine com - quando a palavra continuar na próxima nota, como so- e nho.",
+    "orExample": "Ou adicione uma música de exemplo para ver como ela é feita."
+  },
+  "status": {
+    "reading": "Lendo a letra…",
+    "ready": "Pronto para cantar.",
+    "singing": "Cantando.",
+    "paused": "Em pausa.",
+    "surprise": "Esta música é um pouco diferente a cada vez, então a letra aparece enquanto é cantada.",
+    "someVoices": "Muitas vozes cantam aqui, então aparece a letra das próximas três. Escolha uma voz para ver só a letra dela.",
+    "cut": "Esta música é muito longa. O resto da letra aparece enquanto é cantado.",
+    "noPlay": "Nada começa ao executar. Coloque primeiro as notas dentro de um bloco “iniciar”."
+  },
+  "steps": {
+    "example": "Adicionar uma música de exemplo"
+  }
+}
