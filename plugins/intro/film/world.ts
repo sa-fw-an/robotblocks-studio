@@ -131,8 +131,13 @@ function makeLights(scene: THREE.Scene): WorldLights {
 }
 
 /** Builds the whole world into `scene`: land, grass, flowers, trees, a lake, a town, mountains, clouds, sky and
-    light. It uses one seeded list of random numbers, so it is the same every time. */
-export function buildWorld(scene: THREE.Scene): World {
+    light. It uses one seeded list of random numbers, so it is the same every time. It calls `letPageAnswer` before
+    each of its slow parts. */
+export async function buildWorld(
+  scene: THREE.Scene,
+  letPageAnswer: () => Promise<void>,
+): Promise<World> {
+  await letPageAnswer();
   const random = seeded(WORLD_SEED);
   const wind = { value: 0 };
   const air = {
@@ -145,6 +150,7 @@ export function buildWorld(scene: THREE.Scene): World {
   const fog = new THREE.FogExp2(AIR.fogDusk, FOG_DENSITY);
   scene.fog = fog;
   const background = { mountains: makeMountains(), clouds: makeClouds(random), haze: makeHaze() };
+  await letPageAnswer();
   const town = makeTown(random);
   const lake = makeLake();
   scene.add(
@@ -155,7 +161,10 @@ export function buildWorld(scene: THREE.Scene): World {
     makeTerrain(),
     lake.water,
   );
-  scene.add(...makeGrass(random, wind), makeFlowers(random), ...makeTrees(random, wind));
+  await letPageAnswer();
+  scene.add(...makeGrass(random, wind));
+  await letPageAnswer();
+  scene.add(makeFlowers(random), ...makeTrees(random, wind));
   scene.add(...town.map((house) => house.house));
   const windows = town.map((house) => house.glass);
   return { air, fog, wind, lake, background, lights: makeLights(scene), windows };
