@@ -1,0 +1,67 @@
+{
+  "title": "Tocar con la canción",
+  "description": "Tu canción baja hacia un piano y tú tocas una parte, con tus teclas o con un piano MIDI.",
+  "toolLine": "Toca una parte de tu canción en un piano",
+  "play-along": {
+    "label": "tocar con la canción",
+    "help": "Haz clic para abrir la herramienta Tocar con la canción: tu canción baja hacia un piano y tú tocas una parte mientras las demás suenan contigo.",
+    "searchWords": "practicar, piano, aprender, midi, notas que caen"
+  },
+  "play": "Tocar",
+  "pause": "Pausa",
+  "goOn": "Seguir tocando",
+  "playAgain": "Tocar otra vez",
+  "stop": "Parar",
+  "startAgain": "Empezar de nuevo",
+  "part": "Mi parte",
+  "partNumber": "Parte {number}",
+  "speed": "Velocidad",
+  "speeds": {
+    "50": "Mitad",
+    "75": "Más lenta",
+    "100": "Normal"
+  },
+  "waitForMe": "Espérame",
+  "hearMyPart": "Oír mi parte bajito",
+  "midi": {
+    "connect": "Conectar MIDI",
+    "on": "Piano MIDI conectado"
+  },
+  "piano": "Piano",
+  "keysHint": "Pulsa cada tecla cuando su nota llegue a la línea. Las letras de las teclas también sirven. Vale cualquier octava.",
+  "empty": "Todavía no hay notas para tocar. Haz una canción con bloques nota y vuelve.",
+  "listSeparator": ", ",
+  "barRange": "{first} a {last}",
+  "status": {
+    "reading": "Leyendo tu canción…",
+    "empty": "Todavía no hay notas para tocar",
+    "ready": "Cuando quieras",
+    "cut": "Tu canción dura mucho, así que aquí están solo sus primeros {minutes} minutos.",
+    "blockFailed": "Un bloque tiene un problema, así que tu canción puede terminar antes. Pulsa el Reproducir principal para encontrarlo.",
+    "starting": "Preparando los sonidos…",
+    "playing": "Tocando",
+    "waiting": "Esperando {keys}",
+    "paused": "En pausa",
+    "changed": "Tu proyecto cambió. Pulsa Parar para tocar la versión nueva.",
+    "programPlays": "En pausa, porque tu proyecto está sonando",
+    "unplugged": "Se desconectó el piano MIDI",
+    "noSound": "El navegador no dio sonido. Pulsa Tocar para intentarlo otra vez.",
+    "midi": {
+      "none": "Todavía no hay ningún piano MIDI. Conecta uno y funcionará.",
+      "refused": "El navegador no permitió MIDI. Las otras teclas siguen funcionando."
+    }
+  },
+  "summary": {
+    "all": "¡Tocaste todas las notas!",
+    "played": "Tocaste {played} de {count} notas",
+    "listened": "Escuchaste la canción",
+    "tried": "Hiciste un primer intento",
+    "tryKeys": "Activa Espérame y la canción esperará hasta que encuentres cada tecla.",
+    "onBeat": "Justo a tiempo: {count}",
+    "early": "Muchas notas llegaron un poco pronto. Escucha el pulso.",
+    "late": "Muchas notas llegaron un poco tarde. Mira ya la nota siguiente.",
+    "again": "Compases para tocar otra vez: {bars}"
+  },
+  "practiseBars": "Tocar solo esos compases",
+  "playWhole": "Tocar toda la canción"
+}

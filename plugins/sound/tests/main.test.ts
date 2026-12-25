@@ -2,7 +2,12 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import plugin from '../main';
 import { BUILT_IN_INSTRUMENTS } from '../instruments';
-import type { SoundMicService, SoundMixService, SoundNamesService } from '../services';
+import type {
+  SoundMicService,
+  SoundMixService,
+  SoundNamesService,
+  SoundService,
+} from '../services';
 import { findSoundStatus, showWhileLoading } from '../sound-status';
 import { makeFakeApi, makeFakeOutput } from './fakes';
 
@@ -20,6 +25,7 @@ function startedApi(slotValues: PlainValue[] = []) {
 beforeEach(() => {
   fake.events.length = 0;
   fake.setUnlocked(false);
+  fake.clock.now = 0;
   vi.stubGlobal('window', new EventTarget());
 });
 
@@ -31,6 +37,18 @@ test('the sound plugin swaps in the audio clock', () => {
 test('start adds the named instruments, like sound.piano and the simple synths', () => {
   const { sound } = startedApi();
   expect(sound().listInstruments()).toEqual(expect.arrayContaining(['sound.piano', 'sound.sine']));
+});
+
+test('a preview before the first Play sounds at once, though the run clock is still the page clock', () => {
+  const { api } = makeFakeApi({ now: 60 });
+  fake.clock.now = 2;
+  void plugin.start?.(api);
+
+  api.services
+    .get<SoundService>('sound')
+    .playNow({ channel: 'tool', instrument: 'sound.sine', hz: 440, length: 1, volume: 50 });
+
+  expect(fake.events).toContainEqual(expect.objectContaining({ kind: 'start', at: 2 }));
 });
 
 test('every instrument is loaded before its first note', async () => {
