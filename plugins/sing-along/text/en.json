@@ -1,0 +1,44 @@
+{
+  "title": "Sing-along",
+  "description": "Shows the words of your song in large letters and lights each one as it is sung.",
+  "toolLine": "Sing the words of your song as they light up",
+  "start": "Sing along",
+  "stop": "Stop",
+  "resume": "Resume",
+  "addExample": "Add an example song",
+  "full": "Full screen",
+  "leaveFull": "Leave full screen",
+  "fullRefused": "This browser can't use the whole screen, so the words fill the page. Press Escape or Leave full screen to go back.",
+  "startsIn": "Starts in {seconds}",
+  "singingIn": "Singing starts in {seconds}",
+  "allWords": "All the words",
+  "wordsComing": "The words show here as they are sung.",
+  "voiceLabel": "Whose words",
+  "everyVoice": "Everyone",
+  "voiceNumber": "Voice {number}",
+  "verseLabel": "Verse",
+  "verseTurns": "Verses in turn",
+  "verseNumber": "Verse {number}",
+  "empty": {
+    "title": "This project has no words to sing yet.",
+    "first": "Put a print block inside a note block, under its pitch.",
+    "second": "Type the word sung on that note. End it with - when the word goes on in the next note, like sun- and ny.",
+    "orExample": "Or add an example song to see how it is made."
+  },
+  "status": {
+    "reading": "Reading the words…",
+    "ready": "Ready to sing.",
+    "singing": "Singing.",
+    "paused": "Paused.",
+    "surprise": "This song is a little different each time, so its words show as they are sung.",
+    "someVoices": "Many voices sing here, so the words of the next three show. Choose a voice to see only its words.",
+    "cut": "This song goes on for very long. Its later words show as they are sung.",
+    "noPlay": "Nothing starts on Play. Put the notes inside a start block first."
+  },
+  "example": {
+    "words": "Sing with me, sing with me, clap your hands and count to three. Day is new, sky is blue, hap- py songs for me and you."
+  },
+  "steps": {
+    "example": "Add an example song"
+  }
+}
