@@ -320,6 +320,7 @@
   .planet-button,
   .planet-chips button,
   .planet-search input,
+  .planet-row-moves .rbs-dropdown,
   .planet-field :is(input, textarea) {
     min-height: var(--rbs-touch);
   }

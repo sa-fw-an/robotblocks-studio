@@ -132,13 +132,14 @@ function PageHeader({ planet, screen, ask, titleId, query, search }: HeaderProps
       />
       <button
         type="button"
-        className="planet-button"
+        className="planet-button planet-page-back"
+        data-tip={find('page.back')}
         onClick={() => {
           planet.state.show('nothing');
         }}
       >
         <Icon name="previous" />
-        {find('page.back')}
+        <span>{find('page.back')}</span>
       </button>
     </header>
   );
