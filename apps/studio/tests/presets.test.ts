@@ -94,6 +94,7 @@ test('Music, the preset for most people, has the core tools and the simple expor
   // Everything it needs is listed too, so a preset saved from it is whole.
   expect(withNeeds(music.plugins).toSorted()).toEqual(music.plugins.toSorted());
   expect([...base.kernel.registry.tools.keys()].toSorted()).toEqual([
+    'hum.tune',
     'lessons.lessons',
     'mixer.mixer',
     'music-keyboard.keys',

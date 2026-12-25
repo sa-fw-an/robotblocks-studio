@@ -1,0 +1,21 @@
+{
+  "stop": "Joko",
+  "play": "Embopu",
+  "makeBlocks": "Ejapo bloque",
+  "updateBlocks": "Embopyahu bloque",
+  "more": "Ambue tembiapo",
+  "octaveUp": "Octava yvate gotyo",
+  "octaveDown": "Octava yvy gotyo",
+  "clear": "Emopotĩ",
+  "tempo": "Tempo (tytýi aravo’ípe)",
+  "rest": "pytu’u",
+  "split": "Mboja’o",
+  "delete": "Mbogue",
+  "steps": {
+    "makeNotes": "Ejapo nota bloque"
+  },
+  "status": {
+    "made": "Ojejapo nota bloque. Ñembojevy oipe’a jey.",
+    "updated": "Oñembopyahu bloque nota. Ñembojevy ombojevy."
+  }
+}

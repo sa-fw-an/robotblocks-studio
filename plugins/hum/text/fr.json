@@ -1,0 +1,57 @@
+{
+  "title": "Fredonne et crée des blocs",
+  "description": "Fredonne, chante ou siffle un air, et obtiens-le en blocs note.",
+  "toolLine": "Fredonne un air et garde-le en blocs",
+  "record": "Enregistrer",
+  "stop": "Arrêter",
+  "play": "Jouer",
+  "makeBlocks": "Créer les blocs",
+  "updateBlocks": "Mettre à jour les blocs",
+  "more": "Plus d'actions",
+  "fitKey": "Mettre dans la tonalité du projet",
+  "octaveUp": "Octave plus haut",
+  "octaveDown": "Octave plus bas",
+  "clear": "Effacer",
+  "tempo": "Tempo (battements par minute)",
+  "howTo": "Appuie sur Enregistrer, puis fredonne, chante ou siffle un air. En chantant « da da da », chaque note s'entend mieux.",
+  "privacy": "Ta voix reste sur cet appareil. Le son n'est ni gardé ni envoyé : seules les notes vont dans ton projet.",
+  "notes": "Notes de ton air",
+  "rest": "silence",
+  "note": "Note {number} : {pitch}, {length}",
+  "selected": "{number} sur {count} : {pitch}",
+  "lower": "Plus grave",
+  "higher": "Plus aigu",
+  "length": "Durée de la note",
+  "split": "Couper",
+  "join": "Joindre à la suivante",
+  "delete": "Supprimer",
+  "steps": {
+    "makeNotes": "Créer des blocs note"
+  },
+  "status": {
+    "ready": "Prêt à écouter.",
+    "asking": "Autorise le microphone si ton navigateur le demande.",
+    "listening": "J'écoute. Fredonne avec les lumières, ou à ta propre vitesse.",
+    "playing": "Lecture de ton air.",
+    "oneNote": "1 note.",
+    "notes": "{count} notes.",
+    "ownTempo": "Tu as fredonné à environ {tempo} battements par minute, donc le tempo est maintenant {tempo}.",
+    "made": "Blocs note créés. Annuler les retire.",
+    "updated": "Blocs de notes mis à jour. Annuler revient en arrière.",
+    "fitted": "Ton air est maintenant dans la tonalité du projet.",
+    "fits": "Ton air va déjà aussi bien que possible avec la tonalité du projet."
+  },
+  "ended": {
+    "play": "L'enregistrement s'est arrêté parce que le programme a démarré.",
+    "longest": "L'enregistrement s'est arrêté après 3 minutes, la durée la plus longue possible.",
+    "left": "L'enregistrement s'est arrêté parce que tu as quitté la page.",
+    "unplugged": "L'enregistrement s'est arrêté parce que le microphone a été coupé."
+  },
+  "problem": {
+    "refused": "Le microphone n'est pas autorisé. Autorise-le pour cette page dans ton navigateur, puis appuie encore sur Enregistrer.",
+    "missing": "Aucun microphone trouvé. Branches-en un, puis appuie encore sur Enregistrer.",
+    "busy": "Le microphone ne peut pas être utilisé maintenant. Une autre application l'utilise peut-être.",
+    "silent": "Rien n'a été entendu. Vérifie que ton microphone est allumé et rapproche-toi.",
+    "noNotes": "Aucune note claire n'a été entendue. Fredonne un peu plus fort, dans un endroit plus calme."
+  }
+}
