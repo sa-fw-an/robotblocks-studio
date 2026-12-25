@@ -93,7 +93,9 @@ function AccountButton({ planet, ask }: Pick<PageProps, 'planet' | 'ask'>): Reac
       type="button"
       className="planet-button planet-account-button"
       aria-haspopup="dialog"
-      aria-label={isSignedIn ? planet.api.text.find('account.yours') : undefined}
+      aria-label={
+        isSignedIn ? `${account.username}, ${planet.api.text.find('account.yours')}` : undefined
+      }
       onClick={() => {
         if (isSignedIn) ask({ kind: 'account' });
         else planet.state.askToSignIn(null);
