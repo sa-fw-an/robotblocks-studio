@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This page gets you from a fresh clone to your first commit.
+This page gets you from a fresh clone to your first commit.
 
 The rules every change follows are in [AGENTS.md](AGENTS.md).
 
