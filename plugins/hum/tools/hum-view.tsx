@@ -33,7 +33,7 @@ function otherActions({ api, hum }: PartProps): ToolAction[] {
   return [
     {
       ...{ name: 'play', isDisabled, act: togglePlay },
-      label: api.text.find(playback.isPlaying ? 'stopPlaying' : 'play'),
+      label: api.text.find(playback.isPlaying ? 'stop' : 'play'),
       icon: playback.isPlaying ? 'stop' : 'play',
     },
     {
