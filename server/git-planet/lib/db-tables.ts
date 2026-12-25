@@ -86,6 +86,16 @@ export const SENT_SAVES_TABLE = `
   );
 `;
 
+// Kept apart from `projects`, so a database from before gets it the next time it is opened.
+/** The projects whoever runs the server hid. `wasShown` says whether to show one again when that is taken back. */
+export const HIDDEN_PROJECTS_TABLE = `
+  CREATE TABLE IF NOT EXISTS hidden_projects (
+    repoName TEXT PRIMARY KEY,
+    wasShown INTEGER NOT NULL,
+    FOREIGN KEY (repoName) REFERENCES projects(repoName) ON DELETE CASCADE
+  );
+`;
+
 // The search index reads its words from `projects`; the three triggers keep it in step with each change.
 /** The full-text search index over the projects' names, descriptions and makers (SQLite's FTS5). */
 export const SEARCH_INDEX = `

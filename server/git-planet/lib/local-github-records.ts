@@ -97,6 +97,14 @@ export function clearIssues(repo: string): void {
   writeList(issuesFile(repo), []);
 }
 
+/** Forgets the issues about one project, up to the number given: a later one may not have been read yet. */
+export function clearIssuesAbout(repo: string, about: string, upTo: number): void {
+  // Kept only by createIssue below, so each one has this shape.
+  const list = readList(issuesFile(repo)) as Issue[];
+  const kept = list.filter((issue) => (issue.about ?? '') !== about || issue.number > upTo);
+  writeList(issuesFile(repo), kept);
+}
+
 const hasRepo = (repo: string) => isSafeName(repo) && existsSync(repoFolder(repo));
 
 // The oldest report that can go: its project is gone, or the same caller reported the same project again later.
