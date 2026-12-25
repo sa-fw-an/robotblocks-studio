@@ -73,6 +73,7 @@ test('the summary counts what was played and names the bars to play again, joine
     noteCount: 5,
     hasPresses: true,
     playedCount: 2,
+    isWhole: false,
     onBeatCount: 2,
     leaning: undefined,
     barsAgain: [
@@ -110,4 +111,9 @@ test('the steady clock evens out small steps of the sound clock but follows a ju
   clock.update(130, 0.03);
 
   expect(clock.heardAt(130)).toBeCloseTo(0.03);
+});
+
+test('a go counts as whole only when every note of the song came by', () => {
+  expect(summarizeGo(songOfBars(3), [PLAYED, PLAYED, PLAYED]).isWhole).toBe(true);
+  expect(summarizeGo(songOfBars(3), [PLAYED, PLAYED, undefined]).isWhole).toBe(false);
 });

@@ -9,7 +9,7 @@
   },
   "play": "Jouer",
   "pause": "Pause",
-  "goOn": "Continuer à jouer",
+  "goOn": "Reprendre",
   "playAgain": "Rejouer",
   "stop": "Arrêter",
   "startAgain": "Recommencer",
@@ -25,7 +25,7 @@
   "hearMyPart": "Entendre ma partie doucement",
   "midi": {
     "connect": "Connecter le MIDI",
-    "on": "Piano MIDI connecté"
+    "on": "MIDI connecté"
   },
   "piano": "Piano",
   "keysHint": "Appuie sur chaque touche quand sa note atteint la ligne. Les lettres sur les touches marchent aussi. Toutes les octaves conviennent.",

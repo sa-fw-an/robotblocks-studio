@@ -9,7 +9,7 @@
   },
   "play": "재생",
   "pause": "일시 정지",
-  "goOn": "이어서 연주",
+  "goOn": "계속하기",
   "playAgain": "다시 연주",
   "stop": "정지",
   "startAgain": "처음부터",
@@ -25,7 +25,7 @@
   "hearMyPart": "내 파트를 작게 듣기",
   "midi": {
     "connect": "MIDI 연결하기",
-    "on": "MIDI 피아노 연결됨"
+    "on": "MIDI 연결됨"
   },
   "piano": "피아노",
   "keysHint": "음표가 선에 닿을 때 그 건반을 누르세요. 건반에 적힌 글자로도 연주할 수 있어요. 어느 옥타브든 괜찮아요.",

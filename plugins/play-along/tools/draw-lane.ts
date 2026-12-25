@@ -78,11 +78,11 @@ function drawBars(pen: CanvasRenderingContext2D, picture: LanePicture): void {
   }
 }
 
-function drawNoteName(pen: CanvasRenderingContext2D, name: string, box: Box): void {
+function drawNoteName(pen: CanvasRenderingContext2D, name: string, box: Box, inset: number): void {
   if (box.width < SMALLEST_NAMED_WIDTH || box.height < SMALLEST_NAMED_HEIGHT) return;
   pen.textAlign = 'center';
   pen.textBaseline = 'bottom';
-  pen.fillText(name, box.x + box.width / 2, box.y + box.height - 2, box.width - 2);
+  pen.fillText(name, box.x + box.width / 2, box.y + box.height - inset, box.width - inset);
 }
 
 function drawNote(
@@ -113,7 +113,8 @@ function drawNote(
   pen.lineWidth = isAwaited ? 2 * LINE_WIDTH : 1;
   pen.stroke();
   pen.fillStyle = result === undefined ? look.noteWords : look.playedWords;
-  drawNoteName(pen, picture.nameOf(note.key), box);
+  // The thick outline of an awaited note lies half inside its box, so its name keeps clear of it.
+  drawNoteName(pen, picture.nameOf(note.key), box, isAwaited ? 2 * LINE_WIDTH : 2);
 }
 
 // Only what is in sight is drawn, so a song of thousands of notes draws as fast as a short one.

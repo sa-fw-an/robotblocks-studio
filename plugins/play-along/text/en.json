@@ -9,7 +9,7 @@
   },
   "play": "Play",
   "pause": "Pause",
-  "goOn": "Play on",
+  "goOn": "Resume",
   "playAgain": "Play again",
   "stop": "Stop",
   "startAgain": "Start again",
@@ -25,7 +25,7 @@
   "hearMyPart": "Hear my part softly",
   "midi": {
     "connect": "Connect MIDI",
-    "on": "MIDI piano connected"
+    "on": "MIDI connected"
   },
   "piano": "Piano",
   "keysHint": "Press each key as its note reaches the line. The letters on the keys work too. Any octave is fine.",

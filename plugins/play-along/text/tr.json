@@ -9,7 +9,7 @@
   },
   "play": "Çal",
   "pause": "Duraklat",
-  "goOn": "Çalmaya devam et",
+  "goOn": "Sürdür",
   "playAgain": "Tekrar çal",
   "stop": "Durdur",
   "startAgain": "Baştan başla",
@@ -25,7 +25,7 @@
   "hearMyPart": "Bölümümü hafifçe duyur",
   "midi": {
     "connect": "MIDI bağla",
-    "on": "MIDI piyano bağlı"
+    "on": "MIDI bağlandı"
   },
   "piano": "Piyano",
   "keysHint": "Notası çizgiye gelince her tuşa bas. Tuşların üzerindeki harfler de çalışır. Her oktav olur.",

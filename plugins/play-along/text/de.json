@@ -9,7 +9,7 @@
   },
   "play": "Spielen",
   "pause": "Pause",
-  "goOn": "Weiterspielen",
+  "goOn": "Weiter",
   "playAgain": "Noch einmal spielen",
   "stop": "Anhalten",
   "startAgain": "Von vorn",
@@ -25,7 +25,7 @@
   "hearMyPart": "Meine Stimme leise hören",
   "midi": {
     "connect": "MIDI verbinden",
-    "on": "MIDI-Klavier verbunden"
+    "on": "MIDI verbunden"
   },
   "piano": "Klavier",
   "keysHint": "Drücke jede Taste, wenn ihre Note die Linie erreicht. Die Buchstaben auf den Tasten gehen auch. Jede Oktave ist richtig.",
