@@ -16,7 +16,9 @@ up beside it. It has no blocks.
   with a dynamic `import()` only when the intro plays (`use-film.ts`), so three.js never weighs down the
   app's start. `film/start-film.ts` builds the scene, draws a frame for each moment, and gives up
   the canvas's 3D context when the view goes, which frees everything on the graphics card. Before it plays, it draws a few
-  moments out of sight, so no shader or shape is built in the middle of the film.
+  moments out of sight, so no shader or shape is built in the middle of the film. Between the slow parts of getting
+  ready it lets the page answer, so Skip works on a slow computer too, and leaving ends the rest. A film not ready
+  after 15 seconds gives way to the still title.
 - **The camera** (`film/camera-path.ts`) glides on smooth curves through its keys, never swinging past a
   key into the grass. While the turtle draws, it follows the turtle's average place over a short stretch, so
   it does not jerk at the drawing's corners, and on a wide screen it keeps the block stack in view beside the

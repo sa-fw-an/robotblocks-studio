@@ -16,6 +16,11 @@
   height: 100%;
 }
 
+/* The film draws a few moments to get ready; they show only once it plays. */
+.intro-film:not([data-playing]) .intro-world {
+  visibility: hidden;
+}
+
 .intro-bar {
   position: absolute;
   inset-inline: 0;
