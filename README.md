@@ -13,7 +13,7 @@ Try it at <https://rbs.safwansayeed.in>. Nothing to install, and no account.
 ## What is in the app
 
 - **A quick start:** pick Starter, Music, Art or Studio, and its blocks and tools show first. There are 180 example projects, ten guided lessons, a tour, and a Guide in Help.
-- **Tools that make blocks for you:** Phrase maker, Rhythm maker, Music keyboard, Chord builder and more.
+- **Tools that make blocks for you:** Phrase maker, Rhythm maker, Music keyboard, Hum to blocks, Chord builder and more.
 - **Tools that show what a program does:** Live score draws it as sheet music while it plays. Code shows the blocks as JavaScript, which you can edit and turn back into blocks.
 - **Files:** open MIDI, ABC and MusicXML music. Save sound (WAV), video (MP4), pictures (PNG, SVG), sheet music (ABC, LilyPond, MusicXML), MIDI, or a web page that plays the project.
 - **Your work stays with you:** projects are kept in your browser. Save points keep older copies, and a deleted project can be restored for 30 days.
