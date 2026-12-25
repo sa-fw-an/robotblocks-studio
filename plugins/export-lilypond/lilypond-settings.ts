@@ -1,8 +1,7 @@
 import type { Project, SettingDefinition, SettingsApi } from '@rbs/plugin-api';
 import type { LilypondOptions } from './lilypond-score';
 
-// User settings, so the words are kept between projects. The Settings screen can't
-// change project settings.
+// User settings, so the words are kept between projects.
 const titleSetting: Extract<SettingDefinition, { type: 'text' }> = {
   name: 'title',
   label: 'export-lilypond.settings.title.label',
