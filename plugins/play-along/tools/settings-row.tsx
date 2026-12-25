@@ -20,15 +20,19 @@ type SettingsProps = {
   midi: { state: MidiState; connect: () => Promise<void> };
 };
 
+// A part goes by its Start's name. With none it goes by its number, and with a name another part has too, by both.
+function partOptions(api: PluginApi, parts: readonly SongPart[]) {
+  return parts.map(({ stack, name }, index) => {
+    const number = api.text.find('partNumber').replace('{number}', String(index + 1));
+    const isShared = parts.some((other) => other.stack !== stack && other.name === name);
+    const fullName = isShared ? `${name} (${number})` : name;
+    return { value: stack, label: name === '' ? number : fullName };
+  });
+}
+
 function PartChoice({ api, parts, stack, choosePart }: SettingsProps): ReactNode {
   if (parts.length < 2) return null;
-  const options = parts.map((part, index) => ({
-    value: part.stack,
-    label:
-      part.name === ''
-        ? api.text.find('partNumber').replace('{number}', String(index + 1))
-        : part.name,
-  }));
+  const options = partOptions(api, parts);
   return (
     <label className="play-along-field">
       {api.text.find('part')}

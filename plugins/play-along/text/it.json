@@ -9,7 +9,7 @@
   },
   "play": "Suona",
   "pause": "Pausa",
-  "goOn": "Continua a suonare",
+  "goOn": "Riprendi",
   "playAgain": "Suona di nuovo",
   "stop": "Ferma",
   "startAgain": "Ricomincia",
@@ -25,7 +25,7 @@
   "hearMyPart": "Senti piano la mia parte",
   "midi": {
     "connect": "Collega MIDI",
-    "on": "Piano MIDI collegato"
+    "on": "MIDI collegato"
   },
   "piano": "Pianoforte",
   "keysHint": "Premi ogni tasto quando la sua nota arriva alla linea. Funzionano anche le lettere sui tasti. Va bene ogni ottava.",

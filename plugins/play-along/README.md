@@ -32,7 +32,7 @@ key the song doesn't ask for is never counted against anyone.
 **Wait for me.** The song stands still at each note until all its keys are pressed, and no sound past
 that note is booked before then.
 
-**Pause, Play on, a new speed.** All of them start again with one bar of clicks, from the note that was
+**Pause, Resume, a new speed.** All of them start again with one bar of clicks, from the note that was
 sounding.
 
 **The summary** (`summary.ts`) counts only notes that came by. It offers at most four ranges of bars

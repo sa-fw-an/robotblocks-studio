@@ -4,7 +4,7 @@ import { PlayAlongView } from './tools/play-along-view';
 
 // Wide enough for the choices in two rows, and tall enough to see notes coming and press the keys.
 const MIN_WIDTH = 420;
-const MIN_HEIGHT = 460;
+const MIN_HEIGHT = 520;
 
 export default definePlugin({
   blocks: [playAlongBlock],

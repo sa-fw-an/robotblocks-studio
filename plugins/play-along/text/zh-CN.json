@@ -9,7 +9,7 @@
   },
   "play": "播放",
   "pause": "暂停",
-  "goOn": "继续弹",
+  "goOn": "继续",
   "playAgain": "再弹一次",
   "stop": "停止",
   "startAgain": "重新开始",
@@ -25,7 +25,7 @@
   "hearMyPart": "轻声播放我的声部",
   "midi": {
     "connect": "连接 MIDI",
-    "on": "MIDI 钢琴已连接"
+    "on": "MIDI 已连接"
   },
   "piano": "钢琴",
   "keysHint": "音符碰到线时按下它的琴键。琴键上的字母也能弹。哪个八度都可以。",

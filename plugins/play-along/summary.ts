@@ -8,6 +8,8 @@ export type Summary = {
   // How many notes came by, and how many of them were played.
   noteCount: number;
   playedCount: number;
+  // Whether every note of the song came by, and not only those before Stop.
+  isWhole: boolean;
   // Whether any key was pressed, so somebody who only listened is told so.
   hasPresses: boolean;
   // Of the notes played, how many were right on the beat.
@@ -64,6 +66,7 @@ export function summarize({ song, results, hasPresses }: Go): Summary {
     noteCount,
     hasPresses,
     playedCount: lates.length,
+    isWhole: noteCount === song.notes.length,
     onBeatCount: lates.filter((late) => Math.abs(late) <= ON_BEAT_SECONDS).length,
     leaning: leaningOf(lates),
     // With no note played yet, the whole song is the thing to try, not some bars.

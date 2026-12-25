@@ -9,7 +9,7 @@
   },
   "play": "Tocar",
   "pause": "Pausar",
-  "goOn": "Continuar tocando",
+  "goOn": "Continuar",
   "playAgain": "Tocar de novo",
   "stop": "Parar",
   "startAgain": "Começar de novo",
@@ -25,7 +25,7 @@
   "hearMyPart": "Ouvir minha parte baixinho",
   "midi": {
     "connect": "Conectar MIDI",
-    "on": "Piano MIDI conectado"
+    "on": "MIDI conectado"
   },
   "piano": "Piano",
   "keysHint": "Aperte cada tecla quando a nota chegar à linha. As letras nas teclas também funcionam. Qualquer oitava serve.",

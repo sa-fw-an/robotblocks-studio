@@ -97,6 +97,21 @@ test('the part is asked for only when there are two', async () => {
   ]);
 });
 
+test('two parts with the same name also get their number', async () => {
+  await showPlayAlong([
+    threadStarted('s1', 'Choir'),
+    threadStarted('s2', 'Choir'),
+    notePlayed('0'),
+    notePlayed('0', { thread: 2, hz: [220] }),
+  ]);
+  fireEvent.click(screen.getByRole('button', { name: /My part/ }));
+
+  expect(screen.getAllByRole('option').map(({ textContent }) => textContent)).toEqual([
+    'Choir (Part 1)',
+    'Choir (Part 2)',
+  ]);
+});
+
 test('the choices are kept in this browser, and come back', async () => {
   const { kept } = await showPlayAlong(TUNE, { saved: { speed: 0.5, isPartHeard: false } });
   expect(button('Hear my part softly').getAttribute('aria-pressed')).toBe('false');
@@ -138,7 +153,7 @@ test('the program playing pauses the song, and Play stops a program that plays',
   await hearOfApp(shown, 'run.started');
 
   expect(status()).toBe('Paused, because your project is playing');
-  expect(button('Play on')).toBeTruthy();
+  expect(button('Resume')).toBeTruthy();
 });
 
 test('a hidden page pauses the song', async () => {
@@ -150,7 +165,7 @@ test('a hidden page pauses the song', async () => {
     document.dispatchEvent(new Event('visibilitychange'));
   });
 
-  expect(button('Play on')).toBeTruthy();
+  expect(button('Resume')).toBeTruthy();
 });
 
 test('a window put away in the tray pauses the song', async () => {
@@ -160,7 +175,7 @@ test('a window put away in the tray pauses the song', async () => {
   vi.spyOn(HTMLCanvasElement.prototype, 'checkVisibility').mockReturnValue(false);
   await hearTo(shown, 0.1);
 
-  expect(button('Play on')).toBeTruthy();
+  expect(button('Resume')).toBeTruthy();
 });
 
 test('an edit is read again once it rests, but not in the middle of a song', async () => {

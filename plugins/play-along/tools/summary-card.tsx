@@ -18,10 +18,10 @@ function barWords(api: PluginApi, ranges: readonly BarRange[]): string {
 /** The one line that says how it went: how many notes were played, or that the person tried or listened. */
 export function resultWords(
   api: PluginApi,
-  { noteCount, playedCount, hasPresses }: Summary,
+  { noteCount, playedCount, isWhole, hasPresses }: Summary,
 ): string {
   if (playedCount === 0) return api.text.find(hasPresses ? 'summary.tried' : 'summary.listened');
-  if (playedCount === noteCount) return api.text.find('summary.all');
+  if (isWhole && playedCount === noteCount) return api.text.find('summary.all');
   return api.text
     .find('summary.played')
     .replace('{played}', String(playedCount))
