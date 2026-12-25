@@ -14,6 +14,7 @@ export const LEVEL_7: Starter = {
     { top: 'b43', x: 120, y: 670 },
     { top: 'b46', x: 120, y: 750 },
     { top: 'b49', x: 120, y: 830 },
+    { top: 'b52', x: 431, y: 640 },
   ],
   blocks: {
     b2: { name: 'turtle.pen-up', next: 'b3' },
@@ -45,5 +46,6 @@ export const LEVEL_7: Starter = {
     b43: { name: 'logic.set', slots: { name: 'box1', value: 0 } },
     b46: { name: 'logic.minus', slots: { left: 1, right: 0 } },
     b49: { name: 'drums.play-drum', slots: { drum: 'ride-bell' } },
+    b52: { name: 'logic.action', slots: { name: 'change' } },
   },
 };
