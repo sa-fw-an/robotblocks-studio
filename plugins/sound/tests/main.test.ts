@@ -2,7 +2,7 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import plugin from '../main';
 import { BUILT_IN_INSTRUMENTS } from '../instruments';
-import type { SoundMicService, SoundNamesService } from '../services';
+import type { SoundMicService, SoundMixService, SoundNamesService } from '../services';
 import { findSoundStatus, showWhileLoading } from '../sound-status';
 import { makeFakeApi, makeFakeOutput } from './fakes';
 
@@ -223,4 +223,12 @@ test('sound.names gives an own instrument its picker words, and another plugin i
 
   expect(names.nameOf('sound.flute')).toBe('instruments.flute');
   expect(names.nameOf('timbre.bright')).toBe('timbre.bright');
+});
+
+test('sound.mix hands each thread its volume as a share of full', () => {
+  const { api } = startedApi();
+
+  api.services.get<SoundMixService>('sound.mix').moveThreads((thread) => thread * 10);
+
+  expect(fake.events).toContainEqual({ kind: 'mixes', ofThreads1To3: [0.1, 0.2, 0.3] });
 });
