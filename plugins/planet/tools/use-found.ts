@@ -44,8 +44,8 @@ function withAnswer(now: FoundList, answer: Answer<ListedPage>): FoundList {
   };
 }
 
-// When the server comes back, a list that failed or is an old one is asked for again.
-function useServerBack(planet: Planet, isStale: boolean, tryAgain: () => void): void {
+/** When the server comes back, a list that failed or is an old one is asked for again. */
+export function useServerBack(planet: Planet, isStale: boolean, tryAgain: () => void): void {
   useEffect(() => {
     if (!isStale) return undefined;
     let isWatching = false;

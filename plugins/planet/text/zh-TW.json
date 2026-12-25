@@ -15,7 +15,8 @@
   },
   "screens": {
     "explore": "探索",
-    "mine": "我的專案"
+    "mine": "我的專案",
+    "playlists": "我的播放清單"
   },
   "menu": {
     "explore": "探索星球",
@@ -28,7 +29,8 @@
     "notTrackedHint": "追蹤它，就能留下你存的每個時刻。",
     "tracked": "我的專案：{title}",
     "trackedHint": "你存的每個時刻都會留著。",
-    "waiting": "等待上線"
+    "waiting": "等待上線",
+    "playlists": "我的播放清單"
   },
   "find": {
     "allTags": "全部",
@@ -81,7 +83,12 @@
     "copyLink": "複製連結",
     "showQrCode": "顯示 QR 碼",
     "linkCopied": "已複製連結",
-    "linkLabel": "從這裡複製連結"
+    "linkLabel": "從這裡複製連結",
+    "addToPlaylist": "加入播放清單…",
+    "backToPlaylist": "返回播放清單",
+    "previous": "上一個",
+    "next": "下一個",
+    "step": "第 {number} 個，共 {count} 個"
   },
   "mineList": {
     "emptyTitle": "還沒有追蹤任何專案",
@@ -213,6 +220,69 @@
     "confirm": "刪除",
     "cancel": "保留"
   },
+  "playlists": {
+    "new": "新增播放清單…",
+    "loading": "正在載入你的播放清單…",
+    "loadingOne": "正在載入播放清單…",
+    "listFailed": "你的播放清單沒有載入",
+    "oneFailed": "播放清單沒有載入",
+    "emptyTitle": "還沒有播放清單",
+    "empty": "播放清單把分享的專案依你選的順序放在一起。用一個連結就能分享。",
+    "signIn": "登入後，可以把喜歡的專案做成播放清單，每個都能用一個連結分享。",
+    "count": "專案：{count}",
+    "hidden": "已隱藏",
+    "hiddenNote": "這個播放清單被檢舉後已隱藏，所以只有你能看到。",
+    "byMaker": "{maker} 的播放清單",
+    "showAll": "顯示全部 {count} 個",
+    "back": "返回",
+    "edit": "編輯…",
+    "delete": "刪除…",
+    "arrange": "變更順序",
+    "arrangeDone": "完成",
+    "noProjectsTitle": "這裡還沒有專案",
+    "noProjectsYet": "在「探索」裡打開一個專案，然後按「加入播放清單」。",
+    "noProjects": "還沒有加入專案，或者它們現在沒有分享。",
+    "goneTitle": "這個播放清單不在這裡",
+    "gone": "它已被刪除，或者連結不完整。",
+    "notShown": "現在沒有分享，所以別人在這裡看不到：{count}",
+    "removeNotShown": "移出它們",
+    "placeOf": "「{title}」的位置",
+    "moveUp": "上移「{title}」",
+    "moveDown": "下移「{title}」",
+    "remove": "把「{title}」移出播放清單",
+    "moved": "「{title}」現在是第 {place} 個，共 {count} 個。",
+    "removed": "「{title}」已移出播放清單。"
+  },
+  "playlistDialog": {
+    "newTitle": "新增播放清單",
+    "editTitle": "編輯播放清單",
+    "newConfirm": "建立播放清單",
+    "editConfirm": "儲存",
+    "intro": "有連結的人都能看到它，它也會和你的專案一起顯示在星球上。",
+    "name": "名稱",
+    "description": "說明",
+    "cancel": "取消"
+  },
+  "addDialog": {
+    "title": "加入播放清單",
+    "body": "勾選要放入「{title}」的播放清單。",
+    "new": "新增播放清單",
+    "newName": "新播放清單的名稱",
+    "make": "建立",
+    "done": "完成"
+  },
+  "deletePlaylistDialog": {
+    "title": "刪除這個播放清單？",
+    "body": "「{name}」會被永久刪除，它的連結也會失效。裡面的專案仍留在星球上。",
+    "confirm": "刪除",
+    "cancel": "保留"
+  },
+  "reportPlaylistDialog": {
+    "title": "要檢舉這個播放清單嗎？",
+    "body": "如果「{title}」的名稱或說明不友善或不安全，就檢舉它。照顧星球的人會去檢查。",
+    "confirm": "檢舉",
+    "cancel": "取消"
+  },
   "reportDialog": {
     "title": "要檢舉這個專案嗎？",
     "body": "如果「{title}」不友善或不安全，就檢舉它。照顧星球的人會去檢查。",
@@ -281,7 +351,8 @@
     "passwordChanged": "密碼已變更。",
     "accountDeleted": "你的帳號已刪除。",
     "detailsSaved": "資訊已儲存。",
-    "deleted": "已從星球刪除。"
+    "deleted": "已從星球刪除。",
+    "playlistDeleted": "播放清單已刪除。"
   },
   "problems": {
     "notShared": "這個專案沒有在星球上分享，所以只有作者能打開它。",
@@ -310,7 +381,12 @@
     "wrongCode": "使用者名稱或復原碼不正確。",
     "tooManyTries": "嘗試次數太多。請等幾分鐘再試。",
     "draftsNeedSignIn": "登入後才能把離線儲存的內容傳送到星球。",
-    "onItsWay": "它已經傳到星球，或者正在傳送，所以沒有移除。"
+    "onItsWay": "它已經傳到星球，或者正在傳送，所以沒有移除。",
+    "noPlaylist": "那個播放清單已經不在星球上了。",
+    "playlistNameTaken": "你已經有同名的播放清單了。換個名稱試試。",
+    "playlistFull": "這個播放清單已滿。請先移出一個專案。",
+    "tooManyPlaylists": "你的播放清單已達到星球為每個人保留的上限。請先刪除一個。",
+    "playlistsOff": "這個伺服器沒有播放清單。"
   },
   "link": {
     "pressPlay": "按「播放」來聽這個專案。",

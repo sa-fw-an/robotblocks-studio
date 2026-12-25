@@ -15,7 +15,8 @@
   },
   "screens": {
     "explore": "Explore",
-    "mine": "My projects"
+    "mine": "My projects",
+    "playlists": "My playlists"
   },
   "menu": {
     "explore": "Explore Planet",
@@ -28,7 +29,8 @@
     "notTrackedHint": "Track it to keep every moment you save.",
     "tracked": "My project: {title}",
     "trackedHint": "Every moment you save is kept.",
-    "waiting": "Waits to go online"
+    "waiting": "Waits to go online",
+    "playlists": "My playlists"
   },
   "find": {
     "allTags": "All",
@@ -81,7 +83,12 @@
     "copyLink": "Copy link",
     "showQrCode": "Show QR code",
     "linkCopied": "Link copied",
-    "linkLabel": "Copy the link from here"
+    "linkLabel": "Copy the link from here",
+    "addToPlaylist": "Add to playlist…",
+    "backToPlaylist": "Back to the playlist",
+    "previous": "Previous",
+    "next": "Next",
+    "step": "{number} of {count}"
   },
   "mineList": {
     "emptyTitle": "Nothing tracked yet",
@@ -215,6 +222,69 @@
     "confirm": "Delete",
     "cancel": "Keep it"
   },
+  "playlists": {
+    "new": "New playlist…",
+    "loading": "Loading your playlists…",
+    "loadingOne": "Loading the playlist…",
+    "listFailed": "Your playlists didn't load",
+    "oneFailed": "The playlist didn't load",
+    "emptyTitle": "No playlists yet",
+    "empty": "A playlist keeps shared projects together, in the order you choose. Share it with one link.",
+    "signIn": "Sign in to make playlists of the projects you like, and share each one with one link.",
+    "count": "Projects: {count}",
+    "hidden": "Hidden",
+    "hiddenNote": "This playlist was hidden after a report, so only you can see it.",
+    "byMaker": "Playlists by {maker}",
+    "showAll": "Show all {count}",
+    "back": "Back",
+    "edit": "Edit…",
+    "delete": "Delete…",
+    "arrange": "Change the order",
+    "arrangeDone": "Done",
+    "noProjectsTitle": "No projects here yet",
+    "noProjectsYet": "Open a project in Explore and press Add to playlist.",
+    "noProjects": "Its maker has not added any, or they are not shared now.",
+    "goneTitle": "This playlist isn't here",
+    "gone": "Its maker deleted it, or the link is not complete.",
+    "notShown": "Not shared now, so nobody sees them here: {count}",
+    "removeNotShown": "Take them out",
+    "placeOf": "Place of “{title}”",
+    "moveUp": "Move “{title}” up",
+    "moveDown": "Move “{title}” down",
+    "remove": "Take “{title}” out of the playlist",
+    "moved": "“{title}” is now {place} of {count}.",
+    "removed": "“{title}” is out of the playlist."
+  },
+  "playlistDialog": {
+    "newTitle": "New playlist",
+    "editTitle": "Edit the playlist",
+    "newConfirm": "Make playlist",
+    "editConfirm": "Save",
+    "intro": "Everyone with its link can see it, and it shows with your projects on Planet.",
+    "name": "Name",
+    "description": "Description",
+    "cancel": "Cancel"
+  },
+  "addDialog": {
+    "title": "Add to playlist",
+    "body": "Check each playlist “{title}” belongs in.",
+    "new": "New playlist",
+    "newName": "Name of the new playlist",
+    "make": "Make",
+    "done": "Done"
+  },
+  "deletePlaylistDialog": {
+    "title": "Delete this playlist?",
+    "body": "“{name}” goes for good, and its link stops working. The projects in it stay on Planet.",
+    "confirm": "Delete",
+    "cancel": "Keep it"
+  },
+  "reportPlaylistDialog": {
+    "title": "Report this playlist?",
+    "body": "Report “{title}” if its name or description is unkind or unsafe. Someone who looks after Planet will check it.",
+    "confirm": "Report",
+    "cancel": "Cancel"
+  },
   "reportDialog": {
     "title": "Report this project?",
     "body": "Report “{title}” if it is unkind or unsafe. Someone who looks after Planet will check it.",
@@ -283,7 +353,8 @@
     "passwordChanged": "Password changed.",
     "accountDeleted": "Your account is deleted.",
     "detailsSaved": "Details saved.",
-    "deleted": "Deleted from Planet."
+    "deleted": "Deleted from Planet.",
+    "playlistDeleted": "Playlist deleted."
   },
   "problems": {
     "notShared": "This project isn't shared on Planet, so only its maker can open it.",
@@ -312,7 +383,12 @@
     "wrongCode": "The username or the recovery code is not right.",
     "tooManyTries": "Too many tries. Wait a few minutes, then try again.",
     "draftsNeedSignIn": "Sign in to send what you saved offline to Planet.",
-    "onItsWay": "It already went to Planet, or is going there now, so it was not removed."
+    "onItsWay": "It already went to Planet, or is going there now, so it was not removed.",
+    "noPlaylist": "That playlist is not on Planet any more.",
+    "playlistNameTaken": "You already have a playlist with that name. Try another one.",
+    "playlistFull": "This playlist is full. Take a project out first.",
+    "tooManyPlaylists": "You have as many playlists as Planet keeps for one person. Delete one first.",
+    "playlistsOff": "This server has no playlists."
   },
   "link": {
     "pressPlay": "Press Play to hear this project.",

@@ -4,10 +4,13 @@ import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { TextBox } from './text-box';
 
+/** The most letters of a reason for a report: a short one. */
+export const MOST_REASON_CHARS = 300;
+
 type WordsDialogProps = {
   api: PluginApi;
   // A text key under which `title`, `body`, `confirm` and `cancel` are found, and the box's label.
-  words: 'reportDialog' | 'branchDialog';
+  words: 'reportDialog' | 'reportPlaylistDialog' | 'branchDialog';
   box: { label: string; hint?: string; mostChars: number; isNeeded: boolean };
   title: string;
   confirm: (typed: string) => void;
