@@ -74,6 +74,9 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **lesson** | One guided step of the Lessons tool's quest: a story, starter blocks, a goal that Check my work checks, and badges. | practice level, exercise |
 | **badge** | A mark a learner earns in a lesson: the lesson's own when its goal is met, or a hidden discovery. Finishing an island's lessons earns its island badge. | achievement, trophy |
 | **Explorer Journal** | The Lessons tool's book: a page for each finished lesson with the learner's memories, and their own note pages. Kept in this browser, never in the project. | diary, notebook |
+| **part** | What one stack plays in the Play along tool, for a person to play: its pitches. The other stacks' sounds go with it. | track, voice |
+| **count-in** | One bar of clicks before a song in Play along starts or goes on, so the player feels the beat. | countdown |
+| **Wait for me** | The way of playing in Play along where the song stands still at each note until its keys are pressed. | practice mode, step mode |
 
 ## Projects
 
