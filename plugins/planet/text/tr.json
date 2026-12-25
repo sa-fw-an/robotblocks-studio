@@ -79,6 +79,7 @@
     "reported": "Bildirildi",
     "remixNote": "Yeniden karıştırmak, sana ait bir kopya yapar. İlkini kimin yaptığını da söyler.",
     "copyLink": "Bağlantıyı kopyala",
+    "showQrCode": "QR kodunu göster",
     "linkCopied": "Bağlantı kopyalandı",
     "linkLabel": "Bağlantıyı buradan kopyala"
   },

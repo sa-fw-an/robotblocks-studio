@@ -4,6 +4,7 @@ import type { BaseParts, Kernel } from '@rbs/kernel';
 import type { PlainValue, PluginApi, Project } from '@rbs/plugin-api';
 import { expect, vi } from 'vitest';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
+import type { QrCodeService } from '../../qr-code/services';
 import type { SavePointsRestoreService } from '../../save-points/services';
 import type { FeatureCheck } from '../../server-check/services';
 import { findPlanet } from '../planet-state';
@@ -81,6 +82,7 @@ export function projectWithId(id: string): Project {
 type ShowOptions = {
   shown?: Shown;
   restore?: SavePointsRestoreService;
+  qrCode?: QrCodeService;
   check?: FeatureCheck;
   // How the app reads and draws a project that is not open.
   files?: Partial<BaseParts['files']>;
@@ -135,10 +137,21 @@ function fakeFiles(): BaseParts['files'] {
   };
 }
 
+type OptionalPlugin = { plugin: string; services: Record<string, object> };
+
+function optionalPlugins({ restore, qrCode }: Pick<ShowOptions, 'restore' | 'qrCode'>) {
+  const plugins: OptionalPlugin[] = [];
+  if (restore !== undefined)
+    plugins.push({ plugin: 'save-points', services: { 'save-points.restore': restore } });
+  if (qrCode !== undefined) plugins.push({ plugin: 'qr-code', services: { 'qr-code': qrCode } });
+  return plugins;
+}
+
 /** Starts Planet with project `p1` open and shows its piece view at `shown`. */
 export async function showPlanet({
   shown = 'explore',
   restore,
+  qrCode,
   check = PLANET_ON,
   files,
   isMerged = false,
@@ -154,7 +167,7 @@ export async function showPlanet({
       notify,
       announce,
     },
-    restore,
+    optionalPlugins({ restore, qrCode }),
   );
   app.tellReplaced = (id) => {
     kernel.messages.send('app.projectReplaced', { id });

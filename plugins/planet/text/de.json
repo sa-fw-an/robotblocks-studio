@@ -79,6 +79,7 @@
     "reported": "Gemeldet",
     "remixNote": "Ein Remix macht eine Kopie, die dir gehört. Darin steht, wer das Original gemacht hat.",
     "copyLink": "Link kopieren",
+    "showQrCode": "QR-Code zeigen",
     "linkCopied": "Link kopiert",
     "linkLabel": "Kopiere den Link von hier"
   },
