@@ -79,6 +79,7 @@
     "reported": "已檢舉",
     "remixNote": "改編會做出一份屬於你的副本。上面會寫出最早是誰做的。",
     "copyLink": "複製連結",
+    "showQrCode": "顯示 QR 碼",
     "linkCopied": "已複製連結",
     "linkLabel": "從這裡複製連結"
   },

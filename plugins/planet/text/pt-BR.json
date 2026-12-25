@@ -79,6 +79,7 @@
     "reported": "Denunciado",
     "remixNote": "Remixar faz uma cópia que é sua. Ela mostra quem fez a primeira.",
     "copyLink": "Copiar link",
+    "showQrCode": "Mostrar código QR",
     "linkCopied": "Link copiado",
     "linkLabel": "Copie o link daqui"
   },

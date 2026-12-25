@@ -79,6 +79,7 @@
     "reported": "Reported",
     "remixNote": "Remix makes a copy that is yours. It says who made the original.",
     "copyLink": "Copy link",
+    "showQrCode": "Show QR code",
     "linkCopied": "Link copied",
     "linkLabel": "Copy the link from here"
   },

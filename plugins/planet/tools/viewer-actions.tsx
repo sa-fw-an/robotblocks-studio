@@ -5,7 +5,9 @@ import { likeProject } from '../explore-calls';
 import type { SharedProject } from '../read-projects';
 import { ActionButtons } from './action-buttons';
 import type { Action } from './action-buttons';
+import { linkToProject } from '../open-link';
 import { CopyLink } from './copy-link';
+import { QrCodeButton } from './qr-code-button';
 import type { Planet } from './use-planet';
 
 type ActionsProps = {
@@ -114,7 +116,7 @@ function downloadAction({ planet, project }: ActionsProps): Action {
   return { words: planet.api.text.find('viewer.download'), icon: 'download', act };
 }
 
-/** The viewer's buttons, one row each: Remix, Open and Like; Copy link and Download; then the quiet ones. */
+/** The viewer's buttons, one row each: Remix, Open and Like; Copy link, Show QR code and Download; then the quiet ones. */
 export function ViewerActions(props: ActionsProps): ReactNode {
   return (
     <div className="planet-viewer-actions">
@@ -127,6 +129,11 @@ export function ViewerActions(props: ActionsProps): ReactNode {
       <LikeButton planet={props.planet} project={props.project} />
       <div className="planet-action-line">
         <CopyLink planet={props.planet} repoName={props.project.repoName} />
+        <QrCodeButton
+          planet={props.planet}
+          link={linkToProject(props.project.repoName)}
+          title={props.project.title}
+        />
         <ActionButtons
           className="planet-action-row"
           label={props.project.title}

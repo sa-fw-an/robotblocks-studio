@@ -79,6 +79,7 @@
     "reported": "已举报",
     "remixNote": "改编会做一个属于你的副本。副本里会写明最初是谁做的。",
     "copyLink": "复制链接",
+    "showQrCode": "显示二维码",
     "linkCopied": "链接已复制",
     "linkLabel": "从这里复制链接"
   },
