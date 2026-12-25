@@ -150,7 +150,7 @@
     },
     "make": {
       "title": "Make music",
-      "text": "In the {phrase-maker.title} you mark squares in a grid to write a tune. In the {music-keyboard.title} you play piano keys. In the {rhythm-maker.title} you split a drum's line into a rhythm.\nWhen you like what you hear, the tool turns it into blocks."
+      "text": "In the {phrase-maker.title} you mark squares in a grid to write a tune. In the {music-keyboard.title} you play piano keys. In {hum.title} you hum the tune yourself. In the {rhythm-maker.title} you split a drum's line into a rhythm.\nWhen you like what you hear, the tool turns it into blocks."
     },
     "see": {
       "title": "See what happens",

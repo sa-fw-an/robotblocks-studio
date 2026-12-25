@@ -1,0 +1,21 @@
+{
+  "stop": "Dayandır",
+  "play": "Səsləndir",
+  "makeBlocks": "Blok yarat",
+  "updateBlocks": "Blokları yenilə",
+  "more": "Başqa əməliyyatlar",
+  "octaveUp": "Oktava yuxarı",
+  "octaveDown": "Oktava aşağı",
+  "clear": "Təmizlə",
+  "tempo": "Temp (dəqiqədə zərb sayı)",
+  "rest": "pauza",
+  "split": "Böl",
+  "delete": "Sil",
+  "steps": {
+    "makeNotes": "Nota blokları yarat"
+  },
+  "status": {
+    "made": "Nota blokları yaradıldı. Geri al onları geri qaytarır.",
+    "updated": "Nota blokları yeniləndi. Geri al əvvəlki halına qaytarır."
+  }
+}
