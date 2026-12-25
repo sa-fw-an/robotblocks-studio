@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { home, intro, openApp, openAppAtPicker } from './app-page';
+import { home, intro, openApp, openAppAtPicker, pickPreset } from './app-page';
 import { chooseFromProjectMenu } from './project-menu-page';
 import { chooseTheme, openPluginsPage } from './settings-page';
 import { workspace } from './workspace-page';
 import { paletteBlock } from './palette-page';
 import { seriousFailures } from './axe-page';
 import { openTestProject } from './stage-page';
+import { showTool } from './tool-page';
 
 const THEMES = ['Light', 'Dark', 'High contrast'];
 
@@ -16,6 +17,8 @@ async function addRepeat(page: Page): Promise<void> {
   await paletteBlock(page, 'repeat 4').click();
   await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
 }
+
+const TOOLS = ['Hum to blocks', 'Mixer', 'Play along', 'Sing-along'];
 
 /** One screen of the app, and how to open it from a fresh start. */
 type Screen = { name: string; open: (page: Page) => Promise<void> };
@@ -121,6 +124,18 @@ for (const theme of THEMES) {
       await openApp(page);
       await chooseTheme(page, theme);
       await screen.open(page);
+
+      expect(await seriousFailures(page)).toEqual([]);
+    });
+  }
+
+  for (const tool of TOOLS) {
+    test(`${DONE_WHEN} (${tool}, ${theme})`, async ({ page }) => {
+      await openApp(page);
+      await pickPreset(page, 'Music');
+      await openTestProject(page, 'do-re-mi.json');
+      await chooseTheme(page, theme);
+      await showTool(page, tool);
 
       expect(await seriousFailures(page)).toEqual([]);
     });
