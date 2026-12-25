@@ -575,7 +575,7 @@
       "tricks1": "Wörter zusammenzählen. Der +-Block zählt Zahlen zusammen, aber er kann auch Wörter verbinden: „event“ + 5 wird zu event5.",
       "tricks2": "Im Kreis zählen. Der mod-Block zählt und fängt dann von vorn an. Mod 12 gibt immer nur 0, 1, 2 … 11 und geht dann zurück zu 0. Das ist wie Schläge in einem Takt zählen, nur dass der Ring bei 0 statt bei 1 anfängt.",
       "mission": "Ring-Auftrag",
-      "mission1": "Die beiden Aktionen im Arbeitsbereich gehören schon den Trommelschildkröten, und die losen Blöcke daneben sind deine Zutaten. Deine Aufgabe ist es, den Dirigenten aufzuwecken.",
+      "mission1": "Die Aktionen im Arbeitsbereich gehören schon den Trommelschildkröten, und die losen Blöcke daneben sind deine Zutaten. Deine Aufgabe ist es, den Dirigenten aufzuwecken.",
       "item1": "Steck den wiederhole fortlaufend-Block unter Mr. Turtles Starten-Block und leg dann den Kreisbogen-Block hinein, damit der Dirigent immer weiter um den Ring läuft.",
       "item2": "Füge einen übertrage-Block hinzu, dessen Name mit dem +-Block gebaut wird, damit er event0, event1, event2 und so weiter ruft.",
       "item3": "Benutze den mod-Block, damit die Zählung nach 11 wieder auf 0 springt und dem Dirigenten nie die Schildkröten zum Rufen ausgehen.",

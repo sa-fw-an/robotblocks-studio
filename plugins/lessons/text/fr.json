@@ -575,7 +575,7 @@
       "tricks1": "Additionner des mots. Le bloc « + » additionne des nombres, mais il peut aussi coller des mots ensemble : « event » + 5 donne event5.",
       "tricks2": "Compter en rond. Le bloc « mod » compte puis recommence. Mod 12 donne seulement 0, 1, 2 … 11, puis revient à 0. C'est comme compter les temps dans une mesure, sauf que le cercle commence à 0 au lieu de 1.",
       "mission": "La mission du cercle",
-      "mission1": "Les deux actions de l'espace de travail appartiennent déjà aux tortues à tambour, et les blocs qui traînent à côté sont tes ingrédients. Ton travail, c'est de réveiller le chef d'orchestre.",
+      "mission1": "Les actions de l'espace de travail appartiennent déjà aux tortues à tambour, et les blocs qui traînent à côté sont tes ingrédients. Ton travail, c'est de réveiller le chef d'orchestre.",
       "item1": "Accroche le bloc « toujours » sous le bloc « commencer » de M. Tortue, puis mets le bloc « arc » dedans, pour que le chef d'orchestre continue de marcher autour du cercle.",
       "item2": "Ajoute un « diffuser » dont le nom est construit avec le bloc « + », pour qu'il appelle event0, event1, event2 et ainsi de suite.",
       "item3": "Utilise le bloc « mod » pour que le compte revienne à 0 après 11 : le chef d'orchestre aura toujours des tortues à appeler.",
