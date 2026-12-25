@@ -95,6 +95,7 @@ test('Music, the preset for most people, has the core tools and the simple expor
   expect(withNeeds(music.plugins).toSorted()).toEqual(music.plugins.toSorted());
   expect([...base.kernel.registry.tools.keys()].toSorted()).toEqual([
     'lessons.lessons',
+    'mixer.mixer',
     'music-keyboard.keys',
     'phrase-maker.grid',
     'rhythm-maker.ruler',

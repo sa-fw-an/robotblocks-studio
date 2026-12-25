@@ -1,0 +1,23 @@
+{
+  "title": "Mixer",
+  "description": "Scegli il volume di ogni pila, rendila muta o ascoltala da sola.",
+  "toolLine": "Bilancia il volume di ogni pila",
+  "play": "Suona",
+  "stop": "Ferma",
+  "song": "Tutto il brano",
+  "stacks": "Pile che suonano",
+  "turtle": "tartaruga {number}",
+  "volumeOf": "Volume di {name}",
+  "mute": "Muto",
+  "muteOf": "Muto: {name}",
+  "solo": "Solo",
+  "soloOf": "Solo: {name}",
+  "showBlocks": "{name}: mostra i suoi blocchi",
+  "noStacks": "Metti una nota in un blocco inizio e qui apparirà il suo volume.",
+  "status": {
+    "none": "Ancora niente fa un suono.",
+    "all": "Trascina un cursore per cambiare il mix. Le pile che disegnano soltanto non ci sono.",
+    "muted": "Senti {heard} pile su {count}. Le altre sono mute.",
+    "solo": "Solo è attivo: senti {heard} pile su {count}."
+  }
+}

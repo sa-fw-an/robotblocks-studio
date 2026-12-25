@@ -1,0 +1,9 @@
+{
+  "play": "Embopu",
+  "stop": "Joko",
+  "turtle": "karumbe {number}",
+  "mute": "Mbokirirĩ",
+  "muteOf": "Mbokirirĩ: {name}",
+  "solo": "Ha’eño",
+  "soloOf": "Ha’eño: {name}"
+}
