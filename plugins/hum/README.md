@@ -22,6 +22,7 @@ The Hum to blocks tool: hum, sing or whistle a tune, fix the notes the tool hear
   project's key, in one edit step. A `music.set-tempo` comes first only when the tune's tempo is not the
   project's. While those blocks are still there, the button is **Update blocks**.
 - The tune is kept in the project (`tune/saved-tune.ts`), so it comes back when the tool opens again.
+  In a live room everyone shares it, and a change someone else makes to it throws away a recording that is running.
 
 ## How it hears notes
 
