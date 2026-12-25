@@ -23,24 +23,27 @@ function recordAction({ api, hum }: PartProps): ToolAction {
   return { name: 'record', label: api.text.find('record'), icon: 'record', act: hum.record };
 }
 
-function otherActions({ api, hum }: PartProps): ToolAction[] {
-  const { playback, recording, tune } = hum;
-  const isDisabled = tune.notes.length === 0 || recording.state !== 'off';
-  const togglePlay = () => {
-    if (playback.isPlaying) playback.stop();
-    else playback.play(tune);
+function playAction({ api, hum }: PartProps): ToolAction {
+  const { playback, tune } = hum;
+  if (playback.isPlaying) {
+    return { name: 'play', label: api.text.find('stop'), icon: 'stop', act: playback.stop };
+  }
+  const play = () => {
+    playback.play(tune);
   };
-  return [
-    {
-      ...{ name: 'play', isDisabled, act: togglePlay },
-      label: api.text.find(playback.isPlaying ? 'stop' : 'play'),
-      icon: playback.isPlaying ? 'stop' : 'play',
-    },
-    {
-      ...{ name: 'make', isDisabled, icon: 'blocks', act: hum.makeBlocks },
-      label: api.text.find(tune.isUpdate ? 'updateBlocks' : 'makeBlocks'),
-    },
-  ];
+  return { name: 'play', label: api.text.find('play'), icon: 'play', act: play };
+}
+
+// With no tune yet, or while it listens, there is only one thing to press.
+function barActions(parts: PartProps): { main: ToolAction; others: ToolAction[] } {
+  const { api, hum } = parts;
+  const record = recordAction(parts);
+  if (hum.tune.notes.length === 0 || hum.recording.state !== 'off') {
+    return { main: record, others: [] };
+  }
+  const label = api.text.find(hum.tune.isUpdate ? 'updateBlocks' : 'makeBlocks');
+  const make: ToolAction = { name: 'make', label, icon: 'blocks', act: hum.makeBlocks };
+  return { main: playAction(parts), others: [record, make] };
 }
 
 function moreMenu({ api, hum }: PartProps): ToolMoreMenuProps {
@@ -110,7 +113,7 @@ export function HumView(props: ToolProps): ReactNode {
   const isProblem = hum.report !== undefined && 'problem' in hum.report;
   return (
     <div className="rbs-tool-recipe hum">
-      <ToolActions main={recordAction(parts)} others={otherActions(parts)} more={moreMenu(parts)} />
+      <ToolActions {...barActions(parts)} more={moreMenu(parts)} />
       <div className="rbs-tool-recipe-body hum-body">
         <TempoBox
           label={api.text.find('tempo')}

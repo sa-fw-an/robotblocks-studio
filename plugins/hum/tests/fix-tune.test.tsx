@@ -73,7 +73,7 @@ test('deleting every note brings the way to start back', async () => {
 
   expect(shownNotes()).toEqual([]);
   expect(screen.getByText(/Press Record, then hum/)).toBeTruthy();
-  expect(screen.getByRole('button', { name: 'Make blocks' })).toHaveProperty('disabled', true);
+  expect(screen.queryByRole('button', { name: 'Make blocks' })).toBeNull();
 });
 
 test('the whole tune moves an octave, into the project key, or away', async () => {
@@ -91,6 +91,17 @@ test('the whole tune moves an octave, into the project key, or away', async () =
   expect(shownNotes()[0]).toBe('C 5');
   chooseMore('Clear');
   expect(shownNotes()).toEqual([]);
+});
+
+test('Record is the main button until there is a tune, and then Play is', async () => {
+  await showHum();
+  expect(document.querySelector('.rbs-tool-main')?.textContent).toBe('Record');
+  expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
+  cleanup();
+
+  await showHum(SAVED);
+  expect(document.querySelector('.rbs-tool-main')?.textContent).toBe('Play');
+  expect(screen.getByRole('button', { name: 'Record' })).toBeTruthy();
 });
 
 test('Play plays the tune at its tempo, marks the note that sounds, and stops', async () => {

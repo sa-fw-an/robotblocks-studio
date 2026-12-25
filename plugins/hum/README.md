@@ -17,6 +17,7 @@ The Hum to blocks tool: hum, sing or whistle a tune, fix the notes the tool hear
 - Below them, **Lower**, **Higher**, the length, **Split**, **Join with next** and **Delete** fix the picked note.
 - The ⋯ menu moves the whole tune: an octave up or down, or by the smallest step into the project's key
   (`tune/fit-key.ts`). **Clear** starts again.
+- With no tune yet, **Record** is the only button. Then **Play** comes first, as in every tool, and **Record** after it.
 - **Play** plays the tune at the tempo in the box. Changing the tempo changes only the speed.
 - **Make blocks** writes a `music.note` with a `music.pitch` or a `music.rest` for each box, spelled for the
   project's key, in one edit step. A `music.set-tempo` comes first only when the tune's tempo is not the
