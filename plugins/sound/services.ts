@@ -213,6 +213,34 @@ export type MicReading = {
 /** A short recording from the microphone: its file's bytes and type, like `audio/webm`. */
 export type RecordedClip = { bytes: Uint8Array; type: string };
 
+/** What a followed voice sounds like at one moment, for a tool that turns singing into notes. */
+export type VoiceMoment = {
+  // Seconds since following began.
+  at: number;
+  // How loud: the wave's root mean square, 0 to 1.
+  level: number;
+  // The pitch, or 0 when it has none, like a breath.
+  hz: number;
+};
+
+/** Why a voice can't be followed: the user said no, there is no microphone, or something else keeps it busy. */
+export type VoiceProblem = 'refused' | 'missing' | 'busy';
+
+/** Who follows a voice: `hear` gets each new moment, 0.02 seconds apart, and `ended` tells that the microphone was unplugged or turned off. */
+export type VoiceListener = {
+  hear(moments: readonly VoiceMoment[]): void;
+  ended(): void;
+};
+
+/** A voice being followed, until `stop` lets go of the microphone; or the problem that kept it from starting. */
+export type FollowedVoice = { stop: () => void } | { problem: VoiceProblem };
+
+/** The `sound.singing` service: follows someone who sings, hums or whistles, for a tool that writes the notes down. */
+export type SoundSingingService = {
+  /** Asks for the microphone, after a click, and follows the voice until `stop`. It has a stream of its own, without the browser's noise filter, which takes a steady hum for noise. */
+  follow(listener: VoiceListener): Promise<FollowedVoice>;
+};
+
 /** The `sound.mic` service: the one microphone, shared by the mic blocks, the tuner and the Sampler. */
 export type SoundMicService = {
   /** Asks for the microphone, after a click like Play. Resolves to false if the user says no or there is none. Close it once for each open, refused or not. */
