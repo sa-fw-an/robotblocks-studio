@@ -22,7 +22,15 @@ type MovesProps = Omit<RowProps, 'show'> & { change: ChangeList };
 function makeMoves({ planet, project, change }: MovesProps) {
   const { repoName, title } = project;
   const placeIn = (now: Playlist) => now.projects.findIndex((each) => each.repoName === repoName);
+  const sayRemoved = () => {
+    planet.api.announce('playlists.removed', 'polite', { title });
+  };
   const sayPlace = (now: Playlist) => {
+    // Another tab may have taken it out meanwhile.
+    if (placeIn(now) === -1) {
+      sayRemoved();
+      return;
+    }
     const values = {
       title,
       place: String(placeIn(now) + 1),
@@ -39,12 +47,7 @@ function makeMoves({ planet, project, change }: MovesProps) {
       change((now) => moveTo(now, repoName, placeIn(now) + steps), sayPlace);
     },
     remove: () => {
-      change(
-        () => ({ kind: 'remove', repoName }),
-        () => {
-          planet.api.announce('playlists.removed', 'polite', { title });
-        },
-      );
+      change(() => ({ kind: 'remove', repoName }), sayRemoved);
     },
   };
 }
