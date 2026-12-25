@@ -90,7 +90,7 @@ test('a comment that says its reason in words is fine', () => {
   ).toBeUndefined();
 });
 
-test('a pointer to a section of the design notes is caught', () => {
+test('a pointer to a numbered section of notes is caught', () => {
   expect(findNotesReference(`// Use the raw audio time (07 ${SECTION_SIGN}3.1).`)).toContain(
     'plain words',
   );
