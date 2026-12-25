@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolAction } from '@rbs/plugin-api';
+import type { QrCodeService } from '../../qr-code/services';
 import { setHidingPeople } from '../draw-people';
 import { leaveRoom } from '../room-actions';
 import { linkToRoom } from '../room-link';
@@ -32,6 +33,16 @@ function useCopyLink(api: PluginApi, room: string): ToolAction {
     icon: isCopied ? 'check' : 'copy',
     act: () => void copy(),
   };
+}
+
+// Shows the same link as Copy link does, so whoever scans it still needs the password, or to be let in.
+function qrCodeActions(api: PluginApi, room: string): ToolAction[] {
+  const qrCode = api.services.find<QrCodeService>('qr-code');
+  if (qrCode === undefined) return [];
+  const act = () => {
+    qrCode.show({ link: linkToRoom(room), title: api.text.find('linkLabel') });
+  };
+  return [{ name: 'qrCode', label: api.text.find('showQrCode'), icon: 'qrCode', act }];
 }
 
 /** The room's link in a box, so it can be copied by hand where the browser refuses. */
@@ -78,7 +89,10 @@ export function InRoom({ state, shown }: InRoomProps): ReactNode {
     <>
       <ToolActions
         main={copy}
-        others={[{ name: 'leave', label: api.text.find('leave'), act: leave }]}
+        others={[
+          ...qrCodeActions(api, shown.room),
+          { name: 'leave', label: api.text.find('leave'), act: leave },
+        ]}
       />
       <div className="rbs-tool-recipe-body rooms-body">
         <AskerList state={state} askers={shown.askers} />

@@ -7,6 +7,7 @@ Live room: several people edit one project at the same time, each on their own c
 - **The tool** (`tools/room-view.tsx`, `tools/in-room.tsx`) asks for a name, then shows the room's link, who is here, and a button to the block each person selected or changed last. It opens from its toolbar button or the tools list. `room-state.ts` holds what it shows.
 - **Making a room** (`room-actions.ts`) sends the open project and its pictures and sounds. **Joining** opens the room's project as a new one, so nothing of yours is replaced. Edits made while a room opens go to the others too. **Leaving**, or opening another project, keeps the project as it is; its later edits stay with you.
 - **A link** ends in `?room=` and the room's code (`room-link.ts`). It turns the plugin on (`linkNames` in `plugin.ts`) and opens the tool, which asks for a name first.
+- **Show QR code** opens the same link as a picture for a phone's camera, while the `qr-code` plugin is on. Who may join stays as the host chose.
 - **Who can join** (`tools/access-choice.tsx`): anyone with the link, people with the password, or people the host lets in. The host is whoever made the room, or while they are gone the person here longest. Someone who asks waits at the room's door, one event stream (`door.ts`), until the host answers; the host hears it in a notification too, unless the tool shows it already (`tell-people.ts`). It stays until that person is answered or stops waiting. Two people of the same name get a number: "Ben (2)" (`tell-apart.ts`). The host can also change who can join and remove people (`host-actions.ts`).
 - **The pass** is a member's secret for the room. It lets them back in after a reload without the password or asking, until the host removes them. A removal also ends the passes of people who are away just then, so they join again with the link. Someone removed can still come back with the link of an open room, or with the password: the host changes who can join, or sets a new password.
 - **Where people are.** `place-sender.ts` sends your pointer and selected blocks at most every 120 ms, and only while somebody else is here and the page is visible. `api.sharing` draws the others, each in a colour of the theme (`draw-people.ts`). The server chooses the colour, so one person has the same one in everyone's app. You can hide the others; that choice stays on this computer.
@@ -23,6 +24,7 @@ The way steps are sent and put in order is adapted from ProseMirror; see [NOTICE
 ## Needs
 
 - `server-check`: to find the server and call it.
+- `qr-code` (optional): to show the room's link as a QR code.
 
 ## Services it gives
 
