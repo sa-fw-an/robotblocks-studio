@@ -151,7 +151,7 @@ test('reports about projects that are gone can be cleared together', async () =>
   await makeReported(planet, 'still-here', ['Keep this one']);
   await deleteProject('gone-soon');
   await send(planet, 'POST', '/report', { repoName: '../never-was', description: 'x' });
-  expect(await readPage(page)).toContain('2 reports are about projects');
+  expect(await readPage(page)).toContain('not on Planet any more: 2.');
 
   await press(page, 'dismiss-gone', {});
 

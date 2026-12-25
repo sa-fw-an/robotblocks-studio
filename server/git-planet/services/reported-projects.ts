@@ -89,7 +89,8 @@ export function listReported(): ReportList {
       continue;
     }
     const project = readProject(row, reports);
-    (project.isHiddenHere ? list.hidden : list.waiting).push(project);
+    if (project.isHiddenHere) list.hidden.push(project);
+    else list.waiting.push(project);
   }
   list.waiting.sort((first, second) => second.reports.length - first.reports.length);
   return list;

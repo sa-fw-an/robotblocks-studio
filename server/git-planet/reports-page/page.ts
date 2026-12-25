@@ -1,5 +1,5 @@
 import type { ReportList, ReportedProject } from '../services/reported-projects.ts';
-import { countWords, projectCard } from './project-card.ts';
+import { projectCard } from './project-card.ts';
 
 function section(title: string, projects: ReportedProject[], appAddress: string): string {
   if (projects.length === 0) return '';
@@ -12,7 +12,7 @@ function goneSection(gone: ReportList['gone']): string {
   const count = gone.reduce((sum, { reports }) => sum + reports.length, 0);
   return `<section>
     <h2>Deleted projects</h2>
-    <p>${countWords(count, 'report is', 'reports are')} about projects that are not on Planet any more.</p>
+    <p>Reports about projects that are not on Planet any more: ${String(count)}.</p>
     <form method="post" action="/dismiss-gone"><button>Clear them</button></form>
   </section>`;
 }
