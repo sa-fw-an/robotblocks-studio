@@ -84,9 +84,10 @@
 
   position: relative;
   overflow: hidden;
-  height: 0.25rem;
-  border-radius: 0.125rem;
-  background: var(--ui-border);
+  height: 0.375rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.1875rem;
+  background: var(--rbs-surface-sunken);
 }
 
 .mixer-level::after {
@@ -105,6 +106,13 @@
 .mixer-switches {
   display: flex;
   gap: 0.375rem;
+}
+
+/* A switch that is on shows a soft accent fill, so Play stays the strong one. */
+.rbs-tool-body .mixer-switches button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+  color: var(--ui-text);
+  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
 }
 
 /* A stack that is muted, or left out by a solo, steps back. */
