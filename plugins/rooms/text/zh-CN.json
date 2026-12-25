@@ -11,6 +11,7 @@
   "busy": "正在打开房间…",
   "linkLabel": "这个房间的链接",
   "copyLink": "复制链接",
+  "showQrCode": "显示二维码",
   "linkCopied": "链接已复制",
   "people": "房间里的人",
   "you": "你",

@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
+import type { QrCodeService } from '../../qr-code/services';
 import type { ServerAnswer } from '../../server-check/services';
 import { findRoomState, show } from '../room-state';
 import type { RoomShown, RoomState } from '../room-state';
@@ -16,8 +17,8 @@ afterEach(() => {
 // There is no workspace here to draw people in.
 const sharing = { ...makeBaseStandIns().sharing, showPeople: () => undefined };
 
-async function showTool(answer?: ServerAnswer) {
-  const kernel = await startRooms(answer, { sharing });
+async function showTool(answer?: ServerAnswer, qrCode?: QrCodeService) {
+  const kernel = await startRooms(answer, { sharing }, undefined, qrCode);
   const api = kernel.apiFor('rooms');
   render(<RoomView api={api} toolWindow={makeToolWindowStandIn()} />);
   return findRoomState(api);
@@ -54,8 +55,8 @@ const ANA_HOSTS: Extract<RoomShown, { kind: 'in' }> = {
   blocks: {},
 };
 
-async function showRoom(shown: RoomShown): Promise<RoomState> {
-  const state = await showTool();
+async function showRoom(shown: RoomShown, qrCode?: QrCodeService): Promise<RoomState> {
+  const state = await showTool(undefined, qrCode);
   act(() => {
     show(state, shown);
   });
@@ -69,6 +70,18 @@ test('in a room it shows the link, who is here, and the lost connection', async 
   const people = screen.getAllByRole('listitem').map((item) => item.textContent);
   expect(people).toEqual(['AnaYouHost', 'BenRemove']);
   expect(screen.getByRole('status').textContent).toMatch('connection is lost');
+});
+
+test('a QR code holds only the link of the room, and is offered only with the qr-code plugin', async () => {
+  const show = vi.fn();
+  await showRoom({ ...ANA_HOSTS, access: 'password' }, { show });
+  fireEvent.click(screen.getByRole('button', { name: 'Show QR code' }));
+  const link = new URL('./?room=room-code-1234567', location.href).href;
+  expect(show).toHaveBeenCalledWith({ link, title: 'Link to this room' });
+
+  cleanup();
+  await showRoom(ANA_HOSTS);
+  expect(screen.queryByRole('button', { name: 'Show QR code' })).toBeNull();
 });
 
 test('a room with a password can be made once the password is long enough', async () => {
