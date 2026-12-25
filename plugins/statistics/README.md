@@ -27,8 +27,8 @@ title, like one that isn't installed, shows its own name.
 Under the chart, **Ornament blocks** says how many blocks from music's Ornament palette the project
 uses, when there are some.
 
-**Skills used.** A radar chart scores the project on eleven areas: rhythm, pitch, tone, mouse,
-pen, number, flow, action, sensors, media and mice. Each block counts for its palette's area
+**Skills used.** A radar chart scores the project on eleven areas: rhythm, pitch, tone, graphics,
+pen, number, flow, action, sensors, media and ensemble. Each block counts for its palette's area
 (`rubric-scores.ts`), and an area's score is how many different kinds of block from it the project
 uses. The edge stands for at least 4 kinds. Screen readers read the scores from a table.
 

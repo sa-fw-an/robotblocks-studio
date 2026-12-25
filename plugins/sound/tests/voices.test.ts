@@ -68,7 +68,7 @@ test('voices that have faded out do not count toward the limit', async () => {
   expect(stops(events)).toEqual([]);
 });
 
-test('"Too many notes at once (16 threads playing chords): voice limit holds, no crash or crackle."', async () => {
+test('16 threads playing chords at once keep to the voice limit', async () => {
   const { sound, events } = await makeTestSound();
   for (let beat = 0; beat < 8; beat += 1) {
     for (let thread = 1; thread <= THREADS; thread += 1) {
@@ -81,7 +81,7 @@ test('"Too many notes at once (16 threads playing chords): voice limit holds, no
   expect(stops(events).every((stop) => stop.at >= 0)).toBe(true);
 });
 
-test('"Silent within about 50 ms of pressing Stop": silence fades every sound out quickly', async () => {
+test('silence fades every sound out within about 50 ms', async () => {
   const { sound, events } = await makeTestSound();
   fillEveryVoice(sound, Array<string>(VOICE_LIMIT).fill('a'));
   sound.silence();

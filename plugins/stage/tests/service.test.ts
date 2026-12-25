@@ -19,7 +19,7 @@ const SPRITE: StageSprite = {
   layer: 'actor',
 };
 
-test('"Turtle drawings are booked on the clock (not drawn now)": a line is booked at its run time', async () => {
+test('a line is booked at its run time', async () => {
   const world = await startStageWorld();
 
   world.service.draw(0.5, LINE);

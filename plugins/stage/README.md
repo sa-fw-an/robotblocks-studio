@@ -1,6 +1,6 @@
 # stage plugin
 
-The stage: the one shared picture that turtles and other plugins draw on, in time with the sound. It owns the drawing, the background, the grids and the `color` value type. It has no idea turtles exist: it only draws the lines, fills, text and sprites it is asked to.
+The stage: the one shared picture that turtles and other plugins draw on, in time with the sound. It owns the drawing, the background, the grids and the `color` value type. It only draws the lines, fills, text and sprites it is asked to.
 
 ## Blocks
 
@@ -64,7 +64,7 @@ again. The frame painted is the one due that long after (`sprite-frames.ts`):
   its frames.
 
 The stage piece decodes each GIF once and keeps the frames until another project opens. A still
-GIF, any other picture, or a GIF the stage can't read is loaded by the browser as before. A `data:`
+GIF, any other picture, or a GIF the stage can't read is loaded by the browser. A `data:`
 picture, like a camera snapshot, is let go as soon as no sprite has it, as after Play, so a camera
 shown again and again doesn't fill memory. While a sprite's new picture loads, the sprite keeps the
 last one that loaded, so it doesn't blink.

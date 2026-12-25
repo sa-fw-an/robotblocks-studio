@@ -28,7 +28,7 @@ async function startWithDrawing(settings = {}) {
   return world;
 }
 
-test('"Stop and re-run: drawing clears unless keep drawing is on": Play clears the drawing', async () => {
+test('with "keep drawing" off, Play clears the drawing', async () => {
   const world = await startWithDrawing();
 
   await world.playAgain();
