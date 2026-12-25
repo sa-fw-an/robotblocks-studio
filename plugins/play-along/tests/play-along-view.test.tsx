@@ -20,6 +20,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -137,6 +138,28 @@ test('the program playing pauses the song, and Play stops a program that plays',
   await hearOfApp(shown, 'run.started');
 
   expect(status()).toBe('Paused, because your project is playing');
+  expect(button('Play on')).toBeTruthy();
+});
+
+test('a hidden page pauses the song', async () => {
+  await showPlayAlong(TUNE);
+  await press('Play');
+
+  vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+
+  expect(button('Play on')).toBeTruthy();
+});
+
+test('a window put away in the tray pauses the song', async () => {
+  const shown = await showPlayAlong(TUNE);
+  await press('Play');
+
+  vi.spyOn(HTMLCanvasElement.prototype, 'checkVisibility').mockReturnValue(false);
+  await hearTo(shown, 0.1);
+
   expect(button('Play on')).toBeTruthy();
 });
 
