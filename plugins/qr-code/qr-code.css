@@ -57,5 +57,4 @@
   border-radius: var(--rbs-radius-control);
   background: color-mix(in srgb, var(--ui-warning) 10%, transparent);
   color: var(--ui-text);
-  font-size: var(--rbs-text-sm);
 }
