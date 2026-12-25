@@ -1239,5 +1239,9 @@
   "menu": {
     "muted": "Mute",
     "soloed": "Solo"
+  },
+  "mix": {
+    "stackVolume": "stack volume",
+    "songVolume": "song volume"
   }
 }

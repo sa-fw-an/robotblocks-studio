@@ -32,6 +32,7 @@ function makeFakeMusic(happened: string[]): MusicService {
     playWithPartials: () => notInThisFake(),
     addPartial: () => notInThisFake(),
     isSilent: () => notInThisFake(),
+    mixVolume: () => notInThisFake(),
   };
 }
 
