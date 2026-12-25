@@ -1221,7 +1221,7 @@
     "id": "block:music.current-interval",
     "kind": "block",
     "title": "current interval",
-    "text": "Block: current interval (full name music.current-interval). Palette: Intervals, in the Music plugin. The interval between the first two pitches of the last note, like P5 (perfect fifth) or m3 (minor third). ↓ means the second is lower."
+    "text": "Block: current interval (full name music.current-interval). Palette: Intervals, in the Music plugin. The interval between the first two pitches of the last note, like a perfect fifth or a minor third."
   },
   {
     "id": "block:music.current-meter",

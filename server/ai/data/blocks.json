@@ -2815,7 +2815,7 @@
     "trigger": "",
     "slots": [],
     "mouths": [],
-    "help": "The interval between the first two pitches of the last note, like P5 (perfect fifth) or m3 (minor third). ↓ means the second is lower."
+    "help": "The interval between the first two pitches of the last note, like a perfect fifth or a minor third."
   },
   {
     "name": "music.current-meter",
