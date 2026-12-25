@@ -2,7 +2,7 @@
 
 How to run the optional server so that people on the internet can use it: on a computer at home, a rented Linux server, or anywhere Docker runs. To run it only for yourself, see [server/README.md](../server/README.md) instead.
 
-Strangers will send it anything. So it runs in **containers**: closed boxes with their own files and network. `server/container/compose.yaml` makes four:
+It runs in **containers**: closed boxes with their own files and network. `server/container/compose.yaml` makes four:
 
 ```text
 your tunnel or reverse proxy → door → server → exit → the AI providers, and nowhere else
@@ -18,7 +18,7 @@ this computer, only you → reports-door → server
 
 Start with live rooms only, and add the others when that works.
 
-| Feature | What strangers can do with it |
+| Feature | What callers can do with it |
 |---|---|
 | Live rooms (`ROOMS=on`) | Use memory, up to the limits you set. Nothing is kept. |
 | Planet (`GIT_PLANET=on`) | Put words and projects where everyone sees them, until you delete them. Fill the space you give it: then nobody can share until you make room. You must look at the reports. |
@@ -42,7 +42,7 @@ docker compose ps                        # the server says (healthy)
 curl http://127.0.0.1:8790/health        # lists the features that are on
 ```
 
-If it keeps restarting, `docker compose logs server` says why in one line. It refuses to start with settings that are not safe for strangers, like no `ALLOWED_ORIGINS`, or a feature without its limits.
+If it keeps restarting, `docker compose logs server` says why in one line. It refuses to start with settings that are not safe on the internet, like no `ALLOWED_ORIGINS`, or a feature without its limits.
 
 For another port, start it with `PUBLIC_PORT=9000 docker compose up -d`.
 
