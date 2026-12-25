@@ -6,6 +6,7 @@ import { BUILT_IN_INSTRUMENTS } from './instruments';
 import type { SoundService } from './services';
 import { SoundHint } from './sound-hint';
 import { soundPitchService } from './find-pitch';
+import { browserVoiceDevices, makeSingingService } from './follow-voice';
 import { browserMicDevices, makeMicService } from './mic';
 import { makeSoundRender } from './sound-render';
 import { LOUDEST_VOLUME } from './loudness';
@@ -63,6 +64,8 @@ export default definePlugin({
     api.services.provide('sound.scope', scope);
     const mic = makeMicService(browserMicDevices, api.engine);
     api.services.provide('sound.mic', mic);
+    const singing = makeSingingService(browserVoiceDevices);
+    api.services.provide('sound.singing', singing);
     api.services.provide('sound.pitch', soundPitchService);
     api.services.provide('sound.names', makeNamesService(api));
     api.services.provide('sound.output', soundOutputService);
@@ -72,6 +75,7 @@ export default definePlugin({
       stopListening();
       scope.dispose();
       mic.dispose();
+      singing.dispose();
       void mic.stopRecording();
       output.dispose();
     };
