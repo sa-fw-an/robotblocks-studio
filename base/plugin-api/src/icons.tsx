@@ -146,7 +146,7 @@ const ICON_PATHS = {
   examples:
     'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
   export: 'M12 3v12M8 7l4-4 4 4M4 13v7h16v-7',
-  // The toolbar's Record a live video: a ring round a smaller ring, like a camera's record button.
+  // Record a live video: a ring round a smaller ring, like a camera's record button.
   record: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',
 };
 

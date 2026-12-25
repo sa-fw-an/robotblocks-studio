@@ -52,7 +52,7 @@ test("a running block's edit steps are the run's, whatever source it names", asy
   expect(applied.map((step) => step.source)).toEqual(['run']);
 });
 
-test('"can\'t remove a block that is running": the edit fails on the editing block, and nothing changes', async () => {
+test('removing a block that is running: the edit fails on the editing block, and nothing changes', async () => {
   const { applied, run } = runWith(
     makeProject(
       {

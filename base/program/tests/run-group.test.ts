@@ -15,7 +15,7 @@ function timesNow(program: ReturnType<typeof makeSmallProgram>['program']) {
   return program.read().blocks.b2?.slots?.times;
 }
 
-test('"Blocks from program-blocks change the project while running": one run\'s changes undo as one step', () => {
+test("one run's changes undo as one step", () => {
   const { program } = makeSmallProgram();
   program.apply(setTimes(4, 5, 'run'));
   program.apply(setTimes(5, 6, 'run'));

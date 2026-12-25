@@ -19,7 +19,7 @@ CI (continuous integration) is a set of checks GitHub runs on its own machines. 
 | Check | On pull requests into | What it does |
 |---|---|---|
 | Commit messages | `develop`, `main` | Checks that every commit message follows the rules. |
-| Checks | `develop`, `main` | Format, type check, lint, unit tests and build. About 5 minutes. |
+| Checks | `develop`, `main` | Format, type check, lint, unit tests and build. |
 | From develop | `main` | Fails unless the pull request comes from `develop`. |
 
 The browser tests don't run in CI. They run before each release ([testing.md](testing.md#e2e-tests)).
