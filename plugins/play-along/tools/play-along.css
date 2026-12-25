@@ -34,13 +34,6 @@
   font-size: var(--rbs-text-sm);
 }
 
-/* A choice that is on shows a soft accent fill, so Play stays the strong one. */
-.rbs-tool-body .play-along-toggle[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
-  color: var(--ui-text);
-  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
-}
-
 .play-along-summary h3 {
   margin: 0;
   font-size: var(--rbs-text-lg);

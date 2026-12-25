@@ -94,6 +94,7 @@ Every button, box and dropdown in a tool window is already compact and in the th
 | `rbs-tool-main` | the one main button, like **Save**, in the accent colour |
 | `rbs-tool-quiet` | a less used button with no edge, like **Report…** |
 | `rbs-tool-danger` | a button with no edge that deletes, in the error colour |
+| `rbs-tool-toggle` | an `aria-pressed` button that stays pressed while its part is on, like **Mute**, in a soft accent fill |
 | `rbs-tool-tabs` | a box of `aria-pressed` buttons that switch screens; the chosen one is raised |
 | `rbs-tool-field` | a `<label>` with its words above its box: `<label className="rbs-tool-field">Title <input /></label>` |
 | `rbs-tool-form` | fields side by side while they fit, with the button lined up with the boxes |

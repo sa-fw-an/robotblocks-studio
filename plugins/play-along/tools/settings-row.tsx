@@ -48,7 +48,7 @@ type ToggleProps = { words: string; isOn: boolean; press: () => void };
 
 function Toggle({ words, isOn, press }: ToggleProps): ReactNode {
   return (
-    <button type="button" className="play-along-toggle" aria-pressed={isOn} onClick={press}>
+    <button type="button" className="rbs-tool-toggle" aria-pressed={isOn} onClick={press}>
       {words}
     </button>
   );
