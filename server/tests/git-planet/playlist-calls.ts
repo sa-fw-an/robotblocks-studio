@@ -10,7 +10,7 @@ import { sendAs } from './planet-server.ts';
 
 /** Starts the server with Planet and its playlists, on a free port, and gives back where Planet's routes start. */
 export async function startWithPlaylists(): Promise<string> {
-  // Each test's callers are strangers behind a proxy, so the hourly limits can tell them apart.
+  // Each test's callers come through a proxy, so the hourly limits can tell them apart.
   const config = readConfig({ GIT_PLANET: 'on', TRUST_PROXY: 'yes' });
   const server = makeServer(config, [planetPlaylists, planet]);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
