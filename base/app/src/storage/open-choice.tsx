@@ -97,7 +97,7 @@ export async function openProjectFile(
 
 type OpenChoiceQuestionProps = { question: OpenQuestion; findText: FindText };
 
-/** Replace, Merge or Cancel, for the project about to open. Replace is the main answer, as opening was before. */
+/** Replace, Merge or Cancel, for the project about to open. Replace is the main answer. */
 export function OpenChoiceQuestion({ question, findText }: OpenChoiceQuestionProps): ReactNode {
   const title = question.title === '' ? findText('window.untitled') : question.title;
   return (

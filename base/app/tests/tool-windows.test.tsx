@@ -103,7 +103,7 @@ async function showWithTools() {
   return { ...shown, open };
 }
 
-test('"Tool windows: open": a tool opens as a dialog that takes focus, with its api and its window', async () => {
+test('a tool opens as a dialog that takes focus, with its api and its window', async () => {
   const shown = await showWithTools();
 
   shown.open('sea.net', 'b7');
@@ -114,7 +114,7 @@ test('"Tool windows: open": a tool opens as a dialog that takes focus, with its 
   expect(within(dialog).getByText('has api')).toBeTruthy();
 });
 
-test('"Turning off a tool plugin removes it cleanly": a window whose tool is gone closes', async () => {
+test('a window whose tool is gone closes', async () => {
   const shown = await showWithTools();
 
   shown.open('sea.gone');
@@ -123,7 +123,7 @@ test('"Turning off a tool plugin removes it cleanly": a window whose tool is gon
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
-test('"close": Escape closes the focused tool window and gives focus back to what opened it', async () => {
+test('Escape closes the focused tool window and gives focus back to what opened it', async () => {
   const shown = await showWithTools();
   const opener = screen.getByRole('button', { name: 'Settings' });
   opener.focus();
@@ -152,7 +152,7 @@ test('closing a tool with unsaved work asks first; No keeps it open, Yes closes 
   expect(screen.queryByRole('dialog', { name: 'Net' })).toBeNull();
 });
 
-test('"several at once": two tools are open together, and the one clicked last is on top', async () => {
+test('two tools are open together, and the one clicked last is on top', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
   shown.open('sea.crab');
@@ -176,7 +176,7 @@ test('a window brought to the front stays where it is, so a finger on its close 
   expect({ top: net.style.top, start: net.style.insetInlineStart }).toEqual(before);
 });
 
-test('"crash contained": a tool that throws says so, with Reopen, Close and Copy error details, and the window keeps working', async () => {
+test('a tool that throws says so, with Reopen, Close and Copy error details, and the window keeps working', async () => {
   const shown = await showWithTools();
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
@@ -189,7 +189,7 @@ test('"crash contained": a tool that throws says so, with Reopen, Close and Copy
   expect(screen.getByRole('button', { name: 'Undo' })).toBeTruthy();
 });
 
-test('"dock": docking moves the window beside the side panels, and the choice is remembered', async () => {
+test('docking moves the window beside the side panels, and the choice is remembered', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
   expect(screen.getByRole('dialog', { name: 'Net' }).dataset.mode).toBe('floating');
@@ -243,7 +243,7 @@ test("the header shows the tool's coloured tile, its title and its one line", as
   expect(header?.querySelector('.rbs-tool-line')?.textContent).toBe('Tide');
 });
 
-test('"maximize": maximize fills the workspace, and Ctrl+Shift+M brings it back', async () => {
+test('maximize fills the workspace, and Ctrl+Shift+M brings it back', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
   const dialog = screen.getByRole('dialog', { name: 'Net' });
@@ -269,7 +269,7 @@ test('a window opens as tall as its tool needs, from its smallest height up to t
   ]);
 });
 
-test('"positions remembered": Alt and arrow keys move the window, and its place is stored for this layout', async () => {
+test('Alt and arrow keys move the window, and its place is stored for this layout', async () => {
   const shown = await showWithTools();
   shown.open('sea.net');
   const dialog = screen.getByRole('dialog', { name: 'Net' });
@@ -287,7 +287,7 @@ test('"positions remembered": Alt and arrow keys move the window, and its place 
   });
 });
 
-test('"sheets on phone": on a phone a tool is a full-screen sheet, and only the top one shows', async () => {
+test('on a phone a tool is a full-screen sheet, and only the top one shows', async () => {
   fakePhoneScreen();
   const shown = await showWithTools();
   shown.open('sea.net');

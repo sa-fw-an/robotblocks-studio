@@ -18,7 +18,7 @@ export type Preset = {
   settings: Record<string, PlainObject>;
 };
 
-/** The user's own changes, kept on top of the preset, so a better shipped preset still reaches them. */
+/** The user's own changes, kept on top of the preset, so a changed preset still reaches them. */
 export type PresetChanges = { pluginsOn: string[]; pluginsOff: string[] };
 
 function textList(value: PlainValue | undefined): string[] {

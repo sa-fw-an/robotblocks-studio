@@ -38,7 +38,7 @@ body {
   display: contents;
 }
 
-/* Selected text takes a soft accent tint, not the browser's loud blue. */
+/* Selected text takes a soft accent tint. */
 .rbs-window ::selection {
   background: color-mix(in srgb, var(--ui-accent) 24%, transparent);
 }

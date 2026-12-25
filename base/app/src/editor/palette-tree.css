@@ -23,8 +23,8 @@
 
 /* Rows that appear unfold downwards as they fade in, with no bounce. Only what a row holds is
    revealed: the row itself takes its full height and catches presses at once, so nothing moves or
-   slips under the next tap. An opened palette jumps to the top at once too: a smooth scroll kept
-   rows moving, and never settled in Firefox. */
+   slips under the next tap. An opened palette jumps to the top at once too: a smooth scroll keeps
+   rows moving, and never settles in Firefox. */
 @media (prefers-reduced-motion: no-preference) {
   .rbs-palette-tree [role='treeitem'] > * {
     animation: rbs-unfold var(--rbs-motion-normal) var(--rbs-ease-out);
