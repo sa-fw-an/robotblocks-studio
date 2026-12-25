@@ -61,6 +61,7 @@ const ICON_PATHS = {
   stairs: 'M4 20h4v-4h4v-4h4V8h4V4',
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
   // One each for the tools that would otherwise share a picture.
+  hum: 'M8 3a2.5 2.5 0 0 0-2.5 2.5v6a2.5 2.5 0 0 0 5 0v-6A2.5 2.5 0 0 0 8 3zM2.5 11a5.5 5.5 0 0 0 11 0M8 16.5V21M16 8c1.2-3.5 2.4-3.5 3.6 0s1.2 3.5 2.4 0',
   chord:
     'M15 19V3M12 6a3 2 0 1 0 0 4 3 2 0 0 0 0-4zM12 11.5a3 2 0 1 0 0 4 3 2 0 0 0 0-4zM12 17a3 2 0 1 0 0 4 3 2 0 0 0 0-4z',
   rolledChord:
