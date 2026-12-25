@@ -157,6 +157,20 @@ export type SoundService = {
   silence(): void;
 };
 
+/** The `sound.clock` service: sounds booked ahead outside any run, for a tool that keeps time with a person playing. Every time is in seconds on the sound clock. */
+export type SoundClockService = {
+  /** Turns sound on, after a click. Resolves to false when the browser gives no sound. */
+  turnOn(): Promise<boolean>;
+  /** The time a sound booked now gets. */
+  now(): number;
+  /** How long after its booked time a sound is heard, so what is heard now was booked for `now() - outputDelay()`. */
+  outputDelay(): number;
+  /** Books these sounds to start together at this time, or at once when it is past. Load their instruments first. */
+  book(sounds: Omit<PreviewStep, 'seconds'>, at: number): void;
+  /** Cancels what is booked on these channels and hasn't started. A sound already started plays on. */
+  cancelBooked(channels: readonly string[]): void;
+};
+
 /** The `sound.names` service: the words for each instrument, for the Live score's instrument names. */
 export type SoundNamesService = {
   /** An instrument's name in the language shown, by its full name: `sound.flute` gives "flute". Another plugin's instrument comes back by its full name. */
