@@ -15,7 +15,7 @@ import type { SharedState } from './shared-steps';
 import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
 
-const HISTORY_LIMIT = 200; // not final
+const HISTORY_LIMIT = 200;
 // One run's edits share one undo step with this label, "Changes made while running".
 const RUN_GROUP_LABEL = 'program.changesWhileRunning';
 
