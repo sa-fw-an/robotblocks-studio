@@ -46,13 +46,18 @@ export type ProgramOf = (instrument: string) => number;
 /** How each drum and instrument is written in General MIDI, from the score service. */
 type GeneralMidi = { drumKeyOf: DrumKeyOf; programOf: ProgramOf };
 
+// A MIDI file has no mixer, so a stack turned down in the Mixer is written with softer notes.
+function mixedVolume({ volume, mixVolume = LOUDEST_VOLUME }: HitBooking | NoteBooking): number {
+  return (volume * mixVolume) / LOUDEST_VOLUME;
+}
+
 function hitSound(hit: HitBooking, drumKeyOf: DrumKeyOf): MidiSound {
   const key = drumKeyOf(hit.instrument);
-  return { key, bend: NO_BEND, at: hit.at, length: hit.length, volume: hit.volume };
+  return { key, bend: NO_BEND, at: hit.at, length: hit.length, volume: mixedVolume(hit) };
 }
 
 function noteSound(note: NoteBooking): MidiSound {
-  return { ...keyAndBend(note.hz), at: note.at, length: note.length, volume: note.volume };
+  return { ...keyAndBend(note.hz), at: note.at, length: note.length, volume: mixedVolume(note) };
 }
 
 type Tracks = Map<string, SoundTrack>;
