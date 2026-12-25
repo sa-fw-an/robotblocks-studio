@@ -6,10 +6,10 @@ import type { TestBlock } from './music-rhythm-project';
 
 const HUGE = 1e308;
 
-// A note before and after, since a silly length often only stops the block after it.
-async function errorsAround(silly: TestBlock) {
+// A note before and after, since a bad length often only stops the block after it.
+async function errorsAround(tested: TestBlock) {
   const { errors } = await runMusicText(
-    projectText([[noteOf('1/4'), silly, noteOf('1/4'), noteOf('1/4')]]),
+    projectText([[noteOf('1/4'), tested, noteOf('1/4'), noteOf('1/4')]]),
   );
   return errors.map((error) => error.data);
 }
@@ -30,8 +30,8 @@ const HUGE_LENGTHS: [string, TestBlock][] = [
   ],
 ];
 
-test.each(HUGE_LENGTHS)('a huge length in %s says it is too big', async (_name, silly) => {
-  expect(await errorsAround(silly)).toMatchObject([{ code: 'tooBig', params: { value: HUGE } }]);
+test.each(HUGE_LENGTHS)('a huge length in %s says it is too big', async (_name, tested) => {
+  expect(await errorsAround(tested)).toMatchObject([{ code: 'tooBig', params: { value: HUGE } }]);
 });
 
 test.each([

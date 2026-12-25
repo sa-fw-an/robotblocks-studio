@@ -34,4 +34,3 @@ These add to the rules in the root [AGENTS.md](../AGENTS.md). How-to pages: [han
 
 - Keep `tests/loads.test.ts` passing: the plugin starts with only its needs and leaves nothing behind.
 - Test a block by running a small project in the real app (`apps/studio/tests/`). See [testing.md](../handbook/testing.md).
-- Lane agents write e2e tests but don't run them. The maintainer runs e2e.

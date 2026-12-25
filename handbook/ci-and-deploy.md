@@ -22,7 +22,7 @@ CI (continuous integration) is a set of checks GitHub runs on its own machines. 
 | Checks | `develop`, `main` | Format, type check, lint, unit tests and build. About 5 minutes. |
 | From develop | `main` | Fails unless the pull request comes from `develop`. |
 
-The browser tests don't run in CI. GitHub's Linux machines differ from people's computers: Chrome there can't make AAC sound, touch acts differently, and the machines are slower. The maintainer runs them before each release ([testing.md](testing.md#e2e-tests)).
+The browser tests don't run in CI. They run before each release ([testing.md](testing.md#e2e-tests)).
 
 ## Branch rules
 
