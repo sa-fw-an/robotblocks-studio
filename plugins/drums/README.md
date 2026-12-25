@@ -43,7 +43,6 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
   `snare` or `cat`, plays at 50.
 - Where each recording came from, and its licence, is in the "Sounds" section of `NOTICE.md` at
   the root of the repo.
-  `raindrop` is under CC BY-NC 4.0 (no commercial use). Check it before a public release.
 - A recording that fails to load plays the sound plugin's simple synth instead.
 - Noises, for `play-noise`: `white-noise`, `pink-noise`, `brown-noise`. They are added as
   `drums.white-noise` and so on, but a `drums.drum` slot can't name them.
