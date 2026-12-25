@@ -1,16 +1,34 @@
 import type { Change, EditStep, Project } from '@rbs/plugin-api';
 import { applyChange } from './apply-change';
 import { checkProject, copyOuterLists } from './apply-step';
+import { joinPluginData } from './join-plugin-data';
 import type { ProgramSetup } from './program-setup';
+
+type PluginDataChange = Extract<Change, { kind: 'setPluginData' }>;
 
 /** A step as it fits the project now, and the project after it. */
 export type FittedStep = { step: EditStep; project: Project };
+
+// Two people may change different parts of one plugin's data at once, like two sliders of a tool.
+function fitPluginData(project: Project, change: PluginDataChange): Change {
+  const now = project.pluginData[change.plugin];
+  const joined = joinPluginData(now, change.before, change.after);
+  if (joined === undefined) return change;
+  const { kind, plugin } = change;
+  return {
+    kind,
+    plugin,
+    ...(now === undefined ? {} : { before: now }),
+    ...(joined.value === undefined ? {} : { after: joined.value }),
+  };
+}
 
 // Someone else's step may have moved a stack, or shifted its place in the list.
 function fitChange(project: Project, change: Change): Change {
   if (change.kind === 'addStack') {
     return { ...change, index: Math.min(change.index, project.stacks.length) };
   }
+  if (change.kind === 'setPluginData') return fitPluginData(project, change);
   if (change.kind === 'removeStack') {
     const index = project.stacks.findIndex((stack) => stack.top === change.stack.top);
     const stack = project.stacks[index];
