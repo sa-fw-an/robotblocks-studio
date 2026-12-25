@@ -20,8 +20,7 @@ The Rhythm palette (`music.rhythm`) also shows a `music.note` of 1/4 holding `pl
 - `map-pitch-to-drum` plays nothing itself. From then on, for the rest of the thread, every pitch
   that its mouth names plays its drum instead, wherever it comes: map sol 4 to the kick, and every
   later sol 4 is a kick. A `music.hertz` maps, and plays the drum, by its nearest pitch. A `set-drum` around a pitch still wins. The palette shows it holding
-  sol 4. The table lives in music's thread memory, set through the `music` service. The old
-  app's `mapdrum` opens as this block.
+  sol 4. The table lives in music's thread memory, set through the `music` service.
 - `set-drum-volume` (slots `drum` and `volume`, 0 to 100) makes that drum play at that volume from
   here on in this thread, also when pitches play as it. Other drums keep the note's volume. The
   volume lives in music's thread memory, set through the `music` service.

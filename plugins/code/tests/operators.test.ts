@@ -113,7 +113,7 @@ test('a - 1 with no spaces is a minus, and a minus before a number makes it nega
   expect(readPrinted('3 - -1')).toMatchObject({ slots: { left: 3, right: -1 } });
 });
 
-test('the old call form still reads back as the same block', () => {
+test('the call form of a sign reads back as the same block', () => {
   expect(readPrinted('mouse.plus(1, 2)')).toEqual(readPrinted('1 + 2'));
 });
 

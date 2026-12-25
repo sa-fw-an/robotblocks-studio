@@ -6,7 +6,7 @@ import english from '../text/en.json' with { type: 'json' };
 
 const blocks = main.blocks ?? [];
 
-test('the Drum palette has the first-release blocks, the drum value, then play-noise, set-drum-volume and map-pitch-to-drum', () => {
+test('the Drum palette shows its blocks in this order', () => {
   expect(blocks.map((block) => [block.name, block.shape, block.palette])).toEqual([
     ['play-drum', 'command', 'drum'],
     ['fixed-drum', 'value', 'drum'],
