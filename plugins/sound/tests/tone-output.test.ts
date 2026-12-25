@@ -96,6 +96,7 @@ beforeEach(() => {
   toneContext.timerSeconds.length = 0;
   toneContext.timers.length = 0;
   toneContext.isOffline = false;
+  toneContext.rawContext = { currentTime: 0 };
 });
 
 test("letting go of the output stops listening to Tone's audio context", () => {
@@ -123,6 +124,13 @@ test("the output delay counts the limiter's look-ahead, also where the browser r
   const output = makeToneOutput();
 
   expect(output.outputDelay()).toBe(0.006);
+});
+
+test("the output delay adds the browser's latency, which Tone's wrapped context keeps to itself", () => {
+  const output = makeToneOutput();
+  Object.assign(toneContext.rawContext, { _nativeAudioContext: { outputLatency: 0.15 } });
+
+  expect(output.outputDelay()).toBeCloseTo(0.156);
 });
 
 test('a recording is fetched once, then kept', async () => {
