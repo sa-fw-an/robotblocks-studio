@@ -98,7 +98,7 @@ function sendReply(request: IncomingMessage, response: ServerResponse, reply: Re
 // Every call gets the CORS headers. The browser asks first before some calls from another page: they are the answer.
 function checkCaller(allowedOrigins: readonly string[]): RequestHandler {
   return (request, response, next) => {
-    // Strangers' files are only data: no browser may guess another type for them, or run or frame them.
+    // Files people send are only data: no browser may guess another type for them, or run or frame them.
     response.setHeader('x-content-type-options', 'nosniff');
     response.setHeader(
       'content-security-policy',

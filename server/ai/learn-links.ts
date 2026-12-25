@@ -11,7 +11,7 @@ const MUSIC_LAB = 'https://musiclab.chromeexperiments.com/';
 const THEORY = 'https://www.musictheory.net/lessons/';
 const WIKI = 'https://simple.wikipedia.org/wiki/';
 
-// Free lessons a learner plays with in the browser, the most specific first. Every address was opened by hand.
+// Free lessons a learner plays with in the browser, the most specific first.
 const PLAY: readonly Place[] = [
   {
     words: ['beat', 'beats', 'rhythm', 'drum', 'drums', 'tempo'],
