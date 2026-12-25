@@ -40,7 +40,7 @@ import {
 import { checkFields } from '../middleware/check-fields.ts';
 import { makeDailyShare } from '../middleware/daily-share.ts';
 import { makeSaveGate } from '../middleware/save-gate.ts';
-import { refuseHidden, refuseOthersOffers } from '../middleware/refuse-hidden.ts';
+import { refuseHidden, refuseHiddenCopy, refuseOthersOffers } from '../middleware/refuse-hidden.ts';
 import { refuseSignedOut, withAccount } from '../middleware/signed-in.ts';
 import { forOwner } from '../middleware/verify-owner.ts';
 import { makeAccountRouter } from './account-routes.ts';
@@ -116,6 +116,7 @@ function addNewProjects(router: Router, { checkFirst, withSave }: SaveGate, shar
     make,
     body,
     refuseHidden('body', 'repositoryName'),
+    refuseHiddenCopy('repositoryName'),
     share.copy('repositoryName'),
     withSave(weighSource('repositoryName'), withAccount(handleForkProject)),
   );
@@ -124,6 +125,7 @@ function addNewProjects(router: Router, { checkFirst, withSave }: SaveGate, shar
     make,
     body,
     refuseHidden('body', 'sourceRepo'),
+    refuseHiddenCopy('sourceRepo'),
     share.copy('sourceRepo'),
     withSave(weighSource('sourceRepo'), withAccount(handleForkWithHistory)),
   );

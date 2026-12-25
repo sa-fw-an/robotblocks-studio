@@ -15,8 +15,15 @@ import {
 // Reports past this many only take the place of one that no longer matters, so they can't fill the disk.
 const MOST_REPORTS = 1_000;
 
-// Reports kept before `about` and `sentBy` were added have neither.
-type Issue = { number: number; about?: string; sentBy?: string };
+/** A kept report. One from before `about` and `sentBy` were added has neither. */
+export type Issue = {
+  number: number;
+  title: string;
+  body: string;
+  created_at: string;
+  about?: string;
+  sentBy?: string;
+};
 
 type Pull = PullRequest & { number: number; state: string };
 
@@ -88,8 +95,9 @@ function issuesFile(repo: string): string {
 }
 
 /** Every issue kept for the repo named, oldest first. */
-export function listIssues(repo: string): unknown[] {
-  return readList(issuesFile(repo));
+export function listIssues(repo: string): Issue[] {
+  // Kept only by createIssue below, so each one has this shape.
+  return readList(issuesFile(repo)) as Issue[];
 }
 
 /** Forgets every issue of the repo named. */
@@ -97,11 +105,14 @@ export function clearIssues(repo: string): void {
   writeList(issuesFile(repo), []);
 }
 
+/** The project an issue is about. An issue from before `about` was added names it only at the end of its title. */
+export function aboutOf(issue: Issue): string {
+  return issue.about ?? issue.title.replace('Report: Project ', '');
+}
+
 /** Forgets the issues about one project, up to the number given: a later one may not have been read yet. */
 export function clearIssuesAbout(repo: string, about: string, upTo: number): void {
-  // Kept only by createIssue below, so each one has this shape.
-  const list = readList(issuesFile(repo)) as Issue[];
-  const kept = list.filter((issue) => (issue.about ?? '') !== about || issue.number > upTo);
+  const kept = listIssues(repo).filter((issue) => aboutOf(issue) !== about || issue.number > upTo);
   writeList(issuesFile(repo), kept);
 }
 
@@ -122,16 +133,15 @@ function findSpare(list: Issue[], newest: NewIssue): number {
 /** Keeps a new issue, like a report, for the repo named. The repo needs not exist, so reports are never lost. */
 export function createIssue(repo: string, issue: NewIssue): Promise<void> {
   if (!isSafeName(repo)) return Promise.reject(httpError(404, 'Not Found'));
-  const path = issuesFile(repo);
-  // Kept only by this function, so each one has this shape.
-  const list = readList(path) as Issue[];
-  const number = (list.at(-1)?.number ?? 0) + 1;
+  const list = listIssues(repo);
+  // Never a number used before, even by one forgotten since: dismissing reports up to a number counts on it.
+  const number = Math.max(Date.now(), (list.at(-1)?.number ?? 0) + 1);
   if (list.length >= MOST_REPORTS) {
     const spare = findSpare(list, issue);
     if (spare === -1) return Promise.reject(httpError(507, 'planet-full'));
     list.splice(spare, 1);
   }
   const created = { number, state: 'open', created_at: new Date().toISOString(), ...issue };
-  writeList(path, [...list, created]);
+  writeList(issuesFile(repo), [...list, created]);
   return Promise.resolve();
 }

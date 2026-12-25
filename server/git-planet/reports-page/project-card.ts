@@ -68,6 +68,7 @@ export function projectCard(project: ReportedProject, appAddress: string): strin
     <div class="words">
       <h3 dir="auto">${escapeHtml(project.title || project.repoName)}</h3>
       <p class="quiet">by <bdi>${escapeHtml(project.maker)}</bdi> · ${count === 1 ? '1 report' : `${String(count)} reports`}</p>
+      ${project.isHiddenHere ? '<p class="quiet">Its maker can still change it, so look at it once it shows again.</p>' : ''}
       ${isTakenOff ? '<p class="quiet">Its maker is not sharing it now.</p>' : ''}
       <p class="description" dir="auto">${escapeHtml(project.description)}</p>
       ${reasonList(project.reports)}

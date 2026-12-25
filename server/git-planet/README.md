@@ -104,7 +104,7 @@ What comes in is from strangers, so each thing has a limit:
 
 ## Moderate
 
-With `REPORTS_PORT=8791` in `.env`, `http://localhost:8791` shows the reports as a page (`reports-page/`), where a project can be hidden, shown again or deleted. It is a server of its own, beside the public one: it has no password, listens only on this computer, and refuses calls from other websites. A project hidden there is in the table `hidden_projects`, and its owner gets 403 `hidden-by-moderator` when they share it.
+In local mode, with `REPORTS_PORT=8791` in `.env`, `http://localhost:8791` shows the reports as a page (`reports-page/`), where a project can be hidden, shown again or deleted. It is a server of its own, beside the public one: it has no password, listens only on this computer, and refuses calls from other websites. A project hidden there is in the table `hidden_projects`, and its owner gets 403 `hidden-by-moderator` when they share it.
 
 The rest is done from the server's computer, in `server/`:
 
