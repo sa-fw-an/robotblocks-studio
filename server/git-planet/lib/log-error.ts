@@ -1,4 +1,4 @@
-// A git error repeats what a stranger sent, like a commit message, so it is cut and kept to one line.
+// A git error repeats what a caller sent, like a commit message, so it is cut and kept to one line.
 const MOST_LOG_CHARS = 300;
 const CONTROL_LETTERS = /\p{Cc}+/gu;
 

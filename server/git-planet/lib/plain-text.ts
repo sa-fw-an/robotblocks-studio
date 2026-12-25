@@ -9,7 +9,7 @@ function toCodes(letter: string): string {
 }
 
 /** A value as one line of JSON for a terminal. Everything but letters, digits, signs and spaces is written as its
- * code, so a stranger's words can't move the cursor, turn the line around or hide a part of it. */
+ * code, so a caller's words can't move the cursor, turn the line around or hide a part of it. */
 export function toPlainText(value: unknown): string {
   return JSON.stringify(value).replace(NOT_PLAIN, toCodes);
 }

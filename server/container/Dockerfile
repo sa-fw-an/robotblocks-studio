@@ -26,6 +26,6 @@ RUN test -z "$(find /app/server -path '*/node_modules' -prune -o \( -name '.env*
 RUN mkdir /data && chown node:node /data
 # Not root: a user that owns nothing but /data.
 USER node
-# PUBLIC=yes makes the server refuse to start with settings that are not safe for strangers.
+# PUBLIC=yes makes the server refuse to start with settings that are not safe for a public server.
 ENV PUBLIC=yes HOST=0.0.0.0 PORT=8787 SQLITE_PATH=/data/projects.sqlite
 CMD ["node", "main.ts"]

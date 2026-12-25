@@ -10,7 +10,7 @@ import { checkProject } from './project-check.ts';
 import { allBlocks, readProject } from './project-reader.ts';
 import { renderProject } from './render-project.ts';
 
-// The guide lists every block of the app, about 15000 characters today, so it has room to grow.
+// The guide lists every block of the app, about 15000 characters, with room to grow.
 const MOST_GUIDE_CHARACTERS = 40_000;
 const MOST_CODE_CHARACTERS = 20_000;
 const MOST_ERROR_CHARACTERS = 1_000;

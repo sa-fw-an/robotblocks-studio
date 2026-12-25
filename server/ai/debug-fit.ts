@@ -18,7 +18,7 @@ export const SMALL_REQUEST: RequestSize = {
 // A shortened project keeps each stack's heading and first lines, for its first stacks.
 const SHORT_STACK_LINES = 4;
 const SHORT_PROJECT_STACKS = 8;
-// Far longer than a line of any real program: a stranger's project may hold one line of a million letters.
+// Far longer than a line of any real program: a project from outside may hold one line of a million letters.
 const MOST_LINE_CHARS = 200;
 const CUT = '\n… (cut here)';
 // A slot's list of choices in the guide, like |'minor'|'dorian'|…, after its first choice.
