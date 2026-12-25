@@ -75,7 +75,7 @@
   inset: 0;
 }
 
-/* The browser skips drawing a staff that is scrolled out of view, so a long score keeps up with the music.
+/* The browser skips drawing a staff that is scrolled far out of view, so a tall score keeps up with the music.
    A mark that reaches a little past its staff still shows. */
 .live-score-staff,
 .live-score-path-strip {
