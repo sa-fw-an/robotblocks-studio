@@ -61,8 +61,8 @@ whole number between them, like 2.2 and 2.8, it gives the lower one. `repeat` co
 passes: `repeat 2.5` runs twice, and any number below 1 runs no times.
 
 Variable, action and broadcast names match whatever their case and spaces: the ends are trimmed
-and each run of spaces inside, non-breaking ones too, counts as one. So in a project made before
-this rule, `my  box` and `my box` are now one variable. Any name works, like
+and each run of spaces inside, non-breaking ones too, counts as one. So `my  box` and
+`my box` are one variable. Any name works, like
 `constructor`, except `__proto__`, which `set` stops with a kind message.
 
 `switch` runs the first `case` inside it whose value matches, or else the `default`. The `default`

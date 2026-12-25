@@ -7,7 +7,7 @@ Two ways to save a project's sound as a WAV file:
 - **Record the sound live (WAV)** in the project menu, for a project that uses those.
 
 Export… makes a real `.wav` file of a whole run, made faster than real time.
-The WAV file is written by our own small code: 16-bit PCM, stereo, 44,100 samples a second.
+The WAV file is 16-bit PCM, stereo, 44,100 samples a second.
 
 ## How Export… works
 

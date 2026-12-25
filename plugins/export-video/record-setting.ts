@@ -1,6 +1,6 @@
 import type { SettingDefinition } from '@rbs/plugin-api';
 
-/** What Record films: the whole window with its sound, or only the stage, without sound. */
+/** What Record films: the whole window or only the stage, with sound. */
 export const recordWhatSetting = {
   name: 'recordWhat',
   label: 'export-video.settings.recordWhat.label',

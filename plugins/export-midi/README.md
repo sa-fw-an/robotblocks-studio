@@ -1,7 +1,7 @@
 # export-midi plugin
 
 Adds "MIDI file" to Export…: a Standard MIDI File (`.mid`) of what the program plays, for other
-music programs. It is written by our own small code, with no library.
+music programs.
 
 ## How it works
 

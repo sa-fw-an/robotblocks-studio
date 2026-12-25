@@ -15,7 +15,7 @@ export function canListen(): boolean {
   return typeof AudioWorkletNode !== 'undefined';
 }
 
-/** Gets a listener ready. The browser's own recorder would be shorter code, but it leaves long silences out. */
+/** Gets a listener ready. The browser's own recorder isn't used: it leaves long silences out. */
 export async function openListener(): Promise<SoundListener> {
   const context = new AudioContext();
   try {
