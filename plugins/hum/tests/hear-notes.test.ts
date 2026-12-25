@@ -50,7 +50,7 @@ test('someone who slowly goes flat gets the notes they meant', () => {
 });
 
 test('a short jump to the octave is a slip of the pitch finder, but a real octave leap is two notes', () => {
-  const slips = (inNote: number) => (inNote > 0.2 && inNote < 0.27 ? 12 : 0);
+  const slips = (inNote: number) => (inNote > 0.19 && inNote < 0.35 ? 12 : 0);
 
   expect(keysOf(sing(TUNE_NOTES, { bend: slips }))).toEqual(TUNE);
   expect(
