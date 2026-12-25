@@ -121,6 +121,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **repo** | One project on Planet, with its save, picture and every saved version. Its name is the `repoName`. | folder, record |
 | **account** | A username and a password for Planet. You need one to track, share or change a project, never to look. It has no email and no real name. | profile, user |
 | **maker** | The account a project on Planet belongs to, shown as "by" and its username. The maker's page lists what they shared. | author, creator |
+| **playlist** | A list of shared projects on Planet, in an order its maker chose, with one link. | collection, album |
 | **recovery code** | 24 random letters you get once, when you make an account. It gives you a new password if you forget the old one. | backup key |
 | **session** | Being signed in on one browser. It ends when you sign out, or after 30 days without use. The browser keeps its token. | login |
 | **owner key** | The secret a project got before accounts. Whoever signs in with it in their browser claims the project, and the key stops working. | password, token |

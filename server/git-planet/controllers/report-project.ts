@@ -1,8 +1,7 @@
-import { createHmac, randomBytes } from 'node:crypto';
 import type { Request, Response } from 'express';
-import { callerGroup } from '../../caller-group.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
 import { answerFailure } from '../lib/answer-failure.ts';
+import { markSender } from '../lib/mark-sender.ts';
 import { textField } from '../lib/request-fields.ts';
 import { moderationRepo } from '../services/moderate.ts';
 
@@ -17,15 +16,6 @@ function reportBody(repoName: string, description: string | undefined): string {
     '## Reason provided',
     description || 'No reason provided.',
   ].join('\n');
-}
-
-// The key is new each time the server starts, so nobody can work an address out from a kept mark.
-const markKey = randomBytes(32);
-
-function markSender(address: string, repoName: string): string {
-  return createHmac('sha256', markKey)
-    .update(`${callerGroup(address)} ${repoName}`)
-    .digest('base64url');
 }
 
 // Every report is an issue in one moderation repo, so whoever moderates sees them all in one place.
