@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import { makeApiStandIns } from '@rbs/kernel';
 import type { PickerProps, PlainValue } from '@rbs/plugin-api';
@@ -62,4 +62,11 @@ export function shownProblem(): HTMLElement {
   const problem = id === null ? null : document.getElementById(id);
   if (problem === null) throw new Error('The picker shows no problem');
   return problem;
+}
+
+/** Types into a picker's box and presses Enter. */
+export function typeAndPressEnter(text: string): void {
+  const box = screen.getByRole('textbox', { name: 'Type a value' });
+  fireEvent.change(box, { target: { value: text } });
+  fireEvent.submit(box);
 }

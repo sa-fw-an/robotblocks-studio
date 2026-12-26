@@ -15,16 +15,9 @@ import setKey from '../blocks/set-key';
 import setOctave from '../blocks/set-octave';
 import setPitchNumberOffset from '../blocks/set-pitch-number-offset';
 import transpose from '../blocks/transpose';
-import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
-import type { FakeWorld } from './fake-world';
+import { makeFakeWorld, mouthOf, playedPitches, runBlock } from './fake-world';
 
 const QUARTER_SECONDS = 2 / 3; // a 1/4 note at the default 90 beats per minute
-
-function playedPitches(world: FakeWorld): unknown[] {
-  return world.sent
-    .filter((message) => message.name === 'music.notePlayed')
-    .map((message) => (message.data as { pitches: string[] }).pitches);
-}
 
 // Runs a Holder around one pitch block, which plays as a 1/4 note on its own.
 function holderAroundPitch(holder: BlockDefinition, slots: AnySlotValues, pitchText: string) {

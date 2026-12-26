@@ -2,15 +2,9 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { NumberPad } from '../src/pickers/number-pad';
-import { renderPicker, shownProblem } from './picker-setup';
+import { renderPicker, shownProblem, typeAndPressEnter } from './picker-setup';
 
 afterEach(cleanup);
-
-function typeAndPressEnter(text: string): void {
-  const box = screen.getByRole('textbox', { name: 'Type a value' });
-  fireEvent.change(box, { target: { value: text } });
-  fireEvent.submit(box);
-}
 
 test('the number pad commits a typed number when Enter is pressed', () => {
   const calls = renderPicker(NumberPad, { value: 4 });

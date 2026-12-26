@@ -1,21 +1,9 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { makeProject } from './make-project';
-import { showCode } from './show-code';
+import { editCode } from './show-code';
 
 afterEach(cleanup);
-
-const ONE_CLEAR = makeProject({ b1: { name: 'turtle.clear' } }, ['b1']);
-
-async function editCode(text: string) {
-  const shown = await showCode(ONE_CLEAR);
-  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
-  fireEvent.change(screen.getByRole('textbox', { name: 'Code to make into blocks' }), {
-    target: { value: text },
-  });
-  return shown;
-}
 
 async function pressMakeBlocksAndPlay() {
   fireEvent.click(screen.getByRole('button', { name: 'More actions' }));

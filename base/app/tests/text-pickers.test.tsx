@@ -1,17 +1,11 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { readAnything } from '../src/pickers/read-typed';
 import { AnythingBox, TextBox, makeTypedTextPicker } from '../src/pickers/text-pickers';
-import { renderPicker } from './picker-setup';
+import { renderPicker, typeAndPressEnter } from './picker-setup';
 
 afterEach(cleanup);
-
-function typeAndPressEnter(text: string): void {
-  const box = screen.getByRole('textbox', { name: 'Type a value' });
-  fireEvent.change(box, { target: { value: text } });
-  fireEvent.submit(box);
-}
 
 test('the text box commits the typed text', () => {
   const calls = renderPicker(TextBox, { value: 'hello' });

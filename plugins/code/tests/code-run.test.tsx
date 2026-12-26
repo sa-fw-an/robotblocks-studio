@@ -2,21 +2,11 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
 import { makeProject } from './make-project';
-import { showCode } from './show-code';
+import { editCode, ONE_CLEAR, showCode } from './show-code';
 
 afterEach(cleanup);
 
-const ONE_CLEAR = makeProject({ b1: { name: 'turtle.clear' } }, ['b1']);
 const TWO_LINES = 'async function a(mouse) {\n  await mouse.penUp();\n  await mouse.clear();\n}';
-
-async function editCode(text: string) {
-  const shown = await showCode(ONE_CLEAR);
-  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
-  fireEvent.change(screen.getByRole('textbox', { name: 'Code to make into blocks' }), {
-    target: { value: text },
-  });
-  return shown;
-}
 
 async function pressPlay() {
   await act(async () => {
