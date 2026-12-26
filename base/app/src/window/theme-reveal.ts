@@ -1,5 +1,5 @@
+import { isMotionReduced } from '@rbs/plugin-api';
 import './theme-reveal.css';
-import { isMotionReduced } from '../motion-reduced';
 import { themeShown } from './use-window-look';
 
 const PERCENT = 100;

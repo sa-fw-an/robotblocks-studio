@@ -1,3 +1,4 @@
+import { isMotionReduced } from '@rbs/plugin-api';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { scrollAfterZoom, zoomedIn, zoomedOut } from '../zoom';
@@ -20,10 +21,6 @@ type Anchor = { left: number; top: number; centre: ZoomCentre; from: number; isA
 
 // A press of + or − glides to its zoom in this long; with less motion asked for, it jumps.
 const GLIDE_MILLISECONDS = 150;
-
-function isMotionReduced(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
 
 function middleOf(scroller: HTMLElement | null): ZoomCentre {
   if (scroller === null) return { x: 0, y: 0 };
