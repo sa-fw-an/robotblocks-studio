@@ -3,7 +3,7 @@ import { contrastRatio } from '../../src/themes/contrast';
 import { themeVariables } from '../../src/themes/theme-variables';
 import { THEMES } from '../../src/themes/theme-list';
 import { lightTheme } from '../../src/themes/theme';
-import type { UiColorName } from '../../src/themes/theme';
+import type { Theme, UiColorName } from '../../src/themes/theme';
 
 // Lines, icons and the focus ring need 3:1 against what is behind them (WCAG 1.4.11).
 const NON_TEXT_CONTRAST = 3;
@@ -15,8 +15,32 @@ const BACKGROUNDS: UiColorName[] = ['bg', 'panel'];
 // The stage's backdrop is a colour name the stage paints behind its drawing, never a block, so no words sit on it.
 const NOT_BLOCKS = ['stage.backdrop'];
 
-function blockColors(table: Record<string, { fill: string; stroke: string }> | undefined) {
+type Pair = { name: string; front: string; behind: string };
+type ColorTable = Record<string, { fill: string; stroke: string }>;
+
+function blockColors(table: ColorTable | undefined) {
   return Object.entries(table ?? {}).filter(([colorName]) => !NOT_BLOCKS.includes(colorName));
+}
+
+// The pairs of colours too close to tell apart, by name, so one test names them all.
+function findTooClose(pairs: Pair[], leastContrast: number): string[] {
+  return pairs
+    .filter(({ front, behind }) => !(contrastRatio(front, behind) >= leastContrast))
+    .map(({ name }) => name);
+}
+
+function onEachBackground({ ui }: Theme, names: UiColorName[]): Pair[] {
+  return BACKGROUNDS.flatMap((background) =>
+    names.map((name) => ({
+      name: `${name} on ${background}`,
+      front: ui[name],
+      behind: ui[background],
+    })),
+  );
+}
+
+function blockWords({ blockText }: Theme, table: ColorTable | undefined): Pair[] {
+  return blockColors(table).map(([name, { fill }]) => ({ name, front: blockText, behind: fill }));
 }
 
 test('black on white has the largest contrast, 21:1', () => {
@@ -26,65 +50,38 @@ test('black on white has the largest contrast, 21:1', () => {
 describe.each(Object.entries(THEMES))(
   '"Light, Dark and High contrast pass contrast tests": %s',
   (_name, theme) => {
-    test.each(BACKGROUNDS.flatMap((background) => WORD_COLORS.map((word) => [word, background])))(
-      'words in %s read well on %s',
-      (word, background) => {
-        const ratio = contrastRatio(theme.ui[word], theme.ui[background]);
-        expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
-      },
-    );
+    const { ui, minimumContrast } = theme;
 
-    test.each(
-      BACKGROUNDS.flatMap((background) => NON_TEXT_COLORS.map((icon) => [icon, background])),
-    )('icons in %s stand out on %s', (icon, background) => {
-      expect(contrastRatio(theme.ui[icon], theme.ui[background])).toBeGreaterThanOrEqual(
-        NON_TEXT_CONTRAST,
-      );
+    test('words read well on each background', () => {
+      expect(findTooClose(onEachBackground(theme, WORD_COLORS), minimumContrast)).toEqual([]);
     });
 
-    test.each(BACKGROUNDS)('borders can be seen on %s', (background) => {
-      const ratio = contrastRatio(theme.ui.border, theme.ui[background]);
-      expect(ratio).toBeGreaterThanOrEqual(BORDER_CONTRAST);
+    test('icons and borders show on each background', () => {
+      const icons = onEachBackground(theme, NON_TEXT_COLORS);
+
+      expect(findTooClose(icons, NON_TEXT_CONTRAST)).toEqual([]);
+      expect(findTooClose(onEachBackground(theme, ['border']), BORDER_CONTRAST)).toEqual([]);
     });
 
-    test('words read well on a selected item', () => {
-      const ratio = contrastRatio(theme.ui.text, theme.ui.selected);
-      expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
-    });
-
-    test.each(['success', 'error', 'accent'] as const)('words on a %s fill read well', (fill) => {
-      const ratio = contrastRatio(theme.ui.textOnColor, theme.ui[fill]);
-      expect(ratio).toBeGreaterThanOrEqual(theme.minimumContrast);
-    });
-
-    test('words on a placeholder read well on its grey', () => {
+    test('words read well on a selected item, a filled button and a placeholder', () => {
       const words = themeVariables(theme, new Map(), 'classic').get('--block-placeholder-text');
-      expect(contrastRatio(words ?? '', theme.ui.border)).toBeGreaterThanOrEqual(
-        theme.minimumContrast,
-      );
+      const pairs = [
+        { name: 'selected', front: ui.text, behind: ui.selected },
+        { name: 'success', front: ui.textOnColor, behind: ui.success },
+        { name: 'error', front: ui.textOnColor, behind: ui.error },
+        { name: 'accent', front: ui.textOnColor, behind: ui.accent },
+        { name: 'placeholder', front: words ?? '', behind: ui.border },
+      ];
+
+      expect(findTooClose(pairs, minimumContrast)).toEqual([]);
     });
 
-    test.each(blockColors(theme.blocks))('block words read well on %s', (_colorName, colors) => {
-      expect(contrastRatio(theme.blockText, colors.fill)).toBeGreaterThanOrEqual(
-        theme.minimumContrast,
-      );
+    test('block words read well on every block, in the Classic and the Soft style', () => {
+      expect(findTooClose(blockWords(theme, theme.blocks), minimumContrast)).toEqual([]);
+      expect(findTooClose(blockWords(theme, theme.softBlocks), minimumContrast)).toEqual([]);
     });
-  },
-);
 
-describe.each(Object.entries(THEMES))(
-  'the Soft block style passes contrast tests: %s',
-  (_name, theme) => {
-    test.each(blockColors(theme.softBlocks))(
-      'block words read well on %s',
-      (_colorName, colors) => {
-        expect(contrastRatio(theme.blockText, colors.fill)).toBeGreaterThanOrEqual(
-          theme.minimumContrast,
-        );
-      },
-    );
-
-    test('it colours every colour name the Classic style does', () => {
+    test('the Soft style colours every colour name the Classic style does', () => {
       if (theme.softBlocks === undefined) return;
       expect(Object.keys(theme.softBlocks)).toEqual(Object.keys(theme.blocks));
     });
@@ -115,15 +112,15 @@ test('in High contrast Flow, Action and Boxes have a colour each, so nested bloc
   expect(new Set(fills).size).toBe(3);
 });
 
-const HIGH_CONTRAST_BLOCKS = blockColors(THEMES['high-contrast']?.blocks);
-test.each(HIGH_CONTRAST_BLOCKS)(
-  'in High contrast the outline of %s shows on its own colour and on the window',
-  (_colorName, { fill, stroke }) => {
-    const background = (THEMES['high-contrast'] ?? lightTheme).ui.bg;
-    expect(contrastRatio(stroke, fill)).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
-    expect(contrastRatio(stroke, background)).toBeGreaterThanOrEqual(NON_TEXT_CONTRAST);
-  },
-);
+test('in High contrast the outline of every block shows on its own colour and on the window', () => {
+  const { blocks, ui } = THEMES['high-contrast'] ?? lightTheme;
+  const pairs = blockColors(blocks).flatMap(([name, { fill, stroke }]) => [
+    { name: `${name} on its colour`, front: stroke, behind: fill },
+    { name: `${name} on the window`, front: stroke, behind: ui.bg },
+  ]);
+
+  expect(findTooClose(pairs, NON_TEXT_CONTRAST)).toEqual([]);
+});
 
 test('High contrast asks for 7:1 and the others for 4.5:1', () => {
   expect(THEMES['high-contrast']?.minimumContrast).toBe(7);
