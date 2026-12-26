@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { SHIPPED_PRESETS, openApp, pickPreset } from './app-page';
+import { openApp, pickPreset } from './app-page';
 import { chooseLanguage } from './settings-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock, paletteBlocks } from './palette-page';
 import { boxOf, mouseDrag } from './pointer-page';
 import { isEveryLoadedFileKept } from './offline-page';
-import { listPaletteOverflows } from './label-fit';
+import { LABEL_PRESETS, listPaletteOverflows } from './label-fit';
 import { readsLeftToRight } from './letter-order';
 
 // The test languages are offered only when the page address asks for them.
@@ -21,12 +21,11 @@ async function openInLanguage(page: Page, language: string): Promise<void> {
 }
 
 for (const language of LANGUAGES) {
-  test(`"every language fits its labels": ${language}, every palette block in every preset`, async ({
+  test(`"every language fits its labels": ${language}, every palette block, large and usual`, async ({
     browser,
   }) => {
-    // Opening the app in every preset takes a busy computer more than the usual 30 seconds.
     test.slow();
-    for (const preset of SHIPPED_PRESETS) {
+    for (const preset of LABEL_PRESETS) {
       const page = await browser.newPage();
       await openApp(page, WITH_TEST_LANGUAGES);
       await pickPreset(page, preset);

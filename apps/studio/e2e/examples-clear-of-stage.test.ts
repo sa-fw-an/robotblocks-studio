@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { openApp, pickPreset } from './app-page';
-import { openExample } from './open-project-page';
+import { QUICK_LOOKS, openExample } from './open-project-page';
 import { openPluginsPage } from './settings-page';
 import { toolsTab } from './tool-page';
 import { overlaps, readStackBoxes, readStageBox } from './stack-boxes';
@@ -46,7 +46,7 @@ async function openAndSettle(page: Page, open: () => Promise<void>): Promise<voi
       const isSettled = read === lastRead && read !== oldStacks;
       lastRead = read;
       return isSettled;
-    })
+    }, QUICK_LOOKS)
     .toBe(true);
   expect(await readStackBoxes(page)).not.toEqual([]);
 }

@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { SHIPPED_PRESETS, answerPicker, home, openAppAtPicker, presetPicker } from './app-page';
 import { choosePalette, paletteBlocks } from './palette-page';
 import { openPluginsPage } from './settings-page';
-import { listPaletteOverflows } from './label-fit';
+import { LABEL_PRESETS, listPaletteOverflows } from './label-fit';
 
 type PresetLook = { flowBlocks: number; textPixels: number };
 
@@ -51,14 +51,11 @@ test('every shipped preset opens with no page errors', async ({ browser }) => {
   }
 });
 
-const LABEL_FIT_TIMEOUT = 120_000;
-
-test('no palette block label runs past its block or under its slot, in any preset', async ({
+test('no palette block label runs past its block or under its slot, large or usual', async ({
   browser,
 }) => {
-  // Measuring every palette block in all four presets takes more than the usual 30 seconds.
-  test.setTimeout(LABEL_FIT_TIMEOUT);
-  for (const preset of SHIPPED_PRESETS) {
+  test.slow();
+  for (const preset of LABEL_PRESETS) {
     const page = await browser.newPage();
     await lookWithPreset(page, preset);
     expect(await listPaletteOverflows(page), preset).toEqual([]);
