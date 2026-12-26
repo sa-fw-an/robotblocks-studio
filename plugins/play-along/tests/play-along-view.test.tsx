@@ -194,6 +194,18 @@ test('an edit is read again once it rests, but not in the middle of a song', asy
   expect(renderHeadless).toHaveBeenCalledTimes(3);
 });
 
+test('while a changed project is being read, the status says so and Play is off', async () => {
+  const { kernel } = await showPlayAlong(TUNE);
+
+  await act(async () => {
+    kernel.messages.send('program.changed', {});
+    await vi.advanceTimersByTimeAsync(0);
+  });
+
+  expect(status()).toBe('Reading your song…');
+  expect(button('Play').disabled).toBe(true);
+});
+
 test('a slow reading of an older project does not replace the newer song', async () => {
   const shown = await showPlayAlong(TUNE);
   const read = await shown.renderHeadless();
