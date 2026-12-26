@@ -152,6 +152,10 @@
       "title": "Haz música",
       "text": "En {phrase-maker.title} marcas cuadros en una cuadrícula para escribir una melodía. En {music-keyboard.title} tocas teclas de piano. En {hum.title} tarareas tú la melodía. En {rhythm-maker.title} divides la línea de un tambor en un ritmo.\nCuando te guste lo que oyes, la herramienta lo convierte en bloques."
     },
+    "perform": {
+      "title": "Toca y canta tu canción",
+      "text": "En {play-along.title} las notas de tu canción caen hacia un piano y tú las tocas. {sing-along.title} muestra la letra de tu canción e ilumina cada palabra cuando se canta.\nEn {mixer.title} eliges el volumen de cada pila. Allí también puedes silenciar una pila o escucharla sola."
+    },
     "see": {
       "title": "Mira qué pasa",
       "text": "{live-score.title} muestra tus notas como partitura. {status.title} muestra números que cambian mientras el programa va. {statistics.title} cuenta tus bloques y tus notas."
