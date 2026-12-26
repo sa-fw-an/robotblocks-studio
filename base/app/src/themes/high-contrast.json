@@ -5,6 +5,7 @@
     "border": "#FFFFFF",
     "text": "#FFFFFF",
     "muted": "#E0E0E0",
+    "disabled": "#999999",
     "accent": "#00FFFF",
     "selected": "#006363",
     "focus": "#FFFF00",

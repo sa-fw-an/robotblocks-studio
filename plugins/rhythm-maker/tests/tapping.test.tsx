@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
+import type { PlainValue } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { RhythmMakerView } from '../tools/rhythm-maker-view';
 import { startRhythmMaker } from './start-rhythm-maker';
@@ -16,7 +17,14 @@ const COUNT_IN_BEATS = 4;
 async function startTapping() {
   const { api, asked } = await startRhythmMaker(undefined, 60);
   const now = vi.spyOn(performance, 'now').mockReturnValue(0);
-  render(<RhythmMakerView api={api} toolWindow={makeToolWindowStandIn()} />);
+  const setUnsavedWork = vi.fn();
+  const view = (savedWork?: PlainValue) => (
+    <RhythmMakerView
+      api={api}
+      toolWindow={{ ...makeToolWindowStandIn(), setUnsavedWork, savedWork }}
+    />
+  );
+  const shown = render(view());
   fireEvent.click(screen.getByRole('button', { name: 'Tap' }));
   fireEvent.click(screen.getByRole('button', { name: 'Start tapping' }));
   // The click of this beat sounds.
@@ -29,7 +37,10 @@ async function startTapping() {
   const wait = (seconds: number) => {
     now.mockReturnValue(seconds * 1000);
   };
-  return { asked, hearBeat, wait };
+  const theyKeep = (work: PlainValue) => {
+    shown.rerender(view(work));
+  };
+  return { asked, hearBeat, wait, setUnsavedWork, theyKeep };
 }
 
 function pieces(drum: string): (string | null)[] {
@@ -125,4 +136,25 @@ test('when the click runs out, what was tapped is kept', async () => {
 
   expect(pieces('snare')).toEqual(['1/4']);
   expect(screen.getByRole('button', { name: 'Start tapping' })).toBeTruthy();
+});
+
+test('tapping is unsaved work until it is kept, and leaves a ruler someone else changed meanwhile', async () => {
+  const { hearBeat, setUnsavedWork, theyKeep } = await startTapping();
+  hearBeat(0);
+  fireEvent.keyDown(screen.getByRole('button', { name: 'Tap here' }), { key: ' ' });
+  expect(setUnsavedWork).toHaveBeenLastCalledWith(true);
+
+  const half = { value: '1/2', isRest: false };
+  const whole = { value: '1/1', isRest: false };
+  theyKeep({
+    rulers: [
+      { sound: 'drums.snare', cells: [whole] },
+      { sound: 'drums.kick', cells: [half, half] },
+    ],
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Keep rhythm' }));
+
+  expect(setUnsavedWork).toHaveBeenLastCalledWith(false);
+  expect(pieces('snare')).toEqual(['1/4']);
+  expect(pieces('kick')).toEqual(['1/2', '1/2']);
 });

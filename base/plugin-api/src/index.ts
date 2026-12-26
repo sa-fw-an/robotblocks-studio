@@ -101,6 +101,7 @@ export type {
   PieceSpace,
 } from './pieces';
 export { useRedrawOnProjectChange } from './redraw-on-change';
+export { useUnsavedWork } from './unsaved-work';
 export { isMotionReduced } from './motion-reduced';
 export { isList, isPlainObject } from './plain-value';
 export { fitsSlotValue } from './slot-check';

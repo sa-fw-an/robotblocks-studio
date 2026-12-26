@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { readExampleFile, readExampleList, runExample } from './example-base';
 import type { ExampleRun, ListedExample } from './example-base';
+import { runMusicText } from './music-base';
 
 // Examples with a block that fails in a headless run, and why.
 const KNOWN_GAPS: Record<string, string[]> = {
@@ -181,4 +182,14 @@ test.each([
   const run = await runExample(readExampleFile(file));
 
   expect(run.turtlesAtStart).toEqual(turtles);
+});
+
+test('both spelling systems for scale degrees play the same scales', async () => {
+  const text = readExampleFile('2-spelling-systems-for-scale-degree.json');
+  const { notes } = (await runMusicText(text)).bookings;
+  const hertzOf = (thread: number) =>
+    notes.flatMap(({ channel, hz }) => (channel.startsWith(`${String(thread)}/`) ? [hz] : []));
+
+  expect(hertzOf(1)).toHaveLength(89);
+  expect(hertzOf(2)).toEqual(hertzOf(1));
 });

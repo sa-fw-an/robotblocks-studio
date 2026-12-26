@@ -137,6 +137,7 @@ function ToolBody(props: ToolFrameProps): ReactNode {
     ...props,
     place: { tool, openedFrom },
     label: shown.definition.title,
+    hasUnsavedWork: shown.open.hasUnsavedWork,
     forgetBlock: () => {
       props.store.forgetBlock(tool);
     },

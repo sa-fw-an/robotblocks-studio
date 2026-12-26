@@ -9,7 +9,9 @@ import type { Theme, UiColorName } from '../../src/themes/theme';
 const NON_TEXT_CONTRAST = 3;
 // Panel and cell borders are quiet, but a grid of empty cells must still show.
 const BORDER_CONTRAST = 1.35;
-const WORD_COLORS: UiColorName[] = ['text', 'muted', 'accent', 'warning'];
+// A button that can't be pressed must look different from one that can.
+const DISABLED_CONTRAST = 1.5;
+const WORD_COLORS: UiColorName[] = ['text', 'muted', 'disabled', 'accent', 'warning'];
 const NON_TEXT_COLORS: UiColorName[] = ['focus', 'error', 'success'];
 const BACKGROUNDS: UiColorName[] = ['bg', 'panel'];
 // The stage's backdrop is a colour name the stage paints behind its drawing, never a block, so no words sit on it.
@@ -52,6 +54,10 @@ describe.each(Object.entries(THEMES))('colours in the %s theme', (_name, theme) 
 
   test('words read well on each background', () => {
     expect(findTooClose(onEachBackground(theme, WORD_COLORS), minimumContrast)).toEqual([]);
+  });
+
+  test('words on a switched-off button differ from words on one that works', () => {
+    expect(contrastRatio(ui.text, ui.disabled)).toBeGreaterThan(DISABLED_CONTRAST);
   });
 
   test('icons and borders show on each background', () => {

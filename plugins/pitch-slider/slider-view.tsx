@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ToolActions, ToolChoices, ToolStatusLine } from '@rbs/plugin-api';
+import { ToolActions, ToolChoices, ToolStatusLine, useUnsavedWork } from '@rbs/plugin-api';
 import type { PluginApi, ToolAction, ToolProps } from '@rbs/plugin-api';
 import { STEP_CHOICES } from './frequencies';
 import { RecordedSlides } from './recorded-slides';
@@ -112,7 +112,8 @@ export function SliderView(props: ToolProps): ReactNode {
   const { api } = props;
   const slider = usePitchSlider(props);
   const player = useSliderPlayer(api);
-  const recorder = useSlideRecorder(api, slider.setRecording);
+  const recorder = useSlideRecorder(api, slider.keepRecording);
+  useUnsavedWork(props.toolWindow, recorder.isRecording);
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
@@ -132,7 +133,7 @@ export function SliderView(props: ToolProps): ReactNode {
           }}
           makeBlocks={slider.makeSlides}
           remove={() => {
-            slider.setRecording([]);
+            slider.keepRecording([]);
           }}
         />
       </div>

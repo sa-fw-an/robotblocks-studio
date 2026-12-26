@@ -2,12 +2,18 @@ import type { BlockId, PluginApi, ProgramApi, ThreadId, ThreadStartCtx } from '@
 import type { SoundMixService } from '../sound/services';
 import musicMemory from './memory';
 import type { MusicSharedMemory } from './memory';
-import { FULL_MIX_VOLUME, makeMixStep, mixVolumeOf, savedMixVolume } from './mix-volumes';
+import { FULL_MIX_VOLUME, makeMixStep, savedMixVolume } from './mix-volumes';
 import type { MixSlider } from './mix-volumes';
 import type { MixedStack, MusicMixerService } from './services';
 import { findSoundingStarts } from './sounding-starts';
 import type { SoundingStart } from './sounding-starts';
-import { isStackMuted, isStackSilent, isStackSoloed, makeToggleStep } from './stack-sound';
+import {
+  heardVolumeOf,
+  isStackMuted,
+  isStackSilent,
+  isStackSoloed,
+  makeToggleStep,
+} from './stack-sound';
 
 /** The program that plays, for the sliders to reach: its project, music's shared memory and each thread's home stack. */
 type LiveRun = {
@@ -29,7 +35,7 @@ function moveThreads(api: PluginApi, run: LiveRun): void {
   api.services.get<SoundMixService>('sound.mix').moveThreads((thread) => {
     const stack = stackOfThread(run, thread);
     if (stack === undefined) return FULL_MIX_VOLUME;
-    return mixVolumeOf(project, stack, run.shared.draggedSlider);
+    return heardVolumeOf(project, stack, run.shared.draggedSlider);
   });
 }
 
@@ -47,7 +53,7 @@ function mixedStack(api: PluginApi, { stack, place }: SoundingStart): MixedStack
   };
 }
 
-// Follows each live run, so a moved slider is heard while a note sounds.
+// Follows each live run, so a moved slider, Mute and Solo are heard while a note sounds.
 function followRuns(api: PluginApi) {
   let run: LiveRun | undefined;
   api.messages.on('program.changed', () => {

@@ -39,8 +39,9 @@ export function usePitchSlider({ api, toolWindow }: ToolProps) {
     setFrequency: (index: number, hz: number) => {
       change({ frequencies: frequencies.map((old, place) => (place === index ? hz : old)) });
     },
-    setRecording: (steps: SlideStep[]) => {
-      change({ recording: steps });
+    // Another person may have changed the rest of the work while it recorded.
+    keepRecording: (steps: SlideStep[]) => {
+      change({ ...restoreWork(toolWindow.savedWork, setup), recording: steps });
     },
     chooseSteps: (steps: number) => {
       setStepsPerOctave(steps);

@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import note from '../blocks/note';
 import pitch from '../blocks/pitch';
-import { STACK_SOUND_ITEMS, isStackSilent } from '../stack-sound';
+import { STACK_SOUND_ITEMS, isStackSilent, threadMixVolume } from '../stack-sound';
 import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
@@ -72,4 +72,10 @@ test('Solo is ticked only on the Start that is soloed', () => {
 
   expect(solo.isTicked?.(project, 's2')).toBe(true);
   expect(solo.isTicked?.(project, 's1')).toBe(false);
+});
+
+test('another plugin’s sound in a muted stack plays at volume 0, whatever its slider says', () => {
+  const pluginData = { music: { muted: ['s1'], soloed: [], stackVolumes: { s1: 40 } } };
+
+  expect(threadMixVolume(playOneNote(pluginData).ctx)).toBe(0);
 });

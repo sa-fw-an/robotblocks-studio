@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import { makeFraction } from '@rbs/plugin-api';
-import type { NewBlock, PlainValue } from '@rbs/plugin-api';
+import type { NewBlock, PlainValue, ToolWindow } from '@rbs/plugin-api';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makeServicePlugin,
@@ -24,7 +24,7 @@ import { HumView } from '../tools/hum-view';
 const KEY_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const C_MAJOR = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 
-/** What the tool did: the blocks it wrote, what its window kept, the previews it played, the keys it tried, and how often it let go of the microphone. */
+/** What the tool did: the blocks it wrote, what its window kept, the previews it played, the keys it tried, and how often it let go of the microphone, and whether it holds unsaved work. */
 type HumRecord = {
   written: NewBlock[][];
   kept: PlainValue[];
@@ -32,6 +32,7 @@ type HumRecord = {
   tried: number[];
   runsStopped: number;
   letGo: number;
+  hasUnsavedWork: boolean;
 };
 
 /** A stand-in microphone: `answer` ends the asking, and `listener` is the tool's, to sing into. */
@@ -117,16 +118,26 @@ function startTool(record: HumRecord, voice: FakeVoice) {
   );
 }
 
+function fakeWindow(record: HumRecord, saved: PlainValue | undefined): ToolWindow {
+  return {
+    ...makeToolWindowStandIn(),
+    savedWork: saved,
+    saveWork: (value) => record.kept.push(value),
+    setUnsavedWork: (hasUnsavedWork) => {
+      record.hasUnsavedWork = hasUnsavedWork;
+    },
+  };
+}
+
 /** Shows the tool with only its needs as stand-ins, in a project at tempo 90 in C major, with what its window kept before. */
 export async function showHum(saved?: PlainValue) {
   const record: HumRecord = {
     ...{ written: [], kept: [], previews: [], tried: [] },
-    ...{ runsStopped: 0, letGo: 0 },
+    ...{ runsStopped: 0, letGo: 0, hasUnsavedWork: false },
   };
   const voice: FakeVoice = { listener: undefined, answer: () => undefined };
   const kernel = await startTool(record, voice);
-  const saveWork = (value: PlainValue) => record.kept.push(value);
-  const toolWindow = { ...makeToolWindowStandIn(), savedWork: saved, saveWork };
+  const toolWindow = fakeWindow(record, saved);
   const { unmount } = render(<HumView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);
   const answer = (given: FollowedVoice) =>
     act(async () => {

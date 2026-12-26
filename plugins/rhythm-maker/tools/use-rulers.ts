@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { BlockId, EditStep, PluginApi, Project, ToolWindow } from '@rbs/plugin-api';
 import { readRulers } from '../read-setup';
-import type { Ruler } from '../rulers';
+import type { Ruler, RulerCell } from '../rulers';
 import { restoreRulers, rulersToSave, upgradeOldRulers } from '../saved-rulers';
 import { makeDrumMachineStep, makeRhythmsStep } from '../write-blocks';
 import type { SaveWords } from '../write-blocks';
@@ -79,6 +79,11 @@ export function useRulers(api: PluginApi, toolWindow: ToolWindow) {
     canUndo: state.history.length > 0,
     editRuler: (index: number, change: (ruler: Ruler) => Ruler) => {
       keepState(changeRuler(state, index, change));
+    },
+    // Another person may have changed the other rulers while this one was tapped.
+    keepTapped: (index: number, cells: RulerCell[]) => {
+      const rulers = restoreRulers(toolWindow.savedWork, state.rulers);
+      keepState(changeRuler({ ...state, rulers }, index, (ruler) => ({ ...ruler, cells })));
     },
     undo: () => {
       keepState(undoChange(state));

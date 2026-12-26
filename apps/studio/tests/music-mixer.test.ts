@@ -1,5 +1,6 @@
 import type { PlainObject, Project, ThreadId } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { messagesDelivered } from '../../../base/kernel/tests/test-plugins';
 import type { MusicMixerService } from '../../../plugins/music/services';
 import type { HitBooking, NoteBooking } from '../../../plugins/sound/services';
 import { runMusicText } from './music-base';
@@ -163,4 +164,28 @@ test('letting go of the slider of a stack someone else deleted changes nothing',
 
   expect(base.program.save()).toBe(saved);
   expect(changes).toEqual([]);
+});
+
+test('Mute and another stack’s Solo quieten a sound that plays already, and taking them off brings it back', async () => {
+  const { base, mixer, moved } = await startMixer(
+    projectText([times(4, noteOf('1/4')), times(4, noteOf('1/4'))]),
+  );
+  const [first = '', second = ''] = mixer.listStacks().map(({ stack }) => stack);
+  mixer.saveVolume(first, 40);
+  await base.engine.play(1);
+  base.clock.advance(0.025);
+  moved.length = 0;
+
+  const mute = () => {
+    mixer.toggleMute(first);
+  };
+  const soloOther = () => {
+    mixer.toggleSolo(second);
+  };
+  for (const press of [mute, mute, soloOther, soloOther]) {
+    press();
+    await messagesDelivered();
+  }
+
+  expect(moved).toEqual([0, 40, 0, 40]);
 });
