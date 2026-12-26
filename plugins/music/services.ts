@@ -37,7 +37,7 @@ export type MusicService = {
   readPlayedByStack(ctx: BlockCtx, stack: BlockId): PlayedSoFar | undefined;
   /** Whether this thread is muted, or silent because another Start is soloed, so another plugin's sound can keep quiet too. */
   isSilent(ctx: BlockCtx): boolean;
-  /** How loud this thread plays in the mix, 0 to 100: its stack's volume in the Mixer, scaled by the whole song's. Undefined when nothing turns it down. A plugin that books its own sound hands it on as `mixVolume`. */
+  /** How loud this thread plays in the mix, 0 to 100: its stack's volume in the Mixer, scaled by the whole song's, or 0 while it is silent. Undefined when nothing turns it down. A plugin that books its own sound hands it on as `mixVolume`. */
   mixVolume(ctx: BlockCtx): number | undefined;
 };
 
