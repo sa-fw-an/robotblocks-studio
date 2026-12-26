@@ -19,6 +19,7 @@ const UI_COLOR_NAMES: readonly UiColorName[] = [
   'border',
   'text',
   'muted',
+  'disabled',
   'accent',
   'selected',
   'focus',

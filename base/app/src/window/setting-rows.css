@@ -132,8 +132,12 @@
 }
 
 :is(.rbs-install-app, .rbs-plugin-tool-buttons button):disabled {
-  color: var(--ui-muted);
+  color: var(--ui-disabled);
   cursor: default;
+}
+
+.rbs-plugin-tool-buttons button:disabled .rbs-icon {
+  color: inherit;
 }
 
 @media (hover: hover) {

@@ -99,9 +99,14 @@
   cursor: pointer;
 }
 
-.rbs-tool-body button:disabled {
-  color: var(--ui-muted);
+.rbs-tool-body :is(button, input):disabled {
+  color: var(--ui-disabled);
   cursor: default;
+}
+
+/* These fade as a whole when they are off, so a dimmer colour as well would hide them. */
+.rbs-tool-body :is(.rbs-icon-button, .rbs-dropdown):disabled {
+  color: var(--ui-muted);
 }
 
 /* A button that is on, like a playing metronome or a held key, takes the accent colour. */
@@ -122,7 +127,7 @@
 .rbs-tool-body button.rbs-tool-main:disabled {
   border-color: transparent;
   background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
-  color: var(--ui-muted);
+  color: var(--ui-disabled);
 }
 
 /* Only a real mouse hovers; hovering changes only the colours. */

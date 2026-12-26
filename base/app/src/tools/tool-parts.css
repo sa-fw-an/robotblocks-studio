@@ -286,6 +286,10 @@
   color: var(--ui-muted);
 }
 
+.rbs-tool-menu button:disabled .rbs-icon {
+  color: inherit;
+}
+
 /* Chips to pick one of a few choices. The chosen one gets a soft accent fill, so the main action stays the strong one. */
 .rbs-tool-choices {
   display: flex;
