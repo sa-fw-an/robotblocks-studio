@@ -7,7 +7,7 @@ small card with five short slides (`welcome-slides.ts`): snap, play, change a va
 keep going. It sits in the workspace's bottom corner, away from the stage and the first blocks, and
 puts a ring around the part it talks about. Keep it at six slides or fewer.
 
-**All the slides** are the "Take a tour" window: 21 slides, each with a picture, a title and a few
+**All the slides** are the "Take a tour" window: 23 slides, each with a picture, a title and a few
 words, with previous and next arrows, a count and dots. It opens only from
 **Take a tour** in the Help menu. It keeps no setting. The slides are listed in `slides.ts`, in this
 order: welcome, the turtle, "Who's making today?", Home, the toolbar, the project menu, the

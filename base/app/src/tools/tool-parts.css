@@ -297,6 +297,8 @@
   border-radius: var(--rbs-radius-badge);
 }
 
+/* So does a switch that stays pressed while its part is on. */
+.rbs-tool-body .rbs-tool-toggle[aria-pressed='true'],
 .rbs-tool-body .rbs-tool-choices button[aria-pressed='true'] {
   border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
   background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));

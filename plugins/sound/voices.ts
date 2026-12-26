@@ -54,7 +54,7 @@ export function pickVoiceToSteal(
 }
 
 // Each synth but the electronic one plays as one voice, so a thread's next note cuts the last
-// one's fade-out. Overlapping, AM, FM and duo notes would be 2 dB too loud (measured).
+// one's fade-out. Overlapping, AM, FM and duo notes would be 2 dB too loud.
 export function isSingleVoice(sound: VoiceSound): boolean {
   if (sound.kind === 'designed-synth') return true;
   return sound.kind === 'synth' && sound.synth !== 'electronic';

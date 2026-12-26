@@ -45,13 +45,13 @@ test('a project from before with a name no folder can have can still be deleted'
   expect(listNames()).not.toContain('..');
 });
 
-test("a stranger's words are shown in the terminal with hidden codes written out", () => {
-  const words = 'Añu ❤ 名\u001b[2J\u009b2J\u202eevil\u200b\u{e0041}\n';
+test("a caller's words are shown in the terminal with hidden codes written out", () => {
+  const words = 'Añu ❤ 名\u001b[2J\u009b2J\u202eturned\u200b\u{e0041}\n';
 
   const line = toPlainText({ words });
 
   expect(line).toContain('Añu ❤ 名');
-  expect(line).toContain('\\u009b2J\\u202eevil\\u200b\\udb40\\udc41');
+  expect(line).toContain('\\u009b2J\\u202eturned\\u200b\\udb40\\udc41');
   expect(line).not.toMatch(/\p{C}/u);
   expect(JSON.parse(line)).toEqual({ words });
 });

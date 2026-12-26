@@ -99,7 +99,7 @@ const LIBRARY_RULES = [
 ];
 
 // The libraries the server may use, with their types. jsonwebtoken may be used only in server/git-planet/.
-const SERVER_LIBRARIES = 'express|express-rate-limit|cors|octokit|jsonwebtoken';
+const SERVER_LIBRARIES = 'express|express-rate-limit|octokit|jsonwebtoken';
 const SERVER_LIBRARY_PATH = `(^|node_modules/)(@types/)?(${SERVER_LIBRARIES})(/|$)`;
 const JSONWEBTOKEN_PATH = '(^|node_modules/)(@types/)?jsonwebtoken(/|$)';
 

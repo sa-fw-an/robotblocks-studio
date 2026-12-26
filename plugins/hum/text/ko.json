@@ -1,0 +1,21 @@
+{
+  "stop": "정지",
+  "play": "재생",
+  "makeBlocks": "블록 만들기",
+  "updateBlocks": "블록 업데이트",
+  "more": "동작 더 보기",
+  "octaveUp": "옥타브 올리기",
+  "octaveDown": "옥타브 내리기",
+  "clear": "지우기",
+  "tempo": "빠르기 (1분당 박 수)",
+  "rest": "쉼표",
+  "split": "나누기",
+  "delete": "삭제",
+  "steps": {
+    "makeNotes": "음표 블록 만들기"
+  },
+  "status": {
+    "made": "음표 블록을 만들었어요. 실행 취소로 되돌릴 수 있어요.",
+    "updated": "음표 블록을 업데이트했어요. 실행 취소로 되돌릴 수 있어요."
+  }
+}

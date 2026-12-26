@@ -109,7 +109,7 @@ block (`code-shape.ts`). Everything but the method comes from the block's defini
 plugins are switched on or off, so writing and reading the code never makes them again.
 
 - A block's method is its short name in camelCase: `turtle.pen-up` is `penUp`. The table in
-  `method-names.ts` names the few that differ: four older names, like `music.note` as `playNote`,
+  `method-names.ts` names the few that differ: four names, like `music.note` as `playNote`,
   and blocks whose short name another block has too, like `stage.left` as `stageLeft`.
 - **Method names are released names: they never change**, or saved code stops reading back.
 - No two blocks share a method, so each call reads back as one block. Two that do stop the
@@ -119,7 +119,7 @@ plugins are switched on or off, so writing and reading the code never makes them
 - Values are checked with `fitsSlotValue`, the check opening a project file makes, so a value
   that can't be saved can't be typed either (`slot-check.ts`).
 - A block whose own default doesn't fit its slot has no code shape, since its code couldn't be
-  read back. Today every block has one.
+  read back.
 - With the logic plugin off, `for`, `if` and `while` are words the code can't read.
 
 ## Needs

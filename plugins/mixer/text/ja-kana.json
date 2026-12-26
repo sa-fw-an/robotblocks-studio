@@ -1,0 +1,10 @@
+{
+  "title": "ミキサー",
+  "play": "じっこう",
+  "stop": "ていし",
+  "turtle": "タートル {number}",
+  "mute": "ミュート",
+  "muteOf": "ミュート: {name}",
+  "solo": "ソロ",
+  "soloOf": "ソロ: {name}"
+}

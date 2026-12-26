@@ -10,7 +10,7 @@ import { send, sendAs, startPlanet } from './planet-server.ts';
 import { asDataUrl, pngOfSize } from './sample-pictures.ts';
 import { signedInAs } from './test-accounts.ts';
 
-// No mocks: a stranger's calls run end to end against the local stand-in for GitHub.
+// No mocks: the calls run end to end against the local stand-in for GitHub.
 const folder = useTemporaryLocalGithub();
 const repos = join(folder, 'repos', 'local');
 
@@ -38,7 +38,7 @@ test('a commit message that looks like a git option is only words', async () => 
   const address = await startPlanet();
   const { repoName } = await createProject(address, { repoName: 'option-song' });
 
-  const commitMessage = '--amend; $(touch pwned)';
+  const commitMessage = '--amend; $(touch made-file)';
   await send(address, 'PUT', '/edit', { repoName, projectData: 'dHdv', commitMessage });
 
   const { body } = await send(address, 'GET', `/commitHistory?repoName=${repoName}`);

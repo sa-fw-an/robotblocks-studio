@@ -19,7 +19,7 @@ How to talk about blocks:
 - When your words suggest a change to the project but you write no program, say in a sentence what you would change, then end your answer with ${CHANGE_MARK} on its own line. The app then offers to make that change. Leave the mark out of every other answer.
 - You can't press buttons in the app. When the learner asks you to clear the workspace, undo, play or stop, say in one short sentence that the Builder can do that, then end with ${BUILDER_MARK} on its own line, and write no program.`;
 
-/** Without the second sentence, models said a tune and drums can't play together, then did it when asked again. */
+/** Without the second sentence, a model may refuse what blocks can do together, like a tune with drums. */
 export const CAN_DO = `The list of every block is all the blocks in this app. Most wishes are possible by putting blocks together, so find a way and do all of what the learner asks before you decide something can't be done. If they ask for something no block can do, say so kindly and offer the closest thing that is possible.`;
 
 /** How to write a program the way the app's example projects are written. */

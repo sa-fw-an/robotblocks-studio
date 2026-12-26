@@ -1,0 +1,10 @@
+{
+  "title": "מיקסר",
+  "play": "נגן",
+  "stop": "עצור",
+  "turtle": "צב {number}",
+  "mute": "השתק",
+  "muteOf": "השתק: {name}",
+  "solo": "סולו",
+  "soloOf": "סולו: {name}"
+}

@@ -1,0 +1,9 @@
+{
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "turtle": "tısbağa {number}",
+  "mute": "Səssiz et",
+  "muteOf": "Səssiz et: {name}",
+  "solo": "Solo",
+  "soloOf": "Solo: {name}"
+}

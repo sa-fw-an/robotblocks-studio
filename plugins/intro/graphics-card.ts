@@ -2,7 +2,7 @@
 const DRAWN_BY_PROCESSOR = /swiftshader|llvmpipe|softpipe|basic render/i;
 
 /** Whether the processor would draw the 3D film, as on a computer without a graphics card. Building the film would
-    then freeze the page, for half a minute or more on a slow computer. */
+    then freeze the page. */
 export function isDrawnByProcessor(): boolean {
   const gl = document.createElement('canvas').getContext('webgl2');
   if (gl === null) return false;

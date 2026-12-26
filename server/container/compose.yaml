@@ -5,7 +5,7 @@
 # The reports page has a door of its own, for this computer only: this computer -> reports-door -> server
 #
 # Only the doors can be called, and only the exit can call out. Both just pass bytes on. The server reads
-# what strangers send, so it sits on a network of its own with no way to the internet or to this computer.
+# what anyone sends, so it sits on a network of its own with no way to the internet or to this computer.
 
 name: rbs-public
 
@@ -36,7 +36,7 @@ services:
       # Node's fetch goes through the exit.
       NODE_USE_ENV_PROXY: '1'
       HTTPS_PROXY: http://exit:8080
-      # The reports page. The door for strangers never leads to this port.
+      # The reports page. The public door never leads to this port.
       REPORTS_PORT: '8788'
       REPORTS_HOST: 0.0.0.0
     networks: [inside]
@@ -61,7 +61,7 @@ services:
     <<: *locked
     command: [node, container/door.ts]
     networks: [inside, outside]
-    # 127.0.0.1: only this computer can call it, so strangers must come through your tunnel or reverse
+    # 127.0.0.1: only this computer can call it, so everyone else comes through your tunnel or reverse
     # proxy. Never take it out: Docker opens a port past the computer's firewall.
     ports: ['127.0.0.1:${PUBLIC_PORT:-8790}:8787']
     # What the system keeps of each connection counts as the door's memory too, so it stays small.

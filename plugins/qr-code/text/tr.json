@@ -1,0 +1,11 @@
+{
+  "title": "QR kodu",
+  "description": "Bir bağlantıyı, telefon kamerasının açabileceği bir resim olarak gösterir.",
+  "howTo": "Bağlantıyı açmak için bir telefonun kamerasını ona doğrult.",
+  "pictureOf": "{link} için QR kodu",
+  "onlyHere": "Bu bağlantı yalnızca bu bilgisayarda açılır; başka bir telefon veya tablet onu kullanamaz.",
+  "tooLong": "Bu bağlantı bir QR kodu için çok uzun. Onun yerine kopyala.",
+  "save": "PNG olarak kaydet",
+  "close": "Kapat",
+  "notSaved": "Resim kaydedilemedi."
+}

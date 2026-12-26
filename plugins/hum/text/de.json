@@ -1,0 +1,57 @@
+{
+  "title": "Summen zu Blöcken",
+  "description": "Summe, singe oder pfeife eine Melodie und bekomme sie als Notenblöcke.",
+  "toolLine": "Summe eine Melodie und behalte sie als Blöcke",
+  "record": "Aufnehmen",
+  "stop": "Anhalten",
+  "play": "Spielen",
+  "makeBlocks": "Blöcke machen",
+  "updateBlocks": "Blöcke aktualisieren",
+  "more": "Mehr Aktionen",
+  "fitKey": "In die Tonart des Projekts verschieben",
+  "octaveUp": "Oktave höher",
+  "octaveDown": "Oktave tiefer",
+  "clear": "Leeren",
+  "tempo": "Tempo (Schläge pro Minute)",
+  "howTo": "Drück auf Aufnehmen und summe, singe oder pfeife dann eine Melodie. Mit „da da da“ ist jede Note gut zu hören.",
+  "privacy": "Deine Stimme bleibt auf diesem Gerät. Der Ton wird weder gespeichert noch gesendet: Nur die Noten kommen in dein Projekt.",
+  "notes": "Noten deiner Melodie",
+  "rest": "Pause",
+  "note": "Note {number}: {pitch}, {length}",
+  "selected": "{number} von {count}: {pitch}",
+  "lower": "Tiefer",
+  "higher": "Höher",
+  "length": "Länge der Note",
+  "split": "Teilen",
+  "join": "Mit der nächsten verbinden",
+  "delete": "Löschen",
+  "steps": {
+    "makeNotes": "Notenblöcke machen"
+  },
+  "status": {
+    "ready": "Bereit zum Zuhören.",
+    "asking": "Erlaube das Mikrofon, wenn dein Browser fragt.",
+    "listening": "Ich höre zu. Summe mit den Lichtern oder in deinem eigenen Tempo.",
+    "playing": "Deine Melodie wird gespielt.",
+    "oneNote": "1 Note.",
+    "notes": "{count} Noten.",
+    "ownTempo": "Du hast mit etwa {tempo} Schlägen pro Minute gesummt, darum ist das Tempo jetzt {tempo}.",
+    "made": "Die Notenblöcke sind gemacht. Rückgängig nimmt sie zurück.",
+    "updated": "Die Notenblöcke sind aktualisiert. Rückgängig nimmt es zurück.",
+    "fitted": "Deine Melodie ist jetzt in der Tonart des Projekts.",
+    "fits": "Deine Melodie passt schon so gut wie möglich zur Tonart des Projekts."
+  },
+  "ended": {
+    "play": "Die Aufnahme wurde angehalten, weil das Programm gestartet ist.",
+    "longest": "Die Aufnahme wurde nach 3 Minuten angehalten, länger geht es nicht.",
+    "left": "Die Aufnahme wurde angehalten, weil du die Seite verlassen hast.",
+    "unplugged": "Die Aufnahme wurde angehalten, weil das Mikrofon ausgeschaltet wurde."
+  },
+  "problem": {
+    "refused": "Das Mikrofon ist nicht erlaubt. Erlaube es für diese Seite in deinem Browser und drück dann noch einmal auf Aufnehmen.",
+    "missing": "Kein Mikrofon gefunden. Schließ eines an und drück dann noch einmal auf Aufnehmen.",
+    "busy": "Das Mikrofon kann gerade nicht benutzt werden. Vielleicht benutzt es eine andere App.",
+    "silent": "Es war nichts zu hören. Prüf, ob dein Mikrofon an ist, und geh näher heran.",
+    "noNotes": "Es waren keine klaren Noten zu hören. Summe etwas lauter, an einem ruhigeren Ort."
+  }
+}

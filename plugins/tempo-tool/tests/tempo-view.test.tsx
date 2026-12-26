@@ -82,7 +82,7 @@ test('a typed tempo counts when Enter is pressed', async () => {
   expect(tempoOf('Metronome 1')).toBe('144');
 });
 
-test('"Every tool that writes blocks undoes in one step": Make blocks writes a set-tempo per metronome in one edit step', async () => {
+test('Make blocks writes a set-tempo per metronome in one edit step', async () => {
   const record = await showTempo(TWO_TEMPO_BLOCKS);
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));

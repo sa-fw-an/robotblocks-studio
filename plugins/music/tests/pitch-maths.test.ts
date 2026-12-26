@@ -57,21 +57,20 @@ test('a pitch is saved in one fixed form and shown with ♯ and ♭', () => {
   expect(pitchToText({ name: 'tib', octave: 3 })).toBe('ti♭ 3');
 });
 
-// Ported from the v4 singer tests: sol 4, G4 and g4 are all 392 Hz.
-test('The pitch maths passes the v4 singer tests, ported: sol 4, G4 and g4 are 392 Hz', () => {
+test('sol 4, G4 and g4 are 392 Hz', () => {
   expect(Math.round(hertzOfPitch('sol', 4))).toBe(392);
   expect(Math.round(hertzOfPitch('G', 4))).toBe(392);
   expect(Math.round(hertzOfPitch('g', 4))).toBe(392);
   expect(Math.round(hertzOf(55, 440))).toBe(392);
 });
 
-test('The pitch maths passes the v4 singer tests, ported: tuning A4 sets C0', () => {
+test('tuning A4 sets C0', () => {
   expect(hertzOfPitch('A', 4)).toBe(440);
   expect(hertzOfPitch('C', 0)).toBeCloseTo(16.35, 2);
   expect(hertzOfPitch('C', 0, { ...C_MAJOR, a4: 441 })).toBeCloseTo(16.39, 2);
 });
 
-test('The pitch maths passes the v4 singer tests, ported: scalar and semitone moves from sol', () => {
+test('scalar and semitone moves from sol', () => {
   const la = stepPitch({ name: 'sol', octave: 4 }, 1, C_MAJOR);
   expect(la).toEqual({ name: 'la', octave: 4 });
   expect(Math.round(hertzOfPitch(la.name, la.octave))).toBe(440);
@@ -79,7 +78,7 @@ test('The pitch maths passes the v4 singer tests, ported: scalar and semitone mo
   expect(Math.round(hertzOf((semitoneOf(la, C_MAJOR) ?? 0) - 2, 440))).toBe(392);
 });
 
-test('The pitch maths passes the v4 singer tests, ported: scalar transforms in C and G major', () => {
+test('scalar transforms in C and G major', () => {
   const c4 = 48;
   expect(stepAlongScale(c4, C_MAJOR.scale, 2)).toBe(c4 + 4);
   expect(stepAlongScale(c4 + 7, G_MAJOR.scale, 3)).toBe(c4 + 12);

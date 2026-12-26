@@ -60,20 +60,20 @@ test('the page shows each reported project with its reasons, the most reported f
   expect(html.indexOf('id=twice')).toBeLessThan(html.indexOf('id=once'));
 });
 
-test("a stranger's words never become part of the page's code", async () => {
+test("a caller's words never become part of the page's code", async () => {
   const planet = await startPlanet();
   const words = `"><script>alert(1)</script><img src=x onerror='alert(1)'>`;
   await makeReported(planet, 'tricky', [words]);
   await send(planet, 'PUT', '/details', {
     repoName: 'tricky',
     projectName: '<script>x</script>',
-    description: '</p><form action="//evil.test">',
+    description: '</p><form action="//other.test">',
     tags: [],
   });
 
   const html = await readPage(await startPage());
 
-  expect(html).not.toMatch(/<script|<img src=x|<form action="\/\/evil/);
+  expect(html).not.toMatch(/<script|<img src=x|<form action="\/\/other/);
   expect(html).toContain('&lt;script&gt;alert(1)');
 });
 
@@ -214,12 +214,12 @@ test('another website can neither press a button nor read the page', async () =>
   const page = await startPage();
   await makeReported(planet, 'safe', ['Rude']);
 
-  for (const origin of ['https://evil.test', 'http://localhost:5173', 'null']) {
+  for (const origin of ['https://other.test', 'http://localhost:5173', 'null']) {
     expect(await press(page, 'delete', { repoName: 'safe' }, origin)).toBe(403);
   }
   expect(await isOpenToOthers(planet, 'safe')).toBe(true);
-  expect(await statusForHost(page, 'evil.test')).toBe(403);
-  expect(await statusForHost(page, 'localhost.evil.test')).toBe(403);
+  expect(await statusForHost(page, 'other.test')).toBe(403);
+  expect(await statusForHost(page, 'localhost.other.test')).toBe(403);
   expect(await statusForHost(page, 'localhost:9999')).toBe(200);
 });
 

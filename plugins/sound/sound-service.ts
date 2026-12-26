@@ -1,5 +1,5 @@
 import { FALLBACK_SYNTH, MIDDLE_C_HZ } from './instruments';
-import { toLoudness } from './loudness';
+import { LOUDEST_VOLUME, toLoudness } from './loudness';
 import { playPreview } from './preview';
 import type { PreviewParts } from './preview';
 import { asHit, asNote, filesOf, isTuned } from './source-sounds';
@@ -35,6 +35,8 @@ export type FullSoundService = SoundService & {
   untilQuiet(): Promise<void>;
   // Every instrument added so far and where its sound comes from, so an offline render plays the same.
   instrumentSources(): Map<string, InstrumentSource>;
+  // What books a preview's sounds at clock times, for the `sound.clock` service.
+  previewParts: PreviewParts;
 };
 
 const FALLBACK: InstrumentSource = { kind: 'synth', synth: FALLBACK_SYNTH, hz: MIDDLE_C_HZ };
@@ -45,6 +47,7 @@ type Sound = Omit<VoiceRequest, 'loudness' | 'endLoudness'> & {
   volume: number;
   endVolume?: number;
   defaultVolume?: number;
+  mixVolume?: number;
 };
 type Untimed<Booking> = Omit<Booking, 'at'>;
 
@@ -116,7 +119,7 @@ function soundingSeconds(state: SoundState, sound: VoiceSound, length: number): 
 
 // `start` is a clock time.
 function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
-  const { instrument, volume, endVolume, defaultVolume, ...voice } = sound;
+  const { instrument, volume, endVolume, defaultVolume, mixVolume, ...voice } = sound;
   const { channel } = voice;
   const length = Math.max(voice.length, SHORTEST_SECONDS);
   const end = start + soundingSeconds(state, voice.sound, length);
@@ -134,6 +137,7 @@ function bookAt(state: SoundState, sound: Untimed<Sound>, start: number): void {
     loudness: toLoudness(volume, defaultVolume),
   };
   if (endVolume !== undefined) request.endLoudness = toLoudness(endVolume, defaultVolume);
+  if (mixVolume !== undefined) request.mix = mixVolume / LOUDEST_VOLUME;
   if (fading.length > 0) request.isFollowingOn = true;
   const id = state.output.startVoice(request);
   state.voices.push({ id, channel, instrument, start, end, silentAt });
@@ -347,5 +351,6 @@ export function makeSoundService(
     },
     untilQuiet: () => state.quiet,
     instrumentSources: () => new Map(state.registered),
+    previewParts: previewParts(state),
   };
 }

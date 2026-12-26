@@ -2,7 +2,12 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { beforeEach, expect, test, vi } from 'vitest';
 import plugin from '../main';
 import { BUILT_IN_INSTRUMENTS } from '../instruments';
-import type { SoundMicService, SoundNamesService } from '../services';
+import type {
+  SoundMicService,
+  SoundMixService,
+  SoundNamesService,
+  SoundService,
+} from '../services';
 import { findSoundStatus, showWhileLoading } from '../sound-status';
 import { makeFakeApi, makeFakeOutput } from './fakes';
 
@@ -20,10 +25,11 @@ function startedApi(slotValues: PlainValue[] = []) {
 beforeEach(() => {
   fake.events.length = 0;
   fake.setUnlocked(false);
+  fake.clock.now = 0;
   vi.stubGlobal('window', new EventTarget());
 });
 
-test('"the sound plugin swaps in the audio clock"', () => {
+test('the sound plugin swaps in the audio clock', () => {
   const { clocks } = startedApi();
   expect(clocks).toEqual([fake.output]);
 });
@@ -33,7 +39,19 @@ test('start adds the named instruments, like sound.piano and the simple synths',
   expect(sound().listInstruments()).toEqual(expect.arrayContaining(['sound.piano', 'sound.sine']));
 });
 
-test('"First note of every instrument is heard (preload test)."', async () => {
+test('a preview before the first Play sounds at once, though the run clock is still the page clock', () => {
+  const { api } = makeFakeApi({ now: 60 });
+  fake.clock.now = 2;
+  void plugin.start?.(api);
+
+  api.services
+    .get<SoundService>('sound')
+    .playNow({ channel: 'tool', instrument: 'sound.sine', hz: 440, length: 1, volume: 50 });
+
+  expect(fake.events).toContainEqual(expect.objectContaining({ kind: 'start', at: 2 }));
+});
+
+test('every instrument is loaded before its first note', async () => {
   const everyInstrument = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
   const { api, holds, sound } = startedApi(everyInstrument);
   await plugin.run?.prepare?.(api, LIVE_RUN);
@@ -70,7 +88,7 @@ test('prepare skips slot values that are not names', async () => {
   await expect(plugin.run?.prepare?.(api, LIVE_RUN)).resolves.toBeUndefined();
 });
 
-test('"Play pressed during the Stop fade waits", then gets ready', async () => {
+test('Play pressed during the Stop fade waits, then gets ready', async () => {
   const { api } = startedApi();
   plugin.run?.stopped?.(api);
   let isReady = false;
@@ -206,7 +224,7 @@ function stubMicrophone(events: string[]): void {
   );
 }
 
-test('"stop() lets go": turning the sound plugin off lets go of the microphone', async () => {
+test('turning the sound plugin off lets go of the microphone', async () => {
   const events: string[] = [];
   stubMicrophone(events);
   const { api } = startedApi();
@@ -223,4 +241,12 @@ test('sound.names gives an own instrument its picker words, and another plugin i
 
   expect(names.nameOf('sound.flute')).toBe('instruments.flute');
   expect(names.nameOf('timbre.bright')).toBe('timbre.bright');
+});
+
+test('sound.mix hands each thread its volume as a share of full', () => {
+  const { api } = startedApi();
+
+  api.services.get<SoundMixService>('sound.mix').moveThreads((thread) => thread * 10);
+
+  expect(fake.events).toContainEqual({ kind: 'mixes', ofThreads1To3: [0.1, 0.2, 0.3] });
 });

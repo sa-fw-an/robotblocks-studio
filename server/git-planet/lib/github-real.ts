@@ -129,7 +129,7 @@ export const githubReal: GitHost = {
       name: fitName(name),
       description: fitDescription(description),
       private: false,
-      // Planet uses none of these, and strangers could write there with nobody looking.
+      // Planet uses none of these, and anyone could write there with nobody looking.
       has_issues: false,
       has_projects: false,
       has_wiki: false,
@@ -258,7 +258,7 @@ export const githubReal: GitHost = {
       owner: config.org,
       repo,
       title,
-      // With an invisible space after it, an @name in a stranger's words calls nobody.
+      // With an invisible space after it, an @name in a caller's words calls nobody.
       body: body.replaceAll('@', '@\u200b'),
       labels,
     });

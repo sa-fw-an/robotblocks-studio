@@ -2,6 +2,7 @@ import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
+import type { QrCodeService } from '../../qr-code/services';
 import type { ServerAnswer, ServerCheckService } from '../../server-check/services';
 import contents from '../main';
 import info from '../plugin';
@@ -11,11 +12,12 @@ import english from '../text/en.json' with { type: 'json' };
 const findEnglish = makeFindWords({ rooms: english });
 
 /** Starts the plugin with a stand-in server-check, whose server gives `answer` to every call. `watchers` holds who
- * listens to the server's connection. */
+ * listens to the server's connection. `showQrCode` stands in for the qr-code plugin. */
 export function startRooms(
   answer: ServerAnswer = { isOk: false, error: 'no-answer' },
   base: Partial<BaseParts> = {},
   watchers = new Set<object>(),
+  showQrCode: QrCodeService['show'] = () => undefined,
 ) {
   const service: ServerCheckService = {
     checkFeature: () => Promise.resolve({ isOn: true, address: 'http://rooms.test' }),
@@ -33,6 +35,7 @@ export function startRooms(
     [
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('server-check', { 'server-check': service }),
+      makeServicePlugin('qr-code', { 'qr-code': { show: showQrCode } }),
     ],
     [info.name],
     { ...makeBaseStandIns(), findText: findEnglish, ...base },

@@ -301,6 +301,12 @@
   display: grid;
 }
 
+/* A title in a dialog's words can be one long word, which must not run off the box. */
+.planet-form,
+.planet-question {
+  overflow-wrap: anywhere;
+}
+
 /* The dialogs' forms. */
 .planet-form {
   display: grid;

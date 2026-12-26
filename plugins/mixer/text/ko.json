@@ -1,0 +1,10 @@
+{
+  "title": "믹서",
+  "play": "재생",
+  "stop": "정지",
+  "turtle": "거북이 {number}",
+  "mute": "음소거",
+  "muteOf": "음소거: {name}",
+  "solo": "솔로",
+  "soloOf": "솔로: {name}"
+}

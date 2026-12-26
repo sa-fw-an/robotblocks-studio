@@ -51,7 +51,7 @@ test('the exit opens a way only to the hosts named, only by https', async () => 
 
   expect(await askFor(exit, 'ai.example.org:443')).toBe(200);
   expect(await askFor(exit, 'ai.example.org:22')).toBe(403);
-  expect(await askFor(exit, 'evil-ai.example.org:443')).toBe(403);
+  expect(await askFor(exit, 'not-ai.example.org:443')).toBe(403);
   expect(await askFor(exit, '192.168.1.1:443')).toBe(403);
   expect((await fetch(`http://127.0.0.1:${exit}/ai.example.org`)).status).toBe(403);
 });

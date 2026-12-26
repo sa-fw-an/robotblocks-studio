@@ -45,7 +45,7 @@ test('a project without mic blocks never asks', async () => {
   expect(events).toEqual([]);
 });
 
-test('"A headless run must not ask for a device": a headless run never asks', async () => {
+test('a headless run never asks', async () => {
   const { mic, events } = makeFakeMic(true, HEARD);
   const world = await startMic(mic, USES_MIC);
 
@@ -84,7 +84,7 @@ test('Stop lets go of the microphone', async () => {
   expect(events).toEqual(['open', 'close']);
 });
 
-test('"stop() lets go": turning the plugin off lets go of the microphone', async () => {
+test('turning the plugin off lets go of the microphone', async () => {
   const { mic, events } = makeFakeMic(true, HEARD);
   const world = await startMic(mic, USES_MIC);
   await world.prepare(false);

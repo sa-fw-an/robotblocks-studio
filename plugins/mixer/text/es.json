@@ -1,0 +1,23 @@
+{
+  "title": "Mezclador",
+  "description": "Elige el volumen de cada pila, y siléncialo o escúchala sola.",
+  "toolLine": "Equilibra el volumen de cada pila",
+  "play": "Tocar",
+  "stop": "Parar",
+  "song": "Toda la canción",
+  "stacks": "Pilas que suenan",
+  "turtle": "tortuga {number}",
+  "volumeOf": "Volumen de {name}",
+  "mute": "Silenciar",
+  "muteOf": "Silenciar {name}",
+  "solo": "Solo",
+  "soloOf": "Solo {name}",
+  "showBlocks": "{name}: mostrar sus bloques",
+  "noStacks": "Pon una nota en un bloque empezar y su volumen aparecerá aquí.",
+  "status": {
+    "none": "Todavía no suena nada.",
+    "all": "Arrastra un control para cambiar la mezcla. Las pilas que solo dibujan no aparecen.",
+    "muted": "Se oyen {heard} de {count} pilas. Las demás están silenciadas.",
+    "solo": "Solo está activado: se oyen {heard} de {count} pilas."
+  }
+}

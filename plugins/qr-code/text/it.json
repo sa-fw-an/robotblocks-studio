@@ -1,0 +1,11 @@
+{
+  "title": "Codice QR",
+  "description": "Mostra un link come immagine che la fotocamera di un telefono può aprire.",
+  "howTo": "Inquadralo con la fotocamera di un telefono per aprire il link.",
+  "pictureOf": "Codice QR di {link}",
+  "onlyHere": "Questo link si apre solo su questo computer, quindi un altro telefono o tablet non può usarlo.",
+  "tooLong": "Questo link è troppo lungo per un codice QR. Copialo.",
+  "save": "Salva come PNG",
+  "close": "Chiudi",
+  "notSaved": "Non è stato possibile salvare l’immagine."
+}

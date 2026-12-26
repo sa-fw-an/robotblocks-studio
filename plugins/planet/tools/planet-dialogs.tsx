@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { MyProject } from '../planet-memory';
+import type { PlaylistSummary, PlaylistWords } from '../read-playlists';
 import type { SharedProject } from '../read-projects';
 import { AccountDialog } from './account-dialog';
 import { ChangePasswordDialog, DeleteAccountDialog } from './account-forms';
@@ -9,15 +10,23 @@ import { MomentDialog } from './moment-dialog';
 import { idOf } from './moments';
 import type { Moment } from './moments';
 import { wordsOf } from './moment-row';
+import { isAboutPlaylist, PlaylistDialog } from './playlist-dialogs';
 import { ProjectForm } from './project-forms';
 import { ProjectViewer } from './project-viewer';
 import { TutorialDialog } from './tutorial-dialog';
 import type { Planet } from './use-planet';
-import { WordsDialog } from './words-dialog';
+import { MOST_REASON_CHARS, WordsDialog } from './words-dialog';
+
+/** One project up close. From a playlist, `among` is all its projects, to go to the next one. */
+type ViewerDialog = {
+  kind: 'viewer';
+  project: SharedProject;
+  among?: readonly SharedProject[];
+};
 
 /** What is open over Planet, if anything: a project up close, a question, a form, or How it works. */
 export type Dialog =
-  | { kind: 'viewer'; project: SharedProject }
+  | ViewerDialog
   | { kind: 'track' }
   | { kind: 'share'; target: MyProject }
   | { kind: 'details'; target: MyProject }
@@ -32,6 +41,12 @@ export type Dialog =
   | { kind: 'report'; project: NamedProject }
   | { kind: 'branch'; target: MyProject }
   | { kind: 'offer'; target: MyProject }
+  // A new playlist has no id yet. `start` is what its boxes start with.
+  | { kind: 'playlistWords'; playlistId: string | null; start: PlaylistWords }
+  // `from` is the project up close it was opened from, which comes back after it.
+  | { kind: 'addToPlaylist'; from: ViewerDialog }
+  | { kind: 'deletePlaylist'; playlist: PlaylistSummary }
+  | { kind: 'reportPlaylist'; playlist: PlaylistSummary }
   | { kind: 'tutorial' }
   | { kind: 'account' }
   | { kind: 'changePassword' }
@@ -48,9 +63,8 @@ export type DialogProps<Kind extends Dialog['kind']> = {
 
 type OwnProps<Kind extends Dialog['kind']> = Omit<DialogProps<Kind>, 'showMaker'>;
 
-// Fits a branch name GitHub takes, and a short reason for a report.
+// Fits a branch name GitHub takes.
 const MOST_BRANCH_CHARS = 40;
-const MOST_REASON_CHARS = 300;
 
 function SaveMoment({ planet, dialog, ask }: OwnProps<'moment'>): ReactNode {
   const { target, then } = dialog;
@@ -219,6 +233,13 @@ function Viewer({ planet, dialog, ask, showMaker }: DialogProps<'viewer'>): Reac
     <ProjectViewer
       planet={planet}
       project={dialog.project}
+      among={dialog.among ?? []}
+      showOther={(project) => {
+        ask({ ...dialog, project });
+      }}
+      addToPlaylist={() => {
+        ask({ kind: 'addToPlaylist', from: dialog });
+      }}
       close={() => {
         ask(null);
       }}
@@ -236,6 +257,7 @@ function Viewer({ planet, dialog, ask, showMaker }: DialogProps<'viewer'>): Reac
 /** The dialog open over Planet now. */
 export function PlanetDialog(props: DialogProps<Dialog['kind']>): ReactNode {
   const { planet, dialog, ask } = props;
+  if (isAboutPlaylist(dialog)) return <PlaylistDialog planet={planet} dialog={dialog} ask={ask} />;
   switch (dialog.kind) {
     case 'viewer':
       return <Viewer {...props} dialog={dialog} />;

@@ -90,7 +90,7 @@ function readTuningFile(fileName: string, text: string): CustomTemperament | Sca
   return { problem: 'wrongType' };
 }
 
-/** Load a .scl or .json file into the custom temperament, or save the temperament shown as one: two menu actions, the hidden picker, and what went wrong. */
+/** Load a .scl or .json file into the custom temperament, or save the temperament shown as one: the menu actions, the hidden picker, and what went wrong. */
 export function useScalaActions({ api, name, shown, loadScala, showCustom }: ScalaParts) {
   const [problem, setProblem] = useState<ScalaProblem | undefined>(undefined);
   const picker = useRef<HTMLInputElement>(null);

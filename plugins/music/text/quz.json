@@ -933,7 +933,7 @@
   },
   "current-interval": {
     "label": "kunan intervalo",
-    "help": "Qhipa notapa ñawpaq iskay kunkankunapa chawpinpi intervalo, P5 (hunt’asqa pichqa kaq) utaq m3 (sullk’a kimsa kaq) hina. ↓ nisqaqa iskay kaq aswan uray kasqanta niyta munan."
+    "help": "Qhipa notapa ñawpaq iskay kunkankunapa chawpinpi intervalo, hunt’asqa pichqa kaq utaq sullk’a kimsa kaq hina."
   },
   "measure-semitones": {
     "label": "kuskan tonokuna chawpinpi",

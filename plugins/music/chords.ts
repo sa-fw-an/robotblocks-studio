@@ -27,7 +27,7 @@ function semitone(...notes: (readonly [number, number])[]): ChordNote[] {
   return notes.map(([letters, semitones]) => ({ steps: 0, semitones, letters }));
 }
 
-// Scale steps follow the key; the others count semitones. The suspended chords are ours.
+// Scale steps follow the key; the others count semitones.
 // `chord` always plays the root as written, so an inversion puts its lowest notes below the root.
 const CHORD_NOTES: Record<string, readonly ChordNote[]> = {
   'triad-root': scalar(0, 2, 4),

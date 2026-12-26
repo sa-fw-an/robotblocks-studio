@@ -7,16 +7,18 @@ import type { MusicSettingsService } from '../music/services';
 import { scoreDrum } from './drum-names';
 import { drumOf, drumOfKeyAt, instrumentOf, programOf } from './general-midi';
 import { keySignature } from './key-signature';
+import { hasLyrics } from './lyrics';
 import { meterNumbers } from './measures';
 import { pickupOfStack } from './pickup';
 import { readScore } from './read-score';
+import { readSungNotes } from './sung-notes';
 import { writeHeard } from './write-heard';
 import type { Score, ScoreService } from './services';
 
 // A program with `forever` is cut here. A text file stays small, so it may be as long as a MIDI file may.
 const LONGEST_SECONDS = 600;
 
-// A file with no notes would only puzzle the user, so the save stops and says why, by `emptyKey`.
+// With no notes there is nothing to save, so the save stops and says why, by `emptyKey`.
 // The files list each pitch between two keys at the top; the warning says to look there.
 function checkScore(api: PluginApi, score: Score, emptyKey: string): Score | undefined {
   if (score.parts.length === 0) {
@@ -57,6 +59,8 @@ function makeScoreService(api: PluginApi): ScoreService {
     },
     writeHeard: (notes, pickup) => writeHeard(startingMusic(), notes, pickup, nameOf),
     pickupOf: pickupOfStack,
+    hasLyrics,
+    readSungNotes: (readProject) => readSungNotes(readProject, startingMusic().meter),
     placeDrum: (instrument) => scoreDrum(instrument, nameOf),
     keySignature,
     meterNumbers,

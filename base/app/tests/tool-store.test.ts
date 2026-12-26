@@ -9,7 +9,7 @@ function openTools(store: ReturnType<typeof makeToolStore>): string[] {
   return store.read().map((open) => open.tool);
 }
 
-test('"One per tool by default": opening a tool again brings its window to the front', () => {
+test('opening a tool again brings its window to the front', () => {
   const store = makeToolStore();
   store.open('sea.net');
   store.open('sea.crab');

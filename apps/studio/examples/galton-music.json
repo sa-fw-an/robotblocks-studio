@@ -106,7 +106,7 @@
     "b154": { "name": "logic.divide", "slots": { "left": 80, "right": { "block": "b156" } } },
     "b97": {
       "name": "logic.comment",
-      "slots": { "text": "if we went striaght down, we'd be here" },
+      "slots": { "text": "if we went straight down, we'd be here" },
       "next": "b95"
     },
     "b125": { "name": "music.mode-length" },

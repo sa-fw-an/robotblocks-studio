@@ -107,14 +107,14 @@ test('a new theme draws the blocks again in its colours', async () => {
   });
 });
 
-test('a project whose save can not be fetched shows the blocks icon', async () => {
+test('a project whose save can not be fetched shows its stand-in', async () => {
   fakeServer(LIST);
   const { card, blocksPicture } = await showCard();
 
   comeIntoView();
 
   await vi.waitFor(() => {
-    expect(card.querySelector('.is-blocks .rbs-icon')).toBeTruthy();
+    expect(card.querySelector('.planet-stand-in')).toBeTruthy();
   });
   expect(blocksPicture).not.toHaveBeenCalled();
 });

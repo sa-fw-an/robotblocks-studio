@@ -159,7 +159,7 @@ test('Play chord plays every stair at once', async () => {
   expect(record.played.map((note) => Math.round(note.hz))).toEqual([262, 196]);
 });
 
-test('"Every tool that writes blocks undoes in one step": Save as action writes a stair action of pitch and hertz blocks, highest first, each made stair as its first stair hertz times its ratio', async () => {
+test('Save as action writes a stair action of pitch and hertz blocks, highest first, each made stair as its first stair hertz times its ratio', async () => {
   const record = await showStaircase([SOL_3]);
   clickStair('sol 3');
 

@@ -59,7 +59,7 @@ const SMALL_BODY: BodySize = { mostBytes: 300_000 };
 // Reading a list or a picture is quick; a class looking at Planet from one address stays under this.
 function addReads(router: Router, { withSave }: SaveGate): void {
   const read = [hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.'), refuseWhileUnread];
-  // Each of these runs git, and a zip of a full project keeps it busy half a second. More would only wait in line.
+  // Each of these runs git, and a zip of a full project is slow to make.
   const fewAtOnce = limitOpenCalls({ perCaller: 40, total: 100 });
   const readAtMost = (limit: number) => [
     hourlyLimit(limit, `Too many calls. Limit: ${String(limit)} per hour.`),

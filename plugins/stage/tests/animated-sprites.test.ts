@@ -87,7 +87,7 @@ test('the painter paints the frame for the run time since the GIF showed, and sa
   expect(spriteContext.drawnImages.at(-1)).toBe(FRAMES[1]);
 });
 
-test('a still picture paints as before, and the painter says nothing moves', () => {
+test('a still picture is painted, and the painter says nothing moves', () => {
   const image = new Image();
   const { picture, painter, spriteContext } = startPainter(() => ({
     image,

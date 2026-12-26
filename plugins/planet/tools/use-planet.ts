@@ -1,17 +1,21 @@
 import { useSyncExternalStore } from 'react';
+import { offeredFeatures } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../../server-check/services';
 import type { MyProject, PlanetMemory } from '../planet-memory';
 import { findPlanet } from '../planet-state';
-import type { PlanetState, Shown, WaitingTask } from '../planet-state';
+import type { PlanetState, WaitingTask } from '../planet-state';
 import type { Details } from '../project-calls';
+import type { PlaylistSummary } from '../read-playlists';
 import type { Offer } from '../read-versions';
+import type { Shown } from '../shown-screens';
 import { carryOnTask, signOutTask } from './account-tasks';
 import { removeDraftTask, removeWaitingTask } from './draft-tasks';
 import { downloadTask, openTask, remixTask, reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import type { Moment } from './moments';
 import { branchTask, closeOfferTask, offerTask, openOfferTask } from './offer-tasks';
+import { deletePlaylistTask, reportPlaylistTask } from './playlist-tasks';
 import { changeDetailsTask, deleteTask, hideTask, shareTask, trackTask } from './project-tasks';
 import type { ProjectForm } from './project-tasks';
 import type { TaskParts } from './task-parts';
@@ -42,6 +46,8 @@ type PlanetActions = {
   offer: (target: MyProject) => void;
   openOffer: (target: MyProject, offer: Offer) => void;
   closeOffer: (target: MyProject, offer: Offer) => void;
+  deletePlaylist: (playlist: PlaylistSummary) => void;
+  reportPlaylist: (playlist: PlaylistSummary, reason: string) => void;
   // After signing in: brings in the account's projects, then does what waited for it.
   carryOn: (then: WaitingTask) => void;
   signOut: () => void;
@@ -56,6 +62,10 @@ export type Planet = PlanetActions & {
   parts: TaskParts;
   shown: Shown;
   picked: string | null;
+  // The id of the playlist that shows.
+  playlist: string | null;
+  // Whether the server has playlists: an older one, or none, does not, and then nothing about them shows.
+  hasPlaylists: boolean;
   memory: PlanetMemory;
   message: string;
   isBusy: boolean;
@@ -139,6 +149,17 @@ function momentActions(parts: TaskParts, run: Run) {
   };
 }
 
+function playlistActions(parts: TaskParts, run: Run) {
+  return {
+    deletePlaylist: (playlist: PlaylistSummary) => {
+      run(() => deletePlaylistTask(parts, playlist));
+    },
+    reportPlaylist: (playlist: PlaylistSummary, reason: string) => {
+      run(() => reportPlaylistTask(parts, playlist, reason));
+    },
+  };
+}
+
 function makeActions(parts: TaskParts, run: Run): PlanetActions {
   const accountActions = {
     carryOn: (then: WaitingTask) => {
@@ -148,7 +169,19 @@ function makeActions(parts: TaskParts, run: Run): PlanetActions {
       run(() => signOutTask(parts));
     },
   };
-  return { ...projectActions(parts, run), ...momentActions(parts, run), ...accountActions };
+  return {
+    ...projectActions(parts, run),
+    ...momentActions(parts, run),
+    ...playlistActions(parts, run),
+    ...accountActions,
+  };
+}
+
+function useHasPlaylists({ server }: PluginApi): boolean {
+  return useSyncExternalStore(
+    (listener) => server.watchConnection(listener),
+    () => offeredFeatures(server.connection()).includes('planet-playlists'),
+  );
 }
 
 /** Planet's state, with what this browser keeps: who is signed in, their projects, likes and reports. */
@@ -156,6 +189,8 @@ export function usePlanet(api: PluginApi): Planet {
   const state = findPlanet(api);
   const shown = useSyncExternalStore(state.subscribe, state.readShown);
   const picked = useSyncExternalStore(state.subscribe, state.readPicked);
+  const playlist = useSyncExternalStore(state.subscribe, state.readPlaylist);
+  const hasPlaylists = useHasPlaylists(api);
   const memory = useSyncExternalStore(state.subscribe, state.readMemory);
   const { message, isBusy, say, hush, run } = useTaskRunner(api, state);
   const server = api.services.get<ServerCheckService>('server-check');
@@ -168,6 +203,8 @@ export function usePlanet(api: PluginApi): Planet {
     parts,
     shown,
     picked,
+    playlist,
+    hasPlaylists,
     memory,
     ...status,
     ...makeActions(parts, run),

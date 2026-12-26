@@ -1,0 +1,67 @@
+{
+  "title": "Suona insieme",
+  "description": "La tua canzone scende verso un pianoforte e tu ne suoni una parte, con i tuoi tasti o con un piano MIDI.",
+  "toolLine": "Suona una parte della tua canzone al piano",
+  "play-along": {
+    "label": "suona insieme",
+    "help": "Fai clic per aprire lo strumento Suona insieme: la tua canzone scende verso un pianoforte e tu suoni una parte mentre le altre suonano con te.",
+    "searchWords": "esercitarsi, piano, imparare, midi, note che cadono"
+  },
+  "play": "Suona",
+  "pause": "Pausa",
+  "goOn": "Riprendi",
+  "playAgain": "Suona di nuovo",
+  "stop": "Ferma",
+  "startAgain": "Ricomincia",
+  "part": "La mia parte",
+  "partNumber": "Parte {number}",
+  "speed": "Velocità",
+  "speeds": {
+    "50": "Metà",
+    "75": "Più lenta",
+    "100": "Normale"
+  },
+  "waitForMe": "Aspettami",
+  "hearMyPart": "Senti piano la mia parte",
+  "midi": {
+    "connect": "Collega MIDI",
+    "on": "MIDI collegato"
+  },
+  "piano": "Pianoforte",
+  "keysHint": "Premi ogni tasto quando la sua nota arriva alla linea. Funzionano anche le lettere sui tasti. Va bene ogni ottava.",
+  "empty": "Non ci sono ancora note da suonare. Crea una canzone con i blocchi nota, poi torna qui.",
+  "listSeparator": ", ",
+  "barRange": "da {first} a {last}",
+  "status": {
+    "reading": "Lettura della tua canzone…",
+    "empty": "Ancora nessuna nota da suonare",
+    "ready": "Quando vuoi tu",
+    "cut": "La tua canzone è molto lunga, quindi qui ci sono solo i primi {minutes} minuti.",
+    "blockFailed": "Un blocco ha un problema, quindi la tua canzone può finire prima. Premi il Suona principale per trovarlo.",
+    "starting": "Preparazione dei suoni…",
+    "playing": "Sta suonando",
+    "waiting": "In attesa di {keys}",
+    "paused": "In pausa",
+    "changed": "Il tuo progetto è cambiato. Ferma per suonare la nuova versione.",
+    "programPlays": "In pausa, perché il tuo progetto sta suonando",
+    "unplugged": "Il piano MIDI è stato scollegato",
+    "noSound": "Il browser non ha dato suono. Premi Suona per riprovare.",
+    "midi": {
+      "none": "Ancora nessun piano MIDI. Collegane uno e funzionerà.",
+      "refused": "Il browser non ha permesso il MIDI. Gli altri tasti funzionano ancora."
+    }
+  },
+  "summary": {
+    "all": "Hai suonato tutte le note!",
+    "played": "Hai suonato {played} note su {count}",
+    "listened": "Hai ascoltato la canzone",
+    "tried": "Hai fatto una prima prova",
+    "tryKeys": "Attiva Aspettami e la canzone aspetterà finché non trovi ogni tasto.",
+    "onBeat": "Proprio a tempo: {count}",
+    "early": "Molte note sono arrivate un po’ presto. Ascolta il tempo.",
+    "late": "Molte note sono arrivate un po’ tardi. Guarda già la nota dopo.",
+    "again": "Battute da suonare di nuovo: {bars}"
+  },
+  "practiseBars": "Suona solo quelle battute",
+  "playWhole": "Suona tutta la canzone"
+}

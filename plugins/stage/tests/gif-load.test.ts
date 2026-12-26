@@ -42,7 +42,7 @@ test('an animated GIF is decoded into its frames, with their delays and loop cou
   expect(animation?.plays).toBe(Infinity);
 });
 
-test('a still GIF is loaded by the browser, as before', async () => {
+test('a still GIF is loaded by the browser', async () => {
   stubBrowserGif(STILL_GIF);
   vi.stubGlobal('Image', LoadingImage);
 
