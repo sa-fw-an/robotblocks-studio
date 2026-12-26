@@ -32,8 +32,10 @@ async function playAndListen(page: Page, sound: string, octave: string): Promise
   await waitForQuiet(page);
   await page.getByLabel('Sound').selectOption(sound);
   await page.getByLabel('Octave').selectOption(octave);
+  // Listening starts first: on a busy computer, a short sound could be over before it started after the click.
+  const listening = listen(page, LISTEN_MS);
   await page.getByRole('button', { name: 'Try sound' }).click();
-  const loudness = await listen(page, LISTEN_MS);
+  const loudness = await listening;
   test
     .info()
     .annotations.push({ type: `${sound} ${octave}`, description: JSON.stringify(loudness) });
