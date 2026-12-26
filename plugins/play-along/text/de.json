@@ -1,0 +1,67 @@
+{
+  "title": "Mitspielen",
+  "description": "Dein Lied kommt auf ein Klavier herunter und du spielst eine Stimme davon, mit deinen Tasten oder einem MIDI-Klavier.",
+  "toolLine": "Spiele eine Stimme deines Liedes auf dem Klavier",
+  "play-along": {
+    "label": "mitspielen",
+    "help": "Klicke, um das Werkzeug Mitspielen zu öffnen: Dein Lied kommt auf ein Klavier herunter und du spielst eine Stimme, während die anderen mitspielen.",
+    "searchWords": "üben, Klavier, lernen, midi, fallende Noten"
+  },
+  "play": "Spielen",
+  "pause": "Pause",
+  "goOn": "Weiter",
+  "playAgain": "Noch einmal spielen",
+  "stop": "Anhalten",
+  "startAgain": "Von vorn",
+  "part": "Meine Stimme",
+  "partNumber": "Stimme {number}",
+  "speed": "Tempo",
+  "speeds": {
+    "50": "Halb",
+    "75": "Langsamer",
+    "100": "Normal"
+  },
+  "waitForMe": "Warte auf mich",
+  "hearMyPart": "Meine Stimme leise hören",
+  "midi": {
+    "connect": "MIDI verbinden",
+    "on": "MIDI verbunden"
+  },
+  "piano": "Klavier",
+  "keysHint": "Drücke jede Taste, wenn ihre Note die Linie erreicht. Die Buchstaben auf den Tasten gehen auch. Jede Oktave ist richtig.",
+  "empty": "Es gibt noch keine Noten zum Spielen. Baue ein Lied mit Notenblöcken und komm dann wieder.",
+  "listSeparator": ", ",
+  "barRange": "{first} bis {last}",
+  "status": {
+    "reading": "Dein Lied wird gelesen…",
+    "empty": "Noch keine Noten zum Spielen",
+    "ready": "Bereit, wenn du es bist",
+    "cut": "Dein Lied ist sehr lang, deshalb sind hier nur die ersten {minutes} Minuten.",
+    "blockFailed": "Ein Block hat ein Problem, deshalb endet dein Lied vielleicht früher. Drücke oben auf Spielen, um ihn zu finden.",
+    "starting": "Die Klänge werden vorbereitet…",
+    "playing": "Spielt",
+    "waiting": "Wartet auf {keys}",
+    "paused": "Pausiert",
+    "changed": "Dein Projekt hat sich geändert. Halte an, um die neue Fassung zu spielen.",
+    "programPlays": "Pausiert, weil dein Projekt spielt",
+    "unplugged": "Das MIDI-Klavier wurde getrennt",
+    "noSound": "Der Browser gab keinen Ton. Drücke Spielen, um es noch einmal zu versuchen.",
+    "midi": {
+      "none": "Noch kein MIDI-Klavier gefunden. Schließe eines an, dann geht es.",
+      "refused": "Der Browser hat MIDI nicht erlaubt. Die anderen Tasten gehen weiter."
+    }
+  },
+  "summary": {
+    "all": "Du hast alle Noten gespielt!",
+    "played": "Du hast {played} von {count} Noten gespielt",
+    "listened": "Du hast dem Lied zugehört",
+    "tried": "Das war ein erster Versuch",
+    "tryKeys": "Schalte Warte auf mich ein, dann wartet das Lied, bis du jede Taste findest.",
+    "onBeat": "Genau im Takt: {count}",
+    "early": "Viele Noten kamen etwas zu früh. Hör auf den Takt.",
+    "late": "Viele Noten kamen etwas zu spät. Schau schon auf die nächste Note.",
+    "again": "Diese Takte lohnen sich noch einmal: {bars}"
+  },
+  "practiseBars": "Nur diese Takte spielen",
+  "playWhole": "Das ganze Lied spielen"
+}

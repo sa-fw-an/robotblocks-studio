@@ -90,7 +90,7 @@ test('light shades are an even pale tint across every hue', () => {
   expect(Math.max(...chromaAt(80))).toBeLessThan(2 * PALE_TINT_CHROMA);
 });
 
-test('"Hue, shade or grey outside 0 to 100": hue wraps around; shade and grey are clamped', () => {
+test('outside 0 to 100, hue wraps around, and shade and grey are clamped', () => {
   const blue = { hue: 70, shade: 50, grey: 100 };
   expect(colorToCss({ ...blue, hue: 170 })).toBe(colorToCss(blue));
   expect(colorToCss({ ...blue, hue: -30 })).toBe(colorToCss(blue));

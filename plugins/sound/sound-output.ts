@@ -1,4 +1,4 @@
-import type { Clock } from '@rbs/plugin-api';
+import type { Clock, ThreadId } from '@rbs/plugin-api';
 import type { SoundEffect, SynthDesign, SynthName } from './services';
 
 // After its length, a voice fades out within this, so a note never ends with a click. It is the
@@ -39,6 +39,8 @@ export type VoiceRequest = {
   // from it, as one synth per thread does when it plays its next note.
   isFollowingOn?: boolean;
   pan?: number;
+  // How loud its whole thread plays, 0 to 1. 1 when left out.
+  mix?: number;
 };
 
 // The audio device is also the clock. Tests use a recorded fake, never real audio.
@@ -52,6 +54,8 @@ export type SoundOutput = Clock & {
   // Fades the voice out quickly from `at`, for voice stealing.
   stopVoice(voice: number, at: number): void;
   setMasterVolume(loudness: number, at: number): void;
+  // Slides every thread's mix, 0 to 1, quickly from now, the voices sounding in it included.
+  moveMixes(mixOf: (thread: ThreadId) => number): void;
   // Fades everything out now, then cuts every voice. Resolves once it is quiet.
   silence(fadeSeconds: number): Promise<void>;
   isUnlocked(): boolean;

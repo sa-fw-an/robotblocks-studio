@@ -1,7 +1,6 @@
 # pitch-slider plugin
 
 The Pitch slider: sliders over a range of frequencies, heard as they move, kept as notes.
-Its block is `pitchslider`.
 
 ## Blocks
 

@@ -17,7 +17,7 @@ function startThread() {
   return { run, thread: makeFakeThread(run) };
 }
 
-test('Turtle drawings are booked on the clock (not drawn "now"), checked with a fake stage service that records each booking and its time.', () => {
+test("a move books its line and the turtle's picture at the thread's run time", () => {
   const { run, thread } = startThread();
   thread.now = 2.5;
 

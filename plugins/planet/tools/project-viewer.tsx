@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { SharedProject } from '../read-projects';
@@ -15,8 +15,12 @@ import { ViewerActions } from './viewer-actions';
 type ViewerProps = {
   planet: Planet;
   project: SharedProject;
+  // The playlist's projects, when it was opened from one, and how to show another of them.
+  among: readonly SharedProject[];
+  showOther: (project: SharedProject) => void;
   close: () => void;
   askToReport: () => void;
+  addToPlaylist: () => void;
   showMaker: (username: string) => void;
 };
 
@@ -58,6 +62,7 @@ function ViewerWords(props: ViewerProps & { titleId: string }): ReactNode {
         project={project}
         close={props.close}
         askToReport={props.askToReport}
+        addToPlaylist={props.addToPlaylist}
       />
       <p role="status" className="planet-status">
         {planet.message}
@@ -67,13 +72,60 @@ function ViewerWords(props: ViewerProps & { titleId: string }): ReactNode {
   );
 }
 
+// The way through a playlist: the project before, where this one is, and the next one.
+function ViewerSteps({ planet, project, among, showOther }: ViewerProps): ReactNode {
+  const at = among.findIndex((each) => each.repoName === project.repoName);
+  const find = (key: string) => planet.api.text.find(`viewer.${key}`);
+  const step = (to: SharedProject | undefined) => () => {
+    planet.hush();
+    if (to !== undefined) showOther(to);
+  };
+  return (
+    <div className="planet-viewer-steps">
+      <button
+        type="button"
+        className="planet-button"
+        disabled={at <= 0}
+        onClick={step(among[at - 1])}
+      >
+        <Icon name="previous" />
+        <span>{find('previous')}</span>
+      </button>
+      <span role="status">
+        {find('step')
+          .replace('{number}', String(at + 1))
+          .replace('{count}', String(among.length))}
+      </span>
+      <button
+        type="button"
+        className="planet-button"
+        disabled={at === among.length - 1}
+        onClick={step(among[at + 1])}
+      >
+        <span>{find('next')}</span>
+        <Icon name="next" />
+      </button>
+    </div>
+  );
+}
+
+// At a playlist's last project Next can't be pressed any more, and with the focus nowhere, Escape would do nothing.
+function useViewerFocus(repoName: string) {
+  const view = useTakeFocus();
+  useEffect(() => {
+    if (document.activeElement?.matches('body, :disabled') === true) view.current?.focus();
+  }, [view, repoName]);
+  return view;
+}
+
 /** One shared project up close, over Explore: a big picture, its words, tags and facts, with Remix as the main action. */
 export function ProjectViewer(props: ViewerProps): ReactNode {
   const { planet, project, close } = props;
   const titleId = useId();
-  const view = useTakeFocus();
+  const view = useViewerFocus(project.repoName);
   const picture = useProjectPicture(planet.parts, project.repoName, project.hasThumbnail);
   const find = (key: string) => planet.api.text.find(key);
+  const isInPlaylist = props.among.length > 0;
   return (
     <section
       ref={view}
@@ -89,10 +141,12 @@ export function ProjectViewer(props: ViewerProps): ReactNode {
       <div className="planet-viewer-bar">
         <button type="button" className="planet-button is-quiet" onClick={close}>
           <Icon name="previous" />
-          {find('viewer.back')}
+          {find(isInPlaylist ? 'viewer.backToPlaylist' : 'viewer.back')}
         </button>
+        {props.among.length > 1 && <ViewerSteps {...props} />}
       </div>
-      <div className="planet-viewer-body">
+      {/* Another project starts afresh, at its top and with its own likes. */}
+      <div key={project.repoName} className="planet-viewer-body">
         <ProjectPicture
           src={picture}
           alt={find('card.pictureAlt').replace('{title}', () => project.title)}

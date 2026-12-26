@@ -182,7 +182,7 @@ test('browsers and password managers know each box, and the password can be show
 });
 
 async function openAccount(): Promise<HTMLElement> {
-  fireEvent.click(screen.getByRole('button', { name: 'Your account' }));
+  fireEvent.click(screen.getByRole('button', { name: /^ana, Your account$/ }));
   return screen.findByRole('dialog', { name: 'Your account' });
 }
 

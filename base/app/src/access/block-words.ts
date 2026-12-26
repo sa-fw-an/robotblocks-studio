@@ -117,7 +117,7 @@ export function describeSlot(reading: Reading, id: BlockId, slot: string): strin
 function nameShape({ findText }: Reading, definition: BlockDefinition): string {
   const shape = findText(`access.shapes.${definition.shape}`);
   if (definition.shape !== 'value') return shape;
-  // A plugin's value type has no words of its own yet, so it is read by its short name, like "color".
+  // A plugin's value type has no words of its own, so it is read by its short name, like "color".
   const type = BASE_TYPES.includes(definition.gives)
     ? findText(`access.types.${definition.gives}`)
     : shortNameOf(definition.gives);

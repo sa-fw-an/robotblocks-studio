@@ -33,7 +33,7 @@ test('the setup is every block in the tool block, in reading order, inside block
   expect(names).toEqual(['b2', 'b3', 'b4']);
 });
 
-test('a tool opened from Settings, with no tool block, has no setup', () => {
+test('a tool opened from the tools list, with no tool block, has no setup', () => {
   expect(listSetup(makeProject(), undefined)).toEqual([]);
 });
 

@@ -167,7 +167,7 @@ test('Stop takes the waiting questions away', async () => {
   expect(firstQuestion(state)).toBeUndefined();
 });
 
-test('"Headless renders: sensors give defaults": no key, no pointer, and the answer 0 at once', async () => {
+test('a headless render gets no key, no pointer, and the answer 0 at once', async () => {
   const world = await startBlocks({ answer: 0 });
   await world.pressKey('a');
   world.stage.pointer = { at: { x: 5, y: 5 }, isDown: true };

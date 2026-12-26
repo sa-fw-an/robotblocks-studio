@@ -1,0 +1,45 @@
+{
+  "title": "Karaoke",
+  "description": "Muestra la letra de tu canción en grande e ilumina cada palabra cuando se canta.",
+  "toolLine": "Canta la letra de tu canción mientras se ilumina",
+  "start": "Cantar",
+  "stop": "Detener",
+  "resume": "Seguir",
+  "addExample": "Añadir una canción de ejemplo",
+  "full": "Pantalla completa",
+  "leaveFull": "Salir de pantalla completa",
+  "fullRefused": "Este navegador no puede usar toda la pantalla, así que la letra llena la página. Pulsa Escape o Salir de pantalla completa para volver.",
+  "startsIn": "Empieza en {seconds}",
+  "singingIn": "Se canta en {seconds}",
+  "allWords": "Toda la letra",
+  "wordsComing": "La letra aparece aquí a medida que se canta.",
+  "voiceLabel": "La letra de quién",
+  "everyVoice": "Todos",
+  "voiceNumber": "Voz {number}",
+  "verseLabel": "Estrofa",
+  "verseTurns": "Estrofas por turnos",
+  "verseNumber": "Estrofa {number}",
+  "empty": {
+    "title": "Este proyecto aún no tiene letra para cantar.",
+    "first": "Pon un bloque «imprimir» dentro de un bloque de nota, debajo de su tono.",
+    "second": "Escribe la palabra que se canta en esa nota. Termínala con - si la palabra sigue en la nota siguiente, como can- y to.",
+    "orExample": "O añade una canción de ejemplo para ver cómo se hace."
+  },
+  "status": {
+    "empty": "Aún no hay letra para cantar.",
+    "reading": "Leyendo la letra…",
+    "ready": "Todo listo para cantar.",
+    "singing": "Cantando.",
+    "paused": "En pausa.",
+    "surprise": "Esta canción cambia un poco cada vez, así que su letra aparece mientras se canta.",
+    "someVoices": "Aquí cantan muchas voces, así que se muestra la letra de las tres siguientes. Elige una voz para ver solo su letra.",
+    "cut": "Esta canción dura muchísimo. El resto de la letra aparece mientras se canta.",
+    "noPlay": "Nada empieza al pulsar Reproducir. Pon primero las notas dentro de un bloque «inicio»."
+  },
+  "example": {
+    "words": "Can- ta ya, can- ta ya, da pal- ma- das, u- no, dos. Sol y mar, luz y paz, la can- ción es pa- ra ti."
+  },
+  "steps": {
+    "example": "Añadir una canción de ejemplo"
+  }
+}

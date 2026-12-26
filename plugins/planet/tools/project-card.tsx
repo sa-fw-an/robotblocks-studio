@@ -14,13 +14,19 @@ type ProjectCardProps = {
 };
 
 /** Who made a project, or "by someone" when nobody gave a name. */
-function makerLine(planet: Planet, maker: string): string {
+export function makerLine(planet: Planet, maker: string): string {
   if (maker === '' || maker === 'anonymous') return planet.api.text.find('card.noMaker');
   return planet.api.text.find('card.by').replace('{maker}', () => maker);
 }
 
+type MakerLineProps = {
+  planet: Planet;
+  project: Pick<SharedProject, 'maker' | 'hasMakerPage'>;
+  showMaker: ShowMaker;
+};
+
 /** Who made a project. With an account, it is a button that shows their projects. */
-export function MakerLine({ planet, project, showMaker }: Omit<ProjectCardProps, 'show'>) {
+export function MakerLine({ planet, project, showMaker }: MakerLineProps) {
   const { maker, hasMakerPage } = project;
   const words = makerLine(planet, maker);
   if (!hasMakerPage) return <span>{words}</span>;

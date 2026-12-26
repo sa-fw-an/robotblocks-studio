@@ -4,7 +4,7 @@ These add to the rules in the root [AGENTS.md](../AGENTS.md). How-to page: [chan
 
 ## Ask first
 
-Don't change the base without the owner's OK. If a plugin can do it with what the base already offers, do it in a plugin.
+Open an issue before you change the base. If a plugin can do it with what the base already offers, do it in a plugin.
 
 ## Layers
 

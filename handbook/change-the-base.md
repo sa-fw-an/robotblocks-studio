@@ -4,7 +4,7 @@ The base (`base/`) is small on purpose. Most changes belong in a plugin.
 
 ## First, ask
 
-Open an issue, or ask the owner, **before** you change the base. Say:
+Open an issue **before** you change the base. Say:
 
 - what you need,
 - why a plugin can't do it with what the base already offers,

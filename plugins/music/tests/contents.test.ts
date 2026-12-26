@@ -5,7 +5,7 @@ import english from '../text/en.json' with { type: 'json' };
 
 const blocks = main.blocks ?? [];
 
-// The core set of blocks, released in v0.1.0.
+// The core set of blocks.
 const CORE_SET = [
   'note',
   'rest',
@@ -41,7 +41,7 @@ const CORE_SET = [
   'change-master-volume',
 ];
 
-test('every block of the first release core set is still there, as released names never change', () => {
+test('every block of the core set is still there, as released names never change', () => {
   expect(blocks.map((block) => block.name)).toEqual(expect.arrayContaining(CORE_SET));
 });
 
@@ -98,11 +98,12 @@ test('the Status tool shows each thread’s tempo, meter, key, instrument, volum
   expect(threadFields).toEqual(expect.arrayContaining([...(memory.showInStatus ?? [])]));
 });
 
-test('shared memory starts with no master tempo changes, full master volume, no beat helpers and nothing played', () => {
+test('shared memory starts with no master tempo changes, full master volume, no beat helpers, nothing played and no slider dragged', () => {
   expect(memory.shared).toEqual({
     masterTempo: [],
     masterVolume: 100,
     beatHelperOwners: {},
     playedByStack: {},
+    draggedSlider: null,
   });
 });

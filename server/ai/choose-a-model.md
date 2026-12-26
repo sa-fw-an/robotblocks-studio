@@ -12,7 +12,7 @@ for every token. The openai style names that limit `max_tokens`, which most prov
 
 When an answer stops because it ran out of tokens (`finish_reason` `length`, or Anthropic's
 `stop_reason` `max_tokens`), the half answer is never shown: the problem is `too-long`, and the app
-asks the owner to choose a model that doesn't think first, or to set `AI_REASONING_EFFORT`. That
+asks whoever runs the server to choose a model that doesn't think first, or to set `AI_REASONING_EFFORT`. That
 setting (`none`, `minimal`, `low`, `medium` or `high`) is sent as `reasoning_effort` in the openai
 style; each provider takes some of the values.
 

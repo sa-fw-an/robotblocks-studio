@@ -32,7 +32,7 @@ export type RunFeedbackParts = {
   source: Pick<ProjectSource, 'subscribe' | 'read'>;
 };
 
-/** The kid-friendly words for a failure: from the failing block's plugin, or from the base for the engine's own errors. */
+/** The words for a failure: from the failing block's plugin, or from the base for the engine's own errors. */
 export function failureWords(findText: FindText, failure: Failure): string {
   const plugin = pluginOfName(failure.blockName);
   const pluginKey = `${plugin}.errors.${failure.code}`;

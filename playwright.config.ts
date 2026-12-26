@@ -15,7 +15,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PREVIEW_PORT}`, channel: 'chrome' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: TOUCH_TESTS },
-    // A phone the size of a Galaxy S25 Ultra; its browsers, Chrome and Samsung Internet, are Chromium.
+    // A big Android phone.
     {
       name: 'android-touch',
       use: { ...devices['Pixel 7'], viewport: { width: 412, height: 891 }, deviceScaleFactor: 3.5 },

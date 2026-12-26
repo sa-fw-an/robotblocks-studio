@@ -3,10 +3,17 @@ import type { HitBooking, NoteBooking } from '../sound/services';
 import type { PlannedNote } from './memory';
 import { notationFields } from './note-notation';
 import type { Player } from './player';
+import { threadMixVolume } from './stack-sound';
 
 // One channel per thread and instrument, so one thread's sound never changes another's.
 function channelOf(player: Player, instrument: string): string {
   return `${String(player.ctx.thread.id)}/${instrument}`;
+}
+
+// Only in a stack the Mixer turned down, so every other booking stays as it was.
+function mixFields(player: Player): { mixVolume?: number } {
+  const mixVolume = threadMixVolume(player.ctx);
+  return mixVolume === undefined ? {} : { mixVolume };
 }
 
 function pitchBooking(
@@ -22,6 +29,7 @@ function pitchBooking(
     at: part.at,
     length: part.length,
     volume: note.volume,
+    ...mixFields(player),
   };
   if (note.pan !== 0) booking.pan = note.pan;
   // A neighbour note's three parts don't ramp; only a plain note swells over its length.
@@ -96,6 +104,7 @@ export function bookSounds(
       at: note.start,
       length: note.soundLength,
       volume: note.drumVolumes[drum] ?? note.volume,
+      ...mixFields(player),
     };
     if (note.pan !== 0) hit.pan = note.pan;
     player.sound.hit(hit);

@@ -1,0 +1,41 @@
+{
+  "title": "Karaoke",
+  "description": "Mostra in grande le parole della tua canzone e illumina ognuna quando viene cantata.",
+  "toolLine": "Canta le parole della tua canzone mentre si illuminano",
+  "start": "Canta",
+  "stop": "Ferma",
+  "resume": "Riprendi",
+  "addExample": "Aggiungi una canzone di esempio",
+  "full": "Schermo intero",
+  "leaveFull": "Esci da schermo intero",
+  "fullRefused": "Questo browser non può usare tutto lo schermo, quindi le parole riempiono la pagina. Premi Esc o Esci da schermo intero per tornare indietro.",
+  "startsIn": "Si inizia tra {seconds}",
+  "singingIn": "Si canta tra {seconds}",
+  "allWords": "Tutte le parole",
+  "wordsComing": "Le parole appaiono qui mentre vengono cantate.",
+  "voiceLabel": "Parole di",
+  "everyVoice": "Tutti",
+  "voiceNumber": "Voce {number}",
+  "verseLabel": "Strofa",
+  "verseTurns": "Strofe a turno",
+  "verseNumber": "Strofa {number}",
+  "empty": {
+    "title": "Questo progetto non ha ancora parole da cantare.",
+    "first": "Metti un blocco «stampa» dentro un blocco «nota», sotto «altezza».",
+    "second": "Scrivi la parola cantata su quella nota. Finisci con - quando la parola continua nella nota dopo, come so- e le.",
+    "orExample": "Oppure aggiungi una canzone di esempio per vedere com'è fatta."
+  },
+  "status": {
+    "reading": "Leggo le parole…",
+    "ready": "Pronto per cantare.",
+    "singing": "Si canta.",
+    "paused": "In pausa.",
+    "surprise": "Questa canzone è un po' diversa ogni volta, quindi le parole appaiono mentre vengono cantate.",
+    "someVoices": "Qui cantano molte voci, quindi appaiono le parole delle prossime tre. Scegli una voce per vedere solo le sue parole.",
+    "cut": "Questa canzone dura molto a lungo. Le parole successive appaiono mentre vengono cantate.",
+    "noPlay": "Con Play non parte niente. Metti prima le note dentro un blocco «inizio»."
+  },
+  "steps": {
+    "example": "Aggiungi una canzone di esempio"
+  }
+}

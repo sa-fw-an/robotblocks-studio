@@ -129,7 +129,7 @@ export function startPitchedVoice(
   setPartials(synth, request.partials);
   const effects = makeVoiceEffects(request);
   // The loudness is the fader's level. As a velocity it would also soften the AM and FM
-  // modulators and change their sound (measured).
+  // modulators and change their sound.
   const fader = makeFader(request, request.loudness, output);
   synth.chain(...between, ...effects, fader);
   triggerPitched(synth, request);

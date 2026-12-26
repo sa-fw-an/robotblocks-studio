@@ -10,7 +10,7 @@ Plugins never import each other's code. They talk through **services** ("do this
    needs: ['stage'],
    ```
 
-   If you can live without it, use `optionalNeeds: ['stage']` instead.
+   If your plugin works without it, use `optionalNeeds: ['stage']` instead.
 
 2. Import only the service's **type**, from that plugin's `services.ts`:
 

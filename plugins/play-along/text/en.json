@@ -1,0 +1,67 @@
+{
+  "title": "Play along",
+  "description": "Your song comes down to a piano and you play a part of it, on your keys or a MIDI piano.",
+  "toolLine": "Play a part of your song on a piano",
+  "play-along": {
+    "label": "play along",
+    "help": "Click to open the Play along tool: your song comes down to a piano, and you play one part while the others play with you.",
+    "searchWords": "practice, practise, piano, learn, midi, falling notes"
+  },
+  "play": "Play",
+  "pause": "Pause",
+  "goOn": "Resume",
+  "playAgain": "Play again",
+  "stop": "Stop",
+  "startAgain": "Start again",
+  "part": "My part",
+  "partNumber": "Part {number}",
+  "speed": "Speed",
+  "speeds": {
+    "50": "Half",
+    "75": "Slower",
+    "100": "Normal"
+  },
+  "waitForMe": "Wait for me",
+  "hearMyPart": "Hear my part softly",
+  "midi": {
+    "connect": "Connect MIDI",
+    "on": "MIDI connected"
+  },
+  "piano": "Piano",
+  "keysHint": "Press each key as its note reaches the line. The letters on the keys work too. Any octave is fine.",
+  "empty": "There are no notes to play yet. Make a song with note blocks, then come back.",
+  "listSeparator": ", ",
+  "barRange": "{first} to {last}",
+  "status": {
+    "reading": "Reading your song…",
+    "empty": "No notes to play yet",
+    "ready": "Ready when you are",
+    "cut": "Your song goes on for a long time, so only its first {minutes} minutes are here.",
+    "blockFailed": "A block has a problem, so your song may stop early. Press the main Play to find it.",
+    "starting": "Getting the sounds ready…",
+    "playing": "Playing",
+    "waiting": "Waiting for {keys}",
+    "paused": "Paused",
+    "changed": "Your project changed. Stop to play the new version.",
+    "programPlays": "Paused, because your project is playing",
+    "unplugged": "The MIDI piano was unplugged",
+    "noSound": "The browser gave no sound. Press Play to try again.",
+    "midi": {
+      "none": "No MIDI piano found yet. Plug one in and it will work.",
+      "refused": "The browser didn't allow MIDI. The other keys still work."
+    }
+  },
+  "summary": {
+    "all": "You played every note!",
+    "played": "You played {played} of {count} notes",
+    "listened": "You listened to the song",
+    "tried": "You had a first try",
+    "tryKeys": "Turn on Wait for me, and the song waits until you find each key.",
+    "onBeat": "Right on the beat: {count}",
+    "early": "Many notes came a little early. Listen for the beat.",
+    "late": "Many notes came a little late. Look ahead to the next note.",
+    "again": "Good bars to play again: {bars}"
+  },
+  "practiseBars": "Play just those bars",
+  "playWhole": "Play the whole song"
+}

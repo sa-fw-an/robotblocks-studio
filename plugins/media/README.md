@@ -12,8 +12,8 @@ Pictures, text and sounds: add a picture or sound file to the project, show it o
 - `show` puts a picture at this thread's turtle, `size` steps wide, facing its way, as its own sprite; text or a number is drawn into the picture at the turtle, `size` steps tall, in the turtle's pen colour and font, like `write` (black sans-serif with the turtle plugin off). Each line of the text (split at a new line) sits one `size` below the one before. Another plugin's value, like a pitch, is written as `print` shows it. A turtle that hasn't moved is at home.
 - `costume` dresses this thread's turtle in a picture, `size` steps wide (`stage.sprites`); no picture keeps its own look. Play takes it off.
 - `clear-media` takes off the pictures this turtle showed. Shown text is part of the drawing, owned by the stack of the turtle the thread drives, so that turtle's `clear` takes it away.
-- `speak` reads text aloud with the browser's voice for the app's language, at the thread's run time. Stop silences it. When music is on, a stack that music's Mute or Solo silences doesn't speak either.
-- `play-sound-file` plays an added sound on the sound clock, like a drum, so it keeps time with the notes.
+- `speak` reads text aloud with the browser's voice for the app's language, at the thread's run time. Stop silences it. When music is on, a stack that music's Mute or Solo silences doesn't speak either, and the Mixer's volume for the stack sets how loud the voice is. A slider moved while it speaks is heard from the next `speak`.
+- `play-sound-file` plays an added sound on the sound clock, like a drum, so it keeps time with the notes. When music is on, it plays at the Mixer's volume for the stack. Mute and Solo don't silence it.
 - `stop-sound-file` stops every sound file playing now, whichever turtle started it. With the sound plugin off it does nothing.
 
 ## Adding files
@@ -24,7 +24,7 @@ Pictures, text and sounds: add a picture or sound file to the project, show it o
 
 - `stage`: `stage` to show pictures and draw text, `stage.sprites` to dress the turtle.
 - Optional: `sound`, to play sound files. With it off, `play-sound-file` stops with a kind error.
-- Optional: `music`, so `speak` keeps quiet in a stack that music's Mute or Solo silences.
+- Optional: `music`, so `speak` keeps quiet in a stack that music's Mute or Solo silences, and both sound blocks play at the stack's volume in the Mixer (`mixVolume`).
 - Optional: `turtle`, whose `drivenStack` says which turtle `costume` and `show` use, so inside ensemble's `as-thread` they use the named turtle, whose `writing` gives `show` the pen colour and font, whose `drawAfterMoves` keeps `show`'s words inside a note until the turtle's moves before them are drawn, and whose `read` says where that turtle is now, even inside a note, whose moves the turtle's picture shows only later (without it, `show` puts things at home), and whose `spriteId` names the turtle `costume` dresses (without it, `costume` does nothing).
 - Optional: `logic`, whose `printedText` writes another plugin's value for `show`.
 

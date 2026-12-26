@@ -2815,7 +2815,7 @@
     "trigger": "",
     "slots": [],
     "mouths": [],
-    "help": "The interval between the first two pitches of the last note, like P5 (perfect fifth) or m3 (minor third). ↓ means the second is lower."
+    "help": "The interval between the first two pitches of the last note, like a perfect fifth or a minor third."
   },
   {
     "name": "music.current-meter",
@@ -4712,6 +4712,22 @@
       }
     ],
     "help": "Click to open the Pitch staircase. Each pitch or hertz block inside is a stair; click a stair to add one a ratio away."
+  },
+  {
+    "name": "play-along.play-along",
+    "plugin": "Play along",
+    "palette": "",
+    "label": "play along",
+    "shape": "start",
+    "trigger": "tool",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Click to open the Play along tool: your song comes down to a piano, and you play one part while the others play with you."
   },
   {
     "name": "program-blocks.connect-block",

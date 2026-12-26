@@ -1,7 +1,7 @@
 # export-midi plugin
 
 Adds "MIDI file" to Export…: a Standard MIDI File (`.mid`) of what the program plays, for other
-music programs. It is written by our own small code, with no library.
+music programs.
 
 ## How it works
 
@@ -28,6 +28,8 @@ music programs. It is written by our own small code, with no library.
   General MIDI's range of 2 semitones each way, and a bend belongs to the whole channel. So
   notes of one track that sound at the same time but need different bends share the newest
   bend, and tracks that share a channel after 15 tracks share their bends too.
+- A MIDI file has no mixer, so a stack or song turned down in the Mixer is written with softer notes:
+  at 50, half the velocity.
 - Volume 1 to 100 becomes velocity 1 to 127. A sound at volume 0 is left out, since velocity 0
   would mean "note off". 480 ticks make a quarter note.
 

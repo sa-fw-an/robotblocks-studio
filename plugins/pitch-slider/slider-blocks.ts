@@ -10,7 +10,7 @@ import { beatSeconds, toneFor } from './slider-tones';
 const SAVED_NOTE_VALUE = '1/8';
 const SAVED_NOTE_BEATS = 0.5;
 
-/** The sliders' starting frequencies, from the tool block that opened the tool; none opened it from Settings › Tools…. */
+/** The sliders' starting frequencies, from the tool block that opened the tool; none when it opens from the tools list. */
 export function readStartingFrequencies(api: PluginApi, toolBlock: BlockId | undefined): number[] {
   const tools = api.services.get<ToolsService>('tools');
   return readSetupFrequencies(tools.listSetup(api.program.read(), toolBlock));

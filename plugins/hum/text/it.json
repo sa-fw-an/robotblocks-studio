@@ -1,0 +1,57 @@
+{
+  "title": "Canticchia e crea blocchi",
+  "description": "Canticchia, canta o fischia una melodia e ottienila in blocchi nota.",
+  "toolLine": "Canticchia una melodia e conservala in blocchi",
+  "record": "Registra",
+  "stop": "Ferma",
+  "play": "Suona",
+  "makeBlocks": "Crea blocchi",
+  "updateBlocks": "Aggiorna blocchi",
+  "more": "Altre azioni",
+  "fitKey": "Sposta nella tonalità del progetto",
+  "octaveUp": "Ottava su",
+  "octaveDown": "Ottava giù",
+  "clear": "Cancella",
+  "tempo": "Tempo (battiti al minuto)",
+  "howTo": "Premi Registra, poi canticchia, canta o fischia una melodia. Cantando «da da da» ogni nota si sente meglio.",
+  "privacy": "La tua voce resta su questo dispositivo. Il suono non viene conservato né inviato: solo le note entrano nel tuo progetto.",
+  "notes": "Note della tua melodia",
+  "rest": "pausa",
+  "note": "Nota {number}: {pitch}, {length}",
+  "selected": "{number} di {count}: {pitch}",
+  "lower": "Più grave",
+  "higher": "Più acuta",
+  "length": "Durata della nota",
+  "split": "Dividi",
+  "join": "Unisci alla successiva",
+  "delete": "Elimina",
+  "steps": {
+    "makeNotes": "Crea blocchi nota"
+  },
+  "status": {
+    "ready": "Pronto ad ascoltare.",
+    "asking": "Consenti il microfono se il browser lo chiede.",
+    "listening": "In ascolto. Canticchia seguendo le luci, o alla tua velocità.",
+    "playing": "Riproduzione della tua melodia.",
+    "oneNote": "1 nota.",
+    "notes": "{count} note.",
+    "ownTempo": "Hai canticchiato a circa {tempo} battiti al minuto, quindi ora il tempo è {tempo}.",
+    "made": "Blocchi nota creati. Annulla li toglie.",
+    "updated": "Blocchi delle note aggiornati. Annulla torna indietro.",
+    "fitted": "La tua melodia è ora nella tonalità del progetto.",
+    "fits": "La tua melodia è già adatta il più possibile alla tonalità del progetto."
+  },
+  "ended": {
+    "play": "La registrazione si è fermata perché il programma è partito.",
+    "longest": "La registrazione si è fermata dopo 3 minuti, la durata massima.",
+    "left": "La registrazione si è fermata perché hai lasciato la pagina.",
+    "unplugged": "La registrazione si è fermata perché il microfono è stato spento."
+  },
+  "problem": {
+    "refused": "Il microfono non è consentito. Consentilo per questa pagina nel browser, poi premi di nuovo Registra.",
+    "missing": "Nessun microfono trovato. Collegane uno, poi premi di nuovo Registra.",
+    "busy": "Ora il microfono non si può usare. Forse lo sta usando un'altra app.",
+    "silent": "Non si è sentito nulla. Controlla che il microfono sia acceso e avvicinati.",
+    "noNotes": "Non si sono sentite note chiare. Canticchia un po' più forte, in un posto più tranquillo."
+  }
+}

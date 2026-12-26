@@ -14,6 +14,7 @@ const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
 const PLUGIN_PART = /\/plugins\/([^/]+)\/[^?]+$/;
 const EXAMPLE_FILE = /\/apps\/studio\/examples\/([^/]+)\.json\?raw$/;
 const WORDS_FILE = /\/text\/[^/]+\.json$/;
+const PLUGIN_WORDS = /\/plugins\/[^/]+\/text\/([^/]+)\.json$/;
 // A library only one plugin loads, when it is used: the video exporter's MP4 writer, the intro's 3D library.
 const PLUGIN_LIBRARY = /\/node_modules\/(?:\.pnpm\/[^/]+\/node_modules\/)?(mediabunny|three)\//;
 const MAX_LISTED_FILE_BYTES = 20 * 1024 * 1024;
@@ -36,7 +37,7 @@ function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
   if (pluginName !== undefined) return pluginName;
   const example = EXAMPLE_FILE.exec(moduleId)?.[1];
   if (example !== undefined) return `assets/examples/${example}-[hash].js`;
-  if (WORDS_FILE.test(moduleId)) return 'assets/text/[name]-[hash].js';
+  if (chunk.moduleIds.every((id) => WORDS_FILE.test(id))) return 'assets/text/[name]-[hash].js';
   const pluginPart = PLUGIN_PART.exec(moduleId)?.[1];
   if (pluginPart !== undefined) return `assets/plugins/${pluginPart}-[name]-[hash].js`;
   return 'assets/[name]-[hash].js';
@@ -46,6 +47,12 @@ function assetFileName(asset: Rolldown.PreRenderedAsset): string {
   const isMedia = asset.names.some((name) => MEDIA_FILE.test(name));
   return isMedia ? 'assets/media/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]';
 }
+
+// Every plugin's words load at the start, so each language is one file, not one for each plugin.
+const wordsByLanguage = {
+  test: PLUGIN_WORDS,
+  name: (moduleId: string) => PLUGIN_WORDS.exec(moduleId)?.[1] ?? null,
+};
 
 // Manifest URLs are relative, so one build installs from any folder.
 const offline = VitePWA({
@@ -95,7 +102,11 @@ export default defineConfig(({ mode }) => ({
     rolldownOptions: {
       // The test pages are built next to the app.
       input: ['index.html', 'bare.html', 'sound-check.html'],
-      output: { chunkFileNames: chunkFileName, assetFileNames: assetFileName },
+      output: {
+        chunkFileNames: chunkFileName,
+        assetFileNames: assetFileName,
+        codeSplitting: { groups: [wordsByLanguage] },
+      },
     },
   },
 }));

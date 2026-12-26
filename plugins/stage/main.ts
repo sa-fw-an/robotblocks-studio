@@ -82,7 +82,7 @@ export default definePlugin({
       view: ClearButton,
     },
   ],
-  // Alt+E clears as the old app's does, but asks first like the Clear button, since a drawing can't be undone.
+  // Alt+E asks first, like the Clear button, since clearing can't be undone.
   shortcuts: [
     {
       name: 'clear',

@@ -170,9 +170,9 @@ test('no address the model makes up reaches the learner, in a question or in the
     { role: 'mentor', text: 'What did you make?' },
     { role: 'learner', text: 'A song' },
   ];
-  providerSays(JSON.stringify({ ...QUESTION, text: 'Did you see bad.com/x today?' }));
+  providerSays(JSON.stringify({ ...QUESTION, text: 'Did you see example.com/x today?' }));
   const question = await ask({ ...START, messages });
-  providerSays('- You made a song. HTTP://bad.zone');
+  providerSays('- You made a song. HTTP://example.zone');
   const note = await ask({ ...START, messages, isEnding: true });
 
   expect(question.body).toMatchObject({ answer: 'Did you see today?' });

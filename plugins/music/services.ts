@@ -37,6 +37,44 @@ export type MusicService = {
   readPlayedByStack(ctx: BlockCtx, stack: BlockId): PlayedSoFar | undefined;
   /** Whether this thread is muted, or silent because another Start is soloed, so another plugin's sound can keep quiet too. */
   isSilent(ctx: BlockCtx): boolean;
+  /** How loud this thread plays in the mix, 0 to 100: its stack's volume in the Mixer, scaled by the whole song's. Undefined when nothing turns it down. A plugin that books its own sound hands it on as `mixVolume`. */
+  mixVolume(ctx: BlockCtx): number | undefined;
+};
+
+/** One Start stack as the Mixer shows it. */
+export type MixedStack = {
+  // The id of its Start block.
+  stack: BlockId;
+  // Its place among all the Starts, from 0, which is also its turtle's number.
+  place: number;
+  // The Start's own name, or empty text.
+  name: string;
+  // 0 to 100.
+  volume: number;
+  isMuted: boolean;
+  isSoloed: boolean;
+  // Muted, or left out because another Start is soloed.
+  isSilent: boolean;
+};
+
+/** The `music.mixer` service: what the Mixer tool shows and changes. Each change is one edit step. `null` stands for the whole song. */
+export type MusicMixerService = {
+  /** Every Start stack that can make a sound, itself or in an action it names, in stack order. */
+  listStacks(): MixedStack[];
+  /** The whole song's volume, 0 to 100. */
+  songVolume(): number;
+  /** Plays a slider's volume at once in the program that plays, without saving it, while the slider is dragged. */
+  dragVolume(stack: BlockId | null, volume: number): void;
+  /** Saves a slider's volume in the project. */
+  saveVolume(stack: BlockId | null, volume: number): void;
+  /** Goes back to the saved volumes, when a drag ends without a new one. */
+  cancelDrag(): void;
+  /** Turns a Start's Mute on or off, as its block menu does. */
+  toggleMute(stack: BlockId): void;
+  /** Turns a Start's Solo on or off, as its block menu does. */
+  toggleSolo(stack: BlockId): void;
+  /** The stack whose sound this thread of the last Play makes, by the rule Mute follows. Undefined for a thread it doesn't know. */
+  stackOf(thread: ThreadId): BlockId | undefined;
 };
 
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */

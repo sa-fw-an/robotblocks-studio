@@ -60,7 +60,7 @@ test('after one visit, the app reloads and runs its plugins while offline', asyn
   expect(errors).toEqual([]);
 });
 
-// The shell was about 1.1 MB before the 2.3 MB of examples came: room to grow, not to take them in again.
+// Room for the shell to grow, but not to take in the examples, which are bigger than this.
 const SHELL_BUDGET_BYTES = 1.5 * 1024 * 1024;
 
 // What the service worker keeps up front: the address and size of every file in its shell cache.

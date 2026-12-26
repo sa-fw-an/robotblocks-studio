@@ -93,7 +93,7 @@ test('Move down then Reset goes back to the starting frequency', async () => {
   expect(slider('Slider 1').value).toBe('440');
 });
 
-test('"Every tool that writes blocks undoes in one step": Save as action writes a 1/8 note of each frequency', async () => {
+test('Save as action writes a 1/8 note of each frequency', async () => {
   const record = await showSlider([HERTZ_440, HERTZ_220]);
   fireEvent.keyDown(slider('Slider 2'), { key: 'ArrowUp' });
 

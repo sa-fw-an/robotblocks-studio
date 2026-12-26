@@ -35,16 +35,6 @@ The workflows need no change. After moving the repo:
 
 The app uses relative paths, so it works at any address without a code change.
 
-## If the maintainer leaves
-
-Nothing stops working. The live app stays online, because GitHub Pages keeps serving the last deploy. CI keeps checking pull requests.
-
-What needs a person:
-
-- merging pull requests and making releases;
-- renewing the domain, if the app uses one;
-- updating dependencies when they get old: `pnpm outdated` lists them. Update a few at a time in a pull request, and run every check and the browser tests.
-
 ## Where to read next
 
 | To learn | Read |

@@ -156,6 +156,12 @@
     "text": "Build a staircase of pitches from frequency ratios, hear it as a scale or a chord, and keep it as an action. Its blocks: pitch staircase."
   },
   {
+    "id": "plugin:play-along",
+    "kind": "plugin",
+    "title": "Play along",
+    "text": "Your song comes down to a piano and you play a part of it, on your keys or a MIDI piano. Its blocks: play along."
+  },
+  {
     "id": "plugin:program-blocks",
     "kind": "plugin",
     "title": "Program",
@@ -1221,7 +1227,7 @@
     "id": "block:music.current-interval",
     "kind": "block",
     "title": "current interval",
-    "text": "Block: current interval (full name music.current-interval). Palette: Intervals, in the Music plugin. The interval between the first two pitches of the last note, like P5 (perfect fifth) or m3 (minor third). ↓ means the second is lower."
+    "text": "Block: current interval (full name music.current-interval). Palette: Intervals, in the Music plugin. The interval between the first two pitches of the last note, like a perfect fifth or a minor third."
   },
   {
     "id": "block:music.current-meter",
@@ -1864,6 +1870,12 @@
     "kind": "block",
     "title": "pitch staircase",
     "text": "Block: pitch staircase (full name pitch-staircase.pitch-staircase). Palette: , in the Pitch staircase plugin. It holds other blocks inside it. Click to open the Pitch staircase. Each pitch or hertz block inside is a stair; click a stair to add one a ratio away."
+  },
+  {
+    "id": "block:play-along.play-along",
+    "kind": "block",
+    "title": "play along",
+    "text": "Block: play along (full name play-along.play-along). Palette: , in the Play along plugin. It holds other blocks inside it. Click to open the Play along tool: your song comes down to a piano, and you play one part while the others play with you."
   },
   {
     "id": "block:program-blocks.connect-block",
@@ -2607,7 +2619,7 @@
     "id": "example:fifths-and-sixths.json",
     "kind": "example",
     "title": "Fifths and sixths",
-    "text": "Example project: Fifths and sixths\nStack 1 (runs when Play is pressed):\nstart\n  set name box, to 0\n  print Alternate between fifths and sixths to break up dull sounding parallel octaves\n  wait 2\n  on every note do Print Interval\n  set instrument sound.piano\n    repeat 12\n      do 5-6\n      change name box, by 1\n    print That's it. Now try this on an instrument or with by singing together with a friend.\n\nStack 2 (an action, run by a do block):\naction 5-6\n  note 1/2\n    scalar interval 4\n      nth modal pitch number (box box), octave 4\n  note 1/2\n    scalar interval 5\n      nth modal pitch number (box box), octave 4\n\nStack 3 (an action, run by a do block):\naction Print Interval\n  print (+ left (current pitch), right (+ left  and , right (current interval)))"
+    "text": "Example project: Fifths and sixths\nStack 1 (runs when Play is pressed):\nstart\n  set name box, to 0\n  print Alternate between fifths and sixths to break up dull sounding parallel octaves\n  wait 2\n  on every note do Print Interval\n  set instrument sound.piano\n    repeat 12\n      do 5-6\n      change name box, by 1\n    print That's it. Now try this on an instrument or by singing together with a friend.\n\nStack 2 (an action, run by a do block):\naction 5-6\n  note 1/2\n    scalar interval 4\n      nth modal pitch number (box box), octave 4\n  note 1/2\n    scalar interval 5\n      nth modal pitch number (box box), octave 4\n\nStack 3 (an action, run by a do block):\naction Print Interval\n  print (+ left (current pitch), right (+ left  and , right (current interval)))"
   },
   {
     "id": "example:fifths-and-sixths-with-thirds-then-4ths.json",
@@ -2649,7 +2661,7 @@
     "id": "example:galton-music.json",
     "kind": "example",
     "title": "Galton music",
-    "text": "Example project: Galton music\nStack 1 (runs when Play is pressed):\nstart\n  set key key C, mode octatonic\n  clear\n  set pen size 1\n  avatar size 55, picture (image a file)\n  pen up\n  set name half height, to (round down (÷ left (height), right 2))\n  set name step-size, to (round down (÷ left (height), right (+ left (mode length), right 2)))\n  comment create bins\n  set to 0, name box\n  repeat (round down (+ left 1, right (× left 2, right (mode length))))\n    set name (box box), to 0\n    change name box, by 1\n  set instrument sound.guitar\n    repeat 4\n      do drop the ball\n  do goto the top\n\nStack 2 (an action, run by a do block):\naction drop the ball\n  do goto the top\n  set instrument volume instrument sound.guitar, volume 10\n  crescendo (÷ left 80, right (mode length))\n    comment if we went striaght down, we'd be here\n    set name landing bin, to (mode length)\n    repeat (round down (mode length))\n      set name left-right, to (one of this 1, that -1)\n      change name landing bin, by (box left-right)\n      set xy x (+ left (x), right (× left (box step-size), right (box left-right))), y (+ left (y), right (− (box step-size)))\n      scalar transpose (box landing bin)\n        note (÷ left 1, right (× left (mode length), right 2))\n          nth modal pitch number 0, octave 4\n    do increment bin\n\nStack 3 (an action, run by a do block):\naction increment bin\n  change name (box landing bin), by 1\n  set instrument volume instrument sound.guitar, volume 100\n  scalar transpose (box landing bin)\n    note 1/8\n     \n..."
+    "text": "Example project: Galton music\nStack 1 (runs when Play is pressed):\nstart\n  set key key C, mode octatonic\n  clear\n  set pen size 1\n  avatar size 55, picture (image a file)\n  pen up\n  set name half height, to (round down (÷ left (height), right 2))\n  set name step-size, to (round down (÷ left (height), right (+ left (mode length), right 2)))\n  comment create bins\n  set to 0, name box\n  repeat (round down (+ left 1, right (× left 2, right (mode length))))\n    set name (box box), to 0\n    change name box, by 1\n  set instrument sound.guitar\n    repeat 4\n      do drop the ball\n  do goto the top\n\nStack 2 (an action, run by a do block):\naction drop the ball\n  do goto the top\n  set instrument volume instrument sound.guitar, volume 10\n  crescendo (÷ left 80, right (mode length))\n    comment if we went straight down, we'd be here\n    set name landing bin, to (mode length)\n    repeat (round down (mode length))\n      set name left-right, to (one of this 1, that -1)\n      change name landing bin, by (box left-right)\n      set xy x (+ left (x), right (× left (box step-size), right (box left-right))), y (+ left (y), right (− (box step-size)))\n      scalar transpose (box landing bin)\n        note (÷ left 1, right (× left (mode length), right 2))\n          nth modal pitch number 0, octave 4\n    do increment bin\n\nStack 3 (an action, run by a do block):\naction increment bin\n  change name (box landing bin), by 1\n  set instrument volume instrument sound.guitar, volume 100\n  scalar transpose (box landing bin)\n    note 1/8\n     \n..."
   },
   {
     "id": "example:harmonic-series.json",

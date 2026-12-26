@@ -116,7 +116,7 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
   project** does, or gives false when its note lengths are too odd to write, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by
   the drum key the sheet music exporters write (`staff-drums.ts`); an empty head reads as the first
-  sound there, an unused place as the kick, and a one-line staff skips the newer kit places.
+  sound there, an unused place as the kick, and a one-line staff skips the pedal hi-hat, low tom and high tom places.
 - `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest

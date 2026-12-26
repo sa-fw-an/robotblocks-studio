@@ -8,7 +8,7 @@ import { customNumberOfHertz, customStepsPerOctave, pitchNumberOf } from './pitc
 import { addToNote, emptyNote } from './play-note';
 import { playerForService, settingsOfApi } from './player';
 import { runMouthWith } from './run-mouth-with';
-import { isThreadSilent } from './stack-sound';
+import { isThreadSilent, threadMixVolume } from './stack-sound';
 import type { MusicService, PlayedSoFar } from './services';
 import { tuningOf } from './thread-state';
 
@@ -76,6 +76,7 @@ export function makeMusicService(api: PluginApi): MusicService {
       if (thread.partials !== null) thread.partials = [...thread.partials, weight];
     },
     isSilent: isThreadSilent,
+    mixVolume: threadMixVolume,
     readPlayed(ctx, thread) {
       return playedSoFar(api, ctx, ctx.memoryOf(thread, musicMemory));
     },

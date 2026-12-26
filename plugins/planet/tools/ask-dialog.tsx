@@ -40,7 +40,7 @@ export function AskDialog({
       other={otherButton}
       isDestructive={!isSafe}
     >
-      <p>{body}</p>
+      <p className="planet-question">{body}</p>
     </DialogBox>
   );
 }

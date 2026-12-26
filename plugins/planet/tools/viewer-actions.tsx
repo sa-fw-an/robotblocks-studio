@@ -5,7 +5,9 @@ import { likeProject } from '../explore-calls';
 import type { SharedProject } from '../read-projects';
 import { ActionButtons } from './action-buttons';
 import type { Action } from './action-buttons';
+import { linkToProject } from '../open-link';
 import { CopyLink } from './copy-link';
+import { QrCodeButton } from './qr-code-button';
 import type { Planet } from './use-planet';
 
 type ActionsProps = {
@@ -13,6 +15,7 @@ type ActionsProps = {
   project: SharedProject;
   close: () => void;
   askToReport: () => void;
+  addToPlaylist: () => void;
 };
 
 // A like counts once for this browser's anonymous id; the count shown is the server's answer.
@@ -107,15 +110,21 @@ function quietActions({ planet, project, close, askToReport }: ActionsProps): Ac
   ];
 }
 
-function downloadAction({ planet, project }: ActionsProps): Action {
-  const act = () => {
+// Download, and Add to playlist while the server has playlists.
+function keepActions({ planet, project, addToPlaylist }: ActionsProps): Action[] {
+  const find = (key: string) => planet.api.text.find(`viewer.${key}`);
+  const download = () => {
     planet.download(project);
   };
-  return { words: planet.api.text.find('viewer.download'), icon: 'download', act };
+  const downloading: Action = { words: find('download'), icon: 'download', act: download };
+  if (!planet.hasPlaylists) return [downloading];
+  return [downloading, { words: find('addToPlaylist'), icon: 'layers', act: addToPlaylist }];
 }
 
-/** The viewer's buttons, one row each: Remix, Open and Like; Copy link and Download; then the quiet ones. */
+/** The viewer's buttons, one row each: Remix, Open and Like; Copy link, Show QR code, Download and Add to playlist;
+ * then the quiet ones. */
 export function ViewerActions(props: ActionsProps): ReactNode {
+  const link = linkToProject(props.project.repoName);
   return (
     <div className="planet-viewer-actions">
       <ActionButtons
@@ -126,11 +135,12 @@ export function ViewerActions(props: ActionsProps): ReactNode {
       />
       <LikeButton planet={props.planet} project={props.project} />
       <div className="planet-action-line">
-        <CopyLink planet={props.planet} repoName={props.project.repoName} />
+        <CopyLink planet={props.planet} link={link} />
+        <QrCodeButton planet={props.planet} link={link} title={props.project.title} />
         <ActionButtons
           className="planet-action-row"
           label={props.project.title}
-          actions={[downloadAction(props)]}
+          actions={keepActions(props)}
           isBusy={props.planet.isBusy}
         />
       </div>

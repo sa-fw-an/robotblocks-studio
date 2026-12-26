@@ -1,6 +1,6 @@
 # export-video plugin
 
-Adds two ways to make a video. They do different jobs, and their names say which:
+Adds two ways to make a video:
 
 - **Stage video, made from the blocks (MP4)** in the project menu's Export…: a video of the
   stage, with the sound, just as Play shows and plays it. It is made faster than real time from a

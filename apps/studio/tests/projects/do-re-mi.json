@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "p_do_re_mi",
+  "title": "Do re mi",
+  "created": "2026-12-25T00:00:00Z",
+  "modified": "2026-12-25T00:00:00Z",
+  "app": "0.15.0",
+  "plugins": [],
+  "settings": {},
+  "pluginData": {},
+  "assets": [],
+  "stacks": [
+    {
+      "top": "s1",
+      "x": 20,
+      "y": 20
+    }
+  ],
+  "blocks": {
+    "s1": {
+      "name": "logic.start",
+      "inside": {
+        "do": "n1"
+      }
+    },
+    "n1": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p1"
+      },
+      "next": "n2"
+    },
+    "p1": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "do",
+          "octave": 4
+        }
+      }
+    },
+    "n2": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p2"
+      },
+      "next": "n3"
+    },
+    "p2": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "re",
+          "octave": 4
+        }
+      }
+    },
+    "n3": {
+      "name": "music.note",
+      "slots": {
+        "value": "1/4"
+      },
+      "inside": {
+        "do": "p3"
+      }
+    },
+    "p3": {
+      "name": "music.pitch",
+      "slots": {
+        "pitch": {
+          "name": "mi",
+          "octave": 4
+        }
+      }
+    }
+  }
+}

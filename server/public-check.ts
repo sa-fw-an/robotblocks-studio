@@ -21,7 +21,7 @@ function needs(environment: Environment, names: string[], why: string): void {
   }
 }
 
-/** True when strangers may reach the server: PUBLIC says so, or an app page on the internet may call it. */
+/** True when people on the internet may reach the server: PUBLIC says so, or an app page on the internet may call it. */
 export function isPublicServer(saysPublic: boolean, allowedOrigins: readonly string[]): boolean {
   return saysPublic || allowedOrigins.some(isOnTheInternet);
 }
@@ -41,6 +41,6 @@ export function checkPublicSettings(
   }
   if (isFilledIn(environment, 'AI_BASE_URL') && isFilledIn(environment, 'AI_MODEL')) {
     const limits = ['AI_PER_MINUTE', 'AI_PER_CALLER_DAILY', 'AI_DAILY_TOTAL'];
-    needs(environment, limits, 'how often strangers may use your AI key');
+    needs(environment, limits, 'how often other people may use your AI key');
   }
 }

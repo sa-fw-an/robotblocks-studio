@@ -1,6 +1,6 @@
 import type { PlainObject } from '@rbs/plugin-api';
 
-// Text files load like plugin code: each in its own file, never in the entry file.
+// Text files are never in the entry file: the build puts every plugin's words for one language in one file.
 const textLoaders = import.meta.glob<unknown>('../../../../plugins/*/text/*.json', {
   import: 'default',
 });

@@ -96,6 +96,41 @@ export const HIDDEN_PROJECTS_TABLE = `
   );
 `;
 
+// A playlist's id is a secret kind of name: too random to guess, as anyone who knows it can see the playlist.
+/** People's playlists, the projects in each in order by `place`, and what others reported about them. */
+export const PLAYLIST_TABLES = `
+  CREATE TABLE IF NOT EXISTS playlists (
+    id           TEXT PRIMARY KEY,
+    accountId    INTEGER NOT NULL,
+    name         TEXT NOT NULL,
+    description  TEXT NOT NULL,
+    isHiddenHere INTEGER NOT NULL DEFAULT 0,
+    updatedAt    TEXT NOT NULL,
+    FOREIGN KEY (accountId) REFERENCES accounts(id) ON DELETE CASCADE
+  );
+  CREATE INDEX IF NOT EXISTS idx_playlists_account ON playlists(accountId);
+
+  CREATE TABLE IF NOT EXISTS playlist_projects (
+    playlistId TEXT NOT NULL,
+    repoName   TEXT NOT NULL,
+    place      INTEGER NOT NULL,
+    PRIMARY KEY (playlistId, repoName),
+    FOREIGN KEY (playlistId) REFERENCES playlists(id) ON DELETE CASCADE,
+    FOREIGN KEY (repoName) REFERENCES projects(repoName) ON DELETE CASCADE
+  );
+  CREATE INDEX IF NOT EXISTS idx_playlist_projects_repo ON playlist_projects(repoName);
+
+  CREATE TABLE IF NOT EXISTS playlist_reports (
+    number     INTEGER PRIMARY KEY AUTOINCREMENT,
+    playlistId TEXT NOT NULL,
+    reason     TEXT NOT NULL,
+    sentBy     TEXT NOT NULL,
+    sentAt     TEXT NOT NULL,
+    UNIQUE (playlistId, sentBy),
+    FOREIGN KEY (playlistId) REFERENCES playlists(id) ON DELETE CASCADE
+  );
+`;
+
 // The search index reads its words from `projects`; the three triggers keep it in step with each change.
 /** The full-text search index over the projects' names, descriptions and makers (SQLite's FTS5). */
 export const SEARCH_INDEX = `

@@ -61,7 +61,7 @@ function blockOutlineStyle(props: BlockViewProps): CSSProperties {
   return { ...style, stroke: `var(${uiColorVariable('error')})` };
 }
 
-// The red error shows in a speech bubble beside the block, with the plugin's kid-friendly words.
+// The red error shows in a speech bubble beside the block, with the plugin's words.
 // It is no live region: the one announcer says it once, and the block's description repeats it.
 function FailureBubble(props: { id: string; box: BlockBox; failure: string | undefined }) {
   if (props.failure === undefined) return null;

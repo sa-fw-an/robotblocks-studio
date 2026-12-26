@@ -23,7 +23,7 @@ const MARKDOWN_LINK = /\]\(([^)\s]+)\)/g;
 // Web and mail links start with a scheme, like `https:`; only links inside the repo are checked.
 const OUTSIDE_LINK = /^[a-z]+:/;
 const PLUGIN_LABEL = /^plugins\/[^/]+\/plugin\.ts$/;
-// A section sign and a number, like `07 \u00A73.1`: the design notes it points to are not in the repo.
+// A section sign and a number, like `07 \u00A73.1`: a pointer to notes that are not in the repo.
 const NOTES_REFERENCE = /\u00A7\s*\d/;
 
 // No grab-bag file names.
@@ -53,11 +53,11 @@ export function findOldAppName(fileText: string): string | undefined {
   return `names "${match[0]}": say the rule itself; credits belong in ${CREDITS_FILE}`;
 }
 
-/** A pointer to a section of the design notes, which readers of the repo can't open. */
+/** A pointer to a numbered section of notes that are not in the repo. */
 export function findNotesReference(fileText: string): string | undefined {
   const match = NOTES_REFERENCE.exec(fileText);
   if (match === null) return undefined;
-  return `points to a section of the design notes ("${match[0]}"): write the reason in plain words`;
+  return `points to a section of notes that are not in the repo ("${match[0]}"): write the reason in plain words`;
 }
 
 /** The links in a Markdown file that point to no file in the repo, like `[words](handbook/gone.md)`. */

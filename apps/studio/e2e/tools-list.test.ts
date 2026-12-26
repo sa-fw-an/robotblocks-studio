@@ -25,10 +25,14 @@ test('the Music preset comes with the core tools', async ({ page }) => {
 
   expect(await toolTitles(list)).toEqual([
     'Lessons',
+    'Hum to blocks',
     'Music keyboard',
     'Phrase maker',
+    'Play along',
     'Rhythm maker',
     'Tempo',
+    'Mixer',
+    'Sing-along',
     'Save points',
   ]);
 });

@@ -5,6 +5,10 @@ import type { SoundPitchService } from './services';
 const WINDOW = 2048;
 // The first lag whose normalised difference dips below this is the period.
 const THRESHOLD = 0.1;
+// For a voice in a noisy room: a wave this unlike itself still counts, when it is the best there is.
+const ROUGHEST = 0.35;
+// Dips up to this many times the lowest one are about as low. The first is the period: later ones are its doubles.
+const ABOUT_AS_LOW = 1.8;
 // Files decode at this rate, so every sound is measured the same way.
 const DECODE_RATE = 44100;
 
@@ -76,6 +80,22 @@ export function findPitch(samples: Float32Array, sampleRate: number): number | u
   if (window === undefined) return undefined;
   const period = findPeriod(normalise(differences(window)));
   return period === undefined ? undefined : sampleRate / period;
+}
+
+/** The pitch of a voice in one short window in hertz, found through some noise too. Undefined when there is none. */
+export function findVoicePitch(window: Float32Array, sampleRate: number): number | undefined {
+  const values = normalise(differences(window));
+  const lowest = values.reduce((least, value) => Math.min(least, value));
+  if (lowest > ROUGHEST) return undefined;
+  const low = Math.max(THRESHOLD, lowest * ABOUT_AS_LOW);
+  const start = values.findIndex((value, lag) => lag >= 2 && value < low);
+  if (start < 0) return undefined;
+  // Noise makes a dip bumpy, so its bottom is the lowest place in all of it, not the first one.
+  let bottom = start;
+  for (let lag = start; (values[lag] ?? 1) < low; lag += 1) {
+    if ((values[lag] ?? 1) < (values[bottom] ?? 1)) bottom = lag;
+  }
+  return sampleRate / refine(values, bottom);
 }
 
 /** The `sound.pitch` service: decodes a sound file in the browser and finds its pitch. */

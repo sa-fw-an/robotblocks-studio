@@ -1,0 +1,67 @@
+{
+  "title": "Birlikte çal",
+  "description": "Şarkın bir piyanoya doğru iner ve sen bir bölümünü tuşlarınla ya da bir MIDI piyanoyla çalarsın.",
+  "toolLine": "Şarkının bir bölümünü piyanoda çal",
+  "play-along": {
+    "label": "birlikte çal",
+    "help": "Birlikte çal aracını açmak için tıkla: şarkın bir piyanoya doğru iner, diğer bölümler seninle çalarken sen bir bölümü çalarsın.",
+    "searchWords": "alıştırma, piyano, öğren, midi, düşen notalar"
+  },
+  "play": "Çal",
+  "pause": "Duraklat",
+  "goOn": "Sürdür",
+  "playAgain": "Tekrar çal",
+  "stop": "Durdur",
+  "startAgain": "Baştan başla",
+  "part": "Benim bölümüm",
+  "partNumber": "Bölüm {number}",
+  "speed": "Hız",
+  "speeds": {
+    "50": "Yarı",
+    "75": "Daha yavaş",
+    "100": "Normal"
+  },
+  "waitForMe": "Beni bekle",
+  "hearMyPart": "Bölümümü hafifçe duyur",
+  "midi": {
+    "connect": "MIDI bağla",
+    "on": "MIDI bağlandı"
+  },
+  "piano": "Piyano",
+  "keysHint": "Notası çizgiye gelince her tuşa bas. Tuşların üzerindeki harfler de çalışır. Her oktav olur.",
+  "empty": "Henüz çalınacak nota yok. Nota bloklarıyla bir şarkı yap, sonra geri gel.",
+  "listSeparator": ", ",
+  "barRange": "{first} ile {last} arası",
+  "status": {
+    "reading": "Şarkın okunuyor…",
+    "empty": "Henüz çalınacak nota yok",
+    "ready": "Sen hazır olunca başlarız",
+    "cut": "Şarkın çok uzun, bu yüzden burada yalnızca ilk {minutes} dakikası var.",
+    "blockFailed": "Bir blokta sorun var, bu yüzden şarkın erken bitebilir. Bulmak için üstteki Çal düğmesine bas.",
+    "starting": "Sesler hazırlanıyor…",
+    "playing": "Çalıyor",
+    "waiting": "{keys} bekleniyor",
+    "paused": "Duraklatıldı",
+    "changed": "Projen değişti. Yeni hâlini çalmak için durdur.",
+    "programPlays": "Projen çaldığı için duraklatıldı",
+    "unplugged": "MIDI piyano çıkarıldı",
+    "noSound": "Tarayıcı ses vermedi. Yeniden denemek için Çal düğmesine bas.",
+    "midi": {
+      "none": "Henüz MIDI piyano yok. Bir tane tak, çalışacaktır.",
+      "refused": "Tarayıcı MIDI kullanımına izin vermedi. Diğer tuşlar yine çalışır."
+    }
+  },
+  "summary": {
+    "all": "Bütün notaları çaldın!",
+    "played": "{count} notadan {played} tanesini çaldın",
+    "listened": "Şarkıyı dinledin",
+    "tried": "İlk denemeni yaptın",
+    "tryKeys": "Beni bekle seçeneğini aç, şarkı sen her tuşu bulana kadar beklesin.",
+    "onBeat": "Tam vuruşta: {count}",
+    "early": "Birçok nota biraz erken geldi. Vuruşu dinle.",
+    "late": "Birçok nota biraz geç geldi. Sonraki notaya şimdiden bak.",
+    "again": "Tekrar çalmaya değer ölçüler: {bars}"
+  },
+  "practiseBars": "Yalnızca o ölçüleri çal",
+  "playWhole": "Bütün şarkıyı çal"
+}

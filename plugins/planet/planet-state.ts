@@ -9,13 +9,11 @@ import type { DraftStorage } from './offline-drafts';
 import { followPlanetAddress, takeHomesEntry } from './planet-address';
 import { afterReplace, afterRestore } from './planet-memory';
 import type { PlanetMemory } from './planet-memory';
+import type { Shown } from './shown-screens';
 import { makeSharedBlocks } from './shared-blocks';
 import type { SharedBlocks } from './shared-blocks';
 import { makeVersionSaves } from './version-saves';
 import type { VersionSaves } from './version-saves';
-
-/** What Planet shows now: nothing, its menu, or the Planet page at one of its screens. */
-export type Shown = 'nothing' | 'menu' | 'explore' | 'mine';
 
 /** A task that waits for the person to sign in, or null when they only want to sign in. */
 export type WaitingTask = (() => Promise<string>) | null;
@@ -28,9 +26,16 @@ export type PlanetState = {
   readShown: () => Shown;
   /** The project of mine picked in My projects, by its repo's name, whose Time travel shows. */
   readPicked: () => string | null;
+  /** The id of the playlist that shows, or that showed last. */
+  readPlaylist: () => string | null;
+  /** How many times a playlist changed here, so the lists and the page that show playlists know to ask again. */
+  readPlaylistChanges: () => number;
   /** Calls `listener` after every change. Gives back a function that stops listening. */
   subscribe: (listener: () => void) => () => void;
-  show: (shown: Shown) => void;
+  show: (shown: Exclude<Shown, 'playlist'>) => void;
+  /** Opens the Planet page at one playlist. */
+  showPlaylist: (id: string) => void;
+  notePlaylistChange: () => void;
   /** Opens My projects with one project picked, to see its Time travel. */
   showTimeTravel: (repoName: string) => void;
   /** Keeps the picked project picked when it gets a new name, as one made offline does once it goes online. */
@@ -147,20 +152,33 @@ function makeSignIn(tell: () => void) {
 
 type Screens = Pick<
   PlanetState,
-  'readShown' | 'readPicked' | 'show' | 'showTimeTravel' | 'renamePicked'
+  | 'readShown'
+  | 'readPicked'
+  | 'readPlaylist'
+  | 'show'
+  | 'showPlaylist'
+  | 'showTimeTravel'
+  | 'renamePicked'
 >;
 
-// Which screen shows, and the project picked in My projects.
+// Which screen shows, the project picked in My projects, and the playlist opened last.
 function makeScreens(tell: () => void): Screens {
   let shown: Shown = 'nothing';
   let picked: string | null = null;
+  let playlist: string | null = null;
   return {
     readShown: () => shown,
     readPicked: () => picked,
+    readPlaylist: () => playlist,
     show(next) {
       shown = next;
       // My projects opens on its list; only showTimeTravel opens it on one project.
       if (next === 'mine') picked = null;
+      tell();
+    },
+    showPlaylist(id) {
+      shown = 'playlist';
+      playlist = id;
       tell();
     },
     showTimeTravel(repoName) {
@@ -174,6 +192,17 @@ function makeScreens(tell: () => void): Screens {
   };
 }
 
+function makePlaylistChanges(tell: () => void) {
+  let changes = 0;
+  return {
+    readPlaylistChanges: () => changes,
+    notePlaylistChange() {
+      changes += 1;
+      tell();
+    },
+  };
+}
+
 function makePlanetState(): PlanetState {
   // Every edit step makes a new project object, so the same object means nothing changed.
   let savedProject: Project | undefined;
@@ -181,6 +210,7 @@ function makePlanetState(): PlanetState {
   return {
     subscribe: listeners.subscribe,
     ...makeScreens(listeners.tell),
+    ...makePlaylistChanges(listeners.tell),
     ...makeMemory(listeners.tell),
     ...makeSignIn(listeners.tell),
     markSaved(project) {
