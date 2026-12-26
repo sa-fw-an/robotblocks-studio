@@ -70,7 +70,7 @@ test('set turtle value fails kindly on a value its key cannot use', () => {
   const { thread } = startThread();
 
   expect(() => runBlock(setValue, thread, { key: 'x', value: 'far' })).toThrow(
-    new FakeFailure('needsNumber'),
+    new FakeFailure('needsNumber', { value: 'far' }),
   );
   expect(() => runBlock(setValue, thread, { key: 'font', value: '' })).toThrow(
     new FakeFailure('empty'),
@@ -81,10 +81,10 @@ test('a key plugged in that is no turtle key fails kindly', () => {
   const { thread } = startThread();
 
   expect(() => runBlock(getValue, thread, { key: 'size' })).toThrow(
-    new FakeFailure('notTurtleKey'),
+    new FakeFailure('notTurtleKey', { key: 'size' }),
   );
   expect(() => runBlock(setValue, thread, { key: 'note-value', value: 1 })).toThrow(
-    new FakeFailure('notTurtleKey'),
+    new FakeFailure('notTurtleKey', { key: 'note-value' }),
   );
 });
 
@@ -119,7 +119,7 @@ test('a music key fails kindly when music is off', () => {
   thread.ctx = { ...thread.ctx, service: () => undefined as never };
 
   expect(() => runBlock(getValue, thread, { key: 'pitch-number' })).toThrow(
-    new FakeFailure('needsMusic'),
+    new FakeFailure('needsPlugin', { plugin: 'music' }),
   );
 });
 
@@ -158,6 +158,6 @@ test('change turtle value fails kindly on a key that holds no number', () => {
   const { thread } = startThread();
 
   expect(() => runBlock(changeValue, thread, { key: 'font', by: 1 })).toThrow(
-    new FakeFailure('notTurtleKey'),
+    new FakeFailure('notTurtleKey', { key: 'font' }),
   );
 });

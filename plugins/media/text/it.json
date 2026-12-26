@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "Questo browser non ha quel file. Aggiungilo di nuovo con Aggiungi un'immagine, un suono o un file di dati.",
-    "notAPicture": "Quella non è un'immagine. Inserisci un blocco immagine.",
-    "noSound": "Accendi il plugin Suono per suonare i file audio."
+    "notAPicture": "Quella non è un'immagine. Inserisci un blocco immagine."
   },
   "image": {
     "label": "immagine",

@@ -112,7 +112,7 @@ test('part of a semitone inside an invert is mirrored too: D4 up 0.5 around C4 i
 
 test('accidental with a choice it does not know stops the thread with an error', () => {
   expect(() => holderAroundPitch(accidental, { accidental: 'loud' }, 'sol 4')).toThrow(
-    new FakeFailure('notChoice'),
+    new FakeFailure('notChoice', { value: 'loud' }),
   );
 });
 

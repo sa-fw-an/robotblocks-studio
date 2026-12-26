@@ -8,9 +8,6 @@
     "noThread": "Ndaipóri karumbe hérava '{name}'.",
     "noThreadNumber": "Ndaipóri karumbe papaha {number}.",
     "threadRunning": "Karumbe '{name}' omba’apóma hína.",
-    "needsTurtle": "Ko bloque oikotevẽ plugin Karumbe. Emyendy Ñemboheko-pe.",
-    "needsData": "Ko bloque oikotevẽ plugin Mba’ekuaarã. Emyendy Ñemboheko-pe.",
-    "needsMusic": "Ko bloque oikotevẽ plugin Mba’epu. Emyendy Ñemboheko-pe.",
     "notRunning": "Karumbe '{name}' nomba’apói hína ko’ág̃a."
   },
   "name": {

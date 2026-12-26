@@ -15,11 +15,15 @@ import { runUpgrades } from './run-upgrades';
 export function openProjectFile(
   fileText: string,
   setup: ProgramSetup,
+  { canRepairPlaceholders } = { canRepairPlaceholders: true },
 ): { project: Project; problems: OpenProblem[] } {
   const read = readProjectFile(fileText);
   checkBlockCount(countBlocks(read.project));
   const upgraded = runUpgrades(read.project, setup.plugins);
   const project = upgraded.project;
+  if (canRepairPlaceholders) {
+    for (const plugin of setup.plugins) plugin.repairPlaceholders?.(project);
+  }
   // Slots first: resetting a bad slot can leave a plugged block loose, which the link repairs then fix.
   const slotProblems = repairSlots(project, setup);
   const linkProblems = repairLinks(project, setup);

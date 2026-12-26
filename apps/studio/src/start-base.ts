@@ -196,6 +196,9 @@ function makeForwardingActions(late: LateParts): BaseParts['actions'] {
     list: () => joined(late.window).actions.list(),
     run: (name) => joined(late.window).actions.run(name),
     rename: (title) => joined(late.window).actions.rename(title),
+    turnOnPlugins: (names) => {
+      joined(late.window).actions.turnOnPlugins(names);
+    },
   };
 }
 

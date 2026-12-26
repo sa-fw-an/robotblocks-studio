@@ -140,8 +140,8 @@ function threadParts(record: FakeRecord, setup: FakeSetup) {
 
 function partsMusicNeverUses() {
   return {
-    fail: (code: string) => {
-      throw new FakeFailure(code);
+    fail: (code: string, params?: PlainObject) => {
+      throw new FakeFailure(code, params);
     },
     random: () => 0,
     thread: THREAD,

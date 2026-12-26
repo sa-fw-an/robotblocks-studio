@@ -48,7 +48,7 @@ async function makeCountingEditor(): Promise<{
       registry: world.kernel.registry,
       apiFor: (plugin) => world.kernel.apiFor(plugin),
       findText,
-      palettes: [],
+      ...{ palettes: [], findOffPlugin: () => undefined },
       view: makeEditorView(),
       measureText: (text) => {
         measured.push(text);

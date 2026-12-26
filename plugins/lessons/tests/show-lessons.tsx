@@ -39,10 +39,12 @@ export function showLessons({
   const applied: EditStep[] = [];
   const kept: PlainValue[] = [];
   const listeners: ((message: SentMessage) => void)[] = [];
+  const turnedOn: string[] = [];
   const state = { project };
   const stand = makeApiStandIns();
   const api: PluginApi = {
     ...stand,
+    actions: { ...stand.actions, turnOnPlugins: (plugins) => turnedOn.push(...plugins) },
     text: { find: findEnglish, pluginTitle: (plugin) => plugin },
     program: { ...stand.program, read: () => state.project, apply: (step) => applied.push(step) },
     blocks: { list: () => (isEveryPluginOn ? everyStarterBlock() : []) },
@@ -59,10 +61,15 @@ export function showLessons({
     saved,
     save: (value: PlainValue) => kept.push(value),
   };
-  render(<LessonsTool api={api} toolWindow={toolWindow} />);
+  const { rerender } = render(<LessonsTool api={api} toolWindow={toolWindow} />);
+  // The app gives a tool a new api when the plugins change.
+  const bringPlugins = () => {
+    const newApi = { ...api, blocks: { list: everyStarterBlock } };
+    rerender(<LessonsTool api={newApi} toolWindow={toolWindow} />);
+  };
   const changeProject = (changed: Project) => {
     state.project = changed;
     for (const listener of listeners) listener({ name: 'program.changed', data: null });
   };
-  return { applied, kept, changeProject };
+  return { applied, kept, turnedOn, changeProject, bringPlugins };
 }

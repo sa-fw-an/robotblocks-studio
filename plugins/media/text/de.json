@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "Dieser Browser hat diese Datei nicht. Füge sie mit „Ein Bild, einen Klang oder eine Datendatei hinzufügen“ noch einmal hinzu.",
-    "notAPicture": "Das ist kein Bild. Steck einen Block Bild hinein.",
-    "noSound": "Schalte das Plugin Klang ein, um Tondateien zu spielen."
+    "notAPicture": "Das ist kein Bild. Steck einen Block Bild hinein."
   },
   "image": {
     "label": "Bild",

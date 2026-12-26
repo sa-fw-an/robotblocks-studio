@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Ce n'est pas une couleur que le crayon peut utiliser.",
-    "notTurtleKey": "Il n'y a pas de clé de tortue appelée {key}.",
-    "needsMusic": "Ce bloc a besoin de l'extension Musique. Active-la dans les Paramètres."
+    "notTurtleKey": "Il n'y a pas de clé de tortue appelée {key}."
   },
   "forward": {
     "label": "avancer",

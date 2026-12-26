@@ -22,6 +22,7 @@ import type { Preset } from '@rbs/kernel';
 import { pluginOfName } from '@rbs/plugin-api';
 import type { BlockId } from '@rbs/plugin-api';
 import type { AppParts } from './AppRoot';
+import { CATALOG_INFOS } from './PluginsSettings';
 import type { KernelSnapshot } from './kernel-snapshot';
 import type { PluginSetView } from './plugin-set';
 
@@ -49,6 +50,25 @@ function listShownPalettes(preset: Preset, { kernel, findText, hiddenPlugins }: 
   );
 }
 
+// A grey block's plugin, with its switch, when this app has the plugin but it is off.
+function makeOffPluginFinder(
+  { pluginSet }: AppParts,
+  { base }: PluginSetView,
+  findText: FindText,
+): BlockEditor['findOffPlugin'] {
+  return (name) => {
+    const info = CATALOG_INFOS.find((known) => known.name === name);
+    const isOn = base.kernel.plugins.some((plugin) => plugin.info.name === name);
+    if (info === undefined || isOn) return undefined;
+    return {
+      title: findText(info.title),
+      turnOn: () => {
+        pluginSet.turnOn([name]);
+      },
+    };
+  };
+}
+
 /** The block editor. A new language, a server set or taken away, or a rebuild lays every block out again, so the editor is made again.
  * Its state is made once, in startApp, so the selection, trash, zoom and run feedback stay. */
 export function useEditor(parts: AppParts, set: PluginSetView, needs: EditorNeeds): BlockEditor {
@@ -64,6 +84,7 @@ export function useEditor(parts: AppParts, set: PluginSetView, needs: EditorNeed
           apiFor: kernel.apiFor,
           findText,
           palettes: listShownPalettes(preset, needs),
+          findOffPlugin: makeOffPluginFinder(parts, set, findText),
           view: parts.view,
           measureText: makePageTextMeasurer(),
           runStack: (top) => {

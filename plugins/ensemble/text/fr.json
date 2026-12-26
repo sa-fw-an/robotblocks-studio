@@ -8,9 +8,6 @@
     "noThread": "Il n'y a pas de tortue appelée '{name}'.",
     "noThreadNumber": "Il n'y a pas de tortue numéro {number}.",
     "threadRunning": "La tortue '{name}' tourne déjà.",
-    "needsTurtle": "Ce bloc a besoin de l'extension Tortue. Active-la dans les Paramètres.",
-    "needsData": "Ce bloc a besoin de l'extension Données. Active-la dans les Paramètres.",
-    "needsMusic": "Ce bloc a besoin de l'extension Musique. Active-la dans les Paramètres.",
     "notRunning": "La tortue '{name}' ne tourne pas en ce moment."
   },
   "name": {

@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Nke ahụ abụghị agba pen nwere ike iji.",
-    "notTurtleKey": "Enweghị ntughe mbe a na-akpọ {key}.",
-    "needsMusic": "Ngọngọ a chọrọ ngwa mgbakwunye Egwu. Gbanye ya na Ntọala."
+    "notTurtleKey": "Enweghị ntughe mbe a na-akpọ {key}."
   },
   "forward": {
     "label": "gaa n'ihu",

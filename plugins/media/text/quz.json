@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "Kay navegadorqa mana chay archivoyuqchu. Huk siq’ita, t’uqyayta utaq datos archivota yapaywan kaqmanta yapay.",
-    "notAPicture": "Chayqa mana siq’ichu. Huk siq’i bloqueta k’askachiy.",
-    "noSound": "T’uqyay yapanata hap’ichiy t’uqyay archivokunata waqachinaykipaq."
+    "notAPicture": "Chayqa mana siq’ichu. Huk siq’i bloqueta k’askachiy."
   },
   "image": {
     "label": "siq’i",

@@ -73,7 +73,7 @@ test('pitch-to-hertz gives the hertz in the thread’s temperament: E4 is 5/4 ab
 
 test('pitch-to-hertz stops the thread when its value is not a pitch', () => {
   expect(() => runBlock(pitchToHertz, makeFakeWorld(), { pitch: 'loud' })).toThrow(
-    new FakeFailure('notPitch'),
+    new FakeFailure('notPitch', { value: 'loud' }),
   );
 });
 

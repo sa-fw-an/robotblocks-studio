@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "Bu brauzerdə həmin fayl yoxdur. Onu Şəkil, səs və ya verilənlər faylı əlavə et ilə yenidən əlavə et.",
-    "notAPicture": "Bu şəkil deyil. Şəkil bloku qoş.",
-    "noSound": "Səs fayllarını səsləndirmək üçün Səs plaginini aç."
+    "notAPicture": "Bu şəkil deyil. Şəkil bloku qoş."
   },
   "image": {
     "label": "şəkil",

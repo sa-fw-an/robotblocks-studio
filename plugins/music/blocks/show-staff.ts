@@ -14,7 +14,8 @@ export default defineBlock({
     const name = STAFF_NAMES.find((known) => known === staff);
     if (name === undefined) return ctx.fail('notChoice', { value: staff });
     const grids =
-      ctx.service<StageGridsService | undefined>('stage.grids') ?? ctx.fail('needsStage');
+      ctx.service<StageGridsService | undefined>('stage.grids') ??
+      ctx.fail('needsPlugin', { plugin: 'stage' });
     grids.showRowGrid(ctx.now(), staffGrid(name, keySigns(tuningForBlock(ctx))));
   },
 });

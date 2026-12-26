@@ -17,6 +17,7 @@ import { PaletteBar } from '../src/editor/palette-bar';
 import { Workspace } from '../src/editor/workspace';
 import { makeUserSettings } from '../src/storage/user-settings';
 import type { UserSettings } from '../src/window/user-settings';
+import type { OffPlugin } from '../src/editor/missing-plugin';
 import { TOY_TEXT, makeToyWorld } from './editor-test-base';
 import type { ToyWorld } from './editor-test-base';
 import { makeMemoryDatabase } from './memory-database';
@@ -71,6 +72,7 @@ function readToyAsset(asset: ProjectAsset): Promise<Uint8Array> {
 }
 
 type ToyEditorParts = {
+  offPlugins: Partial<Record<string, OffPlugin>>;
   world: ToyWorld;
   state: EditorState;
   view: EditorViewStore;
@@ -87,6 +89,7 @@ function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): Block
     apiFor: (plugin: string) => world.kernel.apiFor(plugin),
     findText,
     palettes: listPalettes(world.kernel, findText, () => true),
+    findOffPlugin: (plugin: string) => parts.offPlugins[plugin],
     view: parts.view,
     measureText: (text: string) => text.length * LETTER_WIDTH,
     runStack: (top: BlockId) => ranStacks.push(top),
@@ -135,30 +138,30 @@ function drawEditor(
   );
 }
 
-/** Mounts the workspace and the palette bar on a project, with the toy plugin and a fake run. Words come from `chosenWords`, then English. */
+/** Mounts the workspace and the palette bar on a project, with the toy plugin and a fake run. Words come from `chosenWords`, then English. `offPlugins` are the ones the app has but that are off. */
 export async function mountEditor(
   project: Project,
   chosenWords: LanguageFiles = {},
+  offPlugins: Partial<Record<string, OffPlugin>> = {},
 ): Promise<MountedEditor> {
   const world = await makeToyWorld(project);
   const run = makeFakeRun();
-  const takeDueHighlights = () => run.highlights.splice(0);
+  const userSettings = makeMemorySettings();
   const parts: ToyEditorParts = {
-    world,
+    ...{ world, offPlugins },
     state: makeEditorState({
       people: makePeopleStore(),
       messages: run,
-      takeDueHighlights,
+      takeDueHighlights: () => run.highlights.splice(0),
       source: world.source,
       viewStates: makeUserSettings(makeMemoryDatabase()),
     }),
     view: makeEditorView(),
     ranStacks: [],
-    userSettings: makeMemorySettings(),
+    userSettings,
   };
   const announcer = makeAnnouncer();
   const editor = makeToyEditor(parts, chosenWords);
-  const { userSettings } = parts;
   const { rerender } = render(drawEditor(editor, announcer, userSettings));
   placeElements(editor);
   const mounted: MountedEditor = {

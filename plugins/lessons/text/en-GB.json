@@ -32,6 +32,7 @@
     "why": "Why it matters",
     "closeCard": "Close",
     "loaded": "The lesson's blocks are in your workspace.",
+    "turnOn": "Turn on",
     "needsPlugins": "This lesson needs these plugins turned on: {plugins}.",
     "askReplace": "Opening this lesson puts its blocks in place of the blocks in your workspace. You can undo it. Carry on?",
     "replace": "Open the lesson",

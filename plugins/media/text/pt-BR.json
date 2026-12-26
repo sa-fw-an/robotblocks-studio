@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "Este navegador não tem esse arquivo. Adicione de novo com Adicionar uma imagem, um som ou um arquivo de dados.",
-    "notAPicture": "Isso não é uma imagem. Encaixe um bloco imagem.",
-    "noSound": "Ligue o plugin Som para tocar arquivos de som."
+    "notAPicture": "Isso não é uma imagem. Encaixe um bloco imagem."
   },
   "image": {
     "label": "imagem",

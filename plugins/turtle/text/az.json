@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Bu, qələmin istifadə edə biləcəyi rəng deyil.",
-    "notTurtleKey": "{key} adlı tısbağa açarı yoxdur.",
-    "needsMusic": "Bu blok üçün Musiqi plagini lazımdır. Onu Ayarlarda aç."
+    "notTurtleKey": "{key} adlı tısbağa açarı yoxdur."
   },
   "forward": {
     "label": "irəli get",

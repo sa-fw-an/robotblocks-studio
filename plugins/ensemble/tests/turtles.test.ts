@@ -30,7 +30,9 @@ test("turtle x, y, heading and colour read the named turtle's", () => {
 test('a name no turtle has fails kindly with "Cannot find turtle"', () => {
   const world = worldWithMyrtle();
 
-  expect(() => runBlock(threadX, world, { name: 'Gamera' })).toThrow(new FakeFailure('noThread'));
+  expect(() => runBlock(threadX, world, { name: 'Gamera' })).toThrow(
+    new FakeFailure('noThread', { name: 'Gamera' }),
+  );
 });
 
 test('with the turtle plugin off, a turtle block fails kindly', () => {
@@ -38,7 +40,7 @@ test('with the turtle plugin off, a turtle block fails kindly', () => {
   world.isTurtleOn = false;
 
   expect(() => runBlock(threadX, world, { name: 'Myrtle' })).toThrow(
-    new FakeFailure('needsTurtle'),
+    new FakeFailure('needsPlugin', { plugin: 'turtle' }),
   );
 });
 
@@ -82,6 +84,6 @@ test('with the data plugin off, turtle index heap fails kindly', () => {
   world.isDataOn = false;
 
   expect(() => runBlock(threadHeap, world, { name: 'Myrtle', index: 1 })).toThrow(
-    new FakeFailure('needsData'),
+    new FakeFailure('needsPlugin', { plugin: 'data' }),
   );
 });

@@ -71,8 +71,7 @@
     "needsTwoPitches": "Mets deux hauteurs à l'intérieur, pour mesurer de la première à la seconde.",
     "notTemperament": "'{value}' n'est pas un tempérament que ce bloc peut utiliser. Un tempérament personnalisé a besoin de ratios comme 1/1 9/8 5/4 dans le paramètre du tempérament personnalisé.",
     "notChoice": "'{value}' ne fait pas partie des choix de ce bloc.",
-    "noChord": "Il n'y a pas d'accord appelé '{name}'. Crée-le d'abord avec créer un accord.",
-    "needsStage": "Ce bloc a besoin de l'extension Scène. Active-la dans les Paramètres."
+    "noChord": "Il n'y a pas d'accord appelé '{name}'. Crée-le d'abord avec créer un accord."
   },
   "settings": {
     "tempo": {

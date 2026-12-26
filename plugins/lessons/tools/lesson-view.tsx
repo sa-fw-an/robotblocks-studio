@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import { lessonKey } from '../lesson';
@@ -62,23 +63,50 @@ function LessonBody({ props, find }: { props: LessonViewProps; find: Find }): Re
   );
 }
 
-/** One lesson on the tool recipe: Check my work first, then its story, hints, rewards and badges. */
-export function LessonView(props: LessonViewProps): ReactNode {
-  const find = (key: string) => props.api.text.find(key);
-  const checks = useLessonChecks(props);
+type LessonActionsProps = { props: LessonViewProps; find: Find; check: () => void };
+
+// Check my work comes first, or Turn on while the plugins the lesson needs are off.
+function LessonActions({ props, find, check }: LessonActionsProps): ReactNode {
+  const { missingPlugins } = props.status;
+  const turnOn = () => {
+    if (missingPlugins !== undefined) props.api.actions.turnOnPlugins(missingPlugins);
+  };
   const startOver = () => {
     props.openLesson(props.lesson);
   };
   return (
-    <div className="rbs-tool-recipe">
-      <ToolActions
-        main={{ name: 'check', label: find('lesson.check'), icon: 'check', act: checks.check }}
-        others={[{ name: 'back', label: find('lesson.back'), act: props.goBack }]}
-        more={{
-          label: find('lesson.more'),
-          items: [{ name: 'again', label: find('lesson.startOver'), act: startOver }],
-        }}
-      />
+    <ToolActions
+      main={
+        missingPlugins === undefined
+          ? { name: 'check', label: find('lesson.check'), icon: 'check', act: check }
+          : { name: 'turnOn', label: find('lesson.turnOn'), act: turnOn }
+      }
+      others={[{ name: 'back', label: find('lesson.back'), act: props.goBack }]}
+      more={{
+        label: find('lesson.more'),
+        items: [{ name: 'again', label: find('lesson.startOver'), act: startOver }],
+      }}
+    />
+  );
+}
+
+/** One lesson on the tool recipe: Check my work first, then its story, hints, rewards and badges. */
+export function LessonView(props: LessonViewProps): ReactNode {
+  const find = (key: string) => props.api.text.find(key);
+  const checks = useLessonChecks(props);
+  const isWaiting = props.status.missingPlugins !== undefined;
+  const statusLine = (
+    <ToolStatusLine words={props.status.words} isProblem={props.status.isProblem} />
+  );
+  const top = useRef<HTMLDivElement>(null);
+  // The list may be scrolled down, and the lesson takes its place.
+  useEffect(() => {
+    top.current?.scrollIntoView({ block: 'start' });
+  }, []);
+  return (
+    <div ref={top} className="rbs-tool-recipe">
+      <LessonActions props={props} find={find} check={checks.check} />
+      {isWaiting && statusLine}
       <div className="rbs-tool-recipe-body rbs-lessons-body">
         {checks.result !== undefined && <CheckResultCard result={checks.result} />}
         {checks.isPrompting && (
@@ -86,7 +114,7 @@ export function LessonView(props: LessonViewProps): ReactNode {
         )}
         <LessonBody props={props} find={find} />
       </div>
-      <ToolStatusLine words={props.status.words} isProblem={props.status.isProblem} />
+      {!isWaiting && statusLine}
     </div>
   );
 }

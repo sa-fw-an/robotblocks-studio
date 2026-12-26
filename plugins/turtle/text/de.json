@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Das ist keine Farbe, die der Stift benutzen kann.",
-    "notTurtleKey": "Es gibt keinen Schildkrötenschlüssel namens {key}.",
-    "needsMusic": "Dieser Block braucht das Plugin Musik. Schalte es in den Einstellungen ein."
+    "notTurtleKey": "Es gibt keinen Schildkrötenschlüssel namens {key}."
   },
   "forward": {
     "label": "vorwärts",

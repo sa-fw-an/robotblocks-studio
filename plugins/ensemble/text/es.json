@@ -8,9 +8,6 @@
     "noThread": "No hay ninguna tortuga llamada '{name}'.",
     "noThreadNumber": "No hay ninguna tortuga número {number}.",
     "threadRunning": "La tortuga '{name}' ya se está ejecutando.",
-    "needsTurtle": "Este bloque necesita el complemento Tortuga. Actívalo en Ajustes.",
-    "needsData": "Este bloque necesita el complemento Datos. Actívalo en Ajustes.",
-    "needsMusic": "Este bloque necesita el complemento Música. Actívalo en Ajustes.",
     "notRunning": "La tortuga '{name}' no está funcionando ahora."
   },
   "name": {

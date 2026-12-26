@@ -11,6 +11,7 @@ import { layoutStack } from './block-layout';
 import { makePieceCache, turnPieceCache } from './block-pieces';
 import type { Fragments } from './fragments';
 import type { MeasureText, StackLayout } from './layout-types';
+import type { OffPlugin } from './missing-plugin';
 import type { MovingBlocks } from './moving-blocks';
 import type { PeopleStore } from './people-store';
 import { makeRunFeedback } from './run-feedback';
@@ -52,6 +53,8 @@ export type BlockEditorParts = {
   apiFor: (plugin: string) => PluginApi;
   findText: FindText;
   palettes: PaletteGroup[];
+  /** A plugin the app has but that is off. Undefined for one that is on, or that the app doesn't have. */
+  findOffPlugin: (plugin: string) => OffPlugin | undefined;
   view: EditorViewStore;
   measureText: MeasureText;
   /** Runs one stack, as a tap on it does. */

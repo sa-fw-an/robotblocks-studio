@@ -32,6 +32,7 @@
     "why": "Perché è importante",
     "closeCard": "Chiudi",
     "loaded": "I blocchi della lezione sono nel tuo spazio di lavoro.",
+    "turnOn": "Accendi",
     "needsPlugins": "Questa lezione ha bisogno di questi plugin attivi: {plugins}.",
     "askReplace": "Se apri questa lezione, i suoi blocchi prendono il posto di quelli nel tuo spazio di lavoro. Puoi annullare. Vuoi continuare?",
     "replace": "Apri la lezione",

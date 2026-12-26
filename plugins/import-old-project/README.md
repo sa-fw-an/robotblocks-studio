@@ -66,7 +66,10 @@ block below. Each block becomes ours (`convert-blocks.ts`) by:
 - **A placeholder** for anything else: a block named `old-app.<old name>`, keeping its value as `value`,
   its arguments as `arg1`, `arg2` … and its clamps as `mouth1`, `mouth2` …. No plugin is called
   `old-app`, so it opens as a grey placeholder and a thread stops when it reaches it; the rest runs.
-  Pictures written into a placeholder's value are left out.
+  Pictures written into a placeholder's value are left out. When the app gets a block for one, projects
+  imported earlier are repaired as they open, by the same rule a new import uses
+  (`repair-placeholders.ts`). A placeholder that doesn't fit the rule stays, and so
+  does one the importer has a special rule for.
 
 A start block the old app saved as muted (`"muted": true`) opens with music's **Mute** on, kept as
 music's plugin data. The old app saved no solo, so none comes over.

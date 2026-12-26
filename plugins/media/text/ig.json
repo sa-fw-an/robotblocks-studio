@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "Ihe nchọgharị a enweghị faịlụ ahụ. Tinye ya ọzọ site na Tinye foto, ụda ma ọ bụ faịlụ data.",
-    "notAPicture": "Nke ahụ abụghị foto. Tinye ngọngọ foto.",
-    "noSound": "Gbanye ngwa mgbakwunye Ụda ka igwu faịlụ ụda."
+    "notAPicture": "Nke ahụ abụghị foto. Tinye ngọngọ foto."
   },
   "image": {
     "label": "foto",

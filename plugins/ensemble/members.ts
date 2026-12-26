@@ -45,18 +45,24 @@ export function findMember(ctx: BlockCtx, name: string): Member {
 
 /** The turtle service. Stops the thread kindly when the turtle plugin is off. */
 export function turtleServiceOf(ctx: BlockCtx): TurtleService {
-  return ctx.service<TurtleService | undefined>('turtle') ?? ctx.fail('needsTurtle');
+  return (
+    ctx.service<TurtleService | undefined>('turtle') ??
+    ctx.fail('needsPlugin', { plugin: 'turtle' })
+  );
 }
 
 /** The data service. Stops the thread kindly when the data plugin is off. */
 export function dataServiceOf(ctx: BlockCtx): DataService {
-  return ctx.service<DataService | undefined>('data') ?? ctx.fail('needsData');
+  return (
+    ctx.service<DataService | undefined>('data') ?? ctx.fail('needsPlugin', { plugin: 'data' })
+  );
 }
 
 /** What the turtle with this name has played: so far, or by its end once it has finished. Stops the thread kindly when music is off or that turtle hasn't started. */
 export function playedBy(ctx: BlockCtx, name: string): PlayedSoFar {
   const member = findMember(ctx, name);
-  const music = ctx.service<MusicService | undefined>('music') ?? ctx.fail('needsMusic');
+  const music =
+    ctx.service<MusicService | undefined>('music') ?? ctx.fail('needsPlugin', { plugin: 'music' });
   return music.readPlayedByStack(ctx, member.stack) ?? ctx.fail('notRunning', { name });
 }
 

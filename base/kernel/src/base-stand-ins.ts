@@ -35,6 +35,13 @@ const NO_TOOLS: BaseParts['tools'] = {
   undo: notJoinedYet,
 };
 
+const NO_ACTIONS: BaseParts['actions'] = {
+  list: notJoinedYet,
+  run: notJoinedYet,
+  rename: notJoinedYet,
+  turnOnPlugins: notJoinedYet,
+};
+
 /** Base parts that throw when used, except that no server is set: for loading plugins with no upper layers, as in a plugin's tests. */
 export function makeBaseStandIns(): BaseParts {
   return {
@@ -45,7 +52,7 @@ export function makeBaseStandIns(): BaseParts {
     notify: notJoinedYet,
     tools: NO_TOOLS,
     server: makeNoServer(),
-    actions: { list: notJoinedYet, run: notJoinedYet, rename: notJoinedYet },
+    actions: NO_ACTIONS,
     files: {
       saveFile: notJoinedYet,
       readFile: notJoinedYet,

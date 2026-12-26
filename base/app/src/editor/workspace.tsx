@@ -6,6 +6,7 @@ import { useKeyboardMove, useWorkspaceTree } from '../access/access-hooks';
 import { useAccess } from '../access/access-provider';
 import type { Spot } from '../spots';
 import { useAnnounceFailures } from './announce-failures';
+import { useClearFoundPlugins } from './missing-plugin';
 import { useAutoScroll } from './auto-scroll';
 import type { BlockEditor } from './block-editor';
 import { makeBlockActions } from './block-press';
@@ -107,6 +108,7 @@ function World(props: { editor: BlockEditor; project: Project }) {
   const status = useWorkspaceStatus(editor, project, drag);
   const actions = useMemo(() => makeBlockActions(editor, project), [editor, project]);
   useAnnounceFailures(editor);
+  useClearFoundPlugins(editor);
   const area = findDrawnArea(camera, size);
   const slotTarget = preview?.spot.kind === 'slot' ? preview.spot : undefined;
   const transform = `translate(${camera.x}px, ${camera.y}px) scale(${camera.zoom})`;

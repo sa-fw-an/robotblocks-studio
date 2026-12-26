@@ -8,9 +8,6 @@
     "noThread": "'{name}' sat tortugax janiw utjkiti.",
     "noThreadNumber": "{number} jakhuni tortugax janiw utjkiti.",
     "threadRunning": "'{name}' tortugax sarantaskiwa.",
-    "needsTurtle": "Aka bloquex Tortuga plugin muni. Wakicht'awinakan qhantayam.",
-    "needsData": "Aka bloquex Datos plugin muni. Wakicht'awinakan qhantayam.",
-    "needsMusic": "Aka bloquex Música plugin muni. Wakicht'awinakan qhantayam.",
     "notRunning": "'{name}' tortugax jichhax janiw sarantkiti."
   },
   "name": {

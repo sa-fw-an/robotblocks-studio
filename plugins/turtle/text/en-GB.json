@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "That isn't a colour the pen can use.",
-    "notTurtleKey": "There's no turtle key called {key}.",
-    "needsMusic": "This block needs the Music plugin. Turn it on in Settings."
+    "notTurtleKey": "There's no turtle key called {key}."
   },
   "forward": {
     "label": "forward",

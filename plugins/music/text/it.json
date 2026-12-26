@@ -71,8 +71,7 @@
     "needsTwoPitches": "Metti due altezze all'interno, per misurare dalla prima alla seconda.",
     "notTemperament": "'{value}' non è un temperamento che questo blocco può usare. Uno personalizzato ha bisogno di rapporti come 1/1 9/8 5/4 nell'impostazione del temperamento personalizzato.",
     "notChoice": "'{value}' non è una delle scelte di questo blocco.",
-    "noChord": "Non c'è nessun accordo chiamato '{name}'. Crealo prima con definisci accordo.",
-    "needsStage": "Questo blocco ha bisogno del plugin Palco. Attivalo nelle Impostazioni."
+    "noChord": "Non c'è nessun accordo chiamato '{name}'. Crealo prima con definisci accordo."
   },
   "settings": {
     "tempo": {

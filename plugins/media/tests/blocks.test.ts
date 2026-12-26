@@ -407,7 +407,7 @@ test('play sound file with the Sound plugin off stops with a kind error', async 
   const world = await preparedMedia({ isSoundOn: false });
 
   expect(() => runBlock(playSoundFileBlock, world.ctx, { file: { asset: SOUND.id } })).toThrow(
-    new FakeFailure('noSound'),
+    new FakeFailure('needsPlugin', { plugin: 'sound' }),
   );
 });
 

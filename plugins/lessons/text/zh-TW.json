@@ -32,6 +32,7 @@
     "why": "為什麼重要",
     "closeCard": "關閉",
     "loaded": "這一課的積木已經放進你的工作區了。",
+    "turnOn": "開啟",
     "needsPlugins": "這一課需要開啟這些外掛：{plugins}。",
     "askReplace": "打開這一課，會用它的積木換掉你工作區裡的積木。你可以復原。要繼續嗎？",
     "replace": "打開這一課",

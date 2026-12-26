@@ -71,10 +71,10 @@ test('a custom octave of 3/1 plays mi 5 three times mi 4, and mi 3 a third of it
 test('set-temperament stops the thread when the custom ratios cannot be read, or the name is unknown', () => {
   const unreadable = makeFakeWorld({ settings: { 'custom-temperament': '3/2 1/1' } });
   expect(() => runBlock(setTemperament, unreadable, { temperament: 'custom', base: C4 })).toThrow(
-    new FakeFailure('notTemperament'),
+    new FakeFailure('notTemperament', { value: 'custom' }),
   );
   expect(() => runBlock(setTemperament, makeFakeWorld(), { temperament: 'odd', base: C4 })).toThrow(
-    new FakeFailure('notTemperament'),
+    new FakeFailure('notTemperament', { value: 'odd' }),
   );
 });
 

@@ -8,9 +8,6 @@
     "noThread": "'{name}'(이)라는 거북이는 없어요.",
     "noThreadNumber": "{number}번 거북이는 없어요.",
     "threadRunning": "거북이 '{name}'은(는) 이미 실행 중이에요.",
-    "needsTurtle": "이 블록에는 거북이 플러그인이 필요해요. 설정에서 켜세요.",
-    "needsData": "이 블록에는 데이터 플러그인이 필요해요. 설정에서 켜세요.",
-    "needsMusic": "이 블록에는 음악 플러그인이 필요해요. 설정에서 켜세요.",
     "notRunning": "거북이 '{name}'은(는) 지금 실행 중이 아니에요."
   },
   "name": {

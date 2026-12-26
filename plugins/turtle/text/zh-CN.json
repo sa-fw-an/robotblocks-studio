@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "这不是画笔能用的颜色。",
-    "notTurtleKey": "没有叫 {key} 的乌龟键。",
-    "needsMusic": "这个积木需要“音乐”插件。请在设置里打开它。"
+    "notTurtleKey": "没有叫 {key} 的乌龟键。"
   },
   "forward": {
     "label": "前进",

@@ -32,6 +32,7 @@
     "why": "Neden önemli",
     "closeCard": "Kapat",
     "loaded": "Dersin blokları çalışma alanında.",
+    "turnOn": "Aç",
     "needsPlugins": "Bu ders için şu eklentilerin açık olması gerekiyor: {plugins}.",
     "askReplace": "Bu dersi açınca, dersin blokları çalışma alanındaki blokların yerine geçer. Bunu geri alabilirsin. Devam edilsin mi?",
     "replace": "Dersi aç",
