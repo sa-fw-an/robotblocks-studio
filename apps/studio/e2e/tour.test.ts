@@ -136,6 +136,21 @@ for (const size of [
   });
 }
 
+test('on a narrow phone the dots of the slides stay in one row', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openAppAtPicker(page);
+  await pickMusic(page);
+  await page.keyboard.press('Escape');
+  await openTour(page);
+
+  const tops = await slides(page)
+    .locator('.tour-dot')
+    .evaluateAll((dots) => dots.map((dot) => dot.getBoundingClientRect().top));
+
+  expect(tops).toHaveLength(SLIDE_COUNT);
+  expect(new Set(tops).size).toBe(1);
+});
+
 for (const size of [
   { name: 'laptop', viewport: { width: 1280, height: 720 } },
   { name: 'tablet', viewport: { width: 1024, height: 768 } },
