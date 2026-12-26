@@ -2,12 +2,18 @@ import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { chooseFromProjectMenu } from './project-menu-page';
 
+// How often to look while waiting, for tests that open many projects.
+export const QUICK_LOOKS = { intervals: [50] };
+
 /** Answers Replace when opening over a project with blocks asks "Replace or merge?". The question shows at once, or the dialog it was opened from closes, or another question shows. */
 export async function replaceIfAsked(page: Page, openedFrom: Locator): Promise<void> {
   const question = page.getByRole('alertdialog', { name: 'Replace or merge?' });
   const anyQuestion = page.getByRole('alertdialog');
   await expect
-    .poll(async () => (await anyQuestion.count()) > 0 || !(await openedFrom.isVisible()))
+    .poll(
+      async () => (await anyQuestion.count()) > 0 || !(await openedFrom.isVisible()),
+      QUICK_LOOKS,
+    )
     .toBe(true);
   if ((await question.count()) === 0) return;
   await question.getByRole('button', { name: 'Replace', exact: true }).click();

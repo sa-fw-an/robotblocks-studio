@@ -29,6 +29,9 @@ function findLabelOverflows(): string[] {
   return overflows;
 }
 
+/** The presets that draw palette blocks differently: Studio has every block, and Starter draws them large. */
+export const LABEL_PRESETS = ['Starter', 'Studio'];
+
 /** Opens every palette in turn and lists the labels that don't fit, each with its palette's name. */
 export async function listPaletteOverflows(page: Page): Promise<string[]> {
   const overflows: string[] = [];

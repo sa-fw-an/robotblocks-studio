@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { THEMES } from '../../../base/app/src/themes/theme-list';
 import { home, intro, openApp, openAppAtPicker, pickPreset } from './app-page';
 import { chooseFromProjectMenu } from './project-menu-page';
 import { chooseTheme, openPluginsPage } from './settings-page';
@@ -9,9 +10,25 @@ import { seriousFailures } from './axe-page';
 import { openTestProject } from './stage-page';
 import { showTool } from './tool-page';
 
-const THEMES = ['Light', 'Dark', 'High contrast'];
-
 const DONE_WHEN = 'Zero serious accessibility failures in automated checks.';
+
+// With "Follow system" chosen, an open screen changes theme with its menus and dialogs still open.
+const LOOKS = [
+  { theme: 'light', media: { colorScheme: 'light', contrast: 'no-preference' } },
+  { theme: 'dark', media: { colorScheme: 'dark', contrast: 'no-preference' } },
+  { theme: 'high-contrast', media: { colorScheme: 'light', contrast: 'more' } },
+] as const;
+
+// Checks the screen that is open in every theme, and names the theme of each failure.
+async function failuresInEveryTheme(page: Page): Promise<string[]> {
+  const failures: string[] = [];
+  for (const { theme, media } of LOOKS) {
+    await page.emulateMedia(media);
+    await expect(page.locator('html')).toHaveCSS('--ui-bg', THEMES[theme]?.ui.bg ?? '');
+    failures.push(...(await seriousFailures(page)).map((failure) => `${theme}: ${failure}`));
+  }
+  return failures;
+}
 
 async function addRepeat(page: Page): Promise<void> {
   await paletteBlock(page, 'repeat 4').click();
@@ -118,42 +135,40 @@ const PICKER_SLOTS = [
   /^drum: /,
 ];
 
-for (const theme of THEMES) {
-  for (const screen of SCREENS) {
-    test(`${DONE_WHEN} (${screen.name}, ${theme})`, async ({ page }) => {
-      await openApp(page);
-      await chooseTheme(page, theme);
-      await screen.open(page);
+for (const screen of SCREENS) {
+  test(`${DONE_WHEN} (${screen.name})`, async ({ page }) => {
+    await openApp(page);
+    await chooseTheme(page, 'Follow system');
+    await screen.open(page);
 
-      expect(await seriousFailures(page)).toEqual([]);
-    });
-  }
+    expect(await failuresInEveryTheme(page)).toEqual([]);
+  });
+}
 
-  for (const tool of TOOLS) {
-    test(`${DONE_WHEN} (${tool}, ${theme})`, async ({ page }) => {
-      await openApp(page);
-      await pickPreset(page, 'Music');
-      await openTestProject(page, 'do-re-mi.json');
-      await chooseTheme(page, theme);
-      await showTool(page, tool);
+for (const tool of TOOLS) {
+  test(`${DONE_WHEN} (${tool})`, async ({ page }) => {
+    await openApp(page);
+    await pickPreset(page, 'Music');
+    await openTestProject(page, 'do-re-mi.json');
+    await chooseTheme(page, 'Follow system');
+    await showTool(page, tool);
 
-      expect(await seriousFailures(page)).toEqual([]);
-    });
-  }
+    expect(await failuresInEveryTheme(page)).toEqual([]);
+  });
+}
 
-  for (const slot of PICKER_SLOTS) {
-    test(`${DONE_WHEN} (the picker for ${slot.source}, ${theme})`, async ({ page }) => {
-      await openApp(page);
-      await chooseTheme(page, theme);
-      await openTestProject(page, 'every-picker.json');
-      // By keyboard, so no banner or card over the slot can take the press.
-      await workspace(page).getByRole('button', { name: slot }).focus();
-      await page.keyboard.press('Enter');
-      await expect(page.getByRole('dialog')).toBeVisible();
+for (const slot of PICKER_SLOTS) {
+  test(`${DONE_WHEN} (the picker for ${slot.source})`, async ({ page }) => {
+    await openApp(page);
+    await chooseTheme(page, 'Follow system');
+    await openTestProject(page, 'every-picker.json');
+    // By keyboard, so no banner or card over the slot can take the press.
+    await workspace(page).getByRole('button', { name: slot }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog')).toBeVisible();
 
-      expect(await seriousFailures(page)).toEqual([]);
-    });
-  }
+    expect(await failuresInEveryTheme(page)).toEqual([]);
+  });
 }
 
 test(`${DONE_WHEN} (the intro and the preset picker of a first visit)`, async ({ page }) => {
