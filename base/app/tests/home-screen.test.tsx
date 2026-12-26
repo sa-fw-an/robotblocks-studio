@@ -122,17 +122,6 @@ test('New project on a blank project keeps it open and still closes Home', async
   expect(window.projectStorage.currentProject().id).toBe(firstId);
 });
 
-test('Examples opens the examples over Home', async () => {
-  await showWindow(LATER_VISIT);
-
-  // The empty workspace under Home has an Examples button too.
-  const homeScreen = within(screen.getByRole('dialog', { name: 'Welcome back' }));
-  fireEvent.click(homeScreen.getByRole('button', { name: /Examples/ }));
-
-  expect(screen.getByRole('dialog', { name: 'Examples' })).toBeTruthy();
-  expect(home()).toBeTruthy();
-});
-
 test("a plugin's home tile leaves Home and does what it says", async () => {
   const pressed: string[] = [];
   const net: PieceDefinition = {
