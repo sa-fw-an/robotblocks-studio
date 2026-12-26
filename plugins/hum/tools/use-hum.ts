@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUnsavedWork } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../../music/services';
 import type { VoiceMoment } from '../../sound/services';
@@ -94,6 +95,7 @@ export function useHum(props: ToolProps) {
       setReport({ problem });
     },
   });
+  useUnsavedWork(props.toolWindow, recording.state !== 'off');
   return {
     ...{ tune, playback, recording, report, selected, select: setPicked },
     ...tuneActions(api, { tune, playback, selected, setReport }),

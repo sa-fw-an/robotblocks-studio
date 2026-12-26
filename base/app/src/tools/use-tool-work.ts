@@ -14,6 +14,8 @@ type ToolWorkParts = {
   place: WorkPlace;
   // The tool's title as a text key, which Undo says: "Undid: Phrase maker".
   label: string;
+  // The tool holds work not saved yet, like a recording that still runs.
+  hasUnsavedWork: boolean;
   // Another project opened, where the tool block that opened this tool doesn't exist.
   forgetBlock: () => void;
 };
@@ -22,13 +24,17 @@ function sameText(first: PlainValue | undefined, second: PlainValue | undefined)
   return JSON.stringify(first) === JSON.stringify(second);
 }
 
-// Counts the times undo, redo or another project changed the work under an open tool, so it is drawn again.
-function useWorkChanges({ project, place, forgetBlock }: ToolWorkParts): number {
+// Counts the times undo, redo, another person or another project changed the work under an open tool, so it is drawn again.
+// Another person's change waits while the tool holds unsaved work, which drawing it again would lose.
+function useWorkChanges({ project, place, hasUnsavedWork, forgetBlock }: ToolWorkParts): number {
   const [changes, setChanges] = useState(0);
+  const [waitingChanges, setWaitingChanges] = useState(0);
   const { tool, openedFrom } = place;
   const shown = useRef<PlainValue | undefined>(undefined);
   const latestForget = useRef(forgetBlock);
   latestForget.current = forgetBlock;
+  const mustWait = useRef(hasUnsavedWork);
+  mustWait.current = hasUnsavedWork;
   useEffect(() => {
     shown.current = readWork(project.read(), { tool, openedFrom });
     return project.subscribe((update) => {
@@ -37,11 +43,22 @@ function useWorkChanges({ project, place, forgetBlock }: ToolWorkParts): number 
       const work = readWork(project.read(), { tool, openedFrom: from });
       const isSame = sameText(work, shown.current);
       shown.current = work;
-      const isOwnSave = update.kind === 'changed' && update.change.source === 'tool';
-      if (!isSame && !isOwnSave) setChanges((count) => count + 1);
       if (isOtherProject) latestForget.current();
+      if (isSame) return;
+      const source = update.kind === 'changed' ? update.change.source : undefined;
+      if (source === 'shared' && mustWait.current) {
+        setWaitingChanges((count) => count + 1);
+        return;
+      }
+      setWaitingChanges(0);
+      if (source !== 'tool') setChanges((count) => count + 1);
     });
   }, [project, tool, openedFrom]);
+  useEffect(() => {
+    if (hasUnsavedWork || waitingChanges === 0) return;
+    setWaitingChanges(0);
+    setChanges((count) => count + 1);
+  }, [hasUnsavedWork, waitingChanges]);
   return changes;
 }
 
