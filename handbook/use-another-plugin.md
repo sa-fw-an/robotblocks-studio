@@ -156,7 +156,7 @@ export default definePlugin({
 });
 ```
 
-The `loads.test.ts` test checks that your plugin leaves nothing behind.
+`apps/studio/tests/plugins-load.test.ts` checks that your plugin leaves nothing behind.
 
 ## Don't
 

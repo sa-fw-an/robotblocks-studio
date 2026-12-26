@@ -157,3 +157,15 @@ test('someone who hums faster than the project gets a tempo of their own', async
   expect(screen.getByRole('spinbutton')).toHaveProperty('value', '120');
   expect(status()).toContain('the tempo is now 120');
 });
+
+test('a recording is unsaved work until Stop', async () => {
+  const hum = await showHum();
+  press('Record');
+  await hum.allow();
+  hum.hear(sing(TUNE_NOTES));
+  expect(hum.record.hasUnsavedWork).toBe(true);
+
+  press('Stop');
+
+  expect(hum.record.hasUnsavedWork).toBe(false);
+});

@@ -9,6 +9,8 @@ type Moment = { allDecibels: number; highDecibels: number };
 // Small laptop and phone speakers play almost nothing below about 200 Hz.
 const SMALL_SPEAKER_LOWEST_HZ = 200;
 const MOMENT_MS = 20;
+/** Quieter than this, the output is silent. */
+export const SILENCE_DECIBELS = -80;
 // A moment counts as sounding when it is within this of the loudest one.
 const SOUNDING_RANGE_DECIBELS = 20;
 
@@ -40,25 +42,30 @@ export async function tapSoundOutput(page: Page): Promise<void> {
   await page.addInitScript(tapInPage);
 }
 
-// Runs in the page: the output's level every 20 ms, for `milliseconds`, read from its spectrum.
-function recordInPage([milliseconds, lowestHz, momentMs]: number[]): Promise<Moment[]> {
+type Recording = { milliseconds: number; lowestHz: number; momentMs: number; silence: number };
+
+// Runs in the page: the output's level every 20 ms, read from its spectrum, for `milliseconds` or until a sound is over.
+function recordInPage(recording: Recording): Promise<Moment[]> {
+  const { milliseconds, lowestHz, momentMs, silence } = recording;
   const analysers: unknown = Reflect.get(window, 'rbsAnalysers');
   const analyser: unknown = Array.isArray(analysers) ? analysers[0] : undefined;
   if (!(analyser instanceof AnalyserNode)) return Promise.resolve([]);
   const spectrum = new Float32Array(analyser.frequencyBinCount);
   const hzPerBin = analyser.context.sampleRate / analyser.fftSize;
   const moments: Moment[] = [];
+  const isSilent = (moment: Moment | undefined) => (moment?.allDecibels ?? silence) <= silence;
   return new Promise((resolve) => {
     const timer = setInterval(() => {
       analyser.getFloatFrequencyData(spectrum);
       const powers = [...spectrum].map((decibels) => 10 ** (decibels / 10));
-      const high = powers.filter((_power, bin) => bin * hzPerBin >= (lowestHz ?? 0));
+      const high = powers.filter((_power, bin) => bin * hzPerBin >= lowestHz);
       const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
       moments.push({
         allDecibels: 10 * Math.log10(sum(powers)),
         highDecibels: 10 * Math.log10(sum(high)),
       });
-      if (moments.length * (momentMs ?? 1) < (milliseconds ?? 0)) return;
+      const isSoundOver = isSilent(moments.at(-1)) && !moments.every(isSilent);
+      if (!isSoundOver && moments.length * momentMs < milliseconds) return;
       clearInterval(timer);
       resolve(moments);
     }, momentMs);
@@ -71,10 +78,14 @@ function middle(values: number[]): number {
   return sorted[Math.floor(sorted.length / 2)] ?? -Infinity;
 }
 
-/** How loud the page's output is over the next `milliseconds`. */
+/** How loud the page's output is over the next `milliseconds`, or until a sound in them is over. */
 export async function listen(page: Page, milliseconds: number): Promise<Loudness> {
-  const settings = [milliseconds, SMALL_SPEAKER_LOWEST_HZ, MOMENT_MS];
-  const moments = await page.evaluate(recordInPage, settings);
+  const moments = await page.evaluate(recordInPage, {
+    milliseconds,
+    lowestHz: SMALL_SPEAKER_LOWEST_HZ,
+    momentMs: MOMENT_MS,
+    silence: SILENCE_DECIBELS,
+  });
   const allDecibels = Math.max(...moments.map((moment) => moment.allDecibels));
   const sounding = moments.filter(
     (moment) => moment.allDecibels > allDecibels - SOUNDING_RANGE_DECIBELS,

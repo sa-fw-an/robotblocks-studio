@@ -24,6 +24,9 @@ export type ToolRecord = {
   held: string[];
   played: Omit<NoteBooking, 'at'>[];
   kept: PlainValue[];
+  hasUnsavedWork: boolean;
+  // Someone else changed the tool's kept work.
+  theyKeep: (work: PlainValue) => void;
 };
 
 // The project's tempo in the stand-in: 120 beats a minute, so a beat is half a second.
@@ -67,6 +70,9 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
     saveWork: (value, step) => {
       record.kept.push(value);
       if (step !== undefined) record.applied.push(step);
+    },
+    setUnsavedWork: (hasUnsavedWork) => {
+      record.hasUnsavedWork = hasUnsavedWork;
     },
   };
 }
@@ -137,8 +143,15 @@ export async function showSlider(setup: FoundBlock[] = [], saved?: PlainValue) {
     held: [],
     played: [],
     kept: [],
+    hasUnsavedWork: false,
+    theyKeep: (work) => {
+      shown.rerender(view(work));
+    },
   };
   const kernel = await startTool(setup, record);
-  render(<SliderView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />);
+  const view = (work: PlainValue | undefined) => (
+    <SliderView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, work)} />
+  );
+  const shown = render(view(saved));
   return record;
 }

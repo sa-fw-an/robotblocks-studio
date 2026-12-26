@@ -10,6 +10,8 @@ export type UiColorName =
   | 'border'
   | 'text'
   | 'muted'
+  // Words on a button or in a box that is off.
+  | 'disabled'
   | 'accent'
   // Behind the chosen item of a list, the rail or a set of buttons.
   | 'selected'

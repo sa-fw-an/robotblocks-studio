@@ -12,8 +12,6 @@ import { bodyOf, middleOf, mouseDrag, touchDrag } from './pointer-page';
 import { pickNewValue, typedValueFor } from './picker-page';
 import type { Point } from './pointer-page';
 
-const DONE_WHEN =
-  'Every Logic block can be added, moved, edited and deleted by mouse, touch and keyboard alone.';
 // Each test walks all of Logic's blocks, so it takes longer than a usual test.
 const EVERY_BLOCK_TIMEOUT_MS = 240_000;
 const LONG_PRESS_MS = 650;
@@ -98,7 +96,7 @@ async function forEveryLogicBlock(page: Page, act: (block: Locator) => Promise<v
 }
 
 test.describe('mouse', () => {
-  test(`${DONE_WHEN} (mouse)`, async ({ page }) => {
+  test('every Logic block can be added, moved, edited and deleted by mouse', async ({ page }) => {
     test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
     await openApp(page);
     await forEveryLogicBlock(page, (block) => addMoveEditDelete(page, mouseHand(page), block));
@@ -108,7 +106,7 @@ test.describe('mouse', () => {
 test.describe('touch', () => {
   test.use({ hasTouch: true });
 
-  test(`${DONE_WHEN} (touch)`, async ({ page }) => {
+  test('every Logic block can be added, moved, edited and deleted by touch', async ({ page }) => {
     test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
     await openApp(page);
     const hand = touchHand(page, await page.context().newCDPSession(page));
@@ -160,7 +158,9 @@ async function keyboardOnly(page: Page, paletteBlock: Locator): Promise<void> {
 }
 
 // P goes back to the palette block used last; one ArrowDown is the next block.
-test(`${DONE_WHEN} (keyboard)`, async ({ page }) => {
+test('every Logic block can be added, moved, edited and deleted by keyboard alone', async ({
+  page,
+}) => {
   test.setTimeout(EVERY_BLOCK_TIMEOUT_MS);
   await openApp(page);
   for (const palette of LOGIC_PALETTES) {

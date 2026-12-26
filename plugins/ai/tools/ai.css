@@ -89,7 +89,7 @@
 .rbs-tool-body .ai-ask button.rbs-tool-main:disabled {
   border-color: var(--ui-border);
   background: var(--rbs-surface-sunken);
-  color: var(--ui-muted);
+  color: var(--ui-disabled);
 }
 
 .ai-chat {

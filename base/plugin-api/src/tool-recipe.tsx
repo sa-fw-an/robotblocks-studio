@@ -71,15 +71,7 @@ function MoreList({ label, items, close }: MoreListProps): ReactNode {
     list.current?.querySelector<HTMLButtonElement>(MENU_ITEMS)?.focus();
   }, []);
   return (
-    <div
-      ref={list}
-      role="menu"
-      aria-label={label}
-      className="rbs-tool-menu"
-      onKeyDown={(event) => {
-        pressMenuKey(event, close);
-      }}
-    >
+    <div ref={list} role="menu" aria-label={label} className="rbs-tool-menu">
       {items.map((item) => (
         <button
           key={item.name}
@@ -114,10 +106,14 @@ export function ToolMoreMenu({ label, items }: ToolMoreMenuProps): ReactNode {
   const closeWhenFocusLeaves = (event: FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
   };
+  // With every action off, the focus stays on the button, so its keys count too.
+  const pressKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (isOpen) pressMenuKey(event, closeAndFocusButton);
+  };
   // Safari gives a pressed button no focus but its parent, if that can have it. So this can, or the menu would close
   // before the press on one of its actions counts.
   return (
-    <div className="rbs-tool-more" tabIndex={-1} onBlur={closeWhenFocusLeaves}>
+    <div className="rbs-tool-more" tabIndex={-1} onBlur={closeWhenFocusLeaves} onKeyDown={pressKey}>
       <button
         ref={opener}
         type="button"

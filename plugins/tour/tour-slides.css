@@ -59,7 +59,7 @@
 }
 
 .tour-slides button:disabled:not(.tour-picture-art *) {
-  color: var(--ui-muted);
+  color: var(--ui-disabled);
   cursor: default;
 }
 

@@ -2,14 +2,12 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { KIT, NOISES, instrumentName } from '../../../plugins/drums/kit';
 import { BUILT_IN_INSTRUMENTS } from '../../../plugins/sound/instruments';
-import { listen, tapSoundOutput } from './sound-tap';
+import { SILENCE_DECIBELS, listen, tapSoundOutput } from './sound-tap';
 import type { Loudness } from './sound-tap';
 
 const OCTAVES = ['2', '4', '6'];
 // Long enough for a recording to load on a busy computer, then sound.
 const LISTEN_MS = 2000;
-// Quieter than this, the output is silent.
-const SILENCE_DECIBELS = -80;
 // The least a sound must reach at its loudest, so it is clearly playing.
 const PLAYING_DECIBELS = -50;
 // The least a sound must have above 200 Hz while it sounds, for small speakers to play it.
@@ -34,8 +32,10 @@ async function playAndListen(page: Page, sound: string, octave: string): Promise
   await waitForQuiet(page);
   await page.getByLabel('Sound').selectOption(sound);
   await page.getByLabel('Octave').selectOption(octave);
+  // Listening starts first: on a busy computer, a short sound could be over before it started after the click.
+  const listening = listen(page, LISTEN_MS);
   await page.getByRole('button', { name: 'Try sound' }).click();
-  const loudness = await listen(page, LISTEN_MS);
+  const loudness = await listening;
   test
     .info()
     .annotations.push({ type: `${sound} ${octave}`, description: JSON.stringify(loudness) });

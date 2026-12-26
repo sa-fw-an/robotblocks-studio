@@ -47,18 +47,9 @@ test('the plugin loads and starts with only its needs, and its score service rea
   const kernel = await startWithOnlyItsNeeds();
   const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
 
-  expect(kernel.turnedOff).toEqual([]);
   // A render with no notes is nothing to save, so no score.
   const render = () => Promise.resolve(EMPTY_RENDER);
   expect(await score.read(EMPTY_PROJECT, { render })).toBeUndefined();
-});
-
-test('stopping the plugin leaves nothing behind', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  kernel.stopPlugins();
-
-  for (const added of Object.values(kernel.registry)) expect(added.size).toBe(0);
 });
 
 test('the score service places a drum on the drum staff, as the exporters write it', async () => {

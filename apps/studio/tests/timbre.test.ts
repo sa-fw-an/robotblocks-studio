@@ -74,7 +74,7 @@ test('a custom timbre plays at the right pitch, with its synth and envelope as i
   });
 });
 
-test('"Every tool that writes blocks undoes in one step": each Timbre tool action undoes in one step', async () => {
+test('each Timbre tool action undoes in one step', async () => {
   const { base } = await startWithBell();
   const api = base.kernel.apiFor('timbre');
   const before = base.program.read();

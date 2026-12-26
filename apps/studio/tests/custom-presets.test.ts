@@ -48,7 +48,7 @@ function rebuilt(pluginSet: PluginSet): Promise<void> {
   });
 }
 
-test('"A custom preset round-trips through a file": a teacher saves one, a student opens it in another browser', async () => {
+test("a preset a teacher saves as a file opens in a student's browser", async () => {
   const teacher = await startBrowser('music');
   teacher.pluginSet.turnOff(['drums']);
   await rebuilt(teacher.pluginSet);

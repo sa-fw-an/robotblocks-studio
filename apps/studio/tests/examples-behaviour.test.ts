@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { readExampleFile, readExampleList, runExample } from './example-base';
-import type { ExampleRun } from './example-base';
+import type { ExampleRun, ListedExample } from './example-base';
+import { runMusicText } from './music-base';
 
 // Examples with a block that fails in a headless run, and why.
 const KNOWN_GAPS: Record<string, string[]> = {
@@ -23,7 +24,7 @@ const NEEDS_SOMEONE = new Set([
   'typing-game.json',
   'virtual-whiteboard.json',
 ]);
-// The biggest examples, like Animated circles, are slow, so the first test to run each example gets room to finish.
+// The biggest examples, like Animated circles, are slow, so each example gets room to finish.
 const RUN_TIMEOUT = 120_000;
 // Make block counts too: the demo makes its notes while it runs.
 const NOTE_BLOCKS = [
@@ -40,15 +41,8 @@ const DRAWING_BLOCKS = [
   'turtle.bezier',
 ];
 
-const examples = readExampleList();
-const runs = new Map<string, Promise<ExampleRun>>();
-
-// Each example runs once; its tests share the run.
-function runOnce(file: string): Promise<ExampleRun> {
-  const run = runs.get(file) ?? runExample(readExampleFile(file));
-  runs.set(file, run);
-  return run;
-}
+// This one doubles its lines as it goes: after 4 seconds it has drawn about 180,000, and 20 seconds take a long time to work out.
+const SHORT_RUNS: Record<string, number> = { 'turtle-fractal-dragon-curve.json': 4 };
 
 type ProjectBlock = {
   name: string;
@@ -152,54 +146,30 @@ function namesPlayReaches(fileText: string): Set<string> {
   return new Set([...seen].map((id) => blocks[id]?.name ?? ''));
 }
 
-test.each(examples)(
-  '$title opens with nothing to repair',
-  { timeout: RUN_TIMEOUT },
-  async ({ file }) => {
-    const { problems } = await runOnce(file);
-
-    expect(problems).toEqual([]);
-  },
-);
-
-test.each(examples)(
-  '$title fails no block, apart from its known gaps',
-  { timeout: RUN_TIMEOUT },
-  async ({ file }) => {
-    const { failures } = await runOnce(file);
-
-    const unexpected = failures.filter(
-      (failure) => !(KNOWN_GAPS[file] ?? []).includes(failure.blockName),
-    );
-    expect(unexpected).toEqual([]);
-  },
-);
-
-// A known gap stops a thread early, so those examples are left out here.
-const fullyPlayable = examples.filter(
-  (example) =>
-    example.unsupported.length === 0 &&
-    KNOWN_GAPS[example.file] === undefined &&
-    !NEEDS_SOMEONE.has(example.file),
-);
-
-test.each(fullyPlayable)('$title plays notes when Play reaches a note', async ({ file }) => {
-  const reached = namesPlayReaches(readExampleFile(file));
-  const run = await runOnce(file);
-
-  expect(run.noteCount > 0).toBe(NOTE_BLOCKS.some((name) => reached.has(name)));
-});
+// A known gap stops a thread early, so what those examples play and draw is not checked.
+function isFullyPlayable({ file, unsupported }: ListedExample): boolean {
+  return unsupported.length === 0 && KNOWN_GAPS[file] === undefined && !NEEDS_SOMEONE.has(file);
+}
 
 // A turtle that lifts its pen may move without drawing, so only a pen that stays down must draw.
-test.each(fullyPlayable)(
-  '$title draws when Play reaches a move with the pen down',
-  async ({ file }) => {
-    const reached = namesPlayReaches(readExampleFile(file));
-    const run = await runOnce(file);
+function expectNotesAndDrawings(run: ExampleRun, reached: Set<string>): void {
+  expect(run.noteCount > 0, 'plays notes').toBe(NOTE_BLOCKS.some((name) => reached.has(name)));
+  const hasMoves = DRAWING_BLOCKS.some((name) => reached.has(name));
+  if (!hasMoves) expect(run.drawingCount, 'draws nothing').toBe(0);
+  else if (!reached.has('turtle.pen-up')) expect(run.drawingCount, 'draws').toBeGreaterThan(0);
+}
 
-    const hasMoves = DRAWING_BLOCKS.some((name) => reached.has(name));
-    if (hasMoves && !reached.has('turtle.pen-up')) expect(run.drawingCount).toBeGreaterThan(0);
-    if (!hasMoves) expect(run.drawingCount).toBe(0);
+test.each(readExampleList())(
+  '$title opens with nothing to repair, fails no block, and plays and draws what Play reaches',
+  { timeout: RUN_TIMEOUT },
+  async (example) => {
+    const text = readExampleFile(example.file);
+    const run = await runExample(text, SHORT_RUNS[example.file]);
+    const gaps = KNOWN_GAPS[example.file] ?? [];
+
+    expect(run.problems).toEqual([]);
+    expect(run.failures.filter(({ blockName }) => !gaps.includes(blockName))).toEqual([]);
+    if (isFullyPlayable(example)) expectNotesAndDrawings(run, namesPlayReaches(text));
   },
 );
 
@@ -209,7 +179,17 @@ test.each([
   ['old-macdonald-had-a-farm.json', ['turtle.b0']],
   ['zelda.json', ['turtle.b0', 'turtle.b29']],
 ])("%s shows each start stack's turtle as Play starts", async (file, turtles) => {
-  const run = await runOnce(file);
+  const run = await runExample(readExampleFile(file));
 
   expect(run.turtlesAtStart).toEqual(turtles);
+});
+
+test('both spelling systems for scale degrees play the same scales', async () => {
+  const text = readExampleFile('2-spelling-systems-for-scale-degree.json');
+  const { notes } = (await runMusicText(text)).bookings;
+  const hertzOf = (thread: number) =>
+    notes.flatMap(({ channel, hz }) => (channel.startsWith(`${String(thread)}/`) ? [hz] : []));
+
+  expect(hertzOf(1)).toHaveLength(89);
+  expect(hertzOf(2)).toEqual(hertzOf(1));
 });

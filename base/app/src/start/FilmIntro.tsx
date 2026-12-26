@@ -1,8 +1,8 @@
+import { isMotionReduced } from '@rbs/plugin-api';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import type { IntroDefinition, PluginApi } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
-import { isMotionReduced } from '../motion-reduced';
 import { CURTAIN_COLORS } from '../themes/theme';
 import { FailureBoundary } from '../window/FailureBoundary';
 import { leaveOnAnyKey } from './keys-that-stay';

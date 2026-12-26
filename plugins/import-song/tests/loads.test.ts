@@ -31,14 +31,6 @@ function startWithOnlyItsNeeds() {
   );
 }
 
-test('the plugin loads and starts with only its needs, with its tool and tool block', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  expect(kernel.turnedOff).toEqual([]);
-  expect(kernel.registry.tools.has('import-song.import')).toBe(true);
-  expect(kernel.registry.blocks.has('import-song.import-music')).toBe(true);
-});
-
 test('a reader added to the service is listed for the window', async () => {
   const kernel = await startWithOnlyItsNeeds();
   const api = kernel.apiFor(info.name);
@@ -69,12 +61,4 @@ test('the General MIDI lookups give a drum as a drum slot saves it, like `snare`
   expect(service.instrumentOf(40)).toBe('sound.violin');
   expect(service.drumOf(38)).toBe('snare');
   expect(service.drumOfKeyAt(41, 'tom')).toBe('tom');
-});
-
-test('stopping the plugin leaves nothing behind', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  kernel.stopPlugins();
-
-  for (const added of Object.values(kernel.registry)) expect(added.size).toBe(0);
 });

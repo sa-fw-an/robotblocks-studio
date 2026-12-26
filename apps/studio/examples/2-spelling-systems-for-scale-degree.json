@@ -101,21 +101,20 @@
       "next": "b49"
     },
     "b54d": { "name": "music.scale-degree", "slots": { "degree": 6, "octave": 4 } },
-    "b54": { "name": "music.flat", "inside": { "do": "b54d" } },
     "b49": {
       "name": "music.note",
       "slots": { "value": "1/4" },
-      "inside": { "do": "b54" },
+      "inside": { "do": "b54d" },
       "next": "b22"
     },
-    "b27": { "name": "music.scale-degree", "slots": { "degree": 6, "octave": 4 } },
+    "b27": { "name": "music.scale-degree", "slots": { "degree": 7, "octave": 4 } },
     "b22": {
       "name": "music.note",
       "slots": { "value": "1/4" },
       "inside": { "do": "b27" },
       "next": "b89"
     },
-    "b94": { "name": "music.scale-degree", "slots": { "degree": 7, "octave": 4 } },
+    "b94": { "name": "music.scale-degree", "slots": { "degree": 8, "octave": 4 } },
     "b89": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b94" } },
     "b67": {
       "name": "music.multiply-note-value",
@@ -227,14 +226,14 @@
       "inside": { "do": "b226" },
       "next": "b230"
     },
-    "b235": { "name": "music.scale-degree", "slots": { "degree": 6, "octave": 4 } },
+    "b235": { "name": "music.scale-degree", "slots": { "degree": 5, "octave": 4 } },
     "b230": {
       "name": "music.note",
       "slots": { "value": "1/4" },
       "inside": { "do": "b235" },
       "next": "b239"
     },
-    "b244": { "name": "music.scale-degree", "slots": { "degree": 7, "octave": 4 } },
+    "b244": { "name": "music.scale-degree", "slots": { "degree": 6, "octave": 4 } },
     "b239": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b244" } },
     "b198": {
       "name": "music.multiply-note-value",
@@ -671,11 +670,7 @@
       "inside": { "do": "b767" },
       "collapsed": true
     },
-    "b857": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "diminished" },
-      "next": "b860"
-    },
+    "b857": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b860" },
     "b865": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b860": {
       "name": "music.note",
@@ -746,7 +741,7 @@
     },
     "b1814": {
       "name": "logic.comment",
-      "slots": { "text": "This does not currently work correctly" },
+      "slots": { "text": "Here degrees count in the major scale, with flats and sharps" },
       "next": "b1624"
     },
     "b1624": { "name": "music.movable-do", "slots": { "on": true }, "next": "b949" },
@@ -771,11 +766,7 @@
       "slots": { "name": "Moveable Do" },
       "inside": { "do": "b1814" }
     },
-    "b956": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "whole-tone" },
-      "next": "b959"
-    },
+    "b956": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b959" },
     "b964": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b959": {
       "name": "music.note",
@@ -830,11 +821,7 @@
       "inside": { "do": "b956" },
       "collapsed": true
     },
-    "b1032": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "harmonic-major" },
-      "next": "b1035"
-    },
+    "b1032": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b1035" },
     "b1040": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b1035": {
       "name": "music.note",
@@ -894,11 +881,7 @@
       "inside": { "do": "b1032" },
       "collapsed": true
     },
-    "b1117": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "locrian" },
-      "next": "b1120"
-    },
+    "b1117": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b1120" },
     "b1125": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b1120": {
       "name": "music.note",
@@ -962,11 +945,7 @@
       "inside": { "do": "b1117" },
       "collapsed": true
     },
-    "b1202": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "phrygian" },
-      "next": "b1205"
-    },
+    "b1202": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b1205" },
     "b1210": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b1205": {
       "name": "music.note",
@@ -1029,11 +1008,7 @@
       "inside": { "do": "b1202" },
       "collapsed": true
     },
-    "b1286": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "dorian" },
-      "next": "b1289"
-    },
+    "b1286": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b1289" },
     "b1294": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b1289": {
       "name": "music.note",
@@ -1094,11 +1069,7 @@
       "inside": { "do": "b1286" },
       "collapsed": true
     },
-    "b1372": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "aeolian" },
-      "next": "b1375"
-    },
+    "b1372": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b1375" },
     "b1380": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b1375": {
       "name": "music.note",
@@ -1160,11 +1131,7 @@
       "inside": { "do": "b1372" },
       "collapsed": true
     },
-    "b1456": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "mixolydian" },
-      "next": "b1459"
-    },
+    "b1456": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b1459" },
     "b1464": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b1459": {
       "name": "music.note",
@@ -1224,11 +1191,7 @@
       "inside": { "do": "b1456" },
       "collapsed": true
     },
-    "b1542": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "lydian" },
-      "next": "b1545"
-    },
+    "b1542": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b1545" },
     "b1550": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b1545": {
       "name": "music.note",
@@ -1308,42 +1271,41 @@
       "next": "b1682"
     },
     "b1687d": { "name": "music.scale-degree", "slots": { "degree": 3, "octave": 4 } },
-    "b1687": { "name": "music.flat", "inside": { "do": "b1687d" } },
     "b1682": {
       "name": "music.note",
       "slots": { "value": "1/4" },
-      "inside": { "do": "b1687" },
+      "inside": { "do": "b1687d" },
       "next": "b1655"
     },
-    "b1660": { "name": "music.scale-degree", "slots": { "degree": 3, "octave": 4 } },
+    "b1660": { "name": "music.scale-degree", "slots": { "degree": 4, "octave": 4 } },
     "b1655": {
       "name": "music.note",
       "slots": { "value": "1/4" },
       "inside": { "do": "b1660" },
       "next": "b1664"
     },
-    "b1669": { "name": "music.scale-degree", "slots": { "degree": 4, "octave": 4 } },
+    "b1669": { "name": "music.scale-degree", "slots": { "degree": 5, "octave": 4 } },
     "b1664": {
       "name": "music.note",
       "slots": { "value": "1/4" },
       "inside": { "do": "b1669" },
       "next": "b1673"
     },
-    "b1678": { "name": "music.scale-degree", "slots": { "degree": 5, "octave": 4 } },
+    "b1678": { "name": "music.scale-degree", "slots": { "degree": 6, "octave": 4 } },
     "b1673": {
       "name": "music.note",
       "slots": { "value": "1/4" },
       "inside": { "do": "b1678" },
       "next": "b1710"
     },
-    "b1715": { "name": "music.scale-degree", "slots": { "degree": 6, "octave": 4 } },
+    "b1715": { "name": "music.scale-degree", "slots": { "degree": 7, "octave": 4 } },
     "b1710": {
       "name": "music.note",
       "slots": { "value": "1/4" },
       "inside": { "do": "b1715" },
       "next": "b1691"
     },
-    "b1696": { "name": "music.scale-degree", "slots": { "degree": 7, "octave": 4 } },
+    "b1696": { "name": "music.scale-degree", "slots": { "degree": 8, "octave": 4 } },
     "b1691": { "name": "music.note", "slots": { "value": "1/4" }, "inside": { "do": "b1696" } },
     "b1641": {
       "name": "music.multiply-note-value",
@@ -1359,11 +1321,7 @@
       "inside": { "do": "b1629" },
       "collapsed": true
     },
-    "b1723": {
-      "name": "music.set-key",
-      "slots": { "key": "C", "mode": "octatonic" },
-      "next": "b1726"
-    },
+    "b1723": { "name": "music.set-key", "slots": { "key": "C", "mode": "major" }, "next": "b1726" },
     "b1731": { "name": "music.scale-degree", "slots": { "degree": 1, "octave": 4 } },
     "b1726": {
       "name": "music.note",

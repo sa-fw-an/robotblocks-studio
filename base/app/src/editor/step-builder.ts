@@ -1,4 +1,4 @@
-import { isList } from '@rbs/plugin-api';
+import { isList, readLink } from '@rbs/plugin-api';
 import type {
   BlockId,
   Change,
@@ -41,10 +41,6 @@ function writeLink(block: ProjectBlock, place: LinkPlace, child: BlockId | undef
   // An empty `inside` is left out, as the Program does, so later `before`s match.
   if (Object.keys(inside).length === 0) delete block.inside;
   else block.inside = inside;
-}
-
-export function readLink(block: ProjectBlock, place: LinkPlace): BlockId | undefined {
-  return place.kind === 'next' ? block.next : block.inside?.[place.mouth];
 }
 
 export function setLink(

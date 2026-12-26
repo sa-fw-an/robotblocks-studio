@@ -17,16 +17,13 @@ function readGolden(name: string): Uint8Array {
   return new Uint8Array(readFileSync(new URL(`golden/${name}`, import.meta.url)));
 }
 
-test.each(GOLDEN_PROJECTS)(
-  '"Each exporter matches its golden file for a fixed set of projects": $project as MIDI',
-  async ({ project, golden }) => {
-    const { base } = await startExportBase(project);
+test.each(GOLDEN_PROJECTS)('$project as MIDI', async ({ project, golden }) => {
+  const { base } = await startExportBase(project);
 
-    const file = await exportWith(base, 'export-midi.midi');
+  const file = await exportWith(base, 'export-midi.midi');
 
-    expect(file.bytes).toEqual(readGolden(golden));
-  },
-);
+  expect(file.bytes).toEqual(readGolden(golden));
+});
 
 test('the MIDI file is named after the project and typed audio/midi', async () => {
   const { base } = await startExportBase('export-song.json');

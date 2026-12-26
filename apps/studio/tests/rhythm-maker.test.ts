@@ -76,7 +76,7 @@ test('the saved drum machine plays the ruler: two 1/4 snare hits, then a 1/2 res
   ]);
 });
 
-test('"Every tool that writes blocks undoes in one step": one undo takes every drum action back', async () => {
+test('one undo takes every drum action back', async () => {
   const base = await startWithRhythmMaker();
   const before = base.program.read();
 

@@ -2,10 +2,10 @@ import { isIconName } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { catalog } from '../src/catalog';
 
-const plugins = catalog.map((entry) => entry.info);
+test('each plugin names one of the window icons', () => {
+  const wrong = catalog.filter(({ info }) => !isIconName(info.icon)).map(({ info }) => info.name);
 
-test.each(plugins)('the $name plugin names one of the window icons', (info) => {
-  expect(isIconName(info.icon)).toBe(true);
+  expect(wrong).toEqual([]);
 });
 
 // The import tool and the code tool, say, must not look alike in the rail and the tools list.

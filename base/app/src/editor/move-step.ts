@@ -1,4 +1,4 @@
-import { START_MOUTH, pluggedBlockId } from '@rbs/plugin-api';
+import { pluggedBlockId, readLink, START_MOUTH } from '@rbs/plugin-api';
 import type { BlockId, EditStep, LinkPlace, Project } from '@rbs/plugin-api';
 import type { Spot } from '../spots';
 import { readBlockForm } from './block-form';
@@ -11,7 +11,6 @@ import {
   finishStep,
   getBlock,
   moveStack,
-  readLink,
   readSlot,
   removeStack,
   setLink,

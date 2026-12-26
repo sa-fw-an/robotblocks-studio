@@ -1,7 +1,16 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
-import type { EditStep, Project, ToolDefinition, ToolProps } from '@rbs/plugin-api';
+import type {
+  EditStep,
+  PluginApi,
+  Project,
+  ToolDefinition,
+  ToolProps,
+  ToolWindow,
+} from '@rbs/plugin-api';
+import { useState } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
+import { makeWorkStep } from '../src/tools/tool-work';
 import { showWindow } from './window-setup';
 import { SEA_WITH_PIECES } from './sea-pieces';
 
@@ -11,7 +20,14 @@ afterEach(() => {
 });
 
 // The net tool's words, as its text file would hold them.
-const NET_WORDS = { done: 'Done', keep: 'Keep a knot', untie: 'Untie it', make: 'Make a net' };
+const NET_WORDS = {
+  done: 'Done',
+  keep: 'Keep a knot',
+  untie: 'Untie it',
+  make: 'Make a net',
+  hold: 'Hold the net',
+  letGo: 'Let go of the net',
+};
 
 function makeNet(project: Project): EditStep {
   const index = project.stacks.length;
@@ -27,41 +43,48 @@ function makeNet(project: Project): EditStep {
   };
 }
 
-// A tool that shows the work it kept, and can keep some or close itself.
+// What each of the net tool's buttons does.
+function netActions(api: PluginApi, toolWindow: ToolWindow): Record<string, () => void> {
+  return {
+    [NET_WORDS.keep]: () => {
+      toolWindow.saveWork('knot');
+    },
+    [NET_WORDS.untie]: () => {
+      toolWindow.saveWork('no knot');
+    },
+    [NET_WORDS.make]: () => {
+      toolWindow.saveWork('made', makeNet(api.program.read()));
+    },
+    [NET_WORDS.hold]: () => {
+      toolWindow.setUnsavedWork(true);
+    },
+    [NET_WORDS.letGo]: () => {
+      toolWindow.setUnsavedWork(false);
+    },
+    [NET_WORDS.done]: () => {
+      toolWindow.close();
+    },
+  };
+}
+
+// A tool that shows the work it kept and how often it was pressed since it was drawn, and can keep some or close itself.
 function NetView({ api, toolWindow }: ToolProps) {
+  const [presses, setPresses] = useState(0);
   const { savedWork } = toolWindow;
-  const buttons = [
-    {
-      words: NET_WORDS.keep,
-      act: () => {
-        toolWindow.saveWork('knot');
-      },
-    },
-    {
-      words: NET_WORDS.untie,
-      act: () => {
-        toolWindow.saveWork('no knot');
-      },
-    },
-    {
-      words: NET_WORDS.make,
-      act: () => {
-        toolWindow.saveWork('made', makeNet(api.program.read()));
-      },
-    },
-    {
-      words: NET_WORDS.done,
-      act: () => {
-        toolWindow.close();
-      },
-    },
-  ];
   return (
     <div>
       <p>{`net from ${toolWindow.openedFrom ?? 'nowhere'}`}</p>
       <p>{`kept ${savedWork === undefined ? 'nothing' : JSON.stringify(savedWork)}`}</p>
-      {buttons.map(({ words, act: press }) => (
-        <button key={words} type="button" onClick={press}>
+      <p>{`pressed ${String(presses)}`}</p>
+      {Object.entries(netActions(api, toolWindow)).map(([words, press]) => (
+        <button
+          key={words}
+          type="button"
+          onClick={() => {
+            setPresses(presses + 1);
+            press();
+          }}
+        >
           {words}
         </button>
       ))}
@@ -199,4 +222,55 @@ test('another project opened under a tool shows that project’s work, not the l
 
   expect(kept('nothing')).toBeTruthy();
   expect(screen.getByText('net from nowhere')).toBeTruthy();
+});
+
+// A room where someone else changes the net tool's work.
+async function showShared() {
+  const shown = await showWithTools();
+  const shared = shown.program.share({ seq: 0, onWaiting: () => undefined });
+  shown.open('sea.net');
+  const press = (name: string) =>
+    changeProject(() => {
+      fireEvent.click(screen.getByRole('button', { name }));
+    });
+  const theyKeep = (work: string) =>
+    changeProject(() => {
+      const place = { tool: 'sea.net', openedFrom: undefined };
+      const step = makeWorkStep(shown.project.read(), place, work, 'sea.net');
+      shared.receive([{ isMine: false, step }]);
+    });
+  return { press, theyKeep };
+}
+
+test("another person's change to the work shows at once in a tool with nothing unsaved", async () => {
+  const { theyKeep } = await showShared();
+
+  await theyKeep('their knot');
+
+  expect(kept('"their knot"')).toBeTruthy();
+});
+
+test("another person's changes wait while the tool holds unsaved work, then the newest shows", async () => {
+  const { press, theyKeep } = await showShared();
+  await press(NET_WORDS.hold);
+
+  await theyKeep('their knot');
+  await theyKeep('their second knot');
+  expect(screen.getByText('pressed 1')).toBeTruthy();
+  await press(NET_WORDS.letGo);
+
+  expect(screen.getByText('pressed 0')).toBeTruthy();
+  expect(kept('"their second knot"')).toBeTruthy();
+});
+
+test('work the tool saves itself takes the place of a change that waited', async () => {
+  const { press, theyKeep } = await showShared();
+  await press(NET_WORDS.hold);
+  await theyKeep('their knot');
+
+  await press(NET_WORDS.keep);
+  await press(NET_WORDS.letGo);
+
+  expect(screen.getByText('pressed 3')).toBeTruthy();
+  expect(kept('"knot"')).toBeTruthy();
 });

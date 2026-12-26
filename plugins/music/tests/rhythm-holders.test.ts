@@ -11,17 +11,13 @@ import skipNotes from '../blocks/skip-notes';
 import swing from '../blocks/swing';
 import tie from '../blocks/tie';
 import tuplet from '../blocks/tuplet';
-import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, notesPlayed, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
 const PITCH_OF_SOL = mouthOf([pitch, { pitch: SOL_4 }]);
 // At the default 90 beats per minute a whole note lasts 8/3 s.
 const SECONDS_PER_WHOLE_NOTE = 8 / 3;
-
-function notesPlayed(world: FakeWorld) {
-  return world.sent.filter((sent) => sent.name === 'music.notePlayed').map((sent) => sent.data);
-}
 
 function noteValues(world: FakeWorld) {
   return notesPlayed(world).map((data) =>

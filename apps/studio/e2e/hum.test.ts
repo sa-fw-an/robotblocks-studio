@@ -67,5 +67,8 @@ test('a new project, or closing the tool, lets go of the microphone', async ({ p
   await tool.getByRole('button', { name: 'Record' }).click();
   await expect.poll(() => readTrackStates(page)).toEqual([['ended'], ['live']]);
   await tool.getByRole('button', { name: 'Close', exact: true }).click();
+  // It asks first, as the recording would be lost.
+  const question = page.getByRole('alertdialog');
+  await question.getByRole('button', { name: 'Close', exact: true }).click();
   await expect.poll(() => readTrackStates(page)).toEqual([['ended'], ['ended']]);
 });

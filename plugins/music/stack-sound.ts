@@ -1,6 +1,7 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import musicMemory from './memory';
 import { FULL_MIX_VOLUME, mixVolumeOf } from './mix-volumes';
+import type { MixSlider } from './mix-volumes';
 import type {
   BlockCtx,
   BlockId,
@@ -61,10 +62,15 @@ export function isThreadSilent(ctx: BlockCtx): boolean {
   return isStackSilent(ctx.program.read(), soundingStack(ctx));
 }
 
-/** How loud this thread's sounds are in the mix, read from the project now, like `isThreadSilent`. Undefined when nothing turns them down. */
+/** How loud a stack is heard: its volume in the mix, or 0 while it is silent. */
+export function heardVolumeOf(project: Project, stack: BlockId, dragged: MixSlider | null): number {
+  return isStackSilent(project, stack) ? 0 : mixVolumeOf(project, stack, dragged);
+}
+
+/** How loud this thread's sounds are heard, read from the project now, like `isThreadSilent`. Undefined when nothing turns them down. */
 export function threadMixVolume(ctx: BlockCtx): number | undefined {
   const { draggedSlider } = ctx.sharedMemory(musicMemory);
-  const volume = mixVolumeOf(ctx.program.read(), soundingStack(ctx), draggedSlider);
+  const volume = heardVolumeOf(ctx.program.read(), soundingStack(ctx), draggedSlider);
   return volume === FULL_MIX_VOLUME ? undefined : volume;
 }
 

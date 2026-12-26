@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useUnsavedWork } from '@rbs/plugin-api';
 import type { PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
@@ -100,10 +101,9 @@ export function useRhythmMaker(api: PluginApi, toolWindow: ToolWindow) {
     sound,
     tempo,
     smallestLength,
-    onDone: (index, cells) => {
-      rulers.editRuler(index, (ruler) => ({ ...ruler, cells }));
-    },
+    onDone: rulers.keepTapped,
   });
+  useUnsavedWork(toolWindow, tapping.tapping !== undefined);
   return {
     rulers,
     preview,

@@ -67,3 +67,24 @@ test('Delete takes the recording away', async () => {
 
   expect(screen.queryByRole('region', { name: 'Recorded slides' })).toBeNull();
 });
+
+test('a recording is unsaved work until it stops, and keeps what someone else changed meanwhile', async () => {
+  const record = await showSlider([HERTZ_440]);
+  const slider = screen.getByRole('slider', { name: 'Slider 1' });
+  let now = 1000;
+  vi.spyOn(performance, 'now').mockImplementation(() => now);
+  press('Record');
+  fireEvent.pointerDown(slider);
+  now += 125;
+  fireEvent.pointerUp(slider);
+  expect(record.hasUnsavedWork).toBe(true);
+
+  record.theyKeep({ frequencies: [660], setup: [440], recording: [], made: [] });
+  press('Stop recording');
+
+  expect(record.hasUnsavedWork).toBe(false);
+  expect(record.kept.at(-1)).toMatchObject({
+    frequencies: [660],
+    recording: [{ hz: 440, sixteenths: 1 }],
+  });
+});

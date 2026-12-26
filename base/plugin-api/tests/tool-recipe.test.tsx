@@ -34,7 +34,9 @@ function makeAction(name: string, pressed: string[] = []): ToolAction {
 
 function pressKey(key: string): void {
   act(() => {
-    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+    document.activeElement?.dispatchEvent(
+      new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+    );
   });
 }
 
@@ -117,6 +119,23 @@ test('Escape closes the menu and gives focus back to its button', () => {
 
   expect(place.querySelector('[role="menu"]')).toBeNull();
   expect(document.activeElement).toBe(opener);
+});
+
+test('Escape closes only the menu when all its actions are off', () => {
+  const items = [{ ...makeAction('Clear'), isDisabled: true }];
+  const place = show(<ToolActions main={makeAction('Play')} more={{ label: 'More', items }} />);
+  const opener = place.querySelector<HTMLElement>('[aria-haspopup="menu"]');
+  opener?.focus();
+  click(opener);
+  let isLeftForTheWindow = false;
+  place.addEventListener('keydown', (event) => {
+    isLeftForTheWindow = !event.defaultPrevented;
+  });
+
+  pressKey('Escape');
+
+  expect(place.querySelector('[role="menu"]')).toBeNull();
+  expect(isLeftForTheWindow).toBe(false);
 });
 
 test('picking a menu item closes the menu and does the action', () => {

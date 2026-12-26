@@ -37,7 +37,7 @@ const BUSY_SECONDS = 0.4;
 const BUSY_EVERY_TICKS = 10;
 const TICKS = 200;
 
-test('"With the page kept busy, no note is booked late."', async () => {
+test('with the page kept busy, no note is booked late', async () => {
   // The sound plugin listens for the first click on the page.
   vi.stubGlobal('window', new EventTarget());
   // The real sound plugin, with its audio output swapped for the quiet one above.
