@@ -28,8 +28,8 @@ function playingWords(api: PluginApi, { player, nameOf, isOutdated }: StatusFact
   return api.text.find(isOutdated ? 'status.changed' : 'status.playing');
 }
 
-function readyWords(api: PluginApi, { song, midi }: StatusFacts): string {
-  if (song === undefined) return api.text.find('status.reading');
+function readyWords(api: PluginApi, { song, isOutdated, midi }: StatusFacts): string {
+  if (song === undefined || isOutdated) return api.text.find('status.reading');
   if (song.hasFailed) return api.text.find('status.blockFailed');
   if (song.parts.length === 0) return api.text.find('status.empty');
   if (midi === 'none' || midi === 'refused') return api.text.find(`status.midi.${midi}`);
