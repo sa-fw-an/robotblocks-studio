@@ -152,6 +152,10 @@
       "title": "Make music",
       "text": "In the {phrase-maker.title} you mark squares in a grid to write a tune. In the {music-keyboard.title} you play piano keys. In {hum.title} you hum the tune yourself. In the {rhythm-maker.title} you split a drum's line into a rhythm.\nWhen you like what you hear, the tool turns it into blocks."
     },
+    "perform": {
+      "title": "Play and sing your song",
+      "text": "In {play-along.title} the notes of your song fall towards a piano, and you play them. {sing-along.title} shows the words of your song and lights each one as it is sung.\nThe {mixer.title} sets how loud each stack is. There you can also make a stack quiet, or hear it alone."
+    },
     "see": {
       "title": "See what happens",
       "text": "The {live-score.title} shows your notes as sheet music. {status.title} shows numbers that change while the program runs. {statistics.title} counts your blocks and your notes."
