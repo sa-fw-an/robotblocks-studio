@@ -59,3 +59,10 @@ test("a block this app doesn't have says to delete it", async ({ page }) => {
     "This app doesn't have this block. Delete it or use another block.",
   );
 });
+
+test('a grey block from an old import opens as the block the app has now', async ({ page }) => {
+  await openStackWith(page, 'Studio', { name: 'old-app.openpalette', slots: { arg1: 'boxes' } });
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+
+  await expectPaletteOpen(page, 'Boxes');
+});

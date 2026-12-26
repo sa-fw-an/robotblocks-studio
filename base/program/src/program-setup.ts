@@ -4,6 +4,7 @@ export type InstalledPlugin = {
   name: string;
   version: number;
   upgrades: readonly UpgradeStep[];
+  repairPlaceholders?: PluginContents['repairPlaceholders'];
   adjustIncoming?: PluginContents['adjustIncoming'];
 };
 

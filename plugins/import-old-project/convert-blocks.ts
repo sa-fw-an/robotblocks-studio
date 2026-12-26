@@ -23,8 +23,8 @@ const START_BLOCKS = new Set([
   'logic.when-i-receive',
   ...TOOL_STARTS,
 ]);
-// A placeholder is named after a plugin that doesn't exist, so it keeps the old block as it was.
-const PLACEHOLDER_PLUGIN = 'old-app';
+/** A placeholder is named after a plugin that doesn't exist, so it keeps the old block as it was. */
+export const PLACEHOLDER_PLUGIN = 'old-app';
 
 function readNumberBlock(block: OldBlock | undefined): number | undefined {
   if (block?.name !== 'number') return undefined;
