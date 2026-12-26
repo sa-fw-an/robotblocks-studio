@@ -10,8 +10,6 @@ import { seriousFailures } from './axe-page';
 import { openTestProject } from './stage-page';
 import { showTool } from './tool-page';
 
-const DONE_WHEN = 'Zero serious accessibility failures in automated checks.';
-
 // With "Follow system" chosen, an open screen changes theme with its menus and dialogs still open.
 const LOOKS = [
   { theme: 'light', media: { colorScheme: 'light', contrast: 'no-preference' } },
@@ -136,7 +134,7 @@ const PICKER_SLOTS = [
 ];
 
 for (const screen of SCREENS) {
-  test(`${DONE_WHEN} (${screen.name})`, async ({ page }) => {
+  test(`no serious accessibility failure on ${screen.name}`, async ({ page }) => {
     await openApp(page);
     await chooseTheme(page, 'Follow system');
     await screen.open(page);
@@ -146,7 +144,7 @@ for (const screen of SCREENS) {
 }
 
 for (const tool of TOOLS) {
-  test(`${DONE_WHEN} (${tool})`, async ({ page }) => {
+  test(`no serious accessibility failure in ${tool}`, async ({ page }) => {
     await openApp(page);
     await pickPreset(page, 'Music');
     await openTestProject(page, 'do-re-mi.json');
@@ -158,7 +156,7 @@ for (const tool of TOOLS) {
 }
 
 for (const slot of PICKER_SLOTS) {
-  test(`${DONE_WHEN} (the picker for ${slot.source})`, async ({ page }) => {
+  test(`no serious accessibility failure in the picker for ${slot.source}`, async ({ page }) => {
     await openApp(page);
     await chooseTheme(page, 'Follow system');
     await openTestProject(page, 'every-picker.json');
@@ -171,7 +169,9 @@ for (const slot of PICKER_SLOTS) {
   });
 }
 
-test(`${DONE_WHEN} (the intro and the preset picker of a first visit)`, async ({ page }) => {
+test('no serious accessibility failure in the intro and the preset picker of a first visit', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(intro(page)).toBeVisible();
   expect(await seriousFailures(page)).toEqual([]);

@@ -73,7 +73,7 @@ test('stop camera and Stop let go of the camera', async () => {
   expect(again.events).toEqual(['asked', 'track stopped', 'video closed']);
 });
 
-test('"stop() lets go": turning the plugin off lets go of the camera', async () => {
+test('turning the plugin off lets go of the camera', async () => {
   const world = await openCamera();
 
   world.kernel.stopPlugins();

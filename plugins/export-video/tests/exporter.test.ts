@@ -66,7 +66,7 @@ test('the film gets every booking of the render, on a 960 by 720 canvas', async 
   expect(filmings).toEqual([{ bookings: [LINE, NOTE], width: 960, height: 720 }]);
 });
 
-test('"video longer than the cap": cut at 10 minutes on computers', async () => {
+test('a video longer than the cap is cut at 10 minutes on computers', async () => {
   const { exportRender, maxTimes, offlineRenders } = await startVideo(true);
 
   await exportRender(renderOf([NOTE], 600));
@@ -76,7 +76,7 @@ test('"video longer than the cap": cut at 10 minutes on computers', async () => 
   expect(written.frameLengths).toHaveLength(600 * 30);
 });
 
-test('"video longer than the cap": cut at 3 minutes on phones and tablets', async () => {
+test('a video longer than the cap is cut at 3 minutes on phones and tablets', async () => {
   useScreen(true);
   const { exportRender, maxTimes } = await startVideo(false);
 

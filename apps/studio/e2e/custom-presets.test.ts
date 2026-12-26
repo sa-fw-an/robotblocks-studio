@@ -92,7 +92,7 @@ async function openPresetFile(page: Page, filePath: string): Promise<void> {
   await closeDialogs(page);
 }
 
-test('"a custom preset round-trips through a file": a teacher saves My Class, a student opens it in Spanish and dark mode', async ({
+test('a teacher saves My Class, a student opens it in Spanish and dark mode', async ({
   page,
   browser,
 }) => {

@@ -16,7 +16,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test('"WAV export sounds the same as live play (same bookings)"', async () => {
+test('a WAV export books the same sounds as live play', async () => {
   const { base, liveBookings, offlineRenders } = await startExportBase('export-song.json');
   await runLive(base);
 

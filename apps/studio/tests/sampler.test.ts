@@ -16,7 +16,7 @@ const VOICE_FILE: ProjectAsset = {
   file: 'assets/hash-voice.wav',
 };
 
-test('"Every tool that writes blocks undoes in one step": each Sampler tool action undoes in one step', async () => {
+test('each Sampler tool action undoes in one step', async () => {
   const base = await startTestBase(['logic', 'music', 'tools', 'sampler']);
   const api = base.kernel.apiFor('sampler');
   api.program.apply(addSamplerStep(base.program.read()));

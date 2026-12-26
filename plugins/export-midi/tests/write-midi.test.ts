@@ -150,7 +150,7 @@ test('tuned tracks skip the drum channel', () => {
   expect(file.tracks[10]?.[0]?.bytes).toEqual([0xca, 0]);
 });
 
-test('"MIDI export opens correctly in a common music program, with tempo changes": each tempo is a tempo event on its tick', () => {
+test('each tempo is a tempo event on its tick', () => {
   const file = readWritten(
     [note(), note({ at: 1.5 })],
     [message('music.tempoChanged', 1, { thread: 1, bpm: 120, isMaster: false })],

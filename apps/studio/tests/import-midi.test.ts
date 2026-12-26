@@ -40,7 +40,7 @@ test('a D minor song spells its leading note do sharp and its sixth ti flat', as
   ]);
 });
 
-test('"Every tool that writes blocks undoes in one step": one undo takes every imported part back', async () => {
+test('one undo takes every imported part back', async () => {
   const base = await startEmpty();
   const before = base.program.read();
 
