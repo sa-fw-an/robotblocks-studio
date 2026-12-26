@@ -123,6 +123,8 @@ import { makeMusicService } from './music-service';
 import { printedPitchText } from './printed-pitch';
 import { makeSettingsService } from './settings-service';
 import { makeTempoService } from './tempo-service';
+import { makeMixerService } from './mixer-service';
+import type { MusicMixer } from './mixer-service';
 import { makeModesService } from './modes-service';
 import { makePitchesService } from './pitches-service';
 import { makeKeyService } from './key-service';
@@ -283,14 +285,16 @@ export default definePlugin({
     api.services.provide('music.key', makeKeyService(api));
     api.services.provide('music.notes', makeNoteHearers());
     api.services.provide('music.words', makeWordsService(api));
+    api.services.provide('music.mixer', makeMixerService(api));
     api.services.find<LogicService>('logic')?.addValueText(printedPitchText);
     api.services
       .find<StageGridsService>('stage.grids')
       ?.offerGrids(staffOffer((key) => api.text.find(key)));
   },
   run: {
-    threadStarted(_api, ctx) {
+    threadStarted(api, ctx) {
       ctx.sharedMemory(memory).playedByStack[ctx.thread.stack] = ctx.memory(memory);
+      api.services.get<MusicMixer>('music.mixer').threadStarted(ctx);
     },
   },
 });

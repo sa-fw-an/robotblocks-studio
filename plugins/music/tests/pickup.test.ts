@@ -32,14 +32,14 @@ test('bar count is the bar this thread is in, from 1, counted exactly', () => {
   expect(countEachQuarter(world, 7, barCount)).toEqual([1, 1, 1, 2, 2, 2, 3]);
 });
 
-test('"A pickup of 1/4 in 4/4 means the first note falls on beat 4 of bar 0": counts are 0 until it ends', () => {
+test('beat count is 0 until a pickup of 1/4 ends', () => {
   const world = makeFakeWorld();
   runBlock(pickup, world, { length: QUARTER });
 
   expect(countEachQuarter(world, 3)).toEqual([0, 1, 2].map((count) => makeFraction(count, 1)));
 });
 
-test('"Each thread counts beats and bars exactly, as fractions, starting after the pickup"', () => {
+test('bar count starts after the pickup', () => {
   const world = makeFakeWorld();
   runBlock(pickup, world, { length: makeFraction(1, 2) });
 

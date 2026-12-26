@@ -112,7 +112,7 @@ test('a drum slot shows its value as the drum id', () => {
   expect(drumSlotType?.toText('floor-tom')).toBe('floor-tom');
 });
 
-test('every kit sound released in v0.1.0 keeps its id', () => {
+test('every released kit sound keeps its id', () => {
   const releasedDrums = ['kick', 'snare', 'tom', 'floor-tom', 'hi-hat', 'ride-bell', 'cow-bell'];
   const releasedEffects = ['clang', 'bubbles', 'raindrop'];
 

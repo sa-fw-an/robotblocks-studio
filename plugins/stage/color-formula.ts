@@ -5,8 +5,7 @@ import type { StageColor } from './services';
 /** A screen colour with each channel a whole number from 0 to 255. */
 type RgbBytes = { red: number; green: number; blue: number };
 
-// The owner chose a formula over a Munsell table: hues keep their usual meaning, but every hue is
-// bright at shade 50 and equal steps look equal (OKLCH).
+// Hues keep their usual meaning, but every hue is bright at shade 50 and equal steps look equal (OKLCH).
 type HueAnchor = { hue: number; angle: number; lightness: number };
 
 // Each anchor gives an OKLCH hue angle and the lightness of the full colour at shade 50.

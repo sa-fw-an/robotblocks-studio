@@ -1,7 +1,7 @@
 # pitch-staircase plugin
 
 The Pitch staircase: a staircase of frequencies made by ratios, to hear as a scale or a chord and
-keep as an action. Its block is `pitchstaircase`.
+keep as an action.
 
 ## Blocks
 

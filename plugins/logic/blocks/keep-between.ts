@@ -15,7 +15,7 @@ export default defineBlock({
     low: { type: 'number', default: 0 },
     high: { type: 'number', default: 10 },
   },
-  // Low and high may be the other way round, as in random, so old projects keep running.
+  // Low and high may be the other way round, as in random.
   run(_ctx, { value, low, high }) {
     const lowest = Math.min(low, high);
     const highest = Math.max(low, high);

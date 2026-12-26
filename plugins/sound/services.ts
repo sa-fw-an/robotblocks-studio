@@ -97,6 +97,8 @@ export type NoteBooking = {
   glide?: { fromHz: number; seconds: number };
   // -100 is all the way left, 0 the middle, 100 all the way right.
   pan?: number;
+  // How loud the whole thread plays in the mix, 0 to 100, on top of its volumes. 100 when left out.
+  mixVolume?: number;
 };
 
 /** A sound with no pitch of its own, like a drum or a dog's bark, booked at an exact run time. */
@@ -108,6 +110,8 @@ export type HitBooking = {
   volume: number;
   // -100 is all the way left, 0 the middle, 100 all the way right.
   pan?: number;
+  // As on a note.
+  mixVolume?: number;
 };
 
 /** One step of a tool's preview: the notes and hits that start together, and how many seconds until the next step starts. */
@@ -157,6 +161,20 @@ export type SoundService = {
   silence(): void;
 };
 
+/** The `sound.clock` service: sounds booked ahead outside any run, for a tool that keeps time with a person playing. Every time is in seconds on the sound clock. */
+export type SoundClockService = {
+  /** Turns sound on, after a click. Resolves to false when the browser gives no sound. */
+  turnOn(): Promise<boolean>;
+  /** The time a sound booked now gets. */
+  now(): number;
+  /** How long after its booked time a sound is heard, so what is heard now was booked for `now() - outputDelay()`. */
+  outputDelay(): number;
+  /** Books these sounds to start together at this time, or at once when it is past. Load their instruments first. */
+  book(sounds: Omit<PreviewStep, 'seconds'>, at: number): void;
+  /** Cancels what is booked on these channels and hasn't started. A sound already started plays on. */
+  cancelBooked(channels: readonly string[]): void;
+};
+
 /** The `sound.names` service: the words for each instrument, for the Live score's instrument names. */
 export type SoundNamesService = {
   /** An instrument's name in the language shown, by its full name: `sound.flute` gives "flute". Another plugin's instrument comes back by its full name. */
@@ -194,6 +212,12 @@ export type SoundScopeService = {
   readWaves(): ThreadWave[];
 };
 
+/** The `sound.mix` service: moves threads in the mix while they sound. */
+export type SoundMixService = {
+  /** Slides each thread that has sounded to its mix volume, 0 to 100, in a moment, so a note held on follows it too. A thread's next booking brings its own `mixVolume`. */
+  moveThreads(mixVolumeOf: (thread: ThreadId) => number): void;
+};
+
 /** The sound going to the speakers as a stream, and how to stop sending it there. */
 export type CapturedSound = { stream: MediaStream; release(): void };
 
@@ -212,6 +236,34 @@ export type MicReading = {
 
 /** A short recording from the microphone: its file's bytes and type, like `audio/webm`. */
 export type RecordedClip = { bytes: Uint8Array; type: string };
+
+/** What a followed voice sounds like at one moment, for a tool that turns singing into notes. */
+export type VoiceMoment = {
+  // Seconds since following began.
+  at: number;
+  // How loud: the wave's root mean square, 0 to 1.
+  level: number;
+  // The pitch, or 0 when it has none, like a breath.
+  hz: number;
+};
+
+/** Why a voice can't be followed: the user said no, there is no microphone, or something else keeps it busy. */
+export type VoiceProblem = 'refused' | 'missing' | 'busy';
+
+/** Who follows a voice: `hear` gets each new moment, 0.02 seconds apart, and `ended` tells that the microphone was unplugged or turned off. */
+export type VoiceListener = {
+  hear(moments: readonly VoiceMoment[]): void;
+  ended(): void;
+};
+
+/** A voice being followed, until `stop` lets go of the microphone; or the problem that kept it from starting. */
+export type FollowedVoice = { stop: () => void } | { problem: VoiceProblem };
+
+/** The `sound.singing` service: follows someone who sings, hums or whistles, for a tool that writes the notes down. */
+export type SoundSingingService = {
+  /** Asks for the microphone, after a click, and follows the voice until `stop`. It has a stream of its own, without the browser's noise filter, which takes a steady hum for noise. */
+  follow(listener: VoiceListener): Promise<FollowedVoice>;
+};
 
 /** The `sound.mic` service: the one microphone, shared by the mic blocks, the tuner and the Sampler. */
 export type SoundMicService = {

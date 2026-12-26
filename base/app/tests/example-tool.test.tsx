@@ -7,7 +7,7 @@ import { SEA_WITH_PIECES } from './sea-pieces';
 
 afterEach(cleanup);
 
-test('"Every tool that writes blocks undoes in one step": the example tool adds a block, one undo takes it back, and it closes', async () => {
+test('the example tool adds a block, one undo takes it back, and it closes', async () => {
   const shown = await showWindow({ contents: { ...SEA_WITH_PIECES, tools: [ADDER_TOOL] } });
   const blocksBefore = shown.program.read().blocks;
   act(() => {

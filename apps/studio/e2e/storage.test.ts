@@ -4,10 +4,7 @@ import { readStore } from './stored-settings-page';
 import { workspaceBlocks } from './workspace-page';
 import { paletteBlock } from './palette-page';
 
-test('Autosave survives a tab crash (kill tab in Playwright, reopen)', async ({
-  page,
-  context,
-}) => {
+test('Autosave survives a tab crash', async ({ page, context }) => {
   await openApp(page);
   await expect(workspaceBlocks(page)).toHaveCount(0);
 

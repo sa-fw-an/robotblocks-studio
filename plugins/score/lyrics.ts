@@ -18,9 +18,10 @@ function typedWords(block: ProjectBlock): string | undefined {
   return typeof value === 'string' || typeof value === 'number' ? String(value).trim() : undefined;
 }
 
-/** Finds the lyrics of every note block: the words typed in the print blocks inside it, one verse for each print block.
- * A note inside a note has lyrics of its own. */
-export function findLyrics(project: Project): LyricsOf {
+type TypedLines = { noteOf: Map<string, string>; linesOf: Map<string, string[]> };
+
+// The note each block is in or is, and the words typed in each note's own print blocks.
+function readTypedLines(project: Project): TypedLines {
   const noteOf = new Map<string, string>();
   const linesOf = new Map<string, string[]>();
   const visit = (id: string, outerNote: string | undefined): void => {
@@ -36,11 +37,27 @@ export function findLyrics(project: Project): LyricsOf {
     if (block.next !== undefined) visit(block.next, outerNote);
   };
   for (const stack of project.stacks) visit(stack.top, undefined);
+  return { noteOf, linesOf };
+}
+
+function hasWords(verses: readonly string[]): boolean {
+  return verses.some((line) => !NO_WORDS.test(line));
+}
+
+/** Finds the lyrics of every note block: the words typed in the print blocks inside it, one verse for each print block.
+ * A note inside a note has lyrics of its own. */
+export function findLyrics(project: Project): LyricsOf {
+  const { noteOf, linesOf } = readTypedLines(project);
   // A note a tie joined from several is sung on the words of the first one with any.
   return (blocks) => {
     const lines = blocks.map((block) => linesOf.get(noteOf.get(block) ?? '') ?? []);
-    return lines.find((verses) => verses.some((line) => !NO_WORDS.test(line))) ?? [];
+    return lines.find(hasWords) ?? [];
   };
+}
+
+/** Whether any note block of the project has words. */
+export function hasLyrics(project: Project): boolean {
+  return [...readTypedLines(project).linesOf.values()].some(hasWords);
 }
 
 function syllableOf(isContinued: boolean, isGoingOn: boolean): ScoreLyric['syllable'] {
@@ -48,14 +65,12 @@ function syllableOf(isContinued: boolean, isGoingOn: boolean): ScoreLyric['sylla
   return isGoingOn ? 'begin' : 'single';
 }
 
-/** The written lyrics of each note of a part, in order: each verse's syllable, and whether it begins, goes on with or
- * ends a word. A note with no pitch is a rest on the pitch staff, so it is sung on no words. */
-export function lyricsOf(notes: readonly PlayedNote[]): ScoreLyric[][] {
+/** Turns the lines of one note after another into its syllables, remembering which verses' words go on. */
+export function makeSyllableReader(): (lines: readonly string[]) => ScoreLyric[] {
   // The verses whose last syllable's word goes on.
   const openVerses = new Set<number>();
-  return notes.map((note) => {
-    if (note.pitches.length === 0) return [];
-    return (note.lyrics ?? []).flatMap((line, index) => {
+  return (lines) =>
+    lines.flatMap((line, index) => {
       if (NO_WORDS.test(line)) return [];
       const verse = index + 1;
       const isGoingOn = line.length > 1 && line.endsWith(WORD_GOES_ON);
@@ -64,5 +79,11 @@ export function lyricsOf(notes: readonly PlayedNote[]): ScoreLyric[][] {
       else openVerses.delete(verse);
       return [{ verse, text: isGoingOn ? line.slice(0, -1) : line, syllable }];
     });
-  });
+}
+
+/** The written lyrics of each note of a part, in order: each verse's syllable, and whether it begins, goes on with or
+ * ends a word. A note with no pitch is a rest on the pitch staff, so it is sung on no words. */
+export function lyricsOf(notes: readonly PlayedNote[]): ScoreLyric[][] {
+  const readSyllables = makeSyllableReader();
+  return notes.map((note) => (note.pitches.length === 0 ? [] : readSyllables(note.lyrics ?? [])));
 }

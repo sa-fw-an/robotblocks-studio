@@ -120,10 +120,6 @@ A member with no open stream and no accepted call for a minute has left. A room 
 
 A caller is a network address, and a school often shares one. Behind a proxy, set `TRUST_PROXY=yes`, or everyone counts as one caller. The key is in the address of the three `GET` routes, so a proxy in front should not write query strings to its log.
 
-## How many people one server carries
-
-One process carried 500 rooms of 5 people, each sending 2 small steps a second, on half a processor core. With every pointer moving all the time, 100 such rooms took 37% of a core. How this was measured, and what to know before going bigger: [capacity.md](capacity.md).
-
 ## Files
 
 | File | What |

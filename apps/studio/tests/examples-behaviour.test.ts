@@ -23,8 +23,7 @@ const NEEDS_SOMEONE = new Set([
   'typing-game.json',
   'virtual-whiteboard.json',
 ]);
-// The biggest examples, like Animated circles, take about 11 s on a quiet computer and several times that
-// on a busy one, so the first test to run each example gets room to finish.
+// The biggest examples, like Animated circles, are slow, so the first test to run each example gets room to finish.
 const RUN_TIMEOUT = 120_000;
 // Make block counts too: the demo makes its notes while it runs.
 const NOTE_BLOCKS = [

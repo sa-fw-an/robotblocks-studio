@@ -97,7 +97,7 @@ test('Undo takes back the last change on the wheel', async () => {
   expect(screen.getByRole('group', { name: 'Steps in the mode' }).textContent).toContain('major');
 });
 
-test('"Every tool that writes blocks undoes in one step": Make blocks writes one define-mode block in one edit step', async () => {
+test('Make blocks writes one define-mode block in one edit step', async () => {
   const record = await showModeWheel([SET_KEY_DORIAN]);
   fireEvent.change(screen.getByRole('textbox', { name: 'Mode name' }), {
     target: { value: 'mine' },

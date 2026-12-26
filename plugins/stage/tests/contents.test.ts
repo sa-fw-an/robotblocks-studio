@@ -8,7 +8,7 @@ import english from '../text/en.json' with { type: 'json' };
 const PLUGIN_FOLDER = new URL('..', import.meta.url);
 const blocks = main.blocks ?? [];
 
-test('every first-release stage block exists', () => {
+test('every stage block exists', () => {
   expect(blocks.map((block) => block.name).sort()).toEqual(
     [
       'set-background',
@@ -51,7 +51,7 @@ function findCodeLinesNaming(word: RegExp): string[] {
   );
 }
 
-test('"Stage has no idea turtles exist": no stage code names turtles', () => {
+test('no stage code names turtles', () => {
   expect(findCodeLinesNaming(/turtle/i)).toEqual([]);
 });
 

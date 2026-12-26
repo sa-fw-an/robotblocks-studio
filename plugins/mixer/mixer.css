@@ -1,0 +1,132 @@
+/* The Mixer tool. Colours come only from the theme's CSS variables. */
+
+/* Every row shares these columns: the stack's name, its volume over its level, then Mute and Solo. */
+.mixer {
+  display: grid;
+  grid-template-columns: minmax(6rem, 11rem) minmax(8rem, 1fr) auto;
+  column-gap: 0.75rem;
+}
+
+.mixer-rows,
+.mixer-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.mixer-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mixer-row {
+  align-items: center;
+  row-gap: 0.25rem;
+  padding-block: 0.625rem;
+}
+
+.mixer-song,
+.mixer-rows > .mixer-row:not(:last-child) {
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.mixer-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.rbs-tool-body .mixer-row .mixer-name {
+  justify-content: start;
+  padding-inline: 0.375rem;
+  color: var(--ui-text);
+  text-align: start;
+}
+
+.mixer-name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mixer-name > .rbs-icon,
+.mixer-turtle {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.mixer-volume {
+  display: grid;
+  grid-template-columns: 1fr 2.5rem;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+.rbs-tool-body .mixer-slider {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--ui-accent);
+}
+
+.mixer-number {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.mixer-level {
+  --mixer-level: 0;
+
+  position: relative;
+  overflow: hidden;
+  height: 0.375rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.1875rem;
+  background: var(--rbs-surface-sunken);
+}
+
+.mixer-level::after {
+  position: absolute;
+  inset: 0;
+  background: var(--ui-success);
+  content: '';
+  transform: scaleX(var(--mixer-level));
+  transform-origin: left;
+}
+
+[dir='rtl'] .mixer-level::after {
+  transform-origin: right;
+}
+
+.mixer-switches {
+  display: flex;
+  gap: 0.375rem;
+}
+
+/* A stack that is muted, or left out by a solo, steps back. */
+.rbs-tool-body .mixer-row[data-silent] .mixer-name,
+.mixer-row[data-silent] .mixer-number {
+  color: var(--ui-muted);
+}
+
+.rbs-tool-body .mixer-row[data-silent] .mixer-slider {
+  opacity: 0.5;
+  accent-color: var(--ui-muted);
+}
+
+/* In a narrow window or on a phone, the volume goes on a line of its own. */
+@container (max-width: 32rem) {
+  .mixer {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .mixer-volume {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}

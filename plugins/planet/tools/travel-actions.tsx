@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { readSession } from '../own-projects';
+import { linkToProject } from '../open-link';
 import { isWaiting } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import { ActionButtons } from './action-buttons';
@@ -118,7 +119,7 @@ export function TravelActions(props: ActionsProps): ReactNode {
           actions={canShare ? [mainAction(props), shareAction(props)] : [mainAction(props)]}
           isBusy={planet.isBusy}
         />
-        {target.isShown && <CopyLink planet={planet} repoName={target.repoName} />}
+        {target.isShown && <CopyLink planet={planet} link={linkToProject(target.repoName)} />}
       </div>
       <ActionButtons
         className="planet-travel-more"

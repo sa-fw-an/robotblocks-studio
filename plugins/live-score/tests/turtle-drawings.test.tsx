@@ -42,6 +42,15 @@ test('each move has a turtle pose under it, facing the heading the move left it 
   expect(transforms[1]).toContain('rotate(90)');
 });
 
+test('a pose turns as one shape, as each part with a turn of its own slows a long score down', async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(moved(0, {}));
+
+  expect(document.querySelectorAll('.live-score-pose')).toHaveLength(1);
+  expect(document.querySelectorAll('.live-score-pose [transform]')).toHaveLength(0);
+});
+
 test('grace moves get small poses', async () => {
   const liveScore = await showLiveScore();
 

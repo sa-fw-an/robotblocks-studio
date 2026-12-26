@@ -1,10 +1,11 @@
-import type { ReportList, ReportedProject } from '../services/reported-projects.ts';
+import type { ReportedPlaylist } from '../services/reported-playlists.ts';
+import type { ReportList } from '../services/reported-projects.ts';
+import { playlistCard } from './playlist-card.ts';
 import { projectCard } from './project-card.ts';
 
-function section(title: string, projects: ReportedProject[], appAddress: string): string {
-  if (projects.length === 0) return '';
-  const cards = projects.map((project) => projectCard(project, appAddress)).join('');
-  return `<section><h2>${title}</h2><ul class="cards">${cards}</ul></section>`;
+function section(title: string, cards: string[]): string {
+  if (cards.length === 0) return '';
+  return `<section><h2>${title}</h2><ul class="cards">${cards.join('')}</ul></section>`;
 }
 
 function goneSection(gone: ReportList['gone']): string {
@@ -18,8 +19,18 @@ function goneSection(gone: ReportList['gone']): string {
 }
 
 /** The whole page. It has no scripts: each button is a form. */
-export function reportsPage(list: ReportList, appAddress: string): string {
-  const waiting = list.waiting.length;
+export function reportsPage(
+  list: ReportList,
+  playlists: ReportedPlaylist[],
+  appAddress: string,
+): string {
+  const waitingPlaylists = playlists.filter((playlist) => !playlist.isHiddenHere);
+  const hiddenPlaylists = playlists.filter((playlist) => playlist.isHiddenHere);
+  const projectCards = (projects: ReportList['waiting']) =>
+    projects.map((project) => projectCard(project, appAddress));
+  const playlistCards = (shown: ReportedPlaylist[]) =>
+    shown.map((playlist) => playlistCard(playlist, appAddress));
+  const waiting = list.waiting.length + waitingPlaylists.length;
   const empty =
     waiting === 0
       ? '<p class="empty">No reports are waiting. Reload the page to check again.</p>'
@@ -37,8 +48,10 @@ export function reportsPage(list: ReportList, appAddress: string): string {
     <h1>Planet reports</h1>
     <p class="quiet">Only this computer can open this page.</p>
     ${empty}
-    ${section('Waiting for you', list.waiting, appAddress)}
-    ${section('Hidden by you', list.hidden, appAddress)}
+    ${section('Waiting for you', projectCards(list.waiting))}
+    ${section('Playlists waiting for you', playlistCards(waitingPlaylists))}
+    ${section('Hidden by you', projectCards(list.hidden))}
+    ${section('Playlists hidden by you', playlistCards(hiddenPlaylists))}
     ${goneSection(list.gone)}
   </main>
 </body>

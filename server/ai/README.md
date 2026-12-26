@@ -68,7 +68,7 @@ Which model to choose, thinking models, and a **backup** model for when the firs
   common mistakes: no start block, loose stacks, unknown blocks, silent notes, empty slots, and
   actions used but not made, or made but not used. At most 20 are told. A project over 5000 blocks
   or 100 levels deep is refused.
-- `prompt-text.ts`: a project may come from a stranger, so its text is data. A name from it stays on
+- `prompt-text.ts`: someone else may have made a project, so its text is data. A name from it stays on
   one line of 40 characters, it can't end the part of the prompt marked as data, and none of it goes
   in the system message.
 - `learn-links.ts`, `take-links.ts`: checked places to learn more, like Chrome Music Lab or

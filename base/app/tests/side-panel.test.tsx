@@ -115,7 +115,7 @@ test("a plugin's api.tools.openSettings opens Settings", async () => {
   expect(within(settings).getByRole('heading', { name: 'General' })).toBeTruthy();
 });
 
-test('a view stored long ago that no longer exists starts on the blocks', async () => {
+test('a stored view that does not exist starts on the blocks', async () => {
   await showWindow({ stored: { 'app.sidePanel': 'drawer' } });
 
   expect(tab('Blocks').getAttribute('aria-pressed')).toBe('true');

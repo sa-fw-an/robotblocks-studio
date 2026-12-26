@@ -1,0 +1,11 @@
+{
+  "title": "QR-Code",
+  "description": "Zeigt einen Link als Bild, das eine Handykamera öffnen kann.",
+  "howTo": "Richte eine Handykamera darauf, um den Link zu öffnen.",
+  "pictureOf": "QR-Code von {link}",
+  "onlyHere": "Dieser Link öffnet sich nur auf diesem Computer. Ein anderes Handy oder Tablet kann ihn nicht nutzen.",
+  "tooLong": "Dieser Link ist zu lang für einen QR-Code. Kopiere ihn stattdessen.",
+  "save": "Als PNG speichern",
+  "close": "Schließen",
+  "notSaved": "Das Bild konnte nicht gespeichert werden."
+}

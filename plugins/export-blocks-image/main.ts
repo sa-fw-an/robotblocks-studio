@@ -21,7 +21,7 @@ const PNG_EXPORTER: ExporterDefinition = {
 
 export default definePlugin({
   exporters: [SVG_EXPORTER, PNG_EXPORTER],
-  // Alt+B saves the blocks' picture straight away, as the old app's key did.
+  // Alt+B saves the blocks' picture straight away.
   shortcuts: [
     { name: 'svg', keys: 'Alt+B', text: 'export-blocks-image.shortcuts.svg', exporter: 'svg' },
   ],

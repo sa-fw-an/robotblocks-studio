@@ -33,7 +33,7 @@ export function splitTags(theme: string): string[] {
 }
 
 /** One project row from the server, or undefined when it isn't one. */
-function readProject(value: unknown): SharedProject | undefined {
+export function readProject(value: unknown): SharedProject | undefined {
   const fields = fieldsOf(value);
   if (fields === undefined || typeof fields.repoName !== 'string') return undefined;
   const { repoName } = fields;

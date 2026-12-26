@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { findPitch } from '../find-pitch';
+import { findPitch, findVoicePitch } from '../find-pitch';
 
 const RATE = 44100;
 
@@ -27,4 +27,29 @@ test('the pitch is read from the loudest part, after a quiet start', () => {
 test('silence, or a sound too short to measure, has no pitch', () => {
   expect(findPitch(new Float32Array(RATE), RATE)).toBeUndefined();
   expect(findPitch(tone(440, 0.01), RATE)).toBeUndefined();
+});
+
+// A voice in a short window, with noise this many times as loud as it.
+function noisyVoice(hz: number, noise: number): Float32Array {
+  const samples = tone(hz, 0.05);
+  // A small scrambler, so every test run hears the same noise.
+  let scrambled = 1;
+  return samples.map((sample, index) => {
+    const overtone = 0.6 * Math.sin((4 * Math.PI * hz * index) / RATE);
+    scrambled = (scrambled * 48271) % 2147483647;
+    return sample + overtone + (scrambled / 1073741824 - 1) * noise;
+  });
+}
+
+test('a voice is read through noise that hides it from the exact finder, at its own octave', () => {
+  const voice = noisyVoice(220, 0.7);
+
+  expect(findPitch(voice, RATE)).toBeUndefined();
+  expect(findVoicePitch(voice, RATE)).toBeGreaterThan(215);
+  expect(findVoicePitch(voice, RATE)).toBeLessThan(225);
+});
+
+test('plain noise and silence are no voice', () => {
+  expect(findVoicePitch(noisyVoice(220, 30), RATE)).toBeUndefined();
+  expect(findVoicePitch(new Float32Array(2000), RATE)).toBeUndefined();
 });

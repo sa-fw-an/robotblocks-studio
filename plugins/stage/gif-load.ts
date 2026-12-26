@@ -23,7 +23,7 @@ async function makeAnimation(file: GifFile): Promise<SpriteImage | undefined> {
   return { image: first.image, width: file.width, height: file.height, animation };
 }
 
-/** Loads an animated GIF's frames from its URL. Undefined for any other picture, which the browser loads as before. */
+/** Loads an animated GIF's frames from its URL. Undefined for any other picture, which the browser loads. */
 export async function loadAnimatedGif(url: string): Promise<SpriteImage | undefined> {
   try {
     const file = await readAnimatedGif(url);

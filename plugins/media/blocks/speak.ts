@@ -9,7 +9,8 @@ export default defineBlock({
   slots: { text: { type: 'text', default: 'hello' } },
   // The browser's own voice reads the text at the thread's run time. A muted Start's stack keeps quiet.
   run(ctx, { text }) {
-    if (ctx.service<MusicService | undefined>('music')?.isSilent(ctx) === true) return;
-    ctx.service<MediaService>('media').speak(ctx.now(), text);
+    const music = ctx.service<MusicService | undefined>('music');
+    if (music?.isSilent(ctx) === true) return;
+    ctx.service<MediaService>('media').speak(ctx.now(), text, music?.mixVolume(ctx));
   },
 });

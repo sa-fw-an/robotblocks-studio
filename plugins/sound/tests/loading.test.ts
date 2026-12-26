@@ -32,7 +32,7 @@ test('a sample instrument loads its recording, then plays it shifted from the no
   ]);
 });
 
-test('"If a sample fails to load, that instrument falls back to a simple synth sound"', async () => {
+test('a sample that fails to load falls back to a simple synth sound', async () => {
   const { sound, events, missingUrls } = await makeTestSound();
   missingUrls.add('piano.mp3');
   sound.registerInstrument(PIANO, {
@@ -125,7 +125,7 @@ test('a sample preview plays as soon as its recording has loaded, holding no run
   expect(events).toMatchObject([{ kind: 'start', sound: { kind: 'sample' } }]);
 });
 
-test('"the whole run pauses": an instrument not loaded before Play holds the run, then plays', async () => {
+test('an instrument not loaded before Play holds the run, then plays', async () => {
   const { sound, events, holds } = await makeTestSound();
   sound.registerInstrument(PIANO, { kind: 'synth', synth: 'fm', hz: 262 });
   sound.play({ ...TONE, instrument: PIANO, channel: 'a', hz: 440, at: 0, length: 1 });

@@ -11,6 +11,12 @@ import { logError } from '../lib/log-error.ts';
 import { textField } from '../lib/request-fields.ts';
 import { hideProject, unhideProject } from '../services/hide-project.ts';
 import { deleteProject } from '../services/moderate.ts';
+import {
+  deleteReportedPlaylist,
+  dismissPlaylistReports,
+  listReportedPlaylists,
+  setPlaylistHidden,
+} from '../services/reported-playlists.ts';
 import { dismissGone, dismissReports, listReported } from '../services/reported-projects.ts';
 import { reportsPage } from './page.ts';
 
@@ -40,7 +46,7 @@ const refuseOtherPages: RequestHandler = (request, response, next) => {
   else response.status(403).send('Open this page on the computer that runs the server.');
 };
 
-type Act = (repoName: string, upTo: number) => Promise<void> | void;
+type Act = (name: string, upTo: number) => Promise<void> | void;
 
 async function deleteReported(repoName: string): Promise<void> {
   await deleteProject(repoName);
@@ -56,10 +62,25 @@ const ACTIONS: Readonly<Record<string, Act>> = {
   delete: deleteReported,
 };
 
-function runAction(act: Act) {
+/** The same for a playlist's buttons. */
+const PLAYLIST_ACTIONS: Readonly<Record<string, Act>> = {
+  'hide-playlist': (id) => {
+    setPlaylistHidden(id, true);
+  },
+  'unhide-playlist': (id) => {
+    setPlaylistHidden(id, false);
+  },
+  'dismiss-playlist': dismissPlaylistReports,
+  'delete-playlist': (id) => {
+    deleteReportedPlaylist(id);
+  },
+};
+
+// `field` holds what the form is about: a project's name or a playlist's id.
+function runAction(act: Act, field: 'repoName' | 'playlistId') {
   return async (request: Request, response: Response): Promise<void> => {
     const upTo = Number(textField(request.body, 'upTo') ?? 0);
-    await act(textField(request.body, 'repoName') ?? '', upTo);
+    await act(textField(request.body, field) ?? '', upTo);
     // The page is asked for again, so reloading it never sends the form twice.
     response.redirect(303, '/');
   };
@@ -102,14 +123,20 @@ export function makeReportsServer({ allowedOrigins }: Pick<Config, 'allowedOrigi
   app.disable('x-powered-by');
   app.use(refuseOtherPages);
   app.get('/', (_request, response) => {
-    response.type('html').send(reportsPage(listReported(), allowedOrigins[0] ?? ''));
+    const page = reportsPage(listReported(), listReportedPlaylists(), allowedOrigins[0] ?? '');
+    response.type('html').send(page);
   });
   app.get('/page.css', (_request, response) => {
     response.type('css').send(CSS);
   });
   app.get('/picture', sendPicture);
   const readForm = express.urlencoded({ extended: false, limit: '10kb' });
-  for (const [name, act] of Object.entries(ACTIONS)) app.post(`/${name}`, readForm, runAction(act));
+  for (const [name, act] of Object.entries(ACTIONS)) {
+    app.post(`/${name}`, readForm, runAction(act, 'repoName'));
+  }
+  for (const [name, act] of Object.entries(PLAYLIST_ACTIONS)) {
+    app.post(`/${name}`, readForm, runAction(act, 'playlistId'));
+  }
   app.use(answerAfterError);
   const server = createServer(app);
   server.maxConnections = MOST_CONNECTIONS;

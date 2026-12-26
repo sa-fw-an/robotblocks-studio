@@ -1,0 +1,21 @@
+{
+  "stop": "Sayachiy",
+  "play": "waqachiy",
+  "makeBlocks": "Bloquekunata ruway",
+  "updateBlocks": "Bloquekunata musuqyachiy",
+  "more": "Aswan ruwaykuna",
+  "octaveUp": "Pusaq pata wichayman",
+  "octaveDown": "Pusaq pata uraman",
+  "clear": "pichay",
+  "tempo": "Tempo (minutupi p’ullpuqiykuna)",
+  "rest": "samay",
+  "split": "T’aqay",
+  "delete": "Borrar",
+  "steps": {
+    "makeNotes": "Kunka bloquekunata ruway"
+  },
+  "status": {
+    "made": "Kunka bloquekunata ruwarqan. Paskayqa kutichinmi.",
+    "updated": "Nota bloquekunata musuqyachirqan. Paskayqa kutichinmi."
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
-import type { Film, FilmWords } from './film/start-film';
+import type { Film, FilmWords, LetPageAnswer } from './film/start-film';
 import { isDrawnByProcessor } from './graphics-card';
 
 // If the 3D world has not started by then, the intro gives up and the still title shows instead.
@@ -10,11 +10,24 @@ const LOAD_LIMIT_MS = 15000;
 export type FilmState = { startedAt: number | undefined; hasFlatTitle: boolean };
 
 // The 3D code and its library load only now, when the intro plays, never with the app.
-async function loadAndStart(host: HTMLElement, words: FilmWords, isStill: boolean): Promise<Film> {
+async function loadAndStart(
+  host: HTMLElement,
+  words: FilmWords,
+  isStill: boolean,
+  letPageAnswer: LetPageAnswer,
+): Promise<Film> {
   const { startFilm } = await import('./film/start-film');
   // The words painted on the 3D blocks use the page's font, so wait for it.
   await document.fonts.ready;
-  return startFilm(host, words, isStill);
+  return startFilm(host, words, isStill, letPageAnswer);
+}
+
+// A pause lets a press on the page be answered. After the view has gone it throws, so the film is not built for nobody.
+function pauseUntilGone(isGone: () => boolean): LetPageAnswer {
+  return async () => {
+    await new Promise((resolve) => window.setTimeout(resolve));
+    if (isGone()) throw new Error('The intro was left before its film was ready');
+  };
 }
 
 /** Plays the 3D film in `host` while the view is shown, and frees it when the view goes. Calls `fail` if the
@@ -39,7 +52,8 @@ export function useFilm(
       if (!isGone && film === undefined) fail();
     };
     const limit = window.setTimeout(giveUp, LOAD_LIMIT_MS);
-    loadAndStart(element, words, isStill).then((started) => {
+    const letPageAnswer = pauseUntilGone(() => isGone);
+    loadAndStart(element, words, isStill, letPageAnswer).then((started) => {
       if (isGone) {
         started.stop();
         return;

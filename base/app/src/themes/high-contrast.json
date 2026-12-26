@@ -167,6 +167,36 @@
       "fill": "#FFFFFF",
       "stroke": "#919191",
       "highlight": "#CCCCCC"
+    },
+    "planet.orange": {
+      "fill": "#FF8C9E",
+      "stroke": "#854952",
+      "highlight": "#FFD1DC"
+    },
+    "planet.yellow": {
+      "fill": "#FFFF00",
+      "stroke": "#919100",
+      "highlight": "#CCCC00"
+    },
+    "planet.green": {
+      "fill": "#00FF00",
+      "stroke": "#008F00",
+      "highlight": "#00CC00"
+    },
+    "planet.teal": {
+      "fill": "#00FFFF",
+      "stroke": "#009191",
+      "highlight": "#00CCCC"
+    },
+    "planet.blue": {
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
+      "highlight": "#FFB3FF"
+    },
+    "planet.pink": {
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
+      "highlight": "#FFB3FF"
     }
   }
 }

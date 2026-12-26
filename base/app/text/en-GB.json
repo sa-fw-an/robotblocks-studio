@@ -514,7 +514,7 @@
       "unknownOne": "This version of RobotBlocks Studio doesn't know 1 block, so it can't be used.",
       "unknownMany": "This version of RobotBlocks Studio doesn't know {count} blocks, so they can't be used.",
       "newerPlugin": "This project uses a newer {plugin} plugin, so some blocks can't be used yet.",
-      "upgradeFailed": "We couldn't update the {plugin} blocks, so they can't be used for now.",
+      "upgradeFailed": "We couldn't update the {plugin} blocks, so they can't be used.",
       "missingAsset": "The file {name} is missing.",
       "tooManyBlocks": "Nothing was added: a project can hold at most 50,000 blocks."
     },
@@ -632,7 +632,7 @@
       "notAProject": "This isn't a RobotBlocks project.",
       "damaged": "This project file is damaged.",
       "newerFormat": "This project was made with a newer RobotBlocks Studio. Reload to update.",
-      "badPath": "This file has parts in odd places, so we didn't open it.",
+      "badPath": "This file isn't put together like a project, so we didn't open it.",
       "tooManyFiles": "This file has too many parts (more than 1,000).",
       "projectTooBig": "This project is too big to open (over 20 MB).",
       "assetTooBig": "A sound or picture in this file is too big (over 20 MB).",

@@ -71,7 +71,7 @@ test('Make blocks is off until a cell is marked', async () => {
   expect(screen.getByRole('button', { name: 'Make blocks' })).toHaveProperty('disabled', true);
 });
 
-test('"Every tool that writes blocks undoes in one step": Make blocks writes every marked row in one edit step', async () => {
+test('Make blocks writes every marked row in one edit step', async () => {
   const record = await showMatrix();
   fireEvent.click(screen.getByRole('button', { name: 'sol 4, kick drum' }));
   fireEvent.click(screen.getByRole('button', { name: 're 4, ride bell' }));

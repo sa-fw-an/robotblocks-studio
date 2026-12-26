@@ -3,7 +3,7 @@ import main from '../main';
 
 const blocks = main.blocks ?? [];
 
-test('every sensors block exists: the sensors blocks, with ask and answer for typed input', () => {
+test('every sensors block exists', () => {
   expect(blocks.map((block) => [block.name, block.shape])).toEqual([
     ['when-key-pressed', 'start'],
     ['when-clicked', 'start'],

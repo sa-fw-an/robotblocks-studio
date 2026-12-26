@@ -1,0 +1,23 @@
+{
+  "title": "Table de mixage",
+  "description": "Règle le volume de chaque pile, coupe son son ou écoute-la seule.",
+  "toolLine": "Équilibre le volume de chaque pile",
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "song": "Tout le morceau",
+  "stacks": "Piles qui font un son",
+  "turtle": "tortue {number}",
+  "volumeOf": "Volume de {name}",
+  "mute": "Couper le son",
+  "muteOf": "Couper le son: {name}",
+  "solo": "Solo",
+  "soloOf": "Solo: {name}",
+  "showBlocks": "{name} : montrer ses blocs",
+  "noStacks": "Mets une note dans un bloc commencer et son volume apparaîtra ici.",
+  "status": {
+    "none": "Rien ne fait encore de son.",
+    "all": "Fais glisser un curseur pour changer le mixage. Les piles qui dessinent seulement ne sont pas là.",
+    "muted": "Tu entends {heard} piles sur {count}. Les autres sont muettes.",
+    "solo": "Solo est activé : tu entends {heard} piles sur {count}."
+  }
+}

@@ -121,6 +121,10 @@ played at or after it (`heard-run.ts`). An unrecorded note before a recorded one
   (`source`), so a note split into tied heads gives each head its share. `pickupOf(project,
 stack)` gives the stack's pickup for it, as `read` finds it. `meterNumbers(meter)` gives a time
   signature's numbers (2 beats of 3/8 is 6/8), the one rule the exporters and the Live score use.
+  `hasLyrics(project)` says whether any note has words, and `readSungNotes(readProject)` reads a
+  run's messages, live or rendered, and gives each played note with its time, its words by the rule
+  above and whether it starts a bar, for the Sing-along tool (`sung-notes.ts`). It keeps the words
+  of a muted stack, so people can sing its part.
   `keySignature(tonic, mode)` gives
   a key's sharps or flats, for the MIDI exporter. `programOf(instrument)` gives the General MIDI
   program the MIDI exporter writes; `instrumentOf(program)`, `drumOf(key)` and

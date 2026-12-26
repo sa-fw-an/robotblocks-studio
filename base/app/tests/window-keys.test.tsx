@@ -24,7 +24,7 @@ async function showWindowWithStart() {
   return shown;
 }
 
-test('"Space (when not typing)" plays, and Space again stops', async () => {
+test('Space plays when not typing, and Space again stops', async () => {
   const { calls } = await showWindowWithStart();
 
   await act(async () => {
@@ -133,6 +133,17 @@ test('Ctrl+Z undoes the last edit step from anywhere, and Ctrl+Shift+Z redoes it
   expect(project.read().stacks).toEqual([]);
   fireEvent.keyDown(document.body, { key: 'z', ctrlKey: true, shiftKey: true });
   expect(project.read().stacks).toHaveLength(1);
+});
+
+test('Ctrl+Z works while a slider has the focus, but not in a text field', async () => {
+  const { project } = await showWindowWithStart();
+  const slider = addTextField();
+
+  fireEvent.keyDown(slider, { key: 'z', ctrlKey: true });
+  expect(project.read().stacks).toHaveLength(1);
+  slider.setAttribute('type', 'range');
+  fireEvent.keyDown(slider, { key: 'z', ctrlKey: true });
+  expect(project.read().stacks).toEqual([]);
 });
 
 test('a key another part already used does nothing in the window', async () => {

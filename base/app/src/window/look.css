@@ -68,8 +68,8 @@
   color-scheme: dark;
 }
 
-/* Every scrolling part gets the palette bar's thin, quiet scrollbar in the theme's colours, not the browser's
-   raw one. The colour passes down to every part; the width does not, so each part is given it. */
+/* Every scrolling part gets the palette bar's thin, quiet scrollbar in the theme's colours.
+   The colour passes down to every part; the width does not, so each part is given it. */
 :root {
   scrollbar-color: color-mix(in srgb, var(--ui-text) 22%, transparent) transparent;
 }

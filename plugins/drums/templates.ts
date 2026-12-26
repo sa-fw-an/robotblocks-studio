@@ -12,7 +12,7 @@ export const DRUMS_TEMPLATES: TemplateDefinition[] = [
     },
     insteadOf: 'drums.set-drum',
   },
-  // Map pitch to drum shows holding sol 4, as the old app's block did.
+  // Map pitch to drum shows holding sol 4.
   {
     name: 'map-pitch-to-drum',
     palette: 'drum',

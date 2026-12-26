@@ -145,7 +145,7 @@ test('one host may change who can join only 30 times a minute', async () => {
   expect(refused).toEqual({ status: 429, body: { error: 'too-many' } });
 });
 
-test("junk calls from the host's own address do not stop the host", async () => {
+test("refused calls from the host's own address do not stop the host", async () => {
   const address = await startRooms();
   const ada = await makeClosedRoom(address, OPEN);
   const { me: mal } = await join(address, ada.room, 'Mal');

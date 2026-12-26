@@ -6,6 +6,5 @@ export default defineBlock({
   palette: 'heap',
   shape: 'value',
   gives: 'anything',
-  // An empty heap gives 0: many lessons rely on it.
   run: (ctx) => heapOf(ctx).pop() ?? 0,
 });

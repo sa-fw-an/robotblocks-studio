@@ -19,7 +19,7 @@ const METER_VOLUME = [
   'instrument-volume',
 ];
 
-test('The rest of music meets the same rule in Step 4: the Meter and Volume blocks exist', () => {
+test('the Meter and Volume blocks exist', () => {
   const names = (main.blocks ?? []).map((block) => block.name);
 
   expect(names).toEqual(expect.arrayContaining(METER_VOLUME));
