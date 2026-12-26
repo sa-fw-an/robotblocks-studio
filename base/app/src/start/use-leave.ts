@@ -1,5 +1,5 @@
+import { isMotionReduced } from '@rbs/plugin-api';
 import { useRef, useState } from 'react';
-import { isMotionReduced } from '../motion-reduced';
 
 /** How long a screen takes to ease out, with full motion and with reduced motion: the same times as its CSS. */
 type LeaveTimes = { full: number; reduced: number };

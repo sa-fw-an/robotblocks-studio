@@ -128,8 +128,15 @@ test('one caller guessing must wait, and the owner still gets in from somewhere 
   expect((await signIn(PASSWORD, '10.0.0.7')).status).toBe(200);
 });
 
+// A stored password says how hard it is to check, so an easy one makes many wrong guesses quick.
+function storeEasyPassword(username: string): void {
+  const easy = ['scrypt', 2, 1, 1, 'c2FsdA==', Buffer.alloc(64).toString('base64')].join('$');
+  getDb().prepare('UPDATE accounts SET passwordHash = ? WHERE username = ?').run(easy, username);
+}
+
 test('guesses from everywhere stop at a limit, and the recovery code still opens the account', async () => {
   const { address, code, token } = await startWith('goran');
+  storeEasyPassword('goran');
   const guess = (count: number) =>
     post(
       address,
@@ -150,7 +157,7 @@ test('guesses from everywhere stop at a limit, and the recovery code still opens
     newPassword: 'three frogs jump',
   });
   expect(recovered.status).toBe(200);
-}, 60_000);
+});
 
 test('a new password ends every other session, and needs the old one', async () => {
   const { address, token } = await startWith('hana');

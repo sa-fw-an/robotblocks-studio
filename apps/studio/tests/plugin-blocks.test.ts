@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import type { BlockDefinition, PlainObject, PluginContents } from '@rbs/plugin-api';
+import { isPlainObject } from '@rbs/plugin-api';
+import type { BlockDefinition, PlainObject, PlainValue, PluginContents } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import baseEnglish from '../../../base/app/text/en.json' with { type: 'json' };
 import { catalog } from '../src/catalog';
@@ -53,55 +54,95 @@ function mouthsOf(block: BlockDefinition): readonly string[] {
   return 'mouths' in block ? (block.mouths ?? []) : [];
 }
 
-test.each(plugins)('$name: main.ts lists every block file, each under its own name', (plugin) => {
-  const fileNames = listBlockFiles(plugin.name).map((file) => file.replace('.ts', ''));
+type Plugin = (typeof plugins)[number];
 
-  expect(plugin.blocks.map((block) => block.name).sort()).toEqual(fileNames.sort());
+function hasWords({ english }: Plugin, path: string[]): boolean {
+  let words: PlainValue | undefined = english;
+  for (const key of path) words = isPlainObject(words) ? words[key] : undefined;
+  return words !== undefined;
+}
+
+// What a rule finds wrong in every plugin, each with its plugin's name, so one test names them all.
+function findWrong(findNames: (plugin: Plugin) => string[]): string[] {
+  return plugins.flatMap((plugin) => findNames(plugin).map((name) => `${plugin.name}: ${name}`));
+}
+
+function pathsWithNoWords(plugin: Plugin, listPaths: (block: BlockDefinition) => string[][]) {
+  return plugin.blocks
+    .flatMap(listPaths)
+    .filter((path) => !hasWords(plugin, path))
+    .map((path) => path.join('.'));
+}
+
+test('each main.ts lists every block file, each under its own name', () => {
+  const listed = plugins.map(({ name, blocks }) => [
+    name,
+    blocks.map((block) => block.name).sort(),
+  ]);
+  const files = plugins.map(({ name }) => [
+    name,
+    listBlockFiles(name)
+      .map((file) => file.replace('.ts', ''))
+      .sort(),
+  ]);
+
+  expect(listed).toEqual(files);
 });
 
-test.each(plugins)('$name: block, slot and mouth names use a-z, 0-9 and dashes', ({ blocks }) => {
-  for (const block of blocks) {
-    for (const name of [block.name, ...Object.keys(block.slots ?? {}), ...mouthsOf(block)]) {
-      expect(name).toMatch(NAME_RULE);
-    }
-  }
+test('block, slot and mouth names use a-z, 0-9 and dashes', () => {
+  const wrongNames = ({ blocks }: Plugin) =>
+    blocks
+      .flatMap((block) => [block.name, ...Object.keys(block.slots ?? {}), ...mouthsOf(block)])
+      .filter((name) => !NAME_RULE.test(name));
+
+  expect(findWrong(wrongNames)).toEqual([]);
 });
 
-test.each(plugins)('$name: every block has an English label and help, and slot names', (plugin) => {
-  for (const block of plugin.blocks) {
-    expect(plugin.english).toHaveProperty([block.name, 'label']);
-    expect(plugin.english).toHaveProperty([block.name, 'help']);
-    for (const slot of Object.keys(block.slots ?? {})) {
-      expect(plugin.english).toHaveProperty([block.name, 'slots', slot]);
-    }
-  }
+test('every block has an English label and help, and slot names', () => {
+  const pathsOf = ({ name, slots }: BlockDefinition) => [
+    [name, 'label'],
+    [name, 'help'],
+    ...Object.keys(slots ?? {}).map((slot) => [name, 'slots', slot]),
+  ];
+
+  expect(findWrong((plugin) => pathsWithNoWords(plugin, pathsOf))).toEqual([]);
 });
 
-test.each(plugins)('$name: every dropdown choice has English words', ({ blocks, english }) => {
-  for (const block of blocks) {
-    for (const slot of Object.values(block.slots ?? {})) {
-      if (!Array.isArray(slot.options)) continue;
-      for (const option of slot.options.filter((id) => !NOTE_NAME.test(String(id)))) {
-        expect(english).toHaveProperty([block.name, 'options', option]);
-      }
-    }
-  }
+test('every dropdown choice has English words', () => {
+  const pathsOf = ({ name, slots }: BlockDefinition) =>
+    Object.values(slots ?? {})
+      .flatMap(({ options }) => (Array.isArray(options) ? options.map(String) : []))
+      .filter((option) => !NOTE_NAME.test(option))
+      .map((option) => [name, 'options', option]);
+
+  expect(findWrong((plugin) => pathsWithNoWords(plugin, pathsOf))).toEqual([]);
 });
 
-test.each(plugins)('$name: every palette has a colour and an English name', (plugin) => {
-  for (const palette of plugin.contents.palettes ?? []) {
-    expect(plugin.colors).toHaveProperty(palette.color);
-    expect(plugin.english).toHaveProperty(['palettes', palette.name]);
-  }
-  expect(plugin.contents.colors).toBe(plugin.colors);
+test('every palette has a colour and an English name', () => {
+  const wrongPalettes = (plugin: Plugin) =>
+    (plugin.contents.palettes ?? [])
+      .filter(
+        ({ name, color }) =>
+          plugin.colors?.[color] === undefined || !hasWords(plugin, ['palettes', name]),
+      )
+      .map(({ name }) => name);
+
+  expect(findWrong(wrongPalettes)).toEqual([]);
+  for (const { contents, colors } of plugins) expect(contents.colors).toBe(colors);
 });
 
 // A code the plugin has no words for uses the base's own, like `needsNumber`.
-test.each(plugins)('$name: every error code has English words, and none is unused', (plugin) => {
-  const codes = findErrorCodes(plugin.name);
-  const pluginCodes = Object.keys(plugin.english.errors ?? {});
+test('every error code has English words, and none is unused', () => {
   const baseCodes = Object.keys(baseEnglish.editor.errors);
+  const wrongCodes = ({ name, english }: Plugin) => {
+    const used = findErrorCodes(name);
+    const own = Object.keys(english.errors ?? {});
+    const isKnown = (code: string) => own.includes(code) || baseCodes.includes(code);
+    return [
+      ...used.filter((code) => !isKnown(code)),
+      ...own.filter((code) => !used.includes(code)),
+    ];
+  };
 
-  expect([...pluginCodes, ...baseCodes]).toEqual(expect.arrayContaining(codes));
-  expect(codes).toEqual(expect.arrayContaining(pluginCodes));
+  expect(findWrong(wrongCodes)).toEqual([]);
 });

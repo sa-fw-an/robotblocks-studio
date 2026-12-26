@@ -1,32 +1,27 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { SHIPPED_PRESETS, openApp, pickPreset } from './app-page';
+import { openApp, pickPreset } from './app-page';
 import { chooseLanguage } from './settings-page';
 import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock, paletteBlocks } from './palette-page';
 import { boxOf, mouseDrag } from './pointer-page';
 import { isEveryLoadedFileKept } from './offline-page';
-import { listPaletteOverflows } from './label-fit';
+import { LABEL_PRESETS, listPaletteOverflows } from './label-fit';
 import { readsLeftToRight } from './letter-order';
 
 // The test languages are offered only when the page address asks for them.
 const WITH_TEST_LANGUAGES = '/?pseudo-languages';
 // Some of the other languages too: one with long words (German, Tamil), one CJK (Japanese) and one right to left (Hebrew).
 const LANGUAGES = ['es', 'ar', 'de', 'ta', 'ja', 'he', 'en-x-reversed', 'en-x-rtl'];
-const DONE_WHEN = 'A right-to-left pseudo-language and a right-to-left language lay out correctly';
-
 async function openInLanguage(page: Page, language: string): Promise<void> {
   await openApp(page, WITH_TEST_LANGUAGES);
   await chooseLanguage(page, language);
 }
 
 for (const language of LANGUAGES) {
-  test(`"every language fits its labels": ${language}, every palette block in every preset`, async ({
-    browser,
-  }) => {
-    // Opening the app in every preset takes a busy computer more than the usual 30 seconds.
+  test(`${language} words fit every palette block, large and usual`, async ({ browser }) => {
     test.slow();
-    for (const preset of SHIPPED_PRESETS) {
+    for (const preset of LABEL_PRESETS) {
       const page = await browser.newPage();
       await openApp(page, WITH_TEST_LANGUAGES);
       await pickPreset(page, preset);
@@ -37,9 +32,7 @@ for (const language of LANGUAGES) {
   });
 }
 
-test(`"${DONE_WHEN}": Arabic mirrors the window, and the stage stays on the end side`, async ({
-  page,
-}) => {
+test('Arabic mirrors the window, and the stage stays on the end side', async ({ page }) => {
   await openInLanguage(page, 'ar');
 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
@@ -52,7 +45,7 @@ test(`"${DONE_WHEN}": Arabic mirrors the window, and the stage stays on the end 
   expect(stage.x + stage.width).toBeLessThan(palettes.x);
 });
 
-test(`"${DONE_WHEN}": Arabic blocks are mirrored, with the words on the right and slots on the left`, async ({
+test('Arabic blocks are mirrored, with the words on the right and slots on the left', async ({
   page,
 }) => {
   await openInLanguage(page, 'ar');
@@ -65,9 +58,7 @@ test(`"${DONE_WHEN}": Arabic blocks are mirrored, with the words on the right an
   expect(label.x).toBeGreaterThan(valueBox.x + valueBox.width);
 });
 
-test(`"${DONE_WHEN}": a menu opened near the start edge stays on screen in Arabic`, async ({
-  page,
-}) => {
+test('a menu opened near the start edge stays on screen in Arabic', async ({ page }) => {
   await openInLanguage(page, 'ar');
   const workspace = await boxOf(page.locator('.rbs-surface'));
 
@@ -80,9 +71,7 @@ test(`"${DONE_WHEN}": a menu opened near the start edge stays on screen in Arabi
   expect(menu.x + menu.width).toBeLessThanOrEqual(page.viewportSize()?.width ?? 0);
 });
 
-test(`"${DONE_WHEN}": a block dragged from the palette lands under the pointer`, async ({
-  page,
-}) => {
+test('a block dragged from the palette lands under the pointer', async ({ page }) => {
   await openInLanguage(page, 'en-x-rtl');
   // The drawn block, not its tree row, which is indented on the start side.
   const repeat = paletteBlock(page, 'repeat 4').locator('.rbs-palette-frame');
@@ -100,7 +89,7 @@ test(`"${DONE_WHEN}": a block dragged from the palette lands under the pointer`,
   expect(Math.abs(dropped.y + 12 - drop.y)).toBeLessThan(2);
 });
 
-test(`"${DONE_WHEN}": a picker opens from the slot's right edge, and numbers read left to right`, async ({
+test(`a picker opens from the slot's right edge, and numbers read left to right`, async ({
   page,
 }) => {
   await openInLanguage(page, 'en-x-rtl');
@@ -124,7 +113,7 @@ test(`"${DONE_WHEN}": a picker opens from the slot's right edge, and numbers rea
   expect(await readsLeftToRight(shown)).toBe(true);
 });
 
-test(`"${DONE_WHEN}": note values like 1/4 read left to right in Arabic`, async ({ page }) => {
+test('note values like 1/4 read left to right in Arabic', async ({ page }) => {
   await openInLanguage(page, 'ar');
   await choosePalette(page, 'الإيقاع');
 
@@ -134,7 +123,7 @@ test(`"${DONE_WHEN}": note values like 1/4 read left to right in Arabic`, async 
   expect(await readsLeftToRight(fraction.first())).toBe(true);
 });
 
-test(`"${DONE_WHEN}": the stage starts in the top left corner, grows from its grip facing the workspace, maximizes and minimizes`, async ({
+test('the stage starts in the top left corner, grows from its grip facing the workspace, maximizes and minimizes', async ({
   page,
 }) => {
   // The card only grows while it still fits above the workspace buttons, so the window is tall enough to grow it.

@@ -32,5 +32,5 @@ These add to the rules in the root [AGENTS.md](../AGENTS.md). How-to pages: [han
 
 ## Tests
 
-- Keep `tests/loads.test.ts` passing: the plugin starts with only its needs and leaves nothing behind.
+- Keep `apps/studio/tests/plugins-load.test.ts` passing: each plugin starts with only its needs and leaves nothing behind. It finds a new plugin by itself, so don't copy it into yours. Add a new tool's full name to its `RELEASED_TOOLS`.
 - Test a block by running a small project in the real app (`apps/studio/tests/`). See [testing.md](../handbook/testing.md).

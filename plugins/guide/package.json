@@ -8,8 +8,5 @@
   },
   "dependencies": {
     "@rbs/plugin-api": "workspace:*"
-  },
-  "devDependencies": {
-    "@rbs/kernel": "workspace:*"
   }
 }

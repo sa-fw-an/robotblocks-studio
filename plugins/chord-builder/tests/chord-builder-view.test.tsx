@@ -169,7 +169,7 @@ test('after Make blocks the status line says what it made and that undo takes th
   );
 });
 
-test('"Every tool that writes blocks undoes in one step": Make blocks writes the progression in one edit step', async () => {
+test('Make blocks writes the progression in one edit step', async () => {
   const record = await showChordBuilder({ bars: 1, setup: [SET_KEY_G] });
   fireEvent.click(beat(1, 1, 'empty'));
 

@@ -41,7 +41,7 @@ function headerOf(file: Uint8Array) {
   };
 }
 
-test('"Each exporter matches its golden file for a fixed set of projects": a fixed sound writes the golden WAV byte for byte', () => {
+test('a fixed sound writes the golden WAV byte for byte', () => {
   const golden = new Uint8Array(readFileSync(new URL('golden/tone.wav', import.meta.url)));
 
   expect(writeWav(makeFixedSound())).toEqual(golden);

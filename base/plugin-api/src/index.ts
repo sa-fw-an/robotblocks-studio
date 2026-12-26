@@ -101,9 +101,10 @@ export type {
   PieceSpace,
 } from './pieces';
 export { useRedrawOnProjectChange } from './redraw-on-change';
+export { isMotionReduced } from './motion-reduced';
 export { isList, isPlainObject } from './plain-value';
 export { fitsSlotValue } from './slot-check';
-export { findParentLink, listBlocksFrom, listChain } from './project-links';
+export { findParentLink, listBlocksFrom, listChain, readLink } from './project-links';
 export type { ParentLink } from './project-links';
 export type { PlainObject, PlainValue } from './plain-value';
 export { PLUGIN_API_VERSION } from './plugin-info';

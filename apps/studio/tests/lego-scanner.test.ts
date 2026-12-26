@@ -101,7 +101,7 @@ test('a kick brick under a held note is hit where it starts, once', async () => 
   ]);
 });
 
-test('"Every tool that writes blocks undoes in one step": one undo takes the bricks action back', async () => {
+test('one undo takes the bricks action back', async () => {
   const base = await startWithScanner();
   const before = base.program.read();
 

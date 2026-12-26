@@ -161,6 +161,7 @@ test('Examples has its own address over Home', async () => {
   fireEvent.click(homeScreen.getByRole('button', { name: /^Examples/ }));
 
   expect(screen.getByRole('dialog', { name: 'Examples' })).toBeTruthy();
+  expect(screen.getByRole('dialog', { name: 'Welcome back' })).toBeTruthy();
   expect(location.hash).toBe('#examples');
 });
 

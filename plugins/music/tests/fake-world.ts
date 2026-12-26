@@ -234,3 +234,15 @@ export function runBlock(block: BlockDefinition, world: FakeWorld, slots: AnySlo
     if (step.done === true) return step.value;
   }
 }
+
+/** What each `music.notePlayed` message said, in order. */
+export function notesPlayed(world: FakeWorld) {
+  return world.sent.filter((sent) => sent.name === 'music.notePlayed').map((sent) => sent.data);
+}
+
+/** The pitches of each note played, in order. */
+export function playedPitches(world: FakeWorld): unknown[] {
+  return world.sent
+    .filter((message) => message.name === 'music.notePlayed')
+    .map((message) => (message.data as { pitches: string[] }).pitches);
+}

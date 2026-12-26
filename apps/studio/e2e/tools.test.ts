@@ -30,7 +30,7 @@ test.beforeEach(async ({ page }) => {
   await turnOnPlugins(page, TOOL_PLUGINS);
 });
 
-test('"Every tool that writes blocks undoes in one step": the Mode wheel, Tempo and Music keyboard each write blocks, undo them and close', async ({
+test('the Mode wheel, Tempo and Music keyboard each write blocks, undo them and close', async ({
   page,
 }) => {
   const wheel = await showTool(page, 'Mode wheel');

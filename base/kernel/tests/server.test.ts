@@ -10,7 +10,7 @@ test("api.server gives the base's server address", async () => {
   expect(kernel.apiFor('share').server.address()).toBe('http://localhost:8787');
 });
 
-test('with no upper layers, as in a loads test, no server is set', async () => {
+test('with no upper layers no server is set', async () => {
   const kernel = await startTestPlugins([makePlugin('share')], ['share']);
 
   expect(kernel.apiFor('share').server.address()).toBeNull();

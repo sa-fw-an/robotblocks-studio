@@ -20,14 +20,5 @@ function startWithOnlyItsNeeds() {
 test('the plugin loads with only its needs and adds its exporter to the Export list', async () => {
   const kernel = await startWithOnlyItsNeeds();
 
-  expect(kernel.turnedOff).toEqual([]);
   expect(kernel.registry.exporters.get('export-musicxml.musicxml')?.extension).toBe('musicxml');
-});
-
-test('stopping the plugin leaves nothing behind', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  kernel.stopPlugins();
-
-  for (const added of Object.values(kernel.registry)) expect(added.size).toBe(0);
 });

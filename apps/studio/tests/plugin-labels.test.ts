@@ -26,19 +26,25 @@ const plugins = Object.entries(LABELS).map(([path, info]) => {
   };
 });
 
-test.each(plugins)('$folder: the plugin name matches its package name', (plugin) => {
-  expect(plugin.packageInfo?.name).toBe(`@rbs/plugin-${plugin.info.name}`);
+const listAll = (valueOf: (plugin: (typeof plugins)[number]) => unknown) =>
+  plugins.map((plugin) => [plugin.folder, valueOf(plugin)]);
+
+test('each plugin name matches its package name', () => {
+  expect(listAll(({ packageInfo }) => packageInfo?.name)).toEqual(
+    listAll(({ info }) => `@rbs/plugin-${info.name}`),
+  );
 });
 
-test.each(plugins)('$folder: the plugin is built for the current Plugin API', (plugin) => {
-  expect(plugin.info.api).toBe(PLUGIN_API_VERSION);
+test('each plugin is built for the current Plugin API', () => {
+  expect(listAll(({ info }) => info.api)).toEqual(listAll(() => PLUGIN_API_VERSION));
 });
 
-test.each(plugins)('$folder: the title and description have English words', (plugin) => {
-  const { info, english } = plugin;
-
-  expect(info.title).toBe(`${info.name}.title`);
-  expect(info.description).toBe(`${info.name}.description`);
-  expect(english?.title).toMatch(/./);
-  expect(english?.description).toMatch(/./);
+test('each title and description has English words', () => {
+  expect(listAll(({ info }) => [info.title, info.description])).toEqual(
+    listAll(({ info }) => [`${info.name}.title`, `${info.name}.description`]),
+  );
+  const oneOrMore: unknown = expect.stringMatching(/./);
+  expect(listAll(({ english }) => [english?.title, english?.description])).toEqual(
+    listAll(() => [oneOrMore, oneOrMore]),
+  );
 });

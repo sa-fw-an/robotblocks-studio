@@ -38,15 +38,21 @@ function findProblems(block: TemplateBlock): string[] {
   ];
 }
 
-test.each(templates)('every block, slot and mouth of $fullName exists', ({ template }) => {
-  expect(listTemplateBlocks(template.block).flatMap(findProblems)).toEqual([]);
+test('every block, slot and mouth of each template exists', () => {
+  const problems = templates.flatMap(({ fullName, template }) =>
+    listTemplateBlocks(template.block)
+      .flatMap(findProblems)
+      .map((problem) => `${fullName}: ${problem}`),
+  );
+
+  expect(problems).toEqual([]);
 });
 
-test.each(templates)('$fullName has English words', ({ fullName }) => {
-  const [plugin = '', name = ''] = fullName.split('.');
+test('each template has English words', () => {
   const findText = makeFindText({}, englishWords);
+  const keys = templates.map(({ fullName }) => fullName.replace('.', '.templates.'));
 
-  expect(findText(`${plugin}.templates.${name}`)).not.toBe(`${plugin}.templates.${name}`);
+  expect(keys.filter((key) => findText(key) === key)).toEqual([]);
 });
 
 test('the Starter preset shows note as a 1/4 note with sol 4 inside, not a bare note', () => {

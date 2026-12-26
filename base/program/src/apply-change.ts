@@ -1,9 +1,8 @@
-import { mouthsOf } from '@rbs/plugin-api';
+import { mouthsOf, readLink } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
   Change,
-  LinkPlace,
   Project,
   ProjectBlock,
   ProjectSlotValue,
@@ -67,10 +66,6 @@ function removeBlock(project: Project, change: ChangeOf<'removeBlock'>): void {
   checkBefore(isSameValue(getBlock(project, change.id), change.block), `Block ${change.id}`);
   // Taken out in place: a copy of the list for each block would make a big delete slow.
   Reflect.deleteProperty(project.blocks, change.id);
-}
-
-function readLink(block: ProjectBlock, place: LinkPlace): BlockId | undefined {
-  return place.kind === 'next' ? block.next : block.inside?.[place.mouth];
 }
 
 function setLink(project: Project, change: ChangeOf<'setLink'>, setup: ProgramSetup): void {

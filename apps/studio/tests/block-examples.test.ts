@@ -39,31 +39,26 @@ test('the beginner blocks have examples to drag out of their help', () => {
   expect(examples.length).toBeGreaterThanOrEqual(FEWEST_EXAMPLES);
 });
 
-test.each(examples)('every block, slot and mouth of the $fullName example fits', ({ example }) => {
-  expect(listTemplateBlocks(example).flatMap(findProblems)).toEqual([]);
-});
+test('every block, slot and mouth of each example fits, and each shows its own block', () => {
+  const problems = examples.flatMap(({ fullName, example }) => {
+    const blocks = listTemplateBlocks(example);
+    const isShown = blocks.some((block) => block.name === fullName);
+    return [...blocks.flatMap(findProblems), ...(isShown ? [] : ['its own block is missing'])].map(
+      (problem) => `${fullName}: ${problem}`,
+    );
+  });
 
-test.each(examples)('the $fullName example shows $fullName in use', ({ fullName, example }) => {
-  expect(listTemplateBlocks(example).map((block) => block.name)).toContain(fullName);
+  expect(problems).toEqual([]);
 });
 
 test.each(examples)(
-  'the $fullName example opens and runs with no failed block',
-  async ({ example }) => {
+  'the $fullName example opens, fails no block, and plays sound or draws',
+  async ({ fullName, example }) => {
     const run = await runExample(await projectOfExamples([example]));
 
     expect(run.problems).toEqual([]);
     expect(run.failures).toEqual([]);
+    if (/^(music|drums)\./.test(fullName)) expect(run.noteCount).toBeGreaterThan(0);
+    if (fullName.startsWith('turtle.')) expect(run.drawingCount).toBeGreaterThan(0);
   },
 );
-
-const soundExamples = examples.filter(({ fullName }) => /^(music|drums)\./.test(fullName));
-const drawingExamples = examples.filter(({ fullName }) => fullName.startsWith('turtle.'));
-
-test.each(soundExamples)('the $fullName example plays sound', async ({ example }) => {
-  expect((await runExample(await projectOfExamples([example]))).noteCount).toBeGreaterThan(0);
-});
-
-test.each(drawingExamples)('the $fullName example draws', async ({ example }) => {
-  expect((await runExample(await projectOfExamples([example]))).drawingCount).toBeGreaterThan(0);
-});

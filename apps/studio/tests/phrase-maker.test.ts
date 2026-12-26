@@ -116,7 +116,7 @@ test('a 1/4 note split into 5 saves five notes that play in the time of that one
   expect(played[5]?.wholeNotesPlayed).toBe('1/4');
 });
 
-test('"Every tool that writes blocks undoes in one step": one undo takes the whole phrase back, one redo brings it again', async () => {
+test('one undo takes the whole phrase back, one redo brings it again', async () => {
   const base = await startWithPhraseMaker();
   const before = base.program.read();
 
