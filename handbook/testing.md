@@ -115,6 +115,8 @@ Sometimes you need to test a block alone. Spread `makeCtxStandIns()` from `@rbs/
 
 ## Start one plugin alone
 
+Add `"@rbs/kernel": "workspace:*"` to your plugin's `devDependencies` and run `pnpm install`.
+
 A plugin's tests may not import another plugin, so a stand-in takes the place of each one yours needs. The helpers are in `base/kernel/tests/test-plugins.ts`:
 
 - `makePlugin('logic')` is an empty plugin. Give it `contents` when your plugin needs its palette or blocks.

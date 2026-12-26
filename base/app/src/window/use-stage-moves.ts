@@ -1,8 +1,8 @@
+import { isMotionReduced } from '@rbs/plugin-api';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { isRightToLeft } from '../reading-direction';
 import { ARROW_MOVES, ARROW_STEP } from './arrow-steps';
-import { isMotionReduced } from '../motion-reduced';
 import { measureArea } from './card-place';
 import type { CardPlace, PlaceChange } from './card-place';
 import { followDrag } from './follow-drag';

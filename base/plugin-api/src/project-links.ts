@@ -24,6 +24,11 @@ export function listBlocksFrom(
   });
 }
 
+/** The block that hangs at a place on `block`, if one does. */
+export function readLink(block: ProjectBlock, place: LinkPlace): BlockId | undefined {
+  return place.kind === 'next' ? block.next : block.inside?.[place.mouth];
+}
+
 /** The block this one hangs from by `next` or a mouth, and where; undefined for a stack top or a plugged block. */
 export function findParentLink(project: Project, id: BlockId): ParentLink | undefined {
   for (const [parent, block] of Object.entries(project.blocks)) {

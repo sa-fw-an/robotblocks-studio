@@ -1,3 +1,4 @@
+import { isMotionReduced } from '@rbs/plugin-api';
 import { useEffect } from 'react';
 import type { RefObject } from 'react';
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
@@ -7,10 +8,6 @@ import { levelsByStack, nextLevel } from './level';
 
 const MILLISECONDS_PER_SECOND = 1000;
 const RUN_STARTS = ['run.started', 'run.resumed'];
-
-function isMotionReduced(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
 
 // With reduced motion a bar doesn't move: it is full while its stack sounds, and empty after.
 function drawBar(bar: HTMLElement, level: number, isStill: boolean): void {

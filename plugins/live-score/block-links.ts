@@ -1,4 +1,4 @@
-import { findParentLink, listChain } from '@rbs/plugin-api';
+import { findParentLink, listChain, readLink } from '@rbs/plugin-api';
 import type { BlockId, Change, LinkPlace, Project, ProjectBlock } from '@rbs/plugin-api';
 
 /** An edit step being built. Each change is also made on a copy of the project, so the next change knows its `before`. */
@@ -9,10 +9,6 @@ const DO_MOUTH = 'do';
 
 export function startLinkStep(project: Project): LinkStep {
   return { project: structuredClone(project), changes: [] };
-}
-
-function readLink(block: ProjectBlock, place: LinkPlace): BlockId | undefined {
-  return place.kind === 'next' ? block.next : block.inside?.[place.mouth];
 }
 
 // An empty `inside` is left out, as the Program does, so a later `before` matches.
