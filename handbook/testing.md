@@ -123,7 +123,15 @@ A plugin's tests may not import another plugin, so a stand-in takes the place of
 
 For a test project, spread `EMPTY_PROJECT` from `base/plugin-api/tests/empty-project.ts` and add your blocks. For English words, use `makeFindWords` from `base/kernel/tests/find-words.ts`.
 
-`plugins/arpeggio/tests/loads.test.ts` is a short example.
+`plugins/import-abc/tests/loads.test.ts` is a short example.
+
+Don't test that your plugin starts and stops: `apps/studio/tests/plugins-load.test.ts` does it for every plugin.
+
+## Keep the tests few
+
+- Look for a test that already checks it before you write one (`rg`).
+- For the same check on many things, like every language, write one test for each big thing. Let it list everything it finds wrong, with its name.
+- Work out a slow result once, and check all of it in one test.
 
 ## Golden traces
 

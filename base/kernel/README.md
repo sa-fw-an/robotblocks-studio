@@ -27,6 +27,6 @@ It may import only the Plugin API.
 
 ## Tests
 
-`tests/test-plugins.ts` starts plugins with stand-ins for the base. A plugin's `loads.test.ts` uses it to start that plugin alone.
+`tests/test-plugins.ts` starts plugins with stand-ins for the base. Many plugins' tests use it to start that plugin alone.
 
 For a test that needs no Kernel at all, `makeApiStandIns()`, `makeCtxStandIns()` and `makeToolWindowStandIn()` give a whole `api`, block `ctx` or tool window. Spread one and swap only the parts the test uses: `{ ...makeCtxStandIns(), now: () => 2 }`. Every other part throws when used, except that the tool window does nothing.

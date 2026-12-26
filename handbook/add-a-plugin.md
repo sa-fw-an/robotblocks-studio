@@ -19,8 +19,6 @@ plugins/wiggle/
   README.md
   text/en.json       the English words
   text/*.json        one words file for each other language
-  tests/
-    loads.test.ts    checks the plugin starts and stops cleanly
 ```
 
 Use lowercase letters, numbers and dashes. Don't use a name the base already uses (`run`, `time`, `program`, `app`, `settings`, `plugins`, `network`).
@@ -173,7 +171,7 @@ A preset turns a set of plugins on together. Studio has every plugin. To add you
 ## Done when
 
 - [ ] `pnpm check` passes.
-- [ ] The plugin starts and stops with only its `needs` (the `loads.test.ts` test).
+- [ ] The plugin starts and stops with only its `needs` (`apps/studio/tests/plugins-load.test.ts` checks every plugin).
 - [ ] Every block has words in `en.json`, `es.json` and `ar.json`.
 - [ ] The plugin is in `presets/studio.json`, and its colours are in the three theme files.
 - [ ] The README lists blocks, needs, services and messages.

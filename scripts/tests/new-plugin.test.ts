@@ -28,11 +28,10 @@ test('a new plugin has its name filled in everywhere', () => {
   expect(readFileSync(join(pluginFolder, 'text/en.json'), 'utf8')).not.toContain('__name__');
 });
 
-test('a new plugin comes with main.ts and a test that it loads', () => {
+test('a new plugin comes with main.ts', () => {
   const pluginFolder = createPlugin('demo', makeEmptyFolder());
 
   expect(existsSync(join(pluginFolder, 'main.ts'))).toBe(true);
-  expect(existsSync(join(pluginFolder, 'tests/loads.test.ts'))).toBe(true);
 });
 
 test('making a plugin that already exists fails', () => {

@@ -19,3 +19,43 @@ test.each(PLUGIN_NAMES)(
     expect(errors).toEqual([]);
   },
 );
+
+// Projects and saved windows point at tools by these names, so one here may never change or go.
+const RELEASED_TOOLS = [
+  'ai.ask',
+  'arpeggio.arpeggio',
+  'chord-builder.builder',
+  'code.code',
+  'hum.tune',
+  'import-song.import',
+  'lego-scanner.scanner',
+  'lessons.lessons',
+  'live-score.score',
+  'meter-tool.meter',
+  'mixer.mixer',
+  'mode-wheel.wheel',
+  'music-keyboard.keys',
+  'oscilloscope.scope',
+  'phrase-maker.grid',
+  'pitch-drum-matrix.matrix',
+  'pitch-slider.slider',
+  'pitch-staircase.staircase',
+  'planet.planet',
+  'play-along.play-along',
+  'rhythm-maker.ruler',
+  'rooms.room',
+  'sampler.sampler',
+  'save-points.list',
+  'sing-along.words',
+  'statistics.statistics',
+  'status.table',
+  'temperament.tuning',
+  'tempo-tool.tempo',
+  'timbre.timbre',
+];
+
+test('every tool keeps its released name', async () => {
+  const { kernel } = await startTestBase(PLUGIN_NAMES);
+
+  expect([...kernel.registry.tools.keys()]).toEqual(expect.arrayContaining(RELEASED_TOOLS));
+});

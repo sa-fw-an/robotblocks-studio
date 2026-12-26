@@ -35,7 +35,7 @@ const NO_TOOLS: BaseParts['tools'] = {
   undo: notJoinedYet,
 };
 
-/** Base parts that throw when used, except that no server is set: for loading plugins with no upper layers, as in a plugin's loads test. */
+/** Base parts that throw when used, except that no server is set: for loading plugins with no upper layers, as in a plugin's tests. */
 export function makeBaseStandIns(): BaseParts {
   return {
     readSetting: notJoinedYet,

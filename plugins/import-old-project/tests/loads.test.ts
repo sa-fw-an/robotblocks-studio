@@ -17,20 +17,6 @@ function startWithOnlyItsNeeds() {
   });
 }
 
-test('the plugin loads and starts with only its needs', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  expect(kernel.turnedOff).toEqual([]);
-});
-
-test('stopping the plugin leaves nothing behind', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  kernel.stopPlugins();
-
-  for (const added of Object.values(kernel.registry)) expect(added.size).toBe(0);
-});
-
 test("the plugin's file opener gives the open report its own lines", async () => {
   const kernel = await startWithOnlyItsNeeds();
   const [opener] = kernel.registry.fileOpeners.get(info.name) ?? [];
