@@ -8,14 +8,7 @@ import note from '../blocks/note';
 import pitch from '../blocks/pitch';
 import rest from '../blocks/rest';
 import setKey from '../blocks/set-key';
-import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
-import type { FakeWorld } from './fake-world';
-
-function playedPitches(world: FakeWorld): unknown[] {
-  return world.sent
-    .filter((message) => message.name === 'music.notePlayed')
-    .map((message) => (message.data as { pitches: string[] }).pitches);
-}
+import { makeFakeWorld, mouthOf, playedPitches, runBlock } from './fake-world';
 
 test('chord plays a chord made by define-chord, spelled by its intervals', () => {
   const world = makeFakeWorld({

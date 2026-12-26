@@ -1,4 +1,4 @@
-import { act, render } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { BlockId, EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
@@ -7,6 +7,7 @@ import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { CodeView } from '../tools/code-view';
+import { makeProject } from './make-project';
 import { TEST_PLUGINS } from './test-blocks';
 
 /** What the tool did: the blocks it showed, the words it said, the steps it applied, and its Play presses. */
@@ -107,4 +108,16 @@ export async function showCode(project: Project) {
     kernel.messages.send(name, data);
   };
   return { record, changeProject, sendMessage };
+}
+
+export const ONE_CLEAR = makeProject({ b1: { name: 'turtle.clear' } }, ['b1']);
+
+/** Shows the tool on one clear block, presses Edit code, and types `text`. */
+export async function editCode(text: string) {
+  const shown = await showCode(ONE_CLEAR);
+  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
+  fireEvent.change(screen.getByRole('textbox', { name: 'Code to make into blocks' }), {
+    target: { value: text },
+  });
+  return shown;
 }

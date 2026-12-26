@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { makeProject } from './make-project';
-import { showCode } from './show-code';
+import { editCode, ONE_CLEAR, showCode } from './show-code';
 
 // New ids get no random letters here, so the tests know them.
 beforeEach(() => {
@@ -10,17 +10,6 @@ beforeEach(() => {
 });
 
 afterEach(cleanup);
-
-const ONE_CLEAR = makeProject({ b1: { name: 'turtle.clear' } }, ['b1']);
-
-async function editCode(text: string) {
-  const shown = await showCode(ONE_CLEAR);
-  fireEvent.click(screen.getByRole('button', { name: 'Edit code' }));
-  fireEvent.change(screen.getByRole('textbox', { name: 'Code to make into blocks' }), {
-    target: { value: text },
-  });
-  return shown;
-}
 
 test('Edit code starts from the code the blocks write', async () => {
   await showCode(ONE_CLEAR);

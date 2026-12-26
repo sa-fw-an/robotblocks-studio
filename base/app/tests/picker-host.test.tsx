@@ -9,6 +9,7 @@ import { PickerHost } from '../src/pickers/picker-host';
 import english from '../text/en.json' with { type: 'json' };
 import { PICKER_SEA_CONTENTS } from './picker-sea';
 import { makeProgram, messagesDelivered, startSea } from './test-base';
+import { typeAndPressEnter } from './picker-setup';
 
 afterEach(cleanup);
 
@@ -61,12 +62,6 @@ async function openPickerOn(place: SlotPlace, blocks: Record<string, ProjectBloc
 
 const SWIM_FAR = { block: 'b1', slot: 'far' };
 const ONE_SWIM = { b1: { name: 'sea.swim', slots: { far: 4 } } };
-
-function typeAndPressEnter(text: string): void {
-  const box = screen.getByRole('textbox', { name: 'Type a value' });
-  fireEvent.change(box, { target: { value: text } });
-  fireEvent.submit(box);
-}
 
 function farValue(source: ProjectSource) {
   return source.read().blocks.b1?.slots?.far;

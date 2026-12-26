@@ -9,8 +9,7 @@ import setPan from '../blocks/set-pan';
 import setVolume from '../blocks/set-volume';
 import tie from '../blocks/tie';
 import tremolo from '../blocks/tremolo';
-import { makeFakeWorld, mouthOf, runBlock, runInside } from './fake-world';
-import type { FakeWorld } from './fake-world';
+import { makeFakeWorld, mouthOf, notesPlayed, runBlock, runInside } from './fake-world';
 
 const SOL_4 = { name: 'sol', octave: 4 };
 const LA_4 = { name: 'la', octave: 4 };
@@ -19,10 +18,6 @@ const DO_4 = { name: 'do', octave: 4 };
 // At the default 90 beats per minute: a whole note is 8/3 s, so 3/8 of one is 1 s and 7/16 is 7/6 s.
 const QUARTER_SECONDS = 2 / 3;
 const HALF_SECONDS = 4 / 3;
-
-function notesPlayed(world: FakeWorld) {
-  return world.sent.filter((sent) => sent.name === 'music.notePlayed').map((sent) => sent.data);
-}
 
 test('a dotted 1/4 lasts 3/8, and two dots make it 7/16', () => {
   const world = makeFakeWorld({

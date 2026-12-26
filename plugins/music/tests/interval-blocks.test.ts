@@ -25,14 +25,8 @@ import semitoneInterval from '../blocks/semitone-interval';
 import setKey from '../blocks/set-key';
 import stepPitch from '../blocks/step-pitch';
 import main from '../main';
-import { makeFakeWorld, mouthOf, runBlock } from './fake-world';
+import { makeFakeWorld, mouthOf, playedPitches, runBlock } from './fake-world';
 import type { FakeWorld } from './fake-world';
-
-function playedPitches(world: FakeWorld): unknown[] {
-  return world.sent
-    .filter((message) => message.name === 'music.notePlayed')
-    .map((message) => (message.data as { pitches: string[] }).pitches);
-}
 
 test('define-mode collects the pitches inside without playing them, and set-key can use the mode', () => {
   const pentatonic = [0, 2, 4, 7, 9].map((number): [typeof pitchNumber, { number: number }] => [
