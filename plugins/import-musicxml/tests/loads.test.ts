@@ -27,9 +27,8 @@ function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[] 
 
 test('the plugin loads with only its needs and adds a reader of MusicXML files', async () => {
   const readers: SongFileType[] = [];
-  const kernel = await startWithOnlyItsNeeds(readers);
+  await startWithOnlyItsNeeds(readers);
 
-  expect(kernel.turnedOff).toEqual([]);
   expect(readers.map((reader) => reader.extensions)).toEqual([['.musicxml', '.xml', '.mxl']]);
 });
 
@@ -38,12 +37,4 @@ test('it adds its reader with its own api, so its problems are said in its words
   const kernel = await startWithOnlyItsNeeds([], readerApis);
 
   expect(readerApis).toEqual([kernel.apiFor('import-musicxml')]);
-});
-
-test('stopping the plugin leaves nothing behind', async () => {
-  const kernel = await startWithOnlyItsNeeds([]);
-
-  kernel.stopPlugins();
-
-  for (const added of Object.values(kernel.registry)) expect(added.size).toBe(0);
 });

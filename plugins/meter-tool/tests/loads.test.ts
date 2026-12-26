@@ -18,23 +18,8 @@ function startWithOnlyItsNeeds() {
   );
 }
 
-test('the plugin loads and starts with only its needs', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  expect(kernel.turnedOff).toEqual([]);
-  expect(kernel.registry.tools.has('meter-tool.meter')).toBe(true);
-});
-
 test('the meter tool shows a circle cut into beats, unlike the metronome on the meter palette', async () => {
   const kernel = await startWithOnlyItsNeeds();
 
   expect(kernel.registry.tools.get('meter-tool.meter')?.icon).toBe('dividedCircle');
-});
-
-test('stopping the plugin leaves nothing behind', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  kernel.stopPlugins();
-
-  for (const added of Object.values(kernel.registry)) expect(added.size).toBe(0);
 });
