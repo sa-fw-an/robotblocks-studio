@@ -6,6 +6,7 @@ import type { BlockEditor } from './block-editor';
 import { findBox } from './find-box';
 import { useHiddenFailures } from './hidden-problem';
 import type { BlockBox, StackLayout } from './layout-types';
+import { TurnOnButton } from './missing-plugin';
 import { projectAfterMove } from './move-step';
 import { listMovingIds } from './moving-blocks';
 import type { MovingBlocks } from './moving-blocks';
@@ -48,10 +49,7 @@ export function useWorkspaceStatus(
   const failures = useMemo(
     () =>
       Object.fromEntries(
-        Object.entries(failed).map(([block, failure]) => [
-          block,
-          failureWords(editor.findText, failure),
-        ]),
+        Object.entries(failed).map(([block, failure]) => [block, failureWords(editor, failure)]),
       ),
     [failed, editor],
   );
@@ -67,6 +65,9 @@ export function useWorkspaceStatus(
   return useMemo(
     () => ({
       failures,
+      turnOnButton: (box: BlockBox) => (
+        <TurnOnButton editor={editor} block={box.id} tabIndex={-1} />
+      ),
       hiddenFailures,
       misplaced,
       moving,

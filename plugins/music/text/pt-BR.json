@@ -71,8 +71,7 @@
     "needsTwoPitches": "Coloque duas alturas dentro, para medir da primeira até a segunda.",
     "notTemperament": "'{value}' não é um temperamento que este bloco possa usar. Um temperamento personalizado precisa de proporções como 1/1 9/8 5/4 na configuração de temperamento personalizado.",
     "notChoice": "'{value}' não é uma das opções deste bloco.",
-    "noChord": "Não há nenhum acorde chamado '{name}'. Crie-o primeiro com definir acorde.",
-    "needsStage": "Este bloco precisa do plugin Palco. Ative-o nas Configurações."
+    "noChord": "Não há nenhum acorde chamado '{name}'. Crie-o primeiro com definir acorde."
   },
   "settings": {
     "tempo": {

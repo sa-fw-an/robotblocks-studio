@@ -8,9 +8,6 @@
     "noThread": "There's no turtle called '{name}'.",
     "noThreadNumber": "There's no turtle number {number}.",
     "threadRunning": "The turtle '{name}' is already running.",
-    "needsTurtle": "This block needs the Turtle plugin. Turn it on in Settings.",
-    "needsData": "This block needs the Data plugin. Turn it on in Settings.",
-    "needsMusic": "This block needs the Music plugin. Turn it on in Settings.",
     "notRunning": "The turtle '{name}' isn't running now."
   },
   "name": {

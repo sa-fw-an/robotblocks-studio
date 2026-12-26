@@ -69,8 +69,7 @@
     "noAction": "Janiw '{name}' sat lurawix utjkiti.",
     "needsTwoPitches": "Pä tono manqhar uchma, nayrïrit payïrkama tupuñataki.",
     "notTemperament": "'{value}' ukax janiw aka bloquex apnaqkaspa uka temperamentökiti. Mä munañjama temperamentox 1/1 9/8 5/4 ukham ratio munaraki, munañjama temperamento wakicht'awina.",
-    "notChoice": "'{value}' ukax janiw aka bloquen ajllitanakapat mayïkiti.",
-    "needsStage": "Aka bloquex Escenario plugin munaraki. Wakicht'awinakan qhantayam."
+    "notChoice": "'{value}' ukax janiw aka bloquen ajllitanakapat mayïkiti."
   },
   "settings": {
     "tempo": {

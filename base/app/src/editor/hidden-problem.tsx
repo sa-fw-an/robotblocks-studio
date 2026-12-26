@@ -12,7 +12,7 @@ import { makeExpandStep } from './collapse-steps';
 import { listHiddenProblems } from './hidden-blocks';
 import { showBlocks } from './hide-blocks';
 import type { HiddenProblem } from './hidden-blocks';
-import { failureSentence } from './run-feedback';
+import { failureSentence, failureWords } from './run-feedback';
 import type { Failure } from './run-feedback';
 import { useProject } from '../window/use-project';
 
@@ -29,10 +29,23 @@ export function useHiddenFailures(
       const failure = failed[problem.block];
       const outermost = problem.hiding[0];
       if (failure === undefined || outermost === undefined) continue;
-      badges[outermost] ??= failureSentence(editor.findText, editor.findLook, failure);
+      badges[outermost] ??= failureSentence(editor, failure);
     }
     return badges;
   }, [editor, project, failed]);
+}
+
+// The bubble's most room beside its block, and what its edges add to its words, as in editor.css.
+const BUBBLE_MOST_WIDTH = 264;
+const BUBBLE_EDGES = 24;
+const BUBBLE_FONT_SIZE = 13;
+
+// How far a failed block's bubble reaches past the block, in the workspace's px.
+function bubbleWidth(editor: BlockEditor, block: BlockId): number {
+  const failure = editor.feedback.store.getState().failures[block];
+  if (failure === undefined) return 0;
+  const words = editor.measureText(failureWords(editor, failure), BUBBLE_FONT_SIZE);
+  return Math.min(words + BUBBLE_EDGES, BUBBLE_MOST_WIDTH);
 }
 
 // The first failed block that can't be seen: inside a collapsed block, outside the view, or with every block hidden.
@@ -49,7 +62,8 @@ function findUnseenProblem(
   for (const block of failed) {
     const problem = hidden.find((candidate) => candidate.block === block);
     if (problem !== undefined) return problem;
-    if (isHidingBlocks || !isBlockInView(editor, layouts, block)) return { block, hiding: [] };
+    if (isHidingBlocks || !isBlockInView(editor, layouts, block, bubbleWidth(editor, block)))
+      return { block, hiding: [] };
   }
   return undefined;
 }
@@ -65,9 +79,10 @@ function showProblem(editor: BlockEditor, problem: HiddenProblem): void {
     editor.view.setState({ focus: { block } });
   };
   const layouts = editor.layoutsFor(editor.source.read());
-  const target = isBlockInView(editor, layouts, block)
+  const beside = bubbleWidth(editor, block);
+  const target = isBlockInView(editor, layouts, block, beside)
     ? undefined
-    : findCameraShowing(editor, layouts, block);
+    : findCameraShowing(editor, layouts, block, beside);
   if (target === undefined) focusBlock();
   else glideCamera(editor, target, focusBlock);
 }
@@ -79,7 +94,7 @@ type NoticeProps = {
 };
 
 /** "Problem in play — Show me" in the status bar while a failed block can't be seen: a collapsed block hides it,
- * it is outside the view, or Hide blocks is on. Show me expands it and brings it into view, and puts focus on it. */
+ * it or the words of its error are outside the view, or Hide blocks is on. Show me expands it and brings it into view, and puts focus on it. */
 export function HiddenProblemNotice({ editor, showBlocks: showBlocksTab }: NoticeProps): ReactNode {
   const project = useProject(editor.source);
   const failed = useStore(editor.feedback.store, (state) => state.failures);

@@ -8,9 +8,6 @@
     "noThread": "沒有叫做「{name}」的海龜。",
     "noThreadNumber": "沒有第 {number} 號海龜。",
     "threadRunning": "海龜「{name}」已經在執行了。",
-    "needsTurtle": "這個積木需要「海龜」外掛。請在「設定」裡開啟它。",
-    "needsData": "這個積木需要「資料」外掛。請在「設定」裡開啟它。",
-    "needsMusic": "這個積木需要「音樂」外掛。請在「設定」裡開啟它。",
     "notRunning": "海龜「{name}」現在沒有在執行。"
   },
   "name": {

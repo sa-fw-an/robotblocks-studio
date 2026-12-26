@@ -258,7 +258,7 @@
     },
     "grey": {
       "title": "Un bloque está gris",
-      "text": "El complemento de ese bloque está desactivado. Abre {window.openSettings}, luego {window.settings.sections.plugins}, y actívalo."
+      "text": "Las palabras a su lado, o en su Ayuda, dicen por qué. Si su complemento está apagado, pulsa {plugins.turnOn} ahí. Si esta app no tiene el bloque, bórralo."
     },
     "lost": {
       "title": "Mis bloques no están",

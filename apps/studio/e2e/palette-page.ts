@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { boxOf } from './pointer-page';
 import type { Point } from './pointer-page';
@@ -117,4 +118,10 @@ export async function dragBlock(page: Page, name: string, corner: Point): Promis
   await page.mouse.down();
   await page.mouse.move(corner.x + GRAB.x, corner.y + GRAB.y, { steps: 10 });
   await page.mouse.up();
+}
+
+/** Checks that the side panel has this palette open. */
+export async function expectPaletteOpen(page: Page, name: string): Promise<void> {
+  const row = paletteTree(page).getByRole('treeitem', { name: new RegExp(`^${name}`), level: 2 });
+  await expect(row).toHaveAttribute('aria-expanded', 'true');
 }

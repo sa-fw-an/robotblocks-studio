@@ -8,9 +8,6 @@
     "noThread": "'{name}' adlı tısbağa yoxdur.",
     "noThreadNumber": "{number} nömrəli tısbağa yoxdur.",
     "threadRunning": "'{name}' tısbağası artıq işləyir.",
-    "needsTurtle": "Bu blok üçün Tısbağa plagini lazımdır. Onu Ayarlarda aç.",
-    "needsData": "Bu blok üçün Verilənlər plagini lazımdır. Onu Ayarlarda aç.",
-    "needsMusic": "Bu blok üçün Musiqi plagini lazımdır. Onu Ayarlarda aç.",
     "notRunning": "'{name}' tısbağası indi işləmir."
   },
   "name": {

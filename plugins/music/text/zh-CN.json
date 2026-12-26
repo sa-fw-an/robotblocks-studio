@@ -71,8 +71,7 @@
     "needsTwoPitches": "在里面放两个音高，才能从第一个量到第二个。",
     "notTemperament": "“{value}”不是这个积木能用的音律。自定义音律需要在自定义音律设置里写比率，比如 1/1 9/8 5/4。",
     "notChoice": "“{value}”不是这个积木的选项之一。",
-    "noChord": "没有叫“{name}”的和弦。请先用定义和弦做出它。",
-    "needsStage": "这个积木需要舞台插件。请在设置里打开它。"
+    "noChord": "没有叫“{name}”的和弦。请先用定义和弦做出它。"
   },
   "settings": {
     "tempo": {

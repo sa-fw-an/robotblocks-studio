@@ -67,6 +67,6 @@ test('a rest inside define-chord is a silent turn in an arpeggio', () => {
 
 test('the custom chord is an error until define-chord makes one', () => {
   expect(() => runBlock(chord, makeFakeWorld(), { chord: 'custom' })).toThrow(
-    new FakeFailure('noChord'),
+    new FakeFailure('noChord', { name: 'custom' }),
   );
 });

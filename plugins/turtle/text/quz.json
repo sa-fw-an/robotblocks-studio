@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Chayqa manam qillqana llamk’achiyta atisqan llimp’ichu.",
-    "notTurtleKey": "Manam kanchu {key} sutiyuq tortuga kichanaqa.",
-    "needsMusic": "Kay bloqueqa Taki yapanata munan. Allichanakunapi hap’ichiy."
+    "notTurtleKey": "Manam kanchu {key} sutiyuq tortuga kichanaqa."
   },
   "forward": {
     "label": "ñawpaqman",

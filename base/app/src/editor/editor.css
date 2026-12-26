@@ -242,6 +242,34 @@
   color: var(--ui-text);
   font-size: 13px;
   pointer-events: auto;
+  /* Over the blocks below and beside it, or they would take the presses on its button. */
+  z-index: 1;
+}
+
+/* The bubble the pointer or the focus is on comes to the front of another failed block's. */
+.rbs-failure:is(:hover, :focus-within) {
+  z-index: 2;
+}
+
+/* Turn on, under the words of a failed block whose plugin is off. By class: a rule for every `button` in a block slows zooming. */
+.rbs-failure .rbs-turn-on {
+  display: block;
+  min-height: 32px;
+  margin-top: 6px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: var(--rbs-weight-strong);
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .rbs-failure .rbs-turn-on {
+    min-height: var(--rbs-touch);
+  }
+}
+
+.rbs-failure .rbs-turn-on:focus-visible {
+  outline: var(--rbs-focus-outline);
 }
 
 /* `.rbs-block` in front wins over the window's rule that buttons inherit their colour. */

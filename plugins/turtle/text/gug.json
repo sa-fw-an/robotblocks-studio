@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Upéva ndaha’éi peteĩ sa’y haiha ikatúva oipuru.",
-    "notTurtleKey": "Ndaipóri karumbe clave hérava {key}.",
-    "needsMusic": "Ko bloque oikotevẽ plugin Mba’epu. Emyendy Ñemboheko-pe."
+    "notTurtleKey": "Ndaipóri karumbe clave hérava {key}."
   },
   "forward": {
     "label": "tenonde gotyo",

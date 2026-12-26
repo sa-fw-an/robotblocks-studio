@@ -23,7 +23,8 @@ export default defineBlock({
     if (!isMusicKey(key)) return ctx.fail('notTurtleKey', { key });
     // This thread is running, so music always has what it played while music is on.
     const music = ctx.service<MusicService | undefined>('music');
-    const played = music?.readPlayed(ctx, ctx.thread.id) ?? ctx.fail('needsMusic');
+    const played =
+      music?.readPlayed(ctx, ctx.thread.id) ?? ctx.fail('needsPlugin', { plugin: 'music' });
     return readMusicKey(played, key);
   },
 });

@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "それはペンで使える色ではありません。",
-    "notTurtleKey": "{key} というカメのキーはありません。",
-    "needsMusic": "このブロックには音楽のプラグインが必要です。設定でオンにしてください。"
+    "notTurtleKey": "{key} というカメのキーはありません。"
   },
   "forward": {
     "label": "前へ進む",

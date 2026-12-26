@@ -8,9 +8,6 @@
     "noThread": "没有叫“{name}”的乌龟。",
     "noThreadNumber": "没有第 {number} 号乌龟。",
     "threadRunning": "乌龟“{name}”已经在运行了。",
-    "needsTurtle": "这个积木需要“乌龟”插件。请在设置里打开它。",
-    "needsData": "这个积木需要“数据”插件。请在设置里打开它。",
-    "needsMusic": "这个积木需要“音乐”插件。请在设置里打开它。",
     "notRunning": "乌龟“{name}”现在没有在运行。"
   },
   "name": {

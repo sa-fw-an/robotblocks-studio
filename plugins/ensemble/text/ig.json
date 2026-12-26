@@ -8,9 +8,6 @@
     "noThread": "Ọ dịghị mbe a na-akpọ '{name}'.",
     "noThreadNumber": "Ọ dịghị mbe nọmba {number}.",
     "threadRunning": "Mbe '{name}' na-agbalarị.",
-    "needsTurtle": "Ngọngọ a chọrọ ngwa mgbakwunye Mbe. Gbanye ya na Ntọala.",
-    "needsData": "Ngọngọ a chọrọ ngwa mgbakwunye Data. Gbanye ya na Ntọala.",
-    "needsMusic": "Ngọngọ a chọrọ ngwa mgbakwunye Egwu. Gbanye ya na Ntọala.",
     "notRunning": "Mbe '{name}' anaghị agba ugbu a."
   },
   "name": {

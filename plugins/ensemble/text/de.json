@@ -8,9 +8,6 @@
     "noThread": "Es gibt keine Schildkröte namens '{name}'.",
     "noThreadNumber": "Es gibt keine Schildkröte mit der Nummer {number}.",
     "threadRunning": "Die Schildkröte '{name}' läuft schon.",
-    "needsTurtle": "Dieser Block braucht das Plugin Schildkröte. Schalte es in den Einstellungen ein.",
-    "needsData": "Dieser Block braucht das Plugin Daten. Schalte es in den Einstellungen ein.",
-    "needsMusic": "Dieser Block braucht das Plugin Musik. Schalte es in den Einstellungen ein.",
     "notRunning": "Die Schildkröte '{name}' läuft gerade nicht."
   },
   "name": {

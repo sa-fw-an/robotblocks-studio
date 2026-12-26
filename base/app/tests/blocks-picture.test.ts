@@ -46,6 +46,7 @@ async function layoutsOf(project: Project = PROJECT) {
       apiFor: (plugin) => world.kernel.apiFor(plugin),
       findText: makeFindText({}, { ...TOY_TEXT, ...appText }),
       palettes: [],
+      findOffPlugin: () => undefined,
       view: makeEditorView(),
       // Eight px a letter, so the layout is the same on every computer.
       measureText: (text) => text.length * 8,

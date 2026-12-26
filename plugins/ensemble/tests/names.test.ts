@@ -58,7 +58,7 @@ test('nth turtle name fails kindly past the last turtle', () => {
   const world = makeFakeWorld(['Yertle']);
 
   expect(() => runBlock(nthThread, world, { number: 2 })).toThrow(
-    new FakeFailure('noThreadNumber'),
+    new FakeFailure('noThreadNumber', { number: 2 }),
   );
 });
 

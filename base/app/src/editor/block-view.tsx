@@ -1,5 +1,5 @@
 import { Fragment, memo, useCallback, useId, useRef } from 'react';
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { NOTCH_DEPTH } from '@rbs/plugin-api';
 import { useBlockKeyboard } from '../access/access-hooks';
 import type { BlockLook } from '../block-looks';
@@ -26,6 +26,8 @@ export type SlotTarget = Extract<Spot, { kind: 'slot' }>;
 type BlockStatus = {
   isRunning: boolean;
   failure: string | undefined;
+  // What can put the failure right, beside its words.
+  failureButton: ReactNode;
   // On a collapsed block: the words of a failure in a block it hides.
   hiddenFailure: string | undefined;
   isMisplaced: boolean;
@@ -63,11 +65,13 @@ function blockOutlineStyle(props: BlockViewProps): CSSProperties {
 
 // The red error shows in a speech bubble beside the block, with the plugin's words.
 // It is no live region: the one announcer says it once, and the block's description repeats it.
-function FailureBubble(props: { id: string; box: BlockBox; failure: string | undefined }) {
-  if (props.failure === undefined) return null;
+function FailureBubble(props: { id: string; view: BlockViewProps }) {
+  const { box, failure, failureButton } = props.view;
+  if (failure === undefined) return null;
   return (
-    <span id={props.id} className="rbs-failure" style={{ left: props.box.width }}>
-      {props.failure}
+    <span className="rbs-failure" style={{ left: box.width }}>
+      <span id={props.id}>{failure}</span>
+      {failureButton}
     </span>
   );
 }
@@ -181,7 +185,7 @@ export const BlockView = memo(function BlockView(props: BlockViewProps) {
       {props.isMisplaced ? (
         <WarningBadge id={`${id}-warning`} box={box} words={props.warningWords} actions={actions} />
       ) : null}
-      <FailureBubble id={`${id}-failure`} box={box} failure={props.failure} />
+      <FailureBubble id={`${id}-failure`} view={props} />
     </div>
   );
 });

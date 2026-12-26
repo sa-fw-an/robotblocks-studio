@@ -71,8 +71,7 @@
     "needsTwoPitches": "在裡面放兩個音高，才能從第一個量到第二個。",
     "notTemperament": "「{value}」不是這個積木能用的律制。自訂律制需要在自訂律制設定裡填上比率，像是 1/1 9/8 5/4。",
     "notChoice": "「{value}」不是這個積木的選項。",
-    "noChord": "沒有叫「{name}」的和弦。請先用定義和弦做出來。",
-    "needsStage": "這個積木需要「舞台」外掛。請到設定裡打開它。"
+    "noChord": "沒有叫「{name}」的和弦。請先用定義和弦做出來。"
   },
   "settings": {
     "tempo": {

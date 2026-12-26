@@ -11,7 +11,7 @@ export function useAnnounceFailures(editor: BlockEditor): void {
       editor.feedback.store.subscribe((state, before) => {
         for (const [block, failure] of Object.entries(state.failures)) {
           if (before.failures[block] !== undefined) continue;
-          const words = failureSentence(editor.findText, editor.findLook, failure);
+          const words = failureSentence(editor, failure);
           announcer.announce(words, 'assertive');
         }
       }),

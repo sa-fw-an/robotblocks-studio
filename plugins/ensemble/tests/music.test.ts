@@ -31,7 +31,7 @@ test("a turtle that hasn't started fails kindly", () => {
   world.played = {};
 
   expect(() => runBlock(threadPitch, world, { name: 'Myrtle' })).toThrow(
-    new FakeFailure('notRunning'),
+    new FakeFailure('notRunning', { name: 'Myrtle' }),
   );
 });
 
@@ -40,6 +40,6 @@ test('with the music plugin off, a turtle music block fails kindly', () => {
   world.isMusicOn = false;
 
   expect(() => runBlock(threadNotesPlayed, world, { name: 'Myrtle' })).toThrow(
-    new FakeFailure('needsMusic'),
+    new FakeFailure('needsPlugin', { plugin: 'music' }),
   );
 });

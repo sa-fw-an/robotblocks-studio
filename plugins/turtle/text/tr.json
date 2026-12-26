@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Bu, kalemin kullanabileceği bir renk değil.",
-    "notTurtleKey": "{key} adında bir kaplumbağa anahtarı yok.",
-    "needsMusic": "Bu blok Müzik eklentisine ihtiyaç duyuyor. Onu Ayarlar'dan aç."
+    "notTurtleKey": "{key} adında bir kaplumbağa anahtarı yok."
   },
   "forward": {
     "label": "ileri",

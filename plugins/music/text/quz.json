@@ -69,8 +69,7 @@
     "noAction": "Manam kanchu '{name}' sutiyuq ruwayqa.",
     "needsTwoPitches": "Iskay kunkata ukhuman churay, ñawpaqmanta iskay kaqkama tupunapaq.",
     "notTemperament": "'{value}' nisqaqa manam kay bloque llamk’achiyta atisqan temperamentochu. Runachasqa temperamentoqa ratiokunata necesitan, 1/1 9/8 5/4 hina, runachasqa temperamento churanapi.",
-    "notChoice": "'{value}' nisqaqa manam kay bloquepa akllanankunamantachu.",
-    "needsStage": "Kay bloqueqa Qhawana pampa yapanata munan. Allichanakunapi hap’ichiy."
+    "notChoice": "'{value}' nisqaqa manam kay bloquepa akllanankunamantachu."
   },
   "settings": {
     "tempo": {
