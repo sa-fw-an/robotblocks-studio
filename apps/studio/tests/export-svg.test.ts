@@ -16,12 +16,9 @@ async function exportSvg(projectName: string): Promise<{ fileName: string; text:
   return { fileName: file.fileName, text: new TextDecoder().decode(file.bytes) };
 }
 
-test.each(GOLDEN_PROJECTS)(
-  '"Each exporter matches its golden file for a fixed set of projects": %s.svg',
-  async (projectName, title) => {
-    const file = await exportSvg(projectName);
+test.each(GOLDEN_PROJECTS)('%s.svg', async (projectName, title) => {
+  const file = await exportSvg(projectName);
 
-    expect(file.fileName).toBe(`${title}.svg`);
-    expect(file.text).toBe(readTestFile(`export-svg/${projectName}.svg`));
-  },
-);
+  expect(file.fileName).toBe(`${title}.svg`);
+  expect(file.text).toBe(readTestFile(`export-svg/${projectName}.svg`));
+});

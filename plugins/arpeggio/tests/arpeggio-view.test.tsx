@@ -131,7 +131,7 @@ test('Clear is in the more menu and clears every mark', async () => {
   expect(isMarked(2, 7)).toBe(false);
 });
 
-test('"Every tool that writes blocks undoes in one step": Save as action writes each step as a note, a rest or a transposed note', async () => {
+test('Save as action writes each step as a note, a rest or a transposed note', async () => {
   const record = await showArpeggio(QUARTER_OF_LA, 3);
   fireEvent.click(cell(1, 0));
   fireEvent.click(cell(3, 7));

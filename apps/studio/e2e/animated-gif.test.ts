@@ -8,7 +8,8 @@ import { openFile } from './open-project-page';
 
 // Long enough to see the GIF change twice, then to hold it while paused.
 const WAIT_SECONDS = 30;
-const LOOK_TIMEOUT_MS = 5_000;
+// Often enough to see each frame of the GIF, which a look once a second can miss.
+const LOOKS = { timeout: 5_000, intervals: [50] };
 const PAUSED_LOOK_MS = 1_500;
 
 // A save file holding the red-then-blue GIF, and one Start block that shows it big at home, then waits.
@@ -73,8 +74,8 @@ test('an animated GIF shown on the stage changes frame as the run plays, and hol
   });
 
   await page.getByRole('button', { name: 'Play' }).click();
-  await expect.poll(() => readSpriteColor(page), { timeout: LOOK_TIMEOUT_MS }).toBe('red');
-  await expect.poll(() => readSpriteColor(page), { timeout: LOOK_TIMEOUT_MS }).toBe('blue');
+  await expect.poll(() => readSpriteColor(page), LOOKS).toBe('red');
+  await expect.poll(() => readSpriteColor(page), LOOKS).toBe('blue');
 
   await page.getByRole('button', { name: 'Pause', exact: true }).click();
   await expect(page.getByRole('contentinfo', { name: 'Status' })).toContainText('Paused');

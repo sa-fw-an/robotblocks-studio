@@ -19,7 +19,6 @@ import {
 import { tapFromProjectMenu } from './project-menu-page';
 import { chooseSettingsSection } from './settings-page';
 
-const DONE_WHEN = 'Phone layout passes its 390 px tests.';
 const THEMES = ['Light', 'Dark', 'High contrast'];
 // Where a block dropped under a start block's top lands in its mouth.
 const INTO_MOUTH = { x: 24, y: 44 };
@@ -149,9 +148,7 @@ for (const phone of PHONES) {
   test.describe(`${phone.name} phone, ${phone.width} × ${phone.height}`, () => {
     test.use({ viewport: phone, hasTouch: true, isMobile: true });
 
-    test(`${DONE_WHEN} Build a program by touch, edit a value in a bottom sheet, run it and see the stage`, async ({
-      page,
-    }) => {
+    test('a program is built by touch, edited in a bottom sheet and run', async ({ page }) => {
       await openApp(page);
       await buildProgram(page);
 
@@ -178,7 +175,7 @@ for (const phone of PHONES) {
     });
 
     for (const theme of THEMES) {
-      test(`${DONE_WHEN} ${theme}: nothing sticks out sideways, and every control is on screen and at least 44 px`, async ({
+      test(`${theme}: nothing sticks out sideways, and every control is on screen and at least 44 px`, async ({
         page,
       }) => {
         await openApp(page);
@@ -188,9 +185,7 @@ for (const phone of PHONES) {
       });
     }
 
-    test(`${DONE_WHEN} My Projects and Settings open full screen and close again`, async ({
-      page,
-    }) => {
+    test('My Projects and Settings open full screen and close again', async ({ page }) => {
       await openApp(page);
       await openMyProjectsAndSettings(page);
     });
@@ -214,7 +209,7 @@ for (const phone of PHONES) {
 test.describe('phone held sideways, 844 × 390', () => {
   test.use({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
 
-  test(`${DONE_WHEN} Sideways, the phone layout still fits, with the run controls and bottom bar on screen`, async ({
+  test('sideways, the phone layout still fits, with the run controls and bottom bar on screen', async ({
     page,
   }) => {
     await openApp(page);

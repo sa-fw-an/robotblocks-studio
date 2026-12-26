@@ -47,46 +47,43 @@ test('black on white has the largest contrast, 21:1', () => {
   expect(contrastRatio('#000000', '#FFFFFF')).toBeCloseTo(21);
 });
 
-describe.each(Object.entries(THEMES))(
-  '"Light, Dark and High contrast pass contrast tests": %s',
-  (_name, theme) => {
-    const { ui, minimumContrast } = theme;
+describe.each(Object.entries(THEMES))('colours in the %s theme', (_name, theme) => {
+  const { ui, minimumContrast } = theme;
 
-    test('words read well on each background', () => {
-      expect(findTooClose(onEachBackground(theme, WORD_COLORS), minimumContrast)).toEqual([]);
-    });
+  test('words read well on each background', () => {
+    expect(findTooClose(onEachBackground(theme, WORD_COLORS), minimumContrast)).toEqual([]);
+  });
 
-    test('icons and borders show on each background', () => {
-      const icons = onEachBackground(theme, NON_TEXT_COLORS);
+  test('icons and borders show on each background', () => {
+    const icons = onEachBackground(theme, NON_TEXT_COLORS);
 
-      expect(findTooClose(icons, NON_TEXT_CONTRAST)).toEqual([]);
-      expect(findTooClose(onEachBackground(theme, ['border']), BORDER_CONTRAST)).toEqual([]);
-    });
+    expect(findTooClose(icons, NON_TEXT_CONTRAST)).toEqual([]);
+    expect(findTooClose(onEachBackground(theme, ['border']), BORDER_CONTRAST)).toEqual([]);
+  });
 
-    test('words read well on a selected item, a filled button and a placeholder', () => {
-      const words = themeVariables(theme, new Map(), 'classic').get('--block-placeholder-text');
-      const pairs = [
-        { name: 'selected', front: ui.text, behind: ui.selected },
-        { name: 'success', front: ui.textOnColor, behind: ui.success },
-        { name: 'error', front: ui.textOnColor, behind: ui.error },
-        { name: 'accent', front: ui.textOnColor, behind: ui.accent },
-        { name: 'placeholder', front: words ?? '', behind: ui.border },
-      ];
+  test('words read well on a selected item, a filled button and a placeholder', () => {
+    const words = themeVariables(theme, new Map(), 'classic').get('--block-placeholder-text');
+    const pairs = [
+      { name: 'selected', front: ui.text, behind: ui.selected },
+      { name: 'success', front: ui.textOnColor, behind: ui.success },
+      { name: 'error', front: ui.textOnColor, behind: ui.error },
+      { name: 'accent', front: ui.textOnColor, behind: ui.accent },
+      { name: 'placeholder', front: words ?? '', behind: ui.border },
+    ];
 
-      expect(findTooClose(pairs, minimumContrast)).toEqual([]);
-    });
+    expect(findTooClose(pairs, minimumContrast)).toEqual([]);
+  });
 
-    test('block words read well on every block, in the Classic and the Soft style', () => {
-      expect(findTooClose(blockWords(theme, theme.blocks), minimumContrast)).toEqual([]);
-      expect(findTooClose(blockWords(theme, theme.softBlocks), minimumContrast)).toEqual([]);
-    });
+  test('block words read well on every block, in the Classic and the Soft style', () => {
+    expect(findTooClose(blockWords(theme, theme.blocks), minimumContrast)).toEqual([]);
+    expect(findTooClose(blockWords(theme, theme.softBlocks), minimumContrast)).toEqual([]);
+  });
 
-    test('the Soft style colours every colour name the Classic style does', () => {
-      if (theme.softBlocks === undefined) return;
-      expect(Object.keys(theme.softBlocks)).toEqual(Object.keys(theme.blocks));
-    });
-  },
-);
+  test('the Soft style colours every colour name the Classic style does', () => {
+    if (theme.softBlocks === undefined) return;
+    expect(Object.keys(theme.softBlocks)).toEqual(Object.keys(theme.blocks));
+  });
+});
 
 test.each(Object.entries(THEMES))(
   'the 8 colours for people carry words, and stand out from the workspace: %s',

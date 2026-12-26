@@ -143,11 +143,10 @@ test('on a narrow phone the dots of the slides stay in one row', async ({ page }
   await page.keyboard.press('Escape');
   await openTour(page);
 
-  const tops = await slides(page)
-    .locator('.tour-dot')
-    .evaluateAll((dots) => dots.map((dot) => dot.getBoundingClientRect().top));
+  const dots = slides(page).locator('.tour-dot');
+  await expect(dots).toHaveCount(SLIDE_COUNT);
 
-  expect(tops).toHaveLength(SLIDE_COUNT);
+  const tops = await dots.evaluateAll((all) => all.map((dot) => dot.getBoundingClientRect().top));
   expect(new Set(tops).size).toBe(1);
 });
 
@@ -203,9 +202,7 @@ test('"Show me around" runs the five pointer steps, and Done goes back to the sl
   await expect(slides(page)).toBeFocused();
 });
 
-test('"the tour plugin runs and skips hidden targets": a hidden stage is left out', async ({
-  page,
-}) => {
+test('the pointer steps leave out a hidden stage', async ({ page }) => {
   await openApp(page);
   await page.locator('[data-rbs-target="stage"]').evaluate((stage) => {
     stage.setAttribute('hidden', '');
