@@ -35,8 +35,9 @@ async function openBellTimbre(page: Page): Promise<Locator> {
 
 // Presses the tool's Play and checks the preview is clearly heard.
 async function expectPlayHeard(page: Page, tool: Locator): Promise<void> {
+  const listening = listen(page, LISTEN_MS);
   await tool.getByRole('button', { name: 'Play', exact: true }).click();
-  const loudness = await listen(page, LISTEN_MS);
+  const loudness = await listening;
   expect(loudness.allDecibels).toBeGreaterThan(PLAYING_DECIBELS);
 }
 
