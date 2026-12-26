@@ -71,8 +71,7 @@
     "needsTwoPitches": "Leg zwei Tonhöhen hinein, um von der ersten bis zur zweiten zu messen.",
     "notTemperament": "'{value}' ist kein Temperament, das dieser Block benutzen kann. Ein eigenes braucht Verhältnisse wie 1/1 9/8 5/4 in der Einstellung für das eigene Temperament.",
     "notChoice": "'{value}' ist keine der Auswahlmöglichkeiten dieses Blocks.",
-    "noChord": "Es gibt keinen Akkord namens '{name}'. Mach ihn zuerst mit Akkord definieren.",
-    "needsStage": "Dieser Block braucht das Plugin Bühne. Schalte es in den Einstellungen ein."
+    "noChord": "Es gibt keinen Akkord namens '{name}'. Mach ihn zuerst mit Akkord definieren."
   },
   "settings": {
     "tempo": {

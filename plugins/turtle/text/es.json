@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Ese no es un color que el lápiz pueda usar.",
-    "notTurtleKey": "No hay ninguna clave de tortuga llamada {key}.",
-    "needsMusic": "Este bloque necesita el complemento Música. Actívalo en Ajustes."
+    "notTurtleKey": "No hay ninguna clave de tortuga llamada {key}."
   },
   "forward": {
     "label": "adelante",

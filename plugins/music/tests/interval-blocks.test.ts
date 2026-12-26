@@ -162,7 +162,7 @@ test.each([
 
 test('chord with a name it does not know stops the thread with an error', () => {
   expect(() => runBlock(chord, makeFakeWorld(), { chord: 'cluster' })).toThrow(
-    new FakeFailure('noChord'),
+    new FakeFailure('noChord', { name: 'cluster' }),
   );
 });
 
@@ -236,7 +236,7 @@ test('interval name gives the semitones of named intervals: a perfect fifth is 7
   expect(runBlock(intervalName, world, { interval: 'perfect-5' })).toBe(7);
   expect(runBlock(intervalName, world, { interval: 'augmented-8' })).toBe(13);
   expect(() => runBlock(intervalName, world, { interval: 'huge' })).toThrow(
-    new FakeFailure('notChoice'),
+    new FakeFailure('notChoice', { value: 'huge' }),
   );
 });
 

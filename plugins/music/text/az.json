@@ -71,8 +71,7 @@
     "needsTwoPitches": "Birincidən ikinciyə qədər ölçmək üçün içəriyə iki səs yüksəkliyi qoy.",
     "notTemperament": "'{value}' bu blokun istifadə edə biləcəyi temperasiya deyil. Fərdi temperasiya üçün fərdi temperasiya ayarında 1/1 9/8 5/4 kimi nisbətlər lazımdır.",
     "notChoice": "'{value}' bu blokun seçimlərindən biri deyil.",
-    "noChord": "'{name}' adlı akkord yoxdur. Əvvəlcə onu akkord müəyyən et ilə yarat.",
-    "needsStage": "Bu blok üçün Səhnə plagini lazımdır. Onu Ayarlarda yandır."
+    "noChord": "'{name}' adlı akkord yoxdur. Əvvəlcə onu akkord müəyyən et ilə yarat."
   },
   "settings": {
     "tempo": {

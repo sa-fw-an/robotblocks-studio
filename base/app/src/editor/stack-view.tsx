@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import type { ReactNode } from 'react';
 import type { BlockId } from '@rbs/plugin-api';
 import { useStackGroup } from '../access/access-hooks';
 import { overlaps, worldArea } from './area';
@@ -40,6 +41,8 @@ export function findDrawnArea(camera: Camera, size: Size): Area | undefined {
 /** What every block in the workspace needs to know to draw its status. It changes only after an edit, a drag start or a new selection. */
 export type WorkspaceStatus = {
   failures: Record<BlockId, string>;
+  // The Turn on button for a failed block whose plugin is off.
+  turnOnButton: (box: BlockBox) => ReactNode;
   // Each collapsed block that hides a failed block, with that failure's words.
   hiddenFailures: Record<BlockId, string>;
   misplaced: ReadonlySet<BlockId>;
@@ -112,6 +115,7 @@ export const StackView = memo(function StackView(props: StackViewProps) {
               stackPlace={layout}
               isRunning={running.has(box.id)}
               failure={status.failures[box.id]}
+              failureButton={status.failures[box.id] && status.turnOnButton(box)}
               hiddenFailure={status.hiddenFailures[box.id]}
               isMisplaced={status.misplaced.has(box.id)}
               isSelected={status.selected.has(box.id)}

@@ -22,7 +22,7 @@ These add to the rules in the root [AGENTS.md](../AGENTS.md). How-to pages: [han
 
 - Wait with `ctx.wait`, read time with `ctx.now()`, pick randomly with `ctx.random()`. Never `setTimeout`, `setInterval`, `Date.now()` or `Math.random()` in `blocks/`.
 - A run that waits is a generator (`*run`) and calls each waiting step with `yield*`.
-- Fail with `ctx.fail('code')` and words under `errors` in `text/en.json`. Don't throw.
+- Fail with `ctx.fail('code')` and words under `errors` in `text/en.json`. For a plugin that is off: `ctx.fail('needsPlugin', { plugin: 'music' })`. Don't throw.
 - A released block, slot or mouth name never changes. A rename is a new name plus an upgrade step and a `version` bump.
 
 ## Words

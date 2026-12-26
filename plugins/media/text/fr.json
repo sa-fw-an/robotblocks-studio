@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "Ce navigateur n'a pas ce fichier. Ajoute-le à nouveau avec Ajouter une image, un son ou un fichier de données.",
-    "notAPicture": "Ce n'est pas une image. Branche un bloc image.",
-    "noSound": "Active l'extension Son pour jouer des fichiers son."
+    "notAPicture": "Ce n'est pas une image. Branche un bloc image."
   },
   "image": {
     "label": "image",

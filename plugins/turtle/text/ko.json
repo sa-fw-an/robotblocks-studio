@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "그건 펜이 쓸 수 있는 색이 아니에요.",
-    "notTurtleKey": "{key}라는 거북이 키는 없습니다.",
-    "needsMusic": "이 블록에는 음악 플러그인이 필요해요. 설정에서 켜세요."
+    "notTurtleKey": "{key}라는 거북이 키는 없습니다."
   },
   "forward": {
     "label": "앞으로",

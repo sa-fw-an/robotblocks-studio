@@ -44,6 +44,8 @@ export type PluginContents = {
   messages?: string[];
   triggers?: TriggerDefinition[];
   upgrades?: UpgradeStep[];
+  // Changes each project in place as it opens, after the upgrades: placeholders this plugin once made become blocks the app has now.
+  repairPlaceholders?: (project: Project) => void;
   pieces?: PieceDefinition[];
   tools?: ToolDefinition[];
   // In the order the tools list shows them.

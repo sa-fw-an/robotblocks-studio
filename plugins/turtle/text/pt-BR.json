@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Essa não é uma cor que a caneta pode usar.",
-    "notTurtleKey": "Não existe chave da tartaruga chamada {key}.",
-    "needsMusic": "Este bloco precisa do plugin Música. Ligue ele nas Configurações."
+    "notTurtleKey": "Não existe chave da tartaruga chamada {key}."
   },
   "forward": {
     "label": "para frente",

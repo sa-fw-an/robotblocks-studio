@@ -9,6 +9,7 @@ export function makeProgramSetup(kernel: Kernel): ProgramSetup {
       name: info.name,
       version: info.version,
       upgrades: contents.upgrades ?? [],
+      repairPlaceholders: contents.repairPlaceholders,
       adjustIncoming: contents.adjustIncoming,
     })),
     findBlock: (fullName) => kernel.registry.blocks.get(fullName),

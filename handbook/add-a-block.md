@@ -118,6 +118,9 @@ Inside it, use `trial`, not `ctx`: `ctx` still belongs to the real thread.
 
 You can pass values for the message: `ctx.fail('tooLong', { most: 60 })` with `"Pause for {most} seconds or less."`.
 
+If the block uses a plugin that may be off, say which: `ctx.fail('needsPlugin', { plugin: 'music' })`.
+The base has the words for this code, and puts a **Turn on** button beside them.
+
 Don't `throw`. Don't `catch` an error you can't fix.
 
 ## 7. Memory

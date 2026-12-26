@@ -177,7 +177,8 @@ function showShared(state: ProgramState, project: Project): void {
 
 // The old undo steps were made on other blocks, so they go.
 function showAgreedText(state: ProgramState, agreedText: string): void {
-  const { project } = openProjectFile(agreedText, state.setup);
+  // Everyone sharing must hold the same blocks, and not everyone has the plugin that repairs one.
+  const { project } = openProjectFile(agreedText, state.setup, { canRepairPlaceholders: false });
   state.undoSteps = [];
   state.redoSteps = [];
   showShared(state, { ...project, id: state.project.id, created: state.project.created });

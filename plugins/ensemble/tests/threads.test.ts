@@ -45,7 +45,7 @@ test('start turtle fails kindly when that turtle is already running', () => {
   world.threads = [runningThread(2, 's2', 0)];
 
   expect(() => runBlock(startThread, world, { name: 'Myrtle' })).toThrow(
-    new FakeFailure('threadRunning'),
+    new FakeFailure('threadRunning', { name: 'Myrtle' }),
   );
 });
 

@@ -8,9 +8,6 @@
     "noThread": "Não existe tartaruga chamada '{name}'.",
     "noThreadNumber": "Não existe a tartaruga número {number}.",
     "threadRunning": "A tartaruga '{name}' já está rodando.",
-    "needsTurtle": "Este bloco precisa do plugin Tartaruga. Ligue ele nas Configurações.",
-    "needsData": "Este bloco precisa do plugin Dados. Ligue ele nas Configurações.",
-    "needsMusic": "Este bloco precisa do plugin Música. Ligue ele nas Configurações.",
     "notRunning": "A tartaruga '{name}' não está rodando agora."
   },
   "name": {

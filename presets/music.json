@@ -26,6 +26,7 @@
     "export-midi",
     "tour",
     "intro",
+    "import-old-project",
     "guide"
   ],
   "blocks": {

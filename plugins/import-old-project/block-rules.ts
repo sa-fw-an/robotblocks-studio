@@ -6,7 +6,8 @@ import { MORE_RULES } from './more-rules';
 import { MUSIC_RULES } from './music-rules';
 import { SOUND_RULES } from './sound-rules';
 
-const BLOCK_RULES: Readonly<Record<string, BlockRule>> = {
+/** Every old block that becomes ours by a plain rule, by its old name. */
+export const BLOCK_RULES: Readonly<Record<string, BlockRule>> = {
   ...LOGIC_RULES,
   ...ART_RULES,
   ...MUSIC_RULES,

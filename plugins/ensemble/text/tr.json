@@ -8,9 +8,6 @@
     "noThread": "'{name}' adında bir kaplumbağa yok.",
     "noThreadNumber": "{number} numaralı bir kaplumbağa yok.",
     "threadRunning": "'{name}' kaplumbağası zaten çalışıyor.",
-    "needsTurtle": "Bu blok Kaplumbağa eklentisine ihtiyaç duyuyor. Onu Ayarlar'dan aç.",
-    "needsData": "Bu blok Veri eklentisine ihtiyaç duyuyor. Onu Ayarlar'dan aç.",
-    "needsMusic": "Bu blok Müzik eklentisine ihtiyaç duyuyor. Onu Ayarlar'dan aç.",
     "notRunning": "'{name}' kaplumbağası şu an çalışmıyor."
   },
   "name": {

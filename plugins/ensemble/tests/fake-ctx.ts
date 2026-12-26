@@ -138,8 +138,8 @@ function makeCtx(world: FakeWorld, shared: Map<PluginMemory, PlainObject>): Bloc
     // Each block names the memory and service types it wants; the fake hands out plain objects.
     sharedMemory: (definition) => sharedMemoryIn(definition) as never,
     service: (name) => findService(world, name) as never,
-    fail: (code: string) => {
-      throw new FakeFailure(code);
+    fail: (code: string, params?: PlainObject) => {
+      throw new FakeFailure(code, params);
     },
     thread: { id: 1, name: 'me', stack: 's1', home: 's1' },
     block: 'block1',

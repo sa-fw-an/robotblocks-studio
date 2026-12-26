@@ -6,10 +6,11 @@ import { useStore } from 'zustand';
 import type { BlockEditor } from './block-editor';
 import { BlockExample } from './block-example';
 import { useCloseOnPressOutside } from '../press-outside';
-import { Icon, pluginOfName } from '@rbs/plugin-api';
+import { Icon } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { hideOrShowBlocks } from './hide-blocks';
+import { findPluginFailure, pluginFailureWords, TurnOnButton } from './missing-plugin';
 import { showAllBlocks, zoomStep } from './pan-zoom';
 
 /** Closes a panel on Escape. Escape closes the panel only; it must not also stop the program. */
@@ -186,12 +187,11 @@ function Bubble({ editor, block, label, words, opener, example }: BubbleProps) {
   );
 }
 
-// A placeholder's help says which plugin it needs.
-function helpWords(editor: BlockEditor, blockName: string): string {
-  const help = editor.findLook(blockName)?.text.help;
-  if (help !== undefined) return help;
-  const plugin = pluginOfName(blockName);
-  return fillWords(editor.findText('editor.needsPlugin'), { plugin });
+// What a block does, after which plugin it lacks when it lacks one. A grey block has no help of its own.
+function helpWords(editor: BlockEditor, block: BlockId, blockName: string): string {
+  const failure = findPluginFailure(editor, block);
+  const problem = failure === undefined ? '' : pluginFailureWords(editor, failure);
+  return `${problem} ${editor.findLook(blockName)?.text.help ?? ''}`.trim();
 }
 
 /** The "belongs inside" message for a block, naming the block it works best in. */
@@ -214,8 +214,13 @@ export function BlockBubble(props: { editor: BlockEditor }) {
         editor={editor}
         block={helpBlock}
         label={editor.findText('editor.help')}
-        words={helpWords(editor, helpName)}
-        example={(hide) => <BlockExample editor={editor} fullName={helpName} onTakenOut={hide} />}
+        words={helpWords(editor, helpBlock, helpName)}
+        example={(hide) => (
+          <>
+            <BlockExample editor={editor} fullName={helpName} onTakenOut={hide} />
+            <TurnOnButton editor={editor} block={helpBlock} onTurnedOn={hide} />
+          </>
+        )}
       />
     );
   }

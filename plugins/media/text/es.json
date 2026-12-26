@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "Este navegador no tiene ese archivo. Añádelo otra vez con Añadir una imagen, un sonido o un archivo de datos.",
-    "notAPicture": "Eso no es una imagen. Conecta un bloque imagen.",
-    "noSound": "Activa el complemento Sonido para reproducir archivos de sonido."
+    "notAPicture": "Eso no es una imagen. Conecta un bloque imagen."
   },
   "image": {
     "label": "imagen",

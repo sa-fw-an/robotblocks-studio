@@ -19,7 +19,7 @@ export default defineBlock({
     if (instrument === undefined) return ctx.fail('missingFile');
     if (instrument === '') return;
     const sound = ctx.service<SoundService | undefined>('sound');
-    if (sound === undefined) return ctx.fail('noSound');
+    if (sound === undefined) return ctx.fail('needsPlugin', { plugin: 'sound' });
     // The channel starts with the thread's id, so the Oscilloscope shows the file on this turtle's wave.
     const channel = `${String(ctx.thread.id)}/${instrument}`;
     const hit = { channel, instrument, at: ctx.now(), length: FILE_LENGTH, volume: FILE_VOLUME };

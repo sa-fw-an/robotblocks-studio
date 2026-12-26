@@ -136,5 +136,6 @@ export function makeAppActions(props: AppWindowProps): ActionsApi {
       return action === undefined ? false : action.act();
     },
     rename: (title) => props.projectStorage.renameProject(props.project.read().id, title),
+    turnOnPlugins: props.pluginSwitches.turnOn,
   };
 }

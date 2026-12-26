@@ -258,7 +258,7 @@
     },
     "grey": {
       "title": "A block is grey",
-      "text": "The block's plugin is off. Open {window.openSettings}, then {window.settings.sections.plugins}, and turn it on."
+      "text": "The words beside it, or in its Help, say why. If its plugin is off, press {plugins.turnOn} there. If this app doesn't have the block, delete it."
     },
     "lost": {
       "title": "My blocks are gone",

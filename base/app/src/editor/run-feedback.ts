@@ -4,10 +4,10 @@ import type { Kernel } from '@rbs/kernel';
 import type { BlockId, PlainObject, SentMessage, ThreadId } from '@rbs/plugin-api';
 import { createStore } from 'zustand/vanilla';
 import type { StoreApi } from 'zustand/vanilla';
-import type { BlockLook } from '../block-looks';
-import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { fillWords } from '../window/language-files';
+import type { BlockEditor } from './block-editor';
+import { isPluginFailure, pluginFailureWords } from './missing-plugin';
 
 /** A failed block's error as the engine sent it. It becomes words when drawn, so it follows the language. */
 export type Failure = { blockName: string; code: string; params: PlainObject };
@@ -32,8 +32,13 @@ export type RunFeedbackParts = {
   source: Pick<ProjectSource, 'subscribe' | 'read'>;
 };
 
+// What naming a failure needs of the editor.
+type FailureNaming = Pick<BlockEditor, 'findText' | 'findLook' | 'findOffPlugin'>;
+
 /** The words for a failure: from the failing block's plugin, or from the base for the engine's own errors. */
-export function failureWords(findText: FindText, failure: Failure): string {
+export function failureWords(editor: FailureNaming, failure: Failure): string {
+  if (isPluginFailure(failure)) return pluginFailureWords(editor, failure);
+  const { findText } = editor;
   const plugin = pluginOfName(failure.blockName);
   const pluginKey = `${plugin}.errors.${failure.code}`;
   const pluginWords = findText(pluginKey);
@@ -42,14 +47,10 @@ export function failureWords(findText: FindText, failure: Failure): string {
 }
 
 /** A failure said as one sentence, naming the block: "Problem in play: …". */
-export function failureSentence(
-  findText: FindText,
-  findLook: (fullName: string) => BlockLook | undefined,
-  failure: Failure,
-): string {
-  const block = findLook(failure.blockName)?.text.label ?? failure.blockName;
-  const problem = failureWords(findText, failure);
-  return fillWords(findText('access.failed'), { block, problem });
+export function failureSentence(editor: FailureNaming, failure: Failure): string {
+  const block = editor.findLook(failure.blockName)?.text.label ?? failure.blockName;
+  const problem = failureWords(editor, failure);
+  return fillWords(editor.findText('access.failed'), { block, problem });
 }
 
 // Messages carry plain data, so the failure is read field by field.

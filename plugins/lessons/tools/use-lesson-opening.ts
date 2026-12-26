@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { isUntouchedProject } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { Lesson } from '../lesson';
+import { findLesson } from '../lessons';
 import { findMissingPlugins, openLessonStep } from '../open-lesson';
 import type { Half } from './screen-tabs';
 import type { Status } from './status';
@@ -13,10 +14,11 @@ const QUIET: Status = { words: '', isProblem: false };
 
 // Puts the lesson's blocks in the workspace, unless a plugin they need is off.
 function loadLesson(api: PluginApi, lesson: Lesson): Status {
-  const missing = findMissingPlugins(api, lesson.starter);
-  if (missing.length > 0) {
-    const words = api.text.find('lesson.needsPlugins').replace('{plugins}', missing.join(', '));
-    return { words, isProblem: true };
+  const missingPlugins = findMissingPlugins(api, lesson.starter);
+  if (missingPlugins.length > 0) {
+    const titles = missingPlugins.map((plugin) => api.text.pluginTitle(plugin)).join(', ');
+    const words = api.text.find('lesson.needsPlugins').replace('{plugins}', titles);
+    return { words, isProblem: true, missingPlugins };
   }
   api.program.apply(openLessonStep(api.program.read(), lesson));
   return { words: api.text.find('lesson.loaded'), isProblem: false };
@@ -35,9 +37,23 @@ export function useLessonOpening(api: PluginApi) {
   // Opening a lesson replaces the workspace, so it asks first unless there is nothing of the user's in it.
   const askToOpen = (lesson: Lesson) => {
     const project = api.program.read();
+    // With a plugin missing nothing is replaced yet, so there is nothing to ask.
+    if (findMissingPlugins(api, lesson.starter).length > 0) {
+      open(lesson);
+      return;
+    }
     if (project.stacks.length === 0 || isUntouchedProject(project)) open(lesson);
     else setAsking(lesson);
   };
+  // The tool gets a new api when the plugins change. The lesson that waited for them opens then.
+  useEffect(() => {
+    if (status.missingPlugins === undefined || screen.kind !== 'lesson') return;
+    const lesson = findLesson(screen.number);
+    if (lesson === undefined || findMissingPlugins(api, lesson.starter).length > 0) return;
+    setStatus(QUIET);
+    askToOpen(lesson);
+    // Only new plugins open it, not a new screen or status.
+  }, [api]);
   const chooseHalf = (half: Half) => {
     setStatus(QUIET);
     setScreen(half === 'journal' ? { kind: 'journal' } : { kind: 'list' });

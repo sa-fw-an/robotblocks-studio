@@ -9,4 +9,6 @@ export type ActionsApi = {
   run(name: string): Promise<boolean>;
   /** Gives the open project this title, as typing one in the title box does. */
   rename(title: string): Promise<void>;
+  /** Turns plugins on, by name, as their switches in Settings do. What they need comes on too, and every plugin starts again. */
+  turnOnPlugins(plugins: readonly string[]): void;
 };

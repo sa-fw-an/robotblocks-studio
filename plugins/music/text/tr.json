@@ -71,8 +71,7 @@
     "needsTwoPitches": "Birinciden ikinciye ölçmek için içine iki perde koy.",
     "notTemperament": "'{value}' bu bloğun kullanabileceği bir mizaç değil. Özel bir mizaç için, özel mizaç ayarına 1/1 9/8 5/4 gibi oranlar yazman gerekir.",
     "notChoice": "'{value}' bu bloğun seçeneklerinden biri değil.",
-    "noChord": "'{name}' adında bir akor yok. Önce akoru tanımla ile yap.",
-    "needsStage": "Bu blok için Sahne eklentisi gerekir. Onu Ayarlar'dan aç."
+    "noChord": "'{name}' adında bir akor yok. Önce akoru tanımla ile yap."
   },
   "settings": {
     "tempo": {

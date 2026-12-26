@@ -133,7 +133,7 @@ test('without the stage plugin show-staff stops with an error', () => {
   const world = makeFakeWorld();
 
   expect(() => runBlock(showStaff, world, { staff: 'treble' })).toThrow(
-    new FakeFailure('needsStage'),
+    new FakeFailure('needsPlugin', { plugin: 'stage' }),
   );
 });
 
@@ -141,7 +141,7 @@ test('a staff that isn’t one of the choices stops with an error', () => {
   const { world } = startWorld();
 
   expect(() => runBlock(showStaff, world, { staff: 'soprano' })).toThrow(
-    new FakeFailure('notChoice'),
+    new FakeFailure('notChoice', { value: 'soprano' }),
   );
 });
 

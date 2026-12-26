@@ -49,12 +49,17 @@ export function findBlock(conversion: Conversion, dock: number | null): OldBlock
   return block;
 }
 
-/** Adds one of our blocks, leaving out empty slots and mouths. */
-export function addBlock(conversion: Conversion, id: string, block: ProjectBlock): void {
+/** The block without `slots` or `inside` when nothing is in them, as a project keeps it. */
+export function withoutEmptyParts(block: ProjectBlock): ProjectBlock {
   const { slots, inside, ...rest } = block;
   const hasSlots = slots !== undefined && Object.keys(slots).length > 0;
   const hasInside = inside !== undefined && Object.keys(inside).length > 0;
-  conversion.blocks[id] = { ...rest, ...(hasSlots && { slots }), ...(hasInside && { inside }) };
+  return { ...rest, ...(hasSlots && { slots }), ...(hasInside && { inside }) };
+}
+
+/** Adds one of our blocks, leaving out empty slots and mouths. */
+export function addBlock(conversion: Conversion, id: string, block: ProjectBlock): void {
+  conversion.blocks[id] = withoutEmptyParts(block);
 }
 
 /** The turtle name of the start stack being converted, if a "set name" in it gave one. */

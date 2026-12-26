@@ -58,5 +58,5 @@ test('a transpose around both notes moves them alike, so the step between them s
 test('a name that is no pitch stops the thread with an error', () => {
   expect(() =>
     runBlock(relativePitch, makeFakeWorld(), { name: 'hum', octave: 'current' }),
-  ).toThrow(new FakeFailure('notPitch'));
+  ).toThrow(new FakeFailure('notPitch', { value: 'hum' }));
 });

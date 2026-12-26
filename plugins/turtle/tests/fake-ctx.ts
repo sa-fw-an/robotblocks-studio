@@ -100,8 +100,8 @@ export function makeFakeThread(run: FakeRun, stack = 's1'): FakeThread {
     setting: (setting) => (run.settings[setting.name] ?? setting.default) as never,
     program: { ...makeCtxStandIns().program, read: () => run.project },
     runMouth: () => runFakeMouth(thread),
-    fail: (code: string) => {
-      throw new FakeFailure(code);
+    fail: (code: string, params?: PlainObject) => {
+      throw new FakeFailure(code, params);
     },
     thread: { id: 1, name: '', stack, home: stack },
     block: 'block1',

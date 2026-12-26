@@ -43,13 +43,26 @@ test('with blocks in the workspace, opening a lesson asks first, and Cancel chan
   expect(shown.applied).toHaveLength(0);
 });
 
-test('a lesson whose plugins are off says which ones, and changes nothing', () => {
+test('a lesson whose plugins are off says which ones, changes nothing, and can turn them on', () => {
   const shown = showLessons({ isEveryPluginOn: false });
 
   press(/The Pulse Lighthouse/);
 
   expect(shown.applied).toHaveLength(0);
   expect(screen.getByRole('status').textContent).toContain('logic');
+  press('Turn on');
+  expect(shown.turnedOn).toContain('logic');
+});
+
+test('once its plugins are on, a lesson asks before replacing blocks, and Cancel leaves Check my work', () => {
+  const shown = showLessons({ project: fromStarter(LEVEL_9), isEveryPluginOn: false });
+  press(/The Pulse Lighthouse/);
+
+  shown.bringPlugins();
+  press('Cancel');
+
+  expect(shown.applied).toHaveLength(0);
+  expect(screen.getByRole('button', { name: 'Check my work' })).toBeTruthy();
 });
 
 test('Check my work on the starter alone says the lesson is not done yet', () => {

@@ -8,9 +8,6 @@
     "noThread": "Mana kanchu '{name}' sutiyuq tortuga.",
     "noThreadNumber": "Mana kanchu {number} yupayniyuq tortuga.",
     "threadRunning": "'{name}' tortugaqa ñam purichkan.",
-    "needsTurtle": "Kay bloqueqa Tortuga yapanata munan. Allichanakunapi hap’ichiy.",
-    "needsData": "Kay bloqueqa Datokuna yapanata munan. Allichanakunapi hap’ichiy.",
-    "needsMusic": "Kay bloqueqa Taki yapanata munan. Allichanakunapi hap’ichiy.",
     "notRunning": "'{name}' tortugaqa kunan mana purichkanchu."
   },
   "name": {

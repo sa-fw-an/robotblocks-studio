@@ -69,8 +69,7 @@
     "noAction": "Enweghị edinam a na-akpọ '{name}'.",
     "needsTwoPitches": "Tinye pitch abụọ n'ime, iji tụọ site na nke mbụ ruo nke abụọ.",
     "notTemperament": "'{value}' abụghị agwa ngọngọ a nwere ike iji. Nke gị chọrọ oke dị ka 1/1 9/8 5/4 n'ntọala agwa nke gị.",
-    "notChoice": "'{value}' abụghị otu n'ime nhọrọ ngọngọ a.",
-    "needsStage": "Ngọngọ a chọrọ ngwa mgbakwunye Ogbo. Gbanye ya na Ntọala."
+    "notChoice": "'{value}' abụghị otu n'ime nhọrọ ngọngọ a."
   },
   "settings": {
     "tempo": {

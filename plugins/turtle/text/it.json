@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "Quello non è un colore che la penna può usare.",
-    "notTurtleKey": "Non c'è nessuna chiave della tartaruga chiamata {key}.",
-    "needsMusic": "Questo blocco ha bisogno del plugin Musica. Accendilo nelle Impostazioni."
+    "notTurtleKey": "Non c'è nessuna chiave della tartaruga chiamata {key}."
   },
   "forward": {
     "label": "avanti",

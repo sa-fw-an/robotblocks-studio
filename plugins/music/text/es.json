@@ -71,8 +71,7 @@
     "needsTwoPitches": "Pon dos alturas dentro, para medir desde la primera hasta la segunda.",
     "notTemperament": "'{value}' no es un temperamento que este bloque pueda usar. Uno personalizado necesita razones como 1/1 9/8 5/4 en el ajuste de temperamento personalizado.",
     "notChoice": "'{value}' no es una de las opciones de este bloque. Elige una de su lista.",
-    "noChord": "No hay ningún acorde llamado '{name}'. Créalo primero con definir acorde.",
-    "needsStage": "Este bloque necesita el complemento Escenario. Actívalo en Ajustes."
+    "noChord": "No hay ningún acorde llamado '{name}'. Créalo primero con definir acorde."
   },
   "settings": {
     "tempo": {

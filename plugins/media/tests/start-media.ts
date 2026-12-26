@@ -230,8 +230,8 @@ function makeBlockCtx(services: {
     service: (name) => services.find(name) as never,
     // The shared memory is made from media's own memory.ts, so it has the type media asks for.
     sharedMemory: () => shared as never,
-    fail: (code) => {
-      throw new FakeFailure(code);
+    fail: (code, params) => {
+      throw new FakeFailure(code, params);
     },
   };
   return ctx;

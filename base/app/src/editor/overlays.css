@@ -126,7 +126,16 @@
   padding: 0 12px;
 }
 
-/* The help bubble's Close is drawn like the form's buttons. */
+/* The buttons of the form, the help bubble and a failed block's bubble look the same. */
+.rbs-my-block-form button,
+.rbs-bubble > button,
+.rbs-failure .rbs-turn-on {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--ui-panel);
+  color: var(--ui-text);
+}
+
 .rbs-my-block-form button,
 .rbs-bubble > button {
   min-height: 44px;
@@ -135,9 +144,14 @@
   cursor: pointer;
 }
 
+.rbs-bubble > .rbs-turn-on {
+  margin-inline-end: 8px;
+}
+
 @media (hover: hover) {
   .rbs-my-block-form button:hover,
-  .rbs-bubble > button:hover {
+  .rbs-bubble > button:hover,
+  .rbs-turn-on:hover {
     border-color: var(--rbs-border-strong);
     background: var(--rbs-surface-hover);
   }

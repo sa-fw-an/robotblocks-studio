@@ -38,7 +38,7 @@ test('set instrument still picks the instrument for the notes inside it', () => 
 
 test('set default instrument stops the thread when its value is not an instrument name', () => {
   expect(() => runBlock(setDefaultInstrument, makeFakeWorld(), { instrument: 5 })).toThrow(
-    new FakeFailure('notInstrument'),
+    new FakeFailure('notInstrument', { value: 5 }),
   );
 });
 

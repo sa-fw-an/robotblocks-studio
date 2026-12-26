@@ -100,3 +100,33 @@ test('check upgrades project file text like open, but leaves the open project as
   expect(checked.project.blocks.b1?.slots).toEqual({ words: 'saved-2' });
   expect(program.read().blocks).toEqual({});
 });
+
+const REPAIRS_PRINT: InstalledPlugin = {
+  name: 'logic',
+  version: 1,
+  upgrades: [],
+  repairPlaceholders: (project) => {
+    for (const block of Object.values(project.blocks)) {
+      if (block.name === 'old.print') block.name = 'logic.print';
+    }
+  },
+};
+
+const OLD_PRINT = JSON.stringify(
+  makeProject({ b1: { name: 'old.print', slots: { words: 'hi' } } }, [{ top: 'b1', x: 0, y: 0 }]),
+);
+
+test('a plugin can turn its old placeholders into blocks as a project opens, with nothing to report', () => {
+  const { program, problems } = openWith(REPAIRS_PRINT, OLD_PRINT);
+
+  expect(program.read().blocks.b1).toEqual({ name: 'logic.print', slots: { words: 'hi' } });
+  expect(problems).toEqual([]);
+});
+
+test('a shared project keeps its placeholders, so everyone sharing it holds the same blocks', () => {
+  const { program } = openWith(REPAIRS_PRINT, OLD_PRINT);
+
+  program.share({ seq: 0, agreedText: OLD_PRINT, onWaiting: () => undefined });
+
+  expect(program.read().blocks.b1?.name).toBe('old.print');
+});

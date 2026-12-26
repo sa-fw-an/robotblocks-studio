@@ -82,6 +82,19 @@ test('a failure behind something drawn over the blocks counts as out of view', a
   card.remove();
 });
 
+test('a failure whose words lie behind something counts as out of view, though its block shows', async () => {
+  const mounted = await mountWithNotice(makeProject());
+  const card = document.createElement('section');
+  card.dataset.coversBlocks = '';
+  card.getBoundingClientRect = () => DOMRect.fromRect({ x: 200, y: 0, width: 400, height: 400 });
+  document.body.append(card);
+
+  fail(mounted, 'go');
+
+  expect(screen.getByText(/Problem in start/)).toBeTruthy();
+  card.remove();
+});
+
 test('"Show me" brings the failed block into view, focuses it, and the notice goes away', async () => {
   const mounted = await mountWithNotice(makeProject());
   fail(mounted, 'a1');

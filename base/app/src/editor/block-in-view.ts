@@ -83,9 +83,16 @@ function findClearArea(whole: Area, covers: readonly Area[]): Area {
 }
 
 // The block's box in the world, or undefined when it is not laid out (it was deleted, or a collapsed block hides it).
-function findWorldBox(layouts: readonly StackLayout[], block: BlockId): Area | undefined {
+// `beside` px of what the block shows after its end, like the words of its error, count as part of it.
+function findWorldBox(
+  layouts: readonly StackLayout[],
+  block: BlockId,
+  beside: number,
+): Area | undefined {
   const found = findBox(layouts, block);
-  return found === undefined ? undefined : worldArea(found.stack, found.box);
+  if (found === undefined) return undefined;
+  const area = worldArea(found.stack, found.box);
+  return { ...area, right: area.right + beside };
 }
 
 function measureWorkspace(editor: BlockEditor): { whole: Area; covers: Area[] } | undefined {
@@ -102,8 +109,9 @@ export function isBlockInView(
   editor: BlockEditor,
   layouts: readonly StackLayout[],
   block: BlockId,
+  beside = 0,
 ): boolean {
-  const world = findWorldBox(layouts, block);
+  const world = findWorldBox(layouts, block, beside);
   const measured = measureWorkspace(editor);
   if (world === undefined || measured === undefined) return true;
   const box = onScreen(world, editor.workspace.getState().camera);
@@ -134,8 +142,9 @@ export function findCameraShowing(
   editor: BlockEditor,
   layouts: readonly StackLayout[],
   block: BlockId,
+  beside = 0,
 ): Camera | undefined {
-  const world = findWorldBox(layouts, block);
+  const world = findWorldBox(layouts, block, beside);
   const measured = measureWorkspace(editor);
   if (world === undefined || measured === undefined) return undefined;
   const clear = findClearArea(measured.whole, measured.covers);

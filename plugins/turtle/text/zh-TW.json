@@ -18,8 +18,7 @@
   },
   "errors": {
     "notColor": "那不是畫筆能用的顏色。",
-    "notTurtleKey": "沒有叫 {key} 的海龜鍵。",
-    "needsMusic": "這個積木需要「音樂」外掛。請在「設定」裡開啟它。"
+    "notTurtleKey": "沒有叫 {key} 的海龜鍵。"
   },
   "forward": {
     "label": "前進",

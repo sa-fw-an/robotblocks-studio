@@ -12,8 +12,7 @@
   },
   "errors": {
     "missingFile": "This browser doesn't have that file. Add it again with Add a picture, sound or data file.",
-    "notAPicture": "That isn't a picture. Plug in an image block.",
-    "noSound": "Turn on the Sound plugin to play sound files."
+    "notAPicture": "That isn't a picture. Plug in an image block."
   },
   "image": {
     "label": "image",
