@@ -42,6 +42,7 @@ test('the picker starts on Music, which Skip and a preset that is gone give too'
 test('the Studio preset picks exactly the plugins in the catalog', () => {
   const studio = readPresetFile(readShippedFile('studio'));
   expect(studio.plugins.toSorted()).toEqual(CATALOG_NAMES.toSorted());
+  expect(studio.blocks).toEqual({});
 });
 
 test.each(SHIPPED_PRESETS)(
