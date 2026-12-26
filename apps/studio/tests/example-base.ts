@@ -150,7 +150,7 @@ function readFailure(message: SentMessage, blockNameOf: (id: string) => string) 
 }
 
 /** Opens an example with every plugin, a recording sound and a fake stage, and renders it with no screen, as an export does. */
-export async function runExample(fileText: string): Promise<ExampleRun> {
+export async function runExample(fileText: string, seconds = EXAMPLE_SECONDS): Promise<ExampleRun> {
   const notes: (NoteBooking | HitBooking)[] = [];
   const stage = makeFakeStage();
   const realPlugins = catalog.filter((entry) => !['sound', 'stage'].includes(entry.info.name));
@@ -173,7 +173,7 @@ export async function runExample(fileText: string): Promise<ExampleRun> {
   const problems = base.program.open(fileText);
   const result = await base.kernel.apiFor('logic').engine.renderHeadless(base.program.read(), {
     seed: 1,
-    maxTime: EXAMPLE_SECONDS,
+    maxTime: seconds,
   });
   const errors = result.messages.filter((message) => message.name === 'run.blockFailed');
   const blockNameOf = (id: string) => base.program.read().blocks[id]?.name ?? '';

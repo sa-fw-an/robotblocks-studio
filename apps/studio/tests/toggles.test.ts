@@ -48,26 +48,17 @@ async function flipWithRebuild(base: Base, preset: Preset, plugin: string): Prom
 }
 
 test.each(PRESET_AND_PLUGIN)(
-  'in $preset.id, $plugin turns on or off with a rebuild, keeping the project',
+  'in $preset.id, $plugin turns on or off and back with a rebuild, keeping the project',
   async ({ preset, plugin }) => {
     const base = await startPreset(preset);
-    const wasOn = pluginsOn(base).includes(plugin);
+    const onBefore = pluginsOn(base);
     const blocks = base.program.read().blocks;
 
     const flipped = await flipWithRebuild(base, preset, plugin);
 
-    expect(pluginsOn(flipped).includes(plugin)).toBe(!wasOn);
+    expect(pluginsOn(flipped).includes(plugin)).toBe(!onBefore.includes(plugin));
     expect(flipped.kernel.turnedOff).toEqual([]);
     expect(flipped.program.read().blocks).toBe(blocks);
-  },
-);
-
-test.each(PRESET_AND_PLUGIN)(
-  'in $preset.id, turning $plugin back gives the same plugins as before',
-  async ({ preset, plugin }) => {
-    const base = await startPreset(preset);
-    const onBefore = pluginsOn(base);
-    const flipped = await flipWithRebuild(base, preset, plugin);
 
     const back = await flipped.rebuild({
       chosen: choosePlugins(preset, NO_CHANGES),
