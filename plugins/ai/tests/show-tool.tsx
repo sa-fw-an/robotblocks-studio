@@ -61,6 +61,7 @@ function addBuilderParts(base: BaseParts, record: ToolRecord, options: AskOption
       record.actions.push(`rename to ${title}`);
       return Promise.resolve();
     },
+    turnOnPlugins: () => undefined,
   };
   base.engine.renderHeadless = () => {
     const data = { block: 'n2', code: 'emptySlot', params: {} };

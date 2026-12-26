@@ -32,6 +32,7 @@
     "why": "Warum das wichtig ist",
     "closeCard": "Schließen",
     "loaded": "Die Blöcke der Lektion sind in deinem Arbeitsbereich.",
+    "turnOn": "Einschalten",
     "needsPlugins": "Für diese Lektion müssen diese Plugins eingeschaltet sein: {plugins}.",
     "askReplace": "Wenn du diese Lektion öffnest, ersetzen ihre Blöcke die Blöcke in deinem Arbeitsbereich. Du kannst das rückgängig machen. Weitermachen?",
     "replace": "Lektion öffnen",
