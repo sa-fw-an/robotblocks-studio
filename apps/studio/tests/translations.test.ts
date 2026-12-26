@@ -21,13 +21,17 @@ const COMPLETE_LANGUAGES = ['es', 'ar'];
 
 type Translation = { path: string; words: PlainObject; english: PlainObject };
 
-function listTranslations(): Translation[] {
+const languageOf = (path: string) => path.replace(/^.*\/|\.json$/g, '');
+const folderOf = (path: string) => path.replace(/[^/]+$/, '');
+
+function listTranslations(language: string): Translation[] {
   return Object.entries(WORDS_FILES)
-    .filter(([path]) => !path.endsWith('/en.json'))
-    .map(([path, words]) => {
-      const english = WORDS_FILES[path.replace(/[^/]+\.json$/, 'en.json')] ?? {};
-      return { path, words, english };
-    });
+    .filter(([path]) => languageOf(path) === language)
+    .map(([path, words]) => ({
+      path,
+      words,
+      english: WORDS_FILES[`${folderOf(path)}en.json`] ?? {},
+    }));
 }
 
 // Each words entry as its full key and its words, like `repeat.slots.times` → `veces`.
@@ -42,99 +46,92 @@ function marksOf(words: string | undefined): string[] {
   return [...(words ?? '').matchAll(MARK)].map((found) => found[0]).toSorted();
 }
 
-const translations = listTranslations();
-const completeTranslations = translations.filter((translation) =>
-  COMPLETE_LANGUAGES.some((language) => translation.path.endsWith(`/${language}.json`)),
-);
-
-test.each(translations)('$path has only keys that English has', (translation) => {
-  const englishKeys = new Set(listEntries(translation.english).map(([key]) => key));
-  const extraKeys = listEntries(translation.words)
-    .map(([key]) => key)
-    .filter((key) => !englishKeys.has(key));
-
-  expect(extraKeys).toEqual([]);
-});
-
-test('Spanish and Arabic are checked for every key, in each words folder', () => {
-  expect(completeTranslations).toHaveLength(
-    2 * (Object.keys(WORDS_FILES).length - translations.length),
+// The keys a rule finds wrong in every words file of a language, each with its file, so one test names them all.
+function findWrong(language: string, findKeys: (translation: Translation) => string[]): string[] {
+  return listTranslations(language).flatMap((translation) =>
+    findKeys(translation).map((key) => `${translation.path} ${key}`),
   );
-});
+}
 
-test.each(completeTranslations)('$path has every key that English has', (translation) => {
-  const keys = new Set(listEntries(translation.words).map(([key]) => key));
-  const missingKeys = listEntries(translation.english)
-    .map(([key]) => key)
-    .filter((key) => !keys.has(key));
+const keysOf = (words: PlainObject) => listEntries(words).map(([key]) => key);
 
-  expect(missingKeys).toEqual([]);
-});
+function keysMissingIn(words: PlainObject, others: PlainObject): string[] {
+  const keys = new Set(keysOf(words));
+  return keysOf(others).filter((key) => !keys.has(key));
+}
 
-test.each(translations)('$path keeps every {mark} of the English words', (translation) => {
-  const english = new Map(listEntries(translation.english));
-  const changed = listEntries(translation.words)
-    .filter(([key, words]) => marksOf(words).join() !== marksOf(english.get(key)).join())
+function changedMarks({ words, english }: Translation): string[] {
+  const englishWords = new Map(listEntries(english));
+  return listEntries(words)
+    .filter(([key, text]) => marksOf(text).join() !== marksOf(englishWords.get(key)).join())
     .map(([key]) => key);
+}
 
-  expect(changed).toEqual([]);
+function unnamedSlots({ words, english }: Translation): string[] {
+  return Object.entries(words).flatMap(([block, entry]) => {
+    const englishEntry = english[block];
+    if (!isPlainObject(entry) || !isPlainObject(englishEntry) || entry.label === undefined)
+      return [];
+    const slots = isPlainObject(entry.slots) ? entry.slots : {};
+    const wanted = isPlainObject(englishEntry.slots) ? Object.keys(englishEntry.slots) : [];
+    return wanted.filter((slot) => !(slot in slots)).map((slot) => `${block}.${slot}`);
+  });
+}
+
+function sharedChoices({ words, english }: Translation): string[] {
+  const englishWords = new Map(listEntries(english));
+  const parentOf = (key: string) => key.replace(/[^.]+$/, '');
+  const entries = listEntries(words);
+  return entries
+    .filter(([key, text]) =>
+      entries.some(
+        ([otherKey, otherText]) =>
+          otherText === text &&
+          parentOf(otherKey) === parentOf(key) &&
+          englishWords.get(otherKey) !== englishWords.get(key),
+      ),
+    )
+    .map(([key]) => key);
+}
+
+const LANGUAGES = Object.keys(listLanguageNames(false)).filter((language) => language !== 'en');
+
+test('every words folder has a file for each language the base offers, and no other', () => {
+  const folders = new Set(Object.keys(WORDS_FILES).map(folderOf));
+  const wanted = [...folders].flatMap((folder) =>
+    ['en', ...LANGUAGES].map((language) => `${folder}${language}.json`),
+  );
+
+  expect(Object.keys(WORDS_FILES).toSorted()).toEqual(wanted.toSorted());
+});
+
+test.each(LANGUAGES)('%s has only keys that English has', (language) => {
+  expect(findWrong(language, ({ words, english }) => keysMissingIn(english, words))).toEqual([]);
+});
+
+test.each(COMPLETE_LANGUAGES)('%s has every key that English has', (language) => {
+  expect(findWrong(language, ({ words, english }) => keysMissingIn(words, english))).toEqual([]);
+});
+
+test.each(LANGUAGES)('%s keeps every {mark} of the English words', (language) => {
+  expect(findWrong(language, changedMarks)).toEqual([]);
 });
 
 // A translation must give a name for every slot, so a screen reader can say it.
-test.each(translations)('$path names every slot of each block it labels', (translation) => {
-  const unnamed: string[] = [];
-  for (const [block, entry] of Object.entries(translation.words)) {
-    const englishEntry = translation.english[block];
-    if (!isPlainObject(entry) || !isPlainObject(englishEntry) || entry.label === undefined)
-      continue;
-    const slots = isPlainObject(entry.slots) ? entry.slots : {};
-    const wanted = isPlainObject(englishEntry.slots) ? Object.keys(englishEntry.slots) : [];
-    unnamed.push(...wanted.filter((slot) => !(slot in slots)).map((slot) => `${block}.${slot}`));
-  }
-
-  expect(unnamed).toEqual([]);
+test.each(LANGUAGES)('%s names every slot of each block it labels', (language) => {
+  expect(findWrong(language, unnamedSlots)).toEqual([]);
 });
 
-test.each(translations)(
-  '$path gives different words to different choices side by side',
-  (translation) => {
-    const english = new Map(listEntries(translation.english));
-    const parentOf = (key: string) => key.replace(/[^.]+$/, '');
-    const entries = listEntries(translation.words);
-    const shared = entries
-      .filter(([key, words]) =>
-        entries.some(
-          ([otherKey, otherWords]) =>
-            otherWords === words &&
-            parentOf(otherKey) === parentOf(key) &&
-            english.get(otherKey) !== english.get(key),
-        ),
-      )
-      .map(([key]) => key);
-
-    expect(shared).toEqual([]);
-  },
-);
+test.each(LANGUAGES)('%s gives different words to different choices side by side', (language) => {
+  expect(findWrong(language, sharedChoices)).toEqual([]);
+});
 
 // Japanese in kana is for children who can't read kanji yet.
-test.each(translations.filter((translation) => translation.path.endsWith('/ja-kana.json')))(
-  '$path uses no kanji',
-  (translation) => {
-    const withKanji = listEntries(translation.words)
-      .filter(([, words]) => /\p{Script=Han}/u.test(words))
+test('Japanese in kana uses no kanji', () => {
+  const withKanji = ({ words }: Translation) =>
+    listEntries(words)
+      .filter(([, text]) => /\p{Script=Han}/u.test(text))
       .map(([key]) => key);
 
-    expect(withKanji).toEqual([]);
-  },
-);
-
-test('every plugin carries a words file for each language the base offers', () => {
-  const englishFiles = Object.keys(WORDS_FILES).filter((path) => path.endsWith('/en.json'));
-  const missing = englishFiles.flatMap((path) =>
-    Object.keys(listLanguageNames(false))
-      .map((language) => path.replace(/en\.json$/, `${language}.json`))
-      .filter((languagePath) => !(languagePath in WORDS_FILES)),
-  );
-
-  expect(missing).toEqual([]);
+  expect(findWrong('ja-kana', withKanji)).toEqual([]);
 });
