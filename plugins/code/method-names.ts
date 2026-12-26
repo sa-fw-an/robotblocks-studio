@@ -9,8 +9,8 @@ export const JAVASCRIPT_FORMS: Readonly<Record<string, JavaScriptForm>> = {
   'logic.while': 'while',
 };
 
-// Methods that don't follow the rule. The first four were released before the rule; the rest are
-// blocks whose short name another block has too. Method names are released: they never change.
+// Methods that don't follow the rule. The rest after the first four are blocks
+// whose short name another block has too. Method names are released: they never change.
 const METHOD_NAMES: Readonly<Record<string, string>> = {
   'logic.do': 'doAction',
   'music.note': 'playNote',

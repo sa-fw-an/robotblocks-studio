@@ -3,6 +3,7 @@ import type { SoundEffect } from '../sound/services';
 import type { ChordNote } from './chords';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
+import type { MixSlider } from './mix-volumes';
 import { DEFAULT_VOLUME } from './settings';
 import type { CustomTemperamentText } from './temperaments';
 
@@ -265,7 +266,8 @@ export type MusicThreadMemory = {
 // The sound plugin starts every Play at full master volume.
 const LOUDEST_MASTER_VOLUME = 100;
 
-type MusicSharedMemory = {
+/** Music's memory for the whole run. */
+export type MusicSharedMemory = {
   // A list of changes, so every thread that follows it gets a change at once.
   masterTempo: { at: number; bpm: number; source: TempoSource | null }[];
   // The last `set-master-volume`, which the `volume` block gives.
@@ -274,6 +276,8 @@ type MusicSharedMemory = {
   beatHelperOwners: Record<string, { thread: ThreadId; home: BlockId }>;
   // The music memory of the latest thread each stack ran as, kept once it ends, so it can still be read.
   playedByStack: Record<BlockId, MusicThreadMemory>;
+  // A Mixer slider someone drags while this run plays, heard before it is saved. An export's own memory never has one.
+  draggedSlider: MixSlider | null;
 };
 
 const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
@@ -347,6 +351,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     masterVolume: LOUDEST_MASTER_VOLUME,
     beatHelperOwners: {},
     playedByStack: {},
+    draggedSlider: null,
   },
   copyFromStarter: [
     'tempo',

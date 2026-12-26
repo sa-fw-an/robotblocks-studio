@@ -40,8 +40,8 @@ Off, the turtle goes on off the stage and only the part of its line on the stage
 block overrides the setting for the blocks inside it. Nothing wraps inside a `fill`: a cut shape can't fill.
 
 New projects wrap. Projects saved before the setting came (turtle version 1) stopped at the edge,
-so opening one runs an upgrade step that turns the setting off, and it draws as it always did. A
-project from the old app lists no plugin versions, so no upgrade runs and it wraps, as it did there.
+so opening one runs an upgrade step that turns the setting off. An imported old project lists no
+plugin versions, so no upgrade runs and it wraps.
 
 ## Turtle values
 
@@ -103,8 +103,8 @@ A turtle not on the stage, and a note with no pitch or drum, show nothing.
 
 While the program is stopped, clicking or tapping a turtle on the stage glides the editor to the
 turtle's stack and makes its top block glow (`api.tools.showBlock`, `stack-showing.ts`). While a run
-goes on, paused too, a click belongs to the program, so `when turtle clicked` stacks (sensors) work
-as before; a program that listens for clicks keeps running until Stop. The turtles are painted on
+goes on, paused too, a click belongs to the program, so `when turtle clicked` stacks (sensors) work;
+a program that listens for clicks keeps running until Stop. The turtles are painted on
 the stage's canvas, so they can't take keyboard focus, and there is no key for this.
 
 ## Dragging a turtle
@@ -134,7 +134,7 @@ An old project's start blocks bring their saved turtle place and heading through
   moves before it, as `write` does), `moveTo` another stack's turtle, and `setShellHue`
   (the shell colour of the turtle's picture), `spriteId` and `stackOfSprite` (a turtle's stage
   sprite id, and back, for media's `costume` and the sensors' pointer Starts), and `picture` (the image the stage shows for a
-  turtle number, so the welcome tour's turtle slide is the real turtle).
+  turtle number, for the welcome tour).
 
 ## Messages it listens to
 

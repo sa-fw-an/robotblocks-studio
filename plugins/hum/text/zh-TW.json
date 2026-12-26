@@ -1,0 +1,21 @@
+{
+  "stop": "停止",
+  "play": "播放",
+  "makeBlocks": "做成積木",
+  "updateBlocks": "更新積木",
+  "more": "更多動作",
+  "octaveUp": "高一個八度",
+  "octaveDown": "低一個八度",
+  "clear": "清除",
+  "tempo": "速度（每分鐘拍數）",
+  "rest": "休止符",
+  "split": "分開",
+  "delete": "刪除",
+  "steps": {
+    "makeNotes": "做出音符積木"
+  },
+  "status": {
+    "made": "已做出音符積木。按復原就能拿回來。",
+    "updated": "已更新音符積木。按復原就能變回來。"
+  }
+}

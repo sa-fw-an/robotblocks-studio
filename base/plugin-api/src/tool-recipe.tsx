@@ -22,7 +22,7 @@ function ActionButton({ action, className = '' }: { action: ToolAction; classNam
   const isPlayButton = action.icon === 'play' || action.icon === 'stop';
   const keys = isPlayButton ? TOOL_PLAY_KEYS : undefined;
   const playClass = isPlayButton ? ' rbs-tool-play' : '';
-  // In a narrow window Undo shows only its icon, which everyone knows, so the bar keeps to one row.
+  // In a narrow window Undo shows only its icon, so the bar keeps to one row.
   const undoClass = action.icon === 'undo' ? ' rbs-tool-undo' : '';
   return (
     <button

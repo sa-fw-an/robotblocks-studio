@@ -7,6 +7,7 @@ export const TOOLS_PAGE: HelpPageDefinition = {
   parts: [
     { words: 'guide.tools.open' },
     { words: 'guide.tools.make' },
+    { words: 'guide.tools.perform' },
     { words: 'guide.tools.see' },
     { words: 'guide.tools.lessons' },
   ],

@@ -1,0 +1,10 @@
+{
+  "title": "Mikser",
+  "play": "Çal",
+  "stop": "Durdur",
+  "turtle": "kaplumbağa {number}",
+  "mute": "Sessize al",
+  "muteOf": "Sessize al: {name}",
+  "solo": "Tek çal",
+  "soloOf": "Tek çal: {name}"
+}

@@ -66,7 +66,7 @@ test('"Follow system" picks High contrast when the device asks for more contrast
   expect(pageVariable('--ui-bg')).toBe(highContrastBackground);
 });
 
-test('"Text size and block size change live": text size scales the page', async () => {
+test('text size scales the page', async () => {
   matchOnly([]);
   const { userSettings } = await showWindow();
 
@@ -92,7 +92,7 @@ test('the page language is the language the words are in, while a newly chosen o
   expect(document.documentElement.lang).toBe('de');
 });
 
-test('"A pseudo-language with reversed word order lays out correctly"', async () => {
+test('a pseudo-language with reversed word order lays out correctly', async () => {
   fakePhoneScreen();
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
   const pseudo = makePseudoLanguage('en-x-reversed', english);
@@ -106,7 +106,7 @@ test('"A pseudo-language with reversed word order lays out correctly"', async ()
   expect(screen.getByRole('button', { name: 'menu project project Untitled,' })).toBeTruthy();
 });
 
-test('"A right-to-left language lays out correctly": Arabic puts the page right to left, in Arabic words', async () => {
+test('Arabic puts the page right to left, in Arabic words', async () => {
   matchOnly([]);
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
   const arabic = makeLanguageFiles(await loadBaseWords('ar'), {});
@@ -119,7 +119,7 @@ test('"A right-to-left language lays out correctly": Arabic puts the page right 
   expect(findText('window.play')).not.toBe('Play');
 });
 
-test('"A right-to-left pseudo-language lays out correctly": English words, with the page right to left', async () => {
+test('the right-to-left pseudo-language shows English words with the page right to left', async () => {
   matchOnly([]);
   const english = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 

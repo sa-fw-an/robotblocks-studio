@@ -35,11 +35,9 @@ Every GitHub call goes through one small interface, `GitHost` (`lib/git-host.ts`
 
 `lib/choose-git-host.ts` picks one on each call: **real only when `GITHUB_MODE=real` and every App setting is filled in and the key file is there**; anything else is local. The server writes which one is on to its log when it starts. The local repos stay where they are when you switch; they are never copied to GitHub.
 
-To switch to the real GitHub later, set it up as below and put `GITHUB_MODE=real` in `server/.env`. To go back, set `GITHUB_MODE=local` or remove the line.
+To switch to the real GitHub, set it up as below and put `GITHUB_MODE=real` in `server/.env`. To go back, set `GITHUB_MODE=local` or remove the line.
 
 ## Set up the real GitHub
-
-This half has only been tested against a stand-in for GitHub, never the real one.
 
 1. Make a GitHub organisation for the project repos and nothing else: Planet can read any repo in it, and deletes one that has the name of a deleted project. Keep `main` as its default branch name. Make a GitHub App in it with read and write access to the repos' contents, administration, issues and pull requests.
 2. Install the App on the organisation, and download its private key (`.pem`) into `server/`. Git never keeps a `.pem` file there.
@@ -79,18 +77,28 @@ Every route is at `/api/github`, like `GET /api/github/allRepos`. A body is JSON
 | `GET /account/me` | Account. `{ username }`. |
 | `POST /account/signOut` | Account. Ends this session. |
 | `POST /account/changePassword` | Account. Body: `password`, `newPassword`. Answers `{ username, token }`. |
-| `POST /account/delete` | Account. Body: `password`. Deletes the account and all its projects. |
+| `POST /account/delete` | Account. Body: `password`. Deletes the account with all its projects and playlists. |
 | `GET /tagManifest`                           | Every tag of the published projects, with how often each is used; the 8 most used are shown as buttons.                                                                                                                                             |
 | `POST /like`                                 | Body: `repoName`, `userId`, `like` (true or false). Each `userId` counts once: `{ repoName, liked, likes }`, where `liked` says whether anything changed.                                                                                           |
 | `GET /thumbnail/:repoName`                   | The picture, with an `ETag` so a browser that has it gets a short 304.                                                                                                                                                                              |
 | `GET /download/:repoName`                    | The repo as a zip file. Counts one more download.                                                                                                                                                                                                   |
 | `POST /report`                               | Body: `repoName`, `description` (why). Opens an issue in `MODERATION_REPO`; locally, adds it to `issues/<org>/<repo>.json`.                                                                                                                         |
 
+### Playlists
+
+A **playlist** is a list of shared projects that one account made. Its routes are at `/api/github/playlists` (`routes/playlist-routes.ts`), and they are a server feature of their own, `planet-playlists`: on whenever Planet is, so an app can tell this server from an older one without them.
+
+- `GET /playlists/one/:id`: one playlist for anyone who knows its id: `{ id, name, description, maker, updatedAt, projectCount, projects }`, the projects in order as `allRepos` lists them. Its owner also gets `notShownCount`. The id is 12 random bytes, so nobody can guess one.
+- `GET /playlists/by/:username`: the playlists of one maker that have a project to show, `cover` the name of the first. `GET /playlists/mine?repoName=`, with an account: every one of yours, each with `hasProject`, 1 when that project is in it.
+- `POST /playlists/make`, with an account. Body: `name`, `description`. `POST /playlists/report`. Body: `playlistId`, `description` (why).
+- For its owner, each with `playlistId`: `POST /playlists/change` (`name`, `description`), `/add` and `/remove` (`repoName`), `/move` (`repoName`, and `before`, another project, or nothing for the end), `/removeNotShown` and `/delete`. Each answers the playlist as it is now, and names projects, never numbers in the list, so two tabs can't mix it up. Someone else's playlist answers like one that is not there: 404 `no-playlist`.
+- A project that is hidden or taken off Planet keeps its place, but is not shown or named to anyone. It is back once it is shared again. A deleted one is gone.
+
 ## Limits
 
-What comes in is from strangers, so each thing has a limit:
+Everything that comes in has a limit:
 
-- **Calls an hour** from one caller: 60 new projects, 300 changes, 150 likes, 10 publishes, 5 reports, 20 changes of visibility, 40 new accounts, 150 sign-ins, 30 recovery codes, 30 changes of an account, 600 claims, 600 reads of whole saves or zips, 3000 of a project's versions, 1200 of its offers, and 6000 other reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
+- **Calls an hour** from one caller: 60 new projects, 300 changes, 150 likes, 10 publishes, 5 reports, 20 changes of visibility, 40 new accounts, 150 sign-ins, 30 recovery codes, 30 changes of an account, 600 claims, 600 reads of whole saves or zips, 3000 of a project's versions, 1200 of its offers, and 6000 other reads. For playlists: 60 new ones, 900 changes, 5 reports and 3000 reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
 - **Bytes a day** from one caller: 100 MB sent or copied (`middleware/daily-share.ts`), then 429.
 - **Big reads** (`lib/send-read.ts`): 40 at once from one caller and 100 in all, then 429; and answers not read yet of 10 MB for one caller and 120 MB in all, then 503 `busy`.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
@@ -98,13 +106,14 @@ What comes in is from strangers, so each thing has a limit:
 - **Disk**, in local mode (`lib/storage.ts`): 35 MB for one project, with at most 5 MB of offers in it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`). A new project that fails halfway is deleted again (`services/undo-new-repo.ts`), so it takes no space nobody can find. If GitHub can't delete it then, the log names the repo.
 - **Offers** (`services/offer-limits.ts`): 1 MB each, 30 open and 5 MB together on one project, and from one caller 10 a day and 2 MB to one project. More answers 429 until the owner closes some.
 - **Branches**: 80 in one project, in local mode, with those of the offers. **Reports**: 1000 kept. Then a new one takes the place of the oldest whose project is gone, or that the same caller sent again for the same project; with none of those it answers 507.
+- **Playlists**: 50 for one account, 100 projects in each (409), a name of 100 letters and a description of 500. One person has no two with the same name. **Reports about playlists**: one from each caller, 20 about one playlist and 1000 in all.
 - **Saves in work** (`middleware/save-gate.ts`): every route that reads, copies or writes a whole save counts its size until the work is done, 20 MB for one caller and 40 MB in all. None wait: more answer 503 `busy`, and a small save still finds a place between big ones.
 - **Copies with every version** (`/forkHistory`): 2 made at once, then 503 `busy`.
 - **git** (`lib/run-git.ts`): 8 at once, 20 seconds each, with none of the server's keys and none of the computer's git settings or hooks.
 
 ## Moderate
 
-In local mode, with `REPORTS_PORT=8791` in `.env`, `http://localhost:8791` shows the reports as a page (`reports-page/`), where a project can be hidden, shown again or deleted. It is a server of its own, beside the public one: it has no password, listens only on this computer, and refuses calls from other websites. A project hidden there is in the table `hidden_projects`, and its owner gets 403 `hidden-by-moderator` when they share it.
+In local mode, with `REPORTS_PORT=8791` in `.env`, `http://localhost:8791` shows the reports as a page (`reports-page/`), where a project can be hidden, shown again or deleted. It is a server of its own, beside the public one: it has no password, listens only on this computer, and refuses calls from other websites. A project hidden there is in the table `hidden_projects`, and its owner gets 403 `hidden-by-moderator` when they share it. The page shows reported playlists the same way. A playlist hidden there is seen only by its maker. Its reports are in the table `playlist_reports`, apart from those about projects, on the real GitHub too.
 
 The rest is done from the server's computer, in `server/`:
 
@@ -115,11 +124,13 @@ node --env-file-if-exists=.env moderate-planet.ts delete my-song
 node --env-file-if-exists=.env moderate-planet.ts clear-reports
 node --env-file-if-exists=.env moderate-planet.ts accounts
 node --env-file-if-exists=.env moderate-planet.ts delete-account ana
+node --env-file-if-exists=.env moderate-planet.ts playlist-reports
+node --env-file-if-exists=.env moderate-planet.ts delete-playlist 3xAmPl3-1d_oFoNe
 ```
 
 `reports` lists what people reported, `projects` the 100 newest projects, hidden ones too. `delete` removes a project with all its versions, for good; remixes others made of it stay, each under its own name. A **hidden** project opens only for its owner (`middleware/refuse-hidden.ts`): every other read, a copy too, answers 404 `not-shared`. A project its owner hid can be shown again by them; one hidden on the reports page can't. On the real GitHub each repo is public, so there a hidden project can still be found on GitHub itself.
 
-`accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can.
+`accounts` lists the 100 newest accounts, each with how many projects it has. `delete-account` deletes one for good, with all its projects, like its owner can. `playlist-reports` lists the reported and hidden playlists, each with its id, and `delete-playlist` deletes one. The projects in it stay.
 
 On the real GitHub, `reports` and `clear-reports` don't work: there each report is an issue in `MODERATION_REPO`. The others do, and deleting takes the repo off GitHub too, but only one in Planet's lists. Delete a project here and not on GitHub, or it stays in the lists.
 

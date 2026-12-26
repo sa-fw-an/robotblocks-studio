@@ -17,7 +17,7 @@ test('the chosen language wins over English', () => {
   expect(findText('sea.swim.label')).toBe('nadar');
 });
 
-test('"Translation missing some keys": those words show in English', () => {
+test('words a translation leaves out show in English', () => {
   const findText = makeFindText({ sea: { swim: { label: 'nadar' } } }, ENGLISH);
 
   expect(findText('sea.title')).toBe('Sea');

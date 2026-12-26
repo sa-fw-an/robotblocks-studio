@@ -76,6 +76,17 @@
   color: var(--ui-muted);
 }
 
+/* The stand-in is flat blocks on a pale shade of the first one's color. */
+.planet-stand-in {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.planet-stand-in-back {
+  opacity: 0.28;
+}
+
 .planet-card-body {
   display: grid;
   gap: 0.125rem;
@@ -271,6 +282,7 @@
 .planet-facts {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 0.25rem 1rem;
   margin: 0;
   color: var(--ui-muted);

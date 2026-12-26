@@ -8,7 +8,7 @@ const base = await startTestBase(catalog.map((entry) => entry.info.name));
 const blocks = base.kernel.apiFor('code').blocks;
 const shapes = codeShapesOf(blocks);
 
-// The methods the Code tool wrote before its shapes came from the blocks. Saved code still uses them.
+// Saved code uses these method names, so they never change.
 const RELEASED_METHODS: Record<string, string> = {
   'logic.start': 'start',
   'logic.action': 'action',

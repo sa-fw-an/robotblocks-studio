@@ -29,8 +29,13 @@ const FLOWER_TINTS = FLOWER.tints.map((color) => new THREE.Color(color));
 
 /** How thick the grass is at a spot, 0 to 1. */
 function grassDensity(spot: Spot): number {
-  const nearest = Math.min(...FOCUS.map((focus) => Math.hypot(spot.x - focus.x, spot.z - focus.z)));
-  return 0.12 + 0.88 * Math.exp(-(nearest * nearest) / (2 * 20 * 20));
+  // Squared distances are enough here, and quick: this runs 750,000 times.
+  let nearestSquared = Infinity;
+  for (const focus of FOCUS) {
+    const squared = (spot.x - focus.x) ** 2 + (spot.z - focus.z) ** 2;
+    nearestSquared = Math.min(nearestSquared, squared);
+  }
+  return 0.12 + 0.88 * Math.exp(-nearestSquared / (2 * 20 * 20));
 }
 
 const isBare = (spot: Spot): boolean => isInLake(spot) || isKeptClear(spot);

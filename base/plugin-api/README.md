@@ -42,6 +42,6 @@ It imports nothing from the other layers.
 
 - Every public export has one short doc line saying what it is for.
 - Add, don't change: renaming or removing a field breaks plugins.
-- A breaking change raises `PLUGIN_API_VERSION`. Ask the owner first.
+- A breaking change raises `PLUGIN_API_VERSION`. Open an issue first.
 
 How to use it: [add-a-plugin.md](../../handbook/add-a-plugin.md), [add-a-block.md](../../handbook/add-a-block.md).

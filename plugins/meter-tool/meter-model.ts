@@ -6,7 +6,7 @@ export type ToolMeter = { beats: number; beatValue: Fraction; strongBeats: numbe
 
 // The limit on the beats box; the beat value can be any note value, as `set-meter` allows.
 export const MOST_BEATS = 16;
-// More in a part of the beat value is a slip of the finger, and too long for the meter sign.
+// A bigger number in the beat value is too long for the meter sign.
 const MOST_IN_A_PART = 10_000;
 const DEFAULT_BEATS = 4;
 const QUARTER_NOTE: Fraction = { top: 1, bottom: 4 };

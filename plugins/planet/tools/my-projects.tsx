@@ -7,7 +7,8 @@ import type { MyProject } from '../planet-memory';
 import { EmptyState } from './empty-state';
 import type { Dialog } from './planet-dialogs';
 import { BackToList, usePhoneScreens } from './phone-screens';
-import { NoBlocks, ProjectBlocks } from './project-blocks';
+import { ProjectBlocks } from './project-blocks';
+import { StandInPicture } from './stand-in-picture';
 import { ProjectPicture } from './project-picture';
 import { TimeTravel } from './time-travel';
 import { useProjectPicture } from './use-picture';
@@ -50,7 +51,7 @@ function MineCard({ planet, mine, isPicked, pick }: CardProps): ReactNode {
           alt={find('card.pictureAlt').replace('{title}', () => mine.title)}
         >
           {isWaiting(mine) ? (
-            <NoBlocks />
+            <StandInPicture id={mine.repoName} />
           ) : (
             <ProjectBlocks parts={planet.parts} repoName={mine.repoName} />
           )}

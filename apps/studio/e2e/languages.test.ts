@@ -160,12 +160,12 @@ test(`"${DONE_WHEN}": the stage starts in the top left corner, grows from its gr
 // A words file is built as assets/text/<language>-<8-letter hash>.js.
 const WORDS_FILE = /\/assets\/text\/(.+)-[\w-]{8}\.js$/;
 
-// The language of every words file the page fetches, as it fetches them.
-function watchWordsFiles(page: Page): Set<string> {
-  const languages = new Set<string>();
+// The language of every words file the page fetches, in order.
+function watchWordsFiles(page: Page): string[] {
+  const languages: string[] = [];
   page.on('request', (request) => {
     const language = WORDS_FILE.exec(request.url())?.[1];
-    if (language !== undefined) languages.add(language);
+    if (language !== undefined) languages.push(language);
   });
   return languages;
 }
@@ -175,12 +175,14 @@ test('the app starts with only the words in use, and fetches a new language when
 }) => {
   const fetched = watchWordsFiles(page);
   await openApp(page);
-  expect([...fetched]).toEqual(['en']);
+  // One file for all the plugins: one each would be 60 requests before a slow line shows the app.
+  expect(fetched).toEqual(['en']);
 
   await chooseLanguage(page, 'de');
 
   await expect(page.getByRole('button', { name: 'Spielen' })).toBeVisible();
-  expect([...fetched]).toEqual(['en', 'de']);
+  // The window's own words and the plugins' words.
+  expect(fetched).toEqual(['en', 'de', 'de']);
 });
 
 test('a language chosen on the first visit still shows after an offline reload', async ({

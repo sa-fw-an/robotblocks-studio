@@ -970,7 +970,7 @@
   },
   "current-interval": {
     "label": "aktuelles Intervall",
-    "help": "Das Intervall zwischen den ersten beiden Tonhöhen der letzten Note, wie P5 (reine Quinte) oder m3 (kleine Terz). ↓ heißt, dass die zweite tiefer ist."
+    "help": "Das Intervall zwischen den ersten beiden Tonhöhen der letzten Note, wie reine Quinte oder kleine Terz."
   },
   "measure-semitones": {
     "label": "Halbtöne zwischen",

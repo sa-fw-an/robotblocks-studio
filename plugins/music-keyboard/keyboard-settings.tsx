@@ -28,7 +28,12 @@ type ToggleProps = { words: string; icon: 'metronome' | 'plus'; isOn: boolean; t
 // A button that stays pressed while its part is on, like the metronome.
 function ToggleButton({ words, icon, isOn, toggle }: ToggleProps): ReactNode {
   return (
-    <button type="button" className="music-keyboard-toggle" aria-pressed={isOn} onClick={toggle}>
+    <button
+      type="button"
+      className="rbs-tool-toggle music-keyboard-toggle"
+      aria-pressed={isOn}
+      onClick={toggle}
+    >
       <Icon name={icon} />
       {words}
     </button>

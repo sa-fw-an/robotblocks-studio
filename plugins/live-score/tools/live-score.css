@@ -75,6 +75,14 @@
   inset: 0;
 }
 
+/* The browser skips drawing a staff that is scrolled far out of view, so a tall score keeps up with the music.
+   A mark that reaches a little past its staff still shows. */
+.live-score-staff,
+.live-score-path-strip {
+  content-visibility: auto;
+  overflow-clip-margin: 2.5rem;
+}
+
 /* The thread's name sits over the clef, at the top of its first staff. */
 .live-score-thread {
   position: relative;

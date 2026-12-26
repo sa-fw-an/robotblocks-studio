@@ -1,0 +1,9 @@
+{
+  "play": "waqachiy",
+  "stop": "Sayachiy",
+  "turtle": "tortuga {number}",
+  "mute": "Amukt'ayaña",
+  "muteOf": "Amukt'ayaña: {name}",
+  "solo": "Sapaki",
+  "soloOf": "Sapaki: {name}"
+}

@@ -21,7 +21,7 @@ function makeLoading() {
   return { ready, finish };
 }
 
-test('"the whole run pauses (the offset stops moving) while it loads, then carries on"', async () => {
+test('the whole run pauses (the offset stops moving) while it loads, then carries on', async () => {
   const { engine, clock, messages } = makeLiveEngine(makeRunParts(sayWaitSay));
   await engine.play(1);
   clock.advance(0);

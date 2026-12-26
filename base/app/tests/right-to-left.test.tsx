@@ -28,7 +28,7 @@ function makeProject() {
   );
 }
 
-test('"Right-to-left layout renders correctly": a dropped block is placed from the right edge of the workspace', async () => {
+test('in a right-to-left layout, a dropped block is placed from the right edge of the workspace', async () => {
   const mounted = await mountEditor(makeProject());
 
   // The workspace is 800 px wide, so 700 px across the page is 100 px from its right edge.

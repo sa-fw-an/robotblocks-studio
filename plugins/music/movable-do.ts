@@ -17,7 +17,7 @@ const TONIC_SYLLABLE: Record<string, number> = {
   geez: 5,
   locrian: 6,
 };
-// A do from F♯ to B is set an octave down, "since going down is closer than going up".
+// A do from F♯ to B is set an octave down, since going down is closer than going up.
 const HIGHEST_DO_IN_OCTAVE = 5;
 const NOTES_IN_SOLFEGE = 7;
 

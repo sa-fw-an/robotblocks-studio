@@ -41,7 +41,7 @@ test('a change here that still waits to be saved is not thrown away', async () =
   expect(first.program.read().blocks.b2).toBeDefined();
 });
 
-test('an edit saved only after I went to the other window shows there too, so my next edit keeps it', async () => {
+test('an edit saved after the user goes to the other window shows there too, so the next edit keeps it', async () => {
   const first = await startStorage(undefined, undefined, 'side-by-side');
   await first.storage.openLastProject();
   const second = await startStorage(first.database, undefined, 'side-by-side');

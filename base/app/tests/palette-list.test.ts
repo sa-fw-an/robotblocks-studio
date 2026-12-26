@@ -29,7 +29,7 @@ test('a palette shows its words, colour name and blocks in the order the plugin 
   });
 });
 
-test('"Empty palettes": a palette with no blocks isn\'t shown', async () => {
+test("a palette with no blocks isn't shown", async () => {
   const kernel = await startSea();
 
   const names = listPalettes(kernel, findText, SHOW_ALL).flatMap((group) => group.palettes);

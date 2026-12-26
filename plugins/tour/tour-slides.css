@@ -123,12 +123,14 @@
   text-align: center;
 }
 
+/* Always one row: on a narrow phone the dots stand closer together. */
 .tour-dots {
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-wrap: wrap;
+  grid-auto-columns: minmax(4px, 8px);
+  grid-auto-flow: column;
   justify-content: center;
-  gap: 4px;
+  justify-items: center;
 }
 
 .tour-dot {

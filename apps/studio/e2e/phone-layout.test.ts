@@ -56,7 +56,7 @@ async function buildProgram(page: Page): Promise<void> {
   await expect(forwardBlock(page)).toHaveAttribute('aria-level', '2');
 }
 
-// "Pickers open as bottom sheets".
+// On a phone a picker opens as a sheet at the bottom.
 async function editStepsInSheet(page: Page): Promise<void> {
   await tap(page, workspace(page).getByRole('button', { name: 'steps: 100' }));
   const sheet = page.getByRole('dialog');

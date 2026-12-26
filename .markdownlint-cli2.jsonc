@@ -5,7 +5,7 @@
   "config": {
     // Docs put one sentence or one table row on a line, so lines can be long.
     "MD013": false,
-    // Each roadmap step repeats the same small headings (Tasks, Demo, Done when).
+    // Different sections of a page may use the same small headings.
     "MD024": { "siblings_only": true },
     // Docs use a bold word as a label inside a section, not as a heading.
     "MD036": false,

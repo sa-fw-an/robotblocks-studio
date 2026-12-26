@@ -79,7 +79,7 @@ async function makeLiveSound() {
   return live;
 }
 
-test('"WAV export sounds the same as live play (same bookings)": offline, the bookings start the same voices as live play', async () => {
+test('offline, the bookings start the same voices as live play', async () => {
   const live = await makeLiveSound();
   live.sound.play(SINE_NOTE);
   live.sound.play(NOTE);

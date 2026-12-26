@@ -970,7 +970,7 @@
   },
   "current-interval": {
     "label": "intervalle actuel",
-    "help": "L'intervalle entre les deux premières hauteurs de la dernière note, comme P5 (quinte juste) ou m3 (tierce mineure). ↓ veut dire que la seconde est plus basse."
+    "help": "L'intervalle entre les deux premières hauteurs de la dernière note, comme quinte juste ou tierce mineure."
   },
   "measure-semitones": {
     "label": "demi-tons entre",

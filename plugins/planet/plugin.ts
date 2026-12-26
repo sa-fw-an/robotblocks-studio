@@ -7,9 +7,9 @@ export default {
   title: 'planet.title',
   description: 'planet.description',
   icon: 'globe',
-  needs: ['server-check'],
+  needs: ['server-check', 'qr-code'],
   optionalNeeds: ['stage', 'save-points'],
   serverFeature: 'planet',
-  linkNames: ['id', 'repo'],
+  linkNames: ['id', 'repo', 'playlist'],
   group: 'tools',
 } satisfies PluginInfo;

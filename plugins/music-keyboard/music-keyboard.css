@@ -52,17 +52,10 @@
   width: var(--rbs-touch);
 }
 
-/* A part that is on, like the metronome, shows a soft accent fill, so Play stays the strong one. */
 .rbs-tool-body .music-keyboard-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-}
-
-.rbs-tool-body .music-keyboard-toggle[aria-pressed='true'] {
-  color: var(--ui-text);
-  background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-panel));
-  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
 }
 
 /* Adding a key: its fields in a soft box under the settings. */

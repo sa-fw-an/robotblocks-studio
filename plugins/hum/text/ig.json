@@ -1,0 +1,21 @@
+{
+  "stop": "Kwụsị",
+  "play": "Gwuo egwu",
+  "makeBlocks": "Mee ngọngọ",
+  "updateBlocks": "Melite ngọngọ",
+  "more": "Edinam ndị ọzọ",
+  "octaveUp": "Octave elu",
+  "octaveDown": "Octave ala",
+  "clear": "Kpochapụ",
+  "tempo": "Nwa oge (iti kwa nkeji)",
+  "rest": "zuru ike",
+  "split": "Kewaa",
+  "delete": "Hichapụ",
+  "steps": {
+    "makeNotes": "Mee ngọngọ ndetu"
+  },
+  "status": {
+    "made": "Emeela ngọngọ ndetu. Wepu na-eweghachi ha.",
+    "updated": "Emelitela ngọngọ ndetu. Wepu na-eweghachi ya."
+  }
+}

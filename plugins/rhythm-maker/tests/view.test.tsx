@@ -82,7 +82,7 @@ test('the rulers are remembered: closing the window and opening it again brings 
   expect(pieceNames()).toEqual(['snare, piece 1, 1/2', 'snare, piece 2, 1/2']);
 });
 
-test('rulers kept by v0.8.9, in its one tool-wide setting, come back for their tool block', async () => {
+test('rulers an older project keeps in one tool-wide setting come back for their tool block', async () => {
   const halves = [
     { value: '1/2', isRest: false },
     { value: '1/2', isRest: false },

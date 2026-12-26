@@ -1,4 +1,4 @@
-import type { ExportCtx, Fraction, Project } from '@rbs/plugin-api';
+import type { ExportCtx, Fraction, Project, SentMessage } from '@rbs/plugin-api';
 
 /** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
 export type ScorePitch = { step: string; alter: number; octave: number };
@@ -148,6 +148,26 @@ export type HeardNote = {
 /** One thread's music as the Live score writes it: its pitches, its drum kit and its percussion line, each a part when it played any, and the tempo it starts at. */
 export type HeardScore = { pitch?: ScorePart; kit?: ScorePart; line?: ScorePart; tempo: number };
 
+/** One note a thread played, as singers follow it: when it sounds, in seconds of run time, and the words typed in it. */
+export type SungNote = {
+  // Counted from 1, in the order the threads started.
+  thread: number;
+  // The top block of its thread's stack, and the name of its Start block; each empty when not known.
+  stack: string;
+  name: string;
+  block: string;
+  at: number;
+  seconds: number;
+  // No pitch sounds: a rest, or only drums.
+  isRest: boolean;
+  // It starts on a bar line.
+  isBarStart: boolean;
+  // Its syllable in each verse that has one.
+  lyrics: ScoreLyric[];
+  // How many print blocks with typed words it has, also those whose words are `...`.
+  verseCount: number;
+};
+
 /** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score. */
 export type ScoreService = {
   /** Renders the project for an exporter, cutting a `forever` at 10 minutes, and turns its `music.notePlayed` messages into a score. Each part starts at the project's starting music, as Play does. With pitches between two keys it warns once that the file lists them. Undefined, after a warning that there is nothing to save, when no note played. */
@@ -158,6 +178,10 @@ export type ScoreService = {
   writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore;
   /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */
   pickupOf(project: Project, stack: string): Fraction | undefined;
+  /** Whether any note of the project has words, without playing it. */
+  hasLyrics(project: Project): boolean;
+  /** Reads the messages of one run, live or rendered, in the order they were sent, and gives each `music.notePlayed` as a sung note, by the same rule for words as `read`. A muted stack's notes keep their words, so people can sing them. `readProject` gives the project that is playing. */
+  readSungNotes(readProject: () => Project): (message: SentMessage) => SungNote | undefined;
   /** How a drum is written, by its instrument's full name, like `drums.snare`: the same place, head and staff the exporters use. */
   placeDrum(instrument: string): ScoreDrum;
   /** The key signature of a key by music's names, like `Bb` and `major`, for the MIDI exporter. */
