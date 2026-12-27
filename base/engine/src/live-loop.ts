@@ -76,7 +76,10 @@ function beginNextPass(live: LiveRun, seed: number, nextPart: HeardPart): void {
   moveToNextPass(live.visuals, part.endAt, nextPart.startAt);
   live.offset += part.endAt - nextPart.startAt;
   live.part = nextPart;
+  const { runEdits } = state;
   startPlayRun(state, seed, { isHeadless: false, isNextPass: true });
+  // The edits of every pass count together, or a loop would never reach the limit.
+  state.runEdits = runEdits;
   beginCatchUp(live);
 }
 

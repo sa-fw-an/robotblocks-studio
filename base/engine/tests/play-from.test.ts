@@ -1,3 +1,4 @@
+import { defineBlock, definePlugin } from '@rbs/plugin-api';
 import type { BlockId, Project } from '@rbs/plugin-api';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { createEngine, createTestClock, LOOK_AHEAD_SECONDS } from '../src/index';
@@ -442,6 +443,39 @@ test('a block that fails inside the part ends its pass there, and the loop goes 
     expect.closeTo(0.3, 9),
     expect.closeTo(0.5, 9),
   ]);
+});
+
+test('the edits of every pass count together, so a loop that edits comes to its limit', async () => {
+  const editor = definePlugin({
+    blocks: [
+      defineBlock({
+        name: 'edit',
+        palette: 'test',
+        shape: 'command',
+        run(ctx) {
+          ctx.program.apply({ label: 'edit', source: 'user', changes: [], focus: [] });
+        },
+      }),
+    ],
+  });
+  const project = makeProject(
+    {
+      s: { name: 'test.start', inside: { do: 'r' } },
+      r: { name: 'test.repeat', slots: { times: 1 }, inside: { do: 'm' } },
+      m: { name: 'test.repeat', slots: { times: 2000 }, inside: { do: 'e' }, next: 'w' },
+      w: { name: 'test.wait', slots: { seconds: 0.1 } },
+      e: { name: 'editor.edit' },
+    },
+    ['s'],
+  );
+  const { playFrom, messages, tickFor } = startSong(project, [
+    { name: 'editor', contents: editor },
+  ]);
+  expect(await playFrom('r', true)).toBe('playing');
+  await tickFor(0.6);
+
+  const failed = messages.filter(({ name }) => name === 'run.blockFailed');
+  expect(failed[0]?.data).toMatchObject({ block: 'e', code: 'tooManyEdits' });
 });
 
 test('Play pressed while the block is still being found wins', async () => {
