@@ -33,11 +33,12 @@ function useWidth(scroller: RefObject<HTMLElement | null>): number {
   return width;
 }
 
-/** The timeline's zoom, kept while the tool is open. A press of + or − keeps the middle of the view where it is. */
+/** The timeline's zoom, kept while the tool is open. A press of + or − keeps the chosen box where it is, or the middle of the view without one. */
 export function useZoom(
   scroller: RefObject<HTMLElement | null>,
   end: number,
   spans: readonly (readonly Span[])[],
+  chosen: Span | undefined,
 ): Zoom {
   const width = useWidth(scroller);
   const [picked, setPicked] = useState<number>();
@@ -50,10 +51,12 @@ export function useZoom(
     const element = scroller.current;
     const from = lastZoom.current;
     lastZoom.current = pixelsPerSecond;
-    if (element === null || from === pixelsPerSecond || element.scrollLeft === 0) return;
-    const half = element.clientWidth / 2;
-    element.scrollLeft = ((element.scrollLeft + half) / from) * pixelsPerSecond - half;
-  }, [scroller, pixelsPerSecond]);
+    if (element === null || from === pixelsPerSecond) return;
+    const { scrollLeft, clientWidth } = element;
+    const middle = scrollLeft === 0 ? 0 : (scrollLeft + clientWidth / 2) / from;
+    const kept = chosen === undefined ? middle : chosen.at + chosen.seconds / 2;
+    element.scrollLeft = scrollLeft + kept * (pixelsPerSecond - from);
+  }, [scroller, pixelsPerSecond, chosen]);
   return {
     pixelsPerSecond,
     canZoomIn: pixelsPerSecond < WIDEST_SECOND,

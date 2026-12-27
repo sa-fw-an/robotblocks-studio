@@ -3,6 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { openExample } from './open-project-page';
 import { showTool } from './tool-page';
+import { workspaceBlocks } from './workspace-page';
 
 // Its Start plays part 1 twice, part 2, then part 1.
 async function openTimeline(page: Page): Promise<Locator> {
@@ -79,4 +80,23 @@ test('a part loops from the timeline, with the playhead inside it', async ({ pag
   await expect
     .poll(async () => (await tool.locator('.song-timeline-playhead').boundingBox())?.x ?? 0)
     .toBeGreaterThan(place?.x ?? Infinity);
+});
+
+test('Show its blocks brings them out from behind the tool', async ({ page }) => {
+  await openApp(page);
+  await pickPreset(page, 'Music');
+  const tool = await showTool(page, 'Song timeline');
+  await tool.getByRole('button', { name: 'Start a song' }).click();
+
+  await tool.getByRole('button', { name: 'Show its blocks' }).click();
+
+  const name = workspaceBlocks(page).filter({ hasText: 'action' }).first();
+  await expect
+    .poll(async () => {
+      const block = await name.boundingBox();
+      const window = await tool.boundingBox();
+      if (block === null || window === null) return false;
+      return block.y > window.y + window.height || block.x > window.x + window.width;
+    })
+    .toBe(true);
 });

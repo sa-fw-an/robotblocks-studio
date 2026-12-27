@@ -99,9 +99,13 @@ export function removeChosen(timeline: Timeline, id: BlockId): void {
   });
 }
 
+/** The first "part 1", "part 2" that no action is called. */
 function freePartName({ api }: Timeline): string {
   const actions = api.services.get<LogicActionsService>('logic.actions');
-  return actions.freeName(api.text.find('partWord'));
+  let number = 1;
+  const nameNow = () => wordsOf(api, 'newPartName', { number: String(number) });
+  while (actions.freeName(nameNow()) !== nameNow()) number += 1;
+  return nameNow();
 }
 
 /** Moves a box's blocks into a new part, or says why the song wouldn't sound the same. */
@@ -118,6 +122,7 @@ export function makePartOf(timeline: Timeline, id: BlockId): void {
       return undefined;
     }
     const name = freePartName(timeline);
+    timeline.focusNext.current = true;
     tell({ words: wordsOf(api, 'done.madePart', { name }) });
     return makePart(project, row, box, name);
   });
@@ -140,6 +145,7 @@ export function addPartToSong(timeline: Timeline, chosenName?: string): void {
 /** Makes a first Start block with a first part in it. */
 export function startFirstSong(timeline: Timeline): void {
   const name = freePartName(timeline);
+  timeline.focusNext.current = true;
   timeline.edit((project) => startSong(project, name));
 }
 

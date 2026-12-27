@@ -1,5 +1,5 @@
 import type { BlockId } from '@rbs/plugin-api';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import type { KeyboardEvent, RefObject } from 'react';
 import type { Span } from '../layout';
 import { findBox } from '../read-rows';
@@ -47,21 +47,23 @@ const REMOVING_KEYS = ['Delete', 'Backspace'];
 
 function actOnKey(timeline: Timeline, chosen: BlockId, { key, shiftKey }: KeyboardEvent): void {
   const step = STEPS[key];
-  if (REMOVING_KEYS.includes(key)) removeChosen(timeline, chosen);
-  else if (!shiftKey) chooseByKey(timeline, chosen, key);
+  if (REMOVING_KEYS.includes(key)) {
+    // An empty row is chosen by its Start, and there is no box in it to remove.
+    if (findBox(timeline.rows, chosen) !== undefined) removeChosen(timeline, chosen);
+  } else if (!shiftKey) chooseByKey(timeline, chosen, key);
   else if (step !== undefined) moveByOne(timeline, chosen, step);
 }
 
 /** The timeline's keys: arrows choose a box, Shift with Left or Right moves it, Delete removes it. The focus goes with the chosen box. */
 export function useGridKeys(timeline: Timeline, grid: RefObject<HTMLElement | null>) {
-  const { chosen } = timeline;
-  const focusNext = useRef(false);
+  const { chosen, focusNext } = timeline;
   useEffect(() => {
     if (!focusNext.current) return;
-    focusNext.current = false;
     const cell = grid.current?.querySelector<HTMLElement>('[role="gridcell"][tabindex="0"]');
-    cell?.focus();
-    cell?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (cell === null || cell === undefined) return;
+    focusNext.current = false;
+    cell.focus();
+    cell.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
   const focusChosen = () => {
     focusNext.current = true;

@@ -10,7 +10,7 @@
   "startNumber": "Inicio {number}",
   "emptyRow": "Aquí no hay nada todavía",
   "otherBlocks": "Otros bloques",
-  "partWord": "parte",
+  "newPartName": "parte {number}",
   "once": "una vez",
   "times": "{count} veces",
   "oneBar": "compás {first}",
@@ -39,11 +39,12 @@
     "remove": "Quitar"
   },
   "rename": {
-    "title": "Cambiar el nombre de {name}",
+    "title": "Cambiar el nombre de «{name}»",
     "name": "Nombre nuevo",
     "confirm": "Cambiar nombre",
     "cancel": "Cancelar",
-    "refused": "Otra parte tiene este nombre, o está vacío. Prueba con otro."
+    "empty": "Escribe primero un nombre.",
+    "taken": "Otra parte tiene este nombre. Prueba con otro."
   },
   "zoom": {
     "label": "Zoom",
@@ -64,24 +65,25 @@
   "status": {
     "choose": "Elige una caja para cambiarla.",
     "move": "Arrastra la caja para moverla. Con el teclado, mantén Mayús y pulsa la flecha izquierda o derecha.",
-    "failed": "Un bloque se paró con un error, así que algunas cajas pueden no durar lo que deberían."
+    "failed": "Un bloque se paró con un error, así que algunas cajas pueden no durar lo que deberían.",
+    "drag": "Arrastra la caja para moverla."
   },
   "done": {
-    "movedBefore": "{name} suena ahora antes de {next}.",
-    "movedToEnd": "{name} suena ahora al final.",
-    "movedBeforePastSetting": "{name} suena ahora antes de {next}. Pasó un bloque que cambia el sonido, así que puede sonar distinto.",
-    "movedToEndPastSetting": "{name} suena ahora al final. Pasó un bloque que cambia el sonido, así que puede sonar distinto.",
-    "isFirst": "{name} ya está al principio.",
-    "isLast": "{name} ya está al final.",
-    "staysLast": "Nada puede sonar después de {name}, así que se queda al final.",
-    "repeated": "{name} suena ahora {count} veces.",
-    "playsOnce": "{name} suena ahora una vez.",
-    "copied": "{name} se copió, justo después.",
-    "removed": "{name} ya no está en la canción. Su bloque de acción sigue en el proyecto.",
+    "movedBefore": "«{name}» suena ahora antes de «{next}».",
+    "movedToEnd": "«{name}» suena ahora al final.",
+    "movedBeforePastSetting": "«{name}» suena ahora antes de «{next}». Pasó un bloque que cambia el sonido, así que puede sonar distinto.",
+    "movedToEndPastSetting": "«{name}» suena ahora al final. Pasó un bloque que cambia el sonido, así que puede sonar distinto.",
+    "isFirst": "«{name}» ya está al principio.",
+    "isLast": "«{name}» ya está al final.",
+    "staysLast": "Nada puede sonar después de «{name}», así que se queda al final.",
+    "repeated": "«{name}» suena ahora {count} veces.",
+    "playsOnce": "«{name}» suena ahora una vez.",
+    "copied": "«{name}» se copió, justo después.",
+    "removed": "«{name}» ya no está en la canción. Su bloque de acción sigue en el proyecto.",
     "removedBlocks": "Los bloques ya no están en la canción.",
-    "madePart": "Estos bloques son ahora {name}.",
-    "added": "{name} está en la canción.",
-    "renamed": "{name} se llama ahora {newName}."
+    "madePart": "Estos bloques son ahora «{name}».",
+    "added": "«{name}» está en la canción.",
+    "renamed": "«{name}» se llama ahora «{newName}»."
   },
   "cannot": {
     "playing": "Primero pulsa Parar. Los bloques que suenan ahora no se pueden pasar a una parte.",

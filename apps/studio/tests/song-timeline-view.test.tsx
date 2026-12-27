@@ -39,7 +39,7 @@ test('dragging a box to another place moves its block, and undo puts it back', a
   letGo();
 
   expect(playedParts()).toEqual(['chorus', 'intro', 'verse']);
-  expect(statusWords()).toBe('chorus now plays before intro.');
+  expect(statusWords()).toBe('“chorus” now plays before “intro”.');
   pressButton('Undo');
   expect(playedParts()).toEqual(['intro', 'verse', 'chorus']);
 });
@@ -161,7 +161,7 @@ test('Shift with an arrow at the end of the row moves nothing and says why', asy
   fireEvent.keyDown(boxCalled(/chorus/), { key: 'ArrowRight', shiftKey: true });
 
   expect(playedParts()).toEqual(['intro', 'verse', 'chorus']);
-  expect(statusWords()).toBe('chorus is already the last.');
+  expect(statusWords()).toBe('“chorus” is already the last.');
 });
 
 test('playing a part more times puts it in a repeat, and once again takes the repeat away', async () => {
@@ -248,7 +248,7 @@ test('a new part has a note in it and goes after the chosen box', async () => {
   pressButton('Add');
   await settle();
 
-  expect(playedParts()).toEqual(['intro', 'part', 'verse', 'chorus']);
+  expect(playedParts()).toEqual(['intro', 'part 1', 'verse', 'chorus']);
   const names = Object.values(base.program.read().blocks).map(({ name }) => name);
   expect(names.filter((name) => name === 'music.note')).toHaveLength(4);
 });
@@ -269,7 +269,7 @@ test('without a Start, one button makes one that plays a first part', async () =
   pressButton('Start a song');
   await settle();
 
-  expect(boxNames()).toEqual(['part, bar 1']);
+  expect(boxNames()).toEqual(['part 1, bar 1']);
 });
 
 test('a Start without blocks gets a first part from one button', async () => {
@@ -278,7 +278,7 @@ test('a Start without blocks gets a first part from one button', async () => {
   pressButton('Add a first part');
   await settle();
 
-  expect(boxNames()).toEqual(['part, bar 1']);
+  expect(boxNames()).toEqual(['part 1, bar 1']);
 });
 
 test('one pile of notes becomes a part from one button', async () => {
@@ -294,8 +294,8 @@ test('one pile of notes becomes a part from one button', async () => {
   pressButton('Make this a part');
   await settle();
 
-  expect(playedParts()).toEqual(['part']);
-  expect(boxNames()).toEqual(['part, bars 1 to 2']);
+  expect(playedParts()).toEqual(['part 1']);
+  expect(boxNames()).toEqual(['part 1, bars 1 to 2']);
   expect(base.program.read().stacks).toHaveLength(2);
 });
 
@@ -355,4 +355,77 @@ test('on a phone the tool closes to show the blocks it covers', async () => {
 
   expect(shown).toEqual(['a2']);
   expect(close).toHaveBeenCalledOnce();
+});
+
+test('an undo from outside the tool ends its status line, and the part stays chosen as wide as it lasts', async () => {
+  const { base } = await showTimeline(threeParts());
+  fireEvent.click(boxCalled(/verse/));
+  pressButton('Play one time more');
+  await settle();
+  expect(statusWords()).toBe('“verse” now plays 2 times.');
+
+  act(() => {
+    base.program.undo();
+  });
+  // Before the song is read again.
+  await settle(50);
+
+  expect(statusWords()).not.toContain('2 times');
+  expect(boxCalled('verse, bar 2').getAttribute('aria-selected')).toBe('true');
+});
+
+test('the keyboard focus is never lost as the tool changes under it', async () => {
+  const { base } = await showTimeline({ s1: { name: 'logic.start' } });
+  const focusOn = (name: string) => {
+    screen.getByRole('button', { name }).focus();
+  };
+
+  focusOn('Add a first part');
+  pressButton('Add a first part');
+  await settle();
+  expect(document.activeElement).toBe(boxCalled('part 1, bar 1'));
+
+  focusOn('Play one time more');
+  pressButton('Play one time more');
+  focusOn('Play one time less');
+  pressButton('Play one time less');
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Play one time more' }));
+
+  boxCalled(/part 1/).focus();
+  fireEvent.keyDown(boxCalled(/part 1/), { key: 'Delete' });
+  await settle();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Add a first part' }));
+  expect(base.program.read().blocks.s1?.inside).toBeUndefined();
+});
+
+test('Delete on a row without boxes does nothing and says nothing wrong', async () => {
+  await showTimeline({ ...threeParts(), s2: { name: 'logic.start' } });
+  const empty = boxCalled('Nothing here yet');
+  fireEvent.click(empty);
+  const before = statusWords();
+
+  fireEvent.keyDown(empty, { key: 'Delete' });
+
+  expect(statusWords()).toBe(before);
+});
+
+test('a part the tool adds has no input, as a do block from the palette', async () => {
+  const { base } = await showTimeline(threeParts());
+
+  pressButton('Add');
+
+  const added = Object.values(base.program.read().blocks).find(
+    ({ name, slots }) => name === 'logic.do' && slots?.name === 'part 1',
+  );
+  expect(added?.slots?.inputs).toEqual([]);
+});
+
+test('Undo is off while there is nothing to take back', async () => {
+  await showTimeline(threeParts());
+  const undo = screen.getByRole<HTMLButtonElement>('button', { name: 'Undo' });
+  expect(undo.disabled).toBe(true);
+
+  pressButton('Add');
+
+  expect(undo.disabled).toBe(false);
 });

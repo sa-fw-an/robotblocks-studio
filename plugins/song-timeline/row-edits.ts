@@ -15,6 +15,11 @@ import { ACTION_BLOCK, DO_BLOCK, listWhole, REPEAT_BLOCK, START_BLOCK } from './
 /** An edit step, and the first block of the box to choose after it. */
 export type RowEdit = { step: EditStep; chosen: BlockId | undefined };
 
+// Without its own list, a `do` block shows an input nobody asked for.
+function doBlock(name: string) {
+  return { name: DO_BLOCK, slots: { name, inputs: [] } };
+}
+
 type NewBlocks = Record<BlockId, ProjectBlock>;
 
 const ID_START = 'st';
@@ -188,7 +193,7 @@ export function addPart(
 ): RowEdit {
   const id = makeIdMaker(project, ID_START)();
   const chain = insertAt(row.chain, indexOfGap(row, gap), [id]);
-  const added = { [id]: { name: DO_BLOCK, slots: { name } } };
+  const added = { [id]: doBlock(name) };
   const action = newActionBlock(name, [FIRST_NOTE]);
   const stacks = { label: '', idStart: ID_START, stacks: [[action]] };
   const actionChanges = isNew ? newStacksStep(project, stacks).changes : [];
@@ -199,11 +204,14 @@ export function addPart(
 export function startSong(project: Project, name: string): RowEdit {
   const start: NewBlock = {
     name: START_BLOCK,
-    inside: { do: [{ name: DO_BLOCK, slots: { name } }] },
+    inside: { do: [doBlock(name)] },
   };
   const stacks = [[start], [newActionBlock(name, [FIRST_NOTE])]];
   const { changes } = newStacksStep(project, { label: '', idStart: ID_START, stacks });
-  return makeStep('add', changes, undefined);
+  const part = changes.find(
+    (change) => change.kind === 'addBlock' && change.block.name === DO_BLOCK,
+  );
+  return makeStep('add', changes, part?.kind === 'addBlock' ? part.id : undefined);
 }
 
 /** Moves a box's blocks into a new action, and puts a `do` in their place. */
@@ -218,7 +226,7 @@ export function makePart(project: Project, row: Row, box: Box, name: string): Ro
   const [top = ''] = action.focus;
   const changes: Change[] = [
     ...nextChange(project, box.blocks.at(-1) ?? box.id, undefined),
-    ...writeChain(project, row, chain, { [id]: { name: DO_BLOCK, slots: { name } } }),
+    ...writeChain(project, row, chain, { [id]: doBlock(name) }),
     ...action.changes,
     { kind: 'setLink', parent: top, place: { kind: 'mouth', mouth: 'do' }, after: box.id },
   ];

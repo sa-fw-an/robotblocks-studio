@@ -10,7 +10,7 @@
   "startNumber": "Start {number}",
   "emptyRow": "Nothing here yet",
   "otherBlocks": "Other blocks",
-  "partWord": "part",
+  "newPartName": "part {number}",
   "once": "once",
   "times": "{count} times",
   "oneBar": "bar {first}",
@@ -39,11 +39,12 @@
     "remove": "Remove"
   },
   "rename": {
-    "title": "Rename {name}",
+    "title": "Rename “{name}”",
     "name": "New name",
     "confirm": "Rename",
     "cancel": "Cancel",
-    "refused": "Another part has this name, or it is empty. Try another one."
+    "empty": "Type a name first.",
+    "taken": "Another part has this name. Try another one."
   },
   "zoom": {
     "label": "Zoom",
@@ -64,24 +65,25 @@
   "status": {
     "choose": "Choose a box to change it.",
     "move": "Drag the box to move it. On a keyboard, hold Shift and press the left or right arrow key.",
-    "failed": "A block stopped with an error, so some boxes may not be as long as they should be."
+    "failed": "A block stopped with an error, so some boxes may not be as long as they should be.",
+    "drag": "Drag the box to move it."
   },
   "done": {
-    "movedBefore": "{name} now plays before {next}.",
-    "movedToEnd": "{name} now plays at the end.",
-    "movedBeforePastSetting": "{name} now plays before {next}. It went past a block that changes the sound, so it may sound different.",
-    "movedToEndPastSetting": "{name} now plays at the end. It went past a block that changes the sound, so it may sound different.",
-    "isFirst": "{name} is already the first.",
-    "isLast": "{name} is already the last.",
-    "staysLast": "Nothing can play after {name}, so it stays at the end.",
-    "repeated": "{name} now plays {count} times.",
-    "playsOnce": "{name} now plays once.",
-    "copied": "{name} is copied, right after itself.",
-    "removed": "{name} is out of the song. Its action block is still in the project.",
+    "movedBefore": "“{name}” now plays before “{next}”.",
+    "movedToEnd": "“{name}” now plays at the end.",
+    "movedBeforePastSetting": "“{name}” now plays before “{next}”. It went past a block that changes the sound, so it may sound different.",
+    "movedToEndPastSetting": "“{name}” now plays at the end. It went past a block that changes the sound, so it may sound different.",
+    "isFirst": "“{name}” is already the first.",
+    "isLast": "“{name}” is already the last.",
+    "staysLast": "Nothing can play after “{name}”, so it stays at the end.",
+    "repeated": "“{name}” now plays {count} times.",
+    "playsOnce": "“{name}” now plays once.",
+    "copied": "“{name}” is copied, right after itself.",
+    "removed": "“{name}” is out of the song. Its action block is still in the project.",
     "removedBlocks": "The blocks are out of the song.",
-    "madePart": "These blocks are now {name}.",
-    "added": "{name} is in the song.",
-    "renamed": "{name} is now called {newName}."
+    "madePart": "These blocks are now “{name}”.",
+    "added": "“{name}” is in the song.",
+    "renamed": "“{name}” is now called “{newName}”."
   },
   "cannot": {
     "playing": "Press Stop first. The blocks that play now can't be moved into a part.",

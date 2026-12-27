@@ -1,6 +1,6 @@
-import { Icon, IconButton, nameKey } from '@rbs/plugin-api';
-import type { ToolAction } from '@rbs/plugin-api';
-import { useState } from 'react';
+import { Icon, IconButton, nameKey, useKeepFocus } from '@rbs/plugin-api';
+import type { IconName, ToolAction } from '@rbs/plugin-api';
+import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Span } from '../layout';
 import {
@@ -24,8 +24,15 @@ function TimesStepper({ timeline, span: { box } }: ChosenBoxProps): ReactNode {
   const changeBy = (step: number) => () => {
     repeatChosen(timeline, box.id, box.times + step);
   };
+  const group = useRef<HTMLDivElement>(null);
+  useKeepFocus(group);
   return (
-    <div role="group" aria-label={api.text.find('repeat.label')} className="song-timeline-times">
+    <div
+      ref={group}
+      role="group"
+      aria-label={api.text.find('repeat.label')}
+      className="song-timeline-times"
+    >
       <IconButton
         icon="minus"
         label={api.text.find('repeat.less')}
@@ -43,53 +50,31 @@ function actionsOf(
   { timeline, span: { box }, focusChosen }: ChosenBoxProps,
   askName: () => void,
 ): ToolAction[] {
-  const words = (name: string) => ({ name, label: timeline.api.text.find(`actions.${name}`) });
-  const playFrom: ToolAction = {
-    ...words('playFrom'),
-    icon: 'play',
-    act: () => void playBox(timeline, box),
-  };
-  const loop: ToolAction = {
-    ...words('loop'),
-    icon: 'loop',
-    act: () => void playBox(timeline, box, { isLooping: true }),
-  };
-  const makePart: ToolAction = {
-    ...words('makePart'),
-    icon: 'plus',
-    act: () => {
-      makePartOf(timeline, box.id);
-    },
-  };
-  const rename: ToolAction = { ...words('rename'), icon: 'pen', act: askName };
-  const copy: ToolAction = {
-    ...words('copy'),
-    icon: 'copy',
-    isDisabled: box.isLast,
-    act: () => {
-      copyChosen(timeline, box.id);
-    },
-  };
-  const show: ToolAction = {
-    ...words('show'),
-    icon: 'blocks',
-    act: () => {
-      showBlocksOf(timeline, box);
-    },
-  };
-  const remove: ToolAction = {
-    ...words('remove'),
-    icon: 'trash',
-    act: () => {
-      focusChosen();
-      removeChosen(timeline, box.id);
-    },
-  };
+  const action = (name: string, icon: IconName, act: () => void): ToolAction => ({
+    ...{ name, icon, act },
+    label: timeline.api.text.find(`actions.${name}`),
+  });
+  const playFrom = action('playFrom', 'play', () => void playBox(timeline, box));
+  const loop = action('loop', 'loop', () => void playBox(timeline, box, { isLooping: true }));
+  const copy = action('copy', 'copy', () => {
+    copyChosen(timeline, box.id);
+  });
+  const makePart = action('makePart', 'plus', () => {
+    makePartOf(timeline, box.id);
+  });
+  const rename = action('rename', 'pen', askName);
+  const show = action('show', 'blocks', () => {
+    showBlocksOf(timeline, box);
+  });
+  const remove = action('remove', 'trash', () => {
+    focusChosen();
+    removeChosen(timeline, box.id);
+  });
   const canRename = onlyPartOf(timeline.project, box) !== undefined;
   const own = box.parts.length === 0 ? [makePart] : canRename ? [rename] : [];
-  // Other blocks may be many, and only one block can loop.
-  const listen = box.parts.length === 0 ? [playFrom] : [playFrom, loop];
-  return [...listen, copy, ...own, show, remove];
+  // Only one block can loop.
+  const listen = box.blocks.length === 1 ? [playFrom, loop] : [playFrom];
+  return [...listen, { ...copy, isDisabled: box.isLast }, ...own, show, remove];
 }
 
 function ChosenTop(props: ChosenBoxProps): ReactNode {

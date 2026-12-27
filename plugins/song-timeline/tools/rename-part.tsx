@@ -23,10 +23,11 @@ function renamePart({ api, tell, chosen }: Timeline, name: string, newName: stri
 export function RenamePart({ timeline, name, close }: RenamePartProps): ReactNode {
   const { api } = timeline;
   const [typed, setTyped] = useState(name);
-  const [isRefused, setIsRefused] = useState(false);
+  const [problem, setProblem] = useState<'empty' | 'taken'>();
   const confirm = () => {
-    if (renamePart(timeline, name, typed.trim())) close();
-    else setIsRefused(true);
+    if (typed.trim() === '') setProblem('empty');
+    else if (renamePart(timeline, name, typed.trim())) close();
+    else setProblem('taken');
   };
   return (
     <DialogBox
@@ -41,12 +42,12 @@ export function RenamePart({ timeline, name, close }: RenamePartProps): ReactNod
           value={typed}
           onChange={(event) => {
             setTyped(event.target.value);
-            setIsRefused(false);
+            setProblem(undefined);
           }}
         />
       </label>
       <p role="alert" className="song-timeline-refused">
-        {isRefused ? api.text.find('rename.refused') : ''}
+        {problem === undefined ? '' : api.text.find(`rename.${problem}`)}
       </p>
     </DialogBox>
   );

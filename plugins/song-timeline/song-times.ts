@@ -62,7 +62,12 @@ function innerMouth(
 function listBlocksToTime(project: Project, definitions: Definitions, mouth: Mouth): BlockId[] {
   const chain = listMouth(project, mouth);
   const inner = innerMouth(project, definitions, chain);
-  return inner === undefined ? chain : [...chain, ...listBlocksToTime(project, definitions, inner)];
+  // The parts in a `repeat` too, so their boxes keep their width when the `repeat` goes.
+  const repeated = chain.flatMap((id) =>
+    project.blocks[id]?.name === REPEAT_BLOCK ? listMouth(project, { block: id, mouth: 'do' }) : [],
+  );
+  const all = [...chain, ...repeated];
+  return inner === undefined ? all : [...all, ...listBlocksToTime(project, definitions, inner)];
 }
 
 function lengthOf(run: BlockTime, isCut: boolean): Length {

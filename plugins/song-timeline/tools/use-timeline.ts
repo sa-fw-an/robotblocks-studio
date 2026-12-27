@@ -1,6 +1,7 @@
 import { useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, Project, ToolProps, ToolWindow } from '@rbs/plugin-api';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import type { RefObject } from 'react';
 import { endOfSong, layOutRows } from '../layout';
 import type { Span } from '../layout';
 import { colorParts } from '../part-colors';
@@ -35,6 +36,8 @@ export type Timeline = {
   notice: Notice | undefined;
   tell: (notice: Notice | undefined) => void;
   edit: (makeEdit: MakeEdit) => void;
+  // The focus goes to the chosen box, or to the one button there is, once the next drawing is done.
+  focusNext: RefObject<boolean>;
 };
 
 function rowsNow(api: PluginApi, times: SongTimes | undefined): Row[] {
@@ -46,13 +49,21 @@ function rowsNow(api: PluginApi, times: SongTimes | undefined): Row[] {
 export function useTimeline({ api, toolWindow }: ToolProps): Timeline {
   useRedrawOnProjectChange(api);
   const times = useSongTimes(api);
-  const [chosen, setChosen] = useState<BlockId>();
-  const [notice, tell] = useState<Notice>();
+  const focusNext = useRef(false);
+  // The newest first. Undo may take the newest away, and then the one before it is chosen again.
+  const [chosenIds, setChosenIds] = useState<readonly BlockId[]>([]);
+  const [told, setTold] = useState<{ notice: Notice; project: Project }>();
   const project = api.program.read();
+  const chosen = chosenIds.find((id) => project.blocks[id] !== undefined);
+  // What was told is about the project of that moment, so an undo or somebody else's edit ends it.
+  const notice = told?.project === project ? told.notice : undefined;
+  const tell = (words: Notice | undefined) => {
+    setTold(words && { notice: words, project: api.program.read() });
+  };
   const rows = rowsNow(api, times);
   const spans = layOutRows(rows, times?.bars ?? []);
   const choose = (id: BlockId | undefined) => {
-    setChosen(id);
+    setChosenIds(id === undefined ? [] : [id]);
     tell(undefined);
   };
   // In a Live room the song may have changed since it was drawn, so an edit starts from the project as it is now.
@@ -60,8 +71,11 @@ export function useTimeline({ api, toolWindow }: ToolProps): Timeline {
     const made = makeEdit(api.program.read(), rowsNow(api, times));
     if (made === undefined) return;
     api.program.apply(made.step);
-    setChosen(made.chosen);
+    const after = api.program.read();
+    setTold((last) => last && { ...last, project: after });
+    const { chosen: next } = made;
+    if (next !== undefined) setChosenIds((ids) => [next, ...ids]);
   };
   const song = { project, times, rows, spans, end: endOfSong(spans), colors: colorParts(project) };
-  return { api, toolWindow, ...song, chosen, choose, notice, tell, edit };
+  return { api, toolWindow, ...song, chosen, choose, notice, tell, edit, focusNext };
 }

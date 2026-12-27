@@ -60,7 +60,10 @@ function readPart({ project, times }: Reading, id: BlockId): Box | undefined {
   const parts = namesOf(project, inside);
   const count = typedTimes(block);
   if (parts === undefined || parts.length === 0 || count === undefined) return undefined;
-  return { ...box, parts, times: count, repeat: id };
+  const once = joinLengths(inside.map((each) => times.lengths.get(each)));
+  // A `repeat` nobody has timed yet, as the timeline just made it, lasts as its parts do.
+  const length = box.length ?? (typeof once === 'number' ? once * count : once);
+  return { ...box, length, parts, times: count, repeat: id };
 }
 
 // A block nobody has timed yet lasts when it is a part, or holds other blocks.

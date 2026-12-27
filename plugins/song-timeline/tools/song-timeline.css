@@ -161,14 +161,16 @@
 
 /* The room at the sides is theirs, not the box's, or a very short box would be drawn too wide. */
 .song-timeline-box-name {
-  min-width: 0;
+  flex: 0 1 auto;
+  min-width: 3ch;
   margin-inline: 0.4375rem;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .song-timeline-box-times {
-  flex: none;
+  flex: 0 1 auto;
+  overflow: hidden;
   margin-inline-end: 0.4375rem;
   font-variant-numeric: tabular-nums;
   font-weight: var(--rbs-weight-strong);
