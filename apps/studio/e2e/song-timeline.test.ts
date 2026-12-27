@@ -90,7 +90,7 @@ test('Show its blocks brings them out from behind the tool', async ({ page }) =>
 
   await tool.getByRole('button', { name: 'Show its blocks' }).click();
 
-  const name = workspaceBlocks(page).filter({ hasText: 'action' }).first();
+  const name = workspaceBlocks(page).and(page.getByRole('treeitem', { name: /^action part 1/ }));
   await expect
     .poll(async () => {
       const block = await name.boundingBox();
