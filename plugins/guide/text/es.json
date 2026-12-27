@@ -44,6 +44,10 @@
       "title": "Dónde empieza un programa",
       "text": "{window.play} ejecuta cada pila que tiene un bloque {logic.start.label} arriba.\nCon dos bloques {logic.start.label}, las dos pilas van a la vez. Cada una tiene su propia tortuga."
     },
+    "playFrom": {
+      "title": "Escucha solo una parte",
+      "text": "Abre el menú de un bloque y elige {editor.playFromHere}. El programa empieza en ese bloque, con todo lo anterior ya hecho.\n{editor.loopThisPart} reproduce el bloque y lo que hay dentro una y otra vez, hasta que pulses {window.stop}. Si cambias algo mientras tanto, lo oyes en la siguiente vuelta."
+    },
     "delete": {
       "title": "Quita un bloque",
       "text": "Abre el menú del bloque y elige {editor.delete}, o pulsa la tecla Supr. El bloque espera en {editor.trash}, así que puedes recuperarlo."

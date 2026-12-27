@@ -44,6 +44,10 @@
       "title": "Where a program starts",
       "text": "{window.play} runs every stack with a {logic.start.label} block on top.\nWith two {logic.start.label} blocks, both stacks run at the same time. Each one has its own turtle."
     },
+    "playFrom": {
+      "title": "Hear just one part",
+      "text": "Open a block's menu and pick {editor.playFromHere}. The program starts at that block, with everything before it already done.\n{editor.loopThisPart} plays the block and what is inside it again and again, until you press {window.stop}. Change something meanwhile, and you hear it the next time round."
+    },
     "delete": {
       "title": "Take a block away",
       "text": "Open the block's menu and pick {editor.delete}, or press the Delete key. The block waits in the {editor.trash}, so you can bring it back."
