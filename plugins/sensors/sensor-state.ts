@@ -11,6 +11,9 @@ export type SensorState = {
   keyCode: number;
   questions: Question[];
   answers: Map<number, string>;
+  // What this pass of a loop asked, and what the pass before it did, still to be asked again.
+  asked: Question[];
+  askedBefore: Question[];
   nextQuestionId: number;
   listeners: Set<() => void>;
 };
@@ -62,15 +65,36 @@ export function answerQuestion(state: SensorState, questionId: number, answer: s
 export function dropQuestions(state: SensorState): void {
   state.questions = [];
   state.answers.clear();
+  state.asked = [];
+  state.askedBefore = [];
+  changed(state);
+}
+
+/** A loop begins again. Its questions stay, so a person has time to answer, and is asked only once. */
+export function keepQuestions(state: SensorState): void {
+  // One the last pass didn't ask again is gone from the loop.
+  const isAsked = (question: Question) => state.asked.some(({ id }) => id === question.id);
+  state.questions = state.questions.filter(isAsked);
+  state.askedBefore = state.asked;
+  state.asked = [];
   changed(state);
 }
 
 function ask(state: SensorState, text: string, isAskingNobody: boolean): number {
+  const again = state.askedBefore.find((question) => question.text === text);
+  if (again !== undefined && !isAskingNobody) {
+    state.askedBefore = state.askedBefore.filter((question) => question !== again);
+    state.asked.push(again);
+    return again.id;
+  }
   const id = state.nextQuestionId;
   state.nextQuestionId += 1;
   // The answer before any is 0, so a headless render's sums still work.
   if (isAskingNobody) state.answers.set(id, '0');
-  else state.questions = [...state.questions, { id, text }];
+  else {
+    state.questions = [...state.questions, { id, text }];
+    state.asked.push({ id, text });
+  }
   changed(state);
   return id;
 }
@@ -107,15 +131,13 @@ export function startSensorState(api: PluginApi): SensorState {
     keyCode: 0,
     questions: [],
     answers: new Map(),
+    asked: [],
+    askedBefore: [],
     nextQuestionId: 1,
     listeners: new Set(),
   };
   states.set(api, state);
   const pointer = api.services.get<StagePointerService>('stage.pointer');
   api.services.provide('sensors', makeService(state, pointer, api.engine, api.time));
-  // A loop begins again, and the threads that waited for an answer have ended.
-  api.messages.on('run.passEnded', () => {
-    dropQuestions(state);
-  });
   return state;
 }

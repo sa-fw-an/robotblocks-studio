@@ -12,7 +12,7 @@ import pixelColorBlock from '../blocks/pixel-color';
 import pixelGreenBlock from '../blocks/pixel-green';
 import pixelRedBlock from '../blocks/pixel-red';
 import timeBlock from '../blocks/time';
-import { answerQuestion, findSensorState, firstQuestion } from '../sensor-state';
+import { answerQuestion, findSensorState, firstQuestion, keepQuestions } from '../sensor-state';
 import { makeFakeCtx, runBlock } from './fake-ctx';
 import { startSensors } from './start-sensors';
 
@@ -216,12 +216,28 @@ test('a run on its way to a later block asks nothing, and the answer is 0', asyn
   expect(runBlock(answerBlock, world.ctx)).toBe(0);
 });
 
-test('a loop that begins again takes the waiting question away', async () => {
-  const world = await startBlocks();
-  world.sensors.ask('Name?');
+test('a loop asks a question once: it stays until answered, and later passes use the answer', async () => {
+  const { sensors, api } = await startBlocks();
+  const state = findSensorState(api);
+  const first = sensors.ask('Name?');
 
-  world.kernel.messages.send('run.passEnded', {});
-  await Promise.resolve();
+  keepQuestions(state);
+  expect(sensors.ask('Name?')).toBe(first);
+  expect(state.questions).toHaveLength(1);
+  answerQuestion(state, first, 'Ada');
+  keepQuestions(state);
 
-  expect(firstQuestion(findSensorState(world.api))).toBeUndefined();
+  expect(sensors.answerOf(sensors.ask('Name?'))).toBe('Ada');
+  expect(firstQuestion(state)).toBeUndefined();
+});
+
+test('a question an edit took out of the loop goes away', async () => {
+  const { sensors, api } = await startBlocks();
+  const state = findSensorState(api);
+  sensors.ask('Name?');
+
+  keepQuestions(state);
+  keepQuestions(state);
+
+  expect(firstQuestion(state)).toBeUndefined();
 });

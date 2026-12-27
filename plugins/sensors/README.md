@@ -32,7 +32,7 @@ None.
 
 ## Pieces
 
-- `sensors.ask` in the status bar: while a question waits, it opens the window's dialog box with the question, a text box that takes the focus, OK and Cancel. Enter answers too; Cancel or Escape answers with nothing typed. Stop takes waiting questions away.
+- `sensors.ask` in the status bar: while a question waits, it opens the window's dialog box with the question, a text box that takes the focus, OK and Cancel. Enter answers too; Cancel or Escape answers with nothing typed. Stop takes waiting questions away. A loop (Loop this part) asks each question once: a waiting one stays, and later passes use its answer.
 
 ## Triggers
 
