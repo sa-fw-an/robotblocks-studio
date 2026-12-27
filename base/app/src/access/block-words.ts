@@ -87,6 +87,9 @@ function readSlotValue(
   slot: SlotDefinition | undefined,
 ): string {
   if (slot?.type === 'file') return readFile(reading, value, slot);
+  // An empty slot is saved as null, so a slot with no saved value shows its default.
+  if (value === undefined && slot !== undefined)
+    return readSlotValue(reading, blockName, slot.default, slot);
   if (slot?.type === 'dropdown' && blockName !== undefined && typeof value === 'string')
     return choiceWords(reading.findText, blockName, value);
   return readValue(reading, value, slot?.type);
