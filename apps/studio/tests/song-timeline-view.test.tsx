@@ -183,6 +183,20 @@ test('playing a part more times puts it in a repeat, and once again takes the re
   );
 });
 
+test('a part plays from its place in the song or loops, and the tool says when it cannot', async () => {
+  const { playFrom } = await showTimeline(threeParts());
+  fireEvent.click(boxCalled(/verse/));
+
+  pressButton('Play from here');
+  expect(playFrom).toHaveBeenLastCalledWith('d2', {});
+  playFrom.mockResolvedValue(false);
+  pressButton('Loop');
+  await settle();
+
+  expect(playFrom).toHaveBeenLastCalledWith('d2', { isLooping: true });
+  expect(statusWords()).toMatch(/Play never gets to it/);
+});
+
 test('a copied part plays the same action, right after the first', async () => {
   const { playedParts } = await showTimeline(threeParts());
   fireEvent.click(boxCalled(/intro/));

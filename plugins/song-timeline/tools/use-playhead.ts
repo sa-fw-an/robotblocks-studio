@@ -10,10 +10,12 @@ function runTimeNow(api: PluginApi): number {
   return api.time.now() - api.time.toClockTime(0);
 }
 
-// The view turns on like a page as the playhead leaves it. A person who scrolled away stays there.
+// The view turns on like a page as the playhead leaves it, and back when a loop begins again. A person who scrolled away stays there.
 function turnPage(scroller: HTMLElement, x: number, lastX: number): void {
   const edge = scroller.scrollLeft + scroller.clientWidth;
-  if (lastX <= edge && x > edge) scroller.scrollLeft = x - scroller.clientWidth * TURNED_PLACE;
+  const isLeaving = lastX <= edge && x > edge;
+  const isGoingBack = x < lastX && x < scroller.scrollLeft;
+  if (isLeaving || isGoingBack) scroller.scrollLeft = x - scroller.clientWidth * TURNED_PLACE;
 }
 
 /** Moves the playhead to the sound now on every screen frame while the program plays, and hides it when it doesn't. */

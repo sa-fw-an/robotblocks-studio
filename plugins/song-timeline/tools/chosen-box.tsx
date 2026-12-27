@@ -6,6 +6,7 @@ import type { Span } from '../layout';
 import {
   copyChosen,
   makePartOf,
+  playBox,
   onlyPartOf,
   removeChosen,
   repeatChosen,
@@ -43,6 +44,16 @@ function actionsOf(
   askName: () => void,
 ): ToolAction[] {
   const words = (name: string) => ({ name, label: timeline.api.text.find(`actions.${name}`) });
+  const playFrom: ToolAction = {
+    ...words('playFrom'),
+    icon: 'play',
+    act: () => void playBox(timeline, box),
+  };
+  const loop: ToolAction = {
+    ...words('loop'),
+    icon: 'loop',
+    act: () => void playBox(timeline, box, { isLooping: true }),
+  };
   const makePart: ToolAction = {
     ...words('makePart'),
     icon: 'plus',
@@ -76,7 +87,9 @@ function actionsOf(
   };
   const canRename = onlyPartOf(timeline.project, box) !== undefined;
   const own = box.parts.length === 0 ? [makePart] : canRename ? [rename] : [];
-  return [copy, ...own, show, remove];
+  // Other blocks may be many, and only one block can loop.
+  const listen = box.parts.length === 0 ? [playFrom] : [playFrom, loop];
+  return [...listen, copy, ...own, show, remove];
 }
 
 function ChosenTop(props: ChosenBoxProps): ReactNode {

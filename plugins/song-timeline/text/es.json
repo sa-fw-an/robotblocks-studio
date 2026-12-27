@@ -30,6 +30,8 @@
     "more": "Tocar una vez más"
   },
   "actions": {
+    "playFrom": "Reproducir desde aquí",
+    "loop": "Repetir sin parar",
     "copy": "Copiar",
     "rename": "Cambiar nombre",
     "makePart": "Convertir en una parte",
@@ -88,7 +90,8 @@
     "input": "Estos bloques usan una entrada, que no tendría valor en una parte.",
     "pickup": "Estos bloques fijan la anacrusa, que tiene que quedarse con el bloque Inicio.",
     "changesBlocks": "Este proyecto tiene bloques que cambian otros bloques, así que mover algunos podría cambiar lo que hace.",
-    "unknownBlock": "Un bloque de aquí es de un complemento que está apagado. Enciéndelo primero."
+    "unknownBlock": "Un bloque de aquí es de un complemento que está apagado. Enciéndelo primero.",
+    "playFrom": "No se puede reproducir desde aquí: la canción nunca llega o no dura nada."
   },
   "steps": {
     "move": "Mover una parte",

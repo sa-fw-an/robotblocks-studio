@@ -1,4 +1,4 @@
-import { Icon, IconButton, ToolActions, ToolStatusLine } from '@rbs/plugin-api';
+import { Icon, IconButton, ToolPlayActions, ToolStatusLine, useIsRunning } from '@rbs/plugin-api';
 import type { ToolProps } from '@rbs/plugin-api';
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
@@ -11,7 +11,6 @@ import { ChosenBox } from './chosen-box';
 import { SongGrid } from './song-grid';
 import './song-timeline.css';
 import { useGridKeys } from './use-grid-keys';
-import { useIsPlaying } from './use-is-playing';
 import { usePlayhead } from './use-playhead';
 import { useTimeline } from './use-timeline';
 import type { Notice, Timeline } from './use-timeline';
@@ -142,18 +141,7 @@ function statusOf({ api, notice, times, rows, spans, chosen }: Timeline): Notice
 /** The Song timeline tool: the song from left to right, with each part as a box to move, repeat, copy and name. */
 export function TimelineView({ api, toolWindow }: ToolProps): ReactNode {
   const timeline = useTimeline({ api, toolWindow });
-  const isPlaying = useIsPlaying(api);
-  const play = {
-    ...{ name: 'play', label: api.text.find('play'), icon: 'play' as const },
-    isDisabled: timeline.rows.length === 0,
-    act: () => void api.tools.play(),
-  };
-  const stop = {
-    ...{ name: 'stop', label: api.text.find('stop'), icon: 'stop' as const },
-    act: () => {
-      api.tools.stop();
-    },
-  };
+  const isPlaying = useIsRunning(api);
   const undo = {
     ...{ name: 'undo', label: api.text.find('undo'), icon: 'undo' as const },
     act: () => {
@@ -163,7 +151,12 @@ export function TimelineView({ api, toolWindow }: ToolProps): ReactNode {
   };
   return (
     <div className="rbs-tool-recipe">
-      <ToolActions main={isPlaying ? stop : play} others={[undo]} />
+      <ToolPlayActions
+        api={api}
+        words={{ play: api.text.find('play'), stop: api.text.find('stop') }}
+        isDisabled={timeline.rows.length === 0}
+        others={[undo]}
+      />
       <div className="rbs-tool-recipe-body">
         <Work timeline={timeline} isPlaying={isPlaying} />
       </div>

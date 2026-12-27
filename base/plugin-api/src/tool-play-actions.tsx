@@ -6,8 +6,8 @@ import type { ToolAction } from './tool-recipe';
 
 const RUN_CHANGES = ['run.started', 'run.stopped', 'run.finished'];
 
-// A paused program counts as running, so Stop ends it.
-function useIsRunning(api: PluginApi): boolean {
+/** Whether the program runs now, a paused one included, so a tool's Play can turn into Stop. */
+export function useIsRunning(api: PluginApi): boolean {
   const [isRunning, setIsRunning] = useState(() => api.engine.status() !== 'stopped');
   useEffect(() => {
     const stops = RUN_CHANGES.map((message) =>

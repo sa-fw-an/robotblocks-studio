@@ -30,6 +30,8 @@
     "more": "Play one time more"
   },
   "actions": {
+    "playFrom": "Play from here",
+    "loop": "Loop",
     "copy": "Copy",
     "rename": "Rename",
     "makePart": "Make this a part",
@@ -88,7 +90,8 @@
     "input": "These blocks use an input, which would have no value in a part.",
     "pickup": "These blocks set the pickup, which has to stay with the Start block.",
     "changesBlocks": "This project has blocks that change other blocks, so moving some could change what it does.",
-    "unknownBlock": "A block here belongs to a plugin that is off. Turn it on first."
+    "unknownBlock": "A block here belongs to a plugin that is off. Turn it on first.",
+    "playFrom": "This can't play from here: Play never gets to it, or it takes no time."
   },
   "steps": {
     "move": "Move a part",

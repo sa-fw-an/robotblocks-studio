@@ -69,7 +69,12 @@ export async function showTimeline(blocks: Blocks) {
   });
   openProject(base, fileOf(blocks));
   const own = base.kernel.apiFor('song-timeline');
-  const api = { ...own, text: { ...own.text, find: makeFindWords(english) } };
+  const playFrom = vi.fn(() => Promise.resolve(true));
+  const api = {
+    ...own,
+    text: { ...own.text, find: makeFindWords(english) },
+    actions: { ...own.actions, playFrom },
+  };
   render(<TimelineView api={api} toolWindow={{ ...makeToolWindowStandIn(), close }} />);
   await settle();
   const otherEdits = async (changes: Change[]) => {
@@ -89,7 +94,7 @@ export async function showTimeline(blocks: Blocks) {
     }
     return names;
   };
-  return { base, api, shown, close, otherEdits, playedParts };
+  return { playFrom, base, api, shown, close, otherEdits, playedParts };
 }
 
 /** The boxes, left to right, as a screen reader says them. */

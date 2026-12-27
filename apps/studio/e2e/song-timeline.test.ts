@@ -66,3 +66,17 @@ test('the playhead moves while the song plays', async ({ page }) => {
   await tool.getByRole('button', { name: 'Stop' }).click();
   await expect(playhead).toBeHidden();
 });
+
+test('a part loops from the timeline, with the playhead inside it', async ({ page }) => {
+  const tool = await openTimeline(page);
+  const box = tool.getByRole('gridcell').nth(1);
+  await box.click();
+
+  await tool.getByRole('button', { name: 'Loop' }).click();
+
+  await expect(page.getByText('Looping', { exact: true })).toBeVisible();
+  const place = await box.boundingBox();
+  await expect
+    .poll(async () => (await tool.locator('.song-timeline-playhead').boundingBox())?.x ?? 0)
+    .toBeGreaterThan(place?.x ?? Infinity);
+});

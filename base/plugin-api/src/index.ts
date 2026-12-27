@@ -181,7 +181,7 @@ export type {
   ToolMoreMenuProps,
   ToolStatusLineProps,
 } from './tool-recipe';
-export { ToolPlayActions } from './tool-play-actions';
+export { ToolPlayActions, useIsRunning } from './tool-play-actions';
 export type { ToolPlayActionsProps } from './tool-play-actions';
 export { ToolSlider } from './tool-slider';
 export type { ToolSliderProps } from './tool-slider';

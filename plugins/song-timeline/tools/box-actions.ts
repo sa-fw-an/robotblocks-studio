@@ -143,6 +143,17 @@ export function startFirstSong(timeline: Timeline): void {
   timeline.edit((project) => startSong(project, name));
 }
 
+/** Plays the song from a box, or plays the box again and again. */
+export async function playBox(
+  { api, tell }: Timeline,
+  { id }: Box,
+  options: { isLooping?: boolean } = {},
+): Promise<void> {
+  tell(undefined);
+  const isPlaying = await api.actions.playFrom(id, options);
+  if (!isPlaying) tell({ words: api.text.find('cannot.playFrom'), isProblem: true });
+}
+
 /** The one action a box plays, when it plays only one, so it can be renamed. */
 export function onlyPartOf(project: Project, { parts }: Box): string | undefined {
   const [name] = parts;
