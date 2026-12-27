@@ -1,6 +1,7 @@
 import type {
   BlockDefinition,
   BlockId,
+  BlockTime,
   Booking,
   PlainObject,
   PluginApi,
@@ -67,6 +68,9 @@ export type EngineState = RunParts & {
   runEdits: number;
   // What plugins recorded instead of playing or drawing. Only a headless render and a rehearsal record.
   bookings: Booking[];
+  // The blocks a render was asked to time, and each run of them.
+  timedBlocks: ReadonlySet<BlockId>;
+  blockTimes: BlockTime[];
   // The live run and the renders of one engine share this, so booking services know when to record.
   renders: Renders;
 };
@@ -130,6 +134,8 @@ export function createEngineState(parts: StateParts): EngineState {
     failureCounts: new Map(),
     runEdits: 0,
     bookings: [],
+    timedBlocks: new Set(),
+    blockTimes: [],
     renders: { running: undefined },
     pauseAt: new Set(),
   };

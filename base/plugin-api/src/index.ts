@@ -77,7 +77,13 @@ export type {
   ReadFileResult,
   ReplaceKeeper,
 } from './files';
-export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
+export type {
+  BlockTime,
+  Booking,
+  EndReason,
+  HeadlessRender,
+  RenderOptions,
+} from './headless-render';
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
 export { firstFreeName, followRenames } from './incoming';
 export { nameKey } from './name-key';
