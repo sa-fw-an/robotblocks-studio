@@ -41,11 +41,14 @@ const SONGS = [
 beforeEach(() => {
   audio.now = 0;
   audio.voices = [];
+  // On a busy computer the way to the part takes several ticks, and the first sound comes later.
+  vi.spyOn(performance, 'now').mockReturnValue(0);
   vi.stubGlobal('window', new EventTarget());
   vi.stubGlobal('document', { documentElement: { lang: 'en' } });
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 
