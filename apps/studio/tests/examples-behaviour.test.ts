@@ -90,6 +90,15 @@ function receiversOf(block: ProjectBlock, receiverTops: Map<string, string[]>): 
   return receiverTops.get(String(name)) ?? [];
 }
 
+// The dance stacks a drum or a note starts.
+function dancesStartedBy(block: ProjectBlock, blocks: Record<string, ProjectBlock>): string[] {
+  const starts: Record<string, string> = {
+    'drums.play-drum': 'dance.when-drum-plays',
+    'music.pitch': 'dance.when-note-plays',
+  };
+  return Object.keys(blocks).filter((id) => blocks[id]?.name === starts[block.name]);
+}
+
 // The names the project broadcasts, with '' for a name worked out while running.
 function broadcastNames(blocks: Record<string, ProjectBlock>): Set<string> {
   const names = Object.values(blocks)
@@ -124,7 +133,7 @@ function topsByName(
   return tops;
 }
 
-// The blocks Play reaches: each start stack, the actions they call, and what their broadcasts start.
+// The blocks Play reaches: each start stack, the actions they call, and what their broadcasts, drums and notes start.
 function namesPlayReaches(fileText: string): Set<string> {
   // A checked boundary: example files are files we write in this shape.
   const blocks = (JSON.parse(fileText) as { blocks: Record<string, ProjectBlock> }).blocks;
@@ -142,6 +151,7 @@ function namesPlayReaches(fileText: string): Set<string> {
     waiting.push(...Object.values(block.inside ?? {}), ...pluggedIds(block), ...below);
     waiting.push(...actionsCalledBy(block, actionTops), ...receiversOf(block, receiverTops));
     waiting.push(...listenedActions(block, actionTops, broadcasts));
+    waiting.push(...dancesStartedBy(block, blocks));
   }
   return new Set([...seen].map((id) => blocks[id]?.name ?? ''));
 }

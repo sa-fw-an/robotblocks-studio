@@ -79,6 +79,9 @@ Nothing.
   calling block's thread. The data plugin's `show` blocks use it. `addValueText(toText)` lets a plugin
   say how its own values print, as music does for pitches. `printedText(ctx, value)` gives the words
   `print` would show for a value; media's `show` uses it.
+- `logic.actions`: `renameChanges(name, newName)` renames an action and every block that names it,
+  a `do` with a text block plugged in for the name too; a name worked out as the program plays can't
+  be followed. `freeName(word)` gives a name no action or call uses yet (`action-names.ts`).
 
 ## Messages it sends
 

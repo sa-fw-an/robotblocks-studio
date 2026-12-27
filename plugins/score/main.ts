@@ -44,7 +44,7 @@ function makeScoreService(api: PluginApi): ScoreService {
       return checkScore(api, score, 'nothingToSave');
     },
     readWhenHeard(runTime, use) {
-      if (api.engine.isRendering()) return;
+      if (api.engine.isRendering() || api.time.isSkipped(runTime)) return;
       // Waiting until the run time is heard, then for the messages already sent, lets every
       // thread's notes before it arrive first.
       api.time.bookVisual(runTime, () => {

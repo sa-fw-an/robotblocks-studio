@@ -1,4 +1,4 @@
-import type { EngineApi, PluginApi } from '@rbs/plugin-api';
+import type { EngineApi, PluginApi, TimeApi } from '@rbs/plugin-api';
 import type { StageColor, StagePoint, StagePointerService } from '../stage/services';
 
 /** A question an `ask` block is waiting on, shown in a dialog until it is answered. */
@@ -11,6 +11,9 @@ export type SensorState = {
   keyCode: number;
   questions: Question[];
   answers: Map<number, string>;
+  // What this pass of a loop asked, and what the pass before it did, still to be asked again.
+  asked: Question[];
+  askedBefore: Question[];
   nextQuestionId: number;
   listeners: Set<() => void>;
 };
@@ -62,15 +65,36 @@ export function answerQuestion(state: SensorState, questionId: number, answer: s
 export function dropQuestions(state: SensorState): void {
   state.questions = [];
   state.answers.clear();
+  state.asked = [];
+  state.askedBefore = [];
   changed(state);
 }
 
-function ask(state: SensorState, text: string, isRendering: boolean): number {
+/** A loop begins again. Its questions stay, so a person has time to answer, and is asked only once. */
+export function keepQuestions(state: SensorState): void {
+  // One the last pass didn't ask again is gone from the loop.
+  const isAsked = (question: Question) => state.asked.some(({ id }) => id === question.id);
+  state.questions = state.questions.filter(isAsked);
+  state.askedBefore = state.asked;
+  state.asked = [];
+  changed(state);
+}
+
+function ask(state: SensorState, text: string, isAskingNobody: boolean): number {
+  const again = state.askedBefore.find((question) => question.text === text);
+  if (again !== undefined && !isAskingNobody) {
+    state.askedBefore = state.askedBefore.filter((question) => question !== again);
+    state.asked.push(again);
+    return again.id;
+  }
   const id = state.nextQuestionId;
   state.nextQuestionId += 1;
   // The answer before any is 0, so a headless render's sums still work.
-  if (isRendering) state.answers.set(id, '0');
-  else state.questions = [...state.questions, { id, text }];
+  if (isAskingNobody) state.answers.set(id, '0');
+  else {
+    state.questions = [...state.questions, { id, text }];
+    state.asked.push({ id, text });
+  }
   changed(state);
   return id;
 }
@@ -81,6 +105,7 @@ function makeService(
   state: SensorState,
   pointer: StagePointerService,
   engine: Pick<EngineApi, 'isRendering'>,
+  time: Pick<TimeApi, 'isSkipped'>,
 ): SensorsService {
   return {
     lastKey: () => (engine.isRendering() ? '' : state.lastKey),
@@ -93,7 +118,8 @@ function makeService(
     pointer: () => (engine.isRendering() ? undefined : pointer.read()),
     colorAt: (at) => (engine.isRendering() ? undefined : pointer.colorAt(at)),
     rgbAt: (at) => (engine.isRendering() ? undefined : pointer.rgbAt(at)),
-    ask: (text) => ask(state, text, engine.isRendering()),
+    // A run that starts partway asks nothing on the way there.
+    ask: (text) => ask(state, text, engine.isRendering() || time.isSkipped()),
     answerOf: (questionId) => state.answers.get(questionId),
   };
 }
@@ -105,11 +131,13 @@ export function startSensorState(api: PluginApi): SensorState {
     keyCode: 0,
     questions: [],
     answers: new Map(),
+    asked: [],
+    askedBefore: [],
     nextQuestionId: 1,
     listeners: new Set(),
   };
   states.set(api, state);
   const pointer = api.services.get<StagePointerService>('stage.pointer');
-  api.services.provide('sensors', makeService(state, pointer, api.engine));
+  api.services.provide('sensors', makeService(state, pointer, api.engine, api.time));
   return state;
 }

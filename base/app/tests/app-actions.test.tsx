@@ -88,3 +88,12 @@ test('rename gives the open project a new title', async () => {
 
   expect(program.read().title).toBe('Sunny day');
 });
+
+test('a plugin plays from a block, and hears that one is never reached or takes no time', async () => {
+  const { actions } = await showActions();
+
+  expect(await actions.playFrom('b1')).toBe(true);
+  expect(await actions.playFrom('loose')).toBe(false);
+  expect(await actions.playFrom('quick')).toBe(true);
+  expect(await actions.playFrom('quick', { isLooping: true })).toBe(false);
+});

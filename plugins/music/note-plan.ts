@@ -15,6 +15,7 @@ import type {
 } from './memory';
 import { pitchShiftOf } from './pitch-shift';
 import type { Player } from './player';
+import { swingGridOf } from './swing-grid';
 import { instrumentOf, meterOf, tempoAt } from './thread-state';
 
 // Sounds people can't hear are not played; the thread still keeps its timing.
@@ -166,6 +167,7 @@ export function planNote(player: Player, built: NoteBeingBuilt): PlannedNote {
     end,
     bpm,
     soundLength: soundLength(thread, bpm, end - start),
+    swingGrid: swingGridOf(thread, meter),
     wholeNotesBefore: before,
     noteValue: built.value,
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, before, after, meter }),
@@ -198,6 +200,7 @@ export function planSecondsNote(
     end: start + seconds,
     bpm,
     soundLength: soundLength(thread, bpm, seconds),
+    swingGrid: swingGridOf(thread, meter),
     wholeNotesBefore: place,
     noteValue: built.value,
     // It takes no room in the music, so no beat starts inside it; only "on every note" hooks start.

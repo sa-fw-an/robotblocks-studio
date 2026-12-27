@@ -1,4 +1,4 @@
-import type { RunInfo } from '@rbs/plugin-api';
+import type { PlainObject, RunInfo } from '@rbs/plugin-api';
 import { makeSharedMemory, sendRunMessage } from './engine-state';
 import type { EngineState } from './engine-state';
 import { createRandom } from './random';
@@ -28,12 +28,13 @@ export function clearThreads(state: EngineState, seed: number): void {
 }
 
 // Play's steps 3 to 7: clear, reset, start the Play stacks in stack order.
-export function startPlayRun(state: EngineState, seed: number, isHeadless: boolean): void {
+export function startPlayRun(state: EngineState, seed: number, run: RunInfo): void {
   clearThreads(state, seed);
   state.sharedMemory = makeSharedMemory(state.memories);
   for (const plugin of state.plugins) {
-    plugin.contents.run?.reset?.(state.apiFor(plugin.name), { isHeadless });
+    plugin.contents.run?.reset?.(state.apiFor(plugin.name), run);
   }
   for (const top of findPlayStacks(state)) startThreadFromOutside(state, { top, time: 0 });
-  sendRunMessage(state, 'run.started', {}, { runTime: 0 });
+  const data: PlainObject = run.isNextPass === true ? { isNextPass: true } : {};
+  sendRunMessage(state, 'run.started', data, { runTime: 0 });
 }

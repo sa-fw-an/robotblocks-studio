@@ -7,14 +7,14 @@ Try it at <https://rbs.safwansayeed.in>. Nothing to install, and no account.
 ## What you can make
 
 - **Music:** notes, rhythms, chords, keys, meters and tunings, played by instruments, synths and drums, or by a sound you record.
-- **Drawings:** a turtle for each stack of blocks moves over the stage and draws, in time with the music.
+- **Drawings:** a turtle for each stack of blocks moves over the stage and draws, in time with the music. They can also react to each note and drum.
 - **Programs and games:** loops, choices, variables, actions and broadcasts, with blocks that react to the keyboard, the mouse, the microphone and the camera.
 
 ## What is in the app
 
-- **A quick start:** pick Starter, Music, Art or Studio, and its blocks and tools show first. There are 180 example projects, ten guided lessons, a tour, and a Guide in Help.
+- **A quick start:** pick Starter, Music, Art or Studio, and its blocks and tools show first. There are 181 example projects, ten guided lessons, a tour, and a Guide in Help.
 - **Tools that make blocks for you:** Phrase maker, Rhythm maker, Music keyboard, Hum to blocks, Chord builder and more.
-- **Tools to play with your song:** Play along lets you play its notes on a piano, Sing-along lights its words, and the Mixer sets how loud each part is.
+- **Tools to play with your song:** the Song timeline shows it from left to right, so you can move, copy and repeat its parts. Play along lets you play its notes on a piano, Sing-along lights its words, and the Mixer sets how loud each part is. Groove makes the whole song swing. Any block can play the song from there, or loop its part.
 - **Tools that show what a program does:** Live score draws it as sheet music while it plays. Code shows the blocks as JavaScript, which you can edit and turn back into blocks.
 - **Files:** open MIDI, ABC and MusicXML music. Save sound (WAV), video (MP4), pictures (PNG, SVG), sheet music (ABC, LilyPond, MusicXML), MIDI, or a web page that plays the project.
 - **Your work stays with you:** projects are kept in your browser. Save points keep older copies, and a deleted project can be restored for 30 days.

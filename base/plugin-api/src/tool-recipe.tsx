@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent, KeyboardEvent, ReactNode } from 'react';
 import { Icon } from './icons';
 import type { IconName } from './icons';
+import { useKeepFocus } from './keep-focus';
 
 /** One thing a tool can do: its words, an icon if it has one, and what pressing it does. */
 export type ToolAction = {
@@ -144,8 +145,10 @@ export type ToolActionsProps = {
 
 /** A tool's action bar: its main action first, then the others, then the ⋯ menu. It wraps when the window is narrow. */
 export function ToolActions({ main, others = [], more }: ToolActionsProps): ReactNode {
+  const bar = useRef<HTMLDivElement>(null);
+  useKeepFocus(bar);
   return (
-    <div className="rbs-tool-actions">
+    <div ref={bar} className="rbs-tool-actions">
       <ActionButton action={main} className="rbs-tool-main" />
       {others.map((action) => (
         <ActionButton key={action.name} action={action} />

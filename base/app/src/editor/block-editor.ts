@@ -59,6 +59,8 @@ export type BlockEditorParts = {
   measureText: MeasureText;
   /** Runs one stack, as a tap on it does. */
   runStack: (top: BlockId) => void;
+  /** Plays the project from the moment this block first runs, or loops the block. */
+  playFrom: (block: BlockId, isLooping: boolean) => void;
   fragments: Fragments;
   // My Blocks are kept per user, with the other user settings.
   userSettings: UserSettings;

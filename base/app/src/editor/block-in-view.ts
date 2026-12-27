@@ -11,6 +11,9 @@ import type { Camera } from './workspace-view';
 // How far a shown block stays from the edges of the clear part of the workspace, in screen px.
 const SHOW_MARGIN = 40;
 
+// A block too big for the clear part shows its start at this zoom, as smaller words can't be read.
+const READABLE_ZOOM = 0.6;
+
 function hasRoom(area: Area): boolean {
   return area.right > area.left && area.bottom > area.top;
 }
@@ -137,7 +140,7 @@ export function depthUnderBar(editor: BlockEditor, block: BlockId, bar: HTMLElem
 }
 
 /** The view that shows the block in the middle of the biggest clear part of the workspace.
- * It zooms out only when the block would not fit, never past 25%. */
+ * It zooms out only when the block would not fit, and no further than its words can be read. */
 export function findCameraShowing(
   editor: BlockEditor,
   layouts: readonly StackLayout[],
@@ -150,13 +153,9 @@ export function findCameraShowing(
   const clear = findClearArea(measured.whole, measured.covers);
   const roomWidth = Math.max(widthOf(clear) - 2 * SHOW_MARGIN, 1);
   const roomHeight = Math.max(heightOf(clear) - 2 * SHOW_MARGIN, 1);
-  const zoom = limitZoom(
-    Math.min(
-      editor.workspace.getState().camera.zoom,
-      roomWidth / widthOf(world),
-      roomHeight / heightOf(world),
-    ),
-  );
+  const now = editor.workspace.getState().camera.zoom;
+  const fit = Math.min(roomWidth / widthOf(world), roomHeight / heightOf(world));
+  const zoom = limitZoom(Math.min(now, Math.max(fit, READABLE_ZOOM)));
   const shownWidth = widthOf(world) * zoom;
   const shownHeight = heightOf(world) * zoom;
   const left = clear.left + SHOW_MARGIN + Math.max(0, (roomWidth - shownWidth) / 2);

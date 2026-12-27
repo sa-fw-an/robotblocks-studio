@@ -8,6 +8,7 @@ import {
   BlockWords,
   HiddenCountWords,
   HiddenFailureBadge,
+  LoopedBadge,
   SlotName,
   SlotSpot,
   WarningBadge,
@@ -32,6 +33,8 @@ type BlockStatus = {
   hiddenFailure: string | undefined;
   isMisplaced: boolean;
   isSelected: boolean;
+  // Set only on the block that plays again and again.
+  loopedWords: string | undefined;
   // Set only on the block that holds the target slot.
   slotTarget: SlotTarget | undefined;
 };
@@ -82,6 +85,7 @@ function describedBy(id: string, props: BlockViewProps): string | undefined {
   if (props.failure !== undefined) ids.push(`${id}-failure`);
   if (props.hiddenFailure !== undefined) ids.push(`${id}-hidden-failure`);
   if (props.isMisplaced) ids.push(`${id}-warning`);
+  if (props.loopedWords !== undefined) ids.push(`${id}-looped`);
   return ids.length === 0 ? undefined : ids.join(' ');
 }
 
@@ -185,6 +189,7 @@ export const BlockView = memo(function BlockView(props: BlockViewProps) {
       {props.isMisplaced ? (
         <WarningBadge id={`${id}-warning`} box={box} words={props.warningWords} actions={actions} />
       ) : null}
+      <LoopedBadge id={`${id}-looped`} words={props.loopedWords} />
       <FailureBubble id={`${id}-failure`} view={props} />
     </div>
   );

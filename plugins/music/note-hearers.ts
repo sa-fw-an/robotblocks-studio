@@ -1,11 +1,17 @@
 import type { BlockCtx } from '@rbs/plugin-api';
 import musicMemory from './memory';
 import type { NoteMoves } from './memory';
-import type { MoveTiming, MusicNotesService, NoteHearer, NoteTimesHearer } from './services';
+import type {
+  HeardNote,
+  MoveTiming,
+  MusicNotesService,
+  NoteHearer,
+  NoteTimesHearer,
+} from './services';
 
 /** The `music.notes` service, with the parts only music uses: telling every listener a note played, and its times. */
 export type NoteHearers = MusicNotesService & {
-  tell(ctx: BlockCtx, start: number): void;
+  tell(ctx: BlockCtx, note: HeardNote): void;
   tellBuilt(ctx: BlockCtx, note: number): void;
   tellTimes(ctx: BlockCtx, moves: NoteMoves): void;
 };
@@ -38,8 +44,8 @@ export function makeNoteHearers(): NoteHearers {
         timesHearers.delete(hearer);
       };
     },
-    tell(ctx, start) {
-      for (const hear of hearers) hear(ctx, start);
+    tell(ctx, note) {
+      for (const hear of hearers) hear(ctx, note);
     },
     tellBuilt(ctx, note) {
       for (const hearer of timesHearers) hearer.noteBuilt(ctx, note);

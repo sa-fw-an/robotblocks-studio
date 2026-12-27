@@ -355,3 +355,37 @@ test('Hide blocks in the workspace menu hides them, and then the menu only offer
 
   expect(mounted.editor.workspace.getState().isHidingBlocks).toBe(false);
 });
+
+function openMenuOn(name: string): string[] {
+  fireEvent.contextMenu(findBlock(name), { clientX: 20, clientY: 20 });
+  const menu = screen.getByRole('menu', { name: 'Block menu' });
+  return within(menu)
+    .getAllByRole('menuitem')
+    .map((item) => item.textContent);
+}
+
+test('Play from here and Loop this part start the run at the block', async () => {
+  const mounted = await mountEditor(project);
+
+  openMenuOn('step 1');
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Play from here' }));
+  openMenuOn('step 1');
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Loop this part' }));
+
+  expect(mounted.playedFrom).toEqual([
+    { block: 'a1', isLooping: false },
+    { block: 'a1', isLooping: true },
+  ]);
+});
+
+test('a Start block and a block in no Start stack have no Play from here', async () => {
+  await mountEditor(project);
+
+  for (const name of ['start', 'tag']) {
+    const items = openMenuOn(name);
+    expect(items).toContain('Duplicate');
+    expect(items).not.toContain('Play from here');
+    expect(items).not.toContain('Loop this part');
+    fireEvent.keyDown(screen.getByRole('menu', { name: 'Block menu' }), { key: 'Escape' });
+  }
+});

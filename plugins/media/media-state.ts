@@ -94,7 +94,7 @@ function makeService(api: PluginApi, state: MediaState): MediaService {
         .assets.filter((asset) => asset.type.startsWith('audio/') && state.urls.has(asset.id))
         .map((asset) => soundInstrumentOf(asset.id)),
     speak: (at, text, volume) => {
-      if (api.engine.isRendering()) return;
+      if (api.engine.isRendering() || api.time.isSkipped(at)) return;
       state.hasSpoken = true;
       api.time.bookVisual(at, () => {
         const utterance = new SpeechSynthesisUtterance(text);

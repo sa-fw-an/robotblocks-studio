@@ -161,6 +161,14 @@
       "label": "Instrumento",
       "help": "El instrumento con el que suenan las notas, hasta que un bloque elija otro."
     },
+    "swing": {
+      "label": "Swing",
+      "help": "Cuánto más tarde suenan las corcheas a contratiempo, de 0 a 100. 100 es un swing de jazz: larga, corta, larga, corta."
+    },
+    "human-touch": {
+      "label": "Toque humano",
+      "help": "Cuánto se aparta cada nota de su momento y su volumen exactos, de 0 a 100, como cuando toca una persona."
+    },
     "pitch-names": {
       "label": "Nombres de las notas",
       "help": "Muestra las alturas como solfeo (do, re, mi), letras (C, D, E) o nombres indios orientales (sa, re, ga).",
@@ -1242,5 +1250,8 @@
   "mix": {
     "stackVolume": "volumen de la pila",
     "songVolume": "volumen de la canción"
+  },
+  "groove": {
+    "change": "groove"
   }
 }

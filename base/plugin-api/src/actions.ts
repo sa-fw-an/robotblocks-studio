@@ -1,3 +1,5 @@
+import type { BlockId } from './project';
+
 /** Something one press in the app does, like opening a tool or saving a picture: its name for `run`, and its words. */
 export type AppAction = { name: string; words: string };
 
@@ -11,4 +13,6 @@ export type ActionsApi = {
   rename(title: string): Promise<void>;
   /** Turns plugins on, by name, as their switches in Settings do. What they need comes on too, and every plugin starts again. */
   turnOnPlugins(plugins: readonly string[]): void;
+  /** Plays the whole project from the moment this block first runs, or with `isLooping` plays the block again and again until Stop. Gives false, and plays nothing, when Play never gets to the block, or a looped block takes no time. */
+  playFrom(block: BlockId, options?: { isLooping?: boolean }): Promise<boolean>;
 };

@@ -3,7 +3,13 @@ import { createTestClock } from '@rbs/engine';
 import type { TestClock } from '@rbs/engine';
 import type { CatalogEntry } from '@rbs/kernel';
 import { defineBlock, definePlugin, PLUGIN_API_VERSION } from '@rbs/plugin-api';
-import type { PlainObject, PlainValue, PluginContents, SentMessage } from '@rbs/plugin-api';
+import type {
+  BlockId,
+  PlainObject,
+  PlainValue,
+  PluginContents,
+  SentMessage,
+} from '@rbs/plugin-api';
 import type { SoundService } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
 import type { PeopleStore } from '@rbs/app';
@@ -157,6 +163,26 @@ export async function runLive(base: TestBase): Promise<void> {
     throw new Error(`The run is still running after ${MOST_TICKS} ticks`);
   }
   await messagesDelivered();
+}
+
+/** The first block of this kind in the open project. */
+export function blockNamed(base: Base, name: string): BlockId {
+  const found = Object.entries(base.program.read().blocks).find(([, block]) => block.name === name);
+  if (found === undefined) throw new Error(`The project has no ${name}`);
+  return found[0];
+}
+
+/** Plays from a block, or loops it. A search longer than one tick goes on at the next one, and no sound is made meanwhile. */
+export async function playFrom(base: TestBase, block: BlockId, isLooping: boolean): Promise<void> {
+  let answer: string | undefined;
+  void base.engine.playFrom({ block, seed: 1, isLooping }).then((given) => {
+    answer = given;
+  });
+  while (answer === undefined) {
+    await new Promise((resolve) => setImmediate(resolve));
+    if (base.engine.status() === 'stopped') base.clock.advance(0);
+  }
+  if (answer !== 'playing') throw new Error(`The block can't be played: ${answer}`);
 }
 
 export function hearMessages(base: Base, name: string): SentMessage[] {

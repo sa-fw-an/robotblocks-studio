@@ -60,23 +60,6 @@
 
 .mixer-volume {
   display: grid;
-  grid-template-columns: 1fr 2.5rem;
-  align-items: center;
-  column-gap: 0.5rem;
-}
-
-.rbs-tool-body .mixer-slider {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  accent-color: var(--ui-accent);
-}
-
-.mixer-number {
-  font-variant-numeric: tabular-nums;
-  text-align: end;
 }
 
 .mixer-level {
@@ -85,6 +68,8 @@
   position: relative;
   overflow: hidden;
   height: 0.375rem;
+  /* As wide as the slider above, without its number. */
+  margin-inline-end: 3rem;
   border: 1px solid var(--ui-border);
   border-radius: 0.1875rem;
   background: var(--rbs-surface-sunken);
@@ -110,11 +95,11 @@
 
 /* A stack that is muted, or left out by a solo, steps back. */
 .rbs-tool-body .mixer-row[data-silent] .mixer-name,
-.mixer-row[data-silent] .mixer-number {
+.mixer-row[data-silent] .rbs-tool-slider-number {
   color: var(--ui-muted);
 }
 
-.rbs-tool-body .mixer-row[data-silent] .mixer-slider {
+.rbs-tool-body .mixer-row[data-silent] .rbs-tool-slider-track {
   opacity: 0.5;
   accent-color: var(--ui-muted);
 }

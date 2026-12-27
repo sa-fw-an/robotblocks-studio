@@ -1,0 +1,35 @@
+{
+  "title": "Baile",
+  "description": "Bloques que hacen que los dibujos se muevan con la música.",
+  "palettes": { "dance": "Baile" },
+  "when-drum-plays": {
+    "label": "al sonar un tambor",
+    "slots": { "drum": "tambor" },
+    "options": {
+      "any": "cualquier tambor",
+      "kick": "bombo",
+      "snare": "redoblante",
+      "clap": "palmada",
+      "hi-hat": "charles",
+      "tom": "tom",
+      "bell": "campana o platillo"
+    },
+    "help": "Ejecuta los bloques de dentro cada vez que suena un tambor en otra pila. Si vuelve a sonar antes de que terminen, empiezan otra vez desde arriba. Lo que tocan los bloques de dentro no inicia otros bloques de baile.",
+    "searchWords": "bailar, ritmo, reaccionar, música, visual"
+  },
+  "when-note-plays": {
+    "label": "al sonar una nota",
+    "help": "Ejecuta los bloques de dentro cada vez que suena una nota en otra pila, una sola vez por acorde. Si suena otra nota antes de que terminen, empiezan otra vez desde arriba. Lo que tocan los bloques de dentro no inicia otros bloques de baile.",
+    "searchWords": "bailar, melodía, reaccionar, música, visual"
+  },
+  "music-loudness": {
+    "label": "volumen de la música",
+    "help": "Lo fuerte que suena la música ahora, de 0 a 100. Cada nota y cada tambor empieza con su volumen y baja a 0 al terminar. De todo lo que suena, cuenta lo más fuerte.",
+    "searchWords": "volumen, fuerte, suave, bailar, nivel"
+  },
+  "note-height": {
+    "label": "altura de la nota",
+    "help": "Lo aguda que fue la última nota, de 0 (grave) a 100 (aguda). C4 es 40, y cada octava suma 20. En un acorde cuenta la nota más aguda. 0 antes de la primera nota.",
+    "searchWords": "agudo, grave, tono, bailar, melodía"
+  }
+}

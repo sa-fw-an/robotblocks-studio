@@ -53,6 +53,7 @@ export function useWorkspaceStatus(
       ),
     [failed, editor],
   );
+  const loopedBlock = useStore(editor.feedback.store, (state) => state.loopedBlock);
   const hiddenFailures = useHiddenFailures(editor, project, failed);
   const misplaced = useMemo(() => listMisplacedBlocks(project, editor.registry), [project, editor]);
   // Only what the drag lifts, never its pointer, so a pointer move redraws no stack.
@@ -72,11 +73,13 @@ export function useWorkspaceStatus(
       misplaced,
       moving,
       selected,
+      loopedBlock,
+      loopedWords: editor.findText('editor.loopedBlock'),
       warningWords: (box: BlockBox) =>
         belongsInsideWords(editor, project.blocks[box.id]?.name ?? ''),
       expandWords: editor.findText('editor.expandBadge'),
     }),
-    [failures, hiddenFailures, misplaced, moving, selected, editor, project],
+    [failures, hiddenFailures, misplaced, moving, selected, loopedBlock, editor, project],
   );
 }
 

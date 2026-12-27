@@ -44,6 +44,10 @@
       "title": "Dónde empieza un programa",
       "text": "{window.play} ejecuta cada pila que tiene un bloque {logic.start.label} arriba.\nCon dos bloques {logic.start.label}, las dos pilas van a la vez. Cada una tiene su propia tortuga."
     },
+    "playFrom": {
+      "title": "Escucha solo una parte",
+      "text": "Abre el menú de un bloque y elige {editor.playFromHere}. El programa empieza en ese bloque, con todo lo anterior ya hecho.\n{editor.loopThisPart} reproduce el bloque y lo que hay dentro una y otra vez, hasta que pulses {window.stop}. Si cambias algo mientras tanto, lo oyes en la siguiente vuelta."
+    },
     "delete": {
       "title": "Quita un bloque",
       "text": "Abre el menú del bloque y elige {editor.delete}, o pulsa la tecla Supr. El bloque espera en {editor.trash}, así que puedes recuperarlo."
@@ -120,6 +124,10 @@
       "title": "Rellena una forma",
       "text": "{turtle.fill.label} pinta por dentro la forma que dibujas en su boca."
     },
+    "dance": {
+      "title": "Baila con la música",
+      "text": "{dance.when-note-plays.label} ejecuta sus bloques cada vez que suena una nota en otra pila. {dance.when-drum-plays.label} hace lo mismo con un tambor. Ponlo junto a una melodía y pulsa {window.play}."
+    },
     "stage": {
       "title": "El escenario",
       "text": "El escenario tiene sus propios botones. {stage.buttons.grid} muestra líneas que te ayudan a encontrar un lugar. {stage.buttons.clear} quita el dibujo, y tus bloques se quedan."
@@ -152,9 +160,13 @@
       "title": "Haz música",
       "text": "En {phrase-maker.title} marcas cuadros en una cuadrícula para escribir una melodía. En {music-keyboard.title} tocas teclas de piano. En {hum.title} tarareas tú la melodía. En {rhythm-maker.title} divides la línea de un tambor en un ritmo.\nCuando te guste lo que oyes, la herramienta lo convierte en bloques."
     },
+    "arrange": {
+      "title": "Ordena tu canción",
+      "text": "{song-timeline.title} muestra tu canción de izquierda a derecha. Cada acción que toca tu bloque de inicio es una caja, tan ancha como lo que dura: una introducción, una estrofa, un estribillo.\nPulsa una caja y arrástrala a otro lugar, haz que suene más veces, cópiala, cámbiale el nombre o quítala. Los bloques cambian igual, y {song-timeline.undo} quita un cambio.\n¿Tu canción es una sola pila larga de bloques? Pulsa la caja y elige {song-timeline.actions.makePart}. Los bloques pasan a una acción, y la canción suena igual."
+    },
     "perform": {
       "title": "Toca y canta tu canción",
-      "text": "En {play-along.title} las notas de tu canción caen hacia un piano y tú las tocas. {sing-along.title} muestra la letra de tu canción e ilumina cada palabra cuando se canta.\nEn {mixer.title} eliges el volumen de cada pila. Allí también puedes silenciar una pila o escucharla sola."
+      "text": "En {play-along.title} las notas de tu canción caen hacia un piano y tú las tocas. {sing-along.title} muestra la letra de tu canción e ilumina cada palabra cuando se canta.\nEn {mixer.title} eliges el volumen de cada pila. Allí también puedes silenciar una pila o escucharla sola. {groove.title} hace que toda la canción tenga swing, o que suene como si la tocaran personas."
     },
     "see": {
       "title": "Mira qué pasa",

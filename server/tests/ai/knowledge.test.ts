@@ -71,3 +71,9 @@ test("the app's own knowledge finds the app's note block for a question about no
 
   expect(found.map((document) => document.id)).toContain('block:music.note');
 });
+
+test("the app's own knowledge tells what a tool without blocks is for", () => {
+  const found = loadKnowledge().search('how do I make my song swing', 3, ['plugin']);
+
+  expect(found.map((document) => document.id)).toContain('plugin:groove');
+});

@@ -77,7 +77,13 @@ export type {
   ReadFileResult,
   ReplaceKeeper,
 } from './files';
-export type { Booking, EndReason, HeadlessRender, RenderOptions } from './headless-render';
+export type {
+  BlockTime,
+  Booking,
+  EndReason,
+  HeadlessRender,
+  RenderOptions,
+} from './headless-render';
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
 export { firstFreeName, followRenames } from './incoming';
 export { nameKey } from './name-key';
@@ -100,6 +106,7 @@ export type {
   PieceProps,
   PieceSpace,
 } from './pieces';
+export { useKeepFocus } from './keep-focus';
 export { useRedrawOnProjectChange } from './redraw-on-change';
 export { useUnsavedWork } from './unsaved-work';
 export { isMotionReduced } from './motion-reduced';
@@ -175,6 +182,10 @@ export type {
   ToolMoreMenuProps,
   ToolStatusLineProps,
 } from './tool-recipe';
+export { ToolPlayActions, useIsRunning } from './tool-play-actions';
+export type { ToolPlayActionsProps } from './tool-play-actions';
+export { ToolSlider } from './tool-slider';
+export type { ToolSliderProps } from './tool-slider';
 export type { TextApi } from './text';
 export type {
   PlayProjectOptions,

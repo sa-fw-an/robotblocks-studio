@@ -72,6 +72,7 @@ function makeBase(
   blocks: Record<string, ProjectBlock>,
   triggered: Triggered[],
   render: { isOn: boolean },
+  unheard: { isOn: boolean },
 ): BaseParts {
   const base = makeBaseStandIns();
   base.findText = (key) => key;
@@ -80,6 +81,7 @@ function makeBase(
     trigger: (name, data, options) => triggered.push({ name, data, home: options?.home }),
     isRendering: () => render.isOn,
   };
+  base.time = { ...base.time, isSkipped: () => unheard.isOn };
   base.program = { ...base.program, read: () => projectWith(blocks) };
   return base;
 }
@@ -108,7 +110,9 @@ export async function startSensors(
   const triggered: Triggered[] = [];
   // A headless render the test can switch on, as the engine does while one runs blocks.
   const render = { isOn: false };
-  const base = makeBase(blocks, triggered, render);
+  // The way to a later block, which a run that starts there passes over.
+  const unheard = { isOn: false };
+  const base = makeBase(blocks, triggered, render, unheard);
   const kernel = await startWithBase(
     [
       { info, load: () => Promise.resolve(contents) },
@@ -126,6 +130,7 @@ export async function startSensors(
     stage: fake.stage,
     triggered,
     render,
+    unheard,
     sensors: api.services.get<SensorsService>('sensors'),
     // Messages are delivered after the sender's step, so this waits for that.
     pressKey: async (key: string) => {

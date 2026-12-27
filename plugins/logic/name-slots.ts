@@ -4,7 +4,8 @@ import type { BlockId, Incoming, IncomingSlot, Project, SlotDefinition } from '@
 /** One slot holding a name of some kind, like a variable name, in any plugin's block. */
 export type NameSlot = { block: BlockId; blockName: string; slot: string; name: string };
 
-function isNameSlotOf(slot: SlotDefinition, kind: string): boolean {
+/** Whether a slot holds a name of this kind, like `logic.action`. */
+export function isNameSlotOf(slot: SlotDefinition, kind: string): boolean {
   if (slot.type !== 'name' || slot.options === undefined) return false;
   return 'kind' in slot.options && slot.options.kind === kind;
 }

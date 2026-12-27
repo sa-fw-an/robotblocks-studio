@@ -15,7 +15,7 @@ a stack's pickup and for edits.
 - **Play** comes first in the bar; the status line says what an edit did. The score is kept from
   its start, so a window opened mid-run shows the whole run. A new run empties it at `run.started`
   or its first `run.threadStarted`, whichever comes first after `run.finished` or `run.stopped`;
-  Stop leaves it on screen. A headless render never reaches it.
+  Stop leaves it on screen. Each pass of a looped part (`run.passEnded`) starts it afresh too. A headless render never reaches it.
 - Each thread is named by its Start block, or "turtle 2" without one; ids count from 1 in the
   order of `run.threadStarted`. The window draws at most once a screen frame, after a change.
 - Everything sits at the run time it happened: x is seconds × 100 pixels, so the rows line up

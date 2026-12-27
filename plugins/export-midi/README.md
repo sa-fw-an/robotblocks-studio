@@ -8,6 +8,7 @@ music programs.
 - It asks for a headless render of the project (up to 10 minutes; a `forever` program is cut
   there), then writes the file from that one render, so it matches live play.
 - Notes come from the render's `sound.note` and `sound.hit` bookings, at their exact run times.
+- The project's groove is in those times and volumes, so the file swings as the song does. Its beats and tempo stay even.
 - A muted or soloed-out stack is left out, as in every export: exports follow what you hear.
 - A project with no note or drum MIDI can write (none played, or each at volume 0 or out of
   MIDI's range) makes no file: a warning says there is nothing to save.

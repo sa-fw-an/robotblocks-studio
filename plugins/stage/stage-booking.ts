@@ -192,13 +192,26 @@ export function findStage(api: PluginApi): Stage {
   return stage;
 }
 
-// The run is about to start, so this is not a run-time change and is not booked.
-/** Play: puts the stage back, keeping the drawing if `isKeepingDrawing`. */
-export function resetStage(stage: Stage, isKeepingDrawing: boolean): void {
+function forgetLastRun(stage: Stage, isKeepingDrawing: boolean): void {
   if (!isKeepingDrawing) stage.middle = { x: 0, y: 0 };
   stage.sprites.clear();
   stage.hasDrawn = false;
+}
+
+// The run is about to start, so this is not a run-time change and is not booked.
+/** Play: puts the stage back, keeping the drawing if `isKeepingDrawing`. */
+export function resetStage(stage: Stage, isKeepingDrawing: boolean): void {
+  forgetLastRun(stage, isKeepingDrawing);
   resetPicture(stage.picture, isKeepingDrawing);
+}
+
+/** A loop begins again: the picture is put back only once the end of the last pass has been seen. */
+export function restartStage(api: PluginApi, isKeepingDrawing: boolean): void {
+  const stage = findStage(api);
+  forgetLastRun(stage, isKeepingDrawing);
+  api.time.bookVisual(0, () => {
+    resetPicture(stage.picture, isKeepingDrawing);
+  });
 }
 
 // The grid, a kept drawing and the loaded pictures belong to the project that made them, so another project starts without them.

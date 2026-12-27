@@ -14,7 +14,7 @@ export default definePlugin({
   start(api) {
     const service: ExportSvgService = {
       saveWhenHeard(fileName, runTime, hasBackground) {
-        if (api.engine.isRendering()) return;
+        if (api.engine.isRendering() || api.time.isSkipped(runTime)) return;
         // Waiting until the run time is heard lets the stage show every line drawn before it.
         api.time.bookVisual(runTime, () => {
           const stage = api.services.get<StagePictureService>('stage.picture');

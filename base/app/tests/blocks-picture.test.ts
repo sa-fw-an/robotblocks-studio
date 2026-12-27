@@ -51,6 +51,7 @@ async function layoutsOf(project: Project = PROJECT) {
       // Eight px a letter, so the layout is the same on every computer.
       measureText: (text) => text.length * 8,
       runStack: () => undefined,
+      playFrom: () => undefined,
       fragments: makeFragments({
         setup: world.setup,
         readProject: () => world.source.read(),
@@ -64,6 +65,7 @@ async function layoutsOf(project: Project = PROJECT) {
       people: makePeopleStore(),
       messages: world.kernel.messages,
       takeDueHighlights: () => [],
+      loopedBlock: () => undefined,
       source: world.source,
       viewStates: makeUserSettings(makeMemoryDatabase()),
     }),

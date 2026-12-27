@@ -4,6 +4,7 @@ import type {
   BlockCtx,
   BlockDefinition,
   BlockId,
+  BlockTime,
   MayPause,
   MouthOptions,
   RunResult,
@@ -188,6 +189,16 @@ function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
   return { definition, ctx: makeCtx(run, id, block, found), slots };
 }
 
+// Gives the function to call when the block ends.
+function startTiming({ state, thread }: StackRun, block: BlockId): () => void {
+  if (!state.timedBlocks.has(block)) return () => undefined;
+  const time: BlockTime = { block, thread: thread.info.id, start: thread.time, end: undefined };
+  state.blockTimes.push(time);
+  return () => {
+    time.end = thread.time;
+  };
+}
+
 function* runCommand(run: StackRun, id: BlockId): MayPause<Signal | undefined> {
   const entered = yield* enterBlock(run, id);
   const { definition, ctx, slots } = entered;
@@ -199,7 +210,9 @@ function* runCommand(run: StackRun, id: BlockId): MayPause<Signal | undefined> {
   ) {
     throw new Error(`${definition.name} can't run in a stack: it is a ${definition.shape} block`);
   }
+  const endTiming = startTiming(run, id);
   const signal = yield* finishRun(entered, () => definition.run?.(ctx, slots));
+  endTiming();
   run.thread.activeBlocks.pop();
   return signal ?? undefined;
 }

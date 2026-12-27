@@ -1,11 +1,11 @@
 import type { Booking, SentMessage } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { hertzOfKey, nearestKey, readSong } from '../read-song';
-import { meterChanged, notePlayed, threadStarted } from './make-song';
+import { barsOf, meterChanged, notePlayed, threadStarted } from './make-song';
 
 const SETTINGS = {
   a4: 440,
-  barStartOf: () => ({ meter: { beats: 4, barLength: 1 }, secondsPerWhole: 2, pickup: 0 }),
+  barsOf: () => barsOf(1),
 };
 
 function read(messages: SentMessage[], bookings: Booking[] = []) {
@@ -95,15 +95,18 @@ test('each stack that plays pitches is a part, with its name, and its threads ar
   ]);
 });
 
-test("a part's bars follow its own meter", () => {
-  const notes = [0, 1, 2, 3, 4, 5].map((quarter) => notePlayed(`${String(quarter)}/4`));
+test("a part's bars are counted from its first thread, to the end of its last note", () => {
+  const first = [meterChanged(3, '1/4'), notePlayed('0'), notePlayed('1/4')];
+  const second = [threadStarted('s1'), notePlayed('0', { thread: 2, start: 4 })];
+  const count = vi.fn(() => barsOf(2));
 
-  const [part] = read([threadStarted('s1'), meterChanged(3, '1/4'), ...notes]).parts;
+  const { parts } = readSong(
+    { messages: [threadStarted('s1'), ...first, ...second], bookings: [], endReason: 'finished' },
+    { a4: 440, barsOf: count },
+  );
 
-  expect(part?.bars.map(({ at, beats }) => [at, beats])).toEqual([
-    [0, 3],
-    [1.5, 3],
-  ]);
+  expect(count).toHaveBeenCalledWith('s1', first, 4.5);
+  expect(parts[0]?.bars).toEqual(barsOf(2));
 });
 
 test('every sound keeps its stack, and the master volume is worked into it', () => {
@@ -126,4 +129,12 @@ test('a song cut at the longest time says so', () => {
     true,
   );
   expect(read([]).isCut).toBe(false);
+});
+
+test('with a groove a note is pressed when it is heard, and a tied one is still one long note', () => {
+  const first = notePlayed('0', { heardStart: 0.01, heardLength: 0.6 });
+  const tied = notePlayed('1/4', { heldHz: [440], heardStart: 0.63, heardLength: 0.37 });
+
+  expect(notesOf([first])).toEqual([[57, 0.01, 0.6]]);
+  expect(notesOf([first, tied])).toEqual([[57, 0.01, 0.99]]);
 });

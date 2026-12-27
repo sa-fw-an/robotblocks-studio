@@ -72,13 +72,17 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **dropdown** | A button that shows the current choice and opens a list to pick another: the Plugin API's `Dropdown`. | select, combobox |
 | **tool recipe** | The one layout every tool window follows: an action bar with one main action, the work, and a status line. See [change-the-ui.md](change-the-ui.md#the-tool-recipe). | template, layout kit |
 | **mix** | How loud each stack plays next to the others, and the whole song: what the Mixer tool sets. A stack's volume in the mix comes after its own volume blocks. Code calls it `mixVolume`. | balance, master (the **master volume** is a block's) |
+| **groove** | How the whole song is played: its **swing** (off-beat notes come later) and its **human touch** (each note a tiny bit late, and a little louder or softer). The Groove tool sets it. It moves the sound only, never the blocks. | feel, shuffle, humanize |
 | **level** | The bar in the Mixer that shows how loud a stack sounds now. | meter (a **meter** is 3/4) |
 | **lesson** | One guided step of the Lessons tool's quest: a story, starter blocks, a goal that Check my work checks, and badges. | practice level, exercise |
 | **badge** | A mark a learner earns in a lesson, for its goal or for a hidden discovery. Finishing an island's lessons earns its island badge. | achievement, trophy |
 | **Explorer Journal** | The Lessons tool's book: a page for each finished lesson with the learner's memories, and their own note pages. Kept in this browser, never in the project. | diary, notebook |
 | **moment** | What the microphone hears in 0.02 seconds of someone's voice: when, how loud, and its pitch. | sample |
+| **dance stack** | A stack whose Start block waits for the music: `when a drum plays` or `when a note plays`. | listener, visualizer |
 | **heard note** | A note Hum to blocks finds in the moments, with its start and end in seconds. Snapped to note values, the heard notes are the **tune** the tool shows. | detection, transcription |
 | **part** | What one stack plays in the Play along tool, for a person to play: its pitches. The other stacks' sounds go with it. | track, voice |
+| **song part** | In the Song timeline, an action that a Start's song plays, like a verse: one box, as wide as it lasts. The tool itself just says "part". | section, clip, region |
+| **box** | One thing the Song timeline shows in a row: a song part, or other blocks that stand together. | block (a **block** is one piece in the editor), tile |
 | **count-in** | One bar of clicks before a song in Play along starts or goes on, so the player feels the beat. | countdown |
 | **Wait for me** | The way of playing in Play along where the song stands still at each note until its keys are pressed. | practice mode, step mode |
 
@@ -111,6 +115,8 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **verse** | One set of words for a tune. A note with a print block for each verse sings the next one each time it comes again. | stanza, couplet |
 | **voice** | In Sing-along, one running stack whose notes have words. | singer, part |
 | **headless run** | A run with no screen and no waiting, for exports and tests. | |
+| **heard part** | The stretch of run time a run is heard for: all of it from Play, less when it starts at a block (Play from here) or loops one (Loop this part). | range, region |
+| **loop pass** | One time through the heard part, while a part loops. | round, iteration |
 | **booking** | Something a block asks to happen at a run time, like a note or a line. | |
 | **red block** | A block that failed: it turns red with a kind message. | |
 

@@ -25,3 +25,12 @@ test('drums.names gives back a name it does not know as it is', async () => {
 
   expect(names.nameOf('sampler.my-sound')).toBe('sampler.my-sound');
 });
+
+test('drums.names tells the kind of each drum, and of no other sound', async () => {
+  const names = await findNames();
+
+  expect(names.kindOf('drums.soft-snare')).toBe('snare');
+  expect(names.kindOf('drums.crash')).toBe('bell');
+  expect(names.kindOf('drums.taiko')).toBeUndefined();
+  expect(names.kindOf('drums.white-noise')).toBeUndefined();
+});

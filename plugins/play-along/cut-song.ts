@@ -1,5 +1,6 @@
 import { endOfNotes, SAME_TIME_SECONDS } from './song';
-import type { PracticeSong, SongBar } from './song';
+import type { PlayedBar } from '../music/services';
+import type { PracticeSong } from './song';
 
 /** Bars in a row, by their numbers: `first` to `last`, both played. */
 export type BarRange = { first: number; last: number };
@@ -18,7 +19,7 @@ function moveInside<Item extends Timed>(
     .map((item) => ({ ...item, at: item.at + shift }));
 }
 
-function barsOf(bars: readonly SongBar[], { first, last }: BarRange): SongBar[] {
+function barsOf(bars: readonly PlayedBar[], { first, last }: BarRange): PlayedBar[] {
   return bars.filter(({ number }) => number >= first && number <= last);
 }
 

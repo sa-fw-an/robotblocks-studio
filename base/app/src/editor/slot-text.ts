@@ -24,6 +24,13 @@ export function slotValueText(
   return UNKNOWN_VALUE;
 }
 
+/** The words of a dropdown's choice, as its picker shows them. A choice without words shows as it is. */
+export function choiceWords(findText: FindText, blockName: string, choice: string): string {
+  const key = `${blockName}.options.${choice}`;
+  const words = findText(key);
+  return words === key ? choice : words;
+}
+
 /** The words cut to fit the slot, with "…" when they are longer. */
 export function shortText(text: string): string {
   return text.length <= SHORT_TEXT_LENGTH ? text : `${text.slice(0, SHORT_TEXT_LENGTH)}…`;

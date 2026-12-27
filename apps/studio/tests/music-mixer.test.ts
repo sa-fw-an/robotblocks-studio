@@ -6,7 +6,7 @@ import type { HitBooking, NoteBooking } from '../../../plugins/sound/services';
 import { runMusicText } from './music-base';
 import { block, noteOf, projectText, times } from './music-rhythm-project';
 import type { TestBlock } from './music-rhythm-project';
-import { hearMessages, makeTestPlugin, openProject } from './test-base';
+import { blockNamed, hearMessages, makeTestPlugin, openProject, playFrom } from './test-base';
 import { quietSoundService, runLive, startTestBase } from './test-base';
 
 const TUNE = { tune: [noteOf('1/4', 'la')] };
@@ -108,6 +108,18 @@ test('a drag sounds from the next note and in a held one, and is one undo step o
   base.program.undo();
   expect(mixer.listStacks()[0]?.volume).toBe(100);
   expect(base.program.read().pluginData).toEqual({});
+});
+
+test('a slider held through the end of a loop pass is still heard in the next', async () => {
+  const { base, mixer, booked } = await startMixer(
+    projectText([[block('logic.repeat', { times: 2 }, [noteOf('1/4')])]]),
+  );
+  await playFrom(base, blockNamed(base, 'logic.repeat'), true);
+  mixer.dragVolume(mixer.listStacks()[0]?.stack ?? '', 30);
+  for (let tick = 0; tick < 80; tick++) base.clock.advance(0.025);
+
+  expect(booked.length).toBeGreaterThan(2);
+  expect(booked.at(-1)?.mixVolume).toBe(30);
 });
 
 test('an on-every-beat action moves the level of the stack that asked for it', async () => {

@@ -63,13 +63,16 @@ export type NotePlayed = {
   hz: number[];
   // The hertz of the pitches a tie held on from the note before.
   heldHz: number[];
+  // Only when the project's groove moved the sound: when it was booked, and its volume before.
+  heardStart?: number;
+  writtenVolume?: number;
   // The note block, and the block of its first pitch in every note a tie joined, earlier first.
   blocks: string[];
   // A note of a muted or soloed-out stack, which exports leave out.
   isSilent: boolean;
 };
 
-// A note's sounds are booked at the same run time as its message's `start`.
+// A note's sounds are booked at its message's `start`, or at `heardStart` when it has one.
 function soundingKey(thread: number, at: number): string {
   return `${String(thread)}@${at.toFixed(9)}`;
 }
@@ -94,7 +97,8 @@ function readNote(
 ): PlayedNote {
   const lyrics = lyricsOf(played.blocks);
   const { articulation, hairpin, isAccented } = played;
-  const volume = volumes.get(soundingKey(played.thread, played.start));
+  const booked = volumes.get(soundingKey(played.thread, played.heardStart ?? played.start));
+  const volume = booked === undefined ? undefined : (played.writtenVolume ?? booked);
   return {
     pitches: played.pitches.map((text, index) => {
       const hz = played.hz[index];
@@ -137,6 +141,11 @@ function readMarkings(data: PlainObject) {
     ...(articulation === undefined ? {} : { articulation }),
     ...(hairpin === undefined ? {} : { hairpin }),
   };
+}
+
+function readGroove({ heardStart, writtenVolume }: PlainObject) {
+  if (typeof heardStart !== 'number' || typeof writtenVolume !== 'number') return {};
+  return { heardStart, writtenVolume };
 }
 
 function textListIn(data: PlainValue, field: string): string[] {
@@ -182,7 +191,7 @@ export function readNotePlayed(data: PlainValue): NotePlayed | undefined {
     blocks: blocksOf(data),
     isSilent,
   };
-  return { ...fields, ...readMarkings(data) };
+  return { ...fields, ...readMarkings(data), ...readGroove(data) };
 }
 
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each.

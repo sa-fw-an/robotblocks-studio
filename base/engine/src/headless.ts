@@ -1,6 +1,6 @@
-import type { Booking, EndReason } from '@rbs/plugin-api';
+import type { BlockId, BlockTime, Booking, EndReason } from '@rbs/plugin-api';
 import { createEngineState, sendRunMessage } from './engine-state';
-import type { EngineState, RunMessage, RunParts } from './engine-state';
+import type { EngineState, Renders, RunMessage, RunParts } from './engine-state';
 import { prepareRun, startPlayRun } from './run-start';
 import { runThread } from './run-thread';
 import { nextThread } from './scheduler';
@@ -14,6 +14,8 @@ const MOST_KEPT = 2_000_000;
 export type HeadlessOptions = {
   seed: number;
   maxTime?: number;
+  maxBlocks?: number;
+  timeBlocks?: readonly BlockId[];
 };
 
 export type HeadlessResult = {
@@ -22,6 +24,7 @@ export type HeadlessResult = {
   bookings: Booking[];
   endReason: EndReason;
   endTime: number;
+  blockTimes?: BlockTime[];
 };
 
 /** A headless run whose plugins are ready: what it has sent so far, and its engine state. */
@@ -32,17 +35,45 @@ function furthestTime(state: EngineState): number {
   return Math.max(state.latestTime, ...[...state.threads.values()].map((thread) => thread.time));
 }
 
-// No real clock: time jumps straight to the next waiting thread.
-function runToEnd({ state, messages }: PreparedRun, options: HeadlessOptions): EndReason {
-  const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
+/** Runs the next waiting thread: time jumps straight to it, with no real clock. Gives why the run is over, once it is. */
+export function runNextThread(
+  { state, messages }: PreparedRun,
+  maxTime: number = DEFAULT_MAX_TIME_SECONDS,
+): EndReason | undefined {
+  const thread = nextThread(state);
+  if (thread === undefined) return 'finished';
+  if (thread.time > maxTime) return 'timeLimit';
+  runThread(state, thread);
+  if (state.blocksAllowed === 0 || state.mouthsAllowed <= 0) return 'blockLimit';
+  const kept = messages.length + state.bookings.length + state.blockTimes.length;
+  return kept > MOST_KEPT ? 'blockLimit' : undefined;
+}
+
+function runToEnd(prepared: PreparedRun, maxTime: number | undefined): EndReason {
   for (;;) {
-    const thread = nextThread(state);
-    if (thread === undefined) return 'finished';
-    if (thread.time > maxTime) return 'timeLimit';
-    runThread(state, thread);
-    if (state.blocksAllowed === 0 || state.mouthsAllowed <= 0) return 'blockLimit';
-    if (messages.length + state.bookings.length > MOST_KEPT) return 'blockLimit';
+    const reason = runNextThread(prepared, maxTime);
+    if (reason !== undefined) return reason;
   }
+}
+
+/** Runs blocks for a render, so booking services record instead of playing. */
+export function asRender<Result>(renders: Renders, state: EngineState, act: () => Result): Result {
+  renders.running = state;
+  renders.latest = state;
+  try {
+    return act();
+  } finally {
+    renders.running = undefined;
+  }
+}
+
+/** Starts a prepared headless run's threads, before any block runs. */
+export function startHeadless({ state }: PreparedRun, options: HeadlessOptions): void {
+  if (options.timeBlocks !== undefined) state.timedBlocks = new Set(options.timeBlocks);
+  startPlayRun(state, options.seed, { isHeadless: true });
+  const maxBlocks = Math.min(options.maxBlocks ?? MAX_BLOCKS, MAX_BLOCKS);
+  state.blocksAllowed = maxBlocks;
+  state.mouthsAllowed = maxBlocks;
 }
 
 /** The waiting part of a headless run: every plugin gets ready, like loading sounds. */
@@ -61,14 +92,14 @@ export async function prepareHeadless(parts: RunParts): Promise<PreparedRun> {
 /** The rest of a headless run, with no waiting at all, so nothing else runs while it goes. */
 export function finishHeadless(prepared: PreparedRun, options: HeadlessOptions): HeadlessResult {
   const { state, messages } = prepared;
-  startPlayRun(state, options.seed, true);
-  state.blocksAllowed = MAX_BLOCKS;
-  state.mouthsAllowed = MAX_BLOCKS;
-  const reason = runToEnd(prepared, options);
+  startHeadless(prepared, options);
+  const reason = runToEnd(prepared, options.maxTime);
   const errors = messages.filter((message) => message.name === 'run.blockFailed');
   const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
   const endTime = Math.min(furthestTime(state), maxTime);
-  const result = { messages, errors, bookings: state.bookings, endTime };
+  const { bookings, blockTimes } = state;
+  const times = options.timeBlocks === undefined ? {} : { blockTimes };
+  const result = { messages, errors, bookings, endTime, ...times };
   if (reason !== 'finished') return { ...result, endReason: reason };
   sendRunMessage(state, 'run.finished', {}, { runTime: state.latestTime });
   return { ...result, endReason: errors.length > 0 ? 'error' : 'finished' };

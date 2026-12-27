@@ -1,4 +1,4 @@
-import type { SongBar } from './song';
+import type { PlayedBar } from '../music/services';
 
 /** How song time runs: it stands at `songAt` until clock time `clockAt`, then goes on at `speed`, where 1 is as written. */
 export type SongLine = { songAt: number; clockAt: number; speed: number };
@@ -33,7 +33,7 @@ function clickSeconds(beatSeconds: number): number {
 
 /** One bar of clicks at the song's own beat. A very slow beat is clicked in halves, a very quick one every other time, and a long or odd bar gets 4. */
 export function countInFor(
-  { beats, seconds }: Omit<SongBar, 'at' | 'number'>,
+  { beats, seconds }: Omit<PlayedBar, 'at' | 'number'>,
   speed: number,
 ): CountIn {
   const isCountable = Number.isInteger(beats) && beats > 1 && beats <= MOST_BEATS;

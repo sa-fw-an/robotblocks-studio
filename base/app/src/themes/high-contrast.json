@@ -69,6 +69,11 @@
       "stroke": "#009191",
       "highlight": "#00CCCC"
     },
+    "dance.dance": {
+      "fill": "#FF80FF",
+      "stroke": "#8F398F",
+      "highlight": "#FFB3FF"
+    },
     "stage.backdrop": {
       "fill": "#FFFFFF",
       "stroke": "#E0E0E0",

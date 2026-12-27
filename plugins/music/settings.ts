@@ -68,6 +68,26 @@ export const INSTRUMENT_SETTING = {
   },
 } satisfies SettingDefinition;
 
+// How much later than written the second half of each beat plays, 0 to 100 (swing-grid.ts).
+export const SWING_SETTING = {
+  name: 'swing',
+  label: 'music.settings.swing.label',
+  scope: 'project',
+  type: 'number',
+  default: 0,
+  rules: { min: 0, max: 100 },
+} satisfies SettingDefinition;
+
+// How far each note strays from its exact time and volume, 0 to 100 (groove.ts).
+export const HUMAN_TOUCH_SETTING = {
+  name: 'human-touch',
+  label: 'music.settings.human-touch.label',
+  scope: 'project',
+  type: 'number',
+  default: 0,
+  rules: { min: 0, max: 100 },
+} satisfies SettingDefinition;
+
 export const PITCH_NAMES_SETTING = {
   name: 'pitch-names',
   label: 'music.settings.pitch-names.label',
@@ -137,6 +157,8 @@ export const MUSIC_SETTINGS = [
   KEY_SETTING,
   MODE_SETTING,
   INSTRUMENT_SETTING,
+  SWING_SETTING,
+  HUMAN_TOUCH_SETTING,
   PITCH_NAMES_SETTING,
   A4_SETTING,
   MOVABLE_DO_SETTING,

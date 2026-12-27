@@ -9,7 +9,12 @@ import { makeToneOutput } from './tone-output';
 const CHANNEL_COUNT = 2;
 
 // An offline render's clock starts at 0 when it starts rendering, so run time is clock time.
-const OFFLINE_TIME = { now: () => 0, toClockTime: (runTime: number) => runTime };
+const OFFLINE_TIME = {
+  now: () => 0,
+  toClockTime: (runTime: number) => runTime,
+  startedAt: () => 0,
+  isSkipped: () => false,
+};
 
 // Every instrument loads before booking starts and nothing is recorded, so the run is never held.
 const OFFLINE_ENGINE = {

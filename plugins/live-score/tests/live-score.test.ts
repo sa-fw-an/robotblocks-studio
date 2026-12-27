@@ -94,6 +94,13 @@ test('Stop leaves the score as it is', () => {
   expect(score.threads[0]?.notes).toHaveLength(1);
 });
 
+test('each pass of a looped part starts the score afresh', () => {
+  const passEnded = { name: 'run.passEnded', data: {} };
+  const score = hearAll([RUN_STARTED, notePlayed(), passEnded, RUN_STARTED, notePlayed()]);
+
+  expect(score.threads[0]?.notes).toHaveLength(1);
+});
+
 test('a new run empties the score, and keeps the names of threads that start just before run.started', () => {
   const score = hearAll([
     { name: 'run.threadStarted', data: { stack: 's1', name: 'melody' } },

@@ -2,7 +2,8 @@ import type { NoteResults } from '../judge';
 import { seenTimes, topOf } from '../lane';
 import type { LaneView } from '../lane';
 import type { Piano, PianoKey } from '../piano';
-import type { SongBar, SongNote } from '../song';
+import type { PlayedBar } from '../../music/services';
+import type { SongNote } from '../song';
 
 /** The theme's colours and letters for the picture, read from its CSS once for each theme. */
 export type LaneLook = Record<
@@ -18,7 +19,7 @@ export type LanePicture = {
   notes: readonly SongNote[];
   results: NoteResults;
   awaited: readonly SongNote[];
-  bars: readonly SongBar[];
+  bars: readonly PlayedBar[];
   nameOf: (key: number) => string;
   count: number;
   width: number;

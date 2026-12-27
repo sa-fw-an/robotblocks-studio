@@ -22,7 +22,7 @@ import { AskBox } from './ask-box';
 import colors from './colors';
 import memory from './memory';
 import { listenOutside } from './outside-events';
-import { dropQuestions, findSensorState, startSensorState } from './sensor-state';
+import { dropQuestions, findSensorState, keepQuestions, startSensorState } from './sensor-state';
 
 // Only `start` gets this back from `listenOutside`, so it is kept here for `stop`.
 let stopListening: (() => void) | undefined;
@@ -73,6 +73,9 @@ export default definePlugin({
     stopListening = undefined;
   },
   run: {
+    reset(api, { isNextPass = false }) {
+      if (isNextPass) keepQuestions(findSensorState(api));
+    },
     stopped(api) {
       dropQuestions(findSensorState(api));
     },

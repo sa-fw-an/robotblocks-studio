@@ -1,4 +1,4 @@
-import type { Engine } from '@rbs/engine';
+import type { Engine, PlayFromAnswer } from '@rbs/engine';
 import type { Kernel } from '@rbs/kernel';
 import { isPlainObject } from '@rbs/plugin-api';
 import type {
@@ -14,11 +14,26 @@ import { makeListeners } from '../listeners';
 /** The parts of the Engine the run controls use. */
 export type RunEngine = Pick<
   Engine,
-  'play' | 'stop' | 'pause' | 'resume' | 'step' | 'setSlow' | 'status' | 'clickStack'
+  | 'play'
+  | 'playFrom'
+  | 'loopedBlock'
+  | 'stop'
+  | 'pause'
+  | 'resume'
+  | 'step'
+  | 'setSlow'
+  | 'status'
+  | 'clickStack'
 >;
 
-/** What the run controls show: the run's status, and the seed of the last run. */
-type RunView = { status: RunState; seed?: number };
+/** What the run controls show: the run's status, the block that loops, and the seed of the last run. */
+type RunView = {
+  status: RunState;
+  loopedBlock?: BlockId;
+  // True while it takes long to find when a block runs.
+  isFinding?: boolean;
+  seed?: number;
+};
 
 /** Run state for the window, read from the Engine's messages, plus Play and Step with a seed the App picks. */
 export type RunSource = {
@@ -26,6 +41,8 @@ export type RunSource = {
   subscribe: (listener: () => void) => () => void;
   /** Plays with a new seed, or the project's fixed `app.seed`. Gives false, and plays nothing, if no stack starts on Play. Does nothing while an export works. */
   play: () => Promise<boolean>;
+  /** Plays from the moment a block first runs, or loops the block, and says how that went. Picks a seed as Play does. */
+  playFrom: (block: BlockId, isLooping: boolean) => Promise<PlayFromAnswer>;
   /** Calls `listener` each time `play` starts the project, before its blocks run. Gives back a function that stops listening. */
   listenForPlay: (listener: () => void) => () => void;
   /** Calls `listener` with each block that fails in a run. Gives back a function that stops listening. */
@@ -53,6 +70,9 @@ export type RunParts = {
 };
 
 const RUN_MESSAGES = ['run.started', 'run.stopped', 'run.finished', 'run.paused', 'run.resumed'];
+
+// Most blocks are found sooner than this, and words that flash by only disturb.
+const FINDING_SHOWS_MILLISECONDS = 300;
 
 // Page randomness is fine here: the seed only has to differ between runs.
 function newSeed(): number {
@@ -165,6 +185,22 @@ function followFailedBlocks(parts: RunParts): RunSource['listenForFailedBlocks']
   return listeners.subscribe;
 }
 
+// Runs `play`, and says that the block is being found when that takes long.
+async function showFinding(
+  show: (isFinding: boolean) => void,
+  play: () => Promise<PlayFromAnswer>,
+): Promise<PlayFromAnswer> {
+  const timer = setTimeout(() => {
+    show(true);
+  }, FINDING_SHOWS_MILLISECONDS);
+  try {
+    return await play();
+  } finally {
+    clearTimeout(timer);
+    show(false);
+  }
+}
+
 /** Joins the Engine and its run messages into the one run source the window's parts share. */
 export function connectRun(parts: RunParts): RunSource {
   let view: RunView = { status: parts.engine.status() };
@@ -175,9 +211,13 @@ export function connectRun(parts: RunParts): RunSource {
     listeners.tell();
   }
   followStatus(parts, () => {
-    update({ ...view, status: parts.engine.status() });
+    const { engine } = parts;
+    update({ ...view, status: engine.status(), loopedBlock: engine.loopedBlock() });
   });
   stopWhenAnotherProjectOpens(parts);
+  function showIsFinding(isFinding: boolean): void {
+    update({ ...view, isFinding });
+  }
   function startWithSeed(): number {
     const seed = chooseSeed(parts.readProject());
     update({ ...view, seed });
@@ -192,6 +232,12 @@ export function connectRun(parts: RunParts): RunSource {
     subscribe: listeners.subscribe,
     ...makeProjectPlay(parts, () => playIfAnyStarts(parts, exports, startWithSeed)),
     listenForFailedBlocks: followFailedBlocks(parts),
+    playFrom: (block, isLooping) =>
+      exports.isFree()
+        ? showFinding(showIsFinding, () =>
+            parts.engine.playFrom({ block, seed: startWithSeed(), isLooping }),
+          )
+        : Promise.resolve('cancelled'),
     hasPlayStack: () => hasPlayStack(parts, parts.readProject()),
     playProgram: (program, options = {}) =>
       playIfAnyStarts(parts, exports, startWithSeed, { ...options, program }),

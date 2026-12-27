@@ -21,6 +21,7 @@ function copyRun(state: EngineState, thread: Thread, plugin: string) {
     random: state.random.copy(),
     program: { ...program, apply: () => undefined },
     bookings: [],
+    timedBlocks: new Set(),
     blocksAllowed: Infinity,
     pauseAt: new Set(),
     sendMessage: () => undefined,
