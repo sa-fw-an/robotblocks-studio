@@ -105,5 +105,6 @@ test('shared memory starts with no master tempo changes, full master volume, no 
     beatHelperOwners: {},
     playedByStack: {},
     draggedSlider: null,
+    draggedGroove: null,
   });
 });

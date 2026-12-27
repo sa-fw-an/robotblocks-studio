@@ -72,6 +72,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **dropdown** | A button that shows the current choice and opens a list to pick another: the Plugin API's `Dropdown`. | select, combobox |
 | **tool recipe** | The one layout every tool window follows: an action bar with one main action, the work, and a status line. See [change-the-ui.md](change-the-ui.md#the-tool-recipe). | template, layout kit |
 | **mix** | How loud each stack plays next to the others, and the whole song: what the Mixer tool sets. A stack's volume in the mix comes after its own volume blocks. Code calls it `mixVolume`. | balance, master (the **master volume** is a block's) |
+| **groove** | How the whole song is played: its **swing** (off-beat notes come later) and its **human touch** (each note a tiny bit late, and a little louder or softer). The Groove tool sets it. It moves the sound only, never the blocks. | feel, shuffle, humanize |
 | **level** | The bar in the Mixer that shows how loud a stack sounds now. | meter (a **meter** is 3/4) |
 | **lesson** | One guided step of the Lessons tool's quest: a story, starter blocks, a goal that Check my work checks, and badges. | practice level, exercise |
 | **badge** | A mark a learner earns in a lesson, for its goal or for a hidden discovery. Finishing an island's lessons earns its island badge. | achievement, trophy |

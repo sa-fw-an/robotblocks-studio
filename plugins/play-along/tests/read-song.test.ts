@@ -127,3 +127,11 @@ test('a song cut at the longest time says so', () => {
   );
   expect(read([]).isCut).toBe(false);
 });
+
+test('with a groove a note is pressed when it is heard, and a tied one is still one long note', () => {
+  const first = notePlayed('0', { heardStart: 0.01, heardLength: 0.6 });
+  const tied = notePlayed('1/4', { heldHz: [440], heardStart: 0.63, heardLength: 0.37 });
+
+  expect(notesOf([first])).toEqual([[57, 0.01, 0.6]]);
+  expect(notesOf([first, tied])).toEqual([[57, 0.01, 0.99]]);
+});

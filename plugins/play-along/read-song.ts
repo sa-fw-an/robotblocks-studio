@@ -19,6 +19,8 @@ type Thread = { stack: string; name: string };
 
 const LOUDEST_VOLUME = 100;
 const SEMITONES_PER_OCTAVE = 12;
+// A groove starts a note up to 0.02 seconds late, so one a tie holds on may start a moment after the last one ends.
+const LONGEST_HOLD_GAP_SECONDS = 0.03;
 // A4, in semitones above C0.
 const A4_KEY = 57;
 // C0 to C10, wider than any piano. A pitch past them still sounds, but no key can play it.
@@ -88,13 +90,19 @@ function numbersIn(value: PlainValue | undefined): number[] {
 // A note tied to the one before goes on sounding, so it makes that note longer and is not pressed again.
 function holdOn(notes: SongNote[], hz: number, start: number, end: number): void {
   const held = notes.findLast(
-    (note) => note.hz === hz && Math.abs(note.at + note.seconds - start) < SAME_TIME_SECONDS,
+    (note) => note.hz === hz && Math.abs(note.at + note.seconds - start) < LONGEST_HOLD_GAP_SECONDS,
   );
   if (held !== undefined) held.seconds = end - held.at;
 }
 
+// With a groove a note is pressed when it is heard, not when it is written.
+function pressTime({ start, length, heardStart, heardLength }: PlainObject) {
+  return { start: heardStart ?? start, length: heardLength ?? length };
+}
+
 function readNote(notes: SongNote[], data: PlainObject, a4: number): void {
-  const { start, length, instrument } = data;
+  const { start, length } = pressTime(data);
+  const { instrument } = data;
   if (typeof start !== 'number' || typeof length !== 'number' || data.isSilent === true) return;
   const heldHz = numbersIn(data.heldHz);
   for (const hz of numbersIn(data.hz)) {

@@ -77,6 +77,21 @@ export type MusicMixerService = {
   stackOf(thread: ThreadId): BlockId | undefined;
 };
 
+/** How the whole song is played, each 0 to 100: how far its off-beat notes swing, and how much each note strays as a person's do. 0 is exactly as written. */
+export type Groove = { swing: number; humanTouch: number };
+
+/** The `music.groove` service: what the Groove tool shows and changes. */
+export type MusicGrooveService = {
+  /** The groove saved in the project. */
+  read(): Groove;
+  /** Plays this groove from the next notes on in the program that plays, without saving it, while a slider is dragged. */
+  drag(groove: Groove): void;
+  /** Goes back to the saved groove, when a drag ends without a new one. */
+  cancelDrag(): void;
+  /** Saves the groove in the project, in one edit step. */
+  save(groove: Groove): void;
+};
+
 /** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */
 export type NoteHearer = (ctx: BlockCtx, start: number) => void;
 

@@ -4,6 +4,7 @@ import { waitThroughNote } from './beat-hooks';
 import { bookSounds, sendNotePlayed } from './book-note';
 import musicMemory from './memory';
 import type { MusicThreadMemory, NoteBeingBuilt, NoteMoves, PlannedNote } from './memory';
+import { groovedNotes } from './groove';
 import { lengthBeforeSwing, noteLength } from './note-length';
 import { arpeggioParts, isSkipped, silenced } from './note-parts';
 import { planNote, planSecondsNote } from './note-plan';
@@ -82,8 +83,9 @@ function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
   }
   // Read at each note, so a stack muted or soloed while it plays changes at once.
   const isSilent = isThreadSilent(player.ctx);
-  bookSounds(player, note, [], isSilent);
-  sendNotePlayed(player, note, isSilent);
+  const [heard = note] = groovedNotes(player, [note]);
+  bookSounds(player, heard, [], isSilent);
+  sendNotePlayed(player, note, heard, isSilent);
   // After the note hearers, so a turtle shows it plays where the note starts, before it books the note's moves.
   for (const moves of note.moves) player.hearers.tellTimes(player.ctx, moves);
   thread.lastNoteValue = note.noteValue;
@@ -155,12 +157,13 @@ export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[
   const isSilent = isThreadSilent(player.ctx);
   // Moves made after the last note happen as it ends. They are taken before an action a beat starts can add its own.
   const lastMoves = takeMoves(player, player.ctx.now(), player.ctx.now());
-  for (const [index, note] of notes.entries()) {
-    bookSounds(player, note, notes.slice(index + 1), isSilent);
+  const heardNotes = groovedNotes(player, notes);
+  for (const [index, heard] of heardNotes.entries()) {
+    bookSounds(player, heard, heardNotes.slice(index + 1), isSilent);
   }
-  for (const note of notes) {
+  for (const [index, note] of notes.entries()) {
     yield* player.ctx.waitUntil(note.start);
-    sendNotePlayed(player, note, isThreadSilent(player.ctx));
+    sendNotePlayed(player, note, heardNotes[index] ?? note, isThreadSilent(player.ctx));
     for (const moves of note.moves) player.hearers.tellTimes(player.ctx, moves);
     player.ctx.memory(musicMemory).lastNoteValue = note.noteValue;
     yield* soundThroughNote(player, note);

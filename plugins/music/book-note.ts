@@ -1,4 +1,5 @@
 import { fractionToText } from '@rbs/plugin-api';
+import type { PlainObject } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
 import type { PlannedNote } from './memory';
 import { notationFields } from './note-notation';
@@ -87,7 +88,7 @@ function bookPitchParts(
   });
 }
 
-/** Books every pitch and drum of a planned note with the sound service, at the note's exact start, unless the stack is silent.
+/** Books every pitch and drum of a planned note with the sound service, unless the stack is silent.
  * Inside a tie, `notesAfter` are the notes that follow it, which may hold its pitches on. */
 export function bookSounds(
   player: Player,
@@ -121,8 +122,23 @@ function shiftFields(note: PlannedNote) {
   };
 }
 
-/** Tells everyone what played: the one record that tests and exporters read, and the note hearers if it sounds. */
-export function sendNotePlayed(player: Player, note: PlannedNote, isSilent: boolean): void {
+// Only when the project's groove moved the sound: when it is heard, and the volume before the human touch, for sheet music.
+function grooveFields(note: PlannedNote, heard: PlannedNote): PlainObject {
+  if (heard === note) return {};
+  return {
+    heardStart: heard.start,
+    heardLength: heard.end - heard.start,
+    writtenVolume: note.volume,
+  };
+}
+
+/** Tells everyone what played: the one record that tests and exporters read, and the note hearers if it sounds. `heard` is the note as it was booked. */
+export function sendNotePlayed(
+  player: Player,
+  note: PlannedNote,
+  heard: PlannedNote,
+  isSilent: boolean,
+): void {
   player.send('music.notePlayed', {
     thread: player.ctx.thread.id,
     pitches: note.pitches.map((pitch) => pitch.text),
@@ -145,6 +161,7 @@ export function sendNotePlayed(player: Player, note: PlannedNote, isSilent: bool
     // Only inside a tie that holds a pitch: the blocks each pitch is held on from, so the Live score changes them too.
     ...(note.heldFromBlocks.length === 0 ? {} : { heldFromBlocks: note.heldFromBlocks }),
     ...shiftFields(note),
+    ...grooveFields(note, heard),
     // Only in a muted or soloed-out stack, so exports leave out what isn't heard.
     ...(isSilent ? { isSilent: true } : {}),
   });

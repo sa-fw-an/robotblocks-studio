@@ -13,7 +13,8 @@ it while the others play along. It never changes the project.
 
 **The song** (`read-song.ts`). The tool runs the project headless, cut at 600 seconds as the
 exporters are. Each stack that plays a pitch out loud is a _part_; muted stacks and stacks of drums
-are not. The notes to press come from `music.notePlayed`, the sounds from the bookings. A tied note
+are not. The notes to press come from `music.notePlayed`, the sounds from the bookings. In a
+song with a groove a note is pressed when it is heard. A tied note
 is one press. Two pitches that share a key and a start are one press. A pitch between two keys is
 played on the nearer key, and still sounds as written. A song with random blocks is rolled once,
 when it is read.

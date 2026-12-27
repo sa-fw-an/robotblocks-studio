@@ -4,6 +4,7 @@ import type { ChordNote } from './chords';
 import type { PitchValue } from './pitch-names';
 import type { Key } from './scales';
 import type { MixSlider } from './mix-volumes';
+import type { Groove } from './services';
 import { DEFAULT_VOLUME } from './settings';
 import type { CustomTemperamentText } from './temperaments';
 
@@ -69,6 +70,9 @@ export type PlannedNeighbour = { pitches: SoundingPitch[]; seconds: number };
 /** The run times the moves made inside one note take, and that note's number in its thread. */
 export type NoteMoves = { note: number; start: number; end: number };
 
+/** The beats the project's swing moves: where they count from, and the value of one. */
+export type SwingGrid = { from: Fraction; beat: Fraction };
+
 /** A note worked out to seconds, ready to book. `soundLength` differs from `end - start` for staccato and slur. */
 export type PlannedNote = {
   block: BlockId;
@@ -100,6 +104,8 @@ export type PlannedNote = {
   // The tempo it plays at, in quarter notes per minute.
   bpm: number;
   soundLength: number;
+  // Null inside a `swing` block, so its notes don't swing twice.
+  swingGrid: SwingGrid | null;
   wholeNotesBefore: Fraction;
   noteValue: Fraction;
   helperStarts: HelperStart[];
@@ -278,6 +284,8 @@ export type MusicSharedMemory = {
   playedByStack: Record<BlockId, MusicThreadMemory>;
   // A Mixer slider someone drags while this run plays, heard before it is saved. An export's own memory never has one.
   draggedSlider: MixSlider | null;
+  // The same for the Groove tool's sliders.
+  draggedGroove: Groove | null;
 };
 
 const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
@@ -352,6 +360,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     beatHelperOwners: {},
     playedByStack: {},
     draggedSlider: null,
+    draggedGroove: null,
   },
   copyFromStarter: [
     'tempo',
