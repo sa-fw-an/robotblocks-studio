@@ -1,6 +1,6 @@
 import { defineBlock } from '@rbs/plugin-api';
 import type { ProgramApi, Project } from '@rbs/plugin-api';
-import { expect, test } from 'vitest';
+import { expect, onTestFinished, test, vi } from 'vitest';
 import { connectRun } from '../src/window/run-source';
 import { makeFakeEngine, makeFakeMessages, makeStartProject } from './window-fakes';
 
@@ -189,4 +189,41 @@ test('a tap on a value block that stands alone runs nothing', async () => {
 
   expect(calls).toEqual([]);
   expect(run.read().status).toBe('stopped');
+});
+
+test('a block that takes long to find is shown as being found, and a quick one is not', async () => {
+  vi.useFakeTimers();
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+  const { run, engine } = setUp();
+  const signs: (boolean | undefined)[] = [];
+  let finishFinding = (): void => undefined;
+  run.subscribe(() => signs.push(run.read().isFinding));
+  await run.playFrom('b1', false);
+  expect(signs).not.toContain(true);
+
+  engine.playFrom = () =>
+    new Promise((resolve) => {
+      finishFinding = () => {
+        resolve('notReached');
+      };
+    });
+  const answer = run.playFrom('b1', false);
+  vi.advanceTimersByTime(400);
+  expect(run.read().isFinding).toBe(true);
+  finishFinding();
+
+  expect(await answer).toBe('notReached');
+  expect(run.read().isFinding).toBe(false);
+});
+
+test('nothing plays from a block while an export works', async () => {
+  const { run, calls } = setUp();
+
+  await run.whileExporting(async () => {
+    expect(await run.playFrom('b1', false)).toBe('cancelled');
+  });
+
+  expect(calls).toEqual([['stop']]);
 });

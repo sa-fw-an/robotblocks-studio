@@ -1,4 +1,11 @@
-import type { PlainObject, PlainValue, Project, RunState, SentMessage } from '@rbs/plugin-api';
+import type {
+  BlockId,
+  PlainObject,
+  PlainValue,
+  Project,
+  RunState,
+  SentMessage,
+} from '@rbs/plugin-api';
 import { makeEmptyProject, writeSaveFile } from '@rbs/program';
 import { onTestFinished, vi } from 'vitest';
 import type { AppStorage, SaveState } from '../src/index';
@@ -77,6 +84,7 @@ function playCall(seed: number, options?: Parameters<RunEngine['play']>[1]): (st
 export function makeFakeEngine(messages: FakeMessages) {
   let status: RunState = 'stopped';
   const calls: (string | number | undefined)[][] = [];
+  let loopedBlock: BlockId | undefined;
   function become(call: (string | number)[], next: RunState, message: string): Promise<void> {
     calls.push(call);
     status = next;
@@ -86,9 +94,19 @@ export function makeFakeEngine(messages: FakeMessages) {
   const engine: RunEngine = {
     status: () => status,
     play: (seed, options) => become(playCall(seed, options), 'running', 'run.started'),
+    // Blocks named `loose` are never reached, and those named `quick` take no time.
+    playFrom: async ({ block, seed, isLooping }) => {
+      if (block === 'loose') return 'notReached';
+      if (block === 'quick' && isLooping) return 'takesNoTime';
+      loopedBlock = isLooping ? block : undefined;
+      await become(['playFrom', block, seed], 'running', 'run.started');
+      return 'playing';
+    },
+    loopedBlock: () => loopedBlock,
     step: (seed) => become(['step', seed], 'paused', 'run.paused'),
     clickStack: (top, seed) => become(['clickStack', top, seed], 'running', 'run.started'),
     stop: () => {
+      loopedBlock = undefined;
       void become(['stop'], 'stopped', 'run.stopped');
     },
     pause: () => {

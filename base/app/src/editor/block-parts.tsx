@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { NOTCH_DEPTH, PLUG_WIDTH, ROW_HEIGHT, TEXT_PADDING } from '@rbs/plugin-api';
+import { Icon, NOTCH_DEPTH, PLUG_WIDTH, ROW_HEIGHT, TEXT_PADDING } from '@rbs/plugin-api';
 import { useSlotKeyboard } from '../access/access-hooks';
 import type { BlockLook } from '../block-looks';
 import { blockColorVariables, uiColorVariable } from '../themes/theme';
@@ -221,6 +221,16 @@ export function WarningBadge(props: WarningBadgeProps) {
         props.actions.onWarningTap(props.box);
       }}
     />
+  );
+}
+
+/** A small badge on the block that plays again and again. The block's description reads its words. */
+export function LoopedBadge(props: { id: string; words: string | undefined }) {
+  if (props.words === undefined) return null;
+  return (
+    <span id={props.id} className="rbs-looped-badge" role="img" aria-label={props.words}>
+      <Icon name="loop" />
+    </span>
   );
 }
 

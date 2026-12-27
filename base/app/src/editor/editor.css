@@ -286,6 +286,28 @@
   pointer-events: auto;
 }
 
+/* The block that loops. Its colour is the running glow's, but it stays for the whole loop. */
+.rbs-looped-badge {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--ui-panel);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-accent);
+  color: var(--ui-textOnColor);
+  pointer-events: none;
+}
+
+.rbs-looped-badge .rbs-icon {
+  width: 14px;
+  height: 14px;
+}
+
 .rbs-warning-badge::after {
   content: '!';
   font-weight: bold;

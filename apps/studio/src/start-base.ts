@@ -199,6 +199,7 @@ function makeForwardingActions(late: LateParts): BaseParts['actions'] {
     turnOnPlugins: (names) => {
       joined(late.window).actions.turnOnPlugins(names);
     },
+    playFrom: (block, options) => joined(late.window).actions.playFrom(block, options),
   };
 }
 

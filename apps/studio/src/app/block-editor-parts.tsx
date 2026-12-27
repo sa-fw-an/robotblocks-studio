@@ -14,6 +14,7 @@ import {
   makeBlockEditor,
   makeFragments,
   makePageTextMeasurer,
+  playFromBlock,
   showBlock,
 } from '@rbs/app';
 import type { AppWindowProps, BlockEditor, FindText } from '@rbs/app';
@@ -89,6 +90,10 @@ export function useEditor(parts: AppParts, set: PluginSetView, needs: EditorNeed
           measureText: makePageTextMeasurer(),
           runStack: (top) => {
             runOrOpenTool(parts, kernel, top);
+          },
+          playFrom: (block, isLooping) => {
+            const { run, notifications } = parts;
+            void playFromBlock({ run, notifications, findText }, block, isLooping);
           },
           fragments: makeFragments({
             setup: base.programSetup,
