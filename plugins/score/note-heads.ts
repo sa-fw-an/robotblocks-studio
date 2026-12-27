@@ -38,15 +38,20 @@ function isMultipleOf(place: Fraction, value: Fraction): boolean {
   return (place.top * value.bottom) % (place.bottom * value.top) === 0;
 }
 
+// A place after a tuplet, like 1/12, is on no beat, so no value could line up with it.
+function isOnGrid(place: Fraction): boolean {
+  return Number.isInteger(Math.log2(place.bottom));
+}
+
 // A rest never hides a beat (Gould, "Behind Bars"): 4/4 beats 2 to 4 are a quarter and a half rest.
-/** Splits a rest that starts `start` into its bar into plain rests, each starting on a multiple of its own value, with no dots. */
+/** Splits a rest that starts `start` into its bar into plain rests, each starting on a multiple of its own value where it can, with no dots. */
 export function restHeadsFor(start: Fraction, length: Fraction): NoteHead[] {
   const heads: NoteHead[] = [];
   let place = start;
   let left = length;
   while (isMoreToWrite(left, heads)) {
     let value = longestValueIn(left);
-    while (value.bottom < SHORTEST_BOTTOM && !isMultipleOf(place, value)) {
+    while (isOnGrid(place) && value.bottom < SHORTEST_BOTTOM && !isMultipleOf(place, value)) {
       value = makeFraction(1, value.bottom * 2);
     }
     heads.push({ value, dots: 0, length: value });
