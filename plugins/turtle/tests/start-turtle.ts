@@ -148,7 +148,8 @@ export async function startTurtle({ isMusicOn = true } = {}): Promise<TurtleWorl
     shownBlocks,
     run,
     playNote: (ctx, start) => {
-      for (const hear of hearers) hear(ctx, start);
+      const note = { start, length: 1, hertz: [440], drums: [], volume: 50 };
+      for (const hear of hearers) hear(ctx, note);
     },
     click: (sprite) => {
       for (const hear of listeners) hear({ kind: 'click', at: { x: 0, y: 0 }, sprite });

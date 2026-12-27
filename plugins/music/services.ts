@@ -92,8 +92,21 @@ export type MusicGrooveService = {
   save(groove: Groove): void;
 };
 
-/** Hears one note or drum hit: the ctx of the block that played it, and the run time it starts to sound. */
-export type NoteHearer = (ctx: BlockCtx, start: number) => void;
+/** One note as its hearers are told of it. */
+export type HeardNote = {
+  // The run time it starts to sound, and for how many seconds it sounds.
+  start: number;
+  length: number;
+  // The hertz of each pitch that starts now. A pitch a tie holds on from the note before is left out.
+  hertz: number[];
+  // Each drum, sound effect or noise that starts now, by instrument name.
+  drums: string[];
+  // How loud its loudest sound starts, 0 to 100, in the mix. 0 when its stack is silent.
+  volume: number;
+};
+
+/** Hears one note or drum hit, with the ctx of the block that played it. */
+export type NoteHearer = (ctx: BlockCtx, note: HeardNote) => void;
 
 /** When a move a block makes now happens: at once, across the note whose blocks are running, or between two notes that a tie or tuplet has yet to play. */
 export type MoveTiming = 'at-once' | 'in-note' | 'between-notes';
@@ -109,7 +122,7 @@ export type NoteTimesHearer = {
 // Messages reach no listener in a headless render, so a plugin that books pictures for notes hears them here.
 /** The `music.notes` service: hears each note as a thread plays it, in live play and in a headless render alike. */
 export type MusicNotesService = {
-  /** Calls `hear` for each note that sounds, with a pitch or a drum, at the moment music books it. Gives back a function that stops it. */
+  /** Calls `hear` for each note with a pitch or a drum, a silent stack's too, at the moment music books it. Gives back a function that stops it. */
   listen(hear: NoteHearer): () => void;
   /** When a move this thread's block makes now happens, as the notes around the block decide. */
   moveTiming(ctx: BlockCtx): MoveTiming;

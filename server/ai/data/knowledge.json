@@ -24,6 +24,12 @@
     "text": "Place Roman numeral chords on the beats, hear the progression, and keep it as blocks. Works in major, minor and modal keys, like D dorian. Its blocks: chord builder."
   },
   {
+    "id": "plugin:dance",
+    "kind": "plugin",
+    "title": "Dance",
+    "text": "Blocks that make drawings move with the music. Its blocks: music loudness, note height, when a drum plays, when a note plays."
+  },
+  {
     "id": "plugin:data",
     "kind": "plugin",
     "title": "Data",
@@ -286,6 +292,30 @@
     "kind": "block",
     "title": "chord builder",
     "text": "Block: chord builder (full name chord-builder.chord-builder). Palette: , in the Chord builder plugin. Slots: bars. It holds other blocks inside it. Click to open the Chord builder with this many bars. Each bar has 4 beats, unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
+  },
+  {
+    "id": "block:dance.music-loudness",
+    "kind": "block",
+    "title": "music loudness",
+    "text": "Block: music loudness (full name dance.music-loudness). Palette: Dance, in the Dance plugin. How loud the music is now, from 0 to 100. Each note and drum starts at its volume and fades to 0 as it ends. Of all that sounds, the loudest counts."
+  },
+  {
+    "id": "block:dance.note-height",
+    "kind": "block",
+    "title": "note height",
+    "text": "Block: note height (full name dance.note-height). Palette: Dance, in the Dance plugin. How high the last note was, from 0 (low) to 100 (high). C4 is 40, and each octave is 20 more. In a chord, the highest note counts. 0 before the first note."
+  },
+  {
+    "id": "block:dance.when-drum-plays",
+    "kind": "block",
+    "title": "when a drum plays",
+    "text": "Block: when a drum plays (full name dance.when-drum-plays). Palette: Dance, in the Dance plugin. Slots: drum. It holds other blocks inside it. Runs the blocks inside each time a drum plays in another stack. If it plays again before they are done, they start again from the top. What the blocks inside play starts no other dance blocks."
+  },
+  {
+    "id": "block:dance.when-note-plays",
+    "kind": "block",
+    "title": "when a note plays",
+    "text": "Block: when a note plays (full name dance.when-note-plays). Palette: Dance, in the Dance plugin. It holds other blocks inside it. Runs the blocks inside each time a note plays in another stack, once for a chord. If another note plays before they are done, they start again from the top. What the blocks inside play starts no other dance blocks."
   },
   {
     "id": "block:data.dictionary",
@@ -2554,6 +2584,12 @@
     "kind": "example",
     "title": "Crossword puzzle",
     "text": "Example project: Crossword puzzle\nStack 1 (runs when its event happens):\nwhen turtle clicked 1,2\n  do name action, input\n\nStack 2 (runs when Play is pressed):\nstart 1,2\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 55, y 0\n\nStack 3 (runs when its event happens):\nwhen turtle clicked 1,1\n  do name action, input\n\nStack 4 (runs when Play is pressed):\nstart 1,1\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 0, y 0\n\nStack 5 (an action, run by a do block):\naction action\n  ask type a letter\n  empty heap\n  push (answer)\n  print (heap)\n  switch (answer)\n    case A\n      do A\n    default\n      print Try Again!\n    case B\n      do B\n    default\n      print Try Again!\n    case C\n      do C\n    default\n      print Try Again!\n    case D\n      do D\n    default\n      print Try Again!\n    case E\n      do E\n    default\n      print Try Again!\n    case F\n      do F\n    default\n      print Try Again!\n    case G\n      do G\n    default\n      print Try Again!\n\nStack 6 (an action, run by a do block):\naction A\n  avatar size 55, picture (image a file)\n  note A4 1/4\n\nStack 7 (runs when its event happens):\nwhen turtle clicked 1 across\n  do name test 1 across, input\n\nStack 8 (runs when Play is pressed):\nstart 1 across\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x -55, y 0\n\nStack 9 (runs when its event happens):\nwhen turtle clicked 1,3\n  do name action, input\n\nStack 10 (runs when Play is pressed):\nstart 1,3\n  pen up\n  avatar size 55, picture (image a file)\n  set xy x 110, y 0\n\nStack 11 (an action,\n..."
+  },
+  {
+    "id": "example:dancing-sun.json",
+    "kind": "example",
+    "title": "Dancing sun",
+    "text": "Example project: Dancing sun\nStack 1 (runs when Play is pressed):\nstart tune\n  background {\"hue\":65,\"shade\":12,\"grey\":55}\n  set tempo 112\n  set volume 70\n    repeat 2\n      do first half\n      do second half\n    note 1\n      pitch A3\n      pitch E4\n      pitch A4\n      pitch C5\n\nStack 2 (runs when Play is pressed):\nstart drums\n  set tempo 112\n  set drum volume drum hi-hat, volume 15\n  repeat 16\n    note 1/8\n      drum kick\n      drum hi-hat\n    note 1/8\n      drum hi-hat\n    note 1/8\n      drum snare\n      drum hi-hat\n    note 1/8\n      drum hi-hat\n    note 1/8\n      drum kick\n      drum hi-hat\n    note 1/8\n      drum kick\n    note 1/8\n      drum snare\n      drum hi-hat\n    note 1/8\n      drum hi-hat\n\nStack 3 (runs when its event happens):\nwhen a note plays\n  pen up\n  set xy x 0, y 0\n  right 3.75\n  forward 90\n  pen down\n  set hue (note height)\n  repeat 13\n    set pen size (÷ right 6, left (music loudness))\n    forward 24\n    wait 0.04\n\nStack 4 (runs when its event happens):\nwhen a drum plays kick\n  repeat 12\n    clear\n    set colour 17\n    set pen size (× right 2, left (music loudness))\n    forward 1\n    wait 0.04\n\nStack 5 (runs when its event happens):\nwhen a drum plays snare\n  pen up\n  set xy x 0, y 0\n  right 11.25\n  forward 415\n  pen down\n  set colour 17\n  fill\n    repeat 5\n      forward 26\n      right 144\n\nStack 6 (an action, run by a do block):\naction first half\n  note 1/8\n    pitch A4\n    pitch A3\n  notes C5 1/8, E5 1/4\n  note 1/8\n    pitch D5\n    pitch E4\n  notes C5 1/8, A4 1/4\n  note 1/8\n    pitc\n..."
   },
   {
     "id": "example:deducto.json",

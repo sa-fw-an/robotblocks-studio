@@ -66,7 +66,7 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 
 ## Services it gives
 
-- `drums.names`: `nameOf(instrument)` gives a kit sound's or noise's words in the language shown, the same the drum wheel and the noise dropdown show (`drums.snare` is "snare drum"). Any other name comes back as it is. The score plugin uses it to name drums for the Live score and the sheet music exporters. Types in `services.ts`.
+- `drums.names`: `nameOf(instrument)` gives a kit sound's or noise's words in the language shown, the same the drum wheel and the noise dropdown show (`drums.snare` is "snare drum"). Any other name comes back as it is. The score plugin uses it to name drums for the Live score and the sheet music exporters. `kindOf(instrument)` gives the kind of drum a sound is, so the dance plugin's `when-drum-plays` finds every snare: `kick`, `snare`, `clap`, `hi-hat`, `tom` or `bell`, or nothing for the rest, like the taiko. Types in `services.ts`.
 
 ## Messages it sends
 

@@ -13,5 +13,8 @@ function nameOf(api: PluginApi, instrument: string): string {
 
 /** The `drums.names` service, which finds its words in the language shown each time it is asked. */
 export function makeNamesService(api: PluginApi): DrumsNamesService {
-  return { nameOf: (instrument) => nameOf(api, instrument) };
+  return {
+    nameOf: (instrument) => nameOf(api, instrument),
+    kindOf: (instrument) => KIT.find((sound) => instrumentName(sound) === instrument)?.kind,
+  };
 }

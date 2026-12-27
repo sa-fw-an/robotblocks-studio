@@ -78,6 +78,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **badge** | A mark a learner earns in a lesson, for its goal or for a hidden discovery. Finishing an island's lessons earns its island badge. | achievement, trophy |
 | **Explorer Journal** | The Lessons tool's book: a page for each finished lesson with the learner's memories, and their own note pages. Kept in this browser, never in the project. | diary, notebook |
 | **moment** | What the microphone hears in 0.02 seconds of someone's voice: when, how loud, and its pitch. | sample |
+| **dance stack** | A stack whose Start block waits for the music: `when a drum plays` or `when a note plays`. | listener, visualizer |
 | **heard note** | A note Hum to blocks finds in the moments, with its start and end in seconds. Snapped to note values, the heard notes are the **tune** the tool shows. | detection, transcription |
 | **part** | What one stack plays in the Play along tool, for a person to play: its pitches. The other stacks' sounds go with it. | track, voice |
 | **count-in** | One bar of clicks before a song in Play along starts or goes on, so the player feels the beat. | countdown |

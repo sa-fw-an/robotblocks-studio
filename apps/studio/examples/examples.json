@@ -114,6 +114,12 @@
     "unsupported": []
   },
   {
+    "file": "dancing-sun.json",
+    "title": "Dancing sun",
+    "group": "drawing",
+    "unsupported": []
+  },
+  {
     "file": "deducto.json",
     "title": "Deducto",
     "group": "games",

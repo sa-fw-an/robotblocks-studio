@@ -1,6 +1,7 @@
 import { fractionToText } from '@rbs/plugin-api';
 import type { PlainObject } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
+import { heardNote } from './heard-note';
 import type { PlannedNote } from './memory';
 import { notationFields } from './note-notation';
 import type { Player } from './player';
@@ -166,5 +167,5 @@ export function sendNotePlayed(
     ...(isSilent ? { isSilent: true } : {}),
   });
   const isSounding = note.pitches.length > 0 || note.drums.length > 0;
-  if (isSounding) player.hearers.tell(player.ctx, note.start);
+  if (isSounding) player.hearers.tell(player.ctx, heardNote(player, note));
 }
