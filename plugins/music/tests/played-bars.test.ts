@@ -1,9 +1,23 @@
 import type { SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { fillBars, readBars } from '../bars';
-import { meterChanged, notePlayed } from './make-song';
+import { fillBars, readBars } from '../played-bars';
 
 const COMMON_TIME = { meter: { beats: 4, barLength: 1 }, secondsPerWhole: 2, pickup: 0 };
+
+// A quarter note, two seconds to the whole note, unless told otherwise.
+function notePlayed(place: string, data: Record<string, unknown> = {}): SentMessage {
+  const [top = 0, bottom = 1] = place.split('/').map(Number);
+  const note = {
+    ...{ thread: 1, start: (top / bottom) * 2, length: 0.5 },
+    ...{ wholeNotesPlayed: place, noteValue: '1/4' },
+  };
+  // Every value a test gives is plain data, as a message's is.
+  return { name: 'music.notePlayed', data: { ...note, ...data } };
+}
+
+function meterChanged(beatsPerBar: number, beatValue: string): SentMessage {
+  return { name: 'music.meterChanged', data: { thread: 1, beatsPerBar, beatValue } };
+}
 
 function numbersAndStarts(messages: SentMessage[], start = COMMON_TIME): [number, number][] {
   return readBars(messages, start).map(({ number, at }) => [number, Math.round(at * 1000) / 1000]);

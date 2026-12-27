@@ -51,7 +51,7 @@ and a letter takes the octave the song asks for.
 ## Needs
 
 - `tools`: the Tool blocks palette.
-- `music`: `music.settings` for the starting tempo, meter and A4, and `music.key` for the names of keys.
+- `music`: `music.bars` for the bars, `music.settings` for A4, and `music.key` for the names of keys.
 - `sound`: `sound` for the keys pressed, and `sound.clock` to book the song in time.
 - Optional: `score`, whose `pickupOf` tells of a short bar before bar 1.
 

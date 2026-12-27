@@ -6,14 +6,16 @@ import type {
   PlainValue,
   SentMessage,
 } from '@rbs/plugin-api';
+import type { PlayedBar } from '../music/services';
 import type { SoundBookings } from '../sound/services';
-import { fillBars, readBars } from './bars';
-import type { BarStart } from './bars';
 import { endOfNotes, SAME_TIME_SECONDS } from './song';
 import type { Song, SongNote, SongPart, SongSound } from './song';
 
-/** What a song needs besides the render: how high A4 is, and how a stack's bars start. */
-export type SongSettings = { a4: number; barStartOf: (stack: string) => BarStart };
+/** What a song needs besides the render: how high A4 is, and how to count a stack's bars from its messages, up to `endAt`. */
+export type SongSettings = {
+  a4: number;
+  barsOf: (stack: string, messages: readonly SentMessage[], endAt: number) => PlayedBar[];
+};
 
 type Thread = { stack: string; name: string };
 
@@ -167,7 +169,7 @@ export function readSong(
     if (notes.length === 0) continue;
     // A stack may run in several threads; its first one counts the bars.
     const [first = []] = read.threads.values();
-    const bars = fillBars(readBars(first, settings.barStartOf(stack)), endOfNotes(notes));
+    const bars = settings.barsOf(stack, first, endOfNotes(notes));
     parts.push({ stack, name: read.name, notes, bars });
   }
   const isCut = render.endReason === 'timeLimit' || render.endReason === 'blockLimit';
