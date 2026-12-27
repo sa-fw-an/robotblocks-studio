@@ -154,7 +154,7 @@
     },
     "perform": {
       "title": "Play and sing your song",
-      "text": "In {play-along.title} the notes of your song fall towards a piano, and you play them. {sing-along.title} shows the words of your song and lights each one as it is sung.\nThe {mixer.title} sets how loud each stack is. There you can also make a stack quiet, or hear it alone."
+      "text": "In {play-along.title} the notes of your song fall towards a piano, and you play them. {sing-along.title} shows the words of your song and lights each one as it is sung.\nThe {mixer.title} sets how loud each stack is. There you can also make a stack quiet, or hear it alone. {groove.title} makes the whole song swing, or sound as if people play it."
     },
     "see": {
       "title": "See what happens",

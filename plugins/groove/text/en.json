@@ -1,0 +1,21 @@
+{
+  "title": "Groove",
+  "description": "Make the whole song swing, or sound as if people play it.",
+  "toolLine": "Loosen the song's beat without changing a block",
+  "play": "Play",
+  "stop": "Stop",
+  "reset": "Back to 0",
+  "swing": {
+    "label": "Swing",
+    "help": "Off-beat notes come later: long, short, long, short. 100 is a full jazz swing."
+  },
+  "humanTouch": {
+    "label": "Human touch",
+    "help": "Each note comes a tiny bit late, and a little louder or softer, as when a person plays."
+  },
+  "status": {
+    "none": "There are no blocks to play yet. Add some notes to hear a groove.",
+    "straight": "The song plays exactly as written. Move a slider while it plays to hear the change.",
+    "on": "The groove is only in the sound. Your blocks and sheet music stay as they are."
+  }
+}

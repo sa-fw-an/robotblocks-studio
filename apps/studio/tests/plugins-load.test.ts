@@ -26,6 +26,7 @@ const RELEASED_TOOLS = [
   'arpeggio.arpeggio',
   'chord-builder.builder',
   'code.code',
+  'groove.groove',
   'hum.tune',
   'import-song.import',
   'lego-scanner.scanner',

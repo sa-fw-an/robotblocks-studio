@@ -61,6 +61,7 @@ const ICON_PATHS = {
   table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
   slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',
   sliderRows: 'M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M11 16v4',
+  unevenTicks: 'M3 19h18M4.5 15V5M10.5 15v-5M13.5 15V5M19.5 15v-5',
   stairs: 'M4 20h4v-4h4v-4h4V8h4V4',
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
   // One each for the tools that would otherwise share a picture.

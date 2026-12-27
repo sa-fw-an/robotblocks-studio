@@ -1,0 +1,22 @@
+/* The Groove tool. Colours come only from the theme's CSS variables. */
+
+/* A slider's name, the slider, and what it does. */
+.groove-part {
+  display: grid;
+  gap: 0.375rem;
+  padding-block: 0.75rem;
+}
+
+.groove-part + .groove-part {
+  border-block-start: 1px solid var(--ui-border);
+}
+
+.groove-name {
+  font-weight: var(--rbs-weight-strong);
+}
+
+.groove-help {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
