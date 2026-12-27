@@ -14,6 +14,7 @@ import type {
 import type { BlockLook } from '../block-looks';
 import type { FindText } from '../find-text';
 import { chosenAsset, wantedFileWords } from '../editor/file-face';
+import { choiceWords } from '../editor/slot-text';
 import { countHiddenBlocks } from '../editor/hidden-blocks';
 import type { FindSlotType } from '../editor/value-fit';
 import { listSlots } from './block-places';
@@ -81,10 +82,13 @@ function readValue(
 
 function readSlotValue(
   reading: Reading,
+  blockName: string | undefined,
   value: ProjectSlotValue | undefined,
   slot: SlotDefinition | undefined,
 ): string {
   if (slot?.type === 'file') return readFile(reading, value, slot);
+  if (slot?.type === 'dropdown' && blockName !== undefined && typeof value === 'string')
+    return choiceWords(reading.findText, blockName, value);
   return readValue(reading, value, slot?.type);
 }
 
@@ -97,7 +101,7 @@ export function nameBlock(reading: Reading, id: BlockId): string {
   if (look === undefined) return shortNameOf(block.name);
   const slots = look.definition.slots ?? {};
   const values = listSlots(block, look.definition).map((slot) =>
-    readSlotValue(reading, block.slots?.[slot], slots[slot]),
+    readSlotValue(reading, block.name, block.slots?.[slot], slots[slot]),
   );
   if (values.length === 0) return look.text.label;
   const nameWithValues = reading.findText('access.nameWithValues');
@@ -110,7 +114,12 @@ export function describeSlot(reading: Reading, id: BlockId, slot: string): strin
   const look = block === undefined ? undefined : reading.lookUp(block.name);
   return fillWords(reading.findText('access.slot'), {
     name: look?.text.slots[slot] ?? slot,
-    value: readSlotValue(reading, block?.slots?.[slot], look?.definition.slots?.[slot]),
+    value: readSlotValue(
+      reading,
+      block?.name,
+      block?.slots?.[slot],
+      look?.definition.slots?.[slot],
+    ),
   });
 }
 

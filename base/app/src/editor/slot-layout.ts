@@ -19,10 +19,11 @@ import { isSlotHidden } from './block-form';
 import type { BlockForm } from './block-form';
 import { chosenAsset, fileFaceWidth, findFileFace, wantedFileWords } from './file-face';
 import { slotItems } from './project-places';
-import { shortText, slotValueText } from './slot-text';
+import { choiceWords, shortText, slotValueText } from './slot-text';
 import type { LayoutParts, SlotBox } from './layout-types';
 
 type SlotRow = {
+  blockName: string;
   slot: string;
   index: number | undefined;
   definition: SlotDefinition;
@@ -45,6 +46,7 @@ function listSlotRows(form: BlockForm, block: ProjectBlock): SlotRow[] {
     const saved = block.slots?.[slot] === undefined ? definition.default : block.slots[slot];
     const items = slotItems(saved);
     return items.map((value, index) => ({
+      blockName: block.name,
       slot,
       index: isList(saved) ? index : undefined,
       definition,
@@ -66,12 +68,18 @@ function fileContent(parts: LayoutParts, row: SlotRow): BoxContent {
   return { fullText, file, width };
 }
 
+function wordsOfValue(parts: LayoutParts, { blockName, definition, value }: SlotRow): string {
+  const asset = chosenAsset(parts.project, value);
+  if (asset !== undefined) return asset.name;
+  if (definition.type === 'dropdown' && typeof value === 'string')
+    return choiceWords(parts.findText, blockName, value);
+  return slotValueText(value, definition.type, parts.findSlotType, parts.findText);
+}
+
 function valueContent(parts: LayoutParts, row: SlotRow): BoxContent {
   if (row.definition.type === 'file') return fileContent(parts, row);
   // With its plugin off, a file slot is not known as one, so a file is found by the value itself.
-  const fullText =
-    chosenAsset(parts.project, row.value)?.name ??
-    slotValueText(row.value, row.definition.type, parts.findSlotType, parts.findText);
+  const fullText = wordsOfValue(parts, row);
   const width = parts.measureText(shortText(fullText), BLOCK_FONT_SIZE);
   return { fullText, file: undefined, width };
 }

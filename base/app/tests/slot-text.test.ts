@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { SlotTypeDefinition } from '@rbs/plugin-api';
-import { slotValueText } from '../src/editor/slot-text';
+import { choiceWords, slotValueText } from '../src/editor/slot-text';
 
 const SHELL: SlotTypeDefinition = {
   name: 'shell',
@@ -26,4 +26,11 @@ test('a base slot type draws text as it is', () => {
 
 test('an empty slot has no words, even for a plugin slot type', () => {
   expect(slotValueText(null, 'sea.shell', () => ({ ...SHELL, toText: String }), findText)).toBe('');
+});
+
+test("a dropdown's choice shows its words, or itself when it has none", () => {
+  const findText = (key: string) => (key === 'sea.fish.options.any' ? 'any fish' : key);
+
+  expect(choiceWords(findText, 'sea.fish', 'any')).toBe('any fish');
+  expect(choiceWords(findText, 'sea.fish', 'cod')).toBe('cod');
 });
