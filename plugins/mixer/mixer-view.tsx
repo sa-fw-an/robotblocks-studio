@@ -58,11 +58,7 @@ export function MixerView({ api }: ToolProps): ReactNode {
   const names = nameStacks(stacks, (key) => api.text.find(key));
   return (
     <div className="rbs-tool-recipe">
-      <ToolPlayActions
-        api={api}
-        words={{ play: api.text.find('play'), stop: api.text.find('stop') }}
-        isDisabled={stacks.length === 0}
-      />
+      <ToolPlayActions api={api} isDisabled={stacks.length === 0} />
       <div ref={boxRef} className="rbs-tool-recipe-body">
         {stacks.length === 0 ? (
           <NoStacks api={api} />

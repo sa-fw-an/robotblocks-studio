@@ -22,29 +22,28 @@ export function useIsRunning(api: PluginApi): boolean {
   return isRunning;
 }
 
-/** What the action bar of a tool that plays the program shows: the words for Play and Stop, and any other actions. */
+/** What the action bar of a tool that plays the program shows. */
 export type ToolPlayActionsProps = {
   api: PluginApi;
-  words: { play: string; stop: string };
   // There is nothing to play yet.
   isDisabled: boolean;
   others?: ToolAction[];
 };
 
-/** The action bar of a tool for the running program: its main action plays the program, and stops it while it runs. */
+/** The action bar of a tool for the running program: its main action plays the program, and stops it while it runs. The words are the plugin's own `play` and `stop`. */
 export function ToolPlayActions(props: ToolPlayActionsProps): ReactNode {
-  const { api, words, isDisabled, others = [] } = props;
+  const { api, isDisabled, others = [] } = props;
   const isRunning = useIsRunning(api);
   const play: ToolAction = {
     name: 'play',
-    label: words.play,
+    label: api.text.find('play'),
     icon: 'play',
     isDisabled,
     act: () => void api.tools.play(),
   };
   const stop: ToolAction = {
     name: 'stop',
-    label: words.stop,
+    label: api.text.find('stop'),
     icon: 'stop',
     act: () => {
       api.tools.stop();

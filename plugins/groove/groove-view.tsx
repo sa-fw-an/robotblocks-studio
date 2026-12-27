@@ -60,12 +60,7 @@ export function GrooveView({ api }: ToolProps): ReactNode {
   };
   return (
     <div className="rbs-tool-recipe">
-      <ToolPlayActions
-        api={api}
-        words={{ play: api.text.find('play'), stop: api.text.find('stop') }}
-        isDisabled={isEmpty}
-        others={[reset]}
-      />
+      <ToolPlayActions api={api} isDisabled={isEmpty} others={[reset]} />
       <div className="rbs-tool-recipe-body">
         <GrooveSlider api={api} service={service} part="swing" />
         <GrooveSlider api={api} service={service} part="humanTouch" />

@@ -177,12 +177,7 @@ export function TimelineView({ api, toolWindow }: ToolProps): ReactNode {
   };
   return (
     <div className="rbs-tool-recipe">
-      <ToolPlayActions
-        api={api}
-        words={{ play: api.text.find('play'), stop: api.text.find('stop') }}
-        isDisabled={timeline.rows.length === 0}
-        others={[undo]}
-      />
+      <ToolPlayActions api={api} isDisabled={timeline.rows.length === 0} others={[undo]} />
       <div className="rbs-tool-recipe-body">
         <Work timeline={timeline} isPlaying={isPlaying} />
       </div>
