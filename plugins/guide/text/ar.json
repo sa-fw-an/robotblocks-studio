@@ -120,6 +120,10 @@
       "title": "املأ شكلًا",
       "text": "{turtle.fill.label} تلوّن داخل الشكل الذي ترسمه في فمها."
     },
+    "dance": {
+      "title": "ارقص مع الموسيقى",
+      "text": "{dance.when-note-plays.label} تشغّل كتلها كلما عُزفت نوتة في مجموعة أخرى. و{dance.when-drum-plays.label} تفعل ذلك مع الطبل. ضعها بجانب لحن واضغط {window.play}."
+    },
     "stage": {
       "title": "المسرح",
       "text": "للمسرح أزرار خاصة به. {stage.buttons.grid} تُظهر خطوطًا تساعدك على إيجاد مكان. و{stage.buttons.clear} يزيل الرسم، وتبقى كتلك."

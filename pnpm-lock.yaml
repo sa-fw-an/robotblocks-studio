@@ -329,6 +329,12 @@ importers:
         specifier: ^21.0.4
         version: 21.0.4
 
+  plugins/dance:
+    dependencies:
+      '@rbs/plugin-api':
+        specifier: workspace:*
+        version: link:../../base/plugin-api
+
   plugins/data:
     dependencies:
       '@rbs/plugin-api':

@@ -123,6 +123,65 @@
     "help": "Click to open the Chord builder with this many bars. Each bar has 4 beats, unless you pick 2, 3 or 6. A set key block inside picks the key it starts in."
   },
   {
+    "name": "dance.music-loudness",
+    "plugin": "Dance",
+    "palette": "Dance",
+    "label": "music loudness",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How loud the music is now, from 0 to 100. Each note and drum starts at its volume and fades to 0 as it ends. Of all that sounds, the loudest counts."
+  },
+  {
+    "name": "dance.note-height",
+    "plugin": "Dance",
+    "palette": "Dance",
+    "label": "note height",
+    "shape": "value",
+    "trigger": "",
+    "slots": [],
+    "mouths": [],
+    "help": "How high the last note was, from 0 (low) to 100 (high). C4 is 40, and each octave is 20 more. In a chord, the highest note counts. 0 before the first note."
+  },
+  {
+    "name": "dance.when-drum-plays",
+    "plugin": "Dance",
+    "palette": "Dance",
+    "label": "when a drum plays",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [
+      {
+        "name": "drum",
+        "label": "drum"
+      }
+    ],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs the blocks inside each time a drum plays in another stack. If it plays again before they are done, they start again from the top. What the blocks inside play starts no other dance blocks."
+  },
+  {
+    "name": "dance.when-note-plays",
+    "plugin": "Dance",
+    "palette": "Dance",
+    "label": "when a note plays",
+    "shape": "start",
+    "trigger": "event",
+    "slots": [],
+    "mouths": [
+      {
+        "name": "do",
+        "label": "do"
+      }
+    ],
+    "help": "Runs the blocks inside each time a note plays in another stack, once for a chord. If another note plays before they are done, they start again from the top. What the blocks inside play starts no other dance blocks."
+  },
+  {
     "name": "data.dictionary",
     "plugin": "Data",
     "palette": "Dictionary",

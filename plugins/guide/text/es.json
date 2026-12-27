@@ -120,6 +120,10 @@
       "title": "Rellena una forma",
       "text": "{turtle.fill.label} pinta por dentro la forma que dibujas en su boca."
     },
+    "dance": {
+      "title": "Baila con la música",
+      "text": "{dance.when-note-plays.label} ejecuta sus bloques cada vez que suena una nota en otra pila. {dance.when-drum-plays.label} hace lo mismo con un tambor. Ponlo junto a una melodía y pulsa {window.play}."
+    },
     "stage": {
       "title": "El escenario",
       "text": "El escenario tiene sus propios botones. {stage.buttons.grid} muestra líneas que te ayudan a encontrar un lugar. {stage.buttons.clear} quita el dibujo, y tus bloques se quedan."

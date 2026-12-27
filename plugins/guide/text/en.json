@@ -120,6 +120,10 @@
       "title": "Fill a shape",
       "text": "{turtle.fill.label} paints the inside of the shape you draw in its mouth."
     },
+    "dance": {
+      "title": "Dance to the music",
+      "text": "{dance.when-note-plays.label} runs its blocks each time a note plays in another stack. {dance.when-drum-plays.label} does the same for a drum. Put this beside a tune and press {window.play}."
+    },
     "stage": {
       "title": "The stage",
       "text": "The stage has buttons of its own. {stage.buttons.grid} shows lines that help you find a place. {stage.buttons.clear} takes the drawing away, and your blocks stay."

@@ -30,6 +30,7 @@ const AREA_OF_PALETTE: Readonly<Record<string, RubricArea>> = {
   'drums.drum': 'tone',
   'turtle.graphics': 'mouse',
   'turtle.pen': 'pen',
+  'dance.dance': 'mouse',
   'logic.number': 'number',
   'logic.boolean': 'number',
   'logic.extras': 'number',
