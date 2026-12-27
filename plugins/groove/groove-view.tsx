@@ -20,9 +20,7 @@ function GrooveSlider({ api, service, part }: GrooveSliderProps): ReactNode {
   const label = api.text.find(`${part}.label`);
   return (
     <div className="groove-part">
-      <span className="groove-name" aria-hidden="true">
-        {label}
-      </span>
+      <span aria-hidden="true">{label}</span>
       <ToolSlider
         label={label}
         describedBy={helpId}

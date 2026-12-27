@@ -11,10 +11,6 @@
   border-block-start: 1px solid var(--ui-border);
 }
 
-.groove-name {
-  font-weight: var(--rbs-weight-strong);
-}
-
 .groove-help {
   margin: 0;
   color: var(--ui-muted);
