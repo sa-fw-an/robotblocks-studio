@@ -70,6 +70,8 @@ export default definePlugin({
     const time = {
       now: () => output.now(),
       toClockTime: (runTime: number) => api.time.toClockTime(runTime),
+      startedAt: () => api.time.startedAt(),
+      isSkipped: (runTime?: number) => api.time.isSkipped(runTime),
     };
     const sound = makeSoundService(time, api.engine, output);
     addBuiltInInstruments(sound);

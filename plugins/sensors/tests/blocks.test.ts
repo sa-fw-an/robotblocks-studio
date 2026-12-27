@@ -205,3 +205,23 @@ test('a key pressed during a live run is still there after a render asks for one
 
   expect(runBlock(keyCodeBlock, world.ctx)).toBe(65);
 });
+
+test('a run on its way to a later block asks nothing, and the answer is 0', async () => {
+  const world = await startBlocks({ answer: 0 });
+  world.unheard.isOn = true;
+
+  runBlock(askBlock, world.ctx, { question: 'Name?' });
+
+  expect(firstQuestion(findSensorState(world.api))).toBeUndefined();
+  expect(runBlock(answerBlock, world.ctx)).toBe(0);
+});
+
+test('a loop that begins again takes the waiting question away', async () => {
+  const world = await startBlocks();
+  world.sensors.ask('Name?');
+
+  world.kernel.messages.send('run.passEnded', {});
+  await Promise.resolve();
+
+  expect(firstQuestion(findSensorState(world.api))).toBeUndefined();
+});

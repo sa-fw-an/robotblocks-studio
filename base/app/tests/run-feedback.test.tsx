@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup } from '@testing-library/react';
+import { act, cleanup, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeToyProject } from './editor-test-base';
 import { descriptionOf, findBlock, mountEditor } from './editor-mount';
@@ -125,4 +125,24 @@ test('a glow that moves on in one stack does not draw another glowing stack agai
   showHighlight(mounted, 'a2');
 
   expect(drawBoxes).not.toHaveBeenCalled();
+});
+
+test('the looped block is marked until the loop ends, and a new pass keeps its glow', async () => {
+  const mounted = await mountEditor(project);
+  mounted.run.loopedBlock = 'a1';
+  act(() => {
+    mounted.run.send('run.started', {});
+  });
+  showHighlight(mounted, 'a1');
+  act(() => {
+    mounted.run.send('run.started', { isNextPass: true });
+  });
+
+  expect(descriptionOf(step())).toBe('This block plays again and again.');
+  expect(step().querySelector('path')?.style.filter).toContain('--block-toy-moves-highlight');
+
+  act(() => {
+    mounted.run.send('run.stopped', {});
+  });
+  expect(screen.queryByRole('img', { name: 'This block plays again and again.' })).toBeNull();
 });

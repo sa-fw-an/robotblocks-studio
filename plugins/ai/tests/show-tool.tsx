@@ -62,6 +62,7 @@ function addBuilderParts(base: BaseParts, record: ToolRecord, options: AskOption
       return Promise.resolve();
     },
     turnOnPlugins: () => undefined,
+    playFrom: () => Promise.resolve(false),
   };
   base.engine.renderHeadless = () => {
     const data = { block: 'n2', code: 'emptySlot', params: {} };

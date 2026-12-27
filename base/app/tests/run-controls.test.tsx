@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { defineBlock } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
@@ -39,7 +39,7 @@ function showControls(project: Project = makeStartProject()) {
     );
   }
   render(<Controls />);
-  return { calls, announcer };
+  return { calls, announcer, run };
 }
 
 test('Play starts a run, and Pause shows only while running', async () => {
@@ -140,4 +140,16 @@ test('Step while stopped starts a run held before its first block', async () => 
 
   expect(await screen.findByRole('button', { name: 'Resume' })).toBeTruthy();
   expect(calls).toContainEqual(['step', expect.any(Number)]);
+});
+
+test('the run controls say that a part loops, until Stop', async () => {
+  const { run } = showControls();
+
+  await act(async () => {
+    await run.playFrom('b1', true);
+  });
+  expect(screen.getByText('Looping')).toBeTruthy();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  expect(screen.queryByText('Looping')).toBeNull();
 });

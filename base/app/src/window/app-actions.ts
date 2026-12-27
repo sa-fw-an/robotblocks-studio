@@ -137,5 +137,9 @@ export function makeAppActions(props: AppWindowProps): ActionsApi {
     },
     rename: (title) => props.projectStorage.renameProject(props.project.read().id, title),
     turnOnPlugins: props.pluginSwitches.turnOn,
+    playFrom: async (block, { isLooping = false } = {}) => {
+      const answer = await props.run.playFrom(block, isLooping);
+      return answer !== 'notReached' && answer !== 'takesNoTime';
+    },
   };
 }

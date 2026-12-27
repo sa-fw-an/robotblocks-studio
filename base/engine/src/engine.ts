@@ -10,7 +10,7 @@ import type {
 } from '@rbs/plugin-api';
 import { createEngineState } from './engine-state';
 import type { Renders } from './engine-state';
-import { finishHeadless, prepareHeadless } from './headless';
+import { asRender, finishHeadless, prepareHeadless } from './headless';
 import type { HeadlessResult } from './headless';
 import {
   clickStack,
@@ -19,14 +19,17 @@ import {
   resume,
   setSlow,
   step,
-  stop,
   triggerFromOutside,
 } from './live-controls';
 import type { PlayOptions } from './live-controls';
 import type { EngineParts, LiveRun } from './live-run';
 import { dueRunTime, isFrozen, wakeFrames } from './live-run';
 import { endThreadsOnRemovedBlocks } from './program-edits';
+import { isSkipped, WHOLE_RUN } from './part';
+import { playFrom } from './play-from';
+import type { PlayFrom, PlayFromAnswer } from './play-from';
 import { holdRunUntil } from './run-hold';
+import { stop } from './run-stop';
 import { listThreads } from './thread-list';
 import {
   bookDrawing,
@@ -42,6 +45,10 @@ export type Engine = {
   status(): RunState;
   // Options play a throwaway project instead of the live one, and pause at blocks.
   play(seed: number, options?: PlayOptions): Promise<void>;
+  // Plays from the moment a block first runs, or loops the block. Everything before it runs unheard.
+  playFrom(from: PlayFrom): Promise<PlayFromAnswer>;
+  // The block that plays again and again now.
+  loopedBlock(): BlockId | undefined;
   // The seed is used only when the click starts a new run.
   clickStack(top: BlockId, seed: number): Promise<void>;
   stop(): void;
@@ -79,7 +86,8 @@ function createLiveRun(parts: EngineParts): LiveRun {
     state: createEngineState({
       ...parts,
       pauseRun: (block) => {
-        pause(live, block);
+        // A pause before the heard part would stop the run where nobody asked to be.
+        if (live.catchUpBegan === undefined) pause(live, block);
       },
       bookHighlight: (runTime, highlight) => {
         bookHighlight(live.visuals, runTime, highlight);
@@ -99,6 +107,11 @@ function createLiveRun(parts: EngineParts): LiveRun {
     frameListeners: new Set(),
     runNumber: 0,
     isPreparing: false,
+    part: WHOLE_RUN,
+    loop: undefined,
+    catchUpBegan: undefined,
+    catchUpSeconds: 0,
+    cancelSearch: undefined,
   };
   return live;
 }
@@ -107,6 +120,8 @@ function makeTimeApi(live: LiveRun): TimeApi {
   return {
     now: () => live.runClock.now(),
     toClockTime: (runTime) => runTime + live.offset,
+    startedAt: () => live.part.startAt,
+    isSkipped: (runTime = live.state.currentTime) => isSkipped(live.part, runTime),
     provideClock: (clock) => {
       live.providedClock = clock;
     },
@@ -135,12 +150,9 @@ async function render(
   });
   const { renders } = live.state;
   prepared.state.renders = renders;
-  renders.running = prepared.state;
-  try {
-    return finishHeadless(prepared, { ...options, seed: renderSeed(program, options) });
-  } finally {
-    renders.running = undefined;
-  }
+  return asRender(renders, prepared.state, () =>
+    finishHeadless(prepared, { ...options, seed: renderSeed(program, options) }),
+  );
 }
 
 function record(renders: Renders, booking: Booking): void {
@@ -178,6 +190,8 @@ export function createEngine(parts: EngineParts): Engine {
   return {
     status: () => live.status,
     play: (seed, options) => play(live, seed, options),
+    playFrom: (from) => playFrom(live, from),
+    loopedBlock: () => live.loop?.block,
     clickStack: (top, seed) => clickStack(live, top, seed),
     stop: () => {
       stop(live);

@@ -33,27 +33,28 @@ export type ServiceParts = {
   returnAddress: string | undefined;
 };
 
-/** Makes the service. In a headless render, as for an export, it sends and opens nothing. */
+/** Makes the service. In a headless render, as for an export, or before a run is heard, it sends and opens nothing. */
 export function makeWebLinksService(parts: ServiceParts): WebLinksService {
   const { api, page, readInput, returnAddress } = parts;
+  const isQuiet = () => api.engine.isRendering() || api.time.isSkipped();
   return {
     linkInput: readInput,
     returnValue(value) {
       if (returnAddress === undefined) return false;
-      if (!api.engine.isRendering()) void sendBack(api, returnAddress, value);
+      if (!isQuiet()) void sendBack(api, returnAddress, value);
       return true;
     },
     openPage(address) {
       if (page === undefined) return false;
       const opened = allowedAddress(address, page, [new URL(page).origin]);
       if (opened === undefined) return false;
-      if (!api.engine.isRendering()) openOrOffer(api, opened);
+      if (!isQuiet()) openOrOffer(api, opened);
       return true;
     },
     showPalette(name) {
       const palette = findPalette(name, api.blocks.list());
       if (palette === undefined) return false;
-      if (!api.engine.isRendering()) api.tools.showPalette(palette);
+      if (!isQuiet()) api.tools.showPalette(palette);
       return true;
     },
   };

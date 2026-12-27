@@ -34,7 +34,7 @@ export function startHeardRun(api: PluginApi): HeardRun {
   for (const name of NOTE_MESSAGES) {
     api.messages.on(name, (message) => heard.messages.push(message));
   }
-  for (const name of ['run.finished', 'run.stopped']) {
+  for (const name of ['run.finished', 'run.stopped', 'run.passEnded']) {
     api.messages.on(name, () => {
       heard.isOver = true;
     });

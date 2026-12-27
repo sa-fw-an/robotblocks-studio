@@ -1,4 +1,4 @@
-import type { EngineApi, PluginApi } from '@rbs/plugin-api';
+import type { EngineApi, PluginApi, TimeApi } from '@rbs/plugin-api';
 import type { StageColor, StagePoint, StagePointerService } from '../stage/services';
 
 /** A question an `ask` block is waiting on, shown in a dialog until it is answered. */
@@ -65,11 +65,11 @@ export function dropQuestions(state: SensorState): void {
   changed(state);
 }
 
-function ask(state: SensorState, text: string, isRendering: boolean): number {
+function ask(state: SensorState, text: string, isAskingNobody: boolean): number {
   const id = state.nextQuestionId;
   state.nextQuestionId += 1;
   // The answer before any is 0, so a headless render's sums still work.
-  if (isRendering) state.answers.set(id, '0');
+  if (isAskingNobody) state.answers.set(id, '0');
   else state.questions = [...state.questions, { id, text }];
   changed(state);
   return id;
@@ -81,6 +81,7 @@ function makeService(
   state: SensorState,
   pointer: StagePointerService,
   engine: Pick<EngineApi, 'isRendering'>,
+  time: Pick<TimeApi, 'isSkipped'>,
 ): SensorsService {
   return {
     lastKey: () => (engine.isRendering() ? '' : state.lastKey),
@@ -93,7 +94,8 @@ function makeService(
     pointer: () => (engine.isRendering() ? undefined : pointer.read()),
     colorAt: (at) => (engine.isRendering() ? undefined : pointer.colorAt(at)),
     rgbAt: (at) => (engine.isRendering() ? undefined : pointer.rgbAt(at)),
-    ask: (text) => ask(state, text, engine.isRendering()),
+    // A run that starts partway asks nothing on the way there.
+    ask: (text) => ask(state, text, engine.isRendering() || time.isSkipped()),
     answerOf: (questionId) => state.answers.get(questionId),
   };
 }
@@ -110,6 +112,10 @@ export function startSensorState(api: PluginApi): SensorState {
   };
   states.set(api, state);
   const pointer = api.services.get<StagePointerService>('stage.pointer');
-  api.services.provide('sensors', makeService(state, pointer, api.engine));
+  api.services.provide('sensors', makeService(state, pointer, api.engine, api.time));
+  // A loop begins again, and the threads that waited for an answer have ended.
+  api.messages.on('run.passEnded', () => {
+    dropQuestions(state);
+  });
   return state;
 }

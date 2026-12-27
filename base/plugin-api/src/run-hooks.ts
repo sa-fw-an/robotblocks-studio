@@ -5,6 +5,8 @@ import type { BlockCtx } from './ctx';
 export type RunInfo = {
   // A headless run has no screen or speakers, so plugins switch to quiet stand-ins.
   isHeadless: boolean;
+  // A loop begins again while the end of its last pass still sounds, so `reset` books changes to the picture at run time 0.
+  isNextPass?: boolean;
 };
 
 /** What the `threadStarted` hook may use: the new thread, its start time, its memory, services and the project. */

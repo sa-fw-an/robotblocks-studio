@@ -145,3 +145,16 @@ test('Play keeps the grid a block showed in the last run of the same project', a
 
   expect(world.stage.picture.grid).toBe('polar');
 });
+
+test('a loop that begins again keeps the picture until its start is due, then clears it', async () => {
+  const world = await startWithDrawing();
+
+  world.loopAgain();
+  expect(world.stage.picture.drawings).toEqual([LINE]);
+  world.service.draw(0, { ...LINE, owner: 'stack-1' });
+  world.showBooked();
+
+  expect(world.stage.picture.drawings).toEqual([{ ...LINE, owner: 'stack-1' }]);
+  expect(world.stage.picture.background).toBeUndefined();
+  expect(world.stage.picture.sprites.size).toBe(0);
+});

@@ -16,6 +16,8 @@ export type Failure = { blockName: string; code: string; params: PlainObject };
 type RunFeedback = {
   running: ReadonlyMap<ThreadId, BlockId>;
   failures: Record<BlockId, Failure>;
+  // The block that plays again and again.
+  loopedBlock: BlockId | undefined;
 };
 
 /** The run feedback, kept up to date from the engine's messages and highlights. */
@@ -29,6 +31,7 @@ export type RunFeedbackSource = {
 export type RunFeedbackParts = {
   messages: Pick<Kernel['messages'], 'on'>;
   takeDueHighlights: () => Highlight[];
+  loopedBlock: () => BlockId | undefined;
   source: Pick<ProjectSource, 'subscribe' | 'read'>;
 };
 
@@ -80,7 +83,11 @@ function applyHighlights(
 
 /** Listens to the run and keeps the feedback the workspace draws: glows and red error blocks. */
 export function makeRunFeedback(parts: RunFeedbackParts): RunFeedbackSource {
-  const store = createStore<RunFeedback>()(() => ({ running: new Map(), failures: {} }));
+  const store = createStore<RunFeedback>()(() => ({
+    running: new Map(),
+    failures: {},
+    loopedBlock: undefined,
+  }));
   parts.messages.on('run.blockFailed', (message) => {
     const failed = readFailure(parts, message);
     if (failed === undefined) return;
@@ -89,15 +96,16 @@ export function makeRunFeedback(parts: RunFeedbackParts): RunFeedbackSource {
     }));
   });
   // An error clears on the next Play; glows clear when the run ends.
-  parts.messages.on('run.started', () => {
-    store.setState({ running: new Map(), failures: {} });
+  parts.messages.on('run.started', ({ data }) => {
+    // The next pass of a loop is the same run: its glows change over in time with the sound.
+    if (isPlainObject(data) && data.isNextPass === true) return;
+    store.setState({ running: new Map(), failures: {}, loopedBlock: parts.loopedBlock() });
   });
-  parts.messages.on('run.stopped', () => {
-    store.setState({ running: new Map() });
-  });
-  parts.messages.on('run.finished', () => {
-    store.setState({ running: new Map() });
-  });
+  for (const ended of ['run.stopped', 'run.finished']) {
+    parts.messages.on(ended, () => {
+      store.setState({ running: new Map(), loopedBlock: undefined });
+    });
+  }
   // An error also clears when its block is edited or deleted, or another project opens.
   parts.source.subscribe((update) => {
     if (update.kind === 'opened') store.setState({ failures: {} });

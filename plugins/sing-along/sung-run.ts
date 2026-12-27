@@ -98,7 +98,7 @@ export function startSungRun(api: PluginApi): void {
       tell(keeper);
     });
   }
-  for (const name of ['run.finished', 'run.stopped', 'program.opened']) {
+  for (const name of ['run.finished', 'run.stopped', 'run.passEnded', 'program.opened']) {
     api.messages.on(name, () => {
       endRun(keeper);
     });

@@ -424,3 +424,12 @@ test('stop sound files with the Sound plugin off does nothing, as nothing can be
 
   expect(runBlock(stopSoundFileBlock, world.ctx)).toBeUndefined();
 });
+
+test('speak is quiet on the way to a later block', async () => {
+  const world = await preparedMedia();
+  vi.spyOn(world.api.time, 'isSkipped').mockReturnValue(true);
+
+  runBlock(speakBlock, world.ctx, { text: 'hello' });
+
+  expect(world.happened.visuals).toEqual([]);
+});
