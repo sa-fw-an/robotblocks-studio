@@ -1,16 +1,12 @@
-import { fractionToNumber } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { useEffect, useState } from 'react';
-import type { MusicSettingsService } from '../../music/services';
+import type { MusicBarsService, MusicSettingsService } from '../../music/services';
 import type { ScoreService } from '../../score/services';
-import type { BarStart } from '../bars';
 import { readSong } from '../read-song';
 import type { Song } from '../song';
 
 /** A song with `forever` is cut here, as the exporters cut it. */
 export const LONGEST_SECONDS = 600;
-const QUARTERS_PER_WHOLE = 4;
-const SECONDS_PER_MINUTE = 60;
 // Edits come in bursts, like a drag, so the song is read again once they rest.
 const REST_MILLISECONDS = 400;
 
@@ -22,21 +18,14 @@ export function readA4(api: PluginApi): number {
 // Plays the project silently and reads what it played.
 async function renderSong(api: PluginApi): Promise<Song> {
   const project = api.program.read();
-  const { meter, tempo, a4 } = api.services
-    .get<MusicSettingsService>('music.settings')
-    .startingMusic();
+  const bars = api.services.get<MusicBarsService>('music.bars');
   const score = api.services.find<ScoreService>('score');
   const render = await api.engine.renderHeadless(project, { maxTime: LONGEST_SECONDS });
-  const barStartOf = (stack: string): BarStart => {
-    const pickup = score?.pickupOf(project, stack);
-    const barLength = meter.beatsPerBar * fractionToNumber(meter.beatValue);
-    return {
-      meter: { beats: meter.beatsPerBar, barLength },
-      secondsPerWhole: (QUARTERS_PER_WHOLE * SECONDS_PER_MINUTE) / tempo,
-      pickup: pickup === undefined ? 0 : fractionToNumber(pickup),
-    };
-  };
-  return readSong(render, { a4, barStartOf });
+  return readSong(render, {
+    a4: readA4(api),
+    barsOf: (stack, messages, endAt) =>
+      bars.readBars(messages, { pickup: score?.pickupOf(project, stack), endAt }),
+  });
 }
 
 /** The project's song, read when the tool opens and again after each change. While `isBusy`, as in the middle of a song, a change waits. `isOutdated` is true until the newest project is read. */

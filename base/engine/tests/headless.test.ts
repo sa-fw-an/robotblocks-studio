@@ -100,6 +100,13 @@ test('a forever program stops at the time limit', async () => {
   expect(saidWords(result.messages)).toHaveLength(6);
 });
 
+test('a run asked to run few blocks ends at that many', async () => {
+  const result = await runHeadless(makeRunParts(foreverProject), { seed: 1, maxBlocks: 10 });
+
+  expect(result.endReason).toBe('blockLimit');
+  expect(saidWords(result.messages).length).toBeLessThan(10);
+});
+
 test('a run with errors ends with the reason error and lists them', async () => {
   const project = makeProject(
     { s1: { name: 'test.start', inside: { do: 'x1' } }, x1: { name: 'test.fail' } },

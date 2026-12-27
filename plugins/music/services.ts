@@ -4,6 +4,7 @@ import type {
   Change,
   Fraction,
   MayPause,
+  SentMessage,
   Signal,
   ThreadId,
 } from '@rbs/plugin-api';
@@ -148,6 +149,18 @@ export type StartingMusic = {
 export type MusicSettingsService = {
   /** The project's settings, else the preset's, else music's defaults, each checked as music checks it. */
   startingMusic(): StartingMusic;
+};
+
+/** One bar a thread played: its number as sheet music counts it, when it starts and how long it is in seconds of run time, and its beats. */
+export type PlayedBar = { number: number; at: number; seconds: number; beats: number };
+
+/** The `music.bars` service: where the bars of a headless render fall, so each tool counts them the same way. */
+export type MusicBarsService = {
+  /** The bars of one thread, from the song's start to `endAt`, from its `music.notePlayed` and `music.meterChanged` messages in the order they were sent. `pickup` is the length of the short bar before bar 1. Empty when it played no note. */
+  readBars(
+    messages: readonly SentMessage[],
+    song: { pickup: Fraction | undefined; endAt: number },
+  ): PlayedBar[];
 };
 
 /** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way. */

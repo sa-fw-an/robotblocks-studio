@@ -14,6 +14,7 @@ const MOST_KEPT = 2_000_000;
 export type HeadlessOptions = {
   seed: number;
   maxTime?: number;
+  maxBlocks?: number;
   timeBlocks?: readonly BlockId[];
 };
 
@@ -70,8 +71,9 @@ export function asRender<Result>(renders: Renders, state: EngineState, act: () =
 export function startHeadless({ state }: PreparedRun, options: HeadlessOptions): void {
   if (options.timeBlocks !== undefined) state.timedBlocks = new Set(options.timeBlocks);
   startPlayRun(state, options.seed, { isHeadless: true });
-  state.blocksAllowed = MAX_BLOCKS;
-  state.mouthsAllowed = MAX_BLOCKS;
+  const maxBlocks = Math.min(options.maxBlocks ?? MAX_BLOCKS, MAX_BLOCKS);
+  state.blocksAllowed = maxBlocks;
+  state.mouthsAllowed = maxBlocks;
 }
 
 /** The waiting part of a headless run: every plugin gets ready, like loading sounds. */

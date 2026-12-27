@@ -105,6 +105,7 @@ test('Music, the preset for most people, has the core tools and the simple expor
     'rhythm-maker.ruler',
     'save-points.list',
     'sing-along.words',
+    'song-timeline.timeline',
     'tempo-tool.tempo',
   ]);
   expect([...base.kernel.registry.exporters.keys()].toSorted()).toEqual([

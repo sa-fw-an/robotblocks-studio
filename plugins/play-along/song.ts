@@ -1,3 +1,4 @@
+import type { PlayedBar } from '../music/services';
 import type { HitBooking, NoteBooking } from '../sound/services';
 
 /** One note of a part to play: its piano key in semitones above C0, how high it really sounds, and when, in seconds of song time. */
@@ -14,11 +15,8 @@ export type SongSound = { stack: string; at: number } & (
   { kind: 'note'; note: Omit<NoteBooking, 'at'> } | { kind: 'hit'; hit: Omit<HitBooking, 'at'> }
 );
 
-/** One bar: its number as sheet music counts it, when it starts, how long it is in seconds, and its beats. */
-export type SongBar = { number: number; at: number; seconds: number; beats: number };
-
 /** What one stack plays that a person can play too: at least one pitch. The name is empty when its Start has none. */
-export type SongPart = { stack: string; name: string; notes: SongNote[]; bars: SongBar[] };
+export type SongPart = { stack: string; name: string; notes: SongNote[]; bars: PlayedBar[] };
 
 /** The open project's song. `isCut` is true when the project plays on after what was read, and `hasFailed` when a block's error ended it. */
 export type Song = {
@@ -33,7 +31,7 @@ export type PracticeSong = {
   stack: string;
   notes: SongNote[];
   sounds: SongSound[];
-  bars: SongBar[];
+  bars: PlayedBar[];
   startAt: number;
   endAt: number;
 };
@@ -44,7 +42,7 @@ export const SAME_TIME_SECONDS = 0.001;
 const LONGEST_END_SECONDS = 4;
 
 /** The bar a song time is in. */
-export function barAt(bars: readonly SongBar[], at: number): SongBar | undefined {
+export function barAt(bars: readonly PlayedBar[], at: number): PlayedBar | undefined {
   return bars.findLast((bar) => bar.at <= at + SAME_TIME_SECONDS) ?? bars[0];
 }
 

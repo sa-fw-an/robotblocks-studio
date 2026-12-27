@@ -16,6 +16,8 @@ export type RenderOptions = {
   seed?: number;
   // Seconds of run time. A program with `forever` is cut here.
   maxTime?: number;
+  // The most blocks to run, for a tool that must answer quickly. It ends with `blockLimit` there. Never more than the base's own limit.
+  maxBlocks?: number;
   // Blocks to time: the render gives back every time one of them ran, in `blockTimes`.
   timeBlocks?: readonly BlockId[];
 };
