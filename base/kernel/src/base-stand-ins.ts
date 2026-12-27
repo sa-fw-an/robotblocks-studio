@@ -32,6 +32,7 @@ const NO_TOOLS: BaseParts['tools'] = {
   stop: notJoinedYet,
   step: notJoinedYet,
   resume: notJoinedYet,
+  canUndo: notJoinedYet,
   undo: notJoinedYet,
 };
 

@@ -182,6 +182,7 @@ function makeForwardingTools(late: LateParts, setup: BaseSetup): BaseParts['tool
     resume: () => {
       joined(late.runner).resume();
     },
+    canUndo: () => joined(late.program).canUndo(),
     undo: () => {
       const program = joined(late.program);
       const canUndo = program.canUndo();
