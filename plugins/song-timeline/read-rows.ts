@@ -66,10 +66,22 @@ function readPart({ project, times }: Reading, id: BlockId): Box | undefined {
   return { ...box, length, parts, times: count, repeat: id };
 }
 
-// A block nobody has timed yet lasts when it is a part, or holds other blocks.
-function lasts({ project, times }: Reading, id: BlockId, isPart: boolean): boolean {
+// Whether another block of the same kind lasts, as for a copy made while the song plays.
+function hasLastingTwin({ project, times }: Reading, id: BlockId): boolean {
+  const name = project.blocks[id]?.name;
+  return [...times.lengths].some(
+    ([other, length]) =>
+      project.blocks[other]?.name === name &&
+      (typeof length !== 'number' || length > SAME_TIME_SECONDS),
+  );
+}
+
+// A block nobody has timed yet lasts when it is a part, holds other blocks, or is like one that does.
+function lasts(reading: Reading, id: BlockId, isPart: boolean): boolean {
+  const { project, times } = reading;
   const length = times.lengths.get(id);
-  if (length === undefined) return isPart || project.blocks[id]?.inside !== undefined;
+  if (length === undefined)
+    return isPart || project.blocks[id]?.inside !== undefined || hasLastingTwin(reading, id);
   return typeof length !== 'number' || length > SAME_TIME_SECONDS;
 }
 

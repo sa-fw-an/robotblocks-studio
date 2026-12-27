@@ -429,3 +429,21 @@ test('Undo is off while there is nothing to take back', async () => {
 
   expect(undo.disabled).toBe(false);
 });
+
+test('a wait copied while the song plays is a box of its own at once', async () => {
+  const { base } = await showTimeline({
+    ...threeParts(),
+    d1: part('intro', 'w1'),
+    w1: { name: 'logic.wait', slots: { seconds: 2 }, next: 'd2' },
+  });
+  await act(async () => {
+    await base.engine.play(1);
+  });
+
+  fireEvent.click(boxCalled(/Other blocks/));
+  pressButton('Copy');
+
+  expect(screen.getByRole('region', { name: 'The chosen box' }).textContent).toContain(
+    'Other blocks',
+  );
+});
