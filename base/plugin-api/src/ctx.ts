@@ -74,8 +74,8 @@ export type BlockCtx<Slots extends SlotDefinitions = SlotDefinitions> = {
   send(name: string, data: PlainValue): void;
   /** Sends a message owned by the plugin of `api`, stamped with this thread: how a service reports for the block that called it. */
   sendFrom(api: PluginApi, name: string, data: PlainValue): void;
-  /** Starts every stack that matches this trigger, at this thread's time, and gives back their thread ids. */
-  trigger(name: string, data: PlainValue): ThreadId[];
+  /** Starts every stack that matches this trigger, at this thread's time or at the later run time `at`, and gives back their thread ids. */
+  trigger(name: string, data: PlainValue, options?: { at?: number }): ThreadId[];
   /** The stacks whose top is this Start block, by full name, like `logic.action`. */
   findStacks(startBlock: string): FoundStack[];
   /** Runs that stack's blocks inside this thread, and gives back a signal if one came up. */

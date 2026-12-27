@@ -45,8 +45,11 @@ export function hearNote(names: DrumsNamesService, ctx: BlockCtx, note: HeardNot
   rememberSound(ctx, note);
   // A dancing stack may play notes too. They start no stack, or two such stacks could start each other for ever.
   if (ctx.memory(memory).isDancing) return;
+  // With a groove a note may sound later than its block runs.
+  const at = note.start;
   if (note.drums.length > 0) {
-    ctx.trigger(DRUM_TRIGGER, { kinds: note.drums.flatMap((drum) => names.kindOf(drum) ?? []) });
+    const kinds = note.drums.flatMap((drum) => names.kindOf(drum) ?? []);
+    ctx.trigger(DRUM_TRIGGER, { kinds }, { at });
   }
-  if (note.hertz.length > 0) ctx.trigger(NOTE_TRIGGER, {});
+  if (note.hertz.length > 0) ctx.trigger(NOTE_TRIGGER, {}, { at });
 }

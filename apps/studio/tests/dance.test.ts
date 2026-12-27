@@ -288,3 +288,12 @@ test('tapping a dance stack runs it once, and it no longer hears the song before
   expect(printedLines(printed)).toEqual(['0', '0']);
   expect(base.engine.status()).toBe('stopped');
 });
+
+test('in a song that swings, a dance starts when the note is heard', async () => {
+  const project = danceProject([times(4, noteOf('1/8'))], [{ start: NOTE, blocks: [say('note')] }]);
+
+  const { messages } = await render({ ...project, settings: { music: { swing: 100 } } });
+
+  const heardAt = [0, 2 / 3, 1, 5 / 3].map((beat) => beat * QUARTER_SECONDS);
+  expect(timesOf(messages)).toEqual(heardAt.map((at) => expect.closeTo(at, 9) as number));
+});

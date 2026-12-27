@@ -167,5 +167,5 @@ export function sendNotePlayed(
     ...(isSilent ? { isSilent: true } : {}),
   });
   const isSounding = note.pitches.length > 0 || note.drums.length > 0;
-  if (isSounding) player.hearers.tell(player.ctx, heardNote(player, note));
+  if (isSounding) player.hearers.tell(player.ctx, heardNote(player, note, heard));
 }

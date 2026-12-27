@@ -12,7 +12,7 @@ Blocks that make drawings move with the music. They hear every stack that sounds
 
 Music tells the plugin of each note as a thread plays it (`hear-notes.ts`), in Play and in a headless run, so a video or picture shows what Play shows.
 
-**Dance stacks** start from inside the block that played, at the note's exact run time.
+**Dance stacks** are started by the block that played, at the run time the note is heard, which a groove may move.
 
 - A chord starts them once. A rest, a pitch a tie holds on, and a note nobody hears (its stack is muted or left out by a solo, or its volume is 0) start none.
 - The choices of `when-drum-plays` are kinds of drum: `snare` is any snare of the kit. Sound effects, noises and other drums, like the taiko, start only `any`.
