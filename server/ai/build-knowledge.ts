@@ -25,7 +25,7 @@ export function blockDocument(spec: BlockSpec): KnowledgeDocument {
   return { id: `block:${spec.name}`, kind: 'block', title: spec.label, text: parts.join(' ') };
 }
 
-/** One plugin as a document: what it is for, from its text file, and the labels of its blocks. */
+/** One plugin as a document: what it is for, from its text file, and the labels of its blocks, if it has any. */
 export function pluginDocument(
   name: string,
   text: unknown,
@@ -38,7 +38,10 @@ export function pluginDocument(
     id: `plugin:${name}`,
     kind: 'plugin',
     title: typeof title === 'string' ? title : name,
-    text: [typeof description === 'string' ? description : '', `Its blocks: ${labels}.`]
+    text: [
+      typeof description === 'string' ? description : '',
+      specs.length === 0 ? '' : `Its blocks: ${labels}.`,
+    ]
       .join(' ')
       .trim(),
   };
@@ -77,6 +80,12 @@ function pluginNames(pluginsFolder: string): string[] {
     .sort();
 }
 
+// A tool that needs a server feature may be off, and then nothing in the app names it.
+function isTool(pluginFolder: string): boolean {
+  const info = readFileSync(join(pluginFolder, 'plugin.ts'), 'utf8');
+  return info.includes("group: 'tools'") && !info.includes('serverFeature:');
+}
+
 function exampleDocuments(specs: BlockSpecs, examplesFolder: string): KnowledgeDocument[] {
   const list = readJson(join(examplesFolder, 'examples.json'));
   if (!Array.isArray(list)) return [];
@@ -99,7 +108,7 @@ export function readKnowledge(root: string): {
   const documents: KnowledgeDocument[] = [];
   for (const name of pluginNames(pluginsFolder)) {
     const pluginBlocks = readPluginBlocks(join(pluginsFolder, name), name);
-    if (pluginBlocks.length === 0) continue;
+    if (pluginBlocks.length === 0 && !isTool(join(pluginsFolder, name))) continue;
     blocks.push(...pluginBlocks);
     documents.push(
       pluginDocument(name, readJson(join(pluginsFolder, name, 'text', 'en.json')), pluginBlocks),

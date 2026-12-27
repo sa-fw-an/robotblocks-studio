@@ -24,6 +24,12 @@
     "text": "Place Roman numeral chords on the beats, hear the progression, and keep it as blocks. Works in major, minor and modal keys, like D dorian. Its blocks: chord builder."
   },
   {
+    "id": "plugin:code",
+    "kind": "plugin",
+    "title": "Code",
+    "text": "Shows your blocks as JavaScript code, and turns edited code back into blocks."
+  },
+  {
     "id": "plugin:dance",
     "kind": "plugin",
     "title": "Dance",
@@ -72,6 +78,18 @@
     "text": "Saves the stage's drawing as an SVG file: lines, fills and words as shapes that stay sharp at any size. Its blocks: no background, save as SVG."
   },
   {
+    "id": "plugin:groove",
+    "kind": "plugin",
+    "title": "Groove",
+    "text": "Make the whole song swing, or sound as if people play it."
+  },
+  {
+    "id": "plugin:hum",
+    "kind": "plugin",
+    "title": "Hum to blocks",
+    "text": "Hum, sing or whistle a tune, and get it as note blocks."
+  },
+  {
     "id": "plugin:import-song",
     "kind": "plugin",
     "title": "Import music",
@@ -82,6 +100,12 @@
     "kind": "plugin",
     "title": "LEGO scanner",
     "text": "Turn a photo of coloured bricks into notes, hear them, and keep them as an action. Its blocks: lego scanner."
+  },
+  {
+    "id": "plugin:lessons",
+    "kind": "plugin",
+    "title": "Lessons",
+    "text": "Guided lessons on an island quest. Build what each lesson asks, check your work, find hidden badges, and keep what you learned in your Explorer Journal."
   },
   {
     "id": "plugin:live-score",
@@ -112,6 +136,12 @@
     "kind": "plugin",
     "title": "Microphone",
     "text": "Blocks that hear how loud the room is and the pitch of a sound, through the microphone. Its blocks: loudness, pitch heard."
+  },
+  {
+    "id": "plugin:mixer",
+    "kind": "plugin",
+    "title": "Mixer",
+    "text": "Set how loud each stack plays, and mute or solo it."
   },
   {
     "id": "plugin:mode-wheel",
@@ -186,6 +216,12 @@
     "text": "Upload or record a sound, set the pitch it was recorded at, and play it as an instrument with set instrument. Its blocks: sound file sample, sample, sampler."
   },
   {
+    "id": "plugin:save-points",
+    "kind": "plugin",
+    "title": "Save points",
+    "text": "Keep named copies of your project in this browser, and go back to any of them."
+  },
+  {
     "id": "plugin:score",
     "kind": "plugin",
     "title": "Sheet music reader",
@@ -196,6 +232,18 @@
     "kind": "plugin",
     "title": "Sensors",
     "text": "Blocks that react to the keyboard, the mouse and clicks on turtles, and ask for typed answers. Its blocks: answer, ask, key code, key, mouse button, cursor x, cursor y, pixel blue, pixel colour, pixel green, pixel red, time, when stage clicked, when button down on turtle, when cursor leaves turtle, when cursor over turtle, when button up on turtle, when key pressed, when turtle clicked."
+  },
+  {
+    "id": "plugin:sing-along",
+    "kind": "plugin",
+    "title": "Sing-along",
+    "text": "Shows the words of your song in large letters and lights each one as it is sung."
+  },
+  {
+    "id": "plugin:song-timeline",
+    "kind": "plugin",
+    "title": "Song timeline",
+    "text": "See your song from left to right, and move, repeat, copy and name its parts."
   },
   {
     "id": "plugin:stage",
