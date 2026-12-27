@@ -46,3 +46,16 @@ test('a saved file keeps its address a while after the click, so the download ca
   vi.runAllTimers();
   expect(revoke).toHaveBeenCalledWith('blob:test');
 });
+
+test('a run on its way to a later block saves no file and sends nothing', async () => {
+  const kernel = await startData(false);
+  const api = kernel.apiFor('data');
+  vi.spyOn(api.time, 'isSkipped').mockReturnValue(true);
+  const makeAddress = vi.spyOn(URL, 'createObjectURL');
+  const service = api.services.get<DataService>('data');
+
+  service.saveFile('heap.json', '[1]');
+
+  expect(makeAddress).not.toHaveBeenCalled();
+  expect(service.sendToWebPage('/answer', '[1]')).toEqual({ isDone: true });
+});

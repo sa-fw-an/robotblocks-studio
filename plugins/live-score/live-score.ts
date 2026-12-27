@@ -202,6 +202,8 @@ const HEARERS: Record<string, (score: LiveScore, message: SentMessage) => void> 
   'run.threadStarted': hearThreadStart,
   'run.finished': hearRunEnd,
   'run.stopped': hearRunEnd,
+  // A loop begins again, so its score does too.
+  'run.passEnded': hearRunEnd,
   'music.notePlayed': hearNote,
   'music.meterChanged': hearMeter,
   'music.keyChanged': hearKey,
