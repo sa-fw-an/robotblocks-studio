@@ -172,6 +172,28 @@
   }
 }
 
+/* A slider from 0 to 100, with its number at the end. */
+.rbs-tool-slider {
+  display: grid;
+  grid-template-columns: 1fr 2.5rem;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+.rbs-tool-body .rbs-tool-slider-track {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--ui-accent);
+}
+
+.rbs-tool-slider-number {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
 /* The tool recipe: the action bar on top, the work filling the middle, the status line at the foot. */
 .rbs-tool-recipe {
   display: grid;

@@ -1,11 +1,10 @@
 import { useRef } from 'react';
 import type { ReactNode } from 'react';
-import { Icon, ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
+import { Icon, ToolPlayActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MixedStack, MusicMixerService } from '../music/services';
 import { StackRow } from './stack-row';
 import { nameStacks } from './stack-names';
-import { useIsPlaying } from './use-is-playing';
 import { useLevels } from './use-levels';
 import { VolumeSlider } from './volume-slider';
 import './mixer.css';
@@ -39,26 +38,6 @@ function SongRow({ api, mixer }: { api: PluginApi; mixer: MusicMixerService }): 
   );
 }
 
-function PlayOrStop({ api, hasStacks }: { api: PluginApi; hasStacks: boolean }): ReactNode {
-  const isPlaying = useIsPlaying(api);
-  const play = {
-    name: 'play',
-    label: api.text.find('play'),
-    icon: 'play' as const,
-    isDisabled: !hasStacks,
-    act: () => void api.tools.play(),
-  };
-  const stop = {
-    name: 'stop',
-    label: api.text.find('stop'),
-    icon: 'stop' as const,
-    act: () => {
-      api.tools.stop();
-    },
-  };
-  return <ToolActions main={isPlaying ? stop : play} />;
-}
-
 function statusWords(api: PluginApi, stacks: readonly MixedStack[]): string {
   if (stacks.length === 0) return api.text.find('status.none');
   const heard = stacks.filter((mixed) => !mixed.isSilent).length;
@@ -79,7 +58,11 @@ export function MixerView({ api }: ToolProps): ReactNode {
   const names = nameStacks(stacks, (key) => api.text.find(key));
   return (
     <div className="rbs-tool-recipe">
-      <PlayOrStop api={api} hasStacks={stacks.length > 0} />
+      <ToolPlayActions
+        api={api}
+        words={{ play: api.text.find('play'), stop: api.text.find('stop') }}
+        isDisabled={stacks.length === 0}
+      />
       <div ref={boxRef} className="rbs-tool-recipe-body">
         {stacks.length === 0 ? (
           <NoStacks api={api} />
