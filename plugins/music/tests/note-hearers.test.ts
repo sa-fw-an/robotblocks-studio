@@ -26,7 +26,7 @@ function timesInto(times: number[][]): NoteTimesHearer {
 function startHearing() {
   const hearers = makeNoteHearers();
   const heard: Heard[] = [];
-  hearers.listen((ctx: BlockCtx, start) => heard.push({ thread: ctx.thread.id, start }));
+  hearers.listen((ctx: BlockCtx, { start }) => heard.push({ thread: ctx.thread.id, start }));
   return { hearers, heard };
 }
 

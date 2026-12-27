@@ -110,7 +110,7 @@ export default definePlugin({
   start(api) {
     api.services.provide('turtle', turtleService);
     const notes = api.services.find<MusicNotesService>('music.notes');
-    stopHearingNotes = notes?.listen((ctx, start) => {
+    stopHearingNotes = notes?.listen((ctx, { start }) => {
       showPlaying(api, ctx, start);
     });
     stopHearingNoteTimes = notes?.listenToTimes(noteTimesHearer);
