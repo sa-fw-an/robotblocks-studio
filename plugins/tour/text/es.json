@@ -175,7 +175,7 @@
     },
     "blockMenu": {
       "title": "El menú del bloque",
-      "text": "Haz clic derecho en un bloque, o mantenlo pulsado, para leer su ayuda, copiarlo, borrarlo o guardarlo en Mis bloques."
+      "text": "Haz clic derecho en un bloque, o mantenlo pulsado, para leer su ayuda, copiarlo, borrarlo o guardarlo en Mis bloques. También puedes reproducir desde él o repetirlo sin parar."
     },
     "delete": {
       "title": "Borrar, papelera y deshacer",

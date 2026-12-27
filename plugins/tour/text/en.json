@@ -175,7 +175,7 @@
     },
     "blockMenu": {
       "title": "The block menu",
-      "text": "Right-click a block, or press and hold it, to read its help, copy it, delete it or save it to My Blocks."
+      "text": "Right-click a block, or press and hold it, to read its help, copy it, delete it or save it to My Blocks. You can also play from it, or loop it."
     },
     "delete": {
       "title": "Delete, trash and undo",
