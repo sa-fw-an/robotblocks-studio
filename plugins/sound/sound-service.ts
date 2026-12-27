@@ -232,14 +232,17 @@ function listTuned(state: SoundState): string[] {
 }
 
 // In a headless render each booking is recorded instead, so an export hears what Play plays.
+// A run that starts partway books nothing before its start: a time already past would sound at once.
 function playNote(state: SoundState, note: NoteBooking): void {
   if (state.engine.isRendering()) state.engine.record('sound.note', note.at, note);
-  else book(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));
+  else if (!state.time.isSkipped(note.at))
+    book(state, note.instrument, (source) => ({ ...note, ...asNote(source, note.hz) }));
 }
 
 function playHit(state: SoundState, hit: HitBooking): void {
   if (state.engine.isRendering()) state.engine.record('sound.hit', hit.at, hit);
-  else book(state, hit.instrument, (source) => ({ ...hit, ...asHit(source) }));
+  else if (!state.time.isSkipped(hit.at))
+    book(state, hit.instrument, (source) => ({ ...hit, ...asHit(source) }));
 }
 
 function stopInstrument(state: SoundState, instrument: string, at: number): void {
@@ -248,6 +251,8 @@ function stopInstrument(state: SoundState, instrument: string, at: number): void
     engine.record('sound.stopInstrument', at, { instrument });
     return;
   }
+  // In a loop it would cut off what the last pass left ringing.
+  if (time.isSkipped(at)) return;
   const stopNow = (): void => {
     const clockAt = Math.max(time.toClockTime(at), time.now());
     stopVoices(state, voicesOfAt(state.voices, instrument, clockAt), clockAt);
@@ -263,7 +268,11 @@ function setMasterVolume(state: SoundState, volume: number, at: number): void {
     engine.record('sound.masterVolume', at, { volume });
     return;
   }
-  output.setMasterVolume(toLoudness(volume), Math.max(time.toClockTime(at), time.now()));
+  const startedAt = time.startedAt();
+  if (at > startedAt && time.isSkipped(at)) return;
+  // A volume set before the run is heard still counts, from the moment it is.
+  const clockAt = Math.max(time.toClockTime(Math.max(at, startedAt)), time.now());
+  output.setMasterVolume(toLoudness(volume), clockAt);
 }
 
 function silence(state: SoundState): void {

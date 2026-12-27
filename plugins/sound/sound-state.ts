@@ -4,7 +4,7 @@ import type { SoundOutput } from './sound-output';
 import type { Voice } from './voices';
 
 // Only these parts of the clock and the engine are used, so an offline render can hand in its own.
-export type SoundTime = Pick<TimeApi, 'now' | 'toClockTime'>;
+export type SoundTime = Pick<TimeApi, 'now' | 'toClockTime' | 'startedAt' | 'isSkipped'>;
 export type SoundEngine = Pick<EngineApi, 'isRendering' | 'record' | 'holdRunUntil'>;
 
 /** What the sound service keeps: its clock, engine and output, the instruments, and the voices booked. */

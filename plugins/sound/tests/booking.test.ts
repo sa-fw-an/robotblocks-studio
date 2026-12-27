@@ -181,3 +181,18 @@ test('a note outside a crescendo books no end loudness', async () => {
   sound.play({ ...TONE, channel: 'a', hz: 440, at: 0, length: 1 });
   expect(events[0]).not.toHaveProperty('endLoudness');
 });
+
+test('a run heard from 5 seconds on books no sound from before, and a volume set before from its start', async () => {
+  const { sound, events, clock } = await makeTestSound(OFFSET, 5);
+  clock.now = 14;
+  sound.play({ ...TONE, channel: 'a', hz: 440, at: 4, length: 3 });
+  sound.hit({ ...TONE, channel: 'a', at: 4.5, length: 1 });
+  sound.stopInstrument(TONE.instrument, 4);
+  sound.setMasterVolume(30, 2);
+  sound.play({ ...TONE, channel: 'a', hz: 660, at: 5, length: 1 });
+
+  expect(events).toMatchObject([
+    { kind: 'masterVolume', at: 15 },
+    { kind: 'start', hz: 660, at: 15 },
+  ]);
+});
