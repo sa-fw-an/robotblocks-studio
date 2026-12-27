@@ -4,7 +4,7 @@ import type { SoundOutput, VoiceRequest } from '../../../plugins/sound/sound-out
 import type { StagePictureService } from '../../../plugins/stage/services';
 import { catalog } from '../src/catalog';
 import { readExampleFile } from './example-base';
-import { startTestBase } from './test-base';
+import { playFrom, startTestBase } from './test-base';
 import type { TestBase } from './test-base';
 
 // The audio clock is the test clock, and each voice is kept with the clock time it starts at.
@@ -112,19 +112,6 @@ function soundsFrom(clockTime: number): HeardSound[] {
       (first, second) =>
         first.at - second.at || first.hz - second.hz || first.loudness - second.loudness,
     );
-}
-
-// A search that takes longer than one tick goes on at the next one, and no sound is made meanwhile.
-async function playFrom(base: TestBase, block: BlockId, isLooping: boolean): Promise<void> {
-  let answer: string | undefined;
-  void base.engine.playFrom({ block, seed: 1, isLooping }).then((given) => {
-    answer = given;
-  });
-  while (answer === undefined) {
-    await new Promise((resolve) => setImmediate(resolve));
-    if (base.engine.status() === 'stopped') base.clock.advance(0);
-  }
-  expect(answer).toBe('playing');
 }
 
 const pictureOf = (base: TestBase) =>

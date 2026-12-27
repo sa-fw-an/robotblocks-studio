@@ -10,7 +10,9 @@ import type { TestBlock } from './music-rhythm-project';
 import { printedTexts } from './music-rhythm-timing';
 import {
   makeTestPlugin,
+  blockNamed,
   openProject,
+  playFrom,
   quietSoundService,
   readTestFile,
   startTestBase,
@@ -298,6 +300,19 @@ test('a drag is heard from the next notes on without a save, and giving it up en
 
   expectNear(startsOf(booked), [0, 1 / 2, 1, 5 / 3, 2, 8 / 3, 3, 7 / 2]);
   expect(base.program.save()).toBe(saved);
+});
+
+test('a slider held through the end of a loop pass is still heard in the next', async () => {
+  const { base, groove, booked, playBeats } = await startGroove(
+    projectText([[block('logic.repeat', { times: 4 }, [noteOf('1/8')])]]),
+  );
+  await playFrom(base, blockNamed(base, 'logic.repeat'), true);
+  // Looking for the part's times books its notes too.
+  booked.length = 0;
+  groove.drag(SWUNG);
+  playBeats(4);
+
+  expectNear(startsOf(booked).slice(4, 8), [0, 2 / 3, 1, 5 / 3]);
 });
 
 test('saving both sliders is one undo step, and saving what is saved is none', async () => {

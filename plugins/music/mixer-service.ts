@@ -64,8 +64,11 @@ function followRuns(api: PluginApi) {
       // An export's threads count from 1 too, and must not be taken for the ones that play.
       if (api.engine.isRendering()) return;
       const shared = ctx.sharedMemory(musicMemory);
-      // Each Play makes the shared memory fresh, so another one means a new run.
-      if (run?.shared !== shared) run = { program: ctx.program, shared, homes: new Map() };
+      // Each Play and each pass of a loop makes the shared memory fresh, and a slider may still be held.
+      if (run?.shared !== shared) {
+        shared.draggedSlider = run?.shared.draggedSlider ?? null;
+        run = { program: ctx.program, shared, homes: new Map() };
+      }
       run.homes.set(ctx.thread.id, ctx.thread.home);
     },
     drag: (slider: MixSlider | null): void => {

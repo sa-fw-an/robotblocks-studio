@@ -33,7 +33,12 @@ export function makeGrooveService(api: PluginApi): MusicGroove {
   return {
     threadStarted(ctx) {
       // An export has its own memory, and a drag must not reach it.
-      if (!api.engine.isRendering()) playing = ctx.sharedMemory(musicMemory);
+      if (api.engine.isRendering()) return;
+      const shared = ctx.sharedMemory(musicMemory);
+      if (shared === playing) return;
+      // A loop's next pass has its own memory too, and the slider may still be held.
+      shared.draggedGroove = playing?.draggedGroove ?? null;
+      playing = shared;
     },
     read: () => savedGroove(api.settings),
     drag,
