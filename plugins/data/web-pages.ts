@@ -63,9 +63,9 @@ export function readWebPage(api: PluginApi, address: string): WebTrip {
   return holdRunFor(api, readPage(allowed), { failCode: 'pageUnread' });
 }
 
-/** Starts sending text to a page. A headless run, like an export, sends nothing. */
+/** Starts sending text to a page. A headless run, like an export, sends nothing, nor does a part of a run nobody hears. */
 export function sendToWebPage(api: PluginApi, address: string, text: string): WebTrip {
-  if (api.engine.isRendering()) return { isDone: true };
+  if (api.engine.isRendering() || api.time.isSkipped()) return { isDone: true };
   const allowed = allowedAddress(api, address);
   if (allowed === undefined) return { isDone: true, failCode: 'otherSite' };
   return holdRunFor(api, sendPage(allowed, text), { failCode: 'pageUnsent' });

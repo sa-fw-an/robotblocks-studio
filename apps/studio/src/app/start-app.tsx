@@ -205,6 +205,7 @@ async function startParts(
       source,
       messages: base.kernel.messages,
       takeDueHighlights: () => pluginSet.read().base.engine.takeDueHighlights(),
+      loopedBlock: () => pluginSet.read().base.engine.loopedBlock(),
       viewStates: storage.appStorage,
     }),
   };

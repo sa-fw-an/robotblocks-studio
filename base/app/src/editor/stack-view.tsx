@@ -50,6 +50,8 @@ export type WorkspaceStatus = {
   selected: ReadonlySet<BlockId>;
   warningWords: (box: BlockBox) => string;
   expandWords: string;
+  loopedBlock: BlockId | undefined;
+  loopedWords: string;
 };
 
 type StackViewProps = {
@@ -119,6 +121,7 @@ export const StackView = memo(function StackView(props: StackViewProps) {
               hiddenFailure={status.hiddenFailures[box.id]}
               isMisplaced={status.misplaced.has(box.id)}
               isSelected={status.selected.has(box.id)}
+              loopedWords={status.loopedBlock === box.id ? status.loopedWords : undefined}
               slotTarget={slotTarget?.block === box.id ? slotTarget : undefined}
               actions={actions}
               warningWords={status.misplaced.has(box.id) ? status.warningWords(box) : ''}

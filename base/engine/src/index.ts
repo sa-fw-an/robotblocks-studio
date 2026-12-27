@@ -8,5 +8,6 @@ export { runHeadless } from './headless';
 export type { HeadlessOptions, HeadlessResult } from './headless';
 export { LOOK_AHEAD_SECONDS } from './live-run';
 export type { EngineParts } from './live-run';
+export type { PlayFromAnswer } from './play-from';
 export { formatTrace } from './trace';
 export type { Highlight } from './visual-queue';

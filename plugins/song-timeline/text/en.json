@@ -1,0 +1,107 @@
+{
+  "title": "Song timeline",
+  "description": "See your song from left to right, and move, repeat, copy and name its parts.",
+  "toolLine": "Your song from left to right, part by part",
+  "play": "Play",
+  "stop": "Stop",
+  "undo": "Undo",
+  "song": "The song, from left to right",
+  "reading": "Reading your song…",
+  "startNumber": "Start {number}",
+  "emptyRow": "Nothing here yet",
+  "otherBlocks": "Other blocks",
+  "newPartName": "part {number}",
+  "once": "once",
+  "times": "{count} times",
+  "oneBar": "bar {first}",
+  "bars": "bars {first} to {last}",
+  "playsOn": "plays on without an end here",
+  "stopsHere": "stopped with an error",
+  "songChanged": "The song changed before you let go, so nothing was moved.",
+  "chosen": "The chosen box",
+  "add": {
+    "which": "Part to add",
+    "newPart": "New part",
+    "add": "Add"
+  },
+  "repeat": {
+    "label": "How many times it plays",
+    "less": "Play one time less",
+    "more": "Play one time more"
+  },
+  "actions": {
+    "playFrom": "Play from here",
+    "loop": "Loop",
+    "copy": "Copy",
+    "rename": "Rename",
+    "makePart": "Make this a part",
+    "show": "Show its blocks",
+    "remove": "Remove"
+  },
+  "rename": {
+    "title": "Rename “{name}”",
+    "name": "New name",
+    "confirm": "Rename",
+    "cancel": "Cancel",
+    "empty": "Type a name first.",
+    "taken": "Another part has this name. Try another one."
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Zoom in",
+    "out": "Zoom out"
+  },
+  "noStart": {
+    "words": "No song here yet. A song begins with a Start block and a first part.",
+    "button": "Start a song"
+  },
+  "noParts": {
+    "words": "Nothing in this song takes time yet. Add a first part, then put your notes in it.",
+    "button": "Add a first part"
+  },
+  "pile": {
+    "words": "This song is one long pile of blocks. Make it a part, and you can repeat it, copy it and put others beside it."
+  },
+  "status": {
+    "choose": "Choose a box to change it.",
+    "move": "Drag the box to move it. On a keyboard, hold Shift and press the left or right arrow key.",
+    "failed": "A block stopped with an error, so some boxes may not be as long as they should be.",
+    "drag": "Drag the box to move it."
+  },
+  "done": {
+    "movedBefore": "“{name}” now plays before “{next}”.",
+    "movedToEnd": "“{name}” now plays at the end.",
+    "movedBeforePastSetting": "“{name}” now plays before “{next}”. It went past a block that changes the sound, so it may sound different.",
+    "movedToEndPastSetting": "“{name}” now plays at the end. It went past a block that changes the sound, so it may sound different.",
+    "isFirst": "“{name}” is already the first.",
+    "isLast": "“{name}” is already the last.",
+    "staysLast": "Nothing can play after “{name}”, so it stays at the end.",
+    "repeated": "“{name}” now plays {count} times.",
+    "playsOnce": "“{name}” now plays once.",
+    "copied": "“{name}” is copied, right after itself.",
+    "removed": "“{name}” is out of the song. Its action block is still in the project.",
+    "removedBlocks": "The blocks are out of the song.",
+    "madePart": "These blocks are now “{name}”.",
+    "added": "“{name}” is in the song.",
+    "renamed": "“{name}” is now called “{newName}”."
+  },
+  "cannot": {
+    "playing": "Press Stop first. The blocks that play now can't be moved into a part.",
+    "returns": "These blocks have a return block, which would do something else in a part.",
+    "stops": "These blocks have a stop block, which would end the part and not the song.",
+    "input": "These blocks use an input, which would have no value in a part.",
+    "pickup": "These blocks set the pickup, which has to stay with the Start block.",
+    "changesBlocks": "This project has blocks that change other blocks, so moving some could change what it does.",
+    "unknownBlock": "A block here belongs to a plugin that is off. Turn it on first.",
+    "playFrom": "This can't play from here: Play never gets to it, or it takes no time."
+  },
+  "steps": {
+    "move": "Move a part",
+    "repeat": "Repeat a part",
+    "copy": "Copy a part",
+    "remove": "Remove a part",
+    "add": "Add a part",
+    "makePart": "Make a part",
+    "rename": "Rename a part"
+  }
+}

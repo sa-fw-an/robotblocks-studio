@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act } from 'react';
+import { act, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, expect, test } from 'vitest';
@@ -175,4 +175,25 @@ test('the status line is a polite live region, marked when it tells of a problem
   const line = place.querySelector('[role="status"]');
   expect(line?.getAttribute('aria-live')).toBe('polite');
   expect(line?.hasAttribute('data-problem')).toBe(true);
+});
+
+test('an action that turns itself off hands the focus to the main action', () => {
+  function Bar() {
+    const [isOff, setIsOff] = useState(false);
+    const reset = {
+      ...makeAction('Reset'),
+      isDisabled: isOff,
+      act: () => {
+        setIsOff(true);
+      },
+    };
+    return <ToolActions main={makeAction('Play')} others={[reset]} />;
+  }
+  const place = show(<Bar />);
+  const [play, reset] = place.querySelectorAll('button');
+  reset?.focus();
+
+  click(reset);
+
+  expect(document.activeElement).toBe(play);
 });

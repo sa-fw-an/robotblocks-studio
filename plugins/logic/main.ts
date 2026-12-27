@@ -73,6 +73,7 @@ import commentBlock from './blocks/comment';
 import breakpointBlock from './blocks/breakpoint';
 import asFractionBlock from './blocks/as-fraction';
 import toLetterBlock from './blocks/to-letter';
+import { makeActionsService } from './action-names';
 import { listActionTemplates } from './action-templates';
 import colors from './colors';
 import { adjustIncoming } from './incoming';
@@ -199,6 +200,7 @@ export default definePlugin({
       },
     };
     api.services.provide('logic', service);
+    api.services.provide('logic.actions', makeActionsService(api));
   },
   run: {
     // Each Play starts with an empty line, so old output is never mistaken for new.

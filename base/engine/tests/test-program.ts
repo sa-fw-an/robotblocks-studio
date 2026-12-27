@@ -1,7 +1,14 @@
 import type { BlockId, PluginApi, Project, ProjectBlock, ServiceName } from '@rbs/plugin-api';
 import { makeApiStandIns } from '@rbs/kernel';
 import { createEngine, createTestClock } from '../src/index';
-import type { Engine, EnginePlugin, RunMessage, RunParts, TestClock } from '../src/index';
+import type {
+  Engine,
+  EngineParts,
+  EnginePlugin,
+  RunMessage,
+  RunParts,
+  TestClock,
+} from '../src/index';
 import { testPlugin } from './test-plugin';
 
 // A hand-built project: the blocks, and the stack tops in stack order.
@@ -26,6 +33,8 @@ export function makeProject(blocks: Record<BlockId, ProjectBlock>, tops: BlockId
 const STILL_TIME: PluginApi['time'] = {
   now: () => 0,
   toClockTime: (runTime) => runTime,
+  startedAt: () => 0,
+  isSkipped: () => false,
   provideClock: () => undefined,
   bookVisual: () => undefined,
 };
@@ -71,15 +80,16 @@ export function makeApi(project: () => Project, services: Record<string, object>
 export function makeRunParts(
   project: Project | (() => Project),
   extraPlugins: EnginePlugin[] = [],
-): RunParts {
+): RunParts & Pick<EngineParts, 'copyProgram'> {
   const readProject = typeof project === 'function' ? project : () => project;
   const plugins: EnginePlugin[] = [{ name: 'test', contents: testPlugin }, ...extraPlugins];
-  return { plugins, readProject, apiFor: () => makeApi(readProject) };
+  const apiFor = () => makeApi(readProject);
+  return { plugins, readProject, apiFor, copyProgram: () => apiFor().program };
 }
 
 export type LiveTest = { engine: Engine; clock: TestClock; messages: RunMessage[] };
 
-export function makeLiveEngine(parts: RunParts): LiveTest {
+export function makeLiveEngine(parts: ReturnType<typeof makeRunParts>): LiveTest {
   const clock = createTestClock();
   const messages: RunMessage[] = [];
   const engine = createEngine({

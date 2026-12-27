@@ -21,6 +21,7 @@ import {
   makeRenderedPart,
   startRehearsedPart,
   resetStage,
+  restartStage,
   startStage,
 } from './stage-booking';
 import { dropGrowingLines } from './stage-picture';
@@ -107,6 +108,7 @@ export default definePlugin({
       const stage = findStage(api);
       // A headless run has no screen, so it starts its own middle and sprites.
       if (run.isHeadless) stage.rendered = makeRenderedPart();
+      else if (run.isNextPass === true) restartStage(api, api.settings.read(keepDrawingSetting));
       else resetStage(stage, api.settings.read(keepDrawingSetting));
     },
     rehearse: startRehearsedPart,

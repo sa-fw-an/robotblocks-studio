@@ -13,11 +13,15 @@ import contents from '../main';
 import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { PlayAlongView } from '../tools/play-along-view';
+import { barsOf } from './make-song';
 
 const MUSIC = { tempo: 120, meter: { beatsPerBar: 4, beatValue: { top: 1, bottom: 4 } }, a4: 440 };
 
 const musicServices = {
   'music.settings': { startingMusic: () => MUSIC },
+  'music.bars': {
+    readBars: (_messages: unknown, song: { endAt: number }) => barsOf(Math.ceil(song.endAt / 2)),
+  },
   'music.key': {
     pitchWordsInProjectKey: (key: number) => `key ${String(key)}`,
     listenToKeyChanges: () => () => undefined,

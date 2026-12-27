@@ -1,0 +1,107 @@
+{
+  "title": "Línea de la canción",
+  "description": "Mira tu canción de izquierda a derecha, y mueve, repite, copia y nombra sus partes.",
+  "toolLine": "Tu canción de izquierda a derecha, parte por parte",
+  "play": "Tocar",
+  "stop": "Parar",
+  "undo": "Deshacer",
+  "song": "La canción, de izquierda a derecha",
+  "reading": "Leyendo tu canción…",
+  "startNumber": "Inicio {number}",
+  "emptyRow": "Aquí no hay nada todavía",
+  "otherBlocks": "Otros bloques",
+  "newPartName": "parte {number}",
+  "once": "una vez",
+  "times": "{count} veces",
+  "oneBar": "compás {first}",
+  "bars": "compases {first} a {last}",
+  "playsOn": "sigue sonando sin fin",
+  "stopsHere": "se paró con un error",
+  "songChanged": "La canción cambió antes de que soltaras, así que no se movió nada.",
+  "chosen": "La caja elegida",
+  "add": {
+    "which": "Parte para añadir",
+    "newPart": "Parte nueva",
+    "add": "Añadir"
+  },
+  "repeat": {
+    "label": "Cuántas veces suena",
+    "less": "Tocar una vez menos",
+    "more": "Tocar una vez más"
+  },
+  "actions": {
+    "playFrom": "Reproducir desde aquí",
+    "loop": "Repetir sin parar",
+    "copy": "Copiar",
+    "rename": "Cambiar nombre",
+    "makePart": "Convertir en una parte",
+    "show": "Mostrar sus bloques",
+    "remove": "Quitar"
+  },
+  "rename": {
+    "title": "Cambiar el nombre de «{name}»",
+    "name": "Nombre nuevo",
+    "confirm": "Cambiar nombre",
+    "cancel": "Cancelar",
+    "empty": "Escribe primero un nombre.",
+    "taken": "Otra parte tiene este nombre. Prueba con otro."
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Acercar",
+    "out": "Alejar"
+  },
+  "noStart": {
+    "words": "Todavía no hay una canción. Una canción empieza con un bloque Inicio y una primera parte.",
+    "button": "Empezar una canción"
+  },
+  "noParts": {
+    "words": "En esta canción nada dura todavía. Añade una primera parte y pon tus notas en ella.",
+    "button": "Añadir una primera parte"
+  },
+  "pile": {
+    "words": "Esta canción es una sola pila larga de bloques. Conviértela en una parte y podrás repetirla, copiarla y poner otras a su lado."
+  },
+  "status": {
+    "choose": "Elige una caja para cambiarla.",
+    "move": "Arrastra la caja para moverla. Con el teclado, mantén Mayús y pulsa la flecha izquierda o derecha.",
+    "failed": "Un bloque se paró con un error, así que algunas cajas pueden no durar lo que deberían.",
+    "drag": "Arrastra la caja para moverla."
+  },
+  "done": {
+    "movedBefore": "«{name}» suena ahora antes de «{next}».",
+    "movedToEnd": "«{name}» suena ahora al final.",
+    "movedBeforePastSetting": "«{name}» suena ahora antes de «{next}». Pasó un bloque que cambia el sonido, así que puede sonar distinto.",
+    "movedToEndPastSetting": "«{name}» suena ahora al final. Pasó un bloque que cambia el sonido, así que puede sonar distinto.",
+    "isFirst": "«{name}» ya está al principio.",
+    "isLast": "«{name}» ya está al final.",
+    "staysLast": "Nada puede sonar después de «{name}», así que se queda al final.",
+    "repeated": "«{name}» suena ahora {count} veces.",
+    "playsOnce": "«{name}» suena ahora una vez.",
+    "copied": "«{name}» se copió, justo después.",
+    "removed": "«{name}» ya no está en la canción. Su bloque de acción sigue en el proyecto.",
+    "removedBlocks": "Los bloques ya no están en la canción.",
+    "madePart": "Estos bloques son ahora «{name}».",
+    "added": "«{name}» está en la canción.",
+    "renamed": "«{name}» se llama ahora «{newName}»."
+  },
+  "cannot": {
+    "playing": "Primero pulsa Parar. Los bloques que suenan ahora no se pueden pasar a una parte.",
+    "returns": "Estos bloques tienen un bloque devolver, que haría otra cosa en una parte.",
+    "stops": "Estos bloques tienen un bloque parar, que terminaría la parte y no la canción.",
+    "input": "Estos bloques usan una entrada, que no tendría valor en una parte.",
+    "pickup": "Estos bloques fijan la anacrusa, que tiene que quedarse con el bloque Inicio.",
+    "changesBlocks": "Este proyecto tiene bloques que cambian otros bloques, así que mover algunos podría cambiar lo que hace.",
+    "unknownBlock": "Un bloque de aquí es de un complemento que está apagado. Enciéndelo primero.",
+    "playFrom": "No se puede reproducir desde aquí: la canción nunca llega o no dura nada."
+  },
+  "steps": {
+    "move": "Mover una parte",
+    "repeat": "Repetir una parte",
+    "copy": "Copiar una parte",
+    "remove": "Quitar una parte",
+    "add": "Añadir una parte",
+    "makePart": "Crear una parte",
+    "rename": "Cambiar el nombre de una parte"
+  }
+}

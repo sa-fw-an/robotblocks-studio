@@ -44,6 +44,10 @@
       "title": "Where a program starts",
       "text": "{window.play} runs every stack with a {logic.start.label} block on top.\nWith two {logic.start.label} blocks, both stacks run at the same time. Each one has its own turtle."
     },
+    "playFrom": {
+      "title": "Hear just one part",
+      "text": "Open a block's menu and pick {editor.playFromHere}. The program starts at that block, with everything before it already done.\n{editor.loopThisPart} plays the block and what is inside it again and again, until you press {window.stop}. Change something meanwhile, and you hear it the next time round."
+    },
     "delete": {
       "title": "Take a block away",
       "text": "Open the block's menu and pick {editor.delete}, or press the Delete key. The block waits in the {editor.trash}, so you can bring it back."
@@ -120,6 +124,10 @@
       "title": "Fill a shape",
       "text": "{turtle.fill.label} paints the inside of the shape you draw in its mouth."
     },
+    "dance": {
+      "title": "Dance to the music",
+      "text": "{dance.when-note-plays.label} runs its blocks each time a note plays in another stack. {dance.when-drum-plays.label} does the same for a drum. Put this beside a tune and press {window.play}."
+    },
     "stage": {
       "title": "The stage",
       "text": "The stage has buttons of its own. {stage.buttons.grid} shows lines that help you find a place. {stage.buttons.clear} takes the drawing away, and your blocks stay."
@@ -152,9 +160,13 @@
       "title": "Make music",
       "text": "In the {phrase-maker.title} you mark squares in a grid to write a tune. In the {music-keyboard.title} you play piano keys. In {hum.title} you hum the tune yourself. In the {rhythm-maker.title} you split a drum's line into a rhythm.\nWhen you like what you hear, the tool turns it into blocks."
     },
+    "arrange": {
+      "title": "Put your song in order",
+      "text": "{song-timeline.title} shows your song from left to right. Each action that your Start block plays is a box, as wide as it lasts: an intro, a verse, a chorus.\nPress a box, then drag it to another place, make it play more times, copy it, rename it or remove it. The blocks change to match, and {song-timeline.undo} takes a change back.\nIs your song one long pile of blocks? Press the box and pick {song-timeline.actions.makePart}. The blocks move into an action, and the song sounds the same."
+    },
     "perform": {
       "title": "Play and sing your song",
-      "text": "In {play-along.title} the notes of your song fall towards a piano, and you play them. {sing-along.title} shows the words of your song and lights each one as it is sung.\nThe {mixer.title} sets how loud each stack is. There you can also make a stack quiet, or hear it alone."
+      "text": "In {play-along.title} the notes of your song fall towards a piano, and you play them. {sing-along.title} shows the words of your song and lights each one as it is sung.\nThe {mixer.title} sets how loud each stack is. There you can also make a stack quiet, or hear it alone. {groove.title} makes the whole song swing, or sound as if people play it."
     },
     "see": {
       "title": "See what happens",

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { IconButton, RunButtons } from '@rbs/plugin-api';
+import { Icon, IconButton, RunButtons } from '@rbs/plugin-api';
 import type { RunButtonWords, RunState } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
@@ -70,6 +70,25 @@ function StartHint({ addStartBlock, findText, focusPlay }: StartHintProps): Reac
   );
 }
 
+// What the run does besides playing: a block that is still being found, or one that loops.
+function RunSign({ run, findText }: Pick<RunControlsProps, 'run' | 'findText'>): ReactNode {
+  const { isFinding, loopedBlock } = useSyncExternalStore(run.subscribe, run.read);
+  if (isFinding === true) {
+    return (
+      <span className="rbs-run-sign" role="status">
+        {findText('window.findingBlock')}
+      </span>
+    );
+  }
+  if (loopedBlock === undefined) return null;
+  return (
+    <span className="rbs-run-sign">
+      <Icon name="loop" />
+      {findText('window.looping')}
+    </span>
+  );
+}
+
 function runWords(findText: FindText, isSlow: boolean): RunButtonWords {
   const slow = findText('window.slow');
   const speed = isSlow ? slow : findText('window.normal');
@@ -115,6 +134,7 @@ export function RunControls(props: RunControlsProps): ReactNode {
         onSlowChange={setIsSlow}
         pauseButton={<PauseButton status={status} engine={engine} findText={findText} />}
       />
+      <RunSign run={run} findText={findText} />
       {needsStartHint && status === 'stopped' && (
         <StartHint
           {...props}

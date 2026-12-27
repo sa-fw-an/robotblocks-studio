@@ -13,7 +13,8 @@ it while the others play along. It never changes the project.
 
 **The song** (`read-song.ts`). The tool runs the project headless, cut at 600 seconds as the
 exporters are. Each stack that plays a pitch out loud is a _part_; muted stacks and stacks of drums
-are not. The notes to press come from `music.notePlayed`, the sounds from the bookings. A tied note
+are not. The notes to press come from `music.notePlayed`, the sounds from the bookings. In a
+song with a groove a note is pressed when it is heard. A tied note
 is one press. Two pitches that share a key and a start are one press. A pitch between two keys is
 played on the nearer key, and still sounds as written. A song with random blocks is rolled once,
 when it is read.
@@ -51,7 +52,7 @@ and a letter takes the octave the song asks for.
 ## Needs
 
 - `tools`: the Tool blocks palette.
-- `music`: `music.settings` for the starting tempo, meter and A4, and `music.key` for the names of keys.
+- `music`: `music.bars` for the bars, `music.settings` for A4, and `music.key` for the names of keys.
 - `sound`: `sound` for the keys pressed, and `sound.clock` to book the song in time.
 - Optional: `score`, whose `pickupOf` tells of a short bar before bar 1.
 

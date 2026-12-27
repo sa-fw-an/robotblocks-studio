@@ -1,0 +1,35 @@
+{
+  "title": "Dance",
+  "description": "Blocks that make drawings move with the music.",
+  "palettes": { "dance": "Dance" },
+  "when-drum-plays": {
+    "label": "when a drum plays",
+    "slots": { "drum": "drum" },
+    "options": {
+      "any": "any drum",
+      "kick": "kick",
+      "snare": "snare",
+      "clap": "clap",
+      "hi-hat": "hi hat",
+      "tom": "tom",
+      "bell": "bell or cymbal"
+    },
+    "help": "Runs the blocks inside each time a drum plays in another stack. If it plays again before they are done, they start again from the top. What the blocks inside play starts no other dance blocks.",
+    "searchWords": "dance, beat, rhythm, react, music, visual"
+  },
+  "when-note-plays": {
+    "label": "when a note plays",
+    "help": "Runs the blocks inside each time a note plays in another stack, once for a chord. If another note plays before they are done, they start again from the top. What the blocks inside play starts no other dance blocks.",
+    "searchWords": "dance, melody, react, music, visual"
+  },
+  "music-loudness": {
+    "label": "music loudness",
+    "help": "How loud the music is now, from 0 to 100. Each note and drum starts at its volume and fades to 0 as it ends. Of all that sounds, the loudest counts.",
+    "searchWords": "volume, loud, quiet, dance, level"
+  },
+  "note-height": {
+    "label": "note height",
+    "help": "How high the last note was, from 0 (low) to 100 (high). C4 is 40, and each octave is 20 more. In a chord, the highest note counts. 0 before the first note.",
+    "searchWords": "pitch, high, low, dance, melody"
+  }
+}

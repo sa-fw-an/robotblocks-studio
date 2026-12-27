@@ -1,10 +1,9 @@
-import type { HeadlessRender, Project } from '@rbs/plugin-api';
+import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import type { MusicBarsService } from '../../../plugins/music/services';
 import { readSong } from '../../../plugins/play-along/read-song';
 import type { Song } from '../../../plugins/play-along/song';
 import { openProject, startTestBase } from './test-base';
-
-const COMMON_TIME = { meter: { beats: 4, barLength: 1 }, secondsPerWhole: 240 / 90, pickup: 0 };
 
 type Blocks = Project['blocks'];
 
@@ -22,7 +21,7 @@ function noteBlocks(id: string, pitch: string, next?: string): Blocks {
   };
 }
 
-async function renderBlocks(tops: string[], blocks: Blocks): Promise<HeadlessRender> {
+async function readBlocks(tops: string[], blocks: Blocks): Promise<Song> {
   const project = {
     ...{ format: 1, id: 'p_play_along', title: 'Song', app: '0.6.0', plugins: [] },
     ...{ created: '2026-12-25T00:00:00Z', modified: '2026-12-25T00:00:00Z' },
@@ -32,12 +31,12 @@ async function renderBlocks(tops: string[], blocks: Blocks): Promise<HeadlessRen
   const base = await startTestBase(['logic', 'sound', 'music', 'drums', 'tools', 'play-along']);
   openProject(base, JSON.stringify(project));
   const api = base.kernel.apiFor('play-along');
-  return api.engine.renderHeadless(api.program.read(), { maxTime: 600 });
-}
-
-async function readBlocks(tops: string[], blocks: Blocks): Promise<Song> {
-  const render = await renderBlocks(tops, blocks);
-  return readSong(render, { a4: 440, barStartOf: () => COMMON_TIME });
+  const render = await api.engine.renderHeadless(api.program.read(), { maxTime: 600 });
+  const bars = api.services.get<MusicBarsService>('music.bars');
+  return readSong(render, {
+    a4: 440,
+    barsOf: (_stack, messages, endAt) => bars.readBars(messages, { pickup: undefined, endAt }),
+  });
 }
 
 // Each note's key, and its start and length in quarter notes at the usual tempo.

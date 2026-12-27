@@ -95,6 +95,7 @@ test('Music, the preset for most people, has the core tools and the simple expor
   // Everything it needs is listed too, so a preset saved from it is whole.
   expect(withNeeds(music.plugins).toSorted()).toEqual(music.plugins.toSorted());
   expect([...base.kernel.registry.tools.keys()].toSorted()).toEqual([
+    'groove.groove',
     'hum.tune',
     'lessons.lessons',
     'mixer.mixer',
@@ -104,6 +105,7 @@ test('Music, the preset for most people, has the core tools and the simple expor
     'rhythm-maker.ruler',
     'save-points.list',
     'sing-along.words',
+    'song-timeline.timeline',
     'tempo-tool.tempo',
   ]);
   expect([...base.kernel.registry.exporters.keys()].toSorted()).toEqual([

@@ -235,6 +235,7 @@ export function ToolFrame(props: ToolFrameProps): ReactNode {
       data-mode={mode}
       data-maximized={frame.isMaximized || undefined}
       data-minimized={props.isMinimized || undefined}
+      data-covers-blocks={frame.isMovable && !props.isMinimized ? '' : undefined}
       inert={props.isMinimized}
       data-space
       data-rbs-target={`tool.${tool}`}

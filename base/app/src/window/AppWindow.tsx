@@ -29,6 +29,7 @@ import { useSettingsDoor } from './settings-door';
 import type { SettingsDoor } from './settings-door';
 import { StatusBar } from './StatusBar';
 import { Toolbar } from './Toolbar';
+import { useAnnounceLoop } from './use-announce-loop';
 import { usePlay } from './use-play';
 import type { SharedPlay } from './use-play';
 import { usePhoneView } from './use-phone-view';
@@ -97,6 +98,7 @@ function useWindowSetup(partsRef: RefObject<HTMLDivElement | null>, props: AppWi
   });
   const fileDrop = useFileDrop(files.openFile);
   useFailureNotices(props);
+  useAnnounceLoop(props);
   return { settings, play, fileDialogs: files.dialogs, fileDrop };
 }
 

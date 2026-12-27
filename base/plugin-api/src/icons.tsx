@@ -52,6 +52,8 @@ const ICON_PATHS = {
   ruler: 'M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4',
   // Bars coming down to a row of keys.
   fallingBars: 'M5 3h3v5H5zM11 7h3v5h-3zM17 3h3v3h-3zM3 16h18v5H3zM9 16v5M15 16v5',
+  // Parts of a song from left to right, in two rows.
+  songParts: 'M3 5h7v5H3zM13 5h8v5h-8zM3 14h4v5H3zM10 14h11v5H10z',
   keys: 'M3 5h18v14H3zM8 5v8M13 5v8M18 5v8M8 13v6M13 13v6M18 13v6',
   wheel: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4',
   dial: 'M3 16a9 9 0 1 1 18 0M12 16l4-5',
@@ -61,6 +63,7 @@ const ICON_PATHS = {
   table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
   slider: 'M4 8h16M4 16h16M9 5v6M15 13v6',
   sliderRows: 'M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M11 16v4',
+  unevenTicks: 'M3 19h18M4.5 15V5M10.5 15v-5M13.5 15V5M19.5 15v-5',
   stairs: 'M4 20h4v-4h4v-4h4V8h4V4',
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
   // One each for the tools that would otherwise share a picture.
@@ -93,6 +96,9 @@ const ICON_PATHS = {
   trill:
     'M3 7c1.5-2.5 3-2.5 4.5 0s3 2.5 4.5 0 3-2.5 4.5 0 3 2.5 4.5 0M9 14.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 17.5V11',
   speaker: 'M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',
+  // A person with both arms up.
+  dancer:
+    'M12 6.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 5l3.5 5h7L19 5M12 10v5M12 15l-5 2 2 5M12 15l5 3-1 4',
   cylinder:
     'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7',
   curve: 'M4 20c0-8 6-14 14-14M14 2l4 4-4 4',

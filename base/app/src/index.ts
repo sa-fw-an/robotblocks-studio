@@ -46,6 +46,7 @@ export { settingValue, storedValue } from './window/setting-value';
 export type { BaseSettingValues } from './window/base-settings';
 export { BASE_ENGLISH, makeLanguageFiles } from './window/language-files';
 export { chooseLanguageFiles, listLanguageNames, loadBaseWords } from './window/languages';
+export { playFromBlock } from './window/play-from-block';
 export { connectRun } from './window/run-source';
 export type { RunEngine, RunSource } from './window/run-source';
 export { useHiddenPlugins } from './window/hidden-plugins';

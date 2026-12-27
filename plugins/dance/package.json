@@ -1,0 +1,12 @@
+{
+  "name": "@rbs/plugin-dance",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rbs/plugin-api": "workspace:*"
+  }
+}

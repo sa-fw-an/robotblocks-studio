@@ -31,13 +31,17 @@ const TRASH_RECT = { x: 900, y: 900, width: 50, height: 50 };
 type FakeRun = {
   send: (name: string, data: PlainValue) => void;
   highlights: Highlight[];
+  loopedBlock: BlockId | undefined;
 };
+
+type PlayedFrom = { block: BlockId; isLooping: boolean };
 
 export type MountedEditor = ToyWorld & {
   editor: BlockEditor;
   userSettings: UserSettings;
   run: FakeRun;
   ranStacks: BlockId[];
+  playedFrom: PlayedFrom[];
   announcer: Announcer;
   changeWords: (chosenWords: LanguageFiles) => void;
 };
@@ -47,8 +51,9 @@ function makeFakeRun(): FakeRun & {
 } {
   const listeners: { name: string; listener: (message: SentMessage) => void }[] = [];
   const highlights: Highlight[] = [];
-  const run = {
+  const run: ReturnType<typeof makeFakeRun> = {
     highlights,
+    loopedBlock: undefined,
     on: (name: string, listener: (message: SentMessage) => void) => {
       listeners.push({ name, listener });
     },
@@ -77,6 +82,7 @@ type ToyEditorParts = {
   state: EditorState;
   view: EditorViewStore;
   ranStacks: BlockId[];
+  playedFrom: PlayedFrom[];
   userSettings: UserSettings;
 };
 
@@ -93,6 +99,7 @@ function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): Block
     view: parts.view,
     measureText: (text: string) => text.length * LETTER_WIDTH,
     runStack: (top: BlockId) => ranStacks.push(top),
+    playFrom: (block: BlockId, isLooping: boolean) => parts.playedFrom.push({ block, isLooping }),
     fragments: makeFragments({
       setup: world.setup,
       readProject: () => world.source.read(),
@@ -153,11 +160,13 @@ export async function mountEditor(
       people: makePeopleStore(),
       messages: run,
       takeDueHighlights: () => run.highlights.splice(0),
+      loopedBlock: () => run.loopedBlock,
       source: world.source,
       viewStates: makeUserSettings(makeMemoryDatabase()),
     }),
     view: makeEditorView(),
     ranStacks: [],
+    playedFrom: [],
     userSettings,
   };
   const announcer = makeAnnouncer();
@@ -170,6 +179,7 @@ export async function mountEditor(
     userSettings,
     run,
     ranStacks: parts.ranStacks,
+    playedFrom: parts.playedFrom,
     announcer,
     // As the app does when the language changes: a new editor with new words, on the same state.
     changeWords(newWords) {

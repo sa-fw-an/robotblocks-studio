@@ -161,6 +161,14 @@
       "label": "Instrument",
       "help": "The instrument notes play with, until a block picks another."
     },
+    "swing": {
+      "label": "Swing",
+      "help": "How much later the off-beat eighths play, from 0 to 100. 100 is a jazz swing: long, short, long, short."
+    },
+    "human-touch": {
+      "label": "Human touch",
+      "help": "How much each note strays from its exact time and volume, from 0 to 100, as when a person plays."
+    },
     "pitch-names": {
       "label": "Pitch names",
       "help": "Show pitches as solfège (do, re, mi), letters (C, D, E) or East Indian names (sa, re, ga).",
@@ -1242,5 +1250,8 @@
   "mix": {
     "stackVolume": "stack volume",
     "songVolume": "song volume"
+  },
+  "groove": {
+    "change": "groove"
   }
 }

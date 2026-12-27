@@ -1,6 +1,6 @@
 import { fractionToNumber, makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { noteHeadsFor } from '../note-heads';
+import { noteHeadsFor, restHeadsFor } from '../note-heads';
 
 function heads(top: number, bottom: number): string[] {
   return noteHeadsFor(makeFraction(top, bottom)).map(
@@ -30,4 +30,11 @@ test('a length that never splits evenly still ends, and is as long as it should 
   const total = heads.reduce((sum, head) => sum + fractionToNumber(head.length), 0);
   expect(total).toBeCloseTo(0.123456789, 5);
   expect(heads.length).toBeLessThan(20);
+});
+
+test('a rest that starts after a tuplet, off every beat, is one plain rest', () => {
+  const [head, ...others] = restHeadsFor(makeFraction(1, 12), makeFraction(1, 2));
+
+  expect(head?.value).toEqual(makeFraction(1, 2));
+  expect(others).toEqual([]);
 });

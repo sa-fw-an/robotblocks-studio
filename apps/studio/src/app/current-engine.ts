@@ -17,6 +17,11 @@ export function followCurrentEngine(pluginSet: Pick<PluginSet, 'read' | 'whenBui
     play: async (seed, options) => {
       if (await isStillWantedOnceBuilt()) await engine().play(seed, options);
     },
+    playFrom: async (from) => {
+      if (!(await isStillWantedOnceBuilt())) return 'cancelled';
+      return engine().playFrom(from);
+    },
+    loopedBlock: () => engine().loopedBlock(),
     clickStack: async (top, seed) => {
       if (await isStillWantedOnceBuilt()) await engine().clickStack(top, seed);
     },

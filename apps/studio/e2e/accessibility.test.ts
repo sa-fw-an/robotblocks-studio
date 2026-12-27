@@ -33,7 +33,7 @@ async function addRepeat(page: Page): Promise<void> {
   await expect(workspace(page).getByRole('treeitem')).toHaveCount(1);
 }
 
-const TOOLS = ['Hum to blocks', 'Mixer', 'Play along', 'Sing-along'];
+const TOOLS = ['Groove', 'Hum to blocks', 'Mixer', 'Play along', 'Sing-along'];
 
 /** One screen of the app, and how to open it from a fresh start. */
 type Screen = { name: string; open: (page: Page) => Promise<void> };

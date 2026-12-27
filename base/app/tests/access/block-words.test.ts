@@ -37,6 +37,14 @@ test('a slot is read as its name and value, and yes/no values as words', async (
   expect(describeSlot(reading, 'w1', 'test')).toBe('test: yes');
 });
 
+test('a slot nobody changed is read as its default', async () => {
+  const { reading } = await readSeaProject();
+  const project = structuredClone(reading.project);
+  project.blocks.a1 = { name: 'sea.swim' };
+
+  expect(describeSlot({ ...reading, project }, 'a1', 'far')).toBe('how far: 4');
+});
+
 test('an empty text slot is read as empty', async () => {
   const { reading } = await readSeaProject();
   const project = structuredClone(reading.project);

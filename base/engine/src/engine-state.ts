@@ -1,6 +1,7 @@
 import type {
   BlockDefinition,
   BlockId,
+  BlockTime,
   Booking,
   PlainObject,
   PluginApi,
@@ -67,12 +68,19 @@ export type EngineState = RunParts & {
   runEdits: number;
   // What plugins recorded instead of playing or drawing. Only a headless render and a rehearsal record.
   bookings: Booking[];
+  // The blocks a render was asked to time, and each run of them.
+  timedBlocks: ReadonlySet<BlockId>;
+  blockTimes: BlockTime[];
   // The live run and the renders of one engine share this, so booking services know when to record.
   renders: Renders;
 };
 
 /** The render running blocks now, or the rehearsal. Only one runs at a time: that part never waits, so nothing else can start meanwhile. */
-export type Renders = { running: EngineState | undefined };
+export type Renders = {
+  running: EngineState | undefined;
+  // The render that ran last, so one that runs in slices knows when another used the plugins in between.
+  latest: EngineState | undefined;
+};
 
 type StateParts = RunParts & Pick<EngineState, 'sendMessage' | 'pauseRun' | 'bookHighlight'>;
 
@@ -130,7 +138,9 @@ export function createEngineState(parts: StateParts): EngineState {
     failureCounts: new Map(),
     runEdits: 0,
     bookings: [],
-    renders: { running: undefined },
+    timedBlocks: new Set(),
+    blockTimes: [],
+    renders: { running: undefined, latest: undefined },
     pauseAt: new Set(),
   };
 }

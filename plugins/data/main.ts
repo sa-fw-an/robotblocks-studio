@@ -76,7 +76,8 @@ export default definePlugin({
     const service: DataService = {
       readHeapEntry: (ctx, stack, index) => readHeapEntry(heapOfStack(ctx, stack), index),
       saveFile(fileName, text) {
-        if (!api.engine.isRendering()) downloadFile(fileName, text, 'application/json');
+        if (api.engine.isRendering() || api.time.isSkipped()) return;
+        downloadFile(fileName, text, 'application/json');
       },
       readFile: (file) => readDataFile(files, file),
       readWebPage: (address) => readWebPage(api, address),

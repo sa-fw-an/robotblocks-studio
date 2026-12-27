@@ -18,6 +18,7 @@ import { canCollapse, makeFoldStep } from './collapse-steps';
 import { always, findBlockOf } from './menu-entry';
 import type { MenuEntry, MenuFor } from './menu-entry';
 import { screenToWorld } from './pan-zoom';
+import { findPlaces, findStackTop } from './project-places';
 import { selectedWords } from './announce-selection';
 import { listSelectedBlocks } from './selection';
 import { actOnSelection } from './selection-keys';
@@ -77,6 +78,27 @@ function expandBlock({ editor, block }: MenuFor): void {
   editor.source.apply(makeFoldStep(editor.source.read(), block, false));
 }
 
+// Known without running anything: a value has no moment of its own, and Play starts only Start stacks.
+// A block here that Play still never gets to is found when the item is pressed.
+function canPlayFrom({ editor, block }: MenuFor): boolean {
+  const project = editor.source.read();
+  const definitionOf = (id: BlockId) => editor.findLook(project.blocks[id]?.name ?? '')?.definition;
+  const shape = definitionOf(block)?.shape;
+  if (shape === undefined || shape === 'start' || shape === 'value' || shape === 'yes-no') {
+    return false;
+  }
+  const top = definitionOf(findStackTop(findPlaces(project), block));
+  return top?.shape === 'start' && top.trigger !== 'tool';
+}
+
+function playFromHere({ editor, block }: MenuFor): void {
+  editor.playFrom(block, false);
+}
+
+function loopThisPart({ editor, block }: MenuFor): void {
+  editor.playFrom(block, true);
+}
+
 // Opens the form that names the copy.
 function askMyBlockName({ editor, block }: MenuFor): void {
   editor.workspace.setState({ savingBlock: block });
@@ -85,6 +107,8 @@ function askMyBlockName({ editor, block }: MenuFor): void {
 // Items that don't apply are hidden, not greyed out, so the menu stays short.
 const BLOCK_MENU: readonly MenuEntry[] = [
   { words: 'editor.help', icon: 'help', isShown: always, act: showHelp },
+  { words: 'editor.playFromHere', icon: 'play', isShown: canPlayFrom, act: playFromHere },
+  { words: 'editor.loopThisPart', icon: 'loop', isShown: canPlayFrom, act: loopThisPart },
   { words: 'editor.duplicate', icon: 'duplicate', isShown: always, act: duplicateWithBelow },
   {
     words: 'editor.duplicateJustThis',

@@ -14,7 +14,12 @@ afterEach(() => {
 });
 
 // Starts the plugin at a page address, with the page's fetch answering `answer`, and keeps what it notifies.
-async function startAt(search: string, answer: unknown = {}, isRendering = false) {
+async function startAt(
+  search: string,
+  answer: unknown = {},
+  isRendering = false,
+  isSkipped = false,
+) {
   history.replaceState(null, '', `/${search}`);
   const sent: { address: string; body: unknown }[] = [];
   vi.stubGlobal('fetch', (address: string, options?: RequestInit) => {
@@ -32,6 +37,7 @@ async function startAt(search: string, answer: unknown = {}, isRendering = false
       findText: (key) => key,
       notify: (note) => notes.push(note),
       engine: { ...standIns.engine, isRendering: () => isRendering },
+      time: { ...standIns.time, isSkipped: () => isSkipped },
       tools: { ...standIns.tools, showPalette: (palette) => shownPalettes.push(palette) },
     },
   );
@@ -124,4 +130,17 @@ test('open palette shows nothing in a headless render', async () => {
 
 test('every block has English words', () => {
   for (const block of contents.blocks ?? []) expect(english).toHaveProperty([block.name, 'label']);
+});
+
+test('a run on its way to a later block sends and opens nothing', async () => {
+  const { service, sent, shownPalettes } = await startAt('?outurl=/back', {}, false, true);
+  const open = vi.spyOn(window, 'open');
+
+  service.returnValue(42);
+  service.openPage('https://example.com/');
+  service.showPalette('music');
+
+  expect(sent).toEqual([]);
+  expect(open).not.toHaveBeenCalled();
+  expect(shownPalettes).toEqual([]);
 });

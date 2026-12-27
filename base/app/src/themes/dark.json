@@ -69,6 +69,11 @@
       "stroke": "#1DBCBD",
       "highlight": "#1DBCBD"
     },
+    "dance.dance": {
+      "fill": "#D97DF5",
+      "stroke": "#B653D3",
+      "highlight": "#B653D3"
+    },
     "stage.backdrop": {
       "fill": "#1C1F28",
       "stroke": "#14161D",
@@ -240,6 +245,11 @@
       "fill": "#8DDDDD",
       "stroke": "#3D9FA0",
       "highlight": "#3D9FA0"
+    },
+    "dance.dance": {
+      "fill": "#DBA7EC",
+      "stroke": "#9F66B1",
+      "highlight": "#9F66B1"
     },
     "stage.backdrop": {
       "fill": "#1C1F28",

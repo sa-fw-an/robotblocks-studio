@@ -139,3 +139,30 @@ test('prepare is told the run is headless in a render, and live on Play', async 
 
   expect(told).toEqual([{ isHeadless: true }, { isHeadless: false }]);
 });
+
+test('a render times each run of the blocks it is asked to time', async () => {
+  const project = makeProject(
+    {
+      s1: { name: 'test.start', inside: { do: 'w1' } },
+      w1: { name: 'test.wait', slots: { seconds: 0.5 }, next: 'r1' },
+      r1: { name: 'test.repeat', slots: { times: 2 }, inside: { do: 'w2' }, next: 'f1' },
+      w2: { name: 'test.wait', slots: { seconds: 1 } },
+      f1: { name: 'test.forever', inside: { do: 'w3' } },
+      w3: { name: 'test.wait', slots: { seconds: 1 } },
+    },
+    ['s1'],
+  );
+  const { engine } = setUp();
+
+  const timed = await engine.render(makeThrowaway(project), {
+    maxTime: 5,
+    timeBlocks: ['r1', 'w2', 'f1'],
+  });
+
+  expect(timed.blockTimes).toEqual([
+    { block: 'r1', thread: 1, start: 0.5, end: 2.5 },
+    { block: 'w2', thread: 1, start: 0.5, end: 1.5 },
+    { block: 'w2', thread: 1, start: 1.5, end: 2.5 },
+    { block: 'f1', thread: 1, start: 2.5, end: undefined },
+  ]);
+});

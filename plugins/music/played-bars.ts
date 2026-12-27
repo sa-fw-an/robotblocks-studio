@@ -1,20 +1,23 @@
 import { fractionToNumber, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
-import { SAME_TIME_SECONDS } from './song';
-import type { SongBar } from './song';
+import type { MusicBarsService, MusicSettingsService, PlayedBar } from './services';
 
 // A meter as bars need it: how many beats a bar has, and how long the bar is in whole notes.
 type BarMeter = { beats: number; barLength: number };
 
-/** The meter, tempo and pickup a part starts with. `secondsPerWhole` is how long a whole note lasts. */
+/** The meter, tempo and pickup a thread starts with. `secondsPerWhole` is how long a whole note lasts. */
 export type BarStart = { meter: BarMeter; secondsPerWhole: number; pickup: number };
 
 // A moment of a thread's music: how many whole notes it has played by then, and the song time.
 type Point = { place: number; at: number };
 type MeterChange = BarMeter & { place: number };
 
+const QUARTERS_PER_WHOLE = 4;
+const SECONDS_PER_MINUTE = 60;
 // Places are sums of note values, so two this close are the same.
 const SAME_PLACE = 1e-6;
+// Adding up note lengths leaves tiny differences, so two times this close are the same.
+const SAME_TIME_SECONDS = 0.001;
 // A silly tempo or meter could ask for millions of bars.
 const MOST_BARS = 5000;
 
@@ -98,7 +101,7 @@ function placeBars(meters: readonly MeterChange[], pickup: number, end: number):
 }
 
 /** The bars of one thread, from its `music.notePlayed` and `music.meterChanged` messages in the order they were sent. */
-export function readBars(messages: readonly SentMessage[], start: BarStart): SongBar[] {
+export function readBars(messages: readonly SentMessage[], start: BarStart): PlayedBar[] {
   const { points, meters } = readThread(messages, start.meter);
   const places = placeBars(meters, start.pickup, points.at(-1)?.place ?? 0);
   const timeOf = makeTimeFinder(points, start.secondsPerWhole);
@@ -110,8 +113,8 @@ export function readBars(messages: readonly SentMessage[], start: BarStart): Son
   });
 }
 
-/** The same bars, with more of the first and last kind so they reach from the song's start to `endAt`. A part that comes in late counts the bars it waits. */
-export function fillBars(bars: readonly SongBar[], endAt: number): SongBar[] {
+/** The same bars, with more of the first and last kind so they reach from the song's start to `endAt`. A thread that comes in late counts the bars it waits. */
+export function fillBars(bars: readonly PlayedBar[], endAt: number): PlayedBar[] {
   const [first] = bars;
   const last = bars.at(-1);
   if (first === undefined || last === undefined) return [];
@@ -132,4 +135,22 @@ export function fillBars(bars: readonly SongBar[], endAt: number): SongBar[] {
     }),
   );
   return [...before, ...bars.map((bar) => ({ ...bar, number: bar.number + waited })), ...after];
+}
+
+/** Makes the `music.bars` service, which counts from the project's starting meter and tempo. */
+export function makeBarsService(settings: MusicSettingsService): MusicBarsService {
+  return {
+    readBars(messages, { pickup, endAt }) {
+      const { meter, tempo } = settings.startingMusic();
+      const start: BarStart = {
+        meter: {
+          beats: meter.beatsPerBar,
+          barLength: meter.beatsPerBar * fractionToNumber(meter.beatValue),
+        },
+        secondsPerWhole: (QUARTERS_PER_WHOLE * SECONDS_PER_MINUTE) / tempo,
+        pickup: pickup === undefined ? 0 : fractionToNumber(pickup),
+      };
+      return fillBars(readBars(messages, start), endAt);
+    },
+  };
 }

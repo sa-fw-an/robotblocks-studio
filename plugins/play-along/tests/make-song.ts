@@ -1,5 +1,6 @@
 import type { SentMessage } from '@rbs/plugin-api';
-import type { PracticeSong, SongBar, SongNote, SongSound } from '../song';
+import type { PlayedBar } from '../../music/services';
+import type { PracticeSong, SongNote, SongSound } from '../song';
 
 /** A note for tests: a sine on this key, half a second long unless said. */
 export function noteAt(at: number, key: number, seconds = 0.5): SongNote {
@@ -13,7 +14,7 @@ export function soundAt(at: number, stack = 'other', length = 0.5): SongSound {
 }
 
 /** Bars of 4 beats, two seconds each, from song time 0. */
-export function barsOf(count: number): SongBar[] {
+export function barsOf(count: number): PlayedBar[] {
   return Array.from({ length: count }, (_bar, index) => ({
     ...{ number: index + 1, at: index * 2, seconds: 2, beats: 4 },
   }));

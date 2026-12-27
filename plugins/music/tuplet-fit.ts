@@ -13,10 +13,27 @@ import type { PlannedNote, TempoStretch } from './memory';
 import type { Player } from './player';
 import { meterOf } from './thread-state';
 
+function scaleTo(note: PlannedNote, seconds: number): number {
+  return note.end === note.start ? 1 : seconds / (note.end - note.start);
+}
+
 // A staccato note keeps its short sound; any other note keeps how much longer than the note it sounds (a slur's extra).
 function fittedSoundLength(note: PlannedNote, seconds: number): number {
   const extra = note.soundLength - (note.end - note.start);
   return extra < 0 ? Math.min(note.soundLength, seconds) : seconds + extra;
+}
+
+/** How a note sounds once it lasts this many seconds: its sound's length, and a neighbour's parts in the same share. */
+export function fitSounds(
+  note: PlannedNote,
+  seconds: number,
+): Pick<PlannedNote, 'soundLength' | 'neighbour'> {
+  const { neighbour } = note;
+  const scale = scaleTo(note, seconds);
+  return {
+    soundLength: fittedSoundLength(note, seconds),
+    neighbour: neighbour && { ...neighbour, seconds: neighbour.seconds * scale },
+  };
 }
 
 function fitNote(
@@ -30,19 +47,15 @@ function fitNote(
   // A `note-seconds` has no note value to fit, so it keeps its seconds.
   const end =
     note.noteValue.top === 0 ? start + (note.end - note.start) : secondsAt(stretch, place.after);
-  const scale = note.end === note.start ? 1 : (end - start) / (note.end - note.start);
+  const scale = scaleTo(note, end - start);
   const meter = meterOf(player.settings, thread);
   return {
     ...note,
     start,
     end,
-    soundLength: fittedSoundLength(note, end - start),
+    ...fitSounds(note, end - start),
     wholeNotesBefore: place.before,
     noteValue: subtractFractions(place.after, place.before),
-    neighbour:
-      note.neighbour === null
-        ? null
-        : { ...note.neighbour, seconds: note.neighbour.seconds * scale },
     helperStarts: findHelperStarts(player.ctx, thread, { stretch, ...place, meter }),
     moves: note.moves.map((moves) => ({
       ...moves,

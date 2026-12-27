@@ -55,6 +55,7 @@ async function makeCountingEditor(): Promise<{
         return text.length * 8;
       },
       runStack: () => undefined,
+      playFrom: () => undefined,
       fragments: makeFragments({
         setup: world.setup,
         readProject: () => world.source.read(),
@@ -68,6 +69,7 @@ async function makeCountingEditor(): Promise<{
       people: makePeopleStore(),
       messages: world.kernel.messages,
       takeDueHighlights: () => [],
+      loopedBlock: () => undefined,
       source: world.source,
       viewStates: makeUserSettings(makeMemoryDatabase()),
     }),

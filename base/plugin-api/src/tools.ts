@@ -76,6 +76,8 @@ export type ToolsApi = {
   step(): Promise<void>;
   /** Carries on a paused run. */
   resume(): void;
+  /** Whether there is an edit step to take back, so a tool's own Undo can turn off. */
+  canUndo(): boolean;
   /** Takes back the last edit step, as the Undo button does. Gives false when there is nothing to undo. */
   undo(): boolean;
 };

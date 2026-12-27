@@ -82,10 +82,11 @@ function makeThreadControls(state: EngineState, thread: Thread, plugin: string):
     sendFrom: (api, name, data) => {
       sendOnThread(state, thread, ownerOfApi(state, api), { name, data });
     },
-    trigger: (name, data) =>
-      startTriggeredStacks(state, name, data, { time: thread.time, starter: thread }).map(
-        (started) => started.info.id,
-      ),
+    trigger: (name, data, { at = thread.time } = {}) => {
+      const time = Math.max(at, thread.time);
+      const started = startTriggeredStacks(state, name, data, { time, starter: thread });
+      return started.map(({ info }) => info.id);
+    },
     findStacks: (startBlock) => findStacks(state, startBlock),
     startThread: (top, options) => startHelperOrThread(state, thread, top, options),
     stopThread: (id) => {

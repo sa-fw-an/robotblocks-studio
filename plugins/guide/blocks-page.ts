@@ -22,6 +22,7 @@ export const BLOCKS_PAGE: HelpPageDefinition = {
       },
     },
     { words: 'guide.blocks.start' },
+    { words: 'guide.blocks.playFrom' },
     { words: 'guide.blocks.delete' },
     { words: 'guide.blocks.help' },
   ],

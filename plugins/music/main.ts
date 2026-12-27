@@ -121,8 +121,11 @@ import colors from './colors';
 import memory from './memory';
 import { makeMusicService } from './music-service';
 import { printedPitchText } from './printed-pitch';
+import { makeBarsService } from './played-bars';
 import { makeSettingsService } from './settings-service';
 import { makeTempoService } from './tempo-service';
+import { makeGrooveService } from './groove-service';
+import type { MusicGroove } from './groove-service';
 import { makeMixerService } from './mixer-service';
 import type { MusicMixer } from './mixer-service';
 import { makeModesService } from './modes-service';
@@ -279,13 +282,16 @@ export default definePlugin({
     api.services.provide('music', makeMusicService(api));
     api.services.provide('music.tuning', makeTuningService(api));
     api.services.provide('music.tempo', makeTempoService(api));
-    api.services.provide('music.settings', makeSettingsService(api));
+    const settings = makeSettingsService(api);
+    api.services.provide('music.settings', settings);
+    api.services.provide('music.bars', makeBarsService(settings));
     api.services.provide('music.pitches', makePitchesService());
     api.services.provide('music.modes', makeModesService());
     api.services.provide('music.key', makeKeyService(api));
     api.services.provide('music.notes', makeNoteHearers());
     api.services.provide('music.words', makeWordsService(api));
     api.services.provide('music.mixer', makeMixerService(api));
+    api.services.provide('music.groove', makeGrooveService(api));
     api.services.find<LogicService>('logic')?.addValueText(printedPitchText);
     api.services
       .find<StageGridsService>('stage.grids')
@@ -295,6 +301,7 @@ export default definePlugin({
     threadStarted(api, ctx) {
       ctx.sharedMemory(memory).playedByStack[ctx.thread.stack] = ctx.memory(memory);
       api.services.get<MusicMixer>('music.mixer').threadStarted(ctx);
+      api.services.get<MusicGroove>('music.groove').threadStarted(ctx);
     },
   },
 });

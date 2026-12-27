@@ -1,8 +1,9 @@
 import type { BlockCtx, PlainValue, SlotDefinition, Value } from '@rbs/plugin-api';
 import type { SynthName } from '../sound/services';
+import type { DrumKind } from './services';
 
-/** One sound of the kit: its id, saved in projects, and how loud volume 50 plays it, out of 100. */
-export type KitSound = { id: string; defaultVolume?: number };
+/** One sound of the kit: its id, saved in projects, how loud volume 50 plays it, out of 100, and its kind of drum if it is of one. */
+export type KitSound = { id: string; defaultVolume?: number; kind?: DrumKind };
 
 /** A noise for `play-noise`: a sound the `sound` service's synths make, not a recording. */
 type Noise = KitSound & { synth: SynthName };
@@ -10,42 +11,42 @@ type Noise = KitSound & { synth: SynthName };
 // The drums and effects, each played from its recording in samples/, with its default volume.
 // Without one, volume 50 plays at 50.
 export const DRUMS: readonly KitSound[] = [
-  { id: 'kick', defaultVolume: 100 },
-  { id: 'heavy-kick', defaultVolume: 100 },
-  { id: 'snare' },
-  { id: 'hard-snare', defaultVolume: 100 },
-  { id: 'soft-snare', defaultVolume: 100 },
-  { id: 'snare-roll', defaultVolume: 100 },
-  { id: 'tom', defaultVolume: 100 },
-  { id: 'high-tom', defaultVolume: 100 },
-  { id: 'mid-tom', defaultVolume: 100 },
-  { id: 'low-tom', defaultVolume: 100 },
-  { id: 'floor-tom', defaultVolume: 100 },
-  { id: 'bass-drum', defaultVolume: 100 },
+  { id: 'kick', defaultVolume: 100, kind: 'kick' },
+  { id: 'heavy-kick', defaultVolume: 100, kind: 'kick' },
+  { id: 'snare', kind: 'snare' },
+  { id: 'hard-snare', defaultVolume: 100, kind: 'snare' },
+  { id: 'soft-snare', defaultVolume: 100, kind: 'snare' },
+  { id: 'snare-roll', defaultVolume: 100, kind: 'snare' },
+  { id: 'tom', defaultVolume: 100, kind: 'tom' },
+  { id: 'high-tom', defaultVolume: 100, kind: 'tom' },
+  { id: 'mid-tom', defaultVolume: 100, kind: 'tom' },
+  { id: 'low-tom', defaultVolume: 100, kind: 'tom' },
+  { id: 'floor-tom', defaultVolume: 100, kind: 'tom' },
+  { id: 'bass-drum', defaultVolume: 100, kind: 'kick' },
   { id: 'cup-drum', defaultVolume: 100 },
   { id: 'darbuka-drum', defaultVolume: 100 },
   { id: 'taiko', defaultVolume: 90 },
 ];
 
 export const BELLS: readonly KitSound[] = [
-  { id: 'hi-hat', defaultVolume: 100 },
-  { id: 'closed-hi-hat', defaultVolume: 100 },
-  { id: 'open-hi-hat', defaultVolume: 90 },
-  { id: 'pedal-hi-hat', defaultVolume: 90 },
-  { id: 'ride-bell', defaultVolume: 100 },
-  { id: 'cow-bell', defaultVolume: 100 },
-  { id: 'high-cow-bell', defaultVolume: 100 },
-  { id: 'triangle-bell', defaultVolume: 60 },
-  { id: 'finger-cymbals', defaultVolume: 70 },
-  { id: 'chime', defaultVolume: 90 },
-  { id: 'gong', defaultVolume: 70 },
+  { id: 'hi-hat', defaultVolume: 100, kind: 'hi-hat' },
+  { id: 'closed-hi-hat', defaultVolume: 100, kind: 'hi-hat' },
+  { id: 'open-hi-hat', defaultVolume: 90, kind: 'hi-hat' },
+  { id: 'pedal-hi-hat', defaultVolume: 90, kind: 'hi-hat' },
+  { id: 'ride-bell', defaultVolume: 100, kind: 'bell' },
+  { id: 'cow-bell', defaultVolume: 100, kind: 'bell' },
+  { id: 'high-cow-bell', defaultVolume: 100, kind: 'bell' },
+  { id: 'triangle-bell', defaultVolume: 60, kind: 'bell' },
+  { id: 'finger-cymbals', defaultVolume: 70, kind: 'bell' },
+  { id: 'chime', defaultVolume: 90, kind: 'bell' },
+  { id: 'gong', defaultVolume: 70, kind: 'bell' },
 ];
 
 export const EFFECTS: readonly KitSound[] = [
   { id: 'clang', defaultVolume: 70 },
-  { id: 'crash', defaultVolume: 90 },
+  { id: 'crash', defaultVolume: 90, kind: 'bell' },
   { id: 'bottle' },
-  { id: 'clap', defaultVolume: 90 },
+  { id: 'clap', defaultVolume: 90, kind: 'clap' },
   { id: 'slap', defaultVolume: 60 },
   { id: 'splash' },
   { id: 'bubbles' },

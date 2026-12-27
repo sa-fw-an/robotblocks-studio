@@ -85,6 +85,10 @@ export async function startStageWorld(settings: Record<string, PlainValue> = {})
       render.isOn = isHeadless;
       contents.run?.reset?.(api, { isHeadless });
     },
+    // A loop begins again while the end of its last pass still shows.
+    loopAgain: () => {
+      contents.run?.reset?.(api, { isHeadless: false, isNextPass: true });
+    },
     // Messages arrive after the current step, so this waits one step.
     openProject: async () => {
       kernel.messages.send('program.opened', {});
