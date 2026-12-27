@@ -47,6 +47,7 @@ const RELEASED_TOOLS = [
   'sampler.sampler',
   'save-points.list',
   'sing-along.words',
+  'song-timeline.timeline',
   'statistics.statistics',
   'status.table',
   'temperament.tuning',

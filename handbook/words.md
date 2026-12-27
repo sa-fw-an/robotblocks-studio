@@ -79,6 +79,8 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **moment** | What the microphone hears in 0.02 seconds of someone's voice: when, how loud, and its pitch. | sample |
 | **heard note** | A note Hum to blocks finds in the moments, with its start and end in seconds. Snapped to note values, the heard notes are the **tune** the tool shows. | detection, transcription |
 | **part** | What one stack plays in the Play along tool, for a person to play: its pitches. The other stacks' sounds go with it. | track, voice |
+| **song part** | In the Song timeline, an action that a Start's song plays, like a verse: one box, as wide as it lasts. The tool itself just says "part". | section, clip, region |
+| **box** | One thing the Song timeline shows in a row: a song part, or other blocks that stand together. | block (a **block** is one piece in the editor), tile |
 | **count-in** | One bar of clicks before a song in Play along starts or goes on, so the player feels the beat. | countdown |
 | **Wait for me** | The way of playing in Play along where the song stands still at each note until its keys are pressed. | practice mode, step mode |
 

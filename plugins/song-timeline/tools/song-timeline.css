@@ -1,0 +1,291 @@
+/* The Song timeline tool. Colours come only from the theme's CSS variables. */
+
+.song-timeline {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.song-timeline > * {
+  min-width: 0;
+}
+
+.song-timeline-reading {
+  margin: 0;
+  color: var(--ui-muted);
+}
+
+.song-timeline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.song-timeline-add {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.song-timeline-add .rbs-dropdown {
+  min-width: 0;
+  max-width: 12rem;
+}
+
+.song-timeline-zoom,
+.song-timeline-times {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* The song scrolls in this frame, never the window around it. */
+.song-timeline-scroller {
+  position: relative;
+  overflow: auto;
+  max-height: min(24rem, 60vh);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-control);
+  background: var(--rbs-surface-sunken);
+  overscroll-behavior-x: contain;
+}
+
+/* A box dragged past the end of the song is cut off there, or the frame would scroll on with it forever. */
+.song-timeline-song {
+  position: relative;
+  overflow: clip;
+  box-sizing: content-box;
+  min-width: calc(100% - 1rem);
+  padding-inline-end: 1rem;
+  padding-block-end: 0.5rem;
+}
+
+.song-timeline-ruler {
+  position: sticky;
+  z-index: 3;
+  inset-block-start: 0;
+  height: 1.5rem;
+  margin-inline-end: -1rem;
+  border-block-end: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-xs);
+}
+
+.song-timeline-ruler > span {
+  position: absolute;
+  font-variant-numeric: tabular-nums;
+  inset-block: 0;
+  padding-inline-start: 0.25rem;
+  border-inline-start: 1px solid var(--rbs-border-strong);
+  line-height: 1.5rem;
+  white-space: nowrap;
+}
+
+.song-timeline-row {
+  padding-block-start: 0.375rem;
+}
+
+/* It stays in view at the left while its boxes scroll. */
+.song-timeline-row-name {
+  position: sticky;
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: 14rem;
+  padding-inline: 0.5rem;
+  overflow: hidden;
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-timeline-lane {
+  position: relative;
+  height: 3rem;
+  margin-block-start: 0.25rem;
+}
+
+.song-timeline-box {
+  --timeline-fill: var(--ui-panel);
+  --timeline-edge: var(--rbs-border-strong);
+
+  position: absolute;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--timeline-edge);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--timeline-fill);
+  color: var(--block-text);
+  cursor: grab;
+  font-size: var(--rbs-text-sm);
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+}
+
+.song-timeline-box[data-other] {
+  color: var(--ui-text);
+}
+
+/* Nobody knows how long it lasts, so its end is left open. */
+.song-timeline-box[data-guess] {
+  border-style: dashed;
+  border-inline-end-width: 3px;
+}
+
+/* A finger scrolls the timeline, until the box under it is the chosen one: then it moves the box. */
+.song-timeline-box[aria-selected='true'] {
+  outline: 2px solid var(--ui-text);
+  outline-offset: -4px;
+  touch-action: none;
+}
+
+.song-timeline-box:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--ui-accent);
+  outline-offset: 0;
+}
+
+.song-timeline-box[data-moving] {
+  z-index: 2;
+  box-shadow: var(--rbs-shadow);
+  cursor: grabbing;
+  opacity: 0.85;
+}
+
+/* The room at the sides is theirs, not the box's, or a very short box would be drawn too wide. */
+.song-timeline-box-name {
+  min-width: 0;
+  margin-inline: 0.4375rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-timeline-box-times {
+  flex: none;
+  margin-inline-end: 0.4375rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--rbs-weight-strong);
+}
+
+.song-timeline-nothing {
+  position: sticky;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: max-content;
+  height: 100%;
+  padding-inline: 0.75rem;
+  border: 1px dashed var(--rbs-border-strong);
+  border-radius: var(--rbs-radius-badge);
+  color: var(--ui-muted);
+  cursor: pointer;
+  font-size: var(--rbs-text-sm);
+}
+
+.song-timeline-nothing[aria-selected='true'] {
+  border-style: solid;
+  border-color: var(--ui-text);
+  color: var(--ui-text);
+}
+
+/* Where a dragged box would land. */
+.song-timeline-landing {
+  position: absolute;
+  z-index: 3;
+  inset-block: -0.25rem;
+  width: 4px;
+  margin-left: -3px;
+  border-radius: 2px;
+  background: var(--ui-accent);
+  pointer-events: none;
+}
+
+.song-timeline-playhead {
+  position: absolute;
+  z-index: 4;
+  inset-block: 0;
+  left: 0;
+  width: 2px;
+  background: var(--ui-accent);
+  pointer-events: none;
+}
+
+.song-timeline-playhead[hidden] {
+  display: none;
+}
+
+.song-timeline-chosen-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.song-timeline-swatch {
+  flex: none;
+  box-sizing: border-box;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid var(--rbs-border-strong);
+  border-radius: 0.1875rem;
+}
+
+.song-timeline-chosen-name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--rbs-text-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-timeline-facts {
+  color: var(--ui-muted);
+  font-size: var(--rbs-text-sm);
+}
+
+.song-timeline-times {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.song-timeline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.rbs-tool-body .song-timeline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.song-timeline-pile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.song-timeline-pile p {
+  flex: 1 1 16rem;
+  margin: 0;
+  color: var(--ui-muted);
+}
+
+.song-timeline-refused {
+  min-height: 1.25rem;
+  margin: 0;
+  color: var(--ui-error);
+  font-size: var(--rbs-text-sm);
+}
