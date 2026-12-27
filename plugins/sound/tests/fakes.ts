@@ -115,10 +115,12 @@ function makeFakeFade(events: RecordedEvent[]) {
 }
 
 // Clock time is run time + offset. Tests move `clock.now` by hand.
-function makeFakeTime(clock: { now: number }, offset: number): TimeApi {
+function makeFakeTime(clock: { now: number }, offset: number, startedAt: number): TimeApi {
   return {
     now: () => clock.now,
     toClockTime: (runTime) => runTime + offset,
+    startedAt: () => startedAt,
+    isSkipped: (runTime = 0) => runTime < startedAt,
     provideClock: () => undefined,
     bookVisual: () => undefined,
   };
@@ -178,7 +180,7 @@ export function makeFakeApi(clock: { now: number }, slotValues: PlainValue[] = [
     notify: (key) => notified.push(key),
     program: { ...standIns.program, findSlotValues: () => slotValues },
     engine,
-    time: { ...makeFakeTime(clock, 0), provideClock: (given) => clocks.push(given) },
+    time: { ...makeFakeTime(clock, 0, 0), provideClock: (given) => clocks.push(given) },
   };
   return {
     api,
@@ -194,11 +196,11 @@ function notInTheseTests(): never {
   throw new Error('The sound plugin never reads or changes the project');
 }
 
-/** The sound service on a fake output, with the plain test tone already loaded. */
-export async function makeTestSound(offset = 0) {
+/** The sound service on a fake output, with the plain test tone already loaded, in a run heard from `startedAt` on. */
+export async function makeTestSound(offset = 0, startedAt = 0) {
   const fake = makeFakeOutput();
   const { engine, holds, render } = makeFakeEngine();
-  const sound = makeSoundService(makeFakeTime(fake.clock, offset), engine, fake.output);
+  const sound = makeSoundService(makeFakeTime(fake.clock, offset, startedAt), engine, fake.output);
   sound.registerInstrument(TONE.instrument, { kind: 'synth', synth: 'sine', hz: 440 });
   await sound.load([TONE.instrument]);
   return { ...fake, sound, holds, render };

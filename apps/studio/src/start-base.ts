@@ -258,6 +258,8 @@ function makeForwardingTime(late: LateParts): BaseParts['time'] {
   return {
     now: () => joined(late.time).now(),
     toClockTime: (runTime) => joined(late.time).toClockTime(runTime),
+    startedAt: () => joined(late.time).startedAt(),
+    isSkipped: (runTime) => joined(late.time).isSkipped(runTime),
     // The sound plugin hands over its clock in start, so it is kept until the Engine exists.
     provideClock: (clock) => {
       late.providedClock = clock;
@@ -315,6 +317,7 @@ function joinEngine(layers: Layers): Base {
     },
     clock: setup.clock,
     timer: setup.timer,
+    copyProgram: () => makeThrowawayProgram(late, program.read()),
   });
   Object.assign(late, { engine, time: engine.time });
   if (late.providedClock !== undefined) engine.time.provideClock(late.providedClock);

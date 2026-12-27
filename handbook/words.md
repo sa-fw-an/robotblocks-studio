@@ -111,6 +111,8 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **verse** | One set of words for a tune. A note with a print block for each verse sings the next one each time it comes again. | stanza, couplet |
 | **voice** | In Sing-along, one running stack whose notes have words. | singer, part |
 | **headless run** | A run with no screen and no waiting, for exports and tests. | |
+| **heard part** | The stretch of run time a run is heard for: all of it from Play, less when it starts at a block (Play from here) or loops one (Loop this part). | range, region |
+| **loop pass** | One time through the heard part, while a part loops. | round, iteration |
 | **booking** | Something a block asks to happen at a run time, like a note or a line. | |
 | **red block** | A block that failed: it turns red with a kind message. | |
 

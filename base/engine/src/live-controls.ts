@@ -4,17 +4,19 @@ import {
   freeBlocks,
   freezeAtRunTime,
   freezeRunTime,
-  horizonRunTime,
   LOOK_AHEAD_SECONDS,
   runTimeNow,
   thawRunTime,
 } from './live-run';
 import type { LiveRun } from './live-run';
+import { reachNextStep } from './live-loop';
 import { finishIfDone, runOneBlock, tick } from './live-tick';
+import { joinRunTime } from './part';
 import { clearThreads, prepareRun, startPlayRun } from './run-start';
+import { stop } from './run-stop';
 import { isToolStack } from './stack-lookup';
-import { clearVisualQueue, showDueDrawings } from './visual-queue';
-import { endThread, startThreadFromOutside, startTriggeredStacksFromOutside } from './threads';
+import { startThreadFromOutside, startTriggeredStacksFromOutside } from './threads';
+import { clearVisualQueue } from './visual-queue';
 
 // The clock is picked at the start of each run; an audio clock that isn't ready falls back.
 async function chooseClock(live: LiveRun): Promise<Clock> {
@@ -24,7 +26,7 @@ async function chooseClock(live: LiveRun): Promise<Clock> {
 }
 
 // Gives false when Stop was pressed while the plugins were getting ready.
-async function getReady(live: LiveRun): Promise<boolean> {
+export async function getReady(live: LiveRun): Promise<boolean> {
   const runNumber = live.runNumber;
   live.isPreparing = true;
   await prepareRun(live.state, { isHeadless: false });
@@ -35,46 +37,22 @@ async function getReady(live: LiveRun): Promise<boolean> {
   return true;
 }
 
-function beginRun(live: LiveRun): void {
+export function beginRun(live: LiveRun): void {
   live.status = 'running';
   live.holds = 0;
-  // Run time 0 is clock now plus the look-ahead.
-  live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS;
+  // The first heard moment, run time 0 from Play, is clock now plus the look-ahead.
+  live.offset = live.runClock.now() + LOOK_AHEAD_SECONDS - live.part.startAt;
   live.state.blocksAllowed = freeBlocks(live);
   live.parts.timer.start(() => {
     tick(live);
   });
 }
 
-function runStoppedHooks(live: LiveRun): void {
-  for (const plugin of live.state.plugins) {
-    plugin.contents.run?.stopped?.(live.state.apiFor(plugin.name));
-  }
-}
-
-export function stop(live: LiveRun): void {
-  live.runNumber += 1;
-  // A camera or microphone asked for during `prepare` must be let go too.
-  if (live.isPreparing) {
-    live.isPreparing = false;
-    runStoppedHooks(live);
-  }
-  if (live.status === 'stopped') return;
-  for (const thread of [...live.state.threads.values()]) endThread(live.state, thread);
-  // Sprites have already moved to where their booked drawings end, so the picture catches up now.
-  showDueDrawings(live.visuals, Infinity);
-  runStoppedHooks(live);
-  live.status = 'stopped';
-  clearVisualQueue(live.visuals);
-  live.parts.timer.stop();
-  sendRunMessage(live.state, 'run.stopped', {});
-}
-
 /** What one Play may change: a throwaway project to play instead of the live one, and the blocks to pause at. */
 export type PlayOptions = { program?: ProgramApi; pauseAt?: readonly BlockId[] };
 
 // The run reads, and edits, the given program until the next Play or tap starts another run.
-function useProgram(live: LiveRun, { program, pauseAt = [] }: PlayOptions): void {
+export function useProgram(live: LiveRun, { program, pauseAt = [] }: PlayOptions): void {
   live.state.program = program;
   live.state.readProject =
     program === undefined ? () => live.parts.readProject() : () => program.read();
@@ -88,7 +66,7 @@ export async function play(live: LiveRun, seed: number, options: PlayOptions = {
   if (!(await getReady(live))) return;
   // Cleared before the reset hooks run, so what they book for run time 0 still shows.
   clearVisualQueue(live.visuals);
-  startPlayRun(live.state, seed, false);
+  startPlayRun(live.state, seed, { isHeadless: false });
   beginRun(live);
 }
 
@@ -98,11 +76,12 @@ export async function clickStack(live: LiveRun, top: BlockId, seed: number): Pro
   // A tapped stack is in the live project, so it can't join a run of a throwaway one.
   if (live.status !== 'stopped' && live.state.program !== undefined) return;
   if (live.status !== 'stopped') {
-    startThreadFromOutside(live.state, { top, time: horizonRunTime(live) });
+    startThreadFromOutside(live.state, { top, time: joinRunTime(live) });
     return;
   }
   // The newest start wins: this cancels a Play still getting ready, as Play cancels a click.
   live.runNumber += 1;
+  live.cancelSearch?.();
   useProgram(live, {});
   if (!(await getReady(live))) return;
   clearVisualQueue(live.visuals);
@@ -140,6 +119,8 @@ export async function step(live: LiveRun, seed: number): Promise<void> {
   pause(live);
   // While something loads, Step only pauses, so no block runs before it is ready.
   if (live.holds > 0) return;
+  reachNextStep(live);
+  if (live.holds > 0) return;
   runOneBlock(live);
   finishIfDone(live);
 }
@@ -158,6 +139,8 @@ export function triggerFromOutside(
 ): void {
   if (live.status === 'stopped') return;
   const time =
-    options.at === undefined ? horizonRunTime(live) : Math.max(options.at, runTimeNow(live));
+    options.at === undefined
+      ? joinRunTime(live)
+      : Math.max(options.at, runTimeNow(live), live.part.startAt);
   startTriggeredStacksFromOutside(live.state, name, data, { time, home: options.home });
 }

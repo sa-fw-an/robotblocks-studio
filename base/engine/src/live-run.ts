@@ -1,6 +1,8 @@
-import type { Clock, RunState } from '@rbs/plugin-api';
+import type { Clock, ProgramApi, RunState } from '@rbs/plugin-api';
 import type { WakeUpTimer } from './clock';
 import type { EngineState, RunMessage, RunParts } from './engine-state';
+import type { LiveLoop } from './live-loop';
+import type { HeardPart } from './part';
 import type { VisualQueue } from './visual-queue';
 
 export const LOOK_AHEAD_SECONDS = 0.1;
@@ -10,6 +12,8 @@ export type EngineParts = RunParts & {
   // The base clock in the app, the test clock in tests.
   clock: Clock;
   timer: WakeUpTimer;
+  // A throwaway copy of the live project, to find in it when a block runs.
+  copyProgram(): ProgramApi;
 };
 
 // A run in the app: the engine state plus the clock, the offset and the controls.
@@ -34,6 +38,15 @@ export type LiveRun = {
   runNumber: number;
   // True while a start waits for `prepare`, so Stop can let plugins close what they opened.
   isPreparing: boolean;
+  // The run time this run is heard for: all of it, except when it starts at a block or loops one.
+  part: HeardPart;
+  loop: LiveLoop | undefined;
+  // The page time when the run began to hurry to the heard part. Undefined once it is there.
+  catchUpBegan: number | undefined;
+  // How long the last catch-up took, so the next pass of a loop begins early enough.
+  catchUpSeconds: number;
+  // Ends the search for a block that Play from here waits for.
+  cancelSearch: (() => void) | undefined;
 };
 
 // Pause and holds both stop run time; the offset catches up once neither is left.
@@ -58,9 +71,10 @@ export function thawRunTime(live: LiveRun): void {
   wakeFrames(live);
 }
 
-// None while held. In Slow mode none either: each slow step allows one.
+// None while held. In Slow mode none either: each slow step allows one, once the run is heard.
 export function freeBlocks(live: LiveRun): number {
-  return live.slowSeconds === undefined && live.holds === 0 ? Infinity : 0;
+  if (live.holds > 0) return 0;
+  return live.slowSeconds === undefined || live.catchUpBegan !== undefined ? Infinity : 0;
 }
 
 // Step stops run time at the stepped block, so its highlight and drawing show right away.
