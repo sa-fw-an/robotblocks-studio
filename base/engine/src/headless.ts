@@ -14,6 +14,7 @@ const MOST_KEPT = 2_000_000;
 export type HeadlessOptions = {
   seed: number;
   maxTime?: number;
+  maxBlocks?: number;
   timeBlocks?: readonly BlockId[];
 };
 
@@ -66,8 +67,9 @@ export function finishHeadless(prepared: PreparedRun, options: HeadlessOptions):
   const { state, messages } = prepared;
   if (options.timeBlocks !== undefined) state.timedBlocks = new Set(options.timeBlocks);
   startPlayRun(state, options.seed, true);
-  state.blocksAllowed = MAX_BLOCKS;
-  state.mouthsAllowed = MAX_BLOCKS;
+  const maxBlocks = Math.min(options.maxBlocks ?? MAX_BLOCKS, MAX_BLOCKS);
+  state.blocksAllowed = maxBlocks;
+  state.mouthsAllowed = maxBlocks;
   const reason = runToEnd(prepared, options);
   const errors = messages.filter((message) => message.name === 'run.blockFailed');
   const maxTime = options.maxTime ?? DEFAULT_MAX_TIME_SECONDS;
