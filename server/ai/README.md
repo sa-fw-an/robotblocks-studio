@@ -64,7 +64,8 @@ Which model to choose, thinking models, and **backup** models for when the first
   is on, with each block's label, palette, shape, slots, mouths, help, search words and how it is written
   (the `code` plugin's `listPlugins`). So a new block, a changed help line or a plugin that is off needs no change here.
   `writeBlockList` gives each block one line, like `playNote(value='1/4', {do}) // note: Plays the blocks inside for this long.`
-  Nothing is cut or refused: a body may be 5 MB, and a list too long for the ask gives way to the short one.
+  The limits on it are in `sent-words.ts`, far above the app's longest words and lists in any language, so nothing of
+  the app's is cut (`apps/studio/tests/block-facts.test.ts` checks). A list too long for the ask gives way to the short one.
   `offPlugins`, the plugins that are off, are told as names to turn on when a wish needs one. An app from before this list sends only `guide`, a short list
   without meanings: then blocks go by their short names, and the check says nothing about unknown ones.
 - `search.ts`, `search-words.ts`: finds the blocks, tools or examples that best match a question (BM25 search), by
@@ -108,7 +109,7 @@ Which model to choose, thinking models, and **backup** models for when the first
   next time, whose answer ends the talk with their own words. A reply it can't use is a **floor
   request**: no words, and the app asks a question of its own; three in a row end the talk.
 - `code-check.ts`: the mistakes models make most in the code language (variables, functions of
-  their own, the loop counter in a value, a block that needs a stack of its own inside another, an action that is not whole bars long), to send back once. The app reads the program again with
+  their own, the loop counter in a value, a block that needs a stack of its own inside another), to send back once. The app reads the program again with
   its own reader, which knows every rule, and asks once more itself.
 
 Its routes, one for each AI tool (`*-tool.ts`):

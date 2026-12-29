@@ -4,7 +4,7 @@ export type IsOn = (plugin: string) => boolean;
 const LANGUAGE = `THE CODE LANGUAGE
 The app turns this code into blocks. It looks like JavaScript, but ONLY the forms below can be read. Never write const, let (except in for), var or = . Write every number out, like 600 or 100. A number that changes, to count or to grow, goes in a box: await mouse.set('size', 20); before the loop, mouse.get('size') as the value, and await mouse.changeBy('size', 10); in the loop. No functions of your own, no arrow functions except a block's mouth, no double quotes.
 - A program is one or more stacks. Each stack is one function: async function stack1(mouse) { … }. Name them stack1, stack2, and so on.
-- A stack that runs when Play is pressed holds exactly one start block and nothing else: await mouse.start('', async () => { … }); A block that waits for something is a stack of its own too: async function stack2(mouse) { await mouse.whenClicked(async () => { … }); }
+- A stack that runs when Play is pressed holds exactly one start block and nothing else: await mouse.start('', async () => { … }); A block that waits for something, like a click, is a stack of its own in the same way, never inside a start block.
 - All start stacks run at the same time when Play is pressed. So a tune, a bass, drums and a picture are four start stacks: inside one stack they would come one after another.
 - Repeat is for (let i = 0; i < 4; i++) { … } (use j and k for loops inside loops). The counter only counts: i is never a value. Also if (…) { … }, if (…) { … } else { … } and while (…) { … }.
 - An action, blocks with a name to run again, is its own stack, with no start block: async function stack2(mouse) { await mouse.action('verse', async () => { … }); } and await mouse.doAction('verse', []); runs it, always with the [].
@@ -97,7 +97,7 @@ A slot with choices lists them with |: use one of them.
 After // comes the block's label, as the app shows it, and what the block does. Never write it in a program.`;
 
 const CHECK = `Before you answer with a program, check it:
-- Every stack is one async function holding one start block, action or block that waits, like whenClicked, never one inside another. Use only blocks from the list, or, with no list, from these rules.
+- Every stack is one async function holding one start block, action or block that waits for something, never one inside another. Use only blocks from the list, or, with no list, from these rules.
 - No const, let or variables, and i is never in a value or a test: use a box, or a fixed step like right(15).
 - A song has every one of its notes written out: never a comment like "add more notes here".
 - Every line ends with ); and every { has its }.`;

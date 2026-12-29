@@ -30,7 +30,7 @@ export function asData(text: string): string {
   return text.replace(ENDS_OF_DATA, "'''");
 }
 
-// A guard over every tool: the biggest request there is, 32000 tokens, and an answer of 8000 to it to fix.
+// A guard over every tool: the biggest request there is, about 32000 tokens without its answer, and that answer to fix, up to 8000.
 const MOST_PROMPT_CHARS = 145_000;
 
 /** Whether a prompt is so long that it would use up a provider's day in a few asks. */

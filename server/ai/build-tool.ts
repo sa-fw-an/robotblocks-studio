@@ -49,7 +49,7 @@ const NO_DO_LINE =
 const REPEATS =
   'the code block writes stacks again that are in the project already, so they would play twice. Write only the new stacks, or the whole program without add. Say only what the code really does';
 // The app's code writes this for a block it can't show: a program written again would lose that block.
-const HIDDEN_BLOCK = /^\s*\/\/ !/m;
+const HIDDEN_BLOCK = /^[ \t]*\/\/ !/m;
 
 /** How a request shows the project: whether the model sees all of it, and how to write well, which goes first when room is short. */
 type Showing = { isWhole: boolean; hasStyle: boolean };

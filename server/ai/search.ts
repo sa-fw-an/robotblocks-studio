@@ -9,20 +9,24 @@ const LENGTH_WEIGHT = 0.75;
 // What the question names, like "repeat" or "set instrument", is almost always what it is about.
 const NAMED_BONUS = 5;
 
-/** An item's word counts, ready to score. */
+/** An item, how often each of the question's words is in it, and how many words it has. */
 type Counted<Item> = { item: Item; counts: Map<string, number>; length: number };
 
-function countWords<Item extends Searched>(item: Item): Counted<Item> {
+function countWords<Item extends Searched>(item: Item, wanted: ReadonlySet<string>): Counted<Item> {
   const words = searchWords(`${item.title} ${item.text}`);
   const counts = new Map<string, number>();
-  for (const word of words) counts.set(word, (counts.get(word) ?? 0) + 1);
+  for (const word of words) if (wanted.has(word)) counts.set(word, (counts.get(word) ?? 0) + 1);
   return { item, counts, length: words.length };
 }
 
-// How rare a word is across the items: a rare word says more about a match.
-function rarity(counted: readonly Counted<Searched>[], word: string): number {
-  const seen = counted.filter(({ counts }) => counts.has(word)).length;
-  return Math.log(1 + (counted.length - seen + 0.5) / (seen + 0.5));
+// How rare each word is across the items: a rare word says more about a match.
+function findRarities(counted: readonly Counted<Searched>[]): Map<string, number> {
+  const seen = new Map<string, number>();
+  for (const { counts } of counted) {
+    for (const word of counts.keys()) seen.set(word, (seen.get(word) ?? 0) + 1);
+  }
+  const rarity = (times: number) => Math.log(1 + (counted.length - times + 0.5) / (times + 0.5));
+  return new Map([...seen].map(([word, times]) => [word, rarity(times)]));
 }
 
 /** The items that best match a question, best first, by BM25, the ranking most search engines start from.
@@ -32,16 +36,16 @@ export function findBest<Item extends Searched>(
   question: string,
   most: number,
 ): Item[] {
-  const counted = items.map(countWords);
   const words = questionWords(question);
-  const rarities = new Map([...words].map((word) => [word, rarity(counted, word)]));
+  const counted = items.map((item) => countWords(item, words));
+  const rarities = findRarities(counted);
   const averageLength =
     counted.reduce((sum, { length }) => sum + length, 0) / (counted.length || 1);
 
   function score({ item, counts, length }: Counted<Item>): number {
     let total = 0;
-    for (const [word, rare] of rarities) {
-      const count = counts.get(word) ?? 0;
+    for (const [word, count] of counts) {
+      const rare = rarities.get(word) ?? 0;
       const lengthPart = 1 - LENGTH_WEIGHT + (LENGTH_WEIGHT * length) / averageLength;
       total += (rare * count * (COUNT_SATURATION + 1)) / (count + COUNT_SATURATION * lengthPart);
     }

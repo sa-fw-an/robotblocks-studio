@@ -13,9 +13,9 @@ function useOf({ code, shape }: BlockSpec): string {
   return shape === 'value' || shape === 'yes-no' ? 'values' : 'calls';
 }
 
-// Like `playPitch(pitch) // pitch: Plays this note. Goes inside playNote.`
+// Like `playPitch(pitch) // pitch: Plays this note. Goes inside: playNote, defineMode.`
 function blockLine({ code, label, help, inside }: BlockSpec): string {
-  const place = inside === '' ? '' : ` Goes inside ${inside}.`;
+  const place = inside === '' ? '' : ` Goes inside: ${inside}.`;
   return `${code} // ${label}: ${help}${place}`.trim();
 }
 

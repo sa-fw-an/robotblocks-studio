@@ -26,6 +26,13 @@ test('what the question names comes first', () => {
   expect(findBest(ITEMS, 'what does repeat do', 4)[0]).toBe(REPEAT);
 });
 
+test('a rare word of the question counts more than one most items have', () => {
+  const items = ['notes', 'notes', 'notes echo'].map((text) => ({ title: 'x', text }));
+
+  expect(findBest(items, 'notes echo', 3)[0]?.text).toBe('notes echo');
+  expect(findBest([...items, { title: 'x', text: 'echo' }], 'notes echo', 4)[1]?.text).toBe('echo');
+});
+
 test('a question that matches nothing finds nothing', () => {
   expect(findBest(ITEMS, 'zebra', 4)).toEqual([]);
 });
