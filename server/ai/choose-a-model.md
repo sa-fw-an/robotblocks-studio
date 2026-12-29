@@ -23,7 +23,7 @@ question when the ones before it are busy, used up for the day, down, ran out of
 answered in 45 seconds. There may be three, asked in this order: `AI_BACKUP_MODEL`, `AI_BACKUP_2_MODEL` and
 `AI_BACKUP_3_MODEL`. Only when none can answer does the app say the AI is busy.
 
-A model that was busy, used up, down or silent **rests** (`model-rest.ts`): for a minute the others are asked before it,
+A model that was busy, used up, down, silent or stopped midway **rests** (`model-rest.ts`): for a minute the others are asked before it,
 and each time it still can't answer the rest doubles, up to an hour. So a used-up day does not slow
 down every question. Rests are kept in memory.
 

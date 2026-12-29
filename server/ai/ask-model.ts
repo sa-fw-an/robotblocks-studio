@@ -107,12 +107,12 @@ async function sendWaitingIfBusy(
   return asker.takeCall() ? send(call, waitMs, asker) : response;
 }
 
-async function readAnswer(response: Response | undefined): Promise<unknown> {
+// A body that is not JSON is an answer of the wrong shape; one that ends in any other error stopped midway.
+async function readAnswer(response: Response | undefined) {
   try {
-    return await response?.json();
-  } catch {
-    // A body that is not JSON is an answer of the wrong shape.
-    return undefined;
+    return { answer: await response?.json(), isCut: false };
+  } catch (error) {
+    return { answer: undefined, isCut: !(error instanceof SyntaxError) };
   }
 }
 
@@ -143,7 +143,7 @@ async function askOneModel(
   const makeCall = provider.style === 'anthropic' ? anthropicCall : openAiCall;
   const call = makeCall(provider, request);
   const response = await sendWaitingIfBusy(call, patience, asker);
-  const answer = await readAnswer(response);
+  const { answer, isCut } = await readAnswer(response);
   if (asker.hungUp.aborted) return { problem: 'stopped', detail: 'the caller hung up' };
   if (asker.timeUp.aborted) return OUT_OF_TIME;
   if (response === undefined) return { problem: 'provider-down', detail: 'no answer in time' };
@@ -154,6 +154,7 @@ async function askOneModel(
       detail: `HTTP ${String(response.status)}`,
     };
   }
+  if (isCut) return { problem: 'provider-down', detail: 'the answer stopped midway' };
   return readWords(provider, answer);
 }
 
