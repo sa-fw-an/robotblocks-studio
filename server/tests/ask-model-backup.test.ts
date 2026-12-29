@@ -22,7 +22,12 @@ const REQUEST: ModelRequest = {
   maxTokens: 100,
 };
 // The caller waits for the answer, and nothing is used up yet.
-const CALLER_STAYS = { hungUp: new AbortController().signal, takeCall: () => true };
+const CALLER_STAYS = {
+  hungUp: new AbortController().signal,
+  timeUp: new AbortController().signal,
+  secondsPerAsk: 360,
+  takeCall: () => true,
+};
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -160,6 +165,35 @@ test('a wrong key is not hidden by the backup, so whoever runs the server hears 
   firstAnswers(401);
 
   expect(await askModel(withBackup(), REQUEST, CALLER_STAYS)).toMatchObject({ problem: 'bad-key' });
+});
+
+// An answer whose body starts, then ends in this error.
+function answerCutBy(error: Error): Response {
+  const body = new ReadableStream({
+    start: (controller) => {
+      controller.enqueue(new TextEncoder().encode('{"choices": ['));
+    },
+    pull: (controller) => {
+      controller.error(error);
+    },
+  });
+  return new Response(body);
+}
+
+test.each([
+  ['stalls midway rests', answerCutBy(new DOMException('too slow', 'TimeoutError')), 'spare.test'],
+  ['is cut off midway rests', answerCutBy(new TypeError('terminated')), 'spare.test'],
+  ['is no JSON does not rest', new Response('<html>'), 'provider.test'],
+])('a first model whose answer %s', async (_what, first, askedNext) => {
+  const fetchFake = firstAnswers(200);
+  fetchFake.mockResolvedValueOnce(first);
+  const config = withBackup();
+  expect(await askModel(config, REQUEST, CALLER_STAYS)).toEqual({ text: 'From the backup' });
+  fetchFake.mockClear();
+
+  await askModel(config, REQUEST, CALLER_STAYS);
+
+  expect(new URL(fetchFake.mock.calls[0]?.[0] ?? '').host).toBe(askedNext);
 });
 
 test('a first model that stays silent for 45 seconds is given up on, and the backup is asked', async () => {

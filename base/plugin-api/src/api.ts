@@ -6,6 +6,7 @@ import type { FilesApi } from './files';
 import type { HeadlessRender, RenderOptions } from './headless-render';
 import type { MessagesApi } from './messages';
 import type { NotifyOptions } from './notifications';
+import type { PaletteDefinition } from './palettes';
 import type { PlainValue } from './plain-value';
 import type { BlockId, Project } from './project';
 import type { ServerApi } from './server';
@@ -32,6 +33,12 @@ export type ProgramApi = {
 export type BlocksApi = {
   /** Every block of every plugin that is on, in load order: its full name, like `logic.repeat`, and its definition. Read them only. */
   list(): readonly { name: string; definition: Readonly<BlockDefinition> }[];
+};
+
+/** Reading the palettes of every plugin that is on, the same way. */
+type PalettesApi = {
+  /** Every palette of every plugin that is on, in load order: its full name, like `logic.flow`, and its definition. Read them only. */
+  list(): readonly { name: string; definition: Readonly<PaletteDefinition> }[];
 };
 
 /** Reaching the engine from outside a block. */
@@ -61,6 +68,7 @@ export type PluginApi = {
   program: ProgramApi;
   sharing: SharingApi;
   blocks: BlocksApi;
+  palettes: PalettesApi;
   engine: EngineApi;
   time: TimeApi;
   tools: ToolsApi;

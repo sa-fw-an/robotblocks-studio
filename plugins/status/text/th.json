@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "เทมโป",
-      "meter": "อัตราจังหวะ",
+      "current-meter": "อัตราจังหวะ",
       "key": "คีย์",
       "instrument": "เครื่องดนตรี",
       "volume": "ความดัง",
-      "wholeNotesPlayed": "โน้ตตัวกลมที่เล่น",
-      "beat": "จังหวะ",
-      "bar": "ห้อง",
-      "lastPitch": "ระดับเสียงล่าสุด"
+      "whole-notes-played": "โน้ตตัวกลมที่เล่น",
+      "beat-count": "จังหวะ",
+      "bar-count": "ห้อง",
+      "current-pitch": "ระดับเสียงล่าสุด"
     },
     "turtle": {
       "x": "x",

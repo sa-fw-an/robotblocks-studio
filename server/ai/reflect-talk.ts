@@ -1,8 +1,8 @@
 import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
 import { readPlugins, specsFor } from './block-specs.ts';
-import { readProject } from './project-reader.ts';
-import { asData } from './prompt-text.ts';
+import { isProject, readProject } from './project-reader.ts';
+import { asData, cutText } from './prompt-text.ts';
 import type { MentorTurn, TalkTurn, Work } from './reflect-types.ts';
 import { ENGAGEMENTS, TURN_KINDS } from './reflect-types.ts';
 import { renderProject } from './render-project.ts';
@@ -14,7 +14,8 @@ const MOST_TITLE_CHARACTERS = 200;
 // A whole talk, to its hard cap and the answer about next time: the turns are counted, so none are cut.
 const MOST_MESSAGES = 24;
 const MOST_MESSAGE_CHARACTERS = 2_000;
-const MOST_TALK_CHARACTERS = 16_000;
+// As much as the app sends (`plugins/ai/ask-mentor.ts`): change both together.
+const MOST_TALK_CHARACTERS = 20_000;
 // About a week of work, more than any one project takes.
 const MOST_SPENT_SECONDS = 604_800;
 
@@ -63,13 +64,13 @@ function readTalk(body: JsonValue | undefined): TalkTurn[] | undefined {
   return talk.length === messages.length && chars <= MOST_TALK_CHARACTERS ? talk : undefined;
 }
 
-// The project's blocks: rendered from the project file when the app sends one, else the app's outline.
+// The project's blocks: rendered from the project file when the app sends one it can read, else the app's outline.
 function readOutline(body: JsonValue | undefined): string | undefined {
   const project = fieldOf(body, 'project');
-  if (project === undefined)
-    return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
+  if (project !== undefined && !isProject(project)) return undefined;
   const tree = readProject(project);
-  return tree === undefined ? undefined : renderProject(specsFor(readPlugins(body), tree), tree);
+  if (tree !== undefined) return renderProject(specsFor(readPlugins(body), tree), tree);
+  return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
 }
 
 function readOptionalText(
@@ -77,8 +78,8 @@ function readOptionalText(
   name: string,
   most: number,
 ): string | undefined {
-  const value = fieldOf(body, name);
-  return value === undefined ? '' : readTrimmedText(value, most);
+  const value = fieldOf(body, name) ?? '';
+  return typeof value === 'string' ? cutText(value.trim(), most) : undefined;
 }
 
 function readSpentSeconds(body: JsonValue | undefined): number | undefined | null {

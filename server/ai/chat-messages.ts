@@ -1,7 +1,8 @@
 import { fieldOf } from '../json.ts';
 import type { ModelMessage } from './model-types.ts';
+import { cutText } from './prompt-text.ts';
 
-/** How long a chat may be: how many messages, and how long a learner's or the AI's one may be. */
+/** How long a chat may be: how many messages, and how long a learner's one may be, and where the AI's is cut. */
 export type ChatLimits = { mostMessages: number; mostLearnerChars: number; mostAiChars: number };
 
 // The app's names for the two sides of a chat, and the model's own names for them.
@@ -16,10 +17,11 @@ function readMessage(message: unknown, limits: ChatLimits): ModelMessage | undef
   if (typeof role !== 'string' || typeof text !== 'string') return undefined;
   const modelRole = Object.hasOwn(MODEL_ROLES, role) ? MODEL_ROLES[role] : undefined;
   if (modelRole === undefined) return undefined;
-  const mostChars = modelRole === 'user' ? limits.mostLearnerChars : limits.mostAiChars;
   // A blank message is refused: some providers, like Anthropic, refuse one too.
-  if (text.trim() === '' || text.length > mostChars) return undefined;
-  return { role: modelRole, text };
+  if (text.trim() === '') return undefined;
+  if (modelRole === 'assistant')
+    return { role: modelRole, text: cutText(text, limits.mostAiChars) };
+  return text.length > limits.mostLearnerChars ? undefined : { role: modelRole, text };
 }
 
 /** The chat the app sent as `messages`, each `{ role: 'learner' | 'ai', text }`, as the model's

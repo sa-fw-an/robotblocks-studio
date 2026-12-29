@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "গতি",
-      "meter": "মিটার",
+      "current-meter": "মিটার",
       "key": "কী",
       "instrument": "যন্ত্র",
       "volume": "ভলিউম",
-      "wholeNotesPlayed": "বাজানো পুরো নোট",
-      "beat": "বীট",
-      "bar": "মাত্রা",
-      "lastPitch": "শেষ পিচ"
+      "whole-notes-played": "বাজানো পুরো নোট",
+      "beat-count": "বীট",
+      "bar-count": "মাত্রা",
+      "current-pitch": "শেষ পিচ"
     },
     "turtle": {
       "x": "x",

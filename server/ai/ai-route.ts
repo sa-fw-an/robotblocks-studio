@@ -2,6 +2,7 @@ import { fieldOf } from '../json.ts';
 import type { JsonValue, Reply } from '../json.ts';
 import type { Handler } from '../routes.ts';
 import type { AiConfig } from './ai-config.ts';
+import { makeAsker } from './ai-limits.ts';
 import type { AiLimit, Asker } from './ai-limits.ts';
 import { askModel } from './ask-model.ts';
 import type { ModelRequest } from './model-types.ts';
@@ -111,7 +112,7 @@ export function makeAiRoute(config: AiConfig, limit: AiLimit, tool: AiTool): Han
     if (problem !== undefined) return limitReply(problem);
     const request = tool.toRequest(body);
     if (request === undefined) return BAD_REQUEST;
-    const asker = { hungUp, takeCall: limit.takeCall };
+    const asker = makeAsker(hungUp, limit);
     return askForReply({ config, request, isSmall: false, tool, body, asker });
   };
 }

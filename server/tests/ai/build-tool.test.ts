@@ -5,6 +5,7 @@ import { ONLY_FIRST_BLOCKS, PART_ONLY } from '../../ai/build-rules.ts';
 import { MOST_REQUEST_TOKENS, requestTokens } from '../../ai/debug-fit.ts';
 import { loadExamples } from '../../ai/examples.ts';
 import type { JsonValue } from '../../json.ts';
+import { HUGE_PROJECT } from './test-blocks.ts';
 
 // What the app sends for the 12-bar blues example. Our own file, saved from the app, so it is a JSON object.
 const BLUES_ASK = JSON.parse(
@@ -127,4 +128,13 @@ test('an empty code block never shows in the words, and loose lines of code go b
   expect(
     buildTool.toReply('Done.\n```js\nawait mouse.forward(1);\n```\n[[do: nothing]]', BODY),
   ).toHaveProperty('problem');
+});
+
+test('a program never goes in over a project too big for the model to see', () => {
+  const body = { ...BODY, code: '', project: HUGE_PROJECT };
+
+  expect(buildTool.toReplyAnyway?.(`Done.\n${FENCED}\n[[do: play]]`, body)).toMatchObject({
+    status: 413,
+  });
+  expect(buildTool.toReply(`Done.\n${FENCED}\n[[do: add]]`, body)).toMatchObject({ status: 200 });
 });

@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "टेम्पो",
-      "meter": "मीटर",
+      "current-meter": "मीटर",
       "key": "कुंजी",
       "instrument": "वाद्य",
       "volume": "वॉल्यूम",
-      "wholeNotesPlayed": "पूरे नोट बजे",
-      "beat": "बीट",
-      "bar": "माप",
-      "lastPitch": "आखिरी पिच"
+      "whole-notes-played": "पूरे नोट बजे",
+      "beat-count": "बीट",
+      "bar-count": "माप",
+      "current-pitch": "आखिरी पिच"
     },
     "turtle": {
       "x": "x",

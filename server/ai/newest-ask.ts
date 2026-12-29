@@ -1,6 +1,7 @@
 import { fieldOf } from '../json.ts';
 import type { JsonValue } from '../json.ts';
 import type { ModelMessage } from './model-types.ts';
+import { cutText } from './prompt-text.ts';
 
 // Enough of a wish to know its language and what it asks for.
 const MOST_QUOTED_CHARS = 500;
@@ -46,7 +47,7 @@ export function withReminder(
   const newest = chat.at(-1);
   if (newest === undefined) return [];
   const isAsk = newest.text === ask;
-  const wish = isAsk ? '' : `My wish is still: "${ask.slice(0, MOST_QUOTED_CHARS)}"\n`;
+  const wish = isAsk ? '' : `My wish is still: "${cutText(ask, MOST_QUOTED_CHARS)}"\n`;
   const reminder = `(Write all your words, action names and lyrics in ${languageOf(ask, language)}.)`;
   return [...chat.slice(0, -1), { ...newest, text: `${newest.text}\n\n${wish}${reminder}` }];
 }

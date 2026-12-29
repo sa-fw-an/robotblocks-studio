@@ -86,3 +86,11 @@ export function startWithNote(name: string, octave: number): JsonValue {
     p: { name: 'music.pitch', slots: { pitch: { name, octave } } },
   });
 }
+
+/** More blocks than the server reads. */
+export const HUGE_PROJECT = projectWith(
+  ['b0'],
+  Object.fromEntries(
+    Array.from({ length: 5_001 }, (_item, index) => [`b${index}`, { name: 'music.rest' }]),
+  ),
+);

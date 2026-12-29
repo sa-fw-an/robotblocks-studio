@@ -3,7 +3,7 @@ import { SAFE_RULES } from '../../ai/safe-rules.ts';
 import { makeDebugTool, splitProgram } from '../../ai/debug-tool.ts';
 import { CHANGE_MARK } from '../../ai/debug-rules.ts';
 import { learnLinksFor } from '../../ai/learn-links.ts';
-import { projectWith, TEST_PLUGINS } from './test-blocks.ts';
+import { HUGE_PROJECT, projectWith, TEST_PLUGINS } from './test-blocks.ts';
 
 const GUIDE = '## turtle\nawait mouse.forward(100); // steps';
 const CHAT = [{ role: 'learner', text: 'Make a square' }];
@@ -49,6 +49,15 @@ test('a chat that ends with the AI, has a message too long, or misses a field is
   expect(debugTool.toRequest({ ...BODY, messages: tooLong })).toBeUndefined();
   expect(debugTool.toRequest({ code: '', error: '', messages: CHAT })).toBeUndefined();
   expect(debugTool.toRequest({ ...BODY, project: 'not a project' })).toBeUndefined();
+});
+
+test('a long error and a long answer of the AI are cut, never in the middle of an emoji: the learner can shorten neither', () => {
+  const messages = [...CHAT, { role: 'ai', text: 'x'.repeat(12_001) }, ...CHAT];
+
+  const request = debugTool.toRequest({ ...BODY, error: `${'e'.repeat(999)}🎵`, messages });
+
+  expect(request?.messages[0]?.text).toMatch(/: e{999}\n/);
+  expect(request?.messages[3]?.text).toBe('x'.repeat(12_000));
 });
 
 test("the project file's problems go with the project", () => {
@@ -161,4 +170,10 @@ test('the marks a model counts bars with are taken out, and other comments stay'
   expect(splitProgram(`\`\`\`js\n${code}\n\`\`\``).code).toBe(
     'async function stack1(mouse) {\n  // bar chart\n}',
   );
+});
+
+test('a project too big to read is still answered about, and the model is told it does not see it', () => {
+  const request = debugTool.toRequest({ ...BODY, project: HUGE_PROJECT });
+
+  expect(request?.messages[0]?.text).toContain('too big to show here');
 });

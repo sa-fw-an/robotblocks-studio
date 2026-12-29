@@ -6,16 +6,23 @@ const MOST_NAME_CHARS = 40;
 // The signs that end a part marked as data, so text inside can't step out of it.
 const ENDS_OF_DATA = /```|<\/project/gi;
 
-/** Text from outside on one line, and cut when it is given a length, so it can't start a line of a prompt, where instructions sit. */
-export function oneLine(text: string, mostChars?: number): string {
-  // By whole characters, so a letter made of two units is never cut in half.
-  return Array.from(text.replace(BREAKS, ' ').trim()).slice(0, mostChars).join('');
+/** Text from outside on one line, so it can't start a line of a prompt, where instructions sit. */
+export function oneLine(text: string): string {
+  return text.replace(BREAKS, ' ').trim();
 }
 
 /** A name from a project someone else may have made, on one line and short, so it can't pass for a rule in a prompt. */
 export function shortName(name: string): string {
   // Without the quote that ends a name in a prompt.
-  return oneLine(name.replaceAll('"', ' '), MOST_NAME_CHARS);
+  return cutText(oneLine(name.replaceAll('"', ' ')), MOST_NAME_CHARS);
+}
+
+// The first half of a letter made of two units, which a cut can leave at the end.
+const HALF_A_LETTER = /[\uD800-\uDBFF]$/;
+
+/** The start of a text the learner can't shorten, so a long one is cut instead of refused. */
+export function cutText(text: string, mostChars: number): string {
+  return text.length <= mostChars ? text : text.slice(0, mostChars).replace(HALF_A_LETTER, '');
 }
 
 /** A project's text as it goes between the marks that say it is data. */

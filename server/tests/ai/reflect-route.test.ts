@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig } from '../../ai/ai-config.ts';
 import { makeReflectRoute } from '../../ai/reflect-tool.ts';
 import type { JsonValue } from '../../json.ts';
-import { startWithNote, TEST_PLUGINS } from './test-blocks.ts';
+import { HUGE_PROJECT, startWithNote, TEST_PLUGINS } from './test-blocks.ts';
 
 const CONFIG: AiConfig = [
   {
@@ -38,10 +38,11 @@ function providerSays(text: string) {
   return fetchFake;
 }
 
-function ask(body: JsonValue, isAllowed = true) {
+function ask(body: JsonValue, isAllowed = true, secondsPerAsk = 360) {
   const limit = {
     checkLimit: () => (isAllowed ? undefined : ('too-many' as const)),
     takeCall: () => true,
+    secondsPerAsk,
   };
   const route = makeReflectRoute(CONFIG, limit);
   const hungUp = new AbortController().signal;
@@ -134,6 +135,16 @@ test("a busy provider is the app's to say, and a caller over the limit is not as
   expect(await ask(START, false)).toEqual({ status: 429, body: { error: 'too-many' } });
 });
 
+test('a silent model is given up on after the seconds set for one ask', async () => {
+  vi.stubGlobal('fetch', (_url: string, { signal }: RequestInit) => {
+    return new Promise((_resolve, reject) => {
+      signal?.addEventListener('abort', reject);
+    });
+  });
+
+  expect(await ask(START, true, 0.01)).toEqual({ status: 502, body: { error: 'provider-down' } });
+});
+
 test('a wrong body is refused: an unknown mentor, an unknown kind, or a talk out of turn', async () => {
   const learnerFirst = [
     { role: 'learner', text: 'hi' },
@@ -154,6 +165,23 @@ test('a wrong body is refused: an unknown mentor, an unknown kind, or a talk out
   ).toBe(400);
   expect((await ask({ ...START, messages: learnerFirst })).status).toBe(400);
   expect((await ask({ ...START, isEnding: true })).status).toBe(400);
+});
+
+test('the longest talk the app sends is taken, and a long title or line from last time is cut', async () => {
+  const fetchFake = providerSays(JSON.stringify(QUESTION));
+  // The app sends at most 20000 characters of a talk.
+  const messages = Array.from({ length: 9 }, () => [
+    { role: 'mentor', text: 'm'.repeat(222) },
+    { role: 'learner', text: 'l'.repeat(2_000) },
+  ]).flat();
+  const work = { title: 't'.repeat(201), previousNextStep: 'n'.repeat(2_001) };
+
+  const reply = await ask({ ...START, ...work, messages });
+
+  expect(reply.status).toBe(200);
+  const sent = JSON.stringify(fetchFake.mock.calls);
+  expect(sent).toMatch(/[^t]t{200}[^t]/);
+  expect(sent).toMatch(/[^n]n{2000}[^n]/);
 });
 
 test('a project file sent instead of an outline is read for the model', async () => {
@@ -195,4 +223,12 @@ test("the project is read with the blocks' own words when the app sends them", a
   await ask({ ...START, project: startWithNote('sol', 4), plugins: TEST_PLUGINS });
 
   expect(JSON.stringify(fetchFake.mock.lastCall)).toContain('note sol4 1/4');
+});
+
+test('a project too big to read is asked about from the outline the app sent', async () => {
+  const fetchFake = providerSays(JSON.stringify(QUESTION));
+
+  await ask({ ...START, outline: 'forward 100', project: HUGE_PROJECT });
+
+  expect(JSON.stringify(fetchFake.mock.calls[0])).toContain('forward 100');
 });

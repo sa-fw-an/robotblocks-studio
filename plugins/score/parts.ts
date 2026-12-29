@@ -1,12 +1,12 @@
 import { compareFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { scoreDrum } from './drum-names';
 import { lyricsOf } from './lyrics';
 import { barLengthOf, layOutMeasures } from './measures';
 import { marksOf } from './note-marks';
 import { eventsOf } from './part-events';
 import type { PartState } from './part-events';
 import type { PlayedNote, PlayedPitch, PlayedThread } from './played-notes';
+import type { WriteDrum } from './score-drum';
 import type { NoteSource, ScoreDrum, ScorePart, ScorePitch } from './services';
 import { midiNumberOf, spellPitch } from './spell-pitch';
 import type { ScoreEvent } from './tuplets';
@@ -17,16 +17,13 @@ const HIGHEST_BASS_OCTAVE = 3;
 const HIGHEST_BASS_8VB_MIDI_NUMBER = 40;
 const LOWEST_TREBLE_8VA_MIDI_NUMBER = 81;
 
-/** Gives a drum's words in the language shown, by its full instrument name. */
-export type NameOf = (instrument: string) => string;
-
-/** What every part of a thread is written with: its name, its start, the tuning, its pickup, and the drums' names. */
+/** What every part of a thread is written with: its name, its start, the tuning, its pickup, and how its drums are written. */
 export type PartFrame = {
   name: string;
   start: PartState;
   a4: number;
   pickup: Fraction | undefined;
-  nameOf: NameOf;
+  writeDrum: WriteDrum;
 };
 
 function clefOf(pitches: readonly ScorePitch[]): ScorePart['clef'] {
@@ -127,7 +124,7 @@ export function drumPart(
   frame: PartFrame,
   staff: ScoreDrum['staff'],
 ): ScorePart | undefined {
-  const drumsOf = (note: PlayedNote) => note.drums.map((drum) => scoreDrum(drum, frame.nameOf));
+  const drumsOf = (note: PlayedNote) => note.drums.map((drum) => frame.writeDrum(drum));
   if (thread.notes.every((note) => drumsOf(note).every((drum) => drum.staff !== staff))) {
     return undefined;
   }

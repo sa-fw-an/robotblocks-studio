@@ -88,12 +88,14 @@ import colors from './colors';
 
 export default definePlugin({
   blocks: [doubleBlock],
-  palettes: [{ name: 'wiggle', color: 'wiggle', icon: 'duplicate' }],
+  palettes: [{ name: 'wiggle', color: 'wiggle', icon: 'duplicate', area: 'number' }],
   colors,
 });
 ```
 
 `icon` names one of the base's icons, in `base/plugin-api/src/icons.tsx`. Pick one no other palette or tool uses, or draw a new one there: a test checks that each has its own.
+
+`area` is the part of the Statistics tool's skills chart your blocks count for: `rhythm`, `pitch`, `tone`, `mouse` (graphics), `pen`, `number`, `flow`, `action`, `sensors`, `media` or `mice` (ensemble). Write `none` if they fit no area. A test checks that every palette says one.
 
 The app finds every `plugins/*/plugin.ts` by itself. Only the Studio preset names every plugin, so add yours to `plugins` in `presets/studio.json`. A test checks this too.
 

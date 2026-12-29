@@ -11,7 +11,8 @@ import type { ModelMessage } from './model-types.ts';
 import type { IsOn } from './code-rules.ts';
 import { newestAsk, readLanguage } from './newest-ask.ts';
 import { checkProject } from './project-check.ts';
-import { allBlocks, readProject } from './project-reader.ts';
+import { allBlocks, isProject, readProject } from './project-reader.ts';
+import { cutText } from './prompt-text.ts';
 import { renderProject } from './render-project.ts';
 
 // The short list of every block, about 10000 characters, with room to grow.
@@ -44,14 +45,23 @@ export type DebugContext = {
   language: string;
 };
 
+// Told in place of the check and the outline of a project too big or too deep to read, so the ask still gets an answer.
+const TOO_BIG = {
+  problems: ['The project is too big to check.'],
+  usedBlocks: [],
+  outline:
+    'The project has blocks, but it is too big to show here. Say so, and never guess what is in it.',
+};
+
 // The project file, when the app sends one: what the check finds in it, the blocks it uses, and its outline.
 function readProjectParts(plugins: readonly PluginSpec[], body: JsonValue | undefined) {
   const project = fieldOf(body, 'project');
   if (project === undefined) {
     return { specs: blockSpecsOf(plugins), problems: [], usedBlocks: [], outline: '' };
   }
+  if (!isProject(project)) return undefined;
   const tree = readProject(project);
-  if (tree === undefined) return undefined;
+  if (tree === undefined) return { specs: blockSpecsOf(plugins), ...TOO_BIG };
   const specs = specsFor(plugins, tree);
   const used = new Set(tree.flatMap((stack) => allBlocks(stack)).map((block) => block.name));
   const outline = renderProject(specs, tree);
@@ -63,13 +73,13 @@ function readProjectParts(plugins: readonly PluginSpec[], body: JsonValue | unde
 export function readDebugContext(body: JsonValue | undefined): DebugContext | undefined {
   const guide = readTrimmedText(fieldOf(body, 'guide'), MOST_GUIDE_CHARACTERS);
   const code = readTrimmedText(fieldOf(body, 'code'), MOST_CODE_CHARACTERS);
-  const error = readTrimmedText(fieldOf(body, 'error'), MOST_ERROR_CHARACTERS);
+  const error = fieldOf(body, 'error');
   const borrowed = fieldOf(body, 'borrowCode');
   const borrowCode = borrowed === undefined ? '' : readTrimmedText(borrowed, MOST_CODE_CHARACTERS);
   const plugins = readPlugins(body);
   const parts = readProjectParts(plugins, body);
   const chat = readChat(body, CHAT_LIMITS);
-  if (guide === undefined || code === undefined || error === undefined) return undefined;
+  if (guide === undefined || code === undefined || typeof error !== 'string') return undefined;
   if (borrowCode === undefined || parts === undefined || chat === undefined) return undefined;
   const appActions = readAppActions(body) ?? [];
   const ask = newestAsk(body, chat);
@@ -83,7 +93,15 @@ export function readDebugContext(body: JsonValue | undefined): DebugContext | un
     isOn: (name: string) => plugins.length === 0 || plugins.some((plugin) => plugin.name === name),
   };
   const asked = { ask, language: readLanguage(body), chat };
-  return { ...blocks, appActions, code, error, borrowCode, ...parts, ...asked };
+  return {
+    ...blocks,
+    appActions,
+    code,
+    error: cutText(error.trim(), MOST_ERROR_CHARACTERS),
+    borrowCode,
+    ...parts,
+    ...asked,
+  };
 }
 
 /** The open project as the model first sees it: its code, or its outline when the app says the code is too long to send, with ''. */

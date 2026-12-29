@@ -24,5 +24,5 @@ test('the file slots choose pictures or sounds added to the project', () => {
 });
 
 test('main.ts adds one palette, with its colour and icon', () => {
-  expect(main.palettes).toEqual([{ name: 'media', color: 'media', icon: 'image' }]);
+  expect(main.palettes).toEqual([{ name: 'media', color: 'media', icon: 'image', area: 'media' }]);
 });

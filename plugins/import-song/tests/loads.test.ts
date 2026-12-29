@@ -18,12 +18,24 @@ const scoreStandIn = makeServicePlugin('score', {
   },
 });
 
+// A made-up drum, which shares its place with the snare and reads back only from its own head.
+const place = { step: 'C', octave: 5, lilypondName: 'snare' };
+const drumsStandIn = makeServicePlugin('drums', {
+  'drums.names': {
+    listWritten: () => [
+      { instrument: 'drums.frog', place: { ...place, head: 'diamond', reads: 'own-head' } },
+      { instrument: 'drums.snare', place: { ...place, head: 'normal', reads: 'any-head' } },
+    ],
+  },
+});
+
 function startWithOnlyItsNeeds() {
   return startWithBase(
     [
       { info, load: () => Promise.resolve(contents) },
       makePlugin('tools', { contents: { palettes: [{ name: 'tools', color: 'tools' }] } }),
-      ...['music', 'drums', 'sound', 'logic'].map((name) => makePlugin(name)),
+      ...['music', 'sound', 'logic'].map((name) => makePlugin(name)),
+      drumsStandIn,
       scoreStandIn,
     ],
     [info.name],
@@ -61,4 +73,12 @@ test('the General MIDI lookups give a drum as a drum slot saves it, like `snare`
   expect(service.instrumentOf(40)).toBe('sound.violin');
   expect(service.drumOf(38)).toBe('snare');
   expect(service.drumOfKeyAt(41, 'tom')).toBe('tom');
+});
+
+test('a drum the drums plugin adds is read from its staff place, by its own head', async () => {
+  const kernel = await startWithOnlyItsNeeds();
+  const service = kernel.apiFor(info.name).services.get<ImportSongService>('import-song');
+
+  expect(service.drumOnStaff('C', 5, 'diamond', false)).toBe('frog');
+  expect(service.drumOnStaff('C', 5, '', false)).toBe('snare');
 });

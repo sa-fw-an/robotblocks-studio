@@ -18,7 +18,12 @@ const REQUEST: ModelRequest = {
   maxTokens: 100,
 };
 // The caller waits for the answer, and nothing is used up yet.
-const CALLER_STAYS = { hungUp: new AbortController().signal, takeCall: () => true };
+const CALLER_STAYS = {
+  hungUp: new AbortController().signal,
+  timeUp: new AbortController().signal,
+  secondsPerAsk: 360,
+  takeCall: () => true,
+};
 
 afterEach(() => {
   vi.unstubAllGlobals();

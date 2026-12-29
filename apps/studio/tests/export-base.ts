@@ -1,6 +1,7 @@
 import { exportProject } from '@rbs/app';
 import type { ExportParts } from '@rbs/app';
 import type { Booking, PlainValue } from '@rbs/plugin-api';
+import { makeNamesService } from '../../../plugins/sound/instrument-names';
 import type { RenderedSound, SoundService } from '../../../plugins/sound/services';
 import {
   makeTestPlugin,
@@ -49,6 +50,7 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
         },
       };
       api.services.provide('sound', sound);
+      api.services.provide('sound.names', makeNamesService(api));
       api.services.provide('sound.render', {
         renderOffline(bookings: readonly Booking[], seconds: number, sampleRate: number) {
           offlineRenders.push({ bookings, seconds, sampleRate });

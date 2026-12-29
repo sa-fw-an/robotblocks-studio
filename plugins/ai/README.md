@@ -58,7 +58,7 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - **Switching off:** while Ask is open, it follows the `ai` feature (`tools/use-ai-check.ts`). While
   that is off, Ask shows `whyOff`'s words, and the starters and Send are off.
 - `askAi` (`ask-ai.ts`) posts JSON to one route of the server, like `/ai/debug`, and waits up to
-  370 seconds, enough for the server to ask twice. The server's safe word for a problem, like
+  370 seconds: the server answers within 360, however many models it asks. The server's safe word for a problem, like
   `bad-key` or `too-many-today`, becomes words of this plugin's own, under `problems` in `text/`.
   An answer cut short by the model's token limit (`too-long`) is never shown.
 

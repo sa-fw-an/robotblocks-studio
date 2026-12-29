@@ -34,7 +34,7 @@ export function isInScale(semitones: number): boolean {
 
 /** The sound of one note at one step's mark: moved up that many semitones, or a rest of its length. */
 export function soundOf(note: SetupNote, mark: number | undefined): Sound {
-  const value = readFraction(note.value);
+  const value = readFraction(String(note.value));
   return {
     hz:
       mark === undefined || note.hz === undefined

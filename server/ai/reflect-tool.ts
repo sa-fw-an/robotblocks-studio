@@ -1,12 +1,14 @@
 import type { JsonValue, Reply } from '../json.ts';
 import type { Handler } from '../routes.ts';
 import type { AiConfig } from './ai-config.ts';
+import { makeAsker } from './ai-limits.ts';
 import type { AiLimit, Asker } from './ai-limits.ts';
 import { askForText, BAD_REQUEST, limitReply, replyWithAnswer } from './ai-route.ts';
 import type { ModelRequest } from './model-types.ts';
 import { readModelTurn } from './reflect-guard.ts';
 import { afterModel, beforeModel } from './reflect-policy.ts';
-import { oneLine, reflectContext, reflectSystem } from './reflect-prompts.ts';
+import { oneLine } from './prompt-text.ts';
+import { reflectContext, reflectSystem } from './reflect-prompts.ts';
 import type { ReflectBody } from './reflect-talk.ts';
 import { readReflectBody } from './reflect-talk.ts';
 import type { NextTurn, TalkEnd, TalkTurn } from './reflect-types.ts';
@@ -75,7 +77,7 @@ export function makeReflectRoute(config: AiConfig, limit: AiLimit): Handler {
     if (problem !== undefined) return limitReply(problem);
     const read = readReflectBody(body);
     if (read === undefined) return BAD_REQUEST;
-    const asker = { hungUp, takeCall: limit.takeCall };
+    const asker = makeAsker(hungUp, limit);
     return read.isEnding ? summary(config, read, asker) : nextTurn(config, read, asker);
   };
 }

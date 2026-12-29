@@ -16,7 +16,7 @@ const CONFIG: AiConfig = [
   },
 ];
 
-const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true };
+const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true, secondsPerAsk: 360 };
 
 // A tool that asks the model to repeat the body's `say`, and replies with the model's words.
 const REPEAT: AiTool = {
