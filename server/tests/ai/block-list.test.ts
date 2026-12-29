@@ -72,10 +72,13 @@ test('the list has a heading for each plugin, and for each palette and use', () 
   );
 });
 
-test('a tool with no block is found by what it is for', () => {
+test('a tool with no block is found by what it is for, with its name for the one who can open it', () => {
   const groove = { name: 'tool.groove.groove', words: 'Open Groove', about: 'Make it swing' };
+  const find = (canOpen: boolean) =>
+    writeMatches([], [groove], { question: 'can my song swing?', canOpen });
 
-  expect(writeMatches([], [groove], 'can my song swing?')).toBe('// Open Groove: Make it swing');
+  expect(find(false)).toBe('// Open Groove: Make it swing');
+  expect(find(true)).toBe('[[do: tool.groove.groove]] Open Groove: Make it swing');
 });
 
 test('a label sent once and written for each block of a project stays short, and so does the project', () => {
@@ -131,7 +134,7 @@ test('a block says what it goes inside, and an event block that it is a stack of
   const event = { ...ECHO, shape: 'start', trigger: 'event' };
   const list = writeBlockList(readPlugins(bodyWith([{ ...ECHO_LAB, blocks: [synth, event] }])));
 
-  expect(list).toContain(`${ECHO_LINE} Goes inside: timbre.`);
+  expect(list).toContain(`${ECHO_LINE} Goes inside: timbre(…).`);
   expect(list).toContain(`Echoes palette, each the only block of its own stack:\n${ECHO_LINE}`);
 });
 

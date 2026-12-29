@@ -78,7 +78,8 @@ test('what every block does fits in one ask to the AI, and the server loses none
     const lines = plugins
       .flatMap((plugin) => plugin.blocks)
       .map(
-        ({ code, label, help, inside }) => `${code} // ${label}: ${help} Goes inside: ${inside}.`,
+        ({ code, label, help, inside }) =>
+          `${code} // ${label}: ${help} Goes inside: ${inside.replaceAll(', ', '(…), ')}(…).`,
       );
     const { length } = lines.join('\n');
     return length > MOST_LIST_CHARACTERS ? [`${language}: ${String(length)}`] : [];

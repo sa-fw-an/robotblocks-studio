@@ -182,7 +182,7 @@ export function makeDebugTool(examples: readonly Example[]): AiTool {
   const replyAnyway = (text: string, body: JsonValue | undefined) =>
     debugReply(text, readNewestAsk(body));
   const makeRequest = (body: JsonValue | undefined, size: RequestSize) => {
-    const context = readDebugContext(body);
+    const context = readDebugContext(body, false);
     return context === undefined ? undefined : helperRequest(examples, context, size);
   };
   return {

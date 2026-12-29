@@ -69,7 +69,7 @@ Which model to choose, thinking models, and **backup** models for when the first
   `offPlugins`, the plugins that are off, are told as names to turn on when a wish needs one. An app from before this list sends only `guide`, a short list
   without meanings: then blocks go by their short names, and the check says nothing about unknown ones.
 - `search.ts`, `search-words.ts`: finds the blocks, tools or examples that best match a question (BM25 search), by
-  their labels, help and search words. To make "faster" find a block, add it to that block's `searchWords`. Only a
+  their labels, help and search words. For the Builder, a tool comes with the mark that opens it. To make "faster" find a block, add it to that block's `searchWords`. Only a
   few everyday words are translated here, for languages whose blocks have no search words of their own.
 - `examples.ts`: the app's example projects, read from `apps/studio/examples` when the server starts, so there is no
   copy. The two that best match go to the model as outlines, never one that uses a block that is off.
@@ -89,13 +89,13 @@ Which model to choose, thinking models, and **backup** models for when the first
 - `debug-rules.ts`, `debug-context.ts`, `debug-tool.ts`: the Helper. Its rules: answer a question
   with a hint, or write a whole program for a wish, with a "Try it yourself:" line; how to write a
   program like the example projects; and `[[change]]`, which ends words that suggest a change, so
-  the app can offer to make it (`canChange`). `HONEST` comes last: when no block does what was asked, the
+  the app can offer to make it (`canChange`). `HONEST` comes last: when no block or action does what was asked, the
   answer starts by saying so, and calls the closest thing by its own name. Its sentence keeps a gap, since a
   model repeats an example even when the app has that block.
 - `build-rules.ts`, `build-tool.ts`, `app-actions.ts`: the Builder. Its last line, `[[do: ]]`, names
   what the app must do: `add` (the program goes beside the blocks), `clear`, `play`, `stop`, `undo`, or
   one of the app's own actions, which the app sent. Any other name is dropped, and an answer without the
-  line goes back once, so the AI never says it did something nobody did. So do new stacks that repeat ones already in the project; still repeated, they are refused (502 `bad-answer`). When the model saw only a part of the project, a
+  line goes back once, so the AI never says it did something nobody did. Stacks to add that the project has already are left out (`new-stacks.ts`); when nothing in the program is new, it goes back, then is refused (502 `bad-answer`). When the model saw only a part of the project, a
   rewrite would lose the rest, so it goes back too, then is refused (413 `too-big`). The Helper and the Tune
   maker end with `[[builder]]` when only the Builder can do it (`needsBuilder`).
 - `reflect-*.ts`: Reflection, a short talk that only asks: one question at a time about what the

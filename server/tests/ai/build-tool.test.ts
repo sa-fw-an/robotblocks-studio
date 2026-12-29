@@ -57,6 +57,16 @@ test('new stacks that repeat the project go back, and never go in', () => {
   expect(buildTool.toReply(`${copy}\n[[do: clear, add]]`, BODY)).toHaveProperty('status', 200);
 });
 
+test('beside new stacks, ones the project has already are left out, whatever comment follows them', () => {
+  const newStack = "async function stack2(mouse) {\n  await mouse.playDrum('kick');\n}";
+  const answer = `Drums!\n\`\`\`js\n${PROGRAM}\n\n// the drums\n${newStack}\n\`\`\`\n[[do: add]]`;
+
+  expect(buildTool.toReply(answer, BODY)).toMatchObject({
+    status: 200,
+    body: { code: newStack, isAdded: true },
+  });
+});
+
 test('the prompt lists what the app can do', () => {
   expect(buildTool.toRequest(BODY)?.messages[0]?.text).toContain(
     'tool.phrase-maker.grid: Open Phrase maker. Click to write a tune',

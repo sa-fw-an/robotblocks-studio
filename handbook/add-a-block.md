@@ -54,7 +54,7 @@ slots: {
 | `type` | `number`, `fraction`, `text`, `yes-no`, `dropdown`, `name`, `anything`, `file`, or a plugin's type like `music.pitch` |
 | `default` | the value a new block starts with |
 | `rules` | `min`, `max`, `more` (above this number), `whole`, `allowed`, `notEmpty` |
-| `options` | for a `dropdown`, its list of choices; for a `name`, the kind of name it holds, like `{ kind: 'logic.variable' }` |
+| `options` | for a `dropdown`, its list of choices; for a `name` or `text` that names something, the kind of name it holds, like `{ kind: 'logic.variable' }`; to name a start-shaped block, that block's full name, like `{ kind: 'logic.action' }` |
 | `quickPicks` | ready-made choices in the picker |
 | `lazy: true` | not worked out before `run`. Ask for it with `yield* ctx.value('test')`. Use it when the block reads the slot many times, like `while`. |
 
