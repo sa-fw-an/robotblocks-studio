@@ -54,6 +54,16 @@ test('a call with the wrong parts shows how to write it', () => {
   });
 });
 
+test('blocks put in a block with no mouth are named as the problem, not its values', () => {
+  const code = inStack('  await mouse.arc(90, 100, async () => {', '  });');
+
+  expect(problemOf(code)).toEqual({
+    key: 'problems.noMouth',
+    line: 2,
+    marks: { text: 'mouse.arc(90, 100)' },
+  });
+});
+
 test('a value block on its own line is refused', () => {
   expect(problemOf(inStack('  await mouse.random(1, 6);')).key).toBe('problems.notCommand');
 });

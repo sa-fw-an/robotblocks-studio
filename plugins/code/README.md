@@ -93,7 +93,7 @@ A project with no blocks saves nothing and says so.
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
   slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a
   plain value block like `mouse.number(…)`, a `// !` line as the tool writes it (a comment of your
-  own that starts with `// !` is a comment block), a call with the wrong parts (the tool shows how to write it),
+  own that starts with `// !` is a comment block), a call with the wrong parts or with blocks inside when it has no mouth (the tool shows how to write it),
   a Start block that isn't alone in its function, a block after an End block, an object like
   `{ block: 'b1' }`, and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before
@@ -134,7 +134,7 @@ tools list. Optional `logic` sends `logic.printed`, whose `block` gives the cons
   - `guide()`: a short list of every block the code knows, for an AI model, grouped by plugin, like
     `playNote(value='1/4', {do})` (`write-guide.ts`). A slot that is not a number shows its default;
     a dropdown lists its first 12 choices. Plain JavaScript forms and signs, like `for` and `+`, and
-    blocks that only open a tool are left out.
+    blocks that only open a tool are left out. Start-shaped blocks have a line of their own.
   - `listPlugins()`: every plugin that is on and has blocks, with all about each block, in the app's
     language, from its definition and its plugin's `text/`, and how it is written (`block-facts.ts`).
   - `write()`: the open project as code, as the tool shows it.

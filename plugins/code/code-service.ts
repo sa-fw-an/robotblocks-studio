@@ -1,5 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
-import { listPluginFacts } from './block-facts';
+import { listPluginFacts, toolOnlyBlocks } from './block-facts';
 import { codeShapesOf } from './code-shapes';
 import { addStacksStep, makeCodeProject, replaceStacksStep } from './code-step';
 import { findCodeProblem, problemWords } from './make-blocks';
@@ -8,18 +8,10 @@ import type { CodeService } from './services';
 import { joinCode, writeCode } from './write-code';
 import { writeGuide } from './write-guide';
 
-// A block that opens a tool when clicked does nothing in a program, so the guide leaves it out.
-function toolBlocks(api: PluginApi): Set<string> {
-  const opensTool = api.blocks
-    .list()
-    .filter(({ definition }) => definition.shape === 'start' && definition.trigger === 'tool');
-  return new Set(opensTool.map(({ name }) => name));
-}
-
 /** The `code` service, with the code plugin's own `api`, so its words and blocks are its own. */
 export function makeCodeService(api: PluginApi): CodeService {
   return {
-    guide: () => writeGuide(codeShapesOf(api.blocks), toolBlocks(api)),
+    guide: () => writeGuide(codeShapesOf(api.blocks), toolOnlyBlocks(api)),
     listPlugins: () => listPluginFacts(api),
     write: () =>
       joinCode(writeCode(api.program.read(), codeShapesOf(api.blocks), api.text.find('cantShow'))),

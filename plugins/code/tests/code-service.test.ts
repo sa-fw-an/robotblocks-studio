@@ -50,6 +50,12 @@ test("the guide lists each plugin's calls and values with their slots, defaults 
   expect(guide).toContain('values: x()');
 });
 
+test('the guide sets apart the blocks that are each a stack of their own', async () => {
+  const code = await codeService(TWO_STACKS);
+
+  expect(code.guide()).toMatch(/^each the only block of its own stack: start\(.*action\(/m);
+});
+
 test('the guide leaves out plain JavaScript forms and signs, which the model is told apart', async () => {
   const code = await codeService(TWO_STACKS);
 
@@ -80,6 +86,7 @@ test('each block is listed with its own words, how it fits and how it is written
     mouths: [{ name: 'do', label: 'do' }],
     help: 'Plays the blocks inside.',
     searchWords: 'play, sound',
+    inside: '',
     code: "playNote(value='1/4', {do})",
   });
 });

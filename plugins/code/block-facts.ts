@@ -5,6 +5,17 @@ import type { CodeShapes } from './code-shapes';
 import type { BlockFacts, NamedPart, PluginFacts } from './services';
 import { writeForGuide } from './write-guide';
 
+/** The blocks no program can use: ones that only open a tool. One that other blocks go inside, like timbre, stays. */
+export function toolOnlyBlocks(api: PluginApi): ReadonlySet<string> {
+  const blocks = api.blocks.list();
+  const holders = new Set(blocks.flatMap(({ definition }) => definition.belongsInside ?? []));
+  return new Set(
+    blocks
+      .filter(({ name, definition }) => triggerOf(definition) === 'tool' && !holders.has(name))
+      .map(({ name }) => name),
+  );
+}
+
 function triggerOf(definition: BlockDefinition): BlockFacts['trigger'] {
   if (definition.shape !== 'start') return '';
   return typeof definition.trigger === 'string' ? definition.trigger : 'event';
@@ -16,9 +27,18 @@ function paletteTitle(api: PluginApi, plugin: string, palette: string): string {
   return api.text.findOf(owner ?? plugin, `palettes.${name ?? palette}`) ?? palette;
 }
 
+// How the block it goes inside is written; '' when it goes anywhere, or in a plain JavaScript form.
+function holderMethod(shapes: CodeShapes, definition: BlockDefinition): string {
+  const holder = shapes.byName.get(definition.belongsInside?.[0] ?? '');
+  return holder !== undefined && 'method' in holder ? holder.method : '';
+}
+
+/** How the blocks are written, and which ones never are. */
+type CodeParts = { shapes: CodeShapes; toolOnly: ReadonlySet<string> };
+
 function blockFacts(
   api: PluginApi,
-  shapes: CodeShapes,
+  { shapes, toolOnly }: CodeParts,
   fullName: string,
   definition: BlockDefinition,
 ): BlockFacts {
@@ -27,27 +47,26 @@ function blockFacts(
   const find = (key: string) => api.text.findOf(plugin, `${shortName}.${key}`);
   const named = (kind: 'slots' | 'mouths', names: readonly string[]): NamedPart[] =>
     names.map((name) => ({ name, label: find(`${kind}.${name}`) ?? name }));
-  const trigger = triggerOf(definition);
   const shape = shapes.byName.get(fullName);
   return {
     name: fullName,
     label: find('label') ?? shortName,
     palette: paletteTitle(api, plugin, definition.palette),
     shape: definition.shape,
-    trigger,
+    trigger: triggerOf(definition),
     slots: named('slots', Object.keys(definition.slots ?? {})),
     mouths: named('mouths', mouthsOf(definition)),
     help: find('help') ?? '',
     searchWords: find('searchWords') ?? '',
-    // A block that opens a tool when clicked does nothing in a program.
-    code: shape === undefined || trigger === 'tool' ? '' : writeForGuide(shape),
+    inside: holderMethod(shapes, definition),
+    code: shape === undefined || toolOnly.has(fullName) ? '' : writeForGuide(shape),
   };
 }
 
 /** Each plugin that is on and has blocks, in load order, with what it is for and all about its blocks,
  * from the blocks' definitions and the plugins' own words. */
 export function listPluginFacts(api: PluginApi): PluginFacts[] {
-  const shapes = codeShapesOf(api.blocks);
+  const parts = { shapes: codeShapesOf(api.blocks), toolOnly: toolOnlyBlocks(api) };
   const plugins = new Map<string, PluginFacts>();
   for (const { name: fullName, definition } of api.blocks.list()) {
     const name = pluginOfName(fullName);
@@ -58,7 +77,7 @@ export function listPluginFacts(api: PluginApi): PluginFacts[] {
       blocks: [],
     };
     plugins.set(name, facts);
-    facts.blocks.push(blockFacts(api, shapes, fullName, definition));
+    facts.blocks.push(blockFacts(api, parts, fullName, definition));
   }
   return [...plugins.values()];
 }

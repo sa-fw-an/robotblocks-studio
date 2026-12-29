@@ -28,13 +28,13 @@ export function writeForGuide(shape: CodeShape): string {
   return `${shape.method}(${parts.join(', ')})`;
 }
 
-/** One plugin's blocks for the guide: the calls a stack runs, and the values that go in a slot. */
-type GuideGroup = { plugin: string; calls: string[]; values: string[] };
+/** One plugin's blocks for the guide: the calls a stack runs, the start blocks, and the values that go in a slot. */
+type GuideGroup = { plugin: string; calls: string[]; starts: string[]; values: string[] };
 
 function groupOf(groups: GuideGroup[], plugin: string): GuideGroup {
   const found = groups.find((group) => group.plugin === plugin);
   if (found !== undefined) return found;
-  const group: GuideGroup = { plugin, calls: [], values: [] };
+  const group: GuideGroup = { plugin, calls: [], starts: [], values: [] };
   groups.push(group);
   return group;
 }
@@ -42,6 +42,9 @@ function groupOf(groups: GuideGroup[], plugin: string): GuideGroup {
 function writeGroup(group: GuideGroup): string {
   const lines = [`## ${group.plugin}`];
   if (group.calls.length > 0) lines.push(`calls: ${group.calls.join(' ')}`);
+  if (group.starts.length > 0) {
+    lines.push(`each the only block of its own stack: ${group.starts.join(' ')}`);
+  }
   if (group.values.length > 0) lines.push(`values: ${group.values.join(' ')}`);
   return lines.join('\n');
 }
@@ -55,7 +58,8 @@ export function writeGuide(shapes: CodeShapes, leftOut: ReadonlySet<string>): st
     if (shape.form !== 'call' && shape.form !== 'value') continue;
     const group = groupOf(groups, fullName.split('.')[0] ?? fullName);
     const line = writeForGuide(shape);
-    if (shape.form === 'call') group.calls.push(line);
+    if (shape.isStart) group.starts.push(line);
+    else if (shape.form === 'call') group.calls.push(line);
     else group.values.push(line);
   }
   return groups.map(writeGroup).join('\n');
