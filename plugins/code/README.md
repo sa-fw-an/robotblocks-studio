@@ -94,7 +94,7 @@ A project with no blocks saves nothing and says so.
   slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a
   plain value block like `mouse.number(…)`, a `// !` line as the tool writes it (a comment of your
   own that starts with `// !` is a comment block), a call with the wrong parts or with blocks inside when it has no mouth (the tool shows how to write it),
-  a Start block that isn't alone in its function, a block after an End block, an object like
+  a loop that doesn't count up from 0 by one, a Start block that isn't alone in its function, a block after an End block, an object like
   `{ block: 'b1' }`, and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before
   is saved with its default after.

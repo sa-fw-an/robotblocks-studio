@@ -105,20 +105,27 @@ function readLoopName(reader: Reader, name: string): void {
   if (token.text !== name) throw new CodeProblem('problems.loopName', token.line, { text: name });
 }
 
+// Any other loop, like one that counts down, is told the whole way to write it, not only the sign that is wrong.
+function takeLoopSign(reader: Reader, name: string, text: string, line: number): void {
+  if (takeIfNext(reader, text)) return;
+  const example = `for (let ${name} = 0; ${name} < 4; ${name}++)`;
+  throw new CodeProblem('problems.loopHead', line, { text: example });
+}
+
 /** Reads `for (let i = 0; i < times; i++) { … }` as a repeat. */
 function readRepeat(reader: Reader, line: number): ReadBlock {
   takeText(reader, '(');
   takeText(reader, 'let');
   const name = takeName(reader).text;
   takeText(reader, '=');
-  takeText(reader, '0');
+  takeLoopSign(reader, name, '0', line);
   takeText(reader, ';');
   readLoopName(reader, name);
-  takeText(reader, '<');
+  takeLoopSign(reader, name, '<', line);
   const times = readSlot(reader);
   takeText(reader, ';');
   readLoopName(reader, name);
-  takeText(reader, '++');
+  takeLoopSign(reader, name, '++', line);
   takeText(reader, ')');
   return makeJavaScriptBlock(reader, 'repeat', {
     line,

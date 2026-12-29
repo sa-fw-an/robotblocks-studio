@@ -90,6 +90,18 @@ test('a repeat loop uses one name in all three places', () => {
   expect(problemOf(code)).toEqual({ key: 'problems.loopName', line: 2, marks: { text: 'i' } });
 });
 
+test('a loop that counts down, by twos or up to a number is told how a repeat loop is written', () => {
+  const heads = ['let i = 3; i > 0; i--', 'let i = 0; i <= 3; i++', 'let i = 0; i < 8; i += 2'];
+
+  for (const head of heads) {
+    expect(problemOf(inStack(`  for (${head}) {`, '  }'))).toEqual({
+      key: 'problems.loopHead',
+      line: 2,
+      marks: { text: 'for (let i = 0; i < 4; i++)' },
+    });
+  }
+});
+
 test('code that stops too soon says so at its last line', () => {
   expect(problemOf('async function stack1(mouse) {\n  await mouse.clear();')).toEqual({
     key: 'problems.endOfCode',
