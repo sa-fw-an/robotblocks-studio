@@ -1,4 +1,4 @@
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { readExampleFile, readExampleList } from './example-base';
 
@@ -44,6 +44,18 @@ function writeExample(file: string): string {
   );
   return JSON.stringify(stacks.toSorted());
 }
+
+test('every example file is in the list, once', () => {
+  const files = readdirSync(new URL('../examples', import.meta.url)).filter(
+    (file) => file.endsWith('.json') && file !== 'examples.json',
+  );
+
+  expect(
+    readExampleList()
+      .map(({ file }) => file)
+      .toSorted(),
+  ).toEqual(files.toSorted());
+});
 
 test('no two examples hold the same blocks', () => {
   const firstFileOf = new Map<string, string>();
