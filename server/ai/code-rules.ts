@@ -78,14 +78,15 @@ async function stack2(mouse) {
 \`\`\``;
 
 /** Says how to read the list of every block the app sends. */
-export const GUIDE_INTRO = `EVERY BLOCK, by plugin. Each is written method(slots), with {mouth} where its blocks go as async () => { … }. A slot that is not a number shows an example value, like value='1/4'.
+export const GUIDE_INTRO = `THE LIST OF BLOCKS, in the first message, is all the blocks in this app, by plugin. Each is written method(slots), with {mouth} where its blocks go as async () => { … }. A slot that is not a number shows an example value, like value='1/4'.
 A call is a line of its own: forward(steps) is written await mouse.forward(100);
 A value goes in another block's slot, with no await: random(from, to) is written mouse.random(1, 10)
-A slot with choices lists them with |: use one of them.`;
+A slot with choices lists them with |: use one of them.
+After // comes the block's label, as the app shows it, and what the block does. Never write it in a program.`;
 
 /** The last check a model reads, after the list of blocks, so it is the freshest in its mind. */
 export const CODE_CHECK = `Before you answer with a program, check it:
-- Every stack is one async function holding one start block, and uses only blocks from the list above.
+- Every stack is one async function holding one start block, and uses only blocks from the list, or, with no list, from these rules.
 - No const, let or variables, and every number is written out: i is never used in a value, so never setHeading(i * 15); turn with right(15) in the loop instead.
 - A song has every one of its notes written out: never a comment like "add more notes here".
 - Every shape starts with the same four calls: penUp, setXY, setHeading, penDown. Without setHeading it comes out turned.

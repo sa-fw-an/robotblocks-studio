@@ -1,6 +1,6 @@
 import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
-import type { BlockSpecs } from './block-specs.ts';
+import { readPlugins, specsFor } from './block-specs.ts';
 import { readProject } from './project-reader.ts';
 import { asData } from './prompt-text.ts';
 import type { MentorTurn, TalkTurn, Work } from './reflect-types.ts';
@@ -64,12 +64,12 @@ function readTalk(body: JsonValue | undefined): TalkTurn[] | undefined {
 }
 
 // The project's blocks: rendered from the project file when the app sends one, else the app's outline.
-function readOutline(specs: BlockSpecs, body: JsonValue | undefined): string | undefined {
+function readOutline(body: JsonValue | undefined): string | undefined {
   const project = fieldOf(body, 'project');
   if (project === undefined)
     return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
   const tree = readProject(project);
-  return tree === undefined ? undefined : renderProject(specs, tree);
+  return tree === undefined ? undefined : renderProject(specsFor(readPlugins(body), tree), tree);
 }
 
 function readOptionalText(
@@ -89,8 +89,8 @@ function readSpentSeconds(body: JsonValue | undefined): number | undefined | nul
 }
 
 // What the learner made, as the body tells it, or undefined when a part of it is wrong.
-function readWork(specs: BlockSpecs, body: JsonValue | undefined): Work | undefined {
-  const outline = readOutline(specs, body);
+function readWork(body: JsonValue | undefined): Work | undefined {
+  const outline = readOutline(body);
   const mentor = fieldOf(body, 'mentor');
   const kind =
     typeof mentor === 'string' && Object.hasOwn(MENTOR_KINDS, mentor)
@@ -106,12 +106,9 @@ function readWork(specs: BlockSpecs, body: JsonValue | undefined): Work | undefi
 }
 
 /** A reflection body, or undefined when a field is missing, wrong or too long: `{ outline, mentor,
- * messages, isEnding }`, and maybe `project`, `title`, `spentSeconds` and `previousNextStep`. */
-export function readReflectBody(
-  specs: BlockSpecs,
-  body: JsonValue | undefined,
-): ReflectBody | undefined {
-  const work = readWork(specs, body);
+ * messages, isEnding }`, and maybe `project`, `plugins`, `title`, `spentSeconds` and `previousNextStep`. */
+export function readReflectBody(body: JsonValue | undefined): ReflectBody | undefined {
+  const work = readWork(body);
   const talk = readTalk(body);
   const isEnding = fieldOf(body, 'isEnding');
   if (work === undefined || talk === undefined || typeof isEnding !== 'boolean') return undefined;

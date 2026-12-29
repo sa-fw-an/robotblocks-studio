@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig } from '../../ai/ai-config.ts';
 import { makeReflectRoute } from '../../ai/reflect-tool.ts';
 import type { JsonValue } from '../../json.ts';
-import { TEST_SPECS } from './test-blocks.ts';
+import { startWithNote, TEST_PLUGINS } from './test-blocks.ts';
 
 const CONFIG: AiConfig = [
   {
@@ -43,7 +43,7 @@ function ask(body: JsonValue, isAllowed = true) {
     checkLimit: () => (isAllowed ? undefined : ('too-many' as const)),
     takeCall: () => true,
   };
-  const route = makeReflectRoute(CONFIG, limit, TEST_SPECS);
+  const route = makeReflectRoute(CONFIG, limit);
   const hungUp = new AbortController().signal;
   return route({ url: URL_OF_ROUTE, body, callerAddress: '::1', hungUp });
 }
@@ -187,4 +187,12 @@ test('an outline cannot step out of the part marked as data', async () => {
 
   const sent = JSON.stringify(fetchFake.mock.calls);
   expect(sent.split('</project>')).toHaveLength(2);
+});
+
+test("the project is read with the blocks' own words when the app sends them", async () => {
+  const fetchFake = providerSays(JSON.stringify(QUESTION));
+
+  await ask({ ...START, project: startWithNote('sol', 4), plugins: TEST_PLUGINS });
+
+  expect(JSON.stringify(fetchFake.mock.lastCall)).toContain('note sol4 1/4');
 });

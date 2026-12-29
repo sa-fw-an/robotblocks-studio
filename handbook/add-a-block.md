@@ -169,11 +169,7 @@ example: {
 
 Add the block to `blocks: [...]` in `main.ts`. Then test it: see [testing.md](testing.md).
 
-The server's AI tools know every block from saved files. After you add a block, or change its slots or English words, write them again, or a test fails:
-
-```sh
-pnpm --filter @rbs/server knowledge
-```
+Ask AI learns the block by itself: the app sends it your block's label, slots, `help` and `searchWords` with every question. So write a `help` that says what the block does, and what it doesn't when its name may mislead.
 
 ## Show it in the Code tool
 

@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { loadBlockSpecs } from '../../ai/block-specs.ts';
 import { makeBuildTool, readPlan } from '../../ai/build-tool.ts';
 import { ONLY_FIRST_BLOCKS, PART_ONLY } from '../../ai/build-rules.ts';
 import { MOST_REQUEST_TOKENS, requestTokens } from '../../ai/debug-fit.ts';
-import { loadKnowledge } from '../../ai/knowledge.ts';
+import { loadExamples } from '../../ai/examples.ts';
 import type { JsonValue } from '../../json.ts';
 
 // What the app sends for the 12-bar blues example. Our own file, saved from the app, so it is a JSON object.
@@ -12,8 +11,8 @@ const BLUES_ASK = JSON.parse(
   readFileSync(new URL('blues-ask.json', import.meta.url), 'utf8'),
 ) as Record<string, JsonValue>;
 const ACTIONS = [
-  { name: 'tool.phrase-maker.grid', words: 'Open Phrase maker' },
-  { name: 'app.newProject', words: 'New project' },
+  { name: 'tool.phrase-maker.grid', words: 'Open Phrase maker', about: 'Click to write a tune' },
+  { name: 'app.newProject', words: 'New project', about: '' },
 ];
 const PROGRAM = 'async function stack1(mouse) {\n  await mouse.forward(100);\n}';
 const FENCED = `\`\`\`js\n${PROGRAM}\n\`\`\``;
@@ -24,7 +23,7 @@ const BODY = {
   messages: [{ role: 'learner', text: 'Clear my space' }],
   appActions: ACTIONS,
 };
-const buildTool = makeBuildTool(loadBlockSpecs(), loadKnowledge());
+const buildTool = makeBuildTool(loadExamples());
 
 test('marks become actions the app does, and never show in the words', () => {
   expect(buildTool.toReply('I cleared your workspace.\n[[do: clear]]', BODY)).toEqual({
@@ -58,7 +57,9 @@ test('new stacks that repeat the project go back, and never go in', () => {
 });
 
 test('the prompt lists what the app can do', () => {
-  expect(buildTool.toRequest(BODY)?.system).toContain('tool.phrase-maker.grid: Open Phrase maker');
+  expect(buildTool.toRequest(BODY)?.messages[0]?.text).toContain(
+    'tool.phrase-maker.grid: Open Phrase maker. Click to write a tune',
+  );
 });
 
 test('a body with no list of actions, or one with a bad name, is refused', () => {
@@ -91,6 +92,7 @@ test('the 12-bar blues example goes whole, and small enough for a free backup wh
   const actions = Array.from({ length: 55 }, (_empty, index) => ({
     name: `tool.some-plugin.tool-${String(index)}`,
     words: 'Open some long tool name',
+    about: 'Does something for the song, in a line about this long',
   }));
   const ask = { ...BLUES_ASK, messages: BODY.messages, appActions: actions };
   const small = buildTool.toSmallRequest?.(ask);

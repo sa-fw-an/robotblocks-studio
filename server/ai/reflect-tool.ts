@@ -3,7 +3,6 @@ import type { Handler } from '../routes.ts';
 import type { AiConfig } from './ai-config.ts';
 import type { AiLimit, Asker } from './ai-limits.ts';
 import { askForText, BAD_REQUEST, limitReply, replyWithAnswer } from './ai-route.ts';
-import type { BlockSpecs } from './block-specs.ts';
 import type { ModelRequest } from './model-types.ts';
 import { readModelTurn } from './reflect-guard.ts';
 import { afterModel, beforeModel } from './reflect-policy.ts';
@@ -70,11 +69,11 @@ async function nextTurn(
 
 /** `POST /ai/reflect`: the next turn of a reflection talk, or with `isEnding` a short note of it. The
  * body and reply fields are listed in server/ai/README.md. */
-export function makeReflectRoute(config: AiConfig, limit: AiLimit, specs: BlockSpecs): Handler {
+export function makeReflectRoute(config: AiConfig, limit: AiLimit): Handler {
   return async ({ body, callerAddress, hungUp }) => {
     const problem = limit.checkLimit(callerAddress);
     if (problem !== undefined) return limitReply(problem);
-    const read = readReflectBody(specs, body);
+    const read = readReflectBody(body);
     if (read === undefined) return BAD_REQUEST;
     const asker = { hungUp, takeCall: limit.takeCall };
     return read.isEnding ? summary(config, read, asker) : nextTurn(config, read, asker);

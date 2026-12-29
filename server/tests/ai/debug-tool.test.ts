@@ -3,35 +3,21 @@ import { SAFE_RULES } from '../../ai/safe-rules.ts';
 import { makeDebugTool, splitProgram } from '../../ai/debug-tool.ts';
 import { CHANGE_MARK } from '../../ai/debug-rules.ts';
 import { learnLinksFor } from '../../ai/learn-links.ts';
-import { makeKnowledge } from '../../ai/knowledge.ts';
-import { projectWith, TEST_SPECS } from './test-blocks.ts';
+import { projectWith, TEST_PLUGINS } from './test-blocks.ts';
 
 const GUIDE = '## turtle\nawait mouse.forward(100); // steps';
 const CHAT = [{ role: 'learner', text: 'Make a square' }];
 const PROGRAM = 'async function stack1(mouse) {\n  await mouse.forward(100);\n}';
 const BODY = { guide: GUIDE, code: '', error: '', messages: CHAT };
-const KNOWLEDGE = makeKnowledge([
-  {
-    id: 'block:turtle.forward',
-    kind: 'block',
-    title: 'forward',
-    text: 'Moves the turtle forward.',
-  },
-  {
-    id: 'example:square.json',
-    kind: 'example',
-    title: 'Square',
-    text: 'Example project: a square.',
-  },
-]);
-const debugTool = makeDebugTool(TEST_SPECS, KNOWLEDGE);
+const debugTool = makeDebugTool([]);
 
-test('the system prompt holds the safe-rules rules, the code language and the guide the app sent', () => {
+test('the system prompt holds the safety rules and the code language, and the guide the app sent goes as data', () => {
   const request = debugTool.toRequest(BODY);
 
   expect(request?.system.startsWith(SAFE_RULES)).toBe(true);
   expect(request?.system).toContain('async function stack1(mouse)');
-  expect(request?.system).toContain(GUIDE);
+  expect(request?.system).not.toContain(GUIDE);
+  expect(request?.messages[0]?.text).toContain(GUIDE);
 });
 
 test('the open project and its error come first, then the chat, with the AI as the model', () => {
@@ -65,26 +51,20 @@ test('a chat that ends with the AI, has a message too long, or misses a field is
   expect(debugTool.toRequest({ ...BODY, project: 'not a project' })).toBeUndefined();
 });
 
-test("the project file's problems go with the project, and the cards of its blocks in the system prompt", () => {
+test("the project file's problems go with the project", () => {
   const project = projectWith(['f'], { f: { name: 'turtle.forward', slots: { steps: 100 } } });
 
-  const request = debugTool.toRequest({ ...BODY, project });
+  const request = debugTool.toRequest({ ...BODY, project, plugins: TEST_PLUGINS });
 
   expect(request?.messages[0]?.text).toContain(
     '- There is no start block, so nothing plays when you press Play.',
   );
-  expect(request?.system).toContain('[1] forward (block)\nMoves the turtle forward.');
 });
 
-test("the learner's question finds documents, and offers checked places to learn more", () => {
-  const system =
-    debugTool.toRequest({
-      ...BODY,
-      messages: [{ role: 'learner', text: 'make a drum rhythm square' }],
-    })?.system ?? '';
+test("the learner's question offers checked places to learn more", () => {
+  const messages = [{ role: 'learner', text: 'make a drum rhythm square' }];
 
-  expect(system).toContain('Square (example)');
-  expect(system).toContain('PLACES TO LEARN MORE');
+  expect(debugTool.toRequest({ ...BODY, messages })?.system).toContain('PLACES TO LEARN MORE');
 });
 
 test('another project to borrow from goes with the open one', () => {

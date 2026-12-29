@@ -132,12 +132,6 @@ The tests named `plugin-…` in `apps/studio/tests/` check every plugin, yours t
 
 Then add a test that runs your block in the real app. See [testing.md](testing.md#run-a-block-in-the-real-app).
 
-The server's AI tools know every block from two saved files. Write them again after you add or change a block, or a test in `server/tests/` fails:
-
-```sh
-pnpm --filter @rbs/server knowledge
-```
-
 If a test can't see files you just added, clear the test cache once:
 
 ```sh
