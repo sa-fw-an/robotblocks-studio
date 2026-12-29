@@ -88,9 +88,9 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - **What it does** (`ask-builder.ts`, to `/ai/build`): it sends what the Helper sends, and may name one of
   the app's own actions (open each tool, save each file type, a new project). The answer
   says what to do, and the app does it at once: undo, stop, clear, new blocks, a title, an action, play.
-- **Trying first** (`try-program.ts`): a program is read, then run unseen for up to 60 seconds of its
-  time. A problem goes back to the AI, up to 3 tries, while the chat says it is fixing. One that can't
-  be read never goes in; blocks changed meanwhile are left alone.
+- **Trying first** (`try-program.ts`): a program is read, its names are checked (`lost-names.ts`: an action, turtle or
+  instrument nobody made, also in a stack that waits for a click), then it runs unseen for up to 60 seconds of its time.
+  A problem goes back to the AI, up to 3 tries. One that can't be read never goes in; blocks changed meanwhile are left alone.
 - **Doing it** (`builder-steps.ts`): `carryOut` does each thing and gives a line for it, shown with a
   tick, or with why not. It can't press things in an open tool or change settings. Clearing and new blocks are one edit step each, so one undo takes one back.
 - **From another mode:** an answer with `needsBuilder` shows **Let the Builder do it**

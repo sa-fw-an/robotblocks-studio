@@ -8,8 +8,16 @@ import memory from './memory';
 export type Member = { stack: BlockId; name: string };
 
 // The turtle name used when none is given.
+const DEFAULT_NAME = 'Yertle';
+
+/** The name of a turtle that must be there: the one its start block has. */
 export const THREAD_NAME_SLOTS = {
-  name: { type: 'text', default: 'Yertle' },
+  name: { type: 'text', default: DEFAULT_NAME, options: { kind: 'logic.start' } },
+} satisfies SlotDefinitions;
+
+/** A turtle's name that no start block may have yet. */
+export const NEW_THREAD_NAME_SLOTS = {
+  name: { type: 'text', default: DEFAULT_NAME },
 } satisfies SlotDefinitions;
 
 /** Names each start stack, in stack order: its new name from `set-name`, else its start block's.
