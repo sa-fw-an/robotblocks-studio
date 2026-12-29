@@ -30,7 +30,7 @@ export type TalkSetting = { mentor: Mentor; previousNextStep: string };
 /** The mentor's reply: a message, why there is none, or the end of the talk with the learner's next step. */
 type MentorReply = ChatReply<ReflectMessage> | { end: { nextStep: string } };
 
-// The server reads the whole talk, up to 24 messages, since it counts the turns.
+// The server reads the whole talk, up to 24 messages, since it counts the turns, and up to 20000 characters.
 const CHAT_CAP: ChatCap = { mostMessages: 24, mostCharacters: 20_000 };
 
 // The talk to sum up ends with an answer: the mentor's last question, not answered yet, is left out.

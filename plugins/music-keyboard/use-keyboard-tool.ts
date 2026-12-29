@@ -6,7 +6,7 @@ import type { ToolsService } from '../tools/services';
 import { usePlayback } from './keyboard-actions';
 import type { Recording } from './keyboard-actions';
 import { FIRST_OCTAVE, showPianoKeys, withAddedPianoKeys } from './key-layout';
-import { DEFAULT_INSTRUMENT } from './key-sounds';
+import { DEFAULT_INSTRUMENT, listDrums } from './key-sounds';
 import { readInstrument, readKeys, readTempo } from './read-setup';
 import { restoreInstrument, restoreTempo } from './saved-notes';
 import { keyId } from './tool-keys';
@@ -18,6 +18,13 @@ import { useMidi } from './use-midi';
 
 /** What the tool block's mouth sets up: the keys, and the instrument and tempo they play at, if it names them. */
 type Setup = { keys: ToolKey[]; instrument: string | undefined; tempo: number | undefined };
+
+// Drums are an optional need: with the plugin off there is no drum to hear or write, so its keys are left out.
+// Asked at each draw, as the plugin can be switched while the tool is open.
+function withoutMissingDrums(api: PluginApi, keys: readonly ToolKey[]): ToolKey[] {
+  const hasDrums = listDrums(api).length > 0;
+  return keys.filter((key) => hasDrums || key.kind !== 'drum');
+}
 
 // The pitch, hertz and drum blocks in the tool block's mouth pick the keys, a set-instrument their sound and a set-tempo their tempo.
 function useSetup(api: PluginApi, toolWindow: ToolProps['toolWindow']): Setup {
@@ -79,7 +86,9 @@ export function useKeyboardTool(api: PluginApi, toolWindow: ToolProps['toolWindo
   const [isAddingKey, setIsAddingKey] = useState(false);
   const notes = useKeyboardNotes(api, toolWindow, sound);
   const { recorder, replace } = notes;
-  const pianoKeys = withAddedPianoKeys(showPianoKeys(setup.keys, octave), notes.addedKeys);
+  const setupKeys = withoutMissingDrums(api, setup.keys);
+  const addedKeys = withoutMissingDrums(api, notes.addedKeys);
+  const pianoKeys = withAddedPianoKeys(showPianoKeys(setupKeys, octave), addedKeys);
   const written = sound.picked ?? setup.instrument;
   const recording: Recording = { notes: notes.notes, bpm, instrument: written };
   return {
@@ -92,7 +101,7 @@ export function useKeyboardTool(api: PluginApi, toolWindow: ToolProps['toolWindo
     },
     heldKeys: recorder.heldKeys,
     hands: { ...recorder, tapKey: makeTapKey(recorder, bpm) },
-    extraKeys: listExtraKeys(setup.keys, notes.addedKeys),
+    extraKeys: listExtraKeys(setupKeys, addedKeys),
     playback: usePlayback(api, recording),
     metronome: useMetronome(api, bpm),
     midi: useMidi(recorder),

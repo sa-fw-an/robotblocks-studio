@@ -1,13 +1,26 @@
 import { useState } from 'react';
+import { cutText } from '../chat-history';
 import type { SentMessage } from '../chat-history';
 import { useAsk } from './use-ask';
 import type { AskChat, OpenAsk } from './use-ask';
+
+/** The most the box holds: the server takes a learner's message of up to 2000 characters. */
+export const MOST_DRAFT_CHARACTERS = 2_000;
+
+// The box itself stops only what is typed, not words a button puts in it, so those are cut here.
+function useDraft() {
+  const [draft, setDraft] = useState('');
+  const setCutDraft = (text: string) => {
+    setDraft(cutText(text, MOST_DRAFT_CHARACTERS));
+  };
+  return [draft, setCutDraft] as const;
+}
 
 /** A chat with the AI, kept only in the open window. A message with no answer, stopped or failed, stays
  * under the chat to try again or edit; the next message sent takes its place. */
 export function useChat<Message extends SentMessage>() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useDraft();
   const { open, state, start, stop, drop } = useAsk<Message>();
   const unanswered = open?.message;
 

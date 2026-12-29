@@ -1,6 +1,7 @@
 import type { JsonValue, Reply } from '../json.ts';
 import type { Handler } from '../routes.ts';
 import type { AiConfig } from './ai-config.ts';
+import { makeAsker } from './ai-limits.ts';
 import type { AiLimit, Asker } from './ai-limits.ts';
 import { askForText, BAD_REQUEST, limitReply, replyWithAnswer } from './ai-route.ts';
 import type { BlockSpecs } from './block-specs.ts';
@@ -76,7 +77,7 @@ export function makeReflectRoute(config: AiConfig, limit: AiLimit, specs: BlockS
     if (problem !== undefined) return limitReply(problem);
     const read = readReflectBody(specs, body);
     if (read === undefined) return BAD_REQUEST;
-    const asker = { hungUp, takeCall: limit.takeCall };
+    const asker = makeAsker(hungUp, limit);
     return read.isEnding ? summary(config, read, asker) : nextTurn(config, read, asker);
   };
 }
