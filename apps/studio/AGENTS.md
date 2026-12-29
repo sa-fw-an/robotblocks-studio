@@ -18,6 +18,7 @@ These add to the rules in the root [AGENTS.md](../../AGENTS.md). How-to pages: [
 | `examples/` | the example projects, as plain project JSON, listed in `examples/examples.json` with their group |
 | `examples/pictures/` | the picture on each example's card, drawn by `pnpm --filter @rbs/studio example-pictures`. Run it again with the file's name when you add or change an example, and `pnpm --filter @rbs/server knowledge` too, or a test fails |
 | `example-pictures/` | the script that draws them: it runs each example in a browser |
+| `ask-check/` | a command that asks the AI 100 real things and scores what happened, run by hand: see [its README](ask-check/README.md) |
 | `sw/` | the offline service worker |
 | `tests/` | whole-app tests: real plugins, real engine, no screen |
 | `e2e/` | Playwright tests in a real browser |
