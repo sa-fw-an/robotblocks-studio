@@ -1,7 +1,8 @@
-import { fitsSlotValue, isList } from '@rbs/plugin-api';
+import { fitsSlotValue, isList, isPlainObject } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
+  PlainValue,
   Project,
   ProjectBlock,
   ProjectSlotValue,
@@ -13,10 +14,21 @@ import { makeDefinitionFinder } from './placeholders';
 import type { DefinitionFinder } from './placeholders';
 import type { ProgramSetup } from './program-setup';
 
+// JSON reads a number too big to hold, like 1e999, as Infinity: nothing can use it, and it can't be saved again.
+const isEndless = (value: unknown): boolean => value === Infinity || value === -Infinity;
+
+function hasEndlessNumber(value: PlainValue): boolean {
+  return isEndless(value) || (isPlainObject(value) && Object.values(value).some(isEndless));
+}
+
+function fitsOneValue(slot: SlotDefinition, value: PlainValue, canBeEmpty: boolean): boolean {
+  return !hasEndlessNumber(value) && fitsSlotValue(slot, value, canBeEmpty);
+}
+
 function fitsSlot(slot: SlotDefinition, value: ProjectSlotValue, canBeEmpty: boolean): boolean {
   // Some slot types take anything, but only a growing slot holds a list.
-  if (slot.many === undefined) return !isList(value) && fitsSlotValue(slot, value, canBeEmpty);
-  return isList(value) && value.every((item) => fitsSlotValue(slot, item, canBeEmpty));
+  if (slot.many === undefined) return !isList(value) && fitsOneValue(slot, value, canBeEmpty);
+  return isList(value) && value.every((item) => fitsOneValue(slot, item, canBeEmpty));
 }
 
 // An empty slot, saved as null, is one a plugged block left. A plain value block's slot never takes one.
