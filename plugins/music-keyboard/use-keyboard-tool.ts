@@ -6,7 +6,7 @@ import type { ToolsService } from '../tools/services';
 import { usePlayback } from './keyboard-actions';
 import type { Recording } from './keyboard-actions';
 import { FIRST_OCTAVE, showPianoKeys, withAddedPianoKeys } from './key-layout';
-import { DEFAULT_INSTRUMENT } from './key-sounds';
+import { DEFAULT_INSTRUMENT, listDrums } from './key-sounds';
 import { readInstrument, readKeys, readTempo } from './read-setup';
 import { restoreInstrument, restoreTempo } from './saved-notes';
 import { keyId } from './tool-keys';
@@ -19,6 +19,12 @@ import { useMidi } from './use-midi';
 /** What the tool block's mouth sets up: the keys, and the instrument and tempo they play at, if it names them. */
 type Setup = { keys: ToolKey[]; instrument: string | undefined; tempo: number | undefined };
 
+// Drums are an optional need: with the plugin off there is no drum to hear or write, so its keys are left out.
+function withoutMissingDrums(api: PluginApi, keys: readonly ToolKey[]): ToolKey[] {
+  const hasDrums = listDrums(api).length > 0;
+  return keys.filter((key) => hasDrums || key.kind !== 'drum');
+}
+
 // The pitch, hertz and drum blocks in the tool block's mouth pick the keys, a set-instrument their sound and a set-tempo their tempo.
 function useSetup(api: PluginApi, toolWindow: ToolProps['toolWindow']): Setup {
   const [setup] = useState(() => {
@@ -26,7 +32,7 @@ function useSetup(api: PluginApi, toolWindow: ToolProps['toolWindow']): Setup {
     const pitches = api.services.get<MusicPitchesService>('music.pitches');
     const found = tools.listSetup(api.program.read(), toolWindow.openedFrom);
     return {
-      keys: readKeys(found, pitches),
+      keys: withoutMissingDrums(api, readKeys(found, pitches)),
       instrument: readInstrument(found),
       tempo: readTempo(found),
     };
@@ -92,7 +98,7 @@ export function useKeyboardTool(api: PluginApi, toolWindow: ToolProps['toolWindo
     },
     heldKeys: recorder.heldKeys,
     hands: { ...recorder, tapKey: makeTapKey(recorder, bpm) },
-    extraKeys: listExtraKeys(setup.keys, notes.addedKeys),
+    extraKeys: listExtraKeys(setup.keys, withoutMissingDrums(api, notes.addedKeys)),
     playback: usePlayback(api, recording),
     metronome: useMetronome(api, bpm),
     midi: useMidi(recorder),

@@ -4,7 +4,13 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { FoundBlock } from '../../tools/services';
-import { changingKey, G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
+import {
+  changingKey,
+  F_MAJOR_KEY,
+  G_MAJOR_KEY,
+  movableDoSemitones,
+  PITCHES,
+} from './pitches-stand-in';
 import { pressAQuarterNote, recordedNotes } from './press-keys';
 import { showKeyboard } from './show-keyboard';
 
@@ -146,4 +152,18 @@ test('hertz and drum blocks in its mouth add keys that play their sound', async 
   expect(screen.queryByRole('group', { name: 'Piano keys' })).toBeNull();
   expect(record.held[0]?.hz).toBe(440);
   expect(record.hits[0]?.instrument).toBe('drums.snare');
+});
+
+test('with the drums plugin off, drum keys are left out, and a mouth of only drums shows the piano keys', async () => {
+  const drum: FoundBlock = {
+    id: 'd1',
+    block: { name: 'drums.play-drum', slots: { drum: 'snare' } },
+  };
+  const kept = { notes: [], keys: [{ kind: 'drum', drum: 'kick' }], bpm: 90 };
+
+  await showKeyboard([drum], 90, F_MAJOR_KEY, kept, []);
+
+  expect(pianoKeyNames()).toHaveLength(24);
+  expect(screen.queryByRole('button', { name: 'snare' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'kick' })).toBeNull();
 });
