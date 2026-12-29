@@ -105,7 +105,7 @@ one it shows equal temperament from C4.
 - `music`: the blocks it reads and writes, the `music.tuning` service for its temperaments and
   their base pitch's hertz, and `music.key` to spell and name pitches.
 - `sound`: plays the steps.
-- `logic` (optional): the text block that names a named temperament. With it off, that block is grey and offers to turn it on.
+- `logic` (optional): the text block that names a named temperament. With it off, that block is grey, and offers to turn it on when it runs.
 
 ## Services it gives
 
