@@ -10,7 +10,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test('a program too long for the server is left out of the chat, so the next message still goes', async () => {
+test('a program too long for the server is left out of the chat, so the model never takes half of it for a whole one', async () => {
   const base = makeBaseStandIns();
   base.program = { ...base.program, read: () => MELODY };
   const kernel = await startAi({ base });

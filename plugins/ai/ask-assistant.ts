@@ -30,7 +30,7 @@ export type AssistantMessage = {
 // The server takes 12 messages; an AI message with a whole program can be long.
 const CHAT_CAP: ChatCap = { mostMessages: 10, mostCharacters: 24_000 };
 
-// The server refuses the whole chat when one AI message, with its program, is longer than this.
+// The server cuts a longer AI message, and the model would take half a program for a whole one.
 const MOST_MESSAGE_CHARACTERS = 12_000;
 
 // The server takes no longer code; past this it reads the project's outline from its file.
