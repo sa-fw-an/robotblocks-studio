@@ -1,5 +1,6 @@
 import { isPlainObject, makeIdMaker, pluggedBlockId } from '@rbs/plugin-api';
 import type {
+  BlockDefinition,
   BlockId,
   PlainValue,
   PluginApi,
@@ -14,6 +15,9 @@ import type { ChainLink } from './mouth-chain';
 /** What each block plugged into a timbre gave when it was worked out, by the plugged block's id. */
 export type PluggedValues = ReadonlyMap<BlockId, PlainValue>;
 
+/** Every block's definition, by its full name: where a slot's default comes from. */
+export type Definitions = ReadonlyMap<string, Readonly<BlockDefinition>>;
+
 /** No values yet, so every plugged slot reads as its default. */
 export const NO_PLUGGED_VALUES: PluggedValues = new Map();
 
@@ -25,8 +29,13 @@ type PluggedSlot = { plugged: BlockId; slot: SlotDefinition };
 // Working out a value takes a moment; one that waits forever must not hold up the instrument.
 const LONGEST_SECONDS = 1;
 
+/** The definition of every block that is on, music's effect blocks too. */
+export function readDefinitions(api: PluginApi): Definitions {
+  return new Map(api.blocks.list().map(({ name, definition }) => [name, definition]));
+}
+
 function listPluggedSlots(api: PluginApi, project: Project): PluggedSlot[] {
-  const definitions = new Map(api.blocks.list().map((each) => [each.name, each.definition]));
+  const definitions = readDefinitions(api);
   const blocks = findStackTops(project, 'timbre.timbre').flatMap((top) =>
     listMouth(project, top).map((link) => link.block),
   );
@@ -99,15 +108,22 @@ export async function workOutPlugged(api: PluginApi): Promise<PluggedValues> {
   return new Map(render.messages.flatMap((message) => readPrinted(message, printing)));
 }
 
-/** The link with its plugged slots holding what they gave. One that gave nothing is left out, so it reads as its default. */
-export function fillPlugged(link: ChainLink, values: PluggedValues): FilledLink {
-  const slots: ProjectBlock['slots'] = {};
+/** The link with its plugged slots holding what they gave. A slot with no value, like one whose plugged block gave nothing, holds its block's own default. */
+export function fillPlugged(
+  link: ChainLink,
+  values: PluggedValues,
+  definitions: Definitions,
+): FilledLink {
+  const slotDefinitions = Object.entries(definitions.get(link.block.name)?.slots ?? {});
+  const slots: ProjectBlock['slots'] = Object.fromEntries(
+    slotDefinitions.map(([name, slot]) => [name, slot.default]),
+  );
   const pluggedSlots: string[] = [];
   for (const [name, saved] of Object.entries(link.block.slots ?? {})) {
     const plugged = pluggedBlockId(saved);
     if (plugged !== undefined) pluggedSlots.push(name);
     const value = plugged === undefined ? saved : values.get(plugged);
-    if (value !== undefined) slots[name] = value;
+    if (value !== undefined && value !== null) slots[name] = value;
   }
   return { ...link, block: { ...link.block, slots }, pluggedSlots };
 }

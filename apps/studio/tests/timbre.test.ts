@@ -152,3 +152,27 @@ test('a plugged value is kept to the slot’s limits, and one that fails leaves 
     });
   });
 });
+
+test('an empty effect slot, or one whose plugged block gives nothing, sounds as the block’s own default', async () => {
+  const project = JSON.parse(readTestFile('projects/timbre-bell.json')) as {
+    blocks: Record<string, unknown>;
+  }; // The test's own file.
+  Object.assign(project.blocks, {
+    t2: { name: 'music.chorus', slots: { rate: null, delay: 5, depth: 70 }, next: 't3' },
+    t3: { name: 'music.phaser', slots: { rate: 1, octaves: 3, base: { block: 'v1' } } },
+    v1: { name: 'logic.get', slots: { name: 'unknown' } },
+  });
+
+  const { registered } = await startWithBell(JSON.stringify(project));
+
+  await vi.waitFor(() => {
+    expect(registered.get('timbre.bell')).toMatchObject({
+      design: {
+        effects: [
+          { kind: 'chorus', rateHz: 1.5, delayMs: 5, depth: 70 },
+          { kind: 'phaser', rateHz: 1, octaves: 3, baseHz: 392 },
+        ],
+      },
+    });
+  });
+});
