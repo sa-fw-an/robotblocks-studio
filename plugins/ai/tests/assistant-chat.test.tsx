@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { sentBody, serverAnswers, serverAnswersInTurn } from './fake-server';
-import { showAsk } from './show-tool';
+import { OFF_PLUGIN, showAsk } from './show-tool';
 import { PLUGINS } from './stand-ins';
 import { MELODY } from './test-project';
 
@@ -43,6 +43,7 @@ test('with the ai feature off, the Helper says why and Send is off', async () =>
 });
 
 test('Enter sends the guide, all about the blocks, the project as code and the chat, and the answer shows as text', async () => {
+  document.documentElement.lang = 'es';
   const fetchFake = serverAnswersInTurn([{ answer: 'Look at the **repeat** block.' }]);
   await showHelper();
 
@@ -52,6 +53,8 @@ test('Enter sends the guide, all about the blocks, the project as code and the c
   expect(sentBody(fetchFake)).toEqual({
     guide: 'THE GUIDE',
     plugins: PLUGINS,
+    offPlugins: [OFF_PLUGIN],
+    language: 'es',
     appActions: [{ name: 'tool.phrase-maker.grid', words: 'Open Phrase maker' }],
     code: 'THE PROJECT AS CODE',
     error: '',
@@ -75,7 +78,7 @@ test("a program the app can't read goes back once with its problem, and the fixe
     messages: [
       { role: 'learner', text: 'Make a square' },
       { role: 'ai', text: `A square.\n\n\`\`\`js\n${BROKEN}\n\`\`\`` },
-      { role: 'learner', text: expect.stringContaining('Line 2: no fly.') as unknown },
+      { role: 'learner', isFix: true, text: expect.stringContaining('Line 2: no fly.') as unknown },
     ],
   });
   expect(chatLines()).toHaveLength(2);

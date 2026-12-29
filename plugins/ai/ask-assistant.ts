@@ -23,6 +23,8 @@ export type AssistantMessage = {
   needsBuilder?: boolean;
   // Checked places to learn more, shown under the words.
   links?: LearnLink[];
+  // Written by the app, not the learner: what was wrong with the AI's program.
+  isFix?: boolean;
   // The program is in the project now, so it goes to the model as the project, not again here.
   isPut?: boolean;
 };
@@ -51,13 +53,14 @@ export function usableActions(api: PluginApi): AppAction[] {
   return api.actions.list().filter(({ name }) => !name.endsWith('.ai.ask'));
 }
 
-/** What the server needs to work on the project: every block and what the app can do, the project as code
- * and as its file, its last error, and the chat. */
+/** What the server needs to work on the project: every block, what the app can do, the plugins that are off, the
+ * project as code and as its file, its last error, and the chat. */
 export function chatBody(api: PluginApi, messages: readonly AssistantMessage[]): PlainObject {
   const code = api.services.get<CodeService>('code');
   const sent = newestMessages(messages, 'learner', CHAT_CAP).map((message) => ({
     role: message.role,
     text: sentText(message),
+    ...(message.isFix === true ? { isFix: true } : {}),
   }));
   const error = failureText(api.program.read(), findLastFailure());
   const project = api.program.read();
@@ -67,7 +70,10 @@ export function chatBody(api: PluginApi, messages: readonly AssistantMessage[]):
     // The short list of the blocks: all that a server from before `plugins` reads.
     guide: code.guide(),
     plugins: code.listPlugins(),
+    offPlugins: api.actions.listOffPlugins(),
     appActions: usableActions(api),
+    // For an answer to a message too short to tell its language from.
+    language: document.documentElement.lang,
     code: sentCode,
     error,
     project,
@@ -119,7 +125,8 @@ async function askOnce(
 export function fixRequest(problem: string): AssistantMessage {
   return {
     role: 'learner',
-    text: `The app can't use that code: ${problem} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`,
+    isFix: true,
+    text: `The app can't use that code: ${problem} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so say what the program makes for their wish and never mention a mistake or a fix.`,
   };
 }
 

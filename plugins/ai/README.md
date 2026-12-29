@@ -65,7 +65,7 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 ## The Helper
 
 - **What it sends** (`ask-assistant.ts`, to `/ai/debug`): every block that is on, with its
-  words and how it is written (`listPlugins`), what the app can do (`api.actions.list()`), the open project written as code, the project file itself, the last
+  words and how it is written (`listPlugins`), what the app can do (`api.actions.list()`), the plugins that are off, the app's language, the open project written as code, the project file itself, the last
   error, and the chat. The AI's earlier programs go back inside its messages.
 - **The error** (`run-failures.ts`, `debug-question.ts`): the project's last block that failed since Play, sent
   like `music.note failed with emptySlot`.
