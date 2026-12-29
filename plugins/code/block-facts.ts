@@ -27,10 +27,10 @@ function paletteTitle(api: PluginApi, plugin: string, palette: string): string {
   return api.text.findOf(owner ?? plugin, `palettes.${name ?? palette}`) ?? palette;
 }
 
-// How the block it goes inside is written; '' when it goes anywhere, or in a plain JavaScript form.
-function holderMethod(shapes: CodeShapes, definition: BlockDefinition): string {
-  const holder = shapes.byName.get(definition.belongsInside?.[0] ?? '');
-  return holder !== undefined && 'method' in holder ? holder.method : '';
+// How the blocks it goes inside are written, like `playNote, defineMode`; '' when it goes anywhere.
+function holderMethods(shapes: CodeShapes, definition: BlockDefinition): string {
+  const holders = (definition.belongsInside ?? []).flatMap((name) => shapes.byName.get(name) ?? []);
+  return holders.flatMap((shape) => ('method' in shape ? [shape.method] : [])).join(', ');
 }
 
 /** How the blocks are written, and which ones never are. */
@@ -58,7 +58,7 @@ function blockFacts(
     mouths: named('mouths', mouthsOf(definition)),
     help: find('help') ?? '',
     searchWords: find('searchWords') ?? '',
-    inside: holderMethod(shapes, definition),
+    inside: holderMethods(shapes, definition),
     code: shape === undefined || toolOnly.has(fullName) ? '' : writeForGuide(shape),
   };
 }
