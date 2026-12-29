@@ -260,7 +260,7 @@
       "beat-value": "beat value"
     },
     "help": "Sets how fast this turtle plays, from its next note on.",
-    "searchWords": "speed, bpm, fast, slow"
+    "searchWords": "speed, bpm, fast, slow, faster, slower, quick, quicker"
   },
   "master-tempo": {
     "label": "master tempo",
@@ -269,7 +269,7 @@
       "beat-value": "beat value"
     },
     "help": "Sets how fast every turtle plays, unless it has set its own tempo.",
-    "searchWords": "speed, bpm, fast, slow"
+    "searchWords": "speed, bpm, fast, slow, faster, slower, quick, quicker"
   },
   "set-meter": {
     "label": "set meter",

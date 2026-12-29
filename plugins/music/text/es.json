@@ -260,7 +260,7 @@
       "beat-value": "figura del pulso"
     },
     "help": "Elige qué tan rápido toca esta tortuga, desde su próxima nota.",
-    "searchWords": "velocidad, bpm, rápido, lento"
+    "searchWords": "velocidad, bpm, rápido, lento, despacio"
   },
   "master-tempo": {
     "label": "tempo general",
@@ -269,7 +269,7 @@
       "beat-value": "figura del pulso"
     },
     "help": "Elige qué tan rápido tocan todas las tortugas, salvo las que pusieron su propio tempo.",
-    "searchWords": "velocidad, bpm, rápido, lento"
+    "searchWords": "velocidad, bpm, rápido, lento, despacio"
   },
   "set-meter": {
     "label": "poner compás",

@@ -34,7 +34,7 @@
     "label": "repetir",
     "slots": { "times": "veces" },
     "help": "Ejecuta los bloques de adentro una y otra vez, tantas veces como digas.",
-    "searchWords": "bucle, ciclo, veces, otra vez"
+    "searchWords": "bucle, ciclo, veces, otra vez, repite, repito"
   },
   "forever": {
     "label": "siempre",
