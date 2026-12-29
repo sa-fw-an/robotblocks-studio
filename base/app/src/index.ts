@@ -27,6 +27,7 @@ export { Welcome } from './plugins-screen/Welcome';
 export { Intro } from './start/Intro';
 export { INTRO_SEEN_KEY, isIntroSeen } from './start/intro-seen';
 export { THEMES } from './themes/theme-list';
+export { listAppActions } from './window/app-actions';
 export { AppWindow } from './window/AppWindow';
 export { drawEditorBlocks } from './export/blocks-picture';
 export { exportProject } from './export/export-project';

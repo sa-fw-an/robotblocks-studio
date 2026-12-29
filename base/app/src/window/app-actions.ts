@@ -1,12 +1,21 @@
 import { pluginOfName } from '@rbs/plugin-api';
-import type { ActionsApi, PieceButtonState, PieceSpace, PluginApi } from '@rbs/plugin-api';
+import type {
+  ActionsApi,
+  AppAction,
+  PieceButtonState,
+  PieceSpace,
+  PluginApi,
+} from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
 import { exportFromKey } from './export-from-key';
 import { fillWords } from './language-files';
 import { listPieces } from './piece-order';
 
-/** One action, and what does it: true once done, false when its button can't be pressed now. */
-type Action = { name: string; words: string; act: () => Promise<boolean> | boolean };
+/** One action, and what does it in the window: true once done, false when its button can't be pressed now. */
+type Action = AppAction & { act: (props: AppWindowProps) => Promise<boolean> | boolean };
+
+// The list needs no window, so it can be read with no screen.
+type ListParts = Pick<AppWindowProps, 'kernel' | 'findText' | 'hiddenPlugins'>;
 
 type WatchButton = (api: PluginApi, show: (state: PieceButtonState) => void) => () => void;
 
@@ -24,23 +33,22 @@ function isReady(api: PluginApi, watch: WatchButton | undefined): boolean {
   return canPress;
 }
 
-function listTools({ kernel, findText, toolStore }: AppWindowProps): Action[] {
+function listTools({ kernel, findText }: ListParts): Action[] {
   return [...kernel.registry.tools].map(([tool, { title }]) => ({
     name: `tool.${tool}`,
     words: fillWords(findText('window.actions.open'), { name: findText(title) }),
-    act: () => {
+    act: ({ toolStore }) => {
       toolStore.open(tool);
       return true;
     },
   }));
 }
 
-function listExporters(props: AppWindowProps): Action[] {
-  const { kernel, findText } = props;
+function listExporters({ kernel, findText }: ListParts): Action[] {
   return [...kernel.registry.exporters].map(([exporter, { label }]) => ({
     name: `save.${exporter}`,
     words: fillWords(findText('window.actions.save'), { name: findText(label) }),
-    act: () => {
+    act: (props) => {
       exportFromKey(props, exporter);
       return true;
     },
@@ -54,12 +62,12 @@ type Pressable = {
   watch: WatchButton | undefined;
 };
 
-function pressAction(props: AppWindowProps, name: string, item: Pressable): Action {
-  const api = props.kernel.apiFor(pluginOfName(name));
+function pressAction({ findText }: ListParts, name: string, item: Pressable): Action {
   return {
     name: `press.${name}`,
-    words: props.findText(item.label),
-    act: () => {
+    words: findText(item.label),
+    act: ({ kernel }) => {
+      const api = kernel.apiFor(pluginOfName(name));
       if (!isReady(api, item.watch)) return false;
       item.act?.(api);
       return true;
@@ -67,15 +75,15 @@ function pressAction(props: AppWindowProps, name: string, item: Pressable): Acti
   };
 }
 
-function listPresses(props: AppWindowProps): Action[] {
-  const { registry } = props.kernel;
+function listPresses(parts: ListParts): Action[] {
+  const { registry } = parts.kernel;
   const pieces = BUTTON_SPACES.flatMap((space) => listPieces(registry, space))
     .filter(({ piece }) => piece.act !== undefined)
     .map(({ fullName, piece }) =>
-      pressAction(props, fullName, { ...piece, watch: piece.watchButton }),
+      pressAction(parts, fullName, { ...piece, watch: piece.watchButton }),
     );
   const items = [...registry.projectMenuItems].map(([fullName, item]) =>
-    pressAction(props, fullName, {
+    pressAction(parts, fullName, {
       label: item.label,
       act: (api) => {
         item.act(api);
@@ -86,12 +94,12 @@ function listPresses(props: AppWindowProps): Action[] {
   return [...pieces, ...items];
 }
 
-function listOwnActions({ findText, project, projectStorage, toolStore }: AppWindowProps) {
-  const own: Action[] = [
+function listOwnActions({ findText }: ListParts): Action[] {
+  return [
     {
       name: 'app.newProject',
       words: findText('window.start.newProject'),
-      act: async () => {
+      act: async ({ projectStorage }) => {
         await projectStorage.newProject();
         return true;
       },
@@ -99,7 +107,7 @@ function listOwnActions({ findText, project, projectStorage, toolStore }: AppWin
     {
       name: 'app.redo',
       words: findText('window.redo'),
-      act: () => {
+      act: ({ project }) => {
         const canRedo = project.canRedo();
         project.redo();
         return canRedo;
@@ -110,30 +118,34 @@ function listOwnActions({ findText, project, projectStorage, toolStore }: AppWin
       words: fillWords(findText('window.actions.open'), {
         name: findText('window.settings.title'),
       }),
-      act: () => {
+      act: ({ toolStore }) => {
         toolStore.openSettings();
         return true;
       },
     },
   ];
-  return own;
 }
 
-function listActions(props: AppWindowProps): Action[] {
-  const fromPlugins = [...listTools(props), ...listPresses(props), ...listExporters(props)];
+function listActions(parts: ListParts): Action[] {
+  const fromPlugins = [...listTools(parts), ...listPresses(parts), ...listExporters(parts)];
   // Each name is its kind, then the plugin's own full name, like `tool.phrase-maker.grid`.
   const isShown = ({ name }: Action) =>
-    !props.hiddenPlugins.has(pluginOfName(name.slice(name.indexOf('.') + 1)));
-  return [...listOwnActions(props), ...fromPlugins.filter(isShown)];
+    !parts.hiddenPlugins.has(pluginOfName(name.slice(name.indexOf('.') + 1)));
+  return [...listOwnActions(parts), ...fromPlugins.filter(isShown)];
+}
+
+/** Every action's name and words, as `api.actions.list()` gives them. */
+export function listAppActions(parts: ListParts): AppAction[] {
+  return listActions(parts).map(({ name, words }) => ({ name, words }));
 }
 
 /** What the window's buttons, menus and tools do, for a plugin's `api.actions`. */
 export function makeAppActions(props: AppWindowProps): ActionsApi {
   return {
-    list: () => listActions(props).map(({ name, words }) => ({ name, words })),
+    list: () => listAppActions(props),
     run: async (name) => {
       const action = listActions(props).find((found) => found.name === name);
-      return action === undefined ? false : action.act();
+      return action === undefined ? false : action.act(props);
     },
     rename: (title) => props.projectStorage.renameProject(props.project.read().id, title),
     turnOnPlugins: props.pluginSwitches.turnOn,
