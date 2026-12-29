@@ -16,9 +16,21 @@ import {
 import { SAFE_RULES } from './safe-rules.ts';
 import { codeProblem } from './code-check.ts';
 import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
+import { CRAFT_RULES, SONG_EXAMPLE } from './craft-rules.ts';
 import type { DebugContext } from './debug-context.ts';
-import { debugReference, readDebugContext, shownProject } from './debug-context.ts';
-import { fitRequest, guideForUsedPlugins, SMALL_REQUEST, smallerParts } from './debug-fit.ts';
+import {
+  debugReference,
+  readDebugContext,
+  shownProject,
+  SMALL_REFERENCE,
+} from './debug-context.ts';
+import {
+  BIG_REQUEST,
+  fitRequest,
+  guideForUsedPlugins,
+  SMALL_REQUEST,
+  smallerParts,
+} from './debug-fit.ts';
 import type { HelperParts, Prompt, RequestSize } from './debug-fit.ts';
 import { CAN_DO, STYLE } from './debug-rules.ts';
 import { projectChat, splitProgram } from './debug-tool.ts';
@@ -27,8 +39,6 @@ import type { ModelRequest } from './model-types.ts';
 import { shortName } from './prompt-text.ts';
 import { withoutLinks } from './take-links.ts';
 
-// Room for a long project, all of it written again, and the list of every block, under the longest prompt sent.
-const BIG_REQUEST: RequestSize = { mostTokens: 20_000, leastAnswer: 4_000, mostAnswer: 8_000 };
 // Any mark, so one the model made up never shows.
 const MARK = /\[\[[^\]\n]*\]\]/g;
 const DO = /\[\[\s*do:\s*([^\]\n]*)\]\]/gi;
@@ -54,8 +64,9 @@ function systemPrompt(sent: HelperParts, showing: Showing, context: BuildContext
     showing.isWhole ? '' : PART_ONLY,
     context.isUntouched ? ONLY_FIRST_BLOCKS : '',
     listForPrompt(context.appActions),
-    showing.hasStyle ? `${CAN_DO}\n\n${STYLE}` : '',
+    showing.hasStyle ? `${CAN_DO}\n\n${STYLE}\n\n${CRAFT_RULES}` : '',
     CODE_RULES,
+    showing.hasStyle ? SONG_EXAMPLE : '',
     sent.guide === '' ? '' : `${GUIDE_INTRO}\n${sent.guide}`,
     sent.reference === '' ? '' : `REFERENCE about the app's blocks:\n${sent.reference}`,
     CODE_CHECK,
@@ -92,7 +103,7 @@ function buildRequest(
   });
   const all: HelperParts = {
     ...shownProject(context),
-    reference: debugReference(knowledge, context),
+    reference: debugReference(knowledge, context, SMALL_REFERENCE),
     guide: context.guide,
     borrowCode: '',
     chat: context.chat,

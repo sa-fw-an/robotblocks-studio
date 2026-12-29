@@ -41,3 +41,14 @@ test('a program of 40,000 empty lines is checked at once', () => {
 
   expect(performance.now() - start).toBeLessThan(500);
 });
+
+function verse(...values: string[]): string {
+  const notes = values.map((value) => `await mouse.playNote('${value}', async () => {});`);
+  return `async function stack1(mouse) {\n  await mouse.action('verse', async () => {\n${notes.join('\n')}\n  });\n}`;
+}
+
+test('an action with a beat too many goes back, and one of whole bars does not', () => {
+  expect(codeProblem(verse('1', '1', '1/4'))).toContain("the action 'verse' lasts 2.25 bars");
+  expect(codeProblem(verse('1', '3/8', '1/8', '1/2'))).toBeUndefined();
+  expect(codeProblem(`${verse('3/4', '3/4', '3/4')} mouse.setMeter(3, '1/4');`)).toBeUndefined();
+});

@@ -7,14 +7,17 @@ import { codeProblem } from './code-check.ts';
 import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
 import type { DebugContext } from './debug-context.ts';
 import {
+  BIG_REFERENCE,
   debugReference,
   latestAsk,
   readDebugContext,
   readLatestAsk,
   shownProject,
+  SMALL_REFERENCE,
 } from './debug-context.ts';
-import type { HelperParts } from './debug-fit.ts';
-import { fitRequest, smallerParts } from './debug-fit.ts';
+import type { HelperParts, RequestSize } from './debug-fit.ts';
+import { BIG_REQUEST, fitRequest, SMALL_REQUEST, smallerParts } from './debug-fit.ts';
+import { CRAFT_RULES, SONG_EXAMPLE } from './craft-rules.ts';
 import { BORROW_RULES, CAN_DO, CHANGE_MARK, DEBUG_RULES, STYLE } from './debug-rules.ts';
 import type { Knowledge } from './knowledge.ts';
 import { learnLinksFor, learnLinksRule } from './learn-links.ts';
@@ -24,11 +27,19 @@ import { takeLinks } from './take-links.ts';
 
 // The first fenced code block in the answer, like ```js … ```.
 const CODE_BLOCK = /```[a-z]*\n([\s\S]*?)```/i;
+// Models often leave out the empty list of inputs, and the app can't read the call without it.
+const BARE_DO_ACTION = /\.doAction\(('[^'\n]*')\)/g;
+
+// The marks a model counts bars with: the learner didn't ask for these comments.
+const BAR_MARK = /^[ \t]*\/\/ bar \d+[ \t]*\n/gim;
 
 /** The model's words split into the words to show and the program, when it wrote one. */
 export function splitProgram(text: string): { answer: string; code?: string } {
   const found = CODE_BLOCK.exec(text);
-  const code = found?.[1]?.trim();
+  const code = found?.[1]
+    ?.trim()
+    .replace(BARE_DO_ACTION, '.doAction($1, [])')
+    .replace(BAR_MARK, '');
   if (found === null || code === undefined || !code.includes('async function')) {
     return { answer: text };
   }
@@ -36,13 +47,16 @@ export function splitProgram(text: string): { answer: string; code?: string } {
   return { answer, code };
 }
 
-function systemPrompt(context: DebugContext, sent: HelperParts): string {
+// `hasCraft` adds how to make it good, with a whole song, which a small request has no room for.
+function systemPrompt(context: DebugContext, sent: HelperParts, hasCraft: boolean): string {
   const parts = [
     SAFE_RULES,
     DEBUG_RULES,
     CAN_DO,
     STYLE,
+    hasCraft ? CRAFT_RULES : '',
     CODE_RULES,
+    hasCraft ? SONG_EXAMPLE : '',
     sent.guide === '' ? '' : `${GUIDE_INTRO}\n${sent.guide}`,
     sent.reference === ''
       ? ''
@@ -93,21 +107,26 @@ export function projectChat(context: DebugContext, sent: HelperParts): ModelMess
   ];
 }
 
-// The whole request, or, when that is too big for the provider, a smaller one rather than none.
-function helperRequest(knowledge: Knowledge, context: DebugContext): ModelRequest {
+// The first request that fits the size, with less and less of the project in it, so there is always one.
+function helperRequest(
+  knowledge: Knowledge,
+  context: DebugContext,
+  size: RequestSize,
+): ModelRequest {
+  const isBig = size === BIG_REQUEST;
   const whole: HelperParts = {
     ...shownProject(context),
-    reference: debugReference(knowledge, context),
+    reference: debugReference(knowledge, context, isBig ? BIG_REFERENCE : SMALL_REFERENCE),
     guide: context.guide,
     borrowCode: context.borrowCode,
     chat: context.chat,
   };
   const promptOf = (sent: HelperParts) => ({
-    system: systemPrompt(context, sent),
+    system: systemPrompt(context, sent, isBig),
     messages: projectChat(context, sent),
   });
   const [first, ...smaller] = smallerParts(whole, context);
-  return fitRequest([promptOf(first), ...smaller.map(promptOf)]);
+  return fitRequest([promptOf(first), ...smaller.map(promptOf)], size);
 }
 
 // The words to show, without the change mark and with the links taken out; then the program, whether
@@ -132,12 +151,13 @@ function debugReply(text: string, ask: string): Reply {
 export function makeDebugTool(specs: BlockSpecs, knowledge: Knowledge): AiTool {
   const replyAnyway = (text: string, body: JsonValue | undefined) =>
     debugReply(text, readLatestAsk(body));
+  const makeRequest = (body: JsonValue | undefined, size: RequestSize) => {
+    const context = readDebugContext(specs, body);
+    return context === undefined ? undefined : helperRequest(knowledge, context, size);
+  };
   return {
-    toRequest(body) {
-      const context = readDebugContext(specs, body);
-      if (context === undefined) return undefined;
-      return helperRequest(knowledge, context);
-    },
+    toRequest: (body) => makeRequest(body, BIG_REQUEST),
+    toSmallRequest: (body) => makeRequest(body, SMALL_REQUEST),
     // A program with a common mistake goes back to the model once; still wrong, it goes to the app,
     // which reads it with its own reader and asks again itself.
     toReply(text, body) {

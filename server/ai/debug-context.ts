@@ -16,10 +16,12 @@ const MOST_CODE_CHARACTERS = 20_000;
 const MOST_ERROR_CHARACTERS = 1_000;
 // The app sends the newest turns only; an AI turn may hold a whole program.
 const CHAT_LIMITS: ChatLimits = { mostMessages: 12, mostLearnerChars: 2_000, mostAiChars: 12_000 };
-// Cards for the blocks the project uses, and documents for the question: enough to ground an answer,
-// few enough for a free tier's tokens a minute.
-const MOST_USED_BLOCK_CARDS = 5;
-const MOST_QUESTION_DOCUMENTS = 2;
+/** How much the reference holds: cards for the blocks the project uses, and documents for the question. */
+export type ReferenceSize = { blockCards: number; documents: number };
+/** Few enough for a free tier's tokens a minute. */
+export const SMALL_REFERENCE: ReferenceSize = { blockCards: 5, documents: 2 };
+/** Enough to answer from, like every block a question may be about. */
+export const BIG_REFERENCE: ReferenceSize = { blockCards: 12, documents: 6 };
 
 /** What the Helper is asked with: the app's guide, the project as code and as an outline ('' with no
  * file), its last error, a project to borrow from (or ''), what the check found, and the chat. */
@@ -89,13 +91,17 @@ export function readLatestAsk(body: JsonValue | undefined): string {
 
 /** The reference for an ask: the cards of the blocks the project uses, then the documents that best
  * match the learner's newest message, each once. */
-export function debugReference(knowledge: Knowledge, context: DebugContext): string {
+export function debugReference(
+  knowledge: Knowledge,
+  context: DebugContext,
+  size: ReferenceSize,
+): string {
   const used = context.usedBlocks
     .map((name) => knowledge.block(name))
     .filter((card) => card !== undefined)
-    .slice(0, MOST_USED_BLOCK_CARDS);
+    .slice(0, size.blockCards);
   const ask = latestAsk(context);
-  const asked = ask === '' ? [] : knowledge.search(ask, MOST_QUESTION_DOCUMENTS);
+  const asked = ask === '' ? [] : knowledge.search(ask, size.documents);
   const documents = [...used, ...asked.filter((document) => !used.includes(document))];
   return writeReference(documents);
 }

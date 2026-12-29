@@ -54,6 +54,8 @@ Which model to choose, thinking models, and **backup** models for when the first
 - `code-rules.ts`: how the app's code language is written (the language of the Code tool), with
   recipes for notes, drums, shapes and a whole program. The app sends the list of every block (the
   `code` plugin's guide) with each ask, since blocks change with the plugins that are on.
+- `craft-rules.ts`: how to make music and pictures worth keeping, like counting bars and drawing from back to front, with a
+  whole song as an example. Models copy what they are shown, so the example matters more than the rules.
 - `block-specs.ts`, `knowledge.ts`, `search-words.ts`: what the tools know about the app. `data/blocks.json`
   holds every block (its label, palette, slots, mouths and help, from `plugins/*/blocks/` and
   `text/en.json`), and `data/knowledge.json` a card for each block and plugin, and each example
@@ -78,12 +80,12 @@ Which model to choose, thinking models, and **backup** models for when the first
 - `debug-rules.ts`, `debug-context.ts`, `debug-tool.ts`: the Helper. Its rules: answer a question
   with a hint, or write a whole program for a wish, with a "Try it yourself:" line; how to write a
   program like the example projects; and `[[change]]`, which ends words that suggest a change, so
-  the app can offer to make it (`canChange`). The reference holds the cards of the first 5 blocks
-  the project uses and the 2 documents that best match the question.
+  the app can offer to make it (`canChange`). The reference holds the cards of the first 12 blocks
+  the project uses and the 6 documents that best match the question, or 5 and 2 in a small ask.
 - `build-rules.ts`, `build-tool.ts`, `app-actions.ts`: the Builder. Its last line, `[[do: ]]`, names
   what the app must do: `add` (the program goes beside the blocks), `clear`, `play`, `stop`, `undo`, or
   one of the app's own actions, which the app sent. Any other name is dropped, and an answer without the
-  line goes back once, so the AI never says it did something nobody did. When the model saw only a part of the project, a
+  line goes back once, so the AI never says it did something nobody did. So do new stacks that repeat ones already in the project; still repeated, they are refused (502 `bad-answer`). When the model saw only a part of the project, a
   rewrite would lose the rest, so it goes back too, then is refused (413 `too-big`). The Helper and the Tune
   maker end with `[[builder]]` when only the Builder can do it (`needsBuilder`).
 - `reflect-*.ts`: Reflection, a short talk that only asks: one question at a time about what the
@@ -97,7 +99,7 @@ Which model to choose, thinking models, and **backup** models for when the first
   next time, whose answer ends the talk with their own words. A reply it can't use is a **floor
   request**: no words, and the app asks a question of its own; three in a row end the talk.
 - `code-check.ts`: the mistakes models make most in the code language (variables, functions of
-  their own, the loop counter in a value), to send back once. The app reads the program again with
+  their own, the loop counter in a value, an action that is not whole bars long), to send back once. The app reads the program again with
   its own reader, which knows every rule, and asks once more itself.
 
 Its routes, one for each AI tool (`*-tool.ts`):
@@ -111,15 +113,15 @@ Its routes, one for each AI tool (`*-tool.ts`):
 
 The server keeps nothing of a chat: the app sends its newest turns each time (Reflection: the whole talk, since its turns are counted).
 
-A Helper ask is big (the rules about 3300 tokens, the list of blocks 2700 more), and Groq's free tier
-refuses (413, `refused`) more than 8000 tokens a minute, answer limit included. So `debug-fit.ts`
-keeps each ask at 7000 tokens or fewer (about 3.5 characters a token), with 2000 to 4000 left for
-the answer. When it doesn't fit, it is sent smaller, step by step: the project as an outline; its
-first 8 stacks of 4 lines and no reference; only the used plugins' blocks; no list of blocks; only
-the newest message, with the project cut to what is left. The rules always go whole.
+An ask may be 20000 tokens, with 4000 to 8000 of them for the answer (`BIG_REQUEST` in `debug-fit.ts`;
+about 3.5 characters a token). It has room for the whole project, which the Builder needs to change it, and for
+`craft-rules.ts`.
 
-A Builder ask needs the whole project to change it, so it may be 20000 tokens, with 4000 to 8000 for the
-answer. A provider that refuses one that big, like a free backup, is asked again with the 7000 token one (`toSmallRequest`).
+Some free tiers refuse (413, `refused`) an ask that big, like Groq's, which takes 8000 tokens a minute, answer
+limit included. Then the same question is asked again in 7000 tokens or fewer (`toSmallRequest`), with 2000 to
+4000 for the answer and no `craft-rules.ts`. When the project doesn't fit, it is sent smaller, step by step: as
+an outline; its first 8 stacks of 4 lines and no reference; only the used plugins' blocks; no list of blocks;
+only the newest message, with the project cut to what is left. The rules always go whole.
 
 Try it with Ollama, on your own computer, with no key:
 

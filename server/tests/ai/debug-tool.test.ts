@@ -168,3 +168,17 @@ test('the Helper points to the Builder for things only the app can do', () => {
     body: { answer: 'The Builder can clear it.', needsBuilder: true },
   });
 });
+
+test('an action run without its list of inputs gets an empty one, so the app can read it', () => {
+  const code = "async function stack1(mouse) {\n  await mouse.doAction('verse');\n}";
+
+  expect(splitProgram(`\`\`\`js\n${code}\n\`\`\``).code).toContain("mouse.doAction('verse', []);");
+});
+
+test('the marks a model counts bars with are taken out, and other comments stay', () => {
+  const code = 'async function stack1(mouse) {\n  // bar 1\n  // bar chart\n}';
+
+  expect(splitProgram(`\`\`\`js\n${code}\n\`\`\``).code).toBe(
+    'async function stack1(mouse) {\n  // bar chart\n}',
+  );
+});
