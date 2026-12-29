@@ -95,3 +95,14 @@ test('a project has lyrics only when words are typed in a note, not in dots or b
   expect(hasLyrics(withPrintIn('la'))).toBe(true);
   expect(hasLyrics(withPrintIn('...'))).toBe(false);
 });
+
+test('a stack of 20000 notes is read to its last word', () => {
+  const blocks: Record<string, ProjectBlock> = { start: printOf('not sung', 'note0') };
+  for (let index = 0; index < 20_000; index += 1) {
+    blocks[`note${String(index)}`] = { name: 'music.note', next: `note${String(index + 1)}` };
+  }
+  blocks.note20000 = { name: 'music.note', inside: { do: 'last' } };
+  blocks.last = printOf('end');
+
+  expect(findLyrics(projectOf(blocks))(['note20000'])).toEqual(['end']);
+});
