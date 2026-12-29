@@ -10,14 +10,13 @@ test('the ai feature is off until both the address and the model are filled in',
 test('a local provider needs no key, and the style is openai unless set', () => {
   const config = readAiConfig({ AI_BASE_URL: 'http://localhost:11434/v1/', AI_MODEL: 'llama3.2' });
 
-  expect(config).toEqual({
+  expect(config?.[0]).toEqual({
     baseUrl: 'http://localhost:11434/v1',
     apiKey: '',
     model: 'llama3.2',
     style: 'openai',
     tokensField: 'max_tokens',
     reasoningEffort: undefined,
-    backup: undefined,
   });
 });
 
@@ -31,7 +30,7 @@ const FIRST = {
 test('a backup with only a model is another model on the same provider', () => {
   const config = readAiConfig({ ...FIRST, AI_BACKUP_MODEL: ' spare ' });
 
-  expect(config?.backup).toEqual({
+  expect(config?.[1]).toEqual({
     baseUrl: 'https://first.test/v1',
     apiKey: 'first-key',
     model: 'spare',
@@ -52,7 +51,7 @@ test('a backup may be another provider, with its own address, key and settings',
     AI_BACKUP_REASONING_EFFORT: 'low',
   });
 
-  expect(config?.backup).toEqual({
+  expect(config?.[1]).toEqual({
     baseUrl: 'https://second.test/v1',
     apiKey: 'second-key',
     model: 'spare',
@@ -73,6 +72,12 @@ test('a half-filled backup stops the server, so the first key never goes to anot
   );
 });
 
+test('backups are asked in the order of their numbers, and a left out one is skipped', () => {
+  const config = readAiConfig({ ...FIRST, AI_BACKUP_MODEL: 'second', AI_BACKUP_3_MODEL: 'fourth' });
+
+  expect(config?.map(({ model }) => model)).toEqual(['m', 'second', 'fourth']);
+});
+
 test('an AI_STYLE that is not openai or anthropic stops the server from starting', () => {
   const environment = { AI_BASE_URL: 'http://x.test', AI_MODEL: 'm', AI_STYLE: 'gemini' };
 
@@ -86,14 +91,14 @@ test('AI_TOKENS_FIELD may name the newer max_completion_tokens, and nothing else
     AI_TOKENS_FIELD: 'max_completion_tokens',
   };
 
-  expect(readAiConfig(newer)?.tokensField).toBe('max_completion_tokens');
+  expect(readAiConfig(newer)?.[0].tokensField).toBe('max_completion_tokens');
   expect(() => readAiConfig({ ...newer, AI_TOKENS_FIELD: 'tokens' })).toThrow('AI_TOKENS_FIELD');
 });
 
 test('AI_REASONING_EFFORT is kept when it is a value providers take, and stops the server when not', () => {
   const gemini = { AI_BASE_URL: 'http://x.test', AI_MODEL: 'm', AI_REASONING_EFFORT: 'none' };
 
-  expect(readAiConfig(gemini)?.reasoningEffort).toBe('none');
+  expect(readAiConfig(gemini)?.[0].reasoningEffort).toBe('none');
   expect(() => readAiConfig({ ...gemini, AI_REASONING_EFFORT: 'lots' })).toThrow(
     'AI_REASONING_EFFORT',
   );

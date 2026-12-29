@@ -46,7 +46,7 @@ function tokensOf(request: ModelRequest | undefined): number {
 test("the Helper's hint for the 12-bar blues example fits under the request limit", () => {
   const debugTool = makeDebugTool(loadBlockSpecs(), loadKnowledge());
 
-  const request = debugTool.toRequest({ ...BLUES_ASK, messages: HINT });
+  const request = debugTool.toSmallRequest?.({ ...BLUES_ASK, messages: HINT });
 
   expect(tokensOf(request)).toBeLessThanOrEqual(MOST_REQUEST_TOKENS);
 });
@@ -55,7 +55,7 @@ test('an oversized project is shortened and sent, not refused', () => {
   const debugTool = makeDebugTool(TEST_SPECS, loadKnowledge());
   const code = 'await mouse.forward(100);\n'.repeat(700);
 
-  const request = debugTool.toRequest({
+  const request = debugTool.toSmallRequest?.({
     guide: '',
     code,
     error: '',
@@ -85,7 +85,7 @@ test('a project of a few endless lines is cut until the whole prompt fits', () =
   );
   const long = 'x'.repeat(200).concat('\n').repeat(90);
 
-  const request = debugTool.toRequest({
+  const request = debugTool.toSmallRequest?.({
     guide: long,
     code: long,
     borrowCode: long,

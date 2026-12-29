@@ -33,6 +33,7 @@ export function pluginDocument(
 ): KnowledgeDocument {
   const title = fieldOf(text, 'title');
   const description = fieldOf(text, 'description');
+  const toolLine = fieldOf(text, 'toolLine');
   const labels = specs.map((spec) => spec.label).join(', ');
   return {
     id: `plugin:${name}`,
@@ -40,10 +41,13 @@ export function pluginDocument(
     title: typeof title === 'string' ? title : name,
     text: [
       typeof description === 'string' ? description : '',
-      specs.length === 0 ? '' : `Its blocks: ${labels}.`,
+      typeof toolLine === 'string' ? `${toolLine}.` : '',
+      specs.length === 0
+        ? 'This is a tool, not a block: open it from the Tools tab beside Blocks.'
+        : `Its blocks: ${labels}.`,
     ]
-      .join(' ')
-      .trim(),
+      .filter((part) => part !== '')
+      .join(' '),
   };
 }
 

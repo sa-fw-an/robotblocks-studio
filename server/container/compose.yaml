@@ -90,7 +90,7 @@ services:
     <<: *locked
     command: [node, container/exit.ts]
     environment:
-      # The hosts of AI_BASE_URL and AI_BACKUP_BASE_URL in public.env. Empty lets nothing out.
+      # The hosts of AI_BASE_URL and each backup's address in public.env. Empty lets nothing out.
       ALLOWED_HOSTS: generativelanguage.googleapis.com,api.groq.com
     networks: [inside, outside]
     mem_limit: 128m

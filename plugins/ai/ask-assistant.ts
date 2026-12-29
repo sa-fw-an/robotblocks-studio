@@ -104,7 +104,7 @@ async function askOnce(
 export function fixRequest(problem: string): AssistantMessage {
   return {
     role: 'learner',
-    text: `The app can't use that code: ${problem} Write the whole program again, fixed, keeping to the code language. Answer as if for the first time: the learner sees only this answer.`,
+    text: `The app can't use that code: ${problem} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`,
   };
 }
 

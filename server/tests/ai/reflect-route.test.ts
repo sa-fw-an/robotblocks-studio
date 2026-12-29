@@ -4,23 +4,24 @@ import { makeReflectRoute } from '../../ai/reflect-tool.ts';
 import type { JsonValue } from '../../json.ts';
 import { TEST_SPECS } from './test-blocks.ts';
 
-const CONFIG: AiConfig = {
-  baseUrl: 'https://provider.test/v1',
-  apiKey: 'k',
-  model: 'm',
-  style: 'openai',
-  tokensField: 'max_tokens',
-  reasoningEffort: undefined,
-  backup: undefined,
-};
+const CONFIG: AiConfig = [
+  {
+    baseUrl: 'https://provider.test/v1',
+    apiKey: 'k',
+    model: 'm',
+    style: 'openai',
+    tokensField: 'max_tokens',
+    reasoningEffort: undefined,
+  },
+];
 const URL_OF_ROUTE = new URL('http://localhost/ai/reflect');
 const QUESTION = {
   text: 'What took longest?',
   isOpen: true,
   asksAboutPeople: false,
   engagement: 'engaged',
-  childWantsStop: false,
-  childWantsMore: false,
+  learnerWantsStop: false,
+  learnerWantsMore: false,
   flagOwnTurn: false,
 };
 
@@ -108,7 +109,7 @@ test('the answer about next time ends the talk without asking the model', async 
 
   expect(fetchFake).not.toHaveBeenCalled();
   expect(reply.body).toEqual({
-    end: { reason: 'child-done', nextStep: 'louder drums', asked: true },
+    end: { reason: 'learner-done', nextStep: 'louder drums', asked: true },
   });
 });
 

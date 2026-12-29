@@ -25,13 +25,14 @@ export type AiTool = {
   toSmallRequest?(body: JsonValue | undefined): ModelRequest | undefined;
 };
 
-const BAD_ANSWER: Reply = { status: 502, body: { error: 'bad-answer' } };
+/** The answer when the model's words can't be used, even after asking again. */
+export const BAD_ANSWER: Reply = { status: 502, body: { error: 'bad-answer' } };
 /** The answer when a project or a chat is too long to ask about. */
 export const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
 
 // The model's first answer, then what is wrong with it, so the next answer can fix it.
 function askAgain(request: ModelRequest, text: string, problem: string): ModelRequest {
-  const fixIt = `That can't be read: ${problem}. Write the whole answer again, fixed. Answer as if for the first time: the learner sees only this answer.`;
+  const fixIt = `That can't be read: ${problem}. Write the whole answer again, fixed. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`;
   return {
     ...request,
     messages: [...request.messages, { role: 'assistant', text }, { role: 'user', text: fixIt }],

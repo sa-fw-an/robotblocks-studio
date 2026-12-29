@@ -27,7 +27,7 @@
     "id": "plugin:code",
     "kind": "plugin",
     "title": "Code",
-    "text": "Shows your blocks as JavaScript code, and turns edited code back into blocks."
+    "text": "Shows your blocks as JavaScript code, and turns edited code back into blocks. See and write your blocks as JavaScript. This is a tool, not a block: open it from the Tools tab beside Blocks."
   },
   {
     "id": "plugin:dance",
@@ -81,37 +81,37 @@
     "id": "plugin:groove",
     "kind": "plugin",
     "title": "Groove",
-    "text": "Make the whole song swing, or sound as if people play it."
+    "text": "Make the whole song swing, or sound as if people play it. Loosen the song's beat without changing a block. This is a tool, not a block: open it from the Tools tab beside Blocks."
   },
   {
     "id": "plugin:hum",
     "kind": "plugin",
     "title": "Hum to blocks",
-    "text": "Hum, sing or whistle a tune, and get it as note blocks."
+    "text": "Hum, sing or whistle a tune, and get it as note blocks. Hum a tune and keep it as blocks. This is a tool, not a block: open it from the Tools tab beside Blocks."
   },
   {
     "id": "plugin:import-song",
     "kind": "plugin",
     "title": "Import music",
-    "text": "Turn a music file, like a MIDI, ABC or MusicXML file, into blocks that play the same music. Its blocks: import music."
+    "text": "Turn a music file, like a MIDI, ABC or MusicXML file, into blocks that play the same music. Turn a MIDI, ABC or MusicXML file into blocks. Its blocks: import music."
   },
   {
     "id": "plugin:lego-scanner",
     "kind": "plugin",
     "title": "LEGO scanner",
-    "text": "Turn a photo of coloured bricks into notes, hear them, and keep them as an action. Its blocks: lego scanner."
+    "text": "Turn a photo of coloured bricks into notes, hear them, and keep them as an action. Read a photo of bricks as notes. Its blocks: lego scanner."
   },
   {
     "id": "plugin:lessons",
     "kind": "plugin",
     "title": "Lessons",
-    "text": "Guided lessons on an island quest. Build what each lesson asks, check your work, find hidden badges, and keep what you learned in your Explorer Journal."
+    "text": "Guided lessons on an island quest. Build what each lesson asks, check your work, find hidden badges, and keep what you learned in your Explorer Journal. Ten guided lessons with badges, and your Explorer Journal. This is a tool, not a block: open it from the Tools tab beside Blocks."
   },
   {
     "id": "plugin:live-score",
     "kind": "plugin",
     "title": "Live score",
-    "text": "See the program as sheet music while it plays: its notes, drums and turtle moves on one timeline. Its blocks: live score."
+    "text": "See the program as sheet music while it plays: its notes, drums and turtle moves on one timeline. See the notes as sheet music while they play. Its blocks: live score."
   },
   {
     "id": "plugin:logic",
@@ -129,7 +129,7 @@
     "id": "plugin:meter-tool",
     "kind": "plugin",
     "title": "Meter",
-    "text": "Choose the beats in a bar and which of them are strong, hear them, and keep them as blocks. Its blocks: meter."
+    "text": "Choose the beats in a bar and which of them are strong, hear them, and keep them as blocks. Choose the beats in each bar. Its blocks: meter."
   },
   {
     "id": "plugin:mic",
@@ -141,7 +141,7 @@
     "id": "plugin:mixer",
     "kind": "plugin",
     "title": "Mixer",
-    "text": "Set how loud each stack plays, and mute or solo it."
+    "text": "Set how loud each stack plays, and mute or solo it. Balance how loud each stack plays. This is a tool, not a block: open it from the Tools tab beside Blocks."
   },
   {
     "id": "plugin:mode-wheel",
@@ -165,7 +165,7 @@
     "id": "plugin:oscilloscope",
     "kind": "plugin",
     "title": "Oscilloscope",
-    "text": "See each turtle's sound as a moving wave. Its blocks: oscilloscope."
+    "text": "See each turtle's sound as a moving wave. See the sound wave while it plays. Its blocks: oscilloscope."
   },
   {
     "id": "plugin:phrase-maker",
@@ -195,7 +195,7 @@
     "id": "plugin:play-along",
     "kind": "plugin",
     "title": "Play along",
-    "text": "Your song comes down to a piano and you play a part of it, on your keys or a MIDI piano. Its blocks: play along."
+    "text": "Your song comes down to a piano and you play a part of it, on your keys or a MIDI piano. Play a part of your song on a piano. Its blocks: play along."
   },
   {
     "id": "plugin:program-blocks",
@@ -219,7 +219,7 @@
     "id": "plugin:save-points",
     "kind": "plugin",
     "title": "Save points",
-    "text": "Keep named copies of your project in this browser, and go back to any of them."
+    "text": "Keep named copies of your project in this browser, and go back to any of them. Keep copies of your project to go back to. This is a tool, not a block: open it from the Tools tab beside Blocks."
   },
   {
     "id": "plugin:score",
@@ -237,13 +237,13 @@
     "id": "plugin:sing-along",
     "kind": "plugin",
     "title": "Sing-along",
-    "text": "Shows the words of your song in large letters and lights each one as it is sung."
+    "text": "Shows the words of your song in large letters and lights each one as it is sung. Sing the words of your song as they light up. This is a tool, not a block: open it from the Tools tab beside Blocks."
   },
   {
     "id": "plugin:song-timeline",
     "kind": "plugin",
     "title": "Song timeline",
-    "text": "See your song from left to right, and move, repeat, copy and name its parts."
+    "text": "See your song from left to right, and move, repeat, copy and name its parts. Your song from left to right, part by part. This is a tool, not a block: open it from the Tools tab beside Blocks."
   },
   {
     "id": "plugin:stage",
@@ -255,13 +255,13 @@
     "id": "plugin:statistics",
     "kind": "plugin",
     "title": "Statistics",
-    "text": "A chart of which blocks your project uses, and numbers about what it plays and draws. Its blocks: statistics."
+    "text": "A chart of which blocks your project uses, and numbers about what it plays and draws. What your project uses and plays. Its blocks: statistics."
   },
   {
     "id": "plugin:status",
     "kind": "plugin",
     "title": "Status",
-    "text": "A live table of each turtle's values, like its tempo and last pitch, while the program runs. Its blocks: status."
+    "text": "A live table of each turtle's values, like its tempo and last pitch, while the program runs. Watch values change while it runs. Its blocks: status."
   },
   {
     "id": "plugin:temperament",
@@ -273,7 +273,7 @@
     "id": "plugin:tempo-tool",
     "kind": "plugin",
     "title": "Tempo",
-    "text": "Metronomes to hear, change and tap a tempo, then keep it as set tempo blocks. Its blocks: tempo."
+    "text": "Metronomes to hear, change and tap a tempo, then keep it as set tempo blocks. Set the tempo and hear the beat. Its blocks: tempo."
   },
   {
     "id": "plugin:timbre",

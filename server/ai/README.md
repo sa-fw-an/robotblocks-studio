@@ -13,14 +13,14 @@ provider on your own computer. `.env.example` has the lines for each provider, l
 `AI_MODEL=openai/gpt-oss-20b` for Groq. Model names change: check your provider's list of models
 before you choose one; a name it no longer has gives `model-not-found`.
 
-Which model to choose, thinking models, and a **backup** model for when the first is busy or used up:
+Which model to choose, thinking models, and **backup** models for when the first is busy or used up:
 [choose-a-model.md](choose-a-model.md).
 
 ## Its parts
 
 - `ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
   provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 180
-  seconds, or 45 when a backup model can take over (the app waits 370, enough for two asks: change both
+  seconds, or 45 when another model can take over (the app waits 370, enough for two asks: change both
   together), and gives the model's
   words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long`,
   `no-credit` or `stopped`. `no-credit` is a 402, or an error whose code or type says the account has run out
@@ -29,11 +29,11 @@ Which model to choose, thinking models, and a **backup** model for when the firs
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
 - **Stop:** when the app closes the connection, like when the learner presses Stop, `askModel` ends its
   call at once and asks nothing more, and the server writes `stopped`. The ask still counts.
-- `child-safe.ts`: the rules every tool gives the model first. The learner may be a child.
+- `safe-rules.ts`: the rules every tool gives the model first. The learner may be a tutor, or a student of any age.
 - `ai-route.ts`: one tool's route. It checks the limits first (`ai-limits.ts`), shared by every
   tool, so a caller over them costs nothing: each caller may ask 10 times a minute and 100 times a
   day, and everyone's asks together may take 500 calls to the providers a day, unless `AI_PER_MINUTE`, `AI_PER_CALLER_DAILY` or `AI_DAILY_TOTAL` says otherwise. Over them is 429 `too-many`, `too-many-today` or `all-used-today`. One ask can take more than one call,
-  like a second try or the backup's: each counts. Then it reads the body: a field missing or too long
+  like a second try or a backup's: each counts. Then it reads the body: a field missing or too long
   gets 400 `bad-request`, and a prompt over 60000 characters is never sent (413). Counts are kept in
   memory, start again each day (UTC) and when the server starts, and count callers by
   `callerGroup`, so behind a proxy set `TRUST_PROXY`, or everyone shares one limit. A provider's
@@ -54,6 +54,8 @@ Which model to choose, thinking models, and a **backup** model for when the firs
 - `code-rules.ts`: how the app's code language is written (the language of the Code tool), with
   recipes for notes, drums, shapes and a whole program. The app sends the list of every block (the
   `code` plugin's guide) with each ask, since blocks change with the plugins that are on.
+- `craft-rules.ts`: how to make music and pictures worth keeping, like counting bars and drawing from back to front, with a
+  whole song as an example. Models copy what they are shown, so the example matters more than the rules.
 - `block-specs.ts`, `knowledge.ts`, `search-words.ts`: what the tools know about the app. `data/blocks.json`
   holds every block (its label, palette, slots, mouths and help, from `plugins/*/blocks/` and
   `text/en.json`), and `data/knowledge.json` a card for each block and plugin, and each example
@@ -78,12 +80,12 @@ Which model to choose, thinking models, and a **backup** model for when the firs
 - `debug-rules.ts`, `debug-context.ts`, `debug-tool.ts`: the Helper. Its rules: answer a question
   with a hint, or write a whole program for a wish, with a "Try it yourself:" line; how to write a
   program like the example projects; and `[[change]]`, which ends words that suggest a change, so
-  the app can offer to make it (`canChange`). The reference holds the cards of the first 5 blocks
-  the project uses and the 2 documents that best match the question.
+  the app can offer to make it (`canChange`). The reference holds the cards of the first 12 blocks
+  the project uses and the 6 documents that best match the question, or 5 and 2 in a small ask.
 - `build-rules.ts`, `build-tool.ts`, `app-actions.ts`: the Builder. Its last line, `[[do: ]]`, names
   what the app must do: `add` (the program goes beside the blocks), `clear`, `play`, `stop`, `undo`, or
   one of the app's own actions, which the app sent. Any other name is dropped, and an answer without the
-  line goes back once, so the AI never says it did something nobody did. When the model saw only a part of the project, a
+  line goes back once, so the AI never says it did something nobody did. So do new stacks that repeat ones already in the project; still repeated, they are refused (502 `bad-answer`). When the model saw only a part of the project, a
   rewrite would lose the rest, so it goes back too, then is refused (413 `too-big`). The Helper and the Tune
   maker end with `[[builder]]` when only the Builder can do it (`needsBuilder`).
 - `reflect-*.ts`: Reflection, a short talk that only asks: one question at a time about what the
@@ -97,7 +99,7 @@ Which model to choose, thinking models, and a **backup** model for when the firs
   next time, whose answer ends the talk with their own words. A reply it can't use is a **floor
   request**: no words, and the app asks a question of its own; three in a row end the talk.
 - `code-check.ts`: the mistakes models make most in the code language (variables, functions of
-  their own, the loop counter in a value), to send back once. The app reads the program again with
+  their own, the loop counter in a value, an action that is not whole bars long), to send back once. The app reads the program again with
   its own reader, which knows every rule, and asks once more itself.
 
 Its routes, one for each AI tool (`*-tool.ts`):
@@ -107,19 +109,19 @@ Its routes, one for each AI tool (`*-tool.ts`):
 | `POST /ai/debug` | `{ guide, code, error, messages }`: the code language's list of blocks (up to 40000 characters), the open project as code (up to 20000), its last error (or `''`, up to 1000 characters) and the chat (up to 12 messages; the learner's up to 2000 characters, the AI's up to 12000), ending with the learner's. May add `project` (the project file, for the check and the block cards) and `borrowCode` (another project as code, to borrow from) | `{ answer }`: words, like a hint that leads to a fix; with `code` when the model wrote a whole program in a fenced code block, `canChange: true` when the words offer a change, and `links` (`[{ title, url }]`) to checked places |
 | `POST /ai/build` | The body of `/ai/debug`, and `appActions` (`[{ name, words }]`, up to 120): what the app can do. May add `isUntouched: true` while the project holds only the app's first blocks | `{ answer, isAdded, actions }`: words, whether the program is only new stacks, and the names of what to do, from the list above and `appActions`; with `code` for a program and `title` for a new title |
 | `POST /ai/tune` | `{ messages }`: the chat, like "a happy tune in C" then "slower" (up to 12 messages, of which the newest 16000 characters are sent) | `{ abc, answer }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`, and the model's words before it; else 502 `bad-answer` |
-| `POST /ai/reflect` | `{ outline, mentor, messages, isEnding }`: the project's blocks (up to 20000 characters, the first 8000 sent), the mentor (`guide`, `music` or `code`: the kind of work), the whole talk (up to 24 messages of up to 2000 characters, 16000 in all, mentor and learner by turns, mentor first) and whether to sum up. Each mentor message sends back the `kind`, `engagement` and `simplified` the server gave it (left out, it is a plain question). May add `project` (read in place of `outline`), `title`, `spentSeconds` and `previousNextStep` | A turn: `{ answer, kind, engagement, simplified, isOpen, peopleAdjacent }`; a floor request has no `answer`. The end: `{ end: { reason, nextStep, asked } }`, `reason` being `child-done`, `disengaged`, `budget` or `guard-exhausted`. With `isEnding`: `{ answer }`, a short note of the talk, with no praise |
+| `POST /ai/reflect` | `{ outline, mentor, messages, isEnding }`: the project's blocks (up to 20000 characters, the first 8000 sent), the mentor (`guide`, `music` or `code`: the kind of work), the whole talk (up to 24 messages of up to 2000 characters, 16000 in all, mentor and learner by turns, mentor first) and whether to sum up. Each mentor message sends back the `kind`, `engagement` and `simplified` the server gave it (left out, it is a plain question). May add `project` (read in place of `outline`), `title`, `spentSeconds` and `previousNextStep` | A turn: `{ answer, kind, engagement, simplified, isOpen, peopleAdjacent }`; a floor request has no `answer`. The end: `{ end: { reason, nextStep, asked } }`, `reason` being `learner-done`, `disengaged`, `budget` or `guard-exhausted`. With `isEnding`: `{ answer }`, a short note of the talk, with no praise |
 
 The server keeps nothing of a chat: the app sends its newest turns each time (Reflection: the whole talk, since its turns are counted).
 
-A Helper ask is big (the rules about 3300 tokens, the list of blocks 2700 more), and Groq's free tier
-refuses (413, `refused`) more than 8000 tokens a minute, answer limit included. So `debug-fit.ts`
-keeps each ask at 7000 tokens or fewer (about 3.5 characters a token), with 2000 to 4000 left for
-the answer. When it doesn't fit, it is sent smaller, step by step: the project as an outline; its
-first 8 stacks of 4 lines and no reference; only the used plugins' blocks; no list of blocks; only
-the newest message, with the project cut to what is left. The rules always go whole.
+An ask may be 20000 tokens, with 4000 to 8000 of them for the answer (`BIG_REQUEST` in `debug-fit.ts`;
+about 3.5 characters a token). It has room for the whole project, which the Builder needs to change it, and for
+`craft-rules.ts`.
 
-A Builder ask needs the whole project to change it, so it may be 20000 tokens, with 4000 to 8000 for the
-answer. A provider that refuses one that big, like a free backup, is asked again with the 7000 token one (`toSmallRequest`).
+Some free tiers refuse (413, `refused`) an ask that big, like Groq's, which takes 8000 tokens a minute, answer
+limit included. Then the same question is asked again in 7000 tokens or fewer (`toSmallRequest`), with 2000 to
+4000 for the answer and no `craft-rules.ts`. When the project doesn't fit, it is sent smaller, step by step: as
+an outline; its first 8 stacks of 4 lines and no reference; only the used plugins' blocks; no list of blocks;
+only the newest message, with the project cut to what is left. The rules always go whole.
 
 Try it with Ollama, on your own computer, with no key:
 

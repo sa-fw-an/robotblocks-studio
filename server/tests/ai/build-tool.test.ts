@@ -49,6 +49,14 @@ test('a program comes with whether it goes beside the blocks, and a short title'
   expect(plan).toMatchObject({ code: PROGRAM, isAdded: true, title: 'a'.repeat(40) });
 });
 
+test('new stacks that repeat the project go back, and never go in', () => {
+  const copy = `I drew a sky.\n\`\`\`js\n${PROGRAM.replace('stack1', 'stack9').replace(/\n */g, '\n    ')}\n\`\`\``;
+
+  expect(buildTool.toReply(`${copy}\n[[do: add]]`, BODY)).toHaveProperty('problem');
+  expect(buildTool.toReplyAnyway?.(`${copy}\n[[do: add]]`, BODY)).toMatchObject({ status: 502 });
+  expect(buildTool.toReply(`${copy}\n[[do: clear, add]]`, BODY)).toHaveProperty('status', 200);
+});
+
 test('the prompt lists what the app can do', () => {
   expect(buildTool.toRequest(BODY)?.system).toContain('tool.phrase-maker.grid: Open Phrase maker');
 });

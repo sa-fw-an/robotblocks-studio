@@ -175,7 +175,7 @@ test('the end of the talk closes it with the next step, which the next talk send
   await press('Start talking');
   await screen.findByText('What did you make?');
 
-  serverAnswers({ end: { reason: 'child-done', nextStep: 'add drums', asked: true } });
+  serverAnswers({ end: { reason: 'learner-done', nextStep: 'add drums', asked: true } });
   await sendAnswer('Add drums');
   await screen.findByText('Thanks for talking about your work. Next time you want to: add drums');
 

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { CHILD_SAFE_RULES } from '../../ai/child-safe.ts';
+import { SAFE_RULES } from '../../ai/safe-rules.ts';
 import { makeDebugTool, splitProgram } from '../../ai/debug-tool.ts';
 import { CHANGE_MARK } from '../../ai/debug-rules.ts';
 import { learnLinksFor } from '../../ai/learn-links.ts';
@@ -26,10 +26,10 @@ const KNOWLEDGE = makeKnowledge([
 ]);
 const debugTool = makeDebugTool(TEST_SPECS, KNOWLEDGE);
 
-test('the system prompt holds the child-safe rules, the code language and the guide the app sent', () => {
+test('the system prompt holds the safe-rules rules, the code language and the guide the app sent', () => {
   const request = debugTool.toRequest(BODY);
 
-  expect(request?.system.startsWith(CHILD_SAFE_RULES)).toBe(true);
+  expect(request?.system.startsWith(SAFE_RULES)).toBe(true);
   expect(request?.system).toContain('async function stack1(mouse)');
   expect(request?.system).toContain(GUIDE);
 });
@@ -167,4 +167,18 @@ test('the Helper points to the Builder for things only the app can do', () => {
     status: 200,
     body: { answer: 'The Builder can clear it.', needsBuilder: true },
   });
+});
+
+test('an action run without its list of inputs gets an empty one, so the app can read it', () => {
+  const code = "async function stack1(mouse) {\n  await mouse.doAction('verse');\n}";
+
+  expect(splitProgram(`\`\`\`js\n${code}\n\`\`\``).code).toContain("mouse.doAction('verse', []);");
+});
+
+test('the marks a model counts bars with are taken out, and other comments stay', () => {
+  const code = 'async function stack1(mouse) {\n  // bar 1\n  // bar chart\n}';
+
+  expect(splitProgram(`\`\`\`js\n${code}\n\`\`\``).code).toBe(
+    'async function stack1(mouse) {\n  // bar chart\n}',
+  );
 });

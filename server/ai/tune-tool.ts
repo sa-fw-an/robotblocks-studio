@@ -3,7 +3,7 @@ import type { AiTool } from './ai-route.ts';
 import { BUILDER_MARK } from './build-rules.ts';
 import { newestTurns, readChat } from './chat-messages.ts';
 import type { ChatLimits } from './chat-messages.ts';
-import { CHILD_SAFE_RULES } from './child-safe.ts';
+import { SAFE_RULES } from './safe-rules.ts';
 import { withoutLinks } from './take-links.ts';
 
 // A tune of two voices and up to 32 bars, with its header, fits well within this.
@@ -17,7 +17,7 @@ const CODE_FENCE = /```[a-z]*\n?/gi;
 // The parts of a tune that hold words, not music: field lines, like `T:Happy`, and texts in quotes.
 const WORDS_IN_TUNE = /^[A-Za-z]:.*$|"[^"]*"/gm;
 
-const TUNE_RULES = `${CHILD_SAFE_RULES}
+const TUNE_RULES = `${SAFE_RULES}
 
 You write short tunes in ABC notation (the ABC 2.1 standard) and chat with the learner about them.
 Each answer is one short sentence about the tune, then the whole tune: no other words, no code fences.

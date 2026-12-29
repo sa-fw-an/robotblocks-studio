@@ -15,6 +15,12 @@ export const SMALL_REQUEST: RequestSize = {
   leastAnswer: 2_000,
   mostAnswer: 4_000,
 };
+/** Room for a long project, all of it written again, and the list of every block, under the longest prompt sent. */
+export const BIG_REQUEST: RequestSize = {
+  mostTokens: 20_000,
+  leastAnswer: 4_000,
+  mostAnswer: 8_000,
+};
 // A shortened project keeps each stack's heading and first lines, for its first stacks.
 const SHORT_STACK_LINES = 4;
 const SHORT_PROJECT_STACKS = 8;
