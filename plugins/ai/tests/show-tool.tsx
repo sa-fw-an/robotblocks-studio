@@ -54,7 +54,10 @@ function addBuilderParts(base: BaseParts, record: ToolRecord, options: AskOption
     return true;
   };
   base.actions = {
-    list: () => [{ name: 'tool.phrase-maker.grid', words: 'Open Phrase maker' }],
+    list: () => [
+      { name: 'tool.phrase-maker.grid', words: 'Open Phrase maker' },
+      { name: 'tool.ai.ask', words: 'Open Ask' },
+    ],
     run: async (name) => {
       record.actions.push(name);
       await options.duringAction?.();
