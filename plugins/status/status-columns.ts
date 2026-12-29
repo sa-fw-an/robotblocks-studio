@@ -5,16 +5,8 @@ import type { FoundBlock } from '../tools/services';
 /** One column the user picked: the status field it shows, and the variable's name when it shows a variable. */
 export type StatusColumn = { field: string; variableName?: string };
 
-// A value block shows the status field of its own full name, like `turtle.x`; these blocks read a field named otherwise.
-const FIELD_OF_BLOCK: Record<string, string> = {
-  'music.current-pitch': 'music.lastPitch',
-  'music.whole-notes-played': 'music.wholeNotesPlayed',
-  'music.current-meter': 'music.meter',
-  'music.beat-count': 'music.beat',
-  'music.bar-count': 'music.bar',
-};
-
-// Logic keeps each variable by its name key.
+// A value block shows the status field of its own full name, like `turtle.x`. A variable is the exception:
+// logic keeps each by its name key.
 function columnOf(project: Project, valueBlock: BlockId): StatusColumn | undefined {
   const block = project.blocks[valueBlock];
   if (block === undefined) return undefined;
@@ -22,7 +14,7 @@ function columnOf(project: Project, valueBlock: BlockId): StatusColumn | undefin
   if (block.name === 'logic.get' && typeof name === 'string') {
     return { field: `logic.${nameKey(name)}`, variableName: name };
   }
-  return { field: FIELD_OF_BLOCK[block.name] ?? block.name };
+  return { field: block.name };
 }
 
 /** The columns the blocks inside the status block pick: each `print` there shows the value block plugged into it. */

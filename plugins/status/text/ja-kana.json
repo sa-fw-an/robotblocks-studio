@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "テンポ",
-      "meter": "ひょうし",
+      "current-meter": "ひょうし",
       "key": "ちょう",
       "instrument": "がっき",
       "volume": "おんりょう",
-      "wholeNotesPlayed": "ならした ぜんおんぷ",
-      "beat": "はく",
-      "bar": "しょうせつ",
-      "lastPitch": "さいごの おとの たかさ"
+      "whole-notes-played": "ならした ぜんおんぷ",
+      "beat-count": "はく",
+      "bar-count": "しょうせつ",
+      "current-pitch": "さいごの おとの たかさ"
     },
     "turtle": {
       "x": "x",

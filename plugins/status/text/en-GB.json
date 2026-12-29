@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Metre",
+      "current-meter": "Metre",
       "key": "Key",
       "instrument": "Instrument",
       "volume": "Volume",
-      "wholeNotesPlayed": "Semibreves played",
-      "beat": "Beat",
-      "bar": "Bar",
-      "lastPitch": "Last pitch"
+      "whole-notes-played": "Semibreves played",
+      "beat-count": "Beat",
+      "bar-count": "Bar",
+      "current-pitch": "Last pitch"
     },
     "turtle": {
       "x": "x",

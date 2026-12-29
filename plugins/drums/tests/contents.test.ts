@@ -44,7 +44,7 @@ test('a drum played outside a note gets the "belongs inside a note" hint', () =>
 });
 
 test('main.ts adds one palette, with its colour and icon', () => {
-  expect(main.palettes).toEqual([{ name: 'drum', color: 'drum', icon: 'cylinder' }]);
+  expect(main.palettes).toEqual([{ name: 'drum', color: 'drum', icon: 'cylinder', area: 'tone' }]);
 });
 
 test('every kit sound has English words for the picker', () => {

@@ -3,11 +3,12 @@ import type { Project } from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { scoreRubric } from '../rubric-scores';
 
-const PALETTES: Record<string, string> = {
-  'music.note': 'music.rhythm',
-  'music.pitch': 'music.pitch',
-  'turtle.forward': 'turtle.graphics',
-  'logic.repeat': 'logic.flow',
+const AREAS: Record<string, string> = {
+  'music.note': 'rhythm',
+  'music.pitch': 'pitch',
+  'logic.repeat': 'flow',
+  'tools.tool': 'none',
+  'cook.stir': 'cooking',
 };
 
 function projectOf(names: string[]): Project {
@@ -15,16 +16,18 @@ function projectOf(names: string[]): Project {
   return { ...EMPTY_PROJECT, blocks };
 }
 
-test('each area counts the different kinds of block from its palettes, not how many of each', () => {
+test('each area counts its different kinds of block, and a block of no area, or of an unknown one, counts for none', () => {
   const project = projectOf([
     'music.note',
     'music.note',
     'music.pitch',
     'logic.repeat',
+    'tools.tool',
+    'cook.stir',
     'other.thing',
   ]);
 
-  const scores = scoreRubric(project, (name) => PALETTES[name]);
+  const scores = scoreRubric(project, (name) => AREAS[name]);
 
   expect(scores.map(({ area, kinds }) => `${area}:${String(kinds)}`)).toEqual([
     'rhythm:1',

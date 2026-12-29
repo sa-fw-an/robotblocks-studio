@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "టెంపో",
-      "meter": "మీటర్",
+      "current-meter": "మీటర్",
       "key": "కీ",
       "instrument": "వాయిద్యం",
       "volume": "శబ్దపరిమాణం",
-      "wholeNotesPlayed": "వాయించిన పూర్తి నోట్లు",
-      "beat": "బీట్",
-      "bar": "బార్",
-      "lastPitch": "చివరి శ్రుతి"
+      "whole-notes-played": "వాయించిన పూర్తి నోట్లు",
+      "beat-count": "బీట్",
+      "bar-count": "బార్",
+      "current-pitch": "చివరి శ్రుతి"
     },
     "turtle": {
       "x": "x",
