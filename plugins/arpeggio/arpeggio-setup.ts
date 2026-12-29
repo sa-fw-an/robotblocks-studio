@@ -6,8 +6,8 @@ import type { FoundBlock } from '../tools/services';
 /** A pitch as the `music.pitch` slot saves it, like `{ name: 'do', octave: 4 }`. */
 type Pitch = { name: string; octave: number };
 
-/** A note in the tool block's mouth: its note value as the block saves it, like `1/16`, its pitch, and the pitch's hertz (undefined when its name isn't a pitch). */
-export type SetupNote = { value: string; pitch: Pitch; hz: number | undefined };
+/** A note in the tool block's mouth: its note value as the block saves it, like `1/16` or the number 1, its pitch, and the pitch's hertz (undefined when its name isn't a pitch). */
+export type SetupNote = { value: string | number; pitch: Pitch; hz: number | undefined };
 
 // The arpeggio block holds a 1/16 note of do 4, and has 4 steps unless given 2 to 20.
 const DEFAULT_VALUE = '1/16';
@@ -23,9 +23,9 @@ function readPitch(slot: ProjectSlotValue | undefined): Pitch | undefined {
   return typeof name === 'string' && typeof octave === 'number' ? { name, octave } : undefined;
 }
 
-function readValue(slot: ProjectSlotValue | undefined): string | undefined {
-  if (typeof slot !== 'string') return undefined;
-  const fraction = readFraction(slot);
+function readValue(slot: ProjectSlotValue | undefined): string | number | undefined {
+  if (typeof slot !== 'string' && typeof slot !== 'number') return undefined;
+  const fraction = readFraction(String(slot));
   return fraction !== undefined && fractionToNumber(fraction) > 0 ? slot : undefined;
 }
 
@@ -40,7 +40,7 @@ export function readSetupNotes(
   pitches: MusicPitchesService,
 ): SetupNote[] {
   const notes: SetupNote[] = [];
-  let value: string | undefined;
+  let value: string | number | undefined;
   for (const { block } of setup) {
     if (block.name === 'music.note') value = readValue(block.slots?.value);
     const pitch = block.name === 'music.pitch' ? readPitch(block.slots?.pitch) : undefined;
