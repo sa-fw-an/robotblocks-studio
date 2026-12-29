@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import type { PluginFacts } from '../../../plugins/code/services';
 
 // The app never imports the server, so the server reads what the app sends in a process of its own, as it does live.
-const READER = fileURLToPath(new URL('../../../server/tests/check-app-words.ts', import.meta.url));
+const READER = join(import.meta.dirname, '../../../server/tests/check-app-words.ts');
 const MOST_BYTES = 50_000_000;
 
 type SentWords = { plugins: PluginFacts[]; offPlugins: Omit<PluginFacts, 'blocks'>[] };
