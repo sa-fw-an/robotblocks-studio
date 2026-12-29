@@ -17,5 +17,6 @@ test("a number too big to hold, as JSON reads 1e999, fits no slot, not even insi
 
   expect(fitsBlockSlot(go, place, JSON.parse('1e999') as number)).toBe(false);
   expect(fitsBlockSlot(go, place, { name: 'home', row: -Infinity })).toBe(false);
+  expect(fitsBlockSlot(go, place, { name: 'home', rooms: [{ row: Infinity }] })).toBe(false);
   expect(fitsBlockSlot(go, place, { name: 'home', row: 4 })).toBe(true);
 });

@@ -1,4 +1,4 @@
-import { fitsSlotValue, isList, isPlainObject } from '@rbs/plugin-api';
+import { fitsSlotValue, isList } from '@rbs/plugin-api';
 import type {
   BlockDefinition,
   BlockId,
@@ -18,7 +18,10 @@ import type { ProgramSetup } from './program-setup';
 const isEndless = (value: unknown): boolean => value === Infinity || value === -Infinity;
 
 function hasEndlessNumber(value: PlainValue): boolean {
-  return isEndless(value) || (isPlainObject(value) && Object.values(value).some(isEndless));
+  return (
+    isEndless(value) ||
+    (typeof value === 'object' && Object.values(value ?? {}).some(hasEndlessNumber))
+  );
 }
 
 function fitsOneValue(slot: SlotDefinition, value: PlainValue, canBeEmpty: boolean): boolean {
