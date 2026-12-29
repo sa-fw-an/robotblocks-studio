@@ -10,6 +10,7 @@ afterEach(cleanup);
 const NET: ToolDefinition = {
   name: 'net',
   title: 'sea.net',
+  description: 'sea.depth.help',
   icon: 'grid',
   view: () => <Words text="the net" />,
   minWidth: 200,
@@ -43,13 +44,13 @@ async function showActions(isOff = false, hiddenPlugins?: ReadonlySet<string>) {
   return { ...shown, presses, actions: shown.actions() };
 }
 
-test("a plugin sees the app's own actions and every plugin's, each with its words", async () => {
+test("a plugin sees the app's own actions and every plugin's, each with its words and what it is for", async () => {
   const { actions } = await showActions();
 
   expect(actions.list()).toEqual(
     expect.arrayContaining([
       { name: 'app.newProject', words: 'New project' },
-      { name: 'tool.sea.net', words: 'Open Net' },
+      { name: 'tool.sea.net', words: 'Open Net', about: 'How deep the sea is.' },
       { name: 'press.sea.button', words: 'Count' },
     ]),
   );

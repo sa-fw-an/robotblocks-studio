@@ -1,12 +1,18 @@
 import { pluginOfName } from '@rbs/plugin-api';
-import type { ActionsApi, PieceButtonState, PieceSpace, PluginApi } from '@rbs/plugin-api';
+import type {
+  ActionsApi,
+  AppAction,
+  PieceButtonState,
+  PieceSpace,
+  PluginApi,
+} from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
 import { exportFromKey } from './export-from-key';
 import { fillWords } from './language-files';
 import { listPieces } from './piece-order';
 
 /** One action, and what does it: true once done, false when its button can't be pressed now. */
-type Action = { name: string; words: string; act: () => Promise<boolean> | boolean };
+type Action = AppAction & { act: () => Promise<boolean> | boolean };
 
 type WatchButton = (api: PluginApi, show: (state: PieceButtonState) => void) => () => void;
 
@@ -25,9 +31,10 @@ function isReady(api: PluginApi, watch: WatchButton | undefined): boolean {
 }
 
 function listTools({ kernel, findText, toolStore }: AppWindowProps): Action[] {
-  return [...kernel.registry.tools].map(([tool, { title }]) => ({
+  return [...kernel.registry.tools].map(([tool, { title, description }]) => ({
     name: `tool.${tool}`,
     words: fillWords(findText('window.actions.open'), { name: findText(title) }),
+    about: description === undefined ? undefined : findText(description),
     act: () => {
       toolStore.open(tool);
       return true;
@@ -40,6 +47,7 @@ function listExporters(props: AppWindowProps): Action[] {
   return [...kernel.registry.exporters].map(([exporter, { label }]) => ({
     name: `save.${exporter}`,
     words: fillWords(findText('window.actions.save'), { name: findText(label) }),
+    about: findText(`${pluginOfName(exporter)}.description`),
     act: () => {
       exportFromKey(props, exporter);
       return true;
@@ -130,7 +138,7 @@ function listActions(props: AppWindowProps): Action[] {
 /** What the window's buttons, menus and tools do, for a plugin's `api.actions`. */
 export function makeAppActions(props: AppWindowProps): ActionsApi {
   return {
-    list: () => listActions(props).map(({ name, words }) => ({ name, words })),
+    list: () => listActions(props).map(({ name, words, about }) => ({ name, words, about })),
     run: async (name) => {
       const action = listActions(props).find((found) => found.name === name);
       return action === undefined ? false : action.act();

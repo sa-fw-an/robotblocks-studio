@@ -1,7 +1,7 @@
 import type { BlockId } from './project';
 
-/** Something one press in the app does, like opening a tool or saving a picture: its name for `run`, and its words. */
-export type AppAction = { name: string; words: string };
+/** Something one press in the app does, like opening a tool or saving a picture: its name for `run`, its words, and one line on what it is for, when it has one. */
+export type AppAction = { name: string; words: string; about?: string };
 
 /** What a press in the app can do, for a plugin that does things for the user when asked. */
 export type ActionsApi = {
