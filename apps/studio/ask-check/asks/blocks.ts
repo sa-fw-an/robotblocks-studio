@@ -1,8 +1,8 @@
 import type { AskGroup } from '../ask-types';
-import { either } from '../checks/any-check';
 import { hasBlock, onEvent, runsBlock, runsOnly } from '../checks/block-checks';
+import { either } from '../checks/count-check';
 import {
-  changesVolume,
+  getsLouder,
   isRealTune,
   playsArpeggios,
   playsChords,
@@ -15,6 +15,9 @@ import {
 import { drawsCircles, drawsShapes, writes } from '../checks/picture-checks';
 import { neverSays, says } from '../checks/word-checks';
 
+const CLICKS = ['sensors.when-clicked', 'sensors.when-turtle-clicked'];
+const showsWords = runsBlock('logic.print', 'media.show', 'turtle.write');
+
 /** Wishes that need one special block, from many plugins. */
 export const BLOCKS: AskGroup = {
   name: 'special blocks',
@@ -23,7 +26,7 @@ export const BLOCKS: AskGroup = {
       words: 'when i press the space key play a drum',
       checks: [
         either(
-          onEvent(['sensors.when-key-pressed'], playsDrums(1), /space|^ $/i),
+          onEvent(['sensors.when-key-pressed'], playsDrums(1), /space|" "/i),
           runsBlock('sensors.key', 'sensors.key-code'),
         ),
         hasBlock('drums.play-drum', 'drums.set-drum', 'drums.play-effect'),
@@ -31,7 +34,7 @@ export const BLOCKS: AskGroup = {
     },
     {
       words: 'click on the turtle -> it plays a chord',
-      checks: [onEvent(['sensors.when-turtle-clicked', 'sensors.when-clicked'], playsChords(3, 1))],
+      checks: [onEvent(CLICKS, playsChords(3, 1))],
     },
     {
       words: 'make a circle that gets bigger when I shout in the mic',
@@ -39,10 +42,7 @@ export const BLOCKS: AskGroup = {
     },
     {
       words: 'show me the name of the note I sing, live',
-      checks: [
-        runsBlock('mic.pitch-heard'),
-        runsBlock('logic.print', 'media.show', 'turtle.write'),
-      ],
+      checks: [runsBlock('mic.pitch-heard'), showsWords],
     },
     {
       words: 'ask my name and then say hello to me out loud',
@@ -56,28 +56,19 @@ export const BLOCKS: AskGroup = {
         runsBlock('logic.forever', 'logic.while', 'logic.until', 'logic.repeat'),
       ],
     },
-    {
-      words: 'a melody that gets louder little by little',
-      checks: [isRealTune, changesVolume(1)],
-    },
-    {
-      words: 'put vibrato on a violin tune',
-      checks: [runsBlock('music.vibrato'), playsNotes(4)],
-    },
+    { words: 'a melody that gets louder little by little', checks: [isRealTune, getsLouder] },
+    { words: 'put vibrato on a violin tune', checks: [runsBlock('music.vibrato'), playsNotes(4)] },
     {
       words: 'short choppy notes (staccato) up the C scale and smooth ones (slur) coming down',
       checks: [runsBlock('music.staccato'), runsBlock('music.slur', 'music.tie'), playsNotes(14)],
     },
     {
       words: 'triplets!! 3 notes in the time of 2, a few times',
-      checks: [
-        either(runsBlock('music.simple-tuplet', 'music.tuplet'), playsTriplets),
-        playsNotes(6),
-      ],
+      checks: [playsTriplets, playsNotes(6)],
     },
     {
       words: 'arpeggio of a C major chord then F then G',
-      checks: [playsNotes(9), playsArpeggios('C E G', 'F A C', 'G B D')],
+      checks: [playsNotes(9), playsArpeggios('CEG', 'FAC', 'GBD')],
     },
     {
       words: 'make the turtle dance: a step on every kick drum, a turn on every snare',
@@ -110,14 +101,8 @@ export const BLOCKS: AskGroup = {
     {
       words: 'keep score in a box: each click adds 1 and prints it',
       checks: [
-        onEvent(
-          ['sensors.when-clicked', 'sensors.when-turtle-clicked'],
-          runsBlock('logic.change-by', 'logic.set'),
-        ),
-        onEvent(
-          ['sensors.when-clicked', 'sensors.when-turtle-clicked'],
-          runsBlock('logic.print', 'media.show', 'turtle.write'),
-        ),
+        onEvent(CLICKS, runsBlock('logic.change-by', 'logic.set')),
+        onEvent(CLICKS, showsWords),
       ],
     },
     {

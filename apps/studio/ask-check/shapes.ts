@@ -1,9 +1,9 @@
 import type { StageColor, StageDrawing, StagePoint } from '../../../plugins/stage/services';
 
-/** A colour on the screen: red, green and blue, each 0 to 255. */
+/** A color on the screen: red, green and blue, each 0 to 255. */
 export type Rgb = readonly [number, number, number];
 
-/** One thing drawn. Lines that go on from each other in one colour are one shape. */
+/** One thing drawn. Lines that go on from each other in one color are one shape. */
 export type Shape = {
   kind: 'line' | 'fill' | 'text';
   points: readonly StagePoint[];
@@ -44,10 +44,12 @@ function isGoingOn(last: Shape, next: Shape): boolean {
   const end = last.points.at(-1);
   const start = next.points[0];
   if (start === undefined || end === undefined) return false;
+  // A shape back at its first point is whole: what comes next is another one.
+  if (last.points.length > 2 && endsMeet(last.points)) return false;
   return last.color.join() === next.color.join() && distance(start, end) < SAME_POINT;
 }
 
-/** Every drawing as shapes, joining a line to the one before when it goes on from its end in the same colour. */
+/** Every drawing as shapes, joining a line to the one before when it goes on from its end in the same color. */
 export function joinLines(
   drawings: readonly TimedDrawing[],
   colorOf: (color: StageColor) => Rgb,
@@ -89,17 +91,18 @@ function clearPoints(points: readonly StagePoint[]): StagePoint[] {
     const last = kept.at(-1);
     if (last === undefined || distance(last, point) >= SAME_POINT) kept.push(point);
   }
-  const [first] = kept;
-  const last = kept.at(-1);
-  if (kept.length > 1 && first && last && distance(first, last) < SAME_POINT) kept.pop();
+  if (kept.length > 1 && endsMeet(kept)) kept.pop();
   return kept;
 }
 
-function isClosed({ kind, points }: Shape): boolean {
+function endsMeet(points: readonly StagePoint[]): boolean {
   const [first] = points;
   const last = points.at(-1);
-  if (first === undefined || last === undefined) return false;
-  return kind === 'fill' || distance(first, last) < SAME_POINT;
+  return first !== undefined && last !== undefined && distance(first, last) < SAME_POINT;
+}
+
+function isClosed({ kind, points }: Shape): boolean {
+  return kind === 'fill' || endsMeet(points);
 }
 
 /** Whether a shape is a circle. */
@@ -131,42 +134,28 @@ export function countCorners(shape: Shape): number {
 }
 
 type Range = readonly [number, number];
-type ColorRule = { hues?: readonly Range[]; strength?: Range; light: Range };
+type ColorRule = { hue?: Range; leastStrength?: number; light: Range };
 
-// Hue in degrees, strength (from grey to full colour) and light from 0 to 1. Neighbours overlap, since people name colours loosely.
+// Hue in degrees, where red is at 0 and may start below it, then strength (from gray to full color) and light, from 0
+// to 1. Neighbors overlap, since people name colors loosely. `dark` is black or any color near it.
 const COLOR_RULES = {
-  red: {
-    hues: [
-      [0, 18],
-      [338, 360],
-    ],
-    strength: [0.4, 1],
-    light: [0.2, 0.75],
-  },
-  orange: { hues: [[12, 46]], strength: [0.5, 1], light: [0.35, 0.8] },
-  yellow: { hues: [[38, 70]], strength: [0.4, 1], light: [0.35, 0.92] },
-  green: { hues: [[70, 172]], strength: [0.15, 1], light: [0.1, 0.85] },
-  blue: { hues: [[175, 260]], strength: [0.2, 1], light: [0.1, 0.92] },
-  purple: { hues: [[245, 325]], strength: [0.15, 1], light: [0.1, 0.85] },
-  pink: {
-    hues: [
-      [290, 360],
-      [0, 15],
-    ],
-    strength: [0.3, 1],
-    light: [0.5, 0.95],
-  },
-  brown: { hues: [[8, 48]], strength: [0.2, 1], light: [0.1, 0.55] },
+  red: { hue: [-22, 18], leastStrength: 0.4, light: [0.2, 0.75] },
+  orange: { hue: [12, 46], leastStrength: 0.5, light: [0.35, 0.8] },
+  yellow: { hue: [38, 70], leastStrength: 0.4, light: [0.35, 0.92] },
+  green: { hue: [70, 172], leastStrength: 0.15, light: [0.1, 0.85] },
+  blue: { hue: [175, 260], leastStrength: 0.2, light: [0.1, 0.92] },
+  purple: { hue: [245, 325], leastStrength: 0.15, light: [0.1, 0.85] },
+  brown: { hue: [8, 48], leastStrength: 0.2, light: [0.1, 0.55] },
   white: { light: [0.88, 1] },
   dark: { light: [0, 0.3] },
 } as const satisfies Record<string, ColorRule>;
 
-/** A colour's name as people say it. `dark` is black or any colour near it. */
+/** A color's name as people say it. */
 export type ColorName = keyof typeof COLOR_RULES;
 
 function hueOf([red, green, blue]: Rgb, most: number, spread: number): number {
   if (spread === 0) return 0;
-  if (most === red) return (60 * ((green - blue) / spread) + 360) % 360;
+  if (most === red) return ((60 * (green - blue)) / spread + 360) % 360;
   if (most === green) return 60 * ((blue - red) / spread) + 120;
   return 60 * ((red - green) / spread) + 240;
 }
@@ -175,18 +164,14 @@ function isWithin(value: number, [least, most]: Range): boolean {
   return value >= least && value <= most;
 }
 
-/** Whether people would call this colour by this name. */
+/** Whether people would call this color by this name. */
 export function isColor(color: Rgb, name: ColorName): boolean {
-  const { hues, strength, light }: ColorRule = COLOR_RULES[name];
+  const { hue, leastStrength = 0, light }: ColorRule = COLOR_RULES[name];
   const most = Math.max(...color);
-  const least = Math.min(...color);
-  const lightness = (most + least) / 510;
-  const spread = most - least;
-  const isEnd = lightness === 0 || lightness === 1;
-  // Rounding can take a full colour a hair over 1.
-  const colorStrength = isEnd ? 0 : Math.min(1, spread / 255 / (1 - Math.abs(2 * lightness - 1)));
-  const hue = hueOf(color, most, spread);
-  if (!isWithin(lightness, light)) return false;
-  if (strength !== undefined && !isWithin(colorStrength, strength)) return false;
-  return hues === undefined || hues.some((range) => isWithin(hue, range));
+  const spread = most - Math.min(...color);
+  const lightness = (2 * most - spread) / 510;
+  const strength = spread === 0 ? 0 : spread / 255 / (1 - Math.abs(2 * lightness - 1));
+  const degrees = hueOf(color, most, spread);
+  const hasHue = !hue || isWithin(degrees, hue) || isWithin(degrees - 360, hue);
+  return hasHue && strength >= leastStrength && isWithin(lightness, light);
 }

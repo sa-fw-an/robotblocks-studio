@@ -1,114 +1,89 @@
 import type { AskGroup } from '../ask-types';
+import { keepsDrums, keepsPicture, keepsTune } from '../checks/change-checks';
 import {
-  addsBass,
-  changesSpeed,
-  keepsDrums,
-  keepsPicture,
-  keepsSpeed,
-  keepsTune,
-  playsAgain,
-} from '../checks/change-checks';
-import {
+  hasBass,
   hasNote,
   isInKey,
+  playsAtTempo,
   playsDrums,
   playsInstrument,
   playsNoDrums,
-  playsAtTempo,
   playsNotes,
 } from '../checks/music-checks';
-import { drawsColors, drawsPolygons, drawsCircles, writes } from '../checks/picture-checks';
+import { drawsCircles, drawsColors, drawsPolygons, writes } from '../checks/picture-checks';
 import { TUNE, TUNE_AND_DRUMS, TUNE_AND_SQUARE } from './open-projects';
 
 /** Changes to a project someone made, which must keep the rest of it. */
 export const CHANGES: AskGroup = {
   name: 'changes',
   asks: [
-    {
-      words: 'faster',
-      open: { code: TUNE_AND_DRUMS },
-      checks: [changesSpeed('faster'), keepsTune(), keepsDrums],
-    },
+    { words: 'faster', open: TUNE_AND_DRUMS, checks: [keepsTune('faster'), keepsDrums] },
     {
       words: 'its too fast for my students, slow it down a bit',
-      open: { example: 'twinkle-twinkle.json' },
-      checks: [changesSpeed('slower'), keepsTune()],
+      example: 'twinkle-twinkle.json',
+      checks: [keepsTune('slower')],
     },
     {
       words: 'remove the drums',
-      open: { code: TUNE_AND_DRUMS },
-      checks: [playsNoDrums, keepsTune(), keepsSpeed],
+      open: TUNE_AND_DRUMS,
+      checks: [playsNoDrums, keepsTune('same speed')],
     },
-    {
-      words: 'add a bass line',
-      open: { code: TUNE },
-      checks: [addsBass, keepsTune(), keepsSpeed],
-    },
+    { words: 'add a bass line', open: TUNE, checks: [hasBass, keepsTune('same speed')] },
     {
       words: 'add drums pls and make it 120',
-      open: { code: TUNE },
+      open: TUNE,
       checks: [playsDrums(8), playsAtTempo(120), keepsTune()],
     },
     {
       words: 'transpose everything up a whole step',
-      open: { example: 'hot-cross-buns.json' },
-      checks: [keepsTune(2)],
+      example: 'hot-cross-buns.json',
+      checks: [keepsTune('any speed', 2)],
     },
     {
       words: 'an octave higher and on flute',
-      open: { code: TUNE },
-      checks: [keepsTune(12), playsInstrument(/flute/)],
+      open: TUNE,
+      checks: [keepsTune('any speed', 12), playsInstrument(/flute/)],
     },
     {
       words: 'change the instrument to guitar',
-      open: { example: 'twinkle-twinkle.json' },
-      checks: [playsInstrument(/guitar/), keepsTune(), keepsSpeed],
+      example: 'twinkle-twinkle.json',
+      checks: [playsInstrument(/guitar/), keepsTune('same speed')],
     },
     {
       words: 'the square should be blue not red. dont touch the music',
-      open: { code: TUNE_AND_SQUARE },
-      checks: [
-        drawsColors('blue'),
-        drawsPolygons(4, 1, 'blue'),
-        keepsPicture,
-        keepsTune(),
-        keepsSpeed,
-      ],
+      open: TUNE_AND_SQUARE,
+      checks: [drawsPolygons(4, 1, 'blue'), keepsPicture, keepsTune('same speed')],
     },
-    {
-      words: 'repeat the tune twice',
-      open: { code: TUNE },
-      checks: [playsAgain(2), keepsTune()],
-    },
+    { words: 'repeat the tune twice', open: TUNE, checks: [playsNotes(32, 32), keepsTune()] },
     {
       words: 'quita el piano y pon un violín, y añade un círculo verde',
-      open: { code: TUNE },
+      open: TUNE,
       checks: [playsInstrument(/violin/), keepsTune(), drawsCircles(1), drawsColors('green')],
     },
     {
       words: 'धुन को थोड़ा धीमा करो, बाकी सब वैसा ही रहे',
-      open: { code: TUNE_AND_DRUMS },
-      checks: [changesSpeed('slower'), keepsTune(), keepsDrums],
+      open: TUNE_AND_DRUMS,
+      checks: [keepsTune('slower'), keepsDrums],
     },
     {
       words: 'make it minor',
-      open: { code: TUNE },
+      open: TUNE,
       checks: [isInKey('C', 'minor'), hasNote('Eb'), playsNotes(16)],
     },
     {
       words: 'put lyrics on it: "one two three four, now we learn a little more"',
-      open: { code: TUNE },
+      open: TUNE,
       checks: [writes(/one.*two.*three.*four.*learn.*little.*more/i), keepsTune()],
     },
     {
       words: 'draw a triangle next to the square',
-      open: { code: TUNE_AND_SQUARE },
-      checks: [drawsPolygons(3), keepsPicture, keepsTune(), keepsSpeed],
+      open: TUNE_AND_SQUARE,
+      checks: [drawsPolygons(3), keepsPicture, keepsTune('same speed')],
     },
     {
       words: 'take out the third voice (the snare one), keep the others, its a round',
-      open: { example: 'frere-jacques.json' },
-      checks: [playsNoDrums, keepsTune(), keepsSpeed],
+      example: 'frere-jacques.json',
+      checks: [playsNoDrums, keepsTune('same speed')],
     },
   ],
 };

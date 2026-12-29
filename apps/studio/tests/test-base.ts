@@ -10,7 +10,7 @@ import type {
   PluginContents,
   SentMessage,
 } from '@rbs/plugin-api';
-import type { SoundService } from '../../../plugins/sound/services';
+import type { SoundMicService, SoundService } from '../../../plugins/sound/services';
 import { catalog } from '../src/catalog';
 import type { PeopleStore } from '@rbs/app';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
@@ -53,6 +53,15 @@ export const quietSoundService: SoundService = {
   bendNow: () => undefined,
   releaseNow: () => undefined,
   playPreview: () => () => undefined,
+};
+
+/** A headless run never opens the microphone, so it always hears silence. */
+export const silentMic: SoundMicService = {
+  open: () => Promise.resolve(false),
+  read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
+  close: () => undefined,
+  startRecording: () => Promise.resolve(false),
+  stopRecording: () => Promise.resolve(undefined),
 };
 
 const quietSound = definePlugin({

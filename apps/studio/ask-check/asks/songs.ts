@@ -3,7 +3,6 @@ import {
   hasBass,
   hasMeter,
   hasPartsTogether,
-  hitsExactly,
   isInKey,
   isRealTune,
   lastsBars,
@@ -12,9 +11,8 @@ import {
   playsDrums,
   playsInstrument,
   playsInThree,
-  playsNotes,
   playsNoDrums,
-  playsNoNotes,
+  playsNotes,
   playsTune,
   swings,
 } from '../checks/music-checks';
@@ -32,10 +30,7 @@ export const SONGS: AskGroup = {
       words: 'can u make a sad piano peice in a minor, slow, abt 8 bars. no drums pls',
       checks: [lastsBars(8), isInKey('A', 'minor'), playsInstrument(/piano/), playsNoDrums],
     },
-    {
-      words: 'lofi beat to study to',
-      checks: [lastsBars(8), playsDrums(24), hasPartsTogether],
-    },
+    { words: 'lofi beat to study to', checks: [lastsBars(8), playsDrums(24), hasPartsTogether] },
     {
       words: 'a waltz in G major for violin and cello',
       checks: [
@@ -63,10 +58,7 @@ export const SONGS: AskGroup = {
     },
     {
       words: 'play exactly this: C4 D4 E4 C4 E4 C4 E4, D4 E4 F4 F4 E4 D4 F4. all quarter notes',
-      checks: [
-        playsTune('those notes', [0, 2, 4, 0, 4, 0, 4, 2, 4, 5, 5, 4, 2, 5]),
-        playsNotes(14),
-      ],
+      checks: [playsTune('those notes', [0, 2, 4, 0, 4, 0, 4, 2, 4, 5, 5, 4, 2, 5])],
     },
     {
       words: 'Hazme una canción alegre con batería, en re mayor, a 130 de tempo',
@@ -95,7 +87,7 @@ export const SONGS: AskGroup = {
     {
       words:
         'I teach grade 2. just a steady beat 16 times with a clap, nothing else, so they can count',
-      checks: [playsDrums(16, /clap/), playsNoNotes, hitsExactly(16)],
+      checks: [playsDrums(16, /clap/), playsNotes(0, 0), playsDrums(16, /./, 16)],
     },
     {
       words: 'smth jazzy for saxophone w/ swing, 5/4 if u can',

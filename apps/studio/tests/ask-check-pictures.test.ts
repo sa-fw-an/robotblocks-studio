@@ -1,5 +1,4 @@
 import { expect, test } from 'vitest';
-import type { Check } from '../ask-check/ask-types';
 import { notes, start } from '../ask-check/asks/open-projects';
 import { keepsPicture } from '../ask-check/checks/change-checks';
 import {
@@ -7,7 +6,6 @@ import {
   drawsCircles,
   drawsColors,
   drawsGrowingCircles,
-  drawsNothing,
   drawsPolygons,
   drawsShapes,
   drawsWhileItPlays,
@@ -19,8 +17,7 @@ import {
 } from '../ask-check/checks/picture-checks';
 import { isColor } from '../ask-check/shapes';
 import type { ColorName, Rgb } from '../ask-check/shapes';
-import { checkMade } from './ask-check-base';
-import type { MadeAnswer } from './ask-check-base';
+import { song, testChecks } from './ask-check-base';
 
 // Hues, as the app's color blocks take them.
 const [RED, YELLOW, GREEN, BLUE] = [0, 20, 40, 70];
@@ -33,84 +30,80 @@ const polygon = (x: number, y: number, corners: number, side = 200) =>
   `${go(x, y)} for (let i = 0; i < ${corners}; i++) { await mouse.forward(${side}); await mouse.right(${360 / corners}); }`;
 const fill = (body: string) => `await mouse.fill(async () => { ${body} });`;
 const color = (hue: number) => `await mouse.setColor(${hue});`;
-const picture = (body: string): MadeAnswer => ({ code: start(1, body) });
 
 // Four corners by place, not by turning.
 const SQUARE_BY_PLACE = `${go(0, 0)} await mouse.setXY(0, 200); await mouse.setXY(200, 200); await mouse.setXY(200, 0); await mouse.setXY(0, 0);`;
+const FOUR_SIDES = 'await mouse.forward(90); await mouse.right(90);'.repeat(4);
 const SQUARE = polygon(0, 0, 4);
 const FLAG = [RED, YELLOW, GREEN].map(
   (hue, row) => `${color(hue)} ${fill(polygon(0, -row * 200, 4))}`,
 );
 
-type Case = [name: string, check: Check, right: MadeAnswer[], wrong: MadeAnswer[]];
-
-const CASES: Case[] = [
+testChecks([
   [
     'drawsShapes',
     drawsShapes(2),
-    [picture(SQUARE + circle(-300, 0, 50))],
-    [picture(SQUARE), picture(`${SQUARE}${circle(0, 0, 9)} await mouse.clear(); ${SQUARE}`)],
+    [song(SQUARE + circle(-300, 0, 50))],
+    [song(SQUARE), song(`${SQUARE}${circle(0, 0, 9)} await mouse.clear(); ${SQUARE}`)],
   ],
-  ['drawsNothing', drawsNothing, [picture(notes('C4'))], [picture(SQUARE)]],
   [
     'drawsColors',
     drawsColors('red', 'blue'),
     [
-      picture(`${color(RED)} ${SQUARE} ${color(BLUE)} ${SQUARE}`),
-      picture(`await mouse.setBackground(${BLUE}); ${color(RED)} ${SQUARE}`),
+      song(`${color(RED)} ${SQUARE} ${color(BLUE)} ${SQUARE}`),
+      song(`await mouse.setBackground(${BLUE}); ${color(RED)} ${SQUARE}`),
     ],
-    [picture(`${color(RED)} ${SQUARE}`)],
+    [song(`${color(RED)} ${SQUARE}`)],
   ],
-  [
-    'usesColors',
-    usesColors(3),
-    [picture(FLAG.join('\n'))],
-    [picture(color(RED) + SQUARE + SQUARE)],
-  ],
+  ['usesColors', usesColors(3), [song(FLAG.join('\n'))], [song(color(RED) + SQUARE + SQUARE)]],
   [
     'drawsCircles',
     drawsCircles(1),
-    [picture(circle(0, 0, 80)), picture(fill(circle(0, 0, 80))), picture(polygon(0, 0, 36, 20))],
+    [song(circle(0, 0, 80)), song(fill(circle(0, 0, 80))), song(polygon(0, 0, 36, 20))],
     [
-      picture(SQUARE),
-      picture(`${go(0, 0)} await mouse.arc(270, 80);`),
-      picture('await mouse.bezier(100, 200);'),
+      song(SQUARE),
+      song(`${go(0, 0)} await mouse.arc(270, 80);`),
+      song('await mouse.bezier(100, 200);'),
     ],
   ],
   [
     'drawsPolygons',
     drawsPolygons(4),
-    [picture(SQUARE), picture(SQUARE_BY_PLACE), picture(fill(SQUARE))],
+    [song(SQUARE), song(SQUARE_BY_PLACE), song(fill(SQUARE))],
     [
-      picture(polygon(0, 0, 3)),
-      picture(circle(0, 0, 90)),
-      picture(
-        `${go(0, 0)} await mouse.forward(90); await mouse.right(90); await mouse.forward(90);`,
-      ),
+      song(polygon(0, 0, 3)),
+      song(circle(0, 0, 90)),
+      song(`${go(0, 0)} await mouse.forward(90); await mouse.right(90); await mouse.forward(90);`),
     ],
+  ],
+  [
+    'drawsPolygons, from one corner',
+    drawsPolygons(4, 3),
+    [song(`${FOUR_SIDES} await mouse.right(30);`.repeat(3))],
+    [song(FOUR_SIDES.repeat(2))],
   ],
   [
     'drawsPolygons in a color',
     drawsPolygons(6, 1, 'red'),
-    [picture(color(RED) + polygon(0, 0, 6))],
-    [picture(color(BLUE) + polygon(0, 0, 6))],
+    [song(color(RED) + polygon(0, 0, 6))],
+    [song(color(BLUE) + polygon(0, 0, 6))],
   ],
   [
     'fillsStage',
     fillsStage(150, 150),
-    [picture(SQUARE)],
+    [song(SQUARE)],
     [
-      picture(polygon(0, 0, 4, 50)),
-      picture(`await mouse.wrap('off', async () => { ${polygon(900, 900, 4)} });`),
-      picture(notes('C4')),
+      song(polygon(0, 0, 4, 50)),
+      song(`await mouse.wrap('off', async () => { ${polygon(900, 900, 4)} });`),
+      song(notes('C4')),
     ],
   ],
   [
     'stacksColors',
     stacksColors('red', 'yellow', 'green'),
-    [picture(FLAG.join('\n')), picture(FLAG.toReversed().join('\n'))],
+    [song(FLAG.join('\n')), song(FLAG.toReversed().join('\n'))],
     [
-      picture(
+      song(
         color(GREEN) +
           fill(polygon(0, 0, 4)) +
           color(YELLOW) +
@@ -124,34 +117,34 @@ const CASES: Case[] = [
     'writes',
     writes(/zoya/i),
     [
-      picture("await mouse.write('ZOYA', 90);"),
-      picture("await mouse.print('Zoya');"),
-      picture("await mouse.write('ZO', 90); await mouse.write('YA', 90);"),
-      picture("await mouse.print('Zo-'); await mouse.print('ya');"),
+      song("await mouse.write('ZOYA', 90);"),
+      song("await mouse.print('Zoya');"),
+      song("await mouse.write('ZO', 90); await mouse.write('YA', 90);"),
+      song("await mouse.print('Zo-'); await mouse.print('ya');"),
     ],
-    [picture("await mouse.write('ZOE', 90);"), picture(SQUARE)],
+    [song("await mouse.write('ZOE', 90);"), song(SQUARE)],
   ],
   [
     'drawsGrowingCircles',
     drawsGrowingCircles,
-    [picture(circle(-200, 0, 20) + circle(0, 0, 40) + circle(200, 0, 60))],
-    [picture(circle(-200, 0, 20) + circle(0, 0, 60) + circle(200, 0, 40))],
+    [song(circle(-200, 0, 20) + circle(0, 0, 40) + circle(200, 0, 60))],
+    [song(circle(-200, 0, 20) + circle(0, 0, 60) + circle(200, 0, 40))],
   ],
   [
     'drawsCircleInside',
     drawsCircleInside('blue', 'yellow'),
-    [picture(color(BLUE) + SQUARE + color(YELLOW) + circle(100, 100, 40))],
-    [picture(color(BLUE) + SQUARE + color(YELLOW) + circle(-100, 100, 40))],
+    [song(color(BLUE) + SQUARE + color(YELLOW) + circle(100, 100, 40))],
+    [song(color(BLUE) + SQUARE + color(YELLOW) + circle(-100, 100, 40))],
   ],
-  ['fillsNothing', fillsNothing, [picture(SQUARE)], [picture(fill(SQUARE))]],
+  ['fillsNothing', fillsNothing, [song(SQUARE)], [song(fill(SQUARE))]],
   [
     'drawsWhileItPlays',
     drawsWhileItPlays,
     [
       { code: start(1, notes('C4 D4 E4')) + start(2, SQUARE) },
-      picture(notes('C4') + SQUARE + notes('D4')),
+      song(notes('C4') + SQUARE + notes('D4')),
     ],
-    [picture(notes('C4 D4 E4') + SQUARE)],
+    [song(notes('C4 D4 E4') + SQUARE)],
   ],
   [
     'keepsPicture',
@@ -159,15 +152,7 @@ const CASES: Case[] = [
     [{ before: start(1, SQUARE), code: start(1, color(BLUE) + SQUARE + polygon(-300, 0, 3)) }],
     [{ before: start(1, SQUARE), code: start(1, polygon(-300, 0, 3)) }],
   ],
-];
-
-test.each(CASES)(
-  '%s takes each right answer and turns down each wrong one',
-  async (_name, check, right, wrong) => {
-    for (const made of right) expect(await checkMade(check, made)).toBeUndefined();
-    for (const made of wrong) expect(await checkMade(check, made)).toBeTypeOf('string');
-  },
-);
+]);
 
 test('each color goes by the name people give it, and by no far name', () => {
   const named: [Rgb, ColorName, ColorName][] = [
@@ -178,7 +163,6 @@ test('each color goes by the name people give it, and by no far name', () => {
     [[0, 0, 128], 'blue', 'orange'],
     [[135, 206, 235], 'blue', 'white'],
     [[128, 0, 128], 'purple', 'green'],
-    [[255, 105, 180], 'pink', 'yellow'],
     [[139, 69, 19], 'brown', 'purple'],
     [[255, 255, 255], 'white', 'dark'],
     [[25, 25, 60], 'dark', 'white'],

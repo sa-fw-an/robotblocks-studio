@@ -1,5 +1,5 @@
 import type { AskGroup } from '../ask-types';
-import { both, either } from '../checks/any-check';
+import { either } from '../checks/count-check';
 import { isRealTune, playsNotes } from '../checks/music-checks';
 import {
   drawsCircleInside,
@@ -16,7 +16,7 @@ import {
   writes,
 } from '../checks/picture-checks';
 
-/** Pictures: the shapes, colours and places that were asked for, big enough to see. */
+/** Pictures: the shapes, colors and places that were asked for, big enough to see. */
 export const PICTURES: AskGroup = {
   name: 'pictures',
   asks: [
@@ -28,10 +28,7 @@ export const PICTURES: AskGroup = {
       words: 'night sky w stars n a moon',
       checks: [drawsColors('dark'), drawsShapes(12), drawsCircles(1), fillsStage(800, 300)],
     },
-    {
-      words: 'red hexagon',
-      checks: [drawsPolygons(6, 1, 'red'), fillsStage(80, 80)],
-    },
+    { words: 'red hexagon', checks: [drawsPolygons(6, 1, 'red'), fillsStage(80, 80)] },
     {
       words: 'the flag of india with the wheel in the middle',
       checks: [stacksColors('orange', 'white', 'green'), drawsColors('blue'), fillsStage(400, 250)],
@@ -72,13 +69,11 @@ export const PICTURES: AskGroup = {
       words: 'write my name ZOYA really big in the center, purple',
       checks: [
         drawsColors('purple'),
-        either(writes(/zoya/i), both(drawsShapes(4), fillsStage(400, 100))),
+        either(writes(/zoya/i), drawsShapes(4)),
+        either(writes(/zoya/i), fillsStage(400, 100)),
       ],
     },
-    {
-      words: 'chess board 8x8',
-      checks: [drawsPolygons(4, 32), fillsStage(300, 300)],
-    },
+    { words: 'chess board 8x8', checks: [drawsPolygons(4, 32), fillsStage(300, 300)] },
     {
       words: 'draw a tree and play a calm tune while its drawing',
       checks: [

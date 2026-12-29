@@ -1,5 +1,5 @@
 import { isPlainObject, pluggedBlockId } from '@rbs/plugin-api';
-import type { BlockId, HeadlessRender, PlainValue, Project, SentMessage } from '@rbs/plugin-api';
+import type { BlockId, HeadlessRender, PlainValue, Project } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../../../plugins/sound/services';
 import type { StageColor, StageDrawing, StageService } from '../../../plugins/stage/services';
 import type { TestBase } from '../tests/test-base';
@@ -24,7 +24,7 @@ export type HeardNote = {
 };
 
 /** A drum or another sound with no pitch, by its full name, like `drums.kick`. */
-export type HeardHit = { at: number; drum: string };
+type HeardHit = { at: number; drum: string };
 
 /** What one run of a project does. */
 export type Played = {
@@ -32,8 +32,8 @@ export type Played = {
   hits: HeardHit[];
   shapes: Shape[];
   background: Rgb | undefined;
-  // How long a whole note lasts, for each note played, so a check can work out the speed.
-  wholeNoteSeconds: number[];
+  // How long a whole note lasts, by the middle one of the notes played, or nothing when none is.
+  wholeNote: number | undefined;
   // Each meter set, like `3/4`.
   meters: string[];
   printed: string[];
@@ -46,37 +46,35 @@ export type Played = {
 /** A project with its run, and what each stack that waits for an event, like a key, adds to it when the event comes. */
 export type PlayedProject = Played & {
   project: Project;
-  events: { block: string; slots: Record<string, unknown>; played: Played }[];
+  events: { block: string; slots: string; played: Played }[];
 };
 
-function bookingsNamed<Data>(render: HeadlessRender, name: string): Data[] {
+function bookingsNamed<Data>({ bookings }: HeadlessRender, name: string): Data[] {
   // A checked boundary: only the plugin that owns a name can record it, always in this shape.
-  return render.bookings
-    .filter((booking) => booking.name === name)
-    .map((booking) => booking.data as Data);
+  return bookings.filter((booking) => booking.name === name).map(({ data }) => data as Data);
 }
 
-function dataOf(message: SentMessage) {
-  return isPlainObject(message.data) ? message.data : {};
+function messagesNamed({ messages }: HeadlessRender, name: string) {
+  return messages
+    .filter((message) => message.name === name)
+    .map(({ data }) => (isPlainObject(data) ? data : {}));
 }
 
 function readText(value: PlainValue | undefined): string {
   return typeof value === 'object' ? JSON.stringify(value) : String(value);
 }
 
-function messagesNamed(render: HeadlessRender, name: string) {
-  return render.messages.filter((message) => message.name === name).map(dataOf);
-}
-
 function readFractionText(value: PlainValue | undefined): number {
-  const [top, bottom = 1] = readText(value).split('/').map(Number);
-  return (top ?? 0) / bottom;
+  const [top = 0, bottom = 1] = readText(value).split('/').map(Number);
+  return top / bottom;
 }
 
-function wholeNoteSeconds(render: HeadlessRender): number[] {
-  return messagesNamed(render, 'music.notePlayed')
+function readWholeNote(render: HeadlessRender): number | undefined {
+  const lengths = messagesNamed(render, 'music.notePlayed')
     .map(({ length, noteValue }) => Number(length) / readFractionText(noteValue))
-    .filter((seconds) => Number.isFinite(seconds) && seconds > 0);
+    .filter((seconds) => Number.isFinite(seconds) && seconds > 0)
+    .toSorted((first, second) => first - second);
+  return lengths[Math.floor(lengths.length / 2)];
 }
 
 function readShapes(render: HeadlessRender, colorOf: (color: StageColor) => Rgb): Shape[] {
@@ -116,7 +114,7 @@ function readPlayed(project: Project, render: HeadlessRender, stage: StageServic
       .map(({ at, instrument }) => ({ at, drum: instrument })),
     shapes: readShapes(render, colorOf),
     background: background && colorOf(background),
-    wholeNoteSeconds: wholeNoteSeconds(render),
+    wholeNote: readWholeNote(render),
     meters: messagesNamed(render, 'music.meterChanged').map(
       ({ beatsPerBar, beatValue }) => `${readText(beatsPerBar)}/${1 / readFractionText(beatValue)}`,
     ),
@@ -140,43 +138,30 @@ async function play(base: TestBase, project: Project): Promise<Played> {
 
 // The project with this stack started by Play too, after every other stack, so the boxes they set are there.
 function startingToo(project: Project, top: BlockId): Project {
-  const block = project.blocks[top];
-  const isThisStack = (stack: Project['stacks'][number]) => stack.top === top;
+  const { stacks, blocks } = project;
+  const isOwn = (stack: Project['stacks'][number]) => stack.top === top;
+  const started = { ...blocks[top], name: 'logic.start', slots: {} };
   return {
     ...project,
-    stacks: project.stacks.toSorted(
-      (first, second) => Number(isThisStack(first)) - Number(isThisStack(second)),
-    ),
-    blocks: { ...project.blocks, [top]: { ...block, name: 'logic.start', slots: {} } },
+    stacks: [...stacks.filter((stack) => !isOwn(stack)), ...stacks.filter(isOwn)],
+    blocks: { ...blocks, [top]: started },
   };
 }
 
 // What is in `all` and not in `known`: each known thing takes away one like it.
-function takeAway<Thing>(
-  all: readonly Thing[],
-  known: readonly Thing[],
-  keyOf: (thing: Thing) => string,
-): Thing[] {
-  const left = new Map<string, number>();
-  for (const thing of known) left.set(keyOf(thing), (left.get(keyOf(thing)) ?? 0) + 1);
-  return all.filter((thing) => {
-    const count = left.get(keyOf(thing)) ?? 0;
-    left.set(keyOf(thing), count - 1);
-    return count <= 0;
-  });
+function takeAway<Thing>(all: readonly Thing[], known: readonly Thing[]): Thing[] {
+  const left = Map.groupBy(known, (thing) => JSON.stringify(thing));
+  return all.filter((thing) => left.get(JSON.stringify(thing))?.pop() === undefined);
 }
 
 function whatIsAdded(withEvent: Played, without: Played): Played {
-  const byText = (text: string) => text;
   return {
     ...withEvent,
-    notes: takeAway(withEvent.notes, without.notes, ({ at, pitch }) => `${at} ${pitch}`),
-    hits: takeAway(withEvent.hits, without.hits, ({ at, drum }) => `${at} ${drum}`),
-    shapes: takeAway(withEvent.shapes, without.shapes, ({ at, points }) =>
-      JSON.stringify([at, points]),
-    ),
-    printed: takeAway(withEvent.printed, without.printed, byText),
-    ranBlocks: takeAway(withEvent.ranBlocks, without.ranBlocks, byText),
+    notes: takeAway(withEvent.notes, without.notes),
+    hits: takeAway(withEvent.hits, without.hits),
+    shapes: takeAway(withEvent.shapes, without.shapes),
+    printed: takeAway(withEvent.printed, without.printed),
+    ranBlocks: takeAway(withEvent.ranBlocks, without.ranBlocks),
   };
 }
 
@@ -189,7 +174,7 @@ export async function playProject(base: TestBase, project: Project): Promise<Pla
     // An action's or a tool's trigger is a word: only an event's names a message.
     if (block === undefined || typeof findTrigger(base, block.name) !== 'object') continue;
     const withEvent = await play(base, startingToo(project, top));
-    const slots = { ...block.slots };
+    const slots = JSON.stringify(Object.values(block.slots ?? {}));
     events.push({ block: block.name, slots, played: whatIsAdded(withEvent, played) });
   }
   return { ...played, project, events };

@@ -23,6 +23,10 @@ It needs an AI key and the internet, so it is never part of `pnpm check`, `pnpm 
    pnpm --filter @rbs/studio ask-check "pictures"
    ```
 
+   `--asks my-asks.ts` runs another file that exports `ASK_GROUPS`, with its answers kept beside it. It imports
+   checks like `/ask-check/checks/music-checks.ts`. Asks nobody has seen show if a change helps in general, or
+   only on these 100.
+
    For a server at another address, set `VITE_RBS_SERVER`, like `VITE_RBS_SERVER=http://127.0.0.1:8797`.
 
 A whole run takes about 20 minutes on a free plan and 110 to 130 calls. That counts in your provider's daily limit.

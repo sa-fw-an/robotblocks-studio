@@ -3,7 +3,7 @@ import { askBuilder } from '../../../plugins/ai/ask-builder';
 import type { BuilderMessage } from '../../../plugins/ai/ask-builder';
 import type { ChatReply } from '../../../plugins/ai/chat-history';
 import type { CodeService } from '../../../plugins/code/services';
-import { readFileSync } from 'node:fs';
+import { readExampleFile } from '../tests/example-base';
 import type { Ask, Outcome } from './ask-types';
 import { firstProjectText, openStudio, workedOnText } from './open-studio';
 import type { Studio } from './open-studio';
@@ -12,33 +12,24 @@ import type { Studio } from './open-studio';
 const PLAY_FIRST_SECONDS = 8;
 const TICK_SECONDS = 0.025;
 
-/** One ask's outcome and the steps the app told of, or nothing with the app's words for why there is no answer. */
-export type Answer = { outcome: Outcome; steps: string[] } | { noAnswer: string };
+/** One ask's outcome, or the app's words for why there is no answer. */
+export type Answer = { outcome: Outcome } | { noAnswer: string };
 
-function codeOf({ base }: Studio): CodeService {
-  return base.kernel.apiFor('ai').services.get<CodeService>('code');
-}
-
-function projectFromCode(studio: Studio, code: string): string {
-  const project = codeOf(studio).tryOut(code, 'replace');
-  if (project === undefined) {
-    throw new Error(`The app can't read it: ${codeOf(studio).findProblem(code) ?? ''}`);
-  }
-  return workedOnText(project);
+function putCode({ base }: Studio, code: string): void {
+  const problem = base.kernel.apiFor('ai').services.get<CodeService>('code').put(code, 'replace');
+  if (problem !== undefined) throw new Error(problem);
 }
 
 /** Opens the project an ask is about, as someone who worked on it would have it. */
-export function openAskProject(studio: Studio, { open, changedTo }: Ask): void {
+export function openAskProject(studio: Studio, { open, example, changedTo }: Ask): void {
   const { program } = studio.base;
-  if (open === undefined) program.open(firstProjectText());
-  else if ('code' in open) program.open(projectFromCode(studio, open.code));
-  else {
-    const file = new URL(`../examples/${open.example}`, import.meta.url);
-    program.open(readFileSync(file, 'utf8'));
+  program.open(example === undefined ? firstProjectText() : readExampleFile(example));
+  if (open !== undefined) {
+    putCode(studio, open);
+    // Opened afresh, so there is nothing to undo.
+    program.open(workedOnText(program.read()));
   }
-  if (changedTo === undefined) return;
-  const problem = codeOf(studio).put(changedTo, 'replace');
-  if (problem !== undefined) throw new Error(problem);
+  if (changedTo !== undefined) putCode(studio, changedTo);
 }
 
 // Someone who asks about their project has pressed Play before.
@@ -65,17 +56,14 @@ export async function askInStudio(ask: Ask): Promise<Answer> {
   const studio = await openStudio();
   const { program } = studio.base;
   openAskProject(studio, ask);
-  if (ask.open !== undefined) await playFirst(studio);
+  if (ask.open !== undefined || ask.example !== undefined) await playFirst(studio);
   const before = program.read();
   const reply = await askIn(studio, ask);
   if ('words' in reply) return { noAnswer: reply.words };
-  const { text, code, problem, steps = [] } = reply.message;
+  const { text, code, problem } = reply.message;
   // The Builder has put its program in; the Helper's goes in at a press of its button.
   const isWaiting = ask.mode === 'helper' && code !== undefined && problem === undefined;
-  if (isWaiting) codeOf(studio).put(code, 'replace');
+  if (isWaiting) putCode(studio, code);
   const after = program.read();
-  return {
-    steps: steps.map(({ words }) => words),
-    outcome: { words: text, actions: studio.actionsRun, before, after, code, problem },
-  };
+  return { outcome: { words: text, actions: studio.actionsRun, before, after, code, problem } };
 }

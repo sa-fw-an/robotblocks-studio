@@ -1,6 +1,8 @@
-import type { Check, JudgedOutcome } from '../ask-types';
+import type { Check } from '../ask-types';
+import type { Played } from '../play-project';
 import { countCorners, edgesOf, isCircle, isColor } from '../shapes';
 import type { ColorName, Shape } from '../shapes';
+import { hasCount } from './count-check';
 
 // The stage is 1200 wide and 900 high, with its middle at 0, 0.
 const STAGE_RIGHT = 600;
@@ -10,17 +12,11 @@ const ON_STAGE_SHARE = 0.7;
 // Seconds of tune left when the drawing starts, for the two to be together.
 const LEAST_OVERLAP = 0.1;
 
-export function drawsShapes(least: number): Check {
-  return ({ after }) =>
-    after.shapes.length >= least
-      ? undefined
-      : `it draws ${after.shapes.length} shapes, not ${least} or more`;
+export function drawsShapes(least: number, most?: number): Check {
+  return hasCount('shapes', ({ shapes }) => shapes, least, most);
 }
 
-export const drawsNothing: Check = ({ after }) =>
-  after.shapes.length === 0 ? undefined : `it draws ${after.shapes.length} shapes`;
-
-/** Each of these colours is in the drawing or the background. */
+/** Each of these colors is in the drawing or the background. */
 export function drawsColors(...names: readonly ColorName[]): Check {
   return ({ after: { shapes, background } }) => {
     const colors = [...shapes.map(({ color }) => color), ...(background ? [background] : [])];
@@ -30,67 +26,60 @@ export function drawsColors(...names: readonly ColorName[]): Check {
 }
 
 export function usesColors(least: number): Check {
-  return ({ after: { shapes } }) => {
-    const count = new Set(shapes.map(({ color }) => color.join())).size;
-    return count >= least ? undefined : `it draws in ${count} colors, not ${least} or more`;
-  };
+  const find = ({ shapes }: Played) => [...new Set(shapes.map(({ color }) => color.join()))];
+  return hasCount('colors', find, least);
 }
 
 export function drawsCircles(least: number): Check {
-  return ({ after }) => {
-    const count = after.shapes.filter(isCircle).length;
-    return count >= least ? undefined : `it draws ${count} circles, not ${least}`;
-  };
+  return hasCount('circles', ({ shapes }) => shapes.filter(isCircle), least);
 }
 
-/** Closed shapes with this many corners, in one colour if given. */
+/** Closed shapes with this many corners, in one color if given. */
 export function drawsPolygons(corners: number, least = 1, color?: ColorName): Check {
-  return ({ after }) => {
-    const count = after.shapes.filter(
-      (shape) =>
-        countCorners(shape) === corners && (color === undefined || isColor(shape.color, color)),
-    ).length;
-    if (count >= least) return undefined;
-    return `it draws ${count} ${color ?? ''} shapes with ${corners} corners, not ${least}`;
-  };
+  const isWanted = (shape: Shape) =>
+    countCorners(shape) === corners && (color === undefined || isColor(shape.color, color));
+  const what = `${color ?? ''} shapes with ${corners} corners`;
+  return hasCount(what, ({ shapes }) => shapes.filter(isWanted), least);
 }
 
-function onStageShare(shapes: readonly Shape[]): number {
-  const onStage = shapes.filter(({ points }) => {
-    const { left, right, bottom, top } = edgesOf(points);
-    const [x, y] = [(left + right) / 2, (bottom + top) / 2];
-    return Math.abs(x) <= STAGE_RIGHT && Math.abs(y) <= STAGE_TOP;
-  });
-  return onStage.length / shapes.length;
+export const fillsNothing = hasCount(
+  'filled shapes',
+  ({ shapes }) => shapes.filter(({ kind }) => kind === 'fill'),
+  0,
+  0,
+);
+
+function isOnStage({ points }: Shape): boolean {
+  const { left, right, bottom, top } = edgesOf(points);
+  return Math.abs(left + right) <= 2 * STAGE_RIGHT && Math.abs(bottom + top) <= 2 * STAGE_TOP;
 }
 
 /** The whole drawing is at least this big, in stage units, and on the stage. */
 export function fillsStage(width: number, height: number): Check {
   return ({ after: { shapes } }) => {
     if (shapes.length === 0) return 'it draws nothing';
-    if (onStageShare(shapes) < ON_STAGE_SHARE) return 'much of it is off the stage';
+    const onStage = shapes.filter(isOnStage).length;
+    if (onStage < ON_STAGE_SHARE * shapes.length) return 'much of it is off the stage';
     const { left, right, bottom, top } = edgesOf(shapes.flatMap(({ points }) => points));
     if (right - left >= width && top - bottom >= height) return undefined;
     return `it is small: ${Math.round(right - left)} by ${Math.round(top - bottom)}`;
   };
 }
 
-function middleHeight({ after }: JudgedOutcome, name: ColorName): number | undefined {
-  const heights = after.shapes
-    .filter(({ kind, color }) => kind !== 'text' && isColor(color, name))
-    .map(({ points }) => edgesOf(points))
-    .map(({ bottom, top }) => (bottom + top) / 2);
-  return heights.length === 0 ? undefined : heights.reduce((sum, y) => sum + y, 0) / heights.length;
-}
-
-/** These colours sit under each other in this order, from the top. */
+/** These colors sit under each other in this order, from the top. */
 export function stacksColors(...names: readonly ColorName[]): Check {
-  return (outcome) => {
-    const heights = names.map((name) => middleHeight(outcome, name));
-    const isInOrder = heights.every((height, index) => {
-      const above = heights[index - 1];
-      return height !== undefined && (index === 0 || (above !== undefined && above > height));
+  return ({ after: { shapes } }) => {
+    const heights = names.map((name) => {
+      const middles = shapes
+        .filter(({ kind, color }) => kind !== 'text' && isColor(color, name))
+        .map(({ points }) => edgesOf(points))
+        .map(({ bottom, top }) => (bottom + top) / 2);
+      // With no such shape this is no number, which is never above another.
+      return middles.reduce((sum, height) => sum + height, 0) / middles.length;
     });
+    const isInOrder = heights
+      .slice(1)
+      .every((height, index) => (heights[index] ?? Number.NaN) > height);
     return isInOrder ? undefined : `it does not go ${names.join(', ')} from the top`;
   };
 }
@@ -121,7 +110,7 @@ export const drawsGrowingCircles: Check = ({ after }) => {
   return isGrowing ? undefined : 'its circles do not grow along the row';
 };
 
-/** A circle of one colour, whole inside another shape of another colour, and drawn after it. */
+/** A circle of one color, whole inside another shape of another color, and drawn after it. */
 export function drawsCircleInside(outside: ColorName, inside: ColorName): Check {
   return ({ after: { shapes } }) => {
     const circles = shapes.filter((shape) => isCircle(shape) && isColor(shape.color, inside));
@@ -141,11 +130,6 @@ export function drawsCircleInside(outside: ColorName, inside: ColorName): Check 
     return isInside ? undefined : `it has no ${inside} circle inside a ${outside} shape`;
   };
 }
-
-export const fillsNothing: Check = ({ after }) => {
-  const filled = after.shapes.filter(({ kind }) => kind === 'fill').length;
-  return filled === 0 ? undefined : `it fills ${filled} shapes`;
-};
 
 /** The picture starts before the tune ends. */
 export const drawsWhileItPlays: Check = ({ after: { notes, shapes } }) => {
