@@ -20,7 +20,7 @@ test.each(PLUGIN_NAMES)(
   },
 );
 
-// Projects and saved windows point at tools by these names, so one here may never change or go.
+// Projects and saved windows point at tools by these names, so one here may never change or go. A new tool adds its own.
 const RELEASED_TOOLS = [
   'ai.ask',
   'arpeggio.arpeggio',
@@ -56,8 +56,8 @@ const RELEASED_TOOLS = [
   'timbre.timbre',
 ];
 
-test('every tool keeps its released name', async () => {
+test('every tool is listed, and keeps its released name', async () => {
   const { kernel } = await startTestBase(PLUGIN_NAMES);
 
-  expect([...kernel.registry.tools.keys()]).toEqual(expect.arrayContaining(RELEASED_TOOLS));
+  expect([...kernel.registry.tools.keys()].toSorted()).toEqual(RELEASED_TOOLS);
 });
