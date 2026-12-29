@@ -131,12 +131,12 @@ tools list. Optional `logic` sends `logic.printed`, whose `block` gives the cons
 
 - `code` (`code-service.ts`, types in `services.ts`), for a plugin that writes programs, like the
   AI tools:
-  - `guide()`: every block the code knows, for an AI model, grouped by plugin into calls and
-    values, each as its method with its slots and mouths, like `playNote(value='1/4', {do})`
-    (`write-guide.ts`). A slot that is not a number shows its default as an example; a dropdown
-    lists its first 12 choices. It is made from the same code shapes as How to write it, so a new
-    block shows up by itself. Plain JavaScript forms and signs, like `for` and `+`, and blocks that
-    only open a tool are left out.
+  - `guide()`: a short list of every block the code knows, for an AI model, grouped by plugin, like
+    `playNote(value='1/4', {do})` (`write-guide.ts`). A slot that is not a number shows its default;
+    a dropdown lists its first 12 choices. Plain JavaScript forms and signs, like `for` and `+`, and
+    blocks that only open a tool are left out.
+  - `listPlugins()`: every plugin that is on and has blocks, with all about each block, in the app's
+    language, from its definition and its plugin's `text/`, and how it is written (`block-facts.ts`).
   - `write()`: the open project as code, as the tool shows it.
   - `findProblem(code)`: the words for the code's first problem, as Make blocks says them, or
     nothing when it reads.

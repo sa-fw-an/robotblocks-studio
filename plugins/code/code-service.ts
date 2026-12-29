@@ -1,4 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { listPluginFacts } from './block-facts';
 import { codeShapesOf } from './code-shapes';
 import { addStacksStep, makeCodeProject, replaceStacksStep } from './code-step';
 import { findCodeProblem, problemWords } from './make-blocks';
@@ -19,6 +20,7 @@ function toolBlocks(api: PluginApi): Set<string> {
 export function makeCodeService(api: PluginApi): CodeService {
   return {
     guide: () => writeGuide(codeShapesOf(api.blocks), toolBlocks(api)),
+    listPlugins: () => listPluginFacts(api),
     write: () =>
       joinCode(writeCode(api.program.read(), codeShapesOf(api.blocks), api.text.find('cantShow'))),
     findProblem: (code) => findCodeProblem(api, code)?.words,

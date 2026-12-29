@@ -1,5 +1,6 @@
 import type { CodeShape, SlotShape } from './code-shape';
 import type { CodeShapes } from './code-shapes';
+import { writeExample } from './write-example';
 import { writeLiteral } from './write-value';
 
 // A dropdown with more choices than this lists only the first ones, so the guide stays short.
@@ -18,8 +19,11 @@ function writeSlot(slot: SlotShape): string {
   return `${slot.name}=${choices.join('|')}${options.length > MOST_OPTIONS ? '|…' : ''}`;
 }
 
-// A block as its method with its slots, then a `{ … }` for each mouth, like `playNote(value='1/4', {do})`.
-function writeBlock(shape: CodeShape & { method: string }): string {
+/** A block as its method with its slots, then a `{ … }` for each mouth, like `playNote(value='1/4', {do})`.
+ * One written as plain JavaScript is an example, like `1 + 1`. */
+export function writeForGuide(shape: CodeShape): string {
+  const isCall = shape.form === 'call' || shape.form === 'value';
+  if (!isCall || shape.operator !== undefined) return writeExample(shape);
   const parts = [...shape.slots.map(writeSlot), ...shape.mouths.map((mouth) => `{${mouth}}`)];
   return `${shape.method}(${parts.join(', ')})`;
 }
@@ -50,7 +54,7 @@ export function writeGuide(shapes: CodeShapes, leftOut: ReadonlySet<string>): st
     if (leftOut.has(fullName) || shape.operator !== undefined) continue;
     if (shape.form !== 'call' && shape.form !== 'value') continue;
     const group = groupOf(groups, fullName.split('.')[0] ?? fullName);
-    const line = writeBlock(shape);
+    const line = writeForGuide(shape);
     if (shape.form === 'call') group.calls.push(line);
     else group.values.push(line);
   }
