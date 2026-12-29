@@ -91,8 +91,13 @@ async function waitUnlessOver(ms: number, { hungUp, timeUp }: Asker): Promise<vo
 
 /** How one model is asked: how long to wait for it, and whether to wait and ask again when it is busy. */
 type Patience = { waitMs: number; waitsIfBusy: boolean };
-const BEFORE_ANOTHER: Patience = { waitMs: WAIT_BEFORE_OTHER_MS, waitsIfBusy: false };
 const LAST: Patience = { waitMs: MODEL_WAIT_MS, waitsIfBusy: true };
+
+// Never more than half the time for the ask, so another model still has time to answer.
+function beforeAnother({ secondsPerAsk }: Asker): Patience {
+  const halfMs = (secondsPerAsk * 1_000) / 2;
+  return { waitMs: Math.min(WAIT_BEFORE_OTHER_MS, halfMs), waitsIfBusy: false };
+}
 
 // Sends the call, and once more after the wait a busy provider asks for, if it is short.
 async function sendWaitingIfBusy(
@@ -174,7 +179,7 @@ export async function askModel(
   const providers = inAskingOrder(config);
   const last = providers.pop() ?? config[0];
   for (const provider of providers) {
-    const answer = await askOneModel(provider, request, BEFORE_ANOTHER, asker);
+    const answer = await askOneModel(provider, request, beforeAnother(asker), asker);
     if ('text' in answer) endRest(provider);
     if ('text' in answer || !ANOTHER_HELPS.includes(answer.problem)) return answer;
     // Cut short by the time, not by its own silence, so it doesn't rest.

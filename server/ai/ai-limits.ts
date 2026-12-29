@@ -23,8 +23,13 @@ type TakeCall = () => boolean;
 /** What keeps the AI tools within their limits. */
 export type AiLimit = { checkLimit: CheckLimit; takeCall: TakeCall; secondsPerAsk: number };
 
-/** Who an ask is for: `hungUp` aborts when they stop waiting, `timeUp` when the app soon will, and `takeCall` counts each call made for them. */
-export type Asker = { hungUp: AbortSignal; timeUp: AbortSignal; takeCall: TakeCall };
+/** Who an ask is for: `hungUp` aborts when they stop waiting, `timeUp` when the app soon will, `secondsPerAsk` after the start, and `takeCall` counts each call made for them. */
+export type Asker = {
+  hungUp: AbortSignal;
+  timeUp: AbortSignal;
+  secondsPerAsk: number;
+  takeCall: TakeCall;
+};
 
 // One ask in all, every model and second try included. The app gives up after 370 seconds
 // (`plugins/ai/ask-ai.ts`), so the server's own answer still gets there: change both together.
@@ -32,7 +37,7 @@ const MOST_SECONDS_PER_ASK = 360;
 
 /** The asker of one call to a route. Its time starts now. */
 export function makeAsker(hungUp: AbortSignal, { takeCall, secondsPerAsk }: AiLimit): Asker {
-  return { hungUp, timeUp: AbortSignal.timeout(secondsPerAsk * 1_000), takeCall };
+  return { hungUp, timeUp: AbortSignal.timeout(secondsPerAsk * 1_000), secondsPerAsk, takeCall };
 }
 
 // Enough for a learner who asks again and again, too few to run up a big bill. A script can claim

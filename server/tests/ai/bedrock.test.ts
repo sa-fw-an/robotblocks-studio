@@ -27,6 +27,7 @@ test("Bedrock is called through its OpenAI-style address, with its API key and t
     {
       hungUp: new AbortController().signal,
       timeUp: new AbortController().signal,
+      secondsPerAsk: 360,
       takeCall: () => true,
     },
   );

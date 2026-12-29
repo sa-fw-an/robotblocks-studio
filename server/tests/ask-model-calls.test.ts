@@ -31,6 +31,7 @@ test('each call to a provider counts, the backup and a second try too, and none 
   const asker = {
     hungUp: new AbortController().signal,
     timeUp: new AbortController().signal,
+    secondsPerAsk: 360,
     takeCall: () => {
       callsLeft -= 1;
       return callsLeft >= 0;

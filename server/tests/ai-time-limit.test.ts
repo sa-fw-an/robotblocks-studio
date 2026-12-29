@@ -47,7 +47,12 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-// Every model is silent until its call is stopped, but the slow one, which answers after 170 seconds.
+const ANSWER_AFTER_MS = new Map([
+  ['slow', 170_000],
+  ['quick', 1_000],
+]);
+
+// Every model is silent until its call is stopped, but these two.
 function slowProviders() {
   const fetchFake = vi.fn(
     (_url: string, { body, signal }: RequestInit) =>
@@ -57,10 +62,12 @@ function slowProviders() {
         };
         if (signal?.aborted === true) fail();
         signal?.addEventListener('abort', fail);
-        if (typeof body !== 'string' || !body.includes('"slow"')) return;
+        const sent = typeof body === 'string' ? body : '';
+        const model = [...ANSWER_AFTER_MS.keys()].find((name) => sent.includes(`"${name}"`));
+        if (model === undefined) return;
         setTimeout(() => {
-          resolve(Response.json({ choices: [{ message: { content: 'From the slow one' } }] }));
-        }, 170_000);
+          resolve(Response.json({ choices: [{ message: { content: `From the ${model} one` } }] }));
+        }, ANSWER_AFTER_MS.get(model));
       }),
   );
   vi.stubGlobal('fetch', fetchFake);
@@ -120,6 +127,15 @@ test('with 100 seconds for an ask, as behind a proxy that ends a request at 125,
   expect(reply).toEqual({ status: 502, body: { error: 'provider-down' } });
   // Two for 45 seconds each, and a third for the 10 left.
   expect(fetchFake).toHaveBeenCalledTimes(3);
+});
+
+test('with few seconds for an ask, a silent first model still leaves a backup time to answer', async () => {
+  slowProviders();
+  const quick: AiTool = { ...NEVER_HAPPY, toReply: replyWithAnswer };
+
+  const { reply } = await askModels(['quick'], quick, { ...NO_LIMIT, secondsPerAsk: 40 });
+
+  expect(reply).toEqual({ status: 200, body: { answer: 'From the quick one' } });
 });
 
 test('a wait for a busy provider ends when the time is up', async () => {

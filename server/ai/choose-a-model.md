@@ -20,7 +20,7 @@ style; each provider takes some of the values.
 
 A free tier is often full and answers busy (HTTP 429 or 503). A **backup** is a model that gets the
 question when the ones before it are busy, used up for the day, down, ran out of tokens, or have not
-answered in 45 seconds. There may be three, asked in this order: `AI_BACKUP_MODEL`, `AI_BACKUP_2_MODEL` and
+answered in 45 seconds, or in half of `AI_SECONDS_PER_ASK` when that is less. There may be three, asked in this order: `AI_BACKUP_MODEL`, `AI_BACKUP_2_MODEL` and
 `AI_BACKUP_3_MODEL`. Only when none can answer does the app say the AI is busy.
 
 A model that was busy, used up, down, silent or stopped midway **rests** (`model-rest.ts`): for a minute the others are asked before it,

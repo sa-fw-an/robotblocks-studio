@@ -21,6 +21,7 @@ const REQUEST: ModelRequest = {
 const CALLER_STAYS = {
   hungUp: new AbortController().signal,
   timeUp: new AbortController().signal,
+  secondsPerAsk: 360,
   takeCall: () => true,
 };
 
