@@ -1,7 +1,7 @@
 import { firstFreeName, followRenames } from '@rbs/plugin-api';
 import type { Incoming, IncomingChanges, IncomingSlot, ProjectBlock } from '@rbs/plugin-api';
-import { NO_PLUGGED_VALUES } from './plugged-values';
-import { instrumentOf, readDesigns, readSlot } from './read-designs';
+import { findStackTops } from './mouth-chain';
+import { instrumentOf, readSlot } from './read-designs';
 
 // The sound plugin's slot type for picking an instrument by its full name.
 const INSTRUMENT_SLOT_TYPE = 'sound.instrument';
@@ -22,7 +22,9 @@ function freeName(timbre: ProjectBlock, taken: Set<string>): string {
  *  incoming blocks that play it follow, so each keeps its own sound. */
 export function adjustIncoming(incoming: Incoming): IncomingChanges {
   const projectInstruments = new Set(
-    readDesigns(incoming.project, NO_PLUGGED_VALUES).map((each) => each.instrument),
+    findStackTops(incoming.project, 'timbre.timbre').map((top) =>
+      instrumentOf(incoming.project.blocks[top] ?? { name: 'timbre.timbre' }),
+    ),
   );
   const incomingTimbres = Object.entries(incoming.incoming.blocks).filter(
     ([, block]) => block.name === 'timbre.timbre',
