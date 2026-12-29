@@ -148,7 +148,8 @@ test("an effect slider saves into the effect block and plays the preview with th
 });
 
 test('the vibrato rate is a note value, saved as text like the vibrato block keeps it', async () => {
-  const { steps } = await showTool(timbreProject('bell', [{ name: 'music.vibrato' }]));
+  const vibrato = { name: 'music.vibrato', slots: { intensity: 5, rate: '1/16' } };
+  const { steps } = await showTool(timbreProject('bell', [vibrato]));
 
   fireEvent.click(screen.getByRole('button', { name: /^timbre\.tool\.effectSettings\.rate / }));
   fireEvent.click(screen.getByRole('option', { name: '1/8' }));

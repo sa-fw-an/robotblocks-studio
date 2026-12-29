@@ -42,7 +42,8 @@ A slot may hold a plugged block, like `divide`. The plugin works it out in a sil
 apart from the program: after each change, and once more at Play (`plugged-values.ts`). An export
 uses what they last gave. So a
 variable that only the program sets gives nothing there, and the slot reads as its default, as it
-does with the `logic` plugin off. A value outside the slot's limits is kept to them.
+does with the `logic` plugin off. So does an empty slot. The default is the block's own, for music's
+effect blocks too. A value outside the slot's limits is kept to them.
 
 ## The instrument
 
