@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { CHILD_SAFE_RULES } from '../../ai/child-safe.ts';
+import { SAFE_RULES } from '../../ai/safe-rules.ts';
 import { makeDebugTool, splitProgram } from '../../ai/debug-tool.ts';
 import { CHANGE_MARK } from '../../ai/debug-rules.ts';
 import { learnLinksFor } from '../../ai/learn-links.ts';
@@ -26,10 +26,10 @@ const KNOWLEDGE = makeKnowledge([
 ]);
 const debugTool = makeDebugTool(TEST_SPECS, KNOWLEDGE);
 
-test('the system prompt holds the child-safe rules, the code language and the guide the app sent', () => {
+test('the system prompt holds the safe-rules rules, the code language and the guide the app sent', () => {
   const request = debugTool.toRequest(BODY);
 
-  expect(request?.system.startsWith(CHILD_SAFE_RULES)).toBe(true);
+  expect(request?.system.startsWith(SAFE_RULES)).toBe(true);
   expect(request?.system).toContain('async function stack1(mouse)');
   expect(request?.system).toContain(GUIDE);
 });

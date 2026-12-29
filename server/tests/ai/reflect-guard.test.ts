@@ -6,8 +6,8 @@ const TURN = {
   isOpen: true,
   asksAboutPeople: false,
   engagement: 'engaged',
-  childWantsStop: false,
-  childWantsMore: false,
+  learnerWantsStop: false,
+  learnerWantsMore: false,
   flagOwnTurn: false,
 };
 

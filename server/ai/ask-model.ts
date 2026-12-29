@@ -11,8 +11,10 @@ import { isOpenAiCutShort, openAiCall, readOpenAiText } from './openai-style.ts'
 const MODEL_WAIT_MS = 180_000;
 // With another model to turn to, a silent one is given up on sooner, so nobody waits minutes.
 const WAIT_BEFORE_OTHER_MS = 45_000;
-// The problems another provider or model may not have.
-const ANOTHER_HELPS: readonly ModelProblem[] = ['provider-busy', 'provider-down', 'no-credit'];
+// The problems that last a while, so the model rests.
+const NEEDS_REST: readonly ModelProblem[] = ['provider-busy', 'provider-down', 'no-credit'];
+// The problems another model may not have: also an answer that ran out of tokens, or had no words.
+const ANOTHER_HELPS: readonly ModelProblem[] = [...NEEDS_REST, 'too-long', 'bad-answer'];
 
 // A free tier that is busy for this minute often says when to come back. A short wait is asked once
 // more, so the app's second ask, like a fix for a program it can't read, still gets an answer.
@@ -89,6 +91,8 @@ async function waitUnlessHungUp(ms: number, hungUp: AbortSignal): Promise<void> 
 
 /** How one model is asked: how long to wait for it, and whether to wait and ask again when it is busy. */
 type Patience = { waitMs: number; waitsIfBusy: boolean };
+const BEFORE_ANOTHER: Patience = { waitMs: WAIT_BEFORE_OTHER_MS, waitsIfBusy: false };
+const LAST: Patience = { waitMs: MODEL_WAIT_MS, waitsIfBusy: true };
 
 // Sends the call, and once more after the wait a busy provider asks for, if it is short.
 async function sendWaitingIfBusy(
@@ -150,32 +154,32 @@ async function askOneModel(
   return readWords(provider, answer);
 }
 
-// Another model may still answer when this one is busy, used up, down or too slow.
-function canAnotherHelp(answer: ModelAnswer): boolean {
-  return 'problem' in answer && ANOTHER_HELPS.includes(answer.problem);
+// The models that rest go last: they are asked only when no other could answer.
+function inAskingOrder(config: AiConfig): AiProvider[] {
+  const ready = config.filter((provider) => !isResting(provider));
+  return [...ready, ...config.filter((provider) => !ready.includes(provider))];
 }
 
-/** Asks the model, or the backup when the first can't answer now, and gives the answer as text, or why
- * there is none. When its asker hangs up, the call to the model stops at once. */
+/** Asks the models, best first, until one can answer now, and gives the answer as text, or why there
+ * is none. When its asker hangs up, the call to the model stops at once. */
 export async function askModel(
   config: AiConfig,
   request: ModelRequest,
   asker: Asker,
 ): Promise<ModelAnswer> {
-  const last: Patience = { waitMs: MODEL_WAIT_MS, waitsIfBusy: true };
-  if (config.backup === undefined) return askOneModel(config, request, last, asker);
-  const beforeOther: Patience = { waitMs: WAIT_BEFORE_OTHER_MS, waitsIfBusy: false };
-  if (isResting(config)) {
-    const spare = await askOneModel(config.backup, request, beforeOther, asker);
-    return canAnotherHelp(spare) ? askOneModel(config, request, last, asker) : spare;
+  const providers = inAskingOrder(config);
+  const last = providers.pop() ?? config[0];
+  for (const provider of providers) {
+    const answer = await askOneModel(provider, request, BEFORE_ANOTHER, asker);
+    if ('text' in answer) endRest(provider);
+    if ('text' in answer || !ANOTHER_HELPS.includes(answer.problem)) return answer;
+    if (NEEDS_REST.includes(answer.problem)) startRest(provider);
+    // For whoever runs the server; it never holds the key.
+    process.stderr.write(
+      `ai: asking the next model, as ${provider.model} is ${answer.problem} (${answer.detail})\n`,
+    );
   }
-  const answer = await askOneModel(config, request, beforeOther, asker);
-  if ('text' in answer) endRest(config);
-  if ('text' in answer || !canAnotherHelp(answer)) return answer;
-  // For whoever runs the server; it never holds the key.
-  process.stderr.write(
-    `ai: asking the backup, as the first model is ${answer.problem} (${answer.detail})\n`,
-  );
-  startRest(config);
-  return askOneModel(config.backup, request, last, asker);
+  const answer = await askOneModel(last, request, LAST, asker);
+  if ('text' in answer) endRest(last);
+  return answer;
 }

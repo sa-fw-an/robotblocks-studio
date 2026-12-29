@@ -2,7 +2,7 @@ import type { JsonValue, Reply } from '../json.ts';
 import type { AiTool } from './ai-route.ts';
 import type { BlockSpecs } from './block-specs.ts';
 import { BUILDER_MARK } from './build-rules.ts';
-import { CHILD_SAFE_RULES } from './child-safe.ts';
+import { SAFE_RULES } from './safe-rules.ts';
 import { codeProblem } from './code-check.ts';
 import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
 import type { DebugContext } from './debug-context.ts';
@@ -38,7 +38,7 @@ export function splitProgram(text: string): { answer: string; code?: string } {
 
 function systemPrompt(context: DebugContext, sent: HelperParts): string {
   const parts = [
-    CHILD_SAFE_RULES,
+    SAFE_RULES,
     DEBUG_RULES,
     CAN_DO,
     STYLE,

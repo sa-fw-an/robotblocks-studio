@@ -25,7 +25,8 @@ export type AiTool = {
   toSmallRequest?(body: JsonValue | undefined): ModelRequest | undefined;
 };
 
-const BAD_ANSWER: Reply = { status: 502, body: { error: 'bad-answer' } };
+/** The answer when the model's words can't be used, even after asking again. */
+export const BAD_ANSWER: Reply = { status: 502, body: { error: 'bad-answer' } };
 /** The answer when a project or a chat is too long to ask about. */
 export const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
 

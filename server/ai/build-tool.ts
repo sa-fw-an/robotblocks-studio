@@ -1,6 +1,6 @@
 import { fieldOf } from '../json.ts';
 import type { JsonValue } from '../json.ts';
-import { TOO_BIG } from './ai-route.ts';
+import { BAD_ANSWER, TOO_BIG } from './ai-route.ts';
 import type { AiTool } from './ai-route.ts';
 import type { BlockSpecs } from './block-specs.ts';
 import type { AppAction } from './app-actions.ts';
@@ -13,7 +13,7 @@ import {
   ONLY_FIRST_BLOCKS,
   PART_ONLY,
 } from './build-rules.ts';
-import { CHILD_SAFE_RULES } from './child-safe.ts';
+import { SAFE_RULES } from './safe-rules.ts';
 import { codeProblem } from './code-check.ts';
 import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
 import type { DebugContext } from './debug-context.ts';
@@ -39,6 +39,8 @@ const LOOSE_LINES =
   'the code block is not a whole program: write every stack as async function stackN(mouse) with its start block. Without a change to the blocks, write no code block';
 const NO_DO_LINE =
   'the last line, [[do: ]], is missing. Write [[do: nothing]] only if the app has nothing to do besides the code block';
+const REPEATS =
+  'the code block writes stacks again that are in the project already, so they would play twice. Write only the new stacks, or the whole program without add. Say only what the code really does';
 // The app's code writes this for a block it can't show: a program written again would lose that block.
 const HIDDEN_BLOCK = /^\s*\/\/ !/m;
 
@@ -47,7 +49,7 @@ type Showing = { isWhole: boolean; hasStyle: boolean };
 
 function systemPrompt(sent: HelperParts, showing: Showing, context: BuildContext): string {
   const parts = [
-    CHILD_SAFE_RULES,
+    SAFE_RULES,
     BUILD_RULES,
     showing.isWhole ? '' : PART_ONLY,
     context.isUntouched ? ONLY_FIRST_BLOCKS : '',
@@ -144,6 +146,23 @@ export function readPlan(text: string, appActions: readonly AppAction[]): BuildP
   };
 }
 
+// Each stack of a program without its name and spaces, so the same blocks always read the same.
+function stackBodies(code: string): string[] {
+  return code
+    .split(/async function \w+/)
+    .slice(1)
+    .map((body) => body.replace(/\s/g, ''));
+}
+
+// True when new stacks repeat ones already in the project: a model may copy it all instead of adding to it.
+function repeatsProject(plan: BuildPlan, body: JsonValue | undefined): boolean {
+  const code = fieldOf(body, 'code');
+  if (plan.code === undefined || !plan.isAdded || typeof code !== 'string') return false;
+  const isStartingEmpty = plan.actions.includes('clear') || plan.actions.includes(NEW_PROJECT);
+  const inProject = stackBodies(code);
+  return !isStartingEmpty && stackBodies(plan.code).some((stack) => inProject.includes(stack));
+}
+
 // What is wrong with the answer itself, in words for the model, before asking if its program may go in.
 function answerProblem(text: string, { code }: BuildPlan): string | undefined {
   if (code !== undefined) {
@@ -177,11 +196,13 @@ export function makeBuildTool(specs: BlockSpecs, knowledge: Knowledge): AiTool {
       const plan = planOf(text, body);
       const problem = answerProblem(text, plan);
       if (problem !== undefined) return { problem };
+      if (repeatsProject(plan, body)) return { problem: REPEATS };
       if (isUnsafeRewrite(plan, body, isSmall)) return { problem: PART_ONLY };
       return { status: 200, body: plan };
     },
     toReplyAnyway(text, body, isSmall = false) {
       const plan = planOf(text, body);
+      if (repeatsProject(plan, body)) return BAD_ANSWER;
       return isUnsafeRewrite(plan, body, isSmall) ? TOO_BIG : { status: 200, body: plan };
     },
   };

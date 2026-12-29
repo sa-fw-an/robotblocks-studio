@@ -5,15 +5,16 @@ import { makeAiRoute, replyWithAnswer } from '../ai/ai-route.ts';
 import type { AiTool } from '../ai/ai-route.ts';
 import { fieldOf, readTrimmedText } from '../json.ts';
 
-const CONFIG: AiConfig = {
-  baseUrl: 'https://provider.test/v1',
-  apiKey: 'k',
-  model: 'm',
-  style: 'openai',
-  tokensField: 'max_tokens',
-  reasoningEffort: undefined,
-  backup: undefined,
-};
+const CONFIG: AiConfig = [
+  {
+    baseUrl: 'https://provider.test/v1',
+    apiKey: 'k',
+    model: 'm',
+    style: 'openai',
+    tokensField: 'max_tokens',
+    reasoningEffort: undefined,
+  },
+];
 
 const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true };
 
