@@ -11,7 +11,8 @@ It needs an AI key and the internet, so it is never part of `pnpm check`, `pnpm 
    people, so raise them, and leave out the backup models, or the score mixes models:
 
    ```sh
-   AI_PER_MINUTE=60 AI_PER_CALLER_DAILY=1000 AI_BACKUP_MODEL= AI_BACKUP_2_MODEL= AI_BACKUP_3_MODEL= pnpm server
+   AI_PER_MINUTE=60 AI_PER_CALLER_DAILY=1000 \
+     AI_BACKUP_BASE_URL= AI_BACKUP_MODEL= AI_BACKUP_2_MODEL= AI_BACKUP_3_MODEL= pnpm server
    ```
 
    Values set here win over `server/.env`.
