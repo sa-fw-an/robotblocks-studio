@@ -1,5 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import pitchDrumMatrixBlock from './blocks/pitch-drum-matrix';
+import { DEFAULT_DRUMS, DEFAULT_PITCHES } from './matrix-model';
 import { MatrixView } from './matrix-view';
 
 export default definePlugin({
@@ -13,12 +14,8 @@ export default definePlugin({
         name: 'pitch-drum-matrix.pitch-drum-matrix',
         inside: {
           do: [
-            { name: 'music.pitch', slots: { pitch: { name: 'sol', octave: 4 } } },
-            { name: 'music.pitch', slots: { pitch: { name: 'mi', octave: 4 } } },
-            { name: 'music.pitch', slots: { pitch: { name: 're', octave: 4 } } },
-            { name: 'drums.play-drum', slots: { drum: 'kick' } },
-            { name: 'drums.play-drum', slots: { drum: 'snare' } },
-            { name: 'drums.play-drum', slots: { drum: 'ride-bell' } },
+            ...DEFAULT_PITCHES.map((pitch) => ({ name: 'music.pitch', slots: { pitch } })),
+            ...DEFAULT_DRUMS.map((drum) => ({ name: 'drums.play-drum', slots: { drum } })),
           ],
         },
       },
