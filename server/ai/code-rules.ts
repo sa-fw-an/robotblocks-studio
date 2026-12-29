@@ -4,7 +4,7 @@ export const CODE_RULES = `THE CODE LANGUAGE
 The app turns this code into blocks. It looks like JavaScript, but ONLY the forms below can be read. There are no variables: never write const, let (except in for), var or = . Write every number out, like 600 or 100, never a name or a sum of names. No functions of your own, no arrow functions except a block's mouth, no double quotes.
 - A program is one or more stacks. Each stack is one function: async function stack1(mouse) { … }. Name them stack1, stack2, and so on.
 - A stack that runs when Play is pressed holds exactly one start block and nothing else, as in the whole program below.
-- All start stacks run at the same time when Play is pressed. So to play a tune AND draw a picture, write two stacks: one that plays the tune, one that draws.
+- All start stacks run at the same time when Play is pressed. So a tune, a bass, drums and a picture are four start stacks: inside one stack they would come one after another.
 - Repeat is for (let i = 0; i < 4; i++) { … } (use j and k for loops inside loops). The counter only counts: i can't be used as a value, so i * 15 can't be read. Also if (…) { … }, if (…) { … } else { … } and while (…) { … }.
 - An action, blocks with a name to run again, is its own stack, with no start block: async function stack2(mouse) { await mouse.action('verse', async () => { … }); } and await mouse.doAction('verse', []); runs it, always with the [].
 - Values: numbers like 100 or -50, text in single quotes like 'hello', true and false, and the signs + - * / % < > <= >= === !== && || !.
