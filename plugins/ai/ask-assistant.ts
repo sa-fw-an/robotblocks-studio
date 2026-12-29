@@ -2,7 +2,7 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { CodeService } from '../code/services';
 import { askAi, badAnswer } from './ask-ai';
-import { newestMessages } from './chat-history';
+import { cutText, newestMessages } from './chat-history';
 import type { ChatCap, ChatReply } from './chat-history';
 import { failureText } from './debug-question';
 import { findLastFailure } from './run-failures';
@@ -30,7 +30,7 @@ export type AssistantMessage = {
 // The server takes 12 messages; an AI message with a whole program can be long.
 const CHAT_CAP: ChatCap = { mostMessages: 10, mostCharacters: 24_000 };
 
-// The server refuses the whole chat when one AI message, with its program, is longer than this.
+// The server cuts a longer AI message, and the model would take half a program for a whole one.
 const MOST_MESSAGE_CHARACTERS = 12_000;
 
 // The server takes no longer code; past this it reads the project's outline from its file.
@@ -100,11 +100,14 @@ async function askOnce(
   return { message: problem === undefined ? { ...message, code } : { ...message, code, problem } };
 }
 
+// A problem can quote a word of any length, and the server refuses a learner's message over 2000 characters.
+const MOST_PROBLEM_CHARACTERS = 1_000;
+
 /** Sent for the model only, never shown: what the app couldn't read, so it writes the program again. */
 export function fixRequest(problem: string): AssistantMessage {
   return {
     role: 'learner',
-    text: `The app can't use that code: ${problem} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`,
+    text: `The app can't use that code: ${cutText(problem, MOST_PROBLEM_CHARACTERS)} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`,
   };
 }
 

@@ -3,26 +3,16 @@ import type { ReactNode } from 'react';
 import { Dropdown, ToolChoices } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
-import type { SoundService } from '../sound/services';
 import { HIGHEST_OCTAVE, LOWEST_OCTAVE } from './key-layout';
+import { listDrums } from './key-sounds';
 import type { ToolKey } from './tool-keys';
 
 const SEMITONES_PER_OCTAVE = 12;
 const FIRST_HERTZ = 440;
-const DRUM_START = 'drums.';
 const STEPS_OF_OCTAVE = Array.from({ length: SEMITONES_PER_OCTAVE }, (_unused, step) => step);
 
 type KeyKind = ToolKey['kind'];
 type Choice = { kind: KeyKind; step: number; octave: number; hertz: number; drum: string };
-
-// The drums the sound service knows, by their id, like `snare`; none when the drums plugin is off.
-function listDrums(api: PluginApi): string[] {
-  return api.services
-    .get<SoundService>('sound')
-    .listInstruments()
-    .filter((name) => name.startsWith(DRUM_START))
-    .map((name) => name.slice(DRUM_START.length));
-}
 
 function keyOf(choice: Choice): ToolKey {
   if (choice.kind === 'pitch') {

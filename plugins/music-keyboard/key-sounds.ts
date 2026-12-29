@@ -8,11 +8,20 @@ const PREVIEW_VOLUME = 60;
 // Without a set-instrument in the tool block's mouth, the keys play music's default instrument.
 export const DEFAULT_INSTRUMENT = 'sound.electronic-synth';
 const PREVIEW_CHANNEL = 'music-keyboard';
+const DRUM_START = 'drums.';
 // A drum plays as recorded, so a press hits it for this long, however long the key is held.
 const DRUM_HIT_SECONDS = 0.5;
 
 function findSound(api: PluginApi): SoundService {
   return api.services.get<SoundService>('sound');
+}
+
+/** The drums the sound service knows, by their id, like `snare`; none when the drums plugin is off. */
+export function listDrums(api: PluginApi): string[] {
+  return findSound(api)
+    .listInstruments()
+    .filter((name) => name.startsWith(DRUM_START))
+    .map((name) => name.slice(DRUM_START.length));
 }
 
 function hitDrum(api: PluginApi, drum: string, seconds: number): void {

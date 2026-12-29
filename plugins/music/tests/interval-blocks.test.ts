@@ -339,6 +339,24 @@ test('set key changes the key and says so, for sheet music', () => {
 });
 
 test.each([
+  ['minor by its third', 'mine', [0, 2, 3, 5, 7, 8, 11], 'minor'],
+  ['major, though its name says minor', 'not minor', [0, 2, 4, 5, 7, 9, 11], 'major'],
+  ['major, when it has both thirds', 'both', [0, 3, 4, 5, 7, 8, 11], 'major'],
+  ['dorian, when it takes that name', 'dorian', [0, 2, 3, 5, 7, 9, 10], 'dorian'],
+])('set key tells sheet music a mode of your own is %s', (_what, name, offsets, written) => {
+  const pitches = offsets.map((number): [typeof pitchNumber, { number: number }] => [
+    pitchNumber,
+    { number },
+  ]);
+  const world = makeFakeWorld({ mouths: [mouthOf(...pitches)] });
+  runBlock(defineMode, world, { name });
+
+  runBlock(setKey, world, { key: 'C', mode: name });
+
+  expect(world.sent).toMatchObject([{ data: { key: 'C', mode: written } }]);
+});
+
+test.each([
   'pitch',
   'relative-pitch',
   'pitch-number',

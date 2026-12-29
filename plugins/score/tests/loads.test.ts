@@ -9,9 +9,11 @@ import {
   startWithBase,
 } from '../../../base/kernel/tests/test-plugins';
 import type { MusicSettingsService } from '../../music/services';
+import type { SoundNamesService } from '../../sound/services';
 import contents from '../main';
 import info from '../plugin';
 import type { ScoreService } from '../services';
+import { drumNames } from './drum-names';
 
 // A plugin's tests may not import another plugin, so `music` is a stand-in giving only the starting music.
 const MUSIC_SETTINGS: MusicSettingsService = {
@@ -23,14 +25,25 @@ const MUSIC_SETTINGS: MusicSettingsService = {
   }),
 };
 
-function startWithOnlyItsNeeds() {
+// A made-up instrument that writes the program another one reads.
+const SOUND_NAMES: SoundNamesService = {
+  nameOf: (instrument) => instrument,
+  listPrograms: () => [
+    { instrument: 'sound.saw', midi: { writes: 81, reads: [84] } },
+    { instrument: 'sound.synth', midi: { writes: 81, reads: [81] } },
+  ],
+};
+
+function startWithNeedsAnd(...more: string[]) {
   return startWithBase(
     [
+      makeServicePlugin('sound', { 'sound.names': SOUND_NAMES }),
+      makeServicePlugin('drums', { 'drums.names': drumNames }),
       makeServicePlugin('music', { 'music.settings': MUSIC_SETTINGS }),
       makePlugin('logic'),
       { info, load: () => Promise.resolve(contents) },
     ],
-    ['music', 'logic', info.name],
+    ['sound', 'music', 'logic', info.name, ...more],
     // The score words the pitches it rounds; here a text key stands for its words.
     { ...makeBaseStandIns(), findText: (key: string) => key, notify: () => undefined },
   );
@@ -44,7 +57,7 @@ const EMPTY_RENDER: HeadlessRender = {
 };
 
 test('the plugin loads and starts with only its needs, and its score service reads a render', async () => {
-  const kernel = await startWithOnlyItsNeeds();
+  const kernel = await startWithNeedsAnd();
   const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
 
   // A render with no notes is nothing to save, so no score.
@@ -52,17 +65,41 @@ test('the plugin loads and starts with only its needs, and its score service rea
   expect(await score.read(EMPTY_PROJECT, { render })).toBeUndefined();
 });
 
-test('the score service places a drum on the drum staff, as the exporters write it', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-  const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
+async function findScore(...more: string[]): Promise<ScoreService> {
+  const kernel = await startWithNeedsAnd(...more);
+  return kernel.apiFor(info.name).services.get<ScoreService>('score');
+}
 
-  expect(score.placeDrum('drums.snare')).toMatchObject({ step: 'C', octave: 5, staff: 'kit' });
-  expect(score.placeDrum('drums.gong')).toMatchObject({ step: 'B', octave: 4, staff: 'line' });
+test('a drum the drums plugin adds is placed, written and read back as that plugin says', async () => {
+  const score = await findScore('drums');
+
+  expect(score.placeDrum('drums.frog')).toEqual({
+    instrument: 'drums.frog',
+    name: 'frog',
+    lilypondName: 'cabasa',
+    step: 'D',
+    octave: 6,
+    head: 'x',
+    staff: 'kit',
+    midiKey: 38,
+  });
+  expect([90, 38].map((key) => score.drumOf(key))).toEqual(['drums.frog', 'drums.snare']);
+  expect(score.drumOfKeyAt(38, 'drums.frog')).toBe('drums.frog');
 });
 
-test('without the drums plugin, a drum is named by its full instrument name', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-  const score = kernel.apiFor(info.name).services.get<ScoreService>('score');
+test('an instrument the sound plugin adds writes its program, and only the one that reads it comes back', async () => {
+  const score = await findScore();
 
-  expect(score.placeDrum('drums.snare').name).toBe('drums.snare');
+  expect(score.programOf('sound.saw')).toBe(81);
+  expect([81, 84].map((program) => score.instrumentOf(program))).toEqual([
+    'sound.synth',
+    'sound.saw',
+  ]);
+});
+
+test('without the drums plugin, a drum goes on the percussion line by its full name, as the bass drum', async () => {
+  const score = await findScore();
+
+  const drum = { name: 'drums.snare', staff: 'line', midiKey: 36 };
+  expect(score.placeDrum('drums.snare')).toMatchObject(drum);
 });

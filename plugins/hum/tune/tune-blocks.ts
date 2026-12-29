@@ -1,4 +1,4 @@
-import { greatestCommonDivisor } from '@rbs/plugin-api';
+import { makeFraction } from '@rbs/plugin-api';
 import type { NewBlock } from '@rbs/plugin-api';
 import type { TuneNote } from './snap-lengths';
 
@@ -9,8 +9,8 @@ const SIXTEENTHS_PER_WHOLE_NOTE = 16;
 
 /** A length as a note value slot saves it: 4 sixteenths is `1/4`, 16 is `1/1`. */
 export function lengthText(sixteenths: number): string {
-  const shared = greatestCommonDivisor(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
-  return [sixteenths, SIXTEENTHS_PER_WHOLE_NOTE].map((part) => String(part / shared)).join('/');
+  const { top, bottom } = makeFraction(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
+  return `${String(top)}/${String(bottom)}`;
 }
 
 function noteBlock({ semitone, sixteenths }: TuneNote, spell: SpellPitch): NewBlock {

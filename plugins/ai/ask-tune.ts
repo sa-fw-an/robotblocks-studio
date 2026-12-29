@@ -17,7 +17,7 @@ export type TuneMessage = {
 // The server takes 12 messages; a tune is a few thousand characters at most.
 const CHAT_CAP: ChatCap = { mostMessages: 10, mostCharacters: 16_000 };
 
-// The server refuses the whole chat when one AI message, with its tune, is longer than this.
+// The server cuts a longer AI message, and the model would take half a tune for a whole one.
 const MOST_MESSAGE_CHARACTERS = 5_000;
 
 // The tune goes back inside the AI's message, so "slower" changes the tune it made last.

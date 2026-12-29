@@ -215,6 +215,9 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     blocks: {
       list: () => [...parts.registry.blocks].map(([name, definition]) => ({ name, definition })),
     },
+    palettes: {
+      list: () => [...parts.registry.palettes].map(([name, definition]) => ({ name, definition })),
+    },
     engine: makeEngine(plugin, parts.base),
     time: parts.base.time,
     assets: parts.base.assets,

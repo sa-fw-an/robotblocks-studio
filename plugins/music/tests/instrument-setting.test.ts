@@ -11,7 +11,9 @@ function makeSoundApi(): PluginApi {
   const sound: Pick<SoundService, 'listTunedInstruments'> = {
     listTunedInstruments: () => ['sound.violin', 'sound.flute'],
   };
-  const names: SoundNamesService = { nameOf: (instrument) => NAMES[instrument] ?? instrument };
+  const names: Pick<SoundNamesService, 'nameOf'> = {
+    nameOf: (instrument) => NAMES[instrument] ?? instrument,
+  };
   // Cast: the setting asks this fake only for `sound` and `sound.names`, by their types.
   const findService = (name: string) => (name === 'sound.names' ? names : sound) as never;
   return {

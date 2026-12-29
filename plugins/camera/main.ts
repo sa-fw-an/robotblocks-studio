@@ -19,7 +19,7 @@ function usesCamera(api: PluginApi): boolean {
 export function makeCameraPlugin(devices: CameraDevices) {
   return definePlugin({
     blocks: [cameraBlock, videoBlock, stopCameraBlock],
-    palettes: [{ name: 'camera', color: 'camera', icon: 'camera' }],
+    palettes: [{ name: 'camera', color: 'camera', icon: 'camera', area: 'media' }],
     colors,
     start(api) {
       const camera = makeCamera(devices, api.engine);

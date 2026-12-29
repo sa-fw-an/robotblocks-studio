@@ -24,6 +24,17 @@ test('each note inside, with its first pitch, is a note the grid plays; do 4 at 
   ]);
 });
 
+test('a whole note, saved as the number 1, keeps its length', () => {
+  const wholeNote: FoundBlock[] = [
+    { id: 'n1', block: { name: 'music.note', slots: { value: 1 } } },
+    ...NOTE_OF_SOL.slice(1),
+  ];
+  const notes = readSetupNotes(wholeNote, PITCHES);
+
+  expect(notes[0]).toMatchObject({ value: 1, pitch: { name: 'sol', octave: 4 } });
+  expect(listSounds(notes, [0])[0]?.wholeNotes).toBe(1);
+});
+
 test('a note whose name music cannot read has no frequency, so it plays as a rest', () => {
   const noteOfZz: FoundBlock[] = [
     { id: 'n1', block: { name: 'music.note', slots: { value: '1/8' } } },

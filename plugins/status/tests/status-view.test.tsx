@@ -80,7 +80,11 @@ const DRUMMER: ThreadStatus = {
   stack: 's1',
   home: 's1',
   time: 2.25,
-  fields: { 'music.tempo': null, 'music.lastPitch': { name: 'sol', octave: 4 }, 'other.speed': 3 },
+  fields: {
+    'music.tempo': null,
+    'music.current-pitch': { name: 'sol', octave: 4 },
+    'other.speed': 3,
+  },
 };
 
 test('with nothing running, the tool says so', async () => {
@@ -152,7 +156,7 @@ test('the palette’s Status starts with the pitch, beat, bar, whole notes playe
 });
 
 test('beat-count and bar-count pick the beat and bar music gives', async () => {
-  const fields = { 'music.beat': { top: 3, bottom: 1 }, 'music.bar': 2 };
+  const fields = { 'music.beat-count': { top: 3, bottom: 1 }, 'music.bar-count': 2 };
   await showStatus(
     { now: [{ ...DRUMMER, fields }] },
     {

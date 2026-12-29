@@ -81,8 +81,8 @@ test('an AI account with no credit left gets its own words, not busy', async () 
   });
 });
 
-test('askAi waits longer than the server can take: two model asks of 180 seconds each', async () => {
-  const SERVER_WORST_CASE_MS = 2 * 180_000;
+test('askAi waits longer than the 360 seconds the server may take', async () => {
+  const SERVER_WORST_CASE_MS = 360_000;
   const timeout = vi.spyOn(AbortSignal, 'timeout');
   serverAnswers({ answer: 'Hi' });
   const api = await aiApi();

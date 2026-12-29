@@ -1,10 +1,14 @@
 import { expect, test } from 'vitest';
-import { scoreDrum } from '../drum-names';
+import type { ImportSongService } from '../../../plugins/import-song/services';
+import type { ScoreService } from '../../../plugins/score/services';
+import { startTestBase } from './test-base';
 
-const nameOf = (instrument: string) => instrument;
+const base = await startTestBase(['score', 'drums', 'import-song']);
+const score = base.kernel.apiFor('score').services.get<ScoreService>('score');
+const song = base.kernel.apiFor('import-song').services.get<ImportSongService>('import-song');
 
 function placeOf(instrument: string) {
-  const { step, octave, head, staff } = scoreDrum(instrument, nameOf);
+  const { step, octave, head, staff } = score.placeDrum(instrument);
   return `${step}${String(octave)} ${head} ${staff}`;
 }
 
@@ -74,10 +78,6 @@ test('every sound outside the drum kit goes on the percussion line, with a round
   }
 });
 
-test('a drum gets its name from the words it is given', () => {
-  expect(scoreDrum('drums.snare', () => 'snare drum').name).toBe('snare drum');
-});
-
 test.each([
   ['snare', 38],
   ['heavy-kick', 35],
@@ -92,9 +92,35 @@ test.each([
   ['pedal-hi-hat', 44],
   ['high-cow-bell', 56],
 ])('the %s plays as General MIDI drum key %i', (drum, key) => {
-  expect(scoreDrum(`drums.${drum}`, nameOf).midiKey).toBe(key);
+  expect(score.placeDrum(`drums.${drum}`).midiKey).toBe(key);
 });
 
 test('a sound with no General MIDI drum key plays as the bass drum, 36', () => {
-  expect(scoreDrum('drums.unknown', nameOf).midiKey).toBe(36);
+  expect(score.placeDrum('drums.unknown').midiKey).toBe(36);
+});
+
+test('the drum staff reads by the standard drum key: a cross on C5 is the clap, a round head the snare', () => {
+  expect(song.drumOnStaff('C', 5, 'x', false)).toBe('clap');
+  expect(song.drumOnStaff('C', 5, 'normal', false)).toBe('snare');
+  expect(song.drumOnStaff('G', 5, 'normal', false)).toBe('hi-hat');
+  expect(song.drumOnStaff('D', 3, 'normal', false)).toBe('kick');
+});
+
+test('the drum staff reads the pedal hi-hat below it, and the low and high toms', () => {
+  expect(song.drumOnStaff('D', 4, 'x', false)).toBe('pedal-hi-hat');
+  expect(song.drumOnStaff('B', 4, 'normal', false)).toBe('low-tom');
+  expect(song.drumOnStaff('E', 5, 'normal', false)).toBe('high-tom');
+  expect(song.drumOnStaff('E', 5, 'triangle', false)).toBe('cow-bell');
+});
+
+test('a drum with no head reads as the main sound at its place', () => {
+  expect(song.drumOnStaff('C', 5, '', false)).toBe('snare');
+  expect(song.drumOnStaff('E', 5, '', false)).toBe('cow-bell');
+});
+
+test('a one-line percussion staff keeps the kick on B4, its line, and reads no kit-only place', () => {
+  expect(song.drumOnStaff('B', 4, 'normal', true)).toBe('kick');
+  expect(song.drumOnStaff('D', 4, 'x', true)).toBe('kick');
+  expect(song.drumOnStaff('E', 5, 'normal', true)).toBe('cow-bell');
+  expect(song.drumOnStaff('C', 5, 'x', true)).toBe('clap');
 });

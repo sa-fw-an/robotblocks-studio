@@ -1,5 +1,6 @@
 import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
+import type { DrumsNamesService } from '../drums/services';
 import importMusicBlock from './blocks/import-music';
 import { generalMidiOf } from './general-midi';
 import { graceLengths } from './grace-notes';
@@ -57,7 +58,10 @@ export default definePlugin({
         return true;
       },
       ...generalMidiOf(api),
-      drumOnStaff,
+      drumOnStaff: (step, octave, head, isOneLineStaff) => {
+        const drums = api.services.get<DrumsNamesService>('drums.names').listWritten();
+        return drumOnStaff(drums, { step, octave, head }, isOneLineStaff);
+      },
       graceLengths,
       playOrder,
       timeBars,

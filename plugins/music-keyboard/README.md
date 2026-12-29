@@ -90,8 +90,8 @@ keys from C4 to C5.
 
 - `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it writes, `music.pitches` to read the setup, and `music.key` to spell and name pitches.
-- `sound`: plays the keys, and names the instruments (`sound.names`). Drum keys appear only when the mouth holds `drums.play-drum`, so
-  drums stay an optional need.
+- `sound`: plays the keys, and names the instruments (`sound.names`).
+- `drums` (optional): the drum keys and `drums.play-drum` blocks. With it off, drum keys are left out.
 
 ## Services it gives
 

@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "டெம்போ",
-      "meter": "மீட்டர்",
+      "current-meter": "மீட்டர்",
       "key": "கீ",
       "instrument": "இசைக்கருவி",
       "volume": "ஒலியளவு",
-      "wholeNotesPlayed": "இசைத்த முழுக் குறிப்புகள்",
-      "beat": "துடிப்பு",
-      "bar": "அளவீடு",
-      "lastPitch": "கடைசி சுருதி"
+      "whole-notes-played": "இசைத்த முழுக் குறிப்புகள்",
+      "beat-count": "துடிப்பு",
+      "bar-count": "அளவீடு",
+      "current-pitch": "கடைசி சுருதி"
     },
     "turtle": {
       "x": "x",

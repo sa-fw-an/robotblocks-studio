@@ -70,22 +70,18 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   are two eighth rests (Gould, "Behind Bars"). A rest
   filling a whole bar is one whole-bar rest in any meter (`R1*3/4` in LilyPond, a measure rest
   in MusicXML, `Z` in ABC).
-- Drums follow the standard drum key (the Percussive Arts Society's, as Gould's "Behind Bars"
-  gives it), in `drum-names.ts`. On the five-line drum kit staff: pedal hi-hat × on D4 (below
-  the staff), kick, heavy kick and bass drum F4 (bottom space), floor tom A4, low tom B4, snare
-  and its hard, soft and roll kinds C5, clap × on C5, tom and mid tom D5, high tom E5, cowbell
-  and high cowbell a triangle on E5, ride bell a diamond on F5, hi-hat and its closed and open
-  kinds × on G5, crash × on A5, splash a diamond on B5. Every other sound (cup
-  drum, darbuka, taiko, the bells, the effects, the animals and the noises) goes on a one-line
-  staff, the percussion line, named in words where the sound changes. Each drum carries its name
-  in the language shown, from the `drums.names` service, its LilyPond drum name, and its General
-  MIDI drum key, from `general-midi.ts` (a sound without one plays as the bass drum, 36).
-- **General MIDI** has one table each way, in `general-midi.ts`: each instrument with its
-  programs (counted from 0, as a file writes them) and each drum with its drum keys. A file gets
-  the first one listed; a program or key reads back as the first sound that lists it. So every
-  instrument and drum with a General MIDI sound of its own comes back as itself (but the sawtooth,
-  which shares 81 with the default electronic synth, reads back as that), and one
-  without, like the mandolin or the taiko, writes its nearest (acoustic guitar, low floor tom).
+- Drums follow the standard drum key. The drums plugin says where each sound of the kit goes on
+  the five-line drum kit staff, and `score-drum.ts` writes it there. Every other sound (like the
+  taiko, the gong, the effects and the noises) goes on a one-line staff, the percussion line, named
+  in words where the sound changes. Each drum carries its name in the language shown, its LilyPond
+  drum name, and its General MIDI drum key (a sound without one plays as the bass drum, 36).
+- **General MIDI** numbers come from the sounds' own plugins: each instrument's programs (counted
+  from 0, as a file writes them) from `sound.names`, and each drum's keys from `drums.names`. A
+  file gets the number a sound `writes`; a number reads back as the one sound that `reads` it, or
+  as the piano or the kick when none does (`general-midi.ts`). So every instrument and drum with a
+  General MIDI sound of its own comes back as itself (but the sawtooth, which shares 81 with the
+  default electronic synth, reads back as that), and one without, like the mandolin or the taiko,
+  writes its nearest (acoustic guitar, low floor tom).
 
 ## Known limits
 
@@ -106,9 +102,11 @@ played at or after it (`heard-run.ts`). An unrecorded note before a recorded one
 
 ## Needs
 
+- `sound`: each instrument's General MIDI programs, through `sound.names`.
 - `music`: the score is made from music's messages, and starts at `music.settings`.
 - `logic`: the record notation block sits in its Extras palette.
-- `drums` (optional): the names of the drums, through `drums.names`. Without it, no drum plays.
+- `drums` (optional): each drum's name, staff place and General MIDI keys, through `drums.names`.
+  Without it, no drum plays.
 
 ## Services it gives
 

@@ -89,27 +89,29 @@ function playInTime(
   };
 }
 
-function fakeSound(record: ToolRecord) {
+function fakeSound(record: ToolRecord, drums: string[]) {
   return {
     playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note),
     hitNow: (hit: Omit<HitBooking, 'at'>) => record.hits.push(hit),
     holdNow: (note: Omit<NoteBooking, 'at' | 'length'>) => record.held.push(note),
     releaseNow: (channel: string) => record.released.push(channel),
     listTunedInstruments: () => ['sound.electronic-synth', 'sound.piano'],
-    listInstruments: () => ['sound.piano', 'drums.snare', 'drums.kick'],
+    listInstruments: () => ['sound.piano', ...drums],
     playPreview: (steps: readonly PreviewStep[], showStep: (step: number | undefined) => void) =>
       playInTime(record, steps, showStep),
   };
 }
 
-function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: MusicKeyService) {
+type Song = { bpm: number; key: MusicKeyService; drums: string[] };
+
+function startTool(setup: FoundBlock[], record: ToolRecord, { bpm, key, drums }: Song) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.program = {
     ...base.program,
     read: () => PROJECT,
   };
-  const sound = fakeSound(record);
+  const sound = fakeSound(record, drums);
   return startWithBase(
     [
       { info, load: () => Promise.resolve(contents) },
@@ -131,12 +133,13 @@ function startTool(setup: FoundBlock[], record: ToolRecord, bpm: number, key: Mu
   );
 }
 
-/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm` in `key`, with what its window kept before. */
+/** Shows the Music Keyboard with only its needs as stand-ins, opened from a tool block holding `setup`, in a project at `bpm` in `key`, with what its window kept before and the drums that are on. */
 export async function showKeyboard(
   setup: FoundBlock[] = [],
   bpm = 90,
   key = F_MAJOR_KEY,
   saved?: PlainValue,
+  drums = ['drums.snare', 'drums.kick'],
 ) {
   const record: ToolRecord = {
     applied: [],
@@ -148,7 +151,7 @@ export async function showKeyboard(
     hits: [],
     kept: [],
   };
-  const kernel = await startTool(setup, record, bpm, key);
+  const kernel = await startTool(setup, record, { bpm, key, drums });
   const shown = render(
     <KeyboardView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, saved)} />,
   );
