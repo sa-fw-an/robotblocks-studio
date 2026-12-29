@@ -1,10 +1,9 @@
 import type { Project, ProjectBlock } from '@rbs/plugin-api';
 import type { SoundEffect, SynthDesign } from '../sound/services';
 import { FILTER_KINDS, ROLLOFFS, SYNTH_BLOCKS, WAVES } from './design-parts';
-import { effectStarts } from './effect-parts';
 import { findStackTops, listMouth } from './mouth-chain';
 import { fillPlugged } from './plugged-values';
-import type { PluggedValues } from './plugged-values';
+import type { Definitions, PluggedValues } from './plugged-values';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 
 /** A timbre block's instrument: its full instrument name and its design. */
@@ -15,11 +14,11 @@ const PERCENT = 100;
 // A vibrato rate that isn't a usable note value wobbles as the starting rate of 1/16 does.
 const VIBRATO_HZ = 16;
 
-/** One slot of a block inside a timbre. A plugged block that gave nothing, or no saved value, reads as the block's default. */
+/** One slot of a block inside a timbre. A timbre's own block with no value there reads as its default. */
 export function readSlot(block: ProjectBlock, slot: string): unknown {
   const saved = block.slots?.[slot];
   if (typeof saved === 'number' || typeof saved === 'string') return saved;
-  return TIMBRE_BLOCKS[block.name]?.slots?.[slot]?.default ?? effectStarts(block.name)[slot];
+  return TIMBRE_BLOCKS[block.name]?.slots?.[slot]?.default;
 }
 
 function readNumber(block: ProjectBlock, slot: string): number {
@@ -134,11 +133,17 @@ export function instrumentOf(timbre: ProjectBlock): string {
 }
 
 /** Every timbre block's instrument in the project, in stack order, with these values in its plugged slots. */
-export function readDesigns(project: Project, values: PluggedValues): NamedDesign[] {
+export function readDesigns(
+  project: Project,
+  values: PluggedValues,
+  definitions: Definitions,
+): NamedDesign[] {
   return findStackTops(project, 'timbre.timbre').flatMap((top) => {
     const timbre = project.blocks[top];
     if (timbre === undefined) return [];
-    const blocks = listMouth(project, top).map((link) => fillPlugged(link, values).block);
+    const blocks = listMouth(project, top).map(
+      (link) => fillPlugged(link, values, definitions).block,
+    );
     return [{ instrument: instrumentOf(timbre), design: readDesign(blocks) }];
   });
 }

@@ -56,7 +56,7 @@ const VIBRATO_RATE_START = '1/16';
 /** The note values the vibrato rate list offers, as the rate slider steps through them. */
 export const VIBRATO_RATES = ['1/64', '1/48', '1/32', '1/16', '1/12', '1/8', '1/4', '1/2', '1'];
 
-/** The slots the tool gives a new effect block, and the values a missing slot reads as. */
+/** The slots the tool gives a new effect block. */
 export function effectStarts(blockName: string): Record<string, PlainValue> {
   const effect = EFFECTS.find((each) => each.block === blockName);
   if (effect === undefined) return {};

@@ -88,7 +88,7 @@ test('a slot holding a plugged block that gave nothing reads as the block defaul
 test('a timbre block names its instrument as the instrument slot reads typed text', () => {
   const project = timbreProject('My Bell', [{ name: 'timbre.fm-synth', slots: { modulation: 5 } }]);
 
-  const [named] = readDesigns(project, new Map());
+  const [named] = readDesigns(project, new Map(), new Map());
 
   expect(named?.instrument).toBe('timbre.my-bell');
   expect(named?.design.synth).toEqual({ kind: 'fm', modulationIndex: 5, harmonicity: 1 });
@@ -97,7 +97,7 @@ test('a timbre block names its instrument as the instrument slot reads typed tex
 test('a plugged slot reads as what its block gave', () => {
   const fm = { name: 'timbre.fm-synth', slots: { modulation: { block: 'b9' } } };
 
-  const [named] = readDesigns(timbreProject('bell', [fm]), new Map([['b9', 4]]));
+  const [named] = readDesigns(timbreProject('bell', [fm]), new Map([['b9', 4]]), new Map());
 
   expect(named?.design.synth).toMatchObject({ modulationIndex: 4 });
 });
@@ -122,11 +122,4 @@ test('a vibrato block gives the timbre a vibrato, its rate 1/16 wobbling 16 time
   const design = readDesign([{ name: 'music.vibrato', slots: { intensity: 10, rate: '1/16' } }]);
 
   expect(design.vibrato).toEqual({ depth: 10, rateHz: 16 });
-});
-
-test('an effect slot with no saved value reads as the value the Effects part starts it at', () => {
-  const design = readDesign([{ name: 'music.chorus' }, { name: 'music.vibrato' }]);
-
-  expect(design.effects).toEqual([{ kind: 'chorus', rateHz: 2, delayMs: 4, depth: 70 }]);
-  expect(design.vibrato).toEqual({ depth: 5, rateHz: 16 });
 });

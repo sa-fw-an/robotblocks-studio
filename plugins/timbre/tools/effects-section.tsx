@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ToolChoices } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
-import { EFFECTS, VIBRATO_RATES } from '../effect-parts';
+import { EFFECTS, effectStarts, VIBRATO_RATES } from '../effect-parts';
 import type { TimbreEffect } from '../effect-parts';
 import { readSlot } from '../read-designs';
 import { addBlockStep, setSettingStep } from '../timbre-edits';
@@ -24,7 +24,7 @@ function makeSetter(props: SectionProps, effect: TimbreEffect, slot: string) {
 function EffectSettings({ props, effect }: { props: SectionProps; effect: TimbreEffect }) {
   const word = (key: string) => props.api.text.find(key);
   const link = props.links.findLast((each) => each.block.name === effect.block);
-  const block = link?.block ?? { name: effect.block };
+  const block = link?.block ?? { name: effect.block, slots: effectStarts(effect.block) };
   const rates = VIBRATO_RATES.map((rate) => ({ value: rate, word: rate }));
   return (
     <>
