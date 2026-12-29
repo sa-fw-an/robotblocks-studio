@@ -100,8 +100,8 @@ export default definePlugin({
   ],
   messages: ['moved'],
   palettes: [
-    { name: 'graphics', color: 'graphics', icon: 'curve' },
-    { name: 'pen', color: 'pen', icon: 'pen' },
+    { name: 'graphics', color: 'graphics', icon: 'curve', area: 'mouse' },
+    { name: 'pen', color: 'pen', icon: 'pen', area: 'pen' },
   ],
   colors,
   memory,

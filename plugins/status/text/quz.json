@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Tupuna",
+      "current-meter": "Tupuna",
       "key": "Kichanapaq",
       "instrument": "Rawkana",
       "volume": "Volumen",
-      "wholeNotesPlayed": "Waqachisqa hunt’asqa notakuna",
-      "beat": "P’ullpuqiy",
-      "bar": "Tupusqa",
-      "lastPitch": "Qhipa kunka"
+      "whole-notes-played": "Waqachisqa hunt’asqa notakuna",
+      "beat-count": "P’ullpuqiy",
+      "bar-count": "Tupusqa",
+      "current-pitch": "Qhipa kunka"
     },
     "turtle": {
       "x": "x",

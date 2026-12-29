@@ -34,7 +34,9 @@ test('the key blocks say they read keys, so Space reaches the program while it r
 });
 
 test('main.ts adds one palette, with its colour and icon', () => {
-  expect(main.palettes).toEqual([{ name: 'sensors', color: 'sensors', icon: 'cursor' }]);
+  expect(main.palettes).toEqual([
+    { name: 'sensors', color: 'sensors', icon: 'cursor', area: 'sensors' },
+  ]);
 });
 
 test('every trigger a Start block listens for is an outside trigger of this plugin', () => {

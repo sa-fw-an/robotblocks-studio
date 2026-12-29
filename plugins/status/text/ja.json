@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "テンポ",
-      "meter": "拍子",
+      "current-meter": "拍子",
       "key": "調",
       "instrument": "楽器",
       "volume": "音量",
-      "wholeNotesPlayed": "鳴らした全音符",
-      "beat": "拍",
-      "bar": "小節",
-      "lastPitch": "最後の音の高さ"
+      "whole-notes-played": "鳴らした全音符",
+      "beat-count": "拍",
+      "bar-count": "小節",
+      "current-pitch": "最後の音の高さ"
     },
     "turtle": {
       "x": "x",

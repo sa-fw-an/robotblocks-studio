@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "Nwa oge",
-      "meter": "Mita",
+      "current-meter": "Mita",
       "key": "Ntughe",
       "instrument": "Ngwa",
       "volume": "Olu",
-      "wholeNotesPlayed": "Egwuru ndetu niile",
-      "beat": "Iti",
-      "bar": "Ogwe",
-      "lastPitch": "Pitch ikpeazụ"
+      "whole-notes-played": "Egwuru ndetu niile",
+      "beat-count": "Iti",
+      "bar-count": "Ogwe",
+      "current-pitch": "Pitch ikpeazụ"
     },
     "turtle": {
       "x": "x",

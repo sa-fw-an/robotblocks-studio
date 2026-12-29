@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "लय",
-      "meter": "मीटर",
+      "current-meter": "मीटर",
       "key": "की",
       "instrument": "वाद्य",
       "volume": "व्हॉल्यूम",
-      "wholeNotesPlayed": "वाजलेल्या पूर्ण नोट्स",
-      "beat": "बीट",
-      "bar": "बार",
-      "lastPitch": "शेवटचा स्वर"
+      "whole-notes-played": "वाजलेल्या पूर्ण नोट्स",
+      "beat-count": "बीट",
+      "bar-count": "बार",
+      "current-pitch": "शेवटचा स्वर"
     },
     "turtle": {
       "x": "x",

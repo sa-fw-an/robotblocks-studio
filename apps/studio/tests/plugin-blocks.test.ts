@@ -131,6 +131,19 @@ test('every palette has a colour and an English name', () => {
   for (const { contents, colors } of plugins) expect(contents.colors).toBe(colors);
 });
 
+// The Statistics tool has words for each area of its skills chart. `none` leaves a palette out on purpose.
+test('every palette names an area of the skills chart, or none', () => {
+  const statistics = plugins.find(({ name }) => name === 'statistics')?.english.rubric;
+  const areas = isPlainObject(statistics) ? statistics.areas : undefined;
+  const known = ['none', ...Object.keys(areas ?? {})];
+  const wrongPalettes = ({ contents }: Plugin) =>
+    (contents.palettes ?? [])
+      .filter(({ area }) => area === undefined || !known.includes(area))
+      .map(({ name }) => name);
+
+  expect(findWrong(wrongPalettes)).toEqual([]);
+});
+
 // A code the plugin has no words for uses the base's own, like `needsNumber`.
 test('every error code has English words, and none is unused', () => {
   const baseCodes = Object.keys(baseEnglish.editor.errors);

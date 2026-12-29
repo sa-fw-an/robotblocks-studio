@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Taktart",
+      "current-meter": "Taktart",
       "key": "Tonart",
       "instrument": "Instrument",
       "volume": "Lautstärke",
-      "wholeNotesPlayed": "Gespielte ganze Noten",
-      "beat": "Schlag",
-      "bar": "Takt",
-      "lastPitch": "Letzte Tonhöhe"
+      "whole-notes-played": "Gespielte ganze Noten",
+      "beat-count": "Schlag",
+      "bar-count": "Takt",
+      "current-pitch": "Letzte Tonhöhe"
     },
     "turtle": {
       "x": "x",

@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Ölçü",
+      "current-meter": "Ölçü",
       "key": "Ton",
       "instrument": "Enstrüman",
       "volume": "Ses seviyesi",
-      "wholeNotesPlayed": "Çalınan birlik notalar",
-      "beat": "Vuruş",
-      "bar": "Ölçü no",
-      "lastPitch": "Son perde"
+      "whole-notes-played": "Çalınan birlik notalar",
+      "beat-count": "Vuruş",
+      "bar-count": "Ölçü no",
+      "current-pitch": "Son perde"
     },
     "turtle": {
       "x": "x",
