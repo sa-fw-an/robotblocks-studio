@@ -376,19 +376,20 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     'chords',
     'pitchNumberZero',
   ],
-  // For the status tool: where each thread is in the music, and how it sounds.
-  showInStatus: [
-    'tempo',
-    'meter',
-    'key',
-    'instrument',
-    'volume',
-    'wholeNotesPlayed',
-    'beat',
-    'bar',
-    'lastPitch',
-    'sounding',
-  ],
+  // The Status tool reads this one only in its Harmony row.
+  showInStatus: ['sounding'],
+  // The Status tool's columns, where each thread is in the music and how it sounds. One with a block that gives it is named after the block, so a Status tool holding the block shows it.
+  statusFields: (thread) => ({
+    tempo: thread.tempo,
+    'current-meter': thread.meter,
+    key: thread.key,
+    instrument: thread.instrument,
+    volume: thread.volume,
+    'whole-notes-played': thread.wholeNotesPlayed,
+    'beat-count': thread.beat,
+    'bar-count': thread.bar,
+    'current-pitch': thread.lastPitch,
+  }),
 };
 
 export default memory;

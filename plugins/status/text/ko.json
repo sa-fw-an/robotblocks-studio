@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "빠르기",
-      "meter": "박자표",
+      "current-meter": "박자표",
       "key": "조",
       "instrument": "악기",
       "volume": "음량",
-      "wholeNotesPlayed": "연주한 온음표 수",
-      "beat": "박",
-      "bar": "마디",
-      "lastPitch": "마지막 음높이"
+      "whole-notes-played": "연주한 온음표 수",
+      "beat-count": "박",
+      "bar-count": "마디",
+      "current-pitch": "마지막 음높이"
     },
     "turtle": {
       "x": "x",

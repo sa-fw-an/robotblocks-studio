@@ -18,14 +18,14 @@
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Compás",
+      "current-meter": "Compás",
       "key": "Tonalidad",
       "instrument": "Instrumento",
       "volume": "Volumen",
-      "wholeNotesPlayed": "Redondas tocadas",
-      "beat": "Pulso",
-      "bar": "Compás número",
-      "lastPitch": "Última altura"
+      "whole-notes-played": "Redondas tocadas",
+      "beat-count": "Pulso",
+      "bar-count": "Compás número",
+      "current-pitch": "Última altura"
     },
     "turtle": {
       "x": "x",

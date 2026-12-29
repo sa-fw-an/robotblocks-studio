@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Ta’ãha",
+      "current-meter": "Ta’ãha",
       "key": "Clave",
       "instrument": "Tembiporu",
       "volume": "Tuichakue",
-      "wholeNotesPlayed": "Nota entera oñembopúva",
-      "beat": "Tytýi",
-      "bar": "Compás",
-      "lastPitch": "Pu ipahaitéva"
+      "whole-notes-played": "Nota entera oñembopúva",
+      "beat-count": "Tytýi",
+      "bar-count": "Compás",
+      "current-pitch": "Pu ipahaitéva"
     },
     "turtle": {
       "x": "x",
