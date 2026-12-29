@@ -175,10 +175,15 @@ export type SoundClockService = {
   cancelBooked(channels: readonly string[]): void;
 };
 
-/** The `sound.names` service: the words for each instrument, for the Live score's instrument names. */
+/** An instrument's General MIDI programs, counted from 0: the one a file gets, and those that read back as this instrument. Instruments may write the same program, but only one reads it. */
+export type InstrumentPrograms = { writes: number; reads: number[] };
+
+/** The `sound.names` service: the words for each instrument, and how MIDI files write it. */
 export type SoundNamesService = {
   /** An instrument's name in the language shown, by its full name: `sound.flute` gives "flute". Another plugin's instrument comes back by its full name. */
   nameOf(instrument: string): string;
+  /** The sound plugin's own instruments, by full name, each with its General MIDI programs, for the score plugin. */
+  listPrograms(): readonly { instrument: string; midi: InstrumentPrograms }[];
 };
 
 /** What the sound plugin records in a headless render instead of playing, by booking name. */

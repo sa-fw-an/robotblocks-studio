@@ -4,13 +4,14 @@ import recordNotationBlock from './blocks/record-notation';
 import { messagesBefore, startHeardRun } from './heard-run';
 import type { DrumsNamesService } from '../drums/services';
 import type { MusicSettingsService } from '../music/services';
-import { scoreDrum } from './drum-names';
+import type { SoundNamesService } from '../sound/services';
 import { drumOf, drumOfKeyAt, instrumentOf, programOf } from './general-midi';
 import { keySignature } from './key-signature';
 import { hasLyrics } from './lyrics';
 import { meterNumbers } from './measures';
 import { pickupOfStack } from './pickup';
 import { readScore } from './read-score';
+import { scoreDrum } from './score-drum';
 import { readSungNotes } from './sung-notes';
 import { writeHeard } from './write-heard';
 import type { Score, ScoreService } from './services';
@@ -31,16 +32,17 @@ function checkScore(api: PluginApi, score: Score, emptyKey: string): Score | und
 
 function makeScoreService(api: PluginApi): ScoreService {
   const heardRun = startHeardRun(api);
-  // Without the drums plugin no drum plays, so this full name is never shown.
-  const nameOf = (instrument: string) =>
-    api.services.find<DrumsNamesService>('drums.names')?.nameOf(instrument) ?? instrument;
+  const drumNames = () => api.services.find<DrumsNamesService>('drums.names');
+  const drums = () => drumNames()?.listWritten() ?? [];
+  const instruments = () => api.services.get<SoundNamesService>('sound.names').listPrograms();
+  const writeDrum = (instrument: string) => scoreDrum(instrument, drumNames());
   const startingMusic = () =>
     api.services.get<MusicSettingsService>('music.settings').startingMusic();
   return {
     async read(project, ctx) {
       const render = await ctx.render({ maxTime: LONGEST_SECONDS });
       const roundedLine = api.text.find('roundedPitch');
-      const score = readScore(project, render, startingMusic(), { nameOf, roundedLine });
+      const score = readScore(project, render, startingMusic(), { writeDrum, roundedLine });
       return checkScore(api, score, 'nothingToSave');
     },
     readWhenHeard(runTime, use) {
@@ -50,24 +52,24 @@ function makeScoreService(api: PluginApi): ScoreService {
       api.time.bookVisual(runTime, () => {
         queueMicrotask(() => {
           const played = { bookings: [], messages: messagesBefore(heardRun, runTime) };
-          const words = { nameOf, roundedLine: api.text.find('roundedPitch') };
+          const words = { writeDrum, roundedLine: api.text.find('roundedPitch') };
           const score = readScore(api.program.read(), played, startingMusic(), words);
           const checked = checkScore(api, score, 'nothingPlayedYet');
           if (checked !== undefined) use(checked);
         });
       });
     },
-    writeHeard: (notes, pickup) => writeHeard(startingMusic(), notes, pickup, nameOf),
+    writeHeard: (notes, pickup) => writeHeard(startingMusic(), notes, pickup, writeDrum),
     pickupOf: pickupOfStack,
     hasLyrics,
     readSungNotes: (readProject) => readSungNotes(readProject, startingMusic().meter),
-    placeDrum: (instrument) => scoreDrum(instrument, nameOf),
+    placeDrum: writeDrum,
     keySignature,
     meterNumbers,
-    programOf,
-    instrumentOf,
-    drumOf,
-    drumOfKeyAt,
+    programOf: (instrument) => programOf(instruments(), instrument),
+    instrumentOf: (program) => instrumentOf(instruments(), program),
+    drumOf: (key) => drumOf(drums(), key),
+    drumOfKeyAt: (key, placed) => drumOfKeyAt(drums(), key, placed),
   };
 }
 

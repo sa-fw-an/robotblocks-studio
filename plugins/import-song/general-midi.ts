@@ -3,11 +3,11 @@ import type { ScoreService } from '../score/services';
 import type { ImportSongService } from './services';
 
 // A drum slot saves the kit sound's short name: `snare` plays `drums.snare`.
-const DRUM_PREFIX = 'drums.';
+export const DRUM_PREFIX = 'drums.';
 
 type GeneralMidi = Pick<ImportSongService, 'instrumentOf' | 'drumOf' | 'drumOfKeyAt'>;
 
-/** The readers' General MIDI lookups, from the score service's one table, so a file the MIDI exporter writes reads back the same. */
+/** The readers' General MIDI lookups, from the score service, so a file the MIDI exporter writes reads back the same. */
 export function generalMidiOf(api: PluginApi): GeneralMidi {
   const score = () => api.services.get<ScoreService>('score');
   return {

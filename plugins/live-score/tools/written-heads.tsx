@@ -1,4 +1,4 @@
-import type { DrumHead as DrumHeadShape } from '../../score/services';
+import type { ScoreDrum } from '../../score/services';
 import { writtenLabel, writtenPitchName } from '../note-labels';
 import type { Labels } from '../note-labels';
 import { stepY } from '../staff-layout';
@@ -21,7 +21,7 @@ const DOT_RADIUS = 1.2;
 const LONGEST_FILLED_BOTTOM = 4;
 
 // The corners of a diamond head and of a triangle head, pointing up, around (0, 0).
-const DRUM_HEAD_CORNERS: Partial<Record<DrumHeadShape, number[][]>> = {
+const DRUM_HEAD_CORNERS: Partial<Record<ScoreDrum['head'], number[][]>> = {
   diamond: [
     [0, -DRUM_HEAD_SIZE],
     [DRUM_HEAD_SIZE, 0],
@@ -36,7 +36,7 @@ const DRUM_HEAD_CORNERS: Partial<Record<DrumHeadShape, number[][]>> = {
 };
 
 // A drum head by the standard drum key: × for cymbals and the hi-hat, a diamond, a triangle, or round.
-function DrumHead({ head, x, y }: { head: DrumHeadShape; x: number; y: number }) {
+function DrumHead({ head, x, y }: { head: ScoreDrum['head']; x: number; y: number }) {
   const size = DRUM_HEAD_SIZE;
   if (head === 'x') {
     return (
