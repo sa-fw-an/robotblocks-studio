@@ -65,8 +65,6 @@ function hasPlayStack(base: TestBase): boolean {
 
 /** Starts the app with every plugin, in English, with no screen. Its Play and Stop are only written down. */
 export async function openStudio(): Promise<Studio> {
-  // Ask reads the app's language from the page.
-  Object.assign(globalThis, { document: { documentElement: { lang: 'en' } } });
   const { base } = await startExportBase('no-blocks.json', EVERY_PLUGIN);
   const actionsRun: string[] = [];
   base.setWords(makeEnglishFindText());

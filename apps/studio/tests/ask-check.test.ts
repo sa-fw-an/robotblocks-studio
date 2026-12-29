@@ -163,6 +163,7 @@ test('asking goes through the app: an undo the AI asks for brings the project fr
   const reply = { ok: true, features: ['ai'], answer: 'It is back.', actions: ['undo'] };
   vi.stubEnv('VITE_RBS_SERVER', 'http://server.test');
   vi.stubGlobal('fetch', () => Promise.resolve(Response.json(reply)));
+  vi.stubGlobal('document', { documentElement: { lang: 'en' } });
 
   const answer = await askInStudio(goBack);
 
@@ -179,6 +180,7 @@ test.each([
   'after %s, an ask is not asked: %s, and the run stops: %s',
   async (error, notAsked, stopsAll) => {
     vi.stubGlobal('fetch', () => Promise.resolve(Response.json({ error }, { status: 502 })));
+    vi.stubGlobal('document', { documentElement: { lang: 'en' } });
 
     const { calls } = await watchServer(() => fetch('http://server.test/ai/build'));
 

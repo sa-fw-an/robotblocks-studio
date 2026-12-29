@@ -15,6 +15,9 @@ const asksFile = values.asks && resolve(values.asks);
 // The app reads its server's address from this, as in a build.
 process.env.VITE_RBS_SERVER ??= 'http://127.0.0.1:8787';
 
+// Ask reads the app's language from the page, and there is none here.
+Object.assign(globalThis, { document: { documentElement: { lang: 'en' } } });
+
 // Vite reads the app's files here as it does for the page: the plugin list, words and styles need it.
 const vite = await createServer({
   root: new URL('..', import.meta.url).pathname,
