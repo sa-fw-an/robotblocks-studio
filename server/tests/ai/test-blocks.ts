@@ -13,6 +13,7 @@ function spec(name: string, label: string, parts: Partial<BlockSpec> = {}): Bloc
     mouths: [],
     help: '',
     searchWords: '',
+    inside: '',
     code: '',
     ...parts,
   };

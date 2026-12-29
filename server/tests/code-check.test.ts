@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { codeProblem } from '../ai/code-check.ts';
+import { codeProblem as problemWith } from '../ai/code-check.ts';
 
 const FINE = [
   'async function stack1(mouse) {',
@@ -13,6 +13,8 @@ const FINE = [
   '}',
 ].join('\n');
 
+const codeProblem = (code: string) => problemWith(code, ['start', 'whenClicked']);
+
 test('a program in the language, with words like let in comments and text, has no problem', () => {
   expect(codeProblem(FINE)).toBeUndefined();
 });
@@ -22,6 +24,8 @@ test('variables, functions of its own and the loop counter in a value are proble
   expect(codeProblem('let width = 300;')).toContain('variables');
   expect(codeProblem('async function drawStripe(x, y) {}')).toContain('functions of your own');
   expect(codeProblem('    await mouse.setHeading(i * 15);')).toContain('loop counter');
+  const rows = 'for (let row = 0; row < 8; row++) { if (row % 2 === 0) { await mouse.clear(); } }';
+  expect(codeProblem(rows)).toContain('the loop counter row can only count');
 });
 
 const fillAfter = (calls: string) =>
@@ -51,4 +55,22 @@ test('an action with a beat too many goes back, and one of whole bars does not',
   expect(codeProblem(verse('1', '1', '1/4'))).toContain("the action 'verse' lasts 2.25 bars");
   expect(codeProblem(verse('1', '3/8', '1/8', '1/2'))).toBeUndefined();
   expect(codeProblem(`${verse('3/4', '3/4', '3/4')} mouse.setMeter(3, '1/4');`)).toBeUndefined();
+});
+
+test('a block that is the only one of its own stack is a problem inside a start block, but not beside it', () => {
+  const click = 'await mouse.whenClicked(async () => { await mouse.clear(); });';
+  const start = (inside: string) => `await mouse.start('', async () => { ${inside} });`;
+  const stack = (inside: string) => `async function stack1(mouse) { ${inside} }\n`;
+
+  expect(codeProblem(stack(start(click)))).toContain(
+    'give whenClicked an async function of its own',
+  );
+  expect(codeProblem(stack(start('')) + stack(click))).toBeUndefined();
+});
+
+test('every mistake is told at once, since the model is asked only once more', () => {
+  const problem = codeProblem('const size = 3;\nasync function draw(x) {}');
+
+  expect(problem).toContain('variables');
+  expect(problem).toContain('functions of your own');
 });

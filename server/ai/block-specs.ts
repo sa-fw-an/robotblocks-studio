@@ -22,65 +22,82 @@ export type BlockSpec = {
   mouths: NamedPart[];
   help: string;
   searchWords: string;
+  // How the block it goes inside is written, like `playNote`; empty when it goes anywhere.
+  inside: string;
   // How it is written in the code language; empty for a block no program can use.
   code: string;
 };
 
-/** A plugin that is on, what it is for, and its blocks. */
-export type PluginSpec = { name: string; title: string; description: string; blocks: BlockSpec[] };
+/** A plugin's name, its title, and what it is for. */
+export type PluginWords = { name: string; title: string; description: string };
+
+/** A plugin that is on, and its blocks. */
+export type PluginSpec = PluginWords & { blocks: BlockSpec[] };
 
 /** Every block by its full name. */
 export type BlockSpecs = ReadonlyMap<string, BlockSpec>;
 
-// About twice what the app has today: 371 blocks, a help line of up to 250 characters.
-const MOST_PLUGINS = 100;
-const MOST_BLOCKS_IN_PLUGIN = 200;
-const MOST_PARTS = 20;
-const MOST_LABEL_CHARS = 60;
-const MOST_HELP_CHARS = 400;
-const MOST_CODE_CHARS = 500;
-
-function textField(value: unknown, name: string, mostChars: number): string {
+function textField(value: unknown, name: string): string {
   const text = fieldOf(value, name);
-  return typeof text === 'string' ? oneLine(text, mostChars) : '';
+  return typeof text === 'string' ? oneLine(text) : '';
 }
 
-function listField(value: unknown, name: string, mostItems: number): unknown[] {
+function listField(value: unknown, name: string): unknown[] {
   const list = fieldOf(value, name);
-  return Array.isArray(list) ? list.slice(0, mostItems) : [];
+  return Array.isArray(list) ? list : [];
 }
 
 function readPart(part: unknown): NamedPart {
   return {
-    name: textField(part, 'name', MOST_LABEL_CHARS),
-    label: textField(part, 'label', MOST_LABEL_CHARS),
+    name: textField(part, 'name'),
+    label: textField(part, 'label'),
   };
 }
 
 function readBlock(block: unknown): BlockSpec {
   return {
-    name: textField(block, 'name', MOST_LABEL_CHARS),
-    label: textField(block, 'label', MOST_LABEL_CHARS),
-    palette: textField(block, 'palette', MOST_LABEL_CHARS),
-    shape: textField(block, 'shape', MOST_LABEL_CHARS),
-    trigger: textField(block, 'trigger', MOST_LABEL_CHARS),
-    slots: listField(block, 'slots', MOST_PARTS).map(readPart),
-    mouths: listField(block, 'mouths', MOST_PARTS).map(readPart),
-    help: textField(block, 'help', MOST_HELP_CHARS),
-    searchWords: textField(block, 'searchWords', MOST_HELP_CHARS),
-    code: textField(block, 'code', MOST_CODE_CHARS),
+    name: textField(block, 'name'),
+    label: textField(block, 'label'),
+    palette: textField(block, 'palette'),
+    shape: textField(block, 'shape'),
+    trigger: textField(block, 'trigger'),
+    slots: listField(block, 'slots').map(readPart),
+    mouths: listField(block, 'mouths').map(readPart),
+    help: textField(block, 'help'),
+    searchWords: textField(block, 'searchWords'),
+    inside: textField(block, 'inside'),
+    code: textField(block, 'code'),
   };
 }
 
-/** The body's `plugins`: every plugin that is on, with its blocks. Too long is cut, not refused. Empty when
- * the app sent none, as an app from before this list does. */
+function readPluginWords(plugin: unknown): PluginWords {
+  return {
+    name: textField(plugin, 'name'),
+    title: textField(plugin, 'title'),
+    description: textField(plugin, 'description'),
+  };
+}
+
+/** The body's `plugins`: every plugin that is on, with its blocks. Nothing is cut or refused, so a block can't be
+ * lost: the body's own size is the limit. Empty when the app sent none, as an app from before this list does. */
 export function readPlugins(body: JsonValue | undefined): PluginSpec[] {
-  return listField(body, 'plugins', MOST_PLUGINS).map((plugin) => ({
-    name: textField(plugin, 'name', MOST_LABEL_CHARS),
-    title: textField(plugin, 'title', MOST_LABEL_CHARS),
-    description: textField(plugin, 'description', MOST_HELP_CHARS),
-    blocks: listField(plugin, 'blocks', MOST_BLOCKS_IN_PLUGIN).map(readBlock),
+  return listField(body, 'plugins').map((plugin) => ({
+    ...readPluginWords(plugin),
+    blocks: listField(plugin, 'blocks').map(readBlock),
   }));
+}
+
+/** The body's `offPlugins`: those the learner can turn on, with what each is for. */
+export function readOffPlugins(body: JsonValue | undefined): PluginWords[] {
+  return listField(body, 'offPlugins').map(readPluginWords);
+}
+
+/** How the blocks that are each the only block of their own stack are written, like `start` and `whenClicked`. */
+export function topMethodsOf(plugins: readonly PluginSpec[]): string[] {
+  return plugins
+    .flatMap(({ blocks }) => blocks)
+    .filter(({ shape, code }) => shape === 'start' && code !== '')
+    .map(({ code }) => code.slice(0, code.indexOf('(')));
 }
 
 /** The plugins' blocks by full name. */
@@ -88,7 +105,15 @@ export function blockSpecsOf(plugins: readonly PluginSpec[]): BlockSpecs {
   return new Map(plugins.flatMap(({ blocks }) => blocks.map((block) => [block.name, block])));
 }
 
-const NO_WORDS = { palette: '', slots: [], mouths: [], help: '', searchWords: '', code: '' };
+const NO_WORDS = {
+  palette: '',
+  slots: [],
+  mouths: [],
+  help: '',
+  searchWords: '',
+  inside: '',
+  code: '',
+};
 const TRIGGERS: Readonly<Record<string, string>> = {
   'logic.start': 'play',
   'logic.action': 'call',

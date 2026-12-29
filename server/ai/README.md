@@ -34,7 +34,7 @@ Which model to choose, thinking models, and **backup** models for when the first
   tool, so a caller over them costs nothing: each caller may ask 10 times a minute and 100 times a
   day, and everyone's asks together may take 500 calls to the providers a day, unless `AI_PER_MINUTE`, `AI_PER_CALLER_DAILY` or `AI_DAILY_TOTAL` says otherwise. Over them is 429 `too-many`, `too-many-today` or `all-used-today`. One ask can take more than one call,
   like a second try or a backup's: each counts. Then it reads the body: a field missing or too long
-  gets 400 `bad-request`, and a prompt over 120000 characters is never sent (413). Counts are kept in
+  gets 400 `bad-request`, and a prompt over 145000 characters is never sent (413). Counts are kept in
   memory, start again each day (UTC) and when the server starts, and count callers by
   `callerGroup`, so behind a proxy set `TRUST_PROXY`, or everyone shares one limit. A provider's
   problem gets 502 with its safe word. When the tool can't use the model's words, like a tune the app
@@ -51,15 +51,19 @@ Which model to choose, thinking models, and **backup** models for when the first
 - `abc-check.ts`: what the app's ABC reader can read: a meter like `M:4/4` or `M:C`, a `K:` key
   line, notes after it, and only the marks ABC uses. A sharp written `#` or a flat written as a
   letter `b`, like `Bb`, is a problem to send back.
+- `newest-ask.ts`: the learner's newest message, not the one the app writes when it can't read a program (`isFix`),
+  and the last line the model reads: which language to answer in. A sentence is answered in its own language, a word
+  or two in the app's (`language`).
 - `code-rules.ts`: how the app's code language is written (the language of the Code tool), with
-  recipes for notes, drums, shapes and a whole program, and how to read the list of blocks.
+  recipes for notes, drums, shapes and a whole program, each only when its plugin is on, and how to read the list of blocks.
 - `craft-rules.ts`: how to make music and pictures worth keeping, like counting bars and drawing from back to front, with a
   whole song as an example. Models copy what they are shown, so the example matters more than the rules.
 - `block-specs.ts`, `block-list.ts`: the blocks. The server keeps no list of them: the app sends every plugin that
   is on, with each block's label, palette, shape, slots, mouths, help, search words and how it is written
   (the `code` plugin's `listPlugins`). So a new block, a changed help line or a plugin that is off needs no change here.
   `writeBlockList` gives each block one line, like `playNote(value='1/4', {do}) // note: Plays the blocks inside for this long.`
-  What comes in is cut, never refused. An app from before this list sends only `guide`, a short list
+  Nothing is cut or refused: a body may be 5 MB, and a list too long for the ask gives way to the short one.
+  `offPlugins`, the plugins that are off, are told as names to turn on when a wish needs one. An app from before this list sends only `guide`, a short list
   without meanings: then blocks go by their short names, and the check says nothing about unknown ones.
 - `search.ts`, `search-words.ts`: finds the blocks, tools or examples that best match a question (BM25 search), by
   their labels, help and search words. To make "faster" find a block, add it to that block's `searchWords`. Only a
@@ -102,15 +106,15 @@ Which model to choose, thinking models, and **backup** models for when the first
   next time, whose answer ends the talk with their own words. A reply it can't use is a **floor
   request**: no words, and the app asks a question of its own; three in a row end the talk.
 - `code-check.ts`: the mistakes models make most in the code language (variables, functions of
-  their own, the loop counter in a value, an action that is not whole bars long), to send back once. The app reads the program again with
+  their own, the loop counter in a value, a block that needs a stack of its own inside another, an action that is not whole bars long), to send back once. The app reads the program again with
   its own reader, which knows every rule, and asks once more itself.
 
 Its routes, one for each AI tool (`*-tool.ts`):
 
 | Route | Body | Answer |
 | --- | --- | --- |
-| `POST /ai/debug` | `{ guide, code, error, messages }`: the short list of blocks (up to 40000 characters), the open project as code (up to 20000), its last error (or `''`, up to 1000 characters) and the chat (up to 12 messages; the learner's up to 2000 characters, the AI's up to 12000), ending with the learner's. May add `plugins` (`[{ name, title, description, blocks }]`: every block that is on, as `block-specs.ts` reads it), `appActions` (as in `/ai/build`), `project` (the project file, for the check and the outline) and `borrowCode` (another project as code, to borrow from) | `{ answer }`: words, like a hint that leads to a fix; with `code` when the model wrote a whole program in a fenced code block, `canChange: true` when the words offer a change, and `links` (`[{ title, url }]`) to checked places |
-| `POST /ai/build` | The body of `/ai/debug`, and `appActions` (`[{ name, words, about }]`, up to 120; `about`, one line on what it is for, may be left out): what the app can do. May add `isUntouched: true` while the project holds only the app's first blocks | `{ answer, isAdded, actions }`: words, whether the program is only new stacks, and the names of what to do, from the list above and `appActions`; with `code` for a program and `title` for a new title |
+| `POST /ai/debug` | `{ guide, code, error, messages }`: the short list of blocks (up to 40000 characters), the open project as code (up to 20000), its last error (or `''`, up to 1000 characters) and the chat (up to 12 messages; the learner's up to 2000 characters, the AI's up to 12000), ending with the learner's. May add `plugins` (`[{ name, title, description, blocks }]`: every block that is on, as `block-specs.ts` reads it), `offPlugins` (`[{ name, title, description }]`), `language` (the app's, like `pt-BR`), `isFix: true` on a message the app wrote about the AI's program, `appActions` (as in `/ai/build`), `project` (the project file, for the check and the outline) and `borrowCode` (another project as code, to borrow from) | `{ answer }`: words, like a hint that leads to a fix; with `code` when the model wrote a whole program in a fenced code block, `canChange: true` when the words offer a change, and `links` (`[{ title, url }]`) to checked places |
+| `POST /ai/build` | The body of `/ai/debug`, and `appActions` (`[{ name, words, about }]`; `about`, one line on what it is for, may be left out): what the app can do. May add `isUntouched: true` while the project holds only the app's first blocks | `{ answer, isAdded, actions }`: words, whether the program is only new stacks, and the names of what to do, from the list above and `appActions`; with `code` for a program and `title` for a new title |
 | `POST /ai/tune` | `{ messages }`: the chat, like "a happy tune in C" then "slower" (up to 12 messages, of which the newest 16000 characters are sent) | `{ abc, answer }`: the tune in ABC notation, from its `X:` line, that passes `abc-check.ts`, and the model's words before it; else 502 `bad-answer` |
 | `POST /ai/reflect` | `{ outline, mentor, messages, isEnding }`: the project's blocks (up to 20000 characters, the first 8000 sent), the mentor (`guide`, `music` or `code`: the kind of work), the whole talk (up to 24 messages of up to 2000 characters, 16000 in all, mentor and learner by turns, mentor first) and whether to sum up. Each mentor message sends back the `kind`, `engagement` and `simplified` the server gave it (left out, it is a plain question). May add `project` (read in place of `outline`), `plugins`, `title`, `spentSeconds` and `previousNextStep` | A turn: `{ answer, kind, engagement, simplified, isOpen, peopleAdjacent }`; a floor request has no `answer`. The end: `{ end: { reason, nextStep, asked } }`, `reason` being `learner-done`, `disengaged`, `budget` or `guard-exhausted`. With `isEnding`: `{ answer }`, a short note of the talk, with no praise |
 
@@ -118,8 +122,8 @@ The server keeps nothing of a chat: the app sends its newest turns each time (Re
 
 An ask may be 36000 tokens, with 4000 to 8000 of them for the answer (`BIG_REQUEST` in `debug-fit.ts`;
 about 3.5 characters a token). It has room for the whole project, which the Builder needs to change it, for
-`craft-rules.ts`, and for the list of every block with its meaning: 52000 characters in English with every plugin on,
-up to 59000 in other languages. After it come the 6 blocks and tools that best match the question, since a model
+`craft-rules.ts`, and for the list of every block with its meaning: 53000 characters in English with every plugin on,
+up to 60000 in other languages (a test in `apps/studio/tests/block-facts.test.ts` fails over 65000). After it come the 6 blocks and tools that best match the question, since a model
 misses a block in the middle of a long list. A free tier that counts tokens a minute takes fewer such asks a minute.
 
 Some free tiers refuse (413, `refused`) an ask that big, like Groq's, which takes 8000 tokens a minute, answer

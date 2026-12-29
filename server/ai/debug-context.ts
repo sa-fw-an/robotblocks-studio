@@ -3,11 +3,13 @@ import type { JsonValue } from '../json.ts';
 import type { AppAction } from './app-actions.ts';
 import { readAppActions } from './app-actions.ts';
 import { writeBlockList, writeMatches } from './block-list.ts';
-import type { BlockSpecs, PluginSpec } from './block-specs.ts';
-import { blockSpecsOf, readPlugins, specsFor } from './block-specs.ts';
+import type { BlockSpecs, PluginSpec, PluginWords } from './block-specs.ts';
+import { blockSpecsOf, readOffPlugins, readPlugins, specsFor } from './block-specs.ts';
 import { readChat } from './chat-messages.ts';
 import type { ChatLimits } from './chat-messages.ts';
 import type { ModelMessage } from './model-types.ts';
+import type { IsOn } from './code-rules.ts';
+import { newestAsk, readLanguage } from './newest-ask.ts';
 import { checkProject } from './project-check.ts';
 import { allBlocks, readProject } from './project-reader.ts';
 import { renderProject } from './render-project.ts';
@@ -27,6 +29,8 @@ export type DebugContext = {
   blockList: string;
   guide: string;
   matches: string;
+  offPlugins: PluginWords[];
+  isOn: IsOn;
   appActions: AppAction[];
   code: string;
   outline: string;
@@ -35,6 +39,9 @@ export type DebugContext = {
   problems: string[];
   usedBlocks: string[];
   chat: ModelMessage[];
+  // What the learner asked last, and the name of the app's language, or ''.
+  ask: string;
+  language: string;
 };
 
 // The project file, when the app sends one: what the check finds in it, the blocks it uses, and its outline.
@@ -52,7 +59,7 @@ function readProjectParts(plugins: readonly PluginSpec[], body: JsonValue | unde
 }
 
 /** The Helper's context from a body, or undefined when a field is missing, wrong or too long.
- * `project`, `borrowCode`, `plugins` and `appActions` may be left out. */
+ * `project`, `borrowCode`, `plugins`, `offPlugins`, `appActions` and `language` may be left out. */
 export function readDebugContext(body: JsonValue | undefined): DebugContext | undefined {
   const guide = readTrimmedText(fieldOf(body, 'guide'), MOST_GUIDE_CHARACTERS);
   const code = readTrimmedText(fieldOf(body, 'code'), MOST_CODE_CHARACTERS);
@@ -65,13 +72,18 @@ export function readDebugContext(body: JsonValue | undefined): DebugContext | un
   if (guide === undefined || code === undefined || error === undefined) return undefined;
   if (borrowCode === undefined || parts === undefined || chat === undefined) return undefined;
   const appActions = readAppActions(body) ?? [];
+  const ask = newestAsk(body, chat);
   const blocks = {
     // An app from before `plugins` sends only the short list.
     blockList: plugins.length === 0 ? guide : writeBlockList(plugins),
     guide,
-    matches: writeMatches(plugins, appActions, latestOf(chat)),
+    matches: writeMatches(plugins, appActions, ask),
+    offPlugins: readOffPlugins(body),
+    // With no list, as from an older app, every plugin may be on.
+    isOn: (name: string) => plugins.length === 0 || plugins.some((plugin) => plugin.name === name),
   };
-  return { ...blocks, appActions, code, error, borrowCode, ...parts, chat };
+  const asked = { ask, language: readLanguage(body), chat };
+  return { ...blocks, appActions, code, error, borrowCode, ...parts, ...asked };
 }
 
 /** The open project as the model first sees it: its code, or its outline when the app says the code is too long to send, with ''. */
@@ -83,16 +95,7 @@ export function shownProject({ code, outline }: DebugContext): {
   return { project: isOutline ? outline : code, isOutline };
 }
 
-function latestOf(chat: readonly ModelMessage[]): string {
-  return chat.findLast((message) => message.role === 'user')?.text ?? '';
-}
-
-/** The learner's newest message. */
-export function latestAsk(context: DebugContext): string {
-  return latestOf(context.chat);
-}
-
 /** The learner's newest message, read from the body again without its project. */
-export function readLatestAsk(body: JsonValue | undefined): string {
-  return latestOf(readChat(body, CHAT_LIMITS) ?? []);
+export function readNewestAsk(body: JsonValue | undefined): string {
+  return newestAsk(body, readChat(body, CHAT_LIMITS) ?? []);
 }

@@ -32,7 +32,7 @@ export const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
 
 // The model's first answer, then what is wrong with it, so the next answer can fix it.
 function askAgain(request: ModelRequest, text: string, problem: string): ModelRequest {
-  const fixIt = `That can't be read: ${problem}. Write the whole answer again, fixed. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`;
+  const fixIt = `That can't be read: ${problem}. Write the whole answer again, fixed, in the same language as my wish. The learner sees only this answer, so say what the program makes for their wish and never mention a mistake or a fix.`;
   return {
     ...request,
     messages: [...request.messages, { role: 'assistant', text }, { role: 'user', text: fixIt }],

@@ -1,5 +1,7 @@
 import { fieldOf } from '../json.ts';
 import type { JsonValue } from '../json.ts';
+import { writeOffPlugins } from './block-list.ts';
+import { readPlugins, topMethodsOf } from './block-specs.ts';
 import { BAD_ANSWER, TOO_BIG } from './ai-route.ts';
 import type { AiTool } from './ai-route.ts';
 import type { AppAction } from './app-actions.ts';
@@ -14,10 +16,10 @@ import {
 } from './build-rules.ts';
 import { SAFE_RULES } from './safe-rules.ts';
 import { codeProblem } from './code-check.ts';
-import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
-import { CRAFT_RULES, SONG_EXAMPLE } from './craft-rules.ts';
+import { codeCheck, codeRules, GUIDE_INTRO } from './code-rules.ts';
+import { craftRules, songCheck, songExample } from './craft-rules.ts';
 import type { DebugContext } from './debug-context.ts';
-import { latestAsk, readDebugContext, shownProject } from './debug-context.ts';
+import { readDebugContext, shownProject } from './debug-context.ts';
 import {
   BIG_REQUEST,
   fitRequest,
@@ -26,7 +28,7 @@ import {
   smallerParts,
 } from './debug-fit.ts';
 import type { HelperParts, Prompt, RequestSize } from './debug-fit.ts';
-import { CAN_DO, HONEST, STYLE } from './debug-rules.ts';
+import { CAN_DO, HONEST, OFF_PLUGINS, STYLE } from './debug-rules.ts';
 import { projectChat, splitProgram } from './debug-tool.ts';
 import type { Example } from './examples.ts';
 import { quoteExamples } from './examples.ts';
@@ -53,18 +55,21 @@ const HIDDEN_BLOCK = /^\s*\/\/ !/m;
 type Showing = { isWhole: boolean; hasStyle: boolean };
 
 function systemPrompt(sent: HelperParts, showing: Showing, context: BuildContext): string {
+  const { isOn } = context;
   const parts = [
     SAFE_RULES,
     BUILD_RULES,
     showing.isWhole ? '' : PART_ONLY,
     context.isUntouched ? ONLY_FIRST_BLOCKS : '',
     CAN_DO,
-    showing.hasStyle ? `${STYLE}\n\n${CRAFT_RULES}` : '',
-    CODE_RULES,
-    showing.hasStyle ? SONG_EXAMPLE : '',
+    showing.hasStyle ? `${STYLE}\n\n${craftRules(isOn)}` : '',
+    codeRules(isOn),
+    showing.hasStyle ? songExample(isOn) : '',
     sent.guide === '' ? '' : GUIDE_INTRO,
-    CODE_CHECK,
+    codeCheck(isOn),
+    showing.hasStyle ? songCheck(isOn) : '',
     HONEST,
+    sent.offPlugins === '' ? '' : OFF_PLUGINS,
   ];
   return parts.filter((part) => part !== '').join('\n\n');
 }
@@ -86,6 +91,7 @@ function builderParts(examples: readonly Example[], context: BuildContext) {
   const short: HelperParts = {
     ...shownProject(context),
     guide: context.guide,
+    offPlugins: writeOffPlugins(context.offPlugins, false),
     matches: context.matches,
     actions: writeActions(context.appActions, false),
     tools: '',
@@ -96,11 +102,12 @@ function builderParts(examples: readonly Example[], context: BuildContext) {
   const noExamples: HelperParts = {
     ...short,
     guide: context.blockList,
+    offPlugins: writeOffPlugins(context.offPlugins, true),
     actions: writeActions(context.appActions, true),
   };
   const all: HelperParts = {
     ...noExamples,
-    examples: quoteExamples(examples, context.specs, latestAsk(context)),
+    examples: quoteExamples(examples, context.specs, context.ask),
   };
   return { all, noExamples, short };
 }
@@ -181,9 +188,13 @@ function repeatsProject(plan: BuildPlan, body: JsonValue | undefined): boolean {
 }
 
 // What is wrong with the answer itself, in words for the model, before asking if its program may go in.
-function answerProblem(text: string, { code }: BuildPlan): string | undefined {
+function answerProblem(
+  text: string,
+  { code }: BuildPlan,
+  body: JsonValue | undefined,
+): string | undefined {
   if (code !== undefined) {
-    const problem = codeProblem(code);
+    const problem = codeProblem(code, topMethodsOf(readPlugins(body)));
     if (problem !== undefined) return problem;
   } else if ([...text.matchAll(LOOSE_CODE)].some((found) => found[1]?.includes('mouse.'))) {
     return LOOSE_LINES;
@@ -211,7 +222,7 @@ export function makeBuildTool(examples: readonly Example[]): AiTool {
     toSmallRequest: (body) => makeRequest(body, SMALL_REQUEST)?.request,
     toReply(text, body, isSmall = false) {
       const plan = planOf(text, body);
-      const problem = answerProblem(text, plan);
+      const problem = answerProblem(text, plan, body);
       if (problem !== undefined) return { problem };
       if (repeatsProject(plan, body)) return { problem: REPEATS };
       if (isUnsafeRewrite(plan, body, isSmall)) return { problem: PART_ONLY };

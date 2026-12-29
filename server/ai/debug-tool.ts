@@ -1,19 +1,30 @@
 import type { JsonValue, Reply } from '../json.ts';
 import type { AiTool } from './ai-route.ts';
 import { writeTools } from './app-actions.ts';
+import { writeOffPlugins } from './block-list.ts';
+import { readPlugins, topMethodsOf } from './block-specs.ts';
 import { BUILDER_MARK } from './build-rules.ts';
 import { SAFE_RULES } from './safe-rules.ts';
 import { codeProblem } from './code-check.ts';
-import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
+import { codeCheck, codeRules, GUIDE_INTRO } from './code-rules.ts';
 import type { DebugContext } from './debug-context.ts';
-import { latestAsk, readDebugContext, readLatestAsk, shownProject } from './debug-context.ts';
+import { readDebugContext, readNewestAsk, shownProject } from './debug-context.ts';
 import type { HelperParts, RequestSize } from './debug-fit.ts';
 import { BIG_REQUEST, fitRequest, SMALL_REQUEST, smallerParts } from './debug-fit.ts';
-import { CRAFT_RULES, SONG_EXAMPLE } from './craft-rules.ts';
-import { BORROW_RULES, CAN_DO, CHANGE_MARK, DEBUG_RULES, HONEST, STYLE } from './debug-rules.ts';
+import { craftRules, songCheck, songExample } from './craft-rules.ts';
+import {
+  BORROW_RULES,
+  CAN_DO,
+  CHANGE_MARK,
+  DEBUG_RULES,
+  HONEST,
+  OFF_PLUGINS,
+  STYLE,
+} from './debug-rules.ts';
 import type { Example } from './examples.ts';
 import { quoteExamples } from './examples.ts';
 import { learnLinksFor, learnLinksRule } from './learn-links.ts';
+import { withReminder } from './newest-ask.ts';
 import type { ModelMessage, ModelRequest } from './model-types.ts';
 import { asData } from './prompt-text.ts';
 import { takeLinks } from './take-links.ts';
@@ -42,19 +53,22 @@ export function splitProgram(text: string): { answer: string; code?: string } {
 
 // `hasCraft` adds how to make it good, with a whole song, which a small request has no room for.
 function systemPrompt(context: DebugContext, sent: HelperParts, hasCraft: boolean): string {
+  const { isOn } = context;
   const parts = [
     SAFE_RULES,
     DEBUG_RULES,
     CAN_DO,
     STYLE,
-    hasCraft ? CRAFT_RULES : '',
-    CODE_RULES,
-    hasCraft ? SONG_EXAMPLE : '',
+    hasCraft ? craftRules(isOn) : '',
+    codeRules(isOn),
+    hasCraft ? songExample(isOn) : '',
     sent.guide === '' ? '' : GUIDE_INTRO,
-    learnLinksRule(learnLinksFor(latestAsk(context))),
+    learnLinksRule(learnLinksFor(context.ask)),
     sent.borrowCode === '' ? '' : BORROW_RULES,
-    CODE_CHECK,
+    codeCheck(isOn),
+    hasCraft ? songCheck(isOn) : '',
     HONEST,
+    sent.offPlugins === '' ? '' : OFF_PLUGINS,
   ];
   return parts.filter((part) => part !== '').join('\n\n');
 }
@@ -74,6 +88,7 @@ const DATA_ONLY =
 function appLists(sent: HelperParts): string[] {
   const lists = [
     ['THE LIST OF BLOCKS', sent.guide],
+    ['PLUGINS THAT ARE OFF', sent.offPlugins],
     ["THE APP'S ACTIONS", sent.actions],
     ["THE APP'S TOOLS, opened from the Tools tab beside Blocks, and its files", sent.tools],
     ['EXAMPLES, as outlines of their blocks', sent.examples],
@@ -108,7 +123,7 @@ export function projectChat(context: DebugContext, sent: HelperParts): ModelMess
   return [
     { role: 'user', text: projectMessage(context, sent) },
     { role: 'assistant', text: understood },
-    ...sent.chat,
+    ...withReminder(sent.chat, context.ask, context.language),
   ];
 }
 
@@ -122,6 +137,7 @@ function helperRequest(
   const short: HelperParts = {
     ...shownProject(context),
     guide: context.guide,
+    offPlugins: writeOffPlugins(context.offPlugins, false),
     matches: context.matches,
     actions: '',
     tools: '',
@@ -132,8 +148,9 @@ function helperRequest(
   const whole: HelperParts = {
     ...short,
     guide: context.blockList,
+    offPlugins: writeOffPlugins(context.offPlugins, true),
     tools: writeTools(context.appActions),
-    examples: quoteExamples(examples, context.specs, latestAsk(context)),
+    examples: quoteExamples(examples, context.specs, context.ask),
   };
   const promptOf = (sent: HelperParts) => ({
     system: systemPrompt(context, sent, isBig),
@@ -163,7 +180,7 @@ function debugReply(text: string, ask: string): Reply {
  * listed in server/ai/README.md. */
 export function makeDebugTool(examples: readonly Example[]): AiTool {
   const replyAnyway = (text: string, body: JsonValue | undefined) =>
-    debugReply(text, readLatestAsk(body));
+    debugReply(text, readNewestAsk(body));
   const makeRequest = (body: JsonValue | undefined, size: RequestSize) => {
     const context = readDebugContext(body);
     return context === undefined ? undefined : helperRequest(examples, context, size);
@@ -175,7 +192,8 @@ export function makeDebugTool(examples: readonly Example[]): AiTool {
     // which reads it with its own reader and asks again itself.
     toReply(text, body) {
       const { code } = splitProgram(text);
-      const problem = code === undefined ? undefined : codeProblem(code);
+      const problem =
+        code === undefined ? undefined : codeProblem(code, topMethodsOf(readPlugins(body)));
       return problem === undefined ? replyAnyway(text, body) : { problem };
     },
     toReplyAnyway: replyAnyway,

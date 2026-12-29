@@ -34,7 +34,7 @@ test('the open project and its error come first, then the chat, with the AI as t
   expect(chat).toEqual([
     { role: 'user', text: 'Make a square' },
     { role: 'assistant', text: 'Done.' },
-    { role: 'user', text: 'Faster' },
+    { role: 'user', text: expect.stringMatching(/^Faster\n/) as unknown },
   ]);
 });
 

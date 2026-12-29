@@ -39,6 +39,7 @@ export type HelperParts = {
   project: string;
   isOutline: boolean;
   guide: string;
+  offPlugins: string;
   matches: string;
   actions: string;
   tools: string;
@@ -85,7 +86,12 @@ export function smallerParts(
     context.outline === '' ? whole : { ...whole, project: context.outline, isOutline: true };
   const short = { ...outline, project: shortenProject(outline.project) };
   const usedGuide = { ...short, guide: guideForUsedPlugins(whole.guide, context.usedBlocks) };
-  const noGuide = { ...usedGuide, guide: '', borrowCode: shortenProject(whole.borrowCode) };
+  const noGuide = {
+    ...usedGuide,
+    guide: '',
+    offPlugins: '',
+    borrowCode: shortenProject(whole.borrowCode),
+  };
   const newestOnly = { ...noGuide, chat: whole.chat.slice(-1) };
   const fewMatches = {
     ...newestOnly,
