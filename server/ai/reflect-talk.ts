@@ -1,7 +1,7 @@
 import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
 import type { BlockSpecs } from './block-specs.ts';
-import { readProject } from './project-reader.ts';
+import { isProject, readProject } from './project-reader.ts';
 import { asData, cutText } from './prompt-text.ts';
 import type { MentorTurn, TalkTurn, Work } from './reflect-types.ts';
 import { ENGAGEMENTS, TURN_KINDS } from './reflect-types.ts';
@@ -64,13 +64,13 @@ function readTalk(body: JsonValue | undefined): TalkTurn[] | undefined {
   return talk.length === messages.length && chars <= MOST_TALK_CHARACTERS ? talk : undefined;
 }
 
-// The project's blocks: rendered from the project file when the app sends one, else the app's outline.
+// The project's blocks: rendered from the project file when the app sends one it can read, else the app's outline.
 function readOutline(specs: BlockSpecs, body: JsonValue | undefined): string | undefined {
   const project = fieldOf(body, 'project');
-  if (project === undefined)
-    return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
+  if (project !== undefined && !isProject(project)) return undefined;
   const tree = readProject(project);
-  return tree === undefined ? undefined : renderProject(specs, tree);
+  if (tree !== undefined) return renderProject(specs, tree);
+  return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
 }
 
 function readOptionalText(

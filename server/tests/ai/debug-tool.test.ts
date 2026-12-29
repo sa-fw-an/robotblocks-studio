@@ -4,7 +4,7 @@ import { makeDebugTool, splitProgram } from '../../ai/debug-tool.ts';
 import { CHANGE_MARK } from '../../ai/debug-rules.ts';
 import { learnLinksFor } from '../../ai/learn-links.ts';
 import { makeKnowledge } from '../../ai/knowledge.ts';
-import { projectWith, TEST_SPECS } from './test-blocks.ts';
+import { HUGE_PROJECT, projectWith, TEST_SPECS } from './test-blocks.ts';
 
 const GUIDE = '## turtle\nawait mouse.forward(100); // steps';
 const CHAT = [{ role: 'learner', text: 'Make a square' }];
@@ -190,4 +190,10 @@ test('the marks a model counts bars with are taken out, and other comments stay'
   expect(splitProgram(`\`\`\`js\n${code}\n\`\`\``).code).toBe(
     'async function stack1(mouse) {\n  // bar chart\n}',
   );
+});
+
+test('a project too big to read is still answered about, and the model is told it does not see it', () => {
+  const request = debugTool.toRequest({ ...BODY, project: HUGE_PROJECT });
+
+  expect(request?.messages[0]?.text).toContain('too big to show here');
 });

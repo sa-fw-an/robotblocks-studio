@@ -71,7 +71,7 @@ Which model to choose, thinking models, and **backup** models for when the first
   by its label, a run of plain notes on one line, like `notes sol4 1/4, fa4 1/4`), and checked for
   common mistakes: no start block, loose stacks, unknown blocks, silent notes, empty slots, and
   actions used but not made, or made but not used. At most 20 are told. A project over 5000 blocks
-  or 100 levels deep is refused.
+  or 100 levels deep is not read: the model is told it is too big to show, and still answers (Reflection: from the app's `outline`).
 - `prompt-text.ts`: someone else may have made a project, so its text is data. A name from it stays on
   one line of 40 characters, it can't end the part of the prompt marked as data, and none of it goes
   in the system message.

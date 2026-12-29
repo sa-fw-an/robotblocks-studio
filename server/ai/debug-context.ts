@@ -7,7 +7,7 @@ import type { Knowledge } from './knowledge.ts';
 import { writeReference } from './knowledge.ts';
 import type { ModelMessage } from './model-types.ts';
 import { checkProject } from './project-check.ts';
-import { allBlocks, readProject } from './project-reader.ts';
+import { allBlocks, isProject, readProject } from './project-reader.ts';
 import { cutText } from './prompt-text.ts';
 import { renderProject } from './render-project.ts';
 
@@ -37,12 +37,21 @@ export type DebugContext = {
   chat: ModelMessage[];
 };
 
+// Told in place of the check and the outline of a project too big or too deep to read, so the ask still gets an answer.
+const TOO_BIG = {
+  problems: ['The project is too big to check.'],
+  usedBlocks: [],
+  outline:
+    'The project has blocks, but it is too big to show here. Say so, and never guess what is in it.',
+};
+
 // The project file, when the app sends one: what the check finds in it, the blocks it uses, and its outline.
 function readProjectParts(specs: BlockSpecs, body: JsonValue | undefined) {
   const project = fieldOf(body, 'project');
   if (project === undefined) return { problems: [], usedBlocks: [], outline: '' };
+  if (!isProject(project)) return undefined;
   const tree = readProject(project);
-  if (tree === undefined) return undefined;
+  if (tree === undefined) return TOO_BIG;
   // In the order they come, so the blocks near the top of the project are carded first.
   const used = new Set(tree.flatMap((stack) => allBlocks(stack)).map((block) => block.name));
   const outline = renderProject(specs, tree);
