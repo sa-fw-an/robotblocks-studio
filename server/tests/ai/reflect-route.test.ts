@@ -156,6 +156,23 @@ test('a wrong body is refused: an unknown mentor, an unknown kind, or a talk out
   expect((await ask({ ...START, isEnding: true })).status).toBe(400);
 });
 
+test('the longest talk the app sends is taken, and a long title or line from last time is cut', async () => {
+  const fetchFake = providerSays(JSON.stringify(QUESTION));
+  // The app sends at most 20000 characters of a talk.
+  const messages = Array.from({ length: 9 }, () => [
+    { role: 'mentor', text: 'm'.repeat(222) },
+    { role: 'learner', text: 'l'.repeat(2_000) },
+  ]).flat();
+  const work = { title: 't'.repeat(201), previousNextStep: 'n'.repeat(2_001) };
+
+  const reply = await ask({ ...START, ...work, messages });
+
+  expect(reply.status).toBe(200);
+  const sent = JSON.stringify(fetchFake.mock.calls);
+  expect(sent).toMatch(/[^t]t{200}[^t]/);
+  expect(sent).toMatch(/[^n]n{2000}[^n]/);
+});
+
 test('a project file sent instead of an outline is read for the model', async () => {
   const fetchFake = providerSays(JSON.stringify(QUESTION));
   const project = { stacks: [{ top: 's' }], blocks: { s: { name: 'logic.start' } } };

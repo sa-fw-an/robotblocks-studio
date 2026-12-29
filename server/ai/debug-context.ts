@@ -8,6 +8,7 @@ import { writeReference } from './knowledge.ts';
 import type { ModelMessage } from './model-types.ts';
 import { checkProject } from './project-check.ts';
 import { allBlocks, readProject } from './project-reader.ts';
+import { cutText } from './prompt-text.ts';
 import { renderProject } from './render-project.ts';
 
 // The guide lists every block of the app, about 15000 characters, with room to grow.
@@ -56,14 +57,21 @@ export function readDebugContext(
 ): DebugContext | undefined {
   const guide = readTrimmedText(fieldOf(body, 'guide'), MOST_GUIDE_CHARACTERS);
   const code = readTrimmedText(fieldOf(body, 'code'), MOST_CODE_CHARACTERS);
-  const error = readTrimmedText(fieldOf(body, 'error'), MOST_ERROR_CHARACTERS);
+  const error = fieldOf(body, 'error');
   const borrowed = fieldOf(body, 'borrowCode');
   const borrowCode = borrowed === undefined ? '' : readTrimmedText(borrowed, MOST_CODE_CHARACTERS);
   const parts = readProjectParts(specs, body);
   const chat = readChat(body, CHAT_LIMITS);
-  if (guide === undefined || code === undefined || error === undefined) return undefined;
+  if (guide === undefined || code === undefined || typeof error !== 'string') return undefined;
   if (borrowCode === undefined || parts === undefined || chat === undefined) return undefined;
-  return { guide, code, error, borrowCode, ...parts, chat };
+  return {
+    guide,
+    code,
+    error: cutText(error.trim(), MOST_ERROR_CHARACTERS),
+    borrowCode,
+    ...parts,
+    chat,
+  };
 }
 
 /** The open project as the model first sees it: its code, or its outline when the app says the code is too long to send, with ''. */

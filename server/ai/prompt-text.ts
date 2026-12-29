@@ -12,6 +12,14 @@ export function shortName(name: string): string {
   return Array.from(name.replace(NOT_IN_A_NAME, ' ').trim()).slice(0, MOST_NAME_CHARS).join('');
 }
 
+// The first half of a letter made of two units, which a cut can leave at the end.
+const HALF_A_LETTER = /[\uD800-\uDBFF]$/;
+
+/** The start of a text the learner can't shorten, so a long one is cut instead of refused. */
+export function cutText(text: string, mostChars: number): string {
+  return text.length <= mostChars ? text : text.slice(0, mostChars).replace(HALF_A_LETTER, '');
+}
+
 /** A project's text as it goes between the marks that say it is data. */
 export function asData(text: string): string {
   return text.replace(ENDS_OF_DATA, "'''");
