@@ -1,4 +1,4 @@
-import { greatestCommonDivisor } from '@rbs/plugin-api';
+import { makeFraction } from '@rbs/plugin-api';
 import type { NewBlock } from '@rbs/plugin-api';
 import type { PreviewStep } from '../sound/services';
 import { splitAtRests } from './slide-path';
@@ -12,8 +12,8 @@ const HUNDREDTHS = 100;
 
 // 4 sixteenths is `1/4`, as a note value slot saves it.
 function noteValueText(sixteenths: number): string {
-  const divisor = greatestCommonDivisor(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
-  return `${String(sixteenths / divisor)}/${String(SIXTEENTHS_PER_WHOLE_NOTE / divisor)}`;
+  const { top, bottom } = makeFraction(sixteenths, SIXTEENTHS_PER_WHOLE_NOTE);
+  return `${String(top)}/${String(bottom)}`;
 }
 
 /** A note of this value at a frequency, or a rest for null. */
