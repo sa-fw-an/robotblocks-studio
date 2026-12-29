@@ -18,8 +18,17 @@ type TakeCall = () => boolean;
 /** What keeps the AI tools within their limits. */
 export type AiLimit = { checkLimit: CheckLimit; takeCall: TakeCall };
 
-/** Who an ask is for: `hungUp` aborts when they stop waiting, and `takeCall` counts each call made for them. */
-export type Asker = { hungUp: AbortSignal; takeCall: TakeCall };
+/** Who an ask is for: `hungUp` aborts when they stop waiting, `timeUp` when the app soon will, and `takeCall` counts each call made for them. */
+export type Asker = { hungUp: AbortSignal; timeUp: AbortSignal; takeCall: TakeCall };
+
+// One ask in all, every model and second try included. The app gives up after 370 seconds
+// (`plugins/ai/ask-ai.ts`), so the server's own answer still gets there: change both together.
+const MOST_ASK_MS = 360_000;
+
+/** The asker of one call to a route. Its time starts now. */
+export function makeAsker(hungUp: AbortSignal, { takeCall }: AiLimit): Asker {
+  return { hungUp, timeUp: AbortSignal.timeout(MOST_ASK_MS), takeCall };
+}
 
 // Enough for a learner who asks again and again, too few to run up a big bill. A script can claim
 // to be any page, so these counts are what stop one from using up the day for every learner.

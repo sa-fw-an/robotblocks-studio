@@ -3,8 +3,8 @@ import type { PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
 import type { AskFailure } from './chat-history';
 
-// The server waits up to 180 seconds for the model, and may ask it twice when the first answer is
-// unusable, so this leaves it time for both.
+// The server answers within 360 seconds, whichever models it asks (`server/ai/ai-limits.ts`), so the
+// learner gets its own answer: change both together.
 const ANSWER_WAIT_MS = 370_000;
 
 // The server's safe word for each problem, and this plugin's text key that explains it.

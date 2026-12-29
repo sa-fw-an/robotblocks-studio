@@ -20,15 +20,15 @@ Which model to choose, thinking models, and **backup** models for when the first
 
 - `ask-model.ts`: `askModel(config, { system, messages, maxTokens })` sends one call in the
   provider's style (`openai-style.ts`, `anthropic-style.ts`) with plain `fetch`, waits up to 180
-  seconds, or 45 when another model can take over (the app waits 370, enough for two asks: change both
-  together), and gives the model's
-  words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long`,
+  seconds, or 45 when another model can take over, and gives the model's words, or a safe word for the problem: `bad-key`, `model-not-found`, `provider-busy`, `refused`, `provider-down`, `bad-answer`, `too-long`,
   `no-credit` or `stopped`. `no-credit` is a 402, or an error whose code or type says the account has run out
   (OpenAI's `insufficient_quota`, `credit_balance_exhausted`, `billing_hard_limit_reached`;
   Anthropic's `billing_error`): asking again won't help, unlike `provider-busy`. The key and the
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
 - **Stop:** when the app closes the connection, like when the learner presses Stop, `askModel` ends its
   call at once and asks nothing more, and the server writes `stopped`. The ask still counts.
+- **Time:** one ask takes at most 360 seconds, every model and second try included (`ai-limits.ts`): then the
+  app gets the first words if the tool can show them, else `provider-down`. The app waits 370: change both together.
 - `safe-rules.ts`: the rules every tool gives the model first. The learner may be a tutor, or a student of any age.
 - `ai-route.ts`: one tool's route. It checks the limits first (`ai-limits.ts`), shared by every
   tool, so a caller over them costs nothing: each caller may ask 10 times a minute and 100 times a

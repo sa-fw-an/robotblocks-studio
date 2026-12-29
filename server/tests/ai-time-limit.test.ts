@@ -1,0 +1,106 @@
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import type { AiConfig, AiProvider } from '../ai/ai-config.ts';
+import type { AiLimit } from '../ai/ai-limits.ts';
+import { makeAiRoute, replyWithAnswer } from '../ai/ai-route.ts';
+import type { AiTool } from '../ai/ai-route.ts';
+
+const PROVIDER: AiProvider = {
+  baseUrl: 'https://provider.test/v1',
+  apiKey: 'k',
+  model: 'first',
+  style: 'openai',
+  tokensField: 'max_tokens',
+  reasoningEffort: undefined,
+};
+const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true };
+const CALL = {
+  url: new URL('http://localhost/ai/tool'),
+  callerAddress: '::1',
+  hungUp: new AbortController().signal,
+  body: {},
+};
+// The app gives up after 370 seconds, and the call takes a moment each way.
+const LONGEST_ANSWER_MS = 360_000;
+
+// A tool that can never use the model's words, so it always asks twice.
+const NEVER_HAPPY: AiTool = {
+  toRequest: () => ({ system: '', messages: [{ role: 'user', text: 'Hi' }], maxTokens: 10 }),
+  toReply: () => ({ problem: 'wrong' }),
+};
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.spyOn(process.stderr, 'write').mockReturnValue(true);
+  // The real one runs on a clock the fake timers can't move.
+  vi.spyOn(AbortSignal, 'timeout').mockImplementation((ms) => {
+    const stop = new AbortController();
+    setTimeout(() => {
+      stop.abort();
+    }, ms);
+    return stop.signal;
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  vi.useRealTimers();
+});
+
+// Every model is silent until its call is stopped, but the slow one, which answers after 170 seconds.
+function slowProviders() {
+  const fetchFake = vi.fn(
+    (_url: string, { body, signal }: RequestInit) =>
+      new Promise<Response>((resolve, reject) => {
+        const fail = () => {
+          reject(new Error('stopped'));
+        };
+        if (signal?.aborted === true) fail();
+        signal?.addEventListener('abort', fail);
+        if (typeof body !== 'string' || !body.includes('"slow"')) return;
+        setTimeout(() => {
+          resolve(Response.json({ choices: [{ message: { content: 'From the slow one' } }] }));
+        }, 170_000);
+      }),
+  );
+  vi.stubGlobal('fetch', fetchFake);
+  return fetchFake;
+}
+
+// Three models that stay silent, then the slow one. Made new for each test, since a silent model rests for a while.
+async function askSlowModels(tool: AiTool) {
+  const others = ['second', 'third', 'slow'].map((model) => ({ ...PROVIDER, model }));
+  const config: AiConfig = [{ ...PROVIDER }, ...others];
+  const start = Date.now();
+  let took: number | undefined;
+  const reply = makeAiRoute(
+    config,
+    NO_LIMIT,
+    tool,
+  )(CALL).then((given) => {
+    took = Date.now() - start;
+    return given;
+  });
+  await vi.advanceTimersByTimeAsync(30 * 60_000);
+  return { reply: await reply, took };
+}
+
+test('the server answers before the app gives up, however slow its models are', async () => {
+  const fetchFake = slowProviders();
+
+  const { reply, took } = await askSlowModels(NEVER_HAPPY);
+
+  expect(took).toBe(LONGEST_ANSWER_MS);
+  expect(reply).toEqual({ status: 502, body: { error: 'provider-down' } });
+  // Four for the first ask, and the two the second ask had time for: the rest are not asked.
+  expect(fetchFake).toHaveBeenCalledTimes(6);
+});
+
+test('words from the first ask are shown when the time is up during the second', async () => {
+  slowProviders();
+  const tool: AiTool = { ...NEVER_HAPPY, toReplyAnyway: replyWithAnswer };
+
+  const { reply } = await askSlowModels(tool);
+
+  expect(reply).toEqual({ status: 200, body: { answer: 'From the slow one' } });
+});

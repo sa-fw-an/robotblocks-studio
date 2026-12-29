@@ -43,6 +43,7 @@ test('when the caller hangs up, the call to the model stops and the backup is no
 
   const answer = askModel([OPENAI, { ...OPENAI, model: 'spare' }], REQUEST, {
     hungUp: caller.signal,
+    timeUp: new AbortController().signal,
     takeCall: () => true,
   });
   caller.abort();
@@ -57,7 +58,11 @@ test('when the caller hangs up during the wait a busy provider asks for, the wai
   );
   const caller = new AbortController();
 
-  const answer = askModel([OPENAI], REQUEST, { hungUp: caller.signal, takeCall: () => true });
+  const answer = askModel([OPENAI], REQUEST, {
+    hungUp: caller.signal,
+    timeUp: new AbortController().signal,
+    takeCall: () => true,
+  });
   setTimeout(() => {
     caller.abort();
   }, 10);
