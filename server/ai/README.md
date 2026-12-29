@@ -95,7 +95,7 @@ Which model to choose, thinking models, and **backup** models for when the first
 - `build-rules.ts`, `build-tool.ts`, `app-actions.ts`: the Builder. Its last line, `[[do: ]]`, names
   what the app must do: `add` (the program goes beside the blocks), `clear`, `play`, `stop`, `undo`, or
   one of the app's own actions, which the app sent. Any other name is dropped, and an answer without the
-  line goes back once, so the AI never says it did something nobody did. So do new stacks that repeat ones already in the project; still repeated, they are refused (502 `bad-answer`). When the model saw only a part of the project, a
+  line goes back once, so the AI never says it did something nobody did. Stacks to add that the project has already are left out (`new-stacks.ts`); when nothing in the program is new, it goes back, then is refused (502 `bad-answer`). When the model saw only a part of the project, a
   rewrite would lose the rest, so it goes back too, then is refused (413 `too-big`). The Helper and the Tune
   maker end with `[[builder]]` when only the Builder can do it (`needsBuilder`).
 - `reflect-*.ts`: Reflection, a short talk that only asks: one question at a time about what the

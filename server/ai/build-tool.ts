@@ -33,6 +33,7 @@ import { projectChat, splitProgram } from './debug-tool.ts';
 import type { Example } from './examples.ts';
 import { quoteExamples } from './examples.ts';
 import type { ModelRequest } from './model-types.ts';
+import { keepNewStacks } from './new-stacks.ts';
 import { shortName } from './prompt-text.ts';
 import { withoutLinks } from './take-links.ts';
 
@@ -46,8 +47,8 @@ const LOOSE_LINES =
   'the code block is not a whole program: write every stack as async function stackN(mouse) with its start block. Without a change to the blocks, write no code block';
 const NO_DO_LINE =
   'the last line, [[do: ]], is missing. Write [[do: nothing]] only if the app has nothing to do besides the code block';
-const REPEATS =
-  'the code block writes stacks again that are in the project already, so they would play twice. Write only the new stacks, or the whole program without add. Say only what the code really does';
+const NOTHING_NEW =
+  'every stack in the code block is in the project already, so it would only play twice. Write the new stacks, or the whole program without add. Say only what the code really does';
 // The app's code writes this for a block it can't show: a program written again would lose that block.
 const HIDDEN_BLOCK = /^[ \t]*\/\/ !/m;
 
@@ -170,21 +171,18 @@ export function readPlan(text: string, appActions: readonly AppAction[]): BuildP
   };
 }
 
-// Each stack of a program without its name and spaces, so the same blocks always read the same.
-function stackBodies(code: string): string[] {
-  return code
-    .split(/async function \w+/)
-    .slice(1)
-    .map((body) => body.replace(/\s/g, ''));
+function isStartingEmpty({ actions }: BuildPlan): boolean {
+  return actions.includes('clear') || actions.includes(NEW_PROJECT);
 }
 
-// True when new stacks repeat ones already in the project: a model may copy it all instead of adding to it.
-function repeatsProject(plan: BuildPlan, body: JsonValue | undefined): boolean {
-  const code = fieldOf(body, 'code');
-  if (plan.code === undefined || !plan.isAdded || typeof code !== 'string') return false;
-  const isStartingEmpty = plan.actions.includes('clear') || plan.actions.includes(NEW_PROJECT);
-  const inProject = stackBodies(code);
-  return !isStartingEmpty && stackBodies(plan.code).some((stack) => inProject.includes(stack));
+// What the model's words ask for, with only the stacks that are new when they go beside the project's.
+function planOf(text: string, body: JsonValue | undefined): BuildPlan {
+  const plan = readPlan(text, readAppActions(body) ?? []);
+  const projectCode = fieldOf(body, 'code');
+  if (plan.code === undefined || !plan.isAdded || isStartingEmpty(plan)) return plan;
+  return typeof projectCode === 'string'
+    ? { ...plan, code: keepNewStacks(plan.code, projectCode) }
+    : plan;
 }
 
 // What is wrong with the answer itself, in words for the model, before asking if its program may go in.
@@ -211,12 +209,9 @@ export function makeBuildTool(examples: readonly Example[]): AiTool {
   };
   // A program written with only a part of the project in sight would lose the rest, so it is only ever added.
   const isUnsafeRewrite = (plan: BuildPlan, body: JsonValue | undefined, isSmall: boolean) => {
-    const isStartingEmpty = plan.actions.includes('clear') || plan.actions.includes(NEW_PROJECT);
-    if (plan.code === undefined || plan.isAdded || isStartingEmpty) return false;
+    if (plan.code === undefined || plan.isAdded || isStartingEmpty(plan)) return false;
     return makeRequest(body, isSmall ? SMALL_REQUEST : BIG_REQUEST)?.isWhole !== true;
   };
-  const planOf = (text: string, body: JsonValue | undefined) =>
-    readPlan(text, readAppActions(body) ?? []);
   return {
     toRequest: (body) => makeRequest(body, BIG_REQUEST)?.request,
     toSmallRequest: (body) => makeRequest(body, SMALL_REQUEST)?.request,
@@ -224,13 +219,13 @@ export function makeBuildTool(examples: readonly Example[]): AiTool {
       const plan = planOf(text, body);
       const problem = answerProblem(text, plan, body);
       if (problem !== undefined) return { problem };
-      if (repeatsProject(plan, body)) return { problem: REPEATS };
+      if (plan.code === '') return { problem: NOTHING_NEW };
       if (isUnsafeRewrite(plan, body, isSmall)) return { problem: PART_ONLY };
       return { status: 200, body: plan };
     },
     toReplyAnyway(text, body, isSmall = false) {
       const plan = planOf(text, body);
-      if (repeatsProject(plan, body)) return BAD_ANSWER;
+      if (plan.code === '') return BAD_ANSWER;
       return isUnsafeRewrite(plan, body, isSmall) ? TOO_BIG : { status: 200, body: plan };
     },
   };
