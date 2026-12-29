@@ -78,7 +78,7 @@ function systemPrompt(sent: HelperParts, showing: Showing, context: BuildContext
 type BuildContext = DebugContext & { isUntouched: boolean };
 
 function readBuildContext(body: JsonValue | undefined): BuildContext | undefined {
-  const context = readDebugContext(body);
+  const context = readDebugContext(body, true);
   if (context === undefined || readAppActions(body) === undefined) return undefined;
   return { ...context, isUntouched: fieldOf(body, 'isUntouched') === true };
 }

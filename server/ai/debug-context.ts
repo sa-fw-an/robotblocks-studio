@@ -68,9 +68,12 @@ function readProjectParts(plugins: readonly PluginSpec[], body: JsonValue | unde
   return { specs, problems: checkProject(specs, tree), usedBlocks: [...used], outline };
 }
 
-/** The Helper's context from a body, or undefined when a field is missing, wrong or too long.
- * `project`, `borrowCode`, `plugins`, `offPlugins`, `appActions` and `language` may be left out. */
-export function readDebugContext(body: JsonValue | undefined): DebugContext | undefined {
+/** The context of a question from a body, or undefined when a field is missing, wrong or too long. `project`,
+ * `borrowCode`, `plugins`, `offPlugins`, `appActions` and `language` may be left out. Only the Builder `canOpen` tools. */
+export function readDebugContext(
+  body: JsonValue | undefined,
+  canOpen: boolean,
+): DebugContext | undefined {
   const guide = readTrimmedText(fieldOf(body, 'guide'), MOST_GUIDE_CHARACTERS);
   const code = readTrimmedText(fieldOf(body, 'code'), MOST_CODE_CHARACTERS);
   const error = fieldOf(body, 'error');
@@ -87,7 +90,7 @@ export function readDebugContext(body: JsonValue | undefined): DebugContext | un
     // An app from before `plugins` sends only the short list.
     blockList: plugins.length === 0 ? guide : writeBlockList(plugins),
     guide,
-    matches: writeMatches(plugins, appActions, ask),
+    matches: writeMatches(plugins, appActions, { question: ask, canOpen }),
     offPlugins: readOffPlugins(body),
     // With no list, as from an older app, every plugin may be on.
     isOn: (name: string) => plugins.length === 0 || plugins.some((plugin) => plugin.name === name),
