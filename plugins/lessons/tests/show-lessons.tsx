@@ -45,7 +45,7 @@ export function showLessons({
   const api: PluginApi = {
     ...stand,
     actions: { ...stand.actions, turnOnPlugins: (plugins) => turnedOn.push(...plugins) },
-    text: { find: findEnglish, pluginTitle: (plugin) => plugin },
+    text: { find: findEnglish, pluginTitle: (plugin) => plugin, findOf: () => undefined },
     program: { ...stand.program, read: () => state.project, apply: (step) => applied.push(step) },
     blocks: { list: () => (isEveryPluginOn ? everyStarterBlock() : []) },
     messages: {

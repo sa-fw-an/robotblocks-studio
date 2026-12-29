@@ -80,7 +80,9 @@ function blockProblems(
 ): string[] {
   const problems: string[] = [];
   if (!specs.has(block.name)) {
-    problems.push(`"${shortName(block.name)}" is not a block in this app.`);
+    problems.push(
+      `The plugin of the block "${shortName(block.name)}" is off or unknown, so the block does nothing.`,
+    );
   }
   if (block.name === 'music.note' && !sounding.has(block)) {
     problems.push('A note block has no pitch or drum inside it, so it is silent.');

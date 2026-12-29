@@ -93,8 +93,8 @@ A project with no blocks saves nothing and says so.
   says which line and what is wrong, and changes nothing. So is a value that doesn't fit its
   slot, by the same checks opening a project file makes (`slot-check.ts`), a block plugged into a
   plain value block like `mouse.number(…)`, a `// !` line as the tool writes it (a comment of your
-  own that starts with `// !` is a comment block), a call with the wrong parts (the tool shows how to write it),
-  a Start block that isn't alone in its function, a block after an End block, an object like
+  own that starts with `// !` is a comment block), a call with the wrong parts or with blocks inside when it has no mouth (the tool shows how to write it),
+  a loop that doesn't count up from 0 by one, a Start block that isn't alone in its function, a block after an End block, an object like
   `{ block: 'b1' }`, and code nested deeper than 200 levels (`code-reader.ts`).
 - A slot comes back holding the value written in the code, so a slot that wasn't saved before
   is saved with its default after.
@@ -131,12 +131,12 @@ tools list. Optional `logic` sends `logic.printed`, whose `block` gives the cons
 
 - `code` (`code-service.ts`, types in `services.ts`), for a plugin that writes programs, like the
   AI tools:
-  - `guide()`: every block the code knows, for an AI model, grouped by plugin into calls and
-    values, each as its method with its slots and mouths, like `playNote(value='1/4', {do})`
-    (`write-guide.ts`). A slot that is not a number shows its default as an example; a dropdown
-    lists its first 12 choices. It is made from the same code shapes as How to write it, so a new
-    block shows up by itself. Plain JavaScript forms and signs, like `for` and `+`, and blocks that
-    only open a tool are left out.
+  - `guide()`: a short list of every block the code knows, for an AI model, grouped by plugin, like
+    `playNote(value='1/4', {do})` (`write-guide.ts`). A slot that is not a number shows its default;
+    a dropdown lists its first 12 choices. Plain JavaScript forms and signs, like `for` and `+`, and
+    blocks that only open a tool are left out. Start-shaped blocks have a line of their own.
+  - `listPlugins()`: every plugin that is on and has blocks, with all about each block, in the app's
+    language, from its definition and its plugin's `text/`, and how it is written (`block-facts.ts`).
   - `write()`: the open project as code, as the tool shows it.
   - `findProblem(code)`: the words for the code's first problem, as Make blocks says them, or
     nothing when it reads.

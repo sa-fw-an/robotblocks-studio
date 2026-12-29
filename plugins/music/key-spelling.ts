@@ -36,6 +36,11 @@ function otherModeFifths(offsets: readonly number[]): number {
   return isMinor ? (MODE_FIFTHS.minor ?? 0) : 0;
 }
 
+/** True for a mode whose name alone gives its key signature, like `dorian`. */
+export function hasNamedSignature(mode: string): boolean {
+  return MODE_FIFTHS[mode] !== undefined;
+}
+
 /** How many fifths above C a pitch name is, below 0 for fewer: G is 1, F -1, F♯ 6, B♭ -2. */
 export function fifthsAboveC(name: PitchName): number {
   return (LETTER_FIFTHS[letterIndexOf(name.base)] ?? 0) + FIFTHS_PER_SHARP * name.accidental;

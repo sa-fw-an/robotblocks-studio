@@ -1,10 +1,11 @@
 import { fieldOf } from '../json.ts';
 import type { JsonValue } from '../json.ts';
+import { writeOffPlugins } from './block-list.ts';
+import { readPlugins, topMethodsOf } from './block-specs.ts';
 import { BAD_ANSWER, TOO_BIG } from './ai-route.ts';
 import type { AiTool } from './ai-route.ts';
-import type { BlockSpecs } from './block-specs.ts';
 import type { AppAction } from './app-actions.ts';
-import { listForPrompt, readAppActions } from './app-actions.ts';
+import { readAppActions, writeActions } from './app-actions.ts';
 import {
   ADD,
   BUILD_ACTIONS,
@@ -15,15 +16,10 @@ import {
 } from './build-rules.ts';
 import { SAFE_RULES } from './safe-rules.ts';
 import { codeProblem } from './code-check.ts';
-import { CODE_CHECK, CODE_RULES, GUIDE_INTRO } from './code-rules.ts';
-import { CRAFT_RULES, SONG_EXAMPLE } from './craft-rules.ts';
+import { codeCheck, codeRules, GUIDE_INTRO } from './code-rules.ts';
+import { craftRules, songCheck, songExample } from './craft-rules.ts';
 import type { DebugContext } from './debug-context.ts';
-import {
-  debugReference,
-  readDebugContext,
-  shownProject,
-  SMALL_REFERENCE,
-} from './debug-context.ts';
+import { readDebugContext, shownProject } from './debug-context.ts';
 import {
   BIG_REQUEST,
   fitRequest,
@@ -32,9 +28,10 @@ import {
   smallerParts,
 } from './debug-fit.ts';
 import type { HelperParts, Prompt, RequestSize } from './debug-fit.ts';
-import { CAN_DO, STYLE } from './debug-rules.ts';
+import { CAN_DO, HONEST, OFF_PLUGINS, STYLE } from './debug-rules.ts';
 import { projectChat, splitProgram } from './debug-tool.ts';
-import type { Knowledge } from './knowledge.ts';
+import type { Example } from './examples.ts';
+import { quoteExamples } from './examples.ts';
 import type { ModelRequest } from './model-types.ts';
 import { shortName } from './prompt-text.ts';
 import { withoutLinks } from './take-links.ts';
@@ -58,41 +55,66 @@ const HIDDEN_BLOCK = /^\s*\/\/ !/m;
 type Showing = { isWhole: boolean; hasStyle: boolean };
 
 function systemPrompt(sent: HelperParts, showing: Showing, context: BuildContext): string {
+  const { isOn } = context;
   const parts = [
     SAFE_RULES,
     BUILD_RULES,
     showing.isWhole ? '' : PART_ONLY,
     context.isUntouched ? ONLY_FIRST_BLOCKS : '',
-    listForPrompt(context.appActions),
-    showing.hasStyle ? `${CAN_DO}\n\n${STYLE}\n\n${CRAFT_RULES}` : '',
-    CODE_RULES,
-    showing.hasStyle ? SONG_EXAMPLE : '',
-    sent.guide === '' ? '' : `${GUIDE_INTRO}\n${sent.guide}`,
-    sent.reference === '' ? '' : `REFERENCE about the app's blocks:\n${sent.reference}`,
-    CODE_CHECK,
+    CAN_DO,
+    showing.hasStyle ? `${STYLE}\n\n${craftRules(isOn)}` : '',
+    codeRules(isOn),
+    showing.hasStyle ? songExample(isOn) : '',
+    sent.guide === '' ? '' : GUIDE_INTRO,
+    codeCheck(isOn),
+    showing.hasStyle ? songCheck(isOn) : '',
+    HONEST,
+    sent.offPlugins === '' ? '' : OFF_PLUGINS,
   ];
   return parts.filter((part) => part !== '').join('\n\n');
 }
 
 /** What the Builder is asked with: the project and the chat, and what the app can do. */
-type BuildContext = DebugContext & { appActions: AppAction[]; isUntouched: boolean };
+type BuildContext = DebugContext & { isUntouched: boolean };
 
-function readBuildContext(
-  specs: BlockSpecs,
-  body: JsonValue | undefined,
-): BuildContext | undefined {
-  const context = readDebugContext(specs, body);
-  const appActions = readAppActions(body);
-  if (context === undefined || appActions === undefined) return undefined;
-  return { ...context, appActions, isUntouched: fieldOf(body, 'isUntouched') === true };
+function readBuildContext(body: JsonValue | undefined): BuildContext | undefined {
+  const context = readDebugContext(body);
+  if (context === undefined || readAppActions(body) === undefined) return undefined;
+  return { ...context, isUntouched: fieldOf(body, 'isUntouched') === true };
 }
 
 /** The request, and whether the model sees the whole project in it, so it may write all of it again. */
 type BuildRequest = { request: ModelRequest; isWhole: boolean };
 
+// All the Builder may be told, then without examples, then with the short list of blocks.
+function builderParts(examples: readonly Example[], context: BuildContext) {
+  const short: HelperParts = {
+    ...shownProject(context),
+    guide: context.guide,
+    offPlugins: writeOffPlugins(context.offPlugins, false),
+    matches: context.matches,
+    actions: writeActions(context.appActions, false),
+    tools: '',
+    examples: '',
+    borrowCode: '',
+    chat: context.chat,
+  };
+  const noExamples: HelperParts = {
+    ...short,
+    guide: context.blockList,
+    offPlugins: writeOffPlugins(context.offPlugins, true),
+    actions: writeActions(context.appActions, true),
+  };
+  const all: HelperParts = {
+    ...noExamples,
+    examples: quoteExamples(examples, context.specs, context.ask),
+  };
+  return { all, noExamples, short };
+}
+
 // The whole project counts most here, so everything else that can go does, before any of the project.
 function buildRequest(
-  knowledge: Knowledge,
+  examples: readonly Example[],
   context: BuildContext,
   size: RequestSize,
 ): BuildRequest {
@@ -101,28 +123,19 @@ function buildRequest(
     system: systemPrompt(sent, showing, context),
     messages: projectChat(context, sent),
   });
-  const all: HelperParts = {
-    ...shownProject(context),
-    reference: debugReference(knowledge, context, SMALL_REFERENCE),
-    guide: context.guide,
-    borrowCode: '',
-    chat: context.chat,
-  };
-  const noReference = { ...all, reference: '' };
-  const usedGuide = {
-    ...noReference,
-    guide: guideForUsedPlugins(context.guide, context.usedBlocks),
-  };
+  const { all, noExamples, short } = builderParts(examples, context);
+  const usedGuide = { ...short, guide: guideForUsedPlugins(context.guide, context.usedBlocks) };
   const full = { isWhole: canRewrite, hasStyle: true };
   const plain = { isWhole: canRewrite, hasStyle: false };
   const whole = [
-    promptOf(noReference, full),
+    promptOf(noExamples, full),
+    promptOf(short, full),
     promptOf(usedGuide, full),
     promptOf(usedGuide, plain),
     promptOf({ ...usedGuide, chat: context.chat.slice(-1) }, plain),
     promptOf({ ...usedGuide, guide: '', chat: context.chat.slice(-1) }, plain),
   ];
-  const cut = smallerParts(all, context)
+  const cut = smallerParts(short, context)
     .slice(1)
     .map((sent) => promptOf(sent, { isWhole: false, hasStyle: false }));
   const request = fitRequest([promptOf(all, full), ...whole, ...cut], size);
@@ -175,9 +188,13 @@ function repeatsProject(plan: BuildPlan, body: JsonValue | undefined): boolean {
 }
 
 // What is wrong with the answer itself, in words for the model, before asking if its program may go in.
-function answerProblem(text: string, { code }: BuildPlan): string | undefined {
+function answerProblem(
+  text: string,
+  { code }: BuildPlan,
+  body: JsonValue | undefined,
+): string | undefined {
   if (code !== undefined) {
-    const problem = codeProblem(code);
+    const problem = codeProblem(code, topMethodsOf(readPlugins(body)));
     if (problem !== undefined) return problem;
   } else if ([...text.matchAll(LOOSE_CODE)].some((found) => found[1]?.includes('mouse.'))) {
     return LOOSE_LINES;
@@ -187,10 +204,10 @@ function answerProblem(text: string, { code }: BuildPlan): string | undefined {
 }
 
 /** `POST /ai/build`: the Builder's chat. The body and reply fields are listed in server/ai/README.md. */
-export function makeBuildTool(specs: BlockSpecs, knowledge: Knowledge): AiTool {
+export function makeBuildTool(examples: readonly Example[]): AiTool {
   const makeRequest = (body: JsonValue | undefined, size: RequestSize) => {
-    const context = readBuildContext(specs, body);
-    return context === undefined ? undefined : buildRequest(knowledge, context, size);
+    const context = readBuildContext(body);
+    return context === undefined ? undefined : buildRequest(examples, context, size);
   };
   // A program written with only a part of the project in sight would lose the rest, so it is only ever added.
   const isUnsafeRewrite = (plan: BuildPlan, body: JsonValue | undefined, isSmall: boolean) => {
@@ -205,7 +222,7 @@ export function makeBuildTool(specs: BlockSpecs, knowledge: Knowledge): AiTool {
     toSmallRequest: (body) => makeRequest(body, SMALL_REQUEST)?.request,
     toReply(text, body, isSmall = false) {
       const plan = planOf(text, body);
-      const problem = answerProblem(text, plan);
+      const problem = answerProblem(text, plan, body);
       if (problem !== undefined) return { problem };
       if (repeatsProject(plan, body)) return { problem: REPEATS };
       if (isUnsafeRewrite(plan, body, isSmall)) return { problem: PART_ONLY };

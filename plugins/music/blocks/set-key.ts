@@ -2,6 +2,7 @@ import { defineBlock } from '@rbs/plugin-api';
 import musicMemory from '../memory';
 import { MODE_NAMES } from '../modes';
 import { KEY_NAMES } from '../scales';
+import { writtenMode } from '../written-mode';
 
 export default defineBlock({
   name: 'set-key',
@@ -26,7 +27,9 @@ export default defineBlock({
   },
   // The key decides scale steps, intervals and, with movable do, what `do` means.
   run(ctx, { key, mode }) {
-    ctx.memory(musicMemory).key = { tonic: key, mode };
-    ctx.send('music.keyChanged', { thread: ctx.thread.id, key, mode });
+    const thread = ctx.memory(musicMemory);
+    thread.key = { tonic: key, mode };
+    const written = writtenMode(mode, thread.modes[mode]);
+    ctx.send('music.keyChanged', { thread: ctx.thread.id, key, mode: written });
   },
 });

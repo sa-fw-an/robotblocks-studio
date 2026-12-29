@@ -260,7 +260,7 @@
       "beat-value": "figura del pulso"
     },
     "help": "Elige qué tan rápido toca esta tortuga, desde su próxima nota.",
-    "searchWords": "velocidad, bpm, rápido, lento"
+    "searchWords": "velocidad, bpm, rápido, lento, despacio"
   },
   "master-tempo": {
     "label": "tempo general",
@@ -269,7 +269,7 @@
       "beat-value": "figura del pulso"
     },
     "help": "Elige qué tan rápido tocan todas las tortugas, salvo las que pusieron su propio tempo.",
-    "searchWords": "velocidad, bpm, rápido, lento"
+    "searchWords": "velocidad, bpm, rápido, lento, despacio"
   },
   "set-meter": {
     "label": "poner compás",
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "pentagrama"
     },
-    "help": "Muestra un pentagrama detrás del dibujo, con su clave, la armadura de la tonalidad actual y el nombre y la altura de cada línea y espacio. C4 está en y 0, y cada paso hacia arriba suma 12.5.",
+    "help": "Muestra un pentagrama detrás del dibujo, con su clave, la armadura de la tonalidad actual y el nombre y la altura de cada línea y espacio. C4 está en y 0, y cada paso hacia arriba suma 12.5. Son solo las líneas: no escribe las notas que tocas.",
     "options": {
       "treble": "sol",
       "grand": "gran pentagrama",
@@ -1175,7 +1175,7 @@
       "count": "notas",
       "value": "figura"
     },
-    "help": "Toca tantas notas en sol 4 en el tiempo de una figura: 3 en un 1/2 hacen tresillos.",
+    "help": "Toca tantas notas en sol 4 en el tiempo de una figura: 3 en un 1/2 hacen tresillos. Para usar tus propias notas, toma un bloque grupo irregular.",
     "searchWords": "tresillo, tres"
   },
   "scalar-delta-pitch": {

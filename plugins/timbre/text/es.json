@@ -10,7 +10,7 @@
     "slots": {
       "name": "nombre"
     },
-    "help": "Haz clic para abrir la herramienta Timbre. Los bloques de dentro hacen un instrumento con este nombre, para poner instrumento.",
+    "help": "Haz clic para abrir la herramienta Timbre. Los bloques de dentro hacen un instrumento con este nombre, para poner instrumento. Uno llamado My Bell es timbre.my-bell allí.",
     "searchWords": "sonido, sintetizador, instrumento, efecto"
   },
   "oscillator": {

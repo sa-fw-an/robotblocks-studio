@@ -1,7 +1,7 @@
-import type { DrumHead, ScoreDrum, ScorePart } from '../score/services';
+import type { ScoreDrum, ScorePart } from '../score/services';
 
 // LilyPond's note head style for each of the drum key's heads.
-const HEAD_STYLES: Record<DrumHead, string> = {
+const HEAD_STYLES: Record<ScoreDrum['head'], string> = {
   normal: 'default',
   x: 'cross',
   diamond: 'diamond',

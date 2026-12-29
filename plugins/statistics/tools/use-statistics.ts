@@ -42,6 +42,15 @@ function paletteLookup(api: PluginApi): (blockName: string) => string | undefine
   return (blockName) => palettes.get(blockName);
 }
 
+// The area a block counts for is the one its palette names.
+function areaLookup(
+  api: PluginApi,
+  paletteOf: (blockName: string) => string | undefined,
+): (blockName: string) => string | undefined {
+  const areas = new Map(api.palettes.list().map(({ name, definition }) => [name, definition.area]));
+  return (blockName) => areas.get(paletteOf(blockName) ?? '');
+}
+
 // With music off, no note plays, so any meter will do.
 const COMMON_TIME: Meter = { beatsPerBar: 4, beatValue: { top: 1, bottom: 4 } };
 
@@ -56,7 +65,7 @@ function countBlocks(api: PluginApi, project: Project): Omit<Statistics, 'played
   return {
     bars: countBlocksByPlugin(project, (plugin) => api.text.pluginTitle(plugin)),
     ornamentCount: countBlocksOfPalette(project, ORNAMENT_PALETTE, paletteOf),
-    rubric: scoreRubric(project, paletteOf),
+    rubric: scoreRubric(project, areaLookup(api, paletteOf)),
   };
 }
 

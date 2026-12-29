@@ -30,3 +30,11 @@ export function newestMessages<Message extends SentMessage>(
   const firstKept = kept.findIndex((message) => message.role === firstRole);
   return firstKept === -1 ? [] : kept.slice(firstKept);
 }
+
+// The first half of a letter made of two units, like an emoji, which a cut can leave at the end.
+const HALF_A_LETTER = /[\uD800-\uDBFF]$/;
+
+/** The start of a text, for one longer than the server takes. */
+export function cutText(text: string, mostCharacters: number): string {
+  return text.slice(0, mostCharacters).replace(HALF_A_LETTER, '');
+}

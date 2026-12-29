@@ -10,7 +10,7 @@
     "slots": {
       "name": "name"
     },
-    "help": "Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument.",
+    "help": "Click to open the Timbre tool. The blocks inside make an instrument with this name, for set instrument. One called My Bell is timbre.my-bell there.",
     "searchWords": "sound, synth, instrument, effect"
   },
   "oscillator": {

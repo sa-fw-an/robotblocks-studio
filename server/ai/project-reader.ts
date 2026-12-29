@@ -77,12 +77,17 @@ function readChain(reading: Reading, top: unknown, depth: number): TreeBlock[] {
   return chain;
 }
 
+/** Whether a value has a project file's stacks and blocks. One that `readProject` can't read is then too big or too deep. */
+export function isProject(value: unknown): value is { stacks: unknown[]; blocks: object } {
+  const blocks = fieldOf(value, 'blocks');
+  return Array.isArray(fieldOf(value, 'stacks')) && typeof blocks === 'object' && blocks !== null;
+}
+
 /** A project file's stacks as trees, or undefined when it has no list of stacks or no blocks, or is too big
  * or too deep. It comes from outside, so every part is checked as it is read. */
 export function readProject(project: unknown): ProjectTree | undefined {
-  const stacks = fieldOf(project, 'stacks');
-  const blocks = fieldOf(project, 'blocks');
-  if (!Array.isArray(stacks) || typeof blocks !== 'object' || blocks === null) return undefined;
+  if (!isProject(project)) return undefined;
+  const { stacks, blocks } = project;
   if (Object.keys(blocks).length > MOST_BLOCKS) return undefined;
   const reading: Reading = { blocks, seen: new Set(), isTooDeep: false };
   const chains = stacks.map((stack) => readChain(reading, fieldOf(stack, 'top'), 0));

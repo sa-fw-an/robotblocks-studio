@@ -54,7 +54,7 @@ function problemOf(status: number, errorBody: unknown): ModelProblem {
 async function send(
   call: ProviderCall,
   waitMs: number,
-  hungUp: AbortSignal,
+  { hungUp, timeUp }: Asker,
 ): Promise<Response | undefined> {
   try {
     return await fetch(call.url, {
@@ -63,7 +63,7 @@ async function send(
       body: JSON.stringify(call.body),
       // A provider never sends calls elsewhere, and the key must not follow one that does.
       redirect: 'error',
-      signal: AbortSignal.any([AbortSignal.timeout(waitMs), hungUp]),
+      signal: AbortSignal.any([AbortSignal.timeout(waitMs), hungUp, timeUp]),
     });
   } catch {
     return undefined;
@@ -80,39 +80,44 @@ function busyWaitSeconds(response: Response): number | undefined {
   return seconds;
 }
 
-// Waits this long, or until the caller hangs up.
-async function waitUnlessHungUp(ms: number, hungUp: AbortSignal): Promise<void> {
+// Waits this long, or until the caller hangs up or the time for the ask is up.
+async function waitUnlessOver(ms: number, { hungUp, timeUp }: Asker): Promise<void> {
   try {
-    await wait(ms, undefined, { signal: hungUp });
+    await wait(ms, undefined, { signal: AbortSignal.any([hungUp, timeUp]) });
   } catch {
-    // Hanging up only ends the wait: the ask after it sees the signal and stops.
+    // This only ends the wait: the ask after it sees the signal and stops.
   }
 }
 
 /** How one model is asked: how long to wait for it, and whether to wait and ask again when it is busy. */
 type Patience = { waitMs: number; waitsIfBusy: boolean };
-const BEFORE_ANOTHER: Patience = { waitMs: WAIT_BEFORE_OTHER_MS, waitsIfBusy: false };
 const LAST: Patience = { waitMs: MODEL_WAIT_MS, waitsIfBusy: true };
+
+// Never more than half the time for the ask, so another model still has time to answer.
+function beforeAnother({ secondsPerAsk }: Asker): Patience {
+  const halfMs = (secondsPerAsk * 1_000) / 2;
+  return { waitMs: Math.min(WAIT_BEFORE_OTHER_MS, halfMs), waitsIfBusy: false };
+}
 
 // Sends the call, and once more after the wait a busy provider asks for, if it is short.
 async function sendWaitingIfBusy(
   call: ProviderCall,
   { waitMs, waitsIfBusy }: Patience,
-  { hungUp, takeCall }: Asker,
+  asker: Asker,
 ): Promise<Response | undefined> {
-  const response = await send(call, waitMs, hungUp);
+  const response = await send(call, waitMs, asker);
   const seconds = response === undefined || !waitsIfBusy ? undefined : busyWaitSeconds(response);
   if (seconds === undefined) return response;
-  await waitUnlessHungUp(seconds * 1_000, hungUp);
-  return takeCall() ? send(call, waitMs, hungUp) : response;
+  await waitUnlessOver(seconds * 1_000, asker);
+  return asker.takeCall() ? send(call, waitMs, asker) : response;
 }
 
-async function readAnswer(response: Response | undefined): Promise<unknown> {
+// A body that is not JSON is an answer of the wrong shape; one that ends in any other error stopped midway.
+async function readAnswer(response: Response | undefined) {
   try {
-    return await response?.json();
-  } catch {
-    // A body that is not JSON is an answer of the wrong shape.
-    return undefined;
+    return { answer: await response?.json(), isCut: false };
+  } catch (error) {
+    return { answer: undefined, isCut: !(error instanceof SyntaxError) };
   }
 }
 
@@ -130,6 +135,8 @@ function readWords({ style }: AiProvider, answer: unknown): ModelAnswer {
   return { text: text.trim() };
 }
 
+const OUT_OF_TIME: ModelAnswer = { problem: 'provider-down', detail: 'out of time for this ask' };
+
 // Asks one model, in its provider's style, and gives its answer as text, or why there is none.
 async function askOneModel(
   provider: AiProvider,
@@ -141,8 +148,9 @@ async function askOneModel(
   const makeCall = provider.style === 'anthropic' ? anthropicCall : openAiCall;
   const call = makeCall(provider, request);
   const response = await sendWaitingIfBusy(call, patience, asker);
-  const answer = await readAnswer(response);
+  const { answer, isCut } = await readAnswer(response);
   if (asker.hungUp.aborted) return { problem: 'stopped', detail: 'the caller hung up' };
+  if (asker.timeUp.aborted) return OUT_OF_TIME;
   if (response === undefined) return { problem: 'provider-down', detail: 'no answer in time' };
   // The error body is read only to name the problem: it is never written out or sent on.
   if (!response.ok) {
@@ -151,6 +159,7 @@ async function askOneModel(
       detail: `HTTP ${String(response.status)}`,
     };
   }
+  if (isCut) return { problem: 'provider-down', detail: 'the answer stopped midway' };
   return readWords(provider, answer);
 }
 
@@ -161,7 +170,7 @@ function inAskingOrder(config: AiConfig): AiProvider[] {
 }
 
 /** Asks the models, best first, until one can answer now, and gives the answer as text, or why there
- * is none. When its asker hangs up, the call to the model stops at once. */
+ * is none. When its asker hangs up or the time is up, the call to the model stops at once. */
 export async function askModel(
   config: AiConfig,
   request: ModelRequest,
@@ -170,9 +179,11 @@ export async function askModel(
   const providers = inAskingOrder(config);
   const last = providers.pop() ?? config[0];
   for (const provider of providers) {
-    const answer = await askOneModel(provider, request, BEFORE_ANOTHER, asker);
+    const answer = await askOneModel(provider, request, beforeAnother(asker), asker);
     if ('text' in answer) endRest(provider);
     if ('text' in answer || !ANOTHER_HELPS.includes(answer.problem)) return answer;
+    // Cut short by the time, not by its own silence, so it doesn't rest.
+    if (asker.timeUp.aborted) return answer;
     if (NEEDS_REST.includes(answer.problem)) startRest(provider);
     // For whoever runs the server; it never holds the key.
     process.stderr.write(

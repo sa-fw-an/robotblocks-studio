@@ -10,6 +10,7 @@ afterEach(cleanup);
 const NET: ToolDefinition = {
   name: 'net',
   title: 'sea.net',
+  description: 'sea.depth.help',
   icon: 'grid',
   view: () => <Words text="the net" />,
   minWidth: 200,
@@ -43,13 +44,13 @@ async function showActions(isOff = false, hiddenPlugins?: ReadonlySet<string>) {
   return { ...shown, presses, actions: shown.actions() };
 }
 
-test("a plugin sees the app's own actions and every plugin's, each with its words", async () => {
+test("a plugin sees the app's own actions and every plugin's, each with its words and what it is for", async () => {
   const { actions } = await showActions();
 
   expect(actions.list()).toEqual(
     expect.arrayContaining([
       { name: 'app.newProject', words: 'New project' },
-      { name: 'tool.sea.net', words: 'Open Net' },
+      { name: 'tool.sea.net', words: 'Open Net', about: 'How deep the sea is.' },
       { name: 'press.sea.button', words: 'Count' },
     ]),
   );
@@ -96,4 +97,25 @@ test('a plugin plays from a block, and hears that one is never reached or takes 
   expect(await actions.playFrom('loose')).toBe(false);
   expect(await actions.playFrom('quick')).toBe(true);
   expect(await actions.playFrom('quick', { isLooping: true })).toBe(false);
+});
+
+test('a plugin hears which plugins are off with their words, but not one that needs a server', async () => {
+  const switchFor = (name: string, isOn: boolean) => ({
+    info: {
+      name,
+      version: 1,
+      api: 1,
+      title: 'sea.title',
+      description: 'sea.depth.help',
+      needs: [],
+    },
+    isOn,
+    isInPreset: false,
+  });
+  const switches = [switchFor('sea', false), switchFor('kite', true), switchFor('cloud', false)];
+  const shown = await showWindow({ switches, hiddenPlugins: new Set(['cloud']) });
+
+  expect(shown.actions().listOffPlugins()).toEqual([
+    { name: 'sea', title: 'Sea', description: 'How deep the sea is.' },
+  ]);
 });

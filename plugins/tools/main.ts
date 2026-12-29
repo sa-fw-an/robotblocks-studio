@@ -37,7 +37,7 @@ const toolGroups = GROUP_NAMES.map((name) => ({ name, title: `tools.groups.${nam
 
 // Each tool plugin puts its tool block on this palette, as `tools.tools`, and may use the service.
 export default definePlugin({
-  palettes: [{ name: 'tools', color: 'tools', icon: 'tool' }],
+  palettes: [{ name: 'tools', color: 'tools', icon: 'tool', area: 'none' }],
   colors,
   toolGroups,
   start(api) {

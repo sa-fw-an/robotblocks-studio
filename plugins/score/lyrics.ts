@@ -24,9 +24,7 @@ type TypedLines = { noteOf: Map<string, string>; linesOf: Map<string, string[]> 
 function readTypedLines(project: Project): TypedLines {
   const noteOf = new Map<string, string>();
   const linesOf = new Map<string, string[]>();
-  const visit = (id: string, outerNote: string | undefined): void => {
-    const block = project.blocks[id];
-    if (block === undefined) return;
+  const readBlock = (id: string, block: ProjectBlock, outerNote: string | undefined): void => {
     const note = NOTE_BLOCKS.includes(block.name) ? id : outerNote;
     if (note !== undefined) {
       noteOf.set(id, note);
@@ -34,7 +32,16 @@ function readTypedLines(project: Project): TypedLines {
       if (words !== undefined) linesOf.set(note, [...(linesOf.get(note) ?? []), words]);
     }
     for (const first of Object.values(block.inside ?? {})) visit(first, note);
-    if (block.next !== undefined) visit(block.next, outerNote);
+  };
+  // A loop down the stack: a call for each of thousands of notes would be too deep.
+  const visit = (first: string, outerNote: string | undefined): void => {
+    let id: string | undefined = first;
+    while (id !== undefined) {
+      const block: ProjectBlock | undefined = project.blocks[id];
+      if (block === undefined) return;
+      readBlock(id, block, outerNote);
+      id = block.next;
+    }
   };
   for (const stack of project.stacks) visit(stack.top, undefined);
   return { noteOf, linesOf };

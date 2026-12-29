@@ -1,10 +1,8 @@
 import type { ExportCtx, Fraction, Project, SentMessage } from '@rbs/plugin-api';
+import type { KitPlace } from '../drums/services';
 
 /** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
 export type ScorePitch = { step: string; alter: number; octave: number };
-
-/** A drum's note head shape, by MusicXML's names: `normal` is round, `x` a cross. */
-export type DrumHead = 'normal' | 'x' | 'diamond' | 'triangle';
 
 /** A drum as sheet music writes it, by the standard drum key: its sound and name in the language shown, its LilyPond drum name, its line or space, its head, its staff, and its General MIDI drum key. A sound outside the drum kit goes on the one-line percussion staff (the percussion line). */
 export type ScoreDrum = {
@@ -13,7 +11,7 @@ export type ScoreDrum = {
   lilypondName: string;
   step: string;
   octave: number;
-  head: DrumHead;
+  head: KitPlace['head'];
   staff: 'kit' | 'line';
   midiKey: number;
 };

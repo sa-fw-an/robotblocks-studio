@@ -2,6 +2,7 @@ import { fieldOf } from '../json.ts';
 import type { JsonValue, Reply } from '../json.ts';
 import type { Handler } from '../routes.ts';
 import type { AiConfig } from './ai-config.ts';
+import { makeAsker } from './ai-limits.ts';
 import type { AiLimit, Asker } from './ai-limits.ts';
 import { askModel } from './ask-model.ts';
 import type { ModelRequest } from './model-types.ts';
@@ -32,7 +33,7 @@ export const TOO_BIG: Reply = { status: 413, body: { error: 'too-big' } };
 
 // The model's first answer, then what is wrong with it, so the next answer can fix it.
 function askAgain(request: ModelRequest, text: string, problem: string): ModelRequest {
-  const fixIt = `That can't be read: ${problem}. Write the whole answer again, fixed. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`;
+  const fixIt = `That can't be read: ${problem}. Write the whole answer again, fixed, in the same language as my wish. The learner sees only this answer, so say what the program makes for their wish and never mention a mistake or a fix.`;
   return {
     ...request,
     messages: [...request.messages, { role: 'assistant', text }, { role: 'user', text: fixIt }],
@@ -111,7 +112,7 @@ export function makeAiRoute(config: AiConfig, limit: AiLimit, tool: AiTool): Han
     if (problem !== undefined) return limitReply(problem);
     const request = tool.toRequest(body);
     if (request === undefined) return BAD_REQUEST;
-    const asker = { hungUp, takeCall: limit.takeCall };
+    const asker = makeAsker(hungUp, limit);
     return askForReply({ config, request, isSmall: false, tool, body, asker });
   };
 }

@@ -200,3 +200,22 @@ test('a wish sent on while the Builder works waits in its box, under what is typ
   expect(screen.getByRole('textbox')).toHaveProperty('value', 'Add a cat\nClear my space');
   expect(fetchFake).toHaveBeenCalledTimes(2);
 });
+
+test('words put under what is typed in the box stop at the 2,000 characters the server takes', async () => {
+  const fetchFake = serverStaysSilent();
+  await showBuilder();
+  await wish('Make a song');
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'a'.repeat(1_500) } });
+  pickMode('Tune maker');
+  fetchFake.mockResolvedValueOnce(
+    Response.json({ answer: 'Ask the Builder.', needsBuilder: true }),
+  );
+  await wish('b'.repeat(600));
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Let the Builder do it' }));
+
+  expect(screen.getByRole('textbox')).toHaveProperty(
+    'value',
+    `${'a'.repeat(1_500)}\n${'b'.repeat(499)}`,
+  );
+});

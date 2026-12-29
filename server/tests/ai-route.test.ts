@@ -16,7 +16,7 @@ const CONFIG: AiConfig = [
   },
 ];
 
-const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true };
+const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true, secondsPerAsk: 360 };
 
 // A tool that asks the model to repeat the body's `say`, and replies with the model's words.
 const REPEAT: AiTool = {
@@ -99,7 +99,7 @@ test("once everyone's calls for the day are used, an ask gets 429 with the word 
 
 test('a prompt that grew far too long is never sent', async () => {
   const fetchFake = providerSays('hello');
-  const messages = [{ role: 'user' as const, text: 'x'.repeat(60_001) }];
+  const messages = [{ role: 'user' as const, text: 'x'.repeat(145_001) }];
   const tool: AiTool = {
     ...REPEAT,
     toRequest: () => ({ system: '', messages, maxTokens: 10 }),

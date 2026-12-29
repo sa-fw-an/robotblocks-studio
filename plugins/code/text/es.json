@@ -22,10 +22,12 @@
     "endOfCode": "Línea {line}: el código termina demasiado pronto. Comprueba que cada ( y { esté cerrado.",
     "unknownMethod": "Línea {line}: «mouse.{text}» no es un bloque que la vista de código conozca.",
     "wrongParts": "Línea {line}: este bloque tiene partes equivocadas. Escríbelo así: {text}",
+    "noMouth": "Línea {line}: este bloque no lleva bloques adentro. Escríbelo así: {text}",
     "notCommand": "Línea {line}: este bloque da un valor, así que va dentro de otro bloque, como {text}.",
     "notValue": "Línea {line}: «mouse.{text}» es un bloque propio, así que no puede ir dentro de ( ).",
-    "startAlone": "Línea {line}: {text} debe ser el único bloque de su async function.",
+    "startAlone": "Línea {line}: {text} debe ser el único bloque de su async function. Dale una async function propia.",
     "nothingAfter": "Línea {line}: nada puede ir después de {text}.",
+    "loopHead": "Línea {line}: un bucle de repetir cuenta desde 0 hacia arriba, de uno en uno. Escríbelo así: {text}",
     "loopName": "Línea {line}: un bucle de repetir debe usar el nombre {text} en los tres lugares.",
     "tooDeep": "Línea {line}: el código está anidado demasiado hondo para leerlo.",
     "notFit": "Línea {line}: el valor de «{text}» no encaja en este bloque."

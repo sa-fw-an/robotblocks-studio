@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { allBlocks, readProject } from '../../ai/project-reader.ts';
-import { projectWith, startWithNote } from './test-blocks.ts';
+import { HUGE_PROJECT, projectWith, startWithNote } from './test-blocks.ts';
 
 test('a project is read as stacks of blocks, with each mouth and slot', () => {
   const tree = readProject(startWithNote('sol', 4));
@@ -92,11 +92,7 @@ function nestedNotes(count: number) {
 }
 
 test('a project with far more blocks, or far deeper, than any real one is refused', () => {
-  const many = Object.fromEntries(
-    Array.from({ length: 5001 }, (_item, index) => [`b${index}`, { name: 'music.rest' }]),
-  );
-
   expect(readProject(nestedNotes(50))).toHaveLength(1);
   expect(readProject(nestedNotes(150))).toBeUndefined();
-  expect(readProject(projectWith([], many))).toBeUndefined();
+  expect(readProject(HUGE_PROJECT)).toBeUndefined();
 });

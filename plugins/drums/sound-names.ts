@@ -1,6 +1,12 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import { instrumentName, KIT, NOISES } from './kit';
-import type { DrumsNamesService } from './services';
+import type { DrumsNamesService, WrittenDrum } from './services';
+
+const WRITTEN_DRUMS: readonly WrittenDrum[] = KIT.map((sound) => ({
+  instrument: instrumentName(sound),
+  place: sound.place,
+  midi: sound.midi,
+}));
 
 // The same words the drum wheel and the noise dropdown show.
 function nameOf(api: PluginApi, instrument: string): string {
@@ -16,5 +22,6 @@ export function makeNamesService(api: PluginApi): DrumsNamesService {
   return {
     nameOf: (instrument) => nameOf(api, instrument),
     kindOf: (instrument) => KIT.find((sound) => instrumentName(sound) === instrument)?.kind,
+    listWritten: () => WRITTEN_DRUMS,
   };
 }

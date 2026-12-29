@@ -54,6 +54,16 @@ test('a call with the wrong parts shows how to write it', () => {
   });
 });
 
+test('blocks put in a block with no mouth are named as the problem, not its values', () => {
+  const code = inStack('  await mouse.arc(90, 100, async () => {', '  });');
+
+  expect(problemOf(code)).toEqual({
+    key: 'problems.noMouth',
+    line: 2,
+    marks: { text: 'mouse.arc(90, 100)' },
+  });
+});
+
 test('a value block on its own line is refused', () => {
   expect(problemOf(inStack('  await mouse.random(1, 6);')).key).toBe('problems.notCommand');
 });
@@ -78,6 +88,18 @@ test('a repeat loop uses one name in all three places', () => {
   const code = inStack('  for (let i = 0; j < 4; i++) {', '  }');
 
   expect(problemOf(code)).toEqual({ key: 'problems.loopName', line: 2, marks: { text: 'i' } });
+});
+
+test('a loop that counts down, by twos or up to a number is told how a repeat loop is written', () => {
+  const heads = ['let i = 3; i > 0; i--', 'let i = 0; i <= 3; i++', 'let i = 0; i < 8; i += 2'];
+
+  for (const head of heads) {
+    expect(problemOf(inStack(`  for (${head}) {`, '  }'))).toEqual({
+      key: 'problems.loopHead',
+      line: 2,
+      marks: { text: 'for (let i = 0; i < 4; i++)' },
+    });
+  }
 });
 
 test('code that stops too soon says so at its last line', () => {

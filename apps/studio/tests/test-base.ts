@@ -11,6 +11,7 @@ import type {
   SentMessage,
 } from '@rbs/plugin-api';
 import type { SoundMicService, SoundService } from '../../../plugins/sound/services';
+import { makeNamesService } from '../../../plugins/sound/instrument-names';
 import { catalog } from '../src/catalog';
 import type { PeopleStore } from '@rbs/app';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
@@ -67,6 +68,7 @@ export const silentMic: SoundMicService = {
 const quietSound = definePlugin({
   start(api) {
     api.services.provide('sound', quietSoundService);
+    api.services.provide('sound.names', makeNamesService(api));
   },
 });
 

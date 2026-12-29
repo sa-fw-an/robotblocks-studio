@@ -18,14 +18,14 @@
   "fields": {
     "music": {
       "tempo": "السرعة",
-      "meter": "الميزان",
+      "current-meter": "الميزان",
       "key": "المقام",
       "instrument": "الآلة",
       "volume": "مستوى الصوت",
-      "wholeNotesPlayed": "النوتات الكاملة المعزوفة",
-      "beat": "النبضة",
-      "bar": "رقم المازورة",
-      "lastPitch": "آخر طبقة"
+      "whole-notes-played": "النوتات الكاملة المعزوفة",
+      "beat-count": "النبضة",
+      "bar-count": "رقم المازورة",
+      "current-pitch": "آخر طبقة"
     },
     "turtle": {
       "x": "x",

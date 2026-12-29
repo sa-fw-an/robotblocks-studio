@@ -53,6 +53,7 @@ Point one tunnel or reverse proxy, with https, at `http://127.0.0.1:8790`, and n
 - add the caller's address to the end of `X-Forwarded-For`,
 - pass an answer on as it comes, without collecting it first: the connection and live rooms are streams that stay open,
 - keep a quiet connection open for at least 60 seconds, since the server writes every 25,
+- wait for an AI answer longer than `AI_SECONDS_PER_ASK`. A proxy in front may end a request sooner: Cloudflare ends one with no answer after 125 seconds, so `public.env.example` has 100,
 - take bodies up to 11 MB,
 - not write query strings to its log: a live room's secret key is in one.
 

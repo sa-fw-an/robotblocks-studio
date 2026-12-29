@@ -1,7 +1,13 @@
 import type { PlainValue, PluginApi } from '@rbs/plugin-api';
+import { BUILT_IN_INSTRUMENTS } from './instruments';
 import type { SoundNamesService } from './services';
 
 const OWN_PREFIX = 'sound.';
+
+const PROGRAMS = BUILT_IN_INSTRUMENTS.map(({ name, midi }) => ({
+  instrument: `${OWN_PREFIX}${name}`,
+  midi,
+}));
 
 /** The slot shows the short name of the sound plugin's own instruments: `sound.piano` shows as `piano`. */
 export function instrumentToText(value: PlainValue): string {
@@ -25,5 +31,5 @@ export function instrumentWord(api: PluginApi, instrument: string): string {
 
 /** The `sound.names` service, which finds its words in the language shown each time it is asked. */
 export function makeNamesService(api: PluginApi): SoundNamesService {
-  return { nameOf: (instrument) => instrumentWord(api, instrument) };
+  return { nameOf: (instrument) => instrumentWord(api, instrument), listPrograms: () => PROGRAMS };
 }

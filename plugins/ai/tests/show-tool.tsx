@@ -42,6 +42,9 @@ export type AskOptions = {
   duringAction?: () => Promise<void>;
 };
 
+/** A plugin that is off in the app Ask is shown in. */
+export const OFF_PLUGIN = { name: 'dance', title: 'Dance', description: 'Reacts to notes.' };
+
 // What the Builder reaches of the app: its actions, Undo and Stop, and a run no one sees.
 function addBuilderParts(base: BaseParts, record: ToolRecord, options: AskOptions) {
   let failuresLeft = options.failuresWhenTried ?? 0;
@@ -61,6 +64,7 @@ function addBuilderParts(base: BaseParts, record: ToolRecord, options: AskOption
       record.actions.push(`rename to ${title}`);
       return Promise.resolve();
     },
+    listOffPlugins: () => [OFF_PLUGIN],
     turnOnPlugins: () => undefined,
     playFrom: () => Promise.resolve(false),
   };

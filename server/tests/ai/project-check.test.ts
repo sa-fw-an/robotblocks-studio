@@ -1,5 +1,5 @@
+import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { loadBlockSpecs } from '../../ai/block-specs.ts';
 import { checkProject, SOUND_BLOCKS } from '../../ai/project-check.ts';
 import { readProject } from '../../ai/project-reader.ts';
 import { projectWith, startWithNote, TEST_SPECS } from './test-blocks.ts';
@@ -36,7 +36,7 @@ test('a note with nothing to sound, an empty slot and an unknown block are each 
   expect(problems).toEqual([
     'A note block has no pitch or drum inside it, so it is silent.',
     'The "forward" block has an empty slot.',
-    '"robot.dance" is not a block in this app.',
+    'The plugin of the block "robot.dance" is off or unknown, so the block does nothing.',
   ]);
 });
 
@@ -56,9 +56,11 @@ test('an action used but never made, and one made but never used, are found by n
 });
 
 test("every block the check counts as sounding is one of the app's blocks", () => {
-  const specs = loadBlockSpecs();
+  const plugins = new URL('../../../plugins/', import.meta.url);
+  const hasFile = (name: string) =>
+    existsSync(new URL(`${name.replace('.', '/blocks/')}.ts`, plugins));
 
-  expect([...SOUND_BLOCKS].filter((name) => !specs.has(name))).toEqual([]);
+  expect([...SOUND_BLOCKS].filter((name) => !hasFile(name))).toEqual([]);
 });
 
 test('only the first 20 problems are told', () => {

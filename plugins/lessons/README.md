@@ -1,6 +1,6 @@
 # lessons plugin
 
-Ten guided lessons on an island quest, "The Lost Melody Islands", and the Explorer Journal. It has
+Guided lessons on an island quest, "The Lost Melody Islands", and the Explorer Journal. It has
 no blocks. It adds the Lessons tool (in the Learn tool group) and a Lessons tile on Home.
 
 ## How it works

@@ -139,6 +139,19 @@ export default memory;
 
 List it in `main.ts` (`memory,`) and read it in a block with `ctx.memory(memory).count`. Thread memory starts fresh for each thread. Use `shared` for values the whole run shares.
 
+### Show a value in the Status tool
+
+The Status tool shows a column for each value block a user puts in it. A column reads the status field with the block's own name, so give that field in `memory.ts`. For a block `wiggle.count`:
+
+```ts
+const memory: PluginMemory<WiggleThreadMemory> = {
+  thread: { count: 0 },
+  statusFields: (thread) => ({ count: thread.count }),
+};
+```
+
+The column's title is the field's name, unless the Status tool has words for it under `fields` in `plugins/status/text/`.
+
 ## 8. Words
 
 Every block needs a label, a name for each slot, and a help line in `text/en.json`, `es.json` and `ar.json`:
@@ -169,11 +182,7 @@ example: {
 
 Add the block to `blocks: [...]` in `main.ts`. Then test it: see [testing.md](testing.md).
 
-The server's AI tools know every block from saved files. After you add a block, or change its slots or English words, write them again, or a test fails:
-
-```sh
-pnpm --filter @rbs/server knowledge
-```
+Ask AI learns the block by itself: the app sends it your block's label, slots, `help` and `searchWords` with every question. So write a `help` that says what the block does, and what it doesn't when its name may mislead.
 
 ## Show it in the Code tool
 

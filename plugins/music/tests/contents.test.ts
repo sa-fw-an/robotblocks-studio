@@ -81,21 +81,21 @@ test('A thread started by when-i-receive copies tempo, key, instrument and volum
 });
 
 test('the Status tool shows each thread’s tempo, meter, key, instrument, volume, place in the music, beat, bar, last pitch and the note sounding now', () => {
-  const threadFields = Object.keys(typeof memory.thread === 'object' ? memory.thread : {});
+  const thread = memory.thread;
+  if (typeof thread !== 'object' || memory.shared === undefined) throw new Error('No memory');
 
-  expect(memory.showInStatus).toEqual([
+  expect(memory.showInStatus).toEqual(['sounding']);
+  expect(Object.keys(memory.statusFields?.(thread, memory.shared) ?? {})).toEqual([
     'tempo',
-    'meter',
+    'current-meter',
     'key',
     'instrument',
     'volume',
-    'wholeNotesPlayed',
-    'beat',
-    'bar',
-    'lastPitch',
-    'sounding',
+    'whole-notes-played',
+    'beat-count',
+    'bar-count',
+    'current-pitch',
   ]);
-  expect(threadFields).toEqual(expect.arrayContaining([...(memory.showInStatus ?? [])]));
 });
 
 test('shared memory starts with no master tempo changes, full master volume, no beat helpers, nothing played and no slider dragged', () => {

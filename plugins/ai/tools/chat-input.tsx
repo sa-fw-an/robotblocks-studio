@@ -1,8 +1,6 @@
 import type { KeyboardEvent, MouseEvent, ReactNode, RefObject } from 'react';
 import { Icon } from '@rbs/plugin-api';
-
-// The server takes a learner's message of up to 2000 characters.
-const MOST_MESSAGE_CHARACTERS = 2_000;
+import { MOST_DRAFT_CHARACTERS } from './use-chat';
 
 type ChatInputProps = {
   box: RefObject<HTMLTextAreaElement | null>;
@@ -71,7 +69,7 @@ export function ChatInput(props: ChatInputProps): ReactNode {
           aria-label={props.label}
           rows={1}
           value={props.draft}
-          maxLength={MOST_MESSAGE_CHARACTERS}
+          maxLength={MOST_DRAFT_CHARACTERS}
           placeholder={props.example}
           onKeyDown={(event) => {
             sendOnEnter(event, sendNow);

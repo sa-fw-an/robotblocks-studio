@@ -21,9 +21,13 @@ const SQUARE = [
 ].join('\n');
 
 // The code service of a code plugin started beside the test blocks, on this project.
-async function codeService(project: Project, applied: EditStep[] = []): Promise<CodeService> {
+async function codeService(
+  project: Project,
+  applied: EditStep[] = [],
+  words: Record<string, string> = {},
+): Promise<CodeService> {
   const base = makeBaseStandIns();
-  base.findText = (key) => key;
+  base.findText = (key) => words[key] ?? key;
   base.program = { ...base.program, read: () => project, apply: (step) => applied.push(step) };
   const kernel = await startWithBase(
     [{ info, load: () => Promise.resolve(contents) }, ...TEST_PLUGINS],
@@ -46,10 +50,45 @@ test("the guide lists each plugin's calls and values with their slots, defaults 
   expect(guide).toContain('values: x()');
 });
 
+test('the guide sets apart the blocks that are each a stack of their own', async () => {
+  const code = await codeService(TWO_STACKS);
+
+  expect(code.guide()).toMatch(/^each the only block of its own stack: start\(.*action\(/m);
+});
+
 test('the guide leaves out plain JavaScript forms and signs, which the model is told apart', async () => {
   const code = await codeService(TWO_STACKS);
 
   expect(code.guide()).not.toMatch(/repeat|plus\(/);
+});
+
+test('each block is listed with its own words, how it fits and how it is written', async () => {
+  const code = await codeService(TWO_STACKS, [], {
+    'music.title': 'Music',
+    'music.description': 'Notes and tunes.',
+    'music.palettes.test': 'Rhythm',
+    'music.note.label': 'note',
+    'music.note.slots.value': 'note value',
+    'music.note.help': 'Plays the blocks inside.',
+    'music.note.searchWords': 'play, sound',
+  });
+
+  const music = code.listPlugins().find(({ name }) => name === 'music');
+
+  expect(music).toMatchObject({ title: 'Music', description: 'Notes and tunes.' });
+  expect(music?.blocks.find(({ name }) => name === 'music.note')).toEqual({
+    name: 'music.note',
+    label: 'note',
+    palette: 'Rhythm',
+    shape: 'holder',
+    trigger: '',
+    slots: [{ name: 'value', label: 'note value' }],
+    mouths: [{ name: 'do', label: 'do' }],
+    help: 'Plays the blocks inside.',
+    searchWords: 'play, sound',
+    inside: '',
+    code: "playNote(value='1/4', {do})",
+  });
 });
 
 test('write gives the open project as code, a function a stack', async () => {

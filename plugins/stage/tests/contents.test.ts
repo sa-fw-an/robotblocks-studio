@@ -26,7 +26,7 @@ test('every stage block exists', () => {
 });
 
 test('every block sits in the stage palette', () => {
-  expect(main.palettes).toEqual([{ name: 'stage', color: 'stage', icon: 'stage' }]);
+  expect(main.palettes).toEqual([{ name: 'stage', color: 'stage', icon: 'stage', area: 'media' }]);
   for (const block of blocks) expect(block.palette).toBe('stage');
 });
 

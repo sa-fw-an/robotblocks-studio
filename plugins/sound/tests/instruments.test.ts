@@ -73,3 +73,9 @@ test('the simple synths stay synths, and only the sine instrument is a pure sine
     ['duo', 'duo'],
   ]);
 });
+
+test('each General MIDI program reads back as exactly one instrument', () => {
+  const programs = BUILT_IN_INSTRUMENTS.flatMap(({ midi }) => midi.reads);
+
+  expect(programs.toSorted((first, second) => first - second)).toEqual([...Array(128).keys()]);
+});
