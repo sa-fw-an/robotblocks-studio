@@ -8,5 +8,6 @@ export default {
   description: 'temperament.description',
   icon: 'tuningFork',
   needs: ['tools', 'music', 'sound'],
+  optionalNeeds: ['logic'],
   group: 'tools',
 } satisfies PluginInfo;
