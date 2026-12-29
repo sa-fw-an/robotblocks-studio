@@ -4,6 +4,7 @@ import { expect, test } from 'vitest';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import type { StartingMusic } from '../../music/services';
 import { readScore } from '../read-score';
+import { writeDrum } from './drum-names';
 
 const PROJECT: Project = { ...EMPTY_PROJECT, title: 'Song' };
 
@@ -25,15 +26,10 @@ const GOOD_NOTE = {
   noteValue: '1/4',
 };
 
-// Each drum's words, as the drums plugin would give them in English.
 // The words for each pitch between two keys, as the score plugin's text gives them.
 const ROUNDED_LINE = '{hz} Hz is written as {pitch}, {cents} cents away.';
 
-function nameOf(instrument: string): string {
-  return instrument.replace('drums.', '');
-}
-
-const WORDS = { nameOf, roundedLine: ROUNDED_LINE };
+const WORDS = { writeDrum, roundedLine: ROUNDED_LINE };
 
 function renderOf(messages: SentMessage[]): HeadlessRender {
   return { bookings: [], messages, endReason: 'finished', endTime: 1 };

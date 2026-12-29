@@ -2,9 +2,10 @@ import type { Fraction } from '@rbs/plugin-api';
 import type { StartingMusic } from '../music/services';
 import { startOf } from './music-settings';
 import { drumPart, pitchedPart } from './parts';
-import type { NameOf, PartFrame } from './parts';
+import type { PartFrame } from './parts';
 import { notesWithLength } from './played-notes';
 import type { PlayedNote, PlayedThread } from './played-notes';
+import type { WriteDrum } from './score-drum';
 import type { HeardNote, HeardScore } from './services';
 
 // The Live score draws no markings, so a heard note has none.
@@ -34,12 +35,12 @@ export function writeHeard(
   music: StartingMusic,
   notes: readonly HeardNote[],
   pickup: Fraction | undefined,
-  nameOf: NameOf,
+  writeDrum: WriteDrum,
 ): HeardScore {
   const played = notesWithLength(notes.map(playedNoteOf));
   const thread: PlayedThread = { thread: 1, stack: '', name: '', startedAt: 0, notes: played };
   const start = startOf(music, played);
-  const frame: PartFrame = { name: '', start, a4: music.a4, pickup, nameOf };
+  const frame: PartFrame = { name: '', start, a4: music.a4, pickup, writeDrum };
   const parts = {
     pitch: pitchedPart(thread, frame),
     kit: drumPart(thread, frame, 'kit'),
