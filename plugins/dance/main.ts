@@ -14,7 +14,7 @@ let stopHearing: (() => void) | undefined;
 
 export default definePlugin({
   blocks: [whenDrumPlaysBlock, whenNotePlaysBlock, musicLoudnessBlock, noteHeightBlock],
-  palettes: [{ name: 'dance', color: 'dance', icon: 'dancer' }],
+  palettes: [{ name: 'dance', color: 'dance', icon: 'dancer', area: 'mouse' }],
   triggers: [{ name: 'drumPlayed' }, { name: 'notePlayed' }],
   colors,
   memory,

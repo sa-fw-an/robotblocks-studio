@@ -60,7 +60,7 @@ export default definePlugin({
     setDrumVolumeBlock,
     mapPitchToDrumBlock,
   ],
-  palettes: [{ name: 'drum', color: 'drum', icon: 'cylinder' }],
+  palettes: [{ name: 'drum', color: 'drum', icon: 'cylinder', area: 'tone' }],
   templates: DRUMS_TEMPLATES,
   colors,
   slotTypes: [

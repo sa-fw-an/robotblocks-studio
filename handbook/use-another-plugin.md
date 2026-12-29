@@ -135,7 +135,9 @@ for (const { name, definition } of api.blocks.list()) {
 }
 ```
 
-The list holds only the blocks of plugins that are on. Read a block's definition only: never
+`api.palettes.list()` gives their palettes the same way.
+
+Each list holds only what plugins that are on add. Read a block's definition only: never
 change it, and never call its `run`.
 
 ## Clean up in `stop`
