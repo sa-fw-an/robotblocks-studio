@@ -69,7 +69,9 @@ function readOutline(body: JsonValue | undefined): string | undefined {
   const project = fieldOf(body, 'project');
   if (project !== undefined && !isProject(project)) return undefined;
   const tree = readProject(project);
-  if (tree !== undefined) return renderProject(specsFor(readPlugins(body), tree), tree);
+  if (tree !== undefined) {
+    return renderProject(specsFor(readPlugins(body), tree), tree, MOST_SENT_OUTLINE_CHARACTERS);
+  }
   return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
 }
 

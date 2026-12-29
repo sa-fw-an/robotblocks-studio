@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig } from '../../ai/ai-config.ts';
 import { makeReflectRoute } from '../../ai/reflect-tool.ts';
 import type { JsonValue } from '../../json.ts';
-import { HUGE_PROJECT, startWithNote, TEST_PLUGINS } from './test-blocks.ts';
+import { HUGE_PROJECT, projectWith } from './test-blocks.ts';
 
 const CONFIG: AiConfig = [
   {
@@ -220,9 +220,11 @@ test('an outline cannot step out of the part marked as data', async () => {
 test("the project is read with the blocks' own words when the app sends them", async () => {
   const fetchFake = providerSays(JSON.stringify(QUESTION));
 
-  await ask({ ...START, project: startWithNote('sol', 4), plugins: TEST_PLUGINS });
+  const project = projectWith(['f'], { f: { name: 'turtle.forward', slots: { steps: 5, up: 1 } } });
+  const block = { name: 'turtle.forward', label: 'walk ahead', slots: [] };
+  await ask({ ...START, project, plugins: [{ name: 'turtle', blocks: [block] }] });
 
-  expect(JSON.stringify(fetchFake.mock.lastCall)).toContain('note sol4 1/4');
+  expect(JSON.stringify(fetchFake.mock.lastCall)).toContain('walk ahead steps 5, up 1');
 });
 
 test('a project too big to read is asked about from the outline the app sent', async () => {

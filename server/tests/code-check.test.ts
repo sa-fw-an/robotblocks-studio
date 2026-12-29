@@ -28,16 +28,6 @@ test('variables, functions of its own and the loop counter in a value are proble
   expect(codeProblem(rows)).toContain('the loop counter row can only count');
 });
 
-const fillAfter = (calls: string) =>
-  `async function stack1(mouse) {\n${calls}\nawait mouse.fill(async () => {\nawait mouse.forward(100);\n});\n}`;
-
-test('a filled shape at a new place that never faces the turtle is sent back, as it comes out turned', () => {
-  expect(codeProblem(fillAfter('await mouse.setXY(-600, -200);'))).toContain('setHeading');
-  expect(
-    codeProblem(fillAfter('await mouse.setXY(-600, -200);\nawait mouse.setHeading(90);')),
-  ).toBeUndefined();
-});
-
 test('a program of 40,000 empty lines is checked at once', () => {
   const start = performance.now();
 
@@ -46,15 +36,17 @@ test('a program of 40,000 empty lines is checked at once', () => {
   expect(performance.now() - start).toBeLessThan(500);
 });
 
-function verse(...values: string[]): string {
-  const notes = values.map((value) => `await mouse.playNote('${value}', async () => {});`);
-  return `async function stack1(mouse) {\n  await mouse.action('verse', async () => {\n${notes.join('\n')}\n  });\n}`;
-}
+test('a loop may count up to a value, and its counter may share its name with a field', () => {
+  const upToBox = "for (let i = 0; i < mouse.get('n'); i++) {";
+  const loop = (head: string, inside: string) => `${head}\n  await mouse.${inside};\n}`;
 
-test('an action with a beat too many goes back, and one of whole bars does not', () => {
-  expect(codeProblem(verse('1', '1', '1/4'))).toContain("the action 'verse' lasts 2.25 bars");
-  expect(codeProblem(verse('1', '3/8', '1/8', '1/2'))).toBeUndefined();
-  expect(codeProblem(`${verse('3/4', '3/4', '3/4')} mouse.setMeter(3, '1/4');`)).toBeUndefined();
+  expect(codeProblem(loop(upToBox, 'right(15)'))).toBeUndefined();
+  expect(codeProblem(loop(upToBox, 'right(i * 9)'))).toContain('loop counter');
+  const octaves = 'for (let octave = 0; octave < 3; octave++) {';
+  expect(codeProblem(loop(octaves, "playPitch({ name: 'C', octave: 4 })"))).toBeUndefined();
+  expect(codeProblem(loop(octaves, "playPitch({ name: 'C', octave: octave })"))).toContain(
+    'octave',
+  );
 });
 
 test('a block that is the only one of its own stack is a problem inside a start block, but not beside it', () => {

@@ -187,11 +187,11 @@ function editorStandIns(shownBlocks: string[]) {
   };
 }
 
-// Everything the window is handed.
 function switchesOf({ switches = [] }: WindowOptions) {
   return { list: switches, turnOn: () => undefined, turnOff: () => undefined };
 }
 
+// Everything the window is handed.
 function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownBlocks: string[] }) {
   const { kernel, fakeEngine } = parts;
   return {

@@ -138,3 +138,11 @@ test('a program never goes in over a project too big for the model to see', () =
   });
   expect(buildTool.toReply(`Done.\n${FENCED}\n[[do: add]]`, body)).toMatchObject({ status: 200 });
 });
+
+test('a project of thousands of empty lines is read at once', () => {
+  const start = performance.now();
+
+  expect(buildTool.toRequest({ ...BODY, code: `a${'\n'.repeat(19_990)}b` })).toBeDefined();
+
+  expect(performance.now() - start).toBeLessThan(150);
+});

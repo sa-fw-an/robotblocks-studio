@@ -2,7 +2,8 @@ import { fieldOf } from '../json.ts';
 import type { JsonValue } from '../json.ts';
 import { allBlocks } from './project-reader.ts';
 import type { ProjectTree } from './project-reader.ts';
-import { oneLine, shortName } from './prompt-text.ts';
+import { shortName } from './prompt-text.ts';
+import { labelField, lineField, listField, MOST_BLOCKS } from './sent-words.ts';
 
 /** A slot or a mouth: its name in the project, and its label as the learner sees it. */
 type NamedPart = { name: string; label: string };
@@ -22,7 +23,7 @@ export type BlockSpec = {
   mouths: NamedPart[];
   help: string;
   searchWords: string;
-  // How the block it goes inside is written, like `playNote`; empty when it goes anywhere.
+  // How the blocks it goes inside are written, like `playNote, defineMode`; empty when it goes anywhere.
   inside: string;
   // How it is written in the code language; empty for a block no program can use.
   code: string;
@@ -37,54 +38,44 @@ export type PluginSpec = PluginWords & { blocks: BlockSpec[] };
 /** Every block by its full name. */
 export type BlockSpecs = ReadonlyMap<string, BlockSpec>;
 
-function textField(value: unknown, name: string): string {
-  const text = fieldOf(value, name);
-  return typeof text === 'string' ? oneLine(text) : '';
-}
-
-function listField(value: unknown, name: string): unknown[] {
-  const list = fieldOf(value, name);
-  return Array.isArray(list) ? list : [];
-}
-
 function readPart(part: unknown): NamedPart {
-  return {
-    name: textField(part, 'name'),
-    label: textField(part, 'label'),
-  };
+  return { name: labelField(part, 'name'), label: labelField(part, 'label') };
 }
 
 function readBlock(block: unknown): BlockSpec {
   return {
-    name: textField(block, 'name'),
-    label: textField(block, 'label'),
-    palette: textField(block, 'palette'),
-    shape: textField(block, 'shape'),
-    trigger: textField(block, 'trigger'),
+    name: labelField(block, 'name'),
+    label: labelField(block, 'label'),
+    palette: labelField(block, 'palette'),
+    shape: labelField(block, 'shape'),
+    trigger: labelField(block, 'trigger'),
     slots: listField(block, 'slots').map(readPart),
     mouths: listField(block, 'mouths').map(readPart),
-    help: textField(block, 'help'),
-    searchWords: textField(block, 'searchWords'),
-    inside: textField(block, 'inside'),
-    code: textField(block, 'code'),
+    help: lineField(block, 'help'),
+    searchWords: lineField(block, 'searchWords'),
+    inside: lineField(block, 'inside'),
+    code: lineField(block, 'code'),
   };
 }
 
 function readPluginWords(plugin: unknown): PluginWords {
   return {
-    name: textField(plugin, 'name'),
-    title: textField(plugin, 'title'),
-    description: textField(plugin, 'description'),
+    name: labelField(plugin, 'name'),
+    title: labelField(plugin, 'title'),
+    description: lineField(plugin, 'description'),
   };
 }
 
-/** The body's `plugins`: every plugin that is on, with its blocks. Nothing is cut or refused, so a block can't be
- * lost: the body's own size is the limit. Empty when the app sent none, as an app from before this list does. */
+/** The body's `plugins`: every plugin that is on, with its blocks, up to the limits of `sent-words.ts`. Empty when
+ * the app sent none, as an app from before this list does. */
 export function readPlugins(body: JsonValue | undefined): PluginSpec[] {
-  return listField(body, 'plugins').map((plugin) => ({
-    ...readPluginWords(plugin),
-    blocks: listField(plugin, 'blocks').map(readBlock),
-  }));
+  let left = MOST_BLOCKS;
+  return listField(body, 'plugins').map((plugin) => {
+    const sent = fieldOf(plugin, 'blocks');
+    const blocks = Array.isArray(sent) ? sent.slice(0, left).map(readBlock) : [];
+    left -= blocks.length;
+    return { ...readPluginWords(plugin), blocks };
+  });
 }
 
 /** The body's `offPlugins`: those the learner can turn on, with what each is for. */
@@ -96,7 +87,7 @@ export function readOffPlugins(body: JsonValue | undefined): PluginWords[] {
 export function topMethodsOf(plugins: readonly PluginSpec[]): string[] {
   return plugins
     .flatMap(({ blocks }) => blocks)
-    .filter(({ shape, code }) => shape === 'start' && code !== '')
+    .filter(({ shape }) => shape === 'start')
     .map(({ code }) => code.slice(0, code.indexOf('(')));
 }
 

@@ -19,7 +19,7 @@ export type BlockFacts = {
   mouths: NamedPart[];
   help: string;
   searchWords: string;
-  // How the block it goes inside is written, like `playNote`; empty when it goes anywhere.
+  // How the blocks it goes inside are written, like `playNote, defineMode`; empty when it goes anywhere.
   inside: string;
   // How it is written, like `playNote(value='1/4', {do})`; empty for a block no program can use.
   code: string;

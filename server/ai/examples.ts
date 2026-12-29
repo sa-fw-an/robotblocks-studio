@@ -33,7 +33,7 @@ export function loadExamples(): Example[] {
 }
 
 function writeExample(specs: BlockSpecs, { title, tree }: Example) {
-  const outline = renderProject(specs, tree);
+  const outline = renderProject(specs, tree, MOST_EXAMPLE_CHARACTERS);
   const text =
     outline.length > MOST_EXAMPLE_CHARACTERS
       ? `${outline.slice(0, MOST_EXAMPLE_CHARACTERS)}\n...`

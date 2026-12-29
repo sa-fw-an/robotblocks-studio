@@ -2,6 +2,8 @@ import { expect, test } from 'vitest';
 import { readPlugins, specsFor } from '../../ai/block-specs.ts';
 import { writeBlockList, writeMatches } from '../../ai/block-list.ts';
 import { loadExamples } from '../../ai/examples.ts';
+import { songCheck, songExample } from '../../ai/craft-rules.ts';
+import { HONEST } from '../../ai/debug-rules.ts';
 import { makeBuildTool } from '../../ai/build-tool.ts';
 import { makeDebugTool } from '../../ai/debug-tool.ts';
 import { readProject } from '../../ai/project-reader.ts';
@@ -76,16 +78,52 @@ test('a tool with no block is found by what it is for', () => {
   expect(writeMatches([], [groove], 'can my song swing?')).toBe('// Open Groove: Make it swing');
 });
 
-test('no block and no word of the app is ever lost, however many there are', () => {
-  const blocks = [...Array(900).keys()].map((index) => ({
-    ...ECHO,
-    label: `echo ${String(index)}`,
-  }));
-  const label = 'long '.repeat(30).trim();
-  const plugins = readPlugins(bodyWith([{ ...ECHO_LAB, blocks: [...blocks, { ...ECHO, label }] }]));
+test('a label sent once and written for each block of a project stays short, and so does the project', () => {
+  const long = 'long '.repeat(12_000);
+  const block = { ...ECHO, label: long, slots: [{ name: 'times', label: long }] };
+  const slots = Object.fromEntries([...Array(50).keys()].map((slot) => [`s${String(slot)}`, 1]));
+  const blocks = Object.fromEntries(
+    [...Array(5_000).keys()].map((index) => [
+      `b${String(index)}`,
+      { name: ECHO.name, next: `b${String(index + 1)}`, slots: { times: 1, ...slots } },
+    ]),
+  );
+  const plugins = readPlugins(bodyWith([{ ...ECHO_LAB, blocks: [block] }]));
+  const tree = readProject(projectWith(['b0'], blocks)) ?? [];
 
-  expect(plugins[0]?.blocks).toHaveLength(901);
-  expect(plugins[0]?.blocks.at(-1)?.label).toBe(label);
+  const outline = renderProject(specsFor(plugins, tree), tree);
+
+  expect(outline).toContain('long long');
+  expect(outline.length).toBeLessThan(210_000);
+});
+
+test('far more blocks and tools than any app has are not all read', () => {
+  const zeros = Array<number>(200_000).fill(0);
+  const many = [
+    { name: 'a', blocks: zeros },
+    { name: 'b', blocks: zeros },
+  ];
+
+  const count = readPlugins(bodyWith(many)).reduce((sum, { blocks }) => sum + blocks.length, 0);
+
+  expect(count).toBe(2_000);
+});
+
+test('the rules, the last word on honesty and a whole song reach both modes', () => {
+  for (const tool of [makeDebugTool(examples), makeBuildTool(examples)]) {
+    const system = tool.toRequest(bodyWith([]))?.system;
+    for (const part of [HONEST, songExample(() => true), songCheck(() => true)]) {
+      expect(system).toContain(part);
+    }
+  }
+});
+
+test('a block that only opens a tool is listed as no part of a program', () => {
+  const opener = { ...ECHO, shape: 'start', trigger: 'tool', code: '' };
+
+  const list = writeBlockList(readPlugins(bodyWith([{ ...ECHO_LAB, blocks: [opener] }])));
+
+  expect(list).toContain('Echoes palette, opened with a click, never in a program:');
 });
 
 test('a block says what it goes inside, and an event block that it is a stack of its own', () => {
@@ -93,7 +131,7 @@ test('a block says what it goes inside, and an event block that it is a stack of
   const event = { ...ECHO, shape: 'start', trigger: 'event' };
   const list = writeBlockList(readPlugins(bodyWith([{ ...ECHO_LAB, blocks: [synth, event] }])));
 
-  expect(list).toContain(`${ECHO_LINE} Goes inside timbre.`);
+  expect(list).toContain(`${ECHO_LINE} Goes inside: timbre.`);
   expect(list).toContain(`Echoes palette, each the only block of its own stack:\n${ECHO_LINE}`);
 });
 
