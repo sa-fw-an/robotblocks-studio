@@ -35,7 +35,7 @@ test('drums.names tells the kind of each drum, and of no other sound', async () 
   expect(names.kindOf('drums.white-noise')).toBeUndefined();
 });
 
-test('each General MIDI key, and each head at a staff place, reads back as one sound', async () => {
+test('each General MIDI key, and each head at a staff place, reads back as one sound, and no place is left out', async () => {
   const written = (await findNames()).listWritten();
   const keys = written.flatMap(({ midi }) => midi?.reads ?? []);
   const places = written.flatMap(({ place }) => (place?.reads === undefined ? [] : [place]));
@@ -43,8 +43,11 @@ test('each General MIDI key, and each head at a staff place, reads back as one s
   const anyHeads = places
     .filter(({ reads }) => reads === 'any-head')
     .map(({ step, octave }) => `${step}${String(octave)}`);
+  const allPlaces = written.flatMap(({ place }) =>
+    place === undefined ? [] : [`${place.step}${String(place.octave)}`],
+  );
 
   expect(keys).toEqual([...new Set(keys)]);
   expect(heads).toEqual([...new Set(heads)]);
-  expect(anyHeads).toEqual([...new Set(anyHeads)]);
+  expect(anyHeads.sort()).toEqual([...new Set(allPlaces)].sort());
 });

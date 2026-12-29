@@ -113,7 +113,7 @@ test('the drum staff reads the pedal hi-hat below it, and the low and high toms'
   expect(song.drumOnStaff('E', 5, 'triangle', false)).toBe('cow-bell');
 });
 
-test('a drum with no head reads as the first sound at its place', () => {
+test('a drum with no head reads as the main sound at its place', () => {
   expect(song.drumOnStaff('C', 5, '', false)).toBe('snare');
   expect(song.drumOnStaff('E', 5, '', false)).toBe('cow-bell');
 });

@@ -62,11 +62,7 @@ Each sound is added to the `sound` service in `start`, by full name, like `drums
 ## On sheet music
 
 Each drum kit sound has its place on a five-line staff in `kit.ts`, by the standard drum key (the
-Percussive Arts Society's, as Gould's "Behind Bars" gives it): pedal hi-hat × on D4 (below the
-staff), kick, heavy kick and bass drum F4 (bottom space), floor tom A4, low tom B4, snare and its
-hard, soft and roll kinds C5, clap × on C5, tom and mid tom D5, high tom E5, cowbell and high
-cowbell a triangle on E5, ride bell a diamond on F5, hi-hat and its closed and open kinds × on G5,
-crash × on A5, splash a diamond on B5. The other sounds go on the percussion line.
+Percussive Arts Society's, as Gould's "Behind Bars" gives it). The other sounds go on the percussion line.
 
 ## Add a sound to the kit
 
