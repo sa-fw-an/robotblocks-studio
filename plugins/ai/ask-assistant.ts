@@ -2,7 +2,7 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { CodeService } from '../code/services';
 import { askAi, badAnswer } from './ask-ai';
-import { newestMessages } from './chat-history';
+import { cutText, newestMessages } from './chat-history';
 import type { ChatCap, ChatReply } from './chat-history';
 import { failureText } from './debug-question';
 import { findLastFailure } from './run-failures';
@@ -107,7 +107,7 @@ const MOST_PROBLEM_CHARACTERS = 1_000;
 export function fixRequest(problem: string): AssistantMessage {
   return {
     role: 'learner',
-    text: `The app can't use that code: ${problem.slice(0, MOST_PROBLEM_CHARACTERS)} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`,
+    text: `The app can't use that code: ${cutText(problem, MOST_PROBLEM_CHARACTERS)} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`,
   };
 }
 

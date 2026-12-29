@@ -47,9 +47,9 @@ test('a tune too long for the server is left out of the chat too', async () => {
   });
 });
 
-test('a problem that quotes a very long word is cut, so the server takes the ask for a fix', () => {
-  const { text } = fixRequest('z'.repeat(3_000));
+test('a problem that quotes a very long word is cut, never in the middle of an emoji, so the server takes the ask for a fix', () => {
+  const { text } = fixRequest(`z${'🎵'.repeat(1_500)}`);
 
   expect(text.length).toBeLessThanOrEqual(2_000);
-  expect(text).toContain('Write the whole program again');
+  expect(text).toContain('🎵 Write the whole program again');
 });

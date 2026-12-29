@@ -1,5 +1,6 @@
 import { assetIdOf, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectSlotValue } from '@rbs/plugin-api';
+import { cutText } from './chat-history';
 
 // A big project is cut here, so a question to the model stays small. The server takes up to 20000.
 const MOST_CHARACTERS = 16_000;
@@ -43,5 +44,5 @@ function chainLines(project: Project, first: BlockId | undefined, depth: number)
  * under the mouth's name, and a blank line between stacks. A big project is cut short. */
 export function programOutline(project: Project): string {
   const stacks = project.stacks.map((stack) => chainLines(project, stack.top, 0).join('\n'));
-  return stacks.join('\n\n').slice(0, MOST_CHARACTERS);
+  return cutText(stacks.join('\n\n'), MOST_CHARACTERS);
 }
