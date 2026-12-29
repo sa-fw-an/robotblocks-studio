@@ -2,6 +2,7 @@ import { pluginOfName } from '@rbs/plugin-api';
 import type {
   ActionsApi,
   AppAction,
+  OffPlugin,
   PieceButtonState,
   PieceSpace,
   PluginApi,
@@ -135,6 +136,16 @@ function listActions(props: AppWindowProps): Action[] {
   return [...listOwnActions(props), ...fromPlugins.filter(isShown)];
 }
 
+function listOffPlugins({ pluginSwitches, hiddenPlugins, findText }: AppWindowProps): OffPlugin[] {
+  return pluginSwitches.list
+    .filter(({ info, isOn }) => !isOn && !hiddenPlugins.has(info.name))
+    .map(({ info }) => ({
+      name: info.name,
+      title: findText(info.title),
+      description: findText(info.description),
+    }));
+}
+
 /** What the window's buttons, menus and tools do, for a plugin's `api.actions`. */
 export function makeAppActions(props: AppWindowProps): ActionsApi {
   return {
@@ -144,6 +155,7 @@ export function makeAppActions(props: AppWindowProps): ActionsApi {
       return action === undefined ? false : action.act();
     },
     rename: (title) => props.projectStorage.renameProject(props.project.read().id, title),
+    listOffPlugins: () => listOffPlugins(props),
     turnOnPlugins: props.pluginSwitches.turnOn,
     playFrom: async (block, { isLooping = false } = {}) => {
       const answer = await props.run.playFrom(block, isLooping);

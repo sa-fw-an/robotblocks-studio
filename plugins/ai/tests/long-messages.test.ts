@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { makeBaseStandIns } from '@rbs/kernel';
 import { afterEach, expect, test, vi } from 'vitest';
 import { chatBody } from '../ask-assistant';
@@ -13,7 +14,7 @@ afterEach(() => {
 test('a program too long for the server is left out of the chat, so the next message still goes', async () => {
   const base = makeBaseStandIns();
   base.program = { ...base.program, read: () => MELODY };
-  base.actions = { ...base.actions, list: () => [] };
+  base.actions = { ...base.actions, list: () => [], listOffPlugins: () => [] };
   const kernel = await startAi({ base });
 
   const body = chatBody(kernel.apiFor('ai'), [

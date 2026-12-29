@@ -98,3 +98,24 @@ test('a plugin plays from a block, and hears that one is never reached or takes 
   expect(await actions.playFrom('quick')).toBe(true);
   expect(await actions.playFrom('quick', { isLooping: true })).toBe(false);
 });
+
+test('a plugin hears which plugins are off with their words, but not one that needs a server', async () => {
+  const switchFor = (name: string, isOn: boolean) => ({
+    info: {
+      name,
+      version: 1,
+      api: 1,
+      title: 'sea.title',
+      description: 'sea.depth.help',
+      needs: [],
+    },
+    isOn,
+    isInPreset: false,
+  });
+  const switches = [switchFor('sea', false), switchFor('kite', true), switchFor('cloud', false)];
+  const shown = await showWindow({ switches, hiddenPlugins: new Set(['cloud']) });
+
+  expect(shown.actions().listOffPlugins()).toEqual([
+    { name: 'sea', title: 'Sea', description: 'How deep the sea is.' },
+  ]);
+});

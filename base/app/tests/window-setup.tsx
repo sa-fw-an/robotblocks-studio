@@ -28,6 +28,7 @@ import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fake
 
 type WindowOptions = {
   hiddenPlugins?: ReadonlySet<string>;
+  switches?: Parameters<typeof AppWindow>[0]['pluginSwitches']['list'];
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   isHomeAtStart?: boolean;
@@ -187,6 +188,10 @@ function editorStandIns(shownBlocks: string[]) {
 }
 
 // Everything the window is handed.
+function switchesOf({ switches = [] }: WindowOptions) {
+  return { list: switches, turnOn: () => undefined, turnOff: () => undefined };
+}
+
 function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownBlocks: string[] }) {
   const { kernel, fakeEngine } = parts;
   return {
@@ -211,7 +216,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     projectStorage: parts.projectStorage,
     examples: options.examples ?? [],
     pluginsPage: (links: SettingsLinks) => <PluginsPageStandIn {...links} />,
-    pluginSwitches: { list: [], turnOn: () => undefined, turnOff: () => undefined },
+    pluginSwitches: switchesOf(options),
     hiddenPlugins: options.hiddenPlugins ?? new Set<string>(),
     toolStore: parts.toolStore,
     blocksPicture: () => '<svg>blocks</svg>',
