@@ -12,7 +12,7 @@ const PROVIDER: AiProvider = {
   tokensField: 'max_tokens',
   reasoningEffort: undefined,
 };
-const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true };
+const NO_LIMIT: AiLimit = { checkLimit: () => undefined, takeCall: () => true, secondsPerAsk: 360 };
 const CALL = {
   url: new URL('http://localhost/ai/tool'),
   callerAddress: '::1',
@@ -68,14 +68,14 @@ function slowProviders() {
 }
 
 // Three models that stay silent, then the slow one. Made new for each test, since a silent model rests for a while.
-async function askSlowModels(tool: AiTool) {
+async function askSlowModels(tool: AiTool, limit = NO_LIMIT) {
   const others = ['second', 'third', 'slow'].map((model) => ({ ...PROVIDER, model }));
   const config: AiConfig = [{ ...PROVIDER }, ...others];
   const start = Date.now();
   let took: number | undefined;
   const reply = makeAiRoute(
     config,
-    NO_LIMIT,
+    limit,
     tool,
   )(CALL).then((given) => {
     took = Date.now() - start;
@@ -103,4 +103,15 @@ test('words from the first ask are shown when the time is up during the second',
   const { reply } = await askSlowModels(tool);
 
   expect(reply).toEqual({ status: 200, body: { answer: 'From the slow one' } });
+});
+
+test('with 100 seconds for an ask, as behind a proxy that ends a request at 125, more than one model still gets its turn', async () => {
+  const fetchFake = slowProviders();
+
+  const { reply, took } = await askSlowModels(NEVER_HAPPY, { ...NO_LIMIT, secondsPerAsk: 100 });
+
+  expect(took).toBe(100_000);
+  expect(reply).toEqual({ status: 502, body: { error: 'provider-down' } });
+  // Two for 45 seconds each, and a third for the 10 left.
+  expect(fetchFake).toHaveBeenCalledTimes(3);
 });

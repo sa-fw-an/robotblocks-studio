@@ -3,8 +3,13 @@ import { readCount } from '../config.ts';
 import type { Environment } from '../config.ts';
 import { makeRateLimit } from '../rate-limit.ts';
 
-/** How much the AI tools may be asked: by one caller in a minute and in a day; and how many calls to the providers everyone's asks may take in a day. */
-export type AiLimits = { perMinute: number; perCallerDaily: number; dailyTotal: number };
+/** How much the AI tools may be asked: by one caller in a minute and in a day; how many calls to the providers everyone's asks may take in a day; and how long one ask may take. */
+export type AiLimits = {
+  perMinute: number;
+  perCallerDaily: number;
+  dailyTotal: number;
+  secondsPerAsk: number;
+};
 
 /** Why a caller may not ask now, as a word safe to send to the app. */
 type LimitProblem = 'too-many' | 'too-many-today' | 'all-used-today';
@@ -16,26 +21,38 @@ type CheckLimit = (callerAddress: string) => LimitProblem | undefined;
 type TakeCall = () => boolean;
 
 /** What keeps the AI tools within their limits. */
-export type AiLimit = { checkLimit: CheckLimit; takeCall: TakeCall };
+export type AiLimit = { checkLimit: CheckLimit; takeCall: TakeCall; secondsPerAsk: number };
 
 /** Who an ask is for: `hungUp` aborts when they stop waiting, `timeUp` when the app soon will, and `takeCall` counts each call made for them. */
 export type Asker = { hungUp: AbortSignal; timeUp: AbortSignal; takeCall: TakeCall };
 
 // One ask in all, every model and second try included. The app gives up after 370 seconds
 // (`plugins/ai/ask-ai.ts`), so the server's own answer still gets there: change both together.
-const MOST_ASK_MS = 360_000;
+const MOST_SECONDS_PER_ASK = 360;
 
 /** The asker of one call to a route. Its time starts now. */
-export function makeAsker(hungUp: AbortSignal, { takeCall }: AiLimit): Asker {
-  return { hungUp, timeUp: AbortSignal.timeout(MOST_ASK_MS), takeCall };
+export function makeAsker(hungUp: AbortSignal, { takeCall, secondsPerAsk }: AiLimit): Asker {
+  return { hungUp, timeUp: AbortSignal.timeout(secondsPerAsk * 1_000), takeCall };
 }
 
 // Enough for a learner who asks again and again, too few to run up a big bill. A script can claim
 // to be any page, so these counts are what stop one from using up the day for every learner.
-const DEFAULT_LIMITS: AiLimits = { perMinute: 10, perCallerDaily: 100, dailyTotal: 500 };
+const DEFAULT_LIMITS: AiLimits = {
+  perMinute: 10,
+  perCallerDaily: 100,
+  dailyTotal: 500,
+  secondsPerAsk: MOST_SECONDS_PER_ASK,
+};
 const MINUTE_MS = 60_000;
 
-/** The limits from AI_PER_MINUTE, AI_PER_CALLER_DAILY and AI_DAILY_TOTAL, with a default for each left out. */
+function readSecondsPerAsk(text: string | undefined): number {
+  const seconds = readCount(text, 'AI_SECONDS_PER_ASK', DEFAULT_LIMITS.secondsPerAsk);
+  if (seconds <= MOST_SECONDS_PER_ASK) return seconds;
+  const most = String(MOST_SECONDS_PER_ASK);
+  throw new Error(`AI_SECONDS_PER_ASK must be ${most} or less: the app stops waiting after that`);
+}
+
+/** The limits from AI_PER_MINUTE, AI_PER_CALLER_DAILY, AI_DAILY_TOTAL and AI_SECONDS_PER_ASK, with a default for each left out. */
 export function readAiLimits(environment: Environment): AiLimits {
   return {
     perMinute: readCount(environment.AI_PER_MINUTE, 'AI_PER_MINUTE', DEFAULT_LIMITS.perMinute),
@@ -45,6 +62,7 @@ export function readAiLimits(environment: Environment): AiLimits {
       DEFAULT_LIMITS.perCallerDaily,
     ),
     dailyTotal: readCount(environment.AI_DAILY_TOTAL, 'AI_DAILY_TOTAL', DEFAULT_LIMITS.dailyTotal),
+    secondsPerAsk: readSecondsPerAsk(environment.AI_SECONDS_PER_ASK),
   };
 }
 
@@ -80,5 +98,5 @@ export function makeAiLimit(limits: AiLimits, now: () => number): AiLimit {
     today.calls += 1;
     return true;
   };
-  return { checkLimit, takeCall };
+  return { checkLimit, takeCall, secondsPerAsk: limits.secondsPerAsk };
 }

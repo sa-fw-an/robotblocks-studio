@@ -42,6 +42,7 @@ function ask(body: JsonValue, isAllowed = true) {
   const limit = {
     checkLimit: () => (isAllowed ? undefined : ('too-many' as const)),
     takeCall: () => true,
+    secondsPerAsk: 360,
   };
   const route = makeReflectRoute(CONFIG, limit, TEST_SPECS);
   const hungUp = new AbortController().signal;

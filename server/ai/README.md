@@ -27,8 +27,10 @@ Which model to choose, thinking models, and **backup** models for when the first
   provider's own words never reach the app; the server writes only the problem and the HTTP status.
 - **Stop:** when the app closes the connection, like when the learner presses Stop, `askModel` ends its
   call at once and asks nothing more, and the server writes `stopped`. The ask still counts.
-- **Time:** one ask takes at most 360 seconds, every model and second try included (`ai-limits.ts`): then the
-  app gets the first words if the tool can show them, else `provider-down`. The app waits 370: change both together.
+- **Time:** one ask takes at most 360 seconds, or fewer with `AI_SECONDS_PER_ASK`, every model and second try
+  included (`ai-limits.ts`): then the app gets the first words if the tool can show them, else `provider-down`.
+  The app waits 370: change both together. A proxy in front may end a request sooner, as Cloudflare does after
+  125 seconds with no answer: set fewer seconds than that, like 100, or the learner never gets the server's own words.
 - `safe-rules.ts`: the rules every tool gives the model first. The learner may be a tutor, or a student of any age.
 - `ai-route.ts`: one tool's route. It checks the limits first (`ai-limits.ts`), shared by every
   tool, so a caller over them costs nothing: each caller may ask 10 times a minute and 100 times a

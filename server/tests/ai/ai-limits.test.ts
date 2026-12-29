@@ -10,19 +10,29 @@ function clock(start: number) {
 }
 
 test('the limits have defaults, and each one can be set', () => {
-  expect(readAiLimits({})).toEqual({ perMinute: 10, perCallerDaily: 100, dailyTotal: 500 });
-  expect(readAiLimits({ AI_PER_MINUTE: '3', AI_DAILY_TOTAL: '50' })).toEqual({
+  expect(readAiLimits({})).toEqual({
+    perMinute: 10,
+    perCallerDaily: 100,
+    dailyTotal: 500,
+    secondsPerAsk: 360,
+  });
+  expect(
+    readAiLimits({ AI_PER_MINUTE: '3', AI_DAILY_TOTAL: '50', AI_SECONDS_PER_ASK: '100' }),
+  ).toEqual({
     perMinute: 3,
     perCallerDaily: 100,
     dailyTotal: 50,
+    secondsPerAsk: 100,
   });
   expect(() => readAiLimits({ AI_PER_CALLER_DAILY: 'lots' })).toThrow('AI_PER_CALLER_DAILY');
+  // The app would stop waiting first.
+  expect(() => readAiLimits({ AI_SECONDS_PER_ASK: '361' })).toThrow('360 or less');
 });
 
 test('a caller over the minute waits for the minute to pass', () => {
   const time = clock(0);
   const { checkLimit: check } = makeAiLimit(
-    { perMinute: 2, perCallerDaily: 100, dailyTotal: 500 },
+    { perMinute: 2, perCallerDaily: 100, dailyTotal: 500, secondsPerAsk: 360 },
     time.now,
   );
 
@@ -38,7 +48,7 @@ test('a caller over the minute waits for the minute to pass', () => {
 test('a caller over the day waits for tomorrow, and others may still ask', () => {
   const time = clock(0);
   const { checkLimit: check } = makeAiLimit(
-    { perMinute: 10, perCallerDaily: 2, dailyTotal: 500 },
+    { perMinute: 10, perCallerDaily: 2, dailyTotal: 500, secondsPerAsk: 360 },
     time.now,
   );
 
@@ -54,7 +64,7 @@ test('a caller over the day waits for tomorrow, and others may still ask', () =>
 
 test("once everyone's calls for the day are used, no one may ask until tomorrow", () => {
   const time = clock(0);
-  const limits = { perMinute: 10, perCallerDaily: 100, dailyTotal: 2 };
+  const limits = { perMinute: 10, perCallerDaily: 100, dailyTotal: 2, secondsPerAsk: 360 };
   const { checkLimit, takeCall } = makeAiLimit(limits, time.now);
 
   expect(checkLimit('1.1.1.1')).toBeUndefined();
@@ -68,7 +78,7 @@ test("once everyone's calls for the day are used, no one may ask until tomorrow"
 
 test('a caller over both limits hears about the day, which lasts longer', () => {
   const { checkLimit: check } = makeAiLimit(
-    { perMinute: 1, perCallerDaily: 1, dailyTotal: 500 },
+    { perMinute: 1, perCallerDaily: 1, dailyTotal: 500, secondsPerAsk: 360 },
     () => 0,
   );
 
