@@ -49,7 +49,7 @@
   "start-thread": {
     "label": "iniciar tortuga",
     "slots": { "name": "nombre" },
-    "help": "Inicia el bloque de inicio de la tortuga con este nombre.",
+    "help": "Ejecuta otra vez el bloque de inicio de la tortuga con este nombre, cuando ya ha terminado. Reproducir inicia todos los bloques de inicio la primera vez.",
     "searchWords": "ejecutar, empezar"
   },
   "stop-thread": {

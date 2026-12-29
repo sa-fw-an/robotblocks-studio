@@ -616,7 +616,7 @@
     "slots": {
       "value": "value"
     },
-    "help": "Collects the notes inside, then fits them all into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets.",
+    "help": "Fits the note blocks inside it into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets, 3 in the time of 2. It goes around whole note blocks, never inside one.",
     "searchWords": "triplet, three"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "times"
     },
-    "help": "Plays each note inside this many times in a row.",
+    "help": "Plays each note inside this many times in a row: with 2, do sol plays do do sol sol. A repeat plays do sol do sol.",
     "searchWords": "repeat, copy, again"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "staff"
     },
-    "help": "Shows a music staff behind the drawing, with its clef, the key signature of the current key, and the note name and height of each line and space. C4 is at y 0, and each step up is 12.5. It is only the lines: it does not write the notes you play.",
+    "help": "Shows a music staff behind the drawing, with its clef, the key signature of the current key, and the note name and height of each line and space. C4 is at y 0, and each step up is 12.5. It is only the lines: to see your notes on a staff, open the Live score tool.",
     "options": {
       "treble": "treble",
       "grand": "grand staff",

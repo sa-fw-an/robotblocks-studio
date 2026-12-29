@@ -616,7 +616,7 @@
     "slots": {
       "value": "figura"
     },
-    "help": "Junta las notas de adentro y las mete todas en esta figura, cada una con su parte: tres notas de 1/8 en un 1/4 hacen tresillos.",
+    "help": "Mete los bloques nota de adentro en esta única figura, cada uno con su parte: tres notas de 1/8 en un 1/4 hacen tresillos, 3 en el tiempo de 2. Va alrededor de bloques nota enteros, nunca dentro de uno.",
     "searchWords": "tresillo, tres"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "veces"
     },
-    "help": "Toca cada nota de adentro tantas veces seguidas.",
+    "help": "Toca cada nota de adentro esta cantidad de veces seguidas: con 2, do sol suena do do sol sol. Un repetir toca do sol do sol.",
     "searchWords": "copiar, duplicar, otra vez"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "pentagrama"
     },
-    "help": "Muestra un pentagrama detrás del dibujo, con su clave, la armadura de la tonalidad actual y el nombre y la altura de cada línea y espacio. C4 está en y 0, y cada paso hacia arriba suma 12.5. Son solo las líneas: no escribe las notas que tocas.",
+    "help": "Muestra un pentagrama detrás del dibujo, con su clave, la armadura de la tonalidad actual y el nombre y la altura de cada línea y espacio. C4 está en y 0, y cada paso hacia arriba suma 12.5. Son solo las líneas: para ver tus notas en un pentagrama, abre la herramienta Partitura en vivo.",
     "options": {
       "treble": "sol",
       "grand": "gran pentagrama",
