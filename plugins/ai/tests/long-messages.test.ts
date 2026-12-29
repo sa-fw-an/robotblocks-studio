@@ -13,6 +13,7 @@ afterEach(() => {
 test('a program too long for the server is left out of the chat, so the next message still goes', async () => {
   const base = makeBaseStandIns();
   base.program = { ...base.program, read: () => MELODY };
+  base.actions = { ...base.actions, list: () => [] };
   const kernel = await startAi({ base });
 
   const body = chatBody(kernel.apiFor('ai'), [

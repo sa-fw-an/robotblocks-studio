@@ -1,5 +1,5 @@
 import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { AppAction, PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { CodeService } from '../code/services';
 import { askAi, badAnswer } from './ask-ai';
 import { newestMessages } from './chat-history';
@@ -46,7 +46,13 @@ function sentText(message: AssistantMessage): string {
   return `${message.text}\n\n(The program is too long to send again.)`;
 }
 
-/** What the server needs to work on the project: the code guide, the project as code and as its file, its last error, and the chat. */
+// The app's actions the AI may name. Ask is open already, so it never opens itself.
+export function usableActions(api: PluginApi): AppAction[] {
+  return api.actions.list().filter(({ name }) => !name.endsWith('.ai.ask'));
+}
+
+/** What the server needs to work on the project: every block and what the app can do, the project as code
+ * and as its file, its last error, and the chat. */
 export function chatBody(api: PluginApi, messages: readonly AssistantMessage[]): PlainObject {
   const code = api.services.get<CodeService>('code');
   const sent = newestMessages(messages, 'learner', CHAT_CAP).map((message) => ({
@@ -57,7 +63,16 @@ export function chatBody(api: PluginApi, messages: readonly AssistantMessage[]):
   const project = api.program.read();
   const written = code.write();
   const sentCode = written.length > MOST_CODE_CHARACTERS ? '' : written;
-  return { guide: code.guide(), code: sentCode, error, project, messages: sent };
+  return {
+    // The short list of the blocks: all that a server from before `plugins` reads.
+    guide: code.guide(),
+    plugins: code.listPlugins(),
+    appActions: usableActions(api),
+    code: sentCode,
+    error,
+    project,
+    messages: sent,
+  };
 }
 
 /** The AI's answer, or why there is none. */
