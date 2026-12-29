@@ -65,12 +65,12 @@ test('a chat that ends with the AI, has a message too long, or misses a field is
   expect(debugTool.toRequest({ ...BODY, project: 'not a project' })).toBeUndefined();
 });
 
-test('a long error and a long answer of the AI are cut, not refused: the learner can shorten neither', () => {
+test('a long error and a long answer of the AI are cut, never in the middle of an emoji: the learner can shorten neither', () => {
   const messages = [...CHAT, { role: 'ai', text: 'x'.repeat(12_001) }, ...CHAT];
 
-  const request = debugTool.toRequest({ ...BODY, error: 'e'.repeat(1_001), messages });
+  const request = debugTool.toRequest({ ...BODY, error: `${'e'.repeat(999)}🎵`, messages });
 
-  expect(request?.messages[0]?.text).toMatch(/: e{1000}\n/);
+  expect(request?.messages[0]?.text).toMatch(/: e{999}\n/);
   expect(request?.messages[3]?.text).toBe('x'.repeat(12_000));
 });
 

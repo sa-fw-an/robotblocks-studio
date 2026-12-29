@@ -67,10 +67,12 @@ function slowProviders() {
   return fetchFake;
 }
 
-// Three models that stay silent, then the slow one. Made new for each test, since a silent model rests for a while.
-async function askSlowModels(tool: AiTool, limit = NO_LIMIT) {
-  const others = ['second', 'third', 'slow'].map((model) => ({ ...PROVIDER, model }));
-  const config: AiConfig = [{ ...PROVIDER }, ...others];
+// Three models that stay silent, then the slow one.
+const SLOW_MODELS = ['second', 'third', 'slow'];
+
+// Asks the first model, with these to turn to. Made new for each test, since a silent model rests for a while.
+async function askModels(others: readonly string[], tool: AiTool, limit = NO_LIMIT) {
+  const config: AiConfig = [{ ...PROVIDER }, ...others.map((model) => ({ ...PROVIDER, model }))];
   const start = Date.now();
   let took: number | undefined;
   const reply = makeAiRoute(
@@ -88,7 +90,7 @@ async function askSlowModels(tool: AiTool, limit = NO_LIMIT) {
 test('the server answers before the app gives up, however slow its models are', async () => {
   const fetchFake = slowProviders();
 
-  const { reply, took } = await askSlowModels(NEVER_HAPPY);
+  const { reply, took } = await askModels(SLOW_MODELS, NEVER_HAPPY);
 
   expect(took).toBe(LONGEST_ANSWER_MS);
   expect(reply).toEqual({ status: 502, body: { error: 'provider-down' } });
@@ -100,18 +102,31 @@ test('words from the first ask are shown when the time is up during the second',
   slowProviders();
   const tool: AiTool = { ...NEVER_HAPPY, toReplyAnyway: replyWithAnswer };
 
-  const { reply } = await askSlowModels(tool);
+  const { reply, took } = await askModels(SLOW_MODELS, tool);
 
+  expect(took).toBe(LONGEST_ANSWER_MS);
   expect(reply).toEqual({ status: 200, body: { answer: 'From the slow one' } });
 });
 
 test('with 100 seconds for an ask, as behind a proxy that ends a request at 125, more than one model still gets its turn', async () => {
   const fetchFake = slowProviders();
 
-  const { reply, took } = await askSlowModels(NEVER_HAPPY, { ...NO_LIMIT, secondsPerAsk: 100 });
+  const { reply, took } = await askModels(SLOW_MODELS, NEVER_HAPPY, {
+    ...NO_LIMIT,
+    secondsPerAsk: 100,
+  });
 
   expect(took).toBe(100_000);
   expect(reply).toEqual({ status: 502, body: { error: 'provider-down' } });
   // Two for 45 seconds each, and a third for the 10 left.
   expect(fetchFake).toHaveBeenCalledTimes(3);
+});
+
+test('a wait for a busy provider ends when the time is up', async () => {
+  const busy = () => Response.json({}, { status: 429, headers: { 'retry-after': '40' } });
+  vi.stubGlobal('fetch', () => Promise.resolve(busy()));
+
+  const { took } = await askModels([], NEVER_HAPPY, { ...NO_LIMIT, secondsPerAsk: 20 });
+
+  expect(took).toBe(20_000);
 });

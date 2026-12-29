@@ -38,11 +38,11 @@ function providerSays(text: string) {
   return fetchFake;
 }
 
-function ask(body: JsonValue, isAllowed = true) {
+function ask(body: JsonValue, isAllowed = true, secondsPerAsk = 360) {
   const limit = {
     checkLimit: () => (isAllowed ? undefined : ('too-many' as const)),
     takeCall: () => true,
-    secondsPerAsk: 360,
+    secondsPerAsk,
   };
   const route = makeReflectRoute(CONFIG, limit, TEST_SPECS);
   const hungUp = new AbortController().signal;
@@ -133,6 +133,16 @@ test("a busy provider is the app's to say, and a caller over the limit is not as
   );
   expect(await ask(START)).toEqual({ status: 502, body: { error: 'provider-busy' } });
   expect(await ask(START, false)).toEqual({ status: 429, body: { error: 'too-many' } });
+});
+
+test('a silent model is given up on after the seconds set for one ask', async () => {
+  vi.stubGlobal('fetch', (_url: string, { signal }: RequestInit) => {
+    return new Promise((_resolve, reject) => {
+      signal?.addEventListener('abort', reject);
+    });
+  });
+
+  expect(await ask(START, true, 0.01)).toEqual({ status: 502, body: { error: 'provider-down' } });
 });
 
 test('a wrong body is refused: an unknown mentor, an unknown kind, or a talk out of turn', async () => {
