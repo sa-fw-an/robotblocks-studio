@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "טמפו",
-      "meter": "משקל",
+      "current-meter": "משקל",
       "key": "סולם",
       "instrument": "כלי נגינה",
       "volume": "עוצמה",
-      "wholeNotesPlayed": "תווים שלמים שנוגנו",
-      "beat": "פעימה",
-      "bar": "תיבה",
-      "lastPitch": "הצליל האחרון"
+      "whole-notes-played": "תווים שלמים שנוגנו",
+      "beat-count": "פעימה",
+      "bar-count": "תיבה",
+      "current-pitch": "הצליל האחרון"
     },
     "turtle": {
       "x": "x",

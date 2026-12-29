@@ -139,6 +139,19 @@ export default memory;
 
 List it in `main.ts` (`memory,`) and read it in a block with `ctx.memory(memory).count`. Thread memory starts fresh for each thread. Use `shared` for values the whole run shares.
 
+### Show a value in the Status tool
+
+The Status tool shows a column for each value block a user puts in it. A column reads the status field with the block's own name, so give that field in `memory.ts`. For a block `wiggle.count`:
+
+```ts
+const memory: PluginMemory<WiggleThreadMemory> = {
+  thread: { count: 0 },
+  statusFields: (thread) => ({ count: thread.count }),
+};
+```
+
+The column's title is the field's name, unless the Status tool has words for it under `fields` in `plugins/status/text/`.
+
 ## 8. Words
 
 Every block needs a label, a name for each slot, and a help line in `text/en.json`, `es.json` and `ar.json`:

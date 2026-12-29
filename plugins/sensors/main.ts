@@ -49,7 +49,7 @@ export default definePlugin({
     askBlock,
     answerBlock,
   ],
-  palettes: [{ name: 'sensors', color: 'sensors', icon: 'cursor' }],
+  palettes: [{ name: 'sensors', color: 'sensors', icon: 'cursor', area: 'sensors' }],
   colors,
   memory,
   // Outside triggers keep a run listening until Stop.

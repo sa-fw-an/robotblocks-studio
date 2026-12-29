@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "Temp",
-      "meter": "Metr",
+      "current-meter": "Metr",
       "key": "Tonallıq",
       "instrument": "Musiqi aləti",
       "volume": "Səsin guruluğu",
-      "wholeNotesPlayed": "Çalınmış bütöv notalar",
-      "beat": "Zərb",
-      "bar": "Xanə",
-      "lastPitch": "Son səs"
+      "whole-notes-played": "Çalınmış bütöv notalar",
+      "beat-count": "Zərb",
+      "bar-count": "Xanə",
+      "current-pitch": "Son səs"
     },
     "turtle": {
       "x": "x",

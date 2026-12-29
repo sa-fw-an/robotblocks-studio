@@ -17,14 +17,14 @@
   "fields": {
     "music": {
       "tempo": "ٹیمپو",
-      "meter": "میٹر",
+      "current-meter": "میٹر",
       "key": "کلید",
       "instrument": "آلہ",
       "volume": "حجم",
-      "wholeNotesPlayed": "بجائے گئے پورے نوٹ",
-      "beat": "بیٹ",
-      "bar": "پیمائش",
-      "lastPitch": "آخری پچ"
+      "whole-notes-played": "بجائے گئے پورے نوٹ",
+      "beat-count": "بیٹ",
+      "bar-count": "پیمائش",
+      "current-pitch": "آخری پچ"
     },
     "turtle": {
       "x": "x",

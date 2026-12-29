@@ -41,7 +41,7 @@ function renderOf(messages: SentMessage[], ending: Partial<HeadlessRender> = {})
 
 // A stand-in for music: one block in the Ornament palette, and a project that starts in 6/8.
 const MUSIC: PluginContents = {
-  palettes: [{ name: 'ornament', color: 'ornament' }],
+  palettes: [{ name: 'ornament', color: 'ornament', area: 'tone' }],
   blocks: [{ name: 'staccato', palette: 'ornament', shape: 'command', run: () => undefined }],
   start: (api) => {
     const meter = { beatsPerBar: 6, beatValue: { top: 1, bottom: 8 } };
@@ -210,4 +210,10 @@ test('the rubric chart lists all eleven areas for screen readers', async () => {
 
   const table = screen.getByRole('table', { name: 'How many kinds of block from each area' });
   expect(within(table).getAllByRole('row')).toHaveLength(11);
+});
+
+test('a block counts for the area its palette names', async () => {
+  await showStatistics(fakeOf(projectOf({ s1: { name: 'music.staccato' } }), renderOf([])));
+
+  expect(screen.getByRole('row', { name: 'Tone 1' })).not.toBeNull();
 });
