@@ -154,16 +154,24 @@ test('hertz and drum blocks in its mouth add keys that play their sound', async 
   expect(record.hits[0]?.instrument).toBe('drums.snare');
 });
 
-test('with the drums plugin off, drum keys are left out, and a mouth of only drums shows the piano keys', async () => {
+test('with the drums plugin off, drum keys are left out, and a mouth of only drums shows the piano keys, until it is on', async () => {
   const drum: FoundBlock = {
     id: 'd1',
     block: { name: 'drums.play-drum', slots: { drum: 'snare' } },
   };
   const kept = { notes: [], keys: [{ kind: 'drum', drum: 'kick' }], bpm: 90 };
 
-  await showKeyboard([drum], 90, F_MAJOR_KEY, kept, []);
+  const drums: string[] = [];
+  await showKeyboard([drum], 90, F_MAJOR_KEY, kept, drums);
 
   expect(pianoKeyNames()).toHaveLength(24);
   expect(screen.queryByRole('button', { name: 'snare' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'kick' })).toBeNull();
+
+  // Switched on while the tool is open: the keys of the mouth and the added ones come together.
+  drums.push('drums.snare', 'drums.kick');
+  fireEvent.click(screen.getByRole('button', { name: 'Octave up' }));
+
+  expect(screen.getByRole('button', { name: 'snare' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'kick' })).toBeTruthy();
 });

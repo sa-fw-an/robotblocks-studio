@@ -20,6 +20,7 @@ import { useMidi } from './use-midi';
 type Setup = { keys: ToolKey[]; instrument: string | undefined; tempo: number | undefined };
 
 // Drums are an optional need: with the plugin off there is no drum to hear or write, so its keys are left out.
+// Asked at each draw, as the plugin can be switched while the tool is open.
 function withoutMissingDrums(api: PluginApi, keys: readonly ToolKey[]): ToolKey[] {
   const hasDrums = listDrums(api).length > 0;
   return keys.filter((key) => hasDrums || key.kind !== 'drum');
@@ -32,7 +33,7 @@ function useSetup(api: PluginApi, toolWindow: ToolProps['toolWindow']): Setup {
     const pitches = api.services.get<MusicPitchesService>('music.pitches');
     const found = tools.listSetup(api.program.read(), toolWindow.openedFrom);
     return {
-      keys: withoutMissingDrums(api, readKeys(found, pitches)),
+      keys: readKeys(found, pitches),
       instrument: readInstrument(found),
       tempo: readTempo(found),
     };
@@ -85,7 +86,9 @@ export function useKeyboardTool(api: PluginApi, toolWindow: ToolProps['toolWindo
   const [isAddingKey, setIsAddingKey] = useState(false);
   const notes = useKeyboardNotes(api, toolWindow, sound);
   const { recorder, replace } = notes;
-  const pianoKeys = withAddedPianoKeys(showPianoKeys(setup.keys, octave), notes.addedKeys);
+  const setupKeys = withoutMissingDrums(api, setup.keys);
+  const addedKeys = withoutMissingDrums(api, notes.addedKeys);
+  const pianoKeys = withAddedPianoKeys(showPianoKeys(setupKeys, octave), addedKeys);
   const written = sound.picked ?? setup.instrument;
   const recording: Recording = { notes: notes.notes, bpm, instrument: written };
   return {
@@ -98,7 +101,7 @@ export function useKeyboardTool(api: PluginApi, toolWindow: ToolProps['toolWindo
     },
     heldKeys: recorder.heldKeys,
     hands: { ...recorder, tapKey: makeTapKey(recorder, bpm) },
-    extraKeys: listExtraKeys(setup.keys, withoutMissingDrums(api, notes.addedKeys)),
+    extraKeys: listExtraKeys(setupKeys, addedKeys),
     playback: usePlayback(api, recording),
     metronome: useMetronome(api, bpm),
     midi: useMidi(recorder),
