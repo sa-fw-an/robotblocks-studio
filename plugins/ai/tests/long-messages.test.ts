@@ -1,6 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import { afterEach, expect, test, vi } from 'vitest';
-import { chatBody } from '../ask-assistant';
+import { chatBody, fixRequest } from '../ask-assistant';
 import { askTune } from '../ask-tune';
 import { sentBody, serverAnswers } from './fake-server';
 import { startAi } from './stand-ins';
@@ -45,4 +45,11 @@ test('a tune too long for the server is left out of the chat too', async () => {
   expect(sentBody(fetchFake)).toMatchObject({
     messages: [{}, { text: 'Here it is.\n\n(The tune is too long to send again.)' }, {}],
   });
+});
+
+test('a problem that quotes a very long word is cut, so the server takes the ask for a fix', () => {
+  const { text } = fixRequest('z'.repeat(3_000));
+
+  expect(text.length).toBeLessThanOrEqual(2_000);
+  expect(text).toContain('Write the whole program again');
 });
