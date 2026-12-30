@@ -103,6 +103,15 @@ test('each running thread is a row, with its run time and the fields plugins lis
   expect(cells).toEqual(['2.3', '–', 'sol 4', '3']);
 });
 
+test('a thread with no name is called by its number, and shows the settings it follows', async () => {
+  const fields = { 'music.tempo': null, 'music.key': null, 'music.current-pitch': null };
+  await showStatus({ now: [{ ...DRUMMER, id: 2, name: '', fields }] }, undefined, 'letters');
+
+  const row = screen.getByRole('rowheader', { name: 'turtle 2' }).closest('tr');
+  const cells = [...(row?.querySelectorAll('td') ?? [])].map((cell) => cell.textContent);
+  expect(cells).toEqual(['2.3', '90', 'C major', '–']);
+});
+
 test('the table follows the run a few times a second', async () => {
   vi.useFakeTimers();
   const threads = { now: [DRUMMER] };

@@ -6,7 +6,7 @@ import type { ToolsService } from '../tools/services';
 import { HarmonyRow } from './harmony-row';
 import { pickColumns } from './status-columns';
 import type { StatusColumn } from './status-columns';
-import { listFields, valueText } from './status-values';
+import { fieldValue, listFields, startingFields, valueText } from './status-values';
 import { useThreadList } from './use-thread-list';
 import './status.css';
 
@@ -38,12 +38,14 @@ function ThreadRow({
   columns: StatusColumn[];
 }) {
   const yesNo = { yes: api.text.find('yes'), no: api.text.find('no') };
+  const starting = startingFields(api);
+  const name = thread.name || api.text.find('turtleNumber').replace('{number}', String(thread.id));
   return (
     <tr>
-      <th scope="row">{thread.name}</th>
+      <th scope="row">{name}</th>
       <td>{thread.time.toFixed(TIME_DECIMALS)}</td>
       {columns.map(({ field }, index) => {
-        const value = thread.fields[field];
+        const value = fieldValue(api, thread, field, starting);
         return <td key={index}>{value === undefined ? '' : valueText(value, yesNo)}</td>;
       })}
     </tr>

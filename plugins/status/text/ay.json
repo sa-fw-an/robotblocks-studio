@@ -11,6 +11,7 @@
   "nothingRunning": "Janiw kunas sarnaqkiti. Waqachiy ch'iqt'am sapa tortugan chaninakap akan uñjañataki.",
   "caption": "Programa sarnaqkasin sapa tortugan chaninakapa",
   "thread": "Tortuga",
+  "turtleNumber": "tortuga {number}",
   "time": "Pacha (s)",
   "yes": "jisa",
   "no": "janiwa",

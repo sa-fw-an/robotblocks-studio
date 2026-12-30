@@ -11,6 +11,7 @@
   "nothingRunning": "Heç nə işləmir. Hər tısbağanın dəyərlərini burada görmək üçün Səsləndir düyməsini bas.",
   "caption": "Proqram işləyərkən hər tısbağanın dəyərləri",
   "thread": "Tısbağa",
+  "turtleNumber": "tısbağa {number}",
   "time": "Vaxt (san)",
   "yes": "bəli",
   "no": "xeyr",
