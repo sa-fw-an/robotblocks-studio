@@ -25,6 +25,15 @@ test('two notes are named by their letters: F to B is an augmented fourth, B to 
   expect(namesOf([59, 65], { 59: 'B', 65: 'F' })).toEqual(['diminished5']);
 });
 
+test('an augmented or diminished interval keeps its name: C to C♯, C to A♯ and D♭ to F♯', () => {
+  expect(namesOf([48, 49], { 48: 'C', 49: 'C#' })).toEqual(['augmented1']);
+  expect(namesOf([49, 51], { 49: 'C#', 51: 'Eb' })).toEqual(['diminished3']);
+  expect(namesOf([49, 54], { 49: 'Db', 54: 'F#' })).toEqual(['augmented3']);
+  expect(namesOf([49, 56], { 49: 'C#', 56: 'Ab' })).toEqual(['diminished6']);
+  expect(namesOf([48, 58], { 48: 'C', 58: 'A#' })).toEqual(['augmented6']);
+  expect(namesOf([49, 60], { 49: 'C#', 60: 'C' })).toEqual(['diminished8']);
+});
+
 test('letters that make no usual interval give the name of the size', () => {
   expect(namesOf([49, 53], { 49: 'C#', 53: 'F' })).toEqual(['diminished4']);
   expect(namesOf([49, 55], { 49: 'C#', 55: 'G#' })).toEqual(['diminished5']);

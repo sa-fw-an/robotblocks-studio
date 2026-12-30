@@ -31,17 +31,19 @@ export function findMeterBlocks(api: PluginApi, madeIds: PlainValue | undefined)
   return end === -1 ? chain : chain.slice(0, end);
 }
 
-/** The meter the tool starts with: the first `set-meter` inside the tool block, else the program's own meter blocks, else 4/4. Its strong beats are those of the `on-strong-beat` blocks, else the meter's own. */
+/** The meter the tool starts with: the first `set-meter` inside the tool block, else the program's own meter blocks, else `meterWithout`. Its strong beats are those of the `on-strong-beat` blocks, else the meter's own. */
 export function readSetupMeter(
   api: PluginApi,
   toolBlock: BlockId | undefined,
   programBlocks: readonly FoundBlock[],
+  meterWithout: ToolMeter,
 ): ToolMeter {
   const tools = api.services.get<ToolsService>('tools');
   const inToolBlock = tools.listSetup(api.program.read(), toolBlock);
   const isSetMeter = (found: FoundBlock) => found.block.name === SET_METER;
   const setup = inToolBlock.some(isSetMeter) ? inToolBlock : [...programBlocks, ...inToolBlock];
-  const meter = readSetMeter(setup.find(isSetMeter)?.block.slots);
+  const setMeter = setup.find(isSetMeter);
+  const meter = setMeter === undefined ? meterWithout : readSetMeter(setMeter.block.slots);
   const strongBeats = readStrongBeats(setup, meter.beats);
   return strongBeats.length === 0 ? meter : { ...meter, strongBeats };
 }

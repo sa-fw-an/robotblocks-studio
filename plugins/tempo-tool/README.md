@@ -11,7 +11,7 @@ The Tempo tool: metronomes to hear, change and tap a tempo, then keep it as `set
 Each `music.set-tempo` or `music.master-tempo` block inside `tempo` gives one metronome, at the
 tempo typed in its `bpm` slot, counting beats of its `beat-value`. Without one the
 tool starts from the program's own tempo block when there is just one, else with a single metronome
-at 90 quarter notes a minute.
+at the project's tempo, from music's `music.tempo` service.
 
 ## The tool
 
@@ -25,7 +25,7 @@ at 90 quarter notes a minute.
 - **Tap**: tap twice or more; the tempo is a minute over the average gap between the last 5
   taps. A gap of more than 2 s starts again.
 - **Make blocks** writes one `music.set-tempo` per metronome, with the beat value its block had
-  (1/4 for the one at 90), in one edit step: one undo takes it back. When the program already has the
+  (1/4 for one no block gave), in one edit step: one undo takes it back. When the program already has the
   blocks the tool made, or just one tempo block, the button is **Update blocks** and types the tempo
   in them instead (`tempo-blocks.ts`).
 - **Live link to the program** keeps the tool and those blocks at the same tempo: each change is
@@ -40,7 +40,7 @@ at 90 quarter notes a minute.
 ## Needs
 
 - `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
-- `music`: the blocks it reads and writes.
+- `music`: the blocks it reads and writes, and the project's tempo.
 - `sound`: plays the clicks.
 
 ## Services it gives

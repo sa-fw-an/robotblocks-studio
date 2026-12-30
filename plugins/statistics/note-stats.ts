@@ -83,10 +83,12 @@ function addNote(stats: NoteStats, data: ReceivedNotePlayed): void {
   if (oddPart === QUINTUPLET_PART) stats.quintupletCount += 1;
 }
 
-/** Adds up every `music.notePlayed` message of a run: notes, lowest and highest pitch, names, rests, tuplets and drum hits. */
+/** Adds up every heard `music.notePlayed` message of a run: notes, lowest and highest pitch, names, rests, tuplets and drum hits. */
 export function readNoteStats(messages: readonly SentMessage[], startingMeter: Meter): NoteStats {
-  const stats = { ...emptyNoteStats(), dupletCount: countDuplets(messages, startingMeter) };
-  for (const message of messages) {
+  // Nobody hears a note of a muted or soloed-out stack.
+  const heard = messages.filter(({ data }) => !isPlainObject(data) || data.isSilent !== true);
+  const stats = { ...emptyNoteStats(), dupletCount: countDuplets(heard, startingMeter) };
+  for (const message of heard) {
     if (message.name === 'music.notePlayed' && isPlainObject(message.data)) {
       addNote(stats, message.data);
     }
