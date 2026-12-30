@@ -45,16 +45,19 @@ test('what was kept reads back the same', () => {
   if (lesson === undefined) throw new Error('No lessons');
   const journal = addNotePage(EMPTY_JOURNAL, 'Ideas', 'More drums');
   const progress = completeLesson(NO_PROGRESS, lesson, [], LESSONS).progress;
+  const drafts = { newNoteTitle: 'Half a na' };
 
-  expect(readKept(JSON.parse(JSON.stringify({ progress, journal })))).toEqual({
+  expect(readKept(JSON.parse(JSON.stringify({ progress, journal, drafts })))).toEqual({
     progress,
     journal,
+    drafts,
   });
 });
 
 test('broken kept data reads as a fresh start', () => {
-  expect(readKept({ progress: 'oops', journal: [1, 2] })).toEqual({
+  expect(readKept({ progress: 'oops', journal: [1, 2], drafts: { a: 1 } })).toEqual({
     progress: NO_PROGRESS,
     journal: EMPTY_JOURNAL,
+    drafts: {},
   });
 });

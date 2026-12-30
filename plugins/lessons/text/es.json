@@ -17,7 +17,8 @@
     "done": "Hecha",
     "islandBadges": "Insignias de las islas",
     "badgeCount": "{count} de {total} insignias",
-    "continue": "Continuar la aventura"
+    "continue": "Continuar la aventura",
+    "start": "Empezar la aventura"
   },
   "lesson": {
     "check": "Revisar mi trabajo",
@@ -34,11 +35,11 @@
     "loaded": "Los bloques de la lección están en tu área de trabajo.",
     "turnOn": "Encender",
     "needsPlugins": "Esta lección necesita que actives estos complementos: {plugins}.",
-    "askReplace": "Al abrir esta lección, sus bloques ocupan el lugar de los bloques de tu área de trabajo. Puedes deshacerlo. ¿Seguimos?",
+    "askReplace": "Al abrir esta lección, ocupa el lugar de este proyecto. Antes se guarda tu proyecto, como punto de guardado o en Borrados hace poco. ¿Seguimos?",
     "replace": "Abrir la lección",
     "cancel": "Cancelar",
-    "stepLabel": "Abrir una lección",
-    "more": "Más acciones"
+    "more": "Más acciones",
+    "openFailed": "No se pudo abrir la lección. Puede que tu navegador no tenga espacio."
   },
   "result": {
     "doneTitle": "Lección completada",
@@ -96,7 +97,11 @@
     "edit": "Editar",
     "added": "Añadido a tu libro.",
     "updated": "Tu Libro de Exploración recuerda la versión nueva.",
-    "removed": "Quitado de tu libro."
+    "removed": "Quitado de tu libro.",
+    "deleteNoteTitle": "¿Borrar esta nota?",
+    "deleteNoteQuestion": "«{title}» y todo lo que escribiste en ella desaparece para siempre.",
+    "deleteEntryTitle": "¿Borrar esta entrada?",
+    "deleteEntryQuestion": "Lo que escribiste aquí desaparece para siempre."
   },
   "story": {
     "title": "Las Islas de la Melodía Perdida",

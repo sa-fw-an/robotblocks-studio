@@ -5,6 +5,7 @@ import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import type { FindText } from '../find-text';
 import { fillWords } from '../window/language-files';
+import { DAYS_KEPT } from './deleted-projects';
 import type { PickedFile } from './pick-file';
 import type { ProjectStorage } from './project-storage';
 
@@ -12,7 +13,12 @@ import type { ProjectStorage } from './project-storage';
 export type OpenChoice = 'replace' | 'merge';
 
 /** A "Replace or merge?" question waiting for the user. Undefined is Cancel. */
-export type OpenQuestion = { title: string; answer: (choice: OpenChoice | undefined) => void };
+export type OpenQuestion = {
+  title: string;
+  // A plugin keeps a copy of the open project before Replace, so it doesn't go to Recently deleted.
+  isKeptByPlugin: boolean;
+  answer: (choice: OpenChoice | undefined) => void;
+};
 
 /** Asks "Replace or merge?" and waits. An open project with no blocks, or only its untouched
     first blocks, has nothing to keep, so it is replaced at once. */
@@ -24,6 +30,7 @@ export function useOpenChoice(storage: ProjectStorage) {
     return new Promise((resolve) => {
       setQuestion({
         title,
+        isKeptByPlugin: storage.hasReplaceKeeper(),
         answer: (choice) => {
           setQuestion(undefined);
           resolve(choice);
@@ -100,6 +107,7 @@ type OpenChoiceQuestionProps = { question: OpenQuestion; findText: FindText };
 /** Replace, Merge or Cancel, for the project about to open. Replace is the main answer. */
 export function OpenChoiceQuestion({ question, findText }: OpenChoiceQuestionProps): ReactNode {
   const title = question.title === '' ? findText('window.untitled') : question.title;
+  const copyWords = question.isKeptByPlugin ? 'copyKept' : 'copyInRecentlyDeleted';
   return (
     <DialogBox
       role="alertdialog"
@@ -124,6 +132,7 @@ export function OpenChoiceQuestion({ question, findText }: OpenChoiceQuestionPro
       }}
     >
       <p>{fillWords(findText('storage.openChoice.words'), { title })}</p>
+      <p>{fillWords(findText(`storage.openChoice.${copyWords}`), { days: DAYS_KEPT })}</p>
     </DialogBox>
   );
 }

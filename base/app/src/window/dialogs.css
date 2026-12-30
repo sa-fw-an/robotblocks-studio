@@ -172,6 +172,21 @@
   white-space: nowrap;
 }
 
+/* On a phone each key can go to a new line, so what the keys do keeps most of the width. */
+@media (max-width: 599px) {
+  .rbs-shortcuts {
+    table-layout: fixed;
+  }
+
+  .rbs-shortcuts th:first-child {
+    width: 40%;
+  }
+
+  .rbs-key-combo {
+    flex-wrap: wrap;
+  }
+}
+
 /* A warning that stays until it no longer applies, like the project being open in another tab. */
 .rbs-notice {
   margin: 0;

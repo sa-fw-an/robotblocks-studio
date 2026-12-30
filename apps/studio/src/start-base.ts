@@ -85,7 +85,7 @@ type Runner = Pick<BaseParts['tools'], 'play' | 'stop' | 'step' | 'resume'> & {
 };
 
 /** The parts of browser storage that plugins reach through `api.files`. */
-type StorageParts = Pick<BaseParts['files'], 'saveFile' | 'readFile' | 'openAsNew'>;
+type StorageParts = Pick<BaseParts['files'], 'saveFile' | 'readFile' | 'openAsNew' | 'replaceOpen'>;
 type WindowParts = Pick<BaseParts['files'], 'openProject' | 'blocksPicture'> &
   Pick<BaseParts, 'actions'>;
 
@@ -232,6 +232,7 @@ function makeForwardingParts(late: LateParts, setup: BaseSetup): BaseParts {
       readFile: (bytes) => joined(late.storage).readFile(bytes),
       openProject: (file) => openOnceDrawn(late, file),
       openAsNew: (projectText) => joined(late.storage).openAsNew(projectText),
+      replaceOpen: (projectText) => joined(late.storage).replaceOpen(projectText),
       blocksPicture: (project) => joined(late.window).blocksPicture(project),
     },
     readSetting: (fullName, setting) =>

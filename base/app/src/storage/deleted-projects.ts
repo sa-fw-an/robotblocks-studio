@@ -1,7 +1,8 @@
 import { isFields } from '@rbs/program';
-import type { Database } from './database';
+import type { Database, Write } from './database';
 import type { Running } from './open-text';
-import { deleteProject, isSummary } from './project-store';
+import { newProjectId } from './project-files';
+import { deleteProject, isSummary, summaryOf, withField } from './project-store';
 import type { ProjectSummary } from './project-store';
 
 /** How long a deleted project can still be restored. */
@@ -41,6 +42,19 @@ export async function moveToDeleted(database: Database, id: string): Promise<voi
     { store: 'projectList', key: id, remove: true },
     { store: 'deletedProjects', key: id, value: deleted },
   ]);
+}
+
+/** The writes that put a copy of a project in Recently deleted, for when another project takes its place. The copy has
+ * an id of its own, so both can be stored. */
+export function deletedCopyWrites(projectText: string): Write[] {
+  const copyText = withField(projectText, 'id', newProjectId());
+  const project = summaryOf(copyText);
+  if (project === undefined) throw new Error('A project without an id cannot be stored');
+  const deleted: DeletedProject = { project, deletedAt: new Date().toISOString() };
+  return [
+    { store: 'projects', key: project.id, value: copyText },
+    { store: 'deletedProjects', key: project.id, value: deleted },
+  ];
 }
 
 async function restoreProject(database: Database, id: string): Promise<void> {

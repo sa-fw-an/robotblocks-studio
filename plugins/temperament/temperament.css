@@ -105,6 +105,12 @@
   padding: 0 0.5rem;
 }
 
+@media (pointer: coarse) {
+  .rbs-tool-body .temperament-table th button {
+    min-width: var(--rbs-touch);
+  }
+}
+
 .temperament-table tr[data-picked] {
   background: var(--rbs-surface-selected);
 }

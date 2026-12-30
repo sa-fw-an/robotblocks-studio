@@ -27,6 +27,21 @@ test("a project card shows a picture of the project's blocks", async ({ page }) 
   await expect(card.locator('img')).toBeVisible();
 });
 
+test('a card far below the view gets its picture on scrolling to it, and keeps its size', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 400, height: 300 });
+  await openHomeWithExample(page);
+  const card = home(page).getByRole('button', { name: new RegExp(`^${EXAMPLE}`) });
+  await expect(card.locator('img')).toHaveCount(0);
+  const sizeBefore = await card.evaluate((element) => element.getBoundingClientRect().height);
+
+  await card.scrollIntoViewIfNeeded();
+
+  await expect(card.locator('img')).toBeVisible();
+  expect(await card.evaluate((element) => element.getBoundingClientRect().height)).toBe(sizeBefore);
+});
+
 test("a card's More menu opens by keyboard and Escape closes it, giving the focus back", async ({
   page,
 }) => {

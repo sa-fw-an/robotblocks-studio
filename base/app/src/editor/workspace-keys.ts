@@ -6,13 +6,6 @@ import type { BlockEditor } from './block-editor';
 import { cancelDrag } from './drag-control';
 import { pressStackArrowKey } from './stack-arrow-keys';
 import { pressViewKey } from './view-keys';
-import { toWorld } from './workspace-view';
-
-function viewMiddle(editor: BlockEditor): { x: number; y: number } {
-  const rect = editor.elements.workspace?.getBoundingClientRect();
-  const middle = { x: (rect?.width ?? 0) / 2, y: (rect?.height ?? 0) / 2 };
-  return toWorld(editor.workspace.getState().camera, middle);
-}
 
 /** Whether a drag, menu, bubble or picker is open. Escape closes it first; only then does Escape reach the app's Stop key. */
 export function hasSomethingOpen(editor: BlockEditor): boolean {
@@ -42,7 +35,7 @@ function pressCopyKey(editor: BlockEditor, event: KeyboardEvent): boolean {
   }
   if (letter !== 'v') return false;
   event.preventDefault();
-  void pasteClipboard(editor, viewMiddle(editor));
+  void pasteClipboard(editor);
   return true;
 }
 

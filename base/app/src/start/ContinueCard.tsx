@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { isBlankProject } from '../storage/blank-project';
+import type { AppStorage } from '../storage';
+import type { ProjectStorage } from '../storage/index';
 import { useProject } from '../window/use-project';
 import { sayWhenSaved } from './saved-when';
 
@@ -13,6 +15,9 @@ type ContinueCardProps = {
   // The project's blocks as an SVG, drawn by the editor in the theme's colours.
   blocksPicture: () => string;
   continueProject: () => void;
+  projectStorage: Pick<ProjectStorage, 'readSaveState'> & {
+    appStorage: Pick<AppStorage, 'onSaveState'>;
+  };
 };
 
 // The picture is drawn after the first paint: when the app opens on Home, the theme's colours are
@@ -37,8 +42,16 @@ function ProjectPicture({ hasBlocks, svg }: { hasBlocks: boolean; svg: () => str
 export function ContinueCard(props: ContinueCardProps): ReactNode {
   const { findText } = props;
   const project = useProject(props.project);
+  const saveState = useSyncExternalStore(
+    props.projectStorage.appStorage.onSaveState,
+    props.projectStorage.readSaveState,
+  );
   if (isBlankProject(project)) return null;
   const title = project.title === '' ? findText('window.untitled') : project.title;
+  const savedWords =
+    saveState === 'failed'
+      ? findText('window.saveState.failed')
+      : sayWhenSaved(project.modified, findText);
   const hasBlocks = Object.keys(project.blocks).length > 0;
   return (
     <button type="button" className="rbs-home-continue" onClick={props.continueProject}>
@@ -48,7 +61,7 @@ export function ContinueCard(props: ContinueCardProps): ReactNode {
       <span className="rbs-home-continue-words">
         <span className="rbs-home-label">{findText('window.start.lastProject')}</span>
         <span className="rbs-home-continue-title">{title}</span>
-        <span className="rbs-home-meta">{sayWhenSaved(project.modified, findText)}</span>
+        <span className="rbs-home-meta">{savedWords}</span>
         <span className="rbs-home-continue-button">{findText('window.start.continue')}</span>
       </span>
     </button>

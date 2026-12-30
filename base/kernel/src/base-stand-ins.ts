@@ -61,6 +61,7 @@ export function makeBaseStandIns(): BaseParts {
       readFile: notJoinedYet,
       openProject: notJoinedYet,
       openAsNew: notJoinedYet,
+      replaceOpen: notJoinedYet,
       blocksPicture: notJoinedYet,
     },
     assets: { store: notJoinedYet, read: notJoinedYet },

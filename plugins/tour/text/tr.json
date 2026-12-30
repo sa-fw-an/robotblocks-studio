@@ -27,6 +27,7 @@
     "run": {
       "play": "Çal",
       "stop": "Durdur",
+      "pause": "Duraklat",
       "step": "Adım",
       "slow": "Yavaş"
     },

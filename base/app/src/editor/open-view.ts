@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react';
 import type { ProjectUpdate } from '../project-source';
 import { clamp } from '../window/card-place';
-import { onScreen, overlaps, stackArea } from './area';
+import { areaAround, onScreen, overlaps, stackArea } from './area';
 import type { Area } from './area';
 import type { BlockEditor } from './block-editor';
-import { areaInWorkspace } from './block-in-view';
+import { findStageArea, stripsAround } from './block-in-view';
 import type { StackLayout } from './layout-types';
+import { limitZoom } from './workspace-view';
 import type { Camera } from './workspace-view';
+import type { Size } from './workspace-size';
 
 const MARGIN = 40;
 const ZOOM_STEP = 0.05;
@@ -39,13 +41,19 @@ function findViewBeside(layouts: readonly StackLayout[], fullSize: number, stage
   return undefined;
 }
 
-// Every stack below the stage window, as big as the workspace's width lets them be. Very wide projects run off
-// the side instead of getting too small; nothing covers them there.
-function findViewBelow(layouts: readonly StackLayout[], fullSize: number, stage: Area): Camera {
-  const left = Math.min(...layouts.map((stack) => stack.x));
-  const right = Math.max(...layouts.map((stack) => stack.x + stack.width));
-  const fitZoom = stage.right / (right - left + 2 * MARGIN);
-  return viewFrom(layouts, clamp(fitZoom, LEAST_ZOOM_BELOW, fullSize), stage.bottom);
+// The blocks below the stage, at their left edge, running off the side instead of getting too small.
+// A stage in a bottom corner leaves no room below it, so the blocks then start at the top.
+function findViewBelow(
+  layouts: readonly StackLayout[],
+  fullSize: number,
+  stage: Area,
+  workspace: Size,
+): Camera {
+  const all = areaAround(layouts.map(stackArea));
+  const widthZoom = workspace.width / (all.right - all.left + 2 * MARGIN);
+  const isStageLow = stage.top > workspace.height - stage.bottom;
+  const zoom = clamp(widthZoom, LEAST_ZOOM_BELOW, fullSize);
+  return viewFrom(layouts, zoom, isStageLow ? 0 : stage.bottom);
 }
 
 /** The view a project opens with: full size from its first stacks. When the stage would cover a stack, the
@@ -54,26 +62,61 @@ export function findOpenView(
   layouts: readonly StackLayout[],
   fullSize: number,
   stage: Area | undefined,
+  workspace: Size,
 ): Camera {
   if (layouts.length === 0) return { x: 0, y: 0, zoom: fullSize };
   if (stage === undefined) return viewFrom(layouts, fullSize, 0);
   const beside = findViewBeside(layouts, fullSize, stage);
   if (beside !== undefined && beside.zoom >= READABLE_ZOOM) return beside;
-  const below = findViewBelow(layouts, fullSize, stage);
+  const below = findViewBelow(layouts, fullSize, stage, workspace);
   return beside !== undefined && beside.zoom >= below.zoom ? beside : below;
 }
 
-// Only a stage window over the blocks counts: on a phone the stage has a tab of its own.
-function findStage(editor: BlockEditor): Area | undefined {
-  const stage = document.querySelector<HTMLElement>('#rbs-stage[data-covers-blocks]');
-  return stage === null ? undefined : areaInWorkspace(editor, stage);
+// The zoom at which the world area `all` just fits into one part of the workspace.
+function fitZoom(all: Area, part: Area): number {
+  return Math.min(
+    (part.right - part.left - 2 * MARGIN) / (all.right - all.left),
+    (part.bottom - part.top - 2 * MARGIN) / (all.bottom - all.top),
+  );
+}
+
+function fitInto(all: Area, part: Area, fullSize: number): Camera {
+  const zoom = limitZoom(Math.min(fullSize, fitZoom(all, part)));
+  return {
+    x: part.left + MARGIN - all.left * zoom,
+    y: part.top + MARGIN - all.top * zoom,
+    zoom,
+  };
+}
+
+/** The view that shows every stack: over the whole workspace or, when the stage would cover one, in the part
+ * around the stage where the blocks are biggest. */
+export function findWholeView(
+  layouts: readonly StackLayout[],
+  fullSize: number,
+  stage: Area | undefined,
+  workspace: Size,
+): Camera {
+  if (layouts.length === 0) return { x: 0, y: 0, zoom: fullSize };
+  const all = areaAround(layouts.map(stackArea));
+  const whole = { left: 0, top: 0, right: workspace.width, bottom: workspace.height };
+  const view = fitInto(all, whole, fullSize);
+  if (stage === undefined || !layouts.some((stack) => isUnderStage(stack, view, stage))) {
+    return view;
+  }
+  const [roomiest] = stripsAround(whole, stage).toSorted(
+    (first, second) => fitZoom(all, second) - fitZoom(all, first),
+  );
+  return roomiest === undefined ? view : fitInto(all, roomiest, fullSize);
 }
 
 function showFromStart(editor: BlockEditor): void {
+  const { width = 0, height = 0 } = editor.elements.workspace?.getBoundingClientRect() ?? {};
   const camera = findOpenView(
     editor.layoutsFor(editor.source.read()),
     editor.workspace.getState().blockScale,
-    findStage(editor),
+    findStageArea(editor),
+    { width, height },
   );
   editor.workspace.setState({ camera });
 }
@@ -101,7 +144,7 @@ export function useOpenView(editor: BlockEditor): void {
         hasShown.current = true;
       });
     }
-    if (!hasShown.current && findStage(editor) !== undefined) showSoon();
+    if (!hasShown.current && findStageArea(editor) !== undefined) showSoon();
     const stopListening = editor.source.subscribe((update) => {
       if (hasAllNewBlocks(editor, update)) showSoon();
     });

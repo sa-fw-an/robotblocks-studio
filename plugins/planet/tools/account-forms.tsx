@@ -7,7 +7,7 @@ import { SIGN_IN } from '../planet-request';
 import type { Answer } from '../planet-request';
 import { keepSession } from './account-tasks';
 import { FormStatus } from './form-status';
-import { PasswordBox } from './password-box';
+import { PasswordBox, checkNewPassword } from './password-box';
 import type { Dialog } from './planet-dialogs';
 import type { Planet } from './use-planet';
 import { callSignedIn, useSending } from './use-sending';
@@ -18,6 +18,8 @@ type AccountFormProps<Value> = FormProps & {
   kind: 'changePassword' | 'deleteAccount';
   // The text keys of the title, what it does, and its button.
   words: { title: string; note: string; confirm: string };
+  // The text key of what is still missing in the boxes, or null.
+  missing: string | null;
   call: (token: string) => Promise<Answer<Value>>;
   // What to do once the server took it, after the form closed.
   take: (value: Value) => void;
@@ -26,9 +28,9 @@ type AccountFormProps<Value> = FormProps & {
 
 // A form about the signed-in account. When the session ended meanwhile, it asks to sign in, then opens again.
 function AccountForm<Value>(props: AccountFormProps<Value>): ReactNode {
-  const { planet, ask, kind, words } = props;
+  const { planet, ask, kind, words, missing } = props;
   const { api, state } = planet;
-  const { problem, isSending, send } = useSending();
+  const { problem, isSending, send, setProblem } = useSending();
   const callOrSignIn = async () => {
     const answer = await callSignedIn(planet, props.call);
     if (!answer.isOk && answer.problem === SIGN_IN) {
@@ -47,11 +49,15 @@ function AccountForm<Value>(props: AccountFormProps<Value>): ReactNode {
   const cancel = () => {
     ask(null);
   };
+  const press = () => {
+    if (missing === null) void send(callOrSignIn, take);
+    else setProblem(missing);
+  };
   return (
     <DialogBox
       role="dialog"
       title={api.text.find(words.title)}
-      confirm={{ words: api.text.find(words.confirm), press: () => void send(callOrSignIn, take) }}
+      confirm={{ words: api.text.find(words.confirm), press }}
       cancel={{ words: api.text.find('trackDialog.cancel'), press: cancel }}
       isDestructive={kind === 'deleteAccount'}
     >
@@ -86,6 +92,7 @@ export function ChangePasswordDialog({ planet, ask }: FormProps): ReactNode {
         note: 'account.changePasswordNote',
         confirm: 'account.setPassword',
       }}
+      missing={password === '' ? 'problems.emptyBox' : checkNewPassword(newPassword)}
       call={(token) => changePassword(planet.server, { password, newPassword }, token)}
       take={(session) => {
         keepSession(planet.state, session);
@@ -123,6 +130,7 @@ export function DeleteAccountDialog({ planet, ask }: FormProps): ReactNode {
         note: 'account.deleteNote',
         confirm: 'account.delete',
       }}
+      missing={password === '' ? 'problems.emptyBox' : null}
       call={(token) => deleteAccount(planet.server, password, token)}
       take={() => {
         planet.state.remember(withoutAccount);

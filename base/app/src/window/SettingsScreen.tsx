@@ -117,10 +117,16 @@ function useSectionChoice(firstSection: string) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const sectionsRef = useRef<HTMLElement>(null);
   // A phone scrolls the search and the sections with the page, so a picked section goes back to the top.
-  function choose(name: string): void {
+  function choose(name: string, plugin?: string): void {
     setChosen(name);
     setSearch('');
     requestAnimationFrame(() => {
+      if (plugin !== undefined) {
+        bodyRef.current
+          ?.querySelector<HTMLElement>(`[data-plugin="${plugin}"] [role="switch"]`)
+          ?.focus();
+        return;
+      }
       bodyRef.current?.scrollTo({ top: 0 });
       // A button that opened it from the page, like a search result's section name, has gone, so focus goes to the section.
       sectionsRef.current

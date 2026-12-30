@@ -34,10 +34,8 @@
     "loaded": "Dərsin blokları iş sahəndədir.",
     "turnOn": "Aç",
     "needsPlugins": "Bu dərs üçün bu plaginlər açıq olmalıdır: {plugins}.",
-    "askReplace": "Bu dərsi açanda onun blokları iş sahəndəki blokların yerinə keçir. Bunu geri ala bilərsən. Davam edək?",
     "replace": "Dərsi aç",
     "cancel": "Ləğv et",
-    "stepLabel": "Dərs aç",
     "more": "Başqa əməliyyatlar"
   },
   "result": {

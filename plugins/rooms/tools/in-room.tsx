@@ -52,6 +52,7 @@ function RoomLink({ api, room }: { api: PluginApi; room: string }): ReactNode {
       {api.text.find('linkLabel')}
       <input
         readOnly
+        dir="ltr"
         value={linkToRoom(room)}
         onFocus={(event) => {
           event.target.select();

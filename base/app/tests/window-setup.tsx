@@ -43,6 +43,7 @@ type WindowOptions = {
   palettes?: ReactNode;
 };
 
+const TIDE_NAME = 'Tide';
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 
 // The parts that exist only later: the Program once it is made, and the window's way of opening save files.
@@ -127,6 +128,7 @@ async function startWindowParts(options: WindowOptions) {
     channelName: 'window-test',
     appVersion: '0.1.0',
     onOpenElsewhere: () => undefined,
+    onOpenOnlyHere: () => undefined,
     messages: kernel.messages,
     replaceKeepers: () => listReplaceKeepers(kernel.registry),
     firstBlocks: options.firstBlocks,
@@ -155,7 +157,11 @@ function PluginsPageStandIn({ sectionNames, openSection }: SettingsLinks) {
   return (
     <>
       <Words text="The plugins page" />
-      <section data-plugin-group="blocks" />
+      <section data-plugin-group="blocks">
+        <div data-plugin="tide">
+          <input type="checkbox" role="switch" aria-label={TIDE_NAME} />
+        </div>
+      </section>
       <section data-plugin-group="tools" />
       {sectionNames.map((name) => (
         <button

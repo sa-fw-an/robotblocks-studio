@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Registry } from '@rbs/kernel';
 import type { MenuItem } from '../menu';
@@ -9,6 +9,7 @@ import { listPieces } from './piece-order';
 import { PieceView } from './PieceView';
 import type { PieceParts } from './PieceView';
 import { ShortcutsDialog } from './ShortcutsDialog';
+import { useCloseOnBack } from './use-close-on-back';
 import { WindowDialog } from './WindowDialog';
 
 // The dialogs the Help menu opens.
@@ -108,6 +109,10 @@ export function HelpButton(props: HelpButtonProps): ReactNode {
   const { parts, registry } = props;
   const { findText } = parts;
   const [dialog, setDialog] = useState<HelpDialog>();
+  const closeDialog = useCallback(() => {
+    setDialog(undefined);
+  }, []);
+  useCloseOnBack(closeDialog);
   const pieces = listPieces(registry, 'help.menu');
   // The menu gives Help the focus before an item opens its dialog, so the dialog gives it back to Help as it closes.
   return (
@@ -117,13 +122,7 @@ export function HelpButton(props: HelpButtonProps): ReactNode {
         label={findText('window.help.open')}
         items={[...listPieceItems(pieces, parts), ...listItems(props, setDialog)]}
       />
-      <OpenDialog
-        {...props}
-        dialog={dialog}
-        close={() => {
-          setDialog(undefined);
-        }}
-      />
+      <OpenDialog {...props} dialog={dialog} close={closeDialog} />
       {pieces.map((placed) => (
         <PieceView key={placed.fullName} placed={placed} parts={parts} isInMenu />
       ))}

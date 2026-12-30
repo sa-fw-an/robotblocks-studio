@@ -9,6 +9,7 @@ import type { FindText } from '../find-text';
 import { Notifications } from '../notifications/Notifications';
 import type { NotificationStore } from '../notifications/notification-store';
 import type { ProjectSource } from '../project-source';
+import { startNewProject } from '../storage/index';
 import type { ProjectStorage } from '../storage/index';
 import { ExamplesList } from '../window/ExamplesList';
 import type { ExampleProject } from '../window/example-groups';
@@ -61,6 +62,11 @@ function ExamplesOverHome(props: HomeScreenProps): ReactNode {
   );
 }
 
+// Home closes on the new project, so its address is the new project's. It stays when there is no room for one.
+async function openNewProject({ projectStorage, close, ...parts }: HomeScreenProps): Promise<void> {
+  if (await startNewProject({ ...parts, storage: projectStorage })) close();
+}
+
 // New project and Examples, then the plugins' tiles.
 function Tiles(props: HomeScreenProps): ReactNode {
   const { findText, close } = props;
@@ -72,8 +78,7 @@ function Tiles(props: HomeScreenProps): ReactNode {
         about={findText('window.start.newProjectAbout')}
         isMain
         press={() => {
-          // Home closes on the new project, so its address is the new project's.
-          void props.projectStorage.newProject().then(close);
+          void openNewProject(props);
         }}
       />
       <HomeTile

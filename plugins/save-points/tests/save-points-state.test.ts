@@ -35,7 +35,10 @@ async function startSavePoints() {
   base.files.readFile = () => Promise.resolve({ project: open.project });
   base.notify = () => undefined;
   base.findText = (fullKey) =>
-    fullKey === 'save-points.beforeOpening' ? 'Before {title}' : fullKey;
+    ({
+      'save-points.beforeOpening': 'Before {title}',
+      'save-points.beforeRestoring': 'Before restoring {name}',
+    })[fullKey] ?? fullKey;
   const kernel = await startWithBase(
     [{ info, load: () => Promise.resolve(contents) }],
     [info.name],
@@ -139,9 +142,39 @@ test('restoring changes nothing when another project opens while the save point 
   const api = kernel.apiFor('save-points');
   api.program.apply = apply;
 
-  const restoring = restoreSavePoint(api, new Uint8Array([1]));
+  const restoring = restoreSavePoint(api, new Uint8Array([1]), () => Promise.resolve());
   open.project = projectWithId('p2');
 
   expect(await restoring).toBe('otherOpen');
+  expect(apply).not.toHaveBeenCalled();
+});
+
+// A save point called "verse", then a project with work in it.
+async function startWithNewerWork() {
+  const started = await startSavePoints();
+  await addSavePoint(started.state, 'verse');
+  const [savePoint] = started.state.shown.savePoints;
+  if (savePoint === undefined) throw new Error('No save point was made');
+  const stacks = [{ top: 'b1', x: 0, y: 0 }];
+  started.open.project = { ...projectWithId('p1'), stacks };
+  const apply = vi.fn();
+  started.kernel.apiFor('save-points').program.apply = apply;
+  return { ...started, savePoint, apply };
+}
+
+test('Restore keeps the work before it as a save point first', async () => {
+  const { state, savePoint } = await startWithNewerWork();
+
+  await restoreFrom(state, savePoint);
+
+  expect(await namesStoredFor('p1')).toEqual(['Before restoring verse', 'verse']);
+});
+
+test('a restore changes nothing when the work before it can not be kept', async () => {
+  const { kernel, state, savePoint, apply } = await startWithNewerWork();
+  kernel.apiFor('save-points').files.saveFile = () => Promise.reject(new Error('full'));
+
+  await expect(restoreFrom(state, savePoint)).rejects.toThrow('full');
+
   expect(apply).not.toHaveBeenCalled();
 });

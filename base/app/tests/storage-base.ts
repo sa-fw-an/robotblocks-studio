@@ -27,6 +27,7 @@ export async function startStorage(
     channelName: channelName ?? `test-${channelCount}`,
     appVersion: '0.1.0',
     onOpenElsewhere: (projectId) => openElsewhere.push(projectId),
+    onOpenOnlyHere: () => undefined,
     messages: kernel.messages,
     replaceKeepers: () => listReplaceKeepers(kernel.registry),
     firstBlocks,

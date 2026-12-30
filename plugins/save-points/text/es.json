@@ -24,11 +24,13 @@
   "made": "Punto de guardado creado.",
   "renamed": "Punto de guardado renombrado.",
   "deleted": "Punto de guardado borrado.",
-  "restored": "Punto de guardado restaurado. Deshacer trae de vuelta lo que tenías antes.",
+  "restored": "Punto de guardado restaurado. Lo que tenías antes también queda como punto de guardado.",
   "restoreStep": "Restaurar punto de guardado",
   "restoreFailed": "Este punto de guardado no se puede restaurar. Tu proyecto está como estaba.",
   "storageFailed": "No se pudieron escribir los puntos de guardado en este navegador. Puede que su almacenamiento esté lleno.",
   "toolLine": "Guarda y recupera versiones de tu proyecto",
   "beforeOpening": "Antes de abrir {title}",
-  "beforeOpeningUntitled": "Antes de abrir otro proyecto"
+  "beforeOpeningUntitled": "Antes de abrir otro proyecto",
+  "beforeRestoring": "Antes de restaurar {name}",
+  "beforeGoingBack": "Antes de volver atrás"
 }

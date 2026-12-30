@@ -1,6 +1,7 @@
-import { clearProjectChanges, pluginOfName } from '@rbs/plugin-api';
-import type { EditStep, PluginApi, Project } from '@rbs/plugin-api';
+import { pluginOfName } from '@rbs/plugin-api';
+import type { PluginApi, Project } from '@rbs/plugin-api';
 import type { Lesson } from './lesson';
+import { lessonKey } from './lesson';
 import type { Starter } from './starters/starter';
 
 /** The names of the plugins a lesson's blocks come from that are not on now. */
@@ -13,14 +14,17 @@ export function findMissingPlugins(api: PluginApi, starter: Starter): string[] {
   return [...missing];
 }
 
-/** One edit step that puts the lesson's blocks in place of every stack, so one undo brings the old ones back. */
-export function openLessonStep(project: Project, lesson: Lesson): EditStep {
-  const changes = clearProjectChanges(project);
-  const { blocks, stacks } = lesson.starter;
-  for (const [id, block] of Object.entries(blocks)) changes.push({ kind: 'addBlock', id, block });
-  stacks.forEach((stack, index) => {
-    changes.push({ kind: 'addStack', index, stack });
-  });
-  const focus = stacks.map((stack) => stack.top);
-  return { label: 'lessons.lesson.stepLabel', source: 'tool', changes, focus };
+/** Puts the lesson in place of the open project, the way Replace does, so the old project is kept first. */
+export async function openLesson(api: PluginApi, lesson: Lesson): Promise<void> {
+  const project: Project = {
+    ...api.program.read(),
+    title: api.text.find(lessonKey(lesson, 'title')),
+    modified: new Date().toISOString(),
+    plugins: [],
+    settings: {},
+    pluginData: {},
+    assets: [],
+    ...lesson.starter,
+  };
+  await api.files.replaceOpen(JSON.stringify(project));
 }

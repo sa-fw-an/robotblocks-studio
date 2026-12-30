@@ -34,7 +34,7 @@ test('a block loops until Stop, and the controls and the block say so', async ({
   await page.getByRole('button', { name: 'Stop' }).click();
 
   await expect(page.getByText('Looping', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Pause' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeDisabled();
 });
 
 test('Play from here plays the song from a block to its end', async ({ page }) => {
@@ -42,6 +42,6 @@ test('Play from here plays the song from a block to its end', async ({ page }) =
 
   await chooseFor(page, blockInStart(page, 3), 'Play from here');
 
-  await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Pause' })).toHaveCount(0, { timeout: 20_000 });
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Pause' })).toBeDisabled({ timeout: 20_000 });
 });

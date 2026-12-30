@@ -27,6 +27,7 @@
     "run": {
       "play": "Jouer",
       "stop": "Arrêter",
+      "pause": "Pause",
       "step": "Pas à pas",
       "slow": "Lent"
     },

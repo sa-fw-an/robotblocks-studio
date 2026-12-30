@@ -37,6 +37,7 @@ function showPluginsPage() {
         chosen={[]}
         usedByProject={[]}
         hiddenPlugins={new Set()}
+        beyondPreset={0}
         findText={findText}
         presets={[]}
         chosenPreset=""
@@ -68,9 +69,11 @@ test('Save as preset downloads it, named after the preset', () => {
   showPluginsPage();
   const downloads = catchDownloads();
   const dialog = openFromPluginsPage('Save as preset…');
+  const save = within(dialog).getByRole('button', { name: 'Save preset' });
+  expect(save).toHaveProperty('disabled', true);
 
   fireEvent.change(within(dialog).getByLabelText('Preset name'), { target: { value: 'Year 3' } });
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Save preset' }));
+  fireEvent.click(save);
 
   expect(downloads).toEqual(['Year 3.json']);
   expect(within(dialog).getByRole('status').textContent).toBe(
