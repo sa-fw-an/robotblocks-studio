@@ -196,7 +196,8 @@
 @media (pointer: coarse) {
   .planet-link,
   .rbs-dialog .planet-form .planet-link {
-    min-height: 2rem;
+    min-width: var(--rbs-touch);
+    min-height: var(--rbs-touch);
   }
 }
 

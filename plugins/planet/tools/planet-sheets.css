@@ -345,6 +345,7 @@
 }
 
 @media (pointer: coarse) {
+  .planet-menu button,
   .rbs-dialog .planet-form :is(.planet-tag-add, .planet-chips) button {
     min-height: var(--rbs-touch);
   }

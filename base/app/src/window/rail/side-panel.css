@@ -85,6 +85,10 @@
   .rbs-side-panel-header .rbs-side-panel-tabs button {
     min-height: var(--rbs-touch);
   }
+
+  .rbs-side-panel-header > .rbs-icon-button {
+    min-width: var(--rbs-touch);
+  }
 }
 
 .rbs-side-panel-title {
