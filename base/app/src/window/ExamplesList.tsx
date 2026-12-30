@@ -77,10 +77,13 @@ type ExamplesBarProps = {
   setSearch: (search: string) => void;
   group: GroupChoice;
   setGroup: (group: GroupChoice) => void;
+  // Why the last one picked didn't open, or nothing.
+  problem: string;
 };
 
-// The search box and the group choices, which stay on top while the cards scroll.
-function ExamplesBar({ findText, search, setSearch, group, setGroup }: ExamplesBarProps) {
+// The search box, the group choices and the last problem, which stay on top while the cards scroll.
+function ExamplesBar(props: ExamplesBarProps) {
+  const { findText, search, setSearch, group, setGroup, problem } = props;
   const bar = useRef<HTMLDivElement>(null);
   // Another group starts from its first card, however far down the last one was read.
   function showGroup(value: string): void {
@@ -103,6 +106,7 @@ function ExamplesBar({ findText, search, setSearch, group, setGroup }: ExamplesB
         chosen={group}
         onChoose={showGroup}
       />
+      {problem !== '' && <p>{problem}</p>}
     </div>
   );
 }
@@ -117,8 +121,7 @@ export function ExamplesList(props: ExamplesListProps): ReactNode {
   return (
     <>
       <p>{findText('window.examples.intro')}</p>
-      <p>{problem}</p>
-      <ExamplesBar {...{ findText, search, setSearch, group, setGroup }} />
+      <ExamplesBar {...{ findText, search, setSearch, group, setGroup, problem }} />
       {sections.length === 0 && (
         <EmptyState icon="examples" words={findText('window.examples.noMatches')} />
       )}
