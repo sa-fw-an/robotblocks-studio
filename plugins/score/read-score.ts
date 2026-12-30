@@ -1,7 +1,6 @@
 import type { HeadlessRender, Project } from '@rbs/plugin-api';
 import type { StartingMusic } from '../music/services';
 import { placeLateStarts } from './late-start';
-import { findLyrics } from './lyrics';
 import { startOf } from './music-settings';
 import { drumPart, pitchedPart } from './parts';
 import type { PartFrame } from './parts';
@@ -22,7 +21,7 @@ export function readScore(
   { writeDrum, roundedLine }: ScoreWords,
 ): Score {
   const { a4 } = music;
-  const threads = placeLateStarts(readPlayedThreads(render, findLyrics(project)));
+  const threads = placeLateStarts(readPlayedThreads(render, project));
   const playedThreads = threads.map((thread) => ({ thread, start: startOf(music, thread.notes) }));
   const [first] = threads;
   const parts = playedThreads.flatMap(({ thread, start }) => {

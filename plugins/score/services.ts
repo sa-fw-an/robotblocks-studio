@@ -176,6 +176,11 @@ export type ScoreService = {
   writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore;
   /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */
   pickupOf(project: Project, stack: string): Fraction | undefined;
+  /** Counts one thread's waits in seconds in this project, from the run time it started at. Give it each note the thread plays, in order: it gives the rest its waits have put before that note, in whole notes, as `read` writes it. */
+  countWaits(
+    project: Project,
+    startedAt: number,
+  ): (note: Pick<HeardNote, 'start' | 'value' | 'at' | 'seconds'>) => Fraction;
   /** Whether any note of the project has words, without playing it. */
   hasLyrics(project: Project): boolean;
   /** Reads the messages of one run, live or rendered, in the order they were sent, and gives each `music.notePlayed` as a sung note, by the same rule for words as `read`. A muted stack's notes keep their words, so people can sing them. `readProject` gives the project that is playing. */

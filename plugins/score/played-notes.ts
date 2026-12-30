@@ -1,11 +1,20 @@
-import { isList, isPlainObject, readFraction } from '@rbs/plugin-api';
-import type { Booking, Fraction, HeadlessRender, PlainValue, SentMessage } from '@rbs/plugin-api';
+import { addFractions, isList, isPlainObject, readFraction } from '@rbs/plugin-api';
+import type {
+  Booking,
+  Fraction,
+  HeadlessRender,
+  PlainValue,
+  Project,
+  SentMessage,
+} from '@rbs/plugin-api';
 import type { NotePlayed, ReceivedNotePlayed } from '../music/services';
 import type { SoundBookings } from '../sound/services';
 import type { HairpinKind, NoteSource } from './services';
+import { findLyrics } from './lyrics';
 import type { LyricsOf } from './lyrics';
 import { readChange } from './played-changes';
 import type { PlayedChange } from './played-changes';
+import { makeWaitCounter } from './waits';
 
 /** One pitch as music named it, like `sol 4` or `B♭ 3`, with the hertz it sounded at when known,
  * and whether a tie held it on from the note before instead of striking it again. */
@@ -208,12 +217,14 @@ export function notesWithLength(notes: readonly PlayedNote[]): PlayedNote[] {
   return kept;
 }
 
-/** Every thread that played at least one note, with its notes, from a headless render or the messages of a live run. `lyricsOf` finds the words sung on a note. */
+/** Every thread that played at least one note, with its notes, from a headless render or the messages of a live run of this project. */
 export function readPlayedThreads(
   render: Pick<HeadlessRender, 'bookings' | 'messages'>,
-  lyricsOf: LyricsOf,
+  project: Project,
 ): PlayedThread[] {
+  const lyricsOf = findLyrics(project);
   const threads = startedThreads(render.messages);
+  const waitCounters = threads.map((thread) => makeWaitCounter(project, thread.startedAt));
   const volumes = volumeByNote(render.bookings);
   // Each thread's changes wait for its next note, which is where sheet music writes them.
   const waiting = new Map<number, PlayedChange>();
@@ -223,11 +234,14 @@ export function readPlayedThreads(
       waiting.set(changed.thread, { ...waiting.get(changed.thread), ...changed.change });
     }
     const played = message.name === 'music.notePlayed' ? readNotePlayed(message.data) : undefined;
+    if (played === undefined) continue;
+    const written = readNote(played, volumes, lyricsOf);
+    const waited = waitCounters[played.thread - 1]?.(written);
     // A silent note is skipped, so a change waits for the next note that is heard.
-    if (played === undefined || played.isSilent) continue;
+    if (waited === undefined || played.isSilent) continue;
     const change = waiting.get(played.thread);
     waiting.delete(played.thread);
-    const note = readNote(played, volumes, lyricsOf);
+    const note = { ...written, start: addFractions(written.start, waited) };
     threads[played.thread - 1]?.notes.push(change === undefined ? note : { ...note, change });
   }
   return threads

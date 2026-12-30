@@ -36,6 +36,11 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   music from `music.settings` (the project's settings, else the preset's, else music's
   defaults), as Play starts.
   The score's tempo is the first part's.
+- A `wait` in seconds is a rest, though the music doesn't count it: in a project with a `wait` block, any
+  silence between two notes of a thread that the music doesn't count is written. Its length is
+  worked out at the speed of the note before it, and rests are kept to the nearest sixteenth note,
+  counted over all the waits so far (`waits.ts`). The Live score writes the same rests. A wait
+  after the last note, and one shorter than a thirty-second note, is not written.
 - A stack that starts after the first one, as on a broadcast, rests until its place in the first
   one's music, to the nearest sixteenth note (`late-start.ts`). It shares the first one's pickup.
   The Live score counts each turtle's bars from its own first note instead.

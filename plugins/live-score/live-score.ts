@@ -1,6 +1,6 @@
-import { compareFractions, makeFraction } from '@rbs/plugin-api';
+import { addFractions, compareFractions, makeFraction } from '@rbs/plugin-api';
 import type { BlockId, Fraction, SentMessage } from '@rbs/plugin-api';
-import type { HeardChange, ScoreMeter } from '../score/services';
+import type { HeardChange, ScoreMeter, ScoreService } from '../score/services';
 import { barAt, barLengthOf, changeMeter, FIRST_BAR_COUNT, startBars } from './bars';
 import type { BarCount } from './bars';
 import {
@@ -47,6 +47,8 @@ export type LiveThread = {
   loopEnds: LiveLoopEnd[];
   // The length of the short bar before bar 1, in whole notes, from its stack's `music.pickup`.
   pickup?: Fraction;
+  // The rest its waits in seconds put before a note, from the score service.
+  countWaits?: ReturnType<ScoreService['countWaits']>;
   bars: BarCount;
   // The meter last set, so setting the same one again starts no new bar.
   meter: ScoreMeter;
@@ -104,10 +106,23 @@ function threadOf(score: LiveScore, id: number): LiveThread {
   return thread;
 }
 
+// Moved later by the waits in seconds before it, which sheet music writes as rests.
+function placeNote(thread: LiveThread, note: NotePlayed): NotePlayed {
+  const waited = thread.countWaits?.({
+    start: note.wholeNotesPlayed,
+    value: note.noteValue,
+    at: note.start,
+    seconds: note.length,
+  });
+  if (waited === undefined) return note;
+  return { ...note, wholeNotesPlayed: addFractions(note.wholeNotesPlayed, waited) };
+}
+
 function hearNote(score: LiveScore, message: SentMessage): void {
-  const played = readNotePlayed(message.data);
-  if (played === undefined) return;
-  const thread = threadOf(score, played.thread);
+  const heard = readNotePlayed(message.data);
+  if (heard === undefined) return;
+  const thread = threadOf(score, heard.thread);
+  const played = placeNote(thread, heard);
   // A meter set before the first note is the one the thread starts in, not a change.
   if (thread.notes.length === 0) {
     thread.bars = startBars(thread.pickup, thread.nextBarLength ?? thread.bars.barLength);

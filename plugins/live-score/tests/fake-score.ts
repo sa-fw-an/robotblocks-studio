@@ -1,4 +1,4 @@
-import { fractionToNumber, readFraction } from '@rbs/plugin-api';
+import { fractionToNumber, makeFraction, readFraction } from '@rbs/plugin-api';
 import type { Fraction, Project } from '@rbs/plugin-api';
 import type {
   HeardNote,
@@ -135,4 +135,9 @@ export function pickupOf(project: Project, stack: string): Fraction | undefined 
   const length = top?.slots?.length;
   if (top?.name !== 'music.pickup' || typeof length !== 'string') return undefined;
   return readFraction(length);
+}
+
+/** The stand-in's `countWaits`: no thread waits. */
+export function countWaits(): () => Fraction {
+  return () => makeFraction(0, 1);
 }

@@ -4,6 +4,8 @@ import type { PlainValue } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { exportWith, startExportBase } from './export-base';
 import { heardNotes, importInto, startEmpty } from './import-base';
+import { block, noteOf, projectText, times } from './music-rhythm-project';
+import { openProject } from './test-base';
 import type { TestBase } from './test-base';
 
 // Projects a sheet music exporter writes and Import Music reads back: every note sounds the same, a
@@ -34,6 +36,28 @@ for (const { name, plugin, exporter, fileName } of FORMATS) {
       expect(await heardNotes(imported)).toEqual(await heardNotes(original));
     },
   );
+}
+
+const tune = times(6, noteOf('1/4', 'C'));
+// At 90 quarter notes a minute, a 1/2 note's wait.
+const wait = block('logic.wait', { seconds: 4 / 3 });
+
+// Stacks that wait in seconds, and still play together.
+const STACKS = [
+  { title: 'a wait first and in the middle', stacks: [tune, [wait, ...tune, wait, ...tune], tune] },
+];
+
+for (const { name, plugin, exporter, fileName } of FORMATS) {
+  test.each(STACKS)(`$title come back the same from ${name}`, async ({ stacks }) => {
+    const { base: original } = await startExportBase('silent.json', ['score', plugin]);
+    openProject(original, projectText(stacks));
+    const file = await exportWith(original, `${plugin}.${exporter}`);
+    const imported = await startEmpty();
+
+    importInto(imported, fileName, file.bytes);
+
+    expect(await heardNotes(imported)).toEqual(await heardNotes(original));
+  });
 }
 
 function pitchNames(base: TestBase): string[] {
