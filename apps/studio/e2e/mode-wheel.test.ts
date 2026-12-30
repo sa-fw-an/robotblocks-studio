@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { openApp, pickPreset } from './app-page';
 import { readsLeftToRight } from './letter-order';
-import { chooseLanguage } from './settings-page';
+import { chooseLanguage, turnOnPlugins } from './settings-page';
 import { waitForStoredSettings } from './stored-settings-page';
-import { openTool } from './tool-page';
+import { openTool, openToolsList } from './tool-page';
 
 test('a mode saved in the Mode wheel is still there after the page is loaded again', async ({
   page,
@@ -22,8 +23,12 @@ test('a mode saved in the Mode wheel is still there after the page is loaded aga
 });
 
 test("a step's name like do♯ keeps its sharp at its end in Arabic", async ({ page }) => {
-  await openTool(page, 'Mode wheel');
+  await openApp(page);
+  await pickPreset(page, 'Music');
+  await turnOnPlugins(page, ['Mode wheel']);
+  await openToolsList(page);
   await chooseLanguage(page, 'ar');
+  await page.getByRole('button', { name: /^عجلة الأنماط/ }).click();
 
   const step = page.getByRole('checkbox', { name: 'do♯' }).locator('text');
 

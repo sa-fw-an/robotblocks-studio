@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { readsLeftToRight } from './letter-order';
 import { workspace, workspaceBlocks } from './workspace-page';
-import { openTool } from './tool-page';
+import { openToolsList } from './tool-page';
 import { dropdown } from './dropdown-page';
 import { seriousFailures } from './axe-page';
 import { openTestProject } from './stage-page';
-import { acceptTurnOnPlugins, chooseLanguage } from './settings-page';
+import { acceptTurnOnPlugins, chooseLanguage, turnOnPlugins } from './settings-page';
 
 test('a Chord builder block opens its bars; placed chords are made into a stack of notes', async ({
   page,
@@ -34,8 +34,12 @@ test('a Chord builder block opens its bars; placed chords are made into a stack 
 });
 
 test('a chord like vii° keeps its sign at its end in Arabic', async ({ page }) => {
-  await openTool(page, 'Chord builder');
+  await openApp(page);
+  await pickPreset(page, 'Music');
+  await turnOnPlugins(page, ['Chord builder']);
+  await openToolsList(page);
   await chooseLanguage(page, 'ar');
+  await page.getByRole('button', { name: /^باني الكوردات/ }).click();
 
   expect(await readsLeftToRight(page.getByRole('button', { name: 'vii°', exact: true }))).toBe(
     true,
