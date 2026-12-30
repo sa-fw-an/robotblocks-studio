@@ -49,10 +49,13 @@ function isSameMeter(first: ToolMeter, second: ToolMeter): boolean {
   return JSON.stringify(partsToSave(first)) === JSON.stringify(partsToSave(second));
 }
 
-/** The kept meter, while the blocks give the same meter as then; else the setup. */
-export function restoreMeter(kept: PlainValue | undefined, setup: ToolMeter): ToolMeter {
-  if (!isPlainObject(kept)) return setup;
+/** The kept meter, while the blocks give the same meter as then; else undefined. */
+export function restoreMeter(
+  kept: PlainValue | undefined,
+  setup: ToolMeter,
+): ToolMeter | undefined {
+  if (!isPlainObject(kept)) return undefined;
   const setupThen = readMeter(kept.setup);
-  if (setupThen === undefined || !hasSameSetup(setupThen, setup)) return setup;
-  return readMeter(kept.meter) ?? setup;
+  if (setupThen === undefined || !hasSameSetup(setupThen, setup)) return undefined;
+  return readMeter(kept.meter);
 }

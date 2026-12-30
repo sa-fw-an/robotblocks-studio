@@ -62,7 +62,7 @@ export function readBeatValue(value: ProjectSlotValue | undefined): Fraction {
   return beatValue !== undefined && beatValue.top > 0 ? beatValue : QUARTER_NOTE;
 }
 
-/** The meter a `set-meter` block holds, or 4/4 when there is none. */
+/** The meter a `set-meter` block holds, 4 beats of 1/4 where a slot was never filled in. */
 export function readSetMeter(slots: Record<string, ProjectSlotValue> | undefined): ToolMeter {
   const beats = typeof slots?.beats === 'number' ? slots.beats : DEFAULT_BEATS;
   return makeMeter(beats, readBeatValue(slots?.value));
