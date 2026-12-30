@@ -52,6 +52,14 @@
   white-space: nowrap;
 }
 
+/* The mark of the open project, then when a project last changed. */
+.rbs-project-details {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+}
+
+.rbs-project-details,
 .rbs-project-words time {
   color: var(--ui-muted);
   font-size: var(--rbs-text-sm);

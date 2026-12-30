@@ -602,6 +602,8 @@
     "newProject": "New project",
     "openFile": "Open a file…",
     "open": "Open",
+    "openNow": "Open now",
+    "mergeIn": "Merge into this project",
     "rename": "Rename",
     "delete": "Delete",
     "save": "Save",

@@ -7,6 +7,7 @@ import type { OpenProblem } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
 import { makeNotificationStore } from '../src/notifications/notification-store';
+import { ProjectRow } from '../src/storage/project-row';
 import { MyProjects } from '../src/storage/index';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
@@ -354,4 +355,19 @@ test('Import backup says how many projects came in', async () => {
       'Backup imported. Projects: 1.',
     ]);
   });
+});
+
+test.each([
+  { modified: '2026-10-22T05:30:00', words: ['22.10.2026, 05:30'] },
+  { modified: 'yesterday', words: [] },
+])("a row says $modified in the app's language, or nothing", ({ modified, words }) => {
+  document.documentElement.lang = 'de';
+  const project = { id: 'p1', title: 'Waves', modified, size: 0, plugins: [] };
+  const nothing = () => undefined;
+  const actions = { onOpen: nothing, onMerge: nothing, onRename: nothing, onDelete: nothing };
+  render(<ProjectRow {...actions} project={project} findText={findText} openWords={undefined} />);
+  document.documentElement.lang = '';
+
+  const dates = [...document.querySelectorAll('time')];
+  expect(dates.map((date) => date.textContent)).toEqual(words);
 });

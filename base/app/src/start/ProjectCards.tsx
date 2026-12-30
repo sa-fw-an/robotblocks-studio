@@ -8,7 +8,7 @@ import type { FindText } from '../find-text';
 import type { ProjectStorage, ProjectSummary } from '../storage/index';
 import { isBlankProject } from '../storage/blank-project';
 import { RecentlyDeleted } from '../storage/recently-deleted';
-import { useMyProjects } from '../storage/use-my-projects';
+import { MOST_WITHOUT_SEARCH, useMyProjects } from '../storage/use-my-projects';
 import { EmptyState } from '../window/EmptyState';
 import { ListSearch } from '../window/ListSearch';
 import { hasSearch } from '../window/word-order';
@@ -18,9 +18,6 @@ import { useStoredProjects } from './use-stored-projects';
 
 // A card with no picture shows the icons of this many of the project's plugins at most.
 const MOST_ICONS = 3;
-
-// Up to this many projects are easy to see at a glance; more get a search box beside the heading.
-const MOST_WITHOUT_SEARCH = 6;
 
 type ProjectCardsProps = {
   storage: ProjectStorage;

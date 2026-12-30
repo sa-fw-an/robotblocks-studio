@@ -133,11 +133,13 @@ async function showMyProjectsWithTwo() {
   return { ...shown, firstId, otherId };
 }
 
-test('Merge from My Projects adds its blocks, and the stored project stays as it was', async () => {
+test('Merge in the menu of a stored project adds its blocks, and it stays as it was', async () => {
   const { program, projectStorage, firstId, otherId } = await showMyProjectsWithTwo();
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Open Other' }));
-  await answer('Merge');
+  fireEvent.click(await screen.findByRole('button', { name: 'More for Other' }));
+  // The dialog moves and cuts off what is drawn inside it.
+  expect(screen.getByRole('menu').closest('[role="dialog"]')).toBeNull();
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Merge into this project' }));
 
   await waitFor(() => {
     expect(Object.keys(program.read().blocks)).toHaveLength(2);
@@ -145,6 +147,27 @@ test('Merge from My Projects adds its blocks, and the stored project stays as it
   expect(program.read().id).toBe(firstId);
   await projectStorage.openProject(otherId);
   expect(Object.keys(program.read().blocks)).toEqual(['o1']);
+});
+
+test('opening another stored project just opens it, as the open one keeps its own row', async () => {
+  const { program, projectStorage, otherId } = await showMyProjectsWithTwo();
+
+  fireEvent.click(await screen.findByRole('button', { name: 'Open Other' }));
+
+  await waitFor(() => {
+    expect(program.read().id).toBe(otherId);
+  });
+  expect(screen.queryByRole('alertdialog', { name: QUESTION })).toBeNull();
+  expect(await projectStorage.listProjects()).toHaveLength(2);
+});
+
+test('My Projects marks the open project, which can not be merged into itself', async () => {
+  await showMyProjectsWithTwo();
+
+  const [open] = (await screen.findAllByText('Open now')).map((words) => words.closest('li'));
+
+  expect(open?.textContent).toContain('Untitled project');
+  expect(screen.queryByRole('button', { name: 'More for Untitled project' })).toBeNull();
 });
 
 test('opening the project that is already open does not ask', async () => {

@@ -602,6 +602,8 @@
     "newProject": "Proyecto nuevo",
     "openFile": "Abrir un archivo…",
     "open": "Abrir",
+    "openNow": "Abierto ahora",
+    "mergeIn": "Combinar con este proyecto",
     "rename": "Cambiar nombre",
     "delete": "Borrar",
     "save": "Guardar",
