@@ -186,3 +186,9 @@ test('in equal-31 a mode of pitch numbers counts its own steps: scale-degree 4, 
   expect(runBlock(modeLength, world)).toBe(7);
   expect(playedNames(world)).toEqual(['fa 4']);
 });
+
+test('set key counts the third of a 19-note mode in its own steps: the major scale is told to sheet music as major', () => {
+  const world = inEqual19Mode(MAJOR_19);
+
+  expect(world.sent).toMatchObject([{ name: 'music.keyChanged', data: { mode: 'major' } }]);
+});

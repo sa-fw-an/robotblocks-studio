@@ -6,25 +6,27 @@
   },
   "status": {
     "label": "状态",
-    "help": "点击打开状态工具：程序运行时，一张实时表格显示每只乌龟的值。在里面放显示积木，每个显示积木装一个值，比如 x 或一个变量，用来选择表格的列。"
+    "help": "点击打开状态工具：程序运行时，一张实时表格显示每只乌龟的值。在里面放显示积木，每个显示积木装一个值，比如 x 或一个变量，用来选择表格的列。",
+    "searchWords": "查看, 数值, 调试"
   },
   "nothingRunning": "现在什么都没在运行。按播放，就能在这里看到每只乌龟的值。",
   "caption": "程序运行时每只乌龟的值",
   "thread": "乌龟",
+  "turtleNumber": "乌龟 {number}",
   "time": "时间（秒）",
   "yes": "是",
   "no": "否",
   "fields": {
     "music": {
       "tempo": "速度",
-      "meter": "拍号",
+      "current-meter": "拍号",
       "key": "调",
       "instrument": "乐器",
       "volume": "音量",
-      "wholeNotesPlayed": "演奏的全音符数",
-      "beat": "拍",
-      "bar": "小节",
-      "lastPitch": "上一个音高"
+      "whole-notes-played": "演奏的全音符数",
+      "beat-count": "拍",
+      "bar-count": "小节",
+      "current-pitch": "上一个音高"
     },
     "turtle": {
       "x": "x",
@@ -49,11 +51,14 @@
     "withOctaves": "{interval}，另加八度：{octaves}",
     "names": {
       "unison": "同度",
+      "augmented1": "增一度",
       "minor2": "小二度",
       "major2": "大二度",
       "augmented2": "增二度",
+      "diminished3": "减三度",
       "minor3": "小三度",
       "major3": "大三度",
+      "augmented3": "增三度",
       "diminished4": "减四度",
       "perfect4": "纯四度",
       "augmented4": "增四度",
@@ -61,11 +66,14 @@
       "diminished5": "减五度",
       "perfect5": "纯五度",
       "augmented5": "增五度",
+      "diminished6": "减六度",
       "minor6": "小六度",
       "major6": "大六度",
+      "augmented6": "增六度",
       "diminished7": "减七度",
       "minor7": "小七度",
       "major7": "大七度",
+      "diminished8": "减八度",
       "octave": "八度"
     }
   },

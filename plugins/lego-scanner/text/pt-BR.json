@@ -6,7 +6,8 @@
   },
   "lego-scanner": {
     "label": "leitor de lego",
-    "help": "Clique para abrir o Leitor de LEGO. Tire ou escolha uma foto de peças coloridas num fundo liso: cada peça vira uma nota."
+    "help": "Clique para abrir o Leitor de LEGO. Tire ou escolha uma foto de peças coloridas num fundo liso: cada peça vira uma nota.",
+    "searchWords": "peças, câmera, foto"
   },
   "choosePicture": "Escolher uma imagem",
   "columns": "Colunas",

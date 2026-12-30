@@ -15,7 +15,7 @@ function lastEnd(bookings: Bookings, thread: number): number {
   return last === undefined ? 0 : last.at + last.length;
 }
 
-test('Demo: a song with triplets and a custom temperament plays in time for 5 minutes with no drift', async () => {
+test('a song with triplets and a custom temperament plays in time for 5 minutes with no drift', async () => {
   const result = await runMusicProject('music-five-minutes-custom.json');
   const triplets = notesOfThread(result.bookings, 1);
 
@@ -28,13 +28,13 @@ test('Demo: a song with triplets and a custom temperament plays in time for 5 mi
   expect(lastEnd(result.bookings, 1)).toBe(FIVE_MINUTES);
 });
 
-test('Demo: after 5 minutes the custom-temperament triplets end with the equal-temperament quarter notes', async () => {
+test('after 5 minutes the custom-temperament triplets end with the equal-temperament quarter notes', async () => {
   const { bookings } = await runMusicProject('music-five-minutes-custom.json');
 
   expect(Math.abs(lastEnd(bookings, 1) - lastEnd(bookings, 2))).toBeLessThan(0.001);
 });
 
-test('Demo: every mi of the 5-minute song plays at the custom ratio 5/4 above C4', async () => {
+test('every mi of the 5-minute song plays at the custom ratio 5/4 above C4', async () => {
   const { bookings } = await runMusicProject('music-five-minutes-custom.json');
   const mis = notesOfThread(bookings, 1).filter((_note, index) => index % 4 === 3);
 

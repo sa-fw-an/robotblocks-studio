@@ -41,6 +41,11 @@
   outline-offset: 2px;
 }
 
+/* The tour opens inside the toolbar, whose colour for its own buttons is stronger than Play's. */
+.tour-slides .tour-picture .tour-run button.rbs-play {
+  color: var(--ui-textOnColor);
+}
+
 .tour-lit-row {
   background: var(--rbs-surface-selected);
 }
@@ -52,6 +57,11 @@
 /* A menu sits in the picture, not floating over the window. */
 .tour-menu {
   position: static;
+}
+
+/* Lower rows, so all seven items fit the picture. */
+.tour-block-menu .tour-menu button {
+  min-height: 1.75rem;
 }
 
 /* The workspace, with its own faint dot grid. */
@@ -128,7 +138,7 @@
 
 .tour-block-words,
 .tour-value-words {
-  font-family: sans-serif;
+  font-family: var(--rbs-block-font);
   font-size: 15px;
   dominant-baseline: central;
 }

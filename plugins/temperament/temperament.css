@@ -26,8 +26,9 @@
   }
 }
 
-/* The two lists never stretch wider than they need to read well. */
+/* The two lists never stretch wider than they need to read well. A temperament's name is longer than a pitch's. */
 .temperament-body > .rbs-tool-form {
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   max-width: 36rem;
 }
 
@@ -96,13 +97,30 @@
   white-space: nowrap;
 }
 
+/* The headings wrap, so the last column stays in the window. */
+.rbs-tool-body .temperament-table thead th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+
 .temperament-table input {
-  width: 6.5rem;
+  width: 5.5rem;
+}
+
+/* Cents are never longer than 1200.0. */
+.temperament-table td:nth-of-type(2) input {
+  width: 4.5rem;
 }
 
 .rbs-tool-body .temperament-table th button {
   min-width: 2.25rem;
   padding: 0 0.5rem;
+}
+
+@media (pointer: coarse) {
+  .rbs-tool-body .temperament-table th button {
+    min-width: var(--rbs-touch);
+  }
 }
 
 .temperament-table tr[data-picked] {

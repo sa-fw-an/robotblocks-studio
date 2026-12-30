@@ -59,6 +59,7 @@ test('opening an example while this project has blocks asks Replace, Merge or Ca
   const question = await screen.findByRole('alertdialog', { name: QUESTION });
 
   expect(question.textContent).toContain("this project's settings stay");
+  expect(question.textContent).toContain('waits in Recently deleted for 30 days');
   const buttons = within(question).getAllByRole('button');
   expect(buttons.map((button) => button.textContent)).toEqual(['Cancel', 'Merge', 'Replace']);
   expect(document.activeElement?.textContent).toBe('Replace');
@@ -132,11 +133,13 @@ async function showMyProjectsWithTwo() {
   return { ...shown, firstId, otherId };
 }
 
-test('Merge from My Projects adds its blocks, and the stored project stays as it was', async () => {
+test('Merge in the menu of a stored project adds its blocks, and it stays as it was', async () => {
   const { program, projectStorage, firstId, otherId } = await showMyProjectsWithTwo();
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Open Other' }));
-  await answer('Merge');
+  fireEvent.click(await screen.findByRole('button', { name: 'More for Other' }));
+  // The dialog moves and cuts off what is drawn inside it.
+  expect(screen.getByRole('menu').closest('[role="dialog"]')).toBeNull();
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Merge into this project' }));
 
   await waitFor(() => {
     expect(Object.keys(program.read().blocks)).toHaveLength(2);
@@ -146,15 +149,26 @@ test('Merge from My Projects adds its blocks, and the stored project stays as it
   expect(Object.keys(program.read().blocks)).toEqual(['o1']);
 });
 
-test('opening the project that is already open does not ask', async () => {
-  await showMyProjectsWithTwo();
+test('opening another stored project just opens it, as the open one keeps its own row', async () => {
+  const { program, projectStorage, otherId } = await showMyProjectsWithTwo();
 
-  fireEvent.click(await screen.findByRole('button', { name: 'Open Untitled project' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Open Other' }));
 
   await waitFor(() => {
-    expect(screen.queryByRole('dialog', { name: 'My Projects' })).toBeNull();
+    expect(program.read().id).toBe(otherId);
   });
   expect(screen.queryByRole('alertdialog', { name: QUESTION })).toBeNull();
+  expect(await projectStorage.listProjects()).toHaveLength(2);
+});
+
+test('My Projects marks the open project, which can not be opened again or merged into itself', async () => {
+  await showMyProjectsWithTwo();
+
+  const [open] = (await screen.findAllByText('Open now')).map((words) => words.closest('li'));
+
+  expect(open?.textContent).toContain('Untitled project');
+  expect(screen.queryByRole('button', { name: 'Open Untitled project' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'More for Untitled project' })).toBeNull();
 });
 
 test('Merge of a file adds its blocks, and does not add it to My Projects', async () => {

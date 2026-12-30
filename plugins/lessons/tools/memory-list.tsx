@@ -1,6 +1,8 @@
 import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
+import type { DraftKeeper } from '../drafts';
 import type { Memory } from '../journal';
+import { DeleteDialog } from './delete-dialog';
 
 type Find = (key: string) => string;
 
@@ -14,7 +16,7 @@ export type MemoryChanges = {
 /** The list's own words, which differ between lesson pages and note pages. */
 type Words = { addLabel: string; placeholder: string; addButton: string; empty: string };
 
-type MemoryProps = { memory: Memory; find: Find; changes: MemoryChanges };
+type MemoryProps = { memory: Memory; find: Find; changes: MemoryChanges; drafts: DraftKeeper };
 
 function ShownMemory({
   memory,
@@ -22,6 +24,7 @@ function ShownMemory({
   changes,
   edit,
 }: MemoryProps & { edit: () => void }): ReactNode {
+  const [isAsking, setIsAsking] = useState(false);
   return (
     <li className="rbs-tool-card">
       <p>{memory.text}</p>
@@ -33,12 +36,25 @@ function ShownMemory({
           type="button"
           className="rbs-tool-danger"
           onClick={() => {
-            changes.remove(memory.id);
+            setIsAsking(true);
           }}
         >
           {find('journal.delete')}
         </button>
       </div>
+      {isAsking && (
+        <DeleteDialog
+          find={find}
+          title={find('journal.deleteEntryTitle')}
+          question={find('journal.deleteEntryQuestion')}
+          done={() => {
+            changes.remove(memory.id);
+          }}
+          cancel={() => {
+            setIsAsking(false);
+          }}
+        />
+      )}
     </li>
   );
 }
@@ -80,7 +96,10 @@ function EditingMemory({ memory, find, changes, draft, setDraft }: EditingProps)
 
 // A memory shows as words until Edit turns it into a text box holding a draft.
 function OneMemory(props: MemoryProps): ReactNode {
-  const [draft, setDraft] = useState<string | undefined>(undefined);
+  const draft = props.drafts.read(props.memory.id);
+  const setDraft = (text: string | undefined) => {
+    props.drafts.write(props.memory.id, text);
+  };
   if (draft === undefined) {
     return (
       <ShownMemory
@@ -94,8 +113,16 @@ function OneMemory(props: MemoryProps): ReactNode {
   return <EditingMemory {...props} draft={draft} setDraft={setDraft} />;
 }
 
-function AddMemory({ words, add }: { words: Words; add: (text: string) => void }): ReactNode {
-  const [text, setText] = useState('');
+type AddMemoryProps = {
+  words: Words;
+  // The name its draft is kept under.
+  box: string;
+  drafts: DraftKeeper;
+  changes: MemoryChanges;
+};
+
+function AddMemory({ words, box, drafts, changes }: AddMemoryProps): ReactNode {
+  const text = drafts.read(box) ?? '';
   const boxId = useId();
   return (
     <>
@@ -107,7 +134,7 @@ function AddMemory({ words, add }: { words: Words; add: (text: string) => void }
           value={text}
           placeholder={words.placeholder}
           onChange={(event) => {
-            setText(event.target.value);
+            drafts.write(box, event.target.value);
           }}
         />
       </label>
@@ -116,8 +143,8 @@ function AddMemory({ words, add }: { words: Words; add: (text: string) => void }
           type="button"
           disabled={text.trim() === ''}
           onClick={() => {
-            add(text.trim());
-            setText('');
+            changes.add(text.trim());
+            drafts.write(box, undefined);
           }}
         >
           {words.addButton}
@@ -127,24 +154,20 @@ function AddMemory({ words, add }: { words: Words; add: (text: string) => void }
   );
 }
 
-type MemoryListProps = {
-  memories: readonly Memory[];
-  words: Words;
-  find: Find;
-  changes: MemoryChanges;
-};
+type MemoryListProps = AddMemoryProps & { memories: readonly Memory[]; find: Find };
 
 /** Memories to read, change or delete, and a box to add one more. */
-export function MemoryList({ memories, words, find, changes }: MemoryListProps): ReactNode {
+export function MemoryList({ memories, find, ...adding }: MemoryListProps): ReactNode {
+  const { words, changes, drafts } = adding;
   return (
     <div className="rbs-tool-section">
       {memories.length === 0 && <p className="rbs-lessons-quiet">{words.empty}</p>}
       <ul className="rbs-lessons-memories">
         {memories.map((memory) => (
-          <OneMemory key={memory.id} memory={memory} find={find} changes={changes} />
+          <OneMemory key={memory.id} {...{ memory, find, changes, drafts }} />
         ))}
       </ul>
-      <AddMemory words={words} add={changes.add} />
+      <AddMemory {...adding} />
     </div>
   );
 }

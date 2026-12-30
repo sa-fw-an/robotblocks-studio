@@ -163,10 +163,12 @@ test('an open tool hears each project change, and the spelling text follows the 
   const settings = { key: 'C', mode: 'major', 'pitch-names': 'letters' };
   const { api } = makeFakeApi({ settings });
   const programChanged: (() => void)[] = [];
-  api.messages.on = (_name, listener) => {
-    programChanged.push(() => {
-      listener({ name: 'program.changed', data: {} });
-    });
+  api.messages.on = (name, listener) => {
+    if (name === 'program.changed') {
+      programChanged.push(() => {
+        listener({ name, data: {} });
+      });
+    }
     return () => undefined;
   };
   const service = makeKeyService(api);

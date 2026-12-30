@@ -1,1 +1,45 @@
-{}
+{
+  "title": "跟唱",
+  "description": "用大字顯示歌曲的歌詞，唱到哪個字就亮起哪個字。",
+  "toolLine": "跟著亮起的歌詞唱歌",
+  "start": "開始跟唱",
+  "stop": "停止",
+  "resume": "繼續執行",
+  "addExample": "加入範例歌曲",
+  "full": "全螢幕",
+  "leaveFull": "離開全螢幕",
+  "fullRefused": "這個瀏覽器不能使用整個螢幕，所以歌詞會占滿頁面。按 Escape 或「離開全螢幕」返回。",
+  "startsIn": "{seconds} 秒後開始",
+  "singingIn": "{seconds} 秒後開始唱",
+  "allWords": "全部歌詞",
+  "wordsComing": "唱到的歌詞會顯示在這裡。",
+  "voiceLabel": "誰的歌詞",
+  "everyVoice": "所有人",
+  "voiceNumber": "聲部 {number}",
+  "verseLabel": "段落",
+  "verseTurns": "逐段演唱",
+  "verseNumber": "第 {number} 段",
+  "empty": {
+    "title": "這個專案還沒有可以唱的歌詞。",
+    "first": "在「音符」積木裡面、音高的下面，放一個「印出」積木。",
+    "second": "輸入在這個音符上唱的字詞。如果一個詞要接到下一個音符，就在最後加上 -，例如「太-」和「陽」。",
+    "orExample": "也可以加入一首範例歌曲，看看它是怎麼做的。"
+  },
+  "status": {
+    "empty": "還沒有可以唱的歌詞。",
+    "reading": "正在讀取歌詞…",
+    "ready": "準備好唱了。",
+    "singing": "正在唱。",
+    "paused": "已暫停。",
+    "surprise": "這首歌每次都有點不同，所以歌詞會在唱到時顯示。",
+    "someVoices": "這裡有很多聲部，所以只顯示接下來三個聲部的歌詞。選擇一個聲部，就只看它的歌詞。",
+    "cut": "這首歌很長，後面的歌詞會在唱到時顯示。",
+    "noPlay": "按「播放」時沒有東西會開始。請先把音符放進「啟動」積木裡。"
+  },
+  "example": {
+    "words": "跟 我 唱， 跟 我 唱， 大- 家 拍- 手 數 到 三。 天 亮 了， 天 藍 藍， 快- 樂 的 歌 一- 起 唱。"
+  },
+  "steps": {
+    "example": "加入範例歌曲"
+  }
+}

@@ -2,6 +2,7 @@
   "title": "Planeta",
   "menuItem": "Planeta…",
   "description": "Comparte proyectos en línea, guarda momentos a los que volver, y busca, abre y remezcla lo que comparten otros.",
+  "privacy": "Planeta guarda tu nombre de usuario, y tu contraseña solo como un hash: una forma revuelta que no se puede deshacer. No pide correo ni nombre real.\nGuarda cada proyecto que sigues, con su imagen y cada momento que guardas. Hasta que compartes un proyecto, solo tú puedes abrirlo. Quien lleva el servidor puede ver todo lo que hay en él.\nSi este servidor guarda sus proyectos en GitHub, cualquiera puede encontrarlos allí, compartidos o no.\nTodos pueden ver y copiar lo que compartes, con tu nombre de usuario. También pueden ver tus listas. Los cambios que ofreces llegan a quien hizo ese proyecto.\nUn me gusta se guarda con un número al azar de este navegador, no con tu nombre. Una denuncia se guarda con tu motivo, sin decir quién la envió.\nTu sesión sigue abierta en un navegador hasta 30 días después de la última vez que lo usaste.\nAl eliminar tu cuenta se borran tus proyectos con todos sus momentos, y tus listas. Se quedan las copias que hicieron otros, los cambios que ofreciste y las denuncias. También pueden quedar copias de seguridad, hasta que otras más nuevas las reemplacen.",
   "toolLine": "Comparte proyectos y busca lo que comparten otros",
   "home": {
     "title": "Planeta"
@@ -126,7 +127,6 @@
     "waitingNote": "{count} guardados aquí esperan para sincronizar. Pueden esperar {room} más.",
     "share": "Compartir en Planeta…",
     "hide": "Quitar de Planeta…",
-    "branch": "Crear una rama…",
     "duplicate": "Duplicar",
     "offer": "Ofrecer mis cambios…",
     "download": "Descargar",
@@ -292,14 +292,6 @@
     "confirm": "Denunciar",
     "cancel": "Cancelar"
   },
-  "branchDialog": {
-    "title": "Crear una rama",
-    "body": "Una rama es una segunda línea de momentos de «{title}», que empieza en el más nuevo, para probar una idea.",
-    "name": "Nombre de la rama",
-    "hint": "tambores-rapidos",
-    "confirm": "Crear rama",
-    "cancel": "Cancelar"
-  },
   "offerDialog": {
     "title": "¿Ofrecer tus cambios?",
     "body": "El proyecto abierto va a «{title}», el proyecto del que remezclaste el tuyo, como cambios que su autor puede aceptar.",
@@ -323,7 +315,13 @@
     "remixText": "¿Viste en Planeta un proyecto que te gusta? Pulsa Remezclar para tener tu propia copia, con mención a quien lo hizo. Cámbialo y luego ofrécele tus cambios."
   },
   "time": {
-    "justNow": "ahora mismo"
+    "justNow": "ahora mismo",
+    "yesterday": "ayer",
+    "minutes": "hace {count} min",
+    "hours": "hace {count} h",
+    "days": "hace {count} d",
+    "months": "hace {count} m",
+    "years": "hace {count} a"
   },
   "done": {
     "working": "Trabajando…",
@@ -332,6 +330,7 @@
     "notOpened": "No se abrió nada.",
     "remixOpened": "Tu remezcla está abierta y seguida. Dice quién hizo la primera.",
     "remixKept": "Tu remezcla está en Mis proyectos.",
+    "remixNotOpened": "Tu remezcla está en Mis proyectos. No se abrió nada.",
     "tracked": "Empezó el seguimiento. Se guarda cada momento que marcas.",
     "trackWaiting": "Estás sin conexión. El seguimiento empieza cuando vuelvas a estar en línea.",
     "shared": "Compartido en Planeta.",
@@ -344,7 +343,6 @@
     "wentBack": "Volviste a ese momento. Deshacer trae tus cambios de vuelta.",
     "cleared": "Tus cambios están deshechos. Deshacer los trae de vuelta.",
     "removed": "Quitado.",
-    "branched": "Rama creada.",
     "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos.",
     "offerClosed": "Oferta rechazada.",
     "signedIn": "Has iniciado sesión.",
@@ -360,6 +358,7 @@
     "notShared": "Este proyecto no está compartido en Planeta, así que solo puede abrirlo quien lo hizo.",
     "hiddenByModerator": "Este proyecto se ocultó tras una denuncia, así que no se puede compartir. Tu copia está a salvo.",
     "otherOpen": "Ahora hay otro proyecto abierto, así que no cambió nada.",
+    "changedMeanwhile": "Tu proyecto cambió mientras tanto, así que no se reemplazó nada. Inténtalo de nuevo.",
     "off": "Este servidor funciona sin Planeta.",
     "noAnswer": "Planeta no responde. Inténtalo de nuevo en un momento.",
     "tooMany": "Demasiados a la vez. Espera un rato y vuelve a intentarlo.",
@@ -370,13 +369,17 @@
     "tooBig": "El proyecto es demasiado grande para compartir. Prueba con menos sonidos o imágenes.",
     "notOurs": "Ese proyecto no se hizo con esta aplicación, así que no se puede abrir aquí.",
     "badVersion": "Ese momento no se puede leer.",
+    "notKept": "Tu navegador no pudo guardar un punto de guardado de tu trabajo, así que nada cambió. Puede que no tenga espacio.",
     "noGoingBack": "Volver atrás necesita el plugin Puntos de guardado. Abre el momento en su lugar.",
     "tooManyWaiting": "Ya hay 5 guardados esperando. Conéctate para enviarlos primero.",
     "stillWaiting": "Este proyecto espera a estar en línea primero.",
     "other": "Algo salió mal en el servidor. Inténtalo de nuevo.",
     "notConnected": "Planeta necesita un servidor.",
+    "emptyBox": "Rellena primero todas las casillas.",
     "signIn": "Inicia sesión para hacer eso.",
     "usernameTaken": "Ese nombre de usuario ya existe. Prueba otro.",
+    "badUsername": "Nombre de usuario: usa de 3 a 20 caracteres, solo letras de la a a la z, números, - o _.",
+    "shortPassword": "Contraseña: usa al menos 8 caracteres.",
     "easyPassword": "Esa contraseña es muy fácil de adivinar. Prueba con unas cuantas palabras juntas.",
     "wrongPassword": "El nombre de usuario o la contraseña no son correctos.",
     "notYourPassword": "Esa no es tu contraseña.",

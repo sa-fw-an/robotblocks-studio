@@ -7,6 +7,7 @@
   "nothingPlayedYet": "Bu işləmədə hələ heç bir not çalınmayıb, ona görə saxlanacaq bir şey yoxdur.",
   "record-notation": {
     "label": "notu yaz",
-    "help": "Bu dəstənin buradan sonra çaldığı notları saxlama blokları üçün yazmağa başlayır. Bir dəstə yazanda, saxlama blokları yalnız yazılmış notları yazır."
+    "help": "Bu dəstənin buradan sonra çaldığı notları saxlama blokları üçün yazmağa başlayır. Bir dəstə yazanda, saxlama blokları yalnız yazılmış notları yazır.",
+    "searchWords": "not yazısı, partitura, not sətri"
   }
 }

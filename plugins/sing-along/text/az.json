@@ -1,1 +1,45 @@
-{}
+{
+  "title": "Birlikdə oxu",
+  "description": "Mahnının sözlərini iri hərflərlə göstərir və hər sözü oxunanda işıqlandırır.",
+  "toolLine": "İşıqlanan sözlərə baxıb mahnını oxu",
+  "start": "Başla",
+  "stop": "Dayandır",
+  "resume": "Davam et",
+  "addExample": "Nümunə mahnı əlavə et",
+  "full": "Tam ekran",
+  "leaveFull": "Tam ekrandan çıx",
+  "fullRefused": "Bu brauzer bütün ekrandan istifadə edə bilmir, ona görə sözlər səhifəni doldurur. Qayıtmaq üçün Escape və ya Tam ekrandan çıx düyməsini bas.",
+  "startsIn": "Başlamağa {seconds} saniyə",
+  "singingIn": "Oxumağa {seconds} saniyə",
+  "allWords": "Bütün sözlər",
+  "wordsComing": "Sözlər oxunduqca burada görünəcək.",
+  "voiceLabel": "Kimin sözləri",
+  "everyVoice": "Hamı",
+  "voiceNumber": "Səs {number}",
+  "verseLabel": "Bənd",
+  "verseTurns": "Bəndlər növbə ilə",
+  "verseNumber": "Bənd {number}",
+  "empty": {
+    "title": "Bu layihədə hələ oxunacaq söz yoxdur.",
+    "first": "Nota blokunun içinə, səsin yüksəkliyinin altına çap et bloku qoy.",
+    "second": "O notada oxunan sözü yaz. Söz növbəti notada davam edirsə, sonuna - qoy, məsələn, gü- və nəş.",
+    "orExample": "Və ya necə qurulduğunu görmək üçün nümunə mahnı əlavə et."
+  },
+  "status": {
+    "empty": "Hələ oxunacaq söz yoxdur.",
+    "reading": "Sözlər oxunur…",
+    "ready": "Oxumağa hazırdır.",
+    "singing": "Oxunur.",
+    "paused": "Fasilə verildi.",
+    "surprise": "Bu mahnı hər dəfə bir az fərqli olur, ona görə sözləri oxunduqca görünür.",
+    "someVoices": "Burada çoxlu səs oxuyur, ona görə növbəti üç səsin sözləri görünür. Yalnız bir səsin sözlərini görmək üçün onu seç.",
+    "cut": "Bu mahnı çox uzundur. Sonrakı sözləri oxunduqca görünür.",
+    "noPlay": "Səsləndir düyməsi heç nəyi başlatmır. Əvvəlcə notaları başla blokunun içinə qoy."
+  },
+  "example": {
+    "words": "O- xu- yaq, o- xu- yaq, əl ça- laq biz üç də- fə. Gün tə- zə, göy ma- vi, şən mah- nı- mız sə- nin- lə."
+  },
+  "steps": {
+    "example": "Nümunə mahnı əlavə et"
+  }
+}

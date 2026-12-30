@@ -6,7 +6,8 @@
   },
   "pitch-staircase": {
     "label": "səsin yüksəkliyi pilləkəni",
-    "help": "Səsin yüksəkliyi pilləkənini açmaq üçün kliklə. İçindəki hər səs və ya hers bloku bir pillədir; bir nisbət uzaqda yeni pillə əlavə etmək üçün pilləyə kliklə."
+    "help": "Səsin yüksəkliyi pilləkənini açmaq üçün kliklə. İçindəki hər səs və ya hers bloku bir pillədir; bir nisbət uzaqda yeni pillə əlavə etmək üçün pilləyə kliklə.",
+    "searchWords": "nisbət, hers, pillə"
   },
   "playChord": "Akkordu səsləndir",
   "playScale": "Yuxarı və aşağı səsləndir",
@@ -30,6 +31,6 @@
   "toolDescription": "Qammanı pillə-pillə qur",
   "more": "Başqa əməliyyatlar",
   "stop": "Dayandır",
-  "status": "Pillələr: {count}. {ratio} dəfə yuxarı pillə əlavə etmək üçün pilləyə kliklə.",
-  "made": "Səsin yüksəkliyi pilləkəni əməliyyatı yaradıldı. Geri al onu geri qaytarır."
+  "status": "Pillələr: {count}. Tezliyi onunkundan {ratio} dəfə fərqlənən pillə əlavə etmək üçün pilləyə kliklə.",
+  "made": "Səsin yüksəkliyi pilləkəni əməliyyatı yaradıldı. Yuxarı paneldəki Geri al onu geri götürür."
 }

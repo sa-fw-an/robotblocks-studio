@@ -7,10 +7,12 @@
   },
   "loudness": {
     "label": "volume del microfono",
-    "help": "Quanto forte il microfono sente la stanza adesso, da 0 a 100. Il browser chiede una volta il microfono quando premi Suona."
+    "help": "Quanto forte il microfono sente la stanza adesso, da 0 a 100. Il browser chiede una volta il microfono quando premi Suona.",
+    "searchWords": "microfono, volume, rumore"
   },
   "pitch-heard": {
     "label": "altezza sentita",
-    "help": "L'altezza che il microfono sente adesso, in hertz (Hz). 0 quando non sente niente."
+    "help": "L'altezza che il microfono sente adesso, in hertz (Hz). 0 quando non sente niente.",
+    "searchWords": "microfono, cantare, accordatore"
   }
 }

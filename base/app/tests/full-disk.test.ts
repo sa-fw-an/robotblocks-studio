@@ -47,3 +47,49 @@ test('the open project can be saved to a file from My Projects while the disk is
 
   expect(readSaveFile(file.bytes).projectText).toContain('"b1"');
 });
+
+test('the open project can be deleted while the disk is full, as that is what makes room', async () => {
+  const { storage, program, database, otherId } = await startWithUnsavedChange();
+  const { id } = program.read();
+  // Small writes still fit; only a project's text doesn't.
+  database.failWith = undefined;
+  const write = database.write.bind(database);
+  database.write = (writes) => {
+    const isBig = writes.some((entry) => entry.store === 'projects' && !('remove' in entry));
+    return isBig ? Promise.reject(DISK_FULL) : write(writes);
+  };
+
+  await storage.deleteProject(id);
+
+  expect(program.read().id).toBe(otherId);
+  expect((await storage.listProjects()).map((project) => project.id)).toEqual([otherId]);
+});
+
+test('a new name that does not fit shows as not saved, and is stored once there is room', async () => {
+  const { storage, database, program } = await startStorage();
+  await storage.openLastProject();
+  const { id } = program.read();
+  database.failWith = DISK_FULL;
+
+  await storage.renameProject(id, 'Rain');
+  expect(storage.readSaveState()).toBe('failed');
+
+  database.failWith = undefined;
+  await storage.flush();
+  expect((await storage.listProjects())[0]?.title).toBe('Rain');
+  expect(storage.readSaveState()).toBe('saved');
+});
+
+test('Replace does nothing when there is no room to keep the old project', async () => {
+  const { storage, database, program, source } = await startStorage();
+  await storage.openLastProject();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await storage.flush();
+  const other = JSON.stringify({ ...program.read(), title: 'Rain', stacks: [], blocks: {} });
+  database.failWith = DISK_FULL;
+
+  await expect(storage.replaceOpen(other)).rejects.toBe(DISK_FULL);
+
+  expect(program.read().blocks.b1).toBeDefined();
+});

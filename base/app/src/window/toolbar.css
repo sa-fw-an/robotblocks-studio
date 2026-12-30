@@ -1,6 +1,9 @@
 /* The toolbar: title, undo and redo, icon buttons and the run controls. Colours come only from the theme. */
 
+/* The buttons keep to 44 px when Text size grows, or they would not all fit. */
 .rbs-toolbar {
+  --rbs-touch: 44px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -31,6 +34,15 @@
     justify-content: flex-end;
     min-width: max-content;
   }
+
+  .rbs-toolbar:has(.rbs-run-hint, .rbs-run-sign) .rbs-toolbar-start {
+    min-width: max-content;
+  }
+}
+
+/* The words beside the run buttons can take more room than a shorter title gives. */
+.rbs-toolbar:has(.rbs-run-hint, .rbs-run-sign) {
+  flex-wrap: wrap;
 }
 
 /* A piece moved into More has no button here, only what its view opens, so it takes no room in the row. */
@@ -81,9 +93,6 @@
   min-width: 0;
   padding-inline: 0.25rem;
   border-radius: var(--rbs-radius-control);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .rbs-title-name:hover .rbs-title-words {
@@ -310,8 +319,8 @@
   transform-origin: var(--rbs-tip-end-origin);
 }
 
-/* Buttons in a header sit at its end, so their tips hang toward the inside; a dialog's or card's edge
-   would cut a centred tip off. They grow from the button's end corner, which flips right to left. */
+/* Buttons in a header, and Settings in the toolbar, sit at its end, so their tips hang toward the inside; a
+   dialog's, card's or window's edge would cut a centred tip off. They grow from the button's end corner, which flips right to left. */
 :root {
   --rbs-tip-end-origin: 100% 0;
   --rbs-tip-end-bottom-origin: 100% 100%;
@@ -329,7 +338,8 @@
     .rbs-tool-header,
     .rbs-card-header,
     .rbs-side-panel-header,
-    .rbs-tree-tools
+    .rbs-tree-tools,
+    [data-rbs-target='base.settings']
   )
   :is(.rbs-icon-button, .rbs-square-button)[data-tip]::after {
   inset-inline-end: 0;

@@ -35,7 +35,7 @@
 
 /* The first column holds the semitone numbers; each step column shares the rest, but never gets too thin. */
 .arpeggio-grid th:first-child {
-  width: 3.5rem;
+  width: 5rem;
 }
 
 .arpeggio-grid thead th:not(:first-child) {

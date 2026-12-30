@@ -4,14 +4,16 @@ import recordNotationBlock from './blocks/record-notation';
 import { messagesBefore, startHeardRun } from './heard-run';
 import type { DrumsNamesService } from '../drums/services';
 import type { MusicSettingsService } from '../music/services';
-import { scoreDrum } from './drum-names';
+import type { SoundNamesService } from '../sound/services';
 import { drumOf, drumOfKeyAt, instrumentOf, programOf } from './general-midi';
 import { keySignature } from './key-signature';
 import { hasLyrics } from './lyrics';
 import { meterNumbers } from './measures';
 import { pickupOfStack } from './pickup';
 import { readScore } from './read-score';
+import { scoreDrum } from './score-drum';
 import { readSungNotes } from './sung-notes';
+import { makeWaitCounter } from './waits';
 import { writeHeard } from './write-heard';
 import type { Score, ScoreService } from './services';
 
@@ -29,45 +31,49 @@ function checkScore(api: PluginApi, score: Score, emptyKey: string): Score | und
   return score;
 }
 
+function startingMusic(api: PluginApi) {
+  return api.services.get<MusicSettingsService>('music.settings').startingMusic();
+}
+
 function makeScoreService(api: PluginApi): ScoreService {
   const heardRun = startHeardRun(api);
-  // Without the drums plugin no drum plays, so this full name is never shown.
-  const nameOf = (instrument: string) =>
-    api.services.find<DrumsNamesService>('drums.names')?.nameOf(instrument) ?? instrument;
-  const startingMusic = () =>
-    api.services.get<MusicSettingsService>('music.settings').startingMusic();
+  const drumNames = () => api.services.find<DrumsNamesService>('drums.names');
+  const drums = () => drumNames()?.listWritten() ?? [];
+  const instruments = () => api.services.get<SoundNamesService>('sound.names').listPrograms();
+  const writeDrum = (instrument: string) => scoreDrum(instrument, drumNames());
   return {
-    async read(project, ctx) {
+    async read(project, ctx, bars = 'own') {
       const render = await ctx.render({ maxTime: LONGEST_SECONDS });
-      const roundedLine = api.text.find('roundedPitch');
-      const score = readScore(project, render, startingMusic(), { nameOf, roundedLine });
+      const writing = { writeDrum, roundedLine: api.text.find('roundedPitch'), bars };
+      const score = readScore(project, render, startingMusic(api), writing);
       return checkScore(api, score, 'nothingToSave');
     },
-    readWhenHeard(runTime, use) {
+    readWhenHeard(runTime, use, bars = 'own') {
       if (api.engine.isRendering() || api.time.isSkipped(runTime)) return;
       // Waiting until the run time is heard, then for the messages already sent, lets every
       // thread's notes before it arrive first.
       api.time.bookVisual(runTime, () => {
         queueMicrotask(() => {
           const played = { bookings: [], messages: messagesBefore(heardRun, runTime) };
-          const words = { nameOf, roundedLine: api.text.find('roundedPitch') };
-          const score = readScore(api.program.read(), played, startingMusic(), words);
+          const writing = { writeDrum, roundedLine: api.text.find('roundedPitch'), bars };
+          const score = readScore(api.program.read(), played, startingMusic(api), writing);
           const checked = checkScore(api, score, 'nothingPlayedYet');
           if (checked !== undefined) use(checked);
         });
       });
     },
-    writeHeard: (notes, pickup) => writeHeard(startingMusic(), notes, pickup, nameOf),
+    writeHeard: (notes, pickup) => writeHeard(startingMusic(api), notes, pickup, writeDrum),
     pickupOf: pickupOfStack,
+    countWaits: makeWaitCounter,
     hasLyrics,
-    readSungNotes: (readProject) => readSungNotes(readProject, startingMusic().meter),
-    placeDrum: (instrument) => scoreDrum(instrument, nameOf),
+    readSungNotes: (readProject) => readSungNotes(readProject, startingMusic(api).meter),
+    placeDrum: writeDrum,
     keySignature,
     meterNumbers,
-    programOf,
-    instrumentOf,
-    drumOf,
-    drumOfKeyAt,
+    programOf: (instrument) => programOf(instruments(), instrument),
+    instrumentOf: (program) => instrumentOf(instruments(), program),
+    drumOf: (key) => drumOf(drums(), key),
+    drumOfKeyAt: (key, placed) => drumOfKeyAt(drums(), key, placed),
   };
 }
 

@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "criador de frase",
-    "help": "Clique para abrir o Criador de frase. Os blocos de altura, bateria e ritmo de dentro definem as linhas e as colunas."
+    "help": "Clique para abrir o Criador de frase. Os blocos de altura, bateria e ritmo de dentro definem as linhas e as colunas.",
+    "searchWords": "melodia, matriz, grade"
   },
   "tool": {
     "grid": "Grade da frase",

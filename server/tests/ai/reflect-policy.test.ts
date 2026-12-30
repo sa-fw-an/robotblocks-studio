@@ -21,8 +21,8 @@ function reply(parts: Partial<ModelTurn> = {}): ModelTurn {
     isOpen: true,
     asksAboutPeople: false,
     engagement: 'engaged',
-    childWantsStop: false,
-    childWantsMore: false,
+    learnerWantsStop: false,
+    learnerWantsMore: false,
     flagOwnTurn: false,
     ...parts,
   };
@@ -63,7 +63,7 @@ test('the first turn is a question stamped from the read', () => {
 });
 
 test('the opening turn ignores reads about a learner who has not written yet', () => {
-  const opening = turn([], reply({ engagement: 'checked-out', childWantsStop: true }));
+  const opening = turn([], reply({ engagement: 'checked-out', learnerWantsStop: true }));
 
   expect(opening).toMatchObject({ kind: 'question', engagement: 'engaged', simplified: false });
 });
@@ -148,8 +148,8 @@ test('checked out earns the offer, and only staying checked out after it ends th
 });
 
 test('a stop in the middle of the talk ends it on the spot, with nothing asked', () => {
-  expect(turn(rounds(2), reply({ childWantsStop: true }))).toEqual({
-    reason: 'child-done',
+  expect(turn(rounds(2), reply({ learnerWantsStop: true }))).toEqual({
+    reason: 'learner-done',
     nextStep: null,
     asked: false,
   });
@@ -157,8 +157,8 @@ test('a stop in the middle of the talk ends it on the spot, with nothing asked',
 
 test('at the soft budget the stop is offered; a stop read there still ends at once', () => {
   expect(turn(rounds(SOFT_BUDGET), reply())).toMatchObject({ kind: 'wrap-offer' });
-  expect(turn(rounds(SOFT_BUDGET), reply({ childWantsStop: true }))).toMatchObject({
-    reason: 'child-done',
+  expect(turn(rounds(SOFT_BUDGET), reply({ learnerWantsStop: true }))).toMatchObject({
+    reason: 'learner-done',
   });
 });
 
@@ -170,7 +170,7 @@ test('an unclear answer to the offer reads as stop: the question about next time
 
 test('wanting more buys a short extension, then a close with no second offer', () => {
   const offered = [...rounds(SOFT_BUDGET), mentor('wrap-offer'), answer('more!')];
-  expect(turn(offered, reply({ childWantsMore: true }))).toMatchObject({ kind: 'question' });
+  expect(turn(offered, reply({ learnerWantsMore: true }))).toMatchObject({ kind: 'question' });
   const extended = [...offered, ...rounds(EXTENSION_TURNS)];
   expect(turn(extended, reply())).toMatchObject({ kind: 'next-step-ask' });
 });
@@ -184,10 +184,10 @@ test("the answer about next time ends the talk with the learner's own words, wit
   ];
 
   expect(beforeModel([...asked, answer('  add drums  ')])).toEqual({
-    end: { reason: 'child-done', nextStep: 'add drums', asked: true },
+    end: { reason: 'learner-done', nextStep: 'add drums', asked: true },
   });
   expect(beforeModel([...asked, answer('   ')])).toEqual({
-    end: { reason: 'child-done', nextStep: null, asked: true },
+    end: { reason: 'learner-done', nextStep: null, asked: true },
   });
 });
 
@@ -208,5 +208,5 @@ test('past the hard cap the talk ends without asking the model', () => {
 test('a stop read while the question about next time is due still gets it asked', () => {
   const offered = [...rounds(SOFT_BUDGET), mentor('wrap-offer'), answer('bye')];
 
-  expect(turn(offered, reply({ childWantsStop: true }))).toMatchObject({ kind: 'next-step-ask' });
+  expect(turn(offered, reply({ learnerWantsStop: true }))).toMatchObject({ kind: 'next-step-ask' });
 });

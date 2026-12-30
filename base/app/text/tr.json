@@ -15,6 +15,7 @@
     "newName": "Yeni ad",
     "files": "Dosyalar",
     "noFiles": "Bu projede henüz dosya yok.",
+    "howToAddFile": "Eklemek için blokların altındaki “{add}” düğmesini kullan.",
     "problems": {
       "unreadable": "Bu okunamıyor, bu yüzden son doğru değer kalıyor.",
       "tooSmall": "{min} ya da daha büyük bir sayı seç.",
@@ -91,11 +92,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "Tak. Çal. Yap.",
+      "tagline": "Blokları birleştir, sonra Çal'a bas",
       "skipIntro": "Geç",
       "anyKey": "Başlamak için bir tuşa bas",
       "pickerTitle": "Bugün ne yapıyorsun?",
-      "pickerAbout": "Önce ne yapmak istediğini seç. Onun blokları ve araçları önce görünür.",
+      "pickerAbout": "Ne yapmak istediğini seç. Onun blokları ve araçları önce görünür.",
       "pickerHelp": "Bunu istediğin zaman Ayarlar'dan değiştirebilirsin. Seçmek için ok tuşlarını, başlamak için Enter'ı kullan.",
       "begin": "Başla",
       "skipPicker": "Geç",
@@ -105,6 +106,14 @@
       "lastProject": "Son proje",
       "continue": "Devam et",
       "savedWhen": "Kaydedildi: {when}",
+      "ago": {
+        "yesterday": "dün",
+        "minutes": "{count} dakika önce",
+        "hours": "{count} saat önce",
+        "days": "{count} gün önce",
+        "months": "{count} ay önce",
+        "years": "{count} yıl önce"
+      },
       "savedJustNow": "Az önce kaydedildi",
       "newProject": "Yeni proje",
       "newProjectAbout": "Birkaç blokla başla",
@@ -122,6 +131,8 @@
       "copyOf": "{title} kopya"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "O proje bu tarayıcıda değil. Projeler yapıldıkları tarayıcıda kalır.",
+    "languageNotLoaded": "Bu dil henüz bu cihazda yok. İnternete bağlandığında görünür.",
     "uncaughtFailure": "Bir şeyler ters gitti. Tekrar olursa sayfayı yeniden yükle.",
     "errorDetails": {
       "copy": "Hata ayrıntılarını kopyala",
@@ -150,6 +161,12 @@
     "speedNow": "{slow} (şu an {speed})",
     "emptyHint": "Buraya bir blok sürükle ya da {examples} bölümünü aç.",
     "noStartHint": "Çalmak için bir başlangıç bloğu gerekir.",
+    "looping": "Döngüde",
+    "findingBlock": "Bu blok aranıyor…",
+    "blockNotReached": "Program bu bloğa hiç gelmiyor.",
+    "blockTakesNoTime": "Bu blok hiç süre tutmuyor, bu yüzden döngüye alınamaz.",
+    "loopStarted": "Bu bölüm döngüde çalıyor. Durdur onu bitirir.",
+    "loopEnded": "Döngü bitti.",
     "addStart": "Başlangıç bloğu ekle",
     "runStatus": {
       "running": "Çalışıyor",
@@ -197,12 +214,25 @@
       "close": "Hakkında'yı kapat",
       "name": "RobotBlocks Studio",
       "version": "Sürüm {version}",
+      "readPrivacy": "Gizlilik hakkında oku",
       "licenceTitle": "Lisans",
       "licence": "RobotBlocks Studio, GNU Affero Genel Kamu Lisansı sürüm 3 ya da sonrası (AGPL-3.0-or-later) altında özgür bir yazılımdır.",
       "licenceMeaning": "Kısaca: herkes onu kullanabilir, inceleyebilir, paylaşabilir ve değiştirebilir. Değiştirilmiş bir kopyayı paylaşan ya da başkalarının kullanması için internette çalıştıran herkes, kodunu aynı lisansla paylaşmalıdır.",
       "thanksTitle": "Teşekkürler",
-      "builtOn": "Daha önceki açık kaynak çalışmalar üzerine kuruldu: bazı örnek projeler, sesler, tablolar ve kodlar başka özgür projelerden geliyor. Kodla birlikte gelen NOTICE.md dosyası onları kimin yaptığını söylüyor.",
+      "builtOn": "Bazı örnek projeler, sesler, tablolar ve kodlar başka özgür ve açık kaynak projelerden geliyor. Kodla birlikte gelen NOTICE.md dosyası onları kimin yaptığını söylüyor.",
       "translators": "Kelimeleri başka dillere çeviren herkese teşekkürler."
+    },
+    "privacy": {
+      "title": "Gizlilik",
+      "about": "Burada yaptıklarına ve verilerine ne olduğu.",
+      "here": {
+        "title": "Bu tarayıcıda",
+        "text": "Projelerin, onların sesleri ve resimleri ve ayarların bu cihazda, bu tarayıcıda saklanır. Yalnızca bir dosya kaydedip birine verdiğinde ya da uygulamanın aşağıda adı geçen bir bölümünü kullandığında buradan çıkarlar.\nTarayıcıda bu sitenin verilerini temizlersen kaybolurlar. Saklamak istediğin projeleri dosya olarak da kaydet.\nUygulamada reklam ve izleyici yoktur, çerez de kullanmaz."
+      },
+      "server": {
+        "title": "Sunucu",
+        "text": "Uygulamanın bazı bölümleri, bu uygulamayı internete koyan kişinin çalıştırdığı bir sunucuyu kullanır. Uygulama açıkken ona bağlı kalır.\nSunucu, her web sitesi gibi ağ adresini görür ve bunu, kimin ne kadar istekte bulunduğunu saymak için kullanır. Adresleri yalnızca bellekte tutar. Hiçbirini dosyalarına ya da günlüğüne yazmaz.\nGünlüğünde hatalar bulunur. Bir hata, bir projenin adını içerebilir ya da gönderilen birkaç sözü tekrarlayabilir.\nYoldaki diğer bilgisayarlar, örneğin web barındırıcısınınkiler, adresleri de içeren kendi günlüklerini tutabilir."
+      }
     },
     "settings": {
       "title": "Ayarlar",
@@ -225,7 +255,7 @@
       },
       "theme": {
         "label": "Tema",
-        "help": "Açık, Koyu, Yüksek karşıtlık ya da bu cihaz gibi. Hemen değişir.",
+        "help": "Açık, Koyu, Yüksek karşıtlık ya da bu cihaz gibi.",
         "light": "Açık",
         "dark": "Koyu",
         "high-contrast": "Yüksek karşıtlık",
@@ -292,8 +322,9 @@
     "examples": {
       "title": "Örnekler",
       "close": "Örnekleri kapat",
-      "intro": "Bir örnek seç, kopyası yeni proje olarak açılsın.",
+      "intro": "Bir kopyasını açmak için bir örnek seç.",
       "missingBlocks": "Bazı blokları henüz uygulamada yok",
+      "opening": "Açılıyor…",
       "openFailed": "Bu örnek açılamadı. İnternete bağlı olduğundan emin ol, sonra tekrar dene.",
       "search": "Örnek bul",
       "noMatches": "Aramana uyan örnek yok.",
@@ -427,6 +458,18 @@
           "keys": "Alt+Ok tuşları",
           "action": "Görünümü kaydır"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Bütün blokları seç"
+        },
+        "selectMore": {
+          "keys": "Shift+Tıklama",
+          "action": "Bir bloğu seç ya da seçimden çıkar"
+        },
+        "selectBox": {
+          "keys": "Shift+Sürükleme",
+          "action": "Bir kutunun içindeki blokları seç"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Kopyala, kes, yapıştır, çoğalt"
@@ -490,10 +533,10 @@
       "needsPluginMany": "{count} blok {plugin} eklentisine ihtiyaç duyuyor.",
       "notInAppOne": "1 blok bu uygulamada yok, bu yüzden gri bir blok olarak görünür ve bir küme ona gelince durur.",
       "notInAppMany": "{count} blok bu uygulamada yok, bu yüzden gri bloklar olarak görünürler ve bir küme onlardan birine gelince durur.",
-      "unknownOne": "1 blok RobotBlocks Studio'nun bu sürümü için yeni, bu yüzden kullanılamaz.",
-      "unknownMany": "{count} blok RobotBlocks Studio'nun bu sürümü için yeni, bu yüzden kullanılamaz.",
+      "unknownOne": "RobotBlocks Studio'nun bu sürümü 1 bloğu tanımıyor, bu yüzden kullanılamaz.",
+      "unknownMany": "RobotBlocks Studio'nun bu sürümü {count} bloğu tanımıyor, bu yüzden kullanılamazlar.",
       "newerPlugin": "Bu proje daha yeni bir {plugin} eklentisi kullanıyor, bu yüzden bazı bloklar henüz kullanılamaz.",
-      "upgradeFailed": "{plugin} bloklarını güncelleyemedik, bu yüzden şimdilik kullanılamazlar.",
+      "upgradeFailed": "{plugin} bloklarını güncelleyemedik, bu yüzden kullanılamazlar.",
       "missingAsset": "{name} dosyası eksik.",
       "tooManyBlocks": "Hiçbir şey eklenmedi: bir proje en fazla 50.000 blok tutabilir."
     },
@@ -570,7 +613,7 @@
       "moreTools": "Daha fazla araç",
       "showPanel": "Yan paneli göster",
       "hidePanel": "Yan paneli gizle",
-      "nothingToAdd": "Buradaki her şey zaten setinde var"
+      "nothingToAdd": "Eklenecek başka bir şey yok"
     },
     "phone": {
       "bar": "Görünümler",
@@ -593,6 +636,8 @@
     "newProject": "Yeni proje",
     "openFile": "Bir dosya aç…",
     "open": "Aç",
+    "openNow": "Şu anda açık",
+    "mergeIn": "Bu projeyle birleştir",
     "rename": "Yeniden adlandır",
     "delete": "Sil",
     "save": "Kaydet",
@@ -614,6 +659,7 @@
     "exportAll": "Hepsini dışa aktar",
     "importBackup": "Yedeği içe aktar…",
     "backupFileName": "robotblocks-yedek.zip",
+    "backupImported": "Yedek içe aktarıldı. Projeler: {count}.",
     "downloadOldVersion": "Eski sürümü indir",
     "sameProject": "Bu proje zaten Projelerim'de var:",
     "replace": "Onu değiştir",
@@ -627,6 +673,8 @@
     "openChoice": {
       "title": "Değiştirilsin mi, birleştirilsin mi?",
       "words": "Değiştir, bu projenin yerine {title} projesini açar. Birleştir, onun bloklarını bu projeye ekler; bu projenin ayarları kalır.",
+      "copyKept": "Önce bu projenin bir kopyası saklanır.",
+      "copyInRecentlyDeleted": "Bu projenin bir kopyası {days} gün boyunca Son silinenler içinde bekler.",
       "replace": "Değiştir",
       "merge": "Birleştir",
       "mergeStep": "Bir projeyi birleştir"
@@ -639,13 +687,15 @@
     "updateTitle": "Güncelleme hazır",
     "updateReady": "Yeni bir sürüm hazır. İşin bitince yeniden yüklensin mi?",
     "updateNeeded": "Bu sürümün ihtiyaç duyduğu bir dosya yok. Yeni sürümü almak için yeniden yükle.",
+    "missingPartsTitle": "Bazı bölümler yüklenmedi",
+    "missingParts": "Bazı bloklar ve araçlar indirilemedi. İnternete bağlı olduğundan emin ol, sonra yeniden yükle.",
     "reload": "Yeniden yükle",
     "later": "Sonra",
     "fileProblems": {
       "notAProject": "Bu bir RobotBlocks projesi değil.",
       "damaged": "Bu proje dosyası bozuk.",
       "newerFormat": "Bu proje RobotBlocks Studio'nun daha yeni bir sürümüyle yapılmış. Güncellemek için yeniden yükle.",
-      "badPath": "Bu dosyanın parçaları garip yerlerde, bu yüzden açmadık.",
+      "badPath": "Bu dosya bir proje gibi düzenlenmemiş, bu yüzden açmadık.",
       "tooManyFiles": "Bu dosyada çok fazla parça var (1.000'den fazla).",
       "projectTooBig": "Bu proje açmak için çok büyük (20 MB'tan fazla).",
       "assetTooBig": "Bu dosyadaki bir ses ya da resim çok büyük (20 MB'tan fazla).",
@@ -710,6 +760,9 @@
     "duplicate": "Çoğalt",
     "duplicateJustThis": "Sadece bu bloğu çoğalt",
     "takeOutJustThis": "Sadece bu bloğu çıkar",
+    "playFromHere": "Buradan çal",
+    "loopThisPart": "Bu bölümü döngüye al",
+    "loopedBlock": "Bu blok tekrar tekrar çalıyor.",
     "copy": "Kopyala",
     "delete": "Sil",
     "addSlot": "{slot} ekle",
@@ -770,6 +823,7 @@
     "search": "Eklenti bul",
     "noMatches": "Aramana uyan eklenti yok.",
     "reset": "Hazır ayara dön",
+    "beyondPreset": "Bu hazır ayarın dışında açık olan eklentiler: {count}",
     "turnAllOn": "Hepsini aç",
     "turnAllOff": "Hepsini kapat",
     "tagNeeds": "ihtiyaç duyduğu: {names}",

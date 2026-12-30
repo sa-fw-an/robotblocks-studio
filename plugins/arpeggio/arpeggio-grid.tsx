@@ -80,9 +80,8 @@ function useRovingFocus(stepCount: number) {
   const table = useRef<HTMLTableElement>(null);
   const onKeyDown = (event: KeyboardEvent<HTMLTableElement>) => {
     if (event.shiftKey) return;
-    const isRightToLeft = getComputedStyle(event.currentTarget).direction === 'rtl';
     const size = { rows: ROWS.length, columns: stepCount };
-    const next = cellAfterKey(event.key, focused, size, isRightToLeft);
+    const next = cellAfterKey(event.key, focused, size, false);
     if (next === undefined) return;
     event.preventDefault();
     setFocused(next);
@@ -97,7 +96,7 @@ function useRovingFocus(stepCount: number) {
 export function ArpeggioGrid({ api, marks, soundingStep, toggle }: GridProps): ReactNode {
   const { focused, setFocused, table, onKeyDown } = useRovingFocus(marks.length);
   return (
-    <div className="arpeggio-scroll">
+    <div className="arpeggio-scroll" dir="ltr">
       <table
         ref={table}
         className="arpeggio-grid"

@@ -6,7 +6,8 @@
   },
   "meter": {
     "label": "metro",
-    "help": "Clique para abrir a ferramenta Metro. Coloque um bloco definir metro dentro para começar pelo metro dele."
+    "help": "Clique para abrir a ferramenta Metro. Coloque um bloco definir metro dentro para começar pelo metro dele.",
+    "searchWords": "compasso, batidas"
   },
   "play": "Executar",
   "stop": "Parar",
@@ -16,7 +17,7 @@
   "beatValueTop": "Valor da batida, número de cima",
   "beatValueBottom": "Valor da batida, número de baixo",
   "over": "/",
-  "hint": "Aperte uma batida para deixar ela forte ou fraca. Batidas fortes tocam mais agudo.",
+  "hint": "Aperte uma batida para deixar ela forte ou fraca. Aqui as batidas fortes tocam mais agudo. Para executar uma ação nelas, coloque blocos na batida forte embaixo de definir metro.",
   "strongBeats": "Batidas fortes",
   "beat": "Batida {number}",
   "toolLine": "Escolha as batidas de cada compasso",

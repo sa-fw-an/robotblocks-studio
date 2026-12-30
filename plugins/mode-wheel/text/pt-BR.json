@@ -6,7 +6,8 @@
   },
   "mode-wheel": {
     "label": "roda de modos",
-    "help": "Clique para abrir a roda de modos. Coloque um bloco definir tonalidade dentro para começar pelo modo dele."
+    "help": "Clique para abrir a roda de modos. Coloque um bloco definir tonalidade dentro para começar pelo modo dele.",
+    "searchWords": "escala, tonalidade, círculo"
   },
   "wheel": "Degraus do modo",
   "play": "Executar",
@@ -76,7 +77,7 @@
   "changeIt": "Mudar",
   "hint": "Clique em um passo da roda para colocar ou tirar. O do sempre fica.",
   "status": "{mode}: notas: {count}, passos {gaps}",
-  "made": "Os blocos de modo foram feitos. Desfazer tira eles de volta.",
+  "made": "Os blocos de modo foram feitos. Desfazer na barra de cima tira eles de volta.",
   "exportScala": "Salvar como arquivo .scl",
   "exportJson": "Salvar como arquivo .json",
   "importMode": "Importar um arquivo .scl ou .json",

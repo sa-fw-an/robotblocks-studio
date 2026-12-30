@@ -34,12 +34,11 @@ export function pieceState(litPiece: number | undefined, piece: number): string 
   return litPiece === piece ? 'playing' : undefined;
 }
 
-/** The steps an arrow key moves a piece's end by: forwards is right, or left in a right-to-left language. */
+/** The steps an arrow key moves a piece's end by: forwards is right. */
 export function stepsOfKey(event: KeyboardEvent): number {
   if (event.altKey || event.ctrlKey || event.metaKey) return 0;
-  const isRightToLeft = getComputedStyle(event.currentTarget).direction === 'rtl';
-  if (event.key === 'ArrowRight') return isRightToLeft ? -1 : 1;
-  if (event.key === 'ArrowLeft') return isRightToLeft ? 1 : -1;
+  if (event.key === 'ArrowRight') return 1;
+  if (event.key === 'ArrowLeft') return -1;
   return 0;
 }
 
@@ -79,6 +78,7 @@ export function RulerRow(props: RulerRowProps): ReactNode {
     <li className="rhythm-maker-ruler">
       <button
         type="button"
+        dir="auto"
         className="rhythm-maker-play"
         aria-pressed={isPlaying}
         onClick={props.onPlay}

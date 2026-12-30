@@ -22,12 +22,12 @@ The tool reads nothing from the block's mouth. The tools list opens it too.
 - **Choose a music file** opens the browser's file picker, which offers every file ending a reader
   reads. The ending chooses the reader, so `song.MID` is read as MIDI. The file is read at once,
   and its parts are listed in a table: a box to choose each, its name (or "Part 2"), its instrument
-  (or Drums), and how many notes and blocks it makes. Every part starts chosen.
+  (or Drums), and how many notes and blocks it makes. Every part starts chosen. The status line
+  says so when the reader moved notes to a grid.
 - **A file of several tunes**, like an ABC tune book, shows a Tune dropdown, named by each tune's
   title (or "Tune 2"). The table lists the chosen tune's parts.
 - **Add to project** adds the chosen parts as Start stacks, side by side, in one edit step.
-- **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count, so
-  you can choose fewer parts first. Adding is still allowed.
+- **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count. Adding is still allowed.
 - **A file that can't be read** is said kindly: an ending no reader reads, a file the browser
   can't read, a song with no notes, a song whose odd note lengths need more than a billion steps a whole note, or the reader's own problem, in the reader's own words.
   Nothing is added.
@@ -102,21 +102,21 @@ from the start of the song, so a file that writes its notes exactly, like ABC, n
 
 - `tools`: the Tool blocks palette, and `addStacksStep` to add every part in one edit step.
 - `music`: `music.key`'s `spellPitch`, to name pitches the file doesn't spell; and its blocks.
-- `drums`, `logic`: the blocks the stacks are made of.
+- `drums`, `logic`: the blocks of the stacks, and each drum's staff place (`drums.names`).
 - `sound`: the instrument names shown in the table (`sound.names`).
-- `score`: the General MIDI table the MIDI exporter writes by (`general-midi.ts` reads it back).
+- `score`: the General MIDI lookups, by the numbers the MIDI exporter writes (`general-midi.ts`).
 
 ## Services it gives
 
 - `import-song` (`ImportSongService` in `services.ts`), for readers: `addReader`, `listReaders`,
-  `instrumentOf(program)` and `drumOf(key)` (the score's table read back, a drum by its short
+  `instrumentOf(program)` and `drumOf(key)` (from the score, a drum by its short
   name, like `splash` for 55; else the piano or the kick), and `drumOfKeyAt(key, placed)`, which
   keeps a notation file's placed drum if the key is one of its keys.
 - `addSong(song)`: adds every part of a song as Start stacks in one edit step, as **Add to
   project** does, or gives false when its note lengths are too odd to write, for a plugin that makes a song itself, like the AI Tune Maker.
 - `drumOnStaff(step, octave, head, isOneLineStaff)`: the kit sound at a place on a drum staff, by
-  the drum key the sheet music exporters write (`staff-drums.ts`); an empty head reads as the first
-  sound there, an unused place as the kick, and a one-line staff skips the pedal hi-hat, low tom and high tom places.
+  the drum key the sheet music exporters write (`staff-drums.ts`); an empty head reads as the
+  place's main sound, an unused place as the kick, and a one-line staff skips the pedal hi-hat, low tom and high tom places.
 - `playOrder(bars)`: the bars in played order, for files with repeats. A repeat goes back to the
   last forward repeat sign, or to just after the last repeat or last ending. Each ending (volta)
   plays only on its own passes; with endings, the repeat plays as many times as the largest

@@ -6,7 +6,8 @@
   },
   "lego-scanner": {
     "label": "lego skaneri",
-    "help": "LEGO skanerini açmaq üçün kliklə. Sadə fonda rəngli kərpiclərin fotosunu çək və ya seç: hər kərpic notaya çevrilir."
+    "help": "LEGO skanerini açmaq üçün kliklə. Sadə fonda rəngli kərpiclərin fotosunu çək və ya seç: hər kərpic notaya çevrilir.",
+    "searchWords": "kərpic, kamera, foto"
   },
   "choosePicture": "Şəkil seç",
   "columns": "Sütunlar",

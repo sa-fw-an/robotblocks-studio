@@ -36,6 +36,11 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   music from `music.settings` (the project's settings, else the preset's, else music's
   defaults), as Play starts.
   The score's tempo is the first part's.
+- A `wait` in seconds is a rest, though the music doesn't count it: in a project with a `wait` block, any
+  silence between two notes of a thread that the music doesn't count is written. Its length is
+  worked out at the speed of the note before it, and rests are kept to the nearest sixteenth note,
+  counted over all the waits so far (`waits.ts`). The Live score writes the same rests. A wait
+  after the last note, and one shorter than a thirty-second note, is not written.
 - A stack that starts after the first one, as on a broadcast, rests until its place in the first
   one's music, to the nearest sixteenth note (`late-start.ts`). It shares the first one's pickup.
   The Live score counts each turtle's bars from its own first note instead.
@@ -46,6 +51,8 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   A meter no sheet music can show, like 7 beats of 1/997, is left out (`canWriteMeter`).
 - A note is written for at most 1000 whole notes, and a part for about 20,000 bars, so a slip like
   a note of 100000 can't fill the computer's memory.
+- Each part has its own thread's bars. A caller can ask for `shared` bars instead, as MusicXML needs: when the
+  threads' meters or pickups differ, every part is written in the first thread's bars (`shared-bars.ts`).
 - A pickup is the stack's first `music.pickup` block's typed length. It makes the first bar
   short: LilyPond writes `\partial`, MusicXML marks bar 0 implicit, and ABC just writes the short
   bar. A pickup as long as a bar is ignored.
@@ -70,29 +77,25 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   are two eighth rests (Gould, "Behind Bars"). A rest
   filling a whole bar is one whole-bar rest in any meter (`R1*3/4` in LilyPond, a measure rest
   in MusicXML, `Z` in ABC).
-- Drums follow the standard drum key (the Percussive Arts Society's, as Gould's "Behind Bars"
-  gives it), in `drum-names.ts`. On the five-line drum kit staff: pedal hi-hat × on D4 (below
-  the staff), kick, heavy kick and bass drum F4 (bottom space), floor tom A4, low tom B4, snare
-  and its hard, soft and roll kinds C5, clap × on C5, tom and mid tom D5, high tom E5, cowbell
-  and high cowbell a triangle on E5, ride bell a diamond on F5, hi-hat and its closed and open
-  kinds × on G5, crash × on A5, splash a diamond on B5. Every other sound (cup
-  drum, darbuka, taiko, the bells, the effects, the animals and the noises) goes on a one-line
-  staff, the percussion line, named in words where the sound changes. Each drum carries its name
-  in the language shown, from the `drums.names` service, its LilyPond drum name, and its General
-  MIDI drum key, from `general-midi.ts` (a sound without one plays as the bass drum, 36).
-- **General MIDI** has one table each way, in `general-midi.ts`: each instrument with its
-  programs (counted from 0, as a file writes them) and each drum with its drum keys. A file gets
-  the first one listed; a program or key reads back as the first sound that lists it. So every
-  instrument and drum with a General MIDI sound of its own comes back as itself (but the sawtooth,
-  which shares 81 with the default electronic synth, reads back as that), and one
-  without, like the mandolin or the taiko, writes its nearest (acoustic guitar, low floor tom).
+- Drums follow the standard drum key. The drums plugin says where each sound of the kit goes on
+  the five-line drum kit staff, and `score-drum.ts` writes it there. Every other sound (like the
+  taiko, the gong, the effects and the noises) goes on a one-line staff, the percussion line, named
+  in words where the sound changes. Each drum carries its name in the language shown, its LilyPond
+  drum name, and its General MIDI drum key (a sound without one plays as the bass drum, 36).
+- **General MIDI** numbers come from the sounds' own plugins: each instrument's programs (counted
+  from 0, as a file writes them) from `sound.names`, and each drum's keys from `drums.names`. A
+  file gets the number a sound `writes`; a number reads back as the one sound that `reads` it, or
+  as the piano or the kick when none does (`general-midi.ts`). So every instrument and drum with a
+  General MIDI sound of its own comes back as itself (but the sawtooth, which shares 81 with the
+  default electronic synth, reads back as that), and one without, like the mandolin or the taiko,
+  writes its nearest (acoustic guitar, low floor tom).
 
 ## Known limits
 
 - Swing and harmonics get no markings.
 - A note from `note-seconds` has a length in seconds and no note value, so sheet music leaves it out.
-- Notes inside notes are not written as separate voices: a thread plays one note after another, so its part
-  never has two notes at once.
+- Notes inside notes are not written as separate voices. A drum an action plays on every note is written at its
+  note, but a pitch played over another pitch by such an action is written after it.
 
 ## Blocks
 
@@ -106,9 +109,11 @@ played at or after it (`heard-run.ts`). An unrecorded note before a recorded one
 
 ## Needs
 
+- `sound`: each instrument's General MIDI programs, through `sound.names`.
 - `music`: the score is made from music's messages, and starts at `music.settings`.
 - `logic`: the record notation block sits in its Extras palette.
-- `drums` (optional): the names of the drums, through `drums.names`. Without it, no drum plays.
+- `drums` (optional): each drum's name, staff place and General MIDI keys, through `drums.names`.
+  Without it, no drum plays.
 
 ## Services it gives
 

@@ -7,6 +7,7 @@
   "nothingPlayedYet": "In questa esecuzione non ha ancora suonato nessuna nota, quindi non c'è niente da salvare.",
   "record-notation": {
     "label": "registra la notazione",
-    "help": "Inizia a registrare le note che questa pila suona da qui in poi, per i blocchi di salvataggio. Quando una pila registra, questi blocchi scrivono solo le note registrate."
+    "help": "Inizia a registrare le note che questa pila suona da qui in poi, per i blocchi di salvataggio. Quando una pila registra, questi blocchi scrivono solo le note registrate.",
+    "searchWords": "spartito, partitura, pentagramma"
   }
 }

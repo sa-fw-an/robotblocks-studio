@@ -18,13 +18,13 @@
   },
   "when-clicked": {
     "label": "when stage clicked",
-    "help": "Runs its stack each time the stage is clicked while the program runs.",
+    "help": "Runs the blocks inside each time the stage is clicked while the program runs.",
     "searchWords": "event, mouse, press, touch"
   },
   "when-turtle-clicked": {
     "label": "when turtle clicked",
     "slots": { "turtle": "turtle" },
-    "help": "Runs its stack when a turtle is clicked. Type the name of the turtle's start block, or leave it empty for any turtle.",
+    "help": "Runs the blocks inside when a turtle is clicked. Type the name of the turtle's start block, or leave it empty for any turtle.",
     "searchWords": "event, mouse, press, touch"
   },
   "when-cursor-over": {

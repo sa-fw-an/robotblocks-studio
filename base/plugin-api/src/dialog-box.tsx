@@ -3,6 +3,7 @@ import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { useBlockBehindDialog } from './block-behind';
 import { useContractOnClose } from './close-motion';
+import { useCloseOnBack } from './close-on-back';
 import { useFocusReturn } from './focus-return';
 import { IconButton } from './icons';
 
@@ -23,6 +24,8 @@ export type DialogBoxProps = {
   isDestructive?: boolean;
   // The name of a close button (an X) beside the title. It does what Escape does. Left out, there is none.
   closeWords?: string;
+  // Escape does nothing, for words that show only once and must not go by accident.
+  ignoresEscape?: boolean;
 };
 
 function DialogButtons({
@@ -31,8 +34,9 @@ function DialogButtons({
   other,
   isDestructive = false,
 }: DialogBoxProps): ReactNode {
+  const isThree = cancel !== undefined && other !== undefined;
   return (
-    <div className="rbs-dialog-box-buttons">
+    <div className={`rbs-dialog-box-buttons${isThree ? ' is-three' : ''}`}>
       {cancel !== undefined && (
         <button type="button" onClick={cancel.press}>
           {cancel.words}
@@ -61,7 +65,7 @@ function DialogTop({ titleId, title, closeWords, close }: DialogTopProps): React
   );
 }
 
-// It takes the focus as it opens: a text box first, else the main answer, else Cancel, which comes first
+// It takes the focus as it opens: a text box first, with its words chosen so typing replaces them, else the main answer, else Cancel, which comes first
 // when the answer can't be undone.
 function focusFirstAnswer(layer: HTMLElement): void {
   const answer =
@@ -69,6 +73,7 @@ function focusFirstAnswer(layer: HTMLElement): void {
     layer.querySelector<HTMLElement>('.is-primary') ??
     layer.querySelector<HTMLElement>('.rbs-dialog-box-buttons button');
   answer?.focus();
+  if (answer instanceof HTMLInputElement) answer.select();
 }
 
 // Escape answers the dialog, also with the focus on Stop or on nothing. Gives back what hears it inside.
@@ -99,7 +104,7 @@ function useEscape(layer: RefObject<HTMLElement | null>, press: () => void) {
   };
 }
 
-/** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape cancels.
+/** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape and the browser's Back cancel.
  * What is behind it waits, all but Stop. */
 export function DialogBox(props: DialogBoxProps): ReactNode {
   const titleId = useId();
@@ -112,12 +117,18 @@ export function DialogBox(props: DialogBoxProps): ReactNode {
   }, []);
   useContractOnClose(layer);
   const closing = props.cancel ?? props.confirm;
-  const cancelOnEscape = useEscape(layer, closing.press);
+  const cancel = () => {
+    if (props.ignoresEscape !== true) closing.press();
+  };
+  const cancelOnEscape = useEscape(layer, cancel);
+  useCloseOnBack(cancel);
   // Drawn on the page itself, so no panel it opened from can clip it or cover it.
   return createPortal(
     <div ref={layer} className="rbs-dialog-layer">
       <form
         className="rbs-dialog rbs-dialog-box"
+        // The browser's own bubble may speak another language than the app, so each form says what is missing.
+        noValidate
         role={props.role}
         aria-labelledby={titleId}
         aria-describedby={bodyId}

@@ -6,7 +6,8 @@
   },
   "mode-wheel": {
     "label": "mod çarkı",
-    "help": "Mod çarkını açmak için tıkla. Onun modundan başlamak için içine bir tonu ayarla bloğu koy."
+    "help": "Mod çarkını açmak için tıkla. Onun modundan başlamak için içine bir tonu ayarla bloğu koy.",
+    "searchWords": "dizi, ton, çember"
   },
   "wheel": "Moddaki adımlar",
   "play": "Çal",
@@ -76,7 +77,7 @@
   "changeIt": "Değiştir",
   "hint": "Eklemek ya da çıkarmak için çarktaki bir adıma tıkla. Do her zaman kalır.",
   "status": "{mode}: {count} nota, adımlar {gaps}",
-  "made": "Mod blokları yapıldı. Geri Al onları kaldırır.",
+  "made": "Mod blokları yapıldı. Üst çubuktaki Geri Al onları kaldırır.",
   "exportScala": ".scl dosyası olarak kaydet",
   "exportJson": ".json dosyası olarak kaydet",
   "importMode": "Bir .scl ya da .json dosyası içe aktar",

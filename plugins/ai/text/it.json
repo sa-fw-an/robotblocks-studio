@@ -1,6 +1,7 @@
 {
   "title": "Chiedi",
   "description": "Chiedi a un'IA del tuo progetto: un suggerimento quando il programma non va, una melodia creata da poche parole, o una chiacchierata su quello che hai fatto. Serve il server condiviso con la sua parte IA configurata.",
+  "privacy": "Quando invii un messaggio, le tue parole e la chat precedente vanno al server. L'Aiutante, il Costruttore e Riflessione inviano anche i blocchi e il titolo di questo progetto. I suoni e le immagini non vengono inviati, solo i loro nomi.\nIl server li passa alle aziende di IA scelte da chi lo gestisce, o a un'IA sui suoi computer. Se una è occupata, può essere chiesto a un'altra. Quello che conservano dipende dalle loro regole.\nIl server non conserva niente della chat, e questo browser la dimentica quando chiudi Chiedi. Resta solo il riassunto di una Riflessione, nel tuo progetto.",
   "tools": {
     "ask": "Chiedi",
     "askButton": "Chiedi all'IA",
@@ -42,15 +43,18 @@
   },
   "debugger": {
     "label": "debugger IA",
-    "help": "Clicca per aprire Chiedi come Aiutante: parla del tuo programma, ricevi un suggerimento quando non va, o chiedigli di creare o cambiare un progetto intero."
+    "help": "Clicca per aprire Chiedi come Aiutante: parla del tuo programma, ricevi un suggerimento quando non va, o chiedigli di creare o cambiare un progetto intero.",
+    "searchWords": "aiuto, correggere, errore"
   },
   "tune-maker": {
     "label": "crea melodie IA",
-    "help": "Clicca per aprire Chiedi come Crea melodie: parla della melodia che vuoi, cambiala con poche parole e aggiungila come blocchi."
+    "help": "Clicca per aprire Chiedi come Crea melodie: parla della melodia che vuoi, cambiala con poche parole e aggiungila come blocchi.",
+    "searchWords": "melodia, canzone, comporre"
   },
   "reflection": {
     "label": "riflessione IA",
-    "help": "Clicca per aprire Chiedi per una Riflessione: dopo aver creato un progetto, parlane con un mentore, poi ricevi un riassunto di quello che hai imparato."
+    "help": "Clicca per aprire Chiedi per una Riflessione: dopo aver creato un progetto, parlane con un mentore, poi ricevi un riassunto di quello che hai imparato.",
+    "searchWords": "mentore, chat, pensare"
   },
   "debug": {
     "question": "Fai una domanda, oppure di' cosa creare o cambiare",
@@ -147,10 +151,10 @@
     "badKey": "L'IA non è configurata bene: la chiave del server è sbagliata. Chiedi a chi gestisce il server.",
     "modelNotFound": "L'IA non è configurata bene: il server indica un modello che non c'è. Chiedi a chi gestisce il server.",
     "providerBusy": "L'IA è occupata in questo momento. Aspetta un minuto, poi chiedi di nuovo.",
-    "refused": "L'IA non ha accettato la domanda. Prova a chiederlo con altre parole.",
+    "refused": "L'IA non ha risposto a quella domanda. Prova a chiederlo con altre parole.",
     "providerDown": "L'IA non risponde in questo momento. Riprova più tardi.",
     "badAnswer": "Non si riesce a leggere la risposta dell'IA. Riprova.",
-    "tooLong": "L'IA ha finito lo spazio prima di completare la risposta. Chiedi a chi gestisce il server di scegliere un modello che non pensa prima, oppure di impostare AI_REASONING_EFFORT.",
+    "tooLong": "L'IA ha finito lo spazio prima di completare la risposta. Prova una domanda più corta. Se continua a succedere, dillo a chi gestisce il server.",
     "noCredit": "L'account dell'IA ha finito il credito, quindi riprovare non serve. Chiedi a chi gestisce il server di controllare l'account dell'IA.",
     "tooManyToday": "Oggi hai chiesto molto. Torna domani per chiedere ancora.",
     "allUsedToday": "Chiedi ha già risposto a tutto quello che può per tutti oggi. Riprova domani.",

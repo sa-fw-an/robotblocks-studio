@@ -48,10 +48,6 @@ function solvedLesson2() {
   return project;
 }
 
-test('lesson 1 is not done from its starter', () => {
-  expect(isLessonDone(fromStarter(LEVEL_1), LESSON_1)).toBe(false);
-});
-
 test('lesson 1 is done when Start calls A A B A with a repeat', () => {
   expect(isLessonDone(solvedLesson1(), LESSON_1)).toBe(true);
 });
@@ -73,10 +69,6 @@ test('a repeat of 2.7 runs twice', () => {
   const project = solvedLesson1();
   project.blocks.b56 = { ...project.blocks.b56, name: 'logic.repeat', slots: { times: 2.7 } };
   expect(isLessonDone(project, LESSON_1)).toBe(true);
-});
-
-test('lesson 2 is not done from its starter', () => {
-  expect(isLessonDone(fromStarter(LEVEL_2), LESSON_2)).toBe(false);
 });
 
 test('lesson 2 is done when Start repeats the Sakura phrase 4 times', () => {

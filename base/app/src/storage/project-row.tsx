@@ -3,13 +3,20 @@ import type { KeyboardEvent } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import { fillWords } from '../window/language-files';
+import type { MenuItem } from '../menu';
+import { MenuButton } from '../window/MenuButton';
 import { DAYS_KEPT } from './deleted-projects';
 import type { ProjectSummary } from './project-store';
 
 export type ProjectRowProps = {
   project: ProjectSummary;
   findText: FindText;
-  onOpen: () => void;
+  /** Given only for the project that is open, to mark it. */
+  openWords: string | undefined;
+  /** Not given for the open project itself. */
+  onOpen: (() => void) | undefined;
+  /** Adds the project's blocks to the open one. Not given for the open project itself. */
+  onMerge: (() => void) | undefined;
   onRename: (title: string) => void;
   onDelete: () => void;
   /** Given only when the project has a backup from before an upgrade. */
@@ -45,6 +52,9 @@ function RenameForm(props: {
         <input
           value={title}
           autoFocus
+          onFocus={(event) => {
+            event.target.select();
+          }}
           onChange={(event) => {
             setTitle(event.target.value);
           }}
@@ -119,23 +129,28 @@ export function ActionButton(props: {
 
 function RowActions(props: {
   titleId: string;
+  title: string;
   // The rename form had the focus, so once it is gone Rename takes it back.
   isBackFromRename: boolean;
   findText: FindText;
-  onOpen: () => void;
+  onOpen: (() => void) | undefined;
+  onMerge: (() => void) | undefined;
   onMode: (mode: RowMode) => void;
   onDownloadOldVersion?: () => void;
 }) {
-  const { titleId, findText, onMode, onDownloadOldVersion } = props;
+  const { titleId, findText, onOpen, onMerge, onMode, onDownloadOldVersion } = props;
+  const moreItems: MenuItem[] = [];
+  if (onMerge !== undefined) {
+    moreItems.push({ words: findText('storage.mergeIn'), icon: 'plus', act: onMerge });
+  }
+  if (onDownloadOldVersion !== undefined) {
+    const words = findText('storage.downloadOldVersion');
+    moreItems.push({ words, icon: 'download', act: onDownloadOldVersion });
+  }
   return (
     <span className="rbs-project-buttons">
-      <ActionButton label={findText('storage.open')} titleId={titleId} onClick={props.onOpen} />
-      {onDownloadOldVersion !== undefined && (
-        <ActionButton
-          label={findText('storage.downloadOldVersion')}
-          titleId={titleId}
-          onClick={onDownloadOldVersion}
-        />
+      {onOpen !== undefined && (
+        <ActionButton label={findText('storage.open')} titleId={titleId} onClick={onOpen} />
       )}
       <ActionButton
         label={findText('storage.rename')}
@@ -152,6 +167,13 @@ function RowActions(props: {
           onMode('deleting');
         }}
       />
+      {moreItems.length > 0 && (
+        <MenuButton
+          icon="more"
+          label={fillWords(findText('window.start.projectMore'), { title: props.title })}
+          items={moreItems}
+        />
+      )}
     </span>
   );
 }
@@ -194,6 +216,20 @@ function RowChange(props: {
   );
 }
 
+// When the project last changed. A file can bring a time that can't be read, and then there is nothing to say.
+function RowDetails({ modified, openWords }: { modified: string; openWords: string | undefined }) {
+  const changed = new Date(modified);
+  const hasTime = !Number.isNaN(changed.getTime());
+  const when = { dateStyle: 'medium', timeStyle: 'short' } as const;
+  const language = document.documentElement.lang || undefined;
+  return (
+    <span className="rbs-project-details">
+      {openWords !== undefined && <span>{openWords}</span>}
+      {hasTime && <time dateTime={modified}>{changed.toLocaleString(language, when)}</time>}
+    </span>
+  );
+}
+
 /** One project in My Projects, with its actions: open, rename and delete, and download its old version after an upgrade. */
 export function ProjectRow(props: ProjectRowProps) {
   const { project, findText } = props;
@@ -202,17 +238,19 @@ export function ProjectRow(props: ProjectRowProps) {
   const titleId = useId();
   const title = project.title === '' ? findText('window.untitled') : project.title;
   return (
-    <li className="rbs-project-row">
+    <li className="rbs-project-row" aria-current={props.openWords !== undefined || undefined}>
       <span className="rbs-project-words">
-        <span id={titleId} className="rbs-project-title">
+        <span id={titleId} className="rbs-project-title" dir="auto">
           {title}
         </span>{' '}
-        <time dateTime={project.modified}>{new Date(project.modified).toLocaleString()}</time>
+        <RowDetails modified={project.modified} openWords={props.openWords} />
       </span>
       {mode !== 'renaming' && (
         <RowActions
           titleId={titleId}
+          title={title}
           findText={findText}
+          onMerge={props.onMerge}
           isBackFromRename={isBackFromRename}
           onOpen={props.onOpen}
           onMode={(newMode) => {

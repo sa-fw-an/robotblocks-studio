@@ -41,6 +41,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `PORT` | The port. Default 8787. |
 | `HOST` | Who can reach the server. Default `127.0.0.1`: this computer only. `0.0.0.0` lets other computers on the network in. |
 | `ALLOWED_ORIGINS` | The app pages allowed to call the server, split by commas. Default: the dev app and the preview. |
+| `PUBLIC` | `yes` when people on the internet can reach the server. Then it starts only with safe settings ([run-a-public-server.md](../handbook/run-a-public-server.md)). An https address in `ALLOWED_ORIGINS` means the same. Default: off. |
 | `TRUST_PROXY` | `yes` when the server sits behind a proxy, like a tunnel or a web server in front of it. Then a caller's address is the last one in the `X-Forwarded-For` header, the one the proxy adds. A caller can write the ones before it, so they are never used. Default: off. |
 | others | Each feature reads its own, like `AI_MODEL` or `GIT_PLANET`. |
 
@@ -59,14 +60,14 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `unsent-answers.ts` | Counts big answers until their callers have read them, for rooms and Planet, and cuts off a reader that takes nothing for a minute, or isn't done after two. |
 | `open-calls.ts` | Lets one caller keep 700 calls open at once, event streams too, then answers 429. |
 | `cors.ts` | The headers that let an allowed app page read the answers. |
-| `container/` | The public server's containers: the image, the door, the exit and their settings. |
+| `container/` | The public server's containers: the image, the door, the exit and their settings, and the script that backs up Planet. |
 | `moderate-planet.ts` | The command that lists reports, projects, accounts and reported playlists, and deletes a project, an account or a playlist from Planet. |
 | `features.ts` | The list of every feature. |
 | `caller-group.ts` | The group a caller's address counts in: an IPv6 address by its /56, any other as itself. |
 | `rate-limit.ts` | Counts each caller's calls in a window of time, for routes anyone can call. A caller quiet for a whole window is forgotten. |
 | `rooms/` | The `rooms` feature's parts: several people editing one project together. |
 | `routes/` | One file for each feature, plus `health.ts` and `events.ts`, the connection the app keeps open. |
-| `ai/` | The `ai` feature's parts: asking any AI provider, what it knows about the app's blocks (`ai/data/`), and each AI tool's question. |
+| `ai/` | The `ai` feature's parts: asking any AI provider, what the app tells it about its blocks, and each AI tool's question. |
 | `git-planet/` | The `planet` feature's parts: sharing projects as GitHub repos. |
 
 ## Planet

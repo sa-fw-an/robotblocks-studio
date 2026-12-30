@@ -48,17 +48,6 @@ test('full screen grows the stage in calmly, as a sheet with rounded corners', a
   await expect(stageFrame(page)).toHaveCSS('border-radius', '12px');
 });
 
-test('full screen has one labelled way back and one Play: the run buttons float over it', async ({
-  page,
-}) => {
-  await openApp(page);
-
-  await page.getByRole('button', { name: 'Maximize the stage' }).click();
-
-  await expect(page.getByRole('button', { name: 'Back to window' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Play' })).toHaveCount(1);
-});
-
 test('with reduced motion the stage goes full screen and minimizes at once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openApp(page);

@@ -1,6 +1,7 @@
 {
   "title": "Liens web",
   "description": "Ouvre d'autres projets par un lien, prend un nombre de la page qui a ouvert l'app et lui renvoie un résultat.",
+  "privacy": "Quand un lien a ouvert cette appli avec un nombre à utiliser ou un endroit où envoyer un résultat, des blocs peuvent lire l'un et envoyer l'autre. Ils n'atteignent que le site de cette appli et son serveur.",
   "palettes": {
     "links": "Liens"
   },
@@ -9,7 +10,8 @@
     "slots": {
       "value": "valeur"
     },
-    "help": "Envoie une valeur à la page qui a ouvert cette app, à l'adresse donnée par son lien comme outurl."
+    "help": "Envoie une valeur à la page qui a ouvert cette app, à l'adresse donnée par son lien comme outurl.",
+    "searchWords": "lien, web, page"
   },
   "link-input": {
     "label": "entrée du lien",
@@ -20,7 +22,8 @@
     "slots": {
       "address": "adresse"
     },
-    "help": "Ouvre un projet de cette app dans un nouvel onglet, comme /?id=rain-song&run=true."
+    "help": "Ouvre un projet de cette app dans un nouvel onglet, comme /?id=rain-song&run=true.",
+    "searchWords": "lien, web, page"
   },
   "open-palette": {
     "label": "ouvrir la palette",

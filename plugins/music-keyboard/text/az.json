@@ -1,13 +1,15 @@
 {
   "title": "Musiqi klaviaturası",
   "description": "Notaları pianino düymələrində, kompüter düymələrində və ya MIDI klaviaturasında çal və onları nota bloklarına yaz.",
+  "privacy": "MIDI klaviatura yalnız onu bu alətdə qoşandan sonra istifadə olunur. Tətbiq hansı düymələri basdığını oxuyur, amma heç yerə göndərmir.",
   "templates": {
     "music-keyboard": "musiqi klaviaturası",
     "chromatic-keyboard": "xromatik klaviatura"
   },
   "music-keyboard": {
     "label": "musiqi klaviaturası",
-    "help": "Musiqi klaviaturasını açmaq üçün kliklə: notaları çal və onları nota bloklarına yaz."
+    "help": "Musiqi klaviaturasını açmaq üçün kliklə: notaları çal və onları nota bloklarına yaz.",
+    "searchWords": "piano, dillər, çal"
   },
   "play": "Səsləndir",
   "stop": "Dayandır",

@@ -10,6 +10,7 @@
   "addParts": "Añadir al proyecto",
   "noFile": "Elige un archivo de música ({types}). Cada parte de la canción se convierte en su propia pila de Empezar, y todas suenan a la vez.",
   "fileRead": "El archivo está leído. Elige las partes que quieres añadir.",
+  "fileReadMoved": "El archivo está leído. Algunas notas empiezan entre dos líneas de la cuadrícula, así que se movieron un poco y pueden sonar desiguales. Elige las partes que quieres añadir.",
   "added": "Las partes se añadieron como pilas de Empezar. Un solo deshacer las quita todas.",
   "unknownType": "Importar música no puede leer ese tipo de archivo.",
   "notReadable": "No se pudo leer ese archivo.",

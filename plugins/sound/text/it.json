@@ -1,6 +1,7 @@
 {
   "title": "Suono",
   "description": "Strumenti e sintetizzatori, suonati in momenti esatti, a tempo con il programma.",
+  "privacy": "L'app chiede il microfono solo quando premi Suona in un progetto che ascolta, o quando lo avvii in uno strumento. Il suono viene elaborato su questo dispositivo e non viene inviato da nessuna parte.\nViene conservato solo quello che registri nel Campionatore, come suono nel tuo progetto. Va ovunque mandi il progetto.",
   "hint": "Suono",
   "hints": {
     "loading": "Sto caricando i suoni…",
@@ -8,6 +9,7 @@
     "pausedByDevice": "Il suono è stato messo in pausa. Tocca per riattivarlo."
   },
   "notLoaded": "Non è stato possibile caricare alcuni suoni.",
+  "noInstrument": "Non c'è nessun suono chiamato {name}, quindi al suo posto suona un sintetizzatore semplice.",
   "picker": {
     "label": "Strumento",
     "families": "Tipo di strumento",

@@ -21,15 +21,15 @@ A click on a piece does what the mode says, and in the rows a drag along the pie
 - **Rest**: makes it silent, or sounding again;
 - **Tap**: shows a pad to tap a rhythm on. Pick the ruler, by its chip or by a click on one of its pieces, and press **Start tapping**: four clicks count in at the project's tempo, then the click goes on, and each tap, by pointer or Space, starts a new piece. The last piece lasts as long as its tap is held. Each tap goes to the nearest place on the **Smallest length** (1/12 is a triplet). **Keep rhythm**, or Enter, puts the rhythm in the ruler; Escape drops it.
 
-**Circle view** shows the same rulers as a circle: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Right to left, the rings go round the other way, as the rulers run right to left. Pressing Rows shows the rows again.
+**Circle view** shows the same rulers as a circle: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Pressing Rows shows the rows again.
 
 **Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again until **Stop**. Each ruler loops on its own length.
 
-The rulers are kept in the project for the tool block (`toolWindow.saveWork`), so closing it and opening it again from the same tool block brings them back. Rulers an older project keeps in one tool-wide setting (`app.toolSaved.rhythm-maker.ruler`) are read once for their tool block when it has none of its own (an upgrade step in `saved-rulers.ts`). Kept rulers are used only while the block's drums and instruments are the same; **Clear** goes back to the block's setup.
+The rulers are kept in the project for the tool block (`toolWindow.saveWork`), so closing it and opening it again from the same tool block brings them back. Rulers an older project keeps in one tool-wide setting (`app.toolSaved.rhythm-maker.ruler`) are read once for their tool block when it has none of its own (an upgrade step in `saved-rulers.ts`). When the block's drums or instruments have changed, the rulers of the sounds still there stay and a new sound's ruler comes from the block; **Clear** goes back to the block's setup.
 
 Undo takes back the tool's own changes. Saving writes one edit step, so one undo in the workspace takes it all back:
 
-- **Save rhythms**: one action of `music.rhythm` blocks, merged from every ruler;
+- **Save rhythms**: one action of `music.rhythm` blocks, merged from every ruler: a piece starts where any ruler's sound starts. Where every ruler rests it is a `music.note` holding a `music.rest`;
 - **Save drum machine**: an action for each ruler, of `music.note` blocks holding its drum or a rest, with `logic.repeat` around pieces in a row that are alike. An instrument ruler's notes hold middle C (`music.pitch` C 4) and sit inside a `music.set-instrument` of its instrument.
 
 The parts, each in its own file:

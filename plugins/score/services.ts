@@ -1,10 +1,8 @@
 import type { ExportCtx, Fraction, Project, SentMessage } from '@rbs/plugin-api';
+import type { KitPlace } from '../drums/services';
 
 /** A written pitch: a letter `C` to `B`, how many semitones it is raised (1) or lowered (-1), and its octave, where C4 is middle C. */
 export type ScorePitch = { step: string; alter: number; octave: number };
-
-/** A drum's note head shape, by MusicXML's names: `normal` is round, `x` a cross. */
-export type DrumHead = 'normal' | 'x' | 'diamond' | 'triangle';
 
 /** A drum as sheet music writes it, by the standard drum key: its sound and name in the language shown, its LilyPond drum name, its line or space, its head, its staff, and its General MIDI drum key. A sound outside the drum kit goes on the one-line percussion staff (the percussion line). */
 export type ScoreDrum = {
@@ -13,7 +11,7 @@ export type ScoreDrum = {
   lilypondName: string;
   step: string;
   octave: number;
-  head: DrumHead;
+  head: KitPlace['head'];
   staff: 'kit' | 'line';
   midiKey: number;
 };
@@ -168,16 +166,28 @@ export type SungNote = {
   verseCount: number;
 };
 
+/** Whose bars a part is written in: its `own` thread's, or bars `shared` by every part, for a file whose bars start together in every part. */
+export type ScoreBars = 'own' | 'shared';
+
 /** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score. */
 export type ScoreService = {
   /** Renders the project for an exporter, cutting a `forever` at 10 minutes, and turns its `music.notePlayed` messages into a score. Each part starts at the project's starting music, as Play does. With pitches between two keys it warns once that the file lists them. Undefined, after a warning that there is nothing to save, when no note played. */
-  read(project: Project, ctx: Pick<ExportCtx, 'render'>): Promise<Score | undefined>;
+  read(
+    project: Project,
+    ctx: Pick<ExportCtx, 'render'>,
+    bars?: ScoreBars,
+  ): Promise<Score | undefined>;
   /** When the live run is heard at this run time, reads what it played before then as sheet music and hands it to `use`, for the blocks that save a score while a program runs. Without the sound of each note, no volume marks are written. Warns, and skips `use`, when no note played yet. Does nothing in a headless render, like an export. */
-  readWhenHeard(runTime: number, use: (score: Score) => void): void;
+  readWhenHeard(runTime: number, use: (score: Score) => void, bars?: ScoreBars): void;
   /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
   writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore;
   /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */
   pickupOf(project: Project, stack: string): Fraction | undefined;
+  /** Counts one thread's waits in seconds in this project, from the run time it started at. Give it each note the thread plays, in order: it gives the rest its waits have put before that note, in whole notes, as `read` writes it. */
+  countWaits(
+    project: Project,
+    startedAt: number,
+  ): (note: Pick<HeardNote, 'start' | 'value' | 'at' | 'seconds'>) => Fraction;
   /** Whether any note of the project has words, without playing it. */
   hasLyrics(project: Project): boolean;
   /** Reads the messages of one run, live or rendered, in the order they were sent, and gives each `music.notePlayed` as a sung note, by the same rule for words as `read`. A muted stack's notes keep their words, so people can sing them. `readProject` gives the project that is playing. */

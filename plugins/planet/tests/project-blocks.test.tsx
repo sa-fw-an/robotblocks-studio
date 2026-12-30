@@ -92,6 +92,19 @@ test('a project is fetched only once its card comes into view', async () => {
   });
 });
 
+test('a stage picture is fetched only once its card comes into view', async () => {
+  const row = { ...ROW, hasThumbnail: 1 };
+  const calls = fakeServer({ ...SAVED, '/allRepos': { ...LIST['/allRepos'], data: [row] } });
+  await showCard();
+  expect(calls.some((call) => call.path.startsWith('/thumbnail'))).toBe(false);
+
+  comeIntoView();
+
+  await vi.waitFor(() => {
+    expect(calls.some((call) => call.path.startsWith('/thumbnail'))).toBe(true);
+  });
+});
+
 test('a new theme draws the blocks again in its colours', async () => {
   fakeServer(SAVED);
   const { blocksPicture } = await showCard();

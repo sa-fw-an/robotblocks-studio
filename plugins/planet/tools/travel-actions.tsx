@@ -75,9 +75,6 @@ function moreActions({ planet, target, ask }: ActionsProps): Action[] {
     if (readSession(planet.state) === undefined) planet.state.askToSignIn(null);
     else ask({ kind: 'details', target });
   };
-  const branch = () => {
-    ask({ kind: 'branch', target });
-  };
   const duplicate = () => {
     planet.remix(target, true);
   };
@@ -86,7 +83,6 @@ function moreActions({ planet, target, ask }: ActionsProps): Action[] {
   };
   return [
     { words: find('edit'), icon: 'pen', look: 'is-quiet', act: edit },
-    { words: find('branch'), icon: 'branch', look: 'is-quiet', act: branch },
     { words: find('duplicate'), icon: 'duplicate', look: 'is-quiet', act: duplicate },
     { words: find('download'), icon: 'download', look: 'is-quiet', act: download },
   ];

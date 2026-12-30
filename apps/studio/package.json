@@ -2,13 +2,14 @@
   "name": "@rbs/studio",
   "license": "AGPL-3.0-or-later",
   "private": true,
-  "version": "0.17.0",
+  "version": "0.18.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build -c vite.player.config.ts && vite build && node --env-file-if-exists=.env.local ../../scripts/check-outside-links.ts dist",
     "preview": "vite preview",
     "example-pictures": "node example-pictures/make-pictures.ts",
+    "ask-check": "node ask-check/start.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p sw"
   },
   "dependencies": {
@@ -27,7 +28,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "happy-dom": "^21.0.4",
     "typescript": "6.0.3",
-    "vite": "^8.3.4",
+    "vite": "^8.3.8",
     "vite-plugin-pwa": "^2.0.0",
     "workbox-build": "^7.4.1",
     "workbox-cacheable-response": "^7.4.1",

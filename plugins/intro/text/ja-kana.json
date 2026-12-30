@@ -6,13 +6,13 @@
     "first": "RobotBlocks",
     "second": "Studio"
   },
-  "tagline": "つなげて、ならして、つくろう。",
+  "tagline": "ブロックで おんがくと えを つくろう",
   "captions": {
     "quiet": "むかし、せかいは しずか でした。",
     "firstBlock": "ある ひ、だれかが さいしょの ブロックを つなげました。",
     "townWakes": "ブロックが ひとつずつ おとを ならし、まちが めを さましました。",
     "turtleDraws": "タートルも めを さまして、えを かきはじめました。",
-    "yourTurn": "さあ、きみの ばん です。"
+    "yourTurn": "さあ、あなたの ばん です。"
   },
   "blocks": {
     "start": "スタート",

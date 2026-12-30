@@ -75,7 +75,7 @@ test('a project from before accounts opens with its key, until its maker claims 
   expect(body).toMatchObject({ data: [{ maker: 'ana' }] });
 });
 
-test('a project with no key and no owner is nobody`s, not everybody`s', async () => {
+test('a project with no key and no owner is nobody’s, not everybody’s', async () => {
   const address = await startPlanet();
   getDb().prepare("INSERT INTO projects (repoName) VALUES ('keyless')").run();
 
@@ -119,7 +119,7 @@ test('my projects have the hidden ones too, and a maker page only the published 
   expect(named((await send(address, 'GET', '/search?q=cleo')).body)).toEqual(['cleo-shown']);
 });
 
-test('deleting an account takes its projects and sessions with it, and nobody else`s', async () => {
+test('deleting an account takes its projects and sessions with it, and nobody else’s', async () => {
   const address = await startPlanet();
   const dan = sendAs('dan');
   await dan(address, 'POST', '/create', { repoName: 'dan-song', projectData: 'b25l' });

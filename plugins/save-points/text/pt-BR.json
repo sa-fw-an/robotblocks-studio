@@ -24,11 +24,13 @@
   "made": "Ponto de salvamento criado.",
   "renamed": "Ponto de salvamento renomeado.",
   "deleted": "Ponto de salvamento excluído.",
-  "restored": "Ponto de salvamento restaurado. Desfazer traz de volta o que você tinha antes.",
+  "restored": "Ponto de salvamento restaurado. O que você tinha antes também fica guardado como ponto de salvamento.",
   "restoreStep": "Restaurar ponto de salvamento",
   "restoreFailed": "Não dá para restaurar este ponto de salvamento. O seu projeto está como estava.",
   "storageFailed": "Não foi possível gravar os pontos de salvamento neste navegador. O armazenamento pode estar cheio.",
   "toolLine": "Guarde versões do seu projeto e traga de volta",
   "beforeOpening": "Antes de abrir {title}",
-  "beforeOpeningUntitled": "Antes de abrir outro projeto"
+  "beforeOpeningUntitled": "Antes de abrir outro projeto",
+  "beforeRestoring": "Antes de restaurar {name}",
+  "beforeGoingBack": "Antes de voltar"
 }

@@ -122,3 +122,13 @@ test('select mode shows no hint in an empty workspace, where there is nothing to
 
   expect(screen.queryByRole('button', { name: 'Done' })).toBeNull();
 });
+
+test('Select blocks gives the workspace the focus, so Ctrl A selects every block at once', async () => {
+  const mounted = await mountEditor(project);
+  screen.getByRole('button', { name: 'Select blocks' }).focus();
+
+  press('Select blocks');
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'a', ctrlKey: true });
+
+  expect(mounted.editor.view.getState().selection).toHaveLength(stackTops(mounted).length);
+});

@@ -8,7 +8,7 @@ import info from '../plugin';
 
 // A plugin's tests may not import another plugin, so its need is a stand-in that keeps the readers,
 // and the api each was added with.
-function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[] = []) {
+function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[]) {
   const service: Pick<ImportSongService, 'addReader'> = {
     addReader: (reader, readerApi) => {
       readers.push(reader);
@@ -25,16 +25,12 @@ function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[] 
   );
 }
 
-test('the plugin loads with only its needs and adds a reader of .abc files', async () => {
+test('the plugin loads with only its needs and adds a reader of .abc files with its own api', async () => {
   const readers: SongFileType[] = [];
-  await startWithOnlyItsNeeds(readers);
+  const readerApis: PluginApi[] = [];
+  const kernel = await startWithOnlyItsNeeds(readers, readerApis);
 
   expect(readers.map((reader) => reader.extensions)).toEqual([['.abc']]);
-});
-
-test('it adds its reader with its own api, so its problems are said in its words and its files open from the app', async () => {
-  const readerApis: PluginApi[] = [];
-  const kernel = await startWithOnlyItsNeeds([], readerApis);
-
+  // Its own api, so its problems are said in its words and its files open from the app.
   expect(readerApis).toEqual([kernel.apiFor('import-abc')]);
 });

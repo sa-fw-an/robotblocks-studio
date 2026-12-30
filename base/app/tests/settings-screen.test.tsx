@@ -183,13 +183,14 @@ test('a slow speed outside 0.1 to 2 seconds is not kept', async () => {
   const dialog = openSettings();
   fireEvent.click(within(dialog).getByRole('button', { name: 'General' }));
 
-  fireEvent.change(within(dialog).getByRole('spinbutton', { name: 'Slow speed' }), {
-    target: { value: '9' },
-  });
-  fireEvent.change(within(dialog).getByRole('spinbutton', { name: 'Slow speed' }), {
-    target: { value: '1.5' },
-  });
+  const box = within(dialog).getByRole('spinbutton', { name: 'Slow speed' });
 
+  for (const typed of ['1', '19']) fireEvent.change(box, { target: { value: typed } });
+  fireEvent.blur(box);
+  expect(written).toEqual([]);
+
+  fireEvent.change(box, { target: { value: '1.5' } });
+  fireEvent.blur(box);
   expect(written).toEqual([['app.slowSpeed', 1.5]]);
 });
 

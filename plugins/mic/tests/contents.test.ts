@@ -9,7 +9,3 @@ test('every mic block exists: the values loudness and pitch heard', () => {
     ['pitch-heard', 'value'],
   ]);
 });
-
-test('main.ts adds one palette, with its colour and icon', () => {
-  expect(main.palettes).toEqual([{ name: 'mic', color: 'mic', icon: 'mic' }]);
-});

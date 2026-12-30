@@ -3,7 +3,8 @@
   "description": "Vois le programme comme une partition pendant qu'il joue : ses notes, ses tambours et les mouvements de la tortue sur une seule ligne de temps.",
   "live-score": {
     "label": "partition en direct",
-    "help": "Clique pour ouvrir la Partition en direct : les notes, les tambours et les mouvements de la tortue du programme dessinés comme une partition pendant qu'il joue."
+    "help": "Clique pour ouvrir la Partition en direct : les notes, les tambours et les mouvements de la tortue du programme dessinés comme une partition pendant qu'il joue.",
+    "searchWords": "partition, notation, portée"
   },
   "empty": "Appuie sur Jouer pour voir la partition ici.",
   "turtleNumber": "tortue {number}",

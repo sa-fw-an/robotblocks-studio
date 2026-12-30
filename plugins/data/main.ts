@@ -40,6 +40,7 @@ function findDataFiles(api: PluginApi): DataFiles {
 }
 
 export default definePlugin({
+  privacy: 'data.privacy',
   blocks: [
     pushBlock,
     popBlock,
@@ -65,8 +66,8 @@ export default definePlugin({
     loadDictionaryBlock,
   ],
   palettes: [
-    { name: 'heap', color: 'heap', icon: 'layers' },
-    { name: 'dictionary', color: 'dictionary', icon: 'book' },
+    { name: 'heap', color: 'heap', icon: 'layers', area: 'number' },
+    { name: 'dictionary', color: 'dictionary', icon: 'book', area: 'number' },
   ],
   colors,
   memory,

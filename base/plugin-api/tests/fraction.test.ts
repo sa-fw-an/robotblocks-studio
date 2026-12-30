@@ -54,31 +54,20 @@ test('1/12 divided by 1/3 is exactly 1/4', () => {
 });
 
 test('dividing by 0 is a bug and throws', () => {
-  expect(() => divideFractions(makeFraction(1, 2), makeFraction(0, 1))).toThrow();
+  expect(() => divideFractions(makeFraction(1, 2), makeFraction(0, 1))).toThrow(
+    "A fraction can't have 0 as its bottom",
+  );
 });
 
-test('typed text 0.3 reads as exactly 3/10', () => {
-  expect(readFraction('0.3')).toEqual({ top: 3, bottom: 10 });
-});
-
-test('typed text -2.5 reads as exactly -5/2', () => {
-  expect(readFraction('-2.5')).toEqual({ top: -5, bottom: 2 });
-});
-
-test('typed text 1/4 reads as exactly 1/4', () => {
-  expect(readFraction(' 1/4 ')).toEqual({ top: 1, bottom: 4 });
-});
-
-test('typed text 1 1/2 reads as exactly 3/2', () => {
-  expect(readFraction('1 1/2')).toEqual({ top: 3, bottom: 2 });
-});
-
-test('typed text "3 apples" does not read as a number', () => {
-  expect(readFraction('3 apples')).toBeUndefined();
-});
-
-test('typed text 1/0 does not read as a number', () => {
-  expect(readFraction('1/0')).toBeUndefined();
+test.each([
+  ['0.3', { top: 3, bottom: 10 }],
+  ['-2.5', { top: -5, bottom: 2 }],
+  [' 1/4 ', { top: 1, bottom: 4 }],
+  ['1 1/2', { top: 3, bottom: 2 }],
+  ['3 apples', undefined],
+  ['1/0', undefined],
+])('typed text "%s" reads as %j', (text, fraction) => {
+  expect(readFraction(text)).toEqual(fraction);
 });
 
 test('a number too long to hold does not read as a number', () => {
@@ -87,6 +76,12 @@ test('a number too long to hold does not read as a number', () => {
   expect(readFraction('9'.repeat(307))).toBeUndefined();
   expect(readFraction(`0.${tooLong}`)).toBeUndefined();
   expect(readFraction(`1/${tooLong}`)).toBeUndefined();
+});
+
+test('a very long number reads back from the text it is written as', () => {
+  const long = { top: 1e25, bottom: 1 };
+  expect(readFraction('1'.padEnd(26, '0'))).toEqual(long);
+  expect(readFraction(fractionToText(long))).toEqual(long);
 });
 
 test('empty text does not read as a number', () => {

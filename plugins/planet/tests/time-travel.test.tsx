@@ -69,7 +69,7 @@ test('the Planet menu has one item for Explore, not a second one that leads to t
 
   const items = screen.getAllByRole('menuitem').map((item) => item.textContent);
 
-  expect(items).toEqual(['Track my project…', 'Explore Planet', 'My projects', 'How it works']);
+  expect(items).toEqual(['Track my project…', 'Explore Planet', 'My Projects', 'How it works']);
 });
 
 test('Track my project makes a repo of the open project for the signed-in account', async () => {

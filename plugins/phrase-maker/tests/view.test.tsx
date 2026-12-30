@@ -18,6 +18,7 @@ test('Save as action applies one edit step holding the whole phrase', async () =
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(record.applied[0]?.focus);
   const blocks = record.applied[0]?.changes.flatMap((change) =>
     change.kind === 'addBlock' ? [change.block.name] : [],
   );
@@ -35,6 +36,12 @@ test('after Save as action the status line says what it made, until the grid cha
 
   expect(made).toBe('Made the phrase action. Undo takes it back.');
   expect(screen.getByRole('status').textContent).not.toBe(made);
+});
+
+test('the notes run left to right in every language', async () => {
+  await showPhraseMaker();
+
+  expect(cell('sol 4', 1).closest('[dir]')?.getAttribute('dir')).toBe('ltr');
 });
 
 test('marking a cell plays its pitch, and unmarking it plays nothing', async () => {
@@ -115,7 +122,7 @@ test('only one cell is a Tab stop, and the arrow keys move the focus around the 
   });
 
   fireEvent.keyDown(cell('ti 4', 1), { key: 'ArrowDown' });
-  fireEvent.keyDown(cell('la 4', 1), { key: 'ArrowRight' });
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowRight' });
 
   expect(document.activeElement).toBe(cell('la 4', 2));
   expect(cell('la 4', 2).tabIndex).toBe(0);

@@ -7,7 +7,7 @@
   "save": "保存",
   "cancel": "取消",
   "loading": "正在读取存档点…",
-  "unavailable": "这个浏览器在这里存不了存档点，比如在无痕窗口里。",
+  "unavailable": "这个浏览器不能保留存档点。在无痕窗口里可能会这样。",
   "empty": "还没有存档点。建一个，以后就能回到这一刻。",
   "listLabel": "这个项目的存档点",
   "blockCount": "积木：{count}",
@@ -24,11 +24,13 @@
   "made": "存档点已建好。",
   "renamed": "存档点已重命名。",
   "deleted": "存档点已删除。",
-  "restored": "存档点已恢复。撤销可以找回你之前的内容。",
+  "restored": "存档点已恢复。你之前的内容也保存成了一个存档点。",
   "restoreStep": "恢复存档点",
   "restoreFailed": "这个存档点恢复不了。你的项目保持原样。",
-  "storageFailed": "存档点没能写进这个浏览器。它的存储空间可能满了。",
-  "toolLine": "保存并找回项目的不同版本",
+  "storageFailed": "没能更改这个浏览器里的存档点。它的存储空间可能满了。",
+  "toolLine": "保留项目的副本，以后可以回到那里",
   "beforeOpening": "打开 {title} 之前",
-  "beforeOpeningUntitled": "打开另一个项目之前"
+  "beforeOpeningUntitled": "打开另一个项目之前",
+  "beforeRestoring": "恢复“{name}”之前",
+  "beforeGoingBack": "返回之前"
 }

@@ -27,6 +27,7 @@
     "run": {
       "play": "Play",
       "stop": "Stop",
+      "pause": "Pause",
       "step": "Step",
       "slow": "Slow"
     },
@@ -78,6 +79,8 @@
     "blockHelp": "Block help",
     "shortcuts": "Keyboard shortcuts",
     "about": "About",
+    "playFromHere": "Play from here",
+    "loopThisPart": "Loop this part",
     "duplicate": "Duplicate",
     "copy": "Copy",
     "delete": "Delete",

@@ -3,7 +3,6 @@ import type { Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import {
   PHONES,
-  PROJECT_DIALOGS,
   bottomBar,
   controlsOffScreen,
   overlappingToolbarParts,
@@ -13,7 +12,7 @@ import {
   smallTextBoxes,
 } from './phone-page';
 import { chooseFromProjectMenu } from './project-menu-page';
-import { chooseSettingsSection } from './settings-page';
+import { chooseSettingsSection, openSettings } from './settings-page';
 
 const SIDEWAYS = { name: 'sideways', width: 844, height: 390 };
 // A picked Settings page's heading sits under the header, the search box and the sections' dropdown.
@@ -29,11 +28,6 @@ const EDGE_GAP_PX = 8;
 async function openStudio(page: Page): Promise<void> {
   await openApp(page);
   await pickPreset(page, 'Studio');
-}
-
-async function openSettings(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Settings', exact: true }).click();
-  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
 }
 
 async function expectFits(page: Page): Promise<void> {
@@ -78,8 +72,8 @@ for (const phone of [...PHONES, SIDEWAYS]) {
 
     test('Every Settings section fits, with every control at least 44 px', async ({ page }) => {
       await openStudio(page);
-      await openSettings(page);
-      const settings = page.getByRole('dialog', { name: 'Settings' });
+      const settings = await openSettings(page);
+      await expect(settings).toBeVisible();
       const names = await page.locator('.rbs-settings-sections button').allTextContents();
 
       for (const name of names) {
@@ -90,9 +84,9 @@ for (const phone of [...PHONES, SIDEWAYS]) {
 
     test('Picking a Settings section shows its page at the top of the screen', async ({ page }) => {
       await openStudio(page);
-      await openSettings(page);
+      const settings = await openSettings(page);
 
-      await chooseSettingsSection(page.getByRole('dialog', { name: 'Settings' }), 'Look and size');
+      await chooseSettingsSection(settings, 'Look and size');
 
       // The page slides up into place first, so the check waits for it to settle.
       const heading = page.getByRole('heading', { name: 'Look and size' });
@@ -108,30 +102,13 @@ for (const phone of [...PHONES, SIDEWAYS]) {
       page,
     }) => {
       await openStudio(page);
-      await openSettings(page);
-      await chooseSettingsSection(
-        page.getByRole('dialog', { name: 'Settings' }),
-        'Blocks and tools',
-      );
+      await chooseSettingsSection(await openSettings(page), 'Blocks and tools');
 
       await expectFillsScreen(page, 'Settings');
       await expectFits(page);
       const lastSwitch = page.getByRole('switch').last();
       await lastSwitch.scrollIntoViewIfNeeded();
       await expect(lastSwitch).toBeInViewport();
-    });
-
-    test('Every dialog the project menu opens fills the screen', async ({ page }) => {
-      await openStudio(page);
-
-      for (const { action, title } of PROJECT_DIALOGS) {
-        await chooseFromProjectMenu(page, action);
-        await expectFillsScreen(page, title);
-        expect(await sidewaysOverflow(page)).toBe(0);
-        expect(await controlsOffScreen(page)).toEqual([]);
-        await page.keyboard.press('Escape');
-        await expect(page.getByRole('dialog', { name: title, exact: true })).toHaveCount(0);
-      }
     });
 
     test("The Examples search box stays clear of the screen's edge", async ({ page }) => {

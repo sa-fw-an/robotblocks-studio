@@ -1,6 +1,7 @@
 {
   "title": "Klang",
   "description": "Instrumente und Synthesizer, genau zur richtigen Zeit gespielt, im Takt mit dem Programm.",
+  "privacy": "Die App fragt nur nach dem Mikrofon, wenn du in einem Projekt, das zuhört, auf Spielen drückst oder es in einem Werkzeug startest. Der Klang wird auf diesem Gerät ausgewertet und nirgendwohin gesendet.\nNur was du im Sampler aufnimmst, wird behalten, als Klang in deinem Projekt. Er geht überallhin mit, wohin du das Projekt schickst.",
   "hint": "Klang",
   "hints": {
     "loading": "Klänge werden geladen…",
@@ -8,6 +9,7 @@
     "pausedByDevice": "Der Ton wurde angehalten. Tippe, um ihn wieder einzuschalten."
   },
   "notLoaded": "Einige Klänge konnten nicht geladen werden.",
+  "noInstrument": "Es gibt keinen Klang namens {name}, deshalb spielt stattdessen ein einfacher Synthesizer.",
   "picker": {
     "label": "Instrument",
     "families": "Art des Instruments",

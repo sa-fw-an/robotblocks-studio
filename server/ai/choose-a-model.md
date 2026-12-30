@@ -4,7 +4,7 @@ The settings below go in `server/.env`; [.env.example](../.env.example) has them
 
 Choose a plain chat model, or set `AI_REASONING_EFFORT` for a thinking one. A reasoning model
 (OpenAI's o-series and GPT-5, or a Claude model with thinking on) thinks before it answers, and its
-thinking counts towards each tool's answer limit (300 to 4000 tokens), so it may run out and give no
+thinking counts towards each tool's answer limit (400 to 8000 tokens), so it may run out and give no
 answer (`too-long`). In the openai style, any `AI_REASONING_EFFORT` but `none` raises the limit to
 at least 3000 tokens, room for a little thinking; a call never goes without a limit, since you pay
 for every token. The openai style names that limit `max_tokens`, which most providers know; newer OpenAI models want
@@ -16,38 +16,36 @@ asks whoever runs the server to choose a model that doesn't think first, or to s
 setting (`none`, `minimal`, `low`, `medium` or `high`) is sent as `reasoning_effort` in the openai
 style; each provider takes some of the values.
 
-## A backup model
+## Backup models
 
-A free tier is often full and answers busy (HTTP 429 or 503): the server gives `provider-busy`,
-and the app says the AI is busy and to try again in a minute. `AI_BACKUP_MODEL` names
-a second model, the **backup**, that gets the question when the first one is busy, used up for the day,
-down, or has not answered in 45 seconds. Then the first one **rests** (`model-rest.ts`): for a minute
-the backup is asked before it, and each time it still can't answer the rest doubles, up to an hour. So a used-up
-day does not slow down every question. Rests are kept in memory.
+A free tier is often full and answers busy (HTTP 429 or 503). A **backup** is a model that gets the
+question when the ones before it are busy, used up for the day, down, ran out of tokens, or have not
+answered in 45 seconds, or in half of `AI_SECONDS_PER_ASK` when that is less. There may be three, asked in this order: `AI_BACKUP_MODEL`, `AI_BACKUP_2_MODEL` and
+`AI_BACKUP_3_MODEL`. Only when none can answer does the app say the AI is busy.
 
-A backup may be on another provider: give it `AI_BACKUP_BASE_URL` and `AI_BACKUP_API_KEY`, and
-`AI_BACKUP_STYLE`, `AI_BACKUP_TOKENS_FIELD` or `AI_BACKUP_REASONING_EFFORT` where it differs. A line
-left empty is the same as the first provider's, except the key: an address without its own key
-stops the server from starting, so the first key is never sent there. Gemini first, then Groq:
+A model that was busy, used up, down, silent or stopped midway **rests** (`model-rest.ts`): for a minute the others are asked before it,
+and each time it still can't answer the rest doubles, up to an hour. So a used-up day does not slow
+down every question. Rests are kept in memory.
+
+On the same provider the name is enough. A backup on another provider needs its own address and key,
+like `AI_BACKUP_3_BASE_URL` and `AI_BACKUP_3_API_KEY`. Each may also have its own `STYLE`, `TOKENS_FIELD` and
+`REASONING_EFFORT`. A line left empty is the same as the first model's, except the key: an address
+without its own key stops the server from starting, so the first key is never sent there.
+
+Three Gemini models, then one on Groq:
 
 ```sh
 AI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 AI_API_KEY=your Gemini key
-AI_MODEL=gemini-3.5-flash-lite
-AI_REASONING_EFFORT=none
-AI_BACKUP_BASE_URL=https://api.groq.com/openai/v1
-AI_BACKUP_API_KEY=your Groq key
-AI_BACKUP_MODEL=openai/gpt-oss-120b
-AI_BACKUP_REASONING_EFFORT=low
-```
-
-On the same provider the name is enough. NVIDIA's free models, with a thinking one first and a backup:
-
-```sh
-AI_BASE_URL=https://integrate.api.nvidia.com/v1
-AI_MODEL=moonshotai/kimi-k3.1-pro
+AI_MODEL=gemini-4-hydrogen
 AI_REASONING_EFFORT=low
-AI_BACKUP_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
+AI_BACKUP_MODEL=gemini-3.8-flash
+AI_BACKUP_2_MODEL=gemini-3.5-flash-lite
+AI_BACKUP_2_REASONING_EFFORT=none
+AI_BACKUP_3_BASE_URL=https://api.groq.com/openai/v1
+AI_BACKUP_3_API_KEY=your Groq key
+AI_BACKUP_3_MODEL=qwen/qwen3.8-27b
+AI_BACKUP_3_REASONING_EFFORT=none
 ```
 
 ## Amazon Bedrock

@@ -11,20 +11,21 @@
   "nothingRunning": "Ọ dịghị ihe na-arụ ọrụ. Pịa Gwuo egwu ka ịhụ uru mbe ọ bụla ebe a.",
   "caption": "Uru mbe ọ bụla mgbe mmemme na-arụ ọrụ",
   "thread": "Mbe",
+  "turtleNumber": "mbe {number}",
   "time": "Oge (s)",
   "yes": "ee",
   "no": "mba",
   "fields": {
     "music": {
       "tempo": "Nwa oge",
-      "meter": "Mita",
+      "current-meter": "Mita",
       "key": "Ntughe",
       "instrument": "Ngwa",
       "volume": "Olu",
-      "wholeNotesPlayed": "Egwuru ndetu niile",
-      "beat": "Iti",
-      "bar": "Ogwe",
-      "lastPitch": "Pitch ikpeazụ"
+      "whole-notes-played": "Egwuru ndetu niile",
+      "beat-count": "Iti",
+      "bar-count": "Ogwe",
+      "current-pitch": "Pitch ikpeazụ"
     },
     "turtle": {
       "x": "x",

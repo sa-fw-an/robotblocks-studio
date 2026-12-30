@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { useFileActions } from '../storage/index';
-import { Icon, IconButton } from '@rbs/plugin-api';
+import { Icon, IconButton, useCloseOnBack } from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
 import { fillWords } from './language-files';
 import { actionsFromWindow } from './project-actions';
@@ -23,7 +23,11 @@ function useMenuState() {
     setIsOpen(false);
     if (isByKey) button.current?.focus();
   }
-  return { isOpen, setIsOpen, dialog, setDialog, button, close };
+  const closeDialog = useCallback(() => {
+    setDialog(undefined);
+  }, []);
+  useCloseOnBack(closeDialog, dialog !== undefined);
+  return { isOpen, setIsOpen, dialog, setDialog, closeDialog, button, close };
 }
 
 type TitleButtonProps = {
@@ -46,7 +50,9 @@ function TitleButton({ menu, shownTitle, findText }: TitleButtonProps): ReactNod
         menu.setIsOpen(!menu.isOpen);
       }}
     >
-      <span className="rbs-title-words">{shownTitle}</span>
+      <span className="rbs-title-words" dir="auto">
+        {shownTitle}
+      </span>
       <Icon name="rollDown" />
     </button>
   );
@@ -74,13 +80,7 @@ export function ProjectTitle(props: AppWindowProps): ReactNode {
           close={menu.close}
         />
       )}
-      <ProjectDialog
-        {...parts}
-        dialog={menu.dialog}
-        close={() => {
-          menu.setDialog(undefined);
-        }}
-      />
+      <ProjectDialog {...parts} dialog={menu.dialog} close={menu.closeDialog} />
       {files.dialogs}
     </div>
   );

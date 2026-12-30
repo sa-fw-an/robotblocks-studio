@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp, pickPreset } from './app-page';
 import { openExample } from './open-project-page';
+import { middleOf } from './pointer-page';
 import { showTool } from './tool-page';
 import { workspaceBlocks } from './workspace-page';
 
@@ -15,12 +16,6 @@ async function openTimeline(page: Page): Promise<Locator> {
 
 function boxNames(tool: Locator): Promise<string[]> {
   return tool.locator('.song-timeline-box-name').allInnerTexts();
-}
-
-async function middleOf(box: Locator): Promise<{ x: number; y: number }> {
-  const place = await box.boundingBox();
-  if (place === null) throw new Error('The box is not on the page');
-  return { x: place.x + place.width / 2, y: place.y + place.height / 2 };
 }
 
 test('a box dragged to the front plays first, and one undo puts it back', async ({ page }) => {

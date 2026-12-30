@@ -15,11 +15,11 @@
   },
   "screens": {
     "explore": "Explore",
-    "mine": "My projects"
+    "mine": "My Projects"
   },
   "menu": {
     "explore": "Explore Planet",
-    "mine": "My projects",
+    "mine": "My Projects",
     "track": "Track my project…",
     "saveMoment": "Save this moment…",
     "timeTravel": "Time travel",
@@ -116,7 +116,6 @@
     "waitingNote": "{count} saved here wait to go online. {room} more can wait.",
     "share": "Share on Planet…",
     "hide": "Remove from Planet…",
-    "branch": "Make a branch…",
     "duplicate": "Duplicate",
     "offer": "Offer my changes…",
     "download": "Download",
@@ -187,14 +186,6 @@
     "confirm": "Report",
     "cancel": "Cancel"
   },
-  "branchDialog": {
-    "title": "Make a branch",
-    "body": "A branch is a second line of moments for “{title}”, starting at its newest one, to try an idea.",
-    "name": "Branch name",
-    "hint": "faster-drums",
-    "confirm": "Make branch",
-    "cancel": "Cancel"
-  },
   "offerDialog": {
     "title": "Offer your changes?",
     "body": "The open project goes to “{title}”, the project yours was remixed from, as changes its maker can take.",
@@ -225,7 +216,7 @@
     "opened": "Opened.",
     "notOpened": "Nothing was opened.",
     "remixOpened": "Your remix is open and tracked. It says who made the original.",
-    "remixKept": "Your remix is in My projects.",
+    "remixKept": "Your remix is in My Projects.",
     "tracked": "Tracking started. Every moment you save is kept.",
     "trackWaiting": "You are offline. Tracking starts when you are back online.",
     "shared": "Shared on Planet.",
@@ -237,7 +228,6 @@
     "synced": "Your saves from offline are on Planet now.",
     "wentBack": "Went back to that moment. Undo brings your changes back.",
     "cleared": "Your changes are undone. Undo brings them back.",
-    "branched": "Branch made.",
     "offered": "Your changes are offered. Its maker can take them.",
     "offerClosed": "Offer turned down.",
     "signedIn": "You are signed in.",

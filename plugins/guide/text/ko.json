@@ -1,1 +1,296 @@
-{}
+{
+  "title": "안내서",
+  "description": "프로젝트를 만드는 방법을 알려 주는 짧은 페이지예요. 도움말 안에 있고, 직접 써 볼 블록도 있어요.",
+  "firstProject": {
+    "title": "첫 프로젝트",
+    "about": "네모를 그리고 소리를 넣어요.",
+    "square": {
+      "title": "네모 그리기",
+      "text": "아래 블록을 작업 공간으로 끌어 놓거나 누르세요.\n{window.play} 버튼을 누르세요. 거북이가 무대에 네모를 그려요.\n다시 보려면 {window.play} 버튼을 한 번 더 누르세요."
+    },
+    "change": {
+      "title": "숫자 바꾸기",
+      "text": "{turtle.forward.label} 블록의 숫자를 누르고 다른 숫자를 고르세요. 그런 다음 {window.play} 버튼을 누르세요. 네모가 더 커지거나 작아졌어요."
+    },
+    "sound": {
+      "title": "소리 넣기",
+      "text": "이 {music.note.label} 블록을 {logic.repeat.label} 블록 안, {turtle.right.label} 블록 아래에 넣으세요. 이제 네모의 변마다 소리가 나요."
+    },
+    "undo": {
+      "title": "실수했나요?",
+      "text": "{window.undo} 버튼을 누르세요. 마지막으로 바꾼 것을 되돌려요. {window.redo} 버튼을 누르면 다시 돌아와요. 그러니 마음껏 해 보세요!"
+    }
+  },
+  "blocks": {
+    "title": "블록",
+    "about": "블록을 찾고, 끼우고, 없애요.",
+    "find": {
+      "title": "블록 찾기",
+      "text": "창 옆쪽의 팔레트를 누르면 그 안의 블록이 보여요. {editor.search} 칸에 블록에 있는 낱말을 하나 이상 써도 돼요.\n블록을 누르면 추가되고, 원하는 곳으로 끌어다 놓아도 돼요."
+    },
+    "snap": {
+      "title": "블록 끼우기",
+      "text": "블록을 다른 블록 가까이 끌고 가서 놓으세요. 서로 딱 붙어요.\n블록을 끌면 그 아래 블록도 함께 움직여요. 하나만 옮기려면 블록의 메뉴를 열고 {editor.takeOutJustThis}를 고르세요. 메뉴는 블록을 오른쪽 클릭하거나 길게 누르면 열려요."
+    },
+    "mouth": {
+      "title": "입이 있는 블록",
+      "text": "어떤 블록에는 입이 있어요. 그 안에 넣은 것은 그 블록에 속해요. {logic.repeat.label} 블록은 입 안에 있는 블록을 여러 번 되풀이해서 실행해요."
+    },
+    "value": {
+      "title": "값을 주는 블록",
+      "text": "어떤 블록은 숫자나 낱말 대신 칸에 들어가요. 여기서는 {logic.random.label} 블록이 거북이가 얼마나 갈지 정해요."
+    },
+    "start": {
+      "title": "프로그램이 시작되는 곳",
+      "text": "{window.play} 버튼은 맨 위에 {logic.start.label} 블록이 있는 묶음을 모두 실행해요.\n{logic.start.label} 블록이 두 개면 두 묶음이 동시에 실행돼요. 묶음마다 자기 거북이가 있어요."
+    },
+    "playFrom": {
+      "title": "한 부분만 듣기",
+      "text": "블록의 메뉴를 열고 {editor.playFromHere} 항목을 고르세요. 프로그램이 그 블록에서 시작하고, 그 앞의 것은 이미 다 한 것으로 쳐요.\n{editor.loopThisPart} 항목을 고르면 {window.stop} 버튼을 누를 때까지 그 블록과 그 안의 것을 되풀이해서 연주해요. 그동안 무언가를 바꾸면 다음 차례에 들려요."
+    },
+    "delete": {
+      "title": "블록 없애기",
+      "text": "블록의 메뉴를 열고 {editor.delete}를 고르거나 Delete 키를 누르세요. 블록은 {editor.trash}에 들어 있어서 다시 꺼낼 수 있어요."
+    },
+    "help": {
+      "title": "이 블록은 무엇을 하나요?",
+      "text": "블록의 메뉴를 열고 {editor.help}을 고르세요. 모든 블록의 설명을 읽으려면 {window.help.open} 버튼을 누른 다음 {window.help.blockHelp}을 누르세요."
+    }
+  },
+  "music": {
+    "title": "음악",
+    "about": "음표, 멜로디, 화음, 빠르기, 악기.",
+    "note": {
+      "title": "음표 하나",
+      "text": "{music.note.label} 블록은 소리가 얼마나 오래 나는지 정해요. 안에 있는 {music.pitch.label} 블록은 소리가 얼마나 높은지 정해요.\n음높이 뒤의 숫자는 옥타브예요. 숫자가 클수록 높은 소리가 나요."
+    },
+    "tune": {
+      "title": "멜로디",
+      "text": "음표를 위아래로 이어 붙이세요. 위에서부터 차례로 연주돼요."
+    },
+    "length": {
+      "title": "길게, 짧게, 조용히",
+      "text": "1/4 음표는 4분음표예요. 1/2은 두 배로 길고, 1/8은 절반만큼 길어요.\n안에 {music.rest.label} 블록이 있으면 음표 길이만큼 소리가 나지 않아요."
+    },
+    "chord": {
+      "title": "화음",
+      "text": "같은 음표 안에 있는 음높이는 함께 울려요. 세 개 이상이면 화음이 돼요."
+    },
+    "speed": {
+      "title": "빠르게, 느리게",
+      "text": "{music.set-tempo.label} 블록은 1분에 몇 박을 연주할지 정해요. 숫자가 클수록 빨라요. 음표 위에 놓으세요."
+    },
+    "instrument": {
+      "title": "악기 고르기",
+      "text": "{music.set-instrument.label} 블록 안에 있는 음표는 그 악기로 연주돼요. 악기 이름을 누르면 다른 악기를 고를 수 있어요."
+    }
+  },
+  "drums": {
+    "title": "드럼",
+    "about": "드럼을 치고, 리듬을 만들고, 멜로디에 더해요.",
+    "one": {
+      "title": "드럼 하나",
+      "text": "{music.note.label} 블록 안에 {drums.play-drum.label} 블록을 넣으세요. 음표는 다음 소리까지 얼마나 기다릴지 정해요. 드럼 이름을 누르면 다른 드럼을 고를 수 있어요."
+    },
+    "pattern": {
+      "title": "리듬",
+      "text": "{logic.forever.label} 블록은 {window.stop} 버튼을 누를 때까지 입 안에 있는 드럼을 되풀이해서 연주해요."
+    },
+    "together": {
+      "title": "멜로디와 드럼 함께",
+      "text": "드럼에도 {logic.start.label} 블록을 따로 만들어 주세요. 그러면 멜로디와 드럼이 동시에 연주돼요."
+    }
+  },
+  "drawing": {
+    "title": "그리기",
+    "about": "거북이를 움직이고, 색과 선을 골라요.",
+    "move": {
+      "title": "움직이고 돌기",
+      "text": "{turtle.forward.label} 블록은 거북이를 움직이며 선을 그려요. {turtle.right.label} 블록은 거북이를 돌려요. 90도는 네모의 모서리예요."
+    },
+    "pen": {
+      "title": "색과 굵기",
+      "text": "{turtle.set-color.label} 블록과 {turtle.set-pen-size.label} 블록은 그다음에 그리는 선을 바꿔요. 이미 그린 선은 그대로예요."
+    },
+    "lift": {
+      "title": "선 없이 움직이기",
+      "text": "{turtle.pen-up.label} 블록 다음에는 거북이가 움직여도 그리지 않아요. {turtle.pen-down.label} 블록을 쓰면 다시 그려요."
+    },
+    "place": {
+      "title": "어떤 자리로 가기",
+      "text": "{turtle.set-xy.label} 블록은 거북이를 무대의 한 자리로 보내요. 가운데는 x 0, y 0이에요. x가 클수록 오른쪽, y가 클수록 위쪽이에요."
+    },
+    "fill": {
+      "title": "도형 채우기",
+      "text": "{turtle.fill.label} 블록은 입 안에서 그린 도형의 안쪽을 칠해요."
+    },
+    "dance": {
+      "title": "음악에 맞춰 춤추기",
+      "text": "{dance.when-note-plays.label} 블록은 다른 묶음에서 음표가 울릴 때마다 안에 있는 블록을 실행해요. {dance.when-drum-plays.label} 블록은 드럼에 맞춰 똑같이 해요. 이것을 멜로디 옆에 놓고 {window.play} 버튼을 누르세요."
+    },
+    "stage": {
+      "title": "무대",
+      "text": "무대에는 따로 버튼이 있어요. {stage.buttons.view} 버튼을 누르면 자리를 찾도록 도와주는 선인 격자를 고를 수 있어요. {stage.buttons.clear} 버튼은 그림을 지우고, 블록은 그대로 남아요."
+    }
+  },
+  "actions": {
+    "title": "행동과 상자",
+    "about": "블록에 이름을 붙이고, 숫자를 나중에 쓰려고 넣어 둬요.",
+    "make": {
+      "title": "행동 만들기",
+      "text": "{logic.action.label} 블록은 안에 있는 블록에 이름을 붙여요. 이것은 네모를 그려서 이름이 square예요. 쓸 때까지 기다려요."
+    },
+    "use": {
+      "title": "행동 쓰기",
+      "text": "{logic.do.label} 블록은 같은 이름의 행동을 실행해요. 원하는 만큼 쓸 수 있어요. 행동을 바꾸면 쓴 곳마다 모두 바뀌어요. 먼저 위에 있는 행동을 추가하세요."
+    },
+    "box": {
+      "title": "숫자를 상자에 넣어 두기",
+      "text": "상자는 이름을 붙여 숫자를 넣어 두는 곳이에요. {logic.set.label} 블록은 숫자를 넣고, {logic.get.label} 블록은 숫자를 꺼내 주고, {logic.change-by.label} 블록은 숫자를 더해요.\n여기서는 변이 앞의 변보다 조금씩 길어져서 거북이가 소용돌이를 그려요."
+    }
+  },
+  "tools": {
+    "title": "도구",
+    "about": "음악을 만들고 무슨 일이 일어나는지 보도록 도와주는 창이에요.",
+    "open": {
+      "title": "도구 열기",
+      "text": "창 옆쪽의 {window.rail.tools} 버튼을 누른 다음 도구 이름을 누르세요. 휴대폰에서는 {window.phone.tools} 버튼이 아래쪽 막대에 있어요.\n도구가 없나요? {window.rail.add} 버튼을 누르고 {window.rail.moreTools}를 누른 다음 도구를 켜세요."
+    },
+    "make": {
+      "title": "음악 만들기",
+      "text": "{phrase-maker.title} 도구에서는 격자의 칸을 표시해서 멜로디를 써요. {music-keyboard.title} 도구에서는 피아노 건반을 쳐요. {hum.title} 도구에서는 멜로디를 직접 불러요. {rhythm-maker.title} 도구에서는 드럼 줄을 나눠서 리듬을 만들어요.\n마음에 들면 도구가 그것을 블록으로 바꿔 줘요."
+    },
+    "arrange": {
+      "title": "노래 순서 정하기",
+      "text": "{song-timeline.title} 도구는 노래를 왼쪽에서 오른쪽으로 보여 줘요. 시작 블록이 연주하는 행동마다 상자가 하나씩 있고, 상자의 너비는 길이를 나타내요. 전주, 절, 후렴 같은 것이에요.\n상자를 누른 다음 다른 자리로 끌거나, 더 여러 번 연주하게 하거나, 복사하거나, 이름을 바꾸거나, 없애세요. 블록도 그에 맞게 바뀌고, {song-timeline.undo} 버튼을 누르면 바꾼 것을 되돌려요.\n노래가 블록이 길게 쌓인 하나의 더미인가요? 상자를 누르고 {song-timeline.actions.makePart} 항목을 고르세요. 블록이 행동 안으로 옮겨지고, 노래는 똑같이 들려요."
+    },
+    "perform": {
+      "title": "노래를 연주하고 부르기",
+      "text": "{play-along.title} 도구에서는 노래의 음표가 피아노 쪽으로 떨어지고, 그것을 직접 연주해요. {sing-along.title}는 노래의 가사를 보여 주고, 부르는 낱말을 하나씩 밝혀 줘요.\n{mixer.title}에서는 묶음마다 소리 크기를 정해요. 묶음을 조용하게 하거나 하나만 들을 수도 있어요. {groove.title}는 노래 전체에 스윙을 넣거나, 사람이 연주하는 것처럼 들리게 해요."
+    },
+    "see": {
+      "title": "무슨 일이 일어나는지 보기",
+      "text": "{live-score.title} 도구는 음표를 악보로 보여 줘요. {status.title} 도구는 프로그램이 실행되는 동안 바뀌는 숫자를 보여 줘요. {statistics.title} 도구는 블록과 음표를 세어요."
+    },
+    "lessons": {
+      "title": "한 걸음씩 배우기",
+      "text": "{lessons.title}은 배지를 모을 수 있는 짧은 과제예요."
+    }
+  },
+  "saving": {
+    "title": "저장과 공유",
+    "about": "프로젝트를 간직하고 다른 사람에게 보여 줘요.",
+    "itself": {
+      "title": "저절로 저장돼요",
+      "text": "프로젝트는 작업하는 동안 이 브라우저에 저장돼요. {window.start.home} 화면의 {window.start.myProjects}에서 다시 찾을 수 있어요.\n누군가 이 브라우저의 데이터를 지우면 그 프로젝트도 사라져요. 그러니 아끼는 프로젝트는 파일로 남겨 두세요."
+    },
+    "open": {
+      "title": "다른 프로젝트 열기",
+      "text": "프로젝트 이름을 누른 다음 {window.projectMenu.open} 항목을 누르세요. 원하는 프로젝트 옆의 {storage.open} 버튼을 누르세요. 열려 있던 프로젝트는 목록에 남아요.\n다른 프로젝트의 블록을 내 프로젝트에 더하려면 그 옆의 점 세 개를 누르고 {storage.mergeIn} 항목을 고르세요."
+    },
+    "replace": {
+      "title": "바꿀까요, 합칠까요?",
+      "text": "내 프로젝트에 블록이 있으면 파일이나 예제를 열기 전에 이것을 물어봐요. {storage.openChoice.replace} 버튼은 내 프로젝트 자리에 새것을 넣어요. {storage.openChoice.merge} 버튼은 그 블록을 내 프로젝트에 더해요.\n{storage.openChoice.replace} 버튼을 누르면 먼저 원래 프로젝트를 저장 지점으로 남겨 둬요. 저장 지점이 없으면 {window.projectMenu.open} 목록 끝에 있는 {storage.recentlyDeleted.title}에 들어가요. 삭제한 프로젝트처럼 30일 동안 거기에 있어요."
+    },
+    "file": {
+      "title": "파일로 남기기",
+      "text": "창 위쪽에 있는 프로젝트 이름을 누르세요.\n{window.projectMenu.save} 항목을 고르세요. 브라우저가 파일을 저장해요.\n다른 컴퓨터에서는 프로젝트 이름을 누르고 {window.projectMenu.open} 항목을 고르세요.\n{storage.openFile} 버튼을 누르고 파일을 고르세요."
+    },
+    "back": {
+      "title": "예전 것으로 돌아가기",
+      "text": "같은 메뉴의 {save-points.open} 항목은 이름을 붙인 사본을 남겨 두어서 그때로 돌아갈 수 있어요. 보이지 않으면 {window.openSettings}의 {window.settings.sections.plugins}에서 {save-points.title} 항목을 켜세요."
+    },
+    "share": {
+      "title": "공유하기",
+      "text": "프로젝트 이름을 누른 다음 {window.projectMenu.export} 항목을 누르세요. 거기서 그림, 소리, 악보를 만들 수 있어요. 프로젝트가 마이크, 마우스, 키를 쓰면 {export-wav.live.label} 항목을 고르세요. 프로젝트를 재생하면서 소리를 녹음해요.\n{export-html.label} 항목은 어떤 브라우저에서든 프로젝트를 재생하는 페이지 하나를 만들어요. 목록은 켜져 있는 플러그인에 따라 달라요."
+    },
+    "offline": {
+      "title": "인터넷이 없나요?",
+      "text": "인터넷이 될 때 앱을 한 번 열어 두면 인터넷이 없어도 열려요. 서버가 필요한 것만 기다려야 해요."
+    }
+  },
+  "phone": {
+    "title": "휴대폰에서",
+    "about": "손가락으로 쓰는 방법을 알아봐요.",
+    "views": {
+      "title": "아래쪽 막대",
+      "text": "휴대폰은 한 번에 한 부분만 보여 줘요. {window.phone.blocks}, {window.phone.stage}, {window.phone.tools} 버튼을 눌러 바꾸세요. {window.phone.palettes} 버튼을 누르면 추가할 수 있는 블록이 열려요."
+    },
+    "add": {
+      "title": "블록 추가하고 옮기기",
+      "text": "팔레트의 블록을 누르면 추가돼요. 끌어서 꺼내려면 먼저 잠깐 길게 누르세요.\n작업 공간에서는 손가락으로 블록을 끌어요. 길게 누르면 블록의 메뉴가 열려요."
+    },
+    "look": {
+      "title": "둘러보기",
+      "text": "빈 곳을 끌면 화면이 움직여요. 두 손가락으로 블록을 더 크게 또는 작게 볼 수 있어요."
+    },
+    "bigger": {
+      "title": "블록과 글자 더 크게",
+      "text": "{window.openSettings}에서 {window.settings.sections.look} 부분을 여세요. {window.settings.blockSize.label}나 {window.settings.textSize.label}를 바꾸세요."
+    }
+  },
+  "keyboard": {
+    "title": "키보드와 화면 읽기 프로그램",
+    "about": "마우스 없이 모든 것을 할 수 있어요.",
+    "around": {
+      "title": "창 안에서 이동하기",
+      "text": "{window.shortcuts.rows.spaces.keys} 키는 창의 다음 부분이나 이전 부분으로 가요. Tab 키는 한 부분 안에서 움직여요.\n블록에서는 위아래 화살표로 블록에서 블록으로 가요. 오른쪽 화살표는 블록 안으로 들어가고, 왼쪽 화살표는 다시 밖으로 나와요."
+    },
+    "add": {
+      "title": "블록 추가하기",
+      "text": "블록에서 {window.shortcuts.rows.search.keys} 키를 눌러 찾기 칸으로 가세요.\n블록 이름을 쓰세요.\nEnter를 누르면 처음 찾은 블록이 추가돼요."
+    },
+    "move": {
+      "title": "블록 옮기기",
+      "text": "블록으로 가서 Enter를 눌러 집으세요.\n화살표 키로 자리를 고르세요.\nEnter를 누르면 놓고, Escape를 누르면 제자리로 돌아가요."
+    },
+    "change": {
+      "title": "값 바꾸기",
+      "text": "화살표 키로 칸에 가서 Enter를 누르세요. 작은 창이 열리면 값을 고르거나 쓰세요."
+    },
+    "play": {
+      "title": "재생과 정지",
+      "text": "{window.shortcuts.rows.play.keys} 키는 재생해요. Escape 키는 열려 있는 것을 닫거나 정지해요."
+    },
+    "reader": {
+      "title": "화면 읽기 프로그램과 함께",
+      "text": "블록마다 이름, 값, 묶음에서의 자리를 말해 줘요. 블록이 옮겨졌거나 블록에 문제가 생긴 것처럼 바뀐 것도 앱이 알려 줘요."
+    },
+    "all": {
+      "title": "모든 키",
+      "text": "{window.help.open} 버튼을 누른 다음 {window.help.shortcuts} 항목을 누르면 모두 볼 수 있어요."
+    }
+  },
+  "problems": {
+    "title": "문제 해결하기",
+    "about": "잘 안 될 때 해 볼 것들이에요.",
+    "nothing": {
+      "title": "아무 일도 일어나지 않아요",
+      "text": "묶음의 맨 위를 보세요. {window.play} 버튼은 맨 위에 {logic.start.label} 블록이 있는 묶음만 실행해요."
+    },
+    "quiet": {
+      "title": "소리가 나지 않아요",
+      "text": "기기의 소리가 켜져 있는지 확인하세요. 창 아래쪽에 “{sound.hints.tapToTurnOn}”가 보이면 누르세요. 휴대폰에서는 {window.phone.tools} 안에 있어요.\n그다음 음표 안을 보세요. 안에 {music.pitch.label} 블록도 드럼도 없는 {music.note.label} 블록은 소리가 나지 않아요."
+    },
+    "red": {
+      "title": "블록이 빨개졌어요",
+      "text": "그 블록이 할 일을 하지 못했어요. 옆에 있는 글이 까닭을 알려 줘요. 칸이 비어 있을 때가 많아요. 칸을 누르고 값을 고른 다음 {window.play} 버튼을 다시 누르세요."
+    },
+    "grey": {
+      "title": "블록이 회색이에요",
+      "text": "옆에 있는 글이나 블록의 도움말이 까닭을 알려 줘요. 플러그인이 꺼져 있으면 거기서 {plugins.turnOn} 버튼을 누르세요. 이 앱에 없는 블록이면 삭제하세요."
+    },
+    "lost": {
+      "title": "블록이 사라졌어요",
+      "text": "작업 공간 구석에 {editor.showBlocks} 버튼이 보이면 블록이 숨겨진 거예요. 그 버튼을 누르세요.\n보이지 않으면 그 구석에 있는 {editor.showAll} 버튼을 누르세요. 그래도 없으면 {editor.trash}을 살펴보거나 {window.undo} 버튼을 누르세요."
+    },
+    "missing": {
+      "title": "블록을 찾을 수 없어요",
+      "text": "처음에는 보이지 않는 블록도 있어요. {window.openSettings}에서 {window.settings.sections.plugins} 부분을 열고, {window.settings.whatYouMake.label} 아래에서 다른 것을 고르세요."
+    },
+    "slow": {
+      "title": "어디서 잘못되는지 찾기",
+      "text": "{window.step} 버튼은 블록을 한 번에 하나씩 실행해요. {window.slow} 버튼은 프로그램을 천천히 실행해요. 어느 블록에 불이 들어오는지 보세요.\n프로그램이 재생되는 동안 {window.pause} 버튼을 누르면 그 자리에 멈추고, {window.resume} 버튼을 누르면 거기서부터 이어서 해요."
+    }
+  }
+}

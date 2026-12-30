@@ -32,7 +32,7 @@ function answerFor(rules: string, answers: FakeAnswers): string {
     return rules.includes('Make a square') ? answers.program : answers.hint;
   }
   if (rules.includes('ABC notation')) return answers.tune;
-  if (rules.includes('short note for a child')) return answers.summary;
+  if (rules.includes('short note for a learner')) return answers.summary;
   return answers.question;
 }
 

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { HTMLAttributes, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
+import { FailureBoundary } from './FailureBoundary';
 
 // The window's root element, where covers are drawn. Null until the window is on the page.
 const WindowRootContext = createContext<HTMLElement | null>(null);
@@ -57,13 +58,24 @@ function useEscapeWhenFocusIsLost(cover: RefObject<HTMLElement | null>, close: (
   }, [cover, close]);
 }
 
+// The window behind is fine, so the broken cover goes, and the window's error notice says that something went wrong.
+function CloseFailed({ close, error }: { close: () => void; error: unknown }): ReactNode {
+  useEffect(() => {
+    window.reportError(error);
+    close();
+  }, [close, error]);
+  return null;
+}
+
 function CoverLayer({ close, children }: CoverProps): ReactNode {
   const cover = useRef<HTMLDivElement>(null);
   useBlockBehind(cover);
   useEscapeWhenFocusIsLost(cover, close);
   return (
     <div ref={cover} className="rbs-cover">
-      {children}
+      <FailureBoundary fallback={(_tryAgain, error) => <CloseFailed close={close} error={error} />}>
+        {children}
+      </FailureBoundary>
     </div>
   );
 }

@@ -50,6 +50,20 @@ test('print writes a fraction as a decimal: 39243/200 is 196.215', () => {
   ]);
 });
 
+test('print leaves out the tiny errors of plain numbers', () => {
+  const world = makeFakeWorld();
+
+  runBlock(print, world, { value: 0.1 + 0.2 });
+  runBlock(print, world, { value: -1.2434497875801753e-14 });
+  runBlock(print, world, { value: 1.4142135623730951 });
+
+  expect(world.sent.map((message) => message.data)).toEqual([
+    { text: '0.3', thread: 1, block: 'block1' },
+    { text: '0', thread: 1, block: 'block1' },
+    { text: '1.414213562373', thread: 1, block: 'block1' },
+  ]);
+});
+
 test('breakpoint pauses the whole program', () => {
   const world = makeFakeWorld();
 

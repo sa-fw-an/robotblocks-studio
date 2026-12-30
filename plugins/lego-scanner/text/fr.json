@@ -6,7 +6,8 @@
   },
   "lego-scanner": {
     "label": "scanner lego",
-    "help": "Clique pour ouvrir le Scanner LEGO. Prends ou choisis une photo de briques colorées sur un fond uni : chaque brique devient une note."
+    "help": "Clique pour ouvrir le Scanner LEGO. Prends ou choisis une photo de briques colorées sur un fond uni : chaque brique devient une note.",
+    "searchWords": "briques, caméra, photo"
   },
   "choosePicture": "Choisir une image",
   "columns": "Colonnes",

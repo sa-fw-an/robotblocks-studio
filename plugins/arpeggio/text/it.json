@@ -1,6 +1,6 @@
 {
   "title": "Arpeggio",
-  "description": "Segna un semitono per ogni passo di una griglia e senti le note che ci sono dentro suonate attraverso di essa, poi tienilo come azione.",
+  "description": "Scegli di quanti semitoni ogni passo di una griglia sposta le note che ci sono dentro, ascolta lo schema e tienilo come azione.",
   "templates": {
     "arpeggio": "arpeggio"
   },
@@ -9,7 +9,8 @@
     "slots": {
       "columns": "passi"
     },
-    "help": "Clicca per aprire lo strumento Arpeggio, una griglia con questo numero di passi. Ogni nota dentro suona una volta per passo, alzata dei semitoni di quel passo."
+    "help": "Clicca per aprire lo strumento Arpeggio, una griglia con questo numero di passi. Ogni nota dentro suona una volta per passo, alzata dei semitoni di quel passo.",
+    "searchWords": "accordo spezzato, schema"
   },
   "play": "Suona",
   "stop": "Ferma",
@@ -24,7 +25,7 @@
   "steps": {
     "save": "Salva l'arpeggio come azione"
   },
-  "toolDescription": "Trasforma un accordo in uno schema",
+  "toolDescription": "Trasforma ogni nota in un accordo spezzato",
   "more": "Altre azioni",
   "status": "{marked} passi segnati su {steps}",
   "playingStatus": "Suono il passo {step} di {steps}",

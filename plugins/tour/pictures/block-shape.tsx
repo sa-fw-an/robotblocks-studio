@@ -15,6 +15,8 @@ import type { Shape } from '@rbs/plugin-api';
 
 // Words in a picture are guessed at this share of the font size a letter, since nothing is measured.
 const LETTER_WIDTH_SHARE = 0.55;
+// Chinese, Japanese and Korean letters are as wide as they are tall.
+const WIDE_LETTERS = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}\p{scx=Hangul}]/gu;
 
 /** A block in a picture: its words, its palette's colour name like `logic.flow`, and the value in its one slot, if any. */
 export type BlockShapeProps = {
@@ -29,7 +31,8 @@ export type BlockShapeProps = {
 };
 
 function guessWidth(words: string): number {
-  return words.length * BLOCK_FONT_SIZE * LETTER_WIDTH_SHARE;
+  const wide = words.match(WIDE_LETTERS)?.length ?? 0;
+  return BLOCK_FONT_SIZE * (wide + (words.length - wide) * LETTER_WIDTH_SHARE);
 }
 
 /** How wide a block's body is drawn, by the block editor's rule. */

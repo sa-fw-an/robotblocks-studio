@@ -15,6 +15,7 @@
     "newName": "新名称",
     "files": "文件",
     "noFiles": "这个项目还没有文件。",
+    "howToAddFile": "要添加文件，请用积木下方的“{add}”。",
     "problems": {
       "unreadable": "这个值读不出来，所以保留上一个正确的值。",
       "tooSmall": "请选 {min} 或更大的数。",
@@ -91,11 +92,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "拼一拼，玩一玩，做出来。",
+      "tagline": "把积木拼在一起，然后按“播放”",
       "skipIntro": "跳过",
       "anyKey": "按任意键开始",
       "pickerTitle": "今天你想做什么？",
-      "pickerAbout": "选一个你最想先做的东西。它的积木和工具会排在最前面。",
+      "pickerAbout": "选你想做的东西。它的积木和工具会排在最前面。",
       "pickerHelp": "你随时可以在设置里更改。用方向键选择，按 Enter 开始。",
       "begin": "开始",
       "skipPicker": "跳过",
@@ -105,6 +106,14 @@
       "lastProject": "上一个项目",
       "continue": "继续",
       "savedWhen": "保存于 {when}",
+      "ago": {
+        "yesterday": "昨天",
+        "minutes": "{count} 分钟前",
+        "hours": "{count} 小时前",
+        "days": "{count} 天前",
+        "months": "{count} 个月前",
+        "years": "{count} 年前"
+      },
       "savedJustNow": "刚刚保存",
       "newProject": "新项目",
       "newProjectAbout": "从几个积木开始",
@@ -122,6 +131,8 @@
       "copyOf": "{title} 副本"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "这个浏览器里没有那个项目。项目会留在制作它的浏览器里。",
+    "languageNotLoaded": "这台设备上还没有这种语言。联网后就会显示。",
     "uncaughtFailure": "出错了。如果一直这样，请刷新页面。",
     "errorDetails": {
       "copy": "复制错误详情",
@@ -197,11 +208,12 @@
       "close": "关闭“关于”",
       "name": "RobotBlocks Studio",
       "version": "版本 {version}",
+      "readPrivacy": "阅读隐私说明",
       "licenceTitle": "许可证",
       "licence": "RobotBlocks Studio 是自由软件，使用 GNU Affero 通用公共许可证第 3 版或更高版本（AGPL-3.0-or-later）。",
       "licenceMeaning": "简单来说：任何人都可以使用、学习、分享和修改它。谁分享修改过的版本，或者在网上运行修改过的版本给别人用，就必须用同样的许可证分享它的代码。",
       "thanksTitle": "致谢",
-      "builtOn": "它建立在更早的开源作品之上：一些示例项目、声音、表格和代码来自其他自由项目。代码附带的 NOTICE.md 文件写明了它们的作者。",
+      "builtOn": "一些示例项目、声音、表格和代码来自其他自由的开源项目。代码附带的 NOTICE.md 文件写明了它们的作者。",
       "translators": "感谢每一位把这些文字翻译成其他语言的人。"
     },
     "settings": {
@@ -225,7 +237,7 @@
       },
       "theme": {
         "label": "主题",
-        "help": "浅色、深色、高对比度，或跟随这台设备。马上生效。",
+        "help": "浅色、深色、高对比度，或跟随这台设备。",
         "light": "浅色",
         "dark": "深色",
         "high-contrast": "高对比度",
@@ -292,8 +304,9 @@
     "examples": {
       "title": "示例",
       "close": "关闭示例",
-      "intro": "选一个示例，把它的副本作为新项目打开。",
+      "intro": "选一个示例，就会打开它的副本。",
       "missingBlocks": "它的一些积木应用里还没有",
+      "opening": "正在打开…",
       "openFailed": "这个示例打不开。请确认已经联网，然后再试一次。",
       "search": "查找示例",
       "noMatches": "没有符合搜索的示例。",
@@ -427,6 +440,18 @@
           "keys": "Alt+方向键",
           "action": "移动视图"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "选中所有积木"
+        },
+        "selectMore": {
+          "keys": "Shift+点击",
+          "action": "选中一个积木，或把它从选中的积木里去掉"
+        },
+        "selectBox": {
+          "keys": "Shift+拖动",
+          "action": "选中方框里的积木"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "复制、剪切、粘贴、创建副本"
@@ -490,10 +515,10 @@
       "needsPluginMany": "{count} 个积木需要 {plugin} 插件。",
       "notInAppOne": "1 个积木在这个应用里不可用，所以它显示为灰色积木，积木组运行到它时会停下来。",
       "notInAppMany": "{count} 个积木在这个应用里不可用，所以它们显示为灰色积木，积木组运行到其中一个时会停下来。",
-      "unknownOne": "1 个积木是这个版本的 RobotBlocks Studio 不认识的新积木，所以不能使用。",
-      "unknownMany": "{count} 个积木是这个版本的 RobotBlocks Studio 不认识的新积木，所以不能使用。",
+      "unknownOne": "这个版本的 RobotBlocks Studio 不认识其中 1 个积木，所以它不能使用。",
+      "unknownMany": "这个版本的 RobotBlocks Studio 不认识其中 {count} 个积木，所以它们不能使用。",
       "newerPlugin": "这个项目用的是更新版本的 {plugin} 插件，所以有些积木暂时不能使用。",
-      "upgradeFailed": "我们没能更新 {plugin} 的积木，所以它们暂时不能使用。",
+      "upgradeFailed": "我们没能更新 {plugin} 的积木，所以它们不能使用。",
       "missingAsset": "缺少文件 {name}。",
       "tooManyBlocks": "什么也没有添加：一个项目最多只能有 50,000 个积木。"
     },
@@ -570,7 +595,7 @@
       "moreTools": "更多工具",
       "showPanel": "显示侧边面板",
       "hidePanel": "隐藏侧边面板",
-      "nothingToAdd": "这里的都已经在你的组合里了"
+      "nothingToAdd": "没有更多可以添加的了"
     },
     "phone": {
       "bar": "视图",
@@ -586,13 +611,33 @@
     "skipToStage": "跳到舞台",
     "skipToRunControls": "跳到运行控制",
     "spaceWithOneBlock": "{space}，1 个积木",
-    "spaceWithBlocks": "{space}，{count} 个积木"
+    "spaceWithBlocks": "{space}，{count} 个积木",
+    "looping": "循环中",
+    "findingBlock": "正在找这个积木…",
+    "blockNotReached": "播放时不会执行到这个积木。",
+    "blockTakesNoTime": "这个积木不占时间，所以不能循环播放。",
+    "loopStarted": "正在循环播放这一部分。按“停止”结束。",
+    "loopEnded": "循环播放结束了。",
+    "privacy": {
+      "title": "隐私",
+      "about": "你在这里做的东西和你的数据会怎样处理。",
+      "here": {
+        "title": "在这个浏览器里",
+        "text": "你的项目、项目里的声音和图片，还有你的设置，都保存在这台设备的这个浏览器里。只有当你保存文件并交给别人，或者使用下面列出的功能时，它们才会离开这里。\n如果你在浏览器里清除这个网站的数据，它们就没有了。想留下的项目，请也保存成文件。\n这个应用没有广告，没有跟踪器，也不使用 Cookie。"
+      },
+      "server": {
+        "title": "服务器",
+        "text": "应用的一些功能要用到服务器，由把这个应用放到网上的人运行。应用打开时会一直和它保持连接。\n和所有网站一样，服务器能看到你的网络地址，并用它来统计每个来访者发出了多少请求。地址只留在内存里，不会写进它的文件或日志。\n它的日志会记录错误。错误里可能有项目的名称，或者发送内容中的几个词。\n途中的其他电脑，比如网站托管商的电脑，可能会保留自己的日志，里面有地址。"
+      }
+    }
   },
   "storage": {
     "myProjects": "我的项目",
     "newProject": "新项目",
     "openFile": "打开文件…",
     "open": "打开",
+    "openNow": "立即打开",
+    "mergeIn": "合并到这个项目",
     "rename": "重命名",
     "delete": "删除",
     "save": "保存",
@@ -614,6 +659,7 @@
     "exportAll": "全部导出",
     "importBackup": "导入备份…",
     "backupFileName": "robotblocks-backup.zip",
+    "backupImported": "备份已导入。项目：{count}。",
     "downloadOldVersion": "下载旧版本",
     "sameProject": "这个项目已经在“我的项目”里了：",
     "replace": "替换它",
@@ -627,6 +673,8 @@
     "openChoice": {
       "title": "替换还是合并？",
       "words": "“替换”会打开 {title} 来代替这个项目。“合并”会把它的积木加到这个项目里；这个项目的设置保持不变。",
+      "copyKept": "会先保留这个项目的一份副本。",
+      "copyInRecentlyDeleted": "之后，这个项目的副本会在“最近删除”里保留 {days} 天。",
       "replace": "替换",
       "merge": "合并",
       "mergeStep": "合并项目"
@@ -639,13 +687,15 @@
     "updateTitle": "更新已就绪",
     "updateReady": "新版本准备好了。做完后刷新一下好吗？",
     "updateNeeded": "这个版本需要的一个文件不见了。刷新一下来获取新版本。",
+    "missingPartsTitle": "有些部分没有加载出来",
+    "missingParts": "有些积木和工具没能下载。请确认已经联网，然后刷新。",
     "reload": "刷新",
     "later": "稍后",
     "fileProblems": {
       "notAProject": "这不是 RobotBlocks 项目。",
       "damaged": "这个项目文件损坏了。",
       "newerFormat": "这个项目是用更新版本的 RobotBlocks Studio 做的。刷新一下来更新。",
-      "badPath": "这个文件里有些部分放在奇怪的位置，所以我们没有打开它。",
+      "badPath": "这个文件的结构不像一个项目，所以我们没有打开它。",
       "tooManyFiles": "这个文件的部分太多了（超过 1,000 个）。",
       "projectTooBig": "这个项目太大，打不开（超过 20 MB）。",
       "assetTooBig": "这个文件里有一个声音或图片太大了（超过 20 MB）。",
@@ -710,6 +760,9 @@
     "duplicate": "创建副本",
     "duplicateJustThis": "只给这一个积木创建副本",
     "takeOutJustThis": "只拿出这一个积木",
+    "playFromHere": "从这里播放",
+    "loopThisPart": "循环播放这一部分",
+    "loopedBlock": "这个积木会一遍又一遍地播放。",
     "copy": "复制",
     "delete": "删除",
     "addSlot": "添加 {slot}",
@@ -770,6 +823,7 @@
     "search": "查找插件",
     "noMatches": "没有符合搜索的插件。",
     "reset": "恢复成预设",
+    "beyondPreset": "预设之外打开的插件：{count}",
     "turnAllOn": "全部打开",
     "turnAllOff": "全部关闭",
     "tagNeeds": "需要 {names}",

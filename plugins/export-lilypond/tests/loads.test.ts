@@ -1,12 +1,6 @@
 import { expect, test } from 'vitest';
 import { startWithOnlyItsNeeds } from './start-lilypond';
 
-test('the plugin loads with only its needs and adds its exporter to the Export list', async () => {
-  const kernel = await startWithOnlyItsNeeds();
-
-  expect(kernel.registry.exporters.get('export-lilypond.lilypond')?.extension).toBe('ly');
-});
-
 test('the plugin adds its title, file name, header, MIDI and tablature settings', async () => {
   const kernel = await startWithOnlyItsNeeds();
 

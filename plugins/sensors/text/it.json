@@ -15,18 +15,21 @@
     "slots": {
       "key": "tasto"
     },
-    "help": "Esegue la sua pila ogni volta che premi un tasto mentre il programma è in esecuzione. Scrivi un tasto, come a o ArrowUp, o lascialo vuoto per qualsiasi tasto."
+    "help": "Esegue la sua pila ogni volta che premi un tasto mentre il programma è in esecuzione. Scrivi un tasto, come a o ArrowUp, o lascialo vuoto per qualsiasi tasto.",
+    "searchWords": "tastiera, evento, premere"
   },
   "when-clicked": {
     "label": "quando clicchi il palco",
-    "help": "Esegue la sua pila ogni volta che clicchi il palco mentre il programma è in esecuzione."
+    "help": "Esegue i blocchi che ha dentro ogni volta che clicchi il palco mentre il programma è in esecuzione.",
+    "searchWords": "evento, mouse, premere, toccare"
   },
   "when-turtle-clicked": {
     "label": "quando clicchi la tartaruga",
     "slots": {
       "turtle": "tartaruga"
     },
-    "help": "Esegue la sua pila quando clicchi una tartaruga. Scrivi il nome del blocco inizio della tartaruga, o lascialo vuoto per qualsiasi tartaruga."
+    "help": "Esegue i blocchi che ha dentro quando clicchi una tartaruga. Scrivi il nome del blocco inizio della tartaruga, o lascialo vuoto per qualsiasi tartaruga.",
+    "searchWords": "evento, mouse, premere, toccare"
   },
   "when-cursor-over": {
     "label": "quando il cursore è sulla tartaruga",
@@ -58,7 +61,8 @@
   },
   "key": {
     "label": "tasto",
-    "help": "L'ultimo tasto premuto, come a o ArrowLeft. È vuoto finché non premi un tasto."
+    "help": "L'ultimo tasto premuto, come a o ArrowLeft. È vuoto finché non premi un tasto.",
+    "searchWords": "tastiera, premere"
   },
   "key-code": {
     "label": "codice del tasto",
@@ -66,23 +70,28 @@
   },
   "mouse-x": {
     "label": "cursore x",
-    "help": "Dove si trova il mouse da sinistra a destra sul palco. 0 quando è fuori dal palco."
+    "help": "Dove si trova il mouse da sinistra a destra sul palco. 0 quando è fuori dal palco.",
+    "searchWords": "mouse, posizione, toccare"
   },
   "mouse-y": {
     "label": "cursore y",
-    "help": "Dove si trova il mouse dall'alto in basso sul palco. 0 quando è fuori dal palco."
+    "help": "Dove si trova il mouse dall'alto in basso sul palco. 0 quando è fuori dal palco.",
+    "searchWords": "mouse, posizione, toccare"
   },
   "mouse-down": {
     "label": "pulsante del mouse",
-    "help": "Sì mentre il pulsante del mouse è premuto sul palco."
+    "help": "Sì mentre il pulsante del mouse è premuto sul palco.",
+    "searchWords": "cliccare, premere, toccare"
   },
   "time": {
     "label": "tempo trascorso",
-    "help": "Da quanti secondi sta andando questa tartaruga."
+    "help": "Da quanti secondi sta andando questa tartaruga.",
+    "searchWords": "orologio, cronometro, secondi"
   },
   "pixel-color": {
     "label": "colore del pixel",
-    "help": "Il colore del palco sotto la tartaruga, come tinta da 0 a 100."
+    "help": "Il colore del palco sotto la tartaruga, come tinta da 0 a 100.",
+    "searchWords": "colore, toccare, rilevare"
   },
   "pixel-red": {
     "label": "rosso del pixel",
@@ -101,10 +110,12 @@
     "slots": {
       "question": "domanda"
     },
-    "help": "Mostra una domanda in una finestra e aspetta finché non ricevi una risposta. Poi il blocco risposta dà quello che è stato scritto."
+    "help": "Mostra una domanda in una finestra e aspetta finché non ricevi una risposta. Poi il blocco risposta dà quello che è stato scritto.",
+    "searchWords": "domanda, inserire, scrivere"
   },
   "answer": {
     "label": "risposta",
-    "help": "L'ultima risposta scritta per un blocco chiedi in questa tartaruga: un numero se si può leggere come numero, altrimenti testo. 0 prima di qualsiasi risposta."
+    "help": "L'ultima risposta scritta per un blocco chiedi in questa tartaruga: un numero se si può leggere come numero, altrimenti testo. 0 prima di qualsiasi risposta.",
+    "searchWords": "replica, inserita, scritto"
   }
 }

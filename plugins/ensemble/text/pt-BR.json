@@ -19,7 +19,8 @@
     "slots": {
       "name": "nome"
     },
-    "help": "Dá um novo nome para esta tartaruga até o programa parar."
+    "help": "Dá um novo nome para esta tartaruga até o programa parar.",
+    "searchWords": "renomear, tartaruga, chamar"
   },
   "thread-count": {
     "label": "número de tartarugas",
@@ -44,35 +45,40 @@
     "slots": {
       "name": "nome"
     },
-    "help": "A tartaruga com este nome roda os blocos de dentro. Depois esta tartaruga continua."
+    "help": "A tartaruga com este nome roda os blocos de dentro. Depois esta tartaruga continua.",
+    "searchWords": "dizer, outra, controlar"
   },
   "new-thread": {
     "label": "nova tartaruga",
     "slots": {
       "name": "nome"
     },
-    "help": "Faz um novo bloco iniciar com este nome e começa ele. Se o nome já existe, transmite o nome no lugar."
+    "help": "Faz um novo bloco iniciar com este nome e começa ele. Se o nome já existe, transmite o nome no lugar.",
+    "searchWords": "adicionar, outra, clone, ator"
   },
   "start-thread": {
     "label": "iniciar tartaruga",
     "slots": {
       "name": "nome"
     },
-    "help": "Começa o bloco iniciar da tartaruga com este nome."
+    "help": "Roda de novo o bloco iniciar da tartaruga com este nome, depois que ele termina. Na primeira vez, Executar começa todos os blocos iniciar.",
+    "searchWords": "executar, começar, rodar"
   },
   "stop-thread": {
     "label": "parar tartaruga",
     "slots": {
       "name": "nome"
     },
-    "help": "Para a tartaruga com este nome."
+    "help": "Para a tartaruga com este nome.",
+    "searchWords": "terminar, interromper"
   },
   "sync": {
     "label": "sincronizar tartaruga",
     "slots": {
       "name": "nome"
     },
-    "help": "Espera até esta tartaruga alcançar a tartaruga com este nome, para elas ficarem no mesmo tempo."
+    "help": "Espera até esta tartaruga alcançar a tartaruga com este nome, para elas ficarem no mesmo tempo.",
+    "searchWords": "juntas, ao mesmo tempo, esperar"
   },
   "thread-x": {
     "label": "tartaruga x",

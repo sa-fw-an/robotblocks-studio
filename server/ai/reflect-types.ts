@@ -7,7 +7,7 @@ export type Engagement = 'engaged' | 'unsure' | 'frustrated' | 'checked-out';
 
 /** Why a talk ended: the learner said so, stayed checked out after the offer to stop, the talk
  * reached its length, or the model gave no usable turn several times in a row. */
-type EndReason = 'child-done' | 'disengaged' | 'budget' | 'guard-exhausted';
+type EndReason = 'learner-done' | 'disengaged' | 'budget' | 'guard-exhausted';
 
 /** A mentor's turn as the app keeps it and sends it back: its words, and what the server stamped on
  * it when it was made, since later turns are decided from these stamps, never from the words. */
@@ -41,8 +41,8 @@ export type ModelTurn = {
   isOpen: boolean;
   asksAboutPeople: boolean;
   engagement: Engagement;
-  childWantsStop: boolean;
-  childWantsMore: boolean;
+  learnerWantsStop: boolean;
+  learnerWantsMore: boolean;
   flagOwnTurn: boolean;
 };
 

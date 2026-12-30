@@ -1,6 +1,7 @@
 {
   "title": "Dati",
   "description": "Un mucchio di valori per ogni pila, e dizionari di valori con un nome.",
+  "privacy": "Un blocco può leggere un mucchio da una pagina web, o inviarne uno. Raggiunge solo il sito di questa app e il suo server.",
   "palettes": {
     "heap": "Mucchio",
     "dictionary": "Dizionario"
@@ -17,25 +18,30 @@
   "push": {
     "label": "metti nel mucchio",
     "slots": { "value": "valore" },
-    "help": "Mette un valore in cima al mucchio."
+    "help": "Mette un valore in cima al mucchio.",
+    "searchWords": "lista, aggiungere, pila, conservare"
   },
   "pop": {
     "label": "togli dal mucchio",
-    "help": "Toglie il valore in cima al mucchio e lo restituisce. Un mucchio vuoto dà 0."
+    "help": "Toglie il valore in cima al mucchio e lo restituisce. Un mucchio vuoto dà 0.",
+    "searchWords": "lista, prendere, pila, rimuovere"
   },
   "index": {
     "label": "elemento del mucchio",
     "slots": { "index": "indice" },
-    "help": "Restituisce il valore in questa posizione del mucchio, contando da 1. -1 è l'ultimo valore."
+    "help": "Restituisce il valore in questa posizione del mucchio, contando da 1. -1 è l'ultimo valore.",
+    "searchWords": "lista, voce, leggere, array"
   },
   "set-entry": {
     "label": "imposta elemento del mucchio",
     "slots": { "index": "indice", "value": "valore" },
-    "help": "Mette un valore in questa posizione del mucchio, contando da 1."
+    "help": "Mette un valore in questa posizione del mucchio, contando da 1.",
+    "searchWords": "lista, voce, cambiare, array"
   },
   "length": {
     "label": "lunghezza del mucchio",
-    "help": "Restituisce quanti valori ci sono nel mucchio."
+    "help": "Restituisce quanti valori ci sono nel mucchio.",
+    "searchWords": "lista, dimensione, quanti"
   },
   "is-empty": {
     "label": "mucchio vuoto?",
@@ -43,7 +49,8 @@
   },
   "empty": {
     "label": "svuota mucchio",
-    "help": "Toglie tutti i valori dal mucchio."
+    "help": "Toglie tutti i valori dal mucchio.",
+    "searchWords": "lista, cancellare, vuoto"
   },
   "reverse": {
     "label": "capovolgi mucchio",
@@ -51,7 +58,8 @@
   },
   "heap": {
     "label": "mucchio",
-    "help": "Restituisce tutto il mucchio come testo, come [1, 2, 3]."
+    "help": "Restituisce tutto il mucchio come testo, come [1, 2, 3].",
+    "searchWords": "lista, array, memoria"
   },
   "show-heap": {
     "label": "mostra mucchio",
@@ -85,17 +93,20 @@
   "set": {
     "label": "imposta valore",
     "slots": { "name": "nome", "key": "chiave", "value": "valore" },
-    "help": "Tiene un valore sotto questa chiave nel dizionario con questo nome."
+    "help": "Tiene un valore sotto questa chiave nel dizionario con questo nome.",
+    "searchWords": "dizionario, memorizzare, salvare, chiave"
   },
   "get": {
     "label": "prendi valore",
     "slots": { "name": "nome", "key": "chiave" },
-    "help": "Restituisce il valore sotto questa chiave nel dizionario con questo nome, oppure 0 se non c'è."
+    "help": "Restituisce il valore sotto questa chiave nel dizionario con questo nome, oppure 0 se non c'è.",
+    "searchWords": "dizionario, leggere, chiave"
   },
   "dictionary": {
     "label": "dizionario",
     "slots": { "name": "nome" },
-    "help": "Restituisce tutto il dizionario come testo, come {\"key\": 0}."
+    "help": "Restituisce tutto il dizionario come testo, come {\"key\": 0}.",
+    "searchWords": "lista, memorizzare, mappa"
   },
   "show-dictionary": {
     "label": "mostra dizionario",

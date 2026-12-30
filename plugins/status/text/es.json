@@ -12,20 +12,21 @@
   "nothingRunning": "No hay nada en marcha. Pulsa Tocar para ver aquí los valores de cada tortuga.",
   "caption": "Los valores de cada tortuga mientras corre el programa",
   "thread": "Tortuga",
+  "turtleNumber": "tortuga {number}",
   "time": "Tiempo (s)",
   "yes": "sí",
   "no": "no",
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Compás",
+      "current-meter": "Compás",
       "key": "Tonalidad",
       "instrument": "Instrumento",
       "volume": "Volumen",
-      "wholeNotesPlayed": "Redondas tocadas",
-      "beat": "Pulso",
-      "bar": "Compás número",
-      "lastPitch": "Última altura"
+      "whole-notes-played": "Redondas tocadas",
+      "beat-count": "Pulso",
+      "bar-count": "Compás número",
+      "current-pitch": "Última altura"
     },
     "turtle": {
       "x": "x",
@@ -50,11 +51,14 @@
     "withOctaves": "{interval}, octavas añadidas: {octaves}",
     "names": {
       "unison": "unísono",
+      "augmented1": "unísono aumentado",
       "minor2": "segunda menor",
       "major2": "segunda mayor",
       "augmented2": "segunda aumentada",
+      "diminished3": "tercera disminuida",
       "minor3": "tercera menor",
       "major3": "tercera mayor",
+      "augmented3": "tercera aumentada",
       "diminished4": "cuarta disminuida",
       "perfect4": "cuarta justa",
       "augmented4": "cuarta aumentada",
@@ -62,11 +66,14 @@
       "diminished5": "quinta disminuida",
       "perfect5": "quinta justa",
       "augmented5": "quinta aumentada",
+      "diminished6": "sexta disminuida",
       "minor6": "sexta menor",
       "major6": "sexta mayor",
+      "augmented6": "sexta aumentada",
       "diminished7": "séptima disminuida",
       "minor7": "séptima menor",
       "major7": "séptima mayor",
+      "diminished8": "octava disminuida",
       "octave": "octava"
     }
   },

@@ -67,8 +67,7 @@ function BarRow(props: BarProps): ReactNode {
 // Focuses the beat the key leads to; its own onFocus then makes it the one Tab stop.
 function moveFocus(event: KeyboardEvent<HTMLTableElement>, from: CellPlace, size: GridSize): void {
   const table = event.currentTarget;
-  const isMirrored = getComputedStyle(table).direction === 'rtl';
-  const next = cellAfterKey(event.key, from, size, isMirrored);
+  const next = cellAfterKey(event.key, from, size, false);
   if (next === undefined) return;
   event.preventDefault();
   // The table's only buttons are its beats, bar after bar.
@@ -84,7 +83,7 @@ export function BeatGrid(props: GridProps): ReactNode {
   // Fewer bars or beats may have taken the focused beat away.
   const focused = placeInside(lastFocused, size);
   return (
-    <div className="chord-builder-scroll">
+    <div className="chord-builder-scroll" dir="ltr">
       <table
         className="chord-builder-grid"
         aria-label={api.text.find('grid')}

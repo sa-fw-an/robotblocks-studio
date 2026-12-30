@@ -13,7 +13,7 @@ import { PlanetPiece } from '../tools/planet-piece';
 import { makeCheck, startPlanet } from './start-planet';
 
 /** The server address the tests' server-check says Planet is on at. */
-export const ADDRESS = 'http://localhost:8787';
+export const ADDRESS = 'https://planet.test';
 /** Where Planet's routes start at that address. */
 const ROUTES = `${ADDRESS}/api/github`;
 /** A project on Planet as the server lists it. */
@@ -72,6 +72,18 @@ export function fakeServer(answers: Record<string, Answer>): Call[] {
     return Promise.resolve(Response.json(answer));
   });
   return calls;
+}
+
+/** Stands in for a page where every picture is in view as soon as it is drawn. */
+export function putAllInView(): void {
+  class SeenAtOnce {
+    constructor(private tell: (entries: { isIntersecting: boolean }[]) => void) {}
+    observe = () => {
+      this.tell([{ isIntersecting: true }]);
+    };
+    disconnect = () => undefined;
+  }
+  vi.stubGlobal('IntersectionObserver', SeenAtOnce);
 }
 
 /** A project with this id, as the app holds it. */
@@ -226,10 +238,11 @@ export const TRACKED = {
   isShown: false,
   offers: 0,
   here: null,
+  taking: null,
   recent: [],
 };
 
-/** The Time travel panel of My projects. */
+/** The Time travel panel of My Projects. */
 export function travelPanel(): HTMLElement {
   return screen.getByRole('complementary', { name: 'Time travel' });
 }

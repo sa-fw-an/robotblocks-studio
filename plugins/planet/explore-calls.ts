@@ -53,10 +53,13 @@ export async function listProjects(
   }
   if (isWithoutPlanet(answer.problem)) return answer;
   const kept = page === 1 ? findKeptList(query) : undefined;
-  return kept === undefined ? answer : listed({ isOk: true, value: kept }, true);
+  if (kept === undefined) return answer;
+  const keptPage = listed({ isOk: true, value: kept }, true);
+  // An empty page kept from before says nothing, so the reason shows instead.
+  return keptPage.isOk && keptPage.value.projects.length === 0 ? answer : keptPage;
 }
 
-/** Every tag of the projects on Planet, most used first. */
+/** The most used tags of the projects on Planet, most used first. */
 export async function listTags(server: ServerCheckService): Promise<Answer<TagChoice[]>> {
   return checked(await askPlanet(server, { path: '/tagManifest' }), readTagManifest);
 }

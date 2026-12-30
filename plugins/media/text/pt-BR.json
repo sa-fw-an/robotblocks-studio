@@ -1,6 +1,7 @@
 {
   "title": "Mídia",
   "description": "Imagens, texto e sons: mostre no palco, vista uma tartaruga com uma imagem e fale palavras em voz alta.",
+  "privacy": "O bloco falar passa as palavras para a voz do seu navegador. É o navegador que decide como a voz é feita, neste aparelho ou on-line.",
   "palettes": {
     "media": "Mídia"
   },
@@ -19,7 +20,8 @@
     "slots": {
       "file": "arquivo"
     },
-    "help": "Uma imagem adicionada ao projeto, para os blocos mostrar e avatar. Sem nenhum arquivo escolhido, não é imagem nenhuma."
+    "help": "Uma imagem adicionada ao projeto, para os blocos mostrar e avatar. Sem nenhum arquivo escolhido, não é imagem nenhuma.",
+    "searchWords": "foto, figura, câmera"
   },
   "show": {
     "label": "mostrar",
@@ -27,7 +29,8 @@
       "size": "tamanho",
       "what": "o quê"
     },
-    "help": "Mostra uma imagem ou um texto onde está a tartaruga. Uma imagem tem tamanho passos de largura; um texto tem tamanho passos de altura."
+    "help": "Mostra uma imagem ou um texto onde está a tartaruga. Uma imagem tem tamanho passos de largura; um texto tem tamanho passos de altura.",
+    "searchWords": "imagem, texto, foto, exibir"
   },
   "costume": {
     "label": "avatar",
@@ -35,28 +38,33 @@
       "size": "tamanho",
       "picture": "imagem"
     },
-    "help": "Veste a tartaruga com uma imagem, de tamanho passos de largura. Sem imagem, a tartaruga continua com a cara dela."
+    "help": "Veste a tartaruga com uma imagem, de tamanho passos de largura. Sem imagem, a tartaruga continua com a cara dela.",
+    "searchWords": "fantasia, imagem, ator, tartaruga"
   },
   "clear-media": {
     "label": "apagar mídia",
-    "help": "Tira as imagens que esta tartaruga mostrou. O texto mostrado fica até o limpar."
+    "help": "Tira as imagens que esta tartaruga mostrou. O texto mostrado fica até o limpar.",
+    "searchWords": "limpar, remover, esconder"
   },
   "speak": {
     "label": "falar",
     "slots": {
       "text": "texto"
     },
-    "help": "Lê o texto em voz alta com a voz do próprio navegador."
+    "help": "Lê o texto em voz alta com a voz do próprio navegador.",
+    "searchWords": "dizer, voz, ler em voz alta"
   },
   "play-sound-file": {
     "label": "tocar arquivo de som",
     "slots": {
       "file": "arquivo"
     },
-    "help": "Toca um som adicionado ao projeto, no ritmo da música."
+    "help": "Toca um som adicionado ao projeto, no ritmo da música.",
+    "searchWords": "áudio, música, mp3, gravação"
   },
   "stop-sound-file": {
     "label": "parar arquivos de som",
-    "help": "Para todos os arquivos de som que estão tocando agora, seja qual for a tartaruga que começou."
+    "help": "Para todos os arquivos de som que estão tocando agora, seja qual for a tartaruga que começou.",
+    "searchWords": "áudio, silêncio, quieto"
   }
 }

@@ -10,7 +10,13 @@ import type { OpenProblem } from './open-report';
 import type { PasteSetup } from './paste-fragment';
 import { listProjectPlugins } from './plugin-list';
 import type { ProgramSetup } from './program-setup';
-import { addWaiting, dropFirstStep, receiveSteps, startSharing } from './shared-steps';
+import {
+  addWaiting,
+  dropFirstStep,
+  putWaitingBack,
+  receiveSteps,
+  startSharing,
+} from './shared-steps';
 import type { SharedState } from './shared-steps';
 import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
@@ -83,9 +89,19 @@ function addToHistory(state: ProgramState, step: EditStep): void {
   state.isRunGroupOpen = step.source === 'run';
 }
 
+// The step with what each plugin adds to it, like blocks that follow a new name.
+function withPluginChanges(state: ProgramState, step: EditStep): EditStep {
+  const { project, setup } = state;
+  const findBlock = (fullName: string) => setup.findBlock(fullName);
+  const added = setup.plugins.flatMap(
+    (plugin) => plugin.addToStep?.({ step, project, findBlock }) ?? [],
+  );
+  return { ...step, changes: [...step.changes, ...added] };
+}
+
 function applyNewStep(state: ProgramState, step: EditStep): void {
   if (isEmptyStep(step)) return;
-  const savedStep = structuredClone(step);
+  const savedStep = structuredClone(withPluginChanges(state, step));
   state.project = applyStep(state.project, savedStep, state.setup);
   addToHistory(state, savedStep);
   state.redoSteps = [];
@@ -186,7 +202,8 @@ function showAgreedText(state: ProgramState, agreedText: string): void {
 
 function share(state: ProgramState, options: SharingOptions): SharedProject {
   if (options.agreedText !== undefined) showAgreedText(state, options.agreedText);
-  const shared = startSharing(state.project, options.seq, options.onWaiting);
+  const shared = startSharing(state.project, options);
+  if (shared.waiting.length > 0) showShared(state, putWaitingBack(shared, state.setup).project);
   state.shared = shared;
   return {
     seq: () => shared.seq,

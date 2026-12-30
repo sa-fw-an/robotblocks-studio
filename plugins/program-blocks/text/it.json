@@ -18,7 +18,8 @@
       "name": "nome",
       "inputs": "ingresso"
     },
-    "help": "Crea un nuovo blocco e ti restituisce il suo id. Prova note con un'altezza, un'ottava e un valore di nota, come sol, 4, 4."
+    "help": "Crea un nuovo blocco e ti restituisce il suo id. Prova note con un'altezza, un'ottava e un valore di nota, come sol, 4, 4.",
+    "searchWords": "nuovo, creare, codice"
   },
   "connect-block": {
     "label": "collega blocchi",
@@ -54,6 +55,7 @@
     "slots": {
       "block": "blocco"
     },
-    "help": "Elimina il blocco con questo id, e ogni blocco sotto e dentro di lui."
+    "help": "Elimina il blocco con questo id, e ogni blocco sotto e dentro di lui.",
+    "searchWords": "rimuovere, cancellare"
   }
 }

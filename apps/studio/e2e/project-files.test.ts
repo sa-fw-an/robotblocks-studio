@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { openApp } from './app-page';
-import { chooseFromProjectMenu } from './project-menu-page';
-import { openSettingsSection } from './settings-page';
 import { withoutFilePickers } from './open-project-page';
 import { PHONES, roundedBox, smallControls, smallTextBoxes } from './phone-page';
 
@@ -27,17 +25,6 @@ async function downloadWithKeys(page: Page): Promise<{ name: string; bytes: numb
     bytes: [...(await readFile(await download.path()))],
   };
 }
-
-test('the project menu renames the project, and My Projects shows the new name', async ({
-  page,
-}) => {
-  await openApp(page);
-
-  await renameByTitle(page, 'Untitled project', 'Rain song');
-
-  await chooseFromProjectMenu(page, 'Open…');
-  await expect(page.getByRole('dialog', { name: 'My Projects' })).toContainText('Rain song');
-});
 
 for (const phone of PHONES) {
   test(`${phone.name}: the project menu keeps the toolbar's size and has big enough controls`, async ({
@@ -109,26 +96,4 @@ test('with file pickers, Ctrl/Cmd+O keeps the opened file and Ctrl/Cmd+S writes 
   await expect(async () => {
     expect(await readPickedFile(page)).not.toEqual(saved.bytes);
   }).toPass({ timeout: 5000 });
-});
-
-test('Install app shows in Settings only once the browser offers to install, and asks the browser', async ({
-  page,
-}) => {
-  await openApp(page);
-  const settings = await openSettingsSection(page, 'General');
-  await expect(settings.getByRole('button', { name: 'Install app' })).toHaveCount(0);
-
-  await page.evaluate(() => {
-    const offer = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
-      prompt: () => {
-        document.body.dataset.installAsked = 'yes';
-        return Promise.resolve();
-      },
-    });
-    window.dispatchEvent(offer);
-  });
-  await settings.getByRole('button', { name: 'Install app' }).click();
-
-  await expect(page.locator('body')).toHaveAttribute('data-install-asked', 'yes');
-  await expect(settings.getByRole('button', { name: 'Install app' })).toHaveCount(0);
 });

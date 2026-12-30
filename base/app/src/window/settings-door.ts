@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useCloseOnBack } from '@rbs/plugin-api';
 import type { PluginGroup } from '@rbs/plugin-api';
 import type { ToolStore } from '../tools/tool-store';
 import { GENERAL_SECTION } from './setting-sections';
@@ -16,14 +17,16 @@ export function useSettingsDoor(store: ToolStore) {
       }),
     [store],
   );
+  const close = useCallback(() => {
+    setPlace(undefined);
+  }, []);
+  useCloseOnBack(close, place !== undefined);
   return {
     place,
     open: (next: SettingsPlace) => {
       setPlace(next);
     },
-    close: () => {
-      setPlace(undefined);
-    },
+    close,
   };
 }
 

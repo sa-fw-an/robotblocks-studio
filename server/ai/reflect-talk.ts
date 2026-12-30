@@ -1,8 +1,8 @@
 import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
-import type { BlockSpecs } from './block-specs.ts';
-import { readProject } from './project-reader.ts';
-import { asData } from './prompt-text.ts';
+import { readPlugins, specsFor } from './block-specs.ts';
+import { isProject, readProject } from './project-reader.ts';
+import { asData, cutText } from './prompt-text.ts';
 import type { MentorTurn, TalkTurn, Work } from './reflect-types.ts';
 import { ENGAGEMENTS, TURN_KINDS } from './reflect-types.ts';
 import { renderProject } from './render-project.ts';
@@ -14,7 +14,8 @@ const MOST_TITLE_CHARACTERS = 200;
 // A whole talk, to its hard cap and the answer about next time: the turns are counted, so none are cut.
 const MOST_MESSAGES = 24;
 const MOST_MESSAGE_CHARACTERS = 2_000;
-const MOST_TALK_CHARACTERS = 16_000;
+// As much as the app sends (`plugins/ai/ask-mentor.ts`): change both together.
+const MOST_TALK_CHARACTERS = 20_000;
 // About a week of work, more than any one project takes.
 const MOST_SPENT_SECONDS = 604_800;
 
@@ -63,13 +64,15 @@ function readTalk(body: JsonValue | undefined): TalkTurn[] | undefined {
   return talk.length === messages.length && chars <= MOST_TALK_CHARACTERS ? talk : undefined;
 }
 
-// The project's blocks: rendered from the project file when the app sends one, else the app's outline.
-function readOutline(specs: BlockSpecs, body: JsonValue | undefined): string | undefined {
+// The project's blocks: rendered from the project file when the app sends one it can read, else the app's outline.
+function readOutline(body: JsonValue | undefined): string | undefined {
   const project = fieldOf(body, 'project');
-  if (project === undefined)
-    return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
+  if (project !== undefined && !isProject(project)) return undefined;
   const tree = readProject(project);
-  return tree === undefined ? undefined : renderProject(specs, tree);
+  if (tree !== undefined) {
+    return renderProject(specsFor(readPlugins(body), tree), tree, MOST_SENT_OUTLINE_CHARACTERS);
+  }
+  return readTrimmedText(fieldOf(body, 'outline'), MOST_OUTLINE_CHARACTERS);
 }
 
 function readOptionalText(
@@ -77,8 +80,8 @@ function readOptionalText(
   name: string,
   most: number,
 ): string | undefined {
-  const value = fieldOf(body, name);
-  return value === undefined ? '' : readTrimmedText(value, most);
+  const value = fieldOf(body, name) ?? '';
+  return typeof value === 'string' ? cutText(value.trim(), most) : undefined;
 }
 
 function readSpentSeconds(body: JsonValue | undefined): number | undefined | null {
@@ -89,8 +92,8 @@ function readSpentSeconds(body: JsonValue | undefined): number | undefined | nul
 }
 
 // What the learner made, as the body tells it, or undefined when a part of it is wrong.
-function readWork(specs: BlockSpecs, body: JsonValue | undefined): Work | undefined {
-  const outline = readOutline(specs, body);
+function readWork(body: JsonValue | undefined): Work | undefined {
+  const outline = readOutline(body);
   const mentor = fieldOf(body, 'mentor');
   const kind =
     typeof mentor === 'string' && Object.hasOwn(MENTOR_KINDS, mentor)
@@ -106,12 +109,9 @@ function readWork(specs: BlockSpecs, body: JsonValue | undefined): Work | undefi
 }
 
 /** A reflection body, or undefined when a field is missing, wrong or too long: `{ outline, mentor,
- * messages, isEnding }`, and maybe `project`, `title`, `spentSeconds` and `previousNextStep`. */
-export function readReflectBody(
-  specs: BlockSpecs,
-  body: JsonValue | undefined,
-): ReflectBody | undefined {
-  const work = readWork(specs, body);
+ * messages, isEnding }`, and maybe `project`, `plugins`, `title`, `spentSeconds` and `previousNextStep`. */
+export function readReflectBody(body: JsonValue | undefined): ReflectBody | undefined {
+  const work = readWork(body);
   const talk = readTalk(body);
   const isEnding = fieldOf(body, 'isEnding');
   if (work === undefined || talk === undefined || typeof isEnding !== 'boolean') return undefined;

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
   LIST,
@@ -78,6 +78,9 @@ test('Track my project asks for an account, shows the recovery code once, then t
   expect(within(code).getByLabelText<HTMLInputElement>('Recovery code').value).toBe('AAAA-BBBB');
   expect(JSON.stringify(storedMemory())).not.toContain('AAAA-BBBB');
   expect(calls.some((call) => call.path === '/create')).toBe(false);
+  // The code shows only this once, so Escape does not put it away.
+  fireEvent.keyDown(code, { key: 'Escape' });
+  expect(screen.getByRole('dialog', { name: 'Keep your recovery code' })).toBe(code);
   press(code, 'I saved it');
 
   await vi.waitFor(() => {
@@ -141,6 +144,25 @@ test('a wrong password says so and keeps what was typed', async () => {
 
   expect(await screen.findByText('The username or the password is not right.')).toBeTruthy();
   expect(within(signInDialog()).getByLabelText<HTMLInputElement>('Username').value).toBe('ana');
+});
+
+test('an empty box and a short new password are said in the app’s own words, and nothing is sent', async () => {
+  const calls = fakeServer(LIST);
+  await showPlanet();
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+  expect(signInDialog()).toHaveProperty('noValidate', true);
+  submit(signInDialog());
+  expect(within(signInDialog()).getByRole('alert').textContent).toBe('Fill in every box first.');
+
+  press(within(signInDialog()).getByRole('group'), 'Create account');
+  type(signInDialog(), 'Username', 'ana');
+  type(signInDialog(), 'Password', 'short');
+  submit(signInDialog());
+
+  expect(within(signInDialog()).getByRole('alert').textContent).toBe(
+    'Password: use at least 8 characters.',
+  );
+  expect(calls.some((call) => call.path.startsWith('/account/'))).toBe(false);
 });
 
 test('a forgotten password is set again with the recovery code, which gives a new code', async () => {
@@ -220,7 +242,7 @@ test('changing the password keeps the new session', async () => {
   expect(storedMemory()).toMatchObject({ account: { username: 'ana', token: 't2' } });
 });
 
-test('deleting the account asks for the password, and its projects leave My projects', async () => {
+test('deleting the account asks for the password, and its projects leave My Projects', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...LIST, '/account/delete': { success: true } });
   await showPlanet();
@@ -271,4 +293,55 @@ test('a project from before accounts names its maker with no button', async () =
   await screen.findByText('by Ana');
 
   expect(screen.queryByRole('button', { name: 'Projects by Ana' })).toBeNull();
+});
+
+async function sendTrackForm(): Promise<HTMLElement> {
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
+  const form = screen.getByRole('dialog', { name: 'Track my project' });
+  type(form, 'What is it?', 'A song for the bus');
+  await within(form).findByText('Its blocks show in place of a picture.');
+  press(form, 'Start tracking');
+  return form;
+}
+
+test('cancelling the sign-in leaves the words typed in Track my project', async () => {
+  fakeServer({});
+  await showPlanet({ shown: 'menu' });
+  await sendTrackForm();
+  await screen.findByRole('dialog', { name: 'Sign in to Planet' });
+
+  press(signInDialog(), 'Cancel');
+
+  expect(screen.getByDisplayValue('A song for the bus')).toBeTruthy();
+});
+
+test('while a project is being tracked, the menu says so and can not track it again', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  fakeServer({});
+  // An answer that never comes.
+  vi.stubGlobal('fetch', () => new Promise(() => undefined));
+  const { planet } = await showPlanet({ shown: 'menu' });
+  press(await sendTrackForm(), 'Cancel');
+  act(() => {
+    planet.show('menu');
+  });
+
+  const menu = screen.getByRole('menu', { name: 'Planet' });
+  expect(within(menu).getByText('Working…')).toBeTruthy();
+  const track = within(menu).getByRole<HTMLButtonElement>('menuitem', {
+    name: 'Track my project…',
+  });
+  expect(track.disabled).toBe(true);
+});
+
+test('a username Planet can not take is said by its box, not by the password', async () => {
+  fakeServer({ ...LIST, '/account/signUp': { status: 400, json: { error: 'bad-username' } } });
+  await showPlanet();
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+  press(within(signInDialog()).getByRole('group'), 'Create account');
+  type(signInDialog(), 'Username', 'a b');
+  type(signInDialog(), 'Password', PASSWORD);
+  submit(signInDialog());
+
+  expect(await within(signInDialog()).findByText(/^Username: use 3 to 20 characters/)).toBeTruthy();
 });

@@ -15,22 +15,35 @@ export const SMALL_REQUEST: RequestSize = {
   leastAnswer: 2_000,
   mostAnswer: 4_000,
 };
+/** Room for a long project, all of it written again, and for the list of every block with its meaning, which
+ * takes 15000 to 17000 tokens of it. */
+export const BIG_REQUEST: RequestSize = {
+  mostTokens: 36_000,
+  leastAnswer: 4_000,
+  mostAnswer: 8_000,
+};
 // A shortened project keeps each stack's heading and first lines, for its first stacks.
 const SHORT_STACK_LINES = 4;
 const SHORT_PROJECT_STACKS = 8;
 // Far longer than a line of any real program: a project from outside may hold one line of a million letters.
 const MOST_LINE_CHARS = 200;
+// How many matching blocks stay when even the newest message alone leaves no room for all of them.
+const FEW_MATCHES = 3;
 const CUT = '\n… (cut here)';
 // A slot's list of choices in the guide, like |'minor'|'dorian'|…, after its first choice.
 const MORE_CHOICES = /(?:\|'[^']*')+(?:\|…)?/g;
 
-/** What a Helper request holds that can be made smaller: the open project (as code, or as an outline
- * of its blocks), the reference, the list of every block, another project to borrow from, and the chat. */
+/** What a request about the project holds, each part a text that can be made smaller or left out ('').
+ * The project is code or an outline of its blocks; `matches` are the blocks and tools that best match the question. */
 export type HelperParts = {
   project: string;
   isOutline: boolean;
-  reference: string;
   guide: string;
+  offPlugins: string;
+  matches: string;
+  actions: string;
+  tools: string;
+  examples: string;
   borrowCode: string;
   chat: ModelMessage[];
 };
@@ -64,19 +77,27 @@ export function guideForUsedPlugins(guide: string, usedBlocks: readonly string[]
   return used.join('\n').replace(MORE_CHOICES, '');
 }
 
-/** The Helper's parts, then smaller and smaller: the project as its outline; shortened, with no reference;
- * the guide of its plugins only; no guide, borrowed project shortened; only the newest message. */
+/** The parts, then smaller and smaller, so what matters least for the question goes first. */
 export function smallerParts(
   whole: HelperParts,
   context: DebugContext,
 ): [HelperParts, ...HelperParts[]] {
   const outline =
     context.outline === '' ? whole : { ...whole, project: context.outline, isOutline: true };
-  const short = { ...outline, project: shortenProject(outline.project), reference: '' };
+  const short = { ...outline, project: shortenProject(outline.project) };
   const usedGuide = { ...short, guide: guideForUsedPlugins(whole.guide, context.usedBlocks) };
-  const noGuide = { ...usedGuide, guide: '', borrowCode: shortenProject(whole.borrowCode) };
+  const noGuide = {
+    ...usedGuide,
+    guide: '',
+    offPlugins: '',
+    borrowCode: shortenProject(whole.borrowCode),
+  };
   const newestOnly = { ...noGuide, chat: whole.chat.slice(-1) };
-  return [whole, outline, short, usedGuide, noGuide, newestOnly];
+  const fewMatches = {
+    ...newestOnly,
+    matches: whole.matches.split('\n').slice(0, FEW_MATCHES).join('\n'),
+  };
+  return [whole, outline, short, usedGuide, noGuide, newestOnly, fewMatches];
 }
 
 function promptTokens(prompt: Prompt): number {

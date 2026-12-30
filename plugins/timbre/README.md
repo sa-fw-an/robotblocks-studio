@@ -42,7 +42,8 @@ A slot may hold a plugged block, like `divide`. The plugin works it out in a sil
 apart from the program: after each change, and once more at Play (`plugged-values.ts`). An export
 uses what they last gave. So a
 variable that only the program sets gives nothing there, and the slot reads as its default, as it
-does with the `logic` plugin off. A value outside the slot's limits is kept to them.
+does with the `logic` plugin off. So does an empty slot. The default is the block's own, for music's
+effect blocks too. A value outside the slot's limits is kept to them.
 
 ## The instrument
 
@@ -54,6 +55,10 @@ does with the `logic` plugin off. A value outside the slot's limits is kept to t
   headless render records them like any other instrument.
 - When blocks are pasted or merged in, a timbre whose instrument the project already makes gets the
   first free name, and the incoming blocks that play it follow (`incoming.ts`).
+- When a timbre is typed another name, every block that picks its instrument by name follows in the
+  same edit step; the name of another timbre becomes the first free one. An instrument name that
+  comes from a plugged block can't follow, so change that block yourself. Play warns about an
+  instrument no timbre makes.
 
 ## The Timbre tool
 

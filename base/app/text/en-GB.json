@@ -15,6 +15,7 @@
     "newName": "New name",
     "files": "Files",
     "noFiles": "This project has no files yet.",
+    "howToAddFile": "To add one, use “{add}” under the blocks.",
     "problems": {
       "unreadable": "That can't be read, so the last good value stays.",
       "tooSmall": "Pick {min} or more.",
@@ -322,7 +323,6 @@
     "examples": {
       "title": "Examples",
       "close": "Close Examples",
-      "intro": "Pick an example to open a copy of it as a new project.",
       "missingBlocks": "Some of its blocks aren't in the app yet",
       "openFailed": "This example couldn't be opened. Check you're online, then try again.",
       "search": "Find an example",

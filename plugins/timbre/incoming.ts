@@ -1,7 +1,14 @@
-import { firstFreeName, followRenames } from '@rbs/plugin-api';
-import type { Incoming, IncomingChanges, IncomingSlot, ProjectBlock } from '@rbs/plugin-api';
-import { NO_PLUGGED_VALUES } from './plugged-values';
-import { instrumentOf, readDesigns, readSlot } from './read-designs';
+import { changesForNewNames, firstFreeName, followRenames, pluggedBlockId } from '@rbs/plugin-api';
+import type {
+  Change,
+  ComingStep,
+  Incoming,
+  IncomingChanges,
+  IncomingSlot,
+  ProjectBlock,
+} from '@rbs/plugin-api';
+import { findStackTops } from './mouth-chain';
+import { instrumentOf, readSlot } from './read-designs';
 
 // The sound plugin's slot type for picking an instrument by its full name.
 const INSTRUMENT_SLOT_TYPE = 'sound.instrument';
@@ -22,7 +29,9 @@ function freeName(timbre: ProjectBlock, taken: Set<string>): string {
  *  incoming blocks that play it follow, so each keeps its own sound. */
 export function adjustIncoming(incoming: Incoming): IncomingChanges {
   const projectInstruments = new Set(
-    readDesigns(incoming.project, NO_PLUGGED_VALUES).map((each) => each.instrument),
+    findStackTops(incoming.project, 'timbre.timbre').map((top) =>
+      instrumentOf(incoming.project.blocks[top] ?? { name: 'timbre.timbre' }),
+    ),
   );
   const incomingTimbres = Object.entries(incoming.incoming.blocks).filter(
     ([, block]) => block.name === 'timbre.timbre',
@@ -34,6 +43,8 @@ export function adjustIncoming(incoming: Incoming): IncomingChanges {
   const newNames = new Map<string, string>();
   const nameSlots: IncomingSlot[] = [];
   for (const [id, timbre] of incomingTimbres) {
+    // A name from a plugged block stays, as a new one would pull that block out.
+    if (pluggedBlockId(timbre.slots?.name) !== undefined) continue;
     const instrument = instrumentOf(timbre);
     if (!projectInstruments.has(instrument)) continue;
     const name = newNames.get(instrument) ?? freeName(timbre, taken);
@@ -47,4 +58,14 @@ export function adjustIncoming(incoming: Incoming): IncomingChanges {
     ]),
   );
   return { slots: [...nameSlots, ...followRenames(incoming, INSTRUMENT_SLOT_TYPE, renames)] };
+}
+
+/** A timbre typed another name takes the blocks that play it along, and never the name of another timbre. */
+export function followNewNames(coming: ComingStep): Change[] {
+  return changesForNewNames(coming, {
+    block: 'timbre.timbre',
+    slot: 'name',
+    slotType: INSTRUMENT_SLOT_TYPE,
+    nameOf: instrumentOf,
+  });
 }

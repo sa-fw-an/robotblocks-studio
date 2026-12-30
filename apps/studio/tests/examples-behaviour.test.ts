@@ -41,8 +41,8 @@ const DRAWING_BLOCKS = [
   'turtle.bezier',
 ];
 
-// This one doubles its lines as it goes: after 4 seconds it has drawn about 180,000, and 20 seconds take a long time to work out.
-const SHORT_RUNS: Record<string, number> = { 'turtle-fractal-dragon-curve.json': 4 };
+// This one doubles its lines as it goes: after 2 seconds it has drawn about 87,000, and 20 seconds take a long time to work out.
+const SHORT_RUNS: Record<string, number> = { 'turtle-fractal-dragon-curve.json': 2 };
 
 type ProjectBlock = {
   name: string;

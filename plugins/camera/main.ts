@@ -18,8 +18,9 @@ function usesCamera(api: PluginApi): boolean {
 /** The camera plugin's contents, on these browser parts, so a test can hand in fakes. */
 export function makeCameraPlugin(devices: CameraDevices) {
   return definePlugin({
+    privacy: 'camera.privacy',
     blocks: [cameraBlock, videoBlock, stopCameraBlock],
-    palettes: [{ name: 'camera', color: 'camera', icon: 'camera' }],
+    palettes: [{ name: 'camera', color: 'camera', icon: 'camera', area: 'media' }],
     colors,
     start(api) {
       const camera = makeCamera(devices, api.engine);

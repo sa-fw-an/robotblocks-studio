@@ -32,7 +32,7 @@ function longestLength(maker: Maker): number {
 function RulerList({ words, maker }: { words: Words; maker: Maker }): ReactNode {
   const longest = longestLength(maker);
   return (
-    <ul className="rhythm-maker-rulers" aria-label={words('rulers')}>
+    <ul className="rhythm-maker-rulers" dir="ltr" aria-label={words('rulers')}>
       {maker.shownRulers.map((ruler, index) => (
         <RulerRow
           key={index}

@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import type { ProjectBlock, SentMessage } from '@rbs/plugin-api';
+import type { ProjectBlock } from '@rbs/plugin-api';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
 import { chooseEditMode, showLiveScore } from './show-live-score';
+import { notePlayed } from './note-played';
 
 // New ids get no random letters here, so the tests know them.
 beforeEach(() => {
@@ -16,21 +17,16 @@ afterEach(() => {
 });
 
 // The `index`th note of thread 1, of this value, from note block n1, n2…
-function notePlayed(index: number, noteValue: string): SentMessage {
-  const data = {
-    thread: 1,
+// Note n1, n2 or n3 of the bar, counting from 0.
+const noteOfBar = (index: number, noteValue: string) =>
+  notePlayed({
     pitches: ['C 4'],
-    drums: [],
     start: index * 0.5,
-    length: 0.5,
     wholeNotesPlayed: `${String(index)}/4`,
     noteValue,
     block: `n${String(index + 1)}`,
     pitchBlocks: [`p${String(index + 1)}`],
-    drumBlocks: [],
-  };
-  return { name: 'music.notePlayed', data, runTime: index * 0.5 };
-}
+  });
 
 const THREE_QUARTERS: Record<string, ProjectBlock> = {
   s1: { name: 'logic.start', inside: { do: 'n1' } },
@@ -45,7 +41,7 @@ async function pressOnFirstNote(blocks: Record<string, ProjectBlock>, key: strin
     base.program = program;
   });
   chooseEditMode();
-  await liveScore.send(notePlayed(0, value), notePlayed(1, value), notePlayed(2, value));
+  await liveScore.send(noteOfBar(0, value), noteOfBar(1, value), noteOfBar(2, value));
   const head = document.querySelector('[data-block="p1"]') ?? document.body;
   fireEvent.keyDown(head, { key: ' ' });
   fireEvent.keyDown(head, { key });

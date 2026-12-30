@@ -15,18 +15,21 @@
     "slots": {
       "key": "Taste"
     },
-    "help": "Führt seinen Blockstapel jedes Mal aus, wenn eine Taste gedrückt wird, während das Programm läuft. Tippe eine Taste, wie a oder ArrowUp, oder lass es leer für jede Taste."
+    "help": "Führt seinen Blockstapel jedes Mal aus, wenn eine Taste gedrückt wird, während das Programm läuft. Tippe eine Taste, wie a oder ArrowUp, oder lass es leer für jede Taste.",
+    "searchWords": "Tastatur, Ereignis, drücken"
   },
   "when-clicked": {
     "label": "wenn Bühne angeklickt",
-    "help": "Führt seinen Blockstapel jedes Mal aus, wenn die Bühne angeklickt wird, während das Programm läuft."
+    "help": "Führt die Blöcke darin jedes Mal aus, wenn die Bühne angeklickt wird, während das Programm läuft.",
+    "searchWords": "Ereignis, Maus, drücken, berühren"
   },
   "when-turtle-clicked": {
     "label": "wenn Schildkröte angeklickt",
     "slots": {
       "turtle": "Schildkröte"
     },
-    "help": "Führt seinen Blockstapel aus, wenn eine Schildkröte angeklickt wird. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte."
+    "help": "Führt die Blöcke darin aus, wenn eine Schildkröte angeklickt wird. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte.",
+    "searchWords": "Ereignis, Maus, drücken, berühren"
   },
   "when-cursor-over": {
     "label": "wenn Mauszeiger über Schildkröte",
@@ -58,7 +61,8 @@
   },
   "key": {
     "label": "Taste",
-    "help": "Die zuletzt gedrückte Taste, wie a oder ArrowLeft. Leer, bis eine Taste gedrückt wird."
+    "help": "Die zuletzt gedrückte Taste, wie a oder ArrowLeft. Leer, bis eine Taste gedrückt wird.",
+    "searchWords": "Tastatur, drücken"
   },
   "key-code": {
     "label": "Tastencode",
@@ -66,23 +70,28 @@
   },
   "mouse-x": {
     "label": "Mauszeiger x",
-    "help": "Wo die Maus quer auf der Bühne ist. 0, wenn sie nicht auf der Bühne ist."
+    "help": "Wo die Maus quer auf der Bühne ist. 0, wenn sie nicht auf der Bühne ist.",
+    "searchWords": "Maus, Position, berühren"
   },
   "mouse-y": {
     "label": "Mauszeiger y",
-    "help": "Wo die Maus oben und unten auf der Bühne ist. 0, wenn sie nicht auf der Bühne ist."
+    "help": "Wo die Maus oben und unten auf der Bühne ist. 0, wenn sie nicht auf der Bühne ist.",
+    "searchWords": "Maus, Position, berühren"
   },
   "mouse-down": {
     "label": "Maustaste",
-    "help": "Ja, solange die Maustaste auf der Bühne gedrückt ist."
+    "help": "Ja, solange die Maustaste auf der Bühne gedrückt ist.",
+    "searchWords": "klicken, drücken, berühren"
   },
   "time": {
     "label": "Zeit",
-    "help": "Wie viele Sekunden dieser Ablauf schon läuft."
+    "help": "Wie viele Sekunden dieser Ablauf schon läuft.",
+    "searchWords": "Uhr, Stoppuhr, Sekunden"
   },
   "pixel-color": {
     "label": "Pixelfarbe",
-    "help": "Die Farbe der Bühne unter der Schildkröte, als Farbton von 0 bis 100."
+    "help": "Die Farbe der Bühne unter der Schildkröte, als Farbton von 0 bis 100.",
+    "searchWords": "Farbe, berührt, erkennen"
   },
   "pixel-red": {
     "label": "Pixel rot",
@@ -101,10 +110,12 @@
     "slots": {
       "question": "Frage"
     },
-    "help": "Zeigt eine Frage in einem Fenster und wartet, bis sie beantwortet ist. Der Antwort-Block gibt dann, was getippt wurde."
+    "help": "Zeigt eine Frage in einem Fenster und wartet, bis sie beantwortet ist. Der Antwort-Block gibt dann, was getippt wurde.",
+    "searchWords": "Frage, Eingabe, tippen"
   },
   "answer": {
     "label": "Antwort",
-    "help": "Die letzte Antwort, die für einen Frage-Block in diesem Ablauf getippt wurde: eine Zahl, wenn sie sich wie eine liest, sonst Text. 0 vor der ersten."
+    "help": "Die letzte Antwort, die für einen Frage-Block in diesem Ablauf getippt wurde: eine Zahl, wenn sie sich wie eine liest, sonst Text. 0 vor der ersten.",
+    "searchWords": "Eingabe, getippt, Frage"
   }
 }

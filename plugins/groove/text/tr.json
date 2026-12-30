@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Groove",
+  "description": "Tüm şarkıya swing kat ya da onu insanlar çalıyormuş gibi duyur.",
+  "toolLine": "Hiçbir bloğu değiştirmeden şarkının ritmini yumuşat",
+  "play": "Çal",
+  "stop": "Durdur",
+  "reset": "0'a döndür",
+  "swing": {
+    "label": "Swing",
+    "help": "Vuruş arasındaki notalar daha geç gelir: uzun, kısa, uzun, kısa. 100 tam bir caz swing'idir."
+  },
+  "humanTouch": {
+    "label": "İnsan dokunuşu",
+    "help": "Her nota çok az geç ve biraz daha yüksek ya da daha kısık gelir, bir insan çalıyormuş gibi."
+  },
+  "status": {
+    "none": "Henüz çalınacak blok yok. Bir groove duymak için birkaç nota ekle.",
+    "straight": "Şarkı tam yazıldığı gibi çalıyor. Değişikliği duymak için çalarken bir kaydırıcıyı oynat.",
+    "on": "Groove yalnızca seste. Blokların ve nota kâğıdın olduğu gibi kalır."
+  }
+}

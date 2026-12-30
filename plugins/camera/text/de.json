@@ -1,17 +1,20 @@
 {
   "title": "Kamera",
   "description": "Blöcke, die Bilder von der Kamera nehmen und auf der Bühne zeigen. Das Video bleibt auf diesem Gerät.",
+  "privacy": "Die App fragt nur nach der Kamera, wenn du in einem Projekt, das sie benutzt, auf Spielen drückst oder sie in einem Werkzeug einschaltest. Was sie sieht, bleibt auf diesem Gerät: Es wird nirgendwohin gesendet und nicht in deinem Projekt gespeichert.",
   "refused": "Die Kamera ist aus, deshalb sind Kamerabilder leer. Erlaube die Kamera im Browser, um sie zu benutzen.",
   "palettes": {
     "camera": "Kamera"
   },
   "camera": {
     "label": "Kamera",
-    "help": "Ein Bild von dem, was die Kamera gerade sieht, für die Blöcke zeigen und Avatar. Der Browser fragt einmal nach der Kamera, wenn du Spielen drückst."
+    "help": "Ein Bild von dem, was die Kamera gerade sieht, für die Blöcke zeigen und Avatar. Der Browser fragt einmal nach der Kamera, wenn du Spielen drückst.",
+    "searchWords": "Foto, Bild, Webcam"
   },
   "video": {
     "label": "Video",
-    "help": "Jedes Mal, wenn er läuft, ein neues Bild von der Kamera. Zeig es in einem Block wiederhole fortlaufend, um bewegtes Video zu sehen."
+    "help": "Jedes Mal, wenn er läuft, ein neues Bild von der Kamera. Zeig es in einem Block wiederhole fortlaufend, um bewegtes Video zu sehen.",
+    "searchWords": "Film, abspielen, Clip"
   },
   "stop-camera": {
     "label": "Kamera anhalten",

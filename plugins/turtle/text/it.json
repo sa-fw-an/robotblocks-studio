@@ -25,35 +25,40 @@
     "slots": {
       "steps": "passi"
     },
-    "help": "Muove la tartaruga in avanti. Con la penna giù, disegna una linea."
+    "help": "Muove la tartaruga in avanti. Con la penna giù, disegna una linea.",
+    "searchWords": "muovere, andare, camminare, linea"
   },
   "back": {
     "label": "indietro",
     "slots": {
       "steps": "passi"
     },
-    "help": "Muove la tartaruga all'indietro, senza girarsi. Con la penna giù, disegna una linea."
+    "help": "Muove la tartaruga all'indietro, senza girarsi. Con la penna giù, disegna una linea.",
+    "searchWords": "muovere, andare, retromarcia"
   },
   "left": {
     "label": "sinistra",
     "slots": {
       "degrees": "gradi"
     },
-    "help": "Gira la tartaruga a sinistra di questo numero di gradi."
+    "help": "Gira la tartaruga a sinistra di questo numero di gradi.",
+    "searchWords": "girare, ruotare, angolo"
   },
   "right": {
     "label": "destra",
     "slots": {
       "degrees": "gradi"
     },
-    "help": "Gira la tartaruga a destra di questo numero di gradi."
+    "help": "Gira la tartaruga a destra di questo numero di gradi.",
+    "searchWords": "girare, ruotare, angolo"
   },
   "set-heading": {
     "label": "imposta direzione",
     "slots": {
       "degrees": "gradi"
     },
-    "help": "Gira la tartaruga verso questa direzione: 0 è su, 90 è destra, 180 è giù e 270 è sinistra."
+    "help": "Gira la tartaruga verso questa direzione: 0 è su, 90 è destra, 180 è giù e 270 è sinistra.",
+    "searchWords": "angolo, girare, puntare"
   },
   "set-xy": {
     "label": "imposta xy",
@@ -61,7 +66,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Sposta la tartaruga in questo punto del palco. Il centro è x 0, y 0."
+    "help": "Sposta la tartaruga in questo punto del palco. Il centro è x 0, y 0.",
+    "searchWords": "muovere, vai a, posizione, luogo"
   },
   "arc": {
     "label": "arco",
@@ -69,7 +75,8 @@
       "angle": "angolo",
       "radius": "raggio"
     },
-    "help": "Muove la tartaruga lungo un pezzo di cerchio. Un angolo positivo curva a destra, uno negativo curva a sinistra."
+    "help": "Muove la tartaruga lungo un pezzo di cerchio. Un angolo positivo curva a destra, uno negativo curva a sinistra.",
+    "searchWords": "cerchio, curva, rotondo"
   },
   "bezier": {
     "label": "bezier",
@@ -77,7 +84,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Disegna una curva morbida fino a questo punto, tirata verso i punti di controllo 1 e 2."
+    "help": "Disegna una curva morbida fino a questo punto, tirata verso i punti di controllo 1 e 2.",
+    "searchWords": "curva, liscia"
   },
   "control-point-1": {
     "label": "punto di controllo 1",
@@ -97,7 +105,8 @@
   },
   "clear": {
     "label": "cancella",
-    "help": "Cancella il disegno di questa tartaruga e la riporta a casa con una penna nuova. I disegni delle altre tartarughe restano."
+    "help": "Cancella il disegno di questa tartaruga e la riporta a casa con una penna nuova. I disegni delle altre tartarughe restano.",
+    "searchWords": "pulire, svuotare, azzerare"
   },
   "wrap": {
     "label": "avvolgi",
@@ -108,7 +117,8 @@
       "on": "attivo",
       "off": "disattivo"
     },
-    "help": "Con avvolgi attivo, una tartaruga che esce da un bordo del palco rientra dall'altro lato, per i blocchi che ha dentro."
+    "help": "Con avvolgi attivo, una tartaruga che esce da un bordo del palco rientra dall'altro lato, per i blocchi che ha dentro.",
+    "searchWords": "bordo, schermo, intorno"
   },
   "x": {
     "label": "x",
@@ -120,72 +130,84 @@
   },
   "heading": {
     "label": "direzione",
-    "help": "Dà la direzione verso cui guarda la tartaruga, in gradi: 0 è su e 90 è destra."
+    "help": "Dà la direzione verso cui guarda la tartaruga, in gradi: 0 è su e 90 è destra.",
+    "searchWords": "angolo, orientamento"
   },
   "pen-up": {
     "label": "penna su",
-    "help": "Alza la penna, così la tartaruga si muove senza disegnare."
+    "help": "Alza la penna, così la tartaruga si muove senza disegnare.",
+    "searchWords": "smettere di disegnare, alzare"
   },
   "pen-down": {
     "label": "penna giù",
-    "help": "Abbassa la penna, così la tartaruga disegna mentre si muove."
+    "help": "Abbassa la penna, così la tartaruga disegna mentre si muove.",
+    "searchWords": "disegnare, iniziare a disegnare"
   },
   "set-pen-size": {
     "label": "imposta dimensione della penna",
     "slots": {
       "size": "dimensione"
     },
-    "help": "Cambia quanto è spessa la linea della penna."
+    "help": "Cambia quanto è spessa la linea della penna.",
+    "searchWords": "spessore, linea, larghezza, spessa"
   },
   "set-color": {
     "label": "imposta colore",
     "slots": {
       "color": "colore"
     },
-    "help": "Cambia il colore della penna."
+    "help": "Cambia il colore della penna.",
+    "searchWords": "dipingere, penna, disegnare"
   },
   "set-hue": {
     "label": "imposta tinta",
     "slots": {
       "hue": "tinta"
     },
-    "help": "Cambia il colore della penna girando sulla ruota dei colori, da 0 a 100: 0 è rosso, 20 è giallo, 40 è verde, 70 è blu e 90 è viola."
+    "help": "Cambia il colore della penna girando sulla ruota dei colori, da 0 a 100: 0 è rosso, 20 è giallo, 40 è verde, 70 è blu e 90 è viola.",
+    "searchWords": "colore, arcobaleno"
   },
   "set-shade": {
     "label": "imposta sfumatura",
     "slots": {
       "shade": "sfumatura"
     },
-    "help": "Cambia il colore della penna da scuro a chiaro: 0 è nero, 50 è il colore stesso, 100 è bianco."
+    "help": "Cambia il colore della penna da scuro a chiaro: 0 è nero, 50 è il colore stesso, 100 è bianco.",
+    "searchWords": "chiaro, scuro, luminosità"
   },
   "set-grey": {
     "label": "imposta grigio",
     "slots": {
       "grey": "grigio"
     },
-    "help": "Cambia quanto è vivace il colore della penna: 0 è grigio, 100 è colore pieno."
+    "help": "Cambia quanto è vivace il colore della penna: 0 è grigio, 100 è colore pieno.",
+    "searchWords": "colore, saturazione"
   },
   "set-translucency": {
     "label": "imposta trasparenza",
     "slots": {
       "translucency": "trasparenza"
     },
-    "help": "Cambia quanto si vede attraverso la penna: 0 è pieno, 100 non si vede."
+    "help": "Cambia quanto si vede attraverso la penna: 0 è pieno, 100 non si vede.",
+    "searchWords": "trasparente, opacità"
   },
   "fill": {
     "label": "riempi",
-    "help": "Riempie con il colore della penna la forma che la tartaruga disegna con i blocchi che ha dentro."
+    "help": "Riempie con il colore della penna la forma che la tartaruga disegna con i blocchi che ha dentro.",
+    "searchWords": "dipingere, forma, pieno"
   },
   "hollow-line": {
     "label": "linea cava",
-    "help": "Disegna linee vuote al centro, per i blocchi che ha dentro."
+    "help": "Disegna linee vuote al centro, per i blocchi che ha dentro.",
+    "searchWords": "contorno, vuota"
   },
   "set-font": {
     "label": "imposta carattere",
     "slots": {
       "font": "carattere"
     },
-    "help": "Cambia il carattere che usa 'scrivi'."
+    "help": "Cambia il carattere che usa 'scrivi'.",
+    "searchWords": "testo, lettere, font"
   },
   "write": {
     "label": "scrivi",
@@ -193,7 +215,8 @@
       "text": "testo",
       "size": "dimensione"
     },
-    "help": "Scrive un testo sul palco dove si trova la tartaruga, rivolto nella direzione in cui guarda la tartaruga."
+    "help": "Scrive un testo sul palco dove si trova la tartaruga, rivolto nella direzione in cui guarda la tartaruga.",
+    "searchWords": "testo, parole, etichetta"
   },
   "color": {
     "label": "colore",
@@ -272,6 +295,7 @@
       "grey": "grigio",
       "pen-size": "dimensione della penna"
     },
-    "help": "Aggiunge questo numero a uno dei valori della tartaruga tramite la sua chiave, come la dimensione della penna. Usa un numero col meno per togliere."
+    "help": "Aggiunge questo numero a uno dei valori della tartaruga tramite la sua chiave, come la dimensione della penna. Usa un numero col meno per togliere.",
+    "searchWords": "aggiungere, aumentare, crescere, più spessa"
   }
 }

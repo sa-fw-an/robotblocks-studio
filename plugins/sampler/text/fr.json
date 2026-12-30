@@ -6,7 +6,8 @@
   },
   "sampler": {
     "label": "échantillonneur",
-    "help": "Clique pour ouvrir l'outil Échantillonneur, qui règle l'instrument échantillon à l'intérieur."
+    "help": "Clique pour ouvrir l'outil Échantillonneur, qui règle l'instrument échantillon à l'intérieur.",
+    "searchWords": "enregistrer, son, microphone"
   },
   "sample-instrument": {
     "label": "échantillon",
@@ -17,7 +18,8 @@
       "octave": "octave",
       "cents": "cents"
     },
-    "help": "Crée un instrument avec ce nom à partir d'un fichier son enregistré à cette hauteur, pour définir l'instrument."
+    "help": "Crée un instrument avec ce nom à partir d'un fichier son enregistré à cette hauteur, pour définir l'instrument.",
+    "searchWords": "son, enregistrement, instrument"
   },
   "tool": {
     "title": "Échantillonneur",

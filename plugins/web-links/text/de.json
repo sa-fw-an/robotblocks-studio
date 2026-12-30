@@ -1,6 +1,7 @@
 {
   "title": "Weblinks",
   "description": "Öffnet andere Projekte per Link, nimmt eine Zahl von der Seite, die die App geöffnet hat, und schickt ihr ein Ergebnis zurück.",
+  "privacy": "Wenn ein Link diese App mit einer Zahl zum Benutzen oder einem Ort für ein Ergebnis geöffnet hat, können Blöcke die Zahl lesen und das Ergebnis senden. Sie erreichen nur die Seite dieser App und ihren Server.",
   "palettes": {
     "links": "Links"
   },
@@ -9,7 +10,8 @@
     "slots": {
       "value": "Wert"
     },
-    "help": "Schickt einen Wert an die Seite, die diese App geöffnet hat, an die Adresse, die ihr Link als outurl angab."
+    "help": "Schickt einen Wert an die Seite, die diese App geöffnet hat, an die Adresse, die ihr Link als outurl angab.",
+    "searchWords": "Link, Web, Seite"
   },
   "link-input": {
     "label": "Link-Eingabe",
@@ -20,7 +22,8 @@
     "slots": {
       "address": "Adresse"
     },
-    "help": "Öffnet ein Projekt dieser App in einem neuen Tab, wie /?id=rain-song&run=true."
+    "help": "Öffnet ein Projekt dieser App in einem neuen Tab, wie /?id=rain-song&run=true.",
+    "searchWords": "Link, Web, Seite"
   },
   "open-palette": {
     "label": "Palette öffnen",

@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icon, ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
+import {
+  applyAndShow,
+  Icon,
+  ToolActions,
+  ToolStatusLine,
+  useRedrawOnProjectChange,
+} from '@rbs/plugin-api';
 import type { BlockId, EditStep, PluginApi, Project, ToolProps } from '@rbs/plugin-api';
 import { findStackTops, listMouth } from '../mouth-chain';
-import { fillPlugged } from '../plugged-values';
+import { fillPlugged, readDefinitions } from '../plugged-values';
 import type { PreviewedTimbre } from '../preview-steps';
 import { instrumentOf, readDesign } from '../read-designs';
 import { addTimbreStep } from '../timbre-edits';
@@ -71,7 +77,7 @@ function useAddTimbre(api: PluginApi) {
   return {
     isMade,
     addTimbre: () => {
-      api.program.apply(addTimbreStep(api.program.read()));
+      applyAndShow(api, addTimbreStep(api.program.read()));
       setIsMade(true);
     },
     clearMade: () => {
@@ -88,7 +94,10 @@ export function TimbreTool({ api, toolWindow }: ToolProps): ReactNode {
   const project = api.program.read();
   const top = pickTimbre(project, toolWindow.openedFrom);
   if (top === undefined) return <NoTimbre api={api} addTimbre={addTimbre} />;
-  const links = listMouth(project, top).map((link) => fillPlugged(link, pluggedValues));
+  const definitions = readDefinitions(api);
+  const links = listMouth(project, top).map((link) =>
+    fillPlugged(link, pluggedValues, definitions),
+  );
   const design = readDesign(links.map((link) => link.block));
   const instrument = instrumentOf(project.blocks[top] ?? { name: 'timbre.timbre' });
   const props: SectionProps = {

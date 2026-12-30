@@ -34,7 +34,7 @@ cp public.env.example public.env
 chmod 600 public.env          # only you can read it
 ```
 
-Fill in `public.env`: `ALLOWED_ORIGINS` is your app's address, like `https://app.example.org`. For the AI tools, put the hosts of the two addresses in `ALLOWED_HOSTS` in `compose.yaml` too. Then:
+Fill in `public.env`: `ALLOWED_ORIGINS` is your app's address, like `https://app.example.org`. For the AI tools, put the host of every AI address in it, like `AI_BASE_URL`, in `ALLOWED_HOSTS` in `compose.yaml` too. Then:
 
 ```sh
 docker compose up -d --build
@@ -53,6 +53,7 @@ Point one tunnel or reverse proxy, with https, at `http://127.0.0.1:8790`, and n
 - add the caller's address to the end of `X-Forwarded-For`,
 - pass an answer on as it comes, without collecting it first: the connection and live rooms are streams that stay open,
 - keep a quiet connection open for at least 60 seconds, since the server writes every 25,
+- wait for an AI answer longer than `AI_SECONDS_PER_ASK`. A proxy in front may end a request sooner: Cloudflare ends one with no answer after 125 seconds, so `public.env.example` has 100,
 - take bodies up to 11 MB,
 - not write query strings to its log: a live room's secret key is in one.
 
@@ -121,15 +122,18 @@ docker compose exec server node moderate-planet.ts playlist-reports
 
 ## Back up, restore and wipe
 
-All data is in one Docker volume, `rbs-public_data`. Close the door first, so nothing changes meanwhile:
+All data is in one Docker volume, `rbs-public_data`. Back it up while the server runs:
 
 ```sh
-docker compose stop door
-docker compose exec -T server tar -cz -C /data . > planet-backup.tgz
-docker compose up -d
+./back-up.sh
 ```
 
-Keep the backup private: it holds hidden projects too. To wipe everything, then put a backup back:
+It copies the list of projects, then each project, checks that the copy is whole, and puts it in `planet-backups` in your home folder. Only then does it delete the older backups, all but the newest two. If anything fails, it says why and leaves the older ones alone. It needs as much free space in the volume as Planet takes now.
+
+To back up each night, let your computer's own timer run it. With cron, add this line in `crontab -e`, with your own path:
+`0 3 * * * PATH=/usr/local/bin:/usr/bin:/bin /path/to/server/container/back-up.sh`
+
+Don't pack the volume yourself while people save: a project could come out broken. Keep the backups private, as they hold hidden projects too, and keep one on another computer. To wipe everything, then put a backup back:
 
 ```sh
 docker compose down --volumes
@@ -137,13 +141,15 @@ docker compose run --rm -T --no-deps server tar -xz -C /data < planet-backup.tgz
 docker compose up -d
 ```
 
+`planet-backup.tgz` stands for the backup you choose.
+
 ## Move to another server
 
 Planet, live rooms and the AI tools all run from this one folder, so they move together. Two things are yours and not in git: `public.env`, and the volume with Planet's data. The app keeps calling the same https address, so it needs no new build.
 
 1. On the new server, install Docker and get the same version of the code. Copy `public.env` into `server/container/`, over SSH, and `chmod 600` it.
-2. On the old one, make a backup as above, but don't start the door again: a project shared there now would be left behind. Stop everything, and keep the volume: `docker compose down`.
-3. Copy `planet-backup.tgz` to the new server. There, in `server/container/`:
+2. On the old one, close the door first, so no project shared there is left behind: `docker compose stop door`. Make a backup as above. Then stop everything, and keep the volume: `docker compose down`.
+3. Copy the backup to the new server. There, in `server/container/`:
 
    ```sh
    docker compose build

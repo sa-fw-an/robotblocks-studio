@@ -64,7 +64,7 @@ test('when the words on Planet can not be read, Edit details says why and sends 
   expect(calls.some((call) => call.path === '/details')).toBe(false);
 });
 
-test('Delete for good asks first, then the project is gone from My projects', async () => {
+test('Delete for good asks first, then the project is gone from My Projects', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer({ ...ANSWERS, '/delete': { success: true } });
   const { planet } = await showPlanet({ shown: 'mine' });
@@ -79,7 +79,7 @@ test('Delete for good asks first, then the project is gone from My projects', as
   expect(calls.find((call) => call.path === '/delete')?.body).toEqual({ repoName: 'my-tune' });
 });
 
-test('a project that could not be deleted stays in My projects', async () => {
+test('a project that could not be deleted stays in My Projects', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...ANSWERS, '/delete': { status: 500, json: {} } });
   const { planet } = await showPlanet({ shown: 'mine' });
@@ -117,7 +117,7 @@ test('closing Edit details puts the focus back on its button', async () => {
   });
 });
 
-test('a project that is deleted already leaves My projects too', async () => {
+test('a project that is deleted already leaves My Projects too', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...ANSWERS, '/delete': { status: 404, json: {} } });
   const { planet } = await showPlanet({ shown: 'mine' });
@@ -145,4 +145,42 @@ test('Enter in the tag box adds the tag and keeps the form open', async () => {
   fireEvent.click(chip);
   expect(screen.queryByRole('button', { name: 'happy-tune' })).toBeNull();
   expect(box.value).toBe('');
+});
+
+const NO = { status: 500, json: {} };
+
+test('a form the server refuses stays open with its words, says why, and closes once they are taken', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const answers: Parameters<typeof fakeServer>[0] = { ...ANSWERS, '/details': NO };
+  fakeServer(answers);
+  await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Edit details…');
+  const description = await screen.findByLabelText<HTMLTextAreaElement>('Description');
+  fireEvent.change(description, { target: { value: 'New words' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  const dialog = screen.getByRole('dialog', { name: 'Edit details' });
+  expect(within(dialog).getByText('Working…')).toBeTruthy();
+  expect(await within(dialog).findByText(/Something went wrong on the server/)).toBeTruthy();
+  expect(description.value).toBe('New words');
+  answers['/details'] = { success: true };
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  await waitFor(() => {
+    expect(screen.queryByRole('dialog', { name: 'Edit details' })).toBeNull();
+  });
+});
+
+test('a moment that could not be saved keeps its note in the box', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...ANSWERS, '/edit': NO });
+  const { notify } = await showPlanet({ shown: 'menu' });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Save this moment…' }));
+  const note = screen.getByLabelText<HTMLInputElement>('What did you change?');
+  fireEvent.change(note, { target: { value: 'Faster' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save moment' }));
+
+  expect(await screen.findByText(/Something went wrong on the server/)).toBeTruthy();
+  expect(note.value).toBe('Faster');
+  expect(notify).not.toHaveBeenCalled();
 });

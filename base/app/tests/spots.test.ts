@@ -98,7 +98,7 @@ test('a holder is never a spot for itself: it cannot go into its own mouth', asy
   expect(spots).not.toContainEqual({ kind: 'next', block: 's1' });
 });
 
-test("A value block that doesn't fit a slot won't snap.", async () => {
+test("a value block that doesn't fit a slot won't snap", async () => {
   const { registry } = await startToys();
 
   const yesNoSpots = spotsFor(registry, 'y1');

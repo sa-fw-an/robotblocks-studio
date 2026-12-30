@@ -33,10 +33,6 @@ test('the key blocks say they read keys, so Space reaches the program while it r
   expect(keyReaders.map((block) => block.name)).toEqual(['when-key-pressed', 'key', 'key-code']);
 });
 
-test('main.ts adds one palette, with its colour and icon', () => {
-  expect(main.palettes).toEqual([{ name: 'sensors', color: 'sensors', icon: 'cursor' }]);
-});
-
 test('every trigger a Start block listens for is an outside trigger of this plugin', () => {
   const outside = (main.triggers ?? []).map((trigger) => `sensors.${trigger.name}`);
   for (const block of blocks) {

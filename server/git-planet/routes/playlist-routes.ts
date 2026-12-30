@@ -24,10 +24,10 @@ const PLAYLIST_BODY = jsonBody({ mostBytes: 10_000 });
 /** Planet's playlist routes, mounted at /api/github/playlists. A class shares one address, so the limits fit a class. */
 export function makePlaylistRouter(): Router {
   const router = express.Router();
-  const read = [hourlyLimit(3000, 'Too many calls. Limit: 3000 per hour.'), refuseWhileUnread];
-  const make = hourlyLimit(60, 'Too many new playlists from this IP. Limit: 60 per hour.');
-  const change = hourlyLimit(900, 'Too many changes from this IP. Limit: 900 per hour.');
-  const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
+  const read = [hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.'), refuseWhileUnread];
+  const make = hourlyLimit(240, 'Too many new playlists from this IP. Limit: 240 per hour.');
+  const change = hourlyLimit(3600, 'Too many changes from this IP. Limit: 3600 per hour.');
+  const report = hourlyLimit(60, 'Too many report requests from this IP. Limit: 60 per hour.');
   // Each limit stands before the body is read, so a caller over it costs nothing.
   const own = [refuseSignedOut, PLAYLIST_BODY];
   router.get('/mine', read, handleGetOwnPlaylists);

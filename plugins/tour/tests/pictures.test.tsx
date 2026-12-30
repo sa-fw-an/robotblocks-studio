@@ -21,10 +21,10 @@ function showPicture(name: PictureName, look = NO_LOOK): HTMLElement {
   return container;
 }
 
-function drawBlock(shape?: 'start' | 'command' | 'holder'): string {
+function drawBlock(shape?: 'start' | 'command' | 'holder', words = 'forward'): string {
   const { container } = render(
     <svg>
-      <BlockShape x={0} y={0} words="forward" colorName="turtle.graphics" shape={shape} />
+      <BlockShape x={0} y={0} words={words} colorName="turtle.graphics" shape={shape} />
     </svg>,
   );
   return container.querySelector('path')?.getAttribute('d') ?? '';
@@ -49,10 +49,10 @@ test('every slide has a picture, hidden from screen readers and inert, since the
   }
 });
 
-test("the run slides draw the toolbar's own Play, Stop, Step and speed icons", () => {
+test("the run slides draw the toolbar's own Play, Stop, Pause, Step and speed icons", () => {
   const picture = showPicture('play');
 
-  for (const name of ['play', 'stop', 'step', 'dial'] as const) {
+  for (const name of ['play', 'stop', 'pause', 'step', 'dial'] as const) {
     expect(iconPathIn(picture, name), name).toBe(windowIconPath(name));
   }
 });
@@ -80,6 +80,8 @@ test("the block menu lists the block editor's items for one block, in its order"
 
   expect(rows).toEqual([
     'pictureWords.help',
+    'pictureWords.playFromHere',
+    'pictureWords.loopThisPart',
     'pictureWords.duplicate',
     'pictureWords.copy',
     'pictureWords.delete',
@@ -189,4 +191,11 @@ test("the pictures' styles use only the theme's colours", () => {
     const css = readFileSync(new URL(file, import.meta.url), 'utf8');
     expect(css.replaceAll('white-space', ''), file).not.toMatch(colorValue);
   }
+});
+
+test('a block is drawn wide enough for Japanese words, whose letters are wider', () => {
+  const lineEnd = (words: string) =>
+    Math.max(...(drawBlock('command', words).match(/\d+(\.\d+)?/g) ?? []).map(Number));
+
+  expect(lineEnd('くりかえし'.repeat(4))).toBeGreaterThan(lineEnd('abcde'.repeat(4)) * 1.5);
 });

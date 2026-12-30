@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
+import { fillWords } from '../window/language-files';
 import type { ChooseForSameProject, SameProjectChoice } from './project-files';
 
 /** A "Replace it or keep both?" question waiting for the user. */
@@ -26,6 +27,7 @@ type SameProjectDialogProps = { choice: PendingChoice; findText: FindText };
 
 /** Asks "Replace it" or "Keep both" when a project with the same id is already stored. Escape keeps both, the safe answer. */
 export function SameProjectDialog({ choice, findText }: SameProjectDialogProps) {
+  const title = choice.title === '' ? findText('window.untitled') : choice.title;
   return (
     <DialogBox
       role="alertdialog"
@@ -33,7 +35,7 @@ export function SameProjectDialog({ choice, findText }: SameProjectDialogProps) 
       confirm={{
         words: findText('storage.keepBoth'),
         press: () => {
-          choice.answer('keepBoth');
+          choice.answer({ copyTitle: fillWords(findText('window.start.copyOf'), { title }) });
         },
       }}
       other={{
@@ -43,7 +45,7 @@ export function SameProjectDialog({ choice, findText }: SameProjectDialogProps) 
         },
       }}
     >
-      <p>{choice.title === '' ? findText('window.untitled') : choice.title}</p>
+      <p>{title}</p>
     </DialogBox>
   );
 }

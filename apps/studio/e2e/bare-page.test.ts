@@ -17,7 +17,7 @@ function printedInTrace(): string[] {
     });
 }
 
-test('A saved project file runs in tests and in the bare page with the same printed output and order.', async ({
+test('a saved project file prints the same, in the same order, in the bare page as in the tests', async ({
   page,
 }) => {
   const errors: string[] = [];

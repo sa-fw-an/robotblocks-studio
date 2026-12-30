@@ -1,10 +1,23 @@
 {
   "title": "Mikser",
+  "description": "Her kümenin ne kadar yüksek çalacağını ayarla, sessize al ya da tek çal.",
+  "toolLine": "Kümelerin ses seviyelerini dengele",
   "play": "Çal",
   "stop": "Durdur",
+  "song": "Tüm şarkı",
+  "stacks": "Ses çıkaran kümeler",
   "turtle": "kaplumbağa {number}",
+  "volumeOf": "Ses seviyesi: {name}",
   "mute": "Sessize al",
   "muteOf": "Sessize al: {name}",
   "solo": "Tek çal",
-  "soloOf": "Tek çal: {name}"
+  "soloOf": "Tek çal: {name}",
+  "showBlocks": "{name}: bloklarını göster",
+  "noStacks": "Bir başlangıç bloğuna nota koy, ses seviyesi burada görünür.",
+  "status": {
+    "none": "Henüz hiçbir şey ses çıkarmıyor.",
+    "all": "Karışımı değiştirmek için bir kaydırıcıyı sürükle. Yalnızca çizen kümeler burada yer almaz.",
+    "muted": "{count} kümeden {heard} tanesini duyuyorsun. Diğerleri sessizde.",
+    "solo": "Tek çal açık: {count} kümeden {heard} tanesini duyuyorsun."
+  }
 }

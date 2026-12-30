@@ -9,6 +9,9 @@ const SEARCH_WORD_STARTS = 5;
 /** The rank of a match found only in a block's slot names: after every other match. */
 export const SLOT_NAME = 6;
 
+// The rank of a match on every typed word, each in a different place: last of all.
+const EVERY_WORD = 7;
+
 /** Something a search found, with how well it matched. */
 export type Ranked<Item> = { item: Item; rank: number };
 
@@ -36,6 +39,16 @@ export function rankSearchWords(searchWords: string, words: string): number | un
   const list = searchWords.toLowerCase().split(', ');
   if (list.includes(words)) return EXACT_SEARCH_WORD;
   return list.some((word) => word.startsWith(words)) ? SEARCH_WORD_STARTS : undefined;
+}
+
+/** How well several typed words match when each one starts a word somewhere in what a block shows or is known by,
+ * like "turn right". One typed word has matched, or not, before this. */
+export function rankEveryWord(known: readonly string[], words: string): number | undefined {
+  const typed = words.split(/\s+/);
+  if (typed.length < 2) return undefined;
+  const knownWords = known.flatMap((text) => text.toLowerCase().split(/[\s,./]+/));
+  const isKnown = typed.every((word) => knownWords.some((other) => other.startsWith(word)));
+  return isKnown ? EVERY_WORD : undefined;
 }
 
 /** The best of some ranks, or undefined when none matched. */

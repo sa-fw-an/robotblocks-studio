@@ -7,7 +7,7 @@ export default {
   title: 'score.title',
   description: 'score.description',
   icon: 'scoreFile',
-  needs: ['music', 'logic'],
+  needs: ['sound', 'music', 'logic'],
   optionalNeeds: ['drums'],
   group: 'files',
 } satisfies PluginInfo;

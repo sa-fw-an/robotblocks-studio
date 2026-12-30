@@ -39,6 +39,17 @@
   font-weight: normal;
 }
 
+/* A phone held upright has no room beside the title, so the menu goes from one edge of the screen to the other. */
+@media (max-width: 599px) {
+  .rbs-window[data-phone-view] .rbs-project-menu {
+    position: fixed;
+    inset-block-start: auto;
+    inset-inline: 0.5rem;
+    width: auto;
+    margin-block-start: 3rem;
+  }
+}
+
 .rbs-project-menu-head {
   display: flex;
   align-items: flex-end;
@@ -67,7 +78,7 @@
 }
 
 /* Text of 16 px or more keeps a phone from zooming in when its keyboard opens. */
-.rbs-project-menu-name-field input {
+.rbs-project-menu .rbs-project-menu-name-field input {
   box-sizing: border-box;
   width: 100%;
   min-height: var(--rbs-touch);

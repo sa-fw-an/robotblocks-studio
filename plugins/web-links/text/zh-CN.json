@@ -1,6 +1,7 @@
 {
   "title": "网页链接",
   "description": "通过链接打开其他项目，从打开本应用的页面取一个数，并把结果发回给它。",
+  "privacy": "如果打开这个应用的链接里带有要用的数字，或者发送结果的地方，积木就可以读取那个数字、发送结果。它们只能连到这个应用自己的网站和它的服务器。",
   "palettes": {
     "links": "链接"
   },
@@ -9,7 +10,8 @@
     "slots": {
       "value": "值"
     },
-    "help": "把一个值发送给打开本应用的页面，发到其链接以 outurl 给出的地址。"
+    "help": "把一个值发送给打开本应用的页面，发到其链接以 outurl 给出的地址。",
+    "searchWords": "链接, 网页, 发送"
   },
   "link-input": {
     "label": "链接输入",
@@ -20,7 +22,8 @@
     "slots": {
       "address": "地址"
     },
-    "help": "在新标签页中打开本应用的项目，例如 /?id=rain-song&run=true。"
+    "help": "在新标签页中打开本应用的项目，例如 /?id=rain-song&run=true。",
+    "searchWords": "链接, 网页, 网址"
   },
   "open-palette": {
     "label": "打开积木区",

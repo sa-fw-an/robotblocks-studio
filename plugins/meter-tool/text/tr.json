@@ -6,7 +6,8 @@
   },
   "meter": {
     "label": "ölçü",
-    "help": "Ölçü aracını açmak için tıkla. Onun ölçüsünden başlamak için içine bir ölçü ayarla bloğu koy."
+    "help": "Ölçü aracını açmak için tıkla. Onun ölçüsünden başlamak için içine bir ölçü ayarla bloğu koy.",
+    "searchWords": "zaman işareti, vuruşlar"
   },
   "play": "Çal",
   "stop": "Durdur",
@@ -16,7 +17,7 @@
   "beatValueTop": "Vuruş değeri, üstteki sayı",
   "beatValueBottom": "Vuruş değeri, alttaki sayı",
   "over": "/",
-  "hint": "Güçlü ya da zayıf yapmak için bir vuruşa bas. Güçlü vuruşlar daha tiz çalar.",
+  "hint": "Güçlü ya da zayıf yapmak için bir vuruşa bas. Güçlü vuruşlar burada daha tiz çalar. Onlarda bir eylem çalıştırmak için ölçü ayarla bloğunun altına güçlü vuruşta blokları koy.",
   "strongBeats": "Güçlü vuruşlar",
   "beat": "Vuruş {number}",
   "toolLine": "Her ölçüdeki vuruşları seç",

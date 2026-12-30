@@ -16,7 +16,7 @@ import { makeVersionSaves } from './version-saves';
 import type { VersionSaves } from './version-saves';
 
 /** A task that waits for the person to sign in, or null when they only want to sign in. */
-export type WaitingTask = (() => Promise<string>) | null;
+export type WaitingTask = (() => Promise<string | null>) | null;
 
 /** How a moment looks: a picture of its stage, or null with nothing drawn on it, and its project. */
 export type MomentLook = { stage: string | null; project: Project };
@@ -24,7 +24,7 @@ export type MomentLook = { stage: string | null; project: Project };
 /** Planet's state, shared by its item in the project menu, its views, the tool and the offline sync. */
 export type PlanetState = {
   readShown: () => Shown;
-  /** The project of mine picked in My projects, by its repo's name, whose Time travel shows. */
+  /** The project of mine picked in My Projects, by its repo's name, whose Time travel shows. */
   readPicked: () => string | null;
   /** The id of the playlist that shows, or that showed last. */
   readPlaylist: () => string | null;
@@ -36,7 +36,7 @@ export type PlanetState = {
   /** Opens the Planet page at one playlist. */
   showPlaylist: (id: string) => void;
   notePlaylistChange: () => void;
-  /** Opens My projects with one project picked, to see its Time travel. */
+  /** Opens My Projects with one project picked, to see its Time travel. */
   showTimeTravel: (repoName: string) => void;
   /** Keeps the picked project picked when it gets a new name, as one made offline does once it goes online. */
   renamePicked: (from: string, to: string) => void;
@@ -161,7 +161,7 @@ type Screens = Pick<
   | 'renamePicked'
 >;
 
-// Which screen shows, the project picked in My projects, and the playlist opened last.
+// Which screen shows, the project picked in My Projects, and the playlist opened last.
 function makeScreens(tell: () => void): Screens {
   let shown: Shown = 'nothing';
   let picked: string | null = null;
@@ -172,7 +172,7 @@ function makeScreens(tell: () => void): Screens {
     readPlaylist: () => playlist,
     show(next) {
       shown = next;
-      // My projects opens on its list; only showTimeTravel opens it on one project.
+      // My Projects opens on its list; only showTimeTravel opens it on one project.
       if (next === 'mine') picked = null;
       tell();
     },

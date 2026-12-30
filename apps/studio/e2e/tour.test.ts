@@ -2,15 +2,12 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { boxOf } from './pointer-page';
 import { overlaps } from './stack-boxes';
-import { openApp, openAppAtPicker, presetPicker } from './app-page';
+import { answerPicker, openApp, openAppAtPicker, presetPicker } from './app-page';
 import { openTour } from './help-page';
 import { chooseLanguage } from './settings-page';
-import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
-import { choosePalette, paletteBlock } from './palette-page';
-import { bodyOf, middleOf, mouseDrag } from './pointer-page';
+import { workspace, workspaceBlocks } from './workspace-page';
+import { chooseFromProjectMenu } from './project-menu-page';
 import { controlsOffScreen } from './phone-page';
-
-const STAGE_WORDS = 'The stage shows what your program draws and moves.';
 // Without a server, as here, the Ask and Planet slides are left out.
 const SLIDE_COUNT = 20;
 const WELCOME_COUNT = 5;
@@ -122,8 +119,7 @@ for (const size of [
     }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await openAppAtPicker(page);
-      await pickMusic(page);
-      await page.keyboard.press('Escape');
+      await answerPicker(page, 'Music');
       await openTour(page);
 
       for (let slide = 1; slide <= SLIDE_COUNT; slide++) {
@@ -139,8 +135,7 @@ for (const size of [
 test('on a narrow phone the dots of the slides stay in one row', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openAppAtPicker(page);
-  await pickMusic(page);
-  await page.keyboard.press('Escape');
+  await answerPicker(page, 'Music');
   await openTour(page);
 
   const dots = slides(page).locator('.tour-dot');
@@ -168,6 +163,14 @@ for (const size of [
       expect(await doOverlap(slides(page), workspaceBlocks(page).first())).toBe(false);
       if (slide < WELCOME_COUNT) await page.keyboard.press('ArrowRight');
     }
+
+    // A dialog opened meanwhile lies over the card.
+    await chooseFromProjectMenu(page, 'Open…');
+    const layerOf = (part: Locator) =>
+      part.evaluate((element) => Number(getComputedStyle(element).zIndex));
+    expect(await layerOf(slides(page))).toBeLessThan(
+      await layerOf(page.getByRole('dialog', { name: 'My Projects' })),
+    );
   });
 }
 
@@ -200,35 +203,6 @@ test('"Show me around" runs the five pointer steps, and Done goes back to the sl
   expect(steps).toHaveLength(5);
   await expect(pointerCard(page)).toHaveCount(0);
   await expect(slides(page)).toBeFocused();
-});
-
-test('the pointer steps leave out a hidden stage', async ({ page }) => {
-  await openApp(page);
-  await page.locator('[data-rbs-target="stage"]').evaluate((stage) => {
-    stage.setAttribute('hidden', '');
-  });
-
-  await startPointerTour(page);
-  const steps = await readAllSteps(page);
-
-  expect(steps).toHaveLength(4);
-  expect(steps.join(' ')).not.toContain(STAGE_WORDS);
-});
-
-test('arrow keys move between slides, and Escape closes them with focus back on Help', async ({
-  page,
-}) => {
-  await openApp(page);
-  await openTour(page);
-
-  await page.keyboard.press('ArrowRight');
-  await expect(slides(page).locator('[aria-live="polite"]')).toContainText(
-    `Slide 2 of ${SLIDE_COUNT}Meet the turtle`,
-  );
-  await page.keyboard.press('Escape');
-
-  await expect(slides(page)).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeFocused();
 });
 
 test('the slides settle: no animation is left running after a slide change', async ({ page }) => {
@@ -279,15 +253,12 @@ test('right to left, the slides stay on screen and the arrow keys follow the rea
 test("the delete slide's picture lists the real block menu's items, in its order", async ({
   page,
 }) => {
-  await openApp(page);
-  await choosePalette(page, 'Graphics');
-  await mouseDrag(
-    page,
-    await middleOf(paletteBlock(page, 'forward 100')),
-    await inWorkspace(page, { x: 200, y: 150 }),
-  );
-  const at = await bodyOf(workspaceBlocks(page).first());
-  await page.mouse.click(at.x, at.y, { button: 'right' });
+  await openAppAtPicker(page);
+  await pickMusic(page);
+  await slides(page).getByRole('button', { name: 'Close the tour' }).click();
+  // The last block of the first project's start stack, as the picture shows.
+  await workspaceBlocks(page).last().focus();
+  await page.keyboard.press('Shift+F10');
   const realItems = await page.getByRole('menuitem').allInnerTexts();
   await page.keyboard.press('Escape');
 

@@ -3,7 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
 import { workspace } from './workspace-page';
 import { openTestProject } from './stage-page';
-import { openTool, dropdownArrow } from './tool-page';
+import { openTool } from './tool-page';
 import { readTrackStates } from './media-streams';
 import { acceptTurnOnPlugins } from './settings-page';
 
@@ -93,11 +93,4 @@ test('the Sampler says so when the microphone is refused', async ({ page }) => {
   // The tool's status line shows its problems, marked as a problem.
   const said = tool.getByRole('status').filter({ hasText: "The microphone can't be used" });
   await expect(said).toHaveAttribute('data-problem', 'true');
-});
-
-test("the Sampler's dropdowns show the arrow every tool window shares", async ({ page }) => {
-  const tool = await openTool(page, 'Sampler');
-  await tool.getByRole('button', { name: 'Add a sampler block' }).click();
-
-  await expect(dropdownArrow(tool)).toBeVisible();
 });

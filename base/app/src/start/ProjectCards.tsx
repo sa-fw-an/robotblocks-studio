@@ -2,25 +2,21 @@ import './project-cards.css';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginInfo, Project } from '@rbs/plugin-api';
-import { Icon, pluginIcon } from '@rbs/plugin-api';
+import { Icon, pluginIcon, useSeen } from '@rbs/plugin-api';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
 import type { ProjectStorage, ProjectSummary } from '../storage/index';
-import { isBlankProject } from '../storage/blank-project';
 import { RecentlyDeleted } from '../storage/recently-deleted';
-import { useMyProjects } from '../storage/use-my-projects';
+import { MOST_WITHOUT_SEARCH, useMyProjects } from '../storage/use-my-projects';
 import { EmptyState } from '../window/EmptyState';
 import { ListSearch } from '../window/ListSearch';
 import { hasSearch } from '../window/word-order';
 import { ProjectCardMenu } from './ProjectCardMenu';
 import { sayWhenSaved } from './saved-when';
-import { useStoredProjects } from './use-stored-projects';
+import { useUntitledProjects } from './use-untitled-projects';
 
 // A card with no picture shows the icons of this many of the project's plugins at most.
 const MOST_ICONS = 3;
-
-// Up to this many projects are easy to see at a glance; more get a search box beside the heading.
-const MOST_WITHOUT_SEARCH = 6;
 
 type ProjectCardsProps = {
   storage: ProjectStorage;
@@ -41,39 +37,42 @@ function pluginIcons(project: ProjectSummary, plugins: readonly PluginInfo[]) {
   return used.slice(0, MOST_ICONS).map((info) => pluginIcon(info.icon));
 }
 
-// Drawn after the first paint, like the Continue card's, so the theme's colours are on the page.
-function BlocksPicture({
-  project,
-  draw,
-}: {
-  project: Project;
-  draw: ProjectCardsProps['blocksPicture'];
-}) {
-  const [address, setAddress] = useState<string>();
-  useEffect(() => {
-    setAddress(`data:image/svg+xml,${encodeURIComponent(draw(project))}`);
-  }, [project, draw]);
-  if (address === undefined) return null;
-  return <img src={address} role="presentation" />;
-}
-
-type PictureProps = Pick<ProjectCardsProps, 'plugins' | 'blocksPicture'> & {
+type PictureProps = Pick<ProjectCardsProps, 'storage' | 'plugins' | 'blocksPicture'> & {
   summary: ProjectSummary;
-  stored: Project | undefined;
 };
 
+// The address of a picture of the project's blocks: undefined while it is read, null when it has none or can't be read.
+function useBlocksPicture({ storage, summary, blocksPicture }: PictureProps) {
+  const [address, setAddress] = useState<string | null>();
+  const { id, modified } = summary;
+  useEffect(() => {
+    let isCurrent = true;
+    void storage.readStoredProject(id).then((project) => {
+      if (!isCurrent) return;
+      const hasBlocks = project !== undefined && project.stacks.length > 0;
+      setAddress(
+        hasBlocks ? `data:image/svg+xml,${encodeURIComponent(blocksPicture(project))}` : null,
+      );
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [storage, id, modified, blocksPicture]);
+  return address;
+}
+
 // A project with blocks shows them; one without, or one that can't be read, shows its plugins' icons.
-function CardPicture({ summary, stored, plugins, blocksPicture }: PictureProps): ReactNode {
-  if (stored !== undefined && stored.stacks.length > 0) {
-    return <BlocksPicture project={stored} draw={blocksPicture} />;
-  }
-  const icons = pluginIcons(summary, plugins);
+function CardPicture(props: PictureProps): ReactNode {
+  const address = useBlocksPicture(props);
+  if (address === undefined) return null;
+  if (address !== null) return <img src={address} role="presentation" />;
+  const icons = pluginIcons(props.summary, props.plugins);
   if (icons.length === 0) return <Icon name="blocks" />;
   return icons.map((icon) => <Icon key={icon} name={icon} />);
 }
 
 type CardProps = Omit<ProjectCardsProps, 'onOpened' | 'announcer'> &
-  Pick<PictureProps, 'summary' | 'stored'> & {
+  Pick<PictureProps, 'summary'> & {
     open: () => void;
     attempt: (action: () => Promise<void>) => Promise<void>;
   };
@@ -87,26 +86,24 @@ function titleOf(summary: ProjectSummary, findText: FindText): string {
 function ProjectCard(props: CardProps): ReactNode {
   const { summary, findText } = props;
   const title = titleOf(summary, findText);
+  // The picture is read and drawn only as its card comes near the view.
+  const { place, isSeen } = useSeen();
   return (
     <li className="rbs-home-project-card">
       <button type="button" className="rbs-home-project" onClick={props.open}>
-        <span className="rbs-home-project-picture" aria-hidden="true">
-          <CardPicture {...props} />
+        <span ref={place} className="rbs-home-project-picture" aria-hidden="true">
+          {isSeen && <CardPicture {...props} />}
         </span>
-        <span className="rbs-home-project-title">{title}</span>
-        <span className="rbs-home-meta">{sayWhenSaved(summary.modified, findText)}</span>
+        <span className="rbs-home-project-words">
+          <span className="rbs-home-project-title" dir="auto">
+            {title}
+          </span>
+          <span className="rbs-home-meta">{sayWhenSaved(summary.modified, findText)}</span>
+        </span>
       </button>
       <ProjectCardMenu {...props} project={summary} title={title} />
     </li>
   );
-}
-
-// A project read as blank has no card. One with no title waits until it is read, as it may be blank.
-// One that can't be read keeps its card, with icons.
-function isWorthACard(summary: ProjectSummary, stored: ReadonlyMap<string, Project | undefined>) {
-  if (!stored.has(summary.id)) return summary.title !== '';
-  const project = stored.get(summary.id);
-  return project === undefined || !isBlankProject(project);
 }
 
 type HeadProps = {
@@ -132,15 +129,14 @@ function ProjectsHead({ findText, hasSearchBox, search, setSearch }: HeadProps):
   );
 }
 
-type CardListProps = Omit<CardProps, 'summary' | 'stored' | 'open'> & {
+type CardListProps = Omit<CardProps, 'summary' | 'open'> & {
   shown: ProjectSummary[];
-  stored: ReadonlyMap<string, Project | undefined>;
   open: (summary: ProjectSummary) => void;
   isSearching: boolean;
 };
 
 // The cards, or a line that says there are none yet, or none that match the search.
-function CardList({ shown, stored, open, isSearching, ...props }: CardListProps): ReactNode {
+function CardList({ shown, open, isSearching, ...props }: CardListProps): ReactNode {
   const { findText } = props;
   if (shown.length === 0) {
     const words = isSearching ? 'window.start.noProjectsMatch' : 'window.start.noProjects';
@@ -153,7 +149,6 @@ function CardList({ shown, stored, open, isSearching, ...props }: CardListProps)
           {...props}
           key={summary.id}
           summary={summary}
-          stored={stored.get(summary.id)}
           open={() => {
             open(summary);
           }}
@@ -170,11 +165,12 @@ export function ProjectCards(props: ProjectCardsProps): ReactNode {
   const { storage, findText } = props;
   const [search, setSearch] = useState('');
   const { listed, problemText, attempt } = useMyProjects(props);
-  const stored = useStoredProjects(storage, listed.projects);
-  if (stored === undefined) return null;
+  const isBlank = useUntitledProjects(storage, listed.projects);
+  if (isBlank === undefined) return null;
   const openId = storage.currentProject().id;
+  // A blank project has no card. One with no title waits until it is read, as it may be blank.
   const worthACard = listed.projects.filter(
-    (summary) => summary.id !== openId && isWorthACard(summary, stored),
+    ({ id, title }) => id !== openId && (title !== '' || isBlank.get(id) === false),
   );
   // The only project already has the Continue card, so an empty list under it would look like a loss.
   const hasOnlyTheOpenOne = worthACard.length === 0 && !storage.isCurrentBlank();
@@ -195,7 +191,7 @@ export function ProjectCards(props: ProjectCardsProps): ReactNode {
     <>
       <ProjectsHead {...{ findText, hasSearchBox, search, setSearch }} />
       {problemText !== '' && <p className="rbs-home-problem">{problemText}</p>}
-      <CardList {...props} {...{ shown, stored, open, isSearching, attempt }} />
+      <CardList {...props} {...{ shown, open, isSearching, attempt }} />
       {recentlyDeleted}
     </>
   );

@@ -35,7 +35,7 @@ async function openWithSnailOff() {
   return { base, offer, toOffer: findPluginsToOffer(offer.read(), CATALOG_INFOS, on) };
 }
 
-test('Opening a project that uses a plugin that is off offers to turn it on; a plugin not in the catalog leaves placeholders.', async () => {
+test('a project offers to turn on its plugin that is off, but not one that is not in the catalog', async () => {
   const { base, toOffer } = await openWithSnailOff();
 
   expect(toOffer).toEqual({ canTurnOn: ['snail'], notInCatalog: ['robot'] });

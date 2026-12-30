@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { sentBody, serverAnswers } from './fake-server';
 import { showAsk } from './show-tool';
+import { PLUGINS } from './stand-ins';
 import { MELODY } from './test-project';
 
 const PROJECT = { ...MELODY, blocks: { ...MELODY.blocks, r9: { name: 'ai.reflection' } } };
@@ -84,6 +85,7 @@ test('Sum up asks for the summary and shows it under its title, with nothing mor
   // The mentor's second question is not answered, so it is left out: the talk ends with an answer.
   expect(sentBody(summing)).toMatchObject({
     outline: expect.any(String) as unknown,
+    plugins: PLUGINS,
     mentor: 'guide',
     messages: [
       { role: 'mentor', text: 'What did you make?', ...STAMPED },
@@ -175,7 +177,7 @@ test('the end of the talk closes it with the next step, which the next talk send
   await press('Start talking');
   await screen.findByText('What did you make?');
 
-  serverAnswers({ end: { reason: 'child-done', nextStep: 'add drums', asked: true } });
+  serverAnswers({ end: { reason: 'learner-done', nextStep: 'add drums', asked: true } });
   await sendAnswer('Add drums');
   await screen.findByText('Thanks for talking about your work. Next time you want to: add drums');
 

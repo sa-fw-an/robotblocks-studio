@@ -6,25 +6,27 @@
   },
   "status": {
     "label": "status",
-    "help": "Clique para abrir a ferramenta Status: uma tabela ao vivo com os valores de cada tartaruga enquanto o programa roda. Coloque blocos imprimir dentro, cada um com um valor como x ou uma variável, para escolher as colunas."
+    "help": "Clique para abrir a ferramenta Status: uma tabela ao vivo com os valores de cada tartaruga enquanto o programa roda. Coloque blocos imprimir dentro, cada um com um valor como x ou uma variável, para escolher as colunas.",
+    "searchWords": "observar, valores, depurar"
   },
   "nothingRunning": "Nada está rodando. Aperte Executar para ver aqui os valores de cada tartaruga.",
   "caption": "Os valores de cada tartaruga enquanto o programa roda",
   "thread": "Tartaruga",
+  "turtleNumber": "tartaruga {number}",
   "time": "Tempo (s)",
   "yes": "sim",
   "no": "não",
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Metro",
+      "current-meter": "Metro",
       "key": "Tonalidade",
       "instrument": "Instrumento",
       "volume": "Volume",
-      "wholeNotesPlayed": "Semibreves tocadas",
-      "beat": "Batida",
-      "bar": "Compasso",
-      "lastPitch": "Última altura"
+      "whole-notes-played": "Semibreves tocadas",
+      "beat-count": "Batida",
+      "bar-count": "Compasso",
+      "current-pitch": "Última altura"
     },
     "turtle": {
       "x": "x",
@@ -49,11 +51,14 @@
     "withOctaves": "{interval}, oitavas a mais: {octaves}",
     "names": {
       "unison": "uníssono",
+      "augmented1": "uníssono aumentado",
       "minor2": "segunda menor",
       "major2": "segunda maior",
       "augmented2": "segunda aumentada",
+      "diminished3": "terça diminuta",
       "minor3": "terça menor",
       "major3": "terça maior",
+      "augmented3": "terça aumentada",
       "diminished4": "quarta diminuta",
       "perfect4": "quarta justa",
       "augmented4": "quarta aumentada",
@@ -61,11 +66,14 @@
       "diminished5": "quinta diminuta",
       "perfect5": "quinta justa",
       "augmented5": "quinta aumentada",
+      "diminished6": "sexta diminuta",
       "minor6": "sexta menor",
       "major6": "sexta maior",
+      "augmented6": "sexta aumentada",
       "diminished7": "sétima diminuta",
       "minor7": "sétima menor",
       "major7": "sétima maior",
+      "diminished8": "oitava diminuta",
       "octave": "oitava"
     }
   },

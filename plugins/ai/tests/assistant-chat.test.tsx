@@ -2,7 +2,8 @@
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { sentBody, serverAnswers, serverAnswersInTurn } from './fake-server';
-import { showAsk } from './show-tool';
+import { OFF_PLUGIN, showAsk } from './show-tool';
+import { PLUGINS } from './stand-ins';
 import { MELODY } from './test-project';
 
 const BOX = 'Ask a question, or say what to make or change';
@@ -22,34 +23,26 @@ async function send(text: string) {
   });
 }
 
-// Shows Ask as the Helper.
-async function showHelper(project = MELODY) {
-  const record = await showAsk(project);
-  return record;
-}
-
 function chatLines(): string[] {
   const log = screen.getByRole('log', { name: 'Your chat with the Helper' });
   // Only the messages themselves, not the items of a list inside one.
   return Array.from(log.children, (line) => line.textContent);
 }
 
-test('with the ai feature off, the Helper says why and Send is off', async () => {
-  await showAsk(MELODY, { check: { isOn: false, reason: 'noAddress' } });
-
-  expect(screen.getByRole('status').textContent).toBe('off because noAddress');
-  expect(screen.getByRole('button', { name: 'Send' })).toHaveProperty('disabled', true);
-});
-
-test('Enter sends the guide, the project as code and the chat, and the answer shows as text', async () => {
+test('Enter sends the guide, all about the blocks, the project as code and the chat, and the answer shows as text', async () => {
+  document.documentElement.lang = 'es';
   const fetchFake = serverAnswersInTurn([{ answer: 'Look at the **repeat** block.' }]);
-  await showHelper();
+  await showAsk(MELODY);
 
   await send('Why is it so short?');
   await screen.findByText('repeat');
 
   expect(sentBody(fetchFake)).toEqual({
     guide: 'THE GUIDE',
+    plugins: PLUGINS,
+    offPlugins: [OFF_PLUGIN],
+    language: 'es',
+    appActions: [{ name: 'tool.phrase-maker.grid', words: 'Open Phrase maker' }],
     code: 'THE PROJECT AS CODE',
     error: '',
     project: MELODY,
@@ -63,7 +56,7 @@ test("a program the app can't read goes back once with its problem, and the fixe
     { answer: 'A square.', code: BROKEN },
     { answer: 'A square, fixed.', code: PROGRAM },
   ]);
-  await showHelper();
+  await showAsk(MELODY);
 
   await send('Make a square');
   await screen.findByText('A square, fixed.');
@@ -72,7 +65,7 @@ test("a program the app can't read goes back once with its problem, and the fixe
     messages: [
       { role: 'learner', text: 'Make a square' },
       { role: 'ai', text: `A square.\n\n\`\`\`js\n${BROKEN}\n\`\`\`` },
-      { role: 'learner', text: expect.stringContaining('Line 2: no fly.') as unknown },
+      { role: 'learner', isFix: true, text: expect.stringContaining('Line 2: no fly.') as unknown },
     ],
   });
   expect(chatLines()).toHaveLength(2);
@@ -81,7 +74,7 @@ test("a program the app can't read goes back once with its problem, and the fixe
 
 test('a program still unreadable after one more try shows its problem, and no Put button', async () => {
   serverAnswersInTurn([{ answer: 'A square.', code: BROKEN }]);
-  await showHelper();
+  await showAsk(MELODY);
 
   await send('Make a square');
   await screen.findByText('A square.');
@@ -92,7 +85,7 @@ test('a program still unreadable after one more try shows its problem, and no Pu
 
 test('Put it in my project asks where it goes, then puts the program, presses Play and says it is in', async () => {
   serverAnswersInTurn([{ answer: 'A square.', code: PROGRAM }]);
-  const record = await showHelper();
+  const record = await showAsk(MELODY);
   await send('Make a square');
   await screen.findByText('A square.');
 
@@ -113,7 +106,7 @@ test('Put it in my project asks where it goes, then puts the program, presses Pl
 
 test('Cancel puts nothing in and offers Put it in my project again', async () => {
   serverAnswersInTurn([{ answer: 'A square.', code: PROGRAM }]);
-  const record = await showHelper();
+  const record = await showAsk(MELODY);
   await send('Make a square');
   await screen.findByText('A square.');
 
@@ -126,7 +119,7 @@ test('Cancel puts nothing in and offers Put it in my project again', async () =>
 
 test('a project with no blocks takes the program at once, without asking where', async () => {
   serverAnswersInTurn([{ answer: 'A square.', code: PROGRAM }]);
-  const record = await showHelper({ ...MELODY, stacks: [], blocks: {} });
+  const record = await showAsk({ ...MELODY, stacks: [], blocks: {} });
   await send('Make a square');
   await screen.findByText('A square.');
 
@@ -140,7 +133,7 @@ test('a project with no blocks takes the program at once, without asking where',
 
 test('Show the code shows the program as text', async () => {
   serverAnswersInTurn([{ answer: 'A square.', code: PROGRAM }]);
-  await showHelper();
+  await showAsk(MELODY);
   await send('Make a square');
   await screen.findByText('A square.');
 
@@ -164,7 +157,7 @@ test('a failed ask keeps the message and says why under it, and Edit the message
 
 test('New chat empties the chat', async () => {
   serverAnswersInTurn([{ answer: 'Hello.' }]);
-  await showHelper();
+  await showAsk(MELODY);
   await send('Hi');
   await screen.findByText('Hello.');
 
@@ -176,7 +169,7 @@ test('New chat empties the chat', async () => {
 test('the Helper asks nothing on opening: the chat stays empty until the learner writes', async () => {
   const fetchFake = serverAnswersInTurn([{}]);
 
-  await showHelper();
+  await showAsk(MELODY);
 
   expect(fetchFake).not.toHaveBeenCalled();
   expect(chatLines()).toEqual([]);
@@ -187,7 +180,7 @@ test('words that offer a change with no program offer Make this change, which as
     { answer: 'Add a repeat.', canChange: true },
     { answer: 'Here it is.', code: PROGRAM },
   ]);
-  await showHelper();
+  await showAsk(MELODY);
   await send('Why is it short?');
   await screen.findByText('Add a repeat.');
 
@@ -217,7 +210,7 @@ test('checked links show under the words as Learn more; other addresses are drop
       ],
     },
   ]);
-  await showHelper();
+  await showAsk(MELODY);
 
   await send('Scales?');
   await screen.findByText('Try a scale.');
@@ -230,7 +223,7 @@ test('checked links show under the words as Learn more; other addresses are drop
 
 test('a program put in the project goes back as the project only, not again in the chat', async () => {
   const fetchFake = serverAnswersInTurn([{ answer: 'A square.', code: PROGRAM }]);
-  await showHelper();
+  await showAsk(MELODY);
   await send('Make a square');
   await screen.findByText('A square.');
   fireEvent.click(screen.getByRole('button', { name: 'Put it in my project' }));

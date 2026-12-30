@@ -17,8 +17,11 @@ export type AiProvider = {
   reasoningEffort: string | undefined;
 };
 
-/** The model to ask, and the backup asked instead when the first one is busy, used up, down or slow; undefined asks none. */
-export type AiConfig = AiProvider & { backup: AiProvider | undefined };
+/** The models to ask, best first: each backup is asked when the ones before it are busy, used up, down or slow. */
+export type AiConfig = readonly [AiProvider, ...AiProvider[]];
+
+// The start of each backup's settings, in the order they are asked. Three keep the longest wait under the app's own.
+const BACKUP_PREFIXES = ['AI_BACKUP', 'AI_BACKUP_2', 'AI_BACKUP_3'];
 
 // The values providers take for `reasoning_effort`; each provider takes some of them.
 const REASONING_EFFORTS = ['none', 'minimal', 'low', 'medium', 'high'];
@@ -53,29 +56,33 @@ function readReasoningEffort(environment: Environment, name: string): string | u
 }
 
 // The first provider's key is only for its own address, so a backup at another address must bring its own.
-function readBackupPlace(environment: Environment, first: AiProvider) {
-  const baseUrl = readAddress(environment.AI_BACKUP_BASE_URL);
-  const apiKey = readText(environment.AI_BACKUP_API_KEY);
+function readBackupPlace(environment: Environment, prefix: string, first: AiProvider) {
+  const baseUrl = readAddress(environment[`${prefix}_BASE_URL`]);
+  const apiKey = readText(environment[`${prefix}_API_KEY`]);
   if (baseUrl === '' || baseUrl === first.baseUrl) {
     return { baseUrl: first.baseUrl, apiKey: apiKey === '' ? first.apiKey : apiKey };
   }
-  if (apiKey === '') throw new Error('AI_BACKUP_BASE_URL needs AI_BACKUP_API_KEY, its own key');
+  if (apiKey === '') throw new Error(`${prefix}_BASE_URL needs ${prefix}_API_KEY, its own key`);
   return { baseUrl, apiKey };
 }
 
-function readBackup(environment: Environment, first: AiProvider): AiProvider | undefined {
-  const model = readText(environment.AI_BACKUP_MODEL);
+function readBackup(
+  environment: Environment,
+  prefix: string,
+  first: AiProvider,
+): AiProvider | undefined {
+  const model = readText(environment[`${prefix}_MODEL`]);
   if (model === '') {
-    if (readAddress(environment.AI_BACKUP_BASE_URL) === '') return undefined;
-    throw new Error('AI_BACKUP_BASE_URL needs AI_BACKUP_MODEL, the model to ask there');
+    if (readAddress(environment[`${prefix}_BASE_URL`]) === '') return undefined;
+    throw new Error(`${prefix}_BASE_URL needs ${prefix}_MODEL, the model to ask there`);
   }
   return {
-    ...readBackupPlace(environment, first),
+    ...readBackupPlace(environment, prefix, first),
     model,
-    style: readStyle(environment, 'AI_BACKUP_STYLE') ?? first.style,
-    tokensField: readTokensField(environment, 'AI_BACKUP_TOKENS_FIELD') ?? first.tokensField,
+    style: readStyle(environment, `${prefix}_STYLE`) ?? first.style,
+    tokensField: readTokensField(environment, `${prefix}_TOKENS_FIELD`) ?? first.tokensField,
     reasoningEffort:
-      readReasoningEffort(environment, 'AI_BACKUP_REASONING_EFFORT') ?? first.reasoningEffort,
+      readReasoningEffort(environment, `${prefix}_REASONING_EFFORT`) ?? first.reasoningEffort,
   };
 }
 
@@ -94,5 +101,6 @@ export function readAiConfig(environment: Environment): AiConfig | null {
     tokensField: readTokensField(environment, 'AI_TOKENS_FIELD') ?? 'max_tokens',
     reasoningEffort: readReasoningEffort(environment, 'AI_REASONING_EFFORT'),
   };
-  return { ...first, backup: readBackup(environment, first) };
+  const backups = BACKUP_PREFIXES.map((prefix) => readBackup(environment, prefix, first));
+  return [first, ...backups.filter((backup) => backup !== undefined)];
 }

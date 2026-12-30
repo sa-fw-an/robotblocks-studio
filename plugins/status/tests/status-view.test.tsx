@@ -80,7 +80,11 @@ const DRUMMER: ThreadStatus = {
   stack: 's1',
   home: 's1',
   time: 2.25,
-  fields: { 'music.tempo': null, 'music.lastPitch': { name: 'sol', octave: 4 }, 'other.speed': 3 },
+  fields: {
+    'music.tempo': null,
+    'music.current-pitch': { name: 'sol', octave: 4 },
+    'other.speed': 3,
+  },
 };
 
 test('with nothing running, the tool says so', async () => {
@@ -97,6 +101,15 @@ test('each running thread is a row, with its run time and the fields plugins lis
   expect(headers).toEqual(['Turtle', 'Time (s)', 'Tempo', 'Last pitch', 'speed']);
   expect(screen.getByRole('rowheader').textContent).toBe('drummer');
   expect(cells).toEqual(['2.3', '–', 'sol 4', '3']);
+});
+
+test('a thread with no name is called by its number, and shows the settings it follows', async () => {
+  const fields = { 'music.tempo': null, 'music.key': null, 'music.current-pitch': null };
+  await showStatus({ now: [{ ...DRUMMER, id: 2, name: '', fields }] }, undefined, 'letters');
+
+  const row = screen.getByRole('rowheader', { name: 'turtle 2' }).closest('tr');
+  const cells = [...(row?.querySelectorAll('td') ?? [])].map((cell) => cell.textContent);
+  expect(cells).toEqual(['2.3', '90', 'C major', '–']);
 });
 
 test('the table follows the run a few times a second', async () => {
@@ -152,7 +165,7 @@ test('the palette’s Status starts with the pitch, beat, bar, whole notes playe
 });
 
 test('beat-count and bar-count pick the beat and bar music gives', async () => {
-  const fields = { 'music.beat': { top: 3, bottom: 1 }, 'music.bar': 2 };
+  const fields = { 'music.beat-count': { top: 3, bottom: 1 }, 'music.bar-count': 2 };
   await showStatus(
     { now: [{ ...DRUMMER, fields }] },
     {

@@ -52,7 +52,7 @@ function DeletedRow(props: RowProps): ReactNode {
   return (
     <li className="rbs-project-row">
       <span className="rbs-project-words">
-        <span id={titleId} className="rbs-project-title">
+        <span id={titleId} className="rbs-project-title" dir="auto">
           {title}
         </span>{' '}
         <time dateTime={deleted.deletedAt}>{sayWhenDeleted(deleted.deletedAt, findText)}</time>

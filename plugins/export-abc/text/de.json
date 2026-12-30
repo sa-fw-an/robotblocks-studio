@@ -7,6 +7,7 @@
     "slots": {
       "file": "Datei"
     },
-    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als ABC-Datei."
+    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als ABC-Datei.",
+    "searchWords": "exportieren, Notenschrift, herunterladen"
   }
 }

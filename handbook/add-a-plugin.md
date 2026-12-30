@@ -60,7 +60,7 @@ export default {
 } satisfies ColorDefaults;
 ```
 
-The themes set the colour people see. Add your colour's full name, `wiggle.wiggle`, to `light.json`, `dark.json` and `high-contrast.json` in `base/app/src/themes/`: under `blocks` in all three, and under `softBlocks` in Light and Dark. Copy the shape of the entry above yours. A test fails while one is missing from `blocks`.
+The themes set the colour people see. Add your colour's full name, `wiggle.wiggle`, to `light.json`, `dark.json` and `high-contrast.json` in `base/app/src/themes/`: under `blocks` in all three, and under `softBlocks` in Light and Dark. Copy the shape of the entry above yours. A test fails while one is missing from either.
 
 ## 4. Add a block
 
@@ -88,12 +88,14 @@ import colors from './colors';
 
 export default definePlugin({
   blocks: [doubleBlock],
-  palettes: [{ name: 'wiggle', color: 'wiggle', icon: 'duplicate' }],
+  palettes: [{ name: 'wiggle', color: 'wiggle', icon: 'duplicate', area: 'number' }],
   colors,
 });
 ```
 
 `icon` names one of the base's icons, in `base/plugin-api/src/icons.tsx`. Pick one no other palette or tool uses, or draw a new one there: a test checks that each has its own.
+
+`area` is the part of the Statistics tool's skills chart your blocks count for: `rhythm`, `pitch`, `tone`, `mouse` (graphics), `pen`, `number`, `flow`, `action`, `sensors`, `media` or `mice` (ensemble). Write `none` if they fit no area. A test checks that every palette says one.
 
 The app finds every `plugins/*/plugin.ts` by itself. Only the Studio preset names every plugin, so add yours to `plugins` in `presets/studio.json`. A test checks this too.
 
@@ -131,12 +133,6 @@ pnpm vitest run plugins/wiggle apps/studio/tests/plugin-
 The tests named `plugin-…` in `apps/studio/tests/` check every plugin, yours too, like the label in `plugin-labels.test.ts`, and the blocks and their words in `plugin-blocks.test.ts`.
 
 Then add a test that runs your block in the real app. See [testing.md](testing.md#run-a-block-in-the-real-app).
-
-The server's AI tools know every block from two saved files. Write them again after you add or change a block, or a test in `server/tests/` fails:
-
-```sh
-pnpm --filter @rbs/server knowledge
-```
 
 If a test can't see files you just added, clear the test cache once:
 

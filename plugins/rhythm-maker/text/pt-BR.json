@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "criador de ritmo",
-    "help": "Clique para abrir o Criador de ritmo. Cada bloco definir bateria ou definir instrumento de dentro cria uma régua, do tamanho dos blocos de ritmo dentro dele."
+    "help": "Clique para abrir o Criador de ritmo. Cada bloco definir bateria ou definir instrumento de dentro cria uma régua, do tamanho dos blocos de ritmo dentro dele.",
+    "searchWords": "batida, bateria eletrônica, padrão"
   },
   "tool": {
     "rulers": "Réguas",
@@ -29,8 +30,8 @@
     "tapNow": "Bata no botão ou na barra de espaço. Segure a última batida para alongá-la. Enter guarda o ritmo, Escape descarta.",
     "rhythmName": "ritmo",
     "drumAction": "ação {drum}",
-    "madeRhythms": "A ação do ritmo foi feita. Desfazer tira ela de volta.",
-    "madeDrumMachine": "As ações da bateria eletrônica foram feitas. Desfazer tira elas de volta.",
+    "madeRhythms": "A ação do ritmo foi feita. Desfazer na barra de cima tira ela de volta.",
+    "madeDrumMachine": "As ações da bateria eletrônica foram feitas. Desfazer na barra de cima tira elas de volta.",
     "circleView": "Visão em círculo",
     "circle": "Réguas como anéis, tocadas no sentido horário a partir do topo",
     "ringOrder": "Anéis do meio para fora:",

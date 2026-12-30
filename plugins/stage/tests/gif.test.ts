@@ -175,7 +175,7 @@ test('a GIF cut short inside an image throws, so the browser loads it instead', 
     images: [{ width: 1, height: 1, indices: [1] }],
   });
 
-  expect(() => readGif(whole.subarray(0, whole.length - 6))).toThrow();
+  expect(() => readGif(whole.subarray(0, whole.length - 6))).toThrow('The GIF file ends too soon');
 });
 
 test('a GIF that claims codes wider than a color index throws, before it fills the memory', () => {

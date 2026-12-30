@@ -1,3 +1,4 @@
+import { defineBlock } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import type { Spot } from '../src/index';
 import { expect, test } from 'vitest';
@@ -116,7 +117,7 @@ test('a Start dropped above a loose stack takes that stack into its mouth', asyn
   expect(project.stacks[1]).toEqual({ top: 'n1', x: 300, y: 0 });
 });
 
-test('One drag = one undo step.', async () => {
+test('one drag is one undo step', async () => {
   const world = await moveAndApply(existing('a2'), { kind: 'mouth', block: 'r1', mouth: 'do' });
 
   world.program.undo();
@@ -125,7 +126,7 @@ test('One drag = one undo step.', async () => {
   expect(world.program.canUndo()).toBe(false);
 });
 
-test('A "belongs inside" block snaps with a warning.', async () => {
+test('a "belongs inside" block snaps with a warning', async () => {
   const world = await makeToyWorld(makeStartProject());
   const tag: MovingBlocks = { kind: 'new', top: 't1', blocks: { t1: { name: 'toy.tag' } } };
   const project = world.program.read();
@@ -147,4 +148,32 @@ test('a "belongs inside" block inside the block it belongs in gets no warning', 
   if (step !== undefined) world.program.apply(step);
 
   expect(listMisplacedBlocks(world.program.read(), world.kernel.registry).size).toBe(0);
+});
+
+test('a "belongs inside" block inside a tool block gets no warning', async () => {
+  const world = await makeToyWorld(makeStartProject());
+  const opener = defineBlock({
+    name: 'opener',
+    palette: 'moves',
+    shape: 'start',
+    trigger: 'tool',
+    tool: 'net',
+  });
+  const { blocks } = world.kernel.registry;
+  const registry = {
+    ...world.kernel.registry,
+    blocks: new Map([...blocks, ['toy.opener', opener]]),
+  };
+  const tool: MovingBlocks = {
+    kind: 'new',
+    top: 'o1',
+    blocks: { o1: { name: 'toy.opener', inside: { do: 't1' } }, t1: { name: 'toy.tag' } },
+  };
+
+  const spot: Spot = { kind: 'newStack', x: 600, y: 0 };
+  const step = makeMoveStep(world.program.read(), registry, tool, spot);
+  if (step !== undefined) world.program.apply(step);
+
+  expect(world.program.read().blocks.o1?.inside?.do).toBe('t1');
+  expect(listMisplacedBlocks(world.program.read(), registry).size).toBe(0);
 });

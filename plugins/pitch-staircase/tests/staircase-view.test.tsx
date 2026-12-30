@@ -54,15 +54,28 @@ test('clicking a stair adds a stair 3/2 above, and plays it for a beat', async (
   expect(record.played[0]?.length).toBe(BEAT_MILLISECONDS / 1000);
 });
 
+function typeNumber(name: string, text: string): void {
+  const box = screen.getByRole('spinbutton', { name });
+  fireEvent.change(box, { target: { value: text } });
+  fireEvent.blur(box);
+}
+
+test('leaving a ratio box with a number it can’t use puts the number in use back', async () => {
+  await showStaircase();
+
+  typeNumber('Ratio, top number', '0');
+
+  expect(screen.getByRole('spinbutton', { name: 'Ratio, top number' })).toHaveProperty(
+    'value',
+    '3',
+  );
+});
+
 test('typing 2 over 1 in the ratio boxes makes the next stair an octave up', async () => {
   await showStaircase([SOL_3]);
 
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Ratio, top number' }), {
-    target: { value: '2' },
-  });
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Ratio, bottom number' }), {
-    target: { value: '1' },
-  });
+  typeNumber('Ratio, top number', '2');
+  typeNumber('Ratio, bottom number', '1');
   clickStair('sol 3');
 
   expect(stairTexts()[0]).toBe('Play392.00 Hz, sol 4, ratio 2/1');
@@ -147,7 +160,7 @@ test('after Save as action the status line says what it made and that undo takes
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(screen.getByRole('status').textContent).toBe(
-    'Made the pitch staircase action. Undo takes it back.',
+    'Made the pitch staircase action. Undo in the top bar takes it back.',
   );
 });
 
@@ -166,6 +179,7 @@ test('Save as action writes a stair action of pitch and hertz blocks, highest fi
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written).toEqual([
     [
       {
@@ -249,6 +263,22 @@ test('added stairs are kept: closing the staircase and opening it again from its
   expect(stairTexts()).toEqual([
     'Play294.00 Hz, re 4, ratio 3/2',
     'Play196.00 Hz, sol 3, ratio 1/1',
+  ]);
+});
+
+test('when a pitch block changes, only the stairs that grew from it go', async () => {
+  const record = await showStaircase([SOL_3, DO_4]);
+  clickStair('do 4');
+  clickStair('sol 3');
+  cleanup();
+  const FA_3 = { id: 'b1', block: { name: 'music.hertz', slots: { hz: 174 } } };
+
+  await showStaircase([FA_3, DO_4], undefined, record.kept.at(-1));
+
+  expect(stairTexts()).toEqual([
+    'Play392.44 Hz, sol 4, ratio 3/2',
+    'Play261.63 Hz, do 4, ratio 1/1',
+    expect.stringMatching(/^Play174.00 Hz/),
   ]);
 });
 

@@ -1,1 +1,39 @@
-{}
+{
+  "title": "Dans",
+  "description": "Çizimleri müzikle birlikte hareket ettiren bloklar.",
+  "palettes": {
+    "dance": "Dans"
+  },
+  "when-drum-plays": {
+    "label": "bir davul çalınca",
+    "slots": {
+      "drum": "davul"
+    },
+    "options": {
+      "any": "herhangi bir davul",
+      "kick": "kick davulu",
+      "snare": "trampet",
+      "clap": "alkış",
+      "hi-hat": "hi-hat",
+      "tom": "tom tom",
+      "bell": "çan ya da zil"
+    },
+    "help": "Başka bir kümede her davul çaldığında içindeki blokları çalıştırır. Bloklar bitmeden davul yeniden çalarsa en baştan başlarlar. İçindeki blokların çaldıkları başka dans bloklarını başlatmaz.",
+    "searchWords": "dans, vuruş, ritim, tepki, müzik, görsel"
+  },
+  "when-note-plays": {
+    "label": "bir nota çalınca",
+    "help": "Başka bir kümede her nota çaldığında içindeki blokları çalıştırır, akor için yalnızca bir kez. Bloklar bitmeden başka bir nota çalarsa en baştan başlarlar. İçindeki blokların çaldıkları başka dans bloklarını başlatmaz.",
+    "searchWords": "dans, ezgi, melodi, tepki, müzik, görsel"
+  },
+  "music-loudness": {
+    "label": "müziğin ses yüksekliği",
+    "help": "Müziğin şu an ne kadar yüksek çaldığı, 0'dan 100'e kadar. Her nota ve davul kendi ses seviyesinde başlar, biterken 0'a iner. Duyulan seslerin en yükseği sayılır.",
+    "searchWords": "ses seviyesi, gürültülü, sessiz, dans, düzey"
+  },
+  "note-height": {
+    "label": "nota yüksekliği",
+    "help": "Son notanın ne kadar tiz olduğu, 0'dan (pes) 100'e (tiz) kadar. C4 40'tır, her oktav 20 ekler. Akorda en tiz nota sayılır. İlk notadan önce 0'dır.",
+    "searchWords": "perde, tiz, pes, dans, ezgi, melodi"
+  }
+}

@@ -63,7 +63,7 @@ test('the piece stays on the page while the stage is minimized, so its drawing i
   expect(stageCard().textContent).toContain('waves');
 });
 
-test('a stage hidden by an older version opens minimized', async () => {
+test('a stage saved as hidden opens minimized', async () => {
   await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'hidden' } } });
 
   expect(stageCard().dataset.mode).toBe('minimized');
@@ -188,7 +188,9 @@ test('in a right corner the grip faces the workspace, so dragging it left makes 
   const grip = stageCard().querySelector('.rbs-card-resize');
   if (grip === null) throw new Error('The stage window has no resize grip');
 
-  fireEvent.pointerDown(grip, { button: 0, pointerId: 1, clientX: 400, clientY: 0 });
+  const down = { button: 0, pointerId: 1, clientX: 400, clientY: 0 };
+  // A press the app leaves to the browser would select the text the pointer passes over.
+  expect(fireEvent.pointerDown(grip, down)).toBe(false);
   fireEvent.pointerMove(grip, { pointerId: 1, clientX: 360, clientY: 0 });
   fireEvent(grip, new Event('lostpointercapture', { bubbles: true }));
 

@@ -58,7 +58,7 @@
     "slots": {
       "name": "name"
     },
-    "help": "Starts the start block of the turtle with this name."
+    "help": "Runs the start block of the turtle with this name again, once it has ended. Play starts every start block the first time."
   },
   "stop-thread": {
     "label": "stop turtle",

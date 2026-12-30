@@ -8,10 +8,12 @@
     "slots": {
       "file": "dosya"
     },
-    "help": "Sahnenin çizimini şu anki hâliyle SVG dosyası olarak kaydeder."
+    "help": "Sahnenin çizimini şu anki hâliyle SVG dosyası olarak kaydeder.",
+    "searchWords": "dışa aktar, resim, indir"
   },
   "no-background": {
     "label": "arka plan yok",
-    "help": "Bu çalışmanın kaydettiği SVG dosyalarına arka planı koymaz, böylece çizim saydam bir arka planda durur."
+    "help": "Bu çalışmanın kaydettiği SVG dosyalarına arka planı koymaz, böylece çizim saydam bir arka planda durur.",
+    "searchWords": "saydam, şeffaf, resim"
   }
 }

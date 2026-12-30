@@ -1,12 +1,12 @@
 import { defineBlock } from '@rbs/plugin-api';
-import { listMembers, THREAD_NAME_SLOTS } from '../members';
+import { listMembers, NEW_THREAD_NAME_SLOTS } from '../members';
 import { addStartStack } from '../new-stack';
 
 export default defineBlock({
   name: 'new-thread',
   palette: 'ensemble',
   shape: 'command',
-  slots: THREAD_NAME_SLOTS,
+  slots: NEW_THREAD_NAME_SLOTS,
   // A new start stack with this name starts at once. If the name is taken,
   // it broadcasts the name instead, so a "when I receive" with that name runs.
   run(ctx, { name }) {

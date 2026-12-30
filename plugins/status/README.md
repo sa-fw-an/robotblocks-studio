@@ -18,21 +18,23 @@ block comes empty.
 - **Play**, first in the bar, plays the project as the app's Play does. The status line says
   whether values are following a run.
 - It reads `api.engine.listThreads()` four times a second on a page timer. Each row shows the
-  thread's name, its run time in seconds, and its fields. Stopped, it says nothing is running.
+  thread's name, or "turtle 2" without one, its run time in seconds, and its fields. Stopped, it says nothing is running.
 - The blocks inside the status block pick the columns: each `logic.print` there adds a
   column for the value block plugged into it. A `logic.get` shows that variable; `turtle.x`,
   `turtle.y` and `turtle.heading` show where the thread's turtle is; `music.current-pitch`,
   `music.whole-notes-played`, `music.current-meter`, `music.beat-count`, `music.bar-count`,
-  `music.tempo` and `music.key` show music's fields. A value block shows the status field of its own full name, so any plugin can add one.
+  `music.tempo` and `music.key` show music's fields. A value block shows the status field of its own
+  full name, so any plugin can add one by naming a field after its block.
   Changes to these blocks show at once, even while the tool is open.
 - With none picked, the columns are every field any running thread shows, like `music.tempo`,
   but `music.sounding`, which only the Harmony row reads, and `turtle.penColor`, which the
   Oscilloscope reads.
 - Plugins give the fields through `showInStatus` and `statusFields` in their `memory.ts`:
-  music lists its own, turtle gives `x`, `y` and `heading`, and logic gives each variable by its
-  name key. The plugin has words for these fields; any other field shows its short name.
+  music gives its own, turtle gives `x`, `y` and `heading`, and logic gives each variable by its
+  name key. The Status plugin has words for these fields; any other field shows its short name.
 - Values are read by their plain shape: a fraction shows as `1/4`, a pitch as `sol 4`, a value
-  not set yet (like a tempo that follows the master tempo) as `–`, anything else as its parts.
+  not set yet (like the last pitch before the first note) as `–`, anything else as its parts.
+  A tempo, meter, key or instrument the thread has not set shows as the project's settings have it.
 
 ## The Harmony row
 
@@ -81,6 +83,7 @@ read from music's `sounding` field: each pitch, as its nearest semitone, is one 
 - `music`: the values in those `print` blocks. The Harmony row also reads the key's tonic and mode
   through `music.pitches`, `music.key` and `music.modes`, and names chords in the person's pitch
   names through `music.words`. Without music, the row hides.
+- `sound`: the instruments' names. Without it, their full names show.
 
 ## Services it gives
 

@@ -44,6 +44,10 @@ test('signing in lasts over a reload, and signing out ends it', async ({ page })
   await planet.getByRole('button', { name: 'Your account' }).click();
   const account = page.getByRole('dialog', { name: 'Your account' });
   await expect(account.getByText('Signed in as ana')).toBeVisible();
+  await account.getByRole('button', { name: 'Delete account' }).click();
+  await page.keyboard.press('Escape');
+  await expect(planet.getByRole('button', { name: 'Your account' })).toBeFocused();
+  await planet.getByRole('button', { name: 'Your account' }).click();
   await account.getByRole('button', { name: 'Sign out' }).click();
 
   await expect(planet.getByText('You are signed out.')).toBeVisible();
@@ -62,7 +66,7 @@ test('the owner edits the details of a project, then deletes it from Planet', as
   const planet = await explorePlanet(page);
   await openSignIn(page, planet);
   await signInWhenAsked(page);
-  await planet.getByRole('button', { name: 'My projects' }).click();
+  await planet.getByRole('button', { name: 'My Projects' }).click();
 
   await planet.getByRole('button', { name: 'Edit details…' }).click();
   const details = page.getByRole('dialog', { name: 'Edit details' });

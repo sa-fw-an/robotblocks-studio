@@ -12,19 +12,9 @@ const DEFAULT_BEATS = 4;
 const QUARTER_NOTE: Fraction = { top: 1, bottom: 4 };
 const BEATS_IN_A_GROUP = 3;
 
-function isBeatValue(beatValue: Fraction, top: number, bottom: number): boolean {
-  return beatValue.top * bottom === top * beatValue.bottom;
-}
-
-// A compound meter counted in its small beats, like 6/8, 9/8, 12/8 or 9/16: its beats come in threes.
-function isCompoundInSmallBeats(beats: number, beatValue: Fraction): boolean {
-  const isSmallBeat = isBeatValue(beatValue, 1, 8) || isBeatValue(beatValue, 1, 16);
-  return isSmallBeat && beats > BEATS_IN_A_GROUP && beats % BEATS_IN_A_GROUP === 0;
-}
-
-/** The strong beats for a new meter: the first of each group of three in a compound meter (1, 4 and 7 in 9/8), 1 and 3 in any 4-beat meter (4/4, or 12/8 counted in four), else only 1. */
-function defaultStrongBeats(beats: number, beatValue: Fraction): number[] {
-  if (isCompoundInSmallBeats(beats, beatValue)) {
+/** The strong beats for a new meter, as music counts them: the first of each group of three in a compound meter of 6, 9, 12 or 15 beats (1, 4 and 7 in 9/8), 1 and 3 in any 4-beat meter (4/4, or 12/8 counted in four), else only 1. */
+function defaultStrongBeats(beats: number): number[] {
+  if (beats > BEATS_IN_A_GROUP && beats % BEATS_IN_A_GROUP === 0) {
     const groups = beats / BEATS_IN_A_GROUP;
     return Array.from({ length: groups }, (_unused, group) => group * BEATS_IN_A_GROUP + 1);
   }
@@ -46,8 +36,18 @@ export function makeMeter(beats: number, beatValue: Fraction): ToolMeter {
   return {
     beats: keptBeats,
     beatValue: keptValue,
-    strongBeats: defaultStrongBeats(keptBeats, keptValue),
+    strongBeats: defaultStrongBeats(keptBeats),
   };
+}
+
+/** Tells whether two meters have the same beats, beat value as written, and strong beats. */
+export function isSameMeter(first: ToolMeter, second: ToolMeter): boolean {
+  return (
+    first.beats === second.beats &&
+    first.beatValue.top === second.beatValue.top &&
+    first.beatValue.bottom === second.beatValue.bottom &&
+    first.strongBeats.join() === second.strongBeats.join()
+  );
 }
 
 /** Makes a beat strong, or weak again. */
@@ -72,7 +72,7 @@ export function readBeatValue(value: ProjectSlotValue | undefined): Fraction {
   return beatValue !== undefined && beatValue.top > 0 ? beatValue : QUARTER_NOTE;
 }
 
-/** The meter a `set-meter` block holds, or 4/4 when there is none. */
+/** The meter a `set-meter` block holds, 4 beats of 1/4 where a slot was never filled in. */
 export function readSetMeter(slots: Record<string, ProjectSlotValue> | undefined): ToolMeter {
   const beats = typeof slots?.beats === 'number' ? slots.beats : DEFAULT_BEATS;
   return makeMeter(beats, readBeatValue(slots?.value));

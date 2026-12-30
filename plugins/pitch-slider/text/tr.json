@@ -6,7 +6,8 @@
   },
   "pitch-slider": {
     "label": "perde kaydırıcı",
-    "help": "Perde kaydırıcı'yı açmak için tıkla. İçindeki her hertz bloğu, frekansının bir oktav altından bir oktav üstüne kadar giden bir kaydırıcı verir."
+    "help": "Perde kaydırıcı'yı açmak için tıkla. İçindeki her hertz bloğu, frekansının bir oktav altından bir oktav üstüne kadar giden bir kaydırıcı verir.",
+    "searchWords": "kaydırma, hertz, ses"
   },
   "save": "Eylem olarak kaydet",
   "hint": "Bir kaydırıcıyı sürükle ya da ok tuşlarını kullan (bir oktav için Shift).",

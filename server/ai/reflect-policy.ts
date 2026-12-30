@@ -81,7 +81,7 @@ export function beforeModel(talk: readonly TalkTurn[]): Before {
   const turns = mentorTurns(talk);
   const answers = talk.length - turns.length;
   if (turns.at(-1)?.kind === 'next-step-ask') {
-    const reason = isExtended(turns) ? 'budget' : 'child-done';
+    const reason = isExtended(turns) ? 'budget' : 'learner-done';
     return { end: { reason, nextStep: lastAnswer(talk), asked: true } };
   }
   const phase = phaseOf(turns, answers);
@@ -108,7 +108,7 @@ function floorTurn(
 // The kind of turn the phase asks for; after the offer, the learner's reply decides.
 function kindFor(phase: Phase | undefined, read: ModelTurn): TurnKind {
   if (phase === 'after-offer') {
-    return read.childWantsMore && !read.childWantsStop ? 'question' : 'next-step-ask';
+    return read.learnerWantsMore && !read.learnerWantsStop ? 'question' : 'next-step-ask';
   }
   return phase ?? 'question';
 }
@@ -117,8 +117,8 @@ function kindFor(phase: Phase | undefined, read: ModelTurn): TurnKind {
 // ends at once; inside them the question about next time is still asked.
 function endFromRead(phase: Phase | undefined, read: ModelTurn): TalkEnd | undefined {
   const isClosing = phase === 'after-offer' || phase === 'next-step-ask';
-  if (read.childWantsStop && !isClosing)
-    return { reason: 'child-done', nextStep: null, asked: false };
+  if (read.learnerWantsStop && !isClosing)
+    return { reason: 'learner-done', nextStep: null, asked: false };
   if (phase === 'after-offer' && read.engagement === 'checked-out') {
     return { reason: 'disengaged', nextStep: null, asked: false };
   }
@@ -136,7 +136,7 @@ export function afterModel(
   // Before the learner has written anything, nothing can be read about them.
   const read: ModelTurn =
     talk.length === 0
-      ? { ...reply, engagement: 'engaged', childWantsStop: false, childWantsMore: false }
+      ? { ...reply, engagement: 'engaged', learnerWantsStop: false, learnerWantsMore: false }
       : reply;
   const end = endFromRead(phase, read);
   if (end !== undefined) return end;

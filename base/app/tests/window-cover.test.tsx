@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { addStart, SEA_WITH_PIECES } from './sea-pieces';
 import { showWindow } from './window-setup';
 
@@ -113,4 +113,26 @@ test('a tool window leaves the window behind it working', async () => {
 
   expect(screen.getByRole('dialog', { name: 'Net' })).toBeTruthy();
   expect(screen.getByRole('banner').closest('[inert]')).toBeNull();
+});
+
+test('a dialog that fails to draw closes, says so, and leaves the window working', async () => {
+  // React also writes the error to the console, as it should.
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  // happy-dom has no reportError. A browser sends the error to the page like this.
+  vi.stubGlobal('reportError', (error: unknown) => {
+    window.dispatchEvent(new ErrorEvent('error', { error }));
+  });
+  const { kernel, notifications } = await showWindow();
+  // Privacy asks for the plugins' words only once it is open.
+  vi.spyOn(kernel.registry.privacy, 'get').mockImplementation(() => {
+    throw new Error('lost');
+  });
+
+  fireEvent.click(within(openAbout()).getByRole('button', { name: 'Read about privacy' }));
+
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByRole('banner').closest('[inert]')).toBeNull();
+  expect(notifications.read()).toMatchObject([{ kind: 'error' }]);
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });

@@ -1,6 +1,7 @@
 {
   "title": "Som",
   "description": "Instrumentos e sintetizadores, tocados na hora exata, no ritmo do programa.",
+  "privacy": "O app pede o microfone só quando você aperta Executar em um projeto que escuta, ou quando o inicia em uma ferramenta. O som é analisado neste aparelho e não é enviado para lugar nenhum.\nSó o que você grava no Amostrador é guardado, como um som no seu projeto. Ele vai para onde você enviar o projeto.",
   "hint": "Som",
   "hints": {
     "loading": "Carregando sons…",
@@ -8,6 +9,7 @@
     "pausedByDevice": "O som foi pausado. Toque para ligar de novo."
   },
   "notLoaded": "Não foi possível carregar alguns sons.",
+  "noInstrument": "Não existe som chamado {name}, então um sintetizador simples toca no lugar.",
   "picker": {
     "label": "Instrumento",
     "families": "Tipo de instrumento",

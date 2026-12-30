@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, expect, test, vi } from 'vitest';
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
 import { MyProjects } from '../src/storage/index';
 import { projectWrites } from '../src/storage/project-store';
 import { makeMemoryDatabase } from './memory-database';
+import { makeNotificationStore } from '../src/notifications/notification-store';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
 
@@ -48,6 +49,15 @@ test('the backup stays the old version after the first save writes the upgraded 
 
   expect(await database.read('projects', 'p_old')).toContain('"version": 1');
   expect(await database.read('backups', 'p_old')).toBe(storedText('p_old', 0));
+});
+
+test('listing which projects have a backup reads no backup', async () => {
+  const { storage, database } = await startWithStored('p_old', 0);
+  await storage.openProject('p_old');
+  const readAll = vi.spyOn(database, 'readAll');
+
+  expect(await storage.listUpgradeBackups()).toEqual(new Set(['p_old']));
+  expect(readAll).not.toHaveBeenCalled();
 });
 
 test('opening a project that needed no upgrade keeps no backup', async () => {
@@ -93,11 +103,12 @@ test('My Projects offers the old version only for a project that has a backup', 
       registry={{ fileOpeners: new Map() }}
       openReport={{ showPluginLines: () => undefined }}
       userSettings={{ change: () => Promise.resolve() }}
+      notifications={makeNotificationStore(makeAnnouncer())}
     />,
   );
 
-  expect(
-    await screen.findByRole('button', { name: 'Download old version Old song' }),
-  ).toBeDefined();
-  expect(screen.getAllByRole('button', { name: /^Download old version/ })).toHaveLength(1);
+  fireEvent.click(await screen.findByRole('button', { name: /^More.*Old song/ }));
+  expect(screen.getByRole('menuitem', { name: 'Download old version' })).toBeDefined();
+  // The new project is the open one: with no older version there is nothing more to do with it.
+  expect(screen.getAllByRole('button', { name: /^More/ })).toHaveLength(1);
 });

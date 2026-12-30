@@ -1,13 +1,15 @@
 {
   "title": "Musiktastatur",
   "description": "Spiel Noten auf Klaviertasten, auf der Computertastatur oder auf einem MIDI-Keyboard und nimm sie als Notenblöcke auf.",
+  "privacy": "Ein MIDI-Keyboard wird erst benutzt, wenn du es in diesem Werkzeug verbindest. Die App liest, welche Tasten du drückst, und sendet das nirgendwohin.",
   "templates": {
     "music-keyboard": "Musiktastatur",
     "chromatic-keyboard": "chromatische Tastatur"
   },
   "music-keyboard": {
     "label": "Musiktastatur",
-    "help": "Klicke, um die Musiktastatur zu öffnen: Spiel Noten und nimm sie als Notenblöcke auf."
+    "help": "Klicke, um die Musiktastatur zu öffnen: Spiel Noten und nimm sie als Notenblöcke auf.",
+    "searchWords": "Klavier, Tasten, spielen"
   },
   "play": "Spielen",
   "stop": "Anhalten",

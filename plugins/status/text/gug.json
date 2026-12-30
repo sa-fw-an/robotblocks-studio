@@ -11,20 +11,21 @@
   "nothingRunning": "Mba’eve ndoguatái. Eikutu Embopu rehecha hag̃ua peteĩteĩ karumbe repy ko’ápe.",
   "caption": "Peteĩteĩ karumbe repy programa oguata aja",
   "thread": "Karumbe",
+  "turtleNumber": "karumbe {number}",
   "time": "Tiempo (s)",
   "yes": "heẽ",
   "no": "nahániri",
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Ta’ãha",
+      "current-meter": "Ta’ãha",
       "key": "Clave",
       "instrument": "Tembiporu",
       "volume": "Tuichakue",
-      "wholeNotesPlayed": "Nota entera oñembopúva",
-      "beat": "Tytýi",
-      "bar": "Compás",
-      "lastPitch": "Pu ipahaitéva"
+      "whole-notes-played": "Nota entera oñembopúva",
+      "beat-count": "Tytýi",
+      "bar-count": "Compás",
+      "current-pitch": "Pu ipahaitéva"
     },
     "turtle": {
       "x": "x",

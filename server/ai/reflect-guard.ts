@@ -62,8 +62,8 @@ const MODEL_TURN_FIELDS = [
   'isOpen',
   'asksAboutPeople',
   'engagement',
-  'childWantsStop',
-  'childWantsMore',
+  'learnerWantsStop',
+  'learnerWantsMore',
   'flagOwnTurn',
 ];
 
@@ -85,15 +85,16 @@ function readFlags(raw: object) {
   const flags = {
     isOpen: fieldOf(raw, 'isOpen'),
     asksAboutPeople: fieldOf(raw, 'asksAboutPeople'),
-    childWantsStop: fieldOf(raw, 'childWantsStop'),
-    childWantsMore: fieldOf(raw, 'childWantsMore'),
+    learnerWantsStop: fieldOf(raw, 'learnerWantsStop'),
+    learnerWantsMore: fieldOf(raw, 'learnerWantsMore'),
     flagOwnTurn: fieldOf(raw, 'flagOwnTurn'),
   };
-  const { isOpen, asksAboutPeople, childWantsStop, childWantsMore, flagOwnTurn } = flags;
+  const { isOpen, asksAboutPeople, learnerWantsStop, learnerWantsMore, flagOwnTurn } = flags;
   if (typeof isOpen !== 'boolean' || typeof asksAboutPeople !== 'boolean') return undefined;
-  if (typeof childWantsStop !== 'boolean' || typeof childWantsMore !== 'boolean') return undefined;
+  if (typeof learnerWantsStop !== 'boolean' || typeof learnerWantsMore !== 'boolean')
+    return undefined;
   if (typeof flagOwnTurn !== 'boolean') return undefined;
-  return { isOpen, asksAboutPeople, childWantsStop, childWantsMore, flagOwnTurn };
+  return { isOpen, asksAboutPeople, learnerWantsStop, learnerWantsMore, flagOwnTurn };
 }
 
 /** The model's turn, or undefined unless its reply is exactly the agreed object: every field, of

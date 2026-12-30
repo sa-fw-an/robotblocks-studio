@@ -27,6 +27,7 @@
     "run": {
       "play": "Gwuo egwu",
       "stop": "Kwụsị",
+      "pause": "Kwụsịtụ",
       "step": "Nzọụkwụ",
       "slow": "Nwayọọ"
     },
@@ -78,6 +79,8 @@
     "blockHelp": "Enyemaka ngọngọ",
     "shortcuts": "Ụzọ mkpirisi ahụigodo",
     "about": "Banyere",
+    "playFromHere": "Play from here",
+    "loopThisPart": "Loop this part",
     "duplicate": "Megharịa",
     "copy": "Detuo",
     "delete": "Hichapụ",

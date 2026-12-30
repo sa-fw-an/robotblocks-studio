@@ -1,6 +1,7 @@
 {
   "title": "Sor",
   "description": "Projen hakkında bir yapay zekâya sor: programın ters gittiğinde bir ipucu, birkaç kelimeden yapılan bir melodi ya da yaptığın şey hakkında bir sohbet. Yapay zekâ bölümü kurulmuş ortak sunucuya ihtiyaç duyar.",
+  "privacy": "Bir mesaj gönderdiğinde sözlerin ve önceki sohbet sunucuya gider. Yardımcı, Yapıcı ve Düşünme bu projenin bloklarını ve başlığını da gönderir. Sesler ve resimler gönderilmez, yalnızca adları gönderilir.\nSunucu bunları, sahibinin seçtiği yapay zekâ şirketlerine ya da sahibinin kendi bilgisayarlarındaki bir yapay zekâya iletir. Biri meşgulse başka birine sorulabilir. Neyi saklayacakları kendi kurallarına bağlıdır.\nSunucu sohbetten hiçbir şey saklamaz, bu tarayıcı da Sor'u kapattığında onu unutur. Yalnızca bir Düşünme özeti projende kalır.",
   "tools": {
     "ask": "Sor",
     "askButton": "Yapay zekâya sor",
@@ -42,15 +43,18 @@
   },
   "debugger": {
     "label": "Yapay zekâ hata ayıklayıcı",
-    "help": "Sor'u Yardımcı olarak açmak için tıkla: programın hakkında sohbet et, ters gittiğinde ipucu al ya da ondan bütün bir projeyi yapmasını veya değiştirmesini iste."
+    "help": "Sor'u Yardımcı olarak açmak için tıkla: programın hakkında sohbet et, ters gittiğinde ipucu al ya da ondan bütün bir projeyi yapmasını veya değiştirmesini iste.",
+    "searchWords": "yardım, düzelt, hata"
   },
   "tune-maker": {
     "label": "Yapay zekâ melodi yapıcı",
-    "help": "Sor'u Melodi yapıcı olarak açmak için tıkla: istediğin melodi hakkında sohbet et, birkaç kelimeyle değiştir ve blok olarak ekle."
+    "help": "Sor'u Melodi yapıcı olarak açmak için tıkla: istediğin melodi hakkında sohbet et, birkaç kelimeyle değiştir ve blok olarak ekle.",
+    "searchWords": "ezgi, şarkı, bestele"
   },
   "reflection": {
     "label": "Yapay zekâ düşünme",
-    "help": "Sor'u Düşünme için açmak için tıkla: bir proje yaptıktan sonra bir rehberle onun hakkında sohbet et, sonra ne öğrendiğinin özetini al."
+    "help": "Sor'u Düşünme için açmak için tıkla: bir proje yaptıktan sonra bir rehberle onun hakkında sohbet et, sonra ne öğrendiğinin özetini al.",
+    "searchWords": "rehber, sohbet, düşün"
   },
   "debug": {
     "question": "Bir soru sor ya da neyin yapılacağını veya değiştirileceğini söyle",
@@ -147,10 +151,10 @@
     "badKey": "Yapay zekâ doğru kurulmamış: sunucunun anahtarı yanlış. Sunucuyu çalıştıran kişiye sor.",
     "modelNotFound": "Yapay zekâ doğru kurulmamış: sunucu orada olmayan bir modelin adını veriyor. Sunucuyu çalıştıran kişiye sor.",
     "providerBusy": "Yapay zekâ şu an meşgul. Bir dakika bekle, sonra tekrar sor.",
-    "refused": "Yapay zekâ soruyu kabul etmedi. Başka kelimelerle sormayı dene.",
+    "refused": "Yapay zekâ o soruyu cevaplamadı. Başka kelimelerle sormayı dene.",
     "providerDown": "Yapay zekâ şu an cevap vermiyor. Daha sonra tekrar dene.",
     "badAnswer": "Yapay zekânın cevabı okunamadı. Tekrar dene.",
-    "tooLong": "Yapay zekânın cevabını bitirmeden yeri doldu. Sunucuyu çalıştıran kişiden önce düşünmeyen bir model seçmesini ya da AI_REASONING_EFFORT ayarını yapmasını iste.",
+    "tooLong": "Yapay zekânın cevabını bitirmeden yeri doldu. Daha kısa bir soru dene. Bu hep oluyorsa sunucuyu çalıştıran kişiye söyle.",
     "noCredit": "Yapay zekâ hesabının kredisi bitti, bu yüzden tekrar denemek işe yaramaz. Sunucuyu çalıştıran kişiden yapay zekâ hesabını kontrol etmesini iste.",
     "tooManyToday": "Bugün çok soru sordun. Daha fazla sormak için yarın yine gel.",
     "allUsedToday": "Sor bugün herkes için verebileceği bütün cevapları verdi. Yarın tekrar dene.",

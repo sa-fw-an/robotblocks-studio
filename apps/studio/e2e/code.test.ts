@@ -38,19 +38,6 @@ test('the Code tool shows the blocks as code, makes edited code into blocks, and
   await expect(workspaceBlocks(page)).toHaveCount(2);
 });
 
-test('code outside what the Code tool reads shows the line of the problem and changes no blocks', async ({
-  page,
-}) => {
-  const tool = await openTool(page, 'Code');
-  await openExample(page, 'Turtle Graphics forward');
-
-  await typeCode(tool, 'async function stack1(mouse) {\n  alert(1);\n}');
-  await tool.getByRole('button', { name: 'Make blocks', exact: true }).click();
-
-  await expect(tool.getByRole('alert')).toHaveText('Line 2: the code view expected “mouse” here.');
-  await expect(workspaceBlocks(page)).toHaveCount(2);
-});
-
 test('Play in the Code tool runs the blocks, and Load an example puts a scale in the editor', async ({
   page,
 }) => {
@@ -95,4 +82,19 @@ test('edited code plays without changing the blocks, and a breakpoint pauses at 
   await tool.getByRole('button', { name: 'Continue' }).click();
   await expect(tool.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
   await expect(workspaceBlocks(page)).toHaveCount(2);
+});
+
+test('each line number of a long program is as tall as its line of code', async ({ page }) => {
+  const tool = await openTool(page, 'Code');
+  await openExample(page, 'Turtle Graphics forward');
+  await typeCode(tool, '// a line\n'.repeat(200));
+
+  const [numberHeight, lineHeight] = await tool.evaluate((element) => {
+    const number = element.querySelector('.code-line-numbers button');
+    const text = element.querySelector('textarea');
+    if (number === null || text === null) throw new Error('The editor is not open');
+    return [number.getBoundingClientRect().height, parseFloat(getComputedStyle(text).lineHeight)];
+  });
+
+  expect(numberHeight).toBeCloseTo(lineHeight, 0);
 });

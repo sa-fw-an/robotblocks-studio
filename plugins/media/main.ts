@@ -20,6 +20,7 @@ import memory from './memory';
 import { upgrades } from './upgrades';
 
 export default definePlugin({
+  privacy: 'media.privacy',
   blocks: [
     imageBlock,
     showBlock,
@@ -29,7 +30,7 @@ export default definePlugin({
     playSoundFileBlock,
     stopSoundFileBlock,
   ],
-  palettes: [{ name: 'media', color: 'media', icon: 'image' }],
+  palettes: [{ name: 'media', color: 'media', icon: 'image', area: 'media' }],
   adjustIncoming,
   colors,
   memory,

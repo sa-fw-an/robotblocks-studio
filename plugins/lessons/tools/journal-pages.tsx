@@ -1,5 +1,7 @@
 import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
+import { lessonBox } from '../drafts';
+import type { DraftKeeper } from '../drafts';
 import { addMemory, changeMemories, changeNotePage, removeMemory, rewriteMemory } from '../journal';
 import type { Journal, LessonPage, Memory, NotePage } from '../journal';
 import { lessonKey, numbersUpTo } from '../lesson';
@@ -30,10 +32,12 @@ function memoryChanges(
   };
 }
 
-type LessonPageViewProps = { page: LessonPage; find: Find; changeJournal: ChangeJournal };
+type PageParts = { find: Find; changeJournal: ChangeJournal; drafts: DraftKeeper };
+type LessonPageViewProps = PageParts & { page: LessonPage };
 
 /** A finished lesson's page: what it taught, and the learner's memories of it. */
-export function LessonPageView({ page, find, changeJournal }: LessonPageViewProps): ReactNode {
+export function LessonPageView(props: LessonPageViewProps): ReactNode {
+  const { page, find, changeJournal, drafts } = props;
   const lesson = findLesson(page.lesson);
   if (lesson === undefined) return null;
   const changes = memoryChanges((change, words) => {
@@ -57,6 +61,8 @@ export function LessonPageView({ page, find, changeJournal }: LessonPageViewProp
         memories={page.memories}
         find={find}
         changes={changes}
+        box={lessonBox(page.lesson)}
+        drafts={drafts}
         words={{
           addLabel: find('journal.addMemory'),
           placeholder: find('journal.memoryPlaceholder'),
@@ -68,7 +74,7 @@ export function LessonPageView({ page, find, changeJournal }: LessonPageViewProp
   );
 }
 
-type NotePageViewProps = { page: NotePage; find: Find; changeJournal: ChangeJournal };
+type NotePageViewProps = PageParts & { page: NotePage };
 
 // The title is kept when the box loses focus, so every letter typed is not its own change.
 function NoteTitle({ page, find, changeJournal }: NotePageViewProps): ReactNode {
@@ -97,7 +103,7 @@ function NoteTitle({ page, find, changeJournal }: NotePageViewProps): ReactNode 
 
 /** One of the learner's own note pages: its title and thoughts. */
 export function NotePageView(props: NotePageViewProps): ReactNode {
-  const { page, find, changeJournal } = props;
+  const { page, find, changeJournal, drafts } = props;
   const changes = memoryChanges((change, words) => {
     const changeThoughts = (each: NotePage) => ({ ...each, thoughts: change(each.thoughts) });
     changeJournal((journal) => changeNotePage(journal, page.id, changeThoughts), words);
@@ -109,6 +115,8 @@ export function NotePageView(props: NotePageViewProps): ReactNode {
         memories={page.thoughts}
         find={find}
         changes={changes}
+        box={page.id}
+        drafts={drafts}
         words={{
           addLabel: find('journal.addThought'),
           placeholder: find('journal.morePlaceholder'),
@@ -120,13 +128,13 @@ export function NotePageView(props: NotePageViewProps): ReactNode {
   );
 }
 
-/** A new note page's words before it is saved. */
-export type NoteDraft = { title: string; thought: string };
+/** The boxes of a new note page: their drafts are its words until it is saved. */
+export const NEW_NOTE_BOXES = { title: 'newNoteTitle', thought: 'newNoteThought' };
 
-type NewNoteFormProps = { find: Find; draft: NoteDraft; change: (draft: NoteDraft) => void };
+type NewNoteFormProps = { find: Find; drafts: DraftKeeper };
 
 /** The fields of a new note page: a title and a first thought. Save note in the action bar keeps it. */
-export function NewNoteForm({ find, draft, change }: NewNoteFormProps): ReactNode {
+export function NewNoteForm({ find, drafts }: NewNoteFormProps): ReactNode {
   const titleId = useId();
   const thoughtId = useId();
   return (
@@ -135,10 +143,10 @@ export function NewNoteForm({ find, draft, change }: NewNoteFormProps): ReactNod
         {find('journal.titleLabel')}
         <input
           id={titleId}
-          value={draft.title}
+          value={drafts.read(NEW_NOTE_BOXES.title) ?? ''}
           placeholder={find('journal.titlePlaceholder')}
           onChange={(event) => {
-            change({ ...draft, title: event.target.value });
+            drafts.write(NEW_NOTE_BOXES.title, event.target.value);
           }}
         />
       </label>
@@ -147,10 +155,10 @@ export function NewNoteForm({ find, draft, change }: NewNoteFormProps): ReactNod
         <textarea
           id={thoughtId}
           rows={4}
-          value={draft.thought}
+          value={drafts.read(NEW_NOTE_BOXES.thought) ?? ''}
           placeholder={find('journal.thoughtPlaceholder')}
           onChange={(event) => {
-            change({ ...draft, thought: event.target.value });
+            drafts.write(NEW_NOTE_BOXES.thought, event.target.value);
           }}
         />
       </label>

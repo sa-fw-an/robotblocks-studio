@@ -1,1 +1,107 @@
-{}
+{
+  "title": "Şarkı zaman çizgisi",
+  "description": "Şarkını soldan sağa gör; bölümlerini taşı, tekrarla, kopyala ve adlandır.",
+  "toolLine": "Şarkın soldan sağa, bölüm bölüm",
+  "play": "Çal",
+  "stop": "Durdur",
+  "undo": "Geri Al",
+  "song": "Şarkı, soldan sağa",
+  "reading": "Şarkın okunuyor…",
+  "turtleNumber": "kaplumbağa {number}",
+  "emptyRow": "Burada henüz bir şey yok",
+  "otherBlocks": "Diğer bloklar",
+  "newPartName": "bölüm {number}",
+  "once": "bir kez",
+  "times": "{count} kez",
+  "oneBar": "{first}. ölçü",
+  "bars": "{first}. ile {last}. ölçüler",
+  "playsOn": "burada sonu gelmeden çalmaya devam eder",
+  "stopsHere": "bir hatayla durdu",
+  "songChanged": "Sen bırakmadan önce şarkı değişti, bu yüzden hiçbir şey taşınmadı.",
+  "chosen": "Seçilen kutu",
+  "add": {
+    "which": "Eklenecek bölüm",
+    "newPart": "Yeni bölüm",
+    "add": "Ekle"
+  },
+  "repeat": {
+    "label": "Kaç kez çalacağı",
+    "less": "Bir kez daha az çal",
+    "more": "Bir kez daha çok çal"
+  },
+  "actions": {
+    "playFrom": "Buradan çal",
+    "loop": "Döngü",
+    "copy": "Kopyala",
+    "rename": "Yeniden adlandır",
+    "makePart": "Bunu bölüm yap",
+    "show": "Bloklarını göster",
+    "remove": "Kaldır"
+  },
+  "rename": {
+    "title": "“{name}” bölümünü yeniden adlandır",
+    "name": "Yeni ad",
+    "confirm": "Yeniden adlandır",
+    "cancel": "İptal",
+    "empty": "Önce bir ad yaz.",
+    "taken": "Başka bir bölümün adı bu. Başka bir ad dene."
+  },
+  "zoom": {
+    "label": "Yakınlaştırma",
+    "in": "Yakınlaştır",
+    "out": "Uzaklaştır"
+  },
+  "noStart": {
+    "words": "Burada henüz şarkı yok. Bir şarkı, başlangıç bloğu ve ilk bölümle başlar.",
+    "button": "Şarkı başlat"
+  },
+  "noParts": {
+    "words": "Bu şarkıda henüz süre tutan bir şey yok. İlk bölümü ekle, sonra notalarını içine koy.",
+    "button": "İlk bölümü ekle"
+  },
+  "pile": {
+    "words": "Bu şarkı tek bir uzun blok yığını. Onu bölüm yap; böylece tekrarlayabilir, kopyalayabilir ve yanına başkalarını koyabilirsin."
+  },
+  "status": {
+    "choose": "Değiştirmek için bir kutu seç.",
+    "move": "Taşımak için kutuyu sürükle. Klavyede Shift'i basılı tut ve sol ya da sağ ok tuşuna bas.",
+    "failed": "Bir blok hatayla durdu, bu yüzden bazı kutular olması gerektiği kadar uzun olmayabilir.",
+    "drag": "Taşımak için kutuyu sürükle."
+  },
+  "done": {
+    "movedBefore": "“{name}” artık “{next}” bölümünden önce çalıyor.",
+    "movedToEnd": "“{name}” artık sonda çalıyor.",
+    "movedBeforePastSetting": "“{name}” artık “{next}” bölümünden önce çalıyor. Sesi değiştiren bir bloğun öbür yanına geçti, bu yüzden farklı duyulabilir.",
+    "movedToEndPastSetting": "“{name}” artık sonda çalıyor. Sesi değiştiren bir bloğun öbür yanına geçti, bu yüzden farklı duyulabilir.",
+    "isFirst": "“{name}” zaten ilk bölüm.",
+    "isLast": "“{name}” zaten son bölüm.",
+    "staysLast": "“{name}” bölümünden sonra hiçbir şey çalamaz, bu yüzden sonda kalır.",
+    "repeated": "“{name}” artık {count} kez çalıyor.",
+    "playsOnce": "“{name}” artık bir kez çalıyor.",
+    "copied": "“{name}” kopyalandı, kopyası hemen arkasında.",
+    "removed": "“{name}” artık şarkıda değil. Eylem bloğu hâlâ projede.",
+    "removedBlocks": "Bloklar artık şarkıda değil.",
+    "madePart": "Bu bloklar artık “{name}”.",
+    "added": "“{name}” şarkıda.",
+    "renamed": "“{name}” bölümünün adı artık “{newName}”."
+  },
+  "cannot": {
+    "playing": "Önce Durdur'a bas. Şu anda çalan bloklar bir bölüme taşınamaz.",
+    "returns": "Bu bloklarda bir döndür bloğu var; bir bölümün içinde başka bir şey yapardı.",
+    "stops": "Bu bloklarda bir durdur bloğu var; şarkıyı değil bölümü bitirirdi.",
+    "input": "Bu bloklar bir girdi kullanıyor; bir bölümün içinde değeri olmazdı.",
+    "pickup": "Bu bloklar ön vuruşu ayarlıyor; o, başlangıç bloğuyla kalmalı.",
+    "changesBlocks": "Bu projede başka blokları değiştiren bloklar var, bu yüzden bazılarını taşımak projenin yaptığını değiştirebilir.",
+    "unknownBlock": "Buradaki bir blok, kapalı bir eklentiye ait. Önce onu aç.",
+    "playFrom": "Buradan çalamaz: program buraya hiç gelmiyor ya da bu hiç süre tutmuyor."
+  },
+  "steps": {
+    "move": "Bir bölümü taşı",
+    "repeat": "Bir bölümü tekrarla",
+    "copy": "Bir bölümü kopyala",
+    "remove": "Bir bölümü kaldır",
+    "add": "Bölüm ekle",
+    "makePart": "Bölüm yap",
+    "rename": "Bir bölümü yeniden adlandır"
+  }
+}

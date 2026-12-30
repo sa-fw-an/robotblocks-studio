@@ -3,7 +3,8 @@
   "description": "Projenin hangi blokları kullandığını gösteren bir grafik ve çaldıkları ile çizdikleri hakkında sayılar.",
   "statistics": {
     "label": "istatistikler",
-    "help": "İstatistikler aracını açmak için tıkla: projenin kullandığı blokların grafiği ve çaldığı notalar, davullar ve kaplumbağa hareketleri hakkında sayılar."
+    "help": "İstatistikler aracını açmak için tıkla: projenin kullandığı blokların grafiği ve çaldığı notalar, davullar ve kaplumbağa hareketleri hakkında sayılar.",
+    "searchWords": "say, grafik, rapor"
   },
   "refresh": "Yenile",
   "counted": "İstatistikler güncellendi.",

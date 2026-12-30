@@ -6,25 +6,27 @@
   },
   "status": {
     "label": "実行じょうきょう",
-    "help": "クリックすると実行じょうきょうのツールを開きます。プログラムの実行中、それぞれのカメの値をリアルタイムの表で表示します。中に「結果を表示」のブロックを入れて、x や変数などの値を入れると、表の列をえらべます。"
+    "help": "クリックすると実行じょうきょうのツールを開きます。プログラムの実行中、それぞれのカメの値をリアルタイムの表で表示します。中に「結果を表示」のブロックを入れて、x や変数などの値を入れると、表の列をえらべます。",
+    "searchWords": "見る, 値, デバッグ, 変数"
   },
   "nothingRunning": "何も実行していません。実行をおすと、ここにそれぞれのカメの値が表示されます。",
   "caption": "プログラムの実行中のそれぞれのカメの値",
   "thread": "カメ",
+  "turtleNumber": "カメ {number}",
   "time": "時間（秒）",
   "yes": "はい",
   "no": "いいえ",
   "fields": {
     "music": {
       "tempo": "テンポ",
-      "meter": "拍子",
+      "current-meter": "拍子",
       "key": "調",
       "instrument": "楽器",
       "volume": "音量",
-      "wholeNotesPlayed": "鳴らした全音符",
-      "beat": "拍",
-      "bar": "小節",
-      "lastPitch": "最後の音の高さ"
+      "whole-notes-played": "鳴らした全音符",
+      "beat-count": "拍",
+      "bar-count": "小節",
+      "current-pitch": "最後の音の高さ"
     },
     "turtle": {
       "x": "x",
@@ -49,11 +51,14 @@
     "withOctaves": "{interval}、加えるオクターブ: {octaves}",
     "names": {
       "unison": "ユニゾン",
+      "augmented1": "増1度",
       "minor2": "短2度",
       "major2": "長2度",
       "augmented2": "増2度",
+      "diminished3": "減3度",
       "minor3": "短3度",
       "major3": "長3度",
+      "augmented3": "増3度",
       "diminished4": "減4度",
       "perfect4": "完全4度",
       "augmented4": "増4度",
@@ -61,11 +66,14 @@
       "diminished5": "減5度",
       "perfect5": "完全5度",
       "augmented5": "増5度",
+      "diminished6": "減6度",
       "minor6": "短6度",
       "major6": "長6度",
+      "augmented6": "増6度",
       "diminished7": "減7度",
       "minor7": "短7度",
       "major7": "長7度",
+      "diminished8": "減8度",
       "octave": "オクターブ"
     }
   },

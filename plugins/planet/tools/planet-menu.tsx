@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from 'react';
+import type { CSSProperties, FocusEvent, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { Icon, useFocusReturn } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { findTracked, isWaiting } from '../planet-memory';
@@ -11,7 +11,7 @@ import type { Planet } from './use-planet';
 const GAP_PX = 6;
 const EDGE_PX = 12;
 
-type Item = { words: string; icon: IconName; act: () => void };
+type Item = { words: string; icon: IconName; act: () => void; isDisabled?: boolean };
 
 // Under the project's title, whose menu opened it, its start edge lined up with the title's.
 function useSpot(): CSSProperties {
@@ -22,7 +22,10 @@ function useSpot(): CSSProperties {
     const box = title.getBoundingClientRect();
     const isRightToLeft = getComputedStyle(document.documentElement).direction === 'rtl';
     const start = isRightToLeft ? window.innerWidth - box.right : box.left;
-    setSpot({ top: box.bottom + GAP_PX, insetInlineStart: Math.max(EDGE_PX, start) });
+    const top = box.bottom + GAP_PX;
+    // On a phone held sideways the menu is taller than what is left, so it scrolls.
+    const maxHeight = `calc(100dvh - ${top + EDGE_PX}px)`;
+    setSpot({ top, maxHeight, insetInlineStart: Math.max(EDGE_PX, start) });
   }, []);
   return spot;
 }
@@ -37,7 +40,9 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>, close: () => void): voi
   if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
   event.preventDefault();
   const step = event.key === 'ArrowDown' ? 1 : -1;
-  const items = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]');
+  const items = event.currentTarget.querySelectorAll<HTMLButtonElement>(
+    '[role="menuitem"]:not(:disabled)',
+  );
   const now = [...items].findIndex((item) => item === document.activeElement);
   // `at` counts from the end for a number below 0, so Up from the first item reaches the last.
   [...items].at((now + step) % items.length)?.focus();
@@ -54,6 +59,11 @@ function useCloseOnPressOutside(menu: RefObject<HTMLDivElement | null>, close: (
       document.removeEventListener('pointerdown', press);
     };
   }, [menu, close]);
+}
+
+// The focus moves out of the menu, not between its items.
+function isLeaving({ relatedTarget, currentTarget }: FocusEvent): boolean {
+  return relatedTarget !== null && !currentTarget.contains(relatedTarget);
 }
 
 type Ask = (dialog: Dialog) => void;
@@ -84,7 +94,7 @@ function projectItems(planet: Planet, ask: Ask): Item[] {
     const track = () => {
       ask({ kind: 'track' });
     };
-    return [{ words: find('track'), icon: 'bookmark', act: track }];
+    return [{ words: find('track'), icon: 'bookmark', act: track, isDisabled: planet.isBusy }];
   }
   const saveMoment = () => {
     ask({ kind: 'moment', target: tracked, then: null });
@@ -93,7 +103,7 @@ function projectItems(planet: Planet, ask: Ask): Item[] {
     planet.state.showTimeTravel(tracked.repoName);
   };
   return [
-    { words: find('saveMoment'), icon: 'save', act: saveMoment },
+    { words: find('saveMoment'), icon: 'save', act: saveMoment, isDisabled: planet.isBusy },
     { words: find('timeTravel'), icon: 'undo', act: travel },
   ];
 }
@@ -101,6 +111,14 @@ function projectItems(planet: Planet, ask: Ask): Item[] {
 // What the menu says about the open project: tracked or not, waiting to go online, and what it was remixed from.
 function ProjectLine({ planet, id }: { planet: Planet; id: string }): ReactNode {
   const find = (key: string) => planet.api.text.find(`menu.${key}`);
+  if (planet.isBusy) {
+    return (
+      <div className="planet-menu-head" id={id} role="status">
+        <span className="planet-dot" aria-hidden="true" />
+        <strong>{planet.api.text.find('done.working')}</strong>
+      </div>
+    );
+  }
   const tracked = findTracked(planet.memory, planet.api.program.read().id);
   if (tracked === undefined) {
     return (
@@ -136,6 +154,7 @@ function MenuItems({ items, close }: { items: Item[]; close: () => void }): Reac
       key={item.words}
       type="button"
       role="menuitem"
+      disabled={item.isDisabled}
       onClick={() => {
         close();
         item.act();
@@ -147,7 +166,7 @@ function MenuItems({ items, close }: { items: Item[]; close: () => void }): Reac
   ));
 }
 
-/** The Planet menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My projects, My playlists and How it works. */
+/** The Planet menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My Projects, My playlists and How it works. */
 export function PlanetMenu({
   planet,
   ask,
@@ -164,7 +183,7 @@ export function PlanetMenu({
   useFocusReturn();
   useCloseOnPressOutside(menu, close);
   useEffect(() => {
-    menu.current?.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
+    menu.current?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')?.focus();
   }, []);
   const project = projectItems(planet, ask);
   const page = pageItems(planet, ask);
@@ -178,6 +197,9 @@ export function PlanetMenu({
       style={spot}
       onKeyDown={(event) => {
         moveFocus(event, close);
+      }}
+      onBlur={(event) => {
+        if (isLeaving(event)) close();
       }}
     >
       <ProjectLine planet={planet} id={headId} />

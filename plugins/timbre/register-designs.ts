@@ -1,6 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { SoundService } from '../sound/services';
-import { NO_PLUGGED_VALUES, workOutPlugged } from './plugged-values';
+import { NO_PLUGGED_VALUES, readDefinitions, workOutPlugged } from './plugged-values';
 import { readDesigns } from './read-designs';
 
 // What each instrument was last added to the sound service as, so an unchanged one isn't added again.
@@ -18,7 +18,7 @@ export function forgetAddedDesigns(): void {
 /** Adds each timbre block's instrument to the sound service, and gives back every instrument's name. */
 export function registerDesigns(api: PluginApi): string[] {
   const sound = api.services.get<SoundService>('sound');
-  const designs = readDesigns(api.program.read(), pluggedValues);
+  const designs = readDesigns(api.program.read(), pluggedValues, readDefinitions(api));
   for (const { instrument, design } of designs) {
     const designText = JSON.stringify(design);
     if (added.get(instrument) === designText) continue;

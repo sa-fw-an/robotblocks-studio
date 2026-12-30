@@ -6,7 +6,8 @@
   },
   "pitch-staircase": {
     "label": "scala di altezze",
-    "help": "Clicca per aprire la Scala delle altezze. Ogni blocco altezza o hertz che ha dentro è un gradino; clicca un gradino per aggiungerne uno a un rapporto di distanza."
+    "help": "Clicca per aprire la Scala delle altezze. Ogni blocco altezza o hertz che ha dentro è un gradino; clicca un gradino per aggiungerne uno a un rapporto di distanza.",
+    "searchWords": "rapporto, hertz, gradini"
   },
   "playChord": "Suona l'accordo",
   "playScale": "Suona su e giù",
@@ -30,6 +31,6 @@
   "toolDescription": "Costruisci una scala passo dopo passo",
   "more": "Altre azioni",
   "stop": "Ferma",
-  "status": "Gradini: {count}. Clicca un gradino per aggiungerne uno {ratio} più in alto.",
-  "made": "Azione della scala di altezze creata. Annulla la toglie."
+  "status": "Gradini: {count}. Clicca un gradino per aggiungerne uno a {ratio} volte la sua frequenza.",
+  "made": "Azione della scala di altezze creata. Annulla nella barra in alto la toglie."
 }

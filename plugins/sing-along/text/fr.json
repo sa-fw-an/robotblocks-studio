@@ -26,6 +26,7 @@
     "orExample": "Ou ajoute une chanson d'exemple pour voir comment elle est faite."
   },
   "status": {
+    "empty": "Pas encore de paroles à chanter.",
     "reading": "Lecture des paroles…",
     "ready": "Prêt à chanter.",
     "singing": "On chante.",
@@ -34,6 +35,9 @@
     "someVoices": "Beaucoup de voix chantent ici, alors seules les paroles des trois prochaines s'affichent. Choisis une voix pour ne voir que ses paroles.",
     "cut": "Cette chanson dure très longtemps. La suite des paroles s'affiche quand on la chante.",
     "noPlay": "Rien ne démarre avec Jouer. Mets d'abord les notes dans un bloc « commencer »."
+  },
+  "example": {
+    "words": "Chan- tons tous, chan- tons tous, frap- pe dans tes mains, un, deux. Jour nou- veau, ciel tout bleu, la chan- son est pour nous deux."
   },
   "steps": {
     "example": "Ajouter une chanson d'exemple"

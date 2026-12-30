@@ -16,6 +16,12 @@
   font-size: var(--rbs-text-sm);
 }
 
+.pitch-staircase-numbers {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .rbs-tool-body .pitch-staircase-ratio input {
   width: 4.5rem;
   text-align: center;

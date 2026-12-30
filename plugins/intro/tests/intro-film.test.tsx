@@ -52,7 +52,7 @@ async function showFilm(isStill = false) {
   const shown = render(
     <div onClick={calls.pressedOutside}>
       <IntroFilm
-        api={{ ...makeApiStandIns(), text: { find: (key) => key, pluginTitle: (name) => name } }}
+        api={{ ...makeApiStandIns(), text: { ...makeApiStandIns().text, find: (key) => key } }}
         isStill={isStill}
         skipButton={<button type="button">{SKIP}</button>}
         end={calls.end}
@@ -101,7 +101,7 @@ test('work on the film goes on while the view shows, and ends once the view goes
   await expect(letPageAnswer?.()).resolves.toBeUndefined();
   unmount();
 
-  await expect(letPageAnswer?.()).rejects.toThrow();
+  await expect(letPageAnswer?.()).rejects.toThrow('The intro was left');
 });
 
 test('a film still not ready after 15 seconds, as on a very slow computer, gives way to the still title', async () => {

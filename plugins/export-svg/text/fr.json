@@ -8,10 +8,12 @@
     "slots": {
       "file": "fichier"
     },
-    "help": "Enregistre le dessin de la scène tel qu'il est maintenant en fichier SVG."
+    "help": "Enregistre le dessin de la scène tel qu'il est maintenant en fichier SVG.",
+    "searchWords": "exporter, image, télécharger"
   },
   "no-background": {
     "label": "sans fond",
-    "help": "Retire le fond des fichiers SVG que cette exécution enregistre, pour que le dessin soit sur un fond transparent."
+    "help": "Retire le fond des fichiers SVG que cette exécution enregistre, pour que le dessin soit sur un fond transparent.",
+    "searchWords": "transparent, image"
   }
 }

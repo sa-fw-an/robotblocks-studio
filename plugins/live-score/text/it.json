@@ -3,7 +3,8 @@
   "description": "Guarda il programma come spartito mentre suona: le sue note, i tamburi e le mosse della tartaruga su un'unica linea del tempo.",
   "live-score": {
     "label": "spartito dal vivo",
-    "help": "Clicca per aprire lo Spartito dal vivo: le note, i tamburi e le mosse della tartaruga del programma disegnati come spartito mentre suona."
+    "help": "Clicca per aprire lo Spartito dal vivo: le note, i tamburi e le mosse della tartaruga del programma disegnati come spartito mentre suona.",
+    "searchWords": "spartito, notazione, pentagramma"
   },
   "empty": "Premi Suona per vedere qui lo spartito.",
   "turtleNumber": "tartaruga {number}",

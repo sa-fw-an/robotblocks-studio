@@ -174,7 +174,7 @@ test('a new password ends every other session, and needs the old one', async () 
   expect(await whoIs(address, other.text('token'))).toBe(401);
 });
 
-test('deleting my account with my password ends it, and nobody else`s', async () => {
+test('deleting my account with my password ends it, and nobody else’s', async () => {
   const { address, token } = await startWith('mira');
   const other = await post(address, '/signUp', { username: 'nils', password: PASSWORD });
 
@@ -234,11 +234,11 @@ test('one caller makes only so many accounts in an hour', async () => {
   const address = await startPlanet({ TRUST_PROXY: 'yes' });
   const statuses = [];
   // Refused for its name each time, so no password is hashed; it still counts.
-  for (let count = 0; count < 41; count += 1) {
+  for (let count = 0; count < 121; count += 1) {
     statuses.push((await post(address, '/signUp', { username: '!', password: PASSWORD })).status);
   }
 
-  expect(statuses.slice(0, 40).every((status) => status === 400)).toBe(true);
+  expect(statuses.slice(0, 120).every((status) => status === 400)).toBe(true);
   expect(statuses.at(-1)).toBe(429);
 });
 

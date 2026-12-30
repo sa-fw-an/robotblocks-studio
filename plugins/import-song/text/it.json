@@ -3,12 +3,14 @@
   "description": "Trasforma un file musicale, come un file MIDI, ABC o MusicXML, in blocchi che suonano la stessa musica.",
   "import-music": {
     "label": "importa musica",
-    "help": "Clicca per aprire Importa musica. Scegli un file musicale: ognuna delle sue parti diventa una pila Inizio, e suonano tutte insieme."
+    "help": "Clicca per aprire Importa musica. Scegli un file musicale: ognuna delle sue parti diventa una pila Inizio, e suonano tutte insieme.",
+    "searchWords": "aprire, midi, spartito, file"
   },
   "chooseFile": "Scegli un file musicale",
   "addParts": "Aggiungi al progetto",
   "noFile": "Scegli un file musicale ({types}). Ogni parte della canzone diventa la sua pila Inizio, e suonano tutte insieme.",
   "fileRead": "Il file è stato letto. Scegli le parti da aggiungere.",
+  "fileReadMoved": "Il file è stato letto. Alcune note iniziano tra due linee della griglia, quindi si sono spostate un po' e possono suonare irregolari. Scegli le parti da aggiungere.",
   "added": "Le parti sono aggiunte come pile Inizio. Un Annulla le toglie tutte.",
   "unknownType": "Importa musica non sa leggere quel tipo di file.",
   "notReadable": "Non è stato possibile leggere quel file.",

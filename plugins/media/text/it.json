@@ -1,6 +1,7 @@
 {
   "title": "Media",
   "description": "Immagini, testo e suoni: mostrali sul palco, vesti una tartaruga con un'immagine e leggi le parole ad alta voce.",
+  "privacy": "Il blocco parla dà le sue parole alla voce del tuo browser. È il browser a decidere come viene creata la voce, su questo dispositivo oppure online.",
   "palettes": {
     "media": "Media"
   },
@@ -19,7 +20,8 @@
     "slots": {
       "file": "file"
     },
-    "help": "Un'immagine aggiunta al progetto, per i blocchi mostra e avatar. Se non scegli nessun file, non c'è nessuna immagine."
+    "help": "Un'immagine aggiunta al progetto, per i blocchi mostra e avatar. Se non scegli nessun file, non c'è nessuna immagine.",
+    "searchWords": "foto, figura, telecamera"
   },
   "show": {
     "label": "mostra",
@@ -27,7 +29,8 @@
       "size": "dimensione",
       "what": "cosa"
     },
-    "help": "Mostra un'immagine o un testo dove si trova la tartaruga. Un'immagine è larga dimensione passi; un testo è alto dimensione passi."
+    "help": "Mostra un'immagine o un testo dove si trova la tartaruga. Un'immagine è larga dimensione passi; un testo è alto dimensione passi.",
+    "searchWords": "immagine, testo, foto, mostrare"
   },
   "costume": {
     "label": "avatar",
@@ -35,28 +38,33 @@
       "size": "dimensione",
       "picture": "immagine"
     },
-    "help": "Veste la tartaruga con un'immagine, larga dimensione passi. Senza immagine, la tartaruga tiene il suo aspetto."
+    "help": "Veste la tartaruga con un'immagine, larga dimensione passi. Senza immagine, la tartaruga tiene il suo aspetto.",
+    "searchWords": "costume, immagine, sprite, tartaruga"
   },
   "clear-media": {
     "label": "cancella media",
-    "help": "Toglie le immagini che questa tartaruga ha mostrato. Il testo mostrato resta fino a pulisci."
+    "help": "Toglie le immagini che questa tartaruga ha mostrato. Il testo mostrato resta fino a pulisci.",
+    "searchWords": "pulire, togliere, nascondere"
   },
   "speak": {
     "label": "parla",
     "slots": {
       "text": "testo"
     },
-    "help": "Legge il testo ad alta voce con la voce del browser."
+    "help": "Legge il testo ad alta voce con la voce del browser.",
+    "searchWords": "dire, parlare, voce, leggere ad alta voce"
   },
   "play-sound-file": {
     "label": "suona file audio",
     "slots": {
       "file": "file"
     },
-    "help": "Suona un suono aggiunto al progetto, a tempo con la musica."
+    "help": "Suona un suono aggiunto al progetto, a tempo con la musica.",
+    "searchWords": "audio, canzone, mp3, registrazione"
   },
   "stop-sound-file": {
     "label": "ferma file audio",
-    "help": "Ferma ogni file audio che sta suonando adesso, qualunque tartaruga l'abbia fatto partire."
+    "help": "Ferma ogni file audio che sta suonando adesso, qualunque tartaruga l'abbia fatto partire.",
+    "searchWords": "audio, silenzio, muto"
   }
 }

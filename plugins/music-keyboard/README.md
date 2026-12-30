@@ -49,7 +49,7 @@ keys from C4 to C5.
   sound stops when the tool closes. Keys pressed within 100 ms of each other are one chord.
 - The tempo box starts at the tempo of the first `music.set-tempo` in the mouth, else the project's (from music's `music.tempo` service). Lengths are
   read at the tempo in the box and rounded to the nearest sixteenth note, at least one; a gap of a
-  sixteenth or more becomes a rest.
+  sixteenth or more becomes a rest, a whole note at most.
 - The recorded notes show as a table in a line: each note's keys (or "rest"), a list
   to pick its length from 1/16 to 1/1, **Split** (two equal halves; only when each half is a whole
   number of sixteenths) and **Delete**. An edit keeps the notes as shown, so notes played after it
@@ -90,8 +90,8 @@ keys from C4 to C5.
 
 - `tools`: the Tool blocks palette and the `tools` service, to read the setup and write blocks.
 - `music`: the blocks it writes, `music.pitches` to read the setup, and `music.key` to spell and name pitches.
-- `sound`: plays the keys, and names the instruments (`sound.names`). Drum keys appear only when the mouth holds `drums.play-drum`, so
-  drums stay an optional need.
+- `sound`: plays the keys, and names the instruments (`sound.names`).
+- `drums` (optional): the drum keys and `drums.play-drum` blocks. With it off, drum keys are left out.
 
 ## Services it gives
 

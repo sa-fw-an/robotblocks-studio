@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "ritm yaradıcısı",
-    "help": "Ritm yaradıcısını açmaq üçün ona kliklə. İçindəki hər təbili təyin et və ya musiqi alətini təyin et bloku içindəki ritm blokları uzunluğunda bir xətkeş yaradır."
+    "help": "Ritm yaradıcısını açmaq üçün ona kliklə. İçindəki hər təbili təyin et və ya musiqi alətini təyin et bloku içindəki ritm blokları uzunluğunda bir xətkeş yaradır.",
+    "searchWords": "zərb, baraban maşını, naxış, təbil"
   },
   "tool": {
     "rulers": "Xətkeşlər",
@@ -29,8 +30,8 @@
     "tapNow": "Lövhəyə və ya Boşluq düyməsinə vur. Uzatmaq üçün son vuruşu saxla. Enter ritmi saxlayır, Escape atır.",
     "rhythmName": "ritm",
     "drumAction": "{drum} əməliyyatı",
-    "madeRhythms": "Ritm əməliyyatı yaradıldı. Geri al onu geri qaytarır.",
-    "madeDrumMachine": "Təbil maşını əməliyyatları yaradıldı. Geri al onları geri qaytarır.",
+    "madeRhythms": "Ritm əməliyyatı yaradıldı. Yuxarı paneldəki Geri al onu geri götürür.",
+    "madeDrumMachine": "Təbil maşını əməliyyatları yaradıldı. Yuxarı paneldəki Geri al onları geri götürür.",
     "circleView": "Dairə görünüşü",
     "circle": "Halqa şəklində xətkeşlər, yuxarıdan saat əqrəbi istiqamətində çalınır",
     "ringOrder": "Ortadan kənara doğru halqalar:",
@@ -39,7 +40,7 @@
     "rowsView": "Sətirlər",
     "splitHint": "Parçanı {parts} hissəyə kəsmək üçün ona kliklə, daha çox hissə üçün üstündən dart.",
     "joinHint": "Parçanı növbəti ilə birləşdirmək üçün ona kliklə və ya parçaların üstündən dart.",
-    "restHint": "Parçanı pauza etmək və ya yenidən səsləndirmək üçün ona kliklə.",
+    "restHint": "Parçanı pauza etmək üçün ona kliklə. Yenidən səsləndirmək üçün pauzaya kliklə.",
     "tapHint": "Bir xətkeş seç və başla. Dörd çıqqıltıdan sonra ritmini çıqqıltı ilə bir vaxtda vur.",
     "countIn": "Sayılır…",
     "playing": "Çalınır. Bitirmək üçün Dayandır düyməsini bas.",

@@ -47,7 +47,7 @@ export default definePlugin({
     heightBlock,
   ],
   messages: ['cleared', 'drew'],
-  palettes: [{ name: 'stage', color: 'stage', icon: 'stage' }],
+  palettes: [{ name: 'stage', color: 'stage', icon: 'stage', area: 'media' }],
   colors,
   slotTypes: [
     {

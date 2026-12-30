@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { endDrag } from '../src/editor/drag-control';
 import { makeToyProject } from './editor-test-base';
-import { findBlock, mountEditor } from './editor-mount';
+import { addStageWindow, findBlock, mountEditor } from './editor-mount';
 import type { MountedEditor } from './editor-mount';
 
 afterEach(cleanup);
@@ -44,7 +44,7 @@ function pointUnder(mounted: MountedEditor, id: string): Point {
   throw new Error(`No block ${id}`);
 }
 
-test('One drag = one undo step.', async () => {
+test('one drag is one undo step', async () => {
   const mounted = await mountEditor(makeProject());
   const before = mounted.source.read();
 
@@ -78,6 +78,24 @@ test('a block dropped near a spot snaps there', async () => {
 
   expect(mounted.source.read().blocks.a2?.next).toBe('b1');
 });
+
+test.each(['the stage', 'a floating tool window'])(
+  'a block dropped on %s stays where it was, and never snaps to a block behind it',
+  async (name) => {
+    const cover = addStageWindow({ x: 0, y: 0, width: 300, height: 500 });
+    if (name !== 'the stage') {
+      cover.id = '';
+      cover.className = 'rbs-tool-window';
+    }
+    const mounted = await mountEditor(makeProject());
+    const spot = pointUnder(mounted, 'a2');
+
+    drag(findBlock('repeat 4'), { x: 5, y: 5 }, { x: spot.x + 10, y: spot.y + 8 });
+    cover.remove();
+
+    expect(mounted.source.canUndo()).toBe(false);
+  },
+);
 
 test('dragging a block from the middle of a stack takes the blocks below it', async () => {
   const mounted = await mountEditor(makeProject());

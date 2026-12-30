@@ -17,12 +17,12 @@ async function clickRingTop(ring: Locator): Promise<void> {
   await ring.click({ position: { x: box.width / 2, y: 4 } });
 }
 
-// Where the middle of an arc is, as a share of the circle's width from its left edge.
-async function shareFromLeft(arc: Locator, circle: Locator): Promise<number> {
-  const arcBox = await arc.boundingBox();
-  const circleBox = await circle.boundingBox();
-  if (arcBox === null || circleBox === null) throw new Error('The circle is not on the page');
-  return (arcBox.x + arcBox.width / 2 - circleBox.x) / circleBox.width;
+// Where the middle of a piece is, as a share of its picture's width from the left edge.
+async function shareFromLeft(piece: Locator, picture: Locator): Promise<number> {
+  const box = await piece.boundingBox();
+  const pictureBox = await picture.boundingBox();
+  if (box === null || pictureBox === null) throw new Error('The picture is not on the page');
+  return (box.x + box.width / 2 - pictureBox.x) / pictureBox.width;
 }
 
 test('split a ruler in Rhythm maker, play it, save it as a drum machine, and undo it in one step', async ({
@@ -64,9 +64,7 @@ test('in Circle view a click or the keyboard splits a ruler on its ring, and Row
   ]);
 });
 
-test('right to left, the circle goes round the other way: the first half of a ruler is on the left', async ({
-  page,
-}) => {
+test('in Arabic too, a ruler runs left to right and its ring goes clockwise', async ({ page }) => {
   await openPhraseAndRhythm(page);
   await chooseLanguage(page, 'ar');
   const rhythm = await openFromBlock(page, 'r1', 'صانع الإيقاع');
@@ -77,7 +75,10 @@ test('right to left, the circle goes round the other way: the first half of a ru
 
   await expect(arcs).toHaveCount(2);
   const circle = rhythm.locator('.rhythm-maker-circle svg');
-  expect(await shareFromLeft(arcs.first(), circle)).toBeLessThan(0.5);
+  expect(await shareFromLeft(arcs.first(), circle)).toBeGreaterThan(0.5);
+  await rhythm.getByRole('button', { name: 'صفوف' }).click();
+  const ruler = rhythm.locator('.rhythm-maker-pieces').first();
+  expect(await shareFromLeft(ruler.locator('button').first(), ruler)).toBeLessThan(0.5);
 });
 
 for (const theme of ['Light', 'Dark']) {

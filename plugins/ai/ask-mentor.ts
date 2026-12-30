@@ -1,4 +1,5 @@
 import type { PlainObject, PluginApi } from '@rbs/plugin-api';
+import type { CodeService } from '../code/services';
 import { askAi, badAnswer } from './ask-ai';
 import { newestMessages } from './chat-history';
 import type { ChatCap, ChatReply } from './chat-history';
@@ -30,7 +31,7 @@ export type TalkSetting = { mentor: Mentor; previousNextStep: string };
 /** The mentor's reply: a message, why there is none, or the end of the talk with the learner's next step. */
 type MentorReply = ChatReply<ReflectMessage> | { end: { nextStep: string } };
 
-// The server reads the whole talk, up to 24 messages, since it counts the turns.
+// The server reads the whole talk, up to 24 messages, since it counts the turns, and up to 20000 characters.
 const CHAT_CAP: ChatCap = { mostMessages: 24, mostCharacters: 20_000 };
 
 // The talk to sum up ends with an answer: the mentor's last question, not answered yet, is left out.
@@ -50,6 +51,7 @@ function talkBody(api: PluginApi, messages: readonly ReflectMessage[], setting: 
   return {
     outline: programOutline(project),
     project,
+    plugins: api.services.get<CodeService>('code').listPlugins(),
     title: project.title,
     mentor: setting.mentor,
     previousNextStep: setting.previousNextStep,

@@ -2,5 +2,6 @@
   "title": "MIDI ixracı",
   "description": "Proqramının çaldığı notaları başqa musiqi proqramları üçün MIDI faylı kimi saxlayır.",
   "label": "MIDI faylı",
-  "nothingToSave": "Bu layihə hələ səs çalmır, ona görə saxlanacaq heç nə yoxdur. Nota və ya təbil əlavə et, sonra yenidən ixrac et."
+  "nothingToSave": "Bu layihə hələ səs çalmır, ona görə saxlanacaq heç nə yoxdur. Nota və ya təbil əlavə et, sonra yenidən ixrac et.",
+  "tooHigh": "MIDI-də ən yüksək nota G 9-dur, ona görə daha yüksək notalar faylda yoxdur. Buraxılan notalar: {count}."
 }

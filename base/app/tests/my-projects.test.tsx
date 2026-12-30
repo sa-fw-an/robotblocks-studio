@@ -6,6 +6,8 @@ import type { FileOpener } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
+import { makeNotificationStore } from '../src/notifications/notification-store';
+import { ProjectRow } from '../src/storage/project-row';
 import { MyProjects } from '../src/storage/index';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
@@ -25,6 +27,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
   const reports: OpenProblem[][] = [];
   const announcer = makeAnnouncer();
   const changedSettings: string[] = [];
+  const notifications = makeNotificationStore(announcer);
   render(
     <MyProjects
       storage={started.storage}
@@ -34,6 +37,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
       mergeSpot={() => ({ x: 900, y: 40 })}
       registry={{ fileOpeners: new Map([['sea', openers]]) }}
       openReport={{ showPluginLines: () => undefined }}
+      notifications={notifications}
       userSettings={{
         change: (name) => {
           changedSettings.push(name);
@@ -43,7 +47,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
     />,
   );
   await screen.findByText('Untitled project');
-  return { ...started, reports, announcer, changedSettings };
+  return { ...started, reports, announcer, changedSettings, notifications };
 }
 
 test('My Projects lists the stored projects, with Untitled project for an empty title, as the title bar says', async () => {
@@ -54,10 +58,16 @@ test('My Projects lists the stored projects, with Untitled project for an empty 
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
 });
 
+test("a long title is cut at its own language's end, whatever the page's language", async () => {
+  await showMyProjects();
+
+  expect(screen.getByText('Untitled project').dir).toBe('auto');
+});
+
 test('each action button is named with the project it acts on', async () => {
   await showMyProjects();
 
-  expect(screen.getByRole('button', { name: 'Open Untitled project' })).toBeDefined();
+  expect(screen.getByRole('button', { name: 'Rename Untitled project' })).toBeDefined();
   expect(screen.getByRole('button', { name: 'Rename Untitled project' })).toBeDefined();
   expect(screen.getByRole('button', { name: 'Delete Untitled project' })).toBeDefined();
 });
@@ -105,6 +115,10 @@ test('a project is renamed by typing a name and pressing Enter', async () => {
 
   expect(await screen.findByText('Counting')).toBeDefined();
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Rename Counting' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Rename Counting' }));
+  const again = screen.getByLabelText<HTMLInputElement>('Project name');
+  expect([again.selectionStart, again.selectionEnd]).toEqual([0, 'Counting'.length]);
 });
 
 test('Escape stops renaming without changing the name, and goes no further', async () => {
@@ -169,12 +183,16 @@ test('opening a project passes on what the open check found', async () => {
   const { reports, database, program } = await showOneWithBlocks();
   const { id } = program.read();
   const stored = program.save().replaceAll('sea.swim', 'paint.stamp');
+  // Only a project that isn't open has an Open button.
+  expect(screen.queryByRole('button', { name: 'Open Untitled project' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'New project' }));
+  const open = await screen.findByRole('button', { name: 'Open Untitled project' });
   await database.write([{ store: 'projects', key: id, value: stored }]);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Open Untitled project' }));
+  fireEvent.click(open);
 
   await waitFor(() => {
-    expect(reports).toEqual([[{ kind: 'missingPlugin', block: 'b1', plugin: 'paint' }]]);
+    expect(reports.at(-1)).toEqual([{ kind: 'missingPlugin', block: 'b1', plugin: 'paint' }]);
   });
 });
 
@@ -333,4 +351,37 @@ test('with no deleted projects there is no Recently deleted', async () => {
   await showMyProjects();
 
   expect(screen.queryByText('Recently deleted')).toBeNull();
+});
+
+test('Import backup says how many projects came in', async () => {
+  const { storage, notifications } = await showMyProjects();
+  await act(() => storage.renameProject(storage.currentProject().id, 'Waves'));
+  const bytes = await storage.exportAll();
+  await act(() => storage.newProject());
+  const waves = (await storage.listProjects()).find((project) => project.title === 'Waves');
+  await act(() => storage.deleteProject(waves?.id ?? ''));
+
+  const file = new File([new Uint8Array(bytes)], 'backup.zip');
+  fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [file] } });
+
+  await waitFor(() => {
+    expect(notifications.read().map(({ words }) => words)).toEqual([
+      'Backup imported. Projects: 1.',
+    ]);
+  });
+});
+
+test.each([
+  { modified: '2026-10-22T05:30:00', words: ['22.10.2026, 05:30'] },
+  { modified: 'yesterday', words: [] },
+])("a row says $modified in the app's language, or nothing", ({ modified, words }) => {
+  document.documentElement.lang = 'de';
+  const project = { id: 'p1', title: 'Waves', modified, size: 0, plugins: [] };
+  const nothing = () => undefined;
+  const actions = { onOpen: nothing, onMerge: nothing, onRename: nothing, onDelete: nothing };
+  render(<ProjectRow {...actions} project={project} findText={findText} openWords={undefined} />);
+  document.documentElement.lang = '';
+
+  const dates = [...document.querySelectorAll('time')];
+  expect(dates.map((date) => date.textContent)).toEqual(words);
 });

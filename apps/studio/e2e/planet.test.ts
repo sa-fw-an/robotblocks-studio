@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { notification } from './notification-page';
 import { replaceIfAsked } from './open-project-page';
 import {
+  RAIN_SONG,
   explorePlanet,
   fakePlanet,
   openPlanetMenu,
@@ -70,7 +71,7 @@ test('Remix makes a copy that is mine and credits the original in Time travel', 
     .getByRole('button', { name: 'Remix', exact: true })
     .click();
   await signInWhenAsked(page);
-  await planet.getByRole('button', { name: 'My projects' }).click();
+  await planet.getByRole('button', { name: 'My Projects' }).click();
 
   await expect(planet.getByText('Remixed from “Rain song”')).toBeVisible();
 });
@@ -94,4 +95,23 @@ test("someone else's project opened in place of a tracked one is not tracked, so
 
   const menu = await openPlanetMenu(page);
   await expect(menu.getByText('Not tracked yet')).toBeVisible();
+});
+
+test('why a project did not open is in view far down the list', async ({ page }) => {
+  const songs = Array.from({ length: 24 }, (_song, index) => ({
+    ...RAIN_SONG,
+    repoName: `song-${String(index)}`,
+    projectName: `Song ${String(index)}`,
+  }));
+  const meta = { page: 1, limit: 24, total: 24, totalPages: 1 };
+  await fakePlanet(page, { '/allRepos': { data: songs, meta } });
+  await openWithPlanet(page);
+  const planet = await explorePlanet(page);
+
+  await planet.getByRole('button', { name: /Song 23/ }).click();
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
+
+  const words = planet.getByRole('status').first();
+  await expect(words).toHaveText('That project is not on Planet any more.');
+  await expect(words).toBeInViewport();
 });

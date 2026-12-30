@@ -11,20 +11,21 @@
   "nothingRunning": "Janiw kunas sarnaqkiti. Waqachiy ch'iqt'am sapa tortugan chaninakap akan uñjañataki.",
   "caption": "Programa sarnaqkasin sapa tortugan chaninakapa",
   "thread": "Tortuga",
+  "turtleNumber": "tortuga {number}",
   "time": "Pacha (s)",
   "yes": "jisa",
   "no": "janiwa",
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Compás kasta",
+      "current-meter": "Compás kasta",
       "key": "Tonalidad",
       "instrument": "Instrumento",
       "volume": "Volumen",
-      "wholeNotesPlayed": "Waqayat phuqhat kunkanaka",
-      "beat": "P'ullpuqiy",
-      "bar": "Compás",
-      "lastPitch": "Qhipa tono"
+      "whole-notes-played": "Waqayat phuqhat kunkanaka",
+      "beat-count": "P'ullpuqiy",
+      "bar-count": "Compás",
+      "current-pitch": "Qhipa tono"
     },
     "turtle": {
       "x": "x",

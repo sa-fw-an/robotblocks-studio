@@ -1,21 +1,23 @@
 import './my-projects.css';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import type { Position } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import { listFileOpeners } from '@rbs/kernel';
 import type { Registry } from '@rbs/kernel';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import type { NotificationStore } from '../notifications/notification-store';
 import { downloadFile, Icon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { EmptyState } from '../window/EmptyState';
+import { ListSearch } from '../window/ListSearch';
 import type { OpenReport } from '../window/open-report';
 import { FileButton } from '../window/FileButton';
 import type { UserSettings } from '../window/user-settings';
+import { hasSearch } from '../window/word-order';
 import { checkBackup } from './backup';
 import type { ChooseForSameProject } from './project-files';
 import { makeAnyFileOpening, openAnyFile } from './open-any-file';
-import { openAsChosen } from './open-choice';
 import type { OpenChoice } from './open-choice';
 import { findFilePickers } from './file-pickers';
 import { listOpenEndings, pickFileToOpen } from './pick-file';
@@ -24,7 +26,7 @@ import { ProjectRow } from './project-row';
 import type { ProjectStorage } from './project-storage';
 import type { ProjectSummary } from './project-store';
 import { RecentlyDeleted } from './recently-deleted';
-import { useMyProjects } from './use-my-projects';
+import { MOST_WITHOUT_SEARCH, useMyProjects } from './use-my-projects';
 import type { ListedProjects } from './use-my-projects';
 import { useOpening } from './use-opening';
 
@@ -40,6 +42,8 @@ export type MyProjectsProps = {
   registry: Pick<Registry, 'fileOpeners'>;
   /** Where the file openers' own lines are shown. */
   openReport: Pick<OpenReport, 'showPluginLines'>;
+  /** Says how many projects a backup brought. */
+  notifications: Pick<NotificationStore, 'notify'>;
   /** Hears of the settings a backup brings. */
   userSettings: Pick<UserSettings, 'change'>;
 };
@@ -50,13 +54,25 @@ async function readBytes(file: File): Promise<Uint8Array> {
 
 type Attempt = (action: () => Promise<void>) => Promise<void>;
 
-function BackupButtons(props: {
-  storage: ProjectStorage;
-  findText: FindText;
-  attempt: Attempt;
-  choose: ChooseForSameProject;
-  userSettings: Pick<UserSettings, 'change'>;
-}) {
+type BackupParts = Pick<
+  MyProjectsProps,
+  'storage' | 'findText' | 'userSettings' | 'notifications'
+> & { choose: ChooseForSameProject };
+
+async function importEverything(parts: BackupParts, file: File): Promise<void> {
+  const added = await parts.storage.importBackup(await readBytes(file), parts.choose);
+  // The running app keeps its settings in memory, so they are changed there too.
+  for (const [name, value] of Object.entries(added.settings)) {
+    await parts.userSettings.change(name, value);
+  }
+  const words = parts.findText('storage.backupImported');
+  parts.notifications.notify({
+    kind: 'success',
+    words: fillWords(words, { count: added.projectIds.length }),
+  });
+}
+
+function BackupButtons(props: BackupParts & { attempt: Attempt }) {
   const { storage, findText } = props;
   async function exportEverything(): Promise<void> {
     const backup = await storage.exportAll();
@@ -78,15 +94,7 @@ function BackupButtons(props: {
         label={findText('storage.importBackup')}
         icon="upload"
         accept=".zip"
-        onFile={(file) =>
-          void props.attempt(async () => {
-            const settings = await storage.importBackup(await readBytes(file), props.choose);
-            // The running app keeps its settings in memory, so they are changed there too.
-            for (const [name, value] of Object.entries(settings)) {
-              await props.userSettings.change(name, value);
-            }
-          })
-        }
+        onFile={(file) => void props.attempt(() => importEverything(props, file))}
       />
     </div>
   );
@@ -107,6 +115,20 @@ async function deleteAndSay(
   announcer.announce(fillWords(findText('storage.recentlyDeleted.moved'), { title }));
 }
 
+// The search shows only where Home shows its own: once there are more projects beside the open one than its cards.
+function useProjectSearch(projects: ProjectSummary[], openId: string, findText: FindText) {
+  const [search, setSearch] = useState('');
+  const isLong = projects.filter((project) => project.id !== openId).length > MOST_WITHOUT_SEARCH;
+  const shown = projects.filter(
+    (project) => !isLong || hasSearch(project.title || findText('window.untitled'), search),
+  );
+  const label = findText('window.start.findProject');
+  return {
+    shown,
+    searchBox: isLong && <ListSearch label={label} search={search} setSearch={setSearch} />,
+  };
+}
+
 function ProjectList(props: {
   listed: ListedProjects;
   findText: FindText;
@@ -114,9 +136,12 @@ function ProjectList(props: {
   announcer: Pick<Announcer, 'announce'>;
   attempt: Attempt;
   openRow: (project: ProjectSummary) => Promise<void>;
+  mergeRow: (project: ProjectSummary) => Promise<void>;
 }) {
   const { storage, attempt, findText } = props;
   const { projects, backupIds } = props.listed;
+  const openId = storage.currentProject().id;
+  const { shown, searchBox } = useProjectSearch(projects, openId, findText);
   const list = useRef<HTMLUListElement>(null);
   async function deleteProject(project: ProjectSummary): Promise<void> {
     await attempt(() => deleteAndSay(props, project));
@@ -127,23 +152,31 @@ function ProjectList(props: {
     return <EmptyState icon="folder" words={findText('storage.noProjects')} />;
   }
   return (
-    <ul ref={list} tabIndex={-1} className="rbs-project-list">
-      {projects.map((project) => (
-        <ProjectRow
-          key={project.id}
-          project={project}
-          findText={findText}
-          onOpen={() => void props.openRow(project)}
-          onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
-          onDelete={() => void deleteProject(project)}
-          onDownloadOldVersion={
-            backupIds.has(project.id)
-              ? () => void attempt(() => downloadOldVersion(storage, findText, project.id))
-              : undefined
-          }
-        />
-      ))}
-    </ul>
+    <div>
+      {searchBox}
+      {shown.length === 0 && (
+        <EmptyState icon="folder" words={findText('window.start.noProjectsMatch')} />
+      )}
+      <ul ref={list} tabIndex={-1} className="rbs-project-list">
+        {shown.map((project) => (
+          <ProjectRow
+            key={project.id}
+            project={project}
+            findText={findText}
+            openWords={project.id === openId ? findText('storage.openNow') : undefined}
+            onOpen={project.id === openId ? undefined : () => void props.openRow(project)}
+            onMerge={project.id === openId ? undefined : () => void props.mergeRow(project)}
+            onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
+            onDelete={() => void deleteProject(project)}
+            onDownloadOldVersion={
+              backupIds.has(project.id)
+                ? () => void attempt(() => downloadOldVersion(storage, findText, project.id))
+                : undefined
+            }
+          />
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -151,18 +184,6 @@ type Asking = {
   props: MyProjectsProps;
   askHowToOpen: (title: string) => Promise<OpenChoice | undefined>;
 };
-
-// The open project merged into itself would only copy its blocks, so it just opens again.
-async function openStored({ props, askHowToOpen }: Asking, project: ProjectSummary) {
-  const { storage } = props;
-  const isOpen = project.id === storage.currentProject().id;
-  const choice = isOpen ? 'replace' : await askHowToOpen(project.title);
-  const ways = {
-    replace: () => storage.openProject(project.id),
-    merge: (at: Position) => storage.mergeProject(project.id, at),
-  };
-  return openAsChosen(choice, ways, props.mergeSpot);
-}
 
 type OpenFileButtonProps = {
   findText: FindText;
@@ -200,14 +221,17 @@ function OpenFileButton({ findText, endings, open }: OpenFileButtonProps) {
 // A new project, or a file a plugin showed itself, counts as opened too, so whoever showed My Projects can close it.
 // Cancel opens nothing.
 function openingActions(asking: Asking, attempt: Attempt) {
-  const { storage, onOpened } = asking.props;
+  const { storage, onOpened, mergeSpot } = asking.props;
   const openAndReport = (open: () => Promise<OpenProblem[] | undefined>) =>
     attempt(async () => {
       const problems = await open();
       if (problems !== undefined) onOpened(problems);
     });
   return {
-    openRow: (project: ProjectSummary) => openAndReport(() => openStored(asking, project)),
+    // The project open before keeps its own row, so there is nothing to ask.
+    openRow: (project: ProjectSummary) => openAndReport(() => storage.openProject(project.id)),
+    mergeRow: (project: ProjectSummary) =>
+      openAndReport(() => storage.mergeProject(project.id, mergeSpot())),
     openFile: (picked: PickedFile) =>
       openAndReport(() =>
         openAnyFile(makeAnyFileOpening(asking.props, asking.askHowToOpen), picked),
@@ -225,19 +249,23 @@ export function MyProjects(props: MyProjectsProps) {
   const { storage, findText } = props;
   const { listed, problemText, attempt } = useMyProjects(props);
   const { askHowToOpen, choose, dialogs } = useOpening(storage, findText);
-  const { openRow, openFile, startNewProject } = openingActions({ props, askHowToOpen }, attempt);
+  const actions = openingActions({ props, askHowToOpen }, attempt);
   // The dialog around it shows the title, so the area is named but has no second heading.
   return (
     <section className="rbs-my-projects" aria-label={findText('storage.myProjects')}>
       <div className="rbs-my-projects-actions">
-        <button type="button" className="rbs-with-icon" onClick={() => void startNewProject()}>
+        <button
+          type="button"
+          className="rbs-with-icon"
+          onClick={() => void actions.startNewProject()}
+        >
           <Icon name="newFile" />
           {findText('storage.newProject')}
         </button>
         <OpenFileButton
           findText={findText}
           endings={listOpenEndings(listFileOpeners(props.registry))}
-          open={(picked) => void openFile(picked)}
+          open={(picked) => void actions.openFile(picked)}
         />
       </div>
       {problemText !== '' && <p className="rbs-my-projects-problem">{problemText}</p>}
@@ -247,7 +275,8 @@ export function MyProjects(props: MyProjectsProps) {
         storage={storage}
         announcer={props.announcer}
         attempt={attempt}
-        openRow={openRow}
+        openRow={actions.openRow}
+        mergeRow={actions.mergeRow}
       />
       <RecentlyDeleted
         deleted={listed.deleted}

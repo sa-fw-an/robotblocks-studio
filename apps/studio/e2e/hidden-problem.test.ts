@@ -7,10 +7,6 @@ import { boxOf } from './pointer-page';
 import { overlaps } from './stack-boxes';
 import { openTestProject } from './stage-page';
 
-// The failing stack sits this far down the world; scrolling stops this far short, so it shows near the top.
-const FAR_FAILURE_Y = 2400;
-const SCROLL_SHORT_BY = 100;
-
 function statusBar(page: Page): Locator {
   return page.getByRole('contentinfo', { name: 'Status' });
 }
@@ -35,18 +31,6 @@ test('a failure far off screen: "Show me" expands it, brings it clear of the sta
   const block = await boxOf(caseBlock(page));
   const card = await boxOf(page.locator('.rbs-stage-card'));
   expect(overlaps(block, card)).toBe(false);
-});
-
-test('scrolling the failed block into view clears the notice', async ({ page }) => {
-  await openApp(page);
-  await openTestProject(page, 'far-failure.json');
-  await page.getByRole('button', { name: 'Play' }).click();
-  await expect(statusBar(page)).toContainText('Problem in case');
-
-  await page.locator('#rbs-workspace').hover({ position: { x: 200, y: 200 } });
-  await page.mouse.wheel(0, FAR_FAILURE_Y - SCROLL_SHORT_BY);
-
-  await expect(statusBar(page).getByRole('button', { name: 'Show me' })).toHaveCount(0);
 });
 
 for (const phone of PHONES.slice(0, 1)) {

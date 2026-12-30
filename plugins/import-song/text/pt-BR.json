@@ -3,12 +3,14 @@
   "description": "Transforme um arquivo de música, como MIDI, ABC ou MusicXML, em blocos que tocam a mesma música.",
   "import-music": {
     "label": "importar música",
-    "help": "Clique para abrir Importar música. Escolha um arquivo de música: cada parte dele vira uma sequência iniciar, e todas tocam juntas."
+    "help": "Clique para abrir Importar música. Escolha um arquivo de música: cada parte dele vira uma sequência iniciar, e todas tocam juntas.",
+    "searchWords": "abrir, midi, partitura, arquivo"
   },
   "chooseFile": "Escolher um arquivo de música",
   "addParts": "Adicionar ao projeto",
   "noFile": "Escolha um arquivo de música ({types}). Cada parte da música vira a sua própria sequência iniciar, e todas tocam juntas.",
   "fileRead": "O arquivo foi lido. Escolha as partes para adicionar.",
+  "fileReadMoved": "O arquivo foi lido. Algumas notas começam entre duas linhas da grade, então mudaram um pouco de lugar e podem soar irregulares. Escolha as partes para adicionar.",
   "added": "As partes foram adicionadas como sequências iniciar. Um Desfazer tira todas de volta.",
   "unknownType": "Importar música não consegue ler esse tipo de arquivo.",
   "notReadable": "Não foi possível ler esse arquivo.",

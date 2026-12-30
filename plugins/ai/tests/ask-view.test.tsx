@@ -27,12 +27,6 @@ function pickMode(name: string) {
   fireEvent.click(screen.getByRole('option', { name: new RegExp(`^${name}`) }));
 }
 
-// Shows Ask as the Helper.
-async function showHelper() {
-  const record = await showAsk(MELODY);
-  return record;
-}
-
 async function press(name: string) {
   await act(async () => {
     screen.getByRole('button', { name }).click();
@@ -42,7 +36,7 @@ async function press(name: string) {
 
 test('Ask opens as the Helper, with its starters, a hint first', async () => {
   serverAnswersInTurn([{}]);
-  await showHelper();
+  await showAsk(MELODY);
 
   const starters = screen.getByRole('group', { name: 'Quick starts' });
   expect(chosenMode()).toBe('Helper');
@@ -77,7 +71,7 @@ test('a tool block opens Ask in its own mode', async () => {
 
 test('a starter sends its words as a message', async () => {
   const fetchFake = serverAnswersInTurn([{ answer: 'Look at the repeat block.' }]);
-  await showHelper();
+  await showAsk(MELODY);
 
   await press('Give me a hint');
   await screen.findByText('Look at the repeat block.');
@@ -89,7 +83,7 @@ test('a starter sends its words as a message', async () => {
 
 test('each mode keeps its own chat, so switching back finds it as it was', async () => {
   serverAnswersInTurn([{ answer: 'Look at the repeat block.' }]);
-  await showHelper();
+  await showAsk(MELODY);
   await press('Give me a hint');
   await screen.findByText('Look at the repeat block.');
 
@@ -102,7 +96,7 @@ test('each mode keeps its own chat, so switching back finds it as it was', async
 
 test('New chat empties the chat of the mode shown', async () => {
   serverAnswersInTurn([{ answer: 'Hello.' }]);
-  await showHelper();
+  await showAsk(MELODY);
   await press('Give me a hint');
   await screen.findByText('Hello.');
 
@@ -113,7 +107,7 @@ test('New chat empties the chat of the mode shown', async () => {
 
 test('New chat is off while the chat of the mode shown is empty', async () => {
   serverAnswersInTurn([{}]);
-  await showHelper();
+  await showAsk(MELODY);
 
   pickMode('Reflection');
 
@@ -129,7 +123,7 @@ test('Save the chat saves the chat shown as a text file, and is off while the ch
   });
   vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockReturnValue(undefined);
-  await showHelper();
+  await showAsk(MELODY);
   pickMode('Reflection');
   expect(screen.getByRole('button', { name: 'Save the chat' })).toHaveProperty('disabled', true);
   pickMode('Helper');
@@ -145,7 +139,7 @@ test('Save the chat saves the chat shown as a text file, and is off while the ch
 
 test('a bold block name in an answer shows those blocks in the workspace', async () => {
   serverAnswersInTurn([{ answer: 'Look at the **repeat** block.' }]);
-  const record = await showHelper();
+  const record = await showAsk(MELODY);
   await press('Give me a hint');
 
   fireEvent.click(await screen.findByRole('button', { name: 'repeat' }));
@@ -155,7 +149,7 @@ test('a bold block name in an answer shows those blocks in the workspace', async
 
 test('a bold word that names no block stays plain bold words', async () => {
   serverAnswersInTurn([{ answer: 'That is **great**.' }]);
-  await showHelper();
+  await showAsk(MELODY);
   await press('Give me a hint');
 
   await screen.findByText('great');
@@ -180,6 +174,8 @@ test('the first time Ask opens, a notice says to write nothing private, and X cl
 
   fireEvent.click(within(notice).getByRole('button', { name: 'Close' }));
   expect(screen.queryByRole('dialog')).toBeNull();
+  // The question box takes the focus, so the person can type at once.
+  expect(document.activeElement).toBe(screen.getByRole('textbox'));
 
   cleanup();
   await showAsk(MELODY, { keepsNotice: true });

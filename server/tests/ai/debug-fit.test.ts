@@ -1,12 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { loadBlockSpecs } from '../../ai/block-specs.ts';
+import { loadExamples } from '../../ai/examples.ts';
 import { MOST_REQUEST_TOKENS, requestTokens, shortenProject } from '../../ai/debug-fit.ts';
 import { makeDebugTool } from '../../ai/debug-tool.ts';
-import { loadKnowledge } from '../../ai/knowledge.ts';
 import type { ModelRequest } from '../../ai/model-types.ts';
 import type { JsonValue } from '../../json.ts';
-import { projectWith, TEST_SPECS } from './test-blocks.ts';
+import { projectWith } from './test-blocks.ts';
 
 // What the app sends for the 12-bar blues example: its guide, its code and its project file. Our own
 // file, saved from the app, so it is a JSON object.
@@ -44,18 +43,18 @@ function tokensOf(request: ModelRequest | undefined): number {
 }
 
 test("the Helper's hint for the 12-bar blues example fits under the request limit", () => {
-  const debugTool = makeDebugTool(loadBlockSpecs(), loadKnowledge());
+  const debugTool = makeDebugTool(loadExamples());
 
-  const request = debugTool.toRequest({ ...BLUES_ASK, messages: HINT });
+  const request = debugTool.toSmallRequest?.({ ...BLUES_ASK, messages: HINT });
 
   expect(tokensOf(request)).toBeLessThanOrEqual(MOST_REQUEST_TOKENS);
 });
 
 test('an oversized project is shortened and sent, not refused', () => {
-  const debugTool = makeDebugTool(TEST_SPECS, loadKnowledge());
+  const debugTool = makeDebugTool([]);
   const code = 'await mouse.forward(100);\n'.repeat(700);
 
-  const request = debugTool.toRequest({
+  const request = debugTool.toSmallRequest?.({
     guide: '',
     code,
     error: '',
@@ -76,7 +75,7 @@ test('a shortened project keeps each stack with its heading and first lines', ()
 });
 
 test('a project of a few endless lines is cut until the whole prompt fits', () => {
-  const debugTool = makeDebugTool(loadBlockSpecs(), loadKnowledge());
+  const debugTool = makeDebugTool(loadExamples());
   const name = 'word '.repeat(100_000);
   const stacks = [...Array(8).keys()].map((stack) => `a${String(stack)}`);
   const project = projectWith(
@@ -85,7 +84,7 @@ test('a project of a few endless lines is cut until the whole prompt fits', () =
   );
   const long = 'x'.repeat(200).concat('\n').repeat(90);
 
-  const request = debugTool.toRequest({
+  const request = debugTool.toSmallRequest?.({
     guide: long,
     code: long,
     borrowCode: long,

@@ -4,12 +4,7 @@ import type { CatalogEntry } from '@rbs/kernel';
 import type { OpenProblem } from '@rbs/program';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { ProjectAsset, SentMessage } from '@rbs/plugin-api';
-import type {
-  HitBooking,
-  NoteBooking,
-  SoundMicService,
-  SoundService,
-} from '../../../plugins/sound/services';
+import type { HitBooking, NoteBooking, SoundService } from '../../../plugins/sound/services';
 import { readColor } from '../../../plugins/stage/color-reading';
 import type {
   StageGridsService,
@@ -20,7 +15,7 @@ import { drawingsOn, makeFakeStage } from '../../../plugins/turtle/tests/fake-st
 import type { FakeStage } from '../../../plugins/turtle/tests/fake-stage';
 import { catalog } from '../src/catalog';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
-import { makeTestPlugin, quietSoundService } from './test-base';
+import { makeTestPlugin, quietSoundService, silentMic } from './test-base';
 
 // About 20 seconds of each example is enough to hear its notes and see it draw.
 const EXAMPLE_SECONDS = 20;
@@ -63,18 +58,10 @@ function makeRecordingSound(notes: (NoteBooking | HitBooking)[]): CatalogEntry {
     play: (note) => notes.push(note),
     hit: (hit) => notes.push(hit),
   };
-  // A headless run never opens the microphone, so it always hears silence.
-  const mic: SoundMicService = {
-    open: () => Promise.resolve(false),
-    read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
-    close: () => undefined,
-    startRecording: () => Promise.resolve(false),
-    stopRecording: () => Promise.resolve(undefined),
-  };
   return makeTestPlugin('sound', [], {
     start(api) {
       api.services.provide('sound', sound);
-      api.services.provide('sound.mic', mic);
+      api.services.provide('sound.mic', silentMic);
     },
   });
 }

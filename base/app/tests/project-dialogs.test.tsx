@@ -36,12 +36,25 @@ function failingExample(error: Error): ExampleProject {
   return { ...makeExample('Swim', false), read: () => Promise.reject(error) };
 }
 
-test('Escape closes My Projects and gives focus back to the project title', async () => {
+test.each([
+  [
+    'Escape',
+    (dialog: HTMLElement) => {
+      fireEvent.keyDown(dialog, { key: 'Escape' });
+    },
+  ],
+  [
+    'Close',
+    (dialog: HTMLElement) => {
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Close My Projects' }));
+    },
+  ],
+])('%s closes My Projects and gives focus back to the project title', async (_way, close) => {
   await showWindow();
   const title = screen.getByRole('button', { name: /, project menu$/ });
 
   chooseInProjectMenu('Open…');
-  fireEvent.keyDown(screen.getByRole('dialog', { name: 'My Projects' }), { key: 'Escape' });
+  close(screen.getByRole('dialog', { name: 'My Projects' }));
 
   expect(screen.queryByRole('dialog', { name: 'My Projects' })).toBeNull();
   expect(document.activeElement).toBe(title);
@@ -188,4 +201,16 @@ test('Escape while renaming in My Projects stops the renaming and leaves the dia
 
   expect(screen.queryByLabelText('Project name')).toBeNull();
   expect(screen.getByRole('dialog', { name: 'My Projects' })).toBeTruthy();
+});
+
+test('the example that is loading says so on its card', async () => {
+  const slow = { ...makeExample('Swim', false), read: () => new Promise<string>(() => undefined) };
+  await showWindow({ examples: [slow, makeExample('Clap', false)] });
+  const dialog = openExamples();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Swim' }));
+
+  const card = await within(dialog).findByRole('button', { name: 'Opening… Swim' });
+  expect(card.getAttribute('aria-busy')).toBe('true');
+  expect(within(dialog).getAllByText('Opening…')).toHaveLength(1);
 });

@@ -131,6 +131,33 @@ test('every palette has a colour and an English name', () => {
   for (const { contents, colors } of plugins) expect(contents.colors).toBe(colors);
 });
 
+test('every block sits in a palette its plugin, or the plugin it names, adds', () => {
+  const palettes = plugins.flatMap(({ name, contents }) =>
+    (contents.palettes ?? []).map((palette) => `${name}.${palette.name}`),
+  );
+  const lostBlocks = ({ name, blocks }: Plugin) =>
+    blocks
+      .filter(({ palette }) => {
+        return !palettes.includes(palette.includes('.') ? palette : `${name}.${palette}`);
+      })
+      .map((block) => block.name);
+
+  expect(findWrong(lostBlocks)).toEqual([]);
+});
+
+// The Statistics tool has words for each area of its skills chart. `none` leaves a palette out on purpose.
+test('every palette names an area of the skills chart, or none', () => {
+  const statistics = plugins.find(({ name }) => name === 'statistics')?.english.rubric;
+  const areas = isPlainObject(statistics) ? statistics.areas : undefined;
+  const known = ['none', ...Object.keys(areas ?? {})];
+  const wrongPalettes = ({ contents }: Plugin) =>
+    (contents.palettes ?? [])
+      .filter(({ area }) => area === undefined || !known.includes(area))
+      .map(({ name }) => name);
+
+  expect(findWrong(wrongPalettes)).toEqual([]);
+});
+
 // A code the plugin has no words for uses the base's own, like `needsNumber`.
 test('every error code has English words, and none is unused', () => {
   const baseCodes = Object.keys(baseEnglish.editor.errors);
@@ -145,4 +172,15 @@ test('every error code has English words, and none is unused', () => {
   };
 
   expect(findWrong(wrongCodes)).toEqual([]);
+});
+
+test('every fraction slot has quick picks, or its picker opens as an empty wheel', () => {
+  const emptySlots = ({ blocks }: Plugin) =>
+    blocks.flatMap(({ name, slots }) =>
+      Object.entries(slots ?? {})
+        .filter(([, slot]) => slot.type === 'fraction' && (slot.quickPicks ?? []).length === 0)
+        .map(([slot]) => `${name} ${slot}`),
+    );
+
+  expect(findWrong(emptySlots)).toEqual([]);
 });

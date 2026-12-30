@@ -8,10 +8,6 @@ import { showAllBlocks } from './pan-zoom';
 import { makeTidyStep } from './tidy-up';
 import { focusSearch } from './view-keys';
 
-function hasClipboard({ editor }: MenuFor): boolean {
-  return editor.workspace.getState().clipboard !== undefined;
-}
-
 function paste({ editor, world }: MenuFor): void {
   void pasteClipboard(editor, world);
 }
@@ -58,7 +54,8 @@ function hideOrShow({ editor }: MenuFor): void {
 
 // Show all blocks, Undo and Redo are left out, to keep the menu short: their buttons always show.
 const SHOWING_MENU: readonly MenuEntry[] = [
-  { words: 'editor.paste', icon: 'paste', isShown: hasClipboard, act: paste },
+  // Always there: only a paste can tell whether another tab copied blocks.
+  { words: 'editor.paste', icon: 'paste', isShown: always, act: paste },
   { words: 'editor.select', icon: 'select', isShown: hasStacks, act: startSelecting },
   { words: 'editor.search', icon: 'search', isShown: always, act: searchBlocks },
   { words: 'editor.tidyUp', icon: 'tidy', isShown: hasStacks, act: tidyUp },

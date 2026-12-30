@@ -13,7 +13,7 @@ Pictures, text and sounds: add a picture or sound file to the project, show it o
 - `costume` dresses this thread's turtle in a picture, `size` steps wide (`stage.sprites`); no picture keeps its own look. Play takes it off.
 - `clear-media` takes off the pictures this turtle showed. Shown text is part of the drawing, owned by the stack of the turtle the thread drives, so that turtle's `clear` takes it away.
 - `speak` reads text aloud with the browser's voice for the app's language, at the thread's run time. Stop silences it. When music is on, a stack that music's Mute or Solo silences doesn't speak either, and the Mixer's volume for the stack sets how loud the voice is. A slider moved while it speaks is heard from the next `speak`.
-- `play-sound-file` plays an added sound on the sound clock, like a drum, so it keeps time with the notes. When music is on, it plays at the Mixer's volume for the stack. Mute and Solo don't silence it.
+- `play-sound-file` plays an added sound on the sound clock, like a drum, so it keeps time with the notes. When music is on, it plays at the Mixer's volume for the stack, and Mute and Solo silence it.
 - `stop-sound-file` stops every sound file playing now, whichever turtle started it. With the sound plugin off it does nothing.
 
 ## Adding files

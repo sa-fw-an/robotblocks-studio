@@ -65,21 +65,24 @@
     "slots": {
       "drum": "Trommel"
     },
-    "help": "Spielt eine Trommel. In einer Note dauert sie so lange wie die Note, allein spielt sie als 1/4-Note."
+    "help": "Spielt eine Trommel. In einer Note dauert sie so lange wie die Note, allein spielt sie als 1/4-Note.",
+    "searchWords": "spielen, Klang, Schlag, Schlagzeug, Percussion"
   },
   "set-drum": {
     "label": "Setze Trommel",
     "slots": {
       "drum": "Trommel"
     },
-    "help": "Jede Tonhöhe darin spielt stattdessen diese Trommel, mit demselben Rhythmus."
+    "help": "Jede Tonhöhe darin spielt stattdessen diese Trommel, mit demselben Rhythmus.",
+    "searchWords": "Schlagzeug, Percussion, Schlag, Instrument"
   },
   "play-effect": {
     "label": "Soundeffekt",
     "slots": {
       "effect": "Effekt"
     },
-    "help": "Spielt einen Soundeffekt. In einer Note dauert er so lange wie die Note, allein spielt er als 1/4-Note."
+    "help": "Spielt einen Soundeffekt. In einer Note dauert er so lange wie die Note, allein spielt er als 1/4-Note.",
+    "searchWords": "spielen, Geräusch, Tier, Katze"
   },
   "play-noise": {
     "label": "Rauschen",
@@ -91,7 +94,8 @@
       "white-noise": "weißes Rauschen",
       "pink-noise": "rosa Rauschen",
       "brown-noise": "braunes Rauschen"
-    }
+    },
+    "searchWords": "spielen, Klang, Störgeräusch, Zischen"
   },
   "set-drum-volume": {
     "label": "Setze Trommellautstärke",
@@ -99,7 +103,8 @@
       "drum": "Trommel",
       "volume": "Lautstärke"
     },
-    "help": "Ab hier spielt diese Trommel mit dieser Lautstärke: 0 ist stumm, 100 ist am lautesten. Andere Trommeln behalten die Lautstärke der Note."
+    "help": "Ab hier spielt diese Trommel mit dieser Lautstärke: 0 ist stumm, 100 ist am lautesten. Andere Trommeln behalten die Lautstärke der Note.",
+    "searchWords": "laut, leise, Schlagzeug, Percussion"
   },
   "fixed-drum": {
     "label": "Trommel",

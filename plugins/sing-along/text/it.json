@@ -26,6 +26,7 @@
     "orExample": "Oppure aggiungi una canzone di esempio per vedere com'è fatta."
   },
   "status": {
+    "empty": "Ancora nessuna parola da cantare.",
     "reading": "Leggo le parole…",
     "ready": "Pronto per cantare.",
     "singing": "Si canta.",
@@ -34,6 +35,9 @@
     "someVoices": "Qui cantano molte voci, quindi appaiono le parole delle prossime tre. Scegli una voce per vedere solo le sue parole.",
     "cut": "Questa canzone dura molto a lungo. Le parole successive appaiono mentre vengono cantate.",
     "noPlay": "Con Play non parte niente. Metti prima le note dentro un blocco «inizio»."
+  },
+  "example": {
+    "words": "Can- ta, dai, can- ta, dai, bat- ti le ma- ni con me. Nuo- vo dì, cie- lo blu, la can- zo- ne è per te."
   },
   "steps": {
     "example": "Aggiungi una canzone di esempio"

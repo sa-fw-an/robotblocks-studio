@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "音高與鼓對照表",
-    "help": "點一下打開音高與鼓對照表。裡面的音高積木是它的列，鼓積木是它的欄。"
+    "help": "點一下打開音高與鼓對照表。裡面的音高積木是它的列，鼓積木是它的欄。",
+    "searchWords": "對應, 方格, 打擊樂"
   },
   "play": "播放",
   "stop": "停止",
@@ -45,6 +46,7 @@
     "dog": "狗",
     "duck": "鴨子"
   },
+  "toolDescription": "為每個音高選一個鼓",
   "more": "更多動作",
   "emptyStatus": "按一個方塊，替音高配上一個鼓",
   "pairStatus": "{pitch} 演奏 {drum}",

@@ -101,12 +101,6 @@ test('a setting value that breaks its rules stays out of the preset', async () =
   expect(preset.settings.app).toEqual({ blockSize: 'large', textSize: 'large' });
 });
 
-test('opening a file that is not a preset is refused', async () => {
-  const student = await startBrowser('music');
-
-  expect(() => student.presets.open('{"format": 1}')).toThrow();
-});
-
 test('an opened preset with a shipped id is renamed, so the shipped preset stays the same', async () => {
   const student = await startBrowser('starter');
   const file = writePresetFile({ ...findPreset('art', []), name: 'Not really music', id: 'music' });

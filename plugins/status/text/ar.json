@@ -12,20 +12,21 @@
   "nothingRunning": "لا شيء يعمل الآن. اضغط تشغيل لترى هنا قيم كل سلحفاة.",
   "caption": "قيم كل سلحفاة أثناء تشغيل البرنامج",
   "thread": "السلحفاة",
+  "turtleNumber": "السلحفاة {number}",
   "time": "الوقت (ث)",
   "yes": "نعم",
   "no": "لا",
   "fields": {
     "music": {
       "tempo": "السرعة",
-      "meter": "الميزان",
+      "current-meter": "الميزان",
       "key": "المقام",
       "instrument": "الآلة",
       "volume": "مستوى الصوت",
-      "wholeNotesPlayed": "النوتات الكاملة المعزوفة",
-      "beat": "النبضة",
-      "bar": "رقم المازورة",
-      "lastPitch": "آخر طبقة"
+      "whole-notes-played": "النوتات الكاملة المعزوفة",
+      "beat-count": "النبضة",
+      "bar-count": "رقم المازورة",
+      "current-pitch": "آخر طبقة"
     },
     "turtle": {
       "x": "x",
@@ -50,11 +51,14 @@
     "withOctaves": "{interval}، أوكتافات مضافة: {octaves}",
     "names": {
       "unison": "توحّد",
+      "augmented1": "توحّد زائد",
       "minor2": "ثانية صغيرة",
       "major2": "ثانية كبيرة",
       "augmented2": "ثانية زائدة",
+      "diminished3": "ثالثة ناقصة",
       "minor3": "ثالثة صغيرة",
       "major3": "ثالثة كبيرة",
+      "augmented3": "ثالثة زائدة",
       "diminished4": "رابعة ناقصة",
       "perfect4": "رابعة تامة",
       "augmented4": "رابعة زائدة",
@@ -62,11 +66,14 @@
       "diminished5": "خامسة ناقصة",
       "perfect5": "خامسة تامة",
       "augmented5": "خامسة زائدة",
+      "diminished6": "سادسة ناقصة",
       "minor6": "سادسة صغيرة",
       "major6": "سادسة كبيرة",
+      "augmented6": "سادسة زائدة",
       "diminished7": "سابعة ناقصة",
       "minor7": "سابعة صغيرة",
       "major7": "سابعة كبيرة",
+      "diminished8": "أوكتاف ناقص",
       "octave": "أوكتاف"
     }
   },

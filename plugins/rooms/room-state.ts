@@ -1,5 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
+import type { DoorPlace } from './read-answers';
 import type { Access, Member, Places } from './read-people';
 import { readIsHidingPeople } from './remembered';
 import type { RoomLine } from './room-line';
@@ -16,12 +17,14 @@ export type RoomShown =
       problem?: string | undefined;
       isBusy?: boolean;
     }
-  | { kind: 'waiting'; room: string }
+  | { kind: 'waiting'; room: string; place: DoorPlace }
   | {
       kind: 'in';
       room: string;
       me: string;
       isLive: boolean;
+      // Until the first connection is there, or could not be made.
+      isOpening?: boolean;
       members: readonly Member[];
       // The host's member id.
       host: string;
@@ -38,6 +41,8 @@ export type RoomState = {
   server: ServerCheckService;
   // Ends listening to the server's connection, which goes on after this plugin stops.
   stopWatching: (() => void) | undefined;
+  // Ends hearing the page go away.
+  stopHearing: (() => void) | undefined;
   shown: RoomShown;
   line: RoomLine | undefined;
   // The event stream while this app waits for a host to let it in.
@@ -48,6 +53,8 @@ export type RoomState = {
   isHidingPeople: boolean;
   // The names of people this host let in, who have not come in yet.
   letIn: Set<string>;
+  // The names of people who just left, each with the timer that says so. A reload brings them straight back.
+  leaving: Map<string, ReturnType<typeof setTimeout>>;
   // The tool on the page, while it is open or minimized.
   view: HTMLElement | undefined;
   listeners: Set<() => void>;
@@ -62,6 +69,7 @@ export function makeRoomState(api: PluginApi): RoomState {
     api,
     server,
     stopWatching: undefined,
+    stopHearing: undefined,
     shown: { kind: 'out' },
     line: undefined,
     door: undefined,
@@ -69,6 +77,7 @@ export function makeRoomState(api: PluginApi): RoomState {
     places: {},
     isHidingPeople: readIsHidingPeople(),
     letIn: new Set(),
+    leaving: new Map(),
     view: undefined,
     listeners: new Set(),
   };

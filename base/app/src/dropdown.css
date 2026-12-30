@@ -16,6 +16,16 @@
   cursor: pointer;
 }
 
+/* A choice runs its own language's way, so names like "do#" keep their order right to left, but starts where the page's
+   words do. */
+.rbs-dropdown-value,
+.rbs-dropdown-words {
+  /* Chrome and Safari know only the first name. */
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+  unicode-bidi: plaintext;
+}
+
 .rbs-dropdown-value {
   overflow: hidden;
   text-overflow: ellipsis;

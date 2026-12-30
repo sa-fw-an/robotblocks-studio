@@ -260,7 +260,7 @@
       "beat-value": "beat value"
     },
     "help": "Sets how fast this turtle plays, from its next note on.",
-    "searchWords": "speed, bpm, fast, slow"
+    "searchWords": "speed, bpm, fast, slow, faster, slower, quick, quicker"
   },
   "master-tempo": {
     "label": "master tempo",
@@ -269,7 +269,7 @@
       "beat-value": "beat value"
     },
     "help": "Sets how fast every turtle plays, unless it has set its own tempo.",
-    "searchWords": "speed, bpm, fast, slow"
+    "searchWords": "speed, bpm, fast, slow, faster, slower, quick, quicker"
   },
   "set-meter": {
     "label": "set meter",
@@ -616,7 +616,7 @@
     "slots": {
       "value": "value"
     },
-    "help": "Collects the notes inside, then fits them all into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets.",
+    "help": "Fits the note blocks inside it into this one value, each keeping its share: three 1/8 notes in a 1/4 make triplets, 3 in the time of 2. It goes around whole note blocks, never inside one.",
     "searchWords": "triplet, three"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "times"
     },
-    "help": "Plays each note inside this many times in a row.",
+    "help": "Plays each note inside this many times in a row: with 2, do sol plays do do sol sol. A repeat plays do sol do sol.",
     "searchWords": "repeat, copy, again"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "staff"
     },
-    "help": "Shows a music staff behind the drawing, with its clef, the key signature of the current key, and the note name and height of each line and space. C4 is at y 0, and each step up is 12.5.",
+    "help": "Shows a music staff behind the drawing, with its clef, the key signature of the current key, and the note name and height of each line and space. C4 is at y 0, and each step up is 12.5. It is only the lines: to see your notes on a staff, open the Live score tool.",
     "options": {
       "treble": "treble",
       "grand": "grand staff",
@@ -1175,7 +1175,7 @@
       "count": "notes",
       "value": "value"
     },
-    "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets.",
+    "help": "Plays this many notes on sol 4 in the time of one value: 3 in a 1/2 makes triplets. To use your own notes, take a tuplet block.",
     "searchWords": "triplet, three"
   },
   "scalar-delta-pitch": {

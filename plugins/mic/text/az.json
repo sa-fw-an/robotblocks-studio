@@ -7,10 +7,12 @@
   },
   "loudness": {
     "label": "guruluq",
-    "help": "Mikrofonun otağı indi nə qədər gur eşitdiyi, 0-dan 100-ə qədər. Səsləndir basılanda brauzer mikrofon üçün bir dəfə icazə istəyir."
+    "help": "Mikrofonun otağı indi nə qədər gur eşitdiyi, 0-dan 100-ə qədər. Səsləndir basılanda brauzer mikrofon üçün bir dəfə icazə istəyir.",
+    "searchWords": "mikrofon, səs, küy"
   },
   "pitch-heard": {
     "label": "eşidilən səs yüksəkliyi",
-    "help": "Mikrofonun indi eşitdiyi səs yüksəkliyi, hers (Hz) ilə. Heç nə eşitmirsə, 0."
+    "help": "Mikrofonun indi eşitdiyi səs yüksəkliyi, hers (Hz) ilə. Heç nə eşitmirsə, 0.",
+    "searchWords": "mikrofon, oxu, kökləyici"
   }
 }

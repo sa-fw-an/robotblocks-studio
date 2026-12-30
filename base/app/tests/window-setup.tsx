@@ -28,6 +28,7 @@ import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fake
 
 type WindowOptions = {
   hiddenPlugins?: ReadonlySet<string>;
+  switches?: Parameters<typeof AppWindow>[0]['pluginSwitches']['list'];
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   isHomeAtStart?: boolean;
@@ -42,6 +43,7 @@ type WindowOptions = {
   palettes?: ReactNode;
 };
 
+const TIDE_NAME = 'Tide';
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 
 // The parts that exist only later: the Program once it is made, and the window's way of opening save files.
@@ -126,6 +128,7 @@ async function startWindowParts(options: WindowOptions) {
     channelName: 'window-test',
     appVersion: '0.1.0',
     onOpenElsewhere: () => undefined,
+    onOpenOnlyHere: () => undefined,
     messages: kernel.messages,
     replaceKeepers: () => listReplaceKeepers(kernel.registry),
     firstBlocks: options.firstBlocks,
@@ -154,7 +157,11 @@ function PluginsPageStandIn({ sectionNames, openSection }: SettingsLinks) {
   return (
     <>
       <Words text="The plugins page" />
-      <section data-plugin-group="blocks" />
+      <section data-plugin-group="blocks">
+        <div data-plugin="tide">
+          <input type="checkbox" role="switch" aria-label={TIDE_NAME} />
+        </div>
+      </section>
       <section data-plugin-group="tools" />
       {sectionNames.map((name) => (
         <button
@@ -186,6 +193,10 @@ function editorStandIns(shownBlocks: string[]) {
   };
 }
 
+function switchesOf({ switches = [] }: WindowOptions) {
+  return { list: switches, turnOn: () => undefined, turnOff: () => undefined };
+}
+
 // Everything the window is handed.
 function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownBlocks: string[] }) {
   const { kernel, fakeEngine } = parts;
@@ -211,7 +222,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     projectStorage: parts.projectStorage,
     examples: options.examples ?? [],
     pluginsPage: (links: SettingsLinks) => <PluginsPageStandIn {...links} />,
-    pluginSwitches: { list: [], turnOn: () => undefined, turnOff: () => undefined },
+    pluginSwitches: switchesOf(options),
     hiddenPlugins: options.hiddenPlugins ?? new Set<string>(),
     toolStore: parts.toolStore,
     blocksPicture: () => '<svg>blocks</svg>',

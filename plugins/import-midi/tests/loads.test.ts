@@ -27,11 +27,14 @@ function startWithOnlyItsNeeds(readers: SongFileType[], readerApis: PluginApi[] 
   );
 }
 
-test('the plugin loads with only its needs and adds a reader of .mid and .midi files', async () => {
+test('the plugin loads with only its needs and adds a reader of .mid and .midi files with its own api', async () => {
   const readers: SongFileType[] = [];
-  await startWithOnlyItsNeeds(readers);
+  const readerApis: PluginApi[] = [];
+  const kernel = await startWithOnlyItsNeeds(readers, readerApis);
 
   expect(readers.map((reader) => reader.extensions)).toEqual([['.mid', '.midi']]);
+  // Its own api, so its problems are said in its words and its files open from the app.
+  expect(readerApis).toEqual([kernel.apiFor('import-midi')]);
 });
 
 test('its reader says a file that is not MIDI is not MIDI', async () => {
@@ -41,11 +44,4 @@ test('its reader says a file that is not MIDI is not MIDI', async () => {
   const read = readers[0]?.read(new TextEncoder().encode('not music'));
 
   expect(read).toEqual({ problem: 'notMidi' });
-});
-
-test('it adds its reader with its own api, so its problems are said in its words and its files open from the app', async () => {
-  const readerApis: PluginApi[] = [];
-  const kernel = await startWithOnlyItsNeeds([], readerApis);
-
-  expect(readerApis).toEqual([kernel.apiFor('import-midi')]);
 });

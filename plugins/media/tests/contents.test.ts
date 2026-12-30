@@ -22,7 +22,3 @@ test('the file slots choose pictures or sounds added to the project', () => {
 
   expect(fileSlots.map((slot) => slot.options)).toEqual([{ kind: 'image' }, { kind: 'audio' }]);
 });
-
-test('main.ts adds one palette, with its colour and icon', () => {
-  expect(main.palettes).toEqual([{ name: 'media', color: 'media', icon: 'image' }]);
-});

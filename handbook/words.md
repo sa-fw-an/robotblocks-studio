@@ -20,6 +20,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **slot** | An editable space on a block, like the `4` in `repeat 4`. | argument, input, field |
 | **lazy slot** | A slot worked out only when the block asks, like the test in `while`. | |
 | **palette** | A group of blocks with one colour, like Graphics. | category, drawer |
+| **area** | A kind of skill the Statistics tool scores a project on, like rhythm. Each palette names the one its blocks count for. | |
 | **template** | A palette entry that drops in a small ready-made stack. While a plugin it uses is off, the palette hides it. | macro |
 | **project template** | A palette entry a plugin makes from the open project, like `do jump` for the action jump. | |
 | **hide blocks** | Put every block out of sight, to perform or look at the drawing. The project stays the same. | collapse |
@@ -94,7 +95,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **first blocks** | The small stack a new project starts with, so Play does something at once. | starter, template |
 | **untouched project** | A new project nobody has changed yet: its last-changed time is still the time it was made. | clean project |
 | **blank project** | A project with nothing the user made in it: no title, no files, and no stacks but an untouched project's first blocks. The app doesn't keep it. | empty project |
-| **Recently deleted** | The list in My Projects and on Home where a deleted project waits 30 days before it is gone for good. | trash, bin |
+| **Recently deleted** | The list in My Projects and on Home where a deleted project waits 30 days before it is gone for good. A project that Replace took the place of waits there too when no plugin kept a copy. | trash, bin |
 | **Replace** | Opening an example, a file or a Planet project in place of the open one, which keeps its id and its card in My Projects. | overwrite |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |
@@ -145,7 +146,6 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **share** | Show a tracked project to everyone on Planet. **Remove from Planet** ends that; **Delete for good** takes it off Planet with every version. | publish (the server's word) |
 | **Time travel** | Planet's list of a project's versions, newest first, to go back to one, open it, or undo your changes since. | history panel |
 | **draft** | A new project or version saved while offline. It waits in this browser and goes to Planet when the browser is back online. | queue item |
-| **branch** | A second line of versions in a project, started from its newest one. | |
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take or turn down: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork that says where it came from. | |
 | **Ask** | The AI chat docked beside the blocks. It has four modes: the **Helper** (hints, and making or changing a project), the **Builder** (does what you say in the project and the app), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
@@ -159,7 +159,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **place** | Where a member is in the workspace: their pointer and the blocks they selected. | cursor, presence |
 | **room snapshot** | The whole project of a room as it was after one step, sent by a member, so a new member needs only the steps after it. | save point (that one is kept in the browser) |
 | **AI provider** | The service or program on your computer that runs an AI model, like OpenAI or Ollama. The server calls it; the app never does. | AI backend, LLM API |
-| **backup** | The second AI model, asked when the first is busy, used up, down or slow. Meanwhile the first one **rests**. | fallback |
+| **backup** | Another AI model, asked when the ones before it are busy, used up, down or slow. Meanwhile those **rest**. | fallback |
 | **code guide** | The list of every block the code knows, as method, slots and mouths, that the `code` service gives an AI model so it writes only blocks the app has. | schema, API reference |
 | **mentor** | The AI that talks with the learner in Ask's Reflection: a guide for the whole project, or one for its music or its code. | bot, assistant |
 
@@ -174,4 +174,3 @@ Planet's server keeps git's words. The window uses these instead:
 | fork | Remix |
 | fork with history | Remix with its history, Duplicate |
 | pull request | Offer my changes, changes offered to you |
-| branch | branch |

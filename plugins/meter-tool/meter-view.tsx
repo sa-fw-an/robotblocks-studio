@@ -6,6 +6,7 @@ import {
   ToolStatusLine,
   fractionToText,
   makeFraction,
+  useEnterKeys,
 } from '@rbs/plugin-api';
 import type { Fraction, PluginApi, ToolProps } from '@rbs/plugin-api';
 import { BeatButtons, MeterSign, timeSignature } from './meter-beats';
@@ -37,8 +38,14 @@ type BoxProps = { label: string; value: number; most?: number; change: (value: n
 
 // Any whole number from 1, as `set-meter` allows; the beats box stops at its most.
 function WholeNumberBox({ label, value, most, change }: BoxProps): ReactNode {
-  // The words being typed, kept until the box is left, so it can be emptied for a new number.
+  // The words being typed. They count when the box is left or Enter is pressed, so typing 12 doesn't stop at 1.
   const [typedText, setTypedText] = useState<string | undefined>(undefined);
+  const takeTyped = () => {
+    const typed = Number(typedText ?? value);
+    if (Number.isInteger(typed) && typed >= 1 && typed !== value) change(typed);
+    setTypedText(undefined);
+  };
+  const enterKeys = useEnterKeys(takeTyped);
   return (
     <input
       type="number"
@@ -49,12 +56,9 @@ function WholeNumberBox({ label, value, most, change }: BoxProps): ReactNode {
       value={typedText ?? value}
       onChange={(event) => {
         setTypedText(event.target.value);
-        const typed = Number(event.target.value);
-        if (Number.isInteger(typed) && typed >= 1) change(typed);
       }}
-      onBlur={() => {
-        setTypedText(undefined);
-      }}
+      onBlur={takeTyped}
+      {...enterKeys}
     />
   );
 }
@@ -71,7 +75,7 @@ function BeatValueField({ api, meter, change }: MeterProps): ReactNode {
   return (
     <div role="group" aria-label={find('beatValue')} className="rbs-tool-section">
       <span className="rbs-tool-heading">{find('beatValue')}</span>
-      <div className="meter-tool-fraction">
+      <div className="meter-tool-fraction" dir="ltr">
         <WholeNumberBox
           label={find('beatValueTop')}
           value={beatValue.top}

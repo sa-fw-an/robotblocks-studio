@@ -172,6 +172,21 @@
   white-space: nowrap;
 }
 
+/* On a phone each key can go to a new line, so what the keys do keeps most of the width. */
+@media (max-width: 599px) {
+  .rbs-shortcuts {
+    table-layout: fixed;
+  }
+
+  .rbs-shortcuts th:first-child {
+    width: 40%;
+  }
+
+  .rbs-key-combo {
+    flex-wrap: wrap;
+  }
+}
+
 /* A warning that stays until it no longer applies, like the project being open in another tab. */
 .rbs-notice {
   margin: 0;
@@ -232,6 +247,7 @@
 /* A dialog box (DialogBox in the Plugin API): a small card in the middle, over a soft dim.
    What is behind it is inert, all but Stop (block-behind.ts), so presses go through the dim to Stop alone. */
 .rbs-dialog-layer {
+  container-type: inline-size;
   position: fixed;
   inset: 0;
   z-index: 60;
@@ -240,6 +256,11 @@
   padding: 1rem;
   background: var(--rbs-dim);
   pointer-events: none;
+}
+
+/* A dialog box under another one waits out of sight, with what was typed in it kept. */
+.rbs-dialog-layer[inert] {
+  visibility: hidden;
 }
 
 .rbs-dialog.rbs-dialog-box {
@@ -297,6 +318,28 @@
 
 .rbs-dialog .rbs-dialog-box-buttons button {
   margin: 0;
+}
+
+/* Three answers share one row in longer languages too. */
+.rbs-dialog .rbs-dialog-box-buttons.is-three button {
+  padding-inline: 0.625rem;
+}
+
+/* A narrow phone, or one with extra large text. */
+@container (max-width: 22rem) {
+  .rbs-dialog.rbs-dialog-box {
+    padding-inline: 1rem;
+  }
+
+  .rbs-dialog .rbs-dialog-box-buttons.is-three {
+    gap: 0.375rem;
+  }
+
+  .rbs-dialog .rbs-dialog-box-buttons.is-three button {
+    min-width: var(--rbs-touch);
+    padding-inline: 0.375rem;
+    font-size: var(--rbs-text-xs);
+  }
 }
 
 /* The answer the dialog is for stands out in the accent colour; one that can't be undone, in the error colour. */

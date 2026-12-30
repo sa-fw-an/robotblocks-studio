@@ -3,8 +3,11 @@ import type { Member } from './read-people';
 import type { RoomState } from './room-state';
 import type { ShownAsker } from './tell-apart';
 
-// A minimized tool is still on the page, but nobody can use it.
-function isToolOpen({ view }: RoomState): boolean {
+// Someone who reloads the page leaves and joins again within this time.
+const BACK_SOON_MS = 5000;
+
+/** Whether the person can see the tool. A minimized one is still on the page, but nobody can use it. */
+export function isToolOpen({ view }: RoomState): boolean {
   if (view === undefined || view.closest('[inert]') !== null) return false;
   return view.checkVisibility();
 }
@@ -17,14 +20,38 @@ function isRowInView({ view }: RoomState, waiting: string): boolean {
   return row.contains(document.elementFromPoint(left + width / 2, top + height / 2));
 }
 
-function tellWhoCame(state: RoomState, { name }: Member): void {
-  // The host who just let them in knows, and the open tool lists them. A notification would lie over the tool.
-  const isExpected = state.letIn.delete(name);
-  if (isExpected || isToolOpen(state)) state.api.announce('someoneJoined', 'polite', { name });
-  else state.api.notify('someoneJoined', { values: { name } });
+// The open tool lists who is here, and a notification would lie over it.
+function tellMove(state: RoomState, words: string, name: string): void {
+  if (isToolOpen(state)) state.api.announce(words, 'polite', { name });
+  else state.api.notify(words, { values: { name } });
 }
 
-/** Says who came, or that someone left. The first list only says who is there, so it stays quiet. */
+function tellWhoCame(state: RoomState, { name }: Member): void {
+  // The host who just let them in knows.
+  if (state.letIn.delete(name)) state.api.announce('someoneJoined', 'polite', { name });
+  else if (!state.leaving.has(name)) tellMove(state, 'someoneJoined', name);
+}
+
+function isHere({ shown }: RoomState, name: string): boolean {
+  return shown.kind === 'in' && shown.members.some((member) => member.name === name);
+}
+
+function tellWhoLeft(state: RoomState, { name }: Member): void {
+  clearTimeout(state.leaving.get(name));
+  const timer = setTimeout(() => {
+    state.leaving.delete(name);
+    if (!isHere(state, name)) tellMove(state, 'someoneLeft', name);
+  }, BACK_SOON_MS);
+  state.leaving.set(name, timer);
+}
+
+/** Says nothing more about people who left, because this app has left too. */
+export function forgetWhoLeft({ leaving }: RoomState): void {
+  for (const timer of leaving.values()) clearTimeout(timer);
+  leaving.clear();
+}
+
+/** Says who came and who left. The first list only says who is there, so it stays quiet. */
 export function tellWhoMoved(state: RoomState, now: readonly Member[]): void {
   if (state.shown.kind !== 'in' || state.shown.members.length === 0) return;
   const { members: before, me } = state.shown;
@@ -32,8 +59,8 @@ export function tellWhoMoved(state: RoomState, now: readonly Member[]): void {
     ({ member }) => member !== me && !before.some((old) => old.member === member),
   );
   for (const person of came) tellWhoCame(state, person);
-  const isGone = before.some((old) => !now.some(({ member }) => member === old.member));
-  if (came.length === 0 && isGone) state.api.announce('someoneLeft');
+  const gone = before.filter((old) => !now.some(({ member }) => member === old.member));
+  for (const person of gone) tellWhoLeft(state, person);
 }
 
 function isWaiting({ shown }: RoomState, waiting: string): boolean {

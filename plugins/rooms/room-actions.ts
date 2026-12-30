@@ -1,19 +1,26 @@
-import type { SharedProject, SharingOptions } from '@rbs/plugin-api';
+import type { Project, SharedProject, SharingOptions } from '@rbs/plugin-api';
 import { waitAtDoor } from './door';
-import { CANT_OPEN, isPassRefused, problemKey } from './problems';
+import { isPassRefused, problemKey } from './problems';
 import { readDoorPlace, readJoined, readMadeRoom } from './read-answers';
 import type { DoorPlace, Joined, Seat } from './read-answers';
 import type { Access } from './read-people';
+import {
+  forgetRoom,
+  hasOtherEdits,
+  readName,
+  readRememberedRoom,
+  rememberName,
+} from './remembered';
 import type { RememberedRoom } from './remembered';
-import { forgetRoom, readName, readRememberedRoom, rememberName, rememberRoom } from './remembered';
 import { callRooms, leaveSeat } from './room-calls';
-import { openRoom, sendWaiting } from './room-connection';
+import { comeBack, makeLine, openRoom, takeEdit } from './room-connection';
 import { NO_SPACE_ERRORS, fetchFiles, sendFiles } from './room-files';
-import { closeLine } from './room-line';
+import { closeLine, hasClosed } from './room-line';
 import { holdSeat } from './seat-lock';
 import { makeRoomEvents } from './room-events';
 import { show } from './room-state';
 import type { RoomState } from './room-state';
+import { isToolOpen } from './tell-people';
 import { filesInProject } from './step-parts';
 
 function showProblem(state: RoomState, error: string): void {
@@ -31,19 +38,35 @@ export function leaveRoom(state: RoomState): void {
 }
 
 // Sharing starts before the room is open, so an edit made during the wait goes to the others too.
-function startSharing(
-  state: RoomState,
-  options: Pick<SharingOptions, 'seq' | 'agreedText'>,
-): SharedProject {
+function startSharing(state: RoomState, options: Omit<SharingOptions, 'onWaiting'>): SharedProject {
   const onWaiting = () => {
-    if (state.line !== undefined) void sendWaiting(state.line);
+    if (state.line !== undefined) takeEdit(state.line);
   };
   return state.api.sharing.start({ ...options, onWaiting });
 }
 
-function rememberSeat(state: RoomState, seat: Seat): void {
-  rememberRoom({ ...seat, project: state.api.program.read().id });
-  void holdSeat(seat);
+type PlaceInRoom = { seat: Seat; shared: SharedProject; myIds: readonly string[] };
+
+// A room for the shared project, not open yet. The tool shows it from now on.
+function takeRoom(state: RoomState, name: string, address: string | undefined, place: PlaceInRoom) {
+  const { api, server } = state;
+  const { seat, shared } = place;
+  const events = makeRoomEvents(state, (problem) => {
+    state.line = undefined;
+    forgetRoom();
+    show(state, { kind: 'out', problem });
+    // The open tool says it at its foot.
+    if (!isToolOpen(state)) api.notify(problem, { kind: 'warning' });
+  });
+  const { room, member: me } = seat;
+  state.places = {};
+  state.letIn.clear();
+  const nobody = { members: [], host: '', askers: [], blocks: {} };
+  const status = { isLive: false, isOpening: true };
+  show(state, { kind: 'in', room, me, ...status, access: 'open', ...nobody });
+  const myIds = new Set(place.myIds);
+  state.line = makeLine({ api, server, address, name, events, seat, shared, myIds });
+  return state.line;
 }
 
 async function enter(
@@ -52,8 +75,7 @@ async function enter(
   name: string,
   shared: SharedProject,
 ): Promise<void> {
-  const { api, server } = state;
-  const check = await server.checkFeature('rooms');
+  const check = await state.server.checkFeature('rooms');
   if (!check.isOn) {
     shared.stop();
     showProblem(state, 'no-answer');
@@ -61,27 +83,12 @@ async function enter(
   }
   // Another project was opened during the wait: the room must not change that one.
   if (!shared.isOn()) {
-    leaveSeat(server, seat);
+    leaveSeat(state.server, seat);
     show(state, { kind: 'out' });
     return;
   }
-  const remember = (now: Seat) => {
-    rememberSeat(state, now);
-  };
-  const events = makeRoomEvents(state, remember, (problem) => {
-    state.line = undefined;
-    // After a reload the app may be newer, and able to open the room.
-    if (problem !== CANT_OPEN) forgetRoom();
-    show(state, { kind: 'out', problem });
-    api.notify(problem, { kind: 'warning' });
-  });
-  remember(seat);
-  const { room, member: me } = seat;
-  state.places = {};
-  state.letIn.clear();
-  const nobody = { members: [], host: '', askers: [], blocks: {} };
-  show(state, { kind: 'in', room, me, isLive: false, access: 'open', ...nobody });
-  state.line = openRoom({ api, server, address: check.address, name, events, seat, shared });
+  void holdSeat(seat);
+  openRoom(takeRoom(state, name, check.address, { seat, shared, myIds: [seat.member] }));
 }
 
 /** Who may come into a new room. A password goes only, and always, with `password`. */
@@ -219,55 +226,45 @@ export async function joinRoom(
   else await enter(state, taken.seat, name, shared);
 }
 
-// The open project's id. Undefined while the app is still starting: plugins start before there is a project to read.
-function findOpenProject({ api }: RoomState): string | undefined {
+// The open project. Undefined while the app is still starting: plugins start before there is a project to read.
+function findOpenProject({ api }: RoomState): Project | undefined {
   try {
-    return api.program.read().id;
+    return api.program.read();
   } catch {
     // `program.opened` comes once there is one, and asks again.
     return undefined;
   }
 }
 
-// The room this tab was in, when it can go back to it now.
-async function findRoomToGoBackTo(state: RoomState): Promise<RememberedRoom | undefined> {
+// The room this tab was in, when the open project is still that room's.
+function findRoomToGoBackTo(state: RoomState): RememberedRoom | undefined {
   const remembered = readRememberedRoom();
-  if (remembered === undefined) return undefined;
-  const check = await state.server.checkFeature('rooms');
-  // The server or the project may not be ready yet: this is asked again when either one is.
-  if (!check.isOn || findOpenProject(state) !== remembered.project) return undefined;
-  if (await holdSeat(remembered)) return remembered;
-  // This tab is a copy of one that is still in the room.
+  const open = findOpenProject(state);
+  if (remembered === undefined || remembered.projectId !== open?.id) return undefined;
+  const { shown } = state;
+  if (shown.kind !== 'out' || shown.isBusy === true) return undefined;
+  const isInvitedElsewhere = ![undefined, remembered.seat.room].includes(shown.invitedTo);
+  if (!isInvitedElsewhere && !hasOtherEdits(open, remembered)) return remembered;
+  // The room would take the project back to how it was.
   forgetRoom();
   return undefined;
 }
 
-/** After a reload, goes back to the room this tab was in, if its project is the open one. */
+/** After a reload, goes back to the room this tab was in, if its project is the open one. It shares the project at
+ * once, with the server there or not, so no edit is missed. */
 export async function goBackToRoom(state: RoomState): Promise<void> {
-  const remembered = await findRoomToGoBackTo(state);
-  const { shown } = state;
-  if (remembered === undefined || shown.kind !== 'out') return;
-  if (shown.invitedTo !== undefined || shown.isBusy === true) return;
-  const name = readName();
-  leaveSeat(state.server, remembered);
-  const taken = await takeSeat(state, remembered.room, name, { pass: remembered.pass });
-  if (taken === undefined) {
-    // While the pass may still be good, the next reload tries again: it can be the host's.
-    if (state.shown.kind !== 'out' || state.shown.pass === undefined) forgetRoom();
+  const remembered = findRoomToGoBackTo(state);
+  if (remembered === undefined) return;
+  const { seat, seq, agreedText, waiting, myIds } = remembered;
+  const shared = startSharing(state, { seq, agreedText, waiting });
+  const line = takeRoom(state, readName(), undefined, { seat, shared, myIds });
+  if (await holdSeat(seat)) {
+    if (!hasClosed(line)) await comeBack(line);
     return;
   }
-  const { seat, joined } = taken;
-  if (state.api.program.read().id !== remembered.project) {
-    leaveSeat(state.server, seat);
-    show(state, { kind: 'out' });
-    return;
-  }
-  let shared: SharedProject;
-  try {
-    shared = startSharing(state, { seq: joined.seq, agreedText: joined.project });
-  } catch {
-    giveUpOpening(state, seat);
-    return;
-  }
-  await enter(state, seat, name, shared);
+  // This tab is a copy of one that is still in the room.
+  closeLine(line);
+  state.line = undefined;
+  forgetRoom();
+  show(state, { kind: 'out' });
 }

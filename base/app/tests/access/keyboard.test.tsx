@@ -89,7 +89,7 @@ test('R runs the focused stack', async () => {
   expect(ran).toEqual(['s1']);
 });
 
-test('Screen reader announces block name, slot values and where a block will drop.', async () => {
+test('a screen reader hears the block name, its slot values and where the block will drop', async () => {
   await renderWorkspace();
   const user = userEvent.setup();
   await user.tab();
@@ -159,7 +159,7 @@ test('undo is announced with the words for the label of the step it undid', asyn
   expect(screen.getByRole('status').textContent).toBe('Undid: Delete blocks');
 });
 
-test('Every Logic block can be added, moved, edited and deleted by mouse, touch and keyboard alone.', async () => {
+test('a block can be added, have its picker opened and be deleted by keyboard alone', async () => {
   const { source, view } = await renderWorkspace();
   const user = userEvent.setup();
   await user.tab();

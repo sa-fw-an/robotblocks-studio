@@ -10,11 +10,19 @@ import type {
   PluginContents,
   SentMessage,
 } from '@rbs/plugin-api';
-import type { SoundService } from '../../../plugins/sound/services';
+import type { SoundMicService, SoundService } from '../../../plugins/sound/services';
+import { makeNamesService } from '../../../plugins/sound/instrument-names';
+import { BUILT_IN_INSTRUMENTS } from '../../../plugins/sound/instruments';
 import { catalog } from '../src/catalog';
 import type { PeopleStore } from '@rbs/app';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import type { Base } from '../src/start-base';
+
+// A tool shows the blocks it made, and with no editor there is nothing to scroll to.
+const QUIET_TOOL_WINDOWS: typeof NO_TOOL_WINDOWS = {
+  ...NO_TOOL_WINDOWS,
+  showBlock: () => undefined,
+};
 
 const TICK_SECONDS = 0.025;
 const MOST_TICKS = 1000;
@@ -36,11 +44,13 @@ export function makeTestPlugin(
   return { info, load: () => Promise.resolve(contents) };
 }
 
+const INSTRUMENTS = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
+
 // The whole sound service, playing nothing. A test's own stand-in spreads it and replaces the parts it watches.
 export const quietSoundService: SoundService = {
   registerInstrument: () => undefined,
-  listInstruments: () => [],
-  listTunedInstruments: () => [],
+  listInstruments: () => INSTRUMENTS,
+  listTunedInstruments: () => INSTRUMENTS,
   load: () => Promise.resolve({ failed: [] }),
   play: () => undefined,
   hit: () => undefined,
@@ -55,9 +65,19 @@ export const quietSoundService: SoundService = {
   playPreview: () => () => undefined,
 };
 
+/** A headless run never opens the microphone, so it always hears silence. */
+export const silentMic: SoundMicService = {
+  open: () => Promise.resolve(false),
+  read: () => ({ loudness: 0, hz: 0, sureness: 0 }),
+  close: () => undefined,
+  startRecording: () => Promise.resolve(false),
+  stopRecording: () => Promise.resolve(undefined),
+};
+
 const quietSound = definePlugin({
   start(api) {
     api.services.provide('sound', quietSoundService);
+    api.services.provide('sound.names', makeNamesService(api));
   },
 });
 
@@ -91,7 +111,7 @@ export async function startTestBase(
   const clock = createTestClock();
   const errors: Error[] = [];
   const notified: string[] = [];
-  const toolWindows = settings.toolWindows ?? NO_TOOL_WINDOWS;
+  const toolWindows = settings.toolWindows ?? QUIET_TOOL_WINDOWS;
   const base = await startBase({
     catalog: [...withoutReplaced(testCatalog, extraPlugins), ...extraPlugins],
     chosen,

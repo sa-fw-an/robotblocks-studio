@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "cümle yapıcı",
-    "help": "Cümle yapıcı'yı açmak için tıkla. İçindeki perde, davul ve ritim blokları onun satırlarını ve sütunlarını belirler."
+    "help": "Cümle yapıcı'yı açmak için tıkla. İçindeki perde, davul ve ritim blokları onun satırlarını ve sütunlarını belirler.",
+    "searchWords": "ezgi, melodi, matris, ızgara"
   },
   "tool": {
     "grid": "Cümle ızgarası",

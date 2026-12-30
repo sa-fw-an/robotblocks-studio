@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "temperasiya",
-    "help": "Temperasiya alətini açmaq üçün kliklə. Onun kökləməsindən başlamaq üçün içinə temperasiyanı təyin et bloku qoy."
+    "help": "Temperasiya alətini açmaq üçün kliklə. Onun kökləməsindən başlamaq üçün içinə temperasiyanı təyin et bloku qoy.",
+    "searchWords": "köklənmə, intonasiya, kökləmə"
   },
   "tuning": "Temperasiya",
   "base": "Əsas səs",
@@ -19,6 +20,7 @@
   "ratioOf": "{number}-ci pillənin nisbəti",
   "centsOf": "{number}-ci pillənin sentləri",
   "refused": "Bu uyğun gəlmir: hər pillə əvvəlkindən yüksək və temperasiyanın təkrarlandığı oktavadan aşağı olmalıdır.",
+  "notARatio": "3/2 və ya 1.5 kimi bir nisbət yaz.",
   "circle": "Temperasiyanın hər pilləsi bərabər yarımtonlar dairəsində",
   "playStep": "{number}-ci pilləni səsləndir",
   "table": {
@@ -54,7 +56,7 @@
     "stackRatio": "Fərdi temperasiyada nisbəti üst-üstə qoy",
     "newTemperament": "Yeni temperasiya yarat",
     "renameTemperament": "Temperasiyanın adını dəyiş",
-    "applyPreview": "Əvvəlcə dinlənilən dəyişiklikləri tətbiq et"
+    "applyPreview": "Dəyişiklikləri temperasiyaya tətbiq et"
   },
   "saveScala": ".scl faylı kimi yadda saxla",
   "equalDivision": "Bərabər bölgülər",
@@ -62,7 +64,7 @@
   "toStep": "bu pilləyədək",
   "divisions": "Bölgülər",
   "divide": "Böl",
-  "octaveSpace": "Oktava aralığı",
+  "octaveSpace": "Oktava nisbəti",
   "changeOctave": "Oktavanı dəyiş",
   "scalaProblems": {
     "empty": "Bu .scl faylı boşdur: onda nə təsvir, nə də səslərin sayı var.",

@@ -3,7 +3,8 @@
   "description": "Ein Diagramm, welche Blöcke dein Projekt benutzt, und Zahlen dazu, was es spielt und zeichnet.",
   "statistics": {
     "label": "Statistik",
-    "help": "Klicke, um das Werkzeug Statistik zu öffnen: ein Diagramm der Blöcke, die dein Projekt benutzt, und Zahlen zu den Noten, Trommeln und Schildkröten-Bewegungen, die es spielt."
+    "help": "Klicke, um das Werkzeug Statistik zu öffnen: ein Diagramm der Blöcke, die dein Projekt benutzt, und Zahlen zu den Noten, Trommeln und Schildkröten-Bewegungen, die es spielt.",
+    "searchWords": "zählen, Diagramm, Bericht"
   },
   "refresh": "Aktualisieren",
   "counted": "Statistik aktualisiert.",

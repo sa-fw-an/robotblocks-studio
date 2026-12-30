@@ -1,6 +1,6 @@
 {
   "title": "Akkord qurucusu",
-  "description": "Major, minor və ya modal tonallıqda, məsələn, Re dorikdə bir neçə xanənin zərblərinə Roma rəqəmləri ilə akkordlar qoy, ardıcıllığı eşit və onu blok kimi saxla.",
+  "description": "Zərblərə Roma rəqəmləri ilə akkordlar qoy, ardıcıllığı eşit və onu blok kimi saxla. Major, minor və Re dorik kimi modal tonallıqlarda işləyir.",
   "templates": {
     "chord-builder": "akkord qurucusu"
   },
@@ -9,12 +9,14 @@
     "slots": {
       "bars": "xanələr"
     },
-    "help": "Bu qədər xanəli Akkord qurucusunu açmaq üçün kliklə. Hər xanədə 4 zərb olur, əgər 2, 3 və ya 6 seçməsən. İçindəki Tonallığı təyin et bloku başlanğıc tonallığı seçir."
+    "help": "Bu qədər xanəli Akkord qurucusunu açmaq üçün kliklə. Hər xanədə 4 zərb olur, əgər 2, 3 və ya 6 seçməsən. İçindəki Tonallığı təyin et bloku başlanğıc tonallığı seçir.",
+    "searchWords": "harmoniya, akkordlar"
   },
   "play": "Səsləndir",
   "stop": "Dayandır",
   "clear": "Təmizlə",
   "makeBlocks": "Blok yarat",
+  "updateBlocks": "Blokları yenilə",
   "beatsPerBar": "Xanədə zərb sayı",
   "key": "Tonallıq",
   "keys": {
@@ -177,9 +179,11 @@
     "makeChords": "Akkord blokları yarat",
     "changeKey": "Tonallığı dəyiş"
   },
+  "toolDescription": "Akkord ardıcıllığı qur",
   "more": "Başqa əməliyyatlar",
   "status": "{key}: {beats} zərbdən {placed} zərbdə akkord var",
   "playingStatus": "Səslənir: xanə {bar}, zərb {beat}",
   "made": "Akkord blokları yaradıldı. Geri al onları geri qaytarır.",
+  "updated": "Akkord blokları yeniləndi. Geri al düyməsi onu geri qaytarır.",
   "cutOff": "Artıq sığmayan akkordlar: {count}. Onlar saxlanılır və daha çox zərb və ya xanə ilə geri gəlir."
 }

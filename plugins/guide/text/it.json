@@ -1,1 +1,296 @@
-{}
+{
+  "title": "Guida",
+  "description": "Pagine brevi nell'Aiuto su come creare progetti, con blocchi da provare.",
+  "firstProject": {
+    "title": "Il tuo primo progetto",
+    "about": "Disegna un quadrato e aggiungi un suono.",
+    "square": {
+      "title": "Disegna un quadrato",
+      "text": "Trascina i blocchi qui sotto nello spazio di lavoro, oppure toccali.\nPremi {window.play}. La tartaruga disegna un quadrato sul palco.\nPremi di nuovo {window.play} per rivederlo."
+    },
+    "change": {
+      "title": "Cambia un numero",
+      "text": "Premi il numero sul blocco {turtle.forward.label} e scegline un altro. Poi premi {window.play}. Ora il quadrato è più grande o più piccolo."
+    },
+    "sound": {
+      "title": "Aggiungi un suono",
+      "text": "Metti questo blocco {music.note.label} dentro il blocco {logic.repeat.label}, sotto {turtle.right.label}. Ora ogni lato del quadrato ha un suono."
+    },
+    "undo": {
+      "title": "Hai sbagliato?",
+      "text": "Premi {window.undo}. Toglie la tua ultima modifica. {window.redo} la riporta. Quindi prova pure!"
+    }
+  },
+  "blocks": {
+    "title": "Blocchi",
+    "about": "Trovali, uniscili e toglili.",
+    "find": {
+      "title": "Trova un blocco",
+      "text": "Premi una tavolozza a lato della finestra per vedere i suoi blocchi. Puoi anche scrivere una o più parole di un blocco in {editor.search}.\nTocca un blocco per aggiungerlo, oppure trascinalo dove vuoi."
+    },
+    "snap": {
+      "title": "Unisci i blocchi",
+      "text": "Trascina un blocco vicino a un altro e lascialo andare. Si uniscono.\nQuando trascini un blocco, vengono con lui anche i blocchi sotto. Per spostarne uno solo, apri il suo menu e scegli {editor.takeOutJustThis}. Per aprire il menu di un blocco, clicca con il tasto destro o tienilo premuto."
+    },
+    "mouth": {
+      "title": "Blocchi con una bocca",
+      "text": "Alcuni blocchi hanno una bocca. Quello che ci metti appartiene a quel blocco. {logic.repeat.label} esegue più volte i blocchi nella sua bocca."
+    },
+    "value": {
+      "title": "Blocchi che danno un valore",
+      "text": "Alcuni blocchi entrano in una casella, al posto di un numero o di una parola. Qui {logic.random.label} sceglie quanto lontano va la tartaruga."
+    },
+    "start": {
+      "title": "Dove inizia un programma",
+      "text": "{window.play} esegue ogni pila che ha in cima un blocco {logic.start.label}.\nCon due blocchi {logic.start.label}, le due pile vanno insieme. Ognuna ha la sua tartaruga."
+    },
+    "playFrom": {
+      "title": "Ascolta solo una parte",
+      "text": "Apri il menu di un blocco e scegli {editor.playFromHere}. Il programma parte da quel blocco, con tutto quello che viene prima già fatto.\n{editor.loopThisPart} suona il blocco e quello che ha dentro più e più volte, finché non premi {window.stop}. Se intanto cambi qualcosa, lo senti al giro dopo."
+    },
+    "delete": {
+      "title": "Togli un blocco",
+      "text": "Apri il menu del blocco e scegli {editor.delete}, oppure premi il tasto Delete. Il blocco aspetta in {editor.trash}, così puoi riprenderlo."
+    },
+    "help": {
+      "title": "Che cosa fa un blocco?",
+      "text": "Apri il menu del blocco e scegli {editor.help}. Per leggere di tutti i blocchi, premi {window.help.open} e poi {window.help.blockHelp}."
+    }
+  },
+  "music": {
+    "title": "Musica",
+    "about": "Note, melodie, accordi, velocità e strumenti.",
+    "note": {
+      "title": "Una nota",
+      "text": "Il blocco {music.note.label} dice quanto dura il suono. Il blocco {music.pitch.label} al suo interno dice quanto è acuto.\nIl numero dopo l'altezza è la sua ottava. Un numero più grande suona più acuto."
+    },
+    "tune": {
+      "title": "Una melodia",
+      "text": "Metti le note una sotto l'altra. Suonano dall'alto in basso."
+    },
+    "length": {
+      "title": "Lunga, corta e muta",
+      "text": "Una nota da 1/4 è una semiminima. 1/2 dura il doppio, e 1/8 la metà.\nCon un blocco {music.rest.label} dentro, una nota resta muta per tutta la sua durata."
+    },
+    "chord": {
+      "title": "Un accordo",
+      "text": "Le altezze dentro la stessa nota suonano insieme. Tre o più fanno un accordo."
+    },
+    "speed": {
+      "title": "Veloce o lento",
+      "text": "{music.set-tempo.label} dice quanti battiti suonano in un minuto. Un numero più grande è più veloce. Mettilo sopra le note."
+    },
+    "instrument": {
+      "title": "Scegli uno strumento",
+      "text": "Le note dentro {music.set-instrument.label} suonano con quello strumento. Premi il suo nome per sceglierne un altro."
+    }
+  },
+  "drums": {
+    "title": "Batteria",
+    "about": "Suona un tamburo, crea un ritmo e aggiungilo a una melodia.",
+    "one": {
+      "title": "Un tamburo",
+      "text": "Metti un blocco {drums.play-drum.label} dentro un blocco {music.note.label}. La nota dice quanto aspettare prima della successiva. Premi il nome del tamburo per sceglierne un altro."
+    },
+    "pattern": {
+      "title": "Un ritmo",
+      "text": "{logic.forever.label} suona i tamburi nella sua bocca più e più volte, finché non premi {window.stop}."
+    },
+    "together": {
+      "title": "Tamburi con una melodia",
+      "text": "Dai ai tamburi un blocco {logic.start.label} tutto loro. Così la melodia e i tamburi suonano insieme."
+    }
+  },
+  "drawing": {
+    "title": "Disegno",
+    "about": "Muovi la tartaruga e scegli i suoi colori e le sue linee.",
+    "move": {
+      "title": "Muovi e gira",
+      "text": "{turtle.forward.label} muove la tartaruga e disegna una linea. {turtle.right.label} la fa girare. 90 gradi sono un angolo retto."
+    },
+    "pen": {
+      "title": "Colore e spessore",
+      "text": "{turtle.set-color.label} e {turtle.set-pen-size.label} cambiano le linee che vengono dopo. Le linee già disegnate restano come sono."
+    },
+    "lift": {
+      "title": "Muoviti senza linea",
+      "text": "Dopo {turtle.pen-up.label} la tartaruga si muove ma non disegna. {turtle.pen-down.label} la fa disegnare di nuovo."
+    },
+    "place": {
+      "title": "Vai in un punto",
+      "text": "{turtle.set-xy.label} manda la tartaruga in un punto del palco. Il centro è x 0, y 0. Una x più grande è più a destra, e una y più grande è più in alto."
+    },
+    "fill": {
+      "title": "Riempi una forma",
+      "text": "{turtle.fill.label} colora l'interno della forma che disegni nella sua bocca."
+    },
+    "dance": {
+      "title": "Balla con la musica",
+      "text": "{dance.when-note-plays.label} esegue i suoi blocchi ogni volta che una nota suona in un'altra pila. {dance.when-drum-plays.label} fa lo stesso per un tamburo. Metti questo accanto a una melodia e premi {window.play}."
+    },
+    "stage": {
+      "title": "Il palco",
+      "text": "Il palco ha i suoi pulsanti. Premi {stage.buttons.view} per scegliere una griglia: linee che ti aiutano a trovare un punto. {stage.buttons.clear} toglie il disegno, e i tuoi blocchi restano."
+    }
+  },
+  "actions": {
+    "title": "Azioni e scatole",
+    "about": "Dai un nome ad alcuni blocchi, e conserva un numero per dopo.",
+    "make": {
+      "title": "Crea un'azione",
+      "text": "Il blocco {logic.action.label} dà un nome ai blocchi che ha dentro. Questo si chiama square, “quadrato” in inglese, perché disegna un quadrato. Aspetta finché non lo usi."
+    },
+    "use": {
+      "title": "Usa un'azione",
+      "text": "{logic.do.label} esegue l'azione con lo stesso nome. Usala quante volte vuoi. Se cambi l'azione, cambia dappertutto. Prima aggiungi l'azione qui sopra."
+    },
+    "box": {
+      "title": "Conserva un numero in una scatola",
+      "text": "Una scatola conserva un numero sotto un nome. {logic.set.label} ci mette un numero, {logic.get.label} lo restituisce, e {logic.change-by.label} ci aggiunge qualcosa.\nQui ogni lato è un po' più lungo del precedente, così la tartaruga disegna una spirale."
+    }
+  },
+  "tools": {
+    "title": "Strumenti",
+    "about": "Finestre che ti aiutano a fare musica e a vedere che cosa succede.",
+    "open": {
+      "title": "Apri uno strumento",
+      "text": "Premi {window.rail.tools} a lato della finestra, poi il nome di uno strumento. Sul telefono, {window.phone.tools} è nella barra in basso.\nUno strumento non c'è? Premi {window.rail.add}, poi {window.rail.moreTools}, e accendilo."
+    },
+    "make": {
+      "title": "Fai musica",
+      "text": "In {phrase-maker.title} segni i quadretti di una griglia per scrivere una melodia. In {music-keyboard.title} suoni i tasti di un pianoforte. In {hum.title} canticchi tu la melodia. In {rhythm-maker.title} dividi la linea di un tamburo in un ritmo.\nQuando ti piace quello che senti, lo strumento lo trasforma in blocchi."
+    },
+    "arrange": {
+      "title": "Metti in ordine il tuo brano",
+      "text": "{song-timeline.title} mostra il tuo brano da sinistra a destra. Ogni azione che il tuo blocco inizio suona è un riquadro, largo quanto dura: un'intro, una strofa, un ritornello.\nPremi un riquadro, poi trascinalo in un altro posto, fallo suonare più volte, copialo, rinominalo o toglilo. I blocchi cambiano di conseguenza, e {song-timeline.undo} annulla una modifica.\nIl tuo brano è un'unica lunga pila di blocchi? Premi il riquadro e scegli {song-timeline.actions.makePart}. I blocchi passano in un'azione, e il brano suona uguale."
+    },
+    "perform": {
+      "title": "Suona e canta il tuo brano",
+      "text": "In {play-along.title} le note del tuo brano cadono verso un pianoforte, e tu le suoni. {sing-along.title} mostra le parole della tua canzone e illumina ognuna quando viene cantata.\n{mixer.title} regola il volume di ogni pila. Lì puoi anche rendere muta una pila, o ascoltarla da sola. {groove.title} fa swingare tutto il brano, o lo fa sembrare suonato da persone."
+    },
+    "see": {
+      "title": "Guarda che cosa succede",
+      "text": "{live-score.title} mostra le tue note come spartito. {status.title} mostra numeri che cambiano mentre il programma è in esecuzione. {statistics.title} conta i tuoi blocchi e le tue note."
+    },
+    "lessons": {
+      "title": "Impara passo dopo passo",
+      "text": "{lessons.title}: brevi attività con distintivi da raccogliere."
+    }
+  },
+  "saving": {
+    "title": "Salvare e condividere",
+    "about": "Conserva il tuo progetto e mostralo agli altri.",
+    "itself": {
+      "title": "Si salva da solo",
+      "text": "Il tuo progetto viene conservato in questo browser mentre lavori. Lo ritrovi in {window.start.home}, sotto {window.start.myProjects}.\nSe qualcuno cancella i dati di questo browser, quei progetti spariscono. Quindi tieni un file di quelli a cui tieni."
+    },
+    "open": {
+      "title": "Apri un altro progetto",
+      "text": "Premi il nome del tuo progetto, poi {window.projectMenu.open}. Premi {storage.open} accanto al progetto che vuoi. Quello che avevi aperto resta nella lista.\nPer aggiungere i blocchi di un progetto al tuo, premi i tre puntini accanto e scegli {storage.mergeIn}."
+    },
+    "replace": {
+      "title": "Sostituire o unire?",
+      "text": "Quando il tuo progetto ha dei blocchi, un file o un esempio te lo chiede prima di aprirsi. {storage.openChoice.replace} lo mette al posto del tuo progetto. {storage.openChoice.merge} aggiunge i suoi blocchi ai tuoi.\n{storage.openChoice.replace} conserva prima il tuo vecchio progetto, come punto di salvataggio. Senza punti di salvataggio, va in {storage.recentlyDeleted.title}, in fondo alla lista sotto {window.projectMenu.open}. Lì aspetta 30 giorni, come un progetto che elimini."
+    },
+    "file": {
+      "title": "Tieni un file",
+      "text": "Premi il nome del tuo progetto in cima alla finestra.\nScegli {window.projectMenu.save}. Il tuo browser salva un file.\nSu un altro computer, premi il nome del progetto e scegli {window.projectMenu.open}.\nPremi {storage.openFile} e scegli il file."
+    },
+    "back": {
+      "title": "Torna a una versione precedente",
+      "text": "{save-points.open} nello stesso menu conserva copie con un nome, così puoi tornare a una di loro. Se non lo vedi, accendi {save-points.title} in {window.openSettings}, sotto {window.settings.sections.plugins}."
+    },
+    "share": {
+      "title": "Condividilo",
+      "text": "Premi il nome del progetto, poi {window.projectMenu.export}. Lì puoi creare un'immagine, un suono o uno spartito. Se il tuo progetto usa il microfono, il mouse o i tasti, scegli {export-wav.live.label}. Suona il progetto e registra il suono.\n{export-html.label} crea una pagina che suona il tuo progetto in qualsiasi browser. La lista dipende dai plugin accesi."
+    },
+    "offline": {
+      "title": "Niente internet?",
+      "text": "Dopo che hai aperto l'app una volta con internet, si apre anche senza. Solo quello che ha bisogno di un server deve aspettare."
+    }
+  },
+  "phone": {
+    "title": "Sul telefono",
+    "about": "Orientati con un dito.",
+    "views": {
+      "title": "La barra in basso",
+      "text": "Un telefono mostra una parte alla volta. Tocca {window.phone.blocks}, {window.phone.stage} o {window.phone.tools} per cambiarla. {window.phone.palettes} apre i blocchi che puoi aggiungere."
+    },
+    "add": {
+      "title": "Aggiungi e sposta blocchi",
+      "text": "Tocca un blocco in una tavolozza per aggiungerlo. Per trascinarlo fuori, prima tienilo premuto un momento.\nNello spazio di lavoro, trascina un blocco con il dito. Tienilo premuto per aprire il suo menu."
+    },
+    "look": {
+      "title": "Guardati intorno",
+      "text": "Trascina un punto vuoto per spostare la vista. Usa due dita per vedere i blocchi più grandi o più piccoli."
+    },
+    "bigger": {
+      "title": "Blocchi e parole più grandi",
+      "text": "Apri {window.openSettings}, poi {window.settings.sections.look}. Cambia {window.settings.blockSize.label} o {window.settings.textSize.label}."
+    }
+  },
+  "keyboard": {
+    "title": "Tastiera e lettore di schermo",
+    "about": "Fai tutto senza mouse.",
+    "around": {
+      "title": "Muoviti nella finestra",
+      "text": "{window.shortcuts.rows.spaces.keys} vanno alla parte successiva o precedente della finestra. Il tasto Tab si muove dentro una parte.\nNei blocchi, le frecce su e giù vanno da un blocco all'altro. La freccia destra entra in un blocco, e la freccia sinistra ne esce."
+    },
+    "add": {
+      "title": "Aggiungi un blocco",
+      "text": "Nei blocchi, premi {window.shortcuts.rows.search.keys} per andare alla casella di ricerca.\nScrivi il nome del blocco.\nPremi Invio per aggiungere il primo blocco trovato."
+    },
+    "move": {
+      "title": "Sposta un blocco",
+      "text": "Vai al blocco e premi Invio per prenderlo.\nPremi le frecce per scegliere un posto.\nPremi Invio per lasciarlo, o Esc per rimetterlo dov'era."
+    },
+    "change": {
+      "title": "Cambia un valore",
+      "text": "Vai a una casella con le frecce e premi Invio. Si apre una piccola finestra, dove scegli o scrivi il valore."
+    },
+    "play": {
+      "title": "Suona e ferma",
+      "text": "{window.shortcuts.rows.play.keys} suona. Esc chiude quello che è aperto, o ferma."
+    },
+    "reader": {
+      "title": "Con un lettore di schermo",
+      "text": "Ogni blocco dice il suo nome, i suoi valori e il suo posto nella pila. L'app dice anche che cosa è cambiato, come un blocco spostato o un blocco con un problema."
+    },
+    "all": {
+      "title": "Tutti i tasti",
+      "text": "Premi {window.help.open} e poi {window.help.shortcuts} per vederli tutti."
+    }
+  },
+  "problems": {
+    "title": "Risolvere i problemi",
+    "about": "Che cosa provare quando qualcosa va storto.",
+    "nothing": {
+      "title": "Non succede niente",
+      "text": "Guarda in cima alla tua pila. {window.play} esegue solo le pile che hanno in cima un blocco {logic.start.label}."
+    },
+    "quiet": {
+      "title": "Non si sente niente",
+      "text": "Controlla che l'audio del tuo dispositivo sia acceso. Se vedi “{sound.hints.tapToTurnOn}” in fondo alla finestra, toccalo. Sul telefono è sotto {window.phone.tools}.\nPoi guarda dentro le tue note. Un blocco {music.note.label} senza {music.pitch.label} e senza tamburo dentro resta muto."
+    },
+    "red": {
+      "title": "Un blocco è diventato rosso",
+      "text": "Quel blocco non è riuscito a fare il suo lavoro. Le parole accanto dicono perché. Spesso una casella è vuota: premila e scegli un valore. Poi premi di nuovo {window.play}."
+    },
+    "grey": {
+      "title": "Un blocco è grigio",
+      "text": "Le parole accanto, o nel suo Aiuto, dicono perché. Se il suo plugin è spento, premi lì {plugins.turnOn}. Se questa app non ha quel blocco, eliminalo."
+    },
+    "lost": {
+      "title": "I miei blocchi sono spariti",
+      "text": "Se vedi {editor.showBlocks} nell'angolo dello spazio di lavoro, i tuoi blocchi sono nascosti. Premilo.\nSe no, premi {editor.showAll} in quell'angolo. Se ancora non ci sono, guarda in {editor.trash}, oppure premi {window.undo}."
+    },
+    "missing": {
+      "title": "Non trovo un blocco",
+      "text": "Alcuni blocchi all'inizio non si vedono. Apri {window.openSettings}, poi {window.settings.sections.plugins}, e scegli qualcos'altro sotto {window.settings.whatYouMake.label}."
+    },
+    "slow": {
+      "title": "Trova dove va storto",
+      "text": "{window.step} esegue un blocco alla volta. {window.slow} esegue il programma lentamente. Guarda quale blocco si illumina.\nMentre il programma suona, {window.pause} lo tiene fermo dov'è, e {window.resume} riparte da lì."
+    }
+  }
+}

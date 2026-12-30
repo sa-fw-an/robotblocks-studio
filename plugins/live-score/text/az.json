@@ -3,7 +3,8 @@
   "description": "Proqram səslənərkən onu nota yazısı kimi gör: onun notaları, təbilləri və tısbağa hərəkətləri bir zaman xəttində.",
   "live-score": {
     "label": "canlı partitura",
-    "help": "Canlı partituranı açmaq üçün kliklə: proqramın notaları, təbilləri və tısbağa hərəkətləri səslənərkən nota yazısı kimi çəkilir."
+    "help": "Canlı partituranı açmaq üçün kliklə: proqramın notaları, təbilləri və tısbağa hərəkətləri səslənərkən nota yazısı kimi çəkilir.",
+    "searchWords": "not yazısı, notlar, not sətri"
   },
   "empty": "Partituranı burada görmək üçün Səsləndir düyməsini bas.",
   "turtleNumber": "tısbağa {number}",

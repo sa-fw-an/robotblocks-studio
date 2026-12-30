@@ -15,6 +15,7 @@
     "newName": "新名稱",
     "files": "檔案",
     "noFiles": "這個專案還沒有檔案。",
+    "howToAddFile": "要新增檔案，請用積木下方的「{add}」。",
     "problems": {
       "unreadable": "這個值讀不懂，所以保留上一個正確的值。",
       "tooSmall": "請選 {min} 或更大的數。",
@@ -91,11 +92,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "拼起來。播放。創作。",
+      "tagline": "把積木拼在一起，然後按「播放」",
       "skipIntro": "略過",
       "anyKey": "按任意鍵開始",
       "pickerTitle": "今天誰要來創作？",
-      "pickerAbout": "選出你想先做的東西。它的積木和工具會排在最前面。",
+      "pickerAbout": "選出你想做的東西。它的積木和工具會排在最前面。",
       "pickerHelp": "你隨時可以在「設定」裡更改。用方向鍵選擇，按 Enter 開始。",
       "begin": "開始",
       "skipPicker": "略過",
@@ -105,6 +106,14 @@
       "lastProject": "上一個專案",
       "continue": "繼續",
       "savedWhen": "{when}儲存",
+      "ago": {
+        "yesterday": "昨天",
+        "minutes": "{count} 分鐘前",
+        "hours": "{count} 小時前",
+        "days": "{count} 天前",
+        "months": "{count} 個月前",
+        "years": "{count} 年前"
+      },
       "savedJustNow": "剛剛儲存",
       "newProject": "新專案",
       "newProjectAbout": "從幾個積木開始",
@@ -122,6 +131,8 @@
       "copyOf": "{title} 副本"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "這個瀏覽器裡沒有那個專案。專案會留在製作它的瀏覽器裡。",
+    "languageNotLoaded": "這台裝置上還沒有這種語言。連上網路後就會顯示。",
     "uncaughtFailure": "出了點問題。如果一直發生，請重新載入網頁。",
     "errorDetails": {
       "copy": "複製錯誤詳情",
@@ -197,11 +208,12 @@
       "close": "關閉「關於」",
       "name": "RobotBlocks Studio",
       "version": "版本 {version}",
+      "readPrivacy": "閱讀隱私說明",
       "licenceTitle": "授權",
       "licence": "RobotBlocks Studio 是自由軟體，採用 GNU Affero 通用公共授權條款第 3 版或更新版本（AGPL-3.0-or-later）。",
       "licenceMeaning": "簡單來說：任何人都可以使用、研究、分享和修改它。分享修改過的版本，或在網路上執行給別人用的人，必須用同樣的授權分享它的程式碼。",
       "thanksTitle": "感謝",
-      "builtOn": "建立在先前的開放原始碼成果上：有些範例專案、聲音、表格和程式碼來自其他自由軟體專案。程式碼附帶的 NOTICE.md 檔案寫著是誰做的。",
+      "builtOn": "有些範例專案、聲音、表格和程式碼來自其他自由的開放原始碼專案。程式碼附帶的 NOTICE.md 檔案寫著是誰做的。",
       "translators": "謝謝每一位把這些文字翻譯成其他語言的人。"
     },
     "settings": {
@@ -225,7 +237,7 @@
       },
       "theme": {
         "label": "主題",
-        "help": "淺色、深色、高對比，或跟隨這台裝置。會馬上改變。",
+        "help": "淺色、深色、高對比，或跟隨這台裝置。",
         "light": "淺色",
         "dark": "深色",
         "high-contrast": "高對比",
@@ -292,8 +304,9 @@
     "examples": {
       "title": "範例",
       "close": "關閉範例",
-      "intro": "選一個範例，打開它的副本當作新專案。",
+      "intro": "選一個範例，就會打開它的副本。",
       "missingBlocks": "它的一些積木還沒有加入這個 App",
+      "opening": "正在開啟…",
       "openFailed": "這個範例打不開。請確認你有連上網路，然後再試一次。",
       "search": "尋找範例",
       "noMatches": "沒有符合搜尋的範例。",
@@ -427,6 +440,18 @@
           "keys": "Alt+方向鍵",
           "action": "移動畫面"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "選取全部積木"
+        },
+        "selectMore": {
+          "keys": "Shift+點擊",
+          "action": "選取一個積木，或把它從選取的積木裡移出"
+        },
+        "selectBox": {
+          "keys": "Shift+拖曳",
+          "action": "選取方框裡的積木"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "複製、剪下、貼上、再製"
@@ -493,7 +518,7 @@
       "unknownOne": "有 1 個積木是這個版本的 RobotBlocks Studio 還不認識的，所以不能使用。",
       "unknownMany": "有 {count} 個積木是這個版本的 RobotBlocks Studio 還不認識的，所以不能使用。",
       "newerPlugin": "這個專案使用了比較新的 {plugin} 外掛，所以有些積木還不能使用。",
-      "upgradeFailed": "我們沒辦法更新 {plugin} 的積木，所以暫時不能使用它們。",
+      "upgradeFailed": "我們沒辦法更新 {plugin} 的積木，所以不能使用它們。",
       "missingAsset": "找不到檔案 {name}。",
       "tooManyBlocks": "沒有加入任何東西：一個專案最多只能放 50,000 個積木。"
     },
@@ -570,7 +595,7 @@
       "moreTools": "更多工具",
       "showPanel": "顯示側邊面板",
       "hidePanel": "隱藏側邊面板",
-      "nothingToAdd": "這裡的都已經在你的組合裡了"
+      "nothingToAdd": "沒有更多可以加入的了"
     },
     "phone": {
       "bar": "檢視",
@@ -586,13 +611,33 @@
     "skipToStage": "跳到舞台",
     "skipToRunControls": "跳到執行控制",
     "spaceWithOneBlock": "{space}，1 個積木",
-    "spaceWithBlocks": "{space}，{count} 個積木"
+    "spaceWithBlocks": "{space}，{count} 個積木",
+    "looping": "循環播放中",
+    "findingBlock": "正在找這個積木…",
+    "blockNotReached": "播放時不會執行到這個積木。",
+    "blockTakesNoTime": "這個積木不佔時間，所以不能循環播放。",
+    "loopStarted": "正在循環播放這個部分。按「停止」結束。",
+    "loopEnded": "循環播放結束了。",
+    "privacy": {
+      "title": "隱私",
+      "about": "你在這裡做的東西和你的資料會怎麼處理。",
+      "here": {
+        "title": "在這個瀏覽器裡",
+        "text": "你的專案、專案裡的聲音和圖片，還有你的設定，都保存在這台裝置的這個瀏覽器裡。只有當你儲存檔案並交給別人，或者使用下面列出的功能時，它們才會離開這裡。\n如果你在瀏覽器裡清除這個網站的資料，它們就沒有了。想留下的專案，請也儲存成檔案。\n這個應用程式沒有廣告，沒有追蹤器，也不使用 Cookie。"
+      },
+      "server": {
+        "title": "伺服器",
+        "text": "應用程式的一些功能要用到伺服器，由把這個應用程式放上網路的人執行。應用程式開著的時候，會一直和它保持連線。\n和所有網站一樣，伺服器看得到你的網路位址，並用它來計算每個來訪者發出了多少請求。位址只留在記憶體裡，不會寫進它的檔案或記錄檔。\n它的記錄檔會記下錯誤。錯誤裡可能有專案的名稱，或是傳送內容中的幾個字。\n途中的其他電腦，例如網站代管商的電腦，可能會保留自己的記錄檔，裡面有位址。"
+      }
+    }
   },
   "storage": {
     "myProjects": "我的專案",
     "newProject": "新專案",
     "openFile": "開啟檔案…",
     "open": "開啟",
+    "openNow": "立即開啟",
+    "mergeIn": "合併到這個專案",
     "rename": "重新命名",
     "delete": "刪除",
     "save": "儲存",
@@ -614,6 +659,7 @@
     "exportAll": "全部匯出",
     "importBackup": "匯入備份…",
     "backupFileName": "robotblocks-backup.zip",
+    "backupImported": "備份已匯入。專案：{count}。",
     "downloadOldVersion": "下載舊版本",
     "sameProject": "這個專案已經在「我的專案」裡了：",
     "replace": "取代它",
@@ -627,6 +673,8 @@
     "openChoice": {
       "title": "取代還是合併？",
       "words": "「取代」會打開 {title} 來代替這個專案。「合併」會把它的積木加進這個專案；這個專案的設定不變。",
+      "copyKept": "會先保留這個專案的一份副本。",
+      "copyInRecentlyDeleted": "之後，這個專案的副本會在「最近刪除」裡保留 {days} 天。",
       "replace": "取代",
       "merge": "合併",
       "mergeStep": "合併專案"
@@ -639,13 +687,15 @@
     "updateTitle": "更新已準備好",
     "updateReady": "新版本已經準備好了。做完之後要重新載入嗎？",
     "updateNeeded": "這個版本需要的一個檔案不見了。重新載入來取得新版本。",
+    "missingPartsTitle": "有些部分沒有載入",
+    "missingParts": "有些積木和工具沒能下載。請確認你有連上網路，然後重新載入。",
     "reload": "重新載入",
     "later": "稍後",
     "fileProblems": {
       "notAProject": "這不是 RobotBlocks 專案。",
       "damaged": "這個專案檔案損壞了。",
       "newerFormat": "這個專案是用比較新的 RobotBlocks Studio 做的。重新載入來更新。",
-      "badPath": "這個檔案有些部分放在奇怪的位置，所以我們沒有打開它。",
+      "badPath": "這個檔案的結構不像一個專案，所以我們沒有打開它。",
       "tooManyFiles": "這個檔案的部分太多了（超過 1,000 個）。",
       "projectTooBig": "這個專案太大，打不開（超過 20 MB）。",
       "assetTooBig": "這個檔案裡有聲音或圖片太大了（超過 20 MB）。",
@@ -710,6 +760,9 @@
     "duplicate": "複製一份",
     "duplicateJustThis": "只再製這個積木",
     "takeOutJustThis": "只拿出這個積木",
+    "playFromHere": "從這裡播放",
+    "loopThisPart": "循環播放這個部分",
+    "loopedBlock": "這個積木會一遍又一遍地播放。",
     "copy": "複製",
     "delete": "刪除",
     "addSlot": "加入 {slot}",
@@ -770,6 +823,7 @@
     "search": "尋找外掛",
     "noMatches": "沒有符合搜尋的外掛。",
     "reset": "恢復成預設集",
+    "beyondPreset": "預設集以外開啟的外掛：{count}",
     "turnAllOn": "全部開啟",
     "turnAllOff": "全部關閉",
     "tagNeeds": "需要 {names}",

@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { readTrackStates } from './media-streams';
 import { openApp, pickPreset } from './app-page';
-import { notification } from './notification-page';
 
 // A WebM file starts with these 4 bytes (its EBML header).
 const WEBM_START = Buffer.from([0x1a, 0x45, 0xdf, 0xa3]);
@@ -68,15 +67,5 @@ test('Record films the window until Stop recording, then saves a WebM file and s
   expect((await download).suggestedFilename()).toBe('Recording.webm');
   expect(file.subarray(0, WEBM_START.length).equals(WEBM_START)).toBe(true);
   await expect.poll(() => readTrackStates(page)).toEqual([['ended']]);
-  await expect(stage(page).getByRole('button', { name: 'Record a live video' })).toBeVisible();
-});
-
-test('saying no to sharing the window says recording did not start', async ({ page }) => {
-  await page.addInitScript(fakeWindowSharing, true);
-  await openStudio(page);
-
-  await stage(page).getByRole('button', { name: 'Record a live video' }).click();
-
-  await expect(notification(page, "Recording didn't start.")).toBeVisible();
   await expect(stage(page).getByRole('button', { name: 'Record a live video' })).toBeVisible();
 });

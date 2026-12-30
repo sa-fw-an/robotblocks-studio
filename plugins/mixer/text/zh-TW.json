@@ -1,10 +1,23 @@
 {
   "title": "混音器",
+  "description": "設定每個積木串的音量，也可以靜音或獨奏。",
+  "toolLine": "調好每個積木串的音量平衡",
   "play": "播放",
   "stop": "停止",
+  "song": "整首歌",
+  "stacks": "會發出聲音的積木串",
   "turtle": "海龜 {number}",
+  "volumeOf": "{name}的音量",
   "mute": "靜音",
   "muteOf": "靜音: {name}",
   "solo": "獨奏",
-  "soloOf": "獨奏: {name}"
+  "soloOf": "獨奏: {name}",
+  "showBlocks": "{name}：顯示它的積木",
+  "noStacks": "在「啟動」積木裡放一個音符，它的音量就會顯示在這裡。",
+  "status": {
+    "none": "還沒有會發出聲音的東西。",
+    "all": "拖動滑桿來調整混音。只畫圖的積木串不會列在這裡。",
+    "muted": "{count} 個積木串裡能聽到 {heard} 個。其他的已靜音。",
+    "solo": "獨奏已開啟：{count} 個積木串裡能聽到 {heard} 個。"
+  }
 }

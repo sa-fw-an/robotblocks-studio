@@ -64,7 +64,7 @@ test('run time 0 is booked at clock now plus the look-ahead', async () => {
   expect(engine.time.now()).toBe(3);
 });
 
-test('`forever` with nothing inside does not freeze the page.', async () => {
+test('forever with nothing inside does not freeze the page', async () => {
   const project = makeProject(
     {
       s1: { name: 'test.start', inside: { do: 'f1' } },

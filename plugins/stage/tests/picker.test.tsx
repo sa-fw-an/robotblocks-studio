@@ -16,7 +16,8 @@ function FakeWheel({ picker, rings, startText, onPick, read }: WheelProps) {
   const change = (newText: string) => {
     setText(newText);
     const value = read(newText);
-    if (value !== undefined) picker.preview(value);
+    if (value === undefined) picker.clearPreview();
+    else picker.preview(value);
   };
   return (
     <div>
@@ -61,6 +62,7 @@ async function showPicker(value: PlainValue) {
       commit={(committed) => {
         commits.push(committed);
       }}
+      clearPreview={() => undefined}
       cancel={() => undefined}
     />,
   );
@@ -123,6 +125,16 @@ test('typed text that is not a colour is not previewed', async () => {
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'blue-ish' } });
 
   expect(previews).toEqual([]);
+});
+
+test('the swatch goes back to the slot’s colour while the typed text is not one', async () => {
+  await showPicker(70);
+  const before = swatchColor();
+
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: '0' } });
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: '0, 5' } });
+
+  expect(swatchColor()).toBe(before);
 });
 
 test('the named colours each have a button, named by its colour', async () => {

@@ -7,6 +7,7 @@
   "nothingPlayedYet": "Bu çalışmada henüz hiç nota çalmadı, bu yüzden kaydedilecek bir şey yok.",
   "record-notation": {
     "label": "notayı kaydet",
-    "help": "Bu kümenin buradan sonra çaldığı notaları kaydetme blokları için kaydetmeye başlar. Bir küme kaydedince, kaydetme blokları yalnızca kaydedilen notaları yazar."
+    "help": "Bu kümenin buradan sonra çaldığı notaları kaydetme blokları için kaydetmeye başlar. Bir küme kaydedince, kaydetme blokları yalnızca kaydedilen notaları yazar.",
+    "searchWords": "nota kâğıdı, partisyon, porte"
   }
 }

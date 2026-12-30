@@ -9,6 +9,7 @@
 
 .rbs-window[data-phone-view] .rbs-toolbar-start {
   flex: 1;
+  container-type: inline-size;
 }
 
 /* The title's box may shrink, so a long title is cut with "…" instead of pushing undo and redo over the buttons.
@@ -16,6 +17,13 @@
    More. Any more and the base's own buttons would lie over each other on a 360 px phone. */
 .rbs-window[data-phone-view] .rbs-toolbar-start > .rbs-space-item:has(.rbs-title) {
   min-width: calc(2 * var(--rbs-touch) + 0.375rem);
+}
+
+/* A long save state is cut short too, but not one with a button in it. */
+.rbs-window[data-phone-view] .rbs-title-save:not(:has(button)) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Undo's hairline already sets the title apart, so the title gives its end padding back to the row. */
@@ -220,8 +228,32 @@
   border-radius: 0;
 }
 
-/* The narrowest phones leave out the title's arrow and the hairline after it, so a short name isn't cut. */
-@media (max-width: 379px) {
+/* Under 360 px the toolbar's seven buttons take the whole width, so nothing is left between them. */
+@media (max-width: 359px) {
+  .rbs-window[data-phone-view] :is(.rbs-toolbar, .rbs-toolbar-start, .rbs-toolbar-end) {
+    column-gap: 0;
+  }
+
+  .rbs-window[data-phone-view] .rbs-toolbar {
+    padding-inline: 4px;
+  }
+
+  .rbs-window[data-phone-view] :is(.rbs-toolbar-brand, .rbs-undo-redo) {
+    gap: 0;
+  }
+
+  .rbs-window[data-phone-view] .rbs-toolbar-start > .rbs-space-item:has(.rbs-title) {
+    min-width: calc(2 * var(--rbs-touch));
+  }
+
+  .rbs-window[data-phone-view] .rbs-title-name {
+    translate: none;
+  }
+}
+
+/* The narrowest phones, and bigger text, leave out the title's arrow and the hairline after it, so a short name isn't
+   cut. Only the toolbar's start can measure this: a page query can't see the text size. */
+@container (max-width: 13.75rem) {
   .rbs-window[data-phone-view] .rbs-title-name > .rbs-icon {
     display: none;
   }
@@ -253,6 +285,8 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow-wrap: anywhere;
+    /* From the page's side the "…" of the second line would hang out of the box. */
+    text-align: start;
     white-space: normal;
   }
 
@@ -300,11 +334,6 @@
   }
 }
 
-.rbs-window[data-phone-view] .rbs-setting-row,
-.rbs-window[data-phone-view] .rbs-choice-buttons {
-  flex-wrap: wrap;
-}
-
 /* Held sideways a phone is wide but short: the run controls share the toolbar's one row, and the bottom bar puts
    each icon beside its word, so the blocks keep the height. */
 @media (min-width: 600px) {
@@ -312,14 +341,23 @@
     flex-wrap: nowrap;
   }
 
-  .rbs-window[data-phone-view] .rbs-toolbar-end {
-    flex: 1;
-    justify-content: flex-end;
+  /* It keeps room for the app icon, the title's touch target, Undo and Redo. */
+  .rbs-window[data-phone-view] .rbs-toolbar-start {
+    flex: 0 1 auto;
+    min-width: calc(4 * var(--rbs-touch) + 1.375rem);
   }
 
   .rbs-window[data-phone-view] .rbs-run {
     order: 0;
     flex-basis: auto;
+  }
+
+  .rbs-window[data-phone-view] .rbs-run:has(.rbs-run-hint, .rbs-run-sign) {
+    flex-shrink: 1;
+  }
+
+  .rbs-window[data-phone-view] .rbs-run:not(:has(.rbs-run-hint, .rbs-run-sign)) {
+    flex-wrap: nowrap;
   }
 
   .rbs-phone-bar button {

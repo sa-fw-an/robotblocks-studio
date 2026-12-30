@@ -15,6 +15,7 @@
     "newName": "새 이름",
     "files": "파일",
     "noFiles": "이 프로젝트에는 아직 파일이 없어요.",
+    "howToAddFile": "파일을 넣으려면 블록 아래의 “{add}”를 사용하세요.",
     "problems": {
       "unreadable": "읽을 수 없어서 마지막으로 올바른 값을 그대로 둬요.",
       "tooSmall": "{min} 이상을 고르세요.",
@@ -91,11 +92,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "끼우고. 재생하고. 만들어요.",
+      "tagline": "블록을 끼워 맞추고 재생을 누르세요",
       "skipIntro": "건너뛰기",
       "anyKey": "아무 키나 눌러 시작하세요",
       "pickerTitle": "오늘은 누가 만들어요?",
-      "pickerAbout": "먼저 무엇을 만들고 싶은지 고르세요. 그에 맞는 블록과 도구가 먼저 보여요.",
+      "pickerAbout": "무엇을 만들고 싶은지 고르세요. 그에 맞는 블록과 도구가 먼저 보여요.",
       "pickerHelp": "설정에서 언제든 바꿀 수 있어요. 화살표 키로 고르고 Enter로 시작하세요.",
       "begin": "시작",
       "skipPicker": "건너뛰기",
@@ -105,6 +106,14 @@
       "lastProject": "마지막 프로젝트",
       "continue": "이어서 하기",
       "savedWhen": "{when}에 저장됨",
+      "ago": {
+        "yesterday": "어제",
+        "minutes": "{count}분 전",
+        "hours": "{count}시간 전",
+        "days": "{count}일 전",
+        "months": "{count}개월 전",
+        "years": "{count}년 전"
+      },
       "savedJustNow": "방금 저장됨",
       "newProject": "새 프로젝트",
       "newProjectAbout": "블록 몇 개로 시작해요",
@@ -122,6 +131,8 @@
       "copyOf": "{title} 사본"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "그 프로젝트는 이 브라우저에 없어요. 프로젝트는 만든 브라우저에만 있어요.",
+    "languageNotLoaded": "이 언어는 아직 이 기기에 없어요. 온라인이 되면 보여요.",
     "uncaughtFailure": "문제가 생겼어요. 계속 그러면 페이지를 새로 고치세요.",
     "errorDetails": {
       "copy": "오류 정보 복사",
@@ -197,11 +208,12 @@
       "close": "정보 닫기",
       "name": "RobotBlocks Studio",
       "version": "버전 {version}",
+      "readPrivacy": "개인정보 보호 읽어 보기",
       "licenceTitle": "라이선스",
       "licence": "RobotBlocks Studio는 GNU Affero 일반 공중 사용 허가서 버전 3 이상(AGPL-3.0-or-later)을 따르는 자유 소프트웨어예요.",
       "licenceMeaning": "쉽게 말하면, 누구나 사용하고, 공부하고, 나누고, 고칠 수 있어요. 고친 것을 나누거나 다른 사람이 쓰도록 온라인에서 실행하는 사람은 그 코드를 같은 라이선스로 나눠야 해요.",
       "thanksTitle": "고마운 분들",
-      "builtOn": "먼저 나온 오픈 소스 작업 위에 만들었어요. 예제 프로젝트, 소리, 표, 코드 일부는 다른 자유 프로젝트에서 왔어요. 누가 만들었는지는 코드와 함께 있는 NOTICE.md 파일에 적혀 있어요.",
+      "builtOn": "예제 프로젝트, 소리, 표, 코드 일부는 다른 자유 오픈 소스 프로젝트에서 왔어요. 누가 만들었는지는 코드와 함께 있는 NOTICE.md 파일에 적혀 있어요.",
       "translators": "낱말을 다른 언어로 번역해 준 모든 분께 고마워요."
     },
     "settings": {
@@ -225,7 +237,7 @@
       },
       "theme": {
         "label": "테마",
-        "help": "밝게, 어둡게, 고대비, 또는 이 기기 따르기. 바로 바뀌어요.",
+        "help": "밝게, 어둡게, 고대비, 또는 이 기기 따르기.",
         "light": "밝게",
         "dark": "어둡게",
         "high-contrast": "고대비",
@@ -292,8 +304,9 @@
     "examples": {
       "title": "예제",
       "close": "예제 닫기",
-      "intro": "예제를 고르면 그 사본이 새 프로젝트로 열려요.",
+      "intro": "예제를 고르면 복사본이 열려요.",
       "missingBlocks": "이 예제의 블록 중 일부는 아직 앱에 없어요",
+      "opening": "여는 중…",
       "openFailed": "이 예제를 열 수 없었어요. 인터넷에 연결돼 있는지 확인하고 다시 해 보세요.",
       "search": "예제 찾기",
       "noMatches": "찾는 예제가 없어요.",
@@ -427,6 +440,18 @@
           "keys": "Alt+화살표 키",
           "action": "화면 옮기기"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "모든 블록 선택하기"
+        },
+        "selectMore": {
+          "keys": "Shift+클릭",
+          "action": "블록을 선택하거나 선택에서 빼기"
+        },
+        "selectBox": {
+          "keys": "Shift+드래그",
+          "action": "네모 안의 블록 선택하기"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "복사, 잘라내기, 붙여넣기, 복제"
@@ -490,10 +515,10 @@
       "needsPluginMany": "블록 {count}개에 {plugin} 플러그인이 필요해요.",
       "notInAppOne": "블록 1개를 이 앱에서 쓸 수 없어요. 그래서 회색 블록으로 보이고, 묶음이 그 블록에 오면 멈춰요.",
       "notInAppMany": "블록 {count}개를 이 앱에서 쓸 수 없어요. 그래서 회색 블록으로 보이고, 묶음이 그런 블록에 오면 멈춰요.",
-      "unknownOne": "블록 1개는 이 버전의 RobotBlocks Studio에서 처음 보는 블록이라 쓸 수 없어요.",
-      "unknownMany": "블록 {count}개는 이 버전의 RobotBlocks Studio에서 처음 보는 블록이라 쓸 수 없어요.",
+      "unknownOne": "블록 1개는 이 버전의 RobotBlocks Studio가 모르는 블록이라 쓸 수 없어요.",
+      "unknownMany": "블록 {count}개는 이 버전의 RobotBlocks Studio가 모르는 블록이라 쓸 수 없어요.",
       "newerPlugin": "이 프로젝트는 더 새로운 {plugin} 플러그인을 써서 아직 쓸 수 없는 블록이 있어요.",
-      "upgradeFailed": "{plugin} 블록을 업데이트하지 못해서 지금은 쓸 수 없어요.",
+      "upgradeFailed": "{plugin} 블록을 업데이트하지 못해서 쓸 수 없어요.",
       "missingAsset": "{name} 파일이 없어요.",
       "tooManyBlocks": "아무것도 넣지 않았어요. 프로젝트에는 블록을 50,000개까지만 넣을 수 있어요."
     },
@@ -570,7 +595,7 @@
       "moreTools": "도구 더 보기",
       "showPanel": "옆 패널 보이기",
       "hidePanel": "옆 패널 숨기기",
-      "nothingToAdd": "여기 있는 것은 모두 이미 들어 있어요"
+      "nothingToAdd": "더 추가할 것이 없어요"
     },
     "phone": {
       "bar": "화면",
@@ -586,13 +611,33 @@
     "skipToStage": "무대로 건너뛰기",
     "skipToRunControls": "실행 버튼으로 건너뛰기",
     "spaceWithOneBlock": "{space}, 블록 1개",
-    "spaceWithBlocks": "{space}, 블록 {count}개"
+    "spaceWithBlocks": "{space}, 블록 {count}개",
+    "looping": "반복 중",
+    "findingBlock": "이 블록을 찾는 중…",
+    "blockNotReached": "재생해도 이 블록까지 가지 않아요.",
+    "blockTakesNoTime": "이 블록은 시간이 걸리지 않아서 반복해서 재생할 수 없어요.",
+    "loopStarted": "이 부분을 반복하고 있어요. 정지를 누르면 끝나요.",
+    "loopEnded": "반복이 끝났어요.",
+    "privacy": {
+      "title": "개인정보 보호",
+      "about": "여기에서 만든 것과 내 데이터가 어떻게 다뤄지는지 알려 줘요.",
+      "here": {
+        "title": "이 브라우저 안",
+        "text": "프로젝트와 그 소리, 그림, 그리고 설정은 이 기기의 이 브라우저에 보관돼요. 내가 파일로 저장해서 누군가에게 주거나, 아래에 이름이 나온 기능을 쓸 때만 밖으로 나가요.\n브라우저에서 이 사이트의 데이터를 지우면 모두 사라져요. 간직하고 싶은 프로젝트는 파일로도 저장하세요.\n이 앱에는 광고도 추적기도 없고, 쿠키도 쓰지 않아요."
+      },
+      "server": {
+        "title": "서버",
+        "text": "앱의 일부 기능은 서버를 써요. 이 앱을 인터넷에 올린 사람이 운영하는 서버예요. 앱이 열려 있는 동안에는 서버에 계속 연결되어 있어요.\n모든 웹사이트처럼 서버도 내 네트워크 주소를 봐요. 한 사람이 얼마나 많이 요청하는지 세는 데 써요. 주소는 메모리에만 두고, 파일이나 로그에는 적지 않아요.\n로그에는 오류가 남아요. 오류에는 프로젝트 이름이나 보낸 말 몇 마디가 들어갈 수 있어요.\n웹 호스트의 컴퓨터처럼 중간에 있는 다른 컴퓨터는 주소가 담긴 로그를 따로 남길 수 있어요."
+      }
+    }
   },
   "storage": {
     "myProjects": "내 프로젝트",
     "newProject": "새 프로젝트",
     "openFile": "파일 열기…",
     "open": "열기",
+    "openNow": "지금 열기",
+    "mergeIn": "이 프로젝트에 합치기",
     "rename": "이름 바꾸기",
     "delete": "삭제",
     "save": "저장",
@@ -614,6 +659,7 @@
     "exportAll": "모두 내보내기",
     "importBackup": "백업 가져오기…",
     "backupFileName": "robotblocks-backup.zip",
+    "backupImported": "백업을 가져왔어요. 프로젝트: {count}개.",
     "downloadOldVersion": "예전 버전 다운로드",
     "sameProject": "이 프로젝트는 이미 내 프로젝트에 있어요:",
     "replace": "바꾸기",
@@ -627,6 +673,8 @@
     "openChoice": {
       "title": "바꿀까요, 합칠까요?",
       "words": "바꾸기를 누르면 이 프로젝트 대신 {title}이(가) 열려요. 합치기를 누르면 그 블록이 이 프로젝트에 더해지고, 이 프로젝트의 설정은 그대로예요.",
+      "copyKept": "먼저 이 프로젝트의 복사본을 남겨 둬요.",
+      "copyInRecentlyDeleted": "그런 다음 이 프로젝트의 복사본이 최근에 지운 것에 {days}일 동안 남아요.",
       "replace": "바꾸기",
       "merge": "합치기",
       "mergeStep": "프로젝트 합치기"
@@ -639,13 +687,15 @@
     "updateTitle": "업데이트 준비됨",
     "updateReady": "새 버전이 준비됐어요. 다 하면 새로 고칠까요?",
     "updateNeeded": "이 버전에 필요한 파일이 없어졌어요. 새로 고쳐서 새 버전을 받으세요.",
+    "missingPartsTitle": "일부를 불러오지 못했어요",
+    "missingParts": "블록과 도구 몇 개를 내려받지 못했어요. 인터넷에 연결돼 있는지 확인한 다음 새로 고치세요.",
     "reload": "새로 고침",
     "later": "나중에",
     "fileProblems": {
       "notAProject": "RobotBlocks 프로젝트가 아니에요.",
       "damaged": "이 프로젝트 파일이 망가졌어요.",
       "newerFormat": "이 프로젝트는 더 새로운 RobotBlocks Studio로 만들었어요. 새로 고쳐서 업데이트하세요.",
-      "badPath": "이 파일은 이상한 곳에 있는 부분이 있어서 열지 않았어요.",
+      "badPath": "이 파일은 프로젝트 형식으로 되어 있지 않아서 열지 않았어요.",
       "tooManyFiles": "이 파일은 부분이 너무 많아요 (1,000개 넘음).",
       "projectTooBig": "이 프로젝트는 너무 커서 열 수 없어요 (20 MB 넘음).",
       "assetTooBig": "이 파일 안의 소리나 그림이 너무 커요 (20 MB 넘음).",
@@ -710,6 +760,9 @@
     "duplicate": "복제",
     "duplicateJustThis": "이 블록만 복제",
     "takeOutJustThis": "이 블록만 꺼내기",
+    "playFromHere": "여기부터 재생",
+    "loopThisPart": "이 부분 반복",
+    "loopedBlock": "이 블록은 계속 반복해서 재생돼요.",
     "copy": "복사",
     "delete": "삭제",
     "addSlot": "{slot} 넣기",
@@ -770,6 +823,7 @@
     "search": "플러그인 찾기",
     "noMatches": "찾는 플러그인이 없어요.",
     "reset": "프리셋대로 되돌리기",
+    "beyondPreset": "프리셋 말고 더 켜진 플러그인: {count}",
     "turnAllOn": "모두 켜기",
     "turnAllOff": "모두 끄기",
     "tagNeeds": "{names} 필요",

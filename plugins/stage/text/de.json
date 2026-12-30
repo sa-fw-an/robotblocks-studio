@@ -44,8 +44,8 @@
     "namedColors": "Farben mit Namen",
     "colors": {
       "red": "rot",
-      "orange": "Orange",
-      "yellow": "Gelb",
+      "orange": "orange",
+      "yellow": "gelb",
       "green": "grün",
       "blue": "blau",
       "purple": "lila"
@@ -60,7 +60,8 @@
     "slots": {
       "color": "Farbe"
     },
-    "help": "Füllt die Bühne hinter der Zeichnung mit einer Farbe."
+    "help": "Füllt die Bühne hinter der Zeichnung mit einer Farbe.",
+    "searchWords": "Farbe, Papier, Kulisse"
   },
   "show-grid": {
     "label": "Raster zeigen",
@@ -73,7 +74,8 @@
       "cartesian": "Kartesisch",
       "polar": "polar",
       "cartesian-polar": "Kartesisch und polar"
-    }
+    },
+    "searchWords": "Gitter, Achsen, Linien"
   },
   "scroll": {
     "label": "scrollen",
@@ -81,7 +83,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Verschiebt die Ansicht über die Bühne um x und y, sodass du einen anderen Teil der Zeichnung siehst."
+    "help": "Verschiebt die Ansicht über die Bühne um x und y, sodass du einen anderen Teil der Zeichnung siehst.",
+    "searchWords": "bewegen, Ansicht"
   },
   "left": {
     "label": "links",
@@ -101,11 +104,13 @@
   },
   "width": {
     "label": "Breite",
-    "help": "Wie breit die Bühne ist, vom linken bis zum rechten Rand."
+    "help": "Wie breit die Bühne ist, vom linken bis zum rechten Rand.",
+    "searchWords": "Größe, Bildschirm, breit"
   },
   "height": {
     "label": "Höhe",
-    "help": "Wie hoch die Bühne ist, vom unteren bis zum oberen Rand."
+    "help": "Wie hoch die Bühne ist, vom unteren bis zum oberen Rand.",
+    "searchWords": "Größe, Bildschirm, hoch"
   },
   "fixed-color": {
     "label": "Farbe",

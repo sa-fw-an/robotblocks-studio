@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "音律",
-    "help": "点击打开音律工具。在里面放一个设置音律积木，就会从它的律制开始。"
+    "help": "点击打开音律工具。在里面放一个设置音律积木，就会从它的律制开始。",
+    "searchWords": "调律, 调音, 平均律"
   },
   "tuning": "音律",
   "base": "基础音高",
@@ -19,6 +20,7 @@
   "ratioOf": "第 {number} 级的比率",
   "centsOf": "第 {number} 级的音分",
   "refused": "这样不行：每一级都必须比前一级高，并且比八度低，音律会在八度处重复。",
+  "notARatio": "请输入一个比例，比如 3/2 或 1.5。",
   "circle": "把音律的每一级画在一个等分半音的圆上",
   "playStep": "播放第 {number} 级",
   "table": {
@@ -54,7 +56,7 @@
     "stackRatio": "在自定义音律里叠加一个比率",
     "newTemperament": "新建一个音律",
     "renameTemperament": "重命名一个音律",
-    "applyPreview": "应用先试听过的修改"
+    "applyPreview": "把修改应用到音律"
   },
   "saveScala": "保存为 .scl 文件",
   "equalDivision": "平均分级",
@@ -62,7 +64,7 @@
   "toStep": "到第几级",
   "divisions": "等分数",
   "divide": "等分",
-  "octaveSpace": "八度范围",
+  "octaveSpace": "八度比例",
   "changeOctave": "修改八度",
   "scalaProblems": {
     "empty": "这个 .scl 文件是空的：它没有说明，也没有音高数量。",

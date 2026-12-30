@@ -3,6 +3,7 @@ import { cleanup } from '@testing-library/react';
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showLiveScore } from './show-live-score';
+import { notePlayed } from './note-played';
 
 afterEach(() => {
   cleanup();
@@ -122,24 +123,20 @@ test("a right turn's arrow points right of its stem and a left turn's left, not 
   expect(Math.max(...arrowXs('left'))).toBeLessThan(0);
 });
 
-test("the path strip sits above the turtle clef, one square per bar, its bar's lines in the accent", async () => {
-  const liveScore = await showLiveScore();
-  const notePlayed = (start: number, wholeNotesPlayed: string): SentMessage => ({
-    name: 'music.notePlayed',
-    data: {
-      thread: 1,
-      pitches: [],
-      drums: ['drums.snare'],
-      start,
-      length: 2,
-      wholeNotesPlayed,
-      noteValue: '1',
-      block: 'n1',
-    },
-    runTime: start,
+const drumBar = (start: number, wholeNotesPlayed: string) =>
+  notePlayed({
+    pitches: [],
+    drums: ['drums.snare'],
+    start,
+    length: 2,
+    wholeNotesPlayed,
+    noteValue: '1',
   });
 
-  await liveScore.send(notePlayed(0, '0'), moved(0, {}), notePlayed(2, '1'));
+test("the path strip sits above the turtle clef, one square per bar, its bar's lines in the accent", async () => {
+  const liveScore = await showLiveScore();
+
+  await liveScore.send(drumBar(0, '0'), moved(0, {}), drumBar(2, '1'));
 
   const staves = [...document.querySelectorAll('[data-staff]')].map((staff) =>
     staff.getAttribute('data-staff'),
@@ -153,13 +150,8 @@ test("the path strip sits above the turtle clef, one square per bar, its bar's l
 
 test('a bar of the path strip draws all the lines before it as one path, however many there are', async () => {
   const liveScore = await showLiveScore();
-  const notePlayed = (start: number, wholeNotesPlayed: string): SentMessage => ({
-    name: 'music.notePlayed',
-    data: { thread: 1, drums: ['drums.snare'], start, length: 2, wholeNotesPlayed, noteValue: '1' },
-    runTime: start,
-  });
 
-  await liveScore.send(notePlayed(0, '0'), moved(0, {}), moved(1, {}), notePlayed(2, '1'));
+  await liveScore.send(drumBar(0, '0'), moved(0, {}), moved(1, {}), drumBar(2, '1'));
 
   const second = document.querySelector('[data-path-bar="2"]');
   expect(second?.querySelectorAll('.live-score-path-line')).toHaveLength(1);

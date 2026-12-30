@@ -7,6 +7,7 @@
     "slots": {
       "file": "file"
     },
-    "help": "Salva come file ABC la musica che questa esecuzione ha suonato finora."
+    "help": "Salva come file ABC la musica che questa esecuzione ha suonato finora.",
+    "searchWords": "esportare, notazione, scaricare"
   }
 }

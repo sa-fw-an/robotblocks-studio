@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' ne peut pas être utilisé comme nom de variable. Choisis-en un autre, s'il te plaît.",
-    "noVariable": "Il n'y a pas de variable appelée '{name}'.",
+    "noVariable": "Il n'y a pas de variable appelée '{name}'. Définis-la d'abord, ou vérifie le nom.",
     "variableNotNumber": "La variable '{name}' doit contenir un nombre pour qu'on puisse la changer.",
-    "noAction": "Il n'y a pas d'action appelée '{name}'.",
-    "twoActions": "Il y a deux actions appelées '{name}'.",
-    "noReturnValue": "L'action '{name}' n'a pas rendu de valeur.",
+    "noAction": "Il n'y a pas d'action appelée '{name}'. Vérifie le nom, ou crée un bloc action qui le porte.",
+    "twoActions": "Il y a deux actions appelées '{name}'. Renomme l'une des deux.",
+    "noReturnValue": "L'action '{name}' n'a pas rendu de valeur. Ajoute-lui un bloc renvoyer.",
     "notInAction": "Ceci ne marche que dans une action.",
     "notInSwitch": "Ceci ne marche que dans un bloc « selon ».",
-    "noInput": "Cette action n'a pas reçu d'entrée numéro {number}.",
+    "noInput": "Cette action n'a pas reçu l'entrée {number}. Ajoute-la au bloc faire ou calculer qui lance l'action.",
     "divideByZero": "On ne peut pas diviser par zéro.",
-    "noAnswer": "Il n'y a pas de réponse pour ça.",
+    "noAnswer": "Il n'y a pas de réponse pour ça, ou elle est trop grande pour être affichée. Essaie d'autres nombres.",
     "negativeSquareRoot": "On ne peut pas prendre la racine carrée de {value}, parce que c'est moins que zéro.",
     "notFromMinusOneToOne": "Il faut un nombre de −1 à 1, mais c'est {value}.",
     "emptyRange": "Depuis bas et depuis haut doivent être des nombres différents.",
@@ -35,18 +35,21 @@
     "slots": {
       "times": "fois"
     },
-    "help": "Lance les blocs à l'intérieur encore et encore, autant de fois que tu le dis."
+    "help": "Lance les blocs à l'intérieur encore et encore, autant de fois que tu le dis.",
+    "searchWords": "boucle, encore, fois, pour, deux fois"
   },
   "forever": {
     "label": "toujours",
-    "help": "Lance les blocs à l'intérieur encore et encore, jusqu'à l'arrêt du programme."
+    "help": "Lance les blocs à l'intérieur encore et encore, jusqu'à l'arrêt du programme.",
+    "searchWords": "boucle, sans fin, infini"
   },
   "if": {
     "label": "si",
     "slots": {
       "test": "test"
     },
-    "help": "Lance les blocs à l'intérieur seulement si le test est oui."
+    "help": "Lance les blocs à l'intérieur seulement si le test est oui.",
+    "searchWords": "condition, choix, vérifier, quand"
   },
   "if-else": {
     "label": "si",
@@ -57,64 +60,74 @@
       "then": "alors",
       "else": "sinon"
     },
-    "help": "Si le test est oui, lance les blocs dans « alors ». Sinon, lance les blocs dans « sinon »."
+    "help": "Si le test est oui, lance les blocs dans « alors ». Sinon, lance les blocs dans « sinon ».",
+    "searchWords": "condition, choix, sinon"
   },
   "while": {
     "label": "tant que",
     "slots": {
       "test": "test"
     },
-    "help": "Lance les blocs à l'intérieur encore et encore, tant que le test est oui."
+    "help": "Lance les blocs à l'intérieur encore et encore, tant que le test est oui.",
+    "searchWords": "boucle, répéter, pendant que"
   },
   "until": {
     "label": "jusqu'à",
     "slots": {
       "test": "test"
     },
-    "help": "Lance les blocs à l'intérieur encore et encore, jusqu'à ce que le test soit oui."
+    "help": "Lance les blocs à l'intérieur encore et encore, jusqu'à ce que le test soit oui.",
+    "searchWords": "boucle, répéter"
   },
   "wait-until": {
     "label": "attendre jusqu'à",
     "slots": {
       "test": "test"
     },
-    "help": "Attend que le test soit oui, puis continue."
+    "help": "Attend que le test soit oui, puis continue.",
+    "searchWords": "pause, patienter"
   },
   "switch": {
     "label": "selon",
     "slots": {
       "value": "valeur"
     },
-    "help": "Mets des blocs « cas » à l'intérieur. Lance le premier cas dont la valeur est la même que cette valeur."
+    "help": "Mets des blocs « cas » à l'intérieur. Lance le premier cas dont la valeur est la même que cette valeur.",
+    "searchWords": "choisir, choix, sélectionner, correspondre"
   },
   "case": {
     "label": "cas",
     "slots": {
       "value": "valeur"
     },
-    "help": "Va dans « selon ». Lance les blocs à l'intérieur si cette valeur est la même que la valeur de « selon »."
+    "help": "Va dans « selon ». Lance les blocs à l'intérieur si cette valeur est la même que la valeur de « selon ».",
+    "searchWords": "choix, option, correspondre"
   },
   "default": {
     "label": "par défaut",
-    "help": "Doit être le dernier bloc dans « selon ». Lance les blocs à l'intérieur si aucun cas au-dessus ne correspond."
+    "help": "Doit être le dernier bloc dans « selon ». Lance les blocs à l'intérieur si aucun cas au-dessus ne correspond.",
+    "searchWords": "sinon, autrement"
   },
   "stop": {
     "label": "arrêter",
-    "help": "Sort de la boucle ou de l'action où il se trouve. En dehors des deux, il arrête cette pile."
+    "help": "Sort de la boucle ou de l'action où il se trouve. En dehors des deux, il arrête cette pile.",
+    "searchWords": "interrompre, fin, quitter, sortir"
   },
   "start": {
     "label": "commencer",
     "slots": {
       "name": "nom"
     },
-    "help": "Les blocs à l'intérieur se lancent quand tu appuies sur Jouer."
+    "help": "Les blocs à l'intérieur se lancent quand tu appuies sur Jouer.",
+    "searchWords": "début, jouer, démarrer, lancer"
   },
   "action": {
     "label": "action",
     "slots": {
       "name": "nom"
     },
-    "help": "Un groupe de blocs avec un nom. Lance-le avec « faire » ou « calculer »."
+    "help": "Un groupe de blocs avec un nom. Lance-le avec « faire » ou « calculer ».",
+    "searchWords": "fonction, procédure, définir, créer"
   },
   "do": {
     "label": "faire",
@@ -122,7 +135,8 @@
       "name": "nom",
       "inputs": "entrée"
     },
-    "help": "Lance l'action qui a ce nom, et lui donne ces entrées. Sans entrées, dans une action, il transmet les entrées de cette action."
+    "help": "Lance l'action qui a ce nom, et lui donne ces entrées. Sans entrées, dans une action, il transmet les entrées de cette action.",
+    "searchWords": "appeler, lancer, fonction, action"
   },
   "calc": {
     "label": "calculer",
@@ -130,42 +144,48 @@
       "name": "nom",
       "inputs": "entrée"
     },
-    "help": "Lance l'action qui a ce nom, et rend la valeur qu'elle renvoie."
+    "help": "Lance l'action qui a ce nom, et rend la valeur qu'elle renvoie.",
+    "searchWords": "appeler, fonction, action, résultat"
   },
   "input": {
     "label": "entrée",
     "slots": {
       "number": "nombre"
     },
-    "help": "Une des entrées données à cette action : l'entrée 1 est la première."
+    "help": "Une des entrées données à cette action : l'entrée 1 est la première.",
+    "searchWords": "argument, paramètre"
   },
   "return": {
     "label": "renvoyer",
     "slots": {
       "value": "valeur"
     },
-    "help": "Termine l'action et rend cette valeur à « calculer »."
+    "help": "Termine l'action et rend cette valeur à « calculer ».",
+    "searchWords": "retourner, résultat, réponse"
   },
   "when-i-receive": {
     "label": "quand je reçois",
     "slots": {
       "name": "nom"
     },
-    "help": "Les blocs à l'intérieur se lancent chaque fois que ce nom est diffusé."
+    "help": "Les blocs à l'intérieur se lancent chaque fois que ce nom est diffusé.",
+    "searchWords": "événement, message, écouter, signal"
   },
   "broadcast": {
     "label": "diffuser",
     "slots": {
       "name": "nom"
     },
-    "help": "Lance chaque pile « quand je reçois » qui a ce nom, puis continue tout de suite."
+    "help": "Lance chaque pile « quand je reçois » qui a ce nom, puis continue tout de suite.",
+    "searchWords": "événement, message, envoyer, signal"
   },
   "broadcast-and-wait": {
     "label": "diffuser et attendre",
     "slots": {
       "name": "nom"
     },
-    "help": "Lance chaque pile « quand je reçois » qui a ce nom, et attend qu'elles aient toutes fini."
+    "help": "Lance chaque pile « quand je reçois » qui a ce nom, et attend qu'elles aient toutes fini.",
+    "searchWords": "événement, message, envoyer, signal"
   },
   "listen": {
     "label": "sur",
@@ -173,7 +193,8 @@
       "event": "événement",
       "action": "faire"
     },
-    "help": "À partir de maintenant, chaque fois que ce nom est diffusé, lance l'action comme la tortue de cette pile."
+    "help": "À partir de maintenant, chaque fois que ce nom est diffusé, lance l'action comme la tortue de cette pile.",
+    "searchWords": "événement, message, écouter, signal"
   },
   "set": {
     "label": "définir",
@@ -181,14 +202,16 @@
       "name": "nom",
       "value": "à"
     },
-    "help": "Met une valeur dans une variable."
+    "help": "Met une valeur dans une variable.",
+    "searchWords": "variable, boîte, stocker, garder"
   },
   "get": {
     "label": "boîte",
     "slots": {
       "name": "nom"
     },
-    "help": "Rend la valeur d'une variable."
+    "help": "Rend la valeur d'une variable.",
+    "searchWords": "variable, valeur, lire"
   },
   "change-by": {
     "label": "changer",
@@ -196,7 +219,8 @@
       "name": "nom",
       "by": "de"
     },
-    "help": "Ajoute ce nombre au nombre d'une variable. Utilise un nombre négatif pour enlever."
+    "help": "Ajoute ce nombre au nombre d'une variable. Utilise un nombre négatif pour enlever.",
+    "searchWords": "variable, ajouter, augmenter, compter"
   },
   "plus": {
     "label": "+",
@@ -204,7 +228,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Additionne deux nombres. Les fractions restent exactes. Si un des côtés est un mot, il les colle : 'pitch ' + 4 donne 'pitch 4'."
+    "help": "Additionne deux nombres. Les fractions restent exactes. Si un des côtés est un mot, il les colle : 'pitch ' + 4 donne 'pitch 4'.",
+    "searchWords": "additionner, plus, somme, assembler"
   },
   "minus": {
     "label": "−",
@@ -212,7 +237,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Enlève le nombre de droite à celui de gauche. Les fractions restent exactes."
+    "help": "Enlève le nombre de droite à celui de gauche. Les fractions restent exactes.",
+    "searchWords": "soustraire, moins, enlever, différence"
   },
   "times": {
     "label": "×",
@@ -220,7 +246,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Multiplie deux nombres. Les fractions restent exactes."
+    "help": "Multiplie deux nombres. Les fractions restent exactes.",
+    "searchWords": "multiplier, fois, produit"
   },
   "divide": {
     "label": "÷",
@@ -228,7 +255,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Divise le nombre de gauche par celui de droite. Les fractions restent exactes."
+    "help": "Divise le nombre de gauche par celui de droite. Les fractions restent exactes.",
+    "searchWords": "diviser, division, partager, quotient"
   },
   "mod": {
     "label": "mod",
@@ -236,7 +264,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Rend ce qui reste après avoir divisé le nombre de gauche par celui de droite."
+    "help": "Rend ce qui reste après avoir divisé le nombre de gauche par celui de droite.",
+    "searchWords": "reste, modulo, restant"
   },
   "power": {
     "label": "puissance",
@@ -244,45 +273,52 @@
       "left": "nombre",
       "right": "puissance"
     },
-    "help": "Multiplie un nombre par lui-même autant de fois : 2 puissance 3 donne 8."
+    "help": "Multiplie un nombre par lui-même autant de fois : 2 puissance 3 donne 8.",
+    "searchWords": "exposant, au carré, élever"
   },
   "sqrt": {
     "label": "racine carrée",
     "slots": {
       "value": "nombre"
     },
-    "help": "Rend le nombre qui, multiplié par lui-même, donne ce nombre."
+    "help": "Rend le nombre qui, multiplié par lui-même, donne ce nombre.",
+    "searchWords": "racine, sqrt"
   },
   "abs": {
     "label": "abs",
     "slots": {
       "value": "nombre"
     },
-    "help": "Rend le nombre sans son signe moins."
+    "help": "Rend le nombre sans son signe moins.",
+    "searchWords": "valeur absolue, positif"
   },
   "negative": {
     "label": "−",
     "slots": {
       "value": "nombre"
     },
-    "help": "Rend le nombre avec son signe inversé : 5 devient −5."
+    "help": "Rend le nombre avec son signe inversé : 5 devient −5.",
+    "searchWords": "négatif, moins, opposé"
   },
   "round-down": {
     "label": "arrondir vers le bas",
     "slots": {
       "value": "nombre"
     },
-    "help": "Rend le nombre entier égal ou juste en dessous de ce nombre : 2.5 devient 2."
+    "help": "Rend le nombre entier égal ou juste en dessous de ce nombre : 2.5 devient 2.",
+    "searchWords": "entier, plancher"
   },
   "round": {
     "label": "arrondir",
     "slots": { "value": "nombre" },
-    "help": "Rend le nombre entier le plus proche : 2.5 devient 3 et 2.4 devient 2."
+    "help": "Rend le nombre entier le plus proche : 2.5 devient 3 et 2.4 devient 2.",
+    "searchWords": "plus proche, entier"
   },
   "round-up": {
     "label": "arrondir vers le haut",
     "slots": { "value": "nombre" },
-    "help": "Rend le nombre entier égal ou juste au-dessus de ce nombre : 2.5 devient 3."
+    "help": "Rend le nombre entier égal ou juste au-dessus de ce nombre : 2.5 devient 3.",
+    "searchWords": "entier, plafond"
   },
   "random": {
     "label": "au hasard",
@@ -290,7 +326,8 @@
       "from": "de",
       "to": "à"
     },
-    "help": "Rend un nombre entier choisi au hasard, du premier nombre au second."
+    "help": "Rend un nombre entier choisi au hasard, du premier nombre au second.",
+    "searchWords": "dé, hasard, surprise"
   },
   "one-of": {
     "label": "l'un de",
@@ -298,7 +335,8 @@
       "left": "ceci",
       "right": "cela"
     },
-    "help": "Rend une des deux valeurs, choisie au hasard."
+    "help": "Rend une des deux valeurs, choisie au hasard.",
+    "searchWords": "hasard, choisir, piocher, pièce"
   },
   "distance": {
     "label": "distance",
@@ -308,7 +346,8 @@
       "x2": "x2",
       "y2": "y2"
     },
-    "help": "Rend la distance entre deux points."
+    "help": "Rend la distance entre deux points.",
+    "searchWords": "longueur, loin"
   },
   "keep-between": {
     "label": "garder entre",
@@ -317,7 +356,8 @@
       "low": "bas",
       "high": "haut"
     },
-    "help": "Rend le nombre, mais jamais sous bas ni au-dessus de haut : 15 gardé entre 0 et 10 donne 10. Bas et haut peuvent être dans n'importe quel ordre."
+    "help": "Rend le nombre, mais jamais sous bas ni au-dessus de haut : 15 gardé entre 0 et 10 donne 10. Bas et haut peuvent être dans n'importe quel ordre.",
+    "searchWords": "limite, plage, borner"
   },
   "blend": {
     "label": "mélanger",
@@ -337,7 +377,8 @@
       "to-low": "vers bas",
       "to-high": "vers haut"
     },
-    "help": "Fait passer un nombre d'une plage à une autre : 5 est à mi-chemin de 0 à 10, donc il devient 50, à mi-chemin de 0 à 100."
+    "help": "Fait passer un nombre d'une plage à une autre : 5 est à mi-chemin de 0 à 10, donc il devient 50, à mi-chemin de 0 à 100.",
+    "searchWords": "convertir, plage, échelle"
   },
   "gcd": {
     "label": "pgcd",
@@ -345,7 +386,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Rend le plus grand nombre entier qui divise les deux nombres : le pgcd de 12 et 18 est 6."
+    "help": "Rend le plus grand nombre entier qui divise les deux nombres : le pgcd de 12 et 18 est 6.",
+    "searchWords": "plus grand commun diviseur"
   },
   "lcm": {
     "label": "ppcm",
@@ -353,7 +395,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Rend le plus petit nombre entier que les deux nombres divisent : le ppcm de 4 et 6 est 12."
+    "help": "Rend le plus petit nombre entier que les deux nombres divisent : le ppcm de 4 et 6 est 12.",
+    "searchWords": "plus petit commun multiple"
   },
   "sin": {
     "label": "sin",
@@ -409,7 +452,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Oui si les deux sont oui."
+    "help": "Oui si les deux sont oui.",
+    "searchWords": "les deux, tous"
   },
   "or": {
     "label": "ou",
@@ -417,14 +461,16 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Oui si l'un ou les deux sont oui."
+    "help": "Oui si l'un ou les deux sont oui.",
+    "searchWords": "soit, n'importe lequel"
   },
   "not": {
     "label": "non",
     "slots": {
       "value": "valeur"
     },
-    "help": "Change oui en non, et non en oui."
+    "help": "Change oui en non, et non en oui.",
+    "searchWords": "contraire, n'est pas, pas"
   },
   "xor": {
     "label": "ou exclusif",
@@ -440,7 +486,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Oui si les deux valeurs sont les mêmes."
+    "help": "Oui si les deux valeurs sont les mêmes.",
+    "searchWords": "égal, pareil, est"
   },
   "not-equal": {
     "label": "≠",
@@ -448,7 +495,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Oui si les deux valeurs sont différentes."
+    "help": "Oui si les deux valeurs sont différentes.",
+    "searchWords": "différent, pas égal"
   },
   "less": {
     "label": "<",
@@ -456,7 +504,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Oui si le nombre de gauche est plus petit que celui de droite."
+    "help": "Oui si le nombre de gauche est plus petit que celui de droite.",
+    "searchWords": "inférieur, plus petit, moins que"
   },
   "more": {
     "label": ">",
@@ -464,7 +513,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Oui si le nombre de gauche est plus grand que celui de droite."
+    "help": "Oui si le nombre de gauche est plus grand que celui de droite.",
+    "searchWords": "supérieur, plus grand, plus que"
   },
   "at-most": {
     "label": "≤",
@@ -472,7 +522,8 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Oui si le nombre de gauche est plus petit que celui de droite ou égal."
+    "help": "Oui si le nombre de gauche est plus petit que celui de droite ou égal.",
+    "searchWords": "inférieur ou égal, au plus"
   },
   "at-least": {
     "label": "≥",
@@ -480,60 +531,69 @@
       "left": "gauche",
       "right": "droite"
     },
-    "help": "Oui si le nombre de gauche est plus grand que celui de droite ou égal."
+    "help": "Oui si le nombre de gauche est plus grand que celui de droite ou égal.",
+    "searchWords": "supérieur ou égal, au moins"
   },
   "yes-no": {
     "label": "oui/non",
     "slots": {
       "value": "valeur"
     },
-    "help": "Un oui ou un non fixe."
+    "help": "Un oui ou un non fixe.",
+    "searchWords": "vrai, faux, booléen"
   },
   "number": {
     "label": "nombre",
     "slots": {
       "value": "nombre"
     },
-    "help": "Le nombre lui-même. Fais glisser un nombre hors d'une case pour en avoir un."
+    "help": "Le nombre lui-même. Fais glisser un nombre hors d'une case pour en avoir un.",
+    "searchWords": "valeur, chiffre"
   },
   "fraction": {
     "label": "fraction",
     "slots": {
       "value": "fraction"
     },
-    "help": "Une fraction exacte, comme 1/4."
+    "help": "Une fraction exacte, comme 1/4.",
+    "searchWords": "moitié, quart, partie"
   },
   "text": {
     "label": "texte",
     "slots": {
       "value": "texte"
     },
-    "help": "Les mots eux-mêmes."
+    "help": "Des mots à brancher dans un autre bloc, comme afficher.",
+    "searchWords": "mot, chaîne, lettres"
   },
   "wait": {
     "label": "attendre",
     "slots": {
       "seconds": "secondes"
     },
-    "help": "Attend ce nombre de secondes, puis continue."
+    "help": "Attend ce nombre de secondes, puis continue.",
+    "searchWords": "pause, patienter, délai"
   },
   "print": {
     "label": "afficher",
     "slots": {
       "value": "valeur"
     },
-    "help": "Affiche une valeur dans la barre d'état."
+    "help": "Affiche une valeur dans la barre d'état.",
+    "searchWords": "dire, montrer, écrire, sortie"
   },
   "comment": {
     "label": "commentaire",
     "slots": {
       "text": "texte"
     },
-    "help": "Une note pour les personnes qui lisent ton programme. Elle ne fait rien quand il tourne."
+    "help": "Une note pour les personnes qui lisent ton programme. Elle ne fait rien quand il tourne.",
+    "searchWords": "note, remarque, expliquer"
   },
   "breakpoint": {
     "label": "point d'arrêt",
-    "help": "Met tout le programme en pause ici, pour que tu puisses regarder autour. Appuie sur Reprendre ou Pas à pas pour continuer."
+    "help": "Met tout le programme en pause ici, pour que tu puisses regarder autour. Appuie sur Reprendre ou Pas à pas pour continuer.",
+    "searchWords": "pause, débogage, arrêter"
   },
   "as-fraction": {
     "label": "en fraction",

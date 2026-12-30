@@ -122,12 +122,9 @@
 
 .rbs-home-continue-title {
   max-width: 100%;
-  overflow: hidden;
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: var(--rbs-weight-strong);
   letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* It looks like the main button, though the whole card is the one button. */
@@ -145,7 +142,7 @@
 
 .rbs-home-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
   gap: 1rem;
   margin-block-start: 1rem;
 }

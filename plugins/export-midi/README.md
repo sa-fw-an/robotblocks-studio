@@ -12,6 +12,7 @@ music programs.
 - A muted or soloed-out stack is left out, as in every export: exports follow what you hear.
 - A project with no note or drum MIDI can write (none played, or each at volume 0 or out of
   MIDI's range) makes no file: a warning says there is nothing to save.
+- MIDI's highest note is G9. A warning says how many higher notes were left out.
 - Tempo and meter come from the render's `music.tempoChanged` and `music.meterChanged` messages,
   the meter's numbers by the score service's `meterNumbers`.
   The first track holds them. The run starts at the project's starting tempo and meter, from

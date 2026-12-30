@@ -19,6 +19,7 @@ function LyricsRow(props: DrawnGridProps): ReactNode {
         <td key={columnIndex}>
           <input
             type="text"
+            dir="auto"
             style={{ width: columnWidth(column, props.stretch) }}
             value={column.lyric ?? ''}
             aria-label={fillWords(words('lyricOf'), { number: columnIndex + 1 })}

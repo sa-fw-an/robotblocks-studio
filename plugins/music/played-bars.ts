@@ -1,6 +1,11 @@
 import { fractionToNumber, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
-import type { MusicBarsService, MusicSettingsService, PlayedBar } from './services';
+import type {
+  MusicBarsService,
+  MusicSettingsService,
+  PlayedBar,
+  ReceivedNotePlayed,
+} from './services';
 
 // A meter as bars need it: how many beats a bar has, and how long the bar is in whole notes.
 type BarMeter = { beats: number; barLength: number };
@@ -34,7 +39,7 @@ function readMeterChange(data: PlainObject): BarMeter | undefined {
 }
 
 // A note gives two points: where it starts and where it ends.
-function readPoints(data: PlainObject): Point[] {
+function readPoints(data: ReceivedNotePlayed): Point[] {
   const place = numberOf(data.wholeNotesPlayed);
   const value = numberOf(data.noteValue);
   const { start, length } = data;

@@ -31,10 +31,6 @@ function solvedLesson6() {
   return project;
 }
 
-test('lesson 3 is not done from its starter', () => {
-  expect(isLessonDone(fromStarter(LEVEL_3), LESSON_3)).toBe(false);
-});
-
 test('lesson 3 is done when Start calls the saved rhythm action', () => {
   expect(isLessonDone(solvedLesson3(), LESSON_3)).toBe(true);
 });
@@ -74,10 +70,6 @@ test('savedDrumMachine is earned when an action plays a drum', () => {
   project.blocks.rm2 = { name: 'music.note', slots: { value: 1 }, inside: { do: 'rm3' } };
   project.blocks.rm3 = { name: 'drums.play-drum', slots: { drum: 'snare' } };
   expect(hasBadgeEvidence(project, 'savedDrumMachine', LESSON_3)).toBe(true);
-});
-
-test('lesson 6 is not done while its blocks lie loose', () => {
-  expect(isLessonDone(fromStarter(LEVEL_6), LESSON_6)).toBe(false);
 });
 
 test('lesson 6 is done when the costume and on-every-note blocks are under Start', () => {

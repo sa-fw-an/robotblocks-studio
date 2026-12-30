@@ -6,25 +6,27 @@
   },
   "status": {
     "label": "Status",
-    "help": "Klicke, um das Werkzeug Status zu öffnen: eine Live-Tabelle mit den Werten jeder Schildkröte, während das Programm läuft. Leg Ausgabe-Blöcke hinein, jeder mit einem Wert wie x oder einer Variablen, um die Spalten zu wählen."
+    "help": "Klicke, um das Werkzeug Status zu öffnen: eine Live-Tabelle mit den Werten jeder Schildkröte, während das Programm läuft. Leg Ausgabe-Blöcke hinein, jeder mit einem Wert wie x oder einer Variablen, um die Spalten zu wählen.",
+    "searchWords": "beobachten, Werte, Fehlersuche"
   },
   "nothingRunning": "Es läuft nichts. Drück Spielen, um hier die Werte jeder Schildkröte zu sehen.",
   "caption": "Die Werte jeder Schildkröte, während das Programm läuft",
   "thread": "Schildkröte",
+  "turtleNumber": "Schildkröte {number}",
   "time": "Zeit (s)",
   "yes": "ja",
   "no": "nein",
   "fields": {
     "music": {
       "tempo": "Tempo",
-      "meter": "Taktart",
+      "current-meter": "Taktart",
       "key": "Tonart",
       "instrument": "Instrument",
       "volume": "Lautstärke",
-      "wholeNotesPlayed": "Gespielte ganze Noten",
-      "beat": "Schlag",
-      "bar": "Takt",
-      "lastPitch": "Letzte Tonhöhe"
+      "whole-notes-played": "Gespielte ganze Noten",
+      "beat-count": "Schlag",
+      "bar-count": "Takt",
+      "current-pitch": "Letzte Tonhöhe"
     },
     "turtle": {
       "x": "x",
@@ -49,11 +51,14 @@
     "withOctaves": "{interval}, Oktaven dazu: {octaves}",
     "names": {
       "unison": "Prime",
+      "augmented1": "übermäßige Prime",
       "minor2": "kleine Sekunde",
       "major2": "große Sekunde",
       "augmented2": "übermäßige Sekunde",
+      "diminished3": "verminderte Terz",
       "minor3": "kleine Terz",
       "major3": "große Terz",
+      "augmented3": "übermäßige Terz",
       "diminished4": "verminderte Quarte",
       "perfect4": "reine Quarte",
       "augmented4": "übermäßige Quarte",
@@ -61,11 +66,14 @@
       "diminished5": "verminderte Quinte",
       "perfect5": "reine Quinte",
       "augmented5": "übermäßige Quinte",
+      "diminished6": "verminderte Sexte",
       "minor6": "kleine Sexte",
       "major6": "große Sexte",
+      "augmented6": "übermäßige Sexte",
       "diminished7": "verminderte Septime",
       "minor7": "kleine Septime",
       "major7": "große Septime",
+      "diminished8": "verminderte Oktave",
       "octave": "Oktave"
     }
   },

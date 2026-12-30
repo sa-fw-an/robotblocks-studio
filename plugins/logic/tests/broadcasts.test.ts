@@ -26,6 +26,14 @@ test('broadcast with no receivers does nothing, with no error', () => {
   expect(world.waits).toEqual([]);
 });
 
+test('broadcasting thousands of times at one moment does not slow the next one down', () => {
+  const world = makeFakeWorld({ startedThreads: [] });
+
+  for (let count = 0; count < 100_000; count++) runBlock(broadcast, world, { name: 'chorus' });
+
+  expect(world.triggered).toHaveLength(100_000);
+});
+
 test('broadcast-and-wait waits until every thread it started has ended', () => {
   const world = makeFakeWorld({ startedThreads: [2, 3] });
 

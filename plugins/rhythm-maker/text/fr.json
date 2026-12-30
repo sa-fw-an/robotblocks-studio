@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "créateur de rythme",
-    "help": "Clique dessus pour ouvrir le Créateur de rythme. Chaque bloc définir le tambour ou définir l'instrument à l'intérieur crée une règle, aussi longue que les blocs rythme qu'il contient."
+    "help": "Clique dessus pour ouvrir le Créateur de rythme. Chaque bloc définir le tambour ou définir l'instrument à l'intérieur crée une règle, aussi longue que les blocs rythme qu'il contient.",
+    "searchWords": "rythme, boîte à rythmes, motif"
   },
   "tool": {
     "rulers": "Règles",
@@ -29,8 +30,8 @@
     "tapNow": "Tape avec le bouton ou la barre d'espace. Garde le dernier appui pour l'allonger. Entrée garde le rythme, Échap l'abandonne.",
     "rhythmName": "rythme",
     "drumAction": "action {drum}",
-    "madeRhythms": "Action de rythme créée. Annuler la retire.",
-    "madeDrumMachine": "Actions de boîte à rythmes créées. Annuler les retire.",
+    "madeRhythms": "Action de rythme créée. Annuler dans la barre du haut la retire.",
+    "madeDrumMachine": "Actions de boîte à rythmes créées. Annuler dans la barre du haut les retire.",
     "circleView": "Vue en cercle",
     "circle": "Les règles en anneaux, jouées dans le sens des aiguilles d'une montre depuis le haut",
     "ringOrder": "Anneaux du milieu vers l'extérieur :",

@@ -1,17 +1,20 @@
-import { isList, isPlainObject, readFraction } from '@rbs/plugin-api';
+import { addFractions, isList, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type {
   Booking,
   Fraction,
   HeadlessRender,
-  PlainObject,
   PlainValue,
+  Project,
   SentMessage,
 } from '@rbs/plugin-api';
+import type { NotePlayed, ReceivedNotePlayed } from '../music/services';
 import type { SoundBookings } from '../sound/services';
 import type { HairpinKind, NoteSource } from './services';
+import { findLyrics } from './lyrics';
 import type { LyricsOf } from './lyrics';
 import { readChange } from './played-changes';
 import type { PlayedChange } from './played-changes';
+import { makeWaitCounter } from './waits';
 
 /** One pitch as music named it, like `sol 4` or `B♭ 3`, with the hertz it sounded at when known,
  * and whether a tie held it on from the note before instead of striking it again. */
@@ -47,25 +50,24 @@ export type PlayedThread = {
   notes: PlayedNote[];
 };
 
-/** What the music plugin sends as `music.notePlayed` (plugins/music/README.md). */
-export type NotePlayed = {
-  thread: number;
-  pitches: string[];
-  drums: string[];
-  start: number;
-  length: number;
-  wholeNotesPlayed: string;
-  noteValue: string;
-  articulation?: 'staccato' | 'slur';
-  hairpin?: HairpinKind;
+/** What the score reads of a `music.notePlayed` message. */
+export type ReadNote = Pick<
+  NotePlayed,
+  | 'thread'
+  | 'pitches'
+  | 'drums'
+  | 'start'
+  | 'length'
+  | 'wholeNotesPlayed'
+  | 'noteValue'
+  | 'articulation'
+  | 'hairpin'
+  | 'hz'
+  | 'heardStart'
+  | 'writtenVolume'
+> & {
   isAccented: boolean;
-  // How high each pitch really sounds, in the order of `pitches`.
-  hz: number[];
-  // The hertz of the pitches a tie held on from the note before.
   heldHz: number[];
-  // Only when the project's groove moved the sound: when it was booked, and its volume before.
-  heardStart?: number;
-  writtenVolume?: number;
   // The note block, and the block of its first pitch in every note a tie joined, earlier first.
   blocks: string[];
   // A note of a muted or soloed-out stack, which exports leave out.
@@ -90,11 +92,7 @@ function volumeByNote(bookings: readonly Booking[]): Map<string, number> {
   return found;
 }
 
-function readNote(
-  played: NotePlayed,
-  volumes: Map<string, number>,
-  lyricsOf: LyricsOf,
-): PlayedNote {
+function readNote(played: ReadNote, volumes: Map<string, number>, lyricsOf: LyricsOf): PlayedNote {
   const lyrics = lyricsOf(played.blocks);
   const { articulation, hairpin, isAccented } = played;
   const booked = volumes.get(soundingKey(played.thread, played.heardStart ?? played.start));
@@ -124,8 +122,8 @@ export function textIn(data: PlainValue, field: string): string {
 }
 
 function choiceIn<Choice extends string>(
-  data: PlainObject,
-  field: string,
+  data: ReceivedNotePlayed,
+  field: keyof NotePlayed,
   choices: readonly Choice[],
 ): Choice | undefined {
   const value = data[field];
@@ -133,7 +131,7 @@ function choiceIn<Choice extends string>(
 }
 
 // Only for sheet music, and only on notes that have them (plugins/music/README.md).
-function readMarkings(data: PlainObject) {
+function readMarkings(data: ReceivedNotePlayed) {
   const articulation = choiceIn(data, 'articulation', ['staccato', 'slur'] as const);
   const hairpin = choiceIn(data, 'hairpin', ['crescendo', 'decrescendo'] as const);
   return {
@@ -143,15 +141,13 @@ function readMarkings(data: PlainObject) {
   };
 }
 
-function readGroove({ heardStart, writtenVolume }: PlainObject) {
+function readGroove({ heardStart, writtenVolume }: ReceivedNotePlayed) {
   if (typeof heardStart !== 'number' || typeof writtenVolume !== 'number') return {};
   return { heardStart, writtenVolume };
 }
 
-function textListIn(data: PlainValue, field: string): string[] {
-  const value = isPlainObject(data) ? data[field] : undefined;
-  if (!Array.isArray(value)) return [];
-  return value.filter((item) => typeof item === 'string');
+function textsIn(value: PlainValue | undefined): string[] {
+  return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : [];
 }
 
 function numbersIn(value: PlainValue | undefined): number[] {
@@ -159,7 +155,7 @@ function numbersIn(value: PlainValue | undefined): number[] {
 }
 
 // The first pitch's block in each note a tie joined, then the note block itself.
-function blocksOf(data: PlainObject): string[] {
+function blocksOf(data: ReceivedNotePlayed): string[] {
   const { block, tiedPitchBlocks } = data;
   const firstPitch = isList(tiedPitchBlocks) ? tiedPitchBlocks[0] : undefined;
   const tied = isList(firstPitch) ? firstPitch : [];
@@ -167,31 +163,28 @@ function blocksOf(data: PlainObject): string[] {
 }
 
 /** The fields of a `music.notePlayed` message. Undefined when one is missing or of the wrong type, so the message is skipped. */
-export function readNotePlayed(data: PlainValue): NotePlayed | undefined {
+export function readNotePlayed(data: PlainValue): ReadNote | undefined {
   if (!isPlainObject(data)) return undefined;
-  const { thread, start, length, wholeNotesPlayed, noteValue } = data;
+  const received: ReceivedNotePlayed = data;
+  const { thread, start, length, wholeNotesPlayed, noteValue } = received;
   if (typeof thread !== 'number' || typeof start !== 'number') return undefined;
   if (typeof length !== 'number') return undefined;
   if (typeof wholeNotesPlayed !== 'string' || typeof noteValue !== 'string') return undefined;
-  const pitches = textListIn(data, 'pitches');
-  const drums = textListIn(data, 'drums');
-  const hz = numbersIn(data.hz);
-  const heldHz = numbersIn(data.heldHz);
-  const isSilent = data.isSilent === true;
-  const fields = {
+  return {
     thread,
     start,
     length,
     wholeNotesPlayed,
     noteValue,
-    pitches,
-    drums,
-    hz,
-    heldHz,
-    blocks: blocksOf(data),
-    isSilent,
+    pitches: textsIn(received.pitches),
+    drums: textsIn(received.drums),
+    hz: numbersIn(received.hz),
+    heldHz: numbersIn(received.heldHz),
+    blocks: blocksOf(received),
+    isSilent: received.isSilent === true,
+    ...readMarkings(received),
+    ...readGroove(received),
   };
-  return { ...fields, ...readMarkings(data), ...readGroove(data) };
 }
 
 // Thread ids count up from 1 in the order threads start, one `run.threadStarted` each.
@@ -224,12 +217,14 @@ export function notesWithLength(notes: readonly PlayedNote[]): PlayedNote[] {
   return kept;
 }
 
-/** Every thread that played at least one note, with its notes, from a headless render or the messages of a live run. `lyricsOf` finds the words sung on a note. */
+/** Every thread that played at least one note, with its notes, from a headless render or the messages of a live run of this project. */
 export function readPlayedThreads(
   render: Pick<HeadlessRender, 'bookings' | 'messages'>,
-  lyricsOf: LyricsOf,
+  project: Project,
 ): PlayedThread[] {
+  const lyricsOf = findLyrics(project);
   const threads = startedThreads(render.messages);
+  const waitCounters = threads.map((thread) => makeWaitCounter(project, thread.startedAt));
   const volumes = volumeByNote(render.bookings);
   // Each thread's changes wait for its next note, which is where sheet music writes them.
   const waiting = new Map<number, PlayedChange>();
@@ -239,11 +234,14 @@ export function readPlayedThreads(
       waiting.set(changed.thread, { ...waiting.get(changed.thread), ...changed.change });
     }
     const played = message.name === 'music.notePlayed' ? readNotePlayed(message.data) : undefined;
+    if (played === undefined) continue;
+    const written = readNote(played, volumes, lyricsOf);
+    const waited = waitCounters[played.thread - 1]?.(written);
     // A silent note is skipped, so a change waits for the next note that is heard.
-    if (played === undefined || played.isSilent) continue;
+    if (waited === undefined || played.isSilent) continue;
     const change = waiting.get(played.thread);
     waiting.delete(played.thread);
-    const note = readNote(played, volumes, lyricsOf);
+    const note = { ...written, start: addFractions(written.start, waited) };
     threads[played.thread - 1]?.notes.push(change === undefined ? note : { ...note, change });
   }
   return threads

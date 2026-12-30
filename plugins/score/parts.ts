@@ -1,12 +1,14 @@
-import { compareFractions } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
-import { scoreDrum } from './drum-names';
 import { lyricsOf } from './lyrics';
-import { barLengthOf, layOutMeasures } from './measures';
+import { layOutMeasures } from './measures';
 import { marksOf } from './note-marks';
-import { eventsOf } from './part-events';
+import { eventsOf, notesOnStaff } from './part-events';
 import type { PartState } from './part-events';
+import { pickupIn } from './pickup';
 import type { PlayedNote, PlayedPitch, PlayedThread } from './played-notes';
+import type { WriteDrum } from './score-drum';
+import { cutAtBars } from './shared-bars';
+import type { BarPlan } from './shared-bars';
 import type { NoteSource, ScoreDrum, ScorePart, ScorePitch } from './services';
 import { midiNumberOf, spellPitch } from './spell-pitch';
 import type { ScoreEvent } from './tuplets';
@@ -17,16 +19,14 @@ const HIGHEST_BASS_OCTAVE = 3;
 const HIGHEST_BASS_8VB_MIDI_NUMBER = 40;
 const LOWEST_TREBLE_8VA_MIDI_NUMBER = 81;
 
-/** Gives a drum's words in the language shown, by its full instrument name. */
-export type NameOf = (instrument: string) => string;
-
-/** What every part of a thread is written with: its name, its start, the tuning, its pickup, and the drums' names. */
+/** What every part of a thread is written with: its name, its start, the tuning, its pickup, how its drums are written, and the bars it shares with the other parts, if it does. */
 export type PartFrame = {
   name: string;
   start: PartState;
   a4: number;
   pickup: Fraction | undefined;
-  nameOf: NameOf;
+  writeDrum: WriteDrum;
+  bars?: BarPlan;
 };
 
 function clefOf(pitches: readonly ScorePitch[]): ScorePart['clef'] {
@@ -38,18 +38,17 @@ function clefOf(pitches: readonly ScorePitch[]): ScorePart['clef'] {
   return Math.round(octaves / pitches.length) <= HIGHEST_BASS_OCTAVE ? 'bass' : 'treble';
 }
 
-// A pickup as long as a bar, or longer, is no pickup.
-function withPickup(
+// In shared bars, the part has the plan's meters and pickup in place of its own.
+function withMeasures(
   part: ScorePart,
   events: readonly ScoreEvent[],
-  pickup: Fraction | undefined,
+  { pickup: ownPickup, bars }: PartFrame,
 ): ScorePart {
-  const usable =
-    pickup !== undefined && compareFractions(pickup, barLengthOf(part.meter)) < 0
-      ? pickup
-      : undefined;
-  const measures = layOutMeasures(events, part.meter, usable);
-  return usable === undefined ? { ...part, measures } : { ...part, measures, pickup: usable };
+  const meter = bars?.meters[0]?.meter ?? part.meter;
+  const pickup = pickupIn(meter, bars === undefined ? ownPickup : bars.pickup);
+  const cut = bars === undefined ? events : cutAtBars(events, bars);
+  const measures = layOutMeasures(cut, meter, pickup);
+  return { ...part, meter, measures, ...(pickup === undefined ? {} : { pickup }) };
 }
 
 // Only the blocks of the sounds this part writes stay, in the same order as its sounds.
@@ -80,10 +79,11 @@ function tiedPitchesOf(written: readonly PlayedPitch[], next: PlayedNote | undef
 /** A thread's pitches as one part, or undefined when it played none. */
 export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
+  const notes = notesOnStaff(thread.notes, (note) => note.pitches.length > 0);
   // Only the pitches carry markings and words; the drum staff has none.
-  const marks = marksOf(thread.notes);
-  const lyrics = lyricsOf(thread.notes);
-  const events = eventsOf(thread.notes, frame.start, (note, index, keyThen) => {
+  const marks = marksOf(notes);
+  const lyrics = lyricsOf(notes);
+  const events = eventsOf(notes, frame.start, (note, index, keyThen) => {
     const spelling = { a4: frame.a4, isFlat: keyThen.fifths < 0 };
     const noteMarks = marks[index];
     const noteLyrics = lyrics[index] ?? [];
@@ -100,13 +100,13 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
       ),
       ...(noteMarks === undefined ? {} : { marks: noteMarks }),
       ...(noteLyrics.length === 0 ? {} : { lyrics: noteLyrics }),
-      ...tiedPitchesOf(written, thread.notes[index + 1]),
+      ...tiedPitchesOf(written, notes[index + 1]),
     };
   });
   const pitches = events.flatMap((event) => event.pitches);
   if (pitches.length === 0) return undefined;
   const clef = clefOf(pitches);
-  return withPickup({ name: frame.name, clef, key, meter, measures: [] }, events, frame.pickup);
+  return withMeasures({ name: frame.name, clef, key, meter, measures: [] }, events, frame);
 }
 
 // The first note of a percussion line names its sounds, then each note whose sounds are new.
@@ -127,11 +127,10 @@ export function drumPart(
   frame: PartFrame,
   staff: ScoreDrum['staff'],
 ): ScorePart | undefined {
-  const drumsOf = (note: PlayedNote) => note.drums.map((drum) => scoreDrum(drum, frame.nameOf));
-  if (thread.notes.every((note) => drumsOf(note).every((drum) => drum.staff !== staff))) {
-    return undefined;
-  }
-  const events = eventsOf(thread.notes, frame.start, (note) => {
+  const drumsOf = (note: PlayedNote) => note.drums.map((drum) => frame.writeDrum(drum));
+  const isOnStaff = (note: PlayedNote) => drumsOf(note).some((drum) => drum.staff === staff);
+  if (!thread.notes.some(isOnStaff)) return undefined;
+  const events = eventsOf(notesOnStaff(thread.notes, isOnStaff), frame.start, (note) => {
     const drums = drumsOf(note);
     return {
       pitches: [],
@@ -147,7 +146,7 @@ export function drumPart(
   const { key, meter } = frame.start;
   const clef = staff === 'kit' ? 'percussion' : 'percussion-line';
   const empty: ScorePart = { name: frame.name, clef, key, meter, measures: [] };
-  const part = withPickup(empty, events, frame.pickup);
+  const part = withMeasures(empty, events, frame);
   if (staff === 'line') nameSounds(part);
   return part;
 }

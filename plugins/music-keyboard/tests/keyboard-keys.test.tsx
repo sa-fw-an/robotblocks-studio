@@ -4,7 +4,13 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { isPlainObject } from '@rbs/plugin-api';
 import type { NewBlock, ProjectSlotValue } from '@rbs/plugin-api';
 import type { FoundBlock } from '../../tools/services';
-import { changingKey, G_MAJOR_KEY, movableDoSemitones, PITCHES } from './pitches-stand-in';
+import {
+  changingKey,
+  F_MAJOR_KEY,
+  G_MAJOR_KEY,
+  movableDoSemitones,
+  PITCHES,
+} from './pitches-stand-in';
 import { pressAQuarterNote, recordedNotes } from './press-keys';
 import { showKeyboard } from './show-keyboard';
 
@@ -31,6 +37,7 @@ test('Make blocks writes the recording in one edit step', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written[0]?.map((block) => block.name)).toEqual(['music.set-tempo', 'music.note']);
 });
 
@@ -146,4 +153,26 @@ test('hertz and drum blocks in its mouth add keys that play their sound', async 
   expect(screen.queryByRole('group', { name: 'Piano keys' })).toBeNull();
   expect(record.held[0]?.hz).toBe(440);
   expect(record.hits[0]?.instrument).toBe('drums.snare');
+});
+
+test('with the drums plugin off, drum keys are left out, and a mouth of only drums shows the piano keys, until it is on', async () => {
+  const drum: FoundBlock = {
+    id: 'd1',
+    block: { name: 'drums.play-drum', slots: { drum: 'snare' } },
+  };
+  const kept = { notes: [], keys: [{ kind: 'drum', drum: 'kick' }], bpm: 90 };
+
+  const drums: string[] = [];
+  await showKeyboard([drum], 90, F_MAJOR_KEY, kept, drums);
+
+  expect(pianoKeyNames()).toHaveLength(24);
+  expect(screen.queryByRole('button', { name: 'snare' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'kick' })).toBeNull();
+
+  // Switched on while the tool is open: the keys of the mouth and the added ones come together.
+  drums.push('drums.snare', 'drums.kick');
+  fireEvent.click(screen.getByRole('button', { name: 'Octave up' }));
+
+  expect(screen.getByRole('button', { name: 'snare' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'kick' })).toBeTruthy();
 });

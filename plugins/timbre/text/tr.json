@@ -10,7 +10,8 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Tını aracını açmak için tıkla. İçindeki bloklar, enstrümanı ayarla için bu adla bir enstrüman yapar."
+    "help": "İçindeki bloklar, enstrümanı ayarla bloğunun çalabileceği kendi enstrümanını yapar: My Bell adlı bir enstrüman orada timbre.my-bell olur. Tını aracını açmak için tıkla.",
+    "searchWords": "ses, synth, enstrüman, efekt"
   },
   "oscillator": {
     "label": "osilatör",
@@ -18,13 +19,14 @@
       "type": "tür",
       "partials": "kısmi sesler"
     },
-    "help": "Bir tını bloğunun içinde: enstrüman, bu dalganın ve ilk partiallerinin basit bir synth'idir.",
+    "help": "Bir tını bloğunun içinde: enstrüman, bu dalgayı kullanan basit bir synth'tir. Kısmi sesler, dalganın kaç harmoniğinin duyulacağını söyler; 0 bütün dalgayı çalar.",
     "options": {
       "sine": "sinüs",
       "square": "kare",
       "triangle": "üçgen",
       "sawtooth": "testere dişi"
-    }
+    },
+    "searchWords": "dalga, synth, ses"
   },
   "am-synth": {
     "label": "AM synth",
@@ -57,7 +59,8 @@
       "sustain": "sustain",
       "release": "release"
     },
-    "help": "Bir tını bloğunun içinde: her notanın nasıl yükseldiği, sürdürme seviyesine nasıl indiği ve nasıl söndüğü, 0 ile 100 arasında."
+    "help": "Bir tını bloğunun içinde: her notanın nasıl yükseldiği, sürdürme seviyesine nasıl indiği ve nasıl söndüğü, 0 ile 100 arasında.",
+    "searchWords": "atak, düşüş, sürdürme, bırakma"
   },
   "filter": {
     "label": "filtre",
@@ -66,7 +69,7 @@
       "rolloff": "rolloff",
       "frequency": "frekans"
     },
-    "help": "Bir tını bloğunun içinde: her nota, sesinin bir kısmını alan bu filtreden geçerek çalar.",
+    "help": "Bir tını bloğunun içinde: her nota, sesinin bir kısmını azaltan ya da güçlendiren bu filtreden geçerek çalar.",
     "options": {
       "highpass": "yüksek geçiren",
       "lowpass": "alçak geçiren",
@@ -76,7 +79,8 @@
       "notch": "çentik",
       "allpass": "tüm geçiren",
       "peaking": "tepe"
-    }
+    },
+    "searchWords": "kesim, boğuk, ton"
   },
   "partial": {
     "label": "partial",
@@ -128,6 +132,7 @@
     "remove": "Kaldır",
     "fromBlocks": "Bu başka bloklardan geliyor. Onu bloklarda değiştir.",
     "noTimbre": "Bu projede henüz tını bloğu yok.",
+    "noInstrument": "Henüz enstrüman yok.",
     "addTimbre": "Tını bloğu ekle",
     "made": "Tını bloğu yapıldı. Geri Al onu kaldırır."
   },

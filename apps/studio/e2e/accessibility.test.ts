@@ -155,19 +155,25 @@ for (const tool of TOOLS) {
   });
 }
 
-for (const slot of PICKER_SLOTS) {
-  test(`no serious accessibility failure in the picker for ${slot.source}`, async ({ page }) => {
-    await openApp(page);
-    await chooseTheme(page, 'Follow system');
-    await openTestProject(page, 'every-picker.json');
+test("no serious accessibility failure in any slot type's picker", async ({ page }) => {
+  // Twelve pickers, each checked in every theme.
+  test.slow();
+  await openApp(page);
+  await chooseTheme(page, 'Follow system');
+  await openTestProject(page, 'every-picker.json');
+
+  for (const slot of PICKER_SLOTS) {
     // By keyboard, so no banner or card over the slot can take the press.
     await workspace(page).getByRole('button', { name: slot }).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('dialog')).toBeVisible();
 
-    expect(await failuresInEveryTheme(page)).toEqual([]);
-  });
-}
+    expect.soft(await failuresInEveryTheme(page), slot.source).toEqual([]);
+
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  }
+});
 
 test('no serious accessibility failure in the intro and the preset picker of a first visit', async ({
   page,

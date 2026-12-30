@@ -6,7 +6,8 @@
   },
   "mode-wheel": {
     "label": "roue des modes",
-    "help": "Clique pour ouvrir la roue des modes. Mets un bloc définir la tonalité à l'intérieur pour partir de son mode."
+    "help": "Clique pour ouvrir la roue des modes. Mets un bloc définir la tonalité à l'intérieur pour partir de son mode.",
+    "searchWords": "gamme, tonalité, cercle"
   },
   "wheel": "Pas du mode",
   "play": "Jouer",
@@ -76,7 +77,7 @@
   "changeIt": "Change-le",
   "hint": "Clique sur un degré de la roue pour l'ajouter ou l'enlever. Do reste toujours.",
   "status": "{mode} : {count} notes, écarts {gaps}",
-  "made": "Blocs de mode créés. Annuler les retire.",
+  "made": "Blocs de mode créés. Annuler dans la barre du haut les retire.",
   "exportScala": "Enregistrer en fichier .scl",
   "exportJson": "Enregistrer en fichier .json",
   "importMode": "Importer un fichier .scl ou .json",

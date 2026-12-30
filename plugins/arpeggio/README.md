@@ -20,7 +20,7 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
   know the key without a run, so it uses major, the default key).
 - **Clicking a cell** marks it and plays the first note moved up that far; each step holds one
   mark, so marking a cell clears the rest of its step. Clicking a marked cell clears it.
-- The grid is one Tab stop; the **arrow keys** move between cells (mirrored in right to left),
+- The grid is one Tab stop; the **arrow keys** move between cells,
   **Home** and **End** go to the first and last step of the row, and Enter or Space marks. **Shift with the up or down arrow**, or **Move up** and **Move
   down**, move every mark a row, the top and bottom wrapping round. **Clear**, in the ⋯ menu,
   clears every mark.
@@ -28,8 +28,8 @@ the first `music.pitch` in it, is a note the grid plays. Without one it plays do
   window, its cells growing with it; the status line says how many steps are marked, which
   step is playing, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Make music, in the pitch blocks' colour.
 - The marks are kept in the project for the tool block (`toolWindow.saveWork`, `saved-marks.ts`).
-  Closing the tool and opening it again from the same block brings them back, as long as the block
-  has as many steps.
+  Closing the tool and opening it again from the same block brings them back. When the block has
+  another number of steps, the steps still there keep their marks and a new one starts empty.
 - **Play** plays each note in turn, once per step: at the step's mark, or a rest. Each sound lasts
   its note value at the project's tempo (`music.tempo`), through the `sound` service.
 - **Save as action** writes an action named `arpeggio` (`arpeggio1`… when taken) that plays what

@@ -7,7 +7,7 @@ small card with five short slides (`welcome-slides.ts`): snap, play, change a va
 keep going. It sits in the workspace's bottom corner, away from the stage and the first blocks, and
 puts a ring around the part it talks about. Keep it at six slides or fewer.
 
-**All the slides** are the "Take a tour" window: 23 slides, each with a picture, a title and a few
+**All the slides** are the "Take a tour" window: a row of slides, each with a picture, a title and a few
 words, with previous and next arrows, a count and dots. It opens only from
 **Take a tour** in the Help menu. It keeps no setting. The slides are listed in `slides.ts`, in this
 order: welcome, the turtle, "Who's making today?", Home, the toolbar, the project menu, the
@@ -23,7 +23,7 @@ about, built from the window's own pieces (`pictures/`): the toolbar and its men
 (`toolbar-pictures.tsx`), the picker and Home (`start-pictures.tsx`), the side panel and tool
 windows (`panel-pictures.tsx`), the stage (`stage-pictures.tsx`), and the workspace, its menus,
 Settings and the keyboard (`window-pictures.tsx`). The run buttons are the Plugin API's
-`RunButtons`, the very buttons the toolbar shows; a tool window's action bar, chips and status line
+`RunButtons`, the same buttons the toolbar shows; a tool window's action bar, chips and status line
 are the Plugin API's tool recipe parts; icons are the Plugin API's `Icon`; blocks are drawn with the
 block editor's own `drawOutline` and the theme's block colours; the turtle is the turtle plugin's own
 picture, and the app's icon is the one the page gives the browser tab, as the toolbar's Home button

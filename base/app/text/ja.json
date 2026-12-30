@@ -15,6 +15,7 @@
     "newName": "新しい名前",
     "files": "ファイル",
     "noFiles": "このプロジェクトには、まだファイルがありません。",
+    "howToAddFile": "追加するには、ブロックの下の「{add}」を使います。",
     "problems": {
       "unreadable": "読めない値なので、前の正しい値のままにします。",
       "tooSmall": "{min} 以上をえらんでください。",
@@ -91,11 +92,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "つなげる。鳴らす。作る。",
+      "tagline": "ブロックをつなげて、「実行」をおそう",
       "skipIntro": "とばす",
       "anyKey": "どれかキーをおしてスタート",
       "pickerTitle": "今日は何を作る？",
-      "pickerAbout": "はじめに作りたいものをえらんでね。そのブロックとツールが先に出てきます。",
+      "pickerAbout": "作りたいものをえらんでね。そのブロックとツールが先に出てきます。",
       "pickerHelp": "これは設定でいつでも変えられます。矢印キーでえらんで、Enter でスタートします。",
       "begin": "スタート",
       "skipPicker": "とばす",
@@ -105,6 +106,14 @@
       "lastProject": "前のプロジェクト",
       "continue": "つづける",
       "savedWhen": "{when} に保存しました",
+      "ago": {
+        "yesterday": "昨日",
+        "minutes": "{count} 分前",
+        "hours": "{count} 時間前",
+        "days": "{count} 日前",
+        "months": "{count} か月前",
+        "years": "{count} 年前"
+      },
       "savedJustNow": "たった今保存しました",
       "newProject": "新しいプロジェクト",
       "newProjectAbout": "いくつかのブロックから始めます",
@@ -122,6 +131,8 @@
       "copyOf": "{title} のコピー"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "そのプロジェクトは、このブラウザーにはありません。プロジェクトは、作ったブラウザーの中に残ります。",
+    "languageNotLoaded": "この言語はまだこの端末にありません。オンラインになると表示されます。",
     "uncaughtFailure": "うまくいきませんでした。何度も起きるときは、ページを読みこみ直してください。",
     "errorDetails": {
       "copy": "エラーのくわしい情報をコピー",
@@ -197,11 +208,12 @@
       "close": "このアプリについてを閉じる",
       "name": "RobotBlocks Studio",
       "version": "バージョン {version}",
+      "readPrivacy": "プライバシーについて読む",
       "licenceTitle": "ライセンス",
       "licence": "RobotBlocks Studio は、GNU Affero General Public License のバージョン 3 またはそれ以降（AGPL-3.0-or-later）で公開されている自由なソフトウェアです。",
       "licenceMeaning": "かんたんに言うと、だれでも使ったり、調べたり、ほかの人にわたしたり、変えたりできます。変えたものをほかの人にわたすときや、ネットで動かしてほかの人に使ってもらうときは、そのコードも同じライセンスでわたさなければなりません。",
       "thanksTitle": "ありがとう",
-      "builtOn": "これまでのオープンソースの仕事をもとに作られています。見本のプロジェクト、音、表、コードの一部は、ほかの自由なプロジェクトから来ています。だれが作ったかは、コードについている NOTICE.md ファイルに書いてあります。",
+      "builtOn": "見本のプロジェクト、音、表、コードの一部は、ほかの自由なオープンソースのプロジェクトから来ています。だれが作ったかは、コードについている NOTICE.md ファイルに書いてあります。",
       "translators": "ことばをほかの言語に翻訳してくれたみなさん、ありがとうございます。"
     },
     "settings": {
@@ -225,7 +237,7 @@
       },
       "theme": {
         "label": "テーマ",
-        "help": "ライト、ダーク、ハイコントラスト、またはこの機器に合わせる。すぐに変わります。",
+        "help": "ライト、ダーク、ハイコントラスト、またはこの機器に合わせる。",
         "light": "ライト",
         "dark": "ダーク",
         "high-contrast": "ハイコントラスト",
@@ -292,8 +304,9 @@
     "examples": {
       "title": "プロジェクトの見本",
       "close": "プロジェクトの見本を閉じる",
-      "intro": "見本をえらぶと、そのコピーが新しいプロジェクトとして開きます。",
+      "intro": "見本をえらぶと、そのコピーが開きます。",
       "missingBlocks": "まだアプリにないブロックが入っています",
+      "opening": "開いています…",
       "openFailed": "この見本は開けませんでした。インターネットにつながっているかたしかめて、もう一度ためしてください。",
       "search": "見本をさがす",
       "noMatches": "さがした見本は見つかりませんでした。",
@@ -427,6 +440,18 @@
           "keys": "Alt+矢印キー",
           "action": "見る場所を動かす"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "すべてのブロックをえらぶ"
+        },
+        "selectMore": {
+          "keys": "Shift+クリック",
+          "action": "ブロックをえらぶ、または選択から外す"
+        },
+        "selectBox": {
+          "keys": "Shift+ドラッグ",
+          "action": "四角でかこんだブロックをえらぶ"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "コピー、切り取り、貼り付け、複製"
@@ -490,10 +515,10 @@
       "needsPluginMany": "{count} このブロックには {plugin} プラグインが必要です。",
       "notInAppOne": "1 このブロックはこのアプリでは使えません。そのため灰色のブロックで表示され、スタックはそこまで来ると止まります。",
       "notInAppMany": "{count} このブロックはこのアプリでは使えません。そのため灰色のブロックで表示され、スタックはそこまで来ると止まります。",
-      "unknownOne": "1 このブロックはこのバージョンの RobotBlocks Studio より新しいので、使えません。",
-      "unknownMany": "{count} このブロックはこのバージョンの RobotBlocks Studio より新しいので、使えません。",
+      "unknownOne": "この RobotBlocks Studio のバージョンが知らないブロックが 1 こあります。それは使えません。",
+      "unknownMany": "この RobotBlocks Studio のバージョンが知らないブロックが {count} こあります。それらは使えません。",
       "newerPlugin": "このプロジェクトは新しい {plugin} プラグインを使っているので、まだ使えないブロックがあります。",
-      "upgradeFailed": "{plugin} のブロックを新しくできなかったので、今は使えません。",
+      "upgradeFailed": "{plugin} のブロックを新しくできなかったので、使えません。",
       "missingAsset": "ファイル {name} が見つかりません。",
       "tooManyBlocks": "何も追加しませんでした：1 つのプロジェクトに入るブロックは 50,000 こまでです。"
     },
@@ -570,7 +595,7 @@
       "moreTools": "ほかのツール",
       "showPanel": "サイドパネルを見せる",
       "hidePanel": "サイドパネルをかくす",
-      "nothingToAdd": "ここにあるものはもう全部入っています"
+      "nothingToAdd": "追加できるものはもうありません"
     },
     "phone": {
       "bar": "表示",
@@ -586,13 +611,33 @@
     "skipToStage": "ステージへとぶ",
     "skipToRunControls": "実行ボタンへとぶ",
     "spaceWithOneBlock": "{space}、ブロック 1 こ",
-    "spaceWithBlocks": "{space}、ブロック {count} こ"
+    "spaceWithBlocks": "{space}、ブロック {count} こ",
+    "looping": "くり返し中",
+    "findingBlock": "このブロックをさがしています…",
+    "blockNotReached": "実行しても、このブロックまで進みません。",
+    "blockTakesNoTime": "このブロックは時間がかからないので、くり返して演奏できません。",
+    "loopStarted": "この部分をくり返しています。「停止」で終わります。",
+    "loopEnded": "くり返しが終わりました。",
+    "privacy": {
+      "title": "プライバシー",
+      "about": "ここで作ったものと、あなたのデータがどうあつかわれるか。",
+      "here": {
+        "title": "このブラウザーの中",
+        "text": "プロジェクトと、その音や画像、設定は、この端末のこのブラウザーの中に保存されます。外に出るのは、あなたがファイルに保存してだれかにわたしたときか、下に名前のある機能を使ったときだけです。\nブラウザーでこのサイトのデータを消すと、すべてなくなります。取っておきたいプロジェクトは、ファイルにも保存してください。\nこのアプリには広告も追跡もなく、Cookie も使いません。"
+      },
+      "server": {
+        "title": "サーバー",
+        "text": "アプリの一部の機能はサーバーを使います。サーバーを動かしているのは、このアプリをインターネットに公開した人です。アプリを開いている間は、サーバーにつながったままになります。\nどのウェブサイトでもそうであるように、サーバーにはあなたのネットワークアドレスが見えます。サーバーはそれを、ひとりが送るリクエストの数を数えるために使います。アドレスはメモリーの中だけに置かれ、ファイルにもログにも書かれません。\nログにはエラーが残ります。エラーには、プロジェクトの名前や、送られた言葉の一部が入ることがあります。\nウェブホストのものなど、とちゅうにあるほかのコンピュータは、アドレスの入った自分のログを残すことがあります。"
+      }
+    }
   },
   "storage": {
     "myProjects": "自分のプロジェクト",
     "newProject": "新しいプロジェクト",
     "openFile": "ファイルを開く…",
     "open": "開く",
+    "openNow": "今すぐ開く",
+    "mergeIn": "このプロジェクトに合わせる",
     "rename": "名前を変える",
     "delete": "消す",
     "save": "保存する",
@@ -614,6 +659,7 @@
     "exportAll": "全部書き出す",
     "importBackup": "バックアップを読みこむ…",
     "backupFileName": "robotblocks-backup.zip",
+    "backupImported": "バックアップを読みこみました。プロジェクト：{count}。",
     "downloadOldVersion": "前のバージョンをダウンロード",
     "sameProject": "このプロジェクトは、もう自分のプロジェクトに入っています：",
     "replace": "置きかえる",
@@ -627,6 +673,8 @@
     "openChoice": {
       "title": "置きかえる？ 合わせる？",
       "words": "「置きかえる」は、このプロジェクトのかわりに {title} を開きます。「合わせる」は、そのブロックをこのプロジェクトに追加します。このプロジェクトの設定はそのままです。",
+      "copyKept": "先に、このプロジェクトのコピーを残します。",
+      "copyInRecentlyDeleted": "そのあと、このプロジェクトのコピーは「最近消したもの」に {days} 日間残ります。",
       "replace": "置きかえる",
       "merge": "合わせる",
       "mergeStep": "プロジェクトを合わせる"
@@ -639,13 +687,15 @@
     "updateTitle": "アップデートの準備ができました",
     "updateReady": "新しいバージョンの準備ができました。終わったら読みこみ直しますか？",
     "updateNeeded": "このバージョンに必要なファイルがなくなりました。読みこみ直して新しいバージョンにしてください。",
+    "missingPartsTitle": "読みこめなかった部分があります",
+    "missingParts": "いくつかのブロックやツールをダウンロードできませんでした。インターネットにつながっているかたしかめてから、読みこみ直してください。",
     "reload": "読みこみ直す",
     "later": "あとで",
     "fileProblems": {
       "notAProject": "これは RobotBlocks のプロジェクトではありません。",
       "damaged": "このプロジェクトファイルはこわれています。",
       "newerFormat": "このプロジェクトは新しい RobotBlocks Studio で作られました。読みこみ直して新しくしてください。",
-      "badPath": "このファイルにはおかしな場所にある部分があるので、開きませんでした。",
+      "badPath": "このファイルはプロジェクトの形になっていないので、開きませんでした。",
       "tooManyFiles": "このファイルは部分が多すぎます（1,000 より多い）。",
       "projectTooBig": "このプロジェクトは大きすぎて開けません（20 MB より大きい）。",
       "assetTooBig": "このファイルの中の音か絵が大きすぎます（20 MB より大きい）。",
@@ -710,6 +760,9 @@
     "duplicate": "複製する",
     "duplicateJustThis": "このブロックだけ複製する",
     "takeOutJustThis": "このブロックだけ取り出す",
+    "playFromHere": "ここから実行",
+    "loopThisPart": "この部分をくり返す",
+    "loopedBlock": "このブロックは何度もくり返し演奏されます。",
     "copy": "コピー",
     "delete": "消す",
     "addSlot": "{slot} を追加",
@@ -770,6 +823,7 @@
     "search": "プラグインをさがす",
     "noMatches": "さがしたプラグインは見つかりませんでした。",
     "reset": "プリセットにもどす",
+    "beyondPreset": "プリセットのほかにオンのプラグイン：{count}",
     "turnAllOn": "全部オンにする",
     "turnAllOff": "全部オフにする",
     "tagNeeds": "{names} が必要",

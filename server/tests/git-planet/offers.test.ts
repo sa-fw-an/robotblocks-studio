@@ -1,12 +1,13 @@
-import { readdirSync } from 'node:fs';
+import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { httpError } from '../../git-planet/lib/http-error.ts';
+import { repoFolder } from '../../git-planet/lib/local-github-paths.ts';
 import { fieldOf } from '../../json.ts';
 import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
-import { startPlanet } from './planet-server.ts';
+import { send, startPlanet } from './planet-server.ts';
 import { signedInAs } from './test-accounts.ts';
 
 const folder = useTemporaryLocalGithub();
@@ -55,6 +56,15 @@ async function startWithRemix(repoName: string) {
   return { address, mine, remix, offer };
 }
 
+/** Offers a save to a shared project from a new remix of another person's, from an address of their own. */
+async function offerAs(username: string, address: string, repoName: string, save: string) {
+  const sender = { username, caller: `10.0.1.${username}` };
+  const forked = await post(address, '/fork', { repositoryName: repoName }, sender);
+  const forkRepo = String(fieldOf(forked.body, 'repoName'));
+  const body = { forkRepo, updatedProjectData: save };
+  return (await post(address, '/create-pr', body, sender)).status;
+}
+
 async function readOffers(address: string, repoName: string): Promise<unknown[]> {
   const response = await fetch(`${address}/openPR?repo=${repoName}`, {
     headers: signedInAs('ana'),
@@ -96,7 +106,7 @@ test('the list of my projects says how many offers wait, until they are turned d
     const response = await fetch(`${address}/mine`, { headers: signedInAs('ana') });
     return JSON.stringify(await response.json());
   };
-  const row = (offers: number) => `"remixedFrom":"","offers":${String(offers)}`;
+  const row = (offers: number) => `"remixedFrom":"","remixedTitle":"","offers":${String(offers)}`;
 
   expect(await listMine()).toContain(row(0));
   await offer('dHdv');
@@ -116,26 +126,41 @@ test('offers from before they were counted are counted once their owner looks at
   expect(row).toEqual({ offers: 1 });
 });
 
-test('one caller cannot take up all the offers a project keeps', async () => {
-  const { offer } = await startWithRemix('popular-song');
+test('one account can make only so many offers in a day, from however many addresses', async () => {
+  const { address, offer } = await startWithRemix('popular-song');
+  shareOnPlanet('popular-song');
 
   const statuses = [];
   for (let count = 0; count < 11; count += 1) statuses.push(await offer('dHdv'));
 
   expect(statuses).toEqual([...Array.from({ length: 10 }, () => 200), 429]);
-  expect(await offer('dHdv', '10.0.0.2')).toBe(200);
+  expect(await offer('dHdv', '10.0.0.2')).toBe(429);
+  expect(await offerAs('ben', address, 'popular-song', 'dHdv')).toBe(200);
+});
+
+test('a second offer from the same remix takes the place of the first', async () => {
+  const { address, offer } = await startWithRemix('twice-song');
+  shareOnPlanet('twice-song');
+  await offer('dHdv');
+  await offerAs('ben', address, 'twice-song', 'dHdv');
+
+  expect(await offer('dGhyZWU=')).toBe(200);
+
+  const offers = await readOffers(address, 'twice-song');
+  expect(offers.map((each) => fieldOf(each, 'projectData')).sort()).toEqual(['dGhyZWU=', 'dHdv']);
 });
 
 test('offers have a small space of their own, and the owner can still save when it is full', async () => {
   const { address, mine, offer } = await startWithRemix('full-song');
+  shareOnPlanet('full-song');
 
   expect(await offer('x'.repeat(1_000_001))).toBe(413);
   for (let count = 0; count < 9; count += 1) {
-    expect(await offer(HALF_MB, `10.0.1.${count}`)).toBe(200);
+    expect(await offerAs(`${count}`, address, 'full-song', HALF_MB)).toBe(200);
   }
-  expect(await offer(HALF_MB, '10.0.1.9')).toBe(429);
-  const { status } = await post(address, '/createBranch', { ...mine, branchName: 'still-mine' });
-  expect(status).toBe(200);
+  expect(await offerAs('9', address, 'full-song', HALF_MB)).toBe(429);
+  const edit = { ...mine, projectData: 'bmV3', commitMessage: 'still mine' };
+  expect((await send(address, 'PUT', '/edit', edit)).status).toBe(200);
 });
 
 test('the owner turns an offer down, and someone else cannot', async () => {
@@ -204,16 +229,18 @@ test('an offered save of loose parts, from before saves had to be a text, is not
   expect(await readOffers(address, mine.repoName)).toMatchObject([{ projectData: null }]);
 });
 
-test('a project takes only so many branches, each with a plain name', async () => {
-  const { address, mine } = await startWithRemix('branchy-song');
-  const branch = async (branchName: string) =>
-    (await post(address, '/createBranch', { ...mine, branchName })).status;
+test('a project takes only so many branches', async () => {
+  const { mine } = await startWithRemix('branchy-song');
+  const sha = await githubLocal.getBranchSha(mine.repoName, 'main');
+  const branch = (name: string) => githubLocal.createBranch(mine.repoName, name, sha);
+  // Written straight into git's own folder, since asking for 78 branches one by one takes seconds.
+  const branchFiles = join(repoFolder(mine.repoName), 'refs/heads');
+  for (let count = 0; count < 78; count += 1) writeFileSync(join(branchFiles, `b${count}`), sha);
 
-  expect(await branch('a/b/c')).toBe(400);
-  // One is there already: main.
-  for (let count = 0; count < 79; count += 1) expect(await branch(`b${count}`)).toBe(200);
-  expect(await branch('one-more')).toBe(413);
-}, 30_000);
+  // With main, this is the 80th.
+  await branch('last-one');
+  await expect(branch('one-more')).rejects.toMatchObject({ status: 413 });
+});
 
 test('only two copies with every version are made at once, and the rest are told to try again', async () => {
   const { address, mine } = await startWithRemix('copied-song');

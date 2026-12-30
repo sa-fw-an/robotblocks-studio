@@ -9,13 +9,13 @@ export type MatrixPitch = { name: string; octave: number };
 /** The matrix: a row for each pitch, a column for each drum, and the drum each row plays, by row. */
 export type Matrix = { pitches: MatrixPitch[]; drums: string[]; drumOfRow: (string | undefined)[] };
 
-// The palette's matrix block starts with these inside it.
-const DEFAULT_PITCHES: MatrixPitch[] = [
+// The palette's matrix block starts with these inside it, and an empty one shows them.
+export const DEFAULT_PITCHES: MatrixPitch[] = [
   { name: 'sol', octave: 4 },
   { name: 'mi', octave: 4 },
   { name: 're', octave: 4 },
 ];
-const DEFAULT_DRUMS = ['kick', 'snare', 'ride-bell'];
+export const DEFAULT_DRUMS = ['kick', 'snare', 'ride-bell'];
 
 function readPitch(value: ProjectSlotValue | undefined): MatrixPitch[] {
   const pitch: Record<string, unknown> = isPlainObject(value) ? value : {};

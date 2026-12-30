@@ -1,14 +1,14 @@
 # lessons plugin
 
-Ten guided lessons on an island quest, "The Lost Melody Islands", and the Explorer Journal. It has
+Guided lessons on an island quest, "The Lost Melody Islands", and the Explorer Journal. It has
 no blocks. It adds the Lessons tool (in the Learn tool group) and a Lessons tile on Home.
 
 ## How it works
 
 **A lesson** has a story, a mission, hint cards, quest rewards and badges (`echo-lessons.ts`,
 `sea-lessons.ts`). Its words live under `levels.<number>` in `text/`. Opening a lesson puts its
-starter blocks (`starters/level-<number>.ts`) in place of every stack, in one edit step that undo
-takes back (`open-lesson.ts`). If the workspace has blocks of the learner's own, it
+starter blocks (`starters/level-<number>.ts`) in place of the open project, the way **Replace** does (`open-lesson.ts`):
+the old project is kept first, as a save point or in Recently deleted. If the workspace has blocks of the learner's own, it
 asks first; an untouched new project is replaced without asking. If a plugin the blocks
 come from is off, it says which and changes nothing.
 
@@ -32,9 +32,10 @@ writing is never required.
 | 10 | Singing Stones | two turtles that each play a note when clicked |
 
 **The Explorer Journal** has a page for each finished lesson, with what it taught and the
-learner's memories, and the learner's own note pages (`journal.ts`, `tools/journal-*.tsx`).
+learner's memories, and the learner's own note pages (`journal.ts`, `tools/journal-*.tsx`). Deleting a page or an entry asks
+first. Words typed but not saved yet are kept as drafts (`drafts.ts`).
 
-**Progress and the journal** are kept in this browser through the tool's saved value (a user
+**Progress, the journal and its drafts** are kept in this browser through the tool's saved value (a user
 setting), never in the project (`read-kept.ts` checks each field as it reads it back).
 
 ## Needs

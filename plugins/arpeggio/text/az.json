@@ -1,6 +1,6 @@
 {
   "title": "Arpecio",
-  "description": "Torun hər pilləsi üçün yarımton qeyd et, içindəki notaların onunla səsləndiyini eşit, sonra onu əməliyyat kimi saxla.",
+  "description": "Torun hər pilləsinin içindəki notaları neçə yarımton dəyişdiyini təyin et, naxışı eşit və onu əməliyyat kimi saxla.",
   "templates": {
     "arpeggio": "arpecio"
   },
@@ -9,7 +9,8 @@
     "slots": {
       "columns": "addımlar"
     },
-    "help": "Bu qədər pilləli tor olan Arpecio alətini açmaq üçün kliklə. İçindəki hər nota hər pillədə bir dəfə, pillənin yarımtonları qədər yuxarı qaldırılaraq səslənir."
+    "help": "Bu qədər pilləli tor olan Arpecio alətini açmaq üçün kliklə. İçindəki hər nota hər pillədə bir dəfə, pillənin yarımtonları qədər yuxarı qaldırılaraq səslənir.",
+    "searchWords": "parçalanmış akkord, naxış"
   },
   "play": "Səsləndir",
   "stop": "Dayandır",
@@ -24,7 +25,7 @@
   "steps": {
     "save": "Arpecionu əməliyyat kimi saxla"
   },
-  "toolDescription": "Akkordu naxışa çevir",
+  "toolDescription": "Hər notanı açılmış akkorda çevir",
   "more": "Başqa əməliyyatlar",
   "status": "{steps} pillədən {marked} qeyd olunub",
   "playingStatus": "Səslənir: pillə {step} / {steps}",

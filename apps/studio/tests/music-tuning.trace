@@ -15,7 +15,7 @@
 8.000 thread1 music.notePlayed {"thread":1,"pitches":["la 4"],"drums":[],"instrument":"sound.electronic-synth","start":8,"length":0.3333333333333339,"wholeNotesPlayed":"3","noteValue":"1/8","block":"b38","pitchBlocks":["b37"],"drumBlocks":[],"hz":[440]}
 8.333 thread1 music.notePlayed {"thread":1,"pitches":["do 5"],"drums":[],"instrument":"sound.electronic-synth","start":8.333333333333334,"length":0.33333333333333215,"wholeNotesPlayed":"25/8","noteValue":"1/8","block":"b38","pitchBlocks":["b37"],"drumBlocks":[],"hz":[528]}
 8.667 thread1 music.notePlayed {"thread":1,"pitches":["mi 5"],"drums":[],"instrument":"sound.electronic-synth","start":8.666666666666666,"length":0.3333333333333339,"wholeNotesPlayed":"13/4","noteValue":"1/8","block":"b38","pitchBlocks":["b37"],"drumBlocks":[],"hz":[660]}
-9.000 thread1 music.keyChanged {"thread":1,"key":"C","mode":"five"}
+9.000 thread1 music.keyChanged {"thread":1,"key":"C","mode":"major"}
 9.000 thread1 music.notePlayed {"thread":1,"pitches":["mi 4"],"drums":[],"instrument":"sound.electronic-synth","start":9,"length":0.6666666666666661,"wholeNotesPlayed":"27/8","noteValue":"1/4","block":"b50","pitchBlocks":["b49"],"drumBlocks":[],"hz":[330]}
 9.667 thread1 music.notePlayed {"thread":1,"pitches":["sol 4"],"drums":[],"instrument":"sound.electronic-synth","start":9.666666666666666,"length":0.16666666666666785,"wholeNotesPlayed":"29/8","noteValue":"1/16","block":"b53","pitchBlocks":["b52"],"drumBlocks":[],"hz":[396]}
 9.833 thread1 music.notePlayed {"thread":1,"pitches":["la 4"],"drums":[],"instrument":"sound.electronic-synth","start":9.833333333333334,"length":0.16666666666666607,"wholeNotesPlayed":"59/16","noteValue":"1/16","block":"b53","pitchBlocks":["b52"],"drumBlocks":[],"hz":[440]}

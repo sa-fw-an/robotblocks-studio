@@ -12,7 +12,7 @@
     "workspace": "Bu iş sahəsidir. Proqramını yaratmaq üçün blokları burada bir-birinə birləşdir.",
     "play": "Proqramını icra etmək üçün Səsləndir, dayandırmaq üçün Dayandır düyməsini bas.",
     "stage": "Səhnə proqramının çəkdiyini və hərəkət etdirdiyini göstərir.",
-    "settings": "Ayarlarda dilin, pəncərənin görünüşü və ölçüsü, həmçinin plaginlər var. Bu turu Kömək menyusundan yenidən keçə bilərsən."
+    "settings": "Ayarlarda dilin, tema və plaginlər var. Bu turu Kömək bölməsindən yenidən keçə bilərsən."
   },
   "slidesTitle": "Salamlama turu",
   "slideCount": "{number}/{count}",
@@ -27,6 +27,7 @@
     "run": {
       "play": "Səsləndir",
       "stop": "Dayandır",
+      "pause": "Fasilə ver",
       "step": "Addım",
       "slow": "Yavaş"
     },
@@ -50,7 +51,7 @@
       "examples": "Nümunələr…",
       "examplesHelp": "Səsləndirib dəyişmək üçün hazır layihələr.",
       "savePoints": "Yadda saxlama nöqtələri…",
-      "savePointsHelp": "Layihənin versiyalarını saxla və geri qaytar.",
+      "savePointsHelp": "Geri qayıtmaq üçün layihənin surətlərini saxla.",
       "export": "İxrac et…",
       "exportHelp": "Paylaşmaq üçün şəkil, səs və ya fayl yarat."
     },
@@ -78,6 +79,8 @@
     "blockHelp": "Blok haqqında kömək",
     "shortcuts": "Klaviatura qısayolları",
     "about": "Haqqında",
+    "playFromHere": "Buradan səsləndir",
+    "loopThisPart": "Bu hissəni təkrarla",
     "duplicate": "Nüsxəsini yarat",
     "copy": "Kopyala",
     "delete": "Sil",
@@ -147,43 +150,43 @@
   "slides": {
     "welcome": {
       "title": "RobotBlocks Studio-ya xoş gəldin",
-      "text": "RobotBlocks Studio musiqini və rəsmi əyləncəli şəkildə kəşf etmək üçün alətlər toplusudur. Blokları bir-birinə birləşdir, sonra Səsləndir düyməsini bas."
+      "text": "Blokları birləşdirərək musiqi və rəsm yarat. Yaratdığını eşitmək və görmək üçün Səsləndir düyməsini bas."
     },
     "turtle": {
-      "title": "Tısbağa ilə tanış ol!",
-      "text": "Hər Başla dəstinin bir tısbağası var. Dəsti icra olunduqca o, çalır və çəkir. Gəl turumuza başlayaq!"
+      "title": "Tısbağa ilə tanış ol",
+      "text": "Üstündə Başla bloku olan hər dəstənin öz tısbağası var. Dəstə icra olunduqca o, çalır və çəkir."
     },
     "picker": {
       "title": "Bu gün kim yaradır?",
-      "text": "İlk dəfə gələndə bu gün kimin yaratdığını seçirsən: Başlanğıc, Musiqi, İncəsənət və ya Studiya. Onun blokları və alətləri birinci görünür. İstədiyin vaxt Ayarlar › Bloklar və alətlər › Nə yaradırsan bölməsində dəyişə bilərsən."
+      "text": "Başlanğıc, Musiqi, İncəsənət və ya Studiya seç, onun blokları və alətləri birinci görünsün. Sonra dəyişmək üçün Ayarlar › Bloklar və alətlər bölməsini aç."
     },
     "home": {
       "title": "Əsas səhifə",
-      "text": "Hər dəfə qayıdanda Əsas səhifə açılır. Son layihənə Davam et, Yeni layihə başla, və ya Nümunələr, Dərslər, yaxud Layihələrim içindən birini aç. Alətlər panelindəki tətbiq ikonu Əsas səhifəni yenidən açır."
+      "text": "Son layihəni aç, yenisinə başla və ya nümunələrə və dərslərə bax. Alətlər panelindəki tətbiq ikonu səni bura qaytarır."
     },
     "toolbar": {
       "title": "Alətlər paneli",
-      "text": "Layihənin adı, Geri al və Təkrar et alətlər panelinin əvvəlindədir, işə salma düymələri ortada, Kömək və Ayarlar kimi düymələr isə sonundadır. Pəncərə dar olanda sığmayan düymələr Daha çox içinə keçir."
+      "text": "Əvvəlcə layihənin adı, Geri al və Təkrar et, sonra işə salma düymələri, sonra isə Kömək və Ayarlar gəlir. Pəncərə dar olanda sığmayan düymələr Daha çox içinə keçir."
     },
     "projectMenu": {
       "title": "Layihə menyusu",
-      "text": "Layihənin adına bas: adını dəyiş, Fayl endir, Nüsxə endir, başqasını Aç…, Yeni birini başla, Nümunələr… içindən seç, Yadda saxlama nöqtələri… ilə geri qayıt və ya İxrac et… seç. Layihələrin bu brauzerdə özü yadda saxlanır."
+      "text": "Adını dəyişmək, endirmək, ixrac etmək və ya başqasını açmaq üçün layihənin adına bas. Layihələr bu brauzerdə özü yadda saxlanır, Yadda saxlama nöqtələri… isə köhnə versiyanı geri qaytarır."
     },
     "palettes": {
       "title": "Palitralar",
-      "text": "Yan panel palitralara bölünmüş blokları saxlayır. Bloklarını görmək üçün bir palitraya bas, sonra birini iş sahəsinə sürüklə. Bloklarına daha çox yer açmaq üçün paneli gizlət: onun yerinə nazik bir zolaq gəlir, orada hər palitra üçün paneli yenidən açan bir düymə var."
+      "text": "Bloklar palitralara bölünüb. Bloklarını görmək üçün palitraya bas, sonra birini iş sahəsinə sürüklə. Daha çox yer üçün yan paneli gizlət: nazik zolaq palitraları əlinin altında saxlayır."
     },
     "blockMenu": {
       "title": "Blok menyusu",
-      "text": "Menyusunu açmaq üçün bloka sağ kliklə və ya basıb saxla: Kömək, Nüsxəsini yarat, Kopyala, Sil və Mənim bloklarıma saxla."
+      "text": "Köməyini oxumaq, kopyalamaq, silmək və ya Mənim bloklarıma saxlamaq üçün bloka sağ kliklə və ya basıb saxla. Həmin blokdan səsləndirə və ya onu təkrarlaya da bilərsən."
     },
     "delete": {
       "title": "Silmək, zibil qutusu və geri almaq",
-      "text": "Blok menyusunda Sil seç və ya Delete düyməsini bas. Silinmiş bloklar zibil qutusunda gözləyir, ona görə onları geri qaytara bilərsən. Geri al istənilən dəyişikliyi geri qaytarır."
+      "text": "Blok menyusunda Sil seç və ya Delete düyməsini bas. Silinmiş bloklar zibil qutusuna düşür və oradan bərpa edilə bilər. Geri al istənilən dəyişikliyi geri qaytarır."
     },
     "workspace": {
       "title": "İş sahəsi",
-      "text": "İş sahəsinin küncündəki düymələr bir dəfəyə çox blok seçir, zibil qutusunu açır, Bütün blokları göstər ilə bütün bloklarını göstərir, uzaqlaşdırır və yaxınlaşdırır. Yapışdırmaq, bloklarını səliqəyə salmaq, ya da hamısını yığıb açmaq üçün iş sahəsinə sağ kliklə."
+      "text": "Küncdəki düymələr bir neçə blok seçir, zibil qutusunu açır, bütün bloklarını göstərir və böyüdüb kiçildir. Yapışdırmaq, blokları səliqəyə salmaq və ya yığmaq üçün iş sahəsinə sağ kliklə."
     },
     "play": {
       "title": "Səsləndir və Dayandır",
@@ -191,27 +194,27 @@
     },
     "step": {
       "title": "Addım və Yavaş",
-      "text": "Layihəni hər dəfə bir blok icra etmək üçün Addım düyməsini bas. Yavaş icra etmək üçün Yavaş düyməsini bas; nə qədər yavaş olacağını Ayarlar › Ümumi təyin edir."
+      "text": "Addım hər dəfə bir bloku icra edir. Yavaş bütün layihəni Ayarlar › Ümumi bölməsində təyin etdiyin sürətlə yavaş icra edir."
     },
     "stage": {
       "title": "Səhnə pəncərəsi",
-      "text": "Səhnə proqramının çəkdiyini göstərir. Yerini dəyişmək üçün başlığını, ölçüsünü dəyişmək üçün küncünü sürüklə. Kiçilt onu kiçildilmiş pəncərələrə qoyur, Böyüt isə onunla bütün pəncərəni doldurur."
+      "text": "Rəsmin səhnədə görünür. Yerini dəyişmək üçün başlığını, ölçüsünü dəyişmək üçün küncünü sürüklə. Kiçilt onu kiçildilmiş pəncərələrə qoyur, Böyüt isə onunla bütün pəncərəni doldurur."
     },
     "stageButtons": {
       "title": "Tor, Keçid və Təmizlə",
-      "text": "Səhnənin başlığındakı Görünüş menyusunda Tor və Keçid var, Təmizlə isə yanındadır: Tor rəsmin arxasında tor xətləri çəkir, Keçid bir kənardan çıxan tısbağanı o biri tərəfdən geri gətirir, Təmizlə isə rəsmi silir."
+      "text": "Görünüş menyusunda Tor rəsmin arxasında xətlər göstərir, Keçid isə bir kənardan çıxan tısbağanı o biri tərəfdən geri gətirir. Təmizlə rəsmi silir."
     },
     "tools": {
       "title": "Alətlər",
-      "text": "Yan panelin yuxarısındakı Alətlər vərəqi bütün alətləri Musiqi yarat kimi qruplarla göstərir. Telefonda Alətlər vərəqi aşağıdadır. Alət öz pəncərəsində açılır: əvvəl əsas əməliyyatı, sonra işi, aşağıda isə vəziyyət sətri gəlir."
+      "text": "Alətlər vərəqi bütün alətləri Musiqi yarat kimi qruplarla göstərir. Hər alət öz pəncərəsində açılır. Telefonda bu vərəq aşağıdadır."
     },
     "ask": {
       "title": "Soruş",
-      "text": "Soruş bloklarının yanında açılır. Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər, Qurucu layihəndə dediyini edir, Melodiya yaradıcısı melodiyalar yaradır, Düşüncə isə yaratdığın şey haqqında danışır. Soruş üçün server lazımdır."
+      "text": "Köməkçi suallara cavab verir və layihə yarada və ya düzəldə bilər. Qurucu layihəni istədiyin kimi dəyişir, Melodiya yaradıcısı melodiyalar yazır, Düşüncə isə yaratdığın şey haqqında danışır."
     },
     "planet": {
       "title": "Planet",
-      "text": "Planet layihələrini paylaşır və başqalarının paylaşdıqlarını tapır. Onu Əsas səhifədən və ya alətlər siyahısından aç."
+      "text": "Layihələrini paylaş və başqalarının paylaşdıqlarını aç. Bir-birinə uyğun olanları pleylistə yığ. Planet Əsas səhifədə və alətlər siyahısındadır."
     },
     "room": {
       "title": "Canlı otaq",
@@ -219,23 +222,23 @@
     },
     "lessons": {
       "title": "Dərslər",
-      "text": "Dərslər nişanlar və Kəşfiyyatçı Gündəliyi olan bələdçili addımlardır. Onları Əsas səhifədən və ya alətlər siyahısından aç."
+      "text": "Dərslər səni addım-addım aparır. Nişanlar qazanırsan və Kəşfiyyatçı Gündəliyində qeydlər saxlayırsan. Onlar Əsas səhifədə və alətlər siyahısındadır."
     },
     "settings": {
       "title": "Ayarlar",
-      "text": "Ayarlarda tema və blok ölçüsü Görünüş və ölçü bölməsində, dilin Ümumi bölməsində, Nə yaradırsan və bütün plaginlər isə Bloklar və alətlər bölməsindədir. Yan panelin aşağısındakı Əlavə et dəstinə daha çox plagin əlavə edir."
+      "text": "Temanı və blok ölçüsünü Görünüş və ölçü, dilini isə Ümumi bölməsində dəyiş. Bloklar və alətlər bölməsi plaginləri açır və ya söndürür."
     },
     "help": {
       "title": "Kömək",
-      "text": "Kömək düyməsi Blok haqqında kömək, Klaviatura qısayolları və Haqqında bölmələrini açır. Birincisi hər blokun nə etdiyini deyir, ikincisi bütün düymələri göstərir. Blokun köməyini oxumaq üçün onun üzərində ? bas. Bələdçidə oxumaq üçün qısa səhifələr və sınamaq üçün bloklar var."
+      "text": "Kömək hər blokun nə etdiyini deyir və klaviatura qısayollarını göstərir. Oradakı Bələdçidə qısa səhifələr və sınamaq üçün bloklar var. Bir blokun köməyi üçün onun üzərində ? bas."
     },
     "keys": {
       "title": "Klaviatura",
       "text": "Alətlər paneli, palitralar, iş sahəsi və səhnə arasında keçmək üçün F6 bas. Tab hər birinin içində hərəkət edir."
     },
     "done": {
-      "title": "Təbriklər!",
-      "text": "Turu bitirdin. RobotBlocks Studio-dan zövq al!"
+      "title": "Tur bitdi",
+      "text": "Nümunə aç və ya öz layihənə başla. Bu turu Kömək bölməsindən yenidən keçə bilərsən."
     }
   }
 }

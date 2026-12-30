@@ -7,10 +7,12 @@
   },
   "loudness": {
     "label": "Lautstärke",
-    "help": "Wie laut das Mikrofon den Raum gerade hört, von 0 bis 100. Der Browser fragt einmal nach dem Mikrofon, wenn du Spielen drückst."
+    "help": "Wie laut das Mikrofon den Raum gerade hört, von 0 bis 100. Der Browser fragt einmal nach dem Mikrofon, wenn du Spielen drückst.",
+    "searchWords": "Mikrofon, Lautstärke, Geräusch, Lärm"
   },
   "pitch-heard": {
     "label": "gehörte Tonhöhe",
-    "help": "Die Tonhöhe, die das Mikrofon gerade hört, in Hertz (Hz). 0, wenn es nichts hört."
+    "help": "Die Tonhöhe, die das Mikrofon gerade hört, in Hertz (Hz). 0, wenn es nichts hört.",
+    "searchWords": "Mikrofon, singen, Stimmgerät"
   }
 }

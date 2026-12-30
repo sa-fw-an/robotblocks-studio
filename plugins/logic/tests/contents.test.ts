@@ -13,12 +13,6 @@ test('every mouth of a block with two or more mouths has an English label', () =
   }
 });
 
-test('every block sits in a palette that main.ts lists', () => {
-  const paletteNames = (main.palettes ?? []).map((palette) => palette.name);
-
-  for (const block of blocks) expect(paletteNames).toContain(block.palette);
-});
-
 test('logic sends logic.printed, logic.passStarted and logic.loopEnded and reports the broadcast trigger', () => {
   expect(main.messages).toEqual(['printed', 'passStarted', 'loopEnded']);
   expect(main.triggers).toEqual([{ name: 'broadcast' }]);

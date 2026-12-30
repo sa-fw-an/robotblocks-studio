@@ -90,7 +90,9 @@ test('a browser with no H.264 encoder fails with kind words, before rendering', 
   encoders.canEncodeVideo = false;
   const { exportRender, announced, maxTimes } = await startVideo(true);
 
-  await expect(exportRender(renderOf([LINE], 1))).rejects.toThrow();
+  await expect(exportRender(renderOf([LINE], 1))).rejects.toThrow(
+    'This browser cannot encode H.264 video',
+  );
 
   expect(announced).toEqual(['export-video.cannotEncode']);
   expect(maxTimes).toEqual([]);
@@ -149,14 +151,14 @@ test('each second of sound goes in just before the frames of that second', async
   ]);
 });
 
-test('sound that runs past the last frame still goes in whole', async () => {
+test('sound that runs past the last frame still goes in whole, and each piece is let go once it is in', async () => {
   const { exportRender } = await startVideo(true, written.log);
 
   // A 1.9 s video: its last frame is at 1.87 s, but the stand-in sound lasts 2.5 s.
   await exportRender(renderOf([NOTE], 0.4));
 
   expect(written.sounds.map((piece) => piece.timestamp)).toEqual([0, 1, 2]);
-  expect(written.log.at(-1)).toBe('sound 2');
+  expect(written.log.slice(-2)).toEqual(['sound 2', 'close 2']);
 });
 
 test('the MP4 is written with its index at the end, so the video is not held twice', async () => {

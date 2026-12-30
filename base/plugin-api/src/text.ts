@@ -4,4 +4,6 @@ export type TextApi = {
   find(key: string): string;
   /** The title of any plugin, like `Logic` for `logic`, in the current language. An unknown plugin gives its own name. */
   pluginTitle(plugin: string): string;
+  /** The words for a text key of any plugin, like `repeat.help` of `logic`, in the current language, then English. Undefined when it has none. */
+  findOf(plugin: string, key: string): string | undefined;
 };

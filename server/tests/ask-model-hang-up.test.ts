@@ -1,16 +1,15 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import type { AiConfig } from '../ai/ai-config.ts';
+import type { AiProvider } from '../ai/ai-config.ts';
 import { askModel } from '../ai/ask-model.ts';
 import type { ModelRequest } from '../ai/model-types.ts';
 
-const OPENAI: AiConfig = {
+const OPENAI: AiProvider = {
   baseUrl: 'https://provider.test/v1',
   apiKey: 'secret-key',
   model: 'small',
   style: 'openai',
   tokensField: 'max_tokens',
   reasoningEffort: undefined,
-  backup: undefined,
 };
 const REQUEST: ModelRequest = {
   system: 'Be kind.',
@@ -42,8 +41,10 @@ test('when the caller hangs up, the call to the model stops and the backup is no
   const fetchFake = providerStaysSilent();
   const caller = new AbortController();
 
-  const answer = askModel({ ...OPENAI, backup: { ...OPENAI, model: 'spare' } }, REQUEST, {
+  const answer = askModel([OPENAI, { ...OPENAI, model: 'spare' }], REQUEST, {
     hungUp: caller.signal,
+    timeUp: new AbortController().signal,
+    secondsPerAsk: 360,
     takeCall: () => true,
   });
   caller.abort();
@@ -58,7 +59,12 @@ test('when the caller hangs up during the wait a busy provider asks for, the wai
   );
   const caller = new AbortController();
 
-  const answer = askModel(OPENAI, REQUEST, { hungUp: caller.signal, takeCall: () => true });
+  const answer = askModel([OPENAI], REQUEST, {
+    hungUp: caller.signal,
+    timeUp: new AbortController().signal,
+    secondsPerAsk: 360,
+    takeCall: () => true,
+  });
   setTimeout(() => {
     caller.abort();
   }, 10);

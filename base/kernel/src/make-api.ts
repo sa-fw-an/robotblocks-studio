@@ -151,11 +151,11 @@ function makeEngine(plugin: LoadedPlugin, base: BaseParts): EngineApi {
   };
 }
 
-// Every plugin's label names its title `<plugin>.title`; an unknown key comes back as itself.
-function findPluginTitle(base: BaseParts, plugin: string): string {
-  const key = `${plugin}.title`;
-  const words = base.findText(key);
-  return words === key ? plugin : words;
+// An unknown key comes back from the base as itself.
+function findWordsOf(base: BaseParts, plugin: string, key: string): string | undefined {
+  const fullKey = `${plugin}.${key}`;
+  const words = base.findText(fullKey);
+  return words === fullKey ? undefined : words;
 }
 
 // Fills each `{name}` in a notification's words. A name with no value stays as it is.
@@ -205,15 +205,20 @@ export function makePluginApi(plugin: LoadedPlugin, parts: KernelParts): PluginA
     services: makeServices(plugin, parts.registry),
     messages: makeMessages(plugin, parts.bus),
     settings: makeSettings(plugin, parts.base),
-    // A plugin finds only its own words: the Kernel puts its name in front of the key.
     text: {
+      // Its own words: the Kernel puts its name in front of the key.
       find: (key) => parts.base.findText(`${plugin.info.name}.${key}`),
-      pluginTitle: (name) => findPluginTitle(parts.base, name),
+      // Every plugin's label names its title `<plugin>.title`.
+      pluginTitle: (name) => findWordsOf(parts.base, name, 'title') ?? name,
+      findOf: (name, key) => findWordsOf(parts.base, name, key),
     },
     program: parts.base.program,
     sharing: parts.base.sharing,
     blocks: {
       list: () => [...parts.registry.blocks].map(([name, definition]) => ({ name, definition })),
+    },
+    palettes: {
+      list: () => [...parts.registry.palettes].map(([name, definition]) => ({ name, definition })),
     },
     engine: makeEngine(plugin, parts.base),
     time: parts.base.time,

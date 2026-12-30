@@ -146,7 +146,7 @@ test('a third stream of one member closes their oldest', async () => {
   const second = await openStream(address, ada);
   const third = await openStream(address, ada);
 
-  await expect(oldest.next()).rejects.toThrow();
+  await expect(oldest.next()).rejects.toThrow('terminated');
   await sendSteps(address, ada, 0, ['a']);
   for (const stream of [second, third]) {
     expect((await nextNamed(stream, 'step')).data.seq).toBe(1);

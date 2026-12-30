@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "fraza yaradıcısı",
-    "help": "Fraza yaradıcısını açmaq üçün ona kliklə. İçindəki səs, təbil və ritm blokları onun sətirlərini və sütunlarını təyin edir."
+    "help": "Fraza yaradıcısını açmaq üçün ona kliklə. İçindəki səs, təbil və ritm blokları onun sətirlərini və sütunlarını təyin edir.",
+    "searchWords": "melodiya, matris, tor, mahnı"
   },
   "tool": {
     "grid": "Fraza toru",

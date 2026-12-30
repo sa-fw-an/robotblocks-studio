@@ -4,27 +4,14 @@ import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
 import { showLiveScore } from './show-live-score';
+import { notePlayed } from './note-played';
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
 });
 
-function notePlayed(start: number): SentMessage {
-  const data = {
-    thread: 1,
-    pitches: ['sol 4'],
-    drums: [],
-    start,
-    length: 0.5,
-    wholeNotesPlayed: String(start / 2),
-    noteValue: '1/4',
-    block: 'n1',
-    pitchBlocks: ['p1'],
-    drumBlocks: [],
-  };
-  return { name: 'music.notePlayed', data, runTime: start };
-}
+const noteAt = (start: number) => notePlayed({ start, wholeNotesPlayed: String(start / 2) });
 
 function passStarted(pass: number, runTime: number): SentMessage {
   return { name: 'logic.passStarted', data: { thread: 1, block: 'r1', pass }, runTime };
@@ -43,7 +30,7 @@ async function showRepeat() {
     base.tools.showBlock = (id) => shown.push(id);
   });
   await liveScore.send(
-    ...[0, 0.5, 1].flatMap((start, index) => [passStarted(index + 1, start), notePlayed(start)]),
+    ...[0, 0.5, 1].flatMap((start, index) => [passStarted(index + 1, start), noteAt(start)]),
   );
   const bracket = document.querySelector('.live-score-loop');
   if (bracket === null) throw new Error('No loop bracket');

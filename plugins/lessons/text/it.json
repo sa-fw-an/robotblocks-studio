@@ -17,7 +17,8 @@
     "done": "Fatto",
     "islandBadges": "Distintivi delle isole",
     "badgeCount": "{count} distintivi su {total}",
-    "continue": "Continua la missione"
+    "continue": "Continua la missione",
+    "start": "Inizia la missione"
   },
   "lesson": {
     "check": "Controlla il mio lavoro",
@@ -34,11 +35,11 @@
     "loaded": "I blocchi della lezione sono nel tuo spazio di lavoro.",
     "turnOn": "Accendi",
     "needsPlugins": "Questa lezione ha bisogno di questi plugin attivi: {plugins}.",
-    "askReplace": "Se apri questa lezione, i suoi blocchi prendono il posto di quelli nel tuo spazio di lavoro. Puoi annullare. Vuoi continuare?",
+    "askReplace": "Aprire questa lezione la mette al posto di questo progetto. Prima il tuo progetto viene conservato, come punto di salvataggio o in Eliminati di recente. Continuare?",
     "replace": "Apri la lezione",
     "cancel": "Annulla",
-    "stepLabel": "Apri una lezione",
-    "more": "Altre azioni"
+    "more": "Altre azioni",
+    "openFailed": "Non è stato possibile aprire la lezione. Forse il tuo browser non ha più spazio."
   },
   "result": {
     "doneTitle": "Lezione completata",
@@ -56,11 +57,11 @@
     "placeholder": "Ho scoperto…",
     "save": "Salva",
     "skip": "Salta",
-    "saved": "Il tuo Libro dell'esploratore ha un nuovo ricordo.",
-    "skipped": "Il Libro dell'esploratore tiene pronta una pagina bianca per quando vorrai scrivere."
+    "saved": "Il tuo Diario dell'esploratore ha un nuovo ricordo.",
+    "skipped": "Saltato. Puoi aggiungere un ricordo al tuo Diario dell'esploratore quando vuoi."
   },
   "journal": {
-    "title": "Il mio Libro dell'esploratore",
+    "title": "Il mio Diario dell'esploratore",
     "intro": "Ricordi di ogni isola che hai aiutato a risvegliare.",
     "islandPages": "Pagine delle isole",
     "myNotes": "I miei appunti",
@@ -72,7 +73,7 @@
     "noteCount": "Appunti: {count}",
     "entryCount": "Voci: {count}",
     "myNote": "Il mio appunto",
-    "back": "Il mio Libro dell'esploratore",
+    "back": "Il mio Diario dell'esploratore",
     "titleLabel": "Titolo",
     "titlePlaceholder": "Dai un nome al tuo appunto…",
     "firstThought": "Primo pensiero",
@@ -90,13 +91,17 @@
     "addMemory": "Aggiungi un nuovo ricordo",
     "memoryPlaceholder": "Oggi ho scoperto…",
     "addMemoryButton": "Aggiungi il ricordo",
-    "noMemories": "Ancora nessun ricordo. Questa pagina è pronta per quando vorrai scrivere.",
+    "noMemories": "Ancora nessun ricordo. Scrivine uno quando vuoi.",
     "saveEdit": "Salva la modifica",
     "delete": "Elimina",
     "edit": "Modifica",
     "added": "Aggiunto al tuo libro.",
-    "updated": "Il tuo Libro dell'esploratore ricorda la nuova versione.",
-    "removed": "Tolto dal tuo libro."
+    "updated": "La tua modifica è salvata.",
+    "removed": "Tolto dal tuo libro.",
+    "deleteNoteTitle": "Eliminare questo appunto?",
+    "deleteNoteQuestion": "“{title}” e tutto quello che c'è scritto spariranno per sempre.",
+    "deleteEntryTitle": "Eliminare questa voce?",
+    "deleteEntryQuestion": "Quello che hai scritto qui sparirà per sempre."
   },
   "story": {
     "title": "Le Isole della Melodia Perduta",
@@ -166,7 +171,7 @@
         "makeLonger": {
           "title": "Rendila più lunga",
           "text": "Puoi allungare la canzone aggiungendo un altro blocco fai dopo gli altri, ripetendo un'azione che ti piace, oppure mettendo più note dentro un'azione prima di suonarla di nuovo.",
-          "why": "Così la melodia ha più tempo per viaggiare, senza cambiare l'idea principale."
+          "why": "Molte canzoni crescono ripetendo una parte che conosci già."
         },
         "renameChunks": {
           "title": "Rinomina le azioni",
@@ -234,7 +239,7 @@
         "makeLonger": {
           "title": "Allunga il sentiero",
           "text": "Puoi allungare il sentiero aggiungendo un altro blocco fai, ripetendo l'azione di Sakura che preferisci, oppure mettendo più note dentro un'azione prima di usarla di nuovo.",
-          "why": "Un sentiero più lungo dà alla melodia più tempo per fiorire, mentre lo schema resta unito."
+          "why": "Quando una parte ritorna, la melodia più lunga sembra ancora una sola canzone."
         }
       },
       "notYet": {
@@ -440,7 +445,7 @@
         "useBox": {
           "title": "Tieni i lati in una scatola",
           "text": "Metti un blocco imposta sopra ripeti, dai alla scatola il nome che vuoi e mettici dentro il numero di lati. Poi metti un blocco scatola nel numero di ripeti, e un altro a destra di un blocco ÷, sotto il 360. Ora un solo numero decide tutta la forma.",
-          "why": "Una scatola è come un musicista che scrive una parte una volta sola e la usa in tanti punti: se cambi una cosa, cambiano tutte le copie."
+          "why": "La ripetizione e la svolta leggono la stessa scatola, così con un solo cambiamento restano d'accordo e la forma si chiude sempre."
         },
         "colorShape": {
           "title": "Colora ogni forma",
@@ -506,13 +511,13 @@
       "help": {
         "turnMotion": {
           "title": "Gira a ogni nota",
-          "text": "Metti un blocco che fa girare dentro la tua azione e dagli l'angolo che vuoi. 360 ÷ 4 fa fare alla tartaruga un giro completo in quattro note, mentre un angolo più piccolo disegna una spirale lenta.",
+          "text": "Metti un blocco destra dentro la tua azione e dagli l'angolo che vuoi. 360 ÷ 4 fa fare alla tartaruga un giro completo in quattro note, mentre un angolo più piccolo disegna una spirale lenta.",
           "why": "Quando il giro si chiude nello stesso momento in cui il ritmo ricomincia, puoi vedere quanto è lungo lo schema invece di contarlo."
         },
         "noteMotion": {
           "title": "Fai guidare la durata della nota",
-          "text": "Metti un blocco valore della nota nel numero del tuo blocco che fa girare, così una nota corta fa una svolta piccola e una nota lunga fa una svolta grande. Funzionano sia valore della nota sia note suonate.",
-          "why": "La durata delle note è la parte del ritmo più facile da sentire e più difficile da vedere, quindi vale la pena disegnarla almeno una volta."
+          "text": "Metti un blocco valore della nota nel numero del tuo blocco destra, così una nota corta fa una svolta piccola e una nota lunga fa una svolta grande. Funzionano sia valore della nota sia note suonate.",
+          "why": "La durata di una nota è facile da sentire e difficile da vedere. Un disegno la mostra."
         },
         "pitchVoice": {
           "title": "Dai una voce a un'increspatura",
@@ -602,7 +607,7 @@
         },
         "toggleTrick": {
           "title": "Passa da un tamburo all'altro",
-          "text": "Dentro l'azione che cambia, imposta una scatola con un calcolo che può dare solo 0 o 1: 1 − la scatola, oppure la scatola + 1 resto 2. In tutti e due i casi il numero cambia ogni volta che clicchi la tartaruga, e sceglie con quale dei due tamburi risponde.",
+          "text": "L'azione che cambia parte ogni volta che clicchi la tartaruga. Al suo interno, imposta una scatola con un calcolo che può dare solo 0 o 1: 1 − la scatola, oppure (la scatola + 1) resto 2. Il numero cambia a ogni clic, e sceglie con quale dei due tamburi risponde la tartaruga.",
           "why": "Alternare due suoni con un solo musicista è il modo in cui un batterista tiene il controtempo senza un secondo paio di mani."
         },
         "readBox": {
@@ -612,7 +617,7 @@
         },
         "turtleDance": {
           "title": "Fai ballare le tartarughe",
-          "text": "Aggiungi un blocco che fa girare dentro l'azione che prepara le tartarughe, così ogni tartaruga si muove un po' quando viene chiamato il suo nome. Va bene qualsiasi angolo, e 30 gradi è una prima prova facile.",
+          "text": "Aggiungi un blocco destra dentro l'azione che prepara le tartarughe, così ogni tartaruga si muove un po' quando viene chiamato il suo nome. Va bene qualsiasi angolo, e 30 gradi è una prima prova facile.",
           "why": "I musicisti si muovono sul battito prima di suonarlo: così un gruppo resta insieme senza contare ad alta voce."
         }
       },
@@ -691,7 +696,7 @@
         "changeOctave": {
           "title": "Manda una stella più in alto",
           "text": "Ogni blocco altezza ha un nome e un'ottava, e questa canzone usa sempre la 4. Cambiane una con un altro numero: 5 manda quella nota più in alto, 3 più in basso. Provalo sull'ultima nota di una frase e ascolta dove atterra la frase.",
-          "why": "Lo stesso nome di nota in un'altra ottava è la stessa stella vista da più lontano: più alta, ma sempre quella nota."
+          "why": "Una nota mantiene il suo nome in ogni ottava. Suona solo più acuta o più grave."
         },
         "useTranspose": {
           "title": "Sposta tutta la canzone",
@@ -699,7 +704,7 @@
         },
         "starDance": {
           "title": "Disegna mentre canta",
-          "text": "Metti un blocco che fa girare dentro una delle azioni delle frasi, così la tartaruga si muove a ogni frase, poi aggiungi lì sotto un blocco avanti. Qualsiasi angolo disegna qualcosa, e ogni frase lascia la sua forma sul palco.",
+          "text": "Metti un blocco destra dentro una delle azioni delle frasi, con un blocco avanti sotto, così la tartaruga si muove ogni volta che quella frase suona. Dai a ogni frase il suo angolo, e ognuna lascia la sua forma sul palco.",
           "why": "Vedere le frasi disegnate una accanto all'altra mostra che A2 e B hanno la stessa forma, ma partono da note diverse."
         },
         "harmonize": {

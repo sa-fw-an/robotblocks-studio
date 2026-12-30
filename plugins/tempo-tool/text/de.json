@@ -6,7 +6,8 @@
   },
   "tempo": {
     "label": "Tempo",
-    "help": "Klicke, um das Werkzeug Tempo zu öffnen. Es zeigt ein Metronom für jeden Tempo-Block oder Haupttempo-Block darin."
+    "help": "Klicke, um das Werkzeug Tempo zu öffnen. Es zeigt ein Metronom für jeden Tempo-Block oder Haupttempo-Block darin.",
+    "searchWords": "Geschwindigkeit, bpm, Metronom"
   },
   "play": "Spielen",
   "stop": "Anhalten",
@@ -17,7 +18,7 @@
   "faster": "Schneller",
   "tap": "Tippen",
   "tapAgain": "Nochmal tippen",
-  "toolLine": "Stell den Takt ein und fühl ihn",
+  "toolLine": "Stell das Tempo ein und hör den Schlag",
   "slider": "Tempo",
   "status": {
     "ready": "Drück Spielen, um den Takt zu hören, oder tippe ihn ein.",

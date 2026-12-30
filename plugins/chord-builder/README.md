@@ -48,18 +48,19 @@ it starts in the key kept for that tool block, else C major.
 - The grid has a row for each bar and a column for each beat. Pressing a beat places the
   picked chord there and plays it; pressing a beat that holds that chord empties it.
   **Clear**, in the ⋯ menu, empties every beat. The grid is one Tab stop; the **arrow keys** move between
-  beats (mirrored in right to left), and **Home** and **End** go to the first and last beat of the bar.
+  beats, and **Home** and **End** go to the first and last beat of the bar.
 - Changing the key keeps each chord on its step. A chord keeps its numeral when the new mode has
   it (V, V7, vii° between major and minor), else takes the one on the same step, with as many
   notes when there is one: IV becomes iv, VII becomes vii°, V7 in dorian becomes v.
 - **Play** plays each beat in turn, a quarter note at the project's tempo (`music.tempo`); an
   empty beat is silent. Previews use the electronic synth, in equal temperament, with the
   tonic in octave 4 (`chord-sounds.ts`).
-- **Make blocks** writes a new stack in one edit step: `set-key` for the key, `set-meter` with
+- **Make blocks** writes a new stack in one edit step and shows it: `set-key` for the key, `set-meter` with
   the beats a bar of 1/4 notes, then a 1/4 `music.note` for each beat, holding the chord's
   `music.pitch` blocks, or a `music.rest` for an empty beat (`write-blocks.ts`). Pitches are written in letters, each chord note one
   letter per scale step, so they are spelled for the key: F♯ in D major, F𝄪 (`F##`) as the
   leading tone of G♯ minor. Letters sound the same with movable do on or off.
+  While those blocks are still there, the button is **Update blocks** and writes over them in place.
 - The window follows the tool recipe: **Play** is the main action, first, then **Make blocks**;
   the grid of beats fills the window, its beats growing with it, and a beat holding a chord
   takes the pitch blocks' colour. The status line says the key and how many beats hold a chord,

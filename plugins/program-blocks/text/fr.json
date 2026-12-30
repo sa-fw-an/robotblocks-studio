@@ -18,7 +18,8 @@
       "name": "nom",
       "inputs": "entrée"
     },
-    "help": "Crée un nouveau bloc et renvoie son identifiant. Essaie note avec une hauteur, une octave et une valeur de note, comme sol, 4, 4."
+    "help": "Crée un nouveau bloc et renvoie son identifiant. Essaie note avec une hauteur, une octave et une valeur de note, comme sol, 4, 4.",
+    "searchWords": "nouveau, créer, code"
   },
   "connect-block": {
     "label": "relier des blocs",
@@ -54,6 +55,7 @@
     "slots": {
       "block": "bloc"
     },
-    "help": "Supprime le bloc qui a cet identifiant, et tous les blocs en dessous et à l'intérieur."
+    "help": "Supprime le bloc qui a cet identifiant, et tous les blocs en dessous et à l'intérieur.",
+    "searchWords": "enlever, effacer"
   }
 }

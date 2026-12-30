@@ -34,7 +34,7 @@
     "label": "repeat",
     "slots": { "times": "times" },
     "help": "Runs the blocks inside again and again, as many times as you say.",
-    "searchWords": "loop, again, times, for"
+    "searchWords": "loop, again, times, for, twice"
   },
   "forever": {
     "label": "forever",

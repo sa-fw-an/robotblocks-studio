@@ -6,25 +6,27 @@
   },
   "status": {
     "label": "상태",
-    "help": "누르면 상태 도구가 열려요. 프로그램이 실행되는 동안 각 거북이의 값을 실시간 표로 볼 수 있어요. 안에 x나 변수 같은 값을 담은 출력 블록을 넣으면 열을 고를 수 있어요."
+    "help": "누르면 상태 도구가 열려요. 프로그램이 실행되는 동안 각 거북이의 값을 실시간 표로 볼 수 있어요. 안에 x나 변수 같은 값을 담은 출력 블록을 넣으면 열을 고를 수 있어요.",
+    "searchWords": "보기, 값, 디버그, 변수"
   },
   "nothingRunning": "실행 중인 것이 없어요. 재생을 누르면 여기에 각 거북이의 값이 보여요.",
   "caption": "프로그램이 실행되는 동안 각 거북이의 값",
   "thread": "거북이",
+  "turtleNumber": "거북이 {number}",
   "time": "시간 (초)",
   "yes": "예",
   "no": "아니요",
   "fields": {
     "music": {
       "tempo": "빠르기",
-      "meter": "박자표",
+      "current-meter": "박자표",
       "key": "조",
       "instrument": "악기",
       "volume": "음량",
-      "wholeNotesPlayed": "연주한 온음표 수",
-      "beat": "박",
-      "bar": "마디",
-      "lastPitch": "마지막 음높이"
+      "whole-notes-played": "연주한 온음표 수",
+      "beat-count": "박",
+      "bar-count": "마디",
+      "current-pitch": "마지막 음높이"
     },
     "turtle": {
       "x": "x",
@@ -49,11 +51,14 @@
     "withOctaves": "{interval}, 더한 옥타브: {octaves}",
     "names": {
       "unison": "완전1도",
+      "augmented1": "증1도",
       "minor2": "단2도",
       "major2": "장2도",
       "augmented2": "증2도",
+      "diminished3": "감3도",
       "minor3": "단3도",
       "major3": "장3도",
+      "augmented3": "증3도",
       "diminished4": "감4도",
       "perfect4": "완전4도",
       "augmented4": "증4도",
@@ -61,11 +66,14 @@
       "diminished5": "감5도",
       "perfect5": "완전5도",
       "augmented5": "증5도",
+      "diminished6": "감6도",
       "minor6": "단6도",
       "major6": "장6도",
+      "augmented6": "증6도",
       "diminished7": "감7도",
       "minor7": "단7도",
       "major7": "장7도",
+      "diminished8": "감8도",
       "octave": "옥타브"
     }
   },

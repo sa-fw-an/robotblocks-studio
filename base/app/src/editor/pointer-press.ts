@@ -60,8 +60,29 @@ function finish(press: Press): void {
   }
 }
 
+// Lifting the finger would else click the block under the menu a long press opened, and the menu would close.
+function stopClickOnLift(target: EventTarget): void {
+  const heard = new AbortController();
+  target.addEventListener(
+    'touchend',
+    (event) => {
+      event.preventDefault();
+      heard.abort();
+    },
+    { signal: heard.signal, passive: false },
+  );
+  target.addEventListener(
+    'touchcancel',
+    () => {
+      heard.abort();
+    },
+    { signal: heard.signal },
+  );
+}
+
 function longPress(press: Press): void {
   if (press.stage !== 'pressing') return;
+  if (press.start.pointerType === 'touch') stopClickOnLift(press.start.target);
   if (press.handlers.doesHoldPickUp === true) press.stage = 'held';
   else finish(press);
   // A short buzz where the device has one; Safari has no vibrate.

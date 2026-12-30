@@ -19,7 +19,8 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Proqram dayanana qədər bu tısbağaya yeni ad verir."
+    "help": "Proqram dayanana qədər bu tısbağaya yeni ad verir.",
+    "searchWords": "adını dəyiş, tısbağa, çağır"
   },
   "thread-count": {
     "label": "tısbağaların sayı",
@@ -44,35 +45,40 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı tısbağa içindəki blokları işlədir. Sonra bu tısbağa davam edir."
+    "help": "Bu adlı tısbağa içindəki blokları işlədir. Sonra bu tısbağa davam edir.",
+    "searchWords": "de, başqa, idarə et"
   },
   "new-thread": {
     "label": "yeni tısbağa",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adla yeni başla bloku yaradır və onu başladır. Ad artıq tutulubsa, əvəzinə adı yayımlayır."
+    "help": "Bu adla yeni başla bloku yaradır və onu başladır. Ad artıq tutulubsa, əvəzinə adı yayımlayır.",
+    "searchWords": "əlavə et, başqa, klon, sprayt"
   },
   "start-thread": {
     "label": "tısbağanı başlat",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı tısbağanın başla blokunu başladır."
+    "help": "Bu adlı tısbağanın başla bloku bitəndən sonra onu yenidən işə salır. Birinci dəfə bütün başla bloklarını Səsləndir başladır.",
+    "searchWords": "işə sal, başla, get"
   },
   "stop-thread": {
     "label": "tısbağanı dayandır",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı tısbağanı dayandırır."
+    "help": "Bu adlı tısbağanı dayandırır.",
+    "searchWords": "bitir, saxla"
   },
   "sync": {
     "label": "tısbağa ilə uyğunlaş",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu tısbağa həmin adlı tısbağaya çatana qədər gözləyir ki, onlar birlikdə ritmi saxlasınlar."
+    "help": "Bu tısbağa həmin adlı tısbağaya çatana qədər gözləyir ki, onlar birlikdə ritmi saxlasınlar.",
+    "searchWords": "birlikdə, eyni vaxtda, gözlə"
   },
   "thread-x": {
     "label": "tısbağanın x koordinatı",

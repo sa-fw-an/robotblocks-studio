@@ -65,21 +65,24 @@
     "slots": {
       "drum": "tamburo"
     },
-    "help": "Suona un tamburo. Dentro una nota dura quanto la nota; da solo suona come una nota da 1/4."
+    "help": "Suona un tamburo. Dentro una nota dura quanto la nota; da solo suona come una nota da 1/4.",
+    "searchWords": "suonare, suono, batteria, ritmo, percussioni"
   },
   "set-drum": {
     "label": "imposta tamburo",
     "slots": {
       "drum": "tamburo"
     },
-    "help": "Ogni altezza dentro suona invece questo tamburo, con lo stesso ritmo."
+    "help": "Ogni altezza dentro suona invece questo tamburo, con lo stesso ritmo.",
+    "searchWords": "percussioni, batteria, ritmo, strumento"
   },
   "play-effect": {
     "label": "effetto sonoro",
     "slots": {
       "effect": "effetto"
     },
-    "help": "Suona un effetto sonoro. Dentro una nota dura quanto la nota; da solo suona come una nota da 1/4."
+    "help": "Suona un effetto sonoro. Dentro una nota dura quanto la nota; da solo suona come una nota da 1/4.",
+    "searchWords": "suonare, rumore, animale, gatto"
   },
   "play-noise": {
     "label": "rumore",
@@ -91,7 +94,8 @@
       "white-noise": "rumore bianco",
       "pink-noise": "rumore rosa",
       "brown-noise": "rumore marrone"
-    }
+    },
+    "searchWords": "suonare, suono, fruscio, sibilo"
   },
   "set-drum-volume": {
     "label": "imposta volume del tamburo",
@@ -99,7 +103,8 @@
       "drum": "tamburo",
       "volume": "volume"
     },
-    "help": "Da qui in poi, questo tamburo suona a questo volume: 0 è silenzio, 100 è il più forte. Gli altri tamburi tengono il volume della nota."
+    "help": "Da qui in poi, questo tamburo suona a questo volume: 0 è silenzio, 100 è il più forte. Gli altri tamburi tengono il volume della nota.",
+    "searchWords": "forte, piano, percussioni, batteria"
   },
   "fixed-drum": {
     "label": "tamburo",

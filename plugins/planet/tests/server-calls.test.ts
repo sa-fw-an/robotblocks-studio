@@ -4,7 +4,7 @@ import type { ServerCheckService } from '../../server-check/services';
 import { fetchThumbnail, likeProject, listProjects } from '../explore-calls';
 import { makeProject, remixProject, saveVersion } from '../project-calls';
 import { remixedToSave } from '../save-text';
-import { fetchVersions, makeBranch } from '../version-calls';
+import { closeOffer, fetchVersions } from '../version-calls';
 import { ADDRESS, LIST, ROW, SAVE_BASE64, SAVE_BYTES, fakeServer } from './show-planet';
 
 afterEach(() => {
@@ -29,15 +29,12 @@ test('Explore asks for one page of projects in an order, with a tag', async () =
   expect(calls[0]?.path).toBe('/allRepos?page=2&limit=24&sort=likes&topic=loop');
 });
 
-test('making a branch sends the token of my session, and never in the body', async () => {
-  const calls = fakeServer({ '/createBranch': { success: true } });
+test('a change sends the token of my session, and never in the body', async () => {
+  const calls = fakeServer({ '/closePR': { success: true } });
 
-  await makeBranch(SERVER, { repoName: 'my-tune', token: 't1' }, 'idea');
+  await closeOffer(SERVER, { repoName: 'my-tune', token: 't1' }, 3);
 
-  expect(calls[0]).toMatchObject({
-    body: { repoName: 'my-tune', branchName: 'idea', branchedFrom: 'main' },
-    token: 't1',
-  });
+  expect(calls[0]).toMatchObject({ body: { repoName: 'my-tune', number: 3 }, token: 't1' });
   expect(JSON.stringify(calls[0]?.body)).not.toContain('t1');
 });
 
@@ -92,6 +89,17 @@ test('when Planet can not be reached, Explore shows the page this browser saw la
     'rain-song',
   ]);
   expect(answer.isOk && answer.value.isKeptHere).toBe(true);
+});
+
+test('an empty page kept from before is not shown when Planet can not be reached', async () => {
+  fakeServer({ '/allRepos': { data: [], meta: { page: 1, totalPages: 1 } } });
+  await listProjects(SERVER, NEWEST, 1);
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('offline')));
+
+  expect(await listProjects(SERVER, NEWEST, 1)).toEqual({
+    isOk: false,
+    problem: 'problems.noAnswer',
+  });
 });
 
 test('a list never seen offline says the server does not answer', async () => {

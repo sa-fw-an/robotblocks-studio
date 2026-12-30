@@ -46,7 +46,7 @@
 .rhythm-maker-ruler {
   display: grid;
   flex: 1 1 2.75rem;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: 9.5rem minmax(0, 1fr);
   gap: 0.5rem;
   min-height: 2.75rem;
   max-height: 6rem;
@@ -224,19 +224,6 @@
 
 .rhythm-maker-start {
   fill: var(--ui-accent);
-}
-
-/* Right to left, the rings go round the other way, as the rulers run right to left; the words stay readable. */
-[dir='rtl'] .rhythm-maker-rings {
-  transform: scaleX(-1);
-  transform-box: view-box;
-  transform-origin: center;
-}
-
-[dir='rtl'] .rhythm-maker-rings text {
-  transform: scaleX(-1);
-  transform-box: fill-box;
-  transform-origin: center;
 }
 
 /* A drag along the pieces edits them, so a finger's sideways drag must not scroll; up and down still does. */

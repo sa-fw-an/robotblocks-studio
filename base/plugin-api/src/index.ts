@@ -1,4 +1,4 @@
-export type { ActionsApi, AppAction } from './actions';
+export type { ActionsApi, AppAction, OffPlugin } from './actions';
 export type { BlocksApi, EngineApi, PluginApi, ProgramApi } from './api';
 export type { AddedFile, AssetsApi } from './assets';
 export { base64ToBytes, bytesToBase64 } from './base64';
@@ -34,6 +34,7 @@ export type { BlockText } from './block-text';
 export { ChoiceMenu } from './choice-menu';
 export type { ChoiceMenuProps, MenuChoice, MenuChoiceGroup } from './choice-menu';
 export { useContractOnClose } from './close-motion';
+export { useCloseOnBack } from './close-on-back';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';
 export { definePlugin } from './define-plugin';
@@ -87,6 +88,8 @@ export type {
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
 export { firstFreeName, followRenames } from './incoming';
 export { nameKey } from './name-key';
+export { changesForNewNames } from './new-names';
+export type { ComingStep, NamingBlocks } from './new-names';
 export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './incoming';
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
@@ -107,7 +110,10 @@ export type {
   PieceSpace,
 } from './pieces';
 export { useKeepFocus } from './keep-focus';
+export { matchKept } from './match-kept';
+export { applyAndShow, showMade } from './show-made';
 export { useRedrawOnProjectChange } from './redraw-on-change';
+export { useSeen } from './use-seen';
 export { useUnsavedWork } from './unsaved-work';
 export { isMotionReduced } from './motion-reduced';
 export { isList, isPlainObject } from './plain-value';
@@ -197,4 +203,5 @@ export type {
   ToolWindowMode,
 } from './tools';
 export type { Clock, TimeApi } from './time';
+export { sayTimeAgo } from './time-ago';
 export type { BaseValueTypeName, Value, ValueTypeName } from './values';

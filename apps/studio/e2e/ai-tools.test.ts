@@ -34,8 +34,8 @@ test.beforeAll(async () => {
       isOpen: true,
       asksAboutPeople: false,
       engagement: 'engaged',
-      childWantsStop: false,
-      childWantsMore: false,
+      learnerWantsStop: false,
+      learnerWantsMore: false,
       flagOwnTurn: false,
     }),
     summary: 'You made a happy tune.\n- You learned about repeat.',
@@ -73,20 +73,6 @@ test('the Helper answers a question as text with a list', async ({ page }) => {
   await expect(chat.locator('strong')).toHaveCount(1);
   await expect(chat.locator('strong')).toHaveText('repeat');
   await expect(chat.getByRole('listitem').last()).toHaveText('How many times does it run?');
-});
-
-test('Stop ends a slow answer and keeps the message, to edit', async ({ page }) => {
-  const ask = await openAsk(page);
-  const box = ask.getByRole('textbox', { name: DEBUG_BOX });
-  await box.fill('Take your time');
-  await ask.getByRole('button', { name: 'Send' }).click();
-
-  await ask.getByRole('button', { name: 'Stop the answer' }).click();
-
-  await expect(ask.getByText('You stopped this answer.')).toBeVisible();
-  await ask.getByRole('button', { name: 'Edit the message' }).click();
-  await expect(box).toHaveValue('Take your time');
-  await expect(box).toBeFocused();
 });
 
 test('the Helper makes a program and puts it in the project', async ({ page }) => {

@@ -8,10 +8,12 @@
     "slots": {
       "file": "Datei"
     },
-    "help": "Speichert die Zeichnung der Bühne, wie sie jetzt ist, als SVG-Datei."
+    "help": "Speichert die Zeichnung der Bühne, wie sie jetzt ist, als SVG-Datei.",
+    "searchWords": "exportieren, Bild, herunterladen"
   },
   "no-background": {
     "label": "kein Hintergrund",
-    "help": "Lässt den Hintergrund in den SVG-Dateien weg, die dieser Lauf speichert, sodass die Zeichnung auf einem durchsichtigen Hintergrund liegt."
+    "help": "Lässt den Hintergrund in den SVG-Dateien weg, die dieser Lauf speichert, sodass die Zeichnung auf einem durchsichtigen Hintergrund liegt.",
+    "searchWords": "durchsichtig, transparent, Bild"
   }
 }

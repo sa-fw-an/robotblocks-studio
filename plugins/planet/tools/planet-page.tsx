@@ -130,17 +130,13 @@ function PageHeader({ planet, screen, ask, titleId, query, search }: HeaderProps
           ask({ kind: 'tutorial' });
         }}
       />
-      <button
-        type="button"
-        className="planet-button planet-page-back"
-        data-tip={find('page.back')}
+      <IconButton
+        icon="close"
+        label={find('page.back')}
         onClick={() => {
           planet.state.show('nothing');
         }}
-      >
-        <Icon name="previous" />
-        <span>{find('page.back')}</span>
-      </button>
+      />
     </header>
   );
 }
@@ -193,7 +189,7 @@ function PageBody(props: PageProps): ReactNode {
   );
 }
 
-/** The Planet page over the whole window: Explore everyone's projects, My projects with Time travel, My playlists, or
+/** The Planet page over the whole window: Explore everyone's projects, My Projects with Time travel, My playlists, or
  * one playlist. */
 export function PlanetPage(props: PageProps): ReactNode {
   const { planet } = props;

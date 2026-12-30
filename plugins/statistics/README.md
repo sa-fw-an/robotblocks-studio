@@ -28,12 +28,14 @@ Under the chart, **Ornament blocks** says how many blocks from music's Ornament 
 uses, when there are some.
 
 **Skills used.** A radar chart scores the project on eleven areas: rhythm, pitch, tone, graphics,
-pen, number, flow, action, sensors, media and ensemble. Each block counts for its palette's area
-(`rubric-scores.ts`), and an area's score is how many different kinds of block from it the project
+pen, number, flow, action, sensors, media and ensemble. Each palette names the area its blocks count
+for (`area` in its plugin's `main.ts`); a palette with `none`, no area or an unknown one counts for
+nothing. An area's score is how many different kinds of block from it the project
 uses. The edge stands for at least 4 kinds. Screen readers read the scores from a table.
 
 **What it played.** It runs a headless render of the project (`api.engine.renderHeadless`), cut at
-600 seconds as the exporters are, and adds up its messages:
+600 seconds as the exporters are, and adds up its messages. Notes with `isSilent`, from a muted or
+soloed-out stack, are left out:
 
 | Number | From |
 |---|---|
