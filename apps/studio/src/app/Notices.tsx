@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import {
   INTRO_SEEN_KEY,
@@ -26,7 +26,12 @@ type NoticesProps = NoticeProps & { isLinkVisit: boolean };
 function usePluginOffer({ parts, findText }: NoticeProps): PluginOffer | undefined {
   const used = useSyncExternalStore(parts.offer.subscribe, parts.offer.read);
   const { base } = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
-  const on = base.kernel.plugins.map(({ info }) => info.name);
+  // One that didn't download is on already, and the missing parts prompt tells of it.
+  const lost = base.kernel.turnedOff.filter(({ reason }) => reason === 'notDownloaded');
+  const on = [
+    ...base.kernel.plugins.map(({ info }) => info.name),
+    ...lost.map((off) => off.plugin),
+  ];
   const { canTurnOn } = findPluginsToOffer(used, CATALOG_INFOS, on);
   if (canTurnOn.length === 0) return undefined;
   const state = { catalog: CATALOG_INFOS, on, usedByProject: used, findText };
@@ -110,12 +115,38 @@ function useCanReload(storage: NoticesProps['parts']['storage']): boolean {
   return saveState !== 'failed';
 }
 
+type LostPartsProps = NoticeProps & { isIntroSeen: boolean; onReload: () => void };
+
+// It waits for the intro to end, then comes a frame after the picker or Home, which take the focus as they open.
+function LostParts({ parts, findText, isIntroSeen, onReload }: LostPartsProps): ReactNode {
+  const { base } = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
+  const [canShow, setCanShow] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setCanShow(isIntroSeen);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [isIntroSeen]);
+  if (!canShow) return null;
+  return (
+    <MissingPartsPrompt
+      turnedOff={base.kernel.turnedOff}
+      findText={findText}
+      announcer={parts.announcer}
+      onReload={onReload}
+    />
+  );
+}
+
 // The other-tab warning stays at the top of the window while it applies; the rest are dialogs.
 export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNode {
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
   const { status } = useSyncExternalStore(parts.run.subscribe, parts.run.read);
   const { base } = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
-  const update = useAppUpdate();
+  const values = useSyncExternalStore(parts.userSettings.subscribe, parts.userSettings.read);
+  const update = useAppUpdate(base.kernel.turnedOff);
   useAnnounceOnce(
     isOpenElsewhere,
     findText('storage.openInAnotherTab'),
@@ -143,10 +174,10 @@ export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNo
         onReload={() => void reload()}
       />
       {!update.isFileMissing && canReload && (
-        <MissingPartsPrompt
-          turnedOff={base.kernel.turnedOff}
+        <LostParts
+          parts={parts}
           findText={findText}
-          announcer={parts.announcer}
+          isIntroSeen={findStartScreen(values, isLinkVisit) !== 'intro'}
           onReload={() => void reload()}
         />
       )}

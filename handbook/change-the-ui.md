@@ -349,6 +349,13 @@ Every word on screen comes from `text/`. In a plugin, use `api.text.find('key')`
 
 Never write words a user sees in a `.ts` or `.tsx` file.
 
+To add a language, like Dutch (`nl`):
+
+1. Add its code and its own name to `base/app/text/languages.json`.
+2. Add `nl.json` to `base/app/text/`, with at least `languageName` and `direction` (`ltr` or `rtl`) under `window`. Add one to `apps/studio/src/presets/text/` and to every plugin's `text/` folder too: those may be `{}`. A missing key shows in English.
+3. Add a line for it to `WORD_LOADERS` in `base/app/src/window/languages.ts`.
+4. Run `pnpm test`. It fails while a file or the line is missing.
+
 ## Colours, sizes and motion
 
 Use the theme's CSS variables. Never write a colour value like `#FFAA00` or `rgb(…)` in CSS or code. Lint stops it in code; review stops it in CSS.

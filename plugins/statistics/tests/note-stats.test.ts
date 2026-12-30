@@ -62,6 +62,23 @@ test('notes of 1/12 are in triplets and notes of 1/20 in quintuplets', () => {
   expect(stats.quintupletCount).toBe(1);
 });
 
+test('a note nobody heard, from a muted stack, is not counted at all', () => {
+  const muted = { isSilent: true, thread: 't1', noteValue: '3/16' };
+  const meter = { beatsPerBar: 6, beatValue: { top: 1, bottom: 8 } };
+  const stats = readNoteStats(
+    [
+      notePlayed({ ...muted, pitches: ['do 2'], hz: [65.41], wholeNotesPlayed: '0' }),
+      notePlayed({ ...muted, drums: ['kick drum'], wholeNotesPlayed: '3/16' }),
+      notePlayed({ ...muted, wholeNotesPlayed: '3/8' }),
+      SOL_4,
+    ],
+    meter,
+  );
+
+  expect(stats).toMatchObject({ noteCount: 1, drumHits: 0, restCount: 0, dupletCount: 0 });
+  expect(stats.lowest?.text).toBe('sol 4');
+});
+
 test('a run with no notes has nothing to show', () => {
   const stats = readNoteStats([{ name: 'run.started', data: {} }], COMMON_TIME);
 

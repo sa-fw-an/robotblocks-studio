@@ -1,5 +1,6 @@
 import { isList, isPlainObject, readFraction } from '@rbs/plugin-api';
-import type { PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
+import type { PlainValue, SentMessage } from '@rbs/plugin-api';
+import type { ReceivedNotePlayed } from '../music/services';
 import { countDuplets } from './duplets';
 import type { Meter } from './duplets';
 
@@ -28,7 +29,7 @@ const TRIPLET_PART = 3;
 const QUINTUPLET_PART = 5;
 
 // The note came from the music plugin, so each pitch's words and hertz are checked before use.
-function heardPitches(data: PlainObject): HeardPitch[] {
+function heardPitches(data: ReceivedNotePlayed): HeardPitch[] {
   const texts = isList(data.pitches) ? data.pitches : [];
   const hzs = isList(data.hz) ? data.hz : [];
   const heard: HeardPitch[] = [];
@@ -67,7 +68,7 @@ function addPitch(stats: NoteStats, pitch: HeardPitch): void {
   if (name !== undefined && !stats.noteNames.includes(name)) stats.noteNames.push(name);
 }
 
-function addNote(stats: NoteStats, data: PlainObject): void {
+function addNote(stats: NoteStats, data: ReceivedNotePlayed): void {
   const pitches = heardPitches(data);
   const drumHits = isList(data.drums) ? data.drums.length : 0;
   if (pitches.length === 0 && drumHits === 0) {
@@ -82,10 +83,12 @@ function addNote(stats: NoteStats, data: PlainObject): void {
   if (oddPart === QUINTUPLET_PART) stats.quintupletCount += 1;
 }
 
-/** Adds up every `music.notePlayed` message of a run: notes, lowest and highest pitch, names, rests, tuplets and drum hits. */
+/** Adds up every heard `music.notePlayed` message of a run: notes, lowest and highest pitch, names, rests, tuplets and drum hits. */
 export function readNoteStats(messages: readonly SentMessage[], startingMeter: Meter): NoteStats {
-  const stats = { ...emptyNoteStats(), dupletCount: countDuplets(messages, startingMeter) };
-  for (const message of messages) {
+  // Nobody hears a note of a muted or soloed-out stack.
+  const heard = messages.filter(({ data }) => !isPlainObject(data) || data.isSilent !== true);
+  const stats = { ...emptyNoteStats(), dupletCount: countDuplets(heard, startingMeter) };
+  for (const message of heard) {
     if (message.name === 'music.notePlayed' && isPlainObject(message.data)) {
       addNote(stats, message.data);
     }

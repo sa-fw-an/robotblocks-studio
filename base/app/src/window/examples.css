@@ -22,6 +22,11 @@
   padding: 0;
 }
 
+.rbs-examples-bar p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .rbs-dialog .rbs-examples-bar .rbs-tool-choices button {
   margin: 0;
 }
@@ -68,7 +73,7 @@
   border-radius: var(--rbs-radius-badge);
   background: var(--ui-panel);
   font-size: var(--rbs-text-sm);
-  animation: rbs-fade 150ms 300ms backwards;
+  animation: rbs-fade 1ms 300ms backwards;
 }
 
 /* The pictures are drawn on a white stage, so each theme dims them as it dims its own stage. */

@@ -1,5 +1,6 @@
 import type { Change, EditStep, Position } from './edit-steps';
 import { firstFreeName } from './incoming';
+import { nameKey } from './name-key';
 import type { BlockId, Project, ProjectBlock, ProjectSlotValue } from './project';
 
 // Room between new stacks, since a plugin doesn't know how wide its blocks are.
@@ -13,7 +14,7 @@ export type NewBlock = {
   inside?: Record<string, NewBlock[]>;
   // A Value block plugged into a slot, by slot name, like `times` in a `hertz` block's `hz`.
   plugged?: Record<string, NewBlock>;
-  // A text slot no other block of this name may share, like an action's name: a taken text gets a number.
+  // A name slot no other block of this name may share, like an action's name: a taken name gets a number.
   uniqueSlot?: string;
 };
 
@@ -52,7 +53,7 @@ export function makeIdMaker(project: Project, idStart: string): () => BlockId {
 type Writer = { project: Project; makeId: () => BlockId; changes: Change[]; used: Set<string> };
 
 function textKey(blockName: string, slot: string, text: string): string {
-  return `${blockName} ${slot} ${text.toLowerCase()}`;
+  return `${blockName} ${slot} ${nameKey(text)}`;
 }
 
 function isTextTaken(writer: Writer, blockName: string, slot: string, text: string): boolean {
@@ -60,9 +61,7 @@ function isTextTaken(writer: Writer, blockName: string, slot: string, text: stri
   return Object.values(writer.project.blocks).some((block) => {
     const value = block.slots?.[slot];
     return (
-      block.name === blockName &&
-      typeof value === 'string' &&
-      value.toLowerCase() === text.toLowerCase()
+      block.name === blockName && typeof value === 'string' && nameKey(value) === nameKey(text)
     );
   });
 }

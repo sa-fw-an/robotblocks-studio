@@ -1,5 +1,12 @@
 import { nameKey } from '@rbs/plugin-api';
-import type { BlockId, Project, ProjectBlock } from '@rbs/plugin-api';
+import type {
+  BlockId,
+  BlocksApi,
+  Project,
+  ProjectBlock,
+  ProjectSlotValue,
+  SlotDefinition,
+} from '@rbs/plugin-api';
 import { listPlugged } from './write-value';
 
 /** One stack in the map: its top block, its name, and whether it is an action others call by name. */
@@ -12,7 +19,32 @@ export type MapCall = { from: BlockId; name: string; to: BlockId | undefined };
 export type CodeMap = { nodes: MapNode[]; calls: MapCall[]; dynamicCallers: BlockId[] };
 
 const ACTION = 'logic.action';
-const CALLS = new Set(['logic.do', 'logic.calc']);
+// What the name slot of an action holds until someone types in it.
+const UNNAMED = 'action';
+
+// The slots that name an action, by the full name of each block that has one, like `music.on-every-beat`.
+type ActionSlots = ReadonlyMap<string, [string, SlotDefinition][]>;
+
+function namesAnAction({ type, options }: SlotDefinition): boolean {
+  return type === 'name' && options !== undefined && 'kind' in options && options.kind === ACTION;
+}
+
+function findActionSlots(blocks: ReturnType<BlocksApi['list']>): ActionSlots {
+  return new Map(
+    // An action's own name slot says what it is called, not what it calls.
+    blocks
+      .filter(({ name }) => name !== ACTION)
+      .map(({ name, definition }) => [
+        name,
+        Object.entries(definition.slots ?? {}).filter(([, slot]) => namesAnAction(slot)),
+      ]),
+  );
+}
+
+function calledNames(block: ProjectBlock, actionSlots: ActionSlots): ProjectSlotValue[] {
+  const slots = actionSlots.get(block.name) ?? [];
+  return slots.map(([name, slot]) => block.slots?.[name] ?? slot.default);
+}
 
 // Every block of a stack, from its top: the chain below it, every chain inside, and the blocks plugged into slots.
 function listStackBlocks(project: Project, top: BlockId): ProjectBlock[] {
@@ -30,13 +62,14 @@ function listStackBlocks(project: Project, top: BlockId): ProjectBlock[] {
 
 function nodeOf(project: Project, top: BlockId): MapNode {
   const block = project.blocks[top];
-  const name = block?.slots?.name;
   const isAction = block?.name === ACTION;
+  const name = block?.slots?.name ?? (isAction ? UNNAMED : '');
   return { top, name: typeof name === 'string' ? name : '', isAction };
 }
 
-/** Which stacks call which actions, read from the do and calc blocks inside each stack. */
-export function readCodeMap(project: Project): CodeMap {
+/** Which stacks call which actions, read from every slot in each stack that names an action, by the blocks' definitions. */
+export function readCodeMap(project: Project, blocks: ReturnType<BlocksApi['list']>): CodeMap {
+  const actionSlots = findActionSlots(blocks);
   const nodes = project.stacks.map((stack) => nodeOf(project, stack.top));
   // A call finds its action whatever the capitals and extra spaces, as it does when the program runs.
   const actions = new Map(
@@ -44,15 +77,11 @@ export function readCodeMap(project: Project): CodeMap {
   );
   const calls: MapCall[] = [];
   const dynamicCallers: BlockId[] = [];
-  for (const node of nodes) {
-    for (const block of listStackBlocks(project, node.top)) {
-      if (!CALLS.has(block.name)) continue;
-      const name = block.slots?.name;
-      if (typeof name !== 'string') {
-        dynamicCallers.push(node.top);
-        continue;
-      }
-      calls.push({ from: node.top, name, to: actions.get(nameKey(name)) });
+  for (const { top } of nodes) {
+    const names = listStackBlocks(project, top).flatMap((block) => calledNames(block, actionSlots));
+    for (const name of names) {
+      if (typeof name === 'string') calls.push({ from: top, name, to: actions.get(nameKey(name)) });
+      else dynamicCallers.push(top);
     }
   }
   return { nodes, calls, dynamicCallers };

@@ -1,10 +1,10 @@
 import { fractionToText } from '@rbs/plugin-api';
-import type { PlainObject } from '@rbs/plugin-api';
 import type { HitBooking, NoteBooking } from '../sound/services';
 import { heardNote } from './heard-note';
 import type { PlannedNote } from './memory';
 import { notationFields } from './note-notation';
 import type { Player } from './player';
+import type { NotePlayed } from './services';
 import { threadMixVolume } from './stack-sound';
 
 // One channel per thread and instrument, so one thread's sound never changes another's.
@@ -124,7 +124,7 @@ function shiftFields(note: PlannedNote) {
 }
 
 // Only when the project's groove moved the sound: when it is heard, and the volume before the human touch, for sheet music.
-function grooveFields(note: PlannedNote, heard: PlannedNote): PlainObject {
+function grooveFields(note: PlannedNote, heard: PlannedNote) {
   if (heard === note) return {};
   return {
     heardStart: heard.start,
@@ -140,7 +140,7 @@ export function sendNotePlayed(
   heard: PlannedNote,
   isSilent: boolean,
 ): void {
-  player.send('music.notePlayed', {
+  const played: NotePlayed = {
     thread: player.ctx.thread.id,
     pitches: note.pitches.map((pitch) => pitch.text),
     drums: note.drums.map(({ drum }) => drum),
@@ -165,7 +165,8 @@ export function sendNotePlayed(
     ...grooveFields(note, heard),
     // Only in a muted or soloed-out stack, so exports leave out what isn't heard.
     ...(isSilent ? { isSilent: true } : {}),
-  });
+  };
+  player.send('music.notePlayed', played);
   const isSounding = note.pitches.length > 0 || note.drums.length > 0;
   if (isSounding) player.hearers.tell(player.ctx, heardNote(player, note, heard));
 }

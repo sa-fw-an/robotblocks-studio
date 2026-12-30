@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import type { Kernel } from '@rbs/kernel';
 
 const ONE_HOUR_MS = 3_600_000; // how often to look for a new version while online
 
@@ -15,7 +16,7 @@ async function isVersionGone(): Promise<boolean> {
 }
 
 /** Registers the service worker and watches for a new version or a missing file. Use it once, in the page's root. */
-export function useAppUpdate() {
+export function useAppUpdate(turnedOff: Kernel['turnedOff']) {
   const [isFileMissing, setIsFileMissing] = useState(false);
   const {
     needRefresh: [isUpdateReady],
@@ -36,11 +37,13 @@ export function useAppUpdate() {
         if (isGone) setIsFileMissing(true);
       });
     }
+    // A plugin that failed at the start did so before this listened.
+    if (turnedOff.some(({ reason }) => reason === 'notDownloaded')) onPreloadError();
     window.addEventListener('vite:preloadError', onPreloadError);
     return () => {
       window.removeEventListener('vite:preloadError', onPreloadError);
     };
-  }, []);
+  }, [turnedOff]);
 
   /** Reloads into the new version. Stop the run and save first. */
   async function reload(): Promise<void> {
