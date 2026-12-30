@@ -3,7 +3,8 @@
   "description": "Vois la forme du son de chaque tortue en ce moment, sous forme d'ondes qui bougent.",
   "oscilloscope": {
     "label": "oscilloscope",
-    "help": "Clique pour ouvrir l'Oscilloscope : la forme du son de chaque tortue en ce moment."
+    "help": "Clique pour ouvrir l'Oscilloscope : la forme du son de chaque tortue en ce moment.",
+    "searchWords": "onde, forme d'onde, voir le son"
   },
   "zoomIn": "Agrandir",
   "zoomOut": "Dézoomer",

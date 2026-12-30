@@ -35,18 +35,21 @@
     "slots": {
       "times": "kez"
     },
-    "help": "İçindeki blokları, söylediğin kadar tekrar tekrar çalıştırır."
+    "help": "İçindeki blokları, söylediğin kadar tekrar tekrar çalıştırır.",
+    "searchWords": "döngü, yine, kez, kere, iki kez"
   },
   "forever": {
     "label": "sonsuza kadar",
-    "help": "İçindeki blokları, program durana kadar tekrar tekrar çalıştırır."
+    "help": "İçindeki blokları, program durana kadar tekrar tekrar çalıştırır.",
+    "searchWords": "döngü, her zaman, sonsuz"
   },
   "if": {
     "label": "eğer",
     "slots": {
       "test": "koşul"
     },
-    "help": "İçindeki blokları sadece koşul evet ise çalıştırır."
+    "help": "İçindeki blokları sadece koşul evet ise çalıştırır.",
+    "searchWords": "koşul, seçim, kontrol, olunca"
   },
   "if-else": {
     "label": "eğer",
@@ -57,64 +60,74 @@
       "then": "o zaman",
       "else": "değilse"
     },
-    "help": "Koşul evet ise 'o zaman' içindeki blokları çalıştırır. Değilse 'değilse' içindeki blokları çalıştırır."
+    "help": "Koşul evet ise 'o zaman' içindeki blokları çalıştırır. Değilse 'değilse' içindeki blokları çalıştırır.",
+    "searchWords": "koşul, seçim, değilse, yoksa"
   },
   "while": {
     "label": "olduğu sürece",
     "slots": {
       "test": "koşul"
     },
-    "help": "Koşul evet olduğu sürece içindeki blokları tekrar tekrar çalıştırır."
+    "help": "Koşul evet olduğu sürece içindeki blokları tekrar tekrar çalıştırır.",
+    "searchWords": "döngü, tekrarla, iken"
   },
   "until": {
     "label": "olana kadar",
     "slots": {
       "test": "koşul"
     },
-    "help": "Koşul evet olana kadar içindeki blokları tekrar tekrar çalıştırır."
+    "help": "Koşul evet olana kadar içindeki blokları tekrar tekrar çalıştırır.",
+    "searchWords": "döngü, tekrarla"
   },
   "wait-until": {
     "label": "olana kadar bekle",
     "slots": {
       "test": "koşul"
     },
-    "help": "Koşul evet olana kadar bekler, sonra devam eder."
+    "help": "Koşul evet olana kadar bekler, sonra devam eder.",
+    "searchWords": "duraklat, beklet"
   },
   "switch": {
     "label": "anahtar",
     "slots": {
       "value": "değer"
     },
-    "help": "İçine 'durum' blokları koy. Değeri bu değerle aynı olan ilk durumu çalıştırır."
+    "help": "İçine 'durum' blokları koy. Değeri bu değerle aynı olan ilk durumu çalıştırır.",
+    "searchWords": "seç, seçim, eşleş"
   },
   "case": {
     "label": "durum",
     "slots": {
       "value": "değer"
     },
-    "help": "'anahtar' içine girer. Bu değer anahtarın değeriyle aynıysa içindeki blokları çalıştırır."
+    "help": "'anahtar' içine girer. Bu değer anahtarın değeriyle aynıysa içindeki blokları çalıştırır.",
+    "searchWords": "seçim, seçenek, eşleş"
   },
   "default": {
     "label": "varsayılan",
-    "help": "'anahtar' içindeki son blok olmalı. Üstündeki hiçbir durum uymadıysa içindeki blokları çalıştırır."
+    "help": "'anahtar' içindeki son blok olmalı. Üstündeki hiçbir durum uymadıysa içindeki blokları çalıştırır.",
+    "searchWords": "değilse, yoksa"
   },
   "stop": {
     "label": "durdur",
-    "help": "İçinde olduğu döngüden ya da eylemden çıkar. İkisinin de dışındaysa bu kümeyi durdurur."
+    "help": "İçinde olduğu döngüden ya da eylemden çıkar. İkisinin de dışındaysa bu kümeyi durdurur.",
+    "searchWords": "kes, bitir, son, çık"
   },
   "start": {
     "label": "başlangıç",
     "slots": {
       "name": "ad"
     },
-    "help": "Çal'a bastığında içindeki bloklar çalışır."
+    "help": "Çal'a bastığında içindeki bloklar çalışır.",
+    "searchWords": "başla, çal, git, çalıştır"
   },
   "action": {
     "label": "eylem",
     "slots": {
       "name": "ad"
     },
-    "help": "Adı olan bir blok grubu. Onu 'yap' ya da 'hesapla' ile çalıştır."
+    "help": "Adı olan bir blok grubu. Onu 'yap' ya da 'hesapla' ile çalıştır.",
+    "searchWords": "fonksiyon, işlev, tanımla, yap"
   },
   "do": {
     "label": "yap",
@@ -122,7 +135,8 @@
       "name": "ad",
       "inputs": "girdi"
     },
-    "help": "Bu adlı eylemi çalıştırır ve ona bu girdileri verir. Girdi yoksa ve bir eylemin içindeyse o eylemin girdilerini aktarır."
+    "help": "Bu adlı eylemi çalıştırır ve ona bu girdileri verir. Girdi yoksa ve bir eylemin içindeyse o eylemin girdilerini aktarır.",
+    "searchWords": "çağır, çalıştır, fonksiyon, eylem"
   },
   "calc": {
     "label": "hesapla",
@@ -130,42 +144,48 @@
       "name": "ad",
       "inputs": "girdi"
     },
-    "help": "Bu adlı eylemi çalıştırır ve onun geri döndürdüğü değeri verir."
+    "help": "Bu adlı eylemi çalıştırır ve onun geri döndürdüğü değeri verir.",
+    "searchWords": "çağır, fonksiyon, eylem, sonuç"
   },
   "input": {
     "label": "girdi",
     "slots": {
       "number": "sayı"
     },
-    "help": "Bu eyleme verilen girdilerden biri: girdi 1 ilkidir."
+    "help": "Bu eyleme verilen girdilerden biri: girdi 1 ilkidir.",
+    "searchWords": "argüman, parametre"
   },
   "return": {
     "label": "döndür",
     "slots": {
       "value": "değer"
     },
-    "help": "Eylemi bitirir ve bu değeri 'hesapla' bloğuna geri verir."
+    "help": "Eylemi bitirir ve bu değeri 'hesapla' bloğuna geri verir.",
+    "searchWords": "geri ver, sonuç, yanıt"
   },
   "when-i-receive": {
     "label": "bunu aldığımda",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu ad her yayınlandığında içindeki bloklar çalışır."
+    "help": "Bu ad her yayınlandığında içindeki bloklar çalışır.",
+    "searchWords": "olay, mesaj, dinle, sinyal"
   },
   "broadcast": {
     "label": "yayınla",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı her 'bunu aldığımda' kümesini başlatır, sonra hemen devam eder."
+    "help": "Bu adlı her 'bunu aldığımda' kümesini başlatır, sonra hemen devam eder.",
+    "searchWords": "olay, mesaj, gönder, sinyal"
   },
   "broadcast-and-wait": {
     "label": "yayınla ve bekle",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı her 'bunu aldığımda' kümesini başlatır ve hepsi bitene kadar bekler."
+    "help": "Bu adlı her 'bunu aldığımda' kümesini başlatır ve hepsi bitene kadar bekler.",
+    "searchWords": "olay, mesaj, gönder, sinyal"
   },
   "listen": {
     "label": "olunca",
@@ -173,7 +193,8 @@
       "event": "olay",
       "action": "yap"
     },
-    "help": "Bundan sonra bu ad her yayınlandığında, eylemi bu kümenin kaplumbağası olarak çalıştırır."
+    "help": "Bundan sonra bu ad her yayınlandığında, eylemi bu kümenin kaplumbağası olarak çalıştırır.",
+    "searchWords": "olay, mesaj, dinle, sinyal"
   },
   "set": {
     "label": "ayarla",
@@ -181,14 +202,16 @@
       "name": "ad",
       "value": "değer"
     },
-    "help": "Bir değişkene bir değer koyar."
+    "help": "Bir değişkene bir değer koyar.",
+    "searchWords": "değişken, kutu, sakla, kaydet"
   },
   "get": {
     "label": "kutu",
     "slots": {
       "name": "ad"
     },
-    "help": "Bir değişkendeki değeri verir."
+    "help": "Bir değişkendeki değeri verir.",
+    "searchWords": "değişken, değer, oku"
   },
   "change-by": {
     "label": "değiştir",
@@ -196,7 +219,8 @@
       "name": "ad",
       "by": "kadar"
     },
-    "help": "Bu sayıyı bir değişkendeki sayıya ekler. Çıkarmak için eksi bir sayı kullan."
+    "help": "Bu sayıyı bir değişkendeki sayıya ekler. Çıkarmak için eksi bir sayı kullan.",
+    "searchWords": "değişken, ekle, artır, say"
   },
   "plus": {
     "label": "+",
@@ -204,7 +228,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki sayıyı toplar. Kesirler tam kalır. İki taraftan biri kelimeyse onları birleştirir: 'perde ' + 4, 'perde 4' olur."
+    "help": "İki sayıyı toplar. Kesirler tam kalır. İki taraftan biri kelimeyse onları birleştirir: 'perde ' + 4, 'perde 4' olur.",
+    "searchWords": "topla, artı, toplam, birleştir"
   },
   "minus": {
     "label": "−",
@@ -212,7 +237,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Sağdaki sayıyı soldakinden çıkarır. Kesirler tam kalır."
+    "help": "Sağdaki sayıyı soldakinden çıkarır. Kesirler tam kalır.",
+    "searchWords": "çıkar, eksi, çıkarma, fark"
   },
   "times": {
     "label": "×",
@@ -220,7 +246,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki sayıyı çarpar. Kesirler tam kalır."
+    "help": "İki sayıyı çarpar. Kesirler tam kalır.",
+    "searchWords": "çarp, çarpı, çarpım"
   },
   "divide": {
     "label": "÷",
@@ -228,7 +255,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldaki sayıyı sağdakine böler. Kesirler tam kalır."
+    "help": "Soldaki sayıyı sağdakine böler. Kesirler tam kalır.",
+    "searchWords": "böl, bölme, paylaş, bölüm"
   },
   "mod": {
     "label": "mod",
@@ -236,7 +264,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldaki sayıyı sağdakine böldükten sonra kalanı verir."
+    "help": "Soldaki sayıyı sağdakine böldükten sonra kalanı verir.",
+    "searchWords": "kalan, modulo, artan"
   },
   "power": {
     "label": "üs",
@@ -244,45 +273,52 @@
       "left": "sayı",
       "right": "üs"
     },
-    "help": "Bir sayıyı bu kadar kez kendisiyle çarpar: 2 üssü 3, 8 eder."
+    "help": "Bir sayıyı bu kadar kez kendisiyle çarpar: 2 üssü 3, 8 eder.",
+    "searchWords": "kuvvet, karesi, üssü"
   },
   "sqrt": {
     "label": "karekök",
     "slots": {
       "value": "sayı"
     },
-    "help": "Kendisiyle çarpılınca bu sayıyı veren sayıyı verir."
+    "help": "Kendisiyle çarpılınca bu sayıyı veren sayıyı verir.",
+    "searchWords": "kök, sqrt"
   },
   "abs": {
     "label": "mutlak değer",
     "slots": {
       "value": "sayı"
     },
-    "help": "Sayıyı eksi işareti olmadan verir."
+    "help": "Sayıyı eksi işareti olmadan verir.",
+    "searchWords": "pozitif, abs, artı"
   },
   "negative": {
     "label": "−",
     "slots": {
       "value": "sayı"
     },
-    "help": "Sayıyı işareti ters çevrilmiş olarak verir: 5, −5 olur."
+    "help": "Sayıyı işareti ters çevrilmiş olarak verir: 5, −5 olur.",
+    "searchWords": "negatif, eksi, ters"
   },
   "round-down": {
     "label": "aşağı yuvarla",
     "slots": {
       "value": "sayı"
     },
-    "help": "Bu sayıya eşit ya da ondan küçük olan tam sayıyı verir: 2.5, 2 olur."
+    "help": "Bu sayıya eşit ya da ondan küçük olan tam sayıyı verir: 2.5, 2 olur.",
+    "searchWords": "tam sayı, taban"
   },
   "round": {
     "label": "yuvarla",
     "slots": { "value": "sayı" },
-    "help": "En yakın tam sayıyı verir: 2.5, 3 olur ve 2.4, 2 olur."
+    "help": "En yakın tam sayıyı verir: 2.5, 3 olur ve 2.4, 2 olur.",
+    "searchWords": "en yakın, tam sayı"
   },
   "round-up": {
     "label": "yukarı yuvarla",
     "slots": { "value": "sayı" },
-    "help": "Bu sayıya eşit ya da ondan büyük olan tam sayıyı verir: 2.5, 3 olur."
+    "help": "Bu sayıya eşit ya da ondan büyük olan tam sayıyı verir: 2.5, 3 olur.",
+    "searchWords": "tam sayı, tavan"
   },
   "random": {
     "label": "rastgele",
@@ -290,7 +326,8 @@
       "from": "en az",
       "to": "en çok"
     },
-    "help": "Rastgele seçilen bir tam sayı verir, ilk sayıdan ikinci sayıya kadar."
+    "help": "Rastgele seçilen bir tam sayı verir, ilk sayıdan ikinci sayıya kadar.",
+    "searchWords": "zar, şans, sürpriz"
   },
   "one-of": {
     "label": "biri",
@@ -298,7 +335,8 @@
       "left": "bu",
       "right": "şu"
     },
-    "help": "İki değerden rastgele seçilen birini verir."
+    "help": "İki değerden rastgele seçilen birini verir.",
+    "searchWords": "rastgele, seç, yazı tura"
   },
   "distance": {
     "label": "uzaklık",
@@ -308,7 +346,8 @@
       "x2": "x2",
       "y2": "y2"
     },
-    "help": "İki noktanın birbirinden ne kadar uzak olduğunu verir."
+    "help": "İki noktanın birbirinden ne kadar uzak olduğunu verir.",
+    "searchWords": "uzunluk, uzak, mesafe"
   },
   "keep-between": {
     "label": "arasında tut",
@@ -317,7 +356,8 @@
       "low": "alt",
       "high": "üst"
     },
-    "help": "Sayıyı verir, ama hiçbir zaman alttan küçük ya da üstten büyük olmaz: 0 ile 10 arasında tutulan 15, 10 olur. Alt ve üst hangi sırada olursa olsun olur."
+    "help": "Sayıyı verir, ama hiçbir zaman alttan küçük ya da üstten büyük olmaz: 0 ile 10 arasında tutulan 15, 10 olur. Alt ve üst hangi sırada olursa olsun olur.",
+    "searchWords": "sınır, aralık, sınırla"
   },
   "blend": {
     "label": "karıştır",
@@ -337,7 +377,8 @@
       "to-low": "yeni en küçük",
       "to-high": "yeni en büyük"
     },
-    "help": "Bir sayıyı bir aralıktan başka bir aralığa taşır: 5, 0 ile 10'un tam ortasıdır, bu yüzden 0 ile 100'ün tam ortası olan 50 olur."
+    "help": "Bir sayıyı bir aralıktan başka bir aralığa taşır: 5, 0 ile 10'un tam ortasıdır, bu yüzden 0 ile 100'ün tam ortası olan 50 olur.",
+    "searchWords": "dönüştür, aralık, ölçek"
   },
   "gcd": {
     "label": "ebob",
@@ -345,7 +386,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki sayıyı da bölen en büyük tam sayıyı verir: 12 ile 18'in ebobu 6'dır."
+    "help": "İki sayıyı da bölen en büyük tam sayıyı verir: 12 ile 18'in ebobu 6'dır.",
+    "searchWords": "en büyük ortak bölen"
   },
   "lcm": {
     "label": "ekok",
@@ -353,7 +395,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki sayının da bölebildiği en küçük tam sayıyı verir: 4 ile 6'nın ekoku 12'dir."
+    "help": "İki sayının da bölebildiği en küçük tam sayıyı verir: 4 ile 6'nın ekoku 12'dir.",
+    "searchWords": "en küçük ortak kat"
   },
   "sin": {
     "label": "sin",
@@ -409,7 +452,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İkisi de evet ise evet."
+    "help": "İkisi de evet ise evet.",
+    "searchWords": "her ikisi, hepsi"
   },
   "or": {
     "label": "veya",
@@ -417,14 +461,16 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Biri ya da ikisi de evet ise evet."
+    "help": "Biri ya da ikisi de evet ise evet.",
+    "searchWords": "ya da, herhangi biri"
   },
   "not": {
     "label": "değil",
     "slots": {
       "value": "değer"
     },
-    "help": "Evet'i hayır'a, hayır'ı evet'e çevirir."
+    "help": "Evet'i hayır'a, hayır'ı evet'e çevirir.",
+    "searchWords": "tersi, olmayan"
   },
   "xor": {
     "label": "xor",
@@ -440,7 +486,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki değer aynıysa evet."
+    "help": "İki değer aynıysa evet.",
+    "searchWords": "eşit, aynı, eşittir"
   },
   "not-equal": {
     "label": "≠",
@@ -448,7 +495,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki değer farklıysa evet."
+    "help": "İki değer farklıysa evet.",
+    "searchWords": "eşit değil, farklı"
   },
   "less": {
     "label": "<",
@@ -456,7 +504,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldaki sayı sağdakinden küçükse evet."
+    "help": "Soldaki sayı sağdakinden küçükse evet.",
+    "searchWords": "küçüktür, daha küçük, altında"
   },
   "more": {
     "label": ">",
@@ -464,7 +513,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldaki sayı sağdakinden büyükse evet."
+    "help": "Soldaki sayı sağdakinden büyükse evet.",
+    "searchWords": "büyüktür, daha büyük, üstünde"
   },
   "at-most": {
     "label": "≤",
@@ -472,7 +522,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldaki sayı sağdakinden küçük ya da ona eşitse evet."
+    "help": "Soldaki sayı sağdakinden küçük ya da ona eşitse evet.",
+    "searchWords": "küçük eşit, en fazla"
   },
   "at-least": {
     "label": "≥",
@@ -480,60 +531,69 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldaki sayı sağdakinden büyük ya da ona eşitse evet."
+    "help": "Soldaki sayı sağdakinden büyük ya da ona eşitse evet.",
+    "searchWords": "büyük eşit, en az"
   },
   "yes-no": {
     "label": "evet/hayır",
     "slots": {
       "value": "değer"
     },
-    "help": "Sabit bir evet ya da hayır."
+    "help": "Sabit bir evet ya da hayır.",
+    "searchWords": "doğru, yanlış, mantıksal"
   },
   "number": {
     "label": "sayı",
     "slots": {
       "value": "sayı"
     },
-    "help": "Sayının kendisi. Bir sayı almak için bir yuvadan sayıyı dışarı sürükle."
+    "help": "Sayının kendisi. Bir sayı almak için bir yuvadan sayıyı dışarı sürükle.",
+    "searchWords": "değer, rakam"
   },
   "fraction": {
     "label": "kesir",
     "slots": {
       "value": "kesir"
     },
-    "help": "1/4 gibi tam bir kesir."
+    "help": "1/4 gibi tam bir kesir.",
+    "searchWords": "yarım, çeyrek, parça"
   },
   "text": {
     "label": "metin",
     "slots": {
       "value": "metin"
     },
-    "help": "Kelimelerin kendisi."
+    "help": "Kelimelerin kendisi.",
+    "searchWords": "kelime, dize, harfler"
   },
   "wait": {
     "label": "bekle",
     "slots": {
       "seconds": "saniye"
     },
-    "help": "Bu kadar saniye bekler, sonra devam eder."
+    "help": "Bu kadar saniye bekler, sonra devam eder.",
+    "searchWords": "duraklat, uyu, gecikme"
   },
   "print": {
     "label": "yazdır",
     "slots": {
       "value": "değer"
     },
-    "help": "Bir değeri durum çubuğunda gösterir."
+    "help": "Bir değeri durum çubuğunda gösterir.",
+    "searchWords": "söyle, göster, yaz, çıktı"
   },
   "comment": {
     "label": "yorum",
     "slots": {
       "text": "metin"
     },
-    "help": "Programını okuyanlar için bir not. Çalışınca hiçbir şey yapmaz."
+    "help": "Programını okuyanlar için bir not. Çalışınca hiçbir şey yapmaz.",
+    "searchWords": "not, açıklama, anlat"
   },
   "breakpoint": {
     "label": "durma noktası",
-    "help": "Bütün programı burada duraklatır, böylece etrafa bakabilirsin. Devam etmek için Sürdür'e ya da Adım'a bas."
+    "help": "Bütün programı burada duraklatır, böylece etrafa bakabilirsin. Devam etmek için Sürdür'e ya da Adım'a bas.",
+    "searchWords": "duraklat, hata ayıklama, dur"
   },
   "as-fraction": {
     "label": "kesir olarak",

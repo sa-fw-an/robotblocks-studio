@@ -30,5 +30,7 @@
   "storageFailed": "เขียนจุดบันทึกในเบราว์เซอร์นี้ไม่ได้ พื้นที่เก็บข้อมูลอาจเต็มแล้ว",
   "toolLine": "เก็บและเรียกคืนรุ่นต่าง ๆ ของโครงการ",
   "beforeOpening": "ก่อนเปิด {title}",
-  "beforeOpeningUntitled": "ก่อนเปิดโปรเจกต์อื่น"
+  "beforeOpeningUntitled": "ก่อนเปิดโปรเจกต์อื่น",
+  "beforeRestoring": "ก่อนคืนค่า {name}",
+  "beforeGoingBack": "ก่อนย้อนกลับ"
 }

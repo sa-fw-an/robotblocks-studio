@@ -7,6 +7,7 @@
     "slots": {
       "file": "dosya"
     },
-    "help": "Bu çalışmanın şimdiye kadar çaldığı müziği ABC dosyası olarak kaydeder."
+    "help": "Bu çalışmanın şimdiye kadar çaldığı müziği ABC dosyası olarak kaydeder.",
+    "searchWords": "dışa aktar, nota yazısı, indir"
   }
 }

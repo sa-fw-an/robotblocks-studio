@@ -33,6 +33,7 @@
     "slots": {
       "file": "Datei"
     },
-    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als LilyPond-Datei."
+    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als LilyPond-Datei.",
+    "searchWords": "exportieren, Notenblatt, herunterladen"
   }
 }

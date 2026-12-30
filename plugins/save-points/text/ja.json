@@ -30,5 +30,7 @@
   "storageFailed": "このブラウザーにセーブポイントを書きこめませんでした。保存場所がいっぱいかもしれません。",
   "toolLine": "プロジェクトのバージョンを残して、あとでもどそう",
   "beforeOpening": "{title} を開く前",
-  "beforeOpeningUntitled": "別のプロジェクトを開く前"
+  "beforeOpeningUntitled": "別のプロジェクトを開く前",
+  "beforeRestoring": "「{name}」にもどす前",
+  "beforeGoingBack": "前にもどる前"
 }

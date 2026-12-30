@@ -10,7 +10,8 @@
     "slots": {
       "name": "nome"
     },
-    "help": "Clicca per aprire lo strumento Timbro. I blocchi che ha dentro creano uno strumento con questo nome, per imposta strumento."
+    "help": "Clicca per aprire lo strumento Timbro. I blocchi che ha dentro creano uno strumento con questo nome, per imposta strumento.",
+    "searchWords": "suono, sintetizzatore, strumento, effetto"
   },
   "oscillator": {
     "label": "oscillatore",
@@ -24,7 +25,8 @@
       "square": "quadra",
       "triangle": "triangolare",
       "sawtooth": "dente di sega"
-    }
+    },
+    "searchWords": "onda, sintetizzatore, suono"
   },
   "am-synth": {
     "label": "Sintetizzatore AM",
@@ -57,7 +59,8 @@
       "sustain": "sostegno",
       "release": "rilascio"
     },
-    "help": "Dentro un blocco timbro: come ogni nota sale, scende al suo livello di sostegno e svanisce, da 0 a 100."
+    "help": "Dentro un blocco timbro: come ogni nota sale, scende al suo livello di sostegno e svanisce, da 0 a 100.",
+    "searchWords": "attacco, decadimento, sostegno, rilascio"
   },
   "filter": {
     "label": "filtro",
@@ -76,7 +79,8 @@
       "notch": "elimina-banda",
       "allpass": "passa-tutto",
       "peaking": "a picco"
-    }
+    },
+    "searchWords": "taglio, attutire, tono"
   },
   "partial": {
     "label": "parziale",
@@ -128,6 +132,7 @@
     "remove": "Togli",
     "fromBlocks": "Questo viene da altri blocchi. Cambialo nei blocchi.",
     "noTimbre": "Questo progetto non ha ancora un blocco timbro.",
+    "noInstrument": "Ancora nessuno strumento.",
     "addTimbre": "Aggiungi un blocco timbro",
     "made": "Blocco timbro creato. Annulla lo toglie."
   },

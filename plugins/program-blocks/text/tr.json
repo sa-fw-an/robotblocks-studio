@@ -18,7 +18,8 @@
       "name": "ad",
       "inputs": "girdi"
     },
-    "help": "Yeni bir blok yapar ve kimliğini geri verir. Bir perde, bir oktav ve bir nota değeriyle note dene, örneğin sol, 4, 4."
+    "help": "Yeni bir blok yapar ve kimliğini geri verir. Bir perde, bir oktav ve bir nota değeriyle note dene, örneğin sol, 4, 4.",
+    "searchWords": "yeni, oluştur, kod"
   },
   "connect-block": {
     "label": "blokları bağla",
@@ -54,6 +55,7 @@
     "slots": {
       "block": "blok"
     },
-    "help": "Bu kimliğe sahip bloğu, altındaki ve içindeki her blokla birlikte siler."
+    "help": "Bu kimliğe sahip bloğu, altındaki ve içindeki her blokla birlikte siler.",
+    "searchWords": "kaldır, sil"
   }
 }

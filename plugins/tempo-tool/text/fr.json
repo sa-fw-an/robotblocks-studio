@@ -6,7 +6,8 @@
   },
   "tempo": {
     "label": "tempo",
-    "help": "Clique pour ouvrir l'outil Tempo. Il montre un métronome pour chaque bloc définir le tempo ou tempo principal à l'intérieur."
+    "help": "Clique pour ouvrir l'outil Tempo. Il montre un métronome pour chaque bloc définir le tempo ou tempo principal à l'intérieur.",
+    "searchWords": "vitesse, bpm, métronome"
   },
   "play": "Jouer",
   "stop": "Arrêter",

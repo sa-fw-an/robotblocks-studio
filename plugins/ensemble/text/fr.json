@@ -19,7 +19,8 @@
     "slots": {
       "name": "nom"
     },
-    "help": "Donne un nouveau nom à cette tortue jusqu'à l'arrêt du programme."
+    "help": "Donne un nouveau nom à cette tortue jusqu'à l'arrêt du programme.",
+    "searchWords": "renommer, tortue, appeler"
   },
   "thread-count": {
     "label": "nombre de tortues",
@@ -44,35 +45,40 @@
     "slots": {
       "name": "nom"
     },
-    "help": "La tortue qui a ce nom lance les blocs à l'intérieur. Puis cette tortue continue."
+    "help": "La tortue qui a ce nom lance les blocs à l'intérieur. Puis cette tortue continue.",
+    "searchWords": "dire, autre, contrôler"
   },
   "new-thread": {
     "label": "nouvelle tortue",
     "slots": {
       "name": "nom"
     },
-    "help": "Crée un nouveau bloc commencer avec ce nom, et le lance. Si le nom est déjà pris, il diffuse le nom à la place."
+    "help": "Crée un nouveau bloc commencer avec ce nom, et le lance. Si le nom est déjà pris, il diffuse le nom à la place.",
+    "searchWords": "ajouter, autre, clone, lutin"
   },
   "start-thread": {
     "label": "démarrer la tortue",
     "slots": {
       "name": "nom"
     },
-    "help": "Lance le bloc commencer de la tortue qui a ce nom."
+    "help": "Lance le bloc commencer de la tortue qui a ce nom.",
+    "searchWords": "lancer, commencer, partir"
   },
   "stop-thread": {
     "label": "arrêter la tortue",
     "slots": {
       "name": "nom"
     },
-    "help": "Arrête la tortue qui a ce nom."
+    "help": "Arrête la tortue qui a ce nom.",
+    "searchWords": "finir, stopper"
   },
   "sync": {
     "label": "synchroniser la tortue",
     "slots": {
       "name": "nom"
     },
-    "help": "Attend que cette tortue ait rattrapé la tortue qui a ce nom, pour qu'elles restent en rythme ensemble."
+    "help": "Attend que cette tortue ait rattrapé la tortue qui a ce nom, pour qu'elles restent en rythme ensemble.",
+    "searchWords": "ensemble, en même temps, attendre"
   },
   "thread-x": {
     "label": "tortue x",

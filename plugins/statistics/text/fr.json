@@ -3,7 +3,8 @@
   "description": "Un graphique des blocs que ton projet utilise, et des nombres sur ce qu'il joue et dessine.",
   "statistics": {
     "label": "statistiques",
-    "help": "Clique pour ouvrir l'outil Statistiques : un graphique des blocs que ton projet utilise, et des nombres sur les notes, les tambours et les mouvements de tortue qu'il joue."
+    "help": "Clique pour ouvrir l'outil Statistiques : un graphique des blocs que ton projet utilise, et des nombres sur les notes, les tambours et les mouvements de tortue qu'il joue.",
+    "searchWords": "compter, graphique, rapport"
   },
   "refresh": "Actualiser",
   "counted": "Statistiques mises à jour.",

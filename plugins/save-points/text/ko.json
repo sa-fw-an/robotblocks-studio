@@ -30,5 +30,7 @@
   "storageFailed": "이 브라우저에 저장 지점을 쓸 수 없었어요. 저장 공간이 가득 찼을 수도 있어요.",
   "toolLine": "프로젝트의 버전을 남겨 두고 다시 불러와요",
   "beforeOpening": "{title} 열기 전",
-  "beforeOpeningUntitled": "다른 프로젝트를 열기 전"
+  "beforeOpeningUntitled": "다른 프로젝트를 열기 전",
+  "beforeRestoring": "{name} 복원하기 전",
+  "beforeGoingBack": "되돌아가기 전"
 }

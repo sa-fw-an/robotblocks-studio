@@ -1,1 +1,11 @@
-{}
+{
+  "title": "QR kod",
+  "description": "Keçidi telefon kamerasının aça bildiyi şəkil kimi göstərir.",
+  "howTo": "Keçidi açmaq üçün telefonun kamerasını ona tut.",
+  "pictureOf": "{link} üçün QR kod",
+  "onlyHere": "Bu keçid yalnız bu kompüterdə açılır, ona görə başqa telefon və ya planşet ondan istifadə edə bilməz.",
+  "tooLong": "Bu keçid QR kod üçün çox uzundur. Əvəzində onu kopyala.",
+  "save": "PNG kimi saxla",
+  "close": "Bağla",
+  "notSaved": "Şəkli saxlamaq mümkün olmadı."
+}

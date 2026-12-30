@@ -8,10 +8,12 @@
     "slots": {
       "file": "fayl"
     },
-    "help": "Səhnənin rəsmini indiki halı ilə SVG faylı kimi saxlayır."
+    "help": "Səhnənin rəsmini indiki halı ilə SVG faylı kimi saxlayır.",
+    "searchWords": "ixrac, şəkil, endir"
   },
   "no-background": {
     "label": "fonsuz",
-    "help": "Bu işləmənin saxladığı SVG fayllarına fonu qoymur, beləcə rəsm şəffaf fonda qalır."
+    "help": "Bu işləmənin saxladığı SVG fayllarına fonu qoymur, beləcə rəsm şəffaf fonda qalır.",
+    "searchWords": "şəffaf, şəkil"
   }
 }

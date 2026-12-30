@@ -17,7 +17,8 @@
     "done": "完成",
     "islandBadges": "小島徽章",
     "badgeCount": "{count} / {total} 個徽章",
-    "continue": "繼續探險"
+    "continue": "繼續探險",
+    "start": "開始探險"
   },
   "lesson": {
     "check": "檢查我的作品",
@@ -34,9 +35,11 @@
     "loaded": "這一課的積木已經放進你的工作區了。",
     "turnOn": "開啟",
     "needsPlugins": "這一課需要開啟這些外掛：{plugins}。",
+    "askReplace": "打開這一課會取代目前的專案。你的專案會先保留下來，存成存檔點或放進「最近刪除」。要繼續嗎？",
     "replace": "打開這一課",
     "cancel": "取消",
-    "more": "更多動作"
+    "more": "更多動作",
+    "openFailed": "這一課打不開。你的瀏覽器可能沒有儲存空間了。"
   },
   "result": {
     "doneTitle": "完成這一課了",
@@ -94,7 +97,11 @@
     "edit": "編輯",
     "added": "已經加到你的日記裡了。",
     "updated": "探險家日記記住了新的版本。",
-    "removed": "已經從你的日記裡刪掉了。"
+    "removed": "已經從你的日記裡刪掉了。",
+    "deleteNoteTitle": "要刪除這則筆記嗎？",
+    "deleteNoteQuestion": "「{title}」和裡面寫的所有內容會永久消失。",
+    "deleteEntryTitle": "要刪除這個條目嗎？",
+    "deleteEntryQuestion": "你在這裡寫的內容會永久消失。"
   },
   "story": {
     "1": "每次冒險都需要一個團隊！萊拉是一位勇敢的探險家，丘恩是她快樂的音樂機器人，能聽到藏在各個地方的旋律。",

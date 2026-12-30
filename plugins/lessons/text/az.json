@@ -17,7 +17,8 @@
     "done": "Bitdi",
     "islandBadges": "Ada nişanları",
     "badgeCount": "{total} nişandan {count}",
-    "continue": "Səyahətə davam et"
+    "continue": "Səyahətə davam et",
+    "start": "Səyahətə başla"
   },
   "lesson": {
     "check": "İşimi yoxla",
@@ -34,9 +35,11 @@
     "loaded": "Dərsin blokları iş sahəndədir.",
     "turnOn": "Aç",
     "needsPlugins": "Bu dərs üçün bu plaginlər açıq olmalıdır: {plugins}.",
+    "askReplace": "Bu dərsi açsan, o, bu layihəni əvəz edəcək. Layihən əvvəlcə yadda saxlama nöqtəsi kimi və ya Bu yaxında silinənlər bölməsində saxlanılır. Davam edilsin?",
     "replace": "Dərsi aç",
     "cancel": "Ləğv et",
-    "more": "Başqa əməliyyatlar"
+    "more": "Başqa əməliyyatlar",
+    "openFailed": "Dərs açılmadı. Brauzerində yer qalmamış ola bilər."
   },
   "result": {
     "doneTitle": "Dərs tamamlandı",
@@ -94,7 +97,11 @@
     "edit": "Redaktə et",
     "added": "Kitabına əlavə edildi.",
     "updated": "Kəşfiyyatçı Kitabın yeni variantı yadda saxlayır.",
-    "removed": "Kitabından çıxarıldı."
+    "removed": "Kitabından çıxarıldı.",
+    "deleteNoteTitle": "Bu qeyd silinsin?",
+    "deleteNoteQuestion": "“{title}” və içində yazılan hər şey həmişəlik silinəcək.",
+    "deleteEntryTitle": "Bu yazı silinsin?",
+    "deleteEntryQuestion": "Burada yazdıqların həmişəlik silinəcək."
   },
   "story": {
     "1": "Hər macəraya bir komanda lazımdır! Lyra qorxmaz bir kəşfiyyatçıdır, Choon isə onun hər yerdə gizlənmiş melodiyaları eşidə bilən şən musiqi robotudur.",

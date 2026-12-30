@@ -65,21 +65,24 @@
     "slots": {
       "drum": "davul"
     },
-    "help": "Bir davul çalar. Bir notanın içinde nota kadar sürer; tek başına 1/4 nota olarak çalar."
+    "help": "Bir davul çalar. Bir notanın içinde nota kadar sürer; tek başına 1/4 nota olarak çalar.",
+    "searchWords": "çal, ses, vuruş, perküsyon, bateri"
   },
   "set-drum": {
     "label": "davulu ayarla",
     "slots": {
       "drum": "davul"
     },
-    "help": "İçindeki her perde, aynı ritimle, onun yerine bu davulu çalar."
+    "help": "İçindeki her perde, aynı ritimle, onun yerine bu davulu çalar.",
+    "searchWords": "perküsyon, bateri, vuruş, enstrüman"
   },
   "play-effect": {
     "label": "ses efekti",
     "slots": {
       "effect": "efekt"
     },
-    "help": "Bir ses efekti çalar. Bir notanın içinde nota kadar sürer; tek başına 1/4 nota olarak çalar."
+    "help": "Bir ses efekti çalar. Bir notanın içinde nota kadar sürer; tek başına 1/4 nota olarak çalar.",
+    "searchWords": "çal, ses, hayvan, kedi"
   },
   "play-noise": {
     "label": "gürültü",
@@ -91,7 +94,8 @@
       "white-noise": "beyaz gürültü",
       "pink-noise": "pembe gürültü",
       "brown-noise": "kahverengi gürültü"
-    }
+    },
+    "searchWords": "çal, ses, parazit, cızırtı, hışırtı"
   },
   "set-drum-volume": {
     "label": "davul sesini ayarla",
@@ -99,7 +103,8 @@
       "drum": "davul",
       "volume": "ses seviyesi"
     },
-    "help": "Buradan sonra bu davul bu ses seviyesinde çalar: 0 sessizdir, 100 en yüksektir. Diğer davullar notanın ses seviyesini korur."
+    "help": "Buradan sonra bu davul bu ses seviyesinde çalar: 0 sessizdir, 100 en yüksektir. Diğer davullar notanın ses seviyesini korur.",
+    "searchWords": "yüksek, sessiz, perküsyon, bateri"
   },
   "fixed-drum": {
     "label": "davul",

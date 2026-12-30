@@ -7,6 +7,7 @@
   "nothingPlayedYet": "Nenhuma nota tocou ainda nesta execução, então não há nada para salvar.",
   "record-notation": {
     "label": "gravar notação",
-    "help": "Começa a gravar as notas que esta sequência toca daqui em diante, para os blocos de salvar. Quando uma sequência grava, esses blocos escrevem só as notas gravadas."
+    "help": "Começa a gravar as notas que esta sequência toca daqui em diante, para os blocos de salvar. Quando uma sequência grava, esses blocos escrevem só as notas gravadas.",
+    "searchWords": "partitura, notação, pauta"
   }
 }

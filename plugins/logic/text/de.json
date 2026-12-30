@@ -35,18 +35,21 @@
     "slots": {
       "times": "mal"
     },
-    "help": "Führt die Blöcke darin immer wieder aus, so oft, wie du sagst."
+    "help": "Führt die Blöcke darin immer wieder aus, so oft, wie du sagst.",
+    "searchWords": "Schleife, nochmal, mal, für, zweimal"
   },
   "forever": {
     "label": "wiederhole fortlaufend",
-    "help": "Führt die Blöcke darin immer wieder aus, bis das Programm anhält."
+    "help": "Führt die Blöcke darin immer wieder aus, bis das Programm anhält.",
+    "searchWords": "Schleife, immer, endlos, unendlich"
   },
   "if": {
     "label": "wenn",
     "slots": {
       "test": "Bedingung"
     },
-    "help": "Führt die Blöcke darin nur aus, wenn die Bedingung ja ist."
+    "help": "Führt die Blöcke darin nur aus, wenn die Bedingung ja ist.",
+    "searchWords": "Bedingung, Auswahl, prüfen, falls"
   },
   "if-else": {
     "label": "wenn",
@@ -57,64 +60,74 @@
       "then": "dann",
       "else": "sonst"
     },
-    "help": "Wenn die Bedingung ja ist, werden die Blöcke in 'dann' ausgeführt. Wenn nicht, die Blöcke in 'sonst'."
+    "help": "Wenn die Bedingung ja ist, werden die Blöcke in 'dann' ausgeführt. Wenn nicht, die Blöcke in 'sonst'.",
+    "searchWords": "Bedingung, Auswahl, sonst, andernfalls"
   },
   "while": {
     "label": "solange",
     "slots": {
       "test": "Bedingung"
     },
-    "help": "Führt die Blöcke darin immer wieder aus, solange die Bedingung ja ist."
+    "help": "Führt die Blöcke darin immer wieder aus, solange die Bedingung ja ist.",
+    "searchWords": "Schleife, wiederholen, während"
   },
   "until": {
     "label": "bis",
     "slots": {
       "test": "Bedingung"
     },
-    "help": "Führt die Blöcke darin immer wieder aus, bis die Bedingung ja ist."
+    "help": "Führt die Blöcke darin immer wieder aus, bis die Bedingung ja ist.",
+    "searchWords": "Schleife, wiederholen"
   },
   "wait-until": {
     "label": "warte bis",
     "slots": {
       "test": "Bedingung"
     },
-    "help": "Wartet, bis die Bedingung ja ist, und macht dann weiter."
+    "help": "Wartet, bis die Bedingung ja ist, und macht dann weiter.",
+    "searchWords": "Pause, anhalten"
   },
   "switch": {
     "label": "unterscheide",
     "slots": {
       "value": "Wert"
     },
-    "help": "Leg Blöcke 'Fall' hinein. Führt den ersten Fall aus, dessen Wert gleich diesem Wert ist."
+    "help": "Leg Blöcke 'Fall' hinein. Führt den ersten Fall aus, dessen Wert gleich diesem Wert ist.",
+    "searchWords": "wählen, Auswahl, auswählen, passend"
   },
   "case": {
     "label": "Fall",
     "slots": {
       "value": "Wert"
     },
-    "help": "Gehört in 'unterscheide'. Führt die Blöcke darin aus, wenn dieser Wert gleich dem Wert von unterscheide ist."
+    "help": "Gehört in 'unterscheide'. Führt die Blöcke darin aus, wenn dieser Wert gleich dem Wert von unterscheide ist.",
+    "searchWords": "Auswahl, Möglichkeit, passend"
   },
   "default": {
     "label": "sonst",
-    "help": "Muss der letzte Block in 'unterscheide' sein. Führt die Blöcke darin aus, wenn kein Fall darüber gepasst hat."
+    "help": "Muss der letzte Block in 'unterscheide' sein. Führt die Blöcke darin aus, wenn kein Fall darüber gepasst hat.",
+    "searchWords": "andernfalls, Standard"
   },
   "stop": {
     "label": "stopp",
-    "help": "Verlässt die Schleife oder Aktion, in der er steckt. Außerhalb von beiden hält er diesen Blockstapel an."
+    "help": "Verlässt die Schleife oder Aktion, in der er steckt. Außerhalb von beiden hält er diesen Blockstapel an.",
+    "searchWords": "abbrechen, Ende, beenden, verlassen"
   },
   "start": {
     "label": "Starten",
     "slots": {
       "name": "Name"
     },
-    "help": "Die Blöcke darin laufen, wenn du Spielen drückst."
+    "help": "Die Blöcke darin laufen, wenn du Spielen drückst.",
+    "searchWords": "beginnen, spielen, los, ausführen"
   },
   "action": {
     "label": "Aktion",
     "slots": {
       "name": "Name"
     },
-    "help": "Eine Gruppe von Blöcken mit Namen. Führ sie mit 'mache' oder 'berechne' aus."
+    "help": "Eine Gruppe von Blöcken mit Namen. Führ sie mit 'mache' oder 'berechne' aus.",
+    "searchWords": "Funktion, Prozedur, definieren, machen"
   },
   "do": {
     "label": "mache",
@@ -122,7 +135,8 @@
       "name": "Name",
       "inputs": "Eingabe"
     },
-    "help": "Führt die Aktion mit diesem Namen aus und gibt ihr diese Eingaben. Ohne Eingaben in einer Aktion gibt er die Eingaben dieser Aktion weiter."
+    "help": "Führt die Aktion mit diesem Namen aus und gibt ihr diese Eingaben. Ohne Eingaben in einer Aktion gibt er die Eingaben dieser Aktion weiter.",
+    "searchWords": "aufrufen, ausführen, Funktion, Aktion"
   },
   "calc": {
     "label": "berechne",
@@ -130,42 +144,48 @@
       "name": "Name",
       "inputs": "Eingabe"
     },
-    "help": "Führt die Aktion mit diesem Namen aus und gibt den Wert zurück, den sie zurückgibt."
+    "help": "Führt die Aktion mit diesem Namen aus und gibt den Wert zurück, den sie zurückgibt.",
+    "searchWords": "aufrufen, Funktion, Aktion, Ergebnis"
   },
   "input": {
     "label": "Eingabe",
     "slots": {
       "number": "Zahl"
     },
-    "help": "Eine der Eingaben, die diese Aktion bekommen hat: Eingabe 1 ist die erste."
+    "help": "Eine der Eingaben, die diese Aktion bekommen hat: Eingabe 1 ist die erste.",
+    "searchWords": "Argument, Parameter"
   },
   "return": {
     "label": "gib zurück",
     "slots": {
       "value": "Wert"
     },
-    "help": "Beendet die Aktion und gibt diesen Wert an 'berechne' zurück."
+    "help": "Beendet die Aktion und gibt diesen Wert an 'berechne' zurück.",
+    "searchWords": "zurückgeben, Ergebnis, Antwort"
   },
   "when-i-receive": {
     "label": "wenn ich empfange",
     "slots": {
       "name": "Name"
     },
-    "help": "Die Blöcke darin laufen jedes Mal, wenn dieser Name übertragen wird."
+    "help": "Die Blöcke darin laufen jedes Mal, wenn dieser Name übertragen wird.",
+    "searchWords": "Ereignis, Nachricht, hören, Signal"
   },
   "broadcast": {
     "label": "übertrage",
     "slots": {
       "name": "Name"
     },
-    "help": "Startet jeden Blockstapel 'wenn ich empfange' mit diesem Namen und macht dann sofort weiter."
+    "help": "Startet jeden Blockstapel 'wenn ich empfange' mit diesem Namen und macht dann sofort weiter.",
+    "searchWords": "Ereignis, Nachricht, senden, Signal"
   },
   "broadcast-and-wait": {
     "label": "übertrage und warte",
     "slots": {
       "name": "Name"
     },
-    "help": "Startet jeden Blockstapel 'wenn ich empfange' mit diesem Namen und wartet, bis alle fertig sind."
+    "help": "Startet jeden Blockstapel 'wenn ich empfange' mit diesem Namen und wartet, bis alle fertig sind.",
+    "searchWords": "Ereignis, Nachricht, senden, Signal"
   },
   "listen": {
     "label": "bei",
@@ -173,7 +193,8 @@
       "event": "Ereignis",
       "action": "mache"
     },
-    "help": "Ab jetzt wird bei jeder Übertragung dieses Namens die Aktion als Schildkröte dieses Blockstapels ausgeführt."
+    "help": "Ab jetzt wird bei jeder Übertragung dieses Namens die Aktion als Schildkröte dieses Blockstapels ausgeführt.",
+    "searchWords": "Ereignis, Nachricht, hören, Signal"
   },
   "set": {
     "label": "setze",
@@ -181,14 +202,16 @@
       "name": "Name",
       "value": "auf"
     },
-    "help": "Legt einen Wert in eine Variable."
+    "help": "Legt einen Wert in eine Variable.",
+    "searchWords": "Variable, Kiste, merken, speichern"
   },
   "get": {
     "label": "Variable",
     "slots": {
       "name": "Name"
     },
-    "help": "Gibt den Wert in einer Variable zurück."
+    "help": "Gibt den Wert in einer Variable zurück.",
+    "searchWords": "Kiste, Wert, lesen"
   },
   "change-by": {
     "label": "ändere",
@@ -196,7 +219,8 @@
       "name": "Name",
       "by": "um"
     },
-    "help": "Zählt diese Zahl zur Zahl in einer Variable dazu. Nimm eine Minuszahl, um abzuziehen."
+    "help": "Zählt diese Zahl zur Zahl in einer Variable dazu. Nimm eine Minuszahl, um abzuziehen.",
+    "searchWords": "Variable, addieren, erhöhen, zählen"
   },
   "plus": {
     "label": "+",
@@ -204,7 +228,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Zählt zwei Zahlen zusammen. Brüche bleiben genau. Wenn eine Seite ein Wort ist, werden sie zusammengehängt: 'Ton ' + 4 ist 'Ton 4'."
+    "help": "Zählt zwei Zahlen zusammen. Brüche bleiben genau. Wenn eine Seite ein Wort ist, werden sie zusammengehängt: 'Ton ' + 4 ist 'Ton 4'.",
+    "searchWords": "addieren, plus, Summe, verbinden"
   },
   "minus": {
     "label": "−",
@@ -212,7 +237,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Zieht die rechte Zahl von der linken ab. Brüche bleiben genau."
+    "help": "Zieht die rechte Zahl von der linken ab. Brüche bleiben genau.",
+    "searchWords": "subtrahieren, minus, abziehen, Differenz"
   },
   "times": {
     "label": "×",
@@ -220,7 +246,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Multipliziert zwei Zahlen. Brüche bleiben genau."
+    "help": "Multipliziert zwei Zahlen. Brüche bleiben genau.",
+    "searchWords": "multiplizieren, mal, Produkt"
   },
   "divide": {
     "label": "÷",
@@ -228,7 +255,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Teilt die linke Zahl durch die rechte. Brüche bleiben genau."
+    "help": "Teilt die linke Zahl durch die rechte. Brüche bleiben genau.",
+    "searchWords": "dividieren, geteilt, teilen, Quotient"
   },
   "mod": {
     "label": "mod",
@@ -236,7 +264,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Gibt zurück, was übrig bleibt, wenn man die linke Zahl durch die rechte teilt."
+    "help": "Gibt zurück, was übrig bleibt, wenn man die linke Zahl durch die rechte teilt.",
+    "searchWords": "Rest, Modulo, übrig"
   },
   "power": {
     "label": "hoch",
@@ -244,45 +273,52 @@
       "left": "Zahl",
       "right": "Hochzahl"
     },
-    "help": "Multipliziert eine Zahl so oft mit sich selbst: 2 hoch 3 ist 8."
+    "help": "Multipliziert eine Zahl so oft mit sich selbst: 2 hoch 3 ist 8.",
+    "searchWords": "Potenz, Exponent, Quadrat"
   },
   "sqrt": {
     "label": "Quadratwurzel",
     "slots": {
       "value": "Zahl"
     },
-    "help": "Gibt die Zahl zurück, die mit sich selbst multipliziert diese Zahl ergibt."
+    "help": "Gibt die Zahl zurück, die mit sich selbst multipliziert diese Zahl ergibt.",
+    "searchWords": "Wurzel, sqrt"
   },
   "abs": {
     "label": "Betrag",
     "slots": {
       "value": "Zahl"
     },
-    "help": "Gibt die Zahl ohne ihr Minuszeichen zurück."
+    "help": "Gibt die Zahl ohne ihr Minuszeichen zurück.",
+    "searchWords": "absolut, positiv, abs"
   },
   "negative": {
     "label": "−",
     "slots": {
       "value": "Zahl"
     },
-    "help": "Gibt die Zahl mit umgedrehtem Vorzeichen zurück: Aus 5 wird −5."
+    "help": "Gibt die Zahl mit umgedrehtem Vorzeichen zurück: Aus 5 wird −5.",
+    "searchWords": "negativ, minus, Gegenteil"
   },
   "round-down": {
     "label": "abrunden",
     "slots": {
       "value": "Zahl"
     },
-    "help": "Gibt die ganze Zahl zurück, die gleich oder kleiner als diese Zahl ist: Aus 2.5 wird 2."
+    "help": "Gibt die ganze Zahl zurück, die gleich oder kleiner als diese Zahl ist: Aus 2.5 wird 2.",
+    "searchWords": "ganz, ganze Zahl, floor"
   },
   "round": {
     "label": "runden",
     "slots": { "value": "Zahl" },
-    "help": "Gibt die nächste ganze Zahl zurück: Aus 2.5 wird 3 und aus 2.4 wird 2."
+    "help": "Gibt die nächste ganze Zahl zurück: Aus 2.5 wird 3 und aus 2.4 wird 2.",
+    "searchWords": "nächste, ganz, ganze Zahl"
   },
   "round-up": {
     "label": "aufrunden",
     "slots": { "value": "Zahl" },
-    "help": "Gibt die ganze Zahl zurück, die gleich oder größer als diese Zahl ist: Aus 2.5 wird 3."
+    "help": "Gibt die ganze Zahl zurück, die gleich oder größer als diese Zahl ist: Aus 2.5 wird 3.",
+    "searchWords": "ganz, ganze Zahl, ceiling"
   },
   "random": {
     "label": "zufällig",
@@ -290,7 +326,8 @@
       "from": "von",
       "to": "bis"
     },
-    "help": "Gibt eine ganze Zahl zurück, die zufällig gewählt wird, von der ersten Zahl bis zur zweiten."
+    "help": "Gibt eine ganze Zahl zurück, die zufällig gewählt wird, von der ersten Zahl bis zur zweiten.",
+    "searchWords": "Würfel, Zufall, Überraschung"
   },
   "one-of": {
     "label": "eins von",
@@ -298,7 +335,8 @@
       "left": "dies",
       "right": "das"
     },
-    "help": "Gibt einen der zwei Werte zurück, zufällig gewählt."
+    "help": "Gibt einen der zwei Werte zurück, zufällig gewählt.",
+    "searchWords": "zufällig, wählen, aussuchen, Münze"
   },
   "distance": {
     "label": "Abstand",
@@ -308,7 +346,8 @@
       "x2": "x2",
       "y2": "y2"
     },
-    "help": "Gibt zurück, wie weit zwei Punkte voneinander entfernt sind."
+    "help": "Gibt zurück, wie weit zwei Punkte voneinander entfernt sind.",
+    "searchWords": "Länge, weit, Entfernung"
   },
   "keep-between": {
     "label": "halte zwischen",
@@ -317,7 +356,8 @@
       "low": "unten",
       "high": "oben"
     },
-    "help": "Gibt die Zahl zurück, aber nie unter unten oder über oben: 15 zwischen 0 und 10 gehalten ist 10. Unten und oben dürfen auch andersherum sein."
+    "help": "Gibt die Zahl zurück, aber nie unter unten oder über oben: 15 zwischen 0 und 10 gehalten ist 10. Unten und oben dürfen auch andersherum sein.",
+    "searchWords": "Grenze, Bereich, begrenzen"
   },
   "blend": {
     "label": "mische",
@@ -337,7 +377,8 @@
       "to-low": "nach unten",
       "to-high": "nach oben"
     },
-    "help": "Bringt eine Zahl von einem Bereich in einen anderen: 5 liegt in der Mitte von 0 bis 10, also wird es 50, die Mitte von 0 bis 100."
+    "help": "Bringt eine Zahl von einem Bereich in einen anderen: 5 liegt in der Mitte von 0 bis 10, also wird es 50, die Mitte von 0 bis 100.",
+    "searchWords": "abbilden, Bereich, skalieren"
   },
   "gcd": {
     "label": "ggT",
@@ -345,7 +386,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Gibt die größte ganze Zahl zurück, durch die sich beide Zahlen teilen lassen: Der ggT von 12 und 18 ist 6."
+    "help": "Gibt die größte ganze Zahl zurück, durch die sich beide Zahlen teilen lassen: Der ggT von 12 und 18 ist 6.",
+    "searchWords": "größter gemeinsamer Teiler"
   },
   "lcm": {
     "label": "kgV",
@@ -353,7 +395,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Gibt die kleinste ganze Zahl zurück, die sich durch beide Zahlen teilen lässt: Das kgV von 4 und 6 ist 12."
+    "help": "Gibt die kleinste ganze Zahl zurück, die sich durch beide Zahlen teilen lässt: Das kgV von 4 und 6 ist 12.",
+    "searchWords": "kleinstes gemeinsames Vielfaches"
   },
   "sin": {
     "label": "sin",
@@ -409,7 +452,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Ja, wenn beide ja sind."
+    "help": "Ja, wenn beide ja sind.",
+    "searchWords": "beide, alle"
   },
   "or": {
     "label": "oder",
@@ -417,14 +461,16 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Ja, wenn eins oder beide ja sind."
+    "help": "Ja, wenn eins oder beide ja sind.",
+    "searchWords": "eines von beiden, irgendeins"
   },
   "not": {
     "label": "nicht",
     "slots": {
       "value": "Wert"
     },
-    "help": "Macht aus ja nein und aus nein ja."
+    "help": "Macht aus ja nein und aus nein ja.",
+    "searchWords": "Gegenteil, kein"
   },
   "xor": {
     "label": "entweder oder",
@@ -440,7 +486,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Ja, wenn die zwei Werte gleich sind."
+    "help": "Ja, wenn die zwei Werte gleich sind.",
+    "searchWords": "gleich, dasselbe, ist"
   },
   "not-equal": {
     "label": "≠",
@@ -448,7 +495,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Ja, wenn die zwei Werte verschieden sind."
+    "help": "Ja, wenn die zwei Werte verschieden sind.",
+    "searchWords": "ungleich, anders, nicht gleich"
   },
   "less": {
     "label": "<",
@@ -456,7 +504,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Ja, wenn die linke Zahl kleiner als die rechte ist."
+    "help": "Ja, wenn die linke Zahl kleiner als die rechte ist.",
+    "searchWords": "kleiner als, weniger, unter"
   },
   "more": {
     "label": ">",
@@ -464,7 +513,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Ja, wenn die linke Zahl größer als die rechte ist."
+    "help": "Ja, wenn die linke Zahl größer als die rechte ist.",
+    "searchWords": "größer als, mehr als, über"
   },
   "at-most": {
     "label": "≤",
@@ -472,7 +522,8 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Ja, wenn die linke Zahl kleiner als die rechte oder gleich groß ist."
+    "help": "Ja, wenn die linke Zahl kleiner als die rechte oder gleich groß ist.",
+    "searchWords": "kleiner oder gleich, höchstens"
   },
   "at-least": {
     "label": "≥",
@@ -480,60 +531,69 @@
       "left": "links",
       "right": "rechts"
     },
-    "help": "Ja, wenn die linke Zahl größer als die rechte oder gleich groß ist."
+    "help": "Ja, wenn die linke Zahl größer als die rechte oder gleich groß ist.",
+    "searchWords": "größer oder gleich, mindestens"
   },
   "yes-no": {
     "label": "ja/nein",
     "slots": {
       "value": "Wert"
     },
-    "help": "Ein festes Ja oder Nein."
+    "help": "Ein festes Ja oder Nein.",
+    "searchWords": "wahr, falsch, boolesch"
   },
   "number": {
     "label": "Zahl",
     "slots": {
       "value": "Zahl"
     },
-    "help": "Die Zahl selbst. Zieh eine Zahl aus einem Feld heraus, um eine zu bekommen."
+    "help": "Die Zahl selbst. Zieh eine Zahl aus einem Feld heraus, um eine zu bekommen.",
+    "searchWords": "Wert, Ziffer"
   },
   "fraction": {
     "label": "Bruch",
     "slots": {
       "value": "Bruch"
     },
-    "help": "Ein genauer Bruch, wie 1/4."
+    "help": "Ein genauer Bruch, wie 1/4.",
+    "searchWords": "halb, Viertel, Teil"
   },
   "text": {
     "label": "Text",
     "slots": {
       "value": "Text"
     },
-    "help": "Die Wörter selbst."
+    "help": "Die Wörter selbst.",
+    "searchWords": "Wort, Zeichenkette, Buchstaben"
   },
   "wait": {
     "label": "warte",
     "slots": {
       "seconds": "Sekunden"
     },
-    "help": "Wartet so viele Sekunden und macht dann weiter."
+    "help": "Wartet so viele Sekunden und macht dann weiter.",
+    "searchWords": "Pause, schlafen, Verzögerung"
   },
   "print": {
     "label": "gib aus",
     "slots": {
       "value": "Wert"
     },
-    "help": "Zeigt einen Wert in der Statusleiste."
+    "help": "Zeigt einen Wert in der Statusleiste.",
+    "searchWords": "sagen, zeigen, schreiben, Ausgabe"
   },
   "comment": {
     "label": "Kommentar",
     "slots": {
       "text": "Text"
     },
-    "help": "Eine Notiz für Leute, die dein Programm lesen. Sie macht nichts, wenn es läuft."
+    "help": "Eine Notiz für Leute, die dein Programm lesen. Sie macht nichts, wenn es läuft.",
+    "searchWords": "Notiz, Anmerkung, erklären"
   },
   "breakpoint": {
     "label": "Haltepunkt",
-    "help": "Hält das ganze Programm hier an, damit du dich umsehen kannst. Drück Weiter oder Schritt, um weiterzumachen."
+    "help": "Hält das ganze Programm hier an, damit du dich umsehen kannst. Drück Weiter oder Schritt, um weiterzumachen.",
+    "searchWords": "Pause, Fehlersuche, stoppen"
   },
   "as-fraction": {
     "label": "als Bruch",

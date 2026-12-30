@@ -30,5 +30,7 @@
   "storageFailed": "Die Speicherpunkte konnten in diesem Browser nicht geschrieben werden. Sein Speicher ist vielleicht voll.",
   "toolLine": "Behalte Versionen deines Projekts und hol sie zurück",
   "beforeOpening": "Vor dem Öffnen von {title}",
-  "beforeOpeningUntitled": "Vor dem Öffnen eines anderen Projekts"
+  "beforeOpeningUntitled": "Vor dem Öffnen eines anderen Projekts",
+  "beforeRestoring": "Vor dem Wiederherstellen von {name}",
+  "beforeGoingBack": "Vor dem Zurückgehen"
 }

@@ -6,7 +6,8 @@
   },
   "sampler": {
     "label": "örnekleyici",
-    "help": "İçindeki örnek enstrümanı hazırlayan Örnekleyici aracını açmak için tıkla."
+    "help": "İçindeki örnek enstrümanı hazırlayan Örnekleyici aracını açmak için tıkla.",
+    "searchWords": "kaydet, ses, mikrofon"
   },
   "sample-instrument": {
     "label": "örnek",
@@ -17,7 +18,8 @@
       "octave": "oktav",
       "cents": "sent"
     },
-    "help": "Bu perdede kaydedilmiş bir ses dosyasından, enstrümanı ayarla için bu adla bir enstrüman yapar."
+    "help": "Bu perdede kaydedilmiş bir ses dosyasından, enstrümanı ayarla için bu adla bir enstrüman yapar.",
+    "searchWords": "ses, kayıt, enstrüman"
   },
   "tool": {
     "title": "Örnekleyici",

@@ -6,7 +6,8 @@
   },
   "lego-scanner": {
     "label": "LEGO-Scanner",
-    "help": "Klick, um den LEGO-Scanner zu öffnen. Mach oder wähle ein Foto von bunten Steinen auf einem einfarbigen Hintergrund: Jeder Stein wird eine Note."
+    "help": "Klick, um den LEGO-Scanner zu öffnen. Mach oder wähle ein Foto von bunten Steinen auf einem einfarbigen Hintergrund: Jeder Stein wird eine Note.",
+    "searchWords": "Steine, Kamera, Foto"
   },
   "choosePicture": "Ein Bild wählen",
   "columns": "Spalten",

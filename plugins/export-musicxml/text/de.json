@@ -7,6 +7,7 @@
     "slots": {
       "file": "Datei"
     },
-    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als MusicXML-Datei."
+    "help": "Speichert die Musik, die dieser Lauf bisher gespielt hat, als MusicXML-Datei.",
+    "searchWords": "exportieren, Notenblatt, herunterladen"
   }
 }

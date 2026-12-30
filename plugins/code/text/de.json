@@ -10,6 +10,9 @@
   "editLabel": "Code, aus dem Blöcke werden",
   "makeBlocks": "Blöcke machen",
   "cancel": "Abbrechen",
+  "cancelQuestion": "Bearbeiten beenden, ohne Blöcke zu machen? Der Code, den du getippt hast, geht verloren.",
+  "cancelYes": "Bearbeiten beenden",
+  "cancelNo": "Weiter bearbeiten",
   "madeBlocks": "Die Blöcke passen jetzt zum Code.",
   "steps": {
     "makeBlocks": "Blöcke aus Code machen",
@@ -22,10 +25,12 @@
     "endOfCode": "Zeile {line}: Der Code hört zu früh auf. Prüfe, ob jede ( und { geschlossen ist.",
     "unknownMethod": "Zeile {line}: „mouse.{text}“ ist kein Block, den die Code-Ansicht kennt.",
     "wrongParts": "Zeile {line}: Dieser Block hat die falschen Teile. Schreib ihn so: {text}",
+    "noMouth": "Zeile {line}: In diesem Block ist kein Platz für andere Blöcke. Schreib ihn so: {text}",
     "notCommand": "Zeile {line}: Dieser Block gibt einen Wert, deshalb gehört er in einen anderen Block, zum Beispiel {text}.",
     "notValue": "Zeile {line}: „mouse.{text}“ ist ein eigener Block, deshalb kann er nicht in ( ) stehen.",
     "startAlone": "Zeile {line}: {text} muss der einzige Block in seiner async function sein.",
     "nothingAfter": "Zeile {line}: Nach {text} darf nichts mehr kommen.",
+    "loopHead": "Zeile {line}: Eine Wiederhole-Schleife zählt ab 0 in Einerschritten hoch. Schreib sie so: {text}",
     "loopName": "Zeile {line}: Eine Wiederhole-Schleife muss an allen drei Stellen den Namen {text} benutzen.",
     "tooDeep": "Zeile {line}: Der Code ist zu tief verschachtelt, um ihn zu lesen.",
     "notFit": "Zeile {line}: Der Wert für „{text}“ passt nicht zu diesem Block."

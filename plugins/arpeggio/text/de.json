@@ -9,7 +9,8 @@
     "slots": {
       "columns": "Schritte"
     },
-    "help": "Klick, um das Werkzeug Arpeggio zu öffnen, ein Gitter mit so vielen Schritten. Jede Note darin wird einmal pro Schritt gespielt, um die Halbtöne des Schritts nach oben verschoben."
+    "help": "Klick, um das Werkzeug Arpeggio zu öffnen, ein Gitter mit so vielen Schritten. Jede Note darin wird einmal pro Schritt gespielt, um die Halbtöne des Schritts nach oben verschoben.",
+    "searchWords": "gebrochener Akkord, zerlegter Akkord, Muster"
   },
   "play": "Spielen",
   "stop": "Anhalten",

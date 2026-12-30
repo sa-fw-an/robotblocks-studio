@@ -10,6 +10,9 @@
   "editLabel": "블록으로 만들 코드",
   "makeBlocks": "블록 만들기",
   "cancel": "취소",
+  "cancelQuestion": "블록을 만들지 않고 그만 고칠까요? 입력한 코드는 사라져요.",
+  "cancelYes": "그만 고치기",
+  "cancelNo": "계속 고치기",
   "madeBlocks": "이제 블록이 코드와 같아요.",
   "steps": {
     "makeBlocks": "코드로 블록 만들기",
@@ -22,10 +25,12 @@
     "endOfCode": "{line}번째 줄: 코드가 너무 일찍 끝나요. 모든 ( 와 { 가 닫혔는지 확인하세요.",
     "unknownMethod": "{line}번째 줄: “mouse.{text}”은(는) 코드 보기가 아는 블록이 아니에요.",
     "wrongParts": "{line}번째 줄: 이 블록의 부분이 잘못됐어요. 이렇게 써 보세요: {text}",
+    "noMouth": "{line}번째 줄: 이 블록 안에는 다른 블록을 넣을 자리가 없어요. 이렇게 써 보세요: {text}",
     "notCommand": "{line}번째 줄: 이 블록은 값을 주는 블록이라 {text}처럼 다른 블록 안에 들어가요.",
     "notValue": "{line}번째 줄: “mouse.{text}”은(는) 혼자 쓰는 블록이라 ( ) 안에 넣을 수 없어요.",
     "startAlone": "{line}번째 줄: {text}은(는) 자기 async 함수 안에 혼자 있어야 해요.",
     "nothingAfter": "{line}번째 줄: {text} 다음에는 아무것도 올 수 없어요.",
+    "loopHead": "{line}번째 줄: repeat 반복은 0부터 하나씩 세어 올라가요. 이렇게 써 보세요: {text}",
     "loopName": "{line}번째 줄: repeat 반복은 세 곳 모두에서 {text}라는 이름을 써야 해요.",
     "tooDeep": "{line}번째 줄: 코드가 너무 깊이 겹쳐 있어서 읽을 수 없어요.",
     "notFit": "{line}번째 줄: “{text}”의 값이 이 블록에 맞지 않아요."

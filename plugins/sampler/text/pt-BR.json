@@ -6,7 +6,8 @@
   },
   "sampler": {
     "label": "amostrador",
-    "help": "Clique para abrir a ferramenta Amostrador, que prepara o instrumento de amostra de dentro."
+    "help": "Clique para abrir a ferramenta Amostrador, que prepara o instrumento de amostra de dentro.",
+    "searchWords": "gravar, som, microfone"
   },
   "sample-instrument": {
     "label": "amostra",
@@ -17,7 +18,8 @@
       "octave": "oitava",
       "cents": "cents"
     },
-    "help": "Cria um instrumento com este nome a partir de um arquivo de som gravado nesta altura, para usar em definir instrumento."
+    "help": "Cria um instrumento com este nome a partir de um arquivo de som gravado nesta altura, para usar em definir instrumento.",
+    "searchWords": "som, gravação, instrumento"
   },
   "tool": {
     "title": "Amostrador",

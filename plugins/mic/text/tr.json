@@ -7,10 +7,12 @@
   },
   "loudness": {
     "label": "ses yüksekliği",
-    "help": "Mikrofonun odayı şu an ne kadar yüksek duyduğu, 0'dan 100'e kadar. Çal'a bastığında tarayıcı bir kez mikrofon izni ister."
+    "help": "Mikrofonun odayı şu an ne kadar yüksek duyduğu, 0'dan 100'e kadar. Çal'a bastığında tarayıcı bir kez mikrofon izni ister.",
+    "searchWords": "mikrofon, ses seviyesi, gürültü"
   },
   "pitch-heard": {
     "label": "duyulan perde",
-    "help": "Mikrofonun şu an duyduğu perde, hertz (Hz) olarak. Hiçbir şey duymadığında 0."
+    "help": "Mikrofonun şu an duyduğu perde, hertz (Hz) olarak. Hiçbir şey duymadığında 0.",
+    "searchWords": "mikrofon, şarkı söyle, akort aleti"
   }
 }

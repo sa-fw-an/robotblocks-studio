@@ -1,1 +1,296 @@
-{}
+{
+  "title": "ガイド",
+  "description": "プロジェクトの作り方の短いページです。「説明」の中にあり、ためせるブロックがついています。",
+  "firstProject": {
+    "title": "はじめてのプロジェクト",
+    "about": "四角をかいて、音をつけます。",
+    "square": {
+      "title": "四角をかく",
+      "text": "下のブロックをワークスペースにドラッグするか、タップします。\n{window.play} を押します。カメがステージに四角をかきます。\nもう一度 {window.play} を押すと、もう一度見られます。"
+    },
+    "change": {
+      "title": "数を変える",
+      "text": "{turtle.forward.label} の数を押して、別の数をえらびます。それから {window.play} を押します。四角が大きくなったり小さくなったりします。"
+    },
+    "sound": {
+      "title": "音をつける",
+      "text": "この {music.note.label} を、{logic.repeat.label} の中の {turtle.right.label} の下に入れます。これで、四角の辺ごとに音が鳴ります。"
+    },
+    "undo": {
+      "title": "まちがえたときは？",
+      "text": "{window.undo} を押すと、最後の変更を取り消します。{window.redo} でまた元にもどります。だから、いろいろためしてみましょう！"
+    }
+  },
+  "blocks": {
+    "title": "ブロック",
+    "about": "見つける、つなぐ、取りのぞく。",
+    "find": {
+      "title": "ブロックを見つける",
+      "text": "ウィンドウの横のパレットを押すと、その中のブロックが見えます。{editor.search} に、ブロックのことばを 1 つか、いくつか入力することもできます。\nブロックをタップすると追加できます。置きたいところにドラッグしてもかまいません。"
+    },
+    "snap": {
+      "title": "ブロックをつなぐ",
+      "text": "ブロックを別のブロックの近くにドラッグして、はなします。すると、くっつきます。\nブロックをドラッグすると、下のブロックもいっしょに動きます。1 つだけ動かすには、ブロックのメニューを開いて {editor.takeOutJustThis} をえらびます。メニューは、ブロックを右クリックするか、長押しすると開きます。"
+    },
+    "mouth": {
+      "title": "口のあるブロック",
+      "text": "口のあるブロックもあります。その中に入れたものは、そのブロックのものになります。{logic.repeat.label} は、口の中のブロックを何度も実行します。"
+    },
+    "value": {
+      "title": "値を出すブロック",
+      "text": "数やことばの代わりに、スロットに入るブロックもあります。ここでは {logic.random.label} が、カメの進むきょりを決めます。"
+    },
+    "start": {
+      "title": "プログラムが始まるところ",
+      "text": "{window.play} は、いちばん上に {logic.start.label} ブロックがあるスタックをすべて実行します。\n{logic.start.label} ブロックが 2 つあると、両方のスタックが同時に動きます。カメもそれぞれにいます。"
+    },
+    "playFrom": {
+      "title": "一部だけを聞く",
+      "text": "ブロックのメニューを開いて {editor.playFromHere} をえらびます。プログラムはそのブロックから始まり、その前のものはもう終わったことになります。\n{editor.loopThisPart} は、{window.stop} を押すまで、そのブロックと中のものを何度も鳴らします。その間に何かを変えると、次の回から聞こえます。"
+    },
+    "delete": {
+      "title": "ブロックを取りのぞく",
+      "text": "ブロックのメニューを開いて {editor.delete} をえらぶか、Delete キーを押します。ブロックは {editor.trash} に入るので、また取り出せます。"
+    },
+    "help": {
+      "title": "このブロックは何をするの？",
+      "text": "ブロックのメニューを開いて {editor.help} をえらびます。すべてのブロックの説明を読むには、{window.help.open} を押してから {window.help.blockHelp} を押します。"
+    }
+  },
+  "music": {
+    "title": "音楽",
+    "about": "音符、メロディー、和音、速さ、楽器。",
+    "note": {
+      "title": "1 つの音符",
+      "text": "{music.note.label} は、音がどれだけ続くかを決めます。中の {music.pitch.label} は、音がどれだけ高いかを決めます。\n音の高さのあとの数はオクターヴです。数が大きいほど高い音になります。"
+    },
+    "tune": {
+      "title": "メロディー",
+      "text": "音符を上から下へならべます。上から順に鳴ります。"
+    },
+    "length": {
+      "title": "長い音、短い音、休み",
+      "text": "1/4 の音符は 4 分音符です。1/2 はその 2 倍、1/8 はその半分の長さです。\n中に {music.rest.label} を入れると、音符はその長さの間ずっと鳴りません。"
+    },
+    "chord": {
+      "title": "和音",
+      "text": "同じ音符の中の音はいっしょに鳴ります。3 つ以上で和音になります。"
+    },
+    "speed": {
+      "title": "速く、おそく",
+      "text": "{music.set-tempo.label} は、1 分間に何拍鳴らすかを決めます。数が大きいほど速くなります。音符の上に置きます。"
+    },
+    "instrument": {
+      "title": "楽器をえらぶ",
+      "text": "{music.set-instrument.label} の中の音符は、その楽器で鳴ります。楽器の名前を押すと、別の楽器をえらべます。"
+    }
+  },
+  "drums": {
+    "title": "ドラム",
+    "about": "ドラムを鳴らし、リズムを作り、メロディーに重ねます。",
+    "one": {
+      "title": "1 つのドラム",
+      "text": "{music.note.label} の中に {drums.play-drum.label} を入れます。音符は、次の音までどれだけ待つかを決めます。ドラムの名前を押すと、別のドラムをえらべます。"
+    },
+    "pattern": {
+      "title": "リズム",
+      "text": "{logic.forever.label} は、{window.stop} を押すまで、口の中のドラムを何度も鳴らします。"
+    },
+    "together": {
+      "title": "ドラムとメロディー",
+      "text": "ドラムにも {logic.start.label} を 1 つ用意します。すると、メロディーとドラムが同時に鳴ります。"
+    }
+  },
+  "drawing": {
+    "title": "お絵かき",
+    "about": "カメを動かし、色と線をえらびます。",
+    "move": {
+      "title": "進む、回る",
+      "text": "{turtle.forward.label} は、カメを動かして線をかきます。{turtle.right.label} は、カメの向きを変えます。90 度で直角に曲がります。"
+    },
+    "pen": {
+      "title": "色と太さ",
+      "text": "{turtle.set-color.label} と {turtle.set-pen-size.label} は、その後にかく線を変えます。もうかいた線は変わりません。"
+    },
+    "lift": {
+      "title": "線をかかずに動く",
+      "text": "{turtle.pen-up.label} の後は、カメは動いても線をかきません。{turtle.pen-down.label} で、またかき始めます。"
+    },
+    "place": {
+      "title": "決めた場所へ行く",
+      "text": "{turtle.set-xy.label} は、カメをステージの決めた場所へ動かします。まん中は x 0、y 0 です。x が大きいほど右へ、y が大きいほど上へ行きます。"
+    },
+    "fill": {
+      "title": "形をぬりつぶす",
+      "text": "{turtle.fill.label} は、口の中でかいた形の内側をぬります。"
+    },
+    "dance": {
+      "title": "音楽に合わせておどる",
+      "text": "{dance.when-note-plays.label} は、ほかのスタックで音符が鳴るたびに、中のブロックを実行します。{dance.when-drum-plays.label} は、ドラムで同じことをします。これをメロディーの横に置いて、{window.play} を押してみましょう。"
+    },
+    "stage": {
+      "title": "ステージ",
+      "text": "ステージには専用のボタンがあります。{stage.buttons.view} を押すと、グリッドをえらべます。グリッドは、場所を見つけやすくする線です。{stage.buttons.clear} は絵を消しますが、ブロックは残ります。"
+    }
+  },
+  "actions": {
+    "title": "アクションと箱",
+    "about": "ブロックに名前をつけ、数を後のためにとっておきます。",
+    "make": {
+      "title": "アクションを作る",
+      "text": "{logic.action.label} は、中のブロックに名前をつけます。これは四角をかくので、square という名前です。使うまでは動きません。"
+    },
+    "use": {
+      "title": "アクションを使う",
+      "text": "{logic.do.label} は、同じ名前のアクションを実行します。何度でも使えます。アクションを変えると、使っているところがすべて変わります。先に上のアクションを追加してください。"
+    },
+    "box": {
+      "title": "数を箱に入れておく",
+      "text": "箱は、数に名前をつけてしまっておくものです。{logic.set.label} で数を入れ、{logic.get.label} で取り出し、{logic.change-by.label} で足します。\nここでは、辺が前より少しずつ長くなるので、カメはうずまきをかきます。"
+    }
+  },
+  "tools": {
+    "title": "ツール",
+    "about": "音楽を作ったり、何が起きているかを見たりするためのウィンドウです。",
+    "open": {
+      "title": "ツールを開く",
+      "text": "ウィンドウの横の {window.rail.tools} を押してから、ツールの名前を押します。スマートフォンでは、{window.phone.tools} は下のバーにあります。\nツールが見つかりませんか？{window.rail.add} を押し、{window.rail.moreTools} を押して、オンにします。"
+    },
+    "make": {
+      "title": "音楽を作る",
+      "text": "{phrase-maker.title} では、マス目に印をつけてメロディーを書きます。{music-keyboard.title} では、ピアノのけんばんを弾きます。{hum.title} では、自分でメロディーを歌います。{rhythm-maker.title} では、ドラムの線を分けてリズムにします。\n気に入ったら、ツールがそれをブロックにします。"
+    },
+    "arrange": {
+      "title": "曲の順番を決める",
+      "text": "{song-timeline.title} は、曲を左から右へ見せます。スタートブロックが鳴らすアクションはそれぞれ箱になり、はばは長さを表します。イントロ、Aメロ、サビなどです。\n箱を押してから、別の場所へドラッグしたり、鳴らす回数を増やしたり、コピーしたり、名前を変えたり、取りのぞいたりします。ブロックもそれに合わせて変わり、{song-timeline.undo} で元にもどせます。\n曲が 1 つの長いブロックの列になっていますか？箱を押して {song-timeline.actions.makePart} をえらびます。ブロックがアクションの中に移り、曲の音は変わりません。"
+    },
+    "perform": {
+      "title": "曲を演奏して歌う",
+      "text": "{play-along.title} では、曲の音符がピアノに向かって落ちてくるので、それを弾きます。{sing-along.title} は、曲の歌詞を見せて、歌うところを光らせます。\n{mixer.title} は、スタックごとの音量を決めます。スタックを鳴らないようにしたり、それだけを聞いたりもできます。{groove.title} は、曲全体をスウィングさせたり、人が演奏しているように鳴らしたりします。"
+    },
+    "see": {
+      "title": "何が起きているかを見る",
+      "text": "{live-score.title} は、音符を楽譜で見せます。{status.title} は、プログラムの実行中に変わる数を見せます。{statistics.title} は、ブロックと音符の数を数えます。"
+    },
+    "lessons": {
+      "title": "一歩ずつ学ぶ",
+      "text": "{lessons.title} は、バッジを集められる短い課題です。"
+    }
+  },
+  "saving": {
+    "title": "保存と共有",
+    "about": "プロジェクトを残して、ほかの人に見せます。",
+    "itself": {
+      "title": "自動で保存される",
+      "text": "プロジェクトは、作業している間、このブラウザーに保存されます。{window.start.home} の {window.start.myProjects} でまた見つかります。\nだれかがこのブラウザーのデータを消すと、プロジェクトもなくなります。大切なものはファイルに残しておきましょう。"
+    },
+    "open": {
+      "title": "別のプロジェクトを開く",
+      "text": "プロジェクトの名前を押してから {window.projectMenu.open} を押します。開きたいプロジェクトの横の {storage.open} を押します。今まで開いていたものは一覧に残ります。\nほかのプロジェクトのブロックを今のものに足すには、その横の 3 つの点を押して {storage.mergeIn} をえらびます。"
+    },
+    "replace": {
+      "title": "置きかえる？合わせる？",
+      "text": "プロジェクトにブロックがあるときは、ファイルや見本を開く前に、どちらにするか聞かれます。{storage.openChoice.replace} は、今のプロジェクトと入れかえます。{storage.openChoice.merge} は、そのブロックを今のプロジェクトに足します。\n{storage.openChoice.replace} をえらぶと、前のプロジェクトは先にセーブポイントとして残ります。セーブポイントがないときは、{window.projectMenu.open} の一覧の最後にある {storage.recentlyDeleted.title} に入ります。消したプロジェクトと同じように、30 日間そこに残ります。"
+    },
+    "file": {
+      "title": "ファイルに残す",
+      "text": "ウィンドウの上にあるプロジェクトの名前を押します。\n{window.projectMenu.save} をえらびます。ブラウザーがファイルを保存します。\n別のコンピューターでは、プロジェクトの名前を押して {window.projectMenu.open} をえらびます。\n{storage.openFile} を押して、ファイルをえらびます。"
+    },
+    "back": {
+      "title": "前のものにもどる",
+      "text": "同じメニューの {save-points.open} は、名前をつけたコピーを残すので、いつでもそこにもどれます。見つからないときは、{window.openSettings} の {window.settings.sections.plugins} で {save-points.title} をオンにします。"
+    },
+    "share": {
+      "title": "共有する",
+      "text": "プロジェクトの名前を押してから {window.projectMenu.export} を押します。そこで、絵、音、楽譜を作れます。プロジェクトがマイク、マウス、キーを使うときは、{export-wav.live.label} をえらびます。プロジェクトを実行して、その音を録音します。\n{export-html.label} は、どのブラウザーでもプロジェクトを実行できるページを 1 つ作ります。一覧の中身は、オンになっているプラグインで変わります。"
+    },
+    "offline": {
+      "title": "インターネットがないときは？",
+      "text": "インターネットにつながった状態で一度アプリを開くと、その後はつながっていなくても開けます。サーバーを使うことだけは、つながるまで待ちます。"
+    }
+  },
+  "phone": {
+    "title": "スマートフォンで",
+    "about": "指 1 本で使う方法です。",
+    "views": {
+      "title": "下のバー",
+      "text": "スマートフォンでは、一度に 1 つの部分だけが見えます。{window.phone.blocks}、{window.phone.stage}、{window.phone.tools} をタップすると切りかわります。{window.phone.palettes} を押すと、追加できるブロックが開きます。"
+    },
+    "add": {
+      "title": "ブロックを追加して動かす",
+      "text": "パレットのブロックをタップすると追加できます。ドラッグして取り出すには、先に少し長押しします。\nワークスペースでは、指でブロックをドラッグします。長押しするとメニューが開きます。"
+    },
+    "look": {
+      "title": "見まわす",
+      "text": "何もないところをドラッグすると、見えるところが動きます。2 本の指で、ブロックを大きくしたり小さくしたりできます。"
+    },
+    "bigger": {
+      "title": "ブロックと文字を大きく",
+      "text": "{window.openSettings} を開き、{window.settings.sections.look} を開きます。{window.settings.blockSize.label} か {window.settings.textSize.label} を変えます。"
+    }
+  },
+  "keyboard": {
+    "title": "キーボードと画面読み上げ",
+    "about": "マウスを使わずに、すべてができます。",
+    "around": {
+      "title": "ウィンドウの中を移動する",
+      "text": "{window.shortcuts.rows.spaces.keys} で、ウィンドウの次の部分や前の部分へ移ります。Tab キーは、部分の中を移動します。\nブロックでは、上と下の矢印キーでブロックからブロックへ移ります。右の矢印キーでブロックの中に入り、左の矢印キーで外にもどります。"
+    },
+    "add": {
+      "title": "ブロックを追加する",
+      "text": "ブロックのところで {window.shortcuts.rows.search.keys} を押すと、検索ボックスへ移ります。\nブロックの名前を入力します。\nEnter を押すと、最初に見つかったブロックを追加します。"
+    },
+    "move": {
+      "title": "ブロックを動かす",
+      "text": "ブロックへ移り、Enter を押して持ち上げます。\n矢印キーで場所をえらびます。\nEnter で置きます。Escape を押すと元の場所にもどります。"
+    },
+    "change": {
+      "title": "値を変える",
+      "text": "矢印キーでスロットへ移り、Enter を押します。小さなウィンドウが開くので、値をえらぶか入力します。"
+    },
+    "play": {
+      "title": "実行と停止",
+      "text": "{window.shortcuts.rows.play.keys} で実行します。Escape は、開いているものを閉じるか、停止します。"
+    },
+    "reader": {
+      "title": "画面読み上げソフトを使う",
+      "text": "ブロックごとに、名前、値、スタックの中の場所を読み上げます。ブロックが動いたときや、ブロックに問題があるときなど、変わったことも知らせます。"
+    },
+    "all": {
+      "title": "すべてのキー",
+      "text": "{window.help.open} を押してから {window.help.shortcuts} を押すと、全部見られます。"
+    }
+  },
+  "problems": {
+    "title": "困ったときは",
+    "about": "うまくいかないときにためすこと。",
+    "nothing": {
+      "title": "何も起きない",
+      "text": "スタックのいちばん上を見てください。{window.play} が実行するのは、いちばん上に {logic.start.label} ブロックがあるスタックだけです。"
+    },
+    "quiet": {
+      "title": "音が出ない",
+      "text": "機器の音がオンになっているか確かめます。ウィンドウの下に「{sound.hints.tapToTurnOn}」と出ていたら、タップします。スマートフォンでは {window.phone.tools} の中にあります。\n次に、音符の中を見ます。中に {music.pitch.label} もドラムもない {music.note.label} は、音が出ません。"
+    },
+    "red": {
+      "title": "ブロックが赤くなった",
+      "text": "そのブロックは、うまく動けませんでした。理由は横のことばに出ています。よくあるのは、スロットが空のときです。スロットを押して値をえらび、もう一度 {window.play} を押します。"
+    },
+    "grey": {
+      "title": "ブロックが灰色になっている",
+      "text": "理由は、横のことばか、そのブロックの説明に出ています。プラグインがオフのときは、そこで {plugins.turnOn} を押します。このアプリにないブロックなら、消してください。"
+    },
+    "lost": {
+      "title": "ブロックがなくなった",
+      "text": "ワークスペースのすみに {editor.showBlocks} と出ていたら、ブロックはかくれています。それを押します。\n出ていないときは、そのすみの {editor.showAll} を押します。それでも見つからないときは、{editor.trash} の中を見るか、{window.undo} を押します。"
+    },
+    "missing": {
+      "title": "ブロックが見つからない",
+      "text": "最初は出ていないブロックもあります。{window.openSettings} を開き、{window.settings.sections.plugins} を開いて、{window.settings.whatYouMake.label} で別のものをえらびます。"
+    },
+    "slow": {
+      "title": "どこでまちがうかを見つける",
+      "text": "{window.step} は、ブロックを 1 つずつ実行します。{window.slow} は、プログラムをゆっくり実行します。どのブロックが光るか見てみましょう。\nプログラムの実行中に {window.pause} を押すと、その場で止まり、{window.resume} でそこから続けます。"
+    }
+  }
+}

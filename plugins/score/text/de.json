@@ -7,6 +7,7 @@
   "nothingPlayedYet": "In diesem Lauf hat noch keine Note gespielt, also gibt es nichts zu speichern.",
   "record-notation": {
     "label": "Notation aufnehmen",
-    "help": "Beginnt, die Noten aufzunehmen, die dieser Blockstapel ab hier spielt, für die Speicherblöcke. Sobald ein Stapel aufnimmt, schreiben die Speicherblöcke nur aufgenommene Noten."
+    "help": "Beginnt, die Noten aufzunehmen, die dieser Blockstapel ab hier spielt, für die Speicherblöcke. Sobald ein Stapel aufnimmt, schreiben die Speicherblöcke nur aufgenommene Noten.",
+    "searchWords": "Notenblatt, Partitur, Notensystem"
   }
 }

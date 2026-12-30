@@ -10,7 +10,8 @@
     "slots": {
       "name": "Name"
     },
-    "help": "Klicke, um das Werkzeug Klangfarbe zu öffnen. Die Blöcke darin machen ein Instrument mit diesem Namen, für Setze Instrument."
+    "help": "Klicke, um das Werkzeug Klangfarbe zu öffnen. Die Blöcke darin machen ein Instrument mit diesem Namen, für Setze Instrument.",
+    "searchWords": "Klangfarbe, Klang, Synthesizer, Instrument, Effekt"
   },
   "oscillator": {
     "label": "Oszillator",
@@ -24,7 +25,8 @@
       "square": "Rechteck",
       "triangle": "Dreieck",
       "sawtooth": "Sägezahn"
-    }
+    },
+    "searchWords": "Welle, Synthesizer, Klang"
   },
   "am-synth": {
     "label": "AM-Synthesizer",
@@ -57,7 +59,8 @@
       "sustain": "Haltepegel",
       "release": "Ausklang"
     },
-    "help": "In einem Timbre-Block: wie jede Note ansteigt, auf ihre Haltestärke fällt und ausklingt, von 0 bis 100."
+    "help": "In einem Timbre-Block: wie jede Note ansteigt, auf ihre Haltestärke fällt und ausklingt, von 0 bis 100.",
+    "searchWords": "Attack, Decay, Sustain, Release, Anschlag"
   },
   "filter": {
     "label": "Filter",
@@ -76,7 +79,8 @@
       "notch": "Kerbfilter",
       "allpass": "Allpass",
       "peaking": "Glockenfilter"
-    }
+    },
+    "searchWords": "Grenzfrequenz, dämpfen, Klang"
   },
   "partial": {
     "label": "Teilton",
@@ -128,6 +132,7 @@
     "remove": "Entfernen",
     "fromBlocks": "Das kommt von anderen Blöcken. Ändere es in den Blöcken.",
     "noTimbre": "Dieses Projekt hat noch keinen Timbre-Block.",
+    "noInstrument": "Noch kein Instrument.",
     "addTimbre": "Einen Timbre-Block hinzufügen",
     "made": "Ein Timbre-Block ist gemacht. Rückgängig nimmt ihn zurück."
   },

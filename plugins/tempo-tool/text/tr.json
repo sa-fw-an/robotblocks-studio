@@ -6,7 +6,8 @@
   },
   "tempo": {
     "label": "tempo",
-    "help": "Tempo aracını açmak için tıkla. İçindeki her tempo ayarla ya da ana tempo bloğu için bir metronom gösterir."
+    "help": "Tempo aracını açmak için tıkla. İçindeki her tempo ayarla ya da ana tempo bloğu için bir metronom gösterir.",
+    "searchWords": "hız, bpm, metronom"
   },
   "play": "Çal",
   "stop": "Durdur",

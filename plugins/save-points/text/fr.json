@@ -30,5 +30,7 @@
   "storageFailed": "Les points de sauvegarde n'ont pas pu être écrits dans ce navigateur. Son stockage est peut-être plein.",
   "toolLine": "Garde des versions de ton projet et retrouve-les",
   "beforeOpening": "Avant d’ouvrir {title}",
-  "beforeOpeningUntitled": "Avant d’ouvrir un autre projet"
+  "beforeOpeningUntitled": "Avant d’ouvrir un autre projet",
+  "beforeRestoring": "Avant de restaurer {name}",
+  "beforeGoingBack": "Avant de revenir en arrière"
 }

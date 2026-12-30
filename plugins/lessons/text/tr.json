@@ -17,7 +17,8 @@
     "done": "Bitti",
     "islandBadges": "Ada rozetleri",
     "badgeCount": "{total} rozetten {count} tanesi",
-    "continue": "Maceraya devam et"
+    "continue": "Maceraya devam et",
+    "start": "Maceraya başla"
   },
   "lesson": {
     "check": "Çalışmamı kontrol et",
@@ -34,9 +35,11 @@
     "loaded": "Dersin blokları çalışma alanında.",
     "turnOn": "Aç",
     "needsPlugins": "Bu ders için şu eklentilerin açık olması gerekiyor: {plugins}.",
+    "askReplace": "Bu dersi açarsan bu projenin yerine geçer. Projen önce kayıt noktası olarak ya da Son silinenler içinde saklanır. Devam edilsin mi?",
     "replace": "Dersi aç",
     "cancel": "Vazgeç",
-    "more": "Diğer işlemler"
+    "more": "Diğer işlemler",
+    "openFailed": "Ders açılamadı. Tarayıcında yer kalmamış olabilir."
   },
   "result": {
     "doneTitle": "Ders tamamlandı",
@@ -94,7 +97,11 @@
     "edit": "Düzenle",
     "added": "Kitabına eklendi.",
     "updated": "Kâşif Kitabın yeni hâlini hatırlıyor.",
-    "removed": "Kitabından çıkarıldı."
+    "removed": "Kitabından çıkarıldı.",
+    "deleteNoteTitle": "Bu not silinsin mi?",
+    "deleteNoteQuestion": "“{title}” ve içinde yazan her şey tamamen silinir.",
+    "deleteEntryTitle": "Bu kayıt silinsin mi?",
+    "deleteEntryQuestion": "Burada yazdıkların tamamen silinir."
   },
   "story": {
     "1": "Her macera bir takım ister! Lyra korkusuz bir kâşif. Choon da onun her yerde gizli melodileri duyabilen neşeli müzik robotu.",

@@ -17,7 +17,8 @@
     "done": "Terminée",
     "islandBadges": "Badges des îles",
     "badgeCount": "{count} badges sur {total}",
-    "continue": "Continuer la quête"
+    "continue": "Continuer la quête",
+    "start": "Commencer la quête"
   },
   "lesson": {
     "check": "Vérifier mon travail",
@@ -34,9 +35,11 @@
     "loaded": "Les blocs de la leçon sont dans ton espace de travail.",
     "turnOn": "Activer",
     "needsPlugins": "Cette leçon a besoin de ces plugins activés : {plugins}.",
+    "askReplace": "Ouvrir cette leçon la met à la place de ce projet. Ton projet est d'abord gardé, comme point de sauvegarde ou dans Supprimés récemment. Continuer ?",
     "replace": "Ouvrir la leçon",
     "cancel": "Annuler",
-    "more": "Plus d'actions"
+    "more": "Plus d'actions",
+    "openFailed": "La leçon n'a pas pu s'ouvrir. Ton navigateur manque peut-être de place."
   },
   "result": {
     "doneTitle": "Leçon terminée",
@@ -94,7 +97,11 @@
     "edit": "Modifier",
     "added": "Ajouté à ton livre.",
     "updated": "Ton Livre d'explorateur garde la nouvelle version.",
-    "removed": "Retiré de ton livre."
+    "removed": "Retiré de ton livre.",
+    "deleteNoteTitle": "Supprimer cette note ?",
+    "deleteNoteQuestion": "« {title} » et tout ce qui y est écrit disparaîtront pour toujours.",
+    "deleteEntryTitle": "Supprimer cette entrée ?",
+    "deleteEntryQuestion": "Ce que tu as écrit ici disparaîtra pour toujours."
   },
   "story": {
     "title": "Les Îles de la Mélodie perdue",

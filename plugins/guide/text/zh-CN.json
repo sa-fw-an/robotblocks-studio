@@ -1,1 +1,296 @@
-{}
+{
+  "title": "指南",
+  "description": "讲怎样制作项目的短页面，在“帮助”里，还有可以试用的积木。",
+  "firstProject": {
+    "title": "你的第一个项目",
+    "about": "画一个正方形，再加上声音。",
+    "square": {
+      "title": "画一个正方形",
+      "text": "把下面的积木拖到工作空间，或者点一下它们。\n按 {window.play}。乌龟会在舞台上画一个正方形。\n再按一次 {window.play}，就能再看一遍。"
+    },
+    "change": {
+      "title": "改一个数字",
+      "text": "点 {turtle.forward.label} 上的数字，选另一个。然后按 {window.play}。正方形变大或变小了。"
+    },
+    "sound": {
+      "title": "加上声音",
+      "text": "把这个 {music.note.label} 放进 {logic.repeat.label} 里面，{turtle.right.label} 的下面。现在正方形的每条边都有声音了。"
+    },
+    "undo": {
+      "title": "做错了？",
+      "text": "按 {window.undo}，会撤回上一个更改。{window.redo} 又能把它找回来。所以大胆试试吧！"
+    }
+  },
+  "blocks": {
+    "title": "积木",
+    "about": "找到积木、拼在一起、再拿走。",
+    "find": {
+      "title": "找积木",
+      "text": "按窗口旁边的积木面板，就能看到里面的积木。也可以在 {editor.search} 里输入积木上的一个或几个词。\n点一下积木就能添加，也可以把它拖到你想放的地方。"
+    },
+    "snap": {
+      "title": "把积木拼在一起",
+      "text": "把积木拖到另一个积木旁边，然后松手。它们会拼在一起。\n拖动积木时，它下面的积木也会跟着走。只想移动一个，就打开它的菜单，选 {editor.takeOutJustThis}。右键点积木，或者按住它，就能打开菜单。"
+    },
+    "mouth": {
+      "title": "有开口的积木",
+      "text": "有些积木有一个开口。放进去的东西就属于这个积木。{logic.repeat.label} 会一遍又一遍地运行开口里的积木。"
+    },
+    "value": {
+      "title": "给出值的积木",
+      "text": "有些积木可以放进空格，代替数字或文字。这里 {logic.random.label} 决定乌龟走多远。"
+    },
+    "start": {
+      "title": "程序从哪里开始",
+      "text": "{window.play} 会运行顶部有 {logic.start.label} 积木的每组积木。\n有两个 {logic.start.label} 积木时，两组积木会同时运行。每组都有自己的乌龟。"
+    },
+    "playFrom": {
+      "title": "只听一部分",
+      "text": "打开积木的菜单，选 {editor.playFromHere}。程序会从这个积木开始，它前面的部分都当作已经做完。\n{editor.loopThisPart} 会反复播放这个积木和它里面的内容，直到你按 {window.stop}。这时改动什么，下一遍就能听到。"
+    },
+    "delete": {
+      "title": "拿走积木",
+      "text": "打开积木的菜单，选 {editor.delete}，或者按 Delete 键。积木会留在 {editor.trash} 里，所以还能拿回来。"
+    },
+    "help": {
+      "title": "这个积木是做什么的？",
+      "text": "打开积木的菜单，选 {editor.help}。想了解每个积木，就按 {window.help.open}，再按 {window.help.blockHelp}。"
+    }
+  },
+  "music": {
+    "title": "音乐",
+    "about": "音符、旋律、和弦、速度和乐器。",
+    "note": {
+      "title": "一个音符",
+      "text": "{music.note.label} 决定声音持续多久。里面的 {music.pitch.label} 决定声音有多高。\n音高后面的数字是八度。数字越大，声音越高。"
+    },
+    "tune": {
+      "title": "一段旋律",
+      "text": "把音符一个接一个往下放。它们从上到下播放。"
+    },
+    "length": {
+      "title": "长、短和安静",
+      "text": "1/4 音符就是四分音符。1/2 的长度是它的两倍，1/8 是它的一半。\n里面放 {music.rest.label} 时，这个音符的整个时长里都没有声音。"
+    },
+    "chord": {
+      "title": "和弦",
+      "text": "同一个音符里的音高会一起响。三个或更多就组成和弦。"
+    },
+    "speed": {
+      "title": "快一点还是慢一点",
+      "text": "{music.set-tempo.label} 决定一分钟演奏多少拍。数字越大越快。把它放在音符的上面。"
+    },
+    "instrument": {
+      "title": "选择乐器",
+      "text": "{music.set-instrument.label} 里面的音符会用那种乐器演奏。点乐器的名字，可以选别的。"
+    }
+  },
+  "drums": {
+    "title": "鼓",
+    "about": "敲一下鼓，做一段节奏，再加到旋律里。",
+    "one": {
+      "title": "一声鼓",
+      "text": "在 {music.note.label} 里面放一个 {drums.play-drum.label}。音符决定隔多久才到下一个。点鼓的名字，可以选别的。"
+    },
+    "pattern": {
+      "title": "一段节奏",
+      "text": "{logic.forever.label} 会反复播放开口里的鼓，直到你按 {window.stop}。"
+    },
+    "together": {
+      "title": "鼓配旋律",
+      "text": "给鼓单独放一个 {logic.start.label}。这样旋律和鼓就会同时播放。"
+    }
+  },
+  "drawing": {
+    "title": "画画",
+    "about": "移动乌龟，选择它的颜色和线条。",
+    "move": {
+      "title": "移动和转弯",
+      "text": "{turtle.forward.label} 让乌龟移动并画出一条线。{turtle.right.label} 让它转弯。90 度就是一个直角。"
+    },
+    "pen": {
+      "title": "颜色和粗细",
+      "text": "{turtle.set-color.label} 和 {turtle.set-pen-size.label} 会改变之后画的线。已经画好的线不变。"
+    },
+    "lift": {
+      "title": "移动但不画线",
+      "text": "{turtle.pen-up.label} 之后，乌龟会移动但不画线。{turtle.pen-down.label} 让它重新画线。"
+    },
+    "place": {
+      "title": "去一个位置",
+      "text": "{turtle.set-xy.label} 把乌龟送到舞台上的一个位置。正中间是 x 0、y 0。x 越大越靠右，y 越大越靠上。"
+    },
+    "fill": {
+      "title": "给形状填色",
+      "text": "{turtle.fill.label} 会给开口里画出的形状涂满颜色。"
+    },
+    "dance": {
+      "title": "跟着音乐跳舞",
+      "text": "每当别的积木组里有音符响起，{dance.when-note-plays.label} 就运行它里面的积木。{dance.when-drum-plays.label} 对鼓声也是这样。把它放在一段旋律旁边，然后按 {window.play}。"
+    },
+    "stage": {
+      "title": "舞台",
+      "text": "舞台有自己的按钮。按 {stage.buttons.view} 可以选择网格，也就是帮你找位置的线。{stage.buttons.clear} 会清掉画，积木还在。"
+    }
+  },
+  "actions": {
+    "title": "动作和变量",
+    "about": "给一些积木起名字，把数字留着以后用。",
+    "make": {
+      "title": "做一个动作",
+      "text": "{logic.action.label} 给里面的积木起一个名字。这个叫 square（正方形），因为它画的是正方形。它会等到你使用时才运行。"
+    },
+    "use": {
+      "title": "使用动作",
+      "text": "{logic.do.label} 会运行同名的动作。想用多少次都行。改了动作，所有用到它的地方都会变。请先添加上面的动作。"
+    },
+    "box": {
+      "title": "把数字存进变量",
+      "text": "变量用一个名字存着一个数字。{logic.set.label} 把数字放进去，{logic.get.label} 把它取出来，{logic.change-by.label} 往上加。\n这里每条边都比上一条长一点，所以乌龟画出了螺旋线。"
+    }
+  },
+  "tools": {
+    "title": "工具",
+    "about": "帮你做音乐、看清发生了什么的窗口。",
+    "open": {
+      "title": "打开工具",
+      "text": "按窗口旁边的 {window.rail.tools}，再按工具的名字。在手机上，{window.phone.tools} 在底部的栏里。\n找不到某个工具？按 {window.rail.add}，再按 {window.rail.moreTools}，把它打开。"
+    },
+    "make": {
+      "title": "做音乐",
+      "text": "在 {phrase-maker.title} 里，标记网格里的格子来写旋律。在 {music-keyboard.title} 里，弹钢琴键。在 {hum.title} 里，自己哼出旋律。在 {rhythm-maker.title} 里，把鼓的一行分成节奏。\n听着满意了，工具就会把它变成积木。"
+    },
+    "arrange": {
+      "title": "给歌曲排顺序",
+      "text": "{song-timeline.title} 从左到右显示你的歌曲。“开始”积木播放的每个动作都是一个方块，方块越宽，时间越长：前奏、主歌、副歌。\n按一个方块，就可以把它拖到别的地方、让它多播放几次、复制、改名或移除。积木会跟着改变，{song-timeline.undo} 可以撤回更改。\n你的歌曲是一长串积木吗？按那个方块，选 {song-timeline.actions.makePart}。积木会移进一个动作里，歌曲听起来不变。"
+    },
+    "perform": {
+      "title": "演奏和演唱你的歌",
+      "text": "在 {play-along.title} 里，歌曲的音符会朝钢琴落下，由你来弹。{sing-along.title} 显示歌曲的歌词，唱到哪个字就亮起哪个字。\n{mixer.title} 设置每组积木的音量。你也可以在那里让一组积木静音，或者只听它。{groove.title} 让整首歌摇摆起来，或者听起来像真人在演奏。"
+    },
+    "see": {
+      "title": "看看发生了什么",
+      "text": "{live-score.title} 把音符显示成乐谱。{status.title} 显示程序运行时会变化的数字。{statistics.title} 数一数你的积木和音符。"
+    },
+    "lessons": {
+      "title": "一步一步学",
+      "text": "{lessons.title} 是一个个小任务，完成后可以收集徽章。"
+    }
+  },
+  "saving": {
+    "title": "保存和分享",
+    "about": "保存你的项目，给别人看看。",
+    "itself": {
+      "title": "它会自动保存",
+      "text": "你制作时，项目会保存在这个浏览器里。在 {window.start.home} 的 {window.start.myProjects} 里可以再找到它。\n如果有人清除了这个浏览器的数据，那些项目就没有了。所以，喜欢的项目要另存一个文件。"
+    },
+    "open": {
+      "title": "打开另一个项目",
+      "text": "按项目的名字，再按 {window.projectMenu.open}。在想要的项目旁边按 {storage.open}。原来打开的项目会留在列表里。\n想把某个项目的积木加到你的项目里，就按它旁边的三个点，选 {storage.mergeIn}。"
+    },
+    "replace": {
+      "title": "替换还是合并？",
+      "text": "如果你的项目里已有积木，打开文件或示例之前会先问你。{storage.openChoice.replace} 会用它换掉你的项目。{storage.openChoice.merge} 会把它的积木加到你的项目里。\n{storage.openChoice.replace} 会先把旧项目保留为一个存档点。没有存档点功能时，旧项目会放进 {storage.recentlyDeleted.title}，就在 {window.projectMenu.open} 里列表的最后。它和你删除的项目一样，会在那里保留 30 天。"
+    },
+    "file": {
+      "title": "保存一个文件",
+      "text": "按窗口顶部的项目名字。\n选 {window.projectMenu.save}。浏览器会保存一个文件。\n在另一台电脑上，按项目的名字，选 {window.projectMenu.open}。\n按 {storage.openFile}，然后选择那个文件。"
+    },
+    "back": {
+      "title": "回到以前的版本",
+      "text": "同一个菜单里的 {save-points.open} 会保留有名字的副本，你可以回到其中一个。如果没看到它，就到 {window.openSettings} 的 {window.settings.sections.plugins} 里打开 {save-points.title}。"
+    },
+    "share": {
+      "title": "分享作品",
+      "text": "按项目的名字，再按 {window.projectMenu.export}。在那里可以生成图片、声音或乐谱。如果你的项目用到麦克风、鼠标或按键，就选 {export-wav.live.label}。它会播放项目并录下声音。\n{export-html.label} 会生成一个网页，在任何浏览器里都能播放你的项目。列表里有什么，取决于打开了哪些插件。"
+    },
+    "offline": {
+      "title": "没有网络？",
+      "text": "只要在有网络时打开过一次应用，没有网络时也能打开。只有需要服务器的功能要等一等。"
+    }
+  },
+  "phone": {
+    "title": "在手机上",
+    "about": "学会用手指操作。",
+    "views": {
+      "title": "底部的栏",
+      "text": "手机一次只显示一个部分。点 {window.phone.blocks}、{window.phone.stage} 或 {window.phone.tools} 来切换。{window.phone.palettes} 会打开可以添加的积木。"
+    },
+    "add": {
+      "title": "添加和移动积木",
+      "text": "点一下面板里的积木就能添加。想把它拖出来，先按住一会儿。\n在工作空间里，用手指拖动积木。按住积木可以打开它的菜单。"
+    },
+    "look": {
+      "title": "看看四周",
+      "text": "拖动空白的地方来移动画面。用两根手指可以让积木看起来更大或更小。"
+    },
+    "bigger": {
+      "title": "更大的积木和文字",
+      "text": "打开 {window.openSettings}，再打开 {window.settings.sections.look}。更改 {window.settings.blockSize.label} 或 {window.settings.textSize.label}。"
+    }
+  },
+  "keyboard": {
+    "title": "键盘和屏幕阅读器",
+    "about": "不用鼠标也能做所有事。",
+    "around": {
+      "title": "在窗口里移动",
+      "text": "{window.shortcuts.rows.spaces.keys} 会到窗口的下一个或上一个部分。Tab 键在一个部分里面移动。\n在积木中，上下方向键从一个积木到另一个积木。右方向键进入积木里面，左方向键回到外面。"
+    },
+    "add": {
+      "title": "添加一个积木",
+      "text": "在积木中，按 {window.shortcuts.rows.search.keys} 到搜索框。\n输入积木的名字。\n按 Enter 添加找到的第一个积木。"
+    },
+    "move": {
+      "title": "移动一个积木",
+      "text": "到那个积木上，按 Enter 拿起它。\n按方向键选择位置。\n按 Enter 放下，或按 Escape 放回原处。"
+    },
+    "change": {
+      "title": "改一个值",
+      "text": "用方向键到一个空格，按 Enter。会打开一个小窗口，在那里选择或输入值。"
+    },
+    "play": {
+      "title": "播放和停止",
+      "text": "{window.shortcuts.rows.play.keys} 会播放。Escape 会关闭打开的东西，或者停止。"
+    },
+    "reader": {
+      "title": "使用屏幕阅读器",
+      "text": "每个积木会说出自己的名字、值和在积木组里的位置。应用也会说出有什么变化，比如某个积木移动了，或者某个积木出了问题。"
+    },
+    "all": {
+      "title": "所有按键",
+      "text": "按 {window.help.open}，再按 {window.help.shortcuts}，就能看到全部。"
+    }
+  },
+  "problems": {
+    "title": "解决问题",
+    "about": "出问题时可以试试这些。",
+    "nothing": {
+      "title": "什么都没发生",
+      "text": "看看积木组的顶部。{window.play} 只运行顶部有 {logic.start.label} 积木的积木组。"
+    },
+    "quiet": {
+      "title": "没有声音",
+      "text": "检查设备的声音是否打开。如果窗口底部有“{sound.hints.tapToTurnOn}”，就点一下它。在手机上，它在 {window.phone.tools} 里。\n然后看看音符里面。里面没有 {music.pitch.label} 也没有鼓的 {music.note.label} 不会发出声音。"
+    },
+    "red": {
+      "title": "积木变红了",
+      "text": "那个积木没能完成它的工作。旁边的文字会说明原因。常见的是有空格没填：点它，选一个值。然后再按 {window.play}。"
+    },
+    "grey": {
+      "title": "积木是灰色的",
+      "text": "旁边的文字或它的帮助会说明原因。如果是它的插件关着，就在那里按 {plugins.turnOn}。如果这个应用没有这个积木，就把它删掉。"
+    },
+    "lost": {
+      "title": "我的积木不见了",
+      "text": "如果工作空间的角落有 {editor.showBlocks}，说明积木被隐藏了。按一下它。\n如果没有，就按那个角落里的 {editor.showAll}。还是找不到的话，看看 {editor.trash}，或者按 {window.undo}。"
+    },
+    "missing": {
+      "title": "我找不到某个积木",
+      "text": "有些积木一开始不显示。打开 {window.openSettings}，再打开 {window.settings.sections.plugins}，在 {window.settings.whatYouMake.label} 下面选别的。"
+    },
+    "slow": {
+      "title": "找出哪里出错",
+      "text": "{window.step} 一次运行一个积木。{window.slow} 慢慢地运行程序。看看哪个积木亮起来。\n程序播放时，{window.pause} 让它停在原处，{window.resume} 从那里接着播放。"
+    }
+  }
+}

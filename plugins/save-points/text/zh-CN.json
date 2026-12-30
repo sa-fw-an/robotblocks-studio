@@ -30,5 +30,7 @@
   "storageFailed": "存档点没能写进这个浏览器。它的存储空间可能满了。",
   "toolLine": "保存并找回项目的不同版本",
   "beforeOpening": "打开 {title} 之前",
-  "beforeOpeningUntitled": "打开另一个项目之前"
+  "beforeOpeningUntitled": "打开另一个项目之前",
+  "beforeRestoring": "恢复“{name}”之前",
+  "beforeGoingBack": "返回之前"
 }

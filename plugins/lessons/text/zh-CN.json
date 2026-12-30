@@ -17,7 +17,8 @@
     "done": "完成",
     "islandBadges": "小岛徽章",
     "badgeCount": "{count} / {total} 个徽章",
-    "continue": "继续探险"
+    "continue": "继续探险",
+    "start": "开始探险"
   },
   "lesson": {
     "check": "检查我的作品",
@@ -34,9 +35,11 @@
     "loaded": "这一课的积木已经放进你的工作空间了。",
     "turnOn": "打开",
     "needsPlugins": "这一课需要打开这些插件：{plugins}。",
+    "askReplace": "打开这一课会替换当前的项目。你的项目会先保留下来，存为存档点或放进“最近删除”。要继续吗？",
     "replace": "打开这一课",
     "cancel": "取消",
-    "more": "更多操作"
+    "more": "更多操作",
+    "openFailed": "这一课打不开。你的浏览器可能没有存储空间了。"
   },
   "result": {
     "doneTitle": "完成这一课了",
@@ -94,7 +97,11 @@
     "edit": "编辑",
     "added": "已经加到你的日记里了。",
     "updated": "探险家日记记住了新的版本。",
-    "removed": "已经从你的日记里删掉了。"
+    "removed": "已经从你的日记里删掉了。",
+    "deleteNoteTitle": "要删除这条笔记吗？",
+    "deleteNoteQuestion": "“{title}”和里面写的所有内容会永久消失。",
+    "deleteEntryTitle": "要删除这个条目吗？",
+    "deleteEntryQuestion": "你在这里写的内容会永久消失。"
   },
   "story": {
     "1": "每次冒险都需要一个团队！莱拉是一位勇敢的探险家，丘恩是她快乐的音乐机器人，能听到藏在各个地方的旋律。",

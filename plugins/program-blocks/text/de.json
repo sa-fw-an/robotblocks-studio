@@ -18,7 +18,8 @@
       "name": "Name",
       "inputs": "Eingabe"
     },
-    "help": "Macht einen neuen Block und gibt seine ID zurück. Versuch note mit einer Tonhöhe, einer Oktave und einem Notenwert, wie sol, 4, 4."
+    "help": "Macht einen neuen Block und gibt seine ID zurück. Versuch note mit einer Tonhöhe, einer Oktave und einem Notenwert, wie sol, 4, 4.",
+    "searchWords": "neu, erstellen, Code"
   },
   "connect-block": {
     "label": "Blöcke verbinden",
@@ -54,6 +55,7 @@
     "slots": {
       "block": "Block"
     },
-    "help": "Löscht den Block mit dieser ID und jeden Block darunter und darin."
+    "help": "Löscht den Block mit dieser ID und jeden Block darunter und darin.",
+    "searchWords": "entfernen, löschen"
   }
 }

@@ -9,7 +9,8 @@
     "slots": {
       "columns": "adımlar"
     },
-    "help": "Arpej aracını açmak için tıkla: bu kadar adımlı bir ızgara. İçindeki her nota, her adımda bir kez, o adımın yarım tonları kadar yukarı kaydırılarak çalınır."
+    "help": "Arpej aracını açmak için tıkla: bu kadar adımlı bir ızgara. İçindeki her nota, her adımda bir kez, o adımın yarım tonları kadar yukarı kaydırılarak çalınır.",
+    "searchWords": "kırık akor, desen"
   },
   "play": "Çal",
   "stop": "Durdur",

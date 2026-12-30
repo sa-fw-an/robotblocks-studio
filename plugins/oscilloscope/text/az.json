@@ -3,7 +3,8 @@
   "description": "Hər tısbağanın indiki səsinin formasını hərəkət edən dalğalar kimi gör.",
   "oscilloscope": {
     "label": "ossilloqraf",
-    "help": "Ossilloqrafı açmaq üçün kliklə: hər tısbağanın indiki səsinin forması."
+    "help": "Ossilloqrafı açmaq üçün kliklə: hər tısbağanın indiki səsinin forması.",
+    "searchWords": "dalğa, səsi gör, osiloskop"
   },
   "zoomIn": "Yaxınlaşdır",
   "zoomOut": "Uzaqlaşdır",

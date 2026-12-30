@@ -30,5 +30,7 @@
   "storageFailed": "Non è stato possibile scrivere i punti di salvataggio in questo browser. La sua memoria potrebbe essere piena.",
   "toolLine": "Tieni e riporta indietro versioni del tuo progetto",
   "beforeOpening": "Prima di aprire {title}",
-  "beforeOpeningUntitled": "Prima di aprire un altro progetto"
+  "beforeOpeningUntitled": "Prima di aprire un altro progetto",
+  "beforeRestoring": "Prima di ripristinare {name}",
+  "beforeGoingBack": "Prima di tornare indietro"
 }

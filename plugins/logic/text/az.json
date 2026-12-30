@@ -35,18 +35,21 @@
     "slots": {
       "times": "dəfə"
     },
-    "help": "İçindəki blokları dediyin qədər dəfə təkrar-təkrar işlədir."
+    "help": "İçindəki blokları dediyin qədər dəfə təkrar-təkrar işlədir.",
+    "searchWords": "dövr, yenə, dəfə, iki dəfə"
   },
   "forever": {
     "label": "həmişəlik",
-    "help": "İçindəki blokları proqram dayanana qədər təkrar-təkrar işlədir."
+    "help": "İçindəki blokları proqram dayanana qədər təkrar-təkrar işlədir.",
+    "searchWords": "dövr, həmişə, sonsuz"
   },
   "if": {
     "label": "əgər",
     "slots": {
       "test": "şərt"
     },
-    "help": "İçindəki blokları yalnız şərt bəlidirsə işlədir."
+    "help": "İçindəki blokları yalnız şərt bəlidirsə işlədir.",
+    "searchWords": "şərt, seçim, yoxla, əgərsə"
   },
   "if-else": {
     "label": "əgər",
@@ -57,64 +60,74 @@
       "then": "onda",
       "else": "əks halda"
     },
-    "help": "Şərt bəlidirsə, 'onda' içindəki blokları işlədir. Yoxsa, 'əks halda' içindəki blokları işlədir."
+    "help": "Şərt bəlidirsə, 'onda' içindəki blokları işlədir. Yoxsa, 'əks halda' içindəki blokları işlədir.",
+    "searchWords": "şərt, seçim, əks halda, yoxsa"
   },
   "while": {
     "label": "nə qədər ki",
     "slots": {
       "test": "şərt"
     },
-    "help": "Şərt bəli olduqca içindəki blokları təkrar-təkrar işlədir."
+    "help": "Şərt bəli olduqca içindəki blokları təkrar-təkrar işlədir.",
+    "searchWords": "dövr, təkrarla, hələ ki"
   },
   "until": {
     "label": "o vaxta qədər ki",
     "slots": {
       "test": "şərt"
     },
-    "help": "Şərt bəli olana qədər içindəki blokları təkrar-təkrar işlədir."
+    "help": "Şərt bəli olana qədər içindəki blokları təkrar-təkrar işlədir.",
+    "searchWords": "dövr, təkrarla"
   },
   "wait-until": {
     "label": "gözlə, ta ki",
     "slots": {
       "test": "şərt"
     },
-    "help": "Şərt bəli olana qədər gözləyir, sonra davam edir."
+    "help": "Şərt bəli olana qədər gözləyir, sonra davam edir.",
+    "searchWords": "fasilə, dayan"
   },
   "switch": {
     "label": "seçim",
     "slots": {
       "value": "dəyər"
     },
-    "help": "İçinə 'hal' blokları qoy. Dəyəri bu dəyərlə eyni olan ilk halı işlədir."
+    "help": "İçinə 'hal' blokları qoy. Dəyəri bu dəyərlə eyni olan ilk halı işlədir.",
+    "searchWords": "seç, uyğunlaşdır, variant"
   },
   "case": {
     "label": "hal",
     "slots": {
       "value": "dəyər"
     },
-    "help": "'seçim' blokunun içinə gedir. Bu dəyər seçimin dəyəri ilə eynidirsə, içindəki blokları işlədir."
+    "help": "'seçim' blokunun içinə gedir. Bu dəyər seçimin dəyəri ilə eynidirsə, içindəki blokları işlədir.",
+    "searchWords": "seçim, variant, uyğunluq"
   },
   "default": {
     "label": "digər hallarda",
-    "help": "'seçim' blokunun içində sonuncu blok olmalıdır. Yuxarıdakı heç bir hal uyğun gəlmədisə, içindəki blokları işlədir."
+    "help": "'seçim' blokunun içində sonuncu blok olmalıdır. Yuxarıdakı heç bir hal uyğun gəlmədisə, içindəki blokları işlədir.",
+    "searchWords": "əks halda, yoxsa"
   },
   "stop": {
     "label": "dayandır",
-    "help": "İçində olduğu dövrdən və ya əməliyyatdan çıxır. Hər ikisindən kənarda bu dəstəni dayandırır."
+    "help": "İçində olduğu dövrdən və ya əməliyyatdan çıxır. Hər ikisindən kənarda bu dəstəni dayandırır.",
+    "searchWords": "kəs, bitir, çıx"
   },
   "start": {
     "label": "başla",
     "slots": {
       "name": "ad"
     },
-    "help": "Səsləndir düyməsini basanda içindəki bloklar işləyir."
+    "help": "Səsləndir düyməsini basanda içindəki bloklar işləyir.",
+    "searchWords": "başlat, səsləndir, get, işə sal"
   },
   "action": {
     "label": "əməliyyat",
     "slots": {
       "name": "ad"
     },
-    "help": "Adı olan bloklar qrupu. Onu 'İcra et' və ya 'Hesabla' ilə işlət."
+    "help": "Adı olan bloklar qrupu. Onu 'İcra et' və ya 'Hesabla' ilə işlət.",
+    "searchWords": "funksiya, prosedur, müəyyən et, yarat"
   },
   "do": {
     "label": "icra et",
@@ -122,7 +135,8 @@
       "name": "ad",
       "inputs": "giriş"
     },
-    "help": "Bu adlı əməliyyatı işlədir və ona bu girişləri verir. Girişsiz, əməliyyatın içində o əməliyyatın girişlərini ötürür."
+    "help": "Bu adlı əməliyyatı işlədir və ona bu girişləri verir. Girişsiz, əməliyyatın içində o əməliyyatın girişlərini ötürür.",
+    "searchWords": "çağır, işə sal, funksiya, əməliyyat"
   },
   "calc": {
     "label": "hesabla",
@@ -130,42 +144,48 @@
       "name": "ad",
       "inputs": "giriş"
     },
-    "help": "Bu adlı əməliyyatı işlədir və onun qaytardığı dəyəri geri verir."
+    "help": "Bu adlı əməliyyatı işlədir və onun qaytardığı dəyəri geri verir.",
+    "searchWords": "çağır, funksiya, əməliyyat, nəticə"
   },
   "input": {
     "label": "giriş",
     "slots": {
       "number": "ədəd"
     },
-    "help": "Bu əməliyyata verilən girişlərdən biri: giriş 1 birincisidir."
+    "help": "Bu əməliyyata verilən girişlərdən biri: giriş 1 birincisidir.",
+    "searchWords": "arqument, parametr"
   },
   "return": {
     "label": "qaytar",
     "slots": {
       "value": "dəyər"
     },
-    "help": "Əməliyyatı bitirir və bu dəyəri 'Hesabla' blokuna qaytarır."
+    "help": "Əməliyyatı bitirir və bu dəyəri 'Hesabla' blokuna qaytarır.",
+    "searchWords": "geri ver, nəticə, cavab"
   },
   "when-i-receive": {
     "label": "qəbul edəndə",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu ad hər dəfə yayımlananda içindəki bloklar işləyir."
+    "help": "Bu ad hər dəfə yayımlananda içindəki bloklar işləyir.",
+    "searchWords": "hadisə, mesaj, dinlə, siqnal"
   },
   "broadcast": {
     "label": "yayımla",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı bütün 'qəbul edəndə' dəstələrini başladır, sonra dərhal davam edir."
+    "help": "Bu adlı bütün 'qəbul edəndə' dəstələrini başladır, sonra dərhal davam edir.",
+    "searchWords": "hadisə, mesaj, göndər, siqnal"
   },
   "broadcast-and-wait": {
     "label": "yayımla və gözlə",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı bütün 'qəbul edəndə' dəstələrini başladır və hamısı bitənə qədər gözləyir."
+    "help": "Bu adlı bütün 'qəbul edəndə' dəstələrini başladır və hamısı bitənə qədər gözləyir.",
+    "searchWords": "hadisə, mesaj, göndər, siqnal"
   },
   "listen": {
     "label": "hadisədə",
@@ -173,7 +193,8 @@
       "event": "hadisə",
       "action": "icra et"
     },
-    "help": "İndidən etibarən bu ad hər dəfə yayımlananda əməliyyatı bu dəstənin tısbağası kimi işlədir."
+    "help": "İndidən etibarən bu ad hər dəfə yayımlananda əməliyyatı bu dəstənin tısbağası kimi işlədir.",
+    "searchWords": "mesaj, dinlə, siqnal"
   },
   "set": {
     "label": "təyin et",
@@ -181,14 +202,16 @@
       "name": "ad",
       "value": "dəyəri"
     },
-    "help": "Dəyişənə dəyər qoyur."
+    "help": "Dəyişənə dəyər qoyur.",
+    "searchWords": "dəyişən, qutu, saxla"
   },
   "get": {
     "label": "qutu",
     "slots": {
       "name": "ad"
     },
-    "help": "Dəyişəndəki dəyəri geri verir."
+    "help": "Dəyişəndəki dəyəri geri verir.",
+    "searchWords": "dəyişən, dəyər, oxu"
   },
   "change-by": {
     "label": "dəyiş",
@@ -196,7 +219,8 @@
       "name": "ad",
       "by": "bu qədər"
     },
-    "help": "Bu ədədi dəyişəndəki ədədə əlavə edir. Çıxmaq üçün mənfi ədəd istifadə et."
+    "help": "Bu ədədi dəyişəndəki ədədə əlavə edir. Çıxmaq üçün mənfi ədəd istifadə et.",
+    "searchWords": "dəyişən, əlavə et, artır, say"
   },
   "plus": {
     "label": "+",
@@ -204,7 +228,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki ədədi toplayır. Kəsrlər dəqiq qalır. Tərəflərdən biri sözdürsə, onları birləşdirir: 'nota ' + 4 'nota 4' olur."
+    "help": "İki ədədi toplayır. Kəsrlər dəqiq qalır. Tərəflərdən biri sözdürsə, onları birləşdirir: 'nota ' + 4 'nota 4' olur.",
+    "searchWords": "topla, üstəgəl, cəm, birləşdir"
   },
   "minus": {
     "label": "−",
@@ -212,7 +237,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Sağdakı ədədi soldakından çıxır. Kəsrlər dəqiq qalır."
+    "help": "Sağdakı ədədi soldakından çıxır. Kəsrlər dəqiq qalır.",
+    "searchWords": "çıx, çıxma, minus, fərq"
   },
   "times": {
     "label": "×",
@@ -220,7 +246,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki ədədi vurur. Kəsrlər dəqiq qalır."
+    "help": "İki ədədi vurur. Kəsrlər dəqiq qalır.",
+    "searchWords": "vur, vurma, hasil"
   },
   "divide": {
     "label": "÷",
@@ -228,7 +255,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldakı ədədi sağdakına bölür. Kəsrlər dəqiq qalır."
+    "help": "Soldakı ədədi sağdakına bölür. Kəsrlər dəqiq qalır.",
+    "searchWords": "böl, bölmə, payla, qismət"
   },
   "mod": {
     "label": "qalıq",
@@ -236,7 +264,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldakı ədədi sağdakına böləndən sonra qalanı geri verir."
+    "help": "Soldakı ədədi sağdakına böləndən sonra qalanı geri verir.",
+    "searchWords": "modul, bölmə, artıq qalan"
   },
   "power": {
     "label": "qüvvət",
@@ -244,45 +273,52 @@
       "left": "ədəd",
       "right": "qüvvət"
     },
-    "help": "Ədədi özünə bu qədər dəfə vurur: 2-nin 3-cü qüvvəti 8-dir."
+    "help": "Ədədi özünə bu qədər dəfə vurur: 2-nin 3-cü qüvvəti 8-dir.",
+    "searchWords": "üst, kvadrat, qüvvətə yüksəlt"
   },
   "sqrt": {
     "label": "kvadrat kök",
     "slots": {
       "value": "ədəd"
     },
-    "help": "Özünə vurulanda bu ədədi verən ədədi geri verir."
+    "help": "Özünə vurulanda bu ədədi verən ədədi geri verir.",
+    "searchWords": "kök, kökalma"
   },
   "abs": {
     "label": "mütləq qiymət",
     "slots": {
       "value": "ədəd"
     },
-    "help": "Ədədi mənfi işarəsi olmadan geri verir."
+    "help": "Ədədi mənfi işarəsi olmadan geri verir.",
+    "searchWords": "modul, müsbət"
   },
   "negative": {
     "label": "−",
     "slots": {
       "value": "ədəd"
     },
-    "help": "Ədədi işarəsi dəyişdirilmiş halda geri verir: 5 −5 olur."
+    "help": "Ədədi işarəsi dəyişdirilmiş halda geri verir: 5 −5 olur.",
+    "searchWords": "mənfi, minus, əks"
   },
   "round-down": {
     "label": "aşağı yuvarlaqlaşdır",
     "slots": {
       "value": "ədəd"
     },
-    "help": "Bu ədədə bərabər və ya ondan kiçik tam ədədi geri verir: 2.5 2 olur."
+    "help": "Bu ədədə bərabər və ya ondan kiçik tam ədədi geri verir: 2.5 2 olur.",
+    "searchWords": "tam, tam ədəd, aşağı"
   },
   "round": {
     "label": "yuvarlaqlaşdır",
     "slots": { "value": "ədəd" },
-    "help": "Ən yaxın tam ədədi geri verir: 2.5 3 olur, 2.4 isə 2 olur."
+    "help": "Ən yaxın tam ədədi geri verir: 2.5 3 olur, 2.4 isə 2 olur.",
+    "searchWords": "ən yaxın, tam, tam ədəd"
   },
   "round-up": {
     "label": "yuxarı yuvarlaqlaşdır",
     "slots": { "value": "ədəd" },
-    "help": "Bu ədədə bərabər və ya ondan böyük tam ədədi geri verir: 2.5 3 olur."
+    "help": "Bu ədədə bərabər və ya ondan böyük tam ədədi geri verir: 2.5 3 olur.",
+    "searchWords": "tam, tam ədəd, yuxarı"
   },
   "random": {
     "label": "təsadüfi",
@@ -290,7 +326,8 @@
       "from": "başlanğıc",
       "to": "son"
     },
-    "help": "Birinci ədəddən ikinciyə qədər təsadüfən seçilmiş tam ədəd geri verir."
+    "help": "Birinci ədəddən ikinciyə qədər təsadüfən seçilmiş tam ədəd geri verir.",
+    "searchWords": "zər, şans, sürpriz"
   },
   "one-of": {
     "label": "birini seç",
@@ -298,7 +335,8 @@
       "left": "bu",
       "right": "o"
     },
-    "help": "İki dəyərdən təsadüfən seçilmiş birini geri verir."
+    "help": "İki dəyərdən təsadüfən seçilmiş birini geri verir.",
+    "searchWords": "təsadüfi, seç, qəpik"
   },
   "distance": {
     "label": "məsafə",
@@ -308,7 +346,8 @@
       "x2": "x2",
       "y2": "y2"
     },
-    "help": "İki nöqtənin bir-birindən nə qədər uzaq olduğunu geri verir."
+    "help": "İki nöqtənin bir-birindən nə qədər uzaq olduğunu geri verir.",
+    "searchWords": "uzunluq, uzaq"
   },
   "keep-between": {
     "label": "arasında saxla",
@@ -317,7 +356,8 @@
       "low": "aşağı hədd",
       "high": "yuxarı hədd"
     },
-    "help": "Ədədi geri verir, amma heç vaxt aşağı həddən kiçik və ya yuxarı həddən böyük olmur: 0 və 10 arasında saxlanan 15 10 olur. Aşağı və yuxarı hədd istənilən sırada ola bilər."
+    "help": "Ədədi geri verir, amma heç vaxt aşağı həddən kiçik və ya yuxarı həddən böyük olmur: 0 və 10 arasında saxlanan 15 10 olur. Aşağı və yuxarı hədd istənilən sırada ola bilər.",
+    "searchWords": "hədd, aralıq, məhdudlaşdır"
   },
   "blend": {
     "label": "qarışdır",
@@ -337,7 +377,8 @@
       "to-low": "yeni aşağı hədd",
       "to-high": "yeni yuxarı hədd"
     },
-    "help": "Ədədi bir aralıqdan başqasına keçirir: 5 0-dan 10-a qədər yolun yarısıdır, ona görə 0-dan 100-ə qədər yolun yarısı olan 50-yə çevrilir."
+    "help": "Ədədi bir aralıqdan başqasına keçirir: 5 0-dan 10-a qədər yolun yarısıdır, ona görə 0-dan 100-ə qədər yolun yarısı olan 50-yə çevrilir.",
+    "searchWords": "çevir, aralıq, şkala"
   },
   "gcd": {
     "label": "ƏBOB",
@@ -345,7 +386,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Hər iki ədədi bölən ən böyük tam ədədi geri verir: 12 və 18-in ƏBOB-u 6-dır."
+    "help": "Hər iki ədədi bölən ən böyük tam ədədi geri verir: 12 və 18-in ƏBOB-u 6-dır.",
+    "searchWords": "ən böyük ortaq bölən"
   },
   "lcm": {
     "label": "ƏKOB",
@@ -353,7 +395,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Hər iki ədədə bölünən ən kiçik tam ədədi geri verir: 4 və 6-nın ƏKOB-u 12-dir."
+    "help": "Hər iki ədədə bölünən ən kiçik tam ədədi geri verir: 4 və 6-nın ƏKOB-u 12-dir.",
+    "searchWords": "ən kiçik ortaq bölünən"
   },
   "sin": {
     "label": "sin",
@@ -409,7 +452,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Hər ikisi bəlidirsə, bəli."
+    "help": "Hər ikisi bəlidirsə, bəli.",
+    "searchWords": "hər ikisi, hamısı"
   },
   "or": {
     "label": "və ya",
@@ -417,14 +461,16 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Biri və ya hər ikisi bəlidirsə, bəli."
+    "help": "Biri və ya hər ikisi bəlidirsə, bəli.",
+    "searchWords": "ya da, istənilən"
   },
   "not": {
     "label": "deyil",
     "slots": {
       "value": "dəyər"
     },
-    "help": "Bəlini xeyrə, xeyri bəliyə çevirir."
+    "help": "Bəlini xeyrə, xeyri bəliyə çevirir.",
+    "searchWords": "əksi, yox"
   },
   "xor": {
     "label": "yalnız biri",
@@ -440,7 +486,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki dəyər eynidirsə, bəli."
+    "help": "İki dəyər eynidirsə, bəli.",
+    "searchWords": "bərabərdir, eyni, bərabər"
   },
   "not-equal": {
     "label": "≠",
@@ -448,7 +495,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "İki dəyər fərqlidirsə, bəli."
+    "help": "İki dəyər fərqlidirsə, bəli.",
+    "searchWords": "bərabər deyil, fərqli"
   },
   "less": {
     "label": "<",
@@ -456,7 +504,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldakı ədəd sağdakından kiçikdirsə, bəli."
+    "help": "Soldakı ədəd sağdakından kiçikdirsə, bəli.",
+    "searchWords": "kiçikdir, daha az, aşağı"
   },
   "more": {
     "label": ">",
@@ -464,7 +513,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldakı ədəd sağdakından böyükdürsə, bəli."
+    "help": "Soldakı ədəd sağdakından böyükdürsə, bəli.",
+    "searchWords": "böyükdür, daha çox, artıq"
   },
   "at-most": {
     "label": "≤",
@@ -472,7 +522,8 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldakı ədəd sağdakından kiçik və ya ona bərabərdirsə, bəli."
+    "help": "Soldakı ədəd sağdakından kiçik və ya ona bərabərdirsə, bəli.",
+    "searchWords": "kiçik və ya bərabər, ən çoxu"
   },
   "at-least": {
     "label": "≥",
@@ -480,60 +531,69 @@
       "left": "sol",
       "right": "sağ"
     },
-    "help": "Soldakı ədəd sağdakından böyük və ya ona bərabərdirsə, bəli."
+    "help": "Soldakı ədəd sağdakından böyük və ya ona bərabərdirsə, bəli.",
+    "searchWords": "böyük və ya bərabər, ən azı"
   },
   "yes-no": {
     "label": "bəli/xeyr",
     "slots": {
       "value": "dəyər"
     },
-    "help": "Sabit bəli və ya xeyr."
+    "help": "Sabit bəli və ya xeyr.",
+    "searchWords": "doğru, yanlış, məntiqi"
   },
   "number": {
     "label": "ədəd",
     "slots": {
       "value": "ədəd"
     },
-    "help": "Ədədin özü. Ədəd almaq üçün onu yuvadan dartıb çıxar."
+    "help": "Ədədin özü. Ədəd almaq üçün onu yuvadan dartıb çıxar.",
+    "searchWords": "dəyər, rəqəm, say"
   },
   "fraction": {
     "label": "kəsr",
     "slots": {
       "value": "kəsr"
     },
-    "help": "Dəqiq kəsr, məsələn, 1/4."
+    "help": "Dəqiq kəsr, məsələn, 1/4.",
+    "searchWords": "yarım, dörddəbir, hissə"
   },
   "text": {
     "label": "mətn",
     "slots": {
       "value": "mətn"
     },
-    "help": "Sözlərin özü."
+    "help": "Sözlərin özü.",
+    "searchWords": "söz, sətir, hərflər"
   },
   "wait": {
     "label": "gözlə",
     "slots": {
       "seconds": "saniyə"
     },
-    "help": "Bu qədər saniyə gözləyir, sonra davam edir."
+    "help": "Bu qədər saniyə gözləyir, sonra davam edir.",
+    "searchWords": "fasilə, yat, gecikdir"
   },
   "print": {
     "label": "çap et",
     "slots": {
       "value": "dəyər"
     },
-    "help": "Dəyəri vəziyyət zolağında göstərir."
+    "help": "Dəyəri vəziyyət zolağında göstərir.",
+    "searchWords": "de, göstər, yaz, çıxış"
   },
   "comment": {
     "label": "şərh",
     "slots": {
       "text": "mətn"
     },
-    "help": "Proqramını oxuyanlar üçün qeyd. İşləyəndə heç nə etmir."
+    "help": "Proqramını oxuyanlar üçün qeyd. İşləyəndə heç nə etmir.",
+    "searchWords": "qeyd, izah, açıqlama"
   },
   "breakpoint": {
     "label": "dayanma nöqtəsi",
-    "help": "Bütün proqramı burada fasiləyə verir ki, ətrafa baxa biləsən. Davam etmək üçün Davam et və ya Addım düyməsini bas."
+    "help": "Bütün proqramı burada fasiləyə verir ki, ətrafa baxa biləsən. Davam etmək üçün Davam et və ya Addım düyməsini bas.",
+    "searchWords": "fasilə, sazlama, dayandır"
   },
   "as-fraction": {
     "label": "kəsr kimi",

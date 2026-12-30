@@ -1,10 +1,23 @@
 {
   "title": "混音器",
+  "description": "设置每组积木的音量，也可以静音或独奏。",
+  "toolLine": "调好每组积木的音量平衡",
   "play": "播放",
   "stop": "停止",
+  "song": "整首歌",
+  "stacks": "发出声音的积木组",
   "turtle": "乌龟 {number}",
+  "volumeOf": "{name}的音量",
   "mute": "静音",
   "muteOf": "静音: {name}",
   "solo": "独奏",
-  "soloOf": "独奏: {name}"
+  "soloOf": "独奏: {name}",
+  "showBlocks": "{name}：显示它的积木",
+  "noStacks": "在“开始”积木里放一个音符，它的音量就会显示在这里。",
+  "status": {
+    "none": "还没有会发出声音的东西。",
+    "all": "拖动滑块来调整混音。只画画的积木组不会列在这里。",
+    "muted": "{count} 组积木里能听到 {heard} 组。其他的已静音。",
+    "solo": "独奏已打开：{count} 组积木里能听到 {heard} 组。"
+  }
 }

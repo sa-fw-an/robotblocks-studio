@@ -161,6 +161,14 @@
       "label": "Strumento",
       "help": "Lo strumento con cui suonano le note, finché un blocco non ne sceglie un altro."
     },
+    "swing": {
+      "label": "Swing",
+      "help": "Quanto più tardi suonano le crome in levare, da 0 a 100. 100 è uno swing jazz: lunga, corta, lunga, corta."
+    },
+    "human-touch": {
+      "label": "Tocco umano",
+      "help": "Quanto ogni nota si scosta dal suo tempo e dal suo volume esatti, da 0 a 100, come quando suona una persona."
+    },
     "pitch-names": {
       "label": "Nomi delle note",
       "help": "Mostra le altezze come solfeggio (do, re, mi), lettere (C, D, E) o nomi indiani (sa, re, ga).",
@@ -220,22 +228,26 @@
     "slots": {
       "value": "valore"
     },
-    "help": "Suona insieme le altezze che ha dentro, per questo valore di nota: 1/4 è una semiminima."
+    "help": "Suona insieme le altezze che ha dentro, per questo valore di nota: 1/4 è una semiminima.",
+    "searchWords": "suonare, suono, tono, melodia"
   },
   "rest": {
     "label": "pausa",
-    "help": "Mettila dentro una nota per stare in silenzio per la durata di quella nota."
+    "help": "Mettila dentro una nota per stare in silenzio per la durata di quella nota.",
+    "searchWords": "silenzio, quiete"
   },
   "dot": {
     "label": "punto",
     "slots": {
       "dots": "punti"
     },
-    "help": "Allunga della metà le note che ha dentro: un 1/4 puntato dura 3/8."
+    "help": "Allunga della metà le note che ha dentro: un 1/4 puntato dura 3/8.",
+    "searchWords": "puntata, più lunga"
   },
   "tie": {
     "label": "legatura",
-    "help": "Unisce le note della stessa altezza che ha dentro in una nota lunga."
+    "help": "Unisce le note della stessa altezza che ha dentro in una nota lunga.",
+    "searchWords": "unire, tenere, più lunga"
   },
   "note-value": {
     "label": "valore della nota",
@@ -247,7 +259,8 @@
       "bpm": "battiti al minuto",
       "beat-value": "valore del battito"
     },
-    "help": "Imposta quanto veloce suona questa tartaruga, dalla sua prossima nota in poi."
+    "help": "Imposta quanto veloce suona questa tartaruga, dalla sua prossima nota in poi.",
+    "searchWords": "velocità, bpm, veloce, lento, più veloce, più lento"
   },
   "master-tempo": {
     "label": "tempo generale",
@@ -255,7 +268,8 @@
       "bpm": "battiti al minuto",
       "beat-value": "valore del battito"
     },
-    "help": "Imposta quanto veloce suona ogni tartaruga, a meno che non abbia impostato un tempo suo."
+    "help": "Imposta quanto veloce suona ogni tartaruga, a meno che non abbia impostato un tempo suo.",
+    "searchWords": "velocità, bpm, veloce, lento, più veloce, più lento"
   },
   "set-meter": {
     "label": "imposta metro",
@@ -263,21 +277,24 @@
       "beats": "battiti",
       "value": "valore del battito"
     },
-    "help": "Imposta quanti battiti fanno una battuta e quale nota vale un battito, come 3 battiti da 1/4."
+    "help": "Imposta quanti battiti fanno una battuta e quale nota vale un battito, come 3 battiti da 1/4.",
+    "searchWords": "tempo, battiti, battuta"
   },
   "on-every-beat": {
     "label": "a ogni battito fai",
     "slots": {
       "action": "azione"
     },
-    "help": "Esegue l'azione all'inizio di ogni battito mentre questa tartaruga suona."
+    "help": "Esegue l'azione all'inizio di ogni battito mentre questa tartaruga suona.",
+    "searchWords": "pulsazione, metronomo, evento"
   },
   "on-every-note": {
     "label": "a ogni nota fai",
     "slots": {
       "action": "azione"
     },
-    "help": "Esegue l'azione all'inizio di ogni nota che questa tartaruga suona."
+    "help": "Esegue l'azione all'inizio di ogni nota che questa tartaruga suona.",
+    "searchWords": "evento, ogni"
   },
   "beat-count": {
     "label": "conteggio dei battiti",
@@ -321,28 +338,32 @@
     "slots": {
       "pitch": "altezza"
     },
-    "help": "Aggiunge un'altezza, come sol 4, alla nota in cui si trova."
+    "help": "Aggiunge un'altezza, come sol 4, alla nota in cui si trova.",
+    "searchWords": "suono, tono, suonare, solfeggio"
   },
   "pitch-number": {
     "label": "numero di altezza",
     "slots": {
       "number": "numero"
     },
-    "help": "Aggiunge un'altezza dal suo numero: 0 è Do4, 7 è Sol4, e ogni passo è un semitono."
+    "help": "Aggiunge un'altezza dal suo numero: 0 è Do4, 7 è Sol4, e ogni passo è un semitono.",
+    "searchWords": "suono, tono, suonare"
   },
   "hertz": {
     "label": "hertz",
     "slots": {
       "hz": "hertz"
     },
-    "help": "Aggiunge un'altezza data in hertz, come 440, alla nota in cui si trova."
+    "help": "Aggiunge un'altezza data in hertz, come 440, alla nota in cui si trova.",
+    "searchWords": "suono, frequenza, tono, suonare"
   },
   "step-pitch": {
     "label": "passo della scala",
     "slots": {
       "steps": "passi"
     },
-    "help": "Aggiunge l'altezza che sta questo numero di passi della scala dopo l'ultima altezza: 1 dopo sol è la."
+    "help": "Aggiunge l'altezza che sta questo numero di passi della scala dopo l'ultima altezza: 1 dopo sol è la.",
+    "searchWords": "successivo, su, giù, melodia"
   },
   "relative-pitch": {
     "label": "altezza relativa",
@@ -366,11 +387,13 @@
   },
   "sharp": {
     "label": "diesis ♯",
-    "help": "Alza di un semitono le altezze che ha dentro."
+    "help": "Alza di un semitono le altezze che ha dentro.",
+    "searchWords": "alzare, su, semitono"
   },
   "flat": {
     "label": "bemolle ♭",
-    "help": "Abbassa di un semitono le altezze che ha dentro."
+    "help": "Abbassa di un semitono le altezze che ha dentro.",
+    "searchWords": "abbassare, giù, semitono"
   },
   "current-pitch": {
     "label": "altezza attuale",
@@ -416,7 +439,8 @@
       "sol": "sol",
       "la": "la",
       "ti": "si"
-    }
+    },
+    "searchWords": "sorpresa, dado, nota"
   },
   "set-key": {
     "label": "imposta tonalità",
@@ -489,7 +513,8 @@
       "minyo": "minyo",
       "fibonacci": "fibonacci",
       "custom": "personalizzato"
-    }
+    },
+    "searchWords": "scala, modo, maggiore, minore"
   },
   "movable-do": {
     "label": "do mobile",
@@ -503,14 +528,16 @@
     "slots": {
       "steps": "passi"
     },
-    "help": "Ogni altezza che ha dentro suona anche a questo numero di passi della scala: 4 passi in su è una quinta."
+    "help": "Ogni altezza che ha dentro suona anche a questo numero di passi della scala: 4 passi in su è una quinta.",
+    "searchWords": "armonia, insieme, terze"
   },
   "set-instrument": {
     "label": "imposta strumento",
     "slots": {
       "instrument": "strumento"
     },
-    "help": "Le note che ha dentro suonano con questo strumento."
+    "help": "Le note che ha dentro suonano con questo strumento.",
+    "searchWords": "voce, pianoforte, chitarra, suono"
   },
   "vibrato": {
     "label": "vibrato",
@@ -518,54 +545,62 @@
       "intensity": "intensità",
       "rate": "velocità"
     },
-    "help": "Fa oscillare su e giù l'altezza delle note che ha dentro."
+    "help": "Fa oscillare su e giù l'altezza delle note che ha dentro.",
+    "searchWords": "ondeggiare, effetto"
   },
   "staccato": {
     "label": "staccato",
     "slots": {
       "length": "durata"
     },
-    "help": "Rende brevi e separate le note che ha dentro."
+    "help": "Rende brevi e separate le note che ha dentro.",
+    "searchWords": "corto, staccate"
   },
   "slur": {
     "label": "legato",
     "slots": {
       "length": "durata"
     },
-    "help": "Fa scorrere dolcemente l'una nell'altra le note che ha dentro."
+    "help": "Fa scorrere dolcemente l'una nell'altra le note che ha dentro.",
+    "searchWords": "legatura, morbido, unire"
   },
   "set-volume": {
     "label": "imposta volume",
     "slots": {
       "volume": "volume"
     },
-    "help": "Le note che ha dentro suonano a questo volume, da 0 (silenzio) a 100 (il più forte)."
+    "help": "Le note che ha dentro suonano a questo volume, da 0 (silenzio) a 100 (il più forte).",
+    "searchWords": "forte, piano, più forte, più piano"
   },
   "crescendo": {
     "label": "crescendo",
     "slots": {
       "change": "variazione"
     },
-    "help": "Ogni nota che ha dentro è più forte di questo tanto rispetto a quella prima. Dopo, il volume torna com'era."
+    "help": "Ogni nota che ha dentro è più forte di questo tanto rispetto a quella prima. Dopo, il volume torna com'era.",
+    "searchWords": "più forte, crescere, dissolvenza"
   },
   "set-master-volume": {
     "label": "imposta volume generale",
     "slots": {
       "volume": "volume"
     },
-    "help": "Imposta il volume di ogni suono, da 0 (silenzio) a 100 (il più forte)."
+    "help": "Imposta il volume di ogni suono, da 0 (silenzio) a 100 (il più forte).",
+    "searchWords": "forte, piano, più forte, più piano"
   },
   "change-master-volume": {
     "label": "cambia volume generale",
     "slots": { "by": "di" },
-    "help": "Aggiunge questo numero al volume generale, che resta da 0 a 100. Usa un numero col meno per togliere."
+    "help": "Aggiunge questo numero al volume generale, che resta da 0 a 100. Usa un numero col meno per togliere.",
+    "searchWords": "più forte, più piano, aggiungere, aumentare"
   },
   "multiply-note-value": {
     "label": "moltiplica valore della nota",
     "slots": {
       "factor": "fattore"
     },
-    "help": "Moltiplica per questo numero ogni valore di nota che ha dentro: 1/2 trasforma le note da 1/4 in note da 1/8."
+    "help": "Moltiplica per questo numero ogni valore di nota che ha dentro: 1/2 trasforma le note da 1/4 in note da 1/8.",
+    "searchWords": "più veloce, più lento, più lunga, più corta"
   },
   "swing": {
     "label": "swing",
@@ -573,14 +608,16 @@
       "amount": "quantità di swing",
       "value": "valore della nota"
     },
-    "help": "In ogni coppia di note di questo valore, la prima diventa più lunga e la seconda più corta, per un ritmo saltellante."
+    "help": "In ogni coppia di note di questo valore, la prima diventa più lunga e la seconda più corta, per un ritmo saltellante.",
+    "searchWords": "jazz, groove, shuffle"
   },
   "tuplet": {
     "label": "gruppo irregolare",
     "slots": {
       "value": "valore"
     },
-    "help": "Raccoglie le note che ha dentro e le fa stare tutte in questo valore, ognuna con la sua parte: tre note da 1/8 in un 1/4 fanno una terzina."
+    "help": "Raccoglie le note che ha dentro e le fa stare tutte in questo valore, ognuna con la sua parte: tre note da 1/8 in un 1/4 fanno una terzina.",
+    "searchWords": "terzina, tre"
   },
   "rhythm": {
     "label": "ritmo",
@@ -588,25 +625,29 @@
       "count": "numero di note",
       "value": "valore della nota"
     },
-    "help": "Suona questo numero di note di un valore, come 3 note da 1/4."
+    "help": "Suona questo numero di note di un valore, come 3 note da 1/4.",
+    "searchWords": "schema, battiti"
   },
   "skip-notes": {
     "label": "salta note",
     "slots": {
       "every": "quante"
     },
-    "help": "Dopo ogni nota che suona, questo numero di note resta in silenzio ma mantiene il suo tempo: 2 suona una nota, poi ne salta due."
+    "help": "Dopo ogni nota che suona, questo numero di note resta in silenzio ma mantiene il suo tempo: 2 suona una nota, poi ne salta due.",
+    "searchWords": "tralasciare, omettere"
   },
   "backward": {
     "label": "all'indietro",
-    "help": "Esegue i blocchi che ha dentro dal basso verso l'alto, così una melodia suona al contrario."
+    "help": "Esegue i blocchi che ha dentro dal basso verso l'alto, così una melodia suona al contrario.",
+    "searchWords": "invertire, retrogrado"
   },
   "duplicate": {
     "label": "duplica",
     "slots": {
       "times": "volte"
     },
-    "help": "Suona ogni nota che ha dentro questo numero di volte di fila."
+    "help": "Suona ogni nota che ha dentro questo numero di volte di fila.",
+    "searchWords": "ripetere, copiare, ancora"
   },
   "note-seconds": {
     "label": "nota in secondi",
@@ -628,14 +669,16 @@
       "steps": "passi",
       "value": "valore della nota"
     },
-    "help": "Ogni nota che ha dentro visita in fretta un'altezza vicina e torna indietro, come sol la sol."
+    "help": "Ogni nota che ha dentro visita in fretta un'altezza vicina e torna indietro, come sol la sol.",
+    "searchWords": "ornamento, trillo, abbellire"
   },
   "glide": {
     "label": "glissando",
     "slots": {
       "length": "durata"
     },
-    "help": "Ogni nota che ha dentro scivola dolcemente nella sua altezza partendo dalla nota prima."
+    "help": "Ogni nota che ha dentro scivola dolcemente nella sua altezza partendo dalla nota prima.",
+    "searchWords": "scivolare, portamento"
   },
   "staccato-factor": {
     "label": "fattore di staccato",
@@ -650,7 +693,8 @@
     "slots": {
       "instrument": "strumento"
     },
-    "help": "Da qui in poi, le note suonano con questo strumento."
+    "help": "Da qui in poi, le note suonano con questo strumento.",
+    "searchWords": "voce, pianoforte, chitarra, suono"
   },
   "harmonic": {
     "label": "armonico",
@@ -665,7 +709,8 @@
       "rate": "velocità (hertz)",
       "depth": "profondità"
     },
-    "help": "Fa pulsare le note che ha dentro, più forte e più piano."
+    "help": "Fa pulsare le note che ha dentro, più forte e più piano.",
+    "searchWords": "tremare, effetto"
   },
   "chorus": {
     "label": "chorus",
@@ -674,7 +719,8 @@
       "delay": "ritardo (ms)",
       "depth": "profondità"
     },
-    "help": "Fa suonare le note che ha dentro come tanti strumenti che suonano insieme."
+    "help": "Fa suonare le note che ha dentro come tanti strumenti che suonano insieme.",
+    "searchWords": "effetto, più pieno"
   },
   "phaser": {
     "label": "phaser",
@@ -683,14 +729,16 @@
       "octaves": "ottave",
       "base": "frequenza di base"
     },
-    "help": "Aggiunge un suono che va e viene alle note che ha dentro."
+    "help": "Aggiunge un suono che va e viene alle note che ha dentro.",
+    "searchWords": "effetto, spazzata"
   },
   "distortion": {
     "label": "distorsione",
     "slots": {
       "amount": "quantità"
     },
-    "help": "Fa suonare ruvide e sporche le note che ha dentro."
+    "help": "Fa suonare ruvide e sporche le note che ha dentro.",
+    "searchWords": "effetto, fuzz, rock"
   },
   "scale-degree": {
     "label": "grado della scala",
@@ -698,7 +746,8 @@
       "degree": "grado",
       "octave": "ottava"
     },
-    "help": "Aggiunge l'altezza che sta a questo grado della scala della tonalità: il grado 1 è la tonica, quindi 5 in Do maggiore è sol."
+    "help": "Aggiunge l'altezza che sta a questo grado della scala della tonalità: il grado 1 è la tonica, quindi 5 in Do maggiore è sol.",
+    "searchWords": "suono, tono, suonare"
   },
   "nth-modal-pitch": {
     "label": "ennesima altezza del modo",
@@ -727,14 +776,16 @@
     "slots": {
       "semitones": "semitoni"
     },
-    "help": "Alza di questo numero di semitoni ogni altezza che ha dentro, o la abbassa se il numero è minore di 0. 0.5 è un quarto di tono."
+    "help": "Alza di questo numero di semitoni ogni altezza che ha dentro, o la abbassa se il numero è minore di 0. 0.5 è un quarto di tono.",
+    "searchWords": "spostare, muovere, più acuto, più grave"
   },
   "scalar-transpose": {
     "label": "trasponi nella scala",
     "slots": {
       "steps": "passi"
     },
-    "help": "Sposta ogni altezza che ha dentro di questo numero di passi lungo la scala della tonalità: 1 trasforma sol in la."
+    "help": "Sposta ogni altezza che ha dentro di questo numero di passi lungo la scala della tonalità: 1 trasforma sol in la.",
+    "searchWords": "spostare, muovere, più acuto, più grave"
   },
   "ratio-transpose": {
     "label": "trasponi per rapporto",
@@ -748,7 +799,8 @@
     "slots": {
       "octaves": "ottave"
     },
-    "help": "Ogni altezza dopo questo blocco suona questo numero di ottave più in alto, o più in basso se è minore di 0. 0 la rimette com'era."
+    "help": "Ogni altezza dopo questo blocco suona questo numero di ottave più in alto, o più in basso se è minore di 0. 0 la rimette com'era.",
+    "searchWords": "registro, più acuto, più grave, estensione"
   },
   "invert": {
     "label": "inverti",
@@ -756,11 +808,13 @@
       "pitch": "altezza",
       "style": "stile"
     },
+    "help": "Rispecchia ogni altezza che ha dentro attorno a questa altezza. Pari la rispecchia attorno all'altezza stessa, dispari attorno al punto a metà strada verso il semitono sopra, nella scala per passi della scala.",
     "options": {
       "even": "pari",
       "odd": "dispari",
       "scalar": "nella scala"
-    }
+    },
+    "searchWords": "specchio, capovolgere, sottosopra"
   },
   "set-pitch-number-offset": {
     "label": "imposta spostamento del numero di altezza",
@@ -829,14 +883,16 @@
     "slots": {
       "name": "nome"
     },
-    "help": "Crea un modo con le altezze che ha dentro, con un nome. Usa il nome in imposta tonalità."
+    "help": "Crea un modo con le altezze che ha dentro, con un nome. Usa il nome in imposta tonalità.",
+    "searchWords": "scala, personalizzata"
   },
   "semitone-interval": {
     "label": "intervallo in semitoni",
     "slots": {
       "semitones": "semitoni"
     },
-    "help": "Ogni altezza che ha dentro suona anche a questo numero di semitoni di distanza: 7 è una quinta."
+    "help": "Ogni altezza che ha dentro suona anche a questo numero di semitoni di distanza: 7 è una quinta.",
+    "searchWords": "armonia, insieme"
   },
   "ratio-interval": {
     "label": "intervallo per rapporto",
@@ -874,7 +930,8 @@
       "diminished-seventh": "settima diminuita",
       "half-diminished-seventh": "settima semidiminuita",
       "custom": "personalizzato"
-    }
+    },
+    "searchWords": "armonia, triade, insieme, maggiore"
   },
   "arpeggio": {
     "label": "arpeggio",
@@ -905,7 +962,8 @@
       "diminished-seventh": "settima diminuita",
       "half-diminished-seventh": "settima semidiminuita",
       "custom": "personalizzato"
-    }
+    },
+    "searchWords": "accordo spezzato, armonia"
   },
   "define-chord": {
     "label": "definisci accordo",
@@ -949,7 +1007,8 @@
       "custom": "personalizzato",
       "meantone-third": "mesotonico (1/3 di comma, 19 passi)",
       "meantone-quarter": "mesotonico (1/4 di comma, 21 passi)"
-    }
+    },
+    "searchWords": "accordatura, intonazione"
   },
   "key": {
     "label": "tonalità attuale",
@@ -1004,7 +1063,8 @@
     "slots": {
       "length": "durata"
     },
-    "help": "Note che vengono prima della prima battuta, come una nota da 1/4 prima che una canzone inizi sul battito 1. Battiti e battute si contano dalla sua fine."
+    "help": "Note che vengono prima della prima battuta, come una nota da 1/4 prima che una canzone inizi sul battito 1. Battiti e battute si contano dalla sua fine.",
+    "searchWords": "levare, in levare"
   },
   "bar-count": {
     "label": "numero di battute",
@@ -1054,7 +1114,8 @@
     "slots": {
       "change": "variazione (%)"
     },
-    "help": "Rende più forti le note che ha dentro di questa percentuale, o più piano se il numero è minore di 0."
+    "help": "Rende più forti le note che ha dentro di questa percentuale, o più piano se il numero è minore di 0.",
+    "searchWords": "più forte, enfasi, marcato"
   },
   "set-instrument-volume": {
     "label": "imposta volume dello strumento",
@@ -1062,7 +1123,8 @@
       "instrument": "strumento",
       "volume": "volume"
     },
-    "help": "Da qui in poi, le note di questa tartaruga con questo strumento suonano a questo volume, da 0 (silenzio) a 100 (il più forte)."
+    "help": "Da qui in poi, le note di questa tartaruga con questo strumento suonano a questo volume, da 0 (silenzio) a 100 (il più forte).",
+    "searchWords": "forte, piano, più forte, più piano"
   },
   "instrument-volume-for": {
     "label": "volume dello strumento per",
@@ -1077,7 +1139,8 @@
     "slots": {
       "pan": "panoramica"
     },
-    "help": "Da qui in poi, le note di questa tartaruga suonano da sinistra (-100), dal centro (0) o da destra (100)."
+    "help": "Da qui in poi, le note di questa tartaruga suonano da sinistra (-100), dal centro (0) o da destra (100).",
+    "searchWords": "sinistra, destra, stereo, altoparlante"
   },
   "volume": {
     "label": "volume generale",
@@ -1095,7 +1158,8 @@
     "slots": {
       "change": "variazione"
     },
-    "help": "Ogni nota che ha dentro è più piano di questo tanto rispetto a quella prima. Dopo, il volume torna com'era."
+    "help": "Ogni nota che ha dentro è più piano di questo tanto rispetto a quella prima. Dopo, il volume torna com'era.",
+    "searchWords": "più piano, sfumare, diminuendo"
   },
   "semitone-neighbour": {
     "label": "nota vicina di semitoni",
@@ -1111,7 +1175,8 @@
       "count": "note",
       "value": "valore"
     },
-    "help": "Suona questo numero di note su sol 4 nel tempo di un valore: 3 in un 1/2 fanno una terzina."
+    "help": "Suona questo numero di note su sol 4 nel tempo di un valore: 3 in un 1/2 fanno una terzina.",
+    "searchWords": "terzina, tre"
   },
   "scalar-delta-pitch": {
     "label": "variazione di altezza nella scala",
@@ -1181,5 +1246,12 @@
   "menu": {
     "muted": "Muto",
     "soloed": "Solo"
+  },
+  "mix": {
+    "stackVolume": "volume della pila",
+    "songVolume": "volume del brano"
+  },
+  "groove": {
+    "change": "groove"
   }
 }

@@ -9,7 +9,8 @@
     "slots": {
       "columns": "étapes"
     },
-    "help": "Clique pour ouvrir l'outil Arpège, une grille avec ce nombre d'étapes. Chaque note à l'intérieur est jouée une fois par étape, montée des demi-tons de l'étape."
+    "help": "Clique pour ouvrir l'outil Arpège, une grille avec ce nombre d'étapes. Chaque note à l'intérieur est jouée une fois par étape, montée des demi-tons de l'étape.",
+    "searchWords": "accord brisé, motif"
   },
   "play": "Jouer",
   "stop": "Arrêter",

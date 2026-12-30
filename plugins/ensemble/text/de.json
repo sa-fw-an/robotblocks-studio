@@ -19,7 +19,8 @@
     "slots": {
       "name": "Name"
     },
-    "help": "Gibt dieser Schildkröte einen neuen Namen, bis das Programm anhält."
+    "help": "Gibt dieser Schildkröte einen neuen Namen, bis das Programm anhält.",
+    "searchWords": "umbenennen, Schildkröte, nennen"
   },
   "thread-count": {
     "label": "Anzahl der Schildkröten",
@@ -44,35 +45,40 @@
     "slots": {
       "name": "Name"
     },
-    "help": "Die Schildkröte mit diesem Namen führt die Blöcke darin aus. Danach macht diese Schildkröte weiter."
+    "help": "Die Schildkröte mit diesem Namen führt die Blöcke darin aus. Danach macht diese Schildkröte weiter.",
+    "searchWords": "sagen, andere, steuern"
   },
   "new-thread": {
     "label": "neue Schildkröte",
     "slots": {
       "name": "Name"
     },
-    "help": "Macht einen neuen Starten-Block mit diesem Namen und startet ihn. Wenn der Name schon vergeben ist, überträgt er stattdessen den Namen."
+    "help": "Macht einen neuen Starten-Block mit diesem Namen und startet ihn. Wenn der Name schon vergeben ist, überträgt er stattdessen den Namen.",
+    "searchWords": "hinzufügen, weitere, Klon, Figur"
   },
   "start-thread": {
     "label": "Schildkröte starten",
     "slots": {
       "name": "Name"
     },
-    "help": "Startet den Starten-Block der Schildkröte mit diesem Namen."
+    "help": "Startet den Starten-Block der Schildkröte mit diesem Namen.",
+    "searchWords": "ausführen, beginnen, los"
   },
   "stop-thread": {
     "label": "Schildkröte anhalten",
     "slots": {
       "name": "Name"
     },
-    "help": "Hält die Schildkröte mit diesem Namen an."
+    "help": "Hält die Schildkröte mit diesem Namen an.",
+    "searchWords": "beenden, stoppen"
   },
   "sync": {
     "label": "Schildkröte abgleichen",
     "slots": {
       "name": "Name"
     },
-    "help": "Wartet, bis diese Schildkröte die Schildkröte mit diesem Namen eingeholt hat, damit sie im gleichen Takt bleiben."
+    "help": "Wartet, bis diese Schildkröte die Schildkröte mit diesem Namen eingeholt hat, damit sie im gleichen Takt bleiben.",
+    "searchWords": "zusammen, gleichzeitig, warten"
   },
   "thread-x": {
     "label": "x der Schildkröte",

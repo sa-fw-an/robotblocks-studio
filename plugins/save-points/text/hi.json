@@ -30,5 +30,7 @@
   "storageFailed": "सेव पॉइंट इस ब्राउज़र में लिखे नहीं जा सके। हो सकता है इसकी जगह भर गई हो।",
   "toolLine": "अपने प्रोजेक्ट के रूप रखें और वापस लाएं",
   "beforeOpening": "{title} खोलने से पहले",
-  "beforeOpeningUntitled": "दूसरा प्रोजेक्ट खोलने से पहले"
+  "beforeOpeningUntitled": "दूसरा प्रोजेक्ट खोलने से पहले",
+  "beforeRestoring": "{name} पुनर्स्थापित करने से पहले",
+  "beforeGoingBack": "वापस जाने से पहले"
 }

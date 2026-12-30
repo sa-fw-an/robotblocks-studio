@@ -6,7 +6,8 @@
   },
   "tempo": {
     "label": "tempo",
-    "help": "Clique para abrir a ferramenta Tempo. Ela mostra um metrônomo para cada bloco definir tempo ou tempo mestre de dentro."
+    "help": "Clique para abrir a ferramenta Tempo. Ela mostra um metrônomo para cada bloco definir tempo ou tempo mestre de dentro.",
+    "searchWords": "velocidade, bpm, metrônomo"
   },
   "play": "Executar",
   "stop": "Parar",

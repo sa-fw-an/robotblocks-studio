@@ -30,5 +30,7 @@
   "storageFailed": "לא הצלחנו לכתוב את נקודות השמירה בדפדפן הזה. ייתכן שהאחסון שלו מלא.",
   "toolLine": "שמור והחזר גרסאות של הפרויקט שלך",
   "beforeOpening": "לפני פתיחת {title}",
-  "beforeOpeningUntitled": "לפני פתיחת פרויקט אחר"
+  "beforeOpeningUntitled": "לפני פתיחת פרויקט אחר",
+  "beforeRestoring": "לפני שחזור {name}",
+  "beforeGoingBack": "לפני החזרה אחורה"
 }

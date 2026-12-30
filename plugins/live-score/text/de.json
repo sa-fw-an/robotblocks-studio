@@ -3,7 +3,8 @@
   "description": "Sieh das Programm als Noten, während es spielt: seine Noten, Trommeln und Schildkrötenbewegungen auf einer Zeitleiste.",
   "live-score": {
     "label": "Live-Partitur",
-    "help": "Klick, um die Live-Partitur zu öffnen: Die Noten, Trommeln und Schildkrötenbewegungen des Programms werden als Noten gezeichnet, während es spielt."
+    "help": "Klick, um die Live-Partitur zu öffnen: Die Noten, Trommeln und Schildkrötenbewegungen des Programms werden als Noten gezeichnet, während es spielt.",
+    "searchWords": "Notenblatt, Notenschrift, Notensystem"
   },
   "empty": "Drück Spielen, um die Partitur hier zu sehen.",
   "turtleNumber": "Schildkröte {number}",

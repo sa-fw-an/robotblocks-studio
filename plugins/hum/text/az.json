@@ -1,21 +1,57 @@
 {
+  "title": "Zümzümədən bloklara",
+  "description": "Melodiyanı zümzümə et, oxu və ya fit çal, nota blokları kimi al.",
+  "toolLine": "Melodiya zümzümə et və blok kimi saxla",
+  "record": "Yaz",
   "stop": "Dayandır",
   "play": "Səsləndir",
   "makeBlocks": "Blok yarat",
   "updateBlocks": "Blokları yenilə",
   "more": "Başqa əməliyyatlar",
+  "fitKey": "Layihənin tonallığına keçir",
   "octaveUp": "Oktava yuxarı",
   "octaveDown": "Oktava aşağı",
   "clear": "Təmizlə",
   "tempo": "Temp (dəqiqədə zərb sayı)",
+  "howTo": "Yaz düyməsini bas, sonra melodiyanı zümzümə et, oxu və ya fit çal. \"Da da da\" oxusan, hər nota aydın eşidilər.",
+  "privacy": "Səsin bu cihazda qalır. Səs heç yerdə saxlanılmır və heç yerə göndərilmir: layihənə yalnız notalar düşür.",
+  "notes": "Melodiyanın notaları",
   "rest": "pauza",
+  "note": "Nota {number}: {pitch}, {length}",
+  "selected": "{number} / {count}: {pitch}",
+  "lower": "Aşağı",
+  "higher": "Yuxarı",
+  "length": "Notanın uzunluğu",
   "split": "Böl",
+  "join": "Növbəti ilə birləşdir",
   "delete": "Sil",
   "steps": {
     "makeNotes": "Nota blokları yarat"
   },
   "status": {
+    "ready": "Dinləməyə hazırdır.",
+    "asking": "Brauzer soruşsa, mikrofona icazə ver.",
+    "listening": "Dinləyir. İşıqlarla birlikdə və ya öz sürətinlə zümzümə et.",
+    "playing": "Melodiyan səslənir.",
+    "oneNote": "1 nota.",
+    "notes": "{count} nota.",
+    "ownTempo": "Dəqiqədə təxminən {tempo} zərblə zümzümə etdin. İndi temp: {tempo}.",
     "made": "Nota blokları yaradıldı. Geri al onları geri qaytarır.",
-    "updated": "Nota blokları yeniləndi. Geri al əvvəlki halına qaytarır."
+    "updated": "Nota blokları yeniləndi. Geri al əvvəlki halına qaytarır.",
+    "fitted": "Melodiyan layihənin tonallığına keçirildi.",
+    "fits": "Melodiyan onsuz da layihənin tonallığına mümkün qədər uyğundur."
+  },
+  "ended": {
+    "play": "Proqram başladığı üçün yazma dayandı.",
+    "longest": "Yazma ən uzun müddət olan 3 dəqiqədən sonra dayandı.",
+    "left": "Səhifədən çıxdığın üçün yazma dayandı.",
+    "unplugged": "Mikrofon söndürüldüyü üçün yazma dayandı."
+  },
+  "problem": {
+    "refused": "Mikrofona icazə yoxdur. Brauzerdə bu səhifə üçün ona icazə ver, sonra yenidən Yaz düyməsini bas.",
+    "missing": "Mikrofon tapılmadı. Birini qoş, sonra yenidən Yaz düyməsini bas.",
+    "busy": "Mikrofondan indi istifadə etmək olmur. Bəlkə başqa tətbiq onu işlədir.",
+    "silent": "Heç nə eşidilmədi. Mikrofonun açıq olduğunu yoxla və ona yaxınlaş.",
+    "noNotes": "Aydın nota eşidilmədi. Daha sakit yerdə, bir az ucadan zümzümə et."
   }
 }

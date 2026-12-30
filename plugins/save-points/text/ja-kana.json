@@ -30,5 +30,7 @@
   "storageFailed": "この ブラウザに セーブポイントを かきこめませんでした。ほぞん ばしょが いっぱい かも しれません。",
   "toolLine": "プロジェクトの バージョンを のこして、あとで もどそう",
   "beforeOpening": "{title} を ひらく まえ",
-  "beforeOpeningUntitled": "ほかの プロジェクトを ひらく まえ"
+  "beforeOpeningUntitled": "ほかの プロジェクトを ひらく まえ",
+  "beforeRestoring": "「{name}」に もどす まえ",
+  "beforeGoingBack": "まえに もどる まえ"
 }

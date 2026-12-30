@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "creatore di frasi",
-    "help": "Cliccalo per aprire il Creatore di frasi. I blocchi di altezza, batteria e ritmo che ha dentro decidono le sue righe e colonne."
+    "help": "Cliccalo per aprire il Creatore di frasi. I blocchi di altezza, batteria e ritmo che ha dentro decidono le sue righe e colonne.",
+    "searchWords": "melodia, matrice, griglia, motivo"
   },
   "tool": {
     "grid": "Griglia della frase",

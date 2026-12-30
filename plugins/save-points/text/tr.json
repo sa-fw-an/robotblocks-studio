@@ -30,5 +30,7 @@
   "storageFailed": "Kayıt noktaları bu tarayıcıya yazılamadı. Depolama alanı dolu olabilir.",
   "toolLine": "Projenin sürümlerini sakla ve geri getir",
   "beforeOpening": "{title} açılmadan önce",
-  "beforeOpeningUntitled": "Başka bir proje açılmadan önce"
+  "beforeOpeningUntitled": "Başka bir proje açılmadan önce",
+  "beforeRestoring": "{name} geri yüklenmeden önce",
+  "beforeGoingBack": "Geri dönmeden önce"
 }

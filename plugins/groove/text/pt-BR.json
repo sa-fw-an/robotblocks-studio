@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Groove",
+  "description": "Faça a música inteira ter swing, ou soar como se pessoas a tocassem.",
+  "toolLine": "Solte o ritmo da música sem mudar nenhum bloco",
+  "play": "Executar",
+  "stop": "Parar",
+  "reset": "Voltar para 0",
+  "swing": {
+    "label": "Swing",
+    "help": "As notas do contratempo chegam mais tarde: longa, curta, longa, curta. 100 é um swing de jazz completo."
+  },
+  "humanTouch": {
+    "label": "Toque humano",
+    "help": "Cada nota chega um tiquinho atrasada e um pouco mais forte ou mais fraca, como quando uma pessoa toca."
+  },
+  "status": {
+    "none": "Ainda não há blocos para tocar. Adicione algumas notas para ouvir um groove.",
+    "straight": "A música toca exatamente como está escrita. Mova um controle enquanto ela toca para ouvir a mudança.",
+    "on": "O groove está só no som. Seus blocos e sua partitura ficam como estão."
+  }
+}

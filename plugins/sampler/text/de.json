@@ -6,7 +6,8 @@
   },
   "sampler": {
     "label": "Sampler",
-    "help": "Klicke, um das Werkzeug Sampler zu öffnen. Es richtet das Sample-Instrument darin ein."
+    "help": "Klicke, um das Werkzeug Sampler zu öffnen. Es richtet das Sample-Instrument darin ein.",
+    "searchWords": "aufnehmen, Klang, Mikrofon"
   },
   "sample-instrument": {
     "label": "Sample",
@@ -17,7 +18,8 @@
       "octave": "Oktave",
       "cents": "Cent"
     },
-    "help": "Macht ein Instrument mit diesem Namen aus einer Klangdatei, die in dieser Tonhöhe aufgenommen wurde, für Setze Instrument."
+    "help": "Macht ein Instrument mit diesem Namen aus einer Klangdatei, die in dieser Tonhöhe aufgenommen wurde, für Setze Instrument.",
+    "searchWords": "Klang, Aufnahme, Instrument"
   },
   "tool": {
     "title": "Sampler",

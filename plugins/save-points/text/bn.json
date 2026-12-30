@@ -30,5 +30,7 @@
   "storageFailed": "এই ব্রাউজারে সংরক্ষণ বিন্দুগুলো লেখা যায়নি। এর জায়গা হয়তো ভরে গেছে।",
   "toolLine": "তোমার প্রকল্পের সংস্করণ রাখো আর ফিরিয়ে আনো",
   "beforeOpening": "{title} খোলার আগে",
-  "beforeOpeningUntitled": "অন্য প্রকল্প খোলার আগে"
+  "beforeOpeningUntitled": "অন্য প্রকল্প খোলার আগে",
+  "beforeRestoring": "{name} পুনরুদ্ধারের আগে",
+  "beforeGoingBack": "ফিরে যাওয়ার আগে"
 }

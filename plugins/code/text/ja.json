@@ -10,6 +10,9 @@
   "editLabel": "ブロックにするコード",
   "makeBlocks": "ブロックを作る",
   "cancel": "キャンセル",
+  "cancelQuestion": "ブロックを作らずに編集をやめますか？入力したコードは消えます。",
+  "cancelYes": "編集をやめる",
+  "cancelNo": "編集を続ける",
   "madeBlocks": "ブロックがコードと同じになりました。",
   "steps": {
     "makeBlocks": "コードからブロックを作る",
@@ -22,10 +25,12 @@
     "endOfCode": "{line} 行目：コードが早く終わりすぎています。( と { が全部閉じているかたしかめてください。",
     "unknownMethod": "{line} 行目：「mouse.{text}」は、コード表示が知らないブロックです。",
     "wrongParts": "{line} 行目：このブロックの部分がまちがっています。こう書いてください：{text}",
+    "noMouth": "{line} 行目：このブロックの中には、ブロックを入れられません。こう書いてください：{text}",
     "notCommand": "{line} 行目：このブロックは値を返すので、{text} のように、ほかのブロックの中に入れます。",
     "notValue": "{line} 行目：「mouse.{text}」は 1 つのブロックなので、( ) の中には入れられません。",
     "startAlone": "{line} 行目：{text} は、その async function の中のただ 1 つのブロックでなければなりません。",
     "nothingAfter": "{line} 行目：{text} の後には何も置けません。",
+    "loopHead": "{line} 行目：repeat ループは、0 から 1 つずつ数えます。こう書いてください：{text}",
     "loopName": "{line} 行目：repeat ループは、3 つの場所すべてで {text} という名前を使わなければなりません。",
     "tooDeep": "{line} 行目：コードの入れ子が深すぎて読めません。",
     "notFit": "{line} 行目：「{text}」の値はこのブロックに合いません。"

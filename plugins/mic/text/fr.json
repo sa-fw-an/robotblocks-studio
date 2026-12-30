@@ -7,10 +7,12 @@
   },
   "loudness": {
     "label": "niveau sonore",
-    "help": "À quel point le microphone entend la pièce fort maintenant, de 0 à 100. Le navigateur demande une fois le microphone quand tu appuies sur Jouer."
+    "help": "À quel point le microphone entend la pièce fort maintenant, de 0 à 100. Le navigateur demande une fois le microphone quand tu appuies sur Jouer.",
+    "searchWords": "microphone, volume, bruit"
   },
   "pitch-heard": {
     "label": "hauteur entendue",
-    "help": "La hauteur que le microphone entend maintenant, en hertz (Hz). 0 quand il n'entend rien."
+    "help": "La hauteur que le microphone entend maintenant, en hertz (Hz). 0 quand il n'entend rien.",
+    "searchWords": "microphone, chanter, accordeur"
   }
 }

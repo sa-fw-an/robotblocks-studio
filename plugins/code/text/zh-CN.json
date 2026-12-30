@@ -10,6 +10,9 @@
   "editLabel": "要变成积木的代码",
   "makeBlocks": "创建积木",
   "cancel": "取消",
+  "cancelQuestion": "不创建积木就停止编辑吗？你输入的代码会丢失。",
+  "cancelYes": "停止编辑",
+  "cancelNo": "继续编辑",
   "madeBlocks": "积木现在和代码一致了。",
   "steps": {
     "makeBlocks": "用代码创建积木",
@@ -22,10 +25,12 @@
     "endOfCode": "第 {line} 行：代码结束得太早了。检查每个 ( 和 { 是否都闭合了。",
     "unknownMethod": "第 {line} 行：“mouse.{text}”不是代码视图认识的积木。",
     "wrongParts": "第 {line} 行：这个积木的部分不对。要这样写：{text}",
+    "noMouth": "第 {line} 行：这个积木里面放不了别的积木。要这样写：{text}",
     "notCommand": "第 {line} 行：这个积木会给出一个值，所以要放在另一个积木里面，比如 {text}。",
     "notValue": "第 {line} 行：“mouse.{text}”是一个独立的积木，所以不能放在 ( ) 里面。",
     "startAlone": "第 {line} 行：{text} 必须是它所在的 async 函数里唯一的积木。",
     "nothingAfter": "第 {line} 行：{text} 后面不能再有任何东西。",
+    "loopHead": "第 {line} 行：repeat 循环从 0 开始，每次加一。要这样写：{text}",
     "loopName": "第 {line} 行：repeat 循环的三个地方都必须用名字 {text}。",
     "tooDeep": "第 {line} 行：代码嵌套得太深，读不了。",
     "notFit": "第 {line} 行：“{text}”的值不适合这个积木。"

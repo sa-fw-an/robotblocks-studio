@@ -17,7 +17,8 @@
     "done": "Fertig",
     "islandBadges": "Insel-Abzeichen",
     "badgeCount": "{count} von {total} Abzeichen",
-    "continue": "Die Reise fortsetzen"
+    "continue": "Die Reise fortsetzen",
+    "start": "Die Reise beginnen"
   },
   "lesson": {
     "check": "Meine Arbeit prüfen",
@@ -34,9 +35,11 @@
     "loaded": "Die Blöcke der Lektion sind in deinem Arbeitsbereich.",
     "turnOn": "Einschalten",
     "needsPlugins": "Für diese Lektion müssen diese Plugins eingeschaltet sein: {plugins}.",
+    "askReplace": "Wenn du diese Lektion öffnest, ersetzt sie dieses Projekt. Dein Projekt wird vorher aufbewahrt, als Speicherpunkt oder unter „Zuletzt gelöscht“. Weitermachen?",
     "replace": "Lektion öffnen",
     "cancel": "Abbrechen",
-    "more": "Mehr Aktionen"
+    "more": "Mehr Aktionen",
+    "openFailed": "Die Lektion konnte nicht geöffnet werden. Vielleicht hat dein Browser keinen Speicherplatz mehr."
   },
   "result": {
     "doneTitle": "Lektion geschafft",
@@ -94,7 +97,11 @@
     "edit": "Bearbeiten",
     "added": "Zu deinem Buch hinzugefügt.",
     "updated": "Dein Entdeckerbuch merkt sich die neue Fassung.",
-    "removed": "Aus deinem Buch entfernt."
+    "removed": "Aus deinem Buch entfernt.",
+    "deleteNoteTitle": "Diese Notiz löschen?",
+    "deleteNoteQuestion": "„{title}“ und alles, was darin steht, verschwindet für immer.",
+    "deleteEntryTitle": "Diesen Eintrag löschen?",
+    "deleteEntryQuestion": "Was du hier geschrieben hast, verschwindet für immer."
   },
   "story": {
     "title": "Die Inseln der verlorenen Melodie",

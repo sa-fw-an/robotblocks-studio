@@ -10,6 +10,9 @@
   "editLabel": "要做成積木的程式碼",
   "makeBlocks": "做成積木",
   "cancel": "取消",
+  "cancelQuestion": "不做成積木就停止編輯嗎？你輸入的程式碼會不見。",
+  "cancelYes": "停止編輯",
+  "cancelNo": "繼續編輯",
   "madeBlocks": "積木現在和程式碼一樣了。",
   "steps": {
     "makeBlocks": "用程式碼做成積木",
@@ -22,10 +25,12 @@
     "endOfCode": "第 {line} 行：程式碼太早結束了。檢查每個 ( 和 { 都有關起來。",
     "unknownMethod": "第 {line} 行：「mouse.{text}」不是程式碼檢視認識的積木。",
     "wrongParts": "第 {line} 行：這個積木的部分不對。要像這樣寫：{text}",
+    "noMouth": "第 {line} 行：這個積木裡面放不了別的積木。要像這樣寫：{text}",
     "notCommand": "第 {line} 行：這個積木會給出一個值，所以它要放在另一個積木裡面，例如 {text}。",
     "notValue": "第 {line} 行：「mouse.{text}」是一個獨立的積木，所以不能放在 ( ) 裡面。",
     "startAlone": "第 {line} 行：{text} 必須是它的 async function 裡唯一的積木。",
     "nothingAfter": "第 {line} 行：{text} 後面不能再有東西。",
+    "loopHead": "第 {line} 行：repeat 迴圈從 0 開始，每次加一。要像這樣寫：{text}",
     "loopName": "第 {line} 行：repeat 迴圈三個地方都必須用名稱 {text}。",
     "tooDeep": "第 {line} 行：程式碼一層包一層太深了，讀不懂。",
     "notFit": "第 {line} 行：「{text}」的值不適合這個積木。"

@@ -60,7 +60,8 @@
     "slots": {
       "color": "颜色"
     },
-    "help": "用一种颜色填满画面后面的舞台。"
+    "help": "用一种颜色填满画面后面的舞台。",
+    "searchWords": "颜色, 纸, 幕布"
   },
   "show-grid": {
     "label": "显示网格",
@@ -73,7 +74,8 @@
       "cartesian": "笛卡尔",
       "polar": "极坐标",
       "cartesian-polar": "笛卡尔和极坐标"
-    }
+    },
+    "searchWords": "图表, 坐标轴, 线条"
   },
   "scroll": {
     "label": "滚动",
@@ -81,7 +83,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "把视图在舞台上按 x 和 y 移动，让你看到画面的另一部分。"
+    "help": "把视图在舞台上按 x 和 y 移动，让你看到画面的另一部分。",
+    "searchWords": "移动, 视图"
   },
   "left": {
     "label": "左边",
@@ -101,11 +104,13 @@
   },
   "width": {
     "label": "宽度",
-    "help": "舞台有多宽，从左边缘到右边缘。"
+    "help": "舞台有多宽，从左边缘到右边缘。",
+    "searchWords": "大小, 屏幕"
   },
   "height": {
     "label": "高度",
-    "help": "舞台有多高，从下边缘到上边缘。"
+    "help": "舞台有多高，从下边缘到上边缘。",
+    "searchWords": "大小, 屏幕, 高"
   },
   "fixed-color": {
     "label": "颜色",

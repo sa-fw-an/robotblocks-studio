@@ -17,7 +17,8 @@
     "done": "완료",
     "islandBadges": "섬 배지",
     "badgeCount": "배지 {total}개 중 {count}개",
-    "continue": "모험 계속하기"
+    "continue": "모험 계속하기",
+    "start": "모험 시작하기"
   },
   "lesson": {
     "check": "내 작품 확인",
@@ -34,9 +35,11 @@
     "loaded": "레슨 블록이 작업 공간에 들어왔어요.",
     "turnOn": "켜기",
     "needsPlugins": "이 레슨을 하려면 이 플러그인을 켜야 해요: {plugins}.",
+    "askReplace": "이 레슨을 열면 지금 프로젝트 자리에 들어가요. 그 전에 프로젝트를 저장 지점이나 '최근에 지운 것'에 남겨 둬요. 계속할까요?",
     "replace": "이 레슨 열기",
     "cancel": "취소",
-    "more": "동작 더 보기"
+    "more": "동작 더 보기",
+    "openFailed": "레슨을 열 수 없었어요. 브라우저의 저장 공간이 부족할 수 있어요."
   },
   "result": {
     "doneTitle": "레슨 완료",
@@ -94,7 +97,11 @@
     "edit": "고치기",
     "added": "책에 더했어요.",
     "updated": "탐험 책이 새로 고친 내용을 기억해요.",
-    "removed": "책에서 지웠어요."
+    "removed": "책에서 지웠어요.",
+    "deleteNoteTitle": "이 메모를 지울까요?",
+    "deleteNoteQuestion": "“{title}” 메모와 그 안에 쓴 모든 내용이 완전히 사라져요.",
+    "deleteEntryTitle": "이 기록을 지울까요?",
+    "deleteEntryQuestion": "여기에 쓴 내용이 완전히 사라져요."
   },
   "story": {
     "1": "모험에는 팀이 필요해요! 라이라는 겁 없는 탐험가이고, 춘은 라이라의 명랑한 음악 로봇이에요. 춘은 어디에나 숨어 있는 멜로디를 들을 수 있어요.",

@@ -3,7 +3,8 @@
   "description": "Layihənin hansı bloklardan istifadə etdiyini göstərən diaqram və onun çaldıqları və çəkdikləri haqqında rəqəmlər.",
   "statistics": {
     "label": "statistika",
-    "help": "Statistika alətini açmaq üçün kliklə: layihənin istifadə etdiyi blokların diaqramı və onun çaldığı notalar, təbillər və tısbağa hərəkətləri haqqında rəqəmlər."
+    "help": "Statistika alətini açmaq üçün kliklə: layihənin istifadə etdiyi blokların diaqramı və onun çaldığı notalar, təbillər və tısbağa hərəkətləri haqqında rəqəmlər.",
+    "searchWords": "say, diaqram, hesabat"
   },
   "refresh": "Yenilə",
   "counted": "Statistika yeniləndi.",

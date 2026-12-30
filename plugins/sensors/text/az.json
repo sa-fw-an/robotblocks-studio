@@ -15,18 +15,21 @@
     "slots": {
       "key": "düymə"
     },
-    "help": "Proqram işləyərkən hər dəfə düymə basılanda öz dəstini icra edir. a və ya ArrowUp kimi düymə yaz, ya da istənilən düymə üçün boş saxla."
+    "help": "Proqram işləyərkən hər dəfə düymə basılanda öz dəstini icra edir. a və ya ArrowUp kimi düymə yaz, ya da istənilən düymə üçün boş saxla.",
+    "searchWords": "klaviatura, hadisə, bas"
   },
   "when-clicked": {
     "label": "səhnəyə klikləndikdə",
-    "help": "Proqram işləyərkən hər dəfə səhnəyə klikləndikdə öz dəstini icra edir."
+    "help": "Proqram işləyərkən hər dəfə səhnəyə klikləndikdə öz dəstini icra edir.",
+    "searchWords": "hadisə, siçan, bas, toxun"
   },
   "when-turtle-clicked": {
     "label": "tısbağaya klikləndikdə",
     "slots": {
       "turtle": "tısbağa"
     },
-    "help": "Tısbağaya klikləndikdə öz dəstini icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla."
+    "help": "Tısbağaya klikləndikdə öz dəstini icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla.",
+    "searchWords": "hadisə, siçan, bas, toxun"
   },
   "when-cursor-over": {
     "label": "kursor tısbağanın üstündə olanda",
@@ -58,7 +61,8 @@
   },
   "key": {
     "label": "düymə",
-    "help": "Son basılan düymə, məsələn a və ya ArrowLeft. Düymə basılana qədər boşdur."
+    "help": "Son basılan düymə, məsələn a və ya ArrowLeft. Düymə basılana qədər boşdur.",
+    "searchWords": "klaviatura, bas"
   },
   "key-code": {
     "label": "düymə kodu",
@@ -66,23 +70,28 @@
   },
   "mouse-x": {
     "label": "kursorun x koordinatı",
-    "help": "Siçanın səhnədə soldan sağa harada olduğu. Səhnədən kənarda olanda 0."
+    "help": "Siçanın səhnədə soldan sağa harada olduğu. Səhnədən kənarda olanda 0.",
+    "searchWords": "siçan, mövqe, toxun"
   },
   "mouse-y": {
     "label": "kursorun y koordinatı",
-    "help": "Siçanın səhnədə yuxarıdan aşağıya harada olduğu. Səhnədən kənarda olanda 0."
+    "help": "Siçanın səhnədə yuxarıdan aşağıya harada olduğu. Səhnədən kənarda olanda 0.",
+    "searchWords": "siçan, mövqe, toxun"
   },
   "mouse-down": {
     "label": "siçan düyməsi",
-    "help": "Siçan düyməsi səhnədə basılı olduqca bəli."
+    "help": "Siçan düyməsi səhnədə basılı olduqca bəli.",
+    "searchWords": "klik, bas, toxun"
   },
   "time": {
     "label": "vaxt",
-    "help": "Bu axının neçə saniyədir işlədiyi."
+    "help": "Bu axının neçə saniyədir işlədiyi.",
+    "searchWords": "saat, taymer, saniyə"
   },
   "pixel-color": {
     "label": "piksel rəngi",
-    "help": "Tısbağanın altındakı səhnə rəngi, 0-dan 100-ə qədər rəng tonu kimi."
+    "help": "Tısbağanın altındakı səhnə rəngi, 0-dan 100-ə qədər rəng tonu kimi.",
+    "searchWords": "rəng, toxunma, hiss et"
   },
   "pixel-red": {
     "label": "piksel qırmızısı",
@@ -101,10 +110,12 @@
     "slots": {
       "question": "sual"
     },
-    "help": "Pəncərədə sual göstərir və cavab verilənə qədər gözləyir. Sonra cavab bloku yazılanı verir."
+    "help": "Pəncərədə sual göstərir və cavab verilənə qədər gözləyir. Sonra cavab bloku yazılanı verir.",
+    "searchWords": "sual, giriş, yaz"
   },
   "answer": {
     "label": "cavab",
-    "help": "Bu axında soruş blokuna yazılan son cavab: ədəd kimi oxunursa ədəd, yoxsa mətn. Heç bir cavabdan əvvəl 0."
+    "help": "Bu axında soruş blokuna yazılan son cavab: ədəd kimi oxunursa ədəd, yoxsa mətn. Heç bir cavabdan əvvəl 0.",
+    "searchWords": "cavabla, giriş, yazılan"
   }
 }

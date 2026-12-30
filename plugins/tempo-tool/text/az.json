@@ -6,7 +6,8 @@
   },
   "tempo": {
     "label": "temp",
-    "help": "Temp alətini açmaq üçün kliklə. O, içindəki hər tempi təyin et və ya ümumi temp bloku üçün metronom göstərir."
+    "help": "Temp alətini açmaq üçün kliklə. O, içindəki hər tempi təyin et və ya ümumi temp bloku üçün metronom göstərir.",
+    "searchWords": "sürət, bpm, metronom"
   },
   "play": "Səsləndir",
   "stop": "Dayandır",

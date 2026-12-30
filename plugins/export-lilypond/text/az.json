@@ -33,6 +33,7 @@
     "slots": {
       "file": "fayl"
     },
-    "help": "Bu işləmənin indiyədək çaldığı musiqini LilyPond faylı kimi saxlayır."
+    "help": "Bu işləmənin indiyədək çaldığı musiqini LilyPond faylı kimi saxlayır.",
+    "searchWords": "ixrac, not yazısı, endir"
   }
 }

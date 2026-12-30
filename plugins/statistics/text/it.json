@@ -3,7 +3,8 @@
   "description": "Un grafico dei blocchi che usa il tuo progetto, e numeri su cosa suona e disegna.",
   "statistics": {
     "label": "statistiche",
-    "help": "Clicca per aprire lo strumento Statistiche: un grafico dei blocchi che usa il tuo progetto, e numeri sulle note, i tamburi e i movimenti delle tartarughe che suona."
+    "help": "Clicca per aprire lo strumento Statistiche: un grafico dei blocchi che usa il tuo progetto, e numeri sulle note, i tamburi e i movimenti delle tartarughe che suona.",
+    "searchWords": "contare, grafico, resoconto"
   },
   "refresh": "Aggiorna",
   "counted": "Statistiche aggiornate.",

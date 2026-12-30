@@ -9,7 +9,8 @@
     "slots": {
       "columns": "passos"
     },
-    "help": "Clique para abrir a ferramenta Arpejo, uma grade com este número de passos. Cada nota de dentro toca uma vez por passo, subindo os semitons do passo."
+    "help": "Clique para abrir a ferramenta Arpejo, uma grade com este número de passos. Cada nota de dentro toca uma vez por passo, subindo os semitons do passo.",
+    "searchWords": "acorde quebrado, padrão"
   },
   "play": "Executar",
   "stop": "Parar",

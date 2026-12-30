@@ -1,1 +1,45 @@
-{}
+{
+  "title": "跟唱",
+  "description": "用大字显示歌曲的歌词，唱到哪个字就亮起哪个字。",
+  "toolLine": "跟着亮起的歌词唱歌",
+  "start": "开始跟唱",
+  "stop": "停止",
+  "resume": "继续",
+  "addExample": "添加示例歌曲",
+  "full": "全屏",
+  "leaveFull": "退出全屏",
+  "fullRefused": "这个浏览器不能使用整个屏幕，所以歌词会占满页面。按 Escape 或“退出全屏”返回。",
+  "startsIn": "{seconds} 秒后开始",
+  "singingIn": "{seconds} 秒后开始唱",
+  "allWords": "全部歌词",
+  "wordsComing": "唱到的歌词会显示在这里。",
+  "voiceLabel": "谁的歌词",
+  "everyVoice": "所有人",
+  "voiceNumber": "声部 {number}",
+  "verseLabel": "段落",
+  "verseTurns": "逐段演唱",
+  "verseNumber": "第 {number} 段",
+  "empty": {
+    "title": "这个项目还没有可以唱的歌词。",
+    "first": "在“音符”积木里面、音高的下面，放一个“打印”积木。",
+    "second": "输入在这个音符上唱的字词。如果一个词要接到下一个音符，就在末尾加上 -，比如“太-”和“阳”。",
+    "orExample": "也可以添加一首示例歌曲，看看它是怎么做的。"
+  },
+  "status": {
+    "empty": "还没有可以唱的歌词。",
+    "reading": "正在读取歌词…",
+    "ready": "准备好唱了。",
+    "singing": "正在唱。",
+    "paused": "已暂停。",
+    "surprise": "这首歌每次都有点不同，所以歌词会在唱到时显示。",
+    "someVoices": "这里有很多声部，所以只显示接下来三个声部的歌词。选择一个声部，就只看它的歌词。",
+    "cut": "这首歌很长，后面的歌词会在唱到时显示。",
+    "noPlay": "按“播放”时没有东西会开始。请先把音符放进“开始”积木里。"
+  },
+  "example": {
+    "words": "跟 我 唱， 跟 我 唱， 大- 家 拍- 手 数 到 三。 天 亮 了， 天 蓝 蓝， 快- 乐 的 歌 一- 起 唱。"
+  },
+  "steps": {
+    "example": "添加示例歌曲"
+  }
+}

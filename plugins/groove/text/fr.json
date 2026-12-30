@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Groove",
+  "description": "Fais swinguer tout le morceau, ou donne l'impression que des personnes le jouent.",
+  "toolLine": "Assouplis le rythme du morceau sans changer un seul bloc",
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "reset": "Remettre à 0",
+  "swing": {
+    "label": "Swing",
+    "help": "Les notes à contretemps arrivent plus tard : longue, courte, longue, courte. 100 donne un vrai swing de jazz."
+  },
+  "humanTouch": {
+    "label": "Touche humaine",
+    "help": "Chaque note arrive un tout petit peu en retard, et un peu plus fort ou plus doucement, comme quand une personne joue."
+  },
+  "status": {
+    "none": "Il n'y a pas encore de blocs à jouer. Ajoute des notes pour entendre un groove.",
+    "straight": "Le morceau joue exactement comme il est écrit. Bouge un curseur pendant qu'il joue pour entendre le changement.",
+    "on": "Le groove est seulement dans le son. Tes blocs et ta partition restent comme ils sont."
+  }
+}

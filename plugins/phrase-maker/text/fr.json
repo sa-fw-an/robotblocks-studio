@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "créateur de phrases",
-    "help": "Clique dessus pour ouvrir le Créateur de phrases. Les blocs hauteur, tambour et rythme à l'intérieur choisissent ses lignes et ses colonnes."
+    "help": "Clique dessus pour ouvrir le Créateur de phrases. Les blocs hauteur, tambour et rythme à l'intérieur choisissent ses lignes et ses colonnes.",
+    "searchWords": "mélodie, matrice, grille, air"
   },
   "tool": {
     "grid": "Grille de la phrase",

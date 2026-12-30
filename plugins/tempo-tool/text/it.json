@@ -6,7 +6,8 @@
   },
   "tempo": {
     "label": "tempo",
-    "help": "Clicca per aprire lo strumento Tempo. Mostra un metronomo per ogni blocco imposta tempo o tempo generale che ha dentro."
+    "help": "Clicca per aprire lo strumento Tempo. Mostra un metronomo per ogni blocco imposta tempo o tempo generale che ha dentro.",
+    "searchWords": "velocità, bpm, metronomo"
   },
   "play": "Suona",
   "stop": "Ferma",

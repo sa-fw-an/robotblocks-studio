@@ -6,7 +6,8 @@
   },
   "lego-scanner": {
     "label": "scanner lego",
-    "help": "Clicca per aprire lo Scanner LEGO. Scatta o scegli una foto di mattoncini colorati su uno sfondo semplice: ogni mattoncino diventa una nota."
+    "help": "Clicca per aprire lo Scanner LEGO. Scatta o scegli una foto di mattoncini colorati su uno sfondo semplice: ogni mattoncino diventa una nota.",
+    "searchWords": "mattoncini, telecamera, foto"
   },
   "choosePicture": "Scegli un'immagine",
   "columns": "Colonne",

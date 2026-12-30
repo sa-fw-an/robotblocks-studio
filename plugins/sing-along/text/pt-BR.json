@@ -26,6 +26,7 @@
     "orExample": "Ou adicione uma música de exemplo para ver como ela é feita."
   },
   "status": {
+    "empty": "Ainda não há letra para cantar.",
     "reading": "Lendo a letra…",
     "ready": "Pronto para cantar.",
     "singing": "Cantando.",
@@ -34,6 +35,9 @@
     "someVoices": "Muitas vozes cantam aqui, então aparece a letra das próximas três. Escolha uma voz para ver só a letra dela.",
     "cut": "Esta música é muito longa. O resto da letra aparece enquanto é cantado.",
     "noPlay": "Nada começa ao executar. Coloque primeiro as notas dentro de um bloco “iniciar”."
+  },
+  "example": {
+    "words": "Can- te já, can- te já, ba- ta pal- mas, um, dois, três. Sol e mar, luz e paz, a can- ção é pra vo- cês."
   },
   "steps": {
     "example": "Adicionar uma música de exemplo"

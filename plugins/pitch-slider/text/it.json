@@ -6,7 +6,8 @@
   },
   "pitch-slider": {
     "label": "cursore dell'altezza",
-    "help": "Clicca per aprire il Cursore dell'altezza. Ogni blocco hertz che ha dentro dà un cursore da un'ottava sotto la sua frequenza a un'ottava sopra."
+    "help": "Clicca per aprire il Cursore dell'altezza. Ogni blocco hertz che ha dentro dà un cursore da un'ottava sotto la sua frequenza a un'ottava sopra.",
+    "searchWords": "scivolare, hertz, suono"
   },
   "save": "Salva come azione",
   "hint": "Trascina un cursore, o usa i tasti freccia (Shift per un'ottava).",

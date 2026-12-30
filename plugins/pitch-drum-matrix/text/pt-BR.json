@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "matriz de altura e bateria",
-    "help": "Clique para abrir a Matriz de altura e bateria. Os blocos de altura de dentro são as linhas, e os blocos de bateria são as colunas."
+    "help": "Clique para abrir a Matriz de altura e bateria. Os blocos de altura de dentro são as linhas, e os blocos de bateria são as colunas.",
+    "searchWords": "mapear, grade, percussão, tambor"
   },
   "play": "Executar",
   "stop": "Parar",
@@ -45,6 +46,7 @@
     "dog": "cachorro",
     "duck": "pato"
   },
+  "toolDescription": "Escolha uma bateria para cada altura",
   "more": "Mais ações",
   "emptyStatus": "Aperte um quadrado para dar uma bateria a uma altura",
   "pairStatus": "{pitch} toca {drum}",

@@ -6,7 +6,8 @@
   },
   "pitch-slider": {
     "label": "Tonhöhen-Schieberegler",
-    "help": "Klicke, um den Tonhöhen-Schieberegler zu öffnen. Jeder Hertz-Block darin gibt einen Schieberegler von einer Oktave unter seiner Frequenz bis zu einer Oktave darüber."
+    "help": "Klicke, um den Tonhöhen-Schieberegler zu öffnen. Jeder Hertz-Block darin gibt einen Schieberegler von einer Oktave unter seiner Frequenz bis zu einer Oktave darüber.",
+    "searchWords": "gleiten, Hertz, Klang"
   },
   "save": "Als Aktion speichern",
   "hint": "Zieh einen Schieberegler oder benutze die Pfeiltasten (Shift: eine Oktave).",

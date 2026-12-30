@@ -30,5 +30,7 @@
   "storageFailed": "سیو پوائنٹس اس براؤزر میں نہیں لکھے جا سکے۔ شاید اس کی جگہ بھر گئی ہے۔",
   "toolLine": "اپنے پروجیکٹ کے ورژن رکھیں اور واپس لائیں",
   "beforeOpening": "{title} کھولنے سے پہلے",
-  "beforeOpeningUntitled": "دوسرا پروجیکٹ کھولنے سے پہلے"
+  "beforeOpeningUntitled": "دوسرا پروجیکٹ کھولنے سے پہلے",
+  "beforeRestoring": "{name} بحال کرنے سے پہلے",
+  "beforeGoingBack": "واپس جانے سے پہلے"
 }

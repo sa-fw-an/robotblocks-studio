@@ -17,7 +17,8 @@
     "done": "Feita",
     "islandBadges": "Medalhas das ilhas",
     "badgeCount": "{count} de {total} medalhas",
-    "continue": "Continuar a aventura"
+    "continue": "Continuar a aventura",
+    "start": "Começar a aventura"
   },
   "lesson": {
     "check": "Conferir meu trabalho",
@@ -34,9 +35,11 @@
     "loaded": "Os blocos da lição estão na sua área de trabalho.",
     "turnOn": "Ligar",
     "needsPlugins": "Esta lição precisa destes plugins ligados: {plugins}.",
+    "askReplace": "Abrir esta lição a coloca no lugar deste projeto. Antes, o seu projeto é guardado como ponto de salvamento ou em Excluídos há pouco. Continuar?",
     "replace": "Abrir a lição",
     "cancel": "Cancelar",
-    "more": "Mais ações"
+    "more": "Mais ações",
+    "openFailed": "Não foi possível abrir a lição. Talvez o seu navegador esteja sem espaço."
   },
   "result": {
     "doneTitle": "Lição concluída",
@@ -94,7 +97,11 @@
     "edit": "Editar",
     "added": "Adicionado ao seu livro.",
     "updated": "Seu Livro de Explorador guardou a nova versão.",
-    "removed": "Tirado do seu livro."
+    "removed": "Tirado do seu livro.",
+    "deleteNoteTitle": "Apagar esta anotação?",
+    "deleteNoteQuestion": "“{title}” e tudo o que está escrito nela somem para sempre.",
+    "deleteEntryTitle": "Apagar este registro?",
+    "deleteEntryQuestion": "O que você escreveu aqui some para sempre."
   },
   "story": {
     "title": "As Ilhas da Melodia Perdida",

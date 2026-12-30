@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "matrice altezza-batteria",
-    "help": "Clicca per aprire la Matrice altezza-batteria. I blocchi altezza che ha dentro sono le sue righe e i blocchi tamburo le sue colonne."
+    "help": "Clicca per aprire la Matrice altezza-batteria. I blocchi altezza che ha dentro sono le sue righe e i blocchi tamburo le sue colonne.",
+    "searchWords": "associare, griglia, percussioni, batteria"
   },
   "play": "Suona",
   "stop": "Ferma",
@@ -45,6 +46,7 @@
     "dog": "cane",
     "duck": "anatra"
   },
+  "toolDescription": "Scegli un tamburo per ogni altezza",
   "more": "Altre azioni",
   "emptyStatus": "Premi un quadrato per dare un tamburo a un'altezza",
   "pairStatus": "{pitch} suona {drum}",

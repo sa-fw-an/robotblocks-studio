@@ -17,7 +17,8 @@
     "done": "Fatto",
     "islandBadges": "Distintivi delle isole",
     "badgeCount": "{count} distintivi su {total}",
-    "continue": "Continua la missione"
+    "continue": "Continua la missione",
+    "start": "Inizia la missione"
   },
   "lesson": {
     "check": "Controlla il mio lavoro",
@@ -34,9 +35,11 @@
     "loaded": "I blocchi della lezione sono nel tuo spazio di lavoro.",
     "turnOn": "Accendi",
     "needsPlugins": "Questa lezione ha bisogno di questi plugin attivi: {plugins}.",
+    "askReplace": "Aprire questa lezione la mette al posto di questo progetto. Prima il tuo progetto viene conservato, come punto di salvataggio o in Eliminati di recente. Continuare?",
     "replace": "Apri la lezione",
     "cancel": "Annulla",
-    "more": "Altre azioni"
+    "more": "Altre azioni",
+    "openFailed": "Non è stato possibile aprire la lezione. Forse il tuo browser non ha più spazio."
   },
   "result": {
     "doneTitle": "Lezione completata",
@@ -94,7 +97,11 @@
     "edit": "Modifica",
     "added": "Aggiunto al tuo libro.",
     "updated": "Il tuo Libro dell'esploratore ricorda la nuova versione.",
-    "removed": "Tolto dal tuo libro."
+    "removed": "Tolto dal tuo libro.",
+    "deleteNoteTitle": "Eliminare questo appunto?",
+    "deleteNoteQuestion": "“{title}” e tutto quello che c'è scritto spariranno per sempre.",
+    "deleteEntryTitle": "Eliminare questa voce?",
+    "deleteEntryQuestion": "Quello che hai scritto qui sparirà per sempre."
   },
   "story": {
     "title": "Le Isole della Melodia Perduta",

@@ -60,7 +60,8 @@
     "slots": {
       "color": "couleur"
     },
-    "help": "Remplit la scène derrière le dessin avec une couleur."
+    "help": "Remplit la scène derrière le dessin avec une couleur.",
+    "searchWords": "couleur, papier, décor"
   },
   "show-grid": {
     "label": "montrer la grille",
@@ -73,7 +74,8 @@
       "cartesian": "cartésienne",
       "polar": "polaire",
       "cartesian-polar": "cartésienne et polaire"
-    }
+    },
+    "searchWords": "graphique, axes, lignes, quadrillage"
   },
   "scroll": {
     "label": "faire défiler",
@@ -81,7 +83,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Déplace la vue sur la scène de x et y, pour voir une autre partie du dessin."
+    "help": "Déplace la vue sur la scène de x et y, pour voir une autre partie du dessin.",
+    "searchWords": "bouger, vue, déplacer"
   },
   "left": {
     "label": "gauche",
@@ -101,11 +104,13 @@
   },
   "width": {
     "label": "largeur",
-    "help": "La largeur de la scène, du bord gauche au bord droit."
+    "help": "La largeur de la scène, du bord gauche au bord droit.",
+    "searchWords": "taille, écran, large"
   },
   "height": {
     "label": "hauteur",
-    "help": "La hauteur de la scène, du bord du bas au bord du haut."
+    "help": "La hauteur de la scène, du bord du bas au bord du haut.",
+    "searchWords": "taille, écran, haut"
   },
   "fixed-color": {
     "label": "couleur",

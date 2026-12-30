@@ -1,10 +1,23 @@
 {
   "title": "믹서",
+  "description": "묶음마다 얼마나 크게 연주할지 정하고, 음소거하거나 솔로로 들어요.",
+  "toolLine": "묶음마다 소리 크기를 맞춰요",
   "play": "재생",
   "stop": "정지",
+  "song": "노래 전체",
+  "stacks": "소리를 내는 묶음",
   "turtle": "거북이 {number}",
+  "volumeOf": "{name} 음량",
   "mute": "음소거",
   "muteOf": "음소거: {name}",
   "solo": "솔로",
-  "soloOf": "솔로: {name}"
+  "soloOf": "솔로: {name}",
+  "showBlocks": "{name}: 블록 보기",
+  "noStacks": "시작 블록에 음표를 넣으면 여기에 음량이 보여요.",
+  "status": {
+    "none": "아직 소리를 내는 것이 없어요.",
+    "all": "슬라이더를 끌어서 소리의 균형을 바꿔요. 그리기만 하는 묶음은 나오지 않아요.",
+    "muted": "묶음 {count}개 중 {heard}개가 들려요. 나머지는 음소거됐어요.",
+    "solo": "솔로가 켜져 있어요. 묶음 {count}개 중 {heard}개가 들려요."
+  }
 }

@@ -9,7 +9,8 @@
     "slots": {
       "columns": "passi"
     },
-    "help": "Clicca per aprire lo strumento Arpeggio, una griglia con questo numero di passi. Ogni nota dentro suona una volta per passo, alzata dei semitoni di quel passo."
+    "help": "Clicca per aprire lo strumento Arpeggio, una griglia con questo numero di passi. Ogni nota dentro suona una volta per passo, alzata dei semitoni di quel passo.",
+    "searchWords": "accordo spezzato, schema"
   },
   "play": "Suona",
   "stop": "Ferma",

@@ -3,7 +3,8 @@
   "description": "把每只乌龟现在的声音形状显示成移动的波形。",
   "oscilloscope": {
     "label": "示波器",
-    "help": "点击打开示波器：看每只乌龟现在声音的形状。"
+    "help": "点击打开示波器：看每只乌龟现在声音的形状。",
+    "searchWords": "波形, 看声音"
   },
   "zoomIn": "放大",
   "zoomOut": "缩小",

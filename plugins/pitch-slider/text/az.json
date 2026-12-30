@@ -6,7 +6,8 @@
   },
   "pitch-slider": {
     "label": "səsin yüksəkliyi sürgüsü",
-    "help": "Səsin yüksəkliyi sürgüsünü açmaq üçün kliklə. İçindəki hər hers bloku öz tezliyindən bir oktava aşağıdan bir oktava yuxarıya qədər sürgü verir."
+    "help": "Səsin yüksəkliyi sürgüsünü açmaq üçün kliklə. İçindəki hər hers bloku öz tezliyindən bir oktava aşağıdan bir oktava yuxarıya qədər sürgü verir.",
+    "searchWords": "sürüşmə, hers, səs"
   },
   "save": "Əməliyyat kimi yadda saxla",
   "hint": "Sürgünü dart və ya ox düymələrindən istifadə et (oktava üçün Shift).",

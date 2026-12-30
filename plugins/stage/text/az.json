@@ -60,7 +60,8 @@
     "slots": {
       "color": "rəng"
     },
-    "help": "Səhnəni rəsmin arxasında rənglə doldurur."
+    "help": "Səhnəni rəsmin arxasında rənglə doldurur.",
+    "searchWords": "rəng, kağız, arxa plan"
   },
   "show-grid": {
     "label": "toru göstər",
@@ -73,7 +74,8 @@
       "cartesian": "Dekart",
       "polar": "qütb",
       "cartesian-polar": "Dekart və qütb"
-    }
+    },
+    "searchWords": "qrafik, oxlar, xətlər"
   },
   "scroll": {
     "label": "sürüşdür",
@@ -81,7 +83,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Görünüşü səhnədə x və y qədər sürüşdürür ki, rəsmin başqa hissəsini görəsən."
+    "help": "Görünüşü səhnədə x və y qədər sürüşdürür ki, rəsmin başqa hissəsini görəsən.",
+    "searchWords": "hərəkət, görünüş"
   },
   "left": {
     "label": "sol",
@@ -101,11 +104,13 @@
   },
   "width": {
     "label": "en",
-    "help": "Səhnənin sol kənardan sağ kənara qədər eni."
+    "help": "Səhnənin sol kənardan sağ kənara qədər eni.",
+    "searchWords": "ölçü, ekran"
   },
   "height": {
     "label": "hündürlük",
-    "help": "Səhnənin aşağı kənardan yuxarı kənara qədər hündürlüyü."
+    "help": "Səhnənin aşağı kənardan yuxarı kənara qədər hündürlüyü.",
+    "searchWords": "ölçü, ekran, hündür"
   },
   "fixed-color": {
     "label": "rəng",
