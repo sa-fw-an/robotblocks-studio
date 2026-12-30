@@ -15,6 +15,7 @@
     "newName": "新名稱",
     "files": "檔案",
     "noFiles": "這個專案還沒有檔案。",
+    "howToAddFile": "要新增檔案，請用積木下方的「{add}」。",
     "problems": {
       "unreadable": "這個值讀不懂，所以保留上一個正確的值。",
       "tooSmall": "請選 {min} 或更大的數。",

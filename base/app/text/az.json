@@ -15,6 +15,7 @@
     "newName": "Yeni ad",
     "files": "Fayllar",
     "noFiles": "Bu layihədə hələ fayl yoxdur.",
+    "howToAddFile": "Fayl əlavə etmək üçün blokların altındakı “{add}” düyməsindən istifadə edin.",
     "problems": {
       "unreadable": "Bunu oxumaq olmur, ona görə son düzgün dəyər qalır.",
       "tooSmall": "{min} və ya daha çox seç.",

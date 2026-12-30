@@ -15,6 +15,7 @@
     "newName": "Novo nome",
     "files": "Arquivos",
     "noFiles": "Este projeto ainda não tem arquivos.",
+    "howToAddFile": "Para adicionar um, use “{add}” abaixo dos blocos.",
     "problems": {
       "unreadable": "Não dá para ler isso, então o último valor certo continua.",
       "tooSmall": "Escolha {min} ou mais.",

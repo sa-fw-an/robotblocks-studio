@@ -15,6 +15,7 @@
     "newName": "새 이름",
     "files": "파일",
     "noFiles": "이 프로젝트에는 아직 파일이 없어요.",
+    "howToAddFile": "파일을 넣으려면 블록 아래의 “{add}”를 사용하세요.",
     "problems": {
       "unreadable": "읽을 수 없어서 마지막으로 올바른 값을 그대로 둬요.",
       "tooSmall": "{min} 이상을 고르세요.",

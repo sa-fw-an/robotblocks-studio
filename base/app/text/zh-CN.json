@@ -15,6 +15,7 @@
     "newName": "新名称",
     "files": "文件",
     "noFiles": "这个项目还没有文件。",
+    "howToAddFile": "要添加文件，请用积木下方的“{add}”。",
     "problems": {
       "unreadable": "这个值读不出来，所以保留上一个正确的值。",
       "tooSmall": "请选 {min} 或更大的数。",
