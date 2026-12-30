@@ -50,6 +50,23 @@ test('a silence before a heard note is a rest timed from the end of the note bef
   expect([heads[1]?.source?.at, heads[1]?.source?.seconds]).toEqual([1, 1]);
 });
 
+test("a drum an action plays over a note is written at the note, and moves neither staff's bars", () => {
+  const drums = { pitches: [], drums: [{ instrument: 'drums.snare', block: 'd1' }] };
+  const notes = [
+    heard([0, 1], [1, 4]),
+    heard([0, 1], [1, 8], drums),
+    heard([1, 4], [1, 4]),
+    heard([1, 4], [1, 8], drums),
+  ];
+
+  const { pitch, kit } = writeHeard(MUSIC, notes, undefined, writeDrum);
+  const lengths = (part: typeof kit) => part?.measures[0]?.notes.map(({ length }) => length);
+
+  expect(lengths(pitch)).toEqual([makeFraction(1, 4), makeFraction(1, 4)]);
+  expect(kit?.measures[0]?.notes.map((note) => note.drums.length)).toEqual([1, 0, 1]);
+  expect(lengths(kit)).toEqual([makeFraction(1, 8), makeFraction(1, 8), makeFraction(1, 8)]);
+});
+
 test('heard drums split into the kit and the percussion line, each keeping its own blocks', () => {
   const drums = [
     { instrument: 'drums.snare', block: 'd1' },

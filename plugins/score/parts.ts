@@ -3,7 +3,7 @@ import type { Fraction } from '@rbs/plugin-api';
 import { lyricsOf } from './lyrics';
 import { barLengthOf, layOutMeasures } from './measures';
 import { marksOf } from './note-marks';
-import { eventsOf } from './part-events';
+import { eventsOf, notesOnStaff } from './part-events';
 import type { PartState } from './part-events';
 import type { PlayedNote, PlayedPitch, PlayedThread } from './played-notes';
 import type { WriteDrum } from './score-drum';
@@ -77,10 +77,11 @@ function tiedPitchesOf(written: readonly PlayedPitch[], next: PlayedNote | undef
 /** A thread's pitches as one part, or undefined when it played none. */
 export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart | undefined {
   const { key, meter } = frame.start;
+  const notes = notesOnStaff(thread.notes, (note) => note.pitches.length > 0);
   // Only the pitches carry markings and words; the drum staff has none.
-  const marks = marksOf(thread.notes);
-  const lyrics = lyricsOf(thread.notes);
-  const events = eventsOf(thread.notes, frame.start, (note, index, keyThen) => {
+  const marks = marksOf(notes);
+  const lyrics = lyricsOf(notes);
+  const events = eventsOf(notes, frame.start, (note, index, keyThen) => {
     const spelling = { a4: frame.a4, isFlat: keyThen.fifths < 0 };
     const noteMarks = marks[index];
     const noteLyrics = lyrics[index] ?? [];
@@ -97,7 +98,7 @@ export function pitchedPart(thread: PlayedThread, frame: PartFrame): ScorePart |
       ),
       ...(noteMarks === undefined ? {} : { marks: noteMarks }),
       ...(noteLyrics.length === 0 ? {} : { lyrics: noteLyrics }),
-      ...tiedPitchesOf(written, thread.notes[index + 1]),
+      ...tiedPitchesOf(written, notes[index + 1]),
     };
   });
   const pitches = events.flatMap((event) => event.pitches);
@@ -125,10 +126,9 @@ export function drumPart(
   staff: ScoreDrum['staff'],
 ): ScorePart | undefined {
   const drumsOf = (note: PlayedNote) => note.drums.map((drum) => frame.writeDrum(drum));
-  if (thread.notes.every((note) => drumsOf(note).every((drum) => drum.staff !== staff))) {
-    return undefined;
-  }
-  const events = eventsOf(thread.notes, frame.start, (note) => {
+  const isOnStaff = (note: PlayedNote) => drumsOf(note).some((drum) => drum.staff === staff);
+  if (!thread.notes.some(isOnStaff)) return undefined;
+  const events = eventsOf(notesOnStaff(thread.notes, isOnStaff), frame.start, (note) => {
     const drums = drumsOf(note);
     return {
       pitches: [],
