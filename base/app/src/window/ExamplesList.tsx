@@ -35,15 +35,17 @@ function problemText(error: unknown, findText: FindText): string | undefined {
 // Opens one example at a time, and keeps the words of the last problem. Cancel opens nothing.
 function useExampleOpen(props: ExamplesListProps) {
   const { storage, findText, announcer, onOpened } = props;
-  const [isOpening, setIsOpening] = useState(false);
+  const [isAsked, setIsAsked] = useState(false);
+  const [openingTitle, setOpeningTitle] = useState<string>();
   const [problem, setProblem] = useState('');
   const { askHowToOpen, dialogs } = useOpening(storage, findText);
 
   async function open(example: ExampleProject): Promise<void> {
-    setIsOpening(true);
+    setIsAsked(true);
     setProblem('');
     try {
       const choice = await askHowToOpen(example.title);
+      if (choice !== undefined) setOpeningTitle(example.title);
       const ways = {
         replace: async () => storage.openExample(await example.read(), example.readAssetFile),
         merge: async (at: Position) =>
@@ -51,10 +53,11 @@ function useExampleOpen(props: ExamplesListProps) {
       };
       const problems = await openAsChosen(choice, ways, props.mergeSpot);
       // Cancel leaves Examples open, to pick again.
-      if (problems === undefined) setIsOpening(false);
+      if (problems === undefined) setIsAsked(false);
       else onOpened();
     } catch (error) {
-      setIsOpening(false);
+      setIsAsked(false);
+      setOpeningTitle(undefined);
       const words = problemText(error, findText);
       if (words === undefined) {
         window.reportError(error);
@@ -65,7 +68,7 @@ function useExampleOpen(props: ExamplesListProps) {
       announcer.announce(words, 'assertive');
     }
   }
-  return { isOpening, problem, open, dialogs };
+  return { isAsked, openingTitle, problem, open, dialogs };
 }
 
 type ExamplesBarProps = {
@@ -107,7 +110,7 @@ function ExamplesBar({ findText, search, setSearch, group, setGroup }: ExamplesB
 /** The examples as picture cards under a search box, one group at a time or all. Picking one opens a copy of it, or merges it in. */
 export function ExamplesList(props: ExamplesListProps): ReactNode {
   const { examples, findText } = props;
-  const { isOpening, problem, open, dialogs } = useExampleOpen(props);
+  const { isAsked, openingTitle, problem, open, dialogs } = useExampleOpen(props);
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState<GroupChoice>('all');
   const sections = sortIntoSections(examples, group, search);
@@ -125,7 +128,8 @@ export function ExamplesList(props: ExamplesListProps): ReactNode {
           title={findText(`window.examples.groups.${name}`)}
           examples={shown}
           findText={findText}
-          isOpening={isOpening}
+          isAsked={isAsked}
+          openingTitle={openingTitle}
           open={(example) => void open(example)}
         />
       ))}

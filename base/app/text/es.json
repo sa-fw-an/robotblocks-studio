@@ -330,6 +330,7 @@
       "close": "Cerrar Ejemplos",
       "intro": "Elige un ejemplo para abrir una copia como proyecto nuevo.",
       "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
+      "opening": "Abriendo…",
       "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo.",
       "search": "Buscar un ejemplo",
       "noMatches": "Ningún ejemplo coincide con tu búsqueda.",
