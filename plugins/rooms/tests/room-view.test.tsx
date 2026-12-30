@@ -40,6 +40,20 @@ test('joining needs a name', async () => {
   });
 });
 
+test('a server with too much to do says it has no space now, not that it is gone', async () => {
+  const state = await showTool({ isOk: false, error: 'busy' });
+  act(() => {
+    show(state, { kind: 'out', invitedTo: 'room-code-1234567' });
+  });
+
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Ana' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Join the room' }));
+
+  await waitFor(() => {
+    expect(screen.getByRole('status').textContent).toMatch('The server has no space');
+  });
+});
+
 const ANA_HOSTS: Extract<RoomShown, { kind: 'in' }> = {
   kind: 'in',
   room: 'room-code-1234567',

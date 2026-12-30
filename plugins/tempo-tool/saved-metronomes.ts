@@ -42,14 +42,14 @@ function readMetronome(kept: PlainValue): Metronome | undefined {
   return isValue ? { bpm, beatValue } : undefined;
 }
 
-/** The kept metronomes, while the tempo blocks they started from are as they were then; else the setup. */
+/** The kept metronomes, while the tempo blocks they started from are as they were then; else undefined. */
 export function restoreMetronomes(
   kept: PlainValue | undefined,
   setup: readonly Metronome[],
-): readonly Metronome[] {
-  if (!isPlainObject(kept) || !isList(kept.metronomes) || !isList(kept.setup)) return setup;
+): readonly Metronome[] | undefined {
+  if (!isPlainObject(kept) || !isList(kept.metronomes) || !isList(kept.setup)) return undefined;
   const setupThen = kept.setup.map(readMetronome);
-  if (JSON.stringify(setupThen) !== JSON.stringify(setup)) return setup;
+  if (JSON.stringify(setupThen) !== JSON.stringify(setup)) return undefined;
   const metronomes = kept.metronomes.map(readMetronome);
-  return metronomes.every((metronome) => metronome !== undefined) ? metronomes : setup;
+  return metronomes.every((metronome) => metronome !== undefined) ? metronomes : undefined;
 }

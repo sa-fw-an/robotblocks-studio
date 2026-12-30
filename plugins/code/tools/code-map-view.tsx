@@ -29,7 +29,7 @@ export function CodeMapView({ api }: { api: PluginApi }): ReactNode {
   const [search, setSearch] = useState('');
   const zoom = useMapZoom(scrollRef);
   const pan = useMapPan(scrollRef);
-  const map = readCodeMap(api.program.read());
+  const map = readCodeMap(api.program.read(), api.blocks.list());
   if (map.nodes.length === 0) {
     return (
       <div className="rbs-tool-empty">

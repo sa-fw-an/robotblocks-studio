@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
-import { showTempo } from './show-tempo';
+import { showTempo, showTempoIn } from './show-tempo';
 
 afterEach(() => {
   cleanup();
@@ -27,10 +27,10 @@ test('each tempo block in the tool block gives one metronome at its tempo', asyn
   expect(tempoOf('Metronome 2')).toBe('60');
 });
 
-test('with no tempo blocks there is one metronome at 90', async () => {
-  await showTempo();
+test("with no tempo blocks there is one metronome at the project's tempo", async () => {
+  await showTempoIn({ projectTempo: 120 });
 
-  expect(tempoOf('Metronome 1')).toBe('90');
+  expect(tempoOf('Metronome 1')).toBe('120');
   expect(screen.queryByRole('group', { name: 'Metronome 2' })).toBeNull();
 });
 
@@ -57,6 +57,9 @@ test('the tempos kept in the project come back, until the tempo blocks change', 
   };
 
   await showTempo([], kept);
+  expect(tempoOf('Metronome 1')).toBe('99');
+  cleanup();
+  await showTempoIn({ saved: kept, projectTempo: 120 });
   expect(tempoOf('Metronome 1')).toBe('99');
   cleanup();
   await showTempo(TWO_TEMPO_BLOCKS, kept);

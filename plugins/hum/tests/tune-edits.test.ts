@@ -22,14 +22,20 @@ test('a tune moves up or down as a whole, and its rests stay', () => {
 });
 
 test('a tune stays where it is when a note would leave the keys there are', () => {
-  expect(moveTune(TUNE, -49)).toEqual(TUNE);
+  expect(moveTune(TUNE, -36)[0]?.semitone).toBe(12);
+  expect(moveTune(TUNE, -37)).toEqual(TUNE);
   expect(moveTune(TUNE, 68)).toEqual(TUNE);
 });
 
 test('one note moves, but not past the last key, and a rest does not move', () => {
   expect(moveNote(TUNE, 0, 1)[0]?.semitone).toBe(49);
-  expect(moveNote([{ semitone: 0, sixteenths: 4 }], 0, -1)[0]?.semitone).toBe(0);
+  expect(moveNote([{ semitone: 12, sixteenths: 4 }], 0, -1)[0]?.semitone).toBe(12);
   expect(moveNote(TUNE, 1, 1)).toEqual(TUNE);
+});
+
+test('a note kept from below the lowest key can still go up', () => {
+  expect(moveNote([{ semitone: 5, sixteenths: 4 }], 0, 1)[0]?.semitone).toBe(6);
+  expect(moveNote([{ semitone: 5, sixteenths: 4 }], 0, -1)[0]?.semitone).toBe(5);
 });
 
 test('a note changes its length', () => {
