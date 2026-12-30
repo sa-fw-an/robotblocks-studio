@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import type { PluginApi } from '@rbs/plugin-api';
+import { readFraction } from '@rbs/plugin-api';
+import type { Fraction, PluginApi } from '@rbs/plugin-api';
 import type { CustomTemperament, MusicTuningService } from '../music/services';
 import {
   withCents,
@@ -12,7 +13,6 @@ import {
 } from './custom-ratios';
 import type { EqualDivision } from './custom-ratios';
 import { withStackedRatio } from './stacked-ratio';
-import type { Fraction } from '@rbs/plugin-api';
 import { CUSTOM_TEMPERAMENT, isEditable } from './temperament-steps';
 import type { TemperamentStep } from './temperament-steps';
 import type { Preview } from './use-preview';
@@ -53,24 +53,27 @@ export function exactText(step: TemperamentStep): string {
   return step.ratioText.includes('/') ? step.ratioText : writeRatio(step.ratio);
 }
 
-// Saves a change, or holds it in the preview while the preview is on, and says whether music refused it.
+/** Why the last change was not made: music refused it, or the typed text is not a ratio. */
+export type EditProblem = 'refused' | 'notARatio';
+
+// Saves a change, or holds it in the preview while the preview is on, and says why one was not made.
 function useSaving(api: PluginApi, name: string, preview: Preview) {
-  const [isRefused, setIsRefused] = useState(false);
+  const [problem, setProblem] = useState<EditProblem | undefined>(undefined);
   // A file or a copy changes the project at once, so changes held before it are dropped.
   const saveNow = (target: string, custom: CustomTemperament, label: string): boolean => {
     preview.discard();
     const isSaved = saveCustom(api, target, custom, label);
-    setIsRefused(!isSaved);
+    setProblem(isSaved ? undefined : 'refused');
     return isSaved;
   };
   const saveAt = (changed: readonly string[], octaveText: string, label: string): boolean => {
     const custom = { ratios: changed, octave: octaveText };
     if (!preview.isOn) return saveNow(name, custom, label);
     const isHeld = preview.hold(custom);
-    setIsRefused(!isHeld);
+    setProblem(isHeld ? undefined : 'refused');
     return isHeld;
   };
-  return { isRefused, saveNow, saveAt };
+  return { problem, setProblem, saveNow, saveAt };
 }
 
 type SaveNow = (target: string, custom: CustomTemperament, label: string) => boolean;
@@ -96,26 +99,23 @@ function directEdits(
   };
 }
 
-/** The changes the tool makes to the custom temperament or a named one, and whether the last one was refused. */
-export function useCustomEdits({
-  api,
-  name,
-  steps,
-  octave,
-  pickedStep,
-  pick,
-  preview,
-}: EditsSetup) {
-  const { isRefused, saveNow, saveAt } = useSaving(api, name, preview);
+/** The changes the tool makes to the custom temperament or a named one, and why the last one was not made. */
+export function useCustomEdits(setup: EditsSetup) {
+  const { api, name, steps, octave, pickedStep, pick, preview } = setup;
+  const { problem, setProblem, saveNow, saveAt } = useSaving(api, name, preview);
   const ratios = steps.map((step) => step.ratioText);
   const stepCents = { steps: steps.map((step) => step.cents), octave: octave.cents };
   const save = (changed: readonly string[], label: string) =>
     saveAt(changed, exactText(octave), label);
   return {
-    isRefused,
-    ...directEdits({ api, name, steps, octave }, saveNow),
-    changeRatio: (step: number, typed: string) =>
-      save(withRatio(ratios, step, typed), 'changeStep'),
+    problem,
+    ...directEdits(setup, saveNow),
+    changeRatio: (step: number, typed: string) => {
+      if (readFraction(typed) !== undefined)
+        return save(withRatio(ratios, step, typed), 'changeStep');
+      setProblem('notARatio');
+      return false;
+    },
     changeCents: (step: number, cents: number) =>
       save(withCents(ratios, step, cents), 'changeStep'),
     stackRatio: (ratio: Fraction, times: number) => {
