@@ -315,7 +315,13 @@
     "remixText": "Hast du auf Planet ein Projekt gesehen, das dir gefällt? Drück auf Remixen, um deine eigene Kopie zu bekommen, mit Dank an die Person, die es gemacht hat. Ändere es und biete ihr dann deine Änderungen an."
   },
   "time": {
-    "justNow": "gerade eben"
+    "justNow": "gerade eben",
+    "yesterday": "gestern",
+    "minutes": "vor {count} Min.",
+    "hours": "vor {count} Std.",
+    "days": "vor {count} T.",
+    "months": "vor {count} Mon.",
+    "years": "vor {count} J."
   },
   "done": {
     "working": "Wird gemacht…",

@@ -315,7 +315,13 @@
     "remixText": "Tu as vu un projet qui te plaît sur Planète ? Appuie sur Remixer pour avoir ta propre copie, avec le nom de la personne qui l'a fait. Change-le, puis propose-lui tes changements."
   },
   "time": {
-    "justNow": "à l'instant"
+    "justNow": "à l'instant",
+    "yesterday": "hier",
+    "minutes": "il y a {count} min",
+    "hours": "il y a {count} h",
+    "days": "il y a {count} j",
+    "months": "il y a {count} mois",
+    "years": "il y a {count} a"
   },
   "done": {
     "working": "En cours…",

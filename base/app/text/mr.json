@@ -105,6 +105,14 @@
       "lastProject": "शेवटचा प्रकल्प",
       "continue": "पुढे चालू ठेवा",
       "savedWhen": "{when} जतन केले",
+      "ago": {
+        "yesterday": "काल",
+        "minutes": "{count} मिनिटांपूर्वी",
+        "hours": "{count} तासांपूर्वी",
+        "days": "{count} दिवसांपूर्वी",
+        "months": "{count} महिन्यांपूर्वी",
+        "years": "{count} वर्षांपूर्वी"
+      },
       "savedJustNow": "आत्ताच जतन केले",
       "newProject": "नवीन प्रकल्प",
       "newProjectAbout": "काही ब्लॉक्सने सुरुवात करा",

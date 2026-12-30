@@ -105,6 +105,14 @@
       "lastProject": "โครงการล่าสุด",
       "continue": "ทำต่อ",
       "savedWhen": "บันทึกเมื่อ {when}",
+      "ago": {
+        "yesterday": "เมื่อวาน",
+        "minutes": "{count} นาทีที่แล้ว",
+        "hours": "{count} ชั่วโมงที่แล้ว",
+        "days": "{count} วันที่แล้ว",
+        "months": "{count} เดือนที่แล้ว",
+        "years": "{count} ปีที่แล้ว"
+      },
       "savedJustNow": "บันทึกเมื่อสักครู่",
       "newProject": "โครงการใหม่",
       "newProjectAbout": "เริ่มด้วยบล็อกสองสามบล็อก",

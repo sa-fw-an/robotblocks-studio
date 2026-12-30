@@ -105,6 +105,14 @@
       "lastProject": "Son layihə",
       "continue": "Davam et",
       "savedWhen": "Yadda saxlanıb: {when}",
+      "ago": {
+        "yesterday": "dünən",
+        "minutes": "{count} dəqiqə əvvəl",
+        "hours": "{count} saat əvvəl",
+        "days": "{count} gün əvvəl",
+        "months": "{count} ay əvvəl",
+        "years": "{count} il əvvəl"
+      },
       "savedJustNow": "İndicə yadda saxlanıb",
       "newProject": "Yeni layihə",
       "newProjectAbout": "Bir neçə blokla başla",

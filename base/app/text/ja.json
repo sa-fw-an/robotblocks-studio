@@ -105,6 +105,14 @@
       "lastProject": "前のプロジェクト",
       "continue": "つづける",
       "savedWhen": "{when} に保存しました",
+      "ago": {
+        "yesterday": "昨日",
+        "minutes": "{count} 分前",
+        "hours": "{count} 時間前",
+        "days": "{count} 日前",
+        "months": "{count} か月前",
+        "years": "{count} 年前"
+      },
       "savedJustNow": "たった今保存しました",
       "newProject": "新しいプロジェクト",
       "newProjectAbout": "いくつかのブロックから始めます",

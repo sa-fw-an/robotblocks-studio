@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, RefObject } from 'react';
 import { DialogBox, Icon } from '@rbs/plugin-api';
+import { sayWhenDeleted } from '../start/saved-when';
 import { fillWords } from '../window/language-files';
 import type { BlockEditor } from './block-editor';
 import type { StackLayout } from './layout-types';
@@ -12,9 +13,6 @@ import type { TrashItem } from './trash';
 // The picture is drawn smaller than a block, so words stay readable; a tall stack shows its top part.
 const PICTURE_SCALE = 0.7;
 const PICTURE_MAX_HEIGHT = 112;
-const MINUTE_MS = 60_000;
-const MINUTES_PER_HOUR = 60;
-const MINUTES_PER_DAY = 1440;
 
 // A cut picture may still show part of every block, when the last one is tall, like a loop.
 type TrashPicture = { layout: StackLayout; isCut: boolean; hiddenCount: number };
@@ -48,22 +46,6 @@ function PictureOfBlocks(props: { editor: BlockEditor; picture: TrashPicture }) 
       ) : null}
     </div>
   );
-}
-
-// "2 minutes ago", "3 hours ago" or "2 days ago", in the window's language.
-function sayMinutesAgo(minutes: number): string {
-  const format = new Intl.RelativeTimeFormat(document.documentElement.lang || undefined);
-  if (minutes < MINUTES_PER_HOUR) return format.format(-minutes, 'minute');
-  const hours = Math.floor(minutes / MINUTES_PER_HOUR);
-  if (minutes < MINUTES_PER_DAY) return format.format(-hours, 'hour');
-  return format.format(-Math.floor(minutes / MINUTES_PER_DAY), 'day');
-}
-
-// "deleted 2 minutes ago", in the window's language.
-function deletedWords(editor: BlockEditor, deletedAt: number): string {
-  const minutes = Math.floor((Date.now() - deletedAt) / MINUTE_MS);
-  if (minutes < 1) return editor.findText('editor.deletedJustNow');
-  return fillWords(editor.findText('editor.deletedWhen'), { when: sayMinutesAgo(minutes) });
 }
 
 function countWords(editor: BlockEditor, count: number): string {
@@ -163,7 +145,7 @@ export function TrashEntry({ editor, item, isTabStop }: TrashEntryProps) {
   const picture = useTrashPicture(editor, item.text);
   const name = editor.findLook(item.blockName)?.text.label ?? item.blockName;
   const count = countWords(editor, item.count);
-  const deleted = deletedWords(editor, item.deletedAt);
+  const deleted = sayWhenDeleted(new Date(item.deletedAt).toISOString(), editor.findText);
   return (
     <li
       ref={row}

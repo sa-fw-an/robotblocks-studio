@@ -315,7 +315,13 @@
     "remixText": "마음에 드는 프로젝트에서 리믹스를 누르면 만든 사람의 이름이 적힌 내 복사본이 생겨요. 바꾼 다음 그 사람에게 변경을 제안할 수 있어요."
   },
   "time": {
-    "justNow": "방금"
+    "justNow": "방금",
+    "yesterday": "어제",
+    "minutes": "{count}분 전",
+    "hours": "{count}시간 전",
+    "days": "{count}일 전",
+    "months": "{count}개월 전",
+    "years": "{count}년 전"
   },
   "done": {
     "working": "처리하는 중…",

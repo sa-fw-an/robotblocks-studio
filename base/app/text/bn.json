@@ -105,6 +105,14 @@
       "lastProject": "শেষ প্রকল্প",
       "continue": "চালিয়ে যাও",
       "savedWhen": "সংরক্ষিত {when}",
+      "ago": {
+        "yesterday": "গতকাল",
+        "minutes": "{count} মিনিট আগে",
+        "hours": "{count} ঘণ্টা আগে",
+        "days": "{count} দিন আগে",
+        "months": "{count} মাস আগে",
+        "years": "{count} বছর আগে"
+      },
       "savedJustNow": "এইমাত্র সংরক্ষিত",
       "newProject": "নতুন প্রকল্প",
       "newProjectAbout": "কয়েকটা ব্লক দিয়ে শুরু করো",

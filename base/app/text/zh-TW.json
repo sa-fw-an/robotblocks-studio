@@ -105,6 +105,14 @@
       "lastProject": "上一個專案",
       "continue": "繼續",
       "savedWhen": "{when}儲存",
+      "ago": {
+        "yesterday": "昨天",
+        "minutes": "{count} 分鐘前",
+        "hours": "{count} 小時前",
+        "days": "{count} 天前",
+        "months": "{count} 個月前",
+        "years": "{count} 年前"
+      },
       "savedJustNow": "剛剛儲存",
       "newProject": "新專案",
       "newProjectAbout": "從幾個積木開始",

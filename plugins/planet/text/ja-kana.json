@@ -315,7 +315,13 @@
     "remixText": "きにいった プロジェクトで「リミックス」を おすと、じぶんの コピーが できます。つくった ひとの なまえも のこります。かえたら、その へんこうを つくった ひとに ていあん できます。"
   },
   "time": {
-    "justNow": "いま さっき"
+    "justNow": "いま さっき",
+    "yesterday": "きのう",
+    "minutes": "{count}ふん まえ",
+    "hours": "{count}じかん まえ",
+    "days": "{count}にち まえ",
+    "months": "{count}かげつ まえ",
+    "years": "{count}ねん まえ"
   },
   "done": {
     "working": "しょり ちゅう…",

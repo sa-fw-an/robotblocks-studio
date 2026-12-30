@@ -105,6 +105,14 @@
       "lastProject": "Último proyecto",
       "continue": "Continuar",
       "savedWhen": "Guardado {when}",
+      "ago": {
+        "yesterday": "ayer",
+        "minutes": "hace {count} min",
+        "hours": "hace {count} h",
+        "days": "hace {count} d",
+        "months": "hace {count} m",
+        "years": "hace {count} a"
+      },
       "savedJustNow": "Guardado hace un momento",
       "newProject": "Proyecto nuevo",
       "newProjectAbout": "Empieza con unos bloques para tocar",

@@ -105,6 +105,14 @@
       "lastProject": "마지막 프로젝트",
       "continue": "이어서 하기",
       "savedWhen": "{when}에 저장됨",
+      "ago": {
+        "yesterday": "어제",
+        "minutes": "{count}분 전",
+        "hours": "{count}시간 전",
+        "days": "{count}일 전",
+        "months": "{count}개월 전",
+        "years": "{count}년 전"
+      },
       "savedJustNow": "방금 저장됨",
       "newProject": "새 프로젝트",
       "newProjectAbout": "블록 몇 개로 시작해요",

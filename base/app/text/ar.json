@@ -105,6 +105,14 @@
       "lastProject": "آخر مشروع",
       "continue": "تابع",
       "savedWhen": "حُفظ {when}",
+      "ago": {
+        "yesterday": "أمس",
+        "minutes": "قبل {count} د",
+        "hours": "قبل {count} س",
+        "days": "قبل {count} ي",
+        "months": "قبل {count} ش",
+        "years": "قبل {count} سنة"
+      },
       "savedJustNow": "حُفظ الآن",
       "newProject": "مشروع جديد",
       "newProjectAbout": "ابدأ ببضع كتل جاهزة للتشغيل",

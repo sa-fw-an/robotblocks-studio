@@ -105,6 +105,14 @@
       "lastProject": "पिछला प्रोजेक्ट",
       "continue": "जारी रखें",
       "savedWhen": "{when} सहेजा गया",
+      "ago": {
+        "yesterday": "कल",
+        "minutes": "{count} मिनट पहले",
+        "hours": "{count} घंटे पहले",
+        "days": "{count} दिन पहले",
+        "months": "{count} महीने पहले",
+        "years": "{count} साल पहले"
+      },
       "savedJustNow": "अभी-अभी सहेजा गया",
       "newProject": "नया प्रोजेक्ट",
       "newProjectAbout": "कुछ ब्लॉक के साथ शुरू करें",

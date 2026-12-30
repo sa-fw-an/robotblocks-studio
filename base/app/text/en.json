@@ -105,6 +105,14 @@
       "lastProject": "Last project",
       "continue": "Continue",
       "savedWhen": "Saved {when}",
+      "ago": {
+        "yesterday": "yesterday",
+        "minutes": "{count} min ago",
+        "hours": "{count} h ago",
+        "days": "{count} d ago",
+        "months": "{count} mo ago",
+        "years": "{count} y ago"
+      },
       "savedJustNow": "Saved just now",
       "newProject": "New project",
       "newProjectAbout": "Start with a few blocks to play",

@@ -315,7 +315,13 @@
     "remixText": "Öz nüsxəni almaq üçün xoşuna gələn layihədə Remiks et düyməsini bas, müəllifin adı da qalır. Onu dəyiş, sonra dəyişikliklərini ona geri təklif et."
   },
   "time": {
-    "justNow": "indicə"
+    "justNow": "indicə",
+    "yesterday": "dünən",
+    "minutes": "{count} dəqiqə əvvəl",
+    "hours": "{count} saat əvvəl",
+    "days": "{count} gün əvvəl",
+    "months": "{count} ay əvvəl",
+    "years": "{count} il əvvəl"
   },
   "done": {
     "working": "İşlənir…",

@@ -105,6 +105,14 @@
       "lastProject": "Ultimo progetto",
       "continue": "Continua",
       "savedWhen": "Salvato {when}",
+      "ago": {
+        "yesterday": "ieri",
+        "minutes": "{count} min fa",
+        "hours": "{count} h fa",
+        "days": "{count} g fa",
+        "months": "{count} m fa",
+        "years": "{count} a fa"
+      },
       "savedJustNow": "Salvato proprio ora",
       "newProject": "Nuovo progetto",
       "newProjectAbout": "Comincia con qualche blocco da suonare",

@@ -105,6 +105,14 @@
       "lastProject": "הפרויקט האחרון",
       "continue": "המשך",
       "savedWhen": "נשמר {when}",
+      "ago": {
+        "yesterday": "אתמול",
+        "minutes": "לפני {count} דק׳",
+        "hours": "לפני {count} שע׳",
+        "days": "לפני {count} ימ׳",
+        "months": "לפני {count} חוד׳",
+        "years": "לפני {count} שנ׳"
+      },
       "savedJustNow": "נשמר עכשיו",
       "newProject": "פרויקט חדש",
       "newProjectAbout": "התחל עם כמה בלוקים מוכנים",

@@ -315,7 +315,13 @@
     "remixText": "Press Remix on a project you like to get your own copy, with credit to who made it. Change it, then offer your changes back to them."
   },
   "time": {
-    "justNow": "just now"
+    "justNow": "just now",
+    "yesterday": "yesterday",
+    "minutes": "{count} min ago",
+    "hours": "{count} h ago",
+    "days": "{count} d ago",
+    "months": "{count} mo ago",
+    "years": "{count} y ago"
   },
   "done": {
     "working": "Working…",

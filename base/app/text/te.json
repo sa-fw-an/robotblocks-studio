@@ -105,6 +105,14 @@
       "lastProject": "చివరి ప్రాజెక్టు",
       "continue": "కొనసాగించు",
       "savedWhen": "{when} భద్రపరిచాం",
+      "ago": {
+        "yesterday": "నిన్న",
+        "minutes": "{count} ని. క్రితం",
+        "hours": "{count} గం. క్రితం",
+        "days": "{count} రో. క్రితం",
+        "months": "{count} నె. క్రితం",
+        "years": "{count} సం. క్రితం"
+      },
       "savedJustNow": "ఇప్పుడే భద్రపరిచాం",
       "newProject": "కొత్త ప్రాజెక్టు",
       "newProjectAbout": "కొన్ని బ్లాక్‌లతో మొదలుపెట్టండి",

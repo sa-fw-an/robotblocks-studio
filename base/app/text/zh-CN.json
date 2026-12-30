@@ -105,6 +105,14 @@
       "lastProject": "上一个项目",
       "continue": "继续",
       "savedWhen": "保存于 {when}",
+      "ago": {
+        "yesterday": "昨天",
+        "minutes": "{count} 分钟前",
+        "hours": "{count} 小时前",
+        "days": "{count} 天前",
+        "months": "{count} 个月前",
+        "years": "{count} 年前"
+      },
       "savedJustNow": "刚刚保存",
       "newProject": "新项目",
       "newProjectAbout": "从几个积木开始",

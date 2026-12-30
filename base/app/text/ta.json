@@ -105,6 +105,14 @@
       "lastProject": "கடைசித் திட்டம்",
       "continue": "தொடர்",
       "savedWhen": "சேமித்தது {when}",
+      "ago": {
+        "yesterday": "நேற்று",
+        "minutes": "{count} நிமிடம் முன்",
+        "hours": "{count} மணிநேரம் முன்",
+        "days": "{count} நாள் முன்",
+        "months": "{count} மாதம் முன்",
+        "years": "{count} ஆண்டு முன்"
+      },
       "savedJustNow": "இப்போதுதான் சேமிக்கப்பட்டது",
       "newProject": "புதிய திட்டம்",
       "newProjectAbout": "சில தொகுதிகளுடன் தொடங்கு",

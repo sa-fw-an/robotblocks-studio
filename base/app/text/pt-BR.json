@@ -105,6 +105,14 @@
       "lastProject": "Último projeto",
       "continue": "Continuar",
       "savedWhen": "Salvo {when}",
+      "ago": {
+        "yesterday": "ontem",
+        "minutes": "há {count} min",
+        "hours": "há {count} h",
+        "days": "há {count} d",
+        "months": "há {count} m",
+        "years": "há {count} a"
+      },
       "savedJustNow": "Salvo agora mesmo",
       "newProject": "Novo projeto",
       "newProjectAbout": "Comece com alguns blocos prontos",

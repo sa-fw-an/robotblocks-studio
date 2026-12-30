@@ -400,6 +400,7 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - Use the radius variables. No pill-shaped buttons.
 - When a screen asks to reduce motion, show the change without movement.
 - A list that can grow long reads and draws each card's picture only as the card comes near the view: put `place` from `useSeen()`, from `@rbs/plugin-api`, as the `ref` of the picture's box, and give the box its size before the picture is there.
+- Say how long ago something happened with `sayTimeAgo` from `@rbs/plugin-api`. It uses your own words where a browser has none for the language.
 - Copy the look of an existing tool before you invent one.
 
 ## Everyone must be able to use it

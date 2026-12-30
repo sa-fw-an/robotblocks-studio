@@ -105,6 +105,14 @@
       "lastProject": "پچھلا پروجیکٹ",
       "continue": "جاری رکھیں",
       "savedWhen": "محفوظ کیا: {when}",
+      "ago": {
+        "yesterday": "گزشتہ کل",
+        "minutes": "{count} منٹ پہلے",
+        "hours": "{count} گھنٹے پہلے",
+        "days": "{count} دن پہلے",
+        "months": "{count} ماہ پہلے",
+        "years": "{count} سال پہلے"
+      },
       "savedJustNow": "ابھی محفوظ کیا",
       "newProject": "نیا پروجیکٹ",
       "newProjectAbout": "چند بلاکس سے شروع کریں",

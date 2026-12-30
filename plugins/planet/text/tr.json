@@ -315,7 +315,13 @@
     "remixText": "Gezegen'de sevdiğin bir proje mi gördün? Kendi kopyanı almak için Yeniden karıştır'a bas; kopya, onu kimin yaptığını belirtir. Onu değiştir, sonra değişikliklerini ona geri öner."
   },
   "time": {
-    "justNow": "az önce"
+    "justNow": "az önce",
+    "yesterday": "dün",
+    "minutes": "{count} dakika önce",
+    "hours": "{count} saat önce",
+    "days": "{count} gün önce",
+    "months": "{count} ay önce",
+    "years": "{count} yıl önce"
   },
   "done": {
     "working": "Çalışıyor…",

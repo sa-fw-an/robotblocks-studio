@@ -105,6 +105,14 @@
       "lastProject": "Letztes Projekt",
       "continue": "Weitermachen",
       "savedWhen": "Gespeichert {when}",
+      "ago": {
+        "yesterday": "gestern",
+        "minutes": "vor {count} Min.",
+        "hours": "vor {count} Std.",
+        "days": "vor {count} T.",
+        "months": "vor {count} Mon.",
+        "years": "vor {count} J."
+      },
       "savedJustNow": "Gerade gespeichert",
       "newProject": "Neues Projekt",
       "newProjectAbout": "Mit ein paar Blöcken anfangen",
