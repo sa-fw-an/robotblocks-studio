@@ -6,6 +6,7 @@ import { openApp, openAppAtPicker, presetPicker } from './app-page';
 import { openTour } from './help-page';
 import { chooseLanguage } from './settings-page';
 import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
+import { chooseFromProjectMenu } from './project-menu-page';
 import { choosePalette, paletteBlock } from './palette-page';
 import { bodyOf, middleOf, mouseDrag } from './pointer-page';
 import { controlsOffScreen } from './phone-page';
@@ -166,6 +167,14 @@ for (const size of [
       expect(await doOverlap(slides(page), workspaceBlocks(page).first())).toBe(false);
       if (slide < WELCOME_COUNT) await page.keyboard.press('ArrowRight');
     }
+
+    // A dialog opened meanwhile lies over the card.
+    await chooseFromProjectMenu(page, 'Open…');
+    const layerOf = (part: Locator) =>
+      part.evaluate((element) => Number(getComputedStyle(element).zIndex));
+    expect(await layerOf(slides(page))).toBeLessThan(
+      await layerOf(page.getByRole('dialog', { name: 'My Projects' })),
+    );
   });
 }
 
