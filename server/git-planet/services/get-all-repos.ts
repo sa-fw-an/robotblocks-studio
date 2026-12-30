@@ -40,7 +40,8 @@ export function getAllRepositories(pagination: Pagination, sort = 'createdAt', t
 
 /** One page of the published projects of the account named `username`, newest first. */
 export function getMakerProjects(username: string, pagination: Pagination) {
-  const which = `WHERE visible = 1 AND repoName IN (
+  // The + keeps SQLite from going through every visible project: it finds the maker's few by name instead.
+  const which = `WHERE +visible = 1 AND repoName IN (
     SELECT repoName FROM project_owners JOIN accounts ON accounts.id = accountId WHERE username = ?
   ) ORDER BY createdAt DESC`;
   return readPage(which, [username], pagination);
