@@ -34,8 +34,9 @@ function DialogButtons({
   other,
   isDestructive = false,
 }: DialogBoxProps): ReactNode {
+  const isThree = cancel !== undefined && other !== undefined;
   return (
-    <div className="rbs-dialog-box-buttons">
+    <div className={`rbs-dialog-box-buttons${isThree ? ' is-three' : ''}`}>
       {cancel !== undefined && (
         <button type="button" onClick={cancel.press}>
           {cancel.words}

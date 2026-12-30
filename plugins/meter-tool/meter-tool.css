@@ -55,7 +55,7 @@
 
 /* Four beats that don't fit side by side are two and two, not three and one. */
 @container (width < 21.5rem) {
-  .meter-tool-beats:has(> :nth-child(4):last-child) {
+  .meter-tool-beats[data-beats='4'] {
     grid-template-columns: 1fr 1fr;
   }
 }

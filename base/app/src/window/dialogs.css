@@ -321,7 +321,7 @@
 }
 
 /* Three answers share one row in longer languages too. */
-.rbs-dialog .rbs-dialog-box-buttons:has(> :nth-child(3)) button {
+.rbs-dialog .rbs-dialog-box-buttons.is-three button {
   padding-inline: 0.625rem;
 }
 
@@ -331,11 +331,11 @@
     padding-inline: 1rem;
   }
 
-  .rbs-dialog .rbs-dialog-box-buttons:has(> :nth-child(3)) {
+  .rbs-dialog .rbs-dialog-box-buttons.is-three {
     gap: 0.375rem;
   }
 
-  .rbs-dialog .rbs-dialog-box-buttons:has(> :nth-child(3)) button {
+  .rbs-dialog .rbs-dialog-box-buttons.is-three button {
     min-width: var(--rbs-touch);
     padding-inline: 0.375rem;
     font-size: var(--rbs-text-xs);

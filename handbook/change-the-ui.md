@@ -401,6 +401,7 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - When a screen asks to reduce motion, show the change without movement.
 - A list that can grow long reads and draws each card's picture only as the card comes near the view: put `place` from `useSeen()`, from `@rbs/plugin-api`, as the `ref` of the picture's box, and give the box its size before the picture is there.
 - To change a shared look, like a dialog's buttons, write a rule with one more class than the shared one. Two rules of the same strength are settled by which stylesheet loads last, and that can change.
+- Never count children inside `:has()`, like `:has(> :nth-child(3))`. The browser then checks every block again after each edit. Put the count in a class or a `data-` attribute instead.
 - Say how long ago something happened with `sayTimeAgo` from `@rbs/plugin-api`. It uses your own words where a browser has none for the language.
 - Copy the look of an existing tool before you invent one.
 
