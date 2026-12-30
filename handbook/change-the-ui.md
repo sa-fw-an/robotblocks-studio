@@ -63,6 +63,10 @@ To keep work after the window closes, use `toolWindow`:
 
 A tool that hears keys anywhere in its window, like letters that play, marks its outer element with `data-tool-keys` and `tabIndex={-1}`. The window then gives it the focus when it opens, so its keys work at once. See `plugins/tempo-tool/tempo-view.tsx`.
 
+When its tool block changes, a tool keeps the work that still fits: `matchKept(before, now)` says where each row or
+step stood before. A button that makes blocks applies its step with `applyAndShow(api, step)`, which also brings the new
+blocks into view.
+
 `toolWindow.setUnsavedWork(true)` marks work that nothing keeps, so closing or docking the window, or leaving the page, asks first. A tool that calls `saveWork` needs it only for work still on its way there: `useUnsavedWork(toolWindow, isRecording)` marks a recording while it runs. Another person's change to the tool's kept work then waits until the recording ends, as it draws the tool fresh. `toolWindow.close()` closes the window from the tool itself, like a **Done** button, and asks first in the same way.
 
 A tool reaches the rest of the window through `api.tools`:

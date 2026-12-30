@@ -14,6 +14,8 @@ const PLUGIN_MAIN = /\/plugins\/([^/]+)\/main\.ts$/;
 // A part of a plugin that the plugin itself loads later, like the intro's 3D film.
 const PLUGIN_PART = /\/plugins\/([^/]+)\/[^?]+$/;
 const EXAMPLE_FILE = /\/apps\/studio\/examples\/([^/]+)\.json\?raw$/;
+const EXAMPLE_ASSET = /\/apps\/studio\/examples\/assets\//;
+const PLUGIN_STYLES = /(?:^|\/)plugins\/([^/]+)\//;
 const WORDS_FILE = /\/text\/[^/]+\.json$/;
 const PLUGIN_WORDS = /\/plugins\/[^/]+\/text\/([^/]+)\.json$/;
 // A library only one plugin loads, when it is used: the video exporter's MP4 writer, the intro's 3D library.
@@ -38,6 +40,7 @@ function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
   if (pluginName !== undefined) return pluginName;
   const example = EXAMPLE_FILE.exec(moduleId)?.[1];
   if (example !== undefined) return `assets/examples/${example}-[hash].js`;
+  if (EXAMPLE_ASSET.test(moduleId)) return 'assets/examples/[name]-[hash].js';
   if (chunk.moduleIds.every((id) => WORDS_FILE.test(id))) return 'assets/text/[name]-[hash].js';
   const pluginPart = PLUGIN_PART.exec(moduleId)?.[1];
   if (pluginPart !== undefined) return `assets/plugins/${pluginPart}-[name]-[hash].js`;
@@ -45,8 +48,11 @@ function chunkFileName(chunk: Rolldown.PreRenderedChunk): string {
 }
 
 function assetFileName(asset: Rolldown.PreRenderedAsset): string {
-  const isMedia = asset.names.some((name) => MEDIA_FILE.test(name));
-  return isMedia ? 'assets/media/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]';
+  if (asset.names.some((name) => MEDIA_FILE.test(name)))
+    return 'assets/media/[name]-[hash][extname]';
+  const plugin = PLUGIN_STYLES.exec(asset.originalFileNames[0] ?? '')?.[1];
+  if (plugin !== undefined) return `assets/plugins/${plugin}-[hash][extname]`;
+  return 'assets/[name]-[hash][extname]';
 }
 
 // Every plugin's words load at the start, so each language is one file, not one for each plugin.
