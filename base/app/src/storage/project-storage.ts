@@ -62,6 +62,7 @@ export type ProjectStorageParts = {
   channelName: string;
   appVersion: string;
   onOpenElsewhere: (projectId: string) => void;
+  onOpenOnlyHere: () => void;
   // A project deleted for good is told to plugins as `app.projectDeleted`.
   messages: Pick<Kernel['messages'], 'send'>;
   // The plugins' keepers, asked for each time, as plugins come and go: they run before Replace.
@@ -310,6 +311,7 @@ function startRunning(parts: ProjectStorageParts): Running {
   const autosave = startAutosave(parts);
   const otherTabs = watchOtherTabs(parts.channelName, {
     onOpenElsewhere: parts.onOpenElsewhere,
+    onOpenOnlyHere: parts.onOpenOnlyHere,
     // A tab in the background may be playing, so it waits until the user comes back to it.
     onSavedElsewhere: () => {
       if (document.hasFocus()) void catchUp(running);

@@ -37,4 +37,7 @@ test('A project opened in a second tab shows the "open in another tab" warning',
   await expect(secondTab.getByRole('paragraph').filter({ hasText: warning })).toBeVisible();
   await expect(secondTab.getByRole('alert').first()).toHaveText(warning);
   await expect(page.getByText(warning)).toHaveCount(0);
+
+  await page.close({ runBeforeUnload: true });
+  await expect(secondTab.getByRole('paragraph').filter({ hasText: warning })).toHaveCount(0);
 });

@@ -106,7 +106,10 @@ async function startStorage(
     channelName: opened.channelName,
     appVersion: APP_VERSION,
     onOpenElsewhere: () => {
-      parts.otherTab.show();
+      parts.otherTab.show(true);
+    },
+    onOpenOnlyHere: () => {
+      parts.otherTab.show(false);
     },
     messages: base.kernel.messages,
     replaceKeepers: () => listReplaceKeepers(parts.setNow().base.kernel.registry),
