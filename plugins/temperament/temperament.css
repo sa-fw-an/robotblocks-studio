@@ -26,8 +26,9 @@
   }
 }
 
-/* The two lists never stretch wider than they need to read well. */
+/* The two lists never stretch wider than they need to read well. A temperament's name is longer than a pitch's. */
 .temperament-body > .rbs-tool-form {
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   max-width: 36rem;
 }
 

@@ -25,7 +25,7 @@ export default definePlugin({
       color: 'music.tone',
       icon: 'tuningFork',
       view: TemperamentView,
-      minWidth: 320,
+      minWidth: 360,
       minHeight: 420,
     },
   ],
