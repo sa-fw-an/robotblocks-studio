@@ -22,15 +22,16 @@ export function KeyRow({ label, className, keyCount, children }: KeyRowProps): R
     const row = event.currentTarget;
     const buttons = listButtons(row);
     const column = buttons.findIndex((button) => button === event.target);
-    const isMirrored = getComputedStyle(row).direction === 'rtl';
     const size = { rows: 1, columns: buttons.length };
-    const next = cellAfterKey(event.key, { row: 0, column }, size, isMirrored);
+    const next = cellAfterKey(event.key, { row: 0, column }, size, false);
     if (next === undefined) return;
     event.preventDefault();
     buttons[next.column]?.focus();
   };
   return (
     <div
+      // A piano has its low keys at the left in every language.
+      dir="ltr"
       role="group"
       aria-label={label}
       className={className}

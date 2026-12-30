@@ -42,6 +42,13 @@ test('the computer keys play too, by their place on the keyboard', async () => {
   expect(record.held).toHaveLength(1);
 });
 
+test('the piano has its low keys at the left in every language', async () => {
+  await showKeyboard();
+
+  const piano = screen.getByRole('group', { name: 'Piano keys' });
+  expect(piano.closest('[dir]')?.getAttribute('dir')).toBe('ltr');
+});
+
 test('Octave up moves every key an octave higher', async () => {
   await showKeyboard();
 
