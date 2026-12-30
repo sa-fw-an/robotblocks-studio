@@ -161,24 +161,14 @@ test('opening another stored project just opens it, as the open one keeps its ow
   expect(await projectStorage.listProjects()).toHaveLength(2);
 });
 
-test('My Projects marks the open project, which can not be merged into itself', async () => {
+test('My Projects marks the open project, which can not be opened again or merged into itself', async () => {
   await showMyProjectsWithTwo();
 
   const [open] = (await screen.findAllByText('Open now')).map((words) => words.closest('li'));
 
   expect(open?.textContent).toContain('Untitled project');
+  expect(screen.queryByRole('button', { name: 'Open Untitled project' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'More for Untitled project' })).toBeNull();
-});
-
-test('opening the project that is already open does not ask', async () => {
-  await showMyProjectsWithTwo();
-
-  fireEvent.click(await screen.findByRole('button', { name: 'Open Untitled project' }));
-
-  await waitFor(() => {
-    expect(screen.queryByRole('dialog', { name: 'My Projects' })).toBeNull();
-  });
-  expect(screen.queryByRole('alertdialog', { name: QUESTION })).toBeNull();
 });
 
 test('Merge of a file adds its blocks, and does not add it to My Projects', async () => {

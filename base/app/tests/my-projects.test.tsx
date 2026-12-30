@@ -61,7 +61,7 @@ test('My Projects lists the stored projects, with Untitled project for an empty 
 test('each action button is named with the project it acts on', async () => {
   await showMyProjects();
 
-  expect(screen.getByRole('button', { name: 'Open Untitled project' })).toBeDefined();
+  expect(screen.getByRole('button', { name: 'Rename Untitled project' })).toBeDefined();
   expect(screen.getByRole('button', { name: 'Rename Untitled project' })).toBeDefined();
   expect(screen.getByRole('button', { name: 'Delete Untitled project' })).toBeDefined();
 });
@@ -177,12 +177,16 @@ test('opening a project passes on what the open check found', async () => {
   const { reports, database, program } = await showOneWithBlocks();
   const { id } = program.read();
   const stored = program.save().replaceAll('sea.swim', 'paint.stamp');
+  // Only a project that isn't open has an Open button.
+  expect(screen.queryByRole('button', { name: 'Open Untitled project' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'New project' }));
+  const open = await screen.findByRole('button', { name: 'Open Untitled project' });
   await database.write([{ store: 'projects', key: id, value: stored }]);
 
-  fireEvent.click(screen.getByRole('button', { name: 'Open Untitled project' }));
+  fireEvent.click(open);
 
   await waitFor(() => {
-    expect(reports).toEqual([[{ kind: 'missingPlugin', block: 'b1', plugin: 'paint' }]]);
+    expect(reports.at(-1)).toEqual([{ kind: 'missingPlugin', block: 'b1', plugin: 'paint' }]);
   });
 });
 

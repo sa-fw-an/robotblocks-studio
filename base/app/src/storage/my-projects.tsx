@@ -164,7 +164,7 @@ function ProjectList(props: {
             project={project}
             findText={findText}
             openWords={project.id === openId ? findText('storage.openNow') : undefined}
-            onOpen={() => void props.openRow(project)}
+            onOpen={project.id === openId ? undefined : () => void props.openRow(project)}
             onMerge={project.id === openId ? undefined : () => void props.mergeRow(project)}
             onRename={(title) => void attempt(() => storage.renameProject(project.id, title))}
             onDelete={() => void deleteProject(project)}

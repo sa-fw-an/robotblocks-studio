@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
@@ -107,8 +107,8 @@ test('My Projects offers the old version only for a project that has a backup', 
     />,
   );
 
-  expect(
-    await screen.findByRole('button', { name: 'Download old version Old song' }),
-  ).toBeDefined();
-  expect(screen.getAllByRole('button', { name: /^Download old version/ })).toHaveLength(1);
+  fireEvent.click(await screen.findByRole('button', { name: /^More.*Old song/ }));
+  expect(screen.getByRole('menuitem', { name: 'Download old version' })).toBeDefined();
+  // The new project is the open one: with no older version there is nothing more to do with it.
+  expect(screen.getAllByRole('button', { name: /^More/ })).toHaveLength(1);
 });

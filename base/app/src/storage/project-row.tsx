@@ -3,6 +3,7 @@ import type { KeyboardEvent } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import { fillWords } from '../window/language-files';
+import type { MenuItem } from '../menu';
 import { MenuButton } from '../window/MenuButton';
 import { DAYS_KEPT } from './deleted-projects';
 import type { ProjectSummary } from './project-store';
@@ -12,7 +13,8 @@ export type ProjectRowProps = {
   findText: FindText;
   /** Given only for the project that is open, to mark it. */
   openWords: string | undefined;
-  onOpen: () => void;
+  /** Not given for the open project itself. */
+  onOpen: (() => void) | undefined;
   /** Adds the project's blocks to the open one. Not given for the open project itself. */
   onMerge: (() => void) | undefined;
   onRename: (title: string) => void;
@@ -131,21 +133,24 @@ function RowActions(props: {
   // The rename form had the focus, so once it is gone Rename takes it back.
   isBackFromRename: boolean;
   findText: FindText;
-  onOpen: () => void;
+  onOpen: (() => void) | undefined;
   onMerge: (() => void) | undefined;
   onMode: (mode: RowMode) => void;
   onDownloadOldVersion?: () => void;
 }) {
-  const { titleId, findText, onMerge, onMode, onDownloadOldVersion } = props;
+  const { titleId, findText, onOpen, onMerge, onMode, onDownloadOldVersion } = props;
+  const moreItems: MenuItem[] = [];
+  if (onMerge !== undefined) {
+    moreItems.push({ words: findText('storage.mergeIn'), icon: 'plus', act: onMerge });
+  }
+  if (onDownloadOldVersion !== undefined) {
+    const words = findText('storage.downloadOldVersion');
+    moreItems.push({ words, icon: 'download', act: onDownloadOldVersion });
+  }
   return (
     <span className="rbs-project-buttons">
-      <ActionButton label={findText('storage.open')} titleId={titleId} onClick={props.onOpen} />
-      {onDownloadOldVersion !== undefined && (
-        <ActionButton
-          label={findText('storage.downloadOldVersion')}
-          titleId={titleId}
-          onClick={onDownloadOldVersion}
-        />
+      {onOpen !== undefined && (
+        <ActionButton label={findText('storage.open')} titleId={titleId} onClick={onOpen} />
       )}
       <ActionButton
         label={findText('storage.rename')}
@@ -162,11 +167,11 @@ function RowActions(props: {
           onMode('deleting');
         }}
       />
-      {onMerge !== undefined && (
+      {moreItems.length > 0 && (
         <MenuButton
           icon="more"
           label={fillWords(findText('window.start.projectMore'), { title: props.title })}
-          items={[{ words: findText('storage.mergeIn'), icon: 'plus', act: onMerge }]}
+          items={moreItems}
         />
       )}
     </span>

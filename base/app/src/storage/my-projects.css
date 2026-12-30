@@ -69,6 +69,11 @@
   font-size: var(--rbs-text-sm);
 }
 
+/* "deleted yesterday" stands alone here, so it starts with a capital. */
+.rbs-project-words > time::first-letter {
+  text-transform: uppercase;
+}
+
 .rbs-project-buttons,
 .rbs-project-change {
   display: flex;
@@ -128,5 +133,21 @@
 }
 
 .rbs-window[data-phone-view] .rbs-project-buttons button {
-  flex: 1;
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+
+/* More sits in the row's corner beside the title, so it never stands alone under the buttons. */
+.rbs-window[data-phone-view] .rbs-project-row {
+  position: relative;
+}
+
+.rbs-window[data-phone-view] .rbs-project-row:has(.rbs-icon-button) .rbs-project-words {
+  padding-inline-end: var(--rbs-touch);
+}
+
+.rbs-window[data-phone-view] .rbs-project-buttons > .rbs-icon-button {
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.375rem;
 }
