@@ -3,7 +3,9 @@ import { AddToPlaylist } from './add-to-playlist';
 import { AskDialog } from './ask-dialog';
 import type { Dialog, DialogProps } from './planet-dialogs';
 import { PlaylistWordsDialog } from './playlist-words-dialog';
-import { MOST_REASON_CHARS, WordsDialog } from './words-dialog';
+import { reportPlaylistTask } from './playlist-tasks';
+import { useFormTask } from './use-form-task';
+import { WordsDialog } from './words-dialog';
 
 /** The dialogs about a playlist. */
 export type PlaylistKind = 'playlistWords' | 'addToPlaylist' | 'deletePlaylist' | 'reportPlaylist';
@@ -18,20 +20,20 @@ export function isAboutPlaylist(dialog: Dialog): dialog is Extract<Dialog, { kin
 type Props = Omit<DialogProps<PlaylistKind>, 'showMaker'>;
 
 function ReportQuestion({ planet, dialog, ask }: Omit<DialogProps<'reportPlaylist'>, 'showMaker'>) {
-  const label = planet.api.text.find('reportDialog.reason');
+  const close = () => {
+    ask(null);
+  };
+  const { status, send } = useFormTask(planet, close);
   return (
     <WordsDialog
       api={planet.api}
       words="reportPlaylistDialog"
-      box={{ label, mostChars: MOST_REASON_CHARS, isNeeded: false }}
       title={dialog.playlist.name}
+      status={status}
       confirm={(typed) => {
-        ask(null);
-        planet.reportPlaylist(dialog.playlist, typed);
+        send(() => reportPlaylistTask(planet.parts, dialog.playlist, typed));
       }}
-      cancel={() => {
-        ask(null);
-      }}
+      cancel={close}
     />
   );
 }

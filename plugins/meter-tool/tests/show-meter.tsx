@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type {
+  BlockId,
   EditStep,
   Fraction,
   NewBlock,
@@ -26,6 +27,9 @@ export type ToolRecord = {
   writtenOver: string[][];
   played: Omit<NoteBooking, 'at'>[];
   kept: PlainValue[];
+  shown: BlockId[];
+  /** Sends `program.changed`, as the Program does after each edit step. */
+  tellProjectChanged: () => void;
 };
 
 const findEnglish = makeFindWords({ [info.name]: english });
@@ -76,6 +80,7 @@ function startTool(
     ...base.program,
     read: () => ({ ...PROJECT, blocks }),
   };
+  base.tools.showBlock = (id) => record.shown.push(id);
   const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
   return startWithBase(
     [
@@ -109,7 +114,12 @@ type Shown = {
 };
 
 export async function showMeterIn(shown: Shown) {
-  const record: ToolRecord = { applied: [], written: [], writtenOver: [], played: [], kept: [] };
+  const record: ToolRecord = {
+    ...{ applied: [], written: [], writtenOver: [], played: [], kept: [], shown: [] },
+    tellProjectChanged: () => {
+      kernel.messages.send('program.changed', null);
+    },
+  };
   const kernel = await startTool(shown, record);
   const toolWindow = fakeWindow(record, shown.saved);
   render(<MeterView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);

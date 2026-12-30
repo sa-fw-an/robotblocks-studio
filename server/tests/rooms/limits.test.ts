@@ -161,7 +161,7 @@ test('the server holds only as many rooms as its settings say', async () => {
 
 test('one caller may make only so many rooms, and another caller still can', async () => {
   const address = await startRooms({ TRUST_PROXY: 'yes' });
-  for (let count = 0; count < 30; count += 1) {
+  for (let count = 0; count < 100; count += 1) {
     expect((await post(address, ROOM, '10.0.0.1')).status).toBe(201);
   }
 
@@ -172,9 +172,9 @@ test('one caller may make only so many rooms, and another caller still can', asy
 test('one caller may have only so many rooms at once, however slowly they make them', async () => {
   stopClock();
   const address = await startRooms();
-  for (let count = 0; count < 50; count += 1) {
+  for (let count = 0; count < 100; count += 1) {
     // Past the limit on making rooms quickly.
-    if (count === 30) vi.advanceTimersByTime(10 * 60 * 1000);
+    if (count === 50) vi.advanceTimersByTime(10 * 60 * 1000);
     // An open stream keeps a room from ending.
     await openStream(address, await makeRoom(address));
   }
@@ -206,7 +206,7 @@ test('big answers wait while too much is still unread, and small ones do not', (
 
 test('one caller may try only so many room codes in a minute', async () => {
   const address = await startRooms();
-  for (let count = 0; count < 60; count += 1) {
+  for (let count = 0; count < 120; count += 1) {
     expect((await post(`${address}/guess${count}/join`, { name: 'Ben' })).status).toBe(404);
   }
 

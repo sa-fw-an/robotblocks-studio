@@ -15,6 +15,7 @@
   "stop": "停止",
   "clear": "クリア",
   "makeBlocks": "ブロックを作る",
+  "updateBlocks": "ブロックを更新",
   "beatsPerBar": "1 小節の拍の数",
   "key": "調",
   "keys": {

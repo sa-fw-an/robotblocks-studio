@@ -15,6 +15,7 @@
   "stop": "หยุด",
   "clear": "ล้าง",
   "makeBlocks": "สร้างบล็อก",
+  "updateBlocks": "อัปเดตบล็อก",
   "beatsPerBar": "จำนวนจังหวะในหนึ่งห้อง",
   "key": "คีย์",
   "keys": {

@@ -13,6 +13,7 @@ const ASK_ORDER = 830;
 
 // Ask asks the server's ai feature; the key stays on the server.
 export default definePlugin({
+  privacy: 'ai.privacy',
   blocks: [debuggerBlock, tuneMakerBlock, reflectionBlock],
   tools: [
     {

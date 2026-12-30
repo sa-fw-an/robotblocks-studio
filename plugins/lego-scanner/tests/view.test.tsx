@@ -148,6 +148,7 @@ test('Save as action writes the notes as one edit step: a bricks action of note 
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.applied[0]?.label).toBe('lego-scanner.steps.save');
   expect(record.written[0]?.word).toBe('bricks');
   expect(record.written[0]?.blocks).toEqual([

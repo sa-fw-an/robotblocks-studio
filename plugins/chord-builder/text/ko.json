@@ -15,6 +15,7 @@
   "stop": "정지",
   "clear": "지우기",
   "makeBlocks": "블록 만들기",
+  "updateBlocks": "블록 업데이트",
   "beatsPerBar": "한 마디의 박자 수",
   "key": "조",
   "keys": {

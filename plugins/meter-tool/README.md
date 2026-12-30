@@ -32,12 +32,14 @@ the meter's own (below). `set-meter` holds only beats and a beat value, so a gro
 - **Play**, first in the bar, goes round the bar at the project's tempo (from music's `music.tempo` service): a high note on
   strong beats, a low one on weak beats, each beat lasting its beat value. A preview in page time.
 - **Make blocks** writes `music.set-meter` (a whole beat value as a number, any other as text
-  like `3/8`, as a note value slot saves it), then one `music.on-strong-beat` for each strong beat,
-  running the action called `action`, in one edit step: one undo takes it back.
+  like `3/8`, as a note value slot saves it) in one edit step, and shows it: one undo takes it back.
+  Under it goes one `music.on-strong-beat` for each strong beat, when there is an action for it to
+  run: the one an `on-strong-beat` inside the tool block names, if the project has that action. With
+  none, only `set-meter` is written, since a block naming a missing action stops the program.
 - When the tool already made its blocks, or the program has exactly one `set-meter`, the button is
   **Update blocks**: it writes over that `set-meter` and the `on-strong-beat` blocks right under it,
-  in place, and shows them, so there is never a second `set-meter`. Each strong beat keeps the
-  action it ran. With several `set-meter` blocks it can't know which one, so it adds new ones.
+  in place, so there is never a second `set-meter`. Each strong beat keeps the
+  action it ran. A change to these blocks shows in the tool, also one made while it was closed. With several `set-meter` blocks it can't know which one, so it adds new ones.
 - The meter is kept in the project for the tool block, and comes back while the blocks inside it are
   the same (`saved-meter.ts`).
 

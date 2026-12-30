@@ -5,7 +5,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { planet } from '../../routes/planet.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
-import { send, startPlanet } from './planet-server.ts';
+import { send, sendAs, startPlanet } from './planet-server.ts';
 
 const folder = useTemporaryLocalGithub();
 // Letters that don't get smaller when git packs them.
@@ -39,7 +39,7 @@ test('a full Planet refuses new projects with 507, and takes them again once som
   expect(taken.status).toBe(200);
 });
 
-test('one caller may send only so much in a day, even when nothing is kept', async () => {
+test('one account may send only so much in a day, even when nothing is kept, and others still can', async () => {
   vi.stubEnv('PLANET_STORAGE_MB', '2000');
   const address = await startPlanet();
   const statuses: number[] = [];
@@ -52,6 +52,8 @@ test('one caller may send only so much in a day, even when nothing is kept', asy
   }
 
   expect(statuses).toEqual([...Array.from({ length: 10 }, () => 400), 429]);
+  const other = await sendAs('ben')(address, 'PUT', '/edit', { projectData: 'x'.repeat(150_000) });
+  expect(other.status).toBe(400);
 });
 
 test.each([

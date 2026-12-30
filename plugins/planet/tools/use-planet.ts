@@ -5,49 +5,38 @@ import type { ServerCheckService } from '../../server-check/services';
 import type { MyProject, PlanetMemory } from '../planet-memory';
 import { findPlanet } from '../planet-state';
 import type { PlanetState, WaitingTask } from '../planet-state';
-import type { Details } from '../project-calls';
 import type { PlaylistSummary } from '../read-playlists';
 import type { Offer } from '../read-versions';
 import type { Shown } from '../shown-screens';
 import { carryOnTask, signOutTask } from './account-tasks';
 import { removeDraftTask, removeWaitingTask } from './draft-tasks';
-import { downloadTask, openTask, remixTask, reportTask } from './explore-tasks';
+import { downloadTask, openTask, remixTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import type { Moment } from './moments';
-import { branchTask, closeOfferTask, offerTask, openOfferTask } from './offer-tasks';
-import { deletePlaylistTask, reportPlaylistTask } from './playlist-tasks';
-import { changeDetailsTask, deleteTask, hideTask, shareTask, trackTask } from './project-tasks';
-import type { ProjectForm } from './project-tasks';
+import { closeOfferTask, offerTask, openOfferTask } from './offer-tasks';
+import { deletePlaylistTask } from './playlist-tasks';
+import { deleteTask, hideTask } from './project-tasks';
 import type { TaskParts } from './task-parts';
 import { useTaskRunner } from './use-task-runner';
 import type { Run } from './use-task-runner';
-import { clearChangesTask, goBackTask, openMomentTask, saveMomentTask } from './version-tasks';
+import { clearChangesTask, goBackTask, openMomentTask } from './version-tasks';
 
 /** What Planet's buttons do: each runs one task, and says how it went. */
 type PlanetActions = {
   open: (project: NamedProject) => void;
   remix: (project: NamedProject, withHistory: boolean) => void;
-  report: (project: NamedProject, reason: string) => void;
   download: (project: NamedProject) => void;
-  track: (form: ProjectForm) => void;
-  share: (form: ProjectForm, target: MyProject) => void;
   hide: (target: MyProject) => void;
-  changeDetails: (details: Details, target: MyProject) => void;
   deleteProject: (target: MyProject) => void;
-  saveMoment: (message: string, target: MyProject) => void;
-  // Saves a moment first, then goes back, from the unsaved-changes question.
-  saveThenGoBack: (message: string, target: MyProject, moment: Moment) => void;
   openMoment: (target: MyProject, moment: Moment) => void;
   goBack: (target: MyProject, moment: Moment) => void;
   clearChanges: (target: MyProject, here: Moment) => void;
   removeDraft: (target: MyProject, id: string) => void;
   removeWaiting: (target: MyProject) => void;
-  branch: (target: MyProject, name: string) => void;
   offer: (target: MyProject) => void;
   openOffer: (target: MyProject, offer: Offer) => void;
   closeOffer: (target: MyProject, offer: Offer) => void;
   deletePlaylist: (playlist: PlaylistSummary) => void;
-  reportPlaylist: (playlist: PlaylistSummary, reason: string) => void;
   // After signing in: brings in the account's projects, then does what waited for it.
   carryOn: (then: WaitingTask) => void;
   signOut: () => void;
@@ -69,6 +58,7 @@ export type Planet = PlanetActions & {
   memory: PlanetMemory;
   message: string;
   isBusy: boolean;
+  run: Run;
   say: (key: string) => void;
   // Clears what the status line says, like when another screen shows.
   hush: () => void;
@@ -83,23 +73,11 @@ function projectActions(parts: TaskParts, run: Run) {
     remix: (project: NamedProject, withHistory: boolean) => {
       run(() => remixTask(parts, project, withHistory));
     },
-    report: (project: NamedProject, reason: string) => {
-      run(() => reportTask(parts, project, reason));
-    },
     download: (project: NamedProject) => {
       run(() => downloadTask(parts, project));
     },
-    track: (form: ProjectForm) => {
-      run(() => trackTask(parts, form));
-    },
-    share: (form: ProjectForm, target: MyProject) => {
-      run(() => shareTask(parts, form, target));
-    },
     hide: (target: MyProject) => {
       run(() => hideTask(parts, target));
-    },
-    changeDetails: (details: Details, target: MyProject) => {
-      run(() => changeDetailsTask(parts, details, target));
     },
     deleteProject: (target: MyProject) => {
       run(() => deleteTask(parts, target));
@@ -113,15 +91,6 @@ function projectActions(parts: TaskParts, run: Run) {
 // What Time travel's buttons do with one project's moments.
 function momentActions(parts: TaskParts, run: Run) {
   return {
-    saveMoment: (message: string, target: MyProject) => {
-      run(() => saveMomentTask(parts, message, target));
-    },
-    saveThenGoBack: (message: string, target: MyProject, moment: Moment) => {
-      run(async () => {
-        const saved = await saveMomentTask(parts, message, target);
-        return saved.startsWith('done.') ? goBackTask(parts, target, moment) : saved;
-      });
-    },
     openMoment: (target: MyProject, moment: Moment) => {
       run(() => openMomentTask(parts, target, moment));
     },
@@ -133,9 +102,6 @@ function momentActions(parts: TaskParts, run: Run) {
     },
     removeDraft: (target: MyProject, id: string) => {
       run(() => removeDraftTask(parts, target, id));
-    },
-    branch: (target: MyProject, name: string) => {
-      run(() => branchTask(parts, target, name));
     },
     offer: (target: MyProject) => {
       run(() => offerTask(parts, target));
@@ -153,9 +119,6 @@ function playlistActions(parts: TaskParts, run: Run) {
   return {
     deletePlaylist: (playlist: PlaylistSummary) => {
       run(() => deletePlaylistTask(parts, playlist));
-    },
-    reportPlaylist: (playlist: PlaylistSummary, reason: string) => {
-      run(() => reportPlaylistTask(parts, playlist, reason));
     },
   };
 }
@@ -195,7 +158,7 @@ export function usePlanet(api: PluginApi): Planet {
   const { message, isBusy, say, hush, run } = useTaskRunner(api, state);
   const server = api.services.get<ServerCheckService>('server-check');
   const parts: TaskParts = { api, server, planet: state };
-  const status = { message, isBusy, say, hush };
+  const status = { message, isBusy, run, say, hush };
   return {
     api,
     server,

@@ -1,6 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
-import type { EditStep, Project } from '@rbs/plugin-api';
+import type { BlockId, EditStep, Project } from '@rbs/plugin-api';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
@@ -14,7 +14,12 @@ import english from '../text/en.json' with { type: 'json' };
 import { makeProject } from './projects';
 
 /** Everything the plugin asked of its stand-ins, so tests can check it. */
-type Asked = { applied: EditStep[]; hits: Omit<HitBooking, 'at'>[]; previews: Preview[] };
+type Asked = {
+  applied: EditStep[];
+  shown: BlockId[];
+  hits: Omit<HitBooking, 'at'>[];
+  previews: Preview[];
+};
 
 /** A preview the plugin booked, like the click to tap against. The test tells it which step sounds. */
 type Preview = {
@@ -62,9 +67,10 @@ function musicAt(bpm: number): CatalogEntry {
 
 /** Starts the Rhythm Maker with stand-ins for its needs, a project that only changes by `apply`, and a fake sound. */
 export async function startRhythmMaker(project: Project = makeProject(), bpm = 90) {
-  const asked: Asked = { applied: [], hits: [], previews: [] };
+  const asked: Asked = { applied: [], shown: [], hits: [], previews: [] };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools.showBlock = (id) => asked.shown.push(id);
   base.program = {
     read: () => project,
     apply: (step) => asked.applied.push(step),

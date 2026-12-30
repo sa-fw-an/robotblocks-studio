@@ -1,6 +1,7 @@
 {
   "title": "Sonido",
   "description": "Instrumentos y sintetizadores que suenan en el momento exacto, a tiempo con el programa.",
+  "privacy": "La aplicación pide el micrófono solo cuando pulsas Reproducir en un proyecto que escucha, o cuando lo inicias en una herramienta. El sonido se analiza en este dispositivo y no se envía a ningún sitio.\nSolo se guarda lo que grabas en el Muestreador, como un sonido de tu proyecto. Va a donde envíes el proyecto.",
   "hint": "Sonido",
   "hints": {
     "loading": "Cargando sonidos…",
@@ -8,6 +9,7 @@
     "pausedByDevice": "El sonido se pausó. Toca para volver a encenderlo."
   },
   "notLoaded": "No se pudieron cargar algunos sonidos.",
+  "noInstrument": "No hay ningún sonido llamado {name}, así que suena un sintetizador sencillo.",
   "picker": {
     "label": "Instrumento",
     "families": "Tipo de instrumento",

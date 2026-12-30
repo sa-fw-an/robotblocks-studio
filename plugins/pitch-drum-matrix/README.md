@@ -28,8 +28,8 @@ re 4, and the kick drum, snare drum and ride bell.
   does, the pitch playing, or, after **Make blocks**, what it made and that Undo takes it back. In the tools list it is under Make music, in the drum blocks'
   colour.
 - The marks are kept in the project for the tool block (`toolWindow.saveWork`, `saved-marks.ts`).
-  Closing the tool and opening it again from the same block brings them back, as long as the
-  block's pitches and drums are the same.
+  Closing the tool and opening it again from the same block brings them back. When the block's
+  pitches or drums have changed, the marks that still fit stay and a new pitch starts empty.
 - **Make blocks** writes, for each marked row, `drums.map-pitch-to-drum` with its drum, holding
   a `music.pitch` of its pitch, so from then on every note of that pitch in the stack plays the
   drum instead. One edit step: one undo takes it back.

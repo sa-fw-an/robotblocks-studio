@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
   SAVE_BASE64,
@@ -7,6 +7,7 @@ import {
   SIGNED_IN,
   TRACKED,
   fakeServer,
+  saveMomentInTimeTravel,
   showPlanet,
   storeMemory,
 } from './show-planet';
@@ -96,4 +97,29 @@ test('an offer opened in place of my project keeps it mine, so its changes can b
   });
   expect(planet.readMemory().mine[0]?.project).toBe('p1');
   expect(planet.hasUnsavedChanges(api.program.read())).toBe(true);
+});
+
+test('saving a moment after opening an offer takes it, so it no longer waits', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const calls = fakeServer({
+    ...HISTORY,
+    '/openPR': [OFFER],
+    '/edit': { message: 'ok', sha: 's1' },
+    '/closePR': { success: true },
+  });
+  const { planet } = await showPlanet({ shown: 'mine' });
+  const closed = () => calls.filter((call) => call.path === '/closePR').map(({ body }) => body);
+  fireEvent.click(await screen.findByRole('button', { name: 'Open' }));
+  await vi.waitFor(() => {
+    expect(planet.readShown()).toBe('nothing');
+  });
+  act(() => {
+    planet.show('mine');
+  });
+  expect(closed()).toEqual([]);
+
+  await saveMomentInTimeTravel('Louder');
+  await saveMomentInTimeTravel('Louder still');
+
+  expect(closed()).toEqual([{ repoName: 'my-tune', number: 4 }]);
 });

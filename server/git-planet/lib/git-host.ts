@@ -13,9 +13,14 @@ export type FileToPut = {
 /** A new branch, as GitHub answers it. */
 export type NewBranch = { ref: string; object: { sha: string }; url: string };
 
-/** An open pull request, as GitHub lists it. Planet reads only its branch and text; the rest goes to the app as it is. `bytes`,
+/** An open pull request, as GitHub lists it. Planet reads only these; the rest goes to the app as it is. `bytes`,
  * the size of the save it offers, is known only for one kept on this computer. */
-export type PullRequest = { head: { ref: string }; body?: string | null; bytes?: number };
+export type PullRequest = {
+  number: number;
+  head: { ref: string };
+  body?: string | null;
+  bytes?: number;
+};
 
 /** An issue to open for a report. `about` is the project reported, and `sentBy` a mark that is the same when one
  * caller reports one project again. Only the list on this computer keeps those two. */

@@ -26,21 +26,6 @@ export async function fetchSaveAt(
   return checked(await askPlanet(server, { path, token }), readSaveAt);
 }
 
-/** Makes a branch, a second line of versions, from the newest version of a project of mine. */
-export async function makeBranch(
-  server: ServerCheckService,
-  { repoName, token }: Owned,
-  branchName: string,
-): Promise<Answer<true>> {
-  const body = {
-    repoName,
-    branchName,
-    branchedFrom: 'main',
-  };
-  const answer = await askPlanet(server, { path: '/createBranch', method: 'POST', body, token });
-  return checked(answer, () => true);
-}
-
 /** Offers my remix's save to the project it came from, as a pull request its owner can take. */
 export async function offerChanges(
   server: ServerCheckService,

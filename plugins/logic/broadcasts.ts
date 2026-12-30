@@ -32,6 +32,7 @@ function rememberBroadcast(ctx: BlockCtx, name: string): void {
   const shared = ctx.sharedMemory(memory);
   const isSameTime = shared.latestBroadcasts.time === ctx.now();
   const earlier = isSameTime ? shared.latestBroadcasts.names : [];
+  if (earlier.includes(name)) return;
   shared.latestBroadcasts = { time: ctx.now(), names: [...earlier, name] };
 }
 

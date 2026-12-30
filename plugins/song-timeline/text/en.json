@@ -7,7 +7,7 @@
   "undo": "Undo",
   "song": "The song, from left to right",
   "reading": "Reading your song…",
-  "startNumber": "Start {number}",
+  "turtleNumber": "turtle {number}",
   "emptyRow": "Nothing here yet",
   "otherBlocks": "Other blocks",
   "newPartName": "part {number}",

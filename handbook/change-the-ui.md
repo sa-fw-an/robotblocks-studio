@@ -319,6 +319,15 @@ helpPages: [
 
 The app's own pages are in `plugins/guide/`.
 
+## Say what happens to people's data
+
+Help › About has a Privacy page. A plugin that keeps, sends or records something about a person says so there. Give
+its text key in `main.ts`, like `privacy: 'wiggle.privacy'`. Each line of the text is a paragraph under the plugin's
+title. A plugin whose server feature is off is left out.
+
+Write only what the code does, in plain words, in `en`, `es` and `ar`, and change it when the code changes. Anyone can
+run a server, so don't name a company.
+
 ## Add a keyboard shortcut
 
 A plugin can give an Alt shortcut, like Alt+E. List it in `main.ts`:

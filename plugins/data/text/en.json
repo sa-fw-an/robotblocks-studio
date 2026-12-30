@@ -1,6 +1,7 @@
 {
   "title": "Data",
   "description": "A heap of values for each stack, and dictionaries of named values.",
+  "privacy": "A block can read a heap from a web page, or send one there. It reaches only this app's own site and its server.",
   "palettes": {
     "heap": "Heap",
     "dictionary": "Dictionary"

@@ -138,11 +138,12 @@ export type MusicTempoService = {
   projectTempo(): number;
 };
 
-/** The music settings a project starts with, before any block changes them: tempo in quarter notes a minute, meter, key and the hertz of A4. */
+/** The music settings a project starts with, before any block changes them: tempo in quarter notes a minute, meter, key, instrument by full name, and the hertz of A4. */
 export type StartingMusic = {
   tempo: number;
   meter: { beatsPerBar: number; beatValue: Fraction };
   key: { tonic: string; mode: string };
+  instrument: string;
   a4: number;
 };
 

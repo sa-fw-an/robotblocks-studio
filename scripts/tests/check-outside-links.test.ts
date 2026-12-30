@@ -31,15 +31,21 @@ test("the licence words inside the intro's title font are allowed", () => {
 test('the server address the app is built with is allowed', () => {
   const built = 'fetch("https://server.example.org/health")';
 
-  expect(findOutsideLinks(built, 'https://server.example.org')).toEqual([]);
+  expect(findOutsideLinks(built, ['https://server.example.org'])).toEqual([]);
   expect(findOutsideLinks(built)).toEqual(['https://server.example.org/health']);
 });
 
 test("the server's address may end with a slash or a folder: the page policy names it without", () => {
   const policy = 'connect-src https://server.example.org;';
 
-  expect(findOutsideLinks(policy, 'https://server.example.org/')).toEqual([]);
-  expect(findOutsideLinks(policy, 'https://server.example.org/rbs')).toEqual([]);
+  expect(findOutsideLinks(policy, ['https://server.example.org/'])).toEqual([]);
+  expect(findOutsideLinks(policy, ['https://server.example.org/rbs'])).toEqual([]);
+});
+
+test("the app's own address, which a shared link's picture needs, is allowed", () => {
+  const tag = '<meta property="og:image" content="https://app.example.org/art/link-preview.png" />';
+
+  expect(findOutsideLinks(tag, ['', 'https://app.example.org/art'])).toEqual([]);
 });
 
 test('a server on this computer is allowed at any port, as the page policy allows', () => {
@@ -64,6 +70,6 @@ test('the words "it starts with https://" name no link, in any language', () => 
   expect(findOutsideLinks(words)).toEqual([]);
 });
 
-test('an empty server address allows nothing more', () => {
-  expect(findOutsideLinks('<a href="https://other.test/">', '')).toEqual(['https://other.test/']);
+test('an empty address allows nothing more', () => {
+  expect(findOutsideLinks('<a href="https://other.test/">', [''])).toEqual(['https://other.test/']);
 });

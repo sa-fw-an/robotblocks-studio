@@ -160,10 +160,11 @@ test('the vibrato rate is a note value, saved as text like the vibrato block kee
 
 test('in a project with no timbre block, the tool offers to add one, with three notes inside', async () => {
   const project = { ...timbreProject('bell'), stacks: [], blocks: {} };
-  const { steps } = await showTool(project);
+  const { steps, calls } = await showTool(project);
 
   fireEvent.click(screen.getByRole('button', { name: 'timbre.tool.addTimbre' }));
 
+  expect(calls.shown).toEqual(steps[0]?.focus);
   const added = steps[0]?.changes.flatMap((change) =>
     change.kind === 'addBlock' ? [change.block.name] : [],
   );

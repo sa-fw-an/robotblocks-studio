@@ -12,6 +12,7 @@
   "nothingRunning": "No hay nada en marcha. Pulsa Tocar para ver aquí los valores de cada tortuga.",
   "caption": "Los valores de cada tortuga mientras corre el programa",
   "thread": "Tortuga",
+  "turtleNumber": "tortuga {number}",
   "time": "Tiempo (s)",
   "yes": "sí",
   "no": "no",

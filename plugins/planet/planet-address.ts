@@ -8,8 +8,9 @@ const PLANET_HASH = '#planet';
 // hash, the app sees it as it starts, and turns Planet on for a visitor who has it off.
 const PLAYLIST_NAME = 'playlist';
 
-/** What Planet writes in each history entry it adds: how many of them are in a row up to this one, and its list. */
-type PlanetEntry = { isPlanetEntry: true; steps: number; list: ListScreen };
+/** What Planet writes in each history entry it adds: how many of them are in a row up to this one, its list, and
+ * whether it is there for a project up close. */
+type PlanetEntry = { isPlanetEntry: true; steps: number; list: ListScreen; isProject?: true };
 
 function isAtPlanet(): boolean {
   return location.hash === PLANET_HASH;
@@ -56,11 +57,35 @@ export function takeHomesEntry(): void {
   history.replaceState(entry, '', addressWith(PLANET_HASH));
 }
 
-/** Leaves the Planet page for the blocks, with an entry of their own after Planet's, so Back returns to Planet. */
+// The number of the entry this page is at, when that entry is for a project up close.
+function readProjectStep(): number | undefined {
+  const entry = isAtPlanet() ? readEntry() : undefined;
+  return entry?.isProject === true ? entry.steps : undefined;
+}
+
+/** Gives a project up close an entry of its own, so Back closes only the project. Gives back a function for when it
+ * closed. */
+export function openProjectEntry(close: () => void): () => void {
+  const { steps, list } = readEntry() ?? { steps: 0, list: 'explore' };
+  const entry: PlanetEntry = { isPlanetEntry: true, steps: steps + 1, list, isProject: true };
+  history.pushState(entry, '');
+  const follow = () => {
+    if (readProjectStep() !== entry.steps) close();
+  };
+  window.addEventListener('popstate', follow);
+  return () => {
+    window.removeEventListener('popstate', follow);
+    if (readProjectStep() === entry.steps) history.back();
+  };
+}
+
+/** Leaves the Planet page for the blocks, with an entry of their own after Planet's, so Back returns to Planet. They take
+ * the entry of a project up close, which closes. */
 export function goToBlocks(planet: PlanetState): void {
   if (isAtPlanet()) {
     // A plain address means the blocks. Adding an entry tells nobody, so this tells the window and Planet, as Back does.
-    history.pushState(null, '', addressWith(''));
+    if (readProjectStep() === undefined) history.pushState(null, '', addressWith(''));
+    else history.replaceState(null, '', addressWith(''));
     window.dispatchEvent(new PopStateEvent('popstate'));
   } else if (readPlaylistId() !== undefined) {
     // The app gave the opened project an entry of its own, which kept the playlist's id: a reload would open that.
@@ -85,7 +110,9 @@ function shownAddress(planet: PlanetState): string | undefined {
 // Gives the address of what shows now an entry, unless the page is at it already.
 function writeAddress(address: string, list: ListScreen): void {
   const steps = isAtPlanet() ? (readEntry()?.steps ?? 1) : 0;
-  const isThere = address === location.pathname + location.search + location.hash;
+  const isSame = address === location.pathname + location.search + location.hash;
+  // What opens from a project up close takes its entry, since the project closes.
+  const isThere = isSame || readProjectStep() !== undefined;
   const entry: PlanetEntry = { isPlanetEntry: true, steps: isThere ? steps : steps + 1, list };
   if (isThere) history.replaceState(entry, '', address);
   else history.pushState(entry, '', address);

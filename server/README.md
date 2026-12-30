@@ -59,7 +59,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `unsent-answers.ts` | Counts big answers until their callers have read them, for rooms and Planet, and cuts off a reader that takes nothing for a minute, or isn't done after two. |
 | `open-calls.ts` | Lets one caller keep 700 calls open at once, event streams too, then answers 429. |
 | `cors.ts` | The headers that let an allowed app page read the answers. |
-| `container/` | The public server's containers: the image, the door, the exit and their settings. |
+| `container/` | The public server's containers: the image, the door, the exit and their settings, and the script that backs up Planet. |
 | `moderate-planet.ts` | The command that lists reports, projects, accounts and reported playlists, and deletes a project, an account or a playlist from Planet. |
 | `features.ts` | The list of every feature. |
 | `caller-group.ts` | The group a caller's address counts in: an IPv6 address by its /56, any other as itself. |

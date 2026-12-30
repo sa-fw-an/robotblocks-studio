@@ -180,3 +180,24 @@ test('on every beat finds its action whatever spaces sit between the words, as l
 
   expect(printedTexts(messages)).toEqual(['A4']);
 });
+
+test.each([
+  ['music.on-every-note', {}, [0, 1, 2, 3]],
+  ['music.on-strong-beat', { beat: 1 }, [0]],
+  ['music.on-weak-beat', {}, [1, 2, 3]],
+])('%s plays its action over the note, and the melody keeps its times', async (hook, slots, on) => {
+  const { messages } = await runStacks(
+    [[block(hook, { ...slots, action: 'tick' }), ...times(4, noteOf('1/4'))]],
+    { tick: [noteOf('1/8', 'do', 6)] },
+  );
+
+  const played = notesPlayed(messages);
+  const startsOf = (noteValue: string) =>
+    played
+      .filter((data) => fieldOf(data, 'noteValue') === noteValue)
+      .map((data) => [fieldOf(data, 'wholeNotesPlayed'), fieldOf(data, 'start')]);
+  const melody = exactStarts(['1/4', '1/4', '1/4', '1/4']);
+  const expected = melody.map((start, index) => [['0', '1/4', '1/2', '3/4'][index], start]);
+  expect(startsOf('1/4')).toEqual(expected);
+  expect(startsOf('1/8')).toEqual(on.map((index) => expected[index]));
+});

@@ -13,6 +13,7 @@ import { pickupOfStack } from './pickup';
 import { readScore } from './read-score';
 import { scoreDrum } from './score-drum';
 import { readSungNotes } from './sung-notes';
+import { makeWaitCounter } from './waits';
 import { writeHeard } from './write-heard';
 import type { Score, ScoreService } from './services';
 
@@ -30,39 +31,42 @@ function checkScore(api: PluginApi, score: Score, emptyKey: string): Score | und
   return score;
 }
 
+function startingMusic(api: PluginApi) {
+  return api.services.get<MusicSettingsService>('music.settings').startingMusic();
+}
+
 function makeScoreService(api: PluginApi): ScoreService {
   const heardRun = startHeardRun(api);
   const drumNames = () => api.services.find<DrumsNamesService>('drums.names');
   const drums = () => drumNames()?.listWritten() ?? [];
   const instruments = () => api.services.get<SoundNamesService>('sound.names').listPrograms();
   const writeDrum = (instrument: string) => scoreDrum(instrument, drumNames());
-  const startingMusic = () =>
-    api.services.get<MusicSettingsService>('music.settings').startingMusic();
   return {
-    async read(project, ctx) {
+    async read(project, ctx, bars = 'own') {
       const render = await ctx.render({ maxTime: LONGEST_SECONDS });
-      const roundedLine = api.text.find('roundedPitch');
-      const score = readScore(project, render, startingMusic(), { writeDrum, roundedLine });
+      const writing = { writeDrum, roundedLine: api.text.find('roundedPitch'), bars };
+      const score = readScore(project, render, startingMusic(api), writing);
       return checkScore(api, score, 'nothingToSave');
     },
-    readWhenHeard(runTime, use) {
+    readWhenHeard(runTime, use, bars = 'own') {
       if (api.engine.isRendering() || api.time.isSkipped(runTime)) return;
       // Waiting until the run time is heard, then for the messages already sent, lets every
       // thread's notes before it arrive first.
       api.time.bookVisual(runTime, () => {
         queueMicrotask(() => {
           const played = { bookings: [], messages: messagesBefore(heardRun, runTime) };
-          const words = { writeDrum, roundedLine: api.text.find('roundedPitch') };
-          const score = readScore(api.program.read(), played, startingMusic(), words);
+          const writing = { writeDrum, roundedLine: api.text.find('roundedPitch'), bars };
+          const score = readScore(api.program.read(), played, startingMusic(api), writing);
           const checked = checkScore(api, score, 'nothingPlayedYet');
           if (checked !== undefined) use(checked);
         });
       });
     },
-    writeHeard: (notes, pickup) => writeHeard(startingMusic(), notes, pickup, writeDrum),
+    writeHeard: (notes, pickup) => writeHeard(startingMusic(api), notes, pickup, writeDrum),
     pickupOf: pickupOfStack,
+    countWaits: makeWaitCounter,
     hasLyrics,
-    readSungNotes: (readProject) => readSungNotes(readProject, startingMusic().meter),
+    readSungNotes: (readProject) => readSungNotes(readProject, startingMusic(api).meter),
     placeDrum: writeDrum,
     keySignature,
     meterNumbers,

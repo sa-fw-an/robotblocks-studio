@@ -135,6 +135,14 @@
   font-size: var(--rbs-text-sm);
 }
 
+/* What it says is about a press far down the list, so it stays in view there. */
+.planet-page-body > .planet-status:not(:empty) {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  background: var(--ui-bg);
+}
+
 /* Planet's buttons: a compact panel button; the main one in the accent colour; a quiet one with no edge. */
 .planet-button {
   display: inline-flex;

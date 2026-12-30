@@ -18,6 +18,7 @@ test('Save as action applies one edit step holding the whole phrase', async () =
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(record.applied[0]?.focus);
   const blocks = record.applied[0]?.changes.flatMap((change) =>
     change.kind === 'addBlock' ? [change.block.name] : [],
   );

@@ -17,6 +17,8 @@ const MILLISECONDS_PER_MINUTE = 60_000;
 // Lengths round to the nearest sixteenth note, the shortest.
 const SIXTEENTHS_PER_BEAT = 4;
 const SIXTEENTHS_PER_WHOLE_NOTE = 16;
+// A longer pause is time to think, not music.
+const LONGEST_REST = SIXTEENTHS_PER_WHOLE_NOTE;
 
 /** How many sixteenth notes long a time is at this tempo (beats a minute, a beat being a quarter note). */
 export function sixteenthsOf(milliseconds: number, bpm: number): number {
@@ -35,7 +37,7 @@ function groupChords(presses: readonly Press[]): Press[][] {
   return chords;
 }
 
-/** The notes the presses make: chords of keys pressed together, and rests for the gaps between, each at least a sixteenth. */
+/** The notes the presses make: chords of keys pressed together, and rests for the gaps between, each at least a sixteenth and at most a whole note. */
 export function recordNotes(presses: readonly Press[], bpm: number): RecordedNote[] {
   const notes: RecordedNote[] = [];
   const chords = groupChords(presses);
@@ -46,7 +48,7 @@ export function recordNotes(presses: readonly Press[], bpm: number): RecordedNot
     const nextStart = chords[index + 1]?.[0]?.start ?? Infinity;
     const end = Math.min(nextStart, Math.max(...chord.map((press) => press.end)));
     const gap = lastEnd === undefined ? 0 : sixteenthsOf(start - lastEnd, bpm);
-    if (gap > 0) notes.push({ keys: [], sixteenths: gap });
+    if (gap > 0) notes.push({ keys: [], sixteenths: Math.min(gap, LONGEST_REST) });
     notes.push({
       keys: chord.map((press) => press.key),
       sixteenths: Math.max(1, sixteenthsOf(end - start, bpm)),

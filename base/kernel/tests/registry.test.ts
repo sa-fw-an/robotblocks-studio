@@ -102,6 +102,7 @@ const CONTRIBUTIONS: ContributionCase[] = [
     contents: { helpPages: [{ name: 'sailing', words: 'sea.sailing', parts: [] }] },
     addedName: 'sea.sailing',
   },
+  { contribution: 'privacy', contents: { privacy: 'sea.privacy' }, addedName: 'sea' },
   {
     contribution: 'blockMenuItems',
     contents: {

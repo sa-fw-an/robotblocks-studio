@@ -22,12 +22,12 @@ The tool reads nothing from the block's mouth. The tools list opens it too.
 - **Choose a music file** opens the browser's file picker, which offers every file ending a reader
   reads. The ending chooses the reader, so `song.MID` is read as MIDI. The file is read at once,
   and its parts are listed in a table: a box to choose each, its name (or "Part 2"), its instrument
-  (or Drums), and how many notes and blocks it makes. Every part starts chosen.
+  (or Drums), and how many notes and blocks it makes. Every part starts chosen. The status line
+  says so when the reader moved notes to a grid.
 - **A file of several tunes**, like an ABC tune book, shows a Tune dropdown, named by each tune's
   title (or "Tune 2"). The table lists the chosen tune's parts.
 - **Add to project** adds the chosen parts as Start stacks, side by side, in one edit step.
-- **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count, so
-  you can choose fewer parts first. Adding is still allowed.
+- **Big files:** when the chosen parts make more than 3000 blocks, a warning gives the count. Adding is still allowed.
 - **A file that can't be read** is said kindly: an ending no reader reads, a file the browser
   can't read, a song with no notes, a song whose odd note lengths need more than a billion steps a whole note, or the reader's own problem, in the reader's own words.
   Nothing is added.

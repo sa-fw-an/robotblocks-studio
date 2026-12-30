@@ -19,7 +19,7 @@ CI (continuous integration) is a set of checks GitHub runs on its own machines. 
 | Check | On pull requests into | What it does |
 |---|---|---|
 | Commit messages | `develop`, `main` | Checks that every commit message follows the rules. |
-| Checks | `develop`, `main` | Format, type check, lint, unit tests and build. |
+| Checks | `develop`, `main` | Known holes in the libraries people get, format, type check, lint, unit tests and build. |
 | From develop | `main` | Fails unless the pull request comes from `develop`. |
 
 The browser tests don't run in CI. They run before each release ([testing.md](testing.md#e2e-tests)).
@@ -45,7 +45,7 @@ The deploy is `.github/workflows/deploy.yml`. On every push to `main` (every mer
 
 There is no `gh-pages` branch. The built files go straight from the workflow to GitHub Pages.
 
-The app uses relative paths, so the same build works on any host and in any folder.
+The app uses relative paths, so the same build works on any host and in any folder. Only the picture a shared link shows needs the whole address, `VITE_RBS_SITE`. The deploy takes it from GitHub Pages. Building for another host, set it yourself: `VITE_RBS_SITE=https://app.example.org pnpm build`. Without it, a shared link shows words and no picture.
 
 ## The server the live app calls
 
@@ -61,6 +61,7 @@ Empty or missing, the app has no server, and hides Ask, Planet and Live room. Af
 |---|---|
 | GitHub **Settings › Pages** | Source: **GitHub Actions**. Custom domain: `rbs.safwansayeed.in`. **Enforce HTTPS** on. |
 | GitHub **Settings › Environments** | `github-pages` accepts deploys only from `main`. |
+| GitHub **Settings › Advanced Security** | **Private vulnerability reporting** on, for the form in [SECURITY.md](../SECURITY.md). |
 | The domain's DNS | A `CNAME` record: `rbs` → `sa-fw-an.github.io`, with no proxy. |
 
 ## Common jobs

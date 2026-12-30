@@ -1,4 +1,4 @@
-import { isList, isPlainObject } from '@rbs/plugin-api';
+import { isList, isPlainObject, matchKept } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { Matrix, MatrixPitch } from './matrix-model';
 
@@ -15,27 +15,16 @@ export function marksToSave(matrix: Matrix): PlainValue {
   };
 }
 
-function isSameTexts(saved: PlainValue | undefined, texts: readonly string[]): boolean {
-  if (!isList(saved) || saved.length !== texts.length) return false;
-  return saved.every((text, index) => text === texts[index]);
-}
-
-// Kept data comes from a project file, so each part is checked before it is used.
-function readMarks(kept: PlainValue | undefined, drums: readonly string[]) {
-  if (!isList(kept)) return undefined;
-  const marks: (string | undefined)[] = [];
-  for (const drum of kept) {
-    if (drum === '') marks.push(undefined);
-    else if (typeof drum === 'string' && drums.includes(drum)) marks.push(drum);
-    else return undefined;
-  }
-  return marks;
-}
-
-/** The matrix with the kept marks, when its rows and drums are the same as then; else the matrix as it is. */
+/** The matrix with the kept marks of the pitches and drums it still has. Another pitch starts empty. */
 export function restoreMarks(kept: PlainValue | undefined, setup: Matrix): Matrix {
-  if (!isPlainObject(kept) || !isSameTexts(kept.drums, setup.drums)) return setup;
-  if (!isSameTexts(kept.pitches, setup.pitches.map(pitchText))) return setup;
-  const drumOfRow = readMarks(kept.drumOfRow, setup.drums);
-  return drumOfRow?.length === setup.pitches.length ? { ...setup, drumOfRow } : setup;
+  // Kept data comes from a project file, so each part is checked before it is used.
+  if (!isPlainObject(kept) || !isList(kept.pitches) || !isList(kept.drumOfRow)) return setup;
+  const { pitches, drumOfRow } = kept;
+  const keptRows = matchKept(pitches.map(String), setup.pitches.map(pitchText));
+  return {
+    ...setup,
+    drumOfRow: keptRows.map((row) =>
+      setup.drums.find((drum) => row !== undefined && drum === drumOfRow[row]),
+    ),
+  };
 }

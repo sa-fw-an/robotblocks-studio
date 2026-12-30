@@ -1,12 +1,20 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icon, ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
+import {
+  applyAndShow,
+  Icon,
+  ToolActions,
+  ToolStatusLine,
+  useRedrawOnProjectChange,
+  useUnsavedWork,
+} from '@rbs/plugin-api';
 import type {
   BlockId,
   PluginApi,
   Project,
   ToolProps,
   ToolAction,
+  ToolWindow,
   ToolStatusLineProps,
 } from '@rbs/plugin-api';
 import type { SoundService } from '../../sound/services';
@@ -71,7 +79,11 @@ function playPitch({ api, sample }: ControlProps): void {
     .playNow({ ...PREVIEW, instrument: REFERENCE_INSTRUMENT, hz });
 }
 
-type SamplerPartsProps = ControlProps & { isMade: boolean; clearMade: () => void };
+type SamplerPartsProps = ControlProps & {
+  toolWindow: ToolWindow;
+  isMade: boolean;
+  clearMade: () => void;
+};
 
 // The status line: what recording is doing, that the sampler block was just made, or which instrument name plays the sample.
 function statusLine(props: SamplerPartsProps, state: RecordState): ToolStatusLineProps {
@@ -132,6 +144,8 @@ function SamplerParts(props: SamplerPartsProps): ReactNode {
   const { api, sample } = props;
   const find = (key: string) => api.text.find(key);
   const recorder = useRecorder(props);
+  // A recording still going is lost when the window closes, so it asks first.
+  useUnsavedWork(props.toolWindow, recorder.state === 'recording');
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
@@ -166,7 +180,7 @@ function useAddSampler(api: PluginApi) {
   return {
     isMade,
     addSampler: () => {
-      api.program.apply(addSamplerStep(api.program.read()));
+      applyAndShow(api, addSamplerStep(api.program.read()));
       setIsMade(true);
     },
     clearMade: () => {
@@ -189,6 +203,7 @@ export function SamplerTool({ api, toolWindow }: ToolProps): ReactNode {
   return (
     <SamplerParts
       api={api}
+      toolWindow={toolWindow}
       top={top}
       sample={readSample(project, block)}
       isMade={isMade}

@@ -76,7 +76,7 @@
   "changeIt": "Change-le",
   "hint": "Clique sur un degré de la roue pour l'ajouter ou l'enlever. Do reste toujours.",
   "status": "{mode} : {count} notes, écarts {gaps}",
-  "made": "Blocs de mode créés. Annuler les retire.",
+  "made": "Blocs de mode créés. Annuler dans la barre du haut les retire.",
   "exportScala": "Enregistrer en fichier .scl",
   "exportJson": "Enregistrer en fichier .json",
   "importMode": "Importer un fichier .scl ou .json",

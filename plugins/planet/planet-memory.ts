@@ -26,6 +26,8 @@ export type MyProject = {
   offers: number;
   // The version the open project is at, a sha or a waiting draft's id; null at the newest.
   here: string | null;
+  // The number of the offer opened in the project, which the next saved moment takes; null when none.
+  taking: number | null;
   // The newest few versions last seen, so Time travel shows something offline.
   recent: Version[];
 };
@@ -94,6 +96,10 @@ function readVersion(value: PlainValue): Version | undefined {
   return { sha, message, created: textOf(created) ?? '' };
 }
 
+function numberOr<Other>(value: PlainValue | undefined, otherwise: Other): number | Other {
+  return typeof value === 'number' ? value : otherwise;
+}
+
 // A project kept before Planet used repos has no `repoName`: its server is gone, so it is left out.
 function readMyProject(value: PlainValue): MyProject | undefined {
   if (!isPlainObject(value)) return undefined;
@@ -109,8 +115,9 @@ function readMyProject(value: PlainValue): MyProject | undefined {
     project: textOf(value.project) ?? null,
     remixedFrom: readCredit(value.remixedFrom),
     isShown: value.isShown === true,
-    offers: typeof value.offers === 'number' ? value.offers : 0,
+    offers: numberOr(value.offers, 0),
     here: textOf(value.here) ?? null,
+    taking: numberOr(value.taking, null),
     recent: recent.filter((version) => version !== undefined),
   };
 }
@@ -166,7 +173,7 @@ export function changeMine(
 // Memory with no project of mine tracking this open project any more.
 function untrack(memory: PlanetMemory, openProjectId: string): PlanetMemory {
   const mine = memory.mine.map((each) =>
-    each.project === openProjectId ? { ...each, project: null } : each,
+    each.project === openProjectId ? { ...each, project: null, taking: null } : each,
   );
   return { ...memory, mine };
 }
@@ -203,6 +210,13 @@ export function newMine(
   project: string | null,
   remixedFrom: Credit | null = null,
 ): MyProject {
-  const nothingYet = { ownerKey: null, isShown: false, offers: 0, here: null, recent: [] };
+  const nothingYet = {
+    ownerKey: null,
+    isShown: false,
+    offers: 0,
+    here: null,
+    taking: null,
+    recent: [],
+  };
   return { ...made, ...nothingYet, project, remixedFrom };
 }

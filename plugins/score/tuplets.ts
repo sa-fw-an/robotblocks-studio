@@ -25,6 +25,9 @@ export type ScoreEvent = {
   source?: NoteSource;
   // The places in `pitches` of those tied to the next event on their own.
   tiedPitches?: number[];
+  // Only on a note cut at the bar lines of another part: it is tied on whole, or starts a bar.
+  isTiedToNext?: boolean;
+  isBarStart?: boolean;
 };
 
 /** The odd part of a length's bottom: 3 for 1/12, 1 for 1/8. More than 1 means the note is in a tuplet. */
@@ -84,23 +87,34 @@ export function writeRest(
   }));
 }
 
-// What goes on the event's last head: ties of single pitches, which reach into the next event, and the end of a slur or hairpin.
-function markLast(last: WrittenNote, { tiedPitches, marks }: ScoreEvent): void {
-  if (tiedPitches !== undefined) last.tiedPitches = tiedPitches;
-  const ends: NoteMarks = {
+/** The markings that go on a note's last head: the end of a slur or hairpin. */
+export function endMarks(marks: NoteMarks | undefined): NoteMarks {
+  return {
     ...(marks?.slur === 'end' ? { slur: marks.slur } : {}),
     ...(marks?.hairpinEnd === undefined ? {} : { hairpinEnd: marks.hairpinEnd }),
   };
+}
+
+/** The markings that go on a note's first head: all but the end of a slur or hairpin. */
+export function startMarks(marks: NoteMarks | undefined): NoteMarks {
+  const starts: NoteMarks = { ...marks };
+  if (starts.slur === 'end') delete starts.slur;
+  delete starts.hairpinEnd;
+  return starts;
+}
+
+// Ties, which reach into the next event, go on the event's last head.
+function markLast(last: WrittenNote, { tiedPitches, isTiedToNext, marks }: ScoreEvent): void {
+  if (tiedPitches !== undefined) last.tiedPitches = tiedPitches;
+  if (isTiedToNext === true) last.isTiedToNext = true;
+  const ends = endMarks(marks);
   if (Object.keys(ends).length > 0) last.marks = { ...last.marks, ...ends };
 }
 
 function markFirst(first: WrittenNote, { change, marks, lyrics }: ScoreEvent): void {
   if (change !== undefined) first.change = change;
   if (lyrics !== undefined) first.lyrics = lyrics;
-  if (marks === undefined) return;
-  const starts: NoteMarks = { ...marks };
-  if (starts.slur === 'end') delete starts.slur;
-  delete starts.hairpinEnd;
+  const starts = startMarks(marks);
   if (Object.keys(starts).length > 0) first.marks = starts;
 }
 
@@ -138,7 +152,7 @@ export function tupletGroupSize(events: readonly ScoreEvent[], first: number): n
   for (const event of events.slice(first)) {
     if (tupletSize(event.length) !== size) break;
     // A new meter starts a new bar, so it ends the tuplet too.
-    if (count > 0 && event.change?.meter !== undefined) break;
+    if (count > 0 && (event.change?.meter !== undefined || event.isBarStart === true)) break;
     total = addFractions(total, event.length);
     count += 1;
     if (isPowerOfTwoValue(total)) break;

@@ -21,6 +21,8 @@ import { ScannerView } from '../tools/scanner-view';
 /** What the tool did: the steps it applied, the blocks it asked the tools service to write, what it played and said. */
 export type ToolRecord = {
   applied: EditStep[];
+  // The blocks it asked the editor to show.
+  shown: string[];
   written: { word: string; blocks: NewBlock[] }[];
   played: Omit<NoteBooking, 'at'>[];
   hits: Omit<HitBooking, 'at'>[];
@@ -125,7 +127,7 @@ function fakeTools(record: ToolRecord, setup: FoundBlock[]): ToolsService {
     }),
     addActionStep: (_project, { word, blocks }, label) => {
       record.written.push({ word, blocks: [...blocks] });
-      return { label, source: 'tool', changes: [], focus: [] };
+      return { label, source: 'tool', changes: [], focus: ['new1'] };
     },
   };
 }
@@ -178,6 +180,7 @@ function startTool(
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   base.announce = (key) => record.announced.push(key);
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => PROJECT,
@@ -210,6 +213,7 @@ export async function showScanner(
 ) {
   const record: ToolRecord = {
     applied: [],
+    shown: [],
     written: [],
     played: [],
     hits: [],
