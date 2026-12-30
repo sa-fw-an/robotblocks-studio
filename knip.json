@@ -13,12 +13,13 @@
       "entry": ["plugin.ts", "main.ts", "services.ts"]
     },
     "apps/studio": {
-      "entry": ["example-pictures/draw-picture.ts", "e2e/check-build.ts"],
+      "entry": ["example-pictures/draw-picture.ts", "ask-check/run-asks.ts", "e2e/check-build.ts"],
       "project": [
         "src/**/*.{ts,tsx}",
         "sw/**/*.ts",
         "checks/**/*.ts",
         "example-pictures/**/*.ts",
+        "ask-check/**/*.ts",
         "tests/**/*.ts",
         "e2e/**/*.ts"
       ]
