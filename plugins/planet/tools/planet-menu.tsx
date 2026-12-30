@@ -166,7 +166,7 @@ function MenuItems({ items, close }: { items: Item[]; close: () => void }): Reac
   ));
 }
 
-/** The Planet menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My projects, My playlists and How it works. */
+/** The Planet menu: Track my project, or Save this moment and Time travel for a tracked one, then Explore, My Projects, My playlists and How it works. */
 export function PlanetMenu({
   planet,
   ask,

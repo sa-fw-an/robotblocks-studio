@@ -19,18 +19,18 @@ test('Continue from Home opens the project at its own address, and Back returns 
   await expect(workspace(page)).toBeVisible();
 });
 
-test('Back with Settings open goes to Home, and Settings is closed on the way back', async ({
+test('Back with Settings open closes only Settings, and a second Back goes to Home', async ({
   page,
 }) => {
   await openApp(page);
   await openSettings(page);
 
   await page.goBack();
-  await expect(home(page)).toBeVisible();
-  await page.goForward();
 
-  await expect(home(page)).toHaveCount(0);
   await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
+  await expect(home(page)).toHaveCount(0);
+  await page.goBack();
+  await expect(home(page)).toBeVisible();
 });
 
 test('on a first visit too, Back from the first project goes to Home', async ({ page }) => {

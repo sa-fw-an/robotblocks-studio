@@ -79,6 +79,8 @@
     "blockHelp": "Ajuda dos blocos",
     "shortcuts": "Atalhos de teclado",
     "about": "Sobre",
+    "playFromHere": "Executar daqui",
+    "loopThisPart": "Repetir esta parte",
     "duplicate": "Duplicar",
     "copy": "Copiar",
     "delete": "Excluir",

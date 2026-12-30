@@ -5,10 +5,6 @@
   height: 100%;
 }
 
-.live-score-empty {
-  margin: 0;
-}
-
 /* Play first, then the score's own view controls, on one row that wraps in a narrow window. */
 .live-score-bar {
   display: flex;
@@ -51,7 +47,7 @@
 }
 
 /* Before the first Play only the words show, not an empty frame. */
-.live-score-empty + .live-score-scroll {
+.live-score-body > .rbs-tool-empty + .live-score-scroll {
   display: none;
 }
 

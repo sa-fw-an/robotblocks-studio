@@ -10,7 +10,7 @@
 }
 
 .tour-toolbar {
-  zoom: 0.65;
+  zoom: 0.6;
   gap: 0.75rem;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
@@ -22,14 +22,16 @@
   min-width: auto;
 }
 
-/* Small enough that the title and all seven items fit the picture. */
+/* Small and wide enough that the title and all seven items fit the picture, their help on one line. */
 .tour-project-title {
   zoom: 0.5;
-  width: 23rem;
+  width: 36rem;
 }
 
-.tour-project-menu {
+/* On a phone the real menu is fixed to the page. */
+.tour-project-title .rbs-project-menu.tour-project-menu {
   position: static;
+  width: auto;
   margin-block-start: 0.5rem;
 }
 
@@ -83,7 +85,7 @@
 
 .tour-panel {
   align-self: stretch;
-  width: 12rem;
+  width: 14rem;
   overflow: hidden;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
@@ -143,6 +145,11 @@
 
 .tour-ask {
   zoom: 0.8;
+}
+
+/* Small enough that its status line fits the picture. */
+.tour-room {
+  zoom: 0.85;
 }
 
 .tour-people {

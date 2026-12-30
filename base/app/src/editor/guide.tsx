@@ -47,6 +47,7 @@ function PageList({ editor, rows, cameFrom, open }: PageListProps): ReactNode {
         <li key={fullName}>
           <button
             type="button"
+            className="rbs-guide-row"
             data-page={fullName}
             onClick={() => {
               open(fullName);

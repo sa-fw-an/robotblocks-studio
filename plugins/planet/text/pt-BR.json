@@ -315,7 +315,13 @@
     "remixText": "Viu um projeto de que gostou no Planeta? Aperte Remixar para ter a sua própria cópia, com o crédito de quem fez. Mude o que quiser e depois ofereça as suas mudanças de volta para essa pessoa."
   },
   "time": {
-    "justNow": "agora mesmo"
+    "justNow": "agora mesmo",
+    "yesterday": "ontem",
+    "minutes": "há {count} min",
+    "hours": "há {count} h",
+    "days": "há {count} d",
+    "months": "há {count} m",
+    "years": "há {count} a"
   },
   "done": {
     "working": "Trabalhando…",

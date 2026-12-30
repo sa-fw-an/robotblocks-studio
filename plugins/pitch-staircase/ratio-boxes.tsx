@@ -43,23 +43,25 @@ export function RatioBoxes({ api, ratio, setRatio }: RatioBoxesProps): ReactNode
   return (
     <div role="group" aria-label={api.text.find('ratio')} className="pitch-staircase-ratio">
       <span aria-hidden="true">{api.text.find('ratio')}</span>
-      <RatioBox
-        api={api}
-        label="ratioTop"
-        value={ratio.top}
-        setValue={(top) => {
-          setRatio({ ...ratio, top });
-        }}
-      />
-      <span aria-hidden="true">{api.text.find('over')}</span>
-      <RatioBox
-        api={api}
-        label="ratioBottom"
-        value={ratio.bottom}
-        setValue={(bottom) => {
-          setRatio({ ...ratio, bottom });
-        }}
-      />
+      <span className="pitch-staircase-numbers" dir="ltr">
+        <RatioBox
+          api={api}
+          label="ratioTop"
+          value={ratio.top}
+          setValue={(top) => {
+            setRatio({ ...ratio, top });
+          }}
+        />
+        <span aria-hidden="true">{api.text.find('over')}</span>
+        <RatioBox
+          api={api}
+          label="ratioBottom"
+          value={ratio.bottom}
+          setValue={(bottom) => {
+            setRatio({ ...ratio, bottom });
+          }}
+        />
+      </span>
     </div>
   );
 }

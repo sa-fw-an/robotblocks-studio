@@ -18,14 +18,15 @@ async function fillStorage(page: Page): Promise<void> {
   });
 }
 
-// Dragging a block out is an edit, so autosave tries to write about a second later. It works in any language.
+// Dragging a block out is an edit, so autosave tries to write about a second later. It lands beside the stage window,
+// whichever side that is on, so it works in any language.
 async function makeAnEdit(page: Page): Promise<void> {
   const firstPalette = paletteTree(page).getByRole('treeitem', { level: 2 }).first();
   if ((await firstPalette.getAttribute('aria-expanded')) !== 'true') await firstPalette.click();
   await mouseDrag(
     page,
     await middleOf(paletteBlocks(page).first()),
-    await inWorkspace(page, { x: 200, y: 160 }),
+    await inWorkspace(page, { x: 200, y: 520 }),
   );
 }
 

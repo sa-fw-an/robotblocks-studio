@@ -15,6 +15,7 @@
     "newName": "نیا نام",
     "files": "فائلیں",
     "noFiles": "اس پروجیکٹ میں ابھی کوئی فائل نہیں ہے۔",
+    "howToAddFile": "فائل شامل کرنے کے لیے بلاکس کے نیچے “{add}” استعمال کریں۔",
     "problems": {
       "unreadable": "یہ پڑھا نہیں جا سکتا، اس لیے پچھلی درست قدر رہے گی۔",
       "tooSmall": "{min} یا اس سے زیادہ چنیں۔",
@@ -105,6 +106,14 @@
       "lastProject": "پچھلا پروجیکٹ",
       "continue": "جاری رکھیں",
       "savedWhen": "محفوظ کیا: {when}",
+      "ago": {
+        "yesterday": "گزشتہ کل",
+        "minutes": "{count} منٹ پہلے",
+        "hours": "{count} گھنٹے پہلے",
+        "days": "{count} دن پہلے",
+        "months": "{count} ماہ پہلے",
+        "years": "{count} سال پہلے"
+      },
       "savedJustNow": "ابھی محفوظ کیا",
       "newProject": "نیا پروجیکٹ",
       "newProjectAbout": "چند بلاکس سے شروع کریں",

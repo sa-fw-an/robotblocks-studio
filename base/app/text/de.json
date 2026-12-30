@@ -15,6 +15,7 @@
     "newName": "Neuer Name",
     "files": "Dateien",
     "noFiles": "Dieses Projekt hat noch keine Dateien.",
+    "howToAddFile": "Über „{add}“ unter den Blöcken kommt eine dazu.",
     "problems": {
       "unreadable": "Das kann nicht gelesen werden, deshalb bleibt der letzte gute Wert.",
       "tooSmall": "Wähle {min} oder mehr.",
@@ -105,6 +106,14 @@
       "lastProject": "Letztes Projekt",
       "continue": "Weitermachen",
       "savedWhen": "Gespeichert {when}",
+      "ago": {
+        "yesterday": "gestern",
+        "minutes": "vor {count} Min.",
+        "hours": "vor {count} Std.",
+        "days": "vor {count} T.",
+        "months": "vor {count} Mon.",
+        "years": "vor {count} J."
+      },
       "savedJustNow": "Gerade gespeichert",
       "newProject": "Neues Projekt",
       "newProjectAbout": "Mit ein paar Blöcken anfangen",

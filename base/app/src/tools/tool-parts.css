@@ -220,6 +220,11 @@
   background: var(--ui-panel);
 }
 
+/* A box that takes the focus scrolls clear of that line. */
+.rbs-tool-body:has(> .rbs-tool-recipe) {
+  scroll-padding-block-end: 4rem;
+}
+
 /* The work reads its own width, not the page's, so a docked or narrow window reflows too. */
 .rbs-tool-recipe-body {
   container-type: inline-size;
@@ -336,8 +341,10 @@
   gap: 0.375rem;
 }
 
+/* A chord's name, like "vii°", keeps its order right to left. */
 .rbs-tool-body .rbs-tool-choices button {
   border-radius: var(--rbs-radius-badge);
+  unicode-bidi: plaintext;
 }
 
 /* So does a switch that stays pressed while its part is on. */

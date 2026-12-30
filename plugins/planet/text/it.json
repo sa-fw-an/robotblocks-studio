@@ -315,7 +315,13 @@
     "remixText": "Hai visto sul Pianeta un progetto che ti piace? Premi Remixa per avere una copia tutta tua, che dice chi l'ha fatto. Cambiala, poi proponi le tue modifiche a chi l'ha fatto."
   },
   "time": {
-    "justNow": "proprio ora"
+    "justNow": "proprio ora",
+    "yesterday": "ieri",
+    "minutes": "{count} min fa",
+    "hours": "{count} h fa",
+    "days": "{count} g fa",
+    "months": "{count} m fa",
+    "years": "{count} a fa"
   },
   "done": {
     "working": "Ci sto lavorando…",

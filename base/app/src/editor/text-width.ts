@@ -1,7 +1,9 @@
 import type { MeasureText } from './layout-types';
 
-// The same font the editor's CSS gives block words.
-const FONT_FAMILY = 'sans-serif';
+/** The font the editor's CSS gives block words. It depends on the page's language (font.css). */
+export function readBlockFont(): string {
+  return getComputedStyle(document.documentElement).getPropertyValue('--rbs-block-font').trim();
+}
 
 // One canvas serves every measurer, so each rebuild doesn't leave another canvas on the page.
 let pageCanvas: HTMLCanvasElement | undefined;
@@ -26,7 +28,7 @@ export function makePageTextMeasurer(): MeasureText {
     const key = `${document.documentElement.lang} ${fontSize} ${text}`;
     const known = widths.get(key);
     if (known !== undefined) return known;
-    context.font = `${fontSize}px ${FONT_FAMILY}`;
+    context.font = `${fontSize}px ${readBlockFont()}`;
     const width = context.measureText(text).width;
     widths.set(key, width);
     return width;

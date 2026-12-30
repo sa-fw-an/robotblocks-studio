@@ -7,7 +7,7 @@ afterEach(() => {
 });
 
 // happy-dom has no canvas drawing, so the canvas gives a stand-in that counts what it measures.
-function fakeCanvas(measured: string[]): void {
+function fakeCanvas(measured: string[]): { font: string } {
   const context = {
     font: '',
     measureText: (text: string) => {
@@ -19,6 +19,7 @@ function fakeCanvas(measured: string[]): void {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
     context as unknown as CanvasRenderingContext2D,
   );
+  return context;
 }
 
 test('words are measured with the page canvas, each once', () => {
@@ -58,4 +59,14 @@ test('a rebuild makes a new measurer but no new canvas: the page keeps one', () 
   makePageTextMeasurer();
 
   expect(document.body.querySelectorAll('canvas')).toHaveLength(1);
+});
+
+test('words are measured in the font the blocks are drawn in', () => {
+  const context = fakeCanvas([]);
+  document.documentElement.style.setProperty('--rbs-block-font', "'Geeza Pro', sans-serif");
+
+  makePageTextMeasurer()('repeat', 15);
+  document.documentElement.style.removeProperty('--rbs-block-font');
+
+  expect(context.font).toBe("15px 'Geeza Pro', sans-serif");
 });

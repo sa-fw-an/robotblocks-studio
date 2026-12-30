@@ -400,6 +400,9 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - Use the radius variables. No pill-shaped buttons.
 - When a screen asks to reduce motion, show the change without movement.
 - A list that can grow long reads and draws each card's picture only as the card comes near the view: put `place` from `useSeen()`, from `@rbs/plugin-api`, as the `ref` of the picture's box, and give the box its size before the picture is there.
+- To change a shared look, like a dialog's buttons, write a rule with one more class than the shared one. Two rules of the same strength are settled by which stylesheet loads last, and that can change.
+- Never count children inside `:has()`, like `:has(> :nth-child(3))`. The browser then checks every block again after each edit. Put the count in a class or a `data-` attribute instead.
+- Say how long ago something happened with `sayTimeAgo` from `@rbs/plugin-api`. It uses your own words where a browser has none for the language.
 - Copy the look of an existing tool before you invent one.
 
 ## Everyone must be able to use it
@@ -409,7 +412,7 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - Focus is always visible. Use `--ui-focus`.
 - A text box whose Enter does something spreads `useEnterKeys(onEnter)` from `@rbs/plugin-api` on itself. Then the Enter that finishes a Japanese or Chinese word does not count.
 - Something that changes without a click, like a result, is said out loud with `api.announce('key')`. Its words can name values too: `api.announce('key', 'polite', { name })`.
-- Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`.
+- Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`. A piano, a staff and a grid over time stay left to right, as musicians read them: put `dir="ltr"` on them.
 - Touch targets are big enough for a finger on a phone.
 
 The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks pages with axe.
@@ -418,7 +421,7 @@ The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks page
 
 - A dialog: use `DialogBox` from `@rbs/plugin-api`. `closeWords` gives it an X beside the title.
 - `DialogBox` blocks everything behind it until it is answered, all but Stop: a program can still be stopped while a question waits. An element that must go on working carries `data-works-behind-dialog`.
-- In the base, Settings and every `WindowDialog` (About, Keyboard shortcuts, My projects, Examples, Guide) block the window behind them: no presses, scrolling, Tab or shortcuts until they close. A new one gets this from `WindowCover` (`base/app/src/window/WindowCover.tsx`).
+- In the base, Settings and every `WindowDialog` (About, Keyboard shortcuts, My Projects, Examples, Guide) block the window behind them: no presses, scrolling, Tab or shortcuts until they close. A new one gets this from `WindowCover` (`base/app/src/window/WindowCover.tsx`).
 - Tool windows never block: people use them beside the blocks.
 - A short notice: `api.notify('key')`. Its words may name values, like `{name}`: give them in `values`.
 - A notice that asks something, with an `action` button: give it `until`, an `AbortSignal`. It then stays until it is closed, answered, or the signal aborts, like when the person who asked has gone.
@@ -444,4 +447,5 @@ Each main screen has an address, so Back, Forward, reload and bookmarks work.
 - To add a screen, add it to `AddressScreen`, `readAddress` and `hashOf`, then show it in `AppWindow.tsx`.
 - The base leaves an address it doesn't know alone and shows the blocks under it, so a plugin's full page can keep its own. See `plugins/planet/planet-address.ts`.
 - Give an address only to something that fills the window. Settings, dialogs and tool windows have none, or Back would take many presses.
+- Back closes the newest open dialog and changes nothing behind it. `DialogBox` and the base's dialogs do this themselves; a dialog you draw another way calls `useCloseOnBack` from `@rbs/plugin-api`.
 - A project's address works only in the browser that keeps the project. Sharing goes through Planet.

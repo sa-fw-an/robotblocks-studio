@@ -315,7 +315,13 @@
     "remixText": "在喜歡的專案上按「改編」，就能得到一份你自己的副本，上面會標明是誰做的。修改它，然後把你的修改提供給對方。"
   },
   "time": {
-    "justNow": "剛剛"
+    "justNow": "剛剛",
+    "yesterday": "昨天",
+    "minutes": "{count} 分鐘前",
+    "hours": "{count} 小時前",
+    "days": "{count} 天前",
+    "months": "{count} 個月前",
+    "years": "{count} 年前"
   },
   "done": {
     "working": "處理中…",

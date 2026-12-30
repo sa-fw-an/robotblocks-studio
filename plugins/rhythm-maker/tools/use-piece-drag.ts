@@ -17,7 +17,7 @@ type DragSetup = {
 };
 
 /** Where a drag began, and where each piece was then. The pieces move while it goes on. */
-type DragStart = { x: number; piece: number; pieces: DOMRect[]; isRightToLeft: boolean };
+type DragStart = { x: number; piece: number; pieces: DOMRect[] };
 
 function readStart(event: PointerEvent<HTMLElement>): DragStart | undefined {
   const buttons = [...event.currentTarget.children];
@@ -25,19 +25,18 @@ function readStart(event: PointerEvent<HTMLElement>): DragStart | undefined {
     (button) => event.target instanceof Node && button.contains(event.target),
   );
   if (piece === -1 || event.button !== 0) return undefined;
-  const isRightToLeft = getComputedStyle(event.currentTarget).direction === 'rtl';
   const pieces = buttons.map((button) => button.getBoundingClientRect());
-  return { x: event.clientX, piece, pieces, isRightToLeft };
+  return { x: event.clientX, piece, pieces };
 }
 
 // Past either end of the ruler, the drag is over the piece at that end.
 function pieceUnder(start: DragStart, x: number): number {
-  const isPast = (box: DOMRect) => (start.isRightToLeft ? x < box.left : x > box.right);
-  return Math.min(start.pieces.length - 1, start.pieces.filter(isPast).length);
+  const passed = start.pieces.filter((box) => x > box.right).length;
+  return Math.min(start.pieces.length - 1, passed);
 }
 
 function readDrag(start: DragStart, x: number, ruler: Ruler): PieceDrag {
-  const pixels = start.isRightToLeft ? start.x - x : x - start.x;
+  const pixels = x - start.x;
   const width = start.pieces.reduce((total, box) => total + box.width, 0);
   const wholeNotes = width === 0 ? 0 : (pixels / width) * rulerLength(ruler);
   return { piece: start.piece, overPiece: pieceUnder(start, x), pixels, wholeNotes };

@@ -79,6 +79,8 @@
     "blockHelp": "积木帮助",
     "shortcuts": "键盘快捷键",
     "about": "关于",
+    "playFromHere": "从这里播放",
+    "loopThisPart": "循环播放这一部分",
     "duplicate": "创建副本",
     "copy": "复制",
     "delete": "删除",

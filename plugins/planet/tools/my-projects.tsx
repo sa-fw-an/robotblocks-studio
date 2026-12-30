@@ -101,7 +101,7 @@ function SignedOutNote({ planet }: { planet: Planet }): ReactNode {
   );
 }
 
-// Brings in what changed on another device each time My projects opens. Signed out, there is nothing to ask for.
+// Brings in what changed on another device each time My Projects opens. Signed out, there is nothing to ask for.
 function useOwnProjects(planet: Planet) {
   const { server, state } = planet;
   const username = readSession(state)?.username;
@@ -179,7 +179,7 @@ function FindBox({ label, typed, setTyped }: FindBoxProps): ReactNode {
   );
 }
 
-/** My projects: the signed-in person's projects, found by title, and the picked one's Time travel beside them. */
+/** My Projects: the signed-in person's projects, found by title, and the picked one's Time travel beside them. */
 export function MyProjects({ planet, ask }: MineProps): ReactNode {
   const [typed, setTyped] = useState('');
   const find = (key: string) => planet.api.text.find(`mineList.${key}`);

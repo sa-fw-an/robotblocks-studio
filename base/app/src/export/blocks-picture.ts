@@ -4,6 +4,7 @@ import type { BlockEditor } from '../editor/block-editor';
 import type { BlockBox, SlotBox, StackLayout } from '../editor/layout-types';
 import { BADGE_FONT_SIZE, BADGE_PADDING, SLOT_NAME_FONT_SIZE } from '../editor/geometry';
 import { shortText } from '../editor/slot-text';
+import { readBlockFont } from '../editor/text-width';
 import { isRightToLeft } from '../reading-direction';
 import {
   BLOCK_TEXT_VARIABLE,
@@ -164,10 +165,11 @@ export function drawBlocksPicture(
   stacks: readonly StackLayout[],
   findColor: FindColor,
   isMirrored: boolean,
+  font: string,
 ): string {
   const box = pictureBox(stacks);
   const left = isMirrored ? -(box.left + box.width) : box.left;
-  const opening = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${left} ${box.top} ${box.width} ${box.height}" font-family="sans-serif">`;
+  const opening = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${left} ${box.top} ${box.width} ${box.height}" font-family="${escapeXml(font)}">`;
   const blocks = stacks.map((stack) => stackElement(stack, findColor)).join('\n');
   return `${[opening, isMirrored ? mirrorBlocks(blocks) : blocks, '</svg>'].join('\n')}\n`;
 }
@@ -183,5 +185,5 @@ export function drawEditorBlocks(
   project: Project,
 ): string {
   const isMirrored = isRightToLeft(document.documentElement);
-  return drawBlocksPicture(editor.layoutsFor(project), readPageColor, isMirrored);
+  return drawBlocksPicture(editor.layoutsFor(project), readPageColor, isMirrored, readBlockFont());
 }

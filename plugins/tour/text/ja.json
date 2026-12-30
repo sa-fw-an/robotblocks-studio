@@ -79,6 +79,8 @@
     "blockHelp": "ブロックの説明",
     "shortcuts": "キーボードのショートカット",
     "about": "このアプリについて",
+    "playFromHere": "ここから実行",
+    "loopThisPart": "この部分をくり返す",
     "duplicate": "複製する",
     "copy": "コピー",
     "delete": "消す",

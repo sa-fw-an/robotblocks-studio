@@ -109,11 +109,10 @@
   line-height: 1.25;
 }
 
-/* A dropdown in a setting row is a touch target, like the row's text boxes. It keeps the width of its choice and the
-   words beside it wrap instead, so a long choice is cut with "…" only when the row has no room left. */
+/* A dropdown in a setting row is a touch target, like the row's text boxes. It keeps the width of its choice, on a
+   line of its own when the words leave too little, so a choice is cut with "…" only when it is wider than the row. */
 .rbs-setting-row .rbs-dropdown {
   flex: none;
-  max-width: 60%;
   min-height: var(--rbs-touch);
 }
 

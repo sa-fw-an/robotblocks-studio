@@ -94,8 +94,12 @@ function ProjectCard(props: CardProps): ReactNode {
         <span ref={place} className="rbs-home-project-picture" aria-hidden="true">
           {isSeen && <CardPicture {...props} />}
         </span>
-        <span className="rbs-home-project-title">{title}</span>
-        <span className="rbs-home-meta">{sayWhenSaved(summary.modified, findText)}</span>
+        <span className="rbs-home-project-words">
+          <span className="rbs-home-project-title" dir="auto">
+            {title}
+          </span>
+          <span className="rbs-home-meta">{sayWhenSaved(summary.modified, findText)}</span>
+        </span>
       </button>
       <ProjectCardMenu {...props} project={summary} title={title} />
     </li>

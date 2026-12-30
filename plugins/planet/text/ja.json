@@ -315,7 +315,13 @@
     "remixText": "気に入ったプロジェクトで「リミックス」をおすと、作った人の名前つきで自分のコピーができます。変えたら、その変更を作った人にていあんしましょう。"
   },
   "time": {
-    "justNow": "たった今"
+    "justNow": "たった今",
+    "yesterday": "昨日",
+    "minutes": "{count} 分前",
+    "hours": "{count} 時間前",
+    "days": "{count} 日前",
+    "months": "{count} か月前",
+    "years": "{count} 年前"
   },
   "done": {
     "working": "作業中…",

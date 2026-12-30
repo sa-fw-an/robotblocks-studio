@@ -71,7 +71,7 @@ test('Remix makes a copy that is mine and credits the original in Time travel', 
     .getByRole('button', { name: 'Remix', exact: true })
     .click();
   await signInWhenAsked(page);
-  await planet.getByRole('button', { name: 'My projects' }).click();
+  await planet.getByRole('button', { name: 'My Projects' }).click();
 
   await expect(planet.getByText('Remixed from “Rain song”')).toBeVisible();
 });

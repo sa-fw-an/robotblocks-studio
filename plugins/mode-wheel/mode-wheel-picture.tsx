@@ -62,6 +62,7 @@ function StepWedge(props: PictureProps & { step: number }): ReactNode {
         y={place.y}
         textAnchor="middle"
         dominantBaseline="central"
+        direction="ltr"
         fontSize={wordSize(count)}
       >
         {word}

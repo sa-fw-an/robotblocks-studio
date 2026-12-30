@@ -63,6 +63,19 @@ for (const language of LANGUAGES) {
     expect(await dialogsThatDontFit(page)).toEqual([]);
   });
 
+  test(`${language}: with extra large text Home is no wider than the narrowest phone`, async ({
+    page,
+  }) => {
+    await openWithBigText(page, language);
+    await page.setViewportSize({ width: 320, height: 640 });
+
+    await page.locator('.rbs-home-button').click();
+
+    const homePage = page.locator('.rbs-home');
+    await expect(homePage).toBeVisible();
+    expect(await homePage.evaluate((home) => home.scrollWidth - home.clientWidth)).toBe(0);
+  });
+
   test(`${language}: on a tablet the run buttons clear the full screen stage's header`, async ({
     page,
   }) => {

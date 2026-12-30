@@ -15,6 +15,7 @@
     "newName": "Yeni ad",
     "files": "Dosyalar",
     "noFiles": "Bu projede henüz dosya yok.",
+    "howToAddFile": "Eklemek için blokların altındaki “{add}” düğmesini kullan.",
     "problems": {
       "unreadable": "Bu okunamıyor, bu yüzden son doğru değer kalıyor.",
       "tooSmall": "{min} ya da daha büyük bir sayı seç.",
@@ -105,6 +106,14 @@
       "lastProject": "Son proje",
       "continue": "Devam et",
       "savedWhen": "Kaydedildi: {when}",
+      "ago": {
+        "yesterday": "dün",
+        "minutes": "{count} dakika önce",
+        "hours": "{count} saat önce",
+        "days": "{count} gün önce",
+        "months": "{count} ay önce",
+        "years": "{count} yıl önce"
+      },
       "savedJustNow": "Az önce kaydedildi",
       "newProject": "Yeni proje",
       "newProjectAbout": "Birkaç blokla başla",

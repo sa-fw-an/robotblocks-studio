@@ -75,7 +75,7 @@ function BeatValueField({ api, meter, change }: MeterProps): ReactNode {
   return (
     <div role="group" aria-label={find('beatValue')} className="rbs-tool-section">
       <span className="rbs-tool-heading">{find('beatValue')}</span>
-      <div className="meter-tool-fraction">
+      <div className="meter-tool-fraction" dir="ltr">
         <WholeNumberBox
           label={find('beatValueTop')}
           value={beatValue.top}

@@ -32,7 +32,7 @@ const SHORTEST_NOTE = 6;
 // Two notes one after another on one key keep this much air between them.
 const NOTE_GAP = 2;
 const SMALLEST_NAMED_WIDTH = 20;
-const SMALLEST_NAMED_HEIGHT = 16;
+const SMALLEST_NAMED_HEIGHT = 14;
 const LINE_WIDTH = 2;
 const TEXT_INSET = 6;
 const COUNT_FONT_PIXELS = 64;

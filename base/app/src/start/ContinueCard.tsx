@@ -60,7 +60,9 @@ export function ContinueCard(props: ContinueCardProps): ReactNode {
       </span>
       <span className="rbs-home-continue-words">
         <span className="rbs-home-label">{findText('window.start.lastProject')}</span>
-        <span className="rbs-home-continue-title">{title}</span>
+        <span className="rbs-home-continue-title" dir="auto">
+          {title}
+        </span>
         <span className="rbs-home-meta">{savedWords}</span>
         <span className="rbs-home-continue-button">{findText('window.start.continue')}</span>
       </span>

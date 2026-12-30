@@ -75,7 +75,8 @@ test('the file chooser shows file names and commits only the asset id', () => {
   expect(calls.commits).toEqual([{ asset: 'a2' }]);
 });
 
-test('the file chooser says so when the project has no files', () => {
+test('with no files in the project, the file chooser says where to add one', () => {
   renderPicker(FileChooser, { value: { asset: 'a1' } });
   expect(screen.getByText('This project has no files yet.')).toBeDefined();
+  expect(screen.getByText('To add one, use “Add” under the blocks.')).toBeDefined();
 });

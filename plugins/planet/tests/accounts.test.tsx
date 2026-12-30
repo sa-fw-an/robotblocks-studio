@@ -159,7 +159,9 @@ test('an empty box and a short new password are said in the app’s own words, a
   type(signInDialog(), 'Password', 'short');
   submit(signInDialog());
 
-  expect(within(signInDialog()).getByRole('alert').textContent).toMatch(/^At least 8 characters/);
+  expect(within(signInDialog()).getByRole('alert').textContent).toBe(
+    'Password: use at least 8 characters.',
+  );
   expect(calls.some((call) => call.path.startsWith('/account/'))).toBe(false);
 });
 
@@ -240,7 +242,7 @@ test('changing the password keeps the new session', async () => {
   expect(storedMemory()).toMatchObject({ account: { username: 'ana', token: 't2' } });
 });
 
-test('deleting the account asks for the password, and its projects leave My projects', async () => {
+test('deleting the account asks for the password, and its projects leave My Projects', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...LIST, '/account/delete': { success: true } });
   await showPlanet();

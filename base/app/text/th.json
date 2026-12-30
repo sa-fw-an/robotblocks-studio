@@ -15,6 +15,7 @@
     "newName": "ชื่อใหม่",
     "files": "ไฟล์",
     "noFiles": "โครงการนี้ยังไม่มีไฟล์",
+    "howToAddFile": "ถ้าจะเพิ่มไฟล์ ให้ใช้ “{add}” ใต้บล็อก",
     "problems": {
       "unreadable": "อ่านค่านั้นไม่ได้ จึงใช้ค่าเดิมที่ถูกต้องต่อไป",
       "tooSmall": "เลือก {min} หรือมากกว่า",
@@ -105,6 +106,14 @@
       "lastProject": "โครงการล่าสุด",
       "continue": "ทำต่อ",
       "savedWhen": "บันทึกเมื่อ {when}",
+      "ago": {
+        "yesterday": "เมื่อวาน",
+        "minutes": "{count} นาทีที่แล้ว",
+        "hours": "{count} ชั่วโมงที่แล้ว",
+        "days": "{count} วันที่แล้ว",
+        "months": "{count} เดือนที่แล้ว",
+        "years": "{count} ปีที่แล้ว"
+      },
       "savedJustNow": "บันทึกเมื่อสักครู่",
       "newProject": "โครงการใหม่",
       "newProjectAbout": "เริ่มด้วยบล็อกสองสามบล็อก",

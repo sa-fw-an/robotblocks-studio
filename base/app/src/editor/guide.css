@@ -5,8 +5,8 @@
   list-style: none;
 }
 
-/* A row is a wide quiet button. Named this strongly so the dialog's own button look (dialogs.css) does not win. */
-.rbs-dialog .rbs-guide-list button {
+/* A row is a wide quiet button. Its class makes it stronger than the dialog's own button look (dialogs.css), whichever loads last. */
+.rbs-dialog .rbs-guide-list .rbs-guide-row {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
@@ -21,7 +21,7 @@
   text-align: start;
 }
 
-.rbs-guide-list li:last-child button {
+.rbs-dialog .rbs-guide-list li:last-child .rbs-guide-row {
   border-block-end: 0;
 }
 
@@ -121,7 +121,7 @@
   margin-block-start: 2rem;
 }
 
-.rbs-dialog .rbs-guide-turns button {
+.rbs-dialog .rbs-guide-turns .rbs-guide-turn {
   display: flex;
   flex-direction: column;
   justify-content: center;

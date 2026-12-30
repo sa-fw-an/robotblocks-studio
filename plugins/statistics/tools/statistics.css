@@ -25,6 +25,7 @@
 
 /* Right to left, the bars grow from the right: the chart is mirrored, then each text is turned back to read. */
 [dir='rtl'] .statistics-chart {
+  direction: ltr;
   transform: scaleX(-1);
 }
 

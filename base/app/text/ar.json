@@ -15,6 +15,7 @@
     "newName": "اسم جديد",
     "files": "ملفات",
     "noFiles": "لا توجد ملفات في هذا المشروع بعد.",
+    "howToAddFile": "لإضافة ملف، استخدم «{add}» أسفل الكتل.",
     "problems": {
       "unreadable": "لا يمكن قراءة هذا، لذلك تبقى آخر قيمة صحيحة.",
       "tooSmall": "اختر {min} أو أكثر.",
@@ -105,6 +106,14 @@
       "lastProject": "آخر مشروع",
       "continue": "تابع",
       "savedWhen": "حُفظ {when}",
+      "ago": {
+        "yesterday": "أمس",
+        "minutes": "قبل {count} د",
+        "hours": "قبل {count} س",
+        "days": "قبل {count} ي",
+        "months": "قبل {count} ش",
+        "years": "قبل {count} سنة"
+      },
       "savedJustNow": "حُفظ الآن",
       "newProject": "مشروع جديد",
       "newProjectAbout": "ابدأ ببضع كتل جاهزة للتشغيل",

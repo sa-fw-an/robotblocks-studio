@@ -15,6 +15,7 @@
     "newName": "새 이름",
     "files": "파일",
     "noFiles": "이 프로젝트에는 아직 파일이 없어요.",
+    "howToAddFile": "파일을 넣으려면 블록 아래의 “{add}”를 사용하세요.",
     "problems": {
       "unreadable": "읽을 수 없어서 마지막으로 올바른 값을 그대로 둬요.",
       "tooSmall": "{min} 이상을 고르세요.",
@@ -105,6 +106,14 @@
       "lastProject": "마지막 프로젝트",
       "continue": "이어서 하기",
       "savedWhen": "{when}에 저장됨",
+      "ago": {
+        "yesterday": "어제",
+        "minutes": "{count}분 전",
+        "hours": "{count}시간 전",
+        "days": "{count}일 전",
+        "months": "{count}개월 전",
+        "years": "{count}년 전"
+      },
       "savedJustNow": "방금 저장됨",
       "newProject": "새 프로젝트",
       "newProjectAbout": "블록 몇 개로 시작해요",

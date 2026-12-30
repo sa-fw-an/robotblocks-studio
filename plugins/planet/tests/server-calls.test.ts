@@ -91,6 +91,17 @@ test('when Planet can not be reached, Explore shows the page this browser saw la
   expect(answer.isOk && answer.value.isKeptHere).toBe(true);
 });
 
+test('an empty page kept from before is not shown when Planet can not be reached', async () => {
+  fakeServer({ '/allRepos': { data: [], meta: { page: 1, totalPages: 1 } } });
+  await listProjects(SERVER, NEWEST, 1);
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('offline')));
+
+  expect(await listProjects(SERVER, NEWEST, 1)).toEqual({
+    isOk: false,
+    problem: 'problems.noAnswer',
+  });
+});
+
 test('a list never seen offline says the server does not answer', async () => {
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('offline')));
 

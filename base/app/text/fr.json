@@ -15,6 +15,7 @@
     "newName": "Nouveau nom",
     "files": "Fichiers",
     "noFiles": "Ce projet n'a pas encore de fichiers.",
+    "howToAddFile": "Pour en ajouter un, utilise « {add} » sous les blocs.",
     "problems": {
       "unreadable": "Impossible de lire ça, donc la dernière bonne valeur reste.",
       "tooSmall": "Choisis {min} ou plus.",
@@ -105,6 +106,14 @@
       "lastProject": "Dernier projet",
       "continue": "Continuer",
       "savedWhen": "Enregistré {when}",
+      "ago": {
+        "yesterday": "hier",
+        "minutes": "il y a {count} min",
+        "hours": "il y a {count} h",
+        "days": "il y a {count} j",
+        "months": "il y a {count} mois",
+        "years": "il y a {count} a"
+      },
       "savedJustNow": "Enregistré à l'instant",
       "newProject": "Nouveau projet",
       "newProjectAbout": "Commencer avec quelques blocs prêts à jouer",

@@ -46,7 +46,7 @@ function rowsOf({ planet, ask }: AccountProps): AccountRow[] {
   ];
 }
 
-/** Your account: who is signed in, the way to My projects, a new password, signing out and deleting the account. */
+/** Your account: who is signed in, the way to My Projects, a new password, signing out and deleting the account. */
 export function AccountDialog({ planet, ask }: AccountProps): ReactNode {
   const find = (key: string) => planet.api.text.find(`account.${key}`);
   return (

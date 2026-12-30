@@ -15,6 +15,7 @@
     "newName": "নতুন নাম",
     "files": "ফাইলগুলো",
     "noFiles": "এই প্রকল্পে এখনও কোনো ফাইল নেই।",
+    "howToAddFile": "ফাইল যোগ করতে ব্লকের নিচের “{add}” ব্যবহার করো।",
     "problems": {
       "unreadable": "ওটা পড়া যাচ্ছে না, তাই আগের ঠিক মানটাই থাকছে।",
       "tooSmall": "{min} বা তার বেশি বাছো।",
@@ -105,6 +106,14 @@
       "lastProject": "শেষ প্রকল্প",
       "continue": "চালিয়ে যাও",
       "savedWhen": "সংরক্ষিত {when}",
+      "ago": {
+        "yesterday": "গতকাল",
+        "minutes": "{count} মিনিট আগে",
+        "hours": "{count} ঘণ্টা আগে",
+        "days": "{count} দিন আগে",
+        "months": "{count} মাস আগে",
+        "years": "{count} বছর আগে"
+      },
       "savedJustNow": "এইমাত্র সংরক্ষিত",
       "newProject": "নতুন প্রকল্প",
       "newProjectAbout": "কয়েকটা ব্লক দিয়ে শুরু করো",

@@ -34,6 +34,7 @@ export type { BlockText } from './block-text';
 export { ChoiceMenu } from './choice-menu';
 export type { ChoiceMenuProps, MenuChoice, MenuChoiceGroup } from './choice-menu';
 export { useContractOnClose } from './close-motion';
+export { useCloseOnBack } from './close-on-back';
 export type { ColorDefaults } from './colors';
 export type { BlockCtx, FoundStack, MouthOptions, StartThreadOptions } from './ctx';
 export { definePlugin } from './define-plugin';
@@ -202,4 +203,5 @@ export type {
   ToolWindowMode,
 } from './tools';
 export type { Clock, TimeApi } from './time';
+export { sayTimeAgo } from './time-ago';
 export type { BaseValueTypeName, Value, ValueTypeName } from './values';

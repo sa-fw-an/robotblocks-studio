@@ -15,6 +15,7 @@
     "newName": "שם חדש",
     "files": "קבצים",
     "noFiles": "בפרויקט הזה עדיין אין קבצים.",
+    "howToAddFile": "כדי להוסיף קובץ, השתמשו ב\"{add}\" מתחת לבלוקים.",
     "problems": {
       "unreadable": "אי אפשר לקרוא את זה, אז הערך הטוב האחרון נשאר.",
       "tooSmall": "בחר {min} או יותר.",
@@ -105,6 +106,14 @@
       "lastProject": "הפרויקט האחרון",
       "continue": "המשך",
       "savedWhen": "נשמר {when}",
+      "ago": {
+        "yesterday": "אתמול",
+        "minutes": "לפני {count} דק׳",
+        "hours": "לפני {count} שע׳",
+        "days": "לפני {count} ימ׳",
+        "months": "לפני {count} חוד׳",
+        "years": "לפני {count} שנ׳"
+      },
       "savedJustNow": "נשמר עכשיו",
       "newProject": "פרויקט חדש",
       "newProjectAbout": "התחל עם כמה בלוקים מוכנים",

@@ -3,14 +3,13 @@ import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
 import { useFileActions } from '../storage/index';
-import { Icon, IconButton } from '@rbs/plugin-api';
+import { Icon, IconButton, useCloseOnBack } from '@rbs/plugin-api';
 import type { AppWindowProps } from './app-window-props';
 import { fillWords } from './language-files';
 import { actionsFromWindow } from './project-actions';
 import { ProjectDialog } from './ProjectDialogs';
 import type { OpenDialog } from './ProjectDialogs';
 import { ProjectMenu } from './ProjectMenu';
-import { useCloseOnBack } from './use-close-on-back';
 import { useProject } from './use-project';
 
 type ProjectBarProps = { project: ProjectSource; findText: FindText };
@@ -27,7 +26,7 @@ function useMenuState() {
   const closeDialog = useCallback(() => {
     setDialog(undefined);
   }, []);
-  useCloseOnBack(closeDialog);
+  useCloseOnBack(closeDialog, dialog !== undefined);
   return { isOpen, setIsOpen, dialog, setDialog, closeDialog, button, close };
 }
 
@@ -51,7 +50,9 @@ function TitleButton({ menu, shownTitle, findText }: TitleButtonProps): ReactNod
         menu.setIsOpen(!menu.isOpen);
       }}
     >
-      <span className="rbs-title-words">{shownTitle}</span>
+      <span className="rbs-title-words" dir="auto">
+        {shownTitle}
+      </span>
       <Icon name="rollDown" />
     </button>
   );

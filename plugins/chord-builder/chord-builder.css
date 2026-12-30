@@ -12,6 +12,20 @@
   color: var(--ui-text);
 }
 
+/* On a phone no last chip stands alone: the beats get a whole row, and the eight chords two even ones. */
+@media (pointer: coarse), (max-width: 599px) {
+  @container (max-width: 26rem) {
+    .chord-builder-beats {
+      grid-column: 1 / -1;
+    }
+
+    .chord-builder-chords .rbs-tool-choices {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
 .chord-builder-scroll {
   flex: 1;
   min-height: 0;

@@ -185,16 +185,22 @@
   color: var(--ui-accent);
 }
 
-/* Each plugin's own settings are set in under Plugins, a little smaller. */
+/* Each plugin's own settings are set in under Plugins, a little smaller; on a phone or a touch screen the buttons
+   keep their full height. */
 .rbs-settings-subsections {
   display: grid;
   gap: 0.125rem;
   padding-inline-start: 1.25rem;
 }
 
-.rbs-settings-subsections button {
-  min-height: 2.25rem;
+.rbs-settings-group .rbs-settings-subsections button {
   font-size: var(--rbs-text-sm);
+}
+
+@media (pointer: fine) {
+  .rbs-window:not([data-phone-view]) .rbs-settings-subsections button {
+    min-height: 2.25rem;
+  }
 }
 
 .rbs-settings-subsections .rbs-icon {

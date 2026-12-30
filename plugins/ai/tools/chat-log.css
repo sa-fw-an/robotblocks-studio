@@ -57,9 +57,15 @@
   gap: 0.5rem;
 }
 
-.ai-answer ul {
+.ai-answer :is(ul, ol) {
   margin: 0;
   padding-inline-start: 1.25rem;
+}
+
+/* Like the letters of the Code tool. */
+.ai-answer code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9375em;
 }
 
 /* What the AI made, under its words: Put it in my project, and the text when it is shown. */

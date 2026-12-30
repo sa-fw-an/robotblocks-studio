@@ -15,6 +15,7 @@
     "newName": "新しい名前",
     "files": "ファイル",
     "noFiles": "このプロジェクトには、まだファイルがありません。",
+    "howToAddFile": "追加するには、ブロックの下の「{add}」を使います。",
     "problems": {
       "unreadable": "読めない値なので、前の正しい値のままにします。",
       "tooSmall": "{min} 以上をえらんでください。",
@@ -105,6 +106,14 @@
       "lastProject": "前のプロジェクト",
       "continue": "つづける",
       "savedWhen": "{when} に保存しました",
+      "ago": {
+        "yesterday": "昨日",
+        "minutes": "{count} 分前",
+        "hours": "{count} 時間前",
+        "days": "{count} 日前",
+        "months": "{count} か月前",
+        "years": "{count} 年前"
+      },
       "savedJustNow": "たった今保存しました",
       "newProject": "新しいプロジェクト",
       "newProjectAbout": "いくつかのブロックから始めます",

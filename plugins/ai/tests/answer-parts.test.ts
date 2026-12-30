@@ -30,3 +30,29 @@ test('HTML in an answer stays plain text', () => {
     { kind: 'paragraph', words: [{ text: '<img src=x onerror=alert(1)>', isBold: false }] },
   ]);
 });
+
+test('numbered lines become steps, which keep their numbers over an empty line', () => {
+  expect(readAnswer('1. add a note\n2) press Play\n\n3. listen')).toEqual([
+    {
+      kind: 'steps',
+      start: 1,
+      items: [[{ text: 'add a note', isBold: false }], [{ text: 'press Play', isBold: false }]],
+    },
+    { kind: 'steps', start: 3, items: [[{ text: 'listen', isBold: false }]] },
+  ]);
+});
+
+test('words between backticks are code, and bold ones lose their backticks', () => {
+  expect(readAnswer('Use `setInstrument` in **`start`**.')).toEqual([
+    {
+      kind: 'paragraph',
+      words: [
+        { text: 'Use ', isBold: false },
+        { text: 'setInstrument', isBold: false, isCode: true },
+        { text: ' in ', isBold: false },
+        { text: 'start', isBold: true },
+        { text: '.', isBold: false },
+      ],
+    },
+  ]);
+});

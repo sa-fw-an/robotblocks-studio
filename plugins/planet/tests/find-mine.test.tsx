@@ -20,7 +20,7 @@ async function showMine(count: number) {
   await showPlanet({ shown: 'mine' });
 }
 
-test('with many projects, My projects has a search box that keeps the matching titles', async () => {
+test('with many projects, My Projects has a search box that keeps the matching titles', async () => {
   await showMine(7);
   fireEvent.change(screen.getByRole('searchbox', { name: 'Find in my projects' }), {
     target: { value: 'tune 3' },
@@ -47,7 +47,7 @@ test('on a phone, Escape in Time travel goes back to the list, and does not clos
   expect(screen.getByRole('button', { name: /Tune 3/ })).toBeTruthy();
 });
 
-test('a picked project has a way back to My projects, which gives its card the focus', async () => {
+test('a picked project has a way back to My Projects, which gives its card the focus', async () => {
   await showMine(7);
   const card = screen.getByRole('button', { name: /Tune 3/ });
   fireEvent.click(card);

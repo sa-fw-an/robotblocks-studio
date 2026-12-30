@@ -15,6 +15,7 @@
     "newName": "あたらしい なまえ",
     "files": "ファイル",
     "noFiles": "この プロジェクトには まだ ファイルが ありません。",
+    "howToAddFile": "ついかするには、ブロックの したの 「{add}」を つかいます。",
     "problems": {
       "unreadable": "よみとれないので、まえの ただしい あたいの ままです。",
       "tooSmall": "{min} いじょうを えらんでね。",
@@ -105,6 +106,14 @@
       "lastProject": "さいごの プロジェクト",
       "continue": "つづける",
       "savedWhen": "{when} に ほぞん",
+      "ago": {
+        "yesterday": "きのう",
+        "minutes": "{count}ふん まえ",
+        "hours": "{count}じかん まえ",
+        "days": "{count}にち まえ",
+        "months": "{count}かげつ まえ",
+        "years": "{count}ねん まえ"
+      },
       "savedJustNow": "いま ほぞん しました",
       "newProject": "あたらしい プロジェクト",
       "newProjectAbout": "すこしの ブロックから はじめる",

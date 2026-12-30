@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { downloadFile, Dropdown, Icon } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
@@ -148,9 +148,11 @@ export function AskView({ api, toolWindow }: ToolProps): ReactNode {
     setMode(picked);
     setIsSentOn(false);
   };
+  const ask = useRef<HTMLDivElement>(null);
+  const focusQuestion = useCallback(() => ask.current?.querySelector('textarea')?.focus(), []);
   return (
-    <div className="ai-ask">
-      <FirstNotice api={api} />
+    <div ref={ask} className="ai-ask">
+      <FirstNotice api={api} onClosed={focusQuestion} />
       <AskBar api={api} mode={mode} onMode={pickMode} chat={chats[mode]} />
       {mode === 'helper' && (
         <HelperChat api={api} check={check} chat={helper} sendToBuilder={sendToBuilder} />

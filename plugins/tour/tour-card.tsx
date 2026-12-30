@@ -6,8 +6,8 @@ import { useCardPlace, useTargetBox } from './use-placing';
 
 // The ring sits this far outside its target, in CSS pixels.
 const RING_SPACE = 4;
-// Above the window's dialogs and tool windows, so the tour is never hidden under them.
-const TOUR_LAYER = 30;
+// Above tool windows and Home, under the window's dialogs, so a dialog is never half covered.
+const TOUR_LAYER = 19;
 
 const CARD_STYLE: CSSProperties = {
   position: 'fixed',

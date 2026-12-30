@@ -15,6 +15,7 @@
     "newName": "नया नाम",
     "files": "फ़ाइलें",
     "noFiles": "इस प्रोजेक्ट में अभी कोई फ़ाइल नहीं है।",
+    "howToAddFile": "फ़ाइल जोड़ने के लिए ब्लॉक के नीचे “{add}” का इस्तेमाल करें।",
     "problems": {
       "unreadable": "इसे पढ़ा नहीं जा सकता, इसलिए पिछला सही मान ही रहेगा।",
       "tooSmall": "{min} या उससे ज़्यादा चुनें।",
@@ -105,6 +106,14 @@
       "lastProject": "पिछला प्रोजेक्ट",
       "continue": "जारी रखें",
       "savedWhen": "{when} सहेजा गया",
+      "ago": {
+        "yesterday": "कल",
+        "minutes": "{count} मिनट पहले",
+        "hours": "{count} घंटे पहले",
+        "days": "{count} दिन पहले",
+        "months": "{count} महीने पहले",
+        "years": "{count} साल पहले"
+      },
       "savedJustNow": "अभी-अभी सहेजा गया",
       "newProject": "नया प्रोजेक्ट",
       "newProjectAbout": "कुछ ब्लॉक के साथ शुरू करें",

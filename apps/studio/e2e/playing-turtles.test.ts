@@ -23,8 +23,10 @@ test('playing Zelda makes its turtles pulse as they play, and a click after Stop
   page,
 }) => {
   await openZeldaInStudio(page);
+  const atRest = await countSpritePixels(page);
   await page.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect.poll(() => countSpritePixels(page)).toBeGreaterThan(0);
+  // The stage is empty for a moment while the turtles' costumes load.
+  await expect.poll(() => countSpritePixels(page)).toBeGreaterThan(atRest);
 
   const counts: number[] = [];
   const swelling = async () => {

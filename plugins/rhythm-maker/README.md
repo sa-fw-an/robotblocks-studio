@@ -21,7 +21,7 @@ A click on a piece does what the mode says, and in the rows a drag along the pie
 - **Rest**: makes it silent, or sounding again;
 - **Tap**: shows a pad to tap a rhythm on. Pick the ruler, by its chip or by a click on one of its pieces, and press **Start tapping**: four clicks count in at the project's tempo, then the click goes on, and each tap, by pointer or Space, starts a new piece. The last piece lasts as long as its tap is held. Each tap goes to the nearest place on the **Smallest length** (1/12 is a triplet). **Keep rhythm**, or Enter, puts the rhythm in the ruler; Escape drops it.
 
-**Circle view** shows the same rulers as a circle: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Right to left, the rings go round the other way, as the rulers run right to left. Pressing Rows shows the rows again.
+**Circle view** shows the same rulers as a circle: a ring for each ruler, the first ruler innermost, each piece an arc as long as its share of the ruler, going clockwise from a mark at the top. An arc is pressed like a piece, by a click, a tap, or Enter or Space, and does what the mode says. Each ruler's Play button sits under the circle, in ring order. The arc that sounds is lit while it plays. Pressing Rows shows the rows again.
 
 **Play all**, or a ruler's own Play button, plays at the project's tempo (from music's `music.tempo` service) and goes round again until **Stop**. Each ruler loops on its own length.
 

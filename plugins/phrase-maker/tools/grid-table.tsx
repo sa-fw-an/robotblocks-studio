@@ -27,8 +27,7 @@ type CellProps = DrawnGridProps & {
 // With Shift they paint: the cells moved over are marked, or not, like the one the focus leaves.
 function moveFocus(event: KeyboardEvent<HTMLButtonElement>, props: CellProps): void {
   const size = { rows: props.grid.rows.length, columns: props.grid.columns.length };
-  const isRightToLeft = event.currentTarget.closest('[dir]')?.getAttribute('dir') === 'rtl';
-  const next = cellAfterKey(event.key, props.place, size, isRightToLeft);
+  const next = cellAfterKey(event.key, props.place, size, false);
   if (next === undefined) return;
   event.preventDefault();
   if (event.shiftKey) {
@@ -85,6 +84,7 @@ function GridRows(props: DrawnGridProps): ReactNode {
         <th scope="row">
           <button
             type="button"
+            dir="auto"
             className={`phrase-maker-row is-${row.kind}`}
             aria-pressed={isPicked(props.selection, 'row', rowIndex)}
             onClick={() => {
@@ -136,7 +136,7 @@ export function GridTable(props: GridTableProps): ReactNode {
   useWholeRows(gridRef);
   const { drawn, paintHandlers } = useDrawnGrid(gridRef, props);
   return (
-    <div className="phrase-maker-frame rbs-tool-box">
+    <div className="phrase-maker-frame rbs-tool-box" dir="ltr">
       <div
         ref={gridRef}
         className="phrase-maker-scroll"

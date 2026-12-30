@@ -64,7 +64,7 @@ test('when the words on Planet can not be read, Edit details says why and sends 
   expect(calls.some((call) => call.path === '/details')).toBe(false);
 });
 
-test('Delete for good asks first, then the project is gone from My projects', async () => {
+test('Delete for good asks first, then the project is gone from My Projects', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   const calls = fakeServer({ ...ANSWERS, '/delete': { success: true } });
   const { planet } = await showPlanet({ shown: 'mine' });
@@ -79,7 +79,7 @@ test('Delete for good asks first, then the project is gone from My projects', as
   expect(calls.find((call) => call.path === '/delete')?.body).toEqual({ repoName: 'my-tune' });
 });
 
-test('a project that could not be deleted stays in My projects', async () => {
+test('a project that could not be deleted stays in My Projects', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...ANSWERS, '/delete': { status: 500, json: {} } });
   const { planet } = await showPlanet({ shown: 'mine' });
@@ -117,7 +117,7 @@ test('closing Edit details puts the focus back on its button', async () => {
   });
 });
 
-test('a project that is deleted already leaves My projects too', async () => {
+test('a project that is deleted already leaves My Projects too', async () => {
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ ...ANSWERS, '/delete': { status: 404, json: {} } });
   const { planet } = await showPlanet({ shown: 'mine' });

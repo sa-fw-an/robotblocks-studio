@@ -2,8 +2,8 @@
 
 .tour-slides {
   position: fixed;
-  /* Above the window's dialogs and tool windows, like the pointer tour's card. */
-  z-index: 30;
+  /* Above tool windows and Home, under the window's dialogs, like the pointer tour's card. */
+  z-index: 19;
   inset: 0;
   display: flex;
   flex-direction: column;

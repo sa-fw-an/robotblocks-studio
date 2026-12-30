@@ -151,6 +151,23 @@ test('a panel closing behind an open dialog box leaves the focus in the dialog',
   opener.remove();
 });
 
+test('a dialog that took the place of another gives the focus back to what opened the first', () => {
+  const opener = document.body.appendChild(document.createElement('button'));
+  opener.focus();
+  const show = (title: string) => (
+    <DialogBox key={title} role="dialog" title={title} confirm={{ words: 'OK', press: () => {} }}>
+      <p>{WORDS}</p>
+    </DialogBox>
+  );
+  const { rerender } = render(show('Account'));
+
+  rerender(show('Delete account'));
+  rerender(<p>{WORDS}</p>);
+
+  expect(document.activeElement).toBe(opener);
+  opener.remove();
+});
+
 test('the close button beside the title does what Escape does', () => {
   const pressed: string[] = [];
   render(
@@ -250,4 +267,28 @@ test('a dialog box still blocks the page after the one under it closed first', (
 
   view.rerender([<p key="page">{page}</p>]);
   expect(screen.getByText(PLAY).closest('[inert]')).toBeNull();
+});
+
+test('with one dialog box over another, Back presses Cancel in the newest only', () => {
+  const pressed: string[] = [];
+  const box = (title: string) => (
+    <DialogBox
+      key={title}
+      role="dialog"
+      title={title}
+      confirm={{ words: 'OK', press: () => undefined }}
+      cancel={{ words: 'Cancel', press: () => pressed.push(title) }}
+    >
+      {null}
+    </DialogBox>
+  );
+  const view = render([box('First')]);
+  view.rerender([box('First'), box('Second')]);
+
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  expect(pressed).toEqual(['Second']);
+
+  view.rerender([box('First')]);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  expect(pressed).toEqual(['Second', 'First']);
 });
