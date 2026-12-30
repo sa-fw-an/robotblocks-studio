@@ -134,16 +134,17 @@ export async function openMomentTask(parts: TaskParts, target: MyProject, moment
   return problem ?? 'done.opened';
 }
 
-// Puts save text in place of the open project in one edit step, so Undo brings the work back.
+// Puts a moment in place of `project`, the open one, in one edit step, so Undo brings the work back.
 async function restore(
   parts: TaskParts,
   target: MyProject,
-  moment: Moment,
+  { moment, project }: { moment: Moment; project: Project },
 ): Promise<string | undefined> {
   const save = await saveOf(parts, target, moment);
-  // Fetching takes a while, and another project may be open by now.
-  const openId = parts.api.program.read().id;
-  if (findIfOpen(parts.planet.readMemory(), target, openId) === undefined) return OTHER_OPEN;
+  // Fetching takes a while, and another project may be open by now, or this one changed.
+  const open = parts.api.program.read();
+  if (findIfOpen(parts.planet.readMemory(), target, open.id) === undefined) return OTHER_OPEN;
+  if (open !== project) return 'problems.changedMeanwhile';
   const restorer = parts.api.services.find<SavePointsRestoreService>('save-points.restore');
   if (restorer === undefined) return 'problems.noGoingBack';
   if (!save.isOk) return save.problem;
@@ -154,13 +155,18 @@ async function restore(
   return problem === undefined ? undefined : 'problems.badVersion';
 }
 
-/** Go back to this version: puts a moment in place of the open project, and notes the project is there. */
-export async function goBackTask(parts: TaskParts, target: MyProject, moment: Moment) {
-  const project = parts.api.program.read();
+/** Go back to this version: puts a moment in place of the open project, and notes the project is there. It must still be
+ * as `project`, how it was when the person asked. */
+export async function goBackTask(
+  parts: TaskParts,
+  target: MyProject,
+  moment: Moment,
+  project = parts.api.program.read(),
+) {
   // A moment saved just before this one is where the project is now.
   const from = findIfOpen(parts.planet.readMemory(), target, project.id) ?? target;
   const before = { project, here: from.here };
-  const problem = await restore(parts, target, moment);
+  const problem = await restore(parts, target, { moment, project });
   if (problem !== undefined) return problem;
   const open = parts.api.program.read();
   // A draft may have gone to Planet while the question showed, as a version by now.
@@ -177,7 +183,8 @@ export async function goBackTask(parts: TaskParts, target: MyProject, moment: Mo
 
 /** Undo my changes: puts back the moment the project is at, dropping the changes made since. */
 export async function clearChangesTask(parts: TaskParts, target: MyProject, here: Moment) {
-  const problem = await restore(parts, target, here);
+  const project = parts.api.program.read();
+  const problem = await restore(parts, target, { moment: here, project });
   if (problem !== undefined) return problem;
   parts.planet.remember((memory) =>
     changeMine(memory, target.repoName, (mine) => ({ ...mine, taking: null })),

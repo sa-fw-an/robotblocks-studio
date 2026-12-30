@@ -350,6 +350,7 @@
     "notShared": "This project isn't shared on Planet, so only its maker can open it.",
     "hiddenByModerator": "This project was hidden after a report, so it can't be shared. Your own copy is safe.",
     "otherOpen": "Another project is open now, so nothing changed.",
+    "changedMeanwhile": "Your project changed meanwhile, so nothing was replaced. Try again.",
     "off": "This server runs without Planet.",
     "noAnswer": "Planet isn't answering. Try again in a moment.",
     "tooMany": "Too many at once. Wait a while, then try again.",
