@@ -10,7 +10,8 @@
     "slots": {
       "name": "nom"
     },
-    "help": "Clique pour ouvrir l'outil Timbre. Les blocs à l'intérieur créent un instrument avec ce nom, pour définir l'instrument."
+    "help": "Les blocs à l'intérieur créent ton propre instrument, que définir l'instrument peut jouer : un instrument appelé My Bell y devient timbre.my-bell. Clique pour ouvrir l'outil Timbre.",
+    "searchWords": "son, synthé, instrument, effet"
   },
   "oscillator": {
     "label": "oscillateur",
@@ -18,13 +19,14 @@
       "type": "type",
       "partials": "partiels"
     },
-    "help": "Dans un bloc timbre : l'instrument est un synthé simple avec cette onde et ses premiers partiels.",
+    "help": "Dans un bloc timbre : l'instrument est un synthé simple avec cette onde. Partiels dit combien de ses harmoniques sonnent ; 0 joue l'onde entière.",
     "options": {
       "sine": "sinusoïde",
       "square": "carré",
       "triangle": "triangle",
       "sawtooth": "dent de scie"
-    }
+    },
+    "searchWords": "onde, synthé, son"
   },
   "am-synth": {
     "label": "synthé AM",
@@ -57,7 +59,8 @@
       "sustain": "maintien",
       "release": "relâchement"
     },
-    "help": "Dans un bloc timbre : comment chaque note monte, descend jusqu'à son niveau de soutien, puis s'éteint, de 0 à 100."
+    "help": "Dans un bloc timbre : comment chaque note monte, descend jusqu'à son niveau de soutien, puis s'éteint, de 0 à 100.",
+    "searchWords": "attaque, déclin, maintien, relâchement"
   },
   "filter": {
     "label": "filtre",
@@ -76,7 +79,8 @@
       "notch": "coupe-bande",
       "allpass": "passe-tout",
       "peaking": "en cloche"
-    }
+    },
+    "searchWords": "coupure, étouffer, son"
   },
   "partial": {
     "label": "partiel",
@@ -128,6 +132,7 @@
     "remove": "Enlever",
     "fromBlocks": "Ceci vient d'autres blocs. Change-le dans les blocs.",
     "noTimbre": "Ce projet n'a pas encore de bloc timbre.",
+    "noInstrument": "Pas encore d'instrument.",
     "addTimbre": "Ajouter un bloc timbre",
     "made": "Bloc timbre créé. Annuler le retire."
   },

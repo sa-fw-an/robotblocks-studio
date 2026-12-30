@@ -1,6 +1,7 @@
 {
   "title": "Suona insieme",
   "description": "La tua canzone scende verso un pianoforte e tu ne suoni una parte, con i tuoi tasti o con un piano MIDI.",
+  "privacy": "Un pianoforte MIDI viene usato solo mentre questo strumento è aperto, dopo che lo hai permesso. L'app legge quali tasti premi, e non lo invia da nessuna parte.",
   "toolLine": "Suona una parte della tua canzone al piano",
   "play-along": {
     "label": "suona insieme",

@@ -6,7 +6,8 @@
   },
   "pitch-staircase": {
     "label": "escalier de hauteur",
-    "help": "Clique pour ouvrir l'Escalier de hauteur. Chaque bloc hauteur ou hertz à l'intérieur est une marche ; clique sur une marche pour en ajouter une à un ratio de distance."
+    "help": "Clique pour ouvrir l'Escalier de hauteur. Chaque bloc hauteur ou hertz à l'intérieur est une marche ; clique sur une marche pour en ajouter une à un ratio de distance.",
+    "searchWords": "rapport, hertz, marches"
   },
   "playChord": "Jouer l'accord",
   "playScale": "Jouer en montant et en descendant",
@@ -30,6 +31,6 @@
   "toolDescription": "Construis une gamme marche par marche",
   "more": "Plus d'actions",
   "stop": "Arrêter",
-  "status": "Marches : {count}. Clique sur une marche pour en ajouter une {ratio} fois plus haut.",
+  "status": "Marches : {count}. Clique sur une marche pour en ajouter une à {ratio} fois sa fréquence.",
   "made": "Action de l’escalier de hauteur créée. Annuler dans la barre du haut la retire."
 }

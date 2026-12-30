@@ -10,7 +10,8 @@
     "slots": {
       "name": "nome"
     },
-    "help": "Clique para abrir a ferramenta Timbre. Os blocos de dentro criam um instrumento com este nome, para usar em definir instrumento."
+    "help": "Os blocos de dentro criam um instrumento só seu, para definir instrumento tocar: um chamado My Bell aparece lá como timbre.my-bell. Clique para abrir a ferramenta Timbre.",
+    "searchWords": "som, sintetizador, instrumento, efeito"
   },
   "oscillator": {
     "label": "oscilador",
@@ -18,13 +19,14 @@
       "type": "tipo",
       "partials": "parciais"
     },
-    "help": "Dentro de um bloco timbre: o instrumento é um sintetizador simples desta onda e dos seus primeiros parciais.",
+    "help": "Dentro de um bloco timbre: o instrumento é um sintetizador simples com esta onda. Parciais diz quantos dos harmônicos dela soam; 0 toca a onda inteira.",
     "options": {
       "sine": "senoidal",
       "square": "quadrada",
       "triangle": "triangular",
       "sawtooth": "dente de serra"
-    }
+    },
+    "searchWords": "onda, sintetizador, som"
   },
   "am-synth": {
     "label": "sintetizador AM",
@@ -57,7 +59,8 @@
       "sustain": "sustentação",
       "release": "relaxamento"
     },
-    "help": "Dentro de um bloco timbre: como cada nota sobe, desce até o nível de sustentação e some, de 0 a 100."
+    "help": "Dentro de um bloco timbre: como cada nota sobe, desce até o nível de sustentação e some, de 0 a 100.",
+    "searchWords": "ataque, decaimento, sustentação, liberação"
   },
   "filter": {
     "label": "filtro",
@@ -76,7 +79,8 @@
       "notch": "rejeita-banda",
       "allpass": "passa-tudo",
       "peaking": "pico"
-    }
+    },
+    "searchWords": "corte, abafar, tom"
   },
   "partial": {
     "label": "parcial",
@@ -128,6 +132,7 @@
     "remove": "Tirar",
     "fromBlocks": "Isto vem de outros blocos. Mude nos blocos.",
     "noTimbre": "Este projeto ainda não tem um bloco timbre.",
+    "noInstrument": "Ainda não há instrumento.",
     "addTimbre": "Adicionar um bloco timbre",
     "made": "Bloco timbre criado. Desfazer tira de volta."
   },

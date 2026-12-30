@@ -3,7 +3,8 @@
   "description": "Her kaplumbağanın sesinin şu anki şeklini hareketli dalgalar olarak gör.",
   "oscilloscope": {
     "label": "osiloskop",
-    "help": "Osiloskop'u açmak için tıkla: her kaplumbağanın sesinin şu anki şekli."
+    "help": "Osiloskop'u açmak için tıkla: her kaplumbağanın sesinin şu anki şekli.",
+    "searchWords": "dalga, dalga biçimi, sesi gör"
   },
   "zoomIn": "Yakınlaştır",
   "zoomOut": "Uzaklaştır",

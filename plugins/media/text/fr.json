@@ -1,6 +1,7 @@
 {
   "title": "Médias",
   "description": "Images, texte et sons : montre-les sur la scène, habille une tortue avec une image, et fais lire des mots à voix haute.",
+  "privacy": "Le bloc dire donne ses mots à la voix de ton navigateur. C'est le navigateur qui décide comment la voix est produite, sur cet appareil ou en ligne.",
   "palettes": {
     "media": "Médias"
   },
@@ -19,7 +20,8 @@
     "slots": {
       "file": "fichier"
     },
-    "help": "Une image ajoutée au projet, pour les blocs montrer et avatar. Sans fichier choisi, il n'y a pas d'image."
+    "help": "Une image ajoutée au projet, pour les blocs montrer et avatar. Sans fichier choisi, il n'y a pas d'image.",
+    "searchWords": "photo, dessin, caméra"
   },
   "show": {
     "label": "montrer",
@@ -27,7 +29,8 @@
       "size": "taille",
       "what": "quoi"
     },
-    "help": "Montre une image ou du texte à l'endroit de la tortue. Une image fait taille pas de large ; le texte fait taille pas de haut."
+    "help": "Montre une image ou du texte à l'endroit de la tortue. Une image fait taille pas de large ; le texte fait taille pas de haut.",
+    "searchWords": "image, texte, photo, afficher"
   },
   "costume": {
     "label": "avatar",
@@ -35,28 +38,33 @@
       "size": "taille",
       "picture": "image"
     },
-    "help": "Habille la tortue avec une image, de taille pas de large. Sans image, la tortue garde son propre look."
+    "help": "Habille la tortue avec une image, de taille pas de large. Sans image, la tortue garde son propre look.",
+    "searchWords": "costume, image, lutin, tortue"
   },
   "clear-media": {
     "label": "effacer les médias",
-    "help": "Enlève les images que cette tortue a montrées. Le texte montré reste jusqu'à Effacer."
+    "help": "Enlève les images que cette tortue a montrées. Le texte montré reste jusqu'à Effacer.",
+    "searchWords": "vider, enlever, cacher"
   },
   "speak": {
     "label": "dire",
     "slots": {
       "text": "texte"
     },
-    "help": "Lit le texte à voix haute avec la voix du navigateur."
+    "help": "Lit le texte à voix haute avec la voix du navigateur.",
+    "searchWords": "parler, voix, lire à voix haute"
   },
   "play-sound-file": {
     "label": "jouer un fichier son",
     "slots": {
       "file": "fichier"
     },
-    "help": "Joue un son ajouté au projet, en rythme avec la musique."
+    "help": "Joue un son ajouté au projet, en rythme avec la musique.",
+    "searchWords": "audio, chanson, mp3, enregistrement"
   },
   "stop-sound-file": {
     "label": "arrêter les fichiers son",
-    "help": "Arrête tous les fichiers son qui jouent maintenant, quelle que soit la tortue qui les a lancés."
+    "help": "Arrête tous les fichiers son qui jouent maintenant, quelle que soit la tortue qui les a lancés.",
+    "searchWords": "audio, silence, couper"
   }
 }

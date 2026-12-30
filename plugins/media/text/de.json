@@ -1,6 +1,7 @@
 {
   "title": "Medien",
   "description": "Bilder, Text und Klänge: Zeig sie auf der Bühne, zieh einer Schildkröte ein Bild an und lass Wörter vorlesen.",
+  "privacy": "Der Block sprich gibt seine Wörter an die Stimme deines Browsers weiter. Der Browser entscheidet, wie die Stimme entsteht, auf diesem Gerät oder online.",
   "palettes": {
     "media": "Medien"
   },
@@ -19,7 +20,8 @@
     "slots": {
       "file": "Datei"
     },
-    "help": "Ein Bild, das zum Projekt hinzugefügt wurde, für die Blöcke zeigen und Avatar. Ohne gewählte Datei ist es kein Bild."
+    "help": "Ein Bild, das zum Projekt hinzugefügt wurde, für die Blöcke zeigen und Avatar. Ohne gewählte Datei ist es kein Bild.",
+    "searchWords": "Foto, Kamera, Grafik"
   },
   "show": {
     "label": "zeigen",
@@ -27,7 +29,8 @@
       "size": "Größe",
       "what": "was"
     },
-    "help": "Zeigt ein Bild oder Text bei der Schildkröte. Ein Bild ist Größe Schritte breit, Text ist Größe Schritte hoch."
+    "help": "Zeigt ein Bild oder Text bei der Schildkröte. Ein Bild ist Größe Schritte breit, Text ist Größe Schritte hoch.",
+    "searchWords": "Bild, Text, Foto, anzeigen"
   },
   "costume": {
     "label": "Avatar",
@@ -35,28 +38,33 @@
       "size": "Größe",
       "picture": "Bild"
     },
-    "help": "Zieht der Schildkröte ein Bild an, Größe Schritte breit. Ohne Bild behält die Schildkröte ihr eigenes Aussehen."
+    "help": "Zieht der Schildkröte ein Bild an, Größe Schritte breit. Ohne Bild behält die Schildkröte ihr eigenes Aussehen.",
+    "searchWords": "Kostüm, Bild, Figur, Schildkröte"
   },
   "clear-media": {
     "label": "Medien löschen",
-    "help": "Nimmt die Bilder weg, die diese Schildkröte gezeigt hat. Gezeigter Text bleibt bis Leeren."
+    "help": "Nimmt die Bilder weg, die diese Schildkröte gezeigt hat. Gezeigter Text bleibt bis Leeren.",
+    "searchWords": "leeren, entfernen, verstecken"
   },
   "speak": {
     "label": "sprich",
     "slots": {
       "text": "Text"
     },
-    "help": "Liest den Text mit der eigenen Stimme des Browsers vor."
+    "help": "Liest den Text mit der eigenen Stimme des Browsers vor.",
+    "searchWords": "sagen, reden, Stimme, vorlesen"
   },
   "play-sound-file": {
     "label": "Tondatei spielen",
     "slots": {
       "file": "Datei"
     },
-    "help": "Spielt einen Klang aus dem Projekt, im Takt mit der Musik."
+    "help": "Spielt einen Klang aus dem Projekt, im Takt mit der Musik.",
+    "searchWords": "Audio, Lied, mp3, Aufnahme"
   },
   "stop-sound-file": {
     "label": "Tondateien anhalten",
-    "help": "Hält jede Tondatei an, die gerade spielt, egal welche Schildkröte sie gestartet hat."
+    "help": "Hält jede Tondatei an, die gerade spielt, egal welche Schildkröte sie gestartet hat.",
+    "searchWords": "Audio, Stille, leise"
   }
 }

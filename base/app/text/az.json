@@ -91,11 +91,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "Birləşdir. Səsləndir. Yarat.",
+      "tagline": "Blokları birləşdir, sonra Səsləndir düyməsini bas",
       "skipIntro": "Keç",
       "anyKey": "Başlamaq üçün istənilən düyməni bas",
       "pickerTitle": "Bu gün kim yaradır?",
-      "pickerAbout": "Əvvəlcə nə yaratmaq istədiyini seç. Onun blokları və alətləri birinci görünür.",
+      "pickerAbout": "Nə yaratmaq istədiyini seç. Onun blokları və alətləri birinci görünür.",
       "pickerHelp": "Bunu istənilən vaxt Ayarlarda dəyişə bilərsən. Seçmək üçün ox düymələrini, başlamaq üçün Enter düyməsini istifadə et.",
       "begin": "Başla",
       "skipPicker": "Keç",
@@ -122,6 +122,8 @@
       "copyOf": "{title} surəti"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "Həmin layihə bu brauzerdə yoxdur. Layihələr yaradıldıqları brauzerdə qalır.",
+    "languageNotLoaded": "Bu dil hələ bu cihazda yoxdur. Onlayn olanda görünəcək.",
     "uncaughtFailure": "Nəsə səhv getdi. Bu təkrarlanarsa, səhifəni yenidən yüklə.",
     "errorDetails": {
       "copy": "Xəta təfərrüatını kopyala",
@@ -197,11 +199,12 @@
       "close": "Haqqında pəncərəsini bağla",
       "name": "RobotBlocks Studio",
       "version": "Versiya {version}",
+      "readPrivacy": "Məxfilik haqqında oxu",
       "licenceTitle": "Lisenziya",
       "licence": "RobotBlocks Studio GNU Affero General Public License, versiya 3 və ya daha yenisi (AGPL-3.0-or-later) əsasında pulsuz və azad proqramdır.",
       "licenceMeaning": "Sadə sözlə: hər kəs onu istifadə edə, öyrənə, paylaşa və dəyişə bilər. Dəyişdirilmiş nüsxəni paylaşan və ya onu başqaları üçün internetdə işlədən hər kəs onun kodunu eyni lisenziya ilə paylaşmalıdır.",
       "thanksTitle": "Təşəkkürlər",
-      "builtOn": "Əvvəlki açıq mənbəli işlər əsasında qurulub: bəzi nümunə layihələr, səslər, cədvəllər və kod başqa azad layihələrdən gəlir. Kodla birlikdə gələn NOTICE.md faylı onları kimin yaratdığını deyir.",
+      "builtOn": "Bəzi nümunə layihələr, səslər, cədvəllər və kod başqa azad, açıq mənbəli layihələrdən gəlir. Kodla birlikdə gələn NOTICE.md faylı onları kimin yaratdığını deyir.",
       "translators": "Sözləri başqa dillərə tərcümə edən hər kəsə təşəkkür edirik."
     },
     "settings": {
@@ -225,7 +228,7 @@
       },
       "theme": {
         "label": "Tema",
-        "help": "Açıq, Tünd, Yüksək kontrast və ya bu cihaz kimi. Dərhal dəyişir.",
+        "help": "Açıq, Tünd, Yüksək kontrast və ya bu cihaz kimi.",
         "light": "Açıq",
         "dark": "Tünd",
         "high-contrast": "Yüksək kontrast",
@@ -292,7 +295,9 @@
     "examples": {
       "title": "Nümunələr",
       "close": "Nümunələri bağla",
+      "intro": "Bir nümunə seç, onun nüsxəsi açılacaq.",
       "missingBlocks": "Onun bəzi blokları hələ tətbiqdə yoxdur",
+      "opening": "Açılır…",
       "openFailed": "Bu nümunəni açmaq olmadı. İnternetə qoşulu olduğunu yoxla və yenidən cəhd et.",
       "search": "Nümunə tap",
       "noMatches": "Axtarışına uyğun nümunə yoxdur.",
@@ -426,6 +431,18 @@
           "keys": "Alt+Ox düymələri",
           "action": "Görünüşü sürüşdür"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Bütün blokları seç"
+        },
+        "selectMore": {
+          "keys": "Shift+Klik",
+          "action": "Bloku seç və ya seçimdən çıxar"
+        },
+        "selectBox": {
+          "keys": "Shift+Sürüklə",
+          "action": "Çərçivənin içindəki blokları seç"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Kopyala, kəs, yapışdır, nüsxəsini yarat"
@@ -489,10 +506,10 @@
       "needsPluginMany": "{count} blok üçün {plugin} plagini lazımdır.",
       "notInAppOne": "1 blok bu tətbiqdə yoxdur, ona görə boz blok kimi görünür və dəstə ona çatanda dayanır.",
       "notInAppMany": "{count} blok bu tətbiqdə yoxdur, ona görə boz blok kimi görünür və dəstə onlardan birinə çatanda dayanır.",
-      "unknownOne": "1 blok RobotBlocks Studio-nun bu versiyası üçün yenidir, ona görə istifadə edilə bilməz.",
-      "unknownMany": "{count} blok RobotBlocks Studio-nun bu versiyası üçün yenidir, ona görə istifadə edilə bilməz.",
+      "unknownOne": "RobotBlocks Studio-nun bu versiyası 1 bloku tanımır, ona görə o, istifadə edilə bilməz.",
+      "unknownMany": "RobotBlocks Studio-nun bu versiyası {count} bloku tanımır, ona görə onlar istifadə edilə bilməz.",
       "newerPlugin": "Bu layihə daha yeni {plugin} plaginindən istifadə edir, ona görə bəzi bloklar hələ istifadə edilə bilməz.",
-      "upgradeFailed": "{plugin} bloklarını yeniləyə bilmədik, ona görə onlar hələlik istifadə edilə bilməz.",
+      "upgradeFailed": "{plugin} bloklarını yeniləyə bilmədik, ona görə onlar istifadə edilə bilməz.",
       "missingAsset": "{name} faylı yoxdur.",
       "tooManyBlocks": "Heç nə əlavə edilmədi: layihədə ən çoxu 50 000 blok ola bilər."
     },
@@ -569,7 +586,7 @@
       "moreTools": "Daha çox alət",
       "showPanel": "Yan paneli göstər",
       "hidePanel": "Yan paneli gizlət",
-      "nothingToAdd": "Buradakıların hamısı artıq dəstindədir"
+      "nothingToAdd": "Əlavə ediləcək başqa heç nə yoxdur"
     },
     "phone": {
       "bar": "Görünüşlər",
@@ -585,13 +602,33 @@
     "skipToStage": "Səhnəyə keç",
     "skipToRunControls": "İcra idarəsinə keç",
     "spaceWithOneBlock": "{space}, 1 blok",
-    "spaceWithBlocks": "{space}, {count} blok"
+    "spaceWithBlocks": "{space}, {count} blok",
+    "looping": "Təkrarlanır",
+    "findingBlock": "Bu blok axtarılır…",
+    "blockNotReached": "Səsləndirəndə proqram bu bloka çatmır.",
+    "blockTakesNoTime": "Bu blok vaxt aparmır, ona görə təkrar səslənə bilməz.",
+    "loopStarted": "Bu hissə təkrarlanır. Bitirmək üçün Dayandır düyməsini bas.",
+    "loopEnded": "Təkrar bitdi.",
+    "privacy": {
+      "title": "Məxfilik",
+      "about": "Burada yaratdıqların və məlumatların necə saxlanır.",
+      "here": {
+        "title": "Bu brauzerdə",
+        "text": "Layihələrin, onların səsləri və şəkilləri, həmçinin ayarların bu cihazda, bu brauzerdə saxlanır. Onlar buradan yalnız sən faylı yadda saxlayıb kiməsə verəndə və ya tətbiqin aşağıda adı çəkilən hissələrindən istifadə edəndə çıxır.\nBrauzerdə bu saytın məlumatlarını silsən, hamısı itir. Saxlamaq istədiyin layihələri fayl kimi də yadda saxla.\nTətbiqdə reklam və izləyici yoxdur, kuki də istifadə olunmur."
+      },
+      "server": {
+        "title": "Server",
+        "text": "Tətbiqin bəzi hissələri serverdən istifadə edir. Onu bu tətbiqi internetə qoyan şəxs idarə edir. Tətbiq açıq olanda serverə daim qoşulu qalır.\nHər bir sayt kimi, server də şəbəkə ünvanını görür və ondan hər kəsin nə qədər sorğu göndərdiyini saymaq üçün istifadə edir. Ünvanları yalnız yaddaşında tutur, fayllarına və jurnalına yazmır.\nJurnalda xətalar qalır. Xətada layihənin adı və ya göndərilən bir neçə söz ola bilər.\nYoldakı başqa kompüterlər, məsələn, veb-hostinqin kompüterləri, ünvanlar yazılmış öz jurnallarını saxlaya bilər."
+      }
+    }
   },
   "storage": {
     "myProjects": "Layihələrim",
     "newProject": "Yeni layihə",
     "openFile": "Fayl aç…",
     "open": "Aç",
+    "openNow": "İndi aç",
+    "mergeIn": "Bu layihəyə birləşdir",
     "rename": "Adını dəyiş",
     "delete": "Sil",
     "save": "Yadda saxla",
@@ -613,6 +650,7 @@
     "exportAll": "Hamısını ixrac et",
     "importBackup": "Ehtiyat nüsxəni idxal et…",
     "backupFileName": "robotblocks-ehtiyat.zip",
+    "backupImported": "Ehtiyat nüsxə idxal edildi. Layihələr: {count}.",
     "downloadOldVersion": "Köhnə versiyanı endir",
     "sameProject": "Bu layihə artıq Layihələrimdə var:",
     "replace": "Onu əvəz et",
@@ -626,6 +664,8 @@
     "openChoice": {
       "title": "Əvəz edilsin, yoxsa birləşdirilsin?",
       "words": "Əvəz et bu layihənin yerinə {title} layihəsini açır. Birləşdir onun bloklarını bu layihəyə əlavə edir; bu layihənin ayarları qalır.",
+      "copyKept": "Əvvəlcə bu layihənin nüsxəsi saxlanır.",
+      "copyInRecentlyDeleted": "Sonra bu layihənin nüsxəsi {days} gün Bu yaxında silinənlər bölməsində qalır.",
       "replace": "Əvəz et",
       "merge": "Birləşdir",
       "mergeStep": "Layihəni birləşdir"
@@ -638,13 +678,15 @@
     "updateTitle": "Yeniləmə hazırdır",
     "updateReady": "Yeni versiya hazırdır. İşini bitirəndə səhifə yenidən yüklənsin?",
     "updateNeeded": "Bu versiyaya lazım olan fayl yoxa çıxıb. Yeni versiyanı almaq üçün səhifəni yenidən yüklə.",
+    "missingPartsTitle": "Bəzi hissələr yüklənmədi",
+    "missingParts": "Bəzi bloklar və alətlər endirilmədi. İnternetə qoşulu olduğunu yoxla, sonra yenidən yüklə.",
     "reload": "Yenidən yüklə",
     "later": "Sonra",
     "fileProblems": {
       "notAProject": "Bu RobotBlocks layihəsi deyil.",
       "damaged": "Bu layihə faylı zədələnib.",
       "newerFormat": "Bu layihə RobotBlocks Studio-nun daha yeni versiyası ilə yaradılıb. Yeniləmək üçün səhifəni yenidən yüklə.",
-      "badPath": "Bu faylın hissələri qəribə yerlərdədir, ona görə onu açmadıq.",
+      "badPath": "Bu fayl layihə kimi qurulmayıb, ona görə onu açmadıq.",
       "tooManyFiles": "Bu faylda həddən çox hissə var (1 000-dən çox).",
       "projectTooBig": "Bu layihə açmaq üçün çox böyükdür (20 MB-dan çox).",
       "assetTooBig": "Bu fayldakı səs və ya şəkil çox böyükdür (20 MB-dan çox).",
@@ -709,6 +751,9 @@
     "duplicate": "Nüsxəsini yarat",
     "duplicateJustThis": "Yalnız bu blokun nüsxəsini yarat",
     "takeOutJustThis": "Yalnız bu bloku çıxar",
+    "playFromHere": "Buradan səsləndir",
+    "loopThisPart": "Bu hissəni təkrarla",
+    "loopedBlock": "Bu blok təkrar-təkrar səslənir.",
     "copy": "Kopyala",
     "delete": "Sil",
     "addSlot": "{slot} əlavə et",
@@ -769,6 +814,7 @@
     "search": "Plagin tap",
     "noMatches": "Axtarışına uyğun plagin yoxdur.",
     "reset": "Hazır dəstə qaytar",
+    "beyondPreset": "Hazır dəstdən əlavə açıq plaginlər: {count}",
     "turnAllOn": "Hamısını aç",
     "turnAllOff": "Hamısını söndür",
     "tagNeeds": "lazımdır: {names}",

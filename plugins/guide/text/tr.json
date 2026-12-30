@@ -1,1 +1,296 @@
-{}
+{
+  "title": "Kılavuz",
+  "description": "Yardım içinde, proje yapmayı anlatan kısa sayfalar ve denenecek bloklar.",
+  "firstProject": {
+    "title": "İlk projen",
+    "about": "Bir kare çiz ve bir ses ekle.",
+    "square": {
+      "title": "Kare çiz",
+      "text": "Aşağıdaki blokları çalışma alanına sürükle ya da onlara dokun.\n{window.play} düğmesine bas. Kaplumbağa sahneye bir kare çizer.\nBir kez daha görmek için yeniden {window.play} düğmesine bas."
+    },
+    "change": {
+      "title": "Bir sayıyı değiştir",
+      "text": "{turtle.forward.label} bloğundaki sayıya bas ve başka bir sayı seç. Sonra {window.play} düğmesine bas. Kare artık daha büyük ya da daha küçük."
+    },
+    "sound": {
+      "title": "Ses ekle",
+      "text": "Bu {music.note.label} bloğunu {logic.repeat.label} bloğunun içine, {turtle.right.label} bloğunun altına koy. Artık karenin her kenarının bir sesi var."
+    },
+    "undo": {
+      "title": "Hata mı yaptın?",
+      "text": "{window.undo} düğmesine bas. Son değişikliğini geri alır. {window.redo} onu geri getirir. Yani çekinmeden dene!"
+    }
+  },
+  "blocks": {
+    "title": "Bloklar",
+    "about": "Onları bul, birleştir ve kaldır.",
+    "find": {
+      "title": "Blok bul",
+      "text": "Bloklarını görmek için pencerenin kenarındaki bir palete bas. {editor.search} kutusuna bir bloğun bir ya da birkaç kelimesini de yazabilirsin.\nEklemek için bir bloğa dokun ya da onu istediğin yere sürükle."
+    },
+    "snap": {
+      "title": "Blokları birleştir",
+      "text": "Bir bloğu başka birinin yanına sürükle ve bırak. Birbirine geçerler.\nBir bloğu sürüklediğinde altındaki bloklar da gelir. Yalnızca birini taşımak için menüsünü aç ve {editor.takeOutJustThis} seçeneğini seç. Bir bloğun menüsünü açmak için ona sağ tıkla ya da basılı tut."
+    },
+    "mouth": {
+      "title": "Ağzı olan bloklar",
+      "text": "Bazı blokların bir ağzı vardır. İçine koyduğun şey o bloğa ait olur. {logic.repeat.label} bloğu, ağzındaki blokları tekrar tekrar çalıştırır."
+    },
+    "value": {
+      "title": "Değer veren bloklar",
+      "text": "Bazı bloklar bir sayının ya da kelimenin yerine bir yuvaya girer. Burada kaplumbağanın ne kadar gideceğini {logic.random.label} bloğu seçer."
+    },
+    "start": {
+      "title": "Program nerede başlar",
+      "text": "{window.play} düğmesi, en üstünde {logic.start.label} bloğu olan her kümeyi çalıştırır.\nİki {logic.start.label} bloğu varsa iki küme aynı anda çalışır. Her birinin kendi kaplumbağası vardır."
+    },
+    "playFrom": {
+      "title": "Yalnızca bir bölümü dinle",
+      "text": "Bir bloğun menüsünü aç ve {editor.playFromHere} seçeneğini seç. Program o bloktan başlar, ondan önceki her şey yapılmış sayılır.\n{editor.loopThisPart} seçeneği, sen {window.stop} düğmesine basana kadar bloğu ve içindekileri tekrar tekrar çalar. Bu sırada bir şeyi değiştirirsen bir sonraki turda duyarsın."
+    },
+    "delete": {
+      "title": "Bir bloğu kaldır",
+      "text": "Bloğun menüsünü aç ve {editor.delete} seçeneğini seç ya da Delete tuşuna bas. Blok {editor.trash} içinde bekler, böylece onu geri getirebilirsin."
+    },
+    "help": {
+      "title": "Bir blok ne yapar?",
+      "text": "Bloğun menüsünü aç ve {editor.help} seçeneğini seç. Bütün blokları okumak için {window.help.open}, sonra {window.help.blockHelp} düğmesine bas."
+    }
+  },
+  "music": {
+    "title": "Müzik",
+    "about": "Notalar, ezgiler, akorlar, hız ve enstrümanlar.",
+    "note": {
+      "title": "Tek nota",
+      "text": "{music.note.label} bloğu sesin ne kadar süreceğini söyler. İçindeki {music.pitch.label} bloğu ne kadar tiz olduğunu söyler.\nPerdeden sonraki sayı oktavıdır. Daha büyük sayı daha tiz duyulur."
+    },
+    "tune": {
+      "title": "Bir ezgi",
+      "text": "Notaları alt alta koy. Yukarıdan aşağıya çalarlar."
+    },
+    "length": {
+      "title": "Uzun, kısa ve sessiz",
+      "text": "1/4 nota bir dörtlük notadır. 1/2 iki kat uzun, 1/8 yarısı kadar sürer.\nİçinde {music.rest.label} bloğu olan bir nota, süresi boyunca sessiz kalır."
+    },
+    "chord": {
+      "title": "Bir akor",
+      "text": "Aynı notanın içindeki perdeler birlikte çalar. Üç ya da daha fazlası akor olur."
+    },
+    "speed": {
+      "title": "Hızlı ya da yavaş",
+      "text": "{music.set-tempo.label} bloğu bir dakikada kaç vuruş çalacağını söyler. Daha büyük sayı daha hızlıdır. Onu notaların üstüne koy."
+    },
+    "instrument": {
+      "title": "Enstrüman seç",
+      "text": "{music.set-instrument.label} bloğunun içindeki notalar o enstrümanla çalar. Başka birini seçmek için adına bas."
+    }
+  },
+  "drums": {
+    "title": "Davullar",
+    "about": "Davul çal, ritim yap ve onu bir ezgiye ekle.",
+    "one": {
+      "title": "Tek davul",
+      "text": "Bir {music.note.label} bloğunun içine {drums.play-drum.label} bloğu koy. Nota, bir sonrakine kadar ne kadar bekleneceğini söyler. Başka birini seçmek için davulun adına bas."
+    },
+    "pattern": {
+      "title": "Bir ritim",
+      "text": "{logic.forever.label} bloğu, sen {window.stop} düğmesine basana kadar ağzındaki davulları tekrar tekrar çalar."
+    },
+    "together": {
+      "title": "Ezgiyle birlikte davullar",
+      "text": "Davullara kendi {logic.start.label} bloğunu ver. Böylece ezgi ve davullar aynı anda çalar."
+    }
+  },
+  "drawing": {
+    "title": "Çizim",
+    "about": "Kaplumbağayı hareket ettir, renklerini ve çizgilerini seç.",
+    "move": {
+      "title": "İlerle ve dön",
+      "text": "{turtle.forward.label} bloğu kaplumbağayı ilerletir ve bir çizgi çizer. {turtle.right.label} bloğu onu döndürür. 90 derece dik bir köşedir."
+    },
+    "pen": {
+      "title": "Renk ve kalınlık",
+      "text": "{turtle.set-color.label} ve {turtle.set-pen-size.label} blokları kendilerinden sonraki çizgileri değiştirir. Önceden çizilenler olduğu gibi kalır."
+    },
+    "lift": {
+      "title": "Çizmeden ilerle",
+      "text": "{turtle.pen-up.label} bloğundan sonra kaplumbağa hareket eder ama çizmez. {turtle.pen-down.label} bloğu onun yeniden çizmesini sağlar."
+    },
+    "place": {
+      "title": "Bir yere git",
+      "text": "{turtle.set-xy.label} bloğu kaplumbağayı sahnede bir yere gönderir. Ortası x 0, y 0'dır. Daha büyük x daha sağda, daha büyük y daha yukarıdadır."
+    },
+    "fill": {
+      "title": "Bir şekli doldur",
+      "text": "{turtle.fill.label} bloğu, ağzında çizdiğin şeklin içini boyar."
+    },
+    "dance": {
+      "title": "Müzikle dans et",
+      "text": "{dance.when-note-plays.label} bloğu, başka bir kümede her nota çaldığında kendi bloklarını çalıştırır. {dance.when-drum-plays.label} bloğu aynısını davul için yapar. Bunu bir ezginin yanına koy ve {window.play} düğmesine bas."
+    },
+    "stage": {
+      "title": "Sahne",
+      "text": "Sahnenin kendi düğmeleri vardır. Izgara seçmek için {stage.buttons.view} düğmesine bas: ızgara, bir yeri bulmana yardım eden çizgilerdir. {stage.buttons.clear} düğmesi çizimi kaldırır, blokların kalır."
+    }
+  },
+  "actions": {
+    "title": "Eylemler ve kutular",
+    "about": "Bazı bloklara ad ver ve bir sayıyı sonrası için sakla.",
+    "make": {
+      "title": "Eylem yap",
+      "text": "{logic.action.label} bloğu, içindeki bloklara bir ad verir. Bunun adı square, yani İngilizce “kare”, çünkü bir kare çizer. Sen kullanana kadar bekler."
+    },
+    "use": {
+      "title": "Eylem kullan",
+      "text": "{logic.do.label} bloğu aynı adlı eylemi çalıştırır. Onu istediğin kadar kullan. Eylemi değiştirirsen her yerde değişir. Önce yukarıdaki eylemi ekle."
+    },
+    "box": {
+      "title": "Bir sayıyı kutuda sakla",
+      "text": "Kutu, bir sayıyı bir adla saklar. {logic.set.label} bloğu içine bir sayı koyar, {logic.get.label} bloğu onu geri verir, {logic.change-by.label} bloğu ona ekler.\nBurada her kenar bir öncekinden biraz daha uzundur, bu yüzden kaplumbağa bir sarmal çizer."
+    }
+  },
+  "tools": {
+    "title": "Araçlar",
+    "about": "Müzik yapmana ve olanları görmene yardım eden pencereler.",
+    "open": {
+      "title": "Araç aç",
+      "text": "Pencerenin kenarındaki {window.rail.tools} düğmesine, sonra bir aracın adına bas. Telefonda {window.phone.tools} alttaki çubuktadır.\nBir araç orada değil mi? {window.rail.add}, sonra {window.rail.moreTools} düğmesine bas ve onu aç."
+    },
+    "make": {
+      "title": "Müzik yap",
+      "text": "{phrase-maker.title} aracında, ezgi yazmak için bir ızgaradaki kareleri işaretlersin. {music-keyboard.title} aracında piyano tuşlarını çalarsın. {hum.title} aracında ezgiyi kendin mırıldanırsın. {rhythm-maker.title} aracında bir davulun çizgisini bölüp ritim yaparsın.\nDuyduğunu beğendiğinde araç onu bloklara dönüştürür."
+    },
+    "arrange": {
+      "title": "Şarkını sırala",
+      "text": "{song-timeline.title} şarkını soldan sağa gösterir. Başlangıç bloğunun çaldığı her eylem, süresi kadar geniş bir kutudur: bir giriş, bir kıta, bir nakarat.\nBir kutuya bas, sonra onu başka bir yere sürükle, daha çok kez çaldır, kopyala, yeniden adlandır ya da kaldır. Bloklar buna göre değişir, {song-timeline.undo} düğmesi bir değişikliği geri alır.\nŞarkın tek bir uzun blok yığını mı? Kutuya bas ve {song-timeline.actions.makePart} seçeneğini seç. Bloklar bir eylemin içine taşınır, şarkı aynı duyulur."
+    },
+    "perform": {
+      "title": "Şarkını çal ve söyle",
+      "text": "{play-along.title} aracında şarkının notaları bir piyanoya doğru düşer ve sen onları çalarsın. {sing-along.title} şarkının sözlerini gösterir ve söylendikçe her birini aydınlatır.\n{mixer.title} her kümenin ses seviyesini ayarlar. Orada bir kümeyi sessize alabilir ya da tek başına dinleyebilirsin. {groove.title} tüm şarkıya swing katar ya da onu insanlar çalıyormuş gibi duyurur."
+    },
+    "see": {
+      "title": "Neler olduğunu gör",
+      "text": "{live-score.title} aracı notalarını nota yazısı olarak gösterir. {status.title} aracı, program çalışırken değişen sayıları gösterir. {statistics.title} aracı bloklarını ve notalarını sayar."
+    },
+    "lessons": {
+      "title": "Adım adım öğren",
+      "text": "{lessons.title}, rozet toplayabileceğin kısa görevlerdir."
+    }
+  },
+  "saving": {
+    "title": "Kaydetme ve paylaşma",
+    "about": "Projeni sakla ve başkalarına göster.",
+    "itself": {
+      "title": "Kendiliğinden kaydedilir",
+      "text": "Sen çalışırken projen bu tarayıcıda saklanır. Onu {window.start.home} sayfasında, {window.start.myProjects} altında yeniden bulursun.\nBiri bu tarayıcının verilerini temizlerse o projeler gider. Bu yüzden sevdiklerinin bir dosyasını sakla."
+    },
+    "open": {
+      "title": "Başka bir proje aç",
+      "text": "Projenin adına, sonra {window.projectMenu.open} seçeneğine bas. İstediğin projenin yanındaki {storage.open} düğmesine bas. Önceden açık olan proje listede kalır.\nBir projenin bloklarını kendi projene eklemek için yanındaki üç noktaya bas ve {storage.mergeIn} seçeneğini seç."
+    },
+    "replace": {
+      "title": "Değiştir mi, birleştir mi?",
+      "text": "Projende bloklar varsa bir dosya ya da örnek açılmadan önce bu sorulur. {storage.openChoice.replace} onu projenin yerine koyar. {storage.openChoice.merge} onun bloklarını seninkilere ekler.\n{storage.openChoice.replace} önce eski projeni kayıt noktası olarak saklar. Kayıt noktaları kapalıysa eski projen {storage.recentlyDeleted.title} bölümüne gider. Bu bölüm {window.projectMenu.open} altındaki listenin sonundadır. Sildiğin bir proje gibi orada 30 gün bekler."
+    },
+    "file": {
+      "title": "Bir dosya sakla",
+      "text": "Pencerenin üstündeki proje adına bas.\n{window.projectMenu.save} seçeneğini seç. Tarayıcın bir dosya kaydeder.\nBaşka bir bilgisayarda projenin adına bas ve {window.projectMenu.open} seçeneğini seç.\n{storage.openFile} düğmesine bas ve dosyayı seç."
+    },
+    "back": {
+      "title": "Eski bir hâline dön",
+      "text": "Aynı menüdeki {save-points.open} seçeneği adlı kopyalar saklar, böylece birine geri dönebilirsin. Onu görmüyorsan {window.openSettings} içinde, {window.settings.sections.plugins} altında {save-points.title} eklentisini aç."
+    },
+    "share": {
+      "title": "Paylaş",
+      "text": "Projenin adına, sonra {window.projectMenu.export} seçeneğine bas. Orada bir resim, bir ses ya da nota kâğıdı yapabilirsin. Projen mikrofonu, fareyi ya da tuşları kullanıyorsa {export-wav.live.label} seçeneğini seç. Projeyi çalar ve sesi kaydeder.\n{export-html.label} seçeneği, projeni her tarayıcıda çalan bir sayfa yapar. Liste, hangi eklentilerin açık olduğuna bağlıdır."
+    },
+    "offline": {
+      "title": "İnternet yok mu?",
+      "text": "Uygulamayı internet varken bir kez açtıysan internetsiz de açılır. Yalnızca sunucu gerektiren şeyler beklemek zorundadır."
+    }
+  },
+  "phone": {
+    "title": "Telefonda",
+    "about": "Tek parmakla yolunu bul.",
+    "views": {
+      "title": "Alttaki çubuk",
+      "text": "Telefon her seferinde tek bir bölüm gösterir. Değiştirmek için {window.phone.blocks}, {window.phone.stage} ya da {window.phone.tools} düğmesine dokun. {window.phone.palettes} düğmesi ekleyebileceğin blokları açar."
+    },
+    "add": {
+      "title": "Blok ekle ve taşı",
+      "text": "Eklemek için paletteki bir bloğa dokun. Dışarı sürüklemek için önce kısa bir süre basılı tut.\nÇalışma alanında bir bloğu parmağınla sürükle. Menüsünü açmak için basılı tut."
+    },
+    "look": {
+      "title": "Etrafa bak",
+      "text": "Görünümü taşımak için boş bir yeri sürükle. Blokları daha büyük ya da daha küçük göstermek için iki parmağını kullan."
+    },
+    "bigger": {
+      "title": "Daha büyük bloklar ve yazılar",
+      "text": "Önce {window.openSettings}, sonra {window.settings.sections.look} bölümünü aç. {window.settings.blockSize.label} ya da {window.settings.textSize.label} ayarını değiştir."
+    }
+  },
+  "keyboard": {
+    "title": "Klavye ve ekran okuyucu",
+    "about": "Her şeyi faresiz yap.",
+    "around": {
+      "title": "Pencerede dolaş",
+      "text": "{window.shortcuts.rows.spaces.keys} tuşları pencerenin sonraki ya da önceki bölümüne gider. Tab tuşu bir bölümün içinde ilerler.\nBloklarda yukarı ve aşağı oklar bloktan bloğa gider. Sağ ok bir bloğun içine girer, sol ok dışarı çıkar."
+    },
+    "add": {
+      "title": "Blok ekle",
+      "text": "Bloklardayken arama kutusuna gitmek için {window.shortcuts.rows.search.keys} tuşuna bas.\nBloğun adını yaz.\nBulunan ilk bloğu eklemek için Enter'a bas."
+    },
+    "move": {
+      "title": "Bir bloğu taşı",
+      "text": "Bloğa git ve almak için Enter'a bas.\nBir yer seçmek için ok tuşlarına bas.\nBırakmak için Enter'a, geri koymak için Escape'e bas."
+    },
+    "change": {
+      "title": "Bir değeri değiştir",
+      "text": "Ok tuşlarıyla bir yuvaya git ve Enter'a bas. Değeri seçeceğin ya da yazacağın küçük bir pencere açılır."
+    },
+    "play": {
+      "title": "Çal ve durdur",
+      "text": "{window.shortcuts.rows.play.keys} çalar. Escape açık olanı kapatır ya da durdurur."
+    },
+    "reader": {
+      "title": "Ekran okuyucuyla",
+      "text": "Her blok adını, değerlerini ve kümedeki yerini söyler. Uygulama nelerin değiştiğini de söyler, örneğin taşınan bir bloğu ya da sorunlu bir bloğu."
+    },
+    "all": {
+      "title": "Bütün tuşlar",
+      "text": "Hepsini görmek için {window.help.open}, sonra {window.help.shortcuts} düğmesine bas."
+    }
+  },
+  "problems": {
+    "title": "Sorun çözme",
+    "about": "Bir şey ters gittiğinde ne denenir.",
+    "nothing": {
+      "title": "Hiçbir şey olmuyor",
+      "text": "Kümenin en üstüne bak. {window.play} düğmesi yalnızca en üstünde {logic.start.label} bloğu olan kümeleri çalıştırır."
+    },
+    "quiet": {
+      "title": "Ses yok",
+      "text": "Cihazının sesinin açık olduğundan emin ol. Pencerenin altında “{sound.hints.tapToTurnOn}” yazısını görürsen ona dokun. Telefonda bu yazı {window.phone.tools} altındadır.\nSonra notalarının içine bak. İçinde {music.pitch.label} ya da davul olmayan bir {music.note.label} bloğu sessizdir."
+    },
+    "red": {
+      "title": "Bir blok kırmızı oldu",
+      "text": "O blok işini yapamadı. Yanındaki yazı nedenini söyler. Çoğu zaman bir yuva boştur: ona bas ve bir değer seç. Sonra yeniden {window.play} düğmesine bas."
+    },
+    "grey": {
+      "title": "Bir blok gri",
+      "text": "Yanındaki ya da Yardım'ındaki yazı nedenini söyler. Eklentisi kapalıysa orada {plugins.turnOn} düğmesine bas. Bu uygulamada o blok yoksa onu sil."
+    },
+    "lost": {
+      "title": "Bloklarım kayboldu",
+      "text": "Çalışma alanının köşesinde {editor.showBlocks} görüyorsan blokların gizlidir. Ona bas.\nGörmüyorsan o köşedeki {editor.showAll} düğmesine bas. Hâlâ orada değillerse {editor.trash} içine bak ya da {window.undo} düğmesine bas."
+    },
+    "missing": {
+      "title": "Bir bloğu bulamıyorum",
+      "text": "Bazı bloklar başta görünmez. Önce {window.openSettings}, sonra {window.settings.sections.plugins} bölümünü aç ve {window.settings.whatYouMake.label} altında başka bir şey seç."
+    },
+    "slow": {
+      "title": "Nerede ters gittiğini bul",
+      "text": "{window.step} düğmesi her seferinde bir blok çalıştırır. {window.slow} düğmesi programı yavaş çalıştırır. Hangi bloğun yandığına bak.\nProgram çalarken {window.pause} onu olduğu yerde tutar, {window.resume} oradan sürdürür."
+    }
+  }
+}

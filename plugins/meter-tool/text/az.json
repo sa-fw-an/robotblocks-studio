@@ -6,7 +6,8 @@
   },
   "meter": {
     "label": "metr",
-    "help": "Metr alətini açmaq üçün kliklə. Onun metrindən başlamaq üçün içinə Metri təyin et bloku qoy."
+    "help": "Metr alətini açmaq üçün kliklə. Onun metrindən başlamaq üçün içinə Metri təyin et bloku qoy.",
+    "searchWords": "zərb, ölçü, takt"
   },
   "play": "Səsləndir",
   "stop": "Dayandır",
@@ -16,7 +17,7 @@
   "beatValueTop": "Zərb dəyəri, üst ədəd",
   "beatValueBottom": "Zərb dəyəri, alt ədəd",
   "over": "/",
-  "hint": "Zərbi güclü və ya zəif etmək üçün onu bas. Güclü zərblər daha yüksək səslənir.",
+  "hint": "Zərbi güclü və ya zəif etmək üçün onu bas. Burada güclü zərblər daha yüksək səslənir. Onlarda əməliyyat işə salmaq üçün metri təyin et blokunun altına güclü zərbdə blokları qoy.",
   "strongBeats": "Güclü zərblər",
   "beat": "Zərb {number}",
   "toolLine": "Hər xanədəki zərbləri seç",

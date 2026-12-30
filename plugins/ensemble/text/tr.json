@@ -19,7 +19,8 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Program durana kadar bu kaplumbağaya yeni bir ad verir."
+    "help": "Program durana kadar bu kaplumbağaya yeni bir ad verir.",
+    "searchWords": "yeniden adlandır, kaplumbağa, isim"
   },
   "thread-count": {
     "label": "kaplumbağa sayısı",
@@ -44,35 +45,40 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı kaplumbağa içindeki blokları çalıştırır. Sonra bu kaplumbağa devam eder."
+    "help": "Bu adlı kaplumbağa içindeki blokları çalıştırır. Sonra bu kaplumbağa devam eder.",
+    "searchWords": "söyle, diğer, kontrol et"
   },
   "new-thread": {
     "label": "yeni kaplumbağa",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adla yeni bir başlangıç bloğu yapar ve onu başlatır. Ad alınmışsa onun yerine adı yayınlar."
+    "help": "Bu adla yeni bir başlangıç bloğu yapar ve onu başlatır. Ad alınmışsa onun yerine adı yayınlar.",
+    "searchWords": "ekle, başka, kopya, kukla"
   },
   "start-thread": {
     "label": "kaplumbağa başlat",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı kaplumbağanın başlangıç bloğunu başlatır."
+    "help": "Bu adlı kaplumbağanın başlangıç bloğunu, bittikten sonra yeniden çalıştırır. İlk seferinde bütün başlangıç bloklarını Çal başlatır.",
+    "searchWords": "çalıştır, başla, git"
   },
   "stop-thread": {
     "label": "kaplumbağayı durdur",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı kaplumbağayı durdurur."
+    "help": "Bu adlı kaplumbağayı durdurur.",
+    "searchWords": "bitir, dur"
   },
   "sync": {
     "label": "kaplumbağayla eşitle",
     "slots": {
       "name": "ad"
     },
-    "help": "Bu kaplumbağa, bu adlı kaplumbağaya yetişene kadar bekler, böylece birlikte zamanı tutarlar."
+    "help": "Bu kaplumbağa, bu adlı kaplumbağaya yetişene kadar bekler, böylece birlikte zamanı tutarlar.",
+    "searchWords": "birlikte, aynı anda, bekle"
   },
   "thread-x": {
     "label": "kaplumbağa x",

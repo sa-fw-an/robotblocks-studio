@@ -1,6 +1,7 @@
 {
   "title": "Media",
   "description": "Şəkillər, mətn və səslər: onları səhnədə göstər, tısbağanı şəklə geyindir və sözləri ucadan söylə.",
+  "privacy": "Danış bloku sözlərini brauzerin öz səsinə verir. Səsin bu cihazda, yoxsa onlayn yaradılacağına brauzer qərar verir.",
   "palettes": {
     "media": "Media"
   },
@@ -19,7 +20,8 @@
     "slots": {
       "file": "fayl"
     },
-    "help": "Layihəyə əlavə olunmuş şəkil, göstər və avatar blokları üçün. Fayl seçilməyibsə, şəkil yoxdur."
+    "help": "Layihəyə əlavə olunmuş şəkil, göstər və avatar blokları üçün. Fayl seçilməyibsə, şəkil yoxdur.",
+    "searchWords": "foto, rəsm, kamera"
   },
   "show": {
     "label": "göstər",
@@ -27,7 +29,8 @@
       "size": "ölçü",
       "what": "nəyi"
     },
-    "help": "Tısbağanın olduğu yerdə şəkil və ya mətn göstərir. Şəklin eni ölçü qədər addımdır; mətnin hündürlüyü ölçü qədər addımdır."
+    "help": "Tısbağanın olduğu yerdə şəkil və ya mətn göstərir. Şəklin eni ölçü qədər addımdır; mətnin hündürlüyü ölçü qədər addımdır.",
+    "searchWords": "şəkil, mətn, foto"
   },
   "costume": {
     "label": "avatar",
@@ -35,28 +38,33 @@
       "size": "ölçü",
       "picture": "şəkil"
     },
-    "help": "Tısbağanı eni ölçü qədər addım olan şəklə geyindirir. Şəkil yoxdursa, tısbağa öz görünüşünü saxlayır."
+    "help": "Tısbağanı eni ölçü qədər addım olan şəklə geyindirir. Şəkil yoxdursa, tısbağa öz görünüşünü saxlayır.",
+    "searchWords": "kostyum, şəkil, personaj, tısbağa"
   },
   "clear-media": {
     "label": "medianı sil",
-    "help": "Bu tısbağanın göstərdiyi şəkilləri götürür. Göstərilən mətn Təmizlə blokuna qədər qalır."
+    "help": "Bu tısbağanın göstərdiyi şəkilləri götürür. Göstərilən mətn Təmizlə blokuna qədər qalır.",
+    "searchWords": "təmizlə, çıxar, gizlət"
   },
   "speak": {
     "label": "danış",
     "slots": {
       "text": "mətn"
     },
-    "help": "Mətni brauzerin öz səsi ilə ucadan oxuyur."
+    "help": "Mətni brauzerin öz səsi ilə ucadan oxuyur.",
+    "searchWords": "de, səs, ucadan oxu"
   },
   "play-sound-file": {
     "label": "səs faylını səsləndir",
     "slots": {
       "file": "fayl"
     },
-    "help": "Layihəyə əlavə olunmuş səsi musiqi ilə bir ritmdə səsləndirir."
+    "help": "Layihəyə əlavə olunmuş səsi musiqi ilə bir ritmdə səsləndirir.",
+    "searchWords": "audio, mahnı, mp3, yazı"
   },
   "stop-sound-file": {
     "label": "səs fayllarını dayandır",
-    "help": "Hansı tısbağanın başlatmasından asılı olmayaraq indi səslənən bütün səs fayllarını dayandırır."
+    "help": "Hansı tısbağanın başlatmasından asılı olmayaraq indi səslənən bütün səs fayllarını dayandırır.",
+    "searchWords": "audio, sakit, səssiz"
   }
 }

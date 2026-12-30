@@ -8,10 +8,12 @@
     "slots": {
       "file": "file"
     },
-    "help": "Salva il disegno del palco così com'è ora come file SVG."
+    "help": "Salva il disegno del palco così com'è ora come file SVG.",
+    "searchWords": "esportare, immagine, scaricare"
   },
   "no-background": {
     "label": "senza sfondo",
-    "help": "Toglie lo sfondo dai file SVG che questa esecuzione salva, così il disegno resta su uno sfondo trasparente."
+    "help": "Toglie lo sfondo dai file SVG che questa esecuzione salva, così il disegno resta su uno sfondo trasparente.",
+    "searchWords": "trasparente, immagine"
   }
 }

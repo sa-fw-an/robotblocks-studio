@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "tempérament",
-    "help": "Clique pour ouvrir l'outil Tempérament. Mets un bloc définir le tempérament à l'intérieur pour partir de son accordage."
+    "help": "Clique pour ouvrir l'outil Tempérament. Mets un bloc définir le tempérament à l'intérieur pour partir de son accordage.",
+    "searchWords": "accordage, intonation"
   },
   "tuning": "Tempérament",
   "base": "Hauteur de base",
@@ -19,6 +20,7 @@
   "ratioOf": "Ratio du degré {number}",
   "centsOf": "Cents du degré {number}",
   "refused": "Ça ne va pas : chaque degré doit être plus haut que le précédent et plus bas que l'octave, où le tempérament se répète.",
+  "notARatio": "Écris un rapport, comme 3/2 ou 1.5.",
   "circle": "Chaque degré du tempérament sur un cercle de demi-tons égaux",
   "playStep": "Jouer le degré {number}",
   "table": {
@@ -54,7 +56,7 @@
     "stackRatio": "Empiler un ratio dans le tempérament personnalisé",
     "newTemperament": "Créer un nouveau tempérament",
     "renameTemperament": "Renommer un tempérament",
-    "applyPreview": "Appliquer les changements écoutés d’abord"
+    "applyPreview": "Appliquer les changements à un tempérament"
   },
   "saveScala": "Enregistrer en fichier .scl",
   "equalDivision": "Divisions égales",
@@ -62,7 +64,7 @@
   "toStep": "au degré",
   "divisions": "Divisions",
   "divide": "Diviser",
-  "octaveSpace": "Taille de l'octave",
+  "octaveSpace": "Rapport de l'octave",
   "changeOctave": "Changer l'octave",
   "scalaProblems": {
     "empty": "Ce fichier .scl est vide : il n'a ni description ni nombre de hauteurs.",

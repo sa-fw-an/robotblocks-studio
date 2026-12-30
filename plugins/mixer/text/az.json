@@ -1,9 +1,23 @@
 {
+  "title": "Mikşer",
+  "description": "Hər dəstənin nə qədər guru çalındığını təyin et, onu səssiz et və ya solo dinlə.",
+  "toolLine": "Dəstələrin guruluğunu tarazla",
   "play": "Səsləndir",
   "stop": "Dayandır",
+  "song": "Bütün mahnı",
+  "stacks": "Səs çıxaran dəstələr",
   "turtle": "tısbağa {number}",
+  "volumeOf": "{name}: səsin guruluğu",
   "mute": "Səssiz et",
   "muteOf": "Səssiz et: {name}",
   "solo": "Solo",
-  "soloOf": "Solo: {name}"
+  "soloOf": "Solo: {name}",
+  "showBlocks": "{name}: bloklarını göstər",
+  "noStacks": "Başla blokuna nota qoy, səsinin guruluğu burada görünəcək.",
+  "status": {
+    "none": "Hələ heç nə səs çıxarmır.",
+    "all": "Miksi dəyişmək üçün sürgünü çək. Yalnız çəkən dəstələr burada göstərilmir.",
+    "muted": "{count} dəstədən {heard} eşidilir. Qalanları səssizdir.",
+    "solo": "Solo açıqdır: {count} dəstədən {heard} eşidilir."
+  }
 }

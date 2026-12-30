@@ -8,7 +8,8 @@
   },
   "phrase-maker": {
     "label": "Phrasenmacher",
-    "help": "Klicke darauf, um den Phrasenmacher zu öffnen. Die Tonhöhen-, Trommel- und Rhythmusblöcke darin legen seine Zeilen und Spalten fest."
+    "help": "Klicke darauf, um den Phrasenmacher zu öffnen. Die Tonhöhen-, Trommel- und Rhythmusblöcke darin legen seine Zeilen und Spalten fest.",
+    "searchWords": "Melodie, Matrix, Raster"
   },
   "tool": {
     "grid": "Phrasen-Raster",

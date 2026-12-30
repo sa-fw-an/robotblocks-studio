@@ -6,7 +6,8 @@
   },
   "status": {
     "label": "état",
-    "help": "Clique pour ouvrir l'outil État : un tableau en direct des valeurs de chaque tortue pendant que le programme tourne. Mets des blocs afficher à l'intérieur, chacun avec une valeur comme x ou une variable, pour choisir les colonnes."
+    "help": "Clique pour ouvrir l'outil État : un tableau en direct des valeurs de chaque tortue pendant que le programme tourne. Mets des blocs afficher à l'intérieur, chacun avec une valeur comme x ou une variable, pour choisir les colonnes.",
+    "searchWords": "surveiller, valeurs, débogage"
   },
   "nothingRunning": "Rien ne tourne. Appuie sur Jouer pour voir ici les valeurs de chaque tortue.",
   "caption": "Les valeurs de chaque tortue pendant que le programme tourne",

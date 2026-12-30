@@ -6,7 +6,8 @@
   },
   "status": {
     "label": "Status",
-    "help": "Klicke, um das Werkzeug Status zu öffnen: eine Live-Tabelle mit den Werten jeder Schildkröte, während das Programm läuft. Leg Ausgabe-Blöcke hinein, jeder mit einem Wert wie x oder einer Variablen, um die Spalten zu wählen."
+    "help": "Klicke, um das Werkzeug Status zu öffnen: eine Live-Tabelle mit den Werten jeder Schildkröte, während das Programm läuft. Leg Ausgabe-Blöcke hinein, jeder mit einem Wert wie x oder einer Variablen, um die Spalten zu wählen.",
+    "searchWords": "beobachten, Werte, Fehlersuche"
   },
   "nothingRunning": "Es läuft nichts. Drück Spielen, um hier die Werte jeder Schildkröte zu sehen.",
   "caption": "Die Werte jeder Schildkröte, während das Programm läuft",

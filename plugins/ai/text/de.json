@@ -1,6 +1,7 @@
 {
   "title": "Fragen",
   "description": "Frag eine KI zu deinem Projekt: ein Tipp, wenn dein Programm schiefgeht, eine Melodie aus ein paar Wörtern oder ein Gespräch über das, was du gemacht hast. Braucht den gemeinsamen Server mit eingerichtetem KI-Teil.",
+  "privacy": "Wenn du eine Nachricht sendest, gehen deine Worte und der Chat davor an den Server. Helfer, Baumeister und Rückblick senden auch die Blöcke und den Titel dieses Projekts. Klänge und Bilder werden nicht gesendet, nur ihre Namen.\nDer Server gibt alles an die KI-Firmen weiter, die sein Betreiber gewählt hat, oder an eine KI auf den eigenen Computern des Betreibers. Ist eine beschäftigt, wird vielleicht eine andere gefragt. Was sie behalten, richtet sich nach ihren eigenen Regeln.\nDer Server behält nichts vom Chat, und dieser Browser vergisst ihn, wenn du Fragen schließt. Nur die Zusammenfassung eines Rückblicks bleibt, in deinem Projekt.",
   "tools": {
     "ask": "Fragen",
     "askButton": "KI fragen",
@@ -42,15 +43,18 @@
   },
   "debugger": {
     "label": "KI-Fehlersucher",
-    "help": "Klick, um Fragen als Helfer zu öffnen: Chatte über dein Programm, hol dir einen Tipp, wenn es schiefgeht, oder lass ein ganzes Projekt machen oder ändern."
+    "help": "Klick, um Fragen als Helfer zu öffnen: Chatte über dein Programm, hol dir einen Tipp, wenn es schiefgeht, oder lass ein ganzes Projekt machen oder ändern.",
+    "searchWords": "Hilfe, reparieren, Fehler"
   },
   "tune-maker": {
     "label": "KI-Melodiemacher",
-    "help": "Klick, um Fragen als Melodiemacher zu öffnen: Chatte über die Melodie, die du willst, ändere sie mit ein paar Wörtern und füge sie als Blöcke hinzu."
+    "help": "Klick, um Fragen als Melodiemacher zu öffnen: Chatte über die Melodie, die du willst, ändere sie mit ein paar Wörtern und füge sie als Blöcke hinzu.",
+    "searchWords": "Melodie, Lied, komponieren"
   },
   "reflection": {
     "label": "KI-Rückblick",
-    "help": "Klick, um Fragen für einen Rückblick zu öffnen: Wenn du ein Projekt gemacht hast, chatte mit einem Mentor darüber und hol dir dann eine Zusammenfassung, was du gelernt hast."
+    "help": "Klick, um Fragen für einen Rückblick zu öffnen: Wenn du ein Projekt gemacht hast, chatte mit einem Mentor darüber und hol dir dann eine Zusammenfassung, was du gelernt hast.",
+    "searchWords": "Mentor, Chat, nachdenken"
   },
   "debug": {
     "question": "Stell eine Frage oder sag, was gemacht oder geändert werden soll",
@@ -147,10 +151,10 @@
     "badKey": "Die KI ist nicht richtig eingerichtet: Der Schlüssel des Servers ist falsch. Frag die Person, die den Server betreibt.",
     "modelNotFound": "Die KI ist nicht richtig eingerichtet: Der Server nennt ein Modell, das es nicht gibt. Frag die Person, die den Server betreibt.",
     "providerBusy": "Die KI ist gerade beschäftigt. Warte eine Minute und frag dann noch einmal.",
-    "refused": "Die KI hat die Frage nicht angenommen. Versuch, sie anders zu formulieren.",
+    "refused": "Die KI hat diese Frage nicht beantwortet. Versuch, sie mit anderen Worten zu stellen.",
     "providerDown": "Die KI antwortet gerade nicht. Versuch es später noch einmal.",
     "badAnswer": "Die Antwort der KI konnte nicht gelesen werden. Versuch es noch einmal.",
-    "tooLong": "Der KI ist der Platz ausgegangen, bevor sie ihre Antwort fertig hatte. Bitte die Person, die den Server betreibt, ein Modell zu wählen, das nicht erst nachdenkt, oder AI_REASONING_EFFORT einzustellen.",
+    "tooLong": "Der KI ist der Platz ausgegangen, bevor sie ihre Antwort fertig hatte. Versuch eine kürzere Frage. Wenn das immer wieder passiert, sag der Person Bescheid, die den Server betreibt.",
     "noCredit": "Das KI-Konto hat kein Guthaben mehr, deshalb hilft nochmal Versuchen nicht. Bitte die Person, die den Server betreibt, das KI-Konto zu prüfen.",
     "tooManyToday": "Du hast heute viel gefragt. Komm morgen wieder, um mehr zu fragen.",
     "allUsedToday": "Fragen hat heute für alle so viel geantwortet, wie es kann. Versuch es morgen noch einmal.",
@@ -165,7 +169,7 @@
     "starters": "Schnellstart",
     "note": "Alles, was Fragen einfügt, ist ein Schritt. Rückgängig nimmt es zurück.",
     "save": "Den Chat speichern",
-    "showBlocks": "Diese Blöcke im Arbeitsplatz zeigen",
+    "showBlocks": "Diese Blöcke auf dem Arbeitsplatz zeigen",
     "learnMore": "Mehr erfahren",
     "stop": "Antwort anhalten",
     "stopped": "Du hast diese Antwort angehalten.",

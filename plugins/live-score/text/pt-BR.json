@@ -3,7 +3,8 @@
   "description": "Veja o programa como partitura enquanto ele toca: as notas, a bateria e os movimentos da tartaruga numa só linha do tempo.",
   "live-score": {
     "label": "partitura ao vivo",
-    "help": "Clique para abrir a Partitura ao vivo: as notas, a bateria e os movimentos da tartaruga do programa desenhados como partitura enquanto ele toca."
+    "help": "Clique para abrir a Partitura ao vivo: as notas, a bateria e os movimentos da tartaruga do programa desenhados como partitura enquanto ele toca.",
+    "searchWords": "partitura, notação, pauta"
   },
   "empty": "Aperte Executar para ver a partitura aqui.",
   "turtleNumber": "tartaruga {number}",

@@ -6,7 +6,8 @@
   },
   "sampler": {
     "label": "səs nümunələyicisi",
-    "help": "İçindəki səs nümunəsi alətini quran Səs nümunələyicisi alətini açmaq üçün kliklə."
+    "help": "İçindəki səs nümunəsi alətini quran Səs nümunələyicisi alətini açmaq üçün kliklə.",
+    "searchWords": "yaz, səs, mikrofon"
   },
   "sample-instrument": {
     "label": "səs nümunəsi",
@@ -17,7 +18,8 @@
       "octave": "oktava",
       "cents": "sent"
     },
-    "help": "Bu səs yüksəkliyində yazılmış səs faylından musiqi alətini təyin et bloku üçün bu adda musiqi aləti yaradır."
+    "help": "Bu səs yüksəkliyində yazılmış səs faylından musiqi alətini təyin et bloku üçün bu adda musiqi aləti yaradır.",
+    "searchWords": "səs, səsyazma, musiqi aləti"
   },
   "tool": {
     "title": "Səs nümunələyicisi",
@@ -63,6 +65,6 @@
       "pitch": "səsin yüksəkliyi",
       "octave": "oktava"
     },
-    "help": "Bu səs yüksəkliyində yazılmış səs faylını musiqi aləti kimi çalır. Onu musiqi alətini təyin et blokuna qoş."
+    "help": "Bu səs yüksəkliyində yazılmış səs faylından düzəldilən musiqi aləti. Onu musiqi alətini təyin et blokuna qoş."
   }
 }

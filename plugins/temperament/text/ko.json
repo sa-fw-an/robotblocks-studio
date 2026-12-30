@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "음률",
-    "help": "누르면 음률 도구가 열려요. 안에 음률 정하기 블록을 넣으면 그 조율에서 시작해요."
+    "help": "누르면 음률 도구가 열려요. 안에 음률 정하기 블록을 넣으면 그 조율에서 시작해요.",
+    "searchWords": "조율, 튜닝, 평균율"
   },
   "tuning": "음률",
   "base": "기준 음높이",
@@ -19,6 +20,7 @@
   "ratioOf": "{number}번 칸의 비율",
   "centsOf": "{number}번 칸의 센트",
   "refused": "맞지 않아요. 각 칸은 앞 칸보다 높아야 하고, 음률이 반복되는 옥타브보다는 낮아야 해요.",
+  "notARatio": "3/2이나 1.5 같은 비율을 적으세요.",
   "circle": "같은 반음 간격으로 나눈 원 위의 음률 칸",
   "playStep": "{number}번 칸 재생",
   "table": {
@@ -54,7 +56,7 @@
     "stackRatio": "내 음률에 비율 쌓기",
     "newTemperament": "새 음률 만들기",
     "renameTemperament": "음률 이름 바꾸기",
-    "applyPreview": "먼저 들어 본 변경 적용하기"
+    "applyPreview": "음률에 변경 적용하기"
   },
   "saveScala": ".scl 파일로 저장",
   "equalDivision": "똑같이 나누기",
@@ -62,7 +64,7 @@
   "toStep": "끝 칸",
   "divisions": "나눌 수",
   "divide": "나누기",
-  "octaveSpace": "옥타브 간격",
+  "octaveSpace": "옥타브 비율",
   "changeOctave": "옥타브 바꾸기",
   "scalaProblems": {
     "empty": "이 .scl 파일은 비어 있어요. 설명도, 음높이 개수도 없어요.",

@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "Temperament",
-    "help": "Klicke, um das Werkzeug Temperament zu öffnen. Leg einen Block Setze Temperament hinein, um mit seiner Stimmung zu beginnen."
+    "help": "Klicke, um das Werkzeug Temperament zu öffnen. Leg einen Block Setze Temperament hinein, um mit seiner Stimmung zu beginnen.",
+    "searchWords": "Stimmung, Intonation"
   },
   "tuning": "Temperament",
   "base": "Grundton",
@@ -19,6 +20,7 @@
   "ratioOf": "Verhältnis von Stufe {number}",
   "centsOf": "Cent von Stufe {number}",
   "refused": "Das passt nicht: Jede Stufe muss höher sein als die davor und tiefer als die Oktave, bei der sich das Temperament wiederholt.",
+  "notARatio": "Tippe ein Verhältnis ein, wie 3/2 oder 1.5.",
   "circle": "Jede Stufe des Temperaments auf einem Kreis aus gleichen Halbtönen",
   "playStep": "Stufe {number} spielen",
   "table": {
@@ -54,7 +56,7 @@
     "stackRatio": "Ein Verhältnis im eigenen Temperament stapeln",
     "newTemperament": "Ein neues Temperament erstellen",
     "renameTemperament": "Ein Temperament umbenennen",
-    "applyPreview": "Die zuerst angehörten Änderungen übernehmen"
+    "applyPreview": "Änderungen an einem Temperament übernehmen"
   },
   "saveScala": "Als .scl-Datei speichern",
   "equalDivision": "Gleiche Teilung",
@@ -62,7 +64,7 @@
   "toStep": "bis Stufe",
   "divisions": "Teile",
   "divide": "Teilen",
-  "octaveSpace": "Oktavraum",
+  "octaveSpace": "Oktavverhältnis",
   "changeOctave": "Oktave ändern",
   "scalaProblems": {
     "empty": "Diese .scl-Datei ist leer: Sie hat keine Beschreibung und keine Anzahl von Tonhöhen.",

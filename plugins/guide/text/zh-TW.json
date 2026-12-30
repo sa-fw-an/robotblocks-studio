@@ -1,1 +1,296 @@
-{}
+{
+  "title": "指南",
+  "description": "教你怎麼製作專案的短頁面，在「說明」裡，還有可以試用的積木。",
+  "firstProject": {
+    "title": "你的第一個專案",
+    "about": "畫一個正方形，再加上聲音。",
+    "square": {
+      "title": "畫一個正方形",
+      "text": "把下面的積木拖到工作區，或點一下它們。\n按 {window.play}。海龜會在舞台上畫一個正方形。\n再按一次 {window.play}，就能再看一遍。"
+    },
+    "change": {
+      "title": "改一個數字",
+      "text": "點 {turtle.forward.label} 上的數字，選另一個。然後按 {window.play}。正方形變大或變小了。"
+    },
+    "sound": {
+      "title": "加上聲音",
+      "text": "把這個 {music.note.label} 放進 {logic.repeat.label} 裡面，{turtle.right.label} 的下面。現在正方形的每條邊都有聲音了。"
+    },
+    "undo": {
+      "title": "做錯了？",
+      "text": "按 {window.undo}，會收回上一個改變。{window.redo} 又能把它找回來。所以放心試試看吧！"
+    }
+  },
+  "blocks": {
+    "title": "積木",
+    "about": "找到積木、拼在一起、再拿走。",
+    "find": {
+      "title": "找積木",
+      "text": "按視窗旁邊的調色盤，就能看到裡面的積木。也可以在 {editor.search} 裡輸入積木上的一個或幾個詞。\n點一下積木就能加入，也可以把它拖到你想放的地方。"
+    },
+    "snap": {
+      "title": "把積木拼在一起",
+      "text": "把積木拖到另一個積木旁邊，然後放開。它們會拼在一起。\n拖動積木時，它下面的積木也會跟著走。只想移動一個，就打開它的選單，選 {editor.takeOutJustThis}。在積木上按右鍵，或按住它，就能打開選單。"
+    },
+    "mouth": {
+      "title": "有開口的積木",
+      "text": "有些積木有一個開口。放進去的東西就屬於這個積木。{logic.repeat.label} 會一遍又一遍地執行開口裡的積木。"
+    },
+    "value": {
+      "title": "給出值的積木",
+      "text": "有些積木可以放進空格，代替數字或文字。這裡 {logic.random.label} 決定海龜走多遠。"
+    },
+    "start": {
+      "title": "程式從哪裡開始",
+      "text": "{window.play} 會執行最上面有 {logic.start.label} 積木的每個積木串。\n有兩個 {logic.start.label} 積木時，兩個積木串會同時執行。每串都有自己的海龜。"
+    },
+    "playFrom": {
+      "title": "只聽一部分",
+      "text": "打開積木的選單，選 {editor.playFromHere}。程式會從這個積木開始，它前面的部分都當作已經做完。\n{editor.loopThisPart} 會反覆播放這個積木和它裡面的內容，直到你按 {window.stop}。這時改動什麼，下一遍就能聽到。"
+    },
+    "delete": {
+      "title": "拿走積木",
+      "text": "打開積木的選單，選 {editor.delete}，或按 Delete 鍵。積木會留在 {editor.trash} 裡，所以還能拿回來。"
+    },
+    "help": {
+      "title": "這個積木是做什麼的？",
+      "text": "打開積木的選單，選 {editor.help}。想了解每個積木，就按 {window.help.open}，再按 {window.help.blockHelp}。"
+    }
+  },
+  "music": {
+    "title": "音樂",
+    "about": "音符、旋律、和弦、速度和樂器。",
+    "note": {
+      "title": "一個音符",
+      "text": "{music.note.label} 決定聲音持續多久。裡面的 {music.pitch.label} 決定聲音有多高。\n音高後面的數字是八度。數字越大，聲音越高。"
+    },
+    "tune": {
+      "title": "一段旋律",
+      "text": "把音符一個接一個往下放。它們從上到下播放。"
+    },
+    "length": {
+      "title": "長、短和安靜",
+      "text": "1/4 音符就是四分音符。1/2 的長度是它的兩倍，1/8 是它的一半。\n裡面放 {music.rest.label} 時，這個音符的整個時長裡都沒有聲音。"
+    },
+    "chord": {
+      "title": "和弦",
+      "text": "同一個音符裡的音高會一起響。三個或更多就組成和弦。"
+    },
+    "speed": {
+      "title": "快一點還是慢一點",
+      "text": "{music.set-tempo.label} 決定一分鐘演奏多少拍。數字越大越快。把它放在音符的上面。"
+    },
+    "instrument": {
+      "title": "選擇樂器",
+      "text": "{music.set-instrument.label} 裡面的音符會用那種樂器演奏。點樂器的名字，可以選別的。"
+    }
+  },
+  "drums": {
+    "title": "鼓",
+    "about": "敲一下鼓，做一段節奏，再加到旋律裡。",
+    "one": {
+      "title": "一聲鼓",
+      "text": "在 {music.note.label} 裡面放一個 {drums.play-drum.label}。音符決定隔多久才到下一個。點鼓的名字，可以選別的。"
+    },
+    "pattern": {
+      "title": "一段節奏",
+      "text": "{logic.forever.label} 會反覆播放開口裡的鼓，直到你按 {window.stop}。"
+    },
+    "together": {
+      "title": "鼓配旋律",
+      "text": "幫鼓單獨放一個 {logic.start.label}。這樣旋律和鼓就會同時播放。"
+    }
+  },
+  "drawing": {
+    "title": "畫圖",
+    "about": "移動海龜，選擇它的顏色和線條。",
+    "move": {
+      "title": "移動和轉彎",
+      "text": "{turtle.forward.label} 讓海龜移動並畫出一條線。{turtle.right.label} 讓它轉彎。90 度就是一個直角。"
+    },
+    "pen": {
+      "title": "顏色和粗細",
+      "text": "{turtle.set-color.label} 和 {turtle.set-pen-size.label} 會改變之後畫的線。已經畫好的線不變。"
+    },
+    "lift": {
+      "title": "移動但不畫線",
+      "text": "{turtle.pen-up.label} 之後，海龜會移動但不畫線。{turtle.pen-down.label} 讓它重新畫線。"
+    },
+    "place": {
+      "title": "去一個位置",
+      "text": "{turtle.set-xy.label} 把海龜送到舞台上的一個位置。正中間是 x 0、y 0。x 越大越靠右，y 越大越靠上。"
+    },
+    "fill": {
+      "title": "幫形狀填色",
+      "text": "{turtle.fill.label} 會幫開口裡畫出的形狀塗滿顏色。"
+    },
+    "dance": {
+      "title": "跟著音樂跳舞",
+      "text": "每當別的積木串裡有音符響起，{dance.when-note-plays.label} 就執行它裡面的積木。{dance.when-drum-plays.label} 對鼓聲也是這樣。把它放在一段旋律旁邊，然後按 {window.play}。"
+    },
+    "stage": {
+      "title": "舞台",
+      "text": "舞台有自己的按鈕。按 {stage.buttons.view} 可以選擇格線，也就是幫你找位置的線。{stage.buttons.clear} 會清掉圖畫，積木還在。"
+    }
+  },
+  "actions": {
+    "title": "動作和盒子",
+    "about": "幫一些積木取名字，把數字留著以後用。",
+    "make": {
+      "title": "做一個動作",
+      "text": "{logic.action.label} 幫裡面的積木取一個名字。這個叫 square（正方形），因為它畫的是正方形。它會等到你使用時才執行。"
+    },
+    "use": {
+      "title": "使用動作",
+      "text": "{logic.do.label} 會執行同名的動作。想用幾次都行。改了動作，所有用到它的地方都會變。請先加入上面的動作。"
+    },
+    "box": {
+      "title": "把數字存進盒子",
+      "text": "盒子用一個名字存著一個數字。{logic.set.label} 把數字放進去，{logic.get.label} 把它取出來，{logic.change-by.label} 往上加。\n這裡每條邊都比上一條長一點，所以海龜畫出了螺旋線。"
+    }
+  },
+  "tools": {
+    "title": "工具",
+    "about": "幫你做音樂、看清楚發生什麼事的視窗。",
+    "open": {
+      "title": "打開工具",
+      "text": "按視窗旁邊的 {window.rail.tools}，再按工具的名稱。在手機上，{window.phone.tools} 在底部的列裡。\n找不到某個工具？按 {window.rail.add}，再按 {window.rail.moreTools}，把它開啟。"
+    },
+    "make": {
+      "title": "做音樂",
+      "text": "在 {phrase-maker.title} 裡，標記方格來寫旋律。在 {music-keyboard.title} 裡，彈鋼琴鍵。在 {hum.title} 裡，自己哼出旋律。在 {rhythm-maker.title} 裡，把鼓的一行分成節奏。\n聽起來滿意了，工具就會把它變成積木。"
+    },
+    "arrange": {
+      "title": "幫歌曲排順序",
+      "text": "{song-timeline.title} 從左到右顯示你的歌曲。「啟動」積木播放的每個動作都是一個方塊，方塊越寬，時間越長：前奏、主歌、副歌。\n按一個方塊，就可以把它拖到別的地方、讓它多播放幾次、複製、改名或移除。積木會跟著改變，{song-timeline.undo} 可以收回改變。\n你的歌曲是一長串積木嗎？按那個方塊，選 {song-timeline.actions.makePart}。積木會移進一個動作裡，歌曲聽起來不變。"
+    },
+    "perform": {
+      "title": "演奏和演唱你的歌",
+      "text": "在 {play-along.title} 裡，歌曲的音符會朝鋼琴落下，由你來彈。{sing-along.title} 顯示歌曲的歌詞，唱到哪個字就亮起哪個字。\n{mixer.title} 設定每個積木串的音量。你也可以在那裡讓一個積木串靜音，或只聽它。{groove.title} 讓整首歌搖擺起來，或是聽起來像真人在演奏。"
+    },
+    "see": {
+      "title": "看看發生了什麼",
+      "text": "{live-score.title} 把音符顯示成樂譜。{status.title} 顯示程式執行時會變化的數字。{statistics.title} 數一數你的積木和音符。"
+    },
+    "lessons": {
+      "title": "一步一步學",
+      "text": "{lessons.title} 是一個個小任務，完成後可以收集徽章。"
+    }
+  },
+  "saving": {
+    "title": "儲存和分享",
+    "about": "保存你的專案，給別人看看。",
+    "itself": {
+      "title": "它會自動儲存",
+      "text": "你製作時，專案會保存在這個瀏覽器裡。在 {window.start.home} 的 {window.start.myProjects} 裡可以再找到它。\n如果有人清除了這個瀏覽器的資料，那些專案就不見了。所以，喜歡的專案要另外存一個檔案。"
+    },
+    "open": {
+      "title": "開啟另一個專案",
+      "text": "按專案的名稱，再按 {window.projectMenu.open}。在想要的專案旁邊按 {storage.open}。原本開著的專案會留在清單裡。\n想把某個專案的積木加到你的專案裡，就按它旁邊的三個點，選 {storage.mergeIn}。"
+    },
+    "replace": {
+      "title": "取代還是合併？",
+      "text": "如果你的專案裡已有積木，開啟檔案或範例之前會先問你。{storage.openChoice.replace} 會用它換掉你的專案。{storage.openChoice.merge} 會把它的積木加到你的專案裡。\n{storage.openChoice.replace} 會先把舊專案保留成一個存檔點。沒有存檔點功能時，舊專案會放進 {storage.recentlyDeleted.title}，就在 {window.projectMenu.open} 裡清單的最後。它和你刪除的專案一樣，會在那裡保留 30 天。"
+    },
+    "file": {
+      "title": "保存一個檔案",
+      "text": "按視窗最上面的專案名稱。\n選 {window.projectMenu.save}。瀏覽器會存下一個檔案。\n在另一台電腦上，按專案的名稱，選 {window.projectMenu.open}。\n按 {storage.openFile}，然後選擇那個檔案。"
+    },
+    "back": {
+      "title": "回到以前的版本",
+      "text": "同一個選單裡的 {save-points.open} 會保留有名稱的副本，你可以回到其中一個。如果沒看到它，就到 {window.openSettings} 的 {window.settings.sections.plugins} 裡開啟 {save-points.title}。"
+    },
+    "share": {
+      "title": "分享作品",
+      "text": "按專案的名稱，再按 {window.projectMenu.export}。在那裡可以做出圖片、聲音或樂譜。如果你的專案用到麥克風、滑鼠或按鍵，就選 {export-wav.live.label}。它會播放專案並錄下聲音。\n{export-html.label} 會做出一個網頁，在任何瀏覽器裡都能播放你的專案。清單裡有什麼，要看開啟了哪些外掛。"
+    },
+    "offline": {
+      "title": "沒有網路？",
+      "text": "只要在有網路時開過一次應用程式，沒有網路時也能打開。只有需要伺服器的功能要等一等。"
+    }
+  },
+  "phone": {
+    "title": "在手機上",
+    "about": "學會用手指操作。",
+    "views": {
+      "title": "底部的列",
+      "text": "手機一次只顯示一個部分。點 {window.phone.blocks}、{window.phone.stage} 或 {window.phone.tools} 來切換。{window.phone.palettes} 會打開可以加入的積木。"
+    },
+    "add": {
+      "title": "加入和移動積木",
+      "text": "點一下調色盤裡的積木就能加入。想把它拖出來，先按住一下。\n在工作區裡，用手指拖動積木。按住積木可以打開它的選單。"
+    },
+    "look": {
+      "title": "看看四周",
+      "text": "拖動空白的地方來移動畫面。用兩根手指可以讓積木看起來更大或更小。"
+    },
+    "bigger": {
+      "title": "更大的積木和文字",
+      "text": "打開 {window.openSettings}，再打開 {window.settings.sections.look}。更改 {window.settings.blockSize.label} 或 {window.settings.textSize.label}。"
+    }
+  },
+  "keyboard": {
+    "title": "鍵盤和螢幕報讀器",
+    "about": "不用滑鼠也能做所有事。",
+    "around": {
+      "title": "在視窗裡移動",
+      "text": "{window.shortcuts.rows.spaces.keys} 會到視窗的下一個或上一個部分。Tab 鍵在一個部分裡面移動。\n在積木中，上下方向鍵從一個積木到另一個積木。右方向鍵進入積木裡面，左方向鍵回到外面。"
+    },
+    "add": {
+      "title": "加入一個積木",
+      "text": "在積木中，按 {window.shortcuts.rows.search.keys} 到搜尋框。\n輸入積木的名稱。\n按 Enter 加入找到的第一個積木。"
+    },
+    "move": {
+      "title": "移動一個積木",
+      "text": "到那個積木上，按 Enter 拿起它。\n按方向鍵選擇位置。\n按 Enter 放下，或按 Escape 放回原處。"
+    },
+    "change": {
+      "title": "改一個值",
+      "text": "用方向鍵到一個空格，按 Enter。會打開一個小視窗，在那裡選擇或輸入值。"
+    },
+    "play": {
+      "title": "播放和停止",
+      "text": "{window.shortcuts.rows.play.keys} 會播放。Escape 會關閉打開的東西，或是停止。"
+    },
+    "reader": {
+      "title": "使用螢幕報讀器",
+      "text": "每個積木會說出自己的名稱、值和在積木串裡的位置。應用程式也會說出有什麼變化，例如某個積木移動了，或某個積木出了問題。"
+    },
+    "all": {
+      "title": "所有按鍵",
+      "text": "按 {window.help.open}，再按 {window.help.shortcuts}，就能看到全部。"
+    }
+  },
+  "problems": {
+    "title": "解決問題",
+    "about": "出問題時可以試試這些。",
+    "nothing": {
+      "title": "什麼都沒發生",
+      "text": "看看積木串的最上面。{window.play} 只執行最上面有 {logic.start.label} 積木的積木串。"
+    },
+    "quiet": {
+      "title": "沒有聲音",
+      "text": "檢查裝置的聲音有沒有打開。如果視窗底部有「{sound.hints.tapToTurnOn}」，就點一下它。在手機上，它在 {window.phone.tools} 裡。\n然後看看音符裡面。裡面沒有 {music.pitch.label} 也沒有鼓的 {music.note.label} 不會發出聲音。"
+    },
+    "red": {
+      "title": "積木變紅了",
+      "text": "那個積木沒能完成它的工作。旁邊的文字會說明原因。常見的是有空格沒填：點它，選一個值。然後再按 {window.play}。"
+    },
+    "grey": {
+      "title": "積木是灰色的",
+      "text": "旁邊的文字或它的說明會告訴你原因。如果是它的外掛關著，就在那裡按 {plugins.turnOn}。如果這個應用程式沒有這個積木，就把它刪掉。"
+    },
+    "lost": {
+      "title": "我的積木不見了",
+      "text": "如果工作區的角落有 {editor.showBlocks}，表示積木被隱藏了。按一下它。\n如果沒有，就按那個角落裡的 {editor.showAll}。還是找不到的話，看看 {editor.trash}，或按 {window.undo}。"
+    },
+    "missing": {
+      "title": "我找不到某個積木",
+      "text": "有些積木一開始不會顯示。打開 {window.openSettings}，再打開 {window.settings.sections.plugins}，在 {window.settings.whatYouMake.label} 下面選別的。"
+    },
+    "slow": {
+      "title": "找出哪裡出錯",
+      "text": "{window.step} 一次執行一個積木。{window.slow} 慢慢地執行程式。看看哪個積木亮起來。\n程式播放時，{window.pause} 讓它停在原處，{window.resume} 從那裡接著播放。"
+    }
+  }
+}

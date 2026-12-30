@@ -3,12 +3,14 @@
   "description": "MIDI, ABC ya da MusicXML gibi bir müzik dosyasını aynı müziği çalan bloklara dönüştür.",
   "import-music": {
     "label": "müzik içe aktar",
-    "help": "Müzik içe aktar'ı açmak için tıkla. Bir müzik dosyası seç: her bölümü bir başlangıç kümesi olur ve hepsi birlikte çalar."
+    "help": "Müzik içe aktar'ı açmak için tıkla. Bir müzik dosyası seç: her bölümü bir başlangıç kümesi olur ve hepsi birlikte çalar.",
+    "searchWords": "aç, midi, nota kâğıdı, dosya"
   },
   "chooseFile": "Bir müzik dosyası seç",
   "addParts": "Projeye ekle",
   "noFile": "Bir müzik dosyası seç ({types}). Şarkının her bölümü kendi başlangıç kümesi olur ve hepsi birlikte çalar.",
   "fileRead": "Dosya okundu. Eklenecek bölümleri seç.",
+  "fileReadMoved": "Dosya okundu. Bazı notalar ızgaranın iki çizgisi arasında başlıyor, bu yüzden biraz kaydılar ve düzensiz duyulabilirler. Eklenecek bölümleri seç.",
   "added": "Bölümler başlangıç kümeleri olarak eklendi. Bir kez geri almak hepsini kaldırır.",
   "unknownType": "Müzik içe aktar bu tür bir dosyayı okuyamıyor.",
   "notReadable": "Bu dosya okunamadı.",

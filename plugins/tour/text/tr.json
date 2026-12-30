@@ -12,7 +12,7 @@
     "workspace": "Burası çalışma alanı. Programını yapmak için blokları burada birbirine tak.",
     "play": "Programını çalıştırmak için Çal'a, bitirmek için Durdur'a bas.",
     "stage": "Sahne, programının çizdiklerini ve hareket ettirdiklerini gösterir.",
-    "settings": "Ayarlar'da dilin, pencerenin görünümü ve boyutu ile eklentiler bulunur. Bu turu, Yardım menüsünden yeniden yapabilirsin."
+    "settings": "Ayarlar'da dilin, tema ve eklentiler bulunur. Bu turu Yardım'dan yeniden yapabilirsin."
   },
   "slidesTitle": "Hoş geldin turu",
   "slideCount": "{number}/{count}",
@@ -148,35 +148,35 @@
   "slides": {
     "welcome": {
       "title": "RobotBlocks Studio'ya hoş geldin",
-      "text": "RobotBlocks Studio, müziği ve çizimi eğlenceli bir şekilde keşfetmek için bir araçlar topluluğudur. Blokları birbirine tak, sonra Çal'a bas."
+      "text": "Blokları birleştirerek müzik ve çizim yap. Yaptığını duymak ve görmek için Çal'a bas."
     },
     "turtle": {
-      "title": "Kaplumbağayla tanış!",
-      "text": "Her Başlangıç kümesinin bir kaplumbağası vardır. Kaplumbağa, kümesi çalıştıkça çalar ve çizer. Haydi turumuza başlayalım!"
+      "title": "Kaplumbağayla tanış",
+      "text": "En üstünde başlangıç bloğu olan her kümenin kendi kaplumbağası vardır. Küme çalıştıkça kaplumbağa çalar ve çizer."
     },
     "picker": {
       "title": "Bugün ne yapıyorsun?",
-      "text": "İlk geldiğinde bugün ne yapacağını seçersin: Başlangıç, Müzik, Sanat ya da Stüdyo. Seçtiğinin blokları ve araçları önce görünür. Bunu istediğin zaman Ayarlar › Bloklar ve araçlar › Ne yapıyorsun bölümünden değiştirebilirsin."
+      "text": "Başlangıç, Müzik, Sanat ya da Stüdyo'yu seç; onun blokları ve araçları önce görünür. Bunu sonra değiştirmek için Ayarlar › Bloklar ve araçlar bölümünü aç."
     },
     "home": {
       "title": "Ana Sayfa",
-      "text": "Her geri geldiğinde Ana Sayfa açılır. Son projene devam et, Yeni proje başlat ya da Örnekler, Dersler veya Projelerim'den birini aç. Araç çubuğundaki uygulama simgesi Ana Sayfa'yı yeniden açar."
+      "text": "Son projeni aç, yeni bir tane başlat ya da örneklere ve derslere bak. Araç çubuğundaki uygulama simgesi seni buraya geri getirir."
     },
     "toolbar": {
       "title": "Araç çubuğu",
-      "text": "Projenin adı, Geri Al ve Yinele araç çubuğunun başındadır. Çalıştırma düğmeleri ortadadır. Sonda Yardım ve Ayarlar gibi düğmeler vardır. Pencere dar olduğunda sığmayan düğmeler Daha fazla'ya geçer."
+      "text": "Önce projenin adı, Geri Al ve Yinele, sonra çalıştırma düğmeleri, sonra Yardım ve Ayarlar gelir. Dar bir pencerede sığmayan düğmeler Daha fazla'ya geçer."
     },
     "projectMenu": {
       "title": "Proje menüsü",
-      "text": "Projenin adına basarak adını değiştirebilirsin. Buradan Dosya indir ve Kopya indir ile projeyi dosya olarak alabilir, Aç… ile başka bir proje açabilir, Yeni bir proje başlatabilir, Örnekler…'den seçebilir, Kayıt noktaları… ile eski bir hâline dönebilir ya da Dışa aktar… ile dışa aktarabilirsin. Projelerin bu tarayıcıda kendiliğinden kaydedilir."
+      "text": "Adını değiştirmek, indirmek, dışa aktarmak ya da başka birini açmak için projenin adına bas. Projeler bu tarayıcıda kendiliğinden kaydedilir, Kayıt noktaları… ise eski bir sürümü geri getirir."
     },
     "palettes": {
       "title": "Paletler",
-      "text": "Yan panel, paletler hâlinde gruplanmış blokları tutar. Bloklarını görmek için bir palete bas, sonra birini çalışma alanına sürükle. Bloklarına daha çok yer açmak için paneli gizle: yerine ince bir çubuk gelir; bu çubukta her palet için paneli yeniden açan bir düğme vardır."
+      "text": "Bloklar paletler hâlinde gruplanır. Bloklarını görmek için bir palete bas, sonra birini çalışma alanına sürükle. Daha çok yer için yan paneli gizle: ince bir çubuk paletleri elinin altında tutar."
     },
     "blockMenu": {
       "title": "Blok menüsü",
-      "text": "Menüsünü açmak için bir bloğa sağ tıkla ya da basılı tut: Yardım, Çoğalt, Kopyala, Sil ve Bloklarım'a kaydet."
+      "text": "Yardımını okumak, kopyalamak, silmek ya da Bloklarım'a kaydetmek için bir bloğa sağ tıkla ya da basılı tut. Ondan başlayarak çalabilir ya da onu döngüye alabilirsin."
     },
     "delete": {
       "title": "Sil, çöp kutusu ve geri al",
@@ -200,19 +200,19 @@
     },
     "stageButtons": {
       "title": "Izgara, Sarma ve Temizle",
-      "text": "Sahnenin üstündeki Görünüm menüsünde Izgara ve Sarma var, Temizle ise yanında: Izgara çizimin arkasına ızgara çizgileri çizer, Sarma bir kenardan çıkan kaplumbağayı öbür taraftan geri getirir, Temizle ise çizimi siler."
+      "text": "Görünüm menüsünde Izgara, çizimin arkasında çizgiler gösterir; Sarma ise bir kenardan çıkan kaplumbağayı öbür kenardan geri getirir. Temizle çizimi siler."
     },
     "tools": {
       "title": "Araçlar",
-      "text": "Yan panelin üstündeki Araçlar sekmesi, tüm araçları Müzik yap gibi gruplar hâlinde listeler. Telefonda Araçlar sekmesi alttadır. Her araç kendi penceresinde açılır: önce ana eylemi, sonra çalışması, en altta da bir durum satırı gelir."
+      "text": "Araçlar sekmesi, tüm araçları Müzik yap gibi gruplar hâlinde listeler. Her araç kendi penceresinde açılır. Telefonda sekme alttadır."
     },
     "ask": {
       "title": "Sor",
-      "text": "Sor, bloklarının yanında açılır. Yardımcı soruları cevaplar ve bir proje yapabilir ya da düzeltebilir, Yapıcı projende söylediğini yapar, Melodi yapıcı melodiler yapar, Düşünme ise yaptıkların hakkında konuşur. Sor bir sunucuya ihtiyaç duyar."
+      "text": "Yardımcı soruları cevaplar ve bir proje yapabilir ya da düzeltebilir. Yapıcı projeni istediğin gibi değiştirir, Melodi yapıcı ezgiler yazar, Düşünme ise yaptıkların hakkında konuşur."
     },
     "planet": {
       "title": "Gezegen",
-      "text": "Gezegen projelerini paylaşır ve başkalarının paylaştıklarını bulur. Onu Ana Sayfa'dan ya da araç listesinden aç."
+      "text": "Projelerini paylaş ve başkalarının paylaştıklarını aç. Birbirine uyanları bir çalma listesine koy. Gezegen, Ana Sayfa'da ve araç listesindedir."
     },
     "room": {
       "title": "Canlı oda",
@@ -220,23 +220,23 @@
     },
     "lessons": {
       "title": "Dersler",
-      "text": "Dersler, rozetleri ve bir Kâşif Günlüğü olan rehberli adımlardır. Onları Ana Sayfa'dan ya da araç listesinden aç."
+      "text": "Dersler sana adım adım yol gösterir. Rozetler kazanır ve Kâşif Günlüğüne notlar yazarsın. Onları Ana Sayfa'da ve araç listesinde bulursun."
     },
     "settings": {
       "title": "Ayarlar",
-      "text": "Ayarlar'da tema ve blok boyutu Görünüm ve boyut'ta, dilin Genel'de, Ne yapıyorsun ve her eklenti de Bloklar ve araçlar bölümünde bulunur. Yan panelin altındaki Ekle, setine daha çok eklenti ekler."
+      "text": "Temayı ve blok boyutunu Görünüm ve boyut'ta, dilini Genel'de değiştir. Bloklar ve araçlar, eklentileri açar ya da kapatır."
     },
     "help": {
       "title": "Yardım",
-      "text": "Yardım düğmesi; her bloğun ne yaptığını anlatan Blok yardımı'nı, tüm tuşlarıyla Klavye kısayolları'nı ve Hakkında'yı açar. Bir bloğun yardımını okumak için onun üstünde ? tuşuna bas. Kılavuzda okunacak kısa sayfalar ve denenecek bloklar var."
+      "text": "Yardım, her bloğun ne yaptığını anlatır ve klavye kısayollarını listeler. İçindeki Kılavuz'da denenecek bloklarla kısa sayfalar vardır. Tek bir blok için onun üstünde ? tuşuna bas."
     },
     "keys": {
       "title": "Klavye",
       "text": "Araç çubuğu, paletler, çalışma alanı ve sahne arasında atlamak için F6'ya bas. Tab her birinin içinde gezinir."
     },
     "done": {
-      "title": "Tebrikler!",
-      "text": "Turu bitirdin. RobotBlocks Studio'nun tadını çıkar!"
+      "title": "Tur bu kadar",
+      "text": "Bir örnek aç ya da kendi projeni başlat. Bu turu Yardım'dan yeniden yapabilirsin."
     }
   }
 }

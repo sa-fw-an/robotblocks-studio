@@ -91,11 +91,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "Encaixe. Toque. Crie.",
+      "tagline": "Encaixe blocos e aperte Executar",
       "skipIntro": "Pular",
       "anyKey": "Aperte qualquer tecla para começar",
       "pickerTitle": "Quem vai criar hoje?",
-      "pickerAbout": "Escolha o que você quer criar primeiro. Os blocos e ferramentas disso aparecem primeiro.",
+      "pickerAbout": "Escolha o que você quer criar. Os blocos e ferramentas disso aparecem primeiro.",
       "pickerHelp": "Você pode mudar isso quando quiser nas Configurações. Use as teclas de seta para escolher e Enter para começar.",
       "begin": "Começar",
       "skipPicker": "Pular",
@@ -122,6 +122,8 @@
       "copyOf": "{title} cópia"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "Esse projeto não está neste navegador. Os projetos ficam no navegador em que foram feitos.",
+    "languageNotLoaded": "Este idioma ainda não está neste aparelho. Ele aparece quando você estiver on-line.",
     "uncaughtFailure": "Algo deu errado. Se continuar acontecendo, recarregue a página.",
     "errorDetails": {
       "copy": "Copiar detalhes do erro",
@@ -150,6 +152,12 @@
     "speedNow": "{slow} (agora {speed})",
     "emptyHint": "Arraste um bloco para cá ou abra {examples}.",
     "noStartHint": "Executar precisa de um bloco iniciar.",
+    "looping": "Repetindo",
+    "findingBlock": "Procurando este bloco…",
+    "blockNotReached": "O programa nunca chega a este bloco.",
+    "blockTakesNoTime": "Este bloco não leva tempo, então não pode se repetir.",
+    "loopStarted": "Esta parte está se repetindo. Parar encerra a repetição.",
+    "loopEnded": "A repetição terminou.",
     "addStart": "Adicionar um bloco iniciar",
     "runStatus": {
       "running": "Executando",
@@ -197,12 +205,25 @@
       "close": "Fechar Sobre",
       "name": "RobotBlocks Studio",
       "version": "Versão {version}",
+      "readPrivacy": "Ler sobre privacidade",
       "licenceTitle": "Licença",
       "licence": "O RobotBlocks Studio é software livre sob a GNU Affero General Public License, versão 3 ou posterior (AGPL-3.0-or-later).",
       "licenceMeaning": "Em palavras simples: qualquer pessoa pode usar, estudar, compartilhar e mudar o programa. Quem compartilhar uma cópia modificada, ou colocar uma on-line para outras pessoas usarem, precisa compartilhar o código com a mesma licença.",
       "thanksTitle": "Agradecimentos",
-      "builtOn": "Feito a partir de outros trabalhos de código aberto: alguns projetos de exemplo, sons, tabelas e partes do código vêm de outros projetos livres. O arquivo NOTICE.md que vem com o código diz quem os fez.",
+      "builtOn": "Alguns projetos de exemplo, sons, tabelas e partes do código vêm de outros projetos livres e de código aberto. O arquivo NOTICE.md que vem com o código diz quem os fez.",
       "translators": "Obrigado a todas as pessoas que traduziram as palavras para outros idiomas."
+    },
+    "privacy": {
+      "title": "Privacidade",
+      "about": "O que acontece com o que você cria aqui e com os seus dados.",
+      "here": {
+        "title": "Neste navegador",
+        "text": "Os seus projetos, os sons e imagens deles e as suas configurações ficam guardados neste navegador, neste aparelho. Eles só saem daqui quando você salva um arquivo e o dá a alguém, ou usa uma parte do app citada abaixo.\nSe você limpar os dados deste site no navegador, eles somem. Salve também como arquivos os projetos que quer guardar.\nO app não tem anúncios nem rastreadores, e não usa cookies."
+      },
+      "server": {
+        "title": "O servidor",
+        "text": "Algumas partes do app usam um servidor, mantido por quem colocou este app on-line. Enquanto o app está aberto, ele fica conectado a esse servidor.\nO servidor vê o seu endereço de rede, como todo site, e o usa para contar quanto cada um pede. Ele guarda os endereços só na memória. Não escreve nenhum nos arquivos nem no registro dele.\nO registro contém erros. Um erro pode citar um projeto ou repetir algumas palavras enviadas.\nOutros computadores no caminho, como os da hospedagem do site, podem manter um registro próprio, com endereços."
+      }
     },
     "settings": {
       "title": "Configurações",
@@ -225,7 +246,7 @@
       },
       "theme": {
         "label": "Tema",
-        "help": "Claro, Escuro, Alto contraste ou igual a este aparelho. Muda na hora.",
+        "help": "Claro, Escuro, Alto contraste ou igual a este aparelho.",
         "light": "Claro",
         "dark": "Escuro",
         "high-contrast": "Alto contraste",
@@ -292,7 +313,9 @@
     "examples": {
       "title": "Exemplos",
       "close": "Fechar Exemplos",
+      "intro": "Escolha um exemplo para abrir uma cópia dele.",
       "missingBlocks": "Alguns blocos dele ainda não estão no app",
+      "opening": "Abrindo…",
       "openFailed": "Não foi possível abrir este exemplo. Veja se você está on-line e tente de novo.",
       "search": "Procurar um exemplo",
       "noMatches": "Nenhum exemplo combina com a sua busca.",
@@ -426,6 +449,18 @@
           "keys": "Alt+Teclas de seta",
           "action": "Mover a visão"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Selecionar todos os blocos"
+        },
+        "selectMore": {
+          "keys": "Shift+Clique",
+          "action": "Selecionar um bloco, ou tirá-lo da seleção"
+        },
+        "selectBox": {
+          "keys": "Shift+Arrastar",
+          "action": "Selecionar os blocos dentro de uma caixa"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Copiar, recortar, colar, duplicar"
@@ -489,10 +524,10 @@
       "needsPluginMany": "Blocos que precisam do plugin {plugin}: {count}.",
       "notInAppOne": "1 bloco não está disponível neste app, então ele aparece como um bloco cinza e a sequência para quando chega nele.",
       "notInAppMany": "Blocos que não estão disponíveis neste app: {count}. Eles aparecem como blocos cinza e a sequência para quando chega em um deles.",
-      "unknownOne": "1 bloco é novo demais para esta versão do RobotBlocks Studio, então não pode ser usado.",
-      "unknownMany": "Blocos novos demais para esta versão do RobotBlocks Studio: {count}. Eles não podem ser usados.",
+      "unknownOne": "Esta versão do RobotBlocks Studio não conhece 1 bloco, então ele não pode ser usado.",
+      "unknownMany": "Blocos que esta versão do RobotBlocks Studio não conhece: {count}. Eles não podem ser usados.",
       "newerPlugin": "Este projeto usa um plugin {plugin} mais novo, então alguns blocos ainda não podem ser usados.",
-      "upgradeFailed": "Não conseguimos atualizar os blocos de {plugin}, então eles não podem ser usados por enquanto.",
+      "upgradeFailed": "Não conseguimos atualizar os blocos de {plugin}, então eles não podem ser usados.",
       "missingAsset": "O arquivo {name} está faltando.",
       "tooManyBlocks": "Nada foi adicionado: um projeto pode ter no máximo 50.000 blocos."
     },
@@ -569,7 +604,7 @@
       "moreTools": "Mais ferramentas",
       "showPanel": "Mostrar o painel lateral",
       "hidePanel": "Esconder o painel lateral",
-      "nothingToAdd": "Tudo daqui já está no seu conjunto"
+      "nothingToAdd": "Não há mais nada para adicionar"
     },
     "phone": {
       "bar": "Visões",
@@ -592,6 +627,8 @@
     "newProject": "Novo projeto",
     "openFile": "Abrir um arquivo…",
     "open": "Abrir",
+    "openNow": "Aberto agora",
+    "mergeIn": "Juntar a este projeto",
     "rename": "Renomear",
     "delete": "Excluir",
     "save": "Salvar",
@@ -613,6 +650,7 @@
     "exportAll": "Exportar tudo",
     "importBackup": "Importar cópia de segurança…",
     "backupFileName": "robotblocks-copia-de-seguranca.zip",
+    "backupImported": "Backup importado. Projetos: {count}.",
     "downloadOldVersion": "Baixar a versão antiga",
     "sameProject": "Este projeto já está em Meus projetos:",
     "replace": "Substituir",
@@ -626,6 +664,8 @@
     "openChoice": {
       "title": "Substituir ou juntar?",
       "words": "Substituir abre {title} no lugar deste projeto. Juntar adiciona os blocos dele a este projeto; as configurações deste projeto continuam.",
+      "copyKept": "Antes, uma cópia deste projeto é guardada.",
+      "copyInRecentlyDeleted": "Depois, uma cópia deste projeto espera por {days} dias em Excluídos há pouco.",
       "replace": "Substituir",
       "merge": "Juntar",
       "mergeStep": "Juntar um projeto"
@@ -638,13 +678,15 @@
     "updateTitle": "Atualização pronta",
     "updateReady": "Uma nova versão está pronta. Recarregar quando você terminar?",
     "updateNeeded": "Um arquivo de que esta versão precisa sumiu. Recarregue para pegar a nova versão.",
+    "missingPartsTitle": "Algumas partes não carregaram",
+    "missingParts": "Não foi possível baixar alguns blocos e ferramentas. Veja se você está on-line e depois recarregue.",
     "reload": "Recarregar",
     "later": "Depois",
     "fileProblems": {
       "notAProject": "Este não é um projeto do RobotBlocks.",
       "damaged": "Este arquivo de projeto está danificado.",
       "newerFormat": "Este projeto foi feito com um RobotBlocks Studio mais novo. Recarregue para atualizar.",
-      "badPath": "Este arquivo tem partes em lugares estranhos, então não o abrimos.",
+      "badPath": "Este arquivo não está montado como um projeto, então não o abrimos.",
       "tooManyFiles": "Este arquivo tem partes demais (mais de 1.000).",
       "projectTooBig": "Este projeto é grande demais para abrir (mais de 20 MB).",
       "assetTooBig": "Um som ou uma imagem neste arquivo é grande demais (mais de 20 MB).",
@@ -709,6 +751,9 @@
     "duplicate": "Duplicar",
     "duplicateJustThis": "Duplicar só este bloco",
     "takeOutJustThis": "Tirar só este bloco",
+    "playFromHere": "Executar daqui",
+    "loopThisPart": "Repetir esta parte",
+    "loopedBlock": "Este bloco toca sem parar.",
     "copy": "Copiar",
     "delete": "Excluir",
     "addSlot": "Adicionar {slot}",
@@ -769,6 +814,7 @@
     "search": "Procurar um plugin",
     "noMatches": "Nenhum plugin combina com a sua busca.",
     "reset": "Voltar à predefinição",
+    "beyondPreset": "Plugins ligados além desta predefinição: {count}",
     "turnAllOn": "Ligar todos",
     "turnAllOff": "Desligar todos",
     "tagNeeds": "precisa de {names}",

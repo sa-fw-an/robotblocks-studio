@@ -18,7 +18,8 @@
       "name": "ad",
       "inputs": "giriş"
     },
-    "help": "Yeni blok yaradır və onun id-sini qaytarır. Səsin yüksəkliyi, oktava və nota dəyəri ilə nota yoxla, məsələn sol, 4, 4."
+    "help": "Yeni blok yaradır və onun id-sini qaytarır. Səsin yüksəkliyi, oktava və nota dəyəri ilə nota yoxla, məsələn sol, 4, 4.",
+    "searchWords": "yeni, düzəlt, kod"
   },
   "connect-block": {
     "label": "blokları birləşdir",
@@ -54,6 +55,7 @@
     "slots": {
       "block": "blok"
     },
-    "help": "Bu id-li bloku, onun altındakı və içindəki bütün blokları silir."
+    "help": "Bu id-li bloku, onun altındakı və içindəki bütün blokları silir.",
+    "searchWords": "çıxar, poz"
   }
 }

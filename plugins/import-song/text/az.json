@@ -3,12 +3,14 @@
   "description": "MIDI, ABC və ya MusicXML kimi musiqi faylını eyni musiqini çalan bloklara çevir.",
   "import-music": {
     "label": "musiqi idxal et",
-    "help": "Musiqi idxalını açmaq üçün kliklə. Musiqi faylı seç: onun hər hissəsi Başla dəstəsinə çevrilir və hamısı birlikdə səslənir."
+    "help": "Musiqi idxalını açmaq üçün kliklə. Musiqi faylı seç: onun hər hissəsi Başla dəstəsinə çevrilir və hamısı birlikdə səslənir.",
+    "searchWords": "aç, midi, not yazısı, fayl"
   },
   "chooseFile": "Musiqi faylı seç",
   "addParts": "Layihəyə əlavə et",
   "noFile": "Musiqi faylı seç ({types}). Mahnının hər hissəsi öz Başla dəstəsinə çevrilir və hamısı birlikdə səslənir.",
   "fileRead": "Fayl oxundu. Əlavə ediləcək hissələri seç.",
+  "fileReadMoved": "Fayl oxundu. Bəzi notalar torun iki xətti arasında başlayırdı, ona görə bir az yerini dəyişdi və qeyri-bərabər səslənə bilər. Əlavə ediləcək hissələri seç.",
   "added": "Hissələr Başla dəstələri kimi əlavə olundu. Bir dəfə geri almaq hamısını geri qaytarır.",
   "unknownType": "Musiqi idxalı bu növ faylı oxuya bilmir.",
   "notReadable": "Bu faylı oxumaq olmadı.",

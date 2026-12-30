@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "matrice hauteur-tambour",
-    "help": "Clique pour ouvrir la Matrice hauteur-tambour. Les blocs hauteur à l'intérieur sont ses lignes et les blocs tambour ses colonnes."
+    "help": "Clique pour ouvrir la Matrice hauteur-tambour. Les blocs hauteur à l'intérieur sont ses lignes et les blocs tambour ses colonnes.",
+    "searchWords": "associer, grille, percussion, batterie"
   },
   "play": "Jouer",
   "stop": "Arrêter",
@@ -45,6 +46,7 @@
     "dog": "chien",
     "duck": "canard"
   },
+  "toolDescription": "Choisis un tambour pour chaque hauteur",
   "more": "Plus d'actions",
   "emptyStatus": "Appuie sur une case pour donner un tambour à une hauteur",
   "pairStatus": "{pitch} joue {drum}",

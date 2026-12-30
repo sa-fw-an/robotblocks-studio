@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Groove",
+  "description": "Fai swingare tutto il brano, o fallo sembrare suonato da persone.",
+  "toolLine": "Sciogli il ritmo del brano senza cambiare un blocco",
+  "play": "Suona",
+  "stop": "Ferma",
+  "reset": "Riporta a 0",
+  "swing": {
+    "label": "Swing",
+    "help": "Le note in levare arrivano più tardi: lunga, corta, lunga, corta. 100 è uno swing jazz pieno."
+  },
+  "humanTouch": {
+    "label": "Tocco umano",
+    "help": "Ogni nota arriva con un pizzico di ritardo, e un po' più forte o più piano, come quando suona una persona."
+  },
+  "status": {
+    "none": "Non ci sono ancora blocchi da suonare. Aggiungi delle note per sentire un groove.",
+    "straight": "Il brano suona esattamente come è scritto. Muovi un cursore mentre suona per sentire il cambiamento.",
+    "on": "Il groove è solo nel suono. I tuoi blocchi e il tuo spartito restano come sono."
+  }
+}

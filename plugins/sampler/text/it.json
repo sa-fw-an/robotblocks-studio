@@ -6,7 +6,8 @@
   },
   "sampler": {
     "label": "campionatore",
-    "help": "Clicca per aprire lo strumento Campionatore, che prepara lo strumento campione che ha dentro."
+    "help": "Clicca per aprire lo strumento Campionatore, che prepara lo strumento campione che ha dentro.",
+    "searchWords": "registrare, suono, microfono"
   },
   "sample-instrument": {
     "label": "campione",
@@ -17,7 +18,8 @@
       "octave": "ottava",
       "cents": "cent"
     },
-    "help": "Crea uno strumento con questo nome da un file audio registrato a questa altezza, per imposta strumento."
+    "help": "Crea uno strumento con questo nome da un file audio registrato a questa altezza, per imposta strumento.",
+    "searchWords": "suono, registrazione, strumento"
   },
   "tool": {
     "title": "Campionatore",

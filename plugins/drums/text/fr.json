@@ -65,21 +65,24 @@
     "slots": {
       "drum": "tambour"
     },
-    "help": "Joue un tambour. Dans une note, il dure aussi longtemps que la note ; tout seul, il joue comme une note de 1/4."
+    "help": "Joue un tambour. Dans une note, il dure aussi longtemps que la note ; tout seul, il joue comme une note de 1/4.",
+    "searchWords": "jouer, son, batterie, percussion, rythme"
   },
   "set-drum": {
     "label": "définir le tambour",
     "slots": {
       "drum": "tambour"
     },
-    "help": "Chaque hauteur à l'intérieur joue ce tambour à la place, avec le même rythme."
+    "help": "Chaque hauteur à l'intérieur joue ce tambour à la place, avec le même rythme.",
+    "searchWords": "percussion, batterie, rythme, instrument"
   },
   "play-effect": {
     "label": "effet sonore",
     "slots": {
       "effect": "effet"
     },
-    "help": "Joue un effet sonore. Dans une note, il dure aussi longtemps que la note ; tout seul, il joue comme une note de 1/4."
+    "help": "Joue un effet sonore. Dans une note, il dure aussi longtemps que la note ; tout seul, il joue comme une note de 1/4.",
+    "searchWords": "jouer, bruitage, animal, chat"
   },
   "play-noise": {
     "label": "bruit",
@@ -91,7 +94,8 @@
       "white-noise": "bruit blanc",
       "pink-noise": "bruit rose",
       "brown-noise": "bruit brun"
-    }
+    },
+    "searchWords": "jouer, son, parasites, souffle"
   },
   "set-drum-volume": {
     "label": "définir le volume du tambour",
@@ -99,7 +103,8 @@
       "drum": "tambour",
       "volume": "volume"
     },
-    "help": "À partir d'ici, ce tambour joue à ce volume : 0 est muet, 100 est le plus fort. Les autres tambours gardent le volume de la note."
+    "help": "À partir d'ici, ce tambour joue à ce volume : 0 est muet, 100 est le plus fort. Les autres tambours gardent le volume de la note.",
+    "searchWords": "fort, doux, percussion, batterie"
   },
   "fixed-drum": {
     "label": "tambour",

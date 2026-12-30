@@ -7,10 +7,12 @@
   },
   "loudness": {
     "label": "intensidade",
-    "help": "Quão alto o microfone ouve a sala agora, de 0 a 100. O navegador pede o microfone uma vez quando você aperta Executar."
+    "help": "Quão alto o microfone ouve a sala agora, de 0 a 100. O navegador pede o microfone uma vez quando você aperta Executar.",
+    "searchWords": "microfone, volume, barulho"
   },
   "pitch-heard": {
     "label": "altura ouvida",
-    "help": "A altura que o microfone ouve agora, em hertz (Hz). 0 quando não ouve nada."
+    "help": "A altura que o microfone ouve agora, em hertz (Hz). 0 quando não ouve nada.",
+    "searchWords": "microfone, cantar, afinador"
   }
 }

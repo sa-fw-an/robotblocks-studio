@@ -65,21 +65,24 @@
     "slots": {
       "drum": "bateria"
     },
-    "help": "Toca um tambor. Dentro de uma nota, dura o mesmo que a nota; sozinho, toca como uma nota de 1/4."
+    "help": "Toca um tambor. Dentro de uma nota, dura o mesmo que a nota; sozinho, toca como uma nota de 1/4.",
+    "searchWords": "tocar, som, tambor, batida, percussão"
   },
   "set-drum": {
     "label": "definir bateria",
     "slots": {
       "drum": "bateria"
     },
-    "help": "Toda altura dentro dele toca este tambor no lugar, com o mesmo ritmo."
+    "help": "Toda altura dentro dele toca este tambor no lugar, com o mesmo ritmo.",
+    "searchWords": "percussão, tambor, batida, instrumento"
   },
   "play-effect": {
     "label": "efeito de som",
     "slots": {
       "effect": "efeito"
     },
-    "help": "Toca um efeito de som. Dentro de uma nota, dura o mesmo que a nota; sozinho, toca como uma nota de 1/4."
+    "help": "Toca um efeito de som. Dentro de uma nota, dura o mesmo que a nota; sozinho, toca como uma nota de 1/4.",
+    "searchWords": "tocar, barulho, animal, gato"
   },
   "play-noise": {
     "label": "ruído",
@@ -91,7 +94,8 @@
       "white-noise": "ruído branco",
       "pink-noise": "ruído rosa",
       "brown-noise": "ruído marrom"
-    }
+    },
+    "searchWords": "tocar, som, estática, chiado"
   },
   "set-drum-volume": {
     "label": "definir volume da bateria",
@@ -99,7 +103,8 @@
       "drum": "bateria",
       "volume": "volume"
     },
-    "help": "Daqui em diante, este tambor toca neste volume: 0 é sem som, 100 é o mais alto. Os outros tambores ficam com o volume da nota."
+    "help": "Daqui em diante, este tambor toca neste volume: 0 é sem som, 100 é o mais alto. Os outros tambores ficam com o volume da nota.",
+    "searchWords": "alto, baixo, percussão, tambor"
   },
   "fixed-drum": {
     "label": "bateria",

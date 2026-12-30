@@ -66,11 +66,11 @@
     "noteValueNotPositive": "Nota uzunluğu 0'dan büyük olmalı.",
     "swingTooLong": "Swing miktarı, uygulandığı nota değerinden küçük olmalı; yoksa her çiftin ikinci notasına hiç süre kalmaz.",
     "notPitch": "'{value}' bir perde değil. sol 4 ya da G4 gibi bir ad ve bir oktav dene.",
-    "notInstrument": "'{value}' bir enstrüman değil.",
-    "noAction": "'{name}' adında bir eylem yok.",
+    "notInstrument": "'{value}' bir enstrüman değil. Listeden birini seç.",
+    "noAction": "'{name}' adında bir eylem yok. Adı kontrol et ya da bu adla bir eylem bloğu yap.",
     "needsTwoPitches": "Birinciden ikinciye ölçmek için içine iki perde koy.",
     "notTemperament": "'{value}' bu bloğun kullanabileceği bir mizaç değil. Özel bir mizaç için, özel mizaç ayarına 1/1 9/8 5/4 gibi oranlar yazman gerekir.",
-    "notChoice": "'{value}' bu bloğun seçeneklerinden biri değil.",
+    "notChoice": "'{value}' bu bloğun seçeneklerinden biri değil. Listesinden birini seç.",
     "noChord": "'{name}' adında bir akor yok. Önce akoru tanımla ile yap."
   },
   "settings": {
@@ -161,6 +161,14 @@
       "label": "Enstrüman",
       "help": "Bir blok başkasını seçene kadar notaları çalan enstrüman."
     },
+    "swing": {
+      "label": "Swing",
+      "help": "Vuruş arasındaki sekizliklerin ne kadar geç çaldığı, 0'dan 100'e kadar. 100 bir caz swing'idir: uzun, kısa, uzun, kısa."
+    },
+    "human-touch": {
+      "label": "İnsan dokunuşu",
+      "help": "Her notanın tam zamanından ve ses seviyesinden ne kadar saptığı, 0'dan 100'e kadar, bir insan çalıyormuş gibi."
+    },
     "pitch-names": {
       "label": "Perde adları",
       "help": "Perdeleri solfej (do, re, mi), harf (C, D, E) ya da Doğu Hint adlarıyla (sa, re, ga) göster.",
@@ -220,22 +228,26 @@
     "slots": {
       "value": "değer"
     },
-    "help": "İçindeki perdeleri bu nota değeri boyunca birlikte çalar: 1/4 bir dörtlük notadır."
+    "help": "İçindeki perdeleri bu nota değeri boyunca birlikte çalar: 1/4 bir dörtlük notadır.",
+    "searchWords": "çal, ses, ton, melodi"
   },
   "rest": {
     "label": "sus",
-    "help": "Bir notanın içine koy, o notanın süresi boyunca sessiz kalsın."
+    "help": "Bir notanın içine koy, o notanın süresi boyunca sessiz kalsın.",
+    "searchWords": "sessizlik, es, sessiz"
   },
   "dot": {
     "label": "nokta",
     "slots": {
       "dots": "noktalar"
     },
-    "help": "İçindeki notaları yarısı kadar daha uzatır: noktalı 1/4, 3/8 sürer."
+    "help": "İçindeki notaları uzatır: bir nokta 1/4'ü 3/8, iki nokta 7/16 yapar.",
+    "searchWords": "noktalı, daha uzun"
   },
   "tie": {
     "label": "bağ",
-    "help": "İçindeki aynı perdedeki notaları tek bir uzun notada birleştirir."
+    "help": "İçindeki aynı perdedeki notaları tek bir uzun notada birleştirir.",
+    "searchWords": "birleştir, tut, daha uzun"
   },
   "note-value": {
     "label": "nota değeri",
@@ -247,7 +259,8 @@
       "bpm": "dakikadaki vuruş",
       "beat-value": "vuruş değeri"
     },
-    "help": "Bu kaplumbağanın ne kadar hızlı çalacağını, bir sonraki notasından başlayarak ayarlar."
+    "help": "Bu kaplumbağanın ne kadar hızlı çalacağını, bir sonraki notasından başlayarak ayarlar.",
+    "searchWords": "hız, bpm, hızlı, yavaş, daha hızlı, daha yavaş"
   },
   "master-tempo": {
     "label": "ana tempo",
@@ -255,7 +268,8 @@
       "bpm": "dakikadaki vuruş",
       "beat-value": "vuruş değeri"
     },
-    "help": "Kendi temposunu ayarlamadıkça her kaplumbağanın ne kadar hızlı çalacağını ayarlar."
+    "help": "Kendi temposunu ayarlamadıkça her kaplumbağanın ne kadar hızlı çalacağını ayarlar.",
+    "searchWords": "hız, bpm, hızlı, yavaş, daha hızlı, daha yavaş"
   },
   "set-meter": {
     "label": "ölçü ayarla",
@@ -263,21 +277,24 @@
       "beats": "vuruşlar",
       "value": "vuruş değeri"
     },
-    "help": "Bir ölçüde kaç vuruş olduğunu ve hangi notanın bir vuruş sayıldığını ayarlar, örneğin 3 vuruş 1/4."
+    "help": "Bir ölçüde kaç vuruş olduğunu ve hangi notanın bir vuruş sayıldığını ayarlar, örneğin 3 vuruş 1/4.",
+    "searchWords": "zaman işareti, vuruş, usul"
   },
   "on-every-beat": {
     "label": "her vuruşta yap",
     "slots": {
       "action": "eylem"
     },
-    "help": "Bu kaplumbağa çalarken her vuruşun başında eylemi çalıştırır."
+    "help": "Bu kaplumbağa çalarken her vuruşun başında eylemi çalıştırır.",
+    "searchWords": "nabız, metronom, olay"
   },
   "on-every-note": {
     "label": "her notada yap",
     "slots": {
       "action": "eylem"
     },
-    "help": "Bu kaplumbağanın çaldığı her notanın başında eylemi çalıştırır."
+    "help": "Bu kaplumbağanın çaldığı her notanın başında eylemi çalıştırır.",
+    "searchWords": "olay, her biri"
   },
   "beat-count": {
     "label": "vuruş sayısı",
@@ -321,28 +338,32 @@
     "slots": {
       "pitch": "perde"
     },
-    "help": "İçinde olduğu notaya sol 4 gibi bir perde ekler."
+    "help": "İçinde olduğu notaya sol 4 gibi bir perde ekler.",
+    "searchWords": "ses, ton, çal, solfej"
   },
   "pitch-number": {
     "label": "perde numarası",
     "slots": {
       "number": "sayı"
     },
-    "help": "Numarasıyla bir perde ekler: 0, C4'tür; 7, G4'tür ve her adım bir yarım tondur."
+    "help": "Numarasıyla bir perde ekler: 0, C4'tür; 7, G4'tür ve her adım bir yarım tondur.",
+    "searchWords": "ses, ton, çal"
   },
   "hertz": {
     "label": "hertz",
     "slots": {
       "hz": "hertz"
     },
-    "help": "İçinde olduğu notaya 440 gibi hertz ile verilen bir perde ekler."
+    "help": "İçinde olduğu notaya 440 gibi hertz ile verilen bir perde ekler.",
+    "searchWords": "ses, frekans, ton, çal"
   },
   "step-pitch": {
     "label": "skaler adım",
     "slots": {
       "steps": "adımlar"
     },
-    "help": "Son perdeden dizinin bu kadar adım ötesindeki perdeyi ekler: sol'den sonra 1 adım la'dır."
+    "help": "Son perdeden dizinin bu kadar adım ötesindeki perdeyi ekler: sol'den sonra 1 adım la'dır.",
+    "searchWords": "sonraki, yukarı, aşağı, melodi"
   },
   "relative-pitch": {
     "label": "göreli perde",
@@ -366,11 +387,13 @@
   },
   "sharp": {
     "label": "diyez ♯",
-    "help": "İçindeki perdeleri yarım ton tizleştirir."
+    "help": "İçindeki perdeleri yarım ton tizleştirir.",
+    "searchWords": "yükselt, yukarı, yarım ton"
   },
   "flat": {
     "label": "bemol ♭",
-    "help": "İçindeki perdeleri yarım ton pesleştirir."
+    "help": "İçindeki perdeleri yarım ton pesleştirir.",
+    "searchWords": "alçalt, aşağı, yarım ton"
   },
   "current-pitch": {
     "label": "mevcut perde",
@@ -416,7 +439,8 @@
       "sol": "sol",
       "la": "la",
       "ti": "si"
-    }
+    },
+    "searchWords": "sürpriz, zar, nota"
   },
   "set-key": {
     "label": "tonu ayarla",
@@ -489,7 +513,8 @@
       "minyo": "minyo",
       "fibonacci": "fibonacci",
       "custom": "özel"
-    }
+    },
+    "searchWords": "dizi, gam, mod, majör, minör"
   },
   "movable-do": {
     "label": "hareketli do",
@@ -503,14 +528,16 @@
     "slots": {
       "steps": "adımlar"
     },
-    "help": "İçindeki her perde, dizide bu kadar adım ötede de çalar: 4 adım yukarı bir beşlidir."
+    "help": "İçindeki her perde, dizide bu kadar adım ötede de çalar: 4 adım yukarı bir beşlidir.",
+    "searchWords": "armoni, birlikte, üçlü"
   },
   "set-instrument": {
     "label": "enstrümanı ayarla",
     "slots": {
       "instrument": "enstrüman"
     },
-    "help": "İçindeki notalar bu enstrümanla çalar."
+    "help": "İçindeki notalar bu enstrümanla çalar.",
+    "searchWords": "ses, piyano, gitar, çalgı"
   },
   "vibrato": {
     "label": "vibrato",
@@ -518,54 +545,62 @@
       "intensity": "yoğunluk",
       "rate": "hız"
     },
-    "help": "İçindeki notaların perdesini aşağı yukarı titretir."
+    "help": "İçindeki notaların perdesini aşağı yukarı titretir.",
+    "searchWords": "titreşim, efekt"
   },
   "staccato": {
     "label": "staccato",
     "slots": {
       "length": "uzunluk"
     },
-    "help": "İçindeki notaları kısa ve ayrık yapar."
+    "help": "İçindeki notaları kısa ve ayrık yapar.",
+    "searchWords": "kısa, kesik"
   },
   "slur": {
     "label": "legato",
     "slots": {
       "length": "uzunluk"
     },
-    "help": "İçindeki notaların birbirine yumuşakça bağlanmasını sağlar."
+    "help": "İçindeki notaların birbirine yumuşakça bağlanmasını sağlar.",
+    "searchWords": "bağlı, yumuşak, birleştir"
   },
   "set-volume": {
     "label": "ses seviyesini ayarla",
     "slots": {
       "volume": "ses seviyesi"
     },
-    "help": "İçindeki notalar bu ses seviyesinde çalar, 0 (sessiz) ile 100 (en yüksek) arasında."
+    "help": "İçindeki notalar bu ses seviyesinde çalar, 0 (sessiz) ile 100 (en yüksek) arasında.",
+    "searchWords": "yüksek, sessiz, daha yüksek, daha kısık"
   },
   "crescendo": {
     "label": "kreşendo",
     "slots": {
       "change": "değişim"
     },
-    "help": "İçindeki her nota bir öncekinden bu kadar daha yüksek sesli çalar. Sonra ses seviyesi eski haline döner."
+    "help": "İçindeki her nota bir öncekinden bu kadar daha yüksek sesli çalar. Sonra ses seviyesi eski haline döner.",
+    "searchWords": "daha yüksek, büyü, giderek yükselt"
   },
   "set-master-volume": {
     "label": "ana ses seviyesini ayarla",
     "slots": {
       "volume": "ses seviyesi"
     },
-    "help": "Her sesin seviyesini 0 (sessiz) ile 100 (en yüksek) arasında ayarlar."
+    "help": "Her sesin seviyesini 0 (sessiz) ile 100 (en yüksek) arasında ayarlar.",
+    "searchWords": "yüksek, sessiz, daha yüksek, daha kısık"
   },
   "change-master-volume": {
     "label": "ana ses seviyesini değiştir",
     "slots": { "by": "kadar" },
-    "help": "Bu sayıyı ana ses seviyesine ekler; seviye 0 ile 100 arasında kalır. Çıkarmak için eksi bir sayı kullan."
+    "help": "Bu sayıyı ana ses seviyesine ekler; seviye 0 ile 100 arasında kalır. Çıkarmak için eksi bir sayı kullan.",
+    "searchWords": "daha yüksek, daha kısık, ekle, artır"
   },
   "multiply-note-value": {
     "label": "nota değerini çarp",
     "slots": {
       "factor": "çarpan"
     },
-    "help": "İçindeki her nota değerini bununla çarpar: 1/2, 1/4 notaları 1/8 notalara çevirir."
+    "help": "İçindeki her nota değerini bununla çarpar: 1/2, 1/4 notaları 1/8 notalara çevirir.",
+    "searchWords": "daha hızlı, daha yavaş, daha uzun, daha kısa"
   },
   "swing": {
     "label": "swing",
@@ -573,14 +608,16 @@
       "amount": "swing miktarı",
       "value": "nota değeri"
     },
-    "help": "Bu değerdeki her nota çiftinde ilki uzar, ikincisi kısalır; böylece zıplayan bir ritim olur."
+    "help": "Bu değerdeki her nota çiftinde ilki uzar, ikincisi kısalır; böylece zıplayan bir ritim olur.",
+    "searchWords": "caz, groove, shuffle"
   },
   "tuplet": {
     "label": "tuplet",
     "slots": {
       "value": "değer"
     },
-    "help": "İçindeki notaları toplar ve hepsini kendi payını koruyarak bu tek değere sığdırır: bir 1/4 içindeki üç 1/8 nota üçleme yapar."
+    "help": "İçindeki nota bloklarını, her birinin payını koruyarak bu tek değere sığdırır: bir 1/4 içindeki üç 1/8 nota üçleme yapar, 2'nin süresinde 3. Nota bloklarını bütün olarak sarar, hiçbir zaman birinin içine girmez.",
+    "searchWords": "üçleme, üç"
   },
   "rhythm": {
     "label": "ritim",
@@ -588,25 +625,29 @@
       "count": "nota sayısı",
       "value": "nota değeri"
     },
-    "help": "Bir değerden bu kadar nota çalar, örneğin 3 tane 1/4 nota."
+    "help": "Bir değerden bu kadar nota çalar, örneğin 3 tane 1/4 nota.",
+    "searchWords": "desen, vuruş"
   },
   "skip-notes": {
     "label": "notaları atla",
     "slots": {
       "every": "kaç tane"
     },
-    "help": "İçinde çalan her notadan sonra bu kadar nota sessiz kalır ama süresini korur: 2, bir nota çalar ve sonra iki nota atlar."
+    "help": "İçinde çalan her notadan sonra bu kadar nota sessiz kalır ama süresini korur: 2, bir nota çalar ve sonra iki nota atlar.",
+    "searchWords": "çıkar, geç"
   },
   "backward": {
     "label": "geriye doğru",
-    "help": "İçindeki blokları aşağıdan yukarıya çalıştırır, böylece ezgi tersten çalar."
+    "help": "İçindeki blokları aşağıdan yukarıya çalıştırır, böylece ezgi tersten çalar.",
+    "searchWords": "tersten, geri"
   },
   "duplicate": {
     "label": "tekrarla",
     "slots": {
       "times": "kez"
     },
-    "help": "İçindeki her notayı art arda bu kadar kez çalar."
+    "help": "İçindeki her notayı art arda bu kadar kez çalar: 2 ile do sol, do do sol sol çalar. Akış paletindeki tekrarla bloğu do sol do sol çalar.",
+    "searchWords": "çoğalt, kopyala, yine"
   },
   "note-seconds": {
     "label": "saniye cinsinden nota",
@@ -628,14 +669,16 @@
       "steps": "adımlar",
       "value": "nota değeri"
     },
-    "help": "İçindeki her nota hızlıca yakındaki bir perdeye gidip geri gelir, örneğin sol la sol."
+    "help": "İçindeki her nota hızlıca yakındaki bir perdeye gidip geri gelir, örneğin sol la sol.",
+    "searchWords": "süsleme, tril, süsle"
   },
   "glide": {
     "label": "kaydır",
     "slots": {
       "length": "uzunluk"
     },
-    "help": "İçindeki her nota, bir önceki notadan kendi perdesine yumuşakça kayar."
+    "help": "İçindeki her nota, bir önceki notadan kendi perdesine yumuşakça kayar.",
+    "searchWords": "portamento, glissando, kayma"
   },
   "staccato-factor": {
     "label": "staccato çarpanı",
@@ -650,7 +693,8 @@
     "slots": {
       "instrument": "enstrüman"
     },
-    "help": "Buradan sonra notalar bu enstrümanla çalar."
+    "help": "Buradan sonra notalar bu enstrümanla çalar.",
+    "searchWords": "ses, piyano, gitar, çalgı"
   },
   "harmonic": {
     "label": "armonik",
@@ -665,7 +709,8 @@
       "rate": "hız (hertz)",
       "depth": "derinlik"
     },
-    "help": "İçindeki notaların sesini dalga dalga yükseltip alçaltır."
+    "help": "İçindeki notaların sesini dalga dalga yükseltip alçaltır.",
+    "searchWords": "titreme, efekt"
   },
   "chorus": {
     "label": "koro",
@@ -674,7 +719,8 @@
       "delay": "gecikme (ms)",
       "depth": "derinlik"
     },
-    "help": "İçindeki notaları birlikte çalan birkaç enstrüman gibi duyurur."
+    "help": "İçindeki notaları birlikte çalan birkaç enstrüman gibi duyurur.",
+    "searchWords": "efekt, daha dolgun"
   },
   "phaser": {
     "label": "phaser",
@@ -683,14 +729,16 @@
       "octaves": "oktav",
       "base": "temel frekans"
     },
-    "help": "İçindeki notalara süpüren bir ses ekler."
+    "help": "İçindeki notalara süpüren bir ses ekler.",
+    "searchWords": "efekt, süpürme"
   },
   "distortion": {
     "label": "bozulma",
     "slots": {
       "amount": "miktar"
     },
-    "help": "İçindeki notaları sert ve cızırtılı duyurur."
+    "help": "İçindeki notaları sert ve cızırtılı duyurur.",
+    "searchWords": "efekt, fuzz, rock"
   },
   "scale-degree": {
     "label": "dizi derecesi",
@@ -698,7 +746,8 @@
       "degree": "derece",
       "octave": "oktav"
     },
-    "help": "Anahtarın dizisinde bu derecedeki perdeyi ekler: 1. derece tonik olduğundan, C majörde 5 sol'dür."
+    "help": "Anahtarın dizisinde bu derecedeki perdeyi ekler: 1. derece tonik olduğundan, C majörde 5 sol'dür.",
+    "searchWords": "ses, ton, çal"
   },
   "nth-modal-pitch": {
     "label": "n'inci modal perde",
@@ -727,14 +776,16 @@
     "slots": {
       "semitones": "yarım tonlar"
     },
-    "help": "İçindeki her perdeyi bu kadar yarım ton yukarı, sayı 0'dan küçükse aşağı taşır. 0.5 çeyrek tondur."
+    "help": "İçindeki her perdeyi bu kadar yarım ton yukarı, sayı 0'dan küçükse aşağı taşır. 0.5 çeyrek tondur.",
+    "searchWords": "kaydır, taşı, daha tiz, daha pes"
   },
   "scalar-transpose": {
     "label": "skaler transpoze",
     "slots": {
       "steps": "adımlar"
     },
-    "help": "İçindeki her perdeyi tonun dizisinde bu kadar adım taşır: 1, sol'ü la yapar."
+    "help": "İçindeki her perdeyi tonun dizisinde bu kadar adım taşır: 1, sol'ü la yapar.",
+    "searchWords": "kaydır, taşı, daha tiz, daha pes"
   },
   "ratio-transpose": {
     "label": "oranla transpoze et",
@@ -748,7 +799,8 @@
     "slots": {
       "octaves": "oktav"
     },
-    "help": "Bu bloktan sonraki her perde bu kadar oktav yukarıda, 0'dan küçükse aşağıda çalar. 0 onları geri getirir."
+    "help": "Bu bloktan sonraki her perde bu kadar oktav yukarıda, 0'dan küçükse aşağıda çalar. 0 onları geri getirir.",
+    "searchWords": "ses bölgesi, daha tiz, daha pes, aralık"
   },
   "invert": {
     "label": "ters çevir",
@@ -756,11 +808,13 @@
       "pitch": "perde",
       "style": "biçim"
     },
+    "help": "İçindeki her perdeyi bu perdenin çevresinde aynalar. Çift tam bu perdeyi, tek bir üst yarım tona giden yolun ortasını merkez alır, skaler ise dizi adımlarıyla aynalar.",
     "options": {
       "even": "çift",
       "odd": "tek",
       "scalar": "skaler"
-    }
+    },
+    "searchWords": "ayna, çevir, baş aşağı"
   },
   "set-pitch-number-offset": {
     "label": "perde numarası kaymasını ayarla",
@@ -795,7 +849,7 @@
     "slots": {
       "staff": "porte"
     },
-    "help": "Çizimin arkasında bir müzik portesi gösterir: anahtarı, geçerli tonun donanımı ve her çizgi ile aralığın nota adı ve yüksekliği ile. C4, y 0'dadır ve her adım yukarı 12.5'tir.",
+    "help": "Çizimin arkasında bir müzik portesi gösterir: anahtarı, geçerli tonun donanımı ve her çizgi ile aralığın nota adı ve yüksekliği ile. C4, y 0'dadır ve her adım yukarı 12.5'tir. Yalnızca çizgiler gösterilir: notalarını porte üzerinde görmek için Canlı nota aracını aç.",
     "options": {
       "treble": "sol anahtarı",
       "grand": "büyük porte",
@@ -829,14 +883,16 @@
     "slots": {
       "name": "ad"
     },
-    "help": "İçindeki perdelerden, adıyla bir mod yapar. Bu adı tonu ayarla bloğunda kullan."
+    "help": "İçindeki perdelerden, adıyla bir mod yapar. Bu adı tonu ayarla bloğunda kullan.",
+    "searchWords": "dizi, gam, özel"
   },
   "semitone-interval": {
     "label": "yarım ton aralığı",
     "slots": {
       "semitones": "yarım tonlar"
     },
-    "help": "İçindeki her perde, bu kadar yarım ton ötede de çalar: 7 bir beşlidir."
+    "help": "İçindeki her perde, bu kadar yarım ton ötede de çalar: 7 bir beşlidir.",
+    "searchWords": "armoni, birlikte"
   },
   "ratio-interval": {
     "label": "oran aralığı",
@@ -874,7 +930,8 @@
       "diminished-seventh": "eksik 7'li",
       "half-diminished-seventh": "yarı eksik 7'li",
       "custom": "özel"
-    }
+    },
+    "searchWords": "armoni, üç ses, birlikte, majör"
   },
   "arpeggio": {
     "label": "arpej",
@@ -905,7 +962,8 @@
       "diminished-seventh": "eksik 7'li",
       "half-diminished-seventh": "yarı eksik 7'li",
       "custom": "özel"
-    }
+    },
+    "searchWords": "kırık akor, armoni"
   },
   "define-chord": {
     "label": "akoru tanımla",
@@ -949,7 +1007,8 @@
       "custom": "özel",
       "meantone-third": "ortalama ton (1/3 koma, 19 adım)",
       "meantone-quarter": "ortalama ton (1/4 koma, 21 adım)"
-    }
+    },
+    "searchWords": "akort, entonasyon"
   },
   "key": {
     "label": "geçerli ton",
@@ -1004,7 +1063,8 @@
     "slots": {
       "length": "uzunluk"
     },
-    "help": "İlk ölçüden önce gelen notalar, örneğin şarkı 1. vuruşta başlamadan önceki bir 1/4 nota. Vuruşlar ve ölçüler onun bitişinden sayılır."
+    "help": "İlk ölçüden önce gelen notalar, örneğin şarkı 1. vuruşta başlamadan önceki bir 1/4 nota. Vuruşlar ve ölçüler onun bitişinden sayılır.",
+    "searchWords": "eksik ölçü, anakruz"
   },
   "bar-count": {
     "label": "ölçü sayısı",
@@ -1054,7 +1114,8 @@
     "slots": {
       "change": "değişim (%)"
     },
-    "help": "İçindeki notaları bu yüzde kadar daha yüksek, sayı 0'dan küçükse daha yumuşak yapar."
+    "help": "İçindeki notaları bu yüzde kadar daha yüksek, sayı 0'dan küçükse daha yumuşak yapar.",
+    "searchWords": "daha yüksek, vurgula, güçlü"
   },
   "set-instrument-volume": {
     "label": "enstrüman sesini ayarla",
@@ -1062,7 +1123,8 @@
       "instrument": "enstrüman",
       "volume": "ses seviyesi"
     },
-    "help": "Buradan sonra bu kaplumbağanın bu enstrümandaki notaları, 0 (sessiz) ile 100 (en yüksek) arasında bu ses seviyesinde çalar."
+    "help": "Buradan sonra bu kaplumbağanın bu enstrümandaki notaları, 0 (sessiz) ile 100 (en yüksek) arasında bu ses seviyesinde çalar.",
+    "searchWords": "yüksek, sessiz, daha yüksek, daha kısık"
   },
   "instrument-volume-for": {
     "label": "enstrüman sesi şunlar için",
@@ -1077,11 +1139,12 @@
     "slots": {
       "pan": "kaydırma"
     },
-    "help": "Buradan sonra bu kaplumbağanın notaları soldan (-100), ortadan (0) ya da sağdan (100) duyulur."
+    "help": "Buradan sonra bu kaplumbağanın notaları soldan (-100), ortadan (0) ya da sağdan (100) duyulur.",
+    "searchWords": "sol, sağ, stereo, hoparlör"
   },
   "volume": {
     "label": "ana ses seviyesi",
-    "help": "Her sesin ana ses seviyesi, 0 ile 100 arasında, en son ana ses seviyesini ayarla bloğunun bıraktığı gibi."
+    "help": "Şu anki ana ses seviyesi, 0'dan 100'e kadar."
   },
   "instrument-volume": {
     "label": "enstrüman ses seviyesi",
@@ -1095,7 +1158,8 @@
     "slots": {
       "change": "değişim"
     },
-    "help": "İçindeki her nota bir öncekinden bu kadar daha yumuşak çalar. Sonra ses seviyesi eski haline döner."
+    "help": "İçindeki her nota bir öncekinden bu kadar daha yumuşak çalar. Sonra ses seviyesi eski haline döner.",
+    "searchWords": "daha kısık, giderek azalt, diminuendo"
   },
   "semitone-neighbour": {
     "label": "yarım ton komşu",
@@ -1111,7 +1175,8 @@
       "count": "notalar",
       "value": "değer"
     },
-    "help": "Tek bir değerin süresinde sol 4 üzerinde bu kadar nota çalar: bir 1/2 içinde 3 nota üçleme yapar."
+    "help": "Tek bir değerin süresinde sol 4 üzerinde bu kadar nota çalar: bir 1/2 içinde 3 nota üçleme yapar. Kendi notalarını kullanmak için bir tuplet bloğu al.",
+    "searchWords": "üçleme, üç"
   },
   "scalar-delta-pitch": {
     "label": "perdede skaler değişim",
@@ -1122,7 +1187,7 @@
     "slots": {
       "interval": "aralık"
     },
-    "help": "Adı verilen bir aralıktaki yarım ton sayısı, örneğin tam beşli için 7. Onu yarım ton aralığı ya da transpoze bloğuna tak.",
+    "help": "Adı verilen bir aralıktaki yarım ton sayısı, örneğin tam beşli için 7. Onu yarım ton aralığı ya da yarım ton transpoze bloğuna tak.",
     "options": {
       "perfect-1": "tam 1'li",
       "diminished-2": "eksik 2'li",
@@ -1181,5 +1246,12 @@
   "menu": {
     "muted": "Sessize al",
     "soloed": "Tek çal"
+  },
+  "mix": {
+    "stackVolume": "küme ses seviyesi",
+    "songVolume": "şarkı ses seviyesi"
+  },
+  "groove": {
+    "change": "groove"
   }
 }

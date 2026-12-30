@@ -1,6 +1,7 @@
 {
   "title": "Verilənlər",
   "description": "Hər dəstə üçün dəyərlər yığını və adlı dəyərlər lüğətləri.",
+  "privacy": "Blok veb-səhifədən yığın oxuya və ya ora göndərə bilər. O, yalnız bu tətbiqin öz saytına və serverinə çatır.",
   "palettes": {
     "heap": "Yığın",
     "dictionary": "Lüğət"
@@ -17,25 +18,30 @@
   "push": {
     "label": "yığına əlavə et",
     "slots": { "value": "dəyər" },
-    "help": "Dəyəri yığının üstünə qoyur."
+    "help": "Dəyəri yığının üstünə qoyur.",
+    "searchWords": "siyahı, artır, push, stek"
   },
   "pop": {
     "label": "yığından çıxar",
-    "help": "Yığının üstündəki dəyəri götürür və geri verir. Boş yığın 0 verir."
+    "help": "Yığının üstündəki dəyəri götürür və geri verir. Boş yığın 0 verir.",
+    "searchWords": "siyahı, götür, pop, stek"
   },
   "index": {
     "label": "yığın elementi",
     "slots": { "index": "indeks" },
-    "help": "Yığında bu yerdəki dəyəri 1-dən sayaraq geri verir. -1 sonuncu dəyərdir."
+    "help": "Yığında bu yerdəki dəyəri 1-dən sayaraq geri verir. -1 sonuncu dəyərdir.",
+    "searchWords": "siyahı, oxu, massiv, indeks"
   },
   "set-entry": {
     "label": "yığın elementini təyin et",
     "slots": { "index": "indeks", "value": "dəyər" },
-    "help": "Dəyəri yığında bu yerə 1-dən sayaraq qoyur."
+    "help": "Dəyəri yığında bu yerə 1-dən sayaraq qoyur.",
+    "searchWords": "siyahı, dəyiş, massiv, indeks"
   },
   "length": {
     "label": "yığının uzunluğu",
-    "help": "Yığında neçə dəyər olduğunu geri verir."
+    "help": "Yığında neçə dəyər olduğunu geri verir.",
+    "searchWords": "siyahı, ölçü, say"
   },
   "is-empty": {
     "label": "yığın boşdur?",
@@ -43,7 +49,8 @@
   },
   "empty": {
     "label": "yığını boşalt",
-    "help": "Yığından bütün dəyərləri çıxarır."
+    "help": "Yığından bütün dəyərləri çıxarır.",
+    "searchWords": "siyahı, təmizlə, sil"
   },
   "reverse": {
     "label": "yığını tərsinə çevir",
@@ -51,7 +58,8 @@
   },
   "heap": {
     "label": "yığın",
-    "help": "Bütün yığını mətn kimi geri verir, məsələn, [1, 2, 3]."
+    "help": "Bütün yığını mətn kimi geri verir, məsələn, [1, 2, 3].",
+    "searchWords": "siyahı, massiv, yaddaş, heap"
   },
   "show-heap": {
     "label": "yığını göstər",
@@ -85,17 +93,20 @@
   "set": {
     "label": "dəyəri təyin et",
     "slots": { "name": "ad", "key": "açar", "value": "dəyər" },
-    "help": "Dəyəri bu adlı lüğətdə bu açarın altında saxlayır."
+    "help": "Dəyəri bu adlı lüğətdə bu açarın altında saxlayır.",
+    "searchWords": "lüğət, saxla, açar"
   },
   "get": {
     "label": "dəyəri al",
     "slots": { "name": "ad", "key": "açar" },
-    "help": "Bu adlı lüğətdə bu açarın altındakı dəyəri, yoxdursa 0 geri verir."
+    "help": "Bu adlı lüğətdə bu açarın altındakı dəyəri, yoxdursa 0 geri verir.",
+    "searchWords": "lüğət, oxu, açar"
   },
   "dictionary": {
     "label": "lüğət",
     "slots": { "name": "ad" },
-    "help": "Bütün lüğəti mətn kimi geri verir, məsələn, {\"key\": 0}."
+    "help": "Bütün lüğəti mətn kimi geri verir, məsələn, {\"key\": 0}.",
+    "searchWords": "siyahı, saxla, açar, xəritə"
   },
   "show-dictionary": {
     "label": "lüğəti göstər",

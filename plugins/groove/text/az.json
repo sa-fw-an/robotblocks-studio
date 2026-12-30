@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Qruv",
+  "description": "Bütün mahnıya svinq ver və ya onu insan çalırmış kimi səsləndir.",
+  "toolLine": "Heç bir bloku dəyişmədən mahnının ritmini yumşalt",
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "reset": "0-a qaytar",
+  "swing": {
+    "label": "Svinq",
+    "help": "Zərblər arasındakı notalar gec gəlir: uzun, qısa, uzun, qısa. 100 tam caz svinqidir."
+  },
+  "humanTouch": {
+    "label": "Canlı ifa",
+    "help": "İnsan çalanda olduğu kimi, hər nota azca gec gəlir və azca guru və ya sakit səslənir."
+  },
+  "status": {
+    "none": "Hələ səsləndiriləcək blok yoxdur. Qruvu eşitmək üçün bir neçə nota əlavə et.",
+    "straight": "Mahnı yazıldığı kimi çalınır. Dəyişikliyi eşitmək üçün çalınarkən sürgünü tərpət.",
+    "on": "Qruv yalnız səsdədir. Blokların və not yazın olduğu kimi qalır."
+  }
+}

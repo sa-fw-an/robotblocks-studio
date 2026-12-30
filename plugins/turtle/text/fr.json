@@ -25,35 +25,40 @@
     "slots": {
       "steps": "pas"
     },
-    "help": "Fait avancer la tortue. Si son crayon est abaissé, elle trace une ligne."
+    "help": "Fait avancer la tortue. Si son crayon est abaissé, elle trace une ligne.",
+    "searchWords": "bouger, aller, marcher, ligne"
   },
   "back": {
     "label": "reculer",
     "slots": {
       "steps": "pas"
     },
-    "help": "Fait reculer la tortue, sans se retourner. Si son crayon est abaissé, elle trace une ligne."
+    "help": "Fait reculer la tortue, sans se retourner. Si son crayon est abaissé, elle trace une ligne.",
+    "searchWords": "bouger, aller, en arrière"
   },
   "left": {
     "label": "gauche",
     "slots": {
       "degrees": "degrés"
     },
-    "help": "Tourne la tortue vers la gauche de ce nombre de degrés."
+    "help": "Tourne la tortue vers la gauche de ce nombre de degrés.",
+    "searchWords": "tourner, pivoter, angle"
   },
   "right": {
     "label": "droite",
     "slots": {
       "degrees": "degrés"
     },
-    "help": "Tourne la tortue vers la droite de ce nombre de degrés."
+    "help": "Tourne la tortue vers la droite de ce nombre de degrés.",
+    "searchWords": "tourner, pivoter, angle"
   },
   "set-heading": {
     "label": "définir le cap",
     "slots": {
       "degrees": "degrés"
     },
-    "help": "Tourne la tortue dans cette direction : 0 est vers le haut, 90 vers la droite, 180 vers le bas et 270 vers la gauche."
+    "help": "Tourne la tortue dans cette direction : 0 est vers le haut, 90 vers la droite, 180 vers le bas et 270 vers la gauche.",
+    "searchWords": "direction, angle, tourner, pointer"
   },
   "set-xy": {
     "label": "définir xy",
@@ -61,7 +66,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Déplace la tortue à cet endroit de la scène. Le milieu est x 0, y 0."
+    "help": "Déplace la tortue à cet endroit de la scène. Le milieu est x 0, y 0.",
+    "searchWords": "bouger, aller à, position, placer"
   },
   "arc": {
     "label": "arc",
@@ -69,7 +75,8 @@
       "angle": "angle",
       "radius": "rayon"
     },
-    "help": "Déplace la tortue le long d'une partie de cercle. Un angle positif tourne à droite, un angle négatif tourne à gauche."
+    "help": "Déplace la tortue le long d'une partie de cercle. Un angle positif tourne à droite, un angle négatif tourne à gauche.",
+    "searchWords": "cercle, courbe, rond"
   },
   "bezier": {
     "label": "Bézier",
@@ -77,7 +84,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Trace une courbe douce jusqu'à cet endroit, attirée vers les points de contrôle 1 et 2."
+    "help": "Trace une courbe douce jusqu'à cet endroit, attirée vers les points de contrôle 1 et 2.",
+    "searchWords": "courbe, lisse"
   },
   "control-point-1": {
     "label": "point de contrôle 1",
@@ -97,7 +105,8 @@
   },
   "clear": {
     "label": "effacer",
-    "help": "Efface le dessin de cette tortue et la renvoie à son point de départ avec un crayon neuf. Les dessins des autres tortues restent."
+    "help": "Efface le dessin de cette tortue et la renvoie à son point de départ avec un crayon neuf. Les dessins des autres tortues restent.",
+    "searchWords": "nettoyer, vider, réinitialiser"
   },
   "wrap": {
     "label": "traverser les bords",
@@ -108,7 +117,8 @@
       "on": "activé",
       "off": "désactivé"
     },
-    "help": "Quand traverser les bords est activé, une tortue qui sort par un bord de la scène revient par l'autre côté, pour les blocs à l'intérieur."
+    "help": "Quand traverser les bords est activé, une tortue qui sort par un bord de la scène revient par l'autre côté, pour les blocs à l'intérieur.",
+    "searchWords": "bord, écran, autour"
   },
   "x": {
     "label": "x",
@@ -120,72 +130,84 @@
   },
   "heading": {
     "label": "cap",
-    "help": "Donne la direction de la tortue, en degrés : 0 est vers le haut et 90 vers la droite."
+    "help": "Donne la direction de la tortue, en degrés : 0 est vers le haut et 90 vers la droite.",
+    "searchWords": "angle, direction"
   },
   "pen-up": {
     "label": "crayon levé",
-    "help": "Lève le crayon, pour que la tortue bouge sans dessiner."
+    "help": "Lève le crayon, pour que la tortue bouge sans dessiner.",
+    "searchWords": "arrêter de dessiner, lever"
   },
   "pen-down": {
     "label": "crayon abaissé",
-    "help": "Abaisse le crayon, pour que la tortue dessine en bougeant."
+    "help": "Abaisse le crayon, pour que la tortue dessine en bougeant.",
+    "searchWords": "dessiner, tracer, baisser"
   },
   "set-pen-size": {
     "label": "définir l'épaisseur du crayon",
     "slots": {
       "size": "taille"
     },
-    "help": "Change l'épaisseur du trait du crayon."
+    "help": "Change l'épaisseur du trait du crayon.",
+    "searchWords": "taille, trait, largeur, épais"
   },
   "set-color": {
     "label": "définir la couleur",
     "slots": {
       "color": "couleur"
     },
-    "help": "Change la couleur du crayon."
+    "help": "Change la couleur du crayon.",
+    "searchWords": "peindre, crayon, dessiner"
   },
   "set-hue": {
     "label": "définir la teinte",
     "slots": {
       "hue": "teinte"
     },
-    "help": "Change la couleur du crayon en faisant le tour de la roue des couleurs, de 0 à 100 : 0 est rouge, 20 jaune, 40 vert, 70 bleu et 90 violet."
+    "help": "Change la couleur du crayon en faisant le tour de la roue des couleurs, de 0 à 100 : 0 est rouge, 20 jaune, 40 vert, 70 bleu et 90 violet.",
+    "searchWords": "couleur, arc-en-ciel"
   },
   "set-shade": {
     "label": "définir la clarté",
     "slots": {
       "shade": "clarté"
     },
-    "help": "Change la couleur du crayon du foncé au clair : 0 est noir, 50 est la couleur elle-même, 100 est blanc."
+    "help": "Change la couleur du crayon du foncé au clair : 0 est noir, 50 est la couleur elle-même, 100 est blanc.",
+    "searchWords": "clair, foncé, luminosité"
   },
   "set-grey": {
     "label": "définir le gris",
     "slots": {
       "grey": "gris"
     },
-    "help": "Change la vivacité de la couleur du crayon : 0 est gris, 100 est la couleur pleine."
+    "help": "Change la vivacité de la couleur du crayon : 0 est gris, 100 est la couleur pleine.",
+    "searchWords": "couleur, saturation"
   },
   "set-translucency": {
     "label": "définir la transparence",
     "slots": {
       "translucency": "transparence"
     },
-    "help": "Change la transparence du crayon : 0 est opaque, 100 est invisible."
+    "help": "Change la transparence du crayon : 0 est opaque, 100 est invisible.",
+    "searchWords": "transparent, opacité"
   },
   "fill": {
     "label": "remplir",
-    "help": "Remplit la forme que la tortue dessine avec les blocs à l'intérieur, avec la couleur du crayon."
+    "help": "Remplit la forme que la tortue dessine avec les blocs à l'intérieur, avec la couleur du crayon.",
+    "searchWords": "peindre, forme, plein"
   },
   "hollow-line": {
     "label": "ligne creuse",
-    "help": "Trace des lignes creuses au milieu, pour les blocs à l'intérieur."
+    "help": "Trace des lignes creuses au milieu, pour les blocs à l'intérieur.",
+    "searchWords": "contour, vide"
   },
   "set-font": {
     "label": "définir la police",
     "slots": {
       "font": "police"
     },
-    "help": "Change la police qu'utilise 'écrire'."
+    "help": "Change la police qu'utilise 'écrire'.",
+    "searchWords": "texte, lettres, caractères"
   },
   "write": {
     "label": "écrire",
@@ -193,7 +215,8 @@
       "text": "texte",
       "size": "taille"
     },
-    "help": "Écrit du texte sur la scène là où se trouve la tortue, dans la direction où elle regarde."
+    "help": "Écrit du texte sur la scène là où se trouve la tortue, dans la direction où elle regarde.",
+    "searchWords": "texte, mots, étiquette"
   },
   "color": {
     "label": "couleur",
@@ -272,6 +295,7 @@
       "grey": "gris",
       "pen-size": "épaisseur du crayon"
     },
-    "help": "Ajoute ce nombre à une des valeurs de la tortue par sa clé, comme l'épaisseur du crayon. Utilise un nombre négatif pour enlever."
+    "help": "Ajoute ce nombre à une des valeurs de la tortue par sa clé, comme l'épaisseur du crayon. Utilise un nombre négatif pour enlever.",
+    "searchWords": "ajouter, augmenter, grandir, plus épais"
   }
 }

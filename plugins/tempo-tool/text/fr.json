@@ -6,7 +6,8 @@
   },
   "tempo": {
     "label": "tempo",
-    "help": "Clique pour ouvrir l'outil Tempo. Il montre un métronome pour chaque bloc définir le tempo ou tempo principal à l'intérieur."
+    "help": "Clique pour ouvrir l'outil Tempo. Il montre un métronome pour chaque bloc définir le tempo ou tempo principal à l'intérieur.",
+    "searchWords": "vitesse, bpm, métronome"
   },
   "play": "Jouer",
   "stop": "Arrêter",
@@ -17,7 +18,7 @@
   "faster": "Plus rapide",
   "tap": "Taper",
   "tapAgain": "Tape encore",
-  "toolLine": "Choisis et ressens le battement",
+  "toolLine": "Choisis le tempo et écoute le battement",
   "slider": "Tempo",
   "status": {
     "ready": "Appuie sur Jouer pour entendre le battement, ou tape-le.",

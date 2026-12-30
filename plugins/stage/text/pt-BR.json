@@ -60,7 +60,8 @@
     "slots": {
       "color": "cor"
     },
-    "help": "Pinta o palco atrás do desenho com uma cor."
+    "help": "Pinta o palco atrás do desenho com uma cor.",
+    "searchWords": "cor, papel, cenário"
   },
   "show-grid": {
     "label": "mostrar grade",
@@ -73,7 +74,8 @@
       "cartesian": "cartesiana",
       "polar": "polar",
       "cartesian-polar": "cartesiana e polar"
-    }
+    },
+    "searchWords": "gráfico, eixos, linhas"
   },
   "scroll": {
     "label": "rolar",
@@ -81,7 +83,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Move a visão pelo palco em x e y, para você ver outra parte do desenho."
+    "help": "Move a visão pelo palco em x e y, para você ver outra parte do desenho.",
+    "searchWords": "mover, vista"
   },
   "left": {
     "label": "esquerda",
@@ -101,11 +104,13 @@
   },
   "width": {
     "label": "largura",
-    "help": "A largura do palco, da borda esquerda até a borda direita."
+    "help": "A largura do palco, da borda esquerda até a borda direita.",
+    "searchWords": "tamanho, tela, largo"
   },
   "height": {
     "label": "altura",
-    "help": "A altura do palco, da borda de baixo até a borda de cima."
+    "help": "A altura do palco, da borda de baixo até a borda de cima.",
+    "searchWords": "tamanho, tela, alto"
   },
   "fixed-color": {
     "label": "cor",

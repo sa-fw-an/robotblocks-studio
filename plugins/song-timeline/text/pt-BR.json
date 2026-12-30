@@ -1,3 +1,107 @@
 {
-  "turtleNumber": "tartaruga {number}"
+  "title": "Linha do tempo da música",
+  "description": "Veja a sua música da esquerda para a direita, e mova, repita, copie e dê nome às partes dela.",
+  "toolLine": "A sua música da esquerda para a direita, parte por parte",
+  "play": "Executar",
+  "stop": "Parar",
+  "undo": "Desfazer",
+  "song": "A música, da esquerda para a direita",
+  "reading": "Lendo a sua música…",
+  "turtleNumber": "tartaruga {number}",
+  "emptyRow": "Nada aqui ainda",
+  "otherBlocks": "Outros blocos",
+  "newPartName": "parte {number}",
+  "once": "uma vez",
+  "times": "{count} vezes",
+  "oneBar": "compasso {first}",
+  "bars": "compassos {first} a {last}",
+  "playsOn": "continua tocando sem fim aqui",
+  "stopsHere": "parou com um erro",
+  "songChanged": "A música mudou antes de você soltar, então nada foi movido.",
+  "chosen": "O retângulo escolhido",
+  "add": {
+    "which": "Parte para adicionar",
+    "newPart": "Nova parte",
+    "add": "Adicionar"
+  },
+  "repeat": {
+    "label": "Quantas vezes toca",
+    "less": "Tocar uma vez a menos",
+    "more": "Tocar uma vez a mais"
+  },
+  "actions": {
+    "playFrom": "Executar daqui",
+    "loop": "Repetir",
+    "copy": "Copiar",
+    "rename": "Renomear",
+    "makePart": "Transformar em parte",
+    "show": "Mostrar os blocos dela",
+    "remove": "Remover"
+  },
+  "rename": {
+    "title": "Renomear “{name}”",
+    "name": "Novo nome",
+    "confirm": "Renomear",
+    "cancel": "Cancelar",
+    "empty": "Digite um nome primeiro.",
+    "taken": "Outra parte tem este nome. Tente outro."
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Ampliar",
+    "out": "Reduzir"
+  },
+  "noStart": {
+    "words": "Ainda não há música aqui. Uma música começa com um bloco iniciar e uma primeira parte.",
+    "button": "Começar uma música"
+  },
+  "noParts": {
+    "words": "Nada nesta música dura algum tempo ainda. Adicione uma primeira parte e depois coloque as suas notas nela.",
+    "button": "Adicionar a primeira parte"
+  },
+  "pile": {
+    "words": "Esta música é uma única pilha comprida de blocos. Transforme-a em uma parte, e você poderá repetir, copiar e pôr outras ao lado."
+  },
+  "status": {
+    "choose": "Escolha um retângulo para mudá-lo.",
+    "move": "Arraste o retângulo para movê-lo. No teclado, segure Shift e aperte a seta para a esquerda ou para a direita.",
+    "failed": "Um bloco parou com um erro, então alguns retângulos podem não ter o comprimento certo.",
+    "drag": "Arraste o retângulo para movê-lo."
+  },
+  "done": {
+    "movedBefore": "“{name}” agora toca antes de “{next}”.",
+    "movedToEnd": "“{name}” agora toca no fim.",
+    "movedBeforePastSetting": "“{name}” agora toca antes de “{next}”. A parte passou por um bloco que muda o som, então pode soar diferente.",
+    "movedToEndPastSetting": "“{name}” agora toca no fim. A parte passou por um bloco que muda o som, então pode soar diferente.",
+    "isFirst": "“{name}” já é a primeira.",
+    "isLast": "“{name}” já é a última.",
+    "staysLast": "Nada pode tocar depois de “{name}”, então fica no fim.",
+    "repeated": "“{name}” agora toca {count} vezes.",
+    "playsOnce": "“{name}” agora toca uma vez.",
+    "copied": "“{name}” foi copiada, logo depois dela mesma.",
+    "removed": "“{name}” saiu da música. O bloco ação dela ainda está no projeto.",
+    "removedBlocks": "Os blocos saíram da música.",
+    "madePart": "Estes blocos agora são “{name}”.",
+    "added": "“{name}” está na música.",
+    "renamed": "“{name}” agora se chama “{newName}”."
+  },
+  "cannot": {
+    "playing": "Aperte Parar primeiro. Os blocos que estão tocando agora não podem ir para uma parte.",
+    "returns": "Estes blocos têm um bloco retornar, que faria outra coisa em uma parte.",
+    "stops": "Estes blocos têm um bloco parar, que terminaria a parte e não a música.",
+    "input": "Estes blocos usam uma entrada, que não teria valor em uma parte.",
+    "pickup": "Estes blocos definem a anacruse, que precisa ficar com o bloco iniciar.",
+    "changesBlocks": "Este projeto tem blocos que mudam outros blocos, então mover alguns poderia mudar o que ele faz.",
+    "unknownBlock": "Um bloco aqui é de um plugin que está desligado. Ligue-o primeiro.",
+    "playFrom": "Não dá para tocar a partir daqui: o programa nunca chega aqui, ou isto não leva tempo."
+  },
+  "steps": {
+    "move": "Mover uma parte",
+    "repeat": "Repetir uma parte",
+    "copy": "Copiar uma parte",
+    "remove": "Remover uma parte",
+    "add": "Adicionar uma parte",
+    "makePart": "Criar uma parte",
+    "rename": "Renomear uma parte"
+  }
 }

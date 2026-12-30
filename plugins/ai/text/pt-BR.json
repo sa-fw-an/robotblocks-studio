@@ -1,6 +1,7 @@
 {
   "title": "Perguntar",
   "description": "Pergunte a uma IA sobre o seu projeto: uma dica quando o programa dá errado, uma melodia feita a partir de algumas palavras, ou uma conversa sobre o que você fez. Precisa do servidor compartilhado com a parte de IA configurada.",
+  "privacy": "Quando você envia uma mensagem, as suas palavras e a conversa anterior vão para o servidor. O Ajudante, o Construtor e a Reflexão enviam também os blocos e o título deste projeto. Sons e imagens não são enviados, só os nomes deles.\nO servidor repassa tudo às empresas de IA que o responsável por ele escolheu, ou a uma IA nos computadores dele. Se uma estiver ocupada, outra pode ser consultada. O que elas guardam depende das regras delas.\nO servidor não guarda nada da conversa, e este navegador a esquece quando você fecha Perguntar. Só o resumo de uma Reflexão fica, no seu projeto.",
   "tools": {
     "ask": "Perguntar",
     "askButton": "Perguntar à IA",
@@ -42,15 +43,18 @@
   },
   "debugger": {
     "label": "depurador de IA",
-    "help": "Clique para abrir Perguntar como Ajudante: converse sobre o seu programa, receba uma dica quando der errado, ou peça para ele fazer ou mudar um projeto inteiro."
+    "help": "Clique para abrir Perguntar como Ajudante: converse sobre o seu programa, receba uma dica quando der errado, ou peça para ele fazer ou mudar um projeto inteiro.",
+    "searchWords": "ajuda, consertar, erro"
   },
   "tune-maker": {
     "label": "criador de melodias com IA",
-    "help": "Clique para abrir Perguntar como Criador de melodias: converse sobre a melodia que você quer, mude com poucas palavras e adicione como blocos."
+    "help": "Clique para abrir Perguntar como Criador de melodias: converse sobre a melodia que você quer, mude com poucas palavras e adicione como blocos.",
+    "searchWords": "melodia, música, compor"
   },
   "reflection": {
     "label": "reflexão com IA",
-    "help": "Clique para abrir Perguntar para uma Reflexão: depois de fazer um projeto, converse com um mentor sobre ele e receba um resumo do que você aprendeu."
+    "help": "Clique para abrir Perguntar para uma Reflexão: depois de fazer um projeto, converse com um mentor sobre ele e receba um resumo do que você aprendeu.",
+    "searchWords": "mentor, conversa, pensar"
   },
   "debug": {
     "question": "Faça uma pergunta, ou diga o que fazer ou mudar",
@@ -147,10 +151,10 @@
     "badKey": "A IA não está configurada direito: a chave do servidor está errada. Pergunte para a pessoa que cuida do servidor.",
     "modelNotFound": "A IA não está configurada direito: o servidor indica um modelo que não existe. Pergunte para a pessoa que cuida do servidor.",
     "providerBusy": "A IA está ocupada agora. Espere um minuto e pergunte de novo.",
-    "refused": "A IA não aceitou a pergunta. Tente perguntar com outras palavras.",
+    "refused": "A IA não respondeu a essa pergunta. Tente perguntar com outras palavras.",
     "providerDown": "A IA não está respondendo agora. Tente de novo mais tarde.",
     "badAnswer": "Não foi possível ler a resposta da IA. Tente de novo.",
-    "tooLong": "A IA ficou sem espaço antes de terminar a resposta. Peça para a pessoa que cuida do servidor escolher um modelo que não pensa antes, ou configurar AI_REASONING_EFFORT.",
+    "tooLong": "A IA ficou sem espaço antes de terminar a resposta. Tente uma pergunta mais curta. Se isso continuar acontecendo, avise a pessoa que cuida do servidor.",
     "noCredit": "A conta da IA ficou sem crédito, então tentar de novo não vai adiantar. Peça para a pessoa que cuida do servidor verificar a conta da IA.",
     "tooManyToday": "Você perguntou bastante hoje. Volte amanhã para perguntar mais.",
     "allUsedToday": "Perguntar já respondeu tudo o que pode para todo mundo hoje. Tente de novo amanhã.",

@@ -6,7 +6,8 @@
   },
   "mode-wheel": {
     "label": "roue des modes",
-    "help": "Clique pour ouvrir la roue des modes. Mets un bloc définir la tonalité à l'intérieur pour partir de son mode."
+    "help": "Clique pour ouvrir la roue des modes. Mets un bloc définir la tonalité à l'intérieur pour partir de son mode.",
+    "searchWords": "gamme, tonalité, cercle"
   },
   "wheel": "Pas du mode",
   "play": "Jouer",

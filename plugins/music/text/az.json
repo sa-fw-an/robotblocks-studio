@@ -62,15 +62,15 @@
     "perfect-5": "xalis 5"
   },
   "errors": {
-    "notNoteValue": "Nota dəyəri ədəd olmalıdır, məsələn 1/4, amma '{value}' gəldi.",
+    "notNoteValue": "'{value}' nota dəyəri deyil. 1/4 kimi ədəd istifadə et.",
     "noteValueNotPositive": "Notanın uzunluğu 0-dan çox olmalıdır.",
     "swingTooLong": "Svinqin miqdarı aid olduğu nota dəyərindən az olmalıdır, yoxsa hər cütün ikinci notasına heç uzunluq qalmır.",
     "notPitch": "'{value}' səsin yüksəkliyi deyil. Ad və oktava yaz, məsələn sol 4 və ya G4.",
-    "notInstrument": "'{value}' musiqi aləti deyil.",
-    "noAction": "'{name}' adlı əməliyyat yoxdur.",
+    "notInstrument": "'{value}' musiqi aləti deyil. Siyahıdan birini seç.",
+    "noAction": "'{name}' adlı əməliyyat yoxdur. Adı yoxla və ya bu adla əməliyyat bloku yarat.",
     "needsTwoPitches": "Birincidən ikinciyə qədər ölçmək üçün içəriyə iki səs yüksəkliyi qoy.",
     "notTemperament": "'{value}' bu blokun istifadə edə biləcəyi temperasiya deyil. Fərdi temperasiya üçün fərdi temperasiya ayarında 1/1 9/8 5/4 kimi nisbətlər lazımdır.",
-    "notChoice": "'{value}' bu blokun seçimlərindən biri deyil.",
+    "notChoice": "'{value}' bu blokun seçimlərindən biri deyil. Siyahısından birini seç.",
     "noChord": "'{name}' adlı akkord yoxdur. Əvvəlcə onu akkord müəyyən et ilə yarat."
   },
   "settings": {
@@ -161,6 +161,14 @@
       "label": "Musiqi aləti",
       "help": "Başqa blok başqasını seçənə qədər notaların çalındığı musiqi aləti."
     },
+    "swing": {
+      "label": "Svinq",
+      "help": "Zərblər arasındakı səkkizdəbir notaların nə qədər gec çalındığı, 0-dan 100-ə qədər. 100 caz svinqidir: uzun, qısa, uzun, qısa."
+    },
+    "human-touch": {
+      "label": "Canlı ifa",
+      "help": "İnsan çalanda olduğu kimi, hər notanın dəqiq vaxtından və guruluğundan nə qədər kənara çıxdığı, 0-dan 100-ə qədər."
+    },
     "pitch-names": {
       "label": "Səs adları",
       "help": "Səsləri solfecio (do, re, mi), hərflər (C, D, E) və ya Şərqi Hindistan adları (sa, re, ga) ilə göstər.",
@@ -220,22 +228,26 @@
     "slots": {
       "value": "dəyər"
     },
-    "help": "İçindəki səsləri bu nota dəyəri boyunca birlikdə çalır: 1/4 dörddəbir notadır."
+    "help": "İçindəki səsləri bu nota dəyəri boyunca birlikdə çalır: 1/4 dörddəbir notadır.",
+    "searchWords": "çal, səs, ton, melodiya"
   },
   "rest": {
     "label": "pauza",
-    "help": "Həmin notanın uzunluğu qədər səssiz qalmaq üçün onu notanın içinə qoy."
+    "help": "Həmin notanın uzunluğu qədər səssiz qalmaq üçün onu notanın içinə qoy.",
+    "searchWords": "sükut, fasilə, sakit"
   },
   "dot": {
     "label": "nöqtə",
     "slots": {
       "dots": "nöqtələr"
     },
-    "help": "İçindəki notaları yarısı qədər də uzadır: nöqtəli 1/4 3/8 qədər davam edir."
+    "help": "İçindəki notaları uzadır: bir nöqtə 1/4-i 3/8, iki nöqtə isə 7/16 edir.",
+    "searchWords": "nöqtəli, daha uzun"
   },
   "tie": {
     "label": "liqa",
-    "help": "İçindəki eyni yüksəklikli notaları bir uzun notaya birləşdirir."
+    "help": "İçindəki eyni yüksəklikli notaları bir uzun notaya birləşdirir.",
+    "searchWords": "birləşdir, saxla, daha uzun"
   },
   "note-value": {
     "label": "nota dəyəri",
@@ -247,7 +259,8 @@
       "bpm": "dəqiqədə zərb sayı",
       "beat-value": "zərb dəyəri"
     },
-    "help": "Bu tısbağanın növbəti notasından başlayaraq nə qədər sürətlə çaldığını təyin edir."
+    "help": "Bu tısbağanın növbəti notasından başlayaraq nə qədər sürətlə çaldığını təyin edir.",
+    "searchWords": "sürət, bpm, sürətli, yavaş, daha sürətli, daha yavaş"
   },
   "master-tempo": {
     "label": "ümumi temp",
@@ -255,7 +268,8 @@
       "bpm": "dəqiqədə zərb sayı",
       "beat-value": "zərb dəyəri"
     },
-    "help": "Öz tempini təyin etməyibsə, hər tısbağanın nə qədər sürətlə çaldığını təyin edir."
+    "help": "Öz tempini təyin etməyibsə, hər tısbağanın nə qədər sürətlə çaldığını təyin edir.",
+    "searchWords": "sürət, bpm, sürətli, yavaş, daha sürətli, daha yavaş"
   },
   "set-meter": {
     "label": "metri təyin et",
@@ -263,21 +277,24 @@
       "beats": "zərblər",
       "value": "zərb dəyəri"
     },
-    "help": "Bir xanədə neçə zərb olduğunu və hansı notanın bir zərb aldığını təyin edir, məsələn 1/4-lük 3 zərb."
+    "help": "Bir xanədə neçə zərb olduğunu və hansı notanın bir zərb aldığını təyin edir, məsələn 1/4-lük 3 zərb.",
+    "searchWords": "ölçü, zərb, xanə"
   },
   "on-every-beat": {
     "label": "hər zərbdə icra et",
     "slots": {
       "action": "əməliyyat"
     },
-    "help": "Bu tısbağa çalarkən hər zərbin əvvəlində əməliyyatı icra edir."
+    "help": "Bu tısbağa çalarkən hər zərbin əvvəlində əməliyyatı icra edir.",
+    "searchWords": "nəbz, metronom, hadisə"
   },
   "on-every-note": {
     "label": "hər notada icra et",
     "slots": {
       "action": "əməliyyat"
     },
-    "help": "Bu tısbağanın çaldığı hər notanın əvvəlində əməliyyatı icra edir."
+    "help": "Bu tısbağanın çaldığı hər notanın əvvəlində əməliyyatı icra edir.",
+    "searchWords": "hadisə, hər biri"
   },
   "beat-count": {
     "label": "zərb sayı",
@@ -321,28 +338,32 @@
     "slots": {
       "pitch": "səsin yüksəkliyi"
     },
-    "help": "İçində olduğu notaya səsin yüksəkliyini əlavə edir, məsələn sol 4."
+    "help": "İçində olduğu notaya səsin yüksəkliyini əlavə edir, məsələn sol 4.",
+    "searchWords": "səs, ton, çal, solfecio"
   },
   "pitch-number": {
     "label": "səsin yüksəkliyi nömrəsi",
     "slots": {
       "number": "ədəd"
     },
-    "help": "Səsin yüksəkliyini nömrəsi ilə əlavə edir: 0 C4-dür, 7 G4-dür və hər pillə bir yarımtondur."
+    "help": "Səsin yüksəkliyini nömrəsi ilə əlavə edir: 0 C4-dür, 7 G4-dür və hər pillə bir yarımtondur.",
+    "searchWords": "səs, ton, çal"
   },
   "hertz": {
     "label": "hers",
     "slots": {
       "hz": "hers"
     },
-    "help": "İçində olduğu notaya hers ilə verilən səsin yüksəkliyini əlavə edir, məsələn 440."
+    "help": "İçində olduğu notaya hers ilə verilən səsin yüksəkliyini əlavə edir, məsələn 440.",
+    "searchWords": "səs, tezlik, ton, çal"
   },
   "step-pitch": {
     "label": "qamma addımı",
     "slots": {
       "steps": "pillələr"
     },
-    "help": "Son səsdən qammada bu qədər pillə uzaqdakı səsi əlavə edir: sol-dan sonra 1 la deməkdir."
+    "help": "Son səsdən qammada bu qədər pillə uzaqdakı səsi əlavə edir: sol-dan sonra 1 la deməkdir.",
+    "searchWords": "növbəti, yuxarı, aşağı, melodiya"
   },
   "relative-pitch": {
     "label": "nisbi səs yüksəkliyi",
@@ -366,11 +387,13 @@
   },
   "sharp": {
     "label": "diyez ♯",
-    "help": "İçindəki səsləri bir yarımton yuxarı qaldırır."
+    "help": "İçindəki səsləri bir yarımton yuxarı qaldırır.",
+    "searchWords": "qaldır, yuxarı, yarımton"
   },
   "flat": {
     "label": "bemol ♭",
-    "help": "İçindəki səsləri bir yarımton aşağı salır."
+    "help": "İçindəki səsləri bir yarımton aşağı salır.",
+    "searchWords": "endir, aşağı, yarımton"
   },
   "current-pitch": {
     "label": "cari səsin yüksəkliyi",
@@ -416,7 +439,8 @@
       "sol": "sol",
       "la": "la",
       "ti": "ti"
-    }
+    },
+    "searchWords": "sürpriz, zər, nota"
   },
   "set-key": {
     "label": "tonallığı təyin et",
@@ -489,7 +513,8 @@
       "minyo": "minyo",
       "fibonacci": "fibonacci",
       "custom": "fərdi"
-    }
+    },
+    "searchWords": "qamma, lad, major, minor"
   },
   "movable-do": {
     "label": "hərəkətli do",
@@ -503,14 +528,16 @@
     "slots": {
       "steps": "pillələr"
     },
-    "help": "İçindəki hər səs həm də bu qədər qamma pilləsi uzaqda çalınır: 4 pillə yuxarı kvintadır."
+    "help": "İçindəki hər səs həm də bu qədər qamma pilləsi uzaqda çalınır: 4 pillə yuxarı kvintadır.",
+    "searchWords": "harmoniya, birlikdə, tersiya"
   },
   "set-instrument": {
     "label": "musiqi alətini təyin et",
     "slots": {
       "instrument": "musiqi aləti"
     },
-    "help": "İçindəki notalar bu musiqi aləti ilə çalınır."
+    "help": "İçindəki notalar bu musiqi aləti ilə çalınır.",
+    "searchWords": "səs, piano, gitara, alət"
   },
   "vibrato": {
     "label": "vibrato",
@@ -518,54 +545,62 @@
       "intensity": "intensivlik",
       "rate": "tezlik"
     },
-    "help": "İçindəki notaların səsini yuxarı-aşağı titrədir."
+    "help": "İçindəki notaların səsini yuxarı-aşağı titrədir.",
+    "searchWords": "titrəmə, effekt"
   },
   "staccato": {
     "label": "staccato",
     "slots": {
       "length": "uzunluq"
     },
-    "help": "İçindəki notaları qısa və ayrı-ayrı edir."
+    "help": "İçindəki notaları qısa və ayrı-ayrı edir.",
+    "searchWords": "qısa, ayrı"
   },
   "slur": {
     "label": "leqato",
     "slots": {
       "length": "uzunluq"
     },
-    "help": "İçindəki notaları bir-birinə rəvan keçirir."
+    "help": "İçindəki notaları bir-birinə rəvan keçirir.",
+    "searchWords": "liqa, hamar, birləşdir"
   },
   "set-volume": {
     "label": "səsin guruluğunu təyin et",
     "slots": {
       "volume": "səsin guruluğu"
     },
-    "help": "İçindəki notalar bu guruluqla çalınır, 0-dan (səssiz) 100-ə (ən gur) qədər."
+    "help": "İçindəki notalar bu guruluqla çalınır, 0-dan (səssiz) 100-ə (ən gur) qədər.",
+    "searchWords": "guru, sakit, daha guru, daha sakit"
   },
   "crescendo": {
     "label": "kreşendo",
     "slots": {
       "change": "dəyişmə"
     },
-    "help": "İçindəki hər nota əvvəlkindən bu qədər gur çalınır. Sonra səsin guruluğu əvvəlki halına qayıdır."
+    "help": "İçindəki hər nota əvvəlkindən bu qədər gur çalınır. Sonra səsin guruluğu əvvəlki halına qayıdır.",
+    "searchWords": "daha guru, güclənən, tədricən artır"
   },
   "set-master-volume": {
     "label": "ümumi guruluğu təyin et",
     "slots": {
       "volume": "səsin guruluğu"
     },
-    "help": "Bütün səslərin guruluğunu təyin edir, 0-dan (səssiz) 100-ə (ən gur) qədər."
+    "help": "Bütün səslərin guruluğunu təyin edir, 0-dan (səssiz) 100-ə (ən gur) qədər.",
+    "searchWords": "guru, sakit, daha guru, daha sakit"
   },
   "change-master-volume": {
     "label": "ümumi guruluğu dəyiş",
     "slots": { "by": "bu qədər" },
-    "help": "Bu ədədi ümumi guruluğa əlavə edir, o isə 0 ilə 100 arasında qalır. Çıxmaq üçün mənfi ədəd istifadə et."
+    "help": "Bu ədədi ümumi guruluğa əlavə edir, o isə 0 ilə 100 arasında qalır. Çıxmaq üçün mənfi ədəd istifadə et.",
+    "searchWords": "daha guru, daha sakit, əlavə et, artır"
   },
   "multiply-note-value": {
     "label": "nota dəyərini vur",
     "slots": {
       "factor": "vuruq"
     },
-    "help": "İçindəki hər nota dəyərini bu ədədə vurur: 1/2 dörddəbir notaları səkkizdəbir notalara çevirir."
+    "help": "İçindəki hər nota dəyərini bu ədədə vurur: 1/2 dörddəbir notaları səkkizdəbir notalara çevirir.",
+    "searchWords": "daha sürətli, daha yavaş, daha uzun, daha qısa"
   },
   "swing": {
     "label": "svinq",
@@ -573,14 +608,16 @@
       "amount": "svinq miqdarı",
       "value": "nota dəyəri"
     },
-    "help": "Bu dəyərdəki hər cüt notada birincisi uzanır, ikincisi qısalır və ritm atılıb-düşən olur."
+    "help": "Bu dəyərdəki hər cüt notada birincisi uzanır, ikincisi qısalır və ritm atılıb-düşən olur.",
+    "searchWords": "caz, qruv, şafl"
   },
   "tuplet": {
     "label": "xüsusi ritmik bölgü",
     "slots": {
       "value": "dəyər"
     },
-    "help": "İçindəki notaları toplayıb hamısını bu bir dəyərə sığdırır, hər biri öz payını saxlayır: 1/4-ün içində üç 1/8 nota triol yaradır."
+    "help": "İçindəki nota bloklarını bu bir dəyərə sığdırır, hər biri öz payını saxlayır: 1/4-ün içində üç 1/8 nota triol yaradır, yəni 2 notanın vaxtında 3 nota. O, bütöv nota bloklarını əhatə edir, heç vaxt nota blokunun içində olmur.",
+    "searchWords": "triol, üç"
   },
   "rhythm": {
     "label": "ritm",
@@ -588,25 +625,29 @@
       "count": "notaların sayı",
       "value": "nota dəyəri"
     },
-    "help": "Bir dəyərdə bu qədər nota çalır, məsələn 1/4-lük 3 nota."
+    "help": "Bir dəyərdə bu qədər nota çalır, məsələn 1/4-lük 3 nota.",
+    "searchWords": "naxış, zərblər"
   },
   "skip-notes": {
     "label": "notaları ötür",
     "slots": {
       "every": "neçə"
     },
-    "help": "İçindəki hər çalınan notadan sonra bu qədər nota səssiz qalır, amma vaxtını saxlayır: 2 bir nota çalır, sonra ikisini ötürür."
+    "help": "İçindəki hər çalınan notadan sonra bu qədər nota səssiz qalır, amma vaxtını saxlayır: 2 bir nota çalır, sonra ikisini ötürür.",
+    "searchWords": "burax, çıxar"
   },
   "backward": {
     "label": "tərsinə",
-    "help": "İçindəki blokları aşağıdan yuxarıya icra edir, beləliklə melodiya tərsinə çalınır."
+    "help": "İçindəki blokları aşağıdan yuxarıya icra edir, beləliklə melodiya tərsinə çalınır.",
+    "searchWords": "əksinə, geriyə, retroqrad"
   },
   "duplicate": {
     "label": "təkrarla",
     "slots": {
       "times": "dəfə"
     },
-    "help": "İçindəki hər notanı ardıcıl bu qədər dəfə çalır."
+    "help": "İçindəki hər notanı ardıcıl bu qədər dəfə çalır: 2 olanda do sol belə səslənir: do do sol sol. Təkrarla bloku isə do sol do sol çalır.",
+    "searchWords": "kopyala, yenə, surət"
   },
   "note-seconds": {
     "label": "saniyələrlə nota",
@@ -628,14 +669,16 @@
       "steps": "pillələr",
       "value": "nota dəyəri"
     },
-    "help": "İçindəki hər nota tez qonşu səsə gedib qayıdır, məsələn sol la sol."
+    "help": "İçindəki hər nota tez qonşu səsə gedib qayıdır, məsələn sol la sol.",
+    "searchWords": "bəzək, trel, bəzə"
   },
   "glide": {
     "label": "sürüşmə",
     "slots": {
       "length": "uzunluq"
     },
-    "help": "İçindəki hər nota əvvəlki notadan öz səsinə rəvan sürüşür."
+    "help": "İçindəki hər nota əvvəlki notadan öz səsinə rəvan sürüşür.",
+    "searchWords": "sürüş, portamento, qlissando"
   },
   "staccato-factor": {
     "label": "staccato əmsalı",
@@ -650,7 +693,8 @@
     "slots": {
       "instrument": "musiqi aləti"
     },
-    "help": "Bundan sonra notalar bu musiqi aləti ilə çalınır."
+    "help": "Bundan sonra notalar bu musiqi aləti ilə çalınır.",
+    "searchWords": "səs, piano, gitara, alət"
   },
   "harmonic": {
     "label": "harmonik",
@@ -665,7 +709,8 @@
       "rate": "tezlik (hers)",
       "depth": "dərinlik"
     },
-    "help": "İçindəki notaları gah gur, gah zəif döyündürür."
+    "help": "İçindəki notaları gah gur, gah zəif döyündürür.",
+    "searchWords": "titrət, effekt"
   },
   "chorus": {
     "label": "xor",
@@ -674,7 +719,8 @@
       "delay": "gecikmə (ms)",
       "depth": "dərinlik"
     },
-    "help": "İçindəki notaları bir neçə alət birlikdə çalırmış kimi səsləndirir."
+    "help": "İçindəki notaları bir neçə alət birlikdə çalırmış kimi səsləndirir.",
+    "searchWords": "effekt, daha qalın"
   },
   "phaser": {
     "label": "feyzer",
@@ -683,14 +729,16 @@
       "octaves": "oktavalar",
       "base": "əsas tezlik"
     },
-    "help": "İçindəki notalara dalğalanan səs əlavə edir."
+    "help": "İçindəki notalara dalğalanan səs əlavə edir.",
+    "searchWords": "effekt, dalğalanma"
   },
   "distortion": {
     "label": "təhrif",
     "slots": {
       "amount": "miqdar"
     },
-    "help": "İçindəki notaları kobud və xışıltılı səsləndirir."
+    "help": "İçindəki notaları kobud və xışıltılı səsləndirir.",
+    "searchWords": "effekt, fuzz, rok"
   },
   "scale-degree": {
     "label": "qamma pilləsi",
@@ -698,7 +746,8 @@
       "degree": "pillə",
       "octave": "oktava"
     },
-    "help": "Tonallığın qammasında bu pillədəki səsi əlavə edir: 1-ci pillə tonikadır, ona görə Do majorda 5 sol-dur."
+    "help": "Tonallığın qammasında bu pillədəki səsi əlavə edir: 1-ci pillə tonikadır, ona görə Do majorda 5 sol-dur.",
+    "searchWords": "səs, ton, çal"
   },
   "nth-modal-pitch": {
     "label": "ladın n-ci səsinin yüksəkliyi",
@@ -727,14 +776,16 @@
     "slots": {
       "semitones": "yarımtonlar"
     },
-    "help": "İçindəki hər səsi bu qədər yarımton yuxarı aparır, ədəd 0-dan azdırsa aşağı. 0.5 dörddəbir tondur."
+    "help": "İçindəki hər səsi bu qədər yarımton yuxarı aparır, ədəd 0-dan azdırsa aşağı. 0.5 dörddəbir tondur.",
+    "searchWords": "sürüşdür, köçür, daha zil, daha bəm"
   },
   "scalar-transpose": {
     "label": "qamma üzrə transpozisiya",
     "slots": {
       "steps": "pillələr"
     },
-    "help": "İçindəki hər səsi tonallığın qamması üzrə bu qədər pillə aparır: 1 sol-u la edir."
+    "help": "İçindəki hər səsi tonallığın qamması üzrə bu qədər pillə aparır: 1 sol-u la edir.",
+    "searchWords": "sürüşdür, köçür, daha zil, daha bəm"
   },
   "ratio-transpose": {
     "label": "nisbətlə transpozisiya",
@@ -748,7 +799,8 @@
     "slots": {
       "octaves": "oktavalar"
     },
-    "help": "Bu blokdan sonrakı hər səs bu qədər oktava yuxarı, 0-dan azdırsa aşağı çalınır. 0 onları geri qaytarır."
+    "help": "Bu blokdan sonrakı hər səs bu qədər oktava yuxarı, 0-dan azdırsa aşağı çalınır. 0 onları geri qaytarır.",
+    "searchWords": "registr, daha zil, daha bəm, diapazon"
   },
   "invert": {
     "label": "əks etdir",
@@ -756,11 +808,13 @@
       "pitch": "səsin yüksəkliyi",
       "style": "üsul"
     },
+    "help": "İçindəki hər səsi bu səsin ətrafında güzgü kimi əks etdirir. Cüt onun özünün ətrafında, tək onunla yarımton yuxarı səsin arasındakı orta nöqtənin ətrafında, qamma üzrə isə qamma pillələri ilə əks etdirir.",
     "options": {
       "even": "cüt",
       "odd": "tək",
       "scalar": "qamma üzrə"
-    }
+    },
+    "searchWords": "güzgü, çevir, başıaşağı"
   },
   "set-pitch-number-offset": {
     "label": "səsin yüksəkliyi nömrəsinin sürüşməsini təyin et",
@@ -795,7 +849,7 @@
     "slots": {
       "staff": "nota sətri"
     },
-    "help": "Rəsmin arxasında açarı, cari tonallığın açar işarələri və hər xətt ilə aralığın nota adı və hündürlüyü olan nota sətrini göstərir. C4 y 0-dadır və hər pillə yuxarı 12.5-dir.",
+    "help": "Rəsmin arxasında açarı, cari tonallığın açar işarələri və hər xətt ilə aralığın nota adı və hündürlüyü olan nota sətrini göstərir. C4 y 0-dadır və hər pillə yuxarı 12.5-dir. Bunlar yalnız xətlərdir: notalarını nota sətrində görmək üçün Canlı partitura alətini aç.",
     "options": {
       "treble": "skripka açarı",
       "grand": "böyük nota sətri",
@@ -829,14 +883,16 @@
     "slots": {
       "name": "ad"
     },
-    "help": "İçindəki səslərdən adla lad yaradır. Bu adı tonallığı təyin et blokunda istifadə et."
+    "help": "İçindəki səslərdən bu adda lad yaradır. Bu adı tonallığı təyin et blokunda istifadə et.",
+    "searchWords": "qamma, fərdi"
   },
   "semitone-interval": {
     "label": "yarımton intervalı",
     "slots": {
       "semitones": "yarımtonlar"
     },
-    "help": "İçindəki hər səs həm də bu qədər yarımton uzaqda çalınır: 7 kvintadır."
+    "help": "İçindəki hər səs həm də bu qədər yarımton uzaqda çalınır: 7 kvintadır.",
+    "searchWords": "harmoniya, birlikdə"
   },
   "ratio-interval": {
     "label": "nisbət intervalı",
@@ -874,7 +930,8 @@
       "diminished-seventh": "əskildilmiş septakkord",
       "half-diminished-seventh": "yarım əskildilmiş septakkord",
       "custom": "fərdi"
-    }
+    },
+    "searchWords": "harmoniya, üçsəsli, birlikdə, major"
   },
   "arpeggio": {
     "label": "arpecio",
@@ -905,14 +962,15 @@
       "diminished-seventh": "əskildilmiş septakkord",
       "half-diminished-seventh": "yarım əskildilmiş septakkord",
       "custom": "fərdi"
-    }
+    },
+    "searchWords": "parçalanmış akkord, harmoniya"
   },
   "define-chord": {
     "label": "akkord müəyyən et",
     "slots": {
       "name": "ad"
     },
-    "help": "İçindəki akkord notlarından adla akkord yaradır. Bu adı akkord və ya arpeco blokunda istifadə et."
+    "help": "İçindəki akkord notalarından bu adda akkord yaradır. Bu adı akkord və ya arpecio blokunda istifadə et."
   },
   "chord-note": {
     "label": "akkord notu",
@@ -927,7 +985,7 @@
     "slots": {
       "interval": "interval"
     },
-    "help": "Adı olan artırılmış intervalı ikiqat artırılmış edir, bir yarımton genişləndirir, əskildilmiş intervalı isə ikiqat əskildilmiş edir, bir yarımton daraldır. Başqa hər intervalı və ya ədədi ikiqat artırır."
+    "help": "Artırılmış intervalı bir yarımton genişləndirir (ikiqat artırılmış), əskildilmiş intervalı isə bir yarımton daraldır (ikiqat əskildilmiş). Başqa hər intervalı və ya ədədi ikiqat artırır."
   },
   "set-temperament": {
     "label": "temperasiyanı təyin et",
@@ -949,7 +1007,8 @@
       "custom": "fərdi",
       "meantone-third": "orta ton (1/3 komma, 19 pillə)",
       "meantone-quarter": "orta ton (1/4 komma, 21 pillə)"
-    }
+    },
+    "searchWords": "kökləmə, intonasiya"
   },
   "key": {
     "label": "cari tonallıq",
@@ -1004,7 +1063,8 @@
     "slots": {
       "length": "uzunluq"
     },
-    "help": "Birinci xanədən əvvəl gələn notalar, məsələn mahnı 1-ci zərbdən başlamazdan əvvəlki 1/4 nota. Zərblər və xanələr onun sonundan sayılır."
+    "help": "Birinci xanədən əvvəl gələn notalar, məsələn mahnı 1-ci zərbdən başlamazdan əvvəlki 1/4 nota. Zərblər və xanələr onun sonundan sayılır.",
+    "searchWords": "zərbönü, anakruza"
   },
   "bar-count": {
     "label": "xanə sayı",
@@ -1054,7 +1114,8 @@
     "slots": {
       "change": "dəyişmə (%)"
     },
-    "help": "İçindəki notaları bu faiz qədər gur, ədəd 0-dan azdırsa zəif edir."
+    "help": "İçindəki notaları bu faiz qədər gur, ədəd 0-dan azdırsa zəif edir.",
+    "searchWords": "daha guru, güclü, aksent"
   },
   "set-instrument-volume": {
     "label": "musiqi alətinin guruluğunu təyin et",
@@ -1062,7 +1123,8 @@
       "instrument": "musiqi aləti",
       "volume": "səsin guruluğu"
     },
-    "help": "Bundan sonra bu tısbağanın bu musiqi alətindəki notaları bu guruluqla çalınır, 0-dan (səssiz) 100-ə (ən gur) qədər."
+    "help": "Bundan sonra bu tısbağanın bu musiqi alətindəki notaları bu guruluqla çalınır, 0-dan (səssiz) 100-ə (ən gur) qədər.",
+    "searchWords": "guru, sakit, daha guru, daha sakit"
   },
   "instrument-volume-for": {
     "label": "musiqi alətinin guruluğu",
@@ -1077,11 +1139,12 @@
     "slots": {
       "pan": "panoram"
     },
-    "help": "Bundan sonra bu tısbağanın notaları soldan (-100), ortadan (0) və ya sağdan (100) eşidilir."
+    "help": "Bundan sonra bu tısbağanın notaları soldan (-100), ortadan (0) və ya sağdan (100) eşidilir.",
+    "searchWords": "sol, sağ, stereo, dinamik"
   },
   "volume": {
     "label": "ümumi guruluq",
-    "help": "Bütün səslərin ümumi guruluğu, 0-dan 100-ə qədər, sonuncu ümumi guruluğu təyin et blokunun qoyduğu kimi."
+    "help": "İndiki ümumi guruluq, 0-dan 100-ə qədər."
   },
   "instrument-volume": {
     "label": "musiqi alətinin guruluğu",
@@ -1095,7 +1158,8 @@
     "slots": {
       "change": "dəyişmə"
     },
-    "help": "İçindəki hər nota əvvəlkindən bu qədər zəif çalınır. Sonra səsin guruluğu əvvəlki halına qayıdır."
+    "help": "İçindəki hər nota əvvəlkindən bu qədər zəif çalınır. Sonra səsin guruluğu əvvəlki halına qayıdır.",
+    "searchWords": "daha sakit, zəifləyən, diminuendo"
   },
   "semitone-neighbour": {
     "label": "yarımton qonşusu",
@@ -1111,11 +1175,12 @@
       "count": "notalar",
       "value": "dəyər"
     },
-    "help": "Bir dəyərin vaxtında sol 4 səsində bu qədər nota çalır: 1/2-nin içində 3 nota triol yaradır."
+    "help": "Bir dəyərin vaxtında sol 4 səsində bu qədər nota çalır: 1/2-nin içində 3 nota triol yaradır. Öz notalarını işlətmək üçün xüsusi ritmik bölgü blokunu götür.",
+    "searchWords": "triol, üç"
   },
   "scalar-delta-pitch": {
     "label": "səsin yüksəkliyinin qamma üzrə dəyişməsi",
-    "help": "Son notanın əvvəlkindən qammada neçə pillə dəyişdiyi, aşağı gedəndə 0-dan az."
+    "help": "Son notanın əvvəlki notadan qammada neçə pillə uzaqlaşdığı. Aşağı gedəndə ədəd 0-dan az olur."
   },
   "interval-name": {
     "label": "interval",
@@ -1181,5 +1246,12 @@
   "menu": {
     "muted": "Səssiz et",
     "soloed": "Solo"
+  },
+  "mix": {
+    "stackVolume": "dəstənin guruluğu",
+    "songVolume": "mahnının guruluğu"
+  },
+  "groove": {
+    "change": "qruv"
   }
 }

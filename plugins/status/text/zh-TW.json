@@ -6,7 +6,8 @@
   },
   "status": {
     "label": "狀態",
-    "help": "點一下打開狀態工具：程式執行時，即時顯示每隻海龜數值的表格。在裡面放「印出」積木，每個裝一個數值，像是 x 或變數，來選擇要顯示的欄。"
+    "help": "點一下打開狀態工具：程式執行時，即時顯示每隻海龜數值的表格。在裡面放「印出」積木，每個裝一個數值，像是 x 或變數，來選擇要顯示的欄。",
+    "searchWords": "查看, 數值, 除錯"
   },
   "nothingRunning": "現在沒有東西在執行。按播放，就能在這裡看到每隻海龜的數值。",
   "caption": "程式執行時每隻海龜的數值",
@@ -50,11 +51,14 @@
     "withOctaves": "{interval}，另加八度：{octaves}",
     "names": {
       "unison": "同度",
+      "augmented1": "增一度",
       "minor2": "小二度",
       "major2": "大二度",
       "augmented2": "增二度",
+      "diminished3": "減三度",
       "minor3": "小三度",
       "major3": "大三度",
+      "augmented3": "增三度",
       "diminished4": "減四度",
       "perfect4": "純四度",
       "augmented4": "增四度",
@@ -62,11 +66,14 @@
       "diminished5": "減五度",
       "perfect5": "純五度",
       "augmented5": "增五度",
+      "diminished6": "減六度",
       "minor6": "小六度",
       "major6": "大六度",
+      "augmented6": "增六度",
       "diminished7": "減七度",
       "minor7": "小七度",
       "major7": "大七度",
+      "diminished8": "減八度",
       "octave": "八度"
     }
   },

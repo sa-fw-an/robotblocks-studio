@@ -1,1 +1,21 @@
-{}
+{
+  "title": "Groove",
+  "description": "Lass das ganze Lied swingen oder so klingen, als würden Menschen es spielen.",
+  "toolLine": "Lockere den Rhythmus des Liedes, ohne einen Block zu ändern",
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "reset": "Zurück auf 0",
+  "swing": {
+    "label": "Swing",
+    "help": "Die Noten zwischen den Schlägen kommen später: lang, kurz, lang, kurz. 100 ist voller Jazz-Swing."
+  },
+  "humanTouch": {
+    "label": "Menschliches Spiel",
+    "help": "Jede Note kommt ein klein wenig später und ist etwas lauter oder leiser, wie wenn ein Mensch spielt."
+  },
+  "status": {
+    "none": "Es gibt noch keine Blöcke zum Spielen. Füge Noten hinzu, um einen Groove zu hören.",
+    "straight": "Das Lied spielt genau so, wie es geschrieben ist. Bewege einen Regler, während es spielt, um den Unterschied zu hören.",
+    "on": "Der Groove ist nur im Klang. Deine Blöcke und Noten bleiben, wie sie sind."
+  }
+}

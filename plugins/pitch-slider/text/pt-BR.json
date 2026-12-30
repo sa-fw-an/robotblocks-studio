@@ -6,7 +6,8 @@
   },
   "pitch-slider": {
     "label": "controle deslizante de altura",
-    "help": "Clique para abrir o Controle deslizante de altura. Cada bloco hertz de dentro vira um controle deslizante que vai de uma oitava abaixo da sua frequência até uma oitava acima."
+    "help": "Clique para abrir o Controle deslizante de altura. Cada bloco hertz de dentro vira um controle deslizante que vai de uma oitava abaixo da sua frequência até uma oitava acima.",
+    "searchWords": "deslizar, hertz, som"
   },
   "save": "Salvar como ação",
   "hint": "Arraste um slider ou use as teclas de seta (Shift para uma oitava).",

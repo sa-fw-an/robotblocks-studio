@@ -1,1 +1,39 @@
-{}
+{
+  "title": "Danza",
+  "description": "Blocchi che fanno muovere i disegni con la musica.",
+  "palettes": {
+    "dance": "Danza"
+  },
+  "when-drum-plays": {
+    "label": "quando suona un tamburo",
+    "slots": {
+      "drum": "tamburo"
+    },
+    "options": {
+      "any": "qualsiasi tamburo",
+      "kick": "grancassa",
+      "snare": "rullante",
+      "clap": "battito di mani",
+      "hi-hat": "hi-hat",
+      "tom": "tom",
+      "bell": "campana o piatto"
+    },
+    "help": "Esegue i blocchi che ha dentro ogni volta che un tamburo suona in un'altra pila. Se suona di nuovo prima che abbiano finito, ripartono dall'inizio. Quello che suonano i blocchi dentro non fa partire altri blocchi di danza.",
+    "searchWords": "ballare, battito, ritmo, reagire, musica, visivo"
+  },
+  "when-note-plays": {
+    "label": "quando suona una nota",
+    "help": "Esegue i blocchi che ha dentro ogni volta che una nota suona in un'altra pila, una volta sola per un accordo. Se suona un'altra nota prima che abbiano finito, ripartono dall'inizio. Quello che suonano i blocchi dentro non fa partire altri blocchi di danza.",
+    "searchWords": "ballare, melodia, reagire, musica, visivo"
+  },
+  "music-loudness": {
+    "label": "volume della musica",
+    "help": "Quanto è forte la musica adesso, da 0 a 100. Ogni nota e ogni tamburo parte dal suo volume e scende a 0 mentre finisce. Tra tutto quello che suona, conta il più forte.",
+    "searchWords": "forte, piano, ballare, livello"
+  },
+  "note-height": {
+    "label": "altezza della nota",
+    "help": "Quanto era acuta l'ultima nota, da 0 (grave) a 100 (acuta). C4 è 40, e ogni ottava vale 20 in più. In un accordo conta la nota più acuta. 0 prima della prima nota.",
+    "searchWords": "acuto, grave, ballare, melodia"
+  }
+}

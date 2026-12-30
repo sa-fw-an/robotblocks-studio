@@ -1,1 +1,296 @@
-{}
+{
+  "title": "Anleitung",
+  "description": "Kurze Seiten in der Hilfe, die zeigen, wie du Projekte machst, mit Blöcken zum Ausprobieren.",
+  "firstProject": {
+    "title": "Dein erstes Projekt",
+    "about": "Zeichne ein Quadrat und füge einen Klang hinzu.",
+    "square": {
+      "title": "Ein Quadrat zeichnen",
+      "text": "Zieh die Blöcke unten auf den Arbeitsplatz oder tippe sie an.\nDrück auf {window.play}. Die Schildkröte zeichnet ein Quadrat auf die Bühne.\nDrück noch einmal auf {window.play}, um es wieder zu sehen."
+    },
+    "change": {
+      "title": "Eine Zahl ändern",
+      "text": "Drück auf die Zahl im Block {turtle.forward.label} und wähle eine andere. Drück dann auf {window.play}. Das Quadrat ist jetzt größer oder kleiner."
+    },
+    "sound": {
+      "title": "Einen Klang hinzufügen",
+      "text": "Setz diesen Block {music.note.label} in den Block {logic.repeat.label}, unter {turtle.right.label}. Jetzt hat jede Seite des Quadrats einen Klang."
+    },
+    "undo": {
+      "title": "Etwas falsch gemacht?",
+      "text": "Drück auf {window.undo}. Das nimmt deine letzte Änderung zurück. {window.redo} holt sie wieder. Probier also ruhig alles aus!"
+    }
+  },
+  "blocks": {
+    "title": "Blöcke",
+    "about": "Finde sie, steck sie zusammen und nimm sie wieder weg.",
+    "find": {
+      "title": "Einen Block finden",
+      "text": "Drück auf eine Palette am Rand des Fensters, um ihre Blöcke zu sehen. Du kannst auch ein Wort oder mehrere Wörter eines Blocks in {editor.search} eintippen.\nTippe einen Block an, um ihn hinzuzufügen, oder zieh ihn an die gewünschte Stelle."
+    },
+    "snap": {
+      "title": "Blöcke zusammenstecken",
+      "text": "Zieh einen Block in die Nähe eines anderen und lass los. Sie stecken dann zusammen.\nWenn du einen Block ziehst, kommen die Blöcke darunter mit. Um nur einen zu bewegen, öffne sein Menü und wähle {editor.takeOutJustThis}. Das Menü öffnest du mit einem Rechtsklick auf den Block, oder du hältst ihn gedrückt."
+    },
+    "mouth": {
+      "title": "Blöcke mit einem Maul",
+      "text": "Manche Blöcke haben ein Maul. Was du hineinsetzt, gehört zu diesem Block. {logic.repeat.label} führt die Blöcke in seinem Maul immer wieder aus."
+    },
+    "value": {
+      "title": "Blöcke, die einen Wert geben",
+      "text": "Manche Blöcke passen in ein Feld, anstelle einer Zahl oder eines Wortes. Hier bestimmt {logic.random.label}, wie weit die Schildkröte geht."
+    },
+    "start": {
+      "title": "Wo ein Programm beginnt",
+      "text": "{window.play} führt jeden Stapel aus, auf dem oben ein Block {logic.start.label} sitzt.\nBei zwei Blöcken {logic.start.label} laufen beide Stapel gleichzeitig. Jeder hat seine eigene Schildkröte."
+    },
+    "playFrom": {
+      "title": "Nur einen Teil hören",
+      "text": "Öffne das Menü eines Blocks und wähle {editor.playFromHere}. Das Programm beginnt bei diesem Block, und alles davor ist schon erledigt.\n{editor.loopThisPart} spielt den Block und alles darin immer wieder, bis du auf {window.stop} drückst. Wenn du dabei etwas änderst, hörst du es in der nächsten Runde."
+    },
+    "delete": {
+      "title": "Einen Block wegnehmen",
+      "text": "Öffne das Menü des Blocks und wähle {editor.delete}, oder drück die Entf-Taste. Der Block wartet unter {editor.trash}, damit du ihn zurückholen kannst."
+    },
+    "help": {
+      "title": "Was macht ein Block?",
+      "text": "Öffne das Menü des Blocks und wähle {editor.help}. Um über alle Blöcke zu lesen, drück auf {window.help.open} und dann auf {window.help.blockHelp}."
+    }
+  },
+  "music": {
+    "title": "Musik",
+    "about": "Noten, Melodien, Akkorde, Tempo und Instrumente.",
+    "note": {
+      "title": "Eine Note",
+      "text": "Der Block {music.note.label} sagt, wie lange der Klang dauert. Der Block {music.pitch.label} darin sagt, wie hoch er ist.\nDie Zahl nach der Tonhöhe ist ihre Oktave. Eine größere Zahl klingt höher."
+    },
+    "tune": {
+      "title": "Eine Melodie",
+      "text": "Setz Noten untereinander. Sie spielen von oben nach unten."
+    },
+    "length": {
+      "title": "Lang, kurz und still",
+      "text": "Eine 1/4-Note ist eine Viertelnote. 1/2 dauert doppelt so lange und 1/8 halb so lange.\nMit dem Block {music.rest.label} darin ist eine Note für ihre ganze Länge still."
+    },
+    "chord": {
+      "title": "Ein Akkord",
+      "text": "Tonhöhen in derselben Note spielen zusammen. Drei oder mehr ergeben einen Akkord."
+    },
+    "speed": {
+      "title": "Schnell oder langsam",
+      "text": "{music.set-tempo.label} sagt, wie viele Schläge in einer Minute spielen. Eine größere Zahl ist schneller. Setz den Block über die Noten."
+    },
+    "instrument": {
+      "title": "Ein Instrument wählen",
+      "text": "Die Noten im Block {music.set-instrument.label} spielen mit diesem Instrument. Drück auf seinen Namen, um ein anderes zu wählen."
+    }
+  },
+  "drums": {
+    "title": "Trommeln",
+    "about": "Spiel eine Trommel, mach einen Beat und füge ihn zu einer Melodie hinzu.",
+    "one": {
+      "title": "Eine Trommel",
+      "text": "Setz den Block {drums.play-drum.label} in den Block {music.note.label}. Die Note sagt, wie lange es bis zur nächsten dauert. Drück auf den Namen der Trommel, um eine andere zu wählen."
+    },
+    "pattern": {
+      "title": "Ein Beat",
+      "text": "{logic.forever.label} spielt die Trommeln in seinem Maul immer wieder, bis du auf {window.stop} drückst."
+    },
+    "together": {
+      "title": "Trommeln mit einer Melodie",
+      "text": "Gib den Trommeln einen eigenen Block {logic.start.label}. Dann spielen Melodie und Trommeln gleichzeitig."
+    }
+  },
+  "drawing": {
+    "title": "Zeichnen",
+    "about": "Beweg die Schildkröte und wähle ihre Farben und Linien.",
+    "move": {
+      "title": "Bewegen und drehen",
+      "text": "{turtle.forward.label} bewegt die Schildkröte und zeichnet eine Linie. {turtle.right.label} dreht sie. 90 Grad sind eine rechtwinklige Ecke."
+    },
+    "pen": {
+      "title": "Farbe und Dicke",
+      "text": "{turtle.set-color.label} und {turtle.set-pen-size.label} ändern die Linien, die danach kommen. Schon gezeichnete Linien bleiben, wie sie sind."
+    },
+    "lift": {
+      "title": "Bewegen ohne Linie",
+      "text": "Nach {turtle.pen-up.label} bewegt sich die Schildkröte, zeichnet aber nicht. Mit {turtle.pen-down.label} zeichnet sie wieder."
+    },
+    "place": {
+      "title": "An einen Ort gehen",
+      "text": "{turtle.set-xy.label} schickt die Schildkröte an einen Ort auf der Bühne. Die Mitte ist x 0, y 0. Ein größeres x ist weiter rechts und ein größeres y weiter oben."
+    },
+    "fill": {
+      "title": "Eine Form füllen",
+      "text": "{turtle.fill.label} malt das Innere der Form aus, die du in seinem Maul zeichnest."
+    },
+    "dance": {
+      "title": "Zur Musik tanzen",
+      "text": "{dance.when-note-plays.label} führt seine Blöcke jedes Mal aus, wenn in einem anderen Stapel eine Note spielt. {dance.when-drum-plays.label} macht dasselbe bei einer Trommel. Setz das hier neben eine Melodie und drück auf {window.play}."
+    },
+    "stage": {
+      "title": "Die Bühne",
+      "text": "Die Bühne hat eigene Knöpfe. Drück auf {stage.buttons.view}, um ein Raster zu wählen: Linien, mit denen du einen Ort leichter findest. {stage.buttons.clear} entfernt die Zeichnung, und deine Blöcke bleiben."
+    }
+  },
+  "actions": {
+    "title": "Aktionen und Variablen",
+    "about": "Gib Blöcken einen Namen und merk dir eine Zahl für später.",
+    "make": {
+      "title": "Eine Aktion machen",
+      "text": "Der Block {logic.action.label} gibt den Blöcken darin einen Namen. Dieser hier heißt square, das englische Wort für Quadrat, weil er ein Quadrat zeichnet. Er wartet, bis du ihn benutzt."
+    },
+    "use": {
+      "title": "Eine Aktion benutzen",
+      "text": "{logic.do.label} führt die Aktion mit demselben Namen aus. Benutz sie, so oft du willst. Wenn du die Aktion änderst, ändert sie sich überall. Füge zuerst die Aktion von oben hinzu."
+    },
+    "box": {
+      "title": "Eine Zahl in einer Variablen merken",
+      "text": "Eine Variable merkt sich eine Zahl unter einem Namen. {logic.set.label} legt eine Zahl hinein, {logic.get.label} gibt sie zurück, und {logic.change-by.label} zählt etwas dazu.\nHier ist jede Seite etwas länger als die letzte, deshalb zeichnet die Schildkröte eine Spirale."
+    }
+  },
+  "tools": {
+    "title": "Werkzeuge",
+    "about": "Fenster, die dir beim Musikmachen helfen und zeigen, was passiert.",
+    "open": {
+      "title": "Ein Werkzeug öffnen",
+      "text": "Drück auf {window.rail.tools} am Rand des Fensters und dann auf den Namen eines Werkzeugs. Auf dem Handy findest du {window.phone.tools} in der Leiste unten.\nIst ein Werkzeug nicht da? Drück auf {window.rail.add}, dann auf {window.rail.moreTools}, und schalte es ein."
+    },
+    "make": {
+      "title": "Musik machen",
+      "text": "Im Werkzeug {phrase-maker.title} markierst du Kästchen in einem Raster, um eine Melodie zu schreiben. In {music-keyboard.title} spielst du Klaviertasten. In {hum.title} summst du die Melodie selbst. In {rhythm-maker.title} teilst du die Linie einer Trommel in einen Rhythmus auf.\nWenn dir gefällt, was du hörst, macht das Werkzeug Blöcke daraus."
+    },
+    "arrange": {
+      "title": "Dein Lied ordnen",
+      "text": "{song-timeline.title} zeigt dein Lied von links nach rechts. Jede Aktion, die dein Starten-Block spielt, ist ein Kasten, der so breit ist, wie sie dauert: ein Intro, eine Strophe, ein Refrain.\nDrück auf einen Kasten und zieh ihn dann an eine andere Stelle, lass ihn öfter spielen, kopiere ihn, benenne ihn um oder entferne ihn. Die Blöcke ändern sich passend dazu, und {song-timeline.undo} nimmt eine Änderung zurück.\nIst dein Lied ein einziger langer Haufen Blöcke? Drück auf den Kasten und wähle {song-timeline.actions.makePart}. Die Blöcke kommen in eine Aktion, und das Lied klingt gleich."
+    },
+    "perform": {
+      "title": "Dein Lied spielen und singen",
+      "text": "In {play-along.title} fallen die Noten deines Liedes auf ein Klavier zu, und du spielst sie. {sing-along.title} zeigt den Text deines Liedes und hebt jedes Wort hervor, wenn es gesungen wird.\n{mixer.title} stellt ein, wie laut jeder Stapel ist. Dort kannst du einen Stapel auch stumm schalten oder allein hören. {groove.title} lässt das ganze Lied swingen oder so klingen, als würden Menschen es spielen."
+    },
+    "see": {
+      "title": "Sehen, was passiert",
+      "text": "{live-score.title} zeigt deine Noten als Notenblatt. {status.title} zeigt Zahlen, die sich ändern, während das Programm läuft. {statistics.title} zählt deine Blöcke und deine Noten."
+    },
+    "lessons": {
+      "title": "Schritt für Schritt lernen",
+      "text": "{lessons.title} sind kurze Aufgaben mit Abzeichen zum Sammeln."
+    }
+  },
+  "saving": {
+    "title": "Speichern und teilen",
+    "about": "Behalte dein Projekt und zeig es anderen.",
+    "itself": {
+      "title": "Es speichert von selbst",
+      "text": "Dein Projekt wird in diesem Browser gespeichert, während du arbeitest. Du findest es auf {window.start.home} unter {window.start.myProjects} wieder.\nWenn jemand die Daten dieses Browsers löscht, sind diese Projekte weg. Heb deshalb von deinen Lieblingsprojekten eine Datei auf."
+    },
+    "open": {
+      "title": "Ein anderes Projekt öffnen",
+      "text": "Drück auf den Namen deines Projekts und dann auf {window.projectMenu.open}. Drück neben dem gewünschten Projekt auf {storage.open}. Das Projekt, das offen war, bleibt in der Liste.\nUm die Blöcke eines Projekts zu deinem hinzuzufügen, drück auf die drei Punkte daneben und wähle {storage.mergeIn}."
+    },
+    "replace": {
+      "title": "Ersetzen oder zusammenführen?",
+      "text": "Wenn dein Projekt Blöcke hat, fragt eine Datei oder ein Beispiel das vor dem Öffnen. {storage.openChoice.replace} setzt es an die Stelle deines Projekts. {storage.openChoice.merge} fügt seine Blöcke zu deinen hinzu.\n{storage.openChoice.replace} bewahrt dein altes Projekt vorher als Speicherpunkt auf. Ohne Speicherpunkte kommt es zu {storage.recentlyDeleted.title}, am Ende der Liste unter {window.projectMenu.open}. Dort wartet es 30 Tage, wie ein Projekt, das du löschst."
+    },
+    "file": {
+      "title": "Eine Datei aufheben",
+      "text": "Drück oben im Fenster auf den Namen deines Projekts.\nWähle {window.projectMenu.save}. Dein Browser speichert eine Datei.\nDrück auf einem anderen Computer auf den Namen des Projekts und wähle {window.projectMenu.open}.\nDrück auf {storage.openFile} und wähle die Datei."
+    },
+    "back": {
+      "title": "Zu einer älteren Version zurück",
+      "text": "{save-points.open} im selben Menü bewahrt Kopien mit einem Namen auf, damit du zu einer zurückkehren kannst. Wenn du es nicht siehst, schalte {save-points.title} in {window.openSettings} unter {window.settings.sections.plugins} ein."
+    },
+    "share": {
+      "title": "Teilen",
+      "text": "Drück auf den Namen des Projekts und dann auf {window.projectMenu.export}. Dort kannst du ein Bild, einen Klang oder ein Notenblatt machen. Wenn dein Projekt das Mikrofon, die Maus oder Tasten benutzt, wähle {export-wav.live.label}. Das spielt das Projekt und nimmt den Klang auf.\n{export-html.label} macht eine Seite, die dein Projekt in jedem Browser spielt. Was in der Liste steht, hängt davon ab, welche Plugins eingeschaltet sind."
+    },
+    "offline": {
+      "title": "Kein Internet?",
+      "text": "Wenn du die App einmal mit Internet geöffnet hast, öffnet sie sich auch ohne. Nur was einen Server braucht, muss warten."
+    }
+  },
+  "phone": {
+    "title": "Auf dem Handy",
+    "about": "Finde dich mit einem Finger zurecht.",
+    "views": {
+      "title": "Die Leiste unten",
+      "text": "Ein Handy zeigt immer nur einen Teil. Tippe auf {window.phone.blocks}, {window.phone.stage} oder {window.phone.tools}, um zu wechseln. {window.phone.palettes} öffnet die Blöcke, die du hinzufügen kannst."
+    },
+    "add": {
+      "title": "Blöcke hinzufügen und bewegen",
+      "text": "Tippe einen Block in einer Palette an, um ihn hinzuzufügen. Um ihn herauszuziehen, halte ihn zuerst einen Moment gedrückt.\nAuf dem Arbeitsplatz ziehst du einen Block mit dem Finger. Halte ihn gedrückt, um sein Menü zu öffnen."
+    },
+    "look": {
+      "title": "Sich umsehen",
+      "text": "Zieh an einer leeren Stelle, um die Ansicht zu bewegen. Mit zwei Fingern machst du die Blöcke größer oder kleiner."
+    },
+    "bigger": {
+      "title": "Größere Blöcke und Wörter",
+      "text": "Öffne {window.openSettings} und dann {window.settings.sections.look}. Ändere {window.settings.blockSize.label} oder {window.settings.textSize.label}."
+    }
+  },
+  "keyboard": {
+    "title": "Tastatur und Screenreader",
+    "about": "Mach alles ohne Maus.",
+    "around": {
+      "title": "Durch das Fenster gehen",
+      "text": "{window.shortcuts.rows.spaces.keys} gehen zum nächsten oder vorigen Teil des Fensters. Mit der Tabulatortaste bewegst du dich innerhalb eines Teils.\nIn den Blöcken gehst du mit den Pfeilen nach oben und unten von Block zu Block. Der Pfeil nach rechts geht in einen Block hinein, der Pfeil nach links wieder heraus."
+    },
+    "add": {
+      "title": "Einen Block hinzufügen",
+      "text": "Drück in den Blöcken {window.shortcuts.rows.search.keys}, um zum Suchfeld zu gehen.\nTippe den Namen des Blocks ein.\nDrück die Eingabetaste, um den ersten gefundenen Block hinzuzufügen."
+    },
+    "move": {
+      "title": "Einen Block bewegen",
+      "text": "Geh zum Block und drück die Eingabetaste, um ihn aufzunehmen.\nDrück die Pfeiltasten, um eine Stelle zu wählen.\nDrück die Eingabetaste, um ihn abzulegen, oder Escape, um ihn zurückzulegen."
+    },
+    "change": {
+      "title": "Einen Wert ändern",
+      "text": "Geh mit den Pfeiltasten zu einem Feld und drück die Eingabetaste. Ein kleines Fenster öffnet sich, in dem du den Wert auswählst oder eintippst."
+    },
+    "play": {
+      "title": "Spielen und anhalten",
+      "text": "{window.shortcuts.rows.play.keys} spielt. Escape schließt, was offen ist, oder hält an."
+    },
+    "reader": {
+      "title": "Mit einem Screenreader",
+      "text": "Jeder Block nennt seinen Namen, seine Werte und seinen Platz im Stapel. Die App sagt auch, was sich geändert hat, zum Beispiel dass ein Block bewegt wurde oder ein Problem hat."
+    },
+    "all": {
+      "title": "Alle Tasten",
+      "text": "Drück auf {window.help.open} und dann auf {window.help.shortcuts}, um alle zu sehen."
+    }
+  },
+  "problems": {
+    "title": "Probleme lösen",
+    "about": "Was du versuchen kannst, wenn etwas schiefgeht.",
+    "nothing": {
+      "title": "Es passiert nichts",
+      "text": "Schau oben auf deinen Stapel. {window.play} führt nur Stapel aus, auf denen oben ein Block {logic.start.label} sitzt."
+    },
+    "quiet": {
+      "title": "Es ist nichts zu hören",
+      "text": "Prüfe, ob der Ton deines Geräts an ist. Wenn unten im Fenster „{sound.hints.tapToTurnOn}“ steht, tippe darauf. Auf dem Handy steht es unter {window.phone.tools}.\nSchau dann in deine Noten. Ein Block {music.note.label} ohne {music.pitch.label} und ohne Trommel ist still."
+    },
+    "red": {
+      "title": "Ein Block ist rot geworden",
+      "text": "Dieser Block konnte seine Aufgabe nicht erledigen. Die Wörter daneben sagen, warum. Oft ist ein Feld leer: Drück darauf und wähle einen Wert. Drück dann noch einmal auf {window.play}."
+    },
+    "grey": {
+      "title": "Ein Block ist grau",
+      "text": "Die Wörter daneben oder in seiner Hilfe sagen, warum. Wenn sein Plugin ausgeschaltet ist, drück dort auf {plugins.turnOn}. Wenn diese App den Block nicht hat, lösch ihn."
+    },
+    "lost": {
+      "title": "Meine Blöcke sind weg",
+      "text": "Wenn du in der Ecke des Arbeitsplatzes {editor.showBlocks} siehst, sind deine Blöcke versteckt. Drück darauf.\nWenn nicht, drück in dieser Ecke auf {editor.showAll}. Sind sie immer noch nicht da, schau unter {editor.trash} nach oder drück auf {window.undo}."
+    },
+    "missing": {
+      "title": "Ich finde einen Block nicht",
+      "text": "Manche Blöcke sind am Anfang nicht zu sehen. Öffne {window.openSettings}, dann {window.settings.sections.plugins}, und wähle unter {window.settings.whatYouMake.label} etwas anderes."
+    },
+    "slow": {
+      "title": "Finden, wo es schiefgeht",
+      "text": "{window.step} führt einen Block nach dem anderen aus. {window.slow} führt das Programm langsam aus. Achte darauf, welcher Block aufleuchtet.\nWährend das Programm spielt, hält {window.pause} es an der Stelle an, und mit {window.resume} geht es von dort weiter."
+    }
+  }
+}

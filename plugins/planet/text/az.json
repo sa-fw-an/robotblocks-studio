@@ -2,6 +2,7 @@
   "title": "Planet",
   "menuItem": "Planet…",
   "description": "Layihələri onlayn paylaş, geri qayıtmaq üçün anları yadda saxla, başqalarının paylaşdıqlarını tap, aç və remiks et.",
+  "privacy": "Planet istifadəçi adını, parolunu isə yalnız heş kimi, yəni geri çevrilə bilməyən qarışdırılmış şəkildə saxlayır. E-poçt və əsl ad soruşmur.\nO, izlədiyin hər layihəni şəkli və yadda saxladığın bütün anlarla birlikdə saxlayır. Layihəni paylaşana qədər onu yalnız sən aça bilərsən. Serveri idarə edən şəxs orada saxlanan hər şeyi görə bilər.\nBu server layihələrini GitHub-da saxlayırsa, paylaşılıb-paylaşılmamasından asılı olmayaraq, onları orada hər kəs tapa bilər.\nPaylaşdığını hər kəs istifadəçi adınla birlikdə görə və kopyalaya bilər. Pleylistlərini də görə bilərlər. Təklif etdiyin dəyişikliklər həmin layihənin müəllifinə gedir.\nBəyənmə adınla yox, bu brauzerin təsadüfi nömrəsi ilə saxlanır. Şikayət səbəbi ilə saxlanır, onu kimin göndərdiyi isə saxlanmır.\nBrauzerdə son istifadədən sonra 30 gün keçənə qədər girişin açıq qalır.\nHesabını silmək layihələrini bütün anları ilə birlikdə, həmçinin pleylistlərini silir. Başqalarının yaratdığı nüsxələr, təklif etdiyin dəyişikliklər və şikayətlər qalır. Ehtiyat nüsxələr də yeniləri ilə əvəz olunana qədər qala bilər.",
   "toolLine": "Layihələri paylaş, başqalarının paylaşdıqlarını tap",
   "home": {
     "title": "Planet"
@@ -15,7 +16,8 @@
   },
   "screens": {
     "explore": "Kəşf et",
-    "mine": "Layihələrim"
+    "mine": "Layihələrim",
+    "playlists": "Pleylistlərim"
   },
   "menu": {
     "explore": "Planeti kəşf et",
@@ -28,7 +30,8 @@
     "notTrackedHint": "Yadda saxladığın hər anı saxlamaq üçün onu izlə.",
     "tracked": "Layihəm: {title}",
     "trackedHint": "Yadda saxladığın hər an saxlanılır.",
-    "waiting": "Onlayn olmağı gözləyir"
+    "waiting": "Onlayn olmağı gözləyir",
+    "playlists": "Pleylistlərim"
   },
   "find": {
     "allTags": "Hamısı",
@@ -79,14 +82,21 @@
     "reported": "Şikayət edildi",
     "remixNote": "Remiks sənin olan bir nüsxə yaradır. Orada birincisini kimin yaratdığı yazılır.",
     "copyLink": "Keçidi kopyala",
+    "showQrCode": "QR kodu göstər",
     "linkCopied": "Keçid kopyalandı",
-    "linkLabel": "Keçidi buradan kopyala"
+    "linkLabel": "Keçidi buradan kopyala",
+    "addToPlaylist": "Pleylistə əlavə et…",
+    "backToPlaylist": "Pleylistə qayıt",
+    "previous": "Əvvəlki",
+    "next": "Növbəti",
+    "step": "{number} / {count}"
   },
   "mineList": {
     "emptyTitle": "Hələ heç nə izlənmir",
     "empty": "Yadda saxladığın hər anı saxlamaq üçün layihəni izlə, hazır olanda isə onu Planetdə paylaş.",
     "track": "Layihəmi izlə…",
     "openHere": "İndi aç",
+    "offers": "Təklif olunan dəyişikliklər: {count}",
     "shown": "Planetdə",
     "hidden": "Gizlədilib",
     "waiting": "Onlayn olmağı gözləyir",
@@ -101,10 +111,11 @@
     "intro": "“{title}” layihəsinin yadda saxladığın bütün anları. Geri qayıtmaq heç vaxt daha yeniləri silmir.",
     "loading": "Yadda saxlanmış anlar yüklənir…",
     "failed": "Planetə qoşulmaq olmur. Bu brauzerin saxladıqları göstərilir.",
+    "kept": "Bu brauzerin saxladıqları göstərilir.",
     "empty": "Hələ yadda saxlanmış an yoxdur.",
     "here": "Sən buradasan",
     "newest": "Ən yeni",
-    "waiting": "Sinxronlaşmanı gözləyir",
+    "waiting": "Onlayn olmağı gözləyir",
     "start": "Başladığı yer",
     "goBack": "Geri qayıt",
     "goBackLabel": "“{message}” anına geri qayıt",
@@ -113,7 +124,7 @@
     "clear": "Dəyişikliklərimi geri al",
     "saveMoment": "Bu anı yadda saxla…",
     "notOpen": "Anlarını yadda saxlamaq üçün bu layihəni aç.",
-    "waitingNote": "Burada saxlananlardan {count} ədədi sinxronlaşmanı gözləyir. Daha {room} ədədi gözləyə bilər.",
+    "waitingNote": "Burada saxlananlardan {count} ədədi onlayn olmağı gözləyir. Daha {room} ədədi gözləyə bilər.",
     "share": "Planetdə paylaş…",
     "hide": "Planetdən çıxar…",
     "duplicate": "Nüsxəsini yarat",
@@ -207,9 +218,72 @@
   },
   "deleteProjectDialog": {
     "title": "Bu layihə Planetdən silinsin?",
-    "body": "“{title}” və onun bütün saxlanmış anları Planetdən həmişəlik silinir, keçidi işləmir. Başqalarının etdiyi remikslər qalır. Bu cihazdakı nüsxə də qalır. Göndərilməyi gözləyən anlar da silinir.",
+    "body": "“{title}” və onun bütün saxlanmış anları, hətta göndərilməyi hələ gözləyənlər də, Planetdən həmişəlik silinir. Keçidi daha işləmir. Başqalarının etdiyi remikslər qalır, bu cihazda açıq və ya saxlanmış nüsxə də qalır.",
     "confirm": "Sil",
     "cancel": "Saxla"
+  },
+  "playlists": {
+    "new": "Yeni pleylist…",
+    "loading": "Pleylistlərin yüklənir…",
+    "loadingOne": "Pleylist yüklənir…",
+    "listFailed": "Pleylistlərin yüklənmədi",
+    "oneFailed": "Pleylist yüklənmədi",
+    "emptyTitle": "Hələ pleylist yoxdur",
+    "empty": "Pleylist paylaşılan layihələri seçdiyin ardıcıllıqla bir yerdə saxlayır. Onu bir keçidlə paylaş.",
+    "signIn": "Bəyəndiyin layihələrdən pleylistlər yaratmaq və hər birini bir keçidlə paylaşmaq üçün daxil ol.",
+    "count": "Layihələr: {count}",
+    "hidden": "Gizlədilib",
+    "hiddenNote": "Bu pleylist şikayətdən sonra gizlədilib, ona görə onu yalnız sən görə bilərsən.",
+    "byMaker": "{maker} pleylistləri",
+    "showAll": "Hamısını göstər ({count})",
+    "back": "Geri",
+    "edit": "Dəyiş…",
+    "delete": "Sil…",
+    "arrange": "Sıranı dəyiş",
+    "arrangeDone": "Hazırdır",
+    "noProjectsTitle": "Burada hələ layihə yoxdur",
+    "noProjectsYet": "Kəşf et bölməsində bir layihə aç və Pleylistə əlavə et düyməsini bas.",
+    "noProjects": "Müəllif hələ layihə əlavə etməyib və ya onlar indi paylaşılmır.",
+    "goneTitle": "Bu pleylist burada yoxdur",
+    "gone": "Müəllifi onu silib və ya keçid tam deyil.",
+    "notShown": "İndi paylaşılmır, ona görə burada heç kim görmür: {count}",
+    "removeNotShown": "Onları çıxar",
+    "placeOf": "“{title}” layihəsinin yeri",
+    "moveUp": "“{title}” layihəsini yuxarı apar",
+    "moveDown": "“{title}” layihəsini aşağı apar",
+    "remove": "“{title}” layihəsini pleylistdən çıxar",
+    "moved": "“{title}” indi {place} / {count} yerindədir.",
+    "removed": "“{title}” pleylistdən çıxarıldı."
+  },
+  "playlistDialog": {
+    "newTitle": "Yeni pleylist",
+    "editTitle": "Pleylisti dəyiş",
+    "newConfirm": "Pleylist yarat",
+    "editConfirm": "Yadda saxla",
+    "intro": "Keçidi olan hər kəs onu görə bilər və o, Planetdə layihələrinlə birlikdə görünür.",
+    "name": "Ad",
+    "description": "Təsvir",
+    "cancel": "Ləğv et"
+  },
+  "addDialog": {
+    "title": "Pleylistə əlavə et",
+    "body": "“{title}” layihəsinin olacağı pleylistləri işarələ.",
+    "new": "Yeni pleylist",
+    "newName": "Yeni pleylistin adı",
+    "make": "Yarat",
+    "done": "Hazırdır"
+  },
+  "deletePlaylistDialog": {
+    "title": "Bu pleylist silinsin?",
+    "body": "“{name}” həmişəlik silinir və keçidi daha işləmir. İçindəki layihələr Planetdə qalır.",
+    "confirm": "Sil",
+    "cancel": "Saxla"
+  },
+  "reportPlaylistDialog": {
+    "title": "Bu pleylistdən şikayət edirsən?",
+    "body": "“{title}” pleylistinin adı və ya təsviri kobud və ya təhlükəlidirsə, ondan şikayət et. Planetə baxan biri onu yoxlayacaq.",
+    "confirm": "Şikayət et",
+    "cancel": "Ləğv et"
   },
   "reportDialog": {
     "title": "Bu layihədən şikayət edirsən?",
@@ -234,11 +308,11 @@
     "trackTitle": "Layihəmi izlə",
     "trackText": "Planet menyusunda Layihəmi izlə düyməsini bas. Planet layihəni yadda saxladığın hər anı xatırlayan albom kimi saxlayır. Bunu hər layihə üçün yalnız bir dəfə edirsən.",
     "momentTitle": "Bu anı yadda saxla",
-    "momentText": "Xoşuna gələn bir şey düzəltdin? Bu anı yadda saxla düyməsini bas və “təbillər əlavə etdim” kimi qısa qeyd yaz. Sonra nəsə xarab olsa, qeyd nəyin dəyişdiyini tapmağa kömək edir.",
+    "momentText": "Yaratdığın xoşuna gələndə Bu anı yadda saxla düyməsini bas və “təbillər əlavə etdim” kimi qısa qeyd yaz. Sonra nəsə xarab olsa, qeyd nəyin dəyişdiyini tapmağa kömək edir.",
     "travelTitle": "Zamanda səyahət",
     "travelText": "Zamanda səyahət yadda saxladığın bütün anları göstərir, ən yenisi birinci. Birində Geri qayıt düyməsini bas və layihən ona qayıdır. Daha yeni anlar siyahıda qalır.",
     "remixTitle": "Planetdən remiks et",
-    "remixText": "Planetdə xoşuna gələn layihə gördün? Öz nüsxəni almaq üçün Remiks et düyməsini bas, müəllifin adı da qalır. Onu dəyiş, sonra dəyişikliklərini ona geri təklif et."
+    "remixText": "Öz nüsxəni almaq üçün xoşuna gələn layihədə Remiks et düyməsini bas, müəllifin adı da qalır. Onu dəyiş, sonra dəyişikliklərini ona geri təklif et."
   },
   "time": {
     "justNow": "indicə"
@@ -250,6 +324,7 @@
     "notOpened": "Heç nə açılmadı.",
     "remixOpened": "Remiksin açıqdır və izlənir. Orada birincisini kimin yaratdığı yazılır.",
     "remixKept": "Remiksin Layihələrim bölməsindədir.",
+    "remixNotOpened": "Remiksin Layihələrim bölməsindədir. Heç nə açılmadı.",
     "tracked": "İzləmə başladı. Yadda saxladığın hər an saxlanılır.",
     "trackWaiting": "Sən oflaynsan. İzləmə onlayn olanda başlayacaq.",
     "shared": "Planetdə paylaşıldı.",
@@ -270,11 +345,14 @@
     "passwordChanged": "Parol dəyişdi.",
     "accountDeleted": "Hesabın silindi.",
     "detailsSaved": "Təfərrüatlar saxlandı.",
-    "deleted": "Planetdən silindi."
+    "deleted": "Planetdən silindi.",
+    "playlistDeleted": "Pleylist silindi."
   },
   "problems": {
     "notShared": "Bu layihə Planetdə paylaşılmayıb, ona görə onu yalnız müəllifi aça bilər.",
+    "hiddenByModerator": "Bu layihə şikayətdən sonra gizlədilib, ona görə paylaşıla bilməz. Öz nüsxən yerindədir.",
     "otherOpen": "İndi başqa layihə açıqdır, ona görə heç nə dəyişmədi.",
+    "changedMeanwhile": "Layihən bu arada dəyişdi, ona görə heç nə əvəz edilmədi. Yenə yoxla.",
     "off": "Bu server Planetsiz işləyir.",
     "noAnswer": "Planet cavab vermir. Bir azdan yenə yoxla.",
     "tooMany": "Eyni anda çox sorğu var. Bir az gözlə, sonra yenə yoxla.",
@@ -285,20 +363,29 @@
     "tooBig": "Layihə paylaşmaq üçün çox böyükdür. Daha az səs və ya şəkillə yoxla.",
     "notOurs": "Həmin layihə bu tətbiqlə yaradılmayıb, ona görə burada açıla bilməz.",
     "badVersion": "Həmin anı oxumaq olmur.",
+    "notKept": "Brauzer işinin yadda saxlama nöqtəsini saxlaya bilmədi, ona görə heç nə dəyişmədi. Bəlkə də yer qalmayıb.",
     "noGoingBack": "Geri qayıtmaq üçün Yadda saxlama nöqtələri plagini lazımdır. Əvəzində anı aç.",
-    "tooManyWaiting": "Artıq 5 yadda saxlama sinxronlaşmanı gözləyir. Əvvəlcə onları göndərmək üçün onlayn ol.",
-    "stillWaiting": "Bu layihə əvvəlcə onlayn olmağı gözləyir.",
+    "tooManyWaiting": "Artıq 5 yadda saxlama gözləyir. Əvvəlcə onları göndərmək üçün onlayn ol.",
+    "stillWaiting": "Bu layihə hələ Planetə getməyib. Onlayn ol, sonra yenə yoxla.",
     "other": "Serverdə nəsə səhv getdi. Yenə yoxla.",
     "notConnected": "Planetə server lazımdır.",
+    "emptyBox": "Əvvəlcə bütün xanaları doldur.",
     "signIn": "Bunu etmək üçün daxil ol.",
     "usernameTaken": "Bu istifadəçi adı tutulub. Başqasını yoxla.",
+    "badUsername": "İstifadəçi adı: 3-dən 20-yə qədər simvol, yalnız a-dan z-yə hərflər, rəqəmlər, - və ya _.",
+    "shortPassword": "Parol: ən azı 8 simvol olsun.",
     "easyPassword": "Bu parolu tapmaq çox asandır. Yan-yana bir neçə söz yoxla.",
     "wrongPassword": "İstifadəçi adı və ya parol düz deyil.",
     "notYourPassword": "Bu sənin parolun deyil.",
     "wrongCode": "İstifadəçi adı və ya bərpa kodu düz deyil.",
     "tooManyTries": "Həddən çox cəhd. Bir neçə dəqiqə gözlə, sonra yenidən yoxla.",
     "draftsNeedSignIn": "Oflayn saxladıqlarını Planetə göndərmək üçün daxil ol.",
-    "onItsWay": "O artıq Planet-ə gedib və ya indi gedir, ona görə silinmədi."
+    "onItsWay": "O artıq Planet-ə gedib və ya indi gedir, ona görə silinmədi.",
+    "noPlaylist": "Həmin pleylist artıq Planetdə yoxdur.",
+    "playlistNameTaken": "Bu adda pleylistin artıq var. Başqa ad yoxla.",
+    "playlistFull": "Bu pleylist doludur. Əvvəlcə bir layihəni çıxar.",
+    "tooManyPlaylists": "Planetin bir nəfər üçün saxladığı qədər pleylistin var. Əvvəlcə birini sil.",
+    "playlistsOff": "Bu serverdə pleylist yoxdur."
   },
   "link": {
     "pressPlay": "Bu layihəni eşitmək üçün Səsləndir düyməsinə bas.",
@@ -324,7 +411,7 @@
     "forgot": "Parolu unutmusan?",
     "backToSignIn": "Girişə qayıt",
     "recoverNote": "Hesabı yaradanda saxladığın bərpa kodundan istifadə et. Sonra yeni kod alacaqsan.",
-    "signUpNote": "Əsl adını yazma: istifadəçi adını hamı görür. Planet e-poçtdan istifadə etmir, ona görə indi saxlamaq üçün bərpa kodu alacaqsan.",
+    "signUpNote": "Əsl adını yazma: istifadəçi adını hamı görür. Planet e-poçtunu soruşmur, ona görə indi yaxşı saxlamaq üçün bərpa kodu alacaqsan.",
     "setPassword": "Parolu yadda saxla",
     "changePassword": "Parolu dəyiş",
     "changePasswordNote": "Burada girişin açıq qalır, bütün başqa yerlərdə bağlanır.",

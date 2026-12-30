@@ -6,7 +6,8 @@
   },
   "pitch-staircase": {
     "label": "perde merdiveni",
-    "help": "Perde merdiveni'ni açmak için tıkla. İçindeki her perde ya da hertz bloğu bir basamaktır; bir oran ötesine yenisini eklemek için bir basamağa tıkla."
+    "help": "Perde merdiveni'ni açmak için tıkla. İçindeki her perde ya da hertz bloğu bir basamaktır; bir oran ötesine yenisini eklemek için bir basamağa tıkla.",
+    "searchWords": "oran, hertz, basamaklar"
   },
   "playChord": "Akoru çal",
   "playScale": "Yukarı ve aşağı çal",
@@ -30,6 +31,6 @@
   "toolDescription": "Adım adım bir dizi kur",
   "more": "Diğer işlemler",
   "stop": "Durdur",
-  "status": "Basamaklar: {count}. {ratio} kat daha tiz bir basamak eklemek için bir basamağa tıkla.",
-  "made": "Perde merdiveni eylemi yapıldı. Geri Al onu kaldırır."
+  "status": "Basamaklar: {count}. Frekansının {ratio} katında bir basamak eklemek için bir basamağa tıkla.",
+  "made": "Perde merdiveni eylemi yapıldı. Üst çubuktaki Geri Al onu kaldırır."
 }

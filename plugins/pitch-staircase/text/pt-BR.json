@@ -6,7 +6,8 @@
   },
   "pitch-staircase": {
     "label": "escada de alturas",
-    "help": "Clique para abrir a Escada de alturas. Cada bloco de altura ou hertz de dentro é um degrau; clique em um degrau para adicionar outro a uma proporção de distância."
+    "help": "Clique para abrir a Escada de alturas. Cada bloco de altura ou hertz de dentro é um degrau; clique em um degrau para adicionar outro a uma proporção de distância.",
+    "searchWords": "razão, hertz, degraus"
   },
   "playChord": "Tocar acorde",
   "playScale": "Tocar subindo e descendo",
@@ -30,6 +31,6 @@
   "toolDescription": "Monte uma escala degrau por degrau",
   "more": "Mais ações",
   "stop": "Parar",
-  "status": "Degraus: {count}. Clique em um degrau para adicionar outro {ratio} mais alto.",
+  "status": "Degraus: {count}. Clique em um degrau para adicionar outro com {ratio} vezes a frequência dele.",
   "made": "A ação da escada de alturas foi feita. Desfazer na barra de cima tira de volta."
 }

@@ -33,6 +33,7 @@
     "slots": {
       "file": "fichier"
     },
-    "help": "Enregistre en fichier LilyPond la musique que cette exécution a jouée jusqu'ici."
+    "help": "Enregistre en fichier LilyPond la musique que cette exécution a jouée jusqu'ici.",
+    "searchWords": "exporter, partition, télécharger"
   }
 }

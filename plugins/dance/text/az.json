@@ -1,1 +1,39 @@
-{}
+{
+  "title": "Rəqs",
+  "description": "Rəsmləri musiqi ilə birlikdə hərəkət etdirən bloklar.",
+  "palettes": {
+    "dance": "Rəqs"
+  },
+  "when-drum-plays": {
+    "label": "təbil çalınanda",
+    "slots": {
+      "drum": "təbil"
+    },
+    "options": {
+      "any": "istənilən təbil",
+      "kick": "pedallı təbil",
+      "snare": "kiçik təbil",
+      "clap": "əl çalma",
+      "hi-hat": "pedallı qoşa zil",
+      "tom": "tom təbili",
+      "bell": "zəng və ya sinc"
+    },
+    "help": "Başqa dəstədə təbil çalınan hər dəfə içindəki blokları icra edir. Onlar bitməmiş yenə çalınsa, əvvəldən başlayır. İçindəki blokların çaldığı səslər başqa rəqs bloklarını başlatmır.",
+    "searchWords": "rəqs, zərb, ritm, reaksiya, musiqi, vizual"
+  },
+  "when-note-plays": {
+    "label": "nota çalınanda",
+    "help": "Başqa dəstədə nota çalınan hər dəfə içindəki blokları icra edir, akkord üçün bir dəfə. Onlar bitməmiş başqa nota çalınsa, əvvəldən başlayır. İçindəki blokların çaldığı səslər başqa rəqs bloklarını başlatmır.",
+    "searchWords": "rəqs, melodiya, reaksiya, musiqi, vizual"
+  },
+  "music-loudness": {
+    "label": "musiqinin guruluğu",
+    "help": "Musiqinin indi nə qədər guruldadığı, 0-dan 100-ə qədər. Hər nota və təbil öz guruluğunda başlayır və bitənə yaxın 0-a enir. Birlikdə səslənənlərdən ən gurunun qiyməti götürülür.",
+    "searchWords": "səs, guru, sakit, rəqs, səviyyə"
+  },
+  "note-height": {
+    "label": "notanın yüksəkliyi",
+    "help": "Son notanın nə qədər yüksək olduğu, 0-dan (bəm) 100-ə (zil) qədər. C4 40-dır, hər oktava 20 artırır. Akkordda ən yüksək nota götürülür. Birinci notadan əvvəl 0-dır.",
+    "searchWords": "səsin yüksəkliyi, zil, bəm, rəqs, melodiya"
+  }
+}

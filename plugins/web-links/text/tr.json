@@ -1,6 +1,7 @@
 {
   "title": "Web bağlantıları",
   "description": "Başka projeleri bağlantıyla açar, uygulamayı açan sayfadan bir sayı alır ve ona bir sonuç geri gönderir.",
+  "privacy": "Bir bağlantı bu uygulamayı kullanılacak bir sayıyla ya da sonucun gönderileceği bir yerle açtıysa, bloklar sayıyı okuyabilir ve sonucu gönderebilir. Yalnızca bu uygulamanın kendi sitesine ve sunucusuna ulaşırlar.",
   "palettes": {
     "links": "Bağlantılar"
   },
@@ -9,7 +10,8 @@
     "slots": {
       "value": "değer"
     },
-    "help": "Bu uygulamayı açan sayfaya, bağlantısının outurl olarak verdiği adrese bir değer gönderir."
+    "help": "Bu uygulamayı açan sayfaya, bağlantısının outurl olarak verdiği adrese bir değer gönderir.",
+    "searchWords": "bağlantı, web, sayfa"
   },
   "link-input": {
     "label": "bağlantı girdisi",
@@ -20,7 +22,8 @@
     "slots": {
       "address": "adres"
     },
-    "help": "Bu uygulamanın bir projesini yeni sekmede açar, örneğin /?id=rain-song&run=true."
+    "help": "Bu uygulamanın bir projesini yeni sekmede açar, örneğin /?id=rain-song&run=true.",
+    "searchWords": "bağlantı, web, sayfa"
   },
   "open-palette": {
     "label": "palet aç",

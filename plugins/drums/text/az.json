@@ -65,21 +65,24 @@
     "slots": {
       "drum": "təbil"
     },
-    "help": "Təbil çalır. Notanın içində nota qədər davam edir; tək olanda 1/4 nota kimi səslənir."
+    "help": "Təbil çalır. Notanın içində nota qədər davam edir; tək olanda 1/4 nota kimi səslənir.",
+    "searchWords": "çal, səs, ritm, zərb aləti"
   },
   "set-drum": {
     "label": "təbili təyin et",
     "slots": {
       "drum": "təbil"
     },
-    "help": "İçindəki hər səs yüksəkliyi əvəzinə bu təbili eyni ritmlə çalır."
+    "help": "İçindəki hər səs yüksəkliyi əvəzinə bu təbili eyni ritmlə çalır.",
+    "searchWords": "zərb aləti, ritm, musiqi aləti"
   },
   "play-effect": {
     "label": "səs effekti",
     "slots": {
       "effect": "effekt"
     },
-    "help": "Səs effekti çalır. Notanın içində nota qədər davam edir; tək olanda 1/4 nota kimi səslənir."
+    "help": "Səs effekti çalır. Notanın içində nota qədər davam edir; tək olanda 1/4 nota kimi səslənir.",
+    "searchWords": "çal, səs, heyvan, pişik"
   },
   "play-noise": {
     "label": "küy",
@@ -91,7 +94,8 @@
       "white-noise": "ağ küy",
       "pink-noise": "çəhrayı küy",
       "brown-noise": "qəhvəyi küy"
-    }
+    },
+    "searchWords": "çal, səs, fışıltı, xışıltı"
   },
   "set-drum-volume": {
     "label": "təbilin guruluğunu təyin et",
@@ -99,7 +103,8 @@
       "drum": "təbil",
       "volume": "səsin guruluğu"
     },
-    "help": "Bundan sonra bu təbil bu səs guruluğunda çalır: 0 səssizdir, 100 ən gurdur. Başqa təbillər notanın guruluğunu saxlayır."
+    "help": "Bundan sonra bu təbil bu səs guruluğunda çalır: 0 səssizdir, 100 ən gurdur. Başqa təbillər notanın guruluğunu saxlayır.",
+    "searchWords": "guru, sakit, zərb aləti"
   },
   "fixed-drum": {
     "label": "təbil",
@@ -113,6 +118,6 @@
     "slots": {
       "drum": "təbil"
     },
-    "help": "Bundan sonra içindəki hər səs yüksəkliyi, harada gəlməsindən asılı olmayaraq, dəstə bitənə qədər əvəzinə bu təbili çalır."
+    "help": "Bundan sonra içinə qoyduğun hər səs yüksəkliyi, dəstənin qalan hissəsində harada gəlsə, onun yerinə bu təbil çalınır."
   }
 }

@@ -25,35 +25,40 @@
     "slots": {
       "steps": "addımlar"
     },
-    "help": "Tısbağanı irəli aparır. Qələmi aşağıdadırsa, xətt çəkir."
+    "help": "Tısbağanı irəli aparır. Qələmi aşağıdadırsa, xətt çəkir.",
+    "searchWords": "hərəkət, get, yeri, xətt"
   },
   "back": {
     "label": "geri get",
     "slots": {
       "steps": "addımlar"
     },
-    "help": "Tısbağanı dönmədən geri aparır. Qələmi aşağıdadırsa, xətt çəkir."
+    "help": "Tısbağanı dönmədən geri aparır. Qələmi aşağıdadırsa, xətt çəkir.",
+    "searchWords": "hərəkət, get, geriyə, əksinə"
   },
   "left": {
     "label": "sola dön",
     "slots": {
       "degrees": "dərəcə"
     },
-    "help": "Tısbağanı bu qədər dərəcə sola döndərir."
+    "help": "Tısbağanı bu qədər dərəcə sola döndərir.",
+    "searchWords": "dönmə, fırlat, bucaq, sol"
   },
   "right": {
     "label": "sağa dön",
     "slots": {
       "degrees": "dərəcə"
     },
-    "help": "Tısbağanı bu qədər dərəcə sağa döndərir."
+    "help": "Tısbağanı bu qədər dərəcə sağa döndərir.",
+    "searchWords": "dönmə, fırlat, bucaq, sağ"
   },
   "set-heading": {
     "label": "istiqaməti təyin et",
     "slots": {
       "degrees": "dərəcə"
     },
-    "help": "Tısbağanı bu tərəfə çevirir: 0 yuxarı, 90 sağ, 180 aşağı, 270 isə soldur."
+    "help": "Tısbağanı bu tərəfə çevirir: 0 yuxarı, 90 sağ, 180 aşağı, 270 isə soldur.",
+    "searchWords": "bucaq, dön, yönəlt"
   },
   "set-xy": {
     "label": "xy koordinatını təyin et",
@@ -61,7 +66,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Tısbağanı səhnədə bu yerə aparır. Orta x 0, y 0-dır."
+    "help": "Tısbağanı səhnədə bu yerə aparır. Orta x 0, y 0-dır.",
+    "searchWords": "hərəkət, keç, mövqe, yer"
   },
   "arc": {
     "label": "qövs",
@@ -69,7 +75,8 @@
       "angle": "bucaq",
       "radius": "radius"
     },
-    "help": "Tısbağanı dairənin bir hissəsi boyunca aparır. Müsbət bucaq sağa, mənfi bucaq sola əyilir."
+    "help": "Tısbağanı dairənin bir hissəsi boyunca aparır. Müsbət bucaq sağa, mənfi bucaq sola əyilir.",
+    "searchWords": "dairə, əyri, yuvarlaq"
   },
   "bezier": {
     "label": "bezier",
@@ -77,7 +84,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Bu yerə 1 və 2 idarəetmə nöqtələrinə doğru çəkilən hamar əyri çəkir."
+    "help": "Bu yerə 1 və 2 idarəetmə nöqtələrinə doğru çəkilən hamar əyri çəkir.",
+    "searchWords": "əyri, hamar"
   },
   "control-point-1": {
     "label": "idarəetmə nöqtəsi 1",
@@ -97,7 +105,8 @@
   },
   "clear": {
     "label": "təmizlə",
-    "help": "Bu tısbağanın rəsmini təmizləyir və onu təzə qələmlə evə göndərir. Başqa tısbağaların rəsmləri qalır."
+    "help": "Bu tısbağanın rəsmini təmizləyir və onu təzə qələmlə evə göndərir. Başqa tısbağaların rəsmləri qalır.",
+    "searchWords": "sil, poz, sıfırla"
   },
   "wrap": {
     "label": "ekran sərhədindən keçid",
@@ -108,7 +117,8 @@
       "on": "yanılı",
       "off": "sönülü"
     },
-    "help": "Ekran sərhədindən keçid yanılı olanda, içindəki bloklar üçün səhnənin bir kənarından çıxan tısbağa o biri tərəfdən geri gəlir."
+    "help": "Ekran sərhədindən keçid yanılı olanda, içindəki bloklar üçün səhnənin bir kənarından çıxan tısbağa o biri tərəfdən geri gəlir.",
+    "searchWords": "kənar, ətraf, dolan"
   },
   "x": {
     "label": "x koordinatı",
@@ -120,72 +130,84 @@
   },
   "heading": {
     "label": "istiqamət",
-    "help": "Tısbağanın baxdığı tərəfi dərəcə ilə verir: 0 yuxarı, 90 isə sağdır."
+    "help": "Tısbağanın baxdığı tərəfi dərəcə ilə verir: 0 yuxarı, 90 isə sağdır.",
+    "searchWords": "bucaq, yön"
   },
   "pen-up": {
     "label": "qələmi qaldır",
-    "help": "Qələmi qaldırır, beləliklə tısbağa çəkmədən hərəkət edir."
+    "help": "Qələmi qaldırır, beləliklə tısbağa çəkmədən hərəkət edir.",
+    "searchWords": "çəkməyi dayandır, qaldır"
   },
   "pen-down": {
     "label": "qələmi endir",
-    "help": "Qələmi endirir, beləliklə tısbağa hərəkət etdikcə çəkir."
+    "help": "Qələmi endirir, beləliklə tısbağa hərəkət etdikcə çəkir.",
+    "searchWords": "çək, çəkməyə başla"
   },
   "set-pen-size": {
     "label": "qələmin ölçüsünü təyin et",
     "slots": {
       "size": "ölçü"
     },
-    "help": "Qələmin nə qədər qalın çəkdiyini dəyişir."
+    "help": "Qələmin nə qədər qalın çəkdiyini dəyişir.",
+    "searchWords": "qalınlıq, xətt, en, qalın"
   },
   "set-color": {
     "label": "rəngi təyin et",
     "slots": {
       "color": "rəng"
     },
-    "help": "Qələmin rəngini dəyişir."
+    "help": "Qələmin rəngini dəyişir.",
+    "searchWords": "rəng, boya, qələm, çək"
   },
   "set-hue": {
     "label": "rəng tonunu təyin et",
     "slots": {
       "hue": "rəng tonu"
     },
-    "help": "Qələmin rəngini rəng çarxı üzrə dəyişir, 0-dan 100-ə qədər: 0 qırmızı, 20 sarı, 40 yaşıl, 70 göy, 90 isə bənövşəyidir."
+    "help": "Qələmin rəngini rəng çarxı üzrə dəyişir, 0-dan 100-ə qədər: 0 qırmızı, 20 sarı, 40 yaşıl, 70 göy, 90 isə bənövşəyidir.",
+    "searchWords": "rəng, göy qurşağı"
   },
   "set-shade": {
     "label": "çaları təyin et",
     "slots": {
       "shade": "çalar"
     },
-    "help": "Qələmin rəngini tünddən açığa dəyişir: 0 qara, 50 rəngin özü, 100 isə ağdır."
+    "help": "Qələmin rəngini tünddən açığa dəyişir: 0 qara, 50 rəngin özü, 100 isə ağdır.",
+    "searchWords": "açıq, tünd, parlaqlıq"
   },
   "set-grey": {
     "label": "bozluğu təyin et",
     "slots": {
       "grey": "boz"
     },
-    "help": "Qələm rənginin nə qədər parlaq olduğunu dəyişir: 0 boz, 100 isə tam rəngdir."
+    "help": "Qələm rənginin nə qədər parlaq olduğunu dəyişir: 0 boz, 100 isə tam rəngdir.",
+    "searchWords": "boz, rəng, doyma"
   },
   "set-translucency": {
     "label": "şəffaflığı təyin et",
     "slots": {
       "translucency": "şəffaflıq"
     },
-    "help": "Qələmin nə qədər şəffaf olduğunu dəyişir: 0 tam görünür, 100 heç görünmür."
+    "help": "Qələmin nə qədər şəffaf olduğunu dəyişir: 0 tam görünür, 100 heç görünmür.",
+    "searchWords": "şəffaf, qeyri-şəffaflıq"
   },
   "fill": {
     "label": "doldur",
-    "help": "Tısbağanın içindəki bloklarla çəkdiyi fiquru qələmin rəngi ilə doldurur."
+    "help": "Tısbağanın içindəki bloklarla çəkdiyi fiquru qələmin rəngi ilə doldurur.",
+    "searchWords": "boya, fiqur, bütöv"
   },
   "hollow-line": {
     "label": "içi boş xətt",
-    "help": "İçindəki bloklar üçün içi boş xətlər çəkir."
+    "help": "İçindəki bloklar üçün içi boş xətlər çəkir.",
+    "searchWords": "kontur, boş"
   },
   "set-font": {
     "label": "şrifti təyin et",
     "slots": {
       "font": "şrift"
     },
-    "help": "'yaz' blokunun istifadə etdiyi şrifti dəyişir."
+    "help": "'yaz' blokunun istifadə etdiyi şrifti dəyişir.",
+    "searchWords": "mətn, hərflər, yazı növü"
   },
   "write": {
     "label": "yaz",
@@ -193,7 +215,8 @@
       "text": "mətn",
       "size": "ölçü"
     },
-    "help": "Səhnədə tısbağanın olduğu yerdə, tısbağanın baxdığı tərəfə mətn yazır."
+    "help": "Səhnədə tısbağanın olduğu yerdə, tısbağanın baxdığı tərəfə mətn yazır.",
+    "searchWords": "mətn, sözlər, etiket"
   },
   "color": {
     "label": "rəng",
@@ -272,6 +295,7 @@
       "grey": "boz",
       "pen-size": "qələmin ölçüsü"
     },
-    "help": "Bu ədədi tısbağanın dəyərlərindən birinə açarı ilə əlavə edir, məsələn qələmin ölçüsünə. Çıxmaq üçün mənfi ədəd istifadə et."
+    "help": "Bu ədədi tısbağanın dəyərlərindən birinə açarı ilə əlavə edir, məsələn qələmin ölçüsünə. Çıxmaq üçün mənfi ədəd istifadə et.",
+    "searchWords": "əlavə et, artır, böyüt, qalınlaşdır"
   }
 }

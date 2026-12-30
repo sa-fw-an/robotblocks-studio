@@ -1,6 +1,7 @@
 {
   "title": "Mitspielen",
   "description": "Dein Lied kommt auf ein Klavier herunter und du spielst eine Stimme davon, mit deinen Tasten oder einem MIDI-Klavier.",
+  "privacy": "Ein MIDI-Klavier wird nur benutzt, solange dieses Werkzeug offen ist und du es erlaubt hast. Die App liest, welche Tasten du drückst, und sendet das nirgendwohin.",
   "toolLine": "Spiele eine Stimme deines Liedes auf dem Klavier",
   "play-along": {
     "label": "mitspielen",

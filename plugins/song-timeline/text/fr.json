@@ -1,3 +1,107 @@
 {
-  "turtleNumber": "tortue {number}"
+  "title": "Frise du morceau",
+  "description": "Vois ton morceau de gauche à droite, et déplace, répète, copie et nomme ses parties.",
+  "toolLine": "Ton morceau de gauche à droite, partie par partie",
+  "play": "Jouer",
+  "stop": "Arrêter",
+  "undo": "Annuler",
+  "song": "Le morceau, de gauche à droite",
+  "reading": "Lecture de ton morceau…",
+  "turtleNumber": "tortue {number}",
+  "emptyRow": "Rien ici pour l'instant",
+  "otherBlocks": "Autres blocs",
+  "newPartName": "partie {number}",
+  "once": "une fois",
+  "times": "{count} fois",
+  "oneBar": "mesure {first}",
+  "bars": "mesures {first} à {last}",
+  "playsOn": "continue ici sans fin",
+  "stopsHere": "arrêté par une erreur",
+  "songChanged": "Le morceau a changé avant que tu lâches, donc rien n'a été déplacé.",
+  "chosen": "Le rectangle choisi",
+  "add": {
+    "which": "Partie à ajouter",
+    "newPart": "Nouvelle partie",
+    "add": "Ajouter"
+  },
+  "repeat": {
+    "label": "Combien de fois elle joue",
+    "less": "Jouer une fois de moins",
+    "more": "Jouer une fois de plus"
+  },
+  "actions": {
+    "playFrom": "Jouer à partir d'ici",
+    "loop": "Boucle",
+    "copy": "Copier",
+    "rename": "Renommer",
+    "makePart": "En faire une partie",
+    "show": "Voir ses blocs",
+    "remove": "Enlever"
+  },
+  "rename": {
+    "title": "Renommer « {name} »",
+    "name": "Nouveau nom",
+    "confirm": "Renommer",
+    "cancel": "Annuler",
+    "empty": "Écris d'abord un nom.",
+    "taken": "Une autre partie a ce nom. Essaies-en un autre."
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Agrandir",
+    "out": "Dézoomer"
+  },
+  "noStart": {
+    "words": "Pas encore de morceau ici. Un morceau commence par un bloc commencer et une première partie.",
+    "button": "Commencer un morceau"
+  },
+  "noParts": {
+    "words": "Rien dans ce morceau ne prend encore de temps. Ajoute une première partie, puis mets-y tes notes.",
+    "button": "Ajouter une première partie"
+  },
+  "pile": {
+    "words": "Ce morceau est une seule longue pile de blocs. Fais-en une partie : tu pourras la répéter, la copier et en mettre d'autres à côté."
+  },
+  "status": {
+    "choose": "Choisis un rectangle pour le changer.",
+    "move": "Glisse le rectangle pour le déplacer. Au clavier, garde Maj enfoncée et appuie sur la flèche gauche ou droite.",
+    "failed": "Un bloc s'est arrêté sur une erreur, donc certains rectangles ne sont peut-être pas aussi longs qu'ils devraient.",
+    "drag": "Glisse le rectangle pour le déplacer."
+  },
+  "done": {
+    "movedBefore": "« {name} » joue maintenant avant « {next} ».",
+    "movedToEnd": "« {name} » joue maintenant à la fin.",
+    "movedBeforePastSetting": "« {name} » joue maintenant avant « {next} ». La partie est passée de l'autre côté d'un bloc qui change le son, donc elle peut sonner autrement.",
+    "movedToEndPastSetting": "« {name} » joue maintenant à la fin. La partie est passée de l'autre côté d'un bloc qui change le son, donc elle peut sonner autrement.",
+    "isFirst": "« {name} » est déjà la première partie.",
+    "isLast": "« {name} » est déjà la dernière partie.",
+    "staysLast": "Rien ne peut jouer après « {name} », donc cette partie reste à la fin.",
+    "repeated": "« {name} » joue maintenant {count} fois.",
+    "playsOnce": "« {name} » joue maintenant une fois.",
+    "copied": "« {name} » est copiée, juste après elle-même.",
+    "removed": "« {name} » n'est plus dans le morceau. Son bloc action est toujours dans le projet.",
+    "removedBlocks": "Les blocs ne sont plus dans le morceau.",
+    "madePart": "Ces blocs sont maintenant « {name} ».",
+    "added": "« {name} » est dans le morceau.",
+    "renamed": "« {name} » s'appelle maintenant « {newName} »."
+  },
+  "cannot": {
+    "playing": "Appuie d'abord sur Arrêter. Les blocs qui jouent maintenant ne peuvent pas passer dans une partie.",
+    "returns": "Ces blocs contiennent un bloc renvoyer, qui ferait autre chose dans une partie.",
+    "stops": "Ces blocs contiennent un bloc arrêter, qui finirait la partie et pas le morceau.",
+    "input": "Ces blocs utilisent une entrée, qui n'aurait pas de valeur dans une partie.",
+    "pickup": "Ces blocs règlent l'anacrouse, qui doit rester avec le bloc commencer.",
+    "changesBlocks": "Ce projet a des blocs qui changent d'autres blocs, donc en déplacer pourrait changer ce qu'il fait.",
+    "unknownBlock": "Un bloc ici appartient à une extension désactivée. Active-la d'abord.",
+    "playFrom": "Impossible de jouer à partir d'ici : le programme n'y arrive jamais, ou cela ne prend pas de temps."
+  },
+  "steps": {
+    "move": "Déplacer une partie",
+    "repeat": "Répéter une partie",
+    "copy": "Copier une partie",
+    "remove": "Enlever une partie",
+    "add": "Ajouter une partie",
+    "makePart": "Créer une partie",
+    "rename": "Renommer une partie"
+  }
 }

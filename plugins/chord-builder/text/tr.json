@@ -9,7 +9,8 @@
     "slots": {
       "bars": "ölçü"
     },
-    "help": "Akor yapıcıyı bu kadar ölçüyle açmak için tıkla; 2, 3 ya da 6 seçmezsen her ölçü 4 vuruştur. İçindeki bir tonu ayarla bloğu başladığı tonu seçer."
+    "help": "Akor yapıcıyı bu kadar ölçüyle açmak için tıkla; 2, 3 ya da 6 seçmezsen her ölçü 4 vuruştur. İçindeki bir tonu ayarla bloğu başladığı tonu seçer.",
+    "searchWords": "armoni, akorlar"
   },
   "play": "Çal",
   "stop": "Durdur",
@@ -178,9 +179,11 @@
     "makeChords": "Akor blokları yap",
     "changeKey": "Tonu değiştir"
   },
+  "toolDescription": "Bir akor dizisi kur",
   "more": "Diğer işlemler",
   "status": "{key}: {beats} vuruştan {placed} tanesinde akor var",
   "playingStatus": "Ölçü {bar}, vuruş {beat} çalıyor",
   "made": "Akor blokları yapıldı. Geri Al onları kaldırır.",
+  "updated": "Akor blokları güncellendi. Geri Al eski hâline döndürür.",
   "cutOff": "Artık sığmayan akorlar: {count}. Saklanırlar ve daha çok vuruş ya da ölçüyle geri gelirler."
 }

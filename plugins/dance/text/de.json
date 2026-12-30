@@ -1,1 +1,39 @@
-{}
+{
+  "title": "Tanz",
+  "description": "Blöcke, mit denen sich Zeichnungen zur Musik bewegen.",
+  "palettes": {
+    "dance": "Tanz"
+  },
+  "when-drum-plays": {
+    "label": "wenn eine Trommel spielt",
+    "slots": {
+      "drum": "Trommel"
+    },
+    "options": {
+      "any": "jede Trommel",
+      "kick": "Bassdrum",
+      "snare": "kleine Trommel",
+      "clap": "Klatschen",
+      "hi-hat": "Hi-Hat",
+      "tom": "Tom-Tom",
+      "bell": "Glocke oder Becken"
+    },
+    "help": "Führt die Blöcke darin jedes Mal aus, wenn in einem anderen Stapel eine Trommel spielt. Spielt sie wieder, bevor die Blöcke fertig sind, beginnen sie noch einmal von oben. Was die Blöcke darin spielen, startet keine anderen Tanz-Blöcke.",
+    "searchWords": "tanzen, Schlag, Rhythmus, reagieren, Musik, Bild"
+  },
+  "when-note-plays": {
+    "label": "wenn eine Note spielt",
+    "help": "Führt die Blöcke darin jedes Mal aus, wenn in einem anderen Stapel eine Note spielt, bei einem Akkord nur einmal. Spielt eine weitere Note, bevor die Blöcke fertig sind, beginnen sie noch einmal von oben. Was die Blöcke darin spielen, startet keine anderen Tanz-Blöcke.",
+    "searchWords": "tanzen, Melodie, reagieren, Musik, Bild"
+  },
+  "music-loudness": {
+    "label": "Musiklautstärke",
+    "help": "Wie laut die Musik gerade ist, von 0 bis 100. Jede Note und jede Trommel beginnt mit ihrer Lautstärke und klingt bis zu ihrem Ende auf 0 ab. Von allem, was klingt, zählt das Lauteste.",
+    "searchWords": "Lautstärke, laut, leise, tanzen, Pegel"
+  },
+  "note-height": {
+    "label": "Notenhöhe",
+    "help": "Wie hoch die letzte Note war, von 0 (tief) bis 100 (hoch). C4 ist 40, und jede Oktave sind 20 mehr. Bei einem Akkord zählt die höchste Note. 0 vor der ersten Note.",
+    "searchWords": "Tonhöhe, hoch, tief, tanzen, Melodie"
+  }
+}

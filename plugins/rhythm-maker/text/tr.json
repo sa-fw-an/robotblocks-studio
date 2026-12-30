@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "ritim yapıcı",
-    "help": "Ritim yapıcı'yı açmak için tıkla. İçindeki her davul ayarla ya da enstrümanı ayarla bloğu, içindeki ritim blokları kadar uzun bir cetvel yapar."
+    "help": "Ritim yapıcı'yı açmak için tıkla. İçindeki her davul ayarla ya da enstrümanı ayarla bloğu, içindeki ritim blokları kadar uzun bir cetvel yapar.",
+    "searchWords": "vuruş, davul makinesi, desen"
   },
   "tool": {
     "rulers": "Cetveller",
@@ -29,8 +30,8 @@
     "tapNow": "Düğmeyle ya da boşluk tuşuyla vur. Uzatmak için son vuruşu basılı tut. Enter ritmi tutar, Escape bırakır.",
     "rhythmName": "ritim",
     "drumAction": "{drum} eylemi",
-    "madeRhythms": "Ritim eylemi yapıldı. Geri Al onu kaldırır.",
-    "madeDrumMachine": "Davul makinesi eylemleri yapıldı. Geri Al onları kaldırır.",
+    "madeRhythms": "Ritim eylemi yapıldı. Üst çubuktaki Geri Al onu kaldırır.",
+    "madeDrumMachine": "Davul makinesi eylemleri yapıldı. Üst çubuktaki Geri Al onları kaldırır.",
     "circleView": "Daire görünümü",
     "circle": "Halka şeklinde cetveller, üstten başlayarak saat yönünde çalar",
     "ringOrder": "Ortadan dışarıya halkalar:",

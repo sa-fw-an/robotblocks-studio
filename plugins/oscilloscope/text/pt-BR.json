@@ -3,7 +3,8 @@
   "description": "Veja agora a forma do som de cada tartaruga, como ondas em movimento.",
   "oscilloscope": {
     "label": "osciloscópio",
-    "help": "Clique para abrir o Osciloscópio: a forma do som de cada tartaruga agora."
+    "help": "Clique para abrir o Osciloscópio: a forma do som de cada tartaruga agora.",
+    "searchWords": "onda, forma de onda, ver o som"
   },
   "zoomIn": "Ampliar",
   "zoomOut": "Reduzir",

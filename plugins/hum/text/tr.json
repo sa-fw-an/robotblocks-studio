@@ -1,21 +1,57 @@
 {
+  "title": "Mırıldanarak blok yap",
+  "description": "Bir ezgi mırıldan, söyle ya da ıslıkla çal; nota blokları olarak al.",
+  "toolLine": "Bir ezgi mırıldan ve blok olarak sakla",
+  "record": "Kaydet",
   "stop": "Durdur",
   "play": "Çal",
   "makeBlocks": "Blok yap",
   "updateBlocks": "Blokları güncelle",
   "more": "Diğer işlemler",
+  "fitKey": "Projenin tonuna taşı",
   "octaveUp": "Oktav yukarı",
   "octaveDown": "Oktav aşağı",
   "clear": "Temizle",
   "tempo": "Tempo (dakikadaki vuruş)",
+  "howTo": "Kaydet'e bas, sonra bir ezgi mırıldan, söyle ya da ıslıkla çal. \"Da da da\" diye söylersen her nota kolayca duyulur.",
+  "privacy": "Sesin bu cihazda kalır. Ses kaydı saklanmaz ve hiçbir yere gönderilmez: projene yalnızca notalar girer.",
+  "notes": "Ezginin notaları",
   "rest": "sus",
+  "note": "Nota {number}: {pitch}, {length}",
+  "selected": "{number} / {count}: {pitch}",
+  "lower": "Daha pes",
+  "higher": "Daha tiz",
+  "length": "Notanın uzunluğu",
   "split": "Böl",
+  "join": "Sonrakiyle birleştir",
   "delete": "Sil",
   "steps": {
     "makeNotes": "Nota blokları yap"
   },
   "status": {
+    "ready": "Dinlemeye hazır.",
+    "asking": "Tarayıcın sorarsa mikrofona izin ver.",
+    "listening": "Dinliyor. Işıklarla birlikte ya da kendi hızında mırıldan.",
+    "playing": "Ezgin çalıyor.",
+    "oneNote": "1 nota.",
+    "notes": "{count} nota.",
+    "ownTempo": "Dakikada yaklaşık {tempo} vuruşla mırıldandın, bu yüzden tempo artık {tempo}.",
     "made": "Nota blokları yapıldı. Geri Al onları kaldırır.",
-    "updated": "Nota blokları güncellendi. Geri Al eski haline döndürür."
+    "updated": "Nota blokları güncellendi. Geri Al eski haline döndürür.",
+    "fitted": "Ezgin projenin tonuna taşındı.",
+    "fits": "Ezgin projenin tonuna zaten olabildiğince uyuyor."
+  },
+  "ended": {
+    "play": "Program başladığı için kayıt durdu.",
+    "longest": "Kayıt 3 dakika sonra durdu, en fazla bu kadar sürebilir.",
+    "left": "Sayfadan ayrıldığın için kayıt durdu.",
+    "unplugged": "Mikrofon kapandığı için kayıt durdu."
+  },
+  "problem": {
+    "refused": "Mikrofona izin verilmedi. Tarayıcında bu sayfa için izin ver, sonra yeniden Kaydet'e bas.",
+    "missing": "Mikrofon bulunamadı. Bir mikrofon tak, sonra yeniden Kaydet'e bas.",
+    "busy": "Mikrofon şu anda kullanılamıyor. Başka bir uygulama kullanıyor olabilir.",
+    "silent": "Hiçbir şey duyulmadı. Mikrofonunun açık olduğundan emin ol ve ona yaklaş.",
+    "noNotes": "Net bir nota duyulmadı. Daha sessiz bir yerde, biraz daha yüksek sesle mırıldan."
   }
 }

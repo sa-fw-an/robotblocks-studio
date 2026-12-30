@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "créateur de rythme",
-    "help": "Clique dessus pour ouvrir le Créateur de rythme. Chaque bloc définir le tambour ou définir l'instrument à l'intérieur crée une règle, aussi longue que les blocs rythme qu'il contient."
+    "help": "Clique dessus pour ouvrir le Créateur de rythme. Chaque bloc définir le tambour ou définir l'instrument à l'intérieur crée une règle, aussi longue que les blocs rythme qu'il contient.",
+    "searchWords": "rythme, boîte à rythmes, motif"
   },
   "tool": {
     "rulers": "Règles",

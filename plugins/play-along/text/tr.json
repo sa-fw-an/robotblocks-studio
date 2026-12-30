@@ -1,6 +1,7 @@
 {
   "title": "Birlikte çal",
   "description": "Şarkın bir piyanoya doğru iner ve sen bir bölümünü tuşlarınla ya da bir MIDI piyanoyla çalarsın.",
+  "privacy": "Bir MIDI piyano, sen izin verdikten sonra, yalnızca bu araç açıkken kullanılır. Uygulama hangi tuşlara bastığını okur ve bunu hiçbir yere göndermez.",
   "toolLine": "Şarkının bir bölümünü piyanoda çal",
   "play-along": {
     "label": "birlikte çal",

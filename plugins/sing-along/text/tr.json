@@ -1,1 +1,45 @@
-{}
+{
+  "title": "Karaoke",
+  "description": "Şarkının sözlerini büyük harflerle gösterir ve söylendikçe her birini aydınlatır.",
+  "toolLine": "Aydınlandıkça şarkının sözlerini söyle",
+  "start": "Söyle",
+  "stop": "Durdur",
+  "resume": "Sürdür",
+  "addExample": "Örnek şarkı ekle",
+  "full": "Tam ekran",
+  "leaveFull": "Tam ekrandan çık",
+  "fullRefused": "Bu tarayıcı tüm ekranı kullanamıyor, bu yüzden sözler sayfayı kaplıyor. Geri dönmek için Escape'e ya da Tam ekrandan çık'a bas.",
+  "startsIn": "Başlamasına {seconds}",
+  "singingIn": "Sözlerin başlamasına {seconds}",
+  "allWords": "Tüm sözler",
+  "wordsComing": "Sözler söylendikçe burada görünür.",
+  "voiceLabel": "Kimin sözleri",
+  "everyVoice": "Herkes",
+  "voiceNumber": "Ses {number}",
+  "verseLabel": "Kıta",
+  "verseTurns": "Kıtalar sırayla",
+  "verseNumber": "Kıta {number}",
+  "empty": {
+    "title": "Bu projede henüz söylenecek söz yok.",
+    "first": "Bir nota bloğunun içine, perdesinin altına bir yazdır bloğu koy.",
+    "second": "O notada söylenen sözü yaz. Söz sonraki notada sürüyorsa sonuna - koy, örneğin gü- ve neş.",
+    "orExample": "Ya da nasıl yapıldığını görmek için örnek bir şarkı ekle."
+  },
+  "status": {
+    "empty": "Henüz söylenecek söz yok.",
+    "reading": "Sözler okunuyor…",
+    "ready": "Söylemeye hazır.",
+    "singing": "Söyleniyor.",
+    "paused": "Duraklatıldı.",
+    "surprise": "Bu şarkı her seferinde biraz farklıdır, bu yüzden sözleri söylendikçe görünür.",
+    "someVoices": "Burada çok sayıda ses söylüyor, bu yüzden sıradaki üçünün sözleri görünür. Yalnızca birinin sözlerini görmek için bir ses seç.",
+    "cut": "Bu şarkı çok uzun sürüyor. Sonraki sözleri söylendikçe görünür.",
+    "noPlay": "Çal'a basınca hiçbir şey başlamıyor. Önce notaları bir başlangıç bloğunun içine koy."
+  },
+  "example": {
+    "words": "Gel, söy- le, gel, söy- le, el- le- ri- ni çırp ve say. Gün ye- ni, gök ma- vi, bu şar- kı se- nin, be- nim."
+  },
+  "steps": {
+    "example": "Örnek şarkı ekle"
+  }
+}

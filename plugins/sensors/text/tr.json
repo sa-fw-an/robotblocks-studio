@@ -15,18 +15,21 @@
     "slots": {
       "key": "tuş"
     },
-    "help": "Program çalışırken her tuşa basıldığında kümesini çalıştırır. a ya da ArrowUp gibi bir tuş yaz veya herhangi bir tuş için boş bırak."
+    "help": "Program çalışırken her tuşa basıldığında kümesini çalıştırır. a ya da ArrowUp gibi bir tuş yaz veya herhangi bir tuş için boş bırak.",
+    "searchWords": "klavye, olay, bas"
   },
   "when-clicked": {
     "label": "sahneye tıklanınca",
-    "help": "Program çalışırken sahneye her tıklandığında kümesini çalıştırır."
+    "help": "Program çalışırken sahneye her tıklandığında içindeki blokları çalıştırır.",
+    "searchWords": "olay, fare, bas, dokun"
   },
   "when-turtle-clicked": {
     "label": "kaplumbağaya tıklanınca",
     "slots": {
       "turtle": "kaplumbağa"
     },
-    "help": "Bir kaplumbağaya tıklandığında kümesini çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak."
+    "help": "Bir kaplumbağaya tıklandığında içindeki blokları çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak.",
+    "searchWords": "olay, fare, bas, dokun"
   },
   "when-cursor-over": {
     "label": "imleç kaplumbağanın üstüne gelince",
@@ -58,7 +61,8 @@
   },
   "key": {
     "label": "tuş",
-    "help": "Basılan son tuş, örneğin a ya da ArrowLeft. Bir tuşa basılana kadar boştur."
+    "help": "Basılan son tuş, örneğin a ya da ArrowLeft. Bir tuşa basılana kadar boştur.",
+    "searchWords": "klavye, bas"
   },
   "key-code": {
     "label": "tuş kodu",
@@ -66,23 +70,28 @@
   },
   "mouse-x": {
     "label": "imleç x",
-    "help": "Farenin sahnede soldan sağa nerede olduğu. Fare sahnenin dışındayken 0."
+    "help": "Farenin sahnede soldan sağa nerede olduğu. Fare sahnenin dışındayken 0.",
+    "searchWords": "fare, konum, dokun"
   },
   "mouse-y": {
     "label": "imleç y",
-    "help": "Farenin sahnede aşağıdan yukarıya nerede olduğu. Fare sahnenin dışındayken 0."
+    "help": "Farenin sahnede aşağıdan yukarıya nerede olduğu. Fare sahnenin dışındayken 0.",
+    "searchWords": "fare, konum, dokun"
   },
   "mouse-down": {
     "label": "fare düğmesi",
-    "help": "Sahnede fare düğmesine basılıyken evet."
+    "help": "Sahnede fare düğmesine basılıyken evet.",
+    "searchWords": "tıkla, bas, dokun"
   },
   "time": {
     "label": "zaman",
-    "help": "Bu iş parçacığının kaç saniyedir çalıştığı."
+    "help": "Bu iş parçacığının kaç saniyedir çalıştığı.",
+    "searchWords": "saat, kronometre, saniye"
   },
   "pixel-color": {
     "label": "piksel rengi",
-    "help": "Kaplumbağanın altındaki sahne rengi, 0 ile 100 arasında bir renk tonu olarak."
+    "help": "Kaplumbağanın altındaki sahne rengi, 0 ile 100 arasında bir renk tonu olarak.",
+    "searchWords": "renk, dokunma, algıla"
   },
   "pixel-red": {
     "label": "piksel kırmızı",
@@ -101,10 +110,12 @@
     "slots": {
       "question": "soru"
     },
-    "help": "Bir pencerede bir soru gösterir ve yanıtlanana kadar bekler. Sonra yanıt bloğu yazılanı verir."
+    "help": "Bir pencerede bir soru gösterir ve yanıtlanana kadar bekler. Sonra yanıt bloğu yazılanı verir.",
+    "searchWords": "soru, girdi, yaz"
   },
   "answer": {
     "label": "yanıt",
-    "help": "Bu iş parçacığında bir sor bloğuna yazılan son yanıt: sayı gibi okunuyorsa sayı, değilse metin. Hiç yanıt yokken 0."
+    "help": "Bu iş parçacığında bir sor bloğuna yazılan son yanıt: sayı gibi okunuyorsa sayı, değilse metin. Hiç yanıt yokken 0.",
+    "searchWords": "cevap, girdi, yazılan"
   }
 }

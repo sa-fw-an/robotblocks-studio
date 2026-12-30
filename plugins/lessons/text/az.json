@@ -17,7 +17,8 @@
     "done": "Bitdi",
     "islandBadges": "Ada nişanları",
     "badgeCount": "{total} nişandan {count}",
-    "continue": "Səyahətə davam et"
+    "continue": "Səyahətə davam et",
+    "start": "Səyahətə başla"
   },
   "lesson": {
     "check": "İşimi yoxla",
@@ -34,9 +35,11 @@
     "loaded": "Dərsin blokları iş sahəndədir.",
     "turnOn": "Aç",
     "needsPlugins": "Bu dərs üçün bu plaginlər açıq olmalıdır: {plugins}.",
+    "askReplace": "Bu dərsi açsan, o, bu layihəni əvəz edəcək. Layihən əvvəlcə yadda saxlama nöqtəsi kimi və ya Bu yaxında silinənlər bölməsində saxlanılır. Davam edilsin?",
     "replace": "Dərsi aç",
     "cancel": "Ləğv et",
-    "more": "Başqa əməliyyatlar"
+    "more": "Başqa əməliyyatlar",
+    "openFailed": "Dərs açılmadı. Brauzerində yer qalmamış ola bilər."
   },
   "result": {
     "doneTitle": "Dərs tamamlandı",
@@ -54,8 +57,8 @@
     "placeholder": "Mən kəşf etdim ki…",
     "save": "Yadda saxla",
     "skip": "Keç",
-    "saved": "Kəşfiyyatçı Kitabında yeni bir xatirə var.",
-    "skipped": "Kəşfiyyatçı Kitabı yazmaq istədiyin hər an üçün boş bir səhifə hazır saxlayır."
+    "saved": "Kəşfiyyatçı Gündəliyində yeni bir xatirə var.",
+    "skipped": "Ötürüldü. İstədiyin vaxt Kəşfiyyatçı Gündəliyinə xatirə əlavə edə bilərsən."
   },
   "journal": {
     "title": "Mənim Kəşfiyyatçı Kitabım",
@@ -93,8 +96,12 @@
     "delete": "Sil",
     "edit": "Redaktə et",
     "added": "Kitabına əlavə edildi.",
-    "updated": "Kəşfiyyatçı Kitabın yeni variantı yadda saxlayır.",
-    "removed": "Kitabından çıxarıldı."
+    "updated": "Dəyişikliyin yadda saxlandı.",
+    "removed": "Kitabından çıxarıldı.",
+    "deleteNoteTitle": "Bu qeyd silinsin?",
+    "deleteNoteQuestion": "“{title}” və içində yazılan hər şey həmişəlik silinəcək.",
+    "deleteEntryTitle": "Bu yazı silinsin?",
+    "deleteEntryQuestion": "Burada yazdıqların həmişəlik silinəcək."
   },
   "story": {
     "1": "Hər macəraya bir komanda lazımdır! Lyra qorxmaz bir kəşfiyyatçıdır, Choon isə onun hər yerdə gizlənmiş melodiyaları eşidə bilən şən musiqi robotudur.",
@@ -164,7 +171,7 @@
         "makeLonger": {
           "title": "Uzat",
           "text": "Mahnını uzatmaq üçün onun ardınca daha bir icra et bloku əlavə edə, sevdiyin əməliyyatı təkrarlaya və ya yenidən çalmazdan əvvəl əməliyyatın içinə daha çox nota qoya bilərsən.",
-          "why": "Belə olanda melodiya əsas fikri dəyişmədən daha uzun yol gedir."
+          "why": "Bir çox mahnı artıq tanıdığın hissəni təkrarlamaqla uzanır."
         },
         "renameChunks": {
           "title": "Əməliyyatların adını dəyiş",
@@ -232,7 +239,7 @@
         "makeLonger": {
           "title": "Daha uzun cığır sal",
           "text": "Cığırı uzatmaq üçün daha bir icra et bloku əlavə edə, sevdiyin Sakura əməliyyatını təkrarlaya və ya yenidən istifadə etməzdən əvvəl əməliyyatın içinə daha çox nota qoya bilərsən.",
-          "why": "Daha uzun cığır melodiyaya çiçəkləmək üçün daha çox vaxt verir, naxış isə yenə bağlı qalır."
+          "why": "Bir hissə yenidən qayıdanda daha uzun melodiya yenə bir mahnı kimi səslənir."
         }
       },
       "notYet": {
@@ -438,7 +445,7 @@
         "useBox": {
           "title": "Tərəfləri qutuda saxla",
           "text": "Təkrarla blokunun üstünə təyin et bloku qoy, qutuya istədiyin adı ver və içinə tərəflərin sayını yaz. Sonra təkrar sayına bir qutu bloku, 360-ın altındakı ÷ blokunun sağına da daha birini qoy. İndi bir rəqəm bütün fiquru müəyyən edir.",
-          "why": "Musiqiçi bir partiyanı bir dəfə yazıb bir neçə yerdə istifadə edir. Qutu da belədir: bir dəyişiklik hər nüsxəni dəyişir."
+          "why": "Təkrar və dönmə eyni qutunu oxuyur, ona görə bir dəyişiklik hər ikisini uyğun saxlayır və fiqur həmişə qapanır."
         },
         "colorShape": {
           "title": "Hər fiquru rənglə",
@@ -497,20 +504,20 @@
       "mission1": "İş sahəsindəki iki ritm yaradıcısı bloku artıq 2-li və 3-lü vurur, onları olduğu kimi saxla. Qalan hər şey ayrı-ayrı durur və bir-birinə bərkidilməlidir.",
       "item1": "Avatar blokunu başla blokunun altına bərkit ki, səhnədə izləyəcəyin bir tısbağa olsun.",
       "item2": "Hər notada icra et blokunu onun altına, eyni başla yığınına bərkit. Hər iki blok həmin yığında olmalıdır, yoxsa heç nə işləməz.",
-      "item3": "Əməliyyat palitrasından bir əməliyyat bloku çək, adını action olaraq saxla və içinə tısbağanı hərəkət etdirən bir şey qoy. Ayrı duran sağa dön və ÷ blokları məhz bunun üçündür.",
+      "item3": "Əməliyyat palitrasından bir əməliyyat bloku çək, adını action olaraq saxla və içinə tısbağanı hərəkət etdirən bir şey qoy. Bunun üçün ayrı duran sağa dön və ÷ bloklarından istifadə et.",
       "mission2": "Səsləndir düyməsini bas və 2 zərbli ləpə ilə 3 zərbli ləpənin yenidən görüşdüyü ana qulaq as.",
       "secrets": "Gizli ləpə hiylələri",
       "secrets1": "Laqunda ritmi yeni yollarla görünən edən kəşfiyyatçılar üçün əlavə işarələr var.",
       "help": {
         "turnMotion": {
           "title": "Hər notada dön",
-          "text": "Əməliyyatının içinə dönmə bloku qoy və ona istədiyin bucağı ver. 360 ÷ 4 tısbağanı dörd notada tam bir dövrə fırladır, daha kiçik bucaq isə yavaş bir spiral çəkir.",
+          "text": "Əməliyyatının içinə sağa dön bloku qoy və ona istədiyin bucağı ver. 360 ÷ 4 tısbağanı dörd notada tam bir dövrə fırladır, daha kiçik bucaq isə yavaş bir spiral çəkir.",
           "why": "Dönmə ritmin təkrarlandığı anda tamamlananda naxışın uzunluğunu saymaq əvəzinə görə bilirsən."
         },
         "noteMotion": {
           "title": "Nota uzunluğu yön versin",
-          "text": "Dönmə blokunun rəqəminə nota dəyəri bloku qoy ki, qısa nota kiçik, uzun nota isə böyük dönmə etsin. Nota dəyəri də, çalınmış notalar da işləyir.",
-          "why": "Nota uzunluğu ritmin eşitməsi ən asan, görməsi isə ən çətin hissəsidir, ona görə onu bir dəfə çəkməyə dəyər."
+          "text": "Sağa dön blokunun rəqəminə nota dəyəri bloku qoy ki, qısa nota kiçik, uzun nota isə böyük dönmə etsin. Nota dəyəri də, çalınmış notalar da işləyir.",
+          "why": "Nota uzunluğunu eşitmək asan, görmək isə çətindir. Rəsm onu göstərir."
         },
         "pitchVoice": {
           "title": "Ləpəyə səs ver",
@@ -520,7 +527,7 @@
         "extraRipple": {
           "title": "Üçüncü ləpə əlavə et",
           "text": "Bir ritm yaradıcısı blokunun nüsxəsini çıxar və ritmini 2 və ya 3 olmayan istənilən şeyə dəyiş. Dörd, beş, yeddi: hər biri o biri ikisi ilə fərqli anda görüşür.",
-          "why": "Ritmlərin uzun fasilədən sonra yenidən görüşməsi ritmi eyni zamanda həm sabit, həm də gözlənilməz hiss etdirir."
+          "why": "Ritmlərin yenidən görüşməsi daha uzun çəkəndə ritm eyni zamanda həm sabit, həm də gözlənilməz səslənə bilər."
         }
       },
       "notYet": {
@@ -574,7 +581,7 @@
       "tricks1": "Sözləri toplamaq. + bloku rəqəmləri toplayır, amma sözləri də birləşdirə bilir: “event” + 5 event5 olur.",
       "tricks2": "Dairə üzrə saymaq. qalıq bloku sayır, sonra yenidən başlayır. qalıq 12 həmişə yalnız 0, 1, 2 … 11 verir, sonra 0-a qayıdır. Bu, xanədəki zərbləri saymağa bənzəyir, sadəcə halqa 1-dən yox, 0-dan başlayır.",
       "mission": "Halqa tapşırığı",
-      "mission1": "İş sahəsindəki iki əməliyyat artıq təbilçi tısbağalara aiddir, yanlarında ayrı duran bloklar isə sənin inqrediyentlərindir. Sənin işin dirijoru oyatmaqdır.",
+      "mission1": "İş sahəsindəki əməliyyatlar artıq təbilçi tısbağalara aiddir, yanlarında ayrı duran bloklar isə sənin inqrediyentlərindir. Sənin işin dirijoru oyatmaqdır.",
       "item1": "Həmişəlik blokunu Mr. Turtle-ın başla blokunun altına bərkit, sonra qövs blokunu onun içinə qoy ki, dirijor halqanın ətrafında gəzməyə davam etsin.",
       "item2": "Adı + bloku ilə qurulan bir yayımla bloku əlavə et ki, event0, event1, event2 və sairə çağırsın.",
       "item3": "qalıq blokundan istifadə et ki, say 11-dən sonra 0-a qayıtsın və dirijorun çağıracaq tısbağası heç vaxt qurtarmasın.",
@@ -596,11 +603,11 @@
         "ringDrum": {
           "title": "Tısbağaya öz təbilini ver",
           "text": "Tısbağaları yerləşdirən əməliyyatı aç və hadisədə … icra et blokunun yanına təbil bloku qoy ki, tısbağa adı çağırılanda səs çıxarsın. Hər tısbağaya fərqli təbil ver, halqa bütöv bir təbil dəstinə çevrilsin.",
-          "why": "Dairə boyunca fərqli təbillər bir sıra zərbəni həqiqətən izləyə biləcəyin bir ritmə çevirir."
+          "why": "Dairə boyunca fərqli təbillər bir sıra zərbəni izləyə biləcəyin ritmə çevirir."
         },
         "toggleTrick": {
           "title": "İki təbil arasında keçid et",
-          "text": "Dəyişmə əməliyyatının içində qutunu yalnız 0 və ya 1 alına bilən bir hesablamaya təyin et: 1 − qutu, və ya qutu + 1 qalıq 2. Hər iki halda tısbağaya hər klikləyəndə rəqəm dəyişir və tısbağanın iki təbildən hansı ilə cavab verəcəyini seçir.",
+          "text": "Dəyişmə əməliyyatı tısbağaya hər klikləyəndə işləyir. Onun içində qutunu yalnız 0 və ya 1 alına bilən bir hesablamaya təyin et: 1 − qutu, və ya (qutu + 1) ədədinin 2-yə bölünməsindən qalıq. Hər klikdə rəqəm dəyişir və tısbağanın iki təbildən hansı ilə cavab verəcəyini seçir.",
           "why": "Bir ifaçının iki səs arasında növbə ilə keçməsi təbilçinin ikinci cüt əl olmadan arxa zərbi davam etdirmə üsuludur."
         },
         "readBox": {
@@ -610,7 +617,7 @@
         },
         "turtleDance": {
           "title": "Tısbağaları rəqs etdir",
-          "text": "Tısbağaları yerləşdirən əməliyyatın içinə dönmə bloku əlavə et ki, hər tısbağa adı çağırılanda bir az hərəkət etsin. İstənilən bucaq olar, 30 dərəcə ilk sınaq üçün asandır.",
+          "text": "Tısbağaları yerləşdirən əməliyyatın içinə sağa dön bloku əlavə et ki, hər tısbağa adı çağırılanda bir az hərəkət etsin. İstənilən bucaq olar, 30 dərəcə ilk sınaq üçün asandır.",
           "why": "İfaçılar zərbi çalmazdan əvvəl onunla hərəkət edirlər. Qrup ucadan saymadan belə birlikdə qalır."
         }
       },
@@ -646,7 +653,7 @@
         },
         "ringDancer": {
           "label": "Halqa Rəqqası",
-          "message": "Gizli Xəzinə Sikkəsi tapıldı. Təbilçi tısbağalar indi təkcə çalmır, adları çağırılanda rəqs də edirlər."
+          "message": "Gizli Xəzinə Sikkəsi tapıldı. Təbilçi tısbağalar indi adları çağırılanda rəqs edirlər."
         }
       }
     },
@@ -684,12 +691,12 @@
         "renameChunks": {
           "title": "Üç frazana ad ver",
           "text": "Fraza yaradıcısı yadda saxladığın frazaları əməliyyat, əməliyyat1 və əməliyyat2 adlandırır. Bir ada klikləyib onun üstünə istədiyin şeyi yaz və icra et bloklarını da uyğun dəyiş. A1, A2 və B mahnının formasını oxunaqlı saxlayır, amma Twinkle və Sparkle da eyni dərəcədə yaxşı işləyir.",
-          "why": "Musiqiçilər hissələri məhz bu səbəbdən hərflərlə adlandırırlar: hərflər formanı bir baxışda göstərir."
+          "why": "Musiqiçilər də hissələri hərflərlə adlandırırlar, çünki hərflər formanı bir baxışda göstərir."
         },
         "changeOctave": {
           "title": "Bir ulduzu yuxarı göndər",
           "text": "Hər səsin yüksəkliyi blokunun adı və oktavası var və bu mahnı başdan sona 4-dən istifadə edir. Birini başqa rəqəmə dəyiş: 5 o notanı yuxarı, 3 aşağı göndərir. Bunu frazanın son notasında sına və frazanın harada bitdiyinə qulaq as.",
-          "why": "Başqa oktavadakı eyni nota adı daha uzaqdan görünən eyni ulduzdur: daha yuxarıda, amma yenə həmin nota."
+          "why": "Nota hər oktavada eyni adı daşıyır. Yalnız daha yüksək və ya daha alçaq səslənir."
         },
         "useTranspose": {
           "title": "Bütün mahnını köçür",
@@ -697,7 +704,7 @@
         },
         "starDance": {
           "title": "Oxuduqca çək",
-          "text": "Fraza əməliyyatlarından birinin içinə dönmə bloku qoy ki, tısbağa hər frazada hərəkət etsin, sonra onun altına irəli get bloku əlavə et. İstənilən bucaq nəsə çəkir və hər fraza səhnədə öz fiqurunu qoyur.",
+          "text": "Fraza əməliyyatlarından birinin içinə sağa dön bloku, onun altına isə irəli get bloku qoy ki, həmin fraza hər səslənəndə tısbağa hərəkət etsin. Hər frazaya öz bucağını ver, hər biri səhnədə öz fiqurunu qoyacaq.",
           "why": "Frazaların yan-yana çəkildiyini görmək A2 və B-nin fərqli notalardan başlayan eyni fiqur olduğunu göstərir."
         },
         "harmonize": {

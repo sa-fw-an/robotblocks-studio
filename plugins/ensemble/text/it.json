@@ -19,7 +19,8 @@
     "slots": {
       "name": "nome"
     },
-    "help": "Dà a questa tartaruga un nuovo nome finché il programma non si ferma."
+    "help": "Dà a questa tartaruga un nuovo nome finché il programma non si ferma.",
+    "searchWords": "rinominare, tartaruga, chiamare"
   },
   "thread-count": {
     "label": "numero di tartarughe",
@@ -44,35 +45,40 @@
     "slots": {
       "name": "nome"
     },
-    "help": "La tartaruga con questo nome esegue i blocchi dentro. Poi questa tartaruga continua."
+    "help": "La tartaruga con questo nome esegue i blocchi dentro. Poi questa tartaruga continua.",
+    "searchWords": "dire, altra, controllare"
   },
   "new-thread": {
     "label": "nuova tartaruga",
     "slots": {
       "name": "nome"
     },
-    "help": "Crea un nuovo blocco inizio con questo nome e lo fa partire. Se il nome è già usato, trasmette invece il nome."
+    "help": "Crea un nuovo blocco inizio con questo nome e lo fa partire. Se il nome è già usato, trasmette invece il nome.",
+    "searchWords": "aggiungere, altra, clone, sprite"
   },
   "start-thread": {
     "label": "avvia tartaruga",
     "slots": {
       "name": "nome"
     },
-    "help": "Fa partire il blocco inizio della tartaruga con questo nome."
+    "help": "Esegue di nuovo il blocco inizio della tartaruga con questo nome, quando è finito. La prima volta, Suona fa partire tutti i blocchi inizio.",
+    "searchWords": "eseguire, iniziare, via"
   },
   "stop-thread": {
     "label": "ferma tartaruga",
     "slots": {
       "name": "nome"
     },
-    "help": "Ferma la tartaruga con questo nome."
+    "help": "Ferma la tartaruga con questo nome.",
+    "searchWords": "finire, fermare, arrestare"
   },
   "sync": {
     "label": "sincronizza tartaruga",
     "slots": {
       "name": "nome"
     },
-    "help": "Aspetta finché questa tartaruga ha raggiunto la tartaruga con questo nome, così vanno a tempo insieme."
+    "help": "Aspetta finché questa tartaruga ha raggiunto la tartaruga con questo nome, così vanno a tempo insieme.",
+    "searchWords": "insieme, stesso momento, aspettare"
   },
   "thread-x": {
     "label": "tartaruga x",

@@ -3,7 +3,8 @@
   "description": "Sieh dir die Form des Klangs jeder Schildkröte gerade jetzt an, als bewegte Wellen.",
   "oscilloscope": {
     "label": "Oszilloskop",
-    "help": "Klicke, um das Oszilloskop zu öffnen: die Form des Klangs jeder Schildkröte gerade jetzt."
+    "help": "Klicke, um das Oszilloskop zu öffnen: die Form des Klangs jeder Schildkröte gerade jetzt.",
+    "searchWords": "Welle, Wellenform, Klang sehen"
   },
   "zoomIn": "Vergrößern",
   "zoomOut": "Verkleinern",

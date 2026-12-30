@@ -6,7 +6,8 @@
   },
   "pitch-slider": {
     "label": "curseur de hauteur",
-    "help": "Clique pour ouvrir le Curseur de hauteur. Chaque bloc hertz à l'intérieur donne un curseur qui va d'une octave sous sa fréquence à une octave au-dessus."
+    "help": "Clique pour ouvrir le Curseur de hauteur. Chaque bloc hertz à l'intérieur donne un curseur qui va d'une octave sous sa fréquence à une octave au-dessus.",
+    "searchWords": "glisser, hertz, son"
   },
   "save": "Enregistrer comme action",
   "hint": "Fais glisser un curseur, ou utilise les touches fléchées (Maj pour une octave).",

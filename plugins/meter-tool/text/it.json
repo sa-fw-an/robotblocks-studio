@@ -6,7 +6,8 @@
   },
   "meter": {
     "label": "metro",
-    "help": "Clicca per aprire lo strumento Metro. Metti dentro un blocco imposta metro per partire dal suo metro."
+    "help": "Clicca per aprire lo strumento Metro. Metti dentro un blocco imposta metro per partire dal suo metro.",
+    "searchWords": "battuta, battiti"
   },
   "play": "Suona",
   "stop": "Ferma",
@@ -16,7 +17,7 @@
   "beatValueTop": "Valore del battito, numero sopra",
   "beatValueBottom": "Valore del battito, numero sotto",
   "over": "/",
-  "hint": "Premi un battito per renderlo forte o debole. I battiti forti suonano più acuti.",
+  "hint": "Premi un battito per renderlo forte o debole. Qui i battiti forti suonano più acuti. Per eseguire un'azione su di loro, metti dei blocchi sul battito forte sotto imposta metro.",
   "strongBeats": "Battiti forti",
   "beat": "Battito {number}",
   "toolLine": "Scegli i battiti in ogni battuta",

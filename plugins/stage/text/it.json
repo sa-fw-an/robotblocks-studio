@@ -60,7 +60,8 @@
     "slots": {
       "color": "colore"
     },
-    "help": "Riempie di un colore il palco dietro il disegno."
+    "help": "Riempie di un colore il palco dietro il disegno.",
+    "searchWords": "colore, carta, fondale"
   },
   "show-grid": {
     "label": "mostra griglia",
@@ -73,7 +74,8 @@
       "cartesian": "Cartesiano",
       "polar": "polare",
       "cartesian-polar": "Cartesiano e polare"
-    }
+    },
+    "searchWords": "grafico, assi, linee"
   },
   "scroll": {
     "label": "scorri xy",
@@ -81,7 +83,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Sposta la vista sul palco di x e y, così vedi un'altra parte del disegno."
+    "help": "Sposta la vista sul palco di x e y, così vedi un'altra parte del disegno.",
+    "searchWords": "muovere, vista"
   },
   "left": {
     "label": "sinistra",
@@ -101,11 +104,13 @@
   },
   "width": {
     "label": "larghezza",
-    "help": "Quanto è largo il palco, dal bordo sinistro al bordo destro."
+    "help": "Quanto è largo il palco, dal bordo sinistro al bordo destro.",
+    "searchWords": "dimensione, schermo, largo"
   },
   "height": {
     "label": "altezza",
-    "help": "Quanto è alto il palco, dal bordo in basso al bordo in alto."
+    "help": "Quanto è alto il palco, dal bordo in basso al bordo in alto.",
+    "searchWords": "dimensione, schermo, alto"
   },
   "fixed-color": {
     "label": "colore",

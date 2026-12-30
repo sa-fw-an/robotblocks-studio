@@ -17,7 +17,8 @@
     "done": "Fertig",
     "islandBadges": "Insel-Abzeichen",
     "badgeCount": "{count} von {total} Abzeichen",
-    "continue": "Die Reise fortsetzen"
+    "continue": "Die Reise fortsetzen",
+    "start": "Die Reise beginnen"
   },
   "lesson": {
     "check": "Meine Arbeit prüfen",
@@ -31,12 +32,14 @@
     "notFound": "Noch nicht gefunden",
     "why": "Warum das wichtig ist",
     "closeCard": "Schließen",
-    "loaded": "Die Blöcke der Lektion sind in deinem Arbeitsbereich.",
+    "loaded": "Die Blöcke der Lektion sind auf deinem Arbeitsplatz.",
     "turnOn": "Einschalten",
     "needsPlugins": "Für diese Lektion müssen diese Plugins eingeschaltet sein: {plugins}.",
+    "askReplace": "Wenn du diese Lektion öffnest, ersetzt sie dieses Projekt. Dein Projekt wird vorher aufbewahrt, als Speicherpunkt oder unter „Zuletzt gelöscht“. Weitermachen?",
     "replace": "Lektion öffnen",
     "cancel": "Abbrechen",
-    "more": "Mehr Aktionen"
+    "more": "Mehr Aktionen",
+    "openFailed": "Die Lektion konnte nicht geöffnet werden. Vielleicht hat dein Browser keinen Speicherplatz mehr."
   },
   "result": {
     "doneTitle": "Lektion geschafft",
@@ -54,11 +57,11 @@
     "placeholder": "Ich habe entdeckt…",
     "save": "Speichern",
     "skip": "Überspringen",
-    "saved": "Dein Entdeckerbuch hat eine neue Erinnerung.",
-    "skipped": "Das Entdeckerbuch hält eine leere Seite für dich bereit, wann immer du schreiben möchtest."
+    "saved": "Dein Entdeckertagebuch hat eine neue Erinnerung.",
+    "skipped": "Übersprungen. Du kannst jederzeit eine Erinnerung in dein Entdeckertagebuch schreiben."
   },
   "journal": {
-    "title": "Mein Entdeckerbuch",
+    "title": "Mein Entdeckertagebuch",
     "intro": "Erinnerungen von jeder Insel, die du aufgeweckt hast.",
     "islandPages": "Inselseiten",
     "myNotes": "Meine Notizen",
@@ -70,7 +73,7 @@
     "noteCount": "Notizen: {count}",
     "entryCount": "Einträge: {count}",
     "myNote": "Meine Notiz",
-    "back": "Mein Entdeckerbuch",
+    "back": "Mein Entdeckertagebuch",
     "titleLabel": "Titel",
     "titlePlaceholder": "Gib deiner Notiz einen Namen…",
     "firstThought": "Erster Gedanke",
@@ -88,13 +91,17 @@
     "addMemory": "Eine neue Erinnerung hinzufügen",
     "memoryPlaceholder": "Heute habe ich entdeckt…",
     "addMemoryButton": "Erinnerung hinzufügen",
-    "noMemories": "Noch keine Erinnerungen. Diese Seite ist bereit, wann immer du schreiben möchtest.",
+    "noMemories": "Noch keine Erinnerungen. Schreib eine, wann immer du möchtest.",
     "saveEdit": "Änderung speichern",
     "delete": "Löschen",
     "edit": "Bearbeiten",
     "added": "Zu deinem Buch hinzugefügt.",
-    "updated": "Dein Entdeckerbuch merkt sich die neue Fassung.",
-    "removed": "Aus deinem Buch entfernt."
+    "updated": "Deine Änderung ist gespeichert.",
+    "removed": "Aus deinem Buch entfernt.",
+    "deleteNoteTitle": "Diese Notiz löschen?",
+    "deleteNoteQuestion": "„{title}“ und alles, was darin steht, verschwindet für immer.",
+    "deleteEntryTitle": "Diesen Eintrag löschen?",
+    "deleteEntryQuestion": "Was du hier geschrieben hast, verschwindet für immer."
   },
   "story": {
     "title": "Die Inseln der verlorenen Melodie",
@@ -164,7 +171,7 @@
         "makeLonger": {
           "title": "Mach es länger",
           "text": "Du kannst das Lied länger machen: Hänge einen weiteren mache-Block an, wiederhole deine Lieblingsaktion oder leg mehr Noten in eine Aktion, bevor du sie noch einmal spielst.",
-          "why": "So hat die Melodie mehr Zeit zum Reisen, ohne dass sich die Grundidee ändert."
+          "why": "Viele Lieder wachsen, indem sie einen Teil wiederholen, den du schon kennst."
         },
         "renameChunks": {
           "title": "Aktionen umbenennen",
@@ -232,7 +239,7 @@
         "makeLonger": {
           "title": "Einen längeren Pfad bauen",
           "text": "Du kannst den Pfad länger machen: Füge einen weiteren mache-Block hinzu, wiederhole deine Lieblings-Sakura-Aktion oder leg mehr Noten in eine Aktion, bevor du sie noch einmal benutzt.",
-          "why": "Ein längerer Pfad gibt der Melodie mehr Zeit zum Blühen, und das Muster hängt trotzdem zusammen."
+          "why": "Wenn ein Teil wiederkommt, fühlt sich die längere Melodie trotzdem wie ein einziges Lied an."
         }
       },
       "notYet": {
@@ -286,11 +293,11 @@
       "help": {
         "openMaker": {
           "title": "Rhythmusmacher öffnen",
-          "text": "Klick auf den Rhythmusmacher-Block in deinem Arbeitsbereich. Jeder Setze Trommel-Block darin wird zu einem Lineal, das du antippen und teilen kannst."
+          "text": "Klick auf den Rhythmusmacher-Block auf deinem Arbeitsplatz. Jeder Setze Trommel-Block darin wird zu einem Lineal, das du antippen und teilen kannst."
         },
         "saveRhythm": {
           "title": "Rhythmen speichern",
-          "text": "Gestalte den Puls im Rhythmusmacher und drück dann auf Rhythmen speichern. Eine neue Aktion mit deinem Rhythmus erscheint im Arbeitsbereich. Ruf sie unter Starten auf, damit dein Programm sie spielt.",
+          "text": "Gestalte den Puls im Rhythmusmacher und drück dann auf Rhythmen speichern. Eine neue Aktion mit deinem Rhythmus erscheint auf dem Arbeitsplatz. Ruf sie unter Starten auf, damit dein Programm sie spielt.",
           "why": "Beim Speichern wird deine Rhythmusidee zu einem Muster, das du wieder benutzen kannst."
         },
         "changeLength": {
@@ -358,7 +365,7 @@
       "help": {
         "openPhraseMaker": {
           "title": "Phrasenmacher öffnen",
-          "text": "Klick auf den Phrasenmacher-Block in deinem Arbeitsbereich. Jeder Trommel-Block darin wird zu einer Zeile, und jeder Rhythmus-Block gibt die Kästchen in der Breite vor."
+          "text": "Klick auf den Phrasenmacher-Block auf deinem Arbeitsplatz. Jeder Trommel-Block darin wird zu einer Zeile, und jeder Rhythmus-Block gibt die Kästchen in der Breite vor."
         },
         "exportHalves": {
           "title": "Zwei Hälften speichern",
@@ -425,7 +432,7 @@
       "story1": "Nachdem die Körperklang-Bucht zurückgeklatscht hat, faltet sich Captain Cadences Karte zu drei leuchtenden Umrissen. Choon hört jede Form wie einen Rhythmus: einen ganzen Kreis, geteilt in gleiche Schläge.",
       "story2": "„Eine ganze Drehung sind 360 Grad“, sagt Choon. „Teil die Drehung in Seiten, und die Schildkröte zeichnet den Rhythmus einer Form.“",
       "mission": "Formenrhythmus",
-      "mission1": "Die losen Blöcke wiederhole, vorwärts und rechts gehören unter den Starten-Block, der schon im Arbeitsbereich liegt. Bau zuerst das Quadrat. Zieh dann zwei weitere Starten-Blöcke aus der Palette und bau die anderen beiden Formen daneben.",
+      "mission1": "Die losen Blöcke wiederhole, vorwärts und rechts gehören unter den Starten-Block, der schon auf dem Arbeitsplatz liegt. Bau zuerst das Quadrat. Zieh dann zwei weitere Starten-Blöcke aus der Palette und bau die anderen beiden Formen daneben.",
       "mission2": "Jede Drehung ist ein ganzer Kreis, verteilt auf die Seiten: 360 geteilt durch 3 ist 120, durch 4 ist 90, durch 5 ist 72. Wenn du nach links drehst, zeichnest du dieselbe Form andersherum, und das zählt auch.",
       "secrets": "Versteckte Formenschläge",
       "secrets1": "Wenn die drei Formen erscheinen, probier einen kniffligeren Geometrie-Trick. Hinter jedem steckt ein Abzeichen.",
@@ -438,7 +445,7 @@
         "useBox": {
           "title": "Die Seiten in einer Variable aufbewahren",
           "text": "Setz einen setze-Block über den wiederhole-Block, gib der Variable einen Namen, den du magst, und leg die Anzahl der Seiten hinein. Dann leg einen Variable-Block in die Zahl von wiederhole und einen weiteren rechts in einen ÷-Block unter 360. Jetzt bestimmt eine einzige Zahl die ganze Form.",
-          "why": "So schreibt ein Musiker eine Stimme einmal auf und benutzt sie an mehreren Stellen: Eine Änderung ändert jede Kopie."
+          "why": "Die Wiederholung und die Drehung lesen dieselbe Variable. So passt nach einer einzigen Änderung beides zusammen, und die Form schließt sich immer."
         },
         "colorShape": {
           "title": "Jede Form einfärben",
@@ -494,7 +501,7 @@
       "story1": "Hinter dem Formen-Trommel-Riff findet Lyra eine Lagune, in der zwei Wellenkreise gleichzeitig tanzen. Ein Wellenkreis klopft in 2. Der andere klopft in 3. Choon flüstert: „Das ist ein Polyrhythmus: zwei Rhythmen, die sich zusammen bewegen, sich treffen und wieder auseinandergehen.“",
       "story2": "Auf Captain Cadences Seite steht: „Wenn sich die Schläge unterschiedlich bewegen, lass einen Avatar die Bewegung zeigen, damit auch deine Augen den Rhythmus hören können.“",
       "mission": "Lagunen-Auftrag",
-      "mission1": "Die beiden Rhythmusmacher-Blöcke im Arbeitsbereich klopfen schon in 2 und in 3, also lass sie, wie sie sind. Alles andere liegt lose herum und muss zusammengesteckt werden.",
+      "mission1": "Die beiden Rhythmusmacher-Blöcke auf dem Arbeitsplatz klopfen schon in 2 und in 3, also lass sie, wie sie sind. Alles andere liegt lose herum und muss zusammengesteckt werden.",
       "item1": "Steck den Avatar-Block unter den Starten-Block, damit eine Schildkröte auf der Bühne zu sehen ist.",
       "item2": "Steck bei jeder Note mache darunter, in denselben Starten-Stapel. Beide Blöcke müssen in diesem Stapel sitzen, sonst läuft nichts.",
       "item3": "Zieh einen Aktion-Block aus der Palette Aktion, lass seinen Namen action stehen und leg etwas hinein, das die Schildkröte bewegt. Die losen Blöcke rechts und ÷ sind genau dafür da.",
@@ -504,13 +511,13 @@
       "help": {
         "turnMotion": {
           "title": "Bei jeder Note drehen",
-          "text": "Leg einen Dreh-Block in deine Aktion und gib ihm einen beliebigen Winkel. 360 ÷ 4 dreht die Schildkröte in vier Noten einmal ganz herum, ein kleinerer Winkel zeichnet stattdessen eine langsame Spirale.",
+          "text": "Leg einen rechts-Block in deine Aktion und gib ihm einen beliebigen Winkel. 360 ÷ 4 dreht die Schildkröte in vier Noten einmal ganz herum, ein kleinerer Winkel zeichnet stattdessen eine langsame Spirale.",
           "why": "Wenn sich die Drehung genau dann schließt, wenn sich der Rhythmus wiederholt, kannst du die Länge des Musters sehen, statt sie zu zählen."
         },
         "noteMotion": {
           "title": "Die Notenlänge lenken lassen",
-          "text": "Leg einen Notenwert-Block in die Zahl deines Dreh-Blocks, damit eine kurze Note eine kleine Drehung macht und eine lange Note eine große. Notenwert und gespielte Noten funktionieren beide.",
-          "why": "Die Notenlänge ist der Teil des Rhythmus, den man am leichtesten hört und am schwersten sieht. Darum lohnt es sich, sie einmal zu zeichnen."
+          "text": "Leg einen Notenwert-Block in die Zahl deines rechts-Blocks, damit eine kurze Note eine kleine Drehung macht und eine lange Note eine große. Notenwert und gespielte Noten funktionieren beide.",
+          "why": "Die Länge einer Note hört man leicht, aber man sieht sie schwer. Eine Zeichnung zeigt sie."
         },
         "pitchVoice": {
           "title": "Einem Wellenkreis eine Stimme geben",
@@ -574,7 +581,7 @@
       "tricks1": "Wörter zusammenzählen. Der +-Block zählt Zahlen zusammen, aber er kann auch Wörter verbinden: „event“ + 5 wird zu event5.",
       "tricks2": "Im Kreis zählen. Der mod-Block zählt und fängt dann von vorn an. Mod 12 gibt immer nur 0, 1, 2 … 11 und geht dann zurück zu 0. Das ist wie Schläge in einem Takt zählen, nur dass der Ring bei 0 statt bei 1 anfängt.",
       "mission": "Ring-Auftrag",
-      "mission1": "Die Aktionen im Arbeitsbereich gehören schon den Trommelschildkröten, und die losen Blöcke daneben sind deine Zutaten. Deine Aufgabe ist es, den Dirigenten aufzuwecken.",
+      "mission1": "Die Aktionen auf dem Arbeitsplatz gehören schon den Trommelschildkröten, und die losen Blöcke daneben sind deine Zutaten. Deine Aufgabe ist es, den Dirigenten aufzuwecken.",
       "item1": "Steck den wiederhole fortlaufend-Block unter Mr. Turtles Starten-Block und leg dann den Kreisbogen-Block hinein, damit der Dirigent immer weiter um den Ring läuft.",
       "item2": "Füge einen übertrage-Block hinzu, dessen Name mit dem +-Block gebaut wird, damit er event0, event1, event2 und so weiter ruft.",
       "item3": "Benutze den mod-Block, damit die Zählung nach 11 wieder auf 0 springt und dem Dirigenten nie die Schildkröten zum Rufen ausgehen.",
@@ -600,7 +607,7 @@
         },
         "toggleTrick": {
           "title": "Zwischen zwei Trommeln wechseln",
-          "text": "Setze in der Wechsel-Aktion eine Variable auf eine Rechnung, die immer nur 0 oder 1 ergeben kann: 1 − die Variable, oder die Variable + 1 mod 2. So oder so springt die Zahl bei jedem Klick auf die Schildkröte um und wählt, mit welcher von zwei Trommeln die Schildkröte antwortet.",
+          "text": "Die Wechsel-Aktion läuft jedes Mal, wenn die Schildkröte angeklickt wird. Setze darin eine Variable auf eine Rechnung, die nur 0 oder 1 ergeben kann: 1 − die Variable, oder (die Variable + 1) mod 2. Die Zahl springt bei jedem Klick um und wählt, mit welcher von zwei Trommeln die Schildkröte antwortet.",
           "why": "Zwischen zwei Klängen abzuwechseln ist die Art, wie ein Schlagzeuger einen Backbeat hält, ohne ein zweites Paar Hände."
         },
         "readBox": {
@@ -610,7 +617,7 @@
         },
         "turtleDance": {
           "title": "Lass die Schildkröten tanzen",
-          "text": "Füge einen Dreh-Block in die Aktion ein, die die Schildkröten aufstellt, damit sich jede Schildkröte ein bisschen bewegt, wenn ihr Name gerufen wird. Jeder Winkel funktioniert, und 30 Grad sind ein guter erster Versuch.",
+          "text": "Füge einen rechts-Block in die Aktion ein, die die Schildkröten aufstellt, damit sich jede Schildkröte ein bisschen bewegt, wenn ihr Name gerufen wird. Jeder Winkel funktioniert, und 30 Grad sind ein guter erster Versuch.",
           "why": "Musiker bewegen sich auf den Schlag, bevor sie ihn spielen. So bleibt eine Gruppe zusammen, ohne laut zu zählen."
         }
       },
@@ -689,7 +696,7 @@
         "changeOctave": {
           "title": "Schick einen Stern höher",
           "text": "Jeder Tonhöhe-Block hat einen Namen und eine Oktave, und dieses Lied benutzt durchgehend 4. Ändere eine davon auf eine andere Zahl: 5 macht diese Note höher, 3 macht sie tiefer. Probier es bei der letzten Note einer Phrase und hör, wo die Phrase landet.",
-          "why": "Derselbe Notenname in einer anderen Oktave ist derselbe Stern, von weiter weg gesehen: höher, aber immer noch dieser Ton."
+          "why": "Eine Note behält ihren Namen in jeder Oktave. Sie klingt nur höher oder tiefer."
         },
         "useTranspose": {
           "title": "Verschieb das ganze Lied",
@@ -697,7 +704,7 @@
         },
         "starDance": {
           "title": "Zeichnen, während es singt",
-          "text": "Leg einen Dreh-Block in eine deiner Phrasen-Aktionen, damit sich die Schildkröte bei jeder Phrase bewegt, und füge darunter einen vorwärts-Block hinzu. Jeder Winkel zeichnet etwas, und jede Phrase hinterlässt ihre eigene Form auf der Bühne.",
+          "text": "Leg einen rechts-Block in eine deiner Phrasen-Aktionen und darunter einen vorwärts-Block, damit sich die Schildkröte jedes Mal bewegt, wenn diese Phrase spielt. Gib jeder Phrase ihren eigenen Winkel, dann hinterlässt jede ihre eigene Form auf der Bühne.",
           "why": "Wenn du die Phrasen nebeneinander gezeichnet siehst, erkennst du, dass A2 und B dieselbe Form haben, die bei verschiedenen Tönen beginnt."
         },
         "harmonize": {
@@ -754,7 +761,7 @@
       "story1": "Hinter dem Gipfel wird das Meer dunkel. Dort steht ein Leuchtturm, und seine große Lampe steht still, denn der Wärter, der ihre Drehungen gezählt hat, ist schon lange fort. „Jede Insel hat ihre Uhren nach diesem Licht gestellt“, sagt Choon. „Gib ihm einen Herzschlag, dann wacht es auf.“",
       "story2": "Lyra legt eine Hand auf ihre Brust und spürt ihren eigenen Puls: eins, zwei, eins, zwei. „Das braucht die Lampe“, sagt sie. „Einen Schlag, der nie abschweift.“",
       "mission": "Tick und Tack",
-      "mission1": "Ein wiederhole fortlaufend-Block dreht sich schon in deinem Arbeitsbereich, mit einer Trommelnote darin. Füge eine zweite Note mit einer Trommel darin hinzu und gib ihr eine andere Trommel, damit die Lampe tickt und tackt, statt sich nur zu wiederholen. Drück auf Spielen und prüf dann den Leuchtturm.",
+      "mission1": "Ein wiederhole fortlaufend-Block dreht sich schon auf deinem Arbeitsplatz, mit einer Trommelnote darin. Füge eine zweite Note mit einer Trommel darin hinzu und gib ihr eine andere Trommel, damit die Lampe tickt und tackt, statt sich nur zu wiederholen. Drück auf Spielen und prüf dann den Leuchtturm.",
       "secrets": "Versteckte Zahnräder",
       "secrets1": "Wenn sich die Lampe dreht, probier ein neues Zahnrad aus. Hinter jedem steckt ein Abzeichen.",
       "help": {

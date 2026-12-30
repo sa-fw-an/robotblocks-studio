@@ -19,6 +19,8 @@ export const SAVING_PAGE: HelpPageDefinition = {
   words: 'guide.saving',
   parts: [
     { words: 'guide.saving.itself' },
+    { words: 'guide.saving.open' },
+    { words: 'guide.saving.replace' },
     { words: 'guide.saving.file', isSteps: true },
     { words: 'guide.saving.back' },
     { words: 'guide.saving.share' },

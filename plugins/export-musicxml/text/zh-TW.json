@@ -7,6 +7,7 @@
     "slots": {
       "file": "檔案"
     },
-    "help": "把這次執行到目前為止演奏的音樂儲存為 MusicXML 檔案。"
+    "help": "把這次執行到目前為止演奏的音樂儲存為 MusicXML 檔案。",
+    "searchWords": "匯出, 樂譜, 下載"
   }
 }

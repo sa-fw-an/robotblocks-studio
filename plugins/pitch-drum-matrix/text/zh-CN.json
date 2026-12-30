@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "音高-鼓矩阵",
-    "help": "点击打开音高-鼓矩阵。里面的音高积木是它的行，鼓积木是它的列。"
+    "help": "点击打开音高-鼓矩阵。里面的音高积木是它的行，鼓积木是它的列。",
+    "searchWords": "对应, 网格, 打击乐"
   },
   "play": "播放",
   "stop": "停止",
@@ -45,6 +46,7 @@
     "dog": "狗",
     "duck": "鸭子"
   },
+  "toolDescription": "为每个音高选一个鼓",
   "more": "更多操作",
   "emptyStatus": "按一个方格，给音高配一个鼓",
   "pairStatus": "{pitch} 演奏 {drum}",

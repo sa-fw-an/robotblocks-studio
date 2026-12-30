@@ -24,11 +24,13 @@
   "made": "Point de sauvegarde créé.",
   "renamed": "Point de sauvegarde renommé.",
   "deleted": "Point de sauvegarde supprimé.",
-  "restored": "Point de sauvegarde restauré. Annuler fait revenir ce que tu avais avant.",
+  "restored": "Point de sauvegarde restauré. Ce que tu avais avant est aussi gardé comme point de sauvegarde.",
   "restoreStep": "Restaurer le point de sauvegarde",
   "restoreFailed": "Ce point de sauvegarde ne peut pas être restauré. Ton projet est resté comme avant.",
   "storageFailed": "Les points de sauvegarde n'ont pas pu être écrits dans ce navigateur. Son stockage est peut-être plein.",
   "toolLine": "Garde des versions de ton projet et retrouve-les",
   "beforeOpening": "Avant d’ouvrir {title}",
-  "beforeOpeningUntitled": "Avant d’ouvrir un autre projet"
+  "beforeOpeningUntitled": "Avant d’ouvrir un autre projet",
+  "beforeRestoring": "Avant de restaurer {name}",
+  "beforeGoingBack": "Avant de revenir en arrière"
 }

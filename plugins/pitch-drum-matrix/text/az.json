@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "səs-təbil matrisi",
-    "help": "Səs-təbil matrisini açmaq üçün kliklə. İçindəki səs blokları onun sətirləri, təbil blokları isə sütunlarıdır."
+    "help": "Səs-təbil matrisini açmaq üçün kliklə. İçindəki səs blokları onun sətirləri, təbil blokları isə sütunlarıdır.",
+    "searchWords": "xəritə, tor, zərb aləti"
   },
   "play": "Səsləndir",
   "stop": "Dayandır",
@@ -45,6 +46,7 @@
     "dog": "it",
     "duck": "ördək"
   },
+  "toolDescription": "Hər səs üçün təbil seç",
   "more": "Başqa əməliyyatlar",
   "emptyStatus": "Səsə təbil vermək üçün xanaya bas",
   "pairStatus": "{pitch} {drum} çalır",

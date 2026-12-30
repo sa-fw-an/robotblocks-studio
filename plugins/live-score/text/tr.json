@@ -3,7 +3,8 @@
   "description": "Program çalarken onu nota olarak gör: notaları, davulları ve kaplumbağa hareketleri tek bir zaman çizgisinde.",
   "live-score": {
     "label": "canlı nota",
-    "help": "Canlı notayı açmak için tıkla: programın notaları, davulları ve kaplumbağa hareketleri, çalarken nota olarak çizilir."
+    "help": "Canlı notayı açmak için tıkla: programın notaları, davulları ve kaplumbağa hareketleri, çalarken nota olarak çizilir.",
+    "searchWords": "nota kâğıdı, nota yazısı, porte"
   },
   "empty": "Notayı burada görmek için Çal'a bas.",
   "turtleNumber": "kaplumbağa {number}",

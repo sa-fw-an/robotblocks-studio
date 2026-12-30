@@ -1,1 +1,39 @@
-{}
+{
+  "title": "Dança",
+  "description": "Blocos que fazem os desenhos se mexerem com a música.",
+  "palettes": {
+    "dance": "Dança"
+  },
+  "when-drum-plays": {
+    "label": "quando uma bateria tocar",
+    "slots": {
+      "drum": "bateria"
+    },
+    "options": {
+      "any": "qualquer bateria",
+      "kick": "bumbo",
+      "snare": "caixa",
+      "clap": "palma",
+      "hi-hat": "chimbal",
+      "tom": "tom",
+      "bell": "sino ou prato"
+    },
+    "help": "Executa os blocos de dentro cada vez que uma bateria toca em outra pilha. Se ela tocar de novo antes de eles terminarem, eles recomeçam do início. O que os blocos de dentro tocam não aciona outros blocos de dança.",
+    "searchWords": "dançar, batida, ritmo, reagir, música, visual"
+  },
+  "when-note-plays": {
+    "label": "quando uma nota tocar",
+    "help": "Executa os blocos de dentro cada vez que uma nota toca em outra pilha, uma vez só para um acorde. Se outra nota tocar antes de eles terminarem, eles recomeçam do início. O que os blocos de dentro tocam não aciona outros blocos de dança.",
+    "searchWords": "dançar, melodia, reagir, música, visual"
+  },
+  "music-loudness": {
+    "label": "intensidade da música",
+    "help": "Quão alta a música está agora, de 0 a 100. Cada nota e cada bateria começa no seu volume e vai baixando até 0 no fim. De tudo o que soa, vale o mais alto.",
+    "searchWords": "volume, alto, baixo, dançar, nível"
+  },
+  "note-height": {
+    "label": "altura da nota",
+    "help": "Quão aguda foi a última nota, de 0 (grave) a 100 (aguda). C4 é 40, e cada oitava vale mais 20. Em um acorde, vale a nota mais aguda. 0 antes da primeira nota.",
+    "searchWords": "agudo, grave, dançar, melodia"
+  }
+}

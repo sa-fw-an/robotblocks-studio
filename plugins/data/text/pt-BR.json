@@ -1,6 +1,7 @@
 {
   "title": "Dados",
   "description": "Uma pilha de valores para cada sequência, e dicionários de valores com nome.",
+  "privacy": "Um bloco pode ler uma pilha de uma página web, ou enviar uma para lá. Ele só alcança o site deste app e o servidor dele.",
   "palettes": {
     "heap": "Pilha",
     "dictionary": "Dicionário"
@@ -17,25 +18,30 @@
   "push": {
     "label": "empilhar",
     "slots": { "value": "valor" },
-    "help": "Coloca um valor no topo da pilha."
+    "help": "Coloca um valor no topo da pilha.",
+    "searchWords": "lista, adicionar, guardar"
   },
   "pop": {
     "label": "desempilhar",
-    "help": "Tira o valor do topo da pilha e devolve ele. Uma pilha vazia devolve 0."
+    "help": "Tira o valor do topo da pilha e devolve ele. Uma pilha vazia devolve 0.",
+    "searchWords": "lista, pegar, remover"
   },
   "index": {
     "label": "índice da pilha",
     "slots": { "index": "índice" },
-    "help": "Devolve o valor neste lugar da pilha, contando a partir de 1. -1 é o último valor."
+    "help": "Devolve o valor neste lugar da pilha, contando a partir de 1. -1 é o último valor.",
+    "searchWords": "lista, item, ler, array"
   },
   "set-entry": {
     "label": "definir item da pilha",
     "slots": { "index": "índice", "value": "valor" },
-    "help": "Coloca um valor neste lugar da pilha, contando a partir de 1."
+    "help": "Coloca um valor neste lugar da pilha, contando a partir de 1.",
+    "searchWords": "lista, elemento, mudar, array"
   },
   "length": {
     "label": "comprimento da pilha",
-    "help": "Devolve quantos valores há na pilha."
+    "help": "Devolve quantos valores há na pilha.",
+    "searchWords": "lista, tamanho, quantidade"
   },
   "is-empty": {
     "label": "pilha vazia?",
@@ -43,7 +49,8 @@
   },
   "empty": {
     "label": "esvaziar pilha",
-    "help": "Tira todos os valores da pilha."
+    "help": "Tira todos os valores da pilha.",
+    "searchWords": "lista, limpar, apagar"
   },
   "reverse": {
     "label": "inverter pilha",
@@ -51,7 +58,8 @@
   },
   "heap": {
     "label": "pilha",
-    "help": "Devolve a pilha inteira como texto, como [1, 2, 3]."
+    "help": "Devolve a pilha inteira como texto, como [1, 2, 3].",
+    "searchWords": "lista, array, memória"
   },
   "show-heap": {
     "label": "mostrar pilha",
@@ -85,17 +93,20 @@
   "set": {
     "label": "definir valor",
     "slots": { "name": "nome", "key": "chave", "value": "valor" },
-    "help": "Guarda um valor com esta chave no dicionário com este nome."
+    "help": "Guarda um valor com esta chave no dicionário com este nome.",
+    "searchWords": "dicionário, guardar, salvar, chave"
   },
   "get": {
     "label": "obter valor",
     "slots": { "name": "nome", "key": "chave" },
-    "help": "Devolve o valor desta chave no dicionário com este nome, ou 0 se não houver."
+    "help": "Devolve o valor desta chave no dicionário com este nome, ou 0 se não houver.",
+    "searchWords": "dicionário, ler, chave"
   },
   "dictionary": {
     "label": "dicionário",
     "slots": { "name": "nome" },
-    "help": "Devolve o dicionário inteiro como texto, como {\"key\": 0}."
+    "help": "Devolve o dicionário inteiro como texto, como {\"key\": 0}.",
+    "searchWords": "lista, guardar, mapa"
   },
   "show-dictionary": {
     "label": "mostrar dicionário",

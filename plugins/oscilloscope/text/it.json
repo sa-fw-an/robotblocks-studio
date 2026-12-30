@@ -3,7 +3,8 @@
   "description": "Guarda la forma del suono di ogni tartaruga in questo momento, come onde in movimento.",
   "oscilloscope": {
     "label": "oscilloscopio",
-    "help": "Clicca per aprire l'Oscilloscopio: la forma del suono di ogni tartaruga in questo momento."
+    "help": "Clicca per aprire l'Oscilloscopio: la forma del suono di ogni tartaruga in questo momento.",
+    "searchWords": "onda, forma d'onda, vedere il suono"
   },
   "zoomIn": "Ingrandisci",
   "zoomOut": "Rimpicciolisci",

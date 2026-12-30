@@ -1,6 +1,7 @@
 {
   "title": "Son",
   "description": "Des instruments et des synthés, joués à des moments exacts, en rythme avec le programme.",
+  "privacy": "L'appli demande le microphone seulement quand tu appuies sur Jouer dans un projet qui écoute, ou quand tu le démarres dans un outil. Le son est analysé sur cet appareil et n'est envoyé nulle part.\nSeul ce que tu enregistres dans l'Échantillonneur est gardé, comme un son dans ton projet. Il va partout où tu envoies le projet.",
   "hint": "Son",
   "hints": {
     "loading": "Chargement des sons…",
@@ -8,6 +9,7 @@
     "pausedByDevice": "Le son a été mis en pause. Touche pour le réactiver."
   },
   "notLoaded": "Impossible de charger certains sons.",
+  "noInstrument": "Il n'y a pas de son appelé {name}, donc un synthé simple joue à la place.",
   "picker": {
     "label": "Instrument",
     "families": "Type d'instrument",

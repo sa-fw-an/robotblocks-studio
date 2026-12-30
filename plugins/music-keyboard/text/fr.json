@@ -1,13 +1,15 @@
 {
   "title": "Clavier de musique",
   "description": "Joue des notes sur les touches du piano, sur les touches de l'ordinateur ou sur un clavier MIDI, et enregistre-les dans des blocs note.",
+  "privacy": "Un clavier MIDI n'est utilisé qu'après que tu l'as connecté dans cet outil. L'appli lit les touches que tu presses, et n'envoie cela nulle part.",
   "templates": {
     "music-keyboard": "clavier de musique",
     "chromatic-keyboard": "clavier chromatique"
   },
   "music-keyboard": {
     "label": "clavier de musique",
-    "help": "Clique pour ouvrir le Clavier de musique : joue des notes et enregistre-les dans des blocs note."
+    "help": "Clique pour ouvrir le Clavier de musique : joue des notes et enregistre-les dans des blocs note.",
+    "searchWords": "piano, touches, jouer"
   },
   "play": "Jouer",
   "stop": "Arrêter",

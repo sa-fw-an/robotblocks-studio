@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "Tonhöhen-Trommel-Matrix",
-    "help": "Klicke, um die Tonhöhen-Trommel-Matrix zu öffnen. Die Tonhöhen-Blöcke darin sind ihre Zeilen und die Trommel-Blöcke ihre Spalten."
+    "help": "Klicke, um die Tonhöhen-Trommel-Matrix zu öffnen. Die Tonhöhen-Blöcke darin sind ihre Zeilen und die Trommel-Blöcke ihre Spalten.",
+    "searchWords": "zuordnen, Raster, Schlagzeug, Percussion"
   },
   "play": "Spielen",
   "stop": "Anhalten",
@@ -45,6 +46,7 @@
     "dog": "Hund",
     "duck": "Ente"
   },
+  "toolDescription": "Wähle für jede Tonhöhe eine Trommel",
   "more": "Mehr Aktionen",
   "emptyStatus": "Drück auf ein Feld, um einer Tonhöhe eine Trommel zu geben",
   "pairStatus": "{pitch} spielt {drum}",

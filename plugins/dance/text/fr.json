@@ -1,1 +1,39 @@
-{}
+{
+  "title": "Danse",
+  "description": "Des blocs qui font bouger les dessins avec la musique.",
+  "palettes": {
+    "dance": "Danse"
+  },
+  "when-drum-plays": {
+    "label": "quand un tambour joue",
+    "slots": {
+      "drum": "tambour"
+    },
+    "options": {
+      "any": "n'importe quel tambour",
+      "kick": "grosse caisse",
+      "snare": "caisse claire",
+      "clap": "clap",
+      "hi-hat": "charleston",
+      "tom": "tom",
+      "bell": "cloche ou cymbale"
+    },
+    "help": "Lance les blocs à l'intérieur chaque fois qu'un tambour joue dans une autre pile. S'il rejoue avant qu'ils aient fini, ils recommencent depuis le haut. Ce que jouent les blocs à l'intérieur ne déclenche aucun autre bloc de danse.",
+    "searchWords": "danser, battement, rythme, réagir, musique, visuel"
+  },
+  "when-note-plays": {
+    "label": "quand une note joue",
+    "help": "Lance les blocs à l'intérieur chaque fois qu'une note joue dans une autre pile, une seule fois pour un accord. Si une autre note joue avant qu'ils aient fini, ils recommencent depuis le haut. Ce que jouent les blocs à l'intérieur ne déclenche aucun autre bloc de danse.",
+    "searchWords": "danser, mélodie, réagir, musique, visuel"
+  },
+  "music-loudness": {
+    "label": "volume de la musique",
+    "help": "À quel point la musique est forte maintenant, de 0 à 100. Chaque note et chaque tambour commence à son volume et baisse jusqu'à 0 à la fin. De tout ce qui sonne, c'est le plus fort qui compte.",
+    "searchWords": "niveau sonore, fort, doux, danser, niveau"
+  },
+  "note-height": {
+    "label": "hauteur de la note",
+    "help": "À quel point la dernière note était aiguë, de 0 (grave) à 100 (aigu). C4 vaut 40, et chaque octave ajoute 20. Dans un accord, c'est la note la plus aiguë qui compte. 0 avant la première note.",
+    "searchWords": "aigu, grave, danser, mélodie"
+  }
+}

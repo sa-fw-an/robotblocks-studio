@@ -26,6 +26,7 @@
     "orExample": "Oder füge ein Beispiellied hinzu und sieh, wie es gemacht ist."
   },
   "status": {
+    "empty": "Noch kein Text zum Mitsingen.",
     "reading": "Text wird gelesen…",
     "ready": "Bereit zum Singen.",
     "singing": "Es wird gesungen.",
@@ -34,6 +35,9 @@
     "someVoices": "Hier singen viele Stimmen, darum erscheint der Text der nächsten drei. Wähle eine Stimme, um nur ihren Text zu sehen.",
     "cut": "Dieses Lied dauert sehr lange. Der spätere Text erscheint, während er gesungen wird.",
     "noPlay": "Beim Abspielen startet nichts. Setze die Noten zuerst in einen Block „Starten“."
+  },
+  "example": {
+    "words": "Sing mit mir, sing mit mir, klatsch im Takt und zähl bis drei. Neu der Tag, blau das Meer, Lie- der klin- gen für uns zwei."
   },
   "steps": {
     "example": "Beispiellied hinzufügen"

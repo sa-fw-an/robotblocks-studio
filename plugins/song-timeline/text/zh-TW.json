@@ -1,3 +1,107 @@
 {
-  "turtleNumber": "海龜 {number}"
+  "title": "歌曲時間軸",
+  "description": "從左到右看你的歌曲，移動、重複、複製它的段落，並幫它們取名字。",
+  "toolLine": "從左到右，一段一段看你的歌曲",
+  "play": "播放",
+  "stop": "停止",
+  "undo": "復原",
+  "song": "歌曲，從左到右",
+  "reading": "正在讀取你的歌曲…",
+  "turtleNumber": "海龜 {number}",
+  "emptyRow": "這裡還沒有東西",
+  "otherBlocks": "其他積木",
+  "newPartName": "段落 {number}",
+  "once": "1 次",
+  "times": "{count} 次",
+  "oneBar": "第 {first} 小節",
+  "bars": "第 {first} 到 {last} 小節",
+  "playsOn": "從這裡起一直播放，沒有結尾",
+  "stopsHere": "因為出錯而停止",
+  "songChanged": "你放開之前歌曲變了，所以什麼都沒有移動。",
+  "chosen": "選取的方塊",
+  "add": {
+    "which": "要加入的段落",
+    "newPart": "新段落",
+    "add": "新增"
+  },
+  "repeat": {
+    "label": "播放幾次",
+    "less": "少播放 1 次",
+    "more": "多播放 1 次"
+  },
+  "actions": {
+    "playFrom": "從這裡播放",
+    "loop": "循環播放",
+    "copy": "複製",
+    "rename": "重新命名",
+    "makePart": "把它做成段落",
+    "show": "顯示它的積木",
+    "remove": "移除"
+  },
+  "rename": {
+    "title": "重新命名「{name}」",
+    "name": "新名稱",
+    "confirm": "重新命名",
+    "cancel": "取消",
+    "empty": "請先輸入名稱。",
+    "taken": "已經有別的段落叫這個名稱了。換一個試試。"
+  },
+  "zoom": {
+    "label": "縮放",
+    "in": "放大",
+    "out": "縮小"
+  },
+  "noStart": {
+    "words": "這裡還沒有歌曲。歌曲從一個「啟動」積木和第一個段落開始。",
+    "button": "開始一首歌"
+  },
+  "noParts": {
+    "words": "這首歌裡還沒有佔時間的內容。先加入第一個段落，再把音符放進去。",
+    "button": "加入第一個段落"
+  },
+  "pile": {
+    "words": "這首歌是一長串積木。把它做成段落，就能重複它、複製它，還能在旁邊放別的段落。"
+  },
+  "status": {
+    "choose": "選一個方塊來修改它。",
+    "move": "拖曳方塊來移動它。用鍵盤時，按住 Shift 再按左或右方向鍵。",
+    "failed": "有個積木出錯停止了，所以有些方塊可能比應有的長度短。",
+    "drag": "拖曳方塊來移動它。"
+  },
+  "done": {
+    "movedBefore": "「{name}」現在會在「{next}」之前播放。",
+    "movedToEnd": "「{name}」現在會在最後播放。",
+    "movedBeforePastSetting": "「{name}」現在會在「{next}」之前播放。它越過了一個會改變聲音的積木，所以聽起來可能不一樣。",
+    "movedToEndPastSetting": "「{name}」現在會在最後播放。它越過了一個會改變聲音的積木，所以聽起來可能不一樣。",
+    "isFirst": "「{name}」已經在最前面了。",
+    "isLast": "「{name}」已經在最後面了。",
+    "staysLast": "「{name}」之後什麼都播放不了，所以它留在最後。",
+    "repeated": "「{name}」現在會播放 {count} 次。",
+    "playsOnce": "「{name}」現在會播放 1 次。",
+    "copied": "已複製「{name}」，副本就在它後面。",
+    "removed": "「{name}」已從歌曲中移除。它的「動作」積木還在專案裡。",
+    "removedBlocks": "這些積木已從歌曲中移除。",
+    "madePart": "這些積木現在是「{name}」了。",
+    "added": "「{name}」已加入歌曲。",
+    "renamed": "「{name}」現在叫「{newName}」。"
+  },
+  "cannot": {
+    "playing": "請先按「停止」。正在播放的積木不能移進段落。",
+    "returns": "這些積木裡有「返回」積木，放進段落後它的作用會不一樣。",
+    "stops": "這些積木裡有「停止」積木，放進段落後它只會結束段落，而不會結束歌曲。",
+    "input": "這些積木用到了輸入，放進段落後輸入就沒有值了。",
+    "pickup": "這些積木設定了弱起，弱起必須和「啟動」積木放在一起。",
+    "changesBlocks": "這個專案裡有會改變其他積木的積木，移動積木可能會改變專案的效果。",
+    "unknownBlock": "這裡有個積木屬於已關閉的外掛。請先開啟那個外掛。",
+    "playFrom": "不能從這裡播放：播放時到不了這裡，或者它不佔時間。"
+  },
+  "steps": {
+    "move": "移動段落",
+    "repeat": "重複段落",
+    "copy": "複製段落",
+    "remove": "移除段落",
+    "add": "加入段落",
+    "makePart": "製作段落",
+    "rename": "重新命名段落"
+  }
 }

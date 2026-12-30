@@ -7,6 +7,7 @@
     "slots": {
       "file": "fayl"
     },
-    "help": "Bu işləmənin indiyədək çaldığı musiqini MusicXML faylı kimi saxlayır."
+    "help": "Bu işləmənin indiyədək çaldığı musiqini MusicXML faylı kimi saxlayır.",
+    "searchWords": "ixrac, not yazısı, endir"
   }
 }

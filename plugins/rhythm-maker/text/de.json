@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "Rhythmusmacher",
-    "help": "Klicke darauf, um den Rhythmusmacher zu öffnen. Jeder Trommel- oder Instrument-Block darin macht ein Lineal, so lang wie die Rhythmusblöcke darin."
+    "help": "Klicke darauf, um den Rhythmusmacher zu öffnen. Jeder Trommel- oder Instrument-Block darin macht ein Lineal, so lang wie die Rhythmusblöcke darin.",
+    "searchWords": "Beat, Drumcomputer, Muster"
   },
   "tool": {
     "rulers": "Lineale",

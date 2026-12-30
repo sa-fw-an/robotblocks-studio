@@ -1,7 +1,7 @@
 # live-score plugin
 
 The Live score tool: the program drawn as sheet music while it plays, one timeline for every
-turtle (thread). It draws only what really played, from messages; the project is read only for
+turtle (thread). It draws only what played, from messages; the project is read only for
 a stack's pickup and for edits.
 
 ## Blocks
@@ -109,7 +109,7 @@ a stack's pickup and for edits.
 The parts, each in its own file:
 
 - `read-messages.ts`: checks each message's fields, since they come from other plugins;
-- `live-score.ts`: the score model, plain data and plain functions, tested without React;
+- `live-score.ts`: the score model, plain data and plain functions, with no React;
 - `bars.ts`: which bar each note starts in, from the project's meter and music's changes to it, and where bar lines go;
 - `heard-notes.ts`, `written-*.ts`, `accidentals.ts`, `beams.ts`, `stem-lines.ts`,
   `key-signature-signs.ts`, `instrument-names.ts`: the written notes and notation rules;

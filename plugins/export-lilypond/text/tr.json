@@ -33,6 +33,7 @@
     "slots": {
       "file": "dosya"
     },
-    "help": "Bu çalışmanın şimdiye kadar çaldığı müziği LilyPond dosyası olarak kaydeder."
+    "help": "Bu çalışmanın şimdiye kadar çaldığı müziği LilyPond dosyası olarak kaydeder.",
+    "searchWords": "dışa aktar, nota kâğıdı, indir"
   }
 }

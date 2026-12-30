@@ -10,7 +10,8 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Tembr alətini açmaq üçün kliklə. İçindəki bloklar musiqi alətini təyin et bloku üçün bu adda musiqi aləti yaradır."
+    "help": "İçindəki bloklar musiqi alətini təyin et blokunun çalması üçün sənin öz musiqi alətini yaradır: adı My Bell olan alət orada timbre.my-bell olur. Tembr alətini açmaq üçün kliklə.",
+    "searchWords": "səs, sintezator, musiqi aləti, effekt"
   },
   "oscillator": {
     "label": "osilyator",
@@ -18,13 +19,14 @@
       "type": "növ",
       "partials": "harmonik tərkib hissələri"
     },
-    "help": "Tembr blokunun içində: musiqi aləti bu dalğadan və onun ilk harmonik tərkib hissələrindən ibarət sadə sintezatordur.",
+    "help": "Tembr blokunun içində: musiqi aləti bu dalğalı sadə sintezatordur. Harmonik tərkib hissələri onun neçə harmonikinin səsləndiyini bildirir; 0 bütün dalğanı çalır.",
     "options": {
       "sine": "sinus",
       "square": "kvadrat",
       "triangle": "üçbucaq",
       "sawtooth": "mişar dişi"
-    }
+    },
+    "searchWords": "dalğa, sintezator, səs"
   },
   "am-synth": {
     "label": "amplitud modulyasiyalı sintezator",
@@ -57,7 +59,8 @@
       "sustain": "saxlanma",
       "release": "sönmə"
     },
-    "help": "Tembr blokunun içində: hər notanın necə yüksəldiyi, saxlanma səviyyəsinə endiyi və söndüyü, 0-dan 100-ə qədər."
+    "help": "Tembr blokunun içində: hər notanın necə yüksəldiyi, saxlanma səviyyəsinə endiyi və söndüyü, 0-dan 100-ə qədər.",
+    "searchWords": "hücum, sönmə, saxlama, buraxma"
   },
   "filter": {
     "label": "filtr",
@@ -66,7 +69,7 @@
       "rolloff": "zəifləmə sürəti",
       "frequency": "tezlik"
     },
-    "help": "Tembr blokunun içində: hər nota səsinin bir hissəsini götürən bu filtrdən keçərək çalınır.",
+    "help": "Tembr blokunun içində: hər nota səsinin bir hissəsini azaldan və ya gücləndirən bu filtrdən keçərək çalınır.",
     "options": {
       "highpass": "yüksək tezlik filtri",
       "lowpass": "alçaq tezlik filtri",
@@ -76,7 +79,8 @@
       "notch": "kəsici filtr",
       "allpass": "faza filtri",
       "peaking": "pik filtri"
-    }
+    },
+    "searchWords": "kəsmə, boğuq, ton"
   },
   "partial": {
     "label": "harmonik tərkib hissəsi",
@@ -128,6 +132,7 @@
     "remove": "Çıxar",
     "fromBlocks": "Bu başqa bloklardan gəlir. Onu bloklarda dəyiş.",
     "noTimbre": "Bu layihədə hələ tembr bloku yoxdur.",
+    "noInstrument": "Hələ musiqi aləti yoxdur.",
     "addTimbre": "Tembr bloku əlavə et",
     "made": "Tembr bloku yaradıldı. Geri al onu geri qaytarır."
   },

@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "creatore di ritmi",
-    "help": "Cliccalo per aprire il Creatore di ritmi. Ogni blocco imposta tamburo o imposta strumento che ha dentro crea un righello, lungo quanto i blocchi ritmo che contiene."
+    "help": "Cliccalo per aprire il Creatore di ritmi. Ogni blocco imposta tamburo o imposta strumento che ha dentro crea un righello, lungo quanto i blocchi ritmo che contiene.",
+    "searchWords": "battito, drum machine, schema"
   },
   "tool": {
     "rulers": "Righelli",

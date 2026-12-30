@@ -25,7 +25,7 @@ Music tells the plugin of each note as a thread plays it (`hear-notes.ts`), in P
 
 **`note-height`** is 0 at C2 and below, 20 more each octave, and 100 at C7 and above. It keeps the last note's height until the next one. Of the notes that start together, in one stack or several, the highest counts.
 
-**Notes that start at the very moment a Value is read count.** The Value first lets the other threads take their turns at that moment (`catch-up.ts`), so the order of the stacks doesn't change what it gives.
+**Notes that start at the moment a Value is read count.** The Value first lets the other threads take their turns at that moment (`catch-up.ts`), so the order of the stacks doesn't change what it gives.
 
 Tapping a stack forgets the sounds of the run before.
 

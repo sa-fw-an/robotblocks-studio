@@ -6,7 +6,8 @@
   },
   "pitch-drum-matrix": {
     "label": "perde-davul matrisi",
-    "help": "Perde-davul matrisi'ni açmak için tıkla. İçindeki perde blokları onun satırları, davul blokları da sütunlarıdır."
+    "help": "Perde-davul matrisi'ni açmak için tıkla. İçindeki perde blokları onun satırları, davul blokları da sütunlarıdır.",
+    "searchWords": "eşle, ızgara, perküsyon, bateri"
   },
   "play": "Çal",
   "stop": "Durdur",
@@ -45,6 +46,7 @@
     "dog": "köpek",
     "duck": "ördek"
   },
+  "toolDescription": "Her perde için bir davul seç",
   "more": "Diğer işlemler",
   "emptyStatus": "Bir perdeye davul vermek için bir kareye bas",
   "pairStatus": "{pitch}, {drum} çalar",

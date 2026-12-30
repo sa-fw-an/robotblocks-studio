@@ -25,35 +25,40 @@
     "slots": {
       "steps": "adımlar"
     },
-    "help": "Kaplumbağayı ileri taşır. Kalemi aşağıdaysa bir çizgi çizer."
+    "help": "Kaplumbağayı ileri taşır. Kalemi aşağıdaysa bir çizgi çizer.",
+    "searchWords": "hareket, git, yürü, çizgi"
   },
   "back": {
     "label": "geri",
     "slots": {
       "steps": "adımlar"
     },
-    "help": "Kaplumbağayı dönmeden geri taşır. Kalemi aşağıdaysa bir çizgi çizer."
+    "help": "Kaplumbağayı dönmeden geri taşır. Kalemi aşağıdaysa bir çizgi çizer.",
+    "searchWords": "hareket, git, geriye"
   },
   "left": {
     "label": "sol",
     "slots": {
       "degrees": "derece"
     },
-    "help": "Kaplumbağayı bu kadar derece sola döndürür."
+    "help": "Kaplumbağayı bu kadar derece sola döndürür.",
+    "searchWords": "dön, döndür, açı"
   },
   "right": {
     "label": "sağ",
     "slots": {
       "degrees": "derece"
     },
-    "help": "Kaplumbağayı bu kadar derece sağa döndürür."
+    "help": "Kaplumbağayı bu kadar derece sağa döndürür.",
+    "searchWords": "dön, döndür, açı"
   },
   "set-heading": {
     "label": "yönü ayarla",
     "slots": {
       "degrees": "derece"
     },
-    "help": "Kaplumbağayı bu yöne çevirir: 0 yukarı, 90 sağ, 180 aşağı ve 270 sol."
+    "help": "Kaplumbağayı bu yöne çevirir: 0 yukarı, 90 sağ, 180 aşağı ve 270 sol.",
+    "searchWords": "doğrultu, açı, dön"
   },
   "set-xy": {
     "label": "xy'yi ayarla",
@@ -61,7 +66,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Kaplumbağayı sahnede bu yere taşır. Orta nokta x 0, y 0'dır."
+    "help": "Kaplumbağayı sahnede bu yere taşır. Orta nokta x 0, y 0'dır.",
+    "searchWords": "hareket, git, konum, yer"
   },
   "arc": {
     "label": "yay",
@@ -69,7 +75,8 @@
       "angle": "açı",
       "radius": "yarıçap"
     },
-    "help": "Kaplumbağayı bir çemberin bir parçası boyunca taşır. Pozitif açı sağa, negatif açı sola kıvrılır."
+    "help": "Kaplumbağayı bir çemberin bir parçası boyunca taşır. Pozitif açı sağa, negatif açı sola kıvrılır.",
+    "searchWords": "daire, çember, eğri, yuvarlak"
   },
   "bezier": {
     "label": "bezier",
@@ -77,7 +84,8 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Bu yere, 1. ve 2. kontrol noktalarına doğru çekilen yumuşak bir eğri çizer."
+    "help": "Bu yere, 1. ve 2. kontrol noktalarına doğru çekilen yumuşak bir eğri çizer.",
+    "searchWords": "eğri, yumuşak"
   },
   "control-point-1": {
     "label": "kontrol noktası 1",
@@ -97,7 +105,8 @@
   },
   "clear": {
     "label": "temizle",
-    "help": "Bu kaplumbağanın çizimini temizler ve onu yeni bir kalemle başlangıç noktasına gönderir. Diğer kaplumbağaların çizimleri kalır."
+    "help": "Bu kaplumbağanın çizimini temizler ve onu yeni bir kalemle başlangıç noktasına gönderir. Diğer kaplumbağaların çizimleri kalır.",
+    "searchWords": "sil, boşalt, sıfırla"
   },
   "wrap": {
     "label": "sarma",
@@ -108,7 +117,8 @@
       "on": "açık",
       "off": "kapalı"
     },
-    "help": "Sarma açıkken, içindeki bloklar için sahnenin bir kenarından çıkan kaplumbağa öbür taraftan geri gelir."
+    "help": "Sarma açıkken, içindeki bloklar için sahnenin bir kenarından çıkan kaplumbağa öbür taraftan geri gelir.",
+    "searchWords": "kenar, ekran, çevresinden"
   },
   "x": {
     "label": "x",
@@ -120,72 +130,84 @@
   },
   "heading": {
     "label": "yön",
-    "help": "Kaplumbağanın baktığı yönü derece olarak verir: 0 yukarı, 90 sağdır."
+    "help": "Kaplumbağanın baktığı yönü derece olarak verir: 0 yukarı, 90 sağdır.",
+    "searchWords": "açı, doğrultu"
   },
   "pen-up": {
     "label": "kalem yukarı",
-    "help": "Kalemi kaldırır, böylece kaplumbağa çizmeden hareket eder."
+    "help": "Kalemi kaldırır, böylece kaplumbağa çizmeden hareket eder.",
+    "searchWords": "çizmeyi durdur, kaldır"
   },
   "pen-down": {
     "label": "kalem aşağı",
-    "help": "Kalemi indirir, böylece kaplumbağa hareket ederken çizer."
+    "help": "Kalemi indirir, böylece kaplumbağa hareket ederken çizer.",
+    "searchWords": "çiz, çizmeye başla"
   },
   "set-pen-size": {
     "label": "kalem boyutunu ayarla",
     "slots": {
       "size": "boyut"
     },
-    "help": "Kalemin ne kadar kalın çizdiğini değiştirir."
+    "help": "Kalemin ne kadar kalın çizdiğini değiştirir.",
+    "searchWords": "kalınlık, çizgi, genişlik, kalın"
   },
   "set-color": {
     "label": "renk ayarla",
     "slots": {
       "color": "renk"
     },
-    "help": "Kalemin rengini değiştirir."
+    "help": "Kalemin rengini değiştirir.",
+    "searchWords": "boya, kalem, çiz"
   },
   "set-hue": {
     "label": "renk tonu ayarla",
     "slots": {
       "hue": "renk tonu"
     },
-    "help": "Kalemin rengini renk çarkı üzerinde 0 ile 100 arasında değiştirir: 0 kırmızı, 20 sarı, 40 yeşil, 70 mavi ve 90 mor."
+    "help": "Kalemin rengini renk çarkı üzerinde 0 ile 100 arasında değiştirir: 0 kırmızı, 20 sarı, 40 yeşil, 70 mavi ve 90 mor.",
+    "searchWords": "renk, gökkuşağı"
   },
   "set-shade": {
     "label": "gölge ayarla",
     "slots": {
       "shade": "gölge"
     },
-    "help": "Kalemin rengini koyudan açığa değiştirir: 0 siyah, 50 rengin kendisi, 100 beyaz."
+    "help": "Kalemin rengini koyudan açığa değiştirir: 0 siyah, 50 rengin kendisi, 100 beyaz.",
+    "searchWords": "açık, koyu, parlaklık"
   },
   "set-grey": {
     "label": "griyi ayarla",
     "slots": {
       "grey": "gri"
     },
-    "help": "Kalem renginin ne kadar canlı olduğunu değiştirir: 0 gri, 100 tam renk."
+    "help": "Kalem renginin ne kadar canlı olduğunu değiştirir: 0 gri, 100 tam renk.",
+    "searchWords": "renk, doygunluk"
   },
   "set-translucency": {
     "label": "saydamlık ayarla",
     "slots": {
       "translucency": "saydamlık"
     },
-    "help": "Kalemin ne kadar saydam olduğunu değiştirir: 0 tam dolu, 100 görünmez."
+    "help": "Kalemin ne kadar saydam olduğunu değiştirir: 0 tam dolu, 100 görünmez.",
+    "searchWords": "şeffaf, opaklık, saydam"
   },
   "fill": {
     "label": "doldur",
-    "help": "Kaplumbağanın içindeki bloklarla çizdiği şekli kalem rengiyle doldurur."
+    "help": "Kaplumbağanın içindeki bloklarla çizdiği şekli kalem rengiyle doldurur.",
+    "searchWords": "boya, şekil, dolu"
   },
   "hollow-line": {
     "label": "içi boş çizgi",
-    "help": "İçindeki bloklar için ortası boş çizgiler çizer."
+    "help": "İçindeki bloklar için ortası boş çizgiler çizer.",
+    "searchWords": "dış çizgi, boş"
   },
   "set-font": {
     "label": "yazı tipini ayarla",
     "slots": {
       "font": "yazı tipi"
     },
-    "help": "'yaz' bloğunun kullandığı yazı tipini değiştirir."
+    "help": "'yaz' bloğunun kullandığı yazı tipini değiştirir.",
+    "searchWords": "metin, harfler, font"
   },
   "write": {
     "label": "yaz",
@@ -193,7 +215,8 @@
       "text": "metin",
       "size": "boyut"
     },
-    "help": "Kaplumbağanın olduğu yere, kaplumbağanın baktığı yöne doğru sahneye metin yazar."
+    "help": "Kaplumbağanın olduğu yere, kaplumbağanın baktığı yöne doğru sahneye metin yazar.",
+    "searchWords": "metin, kelimeler, etiket"
   },
   "color": {
     "label": "renk",
@@ -272,6 +295,7 @@
       "grey": "gri",
       "pen-size": "kalem boyutu"
     },
-    "help": "Bu sayıyı kaplumbağanın bir değerine anahtarıyla ekler, örneğin kalem boyutuna. Çıkarmak için eksi bir sayı kullan."
+    "help": "Bu sayıyı kaplumbağanın bir değerine anahtarıyla ekler, örneğin kalem boyutuna. Çıkarmak için eksi bir sayı kullan.",
+    "searchWords": "ekle, artır, büyüt, daha kalın"
   }
 }

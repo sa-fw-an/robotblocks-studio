@@ -1,6 +1,7 @@
 {
   "title": "Daten",
   "description": "Ein Stapel mit Werten für jeden Blockstapel und Wörterbücher mit benannten Werten.",
+  "privacy": "Ein Block kann einen Stapel von einer Webseite lesen oder einen dorthin senden. Er erreicht nur die Seite dieser App und ihren Server.",
   "palettes": {
     "heap": "Stapel",
     "dictionary": "Wörterbuch"
@@ -17,25 +18,30 @@
   "push": {
     "label": "auf Stapel legen",
     "slots": { "value": "Wert" },
-    "help": "Legt einen Wert oben auf den Stapel."
+    "help": "Legt einen Wert oben auf den Stapel.",
+    "searchWords": "Liste, hinzufügen, ablegen, speichern"
   },
   "pop": {
     "label": "vom Stapel nehmen",
-    "help": "Nimmt den obersten Wert vom Stapel und gibt ihn zurück. Ein leerer Stapel gibt 0."
+    "help": "Nimmt den obersten Wert vom Stapel und gibt ihn zurück. Ein leerer Stapel gibt 0.",
+    "searchWords": "Liste, nehmen, entfernen"
   },
   "index": {
     "label": "Stapeleintrag",
     "slots": { "index": "Stelle" },
-    "help": "Gibt den Wert an dieser Stelle im Stapel zurück, von 1 an gezählt. -1 ist der letzte Wert."
+    "help": "Gibt den Wert an dieser Stelle im Stapel zurück, von 1 an gezählt. -1 ist der letzte Wert.",
+    "searchWords": "Liste, Element, lesen, Array"
   },
   "set-entry": {
     "label": "Stapeleintrag setzen",
     "slots": { "index": "Stelle", "value": "Wert" },
-    "help": "Legt einen Wert an diese Stelle im Stapel, von 1 an gezählt."
+    "help": "Legt einen Wert an diese Stelle im Stapel, von 1 an gezählt.",
+    "searchWords": "Liste, Element, ändern, Array"
   },
   "length": {
     "label": "Stapellänge",
-    "help": "Gibt zurück, wie viele Werte im Stapel sind."
+    "help": "Gibt zurück, wie viele Werte im Stapel sind.",
+    "searchWords": "Liste, Größe, Anzahl"
   },
   "is-empty": {
     "label": "Stapel leer?",
@@ -43,7 +49,8 @@
   },
   "empty": {
     "label": "Stapel leeren",
-    "help": "Nimmt jeden Wert aus dem Stapel."
+    "help": "Nimmt jeden Wert aus dem Stapel.",
+    "searchWords": "Liste, löschen, leer"
   },
   "reverse": {
     "label": "Stapel umdrehen",
@@ -51,7 +58,8 @@
   },
   "heap": {
     "label": "Stapel",
-    "help": "Gibt den ganzen Stapel als Text zurück, wie [1, 2, 3]."
+    "help": "Gibt den ganzen Stapel als Text zurück, wie [1, 2, 3].",
+    "searchWords": "Liste, Array, Speicher"
   },
   "show-heap": {
     "label": "Stapel zeigen",
@@ -85,17 +93,20 @@
   "set": {
     "label": "Wert setzen",
     "slots": { "name": "Name", "key": "Schlüssel", "value": "Wert" },
-    "help": "Bewahrt einen Wert unter diesem Schlüssel im Wörterbuch mit diesem Namen auf."
+    "help": "Bewahrt einen Wert unter diesem Schlüssel im Wörterbuch mit diesem Namen auf.",
+    "searchWords": "Wörterbuch, merken, speichern, Schlüssel"
   },
   "get": {
     "label": "Wert holen",
     "slots": { "name": "Name", "key": "Schlüssel" },
-    "help": "Gibt den Wert unter diesem Schlüssel im Wörterbuch mit diesem Namen zurück, oder 0, wenn es keinen gibt."
+    "help": "Gibt den Wert unter diesem Schlüssel im Wörterbuch mit diesem Namen zurück, oder 0, wenn es keinen gibt.",
+    "searchWords": "Wörterbuch, lesen, Schlüssel"
   },
   "dictionary": {
     "label": "Wörterbuch",
     "slots": { "name": "Name" },
-    "help": "Gibt das ganze Wörterbuch als Text zurück, wie {\"key\": 0}."
+    "help": "Gibt das ganze Wörterbuch als Text zurück, wie {\"key\": 0}.",
+    "searchWords": "Liste, speichern, Zuordnung"
   },
   "show-dictionary": {
     "label": "Wörterbuch zeigen",

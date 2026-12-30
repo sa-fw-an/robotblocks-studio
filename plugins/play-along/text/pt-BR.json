@@ -1,6 +1,7 @@
 {
   "title": "Tocar junto",
   "description": "Sua música desce até um piano e você toca uma parte dela, nas suas teclas ou em um piano MIDI.",
+  "privacy": "Um piano MIDI só é usado enquanto esta ferramenta está aberta, depois que você permite. O app lê quais teclas você aperta e não envia isso para lugar nenhum.",
   "toolLine": "Toque uma parte da sua música no piano",
   "play-along": {
     "label": "tocar junto",

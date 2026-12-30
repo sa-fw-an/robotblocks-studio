@@ -6,7 +6,8 @@
   },
   "status": {
     "label": "stato",
-    "help": "Clicca per aprire lo strumento Stato: una tabella dal vivo dei valori di ogni tartaruga mentre il programma è in esecuzione. Metti dentro dei blocchi stampa, ognuno con un valore come x o una variabile, per scegliere le colonne."
+    "help": "Clicca per aprire lo strumento Stato: una tabella dal vivo dei valori di ogni tartaruga mentre il programma è in esecuzione. Metti dentro dei blocchi stampa, ognuno con un valore come x o una variabile, per scegliere le colonne.",
+    "searchWords": "osservare, valori, debug"
   },
   "nothingRunning": "Niente è in esecuzione. Premi Suona per vedere qui i valori di ogni tartaruga.",
   "caption": "I valori di ogni tartaruga mentre il programma è in esecuzione",

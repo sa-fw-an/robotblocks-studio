@@ -9,7 +9,8 @@
     "slots": {
       "bars": "mesures"
     },
-    "help": "Clique pour ouvrir le Constructeur d'accords, avec ce nombre de mesures, de 4 temps sauf si tu choisis 2, 3 ou 6. Un bloc définir la tonalité à l'intérieur choisit la tonalité de départ."
+    "help": "Clique pour ouvrir le Constructeur d'accords, avec ce nombre de mesures, de 4 temps sauf si tu choisis 2, 3 ou 6. Un bloc définir la tonalité à l'intérieur choisit la tonalité de départ.",
+    "searchWords": "harmonie, accords"
   },
   "play": "Jouer",
   "stop": "Arrêter",
@@ -178,9 +179,11 @@
     "makeChords": "Créer des blocs d'accords",
     "changeKey": "Changer la tonalité"
   },
+  "toolDescription": "Construis une suite d'accords",
   "more": "Plus d'actions",
   "status": "{key} : {placed} temps sur {beats} ont un accord",
   "playingStatus": "Lecture de la mesure {bar}, temps {beat}",
   "made": "Blocs d'accords créés. Annuler les retire.",
+  "updated": "Blocs d'accords mis à jour. Annuler revient en arrière.",
   "cutOff": "Accords qui ne rentrent plus : {count}. Ils sont gardés et reviennent avec plus de temps ou de mesures."
 }

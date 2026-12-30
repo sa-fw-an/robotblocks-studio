@@ -1,6 +1,7 @@
 {
   "title": "Link web",
   "description": "Apre altri progetti con un link, prende un numero dalla pagina che ha aperto l'app e le rimanda un risultato.",
+  "privacy": "Quando un link ha aperto questa app con un numero da usare o un posto a cui inviare un risultato, i blocchi possono leggere l'uno e inviare l'altro. Raggiungono solo il sito di questa app e il suo server.",
   "palettes": {
     "links": "Link"
   },
@@ -9,7 +10,8 @@
     "slots": {
       "value": "valore"
     },
-    "help": "Manda un valore alla pagina che ha aperto questa app, all'indirizzo che il suo link ha dato come outurl."
+    "help": "Manda un valore alla pagina che ha aperto questa app, all'indirizzo che il suo link ha dato come outurl.",
+    "searchWords": "link, web, pagina"
   },
   "link-input": {
     "label": "ingresso del link",
@@ -20,7 +22,8 @@
     "slots": {
       "address": "indirizzo"
     },
-    "help": "Apre un progetto di questa app in una nuova scheda, come /?id=rain-song&run=true."
+    "help": "Apre un progetto di questa app in una nuova scheda, come /?id=rain-song&run=true.",
+    "searchWords": "link, web, pagina"
   },
   "open-palette": {
     "label": "apri tavolozza",
