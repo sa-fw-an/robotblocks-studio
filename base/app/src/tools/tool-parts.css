@@ -220,6 +220,11 @@
   background: var(--ui-panel);
 }
 
+/* A box that takes the focus scrolls clear of that line. */
+.rbs-tool-body:has(> .rbs-tool-recipe) {
+  scroll-padding-block-end: 4rem;
+}
+
 /* The work reads its own width, not the page's, so a docked or narrow window reflows too. */
 .rbs-tool-recipe-body {
   container-type: inline-size;
