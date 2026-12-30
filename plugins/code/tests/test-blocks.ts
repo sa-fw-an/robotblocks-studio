@@ -8,6 +8,16 @@ import type { CodeShapes } from '../code-shapes';
 // use, with the real names, slots, defaults and mouths. Their runs do nothing.
 const PALETTE = 'test';
 const TEST: SlotDefinitions = { test: { type: 'yes-no', default: false } };
+/** A slot that names an action, as logic's and music's blocks have. */
+export const ACTION_NAME = {
+  type: 'name',
+  default: 'action',
+  options: { kind: 'logic.action' },
+} as const;
+const CALL: SlotDefinitions = {
+  name: ACTION_NAME,
+  inputs: { type: 'anything', default: 0, many: { min: 0, max: 10, count: 0 } },
+};
 const BOX: SlotDefinitions = { name: { type: 'name', default: 'box' } };
 
 function command(name: string, slots: SlotDefinitions = {}): BlockDefinition {
@@ -43,12 +53,10 @@ const LOGIC: BlockDefinition[] = [
     palette: PALETTE,
     shape: 'start',
     trigger: 'call',
-    slots: { name: { type: 'name', default: 'action' } },
+    slots: { name: ACTION_NAME },
   },
-  command('do', {
-    name: { type: 'name', default: 'action' },
-    inputs: { type: 'anything', default: 0, many: { min: 0, max: 10, count: 0 } },
-  }),
+  command('do', CALL),
+  value('calc', CALL),
   holder('repeat', { times: { type: 'number', default: 4 } }, ['do']),
   { name: 'forever', palette: PALETTE, shape: 'end', mouths: ['do'], run: () => undefined },
   holder('if', TEST, ['do']),
@@ -110,13 +118,12 @@ export function shapesOf(definitions: ReadonlyMap<string, BlockDefinition>): Cod
   return codeShapesOf({ list: () => list });
 }
 
+/** The test blocks by full name, as `api.blocks.list()` gives them. */
+export const TEST_BLOCKS = Object.entries(OWNERS).flatMap(([owner, blocks]) =>
+  blocks.map((definition) => ({ name: `${owner}.${definition.name}`, definition })),
+);
+
 /** The code shapes of the test blocks. */
 export function testShapes(): CodeShapes {
-  return shapesOf(
-    new Map(
-      Object.entries(OWNERS).flatMap(([owner, blocks]) =>
-        blocks.map((block): [string, BlockDefinition] => [`${owner}.${block.name}`, block]),
-      ),
-    ),
-  );
+  return codeShapesOf({ list: () => TEST_BLOCKS });
 }

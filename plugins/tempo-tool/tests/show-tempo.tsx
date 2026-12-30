@@ -3,11 +3,7 @@ import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
-import {
-  makePlugin,
-  makeServicePlugin,
-  startWithBase,
-} from '../../../base/kernel/tests/test-plugins';
+import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
 import type { NoteBooking } from '../../sound/services';
 import type { FoundBlock, ToolsService } from '../../tools/services';
 import contents from '../main';
@@ -84,7 +80,9 @@ function startTool(shown: Shown, record: ToolRecord) {
     [
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('tools', { tools: fakeTools(shown, record) }),
-      makePlugin('music'),
+      makeServicePlugin('music', {
+        'music.tempo': { projectTempo: () => shown.projectTempo ?? 90 },
+      }),
       makeServicePlugin('sound', { sound }),
     ],
     [info.name],
@@ -97,6 +95,8 @@ type Shown = {
   setup?: FoundBlock[];
   saved?: PlainValue | undefined;
   blocks?: Project['blocks'];
+  // The project's Tempo setting.
+  projectTempo?: number;
 };
 
 /** Shows the Tempo tool with only its needs as stand-ins. */

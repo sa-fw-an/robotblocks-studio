@@ -1,6 +1,13 @@
 import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import type {
+  EditStep,
+  Fraction,
+  NewBlock,
+  PlainValue,
+  Project,
+  ToolWindow,
+} from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
@@ -57,8 +64,10 @@ function fakeWindow(record: ToolRecord, saved: PlainValue | undefined): ToolWind
   };
 }
 
+const FOUR_FOUR = { beatsPerBar: 4, beatValue: { top: 1, bottom: 4 } };
+
 function startTool(
-  { setup = [], bpm = 90, blocks = {}, toUpdate = [] }: Shown,
+  { setup = [], bpm = 90, meter = FOUR_FOUR, blocks = {}, toUpdate = [] }: Shown,
   record: ToolRecord,
 ) {
   const base = makeBaseStandIns();
@@ -72,7 +81,10 @@ function startTool(
     [
       { info, load: () => Promise.resolve(contents) },
       makeServicePlugin('tools', { tools: fakeTools(setup, record, toUpdate) }),
-      makeServicePlugin('music', { 'music.tempo': { projectTempo: () => bpm } }),
+      makeServicePlugin('music', {
+        'music.tempo': { projectTempo: () => bpm },
+        'music.settings': { startingMusic: () => ({ meter }) },
+      }),
       makeServicePlugin('sound', { sound }),
     ],
     [info.name],
@@ -89,6 +101,8 @@ export async function showMeter(setup: FoundBlock[] = [], bpm = 90, saved?: Plai
 type Shown = {
   setup?: FoundBlock[];
   bpm?: number;
+  // The project's Meter setting.
+  meter?: { beatsPerBar: number; beatValue: Fraction };
   saved?: PlainValue | undefined;
   blocks?: Project['blocks'];
   toUpdate?: string[];
