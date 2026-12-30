@@ -6,8 +6,8 @@ import type { ShownAsker } from './tell-apart';
 // Someone who reloads the page leaves and joins again within this time.
 const BACK_SOON_MS = 5000;
 
-// A minimized tool is still on the page, but nobody can use it.
-function isToolOpen({ view }: RoomState): boolean {
+/** Whether the person can see the tool. A minimized one is still on the page, but nobody can use it. */
+export function isToolOpen({ view }: RoomState): boolean {
   if (view === undefined || view.closest('[inert]') !== null) return false;
   return view.checkVisibility();
 }

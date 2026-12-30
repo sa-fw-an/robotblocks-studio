@@ -20,6 +20,7 @@ import { holdSeat } from './seat-lock';
 import { makeRoomEvents } from './room-events';
 import { show } from './room-state';
 import type { RoomState } from './room-state';
+import { isToolOpen } from './tell-people';
 import { filesInProject } from './step-parts';
 
 function showProblem(state: RoomState, error: string): void {
@@ -54,7 +55,8 @@ function takeRoom(state: RoomState, name: string, address: string | undefined, p
     state.line = undefined;
     forgetRoom();
     show(state, { kind: 'out', problem });
-    api.notify(problem, { kind: 'warning' });
+    // The open tool says it at its foot.
+    if (!isToolOpen(state)) api.notify(problem, { kind: 'warning' });
   });
   const { room, member: me } = seat;
   state.places = {};
