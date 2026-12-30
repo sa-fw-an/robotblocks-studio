@@ -64,8 +64,8 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 
 ## The Helper
 
-- **What it sends** (`ask-assistant.ts`, to `/ai/debug`): the guide to the code language (every block
-  that is on, with its slots), the open project written as code, the project file itself, the last
+- **What it sends** (`ask-assistant.ts`, to `/ai/debug`): every block that is on, with its
+  words and how it is written (`listPlugins`), what the app can do (`api.actions.list()`), the plugins that are off, the app's language, the open project written as code, the project file itself, the last
   error, and the chat. The AI's earlier programs go back inside its messages.
 - **The error** (`run-failures.ts`, `debug-question.ts`): the project's last block that failed since Play, sent
   like `music.note failed with emptySlot`.
@@ -85,12 +85,12 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 
 ## The Builder
 
-- **What it does** (`ask-builder.ts`, to `/ai/build`): it sends what the Helper sends, and the app's
-  own actions (`api.actions.list()`: open each tool, save each file type, a new project). The answer
+- **What it does** (`ask-builder.ts`, to `/ai/build`): it sends what the Helper sends, and may name one of
+  the app's own actions (open each tool, save each file type, a new project). The answer
   says what to do, and the app does it at once: undo, stop, clear, new blocks, a title, an action, play.
-- **Trying first** (`try-program.ts`): a program is read, then run unseen for up to 60 seconds of its
-  time. A problem goes back to the AI, up to 3 tries, while the chat says it is fixing. One that can't
-  be read never goes in; blocks changed meanwhile are left alone.
+- **Trying first** (`try-program.ts`): a program is read, its names are checked (`lost-names.ts`: an action, turtle or
+  instrument nobody made, also in a stack that waits for a click), then it runs unseen for up to 60 seconds of its time.
+  A problem goes back to the AI, up to 3 tries. One that can't be read never goes in; blocks changed meanwhile are left alone.
 - **Doing it** (`builder-steps.ts`): `carryOut` does each thing and gives a line for it, shown with a
   tick, or with why not. It can't press things in an open tool or change settings. Clearing and new blocks are one edit step each, so one undo takes one back.
 - **From another mode:** an answer with `needsBuilder` shows **Let the Builder do it**
@@ -114,7 +114,7 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 
 ## Reflection
 
-- **Start talking** sends the project (`program-outline.ts` writes its outline too: one block a
+- **Start talking** sends the project and the blocks' words (`program-outline.ts` writes its outline too: one block a
   line by its full name with its slot values, blocks in a mouth indented), its title, the mentor,
   the whole talk (up to 24 messages) and what the learner said last time they would try next, to
   `/ai/reflect` (`ask-mentor.ts`). The mentor asks one question at a time; it never praises or grades.
@@ -138,7 +138,7 @@ Every mode shares one chat look (`tools/chat-window.tsx`):
 - `import-song`: its `listReaders` and `addSong`, to turn a tune into blocks.
 - `import-abc`: so Import music has its ABC reader.
 - `sound` (optional): to play a tune before it is added. Without it, Play the tune doesn't show.
-- `code`: the guide to the code language, the project as code, reading a program and putting it in
+- `code`: all about the blocks, how they are written, the project as code, reading a program and putting it in
   the project.
 
 ## Services it gives

@@ -1,33 +1,38 @@
 import { fieldOf, readTrimmedText } from '../json.ts';
 import type { JsonValue } from '../json.ts';
-import type { BlockSpecs } from './block-specs.ts';
+import type { AppAction } from './app-actions.ts';
+import { readAppActions } from './app-actions.ts';
+import { writeBlockList, writeMatches } from './block-list.ts';
+import type { BlockSpecs, PluginSpec, PluginWords } from './block-specs.ts';
+import { blockSpecsOf, readOffPlugins, readPlugins, specsFor } from './block-specs.ts';
 import { readChat } from './chat-messages.ts';
 import type { ChatLimits } from './chat-messages.ts';
-import type { Knowledge } from './knowledge.ts';
-import { writeReference } from './knowledge.ts';
 import type { ModelMessage } from './model-types.ts';
+import type { IsOn } from './code-rules.ts';
+import { newestAsk, readLanguage } from './newest-ask.ts';
 import { checkProject } from './project-check.ts';
 import { allBlocks, isProject, readProject } from './project-reader.ts';
 import { cutText } from './prompt-text.ts';
 import { renderProject } from './render-project.ts';
 
-// The guide lists every block of the app, about 15000 characters, with room to grow.
+// The short list of every block, about 10000 characters, with room to grow.
 const MOST_GUIDE_CHARACTERS = 40_000;
 const MOST_CODE_CHARACTERS = 20_000;
 const MOST_ERROR_CHARACTERS = 1_000;
 // The app sends the newest turns only; an AI turn may hold a whole program.
 const CHAT_LIMITS: ChatLimits = { mostMessages: 12, mostLearnerChars: 2_000, mostAiChars: 12_000 };
-/** How much the reference holds: cards for the blocks the project uses, and documents for the question. */
-export type ReferenceSize = { blockCards: number; documents: number };
-/** Few enough for a free tier's tokens a minute. */
-export const SMALL_REFERENCE: ReferenceSize = { blockCards: 5, documents: 2 };
-/** Enough to answer from, like every block a question may be about. */
-export const BIG_REFERENCE: ReferenceSize = { blockCards: 12, documents: 6 };
 
-/** What the Helper is asked with: the app's guide, the project as code and as an outline ('' with no
+/** What the Helper is asked with: the blocks that are on, the project as code and as an outline ('' with no
  * file), its last error, a project to borrow from (or ''), what the check found, and the chat. */
 export type DebugContext = {
+  specs: BlockSpecs;
+  // Every block with its meaning; the same without, as short as can be; and those that best match the question, with their meanings.
+  blockList: string;
   guide: string;
+  matches: string;
+  offPlugins: PluginWords[];
+  isOn: IsOn;
+  appActions: AppAction[];
   code: string;
   outline: string;
   error: string;
@@ -35,6 +40,9 @@ export type DebugContext = {
   problems: string[];
   usedBlocks: string[];
   chat: ModelMessage[];
+  // What the learner asked last, and the name of the app's language, or ''.
+  ask: string;
+  language: string;
 };
 
 // Told in place of the check and the outline of a project too big or too deep to read, so the ask still gets an answer.
@@ -46,40 +54,56 @@ const TOO_BIG = {
 };
 
 // The project file, when the app sends one: what the check finds in it, the blocks it uses, and its outline.
-function readProjectParts(specs: BlockSpecs, body: JsonValue | undefined) {
+function readProjectParts(plugins: readonly PluginSpec[], body: JsonValue | undefined) {
   const project = fieldOf(body, 'project');
-  if (project === undefined) return { problems: [], usedBlocks: [], outline: '' };
+  if (project === undefined) {
+    return { specs: blockSpecsOf(plugins), problems: [], usedBlocks: [], outline: '' };
+  }
   if (!isProject(project)) return undefined;
   const tree = readProject(project);
-  if (tree === undefined) return TOO_BIG;
-  // In the order they come, so the blocks near the top of the project are carded first.
+  if (tree === undefined) return { specs: blockSpecsOf(plugins), ...TOO_BIG };
+  const specs = specsFor(plugins, tree);
   const used = new Set(tree.flatMap((stack) => allBlocks(stack)).map((block) => block.name));
   const outline = renderProject(specs, tree);
-  return { problems: checkProject(specs, tree), usedBlocks: [...used], outline };
+  return { specs, problems: checkProject(specs, tree), usedBlocks: [...used], outline };
 }
 
-/** The Helper's context from a body, or undefined when a field is missing, wrong or too long.
- * `project` and `borrowCode` may be left out. */
+/** The context of a question from a body, or undefined when a field is missing, wrong or too long. `project`,
+ * `borrowCode`, `plugins`, `offPlugins`, `appActions` and `language` may be left out. Only the Builder `canOpen` tools. */
 export function readDebugContext(
-  specs: BlockSpecs,
   body: JsonValue | undefined,
+  canOpen: boolean,
 ): DebugContext | undefined {
   const guide = readTrimmedText(fieldOf(body, 'guide'), MOST_GUIDE_CHARACTERS);
   const code = readTrimmedText(fieldOf(body, 'code'), MOST_CODE_CHARACTERS);
   const error = fieldOf(body, 'error');
   const borrowed = fieldOf(body, 'borrowCode');
   const borrowCode = borrowed === undefined ? '' : readTrimmedText(borrowed, MOST_CODE_CHARACTERS);
-  const parts = readProjectParts(specs, body);
+  const plugins = readPlugins(body);
+  const parts = readProjectParts(plugins, body);
   const chat = readChat(body, CHAT_LIMITS);
   if (guide === undefined || code === undefined || typeof error !== 'string') return undefined;
   if (borrowCode === undefined || parts === undefined || chat === undefined) return undefined;
-  return {
+  const appActions = readAppActions(body) ?? [];
+  const ask = newestAsk(body, chat);
+  const blocks = {
+    // An app from before `plugins` sends only the short list.
+    blockList: plugins.length === 0 ? guide : writeBlockList(plugins),
     guide,
+    matches: writeMatches(plugins, appActions, { question: ask, canOpen }),
+    offPlugins: readOffPlugins(body),
+    // With no list, as from an older app, every plugin may be on.
+    isOn: (name: string) => plugins.length === 0 || plugins.some((plugin) => plugin.name === name),
+  };
+  const asked = { ask, language: readLanguage(body), chat };
+  return {
+    ...blocks,
+    appActions,
     code,
     error: cutText(error.trim(), MOST_ERROR_CHARACTERS),
     borrowCode,
     ...parts,
-    chat,
+    ...asked,
   };
 }
 
@@ -92,33 +116,7 @@ export function shownProject({ code, outline }: DebugContext): {
   return { project: isOutline ? outline : code, isOutline };
 }
 
-function latestOf(chat: readonly ModelMessage[]): string {
-  return chat.findLast((message) => message.role === 'user')?.text ?? '';
-}
-
-/** The learner's newest message. */
-export function latestAsk(context: DebugContext): string {
-  return latestOf(context.chat);
-}
-
 /** The learner's newest message, read from the body again without its project. */
-export function readLatestAsk(body: JsonValue | undefined): string {
-  return latestOf(readChat(body, CHAT_LIMITS) ?? []);
-}
-
-/** The reference for an ask: the cards of the blocks the project uses, then the documents that best
- * match the learner's newest message, each once. */
-export function debugReference(
-  knowledge: Knowledge,
-  context: DebugContext,
-  size: ReferenceSize,
-): string {
-  const used = context.usedBlocks
-    .map((name) => knowledge.block(name))
-    .filter((card) => card !== undefined)
-    .slice(0, size.blockCards);
-  const ask = latestAsk(context);
-  const asked = ask === '' ? [] : knowledge.search(ask, size.documents);
-  const documents = [...used, ...asked.filter((document) => !used.includes(document))];
-  return writeReference(documents);
+export function readNewestAsk(body: JsonValue | undefined): string {
+  return newestAsk(body, readChat(body, CHAT_LIMITS) ?? []);
 }

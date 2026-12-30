@@ -1,5 +1,5 @@
 import { isPlainObject } from '@rbs/plugin-api';
-import type { PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
+import type { AppAction, PlainObject, PlainValue, PluginApi } from '@rbs/plugin-api';
 import type { CodeService } from '../code/services';
 import { askAi, badAnswer } from './ask-ai';
 import { cutText, newestMessages } from './chat-history';
@@ -23,6 +23,8 @@ export type AssistantMessage = {
   needsBuilder?: boolean;
   // Checked places to learn more, shown under the words.
   links?: LearnLink[];
+  // Written by the app, not the learner: what was wrong with the AI's program.
+  isFix?: boolean;
   // The program is in the project now, so it goes to the model as the project, not again here.
   isPut?: boolean;
 };
@@ -46,18 +48,37 @@ function sentText(message: AssistantMessage): string {
   return `${message.text}\n\n(The program is too long to send again.)`;
 }
 
-/** What the server needs to work on the project: the code guide, the project as code and as its file, its last error, and the chat. */
+// The app's actions the AI may name. Ask is open already, so it never opens itself.
+export function usableActions(api: PluginApi): AppAction[] {
+  return api.actions.list().filter(({ name }) => !name.endsWith('.ai.ask'));
+}
+
+/** What the server needs to work on the project: every block, what the app can do, the plugins that are off, the
+ * project as code and as its file, its last error, and the chat. */
 export function chatBody(api: PluginApi, messages: readonly AssistantMessage[]): PlainObject {
   const code = api.services.get<CodeService>('code');
   const sent = newestMessages(messages, 'learner', CHAT_CAP).map((message) => ({
     role: message.role,
     text: sentText(message),
+    ...(message.isFix === true ? { isFix: true } : {}),
   }));
   const error = failureText(api.program.read(), findLastFailure());
   const project = api.program.read();
   const written = code.write();
   const sentCode = written.length > MOST_CODE_CHARACTERS ? '' : written;
-  return { guide: code.guide(), code: sentCode, error, project, messages: sent };
+  return {
+    // The short list of the blocks: all that a server from before `plugins` reads.
+    guide: code.guide(),
+    plugins: code.listPlugins(),
+    offPlugins: api.actions.listOffPlugins(),
+    appActions: usableActions(api),
+    // For an answer to a message too short to tell its language from.
+    language: document.documentElement.lang,
+    code: sentCode,
+    error,
+    project,
+    messages: sent,
+  };
 }
 
 /** The AI's answer, or why there is none. */
@@ -107,7 +128,8 @@ const MOST_PROBLEM_CHARACTERS = 1_000;
 export function fixRequest(problem: string): AssistantMessage {
   return {
     role: 'learner',
-    text: `The app can't use that code: ${cutText(problem, MOST_PROBLEM_CHARACTERS)} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so describe what it makes and never mention a mistake or a fix.`,
+    isFix: true,
+    text: `The app can't use that code: ${cutText(problem, MOST_PROBLEM_CHARACTERS)} Write the whole program again, fixed, keeping to the code language. The learner sees only this answer, so say what the program makes for their wish and never mention a mistake or a fix.`,
   };
 }
 

@@ -18,13 +18,13 @@
   },
   "when-clicked": {
     "label": "al hacer clic en el escenario",
-    "help": "Ejecuta su pila cada vez que se hace clic en el escenario mientras el programa se ejecuta.",
+    "help": "Ejecuta los bloques de adentro cada vez que se hace clic en el escenario mientras el programa se ejecuta.",
     "searchWords": "evento, ratón, tocar"
   },
   "when-turtle-clicked": {
     "label": "al hacer clic en la tortuga",
     "slots": { "turtle": "tortuga" },
-    "help": "Ejecuta su pila cuando se hace clic en una tortuga. Escribe el nombre del bloque de inicio de la tortuga, o déjalo vacío para cualquier tortuga.",
+    "help": "Ejecuta los bloques de adentro cuando se hace clic en una tortuga. Escribe el nombre del bloque de inicio de la tortuga, o déjalo vacío para cualquier tortuga.",
     "searchWords": "evento, ratón, tocar"
   },
   "when-cursor-over": {

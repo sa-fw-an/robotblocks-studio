@@ -2,7 +2,7 @@ import { makeBaseStandIns } from '@rbs/kernel';
 import type { BaseParts } from '@rbs/kernel';
 import type { PluginContents } from '@rbs/plugin-api';
 import { makePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
-import type { CodeService, PutWay } from '../../code/services';
+import type { CodeService, PluginFacts, PutWay } from '../../code/services';
 import type { ImportedSong, ImportSongService, SongReader } from '../../import-song/services';
 import type { FeatureCheck, ServerCheckService } from '../../server-check/services';
 import type { PreviewStep, SoundService } from '../../sound/services';
@@ -89,10 +89,16 @@ export function newCodeRecord(): CodeRecord {
   return { puts: [] };
 }
 
+/** What the code stand-in tells about the blocks that are on. */
+export const PLUGINS: PluginFacts[] = [
+  { name: 'turtle', title: 'Turtle', description: 'Moves and draws.', blocks: [] },
+];
+
 function codeKeeping(record: CodeRecord): PluginContents {
   const findProblem = (code: string) => (code.includes('fly') ? 'Line 2: no fly.' : undefined);
   const service: CodeService = {
     guide: () => 'THE GUIDE',
+    listPlugins: () => PLUGINS,
     write: () => 'THE PROJECT AS CODE',
     findProblem,
     tryOut: () => MELODY,

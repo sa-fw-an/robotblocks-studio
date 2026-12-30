@@ -79,7 +79,7 @@ A tool reaches the rest of the window through `api.tools`:
 | `api.tools.canUndo()` | whether there is an edit step to take back, so a tool's own Undo can turn off |
 | `api.tools.undo()` | takes back the last edit step, as the Undo button does. It gives `false` when there is nothing to undo |
 
-To do what the window's buttons do for the user, like opening a tool, saving a file or starting a new project, use `api.actions`: `list()` gives each action's name and words, `run(name)` does one and gives `false` when its button can't be pressed now, and `rename(title)` gives the open project a title.
+To do what the window's buttons do for the user, like opening a tool, saving a file or starting a new project, use `api.actions`: `list()` gives each action's name and words, `run(name)` does one and gives `false` when its button can't be pressed now, `rename(title)` gives the open project a title, and `listOffPlugins()` gives the plugins the user can turn on.
 
 A plugin that imports a `.css` file needs a `css-files.d.ts` with `declare module '*.css';`. Copy it from `plugins/rhythm-maker/`.
 

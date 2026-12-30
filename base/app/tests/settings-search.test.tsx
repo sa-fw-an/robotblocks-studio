@@ -78,8 +78,10 @@ const TIDE: PluginInfo = {
   needs: [],
 };
 
+const TIDE_OFF = { info: TIDE, isOn: false, isInPreset: false };
+
 test('a plugin found by its name, even one that is off, opens Blocks and tools at its switch', async () => {
-  await showWindow({ offPlugins: [TIDE] });
+  await showWindow({ switches: [TIDE_OFF] });
   const dialog = searchFor('tid');
 
   fireEvent.click(within(dialog).getByRole('button', { name: 'Tide' }));
@@ -91,7 +93,7 @@ test('a plugin found by its name, even one that is off, opens Blocks and tools a
 });
 
 test('a plugin that is hidden is not found', async () => {
-  await showWindow({ offPlugins: [TIDE], hiddenPlugins: new Set(['tide']) });
+  await showWindow({ switches: [TIDE_OFF], hiddenPlugins: new Set(['tide']) });
 
   const dialog = searchFor('tid');
 

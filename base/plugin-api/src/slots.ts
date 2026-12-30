@@ -40,7 +40,8 @@ export type SlotDefinition = {
   default: PlainValue;
   rules?: SlotRules;
   quickPicks?: readonly PlainValue[];
-  // A dropdown's fixed list of ids, or the kind of name a name slot holds, like `logic.variable`.
+  // A dropdown's fixed list of ids, or the kind of name a slot holds, like `logic.variable`. For the name of a
+  // start-shaped block, the kind is that block's full name.
   options?: readonly string[] | { kind: string };
   // Settings for the slot type's picker, like `{ order: 'fifths' }`. Only that picker reads them.
   pickerOptions?: PlainObject;

@@ -1,6 +1,7 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { CodeService, PutWay } from '../code/services';
 import { failureText } from './debug-question';
+import { findLostName } from './lost-names';
 import { readFailure } from './run-failures';
 
 // Long enough to reach most mistakes, short enough that a program with forever is tried in a moment.
@@ -20,13 +21,16 @@ export async function tryProgram(
   const unread = codeService.findProblem(code);
   if (unread !== undefined) return { words: unread, canPut: false };
   const before = way === 'add' ? api.program.read().blocks : {};
+  const isNew = (block: string) => !Object.hasOwn(before, block);
   const project = codeService.tryOut(code, way);
   if (project === undefined) return undefined;
+  const lostName = findLostName(api, project, isNew);
+  if (lostName !== undefined) return { words: `When it runs, ${lostName}.`, canPut: true };
   const render = await api.engine.renderHeadless(project, { maxTime: TRY_SECONDS });
   const failure = render.messages
     .filter((message) => message.name === 'run.blockFailed')
     .map((message) => readFailure(message.data))
-    .find((found) => found !== undefined && !Object.hasOwn(before, found.block));
+    .find((found) => found !== undefined && isNew(found.block));
   if (failure === undefined) return undefined;
   return { words: `When it runs, ${failureText(project, failure)}.`, canPut: true };
 }

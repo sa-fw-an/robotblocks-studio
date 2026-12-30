@@ -40,6 +40,7 @@ const NO_ACTIONS: BaseParts['actions'] = {
   list: notJoinedYet,
   run: notJoinedYet,
   rename: notJoinedYet,
+  listOffPlugins: notJoinedYet,
   turnOnPlugins: notJoinedYet,
   playFrom: notJoinedYet,
 };
