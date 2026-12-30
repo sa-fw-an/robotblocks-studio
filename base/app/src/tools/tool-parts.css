@@ -138,6 +138,8 @@
   gap: 0.5rem;
   padding: 2rem 1rem;
   color: var(--ui-muted);
+  /* In a tall box the icon, the line and the button stay together. */
+  align-content: center;
   text-align: center;
 }
 
