@@ -149,6 +149,14 @@ test('the choice to hide where the others are is kept on this computer', async (
   expect(findRoomState(later.apiFor('rooms')).isHidingPeople).toBe(true);
 });
 
+test('an invitation can be put away, to make a room instead', async () => {
+  await showRoom({ kind: 'out', invitedTo: 'room-code-1234567' });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+
+  expect(screen.getByRole('button', { name: 'Make a room' })).toBeDefined();
+});
+
 test('until a new password is set, the tool says the link is still enough', async () => {
   await showRoom(ANA_HOSTS);
   const stillOpen = /still join until you set a password/;

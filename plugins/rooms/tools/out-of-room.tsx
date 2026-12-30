@@ -4,6 +4,7 @@ import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { Access } from '../read-people';
 import { readName } from '../remembered';
 import { joinRoom, makeRoom } from '../room-actions';
+import { show } from '../room-state';
 import type { RoomShown, RoomState } from '../room-state';
 import { AccessChoice, PasswordBox, isLongEnough } from './access-choice';
 
@@ -146,11 +147,20 @@ export function OutOfRoom({ state, shown }: { state: RoomState; shown: Out }): R
     // The button stays usable while a room opens, so it keeps the keyboard focus. Pressing it again does nothing.
     if (isReady && shown.isBusy !== true) enterRoom(state, shown, filled);
   };
-  const label = api.text.find(shown.invitedTo === undefined ? 'make' : 'join');
+  const isInvited = shown.invitedTo !== undefined;
+  const label = api.text.find(isInvited ? 'join' : 'make');
+  const putAway = () => {
+    show(state, { kind: 'out' });
+  };
   return (
     <>
       <ToolActions
         main={{ name: 'enter', label, icon: 'addPerson', act: enter, isDisabled: !isReady }}
+        others={
+          isInvited && shown.isBusy !== true
+            ? [{ name: 'putAway', label: api.text.find('notNow'), act: putAway }]
+            : []
+        }
       />
       <RoomForm
         {...{ state, shown, filled, enter }}
