@@ -30,9 +30,9 @@ test('the room under the last staff is one staff tall, not the rest of the windo
 test("before the first Play the empty words come just before the score's frame, which they hide", async () => {
   const liveScore = await showLiveScore();
 
-  expect(document.querySelector('.live-score-empty + .live-score-scroll')).not.toBeNull();
+  expect(document.querySelector('.rbs-tool-empty + .live-score-scroll')).not.toBeNull();
   await liveScore.send(noteAt(0));
-  expect(document.querySelector('.live-score-empty')).toBeNull();
+  expect(document.querySelector('.rbs-tool-empty')).toBeNull();
 });
 
 test('the score grows as wide as its bars: a later note makes it wider', async () => {

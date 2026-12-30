@@ -7,6 +7,7 @@ import { musicEndX } from '../timeline';
 import { drawnScale } from '../zoom';
 import './live-score.css';
 import './live-score-toolbar.css';
+import { EmptyScore } from './empty-score';
 import { NoteActions } from './note-actions';
 import type { PickedNote } from './note-actions';
 import { usePartsView } from './parts-switch';
@@ -112,9 +113,7 @@ export function LiveScoreView({ api }: ToolProps): ReactNode {
         />
       </div>
       <div className="rbs-tool-recipe-body live-score-body">
-        {isEmptyScore(liveScore.score) && (
-          <p className="live-score-empty">{api.text.find('empty')}</p>
-        )}
+        {isEmptyScore(liveScore.score) && <EmptyScore words={api.text.find('empty')} />}
         <ScoreArea
           api={api}
           playhead={playhead}

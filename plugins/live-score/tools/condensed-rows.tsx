@@ -8,6 +8,7 @@ import type { LiveScore, LiveThread } from '../live-score';
 import type { Labels } from '../note-labels';
 import { planWrittenStaff } from '../written-staff-plan';
 import { CondensedStaff } from './condensed-staff';
+import { EmptyScore } from './empty-score';
 import { threadName, writeThread } from './score-rows';
 import { ClefSign, PercussionSign, StaffRow } from './staff-name';
 import { keyPlaces } from './staff-signatures';
@@ -86,7 +87,7 @@ function CondensedRowsDrawing({ api, score, width }: CondensedRowsProps) {
     threads.map(({ thread, written }) => ({ thread: thread.id, written })),
   );
   if (!condensed.isAvailable) {
-    return <p className="live-score-empty">{api.text.find('condensed.unavailable')}</p>;
+    return <EmptyScore words={api.text.find('condensed.unavailable')} />;
   }
   const words = (key: string) => api.text.find(key);
   const { meterNumbers } = api.services.get<ScoreService>('score');
