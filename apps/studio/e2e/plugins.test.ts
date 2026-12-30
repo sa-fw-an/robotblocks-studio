@@ -123,11 +123,9 @@ test('Switching preset keeps the project; blocks from turned-off plugins show as
   const screen = await openPluginsPage(page);
 
   await pressSwitch(screen, 'Logic');
-  // The project uses Logic, so the app offers to turn it back on; this test keeps it off.
-  await page
-    .getByRole('alertdialog', { name: 'Turn on plugins?' })
-    .getByRole('button', { name: 'Not now' })
-    .click();
+  await expect(screen.getByRole('switch', { name: 'Logic', exact: true })).not.toBeChecked();
+  // The user just turned Logic off, so the app doesn't offer to turn it back on.
+  await expect(page.getByRole('alertdialog', { name: 'Turn on plugins?' })).toHaveCount(0);
   await closeSettings(screen);
 
   await expect(workspaceBlocks(page)).toHaveCount(TWO_COUNTERS_BLOCKS);

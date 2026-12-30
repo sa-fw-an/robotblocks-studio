@@ -8,6 +8,7 @@ import { catalog } from '../catalog';
 import { SHIPPED_PRESETS } from '../presets/shipped-presets';
 import type { AppParts } from './AppRoot';
 import { listPluginsUsedBy } from './plugin-offer';
+import { turnOffPlugins } from './plugin-switches';
 
 /** Every plugin the app ships, on or off. */
 export const CATALOG_INFOS = catalog.map((entry) => entry.info);
@@ -38,7 +39,7 @@ function listCardsWith(chosen: Preset, findText: FindText): PresetCard[] {
 }
 
 type PluginsSettingsProps = {
-  parts: Pick<AppParts, 'pluginSet' | 'source' | 'serverConnector'>;
+  parts: Pick<AppParts, 'pluginSet' | 'source' | 'serverConnector' | 'offer'>;
   findText: FindText;
   presetFiles: PresetActions;
   links: SettingsLinks;
@@ -61,7 +62,9 @@ export function PluginsSettings(props: PluginsSettingsProps): ReactNode {
       chosenPreset={preset.id}
       choosePreset={(presetId) => void pluginSet.choosePreset(presetId)}
       turnOn={pluginSet.turnOn}
-      turnOff={pluginSet.turnOff}
+      turnOff={(plugins) => {
+        turnOffPlugins(props.parts, plugins);
+      }}
       resetToPreset={pluginSet.resetToPreset}
       presetFiles={props.presetFiles}
       {...props.links}
