@@ -22,7 +22,7 @@ Try it at <https://rbs.safwansayeed.in>. Nothing to install, and no account.
 
 Three features need the optional server below:
 
-- **Ask AI** gives hints, writes tunes and talks about your project.
+- **Ask AI** answers questions, makes or changes a project for you, writes tunes and talks about what you made.
 - **Planet** is for sharing projects with their history, by a link or a QR code, and for putting them in playlists.
 - **Live room** lets several people edit one project at the same time.
 
