@@ -2,6 +2,7 @@
 import { expect, test, vi } from 'vitest';
 import { makeEmptyProject, readSaveFile, writeSaveFile } from '@rbs/program';
 import { hashBytes } from '../src/storage/asset-blobs';
+import { withField } from '../src/storage/project-store';
 import { makeMemoryDatabase } from './memory-database';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
@@ -11,6 +12,7 @@ function makeExample(title: string): string {
   return JSON.stringify(makeEmptyProject({ id: 'p_example', title, now, appVersion: '0.1.0' }));
 }
 
+const LATER = '2999-01-01T00:00:00Z';
 const NO_ASSET_FILE = () => Promise.resolve(undefined);
 
 test('the first start makes a new project and lists it in My Projects', async () => {
@@ -376,4 +378,41 @@ test('view state is kept per project, and broken stored values are left out', as
   expect(await storage.appStorage.readViewState('p1')).toEqual({ zoom: 2 });
   expect(await storage.appStorage.readViewState('p2')).toBeUndefined();
   expect(await storage.appStorage.readUserSettings()).toEqual({});
+});
+
+// A page with a change that goes away before its save finishes, and what its database holds.
+async function leaveBeforeSaving(channelName: string) {
+  const page = await startStorage(undefined, undefined, channelName);
+  await page.storage.openLastProject();
+  await messagesDelivered();
+  const stores = structuredClone(page.database.stores);
+  page.database.write = () => new Promise(() => undefined);
+  page.source.apply(addSwim('b1'));
+  await messagesDelivered();
+  window.dispatchEvent(new Event('pagehide'));
+  const database = makeMemoryDatabase();
+  for (const [name, rows] of stores) database.stores.set(name, rows);
+  return database;
+}
+
+test('a change made just before the page goes away is there at the next start', async () => {
+  const database = await leaveBeforeSaving('leaving');
+
+  const next = await startStorage(database, undefined, 'leaving');
+  await next.storage.openLastProject();
+
+  expect(next.program.read().blocks.b1).toBeDefined();
+  expect(Object.keys(localStorage).filter((name) => name.startsWith('leaving'))).toEqual([]);
+});
+
+test('work saved after that by another tab is not replaced by the older change', async () => {
+  const database = await leaveBeforeSaving('two-leaving');
+  const [[id, text] = ['', '']] = await database.readAll('projects');
+  const newer = withField(withField(String(text), 'title', 'Newer'), 'modified', LATER);
+  await database.write([{ store: 'projects', key: id, value: newer }]);
+
+  const next = await startStorage(database, undefined, 'two-leaving');
+  await next.storage.openLastProject();
+
+  expect(next.program.read().title).toBe('Newer');
 });

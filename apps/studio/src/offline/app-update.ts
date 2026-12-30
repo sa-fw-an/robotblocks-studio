@@ -42,9 +42,8 @@ export function useAppUpdate() {
     };
   }, []);
 
-  /** Runs `beforeReload` (stop the run, flush autosave), then reloads into the new version. */
-  async function reload(beforeReload: () => Promise<void>): Promise<void> {
-    await beforeReload();
+  /** Reloads into the new version. Stop the run and save first. */
+  async function reload(): Promise<void> {
     if (isUpdateReady) await updateServiceWorker();
     else location.reload();
   }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import { isQuotaError } from './autosave';
+import { isQuotaError } from './disk-full';
 import { OpenerProblem } from './open-any-file';
 import type { DeletedProject } from './deleted-projects';
 import type { ProjectStorage } from './project-storage';

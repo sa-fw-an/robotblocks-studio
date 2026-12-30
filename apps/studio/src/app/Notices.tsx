@@ -101,6 +101,15 @@ function StartScreens({ parts, findText, isLinkVisit }: NoticesProps): ReactNode
   );
 }
 
+// While the last save failed, the dialogs that offer a reload wait, so the notification that offers a download can be used.
+function useCanReload(storage: NoticesProps['parts']['storage']): boolean {
+  const saveState = useSyncExternalStore(
+    (listener) => storage.appStorage.onSaveState(listener),
+    () => storage.readSaveState(),
+  );
+  return saveState !== 'failed';
+}
+
 // The other-tab warning stays at the top of the window while it applies; the rest are dialogs.
 export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNode {
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
@@ -113,10 +122,12 @@ export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNo
     parts.announcer,
     'assertive',
   );
+  const canReload = useCanReload(parts.storage);
   // Stop the run and save any waiting change before the new version loads.
-  async function beforeReload(): Promise<void> {
+  async function reload(): Promise<void> {
     parts.pluginSet.read().base.engine.stop();
-    await parts.storage.flush();
+    await parts.storage.saveInBackground();
+    if (parts.storage.readSaveState() !== 'failed') await update.reload();
   }
   return (
     <>
@@ -124,19 +135,19 @@ export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNo
       <StartScreens parts={parts} findText={findText} isLinkVisit={isLinkVisit} />
       <OpenReportWithOffer parts={parts} findText={findText} />
       <UpdatePrompt
-        isUpdateReady={update.isUpdateReady}
-        isFileMissing={update.isFileMissing}
+        isUpdateReady={update.isUpdateReady && canReload}
+        isFileMissing={update.isFileMissing && canReload}
         isRunning={status !== 'stopped'}
         findText={findText}
         announcer={parts.announcer}
-        onReload={() => void update.reload(beforeReload)}
+        onReload={() => void reload()}
       />
-      {!update.isFileMissing && (
+      {!update.isFileMissing && canReload && (
         <MissingPartsPrompt
           turnedOff={base.kernel.turnedOff}
           findText={findText}
           announcer={parts.announcer}
-          onReload={() => void update.reload(beforeReload)}
+          onReload={() => void reload()}
         />
       )}
     </>

@@ -9,15 +9,17 @@ import type {
   ReplaceKeeper,
 } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
-import type { AppStorage } from '../storage';
+import type { AppStorage, SaveState } from '../storage';
 import { listBlobHashes } from './asset-blobs';
-import { isQuotaError, startAutosave } from './autosave';
+import { startAutosave } from './autosave';
 import { readExampleAssets } from './example-assets';
 import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
 import type { UnsavedProject } from './backup';
 import { catchUp, catchUpOnReturn } from './catch-up';
 import type { Database } from './database';
+import { isQuotaError, unlessDiskFull } from './disk-full';
+import { makeLastMomentCopies } from './last-moment-copy';
 import { watchOtherTabs } from './other-tabs';
 import {
   LAST_PROJECT_KEY,
@@ -88,6 +90,8 @@ export type ProjectStorage = DeletedProjectActions & {
   /** Moves a project to the deleted ones, where it can be restored for 30 days. */
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
+  /** Whether the open project is stored now. */
+  readSaveState(): SaveState;
   /** The open project's save file, the same bytes Save writes, for `api.files.saveFile`. */
   saveFile(): Promise<Uint8Array>;
   /** Reads save file bytes without opening them, for `api.files.readFile`. */
@@ -173,6 +177,7 @@ async function openLastProject(
   running: Running,
   idInAddress?: string,
 ): Promise<ProjectFileProblem | undefined> {
+  await running.copies.store(running.database);
   const lastOpened = await running.database.read('appState', LAST_PROJECT_KEY);
   const projects = await store.listProjects(running.database);
   const named = projects.filter((project) => project.id === idInAddress);
@@ -180,20 +185,24 @@ async function openLastProject(
   return openFirstThatCan(running, [...named, ...last, ...projects]);
 }
 
+// A new name for the open project that can't be stored now shows as "Not saved", and is tried again.
 async function renameProject(running: Running, id: string, title: string): Promise<void> {
   if (running.program.read().id !== id) {
     await store.renameStoredProject(running.database, id, title);
     return;
   }
   running.program.setTitle(title);
-  await running.database.write(store.projectWrites(saveProjectText(running)));
+  await unlessDiskFull(running.autosave.saveAll());
 }
 
-// Another project opens first, so a waiting autosave can't bring the deleted one back.
+// Another project opens first, so a waiting autosave can't bring the deleted one back. Its newest change is saved if
+// there is room for it, but a full disk never stops deleting, as that is what makes room.
 async function deleteProject(running: Running, id: string): Promise<void> {
   const open = running.program.read();
   if (open.id === id) {
     const isBlank = isOpenProjectBlank(running.program);
+    await running.autosave.saveInBackground();
+    running.autosave.dropWaitingChange();
     const projects = await store.listProjects(running.database);
     await openFirstThatCan(
       running,
@@ -308,7 +317,8 @@ function makeFileActions(running: Running) {
 
 // Starts autosave, and hears and tells other tabs what is saved.
 function startRunning(parts: ProjectStorageParts): Running {
-  const autosave = startAutosave(parts);
+  const copies = makeLastMomentCopies(parts.channelName);
+  const autosave = startAutosave({ ...parts, copies });
   const otherTabs = watchOtherTabs(parts.channelName, {
     onOpenElsewhere: parts.onOpenElsewhere,
     onOpenOnlyHere: parts.onOpenOnlyHere,
@@ -317,7 +327,7 @@ function startRunning(parts: ProjectStorageParts): Running {
       if (document.hasFocus()) void catchUp(running);
     },
   });
-  const running: Running = { ...parts, autosave, otherTabs };
+  const running: Running = { ...parts, autosave, otherTabs, copies };
   autosave.onSaveState((state) => {
     if (state === 'saved') otherTabs.tellSaved(parts.program.read().id);
   });
@@ -345,6 +355,7 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
     currentProject: () => parts.program.read(),
     isCurrentBlank: () => isOpenProjectBlank(parts.program),
+    readSaveState: () => autosave.readSaveState(),
     mergeProject: (id, at) => mergeProject(parts, id, at),
     mergeFromFile: (bytes, at) => mergeFromFile(parts, bytes, at),
     mergeExample: (projectText, readAssetFile, at) =>

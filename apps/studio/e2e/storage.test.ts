@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { closeHome, openApp } from './app-page';
 import { readStore } from './stored-settings-page';
 import { workspaceBlocks } from './workspace-page';
@@ -24,7 +25,26 @@ test('Autosave survives a tab crash', async ({ page, context }) => {
   await expect(workspaceBlocks(reopened)).toHaveCount(1);
 });
 
-test('A project opened in a second tab shows the "open in another tab" warning', async ({
+for (const { way, leave } of [
+  { way: 'a reload', leave: (page: Page) => page.reload() },
+  { way: 'a link to another address', leave: (page: Page) => page.goto('about:blank') },
+  { way: 'closing the tab', leave: (page: Page) => page.close({ runBeforeUnload: true }) },
+]) {
+  test(`a block added just before ${way} is kept`, async ({ page, context }) => {
+    await openApp(page);
+    await paletteBlock(page, 'repeat 4').click();
+    await expect(workspaceBlocks(page)).toHaveCount(1);
+
+    await leave(page);
+
+    const later = await context.newPage();
+    await later.goto('/');
+    await closeHome(later);
+    await expect(workspaceBlocks(later)).toHaveCount(1);
+  });
+}
+
+test('A project opened in a second tab shows the "open in another tab" warning until the first tab closes', async ({
   page,
   context,
 }) => {

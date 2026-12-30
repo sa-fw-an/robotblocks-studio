@@ -1,15 +1,21 @@
-import type { ReplaceKeeper } from '@rbs/plugin-api';
+import type { Project, ReplaceKeeper } from '@rbs/plugin-api';
 import type { AssetFiles, OpenProblem } from '@rbs/program';
 import { blobWrites } from './asset-blobs';
 import type { Autosave } from './autosave';
 import { forgetLeftBlankProject, isOpenProjectBlank, isStoredCopyBlank } from './blank-project';
+import { unlessDiskFull } from './disk-full';
+import type { LastMomentCopies } from './last-moment-copy';
 import type { OtherTabs } from './other-tabs';
 import { newProjectId } from './project-files';
 import * as store from './project-store';
 import type { ProjectStorageParts } from './project-storage';
 
 /** The storage part's parts once it runs: what it was given, autosave and the other-tab warning. */
-export type Running = ProjectStorageParts & { autosave: Autosave; otherTabs: OtherTabs };
+export type Running = ProjectStorageParts & {
+  autosave: Autosave;
+  otherTabs: OtherTabs;
+  copies: LastMomentCopies;
+};
 
 /** Where the id of the last opened project is kept, so the app opens it again next time. */
 export const LAST_PROJECT_KEY = 'lastProject';
@@ -20,18 +26,36 @@ export function saveProjectText(running: Running): string {
   return running.program.save();
 }
 
-/** Opens project text in place of the open project. Anything waiting for the old project is saved first,
-    and a blank one left behind goes. */
-export async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
+type Opened = { left: Project; isLeftBlank: boolean; problems: OpenProblem[] };
+
+// Anything waiting for the old project is saved first.
+async function showText(running: Running, projectText: string): Promise<Opened> {
   await running.autosave.flush();
   const left = running.program.read();
   const isLeftBlank = isOpenProjectBlank(running.program);
   const problems = running.program.open(projectText);
-  const id = running.program.read().id;
-  running.otherTabs.announce(id);
+  running.otherTabs.announce(running.program.read().id);
+  return { left, isLeftBlank, problems };
+}
+
+// The next start opens this project again, and a blank one left behind goes.
+async function rememberOpened(running: Running, { left, isLeftBlank }: Opened): Promise<void> {
+  const { id } = running.program.read();
   await running.database.write([{ store: 'appState', key: LAST_PROJECT_KEY, value: id }]);
   if (isLeftBlank) await forgetLeftBlankProject(running, left, id);
-  return problems;
+}
+
+/** Opens stored project text in place of the open project. */
+export async function openText(running: Running, projectText: string): Promise<OpenProblem[]> {
+  const opened = await showText(running, projectText);
+  await unlessDiskFull(rememberOpened(running, opened));
+  return opened.problems;
+}
+
+// The project shows already, so a full disk doesn't stop it: it shows as "Not saved", and is tried again.
+async function storeOpened(running: Running, opened: Opened): Promise<void> {
+  await running.autosave.saveAll();
+  await rememberOpened(running, opened);
 }
 
 /** Stores a project's files, then opens it and stores it as its own entry in My Projects.
@@ -42,9 +66,9 @@ export async function openAsNewEntry(
   assetFiles: AssetFiles,
 ): Promise<OpenProblem[]> {
   await running.database.write(await blobWrites(store.assetsOf(projectText), assetFiles));
-  const problems = await openText(running, projectText);
-  await running.database.write(store.projectWrites(saveProjectText(running)));
-  return problems;
+  const opened = await showText(running, projectText);
+  await unlessDiskFull(storeOpened(running, opened));
+  return opened.problems;
 }
 
 // Only a project with blocks the user made has anything worth keeping. Each keeper finishes before the next one starts.
