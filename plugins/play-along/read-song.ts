@@ -1,12 +1,6 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
-import type {
-  Booking,
-  HeadlessRender,
-  PlainObject,
-  PlainValue,
-  SentMessage,
-} from '@rbs/plugin-api';
-import type { PlayedBar } from '../music/services';
+import type { Booking, HeadlessRender, PlainValue, SentMessage } from '@rbs/plugin-api';
+import type { PlayedBar, ReceivedNotePlayed } from '../music/services';
 import type { SoundBookings } from '../sound/services';
 import { endOfNotes, SAME_TIME_SECONDS } from './song';
 import type { Song, SongNote, SongPart, SongSound } from './song';
@@ -98,11 +92,11 @@ function holdOn(notes: SongNote[], hz: number, start: number, end: number): void
 }
 
 // With a groove a note is pressed when it is heard, not when it is written.
-function pressTime({ start, length, heardStart, heardLength }: PlainObject) {
+function pressTime({ start, length, heardStart, heardLength }: ReceivedNotePlayed) {
   return { start: heardStart ?? start, length: heardLength ?? length };
 }
 
-function readNote(notes: SongNote[], data: PlainObject, a4: number): void {
+function readNote(notes: SongNote[], data: ReceivedNotePlayed, a4: number): void {
   const { start, length } = pressTime(data);
   const { instrument } = data;
   if (typeof start !== 'number' || typeof length !== 'number' || data.isSilent === true) return;

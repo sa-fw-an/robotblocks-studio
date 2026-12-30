@@ -6,7 +6,7 @@ import { barLengthOf } from './measures';
 import { pickupOfStack } from './pickup';
 import { readChange } from './played-changes';
 import { readNotePlayed, textIn } from './played-notes';
-import type { NotePlayed } from './played-notes';
+import type { ReadNote } from './played-notes';
 import type { ScoreLyric, ScoreMeter, SungNote } from './services';
 
 // One thread, and how it counts bars: from `barsFrom` whole notes on, each `barLength` long.
@@ -63,7 +63,7 @@ function followLyrics(readProject: () => Project): LyricsOf {
   };
 }
 
-function sungNote(thread: SingingThread, played: NotePlayed, lines: string[]): SungNote {
+function sungNote(thread: SingingThread, played: ReadNote, lines: string[]): SungNote {
   const isRest = played.pitches.length === 0;
   return {
     thread: played.thread,

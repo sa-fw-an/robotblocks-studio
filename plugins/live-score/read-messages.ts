@@ -1,5 +1,6 @@
 import { isList, isPlainObject, readFraction } from '@rbs/plugin-api';
 import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
+import type { ReceivedNotePlayed } from '../music/services';
 import type { ScoreMeter } from '../score/services';
 
 /** One pitch of a played note, as music named it, like `fa♯ 4`, the block that gave it, how high it really sounds in hertz,
@@ -69,24 +70,27 @@ export type TurtleMoved = {
   isPenDown: boolean;
 };
 
+// A message whose type lists its fields, like `ReceivedNotePlayed`, is only read by those names.
+type MessageFields = { [field: string]: PlainValue | undefined };
+
 // Messages come from other plugins and the engine, so each field is checked before it is used.
-function textIn(data: PlainObject, field: string): string {
+function textIn<Data extends MessageFields>(data: Data, field: keyof Data): string {
   const value = data[field];
   return typeof value === 'string' ? value : '';
 }
 
-function numberIn(data: PlainObject, field: string): number | undefined {
+function numberIn<Data extends MessageFields>(data: Data, field: keyof Data): number | undefined {
   const value = data[field];
   return typeof value === 'number' ? value : undefined;
 }
 
-function textListIn(data: PlainObject, field: string): string[] {
+function textListIn(data: ReceivedNotePlayed, field: keyof ReceivedNotePlayed): string[] {
   const value = data[field];
   if (!Array.isArray(value)) return [];
   return value.filter((item) => typeof item === 'string');
 }
 
-function numberListIn(data: PlainObject, field: string): number[] {
+function numberListIn(data: ReceivedNotePlayed, field: keyof ReceivedNotePlayed): number[] {
   const value = data[field];
   if (!Array.isArray(value)) return [];
   return value.filter((item) => typeof item === 'number');
@@ -98,13 +102,17 @@ function shiftIn(value: PlainValue | undefined): Shift {
   return 0;
 }
 
-function blockListIn(data: PlainObject, field: string, index: number): string[] {
+function blockListIn(
+  data: ReceivedNotePlayed,
+  field: keyof ReceivedNotePlayed,
+  index: number,
+): string[] {
   const lists = data[field];
   const blocks = isList(lists) ? lists[index] : undefined;
   return isList(blocks) ? blocks.filter((block) => typeof block === 'string') : [];
 }
 
-function tiedBlocksIn(data: PlainObject, index: number): string[] {
+function tiedBlocksIn(data: ReceivedNotePlayed, index: number): string[] {
   return [
     ...blockListIn(data, 'heldFromBlocks', index),
     ...blockListIn(data, 'tiedPitchBlocks', index),
@@ -121,14 +129,17 @@ function poseIn(data: PlainObject, field: string): Pose | undefined {
   return { x, y, heading };
 }
 
-function fractionIn(data: PlainObject, field: string): Fraction | undefined {
+function fractionIn<Data extends MessageFields>(
+  data: Data,
+  field: keyof Data,
+): Fraction | undefined {
   const text = data[field];
   return typeof text === 'string' ? readFraction(text) : undefined;
 }
 
 // Each pitch pairs with the block and hertz at its place in `pitchBlocks` and `hz`, and each drum in `drumBlocks`.
 // A pitch is held when its hertz is in `heldHz`; its shift and tied blocks are at its place in the lists they name.
-function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
+function readPitches(data: ReceivedNotePlayed, noteBlock: string): LivePitch[] {
   const blocks = textListIn(data, 'pitchBlocks');
   const hertz = numberListIn(data, 'hz');
   const heldHertz = numberListIn(data, 'heldHz');
@@ -142,7 +153,7 @@ function readPitches(data: PlainObject, noteBlock: string): LivePitch[] {
   });
 }
 
-function readDrums(data: PlainObject, noteBlock: string): LiveDrum[] {
+function readDrums(data: ReceivedNotePlayed, noteBlock: string): LiveDrum[] {
   const blocks = textListIn(data, 'drumBlocks');
   return textListIn(data, 'drums').map((instrument, index) => ({
     instrument,
@@ -151,8 +162,9 @@ function readDrums(data: PlainObject, noteBlock: string): LiveDrum[] {
 }
 
 /** Reads a `music.notePlayed` message's data; undefined when a field it needs is missing. */
-export function readNotePlayed(data: PlainValue): NotePlayed | undefined {
-  if (!isPlainObject(data)) return undefined;
+export function readNotePlayed(message: PlainValue): NotePlayed | undefined {
+  if (!isPlainObject(message)) return undefined;
+  const data: ReceivedNotePlayed = message;
   const thread = numberIn(data, 'thread');
   const start = numberIn(data, 'start');
   const length = numberIn(data, 'length');
