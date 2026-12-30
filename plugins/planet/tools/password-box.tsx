@@ -19,7 +19,7 @@ const MOST_PASSWORD_CHARS = 200;
 /** The text key of what is wrong with a new password, or null. */
 export function checkNewPassword(password: string): string | null {
   if (password === '') return 'problems.emptyBox';
-  return password.length < LEAST_PASSWORD_CHARS ? 'account.passwordHint' : null;
+  return password.length < LEAST_PASSWORD_CHARS ? 'problems.shortPassword' : null;
 }
 
 /** A box for a password, hidden until the person presses the eye to see what they typed. */
