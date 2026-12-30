@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
-import type { PluginContents, ToolDefinition, ToolProps } from '@rbs/plugin-api';
+import type { PluginContents, ToolDefinition } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showWindow } from './window-setup';
 import { SEA_WITH_PIECES } from './sea-pieces';
@@ -12,9 +12,11 @@ afterEach(() => {
 
 const MINIMIZED_STAGE = { 'app.stageCard.desktop': { mode: 'minimized' } };
 
-// A tool that shows the block it was opened from, so a test can see it kept its work.
-function NetView({ toolWindow }: ToolProps) {
-  return <p>{`net for ${toolWindow.openedFrom ?? 'nowhere'}`}</p>;
+const CATCH = 'Catch';
+
+// A tool with a box to type in, so a test can see it kept its work.
+function NetView() {
+  return <input aria-label={CATCH} />;
 }
 
 const NET: ToolDefinition = {
@@ -118,6 +120,7 @@ test('a minimized tool keeps its work, and its chip brings it back with focus on
   const shown = await showWithTools();
   shown.open('sea.net', 'b1');
   const frame = toolWindow('sea.net');
+  fireEvent.change(within(frame).getByLabelText(CATCH), { target: { value: 'three fish' } });
   const minimize = within(frame).getByRole('button', { name: 'Minimize' });
   minimize.focus();
 
@@ -130,7 +133,7 @@ test('a minimized tool keeps its work, and its chip brings it back with focus on
 
   expect(frame.dataset.minimized).toBeUndefined();
   expect(document.activeElement).toBe(frame);
-  expect(within(frame).getByText('net for b1')).toBeTruthy();
+  expect(within(frame).getByLabelText(CATCH)).toHaveProperty('value', 'three fish');
 });
 
 test('several windows minimize to their own chips, and a restored one comes to the front', async () => {

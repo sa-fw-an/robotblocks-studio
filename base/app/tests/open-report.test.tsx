@@ -22,14 +22,16 @@ const NOT_IN_APP_LINE =
 afterEach(cleanup);
 
 function makeFakeMessages() {
-  const listeners: ((message: SentMessage) => void)[] = [];
+  const listeners: { name: string; listener: (message: SentMessage) => void }[] = [];
   return {
-    on: (_name: string, listener: (message: SentMessage) => void) => {
-      listeners.push(listener);
+    on: (name: string, listener: (message: SentMessage) => void) => {
+      listeners.push({ name, listener });
     },
     sendOpened: (problems: PlainValue) => {
       act(() => {
-        for (const listener of listeners) listener({ name: 'program.opened', data: { problems } });
+        for (const { name, listener } of listeners) {
+          if (name === 'program.opened') listener({ name, data: { problems } });
+        }
       });
     },
   };
