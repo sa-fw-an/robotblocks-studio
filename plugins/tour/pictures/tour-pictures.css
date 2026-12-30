@@ -41,6 +41,11 @@
   outline-offset: 2px;
 }
 
+/* The tour opens inside the toolbar, whose colour for its own buttons is stronger than Play's. */
+.tour-slides .tour-picture .tour-run button.rbs-play {
+  color: var(--ui-textOnColor);
+}
+
 .tour-lit-row {
   background: var(--rbs-surface-selected);
 }
