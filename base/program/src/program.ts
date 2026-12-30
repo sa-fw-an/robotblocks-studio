@@ -10,7 +10,13 @@ import type { OpenProblem } from './open-report';
 import type { PasteSetup } from './paste-fragment';
 import { listProjectPlugins } from './plugin-list';
 import type { ProgramSetup } from './program-setup';
-import { addWaiting, dropFirstStep, receiveSteps, startSharing } from './shared-steps';
+import {
+  addWaiting,
+  dropFirstStep,
+  putWaitingBack,
+  receiveSteps,
+  startSharing,
+} from './shared-steps';
 import type { SharedState } from './shared-steps';
 import { findSlotValues } from './slot-values';
 import { writeProjectFile } from './write-project-file';
@@ -186,7 +192,8 @@ function showAgreedText(state: ProgramState, agreedText: string): void {
 
 function share(state: ProgramState, options: SharingOptions): SharedProject {
   if (options.agreedText !== undefined) showAgreedText(state, options.agreedText);
-  const shared = startSharing(state.project, options.seq, options.onWaiting);
+  const shared = startSharing(state.project, options);
+  if (shared.waiting.length > 0) showShared(state, putWaitingBack(shared, state.setup).project);
   state.shared = shared;
   return {
     seq: () => shared.seq,
