@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import {
   LIST,
@@ -291,4 +291,23 @@ test('cancelling the sign-in leaves the words typed in Track my project', async 
   press(signInDialog(), 'Cancel');
 
   expect(screen.getByDisplayValue('A song for the bus')).toBeTruthy();
+});
+
+test('while a project is being tracked, the menu says so and can not track it again', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  fakeServer({});
+  // An answer that never comes.
+  vi.stubGlobal('fetch', () => new Promise(() => undefined));
+  const { planet } = await showPlanet({ shown: 'menu' });
+  press(await sendTrackForm(), 'Cancel');
+  act(() => {
+    planet.show('menu');
+  });
+
+  const menu = screen.getByRole('menu', { name: 'Planet' });
+  expect(within(menu).getByText('Working…')).toBeTruthy();
+  const track = within(menu).getByRole<HTMLButtonElement>('menuitem', {
+    name: 'Track my project…',
+  });
+  expect(track.disabled).toBe(true);
 });

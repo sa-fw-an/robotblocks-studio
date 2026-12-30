@@ -111,6 +111,7 @@ function NoneYet({ planet, ask }: MineProps): ReactNode {
       <button
         type="button"
         className="planet-button is-primary"
+        disabled={planet.isBusy}
         onClick={() => {
           ask({ kind: 'track' });
         }}

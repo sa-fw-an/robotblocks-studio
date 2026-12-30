@@ -72,8 +72,13 @@
   color: var(--ui-muted);
 }
 
-.planet-menu button:is(:hover, :focus-visible) {
+.planet-menu button:not(:disabled):is(:hover, :focus-visible) {
   background: var(--rbs-surface-hover);
+}
+
+.planet-menu button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .planet-menu button:focus-visible {
