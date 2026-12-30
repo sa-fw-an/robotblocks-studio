@@ -34,15 +34,16 @@ test('the up arrow moves a semitone and plays it for a beat at the project tempo
   expect(record.played[0]?.length).toBe(60 / TEMPO);
 });
 
-test('the sliders kept in the project come back, until the hertz blocks change', async () => {
-  const kept = { frequencies: [500], setup: [440] };
+test('the sliders kept in the project come back, each until its hertz block changes', async () => {
+  const kept = { frequencies: [500, 350], setup: [440, 330] };
+  const HERTZ_330 = { id: 'b3', block: { name: 'music.hertz', slots: { hz: 330 } } };
 
-  await showSlider([HERTZ_440], kept);
+  await showSlider([HERTZ_440, HERTZ_330], kept);
   expect(slider('Slider 1').value).toBe('500');
   cleanup();
-  await showSlider([HERTZ_220], kept);
+  await showSlider([HERTZ_220, HERTZ_330], kept);
 
-  expect(slider('Slider 1').value).toBe('220');
+  expect([slider('Slider 1').value, slider('Slider 2').value]).toEqual(['220', '350']);
 });
 
 test('Shift with the down arrow moves an octave down', async () => {

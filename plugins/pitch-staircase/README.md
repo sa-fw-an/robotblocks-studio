@@ -35,7 +35,7 @@ gives one stair. Without one there is a single stair at sol 3.
   a stair was refused, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Pitch and scales.
 - The stairs added are kept in the project for the tool block (`toolWindow.saveWork`,
   `saved-stairs.ts`). Closing the tool and opening it again from the same block brings them back,
-  Undo too, as long as each still grows from a stair the block gives.
+  Undo too. When a block inside changes, only the stairs that grew from its stair go.
 - **Save as action** writes a `stair` action (`stair1`, `stair2`… when taken) holding a block
   per stair, highest first, in one edit step: a `music.pitch` when the stair is a pitch of the
   scale, else a `music.hertz`. A stair made by clicking gets its hertz from a `logic.times`

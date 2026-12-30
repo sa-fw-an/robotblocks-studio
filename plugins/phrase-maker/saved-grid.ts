@@ -1,4 +1,11 @@
-import { fractionToText, isList, isPlainObject, readFraction } from '@rbs/plugin-api';
+import {
+  addFractions,
+  fractionToText,
+  isList,
+  isPlainObject,
+  makeFraction,
+  readFraction,
+} from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import { isLongEnough, moveMarks, rowKey } from './grid';
 import type { Grid, GridColumn, GridRow } from './grid';
@@ -47,12 +54,45 @@ function readTexts(saved: PlainValue | undefined): string[] | undefined {
   return texts.length === saved.length ? texts : undefined;
 }
 
-// The tool block's rhythms set the notes, so a change to them makes a new grid.
-function hasSameValues(saved: PlainValue | undefined, setup: Grid): boolean {
-  const values = readTexts(saved);
-  const setupValues = valuesOf(setup);
-  if (values?.length !== setupValues.length) return false;
-  return values.every((value, index) => value === setupValues[index]);
+// Where each value ends, counted from the first one's start.
+function listEnds(values: readonly string[]): string[] {
+  let end = makeFraction(0, 1);
+  return values.map((value) => {
+    end = addFractions(end, readFraction(value) ?? end);
+    return fractionToText(end);
+  });
+}
+
+// How many values are the same from the start, and the columns that fill their time. The tool may have
+// split or joined columns, so this goes back to a place where a column ends too.
+function countSame(columns: readonly string[], before: readonly string[], now: readonly string[]) {
+  const columnEnds = listEnds(columns);
+  const ends = listEnds(now);
+  const firstChange = now.findIndex((value, index) => value !== before[index]);
+  for (let values = firstChange === -1 ? now.length : firstChange; values > 0; values -= 1) {
+    const last = columnEnds.indexOf(ends[values - 1] ?? '');
+    if (last !== -1) return { values, columns: last + 1 };
+  }
+  return { values: 0, columns: 0 };
+}
+
+// The kept columns, with the tool block's own where its rhythms changed since: the notes before and after
+// the change stay as they were, and a note in it keeps its marks and words by its place.
+function fitColumns(kept: GridColumn[], before: readonly string[], setup: Grid): GridColumn[] {
+  const now = valuesOf(setup);
+  if (now.join() === before.join()) return kept;
+  const keptValues = kept.map((column) => fractionToText(column.value));
+  const start = countSame(keptValues, before, now);
+  const end = countSame(
+    keptValues.slice(start.columns).reverse(),
+    before.slice(start.values).reverse(),
+    now.slice(start.values).reverse(),
+  );
+  const changed = kept.slice(start.columns, kept.length - end.columns);
+  const fitted = setup.columns
+    .slice(start.values, setup.columns.length - end.values)
+    .map((column, index) => ({ ...column, ...changed[index], value: column.value }));
+  return [...kept.slice(0, start.columns), ...fitted, ...kept.slice(kept.length - end.columns)];
 }
 
 /** The rows kept by a tool without a tool block, or undefined when none were kept, as in older projects. */
@@ -69,16 +109,20 @@ export function readOwnRows(
   return rows.length > 0 ? rows : undefined;
 }
 
-/** The kept grid, with its marks moved onto the tool's own rows, or the rows the tool block has now; else the setup. A change to the block's note values gives the setup too. */
+/** The kept grid, with its marks moved onto the tool's own rows, or the rows and notes the tool block has now; else the setup. */
 export function restoreGrid(kept: PlainValue | undefined, setup: Grid, ownRows?: GridRow[]): Grid {
   if (!isPlainObject(kept) || typeof kept.hasLyrics !== 'boolean') return setup;
-  if (ownRows === undefined && !hasSameValues(kept.setupValues, setup)) return setup;
   const keptRows = readTexts(kept.rows);
+  const setupValues = readTexts(kept.setupValues);
   if (keptRows === undefined || !isList(kept.columns) || kept.columns.length === 0) return setup;
   const columns = kept.columns.map((column) => readColumn(column, keptRows.length));
   const readable = columns.filter((column) => column !== undefined);
   if (readable.length !== kept.columns.length) return setup;
+  const fitting = ownRows === undefined ? fitColumns(readable, setupValues ?? [], setup) : readable;
   const rows = ownRows ?? setup.rows;
-  const marked = moveMarks(readable, keptRows, rows.map(rowKey));
-  return { rows, columns: marked, hasLyrics: kept.hasLyrics };
+  return {
+    rows,
+    columns: moveMarks(fitting, keptRows, rows.map(rowKey)),
+    hasLyrics: kept.hasLyrics,
+  };
 }

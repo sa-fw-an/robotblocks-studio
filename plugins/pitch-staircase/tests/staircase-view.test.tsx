@@ -253,6 +253,22 @@ test('added stairs are kept: closing the staircase and opening it again from its
   ]);
 });
 
+test('when a pitch block changes, only the stairs that grew from it go', async () => {
+  const record = await showStaircase([SOL_3, DO_4]);
+  clickStair('do 4');
+  clickStair('sol 3');
+  cleanup();
+  const FA_3 = { id: 'b1', block: { name: 'music.hertz', slots: { hz: 174 } } };
+
+  await showStaircase([FA_3, DO_4], undefined, record.kept.at(-1));
+
+  expect(stairTexts()).toEqual([
+    'Play392.44 Hz, sol 4, ratio 3/2',
+    'Play261.63 Hz, do 4, ratio 1/1',
+    expect.stringMatching(/^Play174.00 Hz/),
+  ]);
+});
+
 test('kept stairs are not used once the stair they grew from is gone from the block', async () => {
   const record = await showStaircase([SOL_3]);
   clickStair('sol 3');

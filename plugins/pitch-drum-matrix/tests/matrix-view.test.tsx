@@ -94,6 +94,17 @@ test('the marks are kept: closing the matrix and opening it again from its block
   expect(cell.getAttribute('aria-pressed')).toBe('true');
 });
 
+test('when a pitch block changes, its row starts empty and the other rows keep their drums', async () => {
+  const record = await showMatrix([...pitchRow('sol'), ...pitchRow('mi')]);
+  fireEvent.click(screen.getByRole('button', { name: 'sol 4, kick drum' }));
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+  cleanup();
+
+  await showMatrix([...pitchRow('sol'), ...pitchRow('fa')], undefined, record.kept.at(-1));
+
+  expect(screen.getByRole('status').textContent).toBe('sol 4 plays kick drum');
+});
+
 test('kept marks are not used once the block has other drums', async () => {
   const record = await showMatrix();
   fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
