@@ -31,7 +31,7 @@ export function BeatButtons({ api, meter, change, playingBeat }: BeatsProps): Re
   const find = (key: string) => api.text.find(key);
   const beats = Array.from({ length: meter.beats }, (_unused, index) => index + 1);
   return (
-    <div role="group" aria-label={find('strongBeats')} className="meter-tool-beats">
+    <div role="group" aria-label={find('strongBeats')} className="meter-tool-beats" dir="ltr">
       {beats.map((beat) => {
         const isStrong = meter.strongBeats.includes(beat);
         return (

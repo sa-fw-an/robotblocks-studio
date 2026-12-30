@@ -107,12 +107,10 @@ export function RulerCircle(props: RulerCircleProps): ReactNode {
   return (
     <div className="rhythm-maker-circle rbs-tool-box">
       <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="group" aria-label={words('circle')}>
-        <g className="rhythm-maker-rings">
-          {rulers.map((ruler, index) => (
-            <RulerRing key={index} props={props} ruler={ruler} index={index} />
-          ))}
-          {rulers.length > 0 && <StartMark ring={ringOf(rulers.length - 1, rulers.length, SIZE)} />}
-        </g>
+        {rulers.map((ruler, index) => (
+          <RulerRing key={index} props={props} ruler={ruler} index={index} />
+        ))}
+        {rulers.length > 0 && <StartMark ring={ringOf(rulers.length - 1, rulers.length, SIZE)} />}
       </svg>
       <div className="rbs-tool-row" role="group" aria-label={words('ringOrder')}>
         <span>{words('ringOrder')}</span>

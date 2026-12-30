@@ -38,6 +38,12 @@ test('after Save as action the status line says what it made, until the grid cha
   expect(screen.getByRole('status').textContent).not.toBe(made);
 });
 
+test('the notes run left to right in every language', async () => {
+  await showPhraseMaker();
+
+  expect(cell('sol 4', 1).closest('[dir]')?.getAttribute('dir')).toBe('ltr');
+});
+
 test('marking a cell plays its pitch, and unmarking it plays nothing', async () => {
   const { record } = await showPhraseMaker();
 

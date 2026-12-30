@@ -411,7 +411,7 @@ A block's colour comes from its palette's colour name. Its default lives in your
 - Focus is always visible. Use `--ui-focus`.
 - A text box whose Enter does something spreads `useEnterKeys(onEnter)` from `@rbs/plugin-api` on itself. Then the Enter that finishes a Japanese or Chinese word does not count.
 - Something that changes without a click, like a result, is said out loud with `api.announce('key')`. Its words can name values too: `api.announce('key', 'polite', { name })`.
-- Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`.
+- Right-to-left languages (Arabic, Hebrew, Urdu) flip the layout. Use `margin-inline-start`, not `margin-left`. A piano, a staff and a grid over time stay left to right, as musicians read them: put `dir="ltr"` on them.
 - Touch targets are big enough for a finger on a phone.
 
 The e2e accessibility test (`apps/studio/e2e/accessibility.test.ts`) checks pages with axe.

@@ -38,8 +38,7 @@ export function NoteEnd(props: NoteEndProps): ReactNode {
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const now = drag.current;
     if (now === undefined) return;
-    const isRightToLeft = getComputedStyle(event.currentTarget).direction === 'rtl';
-    const pixels = isRightToLeft ? now.x - event.clientX : event.clientX - now.x;
+    const pixels = event.clientX - now.x;
     const length = nearestLength(now.wholeNotes + pixels / (WHOLE_NOTE_WIDTH_PX * stretch));
     now.changed = changeLength(now.grid, column, length);
     showDraft(now.changed);

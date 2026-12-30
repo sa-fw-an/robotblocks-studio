@@ -37,6 +37,13 @@ test('the grid has 4 beats for each bar of the tool block', async () => {
   expect(within(grid).getAllByRole('button')).toHaveLength(12);
 });
 
+test('the beats run left to right in every language', async () => {
+  await showChordBuilder({ bars: 1 });
+
+  const grid = screen.getByRole('table', { name: 'Chord progression' });
+  expect(grid.closest('[dir]')?.getAttribute('dir')).toBe('ltr');
+});
+
 test('picking 3 beats a bar gives each bar 3 beats', async () => {
   await showChordBuilder({ bars: 2 });
 

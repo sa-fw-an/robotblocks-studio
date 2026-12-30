@@ -34,6 +34,12 @@ test('the grid has 13 rows of semitones by the tool block’s steps', async () =
   expect(within(grid).getAllByRole('button')).toHaveLength(13 * 6);
 });
 
+test('the steps run left to right in every language', async () => {
+  await showArpeggio();
+
+  expect(cell(1, 0).closest('[dir]')?.getAttribute('dir')).toBe('ltr');
+});
+
 test('clicking a cell marks it, clears the rest of its step, and plays the note moved up', async () => {
   const record = await showArpeggio(QUARTER_OF_LA);
 
