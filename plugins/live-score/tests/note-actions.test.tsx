@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import type { ProjectBlock, SentMessage } from '@rbs/plugin-api';
+import type { ProjectBlock } from '@rbs/plugin-api';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
 import { chooseEditMode, showLiveScore } from './show-live-score';
+import { notePlayed } from './note-played';
 
 // New ids get no random letters here, so the tests know them.
 beforeEach(() => {
@@ -16,21 +17,15 @@ afterEach(() => {
 });
 
 // The `index`th quarter note of thread 1, a C4 from note block n1, n2…
-function notePlayed(index: number, pitch = 'C 4'): SentMessage {
-  const data = {
-    thread: 1,
+// Note n1, n2 or n3 of the bar, counting from 0.
+const noteOfBar = (index: number, pitch = 'C 4') =>
+  notePlayed({
     pitches: [pitch],
-    drums: [],
     start: index * 0.5,
-    length: 0.5,
     wholeNotesPlayed: `${String(index)}/4`,
-    noteValue: '1/4',
     block: `n${String(index + 1)}`,
     pitchBlocks: [`p${String(index + 1)}`],
-    drumBlocks: [],
-  };
-  return { name: 'music.notePlayed', data, runTime: index * 0.5 };
-}
+  });
 
 const THREE_QUARTERS: Record<string, ProjectBlock> = {
   s1: { name: 'logic.start', inside: { do: 'n1' } },
@@ -46,7 +41,7 @@ async function tapFirstNote(secondPitch = 'C 4') {
     base.tools.showBlock = () => undefined;
   });
   chooseEditMode();
-  await liveScore.send(notePlayed(0), notePlayed(1, secondPitch), notePlayed(2));
+  await liveScore.send(noteOfBar(0), noteOfBar(1, secondPitch), noteOfBar(2));
   fireEvent.click(document.querySelector('[data-block="p1"]') ?? document.body);
   return { applied, status: () => screen.getByRole('status').textContent };
 }
@@ -54,7 +49,7 @@ async function tapFirstNote(secondPitch = 'C 4') {
 test('no note buttons show until a note is picked', async () => {
   const liveScore = await showLiveScore();
 
-  await liveScore.send(notePlayed(0));
+  await liveScore.send(noteOfBar(0));
 
   expect(screen.queryByRole('button', { name: 'Tie' })).toBeNull();
 });
