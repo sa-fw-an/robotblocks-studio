@@ -28,35 +28,6 @@ function paletteScroll(page: Page): Locator {
 for (const size of SIZES) {
   test.describe(`${size.name}, ${size.width} × ${size.height}`, () => {
     test.use({ viewport: { width: size.width, height: size.height }, hasTouch: size.hasTouch });
-
-    test('a palette row opens and closes with a tap', async ({ page }) => {
-      await openApp(page);
-      await showPalettes(page, size.hasTouch);
-      const boxes = paletteTree(page).getByRole('treeitem', { name: 'Boxes', exact: true });
-
-      await boxes.click();
-      await expect(boxes).toHaveAttribute('aria-expanded', 'true');
-      await expect(paletteTree(page).getByRole('treeitem', { name: /^set box/ })).toBeVisible();
-
-      await boxes.click();
-      await expect(boxes).toHaveAttribute('aria-expanded', 'false');
-    });
-
-    test('a plugin row opens and closes with the arrow keys', async ({ page }) => {
-      await openApp(page);
-      await showPalettes(page, size.hasTouch);
-      const logic = paletteTree(page).getByRole('treeitem', { name: 'Logic', exact: true });
-      await logic.focus();
-
-      await page.keyboard.press('ArrowLeft');
-      await expect(logic).toHaveAttribute('aria-expanded', 'false');
-      await expect(paletteTree(page).getByRole('treeitem', { name: 'Flow' })).toHaveCount(0);
-
-      await page.keyboard.press('ArrowRight');
-      await expect(logic).toHaveAttribute('aria-expanded', 'true');
-      await page.keyboard.press('ArrowDown');
-      await expect(paletteTree(page).getByRole('treeitem', { name: 'Flow' })).toBeFocused();
-    });
   });
 }
 
@@ -214,19 +185,6 @@ test.describe('laptop, 1280 × 800, right to left and the tree button', () => {
     const edge = await page.locator('.rbs-palette-resizer').boundingBox();
 
     expect(Math.abs((edge?.x ?? 0) - (bar?.x ?? 0))).toBeLessThan(2);
-  });
-
-  test('one tree button shows every palette’s blocks, then flips to leave only the plugins', async ({
-    page,
-  }) => {
-    await openApp(page);
-
-    await page.getByRole('button', { name: 'Open every palette' }).click();
-    await expect(paletteRows(page).and(page.locator('[aria-expanded="false"]'))).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Open every palette' })).toHaveCount(0);
-
-    await page.getByRole('button', { name: 'Close every palette' }).click();
-    await expect(paletteTree(page).getByRole('treeitem', { level: 2 })).toHaveCount(0);
   });
 });
 

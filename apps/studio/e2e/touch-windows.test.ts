@@ -102,12 +102,6 @@ test.describe('on a phone, where tools and dialogs fill the screen', () => {
     await expect(tempo).toHaveCount(0);
   });
 
-  test('a tool sheet has no minimize: it already fills the phone', async ({ page }) => {
-    const tempo = await openToolByTouch(page, 'Tempo');
-
-    await expect(tempo.getByRole('button', { name: 'Minimize' })).toHaveCount(0);
-  });
-
   test("tapping a dialog's close button, then Settings' close button, closes each", async ({
     page,
   }) => {

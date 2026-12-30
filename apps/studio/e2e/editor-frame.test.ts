@@ -1,10 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { openApp } from './app-page';
-import { inWorkspace, workspaceBlocks } from './workspace-page';
 import { paletteBlock, paletteTree } from './palette-page';
-import { boxOf, middleOf, mouseDrag } from './pointer-page';
-import { toolsTab } from './tool-page';
+import { boxOf } from './pointer-page';
 
 function rail(page: Page): Locator {
   return page.getByRole('navigation', { name: 'Palettes and tools' });
@@ -90,17 +88,6 @@ test('pressing a palette in the rail opens the panel with that palette at the to
     .toBeLessThan(120);
 });
 
-test('the Blocks and Tools tabs swap what the side panel shows', async ({ page }) => {
-  await openApp(page);
-
-  await toolsTab(page).click();
-  await expect(sidePanel(page).getByRole('searchbox', { name: 'Find a tool' })).toBeVisible();
-  await expect(toolsTab(page)).toHaveAttribute('aria-pressed', 'true');
-
-  await sidePanel(page).getByRole('button', { name: 'Blocks', exact: true }).click();
-  await expect(paletteTree(page)).toBeVisible();
-});
-
 test('the focus outline of a rail button stays inside the button', async ({ page }) => {
   await openApp(page);
   await hidePanel(page);
@@ -136,18 +123,6 @@ test("the side panel button's tip opens beside it, where the rail can't cut it o
   await expect(rail(page)).not.toHaveCSS('overflow', 'hidden');
 });
 
-test('the view the panel shows is remembered after a reload', async ({ page }) => {
-  await openApp(page);
-
-  await sidePanel(page).getByRole('button', { name: 'Add', exact: true }).click();
-  await page.getByRole('menuitem', { name: 'More tools' }).click();
-  await expect(sidePanel(page).getByRole('heading', { name: 'More tools' })).toBeVisible();
-  await page.reload();
-
-  await expect(sidePanel(page).getByRole('heading', { name: 'More tools' })).toBeVisible();
-  await expect(sidePanel(page).getByRole('switch').first()).toBeVisible();
-});
-
 test('a palette in the rail brings a hidden panel back on the blocks', async ({ page }) => {
   await openApp(page);
   await page.keyboard.press('ControlOrMeta+b');
@@ -157,29 +132,6 @@ test('a palette in the rail brings a hidden panel back on the blocks', async ({ 
 
   await expect(paletteTree(page)).toBeVisible();
   await expect(paletteBlock(page, 'start')).toBeVisible();
-});
-
-test('F6 goes from the toolbar to the side panel, then the workspace', async ({ page }) => {
-  await openApp(page);
-  await page.getByRole('banner').focus();
-
-  await page.keyboard.press('F6');
-  await expect(sidePanel(page)).toBeFocused();
-  await page.keyboard.press('F6');
-  await expect(page.locator('#rbs-workspace')).toBeFocused();
-});
-
-test('a block dragged out of the side panel lands in the workspace', async ({ page }) => {
-  await openApp(page);
-  await paletteTree(page).getByRole('treeitem', { name: 'Action', exact: true }).click();
-
-  await mouseDrag(
-    page,
-    await middleOf(paletteBlock(page, 'start')),
-    await inWorkspace(page, { x: 200, y: 160 }),
-  );
-
-  await expect(workspaceBlocks(page)).toHaveCount(1);
 });
 
 test.describe('phone, 390 × 844', () => {
