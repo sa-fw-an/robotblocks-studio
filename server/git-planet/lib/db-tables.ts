@@ -19,6 +19,7 @@ export const PROJECT_TABLES = `
   CREATE INDEX IF NOT EXISTS idx_projects_visible_created_at ON projects(visible, createdAt DESC);
   CREATE INDEX IF NOT EXISTS idx_projects_visible_likes ON projects(visible, likes DESC);
   CREATE INDEX IF NOT EXISTS idx_projects_visible_downloads ON projects(visible, downloads DESC);
+  CREATE INDEX IF NOT EXISTS idx_projects_visible_name ON projects(visible, projectName);
 
   CREATE TABLE IF NOT EXISTS project_likes (
     repoName  TEXT NOT NULL,

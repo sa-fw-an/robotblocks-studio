@@ -64,8 +64,8 @@ function readRatio(word: string): number | undefined {
   return fraction === undefined ? undefined : fractionToNumber(fraction);
 }
 
-// The ratio the custom temperament repeats at, the octave space: above 1/1, like `2/1` or `3/1`.
-function readCustomOctave(text: string): number | undefined {
+/** The ratio the custom temperament repeats at, the octave space: above 1/1, like `2/1` or `3/1`. Undefined when it can't be read. */
+export function readCustomOctave(text: string): number | undefined {
   const ratio = readRatio(text);
   return ratio !== undefined && ratio > 1 ? ratio : undefined;
 }
@@ -85,12 +85,17 @@ function isSameText(first: CustomTemperamentText, second: CustomTemperamentText)
   return first.ratios === second.ratios && first.octave === second.octave;
 }
 
+/** Reads a typed list of ratios, like `1/1 9/8 5/4`: 1/1 first, each one bigger than the last. Undefined when it can't be read. */
+export function readRatioList(text: string): number[] | undefined {
+  const words = text.trim().split(/[\s,]+/);
+  const ratios = words.map((word) => readRatio(word) ?? 0);
+  return ratios[0] === 1 && isInOrder(ratios) ? ratios : undefined;
+}
+
 function checkCustomRatios(custom: CustomTemperamentText): number[] | undefined {
   const octave = readCustomOctave(custom.octave);
-  if (octave === undefined) return undefined;
-  const words = custom.ratios.trim().split(/[\s,]+/);
-  const ratios = words.map((word) => readRatio(word) ?? 0);
-  if (ratios[0] !== 1 || !isInOrder(ratios)) return undefined;
+  const ratios = readRatioList(custom.ratios);
+  if (octave === undefined || ratios === undefined) return undefined;
   return (ratios.at(-1) ?? octave) < octave ? ratios : undefined;
 }
 

@@ -97,6 +97,15 @@ test('in G flat major changing the octave of C flat 4 to 5 gives C flat 5', asyn
   expect(writtenPitches(record.applied)).toEqual([{ name: 'Cb', octave: 5 }]);
 });
 
+test('an octave that is not a whole number changes nothing, and the box shows the old one', async () => {
+  const record = await editRow({ name: 'sol', octave: 4 }, C_MAJOR_KEY, 'sol 4');
+
+  typeOctave('4.5');
+
+  expect(writtenPitches(record.applied)).toEqual([]);
+  expect(screen.getByRole('spinbutton', { name: 'Octave' })).toHaveProperty('value', '4');
+});
+
 test('in C sharp major B sharp 4 lists the 12 pitches written in octave 4, lowest first: C sharp to B sharp', async () => {
   await editRow({ name: 'B#', octave: 4 }, C_SHARP_MAJOR_KEY, 'ti♯ 4');
 

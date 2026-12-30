@@ -56,7 +56,7 @@ export async function listProjects(
   return kept === undefined ? answer : listed({ isOk: true, value: kept }, true);
 }
 
-/** Every tag of the projects on Planet, most used first. */
+/** The most used tags of the projects on Planet, most used first. */
 export async function listTags(server: ServerCheckService): Promise<Answer<TagChoice[]>> {
   return checked(await askPlanet(server, { path: '/tagManifest' }), readTagManifest);
 }

@@ -23,14 +23,15 @@ type RunControlsProps = {
 
 type PauseButtonProps = { status: RunState; engine: RunEngine; findText: FindText };
 
-// Pause shows only during a run. It turns into Resume in place, so keyboard focus stays on it.
+// Greyed while nothing runs, so no button moves when a run starts. It turns into Resume in place, so keyboard focus
+// stays on it.
 function PauseButton({ status, engine, findText }: PauseButtonProps): ReactNode {
-  if (status === 'stopped') return null;
   const isPaused = status === 'paused';
   return (
     <IconButton
       icon={isPaused ? 'play' : 'pause'}
       label={findText(isPaused ? 'window.resume' : 'window.pause')}
+      isDisabled={status === 'stopped'}
       onClick={() => {
         if (isPaused) engine.resume();
         else engine.pause();

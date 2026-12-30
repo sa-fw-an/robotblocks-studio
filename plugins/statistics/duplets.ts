@@ -7,6 +7,7 @@ import {
   subtractFractions,
 } from '@rbs/plugin-api';
 import type { Fraction, PlainObject, PlainValue, SentMessage } from '@rbs/plugin-api';
+import type { ReceivedNotePlayed } from '../music/services';
 
 /** How many beats make a bar, and the note value of one beat. */
 export type Meter = { beatsPerBar: number; beatValue: Fraction };
@@ -36,7 +37,7 @@ function readMeter(data: PlainObject): Meter | undefined {
   return { beatsPerBar: data.beatsPerBar, beatValue };
 }
 
-function hasSound(data: PlainObject): boolean {
+function hasSound(data: ReceivedNotePlayed): boolean {
   return [data.pitches, data.drums].some((list) => Array.isArray(list) && list.length > 0);
 }
 

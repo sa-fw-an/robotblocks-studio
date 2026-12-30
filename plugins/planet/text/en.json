@@ -367,6 +367,7 @@
     "stillWaiting": "This project has not gone to Planet yet. Go online, then try again.",
     "other": "Something went wrong on the server. Try again.",
     "notConnected": "Planet needs a server.",
+    "emptyBox": "Fill in every box first.",
     "signIn": "Sign in to do that.",
     "usernameTaken": "That username is taken. Try another one.",
     "badUsername": "Username: use 3 to 20 characters, only letters a to z, numbers, - or _.",

@@ -332,6 +332,7 @@
       "close": "Close Examples",
       "intro": "Pick an example to open a copy of it as a new project.",
       "missingBlocks": "Some of its blocks aren't in the app yet",
+      "opening": "Opening…",
       "openFailed": "This example couldn't be opened. Check you're online, then try again.",
       "search": "Find an example",
       "noMatches": "No examples match your search.",
@@ -464,6 +465,18 @@
         "pan": {
           "keys": "Alt+Arrow keys",
           "action": "Move the view"
+        },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Select every block"
+        },
+        "selectMore": {
+          "keys": "Shift+Click",
+          "action": "Select a block, or take it out of the selection"
+        },
+        "selectBox": {
+          "keys": "Shift+Drag",
+          "action": "Select the blocks in a box"
         },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
@@ -647,6 +660,8 @@
     "updateTitle": "Update ready",
     "updateReady": "A new version is ready. Reload when you're done?",
     "updateNeeded": "A file this version needs is gone. Reload to get the new version.",
+    "missingPartsTitle": "Some parts didn't load",
+    "missingParts": "Some blocks and tools couldn't be downloaded. Check you're online, then reload.",
     "reload": "Reload",
     "later": "Later",
     "fileProblems": {
@@ -781,6 +796,7 @@
     "search": "Find a plugin",
     "noMatches": "No plugins match your search.",
     "reset": "Reset to preset",
+    "beyondPreset": "Plugins on beyond this preset: {count}",
     "turnAllOn": "Turn all on",
     "turnAllOff": "Turn all off",
     "tagNeeds": "needs {names}",

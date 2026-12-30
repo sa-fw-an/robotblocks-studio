@@ -367,6 +367,7 @@
     "stillWaiting": "Este proyecto espera a estar en línea primero.",
     "other": "Algo salió mal en el servidor. Inténtalo de nuevo.",
     "notConnected": "Planeta necesita un servidor.",
+    "emptyBox": "Rellena primero todas las casillas.",
     "signIn": "Inicia sesión para hacer eso.",
     "usernameTaken": "Ese nombre de usuario ya existe. Prueba otro.",
     "badUsername": "Nombre de usuario: usa de 3 a 20 caracteres, solo letras de la a a la z, números, - o _.",

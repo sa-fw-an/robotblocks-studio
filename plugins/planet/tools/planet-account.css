@@ -196,11 +196,12 @@
 @media (pointer: coarse) {
   .planet-link,
   .rbs-dialog .planet-form .planet-link {
-    min-height: 2rem;
+    min-width: var(--rbs-touch);
+    min-height: var(--rbs-touch);
   }
 }
 
-/* On a phone the icon alone opens the account, so Back stays on the same row. */
+/* On a phone the icon alone opens the account, so the close button stays on the same row. */
 @media (max-width: 480px) {
   .planet-account-button[aria-label] span {
     display: none;

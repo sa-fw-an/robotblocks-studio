@@ -363,6 +363,7 @@
     "stillWaiting": "Dieses Projekt wartet darauf, zuerst online zu gehen.",
     "other": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal.",
     "notConnected": "Planet braucht einen Server.",
+    "emptyBox": "Fülle zuerst alle Felder aus.",
     "signIn": "Melde dich dafür an.",
     "usernameTaken": "Dieser Benutzername ist vergeben. Probiere einen anderen.",
     "easyPassword": "Dieses Passwort ist zu leicht zu erraten. Probiere ein paar Wörter hintereinander.",

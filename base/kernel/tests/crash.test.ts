@@ -75,12 +75,12 @@ test('a start that takes longer than 10 s counts as a crash', async () => {
   expect(kernel.turnedOff[0]?.reason).toBe('crashed');
 });
 
-test('a failed download counts as a crash', async () => {
+test('a plugin that fails to download is off, and the reason says so', async () => {
   const offline = { ...makePlugin('sound'), load: () => Promise.reject(new Error('offline')) };
 
   const kernel = await startTestPlugins([offline], ['sound']);
 
   expect(kernel.turnedOff).toEqual([
-    { plugin: 'sound', reason: 'crashed', error: new Error('offline') },
+    { plugin: 'sound', reason: 'notDownloaded', error: new Error('offline') },
   ]);
 });

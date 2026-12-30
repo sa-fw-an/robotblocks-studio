@@ -146,6 +146,23 @@ test('a wrong password says so and keeps what was typed', async () => {
   expect(within(signInDialog()).getByLabelText<HTMLInputElement>('Username').value).toBe('ana');
 });
 
+test('an empty box and a short new password are said in the app’s own words, and nothing is sent', async () => {
+  const calls = fakeServer(LIST);
+  await showPlanet();
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+  expect(signInDialog()).toHaveProperty('noValidate', true);
+  submit(signInDialog());
+  expect(within(signInDialog()).getByRole('alert').textContent).toBe('Fill in every box first.');
+
+  press(within(signInDialog()).getByRole('group'), 'Create account');
+  type(signInDialog(), 'Username', 'ana');
+  type(signInDialog(), 'Password', 'short');
+  submit(signInDialog());
+
+  expect(within(signInDialog()).getByRole('alert').textContent).toMatch(/^At least 8 characters/);
+  expect(calls.some((call) => call.path.startsWith('/account/'))).toBe(false);
+});
+
 test('a forgotten password is set again with the recovery code, which gives a new code', async () => {
   const calls = fakeServer({
     ...LIST,

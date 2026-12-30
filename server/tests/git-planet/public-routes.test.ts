@@ -3,9 +3,10 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { readConfig } from '../../config.ts';
+import { fieldOf } from '../../json.ts';
 import { planet } from '../../routes/planet.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
-import { send, sendAs, startPlanet } from './planet-server.ts';
+import { moveTimeOn, send, sendAs, startPlanet } from './planet-server.ts';
 
 // No mocks: these run against the local stand-in for GitHub, the default.
 const localGithub = useTemporaryLocalGithub();
@@ -127,16 +128,18 @@ test('allRepos lists only the projects with a whole tag, and never hidden ones',
   addProject('tagged-rock', { theme: 'rock,loop' });
   addProject('tagged-rocket', { theme: 'rocket' });
   addProject('tagged-hidden', { theme: 'rock', visible: 0 });
+  moveTimeOn();
 
   const { body } = await send(address, 'GET', '/allRepos?topic=rock');
 
-  expect(body).toMatchObject({ data: [{ repoName: 'tagged-rock' }] });
+  expect(body).toMatchObject({ data: [{ repoName: 'tagged-rock' }], meta: { total: 1 } });
 });
 
 test('the list of tags has none that only a hidden project uses', async () => {
   const address = await startPlanet();
   addProject('shown-tag', { theme: 'jazz' });
   addProject('hidden-tag', { theme: 'jazz,my-secret-tag', visible: 0 });
+  moveTimeOn();
 
   const { body } = await send(address, 'GET', '/tagManifest');
 
@@ -166,6 +169,31 @@ test.each([
     expect((await sendAs('ben')(address, method, path, body)).status).toBe(429);
   },
 );
+
+test('the list of tags has only the ten used most', async () => {
+  const address = await startPlanet();
+  for (let tag = 0; tag < 12; tag += 1) addProject(`tag-song-${tag}`, { theme: `often,tag${tag}` });
+  moveTimeOn();
+
+  const { body } = await send(address, 'GET', '/tagManifest');
+
+  const tags = Object.keys(fieldOf(body, 'data') ?? {});
+  expect(tags).toHaveLength(10);
+  expect(tags[0]).toBe('often');
+});
+
+test('the tags are counted once for everyone within a few seconds, then again', async () => {
+  const address = await startPlanet();
+  moveTimeOn();
+  const first = await send(address, 'GET', '/tagManifest');
+  for (let song = 0; song < 20; song += 1) addProject(`new-song-${song}`, { theme: 'brand-new' });
+
+  expect((await send(address, 'GET', '/tagManifest')).body).toEqual(first.body);
+  moveTimeOn();
+
+  const { body } = await send(address, 'GET', '/tagManifest');
+  expect(body).toMatchObject({ data: { 'brand-new': { usageCount: 20 } } });
+});
 
 test('report allows 60 calls an hour from one caller, then answers 429', async () => {
   const address = await startPlanet();

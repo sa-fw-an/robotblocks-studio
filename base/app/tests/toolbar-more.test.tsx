@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
-import { afterEach, beforeEach, expect, onTestFinished, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { useFocusReturn } from '@rbs/plugin-api';
 import type { PieceDefinition, PluginApi } from '@rbs/plugin-api';
 import { showWindow } from './window-setup';
@@ -12,6 +12,8 @@ import { SEA_WITH_PIECES } from './sea-pieces';
 // happy-dom lays nothing out, so every toolbar item is 50 px wide, the run buttons 100 px together, and the toolbar `room` px.
 const ITEM_WIDTH = 50;
 const RUN_WIDTH = 100;
+// Undo's width, which More has too.
+const ICON_BUTTON_WIDTH = 44;
 // What a button's words add at the toolbar's end.
 const WORDS_WIDTH = 30;
 const sizes = { room: 1000, title: ITEM_WIDTH };
@@ -34,6 +36,7 @@ beforeEach(() => {
     this: HTMLElement,
   ) {
     if (this.classList.contains('rbs-run')) return RUN_WIDTH;
+    if (this.matches('.rbs-undo-redo button')) return ICON_BUTTON_WIDTH;
     if (!this.classList.contains('rbs-space-item')) return 0;
     if (this.childElementCount === 0) return 0;
     if (this.dataset.rbsTarget === 'base.title') return sizes.title;
@@ -131,42 +134,26 @@ test('when every piece fits there is no More button', async () => {
   expect(isMoved('harbour')).toBe(false);
 });
 
-// The end's six buttons take 180 px more with words, and Pause will need 48 px: 500 + 180 + 48 in all.
-test('all the words show only when they fit with room for Pause, then Play’s alone, then none', async () => {
-  await showToolbar(728);
+// The end's six buttons take 180 px more with words: 500 + 180 in all.
+test('all the words show only when they fit, then Play’s alone, then none', async () => {
+  await showToolbar(680);
   const toolbar = screen.getByRole('banner');
   expect(toolbar.dataset.words).toBe('all');
 
-  resizeTo(727);
+  resizeTo(679);
   expect(toolbar.dataset.words).toBe('play');
 
-  resizeTo(547);
+  resizeTo(499);
   expect(toolbar.dataset.words).toBeUndefined();
-  expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
 });
 
 test('a title that grows takes the words’ room, without the window changing size', async () => {
-  await showToolbar(728);
+  await showToolbar(680);
 
   sizes.title = ITEM_WIDTH + 1;
   tellResized('[data-rbs-target="base.title"]');
 
   expect(screen.getByRole('banner').dataset.words).toBe('play');
-});
-
-test('at a bigger Text size, Pause needs more room beside the words', async () => {
-  await showToolbar(728);
-  const toolbar = screen.getByRole('banner');
-  document.documentElement.style.fontSize = '20px';
-  onTestFinished(() => {
-    document.documentElement.style.fontSize = '';
-  });
-
-  resizeTo(739);
-  expect(toolbar.dataset.words).toBe('play');
-
-  resizeTo(740);
-  expect(toolbar.dataset.words).toBe('all');
 });
 
 test('the base draws a piece’s toolbar button from its label and icon, and the button calls its act', async () => {

@@ -130,17 +130,13 @@ function PageHeader({ planet, screen, ask, titleId, query, search }: HeaderProps
           ask({ kind: 'tutorial' });
         }}
       />
-      <button
-        type="button"
-        className="planet-button planet-page-back"
-        data-tip={find('page.back')}
+      <IconButton
+        icon="close"
+        label={find('page.back')}
         onClick={() => {
           planet.state.show('nothing');
         }}
-      >
-        <Icon name="previous" />
-        <span>{find('page.back')}</span>
-      </button>
+      />
     </header>
   );
 }

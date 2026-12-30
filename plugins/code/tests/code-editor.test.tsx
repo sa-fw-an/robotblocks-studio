@@ -49,10 +49,18 @@ test('code with a problem shows its line and changes nothing', async () => {
   expect(record.applied).toEqual([]);
 });
 
-test('changed code is unsaved work until Cancel', async () => {
+test('Cancel asks before it drops changed code, and Keep editing keeps it', async () => {
   const { record } = await editCode('async function a(mouse) {\n}');
 
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+  expect(screen.getByRole('alertdialog').textContent).toContain('without making blocks?');
+  fireEvent.click(screen.getByRole('button', { name: 'Keep editing' }));
+  expect(screen.getByRole<HTMLTextAreaElement>('textbox').value).toContain('function a');
+  expect(record.unsavedWork).toEqual([true]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Stop editing' }));
 
   expect(record.unsavedWork).toEqual([true, false]);
   expect(screen.getByRole('button', { name: 'Edit code' })).toBeTruthy();
