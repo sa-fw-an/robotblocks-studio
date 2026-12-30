@@ -2,9 +2,8 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { leftTurtleShare, openZeldaInStudio, spriteCanvas } from './turtle-sprites';
 
-// Long enough for many notes, each swelling its turtle for a quarter of a second.
-const SAMPLE_COUNT = 60;
-const SAMPLE_GAP_MS = 50;
+// Often enough to see a turtle swell, which it does for a quarter of a second at each note.
+const LOOK_GAPS_MS = [50];
 // A turtle 1.2 times its size has 1.44 times the pixels; a ♪ adds more. Less than this is noise.
 const MOST_TO_LEAST_PIXELS = 1.15;
 
@@ -28,13 +27,11 @@ test('playing Zelda makes its turtles pulse as they play, and a click after Stop
   await expect.poll(() => countSpritePixels(page)).toBeGreaterThan(0);
 
   const counts: number[] = [];
-  for (let sample = 0; sample < SAMPLE_COUNT; sample++) {
+  const swelling = async () => {
     counts.push(await countSpritePixels(page));
-    await page.waitForTimeout(SAMPLE_GAP_MS);
-  }
-  expect(Math.max(...counts), counts.join(',')).toBeGreaterThan(
-    Math.min(...counts) * MOST_TO_LEAST_PIXELS,
-  );
+    return Math.max(...counts) / Math.min(...counts);
+  };
+  await expect.poll(swelling, { intervals: LOOK_GAPS_MS }).toBeGreaterThan(MOST_TO_LEAST_PIXELS);
 
   await page.getByRole('button', { name: 'Stop', exact: true }).click();
   const middle = await leftTurtleShare(page);
