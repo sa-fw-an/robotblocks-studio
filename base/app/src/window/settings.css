@@ -129,7 +129,7 @@
   margin: 1rem 0 0;
 }
 
-.rbs-settings-found h4 button {
+.rbs-settings-found :is(h4, li) button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -146,25 +146,31 @@
   cursor: pointer;
 }
 
-.rbs-settings-found h4 .rbs-icon {
+.rbs-settings-found :is(h4, li) .rbs-icon {
   width: 1rem;
   height: 1rem;
 }
 
 /* The chevron points to the page it opens, the way the reading goes. */
-.rbs-settings-found h4 .rbs-icon-chevron {
+.rbs-settings-found :is(h4, li) .rbs-icon-chevron {
   rotate: -90deg;
 }
 
-[dir='rtl'] .rbs-settings-found h4 .rbs-icon-chevron {
+[dir='rtl'] .rbs-settings-found :is(h4, li) .rbs-icon-chevron {
   rotate: 90deg;
 }
 
 @media (hover: hover) {
-  .rbs-settings-found h4 button:hover {
+  .rbs-settings-found :is(h4, li) button:hover {
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
   }
+}
+
+.rbs-found-plugins {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* The open section has a soft accent fill, the same as a chosen chip. */
