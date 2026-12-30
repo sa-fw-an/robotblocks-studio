@@ -79,6 +79,8 @@
     "blockHelp": "積木說明",
     "shortcuts": "鍵盤快速鍵",
     "about": "關於",
+    "playFromHere": "從這裡播放",
+    "loopThisPart": "循環播放這個部分",
     "duplicate": "複製一份",
     "copy": "複製",
     "delete": "刪除",

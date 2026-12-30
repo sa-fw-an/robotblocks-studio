@@ -6,9 +6,11 @@ import type { Find, PictureRow } from './window-parts';
 
 // Pictures of the workspace, its menus, Settings and the keyboard.
 
-// The block menu's rows for one block on its own, in the block editor's order and with its icons.
+// The block menu's rows for the last block of a Start stack, in the block editor's order and with its icons.
 const BLOCK_MENU: PictureRow[] = [
   { icon: 'help', words: 'help' },
+  { icon: 'play', words: 'playFromHere' },
+  { icon: 'loop', words: 'loopThisPart' },
   { icon: 'duplicate', words: 'duplicate' },
   { icon: 'copy', words: 'copy' },
   { icon: 'trash', words: 'delete' },
@@ -18,7 +20,7 @@ const BLOCK_MENU: PictureRow[] = [
 /** `forward 100` with its block menu open beside it, one row lit, or none. */
 export function BlockMenu({ find, lit }: { find: Find; lit?: string }): ReactNode {
   return (
-    <div className="tour-row">
+    <div className="tour-row tour-block-menu">
       <OneBlock {...forwardBlock(find)} />
       <Menu find={find} rows={BLOCK_MENU} lit={lit} />
     </div>

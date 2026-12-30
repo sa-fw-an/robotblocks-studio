@@ -10,7 +10,7 @@
 }
 
 .tour-toolbar {
-  zoom: 0.65;
+  zoom: 0.6;
   gap: 0.75rem;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
@@ -143,6 +143,11 @@
 
 .tour-ask {
   zoom: 0.8;
+}
+
+/* Small enough that its status line fits the picture. */
+.tour-room {
+  zoom: 0.85;
 }
 
 .tour-people {

@@ -79,6 +79,8 @@
     "blockHelp": "Blockhilfe",
     "shortcuts": "Tastaturkürzel",
     "about": "Über",
+    "playFromHere": "Ab hier spielen",
+    "loopThisPart": "Diesen Teil in Schleife spielen",
     "duplicate": "Duplizieren",
     "copy": "Kopieren",
     "delete": "Löschen",

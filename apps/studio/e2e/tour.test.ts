@@ -5,10 +5,8 @@ import { overlaps } from './stack-boxes';
 import { openApp, openAppAtPicker, presetPicker } from './app-page';
 import { openTour } from './help-page';
 import { chooseLanguage } from './settings-page';
-import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
+import { workspace, workspaceBlocks } from './workspace-page';
 import { chooseFromProjectMenu } from './project-menu-page';
-import { choosePalette, paletteBlock } from './palette-page';
-import { bodyOf, middleOf, mouseDrag } from './pointer-page';
 import { controlsOffScreen } from './phone-page';
 // Without a server, as here, the Ask and Planet slides are left out.
 const SLIDE_COUNT = 20;
@@ -257,15 +255,12 @@ test('right to left, the slides stay on screen and the arrow keys follow the rea
 test("the delete slide's picture lists the real block menu's items, in its order", async ({
   page,
 }) => {
-  await openApp(page);
-  await choosePalette(page, 'Graphics');
-  await mouseDrag(
-    page,
-    await middleOf(paletteBlock(page, 'forward 100')),
-    await inWorkspace(page, { x: 200, y: 150 }),
-  );
-  const at = await bodyOf(workspaceBlocks(page).first());
-  await page.mouse.click(at.x, at.y, { button: 'right' });
+  await openAppAtPicker(page);
+  await pickMusic(page);
+  await slides(page).getByRole('button', { name: 'Close the tour' }).click();
+  // The last block of the first project's start stack, as the picture shows.
+  await workspaceBlocks(page).last().focus();
+  await page.keyboard.press('Shift+F10');
   const realItems = await page.getByRole('menuitem').allInnerTexts();
   await page.keyboard.press('Escape');
 
