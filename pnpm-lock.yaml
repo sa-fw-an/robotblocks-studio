@@ -396,10 +396,6 @@ importers:
       '@rbs/plugin-api':
         specifier: workspace:*
         version: link:../../base/plugin-api
-    devDependencies:
-      '@rbs/kernel':
-        specifier: workspace:*
-        version: link:../../base/kernel
 
   plugins/export-blocks-image:
     dependencies:
@@ -442,20 +438,12 @@ importers:
       '@rbs/plugin-api':
         specifier: workspace:*
         version: link:../../base/plugin-api
-    devDependencies:
-      '@rbs/kernel':
-        specifier: workspace:*
-        version: link:../../base/kernel
 
   plugins/export-musicxml:
     dependencies:
       '@rbs/plugin-api':
         specifier: workspace:*
         version: link:../../base/plugin-api
-    devDependencies:
-      '@rbs/kernel':
-        specifier: workspace:*
-        version: link:../../base/kernel
 
   plugins/export-png:
     dependencies:
