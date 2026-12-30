@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { templateTextKey } from '../palette-list';
 import type { TemplateBlock } from '@rbs/plugin-api';
+import type { BlockLook } from '../block-looks';
 import type { PaletteEntry, PaletteGroup, PaletteLook } from '../palette-list';
 import type { BlockEditor } from './block-editor';
 import { findPluginsOff, myBlockToMoving } from './my-blocks';
@@ -11,6 +12,7 @@ import { everyOpeningRow, PaletteTree } from './palette-tree';
 import {
   bestRank,
   byRank,
+  rankEveryWord,
   rankFullName,
   rankLabel,
   rankSearchWords,
@@ -48,19 +50,33 @@ function findSearchWords(editor: BlockEditor, blockName: string): string {
   return found === key ? '' : found;
 }
 
+// The words on a top block's slots and mouths, and the values it starts with, like the 4 of "repeat 4".
+function shownWords(look: BlockLook | undefined): string[] {
+  if (look === undefined) return [];
+  const { text, definition } = look;
+  const values = Object.values(definition.slots ?? {}).map((slot) => slot.default);
+  const typedValues = values.filter(
+    (value) => typeof value === 'string' || typeof value === 'number',
+  );
+  return [...Object.values(text.slots), ...Object.values(text.mouths), ...typedValues.map(String)];
+}
+
 // Search matches the label and search words in the current language and the full name, like
-// `logic.repeat`, then, last of all, the names of the top block's slots.
+// `logic.repeat`, then the names of the top block's slots, then, last of all, each typed word on its own.
 function rankEntry(editor: BlockEditor, entry: PaletteEntry, words: string): number | undefined {
   const topBlock = topBlockName(editor, entry);
+  const labels = entryLabels(editor, entry);
+  const searchWords = findSearchWords(editor, topBlock);
   const rank = bestRank([
-    ...entryLabels(editor, entry).map((label) => rankLabel(label, words)),
-    rankSearchWords(findSearchWords(editor, topBlock), words),
+    ...labels.map((label) => rankLabel(label, words)),
+    rankSearchWords(searchWords, words),
     rankFullName(entry.fullName, words),
   ]);
   if (rank !== undefined) return rank;
-  const slots = editor.findLook(topBlock)?.text.slots ?? {};
-  const isSlotMatch = Object.values(slots).some((slot) => slot.toLowerCase().includes(words));
-  return isSlotMatch ? SLOT_NAME : undefined;
+  const look = editor.findLook(topBlock);
+  const slots = Object.values(look?.text.slots ?? {});
+  if (slots.some((slot) => slot.toLowerCase().includes(words))) return SLOT_NAME;
+  return rankEveryWord([...labels, searchWords, entry.fullName, ...shownWords(look)], words);
 }
 
 // A palette with only its matching entries, best first, ranked by its best entry.

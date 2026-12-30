@@ -71,3 +71,20 @@ test('when another project opens while going back, it says so', async () => {
 
   expect(await screen.findByText('Another project is open now, so nothing changed.')).toBeDefined();
 });
+
+test('a change made while the moment is fetched stays, and it says so', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer(HISTORY);
+  const restore = vi.fn(() => Promise.resolve(undefined));
+  const { openOther } = await showPlanet({ shown: 'mine', restore: { restore } });
+  fireEvent.click(
+    await within(travelPanel()).findByRole('button', { name: 'Go back to “Added a loop”' }),
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Go back without saving' }));
+  // The same project as a new object, as every edit makes it.
+  openOther('p1');
+
+  expect(await screen.findByText(/^Your project changed meanwhile/)).toBeTruthy();
+  expect(restore).not.toHaveBeenCalled();
+});

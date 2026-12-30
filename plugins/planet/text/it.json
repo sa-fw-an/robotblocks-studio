@@ -124,7 +124,6 @@
     "waitingNote": "Momenti salvati qui che aspettano di sincronizzarsi: {count}. Ne possono aspettare ancora {room}.",
     "share": "Condividi sul Pianeta…",
     "hide": "Togli dal Pianeta…",
-    "branch": "Crea un ramo…",
     "duplicate": "Duplica",
     "offer": "Proponi le mie modifiche…",
     "download": "Scarica",
@@ -290,14 +289,6 @@
     "confirm": "Segnala",
     "cancel": "Annulla"
   },
-  "branchDialog": {
-    "title": "Crea un ramo",
-    "body": "Un ramo è una seconda fila di momenti per “{title}”, che parte dal più nuovo, per provare un'idea.",
-    "name": "Nome del ramo",
-    "hint": "batteria-più-veloce",
-    "confirm": "Crea ramo",
-    "cancel": "Annulla"
-  },
   "offerDialog": {
     "title": "Proporre le tue modifiche?",
     "body": "Il progetto aperto va a “{title}”, il progetto da cui hai fatto il tuo remix, come modifiche che il suo autore può prendere.",
@@ -342,7 +333,6 @@
     "wentBack": "Sei tornato a quel momento. Annulla riporta indietro le tue modifiche.",
     "cleared": "Le tue modifiche sono state annullate. Annulla le riporta indietro.",
     "removed": "Rimosso.",
-    "branched": "Ramo creato.",
     "offered": "Le tue modifiche sono state proposte. Il suo autore può prenderle.",
     "offerClosed": "Proposta rifiutata.",
     "signedIn": "Accesso fatto.",

@@ -1,3 +1,4 @@
+import { applyAndShow } from '@rbs/plugin-api';
 import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -52,7 +53,8 @@ export function saveArpeggio(
   const blocks = notes
     .map((note) => spellNote(note, api))
     .flatMap((note) => marks.map((mark) => stepBlock(note, mark)));
-  api.program.apply(
+  applyAndShow(
+    api,
     tools.addActionStep(api.program.read(), { word, blocks }, 'arpeggio.steps.save', toolBlock),
   );
 }

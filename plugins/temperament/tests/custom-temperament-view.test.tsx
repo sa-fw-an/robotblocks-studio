@@ -62,6 +62,17 @@ test('a ratio lower than the step before is refused: no edit step, and the tool 
   expect(screen.getByRole('textbox', { name: 'Ratio of step 2' })).toHaveProperty('value', '5/4');
 });
 
+test('text that is not a ratio is refused, and the tool says what to type', async () => {
+  const record = await showTemperament();
+  pick('Temperament', 'custom');
+
+  type('Ratio of step 2', 'abc');
+
+  expect(record.applied).toEqual([]);
+  expect(screen.getByRole('alert').textContent).toBe('Type a ratio, like 3/2 or 1.5.');
+  expect(screen.getByRole('textbox', { name: 'Ratio of step 2' })).toHaveProperty('value', '5/4');
+});
+
 test("the base pitch step, 1/1, can't be changed", async () => {
   await showTemperament();
   pick('Temperament', 'custom');

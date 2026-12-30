@@ -20,6 +20,7 @@
   "ratioOf": "Razón del paso {number}",
   "centsOf": "Cents del paso {number}",
   "refused": "Eso no cabe: cada paso debe ser más alto que el anterior y más bajo que la octava, donde se repite el temperamento.",
+  "notARatio": "Escribe una razón, como 3/2 o 1.5.",
   "circle": "Cada paso del temperamento en un círculo de semitonos iguales",
   "playStep": "Tocar el paso {number}",
   "table": {

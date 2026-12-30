@@ -11,6 +11,7 @@
   "nothingRunning": "Ọ dịghị ihe na-arụ ọrụ. Pịa Gwuo egwu ka ịhụ uru mbe ọ bụla ebe a.",
   "caption": "Uru mbe ọ bụla mgbe mmemme na-arụ ọrụ",
   "thread": "Mbe",
+  "turtleNumber": "mbe {number}",
   "time": "Oge (s)",
   "yes": "ee",
   "no": "mba",

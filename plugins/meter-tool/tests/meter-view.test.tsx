@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
+import type { ProjectBlock } from '@rbs/plugin-api';
 import type { FoundBlock } from '../../tools/services';
 import { showMeter, showMeterIn } from './show-meter';
 
@@ -98,20 +99,23 @@ test('Play follows the project tempo: at 180 a quarter-note beat lasts a third o
   expect(record.played.map((note) => note.hz)).toEqual([880, 440, 440]);
 });
 
-test('Make blocks writes the meter in one edit step', async () => {
+// Types the text a key at a time, then leaves the box.
+function typeInto(box: HTMLElement, text: string): void {
+  for (let length = 1; length <= text.length; length++) {
+    fireEvent.change(box, { target: { value: text.slice(0, length) } });
+  }
+  fireEvent.blur(box);
+}
+
+test('Make blocks writes only the meter when there is no action for its strong beats, and shows it', async () => {
   const record = await showMeter(THREE_FOUR);
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Beats in a bar' }), {
-    target: { value: '4' },
-  });
+  typeInto(screen.getByRole('spinbutton', { name: 'Beats in a bar' }), '4');
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
-  expect(record.written[0]?.map((block) => block.slots)).toEqual([
-    { beats: 4, value: '1/4' },
-    { beat: 1, action: 'action' },
-    { beat: 3, action: 'action' },
-  ]);
+  expect(record.written[0]?.map((block) => block.slots)).toEqual([{ beats: 4, value: '1/4' }]);
+  expect(record.shown).toEqual(['new1']);
 });
 
 function beatValueBox(part: 'top' | 'bottom'): HTMLElement {
@@ -131,8 +135,8 @@ test('a set-meter of 2 beats of 3/8 shows 3 over 8, and Make blocks writes it ba
 
 test('typing 3 over 8 as the beat value writes a 3/8 beat', async () => {
   const record = await showMeter(THREE_FOUR);
-  fireEvent.change(beatValueBox('top'), { target: { value: '3' } });
-  fireEvent.change(beatValueBox('bottom'), { target: { value: '8' } });
+  typeInto(beatValueBox('top'), '3');
+  typeInto(beatValueBox('bottom'), '8');
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
@@ -172,11 +176,10 @@ function onStrongBeat(id: string, beat: number): FoundBlock {
 }
 
 test('5/8 as 2+3 comes back: its on-strong-beat blocks give strong beats 1 and 3, and Make blocks writes them again', async () => {
-  const record = await showMeter([
-    ...setMeter(5, '1/8'),
-    onStrongBeat('b5', 1),
-    onStrongBeat('b6', 3),
-  ]);
+  const record = await showMeterIn({
+    setup: [...setMeter(5, '1/8'), onStrongBeat('b5', 1), onStrongBeat('b6', 3)],
+    blocks: { a1: { name: 'logic.action', slots: { name: 'action' } } },
+  });
 
   expect(strongBeats()).toEqual(['1', '3']);
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
@@ -226,6 +229,14 @@ test("Reset in the ⋯ menu puts back the tool block's meter", async () => {
   expect(strongBeats()).toEqual(['1']);
 });
 
+test('an on-strong-beat naming an action the project does not have is not written, so the blocks play', async () => {
+  const record = await showMeter([...setMeter(3, '1/4'), onStrongBeat('b5', 1)]);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+
+  expect(record.written[0]?.map((block) => block.name)).toEqual(['music.set-meter']);
+});
+
 // A program in 3/4 whose strong beat runs `clap`, with a note under it.
 const WALTZ = {
   m1: { name: 'music.set-meter', slots: { beats: 3, value: '1/4' }, next: 'm2' },
@@ -251,6 +262,39 @@ test('with one set-meter in the program, the tool starts from it, and Update blo
   );
 });
 
+test('a meter changed in the program’s blocks shows in the tool, open or opened again', async () => {
+  const blocks: Record<string, ProjectBlock> = {
+    m1: { name: 'music.set-meter', slots: { beats: 4, value: '1/4' } },
+  };
+  const setup = setMeter(4, '1/4');
+  const record = await showMeterIn({ setup, blocks, toUpdate: ['m1'] });
+  fireEvent.click(screen.getByRole('button', { name: 'Beat 2' }));
+
+  blocks.m1 = { name: 'music.set-meter', slots: { beats: 5, value: '1/4' } };
+  await act(async () => {
+    record.tellProjectChanged();
+    await Promise.resolve();
+  });
+  expect(screen.getAllByRole('button', { name: /^Beat / })).toHaveLength(5);
+  cleanup();
+  await showMeterIn({ setup, blocks, toUpdate: ['m1'], saved: record.kept.at(-1) });
+
+  expect(screen.getAllByRole('button', { name: /^Beat / })).toHaveLength(5);
+});
+
+test('the strong beats stay after Make blocks, though the blocks have no action to run on them', async () => {
+  const record = await showMeter(setMeter(4, '1/4'));
+  fireEvent.click(screen.getByRole('button', { name: 'Beat 2' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+  cleanup();
+
+  const blocks = { new1: { name: 'music.set-meter', slots: { beats: 4, value: '1/4' } } };
+  const saved = record.kept.at(-1);
+  await showMeterIn({ setup: setMeter(4, '1/4'), blocks, toUpdate: ['new1'], saved });
+
+  expect(strongBeats()).toEqual(['1', '2', '3']);
+});
+
 test('the ids of the blocks made are kept, so the next Make blocks can find them', async () => {
   const record = await showMeter();
 
@@ -268,4 +312,17 @@ test('the beats box can be emptied to type a new number, and left empty shows th
   fireEvent.blur(box);
 
   expect(box.value).toBe('3');
+});
+
+test('typing 12 beats is kept once, and 3.5 beats keeps the old number', async () => {
+  const record = await showMeter(THREE_FOUR);
+  const box = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Beats in a bar' });
+  const keptBefore = record.kept.length;
+
+  typeInto(box, '12');
+  expect(record.kept).toHaveLength(keptBefore + 1);
+  typeInto(box, '3.5');
+
+  expect(record.kept).toHaveLength(keptBefore + 1);
+  expect(box.value).toBe('12');
 });

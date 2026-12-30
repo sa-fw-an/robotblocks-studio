@@ -1,5 +1,5 @@
 import { useCallback, useState, useSyncExternalStore } from 'react';
-import { downloadFile } from '@rbs/plugin-api';
+import { applyAndShow, downloadFile } from '@rbs/plugin-api';
 import type { BlockId, CellPlace, EditStep, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTempoService } from '../../music/services';
 import type { SoundService } from '../../sound/services';
@@ -64,7 +64,7 @@ function saveGrid(
   const pitches = api.services.get<MusicPitchesService>('music.pitches');
   const spelled = spellPitchRows(grid, pitches, api.services.get<MusicKeyService>('music.key'));
   const actionWord = api.text.find('tool.actionName');
-  api.program.apply(makeSaveStep(project, spelled, actionWord, from));
+  applyAndShow(api, makeSaveStep(project, spelled, actionWord, from));
 }
 
 // Adding, changing, removing or sorting rows also changes the tool block's mouth.

@@ -11,6 +11,7 @@
   "nothingRunning": "现在什么都没在运行。按播放，就能在这里看到每只乌龟的值。",
   "caption": "程序运行时每只乌龟的值",
   "thread": "乌龟",
+  "turtleNumber": "乌龟 {number}",
   "time": "时间（秒）",
   "yes": "是",
   "no": "否",

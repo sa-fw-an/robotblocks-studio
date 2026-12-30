@@ -17,11 +17,11 @@ export function nameOfBox(api: PluginApi, { parts }: Box): string {
   return parts.length === 0 ? api.text.find('otherBlocks') : parts.join(' + ');
 }
 
-/** What a row is called: its Start's name, or "Start 2" when it has none. */
+/** What a row is called: its Start's name, or "turtle 2" when it has none. */
 export function nameOfRow(api: PluginApi, project: Project, start: BlockId, index: number): string {
   const name = project.blocks[start]?.slots?.name;
   if (typeof name === 'string' && name.trim() !== '') return name;
-  return wordsOf(api, 'startNumber', { number: String(index + 1) });
+  return wordsOf(api, 'turtleNumber', { number: String(index + 1) });
 }
 
 /** What else there is to say about a box: how often it plays, and in which bars. */

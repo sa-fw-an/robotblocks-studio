@@ -69,7 +69,7 @@ export function checkWork(project: Project, lesson: Lesson, kept: Kept, find: Fi
     const awards = completeLesson(kept.progress, lesson, evidence, LESSONS);
     const journal = addLessonPage(kept.journal, lesson.number);
     return {
-      kept: { progress: awards.progress, journal },
+      kept: { ...kept, progress: awards.progress, journal },
       result: doneResult(lesson, awards, find),
     };
   }

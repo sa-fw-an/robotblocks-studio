@@ -1,3 +1,4 @@
+import { applyAndShow } from '@rbs/plugin-api';
 import type { NewBlock, PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -32,5 +33,5 @@ export function addParts(api: PluginApi, parts: readonly SongPart[]): void {
   const tools = api.services.get<ToolsService>('tools');
   const chosen = parts.filter((part) => part.isChosen);
   const stacks = chosen.flatMap((part) => part.stacks.map((stack) => [stack]));
-  api.program.apply(tools.addStacksStep(api.program.read(), stacks, 'import-song.steps.import'));
+  applyAndShow(api, tools.addStacksStep(api.program.read(), stacks, 'import-song.steps.import'));
 }

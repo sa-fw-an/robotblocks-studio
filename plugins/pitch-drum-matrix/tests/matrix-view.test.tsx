@@ -79,6 +79,7 @@ test('Make blocks writes every marked row in one edit step', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written[0]?.map((block) => block.slots?.drum)).toEqual(['kick', 'ride-bell']);
 });
 
@@ -91,6 +92,17 @@ test('the marks are kept: closing the matrix and opening it again from its block
 
   const cell = screen.getByRole('button', { name: 'mi 4, snare drum' });
   expect(cell.getAttribute('aria-pressed')).toBe('true');
+});
+
+test('when a pitch block changes, its row starts empty and the other rows keep their drums', async () => {
+  const record = await showMatrix([...pitchRow('sol'), ...pitchRow('mi')]);
+  fireEvent.click(screen.getByRole('button', { name: 'sol 4, kick drum' }));
+  fireEvent.click(screen.getByRole('button', { name: 'mi 4, snare drum' }));
+  cleanup();
+
+  await showMatrix([...pitchRow('sol'), ...pitchRow('fa')], undefined, record.kept.at(-1));
+
+  expect(screen.getByRole('status').textContent).toBe('sol 4 plays kick drum');
 });
 
 test('kept marks are not used once the block has other drums', async () => {

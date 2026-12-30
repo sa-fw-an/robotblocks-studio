@@ -8,7 +8,7 @@ import type { RateRule } from '../rate-limit.ts';
 import { jsonBody, MANY_PARTS } from '../read-body.ts';
 import type { BodySize } from '../read-body.ts';
 import { addAsset, readAsset } from './assets.ts';
-import { findWaiter, openDoorStream } from './door.ts';
+import { findWaiter, openDoorStream, stopWaiting } from './door.ts';
 import { checkPassword, readEntry } from './entry.ts';
 import { answerAsk, changeAccess, removePerson } from './host-calls.ts';
 import { joinRoom } from './join-room.ts';
@@ -156,6 +156,19 @@ function answerDoor(rooms: Rooms, send: SendAnswer): RoomHandler {
   };
 }
 
+function answerLeaveDoor(rooms: Rooms, send: SendAnswer): RoomHandler {
+  return (request, response) => {
+    send(response, () => {
+      const room = rooms.byCode.get(request.params.room);
+      if (room === undefined) return NO_ROOM;
+      const waiter = findWaiter(room, request.body);
+      if ('status' in waiter) return waiter;
+      stopWaiting(room, waiter);
+      return DONE;
+    });
+  };
+}
+
 function answerEvents(rooms: Rooms, send: SendAnswer): RoomHandler {
   return (request: RoomRequest, response) => {
     const caller = findCaller(rooms, request.params.room, request.query);
@@ -217,6 +230,7 @@ export function makeRoomRouter(limits: ServerLimits, now: () => number): Router 
   addHostRoutes(addRoute, rooms);
   router.get('/:room/events', answerEvents(rooms, send));
   router.get('/:room/door', answerDoor(rooms, send));
+  router.post('/:room/stop-waiting', knowRoom, jsonBody(SMALL_BODY), answerLeaveDoor(rooms, send));
   router.get('/:room/assets/:hash', answerAsset(rooms, sendBig));
   router.use(answerBadCall(refusals));
   return router;

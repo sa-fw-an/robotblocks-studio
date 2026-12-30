@@ -12,7 +12,12 @@ const findText = makeFindText(english, english);
 const LETTER_WIDTH = 0.6;
 
 /** What a picker sent back: every preview and every commit, and the words it announced. */
-export type PickerCalls = { previews: PlainValue[]; commits: PlainValue[]; announced: string[] };
+export type PickerCalls = {
+  previews: PlainValue[];
+  commits: PlainValue[];
+  cleared: number;
+  announced: string[];
+};
 
 // The base pickers never use the api, so every part of it is a stand-in.
 const NO_API = makeApiStandIns();
@@ -26,7 +31,7 @@ export function renderPicker(
   Picker: ComponentType<PickerProps>,
   given: GivenProps = {},
 ): PickerCalls {
-  const calls: PickerCalls = { previews: [], commits: [], announced: [] };
+  const calls: PickerCalls = { previews: [], commits: [], cleared: 0, announced: [] };
   const words = {
     findText,
     findOptionWord: (id: string) => `${id} word`,
@@ -45,6 +50,9 @@ export function renderPicker(
         parts={{ Wheel }}
         preview={(value) => {
           calls.previews.push(value);
+        }}
+        clearPreview={() => {
+          calls.cleared += 1;
         }}
         commit={(value) => {
           calls.commits.push(value);

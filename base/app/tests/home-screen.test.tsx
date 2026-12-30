@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import type { PieceDefinition } from '@rbs/plugin-api';
-import { afterEach, beforeEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { addSwim, messagesDelivered } from './test-base';
 import { showWindow } from './window-setup';
 import { SEA_WITH_PIECES } from './sea-pieces';
@@ -183,4 +183,28 @@ test('Home shows the notifications itself, as it covers their place under the to
   fireEvent.click(screen.getByRole('button', { name: 'Close Home' }));
 
   expect(screen.getByText(words)).toBeTruthy();
+});
+
+test('Home stays, and says why, when the browser is out of space for a new project', async () => {
+  const window = await showHomeWithBlocks();
+  const full = new DOMException('The disk is full', 'QuotaExceededError');
+  vi.spyOn(window.projectStorage, 'newProject').mockRejectedValue(full);
+
+  fireEvent.click(screen.getByRole('button', { name: /New project/ }));
+
+  expect(await screen.findByText(/Your browser is out of space/)).toBeTruthy();
+  expect(home()).toBeTruthy();
+});
+
+test('Back closes the dialog it leaves, so it is not waiting over the next project', async () => {
+  await showWindow();
+  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+  expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
+
+  act(() => {
+    history.replaceState(null, '', '#home');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+
+  expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
 });

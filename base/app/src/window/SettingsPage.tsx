@@ -25,6 +25,8 @@ export type SettingsScreenProps = {
   installOffer: AppWindowProps['installOffer'];
   // The Plugins section's page: What you make and every plugin's switch, with links to the plugins' sections.
   pluginsPage: AppWindowProps['pluginsPage'];
+  pluginSwitches: AppWindowProps['pluginSwitches'];
+  hiddenPlugins: AppWindowProps['hiddenPlugins'];
   // The values a text setting offers in a dropdown, by the setting's full name, when its plugin gives them.
   valueOptions: (fullName: string) => readonly DropdownOption[] | undefined;
 };
@@ -32,7 +34,8 @@ export type SettingsScreenProps = {
 type SettingsPageProps = SettingsScreenProps & {
   chosen: string;
   search: string;
-  openSection: (name: string) => void;
+  // Opens a section; the Plugins section can open at one plugin's switch.
+  openSection: (name: string, plugin?: string) => void;
 };
 
 // The chosen section's rows; General adds Install app. Reset forgets the user's own values, so the preset's or the

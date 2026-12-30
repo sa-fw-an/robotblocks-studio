@@ -10,8 +10,8 @@ import type { ScoreEvent } from './tuplets';
 /** The key, meter and tempo a part has reached, so a change is written only when it changes something. */
 export type PartState = { key: ScoreKey; meter: ScoreMeter; tempo: number };
 
-// Fractions are kept in lowest terms, so the same value has the same top and bottom.
-function isSameMeter(first: ScoreMeter, second: ScoreMeter): boolean {
+/** True for the same beats of the same value. Fractions are kept in lowest terms, so the same value has the same top and bottom. */
+export function isSameMeter(first: ScoreMeter, second: ScoreMeter): boolean {
   const { beatValue } = first;
   return (
     first.beatsPerBar === second.beatsPerBar &&
@@ -75,6 +75,30 @@ function gapSource(before: PlayedNote | undefined, note: PlayedNote): NoteSource
 function gapRest(before: PlayedNote | undefined, note: PlayedNote, length: Fraction): ScoreEvent {
   const source = gapSource(before, note);
   return { pitches: [], drums: [], length, ...(source === undefined ? {} : { source }) };
+}
+
+function startsInside(note: PlayedNote, before: PlayedNote | undefined): boolean {
+  if (before === undefined) return false;
+  return compareFractions(note.start, addFractions(before.start, before.value)) < 0;
+}
+
+/** The notes one staff writes. A beat hook's action plays while its note sounds, so of two notes at once, one with no sound on this staff is left out, and what it changed goes to the other. */
+export function notesOnStaff(
+  notes: readonly PlayedNote[],
+  isSounding: (note: PlayedNote) => boolean,
+): PlayedNote[] {
+  const kept: PlayedNote[] = [];
+  for (const note of notes) {
+    const before = kept.at(-1);
+    if (before === undefined || !startsInside(note, before)) {
+      kept.push(note);
+    } else if (!isSounding(before)) {
+      kept[kept.length - 1] = { ...note, change: { ...before.change, ...note.change } };
+    } else if (isSounding(note)) {
+      kept.push(note);
+    }
+  }
+  return kept;
 }
 
 /** A part's notes and rests, in the order played: a gap before a note is a rest, and each change goes on the next note. `content` says what each note sounds, in the key it is in. */

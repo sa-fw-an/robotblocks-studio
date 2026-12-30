@@ -36,7 +36,7 @@ beforeEach(async () => {
   });
   state = findRoomState(kernel.apiFor('rooms'));
   const nothing = () => undefined;
-  events = makeRoomEvents(state, nothing, nothing);
+  events = makeRoomEvents(state, nothing);
   const room = { room: 'room-code-1234567', me: 'm1', isLive: true, askers: [], blocks: {} };
   show(state, { kind: 'in', ...ROOM, ...room, members: [ANA] });
   vi.useFakeTimers();
@@ -78,6 +78,19 @@ test('with the tool open, who joined is only said out loud', () => {
   benComes();
 
   expect([notified, announced]).toEqual([[], ['Ben joined your room.']]);
+});
+
+test('a notification says who left, but not of someone who only reloads the page', () => {
+  benComes();
+  events.onPeople({ members: [ANA], ...ROOM });
+  events.onPeople({ members: [ANA, { ...BEN, member: 'm3' }], ...ROOM });
+  vi.runAllTimers();
+  expect(notified).toEqual(['Ben joined your room.']);
+
+  events.onPeople({ members: [ANA], ...ROOM });
+  vi.runAllTimers();
+
+  expect(notified).toEqual(['Ben joined your room.', 'Ben left your room.']);
 });
 
 test('a minimized tool counts as closed', () => {

@@ -1,5 +1,6 @@
 import {
   addFractions,
+  compareFractions,
   divideFractions,
   makeFraction,
   multiplyFractions,
@@ -16,6 +17,7 @@ import type {
   Meter,
   MeterStart,
   MusicThreadMemory,
+  PlannedNote,
   TempoStretch,
 } from './memory';
 import { soundingStack } from './stack-sound';
@@ -159,7 +161,7 @@ export function findHelperStarts(
   thread: MusicThreadMemory,
   note: NoteSpan,
 ): HelperStart[] {
-  if (thread.beatHooks.length === 0) return [];
+  if (thread.beatHooks.length === 0 || thread.pastHookedNote !== null) return [];
   const start = noteStartOf(thread, note);
   const starts: HelperStart[] = [];
   for (const hook of thread.beatHooks) {
@@ -182,15 +184,24 @@ function startBeatHelper(ctx: BlockCtx, stack: BlockId): void {
   };
 }
 
+// The action plays during the note, so afterwards the thread's place in the music is as it was.
+function* runDuringNote(ctx: BlockCtx, stack: BlockId, note: PlannedNote): MayPause<void> {
+  const thread = ctx.memory(musicMemory);
+  const { wholeNotesPlayed, stretch, swing } = thread;
+  thread.pastHookedNote = subtractFractions(wholeNotesPlayed, note.wholeNotesBefore);
+  // An action beside the short note of a swung pair starts with a short note too, so it doesn't run over.
+  const isSecond = swing !== null && compareFractions(note.noteValue, swing.value) < 0;
+  thread.swing = swing && { ...swing, isSecond };
+  yield* ctx.runStack(stack);
+  Object.assign(thread, { wholeNotesPlayed, stretch, swing, pastHookedNote: null });
+}
+
 /** Waits to the end of a note, starting each action at its exact time on the way. */
-export function* waitThroughNote(
-  ctx: BlockCtx,
-  note: { end: number; helperStarts: readonly HelperStart[] },
-): MayPause<void> {
+export function* waitThroughNote(ctx: BlockCtx, note: PlannedNote): MayPause<void> {
   for (const start of note.helperStarts) {
     yield* ctx.waitUntil(start.time);
     // These actions run on the note's own turtle, so they read and change this thread.
-    if (start.isInThread) yield* ctx.runStack(start.stack);
+    if (start.isInThread) yield* runDuringNote(ctx, start.stack, note);
     else startBeatHelper(ctx, start.stack);
   }
   yield* ctx.waitUntil(note.end);

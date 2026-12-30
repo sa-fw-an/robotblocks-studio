@@ -11,6 +11,8 @@ import type { Thread } from './thread';
 import { showDueDrawings } from './visual-queue';
 
 const TICK_BUDGET_MILLISECONDS = 8;
+// Room for one screen frame on a slow computer.
+const FRAME_SECONDS = 0.05;
 
 // If the next thread is already in the past, the whole run slides later together.
 function catchUpIfBehind(live: LiveRun): void {
@@ -54,7 +56,9 @@ export function runOneBlock(live: LiveRun): void {
 
 function runSlowStep(live: LiveRun, slowSeconds: number): void {
   const now = live.runClock.now();
-  if (now - live.lastSlowStep < slowSeconds) return;
+  // Each step moves the offset, so a step before the last block has shown would put its light off.
+  const shownAfter = LOOK_AHEAD_SECONDS + live.runClock.outputDelay() + FRAME_SECONDS;
+  if (now - live.lastSlowStep < Math.max(slowSeconds, shownAfter)) return;
   live.lastSlowStep = now;
   runOneBlock(live);
 }

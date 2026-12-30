@@ -17,7 +17,8 @@
     "done": "Done",
     "islandBadges": "Island badges",
     "badgeCount": "{count} of {total} badges",
-    "continue": "Continue the quest"
+    "continue": "Continue the quest",
+    "start": "Start the quest"
   },
   "lesson": {
     "check": "Check my work",
@@ -34,11 +35,11 @@
     "loaded": "The lesson's blocks are in your workspace.",
     "turnOn": "Turn on",
     "needsPlugins": "This lesson needs these plugins turned on: {plugins}.",
-    "askReplace": "Opening this lesson puts its blocks in place of the blocks in your workspace. You can undo it. Carry on?",
+    "askReplace": "Opening this lesson puts it in place of this project. Your project is kept first, as a save point or in Recently deleted. Carry on?",
     "replace": "Open the lesson",
     "cancel": "Cancel",
-    "stepLabel": "Open a lesson",
-    "more": "More actions"
+    "more": "More actions",
+    "openFailed": "The lesson couldn't open. Your browser may be out of space."
   },
   "result": {
     "doneTitle": "Lesson complete",
@@ -96,7 +97,11 @@
     "edit": "Edit",
     "added": "Added to your book.",
     "updated": "Your change is saved.",
-    "removed": "Removed from your book."
+    "removed": "Removed from your book.",
+    "deleteNoteTitle": "Delete this note?",
+    "deleteNoteQuestion": "“{title}” and everything written in it goes away for good.",
+    "deleteEntryTitle": "Delete this entry?",
+    "deleteEntryQuestion": "What you wrote here goes away for good."
   },
   "story": {
     "title": "The Lost Melody Islands",

@@ -1,5 +1,5 @@
 import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
-import type { ToolsService } from '../tools/services';
+import type { ToolsService, WrittenBlocks } from '../tools/services';
 import { chordNotes } from './chords';
 import type { ChordName } from './chords';
 import { spellNote } from './keys';
@@ -30,19 +30,18 @@ export function progressionBlocks({ key, beatsPerBar, beats }: Progression): New
   return [setKey, setMeter, ...notes];
 }
 
-/** Writes the progression as a new stack in one edit step, so one undo takes it back. */
-export function makeChordBlocks(
+/** The edit step that writes the progression over the blocks the tool made before, or as a new stack when those are gone. */
+export function writeChordsStep(
   api: PluginApi,
   progression: Progression,
+  made: readonly BlockId[],
   toolBlock: BlockId | undefined,
-): void {
+): WrittenBlocks {
   const tools = api.services.get<ToolsService>('tools');
-  api.program.apply(
-    tools.addStackStep(
-      api.program.read(),
-      progressionBlocks(progression),
-      'chord-builder.steps.makeChords',
-      toolBlock,
-    ),
-  );
+  return tools.writeAgainStep(api.program.read(), {
+    blocks: progressionBlocks(progression),
+    made,
+    label: 'chord-builder.steps.makeChords',
+    toolBlock,
+  });
 }

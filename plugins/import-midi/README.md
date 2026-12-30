@@ -31,6 +31,9 @@ the `import-song` plugin), which writes the blocks:
 - **Written rhythms:** when at least 9 in 10 notes of a part start exactly on a 1/64 note or a
   triplet of 1/16 notes, a program wrote it, so its short notes and triplets are kept. A note that
   ends close to where a later one starts lasts up to it, since many files end every note early.
+- **Moved notes:** groups of 5 or 7 and notes shorter than 1/64 fall between the lines, so they come
+  back a little uneven. When a note starts more than 1/384 of a whole note from its line, the window
+  says that notes moved.
 - **Loudness:** each note's velocity (how hard its key is struck, 1 to 127) becomes its volume, to
   the nearest 10, so notes played by hand don't each get a volume block of their own. Notes that
   start together share the volume of the last one in the file.

@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { fieldOf } from '../../json.ts';
 import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
-import { send, sendAs, startPlanet } from './planet-server.ts';
+import { moveTimeOn, send, sendAs, startPlanet } from './planet-server.ts';
 
 const folder = useTemporaryLocalGithub();
 
@@ -93,6 +93,7 @@ test('a project without tags adds none to the tags people choose from', async ()
   const address = await startPlanet();
   await make(address, 'untagged-song');
   await send(address, 'POST', '/publish', { repoName: 'untagged-song' });
+  moveTimeOn();
 
   const { body } = await send(address, 'GET', '/tagManifest');
 

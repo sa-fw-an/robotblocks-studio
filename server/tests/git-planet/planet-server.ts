@@ -1,5 +1,5 @@
 import type { AddressInfo } from 'node:net';
-import { onTestFinished } from 'vitest';
+import { onTestFinished, vi } from 'vitest';
 import { readConfig } from '../../config.ts';
 import { planet } from '../../routes/planet.ts';
 import { makeServer } from '../../start-server.ts';
@@ -36,3 +36,14 @@ export function sendAs(username: string | null) {
 
 /** Calls one Planet route with Ana signed in, whose the projects are in most tests. */
 export const send = sendAs('ana');
+
+let time = Date.now();
+
+/** Moves the clock on until the test ends, past the few seconds for which Planet keeps its counted tags. */
+export function moveTimeOn(): void {
+  time += 6000;
+  vi.useFakeTimers({ toFake: ['Date'], now: time });
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+}

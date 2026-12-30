@@ -1,4 +1,4 @@
-import { pluggedBlockId } from '@rbs/plugin-api';
+import { applyAndShow, pluggedBlockId } from '@rbs/plugin-api';
 import type { BlockId, NewBlock, PluginApi, Project, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService, MusicTuningService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -56,7 +56,8 @@ export function makeTemperamentBlock(
         plugged: { temperament: { name: TEXT_BLOCK, slots: { value: choice.name } } },
       }
     : { name: 'music.set-temperament', slots: { temperament: choice.name, base } };
-  api.program.apply(
+  applyAndShow(
+    api,
     tools.addStackStep(api.program.read(), [block], 'temperament.steps.makeTemperament', toolBlock),
   );
 }

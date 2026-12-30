@@ -7,7 +7,7 @@
   "undo": "Deshacer",
   "song": "La canción, de izquierda a derecha",
   "reading": "Leyendo tu canción…",
-  "startNumber": "Inicio {number}",
+  "turtleNumber": "tortuga {number}",
   "emptyRow": "Aquí no hay nada todavía",
   "otherBlocks": "Otros bloques",
   "newPartName": "parte {number}",

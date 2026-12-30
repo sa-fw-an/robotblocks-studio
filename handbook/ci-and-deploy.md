@@ -53,6 +53,8 @@ Set the GitHub variable `VITE_RBS_SERVER` under **Settings › Secrets and varia
 
 Empty or missing, the app has no server, and hides Ask, Planet and Live room. After you change it, run the deploy again (**Actions › Deploy › Run workflow**). How to run the server: [run-a-public-server.md](run-a-public-server.md).
 
+`.github/workflows/server-check.yml` asks that server five times a day, between 04:17 and 16:17 UTC, whether it is up. If it doesn't answer for five minutes, the run fails and GitHub emails whoever last changed the times in that file. To stop the emails while the server is off on purpose: **Actions › Server check › ⋯ › Disable workflow**. GitHub also switches it off by itself after 60 days without a commit; the same menu switches it on again.
+
 ## How it is set up
 
 | Where | Setting |

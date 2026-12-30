@@ -29,7 +29,7 @@ function readAndCheck(
   return problem === undefined ? { value } : { problem };
 }
 
-// A good value is previewed as you type; a bad one is never sent, so the last good value stays.
+// A good value is previewed as you type; a bad one is never sent, so the slot keeps its value.
 export function useTypedValue(picker: PickerProps, startText: string, read: ReadText): TypedValue {
   const { findText } = useContext(PickerWordsContext);
   const [text, setText] = useState(startText);
@@ -40,6 +40,7 @@ export function useTypedValue(picker: PickerProps, startText: string, read: Read
     setProblem(undefined);
     const result = readAndCheck(newText, read, picker.rules, findText);
     if ('value' in result) picker.preview(result.value);
+    else picker.clearPreview();
   }
 
   function commitText(): void {

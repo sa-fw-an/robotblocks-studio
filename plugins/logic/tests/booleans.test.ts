@@ -60,3 +60,15 @@ test('less, more, at-most and at-least compare two numbers', () => {
 test('yes-no gives back its fixed value', () => {
   expect(runBlock(yesNo, makeFakeWorld(), { value: true })).toBe(true);
 });
+
+test('equal reads typed text like "1/4" as a number beside a number, and only then', () => {
+  const isEqual = (left: string, right: string | number) =>
+    runBlock(equal, makeFakeWorld(), { left, right });
+
+  expect(isEqual('1/4', 0.25)).toBe(true);
+  expect(runBlock(notEqual, makeFakeWorld(), { left: '1/4', right: 0.25 })).toBe(false);
+  expect(isEqual('3/4', '6/8')).toBe(false);
+  expect(isEqual('1/0', 0)).toBe(false);
+  expect(isEqual('3/4/5', 0.75)).toBe(false);
+  expect(isEqual('24/12/2026', 2)).toBe(false);
+});

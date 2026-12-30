@@ -27,6 +27,7 @@
     "run": {
       "play": "Waqachiy",
       "stop": "Sayachiy",
+      "pause": "Samachiy",
       "step": "Huk puriy",
       "slow": "Pisi pisi"
     },

@@ -3,6 +3,8 @@ import { expect, test } from 'vitest';
 import { readMidi } from '../../../plugins/export-midi/tests/read-midi';
 import { exportWith, startExportBase } from './export-base';
 import { readFile, startEmpty } from './import-base';
+import { noteOf, projectText } from './music-rhythm-project';
+import { openProject } from './test-base';
 
 // Each project and the golden file its MIDI export must match, byte for byte.
 const GOLDEN_PROJECTS = [
@@ -52,4 +54,18 @@ test('each MIDI track is named after its thread, and Import Music reads the name
   const read = readFile(await startEmpty(), 'song.mid', file.bytes);
 
   expect('songs' in read && read.songs[0]?.song.parts.map((part) => part.name)).toEqual(['Pickup']);
+});
+
+test('notes higher than MIDI goes are left out of the file, and a warning says so', async () => {
+  const { base } = await startExportBase('silent.json');
+  openProject(
+    base,
+    projectText([[noteOf('1/4', 'C'), noteOf('1/4', 'G', 9), noteOf('1/4', 'B', 9)]]),
+  );
+
+  const file = readMidi((await exportWith(base, 'export-midi.midi')).bytes);
+
+  const struck = file.tracks[1]?.filter(({ bytes }) => (bytes[0] ?? 0) >> 4 === 9);
+  expect(struck?.map(({ bytes }) => bytes[1])).toEqual([60, 127]);
+  expect(base.notified).toEqual(['export-midi.tooHigh']);
 });

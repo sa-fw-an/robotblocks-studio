@@ -10,6 +10,9 @@
   "editLabel": "Código para convertir en bloques",
   "makeBlocks": "Crear bloques",
   "cancel": "Cancelar",
+  "cancelQuestion": "¿Dejar de editar sin crear bloques? Se perderá el código que escribiste.",
+  "cancelYes": "Dejar de editar",
+  "cancelNo": "Seguir editando",
   "madeBlocks": "Los bloques ahora coinciden con el código.",
   "steps": {
     "makeBlocks": "Crear bloques desde el código",

@@ -32,6 +32,7 @@ async function startWithTrackedProject() {
     channelName: 'planet-replace',
     appVersion: '',
     onOpenElsewhere: () => undefined,
+    onOpenOnlyHere: () => undefined,
     messages: kernel.messages,
     replaceKeepers: () => [],
   });

@@ -9,6 +9,7 @@ import {
   TRACKED,
   fakeServer,
   projectWithId,
+  putAllInView,
   showPlanet,
   storeMemory,
 } from './show-planet';
@@ -22,6 +23,7 @@ afterEach(() => {
 // Every route as `fakeServer` answers it, and the picture of any project from `answer`.
 function fakePictures(answer: () => Promise<Response>): void {
   URL.createObjectURL = vi.fn(() => 'blob:picture');
+  putAllInView();
   const withPicture = { data: [{ ...ROW, hasThumbnail: 1 }], meta: { page: 1, totalPages: 1 } };
   const mine = { ...ROW, repoName: 'my-tune', projectName: 'My tune', visible: 0, remixedFrom: '' };
   fakeServer({

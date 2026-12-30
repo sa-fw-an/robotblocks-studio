@@ -17,6 +17,8 @@ import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  // The blocks it asked the editor to show.
+  shown: string[];
   writtenOver: string[][];
   played: Omit<NoteBooking, 'at'>[];
   held: Omit<NoteBooking, 'at' | 'length'>[];
@@ -107,6 +109,7 @@ type Song = { bpm: number; key: MusicKeyService; drums: string[] };
 function startTool(setup: FoundBlock[], record: ToolRecord, { bpm, key, drums }: Song) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => PROJECT,
@@ -143,6 +146,7 @@ export async function showKeyboard(
 ) {
   const record: ToolRecord = {
     applied: [],
+    shown: [],
     written: [],
     writtenOver: [],
     played: [],

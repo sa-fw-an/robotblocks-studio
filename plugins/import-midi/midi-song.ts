@@ -7,7 +7,7 @@ import type {
   SongChange,
   SongsRead,
 } from '../import-song/services';
-import { stepsToWholeNotes, wideStepOf } from './grid-steps';
+import { exactSteps, FINE_CLOSENESS_STEPS, stepsToWholeNotes, wideStepOf } from './grid-steps';
 import { findParts } from './midi-parts';
 import type { MidiChange, MidiPart } from './midi-parts';
 import { placeNotes } from './note-places';
@@ -90,9 +90,21 @@ export function midiSong(file: MidiFile, generalMidi: GeneralMidi): ImportedSong
   };
 }
 
+// Whether a note of the file starts too far from every line of the grid to sound where the file has it.
+function hasMovedNotes(file: MidiFile): boolean {
+  const { ticksPerQuarter, parts } = findParts(file);
+  return parts.some((part) =>
+    placeNotes(part, ticksPerQuarter).some(({ start }, index) => {
+      const played = exactSteps(part.notes[index]?.start ?? 0, ticksPerQuarter);
+      return Math.abs(start - played) > FINE_CLOSENESS_STEPS;
+    }),
+  );
+}
+
 /** Reads a MIDI file's bytes as one song for Import Music, or the text key of what is wrong with the file. */
 export function readMidiSongs(bytes: Uint8Array, generalMidi: GeneralMidi): SongsRead {
   const read = readMidi(bytes);
   if ('problem' in read) return read;
-  return { songs: [{ title: '', song: midiSong(read.file, generalMidi) }] };
+  const song = midiSong(read.file, generalMidi);
+  return { songs: [{ title: '', song, hasMovedNotes: hasMovedNotes(read.file) }] };
 }

@@ -11,7 +11,7 @@ type DraftBoxProps = {
   keep: (typed: string) => void;
 };
 
-/** A box for a project setting: what is typed is kept once, when the box is left, Enter is pressed or Settings closes,
+/** A setting's box: what is typed is kept once, when the box is left, Enter is pressed or Settings closes,
     so typing a value makes one undo step, not one per key. */
 export function DraftBox({ type, label, kept, isAllowed, keep }: DraftBoxProps): ReactNode {
   const [draft, setDraft] = useState(kept);

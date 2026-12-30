@@ -59,6 +59,13 @@
   font-weight: var(--rbs-weight-strong);
 }
 
+@media (pointer: coarse) {
+  .rbs-tool-body .chord-builder-grid button {
+    min-width: var(--rbs-touch);
+    min-height: var(--rbs-touch);
+  }
+}
+
 /* A beat that holds a chord takes the pitch blocks' colour, so it reads like the notes it writes. */
 .rbs-tool-body .chord-builder-grid button[data-chord] {
   border-color: var(--block-music-pitch-stroke, var(--ui-accent));

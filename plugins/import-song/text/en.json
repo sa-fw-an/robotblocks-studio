@@ -10,6 +10,7 @@
   "addParts": "Add to project",
   "noFile": "Choose a music file ({types}). Each part of the song becomes its own Start stack, and all of them play together.",
   "fileRead": "File read. Choose the parts to add.",
+  "fileReadMoved": "File read. Some notes start between two lines of the grid, so they moved a little and may sound uneven. Choose the parts to add.",
   "added": "The parts are added as Start stacks. One undo takes them all back.",
   "unknownType": "Import music can't read that kind of file.",
   "notReadable": "That file could not be read.",

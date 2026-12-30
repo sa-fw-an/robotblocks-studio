@@ -4,25 +4,25 @@ import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { TextBox } from './text-box';
 
-/** The most letters of a reason for a report: a short one. */
-export const MOST_REASON_CHARS = 300;
+// A short reason is enough.
+const MOST_REASON_CHARS = 300;
 
 type WordsDialogProps = {
   api: PluginApi;
-  // A text key under which `title`, `body`, `confirm` and `cancel` are found, and the box's label.
-  words: 'reportDialog' | 'reportPlaylistDialog' | 'branchDialog';
-  box: { label: string; hint?: string; mostChars: number; isNeeded: boolean };
+  // A text key under which `title`, `body`, `confirm` and `cancel` are found.
+  words: 'reportDialog' | 'reportPlaylistDialog';
   title: string;
+  status: ReactNode;
   confirm: (typed: string) => void;
   cancel: () => void;
 };
 
-/** Asks for a few words before a task, like why a project is reported or a branch's name. */
+/** Asks why a project or a playlist is reported. The reason may stay empty. */
 export function WordsDialog({
   api,
   words,
-  box,
   title,
+  status,
   confirm,
   cancel,
 }: WordsDialogProps): ReactNode {
@@ -35,7 +35,7 @@ export function WordsDialog({
       confirm={{
         words: find('confirm'),
         press: () => {
-          if (!box.isNeeded || typed.trim() !== '') confirm(typed);
+          confirm(typed);
         },
       }}
       cancel={{ words: find('cancel'), press: cancel }}
@@ -43,12 +43,12 @@ export function WordsDialog({
       <div className="planet-form">
         <p>{find('body').replace('{title}', () => title)}</p>
         <TextBox
-          label={box.label}
+          label={api.text.find('reportDialog.reason')}
           value={typed}
-          placeholder={box.hint}
           change={setTyped}
-          mostChars={box.mostChars}
+          mostChars={MOST_REASON_CHARS}
         />
+        {status}
       </div>
     </DialogBox>
   );

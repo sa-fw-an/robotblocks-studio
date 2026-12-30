@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { ReactNode, RefObject } from 'react';
-import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
+import { DialogBox, ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolAction, ToolActionsProps } from '@rbs/plugin-api';
 import type { LineProblem } from '../make-blocks';
 import { moreActions, playProject, runActions } from './code-actions';
@@ -40,6 +40,29 @@ function StaleNotice({ api, loadNewCode, replaceAnyway }: StaleProps): ReactNode
         </button>
       </div>
     </div>
+  );
+}
+
+function CancelQuestion({ api, answer }: { api: PluginApi; answer: (isYes: boolean) => void }) {
+  return (
+    <DialogBox
+      role="alertdialog"
+      title={api.text.find('title')}
+      confirm={{
+        words: api.text.find('cancelYes'),
+        press: () => {
+          answer(true);
+        },
+      }}
+      cancel={{
+        words: api.text.find('cancelNo'),
+        press: () => {
+          answer(false);
+        },
+      }}
+    >
+      <p>{api.text.find('cancelQuestion')}</p>
+    </DialogBox>
   );
 }
 
@@ -93,7 +116,7 @@ function editorActions(
     name: 'cancel',
     label: find('cancel'),
     icon: 'close',
-    act: edited.stopEditing,
+    act: edited.cancel,
   };
   return {
     main: actions.main,
@@ -172,6 +195,7 @@ export function CodeEditor(props: CodeEditorProps): ReactNode {
         textRef={textRef}
       />
       <ToolStatusLine {...statusLine(props, pausedLine, shownLiveProblem)} />
+      {edited.isAskingToCancel && <CancelQuestion api={api} answer={edited.answerCancel} />}
     </div>
   );
 }

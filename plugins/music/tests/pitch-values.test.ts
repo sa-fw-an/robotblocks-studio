@@ -22,6 +22,8 @@ test('number-to-pitch names the pitch `pitch-number` plays: 7 is sol 4', () => {
 
   expect(runBlock(numberToPitch, world, { number: 7 })).toEqual({ name: 'sol', octave: 4 });
   expect(runBlock(numberToPitch, world, { number: -1 })).toEqual({ name: 'ti', octave: 3 });
+  expect(runBlock(numberToPitch, world, { number: 6.5 })).toEqual({ name: 'sol', octave: 4 });
+  expect(runBlock(numberToOctave, world, { number: 11.5 })).toBe(5);
 });
 
 test('number-to-pitch spells with flats in every key: 6 in B major is sol♭ 4', () => {

@@ -11,6 +11,7 @@
   "nothingRunning": "Rien ne tourne. Appuie sur Jouer pour voir ici les valeurs de chaque tortue.",
   "caption": "Les valeurs de chaque tortue pendant que le programme tourne",
   "thread": "Tortue",
+  "turtleNumber": "tortue {number}",
   "time": "Temps (s)",
   "yes": "oui",
   "no": "non",

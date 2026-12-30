@@ -5,6 +5,7 @@ import { isPlainObject } from '@rbs/plugin-api';
 import type { PlainObject } from '@rbs/plugin-api';
 import { blobWrites } from './asset-blobs';
 import type { Database, Write } from './database';
+import { deletedCopyWrites } from './deleted-projects';
 import { makeSaveFile, settleSameProject } from './project-files';
 import type { ChooseForSameProject } from './project-files';
 import { assetsOf, listProjects, projectWrites, readProjectText, summaryOf } from './project-store';
@@ -49,7 +50,17 @@ async function projectFileWrites(
   if (summaryOf(contents.projectText) === undefined) throw new ProjectFileError('damaged');
   const projectText = await settleSameProject(database, contents.projectText, choose);
   const blobs = await blobWrites(assetsOf(projectText), contents.assetFiles);
-  return [...projectWrites(projectText), ...blobs];
+  return [
+    ...(await keepStoredWrites(database, projectText)),
+    ...projectWrites(projectText),
+    ...blobs,
+  ];
+}
+
+// The project stored under this id now goes to Recently deleted, unless the backup holds the very same one.
+async function keepStoredWrites(database: Database, projectText: string): Promise<Write[]> {
+  const stored = await readProjectText(database, summaryOf(projectText)?.id ?? '');
+  return stored === undefined || stored === projectText ? [] : deletedCopyWrites(stored);
 }
 
 function isBackupEntry(path: string): boolean {
@@ -121,7 +132,7 @@ export function checkBackup(backupBytes: Uint8Array): void {
 }
 
 /** What an import stored: the projects' ids, and the settings by name. */
-type StoredFromBackup = { projectIds: string[]; settings: PlainObject };
+export type StoredFromBackup = { projectIds: string[]; settings: PlainObject };
 
 /** Adds the projects and settings from an Export all zip, and gives back what it stored. A same-id project is never replaced without asking. */
 export async function importBackup(
@@ -131,6 +142,7 @@ export async function importBackup(
 ): Promise<StoredFromBackup> {
   checkBackupEntries(listBackupEntries(backupBytes));
   const files = unpackBackup(backupBytes);
+  if (Object.keys(files).length === 0) throw new ProjectFileError('notAProject');
   const settings = await findNewSettings(database, files[SETTINGS_ENTRY]);
   const writes: Write[] = Object.entries(settings).map(([key, value]) => ({
     store: 'settings',
@@ -142,6 +154,8 @@ export async function importBackup(
     writes.push(...(await projectFileWrites(database, fileBytes, choose)));
   }
   await database.write(writes);
-  const projectIds = writes.filter((entry) => entry.store === 'projects').map((entry) => entry.key);
+  const projectIds = writes
+    .filter((entry) => entry.store === 'projectList')
+    .map((entry) => entry.key);
   return { projectIds, settings };
 }

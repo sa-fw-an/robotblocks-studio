@@ -116,7 +116,6 @@
     "waitingNote": "Burada saxlananlardan {count} ədədi sinxronlaşmanı gözləyir. Daha {room} ədədi gözləyə bilər.",
     "share": "Planetdə paylaş…",
     "hide": "Planetdən çıxar…",
-    "branch": "Budaq yarat…",
     "duplicate": "Nüsxəsini yarat",
     "offer": "Dəyişikliklərimi təklif et…",
     "download": "Endir",
@@ -219,14 +218,6 @@
     "confirm": "Şikayət et",
     "cancel": "Ləğv et"
   },
-  "branchDialog": {
-    "title": "Budaq yarat",
-    "body": "Budaq “{title}” layihəsi üçün ən yeni andan başlayan ikinci anlar xəttidir, ideyanı yoxlamaq üçündür.",
-    "name": "Budağın adı",
-    "hint": "daha-sürətli-təbillər",
-    "confirm": "Budağı yarat",
-    "cancel": "Ləğv et"
-  },
   "offerDialog": {
     "title": "Dəyişikliklərini təklif edirsən?",
     "body": "Açıq layihə müəllifinin qəbul edə biləcəyi dəyişikliklər kimi “{title}” layihəsinə, yəni səninkinin remiks edildiyi layihəyə göndərilir.",
@@ -271,7 +262,6 @@
     "wentBack": "Həmin ana geri qayıdıldı. Geri al dəyişikliklərini qaytarır.",
     "cleared": "Dəyişikliklərin geri alındı. Geri al onları qaytarır.",
     "removed": "Silindi.",
-    "branched": "Budaq yaradıldı.",
     "offered": "Dəyişikliklərin təklif olundu. Müəllif onları qəbul edə bilər.",
     "offerClosed": "Təklif rədd edildi.",
     "signedIn": "Daxil oldun.",

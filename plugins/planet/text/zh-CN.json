@@ -124,7 +124,6 @@
     "waitingNote": "这里保存的 {count} 个时刻在等待同步。还能再等 {room} 个。",
     "share": "分享到星球…",
     "hide": "从星球移除…",
-    "branch": "建一个分支…",
     "duplicate": "复制一份",
     "offer": "提供我的修改…",
     "download": "下载",
@@ -290,14 +289,6 @@
     "confirm": "举报",
     "cancel": "取消"
   },
-  "branchDialog": {
-    "title": "建一个分支",
-    "body": "分支是“{title}”的第二条时刻线，从它最新的时刻开始，用来试一个新点子。",
-    "name": "分支名称",
-    "hint": "更快的鼓",
-    "confirm": "建分支",
-    "cancel": "取消"
-  },
   "offerDialog": {
     "title": "要提供你的修改吗？",
     "body": "打开的项目会作为修改送到“{title}”，也就是你改编的原项目，它的作者可以采用这些修改。",
@@ -342,7 +333,6 @@
     "wentBack": "已回到那个时刻。撤销可以把你的修改找回来。",
     "cleared": "你的修改已撤销。撤销可以把它们找回来。",
     "removed": "已移除。",
-    "branched": "分支已建好。",
     "offered": "你的修改已经提供出去了。原作者可以采用它们。",
     "offerClosed": "已拒绝这个修改。",
     "signedIn": "你已登录。",

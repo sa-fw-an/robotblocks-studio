@@ -1,4 +1,5 @@
 import { readSeq } from './read-answers';
+import { rememberRoom } from './remembered';
 import { callRooms, sendSteps } from './room-calls';
 import { filesIn, sendFiles } from './room-files';
 import { FIRST_RETRY_MS } from './room-line';
@@ -19,6 +20,7 @@ function handleTooBig(line: RoomLine): SendResult {
     return 'again';
   }
   const { dropped } = line.shared.dropFirstWaiting();
+  rememberRoom(line);
   line.events.onTooBig();
   if (dropped > 0) line.events.onDropped();
   return 'again';

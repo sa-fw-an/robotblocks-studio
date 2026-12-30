@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { DialogBox } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
+import { withDraft } from '../drafts';
+import type { DraftKeeper } from '../drafts';
 import type { Journal } from '../journal';
 import { lessonKey } from '../lesson';
 import type { Lesson } from '../lesson';
@@ -41,6 +43,12 @@ type ScreenProps = {
 function ShownScreen({ api, kept, changeKept, opening }: ScreenProps): ReactNode {
   const find = (key: string) => api.text.find(key);
   const { screen, status, setStatus, askToOpen, chooseHalf } = opening;
+  const drafts: DraftKeeper = {
+    read: (box) => kept.drafts[box],
+    write: (box, text) => {
+      changeKept((before) => ({ ...before, drafts: withDraft(before.drafts, box, text) }));
+    },
+  };
   const shared = { find, status, chooseHalf };
   if (screen.kind === 'list') {
     return <LessonList {...shared} progress={kept.progress} openLesson={askToOpen} />;
@@ -53,6 +61,7 @@ function ShownScreen({ api, kept, changeKept, opening }: ScreenProps): ReactNode
       <JournalView
         {...shared}
         journal={kept.journal}
+        drafts={drafts}
         setStatus={setStatus}
         changeJournal={changeJournal}
       />
@@ -66,6 +75,7 @@ function ShownScreen({ api, kept, changeKept, opening }: ScreenProps): ReactNode
       api={api}
       lesson={lesson}
       kept={kept}
+      drafts={drafts}
       changeKept={changeKept}
       status={status}
       setStatus={setStatus}

@@ -6,6 +6,8 @@ export function followDrag(
   move: (moveX: number, moveY: number) => void,
   end: () => void,
 ): void {
+  // Else the browser selects the text the pointer passes over.
+  event.preventDefault();
   const handle = event.currentTarget;
   const hearMove = (moved: globalThis.PointerEvent) => {
     move(moved.clientX - event.clientX, moved.clientY - event.clientY);

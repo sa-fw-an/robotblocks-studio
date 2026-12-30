@@ -19,6 +19,8 @@ import english from '../text/en.json' with { type: 'json' };
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  // The blocks it asked the editor to show.
+  shown: string[];
   writtenOver: string[][];
   // What the held tone did, in order, like `start 440`.
   held: string[];
@@ -57,7 +59,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([
         { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
       ]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      return { label, source: 'tool', changes: [], focus: ['new1'] };
     },
   };
 }
@@ -106,6 +108,7 @@ function playInTime(
 function startTool(setup: FoundBlock[], record: ToolRecord) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => PROJECT,
@@ -138,6 +141,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord) {
 export async function showSlider(setup: FoundBlock[] = [], saved?: PlainValue) {
   const record: ToolRecord = {
     applied: [],
+    shown: [],
     written: [],
     writtenOver: [],
     held: [],

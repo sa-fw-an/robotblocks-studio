@@ -27,6 +27,7 @@
     "run": {
       "play": "Suona",
       "stop": "Ferma",
+      "pause": "Pausa",
       "step": "Passo",
       "slow": "Lento"
     },

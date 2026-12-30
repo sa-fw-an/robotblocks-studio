@@ -1,4 +1,5 @@
 import type { RoomStep } from './read-answers';
+import { rememberRoom } from './remembered';
 import { fetchFiles } from './room-files';
 import { hasClosed } from './room-line';
 import type { RoomLine } from './room-line';
@@ -12,6 +13,7 @@ function takeBatch(line: RoomLine, batch: readonly RoomStep[]): boolean {
   const { dropped } = shared.receive(
     steps.map(({ from, step }) => ({ isMine: line.myIds.has(from), step })),
   );
+  rememberRoom(line);
   if (dropped > 0) events.onDropped();
   for (const { from, step } of steps) events.onStep(from, blockInStep(step));
   return true;

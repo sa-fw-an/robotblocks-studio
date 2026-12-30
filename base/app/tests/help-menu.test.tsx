@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { SEA_WITH_PIECES, Words } from './sea-pieces';
 import { showWindow } from './window-setup';
@@ -33,6 +33,19 @@ test('the Help button opens the Help menu, and a second press closes it', async 
   fireEvent.pointerDown(screen.getByRole('button', { name: 'Help' }));
   fireEvent.click(screen.getByRole('button', { name: 'Help' }));
   expect(screen.queryByRole('menu', { name: 'Help' })).toBeNull();
+});
+
+test('moving the focus out of the menu closes it, and the focus stays where it went', async () => {
+  await showWindow();
+  openHelpMenu();
+  const settings = screen.getByRole('button', { name: 'Settings' });
+
+  act(() => {
+    settings.focus();
+  });
+
+  expect(screen.queryByRole('menu', { name: 'Help' })).toBeNull();
+  expect(document.activeElement).toBe(settings);
 });
 
 test('Help ▸ Keyboard shortcuts opens the list of keys, and closing it gives focus back to Help', async () => {

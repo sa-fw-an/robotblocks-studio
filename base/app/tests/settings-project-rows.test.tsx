@@ -108,3 +108,26 @@ test('"Reset to defaults" forgets the user\'s own values, so the preset\'s or th
   expect(written).toContainEqual(['app.theme', null]);
   expect(within(dialog).getByRole('radio', { name: 'Light' })).toHaveProperty('checked', true);
 });
+
+test("a project text its plugin can't read is marked wrong and not kept", async () => {
+  const code: SettingDefinition = {
+    name: 'depth',
+    label: 'sea.depth.label',
+    scope: 'project',
+    type: 'text',
+    default: '1/1',
+    isReadable: (text) => text.includes('/'),
+  };
+  const { program } = await showSeaSettings([code]);
+  const box = within(openSeaPage()).getByRole('textbox', { name: 'Depth' });
+
+  fireEvent.change(box, { target: { value: 'banana' } });
+  fireEvent.blur(box);
+  expect(box.getAttribute('aria-invalid')).toBe('true');
+  expect(program.read().settings).toEqual({});
+
+  fireEvent.change(box, { target: { value: '3/2' } });
+  fireEvent.blur(box);
+  expect(box.getAttribute('aria-invalid')).toBe('false');
+  expect(program.read().settings).toEqual({ sea: { depth: '3/2' } });
+});

@@ -34,10 +34,8 @@
     "loaded": "Les blocs de la leçon sont dans ton espace de travail.",
     "turnOn": "Activer",
     "needsPlugins": "Cette leçon a besoin de ces plugins activés : {plugins}.",
-    "askReplace": "Ouvrir cette leçon remplace les blocs de ton espace de travail par les siens. Tu peux annuler. On continue ?",
     "replace": "Ouvrir la leçon",
     "cancel": "Annuler",
-    "stepLabel": "Ouvrir une leçon",
     "more": "Plus d'actions"
   },
   "result": {

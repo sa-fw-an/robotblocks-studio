@@ -4,7 +4,7 @@ import { openApp, pickPreset } from './app-page';
 import { turnOnPlugins } from './settings-page';
 import { workspaceBlocks } from './workspace-page';
 import { PHONES, bottomBar, sidewaysOverflow, smallControls } from './phone-page';
-import { showTool } from './tool-page';
+import { showTool, shrinkTool } from './tool-page';
 
 const TOOL_PLUGINS = ['Mode wheel', 'Tempo', 'Meter', 'Music keyboard', 'Status'];
 
@@ -82,6 +82,16 @@ test('the Mode wheel in just intonation names its notes and writes set temperame
     'true',
   );
   await closeTool(wheel);
+});
+
+test('the corner of a tool window makes it smaller and selects no text', async ({ page }) => {
+  const meter = await showTool(page, 'Meter');
+  const wide = (await meter.boundingBox())?.width ?? 0;
+
+  await shrinkTool(meter);
+
+  expect((await meter.boundingBox())?.width).toBeLessThan(wide);
+  expect(await page.evaluate(() => String(getSelection()))).toBe('');
 });
 
 test('the Status tool says nothing is running until Play, and the Meter tool plays its beats', async ({

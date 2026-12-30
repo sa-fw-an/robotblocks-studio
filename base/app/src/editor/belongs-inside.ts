@@ -15,8 +15,8 @@ function listNamesAround(project: Project, places: Places, id: BlockId): string[
   return names;
 }
 
-// An action may be called from the right place, so blocks in one get no warning.
-function isInAction(
+// An action may be called from the right place, and a tool block reads its blocks as they are, so blocks in one get no warning.
+function isInActionOrTool(
   project: Project,
   registry: BlockRegistry,
   places: Places,
@@ -24,7 +24,8 @@ function isInAction(
 ): boolean {
   const top = project.blocks[findStackTop(places, id)];
   const definition = top === undefined ? undefined : registry.blocks.get(top.name);
-  return definition?.shape === 'start' && definition.trigger === 'call';
+  if (definition?.shape !== 'start') return false;
+  return definition.trigger === 'call' || definition.trigger === 'tool';
 }
 
 /** Blocks with a "belongs inside" hint that sit outside every block they belong in. They snap anyway, with a warning. */
@@ -35,7 +36,7 @@ export function listMisplacedBlocks(project: Project, registry: BlockRegistry): 
     const hints = registry.blocks.get(block.name)?.belongsInside ?? [];
     if (hints.length === 0) continue;
     const isInside = listNamesAround(project, places, id).some((name) => hints.includes(name));
-    if (!isInside && !isInAction(project, registry, places, id)) misplaced.add(id);
+    if (!isInside && !isInActionOrTool(project, registry, places, id)) misplaced.add(id);
   }
   return misplaced;
 }

@@ -32,6 +32,8 @@ test("the slides' close and arrow buttons draw the window's own icons", async ()
   await showTourButton();
   fireEvent.click(startButton());
   const find = (label: string) => slidesWindow().querySelector(`[aria-label="${label}"]`);
+  // Closing looks the same everywhere, so the tour uses the window's own icon button.
+  expect(find(english.close)?.className).toBe('rbs-icon-button');
 
   expect(iconPathIn(find(english.close) ?? document.body)).toBe(windowIconPath('close'));
   expect(iconPathIn(find(english.nextSlide) ?? document.body)).toBe(windowIconPath('next'));
