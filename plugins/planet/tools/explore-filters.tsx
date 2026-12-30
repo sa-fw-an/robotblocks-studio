@@ -93,19 +93,20 @@ export function ExploreFilters(props: FiltersProps): ReactNode {
           search({ ...query, tag });
         }}
       />
-      <span className="planet-grow" />
-      <span className="planet-label" aria-hidden="true">
-        {find('sort')}
-      </span>
-      <Chips
-        label={find('sort')}
-        chips={orderChips}
-        chosen={query.order}
-        choose={(order) => {
-          const found = ORDERS.find((each) => each === order);
-          if (found !== undefined) search({ ...query, order: found });
-        }}
-      />
+      <div className="planet-sort">
+        <span className="planet-label" aria-hidden="true">
+          {find('sort')}
+        </span>
+        <Chips
+          label={find('sort')}
+          chips={orderChips}
+          chosen={query.order}
+          choose={(order) => {
+            const found = ORDERS.find((each) => each === order);
+            if (found !== undefined) search({ ...query, order: found });
+          }}
+        />
+      </div>
     </div>
   );
 }

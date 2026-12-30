@@ -263,6 +263,18 @@
   margin-block-end: 1.125rem;
 }
 
+/* The order keeps its label beside it when it takes a row of its own. */
+.planet-sort {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  margin-inline-start: auto;
+}
+
+.planet-explore > .planet-note {
+  margin-block-end: 1.125rem;
+}
+
 .planet-search-note {
   margin: 0;
   font-weight: 500;
