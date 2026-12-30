@@ -59,11 +59,12 @@ function WordsButton({ button }: { button: CardButton }): ReactNode {
     <button
       type="button"
       className="rbs-icon-button rbs-card-words-button"
+      aria-label={button.label}
       data-card-button={button.name}
       onClick={button.press}
     >
       <Icon name={button.icon} />
-      {button.label}
+      <span className="rbs-card-button-words">{button.label}</span>
     </button>
   );
 }
