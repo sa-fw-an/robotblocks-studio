@@ -20,10 +20,10 @@ the meter's own (below). `set-meter` holds only beats and a beat value, so a gro
   numbers (each a whole number from 1), so a beat can be any note value `set-meter` allows: 1/4
   for 3/4, 1/8 for 6/8 counted in six, or 3/8 (a dotted quarter note) for 6/8 counted in two. The
   beat value of the `set-meter` block is shown and written back exactly, so 2 beats of 3/8 stay 2
-  beats of 3/8. A new meter gets strong beats on the first of each three in a compound meter counted in
-  its 1/8 or 1/16 beats (1 and 4 in 6/8, 1, 4 and 7 in 9/8 or 9/16, 1, 4, 7 and 10 in 12/8), 1 and
+  beats of 3/8. A new meter gets strong beats on the first of each three in a compound meter: 6, 9, 12
+  or 15 beats of any value (1 and 4 in 6/8 or 6/4, 1, 4 and 7 in 9/8, 1, 4, 7 and 10 in 12/8), 1 and
   3 in any meter of 4 beats (4/4, or 12/8 counted in four 3/8 beats), else beat 1 (3/8, 5/8, 7/8,
-  2/2, 3/2 and a meter of 1 beat).
+  2/2, 3/2 and a meter of 1 beat). Music's `on-weak-beat` counts strong beats the same way.
 - Chips pick the common beat values (1/2, 1/4, 1/8, 3/8) in one press. The time signature the
   meter makes is drawn big, one number over the other: 2 beats of 3/8 read as 6 over 8.
 - Each beat is a tile that says strong or weak: pressed means strong. The beat sounding now has an outline.

@@ -38,6 +38,13 @@ function readMeter(kept: PlainValue | undefined): ToolMeter | undefined {
   return { ...meter, strongBeats: strongBeats.filter(isBeat) };
 }
 
+// Meters like 6/4 once began strong only on beat 1, and work kept then must still be found.
+function hasSameSetup(setupThen: ToolMeter, setup: ToolMeter): boolean {
+  if (isSameMeter(setupThen, setup)) return true;
+  const isStrongOnOne = setupThen.strongBeats.join() === '1';
+  return isStrongOnOne && isSameMeter(makeMeter(setupThen.beats, setupThen.beatValue), setup);
+}
+
 function isSameMeter(first: ToolMeter, second: ToolMeter): boolean {
   return JSON.stringify(partsToSave(first)) === JSON.stringify(partsToSave(second));
 }
@@ -46,6 +53,6 @@ function isSameMeter(first: ToolMeter, second: ToolMeter): boolean {
 export function restoreMeter(kept: PlainValue | undefined, setup: ToolMeter): ToolMeter {
   if (!isPlainObject(kept)) return setup;
   const setupThen = readMeter(kept.setup);
-  if (setupThen === undefined || !isSameMeter(setupThen, setup)) return setup;
+  if (setupThen === undefined || !hasSameSetup(setupThen, setup)) return setup;
   return readMeter(kept.meter) ?? setup;
 }
