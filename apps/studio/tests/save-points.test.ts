@@ -7,6 +7,7 @@ import { restoreSavePoint } from '../../../plugins/save-points/restore-save-poin
 import type { Base } from '../src/start-base';
 import { openProject, readTestFile, startTestBase } from './test-base';
 
+const keepNothing = () => Promise.resolve();
 const MADE = new Date('2026-12-14T10:00:00Z');
 
 // Save files as the App makes and reads them, without the browser's storage: no added files.
@@ -48,7 +49,7 @@ test('restoring a save point brings back the project as it was', async () => {
   const { saveFile } = await makeSavePoint(api, 'five rolls', MADE);
   changeProject(api);
 
-  const problem = await restoreSavePoint(api, saveFile);
+  const problem = await restoreSavePoint(api, saveFile, keepNothing);
 
   expect(problem).toBeUndefined();
   expect(api.program.read().blocks).toEqual(saved.blocks);
@@ -61,7 +62,7 @@ test('one undo after a restore brings back the work from before it', async () =>
   changeProject(api);
   const changed = structuredClone(api.program.read());
 
-  await restoreSavePoint(api, saveFile);
+  await restoreSavePoint(api, saveFile, keepNothing);
   base.program.undo();
 
   expect(api.program.read().blocks).toEqual(changed.blocks);
@@ -73,7 +74,7 @@ test('in a live room, undo after a restore still works once someone else changed
   const { saveFile } = await makeSavePoint(api, 'five rolls', MADE);
   changeProject(api);
   const shared = base.program.share({ seq: 0, onWaiting: () => undefined });
-  await restoreSavePoint(api, saveFile);
+  await restoreSavePoint(api, saveFile, keepNothing);
   // The server gives back the restore, then the other person's change to the second repeat.
   const [restored] = shared.waiting();
   const change = { kind: 'setSlot', id: 'b1', slot: 'times', before: 5, after: 3 };
@@ -126,7 +127,7 @@ test('a save point made before an upgrade step is restored upgraded', async () =
   });
   const saveFile = writeSaveFile({ projectText, assetFiles: new Map() });
 
-  await restoreSavePoint(api, saveFile);
+  await restoreSavePoint(api, saveFile, keepNothing);
 
   expect(api.program.read().pluginData.tide).toEqual({ height: 3 });
 });

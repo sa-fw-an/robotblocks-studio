@@ -24,11 +24,13 @@
   "made": "Save point made.",
   "renamed": "Save point renamed.",
   "deleted": "Save point deleted.",
-  "restored": "Save point restored. Undo brings back what you had before.",
+  "restored": "Save point restored. What you had before is kept as a save point too.",
   "restoreStep": "Restore save point",
   "restoreFailed": "This save point can't be restored. Your project is as it was.",
   "storageFailed": "Couldn't change the save points in this browser. Its storage may be full.",
   "toolLine": "Keep copies of your project to go back to",
   "beforeOpening": "Before opening {title}",
-  "beforeOpeningUntitled": "Before opening another project"
+  "beforeOpeningUntitled": "Before opening another project",
+  "beforeRestoring": "Before restoring {name}",
+  "beforeGoingBack": "Before going back"
 }
