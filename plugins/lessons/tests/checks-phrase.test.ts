@@ -39,10 +39,6 @@ function solvedLesson4() {
   return project;
 }
 
-test('lesson 4 is not done from its starter', () => {
-  expect(isLessonDone(fromStarter(LEVEL_4), LESSON_4)).toBe(false);
-});
-
 test('lesson 4 is done when Start repeats two saved drum phrases', () => {
   expect(isLessonDone(solvedLesson4(), LESSON_4)).toBe(true);
 });

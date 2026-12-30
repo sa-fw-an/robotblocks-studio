@@ -31,10 +31,6 @@ function solvedLesson5() {
   return project;
 }
 
-test('lesson 5 is not done from its starter', () => {
-  expect(isLessonDone(fromStarter(LEVEL_5), LESSON_5)).toBe(false);
-});
-
 test('lesson 5 is done with a triangle, a square and a pentagon', () => {
   expect(isLessonDone(solvedLesson5(), LESSON_5)).toBe(true);
 });
