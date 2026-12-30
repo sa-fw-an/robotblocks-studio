@@ -1,10 +1,8 @@
 import type { PlainObject, SentMessage } from '@rbs/plugin-api';
 
-type NotePlayed = PlainObject & { start?: number };
-
 /** The message music sends for a note: sol 4 for a quarter note at the start of the run, but for the `changes`. */
-export function notePlayed(changes: NotePlayed = {}): SentMessage {
-  const start = changes.start ?? 0;
+export function notePlayed(changes: PlainObject = {}): SentMessage {
+  const { start = 0 } = changes;
   const data = {
     thread: 1,
     pitches: ['sol 4'],
@@ -18,5 +16,5 @@ export function notePlayed(changes: NotePlayed = {}): SentMessage {
     pitchBlocks: ['p1'],
     drumBlocks: [],
   };
-  return { name: 'music.notePlayed', data: { ...data, ...changes }, runTime: start };
+  return { name: 'music.notePlayed', data: { ...data, ...changes }, runTime: Number(start) };
 }
