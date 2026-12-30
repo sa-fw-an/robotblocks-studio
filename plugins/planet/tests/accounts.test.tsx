@@ -314,3 +314,15 @@ test('while a project is being tracked, the menu says so and can not track it ag
   });
   expect(track.disabled).toBe(true);
 });
+
+test('a username Planet can not take is said by its box, not by the password', async () => {
+  fakeServer({ ...LIST, '/account/signUp': { status: 400, json: { error: 'bad-username' } } });
+  await showPlanet();
+  fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+  press(within(signInDialog()).getByRole('group'), 'Create account');
+  type(signInDialog(), 'Username', 'a b');
+  type(signInDialog(), 'Password', PASSWORD);
+  submit(signInDialog());
+
+  expect(await within(signInDialog()).findByText(/^Username: use 3 to 20 characters/)).toBeTruthy();
+});

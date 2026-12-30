@@ -369,6 +369,8 @@
     "notConnected": "Planet needs a server.",
     "signIn": "Sign in to do that.",
     "usernameTaken": "That username is taken. Try another one.",
+    "badUsername": "Username: use 3 to 20 characters, only letters a to z, numbers, - or _.",
+    "shortPassword": "Password: use at least 8 characters.",
     "easyPassword": "That password is too easy to guess. Try a few words together.",
     "wrongPassword": "The username or the password is not right.",
     "notYourPassword": "That is not your password.",

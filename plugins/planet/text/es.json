@@ -369,6 +369,8 @@
     "notConnected": "Planeta necesita un servidor.",
     "signIn": "Inicia sesión para hacer eso.",
     "usernameTaken": "Ese nombre de usuario ya existe. Prueba otro.",
+    "badUsername": "Nombre de usuario: usa de 3 a 20 caracteres, solo letras de la a a la z, números, - o _.",
+    "shortPassword": "Contraseña: usa al menos 8 caracteres.",
     "easyPassword": "Esa contraseña es muy fácil de adivinar. Prueba con unas cuantas palabras juntas.",
     "wrongPassword": "El nombre de usuario o la contraseña no son correctos.",
     "notYourPassword": "Esa no es tu contraseña.",
