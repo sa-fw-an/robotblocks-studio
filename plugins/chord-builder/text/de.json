@@ -15,6 +15,7 @@
   "stop": "Anhalten",
   "clear": "Leeren",
   "makeBlocks": "Blöcke machen",
+  "updateBlocks": "Blöcke aktualisieren",
   "beatsPerBar": "Schläge pro Takt",
   "key": "Tonart",
   "keys": {

@@ -10,11 +10,7 @@ import { playSound, useArpeggioPlayer } from './use-arpeggio-player';
 export function useArpeggio({ api, toolWindow }: ToolProps) {
   const [setup] = useState(() => readArpeggioSetup(api, toolWindow.openedFrom));
   // The window keeps the marks for its tool block, so opening it again from that block brings them back.
-  const [marks, setMarks] = useState<Marks>(
-    () =>
-      restoreMarks(toolWindow.savedWork, setup.columnCount) ??
-      Array.from({ length: setup.columnCount }, () => undefined),
-  );
+  const [marks, setMarks] = useState(() => restoreMarks(toolWindow.savedWork, setup.columnCount));
   const player = useArpeggioPlayer(api);
   const [isMade, setIsMade] = useState(false);
   // Only a change is kept: opening the tool is none.

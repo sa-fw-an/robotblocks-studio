@@ -11,6 +11,7 @@
   "nothingRunning": "실행 중인 것이 없어요. 재생을 누르면 여기에 각 거북이의 값이 보여요.",
   "caption": "프로그램이 실행되는 동안 각 거북이의 값",
   "thread": "거북이",
+  "turtleNumber": "거북이 {number}",
   "time": "시간 (초)",
   "yes": "예",
   "no": "아니요",

@@ -1,4 +1,5 @@
 import {
+  addFractions,
   compareFractions,
   fractionToText,
   newStacksStep,
@@ -51,28 +52,55 @@ export function runsOf(cells: readonly RulerCell[]): Run[] {
   return runs;
 }
 
-/** Every place any ruler splits, merged into one list of lengths. Rests are not kept. */
-export function mergedValues(rulers: readonly Ruler[]): Fraction[] {
-  const places = new Map<string, Fraction>();
+/** A place where pieces of the rulers start or end: whether a sound starts here, and how many more rulers sound from here on. */
+type Place = { at: Fraction; hasStart: boolean; change: number };
+
+function listPlaces(rulers: readonly Ruler[]): Place[] {
+  const places = new Map<string, Place>();
   for (const ruler of rulers) {
-    for (const start of cellStarts(ruler)) places.set(fractionToText(start), start);
+    let wasSounding = false;
+    for (const [index, at] of cellStarts(ruler).entries()) {
+      const key = fractionToText(at);
+      const place = places.get(key) ?? { at, hasStart: false, change: 0 };
+      const isSounding = ruler.cells[index]?.isRest === false;
+      place.hasStart ||= isSounding;
+      place.change += Number(isSounding) - Number(wasSounding);
+      places.set(key, place);
+      wasSounding = isSounding;
+    }
   }
-  const sorted = [...places.values()].toSorted(compareFractions);
-  return sorted.slice(1).map((place, index) => subtractFractions(place, sorted[index] ?? place));
+  return [...places.values()].toSorted((first, second) => compareFractions(first.at, second.at));
 }
 
-/** The one edit step "Save rhythms" applies: an action of rhythm blocks, merged from every ruler. */
+/** The rulers merged into one: a piece starts where any ruler's sound starts, and is a rest where every ruler is silent. */
+export function mergeRulers(rulers: readonly Ruler[]): RulerCell[] {
+  const places = listPlaces(rulers);
+  const merged: RulerCell[] = [];
+  let sounding = 0;
+  for (const [index, end] of places.slice(1).entries()) {
+    const { at, hasStart, change } = places[index] ?? end;
+    sounding += change;
+    const value = subtractFractions(end.at, at);
+    const last = merged.at(-1);
+    // Only a ruler fell silent here, so the sound that started before goes on.
+    if (last !== undefined && sounding > 0 && !hasStart) {
+      last.value = addFractions(last.value, value);
+    } else merged.push({ value, isRest: sounding === 0 });
+  }
+  return merged;
+}
+
+/** The one edit step "Save rhythms" applies: an action of rhythm blocks and rests, merged from every ruler. */
 export function makeRhythmsStep(
   project: Project,
   rulers: readonly Ruler[],
   words: SaveWords,
   toolBlock: BlockId | undefined,
 ): EditStep {
-  const runs = runsOf(mergedValues(rulers).map((value) => ({ value, isRest: false })));
-  const rhythms = runs.map((run) => ({
-    name: 'music.rhythm',
-    slots: { count: run.count, value: fractionToText(run.value) },
-  }));
+  const rhythms = runsOf(mergeRulers(rulers)).map((run) => {
+    if (run.isRest) return noteRun({ name: 'music.rest' }, run);
+    return { name: 'music.rhythm', slots: { count: run.count, value: fractionToText(run.value) } };
+  });
   const action = actionBlock(words.rhythm, rhythms);
   return actionsStep(project, [action], 'rhythm-maker.steps.saveRhythms', toolBlock);
 }
@@ -87,8 +115,7 @@ function soundBlock(ruler: Ruler): NewBlock {
 }
 
 // A note holding the sound, or a rest; several in a row go in a repeat.
-function runBlock(ruler: Ruler, run: Run): NewBlock {
-  const sound = run.isRest ? { name: 'music.rest' } : soundBlock(ruler);
+function noteRun(sound: NewBlock, run: Run): NewBlock {
   const value = fractionToText(run.value);
   const note = { name: 'music.note', slots: { value }, inside: { do: [sound] } };
   if (run.count === 1) return note;
@@ -97,7 +124,9 @@ function runBlock(ruler: Ruler, run: Run): NewBlock {
 
 // An instrument ruler's notes go inside a set-instrument, so they play on that instrument.
 function rulerBlocks(ruler: Ruler): NewBlock[] {
-  const notes = runsOf(ruler.cells).map((run) => runBlock(ruler, run));
+  const notes = runsOf(ruler.cells).map((run) =>
+    noteRun(run.isRest ? { name: 'music.rest' } : soundBlock(ruler), run),
+  );
   if (isDrumRuler(ruler)) return notes;
   const slots = { instrument: ruler.sound };
   return [{ name: 'music.set-instrument', slots, inside: { do: notes } }];

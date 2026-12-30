@@ -27,15 +27,15 @@ at the project's tempo, from music's `music.tempo` service.
 - **Make blocks** writes one `music.set-tempo` per metronome, with the beat value its block had
   (1/4 for one no block gave), in one edit step: one undo takes it back. When the program already has the
   blocks the tool made, or just one tempo block, the button is **Update blocks** and types the tempo
-  in them instead (`tempo-blocks.ts`).
+  in them instead (`tempo-blocks.ts`). A tempo typed in one of those blocks since shows in the tool.
 - **Live link to the program** keeps the tool and those blocks at the same tempo: each change is
   typed in the blocks at once, and a tempo typed in a block shows in the tool. The music plugin hears
   a changed tempo block from the next note on, so a playing program follows along. A drag of the slider
   is one undo step.
 - Keys, for the metronome that has focus, else the first: **T** taps, **Up** and **Down** change the
   tempo by 1, and with **Shift** by a tenth. They do nothing while a tempo is typed.
-- The tempos are kept in the project for the tool block, and come back while the tempo blocks inside
-  it are the same (`saved-metronomes.ts`).
+- The tempos are kept in the project for the tool block, and come back for each tempo block inside
+  it that is still the same (`saved-metronomes.ts`).
 
 ## Needs
 

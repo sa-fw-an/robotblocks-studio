@@ -6,6 +6,7 @@ export type InstalledPlugin = {
   upgrades: readonly UpgradeStep[];
   repairPlaceholders?: PluginContents['repairPlaceholders'];
   adjustIncoming?: PluginContents['adjustIncoming'];
+  addToStep?: PluginContents['addToStep'];
 };
 
 // The Program takes what it needs from the Kernel as plain inputs, so tests need no Kernel.

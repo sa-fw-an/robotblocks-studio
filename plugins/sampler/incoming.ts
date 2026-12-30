@@ -1,5 +1,12 @@
-import { firstFreeName, followRenames, pluggedBlockId } from '@rbs/plugin-api';
-import type { Incoming, IncomingChanges, IncomingSlot, Project } from '@rbs/plugin-api';
+import { changesForNewNames, firstFreeName, followRenames, pluggedBlockId } from '@rbs/plugin-api';
+import type {
+  Change,
+  ComingStep,
+  Incoming,
+  IncomingChanges,
+  IncomingSlot,
+  Project,
+} from '@rbs/plugin-api';
 import { NOTE_NAMES, OCTAVES } from './center-pitch';
 import { customSampleInstrument, readSample } from './read-samples';
 
@@ -55,4 +62,14 @@ export function adjustIncoming(incoming: Incoming): IncomingChanges {
   for (const [instrument, name] of newNames)
     renames.set(instrument, instrumentNamed(project, name));
   return { slots: [...nameSlots, ...followRenames(incoming, INSTRUMENT_SLOT_TYPE, renames)] };
+}
+
+/** A sample typed another name takes the blocks that play it along, and never the name of another sample. */
+export function followNewNames(coming: ComingStep): Change[] {
+  return changesForNewNames(coming, {
+    block: SAMPLE_BLOCK,
+    slot: 'name',
+    slotType: INSTRUMENT_SLOT_TYPE,
+    nameOf: (block) => readSample(coming.project, block).instrument,
+  });
 }

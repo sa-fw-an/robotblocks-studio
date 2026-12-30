@@ -60,10 +60,18 @@ export function changeKey(progression: Progression, key: Key): Progression {
   };
 }
 
-/** The progression as plain data kept for its tool block, an empty beat as '' and the cut off beats after the rest. */
-export function progressionToSave({ key, beatsPerBar, beats, cutOff }: Progression): PlainValue {
+/** The progression as plain data kept for its tool block, an empty beat as '' and the cut off beats after the rest, with the ids of the blocks made from it. */
+export function progressionToSave(
+  { key, beatsPerBar, beats, cutOff }: Progression,
+  made: PlainValue,
+): PlainValue {
   const kept = [...beats, ...cutOff].map((chord) => chord ?? '');
-  return { tonic: key.tonic, mode: key.mode, beatsPerBar, beats: kept };
+  return { tonic: key.tonic, mode: key.mode, beatsPerBar, beats: kept, made };
+}
+
+/** The ids of the blocks the tool made, as kept: the `tools` service checks them. */
+export function madeBlocksOf(kept: PlainValue | undefined): PlainValue {
+  return (isPlainObject(kept) ? kept.made : undefined) ?? [];
 }
 
 // A progression kept with no beats a bar has 4.

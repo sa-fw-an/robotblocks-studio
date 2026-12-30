@@ -62,14 +62,16 @@ export function withToolMemory(
   return { ...all, [tool]: value };
 }
 
-/** The place moved and sized so the window fits: never smaller than the tool allows, and inside the area. */
+/** The place moved and sized so the window fits: inside the area, and never smaller than the tool allows while the area has the room. */
 export function keepInside(place: ToolPlace, area: Size, smallest: Size): ToolPlace {
-  const width = clamp(place.width, smallest.width, area.width);
+  const smallestWidth = Math.min(smallest.width, area.width);
+  const smallestHeight = Math.min(smallest.height, area.height);
+  const width = clamp(place.width, smallestWidth, area.width);
   const x = clamp(place.x, 0, area.width - width);
   if (place.height === undefined) {
-    return { x, y: clamp(place.y, 0, area.height - smallest.height), width };
+    return { x, y: clamp(place.y, 0, area.height - smallestHeight), width };
   }
-  const height = clamp(place.height, smallest.height, area.height);
+  const height = clamp(place.height, smallestHeight, area.height);
   return { x, y: clamp(place.y, 0, area.height - height), width, height };
 }
 

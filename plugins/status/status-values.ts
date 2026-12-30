@@ -1,7 +1,9 @@
 import { isList } from '@rbs/plugin-api';
-import type { PlainValue, ThreadStatus } from '@rbs/plugin-api';
+import type { PlainValue, PluginApi, ThreadStatus } from '@rbs/plugin-api';
+import type { MusicSettingsService } from '../music/services';
+import type { SoundNamesService } from '../sound/services';
 
-// Shown for a field with no value yet, like a tempo that follows the master tempo.
+// Shown for a field with no value yet, like the last pitch before the first note.
 const NO_VALUE = '–';
 const MOST_DECIMALS = 2;
 
@@ -27,6 +29,33 @@ export function valueText(value: PlainValue, yesNo: { yes: string; no: string })
   }
   const parts = Object.values(value).map((part) => valueText(part, yesNo));
   return parts.length === 0 ? NO_VALUE : parts.join(' ');
+}
+
+const INSTRUMENT_FIELD = 'music.instrument';
+
+/** Music's fields as the project's settings start them, for a thread that has not set its own. None without music. */
+export function startingFields(api: PluginApi): Record<string, PlainValue> {
+  const starting = api.services.find<MusicSettingsService>('music.settings')?.startingMusic();
+  if (starting === undefined) return {};
+  return {
+    'music.tempo': starting.tempo,
+    'music.current-meter': starting.meter,
+    'music.key': starting.key,
+    [INSTRUMENT_FIELD]: starting.instrument,
+  };
+}
+
+/** The value a thread plays with now: its own, else the one the project starts with. An instrument goes by its name. */
+export function fieldValue(
+  api: PluginApi,
+  thread: ThreadStatus,
+  field: string,
+  starting: Record<string, PlainValue>,
+): PlainValue | undefined {
+  const own = thread.fields[field];
+  const value = own === null ? (starting[field] ?? null) : own;
+  if (field !== INSTRUMENT_FIELD || typeof value !== 'string') return value;
+  return api.services.find<SoundNamesService>('sound.names')?.nameOf(value) ?? value;
 }
 
 // Only the Harmony row and the Oscilloscope read these, so the table leaves them out of its columns.

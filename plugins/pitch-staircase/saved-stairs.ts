@@ -13,18 +13,17 @@ function isCount(value: PlainValue | undefined): value is number {
 }
 
 // Kept data comes from a project file, so each stair is checked before it is used:
-// it must grow from a stair the tool block still gives.
+// it must grow from a stair the tool block still gives, and not be one of the block's own.
 function readStair(kept: PlainValue, setup: readonly Stair[]): Stair | undefined {
   if (!isPlainObject(kept) || typeof kept.fromHz !== 'number') return undefined;
   const { fromHz, top, bottom } = kept;
   if (!isCount(top) || !isCount(bottom) || !hasStairAt(setup, fromHz)) return undefined;
   const stair = { hz: fromHz * (top / bottom), fromHz, top, bottom };
-  return isInRange(stair) ? stair : undefined;
+  return isInRange(stair) && !hasStairAt(setup, stair.hz) ? stair : undefined;
 }
 
-/** The kept stairs, in the order they were added, when each still grows from a stair of the tool block; else none. */
+/** The kept stairs that still grow from a stair of the tool block, in the order they were added. */
 export function restoreAdded(kept: PlainValue | undefined, setup: readonly Stair[]): Stair[] {
   if (!isList(kept)) return [];
-  const added = kept.map((stair) => readStair(stair, setup));
-  return added.every((stair) => stair !== undefined) ? added : [];
+  return kept.map((stair) => readStair(stair, setup)).filter((stair) => stair !== undefined);
 }

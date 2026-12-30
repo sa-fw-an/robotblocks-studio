@@ -69,11 +69,13 @@ test('a set-meter block gives the starting meter; none gives 4/4', () => {
   expect(readSetMeter(undefined)).toEqual({ beats: 4, beatValue: QUARTER, strongBeats: [1, 3] });
 });
 
-test('the blocks are set-meter, then an on-strong-beat for each strong beat', () => {
-  expect(meterBlocks(makeMeter(6, EIGHTH), [])).toEqual([
+test('the blocks are set-meter, then an on-strong-beat for each strong beat when there is an action for them', () => {
+  const onOne = { name: 'music.on-strong-beat', slots: { beat: 1, action: 'clap' } };
+
+  expect(meterBlocks(makeMeter(6, EIGHTH), [{ id: 'one', block: onOne }])).toEqual([
     { name: 'music.set-meter', slots: { beats: 6, value: '1/8' } },
-    { name: 'music.on-strong-beat', slots: { beat: 1, action: 'action' } },
-    { name: 'music.on-strong-beat', slots: { beat: 4, action: 'action' } },
+    { name: 'music.on-strong-beat', slots: { beat: 1, action: 'clap' } },
+    { name: 'music.on-strong-beat', slots: { beat: 4, action: 'clap' } },
   ]);
 });
 

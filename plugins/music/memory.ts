@@ -383,11 +383,12 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
   // The Status tool reads this one only in its Harmony row.
   showInStatus: ['sounding'],
   // The Status tool's columns, where each thread is in the music and how it sounds. One with a block that gives it is named after the block, so a Status tool holding the block shows it.
-  statusFields: (thread) => ({
-    tempo: thread.tempo,
+  // A tempo or instrument the thread did not set itself is the master tempo and the default instrument.
+  statusFields: (thread, shared) => ({
+    tempo: thread.tempo ?? shared.masterTempo.at(-1)?.bpm ?? null,
     'current-meter': thread.meter,
     key: thread.key,
-    instrument: thread.instrument,
+    instrument: thread.instrument ?? thread.defaultInstrument,
     volume: thread.volume,
     'whole-notes-played': thread.wholeNotesPlayed,
     'beat-count': thread.beat,

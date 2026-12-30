@@ -35,8 +35,8 @@ at 392 Hz.
   (`slide-path.ts`). The recorded slides show as a line of pitch over time, to play or delete.
   **Make blocks** writes each slide as `music.note`s in a `music.glide` of 1/16, so it sounds as it
   was drawn. While those blocks are there, **Update blocks** writes over them.
-- The sliders and the recording are kept in the project for the tool block. The sliders come back while
-  the hertz blocks inside it are the same (`saved-sliders.ts`).
+- The sliders and the recording are kept in the project for the tool block. Each slider comes back while
+  its hertz block is the same (`saved-sliders.ts`).
 
 ## Needs
 

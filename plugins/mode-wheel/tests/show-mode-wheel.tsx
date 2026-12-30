@@ -16,6 +16,8 @@ import english from '../text/en.json' with { type: 'json' };
 export type ModeWheelRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  // The blocks it asked the editor to show.
+  shown: string[];
   played: Omit<NoteBooking, 'at'>[];
   saved: PlainValue[];
   kept: PlainValue[];
@@ -34,7 +36,7 @@ function fakeTools(setup: FoundBlock[], record: ModeWheelRecord): ToolsService {
     listSetup: () => setup,
     addStackStep: (_project, blocks, label) => {
       record.written.push([...blocks]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      return { label, source: 'tool', changes: [], focus: ['new1'] };
     },
     writeAgainStep: notInThisFake,
     stillMade: notInThisFake,
@@ -97,6 +99,7 @@ function playInTime(
 function startModeWheel(setup: FoundBlock[], record: ModeWheelRecord) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => PROJECT,
@@ -129,6 +132,7 @@ export async function showModeWheel(
 ) {
   const record: ModeWheelRecord = {
     applied: [],
+    shown: [],
     written: [],
     played: [],
     saved: [],

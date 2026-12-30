@@ -20,6 +20,8 @@ import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  // The blocks it asked the editor to show.
+  shown: string[];
   played: Omit<NoteBooking, 'at'>[];
   kept: PlainValue[];
 };
@@ -40,7 +42,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
     listSetup: () => setup,
     addStackStep: (_project, blocks, label) => {
       record.written.push([...blocks]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      return { label, source: 'tool', changes: [], focus: ['new1'] };
     },
     writeAgainStep: notInThisFake,
     stillMade: notInThisFake,
@@ -55,7 +57,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([
         { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
       ]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      return { label, source: 'tool', changes: [], focus: ['new1'] };
     },
   };
 }
@@ -105,6 +107,7 @@ function fakeSound(record: ToolRecord): Pick<SoundService, 'playNow' | 'playPrev
 function startTool(setup: FoundBlock[], record: ToolRecord, columns: number) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => ({
@@ -133,7 +136,7 @@ function startTool(setup: FoundBlock[], record: ToolRecord, columns: number) {
 
 /** Shows the Arpeggio tool with only its needs as stand-ins, opened from a tool block with `columns` steps holding `setup`, with what its window kept before. */
 export async function showArpeggio(setup: FoundBlock[] = [], columns = 4, saved?: PlainValue) {
-  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
+  const record: ToolRecord = { applied: [], shown: [], written: [], played: [], kept: [] };
   const kernel = await startTool(setup, record, columns);
   const toolWindow = fakeWindow(record, saved);
   render(<ArpeggioView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);

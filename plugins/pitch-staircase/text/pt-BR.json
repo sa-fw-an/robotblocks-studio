@@ -31,5 +31,5 @@
   "more": "Mais ações",
   "stop": "Parar",
   "status": "Degraus: {count}. Clique em um degrau para adicionar outro {ratio} mais alto.",
-  "made": "A ação da escada de alturas foi feita. Desfazer tira de volta."
+  "made": "A ação da escada de alturas foi feita. Desfazer na barra de cima tira de volta."
 }

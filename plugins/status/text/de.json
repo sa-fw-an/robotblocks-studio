@@ -11,6 +11,7 @@
   "nothingRunning": "Es läuft nichts. Drück Spielen, um hier die Werte jeder Schildkröte zu sehen.",
   "caption": "Die Werte jeder Schildkröte, während das Programm läuft",
   "thread": "Schildkröte",
+  "turtleNumber": "Schildkröte {number}",
   "time": "Zeit (s)",
   "yes": "ja",
   "no": "nein",
