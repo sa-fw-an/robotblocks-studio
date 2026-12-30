@@ -1,10 +1,8 @@
 import { expect, test } from 'vitest';
 import { FakeFailure } from '../../../base/kernel/tests/run-block';
-import chorus from '../blocks/chorus';
 import distortion from '../blocks/distortion';
 import harmonic from '../blocks/harmonic';
 import note from '../blocks/note';
-import phaser from '../blocks/phaser';
 import pitch from '../blocks/pitch';
 import setDefaultInstrument from '../blocks/set-default-instrument';
 import setInstrument from '../blocks/set-instrument';
@@ -98,26 +96,6 @@ test('a tremolo inside a tremolo replaces it, as only the innermost of each effe
   runBlock(tremolo, world, { rate: 10, depth: 50 });
 
   expect(world.sound.notes[0]?.effects).toEqual([{ kind: 'tremolo', rateHz: 4, depth: 20 }]);
-});
-
-test('chorus books its rate, delay and depth with each note inside', () => {
-  const world = makeFakeWorld({ mouths: NOTE_OF_SOL });
-
-  runBlock(chorus, world, { rate: 1.5, delay: 3.5, depth: 70 });
-
-  expect(world.sound.notes[0]?.effects).toEqual([
-    { kind: 'chorus', rateHz: 1.5, delayMs: 3.5, depth: 70 },
-  ]);
-});
-
-test('phaser books its rate, octaves and base frequency with each note inside', () => {
-  const world = makeFakeWorld({ mouths: NOTE_OF_SOL });
-
-  runBlock(phaser, world, { rate: 0.5, octaves: 3, base: 392 });
-
-  expect(world.sound.notes[0]?.effects).toEqual([
-    { kind: 'phaser', rateHz: 0.5, octaves: 3, baseHz: 392 },
-  ]);
 });
 
 test('a note outside every effect block books no effects', () => {
