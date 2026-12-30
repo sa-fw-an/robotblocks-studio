@@ -200,7 +200,7 @@
   }
 }
 
-/* On a phone the icon alone opens the account, so Back stays on the same row. */
+/* On a phone the icon alone opens the account, so the close button stays on the same row. */
 @media (max-width: 480px) {
   .planet-account-button[aria-label] span {
     display: none;

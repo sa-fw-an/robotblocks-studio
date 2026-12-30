@@ -84,6 +84,7 @@
   color: var(--ui-muted);
   font: inherit;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -296,19 +297,31 @@
   margin: 1.5rem auto 0;
 }
 
-/* On a phone the header wraps: the search takes its own row under the tabs. */
-@media (max-width: 720px) {
+/* On a tablet or a phone the header wraps: the search takes its own row under the tabs. */
+@media (max-width: 1023px) {
   .planet-page-header {
     flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .planet-page-header .planet-search {
+    order: 1;
+    width: 100%;
+  }
+
+  /* The close button stays in its corner, also when the buttons take two rows. */
+  .planet-page-header > :last-child {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .planet-page-header {
     padding: 0.5rem 0.75rem;
   }
 
   .planet-search {
     width: 100%;
-  }
-
-  .planet-page-header .planet-search {
-    order: 1;
   }
 
   .planet-page-body {
