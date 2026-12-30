@@ -124,7 +124,6 @@
     "waitingNote": "Moments enregistrés ici en attente de synchronisation : {count}. Encore {room} peuvent attendre.",
     "share": "Partager sur Planète…",
     "hide": "Retirer de Planète…",
-    "branch": "Créer une branche…",
     "duplicate": "Dupliquer",
     "offer": "Proposer mes changements…",
     "download": "Télécharger",
@@ -290,14 +289,6 @@
     "confirm": "Signaler",
     "cancel": "Annuler"
   },
-  "branchDialog": {
-    "title": "Créer une branche",
-    "body": "Une branche est une deuxième suite de moments pour « {title} », qui part de son moment le plus récent, pour essayer une idée.",
-    "name": "Nom de la branche",
-    "hint": "tambours-plus-rapides",
-    "confirm": "Créer la branche",
-    "cancel": "Annuler"
-  },
   "offerDialog": {
     "title": "Proposer tes changements ?",
     "body": "Le projet ouvert est envoyé à « {title} », le projet que tu as remixé, comme des changements que son auteur peut reprendre.",
@@ -342,7 +333,6 @@
     "wentBack": "Retour à ce moment. Annuler fait revenir tes changements.",
     "cleared": "Tes changements sont annulés. Annuler les fait revenir.",
     "removed": "Supprimé.",
-    "branched": "Branche créée.",
     "offered": "Tes changements sont proposés. Son auteur peut les reprendre.",
     "offerClosed": "Proposition refusée.",
     "signedIn": "La connexion est faite.",

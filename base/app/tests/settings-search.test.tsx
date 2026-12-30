@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
+import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
+import type { PluginInfo } from '@rbs/plugin-api';
 import { showWindow } from './window-setup';
 
 afterEach(cleanup);
@@ -65,4 +67,35 @@ test('Escape in a search box with words empties it and keeps Settings open', asy
 
   expect(screen.getByRole('dialog', { name: 'Settings' })).toBe(dialog);
   expect(within(dialog).getByRole('searchbox')).toHaveProperty('value', '');
+});
+
+const TIDE: PluginInfo = {
+  name: 'tide',
+  version: 1,
+  api: PLUGIN_API_VERSION,
+  title: 'Tide',
+  description: '',
+  needs: [],
+};
+
+const TIDE_OFF = { info: TIDE, isOn: false, isInPreset: false };
+
+test('a plugin found by its name, even one that is off, opens Blocks and tools at its switch', async () => {
+  await showWindow({ switches: [TIDE_OFF] });
+  const dialog = searchFor('tid');
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Tide' }));
+
+  const pluginSwitch = await within(dialog).findByRole('switch', { name: 'Tide' });
+  await waitFor(() => {
+    expect(document.activeElement).toBe(pluginSwitch);
+  });
+});
+
+test('a plugin that is hidden is not found', async () => {
+  await showWindow({ switches: [TIDE_OFF], hiddenPlugins: new Set(['tide']) });
+
+  const dialog = searchFor('tid');
+
+  expect(within(dialog).getByText('No settings match your search.')).toBeTruthy();
 });

@@ -1,4 +1,4 @@
-import { makeFraction } from '@rbs/plugin-api';
+import { makeFraction, subtractFractions } from '@rbs/plugin-api';
 import type { BlockCtx, BlockId, Fraction, MayPause, Signal } from '@rbs/plugin-api';
 import { waitThroughNote } from './beat-hooks';
 import { bookSounds, sendNotePlayed } from './book-note';
@@ -74,13 +74,21 @@ function takeMoves(player: Player, start: number, end: number): NoteMoves {
   return { note: thread.notesBuilt, start, end };
 }
 
+// A beat hook's action runs once its note has moved the place on, so its notes go back to where they sound.
+function atHookedNote(thread: MusicThreadMemory, note: PlannedNote): PlannedNote {
+  if (thread.pastHookedNote === null) return note;
+  const wholeNotesBefore = subtractFractions(note.wholeNotesBefore, thread.pastHookedNote);
+  return { ...note, wholeNotesBefore };
+}
+
 // Inside a tie or tuplet, notes are only collected; it books them when its mouth ends.
-function* playPlanned(player: Player, note: PlannedNote): MayPause<void> {
+function* playPlanned(player: Player, planned: PlannedNote): MayPause<void> {
   const thread = player.ctx.memory(musicMemory);
   if (thread.tied !== null) {
-    thread.tied.push(note);
+    thread.tied.push(planned);
     return;
   }
+  const note = atHookedNote(thread, planned);
   // Read at each note, so a stack muted or soloed while it plays changes at once.
   const isSilent = isThreadSilent(player.ctx);
   const [heard = note] = groovedNotes(player, [note]);
@@ -153,7 +161,12 @@ export function* addToNote(player: Player, add: (note: NoteBeingBuilt) => void):
 }
 
 /** Plays the notes a `tie` or `tuplet` collected: books them all, then says each played at its time. */
-export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[]): MayPause<void> {
+export function* playCollectedNotes(
+  player: Player,
+  collected: readonly PlannedNote[],
+): MayPause<void> {
+  const thread = player.ctx.memory(musicMemory);
+  const notes = collected.map((note) => atHookedNote(thread, note));
   const isSilent = isThreadSilent(player.ctx);
   // Moves made after the last note happen as it ends. They are taken before an action a beat starts can add its own.
   const lastMoves = takeMoves(player, player.ctx.now(), player.ctx.now());
@@ -165,7 +178,7 @@ export function* playCollectedNotes(player: Player, notes: readonly PlannedNote[
     yield* player.ctx.waitUntil(note.start);
     sendNotePlayed(player, note, heardNotes[index] ?? note, isThreadSilent(player.ctx));
     for (const moves of note.moves) player.hearers.tellTimes(player.ctx, moves);
-    player.ctx.memory(musicMemory).lastNoteValue = note.noteValue;
+    thread.lastNoteValue = note.noteValue;
     yield* soundThroughNote(player, note);
   }
   const end = player.ctx.now();

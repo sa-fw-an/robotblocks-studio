@@ -1,6 +1,7 @@
 {
   "title": "Web links",
   "description": "Opens other projects by link, takes a number from the page that opened the app, and sends a result back to it.",
+  "privacy": "When a link opened this app with a number to use or a place to send a result, blocks can read the one and send the other. They reach only this app's own site and its server.",
   "palettes": {
     "links": "Links"
   },

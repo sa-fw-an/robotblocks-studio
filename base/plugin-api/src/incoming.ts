@@ -35,9 +35,9 @@ export function firstFreeName(word: string, isTaken: (name: string) => boolean):
   return name;
 }
 
-/** Every incoming slot of this slot type whose text has a new one in `renames`, set to the new text. */
+/** Every slot of this slot type in `incoming` whose text has a new one in `renames`, set to the new text. */
 export function followRenames(
-  incoming: Incoming,
+  incoming: Pick<Incoming, 'incoming' | 'findBlock'>,
   slotType: string,
   renames: ReadonlyMap<string, string>,
 ): IncomingSlot[] {

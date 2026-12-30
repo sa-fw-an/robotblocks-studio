@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp } from './app-page';
+import { openApp, waitForStillPage } from './app-page';
 import { openTour } from './help-page';
+import { openExample } from './open-project-page';
 import { fakeConnection } from './server-page';
 import { turnOnPlugins } from './settings-page';
 
@@ -68,6 +69,29 @@ test('Play shows its word on a wide window and on a phone, where the run buttons
     await expect(play.getByText('Play')).toBeVisible();
   }
 });
+
+// How far along each toolbar button is, in px.
+function buttonPlaces(page: Page): Promise<number[]> {
+  return toolbar(page).evaluate((bar) =>
+    [...bar.querySelectorAll('button')]
+      .filter((button) => button.offsetWidth > 0)
+      .map((button) => Math.round(button.getBoundingClientRect().left)),
+  );
+}
+
+for (const size of [WIDE, { width: 768, height: 1024 }, { width: 640, height: 360 }]) {
+  test(`no toolbar button moves when a run starts, ${size.width} px wide`, async ({ page }) => {
+    await openWithAsk(page, size);
+    await openExample(page, 'Hot Cross Buns');
+    await waitForStillPage(page);
+    const before = await buttonPlaces(page);
+
+    await toolbar(page).getByRole('button', { name: 'Play' }).click();
+
+    await expect(toolbar(page).getByRole('button', { name: 'Stop' })).toBeEnabled();
+    expect(await buttonPlaces(page)).toEqual(before);
+  });
+}
 
 test('on a narrow window plugin pieces move into More, and every button stays inside the toolbar', async ({
   page,

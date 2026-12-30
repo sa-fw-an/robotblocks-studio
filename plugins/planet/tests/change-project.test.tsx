@@ -146,3 +146,41 @@ test('Enter in the tag box adds the tag and keeps the form open', async () => {
   expect(screen.queryByRole('button', { name: 'happy-tune' })).toBeNull();
   expect(box.value).toBe('');
 });
+
+const NO = { status: 500, json: {} };
+
+test('a form the server refuses stays open with its words, says why, and closes once they are taken', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  const answers: Parameters<typeof fakeServer>[0] = { ...ANSWERS, '/details': NO };
+  fakeServer(answers);
+  await showPlanet({ shown: 'mine' });
+  await pressInTimeTravel('Edit details…');
+  const description = await screen.findByLabelText<HTMLTextAreaElement>('Description');
+  fireEvent.change(description, { target: { value: 'New words' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  const dialog = screen.getByRole('dialog', { name: 'Edit details' });
+  expect(within(dialog).getByText('Working…')).toBeTruthy();
+  expect(await within(dialog).findByText(/Something went wrong on the server/)).toBeTruthy();
+  expect(description.value).toBe('New words');
+  answers['/details'] = { success: true };
+  fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+  await waitFor(() => {
+    expect(screen.queryByRole('dialog', { name: 'Edit details' })).toBeNull();
+  });
+});
+
+test('a moment that could not be saved keeps its note in the box', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
+  fakeServer({ ...ANSWERS, '/edit': NO });
+  const { notify } = await showPlanet({ shown: 'menu' });
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Save this moment…' }));
+  const note = screen.getByLabelText<HTMLInputElement>('What did you change?');
+  fireEvent.change(note, { target: { value: 'Faster' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Save moment' }));
+
+  expect(await screen.findByText(/Something went wrong on the server/)).toBeTruthy();
+  expect(note.value).toBe('Faster');
+  expect(notify).not.toHaveBeenCalled();
+});

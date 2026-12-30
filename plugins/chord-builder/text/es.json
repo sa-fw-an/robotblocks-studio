@@ -16,6 +16,7 @@
   "stop": "Parar",
   "clear": "Borrar",
   "makeBlocks": "Crear bloques",
+  "updateBlocks": "Actualizar bloques",
   "beatsPerBar": "Pulsos por compás",
   "key": "Tonalidad",
   "keys": {
@@ -183,5 +184,6 @@
   "status": "{key}: {placed} de {beats} tiempos tienen un acorde",
   "playingStatus": "Tocando el compás {bar}, tiempo {beat}",
   "made": "Bloques de acordes creados. Deshacer los quita.",
+  "updated": "Bloques de acordes actualizados. Deshacer los devuelve a como estaban.",
   "cutOff": "Acordes que ya no caben: {count}. Se guardan y vuelven con más pulsos o compases."
 }

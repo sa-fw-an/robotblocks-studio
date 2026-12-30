@@ -12,7 +12,7 @@ files in `samples/`.
 The Rhythm palette (`music.rhythm`) also shows a `music.note` of 1/4 holding `play-drum`.
 
 - `play-drum`, `play-effect` and `play-noise` ask `music` to add the sound to the note being
-  built. Outside a note it plays as a 1/4 note (a "belongs inside a note" hint shows).
+  built. Outside a note it plays as a 1/4 note (a "belongs inside a note" hint shows, but not inside an action or a tool block).
 - `play-noise` has a dropdown slot `noise`: `white-noise`, `pink-noise` or `brown-noise`. Noise
   lasts the whole length of the note.
 - `set-drum` makes every pitch inside its mouth play the drum instead, then puts back what was

@@ -44,6 +44,8 @@ export type PickerProps = {
   api: PluginApi;
   parts: PickerParts;
   preview(value: PlainValue): void;
+  // Takes the preview back, like when typed text can't be read: a tap away then keeps the slot's value.
+  clearPreview(): void;
   commit(value: PlainValue): void;
   cancel(): void;
 };

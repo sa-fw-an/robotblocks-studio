@@ -201,7 +201,7 @@ function JoinedWindow(props: JoinedWindowProps): ReactNode {
       pluginsPage={(links) => (
         <PluginsSettings parts={parts} findText={findText} presetFiles={presets} links={links} />
       )}
-      pluginSwitches={makePluginSwitches(parts.pluginSet, set)}
+      pluginSwitches={makePluginSwitches(parts, set)}
       saveStatus={<SaveStatusUnderTitle parts={parts} findText={findText} />}
       notices={<Notices parts={parts} findText={findText} isLinkVisit={wasOpenedByLink} />}
       {...editorViews(parts, props.editor)}

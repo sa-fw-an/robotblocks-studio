@@ -1,6 +1,7 @@
 {
   "title": "Tocar con la canción",
   "description": "Tu canción baja hacia un piano y tú tocas una parte, con tus teclas o con un piano MIDI.",
+  "privacy": "Un piano MIDI se usa solo mientras esta herramienta está abierta, cuando ya lo has permitido. La aplicación lee qué teclas pulsas y no lo envía a ningún sitio.",
   "toolLine": "Toca una parte de tu canción en un piano",
   "play-along": {
     "label": "tocar con la canción",

@@ -10,6 +10,9 @@
   "editLabel": "Code to make into blocks",
   "makeBlocks": "Make blocks",
   "cancel": "Cancel",
+  "cancelQuestion": "Stop editing without making blocks? The code you typed will be lost.",
+  "cancelYes": "Stop editing",
+  "cancelNo": "Keep editing",
   "madeBlocks": "The blocks now match the code.",
   "steps": {
     "makeBlocks": "Make blocks from code",

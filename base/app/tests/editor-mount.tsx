@@ -112,6 +112,16 @@ function makeToyEditor(parts: ToyEditorParts, chosenWords: LanguageFiles): Block
   return makeBlockEditor(editorParts, parts.state);
 }
 
+/** Puts the stage window over the workspace, as big and where the area says. The test removes it. */
+export function addStageWindow(area: { x: number; y: number; width: number; height: number }) {
+  const stage = document.createElement('section');
+  stage.id = 'rbs-stage';
+  stage.setAttribute('data-covers-blocks', '');
+  stage.getBoundingClientRect = () => DOMRect.fromRect(area);
+  document.body.append(stage);
+  return stage;
+}
+
 /** User settings kept in memory, as the window keeps them between saves. */
 export function makeMemorySettings(): UserSettings {
   let values: Record<string, PlainValue> = {};

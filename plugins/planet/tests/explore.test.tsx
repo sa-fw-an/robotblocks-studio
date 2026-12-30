@@ -280,3 +280,40 @@ test('opening a project closes Planet, so its blocks show', async () => {
   });
   expect(notify).toHaveBeenCalledWith(expect.objectContaining({ words: 'Opened.' }));
 });
+
+test('a Remix that was not opened says the copy is in My projects', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  fakeServer(REMIXED);
+  await showPlanet({ files: { openProject: () => Promise.resolve(false) } });
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
+
+  const words = await screen.findAllByText('Your remix is in My projects. Nothing was opened.');
+  expect(words.length).toBeGreaterThan(0);
+});
+
+test("the browser's Back closes a project up close, and leaves the list open", async () => {
+  fakeServer(LIST);
+  const { planet } = await showPlanet();
+  const list: unknown = history.state;
+  await openViewer();
+  expect(history.state).not.toEqual(list);
+
+  act(() => {
+    history.replaceState(list, '');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+
+  expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
+  expect(planet.readShown()).toBe('explore');
+});
+
+test('signed out, a project hidden meanwhile says so, and does not ask to sign in', async () => {
+  fakeServer({ ...LIST, '/getProjectData': { status: 404, json: { error: 'not-shared' } } });
+  await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  expect((await screen.findAllByText(/isn't shared on Planet/)).length).toBeGreaterThan(0);
+  expect(screen.queryByRole('dialog', { name: 'Sign in to Planet' })).toBeNull();
+});

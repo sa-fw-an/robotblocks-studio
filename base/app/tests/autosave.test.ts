@@ -3,6 +3,8 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { connectProgram } from '../src/index';
 import type { SaveState } from '../src/index';
 import { startAutosave } from '../src/storage/autosave';
+import { makeLastMomentCopies } from '../src/storage/last-moment-copy';
+import type { LastMomentCopies } from '../src/storage/last-moment-copy';
 import { makeMemoryDatabase } from './memory-database';
 import { addSwim, makeProgram, messagesDelivered, startSea } from './test-base';
 
@@ -12,14 +14,16 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.restoreAllMocks();
+  localStorage.clear();
 });
 
-async function startAutosaving() {
+async function startAutosaving(copies = makeLastMomentCopies('test')) {
   const kernel = await startSea();
   const program = makeProgram(kernel);
   const source = connectProgram(program, kernel.messages);
   const database = makeMemoryDatabase();
-  const autosave = startAutosave({ database, source, program, appVersion: '2.0.0' });
+  const autosave = startAutosave({ database, source, program, appVersion: '2.0.0', copies });
   const states: SaveState[] = [];
   autosave.onSaveState((state) => states.push(state));
   return { database, program, source, autosave, states };
@@ -151,4 +155,58 @@ test('flush during a save that is being written ends only once the change is sto
   await vi.advanceTimersByTimeAsync(200);
 
   expect(await flushed).toContain('"b1"');
+});
+
+test('a save that failed on a full disk is tried again by itself, without a new edit', async () => {
+  const { database, source, states } = await startAutosaving();
+  database.failWith = new DOMException('The disk is full', 'QuotaExceededError');
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await vi.advanceTimersByTimeAsync(1000);
+
+  database.failWith = undefined;
+  await vi.advanceTimersByTimeAsync(5000);
+
+  expect(storedText(database)).toContain('"b1"');
+  expect(states).toEqual(['saving', 'failed', 'saved']);
+});
+
+// Whether a page asks before it goes away, now that this autosave has started.
+async function startLeaving(copies?: LastMomentCopies) {
+  const listen = vi.spyOn(window, 'addEventListener');
+  const started = await startAutosaving(copies);
+  // Asked straight, as the autosaves of the other tests still listen to this page too.
+  const answer = listen.mock.calls.find(([name]) => name === 'beforeunload')?.[1];
+  const isAsking = () => {
+    const leaving = new Event('beforeunload', { cancelable: true });
+    if (typeof answer === 'function') answer(leaving);
+    return leaving.defaultPrevented;
+  };
+  return { ...started, isAsking };
+}
+
+test('leaving asks first when the waiting change is too big to keep a copy of at once', async () => {
+  const noRoom = { ...makeLastMomentCopies('test'), keep: () => false };
+  const { source, isAsking } = await startLeaving(noRoom);
+  expect(isAsking()).toBe(false);
+
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+
+  expect(isAsking()).toBe(true);
+});
+
+test('leaving the page asks first only while a change could not be saved', async () => {
+  const { database, source, autosave, isAsking } = await startLeaving();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  expect(isAsking()).toBe(false);
+
+  database.failWith = new DOMException('The disk is full', 'QuotaExceededError');
+  await autosave.saveInBackground();
+  expect(isAsking()).toBe(true);
+
+  database.failWith = undefined;
+  await autosave.saveInBackground();
+  expect(isAsking()).toBe(false);
 });

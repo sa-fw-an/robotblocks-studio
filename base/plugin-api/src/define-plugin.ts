@@ -5,7 +5,9 @@ import type { ColorDefaults } from './colors';
 import type { ExporterDefinition } from './exporters';
 import type { HelpPageDefinition } from './help-pages';
 import type { Incoming, IncomingChanges } from './incoming';
+import type { Change } from './edit-steps';
 import type { PluginMemory } from './memory';
+import type { ComingStep } from './new-names';
 import type { ProjectMenuItemDefinition } from './project-menu-items';
 import type { PaletteDefinition } from './palettes';
 import type { PieceDefinition } from './pieces';
@@ -56,12 +58,17 @@ export type PluginContents = {
   projectMenuItems?: ProjectMenuItemDefinition[];
   // Pages in Help › Guide, in the order they are read.
   helpPages?: HelpPageDefinition[];
+  // A full text key: what the plugin does with people's data, shown in About › Privacy under the plugin's title.
+  // Each line of the text is a paragraph.
+  privacy?: string;
   blockMenuItems?: BlockMenuItemDefinition[];
   // Alt shortcuts, like Alt+E. A key the base uses, or one another plugin gave first, does nothing.
   shortcuts?: ShortcutDefinition[];
   run?: RunHooks;
   /** Runs before a paste or a merge adds blocks: renames clashing names, combines plugin data. */
   adjustIncoming?: (incoming: Incoming) => IncomingChanges;
+  /** Runs before each new edit step, so keep it quick: the changes that go with it, like blocks that follow a new name. They join the step, so one undo takes it all back. */
+  addToStep?: (coming: ComingStep) => Change[];
   /** Runs once when the plugin is switched on: provide services, listen to messages. */
   start?(api: PluginApi): void | Promise<void>;
   /** Runs once when the plugin is switched off, with the same `api` as `start`: let go of devices. The Kernel removes the rest. */

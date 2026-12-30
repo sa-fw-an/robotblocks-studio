@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { makeFraction } from '@rbs/plugin-api';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { Ruler } from '../rulers';
-import { makeDrumMachineStep, makeRhythmsStep, mergedValues, runsOf } from '../write-blocks';
+import { makeDrumMachineStep, makeRhythmsStep, mergeRulers, runsOf } from '../write-blocks';
 import { makeProject } from './projects';
 
 // New ids get no random letters here, so the tests know them.
@@ -76,12 +76,45 @@ test('pieces in a row with the same length and rest count as one run', () => {
   ]);
 });
 
-test('merging rulers keeps every place any ruler splits', () => {
+test('a rest is saved as a rest where every ruler rests, and nowhere else', () => {
+  const [snare, kick] = RULERS;
+  const rulers = [snare, kick].flatMap((ruler) => ruler ?? []);
+
+  expect(mergeRulers(rulers.slice(0, 1))).toEqual(snare?.cells);
+  // The kick sounds through the snare's rest.
+  expect(mergeRulers(rulers).map((cell) => cell.isRest)).toEqual([false, false, false]);
+  const step = makeRhythmsStep(makeProject(), rulers.slice(0, 1), WORDS, undefined);
+  const added = step.changes.flatMap((change) => (change.kind === 'addBlock' ? change.block : []));
+  expect(added.map((block) => [block.name, block.slots?.value])).toEqual([
+    ['music.rhythm', '1/4'],
+    ['music.rest', undefined],
+    ['music.note', '1/2'],
+    ['logic.action', undefined],
+  ]);
+});
+
+test('a ruler that falls silent does not cut the sound of another', () => {
+  const silentAfterHalf: Ruler = {
+    sound: 'drums.snare',
+    cells: [
+      { value: HALF, isRest: false },
+      { value: HALF, isRest: true },
+    ],
+  };
+  const whole: Ruler = {
+    sound: 'drums.kick',
+    cells: [{ value: makeFraction(1, 1), isRest: false }],
+  };
+
+  expect(mergeRulers([silentAfterHalf, whole])).toEqual(whole.cells);
+});
+
+test('merging rulers starts a piece at every place any ruler does', () => {
   const triplet: Ruler = {
     sound: 'drums.tom',
     cells: Array.from({ length: 3 }, () => ({ value: makeFraction(1, 3), isRest: false })),
   };
-  expect(mergedValues([RULERS[1] ?? triplet, triplet])).toEqual([
+  expect(mergeRulers([RULERS[1] ?? triplet, triplet]).map((cell) => cell.value)).toEqual([
     makeFraction(1, 3),
     makeFraction(1, 6),
     makeFraction(1, 6),

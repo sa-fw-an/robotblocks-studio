@@ -34,10 +34,8 @@
     "loaded": "这一课的积木已经放进你的工作空间了。",
     "turnOn": "打开",
     "needsPlugins": "这一课需要打开这些插件：{plugins}。",
-    "askReplace": "打开这一课，会用它的积木换掉你工作空间里的积木。你可以撤销。要继续吗？",
     "replace": "打开这一课",
     "cancel": "取消",
-    "stepLabel": "打开一节课",
     "more": "更多操作"
   },
   "result": {

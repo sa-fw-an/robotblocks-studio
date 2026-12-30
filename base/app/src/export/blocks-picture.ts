@@ -4,6 +4,7 @@ import type { BlockEditor } from '../editor/block-editor';
 import type { BlockBox, SlotBox, StackLayout } from '../editor/layout-types';
 import { BADGE_FONT_SIZE, BADGE_PADDING, SLOT_NAME_FONT_SIZE } from '../editor/geometry';
 import { shortText } from '../editor/slot-text';
+import { isRightToLeft } from '../reading-direction';
 import {
   BLOCK_TEXT_VARIABLE,
   blockColorVariables,
@@ -138,19 +139,37 @@ function stackElement(stack: StackLayout, findColor: FindColor): string {
 
 // The smallest box that holds every stack, plus the margin.
 function pictureBox(stacks: readonly StackLayout[]) {
-  const left = Math.min(0, ...stacks.map((stack) => stack.x)) - MARGIN;
-  const top = Math.min(0, ...stacks.map((stack) => stack.y)) - MARGIN;
-  const right = Math.max(0, ...stacks.map((stack) => stack.x + stack.width)) + MARGIN;
-  const bottom = Math.max(0, ...stacks.map((stack) => stack.y + stack.height)) + MARGIN;
+  if (stacks.length === 0) {
+    return { left: -MARGIN, top: -MARGIN, width: 2 * MARGIN, height: 2 * MARGIN };
+  }
+  const left = Math.min(...stacks.map((stack) => stack.x)) - MARGIN;
+  const top = Math.min(...stacks.map((stack) => stack.y)) - MARGIN;
+  const right = Math.max(...stacks.map((stack) => stack.x + stack.width)) + MARGIN;
+  const bottom = Math.max(...stacks.map((stack) => stack.y + stack.height)) + MARGIN;
   return { left, top, width: right - left, height: bottom - top };
 }
 
-/** Draws laid-out stacks as one SVG file: the same outlines, words and colours the editor shows. */
-export function drawBlocksPicture(stacks: readonly StackLayout[], findColor: FindColor): string {
+// Mirrors the blocks as the editor does, and turns each text back so it reads the right way round.
+function mirrorBlocks(blocks: string): string {
+  const turned = blocks.replaceAll(
+    /<text x="([^"]*)"/g,
+    (_tag, x: string) => `<text transform="scale(-1 1)" x="${-Number(x)}"`,
+  );
+  return `<g transform="scale(-1 1)" direction="rtl">\n${turned}\n</g>`;
+}
+
+/** Draws laid-out stacks as one SVG file: the same outlines, words and colours the editor shows, mirrored for a
+ * language read right to left. */
+export function drawBlocksPicture(
+  stacks: readonly StackLayout[],
+  findColor: FindColor,
+  isMirrored: boolean,
+): string {
   const box = pictureBox(stacks);
-  const opening = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${box.left} ${box.top} ${box.width} ${box.height}" font-family="sans-serif">`;
-  const groups = stacks.map((stack) => stackElement(stack, findColor));
-  return `${[opening, ...groups, '</svg>'].join('\n')}\n`;
+  const left = isMirrored ? -(box.left + box.width) : box.left;
+  const opening = `<svg xmlns="http://www.w3.org/2000/svg" width="${box.width}" height="${box.height}" viewBox="${left} ${box.top} ${box.width} ${box.height}" font-family="sans-serif">`;
+  const blocks = stacks.map((stack) => stackElement(stack, findColor)).join('\n');
+  return `${[opening, isMirrored ? mirrorBlocks(blocks) : blocks, '</svg>'].join('\n')}\n`;
 }
 
 // The window's look puts every theme variable on the page, so the picture has the colours on screen.
@@ -163,5 +182,6 @@ export function drawEditorBlocks(
   editor: Pick<BlockEditor, 'layoutsFor'>,
   project: Project,
 ): string {
-  return drawBlocksPicture(editor.layoutsFor(project), readPageColor);
+  const isMirrored = isRightToLeft(document.documentElement);
+  return drawBlocksPicture(editor.layoutsFor(project), readPageColor, isMirrored);
 }

@@ -1,6 +1,6 @@
 import type { Pause, Signal } from '@rbs/plugin-api';
 import { BlockFailure, countFailure } from './block-failure';
-import { runStack } from './block-runner';
+import { runThreadStack } from './block-runner';
 import { logInDevelopment } from './dev-log';
 import { sendRunMessage } from './engine-state';
 import type { EngineState } from './engine-state';
@@ -60,7 +60,7 @@ function resume(
   state: EngineState,
   thread: Thread,
 ): IteratorResult<Pause, Signal | undefined> | undefined {
-  thread.generator ??= runStack(state, thread, thread.info.stack);
+  thread.generator ??= runThreadStack(state, thread);
   try {
     return thread.generator.next();
   } catch (error) {

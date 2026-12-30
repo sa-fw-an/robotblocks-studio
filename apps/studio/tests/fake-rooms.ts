@@ -36,6 +36,8 @@ export class FakeRooms {
   // A test sets this to make every call of one route give an error.
   refused: { path: string; error: string } | undefined;
   project = '';
+  // How many steps `project` holds.
+  projectSeq = 0;
   // True when the app's connection to the server is open before the plugins start.
   isFoundAtOnce = false;
   private streams = new Set<FakeStream>();
@@ -142,7 +144,8 @@ export class FakeRooms {
     if (route === 'join') {
       const refusal = this.refuse(body);
       if (refusal !== undefined) return refusal;
-      return { isOk: true, value: { ...this.addMember(name), seq: 0, project: this.project } };
+      const { project, projectSeq: seq } = this;
+      return { isOk: true, value: { ...this.addMember(name), seq, project } };
     }
     return this.answerMember(route, body);
   }
@@ -173,6 +176,7 @@ export class FakeRooms {
     if (route === 'leave') return this.leave(body);
     if (route === 'place') this.places.push({ from: body.member ?? '', place: body.place });
     else if (route === 'answer') this.answerAsker(body);
+    else if (route === 'stop-waiting') this.stopWaiting(body);
     else if (route === 'access') this.setEntry(body);
     else if (route === 'remove') this.remove(body.who ?? '');
     else return this.number(body);
@@ -187,6 +191,11 @@ export class FakeRooms {
     const answer: [string, object] = isLetIn ? ['let-in', { pass }] : ['turned-away', {}];
     this.doorAnswers.set(waiting, answer);
     this.sayTo(waiting, ...answer);
+    this.tellMembers();
+  }
+
+  private stopWaiting({ waiting }: FakeBody): void {
+    this.waiting = this.waiting.filter((asker) => asker.waiting !== waiting);
     this.tellMembers();
   }
 

@@ -9,9 +9,13 @@ export default defineBlock({
   slots: { file: { type: 'text', default: 'music.musicxml', rules: { notEmpty: true } } },
   run(ctx, { file }) {
     const scoreService = ctx.service<ScoreService>('score');
-    scoreService.readWhenHeard(ctx.now(), (score) => {
-      const text = writeMusicXml(score, scoreService.meterNumbers);
-      downloadFile(file, text, 'application/vnd.recordare.musicxml+xml');
-    });
+    scoreService.readWhenHeard(
+      ctx.now(),
+      (score) => {
+        const text = writeMusicXml(score, scoreService.meterNumbers);
+        downloadFile(file, text, 'application/vnd.recordare.musicxml+xml');
+      },
+      'shared',
+    );
   },
 });

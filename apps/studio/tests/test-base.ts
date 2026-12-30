@@ -18,6 +18,12 @@ import type { PeopleStore } from '@rbs/app';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
 import type { Base } from '../src/start-base';
 
+// A tool shows the blocks it made, and with no editor there is nothing to scroll to.
+const QUIET_TOOL_WINDOWS: typeof NO_TOOL_WINDOWS = {
+  ...NO_TOOL_WINDOWS,
+  showBlock: () => undefined,
+};
+
 const TICK_SECONDS = 0.025;
 const MOST_TICKS = 1000;
 
@@ -105,7 +111,7 @@ export async function startTestBase(
   const clock = createTestClock();
   const errors: Error[] = [];
   const notified: string[] = [];
-  const toolWindows = settings.toolWindows ?? NO_TOOL_WINDOWS;
+  const toolWindows = settings.toolWindows ?? QUIET_TOOL_WINDOWS;
   const base = await startBase({
     catalog: [...withoutReplaced(testCatalog, extraPlugins), ...extraPlugins],
     chosen,

@@ -11,6 +11,7 @@
   "nothingRunning": "Nothing is running. Press Play to see each turtle's values here.",
   "caption": "Each turtle's values while the program runs",
   "thread": "Turtle",
+  "turtleNumber": "turtle {number}",
   "time": "Time (s)",
   "yes": "yes",
   "no": "no",

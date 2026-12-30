@@ -133,16 +133,3 @@ test('a fork can send its changed save back as a pull request, which openPR list
   expect(String(fieldOf(body, 'prUrl'))).toMatch(/\/local-github\/local\/pr-source\/pull\/1$/);
   expect(pulls).toMatchObject([{ projectData: 'bmV3' }]);
 });
-
-test('createBranch makes a branch from main', async () => {
-  const address = await startPlanet();
-  const { repository } = await createProject(address, 'branch-song');
-
-  const { status, body } = await send(address, 'POST', '/createBranch', {
-    repoName: repository,
-    branchName: 'idea',
-  });
-
-  expect(status).toBe(200);
-  expect(body).toMatchObject({ success: true, branch: { branchName: 'idea' } });
-});

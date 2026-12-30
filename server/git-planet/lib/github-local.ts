@@ -19,7 +19,7 @@ import { inTurn } from './turns.ts';
 const MAIN = 'main';
 // Only a plain branch name or commit sha. Git reads more into other signs, like an option or a search.
 const SAFE_REF = /^[A-Za-z0-9._][A-Za-z0-9._-]*$/;
-// Each branch is a file of its own on the disk: 30 for offers, and the rest for the owner.
+// Each branch is a file of its own on the disk. More than the open offers a project may have.
 const MOST_BRANCHES = 80;
 const BRANCH_BYTES = 4_096;
 // A new project may be this big, so one is started only when all of it surely fits.

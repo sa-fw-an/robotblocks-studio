@@ -235,12 +235,25 @@
       "close": "Close About",
       "name": "RobotBlocks Studio",
       "version": "Version {version}",
+      "readPrivacy": "Read about privacy",
       "licenceTitle": "Licence",
       "licence": "RobotBlocks Studio is free software under the GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later).",
       "licenceMeaning": "In plain words: anyone may use it, study it, share it and change it. Whoever shares a changed copy, or runs one online for others to use, must share its code under the same licence.",
       "thanksTitle": "Thanks",
       "builtOn": "Some example projects, sounds, tables and code come from other free, open-source projects. The NOTICE.md file that comes with the code says who made them.",
       "translators": "Thank you to everyone who translated the words into other languages."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "about": "What happens to what you make here, and to your data.",
+      "here": {
+        "title": "In this browser",
+        "text": "Your projects, their sounds and pictures, and your settings are kept in this browser, on this device. They leave it only when you save a file and give it to someone, or use a part of the app named below.\nIf you clear this site's data in the browser, they are gone. Save the projects you want to keep as files too.\nThe app has no ads and no trackers, and sets no cookies."
+      },
+      "server": {
+        "title": "The server",
+        "text": "Some parts of the app use a server, run by whoever put this app online. While the app is open, it stays connected to it.\nThe server sees your network address, as every website does, and uses it to count how much each caller asks for. It keeps addresses in memory only. It writes none to its files or its log.\nIts log holds errors. An error can name a project, or repeat a few words that were sent.\nOther computers on the way, like the web host's, can keep a log of their own, with addresses."
+      }
     },
     "settings": {
       "title": "Settings",
@@ -330,7 +343,7 @@
     "examples": {
       "title": "Examples",
       "close": "Close Examples",
-      "intro": "Pick an example to open a copy of it as a new project.",
+      "intro": "Pick an example to open a copy of it.",
       "missingBlocks": "Some of its blocks aren't in the app yet",
       "opening": "Opening…",
       "openFailed": "This example couldn't be opened. Check you're online, then try again.",
@@ -465,6 +478,18 @@
         "pan": {
           "keys": "Alt+Arrow keys",
           "action": "Move the view"
+        },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Select every block"
+        },
+        "selectMore": {
+          "keys": "Shift+Click",
+          "action": "Select a block, or take it out of the selection"
+        },
+        "selectBox": {
+          "keys": "Shift+Drag",
+          "action": "Select the blocks in a box"
         },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
@@ -602,6 +627,8 @@
     "newProject": "New project",
     "openFile": "Open a file…",
     "open": "Open",
+    "openNow": "Open now",
+    "mergeIn": "Merge into this project",
     "rename": "Rename",
     "delete": "Delete",
     "save": "Save",
@@ -623,6 +650,7 @@
     "exportAll": "Export all",
     "importBackup": "Import backup…",
     "backupFileName": "robotblocks-backup.zip",
+    "backupImported": "Backup imported. Projects: {count}.",
     "downloadOldVersion": "Download old version",
     "sameProject": "This project is already in My Projects:",
     "replace": "Replace it",
@@ -636,6 +664,8 @@
     "openChoice": {
       "title": "Replace or merge?",
       "words": "Replace opens {title} in place of this project. Merge adds its blocks to this project; this project's settings stay.",
+      "copyKept": "A copy of this project is kept first.",
+      "copyInRecentlyDeleted": "A copy of this project then waits in Recently deleted for {days} days.",
       "replace": "Replace",
       "merge": "Merge",
       "mergeStep": "Merge a project"
@@ -784,6 +814,7 @@
     "search": "Find a plugin",
     "noMatches": "No plugins match your search.",
     "reset": "Reset to preset",
+    "beyondPreset": "Plugins on beyond this preset: {count}",
     "turnAllOn": "Turn all on",
     "turnAllOff": "Turn all off",
     "tagNeeds": "needs {names}",

@@ -17,11 +17,14 @@ import { toUsername } from '../lib/account-rules.ts';
 
 const MOST_LISTED = 1000;
 
-/** GET /mine: every project of the account, hidden ones too, last changed first, with what each was remixed from and how many offers wait. */
+/** GET /mine: every project of the account, hidden ones too, last changed first, with what each was remixed from, that
+ * one's title while it is shared, and how many offers wait. */
 export function handleGetMine(_req: Request, res: Response, { accountId }: SignedIn): void {
   const data = getDb()
     .prepare(
       `SELECT ${PUBLIC_PROJECT_COLUMNS}, remixedFrom,
+         COALESCE((SELECT source.projectName FROM projects AS source
+           WHERE source.repoName = remixedFrom AND source.visible = 1), '') AS remixedTitle,
          COALESCE((SELECT offers FROM open_offers WHERE open_offers.repoName = projects.repoName), 0) AS offers
        FROM projects
        JOIN project_owners ON project_owners.repoName = projects.repoName

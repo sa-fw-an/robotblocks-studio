@@ -1,6 +1,6 @@
 import type { DoorPlace } from './read-answers';
 import { readEventData, readPass } from './read-answers';
-import { doorAddress } from './room-calls';
+import { callRooms, doorAddress } from './room-calls';
 import { QUIET_LIMIT_MS } from './room-line';
 import { show } from './room-state';
 import type { RoomState } from './room-state';
@@ -14,11 +14,13 @@ export function closeDoor(state: RoomState): void {
   state.door = undefined;
 }
 
-/** Stops waiting to be let in. The invitation stays, to ask again. */
+/** Stops waiting to be let in, and tells the host's app. The invitation stays, to ask again. */
 export function stopWaiting(state: RoomState): void {
   if (state.shown.kind !== 'waiting') return;
+  const { room, place } = state.shown;
   closeDoor(state);
-  show(state, { kind: 'out', invitedTo: state.shown.room });
+  void callRooms(state.server, `/${room}/stop-waiting`, place);
+  show(state, { kind: 'out', invitedTo: room });
 }
 
 type Door = { address: string; room: string; place: DoorPlace; comeIn: (pass: string) => void };
@@ -63,7 +65,7 @@ function openDoor(state: RoomState, door: Door): void {
 
 /** Waits until the host answers, then calls `comeIn` with the pass that opens the room. */
 export function waitAtDoor(state: RoomState, door: Door): void {
-  show(state, { kind: 'waiting', room: door.room });
+  show(state, { kind: 'waiting', room: door.room, place: door.place });
   state.api.announce('waiting');
   openDoor(state, door);
 }

@@ -67,6 +67,19 @@ test('the tempos kept in the project come back, until the tempo blocks change', 
   expect(tempoOf('Metronome 1')).toBe('120');
 });
 
+test('changing one of two tempo blocks keeps the other metronome as it was left', async () => {
+  const record = await showTempo(TWO_TEMPO_BLOCKS);
+  const [faster] = screen.getAllByRole('button', { name: 'Faster' });
+  if (faster !== undefined) fireEvent.click(faster);
+  cleanup();
+
+  const changed = { id: 'b4', block: { name: 'music.set-tempo', slots: { bpm: 70 } } };
+  await showTempo([...TWO_TEMPO_BLOCKS.slice(0, 2), changed], record.kept.at(-1));
+
+  expect(tempoOf('Metronome 1')).toBe('132');
+  expect(tempoOf('Metronome 2')).toBe('70');
+});
+
 test("the metronome's track rounds its corners like the window's controls", async () => {
   await showTempo();
 

@@ -11,6 +11,7 @@
   "nothingRunning": "Manam imapas purishanchu. Waqachiyta ñit’iy sapa tortugapa valorninkunata kaypi rikunaykipaq.",
   "caption": "Programa purishaqtin sapa tortugapa valorninkuna",
   "thread": "Tortuga",
+  "turtleNumber": "tortuga {number}",
   "time": "Pacha (s)",
   "yes": "arí",
   "no": "manan",

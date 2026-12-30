@@ -1,6 +1,7 @@
 {
   "title": "Preguntar",
   "description": "Pregunta a una IA por tu proyecto: una pista cuando tu programa falla, una melodía hecha con pocas palabras, o una charla sobre lo que creaste. Necesita el servidor compartido con su parte de IA preparada.",
+  "privacy": "Cuando envías un mensaje, tus palabras y el chat anterior van al servidor. El Ayudante, el Constructor y la Reflexión envían también los bloques y el título de este proyecto. Los sonidos y las imágenes no se envían, solo sus nombres.\nEl servidor los pasa a las empresas de IA que eligió su dueño, o a una IA en los ordenadores del propio dueño. Si una está ocupada, se puede preguntar a otra. Lo que guardan depende de sus propias normas.\nEl servidor no guarda nada del chat, y este navegador lo olvida cuando cierras Preguntar. Solo queda el resumen de una Reflexión, en tu proyecto.",
   "tools": {
     "ask": "Preguntar",
     "askButton": "Preguntar a la IA",

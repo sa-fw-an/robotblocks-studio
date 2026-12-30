@@ -7,8 +7,8 @@ import type { SpotGrid } from './spot-grid';
 import type { SpotTarget } from './spot-targets';
 
 // Zoom goes from 25% to 300%.
-const MIN_ZOOM = 0.25;
-const MAX_ZOOM = 3;
+export const MIN_ZOOM = 0.25;
+export const MAX_ZOOM = 3;
 // The block size setting raises the 100% size by these.
 const BLOCK_SCALES: Record<string, number> = { normal: 1, large: 1.25, 'extra-large': 1.5 };
 

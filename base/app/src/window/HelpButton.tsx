@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Registry } from '@rbs/kernel';
 import type { MenuItem } from '../menu';
@@ -8,7 +8,9 @@ import { listPieceItems } from './piece-menu-items';
 import { listPieces } from './piece-order';
 import { PieceView } from './PieceView';
 import type { PieceParts } from './PieceView';
+import type { PrivacyParts } from './PrivacyPage';
 import { ShortcutsDialog } from './ShortcutsDialog';
+import { useCloseOnBack } from './use-close-on-back';
 import { WindowDialog } from './WindowDialog';
 
 // The dialogs the Help menu opens.
@@ -59,12 +61,13 @@ type HelpButtonProps = {
   showBlocks: () => void;
   // Shown in About.
   appVersion: string;
+  privacy: PrivacyParts;
   // The plugins' `help.menu` pieces, and their shortcuts for Keyboard shortcuts.
   registry: Pick<Registry, 'pieces' | 'shortcuts'>;
 };
 
 function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => void }) {
-  const { close } = props;
+  const { close, appVersion, privacy } = props;
   const { findText } = props.parts;
   const makeWay = () => {
     close();
@@ -98,7 +101,9 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
     );
   }
   if (props.dialog === 'about') {
-    return <AboutDialog findText={findText} appVersion={props.appVersion} close={close} />;
+    return (
+      <AboutDialog findText={findText} appVersion={appVersion} privacy={privacy} close={close} />
+    );
   }
   return null;
 }
@@ -108,6 +113,10 @@ export function HelpButton(props: HelpButtonProps): ReactNode {
   const { parts, registry } = props;
   const { findText } = parts;
   const [dialog, setDialog] = useState<HelpDialog>();
+  const closeDialog = useCallback(() => {
+    setDialog(undefined);
+  }, []);
+  useCloseOnBack(closeDialog);
   const pieces = listPieces(registry, 'help.menu');
   // The menu gives Help the focus before an item opens its dialog, so the dialog gives it back to Help as it closes.
   return (
@@ -117,13 +126,7 @@ export function HelpButton(props: HelpButtonProps): ReactNode {
         label={findText('window.help.open')}
         items={[...listPieceItems(pieces, parts), ...listItems(props, setDialog)]}
       />
-      <OpenDialog
-        {...props}
-        dialog={dialog}
-        close={() => {
-          setDialog(undefined);
-        }}
-      />
+      <OpenDialog {...props} dialog={dialog} close={closeDialog} />
       {pieces.map((placed) => (
         <PieceView key={placed.fullName} placed={placed} parts={parts} isInMenu />
       ))}

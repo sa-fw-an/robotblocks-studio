@@ -109,6 +109,14 @@
   background: var(--ui-panel);
 }
 
+/* In a smaller window the header has no room for them, so there they float at the bottom, as on a phone. */
+@media (max-width: 1279px) {
+  .rbs-window:has(.rbs-stage-card[data-mode='full']) .rbs-run {
+    top: auto;
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
 /* A plugin's on/off button in the header, like a wrap switch, shows on with a soft accent fill. */
 .rbs-stage-card .rbs-card-buttons .rbs-icon-button[aria-pressed='true'] {
   background: var(--rbs-surface-selected);

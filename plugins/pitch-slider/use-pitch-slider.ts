@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useRedrawOnProjectChange } from '@rbs/plugin-api';
+import { showMade, useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { EditStep, ToolProps } from '@rbs/plugin-api';
 import { readStepChoice } from './frequencies';
 import { restoreWork, workToSave } from './saved-sliders';
@@ -32,6 +32,7 @@ export function usePitchSlider({ api, toolWindow }: ToolProps) {
     setWork(next);
     setWritten(undefined);
     toolWindow.saveWork(workToSave(next), step);
+    if (step !== undefined) showMade(api, step.focus);
   };
   return {
     ...{ setup, frequencies, recording, stepsPerOctave, written },

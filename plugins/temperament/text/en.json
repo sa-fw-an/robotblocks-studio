@@ -20,6 +20,7 @@
   "ratioOf": "Ratio of step {number}",
   "centsOf": "Cents of step {number}",
   "refused": "That doesn’t fit: each step must be higher than the one before it and lower than the octave, where the temperament repeats.",
+  "notARatio": "Type a ratio, like 3/2 or 1.5.",
   "circle": "Each step of the temperament on a circle of equal semitones",
   "playStep": "Play step {number}",
   "table": {

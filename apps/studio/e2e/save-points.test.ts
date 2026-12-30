@@ -53,6 +53,9 @@ test('a save point brings the project back, and Undo brings back the work after 
   tool = await openSavePoints(page);
   await tool.getByRole('button', { name: 'Restore seven times' }).click();
   await expect(workspace(page).getByRole('button', { name: 'times: 7' })).toBeVisible();
+  await expect(
+    tool.getByRole('listitem').filter({ hasText: 'Before restoring seven times' }),
+  ).toBeVisible();
   await closeSavePoints(tool);
 
   await page.getByRole('button', { name: 'Undo' }).click();

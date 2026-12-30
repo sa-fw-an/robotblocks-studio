@@ -146,6 +146,7 @@ test('Save as action writes each step as a note, a rest or a transposed note', a
     inside: { do: [inside] },
   });
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written).toEqual([
     [
       {
@@ -193,6 +194,17 @@ test('with movable do on, the saved note plays the pitch the tool played', async
   expect(PITCHES.hertzOfSemitones(semitones)).toBe(record.played[0]?.hz);
 });
 
+test('when the block gets another number of steps, the steps still there keep their marks', async () => {
+  const record = await showArpeggio([], 4);
+  fireEvent.click(cell(2, 7));
+  cleanup();
+
+  await showArpeggio([], 5, record.kept.at(-1));
+
+  expect(isMarked(2, 7)).toBe(true);
+  expect(screen.getByRole('status').textContent).toBe('1 of 5 steps marked');
+});
+
 test('the marks are kept: closing the tool and opening it again from its block brings them back', async () => {
   const record = await showArpeggio();
   fireEvent.click(cell(2, 7));
@@ -201,16 +213,6 @@ test('the marks are kept: closing the tool and opening it again from its block b
   await showArpeggio([], 4, record.kept.at(-1));
 
   expect(isMarked(2, 7)).toBe(true);
-});
-
-test('kept marks are not used once the tool block has another number of steps', async () => {
-  const record = await showArpeggio();
-  fireEvent.click(cell(2, 7));
-  cleanup();
-
-  await showArpeggio([], 6, record.kept.at(-1));
-
-  expect(isMarked(2, 7)).toBe(false);
 });
 
 test('Home and End move to the first and last step of the row', async () => {

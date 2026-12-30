@@ -1,3 +1,4 @@
+import type { Drafts } from './drafts';
 import { EMPTY_JOURNAL } from './journal';
 import type { Journal, LessonPage, Memory, NotePage } from './journal';
 import { ISLANDS } from './lesson';
@@ -78,11 +79,22 @@ function readJournal(value: unknown): Journal {
   return { lessonPages, notePages: readList(fields.notePages, readNotePage) };
 }
 
-/** What the lessons keep in this browser: the learner's progress and journal. */
-export type Kept = { progress: Progress; journal: Journal };
+function readDrafts(value: unknown): Drafts {
+  const boxes = Object.entries(fieldsOf(value) ?? {});
+  return Object.fromEntries(
+    boxes.filter((entry): entry is [string, string] => typeof entry[1] === 'string'),
+  );
+}
+
+/** What the lessons keep in this browser: the learner's progress and journal, and what is typed in it but not saved yet. */
+export type Kept = { progress: Progress; journal: Journal; drafts: Drafts };
 
 /** What the Lessons tool kept, read field by field; nothing kept yet reads as a fresh start. */
 export function readKept(value: unknown): Kept {
   const fields = fieldsOf(value);
-  return { progress: readProgress(fields?.progress), journal: readJournal(fields?.journal) };
+  return {
+    progress: readProgress(fields?.progress),
+    journal: readJournal(fields?.journal),
+    drafts: readDrafts(fields?.drafts),
+  };
 }

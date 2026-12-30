@@ -5,6 +5,7 @@ import type { SharedProject } from '../read-projects';
 import { AccountDialog } from './account-dialog';
 import { ChangePasswordDialog, DeleteAccountDialog } from './account-forms';
 import { AskDialog } from './ask-dialog';
+import { reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import { MomentDialog } from './moment-dialog';
 import { idOf } from './moments';
@@ -14,8 +15,10 @@ import { isAboutPlaylist, PlaylistDialog } from './playlist-dialogs';
 import { ProjectForm } from './project-forms';
 import { ProjectViewer } from './project-viewer';
 import { TutorialDialog } from './tutorial-dialog';
+import { useFormTask } from './use-form-task';
 import type { Planet } from './use-planet';
-import { MOST_REASON_CHARS, WordsDialog } from './words-dialog';
+import { goBackTask, saveMomentTask } from './version-tasks';
+import { WordsDialog } from './words-dialog';
 
 /** One project up close. From a playlist, `among` is all its projects, to go to the next one. */
 type ViewerDialog = {
@@ -39,7 +42,6 @@ export type Dialog =
   // Without a moment, the whole project waits, and goes.
   | { kind: 'remove'; target: MyProject; moment: Moment | null }
   | { kind: 'report'; project: NamedProject }
-  | { kind: 'branch'; target: MyProject }
   | { kind: 'offer'; target: MyProject }
   // A new playlist has no id yet. `start` is what its boxes start with.
   | { kind: 'playlistWords'; playlistId: string | null; start: PlaylistWords }
@@ -63,24 +65,26 @@ export type DialogProps<Kind extends Dialog['kind']> = {
 
 type OwnProps<Kind extends Dialog['kind']> = Omit<DialogProps<Kind>, 'showMaker'>;
 
-// Fits a branch name GitHub takes.
-const MOST_BRANCH_CHARS = 40;
-
 function SaveMoment({ planet, dialog, ask }: OwnProps<'moment'>): ReactNode {
   const { target, then } = dialog;
+  const { api, parts } = planet;
+  const close = () => {
+    ask(null);
+  };
+  const { status, send } = useFormTask(planet, close);
+  const save = (message: string) => {
+    const project = api.program.read();
+    const goBack = then === null ? undefined : () => goBackTask(parts, target, then, project);
+    send(() => saveMomentTask(parts, message, target), goBack);
+  };
   return (
     <MomentDialog
-      api={planet.api}
+      api={api}
       projectTitle={target.title}
       isBeforeGoingBack={then !== null}
-      save={(message) => {
-        ask(null);
-        if (then === null) planet.saveMoment(message, target);
-        else planet.saveThenGoBack(message, target, then);
-      }}
-      cancel={() => {
-        ask(null);
-      }}
+      status={status}
+      save={save}
+      cancel={close}
     />
   );
 }
@@ -168,31 +172,21 @@ function TakeOffQuestion({ planet, dialog, ask }: OwnProps<'hide' | 'delete'>): 
   );
 }
 
-function AskWords({ planet, dialog, ask }: OwnProps<'report' | 'branch'>): ReactNode {
-  const isReport = dialog.kind === 'report';
-  const find = (key: string) => planet.api.text.find(key);
-  const box = isReport
-    ? { label: find('reportDialog.reason'), mostChars: MOST_REASON_CHARS, isNeeded: false }
-    : {
-        label: find('branchDialog.name'),
-        hint: find('branchDialog.hint'),
-        mostChars: MOST_BRANCH_CHARS,
-        isNeeded: true,
-      };
+function ReportQuestion({ planet, dialog, ask }: OwnProps<'report'>): ReactNode {
+  const close = () => {
+    ask(null);
+  };
+  const { status, send } = useFormTask(planet, close);
   return (
     <WordsDialog
       api={planet.api}
-      words={isReport ? 'reportDialog' : 'branchDialog'}
-      box={box}
-      title={isReport ? dialog.project.title : dialog.target.title}
+      words="reportDialog"
+      title={dialog.project.title}
+      status={status}
       confirm={(typed) => {
-        ask(null);
-        if (dialog.kind === 'report') planet.report(dialog.project, typed);
-        else planet.branch(dialog.target, typed);
+        send(() => reportTask(planet.parts, dialog.project, typed));
       }}
-      cancel={() => {
-        ask(null);
-      }}
+      cancel={close}
     />
   );
 }
@@ -206,8 +200,7 @@ function Tutorial({ planet, ask }: OwnProps<'tutorial'>): ReactNode {
 }
 
 // The dialogs that ask before one task with a project of mine or someone else's.
-type TaskKind =
-  'hide' | 'delete' | 'moment' | 'goBack' | 'clear' | 'remove' | 'offer' | 'report' | 'branch';
+type TaskKind = 'hide' | 'delete' | 'moment' | 'goBack' | 'clear' | 'remove' | 'offer' | 'report';
 
 function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
   switch (dialog.kind) {
@@ -224,7 +217,7 @@ function TaskDialog({ planet, dialog, ask }: OwnProps<TaskKind>): ReactNode {
     case 'offer':
       return <SimpleQuestion planet={planet} dialog={dialog} ask={ask} />;
     default:
-      return <AskWords planet={planet} dialog={dialog} ask={ask} />;
+      return <ReportQuestion planet={planet} dialog={dialog} ask={ask} />;
   }
 }
 

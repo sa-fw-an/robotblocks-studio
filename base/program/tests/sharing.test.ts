@@ -250,3 +250,21 @@ test.each([1, 2, 3, 4, 5])(
     for (const other of others) expect(other).toEqual(first);
   },
 );
+
+test('steps that waited are put back when sharing starts again, with one that no longer fits left out', () => {
+  const { program, shared } = shareSmallProgram();
+  program.apply(setTimes(4, 5));
+  program.apply(setWords('hi', 'mine'));
+  const other = shareSmallProgram();
+  other.program.apply(setTimes(4, 9));
+  const agreedText = other.program.save();
+  const waiting = shared.waiting();
+
+  const again = program.share({ seq: 1, agreedText, waiting, onWaiting: () => undefined });
+
+  expect(program.read().blocks.b2?.slots).toEqual({ times: 9 });
+  expect(program.read().blocks.b3?.slots).toEqual({ words: 'mine' });
+  expect(again.waiting().map(({ id }) => id)).toEqual([waiting[1]?.id]);
+  program.apply(setWords('mine', 'more'));
+  expect(waiting.map(({ id }) => id)).not.toContain(again.waiting()[1]?.id);
+});

@@ -18,7 +18,10 @@ export default defineBlock({
       ],
     },
   },
-  slots: { name: VARIABLE_NAME_SLOT, by: { type: 'fraction', default: 1 } },
+  slots: {
+    name: VARIABLE_NAME_SLOT,
+    by: { type: 'fraction', default: 1, quickPicks: [-1, 1, 2, 10] },
+  },
   run(ctx, { name, by }) {
     const current = readNumberValue(readVariable(ctx, name));
     if (current === undefined) return ctx.fail('variableNotNumber', { name });

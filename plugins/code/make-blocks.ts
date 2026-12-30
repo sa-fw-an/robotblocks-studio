@@ -1,3 +1,4 @@
+import { applyAndShow } from '@rbs/plugin-api';
 import type { BlockId, PluginApi } from '@rbs/plugin-api';
 import type { CodeProblem } from './code-reader';
 import { codeShapesOf } from './code-shapes';
@@ -36,7 +37,7 @@ export function makeBlocksFromCode(
   const read = readCode(text, codeShapesOf(api.blocks));
   if ('problem' in read) return lineProblem(api, read.problem);
   const project = api.program.read();
-  api.program.apply(replaceStacksStep(project, read.stacks, writtenTops, 'code.steps.makeBlocks'));
+  applyAndShow(api, replaceStacksStep(project, read.stacks, writtenTops, 'code.steps.makeBlocks'));
   api.announce('madeBlocks');
   return undefined;
 }

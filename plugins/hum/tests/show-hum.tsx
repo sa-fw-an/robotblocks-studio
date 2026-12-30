@@ -27,6 +27,8 @@ const C_MAJOR = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 /** What the tool did: the blocks it wrote, what its window kept, the previews it played, the keys it tried, and how often it let go of the microphone, and whether it holds unsaved work. */
 type HumRecord = {
   written: NewBlock[][];
+  // The blocks it asked the editor to show.
+  shown: string[];
   kept: PlainValue[];
   previews: PreviewStep[][];
   tried: number[];
@@ -99,6 +101,7 @@ function fakeSound(record: HumRecord) {
 function startTool(record: HumRecord, voice: FakeVoice) {
   const base = makeBaseStandIns();
   base.findText = makeFindWords({ [info.name]: english });
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = { ...base.program, read: () => EMPTY_PROJECT };
   base.tools = {
     ...base.tools,
@@ -132,7 +135,7 @@ function fakeWindow(record: HumRecord, saved: PlainValue | undefined): ToolWindo
 /** Shows the tool with only its needs as stand-ins, in a project at tempo 90 in C major, with what its window kept before. */
 export async function showHum(saved?: PlainValue) {
   const record: HumRecord = {
-    ...{ written: [], kept: [], previews: [], tried: [] },
+    ...{ written: [], shown: [], kept: [], previews: [], tried: [] },
     ...{ runsStopped: 0, letGo: 0, hasUnsavedWork: false },
   };
   const voice: FakeVoice = { listener: undefined, answer: () => undefined };

@@ -2,5 +2,6 @@
   "title": "Exportar MIDI",
   "description": "Guarda las notas que toca tu programa como un archivo MIDI, para otros programas de música.",
   "label": "Archivo MIDI",
-  "nothingToSave": "Este proyecto todavía no suena, así que no hay nada que guardar. Añade una nota o un tambor y vuelve a exportar."
+  "nothingToSave": "Este proyecto todavía no suena, así que no hay nada que guardar. Añade una nota o un tambor y vuelve a exportar.",
+  "tooHigh": "La nota más alta de MIDI es G 9, así que las notas más altas no están en el archivo. Notas que faltan: {count}."
 }

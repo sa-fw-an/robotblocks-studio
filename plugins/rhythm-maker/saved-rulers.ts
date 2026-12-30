@@ -1,4 +1,4 @@
-import { fractionToText, isPlainObject, readFraction } from '@rbs/plugin-api';
+import { fractionToText, isList, isPlainObject, matchKept, readFraction } from '@rbs/plugin-api';
 import type { BlockId, PlainValue } from '@rbs/plugin-api';
 import type { Ruler, RulerCell } from './rulers';
 
@@ -30,19 +30,15 @@ function readRuler(saved: PlainValue): Ruler | undefined {
   return cells.length === saved.cells.length ? { sound: saved.sound, cells } : undefined;
 }
 
-function hasSameSounds(rulers: readonly Ruler[], setup: readonly Ruler[]): boolean {
-  return (
-    rulers.length === setup.length &&
-    rulers.every((ruler, index) => ruler.sound === setup[index]?.sound)
-  );
-}
-
-/** The kept rulers, when the tool block's sounds haven't changed since; else the setup. */
+/** The kept ruler of each sound the tool block still has. Another sound's ruler comes from the block. */
 export function restoreRulers(saved: PlainValue | undefined, setup: Ruler[]): Ruler[] {
-  if (!isPlainObject(saved) || !Array.isArray(saved.rulers)) return setup;
+  if (!isPlainObject(saved) || !isList(saved.rulers)) return setup;
   const rulers = saved.rulers.map(readRuler).filter((ruler) => ruler !== undefined);
-  const isWhole = rulers.length === saved.rulers.length;
-  return isWhole && hasSameSounds(rulers, setup) ? rulers : setup;
+  const keptRulers = matchKept(
+    rulers.map((ruler) => ruler.sound),
+    setup.map((ruler) => ruler.sound),
+  );
+  return setup.map((ruler, index) => rulers[keptRulers[index] ?? -1] ?? ruler);
 }
 
 // An older project holds one tool-wide value, `{ from, rulers }`, each ruler naming its drum by id, like `snare`.

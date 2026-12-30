@@ -52,6 +52,7 @@ function RoomLink({ api, room }: { api: PluginApi; room: string }): ReactNode {
       {api.text.find('linkLabel')}
       <input
         readOnly
+        dir="ltr"
         value={linkToRoom(room)}
         onFocus={(event) => {
           event.target.select();
@@ -78,6 +79,11 @@ function PeopleSwitch({ state }: { state: RoomState }): ReactNode {
   );
 }
 
+function statusKey({ isLive, isOpening }: InRoomProps['shown']): string {
+  if (isOpening === true) return 'busy';
+  return isLive ? 'live' : 'lost';
+}
+
 /** In a room: who waits to come in, its link, who is here, and who can join. */
 export function InRoom({ state, shown }: InRoomProps): ReactNode {
   const { api } = state;
@@ -102,8 +108,8 @@ export function InRoom({ state, shown }: InRoomProps): ReactNode {
         <RoomAccess state={state} access={shown.access} isHost={shown.host === shown.me} />
       </div>
       <ToolStatusLine
-        words={api.text.find(shown.isLive ? 'live' : 'lost')}
-        isProblem={!shown.isLive}
+        words={api.text.find(statusKey(shown))}
+        isProblem={statusKey(shown) === 'lost'}
       />
     </>
   );

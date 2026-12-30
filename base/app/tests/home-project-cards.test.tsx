@@ -1,10 +1,35 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { addSwim, messagesDelivered } from './test-base';
 import { showWindow } from './window-setup';
 
-afterEach(cleanup);
+// Brings every card into view.
+let comeIntoView: () => void;
+
+beforeEach(() => {
+  const watched: (() => void)[] = [];
+  comeIntoView = () => {
+    act(() => {
+      for (const tell of watched) tell();
+    });
+  };
+  class Watch {
+    constructor(private tell: (entries: { isIntersecting: boolean }[]) => void) {}
+    observe = () => {
+      watched.push(() => {
+        this.tell([{ isIntersecting: true }]);
+      });
+    };
+    disconnect = () => undefined;
+  }
+  vi.stubGlobal('IntersectionObserver', Watch);
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 // A stored project called Harbour song with a block in it, then a new blank one open, then Home.
 async function showHomeWithHarbourSong() {
@@ -30,10 +55,24 @@ test("a card with blocks shows a picture of them, not its plugins' icons", async
   await showHomeWithHarbourSong();
 
   const card = screen.getByRole('button', { name: /^Harbour song/ });
+  comeIntoView();
 
   await waitFor(() => {
     expect(card.querySelector('img')?.getAttribute('src')).toContain('blocks');
   });
+});
+
+test('a project with a title is read only once its card comes into view', async () => {
+  const { window, harbourId } = await showHomeWithHarbourSong();
+  const read = vi.spyOn(window.projectStorage, 'readStoredProject');
+  fireEvent.click(screen.getByRole('button', { name: 'Close Home' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Home' }));
+  await screen.findByRole('button', { name: /^Harbour song/ });
+  expect(read).not.toHaveBeenCalledWith(harbourId);
+
+  comeIntoView();
+
+  expect(read).toHaveBeenCalledWith(harbourId);
 });
 
 test('a blank project with no title is left out of My projects', async () => {

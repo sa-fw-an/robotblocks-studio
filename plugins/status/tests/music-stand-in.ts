@@ -42,6 +42,14 @@ export const musicStandIn = (pitchNames: PitchNames) => ({
     api.services.provide('music.modes', {
       listModes: () => [{ name: 'minor', semitones: [0, 2, 3, 5, 7, 8, 10] }],
     });
+    api.services.provide('music.settings', {
+      startingMusic: () => ({
+        tempo: 90,
+        meter: { beatsPerBar: 4, beatValue: { top: 1, bottom: 4 } },
+        key: { tonic: 'C', mode: 'major' },
+        instrument: 'sound.flute',
+      }),
+    });
     api.services.provide('music.words', {
       pitchWords: (pitch: { name: string; octave: number }) => pitchWordsIn(pitchNames, pitch),
     });

@@ -56,7 +56,7 @@ test('a kept progression reads back as it was', () => {
     cutOff: [],
   };
 
-  expect(readSavedProgression(progressionToSave(progression))).toEqual(progression);
+  expect(readSavedProgression(progressionToSave(progression, []))).toEqual(progression);
 });
 
 test('kept data with an unknown key or chord reads as nothing', () => {

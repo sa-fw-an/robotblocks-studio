@@ -55,3 +55,22 @@ test('a press on an open dropdown list does not close the panel that holds the d
   expect(close).not.toHaveBeenCalled();
   list.remove();
 });
+
+test('the focus moving out closes the panel, but not on its way in or between the panel and its opener', () => {
+  const makeButton = () => document.createElement('button');
+  const [opener, first, last, next] = [makeButton(), makeButton(), makeButton(), makeButton()];
+  const panel = document.createElement('div');
+  panel.append(first, last);
+  document.body.append(opener, panel, next);
+  const close = vi.fn();
+  renderHook(() => {
+    useCloseOnPressOutside({ current: panel }, close, opener);
+  });
+
+  for (const button of [next, first, last, opener, first]) button.focus();
+  expect(close).not.toHaveBeenCalled();
+  next.focus();
+
+  expect(close).toHaveBeenCalledOnce();
+  for (const element of [opener, panel, next]) element.remove();
+});

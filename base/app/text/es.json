@@ -233,12 +233,25 @@
       "close": "Cerrar Acerca de",
       "name": "RobotBlocks Studio",
       "version": "Versión {version}",
+      "readPrivacy": "Leer sobre la privacidad",
       "licenceTitle": "Licencia",
       "licence": "RobotBlocks Studio es software libre bajo la Licencia Pública General Affero de GNU, versión 3 o posterior (AGPL-3.0-or-later).",
       "licenceMeaning": "En palabras sencillas: cualquiera puede usarlo, estudiarlo, compartirlo y cambiarlo. Quien comparta una copia cambiada, o la ponga en línea para que otros la usen, debe compartir su código con la misma licencia.",
       "thanksTitle": "Agradecimientos",
       "builtOn": "Hecho sobre trabajo de código abierto anterior: algunos proyectos de ejemplo, sonidos, tablas y código vienen de otros proyectos libres. El archivo NOTICE.md, que viene con el código, dice quién los hizo.",
       "translators": "Gracias a todas las personas que tradujeron las palabras a otros idiomas."
+    },
+    "privacy": {
+      "title": "Privacidad",
+      "about": "Qué pasa con lo que haces aquí y con tus datos.",
+      "here": {
+        "title": "En este navegador",
+        "text": "Tus proyectos, sus sonidos e imágenes y tus ajustes se guardan en este navegador, en este dispositivo. Solo salen de él cuando guardas un archivo y se lo das a alguien, o cuando usas una parte de la aplicación nombrada más abajo.\nSi borras los datos de este sitio en el navegador, se pierden. Guarda también como archivos los proyectos que quieras conservar.\nLa aplicación no tiene anuncios ni rastreadores, y no usa cookies."
+      },
+      "server": {
+        "title": "El servidor",
+        "text": "Algunas partes de la aplicación usan un servidor, a cargo de quien puso esta aplicación en línea. Mientras la aplicación está abierta, sigue conectada a él.\nEl servidor ve tu dirección de red, como cualquier sitio web, y la usa para contar cuánto pide cada quien. Guarda las direcciones solo en la memoria. No escribe ninguna en sus archivos ni en su registro.\nSu registro guarda errores. Un error puede nombrar un proyecto o repetir unas pocas palabras de lo que se envió.\nOtros ordenadores del camino, como los del alojamiento web, pueden llevar su propio registro, con direcciones."
+      }
     },
     "settings": {
       "title": "Ajustes",
@@ -328,7 +341,7 @@
     "examples": {
       "title": "Ejemplos",
       "close": "Cerrar Ejemplos",
-      "intro": "Elige un ejemplo para abrir una copia como proyecto nuevo.",
+      "intro": "Elige un ejemplo para abrir una copia.",
       "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
       "opening": "Abriendo…",
       "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo.",
@@ -538,6 +551,18 @@
           "keys": "Alt+flechas",
           "action": "Mover la vista"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Seleccionar todos los bloques"
+        },
+        "selectMore": {
+          "keys": "Mayús+clic",
+          "action": "Seleccionar un bloque o quitarlo de la selección"
+        },
+        "selectBox": {
+          "keys": "Mayús+arrastrar",
+          "action": "Seleccionar los bloques de un recuadro"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Copiar, cortar, pegar, duplicar"
@@ -602,6 +627,8 @@
     "newProject": "Proyecto nuevo",
     "openFile": "Abrir un archivo…",
     "open": "Abrir",
+    "openNow": "Abierto ahora",
+    "mergeIn": "Combinar con este proyecto",
     "rename": "Cambiar nombre",
     "delete": "Borrar",
     "save": "Guardar",
@@ -623,6 +650,7 @@
     "exportAll": "Exportar todo",
     "importBackup": "Importar copia de seguridad…",
     "backupFileName": "robotblocks-copia.zip",
+    "backupImported": "Copia de seguridad importada. Proyectos: {count}.",
     "downloadOldVersion": "Descargar versión anterior",
     "sameProject": "Este proyecto ya está en Mis proyectos:",
     "replace": "Reemplazarlo",
@@ -636,6 +664,8 @@
     "openChoice": {
       "title": "¿Reemplazar o combinar?",
       "words": "Reemplazar abre {title} en lugar de este proyecto. Combinar añade sus bloques a este proyecto; los ajustes de este proyecto se quedan.",
+      "copyKept": "Antes se guarda una copia de este proyecto.",
+      "copyInRecentlyDeleted": "Una copia de este proyecto espera después {days} días en Borrados hace poco.",
       "replace": "Reemplazar",
       "merge": "Combinar",
       "mergeStep": "Combinar un proyecto"
@@ -784,6 +814,7 @@
     "search": "Buscar un complemento",
     "noMatches": "Ningún complemento coincide con tu búsqueda.",
     "reset": "Volver al perfil",
+    "beyondPreset": "Complementos encendidos además del perfil: {count}",
     "turnAllOn": "Encender todos",
     "turnAllOff": "Apagar todos",
     "tagNeeds": "necesita {names}",

@@ -63,11 +63,11 @@ export const QUIET_MEMBER_MS = MINUTE_MS;
 export const EMPTY_ROOM_MS = 10 * MINUTE_MS;
 
 // A school often shares one address, so these fit a few classes at once.
-export const MAKE_ROOM_RULE: RateRule = { most: 30, windowMs: 10 * MINUTE_MS };
-export const MOST_ROOMS_A_CALLER = 50;
-export const JOIN_RULE: RateRule = { most: 60, windowMs: MINUTE_MS };
+export const MAKE_ROOM_RULE: RateRule = { most: 100, windowMs: 10 * MINUTE_MS };
+export const MOST_ROOMS_A_CALLER = 100;
+export const JOIN_RULE: RateRule = { most: 120, windowMs: MINUTE_MS };
 // For each room and address, so one person can't use up the guesses of the whole room.
-export const WRONG_PASSWORD_RULE: RateRule = { most: 10, windowMs: MINUTE_MS };
+export const WRONG_PASSWORD_RULE: RateRule = { most: 30, windowMs: MINUTE_MS };
 // For each room, over all addresses: a guesser with many networks gets no more. Nobody with a pass has to guess.
 export const ROOM_WRONG_PASSWORD_RULE: RateRule = { most: 100, windowMs: MINUTE_MS };
 // For each room and address, so someone turned away can't keep calling the host.

@@ -58,15 +58,12 @@ test.each(['--output=x', ':/Add', 'main^{/Add}', 'HEAD@{1}'])(
   },
 );
 
-test("a branch, and an offer from a remix, need the project's owner", async () => {
+test("an offer from a remix needs the remix's owner", async () => {
   const address = await startPlanet();
   const victim = await createProject(address, { repoName: 'victim-song' });
-  const branch = { repoName: victim.repoName, branchName: 'mine' };
   const offer = { forkRepo: victim.repoName, updatedProjectData: 'bmV3' };
 
-  expect((await sendAs('ben')(address, 'POST', '/createBranch', branch)).status).toBe(403);
   expect((await sendAs('ben')(address, 'POST', '/create-pr', offer)).status).toBe(403);
-  expect((await sendAs(null)(address, 'POST', '/createBranch', branch)).status).toBe(401);
   expect((await sendAs(null)(address, 'POST', '/create-pr', offer)).status).toBe(401);
 });
 
@@ -123,7 +120,7 @@ test('a packed body is refused by every route of Planet that reads one', async (
   const address = await startPlanet();
   const packed = gzipSync(JSON.stringify({ projectData: 'b25l' }));
 
-  for (const path of ['/create', '/fork', '/forkHistory', '/create-pr', '/createBranch']) {
+  for (const path of ['/create', '/fork', '/forkHistory', '/create-pr']) {
     const { status } = await fetch(`${address}${path}`, {
       method: 'POST',
       headers: {
@@ -144,7 +141,7 @@ test('one IPv6 home is one caller for the hourly limits, whichever of its networ
     return (await fetch(`${address}/report`, { method: 'POST', headers, body: '{}' })).status;
   };
 
-  for (let network = 0; network < 5; network += 1) await report(`2001:db8:1:${network}::1`);
+  for (let network = 0; network < 60; network += 1) await report(`2001:db8:1:${network}::1`);
 
   expect(await report('2001:db8:1:ff::1')).toBe(429);
   expect(await report('2001:db8:1:100::1')).toBe(400);

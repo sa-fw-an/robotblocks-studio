@@ -2,12 +2,13 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { ToolAction, ToolMoreMenuProps } from '@rbs/plugin-api';
+import type { DraftKeeper } from '../drafts';
 import { addNotePage, removeNotePage } from '../journal';
-import type { Journal } from '../journal';
+import type { Journal, NotePage } from '../journal';
+import { DeleteDialog } from './delete-dialog';
 import { JournalContents } from './journal-contents';
 import type { JournalPage } from './journal-contents';
-import { LessonPageView, NewNoteForm, NotePageView } from './journal-pages';
-import type { NoteDraft } from './journal-pages';
+import { LessonPageView, NEW_NOTE_BOXES, NewNoteForm, NotePageView } from './journal-pages';
 import { ScreenTabs } from './screen-tabs';
 import type { Half } from './screen-tabs';
 import type { Status } from './status';
@@ -17,6 +18,7 @@ type Find = (key: string) => string;
 type JournalViewProps = {
   find: Find;
   journal: Journal;
+  drafts: DraftKeeper;
   status: Status;
   setStatus: (status: Status) => void;
   changeJournal: (change: (journal: Journal) => Journal) => void;
@@ -24,15 +26,14 @@ type JournalViewProps = {
 };
 
 const CONTENTS: JournalPage = { kind: 'contents' };
-const NO_DRAFT: NoteDraft = { title: '', thought: '' };
 
 type Bar = { main: ToolAction; others: ToolAction[]; more?: ToolMoreMenuProps };
 
 // The journal's pages, the new note being written, and what the action bar does on each page.
 function useJournalPages(props: JournalViewProps) {
-  const { find, setStatus } = props;
+  const { find, drafts, setStatus } = props;
   const [page, setPage] = useState<JournalPage>(CONTENTS);
-  const [draft, setDraft] = useState<NoteDraft>(NO_DRAFT);
+  const [askingToDelete, setAskingToDelete] = useState<string>();
   const changeJournal = (change: (journal: Journal) => Journal, doneWords: string) => {
     props.changeJournal(change);
     setStatus({ words: doneWords, isProblem: false });
@@ -46,23 +47,26 @@ function useJournalPages(props: JournalViewProps) {
     },
   };
   const saveNote = () => {
-    if (draft.title.trim() === '' && draft.thought.trim() === '') {
+    const typedTitle = drafts.read(NEW_NOTE_BOXES.title)?.trim() ?? '';
+    const thought = drafts.read(NEW_NOTE_BOXES.thought)?.trim() ?? '';
+    if (typedTitle === '' && thought === '') {
       setStatus({ words: find('journal.blank'), isProblem: true });
       return;
     }
-    const title = draft.title.trim() === '' ? find('journal.untitled') : draft.title.trim();
-    changeJournal(
-      (before) => addNotePage(before, title, draft.thought.trim()),
-      find('journal.noteSaved'),
-    );
-    setDraft(NO_DRAFT);
+    const title = typedTitle === '' ? find('journal.untitled') : typedTitle;
+    changeJournal((before) => addNotePage(before, title, thought), find('journal.noteSaved'));
+    drafts.write(NEW_NOTE_BOXES.title, undefined);
+    drafts.write(NEW_NOTE_BOXES.thought, undefined);
     setPage(CONTENTS);
   };
   const deleteNote = (id: string) => {
+    setAskingToDelete(undefined);
+    drafts.write(id, undefined);
     changeJournal((before) => removeNotePage(before, id), find('journal.noteDeleted'));
     setPage(CONTENTS);
   };
-  return { page, setPage, draft, setDraft, changeJournal, back, saveNote, deleteNote };
+  const asking = { askingToDelete, setAskingToDelete, deleteNote };
+  return { page, setPage, changeJournal, back, saveNote, ...asking };
 }
 
 type Pages = ReturnType<typeof useJournalPages>;
@@ -94,14 +98,14 @@ function makeBar(pages: Pages, find: Find): Bar {
     label: find('journal.deleteNote'),
     icon: 'trash',
     act: () => {
-      pages.deleteNote(page.id);
+      pages.setAskingToDelete(page.id);
     },
   };
   return { main: pages.back, others: [], more: { label: find('lesson.more'), items: [remove] } };
 }
 
 function ShownPage({ props, pages }: { props: JournalViewProps; pages: Pages }): ReactNode {
-  const { find, journal } = props;
+  const { find, journal, drafts } = props;
   const { page, changeJournal } = pages;
   if (page.kind === 'contents') {
     return (
@@ -111,17 +115,30 @@ function ShownPage({ props, pages }: { props: JournalViewProps; pages: Pages }):
       </>
     );
   }
-  if (page.kind === 'new')
-    return <NewNoteForm find={find} draft={pages.draft} change={pages.setDraft} />;
+  if (page.kind === 'new') return <NewNoteForm find={find} drafts={drafts} />;
   if (page.kind === 'lesson') {
     const lessonPage = journal.lessonPages[String(page.lesson)];
     if (lessonPage === undefined) return null;
-    return <LessonPageView page={lessonPage} find={find} changeJournal={changeJournal} />;
+    return <LessonPageView page={lessonPage} {...{ find, changeJournal, drafts }} />;
   }
   const notePage = journal.notePages.find((each) => each.id === page.id);
   if (notePage === undefined) return null;
+  return <NotePageView key={notePage.id} page={notePage} {...{ find, changeJournal, drafts }} />;
+}
+
+function DeleteNoteDialog({ page, pages, find }: { page: NotePage; pages: Pages; find: Find }) {
   return (
-    <NotePageView key={notePage.id} page={notePage} find={find} changeJournal={changeJournal} />
+    <DeleteDialog
+      find={find}
+      title={find('journal.deleteNoteTitle')}
+      question={find('journal.deleteNoteQuestion').replace('{title}', () => page.title)}
+      done={() => {
+        pages.deleteNote(page.id);
+      }}
+      cancel={() => {
+        pages.setAskingToDelete(undefined);
+      }}
+    />
   );
 }
 
@@ -129,6 +146,7 @@ function ShownPage({ props, pages }: { props: JournalViewProps; pages: Pages }):
 export function JournalView(props: JournalViewProps): ReactNode {
   const pages = useJournalPages(props);
   const bar = makeBar(pages, props.find);
+  const asked = props.journal.notePages.find((page) => page.id === pages.askingToDelete);
   return (
     <div className="rbs-tool-recipe">
       <ToolActions main={bar.main} others={bar.others} more={bar.more} />
@@ -136,6 +154,7 @@ export function JournalView(props: JournalViewProps): ReactNode {
         <ShownPage props={props} pages={pages} />
       </div>
       <ToolStatusLine words={props.status.words} isProblem={props.status.isProblem} />
+      {asked !== undefined && <DeleteNoteDialog page={asked} pages={pages} find={props.find} />}
     </div>
   );
 }

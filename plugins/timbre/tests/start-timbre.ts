@@ -1,5 +1,5 @@
 import { makeBaseStandIns } from '@rbs/kernel';
-import type { Booking, EditStep, Project, ProjectBlock } from '@rbs/plugin-api';
+import type { BlockId, Booking, EditStep, Project, ProjectBlock } from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import {
   makePlugin,
@@ -22,11 +22,20 @@ export type SoundCalls = {
   previews: Omit<NoteBooking, 'at'>[];
   tunes: (readonly PreviewStep[])[];
   stopCount: number;
+  // The blocks it asked the editor to show.
+  shown: BlockId[];
 };
 
 /** A sound service that only writes down what it is asked. */
 function makeFakeSound(): { sound: SoundService; calls: SoundCalls } {
-  const calls: SoundCalls = { registered: [], loaded: [], previews: [], tunes: [], stopCount: 0 };
+  const calls: SoundCalls = {
+    registered: [],
+    loaded: [],
+    previews: [],
+    tunes: [],
+    stopCount: 0,
+    shown: [],
+  };
   const sound: SoundService = {
     registerInstrument: (name, source) => calls.registered.push([name, source]),
     listInstruments: () => [],
@@ -76,6 +85,7 @@ export async function startTimbre(project: Project, bookings: Booking[] = []) {
   const shown = { project };
   const base = makeBaseStandIns();
   base.findText = (fullKey) => fullKey;
+  base.tools.showBlock = (id) => calls.shown.push(id);
   base.program = {
     read: () => shown.project,
     apply: (step) => steps.push(step),

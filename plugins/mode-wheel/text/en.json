@@ -77,7 +77,7 @@
   "changeIt": "Change it",
   "hint": "Click a step on the wheel to add it or take it away. Do always stays.",
   "status": "{mode}: {count} notes, steps {gaps}",
-  "made": "Made the mode blocks. Undo takes them back.",
+  "made": "Made the mode blocks. Undo in the top bar takes them back.",
   "exportScala": "Save as .scl file",
   "exportJson": "Save as .json file",
   "importMode": "Import a .scl or .json file",

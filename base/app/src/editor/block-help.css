@@ -29,6 +29,8 @@
 .rbs-block-help-picture {
   flex: none;
   max-width: 100%;
+  /* Half of a block's outline is drawn outside its shape, so it has this much room. */
+  padding: 1px;
   overflow: hidden;
 }
 
@@ -44,6 +46,6 @@
   gap: 0.125rem;
 }
 
-.rbs-block-help-words span {
+.rbs-block-help-words > span {
   color: var(--ui-muted);
 }

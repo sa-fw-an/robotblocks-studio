@@ -124,7 +124,6 @@
     "waitingNote": "這裡有 {count} 個存檔在等待同步。還可以再等 {room} 個。",
     "share": "分享到星球…",
     "hide": "從星球移除…",
-    "branch": "建立分支…",
     "duplicate": "複製一份",
     "offer": "提供我的修改…",
     "download": "下載",
@@ -290,14 +289,6 @@
     "confirm": "檢舉",
     "cancel": "取消"
   },
-  "branchDialog": {
-    "title": "建立分支",
-    "body": "分支是「{title}」的第二條時刻路線，從它最新的時刻開始，讓你試試新點子。",
-    "name": "分支名稱",
-    "hint": "更快的鼓",
-    "confirm": "建立",
-    "cancel": "取消"
-  },
   "offerDialog": {
     "title": "要提供你的修改嗎？",
     "body": "打開的專案會送到「{title}」，也就是你改編的原始專案，變成它的作者可以採用的修改。",
@@ -342,7 +333,6 @@
     "wentBack": "已回到那個時刻。復原可以把你的修改找回來。",
     "cleared": "你的修改已經復原。再按復原可以把它們找回來。",
     "removed": "已移除。",
-    "branched": "分支已建立。",
     "offered": "你的修改已經提供出去。它的作者可以採用。",
     "offerClosed": "已拒絕這個修改。",
     "signedIn": "你已登入。",

@@ -6,6 +6,7 @@ import type { PaletteMoving } from '../access/edit-rules';
 import type { Spot } from '../spots';
 import { BlocksLinkContext } from '../window/rail/blocks-link';
 import type { BlockEditor } from './block-editor';
+import { findClearView } from './block-in-view';
 import { BlockPicture } from './block-parts';
 import { makeNewBlock } from './block-steps';
 import { cancelDrag, clientPoint, endDrag, findGrab, moveDrag, startDrag } from './drag-control';
@@ -16,7 +17,7 @@ import type { MovingBlocks } from './moving-blocks';
 import { followPress } from './pointer-press';
 import { toWorld } from './workspace-view';
 
-// A block added with a tap or Enter lands near the top-left of the view, below any stack already there.
+// A block added with a tap or Enter lands near the top-left of the clear part of the view, below any stack already there.
 const ADD_MARGIN = 40;
 
 /** A new block with its slots' defaults, as a palette row adds it. */
@@ -35,7 +36,9 @@ export function addToView(editor: BlockEditor, makeMoving: MakeMoving): void {
   const moving = makeMoving();
   if (moving === undefined) return;
   const project = editor.source.read();
-  const corner = toWorld(editor.workspace.getState().camera, { x: ADD_MARGIN, y: ADD_MARGIN });
+  const clear = findClearView(editor);
+  const inView = { x: (clear?.left ?? 0) + ADD_MARGIN, y: (clear?.top ?? 0) + ADD_MARGIN };
+  const corner = toWorld(editor.workspace.getState().camera, inView);
   const start = { x: Math.round(corner.x), y: Math.round(corner.y) };
   const at = findOpenPlace(editor.layoutsFor(project), start, editor.layoutMoving(project, moving));
   const spot: Spot = { kind: 'newStack', x: at.x, y: at.y };

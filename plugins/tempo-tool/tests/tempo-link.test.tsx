@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { showTempo, showTempoIn } from './show-tempo';
@@ -39,6 +39,25 @@ test("the tool opens at the tempo of the program's only tempo block, and updates
   });
   expect(record.written).toEqual([]);
   expect(screen.getByRole('status').textContent).toContain('Updated the tempo blocks');
+});
+
+test('a tempo typed in the block shows in the tool, so Update blocks never puts the old one back', async () => {
+  const blocks = oneTempoBlock();
+  const record = await showTempoIn({ blocks });
+  fireEvent.click(screen.getByRole('button', { name: 'Faster' }));
+
+  blocks.b1 = { name: 'music.master-tempo', slots: { bpm: 60, 'beat-value': '1/4' } };
+  await act(async () => {
+    record.tellProjectChanged();
+    await Promise.resolve();
+  });
+  expect(tempoShown()).toBe('60');
+  cleanup();
+
+  blocks.b1 = { name: 'music.master-tempo', slots: { bpm: 80, 'beat-value': '1/4' } };
+  const setup = [{ id: 'b2', block: { name: 'music.set-tempo', slots: { bpm: 90 } } }];
+  await showTempoIn({ setup, blocks, saved: record.kept.at(-1) });
+  expect(tempoShown()).toBe('80');
 });
 
 test('with the live link on, each change is typed in the block at once', async () => {

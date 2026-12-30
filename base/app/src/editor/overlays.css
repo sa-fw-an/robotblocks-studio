@@ -35,8 +35,17 @@
   cursor: pointer;
 }
 
+/* Greys only its icon, so its tip stays easy to read. */
+.rbs-square-button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.rbs-square-button[aria-disabled='true'] .rbs-icon {
+  opacity: 0.4;
+}
+
 @media (hover: hover) {
-  .rbs-square-button:hover {
+  .rbs-square-button:not([aria-disabled='true']):hover {
     background: var(--rbs-surface-hover);
     color: var(--ui-text);
   }

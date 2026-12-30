@@ -49,10 +49,10 @@ test('every slide has a picture, hidden from screen readers and inert, since the
   }
 });
 
-test("the run slides draw the toolbar's own Play, Stop, Step and speed icons", () => {
+test("the run slides draw the toolbar's own Play, Stop, Pause, Step and speed icons", () => {
   const picture = showPicture('play');
 
-  for (const name of ['play', 'stop', 'step', 'dial'] as const) {
+  for (const name of ['play', 'stop', 'pause', 'step', 'dial'] as const) {
     expect(iconPathIn(picture, name), name).toBe(windowIconPath(name));
   }
 });

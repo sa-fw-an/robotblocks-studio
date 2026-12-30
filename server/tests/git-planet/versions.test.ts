@@ -29,5 +29,5 @@ test('looking at the list of versions does not use up the calls that open a vers
   await callsLeft('/commitHistory');
 
   expect(await callsLeft('/commitHistory')).toBe(2998);
-  expect(await callsLeft('/getProjectData')).toBe(599);
+  expect(await callsLeft('/getProjectData')).toBe(2399);
 });
