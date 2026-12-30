@@ -13,6 +13,7 @@ const PROBLEM_KEYS: Readonly<Record<string, string>> = {
   'room-full': 'problems.roomFull',
   'door-full': 'problems.doorFull',
   'server-full': 'problems.serverFull',
+  busy: 'problems.serverFull',
   'too-big': 'problems.tooBig',
   'too-many': 'problems.tooMany',
   'wrong-password': 'problems.wrongPassword',
