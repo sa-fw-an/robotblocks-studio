@@ -137,6 +137,18 @@ test('one account can make only so many offers in a day, from however many addre
   expect(await offerAs('ben', address, 'popular-song', 'dHdv')).toBe(200);
 });
 
+test('a second offer from the same remix takes the place of the first', async () => {
+  const { address, offer } = await startWithRemix('twice-song');
+  shareOnPlanet('twice-song');
+  await offer('dHdv');
+  await offerAs('ben', address, 'twice-song', 'dHdv');
+
+  expect(await offer('dGhyZWU=')).toBe(200);
+
+  const offers = await readOffers(address, 'twice-song');
+  expect(offers.map((each) => fieldOf(each, 'projectData')).sort()).toEqual(['dGhyZWU=', 'dHdv']);
+});
+
 test('offers have a small space of their own, and the owner can still save when it is full', async () => {
   const { address, mine, offer } = await startWithRemix('full-song');
   shareOnPlanet('full-song');

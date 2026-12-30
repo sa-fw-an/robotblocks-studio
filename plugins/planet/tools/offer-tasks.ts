@@ -1,4 +1,5 @@
 import type { PluginApi } from '@rbs/plugin-api';
+import { changeMine } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
 import type { Offer } from '../read-versions';
 import { saveToText, textToSave } from '../save-text';
@@ -29,6 +30,9 @@ export async function openOfferTask(parts: TaskParts, target: MyProject, offer: 
   );
   if (isReplaced) {
     trackIfMine(parts, target.repoName, target.here);
+    planet.remember((memory) =>
+      changeMine(memory, target.repoName, (mine) => ({ ...mine, taking: offer.number })),
+    );
     planet.markUnsaved();
   }
   return problem ?? 'done.offerOpened';

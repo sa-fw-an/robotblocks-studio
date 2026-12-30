@@ -1,6 +1,6 @@
 import { fieldOf } from '../../json.ts';
 import { getGitHost } from '../lib/choose-git-host.ts';
-import type { GitHost } from '../lib/git-host.ts';
+import type { GitHost, PullRequest } from '../lib/git-host.ts';
 import { getRepoName } from '../lib/get-repo-name.ts';
 import { getRepoJson } from '../lib/repo-file.ts';
 import { inTurn } from '../lib/turns.ts';
@@ -52,7 +52,8 @@ async function openOffer(host: GitHost, baseRepo: string, branch: string, offer:
   });
 }
 
-/** Opens a pull request on the project a fork came from, which puts the fork's new save in its projectData.json. */
+/** Opens a pull request on the project a fork came from, which puts the fork's new save in its projectData.json. It takes
+ * the place of an older one from the same fork. */
 export async function createPRFromFork(offer: ForkOffer) {
   const { forkRepo, updatedProjectData, username, caller } = offer;
   const host = getGitHost();
@@ -61,7 +62,9 @@ export async function createPRFromFork(offer: ForkOffer) {
   // One at a time per project, so offers sent together can't slip past the limits.
   return inTurn(`offers to ${baseRepo}`, async () => {
     const open = await host.listOpenPulls(baseRepo);
-    checkOffer({ baseRepo, username, caller, bytes: save.length }, open);
+    const isOlder = ({ body }: PullRequest) => body === `${OFFER_FROM}${forkRepo}`;
+    const others = open.filter((pull) => !isOlder(pull));
+    checkOffer({ baseRepo, username, caller, bytes: save.length }, others);
     const newBranch = await makeBranchFromMain(host, baseRepo);
     const opened = await openOffer(host, baseRepo, newBranch, { save, forkRepo }).catch(
       async (error: unknown) => {
@@ -70,6 +73,7 @@ export async function createPRFromFork(offer: ForkOffer) {
         throw error;
       },
     );
+    for (const { number } of open.filter(isOlder)) await host.closePull(baseRepo, number);
     await countOffers(baseRepo);
     return opened;
   });

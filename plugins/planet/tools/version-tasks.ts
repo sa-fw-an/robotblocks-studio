@@ -10,8 +10,9 @@ import { NO_ANSWER, SIGN_IN } from '../planet-request';
 import type { Answer } from '../planet-request';
 import type { PlanetState } from '../planet-state';
 import { saveVersion } from '../project-calls';
+import type { Owned } from '../project-calls';
 import { saveToText, textToSave } from '../save-text';
-import { fetchSaveAt } from '../version-calls';
+import { closeOffer, fetchSaveAt } from '../version-calls';
 import { syncAndTell } from '../watch-online';
 import type { Moment } from './moments';
 import { idOf } from './moments';
@@ -50,6 +51,15 @@ async function isBehindDrafts({ api, planet }: TaskParts, { repoName }: MyProjec
   return hasDraftToSend(planet, repoName);
 }
 
+// The moment just saved has the changes of the offer that was opened, so that one no longer waits.
+async function closeTaken(parts: TaskParts, owned: Owned, number: number) {
+  const answer = await closeOffer(parts.server, owned, number);
+  if (!answer.isOk && answer.problem === NO_ANSWER) return;
+  parts.planet.remember((memory) =>
+    changeMine(memory, owned.repoName, (mine) => ({ ...mine, taking: null })),
+  );
+}
+
 async function sendMoment(parts: TaskParts, moment: MomentToSave, asked: MyProject) {
   const { project } = moment;
   const target = findIfOpen(parts.planet.readMemory(), asked, project.id);
@@ -69,6 +79,7 @@ async function sendMoment(parts: TaskParts, moment: MomentToSave, asked: MyProje
     );
     parts.planet.places.noteSaved(project, answer.value);
     parts.planet.markSaved(project);
+    if (target.taking !== null) await closeTaken(parts, owned, target.taking);
     return 'done.momentSaved';
   });
 }
@@ -158,7 +169,7 @@ export async function goBackTask(parts: TaskParts, target: MyProject, moment: Mo
   parts.planet.places.note(open, here);
   parts.planet.remember((memory) => {
     const { repoName } = findIfOpen(memory, target, open.id) ?? target;
-    return changeMine(memory, repoName, (mine) => ({ ...mine, here }));
+    return changeMine(memory, repoName, (mine) => ({ ...mine, here, taking: null }));
   });
   parts.planet.markSaved(open);
   return 'done.wentBack';
@@ -168,6 +179,9 @@ export async function goBackTask(parts: TaskParts, target: MyProject, moment: Mo
 export async function clearChangesTask(parts: TaskParts, target: MyProject, here: Moment) {
   const problem = await restore(parts, target, here);
   if (problem !== undefined) return problem;
+  parts.planet.remember((memory) =>
+    changeMine(memory, target.repoName, (mine) => ({ ...mine, taking: null })),
+  );
   parts.planet.markSaved(parts.api.program.read());
   return 'done.cleared';
 }

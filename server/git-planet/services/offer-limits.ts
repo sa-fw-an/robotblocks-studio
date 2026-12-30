@@ -18,7 +18,8 @@ type Offered = { count: number; bytes: number };
 // What each sender offered to each project today, in memory only: no address is written to disk.
 const offered = { day: 0, bySender: new Map<string, Offered>() };
 
-/** Throws 413 or 429 when an offer is too big, or too many wait on the project or came from this sender today. */
+/** Throws 413 or 429 when an offer is too big, or too many wait on the project or came from this sender today. `open` are
+ * the offers that stay once this one is made. */
 export function checkOffer(offer: NewOffer, open: PullRequest[]): void {
   const { baseRepo, username, caller, bytes } = offer;
   if (bytes > MOST_OFFER_BYTES) throw httpError(413, 'offer-too-big');

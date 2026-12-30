@@ -66,7 +66,7 @@ export function trackIfMine({ api, planet }: TaskParts, repoName: string, here: 
   const mine = myProjects(planet.readMemory()).find((each) => each.repoName === repoName);
   if (mine === undefined) return;
   const opened = api.program.read();
-  planet.remember((memory) => addMine(memory, { ...mine, project: opened.id, here }));
+  planet.remember((memory) => addMine(memory, { ...mine, project: opened.id, here, taking: null }));
   planet.markSaved(opened);
 }
 
