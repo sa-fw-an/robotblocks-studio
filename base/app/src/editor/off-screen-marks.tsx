@@ -47,7 +47,9 @@ function markFor(layout: StackLayout, camera: Camera, size: Edges): OffScreenMar
   const isOnSide = side === 'start' || side === 'end';
   const middle = isOnSide ? (box.top + box.bottom) / 2 : (box.left + box.right) / 2;
   const length = isOnSide ? size.height : side === 'down' ? size.bottomEnd : size.width;
-  const along = clamp(middle - MARK_SIZE / 2, CORNER_GAP, length - CORNER_GAP - MARK_SIZE);
+  const farthest = Math.max(0, length - CORNER_GAP - MARK_SIZE);
+  // With little room before the workspace buttons, a mark goes nearer the corner instead of under them.
+  const along = clamp(middle - MARK_SIZE / 2, Math.min(CORNER_GAP, farthest), farthest);
   const topBox = layout.boxes.find((candidate) => candidate.id === layout.top);
   const words = topBox === undefined ? '' : boxWords(topBox);
   return { top: layout.top, words, side, along, beyond };
