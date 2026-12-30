@@ -280,3 +280,14 @@ test('opening a project closes Planet, so its blocks show', async () => {
   });
   expect(notify).toHaveBeenCalledWith(expect.objectContaining({ words: 'Opened.' }));
 });
+
+test('a Remix that was not opened says the copy is in My projects', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  fakeServer(REMIXED);
+  await showPlanet({ files: { openProject: () => Promise.resolve(false) } });
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Remix' }));
+
+  const words = await screen.findAllByText('Your remix is in My projects. Nothing was opened.');
+  expect(words.length).toBeGreaterThan(0);
+});

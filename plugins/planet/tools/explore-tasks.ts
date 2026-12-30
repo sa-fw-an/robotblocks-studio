@@ -53,6 +53,7 @@ async function openRemix(
   const credit = { repoName: source.repoName, title: source.title };
   planet.remember((memory) => addMine(memory, newMine(made, tracks, credit)));
   if (tracks !== null) planet.markSaved(api.program.read());
+  if (problem === 'done.notOpened') return 'done.remixNotOpened';
   if (problem !== undefined) return problem;
   return tracks === null ? 'done.remixKept' : 'done.remixOpened';
 }

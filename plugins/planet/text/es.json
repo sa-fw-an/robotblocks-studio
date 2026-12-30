@@ -323,6 +323,7 @@
     "notOpened": "No se abrió nada.",
     "remixOpened": "Tu remezcla está abierta y seguida. Dice quién hizo la primera.",
     "remixKept": "Tu remezcla está en Mis proyectos.",
+    "remixNotOpened": "Tu remezcla está en Mis proyectos. No se abrió nada.",
     "tracked": "Empezó el seguimiento. Se guarda cada momento que marcas.",
     "trackWaiting": "Estás sin conexión. El seguimiento empieza cuando vuelvas a estar en línea.",
     "shared": "Compartido en Planeta.",

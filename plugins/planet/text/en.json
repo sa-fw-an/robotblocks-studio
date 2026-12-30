@@ -323,6 +323,7 @@
     "notOpened": "Nothing was opened.",
     "remixOpened": "Your remix is open and tracked. It says who made the original.",
     "remixKept": "Your remix is in My projects.",
+    "remixNotOpened": "Your remix is in My projects. Nothing was opened.",
     "tracked": "Tracking started. Every moment you save is kept.",
     "trackWaiting": "You are offline. Tracking starts when you are back online.",
     "shared": "Shared on Planet.",
