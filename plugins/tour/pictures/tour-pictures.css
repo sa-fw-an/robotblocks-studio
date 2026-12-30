@@ -133,7 +133,7 @@
 
 .tour-block-words,
 .tour-value-words {
-  font-family: sans-serif;
+  font-family: var(--rbs-block-font);
   font-size: 15px;
   dominant-baseline: central;
 }
