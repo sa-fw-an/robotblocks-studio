@@ -46,7 +46,7 @@
 .rhythm-maker-ruler {
   display: grid;
   flex: 1 1 2.75rem;
-  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-columns: 9.5rem minmax(0, 1fr);
   gap: 0.5rem;
   min-height: 2.75rem;
   max-height: 6rem;
