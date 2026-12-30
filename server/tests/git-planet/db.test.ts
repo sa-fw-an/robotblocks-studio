@@ -30,6 +30,13 @@ test.each(['createdAt', 'likes', 'downloads', 'projectName'])(
   },
 );
 
+test('a page of one tag does not count its projects again each time', () => {
+  const listTagged = () => getAllRepositories(FIRST_PAGE, 'createdAt', 'rock');
+  listTagged();
+
+  expect(plansOf(listTagged)).toHaveLength(1);
+});
+
 test("a maker's projects are found by their names, without reading everyone's", () => {
   for (const plan of plansOf(() => getMakerProjects('ana', FIRST_PAGE))) {
     expect(plan).toContain('SEARCH projects USING INDEX sqlite_autoindex_projects_1 (repoName=?)');
