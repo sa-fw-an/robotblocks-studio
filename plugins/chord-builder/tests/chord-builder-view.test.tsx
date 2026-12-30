@@ -130,6 +130,7 @@ test('pressing a beat places the picked chord, plays it and keeps it for its too
     mode: 'major',
     beatsPerBar: 4,
     beats: ['', 'IV', '', ''],
+    made: [],
   });
 });
 
@@ -166,6 +167,21 @@ test('after Make blocks the status line says what it made and that undo takes th
 
   expect(screen.getByRole('status').textContent).toBe(
     'Made the chord blocks. Undo takes them back.',
+  );
+});
+
+test('pressing Make blocks again writes over the blocks made before, and says so', async () => {
+  const record = await showChordBuilder({ bars: 1 });
+  fireEvent.click(beat(1, 1, 'empty'));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Update blocks' }));
+
+  expect(record.writtenOver).toEqual([[], ['new1']]);
+  expect(record.shown).toEqual(['new1', 'new1']);
+  expect(record.keptWork.at(-1)).toMatchObject({ made: ['new1'] });
+  expect(screen.getByRole('status').textContent).toBe(
+    'Updated the chord blocks. Undo takes it back.',
   );
 });
 
