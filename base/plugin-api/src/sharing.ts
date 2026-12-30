@@ -1,7 +1,7 @@
 import type { EditStep, Position } from './edit-steps';
 import type { BlockId } from './project';
 
-/** An edit step made here that the others don't have yet. Its id is unique in this sharing. */
+/** An edit step made here that the others don't have yet. No other step has its id. */
 export type WaitingStep = { id: string; step: EditStep };
 
 /** An edit step the server has numbered. It comes from outside, so the base checks it before it is used. */
@@ -32,6 +32,8 @@ export type SharingOptions = {
   seq: number;
   /** The project.json text the others have after step `seq`, to put in place of the open project's blocks, like when joining again. It ends the undo history. */
   agreedText?: string;
+  /** Steps made here before that the others don't have yet, to put back on top, like after a reload. One that no longer fits is dropped. */
+  waiting?: readonly WaitingStep[];
   /** Called after each edit made here. */
   onWaiting: () => void;
 };

@@ -26,8 +26,8 @@ export const NOT_SHARED = 'problems.notShared';
 
 // What a route says went wrong, more exactly than a status can, and the text key for it.
 const CODE_PROBLEMS: Readonly<Record<string, string>> = {
-  'bad-username': 'account.usernameHint',
-  'short-password': 'account.passwordHint',
+  'bad-username': 'problems.badUsername',
+  'short-password': 'problems.shortPassword',
   'username-taken': 'problems.usernameTaken',
   'easy-password': 'problems.easyPassword',
   'wrong-name-or-password': 'problems.wrongPassword',

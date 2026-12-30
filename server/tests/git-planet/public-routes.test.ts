@@ -6,7 +6,7 @@ import { readConfig } from '../../config.ts';
 import { fieldOf } from '../../json.ts';
 import { planet } from '../../routes/planet.ts';
 import { useTemporaryLocalGithub } from './local-folder.ts';
-import { moveTimeOn, send, startPlanet } from './planet-server.ts';
+import { moveTimeOn, send, sendAs, startPlanet } from './planet-server.ts';
 
 // No mocks: these run against the local stand-in for GitHub, the default.
 const localGithub = useTemporaryLocalGithub();
@@ -147,6 +147,29 @@ test('the list of tags has none that only a hidden project uses', async () => {
   expect(JSON.stringify(body)).not.toContain('my-secret-tag');
 });
 
+test.each([
+  ['POST', '/publish', 10],
+  ['PUT', '/toggleVisibility', 20],
+] as const)(
+  'one account may call %s %s only %i times an hour, and a class at one address many more',
+  async (method, path, most) => {
+    const address = await startPlanet();
+    const body = { repoName: 'none', visible: true };
+    const statuses: number[] = [];
+    for (let call = 0; call <= most; call += 1) {
+      statuses.push((await send(address, method, path, body)).status);
+    }
+
+    expect(statuses.slice(0, most)).not.toContain(429);
+    expect(statuses[most]).toBe(429);
+    // Signed out, the calls count for the address, which has 150 with those above.
+    const signedOut = sendAs(null);
+    const left = 150 - statuses.length;
+    for (let call = 0; call < left; call += 1) await signedOut(address, method, path, body);
+    expect((await sendAs('ben')(address, method, path, body)).status).toBe(429);
+  },
+);
+
 test('the list of tags has only the ten used most', async () => {
   const address = await startPlanet();
   for (let tag = 0; tag < 12; tag += 1) addProject(`tag-song-${tag}`, { theme: `often,tag${tag}` });
@@ -172,46 +195,17 @@ test('the tags are counted once for everyone within a few seconds, then again', 
   expect(body).toMatchObject({ data: { 'brand-new': { usageCount: 20 } } });
 });
 
-test('publish allows 10 calls an hour from one caller, then answers 429', async () => {
+test('report allows 60 calls an hour from one caller, then answers 429', async () => {
   const address = await startPlanet();
   const statuses: number[] = [];
-  for (let call = 0; call < 11; call += 1) {
-    statuses.push((await send(address, 'POST', '/publish', { repoName: 'none', key: 'k' })).status);
-  }
-
-  expect(statuses.slice(0, 10)).not.toContain(429);
-  expect(statuses[10]).toBe(429);
-});
-
-test('report allows 5 calls an hour from one caller, then answers 429', async () => {
-  const address = await startPlanet();
-  const statuses: number[] = [];
-  for (let call = 0; call < 6; call += 1) {
+  for (let call = 0; call < 61; call += 1) {
     statuses.push((await send(address, 'POST', '/report', { repoName: 'some-song' })).status);
   }
 
-  expect(statuses).toEqual([200, 200, 200, 200, 200, 429]);
+  expect(statuses.slice(0, 60).every((status) => status === 200)).toBe(true);
+  expect(statuses[60]).toBe(429);
   const issues: unknown = JSON.parse(
     readFileSync(join(localGithub, 'issues', 'local', 'planet-moderation.json'), 'utf8'),
   );
-  expect(issues).toHaveLength(5);
-});
-
-test('toggleVisibility allows 20 calls an hour from one caller, then answers 429', async () => {
-  const address = await startPlanet();
-  const statuses: number[] = [];
-  for (let call = 0; call < 21; call += 1) {
-    statuses.push(
-      (
-        await send(address, 'PUT', '/toggleVisibility', {
-          repoName: 'none',
-          key: 'k',
-          visible: true,
-        })
-      ).status,
-    );
-  }
-
-  expect(statuses.slice(0, 20)).not.toContain(429);
-  expect(statuses[20]).toBe(429);
+  expect(issues).toHaveLength(60);
 });

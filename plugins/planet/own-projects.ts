@@ -46,11 +46,11 @@ async function claimWithKeys(parts: AccountParts, { username, token }: Session):
   return claimed;
 }
 
-// The server knows only the source's repo, so its title is the one kept here, if any.
+// The title kept here still names a source that is not shared any more, which the server doesn't name.
 function creditOf(own: OwnProject, kept: MyProject | undefined): Credit | null {
   if (own.remixedFrom === '') return null;
   if (kept?.remixedFrom?.repoName === own.remixedFrom) return kept.remixedFrom;
-  return { repoName: own.remixedFrom, title: own.remixedFrom };
+  return { repoName: own.remixedFrom, title: own.remixedTitle || own.remixedFrom };
 }
 
 function withOwn(own: OwnProject, kept: MyProject | undefined, username: string): MyProject {

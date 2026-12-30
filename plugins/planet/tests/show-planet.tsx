@@ -238,6 +238,7 @@ export const TRACKED = {
   isShown: false,
   offers: 0,
   here: null,
+  taking: null,
   recent: [],
 };
 

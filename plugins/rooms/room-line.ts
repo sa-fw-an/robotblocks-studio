@@ -12,6 +12,7 @@ export const QUIET_LIMIT_MS = 60_000;
 
 /** What an open room tells the plugin. */
 export type RoomEvents = {
+  /** The connection is there, or a try to get it failed. */
   onLive: (isLive: boolean) => void;
   onPeople: (people: RoomPeople) => void;
   /** Everyone who waits to come in. Only the host hears it. */
@@ -28,14 +29,16 @@ export type RoomEvents = {
   onSeat: (seat: Seat) => void;
   /** The room is over for this app. `problem` is the text key that says why. */
   onEnd: (problem: string) => void;
+  /** This app is no longer in the room, whatever the reason. */
+  onClose: () => void;
 };
 
 /** An open room: the shared project, and the event stream that brings its steps. */
 export type RoomLine = {
   api: PluginApi;
   server: ServerCheckService;
-  // The server's address when the room opened.
-  address: string;
+  // The server's address, or undefined after a reload, until the server is found.
+  address: string | undefined;
   name: string;
   events: RoomEvents;
   seat: Seat;
@@ -81,6 +84,7 @@ export function closeLine(line: RoomLine): void {
   line.places.stop();
   line.api.sharing.showPeople([]);
   line.shared.stop();
+  line.events.onClose();
 }
 
 /** Closes the room because it is over for this app, and says why. */

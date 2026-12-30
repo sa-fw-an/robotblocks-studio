@@ -116,7 +116,6 @@
     "waitingNote": "Kaypi waqaychasqa {count} kuskachanapaq suyashanku. {room} aswanraq suyayta atinku.",
     "share": "Planetapi rakinakuy…",
     "hide": "Planetamanta hurquy…",
-    "branch": "Huk k’allmata ruway…",
     "duplicate": "Iskay kuti ruway",
     "offer": "T’ikrasqaykunata haywariy…",
     "download": "Uraykachiy",
@@ -219,14 +218,6 @@
     "confirm": "Willay",
     "cancel": "Cancelar"
   },
-  "branchDialog": {
-    "title": "Huk k’allmata ruway",
-    "body": "K’allmaqa “{title}” nisqapaq pachakunapa iskay kaq siq’inmi, aswan musuq pachanmanta qallarispa, huk yuyayta pruebanaykipaq.",
-    "name": "K’allmapa sutin",
-    "hint": "utqay-tankarkuna",
-    "confirm": "K’allmata ruway",
-    "cancel": "Cancelar"
-  },
   "offerDialog": {
     "title": "T’ikrasqaykikunata haywarinkichu?",
     "body": "Kichasqa proyectoqa “{title}” nisqaman rin, qampa chaqrusqayki proyectoman, ruwaqnin hap’iyta atinan t’ikraykuna hina.",
@@ -271,7 +262,6 @@
     "wentBack": "Chay pachaman kutirqan. Paskayqa t’ikrasqaykikunata kutichimun.",
     "cleared": "T’ikrasqaykikunaqa paskasqam. Paskayqa kutichimun.",
     "removed": "Qichusqañam.",
-    "branched": "K’allma ruwasqa.",
     "offered": "T’ikrasqaykikunaqa haywarisqam. Ruwaqnin hap’iyta atin.",
     "offerClosed": "Haywarisqa t'ikrayqa mana chaskisqachu.",
     "signedIn": "Yaykurqankiña.",

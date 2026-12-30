@@ -12,6 +12,7 @@ type MomentDialogProps = {
   projectTitle: string;
   // Save and go back, when it opened from the unsaved-changes question.
   isBeforeGoingBack: boolean;
+  status: ReactNode;
   save: (message: string) => void;
   cancel: () => void;
 };
@@ -42,6 +43,7 @@ export function MomentDialog(props: MomentDialogProps): ReactNode {
           change={setMessage}
           mostChars={MOST_MESSAGE_CHARS}
         />
+        {props.status}
       </div>
     </DialogBox>
   );

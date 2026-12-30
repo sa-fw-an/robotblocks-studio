@@ -63,7 +63,7 @@ A server that offered the feature and then goes away hides nothing, so a chat or
 
 - `waiting()` gives the steps made here that have no number yet. Send them with `seq()`, the count of numbered steps this app has. If the server has newer ones, take those in first, then send again.
 - `receive(steps)` takes in the next numbered steps, your own too. It puts the waiting steps back on top, and gives how many no longer fitted and were `dropped`.
-- When `receive` throws, this app's project differs from the others'. Get the project from the server again and start with it as `agreedText`.
+- When `receive` throws, this app's project differs from the others'. Get the project from the server again and start with it as `agreedText`, and with the steps that still wait as `waiting`. Do the same after a reload, with what you kept.
 - Opening another project ends the sharing.
 - `watchPlace(report)` tells you where this app's own pointer is in the workspace and which blocks are selected, or null for nowhere. It can come many times a second, so send only the newest one, now and then.
 - `showPeople(people)` draws the others: a pointer with a name for each, and a ring round the blocks they selected. Give each person a colour from 0 to 7. Call it with an empty list when you leave.
