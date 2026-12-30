@@ -74,6 +74,18 @@ export function fakeServer(answers: Record<string, Answer>): Call[] {
   return calls;
 }
 
+/** Stands in for a page where every picture is in view as soon as it is drawn. */
+export function putAllInView(): void {
+  class SeenAtOnce {
+    constructor(private tell: (entries: { isIntersecting: boolean }[]) => void) {}
+    observe = () => {
+      this.tell([{ isIntersecting: true }]);
+    };
+    disconnect = () => undefined;
+  }
+  vi.stubGlobal('IntersectionObserver', SeenAtOnce);
+}
+
 /** A project with this id, as the app holds it. */
 export function projectWithId(id: string): Project {
   return { ...EMPTY_PROJECT, id, title: 'My tune' };

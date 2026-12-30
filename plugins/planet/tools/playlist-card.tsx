@@ -12,7 +12,7 @@ type CoverProps = { planet: Planet; repoName: string; hasThumbnail: boolean };
 export function QuietPicture({ planet, repoName, hasThumbnail }: CoverProps): ReactNode {
   const picture = useProjectPicture(planet.parts, repoName, hasThumbnail);
   return (
-    <ProjectPicture src={picture}>
+    <ProjectPicture {...picture}>
       <ProjectBlocks parts={planet.parts} repoName={repoName} />
     </ProjectPicture>
   );

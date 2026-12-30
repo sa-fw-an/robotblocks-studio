@@ -47,7 +47,7 @@ function MineCard({ planet, mine, isPicked, pick }: CardProps): ReactNode {
         }}
       >
         <ProjectPicture
-          src={picture}
+          {...picture}
           alt={find('card.pictureAlt').replace('{title}', () => mine.title)}
         >
           {isWaiting(mine) ? (
