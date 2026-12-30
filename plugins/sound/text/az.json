@@ -1,6 +1,7 @@
 {
   "title": "Səs",
   "description": "Proqramla ayaqlaşaraq dəqiq vaxtda çalınan musiqi alətləri və sintezatorlar.",
+  "privacy": "Tətbiq mikrofona yalnız səsi dinləyən layihədə Səsləndir düyməsini basanda və ya mikrofonu bir alətdə işə salanda icazə istəyir. Səs bu cihazda təhlil olunur və heç yerə göndərilmir.\nYalnız Səs nümunələyicisində yazdıqların layihəndə səs kimi saxlanır. Layihəni hara göndərsən, o da ora gedir.",
   "hint": "Səs",
   "hints": {
     "loading": "Səslər yüklənir…",
@@ -8,6 +9,7 @@
     "pausedByDevice": "Səs dayandırıldı. Yenidən yandırmaq üçün toxun."
   },
   "notLoaded": "Bəzi səsləri yükləmək olmadı.",
+  "noInstrument": "{name} adlı səs yoxdur, ona görə əvəzinə sadə sintezator səslənir.",
   "picker": {
     "label": "Musiqi aləti",
     "families": "Musiqi alətinin növü",

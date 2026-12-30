@@ -6,7 +6,8 @@
   },
   "status": {
     "label": "durum",
-    "help": "Durum aracını açmak için tıkla: program çalışırken her kaplumbağanın değerlerinin canlı tablosu. Sütunları seçmek için içine, her biri x ya da bir değişken gibi bir değer tutan print blokları koy."
+    "help": "Durum aracını açmak için tıkla: program çalışırken her kaplumbağanın değerlerinin canlı tablosu. Sütunları seçmek için içine, her biri x ya da bir değişken gibi bir değer tutan print blokları koy.",
+    "searchWords": "izle, değerler, hata ayıklama"
   },
   "nothingRunning": "Hiçbir şey çalışmıyor. Her kaplumbağanın değerlerini burada görmek için Çal'a bas.",
   "caption": "Program çalışırken her kaplumbağanın değerleri",
@@ -50,11 +51,14 @@
     "withOctaves": "{interval}, eklenen oktav: {octaves}",
     "names": {
       "unison": "birli",
+      "augmented1": "artık ünison",
       "minor2": "küçük ikili",
       "major2": "büyük ikili",
       "augmented2": "artık ikili",
+      "diminished3": "eksik üçlü",
       "minor3": "küçük üçlü",
       "major3": "büyük üçlü",
+      "augmented3": "artık üçlü",
       "diminished4": "eksik dörtlü",
       "perfect4": "tam dörtlü",
       "augmented4": "artık dörtlü",
@@ -62,11 +66,14 @@
       "diminished5": "eksik beşli",
       "perfect5": "tam beşli",
       "augmented5": "artık beşli",
+      "diminished6": "eksik altılı",
       "minor6": "küçük altılı",
       "major6": "büyük altılı",
+      "augmented6": "artık altılı",
       "diminished7": "eksik yedili",
       "minor7": "küçük yedili",
       "major7": "büyük yedili",
+      "diminished8": "eksik oktav",
       "octave": "oktav"
     }
   },

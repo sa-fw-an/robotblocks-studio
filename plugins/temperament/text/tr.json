@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "mizaç",
-    "help": "Mizaç aracını açmak için tıkla. Onun akortundan başlamak için içine bir mizaç ayarla bloğu koy."
+    "help": "Mizaç aracını açmak için tıkla. Onun akortundan başlamak için içine bir mizaç ayarla bloğu koy.",
+    "searchWords": "akort, entonasyon"
   },
   "tuning": "Mizaç",
   "base": "Temel perde",
@@ -19,6 +20,7 @@
   "ratioOf": "{number}. adımın oranı",
   "centsOf": "{number}. adımın senti",
   "refused": "Bu sığmıyor: her adım bir öncekinden daha tiz ve mizacın tekrar ettiği oktavdan daha pes olmalı.",
+  "notARatio": "3/2 ya da 1.5 gibi bir oran yaz.",
   "circle": "Mizacın her adımı, eşit yarım tonlardan oluşan bir çember üzerinde",
   "playStep": "{number}. adımı çal",
   "table": {
@@ -54,7 +56,7 @@
     "stackRatio": "Özel mizaçta bir oranı üst üste ekle",
     "newTemperament": "Yeni bir mizaç oluştur",
     "renameTemperament": "Bir mizacı yeniden adlandır",
-    "applyPreview": "Önce dinlenen değişiklikleri uygula"
+    "applyPreview": "Değişiklikleri bir mizaca uygula"
   },
   "saveScala": ".scl dosyası olarak kaydet",
   "equalDivision": "Eşit bölmeler",
@@ -62,7 +64,7 @@
   "toStep": "bitiş adımı",
   "divisions": "Bölme sayısı",
   "divide": "Böl",
-  "octaveSpace": "Oktav aralığı",
+  "octaveSpace": "Oktav oranı",
   "changeOctave": "Oktavı değiştir",
   "scalaProblems": {
     "empty": "Bu .scl dosyası boş: açıklaması ya da perde sayısı yok.",

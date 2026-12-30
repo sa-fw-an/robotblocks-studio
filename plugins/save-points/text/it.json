@@ -24,7 +24,7 @@
   "made": "Punto di salvataggio creato.",
   "renamed": "Punto di salvataggio rinominato.",
   "deleted": "Punto di salvataggio eliminato.",
-  "restored": "Punto di salvataggio ripristinato. Annulla riporta indietro quello che avevi prima.",
+  "restored": "Punto di salvataggio ripristinato. Anche quello che avevi prima è conservato come punto di salvataggio.",
   "restoreStep": "Ripristina punto di salvataggio",
   "restoreFailed": "Questo punto di salvataggio non si può ripristinare. Il tuo progetto è com'era.",
   "storageFailed": "Non è stato possibile scrivere i punti di salvataggio in questo browser. La sua memoria potrebbe essere piena.",

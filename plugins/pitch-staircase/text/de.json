@@ -6,7 +6,8 @@
   },
   "pitch-staircase": {
     "label": "Tonleiter-Treppe",
-    "help": "Klicke, um die Tonleiter-Treppe zu öffnen. Jeder Tonhöhen- oder Hertz-Block darin ist eine Stufe. Klicke auf eine Stufe, um eine im Abstand eines Verhältnisses hinzuzufügen."
+    "help": "Klicke, um die Tonleiter-Treppe zu öffnen. Jeder Tonhöhen- oder Hertz-Block darin ist eine Stufe. Klicke auf eine Stufe, um eine im Abstand eines Verhältnisses hinzuzufügen.",
+    "searchWords": "Verhältnis, Hertz, Stufen"
   },
   "playChord": "Akkord spielen",
   "playScale": "Hoch und runter spielen",
@@ -30,6 +31,6 @@
   "toolDescription": "Bau eine Tonleiter Stufe für Stufe",
   "more": "Mehr Aktionen",
   "stop": "Anhalten",
-  "status": "Stufen: {count}. Klicke auf eine Stufe, um eine {ratio} höher hinzuzufügen.",
+  "status": "Stufen: {count}. Klicke auf eine Stufe, um eine mit dem {ratio}-Fachen ihrer Frequenz hinzuzufügen.",
   "made": "Die Treppen-Aktion ist gemacht. Rückgängig in der oberen Leiste nimmt sie zurück."
 }

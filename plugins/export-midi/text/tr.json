@@ -2,5 +2,6 @@
   "title": "MIDI dışa aktarma",
   "description": "Programının çaldığı notaları başka müzik programları için bir MIDI dosyası olarak kaydeder.",
   "label": "MIDI dosyası",
-  "nothingToSave": "Bu proje henüz ses çalmıyor, bu yüzden kaydedilecek bir şey yok. Bir nota ya da davul ekle, sonra tekrar dışa aktar."
+  "nothingToSave": "Bu proje henüz ses çalmıyor, bu yüzden kaydedilecek bir şey yok. Bir nota ya da davul ekle, sonra tekrar dışa aktar.",
+  "tooHigh": "MIDI'nin en tiz notası G 9'dur, bu yüzden daha tiz notalar dosyada yok. Dışarıda bırakılan notalar: {count}."
 }

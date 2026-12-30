@@ -18,14 +18,14 @@
   "faster": "Daha sürətli",
   "tap": "Vur",
   "tapAgain": "Yenə vur",
-  "toolLine": "Ritmi təyin et və hiss et",
+  "toolLine": "Tempi təyin et və ritmi eşit",
   "slider": "Temp",
   "status": {
     "ready": "Ritmi eşitmək üçün Səsləndir düyməsini bas və ya onu özün vur.",
     "playing": "Çalınır. Tempi dəyiş və dərhal eşit.",
     "made": "Tempi təyin et blokları yaradıldı. Geri al onları geri götürür.",
     "updated": "Temp blokları yeniləndi. Geri al əvvəlki halına qaytarır.",
-    "linked": "Bağlıdır: bu, proqramın tempidir, burada dəyişsən, orada da dəyişir."
+    "linked": "Bağlıdır: burada tempi dəyişəndə proqramın tempi də dəyişir."
   },
   "names": {
     "largo": "Largo: çox yavaş",

@@ -61,7 +61,7 @@
     "slots": {
       "name": "nom"
     },
-    "help": "Lance le bloc commencer de la tortue qui a ce nom.",
+    "help": "Relance le bloc commencer de la tortue qui a ce nom, une fois qu'il est terminé. La première fois, Jouer lance tous les blocs commencer.",
     "searchWords": "lancer, commencer, partir"
   },
   "stop-thread": {

@@ -118,6 +118,6 @@
     "slots": {
       "drum": "təbil"
     },
-    "help": "Bundan sonra içindəki hər səs yüksəkliyi, harada gəlməsindən asılı olmayaraq, dəstə bitənə qədər əvəzinə bu təbili çalır."
+    "help": "Bundan sonra içinə qoyduğun hər səs yüksəkliyi, dəstənin qalan hissəsində harada gəlsə, onun yerinə bu təbil çalınır."
   }
 }

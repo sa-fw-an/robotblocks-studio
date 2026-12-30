@@ -1,6 +1,7 @@
 {
   "title": "Ses",
   "description": "Programla aynı zamanda, tam zamanında çalınan enstrümanlar ve synth'ler.",
+  "privacy": "Uygulama mikrofonu yalnızca dinleyen bir projede Çal'a bastığında ya da onu bir araçta başlattığında ister. Ses bu cihazda işlenir ve hiçbir yere gönderilmez.\nYalnızca Örnekleyici'de kaydettiklerin, projende bir ses olarak saklanır. Projeyi nereye gönderirsen o da oraya gider.",
   "hint": "Ses",
   "hints": {
     "loading": "Sesler yükleniyor…",
@@ -8,6 +9,7 @@
     "pausedByDevice": "Ses duraklatıldı. Yeniden açmak için dokun."
   },
   "notLoaded": "Bazı sesler yüklenemedi.",
+  "noInstrument": "{name} adında bir ses yok, bu yüzden onun yerine basit bir synth çalıyor.",
   "picker": {
     "label": "Enstrüman",
     "families": "Enstrüman türü",

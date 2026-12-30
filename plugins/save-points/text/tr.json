@@ -24,7 +24,7 @@
   "made": "Kayıt noktası oluşturuldu.",
   "renamed": "Kayıt noktası yeniden adlandırıldı.",
   "deleted": "Kayıt noktası silindi.",
-  "restored": "Kayıt noktası geri yüklendi. Geri Al, önceki halini geri getirir.",
+  "restored": "Kayıt noktası geri yüklendi. Önceki hâli de kayıt noktası olarak saklandı.",
   "restoreStep": "Kayıt noktasını geri yükle",
   "restoreFailed": "Bu kayıt noktası geri yüklenemiyor. Projen olduğu gibi duruyor.",
   "storageFailed": "Kayıt noktaları bu tarayıcıya yazılamadı. Depolama alanı dolu olabilir.",

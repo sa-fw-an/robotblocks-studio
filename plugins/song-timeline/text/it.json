@@ -1,3 +1,107 @@
 {
-  "turtleNumber": "tartaruga {number}"
+  "title": "Linea del tempo del brano",
+  "description": "Guarda il tuo brano da sinistra a destra, e sposta, ripeti, copia e dai un nome alle sue parti.",
+  "toolLine": "Il tuo brano da sinistra a destra, parte per parte",
+  "play": "Suona",
+  "stop": "Ferma",
+  "undo": "Annulla",
+  "song": "Il brano, da sinistra a destra",
+  "reading": "Leggo il tuo brano…",
+  "turtleNumber": "tartaruga {number}",
+  "emptyRow": "Qui non c'è ancora niente",
+  "otherBlocks": "Altri blocchi",
+  "newPartName": "parte {number}",
+  "once": "una volta",
+  "times": "{count} volte",
+  "oneBar": "battuta {first}",
+  "bars": "battute da {first} a {last}",
+  "playsOn": "qui continua a suonare senza fine",
+  "stopsHere": "fermato da un errore",
+  "songChanged": "Il brano è cambiato prima che lasciassi andare, quindi non è stato spostato niente.",
+  "chosen": "Il riquadro scelto",
+  "add": {
+    "which": "Parte da aggiungere",
+    "newPart": "Nuova parte",
+    "add": "Aggiungi"
+  },
+  "repeat": {
+    "label": "Quante volte suona",
+    "less": "Suona una volta in meno",
+    "more": "Suona una volta in più"
+  },
+  "actions": {
+    "playFrom": "Suona da qui",
+    "loop": "Ciclo",
+    "copy": "Copia",
+    "rename": "Rinomina",
+    "makePart": "Trasforma in una parte",
+    "show": "Mostra i suoi blocchi",
+    "remove": "Togli"
+  },
+  "rename": {
+    "title": "Rinomina “{name}”",
+    "name": "Nuovo nome",
+    "confirm": "Rinomina",
+    "cancel": "Annulla",
+    "empty": "Prima scrivi un nome.",
+    "taken": "Un'altra parte ha questo nome. Provane un altro."
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Ingrandisci",
+    "out": "Rimpicciolisci"
+  },
+  "noStart": {
+    "words": "Qui non c'è ancora un brano. Un brano inizia con un blocco inizio e una prima parte.",
+    "button": "Inizia un brano"
+  },
+  "noParts": {
+    "words": "In questo brano niente richiede ancora del tempo. Aggiungi una prima parte, poi mettici le tue note.",
+    "button": "Aggiungi una prima parte"
+  },
+  "pile": {
+    "words": "Questo brano è un'unica lunga pila di blocchi. Trasformala in una parte, e potrai ripeterla, copiarla e metterne altre accanto."
+  },
+  "status": {
+    "choose": "Scegli un riquadro per cambiarlo.",
+    "move": "Trascina il riquadro per spostarlo. Sulla tastiera, tieni premuto Shift e premi la freccia sinistra o destra.",
+    "failed": "Un blocco si è fermato per un errore, quindi alcuni riquadri possono essere meno lunghi del dovuto.",
+    "drag": "Trascina il riquadro per spostarlo."
+  },
+  "done": {
+    "movedBefore": "“{name}” ora suona prima di “{next}”.",
+    "movedToEnd": "“{name}” ora suona alla fine.",
+    "movedBeforePastSetting": "“{name}” ora suona prima di “{next}”. Ha superato un blocco che cambia il suono, quindi può suonare diverso.",
+    "movedToEndPastSetting": "“{name}” ora suona alla fine. Ha superato un blocco che cambia il suono, quindi può suonare diverso.",
+    "isFirst": "“{name}” è già la prima.",
+    "isLast": "“{name}” è già l'ultima.",
+    "staysLast": "Dopo “{name}” non può suonare niente, quindi resta alla fine.",
+    "repeated": "“{name}” ora suona {count} volte.",
+    "playsOnce": "“{name}” ora suona una volta.",
+    "copied": "“{name}” è stata copiata, subito dopo se stessa.",
+    "removed": "“{name}” non è più nel brano. Il suo blocco azione è ancora nel progetto.",
+    "removedBlocks": "I blocchi non sono più nel brano.",
+    "madePart": "Questi blocchi ora sono “{name}”.",
+    "added": "“{name}” è nel brano.",
+    "renamed": "“{name}” ora si chiama “{newName}”."
+  },
+  "cannot": {
+    "playing": "Prima premi Ferma. I blocchi che stanno suonando non si possono spostare in una parte.",
+    "returns": "Tra questi blocchi c'è un blocco restituisci, che in una parte farebbe un'altra cosa.",
+    "stops": "Tra questi blocchi c'è un blocco ferma, che finirebbe la parte e non il brano.",
+    "input": "Questi blocchi usano un ingresso, che in una parte non avrebbe un valore.",
+    "pickup": "Questi blocchi impostano l'anacrusi, che deve restare con il blocco inizio.",
+    "changesBlocks": "Questo progetto ha blocchi che cambiano altri blocchi, quindi spostarne alcuni potrebbe cambiare quello che fa.",
+    "unknownBlock": "Un blocco qui appartiene a un plugin spento. Prima accendilo.",
+    "playFrom": "Non può suonare da qui: il programma non ci arriva mai, o non dura niente."
+  },
+  "steps": {
+    "move": "Sposta una parte",
+    "repeat": "Ripeti una parte",
+    "copy": "Copia una parte",
+    "remove": "Togli una parte",
+    "add": "Aggiungi una parte",
+    "makePart": "Crea una parte",
+    "rename": "Rinomina una parte"
+  }
 }

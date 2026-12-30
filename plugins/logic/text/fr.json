@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' ne peut pas être utilisé comme nom de variable. Choisis-en un autre, s'il te plaît.",
-    "noVariable": "Il n'y a pas de variable appelée '{name}'.",
+    "noVariable": "Il n'y a pas de variable appelée '{name}'. Définis-la d'abord, ou vérifie le nom.",
     "variableNotNumber": "La variable '{name}' doit contenir un nombre pour qu'on puisse la changer.",
-    "noAction": "Il n'y a pas d'action appelée '{name}'.",
-    "twoActions": "Il y a deux actions appelées '{name}'.",
-    "noReturnValue": "L'action '{name}' n'a pas rendu de valeur.",
+    "noAction": "Il n'y a pas d'action appelée '{name}'. Vérifie le nom, ou crée un bloc action qui le porte.",
+    "twoActions": "Il y a deux actions appelées '{name}'. Renomme l'une des deux.",
+    "noReturnValue": "L'action '{name}' n'a pas rendu de valeur. Ajoute-lui un bloc renvoyer.",
     "notInAction": "Ceci ne marche que dans une action.",
     "notInSwitch": "Ceci ne marche que dans un bloc « selon ».",
-    "noInput": "Cette action n'a pas reçu d'entrée numéro {number}.",
+    "noInput": "Cette action n'a pas reçu l'entrée {number}. Ajoute-la au bloc faire ou calculer qui lance l'action.",
     "divideByZero": "On ne peut pas diviser par zéro.",
-    "noAnswer": "Il n'y a pas de réponse pour ça.",
+    "noAnswer": "Il n'y a pas de réponse pour ça, ou elle est trop grande pour être affichée. Essaie d'autres nombres.",
     "negativeSquareRoot": "On ne peut pas prendre la racine carrée de {value}, parce que c'est moins que zéro.",
     "notFromMinusOneToOne": "Il faut un nombre de −1 à 1, mais c'est {value}.",
     "emptyRange": "Depuis bas et depuis haut doivent être des nombres différents.",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "texte"
     },
-    "help": "Les mots eux-mêmes.",
+    "help": "Des mots à brancher dans un autre bloc, comme afficher.",
     "searchWords": "mot, chaîne, lettres"
   },
   "wait": {

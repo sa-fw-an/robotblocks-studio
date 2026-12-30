@@ -2,5 +2,6 @@
   "title": "MIDI-Export",
   "description": "Speichert die Noten, die dein Programm spielt, als MIDI-Datei für andere Musikprogramme.",
   "label": "MIDI-Datei",
-  "nothingToSave": "Dieses Projekt spielt noch keinen Ton, deshalb gibt es nichts zu speichern. Füge eine Note oder eine Trommel hinzu und exportiere noch einmal."
+  "nothingToSave": "Dieses Projekt spielt noch keinen Ton, deshalb gibt es nichts zu speichern. Füge eine Note oder eine Trommel hinzu und exportiere noch einmal.",
+  "tooHigh": "Die höchste Note von MIDI ist G 9, deshalb sind höhere Noten nicht in der Datei. Weggelassene Noten: {count}."
 }

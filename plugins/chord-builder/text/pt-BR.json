@@ -9,7 +9,8 @@
     "slots": {
       "bars": "compassos"
     },
-    "help": "Clique para abrir o Construtor de acordes, com este número de compassos, de 4 batidas, a não ser que você escolha 2, 3 ou 6. Um bloco definir tonalidade dentro dele escolhe a tonalidade do começo."
+    "help": "Clique para abrir o Construtor de acordes, com este número de compassos, de 4 batidas, a não ser que você escolha 2, 3 ou 6. Um bloco definir tonalidade dentro dele escolhe a tonalidade do começo.",
+    "searchWords": "harmonia, acordes"
   },
   "play": "Executar",
   "stop": "Parar",
@@ -178,9 +179,11 @@
     "makeChords": "Criar blocos de acordes",
     "changeKey": "Mudar a tonalidade"
   },
+  "toolDescription": "Monte uma progressão de acordes",
   "more": "Mais ações",
   "status": "{key}: {placed} de {beats} batidas têm um acorde",
   "playingStatus": "Tocando o compasso {bar}, batida {beat}",
   "made": "Os blocos de acordes foram feitos. Desfazer tira eles de volta.",
+  "updated": "Os blocos de acordes foram atualizados. Desfazer volta atrás.",
   "cutOff": "Acordes que não cabem mais: {count}. Eles ficam guardados e voltam com mais batidas ou compassos."
 }

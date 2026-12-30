@@ -32,7 +32,7 @@
     "notFound": "Ainda não encontrada",
     "why": "Por que isso importa",
     "closeCard": "Fechar",
-    "loaded": "Os blocos da lição estão na sua área de trabalho.",
+    "loaded": "Os blocos da lição estão no seu espaço de trabalho.",
     "turnOn": "Ligar",
     "needsPlugins": "Esta lição precisa destes plugins ligados: {plugins}.",
     "askReplace": "Abrir esta lição a coloca no lugar deste projeto. Antes, o seu projeto é guardado como ponto de salvamento ou em Excluídos há pouco. Continuar?",
@@ -57,11 +57,11 @@
     "placeholder": "Eu descobri…",
     "save": "Salvar",
     "skip": "Pular",
-    "saved": "Seu Livro de Explorador tem uma nova lembrança.",
-    "skipped": "O Livro de Explorador guarda uma página em branco para quando você quiser escrever."
+    "saved": "O seu Diário de Explorador tem uma nova lembrança.",
+    "skipped": "Pulado. Você pode adicionar uma lembrança ao seu Diário de Explorador quando quiser."
   },
   "journal": {
-    "title": "Meu Livro de Explorador",
+    "title": "Meu Diário de Explorador",
     "intro": "Lembranças de cada ilha que você ajudou a acordar.",
     "islandPages": "Páginas das ilhas",
     "myNotes": "Minhas anotações",
@@ -73,7 +73,7 @@
     "noteCount": "Anotações: {count}",
     "entryCount": "Registros: {count}",
     "myNote": "Minha anotação",
-    "back": "Meu Livro de Explorador",
+    "back": "Meu Diário de Explorador",
     "titleLabel": "Título",
     "titlePlaceholder": "Dê um nome à sua anotação…",
     "firstThought": "Primeiro pensamento",
@@ -91,12 +91,12 @@
     "addMemory": "Adicionar uma nova lembrança",
     "memoryPlaceholder": "Hoje eu descobri…",
     "addMemoryButton": "Adicionar lembrança",
-    "noMemories": "Nenhuma lembrança ainda. Esta página está pronta para quando você quiser escrever.",
+    "noMemories": "Nenhuma lembrança ainda. Escreva uma quando quiser.",
     "saveEdit": "Salvar mudança",
     "delete": "Apagar",
     "edit": "Editar",
     "added": "Adicionado ao seu livro.",
-    "updated": "Seu Livro de Explorador guardou a nova versão.",
+    "updated": "A sua mudança está salva.",
     "removed": "Tirado do seu livro.",
     "deleteNoteTitle": "Apagar esta anotação?",
     "deleteNoteQuestion": "“{title}” e tudo o que está escrito nela somem para sempre.",
@@ -171,7 +171,7 @@
         "makeLonger": {
           "title": "Deixar mais longa",
           "text": "Você pode deixar a música mais longa colocando outro bloco fazer depois, repetindo uma ação favorita ou colocando mais notas dentro de uma ação antes de tocá-la de novo.",
-          "why": "Assim a melodia tem mais tempo para viajar sem mudar a ideia principal."
+          "why": "Muitas músicas crescem repetindo uma parte que você já conhece."
         },
         "renameChunks": {
           "title": "Renomear as ações",
@@ -239,7 +239,7 @@
         "makeLonger": {
           "title": "Fazer um caminho mais longo",
           "text": "Você pode deixar o caminho mais longo colocando outro bloco fazer, repetindo uma ação de Sakura favorita ou colocando mais notas dentro de uma ação antes de usá-la de novo.",
-          "why": "Um caminho mais longo dá à melodia mais tempo para florescer, e o padrão continua parecendo ligado."
+          "why": "Quando uma parte volta, a melodia mais longa ainda parece uma só música."
         }
       },
       "notYet": {
@@ -293,11 +293,11 @@
       "help": {
         "openMaker": {
           "title": "Abrir o Criador de ritmo",
-          "text": "Clique no bloco criador de ritmo na sua área de trabalho. Cada bloco definir bateria dentro dele vira uma régua que você pode tocar e dividir."
+          "text": "Clique no bloco criador de ritmo no seu espaço de trabalho. Cada bloco definir bateria dentro dele vira uma régua que você pode tocar e dividir."
         },
         "saveRhythm": {
           "title": "Salvar ritmos",
-          "text": "Dê forma à pulsação no Criador de ritmo e depois aperte Salvar ritmos. Uma nova ação com o seu ritmo aparece na área de trabalho. Chame essa ação embaixo de iniciar para o seu programa tocá-la.",
+          "text": "Dê forma à pulsação no Criador de ritmo e depois aperte Salvar ritmos. Uma nova ação com o seu ritmo aparece no espaço de trabalho. Chame essa ação embaixo de iniciar para o seu programa tocá-la.",
           "why": "Salvar transforma sua ideia de ritmo num padrão que você pode usar de novo."
         },
         "changeLength": {
@@ -365,7 +365,7 @@
       "help": {
         "openPhraseMaker": {
           "title": "Abrir o Criador de frase",
-          "text": "Clique no bloco criador de frase na sua área de trabalho. Cada bloco de tambor dentro dele vira uma linha, e cada bloco ritmo dá os quadradinhos de lado a lado."
+          "text": "Clique no bloco criador de frase no seu espaço de trabalho. Cada bloco de tambor dentro dele vira uma linha, e cada bloco ritmo dá os quadradinhos de lado a lado."
         },
         "exportHalves": {
           "title": "Salvar as duas metades",
@@ -432,7 +432,7 @@
       "story1": "Depois que a Enseada da Percussão Corporal bate palmas de volta, o mapa do Capitão Cadence se dobra em três contornos brilhantes. O Choon ouve cada forma como um ritmo: um círculo inteiro dividido em batidas iguais.",
       "story2": "\"Uma volta completa tem 360 graus\", diz o Choon. \"Divida a volta em lados, e a tartaruga desenha o ritmo de uma forma.\"",
       "mission": "O ritmo das formas",
-      "mission1": "Os blocos repetir, para frente e direita que estão soltos vão embaixo do bloco iniciar que já está na área de trabalho. Monte o quadrado primeiro, depois arraste mais dois blocos iniciar da paleta e monte as outras duas formas ao lado.",
+      "mission1": "Os blocos repetir, para frente e direita que estão soltos vão embaixo do bloco iniciar que já está no espaço de trabalho. Monte o quadrado primeiro, depois arraste mais dois blocos iniciar da paleta e monte as outras duas formas ao lado.",
       "mission2": "Cada giro é um círculo inteiro repartido entre os lados: 360 repartido por 3 dá 120, por 4 dá 90, por 5 dá 72. Virar para a esquerda desenha a mesma forma ao contrário, e isso também vale.",
       "secrets": "Batidas de formas escondidas",
       "secrets1": "Quando as três formas aparecerem, tente um truque de geometria mais profundo. Cada um esconde uma medalha.",
@@ -445,7 +445,7 @@
         "useBox": {
           "title": "Guardar os lados numa caixa",
           "text": "Coloque um bloco definir acima do repetir, dê à caixa o nome que quiser e coloque nela o número de lados. Depois coloque um bloco caixa no número do repetir, e outro à direita de um bloco ÷, embaixo do 360. Agora um só número decide a forma inteira.",
-          "why": "Uma caixa é como um músico escreve uma parte uma vez e usa em vários lugares, então uma mudança muda todas as cópias."
+          "why": "A repetição e o giro leem a mesma caixa, então uma só mudança mantém os dois combinando e a forma sempre se fecha."
         },
         "colorShape": {
           "title": "Colorir cada forma",
@@ -501,23 +501,23 @@
       "story1": "Depois do Recife dos Tambores de Formas, a Lyra encontra uma lagoa onde duas ondinhas dançam ao mesmo tempo. Uma ondinha bate em 2. A outra bate em 3. O Choon sussurra: \"Isso é uma polirritmia: dois ritmos andando juntos, se encontrando e se separando.\"",
       "story2": "A página do Capitão Cadence diz: \"Quando as batidas andam de jeitos diferentes, deixe um avatar mostrar o movimento, para que seus olhos também possam ouvir o ritmo.\"",
       "mission": "Missão da lagoa",
-      "mission1": "Os dois blocos criador de ritmo na área de trabalho já batem em 2 e em 3, então deixe-os como estão. Todo o resto está solto e precisa ser encaixado.",
+      "mission1": "Os dois blocos criador de ritmo no espaço de trabalho já batem em 2 e em 3, então deixe-os como estão. Todo o resto está solto e precisa ser encaixado.",
       "item1": "Encaixe o bloco avatar embaixo do bloco iniciar, para ter uma tartaruga no palco para você olhar.",
       "item2": "Encaixe em cada nota faça embaixo dele, na mesma pilha de iniciar. Os dois blocos precisam estar nessa pilha, senão nada vai rodar.",
-      "item3": "Arraste um bloco ação da paleta Ação, deixe o nome dele como ação e coloque dentro algo que mova a tartaruga. Os blocos direita e ÷ que estão soltos servem exatamente para isso.",
+      "item3": "Arraste um bloco ação da paleta Ação, deixe o nome dele como action e coloque dentro algo que mova a tartaruga. Os blocos direita e ÷ que estão soltos servem exatamente para isso.",
       "mission2": "Aperte Executar e escute o momento em que a ondinha de 2 batidas e a ondinha de 3 batidas se encontram de novo.",
       "secrets": "Truques escondidos das ondinhas",
       "secrets1": "A lagoa tem marcas extras para exploradores que fazem o ritmo aparecer de jeitos novos.",
       "help": {
         "turnMotion": {
           "title": "Girar a cada nota",
-          "text": "Coloque um bloco de girar dentro da sua ação e dê a ele o ângulo que quiser. 360 ÷ 4 leva a tartaruga numa volta completa em quatro notas, e um ângulo menor desenha uma espiral lenta.",
+          "text": "Coloque um bloco direita dentro da sua ação e dê a ele o ângulo que quiser. 360 ÷ 4 leva a tartaruga numa volta completa em quatro notas, e um ângulo menor desenha uma espiral lenta.",
           "why": "Quando o giro se fecha no mesmo momento em que o ritmo se repete, você consegue ver o tamanho do padrão em vez de contar."
         },
         "noteMotion": {
           "title": "Deixar a duração da nota guiar",
-          "text": "Coloque um bloco valor de nota no número do seu bloco de girar, para que uma nota curta faça um giro pequeno e uma nota longa faça um giro grande. Valor de nota e notas tocadas funcionam os dois.",
-          "why": "A duração das notas é a parte do ritmo mais fácil de ouvir e mais difícil de ver, então vale a pena desenhá-la pelo menos uma vez."
+          "text": "Coloque um bloco valor de nota no número do seu bloco direita, para que uma nota curta faça um giro pequeno e uma nota longa faça um giro grande. Valor de nota e notas tocadas funcionam os dois.",
+          "why": "A duração de uma nota é fácil de ouvir e difícil de ver. Um desenho mostra ela."
         },
         "pitchVoice": {
           "title": "Dar uma voz a uma ondinha",
@@ -581,7 +581,7 @@
       "tricks1": "Somar palavras. O bloco + soma números, mas também pode juntar palavras: \"event\" + 5 vira event5.",
       "tricks2": "Contar em círculo. O bloco mod conta e depois começa de novo. Mod 12 só dá 0, 1, 2 … 11 e depois volta para 0. Funciona como contar as batidas de um compasso, só que o anel começa no 0 em vez do 1.",
       "mission": "Missão do anel",
-      "mission1": "As ações na área de trabalho já são das tartarugas tamborileiras, e os blocos soltos ao lado são os seus ingredientes. Sua tarefa é acordar o maestro.",
+      "mission1": "As ações no espaço de trabalho já são das tartarugas tamborileiras, e os blocos soltos ao lado são os seus ingredientes. Sua tarefa é acordar o maestro.",
       "item1": "Encaixe o bloco para sempre embaixo do bloco iniciar do Mr. Turtle e coloque o bloco arco dentro dele, para o maestro ficar andando em volta do anel.",
       "item2": "Coloque um transmitir cujo nome é montado pelo bloco +, para ele chamar event0, event1, event2 e assim por diante.",
       "item3": "Use o bloco mod para a contagem voltar a 0 depois do 11, assim o maestro nunca fica sem tartarugas para chamar.",
@@ -607,7 +607,7 @@
         },
         "toggleTrick": {
           "title": "Alternar entre dois tambores",
-          "text": "Dentro da ação de troca, defina uma caixa com uma conta que só pode dar 0 ou 1: 1 − a caixa, ou a caixa + 1 mod 2. De qualquer jeito, o número troca cada vez que alguém clica na tartaruga, e ele escolhe com qual de dois tambores a tartaruga responde.",
+          "text": "A ação de troca roda cada vez que alguém clica na tartaruga. Dentro dela, defina uma caixa com uma conta que só pode dar 0 ou 1: 1 − a caixa, ou (a caixa + 1) mod 2. O número troca a cada clique e escolhe com qual de dois tambores a tartaruga responde.",
           "why": "Revezar entre dois sons num só músico é como um baterista mantém o contratempo sem precisar de mais duas mãos."
         },
         "readBox": {
@@ -617,7 +617,7 @@
         },
         "turtleDance": {
           "title": "Fazer as tartarugas dançarem",
-          "text": "Coloque um bloco de girar dentro da ação que prepara as tartarugas, para cada tartaruga se mexer um pouquinho quando chamarem o nome dela. Qualquer ângulo funciona, e 30 graus é um bom primeiro teste.",
+          "text": "Coloque um bloco direita dentro da ação que prepara as tartarugas, para cada tartaruga se mexer um pouquinho quando chamarem o nome dela. Qualquer ângulo funciona, e 30 graus é um bom primeiro teste.",
           "why": "Os músicos se mexem na batida antes de tocar, e é assim que um grupo fica junto sem contar em voz alta."
         }
       },
@@ -696,7 +696,7 @@
         "changeOctave": {
           "title": "Mandar uma estrela mais para cima",
           "text": "Cada bloco altura tem um nome e uma oitava, e esta música usa 4 do começo ao fim. Mude uma delas para outro número: 5 faz essa nota subir, 3 faz ela descer. Experimente na última nota de uma frase e escute onde a frase termina.",
-          "why": "O mesmo nome de nota numa oitava diferente é a mesma estrela vista de mais longe: mais alta, mas ainda a mesma nota."
+          "why": "Uma nota mantém o nome em todas as oitavas. Ela só soa mais aguda ou mais grave."
         },
         "useTranspose": {
           "title": "Mover a música inteira",
@@ -704,7 +704,7 @@
         },
         "starDance": {
           "title": "Desenhar enquanto ela canta",
-          "text": "Coloque um bloco de girar dentro de uma das suas ações de frase, para a tartaruga se mexer a cada frase, e depois coloque um bloco para frente embaixo dele. Qualquer ângulo desenha alguma coisa, e cada frase deixa a sua própria forma no palco.",
+          "text": "Coloque um bloco direita dentro de uma das suas ações de frase, com um bloco para frente embaixo dele, para a tartaruga se mexer cada vez que essa frase toca. Dê a cada frase o seu próprio ângulo, e cada uma deixa a sua própria forma no palco.",
           "why": "Ver as frases desenhadas lado a lado mostra que A2 e B têm a mesma forma, começando de notas diferentes."
         },
         "harmonize": {
@@ -761,7 +761,7 @@
       "story1": "Depois do pico, o mar fica escuro. Ali está um farol com sua grande lâmpada parada, porque o faroleiro que contava as voltas dela foi embora há muito tempo. \"Todas as ilhas acertavam os relógios por aquela luz\", diz o Choon. \"Dê a ela um coração batendo e ela vai acordar.\"",
       "story2": "A Lyra põe a mão no peito e sente a própria pulsação: um, dois, um, dois. \"É disso que a lâmpada precisa\", ela diz. \"Uma batida que nunca se perde.\"",
       "mission": "Tique e taque",
-      "mission1": "Um bloco para sempre já está girando na sua área de trabalho, com uma nota de tambor dentro. Coloque uma segunda nota com um tambor dentro e dê a ela um tambor diferente, para a lâmpada fazer tique e taque em vez de repetir o mesmo som. Aperte Executar e depois confira o farol.",
+      "mission1": "Um bloco para sempre já está girando no seu espaço de trabalho, com uma nota de tambor dentro. Coloque uma segunda nota com um tambor dentro e dê a ela um tambor diferente, para a lâmpada fazer tique e taque em vez de repetir o mesmo som. Aperte Executar e depois confira o farol.",
       "secrets": "Engrenagens escondidas",
       "secrets1": "Quando a lâmpada estiver girando, tente uma engrenagem nova. Cada uma esconde uma medalha.",
       "help": {

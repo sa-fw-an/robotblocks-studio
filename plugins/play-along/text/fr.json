@@ -1,6 +1,7 @@
 {
   "title": "Jouer avec",
   "description": "Ta chanson descend vers un piano et tu en joues une partie, avec tes touches ou un piano MIDI.",
+  "privacy": "Un piano MIDI n'est utilisé que pendant que cet outil est ouvert, une fois que tu l'as autorisé. L'appli lit les touches que tu presses, et n'envoie cela nulle part.",
   "toolLine": "Joue une partie de ta chanson au piano",
   "play-along": {
     "label": "jouer avec",

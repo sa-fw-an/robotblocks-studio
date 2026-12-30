@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' não pode ser usado como nome de variável. Escolha outro, por favor.",
-    "noVariable": "Não existe variável chamada '{name}'.",
+    "noVariable": "Não existe variável chamada '{name}'. Defina-a primeiro, ou veja se o nome está certo.",
     "variableNotNumber": "A variável '{name}' precisa ter um número para ser mudada.",
-    "noAction": "Não existe ação chamada '{name}'.",
-    "twoActions": "Existem duas ações chamadas '{name}'.",
-    "noReturnValue": "A ação '{name}' não devolveu um valor.",
+    "noAction": "Não existe ação chamada '{name}'. Veja se o nome está certo, ou crie um bloco ação com ele.",
+    "twoActions": "Existem duas ações chamadas '{name}'. Mude o nome de uma delas.",
+    "noReturnValue": "A ação '{name}' não devolveu um valor. Adicione um bloco retornar a ela.",
     "notInAction": "Isto só funciona dentro de uma ação.",
     "notInSwitch": "Isto só funciona dentro de um bloco escolha.",
-    "noInput": "Esta ação não recebeu a entrada número {number}.",
+    "noInput": "Esta ação não recebeu a entrada {number}. Adicione-a ao bloco fazer ou calcular que executa a ação.",
     "divideByZero": "Não dá para dividir por zero.",
-    "noAnswer": "Não existe resposta para isso.",
+    "noAnswer": "Não existe resposta para isso, ou ela é grande demais para mostrar. Tente outros números.",
     "negativeSquareRoot": "Não dá para tirar a raiz quadrada de {value}, porque é menor que zero.",
     "notFromMinusOneToOne": "Isto precisa de um número de −1 a 1, mas é {value}.",
     "emptyRange": "O de baixo e o de cima precisam ser números diferentes.",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "texto"
     },
-    "help": "As próprias palavras.",
+    "help": "Palavras para encaixar em outro bloco, como imprimir.",
     "searchWords": "palavra, string, letras"
   },
   "wait": {

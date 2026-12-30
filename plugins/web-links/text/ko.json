@@ -1,6 +1,7 @@
 {
   "title": "웹 링크",
   "description": "링크로 다른 프로젝트를 열고, 앱을 연 페이지에서 수를 받아 결과를 돌려보냅니다.",
+  "privacy": "쓸 숫자나 결과를 보낼 곳이 담긴 링크로 이 앱을 열었다면, 블록이 그 숫자를 읽고 결과를 보낼 수 있어요. 이 앱의 사이트와 그 서버에만 연결돼요.",
   "palettes": {
     "links": "링크"
   },
@@ -9,7 +10,8 @@
     "slots": {
       "value": "값"
     },
-    "help": "이 앱을 연 페이지에, 그 링크가 outurl로 준 주소로 값을 보냅니다."
+    "help": "이 앱을 연 페이지에, 그 링크가 outurl로 준 주소로 값을 보냅니다.",
+    "searchWords": "링크, 웹, 페이지, 보내기"
   },
   "link-input": {
     "label": "링크 입력",
@@ -20,7 +22,8 @@
     "slots": {
       "address": "주소"
     },
-    "help": "이 앱의 프로젝트를 새 탭에서 엽니다. 예: /?id=rain-song&run=true"
+    "help": "이 앱의 프로젝트를 새 탭에서 엽니다. 예: /?id=rain-song&run=true",
+    "searchWords": "링크, 웹, 페이지"
   },
   "open-palette": {
     "label": "팔레트 열기",

@@ -20,7 +20,7 @@
   },
   "when-clicked": {
     "label": "quand on clique sur la scène",
-    "help": "Lance sa pile chaque fois qu'on clique sur la scène pendant que le programme tourne.",
+    "help": "Lance les blocs à l'intérieur chaque fois qu'on clique sur la scène pendant que le programme tourne.",
     "searchWords": "événement, souris, appuyer, toucher"
   },
   "when-turtle-clicked": {
@@ -28,7 +28,7 @@
     "slots": {
       "turtle": "tortue"
     },
-    "help": "Lance sa pile quand on clique sur une tortue. Écris le nom du bloc commencer de la tortue, ou laisse vide pour n'importe quelle tortue.",
+    "help": "Lance les blocs à l'intérieur quand on clique sur une tortue. Écris le nom du bloc commencer de la tortue, ou laisse vide pour n'importe quelle tortue.",
     "searchWords": "événement, souris, appuyer, toucher"
   },
   "when-cursor-over": {

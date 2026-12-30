@@ -1,6 +1,6 @@
 {
   "title": "Arpège",
-  "description": "Marque un demi-ton pour chaque étape d'une grille et écoute les notes à l'intérieur jouées à travers elle, puis garde-la comme action.",
+  "description": "Choisis de combien de demi-tons chaque étape d'une grille déplace les notes à l'intérieur, écoute le motif, et garde-le comme action.",
   "templates": {
     "arpeggio": "arpège"
   },
@@ -25,7 +25,7 @@
   "steps": {
     "save": "Enregistrer l'arpège comme action"
   },
-  "toolDescription": "Transformer un accord en motif",
+  "toolDescription": "Transforme chaque note en accord brisé",
   "more": "Plus d'actions",
   "status": "{marked} étapes marquées sur {steps}",
   "playingStatus": "Lecture de l'étape {step} sur {steps}",

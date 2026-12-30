@@ -1,6 +1,7 @@
 {
   "title": "Veb keçidlər",
   "description": "Başqa layihələri keçidlə açır, tətbiqi açan səhifədən rəqəm götürür və ona nəticə geri göndərir.",
+  "privacy": "Bu tətbiqi içində istifadə ediləcək ədəd və ya nəticəni göndərmək üçün yer olan keçid açıbsa, bloklar o ədədi oxuya və nəticəni göndərə bilər. Onlar yalnız bu tətbiqin öz saytına və serverinə çatır.",
   "palettes": {
     "links": "Keçidlər"
   },
@@ -9,7 +10,8 @@
     "slots": {
       "value": "dəyər"
     },
-    "help": "Bu tətbiqi açan səhifəyə, keçidinin outurl kimi verdiyi ünvana dəyər göndərir."
+    "help": "Bu tətbiqi açan səhifəyə, keçidinin outurl kimi verdiyi ünvana dəyər göndərir.",
+    "searchWords": "keçid, veb, səhifə"
   },
   "link-input": {
     "label": "keçid girişi",
@@ -20,7 +22,8 @@
     "slots": {
       "address": "ünvan"
     },
-    "help": "Bu tətbiqin layihəsini yeni tabda açır, məsələn /?id=rain-song&run=true."
+    "help": "Bu tətbiqin layihəsini yeni tabda açır, məsələn /?id=rain-song&run=true.",
+    "searchWords": "keçid, veb, səhifə"
   },
   "open-palette": {
     "label": "palitranı aç",

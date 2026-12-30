@@ -1,6 +1,7 @@
 {
   "title": "Demander",
   "description": "Pose des questions à une IA sur ton projet : un indice quand ton programme ne marche pas, un air créé à partir de quelques mots, ou une discussion sur ce que tu as créé. Il faut le serveur partagé avec sa partie IA installée.",
+  "privacy": "Quand tu envoies un message, tes mots et la discussion d'avant partent au serveur. L'Assistant, le Constructeur et Réflexion envoient aussi les blocs et le titre de ce projet. Les sons et les images ne sont pas envoyés, seulement leurs noms.\nLe serveur les transmet aux entreprises d'IA choisies par la personne qui le gère, ou à une IA sur ses propres ordinateurs. Si l'une est occupée, une autre peut être interrogée. Ce qu'elles gardent dépend de leurs propres règles.\nLe serveur ne garde rien de la discussion, et ce navigateur l'oublie quand tu fermes Demander. Seul le résumé d'une Réflexion reste, dans ton projet.",
   "tools": {
     "ask": "Demander",
     "askButton": "Demander à l'IA",
@@ -42,15 +43,18 @@
   },
   "debugger": {
     "label": "débogueur IA",
-    "help": "Clique pour ouvrir Demander en mode Assistant : discute de ton programme, reçois un indice quand il ne marche pas, ou demande-lui de créer ou changer tout un projet."
+    "help": "Clique pour ouvrir Demander en mode Assistant : discute de ton programme, reçois un indice quand il ne marche pas, ou demande-lui de créer ou changer tout un projet.",
+    "searchWords": "aide, réparer, erreur"
   },
   "tune-maker": {
     "label": "créateur d'airs IA",
-    "help": "Clique pour ouvrir Demander en mode Créateur d'airs : discute de l'air que tu veux, change-le avec quelques mots, et ajoute-le en blocs."
+    "help": "Clique pour ouvrir Demander en mode Créateur d'airs : discute de l'air que tu veux, change-le avec quelques mots, et ajoute-le en blocs.",
+    "searchWords": "mélodie, chanson, composer"
   },
   "reflection": {
     "label": "réflexion IA",
-    "help": "Clique pour ouvrir Demander pour une Réflexion : après avoir créé un projet, discutes-en avec un mentor, puis reçois un résumé de ce que tu as appris."
+    "help": "Clique pour ouvrir Demander pour une Réflexion : après avoir créé un projet, discutes-en avec un mentor, puis reçois un résumé de ce que tu as appris.",
+    "searchWords": "mentor, discussion, réfléchir"
   },
   "debug": {
     "question": "Pose une question, ou dis ce qu'il faut créer ou changer",
@@ -147,10 +151,10 @@
     "badKey": "L'IA n'est pas bien installée : la clé du serveur est fausse. Demande à la personne qui s'occupe du serveur.",
     "modelNotFound": "L'IA n'est pas bien installée : le serveur donne un modèle qui n'existe pas. Demande à la personne qui s'occupe du serveur.",
     "providerBusy": "L'IA est occupée en ce moment. Attends une minute, puis redemande.",
-    "refused": "L'IA n'a pas accepté la question. Essaie de la poser autrement.",
+    "refused": "L'IA n'a pas répondu à cette question. Essaie de la poser autrement.",
     "providerDown": "L'IA ne répond pas en ce moment. Réessaie plus tard.",
     "badAnswer": "Impossible de lire la réponse de l'IA. Réessaie.",
-    "tooLong": "L'IA a manqué de place avant de finir sa réponse. Demande à la personne qui s'occupe du serveur de choisir un modèle qui ne réfléchit pas d'abord, ou de régler AI_REASONING_EFFORT.",
+    "tooLong": "L'IA a manqué de place avant de finir sa réponse. Essaie une question plus courte. Si ça continue, dis-le à la personne qui s'occupe du serveur.",
     "noCredit": "Le compte IA n'a plus de crédit, donc réessayer ne servira à rien. Demande à la personne qui s'occupe du serveur de vérifier le compte IA.",
     "tooManyToday": "Tu as posé beaucoup de questions aujourd'hui. Reviens demain pour en poser d'autres.",
     "allUsedToday": "Demander a répondu à tout ce qu'il peut pour tout le monde aujourd'hui. Réessaie demain.",

@@ -10,7 +10,7 @@
     "slots": {
       "name": "nom"
     },
-    "help": "Clique pour ouvrir l'outil Timbre. Les blocs à l'intérieur créent un instrument avec ce nom, pour définir l'instrument.",
+    "help": "Les blocs à l'intérieur créent ton propre instrument, que définir l'instrument peut jouer : un instrument appelé My Bell y devient timbre.my-bell. Clique pour ouvrir l'outil Timbre.",
     "searchWords": "son, synthé, instrument, effet"
   },
   "oscillator": {
@@ -19,7 +19,7 @@
       "type": "type",
       "partials": "partiels"
     },
-    "help": "Dans un bloc timbre : l'instrument est un synthé simple avec cette onde et ses premiers partiels.",
+    "help": "Dans un bloc timbre : l'instrument est un synthé simple avec cette onde. Partiels dit combien de ses harmoniques sonnent ; 0 joue l'onde entière.",
     "options": {
       "sine": "sinusoïde",
       "square": "carré",

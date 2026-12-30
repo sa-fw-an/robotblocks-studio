@@ -61,7 +61,7 @@
     "slots": {
       "name": "Name"
     },
-    "help": "Startet den Starten-Block der Schildkröte mit diesem Namen.",
+    "help": "Führt den Starten-Block der Schildkröte mit diesem Namen noch einmal aus, wenn er zu Ende ist. Beim ersten Mal startet Spielen alle Starten-Blöcke.",
     "searchWords": "ausführen, beginnen, los"
   },
   "stop-thread": {

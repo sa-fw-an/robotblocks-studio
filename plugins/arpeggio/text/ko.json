@@ -1,6 +1,6 @@
 {
   "title": "아르페지오",
-  "description": "격자의 단계마다 반음을 표시하고 그 안의 음표가 차례로 연주되는 것을 들은 다음, 행동으로 보관해요.",
+  "description": "격자의 단계마다 안에 있는 음표를 반음 몇 개만큼 옮길지 정하고, 패턴을 들어 본 다음, 행동으로 보관해요.",
   "templates": {
     "arpeggio": "아르페지오"
   },
@@ -25,7 +25,7 @@
   "steps": {
     "save": "아르페지오를 행동으로 저장"
   },
-  "toolDescription": "화음을 패턴으로 바꿔요",
+  "toolDescription": "음표 하나하나를 펼친 화음으로 바꿔요",
   "more": "동작 더 보기",
   "status": "{steps}단계 중 {marked}단계 표시됨",
   "playingStatus": "{steps}단계 중 {step}단계 연주 중",

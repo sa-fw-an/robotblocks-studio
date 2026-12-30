@@ -57,11 +57,11 @@
     "placeholder": "Keşfettim ki…",
     "save": "Kaydet",
     "skip": "Atla",
-    "saved": "Kâşif Kitabında yeni bir anı var.",
-    "skipped": "Kâşif Kitabı, yazmak istediğin her an için boş bir sayfa hazır tutuyor."
+    "saved": "Kâşif Günlüğünde yeni bir anı var.",
+    "skipped": "Atlandı. Kâşif Günlüğüne istediğin zaman bir anı ekleyebilirsin."
   },
   "journal": {
-    "title": "Kâşif Kitabım",
+    "title": "Kâşif Günlüğüm",
     "intro": "Uyandırmaya yardım ettiğin her adadan anılar.",
     "islandPages": "Ada sayfaları",
     "myNotes": "Notlarım",
@@ -73,7 +73,7 @@
     "noteCount": "Notlar: {count}",
     "entryCount": "Kayıtlar: {count}",
     "myNote": "Notum",
-    "back": "Kâşif Kitabım",
+    "back": "Kâşif Günlüğüm",
     "titleLabel": "Başlık",
     "titlePlaceholder": "Notuna bir ad ver…",
     "firstThought": "İlk düşünce",
@@ -91,12 +91,12 @@
     "addMemory": "Yeni bir anı ekle",
     "memoryPlaceholder": "Bugün keşfettim ki…",
     "addMemoryButton": "Anı ekle",
-    "noMemories": "Henüz anı yok. Bu sayfa, yazmak istediğin her an hazır.",
+    "noMemories": "Henüz anı yok. İstediğin zaman bir tane yaz.",
     "saveEdit": "Değişikliği kaydet",
     "delete": "Sil",
     "edit": "Düzenle",
     "added": "Kitabına eklendi.",
-    "updated": "Kâşif Kitabın yeni hâlini hatırlıyor.",
+    "updated": "Değişikliğin kaydedildi.",
     "removed": "Kitabından çıkarıldı.",
     "deleteNoteTitle": "Bu not silinsin mi?",
     "deleteNoteQuestion": "“{title}” ve içinde yazan her şey tamamen silinir.",
@@ -171,7 +171,7 @@
         "makeLonger": {
           "title": "Uzat",
           "text": "Şarkıyı uzatmak için arkasına bir yap bloğu daha ekleyebilir, sevdiğin bir eylemi tekrarlayabilir ya da tekrar çalmadan önce bir eylemin içine daha çok nota koyabilirsin.",
-          "why": "Böylece melodi, ana fikir değişmeden daha uzun yol alır."
+          "why": "Pek çok şarkı, zaten bildiğin bir bölümü tekrarlayarak uzar."
         },
         "renameChunks": {
           "title": "Eylemlerin adını değiştir",
@@ -239,7 +239,7 @@
         "makeLonger": {
           "title": "Daha uzun bir yol yap",
           "text": "Yolu uzatmak için bir yap bloğu daha ekleyebilir, sevdiğin bir Sakura eylemini tekrarlayabilir ya da tekrar kullanmadan önce bir eylemin içine daha çok nota koyabilirsin.",
-          "why": "Daha uzun bir yol, örüntü bağlı kalırken melodiye çiçeklenmek için daha çok zaman verir."
+          "why": "Bir bölüm geri geldiğinde daha uzun ezgi yine tek bir şarkı gibi gelir."
         }
       },
       "notYet": {
@@ -445,7 +445,7 @@
         "useBox": {
           "title": "Kenarları bir kutuda tut",
           "text": "Tekrarla bloğunun üstüne bir ayarla bloğu koy, kutuya istediğin adı ver ve içine kenar sayısını yaz. Sonra tekrar sayısına bir kutu bloğu, 360'ın altındaki ÷ bloğunun sağına da bir tane daha koy. Artık tek bir sayı bütün şekli belirliyor.",
-          "why": "Bir müzisyen de bir bölümü bir kez yazıp birçok yerde kullanır. Kutu da öyle: tek bir değişiklik her kopyayı değiştirir."
+          "why": "Tekrar ve dönüş aynı kutuyu okur; böylece tek bir değişiklik ikisini uyumlu tutar ve şekil her zaman kapanır."
         },
         "colorShape": {
           "title": "Her şekli renklendir",
@@ -511,13 +511,13 @@
       "help": {
         "turnMotion": {
           "title": "Her notada dön",
-          "text": "Eyleminin içine bir dönme bloğu koy ve ona istediğin bir açı ver. 360 ÷ 4, kaplumbağayı dört notada tam bir tur döndürür; daha küçük bir açı ise yavaş bir sarmal çizer.",
+          "text": "Eyleminin içine bir sağ bloğu koy ve ona istediğin bir açı ver. 360 ÷ 4, kaplumbağayı dört notada tam bir tur döndürür; daha küçük bir açı ise yavaş bir sarmal çizer.",
           "why": "Dönüş, ritmin tekrarlandığı anda tamamlanınca örüntünün uzunluğunu saymak yerine görebilirsin."
         },
         "noteMotion": {
           "title": "Nota uzunluğu yön versin",
-          "text": "Dönme bloğunun sayısına bir nota değeri bloğu koy; böylece kısa bir nota küçük, uzun bir nota büyük bir dönüş yapar. Nota değeri de çalınan notalar da işe yarar.",
-          "why": "Nota uzunluğu, ritmin duyması en kolay ama görmesi en zor kısmıdır. Bu yüzden onu bir kez çizmeye değer."
+          "text": "Sağ bloğunun sayısına bir nota değeri bloğu koy; böylece kısa bir nota küçük, uzun bir nota büyük bir dönüş yapar. Nota değeri de çalınan notalar da işe yarar.",
+          "why": "Nota uzunluğunu duymak kolay, görmek zordur. Bir çizim onu gösterir."
         },
         "pitchVoice": {
           "title": "Bir dalgacığa ses ver",
@@ -581,7 +581,7 @@
       "tricks1": "Kelimeleri toplamak. + bloğu sayıları toplar ama kelimeleri de birleştirebilir: “event” + 5, event5 olur.",
       "tricks2": "Çember hâlinde saymak. mod bloğu sayar, sonra baştan başlar. Mod 12 yalnızca 0, 1, 2 … 11 verir, sonra 0'a geri döner. Bir ölçüdeki vuruşları saymaya benzer, yalnız çember 1'den değil 0'dan başlar.",
       "mission": "Çember görevi",
-      "mission1": "Çalışma alanındaki iki eylem zaten davulcu kaplumbağalara ait. Yanlarında duran bloklar da senin malzemelerin. Senin işin şefi uyandırmak.",
+      "mission1": "Çalışma alanındaki eylemler zaten davulcu kaplumbağalara ait. Yanlarında duran bloklar da senin malzemelerin. Senin işin şefi uyandırmak.",
       "item1": "Sonsuza kadar bloğunu Mr. Turtle'ın başlangıç bloğunun altına tak, sonra yay bloğunu içine koy ki şef çemberin etrafında yürümeye devam etsin.",
       "item2": "Adı + bloğuyla kurulan bir yayınla bloğu ekle; böylece event0, event1, event2 diye çağırmaya devam etsin.",
       "item3": "mod bloğunu kullan ki sayı 11'den sonra 0'a dönsün ve şefin çağıracak kaplumbağası hiç bitmesin.",
@@ -607,7 +607,7 @@
         },
         "toggleTrick": {
           "title": "İki davul arasında geçiş yap",
-          "text": "Değiştirme eyleminin içinde bir kutuyu yalnızca 0 ya da 1 çıkabilecek bir işleme ayarla: 1 − kutu ya da kutu + 1 mod 2. Hangisini seçersen seç, kaplumbağaya her tıklandığında sayı değişir ve kaplumbağanın iki davuldan hangisiyle cevap vereceğini seçer.",
+          "text": "Değiştirme eylemi, kaplumbağaya her tıklandığında çalışır. İçinde bir kutuyu yalnızca 0 ya da 1 çıkabilecek bir işleme ayarla: 1 − kutu ya da (kutu + 1) mod 2. Sayı her tıklamada değişir ve kaplumbağanın iki davuldan hangisiyle cevap vereceğini seçer.",
           "why": "Tek bir çalgıcının iki ses arasında sırayla geçmesi, bir davulcunun ikinci bir çift ele gerek kalmadan arka vuruşu sürdürmesinin yoludur."
         },
         "readBox": {
@@ -617,7 +617,7 @@
         },
         "turtleDance": {
           "title": "Kaplumbağaları dans ettir",
-          "text": "Kaplumbağaları yerleştiren eylemin içine bir dönme bloğu ekle; böylece her kaplumbağa adı çağrılınca biraz hareket eder. Her açı olur, 30 derece ilk deneme için kolay bir seçim.",
+          "text": "Kaplumbağaları yerleştiren eylemin içine bir sağ bloğu ekle; böylece her kaplumbağa adı çağrılınca biraz hareket eder. Her açı olur, 30 derece ilk deneme için kolay bir seçim.",
           "why": "Çalgıcılar vuruşu çalmadan önce onunla hareket eder. Bir grup yüksek sesle saymadan böyle birlikte kalır."
         }
       },
@@ -696,7 +696,7 @@
         "changeOctave": {
           "title": "Bir yıldızı yukarı gönder",
           "text": "Her perde bloğunun bir adı ve bir oktavı vardır ve bu şarkı baştan sona 4'ü kullanır. Birini başka bir sayıya değiştir: 5 o notayı yukarı, 3 aşağı gönderir. Bunu bir cümlenin son notasında dene ve cümlenin nereye vardığını dinle.",
-          "why": "Farklı bir oktavdaki aynı nota adı, daha uzaktan görülen aynı yıldızdır: daha yüksekte ama hâlâ o nota."
+          "why": "Bir nota her oktavda adını korur. Yalnızca daha tiz ya da daha pes duyulur."
         },
         "useTranspose": {
           "title": "Bütün şarkıyı taşı",
@@ -704,7 +704,7 @@
         },
         "starDance": {
           "title": "Şarkı söylerken çiz",
-          "text": "Cümle eylemlerinden birinin içine bir dönme bloğu koy ki kaplumbağa her cümlede hareket etsin, sonra altına bir ileri bloğu ekle. Her açı bir şey çizer ve her cümle sahnede kendi şeklini bırakır.",
+          "text": "Cümle eylemlerinden birinin içine bir sağ bloğu, altına da bir ileri bloğu koy; böylece o cümle her çaldığında kaplumbağa hareket eder. Her cümleye kendi açısını ver, her biri sahnede kendi şeklini bırakır.",
           "why": "Cümlelerin yan yana çizildiğini görmek, A2 ile B'nin farklı notalardan başlayan aynı şekil olduğunu gösterir."
         },
         "harmonize": {

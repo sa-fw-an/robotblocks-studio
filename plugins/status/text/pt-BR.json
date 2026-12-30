@@ -6,7 +6,8 @@
   },
   "status": {
     "label": "status",
-    "help": "Clique para abrir a ferramenta Status: uma tabela ao vivo com os valores de cada tartaruga enquanto o programa roda. Coloque blocos imprimir dentro, cada um com um valor como x ou uma variável, para escolher as colunas."
+    "help": "Clique para abrir a ferramenta Status: uma tabela ao vivo com os valores de cada tartaruga enquanto o programa roda. Coloque blocos imprimir dentro, cada um com um valor como x ou uma variável, para escolher as colunas.",
+    "searchWords": "observar, valores, depurar"
   },
   "nothingRunning": "Nada está rodando. Aperte Executar para ver aqui os valores de cada tartaruga.",
   "caption": "Os valores de cada tartaruga enquanto o programa roda",

@@ -66,11 +66,11 @@
     "noteValueNotPositive": "La durata di una nota deve essere più di 0.",
     "swingTooLong": "La quantità di swing deve essere minore del valore di nota a cui si applica, altrimenti la seconda nota di ogni coppia non ha più durata.",
     "notPitch": "'{value}' non è un'altezza. Prova un nome e un'ottava, come sol 4 o G4.",
-    "notInstrument": "'{value}' non è uno strumento.",
-    "noAction": "Non c'è nessuna azione chiamata '{name}'.",
+    "notInstrument": "'{value}' non è uno strumento. Scegline uno dalla lista.",
+    "noAction": "Non c'è nessuna azione chiamata '{name}'. Controlla il nome, o crea un blocco azione con quel nome.",
     "needsTwoPitches": "Metti due altezze all'interno, per misurare dalla prima alla seconda.",
     "notTemperament": "'{value}' non è un temperamento che questo blocco può usare. Uno personalizzato ha bisogno di rapporti come 1/1 9/8 5/4 nell'impostazione del temperamento personalizzato.",
-    "notChoice": "'{value}' non è una delle scelte di questo blocco.",
+    "notChoice": "'{value}' non è una delle scelte di questo blocco. Scegline una dalla sua lista.",
     "noChord": "Non c'è nessun accordo chiamato '{name}'. Crealo prima con definisci accordo."
   },
   "settings": {
@@ -241,7 +241,7 @@
     "slots": {
       "dots": "punti"
     },
-    "help": "Allunga della metà le note che ha dentro: un 1/4 puntato dura 3/8.",
+    "help": "Allunga le note che ha dentro: un punto trasforma un 1/4 in 3/8, due punti in 7/16.",
     "searchWords": "puntata, più lunga"
   },
   "tie": {
@@ -616,7 +616,7 @@
     "slots": {
       "value": "valore"
     },
-    "help": "Raccoglie le note che ha dentro e le fa stare tutte in questo valore, ognuna con la sua parte: tre note da 1/8 in un 1/4 fanno una terzina.",
+    "help": "Fa stare i blocchi nota che ha dentro in questo unico valore, ognuno con la sua parte: tre note da 1/8 in un 1/4 fanno una terzina, 3 nel tempo di 2. Va intorno a blocchi nota interi, mai dentro uno di loro.",
     "searchWords": "terzina, tre"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "volte"
     },
-    "help": "Suona ogni nota che ha dentro questo numero di volte di fila.",
+    "help": "Suona ogni nota che ha dentro questo numero di volte di fila: con 2, do sol suona do do sol sol. Un blocco ripeti suona do sol do sol.",
     "searchWords": "ripetere, copiare, ancora"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "pentagramma"
     },
-    "help": "Mostra un pentagramma dietro il disegno, con la sua chiave, l'armatura della tonalità attuale e il nome e l'altezza di ogni riga e spazio. Do4 è a y 0, e ogni passo in su vale 12.5.",
+    "help": "Mostra un pentagramma dietro il disegno, con la sua chiave, l'armatura della tonalità attuale e il nome e l'altezza di ogni riga e spazio. Do4 è a y 0, e ogni passo in su vale 12.5. Sono solo le righe: per vedere le tue note su un pentagramma, apri lo strumento Spartito dal vivo.",
     "options": {
       "treble": "violino",
       "grand": "doppio pentagramma",
@@ -1144,7 +1144,7 @@
   },
   "volume": {
     "label": "volume generale",
-    "help": "Il volume generale di ogni suono, da 0 a 100, come l'ha lasciato l'ultimo imposta volume generale."
+    "help": "Il volume generale adesso, da 0 a 100."
   },
   "instrument-volume": {
     "label": "volume dello strumento",
@@ -1175,7 +1175,7 @@
       "count": "note",
       "value": "valore"
     },
-    "help": "Suona questo numero di note su sol 4 nel tempo di un valore: 3 in un 1/2 fanno una terzina.",
+    "help": "Suona questo numero di note su sol 4 nel tempo di un valore: 3 in un 1/2 fanno una terzina. Per usare le tue note, prendi un blocco gruppo irregolare.",
     "searchWords": "terzina, tre"
   },
   "scalar-delta-pitch": {
@@ -1187,7 +1187,7 @@
     "slots": {
       "interval": "intervallo"
     },
-    "help": "I semitoni di un intervallo con nome, come 7 per una quinta giusta. Collegalo a intervallo in semitoni o a trasponi.",
+    "help": "I semitoni di un intervallo con nome, come 7 per una quinta giusta. Collegalo a intervallo in semitoni o a trasponi di semitoni.",
     "options": {
       "perfect-1": "1 giusta",
       "diminished-2": "2 diminuita",

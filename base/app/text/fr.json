@@ -91,11 +91,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "Assemble. Joue. Crée.",
+      "tagline": "Assemble des blocs, puis appuie sur Jouer",
       "skipIntro": "Passer",
       "anyKey": "Appuie sur une touche pour commencer",
       "pickerTitle": "Qui crée aujourd'hui ?",
-      "pickerAbout": "Choisis ce que tu veux créer d'abord. Ses blocs et ses outils s'affichent en premier.",
+      "pickerAbout": "Choisis ce que tu veux créer. Ses blocs et ses outils s'affichent en premier.",
       "pickerHelp": "Tu peux changer ça à tout moment dans les Paramètres. Utilise les touches fléchées pour choisir et Entrée pour commencer.",
       "begin": "Commencer",
       "skipPicker": "Passer",
@@ -122,6 +122,8 @@
       "copyOf": "{title} copie"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "Ce projet n'est pas dans ce navigateur. Les projets restent dans le navigateur où ils ont été faits.",
+    "languageNotLoaded": "Cette langue n'est pas encore sur cet appareil. Elle s'affichera dès que tu seras en ligne.",
     "uncaughtFailure": "Quelque chose n'a pas marché. Si ça recommence, recharge la page.",
     "errorDetails": {
       "copy": "Copier les détails de l'erreur",
@@ -150,6 +152,12 @@
     "speedNow": "{slow} (maintenant {speed})",
     "emptyHint": "Fais glisser un bloc ici, ou ouvre {examples}.",
     "noStartHint": "Jouer a besoin d’un bloc commencer.",
+    "looping": "En boucle",
+    "findingBlock": "Recherche de ce bloc…",
+    "blockNotReached": "Le programme n'arrive jamais à ce bloc.",
+    "blockTakesNoTime": "Ce bloc ne prend pas de temps, donc il ne peut pas jouer en boucle.",
+    "loopStarted": "Cette partie joue en boucle. Arrêter y met fin.",
+    "loopEnded": "La boucle est terminée.",
     "addStart": "Ajouter un bloc commencer",
     "runStatus": {
       "running": "En cours",
@@ -197,12 +205,25 @@
       "close": "Fermer À propos",
       "name": "RobotBlocks Studio",
       "version": "Version {version}",
+      "readPrivacy": "Lire la page sur la vie privée",
       "licenceTitle": "Licence",
       "licence": "RobotBlocks Studio est un logiciel libre sous la licence publique générale GNU Affero, version 3 ou ultérieure (AGPL-3.0-or-later).",
       "licenceMeaning": "En mots simples : tout le monde peut l'utiliser, l'étudier, le partager et le modifier. Quiconque partage une copie modifiée, ou en fait tourner une en ligne pour les autres, doit partager son code sous la même licence.",
       "thanksTitle": "Merci",
-      "builtOn": "Construit sur des travaux libres plus anciens : certains projets d'exemple, sons, tableaux et morceaux de code viennent d'autres projets libres. Le fichier NOTICE.md fourni avec le code dit qui les a faits.",
+      "builtOn": "Certains projets d'exemple, sons, tableaux et morceaux de code viennent d'autres projets libres et open source. Le fichier NOTICE.md fourni avec le code dit qui les a faits.",
       "translators": "Merci à toutes les personnes qui ont traduit les mots dans d'autres langues."
+    },
+    "privacy": {
+      "title": "Vie privée",
+      "about": "Ce que devient ce que tu crées ici, et tes données.",
+      "here": {
+        "title": "Dans ce navigateur",
+        "text": "Tes projets, leurs sons et leurs images, et tes paramètres sont gardés dans ce navigateur, sur cet appareil. Ils n'en sortent que si tu enregistres un fichier et le donnes à quelqu'un, ou si tu utilises une partie de l'appli citée plus bas.\nSi tu effaces les données de ce site dans le navigateur, ils disparaissent. Enregistre aussi en fichiers les projets que tu veux garder.\nL'appli n'a ni publicité ni traceur, et ne dépose aucun cookie."
+      },
+      "server": {
+        "title": "Le serveur",
+        "text": "Certaines parties de l'appli utilisent un serveur, géré par la personne qui a mis cette appli en ligne. Tant que l'appli est ouverte, elle reste connectée à lui.\nLe serveur voit ton adresse réseau, comme tout site web, et s'en sert pour compter combien chacun demande. Il garde les adresses seulement en mémoire, et n'en écrit aucune dans ses fichiers ni dans son journal.\nSon journal contient des erreurs. Une erreur peut nommer un projet, ou répéter quelques mots envoyés.\nD'autres ordinateurs sur le chemin, comme ceux de l'hébergeur web, peuvent tenir leur propre journal, avec des adresses."
+      }
     },
     "settings": {
       "title": "Paramètres",
@@ -225,7 +246,7 @@
       },
       "theme": {
         "label": "Thème",
-        "help": "Clair, Sombre, Contraste élevé ou comme cet appareil. Change tout de suite.",
+        "help": "Clair, Sombre, Contraste élevé ou comme cet appareil.",
         "light": "Clair",
         "dark": "Sombre",
         "high-contrast": "Contraste élevé",
@@ -292,7 +313,9 @@
     "examples": {
       "title": "Exemples",
       "close": "Fermer les exemples",
+      "intro": "Choisis un exemple pour en ouvrir une copie.",
       "missingBlocks": "Certains de ses blocs ne sont pas encore dans l'appli",
+      "opening": "Ouverture…",
       "openFailed": "Impossible d'ouvrir cet exemple. Vérifie que tu es en ligne, puis réessaie.",
       "search": "Trouver un exemple",
       "noMatches": "Aucun exemple ne correspond à ta recherche.",
@@ -315,7 +338,7 @@
         "app": "Partout",
         "editor": "Blocs",
         "moving": "Déplacer un bloc",
-        "plugins": "Des plugins"
+        "plugins": "Des extensions"
       },
       "rows": {
         "playOrStop": {
@@ -426,6 +449,18 @@
           "keys": "Alt+touches fléchées",
           "action": "Déplacer la vue"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Sélectionner tous les blocs"
+        },
+        "selectMore": {
+          "keys": "Maj+Clic",
+          "action": "Sélectionner un bloc, ou le retirer de la sélection"
+        },
+        "selectBox": {
+          "keys": "Maj+Glisser",
+          "action": "Sélectionner les blocs dans un cadre"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Copier, couper, coller, dupliquer"
@@ -489,10 +524,10 @@
       "needsPluginMany": "Blocs qui ont besoin de l'extension {plugin} : {count}.",
       "notInAppOne": "1 bloc n'est pas disponible dans cette appli : il s'affiche en gris et une pile s'arrête quand elle y arrive.",
       "notInAppMany": "Blocs pas disponibles dans cette appli : {count}. Ils s'affichent en gris et une pile s'arrête quand elle arrive à l'un d'eux.",
-      "unknownOne": "1 bloc est nouveau pour cette version de RobotBlocks Studio, donc on ne peut pas l'utiliser.",
-      "unknownMany": "Blocs nouveaux pour cette version de RobotBlocks Studio : {count}. On ne peut pas les utiliser.",
+      "unknownOne": "Cette version de RobotBlocks Studio ne connaît pas 1 bloc, donc on ne peut pas l'utiliser.",
+      "unknownMany": "Blocs que cette version de RobotBlocks Studio ne connaît pas : {count}. On ne peut pas les utiliser.",
       "newerPlugin": "Ce projet utilise une version plus récente de l'extension {plugin}, donc certains blocs ne peuvent pas encore être utilisés.",
-      "upgradeFailed": "Nous n'avons pas pu mettre à jour les blocs {plugin}, donc on ne peut pas les utiliser pour l'instant.",
+      "upgradeFailed": "Nous n'avons pas pu mettre à jour les blocs {plugin}, donc on ne peut pas les utiliser.",
       "missingAsset": "Le fichier {name} est manquant.",
       "tooManyBlocks": "Rien n'a été ajouté : un projet peut contenir au plus 50 000 blocs."
     },
@@ -569,7 +604,7 @@
       "moreTools": "Plus d'outils",
       "showPanel": "Afficher le panneau latéral",
       "hidePanel": "Masquer le panneau latéral",
-      "nothingToAdd": "Tout ce qui est ici est déjà dans ton ensemble"
+      "nothingToAdd": "Il n'y a plus rien à ajouter"
     },
     "phone": {
       "bar": "Vues",
@@ -592,6 +627,8 @@
     "newProject": "Nouveau projet",
     "openFile": "Ouvrir un fichier…",
     "open": "Ouvrir",
+    "openNow": "Ouvert maintenant",
+    "mergeIn": "Fusionner dans ce projet",
     "rename": "Renommer",
     "delete": "Supprimer",
     "save": "Enregistrer",
@@ -613,6 +650,7 @@
     "exportAll": "Tout exporter",
     "importBackup": "Importer une sauvegarde…",
     "backupFileName": "robotblocks-sauvegarde.zip",
+    "backupImported": "Sauvegarde importée. Projets : {count}.",
     "downloadOldVersion": "Télécharger l'ancienne version",
     "sameProject": "Ce projet est déjà dans Mes projets :",
     "replace": "Le remplacer",
@@ -626,6 +664,8 @@
     "openChoice": {
       "title": "Remplacer ou fusionner ?",
       "words": "Remplacer ouvre {title} à la place de ce projet. Fusionner ajoute ses blocs à ce projet ; les paramètres de ce projet restent.",
+      "copyKept": "Une copie de ce projet est d'abord gardée.",
+      "copyInRecentlyDeleted": "Une copie de ce projet attend ensuite {days} jours dans Supprimés récemment.",
       "replace": "Remplacer",
       "merge": "Fusionner",
       "mergeStep": "Fusionner un projet"
@@ -638,13 +678,15 @@
     "updateTitle": "Mise à jour prête",
     "updateReady": "Une nouvelle version est prête. Recharger quand tu as fini ?",
     "updateNeeded": "Un fichier dont cette version a besoin a disparu. Recharge pour avoir la nouvelle version.",
+    "missingPartsTitle": "Certaines parties ne se sont pas chargées",
+    "missingParts": "Certains blocs et outils n'ont pas pu être téléchargés. Vérifie que tu es en ligne, puis recharge.",
     "reload": "Recharger",
     "later": "Plus tard",
     "fileProblems": {
       "notAProject": "Ce n'est pas un projet RobotBlocks.",
       "damaged": "Ce fichier de projet est abîmé.",
       "newerFormat": "Ce projet a été créé avec un RobotBlocks Studio plus récent. Recharge pour mettre à jour.",
-      "badPath": "Ce fichier a des parties à des endroits bizarres, donc nous ne l'avons pas ouvert.",
+      "badPath": "Ce fichier n'est pas construit comme un projet, donc nous ne l'avons pas ouvert.",
       "tooManyFiles": "Ce fichier a trop de parties (plus de 1 000).",
       "projectTooBig": "Ce projet est trop gros pour être ouvert (plus de 20 Mo).",
       "assetTooBig": "Un son ou une image dans ce fichier est trop gros (plus de 20 Mo).",
@@ -709,6 +751,9 @@
     "duplicate": "Dupliquer",
     "duplicateJustThis": "Dupliquer juste ce bloc",
     "takeOutJustThis": "Sortir juste ce bloc",
+    "playFromHere": "Jouer à partir d'ici",
+    "loopThisPart": "Jouer cette partie en boucle",
+    "loopedBlock": "Ce bloc joue encore et encore.",
     "copy": "Copier",
     "delete": "Supprimer",
     "addSlot": "Ajouter {slot}",
@@ -769,6 +814,7 @@
     "search": "Trouver une extension",
     "noMatches": "Aucune extension ne correspond à ta recherche.",
     "reset": "Revenir au préréglage",
+    "beyondPreset": "Extensions activées en plus du préréglage : {count}",
     "turnAllOn": "Tout activer",
     "turnAllOff": "Tout désactiver",
     "tagNeeds": "a besoin de {names}",

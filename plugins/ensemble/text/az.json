@@ -61,7 +61,7 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı tısbağanın başla blokunu başladır.",
+    "help": "Bu adlı tısbağanın başla bloku bitəndən sonra onu yenidən işə salır. Birinci dəfə bütün başla bloklarını Səsləndir başladır.",
     "searchWords": "işə sal, başla, get"
   },
   "stop-thread": {

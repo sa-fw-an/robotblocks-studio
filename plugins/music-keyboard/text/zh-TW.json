@@ -1,13 +1,15 @@
 {
   "title": "音樂鍵盤",
   "description": "用鋼琴鍵、電腦鍵盤或 MIDI 鍵盤彈奏音符，並把它們錄成音符積木。",
+  "privacy": "只有你在這個工具裡連接 MIDI 鍵盤後，應用程式才會使用它。應用程式會讀取你按了哪些琴鍵，但不會傳送到任何地方。",
   "templates": {
     "music-keyboard": "音樂鍵盤",
     "chromatic-keyboard": "半音音階鍵盤"
   },
   "music-keyboard": {
     "label": "音樂鍵盤",
-    "help": "點一下打開音樂鍵盤：彈奏音符，並把它們錄成音符積木。"
+    "help": "點一下打開音樂鍵盤：彈奏音符，並把它們錄成音符積木。",
+    "searchWords": "鋼琴, 琴鍵, 彈奏"
   },
   "play": "播放",
   "stop": "停止",

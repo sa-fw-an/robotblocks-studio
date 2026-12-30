@@ -34,7 +34,7 @@
     "closeCard": "Fermer",
     "loaded": "Les blocs de la leçon sont dans ton espace de travail.",
     "turnOn": "Activer",
-    "needsPlugins": "Cette leçon a besoin de ces plugins activés : {plugins}.",
+    "needsPlugins": "Cette leçon a besoin de ces extensions activées : {plugins}.",
     "askReplace": "Ouvrir cette leçon la met à la place de ce projet. Ton projet est d'abord gardé, comme point de sauvegarde ou dans Supprimés récemment. Continuer ?",
     "replace": "Ouvrir la leçon",
     "cancel": "Annuler",
@@ -57,11 +57,11 @@
     "placeholder": "J'ai découvert…",
     "save": "Enregistrer",
     "skip": "Passer",
-    "saved": "Ton Livre d'explorateur a un nouveau souvenir.",
-    "skipped": "Le Livre d'explorateur garde une page blanche pour toi, quand tu veux écrire."
+    "saved": "Ton Journal d'explorateur a un nouveau souvenir.",
+    "skipped": "Passé. Tu peux ajouter un souvenir à ton Journal d'explorateur quand tu veux."
   },
   "journal": {
-    "title": "Mon Livre d'explorateur",
+    "title": "Mon Journal d'explorateur",
     "intro": "Les souvenirs de toutes les îles que tu as aidé à réveiller.",
     "islandPages": "Pages des îles",
     "myNotes": "Mes notes",
@@ -73,7 +73,7 @@
     "noteCount": "Notes : {count}",
     "entryCount": "Entrées : {count}",
     "myNote": "Ma note",
-    "back": "Mon Livre d'explorateur",
+    "back": "Mon Journal d'explorateur",
     "titleLabel": "Titre",
     "titlePlaceholder": "Donne un nom à ta note…",
     "firstThought": "Première pensée",
@@ -91,12 +91,12 @@
     "addMemory": "Ajouter un nouveau souvenir",
     "memoryPlaceholder": "Aujourd'hui, j'ai découvert…",
     "addMemoryButton": "Ajouter le souvenir",
-    "noMemories": "Pas encore de souvenirs. Cette page est prête quand tu veux écrire.",
+    "noMemories": "Pas encore de souvenirs. Écris-en un quand tu veux.",
     "saveEdit": "Enregistrer la modification",
     "delete": "Supprimer",
     "edit": "Modifier",
     "added": "Ajouté à ton livre.",
-    "updated": "Ton Livre d'explorateur garde la nouvelle version.",
+    "updated": "Ta modification est enregistrée.",
     "removed": "Retiré de ton livre.",
     "deleteNoteTitle": "Supprimer cette note ?",
     "deleteNoteQuestion": "« {title} » et tout ce qui y est écrit disparaîtront pour toujours.",
@@ -171,7 +171,7 @@
         "makeLonger": {
           "title": "Rallonger la chanson",
           "text": "Tu peux rallonger la chanson en ajoutant un autre bloc « faire » après, en répétant ton action préférée, ou en mettant plus de notes dans une action avant de la rejouer.",
-          "why": "La mélodie a ainsi plus de temps pour voyager, sans changer l'idée principale."
+          "why": "Beaucoup de chansons s'allongent en répétant une partie que tu connais déjà."
         },
         "renameChunks": {
           "title": "Renommer les actions",
@@ -239,7 +239,7 @@
         "makeLonger": {
           "title": "Rallonger le chemin",
           "text": "Tu peux rallonger le chemin en ajoutant un autre bloc « faire », en répétant ton action Sakura préférée, ou en mettant plus de notes dans une action avant de la réutiliser.",
-          "why": "Un chemin plus long laisse à la mélodie plus de temps pour fleurir, et le motif reste bien relié."
+          "why": "Quand une partie revient, la mélodie plus longue ressemble toujours à une seule chanson."
         }
       },
       "notYet": {
@@ -445,7 +445,7 @@
         "useBox": {
           "title": "Garder les côtés dans une boîte",
           "text": "Mets un bloc « définir » au-dessus de « répéter », donne à la boîte le nom que tu veux et mets-y le nombre de côtés. Ensuite, mets un bloc « boîte » dans le nombre de répétitions, et un autre à droite d'un bloc « ÷ », sous 360. Maintenant, un seul nombre décide de toute la forme.",
-          "why": "Une boîte, c'est comme un musicien qui écrit une partie une seule fois et l'utilise à plusieurs endroits : un seul changement change toutes les copies."
+          "why": "La répétition et le virage lisent la même boîte : un seul changement les garde d'accord, et la forme se ferme toujours."
         },
         "colorShape": {
           "title": "Colorier chaque forme",
@@ -511,13 +511,13 @@
       "help": {
         "turnMotion": {
           "title": "Tourner à chaque note",
-          "text": "Mets un bloc pour tourner dans ton action et donne-lui l'angle que tu veux. 360 ÷ 4 fait faire un tour complet à la tortue en quatre notes, alors qu'un angle plus petit dessine plutôt une lente spirale.",
+          "text": "Mets un bloc « droite » dans ton action et donne-lui l'angle que tu veux. 360 ÷ 4 fait faire un tour complet à la tortue en quatre notes, alors qu'un angle plus petit dessine plutôt une lente spirale.",
           "why": "Quand le tour se ferme au moment où le rythme recommence, tu vois la longueur du motif au lieu de la compter."
         },
         "noteMotion": {
           "title": "Laisser la durée des notes diriger",
-          "text": "Mets un bloc « valeur de la note » dans le nombre de ton bloc pour tourner : une note courte fait un petit virage et une note longue un grand virage. « valeur de la note » et « notes jouées » marchent tous les deux.",
-          "why": "La durée des notes, c'est la partie du rythme la plus facile à entendre et la plus difficile à voir. Ça vaut la peine de la dessiner au moins une fois."
+          "text": "Mets un bloc « valeur de la note » dans le nombre de ton bloc « droite » : une note courte fait un petit virage et une note longue un grand virage. « valeur de la note » et « notes jouées » marchent tous les deux.",
+          "why": "La durée d'une note est facile à entendre et difficile à voir. Un dessin la montre."
         },
         "pitchVoice": {
           "title": "Donner une voix à une vague",
@@ -607,7 +607,7 @@
         },
         "toggleTrick": {
           "title": "Passer d'un tambour à l'autre",
-          "text": "Dans l'action de changement, mets dans une boîte un calcul qui ne peut donner que 0 ou 1 : 1 − la boîte, ou la boîte + 1 mod 2. Dans les deux cas, le nombre bascule à chaque clic sur la tortue, et il choisit avec lequel des deux tambours la tortue répond.",
+          "text": "L'action de changement se lance chaque fois qu'on clique sur la tortue. Dedans, mets dans une boîte un calcul qui ne peut donner que 0 ou 1 : 1 − la boîte, ou (la boîte + 1) mod 2. Le nombre bascule à chaque clic, et il choisit avec lequel des deux tambours la tortue répond.",
           "why": "Alterner entre deux sons, c'est comme ça qu'un batteur garde un contretemps sans avoir besoin d'une deuxième paire de mains."
         },
         "readBox": {
@@ -617,7 +617,7 @@
         },
         "turtleDance": {
           "title": "Faire danser les tortues",
-          "text": "Ajoute un bloc pour tourner dans l'action qui installe les tortues, pour que chaque tortue bouge un peu quand on appelle son nom. N'importe quel angle marche, et 30 degrés est un bon premier essai.",
+          "text": "Ajoute un bloc « droite » dans l'action qui installe les tortues, pour que chaque tortue bouge un peu quand on appelle son nom. N'importe quel angle marche, et 30 degrés est un bon premier essai.",
           "why": "Les musiciens bougent sur le battement avant de le jouer. C'est comme ça qu'un groupe reste ensemble sans compter à voix haute."
         }
       },
@@ -696,7 +696,7 @@
         "changeOctave": {
           "title": "Faire monter une étoile",
           "text": "Chaque bloc « hauteur » a un nom et une octave, et cette chanson utilise 4 du début à la fin. Change l'une d'elles pour un autre nombre : 5 fait monter cette note, 3 la fait descendre. Essaie sur la dernière note d'une phrase et écoute où la phrase atterrit.",
-          "why": "Le même nom de note dans une autre octave, c'est la même étoile vue de plus loin : plus haute, mais toujours la même note."
+          "why": "Une note garde son nom dans toutes les octaves. Elle sonne seulement plus aiguë ou plus grave."
         },
         "useTranspose": {
           "title": "Déplacer toute la chanson",
@@ -704,7 +704,7 @@
         },
         "starDance": {
           "title": "Dessiner pendant qu'elle chante",
-          "text": "Mets un bloc pour tourner dans une de tes actions de phrase, pour que la tortue bouge à chaque phrase, puis ajoute un bloc « avancer » en dessous. N'importe quel angle dessine quelque chose, et chaque phrase laisse sa propre forme sur la scène.",
+          "text": "Mets un bloc « droite » dans une de tes actions de phrase, avec un bloc « avancer » en dessous, pour que la tortue bouge chaque fois que cette phrase joue. Donne à chaque phrase son propre angle, et chacune laisse sa propre forme sur la scène.",
           "why": "Voir les phrases dessinées côte à côte montre que A2 et B ont la même forme, mais commencent sur des notes différentes."
         },
         "harmonize": {

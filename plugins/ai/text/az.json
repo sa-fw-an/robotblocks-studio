@@ -1,6 +1,7 @@
 {
   "title": "Soruş",
   "description": "Layihən haqqında süni intellektdən soruş: proqramın səhv işləyəndə ipucu, bir neçə sözdən yaradılmış melodiya və ya yaratdığın şey haqqında söhbət. Süni intellekt hissəsi qurulmuş ortaq server lazımdır.",
+  "privacy": "Mesaj göndərəndə sözlərin və ondan əvvəlki söhbət serverə gedir. Köməkçi, Qurucu və Düşüncə bu layihənin bloklarını və başlığını da göndərir. Səslər və şəkillər göndərilmir, yalnız adları gedir.\nServer bunları sahibinin seçdiyi süni intellekt şirkətlərinə və ya sahibinin öz kompüterindəki süni intellektə ötürür. Biri məşğul olsa, başqasından soruşula bilər. Onların nəyi saxladığı öz qaydalarından asılıdır.\nServer söhbətdən heç nə saxlamır, bu brauzer də Soruş bağlananda söhbəti unudur. Yalnız Düşüncənin xülasəsi layihəndə qalır.",
   "tools": {
     "ask": "Soruş",
     "askButton": "Süni intellektdən soruş",
@@ -42,15 +43,18 @@
   },
   "debugger": {
     "label": "Süni intellekt köməkçisi",
-    "help": "Soruş alətini Köməkçi kimi açmaq üçün kliklə: proqramın haqqında söhbət et, səhv olanda ipucu al və ya ondan bütöv layihə yaratmağı ya dəyişməyi xahiş et."
+    "help": "Soruş alətini Köməkçi kimi açmaq üçün kliklə: proqramın haqqında söhbət et, səhv olanda ipucu al və ya ondan bütöv layihə yaratmağı ya dəyişməyi xahiş et.",
+    "searchWords": "kömək, düzəlt, səhv, xəta"
   },
   "tune-maker": {
     "label": "Süni intellekt melodiya yaradıcısı",
-    "help": "Soruş alətini Melodiya yaradıcısı kimi açmaq üçün kliklə: istədiyin melodiya haqqında söhbət et, onu bir neçə sözlə dəyiş və blok kimi əlavə et."
+    "help": "Soruş alətini Melodiya yaradıcısı kimi açmaq üçün kliklə: istədiyin melodiya haqqında söhbət et, onu bir neçə sözlə dəyiş və blok kimi əlavə et.",
+    "searchWords": "mahnı, bəstələ, musiqi"
   },
   "reflection": {
     "label": "Süni intellektlə düşüncə",
-    "help": "Düşüncə üçün Soruş alətini açmaq üçün kliklə: layihə yaratdıqdan sonra onun haqqında mentorla söhbət et, sonra nə öyrəndiyinin xülasəsini al."
+    "help": "Düşüncə üçün Soruş alətini açmaq üçün kliklə: layihə yaratdıqdan sonra onun haqqında mentorla söhbət et, sonra nə öyrəndiyinin xülasəsini al.",
+    "searchWords": "mentor, söhbət, düşün"
   },
   "debug": {
     "question": "Sual ver və ya nəyi yaratmaq, ya dəyişmək lazım olduğunu de",
@@ -147,10 +151,10 @@
     "badKey": "Süni intellekt düzgün qurulmayıb: serverin açarı səhvdir. Serveri idarə edən adamdan soruş.",
     "modelNotFound": "Süni intellekt düzgün qurulmayıb: server mövcud olmayan modelin adını çəkir. Serveri idarə edən adamdan soruş.",
     "providerBusy": "Süni intellekt indi məşğuldur. Bir dəqiqə gözlə, sonra yenidən soruş.",
-    "refused": "Süni intellekt sualı qəbul etmədi. Başqa sözlərlə soruşmağa çalış.",
+    "refused": "Süni intellekt o suala cavab vermədi. Başqa sözlərlə soruşmağa çalış.",
     "providerDown": "Süni intellekt indi cavab vermir. Sonra yenidən cəhd et.",
     "badAnswer": "Süni intellektin cavabını oxumaq olmadı. Yenidən cəhd et.",
-    "tooLong": "Süni intellektin cavabı bitməmiş yeri qurtardı. Serveri idarə edən adamdan əvvəlcə düşünməyən model seçməsini və ya AI_REASONING_EFFORT təyin etməsini xahiş et.",
+    "tooLong": "Süni intellektin yeri cavabı bitirməmiş qurtardı. Daha qısa sual yoxla. Bu, təkrarlansa, serveri idarə edən adama de.",
     "noCredit": "Süni intellekt hesabında kredit qurtarıb, ona görə yenidən cəhd etmək kömək etməyəcək. Serveri idarə edən adamdan süni intellekt hesabını yoxlamasını xahiş et.",
     "tooManyToday": "Bu gün çox sual verdin. Daha çox soruşmaq üçün sabah yenə gəl.",
     "allUsedToday": "Soruş bu gün hamı üçün verə biləcəyi bütün cavabları verdi. Sabah yenidən cəhd et.",

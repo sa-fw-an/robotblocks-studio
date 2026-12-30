@@ -1,3 +1,107 @@
 {
-  "turtleNumber": "Schildkröte {number}"
+  "title": "Lied-Zeitleiste",
+  "description": "Sieh dein Lied von links nach rechts und verschieb, wiederhol, kopier und benenn seine Teile.",
+  "toolLine": "Dein Lied von links nach rechts, Teil für Teil",
+  "play": "Spielen",
+  "stop": "Anhalten",
+  "undo": "Rückgängig",
+  "song": "Das Lied, von links nach rechts",
+  "reading": "Dein Lied wird gelesen…",
+  "turtleNumber": "Schildkröte {number}",
+  "emptyRow": "Hier ist noch nichts",
+  "otherBlocks": "Andere Blöcke",
+  "newPartName": "Teil {number}",
+  "once": "einmal",
+  "times": "{count}-mal",
+  "oneBar": "Takt {first}",
+  "bars": "Takte {first} bis {last}",
+  "playsOn": "spielt hier ohne Ende weiter",
+  "stopsHere": "mit einem Fehler angehalten",
+  "songChanged": "Das Lied hat sich geändert, bevor du losgelassen hast, deshalb wurde nichts verschoben.",
+  "chosen": "Der gewählte Kasten",
+  "add": {
+    "which": "Teil zum Hinzufügen",
+    "newPart": "Neuer Teil",
+    "add": "Hinzufügen"
+  },
+  "repeat": {
+    "label": "Wie oft er spielt",
+    "less": "Einmal weniger spielen",
+    "more": "Einmal mehr spielen"
+  },
+  "actions": {
+    "playFrom": "Ab hier spielen",
+    "loop": "Schleife",
+    "copy": "Kopieren",
+    "rename": "Umbenennen",
+    "makePart": "Zu einem Teil machen",
+    "show": "Blöcke zeigen",
+    "remove": "Entfernen"
+  },
+  "rename": {
+    "title": "„{name}“ umbenennen",
+    "name": "Neuer Name",
+    "confirm": "Umbenennen",
+    "cancel": "Abbrechen",
+    "empty": "Tippe zuerst einen Namen ein.",
+    "taken": "Ein anderer Teil hat diesen Namen. Probier einen anderen."
+  },
+  "zoom": {
+    "label": "Zoom",
+    "in": "Vergrößern",
+    "out": "Verkleinern"
+  },
+  "noStart": {
+    "words": "Hier ist noch kein Lied. Ein Lied beginnt mit einem Starten-Block und einem ersten Teil.",
+    "button": "Ein Lied beginnen"
+  },
+  "noParts": {
+    "words": "In diesem Lied braucht noch nichts Zeit. Füge einen ersten Teil hinzu und setz dann deine Noten hinein.",
+    "button": "Ersten Teil hinzufügen"
+  },
+  "pile": {
+    "words": "Dieses Lied ist ein einziger langer Haufen Blöcke. Mach einen Teil daraus, dann kannst du ihn wiederholen, kopieren und andere daneben setzen."
+  },
+  "status": {
+    "choose": "Wähle einen Kasten, um ihn zu ändern.",
+    "move": "Zieh den Kasten, um ihn zu verschieben. Auf der Tastatur hältst du Umschalt und drückst den Pfeil nach links oder rechts.",
+    "failed": "Ein Block hat mit einem Fehler angehalten, deshalb sind manche Kästen vielleicht nicht so lang, wie sie sein sollten.",
+    "drag": "Zieh den Kasten, um ihn zu verschieben."
+  },
+  "done": {
+    "movedBefore": "„{name}“ spielt jetzt vor „{next}“.",
+    "movedToEnd": "„{name}“ spielt jetzt am Ende.",
+    "movedBeforePastSetting": "„{name}“ spielt jetzt vor „{next}“. Der Teil ist an einem Block vorbeigekommen, der den Klang ändert, deshalb kann er anders klingen.",
+    "movedToEndPastSetting": "„{name}“ spielt jetzt am Ende. Der Teil ist an einem Block vorbeigekommen, der den Klang ändert, deshalb kann er anders klingen.",
+    "isFirst": "„{name}“ ist schon der erste Teil.",
+    "isLast": "„{name}“ ist schon der letzte Teil.",
+    "staysLast": "Nach „{name}“ kann nichts spielen, deshalb bleibt der Teil am Ende.",
+    "repeated": "„{name}“ spielt jetzt {count}-mal.",
+    "playsOnce": "„{name}“ spielt jetzt einmal.",
+    "copied": "„{name}“ ist kopiert, die Kopie kommt direkt danach.",
+    "removed": "„{name}“ ist nicht mehr im Lied. Der Aktion-Block ist noch im Projekt.",
+    "removedBlocks": "Die Blöcke sind nicht mehr im Lied.",
+    "madePart": "Diese Blöcke sind jetzt „{name}“.",
+    "added": "„{name}“ ist im Lied.",
+    "renamed": "„{name}“ heißt jetzt „{newName}“."
+  },
+  "cannot": {
+    "playing": "Drück zuerst auf Anhalten. Blöcke, die gerade spielen, können nicht in einen Teil verschoben werden.",
+    "returns": "Unter diesen Blöcken ist ein Block gib zurück, der in einem Teil etwas anderes tun würde.",
+    "stops": "Unter diesen Blöcken ist ein Block stopp, der den Teil beenden würde und nicht das Lied.",
+    "input": "Diese Blöcke benutzen eine Eingabe, die in einem Teil keinen Wert hätte.",
+    "pickup": "Diese Blöcke legen den Auftakt fest, und der muss beim Starten-Block bleiben.",
+    "changesBlocks": "Dieses Projekt hat Blöcke, die andere Blöcke ändern. Wenn du welche verschiebst, könnte es etwas anderes tun.",
+    "unknownBlock": "Ein Block hier gehört zu einem Plugin, das ausgeschaltet ist. Schalte es zuerst ein.",
+    "playFrom": "Ab hier kann es nicht spielen: Das Programm kommt nie dorthin, oder es dauert keine Zeit."
+  },
+  "steps": {
+    "move": "Einen Teil verschieben",
+    "repeat": "Einen Teil wiederholen",
+    "copy": "Einen Teil kopieren",
+    "remove": "Einen Teil entfernen",
+    "add": "Einen Teil hinzufügen",
+    "makePart": "Einen Teil machen",
+    "rename": "Einen Teil umbenennen"
+  }
 }

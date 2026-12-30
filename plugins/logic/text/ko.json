@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}'은(는) 변수 이름으로 쓸 수 없어요. 다른 이름을 고르세요.",
-    "noVariable": "'{name}'(이)라는 변수는 없어요.",
+    "noVariable": "'{name}'(이)라는 변수는 없어요. 먼저 값을 정하거나, 이름을 확인하세요.",
     "variableNotNumber": "변수 '{name}'을(를) 바꾸려면 숫자가 들어 있어야 해요.",
-    "noAction": "'{name}'(이)라는 행동은 없어요.",
-    "twoActions": "'{name}'(이)라는 행동이 두 개 있어요.",
-    "noReturnValue": "행동 '{name}'이(가) 값을 돌려주지 않았어요.",
+    "noAction": "'{name}'(이)라는 행동은 없어요. 이름을 확인하거나, 그 이름으로 행동 블록을 만드세요.",
+    "twoActions": "'{name}'(이)라는 행동이 두 개 있어요. 하나의 이름을 바꾸세요.",
+    "noReturnValue": "행동 '{name}'이(가) 값을 돌려주지 않았어요. 안에 돌려주기 블록을 추가하세요.",
     "notInAction": "이건 행동 안에서만 작동해요.",
     "notInSwitch": "이건 스위치 안에서만 작동해요.",
-    "noInput": "이 행동은 {number}번 입력을 받지 않았어요.",
+    "noInput": "이 행동은 {number}번 입력을 받지 않았어요. 이 행동을 실행하는 행동 실행 블록이나 계산 블록에 입력을 추가하세요.",
     "divideByZero": "0으로 나눌 수 없어요.",
-    "noAnswer": "그건 답이 없어요.",
+    "noAnswer": "이건 답이 없거나, 답이 너무 커서 보여 줄 수 없어요. 다른 숫자로 해 보세요.",
     "negativeSquareRoot": "{value}은(는) 0보다 작아서 제곱근을 구할 수 없어요.",
     "notFromMinusOneToOne": "여기에는 −1부터 1까지의 숫자가 필요한데, {value}이에요.",
     "emptyRange": "가장 작은 수와 가장 큰 수는 서로 다른 숫자여야 해요.",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "텍스트"
     },
-    "help": "낱말 그 자체예요.",
+    "help": "출력 블록 같은 다른 블록에 끼우는 낱말이에요.",
     "searchWords": "글자, 낱말, 문자열"
   },
   "wait": {

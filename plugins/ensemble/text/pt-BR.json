@@ -61,7 +61,7 @@
     "slots": {
       "name": "nome"
     },
-    "help": "Começa o bloco iniciar da tartaruga com este nome.",
+    "help": "Roda de novo o bloco iniciar da tartaruga com este nome, depois que ele termina. Na primeira vez, Executar começa todos os blocos iniciar.",
     "searchWords": "executar, começar, rodar"
   },
   "stop-thread": {

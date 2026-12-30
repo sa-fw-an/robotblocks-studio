@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "temperamento",
-    "help": "Clicca per aprire lo strumento Temperamento. Metti dentro un blocco imposta temperamento per partire dalla sua accordatura."
+    "help": "Clicca per aprire lo strumento Temperamento. Metti dentro un blocco imposta temperamento per partire dalla sua accordatura.",
+    "searchWords": "accordatura, intonazione"
   },
   "tuning": "Temperamento",
   "base": "Altezza di base",
@@ -19,6 +20,7 @@
   "ratioOf": "Rapporto del passo {number}",
   "centsOf": "Cent del passo {number}",
   "refused": "Non va bene: ogni passo deve essere più alto di quello prima e più basso dell'ottava, dove il temperamento si ripete.",
+  "notARatio": "Scrivi un rapporto, come 3/2 o 1.5.",
   "circle": "Ogni passo del temperamento su un cerchio di semitoni uguali",
   "playStep": "Suona il passo {number}",
   "table": {
@@ -54,7 +56,7 @@
     "stackRatio": "Impila un rapporto nel temperamento personalizzato",
     "newTemperament": "Crea un nuovo temperamento",
     "renameTemperament": "Rinomina un temperamento",
-    "applyPreview": "Applica le modifiche ascoltate prima"
+    "applyPreview": "Applica le modifiche a un temperamento"
   },
   "saveScala": "Salva come file .scl",
   "equalDivision": "Divisioni uguali",
@@ -62,7 +64,7 @@
   "toStep": "al passo",
   "divisions": "Divisioni",
   "divide": "Dividi",
-  "octaveSpace": "Ampiezza dell'ottava",
+  "octaveSpace": "Rapporto dell'ottava",
   "changeOctave": "Cambia ottava",
   "scalaProblems": {
     "empty": "Quel file .scl è vuoto: non ha una descrizione né un numero di altezze.",

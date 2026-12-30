@@ -1,6 +1,6 @@
 {
   "title": "Arpej",
-  "description": "Bir ızgaranın her adımı için bir yarım ton işaretle, içindeki notaların bunun üzerinden çalındığını duy, sonra onu bir eylem olarak sakla.",
+  "description": "Bir ızgaranın her adımının içindeki notaları kaç yarım ton taşıyacağını ayarla, deseni dinle ve eylem olarak sakla.",
   "templates": {
     "arpeggio": "arpej"
   },
@@ -25,7 +25,7 @@
   "steps": {
     "save": "Arpeji eylem olarak kaydet"
   },
-  "toolDescription": "Bir akoru bir desene dönüştür",
+  "toolDescription": "Her notayı kırık bir akora dönüştür",
   "more": "Diğer işlemler",
   "status": "{steps} adımdan {marked} tanesi işaretli",
   "playingStatus": "{steps} adımdan {step}. adım çalıyor",

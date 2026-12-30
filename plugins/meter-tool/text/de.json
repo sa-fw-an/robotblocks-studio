@@ -6,7 +6,8 @@
   },
   "meter": {
     "label": "Taktart",
-    "help": "Klick, um das Werkzeug Taktart zu öffnen. Leg einen Block Setze Taktart hinein, um mit seiner Taktart anzufangen."
+    "help": "Klick, um das Werkzeug Taktart zu öffnen. Leg einen Block Setze Taktart hinein, um mit seiner Taktart anzufangen.",
+    "searchWords": "Taktangabe, Schläge"
   },
   "play": "Spielen",
   "stop": "Anhalten",
@@ -16,7 +17,7 @@
   "beatValueTop": "Schlagwert, obere Zahl",
   "beatValueBottom": "Schlagwert, untere Zahl",
   "over": "/",
-  "hint": "Drück auf einen Schlag, um ihn betont oder unbetont zu machen. Betonte Schläge spielen höher.",
+  "hint": "Drück auf einen Schlag, um ihn betont oder unbetont zu machen. Betonte Schläge spielen hier höher. Um bei ihnen eine Aktion auszuführen, setz Blöcke auf starkem Schlag unter Setze Taktart.",
   "strongBeats": "Betonte Schläge",
   "beat": "Schlag {number}",
   "toolLine": "Die Schläge in jedem Takt wählen",

@@ -1,1 +1,68 @@
-{}
+{
+  "title": "Birlikdə çal",
+  "description": "Mahnın pianoya enir, sən isə klaviaturanda və ya MIDI pianoda onun bir hissəsini çalırsan.",
+  "privacy": "MIDI piano yalnız sən icazə verəndən sonra, bu alət açıq olanda istifadə olunur. Tətbiq hansı dilləri basdığını oxuyur, amma heç yerə göndərmir.",
+  "toolLine": "Mahnının bir hissəsini pianoda çal",
+  "play-along": {
+    "label": "birlikdə çal",
+    "help": "Birlikdə çal alətini açmaq üçün kliklə: mahnın pianoya enir və sən bir hissəni çalırsan, qalanları isə səninlə birlikdə səslənir.",
+    "searchWords": "məşq, piano, öyrən, midi, düşən notalar"
+  },
+  "play": "Səsləndir",
+  "pause": "Fasilə ver",
+  "goOn": "Davam et",
+  "playAgain": "Yenidən çal",
+  "stop": "Dayandır",
+  "startAgain": "Əvvəldən başla",
+  "part": "Mənim hissəm",
+  "partNumber": "Hissə {number}",
+  "speed": "Sürət",
+  "speeds": {
+    "50": "Yarı",
+    "75": "Yavaş",
+    "100": "Normal"
+  },
+  "waitForMe": "Məni gözlə",
+  "hearMyPart": "Hissəmi yavaşdan eşit",
+  "midi": {
+    "connect": "MIDI qoş",
+    "on": "MIDI qoşuldu"
+  },
+  "piano": "Piano",
+  "keysHint": "Nota xəttə çatanda onun dilini bas. Dillərin üstündəki hərflər də işləyir. İstənilən oktava olar.",
+  "empty": "Hələ çalınacaq nota yoxdur. Nota blokları ilə mahnı yarat, sonra qayıt.",
+  "listSeparator": ", ",
+  "barRange": "{first}–{last}",
+  "status": {
+    "reading": "Mahnın oxunur…",
+    "empty": "Hələ çalınacaq nota yoxdur",
+    "ready": "Sən hazır olanda başlayaq",
+    "cut": "Mahnın çox uzundur, ona görə burada yalnız ilk {minutes} dəqiqəsi var.",
+    "blockFailed": "Bir blokda problem var, ona görə mahnın tez dayana bilər. Onu tapmaq üçün əsas Səsləndir düyməsini bas.",
+    "starting": "Səslər hazırlanır…",
+    "playing": "Səslənir",
+    "waiting": "{keys} gözlənilir",
+    "paused": "Fasilədədir",
+    "changed": "Layihən dəyişdi. Yeni variantı çalmaq üçün dayandır.",
+    "programPlays": "Fasilə verildi, çünki layihən səslənir",
+    "unplugged": "MIDI piano ayrıldı",
+    "noSound": "Brauzer səs vermədi. Yenə yoxlamaq üçün Səsləndir düyməsini bas.",
+    "midi": {
+      "none": "Hələ MIDI piano tapılmayıb. Birini qoş, işləyəcək.",
+      "refused": "Brauzer MIDI-yə icazə vermədi. Başqa düymələr yenə işləyir."
+    }
+  },
+  "summary": {
+    "all": "Bütün notaları çaldın!",
+    "played": "{count} notadan {played} dənəsini çaldın",
+    "listened": "Mahnını dinlədin",
+    "tried": "İlk cəhdini etdin",
+    "tryKeys": "Məni gözlə seçimini aç, mahnı sən hər dili tapana qədər gözləyəcək.",
+    "onBeat": "Tam ritmdə: {count}",
+    "early": "Notaların çoxu bir az tez gəldi. Ritmi dinlə.",
+    "late": "Notaların çoxu bir az gec gəldi. Növbəti notaya əvvəlcədən bax.",
+    "again": "Yenidən çalmağa dəyən xanələr: {bars}"
+  },
+  "practiseBars": "Yalnız o xanələri çal",
+  "playWhole": "Bütün mahnını çal"
+}

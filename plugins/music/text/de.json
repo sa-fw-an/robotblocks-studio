@@ -66,11 +66,11 @@
     "noteValueNotPositive": "Eine Notenlänge muss größer als 0 sein.",
     "swingTooLong": "Der Swing muss kleiner sein als der Notenwert, den er schwingt, sonst bleibt für die zweite Note jedes Paars keine Länge übrig.",
     "notPitch": "'{value}' ist keine Tonhöhe. Versuch einen Namen und eine Oktave, wie sol 4 oder G4.",
-    "notInstrument": "'{value}' ist kein Instrument.",
-    "noAction": "Es gibt keine Aktion mit dem Namen '{name}'.",
+    "notInstrument": "'{value}' ist kein Instrument. Wähle eins aus der Liste.",
+    "noAction": "Es gibt keine Aktion mit dem Namen '{name}'. Prüfe den Namen oder mach einen Aktion-Block mit ihm.",
     "needsTwoPitches": "Leg zwei Tonhöhen hinein, um von der ersten bis zur zweiten zu messen.",
     "notTemperament": "'{value}' ist kein Temperament, das dieser Block benutzen kann. Ein eigenes braucht Verhältnisse wie 1/1 9/8 5/4 in der Einstellung für das eigene Temperament.",
-    "notChoice": "'{value}' ist keine der Auswahlmöglichkeiten dieses Blocks.",
+    "notChoice": "'{value}' ist keine der Auswahlmöglichkeiten dieses Blocks. Wähle eine aus seiner Liste.",
     "noChord": "Es gibt keinen Akkord namens '{name}'. Mach ihn zuerst mit Akkord definieren."
   },
   "settings": {
@@ -241,7 +241,7 @@
     "slots": {
       "dots": "Punkte"
     },
-    "help": "Macht die Noten darin um die Hälfte länger: Eine punktierte 1/4 dauert 3/8.",
+    "help": "Macht die Noten darin länger: Ein Punkt macht aus einer 1/4 eine 3/8, zwei Punkte eine 7/16.",
     "searchWords": "punktiert, länger"
   },
   "tie": {
@@ -616,7 +616,7 @@
     "slots": {
       "value": "Wert"
     },
-    "help": "Sammelt die Noten darin und passt sie alle in diesen einen Wert, jede mit ihrem Anteil: drei 1/8-Noten in einer 1/4 ergeben Triolen.",
+    "help": "Passt die Noten-Blöcke darin in diesen einen Wert ein, jeden mit seinem Anteil: Drei 1/8-Noten in einer 1/4 ergeben Triolen, 3 in der Zeit von 2. Er gehört um ganze Noten-Blöcke herum, nie in einen hinein.",
     "searchWords": "Triole, drei"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "mal"
     },
-    "help": "Spielt jede Note darin so oft hintereinander.",
+    "help": "Spielt jede Note darin so oft hintereinander: Mit 2 wird aus do sol do do sol sol. Ein Block wiederhole spielt do sol do sol.",
     "searchWords": "verdoppeln, kopieren, nochmal"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "Notensystem"
     },
-    "help": "Zeigt ein Notensystem hinter der Zeichnung, mit Schlüssel, den Vorzeichen der aktuellen Tonart und dem Notennamen und der Höhe jeder Linie und jedes Zwischenraums. C4 ist bei y 0, und jede Stufe höher ist 12.5.",
+    "help": "Zeigt ein Notensystem hinter der Zeichnung, mit Schlüssel, den Vorzeichen der aktuellen Tonart und dem Notennamen und der Höhe jeder Linie und jedes Zwischenraums. C4 ist bei y 0, und jede Stufe höher ist 12.5. Es sind nur die Linien: Um deine Noten in einem Notensystem zu sehen, öffne das Werkzeug Live-Partitur.",
     "options": {
       "treble": "Violinschlüssel",
       "grand": "Klaviersystem",
@@ -1144,7 +1144,7 @@
   },
   "volume": {
     "label": "Hauptlautstärke",
-    "help": "Die Hauptlautstärke aller Klänge, von 0 bis 100, so wie der letzte Block für die Hauptlautstärke sie eingestellt hat."
+    "help": "Die Hauptlautstärke jetzt, von 0 bis 100."
   },
   "instrument-volume": {
     "label": "Instrumentlautstärke",
@@ -1175,7 +1175,7 @@
       "count": "Noten",
       "value": "Wert"
     },
-    "help": "Spielt so viele Noten auf sol 4 in der Zeit eines Werts: 3 in einer 1/2 ergeben Triolen.",
+    "help": "Spielt so viele Noten auf sol 4 in der Zeit eines Werts: 3 in einer 1/2 ergeben Triolen. Für deine eigenen Noten nimm den Block Tuole.",
     "searchWords": "Triole, drei"
   },
   "scalar-delta-pitch": {
@@ -1187,7 +1187,7 @@
     "slots": {
       "interval": "Intervall"
     },
-    "help": "Die Halbtöne in einem benannten Intervall, wie 7 für eine reine Quinte. Steck es in Halbton-Intervall oder Transponieren.",
+    "help": "Die Halbtöne in einem benannten Intervall, wie 7 für eine reine Quinte. Steck es in Halbton-Intervall oder Halbton-Transponieren.",
     "options": {
       "perfect-1": "reine Prime",
       "diminished-2": "verminderte Sekunde",

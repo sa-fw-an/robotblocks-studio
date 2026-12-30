@@ -1,17 +1,20 @@
 {
   "title": "Telecamera",
   "description": "Blocchi che prendono immagini dalla telecamera da mostrare sul palco. Il video resta su questo dispositivo.",
+  "privacy": "L'app chiede la telecamera solo quando premi Suona in un progetto che la usa, o quando la accendi in uno strumento. Quello che vede resta su questo dispositivo: non viene inviato da nessuna parte e non viene conservato nel tuo progetto.",
   "refused": "La telecamera è spenta, quindi le immagini della telecamera sono vuote. Permetti la telecamera nel browser per usarle.",
   "palettes": {
     "camera": "Telecamera"
   },
   "camera": {
     "label": "telecamera",
-    "help": "Un'immagine di quello che la telecamera vede adesso, per i blocchi mostra e avatar. Il browser chiede una volta la telecamera quando premi Suona."
+    "help": "Un'immagine di quello che la telecamera vede adesso, per i blocchi mostra e avatar. Il browser chiede una volta la telecamera quando premi Suona.",
+    "searchWords": "foto, immagine, webcam"
   },
   "video": {
     "label": "video",
-    "help": "Una nuova immagine dalla telecamera ogni volta che viene eseguito. Mostralo in un ciclo per sempre per vedere il video in movimento."
+    "help": "Una nuova immagine dalla telecamera ogni volta che viene eseguito. Mostralo in un ciclo per sempre per vedere il video in movimento.",
+    "searchWords": "filmato, film, riprodurre"
   },
   "stop-camera": {
     "label": "ferma telecamera",

@@ -1,13 +1,15 @@
 {
   "title": "Teclado musical",
   "description": "Toque notas em teclas de piano, nas teclas do computador ou em um teclado MIDI, e grave tudo em blocos de nota.",
+  "privacy": "Um teclado MIDI só é usado depois que você o conecta nesta ferramenta. O app lê quais teclas você aperta e não envia isso para lugar nenhum.",
   "templates": {
     "music-keyboard": "teclado musical",
     "chromatic-keyboard": "teclado cromático"
   },
   "music-keyboard": {
     "label": "teclado musical",
-    "help": "Clique para abrir o Teclado musical: toque notas e grave tudo em blocos de nota."
+    "help": "Clique para abrir o Teclado musical: toque notas e grave tudo em blocos de nota.",
+    "searchWords": "piano, teclas, tocar"
   },
   "play": "Executar",
   "stop": "Parar",

@@ -6,7 +6,8 @@
   },
   "mode-wheel": {
     "label": "ruota dei modi",
-    "help": "Clicca per aprire la ruota dei modi. Metti dentro un blocco imposta tonalità per partire dal suo modo."
+    "help": "Clicca per aprire la ruota dei modi. Metti dentro un blocco imposta tonalità per partire dal suo modo.",
+    "searchWords": "scala, tonalità, cerchio"
   },
   "wheel": "Passi nel modo",
   "play": "Suona",

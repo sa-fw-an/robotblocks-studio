@@ -20,7 +20,7 @@
   },
   "when-clicked": {
     "label": "quando clicar no palco",
-    "help": "Executa a sua sequência cada vez que alguém clica no palco enquanto o programa roda.",
+    "help": "Executa os blocos de dentro cada vez que alguém clica no palco enquanto o programa roda.",
     "searchWords": "evento, mouse, apertar, tocar"
   },
   "when-turtle-clicked": {
@@ -28,7 +28,7 @@
     "slots": {
       "turtle": "tartaruga"
     },
-    "help": "Executa a sua sequência quando alguém clica em uma tartaruga. Digite o nome do bloco iniciar da tartaruga, ou deixe vazio para qualquer tartaruga.",
+    "help": "Executa os blocos de dentro quando alguém clica em uma tartaruga. Digite o nome do bloco iniciar da tartaruga, ou deixe vazio para qualquer tartaruga.",
     "searchWords": "evento, mouse, apertar, tocar"
   },
   "when-cursor-over": {

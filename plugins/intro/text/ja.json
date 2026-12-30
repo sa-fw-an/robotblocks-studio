@@ -6,13 +6,13 @@
     "first": "RobotBlocks",
     "second": "Studio"
   },
-  "tagline": "つなげて、鳴らして、つくろう。",
+  "tagline": "ブロックで音楽と絵を作ろう",
   "captions": {
     "quiet": "むかし、世界はしずかでした。",
     "firstBlock": "ある日、だれかが最初のブロックをつなげました。",
     "townWakes": "ブロックがひとつずつ音を鳴らし、町が目をさましました。",
     "turtleDraws": "カメも目をさまして、絵をかきはじめました。",
-    "yourTurn": "さあ、きみの番です。"
+    "yourTurn": "さあ、あなたの番です。"
   },
   "blocks": {
     "start": "スタート",

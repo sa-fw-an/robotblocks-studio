@@ -1,17 +1,20 @@
 {
   "title": "Kamera",
   "description": "Kameradan resim alıp sahnede gösteren bloklar. Görüntü bu cihazda kalır.",
+  "privacy": "Uygulama kamerayı yalnızca onu kullanan bir projede Çal'a bastığında ya da onu bir araçta açtığında ister. Gördükleri bu cihazda kalır: hiçbir yere gönderilmez ve projende saklanmaz.",
   "refused": "Kamera kapalı, bu yüzden kamera resimleri boş. Kullanmak için tarayıcıda kameraya izin ver.",
   "palettes": {
     "camera": "Kamera"
   },
   "camera": {
     "label": "kamera",
-    "help": "Kameranın şu an gördüğünün bir resmi, göster ve avatar blokları için. Çal'a bastığında tarayıcı bir kez kamera izni ister."
+    "help": "Kameranın şu an gördüğünün bir resmi, göster ve avatar blokları için. Çal'a bastığında tarayıcı bir kez kamera izni ister.",
+    "searchWords": "fotoğraf, resim, web kamerası"
   },
   "video": {
     "label": "video",
-    "help": "Her çalıştığında kameradan yeni bir resim. Hareketli görüntü görmek için onu bir sonsuza kadar döngüsünde göster."
+    "help": "Her çalıştığında kameradan yeni bir resim. Hareketli görüntü görmek için onu bir sonsuza kadar döngüsünde göster.",
+    "searchWords": "film, oynat, klip"
   },
   "stop-camera": {
     "label": "kamerayı durdur",

@@ -6,7 +6,8 @@
   },
   "meter": {
     "label": "métrique",
-    "help": "Clique pour ouvrir l'outil Métrique. Mets un bloc définir la métrique à l'intérieur pour partir de sa métrique."
+    "help": "Clique pour ouvrir l'outil Métrique. Mets un bloc définir la métrique à l'intérieur pour partir de sa métrique.",
+    "searchWords": "chiffrage, battements"
   },
   "play": "Jouer",
   "stop": "Arrêter",
@@ -16,7 +17,7 @@
   "beatValueTop": "Valeur du temps, nombre du haut",
   "beatValueBottom": "Valeur du temps, nombre du bas",
   "over": "/",
-  "hint": "Appuie sur un temps pour le rendre fort ou faible. Les temps forts jouent plus haut.",
+  "hint": "Appuie sur un temps pour le rendre fort ou faible. Ici, les temps forts jouent plus haut. Pour lancer une action sur eux, mets des blocs sur battement fort sous définir la métrique.",
   "strongBeats": "Temps forts",
   "beat": "Temps {number}",
   "toolLine": "Choisir les temps de chaque mesure",

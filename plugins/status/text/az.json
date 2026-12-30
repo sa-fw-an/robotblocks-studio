@@ -6,7 +6,8 @@
   },
   "status": {
     "label": "vəziyyət",
-    "help": "Vəziyyət alətini açmaq üçün kliklə: proqram işləyərkən hər tısbağanın dəyərlərinin canlı cədvəli. Sütunları seçmək üçün içinə hər biri x və ya dəyişən kimi bir dəyər saxlayan çap et blokları qoy."
+    "help": "Vəziyyət alətini açmaq üçün kliklə: proqram işləyərkən hər tısbağanın dəyərlərinin canlı cədvəli. Sütunları seçmək üçün içinə hər biri x və ya dəyişən kimi bir dəyər saxlayan çap et blokları qoy.",
+    "searchWords": "izlə, dəyərlər, sazlama"
   },
   "nothingRunning": "Heç nə işləmir. Hər tısbağanın dəyərlərini burada görmək üçün Səsləndir düyməsini bas.",
   "caption": "Proqram işləyərkən hər tısbağanın dəyərləri",
@@ -50,11 +51,14 @@
     "withOctaves": "{interval}, əlavə oktava: {octaves}",
     "names": {
       "unison": "prima",
+      "augmented1": "artırılmış prima",
       "minor2": "kiçik sekunda",
       "major2": "böyük sekunda",
       "augmented2": "artırılmış sekunda",
+      "diminished3": "əskildilmiş tersiya",
       "minor3": "kiçik tersiya",
       "major3": "böyük tersiya",
+      "augmented3": "artırılmış tersiya",
       "diminished4": "əskildilmiş kvarta",
       "perfect4": "xalis kvarta",
       "augmented4": "artırılmış kvarta",
@@ -62,11 +66,14 @@
       "diminished5": "əskildilmiş kvinta",
       "perfect5": "xalis kvinta",
       "augmented5": "artırılmış kvinta",
+      "diminished6": "əskildilmiş seksta",
       "minor6": "kiçik seksta",
       "major6": "böyük seksta",
+      "augmented6": "artırılmış seksta",
       "diminished7": "əskildilmiş septima",
       "minor7": "kiçik septima",
       "major7": "böyük septima",
+      "diminished8": "əskildilmiş oktava",
       "octave": "oktava"
     }
   },

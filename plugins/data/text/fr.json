@@ -1,6 +1,7 @@
 {
   "title": "Données",
   "description": "Un tas de valeurs pour chaque pile, et des dictionnaires de valeurs nommées.",
+  "privacy": "Un bloc peut lire un tas depuis une page web, ou en envoyer un. Il n'atteint que le site de cette appli et son serveur.",
   "palettes": {
     "heap": "Tas",
     "dictionary": "Dictionnaire"
@@ -17,25 +18,30 @@
   "push": {
     "label": "empiler",
     "slots": { "value": "valeur" },
-    "help": "Met une valeur en haut du tas."
+    "help": "Met une valeur en haut du tas.",
+    "searchWords": "liste, ajouter, stocker"
   },
   "pop": {
     "label": "dépiler",
-    "help": "Enlève la valeur du haut du tas, et la rend. Un tas vide donne 0."
+    "help": "Enlève la valeur du haut du tas, et la rend. Un tas vide donne 0.",
+    "searchWords": "liste, prendre, enlever"
   },
   "index": {
     "label": "entrée du tas",
     "slots": { "index": "index" },
-    "help": "Rend la valeur à cette place dans le tas, en comptant à partir de 1. -1 est la dernière valeur."
+    "help": "Rend la valeur à cette place dans le tas, en comptant à partir de 1. -1 est la dernière valeur.",
+    "searchWords": "liste, élément, lire, tableau"
   },
   "set-entry": {
     "label": "définir une entrée du tas",
     "slots": { "index": "index", "value": "valeur" },
-    "help": "Met une valeur à cette place dans le tas, en comptant à partir de 1."
+    "help": "Met une valeur à cette place dans le tas, en comptant à partir de 1.",
+    "searchWords": "liste, élément, changer, tableau"
   },
   "length": {
     "label": "longueur du tas",
-    "help": "Rend le nombre de valeurs dans le tas."
+    "help": "Rend le nombre de valeurs dans le tas.",
+    "searchWords": "liste, taille, nombre"
   },
   "is-empty": {
     "label": "tas vide ?",
@@ -43,7 +49,8 @@
   },
   "empty": {
     "label": "vider le tas",
-    "help": "Enlève toutes les valeurs du tas."
+    "help": "Enlève toutes les valeurs du tas.",
+    "searchWords": "liste, effacer, vide"
   },
   "reverse": {
     "label": "inverser le tas",
@@ -51,7 +58,8 @@
   },
   "heap": {
     "label": "tas",
-    "help": "Rend tout le tas sous forme de texte, comme [1, 2, 3]."
+    "help": "Rend tout le tas sous forme de texte, comme [1, 2, 3].",
+    "searchWords": "liste, tableau, mémoire"
   },
   "show-heap": {
     "label": "afficher le tas",
@@ -85,17 +93,20 @@
   "set": {
     "label": "définir la valeur",
     "slots": { "name": "nom", "key": "clé", "value": "valeur" },
-    "help": "Garde une valeur sous cette clé dans le dictionnaire qui a ce nom."
+    "help": "Garde une valeur sous cette clé dans le dictionnaire qui a ce nom.",
+    "searchWords": "dictionnaire, stocker, garder, clé"
   },
   "get": {
     "label": "obtenir la valeur",
     "slots": { "name": "nom", "key": "clé" },
-    "help": "Rend la valeur sous cette clé dans le dictionnaire qui a ce nom, ou 0 s'il n'y en a pas."
+    "help": "Rend la valeur sous cette clé dans le dictionnaire qui a ce nom, ou 0 s'il n'y en a pas.",
+    "searchWords": "dictionnaire, lire, clé"
   },
   "dictionary": {
     "label": "dictionnaire",
     "slots": { "name": "nom" },
-    "help": "Rend tout le dictionnaire sous forme de texte, comme {\"key\": 0}."
+    "help": "Rend tout le dictionnaire sous forme de texte, comme {\"key\": 0}.",
+    "searchWords": "liste, stocker, table"
   },
   "show-dictionary": {
     "label": "afficher le dictionnaire",

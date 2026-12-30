@@ -6,7 +6,8 @@
   },
   "mode-wheel": {
     "label": "Modusrad",
-    "help": "Klick, um das Modusrad zu öffnen. Leg einen Block, der die Tonart festlegt, hinein, um mit seinem Modus anzufangen."
+    "help": "Klick, um das Modusrad zu öffnen. Leg einen Block, der die Tonart festlegt, hinein, um mit seinem Modus anzufangen.",
+    "searchWords": "Tonleiter, Tonart, Kreis"
   },
   "wheel": "Stufen im Modus",
   "play": "Spielen",

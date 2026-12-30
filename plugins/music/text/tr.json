@@ -66,11 +66,11 @@
     "noteValueNotPositive": "Nota uzunluğu 0'dan büyük olmalı.",
     "swingTooLong": "Swing miktarı, uygulandığı nota değerinden küçük olmalı; yoksa her çiftin ikinci notasına hiç süre kalmaz.",
     "notPitch": "'{value}' bir perde değil. sol 4 ya da G4 gibi bir ad ve bir oktav dene.",
-    "notInstrument": "'{value}' bir enstrüman değil.",
-    "noAction": "'{name}' adında bir eylem yok.",
+    "notInstrument": "'{value}' bir enstrüman değil. Listeden birini seç.",
+    "noAction": "'{name}' adında bir eylem yok. Adı kontrol et ya da bu adla bir eylem bloğu yap.",
     "needsTwoPitches": "Birinciden ikinciye ölçmek için içine iki perde koy.",
     "notTemperament": "'{value}' bu bloğun kullanabileceği bir mizaç değil. Özel bir mizaç için, özel mizaç ayarına 1/1 9/8 5/4 gibi oranlar yazman gerekir.",
-    "notChoice": "'{value}' bu bloğun seçeneklerinden biri değil.",
+    "notChoice": "'{value}' bu bloğun seçeneklerinden biri değil. Listesinden birini seç.",
     "noChord": "'{name}' adında bir akor yok. Önce akoru tanımla ile yap."
   },
   "settings": {
@@ -241,7 +241,7 @@
     "slots": {
       "dots": "noktalar"
     },
-    "help": "İçindeki notaları yarısı kadar daha uzatır: noktalı 1/4, 3/8 sürer.",
+    "help": "İçindeki notaları uzatır: bir nokta 1/4'ü 3/8, iki nokta 7/16 yapar.",
     "searchWords": "noktalı, daha uzun"
   },
   "tie": {
@@ -616,7 +616,7 @@
     "slots": {
       "value": "değer"
     },
-    "help": "İçindeki notaları toplar ve hepsini kendi payını koruyarak bu tek değere sığdırır: bir 1/4 içindeki üç 1/8 nota üçleme yapar.",
+    "help": "İçindeki nota bloklarını, her birinin payını koruyarak bu tek değere sığdırır: bir 1/4 içindeki üç 1/8 nota üçleme yapar, 2'nin süresinde 3. Nota bloklarını bütün olarak sarar, hiçbir zaman birinin içine girmez.",
     "searchWords": "üçleme, üç"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "kez"
     },
-    "help": "İçindeki her notayı art arda bu kadar kez çalar.",
+    "help": "İçindeki her notayı art arda bu kadar kez çalar: 2 ile do sol, do do sol sol çalar. Akış paletindeki tekrarla bloğu do sol do sol çalar.",
     "searchWords": "çoğalt, kopyala, yine"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "porte"
     },
-    "help": "Çizimin arkasında bir müzik portesi gösterir: anahtarı, geçerli tonun donanımı ve her çizgi ile aralığın nota adı ve yüksekliği ile. C4, y 0'dadır ve her adım yukarı 12.5'tir.",
+    "help": "Çizimin arkasında bir müzik portesi gösterir: anahtarı, geçerli tonun donanımı ve her çizgi ile aralığın nota adı ve yüksekliği ile. C4, y 0'dadır ve her adım yukarı 12.5'tir. Yalnızca çizgiler gösterilir: notalarını porte üzerinde görmek için Canlı nota aracını aç.",
     "options": {
       "treble": "sol anahtarı",
       "grand": "büyük porte",
@@ -1144,7 +1144,7 @@
   },
   "volume": {
     "label": "ana ses seviyesi",
-    "help": "Her sesin ana ses seviyesi, 0 ile 100 arasında, en son ana ses seviyesini ayarla bloğunun bıraktığı gibi."
+    "help": "Şu anki ana ses seviyesi, 0'dan 100'e kadar."
   },
   "instrument-volume": {
     "label": "enstrüman ses seviyesi",
@@ -1175,7 +1175,7 @@
       "count": "notalar",
       "value": "değer"
     },
-    "help": "Tek bir değerin süresinde sol 4 üzerinde bu kadar nota çalar: bir 1/2 içinde 3 nota üçleme yapar.",
+    "help": "Tek bir değerin süresinde sol 4 üzerinde bu kadar nota çalar: bir 1/2 içinde 3 nota üçleme yapar. Kendi notalarını kullanmak için bir tuplet bloğu al.",
     "searchWords": "üçleme, üç"
   },
   "scalar-delta-pitch": {
@@ -1187,7 +1187,7 @@
     "slots": {
       "interval": "aralık"
     },
-    "help": "Adı verilen bir aralıktaki yarım ton sayısı, örneğin tam beşli için 7. Onu yarım ton aralığı ya da transpoze bloğuna tak.",
+    "help": "Adı verilen bir aralıktaki yarım ton sayısı, örneğin tam beşli için 7. Onu yarım ton aralığı ya da yarım ton transpoze bloğuna tak.",
     "options": {
       "perfect-1": "tam 1'li",
       "diminished-2": "eksik 2'li",

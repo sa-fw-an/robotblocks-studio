@@ -20,7 +20,7 @@
   },
   "when-clicked": {
     "label": "wenn Bühne angeklickt",
-    "help": "Führt seinen Blockstapel jedes Mal aus, wenn die Bühne angeklickt wird, während das Programm läuft.",
+    "help": "Führt die Blöcke darin jedes Mal aus, wenn die Bühne angeklickt wird, während das Programm läuft.",
     "searchWords": "Ereignis, Maus, drücken, berühren"
   },
   "when-turtle-clicked": {
@@ -28,7 +28,7 @@
     "slots": {
       "turtle": "Schildkröte"
     },
-    "help": "Führt seinen Blockstapel aus, wenn eine Schildkröte angeklickt wird. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte.",
+    "help": "Führt die Blöcke darin aus, wenn eine Schildkröte angeklickt wird. Tippe den Namen des Starten-Blocks der Schildkröte, oder lass es leer für jede Schildkröte.",
     "searchWords": "Ereignis, Maus, drücken, berühren"
   },
   "when-cursor-over": {

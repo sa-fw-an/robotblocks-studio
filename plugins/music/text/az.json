@@ -62,15 +62,15 @@
     "perfect-5": "xalis 5"
   },
   "errors": {
-    "notNoteValue": "Nota dəyəri ədəd olmalıdır, məsələn 1/4, amma '{value}' gəldi.",
+    "notNoteValue": "'{value}' nota dəyəri deyil. 1/4 kimi ədəd istifadə et.",
     "noteValueNotPositive": "Notanın uzunluğu 0-dan çox olmalıdır.",
     "swingTooLong": "Svinqin miqdarı aid olduğu nota dəyərindən az olmalıdır, yoxsa hər cütün ikinci notasına heç uzunluq qalmır.",
     "notPitch": "'{value}' səsin yüksəkliyi deyil. Ad və oktava yaz, məsələn sol 4 və ya G4.",
-    "notInstrument": "'{value}' musiqi aləti deyil.",
-    "noAction": "'{name}' adlı əməliyyat yoxdur.",
+    "notInstrument": "'{value}' musiqi aləti deyil. Siyahıdan birini seç.",
+    "noAction": "'{name}' adlı əməliyyat yoxdur. Adı yoxla və ya bu adla əməliyyat bloku yarat.",
     "needsTwoPitches": "Birincidən ikinciyə qədər ölçmək üçün içəriyə iki səs yüksəkliyi qoy.",
     "notTemperament": "'{value}' bu blokun istifadə edə biləcəyi temperasiya deyil. Fərdi temperasiya üçün fərdi temperasiya ayarında 1/1 9/8 5/4 kimi nisbətlər lazımdır.",
-    "notChoice": "'{value}' bu blokun seçimlərindən biri deyil.",
+    "notChoice": "'{value}' bu blokun seçimlərindən biri deyil. Siyahısından birini seç.",
     "noChord": "'{name}' adlı akkord yoxdur. Əvvəlcə onu akkord müəyyən et ilə yarat."
   },
   "settings": {
@@ -241,7 +241,7 @@
     "slots": {
       "dots": "nöqtələr"
     },
-    "help": "İçindəki notaları yarısı qədər də uzadır: nöqtəli 1/4 3/8 qədər davam edir.",
+    "help": "İçindəki notaları uzadır: bir nöqtə 1/4-i 3/8, iki nöqtə isə 7/16 edir.",
     "searchWords": "nöqtəli, daha uzun"
   },
   "tie": {
@@ -616,7 +616,7 @@
     "slots": {
       "value": "dəyər"
     },
-    "help": "İçindəki notaları toplayıb hamısını bu bir dəyərə sığdırır, hər biri öz payını saxlayır: 1/4-ün içində üç 1/8 nota triol yaradır.",
+    "help": "İçindəki nota bloklarını bu bir dəyərə sığdırır, hər biri öz payını saxlayır: 1/4-ün içində üç 1/8 nota triol yaradır, yəni 2 notanın vaxtında 3 nota. O, bütöv nota bloklarını əhatə edir, heç vaxt nota blokunun içində olmur.",
     "searchWords": "triol, üç"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "dəfə"
     },
-    "help": "İçindəki hər notanı ardıcıl bu qədər dəfə çalır.",
+    "help": "İçindəki hər notanı ardıcıl bu qədər dəfə çalır: 2 olanda do sol belə səslənir: do do sol sol. Təkrarla bloku isə do sol do sol çalır.",
     "searchWords": "kopyala, yenə, surət"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "nota sətri"
     },
-    "help": "Rəsmin arxasında açarı, cari tonallığın açar işarələri və hər xətt ilə aralığın nota adı və hündürlüyü olan nota sətrini göstərir. C4 y 0-dadır və hər pillə yuxarı 12.5-dir.",
+    "help": "Rəsmin arxasında açarı, cari tonallığın açar işarələri və hər xətt ilə aralığın nota adı və hündürlüyü olan nota sətrini göstərir. C4 y 0-dadır və hər pillə yuxarı 12.5-dir. Bunlar yalnız xətlərdir: notalarını nota sətrində görmək üçün Canlı partitura alətini aç.",
     "options": {
       "treble": "skripka açarı",
       "grand": "böyük nota sətri",
@@ -883,7 +883,7 @@
     "slots": {
       "name": "ad"
     },
-    "help": "İçindəki səslərdən adla lad yaradır. Bu adı tonallığı təyin et blokunda istifadə et.",
+    "help": "İçindəki səslərdən bu adda lad yaradır. Bu adı tonallığı təyin et blokunda istifadə et.",
     "searchWords": "qamma, fərdi"
   },
   "semitone-interval": {
@@ -970,7 +970,7 @@
     "slots": {
       "name": "ad"
     },
-    "help": "İçindəki akkord notlarından adla akkord yaradır. Bu adı akkord və ya arpeco blokunda istifadə et."
+    "help": "İçindəki akkord notalarından bu adda akkord yaradır. Bu adı akkord və ya arpecio blokunda istifadə et."
   },
   "chord-note": {
     "label": "akkord notu",
@@ -985,7 +985,7 @@
     "slots": {
       "interval": "interval"
     },
-    "help": "Adı olan artırılmış intervalı ikiqat artırılmış edir, bir yarımton genişləndirir, əskildilmiş intervalı isə ikiqat əskildilmiş edir, bir yarımton daraldır. Başqa hər intervalı və ya ədədi ikiqat artırır."
+    "help": "Artırılmış intervalı bir yarımton genişləndirir (ikiqat artırılmış), əskildilmiş intervalı isə bir yarımton daraldır (ikiqat əskildilmiş). Başqa hər intervalı və ya ədədi ikiqat artırır."
   },
   "set-temperament": {
     "label": "temperasiyanı təyin et",
@@ -1144,7 +1144,7 @@
   },
   "volume": {
     "label": "ümumi guruluq",
-    "help": "Bütün səslərin ümumi guruluğu, 0-dan 100-ə qədər, sonuncu ümumi guruluğu təyin et blokunun qoyduğu kimi."
+    "help": "İndiki ümumi guruluq, 0-dan 100-ə qədər."
   },
   "instrument-volume": {
     "label": "musiqi alətinin guruluğu",
@@ -1175,12 +1175,12 @@
       "count": "notalar",
       "value": "dəyər"
     },
-    "help": "Bir dəyərin vaxtında sol 4 səsində bu qədər nota çalır: 1/2-nin içində 3 nota triol yaradır.",
+    "help": "Bir dəyərin vaxtında sol 4 səsində bu qədər nota çalır: 1/2-nin içində 3 nota triol yaradır. Öz notalarını işlətmək üçün xüsusi ritmik bölgü blokunu götür.",
     "searchWords": "triol, üç"
   },
   "scalar-delta-pitch": {
     "label": "səsin yüksəkliyinin qamma üzrə dəyişməsi",
-    "help": "Son notanın əvvəlkindən qammada neçə pillə dəyişdiyi, aşağı gedəndə 0-dan az."
+    "help": "Son notanın əvvəlki notadan qammada neçə pillə uzaqlaşdığı. Aşağı gedəndə ədəd 0-dan az olur."
   },
   "interval-name": {
     "label": "interval",

@@ -1,6 +1,7 @@
 {
   "title": "Veri",
   "description": "Her küme için bir değer yığını ve adlı değerlerden oluşan sözlükler.",
+  "privacy": "Bir blok, bir web sayfasından yığın okuyabilir ya da oraya yığın gönderebilir. Yalnızca bu uygulamanın kendi sitesine ve sunucusuna ulaşır.",
   "palettes": {
     "heap": "Yığın",
     "dictionary": "Sözlük"
@@ -17,25 +18,30 @@
   "push": {
     "label": "yığına koy",
     "slots": { "value": "değer" },
-    "help": "Yığının en üstüne bir değer koyar."
+    "help": "Yığının en üstüne bir değer koyar.",
+    "searchWords": "liste, ekle, sakla, koy"
   },
   "pop": {
     "label": "yığından al",
-    "help": "Yığının en üstündeki değeri alır ve geri verir. Boş bir yığın 0 verir."
+    "help": "Yığının en üstündeki değeri alır ve geri verir. Boş bir yığın 0 verir.",
+    "searchWords": "liste, al, kaldır"
   },
   "index": {
     "label": "yığında sıradaki",
     "slots": { "index": "sıra" },
-    "help": "Yığında bu yerdeki değeri verir, 1'den sayarak. -1 son değerdir."
+    "help": "Yığında bu yerdeki değeri verir, 1'den sayarak. -1 son değerdir.",
+    "searchWords": "liste, öğe, oku, dizi"
   },
   "set-entry": {
     "label": "yığın girdisini ayarla",
     "slots": { "index": "sıra", "value": "değer" },
-    "help": "Yığında bu yere bir değer koyar, 1'den sayarak."
+    "help": "Yığında bu yere bir değer koyar, 1'den sayarak.",
+    "searchWords": "liste, öğe, değiştir, dizi"
   },
   "length": {
     "label": "yığın uzunluğu",
-    "help": "Yığında kaç değer olduğunu verir."
+    "help": "Yığında kaç değer olduğunu verir.",
+    "searchWords": "liste, boyut, kaç tane"
   },
   "is-empty": {
     "label": "yığın boş?",
@@ -43,7 +49,8 @@
   },
   "empty": {
     "label": "boş yığın",
-    "help": "Yığındaki bütün değerleri çıkarır."
+    "help": "Yığındaki bütün değerleri çıkarır.",
+    "searchWords": "liste, temizle, sil"
   },
   "reverse": {
     "label": "yığını ters çevir",
@@ -51,7 +58,8 @@
   },
   "heap": {
     "label": "yığın",
-    "help": "Bütün yığını metin olarak verir, örneğin [1, 2, 3]."
+    "help": "Bütün yığını metin olarak verir, örneğin [1, 2, 3].",
+    "searchWords": "liste, dizi, bellek"
   },
   "show-heap": {
     "label": "yığını göster",
@@ -85,17 +93,20 @@
   "set": {
     "label": "değer ayarla",
     "slots": { "name": "ad", "key": "anahtar", "value": "değer" },
-    "help": "Bu adlı sözlükte bu anahtarın altında bir değer saklar."
+    "help": "Bu adlı sözlükte bu anahtarın altında bir değer saklar.",
+    "searchWords": "sözlük, sakla, kaydet, anahtar"
   },
   "get": {
     "label": "değer al",
     "slots": { "name": "ad", "key": "anahtar" },
-    "help": "Bu adlı sözlükte bu anahtarın altındaki değeri verir, yoksa 0 verir."
+    "help": "Bu adlı sözlükte bu anahtarın altındaki değeri verir, yoksa 0 verir.",
+    "searchWords": "sözlük, oku, anahtar"
   },
   "dictionary": {
     "label": "sözlük",
     "slots": { "name": "ad" },
-    "help": "Bütün sözlüğü metin olarak verir, örneğin {\"key\": 0}."
+    "help": "Bütün sözlüğü metin olarak verir, örneğin {\"key\": 0}.",
+    "searchWords": "liste, sakla, eşleme"
   },
   "show-dictionary": {
     "label": "sözlüğü göster",

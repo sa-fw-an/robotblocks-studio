@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' kann nicht als Variablenname benutzt werden. Bitte wähle einen anderen.",
-    "noVariable": "Es gibt keine Variable namens '{name}'.",
+    "noVariable": "Es gibt keine Variable namens '{name}'. Setze sie zuerst oder prüfe den Namen.",
     "variableNotNumber": "Die Variable '{name}' muss eine Zahl enthalten, damit du sie ändern kannst.",
-    "noAction": "Es gibt keine Aktion namens '{name}'.",
-    "twoActions": "Es gibt zwei Aktionen namens '{name}'.",
-    "noReturnValue": "Die Aktion '{name}' hat keinen Wert zurückgegeben.",
+    "noAction": "Es gibt keine Aktion namens '{name}'. Prüfe den Namen oder mach einen Aktion-Block mit ihm.",
+    "twoActions": "Es gibt zwei Aktionen namens '{name}'. Benenne eine davon um.",
+    "noReturnValue": "Die Aktion '{name}' hat keinen Wert zurückgegeben. Füge ihr einen Block gib zurück hinzu.",
     "notInAction": "Das funktioniert nur in einer Aktion.",
     "notInSwitch": "Das funktioniert nur in einem Block unterscheide.",
-    "noInput": "Diese Aktion hat keine Eingabe Nummer {number} bekommen.",
+    "noInput": "Diese Aktion hat die Eingabe {number} nicht bekommen. Füge sie dem Block mache oder berechne hinzu, der die Aktion ausführt.",
     "divideByZero": "Durch null kann man nicht teilen.",
-    "noAnswer": "Darauf gibt es keine Antwort.",
+    "noAnswer": "Darauf gibt es keine Antwort, oder sie ist zu groß zum Anzeigen. Probier andere Zahlen.",
     "negativeSquareRoot": "Du kannst nicht die Quadratwurzel von {value} ziehen, weil die Zahl kleiner als null ist.",
     "notFromMinusOneToOne": "Hier braucht es eine Zahl von −1 bis 1, aber es ist {value}.",
     "emptyRange": "Von unten und von oben müssen verschiedene Zahlen sein.",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "Text"
     },
-    "help": "Die Wörter selbst.",
+    "help": "Wörter, die du in einen anderen Block steckst, wie gib aus.",
     "searchWords": "Wort, Zeichenkette, Buchstaben"
   },
   "wait": {

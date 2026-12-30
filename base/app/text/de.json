@@ -91,11 +91,11 @@
   "window": {
     "start": {
       "appName": "RobotBlocks Studio",
-      "tagline": "Stecken. Spielen. Machen.",
+      "tagline": "Steck Blöcke zusammen und drück auf Spielen",
       "skipIntro": "Überspringen",
       "anyKey": "Drück eine beliebige Taste, um loszulegen",
       "pickerTitle": "Wer macht heute etwas?",
-      "pickerAbout": "Wähle, was du zuerst machen willst. Seine Blöcke und Werkzeuge kommen zuerst.",
+      "pickerAbout": "Wähle, was du machen willst. Die passenden Blöcke und Werkzeuge kommen zuerst.",
       "pickerHelp": "Du kannst das jederzeit in den Einstellungen ändern. Wähle mit den Pfeiltasten und starte mit Enter.",
       "begin": "Starten",
       "skipPicker": "Überspringen",
@@ -122,6 +122,8 @@
       "copyOf": "{title} Kopie"
     },
     "pageTitle": "{title} – RobotBlocks Studio",
+    "projectNotHere": "Dieses Projekt ist nicht in diesem Browser. Projekte bleiben in dem Browser, in dem sie gemacht wurden.",
+    "languageNotLoaded": "Diese Sprache ist noch nicht auf diesem Gerät. Sie erscheint, sobald du online bist.",
     "uncaughtFailure": "Etwas ist schiefgelaufen. Wenn das öfter passiert, lade die Seite neu.",
     "errorDetails": {
       "copy": "Fehlerdetails kopieren",
@@ -150,6 +152,12 @@
     "speedNow": "{slow} (gerade {speed})",
     "emptyHint": "Zieh einen Block hierher oder öffne {examples}.",
     "noStartHint": "Spielen braucht einen Starten-Block.",
+    "looping": "In Schleife",
+    "findingBlock": "Dieser Block wird gesucht…",
+    "blockNotReached": "Das Programm kommt nie zu diesem Block.",
+    "blockTakesNoTime": "Dieser Block dauert keine Zeit, deshalb kann er nicht in Schleife spielen.",
+    "loopStarted": "Dieser Teil spielt in Schleife. Anhalten beendet sie.",
+    "loopEnded": "Die Schleife ist zu Ende.",
     "addStart": "Starten-Block hinzufügen",
     "runStatus": {
       "running": "Läuft",
@@ -197,12 +205,25 @@
       "close": "„Über“ schließen",
       "name": "RobotBlocks Studio",
       "version": "Version {version}",
+      "readPrivacy": "Über Datenschutz lesen",
       "licenceTitle": "Lizenz",
       "licence": "RobotBlocks Studio ist freie Software unter der GNU Affero General Public License, Version 3 oder neuer (AGPL-3.0-or-later).",
       "licenceMeaning": "Einfach gesagt: Jeder darf es benutzen, untersuchen, weitergeben und verändern. Wer eine veränderte Kopie weitergibt oder sie online für andere laufen lässt, muss ihren Code unter derselben Lizenz teilen.",
       "thanksTitle": "Danke",
-      "builtOn": "Gebaut auf früherer Open-Source-Arbeit: Einige Beispielprojekte, Klänge, Tabellen und Code kommen aus anderen freien Projekten. Die Datei NOTICE.md, die mit dem Code kommt, sagt, wer sie gemacht hat.",
+      "builtOn": "Einige Beispielprojekte, Klänge, Tabellen und Teile des Codes kommen aus anderen freien Open-Source-Projekten. Die Datei NOTICE.md, die mit dem Code kommt, sagt, wer sie gemacht hat.",
       "translators": "Danke an alle, die die Wörter in andere Sprachen übersetzt haben."
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "about": "Was mit dem passiert, was du hier machst, und mit deinen Daten.",
+      "here": {
+        "title": "In diesem Browser",
+        "text": "Deine Projekte, ihre Klänge und Bilder und deine Einstellungen werden in diesem Browser auf diesem Gerät gespeichert. Sie verlassen ihn nur, wenn du eine Datei speicherst und jemandem gibst oder einen der Teile der App benutzt, die unten stehen.\nWenn du die Daten dieser Seite im Browser löschst, sind sie weg. Speichere die Projekte, die du behalten willst, auch als Dateien.\nDie App hat keine Werbung und keine Tracker und setzt keine Cookies."
+      },
+      "server": {
+        "title": "Der Server",
+        "text": "Manche Teile der App benutzen einen Server. Ihn betreibt, wer diese App online gestellt hat. Solange die App offen ist, bleibt sie mit ihm verbunden.\nDer Server sieht deine Netzwerkadresse, wie bei jeder Webseite, und zählt damit, wie viel von jeder Adresse angefragt wird. Er hält Adressen nur im Arbeitsspeicher und schreibt keine in seine Dateien oder sein Protokoll.\nSein Protokoll enthält Fehler. Ein Fehler kann ein Projekt nennen oder ein paar gesendete Wörter wiederholen.\nAndere Computer auf dem Weg, etwa die des Webhosters, können ein eigenes Protokoll mit Adressen führen."
+      }
     },
     "settings": {
       "title": "Einstellungen",
@@ -225,7 +246,7 @@
       },
       "theme": {
         "label": "Design",
-        "help": "Hell, Dunkel, Hoher Kontrast oder wie dieses Gerät. Ändert sich sofort.",
+        "help": "Hell, Dunkel, Hoher Kontrast oder wie dieses Gerät.",
         "light": "Hell",
         "dark": "Dunkel",
         "high-contrast": "Hoher Kontrast",
@@ -292,7 +313,9 @@
     "examples": {
       "title": "Beispiele",
       "close": "Beispiele schließen",
+      "intro": "Wähle ein Beispiel, um eine Kopie davon zu öffnen.",
       "missingBlocks": "Einige seiner Blöcke gibt es in der App noch nicht",
+      "opening": "Wird geöffnet…",
       "openFailed": "Dieses Beispiel konnte nicht geöffnet werden. Prüfe, ob du online bist, und versuch es noch einmal.",
       "search": "Ein Beispiel finden",
       "noMatches": "Kein Beispiel passt zu deiner Suche.",
@@ -426,6 +449,18 @@
           "keys": "Alt+Pfeiltasten",
           "action": "Die Ansicht verschieben"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Alle Blöcke auswählen"
+        },
+        "selectMore": {
+          "keys": "Umschalt+Klick",
+          "action": "Einen Block auswählen oder aus der Auswahl nehmen"
+        },
+        "selectBox": {
+          "keys": "Umschalt+Ziehen",
+          "action": "Die Blöcke in einem Rahmen auswählen"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Kopieren, ausschneiden, einfügen, verdoppeln"
@@ -460,7 +495,7 @@
         },
         "bottom": {
           "keys": "Ende",
-          "action": "Ohne gewählten Block: ganz nach unten im Arbeitsplatz"
+          "action": "Ohne gewählten Block: ganz nach unten auf dem Arbeitsplatz"
         },
         "moveStack": {
           "keys": "Umschalt+Pfeiltasten",
@@ -489,10 +524,10 @@
       "needsPluginMany": "Blöcke, die das Plugin {plugin} brauchen: {count}.",
       "notInAppOne": "1 Block ist in dieser App nicht verfügbar. Er wird als grauer Block gezeigt, und ein Blockstapel hält an, wenn er zu ihm kommt.",
       "notInAppMany": "Blöcke, die in dieser App nicht verfügbar sind: {count}. Sie werden als graue Blöcke gezeigt, und ein Blockstapel hält an, wenn er zu einem davon kommt.",
-      "unknownOne": "1 Block ist neu für diese Version von RobotBlocks Studio und kann deshalb nicht benutzt werden.",
-      "unknownMany": "Blöcke, die neu für diese Version von RobotBlocks Studio sind und deshalb nicht benutzt werden können: {count}.",
+      "unknownOne": "Diese Version von RobotBlocks Studio kennt 1 Block nicht, deshalb kann er nicht benutzt werden.",
+      "unknownMany": "Blöcke, die diese Version von RobotBlocks Studio nicht kennt und die deshalb nicht benutzt werden können: {count}.",
       "newerPlugin": "Dieses Projekt benutzt ein neueres Plugin {plugin}, deshalb können manche Blöcke noch nicht benutzt werden.",
-      "upgradeFailed": "Wir konnten die Blöcke von {plugin} nicht aktualisieren, deshalb können sie vorerst nicht benutzt werden.",
+      "upgradeFailed": "Wir konnten die Blöcke von {plugin} nicht aktualisieren, deshalb können sie nicht benutzt werden.",
       "missingAsset": "Die Datei {name} fehlt.",
       "tooManyBlocks": "Nichts wurde hinzugefügt: Ein Projekt kann höchstens 50.000 Blöcke haben."
     },
@@ -569,7 +604,7 @@
       "moreTools": "Mehr Werkzeuge",
       "showPanel": "Seitenleiste zeigen",
       "hidePanel": "Seitenleiste verstecken",
-      "nothingToAdd": "Alles hier ist schon in deiner Auswahl"
+      "nothingToAdd": "Es gibt nichts mehr hinzuzufügen"
     },
     "phone": {
       "bar": "Ansichten",
@@ -592,6 +627,8 @@
     "newProject": "Neues Projekt",
     "openFile": "Eine Datei öffnen…",
     "open": "Öffnen",
+    "openNow": "Jetzt geöffnet",
+    "mergeIn": "Mit diesem Projekt zusammenführen",
     "rename": "Umbenennen",
     "delete": "Löschen",
     "save": "Speichern",
@@ -613,6 +650,7 @@
     "exportAll": "Alle exportieren",
     "importBackup": "Sicherung importieren…",
     "backupFileName": "robotblocks-sicherung.zip",
+    "backupImported": "Sicherung importiert. Projekte: {count}.",
     "downloadOldVersion": "Alte Version herunterladen",
     "sameProject": "Dieses Projekt ist schon in Meine Projekte:",
     "replace": "Ersetzen",
@@ -626,6 +664,8 @@
     "openChoice": {
       "title": "Ersetzen oder zusammenführen?",
       "words": "Ersetzen öffnet {title} anstelle dieses Projekts. Zusammenführen fügt seine Blöcke zu diesem Projekt hinzu; die Einstellungen dieses Projekts bleiben.",
+      "copyKept": "Vorher wird eine Kopie dieses Projekts aufbewahrt.",
+      "copyInRecentlyDeleted": "Eine Kopie dieses Projekts wartet dann {days} Tage lang unter „Zuletzt gelöscht“.",
       "replace": "Ersetzen",
       "merge": "Zusammenführen",
       "mergeStep": "Ein Projekt zusammenführen"
@@ -638,13 +678,15 @@
     "updateTitle": "Update bereit",
     "updateReady": "Eine neue Version ist bereit. Neu laden, wenn du fertig bist?",
     "updateNeeded": "Eine Datei, die diese Version braucht, ist weg. Lade neu, um die neue Version zu bekommen.",
+    "missingPartsTitle": "Einige Teile wurden nicht geladen",
+    "missingParts": "Einige Blöcke und Werkzeuge konnten nicht heruntergeladen werden. Prüfe, ob du online bist, und lade dann neu.",
     "reload": "Neu laden",
     "later": "Später",
     "fileProblems": {
       "notAProject": "Das ist kein RobotBlocks-Projekt.",
       "damaged": "Diese Projektdatei ist beschädigt.",
       "newerFormat": "Dieses Projekt wurde mit einem neueren RobotBlocks Studio gemacht. Lade neu, um zu aktualisieren.",
-      "badPath": "Diese Datei hat Teile an seltsamen Stellen, deshalb haben wir sie nicht geöffnet.",
+      "badPath": "Diese Datei ist nicht wie ein Projekt aufgebaut, deshalb haben wir sie nicht geöffnet.",
       "tooManyFiles": "Diese Datei hat zu viele Teile (mehr als 1.000).",
       "projectTooBig": "Dieses Projekt ist zu groß zum Öffnen (über 20 MB).",
       "assetTooBig": "Ein Klang oder Bild in dieser Datei ist zu groß (über 20 MB).",
@@ -709,6 +751,9 @@
     "duplicate": "Duplizieren",
     "duplicateJustThis": "Nur diesen Block verdoppeln",
     "takeOutJustThis": "Nur diesen Block herausnehmen",
+    "playFromHere": "Ab hier spielen",
+    "loopThisPart": "Diesen Teil in Schleife spielen",
+    "loopedBlock": "Dieser Block spielt immer wieder.",
     "copy": "Kopieren",
     "delete": "Löschen",
     "addSlot": "{slot} hinzufügen",
@@ -769,6 +814,7 @@
     "search": "Ein Plugin finden",
     "noMatches": "Kein Plugin passt zu deiner Suche.",
     "reset": "Auf die Vorlage zurücksetzen",
+    "beyondPreset": "Zusätzlich zur Vorlage eingeschaltete Plugins: {count}",
     "turnAllOn": "Alle einschalten",
     "turnAllOff": "Alle ausschalten",
     "tagNeeds": "braucht {names}",

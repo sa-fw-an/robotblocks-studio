@@ -12,7 +12,7 @@
     "workspace": "Questo è lo spazio di lavoro. Qui unisci i blocchi per creare il tuo programma.",
     "play": "Premi Suona per eseguire il tuo programma, e Ferma per finirlo.",
     "stage": "Il palco mostra quello che il tuo programma disegna e muove.",
-    "settings": "Nelle Impostazioni trovi la tua lingua, l'aspetto e la dimensione della finestra, e i plugin. Puoi rifare questa visita da Aiuto."
+    "settings": "Nelle Impostazioni trovi la tua lingua, il tema e i plugin. Puoi rifare questa visita da Aiuto."
   },
   "slidesTitle": "Visita di benvenuto",
   "slideCount": "{number}/{count}",
@@ -148,35 +148,35 @@
   "slides": {
     "welcome": {
       "title": "Benvenuto in RobotBlocks Studio",
-      "text": "RobotBlocks Studio è una raccolta di strumenti per esplorare la musica e il disegno in modo divertente. Unisci i blocchi, poi premi Suona."
+      "text": "Crea musica e disegni unendo i blocchi. Premi Suona per sentire e vedere quello che hai creato."
     },
     "turtle": {
-      "title": "Ecco la tartaruga!",
-      "text": "Ogni pila Inizio ha una tartaruga. Suona e disegna mentre la sua pila viene eseguita. Iniziamo la nostra visita!"
+      "title": "Ecco la tartaruga",
+      "text": "Ogni pila con un blocco inizio in cima ha la sua tartaruga. Suona e disegna mentre la pila viene eseguita."
     },
     "picker": {
       "title": "Chi crea oggi?",
-      "text": "La prima volta che arrivi, scegli chi crea oggi: Principiante, Musica, Arte o Studio. I suoi blocchi e strumenti compaiono per primi. Puoi cambiarlo quando vuoi in Impostazioni › Blocchi e strumenti › Cosa crei."
+      "text": "Scegli Principiante, Musica, Arte o Studio, e i suoi blocchi e strumenti compaiono per primi. Per cambiarlo più tardi, apri Impostazioni › Blocchi e strumenti."
     },
     "home": {
       "title": "Home",
-      "text": "La Home si apre ogni volta che torni. Continua il tuo ultimo progetto, inizia un Nuovo progetto, oppure apri Esempi, Lezioni o uno de I miei progetti. L'icona dell'app nella barra degli strumenti riapre la Home."
+      "text": "Apri il tuo ultimo progetto, iniziane uno nuovo, o guarda gli esempi e le lezioni. L'icona dell'app nella barra degli strumenti ti riporta qui."
     },
     "toolbar": {
       "title": "La barra degli strumenti",
-      "text": "Il nome del progetto, Annulla e Rifai sono all'inizio della barra degli strumenti. I pulsanti per eseguire sono al centro. Alla fine ci sono pulsanti come Aiuto e Impostazioni. Quando la finestra è stretta, i pulsanti che non ci stanno finiscono in Altro."
+      "text": "Prima ci sono il nome del progetto, Annulla e Rifai, poi i pulsanti per eseguire, poi Aiuto e Impostazioni. In una finestra stretta, i pulsanti che non ci stanno finiscono in Altro."
     },
     "projectMenu": {
       "title": "Il menu del progetto",
-      "text": "Premi il nome del progetto per rinominarlo. Da lì puoi anche usare Scarica un file, Scarica una copia, Apri… un altro progetto, iniziarne uno Nuovo, scegliere da Esempi…, tornare a uno dei suoi Punti di salvataggio… o usare Esporta… per esportarlo. I tuoi progetti si salvano da soli in questo browser."
+      "text": "Premi il nome del progetto per rinominarlo, scaricarlo, esportarlo o aprirne un altro. I progetti si salvano da soli in questo browser, e Punti di salvataggio… riporta una versione precedente."
     },
     "palettes": {
       "title": "Tavolozze",
-      "text": "Il pannello laterale contiene i blocchi, raggruppati in tavolozze. Premi una tavolozza per vedere i suoi blocchi, poi trascinane uno nello spazio di lavoro. Nascondi il pannello per dare più spazio ai tuoi blocchi: al suo posto c'è una barra sottile, con un pulsante per ogni tavolozza che riapre il pannello."
+      "text": "I blocchi sono raggruppati in tavolozze. Premi una tavolozza per vedere i suoi blocchi, poi trascinane uno nello spazio di lavoro. Per avere più spazio, nascondi il pannello laterale: una barra sottile tiene le tavolozze a portata di mano."
     },
     "blockMenu": {
       "title": "Il menu del blocco",
-      "text": "Clicca con il tasto destro su un blocco, o tienilo premuto, per aprire il suo menu: Aiuto, Duplica, Copia, Elimina e Salva in I miei blocchi."
+      "text": "Clicca con il tasto destro su un blocco, o tienilo premuto, per leggere il suo aiuto, copiarlo, eliminarlo o salvarlo in I miei blocchi. Puoi anche suonare da lì, o farlo suonare in ciclo."
     },
     "delete": {
       "title": "Elimina, cestino e annulla",
@@ -200,19 +200,19 @@
     },
     "stageButtons": {
       "title": "Griglia, Avvolgi e Pulisci",
-      "text": "Il menu Vista, in alto nel palco, contiene Griglia e Avvolgi, e Pulisci è accanto: Griglia disegna delle linee dietro il disegno, Avvolgi fa tornare dal lato opposto una tartaruga che esce da un bordo, e Pulisci cancella il disegno."
+      "text": "Nel menu Vista, Griglia mostra delle linee dietro il disegno, e Avvolgi fa rientrare dal lato opposto una tartaruga che esce da un bordo. Pulisci cancella il disegno."
     },
     "tools": {
       "title": "Strumenti",
-      "text": "La scheda Strumenti, in cima al pannello laterale, elenca tutti gli strumenti in gruppi, come Fai musica. Su un telefono, la scheda Strumenti è in basso. Ogni strumento si apre nella sua finestra: prima la sua azione principale, poi il suo lavoro, e in basso una riga di stato."
+      "text": "La scheda Strumenti elenca tutti gli strumenti in gruppi, come Fai musica. Ogni strumento si apre nella sua finestra. Su un telefono, la scheda è in basso."
     },
     "ask": {
       "title": "Chiedi",
-      "text": "Chiedi si apre accanto ai tuoi blocchi. L'Aiutante risponde alle domande e può creare o sistemare un progetto, il Costruttore fa nel tuo progetto quello che dici, Crea melodie crea melodie, e Riflessione parla di quello che hai creato. Chiedi ha bisogno di un server."
+      "text": "L'Aiutante risponde alle domande e può creare o sistemare un progetto. Il Costruttore cambia il tuo progetto come chiedi tu, Crea melodie scrive melodie, e Riflessione parla di quello che hai creato."
     },
     "planet": {
       "title": "Pianeta",
-      "text": "Pianeta condivide i tuoi progetti e trova quello che condividono gli altri. Aprilo dalla Home o dall'elenco degli strumenti."
+      "text": "Condividi i tuoi progetti, e apri quello che condividono gli altri. Metti quelli che stanno bene insieme in una playlist. Il Pianeta è nella Home e nell'elenco degli strumenti."
     },
     "room": {
       "title": "Stanza dal vivo",
@@ -220,23 +220,23 @@
     },
     "lessons": {
       "title": "Lezioni",
-      "text": "Le Lezioni sono passi guidati con distintivi e un Diario dell'esploratore. Aprile dalla Home o dall'elenco degli strumenti."
+      "text": "Le Lezioni ti guidano passo dopo passo. Guadagni distintivi e tieni appunti nel tuo Diario dell'esploratore. Le trovi nella Home e nell'elenco degli strumenti."
     },
     "settings": {
       "title": "Impostazioni",
-      "text": "Nelle Impostazioni trovi il tema e la dimensione dei blocchi in Aspetto e dimensioni, la tua lingua in Generale, e Cosa crei e ogni plugin in Blocchi e strumenti. Aggiungi, in fondo al pannello laterale, aggiunge altri plugin al tuo set."
+      "text": "Cambia il tema e la dimensione dei blocchi in Aspetto e dimensioni, e la tua lingua in Generale. Blocchi e strumenti accende o spegne i plugin."
     },
     "help": {
       "title": "Aiuto",
-      "text": "Il pulsante Aiuto apre Aiuto sui blocchi, che dice cosa fa ogni blocco, Scorciatoie da tastiera, con tutti i tasti, e Informazioni. Premi ? su un blocco per leggere il suo aiuto. La sua Guida ha pagine brevi da leggere, con blocchi da provare."
+      "text": "L'Aiuto dice che cosa fa ogni blocco ed elenca le scorciatoie da tastiera. La sua Guida ha pagine brevi con blocchi da provare. Per un solo blocco, premi ? su di esso."
     },
     "keys": {
       "title": "Tastiera",
       "text": "Premi F6 per saltare tra la barra degli strumenti, le tavolozze, lo spazio di lavoro e il palco. Tab si muove dentro ognuno."
     },
     "done": {
-      "title": "Congratulazioni!",
-      "text": "Hai finito la visita. Divertiti con RobotBlocks Studio!"
+      "title": "La visita è finita",
+      "text": "Apri un esempio o inizia un progetto tutto tuo. Puoi rifare questa visita da Aiuto."
     }
   }
 }

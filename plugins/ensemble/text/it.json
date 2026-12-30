@@ -61,7 +61,7 @@
     "slots": {
       "name": "nome"
     },
-    "help": "Fa partire il blocco inizio della tartaruga con questo nome.",
+    "help": "Esegue di nuovo il blocco inizio della tartaruga con questo nome, quando è finito. La prima volta, Suona fa partire tutti i blocchi inizio.",
     "searchWords": "eseguire, iniziare, via"
   },
   "stop-thread": {

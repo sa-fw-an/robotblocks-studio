@@ -1,12 +1,13 @@
 {
   "title": "Lad çarxı",
-  "description": "Oktavanın pillələrindən ibarət çarx, 12 və ya 5-dən 55-ə qədər istənilən say: öz ladını yarat, onu eşit və Ladı müəyyən et bloku kimi saxla.",
+  "description": "Oktavanın pillələrindən ibarət çarxda öz ladını yarat, onu eşit və ladı müəyyən et bloku kimi saxla. Oktavada 12 və ya 5-dən 55-ə qədər istənilən sayda pillə ola bilər.",
   "templates": {
     "mode-wheel": "lad çarxı"
   },
   "mode-wheel": {
     "label": "lad çarxı",
-    "help": "Lad çarxını açmaq üçün kliklə. Onun ladından başlamaq üçün içinə Tonallığı təyin et bloku qoy."
+    "help": "Lad çarxını açmaq üçün kliklə. Onun ladından başlamaq üçün içinə Tonallığı təyin et bloku qoy.",
+    "searchWords": "qamma, tonallıq, dairə"
   },
   "wheel": "Laddakı pillələr",
   "play": "Səsləndir",
@@ -76,7 +77,7 @@
   "changeIt": "Dəyiş",
   "hint": "Çarxdakı pilləyə klikləyib onu əlavə et və ya çıxar. Do həmişə qalır.",
   "status": "{mode}: nota sayı {count}, pillələr {gaps}",
-  "made": "Lad blokları yaradıldı. Geri al onları geri qaytarır.",
+  "made": "Lad blokları yaradıldı. Yuxarı paneldəki Geri al onları geri götürür.",
   "exportScala": ".scl faylı kimi yadda saxla",
   "exportJson": ".json faylı kimi yadda saxla",
   "importMode": ".scl və ya .json faylı idxal et",

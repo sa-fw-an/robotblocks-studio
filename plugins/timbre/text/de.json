@@ -10,7 +10,7 @@
     "slots": {
       "name": "Name"
     },
-    "help": "Klicke, um das Werkzeug Klangfarbe zu öffnen. Die Blöcke darin machen ein Instrument mit diesem Namen, für Setze Instrument.",
+    "help": "Die Blöcke darin machen dein eigenes Instrument, das Setze Instrument spielen kann: Eins namens My Bell heißt dort timbre.my-bell. Klicke, um das Werkzeug Klangfarbe zu öffnen.",
     "searchWords": "Klangfarbe, Klang, Synthesizer, Instrument, Effekt"
   },
   "oscillator": {
@@ -19,7 +19,7 @@
       "type": "Typ",
       "partials": "Teiltöne"
     },
-    "help": "In einem Timbre-Block: Das Instrument ist ein einfacher Synthesizer aus dieser Welle und ihren ersten Teiltönen.",
+    "help": "In einem Timbre-Block: Das Instrument ist ein einfacher Synthesizer mit dieser Welle. Teiltöne legt fest, wie viele ihrer Obertöne klingen; 0 spielt die ganze Welle.",
     "options": {
       "sine": "Sinus",
       "square": "Rechteck",

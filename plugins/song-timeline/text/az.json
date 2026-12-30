@@ -1,3 +1,107 @@
 {
-  "turtleNumber": "tısbağa {number}"
+  "title": "Mahnının zaman xətti",
+  "description": "Mahnını soldan sağa gör, hissələrinin yerini dəyiş, onları təkrarla, kopyala və adlandır.",
+  "toolLine": "Mahnın soldan sağa, hissə-hissə",
+  "play": "Səsləndir",
+  "stop": "Dayandır",
+  "undo": "Geri al",
+  "song": "Mahnı, soldan sağa",
+  "reading": "Mahnın oxunur…",
+  "turtleNumber": "tısbağa {number}",
+  "emptyRow": "Burada hələ heç nə yoxdur",
+  "otherBlocks": "Başqa bloklar",
+  "newPartName": "hissə {number}",
+  "once": "bir dəfə",
+  "times": "{count} dəfə",
+  "oneBar": "{first}-ci xanə",
+  "bars": "xanələr: {first}–{last}",
+  "playsOn": "buradan sonu olmadan davam edir",
+  "stopsHere": "xəta ilə dayandı",
+  "songChanged": "Sən buraxmamış mahnı dəyişdi, ona görə heç nəyin yeri dəyişmədi.",
+  "chosen": "Seçilmiş qutu",
+  "add": {
+    "which": "Əlavə ediləcək hissə",
+    "newPart": "Yeni hissə",
+    "add": "Əlavə et"
+  },
+  "repeat": {
+    "label": "Neçə dəfə səslənir",
+    "less": "Bir dəfə az səsləndir",
+    "more": "Bir dəfə çox səsləndir"
+  },
+  "actions": {
+    "playFrom": "Buradan səsləndir",
+    "loop": "Təkrarla",
+    "copy": "Kopyala",
+    "rename": "Adını dəyiş",
+    "makePart": "Bunu hissə et",
+    "show": "Bloklarını göstər",
+    "remove": "Çıxar"
+  },
+  "rename": {
+    "title": "“{name}” hissəsinin adını dəyiş",
+    "name": "Yeni ad",
+    "confirm": "Dəyiş",
+    "cancel": "Ləğv et",
+    "empty": "Əvvəlcə ad yaz.",
+    "taken": "Başqa hissənin adı belədir. Başqasını yoxla."
+  },
+  "zoom": {
+    "label": "Miqyas",
+    "in": "Yaxınlaşdır",
+    "out": "Uzaqlaşdır"
+  },
+  "noStart": {
+    "words": "Burada hələ mahnı yoxdur. Mahnı Başla bloku və ilk hissə ilə başlayır.",
+    "button": "Mahnıya başla"
+  },
+  "noParts": {
+    "words": "Bu mahnıda hələ vaxt aparan heç nə yoxdur. İlk hissəni əlavə et, sonra notalarını onun içinə qoy.",
+    "button": "İlk hissəni əlavə et"
+  },
+  "pile": {
+    "words": "Bu mahnı bir uzun blok yığınıdır. Onu hissə et, sonra təkrarlaya, kopyalaya və yanına başqa hissələr qoya bilərsən."
+  },
+  "status": {
+    "choose": "Dəyişmək üçün qutu seç.",
+    "move": "Yerini dəyişmək üçün qutunu sürüklə. Klaviaturada Shift düyməsini basılı saxla və sol və ya sağ ox düyməsini bas.",
+    "failed": "Bir blok xəta ilə dayandı, ona görə bəzi qutular olmalı olduğundan qısa ola bilər.",
+    "drag": "Yerini dəyişmək üçün qutunu sürüklə."
+  },
+  "done": {
+    "movedBefore": "“{name}” indi “{next}” hissəsindən əvvəl səslənir.",
+    "movedToEnd": "“{name}” indi sonda səslənir.",
+    "movedBeforePastSetting": "“{name}” indi “{next}” hissəsindən əvvəl səslənir. O, səsi dəyişən blokun üstündən keçdi, ona görə fərqli səslənə bilər.",
+    "movedToEndPastSetting": "“{name}” indi sonda səslənir. O, səsi dəyişən blokun üstündən keçdi, ona görə fərqli səslənə bilər.",
+    "isFirst": "“{name}” onsuz da birincidir.",
+    "isLast": "“{name}” onsuz da sonuncudur.",
+    "staysLast": "“{name}” hissəsindən sonra heç nə səslənə bilməz, ona görə o, sonda qalır.",
+    "repeated": "“{name}” indi {count} dəfə səslənir.",
+    "playsOnce": "“{name}” indi bir dəfə səslənir.",
+    "copied": "“{name}” kopyalandı, nüsxəsi elə ondan sonradır.",
+    "removed": "“{name}” mahnıdan çıxarıldı. Onun əməliyyat bloku hələ layihədədir.",
+    "removedBlocks": "Bloklar mahnıdan çıxarıldı.",
+    "madePart": "Bu bloklar indi “{name}” hissəsidir.",
+    "added": "“{name}” mahnıya əlavə olundu.",
+    "renamed": "“{name}” indi “{newName}” adlanır."
+  },
+  "cannot": {
+    "playing": "Əvvəlcə Dayandır düyməsini bas. İndi səslənən bloklar hissəyə köçürülə bilməz.",
+    "returns": "Bu blokların arasında qaytar bloku var, o, hissənin içində başqa iş görərdi.",
+    "stops": "Bu blokların arasında dayandır bloku var, o, mahnını yox, yalnız hissəni bitirərdi.",
+    "input": "Bu bloklar giriş istifadə edir, hissənin içində isə onun dəyəri olmazdı.",
+    "pickup": "Bu bloklar xanəqabağını təyin edir, o isə Başla bloku ilə qalmalıdır.",
+    "changesBlocks": "Bu layihədə başqa blokları dəyişən bloklar var, ona görə bəzilərinin yerini dəyişmək layihənin gördüyü işi dəyişə bilər.",
+    "unknownBlock": "Buradakı bir blok söndürülmüş plaginə aiddir. Əvvəlcə onu aç.",
+    "playFrom": "Buradan səsləndirmək olmur: proqram bura heç vaxt çatmır və ya bu, vaxt aparmır."
+  },
+  "steps": {
+    "move": "Hissənin yerini dəyiş",
+    "repeat": "Hissəni təkrarla",
+    "copy": "Hissəni kopyala",
+    "remove": "Hissəni çıxar",
+    "add": "Hissə əlavə et",
+    "makePart": "Hissə yarat",
+    "rename": "Hissənin adını dəyiş"
+  }
 }

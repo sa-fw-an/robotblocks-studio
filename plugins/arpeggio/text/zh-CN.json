@@ -1,6 +1,6 @@
 {
   "title": "琶音",
-  "description": "为网格的每一步标一个半音，听里面的音符按它演奏出来，然后把它保存为一个动作。",
+  "description": "设置网格的每一步把里面的音符移动几个半音，听听这个模式，再把它保存为一个动作。",
   "templates": {
     "arpeggio": "琶音"
   },
@@ -25,7 +25,7 @@
   "steps": {
     "save": "把琶音保存为动作"
   },
-  "toolDescription": "把和弦变成一个模式",
+  "toolDescription": "把每个音符变成分解和弦",
   "more": "更多操作",
   "status": "{steps} 步中标了 {marked} 步",
   "playingStatus": "正在演奏第 {step} 步，共 {steps} 步",

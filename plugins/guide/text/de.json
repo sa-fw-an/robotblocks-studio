@@ -6,7 +6,7 @@
     "about": "Zeichne ein Quadrat und füge einen Klang hinzu.",
     "square": {
       "title": "Ein Quadrat zeichnen",
-      "text": "Zieh die Blöcke unten in den Arbeitsplatz oder tippe sie an.\nDrück auf {window.play}. Die Schildkröte zeichnet ein Quadrat auf die Bühne.\nDrück noch einmal auf {window.play}, um es wieder zu sehen."
+      "text": "Zieh die Blöcke unten auf den Arbeitsplatz oder tippe sie an.\nDrück auf {window.play}. Die Schildkröte zeichnet ein Quadrat auf die Bühne.\nDrück noch einmal auf {window.play}, um es wieder zu sehen."
     },
     "change": {
       "title": "Eine Zahl ändern",
@@ -218,7 +218,7 @@
     },
     "add": {
       "title": "Blöcke hinzufügen und bewegen",
-      "text": "Tippe einen Block in einer Palette an, um ihn hinzuzufügen. Um ihn herauszuziehen, halte ihn zuerst einen Moment gedrückt.\nIm Arbeitsplatz ziehst du einen Block mit dem Finger. Halte ihn gedrückt, um sein Menü zu öffnen."
+      "text": "Tippe einen Block in einer Palette an, um ihn hinzuzufügen. Um ihn herauszuziehen, halte ihn zuerst einen Moment gedrückt.\nAuf dem Arbeitsplatz ziehst du einen Block mit dem Finger. Halte ihn gedrückt, um sein Menü zu öffnen."
     },
     "look": {
       "title": "Sich umsehen",

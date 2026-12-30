@@ -48,7 +48,7 @@
       "x": "x",
       "y": "y"
     },
-    "help": "Verschiebt den Block mit dieser ID und die Blöcke darunter auf x und y im Arbeitsplatz, als eigenen Blockstapel."
+    "help": "Verschiebt den Block mit dieser ID und die Blöcke darunter auf x und y auf dem Arbeitsplatz, als eigenen Blockstapel."
   },
   "delete-block": {
     "label": "Block löschen",

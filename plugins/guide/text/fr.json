@@ -202,7 +202,7 @@
     },
     "share": {
       "title": "Le partager",
-      "text": "Appuie sur le nom du projet, puis sur {window.projectMenu.export}. Là, tu peux créer une image, un son ou une partition. Si ton projet utilise le microphone, la souris ou les touches, choisis {export-wav.live.label}. Le projet est joué et le son est enregistré.\n{export-html.label} crée une page qui joue ton projet dans n'importe quel navigateur. La liste dépend des plugins activés."
+      "text": "Appuie sur le nom du projet, puis sur {window.projectMenu.export}. Là, tu peux créer une image, un son ou une partition. Si ton projet utilise le microphone, la souris ou les touches, choisis {export-wav.live.label}. Le projet est joué et le son est enregistré.\n{export-html.label} crée une page qui joue ton projet dans n'importe quel navigateur. La liste dépend des extensions activées."
     },
     "offline": {
       "title": "Pas d'internet ?",
@@ -278,7 +278,7 @@
     },
     "grey": {
       "title": "Un bloc est gris",
-      "text": "Les mots à côté, ou dans son Aide, disent pourquoi. Si son plugin est désactivé, appuie là sur {plugins.turnOn}. Si cette appli n'a pas ce bloc, supprime-le."
+      "text": "Les mots à côté, ou dans son Aide, disent pourquoi. Si son extension est désactivée, appuie là sur {plugins.turnOn}. Si cette appli n'a pas ce bloc, supprime-le."
     },
     "lost": {
       "title": "Mes blocs ont disparu",

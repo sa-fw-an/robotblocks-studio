@@ -20,7 +20,7 @@
   },
   "when-clicked": {
     "label": "səhnəyə klikləndikdə",
-    "help": "Proqram işləyərkən hər dəfə səhnəyə klikləndikdə öz dəstini icra edir.",
+    "help": "Proqram işləyərkən hər dəfə səhnəyə klikləndikdə içindəki blokları icra edir.",
     "searchWords": "hadisə, siçan, bas, toxun"
   },
   "when-turtle-clicked": {
@@ -28,7 +28,7 @@
     "slots": {
       "turtle": "tısbağa"
     },
-    "help": "Tısbağaya klikləndikdə öz dəstini icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla.",
+    "help": "Tısbağaya klikləndikdə içindəki blokları icra edir. Tısbağanın başla blokunun adını yaz və ya istənilən tısbağa üçün boş saxla.",
     "searchWords": "hadisə, siçan, bas, toxun"
   },
   "when-cursor-over": {
@@ -115,7 +115,7 @@
   },
   "answer": {
     "label": "cavab",
-    "help": "Bu axında soruş blokuna yazılan son cavab: ədəd kimi oxunursa ədəd, yoxsa mətn. Heç bir cavabdan əvvəl 0.",
+    "help": "Bu axında soruş blokuna yazılan son cavab: ədəd kimi oxunursa ədəd, yoxsa mətn. Birinci cavabdan əvvəl 0-dır.",
     "searchWords": "cavabla, giriş, yazılan"
   }
 }

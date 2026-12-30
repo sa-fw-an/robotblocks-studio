@@ -6,7 +6,8 @@
   },
   "temperament": {
     "label": "律制",
-    "help": "點一下打開律制工具。在裡面放一個設定律制積木，就會從它的調音方式開始。"
+    "help": "點一下打開律制工具。在裡面放一個設定律制積木，就會從它的調音方式開始。",
+    "searchWords": "調律, 調音, 平均律"
   },
   "tuning": "律制",
   "base": "基準音高",
@@ -19,6 +20,7 @@
   "ratioOf": "第 {number} 步的比率",
   "centsOf": "第 {number} 步的音分",
   "refused": "這樣放不進去：每一步都必須比前一步高，而且比八度低，律制會在八度重複。",
+  "notARatio": "請輸入一個比例，例如 3/2 或 1.5。",
   "circle": "把律制的每一步放在一個平均分成半音的圓上",
   "playStep": "演奏第 {number} 步",
   "table": {
@@ -54,7 +56,7 @@
     "stackRatio": "在自訂律制裡疊加一個比率",
     "newTemperament": "新增一個律制",
     "renameTemperament": "重新命名一個律制",
-    "applyPreview": "套用先試聽過的修改"
+    "applyPreview": "把修改套用到律制"
   },
   "saveScala": "儲存成 .scl 檔案",
   "equalDivision": "平均分割",
@@ -62,7 +64,7 @@
   "toStep": "到第幾步",
   "divisions": "分成幾份",
   "divide": "分割",
-  "octaveSpace": "八度範圍",
+  "octaveSpace": "八度比例",
   "changeOctave": "修改八度",
   "scalaProblems": {
     "empty": "這個 .scl 檔案是空的：它沒有說明，也沒有音高的數量。",

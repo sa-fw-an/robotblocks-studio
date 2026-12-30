@@ -66,11 +66,11 @@
     "noteValueNotPositive": "La durée d'une note doit être plus grande que 0.",
     "swingTooLong": "La quantité de swing doit être plus petite que la valeur de note qu'elle balance, sinon la deuxième note de chaque paire n'a plus de durée.",
     "notPitch": "'{value}' n'est pas une hauteur. Essaie un nom et une octave, comme sol 4 ou G4.",
-    "notInstrument": "'{value}' n'est pas un instrument.",
-    "noAction": "Il n'y a pas d'action nommée '{name}'.",
+    "notInstrument": "'{value}' n'est pas un instrument. Choisis-en un dans la liste.",
+    "noAction": "Il n'y a pas d'action nommée '{name}'. Vérifie le nom, ou crée un bloc action qui le porte.",
     "needsTwoPitches": "Mets deux hauteurs à l'intérieur, pour mesurer de la première à la seconde.",
     "notTemperament": "'{value}' n'est pas un tempérament que ce bloc peut utiliser. Un tempérament personnalisé a besoin de ratios comme 1/1 9/8 5/4 dans le paramètre du tempérament personnalisé.",
-    "notChoice": "'{value}' ne fait pas partie des choix de ce bloc.",
+    "notChoice": "'{value}' ne fait pas partie des choix de ce bloc. Choisis dans sa liste.",
     "noChord": "Il n'y a pas d'accord appelé '{name}'. Crée-le d'abord avec créer un accord."
   },
   "settings": {
@@ -241,7 +241,7 @@
     "slots": {
       "dots": "points"
     },
-    "help": "Rend les notes qu'il contient moitié plus longues : une 1/4 pointée dure 3/8.",
+    "help": "Rend les notes à l'intérieur plus longues : un point change une 1/4 en 3/8, deux points en 7/16.",
     "searchWords": "pointée, plus long"
   },
   "tie": {
@@ -616,7 +616,7 @@
     "slots": {
       "value": "valeur"
     },
-    "help": "Rassemble les notes à l'intérieur, puis les fait toutes tenir dans cette seule valeur, chacune gardant sa part : trois notes de 1/8 dans une 1/4 font des triolets.",
+    "help": "Fait tenir les blocs note à l'intérieur dans cette seule valeur, chacun gardant sa part : trois notes de 1/8 dans une 1/4 font des triolets, 3 dans le temps de 2. Il entoure des blocs note entiers, jamais à l'intérieur d'un seul.",
     "searchWords": "triolet, trois"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "fois"
     },
-    "help": "Joue chaque note à l'intérieur ce nombre de fois de suite.",
+    "help": "Joue chaque note à l'intérieur ce nombre de fois de suite : avec 2, do sol joue do do sol sol. Un bloc répéter joue do sol do sol.",
     "searchWords": "dupliquer, copier, encore"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "portée"
     },
-    "help": "Montre une portée derrière le dessin, avec sa clé, l'armure de la tonalité actuelle, et le nom et la hauteur de chaque ligne et interligne. Do4 est à y 0, et chaque pas vers le haut vaut 12.5.",
+    "help": "Montre une portée derrière le dessin, avec sa clé, l'armure de la tonalité actuelle, et le nom et la hauteur de chaque ligne et interligne. Do4 est à y 0, et chaque pas vers le haut vaut 12.5. Ce ne sont que les lignes : pour voir tes notes sur une portée, ouvre l'outil Partition en direct.",
     "options": {
       "treble": "clé de sol",
       "grand": "grande portée",
@@ -1144,7 +1144,7 @@
   },
   "volume": {
     "label": "volume principal",
-    "help": "Le volume principal de tous les sons, de 0 à 100, tel que le dernier bloc définir le volume principal l'a laissé."
+    "help": "Le volume principal actuel, de 0 à 100."
   },
   "instrument-volume": {
     "label": "volume de l'instrument",
@@ -1175,7 +1175,7 @@
       "count": "notes",
       "value": "valeur"
     },
-    "help": "Joue ce nombre de notes sur sol 4 dans le temps d'une seule valeur : 3 dans une 1/2 font des triolets.",
+    "help": "Joue ce nombre de notes sur sol 4 dans le temps d'une seule valeur : 3 dans une 1/2 font des triolets. Pour tes propres notes, prends un bloc nolet.",
     "searchWords": "triolet, trois"
   },
   "scalar-delta-pitch": {
@@ -1187,7 +1187,7 @@
     "slots": {
       "interval": "intervalle"
     },
-    "help": "Les demi-tons d'un intervalle nommé, comme 7 pour une quinte juste. Branche-le dans intervalle en demi-tons ou dans transposer.",
+    "help": "Les demi-tons d'un intervalle nommé, comme 7 pour une quinte juste. Branche-le dans intervalle en demi-tons ou dans transposer en demi-tons.",
     "options": {
       "perfect-1": "unisson juste",
       "diminished-2": "seconde diminuée",

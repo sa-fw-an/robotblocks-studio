@@ -66,11 +66,11 @@
     "noteValueNotPositive": "A duração de uma nota precisa ser maior que 0.",
     "swingTooLong": "A quantidade de swing precisa ser menor que o valor da nota que ele balança, senão a segunda nota de cada par fica sem duração.",
     "notPitch": "'{value}' não é uma altura. Tente um nome e uma oitava, como sol 4 ou G4.",
-    "notInstrument": "'{value}' não é um instrumento.",
-    "noAction": "Não existe nenhuma ação chamada '{name}'.",
+    "notInstrument": "'{value}' não é um instrumento. Escolha um da lista.",
+    "noAction": "Não existe nenhuma ação chamada '{name}'. Veja se o nome está certo, ou crie um bloco ação com ele.",
     "needsTwoPitches": "Coloque duas alturas dentro, para medir da primeira até a segunda.",
     "notTemperament": "'{value}' não é um temperamento que este bloco possa usar. Um temperamento personalizado precisa de proporções como 1/1 9/8 5/4 na configuração de temperamento personalizado.",
-    "notChoice": "'{value}' não é uma das opções deste bloco.",
+    "notChoice": "'{value}' não é uma das opções deste bloco. Escolha uma da lista dele.",
     "noChord": "Não há nenhum acorde chamado '{name}'. Crie-o primeiro com definir acorde."
   },
   "settings": {
@@ -241,7 +241,7 @@
     "slots": {
       "dots": "pontos"
     },
-    "help": "Faz as notas de dentro durarem mais metade: uma 1/4 pontuada dura 3/8.",
+    "help": "Faz as notas de dentro durarem mais: um ponto transforma uma 1/4 em 3/8, dois pontos em 7/16.",
     "searchWords": "pontuada, mais longa"
   },
   "tie": {
@@ -616,7 +616,7 @@
     "slots": {
       "value": "valor"
     },
-    "help": "Junta as notas de dentro e encaixa todas neste único valor, cada uma com a sua parte: três notas 1/8 em uma 1/4 formam tercinas.",
+    "help": "Encaixa os blocos nota de dentro neste único valor, cada um com a sua parte: três notas 1/8 em uma 1/4 formam tercinas, 3 no tempo de 2. Ele fica em volta de blocos nota inteiros, nunca dentro de um.",
     "searchWords": "tercina, três"
   },
   "rhythm": {
@@ -646,7 +646,7 @@
     "slots": {
       "times": "vezes"
     },
-    "help": "Toca cada nota de dentro esse número de vezes seguidas.",
+    "help": "Toca cada nota de dentro esse número de vezes seguidas: com 2, do sol toca do do sol sol. Um bloco repetir toca do sol do sol.",
     "searchWords": "repetir, copiar, de novo"
   },
   "note-seconds": {
@@ -849,7 +849,7 @@
     "slots": {
       "staff": "pauta"
     },
-    "help": "Mostra uma pauta musical atrás do desenho, com a clave, a armadura da tonalidade atual e o nome e a altura da nota de cada linha e espaço. C4 fica em y 0, e cada passo acima soma 12.5.",
+    "help": "Mostra uma pauta musical atrás do desenho, com a clave, a armadura da tonalidade atual e o nome e a altura da nota de cada linha e espaço. C4 fica em y 0, e cada passo acima soma 12.5. São só as linhas: para ver as suas notas em uma pauta, abra a ferramenta Partitura ao vivo.",
     "options": {
       "treble": "clave de sol",
       "grand": "pauta dupla",
@@ -1144,7 +1144,7 @@
   },
   "volume": {
     "label": "volume mestre",
-    "help": "O volume mestre de todos os sons, de 0 a 100, do jeito que o último bloco definir volume mestre deixou."
+    "help": "O volume mestre agora, de 0 a 100."
   },
   "instrument-volume": {
     "label": "volume do instrumento",
@@ -1175,7 +1175,7 @@
       "count": "notas",
       "value": "valor"
     },
-    "help": "Toca esse número de notas em sol 4 no tempo de um valor: 3 em uma 1/2 formam tercinas.",
+    "help": "Toca esse número de notas em sol 4 no tempo de um valor: 3 em uma 1/2 formam tercinas. Para usar as suas próprias notas, pegue um bloco quiáltera.",
     "searchWords": "tercina, três"
   },
   "scalar-delta-pitch": {
@@ -1187,7 +1187,7 @@
     "slots": {
       "interval": "intervalo"
     },
-    "help": "Os semitons de um intervalo com nome, como 7 para uma quinta justa. Encaixe em intervalo em semitons ou em transpor.",
+    "help": "Os semitons de um intervalo com nome, como 7 para uma quinta justa. Encaixe em intervalo em semitons ou em transpor semitons.",
     "options": {
       "perfect-1": "1ª justa",
       "diminished-2": "2ª diminuta",

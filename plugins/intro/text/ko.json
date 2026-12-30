@@ -6,13 +6,13 @@
     "first": "RobotBlocks",
     "second": "Studio"
   },
-  "tagline": "맞추고. 재생하고. 만들어요.",
+  "tagline": "블록으로 음악과 그림을 만들어요",
   "captions": {
     "quiet": "옛날에 세상은 조용했어요.",
     "firstBlock": "그때 누군가 첫 번째 블록을 맞췄어요.",
     "townWakes": "블록마다 소리가 났고, 마을이 깨어났어요.",
     "turtleDraws": "거북이가 깨어나 그림을 그리기 시작했어요.",
-    "yourTurn": "이제 네 차례예요."
+    "yourTurn": "이제 직접 해 볼 차례예요."
   },
   "blocks": {
     "start": "시작",

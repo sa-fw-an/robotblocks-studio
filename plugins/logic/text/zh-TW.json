@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "「{name}」不能當變數名稱。請換一個。",
-    "noVariable": "沒有叫做「{name}」的變數。",
+    "noVariable": "沒有叫做「{name}」的變數。先設定它，或檢查一下名稱。",
     "variableNotNumber": "變數「{name}」裡要放數字，才能改變它。",
-    "noAction": "沒有叫做「{name}」的動作。",
-    "twoActions": "有兩個動作都叫做「{name}」。",
-    "noReturnValue": "動作「{name}」沒有給回一個值。",
+    "noAction": "沒有叫做「{name}」的動作。檢查一下名稱，或做一個叫這個名稱的「動作」積木。",
+    "twoActions": "有兩個動作都叫做「{name}」。請幫其中一個改名。",
+    "noReturnValue": "動作「{name}」沒有給回一個值。請在裡面加一個「返回」積木。",
     "notInAction": "這只能在動作裡面使用。",
     "notInSwitch": "這只能在「選擇」裡面使用。",
-    "noInput": "這個動作沒有拿到第 {number} 個輸入。",
+    "noInput": "這個動作沒有拿到第 {number} 個輸入。請在執行它的「執行」或「計算」積木裡加上。",
     "divideByZero": "不能除以零。",
-    "noAnswer": "這個沒有答案。",
+    "noAnswer": "這個沒有答案，或是答案太大，無法顯示。試試別的數字。",
     "negativeSquareRoot": "不能求 {value} 的平方根，因為它小於零。",
     "notFromMinusOneToOne": "這裡需要 −1 到 1 之間的數字，但它是 {value}。",
     "emptyRange": "「從最小」和「從最大」必須是不同的數字。",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "文字"
     },
-    "help": "文字本身。",
+    "help": "可以接到其他積木裡的文字，像是「印出」。",
     "searchWords": "文本, 字串, 字母, 單字"
   },
   "wait": {

@@ -61,7 +61,7 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Bu adlı kaplumbağanın başlangıç bloğunu başlatır.",
+    "help": "Bu adlı kaplumbağanın başlangıç bloğunu, bittikten sonra yeniden çalıştırır. İlk seferinde bütün başlangıç bloklarını Çal başlatır.",
     "searchWords": "çalıştır, başla, git"
   },
   "stop-thread": {

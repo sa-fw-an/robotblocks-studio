@@ -20,7 +20,7 @@
   },
   "when-clicked": {
     "label": "sahneye tıklanınca",
-    "help": "Program çalışırken sahneye her tıklandığında kümesini çalıştırır.",
+    "help": "Program çalışırken sahneye her tıklandığında içindeki blokları çalıştırır.",
     "searchWords": "olay, fare, bas, dokun"
   },
   "when-turtle-clicked": {
@@ -28,7 +28,7 @@
     "slots": {
       "turtle": "kaplumbağa"
     },
-    "help": "Bir kaplumbağaya tıklandığında kümesini çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak.",
+    "help": "Bir kaplumbağaya tıklandığında içindeki blokları çalıştırır. Kaplumbağanın başlangıç bloğunun adını yaz ya da herhangi bir kaplumbağa için boş bırak.",
     "searchWords": "olay, fare, bas, dokun"
   },
   "when-cursor-over": {

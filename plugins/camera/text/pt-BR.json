@@ -1,17 +1,20 @@
 {
   "title": "Câmera",
   "description": "Blocos que tiram fotos com a câmera para mostrar no palco. O vídeo fica neste aparelho.",
+  "privacy": "O app pede a câmera só quando você aperta Executar em um projeto que a usa, ou quando a liga em uma ferramenta. O que ela vê fica neste aparelho: não é enviado para lugar nenhum nem guardado no seu projeto.",
   "refused": "A câmera está desligada, então as fotos da câmera ficam vazias. Permita a câmera no navegador para usá-las.",
   "palettes": {
     "camera": "Câmera"
   },
   "camera": {
     "label": "câmera",
-    "help": "Uma foto do que a câmera vê agora, para os blocos mostrar e avatar. O navegador pede a câmera uma vez quando você aperta Executar."
+    "help": "Uma foto do que a câmera vê agora, para os blocos mostrar e avatar. O navegador pede a câmera uma vez quando você aperta Executar.",
+    "searchWords": "foto, imagem, webcam"
   },
   "video": {
     "label": "vídeo",
-    "help": "Uma foto nova da câmera cada vez que roda. Mostre dentro de um laço para sempre para ver vídeo em movimento."
+    "help": "Uma foto nova da câmera cada vez que roda. Mostre dentro de um laço para sempre para ver vídeo em movimento.",
+    "searchWords": "filme, reproduzir, clipe"
   },
   "stop-camera": {
     "label": "parar câmera",

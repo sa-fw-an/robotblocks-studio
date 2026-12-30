@@ -65,6 +65,6 @@
       "pitch": "səsin yüksəkliyi",
       "octave": "oktava"
     },
-    "help": "Bu səs yüksəkliyində yazılmış səs faylını musiqi aləti kimi çalır. Onu musiqi alətini təyin et blokuna qoş."
+    "help": "Bu səs yüksəkliyində yazılmış səs faylından düzəldilən musiqi aləti. Onu musiqi alətini təyin et blokuna qoş."
   }
 }

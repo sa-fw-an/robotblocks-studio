@@ -10,7 +10,7 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Tembr alətini açmaq üçün kliklə. İçindəki bloklar musiqi alətini təyin et bloku üçün bu adda musiqi aləti yaradır.",
+    "help": "İçindəki bloklar musiqi alətini təyin et blokunun çalması üçün sənin öz musiqi alətini yaradır: adı My Bell olan alət orada timbre.my-bell olur. Tembr alətini açmaq üçün kliklə.",
     "searchWords": "səs, sintezator, musiqi aləti, effekt"
   },
   "oscillator": {
@@ -19,7 +19,7 @@
       "type": "növ",
       "partials": "harmonik tərkib hissələri"
     },
-    "help": "Tembr blokunun içində: musiqi aləti bu dalğadan və onun ilk harmonik tərkib hissələrindən ibarət sadə sintezatordur.",
+    "help": "Tembr blokunun içində: musiqi aləti bu dalğalı sadə sintezatordur. Harmonik tərkib hissələri onun neçə harmonikinin səsləndiyini bildirir; 0 bütün dalğanı çalır.",
     "options": {
       "sine": "sinus",
       "square": "kvadrat",
@@ -69,7 +69,7 @@
       "rolloff": "zəifləmə sürəti",
       "frequency": "tezlik"
     },
-    "help": "Tembr blokunun içində: hər nota səsinin bir hissəsini götürən bu filtrdən keçərək çalınır.",
+    "help": "Tembr blokunun içində: hər nota səsinin bir hissəsini azaldan və ya gücləndirən bu filtrdən keçərək çalınır.",
     "options": {
       "highpass": "yüksək tezlik filtri",
       "lowpass": "alçaq tezlik filtri",

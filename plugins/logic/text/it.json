@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' non si può usare come nome di variabile. Scegline un altro.",
-    "noVariable": "Non c'è nessuna variabile chiamata '{name}'.",
+    "noVariable": "Non c'è nessuna variabile chiamata '{name}'. Prima impostala, o controlla il nome.",
     "variableNotNumber": "La variabile '{name}' deve contenere un numero per poterla cambiare.",
-    "noAction": "Non c'è nessuna azione chiamata '{name}'.",
-    "twoActions": "Ci sono due azioni chiamate '{name}'.",
-    "noReturnValue": "L'azione '{name}' non ha restituito un valore.",
+    "noAction": "Non c'è nessuna azione chiamata '{name}'. Controlla il nome, o crea un blocco azione con quel nome.",
+    "twoActions": "Ci sono due azioni chiamate '{name}'. Rinominane una.",
+    "noReturnValue": "L'azione '{name}' non ha restituito un valore. Aggiungile un blocco restituisci.",
     "notInAction": "Questo funziona solo dentro un'azione.",
     "notInSwitch": "Questo funziona solo dentro un interruttore.",
-    "noInput": "A questa azione non è stato dato un ingresso numero {number}.",
+    "noInput": "A questa azione non è stato dato l'ingresso {number}. Aggiungilo al blocco fai o calcola che esegue l'azione.",
     "divideByZero": "Non puoi dividere per zero.",
-    "noAnswer": "Non c'è una risposta per questo.",
+    "noAnswer": "Non c'è una risposta per questo, o è troppo grande da mostrare. Prova altri numeri.",
     "negativeSquareRoot": "Non puoi fare la radice quadrata di {value}, perché è minore di zero.",
     "notFromMinusOneToOne": "Serve un numero da −1 a 1, ma è {value}.",
     "emptyRange": "Da minimo e da massimo devono essere numeri diversi.",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "testo"
     },
-    "help": "Le parole stesse.",
+    "help": "Parole da collegare a un altro blocco, come stampa.",
     "searchWords": "parola, stringa, lettere"
   },
   "wait": {

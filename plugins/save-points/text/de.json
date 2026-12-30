@@ -24,7 +24,7 @@
   "made": "Speicherpunkt gemacht.",
   "renamed": "Speicherpunkt umbenannt.",
   "deleted": "Speicherpunkt gelöscht.",
-  "restored": "Speicherpunkt wiederhergestellt. Rückgängig holt zurück, was du vorher hattest.",
+  "restored": "Speicherpunkt wiederhergestellt. Was du vorher hattest, ist auch als Speicherpunkt aufbewahrt.",
   "restoreStep": "Speicherpunkt wiederherstellen",
   "restoreFailed": "Dieser Speicherpunkt kann nicht wiederhergestellt werden. Dein Projekt ist, wie es war.",
   "storageFailed": "Die Speicherpunkte konnten in diesem Browser nicht geschrieben werden. Sein Speicher ist vielleicht voll.",

@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' değişken adı olarak kullanılamaz. Lütfen başka bir tane seç.",
-    "noVariable": "'{name}' adında bir değişken yok.",
+    "noVariable": "'{name}' adında bir değişken yok. Önce onu ayarla ya da adı kontrol et.",
     "variableNotNumber": "'{name}' değişkenini değiştirmek için içinde bir sayı olmalı.",
-    "noAction": "'{name}' adında bir eylem yok.",
-    "twoActions": "'{name}' adında iki eylem var.",
-    "noReturnValue": "'{name}' eylemi bir değer geri vermedi.",
+    "noAction": "'{name}' adında bir eylem yok. Adı kontrol et ya da bu adla bir eylem bloğu yap.",
+    "twoActions": "'{name}' adında iki eylem var. Birinin adını değiştir.",
+    "noReturnValue": "'{name}' eylemi bir değer geri vermedi. Ona bir döndür bloğu ekle.",
     "notInAction": "Bu sadece bir eylemin içinde çalışır.",
     "notInSwitch": "Bu sadece bir anahtar bloğunun içinde çalışır.",
-    "noInput": "Bu eyleme {number} numaralı girdi verilmedi.",
+    "noInput": "Bu eyleme {number} numaralı girdi verilmedi. Onu, eylemi çalıştıran yap ya da hesapla bloğuna ekle.",
     "divideByZero": "Sıfıra bölemezsin.",
-    "noAnswer": "Bunun bir cevabı yok.",
+    "noAnswer": "Bunun bir cevabı yok ya da gösterilemeyecek kadar büyük. Başka sayılar dene.",
     "negativeSquareRoot": "{value} sayısının karekökünü alamazsın, çünkü sıfırdan küçük.",
     "notFromMinusOneToOne": "Bunun için −1 ile 1 arasında bir sayı gerekir, ama sayı {value}.",
     "emptyRange": "En küçük ve en büyük farklı sayılar olmalı.",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "metin"
     },
-    "help": "Kelimelerin kendisi.",
+    "help": "Yazdır gibi başka bir bloğa takılacak kelimeler.",
     "searchWords": "kelime, dize, harfler"
   },
   "wait": {

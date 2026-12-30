@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "'{name}' dəyişən adı kimi istifadə edilə bilməz. Başqasını seç.",
-    "noVariable": "'{name}' adlı dəyişən yoxdur.",
+    "noVariable": "'{name}' adlı dəyişən yoxdur. Əvvəlcə onu təyin et və ya adı yoxla.",
     "variableNotNumber": "'{name}' dəyişənini dəyişmək üçün onda ədəd olmalıdır.",
-    "noAction": "'{name}' adlı əməliyyat yoxdur.",
-    "twoActions": "'{name}' adlı iki əməliyyat var.",
-    "noReturnValue": "'{name}' əməliyyatı dəyər qaytarmadı.",
+    "noAction": "'{name}' adlı əməliyyat yoxdur. Adı yoxla və ya bu adla əməliyyat bloku yarat.",
+    "twoActions": "'{name}' adlı iki əməliyyat var. Birinin adını dəyiş.",
+    "noReturnValue": "'{name}' əməliyyatı dəyər qaytarmadı. Ona qaytar bloku əlavə et.",
     "notInAction": "Bu yalnız əməliyyatın içində işləyir.",
     "notInSwitch": "Bu yalnız seçimin içində işləyir.",
-    "noInput": "Bu əməliyyata {number} nömrəli giriş verilməyib.",
+    "noInput": "Bu əməliyyata {number} nömrəli giriş verilməyib. Onu əməliyyatı işə salan icra et və ya hesabla blokuna əlavə et.",
     "divideByZero": "Sıfıra bölmək olmaz.",
-    "noAnswer": "Bunun cavabı yoxdur.",
+    "noAnswer": "Bunun cavabı yoxdur və ya cavab göstərmək üçün çox böyükdür. Başqa ədədlər yoxla.",
     "negativeSquareRoot": "{value} ədədinin kvadrat kökünü almaq olmaz, çünki o, sıfırdan kiçikdir.",
     "notFromMinusOneToOne": "Bunun üçün −1-dən 1-ə qədər ədəd lazımdır, amma bu {value}-dur.",
     "emptyRange": "Köhnə aşağı hədd və köhnə yuxarı hədd fərqli ədədlər olmalıdır.",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "mətn"
     },
-    "help": "Sözlərin özü.",
+    "help": "Çap et kimi başqa bloka qoşmaq üçün sözlər.",
     "searchWords": "söz, sətir, hərflər"
   },
   "wait": {

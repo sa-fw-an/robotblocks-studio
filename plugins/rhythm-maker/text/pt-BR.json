@@ -6,7 +6,8 @@
   },
   "rhythm-maker": {
     "label": "criador de ritmo",
-    "help": "Clique para abrir o Criador de ritmo. Cada bloco definir bateria ou definir instrumento de dentro cria uma régua, do tamanho dos blocos de ritmo dentro dele."
+    "help": "Clique para abrir o Criador de ritmo. Cada bloco definir bateria ou definir instrumento de dentro cria uma régua, do tamanho dos blocos de ritmo dentro dele.",
+    "searchWords": "batida, bateria eletrônica, padrão"
   },
   "tool": {
     "rulers": "Réguas",

@@ -15,16 +15,16 @@
   },
   "errors": {
     "reservedName": "“{name}”不能用作变量名。请换一个。",
-    "noVariable": "没有叫“{name}”的变量。",
+    "noVariable": "没有叫“{name}”的变量。先设置它，或者检查一下名称。",
     "variableNotNumber": "变量“{name}”里要放数字才能改变它。",
-    "noAction": "没有叫“{name}”的动作。",
-    "twoActions": "有两个都叫“{name}”的动作。",
-    "noReturnValue": "动作“{name}”没有给出值。",
+    "noAction": "没有叫“{name}”的动作。检查一下名称，或者做一个叫这个名称的“动作”积木。",
+    "twoActions": "有两个都叫“{name}”的动作。请给其中一个改名。",
+    "noReturnValue": "动作“{name}”没有给出值。请在里面加一个“返回”积木。",
     "notInAction": "这只能在动作里面用。",
     "notInSwitch": "这只能在“切换”里面用。",
-    "noInput": "这个动作没有收到第 {number} 个输入。",
+    "noInput": "这个动作没有收到第 {number} 个输入。请在运行它的“执行”或“计算”积木里加上。",
     "divideByZero": "不能除以零。",
-    "noAnswer": "这个没有答案。",
+    "noAnswer": "这个没有答案，或者答案太大，显示不了。试试别的数字。",
     "negativeSquareRoot": "不能求 {value} 的平方根，因为它小于零。",
     "notFromMinusOneToOne": "这里需要 −1 到 1 之间的数，但它是 {value}。",
     "emptyRange": "“从低”和“从高”需要是不同的数字。",
@@ -563,7 +563,7 @@
     "slots": {
       "value": "文本"
     },
-    "help": "文字本身。",
+    "help": "可以接到其他积木里的文字，比如“打印”。",
     "searchWords": "文字, 单词, 字符串, 字母"
   },
   "wait": {

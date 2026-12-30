@@ -10,7 +10,7 @@
     "slots": {
       "name": "ad"
     },
-    "help": "Tını aracını açmak için tıkla. İçindeki bloklar, enstrümanı ayarla için bu adla bir enstrüman yapar.",
+    "help": "İçindeki bloklar, enstrümanı ayarla bloğunun çalabileceği kendi enstrümanını yapar: My Bell adlı bir enstrüman orada timbre.my-bell olur. Tını aracını açmak için tıkla.",
     "searchWords": "ses, synth, enstrüman, efekt"
   },
   "oscillator": {
@@ -19,7 +19,7 @@
       "type": "tür",
       "partials": "kısmi sesler"
     },
-    "help": "Bir tını bloğunun içinde: enstrüman, bu dalganın ve ilk partiallerinin basit bir synth'idir.",
+    "help": "Bir tını bloğunun içinde: enstrüman, bu dalgayı kullanan basit bir synth'tir. Kısmi sesler, dalganın kaç harmoniğinin duyulacağını söyler; 0 bütün dalgayı çalar.",
     "options": {
       "sine": "sinüs",
       "square": "kare",
@@ -69,7 +69,7 @@
       "rolloff": "rolloff",
       "frequency": "frekans"
     },
-    "help": "Bir tını bloğunun içinde: her nota, sesinin bir kısmını alan bu filtreden geçerek çalar.",
+    "help": "Bir tını bloğunun içinde: her nota, sesinin bir kısmını azaltan ya da güçlendiren bu filtreden geçerek çalar.",
     "options": {
       "highpass": "yüksek geçiren",
       "lowpass": "alçak geçiren",

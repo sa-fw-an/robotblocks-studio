@@ -10,7 +10,7 @@
     "slots": {
       "name": "nome"
     },
-    "help": "Clicca per aprire lo strumento Timbro. I blocchi che ha dentro creano uno strumento con questo nome, per imposta strumento.",
+    "help": "I blocchi che ha dentro creano uno strumento tutto tuo, che imposta strumento può suonare: uno chiamato My Bell lì è timbre.my-bell. Clicca per aprire lo strumento Timbro.",
     "searchWords": "suono, sintetizzatore, strumento, effetto"
   },
   "oscillator": {
@@ -19,7 +19,7 @@
       "type": "tipo",
       "partials": "parziali"
     },
-    "help": "Dentro un blocco timbro: lo strumento è un sintetizzatore semplice con questa onda e le sue prime parziali.",
+    "help": "Dentro un blocco timbro: lo strumento è un sintetizzatore semplice con questa onda. Parziali dice quanti dei suoi armonici suonano; 0 suona l'onda intera.",
     "options": {
       "sine": "sinusoide",
       "square": "quadra",

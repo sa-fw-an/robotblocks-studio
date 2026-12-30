@@ -1,9 +1,9 @@
 {
   "title": "Ossilloqraf",
-  "description": "Hər tısbağanın indiki səsinin formasını hərəkət edən dalğalar kimi gör.",
+  "description": "Hər tısbağanın səsini hərəkət edən dalğa kimi gör.",
   "oscilloscope": {
     "label": "ossilloqraf",
-    "help": "Ossilloqrafı açmaq üçün kliklə: hər tısbağanın indiki səsinin forması.",
+    "help": "Hər tısbağanın səsini hərəkət edən dalğa kimi göstərən Ossilloqrafı açmaq üçün kliklə.",
     "searchWords": "dalğa, səsi gör, osiloskop"
   },
   "zoomIn": "Yaxınlaşdır",

@@ -1,6 +1,7 @@
 {
   "title": "Medya",
   "description": "Resimler, metinler ve sesler: onları sahnede göster, bir kaplumbağaya resim giydir ve kelimeleri sesli söyle.",
+  "privacy": "Konuş bloğu sözlerini tarayıcının kendi sesine verir. Sesin bu cihazda mı yoksa internette mi oluşturulacağına tarayıcı karar verir.",
   "palettes": {
     "media": "Medya"
   },
@@ -19,7 +20,8 @@
     "slots": {
       "file": "dosya"
     },
-    "help": "Projeye eklenmiş bir resim, göster ve avatar blokları için. Dosya seçilmezse resim olmaz."
+    "help": "Projeye eklenmiş bir resim, göster ve avatar blokları için. Dosya seçilmezse resim olmaz.",
+    "searchWords": "fotoğraf, görsel, kamera"
   },
   "show": {
     "label": "göster",
@@ -27,7 +29,8 @@
       "size": "boyut",
       "what": "ne"
     },
-    "help": "Kaplumbağanın olduğu yerde bir resim ya da metin gösterir. Resim boyut kadar adım geniş, metin boyut kadar adım yüksek olur."
+    "help": "Kaplumbağanın olduğu yerde bir resim ya da metin gösterir. Resim boyut kadar adım geniş, metin boyut kadar adım yüksek olur.",
+    "searchWords": "resim, metin, fotoğraf, görüntüle"
   },
   "costume": {
     "label": "avatar",
@@ -35,28 +38,33 @@
       "size": "boyut",
       "picture": "resim"
     },
-    "help": "Kaplumbağaya boyut kadar adım genişliğinde bir resim giydirir. Resim yoksa kaplumbağa kendi görünüşünü korur."
+    "help": "Kaplumbağaya boyut kadar adım genişliğinde bir resim giydirir. Resim yoksa kaplumbağa kendi görünüşünü korur.",
+    "searchWords": "kostüm, resim, kukla, kaplumbağa"
   },
   "clear-media": {
     "label": "medyayı sil",
-    "help": "Bu kaplumbağanın gösterdiği resimleri kaldırır. Gösterilen metin temizle'ye kadar kalır."
+    "help": "Bu kaplumbağanın gösterdiği resimleri kaldırır. Gösterilen metin temizle'ye kadar kalır.",
+    "searchWords": "temizle, kaldır, gizle"
   },
   "speak": {
     "label": "konuş",
     "slots": {
       "text": "metin"
     },
-    "help": "Metni tarayıcının kendi sesiyle sesli okur."
+    "help": "Metni tarayıcının kendi sesiyle sesli okur.",
+    "searchWords": "söyle, ses, sesli oku"
   },
   "play-sound-file": {
     "label": "ses dosyası çal",
     "slots": {
       "file": "dosya"
     },
-    "help": "Projeye eklenmiş bir sesi müzikle aynı zamanda çalar."
+    "help": "Projeye eklenmiş bir sesi müzikle aynı zamanda çalar.",
+    "searchWords": "ses, şarkı, mp3, kayıt"
   },
   "stop-sound-file": {
     "label": "ses dosyalarını durdur",
-    "help": "Şu an çalan bütün ses dosyalarını, hangi kaplumbağa başlatmış olursa olsun, durdurur."
+    "help": "Şu an çalan bütün ses dosyalarını, hangi kaplumbağa başlatmış olursa olsun, durdurur.",
+    "searchWords": "ses, sessizlik, sustur"
   }
 }
