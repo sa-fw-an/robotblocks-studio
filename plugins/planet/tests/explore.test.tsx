@@ -292,6 +292,22 @@ test('a Remix that was not opened says the copy is in My projects', async () => 
   expect(words.length).toBeGreaterThan(0);
 });
 
+test("the browser's Back closes a project up close, and leaves the list open", async () => {
+  fakeServer(LIST);
+  const { planet } = await showPlanet();
+  const list: unknown = history.state;
+  await openViewer();
+  expect(history.state).not.toEqual(list);
+
+  act(() => {
+    history.replaceState(list, '');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+
+  expect(screen.queryByRole('dialog', { name: 'Rain song' })).toBeNull();
+  expect(planet.readShown()).toBe('explore');
+});
+
 test('signed out, a project hidden meanwhile says so, and does not ask to sign in', async () => {
   fakeServer({ ...LIST, '/getProjectData': { status: 404, json: { error: 'not-shared' } } });
   await showPlanet();
