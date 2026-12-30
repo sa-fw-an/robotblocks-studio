@@ -27,6 +27,39 @@ test('a set-meter block inside the tool block gives the meter the tool starts wi
   expect(strongBeats()).toEqual(['1']);
 });
 
+const SIX_EIGHT = { beatsPerBar: 6, beatValue: { top: 1, bottom: 8 } };
+
+test("with no set-meter, the tool starts from the project's Meter setting", async () => {
+  const record = await showMeterIn({ meter: SIX_EIGHT });
+
+  expect(strongBeats()).toEqual(['1', '4']);
+  fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
+  expect(record.written[0]?.[0]?.slots).toEqual({ beats: 6, value: '1/8' });
+});
+
+test('a meter kept in the project stays when the Meter setting changes', async () => {
+  const record = await showMeterIn({});
+  fireEvent.click(screen.getByRole('button', { name: 'Beat 2' }));
+  cleanup();
+
+  await showMeterIn({ meter: SIX_EIGHT, saved: record.kept.at(-1) });
+
+  expect(strongBeats()).toEqual(['1', '2', '3']);
+});
+
+test('a 6/4 kept while its blocks began strong only on beat 1 stays as it was', async () => {
+  const sixFour = { beats: 6, beatValue: { top: 1, bottom: 4 } };
+  const saved = {
+    meter: { ...sixFour, strongBeats: [1, 3, 5] },
+    setup: { ...sixFour, strongBeats: [1] },
+    made: [],
+  };
+
+  await showMeterIn({ setup: setMeter(6, '1/4'), saved });
+
+  expect(strongBeats()).toEqual(['1', '3', '5']);
+});
+
 test('pressing a beat makes it strong and keeps it in the project', async () => {
   const record = await showMeter(THREE_FOUR);
 

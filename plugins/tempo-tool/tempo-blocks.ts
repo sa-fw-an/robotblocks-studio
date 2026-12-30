@@ -33,17 +33,18 @@ export function findTempoBlocks(api: PluginApi, madeIds: PlainValue | undefined)
   });
 }
 
-/** The metronomes the tool starts with: one for each tempo block inside the tool block, else for the program's own, else one at 90. */
+/** The metronomes the tool starts with: one for each tempo block inside the tool block, else for the program's own, else one at `bpm`. */
 export function readSetupMetronomes(
   api: PluginApi,
   toolBlock: BlockId | undefined,
   programBlocks: readonly FoundBlock[],
+  bpm: number,
 ): Metronome[] {
   const tools = api.services.get<ToolsService>('tools');
   const inToolBlock = readMetronomes(tools.listSetup(api.program.read(), toolBlock));
   if (inToolBlock.length > 0) return inToolBlock;
   const inProgram = readMetronomes(programBlocks);
-  return inProgram.length > 0 ? inProgram : [{ bpm: DEFAULT_TEMPO, beatValue: DEFAULT_BEAT_VALUE }];
+  return inProgram.length > 0 ? inProgram : [{ bpm, beatValue: DEFAULT_BEAT_VALUE }];
 }
 
 /** Whether each metronome has its own tempo block, with a typed tempo, to change in place. */
