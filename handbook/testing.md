@@ -156,6 +156,10 @@ Use the helpers in `apps/studio/e2e/app-page.ts` (`openApp`, `pickPreset`) and `
 await page.getByRole('button', { name: 'Play' }).click();
 ```
 
+## Measure the AI
+
+An AI answers differently each time, so no unit test can say whether a prompt got better. `pnpm --filter @rbs/studio ask-check` asks it 100 real things and scores what happened to the project. It needs a key and the internet, so you run it by hand, before and after a change to the prompts or the model: see [its README](../apps/studio/ask-check/README.md).
+
 ## Don't
 
 - **Don't** weaken or delete a test to make it pass.
