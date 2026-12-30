@@ -38,7 +38,7 @@ export type FilesApi = {
   /** Adds a keeper that runs before Replace overwrites the open project. Gives back a function that removes it;
       it is removed anyway when the plugin stops. */
   beforeReplace(keep: ReplaceKeeper): () => void;
-  /** The open project's save file, with its added files: the same bytes Save writes. */
+  /** The open project's save file, with its added files: the same bytes Download a file writes. */
   saveFile(): Promise<Uint8Array>;
   /** Reads save file bytes through the same upgrades and repairs as opening, without opening them. Their added files are kept in this browser, so the project's `assets` can go in with `addAsset` changes. */
   readFile(bytes: Uint8Array): Promise<ReadFileResult>;
