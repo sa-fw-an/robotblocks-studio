@@ -228,6 +228,9 @@ export type MusicThreadMemory = {
   // Notes inside a `tie` wait here, so pitches the notes share can be held before they are booked.
   tied: PlannedNote[] | null;
   beatHooks: BeatHook[];
+  // While a beat hook's action runs in this thread: how far the thread's place is past the start of the note it runs on.
+  // The action's own notes start no hook.
+  pastHookedNote: Fraction | null;
   // From the rhythm, ornament and tone Holders. Each is only for the blocks inside its Holder.
   swing: Swing | null;
   // Of every `factor` notes inside `skip-notes`, only the first sounds; `count` counts the notes.
@@ -331,6 +334,7 @@ const memory: PluginMemory<MusicThreadMemory, MusicSharedMemory> = {
     measuredPitches: null,
     tied: null,
     beatHooks: [],
+    pastHookedNote: null,
     swing: null,
     skip: null,
     neighbour: null,
