@@ -128,6 +128,9 @@
   letter-spacing: -0.01em;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* Chrome and Safari know only the first name. */
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
 }
 
 /* It looks like the main button, though the whole card is the one button. */

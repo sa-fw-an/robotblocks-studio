@@ -50,7 +50,9 @@ function TitleButton({ menu, shownTitle, findText }: TitleButtonProps): ReactNod
         menu.setIsOpen(!menu.isOpen);
       }}
     >
-      <span className="rbs-title-words">{shownTitle}</span>
+      <span className="rbs-title-words" dir="auto">
+        {shownTitle}
+      </span>
       <Icon name="rollDown" />
     </button>
   );

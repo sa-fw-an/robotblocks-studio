@@ -95,6 +95,8 @@
   border-radius: var(--rbs-radius-control);
   overflow: hidden;
   text-overflow: ellipsis;
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
   white-space: nowrap;
 }
 

@@ -55,6 +55,9 @@
   font-weight: var(--rbs-weight-strong);
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* Chrome and Safari know only the first name. */
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
 }
 
 /* The mark of the open project, then when a project last changed. */

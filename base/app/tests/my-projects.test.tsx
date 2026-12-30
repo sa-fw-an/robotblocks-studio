@@ -58,6 +58,12 @@ test('My Projects lists the stored projects, with Untitled project for an empty 
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
 });
 
+test("a long title is cut at its own language's end, whatever the page's language", async () => {
+  await showMyProjects();
+
+  expect(screen.getByText('Untitled project').dir).toBe('auto');
+});
+
 test('each action button is named with the project it acts on', async () => {
   await showMyProjects();
 

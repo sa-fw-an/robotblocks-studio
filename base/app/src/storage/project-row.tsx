@@ -240,7 +240,7 @@ export function ProjectRow(props: ProjectRowProps) {
   return (
     <li className="rbs-project-row" aria-current={props.openWords !== undefined || undefined}>
       <span className="rbs-project-words">
-        <span id={titleId} className="rbs-project-title">
+        <span id={titleId} className="rbs-project-title" dir="auto">
           {title}
         </span>{' '}
         <RowDetails modified={project.modified} openWords={props.openWords} />
