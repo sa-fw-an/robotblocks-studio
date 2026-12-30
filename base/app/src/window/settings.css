@@ -47,6 +47,7 @@
 }
 
 .rbs-settings-page-header {
+  flex-wrap: wrap;
   padding-inline: 0;
   padding-block: 1.25rem 0.5rem;
 }

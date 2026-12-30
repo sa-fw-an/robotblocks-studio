@@ -110,6 +110,17 @@ test('the marks are placed again when only the workspace changes size, as when t
   expect(mark('start').dataset.side).toBe('end');
 });
 
+test('a mark along the bottom clears the workspace buttons, even with little room beside them', async () => {
+  const mounted = await mountEditor(project);
+  const buttons = document.querySelector<HTMLElement>('.rbs-workspace-buttons');
+  if (buttons === null) throw new Error('The workspace has no buttons');
+  buttons.getBoundingClientRect = () => new DOMRect(70, 550, 300, 44);
+
+  panALittle(mounted);
+
+  expect(Number.parseFloat(mark('say hi').style.insetInlineStart) + 44).toBeLessThanOrEqual(70);
+});
+
 test('a stack wholly behind the stage gets a mark too', async () => {
   addStageWindow({ x: 60, y: 60, width: 500, height: 400 });
 

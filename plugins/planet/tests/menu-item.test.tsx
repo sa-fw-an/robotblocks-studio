@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, render } from '@testing-library/react';
+import { act, cleanup, render } from '@testing-library/react';
 import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { FeatureCheck } from '../../server-check/services';
 import type { PieceButtonState, ServerConnection } from '@rbs/plugin-api';
@@ -8,7 +8,7 @@ import { findPlanet } from '../planet-state';
 import contents from '../main';
 import { PlanetTool } from '../tools/planet-tool';
 import { watchPlanet } from '../watch-planet';
-import { ADDRESS } from './show-planet';
+import { ADDRESS, LIST, fakeServer, showPlanet } from './show-planet';
 import { startPlanet } from './start-planet';
 
 afterEach(() => {
@@ -83,4 +83,18 @@ test('a Home tile opens Planet at Explore', async () => {
 
   expect(tile?.label).toBe('planet.home.title');
   expect(findPlanet(api).readShown()).toBe('explore');
+});
+
+test('moving the focus out of the Planet menu closes it', async () => {
+  fakeServer(LIST);
+  const { planet } = await showPlanet({ shown: 'menu' });
+  const outside = document.createElement('button');
+  document.body.append(outside);
+
+  act(() => {
+    outside.focus();
+  });
+
+  expect(planet.readShown()).toBe('nothing');
+  outside.remove();
 });

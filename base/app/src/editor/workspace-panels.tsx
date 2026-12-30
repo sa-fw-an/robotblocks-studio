@@ -83,6 +83,8 @@ function SelectButton(props: { editor: BlockEditor }) {
       aria-pressed={isSelecting}
       onClick={() => {
         editor.workspace.setState({ isSelecting: !isSelecting });
+        // The keys that select, like Ctrl or Cmd A, work while the focus is in the workspace.
+        if (!isSelecting) editor.elements.workspace?.focus();
       }}
     >
       <Icon name="select" />

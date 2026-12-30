@@ -6,11 +6,6 @@ import type { ToolbarPieceRoom, ToolbarRoom } from './toolbar-fit';
 /** The `data-rbs-target` of the More button, which the measuring leaves out: the fitting adds it. */
 const MORE_TARGET = 'base.more';
 
-// Both in rem, because Text size makes every button bigger. More is an icon button, and every icon button is
-// the touch size (--rbs-touch in look.css).
-const MORE_BUTTON_REM = 2.75;
-// Pause and the gap before it, which join the run buttons during a run.
-const PAUSE_REM = 3;
 // The toolbar CSS's own sizes: the run controls sit in the middle on a wide window and get their own row on an upright phone.
 const CENTERED_RUN_QUERY = '(min-width: 1024px)';
 const OWN_ROW_RUN_QUERY = '(max-width: 599px)';
@@ -19,10 +14,6 @@ const OWN_ROW_RUN_QUERY = '(max-width: 599px)';
 function readPixels(value: string): number {
   const pixels = Number.parseFloat(value);
   return Number.isNaN(pixels) ? 0 : pixels;
-}
-
-function remToPixels(rem: number): number {
-  return rem * readPixels(getComputedStyle(document.documentElement).fontSize);
 }
 
 // Everything that stays put: the base's items and the pieces with no `act`, which can't move.
@@ -52,7 +43,8 @@ function measureToolbar(header: HTMLElement, movable: readonly string[]): Toolba
     isRunCentered: window.matchMedia(CENTERED_RUN_QUERY).matches,
     sideGap: readPixels(style.columnGap),
     itemGap: start === null ? 0 : readPixels(getComputedStyle(start).columnGap),
-    moreWidth: remToPixels(MORE_BUTTON_REM),
+    // More is as wide as every icon button with no words, like Undo.
+    moreWidth: header.querySelector<HTMLElement>('.rbs-undo-redo button')?.offsetWidth ?? 0,
   };
 }
 
@@ -75,13 +67,6 @@ function measurePieces(
   });
 }
 
-// Room the run buttons will need once Pause joins them, so pressing Play never takes the words away.
-function roomForPause(header: HTMLElement): number {
-  return header.querySelector('.rbs-run[data-state="stopped"]') === null
-    ? 0
-    : remToPixels(PAUSE_REM);
-}
-
 // Which buttons show their words beside their icons: all of them, or Play alone.
 type WordsShown = 'all' | 'play';
 
@@ -98,8 +83,14 @@ function doWordsFit(
   const worded = measureToolbar(header, movable);
   const shown = measurePieces(header, pieces, new Map());
   // The start keeps the width it has without words, so words never squeeze the title.
-  const run = worded.run === 0 ? 0 : worded.run + roomForPause(header);
-  return fits({ ...worded, baseStart: bare.baseStart, run }, shown, false);
+  return fits({ ...worded, baseStart: bare.baseStart }, shown, false);
+}
+
+// On its own row, as on a phone, the run buttons wrap when big words take too much room.
+function isRunWrapped(header: HTMLElement): boolean {
+  const play = header.querySelector<HTMLElement>('.rbs-play');
+  const step = header.querySelector<HTMLElement>('.rbs-run-quiet');
+  return play?.offsetTop !== step?.offsetTop;
 }
 
 // Play keeps its word the longest. With pieces in More, there is no room for words beside the end's icons.
@@ -110,11 +101,10 @@ function showWordsThatFit(
   hasMore: boolean,
 ): void {
   if (!hasMore && doWordsFit(header, 'all', bare, pieces)) return;
-  // On its own row, as on a phone, the run always has room.
-  if (bare.run === 0 || (!hasMore && doWordsFit(header, 'play', bare, pieces))) {
+  if (bare.run === 0) {
     header.dataset.words = 'play';
-    return;
-  }
+    if (!isRunWrapped(header)) return;
+  } else if (!hasMore && doWordsFit(header, 'play', bare, pieces)) return;
   delete header.dataset.words;
 }
 

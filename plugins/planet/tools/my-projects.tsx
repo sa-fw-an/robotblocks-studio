@@ -57,7 +57,9 @@ function MineCard({ planet, mine, isPicked, pick }: CardProps): ReactNode {
           )}
         </ProjectPicture>
         <span className="planet-card-body">
-          <strong className="planet-card-title">{mine.title}</strong>
+          <strong className="planet-card-title" dir="auto">
+            {mine.title}
+          </strong>
           <span className="planet-card-meta">{statusOf(planet, mine)}</span>
           {isOpenHere && <span className="planet-badge">{find('mineList.openHere')}</span>}
           {mine.offers > 0 && (

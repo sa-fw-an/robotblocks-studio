@@ -7,6 +7,8 @@ export default defineBlock({
   shape: 'value',
   gives: 'number',
   plain: true,
-  slots: { value: { type: 'fraction', default: '1/4' } },
+  slots: {
+    value: { type: 'fraction', default: '1/4', quickPicks: ['1/8', '1/4', '1/3', '1/2', '3/4'] },
+  },
   run: (_ctx, { value }) => value,
 });

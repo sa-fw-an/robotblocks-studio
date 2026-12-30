@@ -88,7 +88,7 @@ export function ColorPicker(props: PickerProps): ReactNode {
     props.clearPreview();
   };
   return (
-    <div>
+    <div className="rbs-picker-column">
       <Swatch words={find('picker.swatch')} color={color} />
       <Wheel
         picker={{ ...props, preview, clearPreview }}

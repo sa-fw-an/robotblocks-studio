@@ -49,7 +49,7 @@
 /* One tile per beat; the tiles share the width and wrap when there are many. */
 .meter-tool-beats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
   gap: 0.5rem;
 }
 

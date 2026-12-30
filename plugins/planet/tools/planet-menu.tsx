@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from 'react';
+import type { CSSProperties, FocusEvent, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { Icon, useFocusReturn } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { findTracked, isWaiting } from '../planet-memory';
@@ -22,7 +22,10 @@ function useSpot(): CSSProperties {
     const box = title.getBoundingClientRect();
     const isRightToLeft = getComputedStyle(document.documentElement).direction === 'rtl';
     const start = isRightToLeft ? window.innerWidth - box.right : box.left;
-    setSpot({ top: box.bottom + GAP_PX, insetInlineStart: Math.max(EDGE_PX, start) });
+    const top = box.bottom + GAP_PX;
+    // On a phone held sideways the menu is taller than what is left, so it scrolls.
+    const maxHeight = `calc(100dvh - ${top + EDGE_PX}px)`;
+    setSpot({ top, maxHeight, insetInlineStart: Math.max(EDGE_PX, start) });
   }, []);
   return spot;
 }
@@ -54,6 +57,11 @@ function useCloseOnPressOutside(menu: RefObject<HTMLDivElement | null>, close: (
       document.removeEventListener('pointerdown', press);
     };
   }, [menu, close]);
+}
+
+// The focus moves out of the menu, not between its items.
+function isLeaving({ relatedTarget, currentTarget }: FocusEvent): boolean {
+  return relatedTarget !== null && !currentTarget.contains(relatedTarget);
 }
 
 type Ask = (dialog: Dialog) => void;
@@ -178,6 +186,9 @@ export function PlanetMenu({
       style={spot}
       onKeyDown={(event) => {
         moveFocus(event, close);
+      }}
+      onBlur={(event) => {
+        if (isLeaving(event)) close();
       }}
     >
       <ProjectLine planet={planet} id={headId} />

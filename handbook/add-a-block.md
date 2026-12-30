@@ -55,7 +55,7 @@ slots: {
 | `default` | the value a new block starts with |
 | `rules` | `min`, `max`, `more` (above this number), `whole`, `allowed`, `notEmpty` |
 | `options` | for a `dropdown`, its list of choices; for a `name`, the kind of name it holds, like `{ kind: 'logic.variable' }` |
-| `quickPicks` | ready-made choices in the picker |
+| `quickPicks` | ready-made choices in the picker; a `fraction` slot always has some, for its wheel |
 | `lazy: true` | not worked out before `run`. Ask for it with `yield* ctx.value('test')`. Use it when the block reads the slot many times, like `while`. |
 
 ## 4. Run: does it wait?

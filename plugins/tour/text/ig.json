@@ -27,6 +27,7 @@
     "run": {
       "play": "Gwuo egwu",
       "stop": "Kwụsị",
+      "pause": "Kwụsịtụ",
       "step": "Nzọụkwụ",
       "slow": "Nwayọọ"
     },

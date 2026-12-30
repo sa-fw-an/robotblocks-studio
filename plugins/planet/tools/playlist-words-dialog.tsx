@@ -17,7 +17,7 @@ type WordsProps = Omit<DialogProps<'playlistWords'>, 'showMaker'>;
 function useSaving({ planet, dialog, ask }: WordsProps) {
   const { server, state } = planet;
   const { playlistId } = dialog;
-  const { problem, isSending, send } = useSending();
+  const { problem, isSending, send, setProblem } = useSending();
   const call = async (words: PlaylistWords) => {
     const answer = await callSignedIn(planet, (token) =>
       playlistId === null
@@ -31,7 +31,10 @@ function useSaving({ planet, dialog, ask }: WordsProps) {
     return answer;
   };
   const save = (words: PlaylistWords) => {
-    if (words.name === '') return;
+    if (words.name === '') {
+      setProblem('problems.emptyBox');
+      return;
+    }
     void send(
       () => call(words),
       (saved) => {
