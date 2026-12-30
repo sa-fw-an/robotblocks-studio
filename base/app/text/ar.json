@@ -537,6 +537,18 @@
           "keys": "Alt+الأسهم",
           "action": "تحريك العرض"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "تحديد كل الكتل"
+        },
+        "selectMore": {
+          "keys": "Shift+نقرة",
+          "action": "تحديد كتلة أو إزالتها من التحديد"
+        },
+        "selectBox": {
+          "keys": "Shift+سحب",
+          "action": "تحديد الكتل داخل مربع"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "نسخ، قص، لصق، تكرار"

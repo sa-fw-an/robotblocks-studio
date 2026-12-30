@@ -537,6 +537,18 @@
           "keys": "Alt+flechas",
           "action": "Mover la vista"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Seleccionar todos los bloques"
+        },
+        "selectMore": {
+          "keys": "Mayús+clic",
+          "action": "Seleccionar un bloque o quitarlo de la selección"
+        },
+        "selectBox": {
+          "keys": "Mayús+arrastrar",
+          "action": "Seleccionar los bloques de un recuadro"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Copiar, cortar, pegar, duplicar"
