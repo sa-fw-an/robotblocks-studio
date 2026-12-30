@@ -40,9 +40,10 @@ function useOpenedSongs(showSongs: (songs: NamedSong[]) => void): void {
 }
 
 // A song with no notes has no parts to add, and one with note lengths too odd to write gives none.
-function songMessage(shown: readonly SongPart[] | undefined): string {
+function songMessage(shown: readonly SongPart[] | undefined, song: NamedSong | undefined): string {
   if (shown === undefined) return 'notReadable';
-  return shown.length > 0 ? 'fileRead' : 'noNotes';
+  if (shown.length === 0) return 'noNotes';
+  return song?.hasMovedNotes === true ? 'fileReadMoved' : 'fileRead';
 }
 
 function toggleChosen(parts: readonly SongPart[], index: number): SongPart[] {
@@ -63,10 +64,10 @@ export function useImport({ api, toolWindow }: ToolProps) {
     say(said);
   };
   const showSong = (all: readonly NamedSong[], index: number) => {
-    const song = all[index]?.song;
-    const shown = song === undefined ? [] : songParts(api, song);
+    const chosen = all[index];
+    const shown = chosen === undefined ? [] : songParts(api, chosen.song);
     setSongIndex(index);
-    showParts(shown ?? [], { key: songMessage(shown) });
+    showParts(shown ?? [], { key: songMessage(shown, chosen) });
   };
   const showFile = async (file: File) => {
     const read = await readFile(readers, file);

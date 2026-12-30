@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icon, ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
+import {
+  applyAndShow,
+  Icon,
+  ToolActions,
+  ToolStatusLine,
+  useRedrawOnProjectChange,
+} from '@rbs/plugin-api';
 import type { BlockId, EditStep, PluginApi, Project, ToolProps } from '@rbs/plugin-api';
 import { findStackTops, listMouth } from '../mouth-chain';
 import { fillPlugged, readDefinitions } from '../plugged-values';
@@ -71,7 +77,7 @@ function useAddTimbre(api: PluginApi) {
   return {
     isMade,
     addTimbre: () => {
-      api.program.apply(addTimbreStep(api.program.read()));
+      applyAndShow(api, addTimbreStep(api.program.read()));
       setIsMade(true);
     },
     clearMade: () => {

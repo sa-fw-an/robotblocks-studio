@@ -8,6 +8,7 @@ import { listPieceItems } from './piece-menu-items';
 import { listPieces } from './piece-order';
 import { PieceView } from './PieceView';
 import type { PieceParts } from './PieceView';
+import type { PrivacyParts } from './PrivacyPage';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { useCloseOnBack } from './use-close-on-back';
 import { WindowDialog } from './WindowDialog';
@@ -60,12 +61,13 @@ type HelpButtonProps = {
   showBlocks: () => void;
   // Shown in About.
   appVersion: string;
+  privacy: PrivacyParts;
   // The plugins' `help.menu` pieces, and their shortcuts for Keyboard shortcuts.
   registry: Pick<Registry, 'pieces' | 'shortcuts'>;
 };
 
 function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => void }) {
-  const { close } = props;
+  const { close, appVersion, privacy } = props;
   const { findText } = props.parts;
   const makeWay = () => {
     close();
@@ -99,7 +101,9 @@ function OpenDialog(props: HelpButtonProps & { dialog: HelpDialog; close: () => 
     );
   }
   if (props.dialog === 'about') {
-    return <AboutDialog findText={findText} appVersion={props.appVersion} close={close} />;
+    return (
+      <AboutDialog findText={findText} appVersion={appVersion} privacy={privacy} close={close} />
+    );
   }
   return null;
 }

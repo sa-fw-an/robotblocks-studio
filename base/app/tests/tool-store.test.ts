@@ -75,6 +75,16 @@ test('a window keeps at least its minimum size, and stays inside the area', () =
   expect(place).toEqual({ x: 800, y: 0, width: 200, height: 600 });
 });
 
+test('a window whose smallest size is more than the area is as big as the area', () => {
+  const place = keepInside(
+    { x: 16, y: 16, width: 420, height: 522 },
+    { width: 400, height: 492 },
+    { width: 420, height: 522 },
+  );
+
+  expect(place).toEqual({ x: 0, y: 0, width: 400, height: 492 });
+});
+
 test('new windows open stepped down from the corner, at least their minimum width, as tall as they need', () => {
   expect(firstPlace(0, { width: 200, height: 100 })).toEqual({ x: 16, y: 16, width: 420 });
   expect(firstPlace(1, { width: 500, height: 400 })).toEqual({ x: 48, y: 48, width: 500 });

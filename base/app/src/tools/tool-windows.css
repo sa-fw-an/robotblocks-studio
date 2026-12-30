@@ -217,6 +217,11 @@
   cursor: pointer;
 }
 
+/* Above the status line, which stays at the bottom of the window. */
+.rbs-tool-resize {
+  z-index: 5;
+}
+
 .rbs-tool-resize::after {
   content: '';
   position: absolute;

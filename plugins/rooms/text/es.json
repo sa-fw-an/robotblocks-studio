@@ -1,6 +1,7 @@
 {
   "title": "Sala en vivo",
   "description": "Cambia un proyecto junto con otras personas, cada una en su ordenador.",
+  "privacyPage": "Mientras una sala está abierta, el servidor tiene su proyecto, los cambios que hace cada persona y sus sonidos e imágenes. Los tiene solo en la memoria, nunca en su disco. Desaparecen unos diez minutos después de que salga la última persona, o en cuanto el servidor se detiene.\nLas demás personas de la sala ven el nombre que escribes, dónde está tu puntero y los bloques que seleccionas. Cada una tiene una copia del proyecto, y se la queda.\nLa contraseña de una sala se guarda solo como un hash, una forma revuelta que no se puede deshacer. Este navegador recuerda el nombre que escribiste, para la próxima vez.",
   "toolLine": "Cambiar este proyecto juntos",
   "about": "Crea una sala para este proyecto y envía su enlace a tus amigos. Todos en la sala cambian los mismos bloques a la vez.",
   "invited": "Te han invitado a una sala. Su proyecto se abre como un proyecto nuevo, y el tuyo se queda en Mis proyectos.",

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useState, useSyncExternalStore } from 'react';
-import { ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
+import { showMade, ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { PluginApi, ToolProps } from '@rbs/plugin-api';
 import type { MusicKeyService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -91,6 +91,7 @@ function useMakeBlocks({ api, toolWindow }: ToolProps, { notes, recording }: Key
   const make = () => {
     const written = writeKeyboardStep(api, recording, notes.made, toolWindow.openedFrom);
     notes.keepMade(written.made, written.step);
+    showMade(api, written.made);
     setMade({ words: isUpdate ? 'updated' : 'made', recordingText: JSON.stringify(recording) });
   };
   return { made, isUpdate, make };

@@ -15,9 +15,11 @@ function isRow(mark: PlainValue): mark is number {
 }
 
 // Kept data comes from a project file, so each mark is checked before it is used.
-/** The kept marks, when there are as many steps as the tool block has now; else undefined. */
-export function restoreMarks(kept: PlainValue | undefined, stepCount: number): Marks | undefined {
-  if (!isList(kept) || kept.length !== stepCount) return undefined;
-  if (!kept.every((mark) => mark === '' || isRow(mark))) return undefined;
-  return kept.map((mark) => (isRow(mark) ? mark : undefined));
+/** The kept marks for the steps the tool block has now. A step with none starts empty. */
+export function restoreMarks(kept: PlainValue | undefined, stepCount: number): Marks {
+  const marks = isList(kept) ? kept : [];
+  return Array.from({ length: stepCount }, (_none, step) => {
+    const mark = marks[step];
+    return mark !== undefined && isRow(mark) ? mark : undefined;
+  });
 }

@@ -1,6 +1,7 @@
 {
   "title": "Media",
   "description": "Pictures, text and sounds: show them on the stage, dress a turtle in a picture, and speak words aloud.",
+  "privacy": "The speak block gives its words to your browser's own voice. The browser decides how the voice is made, on this device or online.",
   "palettes": {
     "media": "Media"
   },

@@ -1,5 +1,5 @@
 import type { ExportCtx } from '@rbs/plugin-api';
-import type { AudioSampleInit } from 'mediabunny';
+import type { AudioSample, AudioSampleInit, AudioSampleSource } from 'mediabunny';
 import type { RenderedSound } from '../sound/services';
 import type { StageFilm } from '../stage/services';
 import { FRAMES_PER_SECOND, frameTimes } from './frame-times';
@@ -41,6 +41,12 @@ function soundPiece(sound: RenderedSound, startSeconds: number): AudioSampleInit
   };
 }
 
+// A piece holds its sound in memory until it is closed.
+async function addPiece(audio: AudioSampleSource, piece: AudioSample): Promise<void> {
+  await audio.add(piece);
+  piece.close();
+}
+
 /** Writes the film, one frame at a time, and its sound as an MP4 file: H.264 pictures and AAC sound. Gives back `undefined` when the user cancels. */
 export async function writeMp4(
   ctx: Pick<ExportCtx, 'showProgress' | 'signal'>,
@@ -65,7 +71,7 @@ export async function writeMp4(
   const addSoundUntil = async (limit: number) => {
     if (sound === undefined) return;
     while (soundAddedUntil <= limit && soundAddedUntil < soundSeconds) {
-      await audio.add(new mediabunny.AudioSample(soundPiece(sound, soundAddedUntil)));
+      await addPiece(audio, new mediabunny.AudioSample(soundPiece(sound, soundAddedUntil)));
       soundAddedUntil += SOUND_PIECE_SECONDS;
     }
   };

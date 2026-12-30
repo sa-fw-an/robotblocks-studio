@@ -82,3 +82,23 @@ test('notes an action plays when called inside a loop count in its bracket, and 
     ['r1', 2, timeX(second.start + second.length)],
   ]);
 });
+
+test('a wait in seconds is a rest on the live score, so the notes after it move on', async () => {
+  const base = await startTestBase(['logic', 'music', 'tools', 'score', 'live-score']);
+  const { n1, p1 } = PROJECT.blocks;
+  // Two whole notes at 90 a minute.
+  const wait = { name: 'logic.wait', slots: { seconds: 5.3333 }, next: 'n2' };
+  const blocks = {
+    ...PROJECT.blocks,
+    n1: { ...n1, next: 'w1' },
+    w1: wait,
+    n2: { ...n1, inside: { do: 'p2' } },
+    p2: p1,
+  };
+  openProject(base, JSON.stringify({ ...PROJECT, blocks }));
+
+  await runLive(base);
+
+  const notes = findScoreKeeper(base.kernel.apiFor('live-score')).score.threads[0]?.notes;
+  expect(notes?.map((note) => note.bar)).toEqual([1, 3]);
+});

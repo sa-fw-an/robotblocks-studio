@@ -37,6 +37,7 @@ test('Make blocks writes the recording in one edit step', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written[0]?.map((block) => block.name)).toEqual(['music.set-tempo', 'music.note']);
 });
 

@@ -18,7 +18,7 @@
   "beatValueTop": "Beat value, top number",
   "beatValueBottom": "Beat value, bottom number",
   "over": "/",
-  "hint": "Press a beat to make it strong or weak. Strong beats play higher.",
+  "hint": "Press a beat to make it strong or weak. Strong beats play higher here. To run an action on them, put on strong beat blocks under set meter.",
   "strongBeats": "Strong beats",
   "beat": "Beat {number}",
   "toolLine": "Choose the beats in each bar",

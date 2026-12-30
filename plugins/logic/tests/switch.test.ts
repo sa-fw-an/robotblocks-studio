@@ -120,3 +120,12 @@ test('case and default say they belong inside switch', () => {
   expect(caseBlock.belongsInside).toEqual(['logic.switch']);
   expect(defaultBlock.belongsInside).toEqual(['logic.switch']);
 });
+
+test('case matches a typed fraction with the same number', () => {
+  const world = makeFakeWorld();
+  insideSwitch(world, 0.25);
+
+  runBlock(caseBlock, world, { value: '1/4' });
+
+  expect(world.mouthRuns).toEqual(['do']);
+});

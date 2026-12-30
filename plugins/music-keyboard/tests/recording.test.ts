@@ -54,6 +54,18 @@ test('a gap between presses becomes a rest, and a very short press still lasts a
   ]);
 });
 
+test('a long pause between presses becomes a whole rest, not a longer one', () => {
+  const notes = recordNotes(
+    [
+      { key: pitchKey(C4), start: 0, end: QUARTER },
+      { key: pitchKey(C4 + 2), start: 14 * QUARTER, end: 15 * QUARTER },
+    ],
+    90,
+  );
+
+  expect(notes.map((note) => note.sixteenths)).toEqual([4, 16, 4]);
+});
+
 test('a key held on after the next key starts ends where the next key starts, so the next note is not late', () => {
   const notes = recordNotes(
     [

@@ -11,6 +11,7 @@
   "nothingRunning": "現在沒有東西在執行。按播放，就能在這裡看到每隻海龜的數值。",
   "caption": "程式執行時每隻海龜的數值",
   "thread": "海龜",
+  "turtleNumber": "海龜 {number}",
   "time": "時間（秒）",
   "yes": "是",
   "no": "否",

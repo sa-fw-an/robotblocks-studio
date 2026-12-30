@@ -107,7 +107,7 @@ function changeMeter(bars: Bars, meter: ScoreMeter): void {
 // A note this long, in whole notes, is a slip like 100000 for 1/4. Writing it all would fill the computer's memory.
 const LONGEST_EVENT = makeFraction(1000, 1);
 // Far more bars than any song has.
-const MOST_MEASURES = 20_000;
+export const MOST_MEASURES = 20_000;
 
 function cutToLongest(event: ScoreEvent): ScoreEvent {
   return compareFractions(event.length, LONGEST_EVENT) > 0
@@ -115,7 +115,8 @@ function cutToLongest(event: ScoreEvent): ScoreEvent {
     : event;
 }
 
-function totalLength(events: readonly ScoreEvent[]): Fraction {
+/** How long these events last together, in whole notes. */
+export function totalLength(events: readonly ScoreEvent[]): Fraction {
   return events.reduce((total, event) => addFractions(total, event.length), makeFraction(0, 1));
 }
 

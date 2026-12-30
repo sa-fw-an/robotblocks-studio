@@ -15,6 +15,7 @@
   "stop": "Arrêter",
   "clear": "Effacer",
   "makeBlocks": "Créer les blocs",
+  "updateBlocks": "Mettre à jour les blocs",
   "beatsPerBar": "Temps par mesure",
   "key": "Tonalité",
   "keys": {

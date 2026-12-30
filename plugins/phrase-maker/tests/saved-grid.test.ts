@@ -1,4 +1,4 @@
-import { makeFraction } from '@rbs/plugin-api';
+import { fractionToText, makeFraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { Grid } from '../grid';
 import { gridToSave, readOwnRows, restoreGrid } from '../saved-grid';
@@ -50,10 +50,87 @@ test('a kept mark on a row the tool block no longer has is dropped, and the rest
   expect(restored.columns[0]?.lyric).toBe('twin');
 });
 
-test("when the tool block's note values have changed, the kept grid is not used", () => {
-  const halves: Grid = { ...SETUP, columns: [{ value: makeFraction(1, 2), marked: [] }] };
+// Four 1/4 notes, the second split in two by the tool, each marked on another row.
+const FOUR: Grid = {
+  ...SETUP,
+  columns: Array.from({ length: 4 }, () => ({ value: QUARTER, marked: [] })),
+};
+const EIGHTH = makeFraction(1, 8);
+const EDITED = gridToSave(
+  {
+    ...FOUR,
+    columns: [
+      { value: QUARTER, marked: [0] },
+      { value: EIGHTH, marked: [1] },
+      { value: EIGHTH, marked: [0, 1] },
+      { value: QUARTER, marked: [], lyric: 'star' },
+      { value: QUARTER, marked: [1] },
+    ],
+  },
+  FOUR,
+  true,
+);
 
-  expect(restoreGrid(keep(MARKED), halves)).toBe(halves);
+function notesOf(grid: Grid) {
+  return grid.columns.map(({ value, marked }) => [fractionToText(value), ...marked]);
+}
+
+test('a note added by the tool block starts empty, and the kept notes stay as the tool changed them', () => {
+  const five: Grid = { ...FOUR, columns: [...FOUR.columns, { value: QUARTER, marked: [] }] };
+
+  const restored = restoreGrid(EDITED, five);
+
+  expect(notesOf(restored)).toEqual([
+    ['1/4', 0],
+    ['1/8', 1],
+    ['1/8', 0, 1],
+    ['1/4'],
+    ['1/4', 1],
+    ['1/4'],
+  ]);
+  expect(restored.columns[3]?.lyric).toBe('star');
+});
+
+test('notes the tool block took away go with their marks', () => {
+  const two: Grid = { ...FOUR, columns: FOUR.columns.slice(0, 2) };
+
+  expect(notesOf(restoreGrid(EDITED, two))).toEqual([
+    ['1/4', 0],
+    ['1/8', 1],
+    ['1/8', 0, 1],
+  ]);
+});
+
+test('a note whose length the tool block changed keeps its marks and words', () => {
+  const half = makeFraction(1, 2);
+  const longThird: Grid = { ...FOUR, columns: FOUR.columns.with(2, { value: half, marked: [] }) };
+
+  const restored = restoreGrid(EDITED, longThird);
+
+  expect(notesOf(restored)).toEqual([['1/4', 0], ['1/8', 1], ['1/8', 0, 1], ['1/2'], ['1/4', 1]]);
+  expect(restored.columns[3]?.lyric).toBe('star');
+});
+
+test('two notes the tool joined across a change come back as the tool block has them', () => {
+  const joined = gridToSave(
+    {
+      ...FOUR,
+      columns: [
+        { value: QUARTER, marked: [0] },
+        { value: QUARTER, marked: [1] },
+        { value: makeFraction(1, 2), marked: [0] },
+      ],
+    },
+    FOUR,
+    true,
+  );
+  const three: Grid = { ...FOUR, columns: FOUR.columns.slice(0, 3) };
+
+  expect(notesOf(restoreGrid(joined, three))).toEqual([
+    ['1/4', 0],
+    ['1/4', 1],
+    ['1/4', 0],
+  ]);
 });
 
 test('a cell marked twice in the kept data comes back marked once', () => {

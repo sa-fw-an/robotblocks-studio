@@ -18,7 +18,7 @@
   "beatValueTop": "Valor del pulso, número de arriba",
   "beatValueBottom": "Valor del pulso, número de abajo",
   "over": "/",
-  "hint": "Pulsa un pulso para hacerlo fuerte o débil. Los pulsos fuertes suenan más agudos.",
+  "hint": "Pulsa un pulso para hacerlo fuerte o débil. Aquí los pulsos fuertes suenan más agudos. Para que hagan una acción, pon bloques en pulso fuerte debajo de poner compás.",
   "strongBeats": "Pulsos fuertes",
   "beat": "Pulso {number}",
   "toolLine": "Elige los pulsos de cada compás",

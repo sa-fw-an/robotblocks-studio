@@ -75,7 +75,8 @@ function frameStyle(props: ToolFrameProps, frame: Frame): CSSProperties {
   const { x, y, width, height } = frame.moves.shownPlace;
   const place = { ...style, insetInlineStart: x, top: y, width };
   if (height !== undefined) return { ...place, height };
-  const minHeight = props.shown.definition.minHeight;
+  // In a workspace too low for the tool's smallest height, the window is as tall as the workspace, so its title bar shows.
+  const minHeight = `min(${props.shown.definition.minHeight}px, 100%)`;
   return { ...place, minHeight, maxHeight: `calc(100% - ${y + GAP_BELOW}px)` };
 }
 

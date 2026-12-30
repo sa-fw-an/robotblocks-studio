@@ -33,6 +33,9 @@ plays it at any pitch.
   the sound service's simple synth.
 - When blocks are pasted or merged in, a sample whose name is taken gets the first free name, and the
   incoming blocks that play it follow (`incoming.ts`).
+- When a sample is typed another name, every block that picks its instrument by name follows in the
+  same edit step; the name of another sample becomes the first free one. An instrument name that
+  comes from a plugged block can't follow, so change that block yourself.
 
 ## The Sampler tool
 
@@ -49,7 +52,8 @@ tuner. The status line names the instrument, or says what recording is doing. Ri
   (over 20 MB, or not a common sound type) shows a message instead.
 - Every change is one edit step with `source: 'tool'`. The name is written when typing is done.
 - Record and Stop record from the microphone with `sound.mic`. Stop keeps the clip
-  in the asset store and makes it the sample's sound in one edit step.
+  in the asset store and makes it the sample's sound in one edit step. Closing the tool while
+  it records asks first.
 - The waveform is drawn from the sound file: the browser decodes it, and each of 120 bars is as
   tall as the loudest moment in its part (`sample-peaks.ts`).
 - The Tuner part has a tuner and a cents slider. It finds the pitch of the sample's sound with the `sound.pitch` service

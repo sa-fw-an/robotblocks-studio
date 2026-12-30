@@ -1,6 +1,7 @@
 {
   "title": "Live room",
   "description": "Edit one project together with other people, each on their own computer.",
+  "privacyPage": "While a room is open, the server holds its project, the changes people make, and its sounds and pictures. It holds them in memory only, never on its disk. They are gone about ten minutes after the last person leaves, or as soon as the server stops.\nThe others in the room see the name you type, where your pointer is and the blocks you select. Each of them has a copy of the project, and it stays with them.\nA room's password is held only as a hash, a scrambled form that can't be turned back. This browser remembers the name you typed, for next time.",
   "toolLine": "Edit this project together",
   "about": "Make a room for this project and send its link to your friends. Everyone in the room edits the same blocks at the same time.",
   "invited": "You are invited to a room. Its project opens as a new project, and yours stays in My Projects.",

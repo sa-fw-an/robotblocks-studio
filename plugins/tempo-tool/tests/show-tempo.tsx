@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import type { EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
+import type { BlockId, EditStep, NewBlock, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { makeServicePlugin, startWithBase } from '../../../base/kernel/tests/test-plugins';
@@ -18,6 +18,9 @@ export type ToolRecord = {
   writtenOver: string[][];
   played: Omit<NoteBooking, 'at'>[];
   kept: PlainValue[];
+  shown: BlockId[];
+  /** Sends `program.changed`, as the Program does after each edit step. */
+  tellProjectChanged: () => void;
 };
 
 const findEnglish = makeFindWords({ [info.name]: english });
@@ -75,6 +78,7 @@ function startTool(shown: Shown, record: ToolRecord) {
     ...base.program,
     read: () => ({ ...PROJECT, blocks: shown.blocks ?? {} }),
   };
+  base.tools.showBlock = (id) => record.shown.push(id);
   const sound = { playNow: (note: Omit<NoteBooking, 'at'>) => record.played.push(note) };
   return startWithBase(
     [
@@ -101,7 +105,12 @@ type Shown = {
 
 /** Shows the Tempo tool with only its needs as stand-ins. */
 export async function showTempoIn(shown: Shown) {
-  const record: ToolRecord = { applied: [], written: [], writtenOver: [], played: [], kept: [] };
+  const record: ToolRecord = {
+    ...{ applied: [], written: [], writtenOver: [], played: [], kept: [], shown: [] },
+    tellProjectChanged: () => {
+      kernel.messages.send('program.changed', null);
+    },
+  };
   const kernel = await startTool(shown, record);
   render(<TempoView api={kernel.apiFor(info.name)} toolWindow={fakeWindow(record, shown)} />);
   return record;

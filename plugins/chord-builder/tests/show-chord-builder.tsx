@@ -17,6 +17,9 @@ import english from '../text/en.json' with { type: 'json' };
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  // The ids of the old blocks each write went over.
+  writtenOver: string[][];
+  shown: string[];
   played: Omit<NoteBooking, 'at'>[];
   keptWork: PlainValue[];
   /** The edit step kept together with each piece of work, if any. */
@@ -65,12 +68,14 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
   });
   return {
     listSetup: () => setup,
-    addStackStep: (_project, blocks, label) => {
+    // The blocks written last are still there, so the next Make blocks writes over them.
+    stillMade: () => (record.written.length === 0 ? [] : ['new1']),
+    writeAgainStep: (_project, { blocks, made, label }) => {
       record.written.push([...blocks]);
-      return emptyStep(label);
+      record.writtenOver.push([...made]);
+      return { step: emptyStep(label), made: ['new1'] };
     },
-    writeAgainStep: notInThisFake,
-    stillMade: notInThisFake,
+    addStackStep: notInThisFake,
     blocksToUpdate: notInThisFake,
     addStacksStep: (_project, _stacks, label) => emptyStep(label),
     addActionStep: (_project, _action, label) => emptyStep(label),
@@ -130,6 +135,7 @@ function fakeSound(record: ToolRecord): Pick<SoundService, 'playNow' | 'playPrev
 function startTool(opening: Opening, record: ToolRecord) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => projectWithToolBlock(opening.bars ?? 4),
@@ -156,6 +162,8 @@ export async function showChordBuilder(opening: Opening = {}) {
   const record: ToolRecord = {
     applied: [],
     written: [],
+    writtenOver: [],
+    shown: [],
     played: [],
     keptWork: [],
     keptWith: [],

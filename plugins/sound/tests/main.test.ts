@@ -83,6 +83,15 @@ test('Play says nothing about a name no plugin has added yet', async () => {
   expect(notified).toEqual([]);
 });
 
+test('Play tells of an instrument no plugin added, once every plugin is ready, and not again as it loops', () => {
+  const { api, notified } = startedApi(['sound.piano', 'timbre.gone']);
+
+  plugin.run?.reset?.(api, LIVE_RUN);
+  plugin.run?.reset?.(api, { ...LIVE_RUN, isNextPass: true });
+
+  expect(notified).toEqual(['noInstrument']);
+});
+
 test('prepare skips slot values that are not names', async () => {
   const { api } = startedApi([42, true]);
   await expect(plugin.run?.prepare?.(api, LIVE_RUN)).resolves.toBeUndefined();

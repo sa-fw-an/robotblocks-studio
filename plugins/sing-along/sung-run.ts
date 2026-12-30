@@ -4,9 +4,11 @@ import type { ScoreService, SungNote } from '../score/services';
 
 /** One thread's notes, in the order it played them. The ones after `heard` are played but not heard yet. */
 export type SungThread = {
-  // Its stack, and how many threads of that stack started before it, so a render's threads can be matched with a live run's.
+  // Its stack and turn, so a render's threads can be matched with a live run's.
   key: string;
   stack: string;
+  // How many threads of its stack started before it.
+  turn: number;
   name: string;
   notes: readonly SungNote[];
   // The place of the last note that is or was heard; -1 before the first.
@@ -30,10 +32,13 @@ function tell(keeper: Keeper): void {
 export function startThread(before: readonly SungThread[], message: SentMessage): SungThread {
   const { stack, name } = isPlainObject(message.data) ? message.data : {};
   const stackId = typeof stack === 'string' ? stack : '';
-  const earlier = before.filter((thread) => thread.stack === stackId).length;
+  // Searched from the end, since a stack that broadcasts to itself can start thousands of threads.
+  const latest = before.findLast((thread) => thread.stack === stackId);
+  const turn = latest === undefined ? 0 : latest.turn + 1;
   return {
-    key: `${stackId} ${String(earlier)}`,
+    key: `${stackId} ${String(turn)}`,
     stack: stackId,
+    turn,
     name: typeof name === 'string' ? name : '',
     notes: [],
     heard: -1,

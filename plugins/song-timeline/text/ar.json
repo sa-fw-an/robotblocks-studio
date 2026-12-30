@@ -7,7 +7,7 @@
   "undo": "تراجع",
   "song": "الأغنية من اليسار إلى اليمين",
   "reading": "نقرأ أغنيتك…",
-  "startNumber": "بداية {number}",
+  "turtleNumber": "السلحفاة {number}",
   "emptyRow": "لا شيء هنا بعد",
   "otherBlocks": "كتل أخرى",
   "newPartName": "جزء {number}",

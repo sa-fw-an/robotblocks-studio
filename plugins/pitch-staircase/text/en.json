@@ -32,5 +32,5 @@
   "more": "More actions",
   "stop": "Stop",
   "status": "Stairs: {count}. Click a stair to add one at {ratio} times its frequency.",
-  "made": "Made the pitch staircase action. Undo takes it back."
+  "made": "Made the pitch staircase action. Undo in the top bar takes it back."
 }

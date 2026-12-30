@@ -7,6 +7,7 @@ const MIN_WIDTH = 420;
 const MIN_HEIGHT = 520;
 
 export default definePlugin({
+  privacy: 'play-along.privacy',
   blocks: [playAlongBlock],
   tools: [
     {
