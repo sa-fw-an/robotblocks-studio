@@ -51,7 +51,7 @@ async function stepUntilDrawn(page: Page): Promise<void> {
   throw new Error('Nothing was drawn after stepping');
 }
 
-test('Stop and re-run: turtles go home; drawing clears unless "keep drawing" is on.', async ({
+test('a new run after Stop sends the turtles home, and clears the drawing unless "keep drawing" is on', async ({
   page,
 }) => {
   await openApp(page);

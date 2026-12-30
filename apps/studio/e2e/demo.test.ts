@@ -50,7 +50,7 @@ async function buildCountingStack(page: Page, at: Point, nth: number): Promise<v
   await expect(block(page, /^wait 1,/).nth(nth)).toHaveAttribute('aria-level', '3');
 }
 
-test('the demo: drag two counting stacks, edit a value with the number pad, run, see highlights', async ({
+test('drag two counting stacks, edit a value with the number pad, run, see highlights', async ({
   page,
 }) => {
   await openApp(page);

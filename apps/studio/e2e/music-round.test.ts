@@ -48,9 +48,7 @@ async function playRound(page: Page): Promise<Recording> {
   return { ...recording, noteStarts: oneStartPerNote(recording.noteStarts) };
 }
 
-test('a turtle round: Drawing and notes line up (visual and sound bookings share the same times).', async ({
-  page,
-}) => {
+test('in a round, each line a turtle draws starts with its note', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await recordSoundAndDrawing(page);
