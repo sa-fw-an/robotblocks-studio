@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import { boxOf } from './pointer-page';
 import { overlaps } from './stack-boxes';
-import { openApp, openAppAtPicker, presetPicker } from './app-page';
+import { answerPicker, openApp, openAppAtPicker, presetPicker } from './app-page';
 import { openTour } from './help-page';
 import { chooseLanguage } from './settings-page';
 import { workspace, workspaceBlocks } from './workspace-page';
@@ -119,8 +119,7 @@ for (const size of [
     }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await openAppAtPicker(page);
-      await pickMusic(page);
-      await page.keyboard.press('Escape');
+      await answerPicker(page, 'Music');
       await openTour(page);
 
       for (let slide = 1; slide <= SLIDE_COUNT; slide++) {
@@ -136,8 +135,7 @@ for (const size of [
 test('on a narrow phone the dots of the slides stay in one row', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await openAppAtPicker(page);
-  await pickMusic(page);
-  await page.keyboard.press('Escape');
+  await answerPicker(page, 'Music');
   await openTour(page);
 
   const dots = slides(page).locator('.tour-dot');
