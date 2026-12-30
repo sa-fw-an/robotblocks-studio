@@ -60,7 +60,7 @@ export default {
 } satisfies ColorDefaults;
 ```
 
-The themes set the colour people see. Add your colour's full name, `wiggle.wiggle`, to `light.json`, `dark.json` and `high-contrast.json` in `base/app/src/themes/`: under `blocks` in all three, and under `softBlocks` in Light and Dark. Copy the shape of the entry above yours. A test fails while one is missing from `blocks`.
+The themes set the colour people see. Add your colour's full name, `wiggle.wiggle`, to `light.json`, `dark.json` and `high-contrast.json` in `base/app/src/themes/`: under `blocks` in all three, and under `softBlocks` in Light and Dark. Copy the shape of the entry above yours. A test fails while one is missing from either.
 
 ## 4. Add a block
 
