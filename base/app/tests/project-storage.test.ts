@@ -364,7 +364,7 @@ test('Export all and Import backup round-trip every project, preset and setting'
   const backup = await first.storage.exportAll();
 
   const second = await startStorage(makeMemoryDatabase());
-  await second.storage.importBackup(backup, () => Promise.resolve('keepBoth'));
+  await second.storage.importBackup(backup, () => Promise.resolve('replace'));
 
   expect(await second.storage.listProjects()).toEqual(await first.storage.listProjects());
   expect(await second.storage.appStorage.readUserSettings()).toEqual({ 'app.theme': 'dark' });

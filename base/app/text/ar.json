@@ -623,6 +623,7 @@
     "exportAll": "صدّر الكل",
     "importBackup": "استورد نسخة احتياطية…",
     "backupFileName": "robotblocks-backup.zip",
+    "backupImported": "استُوردت النسخة الاحتياطية. المشاريع: {count}.",
     "downloadOldVersion": "نزّل النسخة القديمة",
     "sameProject": "هذا المشروع موجود من قبل في «مشاريعي»:",
     "replace": "استبدله",

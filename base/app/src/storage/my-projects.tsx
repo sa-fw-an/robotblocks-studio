@@ -6,6 +6,7 @@ import { listFileOpeners } from '@rbs/kernel';
 import type { Registry } from '@rbs/kernel';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import type { NotificationStore } from '../notifications/notification-store';
 import { downloadFile, Icon } from '@rbs/plugin-api';
 import { fillWords } from '../window/language-files';
 import { EmptyState } from '../window/EmptyState';
@@ -40,6 +41,8 @@ export type MyProjectsProps = {
   registry: Pick<Registry, 'fileOpeners'>;
   /** Where the file openers' own lines are shown. */
   openReport: Pick<OpenReport, 'showPluginLines'>;
+  /** Says how many projects a backup brought. */
+  notifications: Pick<NotificationStore, 'notify'>;
   /** Hears of the settings a backup brings. */
   userSettings: Pick<UserSettings, 'change'>;
 };
@@ -50,13 +53,25 @@ async function readBytes(file: File): Promise<Uint8Array> {
 
 type Attempt = (action: () => Promise<void>) => Promise<void>;
 
-function BackupButtons(props: {
-  storage: ProjectStorage;
-  findText: FindText;
-  attempt: Attempt;
-  choose: ChooseForSameProject;
-  userSettings: Pick<UserSettings, 'change'>;
-}) {
+type BackupParts = Pick<
+  MyProjectsProps,
+  'storage' | 'findText' | 'userSettings' | 'notifications'
+> & { choose: ChooseForSameProject };
+
+async function importEverything(parts: BackupParts, file: File): Promise<void> {
+  const added = await parts.storage.importBackup(await readBytes(file), parts.choose);
+  // The running app keeps its settings in memory, so they are changed there too.
+  for (const [name, value] of Object.entries(added.settings)) {
+    await parts.userSettings.change(name, value);
+  }
+  const words = parts.findText('storage.backupImported');
+  parts.notifications.notify({
+    kind: 'success',
+    words: fillWords(words, { count: added.projectIds.length }),
+  });
+}
+
+function BackupButtons(props: BackupParts & { attempt: Attempt }) {
   const { storage, findText } = props;
   async function exportEverything(): Promise<void> {
     const backup = await storage.exportAll();
@@ -78,15 +93,7 @@ function BackupButtons(props: {
         label={findText('storage.importBackup')}
         icon="upload"
         accept=".zip"
-        onFile={(file) =>
-          void props.attempt(async () => {
-            const settings = await storage.importBackup(await readBytes(file), props.choose);
-            // The running app keeps its settings in memory, so they are changed there too.
-            for (const [name, value] of Object.entries(settings)) {
-              await props.userSettings.change(name, value);
-            }
-          })
-        }
+        onFile={(file) => void props.attempt(() => importEverything(props, file))}
       />
     </div>
   );

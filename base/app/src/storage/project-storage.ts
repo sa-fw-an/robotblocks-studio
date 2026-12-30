@@ -1,13 +1,7 @@
 import { ProjectFileError, readSaveFile } from '@rbs/program';
 import type { Kernel } from '@rbs/kernel';
 import type { OpenProblem, Program, ProjectFileProblem } from '@rbs/program';
-import type {
-  PlainObject,
-  Position,
-  Project,
-  ReadFileResult,
-  ReplaceKeeper,
-} from '@rbs/plugin-api';
+import type { Position, Project, ReadFileResult, ReplaceKeeper } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
 import type { AppStorage, SaveState } from '../storage';
 import { listBlobHashes } from './asset-blobs';
@@ -15,7 +9,7 @@ import { startAutosave } from './autosave';
 import { readExampleAssets } from './example-assets';
 import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
-import type { UnsavedProject } from './backup';
+import type { StoredFromBackup, UnsavedProject } from './backup';
 import { catchUp, catchUpOnReturn } from './catch-up';
 import type { Database } from './database';
 import { isQuotaError, unlessDiskFull } from './disk-full';
@@ -122,8 +116,8 @@ export type ProjectStorage = DeletedProjectActions & {
     at: Position,
   ): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
-  /** Adds a backup's projects and settings, and gives back the settings it stored, by name. */
-  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<PlainObject>;
+  /** Adds a backup's projects and settings, and gives back what it stored. */
+  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<StoredFromBackup>;
   /** The ids of the projects that have a backup from before an upgrade. */
   listUpgradeBackups(): Promise<Set<string>>;
   /** A project's backup from before its upgrade, as a save file to download. */
@@ -260,12 +254,12 @@ async function importBackupOver(
   running: Running,
   bytes: Uint8Array,
   choose: ChooseForSameProject,
-): Promise<PlainObject> {
+): Promise<StoredFromBackup> {
   await running.autosave.flush();
-  const { projectIds, settings } = await importBackup(running.database, bytes, choose);
+  const added = await importBackup(running.database, bytes, choose);
   const openId = running.program.read().id;
-  if (projectIds.includes(openId)) await openStored(running, openId);
-  return settings;
+  if (added.projectIds.includes(openId)) await openStored(running, openId);
+  return added;
 }
 
 async function cleanUp(running: Running): Promise<void> {

@@ -6,6 +6,7 @@ import type { FileOpener } from '@rbs/plugin-api';
 import type { OpenProblem } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
+import { makeNotificationStore } from '../src/notifications/notification-store';
 import { MyProjects } from '../src/storage/index';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
@@ -25,6 +26,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
   const reports: OpenProblem[][] = [];
   const announcer = makeAnnouncer();
   const changedSettings: string[] = [];
+  const notifications = makeNotificationStore(announcer);
   render(
     <MyProjects
       storage={started.storage}
@@ -34,6 +36,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
       mergeSpot={() => ({ x: 900, y: 40 })}
       registry={{ fileOpeners: new Map([['sea', openers]]) }}
       openReport={{ showPluginLines: () => undefined }}
+      notifications={notifications}
       userSettings={{
         change: (name) => {
           changedSettings.push(name);
@@ -43,7 +46,7 @@ async function showMyProjects(openers: FileOpener[] = []) {
     />,
   );
   await screen.findByText('Untitled project');
-  return { ...started, reports, announcer, changedSettings };
+  return { ...started, reports, announcer, changedSettings, notifications };
 }
 
 test('My Projects lists the stored projects, with Untitled project for an empty title, as the title bar says', async () => {
@@ -333,4 +336,22 @@ test('with no deleted projects there is no Recently deleted', async () => {
   await showMyProjects();
 
   expect(screen.queryByText('Recently deleted')).toBeNull();
+});
+
+test('Import backup says how many projects came in', async () => {
+  const { storage, notifications } = await showMyProjects();
+  await act(() => storage.renameProject(storage.currentProject().id, 'Waves'));
+  const bytes = await storage.exportAll();
+  await act(() => storage.newProject());
+  const waves = (await storage.listProjects()).find((project) => project.title === 'Waves');
+  await act(() => storage.deleteProject(waves?.id ?? ''));
+
+  const file = new File([new Uint8Array(bytes)], 'backup.zip');
+  fireEvent.change(screen.getByLabelText('Import backup…'), { target: { files: [file] } });
+
+  await waitFor(() => {
+    expect(notifications.read().map(({ words }) => words)).toEqual([
+      'Backup imported. Projects: 1.',
+    ]);
+  });
 });
