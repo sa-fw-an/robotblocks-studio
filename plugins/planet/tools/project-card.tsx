@@ -59,7 +59,9 @@ export function ProjectCard({ planet, project, show, showMaker }: ProjectCardPro
           <ProjectBlocks parts={planet.parts} repoName={project.repoName} />
         </ProjectPicture>
         <span className="planet-card-body">
-          <strong className="planet-card-title">{project.title}</strong>
+          <strong className="planet-card-title" dir="auto">
+            {project.title}
+          </strong>
         </span>
       </button>
       <span className="planet-card-foot planet-card-meta">

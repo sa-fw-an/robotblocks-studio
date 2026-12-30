@@ -40,7 +40,9 @@ export function PlaylistCard({ planet, playlist }: PlaylistCardProps): ReactNode
           <QuietPicture planet={planet} {...cover} />
         )}
         <span className="planet-card-body">
-          <strong className="planet-card-title">{name}</strong>
+          <strong className="planet-card-title" dir="auto">
+            {name}
+          </strong>
           <span className="planet-card-meta">
             {find('count').replace('{count}', String(projectCount))}
           </span>
