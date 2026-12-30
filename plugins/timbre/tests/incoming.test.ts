@@ -49,3 +49,13 @@ test("an incoming player of the project's own timbre keeps playing it", () => {
     adjust(project, { ...incoming, blocks: { p1: incoming.blocks.p1 ?? { name: '' } } }),
   ).toEqual([]);
 });
+
+test('an incoming timbre with a block plugged into its name is left as it is', () => {
+  const incoming = timbreProject('Bell');
+  const top = incoming.blocks.top ?? { name: '' };
+  const plugged = { ...top, slots: { ...top.slots, name: { block: 'w1' } } };
+
+  expect(adjust(incoming, { ...incoming, blocks: { ...incoming.blocks, top: plugged } })).toEqual(
+    [],
+  );
+});
