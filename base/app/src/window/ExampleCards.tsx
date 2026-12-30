@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Icon } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
@@ -17,14 +17,25 @@ type ExampleCardsProps = {
 
 type CardPictureProps = { picture: string | undefined; openingWords: string | undefined };
 
-// The title names the card, so its picture has no words of its own.
+// The title names the card, so its picture has no words of its own. Offline, one this browser hasn't kept can't load.
 function CardPicture({ picture, openingWords }: CardPictureProps) {
+  const [isBroken, setIsBroken] = useState(false);
   return (
     <span className="rbs-example-picture">
-      {picture === undefined ? (
+      {picture === undefined || isBroken ? (
         <Icon name="examples" />
       ) : (
-        <img src={picture} alt={''} loading="lazy" decoding="async" width={320} height={240} />
+        <img
+          src={picture}
+          alt={''}
+          loading="lazy"
+          decoding="async"
+          width={320}
+          height={240}
+          onError={() => {
+            setIsBroken(true);
+          }}
+        />
       )}
       {openingWords !== undefined && <span className="rbs-example-opening">{openingWords}</span>}
     </span>
