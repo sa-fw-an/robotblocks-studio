@@ -54,7 +54,7 @@ async function openRemix(
   const { problem, isReplaced } = await openAndWatch(api, () =>
     openSaveFile(api, remixedToSave(remix.save), title),
   );
-  // The copy is mine either way, so it is in My projects even when nothing opened, or it merged.
+  // The copy is mine either way, so it is in My Projects even when nothing opened, or it merged.
   const tracks = problem === undefined && isReplaced ? api.program.read().id : null;
   const made = { repoName: remix.repoName, title, account: remix.account };
   const credit = { repoName: source.repoName, title: source.title };

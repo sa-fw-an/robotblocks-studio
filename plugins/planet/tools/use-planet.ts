@@ -64,7 +64,7 @@ export type Planet = PlanetActions & {
   hush: () => void;
 };
 
-// What Explore and My projects' buttons do with a whole project.
+// What Explore and My Projects' buttons do with a whole project.
 function projectActions(parts: TaskParts, run: Run) {
   return {
     open: (project: NamedProject) => {

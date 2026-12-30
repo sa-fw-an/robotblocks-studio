@@ -39,7 +39,7 @@ test('offline, a tracked project waits as a draft, and is made on Planet once ba
     repoName: 'Bus-song',
   });
   const again = await openPlanetMenu(page);
-  await again.getByRole('menuitem', { name: 'My projects' }).click();
+  await again.getByRole('menuitem', { name: 'My Projects' }).click();
   await expect((await planetPage(page)).getByText('Hidden', { exact: true })).toBeVisible();
 });
 
@@ -52,7 +52,7 @@ test('Remove takes back a project that waits, and Escape still closes the page',
   await context.setOffline(true);
   await trackProject(page, 'Bus song');
   const menu = await openPlanetMenu(page);
-  await menu.getByRole('menuitem', { name: 'My projects' }).click();
+  await menu.getByRole('menuitem', { name: 'My Projects' }).click();
   const planet = await planetPage(page);
 
   await planet.getByRole('button', { name: 'Remove' }).click();

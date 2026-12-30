@@ -62,7 +62,7 @@ test('the owner edits the details of a project, then deletes it from Planet', as
   const planet = await explorePlanet(page);
   await openSignIn(page, planet);
   await signInWhenAsked(page);
-  await planet.getByRole('button', { name: 'My projects' }).click();
+  await planet.getByRole('button', { name: 'My Projects' }).click();
 
   await planet.getByRole('button', { name: 'Edit details…' }).click();
   const details = page.getByRole('dialog', { name: 'Edit details' });

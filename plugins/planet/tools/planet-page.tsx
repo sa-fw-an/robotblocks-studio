@@ -189,7 +189,7 @@ function PageBody(props: PageProps): ReactNode {
   );
 }
 
-/** The Planet page over the whole window: Explore everyone's projects, My projects with Time travel, My playlists, or
+/** The Planet page over the whole window: Explore everyone's projects, My Projects with Time travel, My playlists, or
  * one playlist. */
 export function PlanetPage(props: PageProps): ReactNode {
   const { planet } = props;

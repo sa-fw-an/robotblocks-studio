@@ -15,11 +15,11 @@
   },
   "screens": {
     "explore": "Explore",
-    "mine": "My projects"
+    "mine": "My Projects"
   },
   "menu": {
     "explore": "Explore Planet",
-    "mine": "My projects",
+    "mine": "My Projects",
     "track": "Track my project…",
     "saveMoment": "Save this moment…",
     "timeTravel": "Time travel",
@@ -216,7 +216,7 @@
     "opened": "Opened.",
     "notOpened": "Nothing was opened.",
     "remixOpened": "Your remix is open and tracked. It says who made the original.",
-    "remixKept": "Your remix is in My projects.",
+    "remixKept": "Your remix is in My Projects.",
     "tracked": "Tracking started. Every moment you save is kept.",
     "trackWaiting": "You are offline. Tracking starts when you are back online.",
     "shared": "Shared on Planet.",

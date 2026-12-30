@@ -242,7 +242,7 @@ export const TRACKED = {
   recent: [],
 };
 
-/** The Time travel panel of My projects. */
+/** The Time travel panel of My Projects. */
 export function travelPanel(): HTMLElement {
   return screen.getByRole('complementary', { name: 'Time travel' });
 }
