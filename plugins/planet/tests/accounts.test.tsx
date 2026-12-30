@@ -78,6 +78,9 @@ test('Track my project asks for an account, shows the recovery code once, then t
   expect(within(code).getByLabelText<HTMLInputElement>('Recovery code').value).toBe('AAAA-BBBB');
   expect(JSON.stringify(storedMemory())).not.toContain('AAAA-BBBB');
   expect(calls.some((call) => call.path === '/create')).toBe(false);
+  // The code shows only this once, so Escape does not put it away.
+  fireEvent.keyDown(code, { key: 'Escape' });
+  expect(screen.getByRole('dialog', { name: 'Keep your recovery code' })).toBe(code);
   press(code, 'I saved it');
 
   await vi.waitFor(() => {

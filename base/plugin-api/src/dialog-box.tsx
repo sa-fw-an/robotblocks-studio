@@ -23,6 +23,8 @@ export type DialogBoxProps = {
   isDestructive?: boolean;
   // The name of a close button (an X) beside the title. It does what Escape does. Left out, there is none.
   closeWords?: string;
+  // Escape does nothing, for words that show only once and must not go by accident.
+  ignoresEscape?: boolean;
 };
 
 function DialogButtons({
@@ -112,7 +114,9 @@ export function DialogBox(props: DialogBoxProps): ReactNode {
   }, []);
   useContractOnClose(layer);
   const closing = props.cancel ?? props.confirm;
-  const cancelOnEscape = useEscape(layer, closing.press);
+  const cancelOnEscape = useEscape(layer, () => {
+    if (props.ignoresEscape !== true) closing.press();
+  });
   // Drawn on the page itself, so no panel it opened from can clip it or cover it.
   return createPortal(
     <div ref={layer} className="rbs-dialog-layer">
