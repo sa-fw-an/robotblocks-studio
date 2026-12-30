@@ -1,4 +1,5 @@
 import { defineBlock } from '@rbs/plugin-api';
+import { remainderOf } from '../number-maths';
 
 export default defineBlock({
   name: 'mod',
@@ -8,6 +9,6 @@ export default defineBlock({
   slots: { left: { type: 'number', default: 10 }, right: { type: 'number', default: 3 } },
   run(ctx, { left, right }) {
     if (right === 0) return ctx.fail('divideByZero');
-    return left % right;
+    return remainderOf(left, right);
   },
 });

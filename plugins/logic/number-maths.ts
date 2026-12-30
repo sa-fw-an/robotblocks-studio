@@ -1,4 +1,4 @@
-import { fractionToNumber, isFraction, makeFraction } from '@rbs/plugin-api';
+import { exactFraction, fractionToNumber, isFraction, makeFraction } from '@rbs/plugin-api';
 import type { BlockCtx, Fraction } from '@rbs/plugin-api';
 
 // Maths stays exact while both sides are fractions. A plain number is an irrational answer, like 2
@@ -67,4 +67,17 @@ export function divideNumbers(
   if (!isFraction(left) || !isFraction(right)) return toPlainNumber(left) / toPlainNumber(right);
   const [first, second] = [wholePartsOf(left), wholePartsOf(right)];
   return answerOf(first.top * second.bottom, first.bottom * second.top);
+}
+
+/** What is left over after dividing, exact for decimals too: 0.7 holds 0.1 seven times, with 0 left. */
+export function remainderOf(left: number, right: number): number {
+  const [leftFraction, rightFraction] = [exactFraction(left), exactFraction(right)];
+  if (leftFraction === undefined || rightFraction === undefined) return left % right;
+  const [first, second] = [wholePartsOf(leftFraction), wholePartsOf(rightFraction)];
+  return toPlainNumber(
+    answerOf(
+      (first.top * second.bottom) % (second.top * first.bottom),
+      first.bottom * second.bottom,
+    ),
+  );
 }

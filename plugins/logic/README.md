@@ -32,6 +32,7 @@ words too, so `"3.1" + 4` is `"3.14"`; only fraction text like `"1/3"` adds, as 
 project saves a fraction.
 `equal`, `not-equal` and `case` compare numbers by size and anything else as text, so 3 equals `"3"`.
 Beside a number, fraction text like `"1/4"` is a number too, so it equals 0.25.
+`mod` is exact for decimals too, so `0.7 mod 0.1` is 0.
 An answer too big to hold, like `1e200 times 1e200`, stops the thread with "There's no answer
 for that" instead of giving Infinity.
 

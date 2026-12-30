@@ -100,6 +100,11 @@ test('mod gives back what is left over', () => {
   expect(runBlock(mod, makeFakeWorld(), { left: 10, right: 3 })).toBe(1);
 });
 
+test('mod counts decimals exactly: nothing is left of 1 ÷ 0.1', () => {
+  expect(runBlock(mod, makeFakeWorld(), { left: 1, right: 0.1 })).toBe(0);
+  expect(runBlock(mod, makeFakeWorld(), { left: -0.7, right: 0.2 })).toBe(-0.1);
+});
+
 test('mod fails kindly when dividing by zero', () => {
   expect(() => runBlock(mod, makeFakeWorld(), { left: 10, right: 0 })).toThrow(FakeFailure);
 });
