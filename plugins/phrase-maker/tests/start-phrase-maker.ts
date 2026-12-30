@@ -1,6 +1,6 @@
 import { makeBaseStandIns } from '@rbs/kernel';
 import type { CatalogEntry } from '@rbs/kernel';
-import type { EditStep, ProgramApi, Project } from '@rbs/plugin-api';
+import type { BlockId, EditStep, ProgramApi, Project } from '@rbs/plugin-api';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import {
   makePlugin,
@@ -18,6 +18,8 @@ import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 /** Everything the plugin asked of its stand-ins, so tests can check it. */
 type Asked = {
   applied: EditStep[];
+  // The blocks it asked the editor to show.
+  shown: BlockId[];
   notes: Omit<NoteBooking, 'at'>[];
   hits: Omit<HitBooking, 'at'>[];
 };
@@ -110,10 +112,11 @@ export async function startPhraseMaker(
     musicKey = F_MAJOR_KEY,
   }: { hasTurtle?: boolean; musicKey?: MusicKeyService } = {},
 ) {
-  const record: Asked = { applied: [], notes: [], hits: [] };
+  const record: Asked = { applied: [], shown: [], notes: [], hits: [] };
   const base = makeBaseStandIns();
   base.findText = findEnglish;
   const shown = { project };
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = makeFakeProgram(shown, record);
   const sound = makeFakeSound(record, hasDrums);
   const kernel = await startWithBase(

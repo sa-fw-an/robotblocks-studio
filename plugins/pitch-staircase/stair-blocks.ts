@@ -1,3 +1,4 @@
+import { applyAndShow } from '@rbs/plugin-api';
 import type { BlockId, NewBlock, PluginApi } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -48,7 +49,8 @@ export function saveStairs(
   const key = api.services.get<MusicKeyService>('music.key');
   const word = api.text.find('actionName');
   const blocks = stairs.map((stair) => stairBlock(stair, key));
-  api.program.apply(
+  applyAndShow(
+    api,
     tools.addActionStep(
       api.program.read(),
       { word, blocks },

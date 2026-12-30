@@ -13,7 +13,7 @@ export default definePlugin({
       mimeType: 'application/vnd.recordare.musicxml+xml',
       async run(project, ctx) {
         const scoreService = ctx.api.services.get<ScoreService>('score');
-        const score = await scoreService.read(project, ctx);
+        const score = await scoreService.read(project, ctx, 'shared');
         return score === undefined ? undefined : writeMusicXml(score, scoreService.meterNumbers);
       },
     },

@@ -11,6 +11,7 @@
   "nothingRunning": "Nada está rodando. Aperte Executar para ver aqui os valores de cada tartaruga.",
   "caption": "Os valores de cada tartaruga enquanto o programa roda",
   "thread": "Tartaruga",
+  "turtleNumber": "tartaruga {number}",
   "time": "Tempo (s)",
   "yes": "sim",
   "no": "não",

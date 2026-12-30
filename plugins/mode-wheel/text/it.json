@@ -76,7 +76,7 @@
   "changeIt": "Cambialo",
   "hint": "Clicca un gradino sulla ruota per aggiungerlo o toglierlo. Il do resta sempre.",
   "status": "{mode}: note {count}, passi {gaps}",
-  "made": "Blocchi del modo creati. Annulla li toglie.",
+  "made": "Blocchi del modo creati. Annulla nella barra in alto li toglie.",
   "exportScala": "Salva come file .scl",
   "exportJson": "Salva come file .json",
   "importMode": "Importa un file .scl o .json",

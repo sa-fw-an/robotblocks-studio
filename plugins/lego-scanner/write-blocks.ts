@@ -1,4 +1,4 @@
-import { fractionToText, makeFraction } from '@rbs/plugin-api';
+import { applyAndShow, fractionToText, makeFraction } from '@rbs/plugin-api';
 import type { BlockId, NewBlock, PluginApi, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -96,7 +96,8 @@ export function saveNotes(
   const spelled = spellRows(rows, reader, api.services.get<MusicKeyService>('music.key'));
   const blocks = tiedNoteBlocks(notes, spelled, columnCount);
   const word = api.text.find('actionName');
-  api.program.apply(
+  applyAndShow(
+    api,
     tools.addActionStep(api.program.read(), { word, blocks }, 'lego-scanner.steps.save', toolBlock),
   );
 }

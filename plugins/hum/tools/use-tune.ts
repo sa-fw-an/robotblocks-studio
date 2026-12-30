@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useRedrawOnProjectChange } from '@rbs/plugin-api';
+import { showMade, useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { PlainValue, ToolProps } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicTempoService } from '../../music/services';
 import type { ToolsService } from '../../tools/services';
@@ -36,6 +36,7 @@ export function useTune({ api, toolWindow }: ToolProps) {
     });
     setMade(written.made);
     toolWindow.saveWork(tuneToSave(tune, written.made), written.step);
+    showMade(api, written.made);
   };
   return { ...tune, change, makeBlocks, isUpdate: stillMade.length > 0 };
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
+import { applyAndShow, ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolAction, ToolProps, ToolWindow } from '@rbs/plugin-api';
 import type { MusicKeyService, MusicPitchesService } from '../music/services';
 import type { ToolsService } from '../tools/services';
@@ -37,7 +37,8 @@ function makeMatrixBlocks(api: PluginApi, matrix: Matrix, toolBlock: BlockId | u
   });
   if (blocks.length === 0) return;
   const tools = api.services.get<ToolsService>('tools');
-  api.program.apply(
+  applyAndShow(
+    api,
     tools.addStackStep(api.program.read(), blocks, 'pitch-drum-matrix.steps.makeDrums', toolBlock),
   );
 }

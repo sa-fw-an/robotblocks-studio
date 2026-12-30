@@ -125,6 +125,7 @@ test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler'
   fireEvent.click(screen.getByRole('menuitem', { name: 'Save drum machine' }));
 
   expect(asked.applied).toHaveLength(1);
+  expect(asked.shown).toEqual(asked.applied[0]?.focus.slice(0, 1));
   const actions = asked.applied[0]?.changes.filter((change) => change.kind === 'addStack');
   expect(actions).toHaveLength(2);
 });
@@ -136,7 +137,7 @@ test('after Save rhythms the status line says what it made, until a ruler change
   const made = screen.getByRole('status').textContent;
   fireEvent.click(piece('kick, piece 1, 1'));
 
-  expect(made).toBe('Made the rhythm action. Undo takes it back.');
+  expect(made).toBe('Made the rhythm action. Undo in the top bar takes it back.');
   expect(screen.getByRole('status').textContent).not.toBe(made);
 });
 
@@ -147,7 +148,7 @@ test('after Save drum machine the status line says what it made', async () => {
   fireEvent.click(screen.getByRole('menuitem', { name: 'Save drum machine' }));
 
   expect(screen.getByRole('status').textContent).toBe(
-    'Made the drum machine actions. Undo takes them back.',
+    'Made the drum machine actions. Undo in the top bar takes them back.',
   );
 });
 

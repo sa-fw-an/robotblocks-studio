@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { applyAndShow } from '@rbs/plugin-api';
 import type { BlockId, EditStep, PluginApi, Project, ToolWindow } from '@rbs/plugin-api';
 import { readRulers } from '../read-setup';
 import type { Ruler, RulerCell } from '../rulers';
@@ -43,7 +44,7 @@ function saveRulers(
     rhythm: api.text.find('tool.rhythmName'),
     drumAction: api.text.find('tool.drumAction'),
   };
-  api.program.apply(makeStep(project, rulers, words, openedFrom));
+  applyAndShow(api, makeStep(project, rulers, words, openedFrom));
 }
 
 // The window keeps the rulers shown for its tool block, so closing and opening it again brings them back.

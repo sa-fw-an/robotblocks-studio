@@ -4,7 +4,7 @@ import { forgetAddedDesigns, registerDesigns, registerWorkedOutDesigns } from '.
 import { STARTING_NOTES } from './starting-notes';
 import { TIMBRE_BLOCKS } from './timbre-blocks';
 import { TimbreTool } from './tools/timbre-tool';
-import { adjustIncoming } from './incoming';
+import { adjustIncoming, followNewNames } from './incoming';
 import { upgrades } from './upgrades';
 
 // The note alone, then its second and third harmonics, each softer.
@@ -32,6 +32,7 @@ export default definePlugin({
     },
   ],
   adjustIncoming,
+  addToStep: followNewNames,
   upgrades,
   tools: [
     {

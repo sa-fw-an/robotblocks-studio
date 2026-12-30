@@ -243,3 +243,11 @@ test('a pickup as long as a bar is no pickup', () => {
 
   expect(score.threads[0]?.notes.map((note) => note.bar)).toEqual([1, 2]);
 });
+
+test('a program that starts thousands of threads does not slow the score down', () => {
+  const started: SentMessage = { name: 'run.threadStarted', data: { name: 'one', stack: 's1' } };
+
+  const score = hearAll(Array.from({ length: 100_000 }, () => started));
+
+  expect(score.threads).toHaveLength(100_000);
+});

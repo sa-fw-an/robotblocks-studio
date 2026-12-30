@@ -1,5 +1,12 @@
 import { makeBaseStandIns } from '@rbs/kernel';
-import type { AddedFile, EditStep, Project, ProjectAsset, ProjectBlock } from '@rbs/plugin-api';
+import type {
+  BlockId,
+  AddedFile,
+  EditStep,
+  Project,
+  ProjectAsset,
+  ProjectBlock,
+} from '@rbs/plugin-api';
 import { EMPTY_PROJECT } from '../../../base/plugin-api/tests/empty-project';
 import {
   makePlugin,
@@ -44,6 +51,8 @@ type Calls = {
   previews: Omit<NoteBooking, 'at'>[];
   stored: AddedFile[];
   steps: EditStep[];
+  // The blocks it asked the editor to show.
+  shown: BlockId[];
 };
 
 function makeFakeSound(calls: Calls): SoundService {
@@ -120,12 +129,21 @@ vi.stubGlobal('OfflineAudioContext', FakeDecoder);
 
 /** Starts sampler with only its needs, over a project the test can swap. Stored files come back as the voice file. */
 export async function startSampler(project: Project, isMicRefused = false) {
-  const calls: Calls = { mic: [], registered: [], loaded: [], previews: [], stored: [], steps: [] };
+  const calls: Calls = {
+    mic: [],
+    registered: [],
+    loaded: [],
+    previews: [],
+    stored: [],
+    steps: [],
+    shown: [],
+  };
   const sound = makeFakeSound(calls);
   const mic = makeFakeMic(calls, isMicRefused);
   const shown = { project };
   const base = makeBaseStandIns();
   base.findText = (fullKey) => fullKey;
+  base.tools.showBlock = (id) => calls.shown.push(id);
   base.program = {
     read: () => shown.project,
     apply: (step) => calls.steps.push(step),
