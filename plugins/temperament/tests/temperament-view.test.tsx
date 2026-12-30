@@ -111,6 +111,13 @@ test('in F major the base pitch list names the black key below B ti flat, and Ma
   expect(record.written[0]?.[0]?.slots?.base).toEqual({ name: 'Bb', octave: 4 });
 });
 
+test('a step on its semitone is 0.0 cents off, never -0.0', async () => {
+  await showTemperament();
+
+  const offs = nearestWords().map((words) => words.split(' ').at(-1));
+  expect(new Set(offs)).toEqual(new Set(['+0.0']));
+});
+
 test('in F major the table names the nearest equal semitone of step 10 from C ti flat', async () => {
   await showTemperament();
 

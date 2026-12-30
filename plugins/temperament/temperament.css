@@ -96,8 +96,19 @@
   white-space: nowrap;
 }
 
+/* The headings wrap, so the last column stays in the window. */
+.rbs-tool-body .temperament-table thead th {
+  white-space: normal;
+  vertical-align: bottom;
+}
+
 .temperament-table input {
-  width: 6.5rem;
+  width: 5.5rem;
+}
+
+/* Cents are never longer than 1200.0. */
+.temperament-table td:nth-of-type(2) input {
+  width: 4.5rem;
 }
 
 .rbs-tool-body .temperament-table th button {
