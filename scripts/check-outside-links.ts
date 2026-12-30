@@ -21,11 +21,13 @@ const ALLOWED_STARTS = [
   'http://www.ellak.gr/fonts/MgOpen/license.html', // the licence's address, inside the same font
 ];
 
-/** Every outside address in a built file that is not on the allow list, or the server address the app is built with. */
-export function findOutsideLinks(fileText: string, serverAddress?: string): string[] {
+/** Every outside address in a built file that is not on the allow list, or one the app is built with. */
+export function findOutsideLinks(fileText: string, builtWith: readonly string[] = []): string[] {
   // The page's policy names only the origin, like https://server.example, so that is what is allowed.
-  const hasServer = serverAddress !== undefined && URL.canParse(serverAddress);
-  const allowed = hasServer ? [...ALLOWED_STARTS, new URL(serverAddress).origin] : ALLOWED_STARTS;
+  const origins = builtWith
+    .filter((link) => URL.canParse(link))
+    .map((link) => new URL(link).origin);
+  const allowed = [...ALLOWED_STARTS, ...origins];
   const links = fileText.match(LINK) ?? [];
   return links.filter(
     (link) => !THIS_COMPUTER.test(link) && !allowed.some((start) => link.startsWith(start)),
@@ -38,11 +40,12 @@ function listTextFiles(folder: string): string[] {
 }
 
 // Run after the build: `node scripts/check-outside-links.ts apps/studio/dist`.
-// The app's build passes `--env-file-if-exists=.env.local`, so a server address set there, or by the shell, is allowed.
+// The app's build passes `--env-file-if-exists=.env.local`, so the server's address and the app's own, set there or by the shell, are allowed.
 function checkFolder(folder: string): void {
+  const { VITE_RBS_SERVER = '', VITE_RBS_SITE = '' } = process.env;
   for (const path of listTextFiles(folder)) {
     const fileText = readFileSync(path, 'utf8');
-    for (const link of findOutsideLinks(fileText, process.env.VITE_RBS_SERVER)) {
+    for (const link of findOutsideLinks(fileText, [VITE_RBS_SERVER, VITE_RBS_SITE])) {
       process.stderr.write(`${path}  links outside the app: ${link}\n`);
       process.exitCode = 1;
     }

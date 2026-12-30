@@ -45,7 +45,7 @@ The deploy is `.github/workflows/deploy.yml`. On every push to `main` (every mer
 
 There is no `gh-pages` branch. The built files go straight from the workflow to GitHub Pages.
 
-The app uses relative paths, so the same build works on any host and in any folder.
+The app uses relative paths, so the same build works on any host and in any folder. Only the picture a shared link shows needs the whole address, `VITE_RBS_SITE`. The deploy takes it from GitHub Pages. Building for another host, set it yourself: `VITE_RBS_SITE=https://app.example.org pnpm build`. Without it, a shared link shows words and no picture.
 
 ## The server the live app calls
 
