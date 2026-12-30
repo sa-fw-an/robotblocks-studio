@@ -45,7 +45,7 @@
 /* The title leads; when it was last changed sits under it, muted. */
 .rbs-project-words {
   display: flex;
-  flex: 1 1 12rem;
+  flex: 1 1 11rem;
   flex-direction: column;
   min-width: 0;
 }
