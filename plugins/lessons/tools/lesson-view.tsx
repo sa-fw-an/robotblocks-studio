@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
+import { lessonBox } from '../drafts';
+import type { DraftKeeper } from '../drafts';
 import { lessonKey } from '../lesson';
 import type { Lesson } from '../lesson';
 import { findLesson } from '../lessons';
@@ -19,6 +21,7 @@ type Find = (key: string) => string;
 /** What one lesson's view needs: the lesson, what is kept, the status line, and where to go next. */
 type LessonViewProps = LessonParts & {
   kept: Kept;
+  drafts: DraftKeeper;
   status: Status;
   goBack: () => void;
   openLesson: (lesson: Lesson) => void;
@@ -94,6 +97,7 @@ function LessonActions({ props, find, check }: LessonActionsProps): ReactNode {
 export function LessonView(props: LessonViewProps): ReactNode {
   const find = (key: string) => props.api.text.find(key);
   const checks = useLessonChecks(props);
+  const box = lessonBox(props.lesson.number);
   const isWaiting = props.status.missingPlugins !== undefined;
   const statusLine = (
     <ToolStatusLine words={props.status.words} isProblem={props.status.isProblem} />
@@ -110,7 +114,15 @@ export function LessonView(props: LessonViewProps): ReactNode {
       <div className="rbs-tool-recipe-body rbs-lessons-body">
         {checks.result !== undefined && <CheckResultCard result={checks.result} />}
         {checks.isPrompting && (
-          <JournalPrompt find={find} save={checks.saveMemory} skip={checks.skip} />
+          <JournalPrompt
+            find={find}
+            text={props.drafts.read(box) ?? ''}
+            setText={(text) => {
+              props.drafts.write(box, text);
+            }}
+            save={checks.saveMemory}
+            skip={checks.skip}
+          />
         )}
         <LessonBody props={props} find={find} />
       </div>

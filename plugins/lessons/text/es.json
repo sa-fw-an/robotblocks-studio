@@ -97,7 +97,11 @@
     "edit": "Editar",
     "added": "Añadido a tu libro.",
     "updated": "Tu Libro de Exploración recuerda la versión nueva.",
-    "removed": "Quitado de tu libro."
+    "removed": "Quitado de tu libro.",
+    "deleteNoteTitle": "¿Borrar esta nota?",
+    "deleteNoteQuestion": "«{title}» y todo lo que escribiste en ella desaparece para siempre.",
+    "deleteEntryTitle": "¿Borrar esta entrada?",
+    "deleteEntryQuestion": "Lo que escribiste aquí desaparece para siempre."
   },
   "story": {
     "title": "Las Islas de la Melodía Perdida",

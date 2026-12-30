@@ -97,7 +97,11 @@
     "edit": "Edit",
     "added": "Added to your book.",
     "updated": "Your change is saved.",
-    "removed": "Removed from your book."
+    "removed": "Removed from your book.",
+    "deleteNoteTitle": "Delete this note?",
+    "deleteNoteQuestion": "“{title}” and everything written in it goes away for good.",
+    "deleteEntryTitle": "Delete this entry?",
+    "deleteEntryQuestion": "What you wrote here goes away for good."
   },
   "story": {
     "title": "The Lost Melody Islands",

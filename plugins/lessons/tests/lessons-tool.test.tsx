@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import type { Project } from '@rbs/plugin-api';
 import { afterEach, expect, test } from 'vitest';
 import { readKept } from '../read-kept';
@@ -127,4 +127,54 @@ test('the main button starts the quest, and continues it once a lesson is done',
   showLessons({ saved: { progress: { lessons: { '1': { isDone: true, badges: [] } } } } });
 
   expect(screen.getByRole('button', { name: 'Continue the quest' })).toBeTruthy();
+});
+
+const MEMORY = { id: 't1', text: 'Kick first', changed: '2026-10-01T09:00:00Z' };
+const DRUMS = { id: 'n1', title: 'Drums', changed: MEMORY.changed, thoughts: [MEMORY] };
+
+function showDrumsNote() {
+  const shown = showLessons({ saved: { journal: { lessonPages: {}, notePages: [DRUMS] } } });
+  press('Explorer Journal');
+  press(/Drums/);
+  const readNotes = () => readKept(shown.kept.at(-1)).journal.notePages;
+  return { ...shown, readNotes };
+}
+
+test('deleting a thought asks first, and Cancel keeps it', () => {
+  const { kept, readNotes } = showDrumsNote();
+
+  press('Delete');
+  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Cancel' }));
+  expect(kept).toEqual([]);
+
+  press('Delete');
+  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Delete' }));
+  expect(readNotes()[0]?.thoughts).toEqual([]);
+});
+
+test('deleting a note asks first', () => {
+  const { kept, readNotes } = showDrumsNote();
+
+  press('More actions');
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Delete note' }));
+  expect(kept).toEqual([]);
+
+  const question = screen.getByRole('alertdialog', { name: 'Delete this note?' });
+  fireEvent.click(within(question).getByRole('button', { name: 'Delete' }));
+  expect(readNotes()).toEqual([]);
+});
+
+test('a thought being written is still there after going back, and after a reload', () => {
+  const { kept } = showDrumsNote();
+  fireEvent.change(screen.getByLabelText('Add another thought'), { target: { value: 'Snare' } });
+
+  press('My Explorer Journal');
+  press(/Drums/);
+  expect(screen.getByLabelText('Add another thought')).toHaveProperty('value', 'Snare');
+
+  cleanup();
+  showLessons({ saved: kept.at(-1) });
+  press('Explorer Journal');
+  press(/Drums/);
+  expect(screen.getByLabelText('Add another thought')).toHaveProperty('value', 'Snare');
 });

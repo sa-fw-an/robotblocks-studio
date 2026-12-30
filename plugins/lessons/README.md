@@ -32,9 +32,10 @@ writing is never required.
 | 10 | Singing Stones | two turtles that each play a note when clicked |
 
 **The Explorer Journal** has a page for each finished lesson, with what it taught and the
-learner's memories, and the learner's own note pages (`journal.ts`, `tools/journal-*.tsx`).
+learner's memories, and the learner's own note pages (`journal.ts`, `tools/journal-*.tsx`). Deleting a page or an entry asks
+first. Words typed but not saved yet are kept as drafts (`drafts.ts`).
 
-**Progress and the journal** are kept in this browser through the tool's saved value (a user
+**Progress, the journal and its drafts** are kept in this browser through the tool's saved value (a user
 setting), never in the project (`read-kept.ts` checks each field as it reads it back).
 
 ## Needs
