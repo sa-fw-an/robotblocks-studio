@@ -270,3 +270,16 @@
   border-radius: var(--rbs-radius-panel);
   list-style: none;
 }
+
+/* A project's title keeps to one line. It is cut with "…" at its own language's end, and starts where the page's words do. */
+.rbs-home-continue-title,
+.rbs-home-project-title,
+.rbs-project-title,
+.rbs-title-words {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Chrome and Safari know only the first name. */
+  text-align: -webkit-match-parent;
+  text-align: match-parent;
+}

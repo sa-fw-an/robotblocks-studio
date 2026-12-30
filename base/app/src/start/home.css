@@ -122,15 +122,9 @@
 
 .rbs-home-continue-title {
   max-width: 100%;
-  overflow: hidden;
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: var(--rbs-weight-strong);
   letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  /* Chrome and Safari know only the first name. */
-  text-align: -webkit-match-parent;
-  text-align: match-parent;
 }
 
 /* It looks like the main button, though the whole card is the one button. */
