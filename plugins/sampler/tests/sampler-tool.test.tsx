@@ -18,9 +18,9 @@ const VOICE = {
   slots: { name: 'voice', file: { asset: 'a1' }, pitch: 'A', octave: 3 },
 };
 
-async function showTool(project: Project, isMicRefused = false) {
+async function showTool(project: Project, isMicRefused = false, toolWindow = TOOL_WINDOW) {
   const started = await startSampler(project, isMicRefused);
-  render(<SamplerTool api={started.kernel.apiFor('sampler')} toolWindow={TOOL_WINDOW} />);
+  render(<SamplerTool api={started.kernel.apiFor('sampler')} toolWindow={toolWindow} />);
   return started;
 }
 
@@ -179,6 +179,18 @@ test('a refused microphone says so and records nothing', async () => {
   expect(said.getAttribute('role')).toBe('status');
   expect(said.hasAttribute('data-problem')).toBe(true);
   expect(calls.steps).toEqual([]);
+});
+
+test('a recording still going is unsaved work until it stops', async () => {
+  const setUnsavedWork = vi.fn();
+  await showTool(samplerProject([VOICE]), false, { ...TOOL_WINDOW, setUnsavedWork });
+
+  fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.record' }));
+  await screen.findByText('sampler.tool.recording');
+  expect(setUnsavedWork).toHaveBeenLastCalledWith(true);
+  fireEvent.click(screen.getByRole('button', { name: 'sampler.tool.stopRecording' }));
+
+  expect(setUnsavedWork).toHaveBeenLastCalledWith(false);
 });
 
 test('closing the tool while recording lets go of the microphone', async () => {

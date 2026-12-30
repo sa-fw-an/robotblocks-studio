@@ -6,6 +6,7 @@ import {
   ToolActions,
   ToolStatusLine,
   useRedrawOnProjectChange,
+  useUnsavedWork,
 } from '@rbs/plugin-api';
 import type {
   BlockId,
@@ -13,6 +14,7 @@ import type {
   Project,
   ToolProps,
   ToolAction,
+  ToolWindow,
   ToolStatusLineProps,
 } from '@rbs/plugin-api';
 import type { SoundService } from '../../sound/services';
@@ -78,6 +80,7 @@ function playPitch({ api, sample }: ControlProps): void {
 }
 
 type SamplerPartsProps = ControlProps & {
+  toolWindow: ToolWindow;
   isMade: boolean;
   clearMade: () => void;
 };
@@ -141,6 +144,8 @@ function SamplerParts(props: SamplerPartsProps): ReactNode {
   const { api, sample } = props;
   const find = (key: string) => api.text.find(key);
   const recorder = useRecorder(props);
+  // A recording still going is lost when the window closes, so it asks first.
+  useUnsavedWork(props.toolWindow, recorder.state === 'recording');
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
@@ -198,6 +203,7 @@ export function SamplerTool({ api, toolWindow }: ToolProps): ReactNode {
   return (
     <SamplerParts
       api={api}
+      toolWindow={toolWindow}
       top={top}
       sample={readSample(project, block)}
       isMade={isMade}
