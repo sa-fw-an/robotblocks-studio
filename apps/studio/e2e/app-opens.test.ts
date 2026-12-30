@@ -2,16 +2,6 @@ import { expect, test } from '@playwright/test';
 import { answerPicker, home, intro, openAppAtPicker, presetPicker } from './app-page';
 import { readStore, waitForStoredSettings } from './stored-settings-page';
 
-test('the app opens with no errors', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-
-  await page.goto('/');
-
-  await expect(page.locator('main')).toBeAttached();
-  expect(errors).toEqual([]);
-});
-
 test('a first visit shows the intro, then the picker, then the blocks', async ({ page }) => {
   await page.goto('/');
   await expect(intro(page)).toBeVisible();

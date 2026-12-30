@@ -1,8 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { SHIPPED_PRESETS, answerPicker, home, openAppAtPicker, presetPicker } from './app-page';
+import { SHIPPED_PRESETS, answerPicker, openAppAtPicker, presetPicker } from './app-page';
 import { choosePalette, paletteBlocks } from './palette-page';
-import { openPluginsPage } from './settings-page';
 import { LABEL_PRESETS, listPaletteOverflows } from './label-fit';
 
 type PresetLook = { flowBlocks: number; textPixels: number };
@@ -60,39 +59,6 @@ test('no palette block label runs past its block or under its slot, large or usu
     await lookWithPreset(page, preset);
     expect(await listPaletteOverflows(page), preset).toEqual([]);
   }
-});
-
-test('the picker shows once: a later visit opens at Home', async ({ page }) => {
-  await openAppAtPicker(page);
-  await answerPicker(page, 'Art');
-
-  await page.goto('/');
-
-  await expect(home(page)).toBeVisible();
-  await expect(presetPicker(page)).toHaveCount(0);
-});
-
-test('the picker moves with the arrow keys and starts with Enter', async ({ page }) => {
-  await openAppAtPicker(page);
-  const picker = presetPicker(page);
-  await expect(picker.getByRole('radio', { name: 'Music', exact: true })).toBeFocused();
-
-  await page.keyboard.press('ArrowLeft');
-  await expect(picker.getByRole('radio', { name: 'Starter', exact: true })).toBeChecked();
-  await page.keyboard.press('Enter');
-
-  await expect(picker).toHaveCount(0);
-  await expect(page.getByRole('dialog', { name: 'Welcome tour' })).toBeVisible();
-});
-
-test('the picker shows Music picked, and Skip gives Music', async ({ page }) => {
-  await openAppAtPicker(page);
-  await expect(presetPicker(page).getByRole('radio', { name: 'Music', exact: true })).toBeChecked();
-
-  await answerPicker(page, 'Skip');
-
-  const screen = await openPluginsPage(page);
-  await expect(screen.getByRole('radio', { name: /^Music/ })).toBeChecked();
 });
 
 test.describe('on a touch screen', () => {

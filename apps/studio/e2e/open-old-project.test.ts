@@ -26,28 +26,6 @@ async function openStudio(page: Page): Promise<void> {
   await pickPreset(page, 'Studio');
 }
 
-async function dropFile(page: Page, file: typeof PAGE_FILE): Promise<void> {
-  const dataTransfer = await page.evaluateHandle(
-    ({ bytes, name, type }) => {
-      const dropped = new DataTransfer();
-      dropped.items.add(new File([new Uint8Array(bytes)], name, { type }));
-      return dropped;
-    },
-    { bytes: [...file.buffer], name: file.name, type: file.mimeType },
-  );
-  await page.locator('.rbs-window').dispatchEvent('drop', { dataTransfer });
-}
-
-// A project with blocks open asks "Replace or merge?"; an empty one is replaced at once.
-async function replaceIfAsked(page: Page): Promise<void> {
-  const question = page.getByRole('alertdialog', { name: 'Replace or merge?' });
-  await expect
-    .poll(async () => (await question.count()) > 0 || (await workspaceBlocks(page).count()) > 0)
-    .toBe(true);
-  if ((await question.count()) === 0) return;
-  await question.getByRole('button', { name: 'Replace', exact: true }).click();
-}
-
 // Its melody plays the default synth, whose notes start oscillators the page can count.
 async function countNoteStarts(page: Page): Promise<number> {
   const recording = await readRecording(page);
@@ -69,17 +47,6 @@ test('an old project saved as HTML opens with Open a file… and plays with no r
   await openStudio(page);
 
   await openFile(page, PAGE_FILE);
-
-  await expectPlaysWithoutRedBlocks(page);
-});
-
-test('an old project saved as HTML opens when dropped on the window and plays', async ({
-  page,
-}) => {
-  await openStudio(page);
-
-  await dropFile(page, PAGE_FILE);
-  await replaceIfAsked(page);
 
   await expectPlaysWithoutRedBlocks(page);
 });

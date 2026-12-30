@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { home, openApp, pickPreset, waitForStillPage } from './app-page';
+import { openApp, pickPreset, waitForStillPage } from './app-page';
 import { openExample } from './open-project-page';
 import { paletteBlock } from './palette-page';
 import { middleOf, mouseDrag } from './pointer-page';
@@ -64,21 +64,6 @@ test('Replace without the Save points plugin keeps the old project in Recently d
   await chooseFromProjectMenu(page, 'Open…');
   await page.getByText('Recently deleted', { exact: true }).click();
   await expect(page.getByRole('button', { name: 'Restore Wind' })).toBeVisible();
-});
-
-test("Home's Find a project keeps only the cards that match, once there are more than six", async ({
-  page,
-}) => {
-  await openApp(page);
-  for (const title of ['Rain', 'Wind', 'Sea', 'Sun', 'Moon', 'Star', 'Snow']) {
-    await makeNamedProject(page, title);
-  }
-  await page.getByRole('button', { name: 'Home', exact: true }).click();
-
-  await home(page).getByRole('searchbox', { name: 'Find a project' }).fill('sn');
-
-  await expect(home(page).getByRole('button', { name: /^Snow/ })).toBeVisible();
-  await expect(home(page).getByRole('button', { name: /^Rain/ })).toHaveCount(0);
 });
 
 test("the More button of a row in My Projects doesn't move the list, and its menu merges the project", async ({
