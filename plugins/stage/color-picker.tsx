@@ -73,7 +73,7 @@ export function ColorPicker(props: PickerProps): ReactNode {
     props.preview(value);
   };
   return (
-    <div>
+    <div className="rbs-picker-column">
       <div
         role="img"
         aria-label={find('picker.swatch')}
