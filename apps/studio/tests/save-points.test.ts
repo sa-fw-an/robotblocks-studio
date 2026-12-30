@@ -21,6 +21,7 @@ function useSaveFiles(base: Base): void {
       return Promise.resolve({ project });
     },
     openAsNew: () => Promise.reject(new Error('This storage opens nothing')),
+    replaceOpen: () => Promise.reject(new Error('This storage opens nothing')),
   });
 }
 

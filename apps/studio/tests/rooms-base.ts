@@ -49,6 +49,7 @@ export async function startPerson(rooms: FakeRooms): Promise<RoomPerson> {
   base.setStorage({
     saveFile: () => Promise.reject(new Error('Not used here')),
     readFile: () => Promise.reject(new Error('Not used here')),
+    replaceOpen: () => Promise.reject(new Error('Not used here')),
     openAsNew: (text) => {
       const project = JSON.parse(text) as object;
       base.program.open(JSON.stringify({ ...project, id: 'p_joined' }));

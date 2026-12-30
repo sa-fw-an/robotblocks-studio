@@ -380,6 +380,36 @@ test('view state is kept per project, and broken stored values are left out', as
   expect(await storage.appStorage.readUserSettings()).toEqual({});
 });
 
+// The titles and blocks waiting in Recently deleted.
+async function listWaiting(storage: Awaited<ReturnType<typeof startStorage>>['storage']) {
+  const deleted = await storage.listDeletedProjects();
+  const projects = deleted.map(({ project }) => storage.readStoredProject(project.id));
+  return (await Promise.all(projects)).map((project) => [
+    project?.title,
+    Object.keys(project?.blocks ?? {}),
+  ]);
+}
+
+test.each([
+  ['no plugin keeps a copy', undefined, [['Waves', ['b1']]]],
+  ['a plugin kept a copy', () => Promise.resolve(), []],
+  ['the plugin could not keep one', () => Promise.reject(new Error('full')), [['Waves', ['b1']]]],
+])(
+  'Replace, when %s, puts the old project in Recently deleted or not',
+  async (_when, keep, waiting) => {
+    const { storage, program, kernel } = await startStorage();
+    await storage.openLastProject();
+    await storage.renameProject(program.read().id, 'Waves');
+    program.apply(addSwim('b1'));
+    if (keep !== undefined) kernel.apiFor('sea').files.beforeReplace(keep);
+
+    await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
+
+    expect(await listWaiting(storage)).toEqual(waiting);
+    expect(await storage.listProjects()).toHaveLength(1);
+  },
+);
+
 // A page with a change that goes away before its save finishes, and what its database holds.
 async function leaveBeforeSaving(channelName: string) {
   const page = await startStorage(undefined, undefined, channelName);

@@ -79,3 +79,17 @@ test('a new name that does not fit shows as not saved, and is stored once there 
   expect((await storage.listProjects())[0]?.title).toBe('Rain');
   expect(storage.readSaveState()).toBe('saved');
 });
+
+test('Replace does nothing when there is no room to keep the old project', async () => {
+  const { storage, database, program, source } = await startStorage();
+  await storage.openLastProject();
+  source.apply(addSwim('b1'));
+  await messagesDelivered();
+  await storage.flush();
+  const other = JSON.stringify({ ...program.read(), title: 'Rain', stacks: [], blocks: {} });
+  database.failWith = DISK_FULL;
+
+  await expect(storage.replaceOpen(other)).rejects.toBe(DISK_FULL);
+
+  expect(program.read().blocks.b1).toBeDefined();
+});

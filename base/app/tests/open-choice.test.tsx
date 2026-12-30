@@ -59,6 +59,7 @@ test('opening an example while this project has blocks asks Replace, Merge or Ca
   const question = await screen.findByRole('alertdialog', { name: QUESTION });
 
   expect(question.textContent).toContain("this project's settings stay");
+  expect(question.textContent).toContain('waits in Recently deleted for 30 days');
   const buttons = within(question).getAllByRole('button');
   expect(buttons.map((button) => button.textContent)).toEqual(['Cancel', 'Merge', 'Replace']);
   expect(document.activeElement?.textContent).toBe('Replace');

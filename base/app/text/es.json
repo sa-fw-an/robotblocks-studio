@@ -328,7 +328,7 @@
     "examples": {
       "title": "Ejemplos",
       "close": "Cerrar Ejemplos",
-      "intro": "Elige un ejemplo para abrir una copia como proyecto nuevo.",
+      "intro": "Elige un ejemplo para abrir una copia.",
       "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
       "opening": "Abriendo…",
       "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo.",
@@ -636,6 +636,8 @@
     "openChoice": {
       "title": "¿Reemplazar o combinar?",
       "words": "Reemplazar abre {title} en lugar de este proyecto. Combinar añade sus bloques a este proyecto; los ajustes de este proyecto se quedan.",
+      "copyKept": "Antes se guarda una copia de este proyecto.",
+      "copyInRecentlyDeleted": "Una copia de este proyecto espera después {days} días en Borrados hace poco.",
       "replace": "Reemplazar",
       "merge": "Combinar",
       "mergeStep": "Combinar un proyecto"

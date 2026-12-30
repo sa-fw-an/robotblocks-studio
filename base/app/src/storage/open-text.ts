@@ -1,8 +1,10 @@
-import type { Project, ReplaceKeeper } from '@rbs/plugin-api';
+import type { Project } from '@rbs/plugin-api';
 import type { AssetFiles, OpenProblem } from '@rbs/program';
+import { hasToolWork } from '../tools/tool-work';
 import { blobWrites } from './asset-blobs';
 import type { Autosave } from './autosave';
 import { forgetLeftBlankProject, isOpenProjectBlank, isStoredCopyBlank } from './blank-project';
+import { deletedCopyWrites } from './deleted-projects';
 import { unlessDiskFull } from './disk-full';
 import type { LastMomentCopies } from './last-moment-copy';
 import type { OtherTabs } from './other-tabs';
@@ -71,16 +73,32 @@ export async function openAsNewEntry(
   return opened.problems;
 }
 
-// Only a project with blocks the user made has anything worth keeping. Each keeper finishes before the next one starts.
-async function keepOldProject(running: Running, keepers: readonly ReplaceKeeper[], title: string) {
-  const { program } = running;
-  if (program.read().stacks.length === 0 || isOpenProjectBlank(program)) return;
-  for (const keep of keepers) await keep({ title });
+// True once a plugin has kept a copy of the open project. Each keeper finishes before the next one starts.
+async function isKeptByPlugin(running: Running, title: string): Promise<boolean> {
+  let isKept = false;
+  for (const keep of running.replaceKeepers()) {
+    const [answer] = await Promise.allSettled([keep({ title })]);
+    if (answer.status === 'fulfilled') isKept = true;
+  }
+  return isKept;
+}
+
+// A title alone is not worth a copy, but a tool's work is, also in a project with no blocks yet.
+function hasWork(program: Running['program']): boolean {
+  const { stacks, assets } = program.read();
+  if (isOpenProjectBlank(program)) return false;
+  return stacks.length > 0 || assets.length > 0 || hasToolWork(program.read());
+}
+
+// With no plugin's copy, the old project goes to Recently deleted.
+async function keepOldProject(running: Running, title: string): Promise<void> {
+  if (!hasWork(running.program) || (await isKeptByPlugin(running, title))) return;
+  await running.database.write(deletedCopyWrites(saveProjectText(running)));
 }
 
 /** Puts another project into the open one: its blocks, files, title and last change, under the open project's
-    id and creation date, so My Projects keeps one card for it. The plugins' keepers run first, so they can keep a
-    copy of the old one, like a save point, and `app.projectReplaced` tells plugins once it is done. The old device
+    id and creation date, so My Projects keeps one card for it. The old one is kept first: by the plugins' keepers, like
+    a save point, or else in Recently deleted. `app.projectReplaced` tells plugins once it is done. The old device
     file is forgotten: Save writes to it only if it is opened again. */
 export async function replaceOpenProject(
   running: Running,
@@ -97,7 +115,7 @@ export async function replaceOpenProject(
     return openAsNewEntry(running, store.withField(projectText, 'id', newProjectId()), assetFiles);
   }
   const title = store.summaryOf(projectText)?.title ?? '';
-  await keepOldProject(running, running.replaceKeepers(), title);
+  await keepOldProject(running, title);
   const open = running.program.read();
   const withId = store.withField(projectText, 'id', open.id);
   const intoOpen = store.withField(withId, 'created', open.created);

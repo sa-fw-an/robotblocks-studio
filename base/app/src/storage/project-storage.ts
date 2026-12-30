@@ -98,6 +98,8 @@ export type ProjectStorage = DeletedProjectActions & {
   readFile(bytes: Uint8Array): Promise<ReadFileResult>;
   /** Opens project text as its own entry with a new id, for `api.files.openAsNew`. */
   openAsNew(projectText: string): Promise<void>;
+  /** Opens project text in place of the open project, as Replace does, for `api.files.replaceOpen`. */
+  replaceOpen(projectText: string): Promise<void>;
   /** Opens a save file in place of the open project, which keeps its card in My Projects. */
   openFromFile(bytes: Uint8Array): Promise<OpenProblem[]>;
   /** The device file a project was opened from or saved to, so Save can write back to it. */
@@ -109,6 +111,8 @@ export type ProjectStorage = DeletedProjectActions & {
   currentProject(): Project;
   /** True when the open project has nothing the user made in it yet: at most its first blocks. */
   isCurrentBlank(): boolean;
+  /** True when a plugin keeps a copy before Replace, like a save point. Without one, the old project goes to Recently deleted. */
+  hasReplaceKeeper(): boolean;
   /** These add another project's blocks and files to the open one at `at`, as one edit step. */
   mergeProject(id: string, at: Position): Promise<OpenProblem[]>;
   mergeFromFile(bytes: Uint8Array, at: Position): Promise<OpenProblem[]>;
@@ -308,6 +312,9 @@ function makeFileActions(running: Running) {
       const text = store.withField(projectText, 'id', newProjectId());
       await openAsNewEntry(running, text, new Map());
     },
+    replaceOpen: async (projectText: string) => {
+      await replaceOpenProject(running, projectText, new Map());
+    },
     openFromFile: (bytes: Uint8Array) => openFromFile(running, bytes),
     fileHandleOf: (id: string) => fileHandleOf(running.database, id),
     keepFileHandle: (id: string, handle: FileSystemFileHandle) =>
@@ -355,6 +362,7 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
     currentProject: () => parts.program.read(),
     isCurrentBlank: () => isOpenProjectBlank(parts.program),
+    hasReplaceKeeper: () => parts.replaceKeepers().length > 0,
     readSaveState: () => autosave.readSaveState(),
     mergeProject: (id, at) => mergeProject(parts, id, at),
     mergeFromFile: (bytes, at) => mergeFromFile(parts, bytes, at),

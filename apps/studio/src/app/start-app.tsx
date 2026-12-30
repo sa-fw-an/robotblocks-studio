@@ -124,6 +124,7 @@ async function startStorage(
     saveFile: () => storage.saveFile(),
     readFile: (bytes) => storage.readFile(bytes),
     openAsNew: (projectText) => storage.openAsNew(projectText),
+    replaceOpen: (projectText) => storage.replaceOpen(projectText),
   });
   void keepLoadedFilesOffline();
   // At start, before any edit, no undo step can still need a file the projects no longer use.

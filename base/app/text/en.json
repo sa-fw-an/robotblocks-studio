@@ -330,7 +330,7 @@
     "examples": {
       "title": "Examples",
       "close": "Close Examples",
-      "intro": "Pick an example to open a copy of it as a new project.",
+      "intro": "Pick an example to open a copy of it.",
       "missingBlocks": "Some of its blocks aren't in the app yet",
       "opening": "Opening…",
       "openFailed": "This example couldn't be opened. Check you're online, then try again.",
@@ -636,6 +636,8 @@
     "openChoice": {
       "title": "Replace or merge?",
       "words": "Replace opens {title} in place of this project. Merge adds its blocks to this project; this project's settings stay.",
+      "copyKept": "A copy of this project is kept first.",
+      "copyInRecentlyDeleted": "A copy of this project then waits in Recently deleted for {days} days.",
       "replace": "Replace",
       "merge": "Merge",
       "mergeStep": "Merge a project"
