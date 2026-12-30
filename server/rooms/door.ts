@@ -116,6 +116,12 @@ function endWait(room: Room, waiter: Waiter): void {
   if (waiter.lastEvent === undefined) waiter.stream?.end(ENDED_EVENT);
 }
 
+/** Someone waiting gives up, so the host no longer sees them. */
+export function stopWaiting(room: Room, waiter: Waiter): void {
+  endWait(room, waiter);
+  tellHost(room);
+}
+
 /** Forgets those who hung up, waited too long, or have had their answer. */
 export function sweepDoor(room: Room, time: number): void {
   const over = [...room.waiters.values()].filter((waiter) => isOver(waiter, time));

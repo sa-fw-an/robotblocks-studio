@@ -176,6 +176,7 @@ export class FakeRooms {
     if (route === 'leave') return this.leave(body);
     if (route === 'place') this.places.push({ from: body.member ?? '', place: body.place });
     else if (route === 'answer') this.answerAsker(body);
+    else if (route === 'stop-waiting') this.stopWaiting(body);
     else if (route === 'access') this.setEntry(body);
     else if (route === 'remove') this.remove(body.who ?? '');
     else return this.number(body);
@@ -190,6 +191,11 @@ export class FakeRooms {
     const answer: [string, object] = isLetIn ? ['let-in', { pass }] : ['turned-away', {}];
     this.doorAnswers.set(waiting, answer);
     this.sayTo(waiting, ...answer);
+    this.tellMembers();
+  }
+
+  private stopWaiting({ waiting }: FakeBody): void {
+    this.waiting = this.waiting.filter((asker) => asker.waiting !== waiting);
     this.tellMembers();
   }
 

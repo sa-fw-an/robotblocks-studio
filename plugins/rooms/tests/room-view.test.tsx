@@ -109,7 +109,8 @@ test('a room with a password can be made once the password is long enough', asyn
 });
 
 test('someone who waits can stop waiting', async () => {
-  await showRoom({ kind: 'waiting', room: 'room-code-1234567' });
+  const place = { waiting: 'w1', key: 'secret' };
+  await showRoom({ kind: 'waiting', room: 'room-code-1234567', place });
   expect(screen.getByRole('status').textContent).toMatch('Waiting for the host');
 
   fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));

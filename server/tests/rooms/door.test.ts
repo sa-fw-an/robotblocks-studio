@@ -62,6 +62,20 @@ test('an answer given while the stream was closed is told when it opens again', 
   expect((await (await openEvents(doorUrl(address, ada.room, ben))).next())?.name).toBe('let-in');
 });
 
+test('someone who stops waiting is gone from the list the host sees at once', async () => {
+  const { address, ada } = await startAskRoom();
+  const adaStream = await openStream(address, ada);
+  await nextNamed(adaStream, 'asking');
+  const { waiting, key } = await askToJoin(address, ada.room);
+  await nextNamed(adaStream, 'asking');
+
+  const url = `${address}/${ada.room}/stop-waiting`;
+  expect((await post(url, { waiting, key: 'wrong' })).status).toBe(403);
+  expect((await post(url, { waiting, key })).status).toBe(200);
+
+  expect((await nextNamed(adaStream, 'asking')).data).toEqual({ waiting: [] });
+});
+
 test('only the key of the one who waits opens their stream', async () => {
   const { address, ada } = await startAskRoom();
   const ben = await askToJoin(address, ada.room);

@@ -1,5 +1,6 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
+import type { DoorPlace } from './read-answers';
 import type { Access, Member, Places } from './read-people';
 import { readIsHidingPeople } from './remembered';
 import type { RoomLine } from './room-line';
@@ -16,7 +17,7 @@ export type RoomShown =
       problem?: string | undefined;
       isBusy?: boolean;
     }
-  | { kind: 'waiting'; room: string }
+  | { kind: 'waiting'; room: string; place: DoorPlace }
   | {
       kind: 'in';
       room: string;
