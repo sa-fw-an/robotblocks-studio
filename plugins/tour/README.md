@@ -23,7 +23,7 @@ about, built from the window's own pieces (`pictures/`): the toolbar and its men
 (`toolbar-pictures.tsx`), the picker and Home (`start-pictures.tsx`), the side panel and tool
 windows (`panel-pictures.tsx`), the stage (`stage-pictures.tsx`), and the workspace, its menus,
 Settings and the keyboard (`window-pictures.tsx`). The run buttons are the Plugin API's
-`RunButtons`, the very buttons the toolbar shows; a tool window's action bar, chips and status line
+`RunButtons`, the same buttons the toolbar shows; a tool window's action bar, chips and status line
 are the Plugin API's tool recipe parts; icons are the Plugin API's `Icon`; blocks are drawn with the
 block editor's own `drawOutline` and the theme's block colours; the turtle is the turtle plugin's own
 picture, and the app's icon is the one the page gives the browser tab, as the toolbar's Home button
