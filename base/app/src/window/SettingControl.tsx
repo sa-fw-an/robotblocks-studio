@@ -97,9 +97,13 @@ function withValue(options: readonly DropdownOption[], value: string): readonly 
   return [...options, { value, label: value }];
 }
 
+type TextProps = SettingControlProps & {
+  definition: Extract<SettingDefinition, { type: 'text' }>;
+};
+
 // A text with values to pick from is a dropdown; a project text is kept once it is typed; a user's text as typed.
-function TextField(props: SettingControlProps): ReactNode {
-  const { value, label, change } = props;
+function TextField(props: TextProps): ReactNode {
+  const { definition, value, label, change } = props;
   const text = typeof value === 'string' ? value : '';
   if (props.valueOptions !== undefined) {
     return (
@@ -112,7 +116,15 @@ function TextField(props: SettingControlProps): ReactNode {
     );
   }
   if (props.isProject) {
-    return <DraftBox type="text" label={label} kept={text} isAllowed={() => true} keep={change} />;
+    return (
+      <DraftBox
+        type="text"
+        label={label}
+        kept={text}
+        isAllowed={(typed) => definition.isReadable?.(typed) ?? true}
+        keep={change}
+      />
+    );
   }
   return (
     <input
@@ -153,6 +165,6 @@ export function SettingControl(props: SettingControlProps): ReactNode {
     case 'number':
       return <NumberField {...props} />;
     case 'text':
-      return <TextField {...props} />;
+      return <TextField {...props} definition={definition} />;
   }
 }
