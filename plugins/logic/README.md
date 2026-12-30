@@ -30,6 +30,8 @@ in plain numbers. So is an answer with too many digits for a fraction, like 1 ha
 joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text like `"3.1"` is
 words too, so `"3.1" + 4` is `"3.14"`; only fraction text like `"1/3"` adds, as that is how a
 project saves a fraction.
+`equal`, `not-equal` and `case` compare numbers by size and anything else as text, so 3 equals `"3"`.
+Beside a number, fraction text like `"1/4"` is a number too, so it equals 0.25.
 An answer too big to hold, like `1e200 times 1e200`, stops the thread with "There's no answer
 for that" instead of giving Infinity.
 

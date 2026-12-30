@@ -37,10 +37,18 @@ export function readNumberValue(value: Value): Fraction | number | undefined {
   return undefined;
 }
 
+// A project saves a typed fraction as text, so beside a number "1/4" is 0.25.
+function sizeBeside(value: Value, other: Value): number | undefined {
+  if (typeof value !== 'string') return valueToNumber(value);
+  if (!value.includes('/') || valueToNumber(other) === undefined) return undefined;
+  const fraction = readFraction(value);
+  return fraction && fractionToNumber(fraction);
+}
+
 // Numbers and fractions compare by size; anything else compares as text, so 3 equals "3".
 export function isSameValue(left: Value, right: Value): boolean {
-  const leftNumber = valueToNumber(left);
-  const rightNumber = valueToNumber(right);
+  const leftNumber = sizeBeside(left, right);
+  const rightNumber = sizeBeside(right, left);
   if (leftNumber !== undefined && rightNumber !== undefined) return leftNumber === rightNumber;
   return valueToText(left) === valueToText(right);
 }
