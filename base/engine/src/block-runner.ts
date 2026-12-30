@@ -56,13 +56,12 @@ function* passLoopGuard({ thread }: StackRun): MayPause<void> {
   thread.blocksSinceWait += 1;
 }
 
-function* waitUntilAllowed({ state, thread }: StackRun): MayPause<void> {
+function* waitUntilAllowed(state: EngineState, thread: Thread): MayPause<void> {
   while (thread.hasEnded || state.blocksAllowed === 0) {
     // A held thread keeps its time and turn, so Pause and Step don't change the order.
     thread.isHeld = true;
     yield { kind: 'until', time: thread.time };
   }
-  state.blocksAllowed -= 1;
 }
 
 function readBlock(state: EngineState, id: BlockId): ProjectBlock {
@@ -180,7 +179,8 @@ function* enterBlock(run: StackRun, id: BlockId): MayPause<EnteredBlock> {
   yield* passLoopGuard(run);
   // Pausing first makes this block wait, so Step or Continue runs it.
   if (run.state.pauseAt.has(id)) run.state.pauseRun(id);
-  yield* waitUntilAllowed(run);
+  yield* waitUntilAllowed(run.state, run.thread);
+  run.state.blocksAllowed -= 1;
   const block = readBlock(run.state, id);
   const found = run.state.blocks.get(block.name);
   if (found === undefined) throw new BlockFailure('missingPlugin', { block: block.name });
@@ -301,10 +301,13 @@ function* runStackBackward(
 }
 
 // A Start block's blocks sit in its `do` mouth; any other stack runs from its top.
-export function* runStack(
-  state: EngineState,
-  thread: Thread,
-  top: BlockId,
-): MayPause<Signal | undefined> {
+function* runStack(state: EngineState, thread: Thread, top: BlockId): MayPause<Signal | undefined> {
   return yield* runBlocks({ state, thread, top }, firstBlockOfStack(state, top), 1);
+}
+
+/** Runs a thread's own stack. Its end is held back as a block is, so Step and Slow light the last block too. */
+export function* runThreadStack(state: EngineState, thread: Thread): MayPause<Signal | undefined> {
+  const signal = yield* runStack(state, thread, thread.info.stack);
+  yield* waitUntilAllowed(state, thread);
+  return signal;
 }

@@ -94,7 +94,8 @@ export async function clickStack(live: LiveRun, top: BlockId, seed: number): Pro
 // `block` is the block the run stopped at, when a block paused it.
 export function pause(live: LiveRun, block?: BlockId): void {
   if (live.status !== 'running') return;
-  freezeRunTime(live);
+  if (block === undefined) freezeRunTime(live);
+  else freezeAtRunTime(live, live.state.currentTime);
   live.status = 'paused';
   live.state.blocksAllowed = 0;
   sendRunMessage(live.state, 'run.paused', block === undefined ? {} : { block });
