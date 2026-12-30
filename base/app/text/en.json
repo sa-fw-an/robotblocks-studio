@@ -793,6 +793,7 @@
     "search": "Find a plugin",
     "noMatches": "No plugins match your search.",
     "reset": "Reset to preset",
+    "beyondPreset": "Plugins on beyond this preset: {count}",
     "turnAllOn": "Turn all on",
     "turnAllOff": "Turn all off",
     "tagNeeds": "needs {names}",

@@ -793,6 +793,7 @@
     "search": "Buscar un complemento",
     "noMatches": "Ningún complemento coincide con tu búsqueda.",
     "reset": "Volver al perfil",
+    "beyondPreset": "Complementos encendidos además del perfil: {count}",
     "turnAllOn": "Encender todos",
     "turnAllOff": "Apagar todos",
     "tagNeeds": "necesita {names}",

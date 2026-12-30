@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { PluginsScreen, useHiddenPlugins } from '@rbs/app';
 import type { FindText, PresetActions, PresetCard, SettingsLinks } from '@rbs/app';
-import { choosePlugins } from '@rbs/kernel';
+import { choosePlugins, findNeedsThatAreOff } from '@rbs/kernel';
 import type { Preset } from '@rbs/kernel';
 import { catalog } from '../catalog';
 import { SHIPPED_PRESETS } from '../presets/shipped-presets';
@@ -38,6 +38,15 @@ function listCardsWith(chosen: Preset, findText: FindText): PresetCard[] {
   return [...cards, { id: chosen.id, title: chosen.name, about: findText('presets.custom.about') }];
 }
 
+// The plugins on that neither the preset nor its plugins' needs turn on.
+function countBeyondPreset(preset: Preset, on: readonly string[], hidden: ReadonlySet<string>) {
+  const needs = preset.plugins.flatMap((plugin) =>
+    findNeedsThatAreOff(CATALOG_INFOS, preset.plugins, plugin),
+  );
+  const fromPreset = new Set([...preset.plugins, ...needs]);
+  return on.filter((plugin) => !fromPreset.has(plugin) && !hidden.has(plugin)).length;
+}
+
 type PluginsSettingsProps = {
   parts: Pick<AppParts, 'pluginSet' | 'source' | 'serverConnector' | 'offer'>;
   findText: FindText;
@@ -50,16 +59,19 @@ export function PluginsSettings(props: PluginsSettingsProps): ReactNode {
   const { findText } = props;
   const { pluginSet, source, serverConnector } = props.parts;
   const { base, preset, changes } = useSyncExternalStore(pluginSet.subscribe, pluginSet.read);
+  const on = base.kernel.plugins.map(({ info }) => info.name);
+  const hiddenPlugins = useHiddenPlugins(CATALOG_INFOS, serverConnector);
   return (
     <PluginsScreen
       catalog={CATALOG_INFOS}
-      on={base.kernel.plugins.map(({ info }) => info.name)}
+      on={on}
       chosen={choosePlugins(preset, changes)}
       usedByProject={listPluginsUsedBy(source.read())}
-      hiddenPlugins={useHiddenPlugins(CATALOG_INFOS, serverConnector)}
+      hiddenPlugins={hiddenPlugins}
       findText={findText}
       presets={listCardsWith(preset, findText)}
       chosenPreset={preset.id}
+      beyondPreset={countBeyondPreset(preset, on, hiddenPlugins)}
       choosePreset={(presetId) => void pluginSet.choosePreset(presetId)}
       turnOn={pluginSet.turnOn}
       turnOff={(plugins) => {
