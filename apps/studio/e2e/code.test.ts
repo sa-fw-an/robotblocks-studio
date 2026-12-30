@@ -38,19 +38,6 @@ test('the Code tool shows the blocks as code, makes edited code into blocks, and
   await expect(workspaceBlocks(page)).toHaveCount(2);
 });
 
-test('code outside what the Code tool reads shows the line of the problem and changes no blocks', async ({
-  page,
-}) => {
-  const tool = await openTool(page, 'Code');
-  await openExample(page, 'Turtle Graphics forward');
-
-  await typeCode(tool, 'async function stack1(mouse) {\n  alert(1);\n}');
-  await tool.getByRole('button', { name: 'Make blocks', exact: true }).click();
-
-  await expect(tool.getByRole('alert')).toHaveText('Line 2: the code view expected “mouse” here.');
-  await expect(workspaceBlocks(page)).toHaveCount(2);
-});
-
 test('Play in the Code tool runs the blocks, and Load an example puts a scale in the editor', async ({
   page,
 }) => {

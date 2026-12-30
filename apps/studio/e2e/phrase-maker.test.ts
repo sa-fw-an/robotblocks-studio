@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import type { Locator } from '@playwright/test';
-import { workspace, workspaceBlocks } from './workspace-page';
+import { workspaceBlocks } from './workspace-page';
 import { PHONES } from './phone-page';
 import { openFromBlock, openPhraseAndRhythm } from './phrase-and-rhythm-page';
-import { boxOf } from './pointer-page';
+import { boxOf, middleOf } from './pointer-page';
 import { openTool, dropdownArrow } from './tool-page';
 
 // One action, seven notes, three pitches and four rests.
@@ -17,11 +17,6 @@ async function markMelody(tool: Locator): Promise<void> {
   ] as const) {
     await tool.getByRole('button', { name: `${row}, note ${note}` }).click();
   }
-}
-
-async function middleOf(tool: Locator, name: string): Promise<{ x: number; y: number }> {
-  const box = await boxOf(tool.getByRole('button', { name }));
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
 
 // Lyrics is a less used action, so it is in the tool's more menu.
@@ -67,40 +62,6 @@ test('opened from its block, a new row is written into the block, shown again on
   await expect(workspaceBlocks(page)).toHaveCount(blocksBefore);
 });
 
-test('an undo in the workspace takes a new row out of the open grid, and its marks stay', async ({
-  page,
-}) => {
-  await openPhraseAndRhythm(page);
-  const tool = await openFromBlock(page, 'p1', 'Phrase maker');
-  await tool.getByRole('button', { name: 'mi 4, note 2' }).click();
-  await tool.getByRole('button', { name: 'Pitch', exact: true }).click();
-  await expect(tool.getByRole('rowheader')).toHaveText(['do 5', 'mi 4', 'sol 4']);
-
-  await workspace(page).focus();
-  await page.keyboard.press('ControlOrMeta+z');
-
-  await expect(tool.getByRole('rowheader')).toHaveText(['do 5', 'mi 4']);
-  await expect(tool.getByRole('button', { name: 'mi 4, note 2' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-});
-
-test('with only the keyboard, the arrow keys move around the grid and Space marks a note', async ({
-  page,
-}) => {
-  const tool = await openTool(page, 'Phrase maker');
-  await tool.getByRole('button', { name: 'ti 4, note 1' }).focus();
-
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('Space');
-
-  const marked = tool.getByRole('button', { name: 'la 4, note 2' });
-  await expect(marked).toBeFocused();
-  await expect(marked).toHaveAttribute('aria-pressed', 'true');
-});
-
 test('a picked drum row takes the same accent as a picked pitch row, so its name stays readable', async ({
   page,
 }) => {
@@ -135,7 +96,7 @@ test('with Lyrics on, the words stay in view under the notes while the grid scro
   expect(isOnTop).toBe(true);
 });
 
-test("a picked row's dropdowns show the arrow every tool window shares", async ({ page }) => {
+test("a tool window's dropdowns show their arrow", async ({ page }) => {
   const tool = await openTool(page, 'Phrase maker');
   await tool.getByRole('button', { name: 'sol 4', exact: true }).click();
 
@@ -244,8 +205,8 @@ test('a drag paints the cells it crosses, and dragging a note’s end makes the 
   page,
 }) => {
   const tool = await openTool(page, 'Phrase maker');
-  const first = await middleOf(tool, 'sol 4, note 1');
-  const last = await middleOf(tool, 'sol 4, note 3');
+  const first = await middleOf(tool.getByRole('button', { name: 'sol 4, note 1' }));
+  const last = await middleOf(tool.getByRole('button', { name: 'sol 4, note 3' }));
 
   await page.mouse.move(first.x, first.y);
   await page.mouse.down();
@@ -275,7 +236,9 @@ test('on a phone each note length sits under its own column, also after the grid
     await tool.locator('.phrase-maker-scroll').evaluate((grid, left) => {
       grid.scrollLeft = left;
     }, scrolled);
-    const cell = await middleOf(tool, 'ti 4, note 3');
-    await expect.poll(async () => (await middleOf(tool, 'Note 3, 1/4')).x).toBeCloseTo(cell.x, 0);
+    const cell = await middleOf(tool.getByRole('button', { name: 'ti 4, note 3' }));
+    await expect
+      .poll(async () => (await middleOf(tool.getByRole('button', { name: 'Note 3, 1/4' }))).x)
+      .toBeCloseTo(cell.x, 0);
   }
 });

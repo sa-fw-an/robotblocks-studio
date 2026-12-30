@@ -7,7 +7,6 @@ import { openFile } from './open-project-page';
 import { workspace } from './workspace-page';
 import { bodyOf } from './pointer-page';
 import { listen, tapSoundOutput } from './sound-tap';
-import { dropdownArrow } from './tool-page';
 
 const TIMBRE_BELL = readFileSync(new URL('../tests/projects/timbre-bell.json', import.meta.url));
 // The least the preview must reach at its loudest, so it is clearly playing.
@@ -71,13 +70,6 @@ test('the Effects part adds an effect block inside the timbre, and Play plays th
   await expect(tool.getByRole('slider', { name: 'depth' })).toHaveValue('50');
 
   await expectPlayHeard(page, tool);
-});
-
-test("the Timbre tool's dropdowns show the arrow every tool window shares", async ({ page }) => {
-  const tool = await openBellTimbre(page);
-  await tool.getByRole('button', { name: 'Add a filter' }).click();
-
-  await expect(dropdownArrow(tool)).toBeVisible();
 });
 
 test('an FM timbre saved before it had a harmonicity opens with 3, as it always sounded', async ({
