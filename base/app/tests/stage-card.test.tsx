@@ -188,7 +188,9 @@ test('in a right corner the grip faces the workspace, so dragging it left makes 
   const grip = stageCard().querySelector('.rbs-card-resize');
   if (grip === null) throw new Error('The stage window has no resize grip');
 
-  fireEvent.pointerDown(grip, { button: 0, pointerId: 1, clientX: 400, clientY: 0 });
+  const down = { button: 0, pointerId: 1, clientX: 400, clientY: 0 };
+  // A press the app leaves to the browser would select the text the pointer passes over.
+  expect(fireEvent.pointerDown(grip, down)).toBe(false);
   fireEvent.pointerMove(grip, { pointerId: 1, clientX: 360, clientY: 0 });
   fireEvent(grip, new Event('lostpointercapture', { bubbles: true }));
 
