@@ -36,6 +36,8 @@ export class FakeRooms {
   // A test sets this to make every call of one route give an error.
   refused: { path: string; error: string } | undefined;
   project = '';
+  // How many steps `project` holds.
+  projectSeq = 0;
   // True when the app's connection to the server is open before the plugins start.
   isFoundAtOnce = false;
   private streams = new Set<FakeStream>();
@@ -142,7 +144,8 @@ export class FakeRooms {
     if (route === 'join') {
       const refusal = this.refuse(body);
       if (refusal !== undefined) return refusal;
-      return { isOk: true, value: { ...this.addMember(name), seq: 0, project: this.project } };
+      const { project, projectSeq: seq } = this;
+      return { isOk: true, value: { ...this.addMember(name), seq, project } };
     }
     return this.answerMember(route, body);
   }

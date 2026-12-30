@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import type { PluginApi } from '@rbs/plugin-api';
+import type { EditStep, PluginApi } from '@rbs/plugin-api';
 import type { ShownPerson, WorkspacePlace } from '@rbs/plugin-api';
 import { makePeopleStore } from '@rbs/app';
 import { joinRoom, makeRoom } from '../../../plugins/rooms/room-actions';
@@ -24,6 +24,9 @@ export function endFakeRooms(): void {
   vi.useRealTimers();
   vi.unstubAllGlobals();
 }
+
+/** Longer than the first try to connect again. */
+export const RETRY_MS = 600;
 
 // Calls and streams answer in promises, so a test lets those finish.
 export async function settle(): Promise<void> {
@@ -88,4 +91,22 @@ export function keepSessionStorage(): void {
     setItem: (key: string, value: string) => kept.set(key, value),
     removeItem: (key: string) => kept.delete(key),
   });
+}
+
+export function blocksOf({ base }: RoomPerson) {
+  const { blocks, stacks } = base.program.read();
+  return { blocks, stacks };
+}
+
+export function addPrint(person: RoomPerson, id: string): void {
+  const step: EditStep = {
+    label: 'Edit',
+    source: 'user',
+    changes: [
+      { kind: 'addBlock', id, block: { name: 'logic.print', slots: { value: id } } },
+      { kind: 'addStack', index: 0, stack: { top: id, x: 0, y: 0 } },
+    ],
+    focus: [id],
+  };
+  person.api.program.apply(step);
 }

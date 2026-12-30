@@ -19,6 +19,7 @@
   "leave": "Leave the room",
   "live": "Everyone sees your changes as you make them. Play runs only on your computer.",
   "lost": "The connection is lost. Your changes wait here and go out when it is back.",
+  "connectionBack": "The connection is back. Everyone sees your changes again.",
   "someoneJoined": "{name} joined your room.",
   "someoneLeft": "Someone left your room.",
   "dropped": "Someone changed the same blocks first, so your last change was not kept.",

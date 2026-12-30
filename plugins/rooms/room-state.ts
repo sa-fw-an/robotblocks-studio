@@ -22,6 +22,8 @@ export type RoomShown =
       room: string;
       me: string;
       isLive: boolean;
+      // Until the first connection is there, or could not be made.
+      isOpening?: boolean;
       members: readonly Member[];
       // The host's member id.
       host: string;
@@ -38,6 +40,8 @@ export type RoomState = {
   server: ServerCheckService;
   // Ends listening to the server's connection, which goes on after this plugin stops.
   stopWatching: (() => void) | undefined;
+  // Ends hearing the page go away.
+  stopHearing: (() => void) | undefined;
   shown: RoomShown;
   line: RoomLine | undefined;
   // The event stream while this app waits for a host to let it in.
@@ -62,6 +66,7 @@ export function makeRoomState(api: PluginApi): RoomState {
     api,
     server,
     stopWatching: undefined,
+    stopHearing: undefined,
     shown: { kind: 'out' },
     line: undefined,
     door: undefined,

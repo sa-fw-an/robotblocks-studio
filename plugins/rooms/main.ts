@@ -2,6 +2,7 @@ import { definePlugin } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import { closeDoor } from './door';
 import { goBackToRoom, leaveRoom } from './room-actions';
+import { rememberLeaving } from './remembered';
 import { closeLine } from './room-line';
 import { forgetRoomLink, readRoomLink } from './room-link';
 import { findRoomState, makeRoomState, show } from './room-state';
@@ -20,8 +21,19 @@ function openInvitation(state: RoomState): void {
   const invitedTo = readRoomLink(location.search);
   if (invitedTo === undefined) return;
   forgetRoomLink();
-  show(state, { kind: 'out', invitedTo });
+  if (state.line?.seat.room !== invitedTo) {
+    leaveRoom(state);
+    show(state, { kind: 'out', invitedTo });
+  }
   state.api.tools.open('room');
+}
+
+function hearPageLeft(act: () => void): () => void {
+  if (typeof window === 'undefined') return () => undefined;
+  window.addEventListener('pagehide', act);
+  return () => {
+    window.removeEventListener('pagehide', act);
+  };
 }
 
 function start(api: PluginApi): void {
@@ -34,6 +46,9 @@ function start(api: PluginApi): void {
   api.messages.on('program.opened', () => {
     if (state.line === undefined) void goBackToRoom(state);
     else leaveRoom(state);
+  });
+  state.stopHearing = hearPageLeft(() => {
+    if (state.line !== undefined) rememberLeaving(state.line);
   });
   api.messages.on('program.undoDropped', () => {
     api.notify('undoDropped', { kind: 'warning' });
@@ -69,8 +84,12 @@ export default definePlugin({
   stop(api) {
     const state = findRoomState(api);
     state.stopWatching?.();
+    state.stopHearing?.();
     closeDoor(state);
-    if (state.line !== undefined) closeLine(state.line);
+    if (state.line !== undefined) {
+      rememberLeaving(state.line);
+      closeLine(state.line);
+    }
     // Takes away the notifications about people who ask.
     show(state, { kind: 'out' });
   },

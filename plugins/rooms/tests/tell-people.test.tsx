@@ -36,7 +36,7 @@ beforeEach(async () => {
   });
   state = findRoomState(kernel.apiFor('rooms'));
   const nothing = () => undefined;
-  events = makeRoomEvents(state, nothing, nothing);
+  events = makeRoomEvents(state, nothing);
   const room = { room: 'room-code-1234567', me: 'm1', isLive: true, askers: [], blocks: {} };
   show(state, { kind: 'in', ...ROOM, ...room, members: [ANA] });
   vi.useFakeTimers();
