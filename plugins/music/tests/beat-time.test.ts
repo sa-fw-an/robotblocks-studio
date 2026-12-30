@@ -64,6 +64,15 @@ test('Tempo 0, negative or 5000: clamped to 30–1000', () => {
   expect(quarterNotesPerMinute(5000, QUARTER)).toBe(1000);
 });
 
+test('a slow tempo with a small beat plays as slowly as asked', () => {
+  expect(quarterNotesPerMinute(40, makeFraction(1, 8))).toBe(20);
+  expect(quarterNotesPerMinute(30, makeFraction(1, 16))).toBe(7.5);
+});
+
+test('no tempo is too slow for a MIDI file', () => {
+  expect(quarterNotesPerMinute(30, makeFraction(1, 64))).toBe(3.75);
+});
+
 test('a tempo with a beat value of 1/8 counts quarter notes at half the speed', () => {
   expect(quarterNotesPerMinute(120, makeFraction(1, 8))).toBe(60);
 });

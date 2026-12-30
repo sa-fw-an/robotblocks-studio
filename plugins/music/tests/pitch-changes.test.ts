@@ -70,6 +70,14 @@ test('nth-modal-pitch counts the mode from 0 and goes on into the next and last 
   expect(playedPitches(world)).toEqual([['do 4'], ['do 5'], ['ti 3']]);
 });
 
+test('the three lowest piano keys play where they are written, and lower pitches in octave 1', () => {
+  const world = makeFakeWorld();
+
+  for (const name of ['A 0', 'B♭ 0', 'B 0', 'C 0', 'A -1']) runBlock(pitch, world, { pitch: name });
+
+  expect(playedPitches(world)).toEqual([['A 0'], ['B♭ 0'], ['B 0'], ['C 1'], ['A 1']]);
+});
+
 test('accidental sets the sign on each pitch inside: natural fa# is fa, sharp fa# stays fa♯, flat ti is ti♭', () => {
   expect(playedPitches(holderAroundPitch(accidental, { accidental: 'natural' }, 'fa# 4'))).toEqual([
     ['fa 4'],

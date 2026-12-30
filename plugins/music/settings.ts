@@ -7,7 +7,7 @@ import { KEY_NAMES } from './scales';
 import { readCustomOctave, readRatioList, TEMPERAMENT_NAMES } from './temperaments';
 import type { CustomTemperamentText } from './temperaments';
 
-// Every tempo, from a setting, a slot or a plugged block, is kept to 30–1000 quarter notes per minute.
+// Every tempo, from a setting, a slot or a plugged block, is kept to 30–1000 beats per minute.
 export const LOWEST_TEMPO = 30;
 export const HIGHEST_TEMPO = 1000;
 export const DEFAULT_TEMPO = 90;

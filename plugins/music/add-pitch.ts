@@ -22,8 +22,9 @@ import { nearestPitch, tunedHertz } from './tuned-hertz';
 import type { Player } from './player';
 import { tuningOf } from './thread-state';
 
-// Every named pitch plays in octave 1 to 10.
-const LOWEST_OCTAVE = 1;
+// The lowest piano key. A named pitch below it plays in octave 1, where people can hear it.
+const LOWEST_PITCH: PitchValue = { name: 'A', octave: 0 };
+const LOWEST_FULL_OCTAVE = 1;
 const HIGHEST_OCTAVE = 10;
 
 // A pitch moved by a ratio is named by its nearest pitch, spelled with flats, and its cents: E 5 +2¢.
@@ -155,10 +156,17 @@ function movedPitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning
   };
 }
 
-/** A pitch changed by the pitch Holders around this point, innermost first, then moved by `set-octave` and kept to octaves 1 to 10. */
+function octaveInReach(pitch: PitchValue, tuning: Tuning): number {
+  const semitone = semitoneOf(pitch, tuning) ?? 0;
+  const lowest = semitoneOf(LOWEST_PITCH, tuning) ?? 0;
+  if (semitone < lowest) return Math.max(pitch.octave, LOWEST_FULL_OCTAVE);
+  return Math.min(pitch.octave, HIGHEST_OCTAVE);
+}
+
+/** A pitch changed by the pitch Holders around this point, innermost first, then moved by `set-octave` and kept from A 0 to octave 10. */
 function changePitch(thread: MusicThreadMemory, pitch: PitchValue, tuning: Tuning): MeasuredPitch {
   const moved = movedPitch(thread, pitch, tuning);
-  const octave = Math.min(Math.max(moved.pitch.octave, LOWEST_OCTAVE), HIGHEST_OCTAVE);
+  const octave = octaveInReach(moved.pitch, tuning);
   return { pitch: { name: moved.pitch.name, octave }, partSemitones: moved.partSemitones };
 }
 

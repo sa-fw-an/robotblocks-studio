@@ -26,10 +26,14 @@ import {
 import { choiceByName } from './named-temperaments';
 import { CUSTOM_TEMPERAMENT, EQUAL_TEMPERAMENT, octaveRatioOf, ratiosOf } from './temperaments';
 
-/** Quarter notes per minute from beats per minute and the note value of one beat, kept to 30–1000. */
+// The slowest tempo a MIDI file can hold: 30 beats a minute of a 1/32 note.
+const FEWEST_QUARTERS = 3.75;
+
+/** Quarter notes per minute from beats per minute, from 30 up, and the note value of one beat. Kept to 3.75–1000. */
 export function quarterNotesPerMinute(beatsPerMinute: number, beatValue: Fraction): number {
-  const quarters = (beatsPerMinute * beatValue.top * QUARTERS_PER_WHOLE_NOTE) / beatValue.bottom;
-  return Math.min(Math.max(quarters, LOWEST_TEMPO), HIGHEST_TEMPO);
+  const beats = Math.max(beatsPerMinute, LOWEST_TEMPO);
+  const quarters = (beats * beatValue.top * QUARTERS_PER_WHOLE_NOTE) / beatValue.bottom;
+  return Math.min(Math.max(quarters, FEWEST_QUARTERS), HIGHEST_TEMPO);
 }
 
 /** The thread's own tempo, or else the master tempo at that run time, or else the setting. */
