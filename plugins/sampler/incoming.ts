@@ -1,4 +1,4 @@
-import { firstFreeName, followRenames } from '@rbs/plugin-api';
+import { firstFreeName, followRenames, pluggedBlockId } from '@rbs/plugin-api';
 import type { Incoming, IncomingChanges, IncomingSlot, Project } from '@rbs/plugin-api';
 import { NOTE_NAMES, OCTAVES } from './center-pitch';
 import { customSampleInstrument, readSample } from './read-samples';
@@ -42,7 +42,8 @@ export function adjustIncoming(incoming: Incoming): IncomingChanges {
   const newNames = new Map<string, string>();
   const nameSlots: IncomingSlot[] = [];
   for (const [id, block] of Object.entries(incoming.incoming.blocks)) {
-    if (block.name !== SAMPLE_BLOCK) continue;
+    // A name from a plugged block stays, as a new one would pull that block out.
+    if (block.name !== SAMPLE_BLOCK || pluggedBlockId(block.slots?.name) !== undefined) continue;
     const sample = readSample(incoming.incoming, block);
     if (!projectInstruments.has(sample.instrument)) continue;
     const newName = newNames.get(sample.instrument) ?? firstFreeName(sample.name.trim(), isTaken);
