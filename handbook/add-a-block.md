@@ -207,6 +207,10 @@ upgrades: [{ to: 2, run(project) { /* change this plugin's old blocks in place *
 
 See `plugins/music/upgrades.ts` for a real one.
 
+## A block that other blocks pick by name
+
+Some blocks make something with a name, like a timbre, and other blocks pick it by that name. When someone types a new name, those blocks should follow. Give `addToStep` in `main.ts`: it runs before each edit step and returns the changes that go with it, so one Undo takes back both. `changesForNewNames` works them out; see `followNewNames` in `plugins/timbre/incoming.ts`.
+
 ## Don't
 
 - **Don't** use `setTimeout`, `setInterval` or `Date.now()` in a block. Use `ctx.wait` and `ctx.now()`.
