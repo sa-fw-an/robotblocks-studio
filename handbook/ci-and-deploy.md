@@ -59,6 +59,7 @@ Empty or missing, the app has no server, and hides Ask, Planet and Live room. Af
 |---|---|
 | GitHub **Settings › Pages** | Source: **GitHub Actions**. Custom domain: `rbs.safwansayeed.in`. **Enforce HTTPS** on. |
 | GitHub **Settings › Environments** | `github-pages` accepts deploys only from `main`. |
+| GitHub **Settings › Advanced Security** | **Private vulnerability reporting** on, for the form in [SECURITY.md](../SECURITY.md). |
 | The domain's DNS | A `CNAME` record: `rbs` → `sa-fw-an.github.io`, with no proxy. |
 
 ## Common jobs
