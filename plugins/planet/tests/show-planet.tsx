@@ -13,7 +13,7 @@ import { PlanetPiece } from '../tools/planet-piece';
 import { makeCheck, startPlanet } from './start-planet';
 
 /** The server address the tests' server-check says Planet is on at. */
-export const ADDRESS = 'http://localhost:8787';
+export const ADDRESS = 'https://planet.test';
 /** Where Planet's routes start at that address. */
 const ROUTES = `${ADDRESS}/api/github`;
 /** A project on Planet as the server lists it. */
