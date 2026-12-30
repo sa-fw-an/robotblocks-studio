@@ -80,3 +80,8 @@ export async function waitForStillPage(page: Page): Promise<void> {
     document.getAnimations().every((animation) => animation.playState !== 'running'),
   );
 }
+
+/** The part of the page's address after #, which names the open project or screen. */
+export function addressHash(page: Page): string {
+  return new URL(page.url()).hash;
+}
