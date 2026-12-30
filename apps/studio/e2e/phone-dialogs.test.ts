@@ -9,6 +9,7 @@ import { touchSwipe } from './pointer-page';
 import {
   PHONES,
   PROJECT_DIALOGS,
+  controlsOffScreen,
   dialogsThatDontFit,
   roundedBox,
   sidewaysOverflow,
@@ -57,12 +58,14 @@ for (const size of SIZES) {
   test.describe(`${size.name} phone, ${size.width} × ${size.height}, touched: fitting`, () => {
     useTouchedPhone(size);
 
-    test('Every dialog the project menu opens fits the screen and never scrolls sideways', async ({
+    test('every dialog the project menu opens fills the screen, with every control on it', async ({
       page,
     }) => {
       for (const { action, title } of PROJECT_DIALOGS) {
         const dialog = await openDialog(page, action, title);
+        await expect.poll(() => roundedBox(dialog)).toEqual({ x: 0, y: 0, ...page.viewportSize() });
         await expectEveryDialogFits(page);
+        expect(await controlsOffScreen(page)).toEqual([]);
         await dialog.press('Escape');
         await expect(dialog).toHaveCount(0);
       }
