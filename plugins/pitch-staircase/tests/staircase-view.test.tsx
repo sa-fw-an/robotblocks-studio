@@ -54,6 +54,16 @@ test('clicking a stair adds a stair 3/2 above, and plays it for a beat', async (
   expect(record.played[0]?.length).toBe(BEAT_MILLISECONDS / 1000);
 });
 
+test('leaving a ratio box with a number it can’t use puts the number in use back', async () => {
+  await showStaircase();
+  const box = screen.getByRole('spinbutton', { name: 'Ratio, top number' });
+
+  fireEvent.change(box, { target: { value: '0' } });
+  fireEvent.blur(box);
+
+  expect(box).toHaveProperty('value', '3');
+});
+
 test('typing 2 over 1 in the ratio boxes makes the next stair an octave up', async () => {
   await showStaircase([SOL_3]);
 

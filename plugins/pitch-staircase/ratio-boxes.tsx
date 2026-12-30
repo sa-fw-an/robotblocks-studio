@@ -10,7 +10,7 @@ type RatioBoxProps = {
   setValue: (value: number) => void;
 };
 
-// A number that isn't a whole number above 0 keeps the ratio as it was, so clearing the box to type 12 is fine.
+// A number that isn't a whole number above 0 keeps the ratio as it was, so clearing the box to type 12 is fine. Leaving the box shows the number in use.
 function RatioBox({ api, label, value, setValue }: RatioBoxProps): ReactNode {
   return (
     <input
@@ -21,6 +21,9 @@ function RatioBox({ api, label, value, setValue }: RatioBoxProps): ReactNode {
       defaultValue={value}
       onChange={(event) => {
         setValue(readRatioNumber(event.target.value, value));
+      }}
+      onBlur={(event) => {
+        event.currentTarget.value = String(value);
       }}
     />
   );
