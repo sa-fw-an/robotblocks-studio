@@ -48,7 +48,7 @@ test('two Start stacks run side by side, matching the golden trace', async () =>
   expect(formatTrace(result.messages)).toBe(golden.trimEnd());
 });
 
-test('Same program + same seed = same trace, 100 runs in a row.', async () => {
+test('the same program and seed give the same trace, 100 runs in a row', async () => {
   const first = formatTrace((await runHeadless(makeRunParts(randomWords), { seed: 7 })).messages);
 
   for (let run = 0; run < 100; run++) {

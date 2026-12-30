@@ -44,7 +44,7 @@ const FILE_WITH_PLACEHOLDERS = toFileText({
   },
 });
 
-test('A project with an unknown block loads, keeps it as a placeholder, and saves it back unchanged.', () => {
+test('a project with an unknown block loads, keeps it as a placeholder, and saves it back unchanged', () => {
   const { setup } = makeSetup();
   const program = createProgram(setup, makeProject({}, []));
 

@@ -63,7 +63,7 @@ test('the piece stays on the page while the stage is minimized, so its drawing i
   expect(stageCard().textContent).toContain('waves');
 });
 
-test('a stage hidden by an older version opens minimized', async () => {
+test('a stage saved as hidden opens minimized', async () => {
   await showWindow({ stored: { 'app.stageCard.desktop': { mode: 'hidden' } } });
 
   expect(stageCard().dataset.mode).toBe('minimized');

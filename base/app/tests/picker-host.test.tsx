@@ -67,7 +67,7 @@ function farValue(source: ProjectSource) {
   return source.read().blocks.b1?.slots?.far;
 }
 
-test('Picker edits are one step each.', async () => {
+test('picker edits are one step each', async () => {
   const { source } = await openPickerOn(SWIM_FAR, ONE_SWIM);
   typeAndPressEnter('7');
   expect(farValue(source)).toBe(7);
@@ -178,7 +178,7 @@ test('a name slot lists the names of its kind already in the project', async () 
   expect(names).toEqual(['dory', 'nemo']);
 });
 
-test('A test plugin registers a new slot type with a wheel picker, with no editor changes.', async () => {
+test('a plugin adds a new slot type with a wheel picker of its own', async () => {
   const { source } = await openPickerOn(
     { block: 's1', slot: 'wave' },
     { s1: { name: 'sea.surf', slots: { wave: 'small' } } },

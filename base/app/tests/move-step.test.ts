@@ -117,7 +117,7 @@ test('a Start dropped above a loose stack takes that stack into its mouth', asyn
   expect(project.stacks[1]).toEqual({ top: 'n1', x: 300, y: 0 });
 });
 
-test('One drag = one undo step.', async () => {
+test('one drag is one undo step', async () => {
   const world = await moveAndApply(existing('a2'), { kind: 'mouth', block: 'r1', mouth: 'do' });
 
   world.program.undo();
@@ -126,7 +126,7 @@ test('One drag = one undo step.', async () => {
   expect(world.program.canUndo()).toBe(false);
 });
 
-test('A "belongs inside" block snaps with a warning.', async () => {
+test('a "belongs inside" block snaps with a warning', async () => {
   const world = await makeToyWorld(makeStartProject());
   const tag: MovingBlocks = { kind: 'new', top: 't1', blocks: { t1: { name: 'toy.tag' } } };
   const project = world.program.read();

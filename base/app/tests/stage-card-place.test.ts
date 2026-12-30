@@ -61,7 +61,7 @@ test('stored memory reads back the same', () => {
   expect(readStageCardMemory(storedStageCard(memory))).toEqual(memory);
 });
 
-test('a stage hidden by an older version comes back minimized, keeping its width', () => {
+test('a stage saved as hidden comes back minimized, keeping its width', () => {
   const old = { mode: 'hidden', place: { x: 10, y: 20, width: 300 } };
 
   expect(readStageCardMemory(old)).toEqual({ mode: 'minimized', width: 300 });
