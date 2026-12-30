@@ -83,9 +83,19 @@ function addToHistory(state: ProgramState, step: EditStep): void {
   state.isRunGroupOpen = step.source === 'run';
 }
 
+// The step with what each plugin adds to it, like blocks that follow a new name.
+function withPluginChanges(state: ProgramState, step: EditStep): EditStep {
+  const { project, setup } = state;
+  const findBlock = (fullName: string) => setup.findBlock(fullName);
+  const added = setup.plugins.flatMap(
+    (plugin) => plugin.addToStep?.({ step, project, findBlock }) ?? [],
+  );
+  return { ...step, changes: [...step.changes, ...added] };
+}
+
 function applyNewStep(state: ProgramState, step: EditStep): void {
   if (isEmptyStep(step)) return;
-  const savedStep = structuredClone(step);
+  const savedStep = structuredClone(withPluginChanges(state, step));
   state.project = applyStep(state.project, savedStep, state.setup);
   addToHistory(state, savedStep);
   state.redoSteps = [];

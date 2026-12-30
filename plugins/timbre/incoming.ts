@@ -1,5 +1,12 @@
-import { firstFreeName, followRenames } from '@rbs/plugin-api';
-import type { Incoming, IncomingChanges, IncomingSlot, ProjectBlock } from '@rbs/plugin-api';
+import { changesForNewNames, firstFreeName, followRenames } from '@rbs/plugin-api';
+import type {
+  Change,
+  ComingStep,
+  Incoming,
+  IncomingChanges,
+  IncomingSlot,
+  ProjectBlock,
+} from '@rbs/plugin-api';
 import { findStackTops } from './mouth-chain';
 import { instrumentOf, readSlot } from './read-designs';
 
@@ -49,4 +56,14 @@ export function adjustIncoming(incoming: Incoming): IncomingChanges {
     ]),
   );
   return { slots: [...nameSlots, ...followRenames(incoming, INSTRUMENT_SLOT_TYPE, renames)] };
+}
+
+/** A timbre typed another name takes the blocks that play it along, and never the name of another timbre. */
+export function followNewNames(coming: ComingStep): Change[] {
+  return changesForNewNames(coming, {
+    block: 'timbre.timbre',
+    slot: 'name',
+    slotType: INSTRUMENT_SLOT_TYPE,
+    nameOf: instrumentOf,
+  });
 }

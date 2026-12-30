@@ -87,6 +87,8 @@ export type {
 export { Icon, IconButton, isIconName, pluginIcon } from './icons';
 export { firstFreeName, followRenames } from './incoming';
 export { nameKey } from './name-key';
+export { changesForNewNames } from './new-names';
+export type { ComingStep, NamingBlocks } from './new-names';
 export type { Incoming, IncomingChanges, IncomingSlot, IncomingWay } from './incoming';
 export type { IconName } from './icons';
 export type { PluginMemory } from './memory';
