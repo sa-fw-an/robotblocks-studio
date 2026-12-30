@@ -6,6 +6,7 @@ import { PluginList } from './PluginList';
 import { PresetCards } from './PresetCards';
 import type { PresetCard } from './PresetCards';
 import { PresetFiles } from './PresetFiles';
+import { fillWords } from '../window/language-files';
 import type { PresetActions } from '../window/PresetForms';
 import { askBeforeTurningAllOff, askBeforeTurningOff, askBeforeTurningOn } from './toggle-question';
 import type { PluginState, ToggleQuestion } from './toggle-question';
@@ -29,6 +30,8 @@ export type PluginsScreenProps = PluginState &
     chosenPreset: string;
     // The plugins the preset and the user chose; the Kernel adds their needs.
     chosen: readonly string[];
+    // How many plugins are on that the preset doesn't turn on: the user's own changes stay when the preset changes.
+    beyondPreset: number;
     choosePreset: (id: string) => void;
     turnOn: (plugins: readonly string[]) => void;
     turnOff: (plugins: readonly string[]) => void;
@@ -107,6 +110,11 @@ function PluginTools({ props, search, setSearch, toggles }: PluginToolsProps): R
       />
       <div className="rbs-plugin-tool-buttons">
         <ToolButton icon="undo" words={findText('plugins.reset')} onClick={props.resetToPreset} />
+        {props.beyondPreset > 0 && (
+          <p className="rbs-plugins-beyond">
+            {fillWords(findText('plugins.beyondPreset'), { count: String(props.beyondPreset) })}
+          </p>
+        )}
         <ToolButton
           icon="plus"
           words={findText('plugins.turnAllOn')}

@@ -8,7 +8,7 @@ type TypedValueBoxProps = {
   inputMode?: 'decimal' | 'text';
 };
 
-/** A text box with OK. Enter or OK commits; a problem shows below and keeps the last good value. */
+/** A text box with OK. Enter or OK commits; a problem shows below and the slot keeps its value. */
 export function TypedValueBox({ typed, label, inputMode = 'text' }: TypedValueBoxProps) {
   const { findText, announcer } = useContext(PickerWordsContext);
   const problemId = useId();
@@ -34,6 +34,10 @@ export function TypedValueBox({ typed, label, inputMode = 'text' }: TypedValueBo
         value={typed.text}
         onChange={(event) => {
           typed.change(event.target.value);
+        }}
+        // Typing replaces the old value.
+        onFocus={(event) => {
+          event.target.select();
         }}
         autoFocus
       />

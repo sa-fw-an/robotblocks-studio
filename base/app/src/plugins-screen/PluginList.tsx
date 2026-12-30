@@ -49,7 +49,7 @@ function PluginRow({ state, info, tag, toggle, openSettings }: PluginRowProps): 
   const aboutId = useId();
   const title = state.findText(info.title);
   return (
-    <li className="rbs-plugin-row">
+    <li className="rbs-plugin-row" data-plugin={info.name}>
       <Icon name={pluginIcon(info.icon)} />
       <span className="rbs-plugin-words">
         <span className="rbs-plugin-name">{title}</span>

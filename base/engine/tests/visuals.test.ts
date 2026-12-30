@@ -1,9 +1,40 @@
+import type { Project } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
-import { createEngine, createTestClock } from '../src/index';
+import { createEngine, createTestClock, LOOK_AHEAD_SECONDS } from '../src/index';
+import type { Engine } from '../src/index';
 import { makeLiveEngine, makeProject, makeRunParts, sayWaitSay } from './test-program';
 
 // Its one thread ends at once, so the run never slides later while a test moves the clock.
 const emptyStart = makeProject({ s1: { name: 'test.start' } }, ['s1']);
+
+// Two blocks that take no time, with a breakpoint between them.
+const sayBreakSay = makeProject(
+  {
+    s1: { name: 'test.start', inside: { do: 'a1' } },
+    a1: { name: 'test.say', slots: { words: 'a' }, next: 'b1' },
+    b1: { name: 'test.breakpoint', next: 'a2' },
+    a2: { name: 'test.say', slots: { words: 'b' } },
+  },
+  ['s1'],
+);
+
+// No delay, the sound plugin's own, and wireless headphones.
+const OUTPUT_DELAYS = [0, 0.006, 0.2];
+
+function makeDelayedEngine(project: Project, outputDelay: number) {
+  const clock = createTestClock();
+  const engine = createEngine({
+    ...makeRunParts(project),
+    sendMessage: () => undefined,
+    clock: { ...clock, outputDelay: () => outputDelay },
+    timer: clock,
+  });
+  return { engine, clock };
+}
+
+function litBlocks(engine: Engine) {
+  return engine.takeDueHighlights().map((highlight) => highlight.block);
+}
 
 test('a highlight arrives only when the clock reaches the time its block ran', async () => {
   const { engine, clock } = makeLiveEngine(makeRunParts(sayWaitSay));
@@ -163,6 +194,66 @@ test('after Step, the stepped block highlight and its drawing are due right away
   expect(engine.takeDueHighlights()).toEqual([{ thread: 1, block: 'a1' }]);
   expect(shown).toEqual(['line']);
 });
+
+test.each(OUTPUT_DELAYS)(
+  'each Step lights its block at once, the last one too, with an output delay of %s s',
+  async (outputDelay) => {
+    const { engine } = makeDelayedEngine(sayWaitSay, outputDelay);
+    await engine.step(1);
+
+    const lit = [];
+    for (let press = 0; press < 4; press++) {
+      await engine.step(1);
+      lit.push(...litBlocks(engine));
+    }
+
+    expect(lit).toEqual(['a1', 'a2', 'a3', undefined]);
+  },
+);
+
+test.each(OUTPUT_DELAYS)(
+  'at a breakpoint everything before it shows at once, with an output delay of %s s',
+  async (outputDelay) => {
+    const { engine, clock } = makeDelayedEngine(sayBreakSay, outputDelay);
+    const shown: string[] = [];
+    await engine.play(1);
+    engine.time.bookVisual(0, () => shown.push('line'));
+
+    clock.advance(0);
+    engine.showDueDrawings();
+
+    expect(shown).toEqual(['line']);
+    expect(litBlocks(engine)).toEqual(['b1']);
+  },
+);
+
+test('Resume at a breakpoint gives the next block the usual look-ahead', async () => {
+  const { engine, clock } = makeDelayedEngine(sayBreakSay, 0.006);
+  await engine.play(1);
+  clock.advance(0);
+  clock.advance(1);
+
+  engine.resume();
+
+  expect(engine.time.toClockTime(0)).toBeCloseTo(1 + LOOK_AHEAD_SECONDS);
+});
+
+test.each(OUTPUT_DELAYS)(
+  'the fastest Slow still lights every block, with an output delay of %s s',
+  async (outputDelay) => {
+    const { engine, clock } = makeDelayedEngine(sayWaitSay, outputDelay);
+    engine.setSlow(0.1);
+    await engine.play(1);
+
+    const lit = [];
+    for (let ticks = 0; ticks < 80; ticks++) {
+      clock.advance(0.025);
+      lit.push(...litBlocks(engine));
+    }
+
+    expect(lit).toEqual(['a1', 'a2', 'a3', undefined]);
+  },
+);
 
 test('pressing Step while stopped shows what was booked for run time 0', async () => {
   const { engine } = makeLiveEngine(makeRunParts(emptyStart));

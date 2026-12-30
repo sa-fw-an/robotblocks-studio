@@ -67,14 +67,17 @@ function usePickerEnding({ place, openSlot, close, onCommit }: OpenPickerProps) 
   function preview(value: PlainValue): void {
     lastPreview.current = { value };
   }
-  return { commit, tapAway, preview };
+  function clearPreview(): void {
+    lastPreview.current = undefined;
+  }
+  return { commit, tapAway, preview, clearPreview };
 }
 
 function OpenPicker(props: OpenPickerProps) {
   const { place, openSlot, Picker, close, findText, announcer, measureText } = props;
   // Measured once, when the picker opens.
   const [slotBox] = useState(() => props.findSlotBox(place));
-  const { commit, tapAway, preview } = usePickerEnding(props);
+  const { commit, tapAway, preview, clearPreview } = usePickerEnding(props);
   const findOptionWord = (id: string) => findText(`${openSlot.blockName}.options.${id}`);
 
   return (
@@ -95,6 +98,7 @@ function OpenPicker(props: OpenPickerProps) {
           api={props.apiFor(pickerPluginOf(openSlot))}
           parts={PICKER_PARTS}
           preview={preview}
+          clearPreview={clearPreview}
           commit={commit}
           cancel={close}
         />

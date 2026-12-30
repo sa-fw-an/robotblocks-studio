@@ -4,6 +4,7 @@ import { useAccess } from '../access/access-provider';
 import { Menu } from '../menu';
 import type { MenuItem } from '../menu';
 import {
+  chooseBlocks,
   copyToClipboard,
   deleteBlocks,
   duplicateBlocks,
@@ -38,12 +39,17 @@ function showHelp({ editor, block }: MenuFor): void {
   editor.workspace.setState({ helpBlock: block });
 }
 
-function duplicateWithBelow({ editor, block }: MenuFor): void {
-  void duplicateBlocks(editor, block, false);
+async function duplicateAndChoose({ editor, block }: MenuFor, justThis: boolean): Promise<void> {
+  const copy = await duplicateBlocks(editor, block, justThis);
+  if (copy !== undefined) chooseBlocks(editor, [copy]);
 }
 
-function duplicateJustThis({ editor, block }: MenuFor): void {
-  void duplicateBlocks(editor, block, true);
+function duplicateWithBelow(menu: MenuFor): void {
+  void duplicateAndChoose(menu, false);
+}
+
+function duplicateJustThis(menu: MenuFor): void {
+  void duplicateAndChoose(menu, true);
 }
 
 function copy({ editor, block }: MenuFor): void {

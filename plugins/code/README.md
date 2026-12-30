@@ -66,7 +66,7 @@ A project with no blocks saves nothing and says so.
   is the same kind of block, so a Start's Mute and Solo and its kept tool work stay with it, and
   never pass to a different block; any other stack goes to the right.
   A block marked `// folded` stays folded. Code that is the same as the blocks write changes
-  nothing. **Cancel** leaves the blocks as they were.
+  nothing. **Cancel** leaves the blocks as they were, and asks first when code was typed.
 - While editing, **Play** comes first, then **Make blocks** and **Cancel**. Play reads the code
   as typed: a problem goes to the console and nothing plays; else the code becomes blocks in a
   project of their own, played with `api.tools.playProject`, so the real project never changes

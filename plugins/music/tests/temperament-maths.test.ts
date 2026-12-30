@@ -4,6 +4,7 @@ import { C4_SEMITONE, hertzOf } from '../pitch-hertz';
 import type { Tuning } from '../pitch-hertz';
 import type { PitchValue } from '../pitch-names';
 import { scaleStepsBetween, semitoneOfDegree } from '../scales';
+import { CUSTOM_OCTAVE_SETTING, CUSTOM_TEMPERAMENT_SETTING } from '../settings';
 import {
   EQUAL_TEMPERAMENT,
   octaveRatioOf,
@@ -224,4 +225,13 @@ test('just and Pythagorean are written as fractions; equal and meantone have non
   expect(writtenRatiosOf('equal')).toBeUndefined();
   expect(writtenRatiosOf('meantone-third')).toBeUndefined();
   expect(writtenRatiosOf('no-such-temperament')).toBeUndefined();
+});
+
+test('Settings refuses a custom temperament or octave that can not be read, and takes the ones it starts with', () => {
+  const { isReadable: isListReadable, default: list } = CUSTOM_TEMPERAMENT_SETTING;
+  const { isReadable: isOctaveReadable, default: octave } = CUSTOM_OCTAVE_SETTING;
+
+  expect(['banana', '', '3/2 1/1', '1/1 5/4 0'].filter(isListReadable)).toEqual([]);
+  expect(['banana', '', '1/1'].filter(isOctaveReadable)).toEqual([]);
+  expect([isListReadable(list), isOctaveReadable(octave)]).toEqual([true, true]);
 });

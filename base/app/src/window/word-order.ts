@@ -4,7 +4,9 @@ export function inWordOrder<Item>(items: readonly Item[], wordsOf: (item: Item) 
   return [...items].sort((first, second) => collator.compare(wordsOf(first), wordsOf(second)));
 }
 
-/** True when the words hold what was typed in a search box, big or small letters alike. */
+/** True when the words hold every word typed in a search box, in any order, big or small letters alike. */
 export function hasSearch(words: string, search: string): boolean {
-  return words.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase());
+  const known = words.toLocaleLowerCase();
+  const typed = search.trim().toLocaleLowerCase().split(/\s+/);
+  return typed.every((word) => known.includes(word));
 }

@@ -12,6 +12,7 @@ import { fillWords } from '../window/language-files';
 import { hideOrShowBlocks } from './hide-blocks';
 import { findPluginFailure, pluginFailureWords, TurnOnButton } from './missing-plugin';
 import { showAllBlocks, zoomStep } from './pan-zoom';
+import { MAX_ZOOM, MIN_ZOOM } from './workspace-view';
 
 /** Closes a panel on Escape. Escape closes the panel only; it must not also stop the program. */
 export function closeOnEscape(event: KeyboardEvent, close: () => void): void {
@@ -20,14 +21,25 @@ export function closeOnEscape(event: KeyboardEvent, close: () => void): void {
   close();
 }
 
-function SquareButton(props: { kind: IconName; words: string; onPress: () => void }) {
+type SquareButtonProps = {
+  kind: IconName;
+  words: string;
+  onPress: () => void;
+  isOff?: boolean;
+};
+
+// A button that is off keeps the keyboard focus, so it is not `disabled`.
+function SquareButton(props: SquareButtonProps) {
   return (
     <button
       type="button"
       className="rbs-square-button"
       aria-label={props.words}
       data-tip={props.words}
-      onClick={props.onPress}
+      aria-disabled={props.isOff}
+      onClick={() => {
+        if (props.isOff !== true) props.onPress();
+      }}
     >
       <Icon name={props.kind} />
     </button>
@@ -113,6 +125,7 @@ export function WorkspaceButtons({ editor }: { editor: BlockEditor }) {
 // The buttons that work on the blocks and the view of them.
 function BlockButtons({ editor }: { editor: BlockEditor }) {
   const { findText } = editor;
+  const zoom = useStore(editor.workspace, (state) => state.camera.zoom);
   return (
     <>
       <SelectButton editor={editor} />
@@ -127,6 +140,7 @@ function BlockButtons({ editor }: { editor: BlockEditor }) {
       <SquareButton
         kind="minus"
         words={findText('editor.zoomOut')}
+        isOff={zoom <= MIN_ZOOM}
         onPress={() => {
           zoomStep(editor, false);
         }}
@@ -134,6 +148,7 @@ function BlockButtons({ editor }: { editor: BlockEditor }) {
       <SquareButton
         kind="plus"
         words={findText('editor.zoomIn')}
+        isOff={zoom >= MAX_ZOOM}
         onPress={() => {
           zoomStep(editor, true);
         }}
