@@ -55,7 +55,6 @@
 
 .rbs-home-project-title {
   overflow: hidden;
-  padding-inline: 0.25rem;
   font-weight: var(--rbs-weight-strong);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -64,17 +63,17 @@
   text-align: match-parent;
 }
 
-.rbs-home-project .rbs-home-meta {
-  padding-inline: 0.25rem;
-}
-
 /* The title and time leave room at their end for the More button, which sits over the card's corner. */
 .rbs-home-project-card {
   position: relative;
 }
 
-.rbs-home-project :is(.rbs-home-project-title, .rbs-home-meta) {
-  padding-inline-end: calc(var(--rbs-touch) - 0.25rem);
+.rbs-home-project-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  /* The room is on the page's side, whatever language the title is in. */
+  padding-inline: 0.25rem calc(var(--rbs-touch) - 0.25rem);
 }
 
 .rbs-home-project-picture img {
