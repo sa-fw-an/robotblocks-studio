@@ -44,6 +44,10 @@ test('signing in lasts over a reload, and signing out ends it', async ({ page })
   await planet.getByRole('button', { name: 'Your account' }).click();
   const account = page.getByRole('dialog', { name: 'Your account' });
   await expect(account.getByText('Signed in as ana')).toBeVisible();
+  await account.getByRole('button', { name: 'Delete account' }).click();
+  await page.keyboard.press('Escape');
+  await expect(planet.getByRole('button', { name: 'Your account' })).toBeFocused();
+  await planet.getByRole('button', { name: 'Your account' }).click();
   await account.getByRole('button', { name: 'Sign out' }).click();
 
   await expect(planet.getByText('You are signed out.')).toBeVisible();

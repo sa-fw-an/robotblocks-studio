@@ -151,6 +151,23 @@ test('a panel closing behind an open dialog box leaves the focus in the dialog',
   opener.remove();
 });
 
+test('a dialog that took the place of another gives the focus back to what opened the first', () => {
+  const opener = document.body.appendChild(document.createElement('button'));
+  opener.focus();
+  const show = (title: string) => (
+    <DialogBox key={title} role="dialog" title={title} confirm={{ words: 'OK', press: () => {} }}>
+      <p>{WORDS}</p>
+    </DialogBox>
+  );
+  const { rerender } = render(show('Account'));
+
+  rerender(show('Delete account'));
+  rerender(<p>{WORDS}</p>);
+
+  expect(document.activeElement).toBe(opener);
+  opener.remove();
+});
+
 test('the close button beside the title does what Escape does', () => {
   const pressed: string[] = [];
   render(
