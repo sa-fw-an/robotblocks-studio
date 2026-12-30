@@ -60,6 +60,16 @@ test('plus joins a fraction to a word as its decimal', () => {
   expect(runBlock(plus, makeFakeWorld(), { left: HALF, right: ' note' })).toBe('0.5 note');
 });
 
+test('an answer with too many digits for a fraction becomes a plain number, not a rounded one', () => {
+  const world = makeFakeWorld();
+
+  expect(runBlock(times, world, { left: 0.00001, right: 0.1 })).toBeCloseTo(0.000001, 15);
+  expect(runBlock(divide, world, { left: makeFraction(1, 100_000), right: 1000 })).toBe(1e-8);
+  expect(
+    runBlock(plus, world, { left: makeFraction(1, 99_991), right: makeFraction(1, 99_989) }),
+  ).toBe((99_991 + 99_989) / (99_991 * 99_989));
+});
+
 test('minus takes away exactly: 1/2 − 1/3 is 1/6', () => {
   expect(runBlock(minus, makeFakeWorld(), { left: HALF, right: THIRD })).toEqual(
     makeFraction(1, 6),

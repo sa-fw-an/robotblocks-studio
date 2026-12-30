@@ -26,7 +26,7 @@ as the turtle of the stack that listened. It also hears a broadcast sent at that
 
 `plus`, `minus`, `times` and `divide` keep fractions exact, so 1/3 stays 1/3. An irrational
 number, like 2 to the power 1/12, stays a plain number with every digit, and maths with it is done
-in plain numbers. `plus`
+in plain numbers. So is an answer with too many digits for a fraction, like 1 halved 40 times. `plus`
 joins words when either side isn't a number: `'pitch ' + 4` is `'pitch 4'`. Text like `"3.1"` is
 words too, so `"3.1" + 4` is `"3.14"`; only fraction text like `"1/3"` adds, as that is how a
 project saves a fraction.
