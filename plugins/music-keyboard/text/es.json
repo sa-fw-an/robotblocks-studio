@@ -1,6 +1,7 @@
 {
   "title": "Teclado musical",
   "description": "Toca notas en teclas de piano, en las teclas del ordenador o en un teclado MIDI, y grábalas en bloques nota.",
+  "privacy": "Un teclado MIDI se usa solo después de que lo conectas en esta herramienta. La aplicación lee qué teclas pulsas y no lo envía a ningún sitio.",
   "templates": {
     "music-keyboard": "teclado musical",
     "chromatic-keyboard": "teclado cromático"

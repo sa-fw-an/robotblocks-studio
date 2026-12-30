@@ -1,6 +1,7 @@
 import { PLUGIN_API_VERSION } from '@rbs/plugin-api';
 import type { PlainObject, PluginInfo } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
+import { startTestBase } from './test-base';
 
 const LABELS = import.meta.glob<PluginInfo>('../../../plugins/*/plugin.ts', {
   eager: true,
@@ -10,7 +11,7 @@ const PACKAGES = import.meta.glob<PlainObject>('../../../plugins/*/package.json'
   eager: true,
   import: 'default',
 });
-const ENGLISH = import.meta.glob<PlainObject>('../../../plugins/*/text/en.json', {
+const WORDS = import.meta.glob<PlainObject>('../../../plugins/*/text/{en,es,ar}.json', {
   eager: true,
   import: 'default',
 });
@@ -22,7 +23,7 @@ const plugins = Object.entries(LABELS).map(([path, info]) => {
     folder: folder.replace('../../../', ''),
     info,
     packageInfo: PACKAGES[`${folder}/package.json`],
-    english: ENGLISH[`${folder}/text/en.json`],
+    english: WORDS[`${folder}/text/en.json`],
   };
 });
 
@@ -47,4 +48,19 @@ test('each title and description has English words', () => {
   expect(listAll(({ english }) => [english?.title, english?.description])).toEqual(
     listAll(() => [oneOrMore, oneOrMore]),
   );
+});
+
+test.each(['en', 'es', 'ar'])('each privacy text is in its own plugin, in %s', async (language) => {
+  const { kernel } = await startTestBase(plugins.map(({ info }) => info.name));
+  const keys = [...kernel.registry.privacy.keys()];
+
+  const texts = keys.map((name) => {
+    const words = WORDS[`../../../plugins/${name}/text/${language}.json`];
+    const [owner, shortKey = ''] = kernel.registry.privacy.get(name)?.split('.') ?? [];
+    return [owner, words?.[shortKey]];
+  });
+
+  expect(keys).toEqual(expect.arrayContaining(['ai', 'planet', 'rooms']));
+  const oneOrMore: unknown = expect.stringMatching(/./);
+  expect(texts).toEqual(keys.map((name) => [name, oneOrMore]));
 });

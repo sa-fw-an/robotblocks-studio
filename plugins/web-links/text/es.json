@@ -1,6 +1,7 @@
 {
   "title": "Enlaces web",
   "description": "Abre otros proyectos con un enlace, toma un número de la página que abrió la app y le devuelve un resultado.",
+  "privacy": "Cuando un enlace abrió esta aplicación con un número para usar o un lugar al que enviar un resultado, los bloques pueden leer el uno y enviar el otro. Solo llegan al propio sitio de esta aplicación y a su servidor.",
   "palettes": {
     "links": "Enlaces"
   },

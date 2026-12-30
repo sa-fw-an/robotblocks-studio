@@ -1,6 +1,7 @@
 {
   "title": "Datos",
   "description": "Una pila de valores para cada grupo de bloques, y diccionarios de valores con nombre.",
+  "privacy": "Un bloque puede leer una pila de una página web, o enviarla a ella. Solo llega al propio sitio de esta aplicación y a su servidor.",
   "palettes": {
     "heap": "Pila",
     "dictionary": "Diccionario"

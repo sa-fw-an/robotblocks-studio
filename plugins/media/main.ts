@@ -20,6 +20,7 @@ import memory from './memory';
 import { upgrades } from './upgrades';
 
 export default definePlugin({
+  privacy: 'media.privacy',
   blocks: [
     imageBlock,
     showBlock,

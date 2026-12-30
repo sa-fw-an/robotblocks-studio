@@ -4,6 +4,7 @@ import { KeyboardView } from './keyboard-view';
 import { KEYBOARD_TEMPLATES } from './templates';
 
 export default definePlugin({
+  privacy: 'music-keyboard.privacy',
   blocks: [musicKeyboardBlock],
   templates: KEYBOARD_TEMPLATES,
   tools: [

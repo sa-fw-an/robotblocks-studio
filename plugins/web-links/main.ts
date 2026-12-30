@@ -29,6 +29,7 @@ function startReading(api: PluginApi, address: string | undefined): Promise<numb
 }
 
 export default definePlugin({
+  privacy: 'web-links.privacy',
   blocks: [returnToUrlBlock, linkInputBlock, openProjectBlock, openPaletteBlock],
   palettes: [{ name: 'links', color: 'links', icon: 'link', area: 'none' }],
   colors,
