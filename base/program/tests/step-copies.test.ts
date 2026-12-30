@@ -62,6 +62,6 @@ test('a refused edit step leaves the project as it was', () => {
 
   expect(() => {
     program.apply(breaksALink);
-  }).toThrow();
+  }).toThrow('Block b2 is not in any stack');
   expect(program.read()).toEqual(snapshot);
 });

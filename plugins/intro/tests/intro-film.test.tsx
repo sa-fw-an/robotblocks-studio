@@ -101,7 +101,7 @@ test('work on the film goes on while the view shows, and ends once the view goes
   await expect(letPageAnswer?.()).resolves.toBeUndefined();
   unmount();
 
-  await expect(letPageAnswer?.()).rejects.toThrow();
+  await expect(letPageAnswer?.()).rejects.toThrow('The intro was left');
 });
 
 test('a film still not ready after 15 seconds, as on a very slow computer, gives way to the still title', async () => {

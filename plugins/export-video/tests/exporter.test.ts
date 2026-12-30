@@ -90,7 +90,9 @@ test('a browser with no H.264 encoder fails with kind words, before rendering', 
   encoders.canEncodeVideo = false;
   const { exportRender, announced, maxTimes } = await startVideo(true);
 
-  await expect(exportRender(renderOf([LINE], 1))).rejects.toThrow();
+  await expect(exportRender(renderOf([LINE], 1))).rejects.toThrow(
+    'This browser cannot encode H.264 video',
+  );
 
   expect(announced).toEqual(['export-video.cannotEncode']);
   expect(maxTimes).toEqual([]);

@@ -35,7 +35,9 @@ test('when the swap fails, the reveal is still cleared, so animations are not le
     throw new Error('The theme could not change');
   };
 
-  await expect(revealTheme(document.body, 'dark', swap)).rejects.toThrow();
+  await expect(revealTheme(document.body, 'dark', swap)).rejects.toThrow(
+    'The theme could not change',
+  );
 
   expect(document.documentElement.classList.contains(EXPAND_CLASS)).toBe(false);
 });

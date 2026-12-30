@@ -45,12 +45,12 @@ test('a copy of Planet has every project with its save, and the reports', async 
 });
 
 test.each([
-  ['a repo is gone', ''],
-  ['a repo has lost its saves', 'objects'],
-])('no copy is made when %s', async (_when, lost) => {
+  ['a repo is gone', '', 'The project rain has no repo'],
+  ['a repo has lost its saves', 'objects', 'Command failed: git'],
+])('no copy is made when %s', async (_when, lost, words) => {
   rmSync(join(folder, 'git-planet/repos/local/rain', lost), { recursive: true });
 
-  await expect(copyPlanet(livePath(), copyFolder())).rejects.toThrow();
+  await expect(copyPlanet(livePath(), copyFolder())).rejects.toThrow(words);
 });
 
 test('no copy is made of a Planet that is not there', async () => {
