@@ -1,6 +1,5 @@
 import { definePlugin } from '@rbs/plugin-api';
-import { restoreSavePoint } from './restore-save-point';
-import { startSavePointsState } from './save-points-state';
+import { findSavePointsState, restoreKeeping, startSavePointsState } from './save-points-state';
 import type { SavePointsRestoreService } from './services';
 import { SavePointsView } from './tools/save-points-view';
 
@@ -38,7 +37,8 @@ export default definePlugin({
   start(api) {
     startSavePointsState(api);
     const restore: SavePointsRestoreService = {
-      restore: (saveFile) => restoreSavePoint(api, saveFile),
+      restore: (saveFile) =>
+        restoreKeeping(findSavePointsState(api), saveFile, api.text.find('beforeGoingBack')),
     };
     api.services.provide('save-points.restore', restore);
   },

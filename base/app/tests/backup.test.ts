@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { strToU8, zipSync } from 'fflate';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { ProjectFileError } from '@rbs/program';
 import type { ChooseForSameProject } from '../src/storage/index';
 import { makeMemoryDatabase } from './memory-database';
@@ -8,7 +8,7 @@ import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
 import { makeHugeLookingBackup } from './zip-sizes';
 
-const keepBoth: ChooseForSameProject = () => Promise.resolve('keepBoth');
+const keepBoth: ChooseForSameProject = () => Promise.resolve({ copyTitle: 'Copy of Waves' });
 const replace: ChooseForSameProject = () => Promise.resolve('replace');
 
 async function importProblem(backup: Uint8Array): Promise<string | undefined> {
@@ -70,7 +70,7 @@ test('Import backup keeps the settings this browser has, and adds only the other
 
   const added = await storage.importBackup(backup, keepBoth);
 
-  expect(added).toEqual({ 'app.theme': 'dark' });
+  expect(added).toEqual({ projectIds: [], settings: { 'app.theme': 'dark' } });
   expect(await storage.appStorage.readUserSettings()).toEqual({
     'app.myBlocks': ['mine'],
     'app.theme': 'dark',
@@ -95,4 +95,51 @@ test('a backup whose packed data is broken is damaged', async () => {
 
 test('a backup with a project that has no id is damaged', async () => {
   expect(await importProblem(zipSync({ 'projects/p1.rbs': strToU8('{}') }))).toBe('damaged');
+});
+
+test('a zip with no project and no settings is not a backup', async () => {
+  expect(await importProblem(zipSync({ 'holiday.txt': strToU8('sun') }))).toBe('notAProject');
+});
+
+// One project called Waves, with a block, and a backup of it.
+async function startWithBackup() {
+  const started = await startStorage();
+  await started.storage.openLastProject();
+  const { id } = started.program.read();
+  await started.storage.renameProject(id, 'Waves');
+  started.source.apply(addSwim('b1'));
+  await messagesDelivered();
+  return { ...started, id, backup: await started.storage.exportAll() };
+}
+
+test('a backup of a deleted project brings it back without asking', async () => {
+  const { storage, id, backup } = await startWithBackup();
+  await storage.deleteProject(id);
+  const choose = vi.fn(keepBoth);
+
+  await storage.importBackup(backup, choose);
+
+  expect(choose).not.toHaveBeenCalled();
+  expect((await storage.listProjects()).map((project) => project.title)).toContain('Waves');
+});
+
+test('Keep both gives the project from the backup a title of its own', async () => {
+  const { storage, backup } = await startWithBackup();
+
+  await storage.importBackup(backup, keepBoth);
+
+  const titles = (await storage.listProjects()).map((project) => project.title);
+  expect(titles.toSorted()).toEqual(['Copy of Waves', 'Waves']);
+});
+
+test('Replace it keeps the newer work here in Recently deleted', async () => {
+  const { storage, source, backup } = await startWithBackup();
+  source.apply(addSwim('b2'));
+  await messagesDelivered();
+
+  await storage.importBackup(backup, replace);
+
+  const [deleted] = await storage.listDeletedProjects();
+  const kept = await storage.readStoredProject(deleted?.project.id ?? '');
+  expect(kept?.blocks.b2).toBeDefined();
 });

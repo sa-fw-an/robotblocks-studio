@@ -292,7 +292,6 @@
     "examples": {
       "title": "Nümunələr",
       "close": "Nümunələri bağla",
-      "intro": "Nümunəni seç, onun nüsxəsi yeni layihə kimi açılacaq.",
       "missingBlocks": "Onun bəzi blokları hələ tətbiqdə yoxdur",
       "openFailed": "Bu nümunəni açmaq olmadı. İnternetə qoşulu olduğunu yoxla və yenidən cəhd et.",
       "search": "Nümunə tap",

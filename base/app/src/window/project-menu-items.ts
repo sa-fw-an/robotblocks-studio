@@ -1,7 +1,7 @@
 import { pluginIcon, pluginOfName } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import type { FileActions } from '../storage/index';
-import { findFilePickers } from '../storage/index';
+import { findFilePickers, startNewProject } from '../storage/index';
 import type { ProjectActionsProps } from './project-actions';
 import type { OpenDialog } from './ProjectDialogs';
 import { buttonStateOf, useWatchedButtons } from './use-piece-buttons';
@@ -50,7 +50,7 @@ export function listBaseEntries({ parts, files, openDialog }: BaseItemParts): Me
     baseEntry('open', 'open', () => {
       openDialog('myProjects');
     }),
-    baseEntry('newProject', 'newFile', () => void parts.storage.newProject()),
+    baseEntry('newProject', 'newFile', () => void startNewProject(parts)),
     baseEntry('examples', 'examples', () => {
       openDialog('examples');
     }),

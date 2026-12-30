@@ -139,10 +139,13 @@ function stackElement(stack: StackLayout, findColor: FindColor): string {
 
 // The smallest box that holds every stack, plus the margin.
 function pictureBox(stacks: readonly StackLayout[]) {
-  const left = Math.min(0, ...stacks.map((stack) => stack.x)) - MARGIN;
-  const top = Math.min(0, ...stacks.map((stack) => stack.y)) - MARGIN;
-  const right = Math.max(0, ...stacks.map((stack) => stack.x + stack.width)) + MARGIN;
-  const bottom = Math.max(0, ...stacks.map((stack) => stack.y + stack.height)) + MARGIN;
+  if (stacks.length === 0) {
+    return { left: -MARGIN, top: -MARGIN, width: 2 * MARGIN, height: 2 * MARGIN };
+  }
+  const left = Math.min(...stacks.map((stack) => stack.x)) - MARGIN;
+  const top = Math.min(...stacks.map((stack) => stack.y)) - MARGIN;
+  const right = Math.max(...stacks.map((stack) => stack.x + stack.width)) + MARGIN;
+  const bottom = Math.max(...stacks.map((stack) => stack.y + stack.height)) + MARGIN;
   return { left, top, width: right - left, height: bottom - top };
 }
 

@@ -2,6 +2,7 @@
 import { expect, test, vi } from 'vitest';
 import { makeEmptyProject, readSaveFile, writeSaveFile } from '@rbs/program';
 import { hashBytes } from '../src/storage/asset-blobs';
+import { withField } from '../src/storage/project-store';
 import { makeMemoryDatabase } from './memory-database';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
@@ -11,6 +12,7 @@ function makeExample(title: string): string {
   return JSON.stringify(makeEmptyProject({ id: 'p_example', title, now, appVersion: '0.1.0' }));
 }
 
+const LATER = '2999-01-01T00:00:00Z';
 const NO_ASSET_FILE = () => Promise.resolve(undefined);
 
 test('the first start makes a new project and lists it in My Projects', async () => {
@@ -362,7 +364,7 @@ test('Export all and Import backup round-trip every project, preset and setting'
   const backup = await first.storage.exportAll();
 
   const second = await startStorage(makeMemoryDatabase());
-  await second.storage.importBackup(backup, () => Promise.resolve('keepBoth'));
+  await second.storage.importBackup(backup, () => Promise.resolve('replace'));
 
   expect(await second.storage.listProjects()).toEqual(await first.storage.listProjects());
   expect(await second.storage.appStorage.readUserSettings()).toEqual({ 'app.theme': 'dark' });
@@ -376,4 +378,71 @@ test('view state is kept per project, and broken stored values are left out', as
   expect(await storage.appStorage.readViewState('p1')).toEqual({ zoom: 2 });
   expect(await storage.appStorage.readViewState('p2')).toBeUndefined();
   expect(await storage.appStorage.readUserSettings()).toEqual({});
+});
+
+// The titles and blocks waiting in Recently deleted.
+async function listWaiting(storage: Awaited<ReturnType<typeof startStorage>>['storage']) {
+  const deleted = await storage.listDeletedProjects();
+  const projects = deleted.map(({ project }) => storage.readStoredProject(project.id));
+  return (await Promise.all(projects)).map((project) => [
+    project?.title,
+    Object.keys(project?.blocks ?? {}),
+  ]);
+}
+
+test.each([
+  ['no plugin keeps a copy', undefined, [['Waves', ['b1']]]],
+  ['a plugin kept a copy', () => Promise.resolve(), []],
+  ['the plugin could not keep one', () => Promise.reject(new Error('full')), [['Waves', ['b1']]]],
+])(
+  'Replace, when %s, puts the old project in Recently deleted or not',
+  async (_when, keep, waiting) => {
+    const { storage, program, kernel } = await startStorage();
+    await storage.openLastProject();
+    await storage.renameProject(program.read().id, 'Waves');
+    program.apply(addSwim('b1'));
+    if (keep !== undefined) kernel.apiFor('sea').files.beforeReplace(keep);
+
+    await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
+
+    expect(await listWaiting(storage)).toEqual(waiting);
+    expect(await storage.listProjects()).toHaveLength(1);
+  },
+);
+
+// A page with a change that goes away before its save finishes, and what its database holds.
+async function leaveBeforeSaving(channelName: string) {
+  const page = await startStorage(undefined, undefined, channelName);
+  await page.storage.openLastProject();
+  await messagesDelivered();
+  const stores = structuredClone(page.database.stores);
+  page.database.write = () => new Promise(() => undefined);
+  page.source.apply(addSwim('b1'));
+  await messagesDelivered();
+  window.dispatchEvent(new Event('pagehide'));
+  const database = makeMemoryDatabase();
+  for (const [name, rows] of stores) database.stores.set(name, rows);
+  return database;
+}
+
+test('a change made just before the page goes away is there at the next start', async () => {
+  const database = await leaveBeforeSaving('leaving');
+
+  const next = await startStorage(database, undefined, 'leaving');
+  await next.storage.openLastProject();
+
+  expect(next.program.read().blocks.b1).toBeDefined();
+  expect(Object.keys(localStorage).filter((name) => name.startsWith('leaving'))).toEqual([]);
+});
+
+test('work saved after that by another tab is not replaced by the older change', async () => {
+  const database = await leaveBeforeSaving('two-leaving');
+  const [[id, text] = ['', '']] = await database.readAll('projects');
+  const newer = withField(withField(String(text), 'title', 'Newer'), 'modified', LATER);
+  await database.write([{ store: 'projects', key: id, value: newer }]);
+
+  const next = await startStorage(database, undefined, 'two-leaving');
+  await next.storage.openLastProject();
+
+  expect(next.program.read().title).toBe('Newer');
 });

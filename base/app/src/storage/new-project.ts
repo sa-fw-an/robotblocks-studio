@@ -2,7 +2,8 @@ import { isUntouchedProject } from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import { makeEmptyProject } from '@rbs/program';
 import { isOpenProjectBlank, isStoredCopyBlank } from './blank-project';
-import { openAsNewEntry, saveProjectText } from './open-text';
+import { unlessDiskFull } from './disk-full';
+import { openAsNewEntry } from './open-text';
 import type { Running } from './open-text';
 import { newProjectId } from './project-files';
 import * as store from './project-store';
@@ -31,7 +32,7 @@ export async function makeNewProject(running: Running): Promise<void> {
 async function startOpenProjectAgain(running: Running): Promise<void> {
   const { id } = running.program.read();
   running.program.open(newProjectText(running, id, new Date().toISOString()));
-  await running.database.write(store.projectWrites(saveProjectText(running)));
+  await unlessDiskFull(running.autosave.saveAll());
 }
 
 async function canStartAgain({ program, database }: Running): Promise<boolean> {
