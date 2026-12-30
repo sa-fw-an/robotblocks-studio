@@ -17,6 +17,7 @@ const PROBLEM_KEYS: Readonly<Record<string, string>> = {
   'bad-key': 'badKey',
   'model-not-found': 'modelNotFound',
   'provider-busy': 'providerBusy',
+  busy: 'providerBusy',
   refused: 'refused',
   'provider-down': 'providerDown',
   'bad-answer': 'badAnswer',
