@@ -59,7 +59,7 @@ function isPlaceholder(base: Base, fullName: string): boolean {
   return base.programSetup.findBlock(fullName) === undefined;
 }
 
-test('Switching preset keeps the project; blocks from turned-off plugins show as placeholders.', async () => {
+test('switching preset keeps the project, with placeholders for the blocks of plugins that are off', async () => {
   const base = await startWithSnailProject();
   const blocks = base.program.read().blocks;
 

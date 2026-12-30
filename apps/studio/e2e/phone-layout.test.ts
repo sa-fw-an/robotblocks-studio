@@ -17,20 +17,13 @@ import {
   tap,
 } from './phone-page';
 import { tapFromProjectMenu } from './project-menu-page';
-import { chooseSettingsSection } from './settings-page';
+import { chooseTheme } from './settings-page';
 
 const THEMES = ['Light', 'Dark', 'High contrast'];
 // Where a block dropped under a start block's top lands in its mouth.
 const INTO_MOUTH = { x: 24, y: 44 };
 // How far the forward block's top is panned past the workspace's top edge.
 const PAST_TOP_EDGE = 4;
-
-async function chooseTheme(page: Page, theme: string): Promise<void> {
-  await page.getByRole('button', { name: 'Settings', exact: true }).tap();
-  await chooseSettingsSection(page.getByRole('dialog', { name: 'Settings' }), 'Look and size');
-  await page.getByText(theme, { exact: true }).tap();
-  await page.getByRole('button', { name: 'Close settings' }).tap();
-}
 
 // Builds "start, forward 100" by touch: each block is dragged out of the drawer, which slides away.
 async function buildProgram(page: Page): Promise<void> {

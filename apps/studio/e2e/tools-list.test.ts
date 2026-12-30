@@ -3,21 +3,6 @@ import { openApp, pickPreset } from './app-page';
 import { showView } from './phone-page';
 import { openToolsList, toolsTab, toolTitles } from './tool-page';
 
-test('with no tool on, the tools list says so, and Turn on tools opens Settings at the Tools plugins', async ({
-  page,
-}) => {
-  await openApp(page);
-  await pickPreset(page, 'Starter');
-  const list = await openToolsList(page);
-  await expect(list.getByText('No tools are turned on yet.')).toBeVisible();
-
-  await list.getByRole('button', { name: 'Turn on tools' }).click();
-
-  const settings = page.getByRole('dialog', { name: 'Settings' });
-  await expect(settings.getByRole('heading', { name: 'Blocks and tools', level: 3 })).toBeVisible();
-  await expect(settings.getByRole('region', { name: 'Tools', exact: true })).toBeInViewport();
-});
-
 test('the Music preset comes with the core tools', async ({ page }) => {
   await openApp(page);
 

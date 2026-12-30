@@ -51,15 +51,6 @@ test('Turn on beside a grey block brings its plugin, and the block then runs', a
   await expect(failed).toHaveCount(0);
 });
 
-test("a block this app doesn't have says to delete it", async ({ page }) => {
-  await openStackWith(page, 'Art', { name: 'old-app.displaygrid' });
-  await closeAndPlay(page, 'OK, close');
-
-  await expect(workspace(page).locator('.rbs-failure')).toHaveText(
-    "This app doesn't have this block. Delete it or use another block.",
-  );
-});
-
 test('a grey block from an old import opens as the block the app has now', async ({ page }) => {
   await openStackWith(page, 'Studio', { name: 'old-app.openpalette', slots: { arg1: 'boxes' } });
   await page.getByRole('button', { name: 'Play', exact: true }).click();

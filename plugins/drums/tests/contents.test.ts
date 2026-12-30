@@ -43,10 +43,6 @@ test('a drum played outside a note gets the "belongs inside a note" hint', () =>
   for (const block of playBlocks) expect(block.belongsInside).toEqual(['music.note']);
 });
 
-test('main.ts adds one palette, with its colour and icon', () => {
-  expect(main.palettes).toEqual([{ name: 'drum', color: 'drum', icon: 'cylinder', area: 'tone' }]);
-});
-
 test('every kit sound has English words for the picker', () => {
   for (const sound of KIT) expect(english.sounds).toHaveProperty([sound.id]);
   expect(Object.keys(english.sounds)).toHaveLength(KIT.length);

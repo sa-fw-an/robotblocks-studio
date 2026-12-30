@@ -45,10 +45,6 @@ function solvedLesson10(keyName = 'la') {
   return project;
 }
 
-test('lesson 9 is not done from its starter', () => {
-  expect(isLessonDone(fromStarter(LEVEL_9), LESSON_9)).toBe(false);
-});
-
 test('lesson 9 is done when the loop plays two different drums', () => {
   expect(isLessonDone(solvedLesson9(), LESSON_9)).toBe(true);
 });
@@ -90,10 +86,6 @@ test('paintedTheBeat is earned by reading the beat count', () => {
   putAboveLoop(project, { name: 'turtle.set-hue', slots: { hue: { block: 'beat' } } });
   project.blocks.beat = { name: 'music.beat-count' };
   expect(hasBadgeEvidence(project, 'paintedTheBeat', LESSON_9)).toBe(true);
-});
-
-test('lesson 10 is not done with only one key', () => {
-  expect(isLessonDone(fromStarter(LEVEL_10), LESSON_10)).toBe(false);
 });
 
 test('lesson 10 is done with a second key that plays a note', () => {

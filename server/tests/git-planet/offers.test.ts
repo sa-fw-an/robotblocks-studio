@@ -1,9 +1,10 @@
-import { readdirSync } from 'node:fs';
+import { readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
 import { getDb } from '../../git-planet/lib/db.ts';
 import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { httpError } from '../../git-planet/lib/http-error.ts';
+import { repoFolder } from '../../git-planet/lib/local-github-paths.ts';
 import { fieldOf } from '../../json.ts';
 import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
 import { send, startPlanet } from './planet-server.ts';
@@ -232,11 +233,14 @@ test('a project takes only so many branches', async () => {
   const { mine } = await startWithRemix('branchy-song');
   const sha = await githubLocal.getBranchSha(mine.repoName, 'main');
   const branch = (name: string) => githubLocal.createBranch(mine.repoName, name, sha);
+  // Written straight into git's own folder, since asking for 78 branches one by one takes seconds.
+  const branchFiles = join(repoFolder(mine.repoName), 'refs/heads');
+  for (let count = 0; count < 78; count += 1) writeFileSync(join(branchFiles, `b${count}`), sha);
 
-  // One is there already: main.
-  for (let count = 0; count < 79; count += 1) await branch(`b${count}`);
+  // With main, this is the 80th.
+  await branch('last-one');
   await expect(branch('one-more')).rejects.toMatchObject({ status: 413 });
-}, 30_000);
+});
 
 test('only two copies with every version are made at once, and the rest are told to try again', async () => {
   const { address, mine } = await startWithRemix('copied-song');

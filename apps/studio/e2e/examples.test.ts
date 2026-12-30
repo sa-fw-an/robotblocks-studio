@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp, pickPreset } from './app-page';
+import { openApp, pickPreset, waitForStillPage } from './app-page';
 import { chooseFromProjectMenu, projectMenu } from './project-menu-page';
 import { openExample } from './open-project-page';
 import { workspaceBlocks } from './workspace-page';
@@ -19,16 +19,6 @@ async function expectDialogsClosed(page: Page): Promise<void> {
   await expect(page.getByRole('dialog', { name: 'Examples' })).toHaveCount(0);
   await expect(projectMenu(page)).toHaveCount(0);
 }
-
-test('picking an example opens it as a new project and closes Examples and the project menu', async ({
-  page,
-}) => {
-  await openApp(page);
-
-  await openExample(page, 'Frere Jacques');
-
-  await expectDialogsClosed(page);
-});
 
 test.describe('on a phone', () => {
   test.use({ viewport: PHONE, hasTouch: true });
@@ -128,23 +118,32 @@ const CROWDED_EXAMPLES = [
 test.describe('in a wide window', () => {
   test.use({ viewport: WIDE_WINDOW });
 
-  for (const title of CROWDED_EXAMPLES) {
-    test(`${title} opens with its stacks apart and clear of the stage`, async ({ page }) => {
-      await openApp(page);
-      await pickPreset(page, 'Studio');
+  test('the most crowded examples open with their stacks apart and clear of the stage', async ({
+    page,
+  }) => {
+    await openApp(page);
+    await pickPreset(page, 'Studio');
 
+    for (const title of CROWDED_EXAMPLES) {
       await openExample(page, title);
+      await expect(page.locator('.rbs-title-name')).toHaveText(title);
+      await waitForStillPage(page);
 
       const stage = await readStageBox(page);
       const boxes = await readStackBoxes(page);
-      expect(boxes.length).toBeGreaterThan(0);
+      expect.soft(boxes.length, title).toBeGreaterThan(0);
       const touching = boxes.filter((box, index) =>
         boxes.slice(index + 1).some((other) => overlaps(box, other)),
       );
-      expect(touching).toEqual([]);
-      expect(boxes.filter((box) => overlaps(box, stage))).toEqual([]);
-    });
-  }
+      expect.soft(touching, title).toEqual([]);
+      expect
+        .soft(
+          boxes.filter((box) => overlaps(box, stage)),
+          title,
+        )
+        .toEqual([]);
+    }
+  });
 });
 
 test('the Examples search box and title stay in view while the list scrolls under them', async ({

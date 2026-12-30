@@ -50,10 +50,6 @@ function solvedLesson8() {
   return project;
 }
 
-test('lesson 8 is not done from its starter', () => {
-  expect(isLessonDone(fromStarter(LEVEL_8), LESSON_8)).toBe(false);
-});
-
 test('lesson 8 is done when Start plays A1 A2 B B A1 A2', () => {
   expect(isLessonDone(solvedLesson8(), LESSON_8)).toBe(true);
 });

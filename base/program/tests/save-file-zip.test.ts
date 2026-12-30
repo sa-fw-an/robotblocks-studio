@@ -33,7 +33,7 @@ function problemOf(read: () => unknown): ProjectFileProblem | undefined {
   return undefined;
 }
 
-test('Save → reopen gives an identical project (byte-for-byte after re-save)', () => {
+test('a project saved and opened again is the same, byte for byte', () => {
   const program = makeProgramWithBell();
   const assetFiles = new Map([['assets/a1.wav', BELL_BYTES]]);
   const firstFile = writeSaveFile({ projectText: program.save(), assetFiles });

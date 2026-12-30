@@ -39,7 +39,7 @@ test('a block that throws is caught and reported as a plugin bug', async () => {
   ]);
 });
 
-test('Recursion past the depth limit stops only that stack, with a friendly error.', async () => {
+test('recursion past the depth limit stops only that stack, with a friendly error', async () => {
   const project = makeProject(
     {
       s1: { name: 'test.start', inside: { do: 'a1' } },

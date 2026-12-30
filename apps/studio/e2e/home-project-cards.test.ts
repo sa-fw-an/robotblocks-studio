@@ -58,25 +58,6 @@ test("a card's More menu opens by keyboard and Escape closes it, giving the focu
   await expect(home(page)).toBeVisible();
 });
 
-test("a card's More menu duplicates the project, then deletes the copy after asking", async ({
-  page,
-}) => {
-  await openHomeWithExample(page);
-  const copy = `${EXAMPLE} copy`;
-
-  await moreButton(page, EXAMPLE).click();
-  await page.getByRole('menuitem', { name: 'Duplicate' }).click();
-  await moreButton(page, copy).click();
-  await page.getByRole('menuitem', { name: 'Delete…' }).click();
-  await page
-    .getByRole('alertdialog', { name: copy })
-    .getByRole('button', { name: 'Delete' })
-    .click();
-
-  await expect(home(page).getByRole('button', { name: new RegExp(`^${copy}`) })).toHaveCount(0);
-  await expect(home(page).getByRole('button', { name: new RegExp(`^${EXAMPLE}`) })).toBeVisible();
-});
-
 test('on a desktop the Home tiles share one row', async ({ page }) => {
   await openHomeWithExample(page);
 

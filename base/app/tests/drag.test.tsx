@@ -44,7 +44,7 @@ function pointUnder(mounted: MountedEditor, id: string): Point {
   throw new Error(`No block ${id}`);
 }
 
-test('One drag = one undo step.', async () => {
+test('one drag is one undo step', async () => {
   const mounted = await mountEditor(makeProject());
   const before = mounted.source.read();
 

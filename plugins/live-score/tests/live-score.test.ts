@@ -1,26 +1,9 @@
 import { readFraction } from '@rbs/plugin-api';
-import type { PlainObject, SentMessage } from '@rbs/plugin-api';
+import type { SentMessage } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import { countPlays, hearMessage, makeScore } from '../live-score';
 import type { LiveScore } from '../live-score';
-
-// A quarter note of sol 4 at 0 s on thread 1, as music sends it; a test changes only what it needs.
-function notePlayed(changes: PlainObject = {}): SentMessage {
-  const data = {
-    thread: 1,
-    pitches: ['sol 4'],
-    drums: [],
-    instrument: 'electronic synth',
-    start: 0,
-    length: 0.5,
-    wholeNotesPlayed: '0',
-    noteValue: '1/4',
-    block: 'n1',
-    pitchBlocks: ['p1'],
-    drumBlocks: [],
-  };
-  return { name: 'music.notePlayed', data: { ...data, ...changes } };
-}
+import { notePlayed } from './note-played';
 
 function hearAll(messages: SentMessage[]): LiveScore {
   const score = makeScore();

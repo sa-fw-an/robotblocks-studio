@@ -116,7 +116,7 @@ test('only one cell is a Tab stop, and the arrow keys move the focus around the 
   });
 
   fireEvent.keyDown(cell('ti 4', 1), { key: 'ArrowDown' });
-  fireEvent.keyDown(cell('la 4', 1), { key: 'ArrowRight' });
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'ArrowRight' });
 
   expect(document.activeElement).toBe(cell('la 4', 2));
   expect(cell('la 4', 2).tabIndex).toBe(0);

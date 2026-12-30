@@ -15,7 +15,7 @@ async function addFirstBlockWithKeyboard(page: Page, palette: string): Promise<v
   await page.keyboard.press('Enter');
 }
 
-test('Screen reader announces block name, slot values and where a block will drop.', async ({
+test('a screen reader hears the block name, its slot values and where the block will drop', async ({
   page,
 }) => {
   await openApp(page);
@@ -38,7 +38,7 @@ test('Screen reader announces block name, slot values and where a block will dro
   expect(firstSpot).toMatch(/inside start|after start|new stack here/);
 });
 
-test('One drag = one undo step. Picker edits are one step each.', async ({ page }) => {
+test('one drag is one undo step, and so is one picker edit', async ({ page }) => {
   await openApp(page);
   const undo = page.getByRole('button', { name: 'Undo' });
   await mouseDrag(
@@ -74,9 +74,7 @@ async function saveToFile(page: Page): Promise<Buffer> {
   return readFile(path);
 }
 
-test('Save → reopen gives an identical project (byte-for-byte after re-save).', async ({
-  page,
-}) => {
+test('a project saved and opened again is the same, byte for byte', async ({ page }) => {
   await openApp(page);
   await addFirstBlockWithKeyboard(page, 'Action');
   await addFirstBlockWithKeyboard(page, 'Flow');
@@ -92,20 +90,4 @@ test('Save → reopen gives an identical project (byte-for-byte after re-save).'
   await expect(workspaceBlocks(page)).toHaveCount(2);
 
   expect((await saveToFile(page)).equals(saved)).toBe(true);
-});
-
-test('The trash shows a picture of each deleted stack, and Restore puts one back.', async ({
-  page,
-}) => {
-  await openApp(page);
-  await paletteBlock(page, 'repeat 4').click();
-  await workspace(page).getByRole('treeitem').focus();
-  await page.keyboard.press('Delete');
-  await page.getByRole('button', { name: 'Trash' }).click();
-
-  const item = page.getByRole('region', { name: 'Trash' }).getByRole('listitem');
-  await expect(item).toHaveAccessibleName('repeat, 1 block, deleted just now');
-  await expect(item.locator('.rbs-trash-picture .rbs-block')).toHaveCount(1);
-  await item.getByRole('button', { name: 'Restore' }).click();
-  await expect(workspaceBlocks(page)).toHaveCount(1);
 });

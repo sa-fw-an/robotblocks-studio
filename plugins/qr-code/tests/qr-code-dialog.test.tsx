@@ -29,7 +29,9 @@ async function showCode(link: string): Promise<void> {
 test('the service opens a dialog with the code and its link, and Close takes it away', async () => {
   await showCode('https://app.example/?id=rain-song');
 
-  expect(screen.getByRole('img', { name: 'QR code of https://app.example/?id=rain-song' }));
+  expect(
+    screen.getByRole('img', { name: 'QR code of https://app.example/?id=rain-song' }),
+  ).toBeDefined();
   expect(screen.getByRole('dialog').textContent).toMatch('Rain song');
   expect(screen.getByText('https://app.example/?id=rain-song')).toBeDefined();
   expect(screen.queryByText(/only on this computer/)).toBeNull();

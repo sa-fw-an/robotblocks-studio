@@ -174,7 +174,7 @@ test('a new password ends every other session, and needs the old one', async () 
   expect(await whoIs(address, other.text('token'))).toBe(401);
 });
 
-test('deleting my account with my password ends it, and nobody else`s', async () => {
+test('deleting my account with my password ends it, and nobody else’s', async () => {
   const { address, token } = await startWith('mira');
   const other = await post(address, '/signUp', { username: 'nils', password: PASSWORD });
 

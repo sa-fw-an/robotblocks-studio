@@ -64,7 +64,7 @@ test.each(COPIES)(
 test('a repo git could not start does not keep its name taken', async () => {
   const { PATH } = process.env;
   vi.stubEnv('PATH', '');
-  await expect(githubLocal.createRepo('never-started', '')).rejects.toThrow();
+  await expect(githubLocal.createRepo('never-started', '')).rejects.toThrow('spawn git ENOENT');
   vi.stubEnv('PATH', PATH);
 
   expect(listRepos()).not.toContain('never-started');

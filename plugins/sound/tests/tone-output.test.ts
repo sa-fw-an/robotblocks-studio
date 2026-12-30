@@ -1,18 +1,22 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { makeToneOutput } from '../tone-output';
 
-// A stand-in for Tone's one shared audio context: it keeps its statechange listeners and its timers.
+// A stand-in for Tone's one shared audio context: it keeps its listeners by event, and its timers.
 const toneContext = vi.hoisted(() => {
-  const listeners = new Set<() => void>();
+  let listeners: { event: string; listener: () => void }[] = [];
   return {
-    listeners,
+    send: (event: string) => {
+      for (const each of listeners) if (each.event === event) each.listener();
+    },
     timerSeconds: [] as number[],
     timers: [] as (() => void)[],
     isOffline: false,
     state: 'suspended',
     rawContext: { currentTime: 0 },
-    on: (_event: string, listener: () => void) => listeners.add(listener),
-    off: (_event: string, listener: () => void) => listeners.delete(listener),
+    on: (event: string, listener: () => void) => listeners.push({ event, listener }),
+    off: (event: string, listener: () => void) => {
+      listeners = listeners.filter((each) => each.event !== event || each.listener !== listener);
+    },
     setTimeout: (callback: () => void, seconds: number) => {
       toneContext.timers.push(callback);
       toneContext.timerSeconds.push(seconds);
@@ -101,12 +105,23 @@ beforeEach(() => {
 
 test("letting go of the output stops listening to Tone's audio context", () => {
   const output = makeToneOutput();
-  output.onUnlockChange(() => undefined);
-  expect(toneContext.listeners.size).toBe(1);
+  const heard = vi.fn();
+  output.onUnlockChange(heard);
 
   output.dispose();
+  toneContext.send('statechange');
 
-  expect(toneContext.listeners.size).toBe(0);
+  expect(heard).not.toHaveBeenCalled();
+});
+
+test('a change of the audio context, like the browser letting sound start, is told', () => {
+  const output = makeToneOutput();
+  const heard = vi.fn();
+  output.onUnlockChange(heard);
+
+  toneContext.send('statechange');
+
+  expect(heard).toHaveBeenCalledOnce();
 });
 
 test('every sound reaches the speakers through the master volume, then a gentle limiter', () => {

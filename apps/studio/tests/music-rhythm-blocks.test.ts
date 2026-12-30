@@ -9,7 +9,7 @@ import {
   runStacks,
 } from './music-rhythm-timing';
 
-test('golden timing: multiply note value turns 1/4 and 1/2 notes into 1/8 and 1/4, exactly', async () => {
+test('multiply note value turns 1/4 and 1/2 notes into 1/8 and 1/4, exactly', async () => {
   const { messages } = await runStacks([
     [block('music.multiply-note-value', { factor: '1/2' }, [noteOf('1/4'), noteOf('1/2')])],
   ]);
@@ -17,7 +17,7 @@ test('golden timing: multiply note value turns 1/4 and 1/2 notes into 1/8 and 1/
   expectExactNotes(messages, ['1/8', '1/4']);
 });
 
-test('golden timing: a tuplet of 1/4 fits three 1/8 notes in a 1/4, then time carries on exactly', async () => {
+test('a tuplet of 1/4 fits three 1/8 notes in a 1/4, then time carries on exactly', async () => {
   const { messages } = await runStacks([
     [block('music.tuplet', { value: '1/4' }, times(3, noteOf('1/8'))), noteOf('1/4')],
   ]);
@@ -25,7 +25,7 @@ test('golden timing: a tuplet of 1/4 fits three 1/8 notes in a 1/4, then time ca
   expectExactNotes(messages, ['1/12', '1/12', '1/12', '1/4']);
 });
 
-test('golden timing: swing makes long-short pairs that keep the beat', async () => {
+test('swing makes long-short pairs that keep the beat', async () => {
   const { messages } = await runStacks([
     [
       block('music.swing', { amount: '1/24', value: '1/8' }, times(4, noteOf('1/8'))),
@@ -36,13 +36,13 @@ test('golden timing: swing makes long-short pairs that keep the beat', async () 
   expectExactNotes(messages, ['1/6', '1/12', '1/6', '1/12', '1/4']);
 });
 
-test('golden timing: rhythm plays 4 notes of 1/8 one after another', async () => {
+test('rhythm plays 4 notes of 1/8 one after another', async () => {
   const { messages } = await runStacks([[block('music.rhythm', { count: 4, value: '1/8' })]]);
 
   expectExactNotes(messages, ['1/8', '1/8', '1/8', '1/8']);
 });
 
-test('golden timing: skip notes 2 keeps every note in time, and sounds one note, then skips 2', async () => {
+test('skip notes 2 keeps every note in time, and sounds one note, then skips 2', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.skip-notes', { every: 2 }, times(4, noteOf('1/4')))],
   ]);
@@ -52,7 +52,7 @@ test('golden timing: skip notes 2 keeps every note in time, and sounds one note,
   expect(bookings.notes.map((booking) => booking.at)).toEqual([starts[0], starts[3]]);
 });
 
-test('golden timing: backward plays the notes inside from the bottom up, each at its exact time', async () => {
+test('backward plays the notes inside from the bottom up, each at its exact time', async () => {
   const { messages } = await runStacks([
     [block('music.backward', {}, [noteOf('1/4', 'sol'), noteOf('1/8', 'la'), noteOf('1/2', 'ti')])],
   ]);
@@ -65,7 +65,7 @@ test('golden timing: backward plays the notes inside from the bottom up, each at
   ]);
 });
 
-test('golden timing: duplicate plays each note three times in a row', async () => {
+test('duplicate plays each note three times in a row', async () => {
   const { messages } = await runStacks([
     [block('music.duplicate', { times: 3 }, [noteOf('1/8'), noteOf('1/4', 'la')])],
   ]);
@@ -107,7 +107,7 @@ test('duplicate runs a print inside again, each print right after the one it cop
   expect(printedTexts(messages)).toEqual(['hi', 'hi', 'hi', 'bye', 'bye', 'bye']);
 });
 
-test('golden timing: a note in seconds lasts its seconds, and the notes after it start a new stretch', async () => {
+test('a note in seconds lasts its seconds, and the notes after it start a new stretch', async () => {
   const { messages } = await runStacks([
     [
       block('music.note-seconds', { seconds: 1 }, [block('music.hertz', { hz: 440 })]),
@@ -121,7 +121,7 @@ test('golden timing: a note in seconds lasts its seconds, and the notes after it
   expect(after.map((data) => fieldOf(data, 'start'))).toEqual(exactStarts(['1/4', '1/4'], 1));
 });
 
-test('golden timing: wait beats moves the next note on by exactly that many beats', async () => {
+test('wait beats moves the next note on by exactly that many beats', async () => {
   const { messages } = await runStacks([
     [noteOf('1/4'), block('music.wait-beats', { beats: '3/2' }), noteOf('1/4')],
   ]);
@@ -133,7 +133,7 @@ test('golden timing: wait beats moves the next note on by exactly that many beat
   ]);
 });
 
-test('golden timing: simple tuplet plays 5 notes in a 1/2, then time carries on exactly', async () => {
+test('simple tuplet plays 5 notes in a 1/2, then time carries on exactly', async () => {
   const { messages } = await runStacks([
     [block('music.simple-tuplet', { count: 5, value: '1/2' }), noteOf('1/4')],
   ]);

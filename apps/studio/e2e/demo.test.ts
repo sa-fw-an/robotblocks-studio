@@ -50,12 +50,13 @@ async function buildCountingStack(page: Page, at: Point, nth: number): Promise<v
   await expect(block(page, /^wait 1,/).nth(nth)).toHaveAttribute('aria-level', '3');
 }
 
-test('the demo: drag two counting stacks, edit a value with the number pad, run, see highlights', async ({
+test('drag two counting stacks, edit a value with the number pad, run, see highlights', async ({
   page,
 }) => {
   await openApp(page);
   await buildCountingStack(page, await inWorkspace(page, { x: 40, y: 40 }), 0);
-  await buildCountingStack(page, await inWorkspace(page, { x: 360, y: 40 }), 1);
+  // Below the first, as a block dropped on the stage window goes back.
+  await buildCountingStack(page, await inWorkspace(page, { x: 40, y: 340 }), 1);
 
   const times = workspace(page).getByRole('button', { name: 'times: 4' }).first();
   await times.tap();

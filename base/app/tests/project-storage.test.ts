@@ -232,7 +232,7 @@ test('Replace tells the plugins, with or without blocks to replace, and a file t
   await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
   program.apply(addSwim('b1'));
   await storage.openExample(makeExample('Swim'), NO_ASSET_FILE);
-  await expect(storage.openFromFile(new Uint8Array([1, 2, 3]))).rejects.toThrow();
+  await expect(storage.openFromFile(new Uint8Array([1, 2, 3]))).rejects.toThrow('damaged');
   await storage.openProject(id);
 
   expect(replaced).toEqual([{ id }, { id }]);
@@ -289,7 +289,7 @@ test('a file from an older app, opened and saved again, says this app saved it',
   expect(JSON.parse(readSaveFile(saved.bytes).projectText)).toMatchObject({ app: '0.1.0' });
 });
 
-test('Save → reopen from a file keeps its sounds and pictures, byte for byte', async () => {
+test('a project opened again from its file keeps its sounds and pictures, byte for byte', async () => {
   const bell = new Uint8Array([1, 2, 3, 4]);
   const { storage, program } = await startStorage();
   await storage.openLastProject();

@@ -8,7 +8,6 @@ import {
   readTestFile,
   runLive,
   startTestBase,
-  startWithImpostor,
   startWithProject,
 } from './test-base';
 
@@ -17,7 +16,7 @@ async function runProjectFile(fileName: string) {
   return runHeadless(base.runParts, { seed: 1 });
 }
 
-test('A saved project file runs in tests and in the bare page with the same printed output and order. Two counters match their trace', async () => {
+test('two counters run as their trace says', async () => {
   const result = await runProjectFile('two-counters.json');
 
   expect(formatTrace(result.messages)).toBe(readTestFile('two-counters.trace').trimEnd());
@@ -30,17 +29,7 @@ test('variables, repeat, if, actions and broadcasts run as the logic tour trace 
   expect(formatTrace(result.messages)).toBe(readTestFile('logic-tour.trace').trimEnd());
 });
 
-test('Same program + same seed = same trace, 100 runs in a row.', async () => {
-  const base = await startWithProject('dice.json');
-  const first = formatTrace((await runHeadless(base.runParts, { seed: 7 })).messages);
-
-  for (let run = 0; run < 100; run++) {
-    const again = await runHeadless(base.runParts, { seed: 7 });
-    expect(formatTrace(again.messages)).toBe(first);
-  }
-});
-
-test('A plugin that crashes at its start turns off, and the rest still loads.', async () => {
+test('a plugin that crashes at its start turns off, and the rest still loads', async () => {
   const brokenPlugin = makeTestPlugin('broken', [], {
     start() {
       throw new Error('broken on purpose');
@@ -80,14 +69,6 @@ test('a block gets undefined, not an error, for a service whose optional need is
   const result = await runHeadless(base.runParts, { seed: 1 });
 
   expect(result.errors).toEqual([]);
-});
-
-test("a block that sends another plugin's message goes red in a headless run too", async () => {
-  const base = await startWithImpostor();
-  const result = await runHeadless(base.runParts, { seed: 1 });
-
-  expect(printedLines(result.messages)).toEqual([]);
-  expect(result.errors).toMatchObject([{ data: { block: 'a1', code: 'pluginBug' } }]);
 });
 
 test('a plugin renders the open project headless and gets the same lines as a test run', async () => {

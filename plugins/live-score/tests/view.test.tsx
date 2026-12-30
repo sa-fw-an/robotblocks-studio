@@ -1,31 +1,15 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, screen } from '@testing-library/react';
-import type { PlainObject, SentMessage } from '@rbs/plugin-api';
+import type { SentMessage } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { fakeProgram } from './fake-program';
 import { showLiveScore } from './show-live-score';
+import { notePlayed } from './note-played';
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
 });
-
-function notePlayed(changes: PlainObject = {}): SentMessage {
-  const data = {
-    thread: 1,
-    pitches: ['sol 4'],
-    drums: [],
-    instrument: 'electronic synth',
-    start: 0,
-    length: 0.5,
-    wholeNotesPlayed: '0',
-    noteValue: '1/4',
-    block: 'n1',
-    pitchBlocks: ['p1'],
-    drumBlocks: [],
-  };
-  return { name: 'music.notePlayed', data: { ...data, ...changes }, runTime: 0 };
-}
 
 const RUN_STARTED: SentMessage = { name: 'run.started', data: {}, runTime: 0 };
 

@@ -32,7 +32,7 @@ function bottomBar(): HTMLElement {
   return screen.getByRole('navigation', { name: 'Views' });
 }
 
-test('on a phone there is one bottom bar with Palettes, then the Blocks, Stage and Tools tabs', async () => {
+test('on a phone there is one bottom bar with Palettes, then the Blocks, Stage and Tools tabs, and no rail', async () => {
   fakePhoneScreen();
 
   await showWindow();
@@ -40,6 +40,7 @@ test('on a phone there is one bottom bar with Palettes, then the Blocks, Stage a
   const tabs = within(bottomBar()).getAllByRole('tab');
   expect(tabs.map((tab) => tab.textContent)).toEqual(['Blocks', 'Stage', 'Tools']);
   expect(within(bottomBar()).getByRole('button', { name: 'Palettes' })).toBeTruthy();
+  expect(screen.queryByRole('navigation', { name: 'Palettes and tools' })).toBeNull();
   expect(screen.queryByText('Works best on a bigger screen')).toBeNull();
 });
 

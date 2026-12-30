@@ -32,7 +32,9 @@ async function worldWithTrash() {
 test('Restore all with an item that cannot be read keeps every item in the trash', async () => {
   const { world, fragments, trash } = await worldWithTrash();
 
-  await expect(restoreAll(trash, { source: world.source, fragments })).rejects.toThrow();
+  await expect(restoreAll(trash, { source: world.source, fragments })).rejects.toThrow(
+    'newerFormat',
+  );
 
   expect(trash.getState().items.map((item) => item.top)).toEqual(['s1', 's0']);
 });

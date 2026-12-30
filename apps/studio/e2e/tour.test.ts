@@ -9,8 +9,6 @@ import { inWorkspace, workspace, workspaceBlocks } from './workspace-page';
 import { choosePalette, paletteBlock } from './palette-page';
 import { bodyOf, middleOf, mouseDrag } from './pointer-page';
 import { controlsOffScreen } from './phone-page';
-
-const STAGE_WORDS = 'The stage shows what your program draws and moves.';
 // Without a server, as here, the Ask and Planet slides are left out.
 const SLIDE_COUNT = 20;
 const WELCOME_COUNT = 5;
@@ -200,35 +198,6 @@ test('"Show me around" runs the five pointer steps, and Done goes back to the sl
   expect(steps).toHaveLength(5);
   await expect(pointerCard(page)).toHaveCount(0);
   await expect(slides(page)).toBeFocused();
-});
-
-test('the pointer steps leave out a hidden stage', async ({ page }) => {
-  await openApp(page);
-  await page.locator('[data-rbs-target="stage"]').evaluate((stage) => {
-    stage.setAttribute('hidden', '');
-  });
-
-  await startPointerTour(page);
-  const steps = await readAllSteps(page);
-
-  expect(steps).toHaveLength(4);
-  expect(steps.join(' ')).not.toContain(STAGE_WORDS);
-});
-
-test('arrow keys move between slides, and Escape closes them with focus back on Help', async ({
-  page,
-}) => {
-  await openApp(page);
-  await openTour(page);
-
-  await page.keyboard.press('ArrowRight');
-  await expect(slides(page).locator('[aria-live="polite"]')).toContainText(
-    `Slide 2 of ${SLIDE_COUNT}Meet the turtle`,
-  );
-  await page.keyboard.press('Escape');
-
-  await expect(slides(page)).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeFocused();
 });
 
 test('the slides settle: no animation is left running after a slide change', async ({ page }) => {

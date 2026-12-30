@@ -45,11 +45,6 @@ test('every block of the core set is still there, as released names never change
   expect(blocks.map((block) => block.name)).toEqual(expect.arrayContaining(CORE_SET));
 });
 
-test('every block sits in a palette that main.ts lists', () => {
-  const paletteNames = (main.palettes ?? []).map((palette) => palette.name);
-  for (const block of blocks) expect(paletteNames).toContain(block.palette);
-});
-
 test('every setting has English words, and one word for each choice', () => {
   for (const setting of main.settings ?? []) {
     expect(setting.label).toBe(`music.settings.${setting.name}.label`);

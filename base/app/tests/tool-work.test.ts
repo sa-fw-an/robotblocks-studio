@@ -46,7 +46,7 @@ test("a project with only a tool's work is not blank, so it is not deleted as an
   expect(isBlankProject(keep(projectWith(), FROM_LIST, 'grid'))).toBe(false);
 });
 
-test('work v0.10.0 kept in the browser reads back for its project and tool block', () => {
+test('work kept in the older shape reads back for its project and tool block', () => {
   const stored = [{ project: 'p1', from: 'b1', work: 'old grid' }];
 
   expect(readBrowserWork(stored, projectWith('b1'), FROM_B1)).toBe('old grid');

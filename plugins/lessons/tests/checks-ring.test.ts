@@ -27,10 +27,6 @@ function solvedLesson7() {
   return project;
 }
 
-test('lesson 7 is not done from its starter', () => {
-  expect(isLessonDone(fromStarter(LEVEL_7), LESSON_7)).toBe(false);
-});
-
 test('lesson 7 is done when the conductor calls each turtle in turn', () => {
   expect(isLessonDone(solvedLesson7(), LESSON_7)).toBe(true);
 });

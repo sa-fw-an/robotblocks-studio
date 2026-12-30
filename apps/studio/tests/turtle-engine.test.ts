@@ -129,7 +129,7 @@ async function runLive(run: TestRun): Promise<void> {
   tickUntilStopped(run);
 }
 
-test('Turtle drawings are booked on the clock (not drawn "now"), checked with a fake stage service that records each booking and its time.', async () => {
+test('turtle drawings are booked on the clock, each at its own time', async () => {
   const run = await startTurtles([[forward(100), wait(0.5), right(90), wait(0.25), forward(50)]]);
 
   await runLive(run);
@@ -178,7 +178,7 @@ test('a headless run books the same drawings at the same times as a live run', a
   expect(headless.stage.bookings).toEqual(drawings);
 });
 
-test('Step mode moves every turtle one block at a time, in the fixed order.', async () => {
+test('step mode moves every turtle one block at a time, in the fixed order', async () => {
   const stacks = [
     [forward(10), wait(0.5), forward(10)],
     [forward(20), wait(0.25), forward(20), wait(0.5), forward(20)],
@@ -260,7 +260,7 @@ test('a plugged value outside 0 to 100 sets the shade to the nearest end', async
   expect(lastLine).toMatchObject({ drawing: { pen: { color: { shade: 100 } } } });
 });
 
-test('Drawing blocks work without Music loaded; Stage has no idea turtles exist.', async () => {
+test('drawing blocks work without Music loaded, and Stage does not know of turtles', async () => {
   const run = await startTurtles([[forward(100)]]);
 
   await runLive(run);

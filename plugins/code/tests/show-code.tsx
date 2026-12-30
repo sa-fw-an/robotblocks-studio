@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { makeBaseStandIns } from '@rbs/kernel';
+import { makeBaseStandIns, makeToolWindowStandIn } from '@rbs/kernel';
 import type { BlockId, EditStep, PlainValue, Project, ToolWindow } from '@rbs/plugin-api';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { startWithBase } from '../../../base/kernel/tests/test-plugins';
@@ -31,13 +31,8 @@ const findEnglish = makeFindWords({ [info.name]: english });
 
 function fakeWindow(record: CodeRecord): ToolWindow {
   return {
-    openedFrom: undefined,
-    saved: undefined,
-    savedWork: undefined,
-    saveWork: () => undefined,
-    save: () => undefined,
+    ...makeToolWindowStandIn(),
     setUnsavedWork: (hasUnsavedWork) => record.unsavedWork.push(hasUnsavedWork),
-    close: () => undefined,
   };
 }
 

@@ -97,16 +97,20 @@ const PLUGGED = [
   ['no3', 'an3'],
 ];
 
-function expectSameX(first: number, second: number): void {
-  expect(Math.abs(first - second)).toBeLessThan(TOLERANCE_PX);
+function expectSameX(what: string, first: number, second: number): void {
+  expect.soft(Math.abs(first - second), what).toBeLessThan(TOLERANCE_PX);
 }
 
 function checkTabsBelow(blocks: Record<string, DrawnBlock>): void {
   for (const [aboveId = '', belowId = ''] of BELOW) {
     const above = find(blocks, aboveId);
     const below = find(blocks, belowId);
-    expectSameX(pageX(above, above.tabs.at(-1) ?? NaN), pageX(below, below.notches[0] ?? NaN));
-    expectSameX(above.left, below.left);
+    expectSameX(
+      `the tab of ${aboveId} in the notch of ${belowId}`,
+      pageX(above, above.tabs.at(-1) ?? NaN),
+      pageX(below, below.notches[0] ?? NaN),
+    );
+    expectSameX(`${belowId} below ${aboveId}`, above.left, below.left);
   }
 }
 
@@ -114,8 +118,16 @@ function checkMouths(blocks: Record<string, DrawnBlock>): void {
   for (const [holderId = '', insideId = ''] of INSIDE_MOUTH) {
     const holder = find(blocks, holderId);
     const inside = find(blocks, insideId);
-    expectSameX(inside.left, pageX(holder, ARM_WIDTH));
-    expectSameX(pageX(holder, holder.tabs[0] ?? NaN), pageX(inside, inside.notches[0] ?? NaN));
+    expectSameX(
+      `${insideId} against the arm of ${holderId}`,
+      inside.left,
+      pageX(holder, ARM_WIDTH),
+    );
+    expectSameX(
+      `${insideId} on the mouth tab of ${holderId}`,
+      pageX(holder, holder.tabs[0] ?? NaN),
+      pageX(inside, inside.notches[0] ?? NaN),
+    );
   }
 }
 
@@ -123,26 +135,43 @@ function checkFeet(blocks: Record<string, DrawnBlock>): void {
   for (const [holderId = '', insideId = ''] of LAST_IN_MOUTH) {
     const holder = find(blocks, holderId);
     const last = find(blocks, insideId);
-    expectSameX(pageX(holder, holder.notches.at(-1) ?? NaN), pageX(last, last.tabs.at(-1) ?? NaN));
+    expectSameX(
+      `${insideId} in the foot of ${holderId}`,
+      pageX(holder, holder.notches.at(-1) ?? NaN),
+      pageX(last, last.tabs.at(-1) ?? NaN),
+    );
   }
 }
 
 function checkSockets(blocks: Record<string, DrawnBlock>): void {
   for (const [blockId = '', valueId = ''] of PLUGGED) {
     const block = find(blocks, blockId);
-    expectSameX(find(blocks, valueId).left, pageX(block, block.bodyWidth - PLUG_WIDTH));
+    expectSameX(
+      `${valueId} in the socket of ${blockId}`,
+      find(blocks, valueId).left,
+      pageX(block, block.bodyWidth - PLUG_WIDTH),
+    );
   }
-  for (const block of Object.values(blocks)) {
+  for (const [id, block] of Object.entries(blocks)) {
     for (const valueBox of block.valueBoxes) {
-      expectSameX(valueBox.left, pageX(block, block.bodyWidth - PLUG_WIDTH));
-      expect(valueBox.height).toBeCloseTo(ROW_HEIGHT * block.scale, 1);
+      expectSameX(
+        `a value box of ${id}`,
+        valueBox.left,
+        pageX(block, block.bodyWidth - PLUG_WIDTH),
+      );
+      expect.soft(valueBox.height, id).toBeCloseTo(ROW_HEIGHT * block.scale, 1);
     }
   }
 }
 
 function checkWholePixels(blocks: Record<string, DrawnBlock>): void {
-  for (const block of Object.values(blocks)) {
-    expect(block.edges.every((edge) => Number.isInteger(edge))).toBe(true);
+  for (const [id, block] of Object.entries(blocks)) {
+    expect
+      .soft(
+        block.edges.filter((edge) => !Number.isInteger(edge)),
+        id,
+      )
+      .toEqual([]);
   }
 }
 
@@ -150,28 +179,16 @@ for (const deviceScaleFactor of [1, 3]) {
   test.describe(`at ${deviceScaleFactor}x`, () => {
     test.use({ deviceScaleFactor });
 
-    test('a block’s tab sits exactly in the notch of the block below it', async ({ page }) => {
-      checkTabsBelow(await openGallery(page));
-    });
-
-    test('a block in a mouth lines up with the arm and locks into the mouth’s tab', async ({
+    test('tabs sit in notches, plugs in sockets, and every straight edge on a whole px', async ({
       page,
     }) => {
-      checkMouths(await openGallery(page));
-    });
+      const blocks = await openGallery(page);
 
-    test('the last block in a mouth locks its tab into the foot’s notch', async ({ page }) => {
-      checkFeet(await openGallery(page));
-    });
-
-    test('a plugged value and every value box sit with their plug in the slot’s socket', async ({
-      page,
-    }) => {
-      checkSockets(await openGallery(page));
-    });
-
-    test('every straight edge of every outline lies on a whole px', async ({ page }) => {
-      checkWholePixels(await openGallery(page));
+      checkTabsBelow(blocks);
+      checkMouths(blocks);
+      checkFeet(blocks);
+      checkSockets(blocks);
+      checkWholePixels(blocks);
     });
   });
 }

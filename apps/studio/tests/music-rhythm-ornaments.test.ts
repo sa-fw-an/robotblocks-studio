@@ -7,7 +7,7 @@ const SIXTEENTH_SECONDS = 1 / 6;
 const THIRTY_SECOND_SECONDS = 1 / 12;
 const QUARTER_SECONDS = 2 / 3;
 
-test('golden timing: neighbour plays a 1/4 note as one note in three parts, 1/16, 1/16 and 1/8, then time carries on', async () => {
+test('neighbour plays a 1/4 note as one note in three parts, 1/16, 1/16 and 1/8, then time carries on', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.neighbour', { steps: 1, value: '1/16' }, [noteOf('1/4')]), noteOf('1/4')],
   ]);
@@ -21,7 +21,7 @@ test('golden timing: neighbour plays a 1/4 note as one note in three parts, 1/16
   ]);
 });
 
-test('golden timing: semitone neighbour keeps every note in time', async () => {
+test('semitone neighbour keeps every note in time', async () => {
   const { messages } = await runStacks([
     [
       block('music.semitone-neighbour', { steps: 1, value: '1/16' }, [noteOf('1/4')]),
@@ -32,7 +32,7 @@ test('golden timing: semitone neighbour keeps every note in time', async () => {
   expectExactNotes(messages, ['1/4', '1/4']);
 });
 
-test('golden timing: glide keeps every note in time, and each later note slides for 1/16', async () => {
+test('glide keeps every note in time, and each later note slides for 1/16', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.glide', { length: '1/16' }, [noteOf('1/4'), noteOf('1/4', 'la')])],
   ]);
@@ -44,7 +44,7 @@ test('golden timing: glide keeps every note in time, and each later note slides 
   ]);
 });
 
-test('golden timing: staccato sounds each note for 1/32 and keeps the note starts exact', async () => {
+test('staccato sounds each note for 1/32 and keeps the note starts exact', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.staccato', { length: '1/32' }, times(2, noteOf('1/4')))],
   ]);
@@ -56,7 +56,7 @@ test('golden timing: staccato sounds each note for 1/32 and keeps the note start
   ]);
 });
 
-test('golden timing: slur sounds each note 1/16 longer and keeps the note starts exact', async () => {
+test('slur sounds each note 1/16 longer and keeps the note starts exact', async () => {
   const { messages, bookings } = await runStacks([
     [block('music.slur', { length: '1/16' }, times(2, noteOf('1/4')))],
   ]);
@@ -70,7 +70,7 @@ function oneOver(valueBlock: string) {
   return withPlug(block('logic.divide', { left: 1 }), 'right', block(valueBlock));
 }
 
-test('golden timing: a note of 1 over the staccato factor lasts exactly the staccato length', async () => {
+test('a note of 1 over the staccato factor lasts exactly the staccato length', async () => {
   const note = withPlug(noteOf('1/4'), 'value', oneOver('music.staccato-factor'));
   const { messages } = await runStacks([
     [block('music.staccato', { length: '1/8' }, [note]), noteOf('1/4')],
@@ -79,7 +79,7 @@ test('golden timing: a note of 1 over the staccato factor lasts exactly the stac
   expectExactNotes(messages, ['1/8', '1/4']);
 });
 
-test('golden timing: a note of 1 over the slur factor lasts exactly the slur length', async () => {
+test('a note of 1 over the slur factor lasts exactly the slur length', async () => {
   const note = withPlug(noteOf('1/4'), 'value', oneOver('music.slur-factor'));
   const { messages } = await runStacks([
     [block('music.slur', { length: '1/16' }, [note]), noteOf('1/4')],
