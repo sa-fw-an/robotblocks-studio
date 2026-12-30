@@ -10,9 +10,3 @@ test('every camera block exists: camera, video and stop camera', () => {
     ['stop-camera', 'command'],
   ]);
 });
-
-test('main.ts adds one palette, with its colour and icon', () => {
-  expect(main.palettes).toEqual([
-    { name: 'camera', color: 'camera', icon: 'camera', area: 'media' },
-  ]);
-});

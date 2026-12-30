@@ -131,6 +131,20 @@ test('every palette has a colour and an English name', () => {
   for (const { contents, colors } of plugins) expect(contents.colors).toBe(colors);
 });
 
+test('every block sits in a palette its plugin, or the plugin it names, adds', () => {
+  const palettes = plugins.flatMap(({ name, contents }) =>
+    (contents.palettes ?? []).map((palette) => `${name}.${palette.name}`),
+  );
+  const lostBlocks = ({ name, blocks }: Plugin) =>
+    blocks
+      .filter(({ palette }) => {
+        return !palettes.includes(palette.includes('.') ? palette : `${name}.${palette}`);
+      })
+      .map((block) => block.name);
+
+  expect(findWrong(lostBlocks)).toEqual([]);
+});
+
 // The Statistics tool has words for each area of its skills chart. `none` leaves a palette out on purpose.
 test('every palette names an area of the skills chart, or none', () => {
   const statistics = plugins.find(({ name }) => name === 'statistics')?.english.rubric;
