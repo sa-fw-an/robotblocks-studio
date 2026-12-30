@@ -16,7 +16,7 @@ import { closeOffer, fetchSaveAt } from '../version-calls';
 import { syncAndTell } from '../watch-online';
 import type { Moment } from './moments';
 import { idOf } from './moments';
-import { openAndWatch, openSaveFile, trackIfMine, withOwned } from './task-parts';
+import { openAndWatch, openSaveFile, readProblem, trackIfMine, withOwned } from './task-parts';
 import type { TaskParts } from './task-parts';
 
 // Saving or going back works on the open project, so it stops when that is not the one asked about.
@@ -126,7 +126,7 @@ export async function saveOf(
  * project here is at that moment. */
 export async function openMomentTask(parts: TaskParts, target: MyProject, moment: Moment) {
   const save = await saveOf(parts, target, moment);
-  if (!save.isOk) return save.problem;
+  if (!save.isOk) return readProblem(parts, target.repoName, save.problem);
   const { problem, isReplaced } = await openAndWatch(parts.api, () =>
     openSaveFile(parts.api, textToSave(save.value), target.title),
   );
@@ -147,7 +147,7 @@ async function restore(
   if (open !== project) return 'problems.changedMeanwhile';
   const restorer = parts.api.services.find<SavePointsRestoreService>('save-points.restore');
   if (restorer === undefined) return 'problems.noGoingBack';
-  if (!save.isOk) return save.problem;
+  if (!save.isOk) return readProblem(parts, target.repoName, save.problem);
   const saveFile = textToSave(save.value);
   if (saveFile === undefined) return 'problems.notOurs';
   const problem = await restorer.restore(saveFile);

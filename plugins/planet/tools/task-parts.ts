@@ -4,7 +4,7 @@ import type { Session } from '../account-calls';
 import { forgetSession, readSession } from '../own-projects';
 import { addMine, isWaiting, myProjects } from '../planet-memory';
 import type { MyProject } from '../planet-memory';
-import { SIGN_IN } from '../planet-request';
+import { NOT_SHARED, SIGN_IN } from '../planet-request';
 import type { Answer } from '../planet-request';
 import type { PlanetState } from '../planet-state';
 import type { Owned } from '../project-calls';
@@ -35,6 +35,13 @@ export async function withOwned(
 ): Promise<string> {
   if (isWaiting(target)) return 'problems.stillWaiting';
   return withSession(parts, ({ token }) => change({ repoName: target.repoName, token }));
+}
+
+/** What to say when a project could not be read. Signed out, one of mine that is not shared needs its maker to sign in. */
+export function readProblem({ planet }: TaskParts, repoName: string, problem: string): string {
+  if (problem !== NOT_SHARED || readSession(planet) !== undefined) return problem;
+  const isMine = myProjects(planet.readMemory()).some((mine) => mine.repoName === repoName);
+  return isMine ? SIGN_IN : problem;
 }
 
 /** Opens a save file the way Open a file… does, so it is checked and upgraded. Gives back undefined once

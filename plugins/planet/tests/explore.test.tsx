@@ -291,3 +291,13 @@ test('a Remix that was not opened says the copy is in My projects', async () => 
   const words = await screen.findAllByText('Your remix is in My projects. Nothing was opened.');
   expect(words.length).toBeGreaterThan(0);
 });
+
+test('signed out, a project hidden meanwhile says so, and does not ask to sign in', async () => {
+  fakeServer({ ...LIST, '/getProjectData': { status: 404, json: { error: 'not-shared' } } });
+  await showPlanet();
+
+  fireEvent.click(within(await openViewer()).getByRole('button', { name: 'Open' }));
+
+  expect((await screen.findAllByText(/isn't shared on Planet/)).length).toBeGreaterThan(0);
+  expect(screen.queryByRole('dialog', { name: 'Sign in to Planet' })).toBeNull();
+});

@@ -4,6 +4,7 @@ import { makeBaseStandIns } from '@rbs/kernel';
 import type { WindowNotification } from '@rbs/kernel';
 import { afterEach, expect, test, vi } from 'vitest';
 import { readPlanetLink } from '../open-link';
+import { findPlanet } from '../planet-state';
 import { ADDRESS, SAVE_BASE64, SAVE_BYTES, fakeServer } from './show-planet';
 import { startPlanet } from './start-planet';
 
@@ -131,4 +132,16 @@ test('a link Planet did not answer offers to try again, and that opens the proje
   await vi.waitFor(() => {
     expect(opened).toEqual([{ bytes: SAVE_BYTES, title: 'rain-song' }]);
   });
+});
+
+test("a link to a project that is not shared offers to sign in, since it may be the person's own", async () => {
+  fakeServer({ '/getProjectData': { status: 404, json: { error: 'not-shared' } } });
+  const { notes, kernel } = await startAt('?id=rain-song');
+  await vi.waitFor(() => {
+    expect(notes.map((note) => note.action?.words)).toEqual(['Sign in']);
+  });
+
+  notes[0]?.action?.act();
+
+  expect(findPlanet(kernel.apiFor('planet')).readSignIn()).not.toBeNull();
 });

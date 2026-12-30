@@ -5,7 +5,14 @@ import { fetchSave, remixProject } from '../project-calls';
 import type { SharedProject } from '../read-projects';
 import type { Remixed } from '../read-versions';
 import { remixedToSave } from '../save-text';
-import { openAndWatch, openFetched, openSaveFile, trackIfMine, withSession } from './task-parts';
+import {
+  openAndWatch,
+  openFetched,
+  openSaveFile,
+  readProblem,
+  trackIfMine,
+  withSession,
+} from './task-parts';
 import type { TaskParts } from './task-parts';
 
 // The server names each new remix this way, in every language, until its maker names it.
@@ -23,7 +30,7 @@ export async function openTask(parts: TaskParts, project: NamedProject) {
     openFetched(api, save, project.title),
   );
   if (isReplaced) trackIfMine(parts, project.repoName, null);
-  return problem ?? 'done.opened';
+  return problem === undefined ? 'done.opened' : readProblem(parts, project.repoName, problem);
 }
 
 /** Remix: makes a copy of a project on Planet that is mine, opens it, and tracks it with credit to the
@@ -81,9 +88,10 @@ function saveDownload(zip: Blob, fileName: string): void {
 }
 
 /** Downloads a project's repo as a zip file. */
-export async function downloadTask({ server, planet }: TaskParts, project: NamedProject) {
+export async function downloadTask(parts: TaskParts, project: NamedProject) {
+  const { server, planet } = parts;
   const answer = await fetchZip(server, project.repoName, readToken(planet));
-  if (!answer.isOk) return answer.problem;
+  if (!answer.isOk) return readProblem(parts, project.repoName, answer.problem);
   saveDownload(answer.value, `${project.repoName}.zip`);
   return 'done.downloaded';
 }
