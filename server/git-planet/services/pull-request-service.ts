@@ -27,8 +27,8 @@ async function makeBranchFromMain(host: GitHost, baseRepo: string): Promise<stri
 /** What an offer's text says before the name of the fork it comes from. */
 export const OFFER_FROM = 'Automated PR to update projectData.json from fork ';
 
-/** A fork's changed save, and the caller group of who sends it. */
-type ForkOffer = { forkRepo: string; updatedProjectData: string; caller: string };
+/** A fork's changed save, and who sends it, by username and caller group. */
+type ForkOffer = { forkRepo: string; updatedProjectData: string; username: string; caller: string };
 /** The same save as bytes, ready to write. */
 type Offered = { forkRepo: string; save: Buffer };
 
@@ -53,13 +53,15 @@ async function openOffer(host: GitHost, baseRepo: string, branch: string, offer:
 }
 
 /** Opens a pull request on the project a fork came from, which puts the fork's new save in its projectData.json. */
-export async function createPRFromFork({ forkRepo, updatedProjectData, caller }: ForkOffer) {
+export async function createPRFromFork(offer: ForkOffer) {
+  const { forkRepo, updatedProjectData, username, caller } = offer;
   const host = getGitHost();
   const baseRepo = await findBaseRepo(host, forkRepo);
   const save = Buffer.from(JSON.stringify(updatedProjectData));
   // One at a time per project, so offers sent together can't slip past the limits.
   return inTurn(`offers to ${baseRepo}`, async () => {
-    checkOffer({ baseRepo, caller, bytes: save.length }, await host.listOpenPulls(baseRepo));
+    const open = await host.listOpenPulls(baseRepo);
+    checkOffer({ baseRepo, username, caller, bytes: save.length }, open);
     const newBranch = await makeBranchFromMain(host, baseRepo);
     const opened = await openOffer(host, baseRepo, newBranch, { save, forkRepo }).catch(
       async (error: unknown) => {

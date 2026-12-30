@@ -103,10 +103,11 @@ Each is a named number in `room-limits.ts`. The main ones:
 | A project, a file | 5 MB |
 | Files in a room | 30 MB, 500 files |
 | Steps a room keeps | 10,000, 20 MB |
-| Rooms one caller may make | 30 in 10 minutes, 50 at once |
+| Rooms one caller may make | 100 in 10 minutes, 100 at once |
 | Memory of the rooms one caller made | a quarter of `ROOMS_PROJECTS_MB`, and of `ROOMS_ASSETS_MB` |
-| Joins by one caller | 60 a minute |
-| Wrong passwords, and asking to come in, by one caller | 10 a minute of each for one room; 100 wrong passwords a minute for a room from all callers |
+| Joins by one caller | 120 a minute |
+| Wrong passwords by one caller | 30 a minute for one room; 100 a minute for a room from all callers |
+| Asking to come in, by one caller | 10 a minute for one room |
 | Passwords being hashed at once | 100 in the whole server |
 | Changes to who may join by one host | 30 a minute |
 | People waiting at a room's door | 10, for 10 minutes each, or 30 seconds without a stream |

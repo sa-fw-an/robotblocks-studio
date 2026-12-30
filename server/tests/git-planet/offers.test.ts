@@ -55,6 +55,15 @@ async function startWithRemix(repoName: string) {
   return { address, mine, remix, offer };
 }
 
+/** Offers a save to a shared project from a new remix of another person's, from an address of their own. */
+async function offerAs(username: string, address: string, repoName: string, save: string) {
+  const sender = { username, caller: `10.0.1.${username}` };
+  const forked = await post(address, '/fork', { repositoryName: repoName }, sender);
+  const forkRepo = String(fieldOf(forked.body, 'repoName'));
+  const body = { forkRepo, updatedProjectData: save };
+  return (await post(address, '/create-pr', body, sender)).status;
+}
+
 async function readOffers(address: string, repoName: string): Promise<unknown[]> {
   const response = await fetch(`${address}/openPR?repo=${repoName}`, {
     headers: signedInAs('ana'),
@@ -116,24 +125,27 @@ test('offers from before they were counted are counted once their owner looks at
   expect(row).toEqual({ offers: 1 });
 });
 
-test('one caller cannot take up all the offers a project keeps', async () => {
-  const { offer } = await startWithRemix('popular-song');
+test('one account can make only so many offers in a day, from however many addresses', async () => {
+  const { address, offer } = await startWithRemix('popular-song');
+  shareOnPlanet('popular-song');
 
   const statuses = [];
   for (let count = 0; count < 11; count += 1) statuses.push(await offer('dHdv'));
 
   expect(statuses).toEqual([...Array.from({ length: 10 }, () => 200), 429]);
-  expect(await offer('dHdv', '10.0.0.2')).toBe(200);
+  expect(await offer('dHdv', '10.0.0.2')).toBe(429);
+  expect(await offerAs('ben', address, 'popular-song', 'dHdv')).toBe(200);
 });
 
 test('offers have a small space of their own, and the owner can still save when it is full', async () => {
   const { address, mine, offer } = await startWithRemix('full-song');
+  shareOnPlanet('full-song');
 
   expect(await offer('x'.repeat(1_000_001))).toBe(413);
   for (let count = 0; count < 9; count += 1) {
-    expect(await offer(HALF_MB, `10.0.1.${count}`)).toBe(200);
+    expect(await offerAs(`${count}`, address, 'full-song', HALF_MB)).toBe(200);
   }
-  expect(await offer(HALF_MB, '10.0.1.9')).toBe(429);
+  expect(await offerAs('9', address, 'full-song', HALF_MB)).toBe(429);
   const edit = { ...mine, projectData: 'bmV3', commitMessage: 'still mine' };
   expect((await send(address, 'PUT', '/edit', edit)).status).toBe(200);
 });

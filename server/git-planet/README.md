@@ -97,13 +97,14 @@ A **playlist** is a list of shared projects that one account made. Its routes ar
 
 Everything that comes in has a limit:
 
-- **Calls an hour** from one caller: 60 new projects, 300 changes, 150 likes, 10 publishes, 5 reports, 20 changes of visibility, 40 new accounts, 150 sign-ins, 30 recovery codes, 30 changes of an account, 600 claims, 600 reads of whole saves or zips, 3000 of a project's versions, 1200 of its offers, and 6000 other reads. For playlists: 60 new ones, 900 changes, 5 reports and 3000 reads. More answers 429. A caller is counted by address, an IPv6 address by its /56.
-- **Bytes a day** from one caller: 100 MB sent or copied (`middleware/daily-share.ts`), then 429.
+- **Calls an hour** from one caller: 240 new projects, 1200 changes, 150 likes, 150 publishes, 60 reports, 150 changes of visibility, 120 new accounts, 300 sign-ins, 60 recovery codes, 60 changes of an account, 600 claims, 2400 reads of whole saves or zips, 3000 of a project's versions, 3000 of its offers, and 24,000 other reads. For playlists: 240 new ones, 3600 changes, 60 reports and 6000 reads. More answers 429. A caller is counted by address, an IPv6 address by its /56. A class of 40 shares one address, so these fit a class.
+- **Calls an hour** from one account, from any address: 60 new projects, 300 changes, 10 publishes and 20 changes of visibility. More answers 429.
+- **Bytes a day** sent or copied (`middleware/daily-share.ts`): 100 MB from one account and 400 MB from one caller, then 429.
 - **Big reads** (`lib/send-read.ts`): 40 at once from one caller and 100 in all, then 429; and answers not read yet of 10 MB for one caller and 120 MB in all, then 503 `busy`.
 - **Texts and tags** longer than anyone types answer 400 (`middleware/check-fields.ts`).
 - **Pictures**: only a PNG, up to 1000 pixels a side and 150,000 characters as a data URL (`lib/picture-check.ts`). Any other is left out.
 - **Disk**, in local mode (`lib/storage.ts`): 35 MB for one project, with at most 5 MB of offers in it (413 `project-full`), and `PLANET_STORAGE_MB` for all of them (507 `planet-full`). A new project that fails halfway is deleted again (`services/undo-new-repo.ts`), so it takes no space nobody can find. If GitHub can't delete it then, the log names the repo.
-- **Offers** (`services/offer-limits.ts`): 1 MB each, 30 open and 5 MB together on one project, and from one caller 10 a day and 2 MB to one project. More answers 429 until the owner closes some.
+- **Offers** (`services/offer-limits.ts`): 1 MB each, 60 open and 5 MB together on one project. To one project, an account may send 10 a day and 2 MB, and a caller 150 a day and 10 MB. More answers 429 until the owner closes some.
 - **Branches**, one for each open offer: 80 in one project, in local mode. **Reports**: 1000 kept. Then a new one takes the place of the oldest whose project is gone, or that the same caller sent again for the same project; with none of those it answers 507.
 - **Playlists**: 50 for one account, 100 projects in each (409), a name of 100 letters and a description of 500. One person has no two with the same name. **Reports about playlists**: one from each caller, 20 about one playlist and 1000 in all.
 - **Saves in work** (`middleware/save-gate.ts`): every route that reads, copies or writes a whole save counts its size until the work is done, 20 MB for one caller and 40 MB in all. None wait: more answer 503 `busy`, and a small save still finds a place between big ones.

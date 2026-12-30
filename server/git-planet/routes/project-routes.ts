@@ -43,7 +43,7 @@ import { refuseHidden, refuseHiddenCopy, refuseOthersOffers } from '../middlewar
 import { refuseSignedOut, withAccount } from '../middleware/signed-in.ts';
 import { forOwner } from '../middleware/verify-owner.ts';
 import { makeAccountRouter } from './account-routes.ts';
-import { hourlyLimit } from './hourly-limit.ts';
+import { hourlyAccountLimit, hourlyLimit } from './hourly-limit.ts';
 
 type SaveGate = ReturnType<typeof makeSaveGate>;
 type DailyShare = ReturnType<typeof makeDailyShare>;
@@ -57,7 +57,7 @@ const SMALL_BODY: BodySize = { mostBytes: 300_000 };
 
 // Reading a list or a picture is quick; a class looking at Planet from one address stays under this.
 function addReads(router: Router, { withSave }: SaveGate): void {
-  const read = [hourlyLimit(6000, 'Too many calls. Limit: 6000 per hour.'), refuseWhileUnread];
+  const read = [hourlyLimit(24_000, 'Too many calls. Limit: 24000 per hour.'), refuseWhileUnread];
   // Each of these runs git, and a zip of a full project is slow to make.
   const fewAtOnce = limitOpenCalls({ perCaller: 40, total: 100 });
   const readAtMost = (limit: number) => [
@@ -66,10 +66,10 @@ function addReads(router: Router, { withSave }: SaveGate): void {
     refuseWhileUnread,
   ];
   // These hand out whole saves.
-  const readMuch = readAtMost(600);
+  const readMuch = readAtMost(2400);
   // Time travel reads these two after each save or step back, and a class shares one address.
   const readVersions = readAtMost(3000);
-  const readOffers = readAtMost(1200);
+  const readOffers = readAtMost(3000);
   const byName = refuseHidden('query', 'repoName');
   router.get(
     '/openPR',
@@ -105,7 +105,8 @@ function addNewProjects(router: Router, { checkFirst, withSave }: SaveGate, shar
   const save = [checkFirst, share.body, jsonBody(SAVE_BODY), checkFields];
   const body = [share.body, jsonBody(SMALL_BODY), checkFields];
   const make = [
-    hourlyLimit(60, 'Too many new projects from this IP. Limit: 60 per hour.'),
+    hourlyLimit(240, 'Too many new projects from this IP. Limit: 240 per hour.'),
+    hourlyAccountLimit(60, 'Too many new projects from this account. Limit: 60 per hour.'),
     refuseSignedOut,
   ];
   const weighCreate = weighSent('projectData');
@@ -136,13 +137,22 @@ function addChanges(router: Router, { checkFirst, withSave }: SaveGate, share: D
   const body = [share.body, jsonBody(SMALL_BODY), checkFields];
   // A browser claims every project it has a key for at once.
   const claim = hourlyLimit(600, 'Too many claims from this IP. Limit: 600 per hour.');
-  const change = hourlyLimit(300, 'Too many changes from this IP. Limit: 300 per hour.');
+  const change = [
+    hourlyLimit(1200, 'Too many changes from this IP. Limit: 1200 per hour.'),
+    hourlyAccountLimit(300, 'Too many changes from this account. Limit: 300 per hour.'),
+  ];
   // A script can make up a new person for each like, so one caller gets only enough for a class.
   const like = hourlyLimit(150, 'Too many likes from this IP. Limit: 150 per hour.');
   // Stops scripted mass publishing, floods of reports, and guessing an owner key.
-  const publish = hourlyLimit(10, 'Too many publish requests from this IP. Limit: 10 per hour.');
-  const report = hourlyLimit(5, 'Too many report requests from this IP. Limit: 5 per hour.');
-  const toggle = hourlyLimit(20, 'Too many visibility requests from this IP. Limit: 20 per hour.');
+  const publish = [
+    hourlyLimit(150, 'Too many publish requests from this IP. Limit: 150 per hour.'),
+    hourlyAccountLimit(10, 'Too many publish requests from this account. Limit: 10 per hour.'),
+  ];
+  const report = hourlyLimit(60, 'Too many report requests from this IP. Limit: 60 per hour.');
+  const toggle = [
+    hourlyLimit(150, 'Too many visibility requests from this IP. Limit: 150 per hour.'),
+    hourlyAccountLimit(20, 'Too many visibility requests from this account. Limit: 20 per hour.'),
+  ];
   const weighEdit = weighSent('projectData');
   const weighOffer = weighSent('updatedProjectData');
   router.put('/edit', change, save, withSave(weighEdit, forOwner(handleEditProject)));

@@ -141,7 +141,7 @@ test('one IPv6 home is one caller for the hourly limits, whichever of its networ
     return (await fetch(`${address}/report`, { method: 'POST', headers, body: '{}' })).status;
   };
 
-  for (let network = 0; network < 5; network += 1) await report(`2001:db8:1:${network}::1`);
+  for (let network = 0; network < 60; network += 1) await report(`2001:db8:1:${network}::1`);
 
   expect(await report('2001:db8:1:ff::1')).toBe(429);
   expect(await report('2001:db8:1:100::1')).toBe(400);
