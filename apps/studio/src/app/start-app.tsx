@@ -58,6 +58,7 @@ import { CATALOG_INFOS } from './PluginsSettings';
 import { makePluginSet } from './plugin-set';
 import type { PluginSet, PluginSetView } from './plugin-set';
 import { withPresetUnderneath } from './settings-with-preset';
+import { showStartFailure } from './start-failure';
 import { findLinkPlugins } from './start-flow';
 import { waitForWords } from './waiting-notifications';
 
@@ -312,7 +313,14 @@ export async function startApp(rootElement: HTMLElement): Promise<void> {
   const base = await startFirstBase(first, database, early, started);
   const parts = await startParts({ base, ...first }, { database, channelName }, early);
   started.parts = parts;
-  createRoot(rootElement).render(
+  const root = createRoot(rootElement, {
+    // No part caught it, so React has emptied the page. The words go in the body: React may empty its own element again.
+    onUncaughtError: (error) => {
+      showStartFailure(document.body);
+      window.reportError(error);
+    },
+  });
+  root.render(
     <StrictMode>
       <AppRoot parts={parts} />
     </StrictMode>,
