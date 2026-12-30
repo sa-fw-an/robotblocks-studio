@@ -2,7 +2,7 @@ import { fractionToText } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
 import { expect, test } from 'vitest';
 import type { ImportedSong } from '../../import-song/services';
-import { midiSong } from '../midi-song';
+import { midiSong, readMidiSongs } from '../midi-song';
 import type { GeneralMidi } from '../midi-song';
 import { readMidi } from '../read-midi';
 import {
@@ -201,4 +201,19 @@ test('a key struck twice before its first note ends gives two notes, ended in or
   ];
 
   expect(notesOf(songOf(midiFile(0, [events])))).toEqual(['60 0 1/2', '60 1/4 1/2']);
+});
+
+test('a file says that its notes moved when they fall between the lines of the grid', () => {
+  const hasMoved = (notesPerQuarter: number) => {
+    const ticksEach = QUARTER / notesPerQuarter;
+    const events = Array.from({ length: notesPerQuarter }, () => [
+      ...noteOn(0, 60),
+      ...noteOff(ticksEach, 60),
+    ]);
+    const read = readMidiSongs(midiFile(0, [events.flat()]), GENERAL_MIDI);
+    return 'songs' in read && read.songs[0]?.hasMovedNotes;
+  };
+
+  expect([1, 3, 4, 8, 16].map(hasMoved)).toEqual([false, false, false, false, false]);
+  expect([5, 32].map(hasMoved)).toEqual([true, true]);
 });

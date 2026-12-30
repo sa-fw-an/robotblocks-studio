@@ -55,8 +55,8 @@ export type SongChange = { at: Fraction } & (
 /** A song read from any music file, in one shape the same for every file type. */
 export type ImportedSong = { changes: SongChange[]; parts: ImportedPart[] };
 
-/** One song of a file, with its title ('' when the file gives none). Most files hold one song. */
-export type NamedSong = { title: string; song: ImportedSong };
+/** One song of a file, with its title ('' when the file gives none). Most files hold one song. `hasMovedNotes` when the reader moved notes to a grid, so they start a little off the file's times. */
+export type NamedSong = { title: string; song: ImportedSong; hasMovedNotes?: boolean };
 
 /** The songs of a file, or a text key of the reader's plugin that says what is wrong with the file. */
 export type SongsRead = { songs: NamedSong[] } | { problem: string };
