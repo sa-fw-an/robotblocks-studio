@@ -1,6 +1,6 @@
 import { isList, isPlainObject } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
-import { makeMeter } from './meter-model';
+import { isSameMeter, makeMeter } from './meter-model';
 import type { ToolMeter } from './meter-model';
 
 function partsToSave({ beats, beatValue, strongBeats }: ToolMeter): PlainValue {
@@ -11,13 +11,18 @@ function partsToSave({ beats, beatValue, strongBeats }: ToolMeter): PlainValue {
   };
 }
 
-/** The meter as the project keeps it, with the meter the blocks gave and the ids of the blocks the tool made. */
-export function meterToSave(
-  meter: ToolMeter,
-  setup: ToolMeter,
-  made: PlainValue | undefined,
-): PlainValue {
-  return { meter: partsToSave(meter), setup: partsToSave(setup), made: made ?? [] };
+/** What the project keeps of the tool: its meter, the meter the blocks gave, the ids of the blocks it made, and the meter the program's own blocks held, if any. */
+export type MeterWork = {
+  meter: ToolMeter;
+  setup: ToolMeter;
+  made: PlainValue | undefined;
+  inProgram: ToolMeter | undefined;
+};
+
+/** The tool's work as the project keeps it. */
+export function meterToSave({ meter, setup, made, inProgram }: MeterWork): PlainValue {
+  const kept = { meter: partsToSave(meter), setup: partsToSave(setup), made: made ?? [] };
+  return inProgram === undefined ? kept : { ...kept, inProgram: partsToSave(inProgram) };
 }
 
 /** The ids of the blocks the tool made, as kept: the `tools` service checks them. */
@@ -45,8 +50,9 @@ function hasSameSetup(setupThen: ToolMeter, setup: ToolMeter): boolean {
   return isStrongOnOne && isSameMeter(makeMeter(setupThen.beats, setupThen.beatValue), setup);
 }
 
-function isSameMeter(first: ToolMeter, second: ToolMeter): boolean {
-  return JSON.stringify(partsToSave(first)) === JSON.stringify(partsToSave(second));
+/** The meter the program's own blocks held when the work was kept; undefined when there were none. */
+export function keptInProgram(kept: PlainValue | undefined): ToolMeter | undefined {
+  return isPlainObject(kept) ? readMeter(kept.inProgram) : undefined;
 }
 
 /** The kept meter, while the blocks give the same meter as then; else undefined. */

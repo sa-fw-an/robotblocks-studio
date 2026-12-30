@@ -40,6 +40,16 @@ export function makeMeter(beats: number, beatValue: Fraction): ToolMeter {
   };
 }
 
+/** Tells whether two meters have the same beats, beat value as written, and strong beats. */
+export function isSameMeter(first: ToolMeter, second: ToolMeter): boolean {
+  return (
+    first.beats === second.beats &&
+    first.beatValue.top === second.beatValue.top &&
+    first.beatValue.bottom === second.beatValue.bottom &&
+    first.strongBeats.join() === second.strongBeats.join()
+  );
+}
+
 /** Makes a beat strong, or weak again. */
 export function toggleStrongBeat(meter: ToolMeter, beat: number): ToolMeter {
   const isStrong = meter.strongBeats.includes(beat);
