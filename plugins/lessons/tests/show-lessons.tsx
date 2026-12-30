@@ -1,13 +1,6 @@
 import { render } from '@testing-library/react';
 import { makeApiStandIns, makeToolWindowStandIn } from '@rbs/kernel';
-import type {
-  BlockDefinition,
-  EditStep,
-  PlainValue,
-  PluginApi,
-  Project,
-  SentMessage,
-} from '@rbs/plugin-api';
+import type { BlockDefinition, PlainValue, PluginApi, Project, SentMessage } from '@rbs/plugin-api';
 import { makeFindWords } from '../../../base/kernel/tests/find-words';
 import { LESSONS } from '../lessons';
 import { makeProject } from './checks-projects';
@@ -28,15 +21,22 @@ function everyStarterBlock(): { name: string; definition: BlockDefinition }[] {
   }));
 }
 
-type ShowOptions = { project?: Project; saved?: PlainValue; isEveryPluginOn?: boolean };
+type ShowOptions = {
+  project?: Project;
+  saved?: PlainValue;
+  isEveryPluginOn?: boolean;
+  // Stands in for a browser with no room to keep the old project.
+  isDiskFull?: boolean;
+};
 
 /** Shows the Lessons tool on stand-ins: a project that changes only when a test says, and a record of what was asked. */
 export function showLessons({
   project = makeProject({}, []),
   saved,
   isEveryPluginOn = true,
+  isDiskFull = false,
 }: ShowOptions = {}) {
-  const applied: EditStep[] = [];
+  const opened: Project[] = [];
   const kept: PlainValue[] = [];
   const listeners: ((message: SentMessage) => void)[] = [];
   const turnedOn: string[] = [];
@@ -46,7 +46,15 @@ export function showLessons({
     ...stand,
     actions: { ...stand.actions, turnOnPlugins: (plugins) => turnedOn.push(...plugins) },
     text: { find: findEnglish, pluginTitle: (plugin) => plugin },
-    program: { ...stand.program, read: () => state.project, apply: (step) => applied.push(step) },
+    program: { ...stand.program, read: () => state.project },
+    files: {
+      ...stand.files,
+      replaceOpen: (text) => {
+        if (isDiskFull) return Promise.reject(new Error('The disk is full'));
+        opened.push(JSON.parse(text) as Project); // The lesson's own text.
+        return Promise.resolve();
+      },
+    },
     blocks: { list: () => (isEveryPluginOn ? everyStarterBlock() : []) },
     messages: {
       send: () => undefined,
@@ -71,5 +79,5 @@ export function showLessons({
     state.project = changed;
     for (const listener of listeners) listener({ name: 'program.changed', data: null });
   };
-  return { applied, kept, turnedOn, changeProject, bringPlugins };
+  return { opened, kept, turnedOn, changeProject, bringPlugins };
 }

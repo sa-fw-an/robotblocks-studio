@@ -7,8 +7,8 @@ no blocks. It adds the Lessons tool (in the Learn tool group) and a Lessons tile
 
 **A lesson** has a story, a mission, hint cards, quest rewards and badges (`echo-lessons.ts`,
 `sea-lessons.ts`). Its words live under `levels.<number>` in `text/`. Opening a lesson puts its
-starter blocks (`starters/level-<number>.ts`) in place of every stack, in one edit step that undo
-takes back (`open-lesson.ts`). If the workspace has blocks of the learner's own, it
+starter blocks (`starters/level-<number>.ts`) in place of the open project, the way **Replace** does (`open-lesson.ts`):
+the old project is kept first, as a save point or in Recently deleted. If the workspace has blocks of the learner's own, it
 asks first; an untouched new project is replaced without asking. If a plugin the blocks
 come from is off, it says which and changes nothing.
 
