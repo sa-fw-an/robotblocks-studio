@@ -54,15 +54,17 @@ test('clicking a stair adds a stair 3/2 above, and plays it for a beat', async (
   expect(record.played[0]?.length).toBe(BEAT_MILLISECONDS / 1000);
 });
 
+function typeNumber(name: string, text: string): void {
+  const box = screen.getByRole('spinbutton', { name });
+  fireEvent.change(box, { target: { value: text } });
+  fireEvent.blur(box);
+}
+
 test('typing 2 over 1 in the ratio boxes makes the next stair an octave up', async () => {
   await showStaircase([SOL_3]);
 
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Ratio, top number' }), {
-    target: { value: '2' },
-  });
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Ratio, bottom number' }), {
-    target: { value: '1' },
-  });
+  typeNumber('Ratio, top number', '2');
+  typeNumber('Ratio, bottom number', '1');
   clickStair('sol 3');
 
   expect(stairTexts()[0]).toBe('Play392.00 Hz, sol 4, ratio 2/1');

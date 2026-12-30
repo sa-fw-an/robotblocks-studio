@@ -1,6 +1,5 @@
 import { Dropdown } from '@rbs/plugin-api';
 import type { DropdownOption, PlainValue, SettingDefinition } from '@rbs/plugin-api';
-import { useState } from 'react';
 import type { ChangeEvent, ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { DraftBox } from './DraftBox';
@@ -19,7 +18,7 @@ export type SettingControlProps = {
   choiceWords: (choice: string) => string;
   // The values a text setting offers in a dropdown, when its plugin gives them.
   valueOptions: readonly DropdownOption[] | undefined;
-  // A project setting's box keeps what is typed once, so each value is one undo step.
+  // A project text's box keeps what is typed once, so each value is one undo step.
   isProject: boolean;
   change: (value: PlainValue) => void;
 };
@@ -78,36 +77,15 @@ function isAllowedNumber(definition: SettingDefinition, typed: number): boolean 
 }
 
 // A number that breaks the setting's rules, like a slow speed of 9 s, is not kept, and its box says so.
-function NumberField(props: SettingControlProps): ReactNode {
-  const { definition, value, label, change } = props;
-  const rules = definition.type === 'number' ? definition.rules : undefined;
-  const [isWrong, setIsWrong] = useState(false);
-  if (props.isProject) {
-    return (
-      <DraftBox
-        type="number"
-        label={label}
-        kept={typeof value === 'number' ? String(value) : ''}
-        isAllowed={(typed) => typed !== '' && isAllowedNumber(definition, Number(typed))}
-        keep={(typed) => {
-          change(Number(typed));
-        }}
-      />
-    );
-  }
+function NumberField({ definition, value, label, change }: SettingControlProps): ReactNode {
   return (
-    <input
+    <DraftBox
       type="number"
-      aria-label={label}
-      aria-invalid={isWrong}
-      defaultValue={typeof value === 'number' ? value : undefined}
-      min={rules?.min}
-      max={rules?.max}
-      step="any"
-      onChange={(event) => {
-        const typed = event.target.valueAsNumber;
-        setIsWrong(!isAllowedNumber(definition, typed));
-        if (isAllowedNumber(definition, typed)) change(typed);
+      label={label}
+      kept={typeof value === 'number' ? String(value) : ''}
+      isAllowed={(typed) => typed !== '' && isAllowedNumber(definition, Number(typed))}
+      keep={(typed) => {
+        change(Number(typed));
       }}
     />
   );
