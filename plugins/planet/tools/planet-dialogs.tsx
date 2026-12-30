@@ -5,6 +5,7 @@ import type { SharedProject } from '../read-projects';
 import { AccountDialog } from './account-dialog';
 import { ChangePasswordDialog, DeleteAccountDialog } from './account-forms';
 import { AskDialog } from './ask-dialog';
+import { reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import { MomentDialog } from './moment-dialog';
 import { idOf } from './moments';
@@ -14,7 +15,9 @@ import { isAboutPlaylist, PlaylistDialog } from './playlist-dialogs';
 import { ProjectForm } from './project-forms';
 import { ProjectViewer } from './project-viewer';
 import { TutorialDialog } from './tutorial-dialog';
+import { useFormTask } from './use-form-task';
 import type { Planet } from './use-planet';
+import { goBackTask, saveMomentTask } from './version-tasks';
 import { WordsDialog } from './words-dialog';
 
 /** One project up close. From a playlist, `among` is all its projects, to go to the next one. */
@@ -64,19 +67,24 @@ type OwnProps<Kind extends Dialog['kind']> = Omit<DialogProps<Kind>, 'showMaker'
 
 function SaveMoment({ planet, dialog, ask }: OwnProps<'moment'>): ReactNode {
   const { target, then } = dialog;
+  const { api, parts } = planet;
+  const close = () => {
+    ask(null);
+  };
+  const { status, send } = useFormTask(planet, close);
+  const save = (message: string) => {
+    const project = api.program.read();
+    const goBack = then === null ? undefined : () => goBackTask(parts, target, then, project);
+    send(() => saveMomentTask(parts, message, target), goBack);
+  };
   return (
     <MomentDialog
-      api={planet.api}
+      api={api}
       projectTitle={target.title}
       isBeforeGoingBack={then !== null}
-      save={(message) => {
-        ask(null);
-        if (then === null) planet.saveMoment(message, target);
-        else planet.saveThenGoBack(message, target, then);
-      }}
-      cancel={() => {
-        ask(null);
-      }}
+      status={status}
+      save={save}
+      cancel={close}
     />
   );
 }
@@ -165,18 +173,20 @@ function TakeOffQuestion({ planet, dialog, ask }: OwnProps<'hide' | 'delete'>): 
 }
 
 function ReportQuestion({ planet, dialog, ask }: OwnProps<'report'>): ReactNode {
+  const close = () => {
+    ask(null);
+  };
+  const { status, send } = useFormTask(planet, close);
   return (
     <WordsDialog
       api={planet.api}
       words="reportDialog"
       title={dialog.project.title}
+      status={status}
       confirm={(typed) => {
-        ask(null);
-        planet.report(dialog.project, typed);
+        send(() => reportTask(planet.parts, dialog.project, typed));
       }}
-      cancel={() => {
-        ask(null);
-      }}
+      cancel={close}
     />
   );
 }

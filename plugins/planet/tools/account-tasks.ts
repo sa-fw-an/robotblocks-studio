@@ -11,7 +11,7 @@ export function keepSession(planet: PlanetState, { username, token }: Session): 
 
 /** After signing in: makes the projects this browser has keys for the account's, brings in the rest of the account's
  * projects, then carries on with what the person was doing. */
-export async function carryOnTask(parts: TaskParts, then: WaitingTask): Promise<string> {
+export async function carryOnTask(parts: TaskParts, then: WaitingTask) {
   const brought = await bringOwnProjects(parts);
   if (brought.isOk && brought.value > 0) {
     const values = { count: String(brought.value) };

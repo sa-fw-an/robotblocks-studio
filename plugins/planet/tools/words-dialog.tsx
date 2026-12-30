@@ -12,12 +12,20 @@ type WordsDialogProps = {
   // A text key under which `title`, `body`, `confirm` and `cancel` are found.
   words: 'reportDialog' | 'reportPlaylistDialog';
   title: string;
+  status: ReactNode;
   confirm: (typed: string) => void;
   cancel: () => void;
 };
 
 /** Asks why a project or a playlist is reported. The reason may stay empty. */
-export function WordsDialog({ api, words, title, confirm, cancel }: WordsDialogProps): ReactNode {
+export function WordsDialog({
+  api,
+  words,
+  title,
+  status,
+  confirm,
+  cancel,
+}: WordsDialogProps): ReactNode {
   const [typed, setTyped] = useState('');
   const find = (key: string) => api.text.find(`${words}.${key}`);
   return (
@@ -40,6 +48,7 @@ export function WordsDialog({ api, words, title, confirm, cancel }: WordsDialogP
           change={setTyped}
           mostChars={MOST_REASON_CHARS}
         />
+        {status}
       </div>
     </DialogBox>
   );

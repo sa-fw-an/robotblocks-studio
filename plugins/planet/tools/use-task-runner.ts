@@ -7,8 +7,8 @@ import type { PlanetState } from '../planet-state';
 import { isPageShown } from '../shown-screens';
 import { syncAndTell } from '../watch-online';
 
-/** Starts a task. It gives back the text key that says how it went. */
-export type Run = (task: () => Promise<string>) => void;
+/** Starts a task. It gives back the text key that says how it went, or null when the form it is for says that. */
+export type Run = (task: () => Promise<string | null>) => void;
 
 // These opened a project, or added one to the project that is open, so the blocks come into view.
 const OPENED = ['done.opened', 'done.offerOpened', 'done.remixOpened', 'done.remixKept'];
@@ -20,6 +20,9 @@ export function useTaskRunner(api: PluginApi, state: PlanetState) {
   const [isBusy, setBusy] = useState(false);
   const say = (key: string) => {
     setMessage(api.text.find(key));
+  };
+  const hush = () => {
+    setMessage('');
   };
   function finish(key: string): void {
     if (OPENED.includes(key)) goToBlocks(state);
@@ -35,15 +38,16 @@ export function useTaskRunner(api: PluginApi, state: PlanetState) {
     void task()
       .catch(() => 'problems.other')
       .then((key) => {
-        say(key);
         setBusy(false);
+        if (key === null) {
+          hush();
+          return;
+        }
+        say(key);
         // The same task runs again after signing in, so nothing the person typed is lost.
         if (needsSignIn(key)) state.askToSignIn(task);
         else finish(key);
       });
-  };
-  const hush = () => {
-    setMessage('');
   };
   return { message, isBusy, say, hush, run };
 }

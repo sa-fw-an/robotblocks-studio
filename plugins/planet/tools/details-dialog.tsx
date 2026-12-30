@@ -57,12 +57,13 @@ export function CurrentDetails(props: CurrentProps): ReactNode {
 type FormProps = {
   planet: Planet;
   start: Details;
+  status: ReactNode;
   save: (details: Details) => void;
   cancel: () => void;
 };
 
 /** Edit details: the title, description and tags of a project of mine. */
-export function DetailsForm({ planet, start, save, cancel }: FormProps): ReactNode {
+export function DetailsForm({ planet, start, status, save, cancel }: FormProps): ReactNode {
   const [title, setTitle] = useState(start.title);
   const [description, setDescription] = useState(start.description);
   const [tags, setTags] = useState(start.tags);
@@ -92,6 +93,7 @@ export function DetailsForm({ planet, start, save, cancel }: FormProps): ReactNo
           change={setDescription}
         />
         <TagPicker planet={planet} chosen={tags} choose={setTags} />
+        {status}
       </div>
     </DialogBox>
   );

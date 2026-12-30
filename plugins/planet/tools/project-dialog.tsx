@@ -23,6 +23,7 @@ type ProjectDialogProps = {
   readProject: () => Promise<Project | null>;
   // One more line under the first, like what others don't get yet.
   note?: string;
+  status: ReactNode;
   send: (form: ProjectForm) => void;
   cancel: () => void;
 };
@@ -88,6 +89,7 @@ export function ProjectDialog(props: ProjectDialogProps): ReactNode {
         {kind === 'share' && <TagPicker planet={planet} chosen={tags} choose={setTags} />}
         <PicturePreview api={api} picture={picture} />
         <KeyNote api={api} kind={kind} />
+        {props.status}
       </div>
     </DialogBox>
   );

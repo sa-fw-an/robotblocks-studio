@@ -272,3 +272,23 @@ test('a project from before accounts names its maker with no button', async () =
 
   expect(screen.queryByRole('button', { name: 'Projects by Ana' })).toBeNull();
 });
+
+async function sendTrackForm(): Promise<HTMLElement> {
+  fireEvent.click(screen.getByRole('menuitem', { name: 'Track my project…' }));
+  const form = screen.getByRole('dialog', { name: 'Track my project' });
+  type(form, 'What is it?', 'A song for the bus');
+  await within(form).findByText('Its blocks show in place of a picture.');
+  press(form, 'Start tracking');
+  return form;
+}
+
+test('cancelling the sign-in leaves the words typed in Track my project', async () => {
+  fakeServer({});
+  await showPlanet({ shown: 'menu' });
+  await sendTrackForm();
+  await screen.findByRole('dialog', { name: 'Sign in to Planet' });
+
+  press(signInDialog(), 'Cancel');
+
+  expect(screen.getByDisplayValue('A song for the bus')).toBeTruthy();
+});
