@@ -89,7 +89,11 @@ export function PlayedNumbers({ api, played }: { api: PluginApi; played: PlayedS
               label
             ) : (
               <>
-                {label} <strong>{value}</strong>
+                {label}{' '}
+                <strong>
+                  {/* Names like "do♯" keep their order right to left. */}
+                  <bdi>{value}</bdi>
+                </strong>
               </>
             )}
           </li>

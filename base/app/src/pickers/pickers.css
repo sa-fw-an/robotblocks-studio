@@ -220,6 +220,7 @@
 .rbs-wheel-word {
   fill: var(--ui-text);
   font-family: var(--rbs-block-font);
+  unicode-bidi: plaintext;
   pointer-events: none;
 }
 

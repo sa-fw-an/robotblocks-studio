@@ -341,8 +341,10 @@
   gap: 0.375rem;
 }
 
+/* A chord's name, like "vii°", keeps its order right to left. */
 .rbs-tool-body .rbs-tool-choices button {
   border-radius: var(--rbs-radius-badge);
+  unicode-bidi: plaintext;
 }
 
 /* So does a switch that stays pressed while its part is on. */

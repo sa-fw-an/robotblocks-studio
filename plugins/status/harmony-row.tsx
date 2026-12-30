@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { ReactNode } from 'react';
 import type { PluginApi, ThreadStatus } from '@rbs/plugin-api';
 import { chordLetters } from './chord-letters';
@@ -79,7 +80,16 @@ export function HarmonyRow({
       <tr>
         <th scope="row">{api.text.find('harmony.label')}</th>
         <td colSpan={columnCount}>
-          <p className="status-harmony">{parts.length === 0 ? NO_VALUE : parts.join(PART_GAP)}</p>
+          <p className="status-harmony">
+            {parts.length === 0 && NO_VALUE}
+            {/* Names like "vii°" keep their order right to left. */}
+            {parts.map((part, index) => (
+              <Fragment key={part}>
+                {index > 0 && PART_GAP}
+                <bdi>{part}</bdi>
+              </Fragment>
+            ))}
+          </p>
           {intervals.length > 0 && (
             <IntervalTable
               api={api}
