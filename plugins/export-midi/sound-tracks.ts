@@ -60,6 +60,16 @@ function noteSound(note: NoteBooking): MidiSound {
   return { ...keyAndBend(note.hz), at: note.at, length: note.length, volume: mixedVolume(note) };
 }
 
+/** How many notes are too high for a MIDI file, whose highest is G9. */
+export function countTooHigh(bookings: readonly Booking[]): number {
+  return bookings.filter((booking) => {
+    if (booking.name !== 'sound.note') return false;
+    // The sound plugin records exactly NoteBooking under this name.
+    const sound = noteSound(booking.data as NoteBooking);
+    return sound.key > HIGHEST_KEY && sound.volume > 0;
+  }).length;
+}
+
 type Tracks = Map<string, SoundTrack>;
 
 function addSound(
