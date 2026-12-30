@@ -4,6 +4,7 @@
 .planet-menu {
   position: fixed;
   z-index: 45;
+  box-sizing: border-box;
   width: min(19rem, calc(100vw - 24px));
   padding: 0.375rem;
   border: 1px solid var(--ui-border);
@@ -11,6 +12,7 @@
   box-shadow: var(--rbs-shadow);
   font-family: var(--rbs-font);
   font-size: var(--rbs-text-md);
+  overflow-y: auto;
 }
 
 .planet-menu-head {
