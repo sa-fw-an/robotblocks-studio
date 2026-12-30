@@ -4,6 +4,7 @@ import type {
   Change,
   Fraction,
   MayPause,
+  PlainValue,
   SentMessage,
   Signal,
   ThreadId,
@@ -150,6 +151,42 @@ export type MusicSettingsService = {
   /** The project's settings, else the preset's, else music's defaults, each checked as music checks it. */
   startingMusic(): StartingMusic;
 };
+
+/** One `music.notePlayed` message: a note a thread played, sounding or not. A field that may be missing is sent only when it says something (README, Messages it sends). */
+export type NotePlayed = {
+  thread: ThreadId;
+  // The words for each pitch, like `fa♯ 4`, `E 5 +2¢` or `440 Hz`. Each list about pitches or drums is in the same order.
+  pitches: string[];
+  // By instrument name, like `drums.snare`.
+  drums: string[];
+  instrument: string;
+  // In seconds of run time.
+  start: number;
+  length: number;
+  // In whole notes, as text like `3/8`.
+  wholeNotesPlayed: string;
+  noteValue: string;
+  articulation?: 'staccato' | 'slur';
+  hairpin?: 'crescendo' | 'decrescendo';
+  isAccented?: boolean;
+  block: BlockId;
+  pitchBlocks: BlockId[];
+  drumBlocks: BlockId[];
+  hz: number[];
+  heldHz?: number[];
+  tiedPitchBlocks?: BlockId[][];
+  heldFromBlocks?: BlockId[][];
+  // Null when the blocks around don't raise every pitch by the same semitones.
+  noteShift?: number | null;
+  pitchShifts?: (number | null)[];
+  heardStart?: number;
+  heardLength?: number;
+  writtenVolume?: number;
+  isSilent?: boolean;
+};
+
+/** A `music.notePlayed` message as it arrives: its fields by name, each value still to be checked. */
+export type ReceivedNotePlayed = { [Field in keyof NotePlayed]?: PlainValue };
 
 /** One bar a thread played: its number as sheet music counts it, when it starts and how long it is in seconds of run time, and its beats. */
 export type PlayedBar = { number: number; at: number; seconds: number; beats: number };
