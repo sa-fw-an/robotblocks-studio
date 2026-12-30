@@ -184,3 +184,16 @@ test('Home shows the notifications itself, as it covers their place under the to
 
   expect(screen.getByText(words)).toBeTruthy();
 });
+
+test('Back closes the dialog it leaves, so it is not waiting over the next project', async () => {
+  await showWindow();
+  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+  expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
+
+  act(() => {
+    history.replaceState(null, '', '#home');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+
+  expect(screen.queryByRole('dialog', { name: 'Settings' })).toBeNull();
+});
