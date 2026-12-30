@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icon, ToolActions, ToolStatusLine, useRedrawOnProjectChange } from '@rbs/plugin-api';
+import {
+  applyAndShow,
+  Icon,
+  ToolActions,
+  ToolStatusLine,
+  useRedrawOnProjectChange,
+} from '@rbs/plugin-api';
 import type {
   BlockId,
   PluginApi,
@@ -71,7 +77,10 @@ function playPitch({ api, sample }: ControlProps): void {
     .playNow({ ...PREVIEW, instrument: REFERENCE_INSTRUMENT, hz });
 }
 
-type SamplerPartsProps = ControlProps & { isMade: boolean; clearMade: () => void };
+type SamplerPartsProps = ControlProps & {
+  isMade: boolean;
+  clearMade: () => void;
+};
 
 // The status line: what recording is doing, that the sampler block was just made, or which instrument name plays the sample.
 function statusLine(props: SamplerPartsProps, state: RecordState): ToolStatusLineProps {
@@ -166,7 +175,7 @@ function useAddSampler(api: PluginApi) {
   return {
     isMade,
     addSampler: () => {
-      api.program.apply(addSamplerStep(api.program.read()));
+      applyAndShow(api, addSamplerStep(api.program.read()));
       setIsMade(true);
     },
     clearMade: () => {

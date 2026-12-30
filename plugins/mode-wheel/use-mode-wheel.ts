@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { applyAndShow } from '@rbs/plugin-api';
 import type { BlockId, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
 import { defineModeBlocks } from './mode-blocks';
@@ -24,7 +25,7 @@ export function makeModeBlocks(
     'mode-wheel.steps.makeMode',
     toolBlock,
   );
-  api.program.apply(step);
+  applyAndShow(api, step);
 }
 
 // Each tuning keeps the last mode the wheel showed in it, so switching back brings that mode back.

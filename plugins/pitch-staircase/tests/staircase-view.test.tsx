@@ -166,6 +166,7 @@ test('Save as action writes a stair action of pitch and hertz blocks, highest fi
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written).toEqual([
     [
       {

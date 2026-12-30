@@ -79,6 +79,7 @@ test('Make blocks writes every marked row in one edit step', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written[0]?.map((block) => block.slots?.drum)).toEqual(['kick', 'ride-bell']);
 });
 

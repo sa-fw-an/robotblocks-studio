@@ -146,6 +146,7 @@ test('Save as action writes each step as a note, a rest or a transposed note', a
     inside: { do: [inside] },
   });
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written).toEqual([
     [
       {

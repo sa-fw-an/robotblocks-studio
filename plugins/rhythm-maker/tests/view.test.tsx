@@ -125,6 +125,7 @@ test('Save drum machine, in the ⋯ menu, applies one edit step for every ruler'
   fireEvent.click(screen.getByRole('menuitem', { name: 'Save drum machine' }));
 
   expect(asked.applied).toHaveLength(1);
+  expect(asked.shown).toEqual(asked.applied[0]?.focus.slice(0, 1));
   const actions = asked.applied[0]?.changes.filter((change) => change.kind === 'addStack');
   expect(actions).toHaveLength(2);
 });

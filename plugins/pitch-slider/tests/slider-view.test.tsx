@@ -105,6 +105,7 @@ test('Save as action writes a 1/8 note of each frequency', async () => {
     inside: { do: [{ name: 'music.hertz', slots: { hz } }] },
   });
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.written).toEqual([
     [
       {

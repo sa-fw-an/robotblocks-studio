@@ -21,6 +21,8 @@ import { F_MAJOR_KEY, PITCHES } from './pitches-stand-in';
 export type ToolRecord = {
   applied: EditStep[];
   written: NewBlock[][];
+  // The blocks it asked the editor to show.
+  shown: string[];
   played: Omit<NoteBooking, 'at'>[];
   kept: PlainValue[];
 };
@@ -41,7 +43,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
     listSetup: () => setup,
     addStackStep: (_project, blocks, label) => {
       record.written.push([...blocks]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      return { label, source: 'tool', changes: [], focus: ['new1'] };
     },
     writeAgainStep: notInThisFake,
     stillMade: notInThisFake,
@@ -56,7 +58,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
       record.written.push([
         { name: 'logic.action', slots: { name: word }, inside: { do: [...blocks] } },
       ]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      return { label, source: 'tool', changes: [], focus: ['new1'] };
     },
   };
 }
@@ -87,6 +89,7 @@ function fakeSound(record: ToolRecord): Pick<SoundService, 'playPreview'> {
 function startTool(setup: FoundBlock[], record: ToolRecord, key: MusicKeyService) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => PROJECT,
@@ -116,7 +119,7 @@ export async function showStaircase(
   key = F_MAJOR_KEY,
   saved?: PlainValue,
 ) {
-  const record: ToolRecord = { applied: [], written: [], played: [], kept: [] };
+  const record: ToolRecord = { applied: [], shown: [], written: [], played: [], kept: [] };
   const kernel = await startTool(setup, record, key);
   const toolWindow = fakeWindow(record, saved);
   render(<StaircaseView api={kernel.apiFor(info.name)} toolWindow={toolWindow} />);

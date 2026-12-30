@@ -107,6 +107,7 @@ export type {
   PieceSpace,
 } from './pieces';
 export { useKeepFocus } from './keep-focus';
+export { applyAndShow, showMade } from './show-made';
 export { useRedrawOnProjectChange } from './redraw-on-change';
 export { useUnsavedWork } from './unsaved-work';
 export { isMotionReduced } from './motion-reduced';

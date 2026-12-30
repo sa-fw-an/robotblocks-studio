@@ -121,6 +121,7 @@ test('in a project with no sampler block, the tool offers to add one', async () 
     'addBlock',
     'addStack',
   ]);
+  expect(calls.shown).toEqual(calls.steps[0]?.focus);
 });
 
 test('after Add a sampler block the status line says it is made and undo takes it back', async () => {
