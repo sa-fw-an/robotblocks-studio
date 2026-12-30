@@ -285,6 +285,8 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow-wrap: anywhere;
+    /* From the page's side the "…" of the second line would hang out of the box. */
+    text-align: start;
     white-space: normal;
   }
 
