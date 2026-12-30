@@ -16,8 +16,12 @@ export function valueToText(value: Value): string {
   return JSON.stringify(value);
 }
 
+// Plain numbers pick up tiny errors far after the point, like 0.30000000000000004.
+const PRINTED_DECIMALS = 12;
+
 /** A value as print and plus show it: another plugin's value as that plugin writes it, like a pitch as C4. */
 export function valueToPrintedText(ctx: BlockCtx, value: Value): string {
+  if (typeof value === 'number') return String(Number(value.toFixed(PRINTED_DECIMALS)));
   if (typeof value !== 'object' || isFraction(value)) return valueToText(value);
   return ctx.service<LogicService>('logic').printedText(ctx, value);
 }

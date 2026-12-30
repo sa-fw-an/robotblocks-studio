@@ -33,6 +33,8 @@ project saves a fraction.
 `equal`, `not-equal` and `case` compare numbers by size and anything else as text, so 3 equals `"3"`.
 Beside a number, fraction text like `"1/4"` is a number too, so it equals 0.25.
 `mod` is exact for decimals too, so `0.7 mod 0.1` is 0.
+`print` shows a plain number with at most 12 digits after the point, so 0.30000000000000004 prints as
+0.3. The value itself keeps every digit.
 An answer too big to hold, like `1e200 times 1e200`, stops the thread with "There's no answer
 for that" instead of giving Infinity.
 
