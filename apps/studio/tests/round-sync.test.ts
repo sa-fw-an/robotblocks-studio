@@ -44,7 +44,7 @@ test('golden song: a three-voice round where every voice is a turtle matches its
   );
 });
 
-test('Drawing and notes line up (visual and sound bookings share the same times).', async () => {
+test('each line a turtle draws in a note starts as the note starts', async () => {
   const stage = makeFakeStage(STAGE_EDGES);
 
   const { bookings } = await runRound(stage);
