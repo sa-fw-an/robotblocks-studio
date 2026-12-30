@@ -1,4 +1,4 @@
-import { changesForNewNames, firstFreeName, followRenames } from '@rbs/plugin-api';
+import { changesForNewNames, firstFreeName, followRenames, pluggedBlockId } from '@rbs/plugin-api';
 import type {
   Change,
   ComingStep,
@@ -43,6 +43,8 @@ export function adjustIncoming(incoming: Incoming): IncomingChanges {
   const newNames = new Map<string, string>();
   const nameSlots: IncomingSlot[] = [];
   for (const [id, timbre] of incomingTimbres) {
+    // A name from a plugged block stays, as a new one would pull that block out.
+    if (pluggedBlockId(timbre.slots?.name) !== undefined) continue;
     const instrument = instrumentOf(timbre);
     if (!projectInstruments.has(instrument)) continue;
     const name = newNames.get(instrument) ?? freeName(timbre, taken);

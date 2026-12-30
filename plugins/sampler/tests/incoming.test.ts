@@ -74,3 +74,20 @@ test("a custom sample's instrument picked in a slot follows its file to the file
     value: 'sampler.file-k7-A3',
   });
 });
+
+test('an incoming sample with a block plugged into its name is left as it is', () => {
+  const incoming = voiceProject('My Voice', 'piano');
+  const id = sampleIdOf(incoming);
+  const sample = { name: 'sampler.sample-instrument', slots: { name: { block: 'w1' } } };
+  const plugged = { ...incoming, blocks: { ...incoming.blocks, [id]: sample } };
+
+  const changes = adjustIncoming({
+    way: 'paste',
+    project: voiceProject('My Voice', 'piano'),
+    incoming: plugged,
+    assetIds: new Map(),
+    findBlock,
+  });
+
+  expect(changes.slots).toEqual([]);
+});

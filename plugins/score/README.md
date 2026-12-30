@@ -36,6 +36,11 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   music from `music.settings` (the project's settings, else the preset's, else music's
   defaults), as Play starts.
   The score's tempo is the first part's.
+- A `wait` in seconds is a rest, though the music doesn't count it: in a project with a `wait` block, any
+  silence between two notes of a thread that the music doesn't count is written. Its length is
+  worked out at the speed of the note before it, and rests are kept to the nearest sixteenth note,
+  counted over all the waits so far (`waits.ts`). The Live score writes the same rests. A wait
+  after the last note, and one shorter than a thirty-second note, is not written.
 - A stack that starts after the first one, as on a broadcast, rests until its place in the first
   one's music, to the nearest sixteenth note (`late-start.ts`). It shares the first one's pickup.
   The Live score counts each turtle's bars from its own first note instead.
@@ -46,6 +51,8 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
   A meter no sheet music can show, like 7 beats of 1/997, is left out (`canWriteMeter`).
 - A note is written for at most 1000 whole notes, and a part for about 20,000 bars, so a slip like
   a note of 100000 can't fill the computer's memory.
+- Each part has its own thread's bars. A caller can ask for `shared` bars instead, as MusicXML needs: when the
+  threads' meters or pickups differ, every part is written in the first thread's bars (`shared-bars.ts`).
 - A pickup is the stack's first `music.pickup` block's typed length. It makes the first bar
   short: LilyPond writes `\partial`, MusicXML marks bar 0 implicit, and ABC just writes the short
   bar. A pickup as long as a bar is ignored.
@@ -87,8 +94,8 @@ the same score. It adds one block, `record-notation`, and nothing on screen.
 
 - Swing and harmonics get no markings.
 - A note from `note-seconds` has a length in seconds and no note value, so sheet music leaves it out.
-- Notes inside notes are not written as separate voices: a thread plays one note after another, so its part
-  never has two notes at once.
+- Notes inside notes are not written as separate voices. A drum an action plays on every note is written at its
+  note, but a pitch played over another pitch by such an action is written after it.
 
 ## Blocks
 

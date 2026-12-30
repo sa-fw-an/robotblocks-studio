@@ -45,6 +45,16 @@ test('a chosen file lists its parts, each with its instrument, notes and blocks'
   expect(screen.getByRole('checkbox', { name: 'Tune' })).toHaveProperty('checked', true);
 });
 
+test('a file whose notes moved to the grid says so', async () => {
+  const [song] = 'songs' in SONG ? SONG.songs : [];
+  if (song === undefined) throw new Error('The test has no song');
+  await showImport({ moved: { songs: [{ ...song, hasMovedNotes: true }] } });
+
+  await chooseFile('song.fake', 'moved');
+
+  expect(screen.getByRole('status').textContent).toContain('so they moved a little');
+});
+
 test('the file picker takes every file ending a reader reads, and the window names them', async () => {
   await showImport({});
 

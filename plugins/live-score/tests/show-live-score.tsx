@@ -17,7 +17,7 @@ import info from '../plugin';
 import english from '../text/en.json' with { type: 'json' };
 import { LiveScoreView } from '../tools/live-score-view';
 import { fakeProgram } from './fake-program';
-import { meterNumbers, pickupOf, placeDrum, writeHeard } from './fake-score';
+import { countWaits, meterNumbers, pickupOf, placeDrum, writeHeard } from './fake-score';
 
 const findEnglish = makeFindWords({ 'live-score': english });
 
@@ -74,7 +74,9 @@ function standInNeeds(meter: ScoreMeter, played: PlayedSound[]): CatalogEntry[] 
     makePlugin('tools'),
     musicStandIn(meter),
     makePlugin('logic', { contents: { blocks: [START_BLOCK] } }),
-    makeServicePlugin('score', { score: { placeDrum, writeHeard, pickupOf, meterNumbers } }),
+    makeServicePlugin('score', {
+      score: { placeDrum, writeHeard, pickupOf, countWaits, meterNumbers },
+    }),
     makeServicePlugin('sound', { sound: makeSoundStandIn(played) }),
   ];
 }

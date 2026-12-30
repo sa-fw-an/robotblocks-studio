@@ -8,5 +8,5 @@ export default defineBlock({
   gives: 'number',
   slots: { number: { type: 'number', default: 7 } },
   // The octave of the pitch `number-to-pitch` gives for the same number: 7 is sol 4, so 4.
-  run: (ctx, { number }) => octaveOfNumber(ctx, Math.floor(number)),
+  run: (ctx, { number }) => octaveOfNumber(ctx, Math.round(number)),
 });

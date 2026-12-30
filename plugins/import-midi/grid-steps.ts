@@ -16,7 +16,7 @@ const FINE_LINE_STEPS = [SIXTY_FOURTH_STEPS, 8];
 // a little early or late, still go to the 1/16 grid.
 const TRIPLET_CLOSENESS_STEPS = 1.5;
 // A file written by a program is a tick or so off a fine line at most. Hands are not that exact.
-const FINE_CLOSENESS_STEPS = 0.5;
+export const FINE_CLOSENESS_STEPS = 0.5;
 // Times played by hand land near a fine line about 4 times in 10, so 9 in 10 means a written rhythm.
 const WRITTEN_SHARE = 0.9;
 

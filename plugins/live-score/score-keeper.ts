@@ -11,14 +11,16 @@ export type ScoreKeeper = { score: LiveScore; changes: number };
 const keepers = new WeakMap<PluginApi, ScoreKeeper>();
 
 // No message says the meter the project starts in, or a stack's pickup, so both are read as its thread starts.
-function readThreadStart(api: PluginApi, score: LiveScore): void {
-  const thread = score.threads.find((each) => each.id === score.startedCount);
+function readThreadStart(api: PluginApi, score: LiveScore, startedAt: number): void {
+  const thread = score.threads.findLast((each) => each.id === score.startedCount);
   if (thread === undefined) return;
   thread.meter = api.services.get<MusicSettingsService>('music.settings').startingMusic().meter;
   thread.bars = startBars(undefined, barLengthOf(thread.meter));
-  if (thread.stack === '') return;
   const scoreService = api.services.get<ScoreService>('score');
-  const pickup = scoreService.pickupOf(api.program.read(), thread.stack);
+  const project = api.program.read();
+  thread.countWaits = scoreService.countWaits(project, startedAt);
+  if (thread.stack === '') return;
+  const pickup = scoreService.pickupOf(project, thread.stack);
   if (pickup !== undefined) thread.pickup = pickup;
 }
 
@@ -30,7 +32,7 @@ export function startScoreKeeper(api: PluginApi): void {
   for (const name of HEARD_MESSAGES) {
     api.messages.on(name, (message) => {
       hearMessage(keeper.score, message);
-      if (name === 'run.threadStarted') readThreadStart(api, keeper.score);
+      if (name === 'run.threadStarted') readThreadStart(api, keeper.score, message.runTime ?? 0);
       keeper.changes += 1;
     });
   }

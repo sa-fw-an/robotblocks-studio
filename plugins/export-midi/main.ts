@@ -2,6 +2,7 @@ import { definePlugin } from '@rbs/plugin-api';
 import type { MusicSettingsService, StartingMusic } from '../music/services';
 import type { MeterNumbers, ScoreService } from '../score/services';
 import { keyChangesIn } from './key-changes';
+import { countTooHigh } from './sound-tracks';
 import { writeMidi } from './write-midi';
 import type { StartTiming } from './write-midi';
 
@@ -33,8 +34,13 @@ export default definePlugin({
           meterNumbers: score.meterNumbers,
         };
         const file = writeMidi(render, startTimingOf(music, score.meterNumbers), fromScore);
-        // A file with no notes would only puzzle the user, so the export stops and says why.
-        if (file === undefined) ctx.api.notify('nothingToSave', { kind: 'warning' });
+        const tooHigh = countTooHigh(render.bookings);
+        if (tooHigh > 0) {
+          ctx.api.notify('tooHigh', { kind: 'warning', values: { count: String(tooHigh) } });
+        } else if (file === undefined) {
+          // A file with no notes would only puzzle the user, so the export stops and says why.
+          ctx.api.notify('nothingToSave', { kind: 'warning' });
+        }
         return file;
       },
     },
