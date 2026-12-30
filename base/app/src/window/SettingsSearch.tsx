@@ -16,7 +16,7 @@ type FoundSection = { section: SettingSection; entries: SettingEntry[] };
 function wordsOf({ definition }: SettingEntry, findText: FindText): string {
   const helpKey = nearbyTextKey(definition, 'help');
   const help = findText(helpKey);
-  return `${findText(definition.label)} ${help === helpKey ? '' : help}`.toLowerCase();
+  return `${findText(definition.label)} ${help === helpKey ? '' : help}`;
 }
 
 /** The sections a search finds: one whose name matches with all its settings, else only its matching settings. */
@@ -25,12 +25,11 @@ function searchSections(
   search: string,
   findText: FindText,
 ): FoundSection[] {
-  const wanted = search.trim().toLowerCase();
   return sections.flatMap((section) => {
-    const isNameFound = findText(section.title).toLowerCase().includes(wanted);
+    const isNameFound = hasSearch(findText(section.title), search);
     const entries = isNameFound
       ? section.entries
-      : section.entries.filter((entry) => wordsOf(entry, findText).includes(wanted));
+      : section.entries.filter((entry) => hasSearch(wordsOf(entry, findText), search));
     return isNameFound || entries.length > 0 ? [{ section, entries }] : [];
   });
 }
