@@ -6,6 +6,7 @@ import type { Position } from '@rbs/plugin-api';
 import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import { isQuotaError } from '../storage/disk-full';
 import type { ProjectStorage } from '../storage/index';
 import { openAsChosen } from '../storage/open-choice';
 import { useOpening } from '../storage/use-opening';
@@ -25,9 +26,10 @@ type ExamplesListProps = {
 };
 
 // Reading an example fetches its file, which fails offline if this browser hasn't kept it yet.
-// The browser says a fetch failed with a TypeError. Any other error is a bug, so it has no words.
+// The browser says a fetch failed with a TypeError. A full disk has no room for a copy of the open project.
 function problemText(error: unknown, findText: FindText): string | undefined {
   if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
+  if (isQuotaError(error)) return findText('storage.full');
   if (error instanceof TypeError) return findText('window.examples.openFailed');
   return undefined;
 }
@@ -35,15 +37,17 @@ function problemText(error: unknown, findText: FindText): string | undefined {
 // Opens one example at a time, and keeps the words of the last problem. Cancel opens nothing.
 function useExampleOpen(props: ExamplesListProps) {
   const { storage, findText, announcer, onOpened } = props;
-  const [isOpening, setIsOpening] = useState(false);
+  const [isAsked, setIsAsked] = useState(false);
+  const [openingTitle, setOpeningTitle] = useState<string>();
   const [problem, setProblem] = useState('');
   const { askHowToOpen, dialogs } = useOpening(storage, findText);
 
   async function open(example: ExampleProject): Promise<void> {
-    setIsOpening(true);
+    setIsAsked(true);
     setProblem('');
     try {
       const choice = await askHowToOpen(example.title);
+      if (choice !== undefined) setOpeningTitle(example.title);
       const ways = {
         replace: async () => storage.openExample(await example.read(), example.readAssetFile),
         merge: async (at: Position) =>
@@ -51,10 +55,11 @@ function useExampleOpen(props: ExamplesListProps) {
       };
       const problems = await openAsChosen(choice, ways, props.mergeSpot);
       // Cancel leaves Examples open, to pick again.
-      if (problems === undefined) setIsOpening(false);
+      if (problems === undefined) setIsAsked(false);
       else onOpened();
     } catch (error) {
-      setIsOpening(false);
+      setIsAsked(false);
+      setOpeningTitle(undefined);
       const words = problemText(error, findText);
       if (words === undefined) {
         window.reportError(error);
@@ -65,7 +70,7 @@ function useExampleOpen(props: ExamplesListProps) {
       announcer.announce(words, 'assertive');
     }
   }
-  return { isOpening, problem, open, dialogs };
+  return { isAsked, openingTitle, problem, open, dialogs };
 }
 
 type ExamplesBarProps = {
@@ -74,10 +79,13 @@ type ExamplesBarProps = {
   setSearch: (search: string) => void;
   group: GroupChoice;
   setGroup: (group: GroupChoice) => void;
+  // Why the last one picked didn't open, or nothing.
+  problem: string;
 };
 
-// The search box and the group choices, which stay on top while the cards scroll.
-function ExamplesBar({ findText, search, setSearch, group, setGroup }: ExamplesBarProps) {
+// The search box, the group choices and the last problem, which stay on top while the cards scroll.
+function ExamplesBar(props: ExamplesBarProps) {
+  const { findText, search, setSearch, group, setGroup, problem } = props;
   const bar = useRef<HTMLDivElement>(null);
   // Another group starts from its first card, however far down the last one was read.
   function showGroup(value: string): void {
@@ -100,6 +108,7 @@ function ExamplesBar({ findText, search, setSearch, group, setGroup }: ExamplesB
         chosen={group}
         onChoose={showGroup}
       />
+      {problem !== '' && <p>{problem}</p>}
     </div>
   );
 }
@@ -107,15 +116,14 @@ function ExamplesBar({ findText, search, setSearch, group, setGroup }: ExamplesB
 /** The examples as picture cards under a search box, one group at a time or all. Picking one opens a copy of it, or merges it in. */
 export function ExamplesList(props: ExamplesListProps): ReactNode {
   const { examples, findText } = props;
-  const { isOpening, problem, open, dialogs } = useExampleOpen(props);
+  const { isAsked, openingTitle, problem, open, dialogs } = useExampleOpen(props);
   const [search, setSearch] = useState('');
   const [group, setGroup] = useState<GroupChoice>('all');
   const sections = sortIntoSections(examples, group, search);
   return (
     <>
       <p>{findText('window.examples.intro')}</p>
-      <p>{problem}</p>
-      <ExamplesBar {...{ findText, search, setSearch, group, setGroup }} />
+      <ExamplesBar {...{ findText, search, setSearch, group, setGroup, problem }} />
       {sections.length === 0 && (
         <EmptyState icon="examples" words={findText('window.examples.noMatches')} />
       )}
@@ -125,7 +133,8 @@ export function ExamplesList(props: ExamplesListProps): ReactNode {
           title={findText(`window.examples.groups.${name}`)}
           examples={shown}
           findText={findText}
-          isOpening={isOpening}
+          isAsked={isAsked}
+          openingTitle={openingTitle}
           open={(example) => void open(example)}
         />
       ))}

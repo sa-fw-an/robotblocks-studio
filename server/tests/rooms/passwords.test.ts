@@ -60,16 +60,16 @@ test.each([
   expect((await callAs(address, ada, 'access', entry)).status).toBe(400);
 });
 
-test('after ten wrong passwords, even many at once, the right one must wait too', async () => {
+test('after thirty wrong passwords, even many at once, the right one must wait too', async () => {
   const address = await startRooms({ TRUST_PROXY: 'yes' });
   const ada = await makeClosedRoom(address, LOCKED);
   const url = `${address}/${ada.room}/join`;
-  const tries = Array.from({ length: 15 }, (_item, index) =>
+  const tries = Array.from({ length: 35 }, (_item, index) =>
     post(url, { name: 'Ben', password: `guess ${index}` }),
   );
   const statuses = (await Promise.all(tries)).map((answer) => answer.status);
 
-  expect(statuses.filter((status) => status === 403)).toHaveLength(10);
+  expect(statuses.filter((status) => status === 403)).toHaveLength(30);
   expect(await post(url, { name: 'Ben', password: PASSWORD })).toEqual(TOO_MANY);
   expect((await post(url, { name: 'Ben', password: PASSWORD }, '10.0.0.2')).status).toBe(200);
   expect((await post(url, { name: 'Ada', pass: ada.pass })).status).toBe(200);
@@ -93,7 +93,7 @@ test('right passwords do not count towards the limit', async () => {
   const address = await startRooms();
   const ada = await makeClosedRoom(address, LOCKED);
   const url = `${address}/${ada.room}/join`;
-  for (let count = 0; count < 12; count += 1) {
+  for (let count = 0; count < 32; count += 1) {
     const { body } = await post(url, { name: 'Ben', password: PASSWORD });
     const ben = { room: ada.room, member: String(body.member), key: String(body.key) };
     expect((await callAs(address, ben, 'leave')).status).toBe(200);

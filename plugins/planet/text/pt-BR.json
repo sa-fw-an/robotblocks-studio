@@ -124,7 +124,6 @@
     "waitingNote": "Salvos aqui esperando para sincronizar: {count}. Cabem mais {room}.",
     "share": "Compartilhar no Planeta…",
     "hide": "Tirar do Planeta…",
-    "branch": "Criar um ramo…",
     "duplicate": "Duplicar",
     "offer": "Oferecer minhas mudanças…",
     "download": "Baixar",
@@ -290,14 +289,6 @@
     "confirm": "Denunciar",
     "cancel": "Cancelar"
   },
-  "branchDialog": {
-    "title": "Criar um ramo",
-    "body": "Um ramo é uma segunda linha de momentos para “{title}”, começando no mais novo, para testar uma ideia.",
-    "name": "Nome do ramo",
-    "hint": "bateria-mais-rapida",
-    "confirm": "Criar ramo",
-    "cancel": "Cancelar"
-  },
   "offerDialog": {
     "title": "Oferecer suas mudanças?",
     "body": "O projeto aberto vai para “{title}”, o projeto de onde o seu foi remixado, como mudanças que quem fez pode aceitar.",
@@ -342,7 +333,6 @@
     "wentBack": "Voltou para aquele momento. Desfazer traz as suas mudanças de volta.",
     "cleared": "As suas mudanças foram desfeitas. Desfazer traz elas de volta.",
     "removed": "Removido.",
-    "branched": "Ramo criado.",
     "offered": "As suas mudanças foram oferecidas. Quem fez o projeto pode aceitar.",
     "offerClosed": "Oferta recusada.",
     "signedIn": "Você entrou.",

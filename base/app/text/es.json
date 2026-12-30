@@ -328,8 +328,9 @@
     "examples": {
       "title": "Ejemplos",
       "close": "Cerrar Ejemplos",
-      "intro": "Elige un ejemplo para abrir una copia como proyecto nuevo.",
+      "intro": "Elige un ejemplo para abrir una copia.",
       "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
+      "opening": "Abriendo…",
       "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo.",
       "search": "Buscar un ejemplo",
       "noMatches": "Ningún ejemplo coincide con tu búsqueda.",
@@ -537,6 +538,18 @@
           "keys": "Alt+flechas",
           "action": "Mover la vista"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Seleccionar todos los bloques"
+        },
+        "selectMore": {
+          "keys": "Mayús+clic",
+          "action": "Seleccionar un bloque o quitarlo de la selección"
+        },
+        "selectBox": {
+          "keys": "Mayús+arrastrar",
+          "action": "Seleccionar los bloques de un recuadro"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Copiar, cortar, pegar, duplicar"
@@ -601,6 +614,8 @@
     "newProject": "Proyecto nuevo",
     "openFile": "Abrir un archivo…",
     "open": "Abrir",
+    "openNow": "Abierto ahora",
+    "mergeIn": "Combinar con este proyecto",
     "rename": "Cambiar nombre",
     "delete": "Borrar",
     "save": "Guardar",
@@ -622,6 +637,7 @@
     "exportAll": "Exportar todo",
     "importBackup": "Importar copia de seguridad…",
     "backupFileName": "robotblocks-copia.zip",
+    "backupImported": "Copia de seguridad importada. Proyectos: {count}.",
     "downloadOldVersion": "Descargar versión anterior",
     "sameProject": "Este proyecto ya está en Mis proyectos:",
     "replace": "Reemplazarlo",
@@ -635,6 +651,8 @@
     "openChoice": {
       "title": "¿Reemplazar o combinar?",
       "words": "Reemplazar abre {title} en lugar de este proyecto. Combinar añade sus bloques a este proyecto; los ajustes de este proyecto se quedan.",
+      "copyKept": "Antes se guarda una copia de este proyecto.",
+      "copyInRecentlyDeleted": "Una copia de este proyecto espera después {days} días en Borrados hace poco.",
       "replace": "Reemplazar",
       "merge": "Combinar",
       "mergeStep": "Combinar un proyecto"
@@ -647,6 +665,8 @@
     "updateTitle": "Actualización lista",
     "updateReady": "Hay una versión nueva lista. ¿Recargar cuando termines?",
     "updateNeeded": "Falta un archivo que esta versión necesita. Recarga para tener la versión nueva.",
+    "missingPartsTitle": "Algunas partes no se cargaron",
+    "missingParts": "No se pudieron descargar algunos bloques y herramientas. Comprueba que tienes conexión y recarga.",
     "reload": "Recargar",
     "later": "Más tarde",
     "fileProblems": {
@@ -781,6 +801,7 @@
     "search": "Buscar un complemento",
     "noMatches": "Ningún complemento coincide con tu búsqueda.",
     "reset": "Volver al perfil",
+    "beyondPreset": "Complementos encendidos además del perfil: {count}",
     "turnAllOn": "Encender todos",
     "turnAllOff": "Apagar todos",
     "tagNeeds": "necesita {names}",

@@ -8,6 +8,7 @@ import {
   TRACKED,
   fakeServer,
   projectWithId,
+  putAllInView,
   showPlanet,
   storeMemory,
   travelPanel,
@@ -23,14 +24,7 @@ afterEach(() => {
 
 test('a moment with nothing drawn shows its first blocks and says how many it has', async () => {
   URL.createObjectURL = vi.fn(() => 'blob:blocks');
-  class SeenAtOnce {
-    constructor(private tell: (entries: { isIntersecting: boolean }[]) => void) {}
-    observe = () => {
-      this.tell([{ isIntersecting: true }]);
-    };
-    disconnect = () => undefined;
-  }
-  vi.stubGlobal('IntersectionObserver', SeenAtOnce);
+  putAllInView();
   storeMemory({ account: SIGNED_IN, mine: [TRACKED] });
   fakeServer({ '/commitHistory': [ONE], '/getProjectDataAtCommit': SAVE_BASE64 });
   const project = {

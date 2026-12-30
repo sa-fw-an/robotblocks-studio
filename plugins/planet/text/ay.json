@@ -116,7 +116,6 @@
     "waitingNote": "Akan waqaychat {count} mayachañ suyapxi. {room} juk'ampiw suyapxaspa.",
     "share": "Planetan apakipaña…",
     "hide": "Planetat apsuña…",
-    "branch": "Mä rama luraña…",
     "duplicate": "Pä kutiyaña",
     "offer": "Mayjt'awinakaj churaña…",
     "download": "Apaqaña",
@@ -219,14 +218,6 @@
     "confirm": "Yatiyaña",
     "cancel": "Jaytaña"
   },
-  "branchDialog": {
-    "title": "Mä rama luraña",
-    "body": "Mä ramax “{title}” ukan payïr pachanakan siq'ipawa, machaq pachapat qalltasa, mä amuy yant'añataki.",
-    "name": "Raman sutipa",
-    "hint": "jank'a-tarulanaka",
-    "confirm": "Rama luraña",
-    "cancel": "Jaytaña"
-  },
   "offerDialog": {
     "title": "Mayjt'awinakam churañati?",
     "body": "Jist'arat proyectox “{title}” ukaruw sari, kawkit jumankix machaqar luratäkäna uka proyectoru, luririx katuqaspa uka mayjt'awinakjama.",
@@ -271,7 +262,6 @@
     "wentBack": "Uka pacharuw kutt'awayta. Paskayax mayjt'awinakam kutt'ayaniwa.",
     "cleared": "Mayjt'awinakamax paskatawa. Paskayax kutt'ayaniwa.",
     "removed": "Apsutaxiwa.",
-    "branched": "Rama luratawa.",
     "offered": "Mayjt'awinakamax churatawa. Luririx katuqaspawa.",
     "offerClosed": "Uka mayjt'äwix janiw katuqatäkiti.",
     "signedIn": "Mantxtawa.",

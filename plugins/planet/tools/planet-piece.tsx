@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import type { PieceProps } from '@rbs/plugin-api';
+import { openProjectEntry } from '../planet-address';
 import { isPageShown } from '../shown-screens';
 import { FIRST_QUERY } from './explore';
 import { PlanetMenu } from './planet-menu';
@@ -34,6 +35,14 @@ function useOpenDialog(planet: Planet) {
     // link came to see that.
     if (isListOpen && !planet.memory.hasSeenTutorial) setDialog({ kind: 'tutorial' });
   }, [isListOpen]);
+  // Add to playlist opens over the project, and gives it back.
+  const isProjectOpen = dialog?.kind === 'viewer' || dialog?.kind === 'addToPlaylist';
+  useEffect(() => {
+    if (!isProjectOpen) return undefined;
+    return openProjectEntry(() => {
+      setDialog(null);
+    });
+  }, [isProjectOpen]);
   return [dialog, setDialog] as const;
 }
 

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { answerPicker, home, openApp, openAppAtPicker } from './app-page';
 import { notification } from './notification-page';
+import { openSettings } from './settings-page';
 import { workspace } from './workspace-page';
 
 function hash(page: Page): string {
@@ -22,6 +23,20 @@ test('Continue from Home opens the project at its own address, and Back returns 
   await page.goForward();
   await expect(home(page)).toHaveCount(0);
   await expect(workspace(page)).toBeVisible();
+});
+
+test('Back with Settings open goes to Home, and Settings is closed on the way back', async ({
+  page,
+}) => {
+  await openApp(page);
+  await openSettings(page);
+
+  await page.goBack();
+  await expect(home(page)).toBeVisible();
+  await page.goForward();
+
+  await expect(home(page)).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
 });
 
 test('on a first visit too, Back from the first project goes to Home', async ({ page }) => {

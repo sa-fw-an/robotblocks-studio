@@ -1,23 +1,19 @@
 import { ProjectFileError, readSaveFile } from '@rbs/program';
 import type { Kernel } from '@rbs/kernel';
 import type { OpenProblem, Program, ProjectFileProblem } from '@rbs/program';
-import type {
-  PlainObject,
-  Position,
-  Project,
-  ReadFileResult,
-  ReplaceKeeper,
-} from '@rbs/plugin-api';
+import type { Position, Project, ReadFileResult, ReplaceKeeper } from '@rbs/plugin-api';
 import type { ProjectSource } from '../project-source';
-import type { AppStorage } from '../storage';
+import type { AppStorage, SaveState } from '../storage';
 import { listBlobHashes } from './asset-blobs';
-import { isQuotaError, startAutosave } from './autosave';
+import { startAutosave } from './autosave';
 import { readExampleAssets } from './example-assets';
 import type { ReadAssetFile } from './example-assets';
 import { exportAll, importBackup } from './backup';
-import type { UnsavedProject } from './backup';
+import type { StoredFromBackup, UnsavedProject } from './backup';
 import { catchUp, catchUpOnReturn } from './catch-up';
 import type { Database } from './database';
+import { isQuotaError, unlessDiskFull } from './disk-full';
+import { makeLastMomentCopies } from './last-moment-copy';
 import { watchOtherTabs } from './other-tabs';
 import {
   LAST_PROJECT_KEY,
@@ -62,6 +58,7 @@ export type ProjectStorageParts = {
   channelName: string;
   appVersion: string;
   onOpenElsewhere: (projectId: string) => void;
+  onOpenOnlyHere: () => void;
   // A project deleted for good is told to plugins as `app.projectDeleted`.
   messages: Pick<Kernel['messages'], 'send'>;
   // The plugins' keepers, asked for each time, as plugins come and go: they run before Replace.
@@ -87,12 +84,16 @@ export type ProjectStorage = DeletedProjectActions & {
   /** Moves a project to the deleted ones, where it can be restored for 30 days. */
   deleteProject(id: string): Promise<void>;
   saveToFile(untitled: string): Promise<{ fileName: string; bytes: Uint8Array }>;
+  /** Whether the open project is stored now. */
+  readSaveState(): SaveState;
   /** The open project's save file, the same bytes Save writes, for `api.files.saveFile`. */
   saveFile(): Promise<Uint8Array>;
   /** Reads save file bytes without opening them, for `api.files.readFile`. */
   readFile(bytes: Uint8Array): Promise<ReadFileResult>;
   /** Opens project text as its own entry with a new id, for `api.files.openAsNew`. */
   openAsNew(projectText: string): Promise<void>;
+  /** Opens project text in place of the open project, as Replace does, for `api.files.replaceOpen`. */
+  replaceOpen(projectText: string): Promise<void>;
   /** Opens a save file in place of the open project, which keeps its card in My Projects. */
   openFromFile(bytes: Uint8Array): Promise<OpenProblem[]>;
   /** The device file a project was opened from or saved to, so Save can write back to it. */
@@ -104,6 +105,8 @@ export type ProjectStorage = DeletedProjectActions & {
   currentProject(): Project;
   /** True when the open project has nothing the user made in it yet: at most its first blocks. */
   isCurrentBlank(): boolean;
+  /** True when a plugin keeps a copy before Replace, like a save point. Without one, the old project goes to Recently deleted. */
+  hasReplaceKeeper(): boolean;
   /** These add another project's blocks and files to the open one at `at`, as one edit step. */
   mergeProject(id: string, at: Position): Promise<OpenProblem[]>;
   mergeFromFile(bytes: Uint8Array, at: Position): Promise<OpenProblem[]>;
@@ -113,8 +116,8 @@ export type ProjectStorage = DeletedProjectActions & {
     at: Position,
   ): Promise<OpenProblem[]>;
   exportAll(): Promise<Uint8Array>;
-  /** Adds a backup's projects and settings, and gives back the settings it stored, by name. */
-  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<PlainObject>;
+  /** Adds a backup's projects and settings, and gives back what it stored. */
+  importBackup(bytes: Uint8Array, choose: ChooseForSameProject): Promise<StoredFromBackup>;
   /** The ids of the projects that have a backup from before an upgrade. */
   listUpgradeBackups(): Promise<Set<string>>;
   /** A project's backup from before its upgrade, as a save file to download. */
@@ -172,6 +175,7 @@ async function openLastProject(
   running: Running,
   idInAddress?: string,
 ): Promise<ProjectFileProblem | undefined> {
+  await running.copies.store(running.database);
   const lastOpened = await running.database.read('appState', LAST_PROJECT_KEY);
   const projects = await store.listProjects(running.database);
   const named = projects.filter((project) => project.id === idInAddress);
@@ -179,20 +183,24 @@ async function openLastProject(
   return openFirstThatCan(running, [...named, ...last, ...projects]);
 }
 
+// A new name for the open project that can't be stored now shows as "Not saved", and is tried again.
 async function renameProject(running: Running, id: string, title: string): Promise<void> {
   if (running.program.read().id !== id) {
     await store.renameStoredProject(running.database, id, title);
     return;
   }
   running.program.setTitle(title);
-  await running.database.write(store.projectWrites(saveProjectText(running)));
+  await unlessDiskFull(running.autosave.saveAll());
 }
 
-// Another project opens first, so a waiting autosave can't bring the deleted one back.
+// Another project opens first, so a waiting autosave can't bring the deleted one back. Its newest change is saved if
+// there is room for it, but a full disk never stops deleting, as that is what makes room.
 async function deleteProject(running: Running, id: string): Promise<void> {
   const open = running.program.read();
   if (open.id === id) {
     const isBlank = isOpenProjectBlank(running.program);
+    await running.autosave.saveInBackground();
+    running.autosave.dropWaitingChange();
     const projects = await store.listProjects(running.database);
     await openFirstThatCan(
       running,
@@ -246,12 +254,12 @@ async function importBackupOver(
   running: Running,
   bytes: Uint8Array,
   choose: ChooseForSameProject,
-): Promise<PlainObject> {
+): Promise<StoredFromBackup> {
   await running.autosave.flush();
-  const { projectIds, settings } = await importBackup(running.database, bytes, choose);
+  const added = await importBackup(running.database, bytes, choose);
   const openId = running.program.read().id;
-  if (projectIds.includes(openId)) await openStored(running, openId);
-  return settings;
+  if (added.projectIds.includes(openId)) await openStored(running, openId);
+  return added;
 }
 
 async function cleanUp(running: Running): Promise<void> {
@@ -298,6 +306,9 @@ function makeFileActions(running: Running) {
       const text = store.withField(projectText, 'id', newProjectId());
       await openAsNewEntry(running, text, new Map());
     },
+    replaceOpen: async (projectText: string) => {
+      await replaceOpenProject(running, projectText, new Map());
+    },
     openFromFile: (bytes: Uint8Array) => openFromFile(running, bytes),
     fileHandleOf: (id: string) => fileHandleOf(running.database, id),
     keepFileHandle: (id: string, handle: FileSystemFileHandle) =>
@@ -307,15 +318,17 @@ function makeFileActions(running: Running) {
 
 // Starts autosave, and hears and tells other tabs what is saved.
 function startRunning(parts: ProjectStorageParts): Running {
-  const autosave = startAutosave(parts);
+  const copies = makeLastMomentCopies(parts.channelName);
+  const autosave = startAutosave({ ...parts, copies });
   const otherTabs = watchOtherTabs(parts.channelName, {
     onOpenElsewhere: parts.onOpenElsewhere,
+    onOpenOnlyHere: parts.onOpenOnlyHere,
     // A tab in the background may be playing, so it waits until the user comes back to it.
     onSavedElsewhere: () => {
       if (document.hasFocus()) void catchUp(running);
     },
   });
-  const running: Running = { ...parts, autosave, otherTabs };
+  const running: Running = { ...parts, autosave, otherTabs, copies };
   autosave.onSaveState((state) => {
     if (state === 'saved') otherTabs.tellSaved(parts.program.read().id);
   });
@@ -343,6 +356,8 @@ export function startProjectStorage(parts: ProjectStorageParts): ProjectStorage 
     openExample: (projectText, readAssetFile) => openExample(running, projectText, readAssetFile),
     currentProject: () => parts.program.read(),
     isCurrentBlank: () => isOpenProjectBlank(parts.program),
+    hasReplaceKeeper: () => parts.replaceKeepers().length > 0,
+    readSaveState: () => autosave.readSaveState(),
     mergeProject: (id, at) => mergeProject(parts, id, at),
     mergeFromFile: (bytes, at) => mergeFromFile(parts, bytes, at),
     mergeExample: (projectText, readAssetFile, at) =>

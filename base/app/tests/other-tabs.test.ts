@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { afterEach, expect, test, vi } from 'vitest';
 import { watchOtherTabs } from '../src/storage/other-tabs';
 import type { OtherTabs } from '../src/storage/other-tabs';
@@ -11,6 +12,7 @@ afterEach(() => {
 function openTab(warnings: string[]): OtherTabs {
   const tab = watchOtherTabs('robotblocks:/test/', {
     onOpenElsewhere: (projectId) => warnings.push(projectId),
+    onOpenOnlyHere: () => warnings.splice(0),
     onSavedElsewhere: () => undefined,
   });
   openTabs.push(tab);
@@ -45,6 +47,49 @@ test('two tabs with different projects open give no warning', async () => {
 
   openTab(warnings).announce('p2');
   await messagesArrive();
+
+  expect(warnings).toEqual([]);
+});
+
+test('the warning goes when the other tab leaves, and stays while a third tab has the project', async () => {
+  const warnings: string[] = [];
+  const [first, second] = [openTab([]), openTab([])];
+  first.announce('p1');
+  second.announce('p1');
+  openTab(warnings).announce('p1');
+  await messagesArrive();
+
+  first.announce('p2');
+  await messagesArrive();
+  expect(warnings).toContain('p1');
+
+  second.announce('p3');
+  await vi.waitFor(() => {
+    expect(warnings).toEqual([]);
+  });
+});
+
+test('a tab that is going away no longer answers that it has the project open', async () => {
+  const warnings: string[] = [];
+  openTab([]).announce('p1');
+  window.dispatchEvent(new Event('pagehide'));
+
+  openTab(warnings).announce('p1');
+  await messagesArrive();
+
+  expect(warnings).toEqual([]);
+});
+
+test('the warning goes when another project opens here', async () => {
+  const warnings: string[] = [];
+  openTab([]).announce('p1');
+  const here = openTab(warnings);
+  here.announce('p1');
+  await vi.waitFor(() => {
+    expect(warnings).toEqual(['p1']);
+  });
+
+  here.announce('p2');
 
   expect(warnings).toEqual([]);
 });

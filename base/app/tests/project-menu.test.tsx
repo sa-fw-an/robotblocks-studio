@@ -149,3 +149,14 @@ test('Export… opens the file types under it; picking one makes the file', asyn
   });
   expect(screen.queryByRole('dialog', { name: 'Project' })).toBeNull();
 });
+
+test('New says so when the browser is out of space, and the open project stays', async () => {
+  const shown = await openMenu();
+  const full = new DOMException('The disk is full', 'QuotaExceededError');
+  vi.spyOn(shown.projectStorage, 'newProject').mockRejectedValue(full);
+
+  fireEvent.click(within(shown.menu).getByRole('button', { name: /^New/ }));
+
+  expect(await screen.findByText(/Your browser is out of space/)).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Download' })).toBeTruthy();
+});

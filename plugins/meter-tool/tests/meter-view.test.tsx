@@ -99,11 +99,17 @@ test('Play follows the project tempo: at 180 a quarter-note beat lasts a third o
   expect(record.played.map((note) => note.hz)).toEqual([880, 440, 440]);
 });
 
+// Types the text a key at a time, then leaves the box.
+function typeInto(box: HTMLElement, text: string): void {
+  for (let length = 1; length <= text.length; length++) {
+    fireEvent.change(box, { target: { value: text.slice(0, length) } });
+  }
+  fireEvent.blur(box);
+}
+
 test('Make blocks writes only the meter when there is no action for its strong beats, and shows it', async () => {
   const record = await showMeter(THREE_FOUR);
-  fireEvent.change(screen.getByRole('spinbutton', { name: 'Beats in a bar' }), {
-    target: { value: '4' },
-  });
+  typeInto(screen.getByRole('spinbutton', { name: 'Beats in a bar' }), '4');
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
@@ -129,8 +135,8 @@ test('a set-meter of 2 beats of 3/8 shows 3 over 8, and Make blocks writes it ba
 
 test('typing 3 over 8 as the beat value writes a 3/8 beat', async () => {
   const record = await showMeter(THREE_FOUR);
-  fireEvent.change(beatValueBox('top'), { target: { value: '3' } });
-  fireEvent.change(beatValueBox('bottom'), { target: { value: '8' } });
+  typeInto(beatValueBox('top'), '3');
+  typeInto(beatValueBox('bottom'), '8');
 
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
@@ -306,4 +312,17 @@ test('the beats box can be emptied to type a new number, and left empty shows th
   fireEvent.blur(box);
 
   expect(box.value).toBe('3');
+});
+
+test('typing 12 beats is kept once, and 3.5 beats keeps the old number', async () => {
+  const record = await showMeter(THREE_FOUR);
+  const box = screen.getByRole<HTMLInputElement>('spinbutton', { name: 'Beats in a bar' });
+  const keptBefore = record.kept.length;
+
+  typeInto(box, '12');
+  expect(record.kept).toHaveLength(keptBefore + 1);
+  typeInto(box, '3.5');
+
+  expect(record.kept).toHaveLength(keptBefore + 1);
+  expect(box.value).toBe('12');
 });

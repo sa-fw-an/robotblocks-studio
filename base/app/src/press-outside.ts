@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 
-/** Closes a menu or panel when a press lands outside it, and outside the button that opened it, if given. */
+/** Closes a menu or panel when a press lands outside it, or the keyboard focus moves out of it. The button that
+ * opened it, if given, counts as inside. */
 export function useCloseOnPressOutside(
   inside: RefObject<HTMLElement | null>,
   close: () => void,
@@ -13,7 +14,7 @@ export function useCloseOnPressOutside(
     latestClose.current = close;
   });
   useEffect(() => {
-    function closeIfOutside(event: PointerEvent): void {
+    function closeIfOutside(event: PointerEvent | FocusEvent): void {
       if (!(event.target instanceof Node)) return;
       if (inside.current?.contains(event.target) === true) return;
       // While a dialog box asks something, the panel it came from waits with everything else.
@@ -25,10 +26,19 @@ export function useCloseOnPressOutside(
       if (opener?.contains(event.target) === true) return;
       latestClose.current();
     }
+    // Only a focus that was inside can leave, so a panel stays while the focus is still on its way in.
+    function closeIfFocusLeft(event: FocusEvent): void {
+      const cameFrom = event.relatedTarget;
+      if (!(cameFrom instanceof Node)) return;
+      if (inside.current?.contains(cameFrom) === true || opener?.contains(cameFrom) === true)
+        closeIfOutside(event);
+    }
     // Capture, so a press that a block or the workspace stops on its way still closes the panel.
     document.addEventListener('pointerdown', closeIfOutside, true);
+    document.addEventListener('focusin', closeIfFocusLeft);
     return () => {
       document.removeEventListener('pointerdown', closeIfOutside, true);
+      document.removeEventListener('focusin', closeIfFocusLeft);
     };
   }, [inside, opener]);
 }

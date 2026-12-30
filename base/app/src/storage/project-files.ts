@@ -2,10 +2,10 @@ import type { ProjectAsset } from '@rbs/plugin-api';
 import { writeSaveFile } from '@rbs/program';
 import { readAssetFiles } from './asset-blobs';
 import type { Database } from './database';
-import { readProjectText, summaryOf, withField } from './project-store';
+import { summaryOf, withField } from './project-store';
 
-/** What to do when a project with the same id is already stored. */
-export type SameProjectChoice = 'replace' | 'keepBoth';
+/** What to do when a project with the same id is already stored: replace it, or keep both, the new one as a copy with this title. */
+export type SameProjectChoice = 'replace' | { copyTitle: string };
 
 /** Asks the user what to do about a stored project with this title. */
 export type ChooseForSameProject = (title: string) => Promise<SameProjectChoice>;
@@ -46,9 +46,11 @@ export async function settleSameProject(
 ): Promise<string> {
   const summary = summaryOf(projectText);
   if (summary === undefined) return projectText;
-  if ((await readProjectText(database, summary.id)) === undefined) return projectText;
+  // Only a project listed in My Projects is in the way. A deleted one is stored too.
+  if ((await database.read('projectList', summary.id)) === undefined) return projectText;
   const choice = await choose(summary.title);
-  return choice === 'replace' ? projectText : withField(projectText, 'id', newProjectId());
+  if (choice === 'replace') return projectText;
+  return withField(withField(projectText, 'id', newProjectId()), 'title', choice.copyTitle);
 }
 
 const PROJECT_ID_BYTES = 16;

@@ -47,3 +47,17 @@ test('a search that matches nothing says No projects match', async () => {
 
   expect(screen.getByText('No projects match')).toBeTruthy();
 });
+
+test('My Projects has the same search, once there are more than six projects', async () => {
+  await showHomeWithProjects(SEVEN_SONGS);
+  fireEvent.click(screen.getByRole('button', { name: 'Close Home' }));
+  fireEvent.click(screen.getByRole('button', { name: /, project menu$/ }));
+  fireEvent.click(screen.getByRole('button', { name: /^Open…/ }));
+
+  fireEvent.change(await screen.findByRole('searchbox', { name: 'Find a project' }), {
+    target: { value: 'sn' },
+  });
+
+  expect(screen.getByRole('button', { name: 'Open Snow' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Open Rain' })).toBeNull();
+});

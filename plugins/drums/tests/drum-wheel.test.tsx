@@ -47,6 +47,7 @@ async function showDrumWheel(pickerOptions: PlainObject, value = 'kick') {
         previews.push(picked);
       }}
       commit={() => undefined}
+      clearPreview={() => undefined}
       cancel={() => undefined}
     />,
   );

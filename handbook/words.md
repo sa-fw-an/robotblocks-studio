@@ -95,7 +95,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **first blocks** | The small stack a new project starts with, so Play does something at once. | starter, template |
 | **untouched project** | A new project nobody has changed yet: its last-changed time is still the time it was made. | clean project |
 | **blank project** | A project with nothing the user made in it: no title, no files, and no stacks but an untouched project's first blocks. The app doesn't keep it. | empty project |
-| **Recently deleted** | The list in My Projects and on Home where a deleted project waits 30 days before it is gone for good. | trash, bin |
+| **Recently deleted** | The list in My Projects and on Home where a deleted project waits 30 days before it is gone for good. A project that Replace took the place of waits there too when no plugin kept a copy. | trash, bin |
 | **Replace** | Opening an example, a file or a Planet project in place of the open one, which keeps its id and its card in My Projects. | overwrite |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |
@@ -146,7 +146,6 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **share** | Show a tracked project to everyone on Planet. **Remove from Planet** ends that; **Delete for good** takes it off Planet with every version. | publish (the server's word) |
 | **Time travel** | Planet's list of a project's versions, newest first, to go back to one, open it, or undo your changes since. | history panel |
 | **draft** | A new project or version saved while offline. It waits in this browser and goes to Planet when the browser is back online. | queue item |
-| **branch** | A second line of versions in a project, started from its newest one. | |
 | **offer** | Changes from a remix sent back to the project it came from, for its maker to take or turn down: a pull request. | |
 | **remix** | A copy of someone's project on Planet that is yours: a fork that says where it came from. | |
 | **Ask** | The AI chat docked beside the blocks. It has four modes: the **Helper** (hints, and making or changing a project), the **Builder** (does what you say in the project and the app), the **Tune maker** and **Reflection** (a talk about what you made). It needs the server's `ai` feature. | assistant, chatbot |
@@ -175,4 +174,3 @@ Planet's server keeps git's words. The window uses these instead:
 | fork | Remix |
 | fork with history | Remix with its history, Duplicate |
 | pull request | Offer my changes, changes offered to you |
-| branch | branch |

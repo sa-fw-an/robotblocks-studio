@@ -116,7 +116,6 @@
     "waitingNote": "{count} oñeñongatúva ko’ápe oha’arõ oñembojoja hag̃ua. Ikatu oha’arõ {room} hetave.",
     "share": "Emoherakuã Planeta-pe…",
     "hide": "Eipe'a Planeta-gui…",
-    "branch": "Ejapo peteĩ rakã…",
     "duplicate": "Embokõi",
     "offer": "Eikuave’ẽ che moambue…",
     "download": "Emboguejy",
@@ -219,14 +218,6 @@
     "confirm": "Emombe’u",
     "cancel": "Heja"
   },
-  "branchDialog": {
-    "title": "Ejapo peteĩ rakã",
-    "body": "Peteĩ rakã ha’e momento rysýi mokõiha “{title}” rehegua, oñepyrũva ipyahuvévagui, reñeha’ã hag̃ua peteĩ temiandu.",
-    "name": "Rakã réra",
-    "hint": "angu’atarara-pya’eve",
-    "confirm": "Ejapo rakã",
-    "cancel": "Heja"
-  },
   "offerDialog": {
     "title": "Eikuave’ẽ piko ne moambue?",
     "body": "Proyecto ijurujáva oho “{title}”-pe, proyecto ne mba’e ojejapo jey haguégui, moambue ijapoha ikatúva ojagarra-icha.",
@@ -271,7 +262,6 @@
     "wentBack": "Rejevýma upe momento-pe. Embojevy ogueru jey ne moambue.",
     "cleared": "Ne moambue oñemboguéma. Embojevy ogueru jey chupekuéra.",
     "removed": "Ojepeʼáma.",
-    "branched": "Rakã ojejapóma.",
     "offered": "Ne moambue ojeikuave’ẽma. Ijapoha ikatu ojagarra chupekuéra.",
     "offerClosed": "Oñemboyke pe moambue.",
     "signedIn": "Reikéma.",

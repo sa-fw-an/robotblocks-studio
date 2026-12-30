@@ -46,7 +46,12 @@ function CodeButtons({ api, made }: Pick<CodeProps, 'api' | 'made'>): ReactNode 
 export function RecoveryCodeDialog({ api, made, close }: CodeProps): ReactNode {
   const find = (key: string) => api.text.find(`recoveryCode.${key}`);
   return (
-    <DialogBox role="dialog" title={find('title')} confirm={{ words: find('done'), press: close }}>
+    <DialogBox
+      role="dialog"
+      title={find('title')}
+      confirm={{ words: find('done'), press: close }}
+      ignoresEscape
+    >
       <div className="planet-form">
         <p>{find('body').replace('{username}', made.username)}</p>
         <input
@@ -57,6 +62,10 @@ export function RecoveryCodeDialog({ api, made, close }: CodeProps): ReactNode {
           value={made.recoveryCode}
           onFocus={(event) => {
             event.target.select();
+          }}
+          onKeyDown={(event) => {
+            // The Enter that sent the form before must not also press I saved it.
+            if (event.key === 'Enter') event.preventDefault();
           }}
         />
         <CodeButtons api={api} made={made} />

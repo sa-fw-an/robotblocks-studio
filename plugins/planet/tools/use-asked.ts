@@ -17,7 +17,7 @@ function newer<Value>(now: Answer<Value> | null, next: Answer<Value>): Answer<Va
   return next;
 }
 
-/** Asks the server for something about playlists as this shows, and again when a playlist changed here, `name` is
+/** Asks the server for the playlists or the projects of a list as it shows, and again when a playlist changed here, `name` is
  * another, or the server comes back after a failed ask. */
 export function useAsked<Value>(
   planet: Planet,

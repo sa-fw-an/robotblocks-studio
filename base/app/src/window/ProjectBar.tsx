@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { FindText } from '../find-text';
 import type { ProjectSource } from '../project-source';
@@ -10,6 +10,7 @@ import { actionsFromWindow } from './project-actions';
 import { ProjectDialog } from './ProjectDialogs';
 import type { OpenDialog } from './ProjectDialogs';
 import { ProjectMenu } from './ProjectMenu';
+import { useCloseOnBack } from './use-close-on-back';
 import { useProject } from './use-project';
 
 type ProjectBarProps = { project: ProjectSource; findText: FindText };
@@ -23,7 +24,11 @@ function useMenuState() {
     setIsOpen(false);
     if (isByKey) button.current?.focus();
   }
-  return { isOpen, setIsOpen, dialog, setDialog, button, close };
+  const closeDialog = useCallback(() => {
+    setDialog(undefined);
+  }, []);
+  useCloseOnBack(closeDialog);
+  return { isOpen, setIsOpen, dialog, setDialog, closeDialog, button, close };
 }
 
 type TitleButtonProps = {
@@ -74,13 +79,7 @@ export function ProjectTitle(props: AppWindowProps): ReactNode {
           close={menu.close}
         />
       )}
-      <ProjectDialog
-        {...parts}
-        dialog={menu.dialog}
-        close={() => {
-          menu.setDialog(undefined);
-        }}
-      />
+      <ProjectDialog {...parts} dialog={menu.dialog} close={menu.closeDialog} />
       {files.dialogs}
     </div>
   );

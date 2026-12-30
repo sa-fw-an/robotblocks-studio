@@ -346,6 +346,21 @@ test('with unsaved work, saying yes to the question opens the tool fresh for the
   expect(shown.toolStore.read()[0]?.hasUnsavedWork).toBe(false);
 });
 
+test('leaving the page asks first only while a tool window holds unsaved work', async () => {
+  const shown = await showWithTools();
+  shown.open('sea.keeper', 'b1');
+  const isAsking = () => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }));
+  expect(isAsking()).toBe(false);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Start a grid' }));
+  expect(isAsking()).toBe(true);
+
+  act(() => {
+    shown.toolStore.setUnsavedWork('sea.keeper', false);
+  });
+  expect(isAsking()).toBe(false);
+});
+
 test('opening an open tool from the Tools list keeps its view and work', async () => {
   const shown = await showWithTools();
   shown.open('sea.keeper', 'b1');

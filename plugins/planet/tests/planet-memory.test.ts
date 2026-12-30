@@ -11,7 +11,6 @@ import {
   readMemory,
 } from '../planet-memory';
 import { repoNameFor } from '../tools/project-tasks';
-import { branchNameFor } from '../tools/offer-tasks';
 import { ADDRESS, SIGNED_IN, storedMemory, TRACKED } from './show-planet';
 import { findPlanet } from '../planet-state';
 import { startPlanet } from './start-planet';
@@ -96,8 +95,4 @@ test('this browser gets one anonymous id for likes, kept for next time', async (
 test("a repo's name is made from the title with only the letters GitHub takes", () => {
   expect(repoNameFor('  My  drum song! ')).toBe('My-drum-song');
   expect(repoNameFor('¡¡')).toBe('project');
-});
-
-test("a branch's name is made from what was typed", () => {
-  expect(branchNameFor(' Faster Drums ')).toBe('faster-drums');
 });

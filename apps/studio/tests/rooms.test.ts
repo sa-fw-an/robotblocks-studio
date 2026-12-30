@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import type { EditStep } from '@rbs/plugin-api';
 import { joinRoom, leaveRoom, makeRoom } from '../../../plugins/rooms/room-actions';
 import { findRoomState } from '../../../plugins/rooms/room-state';
 import type { FakeRooms } from './fake-rooms';
 import {
+  RETRY_MS,
   ROOM,
+  addPrint,
+  blocksOf,
   endFakeRooms,
   keepSessionStorage,
   settle,
@@ -14,11 +16,7 @@ import {
   startPerson,
   startTwo,
 } from './rooms-base';
-import type { RoomPerson } from './rooms-base';
 import { openProject, readTestFile } from './test-base';
-
-// Longer than the first try to connect again.
-const RETRY_MS = 600;
 
 let rooms: FakeRooms;
 
@@ -27,24 +25,6 @@ beforeEach(() => {
 });
 
 afterEach(endFakeRooms);
-
-function blocksOf({ base }: RoomPerson) {
-  const { blocks, stacks } = base.program.read();
-  return { blocks, stacks };
-}
-
-function addPrint(person: RoomPerson, id: string): void {
-  const step: EditStep = {
-    label: 'Edit',
-    source: 'user',
-    changes: [
-      { kind: 'addBlock', id, block: { name: 'logic.print', slots: { value: id } } },
-      { kind: 'addStack', index: 0, stack: { top: id, x: 0, y: 0 } },
-    ],
-    focus: [id],
-  };
-  person.api.program.apply(step);
-}
 
 test('a person who joins gets the project as a new one of their own', async () => {
   const [ana, ben] = await startTwo(rooms);
@@ -239,6 +219,7 @@ test('opening another project leaves the room and changes nothing in it', async 
 
   expect(shownTo(ben)).toEqual({ kind: 'out' });
   expect(blocksOf(ana)).toEqual(before);
+  expect(ben.base.notified).toContain('rooms.leftForOther');
 });
 
 test('a project opened in the same place as the old one leaves the room too', async () => {

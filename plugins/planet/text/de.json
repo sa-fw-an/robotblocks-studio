@@ -124,7 +124,6 @@
     "waitingNote": "{count} hier gespeichert warten aufs Abgleichen. {room} weitere können noch warten.",
     "share": "Auf Planet teilen…",
     "hide": "Von Planet entfernen…",
-    "branch": "Einen Zweig machen…",
     "duplicate": "Verdoppeln",
     "offer": "Meine Änderungen anbieten…",
     "download": "Herunterladen",
@@ -290,14 +289,6 @@
     "confirm": "Melden",
     "cancel": "Abbrechen"
   },
-  "branchDialog": {
-    "title": "Einen Zweig machen",
-    "body": "Ein Zweig ist eine zweite Reihe von Momenten für „{title}“, die bei seinem neuesten beginnt, um eine Idee auszuprobieren.",
-    "name": "Name des Zweigs",
-    "hint": "schnellere-trommeln",
-    "confirm": "Zweig machen",
-    "cancel": "Abbrechen"
-  },
   "offerDialog": {
     "title": "Deine Änderungen anbieten?",
     "body": "Das offene Projekt geht an „{title}“, das Projekt, von dem deins ein Remix ist, als Änderungen, die sein Macher übernehmen kann.",
@@ -342,7 +333,6 @@
     "wentBack": "Zu diesem Moment zurückgegangen. Rückgängig holt deine Änderungen zurück.",
     "cleared": "Deine Änderungen sind rückgängig gemacht. Rückgängig holt sie zurück.",
     "removed": "Entfernt.",
-    "branched": "Zweig gemacht.",
     "offered": "Deine Änderungen sind angeboten. Der Macher kann sie übernehmen.",
     "offerClosed": "Angebot abgelehnt.",
     "signedIn": "Du bist angemeldet.",
@@ -373,6 +363,7 @@
     "stillWaiting": "Dieses Projekt wartet darauf, zuerst online zu gehen.",
     "other": "Auf dem Server ist etwas schiefgegangen. Versuch es noch einmal.",
     "notConnected": "Planet braucht einen Server.",
+    "emptyBox": "Fülle zuerst alle Felder aus.",
     "signIn": "Melde dich dafür an.",
     "usernameTaken": "Dieser Benutzername ist vergeben. Probiere einen anderen.",
     "easyPassword": "Dieses Passwort ist zu leicht zu erraten. Probiere ein paar Wörter hintereinander.",

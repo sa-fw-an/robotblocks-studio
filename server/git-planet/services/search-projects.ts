@@ -30,7 +30,7 @@ function isSearchSyntaxError(error: unknown): boolean {
   );
 }
 
-/** One page of the published projects whose name, description or maker has every word of `queryText`, best match first. */
+/** One page of the published projects whose name, description, maker and tags have every word of `queryText`, best match first. */
 export function searchProjects(queryText: string, pagination: Pagination) {
   const safeQuery = buildFtsQuery(queryText);
   if (safeQuery === '') return pageOf([], pagination, 0);

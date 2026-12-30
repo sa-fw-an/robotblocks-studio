@@ -322,7 +322,6 @@
     "examples": {
       "title": "Examples",
       "close": "Close Examples",
-      "intro": "Pick an example to open a copy of it as a new project.",
       "missingBlocks": "Some of its blocks aren't in the app yet",
       "openFailed": "This example couldn't be opened. Check you're online, then try again.",
       "search": "Find an example",

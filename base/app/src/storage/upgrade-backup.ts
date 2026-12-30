@@ -31,8 +31,7 @@ export async function keepUpgradeBackup(
 
 /** The ids of the projects that have a backup from before an upgrade. */
 export async function listUpgradeBackups(database: Database): Promise<Set<string>> {
-  const rows = await database.readAll('backups');
-  return new Set(rows.map(([id]) => id));
+  return new Set(await database.readKeys('backups'));
 }
 
 /** A project's backup from before its upgrade, as a save file named after its title. */

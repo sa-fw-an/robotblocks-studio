@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useSeen } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { MyProject } from '../planet-memory';
 import type { MomentLook } from '../planet-state';
@@ -12,7 +13,6 @@ import { BlocksImage, NoBlocks } from './project-blocks';
 import { ProjectPicture } from './project-picture';
 import { sayWhen } from './relative-time';
 import { useMomentLook } from './use-picture';
-import { useSeen } from './use-seen';
 import type { Planet } from './use-planet';
 
 /** Where one row sits on the path, and what it may do. */

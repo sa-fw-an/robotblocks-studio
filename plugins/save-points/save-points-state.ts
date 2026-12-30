@@ -85,6 +85,18 @@ export async function deleteSavePoint(state: SavePointsState, id: string): Promi
   showChanged(state, projectId, savePoints);
 }
 
+/** Puts a save file in place of the open project, keeping the project now as a save point first, so its work stays
+    after a reload too, when Undo is gone. Gives back the problem when it can't be read. */
+export function restoreKeeping(
+  state: SavePointsState,
+  saveFile: Uint8Array,
+  keepName: string,
+): Promise<string | undefined> {
+  return restoreSavePoint(state.api, saveFile, async () => {
+    if (state.api.program.read().stacks.length > 0) await addSavePoint(state, keepName);
+  });
+}
+
 /** Reads the save point's save file, which the list leaves out, and restores it. Gives back the problem when it can't be restored. */
 export async function restoreFrom(
   state: SavePointsState,
@@ -92,7 +104,8 @@ export async function restoreFrom(
 ): Promise<string | undefined> {
   const saveFile = await (await openStorage(state)).readSaveFile(savePoint.id);
   if (saveFile === undefined) return 'missing';
-  const problem = await restoreSavePoint(state.api, saveFile);
+  const keepName = nameWithWord(state.api, 'beforeRestoring', '{name}', savePoint.name);
+  const problem = await restoreKeeping(state, saveFile, keepName);
   if (problem === undefined) {
     const { projectId, made } = savePoint;
     state.api.messages.send('save-points.restored', { projectId, made });
@@ -109,20 +122,14 @@ async function forgetProject(state: SavePointsState, projectId: string): Promise
   }
 }
 
+function nameWithWord(api: PluginApi, key: string, place: string, word: string): string {
+  return api.text.find(key).replace(place, () => word);
+}
+
 // Named after what comes in, so the list says what this save point was kept before.
 function nameBeforeOpening(api: PluginApi, title: string): string {
   if (title === '') return api.text.find('beforeOpeningUntitled');
-  return api.text.find('beforeOpening').replace('{title}', () => title);
-}
-
-/** Keeps the open project as a save point just before Replace puts another project in its place. A save point that
-    can't be written says so, and the project is replaced anyway, as the user asked. */
-async function keepBeforeReplace(state: SavePointsState, title: string): Promise<void> {
-  try {
-    await addSavePoint(state, nameBeforeOpening(state.api, title));
-  } catch {
-    state.api.notify('storageFailed', { kind: 'error' });
-  }
+  return nameWithWord(api, 'beforeOpening', '{title}', title);
 }
 
 /** Calls `listener` whenever the shown save points change. Gives back a function that stops it. */
@@ -142,7 +149,8 @@ export function startSavePointsState(api: PluginApi): void {
   api.messages.on('program.opened', () => {
     if (state.listeners.size > 0) void loadSavePoints(state);
   });
-  api.files.beforeReplace(({ title }) => keepBeforeReplace(state, title));
+  // One that can't be written rejects, and the app keeps the old project in Recently deleted instead.
+  api.files.beforeReplace(({ title }) => addSavePoint(state, nameBeforeOpening(api, title)));
   api.messages.on('app.projectDeleted', ({ data }) => {
     const projectId = isPlainObject(data) ? data.id : undefined;
     if (typeof projectId === 'string') void forgetProject(state, projectId);
