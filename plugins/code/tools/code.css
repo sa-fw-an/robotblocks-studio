@@ -124,6 +124,7 @@ textarea.code-lines {
 
 .code-line-numbers {
   display: grid;
+  grid-auto-rows: max-content;
   align-content: start;
   overflow: hidden;
   padding: var(--rbs-gap) 0.5rem;
