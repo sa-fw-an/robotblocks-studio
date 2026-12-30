@@ -40,7 +40,11 @@
 .rbs-tool-names {
   flex: 1;
   min-width: 0;
-  padding-block: 0.375rem;
+  /* Two lines of the title: a long title takes both, and the line under it is left out. */
+  max-height: 2lh;
+  margin-block: 0.375rem;
+  overflow: hidden;
+  font-size: var(--rbs-text-md);
 }
 
 .rbs-tool-window[data-mode='floating']:not([data-maximized]) .rbs-tool-header {
@@ -50,10 +54,9 @@
 .rbs-tool-title {
   margin: 0;
   overflow: hidden;
-  font-size: var(--rbs-text-md);
+  font-size: inherit;
   font-weight: var(--rbs-weight-strong);
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 /* The tool's one line under its title, quieter, cut short when the window is narrow. */
