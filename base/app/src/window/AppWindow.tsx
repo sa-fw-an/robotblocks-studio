@@ -179,6 +179,11 @@ function drawToolbar(
             settings.choosePhoneView('blocks');
           }}
           appVersion={props.appVersion}
+          privacy={{
+            ...props.kernel,
+            hiddenPlugins: props.hiddenPlugins,
+            catalog: props.pluginSwitches.list.map(({ info }) => info),
+          }}
           registry={props.kernel.registry}
         />
       }

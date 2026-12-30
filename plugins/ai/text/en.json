@@ -1,6 +1,7 @@
 {
   "title": "Ask",
   "description": "Ask an AI about your project: a hint when your program goes wrong, a tune made from a few words, or a talk about what you made. Needs the shared server with its AI part set up.",
+  "privacy": "When you send a message, your words and the chat before them go to the server. The Helper, the Builder and Reflection send this project's blocks and title too. Sounds and pictures are not sent, only their names.\nThe server passes them on to the AI companies its owner chose, or to an AI on the owner's own computers. If one is busy, another may be asked. What they keep is up to their own rules.\nThe server keeps nothing of the chat, and this browser forgets it when you close Ask. Only the summary of a Reflection stays, in your project.",
   "tools": {
     "ask": "Ask",
     "askButton": "Ask AI",

@@ -16,6 +16,7 @@ const VIEW_ORDER = 10;
 const HOME_ORDER = 600;
 
 export default definePlugin({
+  privacy: 'planet.privacy',
   colors,
   tools: [
     {

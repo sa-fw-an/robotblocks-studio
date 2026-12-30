@@ -43,6 +43,8 @@ export type Registry = {
   projectMenuItems: Map<string, ProjectMenuItemDefinition>;
   // In load order, then in the order each plugin lists them.
   helpPages: Map<string, HelpPageDefinition>;
+  // The text key of what each plugin does with people's data, by plugin name, in load order.
+  privacy: Map<string, string>;
   blockMenuItems: Map<string, BlockMenuItemDefinition>;
   // In load order, so the plugin loaded first keeps a key two plugins give.
   shortcuts: Map<string, ShortcutDefinition>;
@@ -68,6 +70,7 @@ export function makeEmptyRegistry(): Registry {
     settings: new Map(),
     projectMenuItems: new Map(),
     helpPages: new Map(),
+    privacy: new Map(),
     blockMenuItems: new Map(),
     shortcuts: new Map(),
     fileOpeners: new Map(),
@@ -144,6 +147,7 @@ export function register(registry: Registry, plugin: string, contents: PluginCon
   addByFullName(registry.settings, plugin, contents.settings);
   addByFullName(registry.projectMenuItems, plugin, contents.projectMenuItems);
   addByFullName(registry.helpPages, plugin, contents.helpPages);
+  if (contents.privacy !== undefined) registry.privacy.set(plugin, contents.privacy);
   addByFullName(registry.blockMenuItems, plugin, contents.blockMenuItems);
   addByFullName(registry.shortcuts, plugin, contents.shortcuts);
   // Made empty now, so the plugins' openers and keepers stay in load order whenever they are added.

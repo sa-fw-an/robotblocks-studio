@@ -2,6 +2,7 @@
   "title": "Planeta",
   "menuItem": "Planeta…",
   "description": "Comparte proyectos en línea, guarda momentos a los que volver, y busca, abre y remezcla lo que comparten otros.",
+  "privacy": "Planeta guarda tu nombre de usuario, y tu contraseña solo como un hash: una forma revuelta que no se puede deshacer. No pide correo ni nombre real.\nGuarda cada proyecto que sigues, con su imagen y cada momento que guardas. Hasta que compartes un proyecto, solo tú puedes abrirlo. Quien lleva el servidor puede ver todo lo que hay en él.\nSi este servidor guarda sus proyectos en GitHub, cualquiera puede encontrarlos allí, compartidos o no.\nTodos pueden ver y copiar lo que compartes, con tu nombre de usuario. También pueden ver tus listas. Los cambios que ofreces llegan a quien hizo ese proyecto.\nUn me gusta se guarda con un número al azar de este navegador, no con tu nombre. Una denuncia se guarda con tu motivo, sin decir quién la envió.\nTu sesión sigue abierta en un navegador hasta 30 días después de la última vez que lo usaste.\nAl eliminar tu cuenta se borran tus proyectos con todos sus momentos, y tus listas. Se quedan las copias que hicieron otros, los cambios que ofreciste y las denuncias. También pueden quedar copias de seguridad, hasta que otras más nuevas las reemplacen.",
   "toolLine": "Comparte proyectos y busca lo que comparten otros",
   "home": {
     "title": "Planeta"

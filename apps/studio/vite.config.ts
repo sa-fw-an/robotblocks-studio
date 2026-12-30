@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import lightTheme from '../../base/app/src/themes/light.json' with { type: 'json' };
 import { BUILD_FILE_PATTERNS, MEDIA_FILE } from './checks/build-files.ts';
 import { entryWithoutPlugins } from './checks/entry-without-plugins.ts';
+import { linkPreview } from './checks/link-preview.ts';
 import { shipPlayerPage } from './checks/one-file-page.ts';
 import { appPagePolicy } from './checks/page-security.ts';
 
@@ -63,6 +64,8 @@ const offline = VitePWA({
   injectRegister: false,
   injectManifest: {
     globPatterns: BUILD_FILE_PATTERNS,
+    // Only other sites load it, for a shared link.
+    globIgnores: ['link-preview.png'],
     // Workbox leaves files over 2 MB out of the list; one sound may be up to 20 MB.
     maximumFileSizeToCacheInBytes: MAX_LISTED_FILE_BYTES,
   },
@@ -92,6 +95,7 @@ export default defineConfig(({ mode }) => ({
     offline,
     entryWithoutPlugins(),
     shipPlayerPage(),
+    linkPreview(loadEnv(mode, import.meta.dirname).VITE_RBS_SITE),
     // The page's policy lets the app call the server address the app is built with.
     appPagePolicy(loadEnv(mode, import.meta.dirname).VITE_RBS_SERVER),
   ],

@@ -60,6 +60,7 @@ function start(api: PluginApi): void {
 }
 
 export default definePlugin({
+  privacy: 'rooms.privacyPage',
   tools: [
     {
       name: 'room',
