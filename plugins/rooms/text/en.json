@@ -35,6 +35,7 @@
   },
   "password": "Password",
   "newPassword": "New password, 6 characters or more",
+  "stillOpen": "Anyone with the link can still join until you set a password.",
   "setPassword": "Set password",
   "passwordSet": "The password is set.",
   "passwordHint": "Tell your friends the password yourself. It is not in the link.",

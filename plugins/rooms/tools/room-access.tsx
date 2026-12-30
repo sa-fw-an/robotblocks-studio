@@ -56,6 +56,7 @@ export function RoomAccess({ state, access, isHost }: RoomAccessProps): ReactNod
           if (chosen !== 'password' && chosen !== access) void changeAccess(state, chosen);
         }}
       />
+      {isTyping && access === 'open' && <p>{api.text.find('stillOpen')}</p>}
       {isTyping && (
         <NewPassword
           state={state}

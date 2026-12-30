@@ -35,6 +35,7 @@
   },
   "password": "Contraseña",
   "newPassword": "Contraseña nueva, de 6 caracteres o más",
+  "stillOpen": "Cualquiera con el enlace puede entrar todavía, hasta que pongas una contraseña.",
   "setPassword": "Poner contraseña",
   "passwordSet": "La contraseña está puesta.",
   "passwordHint": "Diles tú la contraseña a tus amigos. No está en el enlace.",
