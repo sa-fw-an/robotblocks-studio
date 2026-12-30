@@ -117,6 +117,15 @@ test('the picture is as big as its stacks plus a margin, even where a stack sits
   expect(picture).toMatch(/^<svg [^>]*viewBox="-16 -56 /);
 });
 
+test('the picture has no empty space when every stack is far from the corner', async () => {
+  const [stack] = await layoutsOf();
+  if (stack === undefined) throw new Error('No stack was laid out');
+
+  const picture = drawBlocksPicture([{ ...stack, x: 3000, y: 2500 }], findColor);
+
+  expect(picture).toContain(`viewBox="2984 2484 ${stack.width + 32} ${stack.height + 32}"`);
+});
+
 test('a project with no blocks gives an empty picture of just the margin', () => {
   expect(drawBlocksPicture([], findColor)).toContain(
     'width="32" height="32" viewBox="-16 -16 32 32"',
