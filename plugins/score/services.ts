@@ -166,12 +166,19 @@ export type SungNote = {
   verseCount: number;
 };
 
+/** Whose bars a part is written in: its `own` thread's, or bars `shared` by every part, for a file whose bars start together in every part. */
+export type ScoreBars = 'own' | 'shared';
+
 /** The `score` service: reads what a headless render played as sheet music, for the sheet music exporters and the Live score. */
 export type ScoreService = {
   /** Renders the project for an exporter, cutting a `forever` at 10 minutes, and turns its `music.notePlayed` messages into a score. Each part starts at the project's starting music, as Play does. With pitches between two keys it warns once that the file lists them. Undefined, after a warning that there is nothing to save, when no note played. */
-  read(project: Project, ctx: Pick<ExportCtx, 'render'>): Promise<Score | undefined>;
+  read(
+    project: Project,
+    ctx: Pick<ExportCtx, 'render'>,
+    bars?: ScoreBars,
+  ): Promise<Score | undefined>;
   /** When the live run is heard at this run time, reads what it played before then as sheet music and hands it to `use`, for the blocks that save a score while a program runs. Without the sound of each note, no volume marks are written. Warns, and skips `use`, when no note played yet. Does nothing in a headless render, like an export. */
-  readWhenHeard(runTime: number, use: (score: Score) => void): void;
+  readWhenHeard(runTime: number, use: (score: Score) => void, bars?: ScoreBars): void;
   /** Writes the notes one thread played so far as sheet music, by the same rules as `read`, each written note keeping its time and blocks, for the Live score. `pickup` is its stack's, from `pickupOf`. */
   writeHeard(notes: readonly HeardNote[], pickup: Fraction | undefined): HeardScore;
   /** The pickup of the stack with this top block: its first `music.pickup` block's typed length, in whole notes; undefined without one. */

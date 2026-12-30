@@ -42,21 +42,21 @@ function makeScoreService(api: PluginApi): ScoreService {
   const instruments = () => api.services.get<SoundNamesService>('sound.names').listPrograms();
   const writeDrum = (instrument: string) => scoreDrum(instrument, drumNames());
   return {
-    async read(project, ctx) {
+    async read(project, ctx, bars = 'own') {
       const render = await ctx.render({ maxTime: LONGEST_SECONDS });
-      const roundedLine = api.text.find('roundedPitch');
-      const score = readScore(project, render, startingMusic(api), { writeDrum, roundedLine });
+      const writing = { writeDrum, roundedLine: api.text.find('roundedPitch'), bars };
+      const score = readScore(project, render, startingMusic(api), writing);
       return checkScore(api, score, 'nothingToSave');
     },
-    readWhenHeard(runTime, use) {
+    readWhenHeard(runTime, use, bars = 'own') {
       if (api.engine.isRendering() || api.time.isSkipped(runTime)) return;
       // Waiting until the run time is heard, then for the messages already sent, lets every
       // thread's notes before it arrive first.
       api.time.bookVisual(runTime, () => {
         queueMicrotask(() => {
           const played = { bookings: [], messages: messagesBefore(heardRun, runTime) };
-          const words = { writeDrum, roundedLine: api.text.find('roundedPitch') };
-          const score = readScore(api.program.read(), played, startingMusic(api), words);
+          const writing = { writeDrum, roundedLine: api.text.find('roundedPitch'), bars };
+          const score = readScore(api.program.read(), played, startingMusic(api), writing);
           const checked = checkScore(api, score, 'nothingPlayedYet');
           if (checked !== undefined) use(checked);
         });

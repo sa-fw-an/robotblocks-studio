@@ -9,6 +9,8 @@ notation programs like MuseScore open as sheet music.
 - A project that plays no notes makes no file: the score service warns there is nothing to save.
 - A muted or soloed-out stack is left out, as in every export: exports follow what you hear.
 - The meter as a bar holds it, by the score service's `meterNumbers`: 2 beats of 3/8 is 6/8.
+- Bars start together in every part, as MusicXML asks. When the stacks' meters or pickups differ, every part is
+  cut into the first part's bars: a note over a new bar line is tied, and a tuplet over one is cut.
 - Pitches between two keys are written at the nearest key. They are listed in a comment at the
   top of the file, with how many cents each is off, and a warning says to look there.
 - A MusicXML 4.0 partwise score: one `<part>` for each part of the score, named after its thread.

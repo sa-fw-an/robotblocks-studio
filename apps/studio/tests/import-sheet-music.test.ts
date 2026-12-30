@@ -38,13 +38,25 @@ for (const { name, plugin, exporter, fileName } of FORMATS) {
   );
 }
 
+const inThree = block('music.set-meter', { beats: 3, value: '1/4' });
 const tune = times(6, noteOf('1/4', 'C'));
+const triplet = block('music.tuplet', { value: '1/2' }, times(3, noteOf('1/8', 'D')));
+const long = block('music.tie', {}, [noteOf('3/4', 'E'), noteOf('3/4', 'E')]);
+const pickup = block('music.pickup', { length: '1/4' });
 // At 90 quarter notes a minute, a 1/2 note's wait.
 const wait = block('logic.wait', { seconds: 4 / 3 });
 
-// Stacks that wait in seconds, and still play together.
+// Stacks that share no bar lines, or wait in seconds, and still play together.
 const STACKS = [
   { title: 'a wait first and in the middle', stacks: [tune, [wait, ...tune, wait, ...tune], tune] },
+  {
+    title: "a tie and a triplet over the first stack's bars",
+    stacks: [
+      [inThree, ...tune],
+      [noteOf('1/2'), triplet, long],
+    ],
+  },
+  { title: 'a pickup only in the first stack', stacks: [[pickup, inThree, ...tune], tune] },
 ];
 
 for (const { name, plugin, exporter, fileName } of FORMATS) {

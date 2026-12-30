@@ -10,8 +10,8 @@ import type { ScoreEvent } from './tuplets';
 /** The key, meter and tempo a part has reached, so a change is written only when it changes something. */
 export type PartState = { key: ScoreKey; meter: ScoreMeter; tempo: number };
 
-// Fractions are kept in lowest terms, so the same value has the same top and bottom.
-function isSameMeter(first: ScoreMeter, second: ScoreMeter): boolean {
+/** True for the same beats of the same value. Fractions are kept in lowest terms, so the same value has the same top and bottom. */
+export function isSameMeter(first: ScoreMeter, second: ScoreMeter): boolean {
   const { beatValue } = first;
   return (
     first.beatsPerBar === second.beatsPerBar &&
