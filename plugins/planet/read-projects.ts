@@ -63,8 +63,13 @@ export function readProjectPage(value: unknown): ProjectPage | undefined {
   return { projects: listOf(fields.data, readProject), hasMore: page < totalPages };
 }
 
-/** A project of the signed-in account from `/mine`, with the repo it was remixed from, or '', and how many offers wait. */
-export type OwnProject = SharedProject & { remixedFrom: string; offers: number };
+/** A project of the signed-in account from `/mine`, with the repo it was remixed from and its title, or '' for
+ * each, and how many offers wait. */
+export type OwnProject = SharedProject & {
+  remixedFrom: string;
+  remixedTitle: string;
+  offers: number;
+};
 
 function readOwnProject(value: unknown): OwnProject | undefined {
   const project = readProject(value);
@@ -73,6 +78,7 @@ function readOwnProject(value: unknown): OwnProject | undefined {
   return {
     ...project,
     remixedFrom: textOr(fields?.remixedFrom, ''),
+    remixedTitle: textOr(fields?.remixedTitle, ''),
     offers: numberOr(fields?.offers, 0),
   };
 }

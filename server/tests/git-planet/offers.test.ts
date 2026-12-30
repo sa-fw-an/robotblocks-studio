@@ -105,7 +105,7 @@ test('the list of my projects says how many offers wait, until they are turned d
     const response = await fetch(`${address}/mine`, { headers: signedInAs('ana') });
     return JSON.stringify(await response.json());
   };
-  const row = (offers: number) => `"remixedFrom":"","offers":${String(offers)}`;
+  const row = (offers: number) => `"remixedFrom":"","remixedTitle":"","offers":${String(offers)}`;
 
   expect(await listMine()).toContain(row(0));
   await offer('dHdv');
