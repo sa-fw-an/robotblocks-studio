@@ -45,9 +45,8 @@
 
 /* The notes and the piano are one picture: a key and the column over it always line up. */
 .play-along-stage {
-  /* Lower in a low page, so the line under it fits too. */
-  flex: 1 1 clamp(13rem, 100dvh - 33rem, 21rem);
-  min-height: 13rem;
+  /* Lower in a low page, so the line under it fits too, but never so low that a short note has no room for its name. */
+  flex: 1 0 clamp(16.5rem, 100dvh - 33rem, 21rem);
   overflow: auto hidden;
   border: 1px solid var(--ui-border);
   border-radius: var(--rbs-radius-panel);
