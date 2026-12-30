@@ -196,7 +196,7 @@ test('Home stays, and says why, when the browser is out of space for a new proje
   expect(home()).toBeTruthy();
 });
 
-test('Back closes the dialog it leaves, so it is not waiting over the next project', async () => {
+test('in a older browser that cannot stay in place, Back still closes the dialog it leaves', async () => {
   await showWindow();
   fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
   expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();

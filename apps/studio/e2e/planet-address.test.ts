@@ -1,8 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { addressHash } from './app-page';
-import { explorePlanet, fakePlanet, openRainSong, openWithPlanet } from './planet-page';
-import { workspaceBlocks } from './workspace-page';
+import {
+  explorePlanet,
+  fakePlanet,
+  openRainSong,
+  openWithPlanet,
+  trackProject,
+} from './planet-page';
+import { workspace, workspaceBlocks } from './workspace-page';
 
 const FRERE_JACQUES = new URL('../examples/frere-jacques.json', import.meta.url);
 
@@ -42,4 +48,25 @@ test('Back from a project up close shows the list again, and a second Back leave
   await expect(planet).toBeVisible();
   await page.goBack();
   await expect(planet).toHaveCount(0);
+});
+
+test('with Sign in open over Track my project, each Back closes one and stays in the project', async ({
+  page,
+}) => {
+  await fakePlanet(page);
+  await openWithPlanet(page);
+  const project = addressHash(page);
+  await trackProject(page, 'Rain song');
+  const track = page.getByRole('dialog', { name: 'Track my project' });
+  const signIn = page.getByRole('dialog', { name: 'Sign in to Planet' });
+  await expect(signIn).toBeVisible();
+
+  await page.goBack();
+
+  await expect(signIn).toHaveCount(0);
+  await expect(track.getByRole('textbox', { name: 'Name' })).toHaveValue('Rain song');
+  await page.goBack();
+  await expect(track).toHaveCount(0);
+  await expect(workspace(page)).toBeVisible();
+  expect(addressHash(page)).toBe(project);
 });

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, useCloseOnBack } from '@rbs/plugin-api';
 import type { FindText } from '../find-text';
 import { OpenPresetForm, SavePresetForm } from '../window/PresetForms';
 import type { PresetActions } from '../window/PresetForms';
@@ -17,6 +17,7 @@ type PresetDialogProps = PresetFilesProps & { isSaving: boolean; close: () => vo
 // Switching to an opened preset closes the dialog and Settings, so the rebuilt app is in view.
 function PresetDialog(props: PresetDialogProps): ReactNode {
   const { findText, presetFiles, isSaving } = props;
+  useCloseOnBack(props.close);
   return (
     <WindowDialog
       title={findText(isSaving ? 'window.presets.saveTitle' : 'window.presets.openTitle')}

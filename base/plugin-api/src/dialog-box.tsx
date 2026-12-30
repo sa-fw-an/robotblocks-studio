@@ -3,6 +3,7 @@ import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { useBlockBehindDialog } from './block-behind';
 import { useContractOnClose } from './close-motion';
+import { useCloseOnBack } from './close-on-back';
 import { useFocusReturn } from './focus-return';
 import { IconButton } from './icons';
 
@@ -102,7 +103,7 @@ function useEscape(layer: RefObject<HTMLElement | null>, press: () => void) {
   };
 }
 
-/** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape cancels.
+/** A small dialog in the middle of the window, over a soft dim; a sheet on a phone. Escape and the browser's Back cancel.
  * What is behind it waits, all but Stop. */
 export function DialogBox(props: DialogBoxProps): ReactNode {
   const titleId = useId();
@@ -115,9 +116,11 @@ export function DialogBox(props: DialogBoxProps): ReactNode {
   }, []);
   useContractOnClose(layer);
   const closing = props.cancel ?? props.confirm;
-  const cancelOnEscape = useEscape(layer, () => {
+  const cancel = () => {
     if (props.ignoresEscape !== true) closing.press();
-  });
+  };
+  const cancelOnEscape = useEscape(layer, cancel);
+  useCloseOnBack(cancel);
   // Drawn on the page itself, so no panel it opened from can clip it or cover it.
   return createPortal(
     <div ref={layer} className="rbs-dialog-layer">

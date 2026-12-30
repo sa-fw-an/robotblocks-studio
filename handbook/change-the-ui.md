@@ -446,4 +446,5 @@ Each main screen has an address, so Back, Forward, reload and bookmarks work.
 - To add a screen, add it to `AddressScreen`, `readAddress` and `hashOf`, then show it in `AppWindow.tsx`.
 - The base leaves an address it doesn't know alone and shows the blocks under it, so a plugin's full page can keep its own. See `plugins/planet/planet-address.ts`.
 - Give an address only to something that fills the window. Settings, dialogs and tool windows have none, or Back would take many presses.
+- Back closes the newest open dialog and changes nothing behind it. `DialogBox` and the base's dialogs do this themselves; a dialog you draw another way calls `useCloseOnBack` from `@rbs/plugin-api`.
 - A project's address works only in the browser that keeps the project. Sharing goes through Planet.

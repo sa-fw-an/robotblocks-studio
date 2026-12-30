@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Registry } from '@rbs/kernel';
+import { useCloseOnBack } from '@rbs/plugin-api';
 import type { MenuItem } from '../menu';
 import { AboutDialog } from './AboutDialog';
 import { MenuButton } from './MenuButton';
@@ -10,7 +11,6 @@ import { PieceView } from './PieceView';
 import type { PieceParts } from './PieceView';
 import type { PrivacyParts } from './PrivacyPage';
 import { ShortcutsDialog } from './ShortcutsDialog';
-import { useCloseOnBack } from './use-close-on-back';
 import { WindowDialog } from './WindowDialog';
 
 // The dialogs the Help menu opens.
@@ -116,7 +116,7 @@ export function HelpButton(props: HelpButtonProps): ReactNode {
   const closeDialog = useCallback(() => {
     setDialog(undefined);
   }, []);
-  useCloseOnBack(closeDialog);
+  useCloseOnBack(closeDialog, dialog !== undefined);
   const pieces = listPieces(registry, 'help.menu');
   // The menu gives Help the focus before an item opens its dialog, so the dialog gives it back to Help as it closes.
   return (
