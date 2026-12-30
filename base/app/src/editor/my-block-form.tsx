@@ -23,7 +23,6 @@ function NameField({ label, name, setName }: NameFieldProps) {
       <input
         ref={input}
         id={nameId}
-        required
         value={name}
         onChange={(event) => {
           setName(event.target.value);
@@ -44,7 +43,6 @@ function NamingForm({ editor, block }: NamingProps) {
   }
   function save(event: SyntheticEvent): void {
     event.preventDefault();
-    if (name.trim() === '') return;
     saveMyBlock(editor, block, name.trim());
     close();
   }
@@ -63,7 +61,9 @@ function NamingForm({ editor, block }: NamingProps) {
         name={name}
         setName={setName}
       />
-      <button type="submit">{editor.findText('editor.myBlocks.save')}</button>
+      <button type="submit" disabled={name.trim() === ''}>
+        {editor.findText('editor.myBlocks.save')}
+      </button>
       <button type="button" onClick={close}>
         {editor.findText('editor.myBlocks.cancel')}
       </button>

@@ -118,6 +118,8 @@ export function DialogBox(props: DialogBoxProps): ReactNode {
     <div ref={layer} className="rbs-dialog-layer">
       <form
         className="rbs-dialog rbs-dialog-box"
+        // The browser's own bubble may speak another language than the app, so each form says what is missing.
+        noValidate
         role={props.role}
         aria-labelledby={titleId}
         aria-describedby={bodyId}
