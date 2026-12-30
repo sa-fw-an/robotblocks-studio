@@ -60,10 +60,15 @@ import type { StageService } from '../stage/services';
 
 ## How the project changes
 
-The project is plain data. Nothing writes to it directly. Every change is an **edit step** (`addBlock`, `setSlot`, `moveStack`…), so every change can be undone.
+The project is plain data. Nothing writes to it directly. Every change is an **edit step**, a list of small changes (`addBlock`, `setSlot`, `moveStack`…), so every change can be undone.
 
 ```ts
-api.program.apply({ kind: 'setSlot', id, slot: 'steps', before: 100, after: 50 });
+api.program.apply({
+  label: 'wiggle.steps.shorten',
+  source: 'tool',
+  changes: [{ kind: 'setSlot', id, slot: 'steps', before: 100, after: 50 }],
+  focus: [id],
+});
 ```
 
 A step is all or nothing. It is refused if it breaks a rule, for example a slot value of the wrong kind (words in a number slot), so the next open never has to reset it.

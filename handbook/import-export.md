@@ -80,7 +80,7 @@ A plugin can reach the project's own save file (`.rbs`) through `api.files`:
 
 | Use | Gives you |
 |---|---|
-| `api.files.saveFile()` | the open project's save file as bytes: the same bytes **Save** writes, with its sounds and pictures, and with every plugin it uses listed |
+| `api.files.saveFile()` | the open project's save file as bytes: the same bytes **Download a file** writes, with its sounds and pictures, and with every plugin it uses listed |
 | `api.files.readFile(bytes)` | `{ project }`: the project in those bytes, read, upgraded and repaired the way opening does, but **not** opened. Or `{ problem }`: why it can't be read, like `'damaged'` or `'newerFormat'` |
 | `api.files.openProject({ bytes, title })` | `true` once the project was replaced or merged; `false` after Cancel, or when the file can't be opened. It opens the bytes the way **Open a file…** does: it asks "Replace or merge?" (naming `title`) and shows what the open check found. A file that can't be opened shows the usual error notification |
 | `api.files.openAsNew(projectText)` | nothing. It opens project text as a new project with its own card in My Projects, and asks nothing, so the open project stays as it is. It throws when the text can't be opened |

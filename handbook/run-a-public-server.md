@@ -34,7 +34,7 @@ cp public.env.example public.env
 chmod 600 public.env          # only you can read it
 ```
 
-Fill in `public.env`: `ALLOWED_ORIGINS` is your app's address, like `https://app.example.org`. For the AI tools, put the hosts of the two addresses in `ALLOWED_HOSTS` in `compose.yaml` too. Then:
+Fill in `public.env`: `ALLOWED_ORIGINS` is your app's address, like `https://app.example.org`. For the AI tools, put the host of every AI address in it, like `AI_BASE_URL`, in `ALLOWED_HOSTS` in `compose.yaml` too. Then:
 
 ```sh
 docker compose up -d --build

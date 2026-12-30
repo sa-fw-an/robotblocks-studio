@@ -75,7 +75,7 @@ A tool reaches the rest of the window through `api.tools`:
 | `api.tools.openSettings()` | opens Settings, as the gear does |
 | `api.tools.play()` | starts a run exactly as the Play button does. It gives `false`, and plays nothing, when no stack starts on Play, so say why with your own words |
 | `api.tools.playProject(project, { pauseAt })` | plays a project your tool made, without saving it: its edit steps go to a throwaway copy. The run pauses each time it reaches a block in `pauseAt`, and `run.paused` names that block |
-| `api.tools.stop()`, `api.tools.step()`, `api.tools.resume()` | Stop, Step and Continue, as the run buttons do |
+| `api.tools.stop()`, `api.tools.step()`, `api.tools.resume()` | Stop, Step and Resume, as the run buttons do |
 | `api.tools.canUndo()` | whether there is an edit step to take back, so a tool's own Undo can turn off |
 | `api.tools.undo()` | takes back the last edit step, as the Undo button does. It gives `false` when there is nothing to undo |
 

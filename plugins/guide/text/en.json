@@ -26,7 +26,7 @@
     "about": "Find them, snap them together and take them away.",
     "find": {
       "title": "Find a block",
-      "text": "Press a palette at the side of the window to see its blocks. You can also type a word in {editor.search}.\nTap a block to add it, or drag it to the place you want."
+      "text": "Press a palette at the side of the window to see its blocks. You can also type one or more of a block's words in {editor.search}.\nTap a block to add it, or drag it to the place you want."
     },
     "snap": {
       "title": "Snap blocks together",
@@ -130,7 +130,7 @@
     },
     "stage": {
       "title": "The stage",
-      "text": "The stage has buttons of its own. {stage.buttons.grid} shows lines that help you find a place. {stage.buttons.clear} takes the drawing away, and your blocks stay."
+      "text": "The stage has buttons of its own. Press {stage.buttons.view} to choose a grid: lines that help you find a place. {stage.buttons.clear} takes the drawing away, and your blocks stay."
     }
   },
   "actions": {
@@ -154,7 +154,7 @@
     "about": "Windows that help you make music and see what happens.",
     "open": {
       "title": "Open a tool",
-      "text": "Press {window.rail.tools} at the side of the window, then a tool's name. On a phone, {window.phone.tools} is in the bar at the bottom.\nNo tools there? Press {window.toolsList.turnOn}."
+      "text": "Press {window.rail.tools} at the side of the window, then a tool's name. On a phone, {window.phone.tools} is in the bar at the bottom.\nIs a tool not there? Press {window.rail.add}, then {window.rail.moreTools}, and turn it on."
     },
     "make": {
       "title": "Make music",
@@ -184,9 +184,17 @@
       "title": "It saves by itself",
       "text": "Your project is kept in this browser as you work. Find it again on {window.start.home}, under {window.start.myProjects}.\nIf someone clears this browser's data, those projects are gone. So keep a file of the ones you love."
     },
+    "open": {
+      "title": "Open another project",
+      "text": "Press your project's name, then {window.projectMenu.open}. Press {storage.open} beside the project you want. The one you had open stays in the list.\nTo add a project's blocks to yours, press the three dots beside it and pick {storage.mergeIn}."
+    },
+    "replace": {
+      "title": "Replace or merge?",
+      "text": "When your project has blocks, a file or an example asks this before it opens. {storage.openChoice.replace} puts it in place of your project. {storage.openChoice.merge} adds its blocks to yours.\n{storage.openChoice.replace} keeps your old project first, as a save point. Without save points, it goes to {storage.recentlyDeleted.title}, at the end of the list under {window.projectMenu.open}. It waits there for 30 days, like a project you delete."
+    },
     "file": {
       "title": "Keep a file",
-      "text": "Press your project's name at the top of the window.\nPick {window.projectMenu.save}. Your browser saves a file.\nOn another computer, press the project's name, pick {window.projectMenu.open} and choose the file."
+      "text": "Press your project's name at the top of the window.\nPick {window.projectMenu.save}. Your browser saves a file.\nOn another computer, press the project's name and pick {window.projectMenu.open}.\nPress {storage.openFile} and choose the file."
     },
     "back": {
       "title": "Go back to an older one",
@@ -274,7 +282,7 @@
     },
     "lost": {
       "title": "My blocks are gone",
-      "text": "Press {editor.showAll} in the corner of the workspace. If they are still not there, look in the {editor.trash}, or press {window.undo}."
+      "text": "If you see {editor.showBlocks} in the corner of the workspace, your blocks are hidden. Press it.\nIf not, press {editor.showAll} in that corner. If they are still not there, look in the {editor.trash}, or press {window.undo}."
     },
     "missing": {
       "title": "I can't find a block",
@@ -282,7 +290,7 @@
     },
     "slow": {
       "title": "Find where it goes wrong",
-      "text": "{window.step} runs one block at a time. {window.slow} runs the program slowly. Watch which block lights up."
+      "text": "{window.step} runs one block at a time. {window.slow} runs the program slowly. Watch which block lights up.\nWhile the program plays, {window.pause} holds it where it is, and {window.resume} goes on from there."
     }
   }
 }

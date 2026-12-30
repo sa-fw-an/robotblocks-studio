@@ -9,7 +9,7 @@ any **AI provider** (the service or local program that runs the model) in one of
 - `anthropic`: Anthropic's Messages API. A call goes to `AI_BASE_URL/messages`.
 
 It is on when `AI_BASE_URL` and `AI_MODEL` are filled in; `AI_API_KEY` may stay empty for a
-provider on your own computer. `.env.example` has the lines for each provider, like
+provider on your own computer. [.env.example](../.env.example) has the lines for each provider, like
 `AI_MODEL=openai/gpt-oss-20b` for Groq. Model names change: check your provider's list of models
 before you choose one; a name it no longer has gives `model-not-found`.
 

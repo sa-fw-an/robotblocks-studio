@@ -69,7 +69,7 @@ Two project settings, `swing` and `human-touch`, 0 to 100, move the sounds of th
 - **Inside a `tie` or a `tuplet`, only the notes keep time.** Each has to see all its notes before it can join or fit them, so it collects its notes first and books them when its mouth ends. While the mouth runs, the thread's time stays at the start. A turtle's drawing waits for its own note (`music.notes`), but anything else inside, like a print or a pen colour's change on the turtle's shell, happens at the start, not beside the note it sits next to.
 - **`backward` turns over only the blocks directly inside it.** A `repeat` inside runs its own blocks forwards.
 - **Mixer volumes belong to Start stacks.** A `when I receive` or sensor stack has no slider, so only the whole song's volume reaches it. Paste, duplicate and merge give the new Start a full volume, as they give it no mute.
-- **Mute and Solo silence only notes, drums and media's `speak`.** A sound file played by the media plugin still sounds. Paste, duplicate and merge don't carry a Start's mute or solo to the new blocks. The Start shows no sign that it is muted or soloed: only the ticks in its menu do.
+- **Mute and Solo silence notes, drums, and media's `speak` and sound files.** Paste, duplicate and merge don't carry a Start's mute or solo to the new blocks. The Start shows no sign that it is muted or soloed: only the ticks in its menu do.
 - **`note-seconds` is not changed by the rhythm Holders** (`skip-notes`, `neighbour`, dots and tuplets). It always plays once, for its seconds.
 
 ## Staff grids
