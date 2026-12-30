@@ -58,6 +58,16 @@ async function loadProjectInstruments(api: PluginApi, run: RunInfo): Promise<voi
   }
 }
 
+// By now every plugin has added its instruments. A name still missing plays a simple synth.
+function tellMissing(api: PluginApi): void {
+  const added = findSound(api).listInstruments();
+  const missing = api.program
+    .findSlotValues('sound.instrument')
+    .find((name) => typeof name === 'string' && !added.includes(name));
+  if (typeof missing !== 'string') return;
+  api.notify('noInstrument', { kind: 'warning', values: { name: missing } });
+}
+
 export default definePlugin({
   slotTypes: [instrumentSlot],
   pieces: [{ name: 'hint', space: 'status.bar', order: 450, label: 'sound.hint', view: SoundHint }],
@@ -109,6 +119,7 @@ export default definePlugin({
     reset(api, run) {
       if (run.isHeadless) return;
       findSound(api).setMasterVolume(LOUDEST_VOLUME, 0);
+      if (run.isNextPass !== true) tellMissing(api);
     },
     stopped(api) {
       findSound(api).silence();
