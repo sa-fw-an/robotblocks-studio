@@ -466,6 +466,18 @@
           "keys": "Alt+Arrow keys",
           "action": "Move the view"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "Select every block"
+        },
+        "selectMore": {
+          "keys": "Shift+Click",
+          "action": "Select a block, or take it out of the selection"
+        },
+        "selectBox": {
+          "keys": "Shift+Drag",
+          "action": "Select the blocks in a box"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "Copy, cut, paste, duplicate"
@@ -784,6 +796,7 @@
     "search": "Find a plugin",
     "noMatches": "No plugins match your search.",
     "reset": "Reset to preset",
+    "beyondPreset": "Plugins on beyond this preset: {count}",
     "turnAllOn": "Turn all on",
     "turnAllOff": "Turn all off",
     "tagNeeds": "needs {names}",

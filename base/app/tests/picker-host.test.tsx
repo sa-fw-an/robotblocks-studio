@@ -104,6 +104,21 @@ test('tapping away commits the last value picked', async () => {
   expect(farValue(source)).toBe(9);
 });
 
+test('tapping away from text that is not allowed keeps the old value, not its good first part', async () => {
+  const { source } = await openPickerOn(SWIM_FAR, ONE_SWIM);
+  const box = screen.getByRole('textbox', { name: 'Type a value' });
+  for (const typed of ['1', '12', '12a']) fireEvent.change(box, { target: { value: typed } });
+  fireEvent.click(screen.getByRole('dialog').previousElementSibling ?? document.body);
+  expect(farValue(source)).toBe(4);
+});
+
+test('the box opens with the old value selected, so typing replaces it', async () => {
+  await openPickerOn(SWIM_FAR, { b1: { name: 'sea.swim', slots: { far: 400 } } });
+  const box = screen.getByRole<HTMLInputElement>('textbox', { name: 'Type a value' });
+  expect(document.activeElement).toBe(box);
+  expect([box.selectionStart, box.selectionEnd]).toEqual([0, 3]);
+});
+
 test('tapping away with nothing picked makes no edit step', async () => {
   const { source, view } = await openPickerOn(SWIM_FAR, ONE_SWIM);
   fireEvent.click(screen.getByRole('dialog').previousElementSibling ?? document.body);

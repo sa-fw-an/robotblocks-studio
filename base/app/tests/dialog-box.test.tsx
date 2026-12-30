@@ -10,6 +10,8 @@ const TITLE = 'Delete project?';
 const WORDS = "This can't be undone.";
 const PLAY = 'Play';
 const STOP = 'Stop';
+const NAME_LABEL = 'Name';
+const SONG_TITLE = 'My song';
 const REPORT_WORDS = 'We fixed 1 problem.';
 
 function showDialog(isDestructive = false) {
@@ -43,6 +45,18 @@ test('a dialog box gives focus to its confirm button', () => {
   showDialog();
 
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Delete' }));
+});
+
+test('a dialog box opens with the words of its text box selected, so typing replaces them', () => {
+  render(
+    <DialogBox role="dialog" title={TITLE} confirm={{ words: 'Rename', press: () => undefined }}>
+      <input aria-label={NAME_LABEL} defaultValue={SONG_TITLE} />
+    </DialogBox>,
+  );
+  const box = screen.getByRole<HTMLInputElement>('textbox', { name: NAME_LABEL });
+
+  expect(document.activeElement).toBe(box);
+  expect([box.selectionStart, box.selectionEnd]).toEqual([0, SONG_TITLE.length]);
 });
 
 test('a destructive dialog box gives focus to Cancel', () => {

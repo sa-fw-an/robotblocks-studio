@@ -27,6 +27,8 @@ export type LiveRun = {
   offset: number;
   // The clock time where run time stops while paused or held: the offset catches up from here.
   frozenAt: number;
+  // True when run time stopped at a block, by Step or a breakpoint, and not wherever Pause was pressed.
+  isFrozenAtBlock: boolean;
   // How many plugins are holding the run while something loads.
   holds: number;
   slowSeconds: number | undefined;
@@ -61,13 +63,17 @@ export function wakeFrames(live: LiveRun): void {
 
 // Call before pausing or holding: remembers when run time stopped.
 export function freezeRunTime(live: LiveRun): void {
-  if (!isFrozen(live)) live.frozenAt = live.runClock.now();
+  if (isFrozen(live)) return;
+  live.frozenAt = live.runClock.now();
+  live.isFrozenAtBlock = false;
 }
 
 // Call after resuming or letting go: every thread moves on together by the frozen time.
 export function thawRunTime(live: LiveRun): void {
   if (isFrozen(live)) return;
   live.offset += live.runClock.now() - live.frozenAt;
+  // The next block may be due at that very moment, and its sound needs the look-ahead to be on time.
+  if (live.isFrozenAtBlock) live.offset += LOOK_AHEAD_SECONDS;
   wakeFrames(live);
 }
 
@@ -77,9 +83,10 @@ export function freeBlocks(live: LiveRun): number {
   return live.slowSeconds === undefined || live.catchUpBegan !== undefined ? Infinity : 0;
 }
 
-// Step stops run time at the stepped block, so its highlight and drawing show right away.
+// Step and a breakpoint stop run time at their block, so its highlight and drawing show right away.
 export function freezeAtRunTime(live: LiveRun, runTime: number): void {
   live.frozenAt = runTime + live.offset;
+  live.isFrozenAtBlock = true;
   wakeFrames(live);
 }
 
@@ -98,6 +105,8 @@ export function horizonRunTime(live: LiveRun): number {
 }
 
 // Due once the clock passes its time plus the output delay, so the picture waits for the sound.
+// Frozen at a block there is no wait: the frozen time never gets past the delay.
 export function dueRunTime(live: LiveRun): number {
-  return runClockNow(live) - live.runClock.outputDelay() - live.offset;
+  if (isFrozen(live) && live.isFrozenAtBlock) return runTimeNow(live);
+  return runTimeNow(live) - live.runClock.outputDelay();
 }

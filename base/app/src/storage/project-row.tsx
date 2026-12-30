@@ -45,6 +45,9 @@ function RenameForm(props: {
         <input
           value={title}
           autoFocus
+          onFocus={(event) => {
+            event.target.select();
+          }}
           onChange={(event) => {
             setTitle(event.target.value);
           }}

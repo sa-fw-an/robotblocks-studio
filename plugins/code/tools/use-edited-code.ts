@@ -16,6 +16,22 @@ export type EditParts = {
   close: () => void;
 };
 
+// Cancel asks first when there is typed code to lose.
+function useCancelQuestion(hasTyped: boolean, stopEditing: () => void) {
+  const [isAskingToCancel, setIsAskingToCancel] = useState(false);
+  return {
+    isAskingToCancel,
+    cancel: () => {
+      if (hasTyped) setIsAskingToCancel(true);
+      else stopEditing();
+    },
+    answerCancel: (isYes: boolean) => {
+      setIsAskingToCancel(false);
+      if (isYes) stopEditing();
+    },
+  };
+}
+
 /** The text being edited, Make blocks' problem, and the changes editing can make. */
 export function useEditedCode({ api, toolWindow, code, tops, startText, close }: EditParts) {
   const [startCode, setStartCode] = useState(code);
@@ -27,6 +43,8 @@ export function useEditedCode({ api, toolWindow, code, tops, startText, close }:
     toolWindow.setUnsavedWork(false);
     close();
   };
+  const hasTyped = text !== startText && text !== startCode;
+  const cancelQuestion = useCancelQuestion(hasTyped, stopEditing);
   const makeBlocks = (): boolean => {
     // The same code as the blocks write gives the same blocks, so new ids would only add an undo step.
     const found = text === code ? undefined : makeBlocksFromCode(api, text, startTops);
@@ -52,7 +70,7 @@ export function useEditedCode({ api, toolWindow, code, tops, startText, close }:
     changeText: (newText: string) => {
       showText(newText, newText !== startCode);
     },
-    stopEditing,
+    ...cancelQuestion,
     makeBlocks,
     loadNewCode,
   };

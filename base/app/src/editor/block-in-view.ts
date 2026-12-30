@@ -62,8 +62,8 @@ function listCovers(workspace: HTMLElement, page: DOMRect): Area[] {
   return covers;
 }
 
-// The four strips of an area around a cover: before it, after it, above it and below it.
-function stripsAround(area: Area, cover: Area): Area[] {
+/** The strips of an area around a cover that have room: before it, after it, above it and below it. */
+export function stripsAround(area: Area, cover: Area): Area[] {
   return [
     { ...area, right: Math.min(area.right, cover.left) },
     { ...area, left: Math.max(area.left, cover.right) },
@@ -104,6 +104,18 @@ function measureWorkspace(editor: BlockEditor): { whole: Area; covers: Area[] } 
   const page = workspace.getBoundingClientRect();
   const whole = { left: 0, top: 0, right: page.width, bottom: page.height };
   return { whole, covers: listCovers(workspace, page) };
+}
+
+/** The biggest part of the workspace that no window or bar covers, in px from its starting edge and its top. */
+export function findClearView(editor: BlockEditor): Area | undefined {
+  const measured = measureWorkspace(editor);
+  return measured === undefined ? undefined : findClearArea(measured.whole, measured.covers);
+}
+
+/** Where the stage window sits over the blocks. Undefined while it is minimized, and on a phone, where it has a tab of its own. */
+export function findStageArea(editor: BlockEditor): Area | undefined {
+  const stage = document.querySelector<HTMLElement>('#rbs-stage[data-covers-blocks]');
+  return stage === null ? undefined : areaInWorkspace(editor, stage);
 }
 
 /** True when the whole block shows in the workspace, clear of the stage card and the corner buttons.
