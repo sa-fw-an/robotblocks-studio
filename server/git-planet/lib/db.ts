@@ -5,6 +5,8 @@ import type { SQLOutputValue } from 'node:sqlite';
 import {
   ACCOUNT_TABLES,
   DELETED_NAMES_TABLE,
+  DROP_SEARCH_INDEX,
+  FILL_SEARCH_INDEX,
   HIDDEN_PROJECTS_TABLE,
   PLAYLIST_TABLES,
   PROJECT_TABLES,
@@ -34,7 +36,19 @@ export function openDatabase(path: string): DatabaseSync {
   db.exec(HIDDEN_PROJECTS_TABLE);
   db.exec(PLAYLIST_TABLES);
   db.exec(SEARCH_INDEX);
+  indexTags(db);
   return db;
+}
+
+// The index of an older database has no tags, so it is made again from the projects.
+function indexTags(db: DatabaseSync): void {
+  const column = "SELECT 1 FROM pragma_table_info('projects_fts') WHERE name = 'theme'";
+  if (db.prepare(column).get() !== undefined) return;
+  runInTransaction(db, () => {
+    db.exec(DROP_SEARCH_INDEX);
+    db.exec(SEARCH_INDEX);
+    db.exec(FILL_SEARCH_INDEX);
+  });
 }
 
 let opened: DatabaseSync | undefined;

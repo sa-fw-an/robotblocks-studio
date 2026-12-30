@@ -131,28 +131,42 @@ export const PLAYLIST_TABLES = `
   );
 `;
 
-// The search index reads its words from `projects`; the three triggers keep it in step with each change.
-/** The full-text search index over the projects' names, descriptions and makers (SQLite's FTS5). */
+// Three triggers keep the index in step with `projects`. A project with no tags has the theme `default`, no word to find.
+/** The full-text search index over the projects' names, descriptions, makers and tags (SQLite's FTS5). */
 export const SEARCH_INDEX = `
   CREATE VIRTUAL TABLE IF NOT EXISTS projects_fts USING fts5(
-    repoName, projectName, description, creatorName, searchKeywords,
+    repoName, projectName, description, creatorName, searchKeywords, theme,
     content = 'projects', content_rowid = 'rowid'
   );
 
   CREATE TRIGGER IF NOT EXISTS projects_ai AFTER INSERT ON projects BEGIN
-    INSERT INTO projects_fts (rowid, repoName, projectName, description, creatorName, searchKeywords)
-    VALUES (new.rowid, new.repoName, new.projectName, new.description, new.creatorName, new.searchKeywords);
+    INSERT INTO projects_fts (rowid, repoName, projectName, description, creatorName, searchKeywords, theme)
+    VALUES (new.rowid, new.repoName, new.projectName, new.description, new.creatorName, new.searchKeywords, NULLIF(new.theme, 'default'));
   END;
 
   CREATE TRIGGER IF NOT EXISTS projects_ad AFTER DELETE ON projects BEGIN
-    INSERT INTO projects_fts (projects_fts, rowid, repoName, projectName, description, creatorName, searchKeywords)
-    VALUES ('delete', old.rowid, old.repoName, old.projectName, old.description, old.creatorName, old.searchKeywords);
+    INSERT INTO projects_fts (projects_fts, rowid, repoName, projectName, description, creatorName, searchKeywords, theme)
+    VALUES ('delete', old.rowid, old.repoName, old.projectName, old.description, old.creatorName, old.searchKeywords, NULLIF(old.theme, 'default'));
   END;
 
   CREATE TRIGGER IF NOT EXISTS projects_au AFTER UPDATE ON projects BEGIN
-    INSERT INTO projects_fts (projects_fts, rowid, repoName, projectName, description, creatorName, searchKeywords)
-    VALUES ('delete', old.rowid, old.repoName, old.projectName, old.description, old.creatorName, old.searchKeywords);
-    INSERT INTO projects_fts (rowid, repoName, projectName, description, creatorName, searchKeywords)
-    VALUES (new.rowid, new.repoName, new.projectName, new.description, new.creatorName, new.searchKeywords);
+    INSERT INTO projects_fts (projects_fts, rowid, repoName, projectName, description, creatorName, searchKeywords, theme)
+    VALUES ('delete', old.rowid, old.repoName, old.projectName, old.description, old.creatorName, old.searchKeywords, NULLIF(old.theme, 'default'));
+    INSERT INTO projects_fts (rowid, repoName, projectName, description, creatorName, searchKeywords, theme)
+    VALUES (new.rowid, new.repoName, new.projectName, new.description, new.creatorName, new.searchKeywords, NULLIF(new.theme, 'default'));
   END;
+`;
+
+/** Takes the search index away, so that SEARCH_INDEX and FILL_SEARCH_INDEX make it anew. No project is touched. */
+export const DROP_SEARCH_INDEX = `
+  DROP TRIGGER projects_ai;
+  DROP TRIGGER projects_ad;
+  DROP TRIGGER projects_au;
+  DROP TABLE projects_fts;
+`;
+
+/** Puts every project in an empty search index. */
+export const FILL_SEARCH_INDEX = `
+  INSERT INTO projects_fts (rowid, repoName, projectName, description, creatorName, searchKeywords, theme)
+  SELECT rowid, repoName, projectName, description, creatorName, searchKeywords, NULLIF(theme, 'default') FROM projects;
 `;
