@@ -1,11 +1,13 @@
 import { readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { openApp } from './app-page';
+import { closeHome, openApp } from './app-page';
 import { openExample } from './open-project-page';
 import { workspace } from './workspace-page';
 import { paletteBlock } from './palette-page';
 import { isEveryLoadedFileKept } from './offline-page';
+import { chooseFromProjectMenu } from './project-menu-page';
+import { storeReturnVisit } from './stored-settings-page';
 
 // The built piano recording's address, like assets/media/piano-1a2b3c.mp3, as the sound plugin asks for it.
 function pianoAddress(): string {
@@ -100,4 +102,50 @@ test('an example opened once opens again while offline', async ({ page, context 
   await context.setOffline(true);
   await page.reload();
   await openExample(page, 'Frere Jacques');
+});
+
+const UPDATE_READY = 'Update ready';
+
+test('an example that fails to download says so, and nothing claims there is an update', async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.route('**/assets/examples/**', (route) => route.abort());
+  await chooseFromProjectMenu(page, 'Examples…');
+  const examples = page.getByRole('dialog', { name: 'Examples' });
+  const hostAsked = page.waitForResponse((answer) => answer.request().method() === 'HEAD');
+
+  await examples.getByRole('button', { name: 'Polygons', exact: true }).click();
+
+  await expect(
+    examples.getByText("This example couldn't be opened. Check you're online, then try again."),
+  ).toBeVisible();
+  await (await hostAsked).finished();
+  await expect(page.getByRole('alertdialog', { name: UPDATE_READY })).toHaveCount(0);
+});
+
+test('a file gone after a deploy asks to reload into the new version', async ({ page }) => {
+  await openApp(page);
+  await page.route('**/assets/examples/**', (route) => route.fulfill({ status: 404 }));
+  await page.route('**/assets/*.js', (route) => route.fulfill({ status: 404 }));
+  await chooseFromProjectMenu(page, 'Examples…');
+
+  await page.getByRole('button', { name: 'Polygons', exact: true }).click();
+
+  await expect(page.getByRole('alertdialog', { name: UPDATE_READY })).toBeVisible();
+});
+
+test('plugins lost to a bad connection at the start are told, and Later goes on without them', async ({
+  page,
+}) => {
+  await storeReturnVisit(page);
+  await page.route('**/assets/plugins/drums-*', (route) => route.abort());
+  await page.goto('/');
+
+  const lost = page.getByRole('alertdialog', { name: "Some parts didn't load" });
+  await lost.getByRole('button', { name: 'Later' }).click();
+
+  await expect(lost).toHaveCount(0);
+  await closeHome(page);
+  await expect(paletteBlock(page, 'repeat 4')).toBeVisible();
 });

@@ -648,6 +648,8 @@
     "updateTitle": "Update ready",
     "updateReady": "A new version is ready. Reload when you're done?",
     "updateNeeded": "A file this version needs is gone. Reload to get the new version.",
+    "missingPartsTitle": "Some parts didn't load",
+    "missingParts": "Some blocks and tools couldn't be downloaded. Check you're online, then reload.",
     "reload": "Reload",
     "later": "Later",
     "fileProblems": {

@@ -9,7 +9,7 @@ import {
   Welcome,
 } from '@rbs/app';
 import type { FindText, PluginOffer, PresetCard } from '@rbs/app';
-import { UpdatePrompt } from '@rbs/app/storage';
+import { MissingPartsPrompt, UpdatePrompt } from '@rbs/app/storage';
 import { findPluginsToOffer } from '@rbs/kernel';
 import { useAppUpdate } from '../offline/app-update';
 import { findPresetLook } from '../presets/preset-looks';
@@ -105,6 +105,7 @@ function StartScreens({ parts, findText, isLinkVisit }: NoticesProps): ReactNode
 export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNode {
   const isOpenElsewhere = useSyncExternalStore(parts.otherTab.subscribe, parts.otherTab.read);
   const { status } = useSyncExternalStore(parts.run.subscribe, parts.run.read);
+  const { base } = useSyncExternalStore(parts.pluginSet.subscribe, parts.pluginSet.read);
   const update = useAppUpdate();
   useAnnounceOnce(
     isOpenElsewhere,
@@ -130,6 +131,14 @@ export function Notices({ parts, findText, isLinkVisit }: NoticesProps): ReactNo
         announcer={parts.announcer}
         onReload={() => void update.reload(beforeReload)}
       />
+      {!update.isFileMissing && (
+        <MissingPartsPrompt
+          turnedOff={base.kernel.turnedOff}
+          findText={findText}
+          announcer={parts.announcer}
+          onReload={() => void update.reload(beforeReload)}
+        />
+      )}
     </>
   );
 }

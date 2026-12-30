@@ -19,3 +19,4 @@ export type { SaveStatusProps } from './save-status';
 export { readUserSettings } from './user-settings';
 export { UpdatePrompt } from './update-prompt';
 export type { UpdatePromptProps } from './update-prompt';
+export { MissingPartsPrompt } from './missing-parts-prompt';

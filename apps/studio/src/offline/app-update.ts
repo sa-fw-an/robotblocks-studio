@@ -3,6 +3,17 @@ import { useRegisterSW } from 'virtual:pwa-register/react';
 
 const ONE_HOUR_MS = 3_600_000; // how often to look for a new version while online
 
+// Each build names its files anew, so the page's own script is gone from the host once a newer version is there.
+// The service worker answers only GET, so HEAD reaches the host itself. Offline, nothing says the file is gone.
+async function isVersionGone(): Promise<boolean> {
+  const script = document.querySelector<HTMLScriptElement>('script[type="module"][src]');
+  if (script === null) return false;
+  return fetch(script.src, { method: 'HEAD', cache: 'no-store' }).then(
+    (response) => response.status === 404,
+    () => false,
+  );
+}
+
 /** Registers the service worker and watches for a new version or a missing file. Use it once, in the page's root. */
 export function useAppUpdate() {
   const [isFileMissing, setIsFileMissing] = useState(false);
@@ -18,10 +29,12 @@ export function useAppUpdate() {
     },
   });
 
-  // A plugin file deleted from the host after a deploy: no reload by ourselves, just the prompt.
+  // A file that didn't load may only mean a lost connection, so the host is asked first. No reload by ourselves.
   useEffect(() => {
     function onPreloadError(): void {
-      setIsFileMissing(true);
+      void isVersionGone().then((isGone) => {
+        if (isGone) setIsFileMissing(true);
+      });
     }
     window.addEventListener('vite:preloadError', onPreloadError);
     return () => {

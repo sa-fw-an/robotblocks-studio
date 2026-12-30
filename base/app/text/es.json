@@ -648,6 +648,8 @@
     "updateTitle": "Actualización lista",
     "updateReady": "Hay una versión nueva lista. ¿Recargar cuando termines?",
     "updateNeeded": "Falta un archivo que esta versión necesita. Recarga para tener la versión nueva.",
+    "missingPartsTitle": "Algunas partes no se cargaron",
+    "missingParts": "No se pudieron descargar algunos bloques y herramientas. Comprueba que tienes conexión y recarga.",
     "reload": "Recargar",
     "later": "Más tarde",
     "fileProblems": {
