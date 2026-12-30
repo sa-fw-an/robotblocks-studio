@@ -95,7 +95,7 @@ Use these exact words in code, tests and pages. One word for one thing. If a wor
 | **first blocks** | The small stack a new project starts with, so Play does something at once. | starter, template |
 | **untouched project** | A new project nobody has changed yet: its last-changed time is still the time it was made. | clean project |
 | **blank project** | A project with nothing the user made in it: no title, no files, and no stacks but an untouched project's first blocks. The app doesn't keep it. | empty project |
-| **Recently deleted** | The list in My Projects and on Home where a deleted project waits 30 days before it is gone for good. | trash, bin |
+| **Recently deleted** | The list in My Projects and on Home where a deleted project waits 30 days before it is gone for good. A project that Replace took the place of waits there too when no plugin kept a copy. | trash, bin |
 | **Replace** | Opening an example, a file or a Planet project in place of the open one, which keeps its id and its card in My Projects. | overwrite |
 | **edit step** | One change to the project that can be undone. The only way it changes. | action, command |
 | **plugin data** | Project-wide data one plugin owns, like logic's variables. | |

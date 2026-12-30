@@ -362,6 +362,7 @@
     "tooBig": "The project is too big to share. Try it with fewer sounds or pictures.",
     "notOurs": "That project was not made with this app, so it can't open here.",
     "badVersion": "That moment can't be read.",
+    "notKept": "Your browser couldn't keep a save point of your work, so nothing changed. It may be out of space.",
     "noGoingBack": "Going back needs the Save points plugin. Open the moment instead.",
     "tooManyWaiting": "5 saves are already waiting. Go online to send them first.",
     "stillWaiting": "This project has not gone to Planet yet. Go online, then try again.",

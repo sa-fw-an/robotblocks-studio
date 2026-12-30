@@ -93,3 +93,19 @@ test('the Enter that finishes a Japanese word keeps the menu open', async () => 
   expect(screen.getByRole('textbox', { name: 'Project name' })).toBe(shown.field);
   expect(shown.program.read().title).toBe('Song');
 });
+
+test.each([
+  ['a press outside', () => fireEvent.pointerDown(document.body)],
+  ['the X', () => fireEvent.click(screen.getByRole('button', { name: 'Close the project menu' }))],
+  ['an item', () => fireEvent.click(screen.getByRole('button', { name: /^Examples…/ }))],
+])('%s keeps the name just typed', async (_way, leave) => {
+  const shown = await startRenaming();
+
+  fireEvent.change(shown.field, { target: { value: 'Rain song' } });
+  leave();
+
+  expect(shown.program.read().title).toBe('Rain song');
+  await waitFor(async () => {
+    expect(await storedTitle(shown)).toBe('Rain song');
+  });
+});

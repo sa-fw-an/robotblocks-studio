@@ -62,7 +62,10 @@ function write(database: IDBDatabase, writes: readonly Write[]): Promise<void> {
     if ('remove' in entry) objects.delete(entry.key);
     else objects.put(entry.value, entry.key);
   }
-  return committed(transaction);
+  const committing = committed(transaction);
+  // At once: a page that is going away never gets to commit by itself, and its last save would be lost.
+  transaction.commit();
+  return committing;
 }
 
 // Blocked means a tab of an older version still holds the database open, so the upgrade can't run.

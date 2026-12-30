@@ -7,6 +7,7 @@ import { makeAnnouncer, makeFindText } from '../src/index';
 import { MyProjects } from '../src/storage/index';
 import { projectWrites } from '../src/storage/project-store';
 import { makeMemoryDatabase } from './memory-database';
+import { makeNotificationStore } from '../src/notifications/notification-store';
 import { startStorage } from './storage-base';
 import { addSwim, messagesDelivered } from './test-base';
 
@@ -102,6 +103,7 @@ test('My Projects offers the old version only for a project that has a backup', 
       registry={{ fileOpeners: new Map() }}
       openReport={{ showPluginLines: () => undefined }}
       userSettings={{ change: () => Promise.resolve() }}
+      notifications={makeNotificationStore(makeAnnouncer())}
     />,
   );
 

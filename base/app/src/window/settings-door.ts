@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { PluginGroup } from '@rbs/plugin-api';
 import type { ToolStore } from '../tools/tool-store';
 import { GENERAL_SECTION } from './setting-sections';
+import { useCloseOnBack } from './use-close-on-back';
 
 /** Where Settings opens: a section, and on the Plugins page, the group of plugins to scroll to. */
 export type SettingsPlace = { section: string; group?: PluginGroup };
@@ -16,14 +17,16 @@ export function useSettingsDoor(store: ToolStore) {
       }),
     [store],
   );
+  const close = useCallback(() => {
+    setPlace(undefined);
+  }, []);
+  useCloseOnBack(close);
   return {
     place,
     open: (next: SettingsPlace) => {
       setPlace(next);
     },
-    close: () => {
-      setPlace(undefined);
-    },
+    close,
   };
 }
 

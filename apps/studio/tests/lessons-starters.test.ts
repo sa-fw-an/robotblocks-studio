@@ -2,7 +2,7 @@ import { runHeadless } from '@rbs/engine';
 import { expect, test } from 'vitest';
 import { isLessonDone } from '../../../plugins/lessons/checks/check-lesson';
 import { LESSONS } from '../../../plugins/lessons/lessons';
-import { openLessonStep } from '../../../plugins/lessons/open-lesson';
+import { openLesson } from '../../../plugins/lessons/open-lesson';
 import { LEVEL_7 } from '../../../plugins/lessons/starters/level-7';
 import { addStack, fromStarter, snapIn } from '../../../plugins/lessons/tests/checks-projects';
 import { catalog } from '../src/catalog';
@@ -10,11 +10,27 @@ import { openProject, startTestBase } from './test-base';
 
 const EVERY_PLUGIN = catalog.map((entry) => entry.info.name);
 
-test('every lesson opens in the real program, replacing the blocks, and is not done before the learner starts', async () => {
+// The lessons plugin's api, in an app whose storage only opens the text it is given.
+async function startWithLessons() {
   const base = await startTestBase(EVERY_PLUGIN);
+  const opensNothing = () => Promise.reject(new Error('This storage opens nothing'));
+  base.setStorage({
+    saveFile: opensNothing,
+    readFile: opensNothing,
+    openAsNew: opensNothing,
+    replaceOpen: (projectText) => {
+      openProject(base, projectText);
+      return Promise.resolve();
+    },
+  });
+  return { base, api: base.kernel.apiFor('lessons') };
+}
+
+test('every lesson opens in the real program, replacing the blocks, and is not done before the learner starts', async () => {
+  const { base, api } = await startWithLessons();
 
   for (const lesson of LESSONS) {
-    base.program.apply(openLessonStep(base.program.read(), lesson));
+    await openLesson(api, lesson);
     const project = base.program.read();
 
     expect(Object.keys(project.blocks).sort()).toEqual(Object.keys(lesson.starter.blocks).sort());
@@ -22,18 +38,17 @@ test('every lesson opens in the real program, replacing the blocks, and is not d
   }
 });
 
-test('opening a lesson is one step that undo takes back', async () => {
-  const base = await startTestBase(EVERY_PLUGIN);
-  const [first, second] = LESSONS;
-  if (first === undefined || second === undefined) throw new Error('No lessons');
-  base.program.apply(openLessonStep(base.program.read(), first));
+test("a lesson has its own title, and none of the old project's settings", async () => {
+  const { base, api } = await startWithLessons();
+  const old = { ...base.program.read(), title: 'My long work', settings: { music: { bpm: 200 } } };
+  openProject(base, JSON.stringify(old));
+  const [lesson] = LESSONS;
+  if (lesson === undefined) throw new Error('No lessons');
 
-  base.program.apply(openLessonStep(base.program.read(), second));
-  base.program.undo();
+  await openLesson(api, lesson);
 
-  expect(Object.keys(base.program.read().blocks).sort()).toEqual(
-    Object.keys(first.starter.blocks).sort(),
-  );
+  expect(base.program.read().title).not.toBe('My long work');
+  expect(base.program.read().settings).toEqual({});
 });
 
 test('in lesson 7, a turtle that calls the setup action answers its signal without an error', async () => {

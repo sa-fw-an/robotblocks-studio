@@ -292,7 +292,6 @@
     "examples": {
       "title": "範例",
       "close": "關閉範例",
-      "intro": "選一個範例，打開它的副本當作新專案。",
       "missingBlocks": "它的一些積木還沒有加入這個 App",
       "openFailed": "這個範例打不開。請確認你有連上網路，然後再試一次。",
       "search": "尋找範例",

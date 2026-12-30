@@ -27,7 +27,8 @@ export type FileOpener = {
 export type ReadFileResult = { project: Project } | { problem: string };
 
 /** Runs just before Replace puts another project into the open one, so a plugin can keep a copy of the open one first.
-    `title` is the title of the project about to come in. The app waits for it before replacing. */
+    `title` is the title of the project about to come in. The app waits for it before replacing. Reject when no copy
+    could be kept: the app then puts the old project in Recently deleted. */
 export type ReplaceKeeper = (opening: { title: string }) => Promise<void>;
 
 /** Opening other kinds of files through the app's one Open a file…, and the open project's own save file. */
@@ -45,6 +46,8 @@ export type FilesApi = {
   openProject(file: { bytes: Uint8Array; title: string }): Promise<boolean>;
   /** Opens project.json text as a project of its own in My Projects, with a new id and no question. The project open before stays there. Store the files it names with `api.assets.store` first. */
   openAsNew(projectText: string): Promise<void>;
+  /** Puts project.json text in place of the open project, the way Replace does, with no question: ask first. The old project is kept, by a `beforeReplace` keeper or in Recently deleted. Rejects, changing nothing, when there is no room to keep it. */
+  replaceOpen(projectText: string): Promise<void>;
   /** Draws a project's blocks as the editor shows them, as SVG text in the theme's colours now. The project need not be the open one, like one from `readFile`. Show it as an image, never as HTML in the page. */
   blocksPicture(project: Project): string;
 };

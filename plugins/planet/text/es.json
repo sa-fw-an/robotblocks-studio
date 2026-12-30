@@ -362,6 +362,7 @@
     "tooBig": "El proyecto es demasiado grande para compartir. Prueba con menos sonidos o imágenes.",
     "notOurs": "Ese proyecto no se hizo con esta aplicación, así que no se puede abrir aquí.",
     "badVersion": "Ese momento no se puede leer.",
+    "notKept": "Tu navegador no pudo guardar un punto de guardado de tu trabajo, así que nada cambió. Puede que no tenga espacio.",
     "noGoingBack": "Volver atrás necesita el plugin Puntos de guardado. Abre el momento en su lugar.",
     "tooManyWaiting": "Ya hay 5 guardados esperando. Conéctate para enviarlos primero.",
     "stillWaiting": "Este proyecto espera a estar en línea primero.",

@@ -2,6 +2,8 @@ import type { Program } from '@rbs/program';
 import type { ProjectSource } from '../project-source';
 import type { SaveState } from '../storage';
 import type { Database } from './database';
+import { isQuotaError, unlessDiskFull } from './disk-full';
+import type { LastMomentCopies } from './last-moment-copy';
 import { projectWrites } from './project-store';
 
 const QUIET_MS = 1000;
@@ -13,6 +15,12 @@ export type Autosave = {
   flush(): Promise<void>;
   /** The same, but a full disk doesn't reject. Only for when the open project stays in memory. */
   saveInBackground(): Promise<void>;
+  /** Stores the whole open project now, changed or not, like after it opens or gets a new name. Rejects if it can't. */
+  saveAll(): Promise<void>;
+  /** Lets go of a change that is not stored yet: its project is being deleted. */
+  dropWaitingChange(): void;
+  /** Whether the open project is stored now, as `onSaveState` said last. */
+  readSaveState(): SaveState;
   /** True while a change here is not stored yet. */
   hasWaitingChange(): boolean;
   onSaveState(listener: (state: SaveState) => void): () => void;
@@ -23,6 +31,8 @@ export type AutosaveParts = {
   source: ProjectSource;
   program: Pick<Program, 'save' | 'setModified' | 'setAppVersion'>;
   appVersion: string;
+  // The copies of a change made just before the page goes away.
+  copies: Pick<LastMomentCopies, 'keep' | 'forget'>;
 };
 
 // Never the very time the project was made, as that would say it is still untouched.
@@ -32,24 +42,13 @@ function changeTime(created: string): string {
   return new Date(now.getTime() + 1).toISOString();
 }
 
-/** True when a write failed because the browser's storage is full. */
-export function isQuotaError(error: unknown): boolean {
-  return error instanceof DOMException && error.name === 'QuotaExceededError';
-}
-
-// A full disk is told by the save state: the notification offers a download.
-async function unlessDiskFull(saving: Promise<void>): Promise<void> {
-  try {
-    await saving;
-  } catch (error) {
-    if (!isQuotaError(error)) throw error;
-  }
-}
-
 function makeSaveStates() {
   const listeners = new Set<(state: SaveState) => void>();
+  let lastState: SaveState = 'saved';
   return {
+    read: () => lastState,
     tell(state: SaveState): void {
+      lastState = state;
       for (const listener of listeners) listener(state);
     },
     listen(listener: (state: SaveState) => void): () => void {
@@ -78,66 +77,134 @@ function makeSaveTimers(save: () => Promise<void>) {
       quietTimer = setTimeout(() => void save(), QUIET_MS);
       longestTimer ??= setTimeout(() => void save(), LONGEST_WAIT_MS);
     },
+    tryAgainLater(): void {
+      longestTimer ??= setTimeout(() => void save(), LONGEST_WAIT_MS);
+    },
   };
 }
 
 // Phones and tablets kill hidden tabs without warning. A window that loses the focus stays visible, but its project may
-// be open in the window the user goes to.
-function saveWhenPageIsLeft(save: () => Promise<void>): void {
+// be open in the window the user goes to. A save may not finish once the page is gone, so a copy is kept at once too.
+function saveWhenPageIsLeft(save: () => Promise<void>, keepCopy: () => boolean): void {
+  const leave = () => {
+    keepCopy();
+    void save();
+  };
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') void save();
+    if (document.visibilityState === 'hidden') leave();
   });
-  window.addEventListener('pagehide', () => void save());
+  window.addEventListener('pagehide', leave);
   window.addEventListener('blur', () => void save());
 }
 
-function writeChangeTime({ program, source }: AutosaveParts): void {
-  program.setModified(changeTime(source.read().created));
+// A page that can keep its work never asks.
+function askBeforeLosingWork(canLoseWork: () => boolean): void {
+  window.addEventListener('beforeunload', (event) => {
+    if (canLoseWork()) event.preventDefault();
+  });
+}
+
+// Counts the changes made and the ones stored: a change is stored only once its write has worked, so a failed or
+// unfinished save is written again.
+function makeChangeCount() {
+  let made = 0;
+  let stored = 0;
+  return {
+    read: () => made,
+    add(): void {
+      made += 1;
+    },
+    setStored(count: number): void {
+      stored = count;
+    },
+    isWaiting: () => stored !== made,
+  };
+}
+
+// Writes the open project to the database, or to a copy as the page goes away.
+function makeSaver(parts: AutosaveParts, changes: ReturnType<typeof makeChangeCount>) {
+  const { program, source, copies } = parts;
+  let hasNewEdit = false;
+  function writeChangeTime(): void {
+    program.setModified(changeTime(source.read().created));
+  }
+  return {
+    markEdit(): void {
+      // At once, not only at the save, so Home shows a project as changed straight after its first edit.
+      writeChangeTime();
+      hasNewEdit = true;
+      changes.add();
+    },
+    async store(): Promise<void> {
+      const savedCount = changes.read();
+      // Opening or renaming a project must not change its last-changed time.
+      if (hasNewEdit) writeChangeTime();
+      hasNewEdit = false;
+      program.setAppVersion(parts.appVersion);
+      await parts.database.write(projectWrites(program.save()));
+      changes.setStored(savedCount);
+      if (!changes.isWaiting()) copies.forget(source.read().id);
+    },
+    // True when the waiting change, if any, is safe should the page go away now.
+    keepCopy(): boolean {
+      if (!changes.isWaiting()) return true;
+      program.setAppVersion(parts.appVersion);
+      return copies.keep(source.read().id, program.save());
+    },
+    drop(): void {
+      changes.setStored(changes.read());
+      hasNewEdit = false;
+      copies.forget(source.read().id);
+    },
+  };
 }
 
 /** Starts autosave: 1 s after the last change, at least every 5 s while changes go on, and when the tab is left. */
 export function startAutosave(parts: AutosaveParts): Autosave {
   const saveStates = makeSaveStates();
+  const changes = makeChangeCount();
+  const saver = makeSaver(parts, changes);
   const saveInBackground = () => unlessDiskFull(flush());
   const timers = makeSaveTimers(saveInBackground);
-  let changeCount = 0;
-  let storedChangeCount = 0;
 
   async function saveNow(): Promise<void> {
     timers.clear();
-    const savedChangeCount = changeCount;
-    saveStates.tell('saving');
-    writeChangeTime(parts);
-    parts.program.setAppVersion(parts.appVersion);
+    // While the disk stays full, each new try leaves "Not saved" in place.
+    if (saveStates.read() !== 'failed') saveStates.tell('saving');
     try {
-      await parts.database.write(projectWrites(parts.program.save()));
+      await saver.store();
     } catch (error) {
       saveStates.tell('failed');
+      if (isQuotaError(error)) timers.tryAgainLater();
       throw error;
     }
-    storedChangeCount = savedChangeCount;
     saveStates.tell('saved');
   }
-
-  // A change counts as stored only once its write has worked, so a failed or unfinished save is written again.
-  const hasWaitingChange = () => storedChangeCount !== changeCount;
   async function flush(): Promise<void> {
-    if (hasWaitingChange()) await saveNow();
+    if (changes.isWaiting()) await saveNow();
   }
 
-  // Only edits are saved: opening or renaming a project must not change its last-changed time.
   parts.source.subscribe((update) => {
     if (update.kind !== 'changed') return;
-    // At once, not only at the save, so Home shows a project as changed straight after its first edit.
-    writeChangeTime(parts);
-    changeCount += 1;
+    saver.markEdit();
     timers.schedule();
   });
-  saveWhenPageIsLeft(saveInBackground);
+  saveWhenPageIsLeft(saveInBackground, () => saver.keepCopy());
+  askBeforeLosingWork(() => !saver.keepCopy() || saveStates.read() === 'failed');
   return {
     flush,
     saveInBackground,
-    hasWaitingChange,
+    async saveAll() {
+      changes.add();
+      await saveNow();
+    },
+    dropWaitingChange() {
+      timers.clear();
+      saver.drop();
+      if (saveStates.read() === 'failed') saveStates.tell('saved');
+    },
+    readSaveState: saveStates.read,
+    hasWaitingChange: changes.isWaiting,
     onSaveState: (listener) => saveStates.listen(listener),
   };
 }

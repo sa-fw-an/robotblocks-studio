@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
-import { isQuotaError } from './autosave';
+import { isQuotaError } from './disk-full';
 import { OpenerProblem } from './open-any-file';
 import type { DeletedProject } from './deleted-projects';
 import type { ProjectStorage } from './project-storage';
@@ -15,6 +15,9 @@ export function fileProblemText(error: unknown, findText: FindText): string {
   if (isQuotaError(error)) return findText('storage.full');
   throw error;
 }
+
+/** Up to this many projects are easy to see at a glance; more get a search box. The open one doesn't count. */
+export const MOST_WITHOUT_SEARCH = 6;
 
 type MyProjectsParts = {
   storage: ProjectStorage;

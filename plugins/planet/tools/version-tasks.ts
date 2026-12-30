@@ -150,7 +150,9 @@ async function restore(
   if (!save.isOk) return readProblem(parts, target.repoName, save.problem);
   const saveFile = textToSave(save.value);
   if (saveFile === undefined) return 'problems.notOurs';
-  const problem = await restorer.restore(saveFile);
+  // It rejects when the work before it can't be kept, and then nothing changed.
+  const problem = await restorer.restore(saveFile).catch(() => 'notKept');
+  if (problem === 'notKept') return 'problems.notKept';
   if (problem === 'otherOpen') return OTHER_OPEN;
   return problem === undefined ? undefined : 'problems.badVersion';
 }

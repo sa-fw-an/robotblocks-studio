@@ -129,6 +129,7 @@ async function startWindowParts(options: WindowOptions) {
     channelName: 'window-test',
     appVersion: '0.1.0',
     onOpenElsewhere: () => undefined,
+    onOpenOnlyHere: () => undefined,
     messages: kernel.messages,
     replaceKeepers: () => listReplaceKeepers(kernel.registry),
     firstBlocks: options.firstBlocks,

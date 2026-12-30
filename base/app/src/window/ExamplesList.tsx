@@ -6,6 +6,7 @@ import type { Position } from '@rbs/plugin-api';
 import { ProjectFileError } from '@rbs/program';
 import type { Announcer } from '../access/announcer';
 import type { FindText } from '../find-text';
+import { isQuotaError } from '../storage/disk-full';
 import type { ProjectStorage } from '../storage/index';
 import { openAsChosen } from '../storage/open-choice';
 import { useOpening } from '../storage/use-opening';
@@ -25,9 +26,10 @@ type ExamplesListProps = {
 };
 
 // Reading an example fetches its file, which fails offline if this browser hasn't kept it yet.
-// The browser says a fetch failed with a TypeError. Any other error is a bug, so it has no words.
+// The browser says a fetch failed with a TypeError. A full disk has no room for a copy of the open project.
 function problemText(error: unknown, findText: FindText): string | undefined {
   if (error instanceof ProjectFileError) return findText(`storage.fileProblems.${error.problem}`);
+  if (isQuotaError(error)) return findText('storage.full');
   if (error instanceof TypeError) return findText('window.examples.openFailed');
   return undefined;
 }
