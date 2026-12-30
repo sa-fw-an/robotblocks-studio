@@ -27,6 +27,7 @@
     "run": {
       "play": "Embopu",
       "stop": "Joko",
+      "pause": "Mombyta",
       "step": "Pykue",
       "slow": "Mbegue"
     },
