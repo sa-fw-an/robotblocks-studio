@@ -98,9 +98,15 @@ function makeThread(id: number, name: string): LiveThread {
 
 // A message about a thread not heard starting yet still shows, under no name.
 function threadOf(score: LiveScore, id: number): LiveThread {
-  const found = score.threads.find((thread) => thread.id === id);
-  if (found !== undefined) return found;
   const thread = makeThread(id, '');
+  const last = score.threads.at(-1);
+  // Threads start in order, so a new one goes last with no search: a program can start thousands.
+  if (last === undefined || last.id < id) {
+    score.threads.push(thread);
+    return thread;
+  }
+  const found = score.threads.findLast((each) => each.id === id);
+  if (found !== undefined) return found;
   score.threads.push(thread);
   score.threads.sort((first, second) => first.id - second.id);
   return thread;

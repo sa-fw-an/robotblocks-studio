@@ -12,7 +12,7 @@ const keepers = new WeakMap<PluginApi, ScoreKeeper>();
 
 // No message says the meter the project starts in, or a stack's pickup, so both are read as its thread starts.
 function readThreadStart(api: PluginApi, score: LiveScore, startedAt: number): void {
-  const thread = score.threads.find((each) => each.id === score.startedCount);
+  const thread = score.threads.findLast((each) => each.id === score.startedCount);
   if (thread === undefined) return;
   thread.meter = api.services.get<MusicSettingsService>('music.settings').startingMusic().meter;
   thread.bars = startBars(undefined, barLengthOf(thread.meter));
