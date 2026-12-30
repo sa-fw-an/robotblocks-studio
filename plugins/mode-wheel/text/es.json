@@ -77,7 +77,7 @@
   "changeIt": "Cámbialo",
   "hint": "Haz clic en un paso de la rueda para añadirlo o quitarlo. Do siempre se queda.",
   "status": "{mode}: {count} notas, pasos {gaps}",
-  "made": "Bloques de modo creados. Deshacer los quita.",
+  "made": "Bloques de modo creados. Deshacer de la barra superior los quita.",
   "exportScala": "Guardar como archivo .scl",
   "exportJson": "Guardar como archivo .json",
   "importMode": "Importar un archivo .scl o .json",

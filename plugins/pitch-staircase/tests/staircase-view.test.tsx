@@ -147,7 +147,7 @@ test('after Save as action the status line says what it made and that undo takes
   fireEvent.click(screen.getByRole('button', { name: 'Save as action' }));
 
   expect(screen.getByRole('status').textContent).toBe(
-    'Made the pitch staircase action. Undo takes it back.',
+    'Made the pitch staircase action. Undo in the top bar takes it back.',
   );
 });
 

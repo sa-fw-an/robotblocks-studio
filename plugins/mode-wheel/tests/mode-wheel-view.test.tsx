@@ -153,7 +153,7 @@ test('after Make blocks the status line says what it made and that undo takes th
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(screen.getByRole('status').textContent).toBe(
-    'Made the mode blocks. Undo takes them back.',
+    'Made the mode blocks. Undo in the top bar takes them back.',
   );
 });
 

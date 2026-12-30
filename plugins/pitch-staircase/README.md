@@ -32,7 +32,7 @@ gives one stair. Without one there is a single stair at sol 3.
   **Play chord**, **Save as action** and **Undo**; a play action turns into Stop while it plays. The ratio
   boxes sit above the stairs, and the stairs share all the height the window has, in the pitch
   blocks' colour. The status line says how many stairs there are and what a click adds, that
-  a stair was refused, or, after **Save as action**, what it made and that Undo takes it back. In the tools list it is under Pitch and scales.
+  a stair was refused, or, after **Save as action**, what it made and that Undo in the top bar takes it back. In the tools list it is under Pitch and scales.
 - The stairs added are kept in the project for the tool block (`toolWindow.saveWork`,
   `saved-stairs.ts`). Closing the tool and opening it again from the same block brings them back,
   Undo too. When a block inside changes, only the stairs that grew from its stair go.

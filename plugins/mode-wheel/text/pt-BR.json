@@ -76,7 +76,7 @@
   "changeIt": "Mudar",
   "hint": "Clique em um passo da roda para colocar ou tirar. O do sempre fica.",
   "status": "{mode}: notas: {count}, passos {gaps}",
-  "made": "Os blocos de modo foram feitos. Desfazer tira eles de volta.",
+  "made": "Os blocos de modo foram feitos. Desfazer na barra de cima tira eles de volta.",
   "exportScala": "Salvar como arquivo .scl",
   "exportJson": "Salvar como arquivo .json",
   "importMode": "Importar um arquivo .scl ou .json",
