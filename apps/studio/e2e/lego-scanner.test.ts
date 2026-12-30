@@ -76,6 +76,16 @@ test('zoom in and out shows the percent and scans the picture again', async ({ p
   await expect(scanner.locator('[data-cell="0:0"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('a wide picture stays under the cells the scan read it into', async ({ page }) => {
+  const scanner = await openScanner(page);
+  await choosePicture(page, scanner);
+
+  const picture = await scanner.locator('.lego-scanner-picture').boundingBox();
+  const cells = await scanner.getByRole('group', { name: 'Notes', exact: true }).boundingBox();
+
+  expect(cells?.height).toBeCloseTo(picture?.height ?? 0, 0);
+});
+
 test('Save as .png file saves the grid as a PNG picture', async ({ page }) => {
   const scanner = await openScanner(page);
   await choosePicture(page, scanner);

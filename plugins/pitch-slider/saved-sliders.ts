@@ -1,4 +1,4 @@
-import { isList, isPlainObject } from '@rbs/plugin-api';
+import { isList, isPlainObject, matchKept } from '@rbs/plugin-api';
 import type { PlainValue } from '@rbs/plugin-api';
 import type { SlideStep } from './slide-path';
 
@@ -24,14 +24,15 @@ function isHertz(hz: PlainValue | undefined): hz is number {
   return typeof hz === 'number' && hz > 0;
 }
 
-// The kept frequencies, while the tool block's hertz blocks are as they were then; else the setup.
+// The kept frequency of each slider whose hertz block is as it was then; the others start from their block.
 function restoreSliders(kept: PlainValue | undefined, setup: readonly number[]): number[] {
-  if (!isPlainObject(kept) || JSON.stringify(kept.setup) !== JSON.stringify(setup)) {
-    return [...setup];
-  }
+  if (!isPlainObject(kept) || !isList(kept.setup) || !isList(kept.frequencies)) return [...setup];
   const { frequencies } = kept;
-  if (!isList(frequencies) || frequencies.length !== setup.length) return [...setup];
-  return frequencies.every(isHertz) ? [...frequencies] : [...setup];
+  const keptSliders = matchKept(kept.setup.map(String), setup.map(String));
+  return setup.map((startingHz, index) => {
+    const hz = frequencies[keptSliders[index] ?? -1];
+    return isHertz(hz) ? hz : startingHz;
+  });
 }
 
 // Kept work comes from a project file, so each step is checked before it is used.

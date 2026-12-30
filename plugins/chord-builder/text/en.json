@@ -16,6 +16,7 @@
   "stop": "Stop",
   "clear": "Clear",
   "makeBlocks": "Make blocks",
+  "updateBlocks": "Update blocks",
   "beatsPerBar": "Beats in a bar",
   "key": "Key",
   "keys": {
@@ -183,5 +184,6 @@
   "status": "{key}: {placed} of {beats} beats hold a chord",
   "playingStatus": "Playing bar {bar}, beat {beat}",
   "made": "Made the chord blocks. Undo takes them back.",
+  "updated": "Updated the chord blocks. Undo takes it back.",
   "cutOff": "Chords that no longer fit: {count}. They are kept, and come back with more beats or bars."
 }

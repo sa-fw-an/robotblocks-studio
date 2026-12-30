@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ToolActions, ToolStatusLine } from '@rbs/plugin-api';
 import type { PluginApi, ToolAction, ToolProps } from '@rbs/plugin-api';
@@ -8,8 +7,8 @@ import { BeatsPicker, ChordButtons, FamousPicker, KeyPicker } from './chord-pick
 import { countChords } from './progression';
 import type { Progression } from './progression';
 import { useChordBuilder } from './use-chord-builder';
+import type { Made } from './use-chord-builder';
 import { useProgressionPlayer } from './use-progression-player';
-import { makeChordBlocks } from './write-blocks';
 
 type Builder = ReturnType<typeof useChordBuilder>;
 type Player = ReturnType<typeof useProgressionPlayer>;
@@ -32,20 +31,14 @@ function playAction(api: PluginApi, builder: Builder, player: Player): ToolActio
   };
 }
 
-function makeBlocksAction(
-  { api, toolWindow }: ToolProps,
-  builder: Builder,
-  markMade: () => void,
-): ToolAction {
+// Make blocks, or Update blocks while the ones the tool made are still there.
+function makeBlocksAction(api: PluginApi, builder: Builder): ToolAction {
   return {
     name: 'makeBlocks',
-    label: api.text.find('makeBlocks'),
+    label: api.text.find(builder.isUpdate ? 'updateBlocks' : 'makeBlocks'),
     icon: 'blocks',
     isDisabled: !hasChords(builder.progression),
-    act: () => {
-      makeChordBlocks(api, builder.progression, toolWindow.openedFrom);
-      markMade();
-    },
+    act: builder.makeBlocks,
   };
 }
 
@@ -59,12 +52,12 @@ function clearAction(api: PluginApi, builder: Builder): ToolAction {
   };
 }
 
-// The words at the foot: the beat sounding while it plays, that the blocks are made, how many chords no longer fit, else the key and how many beats hold a chord.
+// The words at the foot: the beat sounding while it plays, that the blocks are made or updated, how many chords no longer fit, else the key and how many beats hold a chord.
 function statusWords(
   api: PluginApi,
   progression: Progression,
   sounding: number | undefined,
-  isMade: boolean,
+  made: Made | undefined,
 ): string {
   const { key, beatsPerBar, beats, cutOff } = progression;
   if (sounding !== undefined) {
@@ -73,7 +66,7 @@ function statusWords(
       .replace('{bar}', String(Math.floor(sounding / beatsPerBar) + 1))
       .replace('{beat}', String((sounding % beatsPerBar) + 1));
   }
-  if (isMade) return api.text.find('made');
+  if (made !== undefined) return api.text.find(made);
   const cutOffCount = countChords(cutOff);
   if (cutOffCount > 0) return api.text.find('cutOff').replace('{count}', String(cutOffCount));
   return api.text
@@ -101,17 +94,11 @@ export function ChordBuilderView(props: ToolProps): ReactNode {
   const builder = useChordBuilder(api, toolWindow);
   const player = useProgressionPlayer(api);
   const { progression } = builder;
-  // The made words stay until the progression changes, since every change makes a new progression.
-  const [madeProgression, setMadeProgression] = useState<Progression>();
-  const isMade = madeProgression === progression;
-  const markMade = () => {
-    setMadeProgression(progression);
-  };
   return (
     <div className="rbs-tool-recipe">
       <ToolActions
         main={playAction(api, builder, player)}
-        others={[makeBlocksAction(props, builder, markMade)]}
+        others={[makeBlocksAction(api, builder)]}
         more={{ label: api.text.find('more'), items: [clearAction(api, builder)] }}
       />
       <div className="rbs-tool-recipe-body chord-builder-body">
@@ -130,7 +117,7 @@ export function ChordBuilderView(props: ToolProps): ReactNode {
           placeOnBeat={builder.placeOnBeat}
         />
       </div>
-      <ToolStatusLine words={statusWords(api, progression, player.soundingBeat, isMade)} />
+      <ToolStatusLine words={statusWords(api, progression, player.soundingBeat, builder.made)} />
     </div>
   );
 }

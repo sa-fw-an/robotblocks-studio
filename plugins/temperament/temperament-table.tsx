@@ -47,8 +47,14 @@ function RatioCell({ api, index, step, edit }: CellProps): ReactNode {
   );
 }
 
+// A number that rounds to 0 is written without a minus sign.
+function centsText(cents: number): string {
+  const text = cents.toFixed(CENTS_DECIMALS);
+  return Number(text) === 0 ? (0).toFixed(CENTS_DECIMALS) : text;
+}
+
 function CentsCell({ api, index, step, edit }: CellProps): ReactNode {
-  const shown = step.cents.toFixed(CENTS_DECIMALS);
+  const shown = centsText(step.cents);
   return (
     <input
       key={shown}
@@ -72,8 +78,8 @@ function CentsCell({ api, index, step, edit }: CellProps): ReactNode {
 // the step is, like `mi 4 +13.7`.
 function nearestText(key: MusicKeyService, base: BasePitch, cents: number): string {
   const name = key.pitchWordsInProjectKey(semitonesOfBase(base) + nearestSemitone(cents));
-  const off = centsFromEqual(cents);
-  return `${name} ${off >= 0 ? '+' : ''}${off.toFixed(CENTS_DECIMALS)}`;
+  const off = centsText(centsFromEqual(cents));
+  return `${name} ${off.startsWith('-') ? '' : '+'}${off}`;
 }
 
 function StepRow(props: TableProps & { index: number; step: TemperamentStep }): ReactNode {
@@ -94,11 +100,7 @@ function StepRow(props: TableProps & { index: number; step: TemperamentStep }): 
       </th>
       <td>{edit === undefined ? step.ratioText : <RatioCell {...cellProps} edit={edit} />}</td>
       <td>
-        {edit === undefined ? (
-          step.cents.toFixed(CENTS_DECIMALS)
-        ) : (
-          <CentsCell {...cellProps} edit={edit} />
-        )}
+        {edit === undefined ? centsText(step.cents) : <CentsCell {...cellProps} edit={edit} />}
       </td>
       <td>{(props.baseHz * step.ratio).toFixed(HERTZ_DECIMALS)}</td>
       <td>{nearestText(api.services.get<MusicKeyService>('music.key'), props.base, step.cents)}</td>

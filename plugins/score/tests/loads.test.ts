@@ -22,6 +22,7 @@ const MUSIC_SETTINGS: MusicSettingsService = {
     meter: { beatsPerBar: 4, beatValue: makeFraction(1, 4) },
     key: { tonic: 'C', mode: 'major' },
     a4: 440,
+    instrument: 'sound.electronic-synth',
   }),
 };
 

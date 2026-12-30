@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import type { EditStep, PluginApi, ToolWindow } from '@rbs/plugin-api';
+import { showMade, useRedrawOnProjectChange } from '@rbs/plugin-api';
+import type { EditStep, PlainValue, PluginApi, ToolWindow } from '@rbs/plugin-api';
 import type { ToolsService } from '../tools/services';
 import { chordInMode, chordNames } from './chords';
 import { fillWith } from './famous-progressions';
@@ -13,12 +14,17 @@ import {
   countBars,
   FIRST_BEATS_PER_BAR,
   fitBars,
+  madeBlocksOf,
   placeChord,
   progressionToSave,
   readSavedProgression,
 } from './progression';
 import type { Progression } from './progression';
 import { readBarCount, readSetupKey } from './read-setup';
+import { writeChordsStep } from './write-blocks';
+
+/** What the last Make blocks did: added new blocks, or changed the ones there. */
+export type Made = 'made' | 'updated';
 
 const FIRST_KEY: Key = { tonic: 'C', mode: 'major' };
 
@@ -39,17 +45,41 @@ function startProgression(api: PluginApi, toolWindow: ToolWindow): Progression {
   return fitBars(started, barCount, started.beatsPerBar);
 }
 
+// The blocks made from the progression, and what writes them again.
+function useMakeBlocks(api: PluginApi, toolWindow: ToolWindow, progression: Progression) {
+  // Those blocks may be deleted while the tool is open.
+  useRedrawOnProjectChange(api);
+  const [ids, setIds] = useState<PlainValue>(() => madeBlocksOf(toolWindow.savedWork));
+  const [last, setLast] = useState<{ made: Made; from: Progression }>();
+  const old = api.services.get<ToolsService>('tools').stillMade(api.program.read(), ids);
+  return {
+    ids,
+    isUpdate: old.length > 0,
+    // The made words stay until the progression changes, since every change makes a new progression.
+    made: last?.from === progression ? last.made : undefined,
+    makeBlocks: () => {
+      const written = writeChordsStep(api, progression, old, toolWindow.openedFrom);
+      toolWindow.saveWork(progressionToSave(progression, written.made), written.step);
+      setIds(written.made);
+      setLast({ made: old.length > 0 ? 'updated' : 'made', from: progression });
+      showMade(api, written.made);
+    },
+  };
+}
+
 /** The progression the tool shows, the chord picked to place next, and the changes a person makes. */
 export function useChordBuilder(api: PluginApi, toolWindow: ToolWindow) {
   const [progression, setProgression] = useState(() => startProgression(api, toolWindow));
   const [picked, setPicked] = useState<ChordName>(() => chordNames(progression.key.mode)[0] ?? '');
+  const { ids, ...making } = useMakeBlocks(api, toolWindow, progression);
   // Each change is kept for this tool block, so closing and opening the tool from it brings it back.
   // With a step that also changes a block, one undo takes back both.
   const change = (next: Progression, step?: EditStep) => {
     setProgression(next);
-    toolWindow.saveWork(progressionToSave(next), step);
+    toolWindow.saveWork(progressionToSave(next, ids), step);
   };
   return {
+    ...making,
     progression,
     picked,
     pick: (chord: ChordName) => {

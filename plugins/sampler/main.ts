@@ -3,13 +3,14 @@ import type { SoundService } from '../sound/services';
 import customSampleBlock from './blocks/custom-sample';
 import sampleInstrumentBlock from './blocks/sample-instrument';
 import samplerBlock from './blocks/sampler';
-import { adjustIncoming } from './incoming';
+import { adjustIncoming, followNewNames } from './incoming';
 import { forgetAddedSamples, forgetFileAddresses, registerSamples } from './register-samples';
 import { SamplerTool } from './tools/sampler-tool';
 
 export default definePlugin({
   blocks: [samplerBlock, sampleInstrumentBlock, customSampleBlock],
   adjustIncoming,
+  addToStep: followNewNames,
   templates: [
     // The sampler block with a sound file sample inside, as our sample instrument.
     {

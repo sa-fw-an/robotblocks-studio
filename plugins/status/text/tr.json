@@ -11,6 +11,7 @@
   "nothingRunning": "Hiçbir şey çalışmıyor. Her kaplumbağanın değerlerini burada görmek için Çal'a bas.",
   "caption": "Program çalışırken her kaplumbağanın değerleri",
   "thread": "Kaplumbağa",
+  "turtleNumber": "kaplumbağa {number}",
   "time": "Zaman (sn)",
   "yes": "evet",
   "no": "hayır",

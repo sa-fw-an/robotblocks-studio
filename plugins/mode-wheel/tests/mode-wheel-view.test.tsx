@@ -106,6 +106,7 @@ test('Make blocks writes one define-mode block in one edit step', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(record.applied).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.applied[0]?.label).toBe('mode-wheel.steps.makeMode');
   const [defineMode] = record.written[0] ?? [];
   expect(defineMode?.name).toBe('music.define-mode');
@@ -152,7 +153,7 @@ test('after Make blocks the status line says what it made and that undo takes th
   fireEvent.click(screen.getByRole('button', { name: 'Make blocks' }));
 
   expect(screen.getByRole('status').textContent).toBe(
-    'Made the mode blocks. Undo takes them back.',
+    'Made the mode blocks. Undo in the top bar takes them back.',
   );
 });
 

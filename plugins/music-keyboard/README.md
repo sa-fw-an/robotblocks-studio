@@ -49,7 +49,7 @@ keys from C4 to C5.
   sound stops when the tool closes. Keys pressed within 100 ms of each other are one chord.
 - The tempo box starts at the tempo of the first `music.set-tempo` in the mouth, else the project's (from music's `music.tempo` service). Lengths are
   read at the tempo in the box and rounded to the nearest sixteenth note, at least one; a gap of a
-  sixteenth or more becomes a rest.
+  sixteenth or more becomes a rest, a whole note at most.
 - The recorded notes show as a table in a line: each note's keys (or "rest"), a list
   to pick its length from 1/16 to 1/1, **Split** (two equal halves; only when each half is a whole
   number of sixteenths) and **Delete**. An edit keeps the notes as shown, so notes played after it

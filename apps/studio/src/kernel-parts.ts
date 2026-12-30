@@ -11,6 +11,7 @@ export function makeProgramSetup(kernel: Kernel): ProgramSetup {
       upgrades: contents.upgrades ?? [],
       repairPlaceholders: contents.repairPlaceholders,
       adjustIncoming: contents.adjustIncoming,
+      addToStep: contents.addToStep,
     })),
     findBlock: (fullName) => kernel.registry.blocks.get(fullName),
     send: (name, data) => {

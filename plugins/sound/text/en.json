@@ -8,6 +8,7 @@
     "pausedByDevice": "Sound was paused. Tap to turn it back on."
   },
   "notLoaded": "Couldn't load some sounds.",
+  "noInstrument": "There's no sound called {name}, so a simple synth plays instead.",
   "picker": {
     "label": "Instrument",
     "families": "Kind of instrument",

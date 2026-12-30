@@ -24,6 +24,7 @@ import type { ShownTemperament } from './temperament-steps';
 import { TemperamentTable } from './temperament-table';
 import './temperament.css';
 import { useCustomEdits } from './use-custom-edits';
+import type { EditProblem } from './use-custom-edits';
 import { usePlayAll } from './use-play-all';
 import { usePreview } from './use-preview';
 
@@ -154,10 +155,10 @@ function statusWords(api: PluginApi, { choice, steps, baseHz, isMade }: Temperam
     .replace('{hertz}', baseHz.toFixed(HERTZ_DECIMALS));
 }
 
-// A .scl file that can't be read says so first; else a custom change music refused says why.
-function problemWords(api: PluginApi, scalaProblem: string, isRefused: boolean): string {
+// A .scl file that can't be read says so first; else a custom change that was not made says why.
+function problemWords(api: PluginApi, scalaProblem: string, problem?: EditProblem): string {
   if (scalaProblem !== '') return scalaProblem;
-  return isRefused ? api.text.find('refused') : '';
+  return problem === undefined ? '' : api.text.find(problem);
 }
 
 // The circle beside the table of steps; while Play all plays, both mark the step sounding.
@@ -203,7 +204,7 @@ function TemperamentBody({ api, temperament, scala }: BodyProps): ReactNode {
       <TemperamentChoices api={api} choice={choice} change={change} />
       {scala.picker}
       <p role="alert" className="temperament-problem">
-        {problemWords(api, scala.problem, edit.isRefused)}
+        {problemWords(api, scala.problem, edit.problem)}
       </p>
       <StepsShown temperament={temperament} api={api} />
       {isChangeable && (

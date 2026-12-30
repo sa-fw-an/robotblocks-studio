@@ -76,7 +76,7 @@
   "changeIt": "Ändern",
   "hint": "Klicke auf eine Stufe am Rad, um sie hinzuzufügen oder wegzunehmen. Do bleibt immer.",
   "status": "{mode}: {count} Noten, Schritte {gaps}",
-  "made": "Die Modus-Blöcke sind gemacht. Rückgängig nimmt sie zurück.",
+  "made": "Die Modus-Blöcke sind gemacht. Rückgängig in der oberen Leiste nimmt sie zurück.",
   "exportScala": "Als .scl-Datei speichern",
   "exportJson": "Als .json-Datei speichern",
   "importMode": "Eine .scl- oder .json-Datei importieren",

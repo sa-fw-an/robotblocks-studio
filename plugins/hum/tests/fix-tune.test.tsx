@@ -123,6 +123,7 @@ test('Make blocks writes the tune spelled for the key, and then the button updat
   press('Make blocks');
 
   const [blocks = []] = hum.record.written;
+  expect(hum.record.shown).toEqual(['new1']);
   expect(blocks.map(({ name }) => name)).toEqual([
     'music.set-tempo',
     ...NOTES.map(() => 'music.note'),

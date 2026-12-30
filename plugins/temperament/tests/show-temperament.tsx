@@ -21,6 +21,8 @@ export { JUST_C4_HZ } from './tuning-stand-in';
 export type ToolRecord = TuningRecord & {
   applied: EditStep[];
   written: NewBlock[][];
+  // The blocks it asked the editor to show.
+  shown: string[];
   played: Omit<NoteBooking, 'at'>[];
   unsavedWork: boolean[];
   /** Sends `program.changed`, as the Program does after each edit step. */
@@ -40,7 +42,7 @@ function fakeTools(setup: FoundBlock[], record: ToolRecord): ToolsService {
     listSetup: () => setup,
     addStackStep: (_project, blocks, label) => {
       record.written.push([...blocks]);
-      return { label, source: 'tool', changes: [], focus: [] };
+      return { label, source: 'tool', changes: [], focus: ['new1'] };
     },
     writeAgainStep: notInThisFake,
     stillMade: notInThisFake,
@@ -116,6 +118,7 @@ function startTool(
 ) {
   const base = makeBaseStandIns();
   base.findText = findEnglish;
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => project,
@@ -157,6 +160,7 @@ async function showWith(
 function makeRecord(custom: string[], octave: string, named: NamedStandIn[]): ToolRecord {
   return {
     applied: [],
+    shown: [],
     custom,
     octave,
     named,

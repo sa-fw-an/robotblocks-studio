@@ -20,6 +20,8 @@ import { ImportView } from '../tools/import-view';
  * and the tool windows it asked the app to open. */
 export type ToolRecord = {
   applied: EditStep[];
+  // The blocks it asked the editor to show.
+  shown: string[];
   added: NewBlock[][][];
   announced: string[];
   unsavedWork: boolean[];
@@ -42,7 +44,12 @@ function notInThisFake(): never {
 }
 
 function fakeTools(record: ToolRecord): ToolsService {
-  const step = (label: string): EditStep => ({ label, source: 'tool', changes: [], focus: [] });
+  const step = (label: string): EditStep => ({
+    label,
+    source: 'tool',
+    changes: [],
+    focus: ['new1'],
+  });
   return {
     listSetup: () => [],
     addStackStep: (_project, _blocks, label) => step(label),
@@ -91,6 +98,7 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
   base.findText = findEnglish;
   base.announce = (key) => record.announced.push(key);
   base.tools.open = (name) => record.openedTools.push(name);
+  base.tools.showBlock = (id) => record.shown.push(id);
   base.program = {
     ...base.program,
     read: () => PROJECT,
@@ -117,6 +125,7 @@ function startTool(record: ToolRecord, songs: Record<string, SongsRead>) {
 export async function startImport(songs: Record<string, SongsRead>) {
   const record: ToolRecord = {
     applied: [],
+    shown: [],
     added: [],
     announced: [],
     unsavedWork: [],

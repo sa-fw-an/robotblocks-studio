@@ -156,6 +156,7 @@ test('Add to project adds only the chosen parts, in one edit step', async () => 
 
   expect(record.applied.map((step) => step.label)).toEqual(['import-song.steps.import']);
   expect(record.added).toHaveLength(1);
+  expect(record.shown).toEqual(['new1']);
   expect(record.added[0]?.map((stack) => stack[0]?.slots?.name)).toEqual(['Tune']);
   expect(record.unsavedWork).toEqual([true, false]);
 });
