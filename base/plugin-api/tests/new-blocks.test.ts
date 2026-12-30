@@ -122,18 +122,19 @@ test('in an empty project the first stack goes near the corner', () => {
   });
 });
 
-test('a unique slot takes the first free text, ignoring case, among the project and this step', () => {
+test('a unique slot takes the first free text by the name rule, among the project and this step', () => {
   const project = makeProject();
   project.blocks.a1 = { name: 'toy.group', slots: { name: 'Stair' } };
   project.blocks.a2 = { name: 'toy.group', slots: { name: 'stair1' } };
   project.blocks.a3 = { name: 'toy.other', slots: { name: 'song' } };
+  project.blocks.a4 = { name: 'toy.group', slots: { name: 'my  verse' } };
   const group = (name: string) => ({ name: 'toy.group', slots: { name }, uniqueSlot: 'name' });
 
   const step = newStacksStep(project, {
     label: 'toy.write',
     idStart: 'new',
-    stacks: [[group('stair')], [group('stair')], [group('song')]],
+    stacks: ['stair', 'stair ', 'song', 'my verse'].map((name) => [group(name)]),
   });
 
-  expect(addedNames(step)).toEqual(['stair2', 'stair3', 'song']);
+  expect(addedNames(step)).toEqual(['stair2', 'stair 1', 'song', 'my verse1']);
 });
