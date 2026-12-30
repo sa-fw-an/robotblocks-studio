@@ -22,6 +22,11 @@
   padding: 0;
 }
 
+.rbs-examples-bar p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .rbs-dialog .rbs-examples-bar .rbs-tool-choices button {
   margin: 0;
 }
@@ -58,8 +63,22 @@
   text-align: start;
 }
 
+/* Over the picture, so the card keeps its size. It waits a moment, so a quick opening shows nothing. */
+.rbs-example-opening {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-start: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--rbs-radius-badge);
+  background: var(--ui-panel);
+  font-size: var(--rbs-text-sm);
+  animation: rbs-fade 1ms 300ms backwards;
+}
+
 /* The pictures are drawn on a white stage, so each theme dims them as it dims its own stage. */
 .rbs-example-picture {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;

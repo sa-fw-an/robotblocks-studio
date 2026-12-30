@@ -189,3 +189,15 @@ test('Escape while renaming in My Projects stops the renaming and leaves the dia
   expect(screen.queryByLabelText('Project name')).toBeNull();
   expect(screen.getByRole('dialog', { name: 'My Projects' })).toBeTruthy();
 });
+
+test('the example that is loading says so on its card', async () => {
+  const slow = { ...makeExample('Swim', false), read: () => new Promise<string>(() => undefined) };
+  await showWindow({ examples: [slow, makeExample('Clap', false)] });
+  const dialog = openExamples();
+
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Swim' }));
+
+  const card = await within(dialog).findByRole('button', { name: 'Opening… Swim' });
+  expect(card.getAttribute('aria-busy')).toBe('true');
+  expect(within(dialog).getAllByText('Opening…')).toHaveLength(1);
+});

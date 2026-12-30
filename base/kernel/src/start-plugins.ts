@@ -114,8 +114,7 @@ function registerAll(state: KernelState, downloads: Download[]): LoadedPlugin[] 
     if (need !== undefined) {
       turnOff(state, { plugin: info.name, reason: 'needOff', need });
     } else if (contents === undefined) {
-      // A failed download counts as a crash in start.
-      turnOff(state, { plugin: info.name, reason: 'crashed', error });
+      turnOff(state, { plugin: info.name, reason: 'notDownloaded', error });
     } else {
       registerOne(state, loaded, { info, contents, isStarting: false });
     }
