@@ -2,28 +2,9 @@ import type { PluginApi } from '@rbs/plugin-api';
 import type { MyProject } from '../planet-memory';
 import type { Offer } from '../read-versions';
 import { saveToText, textToSave } from '../save-text';
-import { closeOffer, makeBranch, offerChanges } from '../version-calls';
+import { closeOffer, offerChanges } from '../version-calls';
 import { openAndWatch, openSaveFile, trackIfMine, withOwned } from './task-parts';
 import type { TaskParts } from './task-parts';
-
-/** A branch name GitHub takes: letters, numbers, dashes and dots, with no spaces. */
-export function branchNameFor(typed: string): string {
-  return typed
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9._-]+/g, '-')
-    .replace(/^[-.]+|[-.]+$/g, '');
-}
-
-/** Make a branch: a second line of versions of a project of mine, from its newest version. */
-export async function branchTask(parts: TaskParts, target: MyProject, typed: string) {
-  const name = branchNameFor(typed);
-  if (name === '') return 'problems.badInput';
-  return withOwned(parts, target, async (owned) => {
-    const answer = await makeBranch(parts.server, owned, name);
-    return answer.isOk ? 'done.branched' : answer.problem;
-  });
-}
 
 /** Offer my changes: asks the project a remix of mine came from to take the open project, as a pull request. */
 export async function offerTask(parts: TaskParts, target: MyProject) {

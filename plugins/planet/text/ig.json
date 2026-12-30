@@ -116,7 +116,6 @@
     "waitingNote": "{count} echekwara ebe a na-eche ijikọ. {room} ọzọ nwere ike ichere.",
     "share": "Kesaa na Planet…",
     "hide": "Wepụ na Planet…",
-    "branch": "Mee alaka…",
     "duplicate": "Megharịa",
     "offer": "Nye mgbanwe m…",
     "download": "Budata",
@@ -219,14 +218,6 @@
     "confirm": "Kọọ",
     "cancel": "Kagbuo"
   },
-  "branchDialog": {
-    "title": "Mee otu alaka",
-    "body": "Alaka bụ ahịrị oge nke abụọ maka “{title}”, na-amalite n'oge ya kachasị ọhụrụ, iji nwalee echiche.",
-    "name": "Aha alaka",
-    "hint": "drum-ọsọ-ọsọ",
-    "confirm": "Mee alaka",
-    "cancel": "Kagbuo"
-  },
   "offerDialog": {
     "title": "Nye mgbanwe gị?",
     "body": "Ọrụ mepere emepe na-aga na “{title}”, ọrụ e si na ya mee nke gị, dị ka mgbanwe onye mere ya nwere ike ịnara.",
@@ -271,7 +262,6 @@
     "wentBack": "Alaghachila n'oge ahụ. Wepu na-eweghachi mgbanwe gị.",
     "cleared": "Ewepụla mgbanwe gị. Wepu na-eweghachi ha.",
     "removed": "E wepụla ya.",
-    "branched": "Emeela alaka.",
     "offered": "Enyela mgbanwe gị. Onye mere ya nwere ike ịnara ha.",
     "offerClosed": "Ajụrụ mgbanwe ahụ.",
     "signedIn": "I banyela.",

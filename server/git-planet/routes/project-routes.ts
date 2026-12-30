@@ -2,7 +2,6 @@ import express from 'express';
 import type { Router } from 'express';
 import { handleChangeDetails } from '../controllers/change-details.ts';
 import { handleCloseOffer } from '../controllers/close-offer.ts';
-import { handleCreateBranch } from '../controllers/create-branch.ts';
 import { handleCreateProject } from '../controllers/create-project.ts';
 import { handleDeleteProject } from '../controllers/delete-project.ts';
 import { handleDownloadProject } from '../controllers/download-project.ts';
@@ -149,7 +148,6 @@ function addChanges(router: Router, { checkFirst, withSave }: SaveGate, share: D
   router.put('/edit', change, save, withSave(weighEdit, forOwner(handleEditProject)));
   router.post('/create-pr', change, offer, withSave(weighOffer, forOwner(handleCreatePR)));
   router.post('/closePR', change, body, forOwner(handleCloseOffer));
-  router.post('/createBranch', change, body, forOwner(handleCreateBranch));
   router.put('/details', change, body, forOwner(handleChangeDetails));
   router.post('/delete', change, body, forOwner(handleDeleteProject));
   router.post('/like', like, body, handleLikeProject);

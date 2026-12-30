@@ -6,7 +6,7 @@ import { githubLocal } from '../../git-planet/lib/github-local.ts';
 import { httpError } from '../../git-planet/lib/http-error.ts';
 import { fieldOf } from '../../json.ts';
 import { shareOnPlanet, useTemporaryLocalGithub } from './local-folder.ts';
-import { startPlanet } from './planet-server.ts';
+import { send, startPlanet } from './planet-server.ts';
 import { signedInAs } from './test-accounts.ts';
 
 const folder = useTemporaryLocalGithub();
@@ -134,8 +134,8 @@ test('offers have a small space of their own, and the owner can still save when 
     expect(await offer(HALF_MB, `10.0.1.${count}`)).toBe(200);
   }
   expect(await offer(HALF_MB, '10.0.1.9')).toBe(429);
-  const { status } = await post(address, '/createBranch', { ...mine, branchName: 'still-mine' });
-  expect(status).toBe(200);
+  const edit = { ...mine, projectData: 'bmV3', commitMessage: 'still mine' };
+  expect((await send(address, 'PUT', '/edit', edit)).status).toBe(200);
 });
 
 test('the owner turns an offer down, and someone else cannot', async () => {
@@ -204,15 +204,14 @@ test('an offered save of loose parts, from before saves had to be a text, is not
   expect(await readOffers(address, mine.repoName)).toMatchObject([{ projectData: null }]);
 });
 
-test('a project takes only so many branches, each with a plain name', async () => {
-  const { address, mine } = await startWithRemix('branchy-song');
-  const branch = async (branchName: string) =>
-    (await post(address, '/createBranch', { ...mine, branchName })).status;
+test('a project takes only so many branches', async () => {
+  const { mine } = await startWithRemix('branchy-song');
+  const sha = await githubLocal.getBranchSha(mine.repoName, 'main');
+  const branch = (name: string) => githubLocal.createBranch(mine.repoName, name, sha);
 
-  expect(await branch('a/b/c')).toBe(400);
   // One is there already: main.
-  for (let count = 0; count < 79; count += 1) expect(await branch(`b${count}`)).toBe(200);
-  expect(await branch('one-more')).toBe(413);
+  for (let count = 0; count < 79; count += 1) await branch(`b${count}`);
+  await expect(branch('one-more')).rejects.toMatchObject({ status: 413 });
 }, 30_000);
 
 test('only two copies with every version are made at once, and the rest are told to try again', async () => {

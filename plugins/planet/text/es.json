@@ -126,7 +126,6 @@
     "waitingNote": "{count} guardados aquí esperan para sincronizar. Pueden esperar {room} más.",
     "share": "Compartir en Planeta…",
     "hide": "Quitar de Planeta…",
-    "branch": "Crear una rama…",
     "duplicate": "Duplicar",
     "offer": "Ofrecer mis cambios…",
     "download": "Descargar",
@@ -292,14 +291,6 @@
     "confirm": "Denunciar",
     "cancel": "Cancelar"
   },
-  "branchDialog": {
-    "title": "Crear una rama",
-    "body": "Una rama es una segunda línea de momentos de «{title}», que empieza en el más nuevo, para probar una idea.",
-    "name": "Nombre de la rama",
-    "hint": "tambores-rapidos",
-    "confirm": "Crear rama",
-    "cancel": "Cancelar"
-  },
   "offerDialog": {
     "title": "¿Ofrecer tus cambios?",
     "body": "El proyecto abierto va a «{title}», el proyecto del que remezclaste el tuyo, como cambios que su autor puede aceptar.",
@@ -344,7 +335,6 @@
     "wentBack": "Volviste a ese momento. Deshacer trae tus cambios de vuelta.",
     "cleared": "Tus cambios están deshechos. Deshacer los trae de vuelta.",
     "removed": "Quitado.",
-    "branched": "Rama creada.",
     "offered": "Tus cambios están ofrecidos. Su autor puede aceptarlos.",
     "offerClosed": "Oferta rechazada.",
     "signedIn": "Has iniciado sesión.",

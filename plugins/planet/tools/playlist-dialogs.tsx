@@ -3,7 +3,7 @@ import { AddToPlaylist } from './add-to-playlist';
 import { AskDialog } from './ask-dialog';
 import type { Dialog, DialogProps } from './planet-dialogs';
 import { PlaylistWordsDialog } from './playlist-words-dialog';
-import { MOST_REASON_CHARS, WordsDialog } from './words-dialog';
+import { WordsDialog } from './words-dialog';
 
 /** The dialogs about a playlist. */
 export type PlaylistKind = 'playlistWords' | 'addToPlaylist' | 'deletePlaylist' | 'reportPlaylist';
@@ -18,12 +18,10 @@ export function isAboutPlaylist(dialog: Dialog): dialog is Extract<Dialog, { kin
 type Props = Omit<DialogProps<PlaylistKind>, 'showMaker'>;
 
 function ReportQuestion({ planet, dialog, ask }: Omit<DialogProps<'reportPlaylist'>, 'showMaker'>) {
-  const label = planet.api.text.find('reportDialog.reason');
   return (
     <WordsDialog
       api={planet.api}
       words="reportPlaylistDialog"
-      box={{ label, mostChars: MOST_REASON_CHARS, isNeeded: false }}
       title={dialog.playlist.name}
       confirm={(typed) => {
         ask(null);

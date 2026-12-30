@@ -14,7 +14,7 @@ import { removeDraftTask, removeWaitingTask } from './draft-tasks';
 import { downloadTask, openTask, remixTask, reportTask } from './explore-tasks';
 import type { NamedProject } from './explore-tasks';
 import type { Moment } from './moments';
-import { branchTask, closeOfferTask, offerTask, openOfferTask } from './offer-tasks';
+import { closeOfferTask, offerTask, openOfferTask } from './offer-tasks';
 import { deletePlaylistTask, reportPlaylistTask } from './playlist-tasks';
 import { changeDetailsTask, deleteTask, hideTask, shareTask, trackTask } from './project-tasks';
 import type { ProjectForm } from './project-tasks';
@@ -42,7 +42,6 @@ type PlanetActions = {
   clearChanges: (target: MyProject, here: Moment) => void;
   removeDraft: (target: MyProject, id: string) => void;
   removeWaiting: (target: MyProject) => void;
-  branch: (target: MyProject, name: string) => void;
   offer: (target: MyProject) => void;
   openOffer: (target: MyProject, offer: Offer) => void;
   closeOffer: (target: MyProject, offer: Offer) => void;
@@ -133,9 +132,6 @@ function momentActions(parts: TaskParts, run: Run) {
     },
     removeDraft: (target: MyProject, id: string) => {
       run(() => removeDraftTask(parts, target, id));
-    },
-    branch: (target: MyProject, name: string) => {
-      run(() => branchTask(parts, target, name));
     },
     offer: (target: MyProject) => {
       run(() => offerTask(parts, target));
