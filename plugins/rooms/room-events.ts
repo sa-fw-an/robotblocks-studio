@@ -4,7 +4,7 @@ import type { RoomEvents } from './room-line';
 import { show } from './room-state';
 import type { RoomShown, RoomState } from './room-state';
 import { tellApart } from './tell-apart';
-import { tellWhoAsks, tellWhoMoved } from './tell-people';
+import { forgetWhoLeft, tellWhoAsks, tellWhoMoved } from './tell-people';
 
 // A break in the connection shorter than this needs no words.
 const SHORT_BREAK_MS = 4000;
@@ -107,6 +107,9 @@ export function makeRoomEvents(state: RoomState, onEnd: (problem: string) => voi
       change(state, { me: seat.member });
     },
     onEnd,
-    onClose: connection.onClose,
+    onClose: () => {
+      connection.onClose();
+      forgetWhoLeft(state);
+    },
   };
 }

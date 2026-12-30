@@ -219,6 +219,7 @@ test('opening another project leaves the room and changes nothing in it', async 
 
   expect(shownTo(ben)).toEqual({ kind: 'out' });
   expect(blocksOf(ana)).toEqual(before);
+  expect(ben.base.notified).toContain('rooms.leftForOther');
 });
 
 test('a project opened in the same place as the old one leaves the room too', async () => {

@@ -80,6 +80,19 @@ test('with the tool open, who joined is only said out loud', () => {
   expect([notified, announced]).toEqual([[], ['Ben joined your room.']]);
 });
 
+test('a notification says who left, but not of someone who only reloads the page', () => {
+  benComes();
+  events.onPeople({ members: [ANA], ...ROOM });
+  events.onPeople({ members: [ANA, { ...BEN, member: 'm3' }], ...ROOM });
+  vi.runAllTimers();
+  expect(notified).toEqual(['Ben joined your room.']);
+
+  events.onPeople({ members: [ANA], ...ROOM });
+  vi.runAllTimers();
+
+  expect(notified).toEqual(['Ben joined your room.', 'Ben left your room.']);
+});
+
 test('a minimized tool counts as closed', () => {
   openTool().container.inert = true;
   benComes();

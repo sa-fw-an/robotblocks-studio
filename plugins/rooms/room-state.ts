@@ -52,6 +52,8 @@ export type RoomState = {
   isHidingPeople: boolean;
   // The names of people this host let in, who have not come in yet.
   letIn: Set<string>;
+  // The names of people who just left, each with the timer that says so. A reload brings them straight back.
+  leaving: Map<string, ReturnType<typeof setTimeout>>;
   // The tool on the page, while it is open or minimized.
   view: HTMLElement | undefined;
   listeners: Set<() => void>;
@@ -74,6 +76,7 @@ export function makeRoomState(api: PluginApi): RoomState {
     places: {},
     isHidingPeople: readIsHidingPeople(),
     letIn: new Set(),
+    leaving: new Map(),
     view: undefined,
     listeners: new Set(),
   };

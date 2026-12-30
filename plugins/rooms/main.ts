@@ -44,8 +44,12 @@ function start(api: PluginApi): void {
     void goBackToRoom(state);
   });
   api.messages.on('program.opened', () => {
-    if (state.line === undefined) void goBackToRoom(state);
-    else leaveRoom(state);
+    if (state.line === undefined) {
+      void goBackToRoom(state);
+      return;
+    }
+    leaveRoom(state);
+    api.notify('leftForOther');
   });
   state.stopHearing = hearPageLeft(() => {
     if (state.line !== undefined) rememberLeaving(state.line);
