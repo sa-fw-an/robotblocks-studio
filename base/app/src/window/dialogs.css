@@ -257,6 +257,11 @@
   pointer-events: none;
 }
 
+/* A dialog box under another one waits out of sight, with what was typed in it kept. */
+.rbs-dialog-layer[inert] {
+  visibility: hidden;
+}
+
 .rbs-dialog.rbs-dialog-box {
   position: static;
   width: min(26rem, 100%);
@@ -312,6 +317,11 @@
 
 .rbs-dialog .rbs-dialog-box-buttons button {
   margin: 0;
+}
+
+/* Three answers share one row in longer languages too. */
+.rbs-dialog .rbs-dialog-box-buttons:has(> :nth-child(3)) button {
+  padding-inline: 0.625rem;
 }
 
 /* The answer the dialog is for stands out in the accent colour; one that can't be undone, in the error colour. */
