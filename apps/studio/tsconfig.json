@@ -11,6 +11,7 @@
     "e2e",
     "checks",
     "example-pictures",
+    "ask-check",
     "vite.config.ts",
     "vite.player.config.ts"
   ]
