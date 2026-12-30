@@ -264,7 +264,7 @@ test('a window opens as tall as its tool needs, from its smallest height up to t
   const { style } = screen.getByRole('dialog', { name: 'Net' });
   expect([style.height, style.minHeight, style.maxHeight]).toEqual([
     '',
-    '120px',
+    'min(120px, 100%)',
     'calc(100% - 32px)',
   ]);
 });
