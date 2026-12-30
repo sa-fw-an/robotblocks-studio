@@ -1,0 +1,21 @@
+name: Server check
+
+# Asks the server the live app calls whether it is up. When it is not, the run fails, and GitHub emails whoever set
+# the times below. Only a few times a day, so a long outage is a few emails.
+on:
+  schedule:
+    - cron: '17 4,7,10,13,16 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    if: vars.VITE_RBS_SERVER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Five more tries over five minutes, so a short restart is not an outage.
+      - run: curl --fail --silent --show-error --max-time 20 --retry 5 --retry-delay 60 --retry-all-errors "$SERVER/health"
+        env:
+          SERVER: ${{ vars.VITE_RBS_SERVER }}
