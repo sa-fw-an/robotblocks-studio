@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { home, openApp, pickPreset } from './app-page';
+import { home, openApp, pickPreset, waitForStillPage } from './app-page';
 import { openExample } from './open-project-page';
 import { paletteBlock } from './palette-page';
 import { middleOf, mouseDrag } from './pointer-page';
@@ -79,4 +79,25 @@ test("Home's Find a project keeps only the cards that match, once there are more
 
   await expect(home(page).getByRole('button', { name: /^Snow/ })).toBeVisible();
   await expect(home(page).getByRole('button', { name: /^Rain/ })).toHaveCount(0);
+});
+
+test("the More button of a row in My Projects doesn't move the list, and its menu merges the project", async ({
+  page,
+}) => {
+  await openApp(page);
+  await addRepeatBlock(page);
+  await makeNamedProject(page, 'Rain');
+  await chooseFromProjectMenu(page, 'Open…');
+  const row = page.getByRole('listitem').filter({ hasText: 'Rain' });
+  await expect(row).toBeVisible();
+  await waitForStillPage(page);
+  const before = await row.boundingBox();
+
+  await row.getByRole('button', { name: 'More for Rain' }).click();
+  expect(await row.boundingBox()).toEqual(before);
+  await page.getByRole('menuitem', { name: 'Merge into this project' }).click();
+
+  await expect(
+    page.getByRole('treeitem', { name: 'repeat 4, holder, 1 mouth, block 1 of 1' }),
+  ).toBeVisible();
 });
