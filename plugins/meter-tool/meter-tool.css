@@ -49,12 +49,13 @@
 /* One tile per beat; the tiles share the width and wrap when there are many. */
 .meter-tool-beats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
   gap: 0.5rem;
 }
 
 .rbs-tool-body .meter-tool-beat {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   gap: 0.125rem;
   min-height: 4rem;
@@ -67,6 +68,9 @@
 }
 
 .meter-tool-beat small {
+  /* A long word breaks inside its narrow button. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: var(--ui-muted);
   font-size: var(--rbs-text-sm);
 }
