@@ -78,7 +78,7 @@
 }
 
 /* Text of 16 px or more keeps a phone from zooming in when its keyboard opens. */
-.rbs-project-menu-name-field input {
+.rbs-project-menu .rbs-project-menu-name-field input {
   box-sizing: border-box;
   width: 100%;
   min-height: var(--rbs-touch);

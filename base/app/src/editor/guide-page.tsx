@@ -87,7 +87,7 @@ function TurnButton({ editor, kind, page, open }: TurnButtonProps): ReactNode {
   return (
     <button
       type="button"
-      className={`rbs-guide-${kind}`}
+      className={`rbs-guide-turn rbs-guide-${kind}`}
       onClick={() => {
         open(page);
       }}
