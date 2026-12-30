@@ -8,6 +8,7 @@ import {
   openProject,
   quietSoundService,
   readTestFile,
+  silentMic,
   startTestBase,
 } from './test-base';
 import type { TestBase } from './test-base';
@@ -50,6 +51,7 @@ function makeBookingSound(liveBookings: Booking[], offlineRenders: OfflineRender
         },
       };
       api.services.provide('sound', sound);
+      api.services.provide('sound.mic', silentMic);
       api.services.provide('sound.names', makeNamesService(api));
       api.services.provide('sound.render', {
         renderOffline(bookings: readonly Booking[], seconds: number, sampleRate: number) {
