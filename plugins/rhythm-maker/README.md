@@ -29,7 +29,7 @@ The rulers are kept in the project for the tool block (`toolWindow.saveWork`), s
 
 Undo takes back the tool's own changes. Saving writes one edit step, so one undo in the workspace takes it all back:
 
-- **Save rhythms**: one action of `music.rhythm` blocks, merged from every ruler;
+- **Save rhythms**: one action of `music.rhythm` blocks, merged from every ruler: a piece starts where any ruler's sound starts. Where every ruler rests it is a `music.note` holding a `music.rest`;
 - **Save drum machine**: an action for each ruler, of `music.note` blocks holding its drum or a rest, with `logic.repeat` around pieces in a row that are alike. An instrument ruler's notes hold middle C (`music.pitch` C 4) and sit inside a `music.set-instrument` of its instrument.
 
 The parts, each in its own file:
