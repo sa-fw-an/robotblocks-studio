@@ -56,6 +56,9 @@ export type PluginContents = {
   projectMenuItems?: ProjectMenuItemDefinition[];
   // Pages in Help › Guide, in the order they are read.
   helpPages?: HelpPageDefinition[];
+  // A full text key: what the plugin does with people's data, shown in About › Privacy under the plugin's title.
+  // Each line of the text is a paragraph.
+  privacy?: string;
   blockMenuItems?: BlockMenuItemDefinition[];
   // Alt shortcuts, like Alt+E. A key the base uses, or one another plugin gave first, does nothing.
   shortcuts?: ShortcutDefinition[];

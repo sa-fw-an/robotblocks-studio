@@ -1,6 +1,7 @@
 {
   "title": "Music keyboard",
   "description": "Play notes on piano keys, on the computer keys or on a MIDI keyboard, and record them into note blocks.",
+  "privacy": "A MIDI keyboard is used only after you connect it in this tool. The app reads which keys you press, and sends that nowhere.",
   "templates": {
     "music-keyboard": "music keyboard",
     "chromatic-keyboard": "chromatic keyboard"

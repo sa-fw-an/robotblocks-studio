@@ -40,6 +40,7 @@ function findDataFiles(api: PluginApi): DataFiles {
 }
 
 export default definePlugin({
+  privacy: 'data.privacy',
   blocks: [
     pushBlock,
     popBlock,

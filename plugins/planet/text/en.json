@@ -2,6 +2,7 @@
   "title": "Planet",
   "menuItem": "Planet…",
   "description": "Share projects online, save moments to travel back to, and find, open and remix what others share.",
+  "privacy": "Planet keeps your username, and your password only as a hash: a scrambled form that can't be turned back. It asks for no email and no real name.\nIt keeps each project you track, with its picture and every moment you save. Until you share a project, only you can open it. Whoever runs the server can see everything kept on it.\nIf this server keeps its projects on GitHub, anyone can find them there, shared or not.\nEveryone can see and copy what you share, with your username. They can see your playlists too. Changes you offer go to the maker of that project.\nA like is kept with a random number from this browser, not your name. A report is kept with your reason, and not who sent it.\nYou stay signed in on a browser until 30 days after you last used it.\nDeleting your account deletes your projects with every moment, and your playlists. Copies others made, changes you offered and reports stay. So can backups, until newer ones take their place.",
   "toolLine": "Share projects and find what others share",
   "home": {
     "title": "Planet"

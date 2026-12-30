@@ -1,6 +1,7 @@
 {
   "title": "Medios",
   "description": "Imágenes, texto y sonidos: muéstralos en el escenario, viste a una tortuga con una imagen y di palabras en voz alta.",
+  "privacy": "El bloque decir da sus palabras a la voz de tu propio navegador. El navegador decide cómo se hace la voz, en este dispositivo o en línea.",
   "palettes": {
     "media": "Medios"
   },

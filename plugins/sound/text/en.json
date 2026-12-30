@@ -1,6 +1,7 @@
 {
   "title": "Sound",
   "description": "Instruments and synths, played at exact times, in time with the program.",
+  "privacy": "The app asks for the microphone only when you press Play in a project that listens, or start it in a tool. The sound is worked out on this device and not sent anywhere.\nOnly what you record in the Sampler is kept, as a sound in your project. It goes wherever you send the project.",
   "hint": "Sound",
   "hints": {
     "loading": "Loading sounds…",

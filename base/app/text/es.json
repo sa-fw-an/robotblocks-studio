@@ -233,12 +233,25 @@
       "close": "Cerrar Acerca de",
       "name": "RobotBlocks Studio",
       "version": "Versión {version}",
+      "readPrivacy": "Leer sobre la privacidad",
       "licenceTitle": "Licencia",
       "licence": "RobotBlocks Studio es software libre bajo la Licencia Pública General Affero de GNU, versión 3 o posterior (AGPL-3.0-or-later).",
       "licenceMeaning": "En palabras sencillas: cualquiera puede usarlo, estudiarlo, compartirlo y cambiarlo. Quien comparta una copia cambiada, o la ponga en línea para que otros la usen, debe compartir su código con la misma licencia.",
       "thanksTitle": "Agradecimientos",
       "builtOn": "Hecho sobre trabajo de código abierto anterior: algunos proyectos de ejemplo, sonidos, tablas y código vienen de otros proyectos libres. El archivo NOTICE.md, que viene con el código, dice quién los hizo.",
       "translators": "Gracias a todas las personas que tradujeron las palabras a otros idiomas."
+    },
+    "privacy": {
+      "title": "Privacidad",
+      "about": "Qué pasa con lo que haces aquí y con tus datos.",
+      "here": {
+        "title": "En este navegador",
+        "text": "Tus proyectos, sus sonidos e imágenes y tus ajustes se guardan en este navegador, en este dispositivo. Solo salen de él cuando guardas un archivo y se lo das a alguien, o cuando usas una parte de la aplicación nombrada más abajo.\nSi borras los datos de este sitio en el navegador, se pierden. Guarda también como archivos los proyectos que quieras conservar.\nLa aplicación no tiene anuncios ni rastreadores, y no usa cookies."
+      },
+      "server": {
+        "title": "El servidor",
+        "text": "Algunas partes de la aplicación usan un servidor, a cargo de quien puso esta aplicación en línea. Mientras la aplicación está abierta, sigue conectada a él.\nEl servidor ve tu dirección de red, como cualquier sitio web, y la usa para contar cuánto pide cada quien. Guarda las direcciones solo en la memoria. No escribe ninguna en sus archivos ni en su registro.\nSu registro guarda errores. Un error puede nombrar un proyecto o repetir unas pocas palabras de lo que se envió.\nOtros ordenadores del camino, como los del alojamiento web, pueden llevar su propio registro, con direcciones."
+      }
     },
     "settings": {
       "title": "Ajustes",

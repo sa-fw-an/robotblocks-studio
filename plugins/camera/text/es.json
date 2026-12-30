@@ -1,6 +1,7 @@
 {
   "title": "Cámara",
   "description": "Bloques que toman imágenes de la cámara para mostrarlas en el escenario. El vídeo se queda en este dispositivo.",
+  "privacy": "La aplicación pide la cámara solo cuando pulsas Reproducir en un proyecto que la usa, o cuando la enciendes en una herramienta. Lo que ve se queda en este dispositivo: no se envía a ningún sitio ni se guarda en tu proyecto.",
   "refused": "La cámara está apagada, así que las imágenes de la cámara están vacías. Permite la cámara en el navegador para usarlas.",
   "palettes": {
     "camera": "Cámara"

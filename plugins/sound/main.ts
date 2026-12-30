@@ -59,6 +59,7 @@ async function loadProjectInstruments(api: PluginApi, run: RunInfo): Promise<voi
 }
 
 export default definePlugin({
+  privacy: 'sound.privacy',
   slotTypes: [instrumentSlot],
   pieces: [{ name: 'hint', space: 'status.bar', order: 450, label: 'sound.hint', view: SoundHint }],
   start(api) {
