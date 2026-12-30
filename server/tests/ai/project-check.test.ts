@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { checkProject, SOUND_BLOCKS } from '../../ai/project-check.ts';
 import { readProject } from '../../ai/project-reader.ts';
@@ -55,12 +55,48 @@ test('an action used but never made, and one made but never used, are found by n
   ]);
 });
 
-test("every block the check counts as sounding is one of the app's blocks", () => {
-  const plugins = new URL('../../../plugins/', import.meta.url);
-  const hasFile = (name: string) =>
-    existsSync(new URL(`${name.replace('.', '/blocks/')}.ts`, plugins));
+test('an action is matched as the app does: by any spaces, and as action when never named', () => {
+  const problems = check(
+    projectWith(['s', 'a', 'b'], {
+      s: { name: 'logic.start', inside: { do: 'd' } },
+      d: { name: 'logic.do', slots: { name: 'my verse' }, next: 'e' },
+      e: { name: 'logic.do' },
+      a: { name: 'logic.action', slots: { name: 'My  verse' } },
+      b: { name: 'logic.action' },
+    }),
+  );
 
-  expect([...SOUND_BLOCKS].filter((name) => !hasFile(name))).toEqual([]);
+  expect(problems).toEqual([]);
+});
+
+test('a note that calls an action is not said to be silent', () => {
+  const problems = check(
+    projectWith(['s', 'a'], {
+      s: { name: 'logic.start', inside: { do: 'n' } },
+      n: { name: 'music.note', slots: { value: '1/4' }, inside: { play: 'd' } },
+      d: { name: 'logic.do', slots: { name: 'chord' } },
+      a: { name: 'logic.action', slots: { name: 'chord' }, inside: { do: 'p' } },
+      p: { name: 'music.pitch', slots: { pitch: 'sol', octave: 4 } },
+    }),
+  );
+
+  expect(problems).toEqual([]);
+});
+
+// The commands of a plugin that go inside a note, by the code of their files, as the server imports nothing from the app.
+function commandsForNotes(plugin: string): string[] {
+  const folder = new URL(`../../../plugins/${plugin}/blocks/`, import.meta.url);
+  return readdirSync(folder).flatMap((file) => {
+    const code = readFileSync(new URL(file, folder), 'utf8');
+    const isForNotes = /shape: 'command'/.test(code) && /belongsInside: \['music\.note'/.test(code);
+    return isForNotes ? [`${plugin}.${file.replace('.ts', '')}`] : [];
+  });
+}
+
+test('the blocks that sound are the commands of music and drums that go inside a note', () => {
+  const commands = ['music', 'drums'].flatMap(commandsForNotes);
+
+  expect([...SOUND_BLOCKS].sort()).toEqual(commands.sort());
 });
 
 test('only the first 20 problems are told', () => {

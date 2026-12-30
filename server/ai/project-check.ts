@@ -12,6 +12,7 @@ export const SOUND_BLOCKS: ReadonlySet<string> = new Set([
   'music.step-pitch',
   'music.scale-degree',
   'music.nth-modal-pitch',
+  'music.relative-pitch',
   'music.rest',
   'drums.play-drum',
   'drums.play-noise',
@@ -24,9 +25,10 @@ const ACTION = 'logic.action';
 // The blocks that run an action by the name in their `name` slot. Any block's `action` slot names one too, like on every beat do.
 const ACTION_CALLERS = new Set(['logic.do', 'logic.calc']);
 
-// An action's name as the app matches it: the same with any capitals and spaces around it.
+// An action's name as the app matches it: capitals, and how many spaces, make no difference.
 function nameKey(value: unknown): string | undefined {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim().toLowerCase() : undefined;
+  if (typeof value !== 'string' || value.trim() === '') return undefined;
+  return value.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 function plainSlot(block: TreeBlock, name: string): unknown {
@@ -34,8 +36,14 @@ function plainSlot(block: TreeBlock, name: string): unknown {
   return slot?.kind === 'plain' ? slot.value : undefined;
 }
 
+// The name in an action's or a caller's `name` slot. The app reads one never filled in as `action`.
+function actionName(block: TreeBlock): string | undefined {
+  const isFilledIn = block.slots.some(([slotName]) => slotName === 'name');
+  return isFilledIn ? nameKey(plainSlot(block, 'name')) : 'action';
+}
+
 function calledName(block: TreeBlock): string | undefined {
-  if (ACTION_CALLERS.has(block.name)) return nameKey(plainSlot(block, 'name'));
+  if (ACTION_CALLERS.has(block.name)) return actionName(block);
   return nameKey(plainSlot(block, 'action'));
 }
 
@@ -59,6 +67,11 @@ function stackProblems(specs: BlockSpecs, tree: ProjectTree): string[] {
   return problems;
 }
 
+// An action may hold the sound, so a note that calls one is not said to be silent.
+function mayBeSounding(block: TreeBlock): boolean {
+  return SOUND_BLOCKS.has(block.name) || ACTION_CALLERS.has(block.name);
+}
+
 // Adds to `sounding` each block that holds a sound in its mouths, however deep, and says whether any
 // block here has one at all. One walk for the whole project, not one for each note.
 function findSounding(blocks: readonly TreeBlock[], sounding: Set<TreeBlock>): boolean {
@@ -68,7 +81,7 @@ function findSounding(blocks: readonly TreeBlock[], sounding: Set<TreeBlock>): b
     const isPluggedSounding = findSounding(plugged, sounding);
     const isHeldSounding = findSounding(held, sounding);
     if (isHeldSounding) sounding.add(block);
-    if (isPluggedSounding || isHeldSounding || SOUND_BLOCKS.has(block.name)) hasSound = true;
+    if (isPluggedSounding || isHeldSounding || mayBeSounding(block)) hasSound = true;
   }
   return hasSound;
 }
@@ -97,7 +110,7 @@ function actionProblems(blocks: readonly TreeBlock[]): string[] {
   const defined = new Set<string>();
   const called = new Set<string>();
   for (const block of blocks) {
-    const name = block.name === ACTION ? nameKey(plainSlot(block, 'name')) : undefined;
+    const name = block.name === ACTION ? actionName(block) : undefined;
     if (name !== undefined) defined.add(name);
     const call = calledName(block);
     if (call !== undefined) called.add(call);
