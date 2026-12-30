@@ -48,7 +48,7 @@ type BeatsPickerProps = {
 export function BeatsPicker({ api, chosen, change }: BeatsPickerProps): ReactNode {
   const label = api.text.find('beatsPerBar');
   return (
-    <div className="rbs-tool-field">
+    <div className="rbs-tool-field chord-builder-beats">
       <span aria-hidden="true">{label}</span>
       <ToolChoices
         label={label}
