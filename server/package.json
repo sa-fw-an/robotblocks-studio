@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=.env main.ts",
-    "knowledge": "node ai/build-knowledge.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

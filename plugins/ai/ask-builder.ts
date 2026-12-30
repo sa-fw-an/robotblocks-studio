@@ -1,7 +1,7 @@
 import { isUntouchedProject } from '@rbs/plugin-api';
-import type { AppAction, PlainObject, PluginApi } from '@rbs/plugin-api';
+import type { PlainObject, PluginApi } from '@rbs/plugin-api';
 import { askAi, badAnswer } from './ask-ai';
-import { chatBody, fixRequest } from './ask-assistant';
+import { chatBody, fixRequest, usableActions } from './ask-assistant';
 import type { AssistantMessage } from './ask-assistant';
 import { carryOut, NEW_PROJECT } from './builder-steps';
 import type { BuilderPlan, BuilderStep } from './builder-steps';
@@ -17,11 +17,6 @@ const MOST_TRIES = 3;
 
 /** The AI's answer: its words and what it wants done. */
 type Answer = { text: string; plan: BuilderPlan };
-
-// The app's actions the Builder may use. Ask is open already, so it never opens itself.
-function usableActions(api: PluginApi): AppAction[] {
-  return api.actions.list().filter(({ name }) => !name.endsWith('.ai.ask'));
-}
 
 function readPlan(api: PluginApi, answer: PlainObject, asked: readonly unknown[]): BuilderPlan {
   const { code, isAdded, title } = answer;
@@ -68,7 +63,7 @@ type Asking = {
 // The Builder is told when the project holds only the app's first blocks, so it may write over them.
 function builderBody(api: PluginApi, messages: readonly BuilderMessage[]) {
   const isUntouched = isUntouchedProject(api.program.read());
-  return { ...chatBody(api, messages), appActions: usableActions(api), isUntouched };
+  return { ...chatBody(api, messages), isUntouched };
 }
 
 // Asks, tries the program unseen, and sends a problem back, until it runs or the tries are used up.

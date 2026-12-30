@@ -1,4 +1,5 @@
 import { isCarriedLineUsable } from './reflect-guard.ts';
+import { oneLine } from './prompt-text.ts';
 import type { TalkTurn, Work } from './reflect-types.ts';
 
 /** Where in the talk this turn is, read from the turns' kinds and counts: the model never decides it. */
@@ -46,14 +47,6 @@ export function reflectSystem(phase: Phase | undefined): string {
   return phase === undefined
     ? REFLECT_RULES
     : `${REFLECT_RULES}\n\nThis turn: ${PHASE_NOTES[phase]}`;
-}
-
-/** Puts text a learner wrote on one line: a line break in it would start a prompt line, where instructions sit. */
-export function oneLine(text: string): string {
-  return text
-    .split(/\s+/)
-    .filter((word) => word !== '')
-    .join(' ');
 }
 
 function workLines(work: Work): string[] {

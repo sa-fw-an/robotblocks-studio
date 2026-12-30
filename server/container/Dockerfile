@@ -1,4 +1,4 @@
-# The server's image: Node, git, and the files of server/. Build it with compose.yaml, next to this file.
+# The server's image: Node, git, the files of server/ and the app's example projects. Build it with compose.yaml, next to this file.
 # The long number is the exact image, so what is behind the name can't change unseen. To update Node, change the
 # version in the two FROM lines (it must fit .node-version), and the number to the `Digest` this prints:
 #   docker buildx imagetools inspect node:26.15.1-alpine3.25
@@ -20,6 +20,8 @@ COPY --from=libraries /app/node_modules /app/node_modules
 COPY --from=libraries /app/server/node_modules ./node_modules
 # Dockerfile.dockerignore says which files of server/ come in.
 COPY server ./
+# The example projects the AI reads, where they are in the repo too.
+COPY apps/studio/examples /app/apps/studio/examples
 # Stop the build if a secret, saved data or git's own folder came in after all.
 RUN test -z "$(find /app/server -path '*/node_modules' -prune -o \( -name '.env*' -o -name '*.env' -o -name '*.pem' -o -name '*.sqlite*' -o -name data -path '/app/server/data' -o -name .git \) -print)"
 # The only folder the server may write in. compose.yaml puts a volume there.

@@ -1,11 +1,10 @@
-import type { BlockSpec } from '../../ai/block-specs.ts';
+import type { BlockSpec, PluginSpec } from '../../ai/block-specs.ts';
 import type { JsonValue } from '../../json.ts';
 import { blockSpecsOf } from '../../ai/block-specs.ts';
 
 function spec(name: string, label: string, parts: Partial<BlockSpec> = {}): BlockSpec {
   return {
     name,
-    plugin: name.split('.')[0] ?? name,
     palette: 'Test',
     label,
     shape: 'command',
@@ -13,14 +12,16 @@ function spec(name: string, label: string, parts: Partial<BlockSpec> = {}): Bloc
     slots: [],
     mouths: [],
     help: '',
+    searchWords: '',
+    inside: '',
+    code: '',
     ...parts,
   };
 }
 
 const DO_MOUTH = [{ name: 'do', label: 'do' }];
 
-/** A few blocks like the app's, for tests that read or check a project. */
-export const TEST_SPECS = blockSpecsOf([
+const BLOCKS = [
   spec('logic.start', 'start', { shape: 'start', trigger: 'play', mouths: DO_MOUTH }),
   spec('logic.action', 'action', {
     shape: 'start',
@@ -56,8 +57,21 @@ export const TEST_SPECS = blockSpecsOf([
       { name: 'beat-value', label: 'beat value' },
     ],
   }),
-  spec('turtle.forward', 'forward', { slots: [{ name: 'steps', label: 'steps' }] }),
-]);
+  spec('turtle.forward', 'forward', {
+    slots: [{ name: 'steps', label: 'steps' }],
+    help: 'Moves the turtle forward.',
+    searchWords: 'go, walk',
+    code: 'forward(steps)',
+  }),
+];
+
+/** A few blocks like the app's, in one plugin, as the app sends them. */
+export const TEST_PLUGINS: PluginSpec[] = [
+  { name: 'test', title: 'Test', description: 'Blocks for tests.', blocks: BLOCKS },
+];
+
+/** The same blocks by name, for tests that read or check a project. */
+export const TEST_SPECS = blockSpecsOf(TEST_PLUGINS);
 
 /** A project file with the given blocks, each stack from its top id. */
 export function projectWith(tops: readonly string[], blocks: Record<string, JsonValue>): JsonValue {

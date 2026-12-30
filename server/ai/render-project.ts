@@ -1,6 +1,6 @@
 import { fieldOf } from '../json.ts';
 import type { BlockSpecs } from './block-specs.ts';
-import { asData, shortName } from './prompt-text.ts';
+import { asData, cutText, shortName } from './prompt-text.ts';
 import type { ProjectTree, TreeBlock, TreeSlot } from './project-reader.ts';
 
 const INDENT = '  ';
@@ -24,23 +24,27 @@ function plainText(value: unknown): string {
   return pitchText(value) ?? JSON.stringify(value);
 }
 
-function slotText(specs: BlockSpecs, slot: TreeSlot): string {
+function slotText(specs: BlockSpecs, slot: TreeSlot, room: number): string {
   if (slot.kind === 'empty') return '(empty)';
   if (slot.kind === 'file') return 'a file';
-  if (slot.kind === 'block') return `(${blockLine(specs, slot.block)})`;
-  return plainText(slot.value);
+  if (slot.kind === 'block') return `(${blockLine(specs, slot.block, room)})`;
+  return cutText(plainText(slot.value), room);
 }
 
 // A block by its label, then its slots' values: one slot's alone, like `repeat 4`, or each with
-// its label, like `set tempo beats per minute 90, beat value 1/4`.
-function blockLine(specs: BlockSpecs, block: TreeBlock): string {
+// its label, like `set tempo beats per minute 90, beat value 1/4`. No more slots once the room is used.
+function blockLine(specs: BlockSpecs, block: TreeBlock, room: number): string {
   const spec = specs.get(block.name);
   if (spec === undefined) return `${shortName(block.name)} (not a known block)`;
-  const slots = block.slots.map(([name, slot]) => {
-    if (block.slots.length === 1) return slotText(specs, slot);
+  const slots: string[] = [];
+  let left = room;
+  for (const [name, slot] of block.slots) {
+    if (left <= 0) break;
     const label = spec.slots.find((part) => part.name === name)?.label ?? shortName(name);
-    return `${label} ${slotText(specs, slot)}`;
-  });
+    const text = slotText(specs, slot, left);
+    slots.push(block.slots.length === 1 ? text : `${label} ${text}`);
+    left -= label.length + text.length;
+  }
   return [spec.label, slots.join(', ')].join(' ').trim();
 }
 
@@ -74,42 +78,47 @@ function noteText(block: TreeBlock): string | undefined {
   return sound === undefined ? undefined : `${sound} ${length}`;
 }
 
-function addRun(lines: string[], run: string[], depth: number): void {
+/** A stack's lines so far, and how many more characters there is room for. */
+type Writing = { specs: BlockSpecs; lines: string[]; room: number };
+
+function addLine(writing: Writing, depth: number, text: string): void {
+  const line = `${INDENT.repeat(depth)}${text}`;
+  writing.lines.push(line);
+  writing.room -= line.length;
+}
+
+function addRun(writing: Writing, run: string[], depth: number): void {
   if (run.length === 0) return;
-  const words = run.length === 1 ? `note ${run.join('')}` : `notes ${run.join(', ')}`;
-  lines.push(`${INDENT.repeat(depth)}${words}`);
+  addLine(writing, depth, run.length === 1 ? `note ${run.join('')}` : `notes ${run.join(', ')}`);
   run.length = 0;
 }
 
-function addMouths(lines: string[], specs: BlockSpecs, block: TreeBlock, depth: number): void {
-  const spec = specs.get(block.name);
+function addMouths(writing: Writing, block: TreeBlock, depth: number): void {
+  const spec = writing.specs.get(block.name);
   // A mouth's name helps only when the block has more than one, like then and else.
   const isNamed = block.mouths.length > 1;
   for (const [name, inside] of block.mouths) {
+    if (writing.room <= 0) return;
     const label = spec?.mouths.find((part) => part.name === name)?.label ?? shortName(name);
-    if (isNamed) lines.push(`${INDENT.repeat(depth + 1)}[${label}]`);
-    addBlocks(lines, specs, inside, depth + 1);
+    if (isNamed) addLine(writing, depth + 1, `[${label}]`);
+    addBlocks(writing, inside, depth + 1);
   }
 }
 
-function addBlocks(
-  lines: string[],
-  specs: BlockSpecs,
-  blocks: readonly TreeBlock[],
-  depth: number,
-) {
+function addBlocks(writing: Writing, blocks: readonly TreeBlock[], depth: number): void {
   const run: string[] = [];
   for (const block of blocks) {
+    if (writing.room <= 0) return;
     const note = noteText(block);
     if (note !== undefined) {
       run.push(note);
       continue;
     }
-    addRun(lines, run, depth);
-    lines.push(`${INDENT.repeat(depth)}${blockLine(specs, block)}`);
-    addMouths(lines, specs, block, depth);
+    addRun(writing, run, depth);
+    addLine(writing, depth, blockLine(writing.specs, block, writing.room));
+    addMouths(writing, block, depth);
   }
-  addRun(lines, run, depth);
+  addRun(writing, run, depth);
 }
 
 // When each kind of start block runs, by its trigger, so the model reads loose blocks as loose.
@@ -121,16 +130,29 @@ const RUNS_WHEN: Readonly<Record<string, string>> = {
 };
 const LOOSE = 'loose blocks, under no start block, so they never run';
 
-function renderStack(specs: BlockSpecs, stack: readonly TreeBlock[], number: number): string {
+function stackHeading(specs: BlockSpecs, stack: readonly TreeBlock[], number: number): string {
   const spec = stack[0] === undefined ? undefined : specs.get(stack[0].name);
   const runs = spec?.shape === 'start' ? (RUNS_WHEN[spec.trigger] ?? 'a start block') : LOOSE;
-  const lines = [`Stack ${String(number)} (${runs}):`];
-  addBlocks(lines, specs, stack, 0);
-  return lines.join('\n');
+  return `Stack ${String(number)} (${runs}):`;
 }
 
-/** The project as plain text for the model: each stack under a heading that says when it runs, one
- * block a line by label and slots, a mouth's blocks indented, and a run of plain notes on one line. */
-export function renderProject(specs: BlockSpecs, tree: ProjectTree): string {
-  return asData(tree.map((stack, index) => renderStack(specs, stack, index + 1)).join('\n\n'));
+// More than the biggest request holds, so a project cut here would never have been sent whole.
+const MOST_PROJECT_CHARS = 200_000;
+
+/** The project as text for the model: each stack under a heading that says when it runs, one block a line, and a run
+ * of plain notes on one line. Once `room` characters are written, the rest of the stacks are only headings. */
+export function renderProject(
+  specs: BlockSpecs,
+  tree: ProjectTree,
+  room = MOST_PROJECT_CHARS,
+): string {
+  let left = room;
+  const stacks = tree.map((stack, index) => {
+    const lines = [stackHeading(specs, stack, index + 1)];
+    const writing: Writing = { specs, lines, room: left };
+    addBlocks(writing, stack, 0);
+    left = writing.room;
+    return lines.join('\n');
+  });
+  return asData(stacks.join('\n\n'));
 }

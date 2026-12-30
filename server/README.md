@@ -66,7 +66,7 @@ Node reads `server/.env` when the server starts (its `--env-file-if-exists` flag
 | `rate-limit.ts` | Counts each caller's calls in a window of time, for routes anyone can call. A caller quiet for a whole window is forgotten. |
 | `rooms/` | The `rooms` feature's parts: several people editing one project together. |
 | `routes/` | One file for each feature, plus `health.ts` and `events.ts`, the connection the app keeps open. |
-| `ai/` | The `ai` feature's parts: asking any AI provider, what it knows about the app's blocks (`ai/data/`), and each AI tool's question. |
+| `ai/` | The `ai` feature's parts: asking any AI provider, what the app tells it about its blocks, and each AI tool's question. |
 | `git-planet/` | The `planet` feature's parts: sharing projects as GitHub repos. |
 
 ## Planet

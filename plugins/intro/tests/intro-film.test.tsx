@@ -52,7 +52,7 @@ async function showFilm(isStill = false) {
   const shown = render(
     <div onClick={calls.pressedOutside}>
       <IntroFilm
-        api={{ ...makeApiStandIns(), text: { find: (key) => key, pluginTitle: (name) => name } }}
+        api={{ ...makeApiStandIns(), text: { ...makeApiStandIns().text, find: (key) => key } }}
         isStill={isStill}
         skipButton={<button type="button">{SKIP}</button>}
         end={calls.end}

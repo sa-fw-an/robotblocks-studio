@@ -146,6 +146,9 @@ export function splitArguments(args: Argument[], shape: CodeShape, line: number)
   const mouths = args
     .slice(shape.slots.length)
     .flatMap((arg) => ('mouth' in arg ? [arg.mouth] : []));
+  if (mouths.length > 0 && shape.mouths.length === 0) {
+    throw new CodeProblem('problems.noMouth', line, { text: writeExample(shape) });
+  }
   const isRightShape =
     values.length === shape.slots.length && mouths.length === shape.mouths.length;
   if (!isRightShape || args.length !== values.length + mouths.length) {

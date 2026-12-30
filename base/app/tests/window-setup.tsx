@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { render } from '@testing-library/react';
-import type { ActionsApi, FilesApi, PlainValue, PluginContents, PluginInfo } from '@rbs/plugin-api';
+import type { ActionsApi, FilesApi, PlainValue, PluginContents } from '@rbs/plugin-api';
 import {
   connectProgram,
   makeFindText,
@@ -28,8 +28,7 @@ import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fake
 
 type WindowOptions = {
   hiddenPlugins?: ReadonlySet<string>;
-  // Plugins the app has besides Sea, all off.
-  offPlugins?: readonly PluginInfo[];
+  switches?: Parameters<typeof AppWindow>[0]['pluginSwitches']['list'];
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   isHomeAtStart?: boolean;
@@ -194,6 +193,10 @@ function editorStandIns(shownBlocks: string[]) {
   };
 }
 
+function switchesOf({ switches = [] }: WindowOptions) {
+  return { list: switches, turnOn: () => undefined, turnOff: () => undefined };
+}
+
 // Everything the window is handed.
 function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownBlocks: string[] }) {
   const { kernel, fakeEngine } = parts;
@@ -219,11 +222,7 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     projectStorage: parts.projectStorage,
     examples: options.examples ?? [],
     pluginsPage: (links: SettingsLinks) => <PluginsPageStandIn {...links} />,
-    pluginSwitches: {
-      list: (options.offPlugins ?? []).map((info) => ({ info, isOn: false, isInPreset: false })),
-      turnOn: () => undefined,
-      turnOff: () => undefined,
-    },
+    pluginSwitches: switchesOf(options),
     hiddenPlugins: options.hiddenPlugins ?? new Set<string>(),
     toolStore: parts.toolStore,
     blocksPicture: () => '<svg>blocks</svg>',

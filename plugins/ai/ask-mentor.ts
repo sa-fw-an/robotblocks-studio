@@ -1,4 +1,5 @@
 import type { PlainObject, PluginApi } from '@rbs/plugin-api';
+import type { CodeService } from '../code/services';
 import { askAi, badAnswer } from './ask-ai';
 import { newestMessages } from './chat-history';
 import type { ChatCap, ChatReply } from './chat-history';
@@ -50,6 +51,7 @@ function talkBody(api: PluginApi, messages: readonly ReflectMessage[], setting: 
   return {
     outline: programOutline(project),
     project,
+    plugins: api.services.get<CodeService>('code').listPlugins(),
     title: project.title,
     mentor: setting.mentor,
     previousNextStep: setting.previousNextStep,

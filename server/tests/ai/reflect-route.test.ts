@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import type { AiConfig } from '../../ai/ai-config.ts';
 import { makeReflectRoute } from '../../ai/reflect-tool.ts';
 import type { JsonValue } from '../../json.ts';
-import { HUGE_PROJECT, TEST_SPECS } from './test-blocks.ts';
+import { HUGE_PROJECT, projectWith } from './test-blocks.ts';
 
 const CONFIG: AiConfig = [
   {
@@ -44,7 +44,7 @@ function ask(body: JsonValue, isAllowed = true, secondsPerAsk = 360) {
     takeCall: () => true,
     secondsPerAsk,
   };
-  const route = makeReflectRoute(CONFIG, limit, TEST_SPECS);
+  const route = makeReflectRoute(CONFIG, limit);
   const hungUp = new AbortController().signal;
   return route({ url: URL_OF_ROUTE, body, callerAddress: '::1', hungUp });
 }
@@ -215,6 +215,16 @@ test('an outline cannot step out of the part marked as data', async () => {
 
   const sent = JSON.stringify(fetchFake.mock.calls);
   expect(sent.split('</project>')).toHaveLength(2);
+});
+
+test("the project is read with the blocks' own words when the app sends them", async () => {
+  const fetchFake = providerSays(JSON.stringify(QUESTION));
+
+  const project = projectWith(['f'], { f: { name: 'turtle.forward', slots: { steps: 5, up: 1 } } });
+  const block = { name: 'turtle.forward', label: 'walk ahead', slots: [] };
+  await ask({ ...START, project, plugins: [{ name: 'turtle', blocks: [block] }] });
+
+  expect(JSON.stringify(fetchFake.mock.lastCall)).toContain('walk ahead steps 5, up 1');
 });
 
 test('a project too big to read is asked about from the outline the app sent', async () => {

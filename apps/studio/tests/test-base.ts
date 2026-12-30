@@ -12,6 +12,7 @@ import type {
 } from '@rbs/plugin-api';
 import type { SoundService } from '../../../plugins/sound/services';
 import { makeNamesService } from '../../../plugins/sound/instrument-names';
+import { BUILT_IN_INSTRUMENTS } from '../../../plugins/sound/instruments';
 import { catalog } from '../src/catalog';
 import type { PeopleStore } from '@rbs/app';
 import { NO_ASSETS, NO_TOOL_WINDOWS, NO_USER_SETTINGS, startBase } from '../src/start-base';
@@ -43,11 +44,13 @@ export function makeTestPlugin(
   return { info, load: () => Promise.resolve(contents) };
 }
 
+const INSTRUMENTS = BUILT_IN_INSTRUMENTS.map(({ name }) => `sound.${name}`);
+
 // The whole sound service, playing nothing. A test's own stand-in spreads it and replaces the parts it watches.
 export const quietSoundService: SoundService = {
   registerInstrument: () => undefined,
-  listInstruments: () => [],
-  listTunedInstruments: () => [],
+  listInstruments: () => INSTRUMENTS,
+  listTunedInstruments: () => INSTRUMENTS,
   load: () => Promise.resolve({ failed: [] }),
   play: () => undefined,
   hit: () => undefined,
