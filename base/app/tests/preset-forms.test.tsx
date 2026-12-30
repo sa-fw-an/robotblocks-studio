@@ -37,6 +37,7 @@ function showPluginsPage() {
         chosen={[]}
         usedByProject={[]}
         hiddenPlugins={new Set()}
+        beyondPreset={0}
         findText={findText}
         presets={[]}
         chosenPreset=""

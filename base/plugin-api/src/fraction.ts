@@ -9,6 +9,7 @@ const LARGEST_BOTTOM_FROM_NUMBER = 10_000;
 const LARGEST_READ_PART = 1e300; // small enough that rounding can still multiply it
 
 const WHOLE_OR_DECIMAL = /^(-?)(\d+)(?:\.(\d+))?$/;
+const HUGE_WHOLE = /^-?\d(?:\.\d+)?e\+\d+$/; // how JavaScript writes a very long whole number, like 1e+25
 const PLAIN_OR_MIXED = /^(-?)(?:(\d+)\s+)?(\d+)\/(\d+)$/;
 
 /** The biggest whole number that divides both numbers with nothing left over, like 4 for 8 and 12. */
@@ -87,6 +88,7 @@ function fractionInRange(top: number, bottom: number): Fraction | undefined {
 }
 
 function readDecimal(text: string): Fraction | undefined {
+  if (HUGE_WHOLE.test(text)) return fractionInRange(Number(text), 1);
   const match = WHOLE_OR_DECIMAL.exec(text);
   if (!match) return undefined;
   const [, minus = '', whole = '', digits = ''] = match;

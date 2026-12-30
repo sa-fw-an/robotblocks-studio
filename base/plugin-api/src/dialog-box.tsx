@@ -61,7 +61,7 @@ function DialogTop({ titleId, title, closeWords, close }: DialogTopProps): React
   );
 }
 
-// It takes the focus as it opens: a text box first, else the main answer, else Cancel, which comes first
+// It takes the focus as it opens: a text box first, with its words chosen so typing replaces them, else the main answer, else Cancel, which comes first
 // when the answer can't be undone.
 function focusFirstAnswer(layer: HTMLElement): void {
   const answer =
@@ -69,6 +69,7 @@ function focusFirstAnswer(layer: HTMLElement): void {
     layer.querySelector<HTMLElement>('.is-primary') ??
     layer.querySelector<HTMLElement>('.rbs-dialog-box-buttons button');
   answer?.focus();
+  if (answer instanceof HTMLInputElement) answer.select();
 }
 
 // Escape answers the dialog, also with the focus on Stop or on nothing. Gives back what hears it inside.

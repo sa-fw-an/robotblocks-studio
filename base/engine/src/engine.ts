@@ -100,6 +100,7 @@ function createLiveRun(parts: EngineParts): LiveRun {
     providedClock: undefined,
     offset: 0,
     frozenAt: 0,
+    isFrozenAtBlock: false,
     holds: 0,
     slowSeconds: undefined,
     lastSlowStep: -Infinity,

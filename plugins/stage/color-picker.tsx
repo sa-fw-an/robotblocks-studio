@@ -53,11 +53,22 @@ function NamedColorPicks({ picker }: { picker: PickerProps }) {
   );
 }
 
+function Swatch({ words, color }: { words: string; color: StageColor }) {
+  return (
+    <div
+      role="img"
+      aria-label={words}
+      style={{ width: SWATCH_SIZE_PX, height: SWATCH_SIZE_PX, background: colorToCss(color) }}
+    />
+  );
+}
+
 /** The `stage.color` picker: rings for hue, shade and grey, a box for any colour, a swatch of it, and named colours. */
 export function ColorPicker(props: PickerProps): ReactNode {
   const { Wheel } = props.parts;
   const find = (key: string) => props.api.text.find(key);
-  const [color, setColor] = useState(() => readColor(props.value) ?? NAMED_COLORS.white);
+  const startColor = readColor(props.value) ?? NAMED_COLORS.white;
+  const [color, setColor] = useState(startColor);
   const hueWord = (hue: number) => {
     const name = findHueName(hue);
     return name === undefined ? String(hue) : find(`picker.colors.${name}`);
@@ -72,15 +83,15 @@ export function ColorPicker(props: PickerProps): ReactNode {
     setColor((shown) => readColor(value) ?? shown);
     props.preview(value);
   };
+  const clearPreview = () => {
+    setColor(startColor);
+    props.clearPreview();
+  };
   return (
     <div className="rbs-picker-column">
-      <div
-        role="img"
-        aria-label={find('picker.swatch')}
-        style={{ width: SWATCH_SIZE_PX, height: SWATCH_SIZE_PX, background: colorToCss(color) }}
-      />
+      <Swatch words={find('picker.swatch')} color={color} />
       <Wheel
-        picker={{ ...props, preview }}
+        picker={{ ...props, preview, clearPreview }}
         label={find('picker.label')}
         rings={rings}
         startText={colorToText(props.value)}

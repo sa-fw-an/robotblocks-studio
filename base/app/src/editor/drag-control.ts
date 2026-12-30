@@ -37,6 +37,19 @@ export function isOver(element: HTMLElement | null, point: Position): boolean {
   );
 }
 
+// The stage and a floating tool window hide what is behind them, so nothing can be dropped there.
+function isOverWindow(point: Position): boolean {
+  const windows = document.querySelectorAll<HTMLElement>(
+    '#rbs-stage[data-covers-blocks], .rbs-tool-window[data-covers-blocks]',
+  );
+  return [...windows].some((element) => isOver(element, point));
+}
+
+// Where a drop puts blocks: on the workspace, where no window covers it.
+function canDropAt(editor: BlockEditor, point: Position): boolean {
+  return isOver(editor.elements.workspace, point) && !isOverWindow(point);
+}
+
 // Where the moving blocks' top-left corner is in the world, with the pointer at `point`.
 function movingCorner(editor: BlockEditor, drag: DragState, point: Position): Position | undefined {
   if (editor.elements.workspace === null) return undefined;
@@ -60,7 +73,7 @@ export function moveDrag(editor: BlockEditor, point: Position): void {
   const corner = movingCorner(editor, drag, point);
   const zoom = editor.workspace.getState().camera.zoom;
   const reach = (drag.isTouch ? TOUCH_SNAP_DISTANCE : MOUSE_SNAP_DISTANCE) / zoom;
-  const canSnap = !isOverTrash && corner !== undefined && isOver(editor.elements.workspace, point);
+  const canSnap = !isOverTrash && corner !== undefined && canDropAt(editor, point);
   const target = canSnap
     ? findNearestTarget(findTargetsNear(drag.targets, corner, reach), corner, reach)
     : undefined;
@@ -188,9 +201,9 @@ export function endDrag(editor: BlockEditor, event: PointerEvent): void {
     dropOnTrash(editor, drag);
     return;
   }
-  // Outside the workspace the drag is cancelled, and the blocks stay where they were.
+  // Outside the workspace or over a window the drag is cancelled, and the blocks stay where they were.
   const ghost = movingCorner(editor, drag, point);
-  if (ghost !== undefined && isOver(editor.elements.workspace, point)) {
+  if (ghost !== undefined && canDropAt(editor, point)) {
     const dropped = listDroppedIds(editor, drag);
     dropOnWorkspace(editor, drag, point);
     const top = movingTop(drag.moving);
