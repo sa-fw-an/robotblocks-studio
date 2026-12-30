@@ -2,3 +2,10 @@
 :root {
   --rbs-font: 'IBM Plex Sans', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
 }
+
+/* Urdu's usual font is tall and slanted, and a line of the window cuts it, so flat ones are named first. */
+:root:lang(ur) {
+  --rbs-font:
+    'IBM Plex Sans', 'Avenir Next', 'Segoe UI', 'Geeza Pro', 'Noto Naskh Arabic', system-ui,
+    sans-serif;
+}
