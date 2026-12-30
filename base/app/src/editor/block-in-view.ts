@@ -106,6 +106,12 @@ function measureWorkspace(editor: BlockEditor): { whole: Area; covers: Area[] } 
   return { whole, covers: listCovers(workspace, page) };
 }
 
+/** The biggest part of the workspace that no window or bar covers, in px from its starting edge and its top. */
+export function findClearView(editor: BlockEditor): Area | undefined {
+  const measured = measureWorkspace(editor);
+  return measured === undefined ? undefined : findClearArea(measured.whole, measured.covers);
+}
+
 /** Where the stage window sits over the blocks. Undefined while it is minimized, and on a phone, where it has a tab of its own. */
 export function findStageArea(editor: BlockEditor): Area | undefined {
   const stage = document.querySelector<HTMLElement>('#rbs-stage[data-covers-blocks]');
