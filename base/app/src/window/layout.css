@@ -136,8 +136,10 @@
     width: min(22rem, 50%);
   }
 
-  .rbs-toolbar {
-    flex-wrap: wrap;
+  /* A long title gives way with "…", so the buttons stay on one row. */
+  .rbs-toolbar-end,
+  .rbs-run {
+    flex: none;
   }
 }
 

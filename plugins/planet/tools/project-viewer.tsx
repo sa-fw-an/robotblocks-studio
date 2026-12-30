@@ -148,7 +148,7 @@ export function ProjectViewer(props: ViewerProps): ReactNode {
       {/* Another project starts afresh, at its top and with its own likes. */}
       <div key={project.repoName} className="planet-viewer-body">
         <ProjectPicture
-          src={picture}
+          {...picture}
           alt={find('card.pictureAlt').replace('{title}', () => project.title)}
         >
           <ProjectBlocks parts={planet.parts} repoName={project.repoName} />

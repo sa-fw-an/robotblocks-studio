@@ -24,6 +24,7 @@ export function CopyLink({ planet, link }: { planet: Planet; link: string }): Re
           <input
             type="text"
             readOnly
+            dir="ltr"
             autoFocus
             value={link}
             onFocus={(event) => {

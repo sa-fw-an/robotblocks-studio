@@ -1,9 +1,11 @@
 import type { SlotDefinitions } from '@rbs/plugin-api';
 
 // Fraction slots keep + − × ÷ exact, so 1/3 stays 1/3.
+const NUMBER_PICKS = ['1/4', '1/2', 1, 2, 10];
+
 export const TWO_FRACTIONS = {
-  left: { type: 'fraction', default: 1 },
-  right: { type: 'fraction', default: 1 },
+  left: { type: 'fraction', default: 1, quickPicks: NUMBER_PICKS },
+  right: { type: 'fraction', default: 1, quickPicks: NUMBER_PICKS },
 } satisfies SlotDefinitions;
 
 export const TWO_NUMBERS = {

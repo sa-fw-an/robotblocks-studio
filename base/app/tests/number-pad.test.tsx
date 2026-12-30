@@ -102,3 +102,13 @@ test('the problem is joined to the box, so screen readers hear it', () => {
   const box = screen.getByRole('textbox', { name: 'Type a value' });
   expect(box.getAttribute('aria-describedby')).toBe(screen.getByText('Pick 1 or more.').id);
 });
+
+test('a number too long to hold is refused, and a long one reads back as it is shown', () => {
+  const calls = renderPicker(NumberPad, { value: 1e25 });
+  fireEvent.submit(screen.getByRole('textbox', { name: 'Type a value' }));
+  expect(calls.commits).toEqual([1e25]);
+
+  typeAndPressEnter('9'.repeat(400));
+  expect(shownProblem().textContent).toBe("That can't be read, so the last good value stays.");
+  expect(calls.commits).toEqual([1e25]);
+});

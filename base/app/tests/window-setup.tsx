@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { render } from '@testing-library/react';
-import type { ActionsApi, FilesApi, PlainValue, PluginContents } from '@rbs/plugin-api';
+import type { ActionsApi, FilesApi, PlainValue, PluginContents, PluginInfo } from '@rbs/plugin-api';
 import {
   connectProgram,
   makeFindText,
@@ -28,6 +28,8 @@ import { makeFakeEngine, makeFakeMessages, makeFakeStorage } from './window-fake
 
 type WindowOptions = {
   hiddenPlugins?: ReadonlySet<string>;
+  // Plugins the app has besides Sea, all off.
+  offPlugins?: readonly PluginInfo[];
   contents?: PluginContents;
   stored?: Record<string, PlainValue>;
   isHomeAtStart?: boolean;
@@ -42,6 +44,7 @@ type WindowOptions = {
   palettes?: ReactNode;
 };
 
+const TIDE_NAME = 'Tide';
 const ENGLISH = makeLanguageFiles(BASE_ENGLISH, { sea: SEA_WORDS });
 
 // The parts that exist only later: the Program once it is made, and the window's way of opening save files.
@@ -155,7 +158,11 @@ function PluginsPageStandIn({ sectionNames, openSection }: SettingsLinks) {
   return (
     <>
       <Words text="The plugins page" />
-      <section data-plugin-group="blocks" />
+      <section data-plugin-group="blocks">
+        <div data-plugin="tide">
+          <input type="checkbox" role="switch" aria-label={TIDE_NAME} />
+        </div>
+      </section>
       <section data-plugin-group="tools" />
       {sectionNames.map((name) => (
         <button
@@ -212,7 +219,11 @@ function windowProps(parts: WindowParts, options: WindowOptions, noted: { shownB
     projectStorage: parts.projectStorage,
     examples: options.examples ?? [],
     pluginsPage: (links: SettingsLinks) => <PluginsPageStandIn {...links} />,
-    pluginSwitches: { list: [], turnOn: () => undefined, turnOff: () => undefined },
+    pluginSwitches: {
+      list: (options.offPlugins ?? []).map((info) => ({ info, isOn: false, isInPreset: false })),
+      turnOn: () => undefined,
+      turnOff: () => undefined,
+    },
     hiddenPlugins: options.hiddenPlugins ?? new Set<string>(),
     toolStore: parts.toolStore,
     blocksPicture: () => '<svg>blocks</svg>',

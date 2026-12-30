@@ -21,10 +21,7 @@ export function useSending() {
     if (answer.isOk) take(answer.value);
     else setProblem(answer.problem);
   }
-  const clear = () => {
-    setProblem(null);
-  };
-  return { problem, isSending, send, clear };
+  return { problem, isSending, send, setProblem };
 }
 
 // The routes for signing in name both boxes; a form with only a password can say which one is wrong.

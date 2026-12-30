@@ -58,6 +58,7 @@ function showPicker(value: string) {
     api,
     parts: { Wheel: FakeWheel },
     preview: vi.fn(),
+    clearPreview: vi.fn(),
     commit: vi.fn(),
     cancel: vi.fn(),
   };

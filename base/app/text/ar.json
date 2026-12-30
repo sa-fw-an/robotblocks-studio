@@ -538,6 +538,18 @@
           "keys": "Alt+الأسهم",
           "action": "تحريك العرض"
         },
+        "selectAll": {
+          "keys": "Ctrl/Cmd+A",
+          "action": "تحديد كل الكتل"
+        },
+        "selectMore": {
+          "keys": "Shift+نقرة",
+          "action": "تحديد كتلة أو إزالتها من التحديد"
+        },
+        "selectBox": {
+          "keys": "Shift+سحب",
+          "action": "تحديد الكتل داخل مربع"
+        },
         "clipboard": {
           "keys": "Ctrl/Cmd+C, X, V, D",
           "action": "نسخ، قص، لصق، تكرار"
@@ -789,6 +801,7 @@
     "search": "ابحث عن إضافة",
     "noMatches": "لا توجد إضافات تطابق بحثك.",
     "reset": "أعد إلى الإعداد الجاهز",
+    "beyondPreset": "الإضافات المشغّلة زيادةً على الإعداد الجاهز: {count}",
     "turnAllOn": "شغّل الكل",
     "turnAllOff": "أطفئ الكل",
     "tagNeeds": "تحتاج إلى {names}",

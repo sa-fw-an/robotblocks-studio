@@ -27,6 +27,7 @@
     "run": {
       "play": "Səsləndir",
       "stop": "Dayandır",
+      "pause": "Fasilə ver",
       "step": "Addım",
       "slow": "Yavaş"
     },

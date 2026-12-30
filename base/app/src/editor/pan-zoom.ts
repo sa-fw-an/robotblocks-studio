@@ -1,13 +1,13 @@
 import type { BlockId, Position } from '@rbs/plugin-api';
 import { distanceFromStart, isRightToLeft } from '../reading-direction';
 import type { BlockEditor } from './block-editor';
-import { findCameraShowing, isBlockInView } from './block-in-view';
-import { limitZoom, toWorld, zoomAround } from './workspace-view';
+import { findCameraShowing, findStageArea, isBlockInView } from './block-in-view';
+import { findWholeView } from './open-view';
+import { toWorld, zoomAround } from './workspace-view';
 import type { Camera } from './workspace-view';
 
 const WHEEL_ZOOM_SPEED = 0.01;
 const BUTTON_ZOOM_STEP = 1.25;
-const HOME_MARGIN = 40;
 
 /** The pointers down on empty workspace, and the pinch they make when there are two. */
 export type Gesture = {
@@ -121,25 +121,16 @@ export function panView(editor: BlockEditor, moved: Position): void {
   });
 }
 
-/** Fits all blocks on screen, never zooming out past 25%. An empty project goes back to the start at 100%. */
+/** Fits all blocks on screen, clear of the stage, never zooming out past 25%. An empty project goes back to the start at 100%. */
 export function showAllBlocks(editor: BlockEditor): void {
-  const layouts = editor.layoutsFor(editor.source.read());
-  const rect = editor.elements.workspace?.getBoundingClientRect();
-  const fullSize = editor.workspace.getState().blockScale;
-  if (layouts.length === 0 || rect === undefined) {
-    setCamera(editor, { x: 0, y: 0, zoom: fullSize });
-    return;
-  }
-  const left = Math.min(...layouts.map((stack) => stack.x));
-  const top = Math.min(...layouts.map((stack) => stack.y));
-  const right = Math.max(...layouts.map((stack) => stack.x + stack.width));
-  const bottom = Math.max(...layouts.map((stack) => stack.y + stack.height));
-  const fit = Math.min(
-    (rect.width - 2 * HOME_MARGIN) / (right - left),
-    (rect.height - 2 * HOME_MARGIN) / (bottom - top),
+  const { width = 0, height = 0 } = editor.elements.workspace?.getBoundingClientRect() ?? {};
+  const camera = findWholeView(
+    editor.layoutsFor(editor.source.read()),
+    editor.workspace.getState().blockScale,
+    findStageArea(editor),
+    { width, height },
   );
-  const zoom = limitZoom(Math.min(fullSize, fit));
-  setCamera(editor, { x: HOME_MARGIN - left * zoom, y: HOME_MARGIN - top * zoom, zoom });
+  setCamera(editor, camera);
 }
 
 /** End: moves the view up or down so the bottom of the lowest stack sits in the middle of the workspace. */

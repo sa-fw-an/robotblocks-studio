@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Icon, RunButtons } from '@rbs/plugin-api';
+import { Icon, IconButton, RunButtons } from '@rbs/plugin-api';
 import type { IconName } from '@rbs/plugin-api';
 import { IGNORE, Menu, PictureButton, word } from './window-parts';
 import type { Find, PictureRow } from './window-parts';
@@ -28,6 +28,9 @@ export function RunButtonsPicture(props: { find: Find; lit: RunButtonName[] }): 
         onStop={IGNORE}
         onStep={IGNORE}
         onSlowChange={IGNORE}
+        pauseButton={
+          <IconButton icon="pause" label={word(find, 'run.pause')} onClick={IGNORE} isDisabled />
+        }
       />
     </div>
   );

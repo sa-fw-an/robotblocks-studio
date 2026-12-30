@@ -191,35 +191,15 @@
   }
 }
 
-/* Three tabs fit beside the title on a phone. */
+/* On a phone the buttons join the title, and the tabs get a row of their own. */
 @media (max-width: 480px) {
-  .planet-page-header {
-    gap: 0.5rem;
-  }
-
-  .planet-tabs button {
-    padding: 0 0.5rem;
-  }
-}
-
-/* On the narrowest phones the buttons join the title, and the tabs get a row of their own. */
-@media (max-width: 380px) {
-  .planet-tabs {
+  .planet-page-header .planet-tabs {
     order: 1;
     width: 100%;
   }
 
-  .planet-page-back {
-    padding: 0 0.625rem;
-  }
-
-  /* Only for screen readers there: its icon says it to everyone else. */
-  .planet-page-back > span {
-    position: absolute;
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
+  .planet-tabs button {
+    padding: 0 0.5rem;
   }
 }
 

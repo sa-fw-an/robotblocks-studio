@@ -7,6 +7,7 @@ import type { Answer } from '../planet-request';
 import type { WaitingTask } from '../planet-state';
 import { keepSession } from './account-tasks';
 import { FormStatus } from './form-status';
+import { checkNewPassword } from './password-box';
 import { RecoveryCodeDialog } from './recovery-code-dialog';
 import { SignInFields } from './sign-in-fields';
 import type { SignInStep, Typed } from './sign-in-fields';
@@ -22,6 +23,13 @@ function sendStep(
   if (step === 'signUp') return signUp(server, { username, password });
   if (step === 'signIn') return signIn(server, { username, password });
   return recoverAccount(server, { username, recoveryCode, newPassword: password });
+}
+
+// The text key of what is still missing, or null when the step can be sent.
+function findMissing(step: SignInStep, { username, password, recoveryCode }: Typed): string | null {
+  if (username === '' || password === '') return 'problems.emptyBox';
+  if (step === 'recover' && recoveryCode === '') return 'problems.emptyBox';
+  return step === 'signIn' ? null : checkNewPassword(password);
 }
 
 function StepTabs({ planet, step, go }: StepProps): ReactNode {
@@ -75,12 +83,16 @@ function useSignIn(planet: Planet, take: (session: Session | SessionWithCode) =>
   const [step, setStep] = useState<SignInStep>('signIn');
   const username = planet.memory.account?.username ?? '';
   const [typed, setTyped] = useState<Typed>({ username, password: '', recoveryCode: '' });
-  const { problem, isSending, send, clear } = useSending();
+  const { problem, isSending, send, setProblem } = useSending();
   const go = (next: SignInStep) => {
-    clear();
+    setProblem(null);
     setStep(next);
   };
-  const press = () => void send(() => sendStep(planet, step, typed), take);
+  const press = () => {
+    const missing = findMissing(step, typed);
+    if (missing === null) void send(() => sendStep(planet, step, typed), take);
+    else setProblem(missing);
+  };
   return { step, go, typed, setTyped, problem, isSending, press };
 }
 

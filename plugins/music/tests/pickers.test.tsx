@@ -34,6 +34,7 @@ function renderPicker(
       parts={{ Wheel: FakeWheel }}
       preview={() => undefined}
       commit={() => undefined}
+      clearPreview={() => undefined}
       cancel={() => undefined}
     />,
   );

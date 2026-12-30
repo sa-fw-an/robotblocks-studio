@@ -58,6 +58,12 @@
   background: var(--ui-panel);
 }
 
+@media (pointer: coarse) {
+  .rbs-tool-body .pitch-drum-matrix-grid button {
+    min-height: var(--rbs-touch);
+  }
+}
+
 /* A pitch's drum takes the drum blocks' colour, so it reads like the block it writes. */
 .rbs-tool-body .pitch-drum-matrix-grid button[aria-pressed='true'] {
   border-color: var(--block-drums-drum-stroke, var(--ui-accent));

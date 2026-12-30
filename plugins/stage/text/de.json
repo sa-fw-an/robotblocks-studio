@@ -44,8 +44,8 @@
     "namedColors": "Farben mit Namen",
     "colors": {
       "red": "rot",
-      "orange": "Orange",
-      "yellow": "Gelb",
+      "orange": "orange",
+      "yellow": "gelb",
       "green": "grün",
       "blue": "blau",
       "purple": "lila"

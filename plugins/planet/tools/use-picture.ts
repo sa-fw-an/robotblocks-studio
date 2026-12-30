@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSeen } from '@rbs/plugin-api';
 import { readToken } from '../own-projects';
 import { fetchThumbnail } from '../explore-calls';
 import type { MyProject } from '../planet-memory';
@@ -88,14 +89,17 @@ export function projectPictureName(repoName: string): string {
   return `project:${repoName}`;
 }
 
-/** A project's picture on Planet as an address to show: undefined while it loads, null when it has none. */
+/** A project's picture on Planet as an address to show, fetched once `place` comes near the view: undefined until then,
+ * null when it has none. */
 export function useProjectPicture(parts: TaskParts, repoName: string, hasPicture: boolean) {
+  const { place, isSeen } = useSeen();
   const name = projectPictureName(repoName);
-  const make = () =>
-    hasPicture
-      ? keep(parts.planet.pictures, name, () => fetchProjectPicture(parts, repoName))
-      : Promise.resolve(null);
-  return usePromised(make, `${name}:${String(hasPicture)}`);
+  const make = () => {
+    if (!hasPicture) return Promise.resolve(null);
+    if (!isSeen) return Promise.resolve(undefined);
+    return keep(parts.planet.pictures, name, () => fetchProjectPicture(parts, repoName));
+  };
+  return { place, src: usePromised(make, `${name}:${String(hasPicture)}:${String(isSeen)}`) };
 }
 
 /** How one moment of a project of mine looks, from its save, drawn once it is seen: undefined until then, null when it can't be. */

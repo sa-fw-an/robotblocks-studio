@@ -50,13 +50,15 @@ test('"Save to My Blocks" asks for a name and keeps a copy in the browser, never
   expect(screen.queryByRole('dialog')).toBeNull();
 });
 
-test("the name starts as the block's label, and Cancel saves nothing", async () => {
+test("the name starts as the block's label, an empty one can't be saved, and Cancel saves nothing", async () => {
   const mounted = await mountEditor(project);
   fireEvent.contextMenu(findBlock('step 1'), { clientX: 20, clientY: 20 });
   fireEvent.click(screen.getByRole('menuitem', { name: 'Save to My Blocks' }));
   const form = screen.getByRole('dialog', { name: 'Save to My Blocks' });
 
   expect(within(form).getByLabelText('Name')).toHaveProperty('value', 'step');
+  fireEvent.change(within(form).getByLabelText('Name'), { target: { value: ' ' } });
+  expect(within(form).getByRole('button', { name: 'Save' })).toHaveProperty('disabled', true);
   fireEvent.click(within(form).getByRole('button', { name: 'Cancel' }));
 
   expect(savedNames(mounted)).toEqual([]);

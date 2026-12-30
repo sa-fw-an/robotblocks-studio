@@ -109,6 +109,10 @@ test('a project is renamed by typing a name and pressing Enter', async () => {
 
   expect(await screen.findByText('Counting')).toBeDefined();
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Rename Counting' }));
+
+  fireEvent.click(screen.getByRole('button', { name: 'Rename Counting' }));
+  const again = screen.getByLabelText<HTMLInputElement>('Project name');
+  expect([again.selectionStart, again.selectionEnd]).toEqual([0, 'Counting'.length]);
 });
 
 test('Escape stops renaming without changing the name, and goes no further', async () => {

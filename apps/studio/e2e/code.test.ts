@@ -96,3 +96,18 @@ test('edited code plays without changing the blocks, and a breakpoint pauses at 
   await expect(tool.getByRole('button', { name: 'Play', exact: true })).toBeVisible();
   await expect(workspaceBlocks(page)).toHaveCount(2);
 });
+
+test('each line number of a long program is as tall as its line of code', async ({ page }) => {
+  const tool = await openTool(page, 'Code');
+  await openExample(page, 'Turtle Graphics forward');
+  await typeCode(tool, '// a line\n'.repeat(200));
+
+  const [numberHeight, lineHeight] = await tool.evaluate((element) => {
+    const number = element.querySelector('.code-line-numbers button');
+    const text = element.querySelector('textarea');
+    if (number === null || text === null) throw new Error('The editor is not open');
+    return [number.getBoundingClientRect().height, parseFloat(getComputedStyle(text).lineHeight)];
+  });
+
+  expect(numberHeight).toBeCloseTo(lineHeight, 0);
+});

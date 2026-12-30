@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { makeEmptyProject, readSaveFile } from '@rbs/program';
 import english from '../text/en.json' with { type: 'json' };
 import { makeAnnouncer, makeFindText } from '../src/index';
@@ -49,6 +49,15 @@ test('the backup stays the old version after the first save writes the upgraded 
 
   expect(await database.read('projects', 'p_old')).toContain('"version": 1');
   expect(await database.read('backups', 'p_old')).toBe(storedText('p_old', 0));
+});
+
+test('listing which projects have a backup reads no backup', async () => {
+  const { storage, database } = await startWithStored('p_old', 0);
+  await storage.openProject('p_old');
+  const readAll = vi.spyOn(database, 'readAll');
+
+  expect(await storage.listUpgradeBackups()).toEqual(new Set(['p_old']));
+  expect(readAll).not.toHaveBeenCalled();
 });
 
 test('opening a project that needed no upgrade keeps no backup', async () => {
