@@ -174,6 +174,8 @@ test('the first time Ask opens, a notice says to write nothing private, and X cl
 
   fireEvent.click(within(notice).getByRole('button', { name: 'Close' }));
   expect(screen.queryByRole('dialog')).toBeNull();
+  // The question box takes the focus, so the person can type at once.
+  expect(document.activeElement).toBe(screen.getByRole('textbox'));
 
   cleanup();
   await showAsk(MELODY, { keepsNotice: true });
