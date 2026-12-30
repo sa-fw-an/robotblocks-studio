@@ -144,7 +144,7 @@ test('one caller makes only so many playlists an hour, however many accounts the
     });
     return response.status;
   };
-  for (let call = 0; call < 60; call += 1) {
+  for (let call = 0; call < 240; call += 1) {
     await makeFrom(call % 2 === 0 ? 'ana' : 'ben', `spoofed-${String(call)}, 203.0.113.9`);
   }
 

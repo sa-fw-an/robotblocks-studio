@@ -90,10 +90,11 @@ function LessonButton(props: {
 
 // The first lesson not done yet, so Continue picks up where the learner left off.
 function continueAction(props: LessonListProps): ToolAction {
-  const next = LESSONS.find((lesson) => !recordOf(props.progress, lesson).isDone) ?? LESSONS[0];
+  const isDone = (lesson: Lesson) => recordOf(props.progress, lesson).isDone;
+  const next = LESSONS.find((lesson) => !isDone(lesson)) ?? LESSONS[0];
   return {
     name: 'continue',
-    label: props.find('list.continue'),
+    label: props.find(LESSONS.some(isDone) ? 'list.continue' : 'list.start'),
     icon: 'next',
     isDisabled: next === undefined,
     act: () => {

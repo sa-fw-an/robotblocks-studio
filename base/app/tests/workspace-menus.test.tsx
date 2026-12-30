@@ -389,3 +389,17 @@ test('a Start block and a block in no Start stack have no Play from here', async
     fireEvent.keyDown(screen.getByRole('menu', { name: 'Block menu' }), { key: 'Escape' });
   }
 });
+
+test.each([
+  ['Zoom in', 3],
+  ['Zoom out', 0.25],
+])('%s is off at its limit', async (name, limit) => {
+  const mounted = await mountEditor(project);
+  const button = screen.getByRole('button', { name });
+  expect(button.getAttribute('aria-disabled')).toBe('false');
+
+  for (let press = 0; press < 10; press += 1) fireEvent.click(button);
+
+  expect(mounted.editor.workspace.getState().camera.zoom).toBe(limit);
+  expect(button.getAttribute('aria-disabled')).toBe('true');
+});

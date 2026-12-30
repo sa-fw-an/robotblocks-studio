@@ -42,8 +42,8 @@
   letter-spacing: 0.02em;
 }
 
-/* The window's own buttons; the buttons in a picture keep the window's look. */
-.tour-slides button:not(.tour-picture-art *) {
+/* The window's own buttons. Its close button, and the buttons in a picture, look as they do in the app. */
+.tour-slides button:not(.rbs-icon-button, .tour-picture-art *) {
   min-width: var(--rbs-touch);
   min-height: var(--rbs-touch);
   padding: 0 0.875rem;
@@ -54,11 +54,11 @@
   cursor: pointer;
 }
 
-.tour-slides button:hover:not(:disabled, .tour-picture-art *) {
+.tour-slides button:hover:not(:disabled, .rbs-icon-button, .tour-picture-art *) {
   border-color: var(--ui-accent);
 }
 
-.tour-slides button:disabled:not(.tour-picture-art *) {
+.tour-slides button:disabled:not(.rbs-icon-button, .tour-picture-art *) {
   color: var(--ui-disabled);
   cursor: default;
 }

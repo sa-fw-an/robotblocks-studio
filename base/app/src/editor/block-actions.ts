@@ -6,6 +6,10 @@ import { makeDeleteStep } from './block-steps';
 import { findBlockPlace, findBox } from './find-box';
 import { makeMoveStep } from './move-step';
 import { withoutBlocksBelow } from './moving-blocks';
+import type { MovingBlocks } from './moving-blocks';
+import { findOpenPlace } from './open-place';
+import { panToBlock } from './pan-zoom';
+import { placePaste } from './paste-place';
 import { putInTrash } from './trash';
 import type { TrashItem } from './trash';
 
@@ -26,12 +30,24 @@ export function duplicatePlace(from: Position): Position {
   return { x: from.x + DUPLICATE_OFFSET, y: from.y + DUPLICATE_OFFSET };
 }
 
-// Beside the block's stack, level with the block, so nothing new covers the stack.
-function placeBesideStack(editor: BlockEditor, project: Project, block: BlockId): Position {
+type OneBlock = Extract<MovingBlocks, { kind: 'existing' }>;
+
+// Beside the block's stack, level with the block, or further down where another stack is in the way.
+function placeBesideStack(editor: BlockEditor, project: Project, moving: OneBlock): Position {
+  const { block } = moving;
   const found = findBox(editor.layoutsFor(project), block);
   if (found === undefined) throw new Error(`Block ${block} is not drawn in any stack`);
   const { stack, box } = found;
-  return { x: stack.x + stack.width + BESIDE_STACK_GAP, y: stack.y + box.y };
+  const at = { x: stack.x + stack.width + BESIDE_STACK_GAP, y: stack.y + box.y };
+  return findOpenPlace(editor.layoutsFor(project), at, editor.layoutMoving(project, moving));
+}
+
+/** Makes blocks just added or taken out the chosen ones, so the next key acts on them, and brings them into view. */
+export function chooseBlocks(editor: BlockEditor, tops: readonly BlockId[]): void {
+  const [first] = tops;
+  if (first === undefined) return;
+  editor.view.setState({ focus: { block: first }, selection: tops.length > 1 ? [...tops] : [] });
+  panToBlock(editor, first);
 }
 
 /** What the trash keeps of a block about to be deleted: it with everything below and inside it in `deleted`. */
@@ -70,7 +86,7 @@ export async function duplicateBlocks(
   const copied = justThis ? withoutBlocksBelow(project, block) : project;
   const step = await editor.fragments.paste(
     editor.fragments.copy(copied, [block]),
-    placeBesideStack(editor, project, block),
+    placeBesideStack(editor, project, { kind: 'existing', block, justThis }),
     'editor.steps.duplicate',
   );
   if (step === undefined) return undefined;
@@ -97,12 +113,13 @@ async function readClipboard(editor: BlockEditor): Promise<string[]> {
   return [system, inApp].filter((text) => text !== undefined);
 }
 
-/** Pastes the copied blocks as a new stack at a world position, with new ids. */
-export async function pasteClipboard(editor: BlockEditor, at: Position): Promise<void> {
+/** Pastes the copied blocks with new ids, clear of other stacks: at a world position, or in the middle of what shows. */
+export async function pasteClipboard(editor: BlockEditor, at?: Position): Promise<void> {
   for (const text of await readClipboard(editor)) {
-    const step = await editor.fragments.paste(text, at, 'editor.steps.paste');
+    const step = await editor.fragments.paste(text, { x: 0, y: 0 }, 'editor.steps.paste');
     if (step === undefined) continue;
-    editor.source.apply(step);
+    editor.source.apply(placePaste(editor, step, at));
+    chooseBlocks(editor, step.focus);
     return;
   }
 }
@@ -110,13 +127,16 @@ export async function pasteClipboard(editor: BlockEditor, at: Position): Promise
 /** The edit step that takes just this block out to a new stack beside its own: the blocks below close up. */
 export function makeTakeOutStep(editor: BlockEditor, block: BlockId): EditStep | undefined {
   const project = editor.source.read();
-  const place = placeBesideStack(editor, project, block);
+  const moving: OneBlock = { kind: 'existing', block, justThis: true };
+  const place = placeBesideStack(editor, project, moving);
   const spot: Spot = { kind: 'newStack', x: place.x, y: place.y };
-  return makeMoveStep(project, editor.registry, { kind: 'existing', block, justThis: true }, spot);
+  return makeMoveStep(project, editor.registry, moving, spot);
 }
 
 /** The menu's way to move one block, since only Alt-drag does it with a mouse. */
 export function takeOutJustThis(editor: BlockEditor, block: BlockId): void {
   const step = makeTakeOutStep(editor, block);
-  if (step !== undefined) editor.source.apply(step);
+  if (step === undefined) return;
+  editor.source.apply(step);
+  chooseBlocks(editor, [block]);
 }

@@ -16,7 +16,7 @@ import { makeVersionSaves } from './version-saves';
 import type { VersionSaves } from './version-saves';
 
 /** A task that waits for the person to sign in, or null when they only want to sign in. */
-export type WaitingTask = (() => Promise<string>) | null;
+export type WaitingTask = (() => Promise<string | null>) | null;
 
 /** How a moment looks: a picture of its stage, or null with nothing drawn on it, and its project. */
 export type MomentLook = { stage: string | null; project: Project };

@@ -52,7 +52,7 @@ test('a room with a password asks for it, says when it is wrong, and opens with 
 
 test('someone who asks waits, and comes in once the host lets them in', async () => {
   const [ana, ben] = await startAsking();
-  expect(shownTo(ben)).toEqual({ kind: 'waiting', room: ROOM });
+  expect(shownTo(ben)).toMatchObject({ kind: 'waiting', room: ROOM });
   expect(shownTo(ana)).toMatchObject({ askers: [{ name: 'Ben' }] });
 
   await answerAsker(findRoomState(ana.api), 'waiting1', true);
@@ -105,6 +105,8 @@ test('someone turned away hears so, and opens nothing', async () => {
 test('someone who stops waiting can ask again', async () => {
   const [ana, ben] = await startAsking();
   stopWaiting(findRoomState(ben.api));
+  await settle();
+  expect(shownTo(ana)).toMatchObject({ askers: [] });
   await answerAsker(findRoomState(ana.api), 'waiting1', true);
   await settle();
 

@@ -34,6 +34,16 @@ export function stackArea(stack: StackLayout): Area {
   };
 }
 
+/** The smallest area that holds all of these. */
+export function areaAround(areas: readonly Area[]): Area {
+  return {
+    left: Math.min(...areas.map((area) => area.left)),
+    top: Math.min(...areas.map((area) => area.top)),
+    right: Math.max(...areas.map((area) => area.right)),
+    bottom: Math.max(...areas.map((area) => area.bottom)),
+  };
+}
+
 /** Where a drawn block sits in the world. */
 export function worldArea(stack: StackLayout, box: BlockBox): Area {
   const left = stack.x + box.x;

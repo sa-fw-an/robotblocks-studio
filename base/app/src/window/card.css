@@ -99,6 +99,13 @@
   white-space: nowrap;
 }
 
+/* A phone's header has room for the card's title or these words, so the title stays and the icon says the rest. */
+@container (max-width: 30rem) {
+  .rbs-card-button-words {
+    display: none;
+  }
+}
+
 .rbs-card-words-button:focus-visible {
   outline: var(--rbs-focus-outline);
   outline-offset: var(--rbs-focus-offset);

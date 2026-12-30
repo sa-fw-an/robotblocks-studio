@@ -292,7 +292,6 @@
     "examples": {
       "title": "Örnekler",
       "close": "Örnekleri kapat",
-      "intro": "Bir örnek seç, kopyası yeni proje olarak açılsın.",
       "missingBlocks": "Bazı blokları henüz uygulamada yok",
       "openFailed": "Bu örnek açılamadı. İnternete bağlı olduğundan emin ol, sonra tekrar dene.",
       "search": "Örnek bul",

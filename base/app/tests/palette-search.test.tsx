@@ -73,6 +73,24 @@ test('the start of a search word comes after every label match', async () => {
   expect(foundBlocks()).toEqual(['tag', 'repeat 4', 'repeat a step: repeat 2, step 0']);
 });
 
+test.each([
+  ['if else', 'if no'],
+  ['if then', 'if no'],
+  ['again repeat', 'repeat 4'],
+  ['repeat times', 'repeat 4'],
+])(
+  'several typed words, "%s", find a block that shows or is known by each of them',
+  async (words, block) => {
+    await mountEditor(emptyProject);
+
+    search(words);
+    expect(foundBlocks()[0]).toBe(block);
+
+    search(`${words} zzz`);
+    expect(screen.getByText('No blocks match')).toBeDefined();
+  },
+);
+
 test('Enter in the search box adds the top result in view as one edit step', async () => {
   const mounted = await mountEditor(emptyProject);
   search('word');

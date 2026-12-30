@@ -3,7 +3,7 @@ import { isUntouchedProject } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 import type { Lesson } from '../lesson';
 import { findLesson } from '../lessons';
-import { findMissingPlugins, openLessonStep } from '../open-lesson';
+import { findMissingPlugins, openLesson } from '../open-lesson';
 import type { Half } from './screen-tabs';
 import type { Status } from './status';
 
@@ -12,16 +12,20 @@ export type Screen = { kind: 'list' } | { kind: 'lesson'; number: number } | { k
 
 const QUIET: Status = { words: '', isProblem: false };
 
-// Puts the lesson's blocks in the workspace, unless a plugin they need is off.
-function loadLesson(api: PluginApi, lesson: Lesson): Status {
-  const missingPlugins = findMissingPlugins(api, lesson.starter);
-  if (missingPlugins.length > 0) {
-    const titles = missingPlugins.map((plugin) => api.text.pluginTitle(plugin)).join(', ');
-    const words = api.text.find('lesson.needsPlugins').replace('{plugins}', titles);
-    return { words, isProblem: true, missingPlugins };
+function needsPlugins(api: PluginApi, missingPlugins: string[]): Status {
+  const titles = missingPlugins.map((plugin) => api.text.pluginTitle(plugin)).join(', ');
+  const words = api.text.find('lesson.needsPlugins').replace('{plugins}', titles);
+  return { words, isProblem: true, missingPlugins };
+}
+
+// With no room to keep the old project first, the lesson doesn't open.
+async function loadLesson(api: PluginApi, lesson: Lesson): Promise<Status> {
+  try {
+    await openLesson(api, lesson);
+    return { words: api.text.find('lesson.loaded'), isProblem: false };
+  } catch {
+    return { words: api.text.find('lesson.openFailed'), isProblem: true };
   }
-  api.program.apply(openLessonStep(api.program.read(), lesson));
-  return { words: api.text.find('lesson.loaded'), isProblem: false };
 }
 
 /** Which screen shows, the status line, and opening lessons: asking first when the workspace has blocks. */
@@ -31,8 +35,14 @@ export function useLessonOpening(api: PluginApi) {
   const [asking, setAsking] = useState<Lesson | undefined>(undefined);
   const open = (lesson: Lesson) => {
     setAsking(undefined);
-    setStatus(loadLesson(api, lesson));
     setScreen({ kind: 'lesson', number: lesson.number });
+    const missingPlugins = findMissingPlugins(api, lesson.starter);
+    if (missingPlugins.length > 0) {
+      setStatus(needsPlugins(api, missingPlugins));
+      return;
+    }
+    setStatus(QUIET);
+    void loadLesson(api, lesson).then(setStatus);
   };
   // Opening a lesson replaces the workspace, so it asks first unless there is nothing of the user's in it.
   const askToOpen = (lesson: Lesson) => {

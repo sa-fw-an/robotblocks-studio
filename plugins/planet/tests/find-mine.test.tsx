@@ -59,3 +59,17 @@ test('a picked project has a way back to My projects, which gives its card the f
   expect(document.querySelector('.planet-back-to-list')).toBeNull();
   expect(document.activeElement).toBe(card);
 });
+
+test('when the projects could not be read, it says so and can try again', async () => {
+  storeMemory({ account: SIGNED_IN, mine: [] });
+  const answers: Parameters<typeof fakeServer>[0] = { '/mine': { status: 500, json: {} } };
+  fakeServer(answers);
+  await showPlanet({ shown: 'mine' });
+
+  expect(screen.queryByText('Nothing tracked yet')).toBeNull();
+  expect(await screen.findByRole('heading', { name: "The projects didn't load" })).toBeTruthy();
+  answers['/mine'] = { data: [] };
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+
+  expect(await screen.findByText('Nothing tracked yet')).toBeTruthy();
+});

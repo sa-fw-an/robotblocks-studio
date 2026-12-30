@@ -33,13 +33,14 @@ export function SavePresetForm({ presets, findText }: PresetFormProps): ReactNod
       <label htmlFor={nameId}>{findText('window.presets.nameLabel')}</label>
       <input
         id={nameId}
-        required
         value={name}
         onChange={(event) => {
           setName(event.target.value);
         }}
       />
-      <button type="submit">{findText('window.presets.save')}</button>
+      <button type="submit" disabled={name.trim() === ''}>
+        {findText('window.presets.save')}
+      </button>
       <p role="status">{status}</p>
     </form>
   );

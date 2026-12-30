@@ -1,8 +1,11 @@
 import type { PluginApi } from '@rbs/plugin-api';
 import type { ServerCheckService } from '../server-check/services';
-import { NO_ANSWER } from './planet-request';
+import { readSession } from './own-projects';
+import { NO_ANSWER, NOT_SHARED } from './planet-request';
 import { findPlanet } from './planet-state';
 import { openTask } from './tools/explore-tasks';
+import type { NamedProject } from './tools/explore-tasks';
+import type { TaskParts } from './tools/task-parts';
 
 /** What a link to the app asks of Planet: the project to open, by its repo, and whether to play it. */
 export type PlanetLink = { repoName: string; isPlaying: boolean };
@@ -57,6 +60,15 @@ function offerPlay(api: PluginApi): void {
   });
 }
 
+function partsOf(api: PluginApi): TaskParts {
+  const server = api.services.get<ServerCheckService>('server-check');
+  return { api, server, planet: findPlanet(api) };
+}
+
+function projectAt({ repoName }: PlanetLink): NamedProject {
+  return { repoName, title: repoName };
+}
+
 // The link is gone from the address by now, so its notification offers another try when that may help.
 function tellProblem(api: PluginApi, link: PlanetLink, problem: string): void {
   if (problem === 'problems.notConnected') {
@@ -66,15 +78,19 @@ function tellProblem(api: PluginApi, link: PlanetLink, problem: string): void {
       void openLink(api, link);
     };
     api.notify(problem, { kind: 'warning', action: { label: 'page.tryAgain', act } });
+  } else if (problem === NOT_SHARED && readSession(findPlanet(api)) === undefined) {
+    // It may still be the person's own.
+    const act = () => {
+      findPlanet(api).askToSignIn(() => openTask(partsOf(api), projectAt(link)));
+    };
+    api.notify(problem, { kind: 'warning', action: { label: 'account.signIn', act } });
   } else {
     api.notify(problem, { kind: 'warning' });
   }
 }
 
 async function openLink(api: PluginApi, link: PlanetLink): Promise<void> {
-  const server = api.services.get<ServerCheckService>('server-check');
-  const parts = { api, server, planet: findPlanet(api) };
-  const key = await openTask(parts, { repoName: link.repoName, title: link.repoName });
+  const key = await openTask(partsOf(api), projectAt(link));
   if (key.startsWith('problems.')) {
     tellProblem(api, link, key);
   } else if (key !== 'done.opened') {

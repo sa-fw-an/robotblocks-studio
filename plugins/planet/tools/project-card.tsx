@@ -53,13 +53,15 @@ export function ProjectCard({ planet, project, show, showMaker }: ProjectCardPro
     <li className="planet-card is-shared">
       <button type="button" className="planet-card-open" onClick={show}>
         <ProjectPicture
-          src={picture}
+          {...picture}
           alt={find('pictureAlt').replace('{title}', () => project.title)}
         >
           <ProjectBlocks parts={planet.parts} repoName={project.repoName} />
         </ProjectPicture>
         <span className="planet-card-body">
-          <strong className="planet-card-title">{project.title}</strong>
+          <strong className="planet-card-title" dir="auto">
+            {project.title}
+          </strong>
         </span>
       </button>
       <span className="planet-card-foot planet-card-meta">

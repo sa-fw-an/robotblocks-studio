@@ -74,14 +74,14 @@ async function layoutsOf(project: Project = PROJECT) {
 }
 
 test('the blocks picture matches its golden file: outlines, words, slots and a placeholder', async () => {
-  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+  const picture = drawBlocksPicture(await layoutsOf(), findColor, false);
 
   const golden = readFileSync(new URL('blocks-picture.svg', import.meta.url), 'utf8');
   expect(picture).toBe(golden);
 });
 
 test('the blocks picture escapes words, so a project can never add markup to it', async () => {
-  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+  const picture = drawBlocksPicture(await layoutsOf(), findColor, false);
 
   expect(picture).toContain('>a &lt; b &amp; c</text>');
   expect(picture).not.toContain('a < b');
@@ -94,7 +94,7 @@ async function drawWithCat(name: string): Promise<string> {
   const block = { name, slots: { file: { asset: CAT.id } } };
   const project = makeToyProject({ photo: block }, [{ top: 'photo', x: 0, y: 0 }]);
   project.assets.push(CAT);
-  return drawBlocksPicture(await layoutsOf(project), findColor);
+  return drawBlocksPicture(await layoutsOf(project), findColor, false);
 }
 
 test('a file in a slot whose plugin is off is drawn by its name, never as raw data', async () => {
@@ -112,13 +112,22 @@ test('a picture file is drawn as an icon, since its name does not fit its box', 
 });
 
 test('the picture is as big as its stacks plus a margin, even where a stack sits above 0', async () => {
-  const picture = drawBlocksPicture(await layoutsOf(), findColor);
+  const picture = drawBlocksPicture(await layoutsOf(), findColor, false);
 
   expect(picture).toMatch(/^<svg [^>]*viewBox="-16 -56 /);
 });
 
+test('the picture has no empty space when every stack is far from the corner', async () => {
+  const [stack] = await layoutsOf();
+  if (stack === undefined) throw new Error('No stack was laid out');
+
+  const picture = drawBlocksPicture([{ ...stack, x: 3000, y: 2500 }], findColor, false);
+
+  expect(picture).toContain(`viewBox="2984 2484 ${stack.width + 32} ${stack.height + 32}"`);
+});
+
 test('a project with no blocks gives an empty picture of just the margin', () => {
-  expect(drawBlocksPicture([], findColor)).toContain(
+  expect(drawBlocksPicture([], findColor, false)).toContain(
     'width="32" height="32" viewBox="-16 -16 32 32"',
   );
 });
@@ -139,4 +148,15 @@ test("the blocks in a Value's mouth start after its plug and its arm", async () 
   const boxOf = (id: string) => boxes.find((box) => box.id === id);
 
   expect(boxOf('st')?.x).toBe((boxOf('co')?.x ?? 0) + PLUG_WIDTH + ARM_WIDTH);
+});
+
+test('right to left, the blocks are mirrored and their words still read the right way round', async () => {
+  const picture = drawBlocksPicture(await layoutsOf(), findColor, true);
+
+  const [, left = '', width = ''] = /viewBox="(\S+) \S+ (\S+)/.exec(picture) ?? [];
+  expect(Number(left) + Number(width)).toBe(16);
+  expect(picture).toContain('<g transform="scale(-1 1)"');
+  expect(picture.match(/<text /g)).toHaveLength(
+    picture.match(/<text transform="scale\(-1 1\)" x="-/g)?.length ?? 0,
+  );
 });

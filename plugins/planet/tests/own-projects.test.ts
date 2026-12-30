@@ -60,7 +60,9 @@ test('a key the server did not take is kept for the next time', async () => {
 
 test('projects made on another device come in, and one no longer on Planet goes', async () => {
   const { planet } = await bringWith([TRACKED], {
-    '/mine': { data: [{ ...MY_ROW, visible: 0, remixedFrom: 'sun-song' }] },
+    '/mine': {
+      data: [{ ...MY_ROW, visible: 0, remixedFrom: 'sun-song', remixedTitle: 'Sun song' }],
+    },
   });
 
   expect(planet.readMemory().mine).toMatchObject([
@@ -69,7 +71,7 @@ test('projects made on another device come in, and one no longer on Planet goes'
       title: 'Rain song',
       isShown: false,
       project: null,
-      remixedFrom: { repoName: 'sun-song' },
+      remixedFrom: { repoName: 'sun-song', title: 'Sun song' },
     },
   ]);
 });

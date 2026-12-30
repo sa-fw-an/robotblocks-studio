@@ -85,6 +85,20 @@ function useSaveWork({ project, place, label }: ToolWorkParts): ToolWindow['save
   };
 }
 
+// Work the tool still holds would be gone with the page, so the browser asks before it leaves.
+function useAskBeforeLeaving(hasUnsavedWork: boolean): void {
+  useEffect(() => {
+    if (!hasUnsavedWork) return;
+    const ask = (event: Event) => {
+      event.preventDefault();
+    };
+    window.addEventListener('beforeunload', ask);
+    return () => {
+      window.removeEventListener('beforeunload', ask);
+    };
+  }, [hasUnsavedWork]);
+}
+
 /** A tool's work, kept in the project with edit steps, and how often it changed under the tool. */
 export function useToolWork(
   parts: ToolWorkParts,
@@ -92,6 +106,7 @@ export function useToolWork(
   const { project, userSettings, place } = parts;
   const changes = useWorkChanges(parts);
   useToolVisit(parts);
+  useAskBeforeLeaving(parts.hasUnsavedWork);
   const saveWork = useSaveWork(parts);
   const now = project.read();
   const inBrowser = userSettings.read()[browserWorkSetting(place.tool)];

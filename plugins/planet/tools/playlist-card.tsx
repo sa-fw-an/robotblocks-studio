@@ -12,7 +12,7 @@ type CoverProps = { planet: Planet; repoName: string; hasThumbnail: boolean };
 export function QuietPicture({ planet, repoName, hasThumbnail }: CoverProps): ReactNode {
   const picture = useProjectPicture(planet.parts, repoName, hasThumbnail);
   return (
-    <ProjectPicture src={picture}>
+    <ProjectPicture {...picture}>
       <ProjectBlocks parts={planet.parts} repoName={repoName} />
     </ProjectPicture>
   );
@@ -40,7 +40,9 @@ export function PlaylistCard({ planet, playlist }: PlaylistCardProps): ReactNode
           <QuietPicture planet={planet} {...cover} />
         )}
         <span className="planet-card-body">
-          <strong className="planet-card-title">{name}</strong>
+          <strong className="planet-card-title" dir="auto">
+            {name}
+          </strong>
           <span className="planet-card-meta">
             {find('count').replace('{count}', String(projectCount))}
           </span>

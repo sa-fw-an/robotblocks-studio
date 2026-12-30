@@ -42,20 +42,26 @@ function showControls(project: Project = makeStartProject()) {
   return { calls, announcer, run };
 }
 
-test('Play starts a run, and Pause shows only while running', async () => {
+test('Play starts a run, and Pause keeps its place, greyed until then', async () => {
   const { calls } = showControls();
-  expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull();
+  const pause = screen.getByRole<HTMLButtonElement>('button', { name: 'Pause' });
+  expect(pause.disabled).toBe(true);
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
 
-  expect(await screen.findByRole('button', { name: 'Pause' })).toBeTruthy();
+  await waitFor(() => {
+    expect(pause.disabled).toBe(false);
+  });
   expect(calls).toContainEqual(['play', expect.any(Number)]);
 });
 
 test('Pause turns into Resume on the same button, so focus stays', async () => {
   showControls();
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-  const pause = await screen.findByRole('button', { name: 'Pause' });
+  const pause = screen.getByRole<HTMLButtonElement>('button', { name: 'Pause' });
+  await waitFor(() => {
+    expect(pause.disabled).toBe(false);
+  });
   pause.focus();
 
   fireEvent.click(pause);

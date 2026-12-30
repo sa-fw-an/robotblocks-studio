@@ -159,3 +159,14 @@ test('every error code has English words, and none is unused', () => {
 
   expect(findWrong(wrongCodes)).toEqual([]);
 });
+
+test('every fraction slot has quick picks, or its picker opens as an empty wheel', () => {
+  const emptySlots = ({ blocks }: Plugin) =>
+    blocks.flatMap(({ name, slots }) =>
+      Object.entries(slots ?? {})
+        .filter(([, slot]) => slot.type === 'fraction' && (slot.quickPicks ?? []).length === 0)
+        .map(([slot]) => `${name} ${slot}`),
+    );
+
+  expect(findWrong(emptySlots)).toEqual([]);
+});

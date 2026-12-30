@@ -20,13 +20,13 @@ const neverKept: RequestHandler = (_req, res, next) => {
 export function makeAccountRouter(): Router {
   const router = express.Router();
   const handlers = makeAccountHandlers(makePasswordCheck());
-  const make = hourlyLimit(40, 'Too many new accounts from this IP. Limit: 40 per hour.');
-  const signIn = hourlyLimit(150, 'Too many sign-ins from this IP. Limit: 150 per hour.');
-  const recover = hourlyLimit(30, 'Too many recovery codes from this IP. Limit: 30 per hour.');
-  const change = hourlyLimit(30, 'Too many account changes from this IP. Limit: 30 per hour.');
+  const make = hourlyLimit(120, 'Too many new accounts from this IP. Limit: 120 per hour.');
+  const signIn = hourlyLimit(300, 'Too many sign-ins from this IP. Limit: 300 per hour.');
+  const recover = hourlyLimit(60, 'Too many recovery codes from this IP. Limit: 60 per hour.');
+  const change = hourlyLimit(60, 'Too many account changes from this IP. Limit: 60 per hour.');
   const read = hourlyLimit(1200, 'Too many calls. Limit: 1200 per hour.');
   // Passwords are checked one at a time. No caller may take the whole line.
-  router.use(neverKept, limitOpenCalls({ perCaller: 30, total: 60 }));
+  router.use(neverKept, limitOpenCalls({ perCaller: 45, total: 60 }));
   router.post('/signUp', make, ACCOUNT_BODY, handlers.signUp);
   router.post('/signIn', signIn, ACCOUNT_BODY, handlers.signIn);
   router.post('/recover', recover, ACCOUNT_BODY, handlers.recover);

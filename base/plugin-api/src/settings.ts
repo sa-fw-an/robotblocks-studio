@@ -21,6 +21,8 @@ export type SettingDefinition = SettingBasics &
         default: string;
         // Values Settings offers in a dropdown instead of a box, each with its words, like every sound by its name.
         pickFrom?: (api: PluginApi) => readonly DropdownOption[];
+        // Says whether a project's typed text can be read. A text that can't is marked wrong and not kept.
+        isReadable?: (text: string) => boolean;
       }
     | {
         type: 'choice';

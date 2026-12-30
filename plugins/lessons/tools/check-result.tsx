@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import type { ReactNode } from 'react';
 import type { CheckResult } from '../check-work';
 
@@ -16,11 +16,21 @@ export function CheckResultCard({ result }: { result: CheckResult }): ReactNode 
   );
 }
 
-type JournalPromptProps = { find: Find; save: (text: string) => void; skip: () => void };
+type JournalPromptProps = {
+  find: Find;
+  text: string;
+  setText: (text: string | undefined) => void;
+  save: (text: string) => void;
+  skip: () => void;
+};
 
 /** After a lesson is done: asks for one small memory for the journal. Writing is never required. */
-export function JournalPrompt({ find, save, skip }: JournalPromptProps): ReactNode {
-  const [text, setText] = useState('');
+export function JournalPrompt(props: JournalPromptProps): ReactNode {
+  const { find, text, setText, save } = props;
+  const skip = () => {
+    setText(undefined);
+    props.skip();
+  };
   const boxId = useId();
   return (
     <form
@@ -28,7 +38,10 @@ export function JournalPrompt({ find, save, skip }: JournalPromptProps): ReactNo
       onSubmit={(event) => {
         event.preventDefault();
         if (text.trim() === '') skip();
-        else save(text.trim());
+        else {
+          save(text.trim());
+          setText(undefined);
+        }
       }}
     >
       <h4 className="rbs-tool-heading">{find('prompt.kicker')}</h4>

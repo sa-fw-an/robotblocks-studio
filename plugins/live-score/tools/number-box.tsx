@@ -24,7 +24,9 @@ function readTyped(group: HTMLElement, numbers: Record<string, number>): Record<
 export function NumberBox({ api, box, write, close }: NumberBoxProps) {
   const groupRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    groupRef.current?.querySelector('input')?.focus();
+    const first = groupRef.current?.querySelector('input');
+    first?.focus();
+    first?.select();
   }, []);
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'Enter' && event.key !== 'Escape') return;

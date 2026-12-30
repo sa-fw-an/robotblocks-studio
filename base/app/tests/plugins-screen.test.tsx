@@ -71,6 +71,7 @@ type HarnessProps = {
   usedByProject?: string[];
   sectionNames?: string[];
   hiddenPlugins?: ReadonlySet<string>;
+  beyondPreset?: number;
   calls: Calls;
 };
 
@@ -86,6 +87,7 @@ function Harness(props: HarnessProps): ReactNode {
       findText={findText}
       presets={PRESETS}
       chosenPreset="small"
+      beyondPreset={props.beyondPreset ?? 0}
       choosePreset={(id) => props.calls.presets.push(id)}
       turnOn={(plugins) => {
         props.calls.turnedOn.push([...plugins]);
@@ -385,4 +387,13 @@ test('the What you make help says what the cards do', () => {
 
   const group = screen.getByRole('group', { name: 'What you make' });
   expect(within(group).getByText(/^Which blocks and tools show first/)).toBeTruthy();
+});
+
+test('the page says how many plugins are on beyond the preset, and nothing when none are', () => {
+  const calls: Calls = { turnedOn: [], turnedOff: [], presets: [], resets: 0, openedSections: [] };
+  const { rerender } = render(<Harness chosen={['paint']} beyondPreset={42} calls={calls} />);
+  expect(screen.getByText('Plugins on beyond this preset: 42')).toBeTruthy();
+
+  rerender(<Harness chosen={['paint']} calls={calls} />);
+  expect(screen.queryByText(/beyond this preset/)).toBeNull();
 });

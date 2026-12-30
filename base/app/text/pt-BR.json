@@ -292,7 +292,6 @@
     "examples": {
       "title": "Exemplos",
       "close": "Fechar Exemplos",
-      "intro": "Escolha um exemplo para abrir uma cópia dele como um novo projeto.",
       "missingBlocks": "Alguns blocos dele ainda não estão no app",
       "openFailed": "Não foi possível abrir este exemplo. Veja se você está on-line e tente de novo.",
       "search": "Procurar um exemplo",

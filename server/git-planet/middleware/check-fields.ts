@@ -15,8 +15,6 @@ const MOST_CHARS: Readonly<Record<string, number>> = {
   description: 1_000,
   theme: 300,
   commitMessage: 200,
-  branchName: 100,
-  branchedFrom: 100,
   userId: 100,
 };
 // The app always sends a save as one text. A save of loose parts would be opened again on every read.

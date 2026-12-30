@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
-import { Icon } from '@rbs/plugin-api';
+import { Icon, IconButton } from '@rbs/plugin-api';
 import type { PluginApi } from '@rbs/plugin-api';
 
 /** Where the open slides are, and how to move: the short welcome and all the slides share this. */
@@ -44,14 +44,7 @@ export function SlidesHeader(props: {
   return (
     <div className="tour-slides-header">
       <h2 id={props.titleId}>{props.api.text.find('slidesTitle')}</h2>
-      <button
-        type="button"
-        className="tour-icon-button"
-        aria-label={props.api.text.find('close')}
-        onClick={props.close}
-      >
-        <Icon name="close" />
-      </button>
+      <IconButton icon="close" label={props.api.text.find('close')} onClick={props.close} />
     </div>
   );
 }
