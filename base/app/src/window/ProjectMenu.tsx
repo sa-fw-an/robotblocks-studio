@@ -1,6 +1,6 @@
 import './project-menu.css';
 import { useEffect, useId, useRef, useState } from 'react';
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Icon, IconButton, useEnterKeys } from '@rbs/plugin-api';
 import { exportAndDownload } from '../export/export-download';
@@ -118,19 +118,19 @@ function ExportEntry(props: ProjectMenuProps): ReactNode {
   );
 }
 
-// The name box takes focus, all selected, so typing replaces the name; Enter renames.
-function NameField({ title, parts, close }: ProjectMenuProps): ReactNode {
+type NameFieldProps = ProjectMenuProps & {
+  field: RefObject<HTMLInputElement | null>;
+  keepName: () => void;
+};
+
+// The name box takes focus, all selected, so typing replaces the name. Leaving the box keeps the name.
+function NameField({ title, parts, close, field, keepName }: NameFieldProps): ReactNode {
   const fieldId = useId();
-  const field = useRef<HTMLInputElement>(null);
   useEffect(() => {
     field.current?.focus();
     field.current?.select();
-  }, []);
-  const enterKeys = useEnterKeys((event) => {
-    const typed = event.currentTarget.value.trim();
-    if (typed !== '' && typed !== title) {
-      void parts.storage.renameProject(parts.storage.currentProject().id, typed);
-    }
+  }, [field]);
+  const enterKeys = useEnterKeys(() => {
     close(true);
   });
   return (
@@ -142,13 +142,14 @@ function NameField({ title, parts, close }: ProjectMenuProps): ReactNode {
         defaultValue={title}
         placeholder={parts.findText('window.untitled')}
         enterKeyHint="done"
+        onBlur={keepName}
         {...enterKeys}
       />
     </div>
   );
 }
 
-function MenuHead(props: ProjectMenuProps): ReactNode {
+function MenuHead(props: NameFieldProps): ReactNode {
   return (
     <div className="rbs-project-menu-head">
       <NameField {...props} />
@@ -163,11 +164,33 @@ function MenuHead(props: ProjectMenuProps): ReactNode {
   );
 }
 
-/** The menu that drops from the project title: the name box, Download a file, Download a copy,
- * Open…, New, Examples…, the plugins' items and Export…, each with one line of help. Escape and a press outside close it. */
+function useNameBox({ parts, title }: ProjectMenuProps) {
+  const field = useRef<HTMLInputElement>(null);
+  return {
+    field,
+    keepName: () => {
+      const open = parts.storage.currentProject();
+      const typed = field.current?.value.trim() ?? '';
+      if (typed !== '' && typed !== open.title) void parts.storage.renameProject(open.id, typed);
+    },
+    dropName: () => {
+      if (field.current !== null) field.current.value = title;
+    },
+  };
+}
+
+/** The menu that drops from the project title: the name box, then Download a file to Export… with the plugins' items, each
+ * with one line of help. Escape and a press outside close it, and only Escape drops a name just typed. */
 export function ProjectMenu(props: ProjectMenuProps): ReactNode {
-  const { parts, close } = props;
+  const { parts } = props;
   const menu = useRef<HTMLDivElement>(null);
+  const { field, keepName, dropName } = useNameBox(props);
+  // Before the menu goes, as the box goes with it, and before a chosen item uses the name.
+  function close(isByKey: boolean): void {
+    keepName();
+    props.close(isByKey);
+  }
+  const menuProps = { ...props, close };
   useCloseOnPressOutside(
     menu,
     () => {
@@ -179,10 +202,12 @@ export function ProjectMenu(props: ProjectMenuProps): ReactNode {
     if (event.key !== 'Escape') return;
     // Escape closes the menu only; it must not also stop the program.
     event.preventDefault();
+    // Closing takes the focus from the box, which would keep the name.
+    dropName();
     close(true);
   }
   const label = parts.findText('window.projectMenu.label');
-  const entries = [...listBaseEntries(props), ...usePluginEntries(parts)];
+  const entries = [...listBaseEntries(menuProps), ...usePluginEntries(parts)];
   return (
     <div
       ref={menu}
@@ -191,12 +216,12 @@ export function ProjectMenu(props: ProjectMenuProps): ReactNode {
       aria-label={label}
       onKeyDown={closeOnEscape}
     >
-      <MenuHead {...props} />
+      <MenuHead {...menuProps} field={field} keepName={keepName} />
       <div className="rbs-project-menu-list">
         {entries.map((entry) => (
-          <EntryButton key={entry.name} entry={entry} props={props} />
+          <EntryButton key={entry.name} entry={entry} props={menuProps} />
         ))}
-        {parts.exportParts.kernel.registry.exporters.size > 0 && <ExportEntry {...props} />}
+        {parts.exportParts.kernel.registry.exporters.size > 0 && <ExportEntry {...menuProps} />}
       </div>
     </div>
   );
