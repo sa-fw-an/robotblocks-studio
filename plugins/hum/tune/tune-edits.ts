@@ -1,13 +1,11 @@
 import type { TuneNote } from './snap-lengths';
 
-/** The highest key a note can have, in semitones above C0: B9, the top of the pitch blocks. */
+// In semitones above C0: C1. The pitch blocks play anything lower an octave higher.
+const LOWEST_KEY = 12;
+/** The highest key a note can have, in semitones above C0: B9. */
 export const HIGHEST_KEY = 119;
 /** The longest length the tool offers, a whole note, in sixteenth notes. */
 export const LONGEST_SIXTEENTHS = 16;
-
-function isKey(semitone: number): boolean {
-  return semitone >= 0 && semitone <= HIGHEST_KEY;
-}
 
 /** The tune with every note this many semitones higher, or the same tune when one would leave the keys there are. */
 export function moveTune(notes: readonly TuneNote[], semitones: number): TuneNote[] {
@@ -15,6 +13,9 @@ export function moveTune(notes: readonly TuneNote[], semitones: number): TuneNot
     ...note,
     semitone: note.semitone === undefined ? undefined : note.semitone + semitones,
   }));
+  // Only the way it moves counts, so a tune kept from below the lowest key can still go up.
+  const isKey = (semitone: number) =>
+    semitones > 0 ? semitone <= HIGHEST_KEY : semitone >= LOWEST_KEY;
   const isInside = moved.every(({ semitone }) => semitone === undefined || isKey(semitone));
   return isInside ? moved : [...notes];
 }

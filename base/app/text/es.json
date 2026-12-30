@@ -330,6 +330,7 @@
       "close": "Cerrar Ejemplos",
       "intro": "Elige un ejemplo para abrir una copia como proyecto nuevo.",
       "missingBlocks": "Algunos de sus bloques aún no están en la aplicación",
+      "opening": "Abriendo…",
       "openFailed": "No se pudo abrir este ejemplo. Comprueba que tienes conexión e inténtalo de nuevo.",
       "search": "Buscar un ejemplo",
       "noMatches": "Ningún ejemplo coincide con tu búsqueda.",
@@ -647,6 +648,8 @@
     "updateTitle": "Actualización lista",
     "updateReady": "Hay una versión nueva lista. ¿Recargar cuando termines?",
     "updateNeeded": "Falta un archivo que esta versión necesita. Recarga para tener la versión nueva.",
+    "missingPartsTitle": "Algunas partes no se cargaron",
+    "missingParts": "No se pudieron descargar algunos bloques y herramientas. Comprueba que tienes conexión y recarga.",
     "reload": "Recargar",
     "later": "Más tarde",
     "fileProblems": {

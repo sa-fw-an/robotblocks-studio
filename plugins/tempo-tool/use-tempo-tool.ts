@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRedrawOnProjectChange } from '@rbs/plugin-api';
 import type { EditStep, ToolProps } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../music/services';
 import { madeBlocksOf, restoreMetronomes, wasLinked, workToSave } from './saved-metronomes';
 import type { TempoWork } from './saved-metronomes';
 import {
@@ -12,6 +13,7 @@ import {
   writeTempoStep,
 } from './tempo-blocks';
 import type { Metronome } from './tempo-blocks';
+import { DEFAULT_TEMPO } from './tempo-model';
 
 /** What the last Make blocks did: added new blocks, or changed the ones there. */
 export type Made = 'made' | 'updated' | undefined;
@@ -23,8 +25,14 @@ function useShownTempos({ api, toolWindow }: ToolProps) {
   const { openedFrom, savedWork } = toolWindow;
   const [madeIds, setMadeIds] = useState(() => madeBlocksOf(savedWork));
   const blocks = findTempoBlocks(api, madeIds);
-  const setup = readSetupMetronomes(api, openedFrom, blocks);
-  const [own, setOwn] = useState(() => restoreMetronomes(savedWork, setup));
+  // Kept work is known by its blocks, so a new tempo in Settings must not change the setup and lose it.
+  const setup = readSetupMetronomes(api, openedFrom, blocks, DEFAULT_TEMPO);
+  const projectTempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
+  const [own, setOwn] = useState(
+    () =>
+      restoreMetronomes(savedWork, setup) ??
+      readSetupMetronomes(api, openedFrom, blocks, projectTempo),
+  );
   const [isLinkWanted, setIsLinkWanted] = useState(() => wasLinked(savedWork));
   const canLink = canChangeInPlace(blocks, own);
   const isLinked = isLinkWanted && canLink;

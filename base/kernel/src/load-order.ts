@@ -8,7 +8,7 @@ export type TurnedOff =
   | { plugin: string; reason: 'loop'; loop: string[] }
   | { plugin: string; reason: 'wrongApi'; builtFor: number; supported: number }
   | { plugin: string; reason: 'needOff'; need: string }
-  | { plugin: string; reason: 'crashed'; error: unknown };
+  | { plugin: string; reason: 'notDownloaded' | 'crashed'; error: unknown };
 
 type LoadPlan = { order: PluginInfo[]; turnedOff: TurnedOff[] };
 

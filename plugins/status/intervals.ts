@@ -19,17 +19,17 @@ const LETTER_COUNT = 7;
 // Each interval's names by the letters between its two notes: C to G♯ is an augmented fifth, C to A♭ a minor sixth.
 const NAMES_BY_SEMITONES: readonly Readonly<Record<number, string>>[] = [
   { 0: 'unison' },
-  { 1: 'minor2' },
-  { 1: 'major2' },
+  { 1: 'minor2', 0: 'augmented1' },
+  { 1: 'major2', 2: 'diminished3' },
   { 2: 'minor3', 1: 'augmented2' },
   { 2: 'major3', 3: 'diminished4' },
-  { 3: 'perfect4' },
+  { 3: 'perfect4', 2: 'augmented3' },
   { 3: 'augmented4', 4: 'diminished5' },
-  { 4: 'perfect5' },
+  { 4: 'perfect5', 5: 'diminished6' },
   { 5: 'minor6', 4: 'augmented5' },
   { 5: 'major6', 6: 'diminished7' },
-  { 6: 'minor7' },
-  { 6: 'major7' },
+  { 6: 'minor7', 5: 'augmented6' },
+  { 6: 'major7', 0: 'diminished8' },
 ];
 // The usual name of each size, for letters the table leaves out, like C to D♭♭.
 const USUAL_NAMES = [

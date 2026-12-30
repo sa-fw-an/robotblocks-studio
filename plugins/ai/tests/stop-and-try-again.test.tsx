@@ -109,6 +109,15 @@ test('a problem that asking again could mend offers Try again', async () => {
   expect(await screen.findByRole('button', { name: 'Try again' })).toBeTruthy();
 });
 
+test('a server with too much to do says to wait, not that it did not answer', async () => {
+  serverAnswers({ error: 'busy' }, 503);
+  await showAsk(MELODY);
+
+  await send('Make a square');
+
+  expect(await screen.findByText(/busy right now/)).toBeTruthy();
+});
+
 test('a problem that asking again cannot mend, like a wrong key, offers no Try again', async () => {
   serverAnswers({ error: 'bad-key' }, 502);
   await showAsk(MELODY);
