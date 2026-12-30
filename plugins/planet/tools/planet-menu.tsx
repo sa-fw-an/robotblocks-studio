@@ -41,7 +41,7 @@ function moveFocus(event: KeyboardEvent<HTMLDivElement>, close: () => void): voi
   event.preventDefault();
   const step = event.key === 'ArrowDown' ? 1 : -1;
   const items = event.currentTarget.querySelectorAll<HTMLButtonElement>(
-    '[role="menuitem"]:enabled',
+    '[role="menuitem"]:not(:disabled)',
   );
   const now = [...items].findIndex((item) => item === document.activeElement);
   // `at` counts from the end for a number below 0, so Up from the first item reaches the last.
@@ -183,7 +183,7 @@ export function PlanetMenu({
   useFocusReturn();
   useCloseOnPressOutside(menu, close);
   useEffect(() => {
-    menu.current?.querySelector<HTMLButtonElement>('[role="menuitem"]:enabled')?.focus();
+    menu.current?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')?.focus();
   }, []);
   const project = projectItems(planet, ask);
   const page = pageItems(planet, ask);
