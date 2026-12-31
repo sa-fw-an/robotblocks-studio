@@ -66,15 +66,14 @@ const DRUMS_WITH_A_KEY = [
   'raindrop',
 ].map((name) => `drums.${name}`);
 
-test.each(INSTRUMENTS_WITH_A_PROGRAM)(
-  '%s, written to a MIDI file, reads back as itself',
-  (instrument) => {
-    expect(score.instrumentOf(score.programOf(instrument))).toBe(instrument);
-  },
-);
+test('every instrument and drum with a number of its own reads back from a MIDI file as itself', () => {
+  const instruments = INSTRUMENTS_WITH_A_PROGRAM.map((name) =>
+    score.instrumentOf(score.programOf(name)),
+  );
+  const drums = DRUMS_WITH_A_KEY.map((name) => score.drumOf(score.placeDrum(name).midiKey));
 
-test.each(DRUMS_WITH_A_KEY)('%s, written to a MIDI file, reads back as itself', (drum) => {
-  expect(score.drumOf(score.placeDrum(drum).midiKey)).toBe(drum);
+  expect(instruments).toEqual(INSTRUMENTS_WITH_A_PROGRAM);
+  expect(drums).toEqual(DRUMS_WITH_A_KEY);
 });
 
 test('instruments write the General MIDI program of the same name, counted from 0', () => {

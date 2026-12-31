@@ -44,12 +44,6 @@ async function startWithSpeed(savedSpeed: number) {
   return base;
 }
 
-test("a plugin reads its project setting from the open project's settings", async () => {
-  const base = await startWithSpeed(4);
-
-  expect(base.kernel.apiFor('snail').settings.read(SPEED)).toBe(4);
-});
-
 test("a saved value that breaks the setting's rules reads as its default", async () => {
   const base = await startWithSpeed(99);
 

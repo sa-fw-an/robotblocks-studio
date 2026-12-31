@@ -13,16 +13,18 @@ async function findTextIn(language: string): Promise<FindText> {
   return makeFindText(files, {});
 }
 
-test.each(['en', 'es', 'ar'])('every palette has a block with search words in %s', async (code) => {
+test('every palette has a block with search words in English, Spanish and Arabic', async () => {
   const { kernel } = await startTestBase(allPlugins);
-  const findText = await findTextIn(code);
-  const hasSearchWords = (block: string) =>
-    findText(`${block}.searchWords`) !== `${block}.searchWords`;
+  for (const language of ['en', 'es', 'ar']) {
+    const findText = await findTextIn(language);
+    const hasSearchWords = (block: string) =>
+      findText(`${block}.searchWords`) !== `${block}.searchWords`;
 
-  const bare = listPalettes(kernel, findText, () => true)
-    .flatMap((group) => group.palettes)
-    .filter((palette) => !palette.entries.some((entry) => hasSearchWords(entry.fullName)))
-    .map((palette) => palette.fullName);
+    const bare = listPalettes(kernel, findText, () => true)
+      .flatMap((group) => group.palettes)
+      .filter((palette) => !palette.entries.some((entry) => hasSearchWords(entry.fullName)))
+      .map((palette) => palette.fullName);
 
-  expect(bare).toEqual([]);
+    expect(bare, language).toEqual([]);
+  }
 });

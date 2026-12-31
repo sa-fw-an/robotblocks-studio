@@ -11,13 +11,14 @@ const ROUNDED = [
   },
 ];
 
-for (const { exporter, line } of ROUNDED) {
-  test(`the ${exporter} file lists each pitch between two keys once, with its cents`, async () => {
+test('each sheet music file lists each pitch between two keys once, with its cents', async () => {
+  for (const { exporter, line } of ROUNDED) {
     const text = await exportSheetMusic('hertz-between-keys.json', exporter);
 
-    expect(text.split('\n').filter((each) => each.includes('Hz is written'))).toEqual([line]);
-  });
-}
+    const listed = text.split('\n').filter((each) => each.includes('Hz is written'));
+    expect(listed, exporter).toEqual([line]);
+  }
+});
 
 test('an export with pitches between two keys warns once, and one without them does not', async () => {
   const rounded = await exportSheetMusicNoticed('hertz-between-keys.json', 'export-abc.abc');
