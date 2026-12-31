@@ -10,14 +10,14 @@ type Words = (key: string) => string;
 
 /** Play, which turns into Stop while the grid plays: the tool's main action. */
 export function playAction(phrase: Phrase, words: Words): ToolAction {
-  const { grid, preview } = phrase;
+  const { preview } = phrase;
   return {
     name: 'play',
     label: words(preview.isPlaying ? 'stop' : 'play'),
     icon: preview.isPlaying ? 'stop' : 'play',
     act: () => {
       if (preview.isPlaying) preview.stop();
-      else preview.play(grid);
+      else phrase.play();
     },
   };
 }
@@ -70,8 +70,8 @@ function hasLyricWords(grid: Grid): boolean {
 export function statusWords(phrase: Phrase, words: Words): string {
   const { grid, preview } = phrase;
   const notes = grid.columns.length;
-  if (preview.playingColumn !== undefined) {
-    return fillWords(words('playingStatus'), { number: preview.playingColumn + 1, notes });
+  if (preview.step !== undefined) {
+    return fillWords(words('playingStatus'), { number: preview.step + 1, notes });
   }
   if (phrase.isMade) return words('made');
   if (!phrase.isLinked) return words('unlinked');

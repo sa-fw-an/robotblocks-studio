@@ -2,6 +2,7 @@ import { useState, useSyncExternalStore } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { cellAfterKey, placeInside } from '@rbs/plugin-api';
 import type { CellPlace, GridSize, PluginApi } from '@rbs/plugin-api';
+import type { DrumsNamesService } from '../drums/services';
 import type { MusicKeyService } from '../music/services';
 import type { Matrix } from './matrix-model';
 import { pitchWords } from './matrix-sounds';
@@ -13,11 +14,9 @@ type GridProps = {
   mark: (row: number, drum: string) => void;
 };
 
-/** The drum's words from this plugin's text, or its id when the plugin has none for it. */
+/** The drum's name, as the drum blocks show it. */
 export function drumWords(api: PluginApi, drum: string): string {
-  const key = `drums.${drum}`;
-  const words = api.text.find(key);
-  return words.endsWith(key) ? drum : words;
+  return api.services.get<DrumsNamesService>('drums.names').nameOf(`drums.${drum}`);
 }
 
 // The arrow keys move the focus from cell to cell, so only one cell is a Tab stop.

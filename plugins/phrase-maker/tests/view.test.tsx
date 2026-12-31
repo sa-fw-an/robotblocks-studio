@@ -74,13 +74,13 @@ test('Play plays the marked cells column by column, drums as hits, and then turn
   vi.useFakeTimers();
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
   act(() => {
     vi.advanceTimersByTime(1000);
   });
   expect(record.hits).toEqual([
     { channel: 'phrase-maker', instrument: 'drums.snare', length: 2 / 3, volume: 50 },
   ]);
-  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
   act(() => {
     vi.advanceTimersByTime(10_000);
   });

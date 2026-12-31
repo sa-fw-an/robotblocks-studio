@@ -1,12 +1,11 @@
 import { fractionToNumber, makeFraction } from '@rbs/plugin-api';
 import type { Fraction } from '@rbs/plugin-api';
+import type { MusicTempoService } from '../music/services';
 import type { SoundService } from '../sound/services';
 import { cellStarts, isDrumRuler } from './rulers';
 import type { Ruler } from './rulers';
 
-// The preview plays at the project's tempo, in quarter notes a minute: 4 of them make a whole note.
-const QUARTER_NOTES_PER_WHOLE_NOTE = 4;
-const SECONDS_PER_MINUTE = 60;
+const QUARTERS_PER_WHOLE_NOTE = 4;
 const MILLISECONDS_PER_SECOND = 1000;
 const VOLUME = 50;
 const CHANNEL = 'rhythm-maker';
@@ -21,13 +20,9 @@ type Timer = ReturnType<typeof setTimeout>;
 /** A preview that is playing. `stop` ends it early. */
 export type Playing = { stop(): void };
 
-function secondsPerWholeNote(bpm: number): number {
-  return (QUARTER_NOTES_PER_WHOLE_NOTE * SECONDS_PER_MINUTE) / bpm;
-}
-
-// How many seconds a piece of this length lasts in the preview at this tempo.
-function secondsOf(value: Fraction, bpm: number): number {
-  return fractionToNumber(value) * secondsPerWholeNote(bpm);
+// How many seconds a piece of this length lasts in the preview.
+function secondsOf(value: Fraction, tempo: MusicTempoService): number {
+  return tempo.secondsOf(fractionToNumber(value) * QUARTERS_PER_WHOLE_NOTE);
 }
 
 /** Plays the ruler's sound once now, for this long: a drum's hit, or an instrument's middle C. */
@@ -41,15 +36,15 @@ export function playRulerSound(sound: SoundService, ruler: Ruler, seconds: numbe
 function passMoments(
   sound: SoundService,
   ruler: Ruler,
-  bpm: number,
+  tempo: MusicTempoService,
   showPiece: (piece: number | undefined) => void,
 ): Moment[] {
-  const starts = cellStarts(ruler).map((start) => secondsOf(start, bpm));
+  const starts = cellStarts(ruler).map((start) => secondsOf(start, tempo));
   return ruler.cells.map((cell, index) => ({
     seconds: starts[index] ?? 0,
     happen: () => {
       showPiece(index);
-      if (!cell.isRest) playRulerSound(sound, ruler, secondsOf(cell.value, bpm));
+      if (!cell.isRest) playRulerSound(sound, ruler, secondsOf(cell.value, tempo));
     },
   }));
 }
@@ -81,20 +76,20 @@ function loopRuler(
   playPass(0);
 }
 
-/** Plays these rulers together at the tempo, each going round again until stopped. `showPiece` tells which piece of which ruler sounds now. */
+/** Plays these rulers together at the project's tempo, each going round again until stopped. `showPiece` tells which piece of which ruler sounds now. */
 export function playRulers(
   sound: SoundService,
-  bpm: number,
+  tempo: MusicTempoService,
   rulers: readonly { index: number; ruler: Ruler }[],
   showPiece: (ruler: number, piece: number | undefined) => void,
 ): Playing {
   const timers = new Set<Timer>();
   const startedAt = performance.now();
   for (const { index, ruler } of rulers) {
-    const moments = passMoments(sound, ruler, bpm, (piece) => {
+    const moments = passMoments(sound, ruler, tempo, (piece) => {
       showPiece(index, piece);
     });
-    const passSeconds = secondsOf(cellStarts(ruler).at(-1) ?? makeFraction(0, 1), bpm);
+    const passSeconds = secondsOf(cellStarts(ruler).at(-1) ?? makeFraction(0, 1), tempo);
     loopRuler(timers, startedAt, passSeconds, moments);
   }
   return {

@@ -64,12 +64,25 @@ function OwnModeRow(props: OwnModesProps & { own: OwnMode; remove: () => void })
       <button
         type="button"
         className="rbs-icon-button"
-        aria-label={api.text.find('deleteOwn').replace('{name}', own.name)}
+        aria-label={api.text.find('deleteOwn').replace('{name}', () => own.name)}
         onClick={props.remove}
       >
         <Icon name="trash" />
       </button>
     </li>
+  );
+}
+
+type DeletedProps = { api: PluginApi; name: string; putBack: () => void };
+
+function DeletedMode({ api, name, putBack }: DeletedProps): ReactNode {
+  return (
+    <p className="mode-wheel-deleted">
+      <span role="status">{api.text.find('deletedOwn').replace('{name}', () => name)}</span>
+      <button type="button" onClick={putBack}>
+        {api.text.find('putBack')}
+      </button>
+    </p>
   );
 }
 
@@ -99,18 +112,14 @@ export function OwnModes(props: OwnModesProps): ReactNode {
         ))}
       </ul>
       {deleted !== undefined && canPutBack && (
-        <p className="mode-wheel-deleted">
-          <span role="status">{api.text.find('deletedOwn').replace('{name}', deleted.name)}</span>
-          <button
-            type="button"
-            onClick={() => {
-              change(addOwnMode(ownModes, deleted));
-              setDeleted(undefined);
-            }}
-          >
-            {api.text.find('putBack')}
-          </button>
-        </p>
+        <DeletedMode
+          api={api}
+          name={deleted.name}
+          putBack={() => {
+            change(addOwnMode(ownModes, deleted));
+            setDeleted(undefined);
+          }}
+        />
       )}
     </section>
   );

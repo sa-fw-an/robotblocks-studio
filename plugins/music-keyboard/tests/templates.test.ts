@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import type { FoundBlock } from '../../tools/services';
 import { readKeys, readTempo } from '../read-setup';
+import { isTempo } from './is-tempo';
 import { KEYBOARD_TEMPLATES } from '../templates';
 import { PITCHES } from './pitches-stand-in';
 
@@ -26,7 +27,7 @@ test('the palette music keyboard has the keys do to sol, at tempo 90 in 4/4', ()
   const setup = setupIn('music-keyboard');
 
   expect(semitonesOfKeys('music-keyboard')).toEqual([0, 2, 4, 5, 7]);
-  expect(readTempo(setup)).toBe(90);
+  expect(readTempo(setup, isTempo)).toBe(90);
   expect(setup.map(({ block }) => block)).toContainEqual({
     name: 'music.set-meter',
     slots: { beats: 4, value: '1/4' },

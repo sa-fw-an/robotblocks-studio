@@ -136,16 +136,16 @@ test('Play is the first and only main action, and plays each slider in turn as a
   expect(record.played[0]?.length).toBe(EIGHTH_MILLISECONDS / 1000);
 });
 
-test('while Play plays, it turns into Stop and the status line says which slider sounds', async () => {
+test('Play turns into Stop at once, and the status line says which slider sounds', async () => {
   vi.useFakeTimers();
   await showSlider([HERTZ_440, HERTZ_220]);
 
   fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
   act(() => {
     vi.advanceTimersByTime(EIGHTH_MILLISECONDS + 1);
   });
 
-  expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
   expect(screen.getByRole('status').textContent).toBe('Playing slider 2');
 });
 

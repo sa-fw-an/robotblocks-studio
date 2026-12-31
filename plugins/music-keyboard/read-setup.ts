@@ -1,27 +1,18 @@
-import { fractionToNumber, isPlainObject, readFraction } from '@rbs/plugin-api';
-import type { ProjectBlock, ProjectSlotValue } from '@rbs/plugin-api';
+import { fractionToNumber, readFraction } from '@rbs/plugin-api';
+import type { ProjectBlock } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
-import { isTempo } from './tempo-limits';
 import { keyId } from './tool-keys';
 import type { ToolKey } from './tool-keys';
 
 const QUARTERS_PER_WHOLE_NOTE = 4;
 
-// A pitch slot saves `{ name, octave }`, like `{ name: 'sol', octave: 4 }`; a plugged block reads as no key.
-function semitoneOfPitch(slot: ProjectSlotValue | undefined, pitches: MusicPitchesService) {
-  if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
-  const { name, octave } = slot;
-  if (typeof name !== 'string' || typeof octave !== 'number') return undefined;
-  return pitches.semitonesOf({ name, octave });
-}
-
+// A plugged block reads as no key.
 function readKey(block: ProjectBlock, pitches: MusicPitchesService): ToolKey | undefined {
-  const { pitch, hz, drum } = block.slots ?? {};
-  if (block.name === 'music.pitch') {
-    const semitone = semitoneOfPitch(pitch, pitches);
-    return semitone === undefined ? undefined : { kind: 'pitch', semitone };
-  }
+  const { pitch: slot, hz, drum } = block.slots ?? {};
+  const pitch = block.name === 'music.pitch' ? pitches.readPitch(slot) : undefined;
+  const semitone = pitch && pitches.semitonesOf(pitch);
+  if (semitone !== undefined) return { kind: 'pitch', semitone };
   if (block.name === 'music.hertz' && typeof hz === 'number' && hz > 0) {
     return { kind: 'hertz', hertz: hz };
   }
@@ -54,7 +45,10 @@ export function readInstrument(setup: readonly FoundBlock[]): string | undefined
 }
 
 /** The tempo of the first `set-tempo` in the tool block's mouth, in quarter notes a minute; undefined when there is none, or a plugged block gives it. */
-export function readTempo(setup: readonly FoundBlock[]): number | undefined {
+export function readTempo(
+  setup: readonly FoundBlock[],
+  isTempo: (bpm: number) => boolean,
+): number | undefined {
   const slots = setup.find(({ block }) => block.name === 'music.set-tempo')?.block.slots;
   const { bpm, 'beat-value': beatValue = '1/4' } = slots ?? {};
   if (typeof bpm !== 'number') return undefined;

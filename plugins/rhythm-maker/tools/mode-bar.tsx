@@ -1,6 +1,5 @@
-import { useId } from 'react';
 import type { ReactNode } from 'react';
-import { Dropdown, ToolChoices } from '@rbs/plugin-api';
+import { Dropdown, ToolChoices, ToolNumberBox } from '@rbs/plugin-api';
 import { SMALLEST_LENGTHS } from '../tap-rhythm';
 import type { Words } from './ruler-row';
 
@@ -38,31 +37,18 @@ function isMode(value: string): value is Mode {
   return MODES.some((mode) => mode === value);
 }
 
-// The number counts when the box is left or Enter is pressed, so typing 12 doesn't stop at 1.
 function PartsBox({ words, parts, onParts }: Pick<ModeBarProps, 'words' | 'parts' | 'onParts'>) {
-  const partsId = useId();
-  const takeTyped = (box: HTMLInputElement) => {
-    const typed = readParts(box.value) ?? parts;
-    box.value = String(typed);
-    onParts(typed);
-  };
   return (
-    <span className="rhythm-maker-parts">
-      <label htmlFor={partsId}>{words('parts')}</label>
-      <input
-        id={partsId}
-        type="number"
+    <label className="rhythm-maker-parts">
+      {words('parts')}
+      <ToolNumberBox
         min={FEWEST_PARTS}
         max={MOST_PARTS}
-        defaultValue={parts}
-        onBlur={(event) => {
-          takeTyped(event.currentTarget);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter') takeTyped(event.currentTarget);
-        }}
+        value={parts}
+        read={readParts}
+        onPick={onParts}
       />
-    </span>
+    </label>
   );
 }
 

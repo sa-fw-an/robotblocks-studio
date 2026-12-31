@@ -4,7 +4,6 @@ import { cellAfterKey, placeInside } from '@rbs/plugin-api';
 import type { CellPlace } from '@rbs/plugin-api';
 import type { Grid, GridColumn, GridRow } from '../grid';
 import { isMarked, paintLine } from '../paint-cells';
-import { rowLabel } from '../export-grid';
 import { fillWords } from './fill-words';
 import { ColumnWidths, columnWidth, isPicked } from './grid-columns';
 import type { DrawnGridProps, GridTableProps } from './grid-columns';
@@ -71,14 +70,14 @@ function GridCell(props: CellProps & { onFocusCell: (place: CellPlace) => void }
 }
 
 function GridRows(props: DrawnGridProps): ReactNode {
-  const { grid, words } = props;
+  const { grid } = props;
   const [lastFocused, setLastFocused] = useState<CellPlace>({ row: 0, column: 0 });
   const focused = placeInside(lastFocused, {
     rows: grid.rows.length,
     columns: grid.columns.length,
   });
   return grid.rows.map((row, rowIndex) => {
-    const label = rowLabel(row, words, props.pitchWords);
+    const label = props.nameRow(row);
     return (
       <tr key={rowIndex}>
         <th scope="row">
@@ -86,6 +85,7 @@ function GridRows(props: DrawnGridProps): ReactNode {
             type="button"
             dir="auto"
             className={`phrase-maker-row is-${row.kind}`}
+            title={label}
             aria-pressed={isPicked(props.selection, 'row', rowIndex)}
             onClick={() => {
               props.onSelect({ kind: 'row', index: rowIndex });

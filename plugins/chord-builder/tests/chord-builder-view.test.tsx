@@ -304,19 +304,19 @@ test('picking a famous progression fills the beats with its chords and keeps it'
   expect(record.keptWork.at(-1)).toMatchObject({ beats: ['I', 'V', 'vi', 'IV'] });
 });
 
-test('Play is the first and only main action, and turns into Stop while it plays', async () => {
+test('Play is the first and only main action, and turns into Stop at once', async () => {
   await showChordBuilder({ bars: 1 });
   fireEvent.click(beat(1, 1, 'empty'));
   vi.useFakeTimers();
 
   const main = screen.getByRole('button', { name: 'Play' });
   fireEvent.click(main);
+  expect(main.textContent).toBe('Stop');
   act(() => {
     vi.advanceTimersByTime(1);
   });
 
   expect([...document.querySelectorAll('.rbs-tool-main')]).toEqual([main]);
-  expect(main.textContent).toBe('Stop');
   expect(screen.getByRole('status').textContent).toBe('Playing bar 1, beat 1');
 });
 

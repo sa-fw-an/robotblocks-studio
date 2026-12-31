@@ -24,14 +24,9 @@ export function listDrums(api: PluginApi): string[] {
     .map((name) => name.slice(DRUM_START.length));
 }
 
-function hitDrum(api: PluginApi, drum: string, seconds: number): void {
-  const instrument = `drums.${drum}`;
-  findSound(api).hitNow({
-    channel: PREVIEW_CHANNEL,
-    instrument,
-    length: seconds,
-    volume: PREVIEW_VOLUME,
-  });
+function drumHit(drum: string, seconds: number) {
+  const instrument = `${DRUM_START}${drum}`;
+  return { channel: PREVIEW_CHANNEL, instrument, length: seconds, volume: PREVIEW_VOLUME };
 }
 
 // A key's note, without its length: a piano key in equal temperament from A4 = 440 Hz, or its hertz.
@@ -53,18 +48,15 @@ export function keySound(
   seconds: number,
   instrument: string,
 ): Omit<PreviewStep, 'seconds'> {
-  const played = { channel: PREVIEW_CHANNEL, length: seconds };
-  if (key.kind === 'drum') {
-    const hit = { ...played, instrument: `drums.${key.drum}`, volume: PREVIEW_VOLUME };
-    return { notes: [], hits: [hit] };
-  }
-  return { notes: [{ ...noteOf(api, key, instrument), ...played }], hits: [] };
+  if (key.kind === 'drum') return { notes: [], hits: [drumHit(key.drum, seconds)] };
+  const note = { ...noteOf(api, key, instrument), channel: PREVIEW_CHANNEL, length: seconds };
+  return { notes: [note], hits: [] };
 }
 
 /** Starts a key that sounds until `letGoOfKey`, as a piano key does while held. A drum key hits its drum. */
 export function holdKey(api: PluginApi, key: ToolKey, instrument: string): void {
   if (key.kind === 'drum') {
-    hitDrum(api, key.drum, DRUM_HIT_SECONDS);
+    findSound(api).hitNow(drumHit(key.drum, DRUM_HIT_SECONDS));
     return;
   }
   findSound(api).holdNow({ ...noteOf(api, key, instrument), channel: channelOf(key) });

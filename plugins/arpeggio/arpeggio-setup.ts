@@ -1,4 +1,4 @@
-import { fractionToNumber, isPlainObject, readFraction } from '@rbs/plugin-api';
+import { fractionToNumber, readFraction } from '@rbs/plugin-api';
 import type { BlockId, Project, ProjectSlotValue } from '@rbs/plugin-api';
 import type { MusicPitchesService } from '../music/services';
 import type { FoundBlock } from '../tools/services';
@@ -16,22 +16,10 @@ const DEFAULT_COLUMNS = 4;
 const FEWEST_COLUMNS = 2;
 const MOST_COLUMNS = 20;
 
-// A plugged block reads as nothing: working it out needs a run.
-function readPitch(slot: ProjectSlotValue | undefined): Pitch | undefined {
-  if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
-  const { name, octave } = slot;
-  return typeof name === 'string' && typeof octave === 'number' ? { name, octave } : undefined;
-}
-
 function readValue(slot: ProjectSlotValue | undefined): string | number | undefined {
   if (typeof slot !== 'string' && typeof slot !== 'number') return undefined;
   const fraction = readFraction(String(slot));
   return fraction !== undefined && fractionToNumber(fraction) > 0 ? slot : undefined;
-}
-
-function hertzOf(pitches: MusicPitchesService, pitch: Pitch): number | undefined {
-  const semitones = pitches.semitonesOf(pitch);
-  return semitones === undefined ? undefined : pitches.hertzOfSemitones(semitones);
 }
 
 /** Each note in the tool block's mouth with its first pitch, in order; do 4 at 1/16 when there are none. */
@@ -43,13 +31,13 @@ export function readSetupNotes(
   let value: string | number | undefined;
   for (const { block } of setup) {
     if (block.name === 'music.note') value = readValue(block.slots?.value);
-    const pitch = block.name === 'music.pitch' ? readPitch(block.slots?.pitch) : undefined;
+    const pitch = block.name === 'music.pitch' ? pitches.readPitch(block.slots?.pitch) : undefined;
     if (value === undefined || pitch === undefined) continue;
-    notes.push({ value, pitch, hz: hertzOf(pitches, pitch) });
+    notes.push({ value, pitch, hz: pitches.hertzOf(pitch) });
     value = undefined;
   }
   if (notes.length > 0) return notes;
-  return [{ value: DEFAULT_VALUE, pitch: DEFAULT_PITCH, hz: hertzOf(pitches, DEFAULT_PITCH) }];
+  return [{ value: DEFAULT_VALUE, pitch: DEFAULT_PITCH, hz: pitches.hertzOf(DEFAULT_PITCH) }];
 }
 
 /** How many steps the grid has: the tool block's `columns` slot, when it is a whole number from 2 to 20. */

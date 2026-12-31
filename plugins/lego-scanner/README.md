@@ -47,7 +47,7 @@ palette gives the block ready-made while drums is on: do to sol 4 and a kick dru
   is on.
 - **Notes:** neighbouring cells that are on in one row join into one longer note.
 - **Fixing by hand:** clicking a cell switches it on or off, since photos have shadows and glare.
-  The arrow keys move between cells, and Space or Enter switches the focused cell. Each cell's
+  The arrow keys move between cells, Home and End to the ends of a row, and Space or Enter switches the focused cell. Each cell's
   name says its pitch, column and on or off, like "sol 4, column 3, on", and each switch is said
   out loud ("Note on", "Note off").
 - **Play** sweeps a line across the grid at the project's tempo (`music.tempo`), and each note

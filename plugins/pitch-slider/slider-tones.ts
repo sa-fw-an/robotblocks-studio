@@ -5,7 +5,6 @@ import type { SoundService } from '../sound/services';
 const INSTRUMENT = 'sound.electronic-synth';
 const CHANNEL = 'pitch-slider';
 const VOLUME = 50;
-const SECONDS_PER_MINUTE = 60;
 
 function soundOf(api: PluginApi): SoundService {
   return api.services.get<SoundService>('sound');
@@ -18,8 +17,12 @@ export function toneFor(hz: number) {
 
 /** How many seconds this many quarter-note beats last at the project's tempo. */
 export function beatSeconds(api: PluginApi, beats: number): number {
-  const tempo = api.services.get<MusicTempoService>('music.tempo').projectTempo();
-  return (beats * SECONDS_PER_MINUTE) / tempo;
+  return api.services.get<MusicTempoService>('music.tempo').secondsOf(beats);
+}
+
+/** How many seconds a sixteenth note, a quarter of a beat, lasts at the project's tempo. */
+export function sixteenthSeconds(api: PluginApi): number {
+  return beatSeconds(api, 0.25);
 }
 
 /** Plays a frequency now for this many seconds. */

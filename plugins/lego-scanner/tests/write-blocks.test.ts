@@ -104,8 +104,10 @@ const STEPS: Record<string, number> = {
   ti: 11,
 };
 const READER: MusicPitchesService = {
+  readPitch: () => undefined,
   semitonesOf: ({ name, octave }) => octave * 12 + (STEPS[name] ?? 0),
   hertzOfSemitones: (semitones) => semitones,
+  hertzOf: () => undefined,
 };
 const F_MAJOR_LETTERS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
 const F_MAJOR_KEY: MusicKeyService = {

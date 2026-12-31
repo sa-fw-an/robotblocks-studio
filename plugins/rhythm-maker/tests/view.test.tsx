@@ -4,6 +4,7 @@ import { makeToolWindowStandIn } from '@rbs/kernel';
 import type { PlainValue, ToolWindow } from '@rbs/plugin-api';
 import { afterEach, expect, test, vi } from 'vitest';
 import { RhythmMakerView } from '../tools/rhythm-maker-view';
+import { makeProject } from './projects';
 import { startRhythmMaker } from './start-rhythm-maker';
 
 // At the preview's 90 quarter notes a minute, a whole note lasts 8/3 seconds.
@@ -205,6 +206,20 @@ test('Circle view shows each ruler as a ring of arcs in place of the rows, and t
   showRows();
 
   expect(screen.getByRole('list', { name: 'Rulers' })).toBeTruthy();
+});
+
+test('a ruler is named as the drum blocks name its drum, in rows and in the circle', async () => {
+  const project = makeProject({
+    t1: { name: 'rhythm-maker.rhythm-maker', inside: { do: 'd1' } },
+    d1: { name: 'drums.set-drum', slots: { drum: 'hi-hat' } },
+  });
+  const { api } = await startRhythmMaker(project);
+  const toolWindow = { ...makeToolWindowStandIn(), openedFrom: 't1' };
+  render(<RhythmMakerView api={api} toolWindow={toolWindow} />);
+
+  expect(piece('hi hat, piece 1, 1')).toBeTruthy();
+  showCircle();
+  expect(piece('hi hat, piece 1, 1')).toBeTruthy();
 });
 
 test('in the circle a click on an arc splits that ruler, and Join joins it, the same as the rows', async () => {

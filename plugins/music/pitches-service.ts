@@ -1,3 +1,4 @@
+import { isPlainObject } from '@rbs/plugin-api';
 import { tuningOnC } from './modes-service';
 import { hertzOf, semitoneOf } from './pitch-hertz';
 import type { MusicPitchesService } from './services';
@@ -10,8 +11,20 @@ const FIXED_DO_TUNING = tuningOnC('major');
 
 /** Makes the `music.pitches` service, which reads the pitch names in a tool's blocks. */
 export function makePitchesService(): MusicPitchesService {
+  const semitonesOf: MusicPitchesService['semitonesOf'] = (pitch) =>
+    semitoneOf(pitch, FIXED_DO_TUNING);
+  const hertzOfSemitones = (semitones: number) => hertzOf(semitones, PREVIEW_A4_HZ);
   return {
-    semitonesOf: (pitch) => semitoneOf(pitch, FIXED_DO_TUNING),
-    hertzOfSemitones: (semitones) => hertzOf(semitones, PREVIEW_A4_HZ),
+    readPitch(slot) {
+      if (!isPlainObject(slot) || !('name' in slot) || !('octave' in slot)) return undefined;
+      const { name, octave } = slot;
+      return typeof name === 'string' && typeof octave === 'number' ? { name, octave } : undefined;
+    },
+    semitonesOf,
+    hertzOfSemitones,
+    hertzOf(pitch) {
+      const semitones = semitonesOf(pitch);
+      return semitones === undefined ? undefined : hertzOfSemitones(semitones);
+    },
   };
 }

@@ -168,9 +168,7 @@ export function replaceRows(grid: Grid, rows: GridRow[]): Grid {
 /** How high a row sounds, in hertz, or undefined for a drum, a drawing or a name that isn't a pitch. */
 export function hertzOfRow(row: GridRow, pitches: MusicPitchesService): number | undefined {
   if (row.kind === 'hertz') return row.hertz;
-  if (row.kind !== 'pitch') return undefined;
-  const semitone = pitches.semitonesOf(row.pitch);
-  return semitone === undefined ? undefined : pitches.hertzOfSemitones(semitone);
+  return row.kind === 'pitch' ? pitches.hertzOf(row.pitch) : undefined;
 }
 
 /** The number of notes a tuplet of this value has, like 3 for 1/12, or 1 when it isn't in a tuplet. */

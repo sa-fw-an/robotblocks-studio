@@ -2,10 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import type { PluginApi } from '@rbs/plugin-api';
 import { readSteps } from './slide-path';
 import type { SlideMoment, SlideStep } from './slide-path';
-import { beatSeconds, bendTone, holdTone, letGoOfTone, loadTone, playTone } from './slider-tones';
+import {
+  beatSeconds,
+  bendTone,
+  holdTone,
+  letGoOfTone,
+  loadTone,
+  playTone,
+  sixteenthSeconds,
+} from './slider-tones';
 
 const MILLISECONDS_PER_SECOND = 1000;
-const SIXTEENTH_BEATS = 0.25;
 
 // A new moment takes the place of any planned after it, like the end of a tone an arrow key played.
 function withMoment(path: readonly SlideMoment[], moment: SlideMoment): SlideMoment[] {
@@ -89,8 +96,7 @@ export function useSlideRecorder(api: PluginApi, keepRecording: (steps: SlideSte
   const toggleRecording = () => {
     hands.letGo();
     const recorded = path.turn(!path.isRecording);
-    const sixteenth = beatSeconds(api, SIXTEENTH_BEATS) * MILLISECONDS_PER_SECOND;
-    const steps = readSteps(recorded, sixteenth);
+    const steps = readSteps(recorded, sixteenthSeconds(api) * MILLISECONDS_PER_SECOND);
     if (steps.length > 0) keepRecording(steps);
   };
   return { hands, isRecording: path.isRecording, toggleRecording };

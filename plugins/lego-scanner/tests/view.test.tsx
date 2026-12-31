@@ -140,6 +140,16 @@ test('arrow keys stop at the edge of the grid', async () => {
   expect(document.activeElement).toBe(cell('do 5, column 1'));
 });
 
+test('End and Home move the focus to the ends of a row', async () => {
+  await showScanner();
+
+  cell('re 4, column 3').focus();
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'End' });
+  expect(document.activeElement).toBe(cell('re 4, column 16'));
+  fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Home' });
+  expect(document.activeElement).toBe(cell('re 4, column 1'));
+});
+
 test('Save as action writes the notes as one edit step: a bricks action of note blocks in a tie', async () => {
   const record = await showScanner();
   fireEvent.click(cell('mi 4, column 1'));

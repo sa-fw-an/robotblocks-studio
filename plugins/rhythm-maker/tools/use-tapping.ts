@@ -11,7 +11,6 @@ const MOST_BEATS = 64;
 // A first tap may come this many beats early and still count as the first beat.
 const EARLIEST_TAP = -0.5;
 const TAP_SECONDS = 0.1;
-const SECONDS_PER_MINUTE = 60;
 const MILLISECONDS_PER_SECOND = 1000;
 // The click is a short high synth note, so it never sounds like the drum being tapped; the count-in is lower.
 const CLICK = { channel: 'rhythm-maker/click', instrument: 'sound.electronic-synth' };
@@ -72,7 +71,7 @@ type TakeState = ReturnType<typeof useTake>;
 
 // Starts the click. `onEnd` runs when its last beat has gone by.
 function startTake({ setTapping, take }: TakeState, setup: TappingSetup, onEnd: () => void): Take {
-  const secondsPerBeat = SECONDS_PER_MINUTE / setup.tempo.projectTempo();
+  const secondsPerBeat = setup.tempo.secondsOf(1);
   const showBeat = (step: number | undefined) => {
     if (take.current === undefined) return;
     if (step === undefined) {

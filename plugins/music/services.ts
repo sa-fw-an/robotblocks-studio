@@ -5,6 +5,7 @@ import type {
   Fraction,
   MayPause,
   PlainValue,
+  ProjectSlotValue,
   SentMessage,
   Signal,
   ThreadId,
@@ -136,6 +137,10 @@ export type MusicNotesService = {
 export type MusicTempoService = {
   /** The project's starting tempo, in quarter notes a minute: the tempo setting, 90 unless changed. */
   projectTempo(): number;
+  /** How many seconds this many quarter notes last at the project's starting tempo. */
+  secondsOf(quarterNotes: number): number;
+  /** Whether music plays at this many quarter notes a minute: 30 to 1000. */
+  isTempo: (bpm: number) => boolean;
 };
 
 /** The music settings a project starts with, before any block changes them: tempo in quarter notes a minute, meter, key, instrument by full name, and the hertz of A4. */
@@ -203,10 +208,14 @@ export type MusicBarsService = {
 
 /** The `music.pitches` service: how a tool reads the pitches saved in its blocks, so each tool reads them the same way. */
 export type MusicPitchesService = {
+  /** The pitch a pitch slot saves, like `{ name: 'sol', octave: 4 }`, its name as it is saved. Undefined for anything else, like a plugged block, which needs a run to work out. */
+  readPitch(slot: ProjectSlotValue | undefined): { name: string; octave: number } | undefined;
   /** Semitones above C0 of a pitch as a pitch slot saves it, like `{ name: 'sol', octave: 4 }`, `fa#` or `Bb`, with solfège as fixed do. Undefined when the name isn't a pitch. */
   semitonesOf(pitch: { name: string; octave: number }): number | undefined;
   /** How many hertz a pitch this many semitones above C0 sounds at, in equal temperament with A4 at 440 Hz, as tools preview. */
   hertzOfSemitones(semitones: number): number;
+  /** How many hertz a saved pitch sounds at, as tools preview. Undefined when the name isn't a pitch. */
+  hertzOf(pitch: { name: string; octave: number }): number | undefined;
 };
 
 /** The `music.key` service: the notes of the project's key and mode, so a tool's rows follow the key settings. */
@@ -228,10 +237,12 @@ export type MusicKeyService = {
   spellingNow: () => string;
 };
 
-/** The `music.words` service: shows a pitch a tool spelled itself in the person's pitch names. */
+/** The `music.words` service: shows a pitch a tool spelled itself in the person's pitch names, and names modes. */
 export type MusicWordsService = {
   /** The words for a pitch spelled as a pitch slot saves it, like `{ name: 'Bb', octave: 4 }`, in the pitch-names setting: `B♭ 4`, `ti♭ 4` or `ni♭ 4`. */
   pitchWords(pitch: { name: string; octave: number }): string;
+  /** The words for a mode by music's name, like `harmonic minor` for `harmonic-minor`, as `set-key` shows it. */
+  modeWords(mode: string): string;
 };
 
 /** A mode by music's name, like `dorian`, and the semitones above its tonic of each of its notes. */

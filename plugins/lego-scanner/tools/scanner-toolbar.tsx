@@ -83,8 +83,7 @@ export function ScannerToolbar({
   tool,
 }: PartProps & { tool: RefObject<HTMLElement | null> }) {
   const picker = useRef<HTMLInputElement>(null);
-  const { player } = scanner;
-  const isPlaying = player.playingColumn !== undefined;
+  const { isPlaying, stop } = scanner.player;
   const hasNotes = findNotes(scanner.cells).length > 0;
   return (
     <>
@@ -94,7 +93,7 @@ export function ScannerToolbar({
           label: api.text.find(isPlaying ? 'stop' : 'play'),
           icon: isPlaying ? 'stop' : 'play',
           isDisabled: !isPlaying && !hasNotes,
-          act: isPlaying ? player.stop : scanner.play,
+          act: isPlaying ? stop : scanner.play,
         }}
         others={otherActions(api, scanner, () => picker.current?.click())}
         more={moreActions(api, scanner, tool)}

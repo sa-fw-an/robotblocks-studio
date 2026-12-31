@@ -6,15 +6,13 @@ import { RecordedSlides } from './recorded-slides';
 import { recordingPreview } from './slide-blocks';
 import { slidersPreview } from './slider-blocks';
 import { SliderColumn } from './slider-column';
-import { beatSeconds } from './slider-tones';
+import { sixteenthSeconds } from './slider-tones';
 import './pitch-slider.css';
 import { usePitchSlider } from './use-pitch-slider';
 import type { PitchSlider } from './use-pitch-slider';
 import { useSlideRecorder } from './use-slide-recorder';
 import { useSliderPlayer } from './use-slider-player';
 import type { SliderPlayer } from './use-slider-player';
-
-const SIXTEENTH_BEATS = 0.25;
 
 type Recorder = ReturnType<typeof useSlideRecorder>;
 
@@ -46,10 +44,9 @@ function statusWords(
   slider: PitchSlider,
 ): string {
   const find = (key: string) => api.text.find(key);
-  const { playing } = player;
-  if (playing?.what === 'recording') return find('playingRecording');
-  if (playing !== undefined) {
-    return find('playingStatus').replace('{number}', String(playing.step + 1));
+  if (player.playing === 'recording') return find('playingRecording');
+  if (player.soundingSlider !== undefined) {
+    return find('playingStatus').replace('{number}', String(player.soundingSlider + 1));
   }
   if (isRecording) return find('recording');
   return find(slider.written ?? 'hint');
@@ -84,8 +81,6 @@ type SlidersProps = {
 };
 
 function Sliders({ api, slider, player, recorder }: SlidersProps): ReactNode {
-  const { playing } = player;
-  const soundingIndex = playing?.what === 'sliders' ? playing.step : undefined;
   return (
     <div className="pitch-slider-sliders">
       {slider.frequencies.map((hz, index) => (
@@ -96,7 +91,7 @@ function Sliders({ api, slider, player, recorder }: SlidersProps): ReactNode {
           hz={hz}
           startingHz={slider.setup[index] ?? hz}
           stepsPerOctave={slider.stepsPerOctave}
-          isSounding={soundingIndex === index}
+          isSounding={player.soundingSlider === index}
           hands={recorder.hands}
           setHz={(changed) => {
             slider.setFrequency(index, changed);
@@ -128,8 +123,7 @@ export function SliderView(props: ToolProps): ReactNode {
           steps={slider.recording}
           isUpdate={slider.isUpdate}
           play={() => {
-            const sixteenth = beatSeconds(api, SIXTEENTH_BEATS);
-            player.play('recording', recordingPreview(slider.recording, sixteenth));
+            player.play('recording', recordingPreview(slider.recording, sixteenthSeconds(api)));
           }}
           makeBlocks={slider.makeSlides}
           remove={() => {
