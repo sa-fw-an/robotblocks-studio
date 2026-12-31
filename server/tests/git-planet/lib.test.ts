@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { getRepoName } from '../../git-planet/lib/get-repo-name.ts';
-import { createMetaData, hashKey, isSameText } from '../../git-planet/lib/hash.ts';
+import { hashKey, isSameText } from '../../git-planet/lib/hash.ts';
+import { createMetaData } from '../../git-planet/lib/meta-data.ts';
 import { parsePagination } from '../../git-planet/lib/pagination.ts';
 import { sanitizeTopics } from '../../git-planet/lib/sanitize-topics.ts';
 
