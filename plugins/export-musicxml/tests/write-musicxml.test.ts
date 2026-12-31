@@ -179,3 +179,14 @@ test('the title and part names are escaped as XML', () => {
   expect(text).toContain('<work-title>&lt;Song&gt;</work-title>');
   expect(text).toContain('<part-name>A &amp; B</part-name>');
 });
+
+test('signs an XML file may not hold are left out of its words', () => {
+  const lyrics = [{ verse: 1, text: 'la\u000B', syllable: 'single' }] as const;
+
+  const text = writeMusicXml(
+    scoreOf({ name: 'Flu\u0000te', measures: [{ notes: [head(1, 4, { lyrics: [...lyrics] })] }] }),
+  );
+
+  expect(text).toContain('<part-name>Flute</part-name>');
+  expect(text).toContain('<text>la</text>');
+});

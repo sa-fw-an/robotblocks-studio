@@ -218,3 +218,4 @@ export type {
 export type { Clock, TimeApi } from './time';
 export { sayTimeAgo } from './time-ago';
 export type { BaseValueTypeName, Value, ValueTypeName } from './values';
+export { onlyXmlSigns } from './xml-signs';

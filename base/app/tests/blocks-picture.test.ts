@@ -113,6 +113,14 @@ test('a picture file is drawn as an icon, since its name does not fit its box', 
   expect(picture).toContain('fill="none"');
 });
 
+test('signs an SVG file may not hold are left out of its words', async () => {
+  const project = makeToyProject({ sa: { name: 'toy.say', slots: { words: 'a\u000Bb' } } }, [
+    { top: 'sa', x: 0, y: 0 },
+  ]);
+
+  expect(drawBlocksPicture(await layoutsOf(project), findColor, false, FONT)).toContain('>ab<');
+});
+
 test('the picture is as big as its stacks plus a margin, even where a stack sits above 0', async () => {
   const picture = drawBlocksPicture(await layoutsOf(), findColor, false, FONT);
 

@@ -1,4 +1,10 @@
-import { BLOCK_FONT_SIZE, PLUG_WIDTH, ROW_HEIGHT, TEXT_PADDING } from '@rbs/plugin-api';
+import {
+  BLOCK_FONT_SIZE,
+  onlyXmlSigns,
+  PLUG_WIDTH,
+  ROW_HEIGHT,
+  TEXT_PADDING,
+} from '@rbs/plugin-api';
 import type { Project } from '@rbs/plugin-api';
 import type { BlockEditor } from '../editor/block-editor';
 import type { BlockBox, SlotBox, StackLayout } from '../editor/layout-types';
@@ -27,7 +33,7 @@ const PICTURE_ICON = 'M3 5h18v14H3zM8.5 10.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3
 const PICTURE_ICON_SIZE = 24;
 
 function escapeXml(text: string): string {
-  return text
+  return onlyXmlSigns(text)
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
