@@ -191,6 +191,7 @@ export type {
 } from './tool-recipe';
 export { ToolPlayActions, useIsRunning } from './tool-play-actions';
 export type { ToolPlayActionsProps } from './tool-play-actions';
+export { trapTab } from './trap-tab';
 export { ToolSlider } from './tool-slider';
 export type { ToolSliderProps } from './tool-slider';
 export type { TextApi } from './text';
