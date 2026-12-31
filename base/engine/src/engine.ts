@@ -191,7 +191,9 @@ export function createEngine(parts: EngineParts): Engine {
   const { renders } = live.state;
   return {
     status: () => live.status,
-    play: (seed, options) => play(live, seed, options),
+    play: async (seed, options) => {
+      await play(live, seed, options);
+    },
     playFrom: (from) => playFrom(live, from),
     loopedBlock: () => live.loop?.block,
     clickStack: (top, seed) => clickStack(live, top, seed),

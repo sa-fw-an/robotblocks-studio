@@ -59,15 +59,20 @@ export function useProgram(live: LiveRun, { program, pauseAt = [] }: PlayOptions
   live.state.pauseAt = new Set(pauseAt);
 }
 
-// Play while running restarts the run.
-export async function play(live: LiveRun, seed: number, options: PlayOptions = {}): Promise<void> {
+// Play while running restarts the run. Gives false when something else came first while it got ready.
+export async function play(
+  live: LiveRun,
+  seed: number,
+  options: PlayOptions = {},
+): Promise<boolean> {
   stop(live);
   useProgram(live, options);
-  if (!(await getReady(live))) return;
+  if (!(await getReady(live))) return false;
   // Cleared before the reset hooks run, so what they book for run time 0 still shows.
   clearVisualQueue(live.visuals);
   startPlayRun(live.state, seed, { isHeadless: false });
   beginRun(live);
+  return true;
 }
 
 // A clicked stack joins a run at the horizon, or starts a new run that keeps shared memory.
@@ -111,7 +116,7 @@ export function resume(live: LiveRun): void {
 
 // Step while stopped starts a run and does its first block, so every press shows something.
 export async function step(live: LiveRun, seed: number): Promise<void> {
-  if (live.status === 'stopped') await play(live, seed);
+  if (live.status === 'stopped' && !(await play(live, seed))) return;
   pause(live);
   // While something loads, Step only pauses, so no block runs before it is ready.
   if (live.holds > 0) return;

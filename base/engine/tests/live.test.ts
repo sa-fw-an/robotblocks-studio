@@ -209,13 +209,18 @@ test('Step while stopped starts a run, does its first block and waits there', as
   expect(saidWords(messages)).toEqual(['a1']);
 });
 
-test('Stop pressed while the first Step gets ready leaves the run stopped', async () => {
-  const { engine, clock, messages } = makeLiveEngine(makeRunParts(twoStacks));
+test('a Step that was cancelled while it got ready leaves the next Play alone', async () => {
+  let finishPreparing = () => {};
+  const preparing = new Promise<void>((resolve) => (finishPreparing = resolve));
+  const loading = { name: 'slow', contents: { run: { prepare: () => preparing } } };
+  const { engine, messages } = makeLiveEngine(makeRunParts(twoStacks, [loading]));
   const stepping = engine.step(1);
   engine.stop();
-  await stepping;
-  clock.advance(1);
-  expect(engine.status()).toBe('stopped');
+  const playing = engine.play(1);
+  finishPreparing();
+  await Promise.all([stepping, playing]);
+
+  expect(engine.status()).toBe('running');
   expect(saidWords(messages)).toEqual([]);
 });
 
